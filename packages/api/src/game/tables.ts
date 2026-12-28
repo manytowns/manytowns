@@ -56,6 +56,18 @@ export interface TableResult {
   >;
 }
 
+/** A tournament that somebody has won. */
+export interface TournamentResult {
+  /** The same each time this one is told: after an error it is told again. */
+  key: string;
+  name: string;
+  game: GameId;
+  /** What staff wrote that the winner gets. Handing it over is up to the game, or to staff. */
+  prize: string | null;
+  /** Whoever got furthest first. `reached` is the last round they were in, and one more for a win. */
+  people: Array<TableSitter & { isWinner: boolean; reached: number }>;
+}
+
 export interface TableRules {
   /** Money to play for, by the coin. Default: people play for fun, or for what they agree on. */
   purse?: {
@@ -82,6 +94,8 @@ export interface TableRules {
    * Default: nobody is told.
    */
   over?(result: TableResult): Promise<void>;
+  /** A tournament is over. Its matches went through `over` as well. Default: nobody is told. */
+  tournament?(result: TournamentResult): Promise<void>;
   /** A skill that swaps a card or throws a die again, for a price. */
   bend?: BendWords & {
     /** What is called out at the table when it is used. */

@@ -23,6 +23,7 @@ import { CHAT_KEPT_DAYS } from "./chat/ooc-chat.ts";
 import type { InboxItem, InboxView } from "./chat/rp-inbox.ts";
 import type { EventRules } from "./game/events.ts";
 import type { Session } from "./game/game.ts";
+import { createTournaments } from "./game-tables/tournaments.ts";
 import { GATHER_MS, stateOf } from "./game-schedule.ts";
 
 /** No more than this many of one kind. */
@@ -33,6 +34,7 @@ const time = (at: Date) => `{${at.toISOString()}}`;
 export function createInbox(db: Db, game: Pick<EventRules, "inbox" | "eventPage"> = {}) {
   const { characters, doorPeople, doors, inboxVisits, modules, papers } = schema;
   const { moduleSignups, staffMessagePlayers, staffMessages } = schema;
+  const tournaments = createTournaments(db);
   const since = sql`now() - make_interval(days => ${CHAT_KEPT_DAYS}::int)`;
 
   async function mail(characterId: string): Promise<InboxItem[]> {
@@ -151,6 +153,30 @@ export function createInbox(db: Db, game: Pick<EventRules, "inbox" | "eventPage"
     }));
   }
 
+  /** Tournaments at the game tables: to sign up for, to play in, and who won. */
+  async function atTables(playerId: string, characterId: string | null): Promise<InboxItem[]> {
+    const [all, mine] = await Promise.all([
+      tournaments.list(playerId, () => false),
+      characterId ? tournaments.waitingFor(characterId) : [],
+    ]);
+    const opens = "/chat/game-table";
+    return [
+      ...mine.map(({ id, tournament, others, at }) => ({
+        ...{ id: `match ${id}`, at: at.toISOString(), opens },
+        text: `You play ${others} next`,
+        about: `${tournament}. Meet at any game table.`,
+      })),
+      ...all.flatMap(({ id, name, title, state, winner, people, me, at }) => {
+        if (state === "open" && !me) {
+          const about = `${title}. ${people.length === 1 ? "1 person has" : `${people.length} people have`} signed up.`;
+          return [{ id: `open ${id}`, at, opens, text: `You can sign up for ${name}`, about }];
+        }
+        if (!winner) return [];
+        return [{ id: `won ${id}`, at, opens, text: `${winner} won ${name}`, about: title }];
+      }),
+    ];
+  }
+
   async function fromStaff(playerId: string): Promise<InboxItem[]> {
     const rows = await db
       .select({ id: staffMessages.id, body: staffMessages.body, at: staffMessages.sentAt })
@@ -183,6 +209,7 @@ export function createInbox(db: Db, game: Pick<EventRules, "inbox" | "eventPage"
         games(playerId, now),
         game.inbox?.items({ player }) ?? [],
         own ? keys(playerId, own) : [],
+        atTables(playerId, played?.id ?? null),
         fromStaff(playerId),
       ]);
       return {
