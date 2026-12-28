@@ -102,6 +102,7 @@ What changed for people who play or run a game, newest first.
   stood. A town that runs already keeps its map as staff left it. To have the new market there, open the town on the
   Maps page, take the two old stalls and the shelf away, put the new pieces in their place, and press "Put it in the
   game".
+- The pictures on the page about Manytowns show the new market.
 
 ### Fixed
 
