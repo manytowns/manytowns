@@ -9,13 +9,13 @@ import { WORLD_TILE_PX } from "../src/tile-size.ts";
 
 const CELL = WORLD_TILE_PX + 2;
 
-it("draws everything on the sheets this project drew, each in its place", async () => {
+it("draws everything on the sheets made from pictures in the repository, each in its place", async () => {
   const sheets = await drawnSheets();
   expect([...sheets.keys()].sort()).toEqual(
     [
       ...Object.values(PROMOTED_PROP_PREFAB_SHEETS)
         .map(({ packName }) => packName)
-        .filter((name) => name.startsWith("props-authored-drawn-")),
+        .filter((name) => /^props-authored-(?:drawn-|everyday-|market-stalls$)/u.test(name)),
       "props-cars",
       ...WRECK_PACKS.map(({ pack }) => pack.name),
       "ruined-shops",

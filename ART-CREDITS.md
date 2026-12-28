@@ -25,6 +25,8 @@ shared under CC BY-SA 4.0.
 - **[Home Objects](https://opengameart.org/content/home-objects)**, CC0. Jannax.
 - **[House interior and decorations](https://opengameart.org/content/lpc-house-interior-and-decorations)**, CC BY-SA 3.0. Tuomo Untinen (Reemax), Lanea Zimmerman (Sharm), Daniel Eddeland (daneeklu), Hyptosis, Manuel Riecke (MrBeast), William Thompson, caeles, Matthew Krohn, Johannes Sjölund.
 - **[LPC Revised](https://github.com/ElizaWy/LPC)**, OGA-BY 3.0. Eliza Wyatt (DeathsDarling), Lanea Zimmerman (Sharm), Stephen Challener (Redshrike), Johannes Sjölund (wulax), bluecarrot16, BenCreating, Durrani, YuriNikolai, Craftpix.net 2D Game Assets.
+- **[LPC Revised](https://github.com/ElizaWy/LPC)**, food, beds and everyday things, OGA-BY 3.0. Eliza Wyatt (DeathsDarling), Lanea Zimmerman (Sharm), bluecarrot16, Richard Kettering (Jetrel), Thekingphoenix, Hyptosis.
+- **Market stalls** (`assets/lpc-market-stalls`), CC BY-SA 4.0, put together from [\[LPC\] Medieval Village Decorations](https://opengameart.org/content/lpc-medieval-village-decorations) by bluecarrot16 and others, with food from LPC Revised by Eliza Wyatt and others. Everybody is in its `CREDITS.txt`.
 - **[LPC Revised Paneled House A](https://github.com/ElizaWy/LPC)**, OGA-BY 3.0. Lanea Zimmerman, Eliza Wyatt (DeathsDarling).
 - **[LPC Revised roofing kits](https://github.com/ElizaWy/LPC)**, OGA-BY 3.0. Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling).
 - **[LPC Revised terrain and buildings](https://opengameart.org/content/lpc-revised-fully-configured-4-seasons-tilesets-for-tiled-map-editor)**, OGA-BY 3.0. JaidynReiman, Eliza Wyatt, Lanea Zimmerman, Stephen Challener, Johannes Sjölund, bluecarrot16, BenCreating, Durrani, YuriNikolai, Craftpix.net.

@@ -123,7 +123,7 @@ class PropPresentationClassifierTest(unittest.TestCase):
         # The owner-approved membership as of wiring this suite into discovery
         # (2026-07-27), beside the props drawn for the project, of which a game can
         # leave some out. Update deliberately on reclassification.
-        self.assertEqual(structure_count, 49)
+        self.assertEqual(structure_count, 55)
         for manifest_key in (
             "mt:reviewed-medieval:MARKET_OVERHANG_GREEN_LEFT",
             "mt:reviewed-plants-wood:PLANK_BRIDGE_A",

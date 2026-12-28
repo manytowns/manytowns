@@ -1,0 +1,259 @@
+food.png, home.png and bright.png hold pieces of LPC Revised, collected by Eliza Wyatt, from
+https://github.com/ElizaWy/LPC. They were cut out and put on three sheets. The double beds were joined
+from the bed, mattress and headboard sheets, and the empty space over things that stand was taken off.
+
+LICENSE: OGA-BY 3.0 (https://static.opengameart.org/OGA-BY-3.0.txt). LPC Revised is also offered under
+CC-BY 3.0.
+
+What follows is LPC Revised's own credit for each picture that something was cut from.
+
+Objects/Furniture/Beds/Beds, Double B.png
+-------------------
+  ARTIST(S): Lanea Zimmerman (Sharm), BlueCarrot16, Eliza Wyatt (DeathsDarling)
+  SOURCE: https://opengameart.org/content/lpc-upholstery
+  LICENSE: OGA-BY 3.0
+  DETAILS: Original by Lanea Zimmerman and BlueCarrot16. Adjustments and recolors by Eliza Wyatt.
+
+Objects/Furniture/Beds/Beds, Double Headboards.png
+-------------------
+  ARTIST(S): Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling)
+  SOURCE: https://opengameart.org/content/lpc-modified-base-tiles
+  LICENSE: OGA-BY 3.0
+  DETAILS: Original by Lanea Zimmerman. Resizes and Recolors by Eliza Wyatt.
+
+Objects/Furniture/Beds/Beds, Double Mattresses.png
+-------------------
+  ARTIST(S): Eliza Wyatt (DeathsDarling), Lanea Zimmerman (Sharm), BlueCarrot16
+  SOURCE: https://opengameart.org/content/lpc-upholstery
+  LICENSE: OGA-BY 3.0
+  DETAILS: Original mattresses by Eliza Wyatt. Pillows by Lanea Zimmerman and BlueCarrot16, edited and recolored by Eliza Wyatt.
+
+Objects/Furniture/Beds/Beds, Single B.png
+-------------------
+  ARTIST(S): Lanea Zimmerman (Sharm), BlueCarrot16, Eliza Wyatt (DeathsDarling)
+  SOURCE: https://opengameart.org/content/lpc-upholstery
+  LICENSE: OGA-BY 3.0
+  DETAILS: Original by Lanea Zimmerman and BlueCarrot16. Adjustments and recolors by Eliza Wyatt.
+
+Objects/Furniture/Clock, Grandfather.png
+-------------------
+  ARTIST(S): Lanea Zimmerman (Sharm)
+  SOURCE: https://opengameart.org/content/lpc-interior-castle-tiles
+  LICENSE: OGA-BY 3.0
+  DETAILS: Original by Lanea Zimmerman. Recolors and animation by Eliza Wyatt.
+
+Objects/Furniture/Desk, Vanity.png
+-------------------
+  ARTIST(S): Eliza Wyatt (DeathsDarling)
+  LICENSE: OGA-BY 3.0
+  DETAILS: Original by Eliza Wyatt.
+
+Objects/Furniture/Planter.png
+-------------------
+  ARTIST(S): Lanea Zimmerman (Sharm)
+  SOURCE: https://opengameart.org/content/lpc-interior-castle-tiles
+  LICENSE: OGA-BY 3.0
+  DETAILS: Original by Lanea Zimmerman. Recolored by Eliza Wyatt.
+
+Objects/Furniture/Seating/Bar Stools.png
+-------------------
+  ARTIST(S): Lanea Zimmerman (Sharm), BlueCarrot16, Eliza Wyatt (DeathsDarling)
+  SOURCE: https://opengameart.org/content/lpc-upholstery
+  LICENSE: OGA-BY 3.0
+  DETAILS: Original by Lanea Zimmerman and BlueCarrot16. Adjustments and recolors by Eliza Wyatt.
+
+Objects/Furniture/Table, Rough Wood.png
+-------------------
+  ARTIST(S): Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling)
+  SOURCE: https://opengameart.org/content/lpc-dungeon-elements
+  LICENSE: OGA-BY 3.0
+  DETAILS: Original by Lanea Zimmerman. Adjustments and recolors by Eliza Wyatt.
+
+Objects/Small Items/Baskets A.png
+-------------------
+  ARTIST(S): BlueCarrot16, Eliza Wyatt (DeathsDarling)
+  SOURCE: https://opengameart.org/content/lpc-tailor
+  LICENSE: OGA-BY 3.0
+  DETAILS: Original by BlueCarrot16. Fabric rolls removed and back filled in by Eliza Wyatt. Recolors by Eliza Wyatt.
+
+Objects/Small Items/Boxes.png
+-------------------
+  ARTIST(S): Eliza Wyatt (DeathsDarling)
+  LICENSE: OGA-BY 3.0
+  DETAILS: Original by Eliza Wyatt.
+
+Objects/Small Items/Dishes A.png
+-------------------
+  ARTIST(S): Richard Kettering (Jetrel), BlueCarrot16, Eliza Wyatt (DeathsDarling)
+  SOURCE: https://opengameart.org/content/rpg-item-set
+  SOURCE: https://opengameart.org/content/lpc-meals
+  LICENSE: OGA-BY 3.0 (Original art CC0)
+  DETAILS: 
+	Top Row: Original by Richard Kettering. Recolored by BlueCarrot16 and Eliza Wyatt.
+	Second Row: Original by Eliza Wyatt.
+
+Objects/Small Items/Flowers.png
+-------------------
+  ARTIST(S): Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling)
+  SOURCE: https://opengameart.org/content/lpc-interior-castle-tiles
+  LICENSE: OGA-BY 3.0
+  DETAILS: Single flower, bouquet, large vase by Lanea Zimmerman. Potted shrub base, small vase by Eliza Wyatt. Recolored by Eliza Wyatt.
+
+Objects/Small Items/Food/Bread A.png
+-------------------
+  ARTIST(S): Richard Kettering (Jetrel), BlueCarrot16, Eliza Wyatt (DeathsDarling)
+  SOURCE: https://opengameart.org/content/rpg-item-set
+  SOURCE: https://opengameart.org/content/lpc-meals
+  SOURCE: https://opengameart.org/content/lpc-food
+  LICENSE: OGA-BY 3.0 (Original art CC0)
+  DETAILS: Original by Richard Kettering (Jetrel). Recolored by BlueCarrot16 and Eliza Wyatt.
+
+Objects/Small Items/Food/Bread B.png
+-------------------
+  ARTIST(S): BlueCarrot16, Eliza Wyatt (DeathsDarling)
+  SOURCE: https://opengameart.org/content/lpc-food
+  LICENSE: OGA-BY 3.0 (Original art CC0)
+  DETAILS: Original by BlueCarrot16. Edited and recolored by Eliza Wyatt.
+
+Objects/Small Items/Food/Bread C.png
+-------------------
+  ARTIST(S): BlueCarrot16, Eliza Wyatt (DeathsDarling)
+  SOURCE: https://opengameart.org/content/lpc-food
+  LICENSE: OGA-BY 3.0 (Original art CC0)
+  DETAILS: Original by BlueCarrot16. Edited and recolored by Eliza Wyatt.
+
+Objects/Small Items/Food/Butter.png
+-------------------
+  ARTIST(S): BlueCarrot16, Eliza Wyatt (DeathsDarling)
+  SOURCE: https://opengameart.org/content/lpc-food
+  LICENSE: OGA-BY 3.0 (Original art CC0)
+  DETAILS: Original by BlueCarrot16. Edited and recolored by Eliza Wyatt.
+
+Objects/Small Items/Food/Cheese A.png
+-------------------
+  ARTIST(S): Thekingphoenix, BlueCarrot16, Eliza Wyatt (DeathsDarling)
+  SOURCE: http://opengameart.org/content/icons-food
+  SOURCE: https://opengameart.org/content/lpc-food
+  LICENSE: OGA-BY 3.0 (Original art CC0)
+  DETAILS: Original by thekingphoenix. Recolored by BlueCarrot16 and Eliza Wyatt.
+
+Objects/Small Items/Food/Dessert.png
+-------------------
+  ARTIST(S): BlueCarrot16, Eliza Wyatt (DeathsDarling)
+  SOURCE: https://opengameart.org/content/lpc-food
+  LICENSE: OGA-BY 3.0 (Original art CC0)
+  DETAILS: Original by BlueCarrot16. Edited and recolored by Eliza Wyatt.
+
+Objects/Small Items/Food/Eggs.png
+-------------------
+  ARTIST(S): BlueCarrot16, Eliza Wyatt (DeathsDarling)
+  SOURCE: https://opengameart.org/content/lpc-food
+  LICENSE: OGA-BY 3.0 (Original art CC0)
+  DETAILS: Original by BlueCarrot16. Recolored by Eliza Wyatt.
+
+Objects/Small Items/Food/Fruit A.png
+-------------------
+  ARTIST(S): BlueCarrot16, Eliza Wyatt (DeathsDarling)
+  SOURCE: https://opengameart.org/content/lpc-meals
+  LICENSE: OGA-BY 3.0 (Original art CC0)
+  DETAILS: Orange by Eliza Wyatt, other fruit and slices by BlueCarrot16. Recolored by Eliza Wyatt.
+
+Objects/Small Items/Food/Fruit B.png
+-------------------
+  ARTIST(S): BlueCarrot16, Eliza Wyatt (DeathsDarling)
+  SOURCE: https://opengameart.org/content/lpc-food
+  LICENSE: OGA-BY 3.0 (Original art CC0)
+  DETAILS: Original by BlueCarrot16. Recolored by Eliza Wyatt.
+  NOTES:
+    1st Row: apricots, peaches, plums, tangerines, yuzu, pomegranate, olives, starfruit, cherimoya, soursop, figs, jackfruit, breadfruit, papaya, dragonfruit
+    2nd Row: rambutan, lychee, plantain, coconut, date, acai berries, juniper berries, avocado, persimmon, durian, guava, mango, mango, tamarind, kiwi
+    3rd Row: honeydew, cantalope, blackberries, raspberries, blueberries, elderberies, cranberries, mulberries, goosberries, red grapes, black grapes, purple grapes, green grapes, pineapple
+
+Objects/Small Items/Food/Hamburgers.png
+-------------------
+  ARTIST(S): BlueCarrot16, Eliza Wyatt (DeathsDarling)
+  SOURCE: https://opengameart.org/content/lpc-meals
+  LICENSE: OGA-BY 3.0 (Original art CC0)
+  DETAILS: Original by BlueCarrot16. Recolored by Eliza Wyatt.
+
+Objects/Small Items/Food/Meals.png
+-------------------
+  ARTIST(S): BlueCarrot16, Eliza Wyatt (DeathsDarling)
+  SOURCE: https://opengameart.org/content/lpc-meals
+  LICENSE: OGA-BY 3.0
+  DETAILS: 
+	Row 1 & 2: Original CC0 by BlueCarrot16. Recolored by Eliza Wyatt.
+	Row 3+: Original by Eliza Wyatt.
+
+Objects/Small Items/Food/Meats B.png
+-------------------
+  ARTIST(S): BlueCarrot16, Eliza Wyatt (DeathsDarling)
+  SOURCE: https://opengameart.org/content/lpc-food
+  LICENSE: OGA-BY 3.0 (Original art CC0)
+  DETAILS: Original by BlueCarrot16. Recolored by Eliza Wyatt.
+
+Objects/Small Items/Food/Seafood A.png
+-------------------
+  ARTIST(S): BlueCarrot16, Eliza Wyatt (DeathsDarling)
+  SOURCE: https://opengameart.org/content/lpc-food
+  LICENSE: OGA-BY 3.0 (Original art CC0)
+  DETAILS: Original by BlueCarrot16. Recolored by Eliza Wyatt.
+
+Objects/Small Items/Food/Vegetables B.png
+-------------------
+  ARTIST(S): Richard Kettering (Jetrel), BlueCarrot16, Eliza Wyatt (DeathsDarling)
+  SOURCE: https://opengameart.org/content/rpg-item-set
+  SOURCE: https://opengameart.org/content/lpc-food
+  SOURCE: https://opengameart.org/content/lpc-meals
+  LICENSE: OGA-BY 3.0 (Original art CC0)
+  DETAILS: Original by Richard Kettering (Jetrel). Recolored by BlueCarrot16 and Eliza Wyatt.
+
+Objects/Small Items/Food/Vegetables C.png
+-------------------
+  ARTIST(S): BlueCarrot16, Eliza Wyatt (DeathsDarling)
+  SOURCE: https://opengameart.org/content/lpc-food
+  LICENSE: OGA-BY 3.0 (Original art CC0)
+  DETAILS: Original by BlueCarrot16. Recolored by Eliza Wyatt.
+  NOTES:
+    1st Row: golden berry, naranjilla, mixed chili peppers, kiwano melon, delicata squash, acorn squash, butternut squash, ornamental gourds, ornamental gourds, romain lettuce, radicchio, cardoon, lacinato kale, kale, red cabbage, green cabbage, bok choy, brussels sprouts
+    2nd Row: broccoli rabe, kohrabi, romanesco broccoli, chayote, pepino dulce, green beans, soybeans, black beans, chickpeas, kidney beans, black-eyed peas, pinto beans, navy beans, black lentils, green lentils, red lentils, yellow lentils, peanuts
+    3rd Row: lotus root, asperagus, agave, nori, fiddlehead, prickly pear cactus, spinach, leeks, rhubarb, okra, celery, heart of palm
+
+Objects/Small Items/Kitchen Clutter A.png
+-------------------
+  ARTIST(S): Lanea Zimmerman (Sharm), Hyptosis, Eliza Wyatt (DeathsDarling)
+  SOURCE: https://opengameart.org/content/lpc-interior-castle-tiles
+  SOURCE: https://opengameart.org/content/mage-city-arcanos
+  LICENSE: OGA-BY 3.0
+  DETAILS:
+	Row 1 & 2: Original by Lanea Zimmerman. Recolored by Eliza Wyatt.
+	Row 3 & 4: Original by Hyptosis. Recolored by Eliza Wyatt.
+	Row 5: Original by Eliza Wyatt.
+
+Objects/Wall Items/Mirrors.png
+-------------------
+  ARTIST(S): Eliza Wyatt (DeathsDarling)
+  LICENSE: OGA-BY 3.0
+  DETAILS: Original by Eliza Wyatt.
+
+Objects/Wall Items/Paintings, Landscape.png
+-------------------
+  ARTIST(S): Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling)
+  SOURCE: https://opengameart.org/content/lpc-interior-castle-tiles
+  LICENSE: OGA-BY 3.0
+  Details:
+ 	Original by Lanea Zimmerman, edited and recolored by Eliza Wyatt:
+	 - Mountain Landscape
+	Original by Eliza Wyatt:
+	 - Tree by River
+	 - Sailboat at Sunset
+	 - Starry Docks
+	 - Beachscape
+	 - Arid Farm Landscape
+	 - Great Wave Off Kanagawa study
+
+Objects/Wall Items/Paintings, Still Life.png
+-------------------
+  ARTIST(S): Eliza Wyatt (DeathsDarling)
+  LICENSE: OGA-BY 3.0
+  DETAILS: Original by Eliza Wyatt.

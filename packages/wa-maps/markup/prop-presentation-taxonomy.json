@@ -1,6 +1,6 @@
 {
   "schemaVersion": "prop-presentation-taxonomy-definition@1",
-  "taxonomyRevision": 2,
+  "taxonomyRevision": 3,
   "categories": [
     {
       "id": "mt-building",
@@ -91,6 +91,12 @@
       "label": "Ruins & Scrap",
       "order": 15,
       "description": "Rubble, broken floors, ruined structures, debris, and salvage."
+    },
+    {
+      "id": "mt-food",
+      "label": "Food & Meals",
+      "order": 16,
+      "description": "Bread, cakes, fruit, vegetables, meat, fish, wine, and meals in a bowl or on a plate."
     }
   ]
 }

@@ -24,7 +24,7 @@ import {
 import { PACK_LPCR_BUILDINGS, PACK_LPCR_TERRAIN } from "../../packs/lpc-revised.ts";
 import { LPCR_ROOFING_PACKS } from "../../packs/lpcr-roofing.ts";
 import { gamePropPacks } from "../game-props.ts";
-import { facadePrefab, PROP_PACKS, PROPS } from "../../packs/prop-prefabs.ts";
+import { ENGINE_PROP_PACKS, facadePrefab, PROPS } from "../../packs/prop-prefabs.ts";
 import type { ProcessedPack } from "../../packs/types.ts";
 import type { Prefab } from "./kits.ts";
 import type { BrickDoor, BrickWindow } from "./stamps/banded-buildings.ts";
@@ -197,7 +197,7 @@ function buildingPacks(record: BuildingRecord): ProcessedPack[] {
   ];
   for (const name of pieces) {
     const pack =
-      name && [...PROP_PACKS, ...gamePropPacks()].find((p) => p.pack.name === PROPS[name]?.pack);
+      name && [...ENGINE_PROP_PACKS, ...gamePropPacks()].find((p) => p.pack.name === PROPS[name]?.pack);
     if (pack) packs.push(pack);
   }
   if (isOfCity(record)) packs.push(PACK_CITY_FRONTS);

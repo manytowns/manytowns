@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "vitest";
 import { PROP_PREFAB_SHEETS } from "../packs/prop-prefabs.generated.ts";
 import { PROMOTED_PROP_PREFAB_SHEETS } from "../packs/prop-prefabs.promoted.generated.ts";
-import { PROP_PACKS, PROPS, PROP_SEMANTICS } from "../packs/prop-prefabs.ts";
+import { ENGINE_PROP_PACKS, PROPS, PROP_SEMANTICS } from "../packs/prop-prefabs.ts";
 import { CARS } from "../packs/wrecks.ts";
 
 describe("prop prefab catalog (owner-reviewed markup)", () => {
@@ -29,7 +29,7 @@ describe("prop prefab catalog (owner-reviewed markup)", () => {
   });
 
   it("every prefab sits inside its composed atlas grid", () => {
-    const packs = new Map(PROP_PACKS.map((p) => [p.pack.name, p.pack]));
+    const packs = new Map(ENGINE_PROP_PACKS.map((p) => [p.pack.name, p.pack]));
     for (const [name, prefab] of Object.entries(PROPS)) {
       const pack = packs.get(prefab.pack);
       assert.ok(pack, `${name}: unknown pack ${prefab.pack}`);

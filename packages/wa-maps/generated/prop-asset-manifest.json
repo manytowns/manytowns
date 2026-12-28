@@ -2,8 +2,8 @@
   "schemaVersion": "asset-manifest@1",
   "assetType": "world_prop",
   "collectionName": "World Props",
-  "itemCount": 1769,
-  "sourceDigest": "14c8fd8fea6016c6382d445f9aaa63ade10fecb9e0ca297391c0bc9757a1e1c2",
+  "itemCount": 1922,
+  "sourceDigest": "8b5cc380f7265ccfe3d4ff4db85a365bc55e0c47f9f4d9670aea84fd1bdd9cfd",
   "items": [
     {
       "manifestKey": "mt:authored-colonial:BELLTOWER_CUPOLA_CREAM",
@@ -15131,6 +15131,5759 @@
       "sourceDigest": "fab3db35da2c6967bad0af6337bcf5088cf48b42c68cb7817e3011a3c8e1a711"
     },
     {
+      "manifestKey": "mt:authored-everyday-bright:BANANAS_GREEN",
+      "prefabName": "BANANAS_GREEN",
+      "namespace": "authored-everyday-bright",
+      "displayName": "Green Bananas",
+      "presentationCategory": "mt-food",
+      "tags": [
+        "mt-food"
+      ],
+      "imagePath": "props/authored-everyday-bright/BANANAS_GREEN.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-bright.png",
+        "packName": "props-authored-everyday-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 9
+      },
+      "geometry": {
+        "x": 7,
+        "y": 5,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "999bc222e789b5318297062711f756be0c78b668e7a9259c914dd3d1c03b3c2f"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:BAR_STOOL_RUST",
+      "prefabName": "BAR_STOOL_RUST",
+      "namespace": "authored-everyday-bright",
+      "displayName": "Bar Stool Rust",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-everyday-bright/BAR_STOOL_RUST.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-bright.png",
+        "packName": "props-authored-everyday-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 9
+      },
+      "geometry": {
+        "x": 8,
+        "y": 5,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 1,
+        "overheadRows": 0,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          1
+        ]
+      ],
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "e564d1dd82a56d19761732c84ffb61b6ee65f09cbbaef86647bb7d4aade9843f"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:BED_DOUBLE_RUST_E",
+      "prefabName": "BED_DOUBLE_RUST_E",
+      "namespace": "authored-everyday-bright",
+      "displayName": "Bed Double Rust E",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-everyday-bright/BED_DOUBLE_RUST_E.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-bright.png",
+        "packName": "props-authored-everyday-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 9
+      },
+      "geometry": {
+        "x": 0,
+        "y": 0,
+        "width": 3,
+        "height": 3,
+        "footprintRows": 2,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 3
+        }
+      },
+      "collisionGrid": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "4da59b8270c667dab50ca215a71772c9606f8405320cbb747cac39376de16b9a"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:BED_DOUBLE_RUST_S",
+      "prefabName": "BED_DOUBLE_RUST_S",
+      "namespace": "authored-everyday-bright",
+      "displayName": "Bed Double Rust S",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-everyday-bright/BED_DOUBLE_RUST_S.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-bright.png",
+        "packName": "props-authored-everyday-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 9
+      },
+      "geometry": {
+        "x": 6,
+        "y": 0,
+        "width": 2,
+        "height": 3,
+        "footprintRows": 2,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 2
+        }
+      },
+      "collisionGrid": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "337dfb1813a1d946facf52bc05a0b0bb8f7f7bfe91f7ea4d0f28214b02675411"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:BED_DOUBLE_RUST_W",
+      "prefabName": "BED_DOUBLE_RUST_W",
+      "namespace": "authored-everyday-bright",
+      "displayName": "Bed Double Rust W",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-everyday-bright/BED_DOUBLE_RUST_W.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-bright.png",
+        "packName": "props-authored-everyday-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 9
+      },
+      "geometry": {
+        "x": 3,
+        "y": 0,
+        "width": 3,
+        "height": 3,
+        "footprintRows": 2,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 3
+        }
+      },
+      "collisionGrid": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "74d5f24f3d860772d6dd3cacbd570c7ac95b522deb7c610c64c5fac1cfd58adb"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:BED_IRON_RUST_E",
+      "prefabName": "BED_IRON_RUST_E",
+      "namespace": "authored-everyday-bright",
+      "displayName": "Bed Iron Rust E",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-everyday-bright/BED_IRON_RUST_E.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-bright.png",
+        "packName": "props-authored-everyday-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 9
+      },
+      "geometry": {
+        "x": 12,
+        "y": 0,
+        "width": 3,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 3
+        }
+      },
+      "collisionGrid": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "7e9d8a033896730799c9a06b027be2d65c73bddd5308333b8417541307c5136d"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:BED_IRON_RUST_N",
+      "prefabName": "BED_IRON_RUST_N",
+      "namespace": "authored-everyday-bright",
+      "displayName": "Bed Iron Rust N",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-everyday-bright/BED_IRON_RUST_N.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-bright.png",
+        "packName": "props-authored-everyday-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 9
+      },
+      "geometry": {
+        "x": 8,
+        "y": 0,
+        "width": 2,
+        "height": 3,
+        "footprintRows": 2,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 2
+        }
+      },
+      "collisionGrid": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "0781f9e60274f94b0b2854c3f25d26529c26c498abfa527cba36e6cb39f6b9ab"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:BED_IRON_RUST_S",
+      "prefabName": "BED_IRON_RUST_S",
+      "namespace": "authored-everyday-bright",
+      "displayName": "Bed Iron Rust S",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-everyday-bright/BED_IRON_RUST_S.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-bright.png",
+        "packName": "props-authored-everyday-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 9
+      },
+      "geometry": {
+        "x": 10,
+        "y": 0,
+        "width": 2,
+        "height": 3,
+        "footprintRows": 2,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 2
+        }
+      },
+      "collisionGrid": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "0a27920c1c315b02ffd2c47ce0af6aeeb1fedd4e1c4e98013ba55a55b5ca2199"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:BED_IRON_RUST_W",
+      "prefabName": "BED_IRON_RUST_W",
+      "namespace": "authored-everyday-bright",
+      "displayName": "Bed Iron Rust W",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-everyday-bright/BED_IRON_RUST_W.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-bright.png",
+        "packName": "props-authored-everyday-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 9
+      },
+      "geometry": {
+        "x": 0,
+        "y": 3,
+        "width": 3,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 3
+        }
+      },
+      "collisionGrid": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "cdbb2f5162b09dd43ff71cdc16b56210e9487f62e4f15c366724c6778fde60dd"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:BOUQUET_PINK",
+      "prefabName": "BOUQUET_PINK",
+      "namespace": "authored-everyday-bright",
+      "displayName": "Bouquet Pink",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-everyday-bright/BOUQUET_PINK.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-bright.png",
+        "packName": "props-authored-everyday-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 9
+      },
+      "geometry": {
+        "x": 9,
+        "y": 5,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "139653cb442b28277da23e54bd8673c38080bee4c04f7a2c359196311bf8fbe8"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:BOUQUET_RED",
+      "prefabName": "BOUQUET_RED",
+      "namespace": "authored-everyday-bright",
+      "displayName": "Bouquet Red",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-everyday-bright/BOUQUET_RED.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-bright.png",
+        "packName": "props-authored-everyday-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 9
+      },
+      "geometry": {
+        "x": 10,
+        "y": 5,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "9439b7c5d2b321f18ff8f28286b62f8627868466514122f1e7279d482a815820"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:BROCCOLI",
+      "prefabName": "BROCCOLI",
+      "namespace": "authored-everyday-bright",
+      "displayName": "Broccoli",
+      "presentationCategory": "mt-food",
+      "tags": [
+        "mt-food"
+      ],
+      "imagePath": "props/authored-everyday-bright/BROCCOLI.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-bright.png",
+        "packName": "props-authored-everyday-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 9
+      },
+      "geometry": {
+        "x": 11,
+        "y": 5,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "db9f53b423d605285bda983ccb5d9b43986c2307d48990f1f3560ad845335fbe"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:BUTTER",
+      "prefabName": "BUTTER",
+      "namespace": "authored-everyday-bright",
+      "displayName": "Butter",
+      "presentationCategory": "mt-food",
+      "tags": [
+        "mt-food"
+      ],
+      "imagePath": "props/authored-everyday-bright/BUTTER.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-bright.png",
+        "packName": "props-authored-everyday-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 9
+      },
+      "geometry": {
+        "x": 12,
+        "y": 5,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "e1b5a5118f4b33d97c21c6fe4a6f1c9e296870cce74f2accbeee23c1f921cf44"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:CABBAGES_GREEN",
+      "prefabName": "CABBAGES_GREEN",
+      "namespace": "authored-everyday-bright",
+      "displayName": "Green Cabbages",
+      "presentationCategory": "mt-food",
+      "tags": [
+        "mt-food"
+      ],
+      "imagePath": "props/authored-everyday-bright/CABBAGES_GREEN.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-bright.png",
+        "packName": "props-authored-everyday-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 9
+      },
+      "geometry": {
+        "x": 13,
+        "y": 5,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "550ed9db64fbd2b41900645200810a21ae60b19743fdd192f8e62ade09ab6445"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:CHEESE_WEDGE",
+      "prefabName": "CHEESE_WEDGE",
+      "namespace": "authored-everyday-bright",
+      "displayName": "Cheese Wedge",
+      "presentationCategory": "mt-food",
+      "tags": [
+        "mt-food"
+      ],
+      "imagePath": "props/authored-everyday-bright/CHEESE_WEDGE.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-bright.png",
+        "packName": "props-authored-everyday-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 9
+      },
+      "geometry": {
+        "x": 14,
+        "y": 5,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "f27be1a76bd12ea947cdff04ca2b4733e69f5a6e2b986e64e2966cf5bec47ebc"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:CHEESE_WHEEL_RED",
+      "prefabName": "CHEESE_WHEEL_RED",
+      "namespace": "authored-everyday-bright",
+      "displayName": "Cheese Wheel Red",
+      "presentationCategory": "mt-food",
+      "tags": [
+        "mt-food"
+      ],
+      "imagePath": "props/authored-everyday-bright/CHEESE_WHEEL_RED.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-bright.png",
+        "packName": "props-authored-everyday-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 9
+      },
+      "geometry": {
+        "x": 15,
+        "y": 5,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "dd10778588f76c37b955173877ea0aef7aa3aa1a35d29f19c06ec6c89e6568a2"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:CHEESE_WHEEL_WHITE",
+      "prefabName": "CHEESE_WHEEL_WHITE",
+      "namespace": "authored-everyday-bright",
+      "displayName": "Cheese Wheel White",
+      "presentationCategory": "mt-food",
+      "tags": [
+        "mt-food"
+      ],
+      "imagePath": "props/authored-everyday-bright/CHEESE_WHEEL_WHITE.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-bright.png",
+        "packName": "props-authored-everyday-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 9
+      },
+      "geometry": {
+        "x": 0,
+        "y": 7,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "3469865020608d083b7ea998eb664db902ef9f4677b085892a712af19f271f55"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:CHEESE_WHEEL_YELLOW_CUT",
+      "prefabName": "CHEESE_WHEEL_YELLOW_CUT",
+      "namespace": "authored-everyday-bright",
+      "displayName": "Cheese Wheel Yellow Cut",
+      "presentationCategory": "mt-food",
+      "tags": [
+        "mt-food"
+      ],
+      "imagePath": "props/authored-everyday-bright/CHEESE_WHEEL_YELLOW_CUT.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-bright.png",
+        "packName": "props-authored-everyday-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 9
+      },
+      "geometry": {
+        "x": 1,
+        "y": 7,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "d6784ffe82dad703b62688e2228075e78b402d3a6e9adea75e8963a21c7348e6"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:CRAB",
+      "prefabName": "CRAB",
+      "namespace": "authored-everyday-bright",
+      "displayName": "Crab",
+      "presentationCategory": "mt-food",
+      "tags": [
+        "mt-food"
+      ],
+      "imagePath": "props/authored-everyday-bright/CRAB.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-bright.png",
+        "packName": "props-authored-everyday-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 9
+      },
+      "geometry": {
+        "x": 2,
+        "y": 7,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "528f1050ed146f457375a22123225df608119d1cbf378a587b479f50ba875500"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:DONUT_PINK",
+      "prefabName": "DONUT_PINK",
+      "namespace": "authored-everyday-bright",
+      "displayName": "Donut Pink",
+      "presentationCategory": "mt-food",
+      "tags": [
+        "mt-food"
+      ],
+      "imagePath": "props/authored-everyday-bright/DONUT_PINK.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-bright.png",
+        "packName": "props-authored-everyday-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 9
+      },
+      "geometry": {
+        "x": 3,
+        "y": 7,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "edfcf5a8d6d9b31ffb117f5a23dc6be39b0f0f6ae6fe2bd94958778c1d684db6"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:DRUMSTICKS",
+      "prefabName": "DRUMSTICKS",
+      "namespace": "authored-everyday-bright",
+      "displayName": "Drumsticks",
+      "presentationCategory": "mt-food",
+      "tags": [
+        "mt-food"
+      ],
+      "imagePath": "props/authored-everyday-bright/DRUMSTICKS.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-bright.png",
+        "packName": "props-authored-everyday-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 9
+      },
+      "geometry": {
+        "x": 4,
+        "y": 7,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "a03fcbfb8f9b7cbb95a7272dc58a9bb77f9c953c6baf1ed66143933ac3a632b5"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:EGGS_FRIED",
+      "prefabName": "EGGS_FRIED",
+      "namespace": "authored-everyday-bright",
+      "displayName": "Fried Eggs",
+      "presentationCategory": "mt-food",
+      "tags": [
+        "mt-food"
+      ],
+      "imagePath": "props/authored-everyday-bright/EGGS_FRIED.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-bright.png",
+        "packName": "props-authored-everyday-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 9
+      },
+      "geometry": {
+        "x": 5,
+        "y": 7,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "2d4ef5848f18f1a89f12166c1c21167f6eb3e04aab60ddac7220c0a378c91244"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:EGGS_WHITE",
+      "prefabName": "EGGS_WHITE",
+      "namespace": "authored-everyday-bright",
+      "displayName": "White Eggs",
+      "presentationCategory": "mt-food",
+      "tags": [
+        "mt-food"
+      ],
+      "imagePath": "props/authored-everyday-bright/EGGS_WHITE.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-bright.png",
+        "packName": "props-authored-everyday-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 9
+      },
+      "geometry": {
+        "x": 6,
+        "y": 7,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "b2c4e31698322ac2771aa7d99497c80fe497187b267070e00ac2cb999774a4cd"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:FISH_BASS",
+      "prefabName": "FISH_BASS",
+      "namespace": "authored-everyday-bright",
+      "displayName": "Bass Fish",
+      "presentationCategory": "mt-food",
+      "tags": [
+        "mt-food"
+      ],
+      "imagePath": "props/authored-everyday-bright/FISH_BASS.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-bright.png",
+        "packName": "props-authored-everyday-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 9
+      },
+      "geometry": {
+        "x": 7,
+        "y": 7,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "a411bcba210b55bae74bcde92b43358098563074b74932f8e263a694fa65d72b"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:FISH_HERRING",
+      "prefabName": "FISH_HERRING",
+      "namespace": "authored-everyday-bright",
+      "displayName": "Herring Fish",
+      "presentationCategory": "mt-food",
+      "tags": [
+        "mt-food"
+      ],
+      "imagePath": "props/authored-everyday-bright/FISH_HERRING.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-bright.png",
+        "packName": "props-authored-everyday-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 9
+      },
+      "geometry": {
+        "x": 8,
+        "y": 7,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "9228f9764fb80dddab42e6914e1723fa1ff71a71cd245a92e7c3442e1e7ec320"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:FISH_HERRING_PILE",
+      "prefabName": "FISH_HERRING_PILE",
+      "namespace": "authored-everyday-bright",
+      "displayName": "Pile Of Herring Fish",
+      "presentationCategory": "mt-food",
+      "tags": [
+        "mt-food"
+      ],
+      "imagePath": "props/authored-everyday-bright/FISH_HERRING_PILE.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-bright.png",
+        "packName": "props-authored-everyday-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 9
+      },
+      "geometry": {
+        "x": 9,
+        "y": 7,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "888b71ec962b385e01e8e20c040686ae523b23e30b37aabca6000432d81244e7"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:GOURDS",
+      "prefabName": "GOURDS",
+      "namespace": "authored-everyday-bright",
+      "displayName": "Gourds",
+      "presentationCategory": "mt-food",
+      "tags": [
+        "mt-food"
+      ],
+      "imagePath": "props/authored-everyday-bright/GOURDS.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-bright.png",
+        "packName": "props-authored-everyday-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 9
+      },
+      "geometry": {
+        "x": 10,
+        "y": 7,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "a10f2e5ed88ec256f0ee72a843d32fbfb6e11eade3b7f30732bfa579fe99cced"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:GRAPES_GREEN",
+      "prefabName": "GRAPES_GREEN",
+      "namespace": "authored-everyday-bright",
+      "displayName": "Green Grapes",
+      "presentationCategory": "mt-food",
+      "tags": [
+        "mt-food"
+      ],
+      "imagePath": "props/authored-everyday-bright/GRAPES_GREEN.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-bright.png",
+        "packName": "props-authored-everyday-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 9
+      },
+      "geometry": {
+        "x": 11,
+        "y": 7,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "4a762fe07d87563f774a19daa615c897ca0e07f4681425e30be9da9f572ccdb8"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:GRAPES_RED",
+      "prefabName": "GRAPES_RED",
+      "namespace": "authored-everyday-bright",
+      "displayName": "Red Grapes",
+      "presentationCategory": "mt-food",
+      "tags": [
+        "mt-food"
+      ],
+      "imagePath": "props/authored-everyday-bright/GRAPES_RED.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-bright.png",
+        "packName": "props-authored-everyday-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 9
+      },
+      "geometry": {
+        "x": 12,
+        "y": 7,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "993908bece578c4ac3f9a550cb538b41fe5158243015ee9b8a22a11a05c76081"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:HAMBURGER",
+      "prefabName": "HAMBURGER",
+      "namespace": "authored-everyday-bright",
+      "displayName": "Hamburger",
+      "presentationCategory": "mt-food",
+      "tags": [
+        "mt-food"
+      ],
+      "imagePath": "props/authored-everyday-bright/HAMBURGER.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-bright.png",
+        "packName": "props-authored-everyday-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 9
+      },
+      "geometry": {
+        "x": 13,
+        "y": 7,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "1719750bb6f815d468fdc2392343b75ac8d71375a4bc4921beb4dcd3e088c4e4"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:HAMS",
+      "prefabName": "HAMS",
+      "namespace": "authored-everyday-bright",
+      "displayName": "Hams",
+      "presentationCategory": "mt-food",
+      "tags": [
+        "mt-food"
+      ],
+      "imagePath": "props/authored-everyday-bright/HAMS.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-bright.png",
+        "packName": "props-authored-everyday-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 9
+      },
+      "geometry": {
+        "x": 14,
+        "y": 7,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "3cc9d77c645eac55a0e75fca801ceb04dcabca5c9267b9abcaad2a493e050a72"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:LEEKS",
+      "prefabName": "LEEKS",
+      "namespace": "authored-everyday-bright",
+      "displayName": "Leeks",
+      "presentationCategory": "mt-food",
+      "tags": [
+        "mt-food"
+      ],
+      "imagePath": "props/authored-everyday-bright/LEEKS.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-bright.png",
+        "packName": "props-authored-everyday-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 9
+      },
+      "geometry": {
+        "x": 15,
+        "y": 7,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "33a1de9d385be3d16c963939375d3a118d562f3d254c8e2b2c0a65386c3e3438"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:LOBSTER",
+      "prefabName": "LOBSTER",
+      "namespace": "authored-everyday-bright",
+      "displayName": "Lobster",
+      "presentationCategory": "mt-food",
+      "tags": [
+        "mt-food"
+      ],
+      "imagePath": "props/authored-everyday-bright/LOBSTER.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-bright.png",
+        "packName": "props-authored-everyday-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 9
+      },
+      "geometry": {
+        "x": 0,
+        "y": 8,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "6f53efe6595832cc06c178f66620f010b8dbc6ba09417d34163f6915b6372c56"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:MELONS",
+      "prefabName": "MELONS",
+      "namespace": "authored-everyday-bright",
+      "displayName": "Melons",
+      "presentationCategory": "mt-food",
+      "tags": [
+        "mt-food"
+      ],
+      "imagePath": "props/authored-everyday-bright/MELONS.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-bright.png",
+        "packName": "props-authored-everyday-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 9
+      },
+      "geometry": {
+        "x": 1,
+        "y": 8,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "af9810c52ee1e3077d5a7abac8ec03015702aff5b93260d06156cc6ce25d2aed"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:PAINTING_POPPIES",
+      "prefabName": "PAINTING_POPPIES",
+      "namespace": "authored-everyday-bright",
+      "displayName": "Painting Poppies",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-everyday-bright/PAINTING_POPPIES.png",
+      "class": "wall-mount",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-bright.png",
+        "packName": "props-authored-everyday-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 9
+      },
+      "geometry": {
+        "x": 15,
+        "y": 0,
+        "width": 1,
+        "height": 2,
+        "footprintRows": 0,
+        "overheadRows": 2,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "96924f2ec25d9dae04d8a7aae926fd12f14848d736133b44929f4af6a4b23c5e"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:PEACHES",
+      "prefabName": "PEACHES",
+      "namespace": "authored-everyday-bright",
+      "displayName": "Peaches",
+      "presentationCategory": "mt-food",
+      "tags": [
+        "mt-food"
+      ],
+      "imagePath": "props/authored-everyday-bright/PEACHES.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-bright.png",
+        "packName": "props-authored-everyday-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 9
+      },
+      "geometry": {
+        "x": 2,
+        "y": 8,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "cb7da50bbe1593208121e59af98b24a238559666468a826c252bc560d639080d"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:PEPPERS_HOT",
+      "prefabName": "PEPPERS_HOT",
+      "namespace": "authored-everyday-bright",
+      "displayName": "Hot Peppers",
+      "presentationCategory": "mt-food",
+      "tags": [
+        "mt-food"
+      ],
+      "imagePath": "props/authored-everyday-bright/PEPPERS_HOT.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-bright.png",
+        "packName": "props-authored-everyday-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 9
+      },
+      "geometry": {
+        "x": 3,
+        "y": 8,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "19df82dea79cf8487b03e02e04cf8f67ac75615b194c4cd6b5660b79641d1d94"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:PRODUCE_CRATE_BANANAS_GREEN",
+      "prefabName": "PRODUCE_CRATE_BANANAS_GREEN",
+      "namespace": "authored-everyday-bright",
+      "displayName": "Crate Of Green Bananas",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-everyday-bright/PRODUCE_CRATE_BANANAS_GREEN.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-bright.png",
+        "packName": "props-authored-everyday-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 9
+      },
+      "geometry": {
+        "x": 3,
+        "y": 3,
+        "width": 1,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "18d7786946917b1e5df86e704e584d99e92bae391b259e8927fbd339fac3ace7"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:PRODUCE_CRATE_BEANS",
+      "prefabName": "PRODUCE_CRATE_BEANS",
+      "namespace": "authored-everyday-bright",
+      "displayName": "Crate Of Beans",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-everyday-bright/PRODUCE_CRATE_BEANS.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-bright.png",
+        "packName": "props-authored-everyday-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 9
+      },
+      "geometry": {
+        "x": 4,
+        "y": 3,
+        "width": 1,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "f763683a6ebc4bd7628fa394c4380e4119e2404bfc288b1fa75dc06bae575cc8"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:PRODUCE_CRATE_BLUEBERRIES",
+      "prefabName": "PRODUCE_CRATE_BLUEBERRIES",
+      "namespace": "authored-everyday-bright",
+      "displayName": "Crate Of Blueberries",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-everyday-bright/PRODUCE_CRATE_BLUEBERRIES.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-bright.png",
+        "packName": "props-authored-everyday-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 9
+      },
+      "geometry": {
+        "x": 5,
+        "y": 3,
+        "width": 1,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "4b9cf2bd4e46470ffcc5301233e0cb16eec26eec147de684f5cde5a81ce04808"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:PRODUCE_CRATE_BROCCOLI",
+      "prefabName": "PRODUCE_CRATE_BROCCOLI",
+      "namespace": "authored-everyday-bright",
+      "displayName": "Crate Of Broccoli",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-everyday-bright/PRODUCE_CRATE_BROCCOLI.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-bright.png",
+        "packName": "props-authored-everyday-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 9
+      },
+      "geometry": {
+        "x": 6,
+        "y": 3,
+        "width": 1,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "c8add651ef96e7b432a667c97be0c516b676e0f245d549e734fe0c4234d072f1"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:PRODUCE_CRATE_CABBAGES_GREEN",
+      "prefabName": "PRODUCE_CRATE_CABBAGES_GREEN",
+      "namespace": "authored-everyday-bright",
+      "displayName": "Crate Of Green Cabbages",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-everyday-bright/PRODUCE_CRATE_CABBAGES_GREEN.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-bright.png",
+        "packName": "props-authored-everyday-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 9
+      },
+      "geometry": {
+        "x": 7,
+        "y": 3,
+        "width": 1,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "874f607d89745584b67a3a3ff5ed96b2dafae9f80b0344b90937fbae8180ef76"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:PRODUCE_CRATE_CABBAGES_RED",
+      "prefabName": "PRODUCE_CRATE_CABBAGES_RED",
+      "namespace": "authored-everyday-bright",
+      "displayName": "Crate Of Red Cabbages",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-everyday-bright/PRODUCE_CRATE_CABBAGES_RED.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-bright.png",
+        "packName": "props-authored-everyday-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 9
+      },
+      "geometry": {
+        "x": 8,
+        "y": 3,
+        "width": 1,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "36e45c539070386523a51384c56f2f7654615f12727efbb3f3e0c0feac86bb11"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:PRODUCE_CRATE_CUCUMBERS",
+      "prefabName": "PRODUCE_CRATE_CUCUMBERS",
+      "namespace": "authored-everyday-bright",
+      "displayName": "Crate Of Cucumbers",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-everyday-bright/PRODUCE_CRATE_CUCUMBERS.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-bright.png",
+        "packName": "props-authored-everyday-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 9
+      },
+      "geometry": {
+        "x": 9,
+        "y": 3,
+        "width": 1,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "c4e5401db8164001ef6df125c1d34cdffcac35629c9e2a408f8f7e3c8ea1fcd2"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:PRODUCE_CRATE_GOURDS",
+      "prefabName": "PRODUCE_CRATE_GOURDS",
+      "namespace": "authored-everyday-bright",
+      "displayName": "Crate Of Gourds",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-everyday-bright/PRODUCE_CRATE_GOURDS.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-bright.png",
+        "packName": "props-authored-everyday-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 9
+      },
+      "geometry": {
+        "x": 10,
+        "y": 3,
+        "width": 1,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "6d1e17362cf49943740e191007af4935a282771779fed24a5b017af20a5afed1"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:PRODUCE_CRATE_GRAPES_GREEN",
+      "prefabName": "PRODUCE_CRATE_GRAPES_GREEN",
+      "namespace": "authored-everyday-bright",
+      "displayName": "Crate Of Green Grapes",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-everyday-bright/PRODUCE_CRATE_GRAPES_GREEN.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-bright.png",
+        "packName": "props-authored-everyday-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 9
+      },
+      "geometry": {
+        "x": 11,
+        "y": 3,
+        "width": 1,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "8bb08afbdb2b0e57e292329fe3bb1c4b61a92b252d1bf2e65d89f131b1a0f563"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:PRODUCE_CRATE_GRAPES_RED",
+      "prefabName": "PRODUCE_CRATE_GRAPES_RED",
+      "namespace": "authored-everyday-bright",
+      "displayName": "Crate Of Red Grapes",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-everyday-bright/PRODUCE_CRATE_GRAPES_RED.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-bright.png",
+        "packName": "props-authored-everyday-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 9
+      },
+      "geometry": {
+        "x": 12,
+        "y": 3,
+        "width": 1,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "81c16024bc30ee04fd17cb614a4f145f2e69ce13cc7dbe2da939175fbd4b8577"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:PRODUCE_CRATE_LEEKS",
+      "prefabName": "PRODUCE_CRATE_LEEKS",
+      "namespace": "authored-everyday-bright",
+      "displayName": "Crate Of Leeks",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-everyday-bright/PRODUCE_CRATE_LEEKS.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-bright.png",
+        "packName": "props-authored-everyday-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 9
+      },
+      "geometry": {
+        "x": 13,
+        "y": 3,
+        "width": 1,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "5d50284aa1575189b549c2673e276fb8c06413e8cdd1531926d3dbf9b44641c4"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:PRODUCE_CRATE_MANGOES",
+      "prefabName": "PRODUCE_CRATE_MANGOES",
+      "namespace": "authored-everyday-bright",
+      "displayName": "Crate Of Mangoes",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-everyday-bright/PRODUCE_CRATE_MANGOES.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-bright.png",
+        "packName": "props-authored-everyday-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 9
+      },
+      "geometry": {
+        "x": 14,
+        "y": 3,
+        "width": 1,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "186076cd6f7195ae0924b83f1df7c6e55850a1ba9afe800ffcdcf13328d8b6f9"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:PRODUCE_CRATE_MELONS",
+      "prefabName": "PRODUCE_CRATE_MELONS",
+      "namespace": "authored-everyday-bright",
+      "displayName": "Crate Of Melons",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-everyday-bright/PRODUCE_CRATE_MELONS.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-bright.png",
+        "packName": "props-authored-everyday-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 9
+      },
+      "geometry": {
+        "x": 15,
+        "y": 3,
+        "width": 1,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "99456ef3ff31365bccd986bf4f745ae626285dbbc6c7cf3eec4c2f0d6f3554a2"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:PRODUCE_CRATE_PEACHES",
+      "prefabName": "PRODUCE_CRATE_PEACHES",
+      "namespace": "authored-everyday-bright",
+      "displayName": "Crate Of Peaches",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-everyday-bright/PRODUCE_CRATE_PEACHES.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-bright.png",
+        "packName": "props-authored-everyday-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 9
+      },
+      "geometry": {
+        "x": 0,
+        "y": 5,
+        "width": 1,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "183c7fd71941d2d646265a1806fc052863ae48b9c0cbd20238478e7665e30457"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:PRODUCE_CRATE_PEPPERS_HOT",
+      "prefabName": "PRODUCE_CRATE_PEPPERS_HOT",
+      "namespace": "authored-everyday-bright",
+      "displayName": "Crate Of Hot Peppers",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-everyday-bright/PRODUCE_CRATE_PEPPERS_HOT.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-bright.png",
+        "packName": "props-authored-everyday-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 9
+      },
+      "geometry": {
+        "x": 1,
+        "y": 5,
+        "width": 1,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "b96ba7ee2b89badf30c30c9446c9e38c6932002899802b9f1a499f0a0ed7f92d"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:PRODUCE_CRATE_PLUMS",
+      "prefabName": "PRODUCE_CRATE_PLUMS",
+      "namespace": "authored-everyday-bright",
+      "displayName": "Crate Of Plums",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-everyday-bright/PRODUCE_CRATE_PLUMS.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-bright.png",
+        "packName": "props-authored-everyday-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 9
+      },
+      "geometry": {
+        "x": 2,
+        "y": 5,
+        "width": 1,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "fd82375e8b0ea42e0be7f915106deb0e2022cdfcd96abc5ef9cfea78219cb6b9"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:PRODUCE_CRATE_RADISHES",
+      "prefabName": "PRODUCE_CRATE_RADISHES",
+      "namespace": "authored-everyday-bright",
+      "displayName": "Crate Of Radishes",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-everyday-bright/PRODUCE_CRATE_RADISHES.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-bright.png",
+        "packName": "props-authored-everyday-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 9
+      },
+      "geometry": {
+        "x": 3,
+        "y": 5,
+        "width": 1,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "fe726b8ee2e064f8d4427c598953817e2cf00bbed49c79077ab4e3c81ed560f7"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:PRODUCE_CRATE_SQUASH",
+      "prefabName": "PRODUCE_CRATE_SQUASH",
+      "namespace": "authored-everyday-bright",
+      "displayName": "Crate Of Squash",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-everyday-bright/PRODUCE_CRATE_SQUASH.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-bright.png",
+        "packName": "props-authored-everyday-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 9
+      },
+      "geometry": {
+        "x": 4,
+        "y": 5,
+        "width": 1,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "a05e3f2e80c727673ec9447ee2c76c2019ba64695278e3f0ee84bc00cd58af03"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:PRODUCE_CRATE_STRAWBERRIES",
+      "prefabName": "PRODUCE_CRATE_STRAWBERRIES",
+      "namespace": "authored-everyday-bright",
+      "displayName": "Crate Of Strawberries",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-everyday-bright/PRODUCE_CRATE_STRAWBERRIES.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-bright.png",
+        "packName": "props-authored-everyday-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 9
+      },
+      "geometry": {
+        "x": 5,
+        "y": 5,
+        "width": 1,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "7eeed75ba1fba345b864b956cfef91e694794dfb48105ec9fbe9109520871b2c"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:PRODUCE_CRATE_TOMATOES",
+      "prefabName": "PRODUCE_CRATE_TOMATOES",
+      "namespace": "authored-everyday-bright",
+      "displayName": "Crate Of Tomatoes",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-everyday-bright/PRODUCE_CRATE_TOMATOES.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-bright.png",
+        "packName": "props-authored-everyday-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 9
+      },
+      "geometry": {
+        "x": 6,
+        "y": 5,
+        "width": 1,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "b27d0f01cdd1f23415619a6cd82303b68cbe3ecf5ac6fde680b4f31e1367de3a"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:RADISHES",
+      "prefabName": "RADISHES",
+      "namespace": "authored-everyday-bright",
+      "displayName": "Radishes",
+      "presentationCategory": "mt-food",
+      "tags": [
+        "mt-food"
+      ],
+      "imagePath": "props/authored-everyday-bright/RADISHES.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-bright.png",
+        "packName": "props-authored-everyday-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 9
+      },
+      "geometry": {
+        "x": 4,
+        "y": 8,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "8bc5e02ad8ef448008e5c5750f18e93ec13f7ea83e9bd36b466a2630f9a8407e"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:RICE_BOWL",
+      "prefabName": "RICE_BOWL",
+      "namespace": "authored-everyday-bright",
+      "displayName": "Bowl Of Rice",
+      "presentationCategory": "mt-food",
+      "tags": [
+        "mt-food"
+      ],
+      "imagePath": "props/authored-everyday-bright/RICE_BOWL.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-bright.png",
+        "packName": "props-authored-everyday-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 9
+      },
+      "geometry": {
+        "x": 5,
+        "y": 8,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "45991d1e806781887d2cb7b0b3fcaedeb8e8bd92a99cb41a5f325dea3cea271d"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:SALAD_BOWL",
+      "prefabName": "SALAD_BOWL",
+      "namespace": "authored-everyday-bright",
+      "displayName": "Bowl Of Salad",
+      "presentationCategory": "mt-food",
+      "tags": [
+        "mt-food"
+      ],
+      "imagePath": "props/authored-everyday-bright/SALAD_BOWL.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-bright.png",
+        "packName": "props-authored-everyday-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 9
+      },
+      "geometry": {
+        "x": 6,
+        "y": 8,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "bba7f80664284f8875ed6e09a0d1c68bed3867d0f36c37af46d85946f3bf7cae"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:SAUSAGES",
+      "prefabName": "SAUSAGES",
+      "namespace": "authored-everyday-bright",
+      "displayName": "Sausages",
+      "presentationCategory": "mt-food",
+      "tags": [
+        "mt-food"
+      ],
+      "imagePath": "props/authored-everyday-bright/SAUSAGES.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-bright.png",
+        "packName": "props-authored-everyday-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 9
+      },
+      "geometry": {
+        "x": 7,
+        "y": 8,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "987cec47ed402c22c65260bc69ed46d57a205ca6b650788487fc5f33fc78d20c"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:SOUP_GREEN",
+      "prefabName": "SOUP_GREEN",
+      "namespace": "authored-everyday-bright",
+      "displayName": "Green Soup",
+      "presentationCategory": "mt-food",
+      "tags": [
+        "mt-food"
+      ],
+      "imagePath": "props/authored-everyday-bright/SOUP_GREEN.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-bright.png",
+        "packName": "props-authored-everyday-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 9
+      },
+      "geometry": {
+        "x": 8,
+        "y": 8,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "473f51219d9520131d8725f033e696d1246066a36c30354fa972fa3752d76838"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:SOUP_TOMATO",
+      "prefabName": "SOUP_TOMATO",
+      "namespace": "authored-everyday-bright",
+      "displayName": "Tomato Soup",
+      "presentationCategory": "mt-food",
+      "tags": [
+        "mt-food"
+      ],
+      "imagePath": "props/authored-everyday-bright/SOUP_TOMATO.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-bright.png",
+        "packName": "props-authored-everyday-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 9
+      },
+      "geometry": {
+        "x": 9,
+        "y": 8,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "a8df8a3a0dc07163469addb0cffb937467cecacf5e83b8d57bd75b7ab7a553eb"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:STEAK_RAW",
+      "prefabName": "STEAK_RAW",
+      "namespace": "authored-everyday-bright",
+      "displayName": "Raw Steak",
+      "presentationCategory": "mt-food",
+      "tags": [
+        "mt-food"
+      ],
+      "imagePath": "props/authored-everyday-bright/STEAK_RAW.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-bright.png",
+        "packName": "props-authored-everyday-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 9
+      },
+      "geometry": {
+        "x": 10,
+        "y": 8,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "a60a494fd1546afc85a595d7e4770f831a63223dc2214ee428d2fca154c47d10"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:STRAWBERRIES",
+      "prefabName": "STRAWBERRIES",
+      "namespace": "authored-everyday-bright",
+      "displayName": "Strawberries",
+      "presentationCategory": "mt-food",
+      "tags": [
+        "mt-food"
+      ],
+      "imagePath": "props/authored-everyday-bright/STRAWBERRIES.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-bright.png",
+        "packName": "props-authored-everyday-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 9
+      },
+      "geometry": {
+        "x": 11,
+        "y": 8,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "c6ff2e13b8fdf8f3eb95ae07d9662b1ab390fa2db2a5a5d25b15130b630021b9"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:TOMATOES",
+      "prefabName": "TOMATOES",
+      "namespace": "authored-everyday-bright",
+      "displayName": "Tomatoes",
+      "presentationCategory": "mt-food",
+      "tags": [
+        "mt-food"
+      ],
+      "imagePath": "props/authored-everyday-bright/TOMATOES.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-bright.png",
+        "packName": "props-authored-everyday-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 9
+      },
+      "geometry": {
+        "x": 12,
+        "y": 8,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "0a2f56ad0086753eac9e18ad48be67a2514247ed73933425e556e364d74c2de0"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-food:BAGUETTES",
+      "prefabName": "BAGUETTES",
+      "namespace": "authored-everyday-food",
+      "displayName": "Baguettes",
+      "presentationCategory": "mt-food",
+      "tags": [
+        "mt-food"
+      ],
+      "imagePath": "props/authored-everyday-food/BAGUETTES.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-food.png",
+        "packName": "props-authored-everyday-food",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 2
+      },
+      "geometry": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "45ba7d2cb656da73841f8926ad478a344c21cba5cf6d84b33f8f5a782b217300"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-food:BREAD_BASKET",
+      "prefabName": "BREAD_BASKET",
+      "namespace": "authored-everyday-food",
+      "displayName": "Bread Basket",
+      "presentationCategory": "mt-food",
+      "tags": [
+        "mt-food"
+      ],
+      "imagePath": "props/authored-everyday-food/BREAD_BASKET.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-food.png",
+        "packName": "props-authored-everyday-food",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 2
+      },
+      "geometry": {
+        "x": 1,
+        "y": 0,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "b226d38493fb6659a06c8c574b23cea9e9f33fe3e2d887cd935e0a3abdfe87f9"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-food:BREAD_BRAIDED",
+      "prefabName": "BREAD_BRAIDED",
+      "namespace": "authored-everyday-food",
+      "displayName": "Bread Braided",
+      "presentationCategory": "mt-food",
+      "tags": [
+        "mt-food"
+      ],
+      "imagePath": "props/authored-everyday-food/BREAD_BRAIDED.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-food.png",
+        "packName": "props-authored-everyday-food",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 2
+      },
+      "geometry": {
+        "x": 2,
+        "y": 0,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "72a6df0197a2312addc77a03357d033ea3273de5c8bcfdd3b48d1bc00e862efd"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-food:BREAD_LOAF",
+      "prefabName": "BREAD_LOAF",
+      "namespace": "authored-everyday-food",
+      "displayName": "Bread Loaf",
+      "presentationCategory": "mt-food",
+      "tags": [
+        "mt-food"
+      ],
+      "imagePath": "props/authored-everyday-food/BREAD_LOAF.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-food.png",
+        "packName": "props-authored-everyday-food",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 2
+      },
+      "geometry": {
+        "x": 3,
+        "y": 0,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "cd1a6a6a056cb9ca24bd2b9f8515882fe3f5856872cf8029a2617da437109b50"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-food:BREAD_LOAF_CUT",
+      "prefabName": "BREAD_LOAF_CUT",
+      "namespace": "authored-everyday-food",
+      "displayName": "Bread Loaf Cut",
+      "presentationCategory": "mt-food",
+      "tags": [
+        "mt-food"
+      ],
+      "imagePath": "props/authored-everyday-food/BREAD_LOAF_CUT.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-food.png",
+        "packName": "props-authored-everyday-food",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 2
+      },
+      "geometry": {
+        "x": 4,
+        "y": 0,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "6e7f21d89d04dcf5fe0d56457da0b1c93006f1d773ee73d5b7dc9a2d66d21be1"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-food:BREAD_ROLLS",
+      "prefabName": "BREAD_ROLLS",
+      "namespace": "authored-everyday-food",
+      "displayName": "Bread Rolls",
+      "presentationCategory": "mt-food",
+      "tags": [
+        "mt-food"
+      ],
+      "imagePath": "props/authored-everyday-food/BREAD_ROLLS.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-food.png",
+        "packName": "props-authored-everyday-food",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 2
+      },
+      "geometry": {
+        "x": 5,
+        "y": 0,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "7985532ec200e4fc769b83b7a7bb24303a1b5d406819ecd1e8e0a517f28f5466"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-food:BREAD_ROUND",
+      "prefabName": "BREAD_ROUND",
+      "namespace": "authored-everyday-food",
+      "displayName": "Round Bread",
+      "presentationCategory": "mt-food",
+      "tags": [
+        "mt-food"
+      ],
+      "imagePath": "props/authored-everyday-food/BREAD_ROUND.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-food.png",
+        "packName": "props-authored-everyday-food",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 2
+      },
+      "geometry": {
+        "x": 6,
+        "y": 0,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "0a06b976e82d69ad0eea11443320d34f5188a198ae3457e698425d94be422baa"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-food:BREAD_ROUND_STACK",
+      "prefabName": "BREAD_ROUND_STACK",
+      "namespace": "authored-everyday-food",
+      "displayName": "Round Breads Stacked",
+      "presentationCategory": "mt-food",
+      "tags": [
+        "mt-food"
+      ],
+      "imagePath": "props/authored-everyday-food/BREAD_ROUND_STACK.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-food.png",
+        "packName": "props-authored-everyday-food",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 2
+      },
+      "geometry": {
+        "x": 7,
+        "y": 0,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "7015862fc79f1ef1b924bdfe760fb1a41e987c6b6e0242157c91ae0843985135"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-food:BROWNIE_ON_PLATE",
+      "prefabName": "BROWNIE_ON_PLATE",
+      "namespace": "authored-everyday-food",
+      "displayName": "Brownie On Plate",
+      "presentationCategory": "mt-food",
+      "tags": [
+        "mt-food"
+      ],
+      "imagePath": "props/authored-everyday-food/BROWNIE_ON_PLATE.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-food.png",
+        "packName": "props-authored-everyday-food",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 2
+      },
+      "geometry": {
+        "x": 8,
+        "y": 0,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "9d341cbe258ed3194fd7baba9f6ef45b2eeadd44ba212a8fbfb4759ee5a24090"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-food:CHOCOLATE_CAKE",
+      "prefabName": "CHOCOLATE_CAKE",
+      "namespace": "authored-everyday-food",
+      "displayName": "Chocolate Cake",
+      "presentationCategory": "mt-food",
+      "tags": [
+        "mt-food"
+      ],
+      "imagePath": "props/authored-everyday-food/CHOCOLATE_CAKE.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-food.png",
+        "packName": "props-authored-everyday-food",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 2
+      },
+      "geometry": {
+        "x": 9,
+        "y": 0,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "9fd177b9b30441ffc8a76a0b8c026445986eb6306eb725048b358160f470bece"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-food:CROISSANTS",
+      "prefabName": "CROISSANTS",
+      "namespace": "authored-everyday-food",
+      "displayName": "Croissants",
+      "presentationCategory": "mt-food",
+      "tags": [
+        "mt-food"
+      ],
+      "imagePath": "props/authored-everyday-food/CROISSANTS.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-food.png",
+        "packName": "props-authored-everyday-food",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 2
+      },
+      "geometry": {
+        "x": 10,
+        "y": 0,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "55eedf5895842402afee8f484f9fb6d0194d4d04d0312c573c86aef3385e6a60"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-food:DONUT_CHOCOLATE",
+      "prefabName": "DONUT_CHOCOLATE",
+      "namespace": "authored-everyday-food",
+      "displayName": "Donut Chocolate",
+      "presentationCategory": "mt-food",
+      "tags": [
+        "mt-food"
+      ],
+      "imagePath": "props/authored-everyday-food/DONUT_CHOCOLATE.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-food.png",
+        "packName": "props-authored-everyday-food",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 2
+      },
+      "geometry": {
+        "x": 11,
+        "y": 0,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "f58273a73b187fac027f89e64fff213420d056c5afae9a51b305779bf45f4849"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-food:EGGS_BROWN",
+      "prefabName": "EGGS_BROWN",
+      "namespace": "authored-everyday-food",
+      "displayName": "Brown Eggs",
+      "presentationCategory": "mt-food",
+      "tags": [
+        "mt-food"
+      ],
+      "imagePath": "props/authored-everyday-food/EGGS_BROWN.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-food.png",
+        "packName": "props-authored-everyday-food",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 2
+      },
+      "geometry": {
+        "x": 12,
+        "y": 0,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "871b60574abcb4679ed0f27191cb9de7caa5331832a744d2b9987d3529b1c72d"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-food:PANCAKES",
+      "prefabName": "PANCAKES",
+      "namespace": "authored-everyday-food",
+      "displayName": "Pancakes",
+      "presentationCategory": "mt-food",
+      "tags": [
+        "mt-food"
+      ],
+      "imagePath": "props/authored-everyday-food/PANCAKES.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-food.png",
+        "packName": "props-authored-everyday-food",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 2
+      },
+      "geometry": {
+        "x": 13,
+        "y": 0,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "4edc70c150539e33d071148664932c41ef893d3bcabd5898823578c1118eaafd"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-food:PIE",
+      "prefabName": "PIE",
+      "namespace": "authored-everyday-food",
+      "displayName": "Pie",
+      "presentationCategory": "mt-food",
+      "tags": [
+        "mt-food"
+      ],
+      "imagePath": "props/authored-everyday-food/PIE.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-food.png",
+        "packName": "props-authored-everyday-food",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 2
+      },
+      "geometry": {
+        "x": 14,
+        "y": 0,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "f039b7be9f3fc4ce93bbb02909f0322f06ee2cf3a7a4f2d9fe9df7d61f01fb81"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-food:PIE_LATTICE",
+      "prefabName": "PIE_LATTICE",
+      "namespace": "authored-everyday-food",
+      "displayName": "Pie Lattice",
+      "presentationCategory": "mt-food",
+      "tags": [
+        "mt-food"
+      ],
+      "imagePath": "props/authored-everyday-food/PIE_LATTICE.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-food.png",
+        "packName": "props-authored-everyday-food",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 2
+      },
+      "geometry": {
+        "x": 15,
+        "y": 0,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "daf7a46ce0c7e5fb1bf9be569d041f3b10b5017e495b30e62a065a192b4cd61b"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-food:PINEAPPLE",
+      "prefabName": "PINEAPPLE",
+      "namespace": "authored-everyday-food",
+      "displayName": "Pineapple",
+      "presentationCategory": "mt-food",
+      "tags": [
+        "mt-food"
+      ],
+      "imagePath": "props/authored-everyday-food/PINEAPPLE.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-food.png",
+        "packName": "props-authored-everyday-food",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 2
+      },
+      "geometry": {
+        "x": 0,
+        "y": 1,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "6862cb40ed9e83e4265158d76f60d25d57b2456154af293b5008e4893476ba53"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-food:PIZZA",
+      "prefabName": "PIZZA",
+      "namespace": "authored-everyday-food",
+      "displayName": "Pizza",
+      "presentationCategory": "mt-food",
+      "tags": [
+        "mt-food"
+      ],
+      "imagePath": "props/authored-everyday-food/PIZZA.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-food.png",
+        "packName": "props-authored-everyday-food",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 2
+      },
+      "geometry": {
+        "x": 1,
+        "y": 1,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "bb10914c0bb9628942df0c155703a59aea0a038b98e250876cd825c3f6a88ab9"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-food:PRETZELS",
+      "prefabName": "PRETZELS",
+      "namespace": "authored-everyday-food",
+      "displayName": "Pretzels",
+      "presentationCategory": "mt-food",
+      "tags": [
+        "mt-food"
+      ],
+      "imagePath": "props/authored-everyday-food/PRETZELS.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-food.png",
+        "packName": "props-authored-everyday-food",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 2
+      },
+      "geometry": {
+        "x": 2,
+        "y": 1,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "c2dd41324e8e1e43a04628be355b3a63dd45a4e5699899c171b373a78da2aa70"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-food:ROAST_CHICKEN",
+      "prefabName": "ROAST_CHICKEN",
+      "namespace": "authored-everyday-food",
+      "displayName": "Roast Chicken",
+      "presentationCategory": "mt-food",
+      "tags": [
+        "mt-food"
+      ],
+      "imagePath": "props/authored-everyday-food/ROAST_CHICKEN.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-food.png",
+        "packName": "props-authored-everyday-food",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 2
+      },
+      "geometry": {
+        "x": 3,
+        "y": 1,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "0e1e9b0577a37b1b0016aeb1b268e8831543ab1a0c82394a6c26c9f91b1cc549"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-food:STEW_BOWL",
+      "prefabName": "STEW_BOWL",
+      "namespace": "authored-everyday-food",
+      "displayName": "Bowl Of Stew",
+      "presentationCategory": "mt-food",
+      "tags": [
+        "mt-food"
+      ],
+      "imagePath": "props/authored-everyday-food/STEW_BOWL.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-food.png",
+        "packName": "props-authored-everyday-food",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 2
+      },
+      "geometry": {
+        "x": 4,
+        "y": 1,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "b7c7f0a8f57851b456105ed60ad4c08f5c8af1845ad05f9040de75d8afd9dca8"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-food:WAFFLES",
+      "prefabName": "WAFFLES",
+      "namespace": "authored-everyday-food",
+      "displayName": "Waffles",
+      "presentationCategory": "mt-food",
+      "tags": [
+        "mt-food"
+      ],
+      "imagePath": "props/authored-everyday-food/WAFFLES.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-food.png",
+        "packName": "props-authored-everyday-food",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 2
+      },
+      "geometry": {
+        "x": 5,
+        "y": 1,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "f50c835579cd642cd52372b566ceee667f4df58e1441a544a536c6dd1c4bf292"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-home:BAR_STOOL_BLACK",
+      "prefabName": "BAR_STOOL_BLACK",
+      "namespace": "authored-everyday-home",
+      "displayName": "Bar Stool Black",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-everyday-home/BAR_STOOL_BLACK.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-home.png",
+        "packName": "props-authored-everyday-home",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 14
+      },
+      "geometry": {
+        "x": 15,
+        "y": 9,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 1,
+        "overheadRows": 0,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          1
+        ]
+      ],
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "de432573f052533754e796e85f777fdd4c785c4a91d333a392f35bdc4201241d"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-home:BAR_STOOL_BLUE",
+      "prefabName": "BAR_STOOL_BLUE",
+      "namespace": "authored-everyday-home",
+      "displayName": "Bar Stool Blue",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-everyday-home/BAR_STOOL_BLUE.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-home.png",
+        "packName": "props-authored-everyday-home",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 14
+      },
+      "geometry": {
+        "x": 14,
+        "y": 11,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 1,
+        "overheadRows": 0,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          1
+        ]
+      ],
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "b7de9e387b1e793d956090e023b21d0325bd8b88df8f17fa17e2d863abf5368c"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-home:BAR_STOOL_BROWN",
+      "prefabName": "BAR_STOOL_BROWN",
+      "namespace": "authored-everyday-home",
+      "displayName": "Bar Stool Brown",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-everyday-home/BAR_STOOL_BROWN.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-home.png",
+        "packName": "props-authored-everyday-home",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 14
+      },
+      "geometry": {
+        "x": 15,
+        "y": 11,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 1,
+        "overheadRows": 0,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          1
+        ]
+      ],
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "4ad27f33be9488df303f25f80625b235c14c1bfe350ac43115cd17f2dea0911e"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-home:BAR_STOOL_GRAY",
+      "prefabName": "BAR_STOOL_GRAY",
+      "namespace": "authored-everyday-home",
+      "displayName": "Bar Stool Gray",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-everyday-home/BAR_STOOL_GRAY.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-home.png",
+        "packName": "props-authored-everyday-home",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 14
+      },
+      "geometry": {
+        "x": 0,
+        "y": 12,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 1,
+        "overheadRows": 0,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          1
+        ]
+      ],
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "a3ba55fb8b00f58b8b4e916dba23aa91fa78b95afc6825949c81b73d96edac83"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-home:BAR_STOOL_GREEN",
+      "prefabName": "BAR_STOOL_GREEN",
+      "namespace": "authored-everyday-home",
+      "displayName": "Bar Stool Green",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-everyday-home/BAR_STOOL_GREEN.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-home.png",
+        "packName": "props-authored-everyday-home",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 14
+      },
+      "geometry": {
+        "x": 1,
+        "y": 12,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 1,
+        "overheadRows": 0,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          1
+        ]
+      ],
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "346b872e5e4d37302b8519a5aa3946935106f26977967841331322bb09fc862d"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-home:BAR_STOOL_WHITE",
+      "prefabName": "BAR_STOOL_WHITE",
+      "namespace": "authored-everyday-home",
+      "displayName": "Bar Stool White",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-everyday-home/BAR_STOOL_WHITE.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-home.png",
+        "packName": "props-authored-everyday-home",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 14
+      },
+      "geometry": {
+        "x": 2,
+        "y": 12,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 1,
+        "overheadRows": 0,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          1
+        ]
+      ],
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "32d3fbfa5188e7ae4958e526af2c2bb7a8d15b322250ddbb8268d6db67126b4f"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-home:BAR_STOOL_YELLOW",
+      "prefabName": "BAR_STOOL_YELLOW",
+      "namespace": "authored-everyday-home",
+      "displayName": "Bar Stool Yellow",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-everyday-home/BAR_STOOL_YELLOW.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-home.png",
+        "packName": "props-authored-everyday-home",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 14
+      },
+      "geometry": {
+        "x": 3,
+        "y": 12,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 1,
+        "overheadRows": 0,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          1
+        ]
+      ],
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "1b8b5208c0afb4103694896d53be62e67176510f235457c8caaa65472454e8f0"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-home:BASKET_LAUNDRY",
+      "prefabName": "BASKET_LAUNDRY",
+      "namespace": "authored-everyday-home",
+      "displayName": "Laundry Basket",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-everyday-home/BASKET_LAUNDRY.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-home.png",
+        "packName": "props-authored-everyday-home",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 14
+      },
+      "geometry": {
+        "x": 4,
+        "y": 12,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 1,
+        "overheadRows": 0,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          1
+        ]
+      ],
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "b7c035c2e907a2a7a4335ca9293c117642b82855044d1d9d1e86ad11e11407ff"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-home:BASKET_SHOPPING",
+      "prefabName": "BASKET_SHOPPING",
+      "namespace": "authored-everyday-home",
+      "displayName": "Shopping Basket",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-everyday-home/BASKET_SHOPPING.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-home.png",
+        "packName": "props-authored-everyday-home",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 14
+      },
+      "geometry": {
+        "x": 5,
+        "y": 12,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 1,
+        "overheadRows": 0,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          1
+        ]
+      ],
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "25258edbd742bee8121e65929eba99602dbe70ec2a9ea74e46a843eacd003a47"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-home:BED_DOUBLE_BLUE_E",
+      "prefabName": "BED_DOUBLE_BLUE_E",
+      "namespace": "authored-everyday-home",
+      "displayName": "Bed Double Blue E",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-everyday-home/BED_DOUBLE_BLUE_E.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-home.png",
+        "packName": "props-authored-everyday-home",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 14
+      },
+      "geometry": {
+        "x": 0,
+        "y": 0,
+        "width": 3,
+        "height": 3,
+        "footprintRows": 2,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 3
+        }
+      },
+      "collisionGrid": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "44f50a1047967dbfd75fd08cb44fdf7108ce751b56829b42e4254db8c14cfc85"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-home:BED_DOUBLE_BLUE_S",
+      "prefabName": "BED_DOUBLE_BLUE_S",
+      "namespace": "authored-everyday-home",
+      "displayName": "Bed Double Blue S",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-everyday-home/BED_DOUBLE_BLUE_S.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-home.png",
+        "packName": "props-authored-everyday-home",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 14
+      },
+      "geometry": {
+        "x": 12,
+        "y": 0,
+        "width": 2,
+        "height": 3,
+        "footprintRows": 2,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 2
+        }
+      },
+      "collisionGrid": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "22387a3b4fb1e972e1d2d44e3143f0d9ad4bf4da777ff653129f721ea6ba2d44"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-home:BED_DOUBLE_BLUE_W",
+      "prefabName": "BED_DOUBLE_BLUE_W",
+      "namespace": "authored-everyday-home",
+      "displayName": "Bed Double Blue W",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-everyday-home/BED_DOUBLE_BLUE_W.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-home.png",
+        "packName": "props-authored-everyday-home",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 14
+      },
+      "geometry": {
+        "x": 3,
+        "y": 0,
+        "width": 3,
+        "height": 3,
+        "footprintRows": 2,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 3
+        }
+      },
+      "collisionGrid": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "6ab4b2e1a3bf36023e17c069aa61320b80eba9277320ab018c1fe2ba2654ffbb"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-home:BED_DOUBLE_GREEN_E",
+      "prefabName": "BED_DOUBLE_GREEN_E",
+      "namespace": "authored-everyday-home",
+      "displayName": "Bed Double Green E",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-everyday-home/BED_DOUBLE_GREEN_E.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-home.png",
+        "packName": "props-authored-everyday-home",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 14
+      },
+      "geometry": {
+        "x": 6,
+        "y": 0,
+        "width": 3,
+        "height": 3,
+        "footprintRows": 2,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 3
+        }
+      },
+      "collisionGrid": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "249321a6ff4f7d9ed0e17a3ef1414039e73529d4bd690b4c0d7f2c49097ca8a0"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-home:BED_DOUBLE_GREEN_S",
+      "prefabName": "BED_DOUBLE_GREEN_S",
+      "namespace": "authored-everyday-home",
+      "displayName": "Bed Double Green S",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-everyday-home/BED_DOUBLE_GREEN_S.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-home.png",
+        "packName": "props-authored-everyday-home",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 14
+      },
+      "geometry": {
+        "x": 14,
+        "y": 0,
+        "width": 2,
+        "height": 3,
+        "footprintRows": 2,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 2
+        }
+      },
+      "collisionGrid": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "667226417d268dffcf5f1c4b190cebe5783ad50b5e08829c793bef5003743412"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-home:BED_DOUBLE_GREEN_W",
+      "prefabName": "BED_DOUBLE_GREEN_W",
+      "namespace": "authored-everyday-home",
+      "displayName": "Bed Double Green W",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-everyday-home/BED_DOUBLE_GREEN_W.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-home.png",
+        "packName": "props-authored-everyday-home",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 14
+      },
+      "geometry": {
+        "x": 9,
+        "y": 0,
+        "width": 3,
+        "height": 3,
+        "footprintRows": 2,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 3
+        }
+      },
+      "collisionGrid": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "7f2a777224b5815ca78e74769dc365848ab601051558780f7b3d282050411c36"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-home:BED_IRON_BLUE_E",
+      "prefabName": "BED_IRON_BLUE_E",
+      "namespace": "authored-everyday-home",
+      "displayName": "Bed Iron Blue E",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-everyday-home/BED_IRON_BLUE_E.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-home.png",
+        "packName": "props-authored-everyday-home",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 14
+      },
+      "geometry": {
+        "x": 1,
+        "y": 6,
+        "width": 3,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 3
+        }
+      },
+      "collisionGrid": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "26cd87a87248725ffbb72e34e2e42bcb4f06aaaac53e99a72794a6857c79e007"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-home:BED_IRON_BLUE_N",
+      "prefabName": "BED_IRON_BLUE_N",
+      "namespace": "authored-everyday-home",
+      "displayName": "Bed Iron Blue N",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-everyday-home/BED_IRON_BLUE_N.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-home.png",
+        "packName": "props-authored-everyday-home",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 14
+      },
+      "geometry": {
+        "x": 0,
+        "y": 3,
+        "width": 2,
+        "height": 3,
+        "footprintRows": 2,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 2
+        }
+      },
+      "collisionGrid": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "58ff00c6f23a191fc520dee2be212cb0d13bf80b1d8e18fefa445eda821cb44a"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-home:BED_IRON_BLUE_S",
+      "prefabName": "BED_IRON_BLUE_S",
+      "namespace": "authored-everyday-home",
+      "displayName": "Bed Iron Blue S",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-everyday-home/BED_IRON_BLUE_S.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-home.png",
+        "packName": "props-authored-everyday-home",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 14
+      },
+      "geometry": {
+        "x": 2,
+        "y": 3,
+        "width": 2,
+        "height": 3,
+        "footprintRows": 2,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 2
+        }
+      },
+      "collisionGrid": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "0349ce57e256bb5e1471335c355e3bc79fcf538ac6c8508bd36b85d9e043136e"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-home:BED_IRON_BLUE_W",
+      "prefabName": "BED_IRON_BLUE_W",
+      "namespace": "authored-everyday-home",
+      "displayName": "Bed Iron Blue W",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-everyday-home/BED_IRON_BLUE_W.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-home.png",
+        "packName": "props-authored-everyday-home",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 14
+      },
+      "geometry": {
+        "x": 4,
+        "y": 6,
+        "width": 3,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 3
+        }
+      },
+      "collisionGrid": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "8445911bdde4b662ce8042171a6ca890a93e854a440858d3da190cb3def12dc8"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-home:BED_IRON_CREAM_E",
+      "prefabName": "BED_IRON_CREAM_E",
+      "namespace": "authored-everyday-home",
+      "displayName": "Bed Iron Cream E",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-everyday-home/BED_IRON_CREAM_E.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-home.png",
+        "packName": "props-authored-everyday-home",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 14
+      },
+      "geometry": {
+        "x": 7,
+        "y": 6,
+        "width": 3,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 3
+        }
+      },
+      "collisionGrid": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "dc0a80431db31de51aa27523e7b30d642d7bb0e326c61168a860b936cd24c0e0"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-home:BED_IRON_CREAM_N",
+      "prefabName": "BED_IRON_CREAM_N",
+      "namespace": "authored-everyday-home",
+      "displayName": "Bed Iron Cream N",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-everyday-home/BED_IRON_CREAM_N.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-home.png",
+        "packName": "props-authored-everyday-home",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 14
+      },
+      "geometry": {
+        "x": 4,
+        "y": 3,
+        "width": 2,
+        "height": 3,
+        "footprintRows": 2,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 2
+        }
+      },
+      "collisionGrid": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "3fea9d5ba52096e3e2a89cad265fc13c3900c48652955f9b9818008a9f5ace2f"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-home:BED_IRON_CREAM_S",
+      "prefabName": "BED_IRON_CREAM_S",
+      "namespace": "authored-everyday-home",
+      "displayName": "Bed Iron Cream S",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-everyday-home/BED_IRON_CREAM_S.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-home.png",
+        "packName": "props-authored-everyday-home",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 14
+      },
+      "geometry": {
+        "x": 6,
+        "y": 3,
+        "width": 2,
+        "height": 3,
+        "footprintRows": 2,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 2
+        }
+      },
+      "collisionGrid": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "e886ee0a55da75424359b76cf62c4e0dced657f73311d44b403a0af3832eb887"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-home:BED_IRON_CREAM_W",
+      "prefabName": "BED_IRON_CREAM_W",
+      "namespace": "authored-everyday-home",
+      "displayName": "Bed Iron Cream W",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-everyday-home/BED_IRON_CREAM_W.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-home.png",
+        "packName": "props-authored-everyday-home",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 14
+      },
+      "geometry": {
+        "x": 10,
+        "y": 6,
+        "width": 3,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 3
+        }
+      },
+      "collisionGrid": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "afb62a99ce553caad9eae3e6b100fbfcfd813fbc588adccbbbe56a9742af4ab0"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-home:BED_IRON_GREEN_E",
+      "prefabName": "BED_IRON_GREEN_E",
+      "namespace": "authored-everyday-home",
+      "displayName": "Bed Iron Green E",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-everyday-home/BED_IRON_GREEN_E.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-home.png",
+        "packName": "props-authored-everyday-home",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 14
+      },
+      "geometry": {
+        "x": 13,
+        "y": 6,
+        "width": 3,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 3
+        }
+      },
+      "collisionGrid": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "50738c24719e5c1f1624a2fa93f512c81249941db3c28366897062a4b2a45b16"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-home:BED_IRON_GREEN_N",
+      "prefabName": "BED_IRON_GREEN_N",
+      "namespace": "authored-everyday-home",
+      "displayName": "Bed Iron Green N",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-everyday-home/BED_IRON_GREEN_N.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-home.png",
+        "packName": "props-authored-everyday-home",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 14
+      },
+      "geometry": {
+        "x": 8,
+        "y": 3,
+        "width": 2,
+        "height": 3,
+        "footprintRows": 2,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 2
+        }
+      },
+      "collisionGrid": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "2edb08bab1cba58cc182de96f9a2f0c6d62bfba47246fe46c5b3b192c954dd52"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-home:BED_IRON_GREEN_S",
+      "prefabName": "BED_IRON_GREEN_S",
+      "namespace": "authored-everyday-home",
+      "displayName": "Bed Iron Green S",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-everyday-home/BED_IRON_GREEN_S.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-home.png",
+        "packName": "props-authored-everyday-home",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 14
+      },
+      "geometry": {
+        "x": 10,
+        "y": 3,
+        "width": 2,
+        "height": 3,
+        "footprintRows": 2,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 2
+        }
+      },
+      "collisionGrid": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "761fe03a3a10bb4c58ccc67e702baf83ba362d81dd0d51a6d740eb265cf3f2b5"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-home:BED_IRON_GREEN_W",
+      "prefabName": "BED_IRON_GREEN_W",
+      "namespace": "authored-everyday-home",
+      "displayName": "Bed Iron Green W",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-everyday-home/BED_IRON_GREEN_W.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-home.png",
+        "packName": "props-authored-everyday-home",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 14
+      },
+      "geometry": {
+        "x": 0,
+        "y": 9,
+        "width": 3,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 3
+        }
+      },
+      "collisionGrid": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "d8280201d4430be86bad315d4950b9aad20c84735d7bdb304c737d8023b29c0f"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-home:BOOK",
+      "prefabName": "BOOK",
+      "namespace": "authored-everyday-home",
+      "displayName": "Book",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-everyday-home/BOOK.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-home.png",
+        "packName": "props-authored-everyday-home",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 14
+      },
+      "geometry": {
+        "x": 6,
+        "y": 12,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "a0ccc62c4f2a924bbb2b49b1d6b8eba38396a3142cfc76b4dc14cf5b27be38e2"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-home:BOUQUET_BLUE",
+      "prefabName": "BOUQUET_BLUE",
+      "namespace": "authored-everyday-home",
+      "displayName": "Bouquet Blue",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-everyday-home/BOUQUET_BLUE.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-home.png",
+        "packName": "props-authored-everyday-home",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 14
+      },
+      "geometry": {
+        "x": 7,
+        "y": 12,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "460ef0a69d4f7c34be15d1943c3af66dc26bc3a74a1591df0adeb0527f0da62f"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-home:BOUQUET_ORANGE",
+      "prefabName": "BOUQUET_ORANGE",
+      "namespace": "authored-everyday-home",
+      "displayName": "Bouquet Orange",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-everyday-home/BOUQUET_ORANGE.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-home.png",
+        "packName": "props-authored-everyday-home",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 14
+      },
+      "geometry": {
+        "x": 8,
+        "y": 12,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "36696aeaa2db6992c687ef59af61b994ba96f3b263e2abb2459cadc39a38da6a"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-home:BOWL_WHITE",
+      "prefabName": "BOWL_WHITE",
+      "namespace": "authored-everyday-home",
+      "displayName": "White Bowl",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-everyday-home/BOWL_WHITE.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-home.png",
+        "packName": "props-authored-everyday-home",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 14
+      },
+      "geometry": {
+        "x": 9,
+        "y": 12,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "acab48da81f4b0e5c3902450e9bed6ede51401050309e0f4635404c801af0cda"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-home:BOX_CARDBOARD_OPEN",
+      "prefabName": "BOX_CARDBOARD_OPEN",
+      "namespace": "authored-everyday-home",
+      "displayName": "Cardboard Box Open",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-everyday-home/BOX_CARDBOARD_OPEN.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-home.png",
+        "packName": "props-authored-everyday-home",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 14
+      },
+      "geometry": {
+        "x": 10,
+        "y": 12,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 1,
+        "overheadRows": 0,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          1
+        ]
+      ],
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "15d963fa60326f5a5fd02154df1d756beca0a3e3a3b69dd6f342bb474c57976b"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-home:CUTTING_BOARD",
+      "prefabName": "CUTTING_BOARD",
+      "namespace": "authored-everyday-home",
+      "displayName": "Cutting Board",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-everyday-home/CUTTING_BOARD.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-home.png",
+        "packName": "props-authored-everyday-home",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 14
+      },
+      "geometry": {
+        "x": 11,
+        "y": 12,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "017c70be7e439367bc32be4c043518d99f138c79e4d8880e7a13cdfcfca723e2"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-home:CUTTING_BOARD_HERBS",
+      "prefabName": "CUTTING_BOARD_HERBS",
+      "namespace": "authored-everyday-home",
+      "displayName": "Cutting Board With Herbs",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-everyday-home/CUTTING_BOARD_HERBS.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-home.png",
+        "packName": "props-authored-everyday-home",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 14
+      },
+      "geometry": {
+        "x": 12,
+        "y": 12,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "d52aad31c127b9763c927028f2ecd2a0b22d0954ec9748b6b3c68fb0d415709a"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-home:GRANDFATHER_CLOCK",
+      "prefabName": "GRANDFATHER_CLOCK",
+      "namespace": "authored-everyday-home",
+      "displayName": "Grandfather Clock",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-everyday-home/GRANDFATHER_CLOCK.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-home.png",
+        "packName": "props-authored-everyday-home",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 14
+      },
+      "geometry": {
+        "x": 14,
+        "y": 3,
+        "width": 1,
+        "height": 3,
+        "footprintRows": 1,
+        "overheadRows": 2,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "f329493133bde786f737a10eccc714fca982b0786130d2bd7b469f8efbff739a"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-home:HANGING_PANS",
+      "prefabName": "HANGING_PANS",
+      "namespace": "authored-everyday-home",
+      "displayName": "Hanging Pans",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-everyday-home/HANGING_PANS.png",
+      "class": "wall-mount",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-home.png",
+        "packName": "props-authored-everyday-home",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 14
+      },
+      "geometry": {
+        "x": 13,
+        "y": 12,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "d07993ae342c0b64d05d9f980bf6b20e13ea9f0795550fe3af59a386fea7c7ae"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-home:JARS_COLORED",
+      "prefabName": "JARS_COLORED",
+      "namespace": "authored-everyday-home",
+      "displayName": "Colored Jars",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-everyday-home/JARS_COLORED.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-home.png",
+        "packName": "props-authored-everyday-home",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 14
+      },
+      "geometry": {
+        "x": 14,
+        "y": 12,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "384807a16b2023e5edbb3a7404822d7df842f75f7ddb413a80ad6f18c48b4620"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-home:PAINTING_BLOSSOMS",
+      "prefabName": "PAINTING_BLOSSOMS",
+      "namespace": "authored-everyday-home",
+      "displayName": "Painting Blossoms",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-everyday-home/PAINTING_BLOSSOMS.png",
+      "class": "wall-mount",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-home.png",
+        "packName": "props-authored-everyday-home",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 14
+      },
+      "geometry": {
+        "x": 6,
+        "y": 11,
+        "width": 2,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 2
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "9cfcd97fc6eb6d9a2ec8bfd20421944da414b22c5d3efffe898789ceabbb8ab1"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-home:PAINTING_DESERT",
+      "prefabName": "PAINTING_DESERT",
+      "namespace": "authored-everyday-home",
+      "displayName": "Painting Desert",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-everyday-home/PAINTING_DESERT.png",
+      "class": "wall-mount",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-home.png",
+        "packName": "props-authored-everyday-home",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 14
+      },
+      "geometry": {
+        "x": 0,
+        "y": 11,
+        "width": 3,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 3
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "2c38b21ea06048b5d69ad259e55c9a58efe8f13cb6fa0244f68c7932c63027bb"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-home:PAINTING_HARBOR",
+      "prefabName": "PAINTING_HARBOR",
+      "namespace": "authored-everyday-home",
+      "displayName": "Painting Harbor",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-everyday-home/PAINTING_HARBOR.png",
+      "class": "wall-mount",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-home.png",
+        "packName": "props-authored-everyday-home",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 14
+      },
+      "geometry": {
+        "x": 8,
+        "y": 11,
+        "width": 2,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 2
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "c66bd02981f70c563c8cea8171a6a993758443fcf59f7dc7b98b1c2c092213b8"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-home:PAINTING_MOUNTAINS",
+      "prefabName": "PAINTING_MOUNTAINS",
+      "namespace": "authored-everyday-home",
+      "displayName": "Painting Mountains",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-everyday-home/PAINTING_MOUNTAINS.png",
+      "class": "wall-mount",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-home.png",
+        "packName": "props-authored-everyday-home",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 14
+      },
+      "geometry": {
+        "x": 3,
+        "y": 11,
+        "width": 3,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 3
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "2a25d0a2e056b6c7c7a514afafcb70b6e50320fc1e5e17b4e92c6c7f1aeaee7b"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-home:PAINTING_WATERFALL",
+      "prefabName": "PAINTING_WATERFALL",
+      "namespace": "authored-everyday-home",
+      "displayName": "Painting Waterfall",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-everyday-home/PAINTING_WATERFALL.png",
+      "class": "wall-mount",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-home.png",
+        "packName": "props-authored-everyday-home",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 14
+      },
+      "geometry": {
+        "x": 10,
+        "y": 11,
+        "width": 2,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 2
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "27ad9690763ce6e98cbae45f68fb7e4fe03f8bfa1906e4bd9579893cc926e31b"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-home:PLACE_SETTING_N",
+      "prefabName": "PLACE_SETTING_N",
+      "namespace": "authored-everyday-home",
+      "displayName": "Place Setting N",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-everyday-home/PLACE_SETTING_N.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-home.png",
+        "packName": "props-authored-everyday-home",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 14
+      },
+      "geometry": {
+        "x": 15,
+        "y": 12,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "cdf33caef0c2eb6c99ca08f831731440cc6a03c0a16e1cb431a0d47b330bd3c1"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-home:PLACE_SETTING_S",
+      "prefabName": "PLACE_SETTING_S",
+      "namespace": "authored-everyday-home",
+      "displayName": "Place Setting S",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-everyday-home/PLACE_SETTING_S.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-home.png",
+        "packName": "props-authored-everyday-home",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 14
+      },
+      "geometry": {
+        "x": 0,
+        "y": 13,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "468ae2f93c8fd7fdd8f2d8394da3c2b1c8ce6a536a4e017d993e34a0745762ac"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-home:PLANTER_FERN",
+      "prefabName": "PLANTER_FERN",
+      "namespace": "authored-everyday-home",
+      "displayName": "Fern In A Planter",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-everyday-home/PLANTER_FERN.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-home.png",
+        "packName": "props-authored-everyday-home",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 14
+      },
+      "geometry": {
+        "x": 12,
+        "y": 9,
+        "width": 1,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "48b74f329bc31527b33d59d8b2274a59f84a2ca469c2039d122721e73dc66463"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-home:PLANTER_TREE",
+      "prefabName": "PLANTER_TREE",
+      "namespace": "authored-everyday-home",
+      "displayName": "Small Tree In A Planter",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-everyday-home/PLANTER_TREE.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-home.png",
+        "packName": "props-authored-everyday-home",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 14
+      },
+      "geometry": {
+        "x": 15,
+        "y": 3,
+        "width": 1,
+        "height": 3,
+        "footprintRows": 1,
+        "overheadRows": 2,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "bdb0b2e85aee59b3d43098c5c589342b88361153b6027e121d76f3447d94ffaf"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-home:PLANT_POT_BLUE",
+      "prefabName": "PLANT_POT_BLUE",
+      "namespace": "authored-everyday-home",
+      "displayName": "Plant In A Blue Pot",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-everyday-home/PLANT_POT_BLUE.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-home.png",
+        "packName": "props-authored-everyday-home",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 14
+      },
+      "geometry": {
+        "x": 1,
+        "y": 13,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "da998a922ed9dbd142f30a2809a73099685d2ad1d78cd425a14620bd781e4573"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-home:PLATE_WHITE",
+      "prefabName": "PLATE_WHITE",
+      "namespace": "authored-everyday-home",
+      "displayName": "White Plate",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-everyday-home/PLATE_WHITE.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-home.png",
+        "packName": "props-authored-everyday-home",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 14
+      },
+      "geometry": {
+        "x": 2,
+        "y": 13,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "c6fd9d1c41808b31b68bc0ed5eed31683788b1df53b53f250d4e195ddf309688"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-home:POT_BLUE_WHITE_EMPTY",
+      "prefabName": "POT_BLUE_WHITE_EMPTY",
+      "namespace": "authored-everyday-home",
+      "displayName": "Blue And White Pot Empty",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-everyday-home/POT_BLUE_WHITE_EMPTY.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-home.png",
+        "packName": "props-authored-everyday-home",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 14
+      },
+      "geometry": {
+        "x": 13,
+        "y": 9,
+        "width": 1,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "2aed0b96b694b8e41fd30b3a4cd9bb600277907c5583de80c3254a2acf52646f"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-home:POT_FERN_BLUE_WHITE",
+      "prefabName": "POT_FERN_BLUE_WHITE",
+      "namespace": "authored-everyday-home",
+      "displayName": "Fern In A Blue And White Pot",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-everyday-home/POT_FERN_BLUE_WHITE.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-home.png",
+        "packName": "props-authored-everyday-home",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 14
+      },
+      "geometry": {
+        "x": 14,
+        "y": 9,
+        "width": 1,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "179f9f2d554a3ca363a39b7940953c6e1c23ca7333898996716a483843d4df93"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-home:POT_TREE_BLUE_WHITE",
+      "prefabName": "POT_TREE_BLUE_WHITE",
+      "namespace": "authored-everyday-home",
+      "displayName": "Small Tree In A Blue And White Pot",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-everyday-home/POT_TREE_BLUE_WHITE.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-home.png",
+        "packName": "props-authored-everyday-home",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 14
+      },
+      "geometry": {
+        "x": 0,
+        "y": 6,
+        "width": 1,
+        "height": 3,
+        "footprintRows": 1,
+        "overheadRows": 2,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "0f7b08e2ad8583b3a248f6316acdb65232c0c51fb3c2a3d16842788d21ca35c1"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-home:SOUP_TUREEN",
+      "prefabName": "SOUP_TUREEN",
+      "namespace": "authored-everyday-home",
+      "displayName": "Soup Tureen",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-everyday-home/SOUP_TUREEN.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-home.png",
+        "packName": "props-authored-everyday-home",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 14
+      },
+      "geometry": {
+        "x": 3,
+        "y": 13,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "d118f24e15de636505fd2b6001f9fd23de9a6ac5e6b0f4365ac9ca58490fdfcf"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-home:TABLE_LONG_BROWN",
+      "prefabName": "TABLE_LONG_BROWN",
+      "namespace": "authored-everyday-home",
+      "displayName": "Table Long Brown",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-everyday-home/TABLE_LONG_BROWN.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-home.png",
+        "packName": "props-authored-everyday-home",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 14
+      },
+      "geometry": {
+        "x": 3,
+        "y": 9,
+        "width": 3,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 3
+        }
+      },
+      "collisionGrid": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "548691d3adea85a77261078ebdbc07b6fe787446d03d5d7393a112546d21f319"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-home:TABLE_LONG_DARK",
+      "prefabName": "TABLE_LONG_DARK",
+      "namespace": "authored-everyday-home",
+      "displayName": "Table Long Dark",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-everyday-home/TABLE_LONG_DARK.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-home.png",
+        "packName": "props-authored-everyday-home",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 14
+      },
+      "geometry": {
+        "x": 6,
+        "y": 9,
+        "width": 3,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 3
+        }
+      },
+      "collisionGrid": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "d5b76fa757196741f2208d6dd2999eabf12fafc743fa62693a85d2f6f78d7457"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-home:TABLE_LONG_LIGHT",
+      "prefabName": "TABLE_LONG_LIGHT",
+      "namespace": "authored-everyday-home",
+      "displayName": "Table Long Light",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-everyday-home/TABLE_LONG_LIGHT.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-home.png",
+        "packName": "props-authored-everyday-home",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 14
+      },
+      "geometry": {
+        "x": 9,
+        "y": 9,
+        "width": 3,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 3
+        }
+      },
+      "collisionGrid": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "01ba63ea70a28406ff1b0c8c014847c1556f7009199a85c46d39b7343b65c99e"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-home:VANITY_DESK",
+      "prefabName": "VANITY_DESK",
+      "namespace": "authored-everyday-home",
+      "displayName": "Vanity Desk",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-everyday-home/VANITY_DESK.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-home.png",
+        "packName": "props-authored-everyday-home",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 14
+      },
+      "geometry": {
+        "x": 12,
+        "y": 3,
+        "width": 2,
+        "height": 3,
+        "footprintRows": 1,
+        "overheadRows": 2,
+        "footprint": {
+          "x": 0,
+          "width": 2
+        }
+      },
+      "collisionGrid": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "ccd379d47124ba6819c355517fd683e9c919e8182a91adf74602055fcc6d3fb3"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-home:WALL_MIRROR_WIDE",
+      "prefabName": "WALL_MIRROR_WIDE",
+      "namespace": "authored-everyday-home",
+      "displayName": "Wall Mirror Wide",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-everyday-home/WALL_MIRROR_WIDE.png",
+      "class": "wall-mount",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-home.png",
+        "packName": "props-authored-everyday-home",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 14
+      },
+      "geometry": {
+        "x": 12,
+        "y": 11,
+        "width": 2,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 2
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "e271d6beb9ebdfa766b0c8040f61c0e91d7ffa6f6d3ece96a7f67770fee7ba22"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-home:WINE_BOTTLE",
+      "prefabName": "WINE_BOTTLE",
+      "namespace": "authored-everyday-home",
+      "displayName": "Wine Bottle",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-everyday-home/WINE_BOTTLE.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-home.png",
+        "packName": "props-authored-everyday-home",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 14
+      },
+      "geometry": {
+        "x": 4,
+        "y": 13,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "e3320ed5aba51b7d7fa8855d7e21578c8415a401f4daeda3de0473931756bb51"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-home:WINE_GLASS",
+      "prefabName": "WINE_GLASS",
+      "namespace": "authored-everyday-home",
+      "displayName": "Wine Glass",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-everyday-home/WINE_GLASS.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-home.png",
+        "packName": "props-authored-everyday-home",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 14
+      },
+      "geometry": {
+        "x": 5,
+        "y": 13,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "8ddc890566b7b54dea2f4cb85527f120aacf00724317e97916789fbbf39c3177"
+    },
+    {
       "manifestKey": "mt:authored-lpcu-domestic:CHAIR_N",
       "prefabName": "CHAIR_N",
       "namespace": "authored-lpcu-domestic",
@@ -15246,6 +20999,318 @@
       "electedLicense": "CC-BY-SA-4.0",
       "licenseShareAlike": true,
       "sourceDigest": "dad8807a55e82e3cc7c240f5863de10a675f6f58115748ece102d80424c58fb3"
+    },
+    {
+      "manifestKey": "mt:authored-market-stalls:MARKET_STALL_BLUE",
+      "prefabName": "MARKET_STALL_BLUE",
+      "namespace": "authored-market-stalls",
+      "displayName": "Empty Market Stall Blue",
+      "presentationCategory": "mt-market",
+      "tags": [
+        "mt-market"
+      ],
+      "imagePath": "props/authored-market-stalls/MARKET_STALL_BLUE.png",
+      "class": "structure",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-market-stalls.png",
+        "packName": "props-authored-market-stalls",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 4
+      },
+      "geometry": {
+        "x": 0,
+        "y": 0,
+        "width": 2,
+        "height": 4,
+        "footprintRows": 1,
+        "overheadRows": 3,
+        "footprint": {
+          "x": 0,
+          "width": 2
+        }
+      },
+      "collisionGrid": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "fb817bdaaf50dca89dd94d37bd679b737b78ca325d1836a6ac1df4b1f1532193"
+    },
+    {
+      "manifestKey": "mt:authored-market-stalls:MARKET_STALL_BREAD",
+      "prefabName": "MARKET_STALL_BREAD",
+      "namespace": "authored-market-stalls",
+      "displayName": "Market Stall Bread And Pies",
+      "presentationCategory": "mt-market",
+      "tags": [
+        "mt-market"
+      ],
+      "imagePath": "props/authored-market-stalls/MARKET_STALL_BREAD.png",
+      "class": "structure",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-market-stalls.png",
+        "packName": "props-authored-market-stalls",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 4
+      },
+      "geometry": {
+        "x": 2,
+        "y": 0,
+        "width": 2,
+        "height": 4,
+        "footprintRows": 1,
+        "overheadRows": 3,
+        "footprint": {
+          "x": 0,
+          "width": 2
+        }
+      },
+      "collisionGrid": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "30a1003fcbff32c29ffd2500024f6d230d616b74acca2f016162c8e802fa77e5"
+    },
+    {
+      "manifestKey": "mt:authored-market-stalls:MARKET_STALL_CHEESE",
+      "prefabName": "MARKET_STALL_CHEESE",
+      "namespace": "authored-market-stalls",
+      "displayName": "Market Stall Cheese",
+      "presentationCategory": "mt-market",
+      "tags": [
+        "mt-market"
+      ],
+      "imagePath": "props/authored-market-stalls/MARKET_STALL_CHEESE.png",
+      "class": "structure",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-market-stalls.png",
+        "packName": "props-authored-market-stalls",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 4
+      },
+      "geometry": {
+        "x": 4,
+        "y": 0,
+        "width": 2,
+        "height": 4,
+        "footprintRows": 1,
+        "overheadRows": 3,
+        "footprint": {
+          "x": 0,
+          "width": 2
+        }
+      },
+      "collisionGrid": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "c921f86d718ea6bb3f00b046678706b9c90198ad600571d78e2864d6d1fbca4e"
+    },
+    {
+      "manifestKey": "mt:authored-market-stalls:MARKET_STALL_GREEN",
+      "prefabName": "MARKET_STALL_GREEN",
+      "namespace": "authored-market-stalls",
+      "displayName": "Empty Market Stall Green",
+      "presentationCategory": "mt-market",
+      "tags": [
+        "mt-market"
+      ],
+      "imagePath": "props/authored-market-stalls/MARKET_STALL_GREEN.png",
+      "class": "structure",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-market-stalls.png",
+        "packName": "props-authored-market-stalls",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 4
+      },
+      "geometry": {
+        "x": 6,
+        "y": 0,
+        "width": 2,
+        "height": 4,
+        "footprintRows": 1,
+        "overheadRows": 3,
+        "footprint": {
+          "x": 0,
+          "width": 2
+        }
+      },
+      "collisionGrid": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "a26ebcd2d7d4db519642b36ff160001e9b7bfefed8d2067ba00fae1da5ca9b95"
+    },
+    {
+      "manifestKey": "mt:authored-market-stalls:MARKET_STALL_PRODUCE",
+      "prefabName": "MARKET_STALL_PRODUCE",
+      "namespace": "authored-market-stalls",
+      "displayName": "Market Stall Fruit And Vegetables",
+      "presentationCategory": "mt-market",
+      "tags": [
+        "mt-market"
+      ],
+      "imagePath": "props/authored-market-stalls/MARKET_STALL_PRODUCE.png",
+      "class": "structure",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-market-stalls.png",
+        "packName": "props-authored-market-stalls",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 4
+      },
+      "geometry": {
+        "x": 8,
+        "y": 0,
+        "width": 2,
+        "height": 4,
+        "footprintRows": 1,
+        "overheadRows": 3,
+        "footprint": {
+          "x": 0,
+          "width": 2
+        }
+      },
+      "collisionGrid": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "8252435ef92f6fcfbc35fcaad01c18219d97fcc8eafae57735b2ac2d65db178b"
+    },
+    {
+      "manifestKey": "mt:authored-market-stalls:MARKET_STALL_RED",
+      "prefabName": "MARKET_STALL_RED",
+      "namespace": "authored-market-stalls",
+      "displayName": "Empty Market Stall Red",
+      "presentationCategory": "mt-market",
+      "tags": [
+        "mt-market"
+      ],
+      "imagePath": "props/authored-market-stalls/MARKET_STALL_RED.png",
+      "class": "structure",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-market-stalls.png",
+        "packName": "props-authored-market-stalls",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 4
+      },
+      "geometry": {
+        "x": 10,
+        "y": 0,
+        "width": 2,
+        "height": 4,
+        "footprintRows": 1,
+        "overheadRows": 3,
+        "footprint": {
+          "x": 0,
+          "width": 2
+        }
+      },
+      "collisionGrid": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "20eeb27acbe402cbcb7c18d390c672ddcc6162ed3785f5d54d73e8e7bbe58fc2"
     },
     {
       "manifestKey": "mt:authored-revised-seats-lights:ARMCHAIR_BROWN_E",

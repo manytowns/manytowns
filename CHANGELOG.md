@@ -64,6 +64,13 @@ What changed for people who play or run a game, newest first.
 - `WA.camera.panBy(dx, dy)` moves the view at once by a distance on the map, so a page can let people drag it. See
   "Looking around" in `docs/a-game.md`.
 
+- **Food, beds and everyday things in every town**, 147 pieces: bread, pies, warm meals, fruit and vegetables loose and in
+  crates, meat, fish and cheese; double and single beds, bar stools, a grandfather clock, planters, bouquets, pictures,
+  mirrors and what lies on a table. They are out of LPC Revised by Eliza Wyatt and others. Food has a shelf of its own,
+  "Food & Meals".
+- **Market stalls with cloth roofs**, six of them: bread, fruit and vegetables, cheese, and empty ones in red, green and
+  blue to set your own goods out on.
+
 ### Changed
 
 - **To update:** a game with its own copy of `infra/authentik/blueprints/app-forward-auth.yaml` adds
@@ -86,6 +93,15 @@ What changed for people who play or run a game, newest first.
   "Pale boulder with pebbles", and "Fungus or vine A" is "Water lilies pink". The map maker, the list of props and homes
   find them by these words, and the map maker and the list also by the old ones. Maps stay as they are. A name that staff
   gave a prop stays.
+- **For a game with props of its own:** a prop can't have the name of one of the engine's, and there are 153 new ones, such as
+  `PIE`, `BOOK` and `PIZZA`. The build says which name is taken; give yours another. The same goes for a category called
+  `mt-food`.
+- The new props are drafts in the list of props of a town that runs already, until staff publish them. The map maker has
+  them at once.
+- **The market in the starter town has stalls with cloth roofs and goods on them**, where an empty stall and one on wheels
+  stood. A town that runs already keeps its map as staff left it. To have the new market there, open the town on the
+  Maps page, take the two old stalls and the shelf away, put the new pieces in their place, and press "Put it in the
+  game".
 
 ### Fixed
 

@@ -1,7 +1,7 @@
 import { relative, sep } from "node:path";
 import { catalogEntry, folderForSourcePath } from "../../packs/catalog.ts";
 import { PROP_DISPLAY_NAMES } from "../../packs/prop-display-names.ts";
-import { ENGINE_PROPS, PROP_PACKS, PROP_SEMANTICS } from "../../packs/prop-prefabs.ts";
+import { ENGINE_PROP_PACKS, ENGINE_PROPS, PROP_SEMANTICS } from "../../packs/prop-prefabs.ts";
 import type { ProcessedPack } from "../../packs/types.ts";
 import type { LicenseId } from "../../packs/catalog/schema.ts";
 import type { Prefab } from "../builder.ts";
@@ -558,7 +558,7 @@ export function assertWorldPropManifestHealthy(
 
 /** The engine's complete manifest, whatever game is in. Reads no licensed image bytes. */
 export const buildWorldPropAssetManifest = (): WorldPropAssetManifestV1 =>
-  manifestOf(ENGINE_PROPS, PROP_PACKS, PROP_SEMANTICS);
+  manifestOf(ENGINE_PROPS, ENGINE_PROP_PACKS, PROP_SEMANTICS);
 
 /** The manifest of the game's own props, or of its setting's, once they are put in (setGameProps). */
 export function buildGamePropAssetManifest(layer = gameProps()): WorldPropAssetManifestV1 {

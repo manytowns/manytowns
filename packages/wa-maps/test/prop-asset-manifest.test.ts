@@ -41,13 +41,21 @@ const HOME_STATES_ITEM_COUNT = 133;
 // The bunker and the workshop, in three states as well (2026-12-27).
 const SHELTER_NAMESPACE = "authored-drawn-shelter";
 const SHELTER_ITEM_COUNT = 84;
+// Food, beds and everyday things out of LPC Revised (2026-12-28), on three sheets.
+const EVERYDAY = "authored-everyday-";
+const EVERYDAY_ITEM_COUNT = 147;
+// Market stalls with cloth roofs (2026-12-28).
+const MARKET_STALLS = "authored-market-stalls";
+const MARKET_STALL_COUNT = 6;
 const COUNTED_ITEM_COUNT =
   BASELINE_ITEM_COUNT +
   HOME_FURNISHING_ITEM_COUNT +
   SECOND_CUT_OUTDOOR_ITEM_COUNT +
   THIRD_CUT_ITEM_COUNT +
   HOME_STATES_ITEM_COUNT +
-  SHELTER_ITEM_COUNT;
+  SHELTER_ITEM_COUNT +
+  EVERYDAY_ITEM_COUNT +
+  MARKET_STALL_COUNT;
 const HOME_FURNISHING_TAG = "mt-home-furnishing";
 const EXPECTED_HOME_FURNISHING_PREFABS = [
   "BED_SINGLE_BROWN_HORIZONTAL",
@@ -202,7 +210,12 @@ function isHomeState(item: WorldPropAssetManifestItemV1): boolean {
 
 /** One of the home pieces the game had before they came in three states. */
 function isHomeFurnishing(item: WorldPropAssetManifestItemV1): boolean {
-  return !isHomeState(item) && item.tags.length === 1 && item.tags[0] === HOME_FURNISHING_TAG;
+  return (
+    !isHomeState(item) &&
+    !item.namespace.startsWith(EVERYDAY) &&
+    item.tags.length === 1 &&
+    item.tags[0] === HOME_FURNISHING_TAG
+  );
 }
 
 /** One of the props the editor's collection held before any set was added. */
@@ -212,7 +225,9 @@ function isOriginal(item: WorldPropAssetManifestItemV1): boolean {
     !isHomeState(item) &&
     item.namespace !== SECOND_CUT_NAMESPACE &&
     item.namespace !== THIRD_CUT_NAMESPACE &&
-    !item.namespace.startsWith(DRAWN)
+    !item.namespace.startsWith(DRAWN) &&
+    !item.namespace.startsWith(EVERYDAY) &&
+    item.namespace !== MARKET_STALLS
   );
 }
 
@@ -273,8 +288,8 @@ describe("world prop asset manifest", () => {
     });
     expect(new Set(ids).size).toBe(manifest.itemCount);
     const packs = new Set(manifest.items.map((item) => item.sourceAtlas.packName));
-    expect([...packs].filter((name) => !name.startsWith(`props-${DRAWN}`))).toHaveLength(28);
-    expect(new Set(manifest.items.map((item) => item.presentationCategory)).size).toBe(57);
+    expect([...packs].filter((name) => !name.startsWith(`props-${DRAWN}`))).toHaveLength(32);
+    expect(new Set(manifest.items.map((item) => item.presentationCategory)).size).toBe(58);
     expect(homeFurnishings).toHaveLength(HOME_FURNISHING_ITEM_COUNT);
     expect(originalItems).toHaveLength(BASELINE_ITEM_COUNT);
     expect(secondCut).toHaveLength(SECOND_CUT_ITEM_COUNT);
@@ -297,6 +312,16 @@ describe("world prop asset manifest", () => {
     );
     expect(drawn.some(isHomeFurnishing)).toBe(false);
     expect(drawn.filter((item) => !setsBefore.has(item.presentationCategory))).toEqual([]);
+    // The everyday set adds one set to the editor: food.
+    const everyday = manifest.items.filter((item) => item.namespace.startsWith(EVERYDAY));
+    expect(everyday).toHaveLength(EVERYDAY_ITEM_COUNT);
+    expect(new Set(everyday.map((item) => item.presentationCategory))).toEqual(
+      new Set([HOME_FURNISHING_TAG, "mt-food"]),
+    );
+    // The stalls are filed with the market's other pieces.
+    const stalls = manifest.items.filter((item) => item.namespace === MARKET_STALLS);
+    expect(stalls).toHaveLength(MARKET_STALL_COUNT);
+    expect(stalls.filter((item) => !setsBefore.has(item.presentationCategory))).toEqual([]);
     const homeStates = manifest.items.filter(isHomeState);
     expect(homeStates).toHaveLength(HOME_STATES_ITEM_COUNT);
     expect(homeStates.filter((item) => !setsBefore.has(item.presentationCategory))).toEqual([]);

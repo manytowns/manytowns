@@ -13150,6 +13150,5198 @@
       "approvalReviewedAt": "2026-12-27T05:41:25+00:00",
       "updatedAt": "2026-12-27T05:41:25+00:00"
     },
+    "AUTHORED_EVERYDAY_BRIGHT_R00C00_001": {
+      "source": "authored-everyday-bright",
+      "sourceSha256": "41064fd55365d6081f641c5899c5072b182c5768366794dca82255bf8309769c",
+      "candidateSha256": "faf1f4567a69710956aa177f78d7e86a13fcddda37c1c930c1f7b978efe2b70c",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "BED_DOUBLE_RUST_E",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 3,
+        "rows": 2
+      },
+      "selectionSha256": "94b6e1073fdbfee61a2873f6310131a2b025946ea13a9409d0d54b0071ef337f",
+      "approvalConfigSha256": "0997c3986d7c7950890b48c6629ed99eb4c9bd98faec1312aec404b9c9172631",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_BRIGHT_R00C03_002": {
+      "source": "authored-everyday-bright",
+      "sourceSha256": "41064fd55365d6081f641c5899c5072b182c5768366794dca82255bf8309769c",
+      "candidateSha256": "bf794ff4291fc3f572ac5e69f5fbd59e81abbe2466f1cc13e131dd30c90fe3ee",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "BED_DOUBLE_RUST_S",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 2,
+        "rows": 2
+      },
+      "selectionSha256": "d4691af074778d1294e44417482ae9a44b79328cee490d8bf1bf9bf216e23963",
+      "approvalConfigSha256": "55776b0e0aedc2db96fdea0530c4c0f10c2774629a65420149e29eb87844df12",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_BRIGHT_R00C05_003": {
+      "source": "authored-everyday-bright",
+      "sourceSha256": "41064fd55365d6081f641c5899c5072b182c5768366794dca82255bf8309769c",
+      "candidateSha256": "5ea359d3de961fc33d9d5c6523508ae1b7bf48f617f4169e4a919ee08c3992b2",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "BED_DOUBLE_RUST_W",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 3,
+        "rows": 2
+      },
+      "selectionSha256": "9a1b7a3adeead11acbd3b2690bce7978266478967911ec463ca50a6627238636",
+      "approvalConfigSha256": "f766e3a78cd64af5c0820a3a175c1d1a8361511bfa05f0e02ef866d2ce7459b7",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_BRIGHT_R00C08_004": {
+      "source": "authored-everyday-bright",
+      "sourceSha256": "41064fd55365d6081f641c5899c5072b182c5768366794dca82255bf8309769c",
+      "candidateSha256": "239ef9f772bae7872fb1aa229f450c04731a15b9439b56e50004c629ce2999d1",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "BED_IRON_RUST_N",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 2,
+        "rows": 2
+      },
+      "selectionSha256": "d7827a72953dc8d1796eaf2d7b9ecf59ee4af755319c2e902ed1242162f940f5",
+      "approvalConfigSha256": "c752fe87a1f14de6bc2b1e93f5d162c7e1468af2ca2550745005250fd1fcc5de",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_BRIGHT_R00C10_005": {
+      "source": "authored-everyday-bright",
+      "sourceSha256": "41064fd55365d6081f641c5899c5072b182c5768366794dca82255bf8309769c",
+      "candidateSha256": "33e6fa1f2e9f667c82d0883d3f30bba6994b603bf86154fe0141bfb981a81a09",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "BED_IRON_RUST_S",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 2,
+        "rows": 2
+      },
+      "selectionSha256": "683a877eeee59b57e3e5f0ba702d074515a6b56722abe21bd897fa1fcdf2b74b",
+      "approvalConfigSha256": "d3e082ee3475892e7481faf3d535d3a560f8827b8b16f19b52cb3b09c60353f6",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_BRIGHT_R00C12_006": {
+      "source": "authored-everyday-bright",
+      "sourceSha256": "41064fd55365d6081f641c5899c5072b182c5768366794dca82255bf8309769c",
+      "candidateSha256": "eb54b2c2605b9e55a289d3e08529d13cde3f7341701e1f5dc117fbb22ad33537",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "BED_IRON_RUST_E",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 3,
+        "rows": 1
+      },
+      "selectionSha256": "7cf68339b3473bb2365acf8b8a8a0a25040aa92a60c97ef827adda235c861cbe",
+      "approvalConfigSha256": "6c57789fead2f48132a6763bff7a1fbc581357c15ab1f62f2d2b6093279de953",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_BRIGHT_R03C00_007": {
+      "source": "authored-everyday-bright",
+      "sourceSha256": "41064fd55365d6081f641c5899c5072b182c5768366794dca82255bf8309769c",
+      "candidateSha256": "acc14ad6b7c744f6be3fc22cf3e5940b93d51df26e230b790ab76bf21f5cc97a",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "BED_IRON_RUST_W",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 3,
+        "rows": 1
+      },
+      "selectionSha256": "5def25d3ee9761c1fc4e4f21cb6a425f133f136996915025fc0091b1e5e749dc",
+      "approvalConfigSha256": "3fa4609e1ed0f37efe1f0bec9d2a826e6e75f9a9945b7ec1566526c6c7ed8c01",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_BRIGHT_R03C03_008": {
+      "source": "authored-everyday-bright",
+      "sourceSha256": "41064fd55365d6081f641c5899c5072b182c5768366794dca82255bf8309769c",
+      "candidateSha256": "6acc8f3d55a59d92acf0efe892fec15f44651f514361227e317cdea731aa5216",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "PAINTING_POPPIES",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "wall-mount",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "wall"
+      ],
+      "placementAnchors": [
+        "structure"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "d8063c482c67be74ccec2660656ee905e28bcb6a7bef31f14d3bb59a368cda9d",
+      "approvalConfigSha256": "4c14b153de7fcc2874a8ae5db4bf68049c4760b66e2f987ad0f02f84bf78634c",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_BRIGHT_R03C04_009": {
+      "source": "authored-everyday-bright",
+      "sourceSha256": "41064fd55365d6081f641c5899c5072b182c5768366794dca82255bf8309769c",
+      "candidateSha256": "4059582874356a485340a96afad00380232c2e7b2709c3fa5289aa5728aeb6c4",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "PRODUCE_CRATE_BANANAS_GREEN",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing",
+        "produce"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 1,
+        "rows": 1
+      },
+      "selectionSha256": "22d0d3876b6674d41067151eec2bef54409d75774b11792f322ac2306897f6d3",
+      "approvalConfigSha256": "20df466ed1acdfbea289dc3bd4442a4cd7059efce415d4a0eda586dc29bc5132",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_BRIGHT_R03C05_010": {
+      "source": "authored-everyday-bright",
+      "sourceSha256": "41064fd55365d6081f641c5899c5072b182c5768366794dca82255bf8309769c",
+      "candidateSha256": "ffe3e57ee7af26c9229bf0faa0419de23eae0c1183bf0a6c3d65ed835fc4eeb0",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "PRODUCE_CRATE_BEANS",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing",
+        "produce"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 1,
+        "rows": 1
+      },
+      "selectionSha256": "d1a7e008784a495a4b53cb90823914c6a9e012835d91c3676974722eda868562",
+      "approvalConfigSha256": "07836a1e2afe272b1b9b753a0af5ae93ae3c6359ae28ccf2b44ee7f61863e811",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_BRIGHT_R03C06_011": {
+      "source": "authored-everyday-bright",
+      "sourceSha256": "41064fd55365d6081f641c5899c5072b182c5768366794dca82255bf8309769c",
+      "candidateSha256": "1b49a13d8f72c2aad9b2efffbbd4f47595e1ffa935849868c47cc1a3a8b0acd1",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "PRODUCE_CRATE_BLUEBERRIES",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing",
+        "produce"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 1,
+        "rows": 1
+      },
+      "selectionSha256": "4f15a71aaf3bf5b1ec2e1c7dcbe1c1c7d81bc494f6731e139c174eed61ee1c0c",
+      "approvalConfigSha256": "bb00ff88a35962e2b127f82a81d9bdef01f22b0cd7cc26f26702f0c358d8463b",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_BRIGHT_R03C07_012": {
+      "source": "authored-everyday-bright",
+      "sourceSha256": "41064fd55365d6081f641c5899c5072b182c5768366794dca82255bf8309769c",
+      "candidateSha256": "f7510f52b8eaf4cab1013bcca6eb650b2f8163ba5fed21d8348456c2a5c2fef6",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "PRODUCE_CRATE_BROCCOLI",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing",
+        "produce"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 1,
+        "rows": 1
+      },
+      "selectionSha256": "6c2cbdf6e764c8446fd39a9d41171d6c565f05ccee8e50ca9a9204fc588bc10d",
+      "approvalConfigSha256": "a24bc4b4cde88f9f225aab014a81b07bcad392da78aaa88aa18d1accca8800e3",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_BRIGHT_R03C08_013": {
+      "source": "authored-everyday-bright",
+      "sourceSha256": "41064fd55365d6081f641c5899c5072b182c5768366794dca82255bf8309769c",
+      "candidateSha256": "4f301c2b643101c3c595474eec431a1e0e88d529d72ecd5e6860a316e38be69b",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "PRODUCE_CRATE_CABBAGES_GREEN",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing",
+        "produce"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 1,
+        "rows": 1
+      },
+      "selectionSha256": "bb7b2c577146ba344ea95281936c67fdb2ed9b40838f709c920e714d8d92c3e7",
+      "approvalConfigSha256": "ee7135b7a0fbe6ac832c00ed1ff8a3516f8f999cf3fc7a734476cb2faafe9765",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_BRIGHT_R03C09_014": {
+      "source": "authored-everyday-bright",
+      "sourceSha256": "41064fd55365d6081f641c5899c5072b182c5768366794dca82255bf8309769c",
+      "candidateSha256": "359f9a9ba581b180702cb788b23f42435b2b37b0fae2b8372e43bd5ec1fe8f84",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "PRODUCE_CRATE_CABBAGES_RED",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing",
+        "produce"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 1,
+        "rows": 1
+      },
+      "selectionSha256": "df973d407f8a2635b9c734a165376c9323b56baa2a68dd249c249d0bbe62c2e5",
+      "approvalConfigSha256": "234237fe5b25fa31965cc5faa789f659e7449442c5c56b1768ecd10392800d89",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_BRIGHT_R03C10_015": {
+      "source": "authored-everyday-bright",
+      "sourceSha256": "41064fd55365d6081f641c5899c5072b182c5768366794dca82255bf8309769c",
+      "candidateSha256": "c134867fe28b7e5484e42153b18927d4f4ab83b5d5e954d0397148e5cb510bcc",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "PRODUCE_CRATE_CUCUMBERS",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing",
+        "produce"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 1,
+        "rows": 1
+      },
+      "selectionSha256": "d1df32d0bd5fd718cdef95c7537d1ab9897b2ad8a44faacaa4c561347661ea05",
+      "approvalConfigSha256": "02ecd95a8abdf8aaa2efb03f86f7f1f4e1e90275a9f087f0c700060132ea1775",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_BRIGHT_R03C11_016": {
+      "source": "authored-everyday-bright",
+      "sourceSha256": "41064fd55365d6081f641c5899c5072b182c5768366794dca82255bf8309769c",
+      "candidateSha256": "f06a4c83adf85e4fb412b667ac387521fcf018879284e30df481df6a1663f3df",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "PRODUCE_CRATE_GOURDS",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing",
+        "produce"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 1,
+        "rows": 1
+      },
+      "selectionSha256": "02d8084d4e98be643a5f76489da8d0be8e8fc9e8aa7cf18456b4f6e0cf6a24ea",
+      "approvalConfigSha256": "1fcafc26144efb12b4b6a0a35ecddc1866b0a1f3c938e865c91b14bf39756564",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_BRIGHT_R03C12_017": {
+      "source": "authored-everyday-bright",
+      "sourceSha256": "41064fd55365d6081f641c5899c5072b182c5768366794dca82255bf8309769c",
+      "candidateSha256": "f408f1371aee3dcc6dea61d5d995a5c23fb6c2174dc917013fb684a974575291",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "PRODUCE_CRATE_GRAPES_GREEN",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing",
+        "produce"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 1,
+        "rows": 1
+      },
+      "selectionSha256": "c258cb35eb5dfbcdf68c49e6fe9cc5e80b4925f4416eb5295fdafa1c82284ba0",
+      "approvalConfigSha256": "59c8732fa4cff3e7e59172d474b66933c246818991e97d40085af67e43f3f03d",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_BRIGHT_R03C13_018": {
+      "source": "authored-everyday-bright",
+      "sourceSha256": "41064fd55365d6081f641c5899c5072b182c5768366794dca82255bf8309769c",
+      "candidateSha256": "d46dd2df326f90ce63b0d33a90438b270be39a4a3f42e2f1e75ac92245cba3da",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "PRODUCE_CRATE_GRAPES_RED",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing",
+        "produce"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 1,
+        "rows": 1
+      },
+      "selectionSha256": "067d6a6e01b6cf8cc737cbc3465c4fca077558ca99ae93a238979fbad0b52359",
+      "approvalConfigSha256": "b34464c0a81fe0e7d4f8e6413ab70adb43c3c5c18b60a1349e813c2f38d871df",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_BRIGHT_R03C14_019": {
+      "source": "authored-everyday-bright",
+      "sourceSha256": "41064fd55365d6081f641c5899c5072b182c5768366794dca82255bf8309769c",
+      "candidateSha256": "145113e4424a0046add17954f296f0b0367a11f925a16ae6166e986efffbc512",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "PRODUCE_CRATE_LEEKS",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing",
+        "produce"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 1,
+        "rows": 1
+      },
+      "selectionSha256": "48ec6f6ec1cd476f7b90ffc1eb3f5b3de8b42d76cb0d6a140b6bda7ced8e2a68",
+      "approvalConfigSha256": "f33371923e1001ae743038cc99652813d04bee6b13198a7903c97b11caf30eda",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_BRIGHT_R03C15_020": {
+      "source": "authored-everyday-bright",
+      "sourceSha256": "41064fd55365d6081f641c5899c5072b182c5768366794dca82255bf8309769c",
+      "candidateSha256": "460acd6d16e76e5d49bebadf8599a95da9d33e58a317e32ddf2f25e3f18109b2",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "PRODUCE_CRATE_MANGOES",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing",
+        "produce"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 1,
+        "rows": 1
+      },
+      "selectionSha256": "2393794f41c497135113f129ff251c607a740deb1af87ab0684e003a08ad3d58",
+      "approvalConfigSha256": "3b839b50c24bd4eadea5bfda4915808a87c22f54c38043d4b29852ceeed72fd4",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_BRIGHT_R05C00_021": {
+      "source": "authored-everyday-bright",
+      "sourceSha256": "41064fd55365d6081f641c5899c5072b182c5768366794dca82255bf8309769c",
+      "candidateSha256": "bd4090acb8e01eff7b7ca7ba48ccc706b5e9d60f53b32b0b308172adbd0e70b8",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "PRODUCE_CRATE_MELONS",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing",
+        "produce"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 1,
+        "rows": 1
+      },
+      "selectionSha256": "07f262d783c404bfdb874ed62454f7ef007abc107ceeb3af80028ba9d5c3f84b",
+      "approvalConfigSha256": "ca898ba3faaa7825fd1d221e24519640665f3673d137c767dfb02acae4ac7fa3",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_BRIGHT_R05C01_022": {
+      "source": "authored-everyday-bright",
+      "sourceSha256": "41064fd55365d6081f641c5899c5072b182c5768366794dca82255bf8309769c",
+      "candidateSha256": "b75ab2c18acc4b20df0de370ecb3b22217aec8584484e7df50ba97169717d174",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "PRODUCE_CRATE_PEACHES",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing",
+        "produce"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 1,
+        "rows": 1
+      },
+      "selectionSha256": "1c014ba42337fad9c131aabba64cc16c693bf7b2056c5bf8bec33ce0feacfe1e",
+      "approvalConfigSha256": "163bc4873400ce6445759b2cf14662ed3799f49dd94705c35f5a1ad22399ec6c",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_BRIGHT_R05C02_023": {
+      "source": "authored-everyday-bright",
+      "sourceSha256": "41064fd55365d6081f641c5899c5072b182c5768366794dca82255bf8309769c",
+      "candidateSha256": "8ca66a50fc3afe9267101af356029aeb4873c47b8ed444ec3d3fc43b08773e5a",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "PRODUCE_CRATE_PEPPERS_HOT",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing",
+        "produce"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 1,
+        "rows": 1
+      },
+      "selectionSha256": "1da2d3eac4529486e5e8c665d5864bba824c2cddb5c60a26cee1d51d1460c318",
+      "approvalConfigSha256": "29366324dd8d22faaf5b2822fc7fb0fe173040feefb8f2480e3905e78002c153",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_BRIGHT_R05C03_024": {
+      "source": "authored-everyday-bright",
+      "sourceSha256": "41064fd55365d6081f641c5899c5072b182c5768366794dca82255bf8309769c",
+      "candidateSha256": "6c5e434cdcc032c1fa0723efce7568c25fb1cad93dfd065210ae0150802319e9",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "PRODUCE_CRATE_PLUMS",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing",
+        "produce"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 1,
+        "rows": 1
+      },
+      "selectionSha256": "325e226de13919cf7b44d83c5f63f769d3935bb4ee9c81650bd223c2bb1bf7a5",
+      "approvalConfigSha256": "92a9ca3561ac05b3f782fd795cd821c239efb37870c60a688ba24c6e8bc01f59",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_BRIGHT_R05C04_025": {
+      "source": "authored-everyday-bright",
+      "sourceSha256": "41064fd55365d6081f641c5899c5072b182c5768366794dca82255bf8309769c",
+      "candidateSha256": "7010769a4e2b6443a0a21db0a65ea29b40b85f7de355b1309bc5cf027bbb4ba6",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "PRODUCE_CRATE_RADISHES",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing",
+        "produce"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 1,
+        "rows": 1
+      },
+      "selectionSha256": "342d86fc10b1e16823353d2ab99c4065ce233d65bd890a81693cf1917a436999",
+      "approvalConfigSha256": "e3aa55f0d2b1fdb3eef1c1540662912255eee63d2ff658a2e65fb4d8b09c89d4",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_BRIGHT_R05C05_026": {
+      "source": "authored-everyday-bright",
+      "sourceSha256": "41064fd55365d6081f641c5899c5072b182c5768366794dca82255bf8309769c",
+      "candidateSha256": "b52725030545a59ac15bee9ba4260a76ede3adc1f18b626604a5aa0a57d15e80",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "PRODUCE_CRATE_SQUASH",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing",
+        "produce"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 1,
+        "rows": 1
+      },
+      "selectionSha256": "65eea750b217712f828fc6c6903280bbe964843ded5a6ee73a175a73a815ddf4",
+      "approvalConfigSha256": "c8f30be7083a46751055e90c963317080c7889a547cb8f74c14f8d7e4f9cccdd",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_BRIGHT_R05C06_027": {
+      "source": "authored-everyday-bright",
+      "sourceSha256": "41064fd55365d6081f641c5899c5072b182c5768366794dca82255bf8309769c",
+      "candidateSha256": "2b84ad834825a264af00bf87548a0861a49ac4e98cfad35f080d8591108e8412",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "PRODUCE_CRATE_STRAWBERRIES",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing",
+        "produce"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 1,
+        "rows": 1
+      },
+      "selectionSha256": "e2b89f1d61f09295c73b01f11d55b9cd1dfac04e7b9df5014c02ea8da7cd5a32",
+      "approvalConfigSha256": "c68547e63faffcb0aa45f6502b72c69a976b0e72c36a1f6dd235a396b940c2f7",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_BRIGHT_R05C07_028": {
+      "source": "authored-everyday-bright",
+      "sourceSha256": "41064fd55365d6081f641c5899c5072b182c5768366794dca82255bf8309769c",
+      "candidateSha256": "b8407c077e5622c5d476479ed8e2dc623e91a309d6496578b67dcf5be8c6e176",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "PRODUCE_CRATE_TOMATOES",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing",
+        "produce"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 1,
+        "rows": 1
+      },
+      "selectionSha256": "490b208a33cbf1963bfa9447479fff4558058c527fb6205eb0adbffd763d958d",
+      "approvalConfigSha256": "ab09b8fc308dda728ecdcc1d14e72a46b2b01bfde3ba29986cf76f24a001c354",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_BRIGHT_R05C08_029": {
+      "source": "authored-everyday-bright",
+      "sourceSha256": "41064fd55365d6081f641c5899c5072b182c5768366794dca82255bf8309769c",
+      "candidateSha256": "b2cfa2983475bdb794fb3f6a4426e747b78264c31a11711dfb90d95df6c6aaa2",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "BANANAS_GREEN",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "food",
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "38e0c8883b30b68a93efbbc755a91f78856625c5555bb60b8492fe76ac29725b",
+      "approvalConfigSha256": "d1443b5eaf63cf559ea5d90be3c2e6dd67b689e99e31105067f9c27acf55e772",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_BRIGHT_R05C09_030": {
+      "source": "authored-everyday-bright",
+      "sourceSha256": "41064fd55365d6081f641c5899c5072b182c5768366794dca82255bf8309769c",
+      "candidateSha256": "00b9e203c1dc1e4fdfea77d6c7b87e614d25ef2c0ead287f1523574f2e63b8dd",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "BAR_STOOL_RUST",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 1,
+        "rows": 1
+      },
+      "selectionSha256": "ec9df822bb4662d76253b34179a27cd9b8b19084113d859ac2a2f1aedbf42c3e",
+      "approvalConfigSha256": "8aa40e0dbd63e227edadeb7f5370ef694e6c1b83b1159da141ae7141b9b5d473",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_BRIGHT_R05C10_031": {
+      "source": "authored-everyday-bright",
+      "sourceSha256": "41064fd55365d6081f641c5899c5072b182c5768366794dca82255bf8309769c",
+      "candidateSha256": "7a587a788bf9134a9fa185a88e3cb3c3886894712406c587c2c8f95058a9d221",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "BOUQUET_PINK",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "c37f5c93daeb1087050495cba6db23559f698392bf21b98fb9d2b39e6d054cc5",
+      "approvalConfigSha256": "d10ae361a8f48a3c5f1ffc4009bcd2d7e099561638712de9110d012352f02e9a",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_BRIGHT_R05C11_032": {
+      "source": "authored-everyday-bright",
+      "sourceSha256": "41064fd55365d6081f641c5899c5072b182c5768366794dca82255bf8309769c",
+      "candidateSha256": "f9e5a90fb526afd8dbb3a41f2c31b8d9de83b2e54a04dedc40df4126c2ba2193",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "BOUQUET_RED",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "f5afd01f7efd605d4b67e3051b5ca1a7ff28f0a0ee92f1f2e186a11d83539c2e",
+      "approvalConfigSha256": "a1875124a9af1328acf9e235c4122a53698bb9da2f957b50eb4b9bd7bcd171d8",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_BRIGHT_R05C12_033": {
+      "source": "authored-everyday-bright",
+      "sourceSha256": "41064fd55365d6081f641c5899c5072b182c5768366794dca82255bf8309769c",
+      "candidateSha256": "0bd97e44ead2316e1cbcdeccc86f62ed4fcc74b315f20f66cc665c09768fb11e",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "BROCCOLI",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "food",
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "6bbafea07e0d059253b008ef6e317ce00544b9c7dbec35d56f921d3706aa0707",
+      "approvalConfigSha256": "3903f208425400ab2cbcea3c38f4a174bc5fc421068c90b9e255fa7caa0db4c6",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_BRIGHT_R05C13_034": {
+      "source": "authored-everyday-bright",
+      "sourceSha256": "41064fd55365d6081f641c5899c5072b182c5768366794dca82255bf8309769c",
+      "candidateSha256": "08e6feb76ae27e826bfd4b9afb7ec1776b053485dd88a273110ee488a7a136fb",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "BUTTER",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "food",
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "e5ffce43e96fbc5364c0cdbdd918460ace130bb0066d97df3183db483fb45082",
+      "approvalConfigSha256": "1011ee16bea98148f9b3ec5b015fc9877edf6ed64a47746c5299cd4ce6aa08a8",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_BRIGHT_R05C14_035": {
+      "source": "authored-everyday-bright",
+      "sourceSha256": "41064fd55365d6081f641c5899c5072b182c5768366794dca82255bf8309769c",
+      "candidateSha256": "b3cd4b0c4a5e9f84e5da50ba0b72a18fcc5bb0e14213ac03c80b4f5c1bfa7a3d",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "CABBAGES_GREEN",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "food",
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "893473ce24fc9db2fc1a7c4d1dd88b178054f6af4cd6c0bc8172446b6e318aef",
+      "approvalConfigSha256": "1b059356aec12caf3e8e1c2703060b9c272cdeaa21b19c8f1109a838169f3e9e",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_BRIGHT_R05C15_036": {
+      "source": "authored-everyday-bright",
+      "sourceSha256": "41064fd55365d6081f641c5899c5072b182c5768366794dca82255bf8309769c",
+      "candidateSha256": "f1c1a08546bf79e1379e4a35b882d0afbc558cc4a4935cde3df5166e5aa73f8d",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "CHEESE_WEDGE",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "food",
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "3a78169fff367ea76c3372471410a87f3d02c5882eeffacc0d637d1b0f3065fb",
+      "approvalConfigSha256": "8a4f6bfb9eef863eacec7066ff1a4fd5f8e0aa80af8fb829122d0165f0b5cb3d",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_BRIGHT_R07C00_037": {
+      "source": "authored-everyday-bright",
+      "sourceSha256": "41064fd55365d6081f641c5899c5072b182c5768366794dca82255bf8309769c",
+      "candidateSha256": "cc1d2e9e689657788d5b470f4cdd09cb7a1b128aa0af3baef5a7431cc2b3515d",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "CHEESE_WHEEL_RED",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "food",
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "5be109e5bd67805ed4da92899b2514bffb3c435956c291df141f7f5e0ff246a4",
+      "approvalConfigSha256": "2691b049d46b22e88de26d6f9592cac93ea420420c55611fb724fffedc0c6fb8",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_BRIGHT_R07C01_038": {
+      "source": "authored-everyday-bright",
+      "sourceSha256": "41064fd55365d6081f641c5899c5072b182c5768366794dca82255bf8309769c",
+      "candidateSha256": "8cf4ffb832bfcd4e7e72fabc98f1007ecd0b67a69b0897edae2065a59435d3c8",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "CHEESE_WHEEL_WHITE",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "food",
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "6a023abdb91f8da75776146a5592dea0e4269597bd7ceba368331697e03bb1d1",
+      "approvalConfigSha256": "6763793cdc73dcb318880585355635838681d82a22f99f09f05be059b7313a7c",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_BRIGHT_R07C02_039": {
+      "source": "authored-everyday-bright",
+      "sourceSha256": "41064fd55365d6081f641c5899c5072b182c5768366794dca82255bf8309769c",
+      "candidateSha256": "04c01b1f15aee64bf9d69c3530ddffd1cddc34eb3992a5a2afe86afcbecc8936",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "CHEESE_WHEEL_YELLOW_CUT",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "food",
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "5b6051d7fba45131aee64c8f3cdd66d8c0a59e0e370d76f63525800be907be6e",
+      "approvalConfigSha256": "82c5f745116eda42f6076190895b4041d6311c33ae2a0afade522c2173e1258d",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_BRIGHT_R07C03_040": {
+      "source": "authored-everyday-bright",
+      "sourceSha256": "41064fd55365d6081f641c5899c5072b182c5768366794dca82255bf8309769c",
+      "candidateSha256": "9a8adf71ab7f6d9c967f5e1d91644a07bb2deaacc27d558f49d4e9d7a9f525ce",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "CRAB",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "food",
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "f83c98bc2c36aceb8b6d9b248f46235ea223ebb45dab1c42d367848591c68947",
+      "approvalConfigSha256": "353bca8209c7ab61d6a05831228423fe834313ed3ee66acacd8c86acb82c265a",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_BRIGHT_R07C04_041": {
+      "source": "authored-everyday-bright",
+      "sourceSha256": "41064fd55365d6081f641c5899c5072b182c5768366794dca82255bf8309769c",
+      "candidateSha256": "ac7e186407370253d858a72a0ba0273424e4e452af6106c63da99bbdbb418e97",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "DONUT_PINK",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "food",
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "8b9c3eada3852de4acb8d2a9a631da2611eeebb8a412fa594f5dfaf2e4a4f3a3",
+      "approvalConfigSha256": "bc6820c8234e955c74cde275b5c2fc88863ea4744880054f5940ca2cc23ec267",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_BRIGHT_R07C05_042": {
+      "source": "authored-everyday-bright",
+      "sourceSha256": "41064fd55365d6081f641c5899c5072b182c5768366794dca82255bf8309769c",
+      "candidateSha256": "d454f71e9c38c06ec365f4e5894b6746be5c86dcdf20f330accbd724c8392823",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "DRUMSTICKS",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "food",
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "f8aedd2f6894f51524df21cc648e60d22d30250b38742ed65ec6c0c667202181",
+      "approvalConfigSha256": "4316c226f5ff79600d5d9ba2c78fa44cb50f223fd671833bd59916d215502e52",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_BRIGHT_R07C06_043": {
+      "source": "authored-everyday-bright",
+      "sourceSha256": "41064fd55365d6081f641c5899c5072b182c5768366794dca82255bf8309769c",
+      "candidateSha256": "8eb3ac98b44a4b38068e331bb3ea64db7198aae5152d8526ad1b8c9f78d50452",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "EGGS_FRIED",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "food",
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "774f0ba875cc21a47a4c6ca5319ba1a23f1c530736d32fe3b3788836b0c929a0",
+      "approvalConfigSha256": "b17844e285a807bdc91a13508b7ba7636b771c28542cd1036f2d829470aae739",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_BRIGHT_R07C07_044": {
+      "source": "authored-everyday-bright",
+      "sourceSha256": "41064fd55365d6081f641c5899c5072b182c5768366794dca82255bf8309769c",
+      "candidateSha256": "593ed02d28126f8bb9ff5b1ceb7cae626e3ae98556acbd8a59dd5f4caf1669f2",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "EGGS_WHITE",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "food",
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "71501f465955c4d8127291999ae49086a0b1a4debe3001f47274d1435d014e2e",
+      "approvalConfigSha256": "a5e60e6b7d0ef742ff1a53f28ebb093ccd5a8975fefff8569d6f35553a220d30",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_BRIGHT_R07C08_045": {
+      "source": "authored-everyday-bright",
+      "sourceSha256": "41064fd55365d6081f641c5899c5072b182c5768366794dca82255bf8309769c",
+      "candidateSha256": "dc0911e601f0ef75a20f0b53a7fd485444fb07cab069d9742abddd339de9d768",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "FISH_BASS",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "food",
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "bce7f93f06d2883c0f476bbf8f5de8a1b00efd55c893f798e914e8ab67cc92b2",
+      "approvalConfigSha256": "7d74c37c96c618cf0f5be24caa30b4fbd53a16e4e0d8f79ad0ba978390b74454",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_BRIGHT_R07C09_046": {
+      "source": "authored-everyday-bright",
+      "sourceSha256": "41064fd55365d6081f641c5899c5072b182c5768366794dca82255bf8309769c",
+      "candidateSha256": "0c159935faa519860b676388a2f6e8c35fb76e077a1bb5a8f1bb71e85e207e35",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "FISH_HERRING",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "food",
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "bf53139936aedcd8a008dbbcffcfbf1364800d91571bb771e8009714cd53f95c",
+      "approvalConfigSha256": "c5ea8a9265d76e6ed6a7fd38c0d896afcb15337deb81477c28eb4e5353bac125",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_BRIGHT_R07C10_047": {
+      "source": "authored-everyday-bright",
+      "sourceSha256": "41064fd55365d6081f641c5899c5072b182c5768366794dca82255bf8309769c",
+      "candidateSha256": "19e9b568b4eff0336c97946ce5ebbf6b82d4b565517d9fa34fbb1e13a347b769",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "FISH_HERRING_PILE",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "food",
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "99bd43d7f84beb080af342c1ca0525742afb6ddbdcf0329de683f3689ab4d553",
+      "approvalConfigSha256": "80a3abb942ff49110f1439198fd4e942052971779874226193ee3dab0ce39698",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_BRIGHT_R07C11_048": {
+      "source": "authored-everyday-bright",
+      "sourceSha256": "41064fd55365d6081f641c5899c5072b182c5768366794dca82255bf8309769c",
+      "candidateSha256": "858b73300b8f0f6521e070ce95832c633a1296e1c44f3f4fba1c21b9dbf600d8",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "GOURDS",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "food",
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "5e52b55947a0309b728eaed1f1a3549aad40d06eb76ccc20c015b9d0c738a2a8",
+      "approvalConfigSha256": "70e0c88b970091daee0c4bda60829b59dba416488491a8f8d84cae69a8144ac4",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_BRIGHT_R07C12_049": {
+      "source": "authored-everyday-bright",
+      "sourceSha256": "41064fd55365d6081f641c5899c5072b182c5768366794dca82255bf8309769c",
+      "candidateSha256": "ea09b165ec821423abfee10bbaeec5eaeb11bafad32db79150889df7f99aabe3",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "GRAPES_GREEN",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "food",
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "6fae45847f4267ee14ce091d87addd5d1d63a3d3d297a742df7eee468a5d3f65",
+      "approvalConfigSha256": "e68e106925c6cdd77046fa6e0f7e546c8aeb9635a0bfc61888d56a69e1b5cc1d",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_BRIGHT_R07C13_050": {
+      "source": "authored-everyday-bright",
+      "sourceSha256": "41064fd55365d6081f641c5899c5072b182c5768366794dca82255bf8309769c",
+      "candidateSha256": "90388bfaf289353577c69b597a7e3e77657de857fdf9aba6a67cebeca6e720b9",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "GRAPES_RED",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "food",
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "18d55ce759e526aaa461647133c687cb6953cbd32a6af2b05acee338710b4dc4",
+      "approvalConfigSha256": "f108d25f80d69061647c71ab2fb263a44fc5c94beb4a4b186ce7e2890c662c65",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_BRIGHT_R07C14_051": {
+      "source": "authored-everyday-bright",
+      "sourceSha256": "41064fd55365d6081f641c5899c5072b182c5768366794dca82255bf8309769c",
+      "candidateSha256": "8a3085a3776da22ae4db53abf78629e8f48996b324ba9549c2428427936bdf5d",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "HAMBURGER",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "food",
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "ced494ba922b10babe55ee68b75113d59cdbbea6707886a1ec1d3566ed87bd10",
+      "approvalConfigSha256": "24b7f78a259d9c09aef5796fd7d5793d3df9092286cdc4cc72e9bb16234d8d9f",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_BRIGHT_R07C15_052": {
+      "source": "authored-everyday-bright",
+      "sourceSha256": "41064fd55365d6081f641c5899c5072b182c5768366794dca82255bf8309769c",
+      "candidateSha256": "d11eb6b284a60b9d643d9af41a1cab6f947c0cad6ee3314a3447a37d1f911d78",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "HAMS",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "food",
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "54428974556c58d13cd48741a55e966ad447ff0830e18437dfddafa976c60943",
+      "approvalConfigSha256": "11d5dbb4a504da67d32edac3a867cbbf28c2001cba86bc3eb5bdc6d9c3018dc2",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_BRIGHT_R08C00_053": {
+      "source": "authored-everyday-bright",
+      "sourceSha256": "41064fd55365d6081f641c5899c5072b182c5768366794dca82255bf8309769c",
+      "candidateSha256": "a94de5dbc32c8a1a0fd1355121407a0ee6b463426a43ce04a37ccad038cf8bc2",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "LEEKS",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "food",
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "f0a98082d05a60bf7f9349f25d6fb34fed1086af4337b163f03f7b98f5bb130f",
+      "approvalConfigSha256": "5975f6c701bdf632a8b12c42949a21485998d96bc6998e3026842b0fc0496bdb",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_BRIGHT_R08C01_054": {
+      "source": "authored-everyday-bright",
+      "sourceSha256": "41064fd55365d6081f641c5899c5072b182c5768366794dca82255bf8309769c",
+      "candidateSha256": "eba656d503075efc4399e52906ba54a6781beea7da2797098c88e268d247f421",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "LOBSTER",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "food",
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "8032666d2acc8eae980f0b670bdf7760703ba86e41b87edf4303eaf8d8336afd",
+      "approvalConfigSha256": "42347aec4214d3bef681668d296fb2275857a487318ba40fec7983051b0e0fc5",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_BRIGHT_R08C02_055": {
+      "source": "authored-everyday-bright",
+      "sourceSha256": "41064fd55365d6081f641c5899c5072b182c5768366794dca82255bf8309769c",
+      "candidateSha256": "8ec7368a828d9088fe47a6be5d6eaba255863faf3d809e626cea2202fea79885",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "MELONS",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "food",
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "91a495a9f76b562b6b068387ce86215be5f62f90ed205024985cc3f2b92f6bbe",
+      "approvalConfigSha256": "bcd0e5716be51ed01434e446892cdf9f61c4c98702b0699a2f99b96ae0f35083",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_BRIGHT_R08C03_056": {
+      "source": "authored-everyday-bright",
+      "sourceSha256": "41064fd55365d6081f641c5899c5072b182c5768366794dca82255bf8309769c",
+      "candidateSha256": "f73d658170d94fd134d37a2edd4668dcb49a5767cf7dff34d67762355a2d0247",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "PEACHES",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "food",
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "0daecd59e8756baa4b999037c86fbaa8ccc5888d91103095777321c081f3ed18",
+      "approvalConfigSha256": "b7d47b93123ecfacacac16c72ce757b5fedf243f6dfc16a57ca312d9e894b36d",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_BRIGHT_R08C04_057": {
+      "source": "authored-everyday-bright",
+      "sourceSha256": "41064fd55365d6081f641c5899c5072b182c5768366794dca82255bf8309769c",
+      "candidateSha256": "3c0e782c6e3492063ebaddfd0e7700a5c52b410b4eded634c759a5d57df96c01",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "PEPPERS_HOT",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "food",
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "55f2ab14388ac34ff5c77f38e9ed5595ec3eedb6776717d7451c6044aaef43ad",
+      "approvalConfigSha256": "64e4ac0c45da54319ca566fc5b1d57d19c64859685b59c466fc7f36c6b459ca7",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_BRIGHT_R08C05_058": {
+      "source": "authored-everyday-bright",
+      "sourceSha256": "41064fd55365d6081f641c5899c5072b182c5768366794dca82255bf8309769c",
+      "candidateSha256": "52a6b3dbdd2468b17fc62c7586e3b8540c0cad7e5607bed2349b83f17064fdfe",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "RADISHES",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "food",
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "4bb0bf7af1bb6fc13cc6c959121ca0a4fb5bf7b58709c56790595ba89aa2b878",
+      "approvalConfigSha256": "de0d8d9b61305d0e8a80e1b5356b23e962f1981b107831ae1250c65f8a2bb3aa",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_BRIGHT_R08C06_059": {
+      "source": "authored-everyday-bright",
+      "sourceSha256": "41064fd55365d6081f641c5899c5072b182c5768366794dca82255bf8309769c",
+      "candidateSha256": "bd36c2b1201f28b0eb55be82bc08b3a8a1acdc52515077db38a575af0dd51b6f",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "RICE_BOWL",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "food",
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "d2a580e67b9ad39befb8ec84118fc1f316885e4f9f8c7106552d6ae958be1cae",
+      "approvalConfigSha256": "fa9ba040712fdef8bd501de7cf5b73416c8b4debc35a8178d90090a5956d239b",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_BRIGHT_R08C07_060": {
+      "source": "authored-everyday-bright",
+      "sourceSha256": "41064fd55365d6081f641c5899c5072b182c5768366794dca82255bf8309769c",
+      "candidateSha256": "780dc7d2153c2a8f108d48cb4ef9e04ec9192cf378bbd9a9ba6b3f6a980100d7",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "SALAD_BOWL",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "food",
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "88f0bb2f5907d2b2bd809d93046ace5436990a1f9706c3da6368216d272fc740",
+      "approvalConfigSha256": "cb79f1ed3b680e40263bb7e63275d8787c08b0265a78c9562b538106663ade53",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_BRIGHT_R08C08_061": {
+      "source": "authored-everyday-bright",
+      "sourceSha256": "41064fd55365d6081f641c5899c5072b182c5768366794dca82255bf8309769c",
+      "candidateSha256": "6fbe5d0b67d9a8866217d59ce908ae2fad8a4d4b0dee76816dd829b7e7845cbb",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "SAUSAGES",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "food",
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "9c5f3bbeb2b90683ea62439cbae62a97bccecdca01e18ebecc790337221e4374",
+      "approvalConfigSha256": "a6b4e56e8c13425f6643704e479deea8e534a374f5c75acb6ae35748cbff0592",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_BRIGHT_R08C09_062": {
+      "source": "authored-everyday-bright",
+      "sourceSha256": "41064fd55365d6081f641c5899c5072b182c5768366794dca82255bf8309769c",
+      "candidateSha256": "8a5a33bb9103b51e864b16fab8f26145785c1b5509866051acfa5e136872779b",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "SOUP_GREEN",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "food",
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "533c0b330d643a75d48b285dcdd094ec1285b9c8f786ae6f0a69c8455a844aba",
+      "approvalConfigSha256": "7cf6b752dfef9a3de31d3cfc8159eeb9ff3a25a79a723f0bb07ebcc059a4f921",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_BRIGHT_R08C10_063": {
+      "source": "authored-everyday-bright",
+      "sourceSha256": "41064fd55365d6081f641c5899c5072b182c5768366794dca82255bf8309769c",
+      "candidateSha256": "8ab58ff6bd510bc60489d6eb26380aca9747eb298df5855b589ec22dbe56ac60",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "SOUP_TOMATO",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "food",
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "2a04a183ceed4418a3ee5f37a44bef36ad0e7154dce818a9c9b49c9364c81cc1",
+      "approvalConfigSha256": "64b976c03c906e3ba87e1bca86ba88de26242b04fbc64be64c437f43188c1cb7",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_BRIGHT_R08C11_064": {
+      "source": "authored-everyday-bright",
+      "sourceSha256": "41064fd55365d6081f641c5899c5072b182c5768366794dca82255bf8309769c",
+      "candidateSha256": "8c025c3307a70efa0d400bcf9a00c2f82af5811d9e93d1be580b243122be0e85",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "STEAK_RAW",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "food",
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "953f4b6531edb6714c87fc509b27257d762a7991179cfff058f1b4d20a382c50",
+      "approvalConfigSha256": "9c12af96a477bb3e914052b79cbf45dd4e005fd0b42d1973abee22e68e17d121",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_BRIGHT_R08C12_065": {
+      "source": "authored-everyday-bright",
+      "sourceSha256": "41064fd55365d6081f641c5899c5072b182c5768366794dca82255bf8309769c",
+      "candidateSha256": "1795d8afe6abc5afa7824725c49fb526f7529831a9e8ff47cdae666a375199d8",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "STRAWBERRIES",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "food",
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "ea07a1367ae696d1f1a41458c2d366e09aa901dee5c3e0dcae794683b2feffe5",
+      "approvalConfigSha256": "424aa92f76e99af3075829ebee31c2b453b9b4fd6d1660887564df509e965cea",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_BRIGHT_R08C13_066": {
+      "source": "authored-everyday-bright",
+      "sourceSha256": "41064fd55365d6081f641c5899c5072b182c5768366794dca82255bf8309769c",
+      "candidateSha256": "17879c0060c2bb3c0f9958bd0aaeea39cc372e162cb8782cb1888f23af891da5",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "TOMATOES",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "food",
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "a2360cec3eb13545eead60ac50db62a122cc302f59fb80ae7e3a949220fc69d2",
+      "approvalConfigSha256": "cf1221fd88150ed5a9f2a159a1bbc8808834149d47e0a628996857bd250370e2",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_FOOD_R00C00_001": {
+      "source": "authored-everyday-food",
+      "sourceSha256": "0c51da9b5f3d993c89e61addcea581f5187a29cad13800f14e91b865e6610365",
+      "candidateSha256": "b2ddbea105f1d46d14c9ca6912ae2a1e70e233a17649f8110472fda682604dd2",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "BAGUETTES",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "food",
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "a7776d58c42ebe93f18ff49da52c74a553056088d76be9e5fbc04a73fb974df5",
+      "approvalConfigSha256": "1bffbc731a755ef8116464b9c69c8a1205ed6a29c238db004435f62e331a93a5",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_FOOD_R00C01_002": {
+      "source": "authored-everyday-food",
+      "sourceSha256": "0c51da9b5f3d993c89e61addcea581f5187a29cad13800f14e91b865e6610365",
+      "candidateSha256": "d46e8d405bd81f54d0cb195d224d5f716204b6881f58e65082c8f53dadc328b0",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "BREAD_BASKET",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "food",
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "9fe2e2dd6d3319cc8bc7131532a5015010510f8995963e40c28e96d82cc310f6",
+      "approvalConfigSha256": "184305e1466c66ab819eea390a3517d250074650da471601070914fe4a2e1baa",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_FOOD_R00C02_003": {
+      "source": "authored-everyday-food",
+      "sourceSha256": "0c51da9b5f3d993c89e61addcea581f5187a29cad13800f14e91b865e6610365",
+      "candidateSha256": "90b612e1a5893759f83c389eed904cef7979d24a3a22973fc002f6acf85d9472",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "BREAD_BRAIDED",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "food",
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "017e069a515b357f8c9f7b73c210904d0ccdedf40f7f1c79052e92ee03a3025d",
+      "approvalConfigSha256": "ab5f253c7dcb318dfb7f10f05b34490e5ddb70d1fc4261b1eb22a3b8eccbf3a8",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_FOOD_R00C03_004": {
+      "source": "authored-everyday-food",
+      "sourceSha256": "0c51da9b5f3d993c89e61addcea581f5187a29cad13800f14e91b865e6610365",
+      "candidateSha256": "f6920e6cbdc06b7bcffd1cfe26a60692c0c00efa2da3689995971521be786c73",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "BREAD_LOAF",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "food",
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "cf1868395f948d356af7dd079e5421cba6807ce70926bb5921f8976ee0681450",
+      "approvalConfigSha256": "bb44b18b26818ca5d47d2cc6815e598b796d31eb6e89d938a4678e3768d52796",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_FOOD_R00C04_005": {
+      "source": "authored-everyday-food",
+      "sourceSha256": "0c51da9b5f3d993c89e61addcea581f5187a29cad13800f14e91b865e6610365",
+      "candidateSha256": "d401568faf522a3943c904a0840abba46c9e01e44ac568152e5da0ec35331026",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "BREAD_LOAF_CUT",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "food",
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "180ffb05ac5db658b465dd2c16717c75124f737a032523f5bdcaac95a55b3dfc",
+      "approvalConfigSha256": "4644ba9b40ab1cbd2d66c4da7dfe04d1952cf461543eae7d85fd6d2b355c84a8",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_FOOD_R00C05_006": {
+      "source": "authored-everyday-food",
+      "sourceSha256": "0c51da9b5f3d993c89e61addcea581f5187a29cad13800f14e91b865e6610365",
+      "candidateSha256": "21a076c0018c6410c774cc1e6faa8df430ebb46d0a53d799e3e0b34fd7852a1d",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "BREAD_ROLLS",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "food",
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "a98b2fe2e4d6c268b2b6a06bfdb30c9f86554b2cd42b1e7ffa4488c54e553809",
+      "approvalConfigSha256": "f9a0be32f34649704758b4ed8831f1c0cd769cd277efe89bb3aee0592108fad5",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_FOOD_R00C06_007": {
+      "source": "authored-everyday-food",
+      "sourceSha256": "0c51da9b5f3d993c89e61addcea581f5187a29cad13800f14e91b865e6610365",
+      "candidateSha256": "43f0feab4a280c47ea9cd747024f41b28214fde594ec06ee0fdd6b3d3c8c96b6",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "BREAD_ROUND",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "food",
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "6b4577a7cdec69d3dc623e628b2be396b416b8e13f29bf95b1f9687a0b87e125",
+      "approvalConfigSha256": "e888b1f0d492af43333d25363108d6b5c06de0751fc88ff335aeedd99e7ced9f",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_FOOD_R00C07_008": {
+      "source": "authored-everyday-food",
+      "sourceSha256": "0c51da9b5f3d993c89e61addcea581f5187a29cad13800f14e91b865e6610365",
+      "candidateSha256": "d6e3bc904d8f3a98b644e9f97a003d0706e5fe85e9b698a6a97bf65e5b845722",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "BREAD_ROUND_STACK",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "food",
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "e8842b8631091de0b6e3ffec6025beaae414bf97264533ac0cb7b89f0c6f9fb1",
+      "approvalConfigSha256": "6eacbf2d502f1eb24c02188885ea8cb0812db3c6aaa67f1d91e05673712143c1",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_FOOD_R00C08_009": {
+      "source": "authored-everyday-food",
+      "sourceSha256": "0c51da9b5f3d993c89e61addcea581f5187a29cad13800f14e91b865e6610365",
+      "candidateSha256": "d099bac95b36267b062f32d6ac53965374f9269ed9363c1441a40d256a63498f",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "BROWNIE_ON_PLATE",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "food",
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "5242739bfbeaab14d5bc97286a09f4a0b482a56e60a683064e2bbafae9526d8f",
+      "approvalConfigSha256": "59e32a71cad67fcd89bce9e3941ec761a008092c8eb6de535170f9cb1a86b8f3",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_FOOD_R00C09_010": {
+      "source": "authored-everyday-food",
+      "sourceSha256": "0c51da9b5f3d993c89e61addcea581f5187a29cad13800f14e91b865e6610365",
+      "candidateSha256": "eb0bbf1ad08aa6f8e154dce00202da502e9e8a9f91f4b9b02b8d7efd5ce3a5b0",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "CHOCOLATE_CAKE",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "food",
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "9120283f737b767e9d894e2bb913bcf4fc3b5cb72179464267436bb616948a4a",
+      "approvalConfigSha256": "60ca95ecd94991855f3fd23cefa3e37fc1366cb5556da71f5318b642ddee2bd6",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_FOOD_R00C10_011": {
+      "source": "authored-everyday-food",
+      "sourceSha256": "0c51da9b5f3d993c89e61addcea581f5187a29cad13800f14e91b865e6610365",
+      "candidateSha256": "ce837762020a8e1d92397971181cd779507ec75f228c8e6e3794523b0e56d0d6",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "CROISSANTS",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "food",
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "431eff90b0bb0c7f933263c20043d56ad56a03764c48e812b34b26aacad89ebc",
+      "approvalConfigSha256": "88136dbe8a26a493882282dbf0f8691f1d2ad77195d1104bd49a402f9a4931ce",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_FOOD_R00C11_012": {
+      "source": "authored-everyday-food",
+      "sourceSha256": "0c51da9b5f3d993c89e61addcea581f5187a29cad13800f14e91b865e6610365",
+      "candidateSha256": "f358db0b95ccb4a0ef7acce1ba107fb143808f10b4a385994397d6cfdb97553d",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "DONUT_CHOCOLATE",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "food",
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "4d30283e9efff2c003e5bc66da27e294a16c62d87f294a95f23f6e1532c3c6bc",
+      "approvalConfigSha256": "5fa908c1c6b58bfdea539ef4888be440d16b27a8393d6629687f124f8dc49b52",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_FOOD_R00C12_013": {
+      "source": "authored-everyday-food",
+      "sourceSha256": "0c51da9b5f3d993c89e61addcea581f5187a29cad13800f14e91b865e6610365",
+      "candidateSha256": "667eb4eaa0e78b6cc73356090b4ebf4addd6b8d7c77a27966f4388f1b0e0f278",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "EGGS_BROWN",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "food",
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "90ffa133c96666e00a36b2715289ab4015c516a2681994fceb000f13cd2d8891",
+      "approvalConfigSha256": "6bbfe164226bae68c2a204a5286c65f96d16e2adb928dfaa251201ea59174e4f",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_FOOD_R00C13_014": {
+      "source": "authored-everyday-food",
+      "sourceSha256": "0c51da9b5f3d993c89e61addcea581f5187a29cad13800f14e91b865e6610365",
+      "candidateSha256": "6c75e4bf3ee523869313dcb72c8dbb2e915dd8a65f41791ee63e1fd8ad620a1c",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "PANCAKES",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "food",
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "683dae6499297eb08001a16137dfa9914216d4ca39b8171e7ccceacba4ceb7a9",
+      "approvalConfigSha256": "13c62033445c9a866467f069ca31a0430435e3594e71773fba0c6203828fe0e7",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_FOOD_R00C14_015": {
+      "source": "authored-everyday-food",
+      "sourceSha256": "0c51da9b5f3d993c89e61addcea581f5187a29cad13800f14e91b865e6610365",
+      "candidateSha256": "196465cb03175a84b6308e11d0eb820226d81a65ca85e860d37381b21e616bc7",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "PIE",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "food",
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "bac05de82973442a93371d09c9c0072742140f8dfa2c85247384a0ae924a7369",
+      "approvalConfigSha256": "da8d9ed1f120ef0694c28971355014bc6d6a9c2da93d77b377ec4b43a553ee3b",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_FOOD_R00C15_016": {
+      "source": "authored-everyday-food",
+      "sourceSha256": "0c51da9b5f3d993c89e61addcea581f5187a29cad13800f14e91b865e6610365",
+      "candidateSha256": "983404a46fc480f515a1b79f18ac97e4d6285aef04e3d07db50da1248e784cc4",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "PIE_LATTICE",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "food",
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "1bf1b71a922bcec905cbcf837a56af4ebea14f0ee5ea3689711e5ce1ac4bcca3",
+      "approvalConfigSha256": "5a6bc7ef0c2f77f3ce3f2aa9bb2d6ff24a4d44d54544839cdbfaadd548d8d370",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_FOOD_R01C00_017": {
+      "source": "authored-everyday-food",
+      "sourceSha256": "0c51da9b5f3d993c89e61addcea581f5187a29cad13800f14e91b865e6610365",
+      "candidateSha256": "0e7e9d860ce3f9248c596b51acfdda7337ae7b83460f82ef69326f72fc945fe1",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "PINEAPPLE",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "food",
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "e028c97361e60ea195034ff336784decd3397f294b712d36af361a148702d01d",
+      "approvalConfigSha256": "460c37023ca60f357d64898cd59c82ea4b74c7182bce50e9be7eae07b308a548",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_FOOD_R01C01_018": {
+      "source": "authored-everyday-food",
+      "sourceSha256": "0c51da9b5f3d993c89e61addcea581f5187a29cad13800f14e91b865e6610365",
+      "candidateSha256": "ec1032172065a7ec70e014d722f9d9c9b1a567f961e97425aafcfcf388ae2685",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "PIZZA",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "food",
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "3811465386144a8852b950ccfac7957903714dcd0a30133730486018f9440c8b",
+      "approvalConfigSha256": "0a44aa06a49ba37a7a276bfe820816d29ecb56d7e61621cae2d4e749227d0eac",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_FOOD_R01C02_019": {
+      "source": "authored-everyday-food",
+      "sourceSha256": "0c51da9b5f3d993c89e61addcea581f5187a29cad13800f14e91b865e6610365",
+      "candidateSha256": "9e5302f9d5eae4551f6b3c5e6d5c468bf83cdbbc45015233a5be657eb01ef29e",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "PRETZELS",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "food",
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "8086cc39bfb1ece540dc6682956e7e15f0889f55177df0d96464adf82316215c",
+      "approvalConfigSha256": "935e07e41934dfa850b838ddfb607f00b774ffdc2aa1aaa6d65c52d63190e420",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_FOOD_R01C03_020": {
+      "source": "authored-everyday-food",
+      "sourceSha256": "0c51da9b5f3d993c89e61addcea581f5187a29cad13800f14e91b865e6610365",
+      "candidateSha256": "fbf40759977807b493195fd92cacc5cfe0d055be05b7f4e001a30fa980348935",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "ROAST_CHICKEN",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "food",
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "643953abfcdf48061189978fa24675e930f112c4ebacd5cd95aa972fcff72860",
+      "approvalConfigSha256": "ec4de427f1d3f8b45caf87e61f1d5522d17b95d3c0f6b61d4b30371f9315e839",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_FOOD_R01C04_021": {
+      "source": "authored-everyday-food",
+      "sourceSha256": "0c51da9b5f3d993c89e61addcea581f5187a29cad13800f14e91b865e6610365",
+      "candidateSha256": "e4b951e05382532ff876258f3bdcfba14a239120c1aecc20b44879cce38dde35",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "STEW_BOWL",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "food",
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "6cd5b366b49e41cd01603b0334f239ad69e12164b752a2dc58b62388b63c43cf",
+      "approvalConfigSha256": "3cdac8ca3a31020fe79243c202a4cb995d2dfa92fdd059d6a7893d6bc0a15b5b",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_FOOD_R01C05_022": {
+      "source": "authored-everyday-food",
+      "sourceSha256": "0c51da9b5f3d993c89e61addcea581f5187a29cad13800f14e91b865e6610365",
+      "candidateSha256": "832c3bbc7337fca031c7e1a3e5210b6408b5f2fe3289be738305fc7d7fc17960",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "WAFFLES",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "food",
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "8831db470f7491fcf8d68035f8f748aa7d4bc9add0ab758ebc0b034203dfc848",
+      "approvalConfigSha256": "0062ad16136bce1accc35fad4407f05fb98cb70e97d3b6b5a9ef2a5db6aef54e",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_HOME_R00C00_001": {
+      "source": "authored-everyday-home",
+      "sourceSha256": "de9d69eb51de304448c1370b51f9702708e0729acc67dcde61bc10c10d09f35b",
+      "candidateSha256": "faf1f4567a69710956aa177f78d7e86a13fcddda37c1c930c1f7b978efe2b70c",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "BED_DOUBLE_BLUE_E",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 3,
+        "rows": 2
+      },
+      "selectionSha256": "94b6e1073fdbfee61a2873f6310131a2b025946ea13a9409d0d54b0071ef337f",
+      "approvalConfigSha256": "41acd378e3fc73e243a31ba5bdb1f059cd14bb5af6279de9ae4381b073b7f98c",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_HOME_R00C03_002": {
+      "source": "authored-everyday-home",
+      "sourceSha256": "de9d69eb51de304448c1370b51f9702708e0729acc67dcde61bc10c10d09f35b",
+      "candidateSha256": "bf794ff4291fc3f572ac5e69f5fbd59e81abbe2466f1cc13e131dd30c90fe3ee",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "BED_DOUBLE_BLUE_S",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 2,
+        "rows": 2
+      },
+      "selectionSha256": "d4691af074778d1294e44417482ae9a44b79328cee490d8bf1bf9bf216e23963",
+      "approvalConfigSha256": "99fd797a0a8af34320cc17ac5be96b1bd65cad7763257484260f1585c91aa2c2",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_HOME_R00C05_003": {
+      "source": "authored-everyday-home",
+      "sourceSha256": "de9d69eb51de304448c1370b51f9702708e0729acc67dcde61bc10c10d09f35b",
+      "candidateSha256": "5ea359d3de961fc33d9d5c6523508ae1b7bf48f617f4169e4a919ee08c3992b2",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "BED_DOUBLE_BLUE_W",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 3,
+        "rows": 2
+      },
+      "selectionSha256": "9a1b7a3adeead11acbd3b2690bce7978266478967911ec463ca50a6627238636",
+      "approvalConfigSha256": "b2f7da7781952a8d3bf6d39605d23a39eb96ca2d34dcbe3cffca13bd8b0a8b94",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_HOME_R00C08_004": {
+      "source": "authored-everyday-home",
+      "sourceSha256": "de9d69eb51de304448c1370b51f9702708e0729acc67dcde61bc10c10d09f35b",
+      "candidateSha256": "816f8bba76381c60f80a4296cdd07244dc76eaf3902309e96018934aef9f2497",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "BED_DOUBLE_GREEN_E",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 3,
+        "rows": 2
+      },
+      "selectionSha256": "c7ed93a2462567da4464c62b9babab31c26a2343f1c289c7c3a7fd2fe2e60bac",
+      "approvalConfigSha256": "858959f6dd854feb81b715fdacac35802b2a7aeb3e40d381029320aaa21e3b1f",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_HOME_R00C11_005": {
+      "source": "authored-everyday-home",
+      "sourceSha256": "de9d69eb51de304448c1370b51f9702708e0729acc67dcde61bc10c10d09f35b",
+      "candidateSha256": "d7f8ecfc47ff06c96458194403ca318ad0a47adfffcb1fdf0f234346cd11dcbe",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "BED_DOUBLE_GREEN_S",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 2,
+        "rows": 2
+      },
+      "selectionSha256": "5ab79358fd5fccc5ba6ce80d81b52c1da958e95b4aecff4cbc9bf5cf43e129bc",
+      "approvalConfigSha256": "51e79f11ded9334a9ae1eafbfc0a565a66bb0ea71d7fc7e8b5d9cd77752220b8",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_HOME_R00C13_006": {
+      "source": "authored-everyday-home",
+      "sourceSha256": "de9d69eb51de304448c1370b51f9702708e0729acc67dcde61bc10c10d09f35b",
+      "candidateSha256": "2d02f3dd8286d786fd3a0e7b46ee265b1c5b9957f235acf74580e69098de7629",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "BED_DOUBLE_GREEN_W",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 3,
+        "rows": 2
+      },
+      "selectionSha256": "90b5882bd58a3ac7944087e934dc6e191f8276fe6c90b5a63593cb7c46a51e31",
+      "approvalConfigSha256": "e1e78d7d3809bf268dbfe7db1b04d85b7860d371fe738e71364decad75326f4f",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_HOME_R03C00_007": {
+      "source": "authored-everyday-home",
+      "sourceSha256": "de9d69eb51de304448c1370b51f9702708e0729acc67dcde61bc10c10d09f35b",
+      "candidateSha256": "41b28989bcf4429ad161a32688930ef8a1077b322312bf22fe66816c02869f6a",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "BED_IRON_BLUE_N",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 2,
+        "rows": 2
+      },
+      "selectionSha256": "4b6ca557235884bf165da1e8d6757fffc6981052bb4b51dce02fbd9350387d0a",
+      "approvalConfigSha256": "b36b1a6b1f52f701e4deea87ee21c363559b66d226097111f1fa37bab29bdbdc",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_HOME_R03C02_008": {
+      "source": "authored-everyday-home",
+      "sourceSha256": "de9d69eb51de304448c1370b51f9702708e0729acc67dcde61bc10c10d09f35b",
+      "candidateSha256": "e6430101fa49404ce0fa7455d2615a19d532a1d75b91515a64fab3629f413ba1",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "BED_IRON_BLUE_S",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 2,
+        "rows": 2
+      },
+      "selectionSha256": "5cdc7783704a6966a3e5c2d21f21f724080aea00f682d4dfefc086ce22b76eeb",
+      "approvalConfigSha256": "625fbfe74f28d469bd0328c418e6db8c6afc28b30da9e201b33691a723c14e31",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_HOME_R03C04_009": {
+      "source": "authored-everyday-home",
+      "sourceSha256": "de9d69eb51de304448c1370b51f9702708e0729acc67dcde61bc10c10d09f35b",
+      "candidateSha256": "1cba2e480acceb25baea781effb7043ccf2da63725a49067e963714893c23375",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "BED_IRON_CREAM_N",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 2,
+        "rows": 2
+      },
+      "selectionSha256": "7d1e290cec9de13b611b2021eae3384e5b47872cd888ee78a889c9b1ea32ba0f",
+      "approvalConfigSha256": "71f43e33e5ec74e99e917620e39d4d00a3b2549b6f21fe60d9f1791a7b1be8f2",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_HOME_R03C06_010": {
+      "source": "authored-everyday-home",
+      "sourceSha256": "de9d69eb51de304448c1370b51f9702708e0729acc67dcde61bc10c10d09f35b",
+      "candidateSha256": "af653ca765eafc47082b1635ca0ba5b82a8f4573606f510dc325a29fcc6a2266",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "BED_IRON_CREAM_S",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 2,
+        "rows": 2
+      },
+      "selectionSha256": "b7d10a3385b6ad3bea433f30f1fdbabcadb51c12ef5c637a1501845add0d8d7c",
+      "approvalConfigSha256": "834159672c22bc64d37d2db1ed5ba1bc7ad4bef18a144578dd5e76c425606b78",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_HOME_R03C08_011": {
+      "source": "authored-everyday-home",
+      "sourceSha256": "de9d69eb51de304448c1370b51f9702708e0729acc67dcde61bc10c10d09f35b",
+      "candidateSha256": "d214b829d6f0c2ad857cacc56ea7dac95ccaf3c47ab302a8715504fd2a4a00b9",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "BED_IRON_GREEN_N",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 2,
+        "rows": 2
+      },
+      "selectionSha256": "e18d3ca72471baec707683d98ac79de1c25b20230850d500cf967b28a9d77598",
+      "approvalConfigSha256": "680ddc493265295e5536d31ebcf01247c392f2b4ebba3aa9930e8bb573dac8fc",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_HOME_R03C10_012": {
+      "source": "authored-everyday-home",
+      "sourceSha256": "de9d69eb51de304448c1370b51f9702708e0729acc67dcde61bc10c10d09f35b",
+      "candidateSha256": "d220fa4dec4980554813ab652bdcd4b899b6ec20d9679b8983c9bca500257f4b",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "BED_IRON_GREEN_S",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 2,
+        "rows": 2
+      },
+      "selectionSha256": "f72bc48d517e16c514bc797788963ae996462be7dd0092f4cce4cd4759b19cb7",
+      "approvalConfigSha256": "de3dc5d2b68c186b351accfb8c851a3ab65b90ab25e7a7c10058f5f698b775e1",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_HOME_R03C12_013": {
+      "source": "authored-everyday-home",
+      "sourceSha256": "de9d69eb51de304448c1370b51f9702708e0729acc67dcde61bc10c10d09f35b",
+      "candidateSha256": "fac0525c5e26238e07e68f352318369ede46f51c882376e6141a12286fc1ce10",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "GRANDFATHER_CLOCK",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 1,
+        "rows": 1
+      },
+      "selectionSha256": "d748614341fb762b2fa02a354d1b2a47f1dc388f258140c966a5d7fba37d28b2",
+      "approvalConfigSha256": "66d067bba0d37a84db669c6a29306d7980345e26d83bbe73f02671f638df6bc4",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_HOME_R03C13_014": {
+      "source": "authored-everyday-home",
+      "sourceSha256": "de9d69eb51de304448c1370b51f9702708e0729acc67dcde61bc10c10d09f35b",
+      "candidateSha256": "4a58d262192fc05c13b9c239ccc4326e97c6aacd2860136781697e5b4e5bfc71",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "PLANTER_TREE",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 1,
+        "rows": 1
+      },
+      "selectionSha256": "3c5cca675451028eeb9800f7105b8abe67f851ecf79e8f16b6c6202e56fb8de3",
+      "approvalConfigSha256": "805e9e5e8e062f315ab91ec1dd5580ff7d7cc0c60591fb966acd4fd655e2275e",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_HOME_R03C14_015": {
+      "source": "authored-everyday-home",
+      "sourceSha256": "de9d69eb51de304448c1370b51f9702708e0729acc67dcde61bc10c10d09f35b",
+      "candidateSha256": "836cfd45f50877fba3608aab3d0e6178f11ec61450f8ac736a0068158da672c7",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "POT_TREE_BLUE_WHITE",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 1,
+        "rows": 1
+      },
+      "selectionSha256": "996151d48057db3d2590e7991c5e3e5a10ea87d240fa14ef4e72946a3cafa0c5",
+      "approvalConfigSha256": "029745f44b77898997fe50662fde01a5aba71508e3a6b9d0ffcf22724a9c5dc4",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_HOME_R06C00_016": {
+      "source": "authored-everyday-home",
+      "sourceSha256": "de9d69eb51de304448c1370b51f9702708e0729acc67dcde61bc10c10d09f35b",
+      "candidateSha256": "88f8409f729f898b92a29d6bf8430b340a83847f33d3ad4bef9eed6c95e06ed0",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "VANITY_DESK",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 2,
+        "rows": 1
+      },
+      "selectionSha256": "160af2b47f9a033d108f8f7fa333a8297ad161ac1196701780f903d541fbdfa2",
+      "approvalConfigSha256": "624745f17166b1f8edd79da2c54a13ff2e805b27e389318c2babfc0bfe21e48c",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_HOME_R06C02_017": {
+      "source": "authored-everyday-home",
+      "sourceSha256": "de9d69eb51de304448c1370b51f9702708e0729acc67dcde61bc10c10d09f35b",
+      "candidateSha256": "f0a635a3d3c60a780a35fb01af87c3455fa8aaf3ec30db2bc630c19ef42e516e",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "BED_IRON_BLUE_E",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 3,
+        "rows": 1
+      },
+      "selectionSha256": "7b10b08452f701d158313ae0f5d2ac3197e0d67d6f2e7486b4a51a6a9b751602",
+      "approvalConfigSha256": "f3f398421134193bfe969e998511acebbef4bc961faf3826593dce881b1bd3e8",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_HOME_R06C05_018": {
+      "source": "authored-everyday-home",
+      "sourceSha256": "de9d69eb51de304448c1370b51f9702708e0729acc67dcde61bc10c10d09f35b",
+      "candidateSha256": "f448140f5d03e43e43ee3f9194b99269844184963a1c672ce94d526c4c73d51f",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "BED_IRON_BLUE_W",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 3,
+        "rows": 1
+      },
+      "selectionSha256": "4ba79d0b771f867e35e39b9a95b3fe59bd6a5e82bbfb0650df6c1bbe44691cad",
+      "approvalConfigSha256": "53fd1548154605b8e36c613d0e98c3c284d7126adc705e6d882c0628c8934c20",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_HOME_R06C08_019": {
+      "source": "authored-everyday-home",
+      "sourceSha256": "de9d69eb51de304448c1370b51f9702708e0729acc67dcde61bc10c10d09f35b",
+      "candidateSha256": "47d07fe00247a764c23a0bd01acbb457a64d6864dfe58b1bbe92b6947d53c906",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "BED_IRON_CREAM_E",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 3,
+        "rows": 1
+      },
+      "selectionSha256": "759337c5f740edf92e76e517120305d56b21c8cb7f5444f376f8840c77327bf8",
+      "approvalConfigSha256": "95d5a3d15223e75b41ff0fe3aa0225f952ffb83e360fe87c9a4b494e387ca7db",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_HOME_R06C11_020": {
+      "source": "authored-everyday-home",
+      "sourceSha256": "de9d69eb51de304448c1370b51f9702708e0729acc67dcde61bc10c10d09f35b",
+      "candidateSha256": "f4fc3cc17c70012ef8f5a85314059067405112f03ec1d5a79f1e73860b9fc183",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "BED_IRON_CREAM_W",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 3,
+        "rows": 1
+      },
+      "selectionSha256": "389b964574cef4f114baecfbaf451d9864acc56070e69cea1d8b6183da32f660",
+      "approvalConfigSha256": "f859fab52f78e96e59294ccc4fee83efe8c4cbad71f11a77d1fbb5bda008046a",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_HOME_R09C00_021": {
+      "source": "authored-everyday-home",
+      "sourceSha256": "de9d69eb51de304448c1370b51f9702708e0729acc67dcde61bc10c10d09f35b",
+      "candidateSha256": "b25590dbe2e995dd2315e93ce41167aa14f64d0eff314c97ca0b5611958e7071",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "BED_IRON_GREEN_E",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 3,
+        "rows": 1
+      },
+      "selectionSha256": "db7059df4c08cb9283d1c7941461a199f57ff103b262441f48b8b1aac06837b5",
+      "approvalConfigSha256": "1d980823235335a248f9d5190e67ec1e852a1abb7aa2406dad3031d9be4d9302",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_HOME_R09C03_022": {
+      "source": "authored-everyday-home",
+      "sourceSha256": "de9d69eb51de304448c1370b51f9702708e0729acc67dcde61bc10c10d09f35b",
+      "candidateSha256": "c66bfc592d0e4464814f13a98d8004ea013683bd2691e22889afc8a02ffc1142",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "BED_IRON_GREEN_W",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 3,
+        "rows": 1
+      },
+      "selectionSha256": "c5f7038d797c3a4093b5230fad26708a46305c1d5ed68b1745d1219c43cdf7aa",
+      "approvalConfigSha256": "dc134628ff8643c75480aa92eb626958b4adbe96373e92f8c1a0e2801481ec4e",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_HOME_R09C06_023": {
+      "source": "authored-everyday-home",
+      "sourceSha256": "de9d69eb51de304448c1370b51f9702708e0729acc67dcde61bc10c10d09f35b",
+      "candidateSha256": "f7d825e06b4c935e97a62e20eee1188f930e9f387403c9975497f6fe016bd1d7",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "PLANTER_FERN",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 1,
+        "rows": 1
+      },
+      "selectionSha256": "dd0118238cacd3cf065dfad72c86fc75f244fc9243fd7217919ebe1ec66b467f",
+      "approvalConfigSha256": "2400d5618098ca56e0b5f2fa1c58af466714ade5c7be0d1fb83a3646e340b97b",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_HOME_R09C07_024": {
+      "source": "authored-everyday-home",
+      "sourceSha256": "de9d69eb51de304448c1370b51f9702708e0729acc67dcde61bc10c10d09f35b",
+      "candidateSha256": "ecab04aa364b83993989e2c0e2bf7977ea151a7f34f889c7a30304c3c833062a",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "POT_BLUE_WHITE_EMPTY",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 1,
+        "rows": 1
+      },
+      "selectionSha256": "19f43d991d700db6c50161ed72d7828fb13c930305799349957c876e271c3fe8",
+      "approvalConfigSha256": "bbf68b21203884e8f11f18c4a2bac33512cef68c712de9ab3ca0defeab766521",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_HOME_R09C08_025": {
+      "source": "authored-everyday-home",
+      "sourceSha256": "de9d69eb51de304448c1370b51f9702708e0729acc67dcde61bc10c10d09f35b",
+      "candidateSha256": "7e89744c0f8dd43fa0095f90a711b6c254e950ffa92793d5ec26a74bdc417f5b",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "POT_FERN_BLUE_WHITE",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 1,
+        "rows": 1
+      },
+      "selectionSha256": "5437976a00fe9367c8326f7122445b84e3bbc460fb9745871049672893cfadf7",
+      "approvalConfigSha256": "8a0ecc587720e0ba3e149b296259de5129a207e80c61b021b69bac5d9aa2c566",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_HOME_R09C09_026": {
+      "source": "authored-everyday-home",
+      "sourceSha256": "de9d69eb51de304448c1370b51f9702708e0729acc67dcde61bc10c10d09f35b",
+      "candidateSha256": "28b529ed370ec0acac369f4215b0546f5b6e6f1efcb6a7abaa73f4f648d1b41a",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "TABLE_LONG_BROWN",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 3,
+        "rows": 1
+      },
+      "selectionSha256": "f973fadefa97850d5dceedbe314dd0a3bfc5d471aa4a6c4b1bd0fcd5f31c7c70",
+      "approvalConfigSha256": "5e85c39add0db5e59caa086c8598ec7005e0793859097ddf81217b1470e2dbc1",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_HOME_R09C12_027": {
+      "source": "authored-everyday-home",
+      "sourceSha256": "de9d69eb51de304448c1370b51f9702708e0729acc67dcde61bc10c10d09f35b",
+      "candidateSha256": "1c41cac77ba0c4c2ce8f1675b57638d6100807b6f5ba23955d1b6da9eb115730",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "TABLE_LONG_DARK",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 3,
+        "rows": 1
+      },
+      "selectionSha256": "dcd18641eeb42cd1e055a08932575d9c46ff19a87ea0357744d1f91fa8bbc3f2",
+      "approvalConfigSha256": "db4a0ce1c0f81abbc30d29cebc2aaff515f492016121599fe4489d4d2ca9356e",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_HOME_R11C00_028": {
+      "source": "authored-everyday-home",
+      "sourceSha256": "de9d69eb51de304448c1370b51f9702708e0729acc67dcde61bc10c10d09f35b",
+      "candidateSha256": "18808b3dfae62f075fb7a5485f22c89830f80d318e1601c19f6c723efe9f3121",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "TABLE_LONG_LIGHT",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 3,
+        "rows": 1
+      },
+      "selectionSha256": "99eb6162044719fc372d4cea8042beab18c4fa2cbb048e382c1d0094a4e847b0",
+      "approvalConfigSha256": "5c8858119259b63127e60ce948c210bb97048ac05fcb777ac9d8b336515abd5e",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_HOME_R11C03_029": {
+      "source": "authored-everyday-home",
+      "sourceSha256": "de9d69eb51de304448c1370b51f9702708e0729acc67dcde61bc10c10d09f35b",
+      "candidateSha256": "8d69345e99c651df83d89e6114152a43892b246d35ccbcefa5218a6f062a7ba4",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "BAR_STOOL_BLACK",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 1,
+        "rows": 1
+      },
+      "selectionSha256": "0d21e38960e118fc63d25555d002502a961e3d4ccc212272066ab20cdc23a066",
+      "approvalConfigSha256": "a20ef3c7a22394601f38bcb0601dee4237042a5103284374d033da474804771f",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_HOME_R11C04_030": {
+      "source": "authored-everyday-home",
+      "sourceSha256": "de9d69eb51de304448c1370b51f9702708e0729acc67dcde61bc10c10d09f35b",
+      "candidateSha256": "c1c29528657ab59a2b20a50832f483e39aa9cb0951767ef3e62c53e64904bbab",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "BAR_STOOL_BLUE",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 1,
+        "rows": 1
+      },
+      "selectionSha256": "65dc13ac4dbb2a2cafe20970126f9d73d60e4baea339f93c0b96331b33221d7e",
+      "approvalConfigSha256": "e71cb8d6a4462ac700293220646f5e6d4b5e6dcdbe74db3323d88d2f87b7b872",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_HOME_R11C05_031": {
+      "source": "authored-everyday-home",
+      "sourceSha256": "de9d69eb51de304448c1370b51f9702708e0729acc67dcde61bc10c10d09f35b",
+      "candidateSha256": "c5d7005d2699e7ba5a050d633159d3ea28947281d77f9e0f35b3a28c17081861",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "BAR_STOOL_BROWN",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 1,
+        "rows": 1
+      },
+      "selectionSha256": "e842f85bde18f53265862d4ce0de049f15d76303034b66fc3d52a2d91084f03d",
+      "approvalConfigSha256": "003fb2464f6204e06d5ada2419cfef47d6370cb3397819fd877332914187f318",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_HOME_R11C06_032": {
+      "source": "authored-everyday-home",
+      "sourceSha256": "de9d69eb51de304448c1370b51f9702708e0729acc67dcde61bc10c10d09f35b",
+      "candidateSha256": "ab1790d73f204f4f2f1d34803603548857e1254c389a6003d88c17e136a6f14a",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "BAR_STOOL_GRAY",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 1,
+        "rows": 1
+      },
+      "selectionSha256": "207fa345edb9c24196554556a57f10be396204f52d7a899c7f159f793a8818fa",
+      "approvalConfigSha256": "912501bfcaccc8bebc4a46b04c82cede687b40353e7d020a0ec3bb3ff0ea91ff",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_HOME_R11C07_033": {
+      "source": "authored-everyday-home",
+      "sourceSha256": "de9d69eb51de304448c1370b51f9702708e0729acc67dcde61bc10c10d09f35b",
+      "candidateSha256": "f0fe747b3176310559e09a86a6be22b4306a4004019a2381c70b4292ddcd516d",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "BAR_STOOL_GREEN",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 1,
+        "rows": 1
+      },
+      "selectionSha256": "62649b580b8e83ab7a9c29077c5fc230f7d4b798dcc9ca221a7909c720e1e0f0",
+      "approvalConfigSha256": "24519758c99c2af1cbe08f21ec23f64e240244c7602aa8859e4ae7f768712c8a",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_HOME_R11C08_034": {
+      "source": "authored-everyday-home",
+      "sourceSha256": "de9d69eb51de304448c1370b51f9702708e0729acc67dcde61bc10c10d09f35b",
+      "candidateSha256": "2201e89dc3a7f5186419ecaf139d8e94de37ed3b0bb192ae3d952689eb856d3f",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "BAR_STOOL_WHITE",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 1,
+        "rows": 1
+      },
+      "selectionSha256": "b2f76082918a05f8b245d7c60c33654fd725fab618d84e52aa3b7c270e1463fd",
+      "approvalConfigSha256": "684f173d24246dee482e74ef7ffa90ead1df0fa19f6f97f5d1b71b6a9dae5615",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_HOME_R11C09_035": {
+      "source": "authored-everyday-home",
+      "sourceSha256": "de9d69eb51de304448c1370b51f9702708e0729acc67dcde61bc10c10d09f35b",
+      "candidateSha256": "44446d5a6cf2aef30db82cde891de6311e77269e3d93241926dc4b99260c3d0b",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "BAR_STOOL_YELLOW",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 1,
+        "rows": 1
+      },
+      "selectionSha256": "8a97f4bf40020c9523f82d016bae8ec092589b0f8db6ae18cb15df74b4a7d1bd",
+      "approvalConfigSha256": "27047a892aebfc150aaf892c65f77835413312ef1274c1e22edb56adfc2765c9",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_HOME_R11C10_036": {
+      "source": "authored-everyday-home",
+      "sourceSha256": "de9d69eb51de304448c1370b51f9702708e0729acc67dcde61bc10c10d09f35b",
+      "candidateSha256": "b8aaaab1f694dc00b7388daadf054bfefa55bc98dd8187a0b302b6c3a81ba5e0",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "BASKET_LAUNDRY",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 1,
+        "rows": 1
+      },
+      "selectionSha256": "c8af48cc477d0b26bdf0d52d2be973db0bcf7c16521460d8f331a952c44ee75a",
+      "approvalConfigSha256": "9deebb4e495095bf6e90b165b7284608abc4a45ebf20291da6ff0e1a16e97862",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_HOME_R11C11_037": {
+      "source": "authored-everyday-home",
+      "sourceSha256": "de9d69eb51de304448c1370b51f9702708e0729acc67dcde61bc10c10d09f35b",
+      "candidateSha256": "34352ea79e7d193b7656f4d34ec994ae4908af6802c463c38c082deb3d3c1c3a",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "BASKET_SHOPPING",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 1,
+        "rows": 1
+      },
+      "selectionSha256": "17864bd02f84257a3c2553d12650a1a267fa3a966e929fec60cf3f5a61ff0ebc",
+      "approvalConfigSha256": "4a4ba1b12cdfc64053d6d723dc30df11a979bd15be56a7b3cdf4665a6536301f",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_HOME_R11C12_038": {
+      "source": "authored-everyday-home",
+      "sourceSha256": "de9d69eb51de304448c1370b51f9702708e0729acc67dcde61bc10c10d09f35b",
+      "candidateSha256": "8436176f0ec3efcbd461d9d472065c9e3606b8620f34026131c9349d68102dd7",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "BOOK",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "0cc31e64c4d89e2cd04ca7b0218745d33ba161236099b4668a8d41bd70010da2",
+      "approvalConfigSha256": "1ef130aca156c2f57881d956f35b0cf04b1594f667abe4c5c4cb8d4a3d0f2c54",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_HOME_R11C13_039": {
+      "source": "authored-everyday-home",
+      "sourceSha256": "de9d69eb51de304448c1370b51f9702708e0729acc67dcde61bc10c10d09f35b",
+      "candidateSha256": "b895298d4cae5ccc3be453fc13e374e802faa04c824424dafdc381740ac11604",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "BOUQUET_BLUE",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "688b22010489fbab136e2276e8ba35e404b015a09004e3da44bc2573d3e7d003",
+      "approvalConfigSha256": "65dda5887fdca707f5640a997a2c8757c23fdbe609665f53074252d0c197eab5",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_HOME_R11C14_040": {
+      "source": "authored-everyday-home",
+      "sourceSha256": "de9d69eb51de304448c1370b51f9702708e0729acc67dcde61bc10c10d09f35b",
+      "candidateSha256": "8893651757ead86377a9f7f974a53026ad8ad277a37ade748c341d4489fec278",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "BOUQUET_ORANGE",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "4c2bc3ffd567eeedbbf57a5e837185a02ef98e975310791b9484df0c45f437b6",
+      "approvalConfigSha256": "7e933e1b209fc4060acb64fd012602ac9eff0c2ecef5054c19b217c3a7bfd5ed",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_HOME_R11C15_041": {
+      "source": "authored-everyday-home",
+      "sourceSha256": "de9d69eb51de304448c1370b51f9702708e0729acc67dcde61bc10c10d09f35b",
+      "candidateSha256": "8e581d8361ac728c041e730c14a483fe236877e6d392d260541c6665be0f38fa",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "BOWL_WHITE",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "7f3e303fd66a0db0ecfef22d99aa36f6e8d1f665e67b5c0de2a2549554be5121",
+      "approvalConfigSha256": "e1d1b7c83197ba17d330f174a6d2a638337ef5c0294fd00796a8d5568c7b80f3",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_HOME_R13C00_042": {
+      "source": "authored-everyday-home",
+      "sourceSha256": "de9d69eb51de304448c1370b51f9702708e0729acc67dcde61bc10c10d09f35b",
+      "candidateSha256": "f6fcb01559ffd74a37c1e4ad633bcc484886a01bc1fee3672a436de78a635642",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "BOX_CARDBOARD_OPEN",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 1,
+        "rows": 1
+      },
+      "selectionSha256": "a0a9a494401afb8cb15ddcaa94ca22efb867b8871a06c910eb3b5c02e9c180da",
+      "approvalConfigSha256": "301bbc5a9626c707af9ec037e3fe259ec462ab48f1cea00e89748b138dde991b",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_HOME_R13C01_043": {
+      "source": "authored-everyday-home",
+      "sourceSha256": "de9d69eb51de304448c1370b51f9702708e0729acc67dcde61bc10c10d09f35b",
+      "candidateSha256": "724e02cf0bf3c6e7dbf1ca4ccc8bd55cb09f32ed63ba01c7864db38d1f4adc06",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "CUTTING_BOARD",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "63dd20d7063162a3c431b10767d6f9b637728e66982b8fc071e68958e52bd570",
+      "approvalConfigSha256": "1598b024db7199e761faf8e637cce375e3a127faad630bdd0e942bd218be924a",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_HOME_R13C02_044": {
+      "source": "authored-everyday-home",
+      "sourceSha256": "de9d69eb51de304448c1370b51f9702708e0729acc67dcde61bc10c10d09f35b",
+      "candidateSha256": "e050c15702b1f603a743afa9d7cae100c864a268e312935051740b2533d594e1",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "CUTTING_BOARD_HERBS",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "d5a353068dbb165c3f08d971ac7f98fa013abb66dbab9a9dca0ca7984965b483",
+      "approvalConfigSha256": "5cc95457f810acde10a06df058414e133b4c1d24d0df1521c75089d94b2cf6c6",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_HOME_R13C03_045": {
+      "source": "authored-everyday-home",
+      "sourceSha256": "de9d69eb51de304448c1370b51f9702708e0729acc67dcde61bc10c10d09f35b",
+      "candidateSha256": "10c82c856233ce33a6bd26e59fed7f684884d043d972f908eb67117ffd5ccbda",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "HANGING_PANS",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "wall-mount",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "wall"
+      ],
+      "placementAnchors": [
+        "structure"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "a6cbc3173c20d8b4748eb950f4032f648bb5ea75651bffc68b7d1d9be69f019b",
+      "approvalConfigSha256": "31c641ce3a8fafc7ca9d825ed6654a6f02d91249eda7bbde5a5b8bfad4e3cef8",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_HOME_R13C04_046": {
+      "source": "authored-everyday-home",
+      "sourceSha256": "de9d69eb51de304448c1370b51f9702708e0729acc67dcde61bc10c10d09f35b",
+      "candidateSha256": "dbf5f127383388375a8f626416511ed5540e6c2aa21e984907a7fffd9c0e54cb",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "JARS_COLORED",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "58bbe1f9811e4cd8db324a80f6d69352c258d7e942582cf2bb2dfbd573d50702",
+      "approvalConfigSha256": "f60f0b02467f775c4d2dc9482b8f0ae457adcb7c3b7822fda2da9652c507a3f4",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_HOME_R13C05_047": {
+      "source": "authored-everyday-home",
+      "sourceSha256": "de9d69eb51de304448c1370b51f9702708e0729acc67dcde61bc10c10d09f35b",
+      "candidateSha256": "286b4cd4e62c6949d714c7ea4d2b20da1da5a01527a2948bb2bd59ce22f5bb45",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "PAINTING_BLOSSOMS",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "wall-mount",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "wall"
+      ],
+      "placementAnchors": [
+        "structure"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "080c656b8f741047c8a7ccb9281eba2be9b4cbae09170e1548f624d977d8ce54",
+      "approvalConfigSha256": "9fcf84902a10f81d60f37230a9c5e573c8552b73b1b9dc439844228d4e937689",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_HOME_R13C07_048": {
+      "source": "authored-everyday-home",
+      "sourceSha256": "de9d69eb51de304448c1370b51f9702708e0729acc67dcde61bc10c10d09f35b",
+      "candidateSha256": "ffac28d0504f0e6cec261b42a19b68678177f62e7f17f39c517d22978c81fb93",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "PAINTING_DESERT",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "wall-mount",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "wall"
+      ],
+      "placementAnchors": [
+        "structure"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "4c5c8f4254346242ab251341ec8164018cb30ed3fcc1b14c64f5a76fb4809508",
+      "approvalConfigSha256": "51dbf3fe771a7335b7e7d5704204a43bb90dbb76b21d3c27efa9571c5584c96f",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_HOME_R13C10_049": {
+      "source": "authored-everyday-home",
+      "sourceSha256": "de9d69eb51de304448c1370b51f9702708e0729acc67dcde61bc10c10d09f35b",
+      "candidateSha256": "1116c78abe505285dde6e84da83611ddd62cf99bae817a18bf1a53d85b1766c2",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "PAINTING_HARBOR",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "wall-mount",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "wall"
+      ],
+      "placementAnchors": [
+        "structure"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "857ca2b6912c49dabddcdef677894ab63b893eda7b67aed879dff7c2ee72d7ab",
+      "approvalConfigSha256": "f126cd5d91f115fcc3fca9e50b89341772b2db2604e5c735bb1024d278a7a425",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_HOME_R13C12_050": {
+      "source": "authored-everyday-home",
+      "sourceSha256": "de9d69eb51de304448c1370b51f9702708e0729acc67dcde61bc10c10d09f35b",
+      "candidateSha256": "2a4f6a74f45df212823e3e45152add24e38d81d960eb5e65e9ed2f743efa5252",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "PAINTING_MOUNTAINS",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "wall-mount",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "wall"
+      ],
+      "placementAnchors": [
+        "structure"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "24a534e62cffaf4c1f6225cef1c53c2cba680abb274289eef6621236bedfd464",
+      "approvalConfigSha256": "4d292961d4152bc54a8f1e5563864130b40f14e210fa4e8a45c29a76281440fa",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_HOME_R14C00_051": {
+      "source": "authored-everyday-home",
+      "sourceSha256": "de9d69eb51de304448c1370b51f9702708e0729acc67dcde61bc10c10d09f35b",
+      "candidateSha256": "659f65c726ad64bfaedd23e781e9a118c8238ff2927d2d3eaa4a742b9ca6afb8",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "PAINTING_WATERFALL",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "wall-mount",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "wall"
+      ],
+      "placementAnchors": [
+        "structure"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "8e97210e45a480d8853a7369d118aa7248070878b1acceb0bfd407a278af1186",
+      "approvalConfigSha256": "1f499b40f4a2fb8be9b5b6749e632c9c8b8637b1cfb332bd0fb2402038c7261e",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_HOME_R14C02_052": {
+      "source": "authored-everyday-home",
+      "sourceSha256": "de9d69eb51de304448c1370b51f9702708e0729acc67dcde61bc10c10d09f35b",
+      "candidateSha256": "a0fa525bb3d0a07b36b257f0dc798ae97a6a7b7a799c3eb674aca8e36607abcb",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "PLACE_SETTING_N",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "3056db4f20b2af572a10038c517bb45cd78741f20fdf1ced80b901c89ee533d9",
+      "approvalConfigSha256": "856568aa774b1c950c668575c418a534454f76770d8fa9732cc86232f94b4602",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_HOME_R14C03_053": {
+      "source": "authored-everyday-home",
+      "sourceSha256": "de9d69eb51de304448c1370b51f9702708e0729acc67dcde61bc10c10d09f35b",
+      "candidateSha256": "602e6108e11a8608f4a4b5c35053158cbc6dc335f19a5c276beda726f699d8a8",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "PLACE_SETTING_S",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "479fa32f1555dc4f7a3cd1c7a06ff92a8565193568d1990e96fabd6b362f4b94",
+      "approvalConfigSha256": "996f5b9f6111296e5dc405133fd5534a67df2281ae94a3b161f414c9268f4b2b",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_HOME_R14C04_054": {
+      "source": "authored-everyday-home",
+      "sourceSha256": "de9d69eb51de304448c1370b51f9702708e0729acc67dcde61bc10c10d09f35b",
+      "candidateSha256": "c38e1138896d69972d086d7473f7095b588960ec4d40034c8994364ae20fb5a8",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "PLANT_POT_BLUE",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "a64993ee59e61d90f46943959879f9a70ffd9f3b6f31d338ab5ebd010bb2cc49",
+      "approvalConfigSha256": "10a1f91be0fecb5a1ea0635d7f67b5cca97b19e83fbd1f25ad5ef009642ab436",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_HOME_R14C05_055": {
+      "source": "authored-everyday-home",
+      "sourceSha256": "de9d69eb51de304448c1370b51f9702708e0729acc67dcde61bc10c10d09f35b",
+      "candidateSha256": "84aa964499dd84f9817cc09a499305cc3039ec9d7fceaa24dc91a487a6f2cd4a",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "PLATE_WHITE",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "3ff8e56b64788b26c10aab07b6c6b1942b2a38d1bc2d5415e56202f375d43f9f",
+      "approvalConfigSha256": "89c34e71a565ef851537daf225b6415f6afa77cde646479237c00f75bee36dc0",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_HOME_R14C06_056": {
+      "source": "authored-everyday-home",
+      "sourceSha256": "de9d69eb51de304448c1370b51f9702708e0729acc67dcde61bc10c10d09f35b",
+      "candidateSha256": "926142b779f2df9fc04b6516e0e7776a6683e278aa2aa9cc2a322059a74a7c9b",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "SOUP_TUREEN",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "d33b9079acecebfacf4e40be3d84e3ecf001b2e62fcf261584a636a8f75c270b",
+      "approvalConfigSha256": "a957734cf211e05bde6de30f0c398e8517b0039c3bff0b842f92e24134327593",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_HOME_R14C07_057": {
+      "source": "authored-everyday-home",
+      "sourceSha256": "de9d69eb51de304448c1370b51f9702708e0729acc67dcde61bc10c10d09f35b",
+      "candidateSha256": "2d5e3e05cd568162d28b20954b1730bcf660240ddb8fe0fcfa9c48aa5df56b01",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "WALL_MIRROR_WIDE",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "wall-mount",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "wall"
+      ],
+      "placementAnchors": [
+        "structure"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "64cd3e4e9dcf2df62a3a4267e4e30541facca28985c47a5130346e94e5711545",
+      "approvalConfigSha256": "87f966f35c417bf9f4457d652c9d721206065c9dfe7c966fcd44633b48062a1d",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_HOME_R14C09_058": {
+      "source": "authored-everyday-home",
+      "sourceSha256": "de9d69eb51de304448c1370b51f9702708e0729acc67dcde61bc10c10d09f35b",
+      "candidateSha256": "c7b55219ddf7bcd3857a8b800095c1d48e286a1b675efb7034cd0ff8f344458b",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "WINE_BOTTLE",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "c3a40f46de54ca53e1746b7efe9033b9c82216f0724d09427dc4981876b9352c",
+      "approvalConfigSha256": "5079d1b3444fae38f787e0ec1f9c933f6fee315c5086003767aa0ad4988ad594",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
+    "AUTHORED_EVERYDAY_HOME_R14C10_059": {
+      "source": "authored-everyday-home",
+      "sourceSha256": "de9d69eb51de304448c1370b51f9702708e0729acc67dcde61bc10c10d09f35b",
+      "candidateSha256": "f1f9a851ec35cf43ea5c145ab5d9fa7d587b6dd1e1d1cb50825a682cbe14df2c",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "WINE_GLASS",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "5b154c2e59d037fed270b487b7c9e586fd47b2474f331ea7a7bd7adb35a89ff8",
+      "approvalConfigSha256": "22ba5d7c402005a625851fc59372a4a76de5f1d927d93ba27ecbddf7bfe020f0",
+      "approvalReference": "everyday-set-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
+      "updatedAt": "2026-12-28T22:54:31+00:00"
+    },
     "AUTHORED_LPCU_DOMESTIC_R01C04_001": {
       "source": "authored-lpcu-domestic",
       "sourceSha256": "b2f7df7d19f9100d749c3352178b82b6b1bd5455ad952195228b6ff4964ea0c8",
@@ -13263,6 +18455,252 @@
       "approvalReference": "task-p-domestic-furnishings-2026-08-15",
       "approvalReviewedAt": "2026-08-15T00:00:00+00:00",
       "updatedAt": "2026-08-15T00:00:00+00:00"
+    },
+    "AUTHORED_MARKET_STALLS_R00C00_001": {
+      "source": "authored-market-stalls",
+      "sourceSha256": "59f11d4a39000c608a60484fbf6ac82895716c9d410ec1844a32a4307f29b2d8",
+      "candidateSha256": "23af6adbcc9a1c124beff3f84566240e59ef85742154bfcf87ff5ea4a0719994",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "MARKET_STALL_BREAD",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "structure",
+      "semanticRoles": [
+        "market",
+        "market-stall",
+        "vendor-fixture"
+      ],
+      "zoneTags": [
+        "exterior",
+        "market",
+        "settlement"
+      ],
+      "terrainTags": [
+        "floor",
+        "soil"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 2,
+        "rows": 1
+      },
+      "selectionSha256": "96e490bf3601b5fc50b95019a57272712913294f870b1bae6947fb0201425d39",
+      "approvalConfigSha256": "d548ec96573489711481ced56890dd2c45cecf5bd9636bcfa1493475c9ad87f2",
+      "approvalReference": "market-stalls-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T23:05:56+00:00",
+      "updatedAt": "2026-12-28T23:05:56+00:00"
+    },
+    "AUTHORED_MARKET_STALLS_R00C02_002": {
+      "source": "authored-market-stalls",
+      "sourceSha256": "59f11d4a39000c608a60484fbf6ac82895716c9d410ec1844a32a4307f29b2d8",
+      "candidateSha256": "3833ddea884c152541c9c0fa59e73b8e49d86c923678d2a71c94a096aab47f23",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "MARKET_STALL_PRODUCE",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "structure",
+      "semanticRoles": [
+        "market",
+        "market-stall",
+        "vendor-fixture"
+      ],
+      "zoneTags": [
+        "exterior",
+        "market",
+        "settlement"
+      ],
+      "terrainTags": [
+        "floor",
+        "soil"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 2,
+        "rows": 1
+      },
+      "selectionSha256": "10e2161f5ad5f63bfac73dc9e458f4c54a415b8d49c88b898f188059f57bf0e5",
+      "approvalConfigSha256": "1027635d3bc6d3329e7ce44915a33135ba46ad0a937d9370d86bda8000ccdcd6",
+      "approvalReference": "market-stalls-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T23:05:56+00:00",
+      "updatedAt": "2026-12-28T23:05:56+00:00"
+    },
+    "AUTHORED_MARKET_STALLS_R00C04_003": {
+      "source": "authored-market-stalls",
+      "sourceSha256": "59f11d4a39000c608a60484fbf6ac82895716c9d410ec1844a32a4307f29b2d8",
+      "candidateSha256": "298242845f1d582682a438950a710987c5dc3ef735325553e4c7301e1d2bc869",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "MARKET_STALL_CHEESE",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "structure",
+      "semanticRoles": [
+        "market",
+        "market-stall",
+        "vendor-fixture"
+      ],
+      "zoneTags": [
+        "exterior",
+        "market",
+        "settlement"
+      ],
+      "terrainTags": [
+        "floor",
+        "soil"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 2,
+        "rows": 1
+      },
+      "selectionSha256": "8020165263110191638f16d4835abefc5ba3d8008b109fc79738a151e7677f71",
+      "approvalConfigSha256": "7c850750444caa23ac0a064311f426743934dbacfa82b164ac9ed4b6e03cf2fe",
+      "approvalReference": "market-stalls-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T23:05:56+00:00",
+      "updatedAt": "2026-12-28T23:05:56+00:00"
+    },
+    "AUTHORED_MARKET_STALLS_R00C06_004": {
+      "source": "authored-market-stalls",
+      "sourceSha256": "59f11d4a39000c608a60484fbf6ac82895716c9d410ec1844a32a4307f29b2d8",
+      "candidateSha256": "515418884e1b044d55e9157392493eb0e6c4c408694feaa65a0a5c88c991eee6",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "MARKET_STALL_RED",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "structure",
+      "semanticRoles": [
+        "market",
+        "market-stall",
+        "vendor-fixture"
+      ],
+      "zoneTags": [
+        "exterior",
+        "market",
+        "settlement"
+      ],
+      "terrainTags": [
+        "floor",
+        "soil"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 2,
+        "rows": 1
+      },
+      "selectionSha256": "603b579c0fa1953ac220c9b5d6e5e1f117d2769d4bab88b34d24f37268ffd6fa",
+      "approvalConfigSha256": "edb3d990930f9bd82a115865f53be4daf3ecf160de0bdcabebc77268029dc270",
+      "approvalReference": "market-stalls-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T23:05:56+00:00",
+      "updatedAt": "2026-12-28T23:05:56+00:00"
+    },
+    "AUTHORED_MARKET_STALLS_R00C08_005": {
+      "source": "authored-market-stalls",
+      "sourceSha256": "59f11d4a39000c608a60484fbf6ac82895716c9d410ec1844a32a4307f29b2d8",
+      "candidateSha256": "829bf423569f40c0786bda59e8bf54af0cfbf38c2ca04a7bf55f89e1fd206f9b",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "MARKET_STALL_GREEN",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "structure",
+      "semanticRoles": [
+        "market",
+        "market-stall",
+        "vendor-fixture"
+      ],
+      "zoneTags": [
+        "exterior",
+        "market",
+        "settlement"
+      ],
+      "terrainTags": [
+        "floor",
+        "soil"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 2,
+        "rows": 1
+      },
+      "selectionSha256": "f76175fe9264e84d7179dd3498a89f677ccd28f16cbd6e04b310af7796d48664",
+      "approvalConfigSha256": "294c91367d1394a7f17a65965ddc9d06db3ce9f85a98fcc9d7407baab2012eb3",
+      "approvalReference": "market-stalls-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T23:05:56+00:00",
+      "updatedAt": "2026-12-28T23:05:56+00:00"
+    },
+    "AUTHORED_MARKET_STALLS_R00C10_006": {
+      "source": "authored-market-stalls",
+      "sourceSha256": "59f11d4a39000c608a60484fbf6ac82895716c9d410ec1844a32a4307f29b2d8",
+      "candidateSha256": "f442bc5ab601fd4dcc9c3d056d661f4fb50eb07f9cde21e5745946b2f9e454e4",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "MARKET_STALL_BLUE",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "structure",
+      "semanticRoles": [
+        "market",
+        "market-stall",
+        "vendor-fixture"
+      ],
+      "zoneTags": [
+        "exterior",
+        "market",
+        "settlement"
+      ],
+      "terrainTags": [
+        "floor",
+        "soil"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 2,
+        "rows": 1
+      },
+      "selectionSha256": "646e6d73b0099bc6c9858db3a13425ff1f0938bb0257332ac2070828ae129af5",
+      "approvalConfigSha256": "30286c58552f6d7898017a19d95c3a344422303576da6ffe21e6893ad56028ac",
+      "approvalReference": "market-stalls-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T23:05:56+00:00",
+      "updatedAt": "2026-12-28T23:05:56+00:00"
     },
     "AUTHORED_REVISED_SEATS_LIGHTS_R00C00_010": {
       "source": "authored-revised-seats-lights",

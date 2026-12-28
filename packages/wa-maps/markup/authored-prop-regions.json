@@ -14268,6 +14268,4421 @@
           "sourceY": 0
         }
       }
+    },
+    {
+      "key": "authored-everyday-food",
+      "title": "LPC Revised: bread, pies and warm meals",
+      "keepFrame": true,
+      "promotion": {
+        "packName": "props-authored-everyday-food",
+        "retone": "oklab",
+        "copyright": "LPC Revised - Eliza Wyatt, Lanea Zimmerman, bluecarrot16 et al. (OGA-BY-3.0; CREDITS.txt ships)"
+      },
+      "prefabs": {
+        "BAGUETTES": {
+          "rect": [
+            0,
+            0,
+            32,
+            32
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "food",
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none",
+          "sourceImage": "assets/lpc-revised-everyday/food.png",
+          "sourceX": 0,
+          "sourceY": 0
+        },
+        "BREAD_BASKET": {
+          "rect": [
+            32,
+            0,
+            32,
+            32
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "food",
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none",
+          "sourceImage": "assets/lpc-revised-everyday/food.png",
+          "sourceX": 32,
+          "sourceY": 0
+        },
+        "BREAD_BRAIDED": {
+          "rect": [
+            64,
+            0,
+            32,
+            32
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "food",
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none",
+          "sourceImage": "assets/lpc-revised-everyday/food.png",
+          "sourceX": 64,
+          "sourceY": 0
+        },
+        "BREAD_LOAF": {
+          "rect": [
+            96,
+            0,
+            32,
+            32
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "food",
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none",
+          "sourceImage": "assets/lpc-revised-everyday/food.png",
+          "sourceX": 96,
+          "sourceY": 0
+        },
+        "BREAD_LOAF_CUT": {
+          "rect": [
+            128,
+            0,
+            32,
+            32
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "food",
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none",
+          "sourceImage": "assets/lpc-revised-everyday/food.png",
+          "sourceX": 128,
+          "sourceY": 0
+        },
+        "BREAD_ROLLS": {
+          "rect": [
+            160,
+            0,
+            32,
+            32
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "food",
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none",
+          "sourceImage": "assets/lpc-revised-everyday/food.png",
+          "sourceX": 160,
+          "sourceY": 0
+        },
+        "BREAD_ROUND": {
+          "rect": [
+            192,
+            0,
+            32,
+            32
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "food",
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none",
+          "sourceImage": "assets/lpc-revised-everyday/food.png",
+          "sourceX": 192,
+          "sourceY": 0
+        },
+        "BREAD_ROUND_STACK": {
+          "rect": [
+            224,
+            0,
+            32,
+            32
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "food",
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none",
+          "sourceImage": "assets/lpc-revised-everyday/food.png",
+          "sourceX": 224,
+          "sourceY": 0
+        },
+        "BROWNIE_ON_PLATE": {
+          "rect": [
+            256,
+            0,
+            32,
+            32
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "food",
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none",
+          "sourceImage": "assets/lpc-revised-everyday/food.png",
+          "sourceX": 256,
+          "sourceY": 0
+        },
+        "CHOCOLATE_CAKE": {
+          "rect": [
+            288,
+            0,
+            32,
+            32
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "food",
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none",
+          "sourceImage": "assets/lpc-revised-everyday/food.png",
+          "sourceX": 288,
+          "sourceY": 0
+        },
+        "CROISSANTS": {
+          "rect": [
+            320,
+            0,
+            32,
+            32
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "food",
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none",
+          "sourceImage": "assets/lpc-revised-everyday/food.png",
+          "sourceX": 320,
+          "sourceY": 0
+        },
+        "DONUT_CHOCOLATE": {
+          "rect": [
+            352,
+            0,
+            32,
+            32
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "food",
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none",
+          "sourceImage": "assets/lpc-revised-everyday/food.png",
+          "sourceX": 352,
+          "sourceY": 0
+        },
+        "EGGS_BROWN": {
+          "rect": [
+            384,
+            0,
+            32,
+            32
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "food",
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none",
+          "sourceImage": "assets/lpc-revised-everyday/food.png",
+          "sourceX": 384,
+          "sourceY": 0
+        },
+        "PANCAKES": {
+          "rect": [
+            416,
+            0,
+            32,
+            32
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "food",
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none",
+          "sourceImage": "assets/lpc-revised-everyday/food.png",
+          "sourceX": 416,
+          "sourceY": 0
+        },
+        "PIE": {
+          "rect": [
+            448,
+            0,
+            32,
+            32
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "food",
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none",
+          "sourceImage": "assets/lpc-revised-everyday/food.png",
+          "sourceX": 448,
+          "sourceY": 0
+        },
+        "PIE_LATTICE": {
+          "rect": [
+            480,
+            0,
+            32,
+            32
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "food",
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none",
+          "sourceImage": "assets/lpc-revised-everyday/food.png",
+          "sourceX": 480,
+          "sourceY": 0
+        },
+        "PINEAPPLE": {
+          "rect": [
+            0,
+            32,
+            32,
+            32
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "food",
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none",
+          "sourceImage": "assets/lpc-revised-everyday/food.png",
+          "sourceX": 0,
+          "sourceY": 32
+        },
+        "PIZZA": {
+          "rect": [
+            32,
+            32,
+            32,
+            32
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "food",
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none",
+          "sourceImage": "assets/lpc-revised-everyday/food.png",
+          "sourceX": 32,
+          "sourceY": 32
+        },
+        "PRETZELS": {
+          "rect": [
+            64,
+            32,
+            32,
+            32
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "food",
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none",
+          "sourceImage": "assets/lpc-revised-everyday/food.png",
+          "sourceX": 64,
+          "sourceY": 32
+        },
+        "ROAST_CHICKEN": {
+          "rect": [
+            96,
+            32,
+            32,
+            32
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "food",
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none",
+          "sourceImage": "assets/lpc-revised-everyday/food.png",
+          "sourceX": 96,
+          "sourceY": 32
+        },
+        "STEW_BOWL": {
+          "rect": [
+            128,
+            32,
+            32,
+            32
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "food",
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none",
+          "sourceImage": "assets/lpc-revised-everyday/food.png",
+          "sourceX": 128,
+          "sourceY": 32
+        },
+        "WAFFLES": {
+          "rect": [
+            160,
+            32,
+            32,
+            32
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "food",
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none",
+          "sourceImage": "assets/lpc-revised-everyday/food.png",
+          "sourceX": 160,
+          "sourceY": 32
+        }
+      }
+    },
+    {
+      "key": "authored-everyday-home",
+      "title": "LPC Revised: beds, tables, plants, pictures and things for a home",
+      "keepFrame": true,
+      "promotion": {
+        "packName": "props-authored-everyday-home",
+        "retone": "oklab",
+        "copyright": "LPC Revised - Eliza Wyatt, Lanea Zimmerman, bluecarrot16 et al. (OGA-BY-3.0; CREDITS.txt ships)"
+      },
+      "prefabs": {
+        "BED_DOUBLE_BLUE_E": {
+          "rect": [
+            0,
+            0,
+            96,
+            96
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 3,
+            "rows": 2
+          },
+          "sourceImage": "assets/lpc-revised-everyday/home.png",
+          "sourceX": 0,
+          "sourceY": 0
+        },
+        "BED_DOUBLE_BLUE_S": {
+          "rect": [
+            96,
+            0,
+            64,
+            96
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 2,
+            "rows": 2
+          },
+          "sourceImage": "assets/lpc-revised-everyday/home.png",
+          "sourceX": 96,
+          "sourceY": 0
+        },
+        "BED_DOUBLE_BLUE_W": {
+          "rect": [
+            160,
+            0,
+            96,
+            96
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 3,
+            "rows": 2
+          },
+          "sourceImage": "assets/lpc-revised-everyday/home.png",
+          "sourceX": 160,
+          "sourceY": 0
+        },
+        "BED_DOUBLE_GREEN_E": {
+          "rect": [
+            256,
+            0,
+            96,
+            96
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 3,
+            "rows": 2
+          },
+          "sourceImage": "assets/lpc-revised-everyday/home.png",
+          "sourceX": 256,
+          "sourceY": 0
+        },
+        "BED_DOUBLE_GREEN_S": {
+          "rect": [
+            352,
+            0,
+            64,
+            96
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 2,
+            "rows": 2
+          },
+          "sourceImage": "assets/lpc-revised-everyday/home.png",
+          "sourceX": 352,
+          "sourceY": 0
+        },
+        "BED_DOUBLE_GREEN_W": {
+          "rect": [
+            416,
+            0,
+            96,
+            96
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 3,
+            "rows": 2
+          },
+          "sourceImage": "assets/lpc-revised-everyday/home.png",
+          "sourceX": 416,
+          "sourceY": 0
+        },
+        "BED_IRON_BLUE_N": {
+          "rect": [
+            0,
+            96,
+            64,
+            96
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 2,
+            "rows": 2
+          },
+          "sourceImage": "assets/lpc-revised-everyday/home.png",
+          "sourceX": 0,
+          "sourceY": 96
+        },
+        "BED_IRON_BLUE_S": {
+          "rect": [
+            64,
+            96,
+            64,
+            96
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 2,
+            "rows": 2
+          },
+          "sourceImage": "assets/lpc-revised-everyday/home.png",
+          "sourceX": 64,
+          "sourceY": 96
+        },
+        "BED_IRON_CREAM_N": {
+          "rect": [
+            128,
+            96,
+            64,
+            96
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 2,
+            "rows": 2
+          },
+          "sourceImage": "assets/lpc-revised-everyday/home.png",
+          "sourceX": 128,
+          "sourceY": 96
+        },
+        "BED_IRON_CREAM_S": {
+          "rect": [
+            192,
+            96,
+            64,
+            96
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 2,
+            "rows": 2
+          },
+          "sourceImage": "assets/lpc-revised-everyday/home.png",
+          "sourceX": 192,
+          "sourceY": 96
+        },
+        "BED_IRON_GREEN_N": {
+          "rect": [
+            256,
+            96,
+            64,
+            96
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 2,
+            "rows": 2
+          },
+          "sourceImage": "assets/lpc-revised-everyday/home.png",
+          "sourceX": 256,
+          "sourceY": 96
+        },
+        "BED_IRON_GREEN_S": {
+          "rect": [
+            320,
+            96,
+            64,
+            96
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 2,
+            "rows": 2
+          },
+          "sourceImage": "assets/lpc-revised-everyday/home.png",
+          "sourceX": 320,
+          "sourceY": 96
+        },
+        "GRANDFATHER_CLOCK": {
+          "rect": [
+            384,
+            96,
+            32,
+            96
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          },
+          "sourceImage": "assets/lpc-revised-everyday/home.png",
+          "sourceX": 384,
+          "sourceY": 96
+        },
+        "PLANTER_TREE": {
+          "rect": [
+            416,
+            96,
+            32,
+            96
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          },
+          "sourceImage": "assets/lpc-revised-everyday/home.png",
+          "sourceX": 416,
+          "sourceY": 96
+        },
+        "POT_TREE_BLUE_WHITE": {
+          "rect": [
+            448,
+            96,
+            32,
+            96
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          },
+          "sourceImage": "assets/lpc-revised-everyday/home.png",
+          "sourceX": 448,
+          "sourceY": 96
+        },
+        "VANITY_DESK": {
+          "rect": [
+            0,
+            192,
+            64,
+            96
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 2,
+            "rows": 1
+          },
+          "sourceImage": "assets/lpc-revised-everyday/home.png",
+          "sourceX": 0,
+          "sourceY": 192
+        },
+        "BED_IRON_BLUE_E": {
+          "rect": [
+            64,
+            192,
+            96,
+            64
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 3,
+            "rows": 1
+          },
+          "sourceImage": "assets/lpc-revised-everyday/home.png",
+          "sourceX": 64,
+          "sourceY": 192
+        },
+        "BED_IRON_BLUE_W": {
+          "rect": [
+            160,
+            192,
+            96,
+            64
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 3,
+            "rows": 1
+          },
+          "sourceImage": "assets/lpc-revised-everyday/home.png",
+          "sourceX": 160,
+          "sourceY": 192
+        },
+        "BED_IRON_CREAM_E": {
+          "rect": [
+            256,
+            192,
+            96,
+            64
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 3,
+            "rows": 1
+          },
+          "sourceImage": "assets/lpc-revised-everyday/home.png",
+          "sourceX": 256,
+          "sourceY": 192
+        },
+        "BED_IRON_CREAM_W": {
+          "rect": [
+            352,
+            192,
+            96,
+            64
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 3,
+            "rows": 1
+          },
+          "sourceImage": "assets/lpc-revised-everyday/home.png",
+          "sourceX": 352,
+          "sourceY": 192
+        },
+        "BED_IRON_GREEN_E": {
+          "rect": [
+            0,
+            288,
+            96,
+            64
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 3,
+            "rows": 1
+          },
+          "sourceImage": "assets/lpc-revised-everyday/home.png",
+          "sourceX": 0,
+          "sourceY": 288
+        },
+        "BED_IRON_GREEN_W": {
+          "rect": [
+            96,
+            288,
+            96,
+            64
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 3,
+            "rows": 1
+          },
+          "sourceImage": "assets/lpc-revised-everyday/home.png",
+          "sourceX": 96,
+          "sourceY": 288
+        },
+        "PLANTER_FERN": {
+          "rect": [
+            192,
+            288,
+            32,
+            64
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          },
+          "sourceImage": "assets/lpc-revised-everyday/home.png",
+          "sourceX": 192,
+          "sourceY": 288
+        },
+        "POT_BLUE_WHITE_EMPTY": {
+          "rect": [
+            224,
+            288,
+            32,
+            64
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          },
+          "sourceImage": "assets/lpc-revised-everyday/home.png",
+          "sourceX": 224,
+          "sourceY": 288
+        },
+        "POT_FERN_BLUE_WHITE": {
+          "rect": [
+            256,
+            288,
+            32,
+            64
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          },
+          "sourceImage": "assets/lpc-revised-everyday/home.png",
+          "sourceX": 256,
+          "sourceY": 288
+        },
+        "TABLE_LONG_BROWN": {
+          "rect": [
+            288,
+            288,
+            96,
+            64
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 3,
+            "rows": 1
+          },
+          "sourceImage": "assets/lpc-revised-everyday/home.png",
+          "sourceX": 288,
+          "sourceY": 288
+        },
+        "TABLE_LONG_DARK": {
+          "rect": [
+            384,
+            288,
+            96,
+            64
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 3,
+            "rows": 1
+          },
+          "sourceImage": "assets/lpc-revised-everyday/home.png",
+          "sourceX": 384,
+          "sourceY": 288
+        },
+        "TABLE_LONG_LIGHT": {
+          "rect": [
+            0,
+            352,
+            96,
+            64
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 3,
+            "rows": 1
+          },
+          "sourceImage": "assets/lpc-revised-everyday/home.png",
+          "sourceX": 0,
+          "sourceY": 352
+        },
+        "BAR_STOOL_BLACK": {
+          "rect": [
+            96,
+            352,
+            32,
+            32
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          },
+          "sourceImage": "assets/lpc-revised-everyday/home.png",
+          "sourceX": 96,
+          "sourceY": 352
+        },
+        "BAR_STOOL_BLUE": {
+          "rect": [
+            128,
+            352,
+            32,
+            32
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          },
+          "sourceImage": "assets/lpc-revised-everyday/home.png",
+          "sourceX": 128,
+          "sourceY": 352
+        },
+        "BAR_STOOL_BROWN": {
+          "rect": [
+            160,
+            352,
+            32,
+            32
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          },
+          "sourceImage": "assets/lpc-revised-everyday/home.png",
+          "sourceX": 160,
+          "sourceY": 352
+        },
+        "BAR_STOOL_GRAY": {
+          "rect": [
+            192,
+            352,
+            32,
+            32
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          },
+          "sourceImage": "assets/lpc-revised-everyday/home.png",
+          "sourceX": 192,
+          "sourceY": 352
+        },
+        "BAR_STOOL_GREEN": {
+          "rect": [
+            224,
+            352,
+            32,
+            32
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          },
+          "sourceImage": "assets/lpc-revised-everyday/home.png",
+          "sourceX": 224,
+          "sourceY": 352
+        },
+        "BAR_STOOL_WHITE": {
+          "rect": [
+            256,
+            352,
+            32,
+            32
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          },
+          "sourceImage": "assets/lpc-revised-everyday/home.png",
+          "sourceX": 256,
+          "sourceY": 352
+        },
+        "BAR_STOOL_YELLOW": {
+          "rect": [
+            288,
+            352,
+            32,
+            32
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          },
+          "sourceImage": "assets/lpc-revised-everyday/home.png",
+          "sourceX": 288,
+          "sourceY": 352
+        },
+        "BASKET_LAUNDRY": {
+          "rect": [
+            320,
+            352,
+            32,
+            32
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          },
+          "sourceImage": "assets/lpc-revised-everyday/home.png",
+          "sourceX": 320,
+          "sourceY": 352
+        },
+        "BASKET_SHOPPING": {
+          "rect": [
+            352,
+            352,
+            32,
+            32
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          },
+          "sourceImage": "assets/lpc-revised-everyday/home.png",
+          "sourceX": 352,
+          "sourceY": 352
+        },
+        "BOOK": {
+          "rect": [
+            384,
+            352,
+            32,
+            32
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none",
+          "sourceImage": "assets/lpc-revised-everyday/home.png",
+          "sourceX": 384,
+          "sourceY": 352
+        },
+        "BOUQUET_BLUE": {
+          "rect": [
+            416,
+            352,
+            32,
+            32
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none",
+          "sourceImage": "assets/lpc-revised-everyday/home.png",
+          "sourceX": 416,
+          "sourceY": 352
+        },
+        "BOUQUET_ORANGE": {
+          "rect": [
+            448,
+            352,
+            32,
+            32
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none",
+          "sourceImage": "assets/lpc-revised-everyday/home.png",
+          "sourceX": 448,
+          "sourceY": 352
+        },
+        "BOWL_WHITE": {
+          "rect": [
+            480,
+            352,
+            32,
+            32
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none",
+          "sourceImage": "assets/lpc-revised-everyday/home.png",
+          "sourceX": 480,
+          "sourceY": 352
+        },
+        "BOX_CARDBOARD_OPEN": {
+          "rect": [
+            0,
+            416,
+            32,
+            32
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          },
+          "sourceImage": "assets/lpc-revised-everyday/home.png",
+          "sourceX": 0,
+          "sourceY": 416
+        },
+        "CUTTING_BOARD": {
+          "rect": [
+            32,
+            416,
+            32,
+            32
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none",
+          "sourceImage": "assets/lpc-revised-everyday/home.png",
+          "sourceX": 32,
+          "sourceY": 416
+        },
+        "CUTTING_BOARD_HERBS": {
+          "rect": [
+            64,
+            416,
+            32,
+            32
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none",
+          "sourceImage": "assets/lpc-revised-everyday/home.png",
+          "sourceX": 64,
+          "sourceY": 416
+        },
+        "HANGING_PANS": {
+          "rect": [
+            96,
+            416,
+            32,
+            32
+          ],
+          "class": "wall-mount",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "wall"
+          ],
+          "placementAnchors": [
+            "structure"
+          ],
+          "collision": "none",
+          "sourceImage": "assets/lpc-revised-everyday/home.png",
+          "sourceX": 96,
+          "sourceY": 416
+        },
+        "JARS_COLORED": {
+          "rect": [
+            128,
+            416,
+            32,
+            32
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none",
+          "sourceImage": "assets/lpc-revised-everyday/home.png",
+          "sourceX": 128,
+          "sourceY": 416
+        },
+        "PAINTING_BLOSSOMS": {
+          "rect": [
+            160,
+            416,
+            64,
+            32
+          ],
+          "class": "wall-mount",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "wall"
+          ],
+          "placementAnchors": [
+            "structure"
+          ],
+          "collision": "none",
+          "sourceImage": "assets/lpc-revised-everyday/home.png",
+          "sourceX": 160,
+          "sourceY": 416
+        },
+        "PAINTING_DESERT": {
+          "rect": [
+            224,
+            416,
+            96,
+            32
+          ],
+          "class": "wall-mount",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "wall"
+          ],
+          "placementAnchors": [
+            "structure"
+          ],
+          "collision": "none",
+          "sourceImage": "assets/lpc-revised-everyday/home.png",
+          "sourceX": 224,
+          "sourceY": 416
+        },
+        "PAINTING_HARBOR": {
+          "rect": [
+            320,
+            416,
+            64,
+            32
+          ],
+          "class": "wall-mount",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "wall"
+          ],
+          "placementAnchors": [
+            "structure"
+          ],
+          "collision": "none",
+          "sourceImage": "assets/lpc-revised-everyday/home.png",
+          "sourceX": 320,
+          "sourceY": 416
+        },
+        "PAINTING_MOUNTAINS": {
+          "rect": [
+            384,
+            416,
+            96,
+            32
+          ],
+          "class": "wall-mount",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "wall"
+          ],
+          "placementAnchors": [
+            "structure"
+          ],
+          "collision": "none",
+          "sourceImage": "assets/lpc-revised-everyday/home.png",
+          "sourceX": 384,
+          "sourceY": 416
+        },
+        "PAINTING_WATERFALL": {
+          "rect": [
+            0,
+            448,
+            64,
+            32
+          ],
+          "class": "wall-mount",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "wall"
+          ],
+          "placementAnchors": [
+            "structure"
+          ],
+          "collision": "none",
+          "sourceImage": "assets/lpc-revised-everyday/home.png",
+          "sourceX": 0,
+          "sourceY": 448
+        },
+        "PLACE_SETTING_N": {
+          "rect": [
+            64,
+            448,
+            32,
+            32
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none",
+          "sourceImage": "assets/lpc-revised-everyday/home.png",
+          "sourceX": 64,
+          "sourceY": 448
+        },
+        "PLACE_SETTING_S": {
+          "rect": [
+            96,
+            448,
+            32,
+            32
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none",
+          "sourceImage": "assets/lpc-revised-everyday/home.png",
+          "sourceX": 96,
+          "sourceY": 448
+        },
+        "PLANT_POT_BLUE": {
+          "rect": [
+            128,
+            448,
+            32,
+            32
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none",
+          "sourceImage": "assets/lpc-revised-everyday/home.png",
+          "sourceX": 128,
+          "sourceY": 448
+        },
+        "PLATE_WHITE": {
+          "rect": [
+            160,
+            448,
+            32,
+            32
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none",
+          "sourceImage": "assets/lpc-revised-everyday/home.png",
+          "sourceX": 160,
+          "sourceY": 448
+        },
+        "SOUP_TUREEN": {
+          "rect": [
+            192,
+            448,
+            32,
+            32
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none",
+          "sourceImage": "assets/lpc-revised-everyday/home.png",
+          "sourceX": 192,
+          "sourceY": 448
+        },
+        "WALL_MIRROR_WIDE": {
+          "rect": [
+            224,
+            448,
+            64,
+            32
+          ],
+          "class": "wall-mount",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "wall"
+          ],
+          "placementAnchors": [
+            "structure"
+          ],
+          "collision": "none",
+          "sourceImage": "assets/lpc-revised-everyday/home.png",
+          "sourceX": 224,
+          "sourceY": 448
+        },
+        "WINE_BOTTLE": {
+          "rect": [
+            288,
+            448,
+            32,
+            32
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none",
+          "sourceImage": "assets/lpc-revised-everyday/home.png",
+          "sourceX": 288,
+          "sourceY": 448
+        },
+        "WINE_GLASS": {
+          "rect": [
+            320,
+            448,
+            32,
+            32
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none",
+          "sourceImage": "assets/lpc-revised-everyday/home.png",
+          "sourceX": 320,
+          "sourceY": 448
+        }
+      }
+    },
+    {
+      "key": "authored-everyday-bright",
+      "title": "LPC Revised: fruit, vegetables, meat and what is red",
+      "keepFrame": true,
+      "promotion": {
+        "packName": "props-authored-everyday-bright",
+        "retone": "lut",
+        "copyright": "LPC Revised - Eliza Wyatt, Lanea Zimmerman, bluecarrot16 et al. (OGA-BY-3.0; CREDITS.txt ships)"
+      },
+      "prefabs": {
+        "BED_DOUBLE_RUST_E": {
+          "rect": [
+            0,
+            0,
+            96,
+            96
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 3,
+            "rows": 2
+          },
+          "sourceImage": "assets/lpc-revised-everyday/bright.png",
+          "sourceX": 0,
+          "sourceY": 0
+        },
+        "BED_DOUBLE_RUST_S": {
+          "rect": [
+            96,
+            0,
+            64,
+            96
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 2,
+            "rows": 2
+          },
+          "sourceImage": "assets/lpc-revised-everyday/bright.png",
+          "sourceX": 96,
+          "sourceY": 0
+        },
+        "BED_DOUBLE_RUST_W": {
+          "rect": [
+            160,
+            0,
+            96,
+            96
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 3,
+            "rows": 2
+          },
+          "sourceImage": "assets/lpc-revised-everyday/bright.png",
+          "sourceX": 160,
+          "sourceY": 0
+        },
+        "BED_IRON_RUST_N": {
+          "rect": [
+            256,
+            0,
+            64,
+            96
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 2,
+            "rows": 2
+          },
+          "sourceImage": "assets/lpc-revised-everyday/bright.png",
+          "sourceX": 256,
+          "sourceY": 0
+        },
+        "BED_IRON_RUST_S": {
+          "rect": [
+            320,
+            0,
+            64,
+            96
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 2,
+            "rows": 2
+          },
+          "sourceImage": "assets/lpc-revised-everyday/bright.png",
+          "sourceX": 320,
+          "sourceY": 0
+        },
+        "BED_IRON_RUST_E": {
+          "rect": [
+            384,
+            0,
+            96,
+            64
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 3,
+            "rows": 1
+          },
+          "sourceImage": "assets/lpc-revised-everyday/bright.png",
+          "sourceX": 384,
+          "sourceY": 0
+        },
+        "BED_IRON_RUST_W": {
+          "rect": [
+            0,
+            96,
+            96,
+            64
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 3,
+            "rows": 1
+          },
+          "sourceImage": "assets/lpc-revised-everyday/bright.png",
+          "sourceX": 0,
+          "sourceY": 96
+        },
+        "PAINTING_POPPIES": {
+          "rect": [
+            96,
+            96,
+            32,
+            64
+          ],
+          "class": "wall-mount",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "wall"
+          ],
+          "placementAnchors": [
+            "structure"
+          ],
+          "collision": "none",
+          "sourceImage": "assets/lpc-revised-everyday/bright.png",
+          "sourceX": 96,
+          "sourceY": 96
+        },
+        "PRODUCE_CRATE_BANANAS_GREEN": {
+          "rect": [
+            128,
+            96,
+            32,
+            64
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing",
+            "produce"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          },
+          "sourceImage": "assets/lpc-revised-everyday/bright.png",
+          "sourceX": 128,
+          "sourceY": 96
+        },
+        "PRODUCE_CRATE_BEANS": {
+          "rect": [
+            160,
+            96,
+            32,
+            64
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing",
+            "produce"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          },
+          "sourceImage": "assets/lpc-revised-everyday/bright.png",
+          "sourceX": 160,
+          "sourceY": 96
+        },
+        "PRODUCE_CRATE_BLUEBERRIES": {
+          "rect": [
+            192,
+            96,
+            32,
+            64
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing",
+            "produce"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          },
+          "sourceImage": "assets/lpc-revised-everyday/bright.png",
+          "sourceX": 192,
+          "sourceY": 96
+        },
+        "PRODUCE_CRATE_BROCCOLI": {
+          "rect": [
+            224,
+            96,
+            32,
+            64
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing",
+            "produce"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          },
+          "sourceImage": "assets/lpc-revised-everyday/bright.png",
+          "sourceX": 224,
+          "sourceY": 96
+        },
+        "PRODUCE_CRATE_CABBAGES_GREEN": {
+          "rect": [
+            256,
+            96,
+            32,
+            64
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing",
+            "produce"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          },
+          "sourceImage": "assets/lpc-revised-everyday/bright.png",
+          "sourceX": 256,
+          "sourceY": 96
+        },
+        "PRODUCE_CRATE_CABBAGES_RED": {
+          "rect": [
+            288,
+            96,
+            32,
+            64
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing",
+            "produce"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          },
+          "sourceImage": "assets/lpc-revised-everyday/bright.png",
+          "sourceX": 288,
+          "sourceY": 96
+        },
+        "PRODUCE_CRATE_CUCUMBERS": {
+          "rect": [
+            320,
+            96,
+            32,
+            64
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing",
+            "produce"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          },
+          "sourceImage": "assets/lpc-revised-everyday/bright.png",
+          "sourceX": 320,
+          "sourceY": 96
+        },
+        "PRODUCE_CRATE_GOURDS": {
+          "rect": [
+            352,
+            96,
+            32,
+            64
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing",
+            "produce"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          },
+          "sourceImage": "assets/lpc-revised-everyday/bright.png",
+          "sourceX": 352,
+          "sourceY": 96
+        },
+        "PRODUCE_CRATE_GRAPES_GREEN": {
+          "rect": [
+            384,
+            96,
+            32,
+            64
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing",
+            "produce"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          },
+          "sourceImage": "assets/lpc-revised-everyday/bright.png",
+          "sourceX": 384,
+          "sourceY": 96
+        },
+        "PRODUCE_CRATE_GRAPES_RED": {
+          "rect": [
+            416,
+            96,
+            32,
+            64
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing",
+            "produce"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          },
+          "sourceImage": "assets/lpc-revised-everyday/bright.png",
+          "sourceX": 416,
+          "sourceY": 96
+        },
+        "PRODUCE_CRATE_LEEKS": {
+          "rect": [
+            448,
+            96,
+            32,
+            64
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing",
+            "produce"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          },
+          "sourceImage": "assets/lpc-revised-everyday/bright.png",
+          "sourceX": 448,
+          "sourceY": 96
+        },
+        "PRODUCE_CRATE_MANGOES": {
+          "rect": [
+            480,
+            96,
+            32,
+            64
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing",
+            "produce"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          },
+          "sourceImage": "assets/lpc-revised-everyday/bright.png",
+          "sourceX": 480,
+          "sourceY": 96
+        },
+        "PRODUCE_CRATE_MELONS": {
+          "rect": [
+            0,
+            160,
+            32,
+            64
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing",
+            "produce"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          },
+          "sourceImage": "assets/lpc-revised-everyday/bright.png",
+          "sourceX": 0,
+          "sourceY": 160
+        },
+        "PRODUCE_CRATE_PEACHES": {
+          "rect": [
+            32,
+            160,
+            32,
+            64
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing",
+            "produce"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          },
+          "sourceImage": "assets/lpc-revised-everyday/bright.png",
+          "sourceX": 32,
+          "sourceY": 160
+        },
+        "PRODUCE_CRATE_PEPPERS_HOT": {
+          "rect": [
+            64,
+            160,
+            32,
+            64
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing",
+            "produce"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          },
+          "sourceImage": "assets/lpc-revised-everyday/bright.png",
+          "sourceX": 64,
+          "sourceY": 160
+        },
+        "PRODUCE_CRATE_PLUMS": {
+          "rect": [
+            96,
+            160,
+            32,
+            64
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing",
+            "produce"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          },
+          "sourceImage": "assets/lpc-revised-everyday/bright.png",
+          "sourceX": 96,
+          "sourceY": 160
+        },
+        "PRODUCE_CRATE_RADISHES": {
+          "rect": [
+            128,
+            160,
+            32,
+            64
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing",
+            "produce"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          },
+          "sourceImage": "assets/lpc-revised-everyday/bright.png",
+          "sourceX": 128,
+          "sourceY": 160
+        },
+        "PRODUCE_CRATE_SQUASH": {
+          "rect": [
+            160,
+            160,
+            32,
+            64
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing",
+            "produce"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          },
+          "sourceImage": "assets/lpc-revised-everyday/bright.png",
+          "sourceX": 160,
+          "sourceY": 160
+        },
+        "PRODUCE_CRATE_STRAWBERRIES": {
+          "rect": [
+            192,
+            160,
+            32,
+            64
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing",
+            "produce"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          },
+          "sourceImage": "assets/lpc-revised-everyday/bright.png",
+          "sourceX": 192,
+          "sourceY": 160
+        },
+        "PRODUCE_CRATE_TOMATOES": {
+          "rect": [
+            224,
+            160,
+            32,
+            64
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing",
+            "produce"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          },
+          "sourceImage": "assets/lpc-revised-everyday/bright.png",
+          "sourceX": 224,
+          "sourceY": 160
+        },
+        "BANANAS_GREEN": {
+          "rect": [
+            256,
+            160,
+            32,
+            32
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "food",
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none",
+          "sourceImage": "assets/lpc-revised-everyday/bright.png",
+          "sourceX": 256,
+          "sourceY": 160
+        },
+        "BAR_STOOL_RUST": {
+          "rect": [
+            288,
+            160,
+            32,
+            32
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          },
+          "sourceImage": "assets/lpc-revised-everyday/bright.png",
+          "sourceX": 288,
+          "sourceY": 160
+        },
+        "BOUQUET_PINK": {
+          "rect": [
+            320,
+            160,
+            32,
+            32
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none",
+          "sourceImage": "assets/lpc-revised-everyday/bright.png",
+          "sourceX": 320,
+          "sourceY": 160
+        },
+        "BOUQUET_RED": {
+          "rect": [
+            352,
+            160,
+            32,
+            32
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none",
+          "sourceImage": "assets/lpc-revised-everyday/bright.png",
+          "sourceX": 352,
+          "sourceY": 160
+        },
+        "BROCCOLI": {
+          "rect": [
+            384,
+            160,
+            32,
+            32
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "food",
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none",
+          "sourceImage": "assets/lpc-revised-everyday/bright.png",
+          "sourceX": 384,
+          "sourceY": 160
+        },
+        "BUTTER": {
+          "rect": [
+            416,
+            160,
+            32,
+            32
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "food",
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none",
+          "sourceImage": "assets/lpc-revised-everyday/bright.png",
+          "sourceX": 416,
+          "sourceY": 160
+        },
+        "CABBAGES_GREEN": {
+          "rect": [
+            448,
+            160,
+            32,
+            32
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "food",
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none",
+          "sourceImage": "assets/lpc-revised-everyday/bright.png",
+          "sourceX": 448,
+          "sourceY": 160
+        },
+        "CHEESE_WEDGE": {
+          "rect": [
+            480,
+            160,
+            32,
+            32
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "food",
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none",
+          "sourceImage": "assets/lpc-revised-everyday/bright.png",
+          "sourceX": 480,
+          "sourceY": 160
+        },
+        "CHEESE_WHEEL_RED": {
+          "rect": [
+            0,
+            224,
+            32,
+            32
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "food",
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none",
+          "sourceImage": "assets/lpc-revised-everyday/bright.png",
+          "sourceX": 0,
+          "sourceY": 224
+        },
+        "CHEESE_WHEEL_WHITE": {
+          "rect": [
+            32,
+            224,
+            32,
+            32
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "food",
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none",
+          "sourceImage": "assets/lpc-revised-everyday/bright.png",
+          "sourceX": 32,
+          "sourceY": 224
+        },
+        "CHEESE_WHEEL_YELLOW_CUT": {
+          "rect": [
+            64,
+            224,
+            32,
+            32
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "food",
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none",
+          "sourceImage": "assets/lpc-revised-everyday/bright.png",
+          "sourceX": 64,
+          "sourceY": 224
+        },
+        "CRAB": {
+          "rect": [
+            96,
+            224,
+            32,
+            32
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "food",
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none",
+          "sourceImage": "assets/lpc-revised-everyday/bright.png",
+          "sourceX": 96,
+          "sourceY": 224
+        },
+        "DONUT_PINK": {
+          "rect": [
+            128,
+            224,
+            32,
+            32
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "food",
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none",
+          "sourceImage": "assets/lpc-revised-everyday/bright.png",
+          "sourceX": 128,
+          "sourceY": 224
+        },
+        "DRUMSTICKS": {
+          "rect": [
+            160,
+            224,
+            32,
+            32
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "food",
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none",
+          "sourceImage": "assets/lpc-revised-everyday/bright.png",
+          "sourceX": 160,
+          "sourceY": 224
+        },
+        "EGGS_FRIED": {
+          "rect": [
+            192,
+            224,
+            32,
+            32
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "food",
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none",
+          "sourceImage": "assets/lpc-revised-everyday/bright.png",
+          "sourceX": 192,
+          "sourceY": 224
+        },
+        "EGGS_WHITE": {
+          "rect": [
+            224,
+            224,
+            32,
+            32
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "food",
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none",
+          "sourceImage": "assets/lpc-revised-everyday/bright.png",
+          "sourceX": 224,
+          "sourceY": 224
+        },
+        "FISH_BASS": {
+          "rect": [
+            256,
+            224,
+            32,
+            32
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "food",
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none",
+          "sourceImage": "assets/lpc-revised-everyday/bright.png",
+          "sourceX": 256,
+          "sourceY": 224
+        },
+        "FISH_HERRING": {
+          "rect": [
+            288,
+            224,
+            32,
+            32
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "food",
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none",
+          "sourceImage": "assets/lpc-revised-everyday/bright.png",
+          "sourceX": 288,
+          "sourceY": 224
+        },
+        "FISH_HERRING_PILE": {
+          "rect": [
+            320,
+            224,
+            32,
+            32
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "food",
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none",
+          "sourceImage": "assets/lpc-revised-everyday/bright.png",
+          "sourceX": 320,
+          "sourceY": 224
+        },
+        "GOURDS": {
+          "rect": [
+            352,
+            224,
+            32,
+            32
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "food",
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none",
+          "sourceImage": "assets/lpc-revised-everyday/bright.png",
+          "sourceX": 352,
+          "sourceY": 224
+        },
+        "GRAPES_GREEN": {
+          "rect": [
+            384,
+            224,
+            32,
+            32
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "food",
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none",
+          "sourceImage": "assets/lpc-revised-everyday/bright.png",
+          "sourceX": 384,
+          "sourceY": 224
+        },
+        "GRAPES_RED": {
+          "rect": [
+            416,
+            224,
+            32,
+            32
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "food",
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none",
+          "sourceImage": "assets/lpc-revised-everyday/bright.png",
+          "sourceX": 416,
+          "sourceY": 224
+        },
+        "HAMBURGER": {
+          "rect": [
+            448,
+            224,
+            32,
+            32
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "food",
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none",
+          "sourceImage": "assets/lpc-revised-everyday/bright.png",
+          "sourceX": 448,
+          "sourceY": 224
+        },
+        "HAMS": {
+          "rect": [
+            480,
+            224,
+            32,
+            32
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "food",
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none",
+          "sourceImage": "assets/lpc-revised-everyday/bright.png",
+          "sourceX": 480,
+          "sourceY": 224
+        },
+        "LEEKS": {
+          "rect": [
+            0,
+            256,
+            32,
+            32
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "food",
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none",
+          "sourceImage": "assets/lpc-revised-everyday/bright.png",
+          "sourceX": 0,
+          "sourceY": 256
+        },
+        "LOBSTER": {
+          "rect": [
+            32,
+            256,
+            32,
+            32
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "food",
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none",
+          "sourceImage": "assets/lpc-revised-everyday/bright.png",
+          "sourceX": 32,
+          "sourceY": 256
+        },
+        "MELONS": {
+          "rect": [
+            64,
+            256,
+            32,
+            32
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "food",
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none",
+          "sourceImage": "assets/lpc-revised-everyday/bright.png",
+          "sourceX": 64,
+          "sourceY": 256
+        },
+        "PEACHES": {
+          "rect": [
+            96,
+            256,
+            32,
+            32
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "food",
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none",
+          "sourceImage": "assets/lpc-revised-everyday/bright.png",
+          "sourceX": 96,
+          "sourceY": 256
+        },
+        "PEPPERS_HOT": {
+          "rect": [
+            128,
+            256,
+            32,
+            32
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "food",
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none",
+          "sourceImage": "assets/lpc-revised-everyday/bright.png",
+          "sourceX": 128,
+          "sourceY": 256
+        },
+        "RADISHES": {
+          "rect": [
+            160,
+            256,
+            32,
+            32
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "food",
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none",
+          "sourceImage": "assets/lpc-revised-everyday/bright.png",
+          "sourceX": 160,
+          "sourceY": 256
+        },
+        "RICE_BOWL": {
+          "rect": [
+            192,
+            256,
+            32,
+            32
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "food",
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none",
+          "sourceImage": "assets/lpc-revised-everyday/bright.png",
+          "sourceX": 192,
+          "sourceY": 256
+        },
+        "SALAD_BOWL": {
+          "rect": [
+            224,
+            256,
+            32,
+            32
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "food",
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none",
+          "sourceImage": "assets/lpc-revised-everyday/bright.png",
+          "sourceX": 224,
+          "sourceY": 256
+        },
+        "SAUSAGES": {
+          "rect": [
+            256,
+            256,
+            32,
+            32
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "food",
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none",
+          "sourceImage": "assets/lpc-revised-everyday/bright.png",
+          "sourceX": 256,
+          "sourceY": 256
+        },
+        "SOUP_GREEN": {
+          "rect": [
+            288,
+            256,
+            32,
+            32
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "food",
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none",
+          "sourceImage": "assets/lpc-revised-everyday/bright.png",
+          "sourceX": 288,
+          "sourceY": 256
+        },
+        "SOUP_TOMATO": {
+          "rect": [
+            320,
+            256,
+            32,
+            32
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "food",
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none",
+          "sourceImage": "assets/lpc-revised-everyday/bright.png",
+          "sourceX": 320,
+          "sourceY": 256
+        },
+        "STEAK_RAW": {
+          "rect": [
+            352,
+            256,
+            32,
+            32
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "food",
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none",
+          "sourceImage": "assets/lpc-revised-everyday/bright.png",
+          "sourceX": 352,
+          "sourceY": 256
+        },
+        "STRAWBERRIES": {
+          "rect": [
+            384,
+            256,
+            32,
+            32
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "food",
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none",
+          "sourceImage": "assets/lpc-revised-everyday/bright.png",
+          "sourceX": 384,
+          "sourceY": 256
+        },
+        "TOMATOES": {
+          "rect": [
+            416,
+            256,
+            32,
+            32
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "food",
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none",
+          "sourceImage": "assets/lpc-revised-everyday/bright.png",
+          "sourceX": 416,
+          "sourceY": 256
+        }
+      }
+    },
+    {
+      "key": "authored-market-stalls",
+      "title": "Market stalls with cloth roofs",
+      "keepFrame": true,
+      "promotion": {
+        "packName": "props-authored-market-stalls",
+        "retone": "lut",
+        "copyright": "[LPC] Medieval Village Decorations - bluecarrot16 et al., with food from LPC Revised - Eliza Wyatt et al. (CC-BY-SA-4.0; CREDITS.txt ships)"
+      },
+      "prefabs": {
+        "MARKET_STALL_BREAD": {
+          "rect": [
+            0,
+            0,
+            64,
+            128
+          ],
+          "class": "structure",
+          "semanticRoles": [
+            "market",
+            "market-stall",
+            "vendor-fixture"
+          ],
+          "zoneTags": [
+            "exterior",
+            "market",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 2,
+            "rows": 1
+          },
+          "sourceImage": "assets/lpc-market-stalls/stalls.png",
+          "sourceX": 0,
+          "sourceY": 0
+        },
+        "MARKET_STALL_PRODUCE": {
+          "rect": [
+            64,
+            0,
+            64,
+            128
+          ],
+          "class": "structure",
+          "semanticRoles": [
+            "market",
+            "market-stall",
+            "vendor-fixture"
+          ],
+          "zoneTags": [
+            "exterior",
+            "market",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 2,
+            "rows": 1
+          },
+          "sourceImage": "assets/lpc-market-stalls/stalls.png",
+          "sourceX": 64,
+          "sourceY": 0
+        },
+        "MARKET_STALL_CHEESE": {
+          "rect": [
+            128,
+            0,
+            64,
+            128
+          ],
+          "class": "structure",
+          "semanticRoles": [
+            "market",
+            "market-stall",
+            "vendor-fixture"
+          ],
+          "zoneTags": [
+            "exterior",
+            "market",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 2,
+            "rows": 1
+          },
+          "sourceImage": "assets/lpc-market-stalls/stalls.png",
+          "sourceX": 128,
+          "sourceY": 0
+        },
+        "MARKET_STALL_RED": {
+          "rect": [
+            192,
+            0,
+            64,
+            128
+          ],
+          "class": "structure",
+          "semanticRoles": [
+            "market",
+            "market-stall",
+            "vendor-fixture"
+          ],
+          "zoneTags": [
+            "exterior",
+            "market",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 2,
+            "rows": 1
+          },
+          "sourceImage": "assets/lpc-market-stalls/stalls.png",
+          "sourceX": 192,
+          "sourceY": 0
+        },
+        "MARKET_STALL_GREEN": {
+          "rect": [
+            256,
+            0,
+            64,
+            128
+          ],
+          "class": "structure",
+          "semanticRoles": [
+            "market",
+            "market-stall",
+            "vendor-fixture"
+          ],
+          "zoneTags": [
+            "exterior",
+            "market",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 2,
+            "rows": 1
+          },
+          "sourceImage": "assets/lpc-market-stalls/stalls.png",
+          "sourceX": 256,
+          "sourceY": 0
+        },
+        "MARKET_STALL_BLUE": {
+          "rect": [
+            320,
+            0,
+            64,
+            128
+          ],
+          "class": "structure",
+          "semanticRoles": [
+            "market",
+            "market-stall",
+            "vendor-fixture"
+          ],
+          "zoneTags": [
+            "exterior",
+            "market",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 2,
+            "rows": 1
+          },
+          "sourceImage": "assets/lpc-market-stalls/stalls.png",
+          "sourceX": 320,
+          "sourceY": 0
+        }
+      }
     }
   ]
 }
