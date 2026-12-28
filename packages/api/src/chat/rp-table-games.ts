@@ -13,6 +13,9 @@ export type GameId =
   | "farkle"
   | "liars-dice"
   | "crown-and-anchor"
+  | "roulette"
+  | "slots"
+  | "raffle"
   | "chess"
   | "checkers"
   | "four-in-a-row"
@@ -44,9 +47,27 @@ export interface HouseRule {
   names?: readonly [off: string, on: string];
   /** Anything but the usual is against the house: for fun, or where the house has currency. */
   needsHouse?: true;
+  /** Means nothing without currency. */
+  onlyForCurrency?: true;
   usual: number | boolean;
   /** The rule in the line above the table; nothing when there is nothing to say. */
   said(value: number | boolean): string;
+}
+
+export interface StakesWords {
+  /** Over the ways to play for something. */
+  ask: string;
+  /** After the box for how much currency. */
+  each: string;
+  /** While that box makes no sense. */
+  eachMissing: string;
+  /** An example in the box for something else, and what is said while it is empty. */
+  example: string;
+  missing: string;
+  /** The line at the table. */
+  fun: string;
+  currency(each: number): string;
+  own(text: string): string;
 }
 
 export interface GameKind {
@@ -63,6 +84,10 @@ export interface GameKind {
   isAgainstHouse?: true;
   /** Nobody can play it well or badly. */
   isLuck?: true;
+  /** A game has to ask for it before anybody can play it. */
+  isAskedFor?: true;
+  /** What is played for, where the usual words don't fit. */
+  words?: StakesWords;
   rules: readonly HouseRule[];
 }
 
@@ -237,6 +262,111 @@ export const GAMES: readonly GameKind[] = [
     ],
   },
   {
+    id: "roulette",
+    group: "Luck",
+    title: "Roulette",
+    about: "1-5 players",
+    chips: true,
+    forCurrency: true,
+    mostComputers: 3,
+    isLuck: true,
+    isAskedFor: true,
+    rules: [
+      { ...CHIPS, of: [50, 100, 200], usual: 100 },
+      {
+        key: "turns",
+        label: "Who holds the bank",
+        names: ["The computer", "Take turns"],
+        needsHouse: true,
+        usual: true,
+        said: (on) => (on ? "" : "the computer holds the bank"),
+      },
+      {
+        key: "zeros",
+        label: "Zeros on the wheel",
+        about: "The bank lives on them. Without one, nobody has an edge.",
+        of: [0, 1, 2],
+        usual: 1,
+        said: (zeros) => ["no zero", "one zero", "two zeros"][Number(zeros)]!,
+      },
+    ],
+  },
+  {
+    id: "slots",
+    group: "Luck",
+    title: "Slot machines",
+    about: "1-5 players",
+    chips: true,
+    forCurrency: true,
+    mostComputers: 0,
+    isAgainstHouse: true,
+    isLuck: true,
+    isAskedFor: true,
+    rules: [
+      MORE_CHIPS,
+      {
+        key: "back",
+        label: "Pays back",
+        about: "Out of every 100 chips, in the long run.",
+        of: [85, 93, 98],
+        usual: 93,
+        said: (back) => `pays back ${back} of every 100 chips`,
+      },
+    ],
+  },
+  {
+    id: "raffle",
+    group: "Luck",
+    title: "Raffle",
+    about: "Up to 60 people",
+    chips: false,
+    forCurrency: true,
+    mostComputers: 0,
+    isLuck: true,
+    words: {
+      ask: "What is the prize?",
+      each: "for a ticket. The tickets make the prize.",
+      eachMissing: "Say what a ticket costs, in whole currency.",
+      example: "A basket of apples",
+      missing: "Write what the prize is.",
+      fun: "Just for fun",
+      currency: (each) => `A ticket is ${each} local currency`,
+      own: (text) => `The prize: ${text}`,
+    },
+    rules: [
+      {
+        key: "most",
+        label: "Tickets each",
+        about: "The most one person can take.",
+        of: [1, 5, 20],
+        usual: 5,
+        said: (most) => (most === 1 ? "one ticket each" : `up to ${most} tickets each`),
+      },
+      {
+        key: "winners",
+        label: "Winners",
+        of: [1, 2, 3],
+        usual: 1,
+        said: (winners) => (winners === 1 ? "" : `${winners} winners`),
+      },
+      {
+        key: "host",
+        label: "You can take tickets too",
+        about: "Whoever starts the raffle runs it and does the draw.",
+        usual: false,
+        said: (on) => (on ? "whoever runs it takes part" : ""),
+      },
+      {
+        key: "half",
+        label: "Half of what the tickets cost is yours",
+        about: "For whoever runs the raffle.",
+        onlyForCurrency: true,
+        usual: false,
+        said: (on) => (on ? "half goes to whoever runs it" : ""),
+      },
+    ],
+  },
+  {
     id: "chess",
     group: "Board games",
     title: "Chess",
@@ -297,6 +427,10 @@ export const GAMES: readonly GameKind[] = [
 
 export const gameKind = (id: string): GameKind | undefined => GAMES.find((one) => one.id === id);
 
+/** The games people can play here, from what the game says (`games` in game/tables.ts). */
+export const gamesOf = ({ games = {} }: { games?: Partial<Record<GameId, boolean>> }): GameId[] =>
+  GAMES.filter(({ id, isAskedFor }) => games[id] ?? !isAskedFor).map(({ id }) => id);
+
 /** What a game is called here: a look can give it another name. */
 export const titleOf = (id: string): string => named(id, gameKind(id)?.title ?? id);
 
@@ -316,9 +450,10 @@ export function readSetup(
   const sent = (value ?? {}) as Record<string, unknown>;
   const picked = (sent.rules ?? {}) as Record<string, unknown>;
   const rules: Rules = {};
-  for (const { key, of, usual, needsHouse } of kind.rules) {
+  for (const { key, of, usual, needsHouse, onlyForCurrency } of kind.rules) {
     const choice = picked[key] ?? usual;
     if (needsHouse && !canUseHouse && choice !== usual) return null;
+    if (onlyForCurrency && stakes !== "currency" && choice !== usual) return null;
     const isOffered = of ? of.includes(choice as number) : typeof choice === "boolean";
     if (!isOffered) return null;
     rules[key] = choice as number | boolean;

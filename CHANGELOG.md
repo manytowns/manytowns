@@ -2,6 +2,25 @@
 
 What changed for people who play or run a game, newest first.
 
+## [Unreleased] (follows 0.1.12)
+
+### Added
+
+- **Raffles at the tables.** Whoever starts one names a prize, or sets what a ticket costs in local currency and the
+  tickets make the prize. Up to 60 people take tickets, and they can walk away: the raffle waits for a day. There can be
+  one to three winners, and half of the pot can go to whoever runs it.
+- **Roulette and slot machines**, for games that ask for them with `tables.games`. Nobody can play them otherwise,
+  because they raise the age a game is rated for in some countries. The bank at the wheel goes round the table, or
+  the computer holds it. Each machine says how much it pays back in the long run, and the house rules pick how much.
+  For local currency, the machines need a house to pay it.
+- A game can turn off any game at the tables, also with `tables.games`. See "Which games are at the tables" in
+  `docs/a-game.md`.
+- A game's look can bring its own pictures and names for the reels: `reel-cherry` and so on.
+
+### Changed
+
+- A game has to change nothing.
+
 ## [0.1.12] - 2026-12-28
 
 ### Added

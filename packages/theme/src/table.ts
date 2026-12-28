@@ -5,7 +5,18 @@ const RANKS = ["2", "3", "4", "5", "6", "7", "8", "9", "10", "jack", "queen", "k
 const SYMBOLS = ["crown", "anchor", "heart", "diamond", "spade", "club"];
 const CHESS = ["pawn", "knight", "bishop", "rook", "queen", "king"];
 const BOARDS = ["chess", "checkers", "four-in-a-row", "mancala"];
-const OTHERS = ["draw-poker", "holdem", "twenty-one", "farkle", "liars-dice", "crown-and-anchor"];
+const OTHERS = [
+  "draw-poker",
+  "holdem",
+  "twenty-one",
+  "farkle",
+  "liars-dice",
+  "crown-and-anchor",
+  "roulette",
+  "slots",
+  "raffle",
+];
+const REEL = ["cherry", "lemon", "clover", "bell", "star", "seven"];
 
 /** Every picture there can be, without its ending. */
 export const TABLE_PICTURES: ReadonlySet<string> = new Set([
@@ -14,6 +25,7 @@ export const TABLE_PICTURES: ReadonlySet<string> = new Set([
   ...RANKS.flatMap((rank) => [`card-${rank}`, ...SUITS.map((suit) => `card-${rank}-${suit}`)]),
   ...[1, 2, 3, 4, 5, 6].map((die) => `die-${die}`),
   ...SYMBOLS.map((symbol) => `symbol-${symbol}`),
+  ...REEL.map((symbol) => `reel-${symbol}`),
   ...BOARDS.map((board) => `board-${board}`),
   ...["white", "black"].flatMap((side) => CHESS.map((piece) => `piece-chess-${side}-${piece}`)),
   ...["white", "red"].flatMap((side) => [
@@ -24,10 +36,11 @@ export const TABLE_PICTURES: ReadonlySet<string> = new Set([
   "stone",
 ]);
 
-/** What can have another name at the tables: the suits, the six symbols, and the games. */
+/** What can have another name at the tables: the suits, the symbols on dice and reels, and the games. */
 export const TABLE_NAMES: ReadonlySet<string> = new Set([
   ...SUITS,
   ...SYMBOLS,
+  ...REEL,
   ...BOARDS,
   ...OTHERS,
 ]);

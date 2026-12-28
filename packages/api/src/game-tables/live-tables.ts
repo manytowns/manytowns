@@ -21,7 +21,7 @@ import {
   type ShownCharacter,
 } from "../character-selection.ts";
 import type { Debt, GameTableView, Slip, Stakes } from "../chat/rp-game-table.ts";
-import { PLAIN_SETUP, titleOf, type GameId, type Setup } from "../chat/rp-table-games.ts";
+import { gamesOf, PLAIN_SETUP, titleOf, type GameId, type Setup } from "../chat/rp-table-games.ts";
 import type { ApiConfig } from "../config.ts";
 import type { GameParts } from "../game/game.ts";
 import { getCatalog } from "../lpc-catalog.ts";
@@ -37,6 +37,9 @@ import { farkle } from "./farkle.ts";
 import { fourInARow } from "./four-in-a-row.ts";
 import { liarsDice } from "./liars-dice.ts";
 import { mancala } from "./mancala.ts";
+import { raffle } from "./raffle.ts";
+import { roulette } from "./roulette.ts";
+import { slots } from "./slots.ts";
 import "../table-look.ts";
 import { TableError, type TableAction, type TableGame, type TablePerson } from "./table-game.ts";
 import { twentyOne } from "./twenty-one.ts";
@@ -50,6 +53,9 @@ export const TABLE_GAMES: Record<string, TableGame> = {
   farkle: farkle as TableGame,
   "liars-dice": liarsDice as TableGame,
   "crown-and-anchor": crownAndAnchor as TableGame,
+  roulette: roulette as TableGame,
+  slots: slots as TableGame,
+  raffle: raffle as TableGame,
   chess: boardGame(chess as BoardRules) as TableGame,
   checkers: boardGame(checkers as BoardRules) as TableGame,
   "four-in-a-row": boardGame(fourInARow, false) as TableGame,
@@ -138,9 +144,9 @@ export function createLiveTables(
   /** When anybody playing at a table last looked at it. Only kept on an open site. */
   const lookedAt = new Map<string, number>();
 
-  function isLeft({ id, movedAt }: Row): boolean {
+  function isLeft({ id, movedAt, game, state }: Row): boolean {
     const ago = now().getTime() - Math.max(movedAt.getTime(), lookedAt.get(id) ?? 0);
-    return ago > (openSite ? VISITOR_AWAY_MS : IDLE_MS);
+    return ago > (openSite ? VISITOR_AWAY_MS : (TABLE_GAMES[game]!.idleMs?.(state) ?? IDLE_MS));
   }
 
   /** The money that the character this player is playing has on them. */
@@ -351,7 +357,7 @@ export function createLiveTables(
         lastSlip(place, player.id),
         rules.purse?.name() ?? null,
       ]);
-      return { table: null, last, currency };
+      return { games: gamesOf(rules), table: null, last, currency };
     }
     const game = TABLE_GAMES[table.game]!;
     const setup = setupOf(table);
@@ -362,6 +368,7 @@ export function createLiveTables(
     // Computer players have no character, so the screen gives them a face.
     const faces = setup.computers > 0 ? readyMadeFaces(config.publicMapStorageUrl) : [];
     return {
+      games: gamesOf(rules),
       table: {
         id: table.id,
         title: titleOf(table.game),
