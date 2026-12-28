@@ -36,6 +36,7 @@ import { addCrossing } from "../server/crossing";
 import { addHostLogin } from "../server/host-login";
 import { addLogin } from "../server/login";
 import { forgetWhenAsked } from "../server/forget-rooms";
+import { playerLines } from "../server/lines";
 import { lookWhenAsked } from "../server/look-again";
 import { npcLine } from "../server/npc-line";
 import { askPlatform } from "../server/platform";
@@ -179,11 +180,13 @@ const VISIT_OVER = {
   refused:
     "A day after you were last here, your character was deleted. You can come in again as somebody new.",
 };
+const lines = playerLines();
 /** May they come into this room? Asked for the first one and at every door. */
 app.post("/enter", express.json({ limit: "10kb" }), async (request, reply) => {
   reply.set("cache-control", "no-store");
   const who = login.who(request);
   if (!who) return reply.json({ signIn: true });
+  lines.endLeft(request.body?.left, who);
   const asked = new URL(String(request.body?.room), settings.playUrl);
   if (asked.origin !== new URL(settings.playUrl).origin)
     return reply.status(400).json({ refused: "No such room." });
@@ -257,7 +260,17 @@ server.on("upgrade", (request, socket, head) => {
     sockets.handleUpgrade(request, socket, head, (line) => staff.take(line, request));
     return;
   }
-  void transport.handleUpgrade(sockets, request, socket, head);
+  // Not as a URL: an odd one from anybody would throw here, and end the game for all.
+  const ticket = new URLSearchParams(request.url?.split("?")[1]).get("ticket");
+  const taking = {
+    handleUpgrade: (...[from, raw, start, take]: Parameters<typeof sockets.handleUpgrade>) =>
+      sockets.handleUpgrade(from, raw, start, (line, asked) => {
+        lines.take(line, ticket);
+        take(line, asked);
+      }),
+    close: () => sockets.close(),
+  };
+  void transport.handleUpgrade(taking, request, socket, head);
 });
 server.listen(settings.port, () => console.log(`The game is open at ${settings.playUrl}`));
 // RPG-JS takes some notes from browsers by itself. One it trips over must not end the game for all.

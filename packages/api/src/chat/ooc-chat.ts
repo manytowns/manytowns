@@ -10,6 +10,7 @@
 import { createHmac } from "node:crypto";
 import { and, desc, eq, inArray, isNull, or, schema, sql, type Db } from "@manytowns/db";
 import { loadShownCharacter } from "../character-selection.ts";
+import { isVisitor } from "../identity.ts";
 import type { OocLine, OocNow, OocPerson, OocReach, OocThread, SilenceFor } from "./rp-ooc-view.ts";
 import type { PrivateMessage, WhisperEscrowService } from "./whisper-escrow.ts";
 
@@ -32,6 +33,7 @@ const HOURS: Record<SilenceFor, number | null> = { hour: 1, day: 24, week: 24 * 
 
 export interface ChatPlayer {
   id: string;
+  authentikSub: string;
   isStaff: boolean;
   isGm: boolean;
 }
@@ -444,6 +446,7 @@ export function createOocChat(
         room,
         name: me.name,
         isStaff: isStaff(player),
+        isVisitor: isVisitor(player),
         lines: shownAs(lines),
         inRoom: shownAs(inRoom),
         allTowns: isOpen || isStaff(player) ? { isOpen, lines: shownAs(inAll) } : null,

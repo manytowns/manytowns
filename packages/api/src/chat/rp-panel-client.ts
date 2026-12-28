@@ -1892,6 +1892,7 @@ async function loadPersona(): Promise<void> {
       const data = (await res.json()) as RpPersona & {
         authenticated?: boolean;
         canEmit?: unknown;
+        isVisitor?: unknown;
         emitVerification?: unknown;
       };
       if (data.authenticated === false) showSessionExpired();
@@ -1899,6 +1900,11 @@ async function loadPersona(): Promise<void> {
         const persona = parsePersona(data);
         if (persona) state.persona = persona;
         state.canEmit = data.canEmit === true;
+        const kept = document.getElementById("rp-ic-kept");
+        if (kept && data.isVisitor === true) {
+          kept.textContent =
+            "People near you hear this. What you say aloud is deleted a day after you were last here.";
+        }
         const verification = parseEmitVerificationKey(data.emitVerification);
         const roomId = decodeRoomTokenRoomId(roomToken);
         try {

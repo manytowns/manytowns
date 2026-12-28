@@ -42,7 +42,7 @@ import { parseNoise } from "../shared/sounds";
 import { type Doorway, inPixels } from "../world/doors";
 import { type Facing, facingOf } from "../world/facing";
 import { quicken, WALK } from "../world/pace";
-import { loadAgain, placeBefore, rememberSpot } from "./again";
+import { leaveTicket, loadAgain, placeBefore, rememberSpot } from "./again";
 import { backButton, type Layer } from "./back";
 import Anchor from "./anchor.ce";
 import { drawRoom, readRoom } from "./draw";
@@ -241,11 +241,15 @@ const spritesheetResolver = (pagesUrl: () => string) => async (id: string) => {
 };
 
 /** Asks to be let into a room. Leaves the page when they have to sign in or belong elsewhere. */
-export async function askIn(room: string, ticket?: string): Promise<Entrance | undefined> {
+export async function askIn(
+  room: string,
+  /** The ticket they have, at a door. Or the one the page before this had. */
+  tickets: { ticket?: string; left?: string },
+): Promise<Entrance | undefined> {
   const answer = await fetch("/enter", {
     method: "POST",
     headers: { "content-type": "application/json" },
-    body: JSON.stringify({ room, ticket }),
+    body: JSON.stringify({ room, ...tickets }),
   });
   const said = await answer.json();
   if (said.ticket) return said;
@@ -371,6 +375,7 @@ export async function play(
   };
   let here: Prepared = await prepare(first, told);
   let ticket = first.ticket;
+  addEventListener("pagehide", () => leaveTicket(ticket));
   const curtain = roomCurtain(document.getElementById("curtain")!);
   let isMoving = false;
   let isInside = false;
@@ -625,7 +630,7 @@ export async function play(
     if (isMoving) return;
     isMoving = true;
     try {
-      const entrance = await askIn(to.pathname + to.hash, ticket);
+      const entrance = await askIn(to.pathname + to.hash, { ticket });
       if (!entrance) return;
       // They are let in. From here on they see nothing of the way, and don't walk on in the dark.
       legs.stop();
@@ -740,7 +745,7 @@ export async function play(
       remembered: Record<string, unknown>;
       seats: Seat[];
     }) => {
-      const { entrance, wam, map, mapUrl, drawn, doors } = here;
+      const { entrance, wam, map, mapUrl, drawn, dark, doors } = here;
       const { name, uuid, tags, token } = entrance;
       document.title = `${entrance.roomName} · ${SITE_NAME}`;
       isMoving = false;
@@ -756,6 +761,7 @@ export async function play(
         map,
         wam,
         drawn,
+        dark,
         doors,
         people,
         remembered,
