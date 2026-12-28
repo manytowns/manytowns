@@ -262,6 +262,11 @@ function check(theme: Theme, place: Place) {
       [["onDeskPicked"], "deskPicked"],
       [["onDeskTag"], "deskTag"],
       [["onPaperAccent"], "paperAccent"],
+      [["paperInk", "paperQuiet", "paperAccent"], "paper"],
+      [["dieInk"], "die"],
+      [["onWheel"], "wheelRed"],
+      [["onWheel"], "wheelBlack"],
+      [["onWheel"], "wheelGreen"],
     ] as const) {
       for (const front of fronts) {
         const found = contrast(colors[front]!, colors[back]!);

@@ -23,6 +23,8 @@ export const LETTER_PICTURES: ReadonlyMap<string, string> = new Map([
   ]),
   ["seals", "wax"],
   ["marks", "mark"],
+  ["mail", "mail"],
+  ["mail-new", "mail-dot"],
   ...["brass", "iron", "rust"].map((key) => [`key-${key}`, `k-${key}`] as const),
 ]);
 const NAMES: ReadonlySet<string> = new Set([...PAPERS, ...HANDS, ...WAXES, ...MARKS]);

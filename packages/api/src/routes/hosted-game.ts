@@ -36,6 +36,7 @@ import {
   MODULE_DOORS_UNBOARDED,
   MODULE_LOBBY_PATH,
 } from "../world-registry.ts";
+import { theme } from "../theme.ts";
 import { gameScreenHtml } from "./game-screen.ts";
 import { answerPreflight, forScript } from "./map-script.ts";
 
@@ -390,6 +391,8 @@ const runBody = (eventPage?: string) => `<div class="page">
   <div id="message" role="status"></div>
 </div>`;
 
+const { colors } = theme.values("screens");
+
 /**
  * The names over the lobby's doors, laid over the map as one strip. The room script
  * passes them in the address after "#", so the page needs no account and no polling.
@@ -399,11 +402,11 @@ const SIGNS_PAGE = `<!doctype html><html lang="en"><head><meta charset="utf-8"><
   /* The game's own page is dark; a page of another scheme is given an opaque ground. */
   :root{color-scheme:dark}
   html,body{margin:0;height:100%;background:transparent;overflow:hidden}
-  body{position:relative;font:700 9px/1.15 ui-monospace,Consolas,monospace;color:#d8cfc0}
-  div{position:absolute;bottom:1px;width:88px;margin-left:2px;padding:1px 0;box-sizing:border-box;border-radius:3px;text-align:center;background:#14120fd9}
+  body{position:relative;font:700 9px/1.15 ui-monospace,Consolas,monospace;color:${colors.ink}}
+  div{position:absolute;bottom:1px;width:88px;margin-left:2px;padding:1px 0;box-sizing:border-box;border-radius:3px;text-align:center;background:${colors.label}d9}
   b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
-  span{font-weight:400;color:#b8ab95}
-  .mine,.mine span{color:#f0b455}
+  span{font-weight:400;color:${colors.quiet}}
+  .mine,.mine span{color:${colors.accent}}
 </style></head><body><script>
   const draw = () => {
     let signs = [];

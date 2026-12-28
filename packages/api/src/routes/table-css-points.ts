@@ -16,37 +16,37 @@ export const POINTS_CSS = `
   .trick:empty{min-height:0}
   .trick>div{flex:0 1 76px;display:grid;justify-items:center;gap:6px;text-align:center}
   .trick .card,.trick .gap{width:100%;height:auto;aspect-ratio:5/7;padding:0;font-size:22px}
-  .trick .gap{border:2px dashed rgba(255,240,200,.22);border-radius:5px}
+  .trick .gap{border:2px dashed color-mix(in srgb,var(--ink) 22%,transparent);border-radius:5px}
   .trick .card>span{position:absolute;left:8%;top:8%;text-align:center}
   .trick .card em{position:absolute;right:9%;bottom:4%;font-size:1.4em}
-  .trick .takes{outline:4px solid #f1c15c;outline-offset:1px}
+  .trick .takes{outline:4px solid var(--table-picked);outline-offset:1px}
   .trick small{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .hearts #mine{gap:6px}
   .hearts #mine .card{width:min(58px,calc((100% - 36px)/7));font-size:20px;touch-action:manipulation}
-  .hearts #mine .got::after{content:"";position:absolute;left:20%;right:20%;top:-7px;height:4px;border-radius:2px;background:#f1c15c}
+  .hearts #mine .got::after{content:"";position:absolute;left:20%;right:20%;top:-7px;height:4px;border-radius:2px;background:var(--table-picked)}
   .dominoes .table{flex:1;display:grid;place-items:center;min-height:190px;margin:4px 10px;container-type:size}
   .line{position:relative;width:min(100cqw,100cqh*var(--w)/var(--h),var(--w)*40px);aspect-ratio:var(--w)/var(--h)}
-  .tile{flex:none;display:flex;aspect-ratio:2;padding:0;border:1px solid #2b2018;border-radius:4px;overflow:hidden;
-    background:linear-gradient(150deg,#f1e6cc,#d8c7a0);box-shadow:0 2px 0 #8d7650,0 3px 5px rgba(0,0,0,.4);touch-action:manipulation}
+  .tile{flex:none;display:flex;aspect-ratio:2;padding:0;border:1px solid var(--card-edge);border-radius:4px;overflow:hidden;
+    background:linear-gradient(150deg,var(--die),var(--die-shade));box-shadow:0 2px 0 var(--die-edge),0 3px 5px rgba(0,0,0,.4);touch-action:manipulation}
   .tile.upright{flex-direction:column;aspect-ratio:1/2}
   .half{display:block;flex:1;min-width:0;min-height:0;aspect-ratio:1}
-  .half svg{display:block;width:100%;height:100%;fill:#33231a}
+  .half svg{display:block;width:100%;height:100%;fill:var(--die-ink)}
   .half.painted{background-size:100% 100%}
-  .tile:not(.upright) .half+.half{border-left:1px solid #6d5636}
-  .tile.upright .half+.half{border-top:1px solid #6d5636}
+  .tile:not(.upright) .half+.half{border-left:1px solid var(--die-edge)}
+  .tile.upright .half+.half{border-top:1px solid var(--die-edge)}
   .line .tile{position:absolute;transform:translate(-50%,-50%)}
-  .line .last{outline:3px solid #f1c15c}
-  .line .ghost{opacity:.55;outline:3px dashed #fff3d2;outline-offset:1px}
+  .line .last{outline:3px solid var(--table-picked)}
+  .line .ghost{opacity:.55;outline:3px dashed var(--table-focus);outline-offset:1px}
   .line .ghost:hover{opacity:.85}
   .dominoes #mine{gap:8px}
   .dominoes #mine .tile{width:44px}
   .dominoes #mine .old{opacity:.45}
   .dominoes #mine button:hover{transform:translateY(-4px)}
-  .dominoes #mine .tile[aria-pressed=true]{transform:translateY(-10px);outline:4px solid #f1c15c;outline-offset:1px}
-  .tile:focus-visible{outline:3px solid #fff3d2;outline-offset:3px}
+  .dominoes #mine .tile[aria-pressed=true]{transform:translateY(-10px);outline:4px solid var(--table-picked);outline-offset:1px}
+  .tile:focus-visible{outline:3px solid var(--table-focus);outline-offset:3px}
   .tiles{display:flex;flex-wrap:wrap;justify-content:center;gap:3px;min-height:32px;margin-top:2px}
-  .tiles .tile{width:16px;border-radius:3px;box-shadow:0 1px 0 #8d7650}
-  .tiles .back{background:repeating-linear-gradient(45deg,#7c3a22 0 3px,#6a2f1b 3px 6px)}
+  .tiles .tile{width:16px;border-radius:3px;box-shadow:0 1px 0 var(--die-edge)}
+  .tiles .back{background:repeating-linear-gradient(45deg,var(--card-back) 0 3px,color-mix(in srgb,var(--card-back) 86%,#000) 3px 6px)}
   .tiles .back.painted{background:center/100% 100% no-repeat}
   @media(max-width:760px){
     .rounds #others{gap:2px;padding:6px 4px 0}

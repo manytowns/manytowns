@@ -77,8 +77,8 @@ export function emitNpcScript(endpointUrl = "/chat/npcs.json"): string {
       WA.ui.banner.openBanner({
         id: "npc-" + npc.key,
         text: npc.displayName + " — " + npc.lines.map((line) => line.text).join(" "),
-        bgColor: "#332d26",
-        textColor: "#ede4d3",
+        bgColor: "var(--note)",
+        textColor: "var(--ink)",
         closable: true,
       });
       talking = npc;

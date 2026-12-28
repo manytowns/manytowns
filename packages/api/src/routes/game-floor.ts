@@ -357,11 +357,11 @@ export const FLOOR_CSS = `${LINE_ICON_CSS}  .page{height:100%;display:flex;flex-
   main .big button.cut:hover{border-color:var(--ink)}
   main .big .cut :is(svg,b,small){color:var(--well)}
   .big .cut b{font-weight:700}
-  .paper{background:#e6d6ae;color:#2a2013;border-radius:3px;padding:14px;display:grid;gap:10px}
+  .paper{background:var(--paper);color:var(--paper-ink);border-radius:3px;padding:14px;display:grid;gap:10px}
   .paper p{white-space:pre-wrap;overflow-wrap:anywhere}
-  .part{border-top:1px dashed #8b7346;padding-top:10px;display:grid;gap:8px;justify-items:start}
-  .part b{color:#6d2f14}
-  main .part button.go{background:#6d2f14;border-color:#6d2f14;color:#f6ecd0}
+  .part{border-top:1px dashed color-mix(in srgb,var(--paper-quiet) 60%,transparent);padding-top:10px;display:grid;gap:8px;justify-items:start}
+  .part b{color:var(--paper-accent)}
+  main .part button.go{background:var(--paper-accent);border-color:var(--paper-accent);color:var(--on-paper-accent)}
   .dead ul{padding-left:18px;display:grid;gap:4px}
   .dead #clock{font:400 17px/1 var(--heading);color:var(--amber)}
   label.tick{display:flex;align-items:center;gap:8px;color:var(--ink);min-height:40px}
