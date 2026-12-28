@@ -1,5 +1,6 @@
 import Fastify, { type FastifyRequest } from "fastify";
 import type { Db } from "@manytowns/db";
+import { allPieces } from "@manytowns/wa-maps/src/game-pieces.ts";
 import { NO_GAME_ROOMS, useGameRooms } from "@manytowns/wa-maps/src/game-rooms.ts";
 import { invalidateAvatarPolicyCache } from "./asset-registry/cache-invalidation.ts";
 import { createAuthentikAdminClient, type AuthentikAdminClient } from "./authentik/admin-client.ts";
@@ -88,7 +89,7 @@ export interface AppDeps {
   plotAuthoring?: PlotAuthoringService;
 }
 
-/** The engine's props, and those the game brings. */
+/** The engine's props, and those the game and its setting bring. */
 function propListsOf(deps: AppDeps, { props }: Game): PropLists {
   const manifest = deps.worldPropManifest ?? loadWorldPropManifest();
   const taxonomy = deps.worldPropTaxonomy ?? loadPropPresentationTaxonomy(manifest);
@@ -296,7 +297,8 @@ export function buildApp(deps: AppDeps) {
   app.get("/editor-assets/seats.json", () => seats);
 
   // Which props of the game's own move, for the browser.
-  const moving = movingProps(worldPropManifest, mapAnswers(parts.maps).inEveryRoom.pieces);
+  const { pieces } = mapAnswers(parts.maps).inEveryRoom;
+  const moving = movingProps(worldPropManifest, allPieces(game.props, pieces));
   app.get("/editor-assets/moving-props.json", () => moving);
 
   registerCreditsRoutes(app, config.playUrl, db, parts.credits);

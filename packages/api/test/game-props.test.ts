@@ -24,15 +24,19 @@ import { config } from "./support/api-harness.ts";
 
 const SEATS = 71;
 const mill = new PropGame("test-mill-server");
+const barn = new PropGame("test-barn-server", "barn");
 let props: GameProps;
 beforeAll(() => {
   mill.approveAll();
   makeGameProps(mill.game);
   props = readGameProps(mill.game);
+  barn.approveAll();
+  makeGameProps(barn.game);
 }, 120_000);
 afterAll(() => {
   useGameRooms(NO_GAME_ROOMS);
   mill.remove();
+  barn.remove();
 });
 
 // The engine's own lists, not the short ones that other tests load.
@@ -132,6 +136,37 @@ describe("a server whose game brings props", () => {
     const shelf = shelvesOf(taxonomy).find(({ name }) => name === "The mill");
     expect(shelf?.pieces).toEqual(["MILL_FENCE_SLANTED", "MILL_WHEEL"]);
     expect(shippedPacks().at(-1)?.pack.name).toBe("props-authored-statues");
+  });
+
+  it("has those of its setting too, on shelves of their own, to sit on as well", () => {
+    const both = readGameProps(mill.game, barn.game);
+    const taxonomy = open({}, both);
+    const shelves = shelvesOf(taxonomy);
+    const on = (shelf: string) => shelves.find(({ name }) => name === shelf)?.pieces;
+    expect(on("The mill")).toEqual(["MILL_FENCE_SLANTED", "MILL_WHEEL"]);
+    expect(on("The barn")).toEqual(["BARN_FENCE_SLANTED", "BARN_WHEEL"]);
+    const engine = loadWorldPropManifest();
+    const lists = withPropsOf(both, {
+      manifest: engine,
+      taxonomy: loadPropPresentationTaxonomy(engine),
+    });
+    const seats = Object.keys(seatList(lists.manifest, both).props).filter((id) =>
+      /:(?:MILL|BARN)_/u.test(id),
+    );
+    expect(seats).toEqual(["mt:authored-barn:BARN_LAMP", "mt:authored-mill:MILL_LAMP"]);
+    expect(creditsHtml([])).toContain("Things of the barn</a>");
+  });
+
+  it("does not start when the game still has what its setting brings, and says what", () => {
+    const own = new PropGame("test-barn-twin", "barn");
+    try {
+      own.approveAll();
+      makeGameProps(own.game);
+      const both = readGameProps(own.game, barn.game);
+      expect(() => open({}, both)).toThrow("both have sheets called props-authored-barn");
+    } finally {
+      own.remove();
+    }
   });
 
   it("credits who drew them, and says which may not be copied", () => {

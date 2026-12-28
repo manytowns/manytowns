@@ -6,7 +6,7 @@
 import { LPCU_PROP_PREFABS } from "@manytowns/wa-maps/packs/lpc-imported.ts";
 import { ENGINE_PROPS } from "@manytowns/wa-maps/packs/prop-prefabs.ts";
 import type { Prefab } from "@manytowns/wa-maps/src/builder.ts";
-import { type GameProps, propPrefab } from "@manytowns/wa-maps/src/game-props.ts";
+import { type GameProps, propLayers, propPrefab } from "@manytowns/wa-maps/src/game-props.ts";
 import type { Faces, SeatList } from "../seat-list.ts";
 import type { WorldPropManifest } from "./prop-manifest.ts";
 
@@ -37,9 +37,10 @@ export function facesOf(name: string): Faces | undefined {
 
 const FACES: readonly unknown[] = ["up", "right", "down", "left", "any"] satisfies Faces[];
 
-/** Building a map has no use for `seat`, so only we read it from the game's sheets. */
+/** Building a map has no use for `seat`, so only we read it from the sheets of the setting and the game. */
 function gameSeats(props: GameProps): [string, Prefab, Faces][] {
-  return props.sheets.flatMap((sheet) =>
+  const sheets = propLayers(props).flatMap((layer) => layer.sheets);
+  return sheets.flatMap((sheet) =>
     Object.entries(sheet.prefabs).flatMap(([name, prefab]): [string, Prefab, Faces][] => {
       const { seat } = prefab as { seat?: unknown };
       if (seat === undefined) return [];

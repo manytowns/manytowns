@@ -559,10 +559,11 @@ export function assertWorldPropManifestHealthy(
 export const buildWorldPropAssetManifest = (): WorldPropAssetManifestV1 =>
   manifestOf(ENGINE_PROPS, PROP_PACKS, PROP_SEMANTICS);
 
-/** The manifest of the game's own props, once they are put in (setGameProps). */
-export function buildGamePropAssetManifest(): WorldPropAssetManifestV1 {
-  const roles = Object.assign({}, ...(gameProps()?.sheets ?? []).map(({ prefabs }) => prefabs));
-  return manifestOf(gamePrefabs(), gamePropPacks(), roles as PropRoles);
+/** The manifest of the game's own props, or of its setting's, once they are put in (setGameProps). */
+export function buildGamePropAssetManifest(layer = gameProps()): WorldPropAssetManifestV1 {
+  const roles: PropRoles = Object.assign({}, ...(layer?.sheets ?? []).map(({ prefabs }) => prefabs));
+  const own = Object.entries(gamePrefabs()).filter(([name]) => Object.hasOwn(roles, name));
+  return manifestOf(Object.fromEntries(own), gamePropPacks(), roles);
 }
 
 /** One manifest of both sets. */

@@ -1,5 +1,5 @@
 import { assertGamePropsFit } from "../packs/shipped.ts";
-import { setGamePieces, type GamePieces } from "./game-pieces.ts";
+import { allPieces, setGamePieces, type GamePieces } from "./game-pieces.ts";
 import { setGameProps, type GameProps } from "./game-props.ts";
 import { setTownSlug } from "./plan/map-plan.ts";
 import { setGameZones, type Zone } from "./plan/zones.ts";
@@ -46,7 +46,7 @@ export interface GameRooms {
   town: string;
   /** Zones of its own that staff can draw on a map. They are listed before the engine's. */
   zones: readonly Zone[];
-  /** Props of its own (readGameProps). A server needs them on its `Game` too. */
+  /** Props of its own and of its setting (readGameProps). A server needs them on its `Game` too. */
   props?: GameProps;
   /** What some of its own props do. */
   pieces?: GamePieces;
@@ -102,6 +102,6 @@ export function useGameRooms({ zones, props, pieces, town }: GameRooms): void {
   setGameProps(props);
   assertGamePropsFit();
   setGameZones(zones);
-  setGamePieces(pieces);
+  setGamePieces(allPieces(props, pieces));
   setTownSlug(town);
 }

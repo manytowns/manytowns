@@ -14,17 +14,23 @@ import {
   type V5bHFieldDelta,
 } from "../src/v5b-h-evidence.ts";
 
+/** The folders in `games` whose props the release has. */
+interface WhoseProps {
+  readonly game?: string;
+  readonly setting?: string;
+}
+
 type Command =
   | {
       kind: "prepare";
       outputPath: string;
       authorizationReference: string;
-      game?: string;
+      whose: WhoseProps;
     }
   | {
       kind: "check";
       evidencePath: string;
-      game?: string;
+      whose: WhoseProps;
     }
   | {
       kind: "diff";
@@ -34,8 +40,8 @@ type Command =
 
 function usage(): never {
   throw new V5bHEvidenceError(
-    "usage: prepare --authorization-reference <nonsecret-id> --output <new-path> [--game <game>] " +
-      "| check --evidence <existing-path> [--game <game>] " +
+    "usage: prepare --authorization-reference <nonsecret-id> --output <new-path> [--game <game> [--setting <setting>]] " +
+      "| check --evidence <existing-path> [--game <game> [--setting <setting>]] " +
       "| diff --approved <approved-path> --candidate <fresh-path>",
   );
 }
@@ -49,23 +55,30 @@ function option(args: readonly string[], name: string): string {
   return args[index + 1]!;
 }
 
-/** The game that `prepare` and `check` may name, and the other options. */
-function splitGame(args: readonly string[]): { own: readonly string[]; game?: string } {
-  const at = args.indexOf("--game");
-  if (at < 0) return { own: args };
-  return { own: args.toSpliced(at, 2), game: option(args, "--game") };
+/** The game and the setting that `prepare` and `check` may name, and the other options. */
+function splitGame(args: readonly string[]): { own: readonly string[]; whose: WhoseProps } {
+  const whose: { game?: string; setting?: string } = {};
+  let own = args;
+  for (const name of ["game", "setting"] as const) {
+    const at = own.indexOf(`--${name}`);
+    if (at < 0) continue;
+    whose[name] = option(own, `--${name}`);
+    own = own.toSpliced(at, 2);
+  }
+  if (whose.setting !== undefined && whose.game === undefined) usage();
+  return { own, whose };
 }
 
 /** Puts in the props the release will have, as the game's own release script does. */
-function useProps(game: string | undefined): void {
-  setGameProps(game === undefined ? undefined : readGameProps(game));
+function useProps({ game, setting }: WhoseProps): void {
+  setGameProps(game === undefined ? undefined : readGameProps(game, setting));
   assertGamePropsFit();
 }
 
 function parseCommand(args: readonly string[]): Command {
   const [verb, ...all] = args;
-  const { own: rest, game } =
-    verb === "prepare" || verb === "check" ? splitGame(all) : { own: all };
+  const { own: rest, whose } =
+    verb === "prepare" || verb === "check" ? splitGame(all) : { own: all, whose: {} };
   if (verb === "prepare") {
     if (
       rest.length !== 4 ||
@@ -80,7 +93,7 @@ function parseCommand(args: readonly string[]): Command {
       kind: "prepare",
       outputPath: option(rest, "--output"),
       authorizationReference: option(rest, "--authorization-reference"),
-      ...(game === undefined ? {} : { game }),
+      whose,
     };
   }
   if (verb === "check") {
@@ -88,7 +101,7 @@ function parseCommand(args: readonly string[]): Command {
     return {
       kind: "check",
       evidencePath: option(rest, "--evidence"),
-      ...(game === undefined ? {} : { game }),
+      whose,
     };
   }
   if (verb === "diff") {
@@ -155,7 +168,7 @@ function reportDelta(delta: V5bHCandidateDelta): void {
 export function runV5bHEvidenceCli(args: readonly string[]): void {
   const command = parseCommand(args);
   if (command.kind === "prepare") {
-    useProps(command.game);
+    useProps(command.whose);
     const evidence = writeV5bHEvidenceCandidate({
       outputPath: command.outputPath,
       authorizationReference: command.authorizationReference,
@@ -184,7 +197,7 @@ export function runV5bHEvidenceCli(args: readonly string[]): void {
     return;
   }
 
-  useProps(command.game);
+  useProps(command.whose);
   const evidenceBytes = captureEvidenceFile(command.evidencePath);
   const { evidence } = verifyV5bHCandidateForRelease({ evidenceBytes });
   console.log(`V5b-H candidate verified: ${resolve(command.evidencePath)}`);

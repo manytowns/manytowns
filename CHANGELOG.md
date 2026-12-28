@@ -26,6 +26,11 @@ What changed for people who play or run a game, newest first.
 - Hosts can ask guests for a password or an invite link, on "Other worlds".
 - `/world.json` has more lines: `key`, `runBy`, `isListed`, `lock`, `welcomesOfficial` and `people`. Its `format`
   is still 1.
+- **Props that a whole setting shares.** A setting can have props of its own, which every world of the setting
+  gets beside the engine's and its own. A copy of Anytown names them in one line of `settings.json`,
+  `settingProps`. See "Props that a whole setting shares" in `docs/art.md`. Maps that are already drawn don't
+  change, and a game that uses none has nothing to do.
+- What a game's props do can be said in `props/pieces.json` instead of in its code.
 - New tables: `other_worlds`, `world_crossings` and `world_keys` (engine migration 0007), `world_gate`,
   `world_guests`, `world_finds`, `listed_worlds` and `listed_settings` (0008). A game that keeps a list of
   migrations of its own has to add them. No other table changed.

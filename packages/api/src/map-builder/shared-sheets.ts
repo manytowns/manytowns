@@ -15,14 +15,15 @@ import {
   shippedCreditFiles,
 } from "@manytowns/wa-maps/src/attribution.ts";
 import { REPO_ROOT } from "@manytowns/wa-maps/src/env.ts";
-import { gameFolder } from "@manytowns/wa-maps/src/game-props.ts";
+import { gameFolder, type GameProps } from "@manytowns/wa-maps/src/game-props.ts";
 import { uploadToMapStorage, type BuildTarget } from "./build-map.ts";
 import {
   GAME_SHEETS_FOLDER,
-  gameSheetsFolder,
   readSheetsList,
   SHARED_SHEETS_FOLDER,
+  SETTING_SHEETS_FOLDER,
   SHARED_SHEETS_LIST,
+  sheetsFolderOf,
 } from "./released-art.ts";
 import { zipFiles } from "./zip.ts";
 
@@ -86,23 +87,35 @@ export async function collectSharedSheets(
 }
 
 /**
- * Puts the finished sheets of a game's own props in its site's map storage, from the folder that
- * `game:props` made. Says whether they had to be.
+ * Puts the finished sheets of a game's props and of its setting's in its site's map storage, from
+ * the folders that `game:props` made. Says whether they had to be.
  */
 export async function installGameSheets(
   target: BuildTarget,
-  game: string,
+  { game, setting }: Pick<GameProps, "game" | "setting">,
   fetchImpl: typeof fetch = fetch,
+): Promise<boolean> {
+  const under = setting
+    ? await installSheetsOf(target, setting.game, SETTING_SHEETS_FOLDER, fetchImpl)
+    : false;
+  return (await installSheetsOf(target, game, GAME_SHEETS_FOLDER, fetchImpl)) || under;
+}
+
+async function installSheetsOf(
+  target: BuildTarget,
+  game: string,
+  into: string,
+  fetchImpl: typeof fetch,
 ): Promise<boolean> {
   const folder = join(REPO_ROOT, gameFolder(game), "map-sheets");
   const list = await readFile(join(folder, SHARED_SHEETS_LIST));
   const { version } = JSON.parse(list.toString("utf8")) as { version: string };
-  const there = await readSheetsList(target, GAME_SHEETS_FOLDER, fetchImpl).catch(() => null);
+  const there = await readSheetsList(target, into, fetchImpl).catch(() => null);
   if (there?.version === version) return false;
-  await installSharedSheets(target, folder, fetchImpl, gameSheetsFolder(version));
+  await installSharedSheets(target, folder, fetchImpl, sheetsFolderOf(into, version));
   // Last, so that nobody is sent to a sheet that is still on its way.
   const zip = zipFiles(new Map([[SHARED_SHEETS_LIST, list]]));
-  await uploadToMapStorage(target, GAME_SHEETS_FOLDER, zip, fetchImpl);
+  await uploadToMapStorage(target, into, zip, fetchImpl);
   return true;
 }
 

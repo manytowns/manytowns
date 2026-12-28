@@ -146,6 +146,7 @@ the database's owner. The server can't make a table itself.
 ## Things on the map
 
 A game can bring props of its own, with its own art: [art.md](art.md#props-of-a-games-own).
+A setting can bring some for all its worlds: [art.md](art.md#props-that-a-whole-setting-shares).
 
 ## Services, settings and sign-in of its own
 

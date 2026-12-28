@@ -964,7 +964,7 @@ class GamePropsTest(unittest.TestCase):
             "manifestKey": f"mt:authored-mill:{name}",
             "imagePath": f"props/authored-mill/{name}.png",
         }
-        with self.assertRaisesRegex(ValueError, "the engine already has props called"):
+        with self.assertRaisesRegex(ValueError, "there are already props called"):
             self.joined(twin)
         astray = {**self.item, "sourceAtlas": {**self.item["sourceAtlas"], "path": "home/x.png"}}
         with self.assertRaisesRegex(ValueError, "must remain below assets/ or a game's"):

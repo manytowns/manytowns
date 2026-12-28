@@ -68,8 +68,8 @@ export async function firstStart(asked: FirstStart): Promise<void> {
     say("Put the map pictures in place.");
   }
   const { props } = asked.inEveryRoom ?? NO_GAME_ROOMS;
-  if (props && (await installGameSheets(target, props.game, asked.fetchImpl))) {
-    say("Put the pictures of the game's own props in place.");
+  if (props && (await installGameSheets(target, props, asked.fetchImpl))) {
+    say("Put the pictures of the game's props in place.");
   }
   await buildTown(asked, staff.id, say);
   if (town.greeter) await addGreeter(asked, town.greeter, staff.id, say);

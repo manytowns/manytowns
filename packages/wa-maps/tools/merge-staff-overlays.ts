@@ -16,7 +16,7 @@ import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join, relative } from "node:path";
 import { and, createDb, eq, isNull, schema } from "@manytowns/db";
 import { REPO_ROOT, servedMapListHeaders } from "../src/env.ts";
-import { gameProps, type GameProps } from "../src/game-props.ts";
+import { gameProps, propLayers, type GameProps } from "../src/game-props.ts";
 import { gamePropFile } from "../src/read-game-props.ts";
 import { validateWam } from "../src/validate.ts";
 import type { WamFile } from "../src/wam.ts";
@@ -45,14 +45,16 @@ import {
 let propInfoByKey: Map<string, ClashPropInfo> | undefined;
 let propInfoFor: GameProps | undefined;
 
-/** Size and class of every prop, from the generated prop manifests: the engine's and the game's. */
+/** Size and class of every prop, from the generated prop manifests: the engine's, the setting's and the game's. */
 function mtPropInfo(prefabId: string): ClashPropInfo | undefined {
   const game = gameProps();
   if (!propInfoByKey || propInfoFor !== game) {
     propInfoFor = game;
     const files = [
       "packages/wa-maps/generated/prop-asset-manifest.json",
-      ...(game ? [gamePropFile(game.game, "manifest.json")] : []),
+      ...propLayers(game)
+        .filter(({ sheets }) => sheets.length > 0)
+        .map((layer) => gamePropFile(layer.game, "manifest.json")),
     ];
     const items = files.flatMap(
       (file) =>

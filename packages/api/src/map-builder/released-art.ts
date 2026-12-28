@@ -8,10 +8,11 @@ const RELEASED_ROOM = "maps/lobby/module-lobby.wam";
 /** Where a site that never had a release keeps its art, and the list there (shared-sheets.ts). */
 export const SHARED_SHEETS_FOLDER = "pictures/map-sheets";
 export const SHARED_SHEETS_LIST = "sheets.json";
-/** Where it keeps the list of its game's own sheets. The sheets are in a folder for each version,
+/** Where it keeps the list of its game's own sheets, and of its setting's. The sheets are in a folder for each version,
  * because a map goes on showing those it was built with. */
 export const GAME_SHEETS_FOLDER = "pictures/game-sheets";
-export const gameSheetsFolder = (version: string): string => `${GAME_SHEETS_FOLDER}-${version}`;
+export const SETTING_SHEETS_FOLDER = "pictures/setting-sheets";
+export const sheetsFolderOf = (list: string, version: string): string => `${list}-${version}`;
 
 export type MapStorageConfig = Pick<
   ApiConfig,
@@ -37,15 +38,21 @@ async function sharedArt(
   config: MapStorageConfig,
   fetchImpl: typeof fetch,
 ): Promise<(tileset: string) => URL> {
-  const [engine, game] = await Promise.all([
+  // Most games bring no props. The game's own list is always the newest, so it goes first.
+  const [engine, ...brought] = await Promise.all([
     readSheetsList(config, SHARED_SHEETS_FOLDER, fetchImpl),
-    // Most games bring no props.
-    readSheetsList(config, GAME_SHEETS_FOLDER, fetchImpl).catch(() => null),
+    ...[GAME_SHEETS_FOLDER, SETTING_SHEETS_FOLDER].map((folder) =>
+      readSheetsList(config, folder, fetchImpl).then(
+        (list) => ({ ...list, folder: sheetsFolderOf(folder, list.version) }),
+        () => null,
+      ),
+    ),
   ]);
   return (tileset) => {
-    const [{ version }, folder] = game?.names.has(tileset)
-      ? [game, gameSheetsFolder(game.version)]
-      : [engine, SHARED_SHEETS_FOLDER];
+    const { version, folder } = brought.find((list) => list?.names.has(tileset)) ?? {
+      ...engine,
+      folder: SHARED_SHEETS_FOLDER,
+    };
     const file = `${encodeURIComponent(tileset)}.${version}.png`;
     return new URL(`${folder}/tilesets/${file}`, mapStorageRoot(config));
   };

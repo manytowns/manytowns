@@ -16,7 +16,7 @@ import { dirname, join, posix, relative, resolve, sep } from "node:path";
 import { PNG } from "pngjs";
 import { catalogEntry, folderForSourcePath, type LicenseId } from "../packs/catalog.ts";
 import { shippedPacks } from "../packs/shipped.ts";
-import { gameProps } from "./game-props.ts";
+import { gamePropLayers } from "./game-props.ts";
 import { gamePropFile } from "./read-game-props.ts";
 import type { ProcessedPack } from "../packs/types.ts";
 import {
@@ -967,21 +967,20 @@ export function captureV5bHHydratedSnapshot(
     throw new V5bHEvidenceError("hydrated snapshot capture requires Linux");
   }
   const root = resolve(repositoryRoot);
-  const game = gameProps()?.game;
+  // One that brings only ground has no manifest.
+  const layers = gamePropLayers().filter(({ sheets }) => sheets.length > 0);
   const manifestPaths = [
     ENGINE_MANIFEST,
-    ...(game === undefined ? [] : [gamePropFile(game, "manifest.json")]),
+    ...layers.map(({ game }) => gamePropFile(game, "manifest.json")),
   ];
   const trackedManifestSnapshot = captureImmutableFiles(root, manifestPaths);
-  const [engineManifest, gameManifest] = manifestPaths.map((path, index) =>
+  const [engineManifest, ...gameManifests] = manifestPaths.map((path, index) =>
     readTrackedManifest(
       trackedManifestSnapshot.get(path),
-      index === 0 ? buildWorldPropAssetManifest() : buildGamePropAssetManifest(),
+      index === 0 ? buildWorldPropAssetManifest() : buildGamePropAssetManifest(layers[index - 1]),
     ),
   );
-  const typedManifest = gameManifest
-    ? withGameManifest(engineManifest!, gameManifest)
-    : engineManifest!;
+  const typedManifest = gameManifests.reduce(withGameManifest, engineManifest!);
 
   const atlasPaths = packs.map((pack) => repositoryPath(root, pack.source.image));
   const creditFiles = shippedCreditFiles();
