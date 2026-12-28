@@ -1,17 +1,28 @@
 /**
  * The list of a setting's worlds, for other worlds (/worlds.json) and for people (/worlds), in the
  * world that keeps it. In the one that keeps the list of the worlds without a setting there is also
- * the directory of settings: /settings for people, /settings.json for worlds. All of it is public, on the game's own address.
+ * the directory of settings: /settings for people, with those that are still coming, and /settings.json for
+ * worlds, with those that have a world. All of it is public, on the game's own address.
  */
 import type { FastifyInstance } from "fastify";
-import { asc, schema, type Db } from "@manytowns/db";
+import { asc, schema, sql, type Db } from "@manytowns/db";
 import type { ApiConfig } from "../config.ts";
 import type { Found, WorldListKeeper } from "../crossing/listed.ts";
+import { pictureUrl, sendPicture } from "../setting-pictures.ts";
 import { esc } from "./_layout.ts";
 import { sendPublicPage } from "./public-page.ts";
 
+/** Those with a world first. Whether they have pictures of their own, without the pictures. */
 export const listSettings = (db: Db) =>
-  db.query.listedSettings.findMany({ orderBy: asc(schema.listedSettings.name) });
+  db.query.listedSettings.findMany({
+    columns: { banner: false, logo: false },
+    extras: ({ banner, logo }) => ({
+      hasBanner: sql<boolean>`${banner} is not null`.as("has_banner"),
+      hasLogo: sql<boolean>`${logo} is not null`.as("has_logo"),
+    }),
+    orderBy: ({ home, name }) => [sql`${home} is null`, asc(sql`lower(${name})`)],
+  });
+export type Setting = Awaited<ReturnType<typeof listSettings>>[number];
 
 export const LOCK_WORDS = {
   open: "",
@@ -43,21 +54,56 @@ const SETTINGS_STYLE = `<style>
   .settings .banner:hover{text-decoration:none}
   .settings .banner:focus-visible{outline-offset:-4px}
   .settings .banner img{display:block;width:min(264px,70%);max-height:12rem;object-fit:contain;object-position:left;image-rendering:pixelated}
+  .settings .whole{display:block;width:100%;max-height:32rem;object-fit:cover;background:var(--do-black)}
+  .settings .instead{font:400 clamp(2rem,7vw,3.4rem)/1 var(--font-display);color:var(--do-amber);overflow-wrap:anywhere}
   .settings .under{display:flex;flex-wrap:wrap;gap:.75rem 1.25rem;align-items:center;padding:1rem 1.5rem}
   .settings .under div{flex:1 1 12rem}
   .settings h3{margin:0}
+  .settings .under p{margin:.35rem 0 0;max-width:38rem}
+  .settings .coming{color:var(--do-amber);font-weight:700}
+  .settings .notice{margin:0;padding:0 1.5rem 1rem;font-size:.85rem;color:var(--do-dim)}
 </style>`;
 
-/** A setting with the picture and logo of its home, as people see them where they log in there. */
-const settingCard = ({ name, home }: { name: string; home: string }): string => {
-  const art = PLAIN_ADDRESS.test(home)
-    ? ` style="background-image:linear-gradient(90deg,var(--do-black) 10%,transparent 65%),url('${home}/theme/sign-in.webp')"`
-    : "";
-  return `<li><a class="banner" href="${esc(home)}" rel="noopener" tabindex="-1" aria-hidden="true"${art}>
-      <img src="${esc(home)}/theme/logo.webp" alt="" width="264"></a>
-    <div class="under"><div><h3>${esc(name)}</h3><span class="dim">${esc(new URL(home).host)}</span></div>
+/**
+ * A setting with its banner and logo: those staff gave it here, or else those of its home, as people
+ * see them where they log in there. A banner without a logo is a finished picture, so it shows whole.
+ * With no picture at all, its name stands large in place of one.
+ */
+const settingCard = (setting: Setting): string => {
+  const { name, home, about, notice, hasBanner, hasLogo } = setting;
+  const isWhole = hasBanner && !hasLogo;
+  const itsHome = home !== null && PLAIN_ADDRESS.test(home) ? home : null;
+  const banner = hasBanner
+    ? pictureUrl("/settings", setting, "banner")
+    : itsHome && `${itsHome}/theme/sign-in.webp`;
+  const logo = hasLogo
+    ? pictureUrl("/settings", setting, "logo")
+    : itsHome && `${itsHome}/theme/logo.webp`;
+  const art = isWhole
+    ? `<img class="whole" src="${banner}" alt="">`
+    : logo
+      ? `<img src="${logo}" alt="" width="264">`
+      : `<span class="instead">${esc(name)}</span>`;
+  const look = `class="${isWhole ? "" : "banner"}"${
+    banner && !isWhole
+      ? ` style="background-image:linear-gradient(90deg,var(--do-black) 10%,transparent 65%),url('${banner}')"`
+      : ""
+  }`;
+  const top = home
+    ? `<a ${look} href="${esc(home)}" rel="noopener" tabindex="-1" aria-hidden="true">${art}</a>`
+    : `<div ${look} aria-hidden="true">${art}</div>`;
+  return `<li>${top}
+    <div class="under"><div><h3>${esc(name)}</h3>${
+      home
+        ? `<span class="dim">${esc(new URL(home).host)}</span>`
+        : `<span class="coming">Coming soon</span>`
+    }${about ? `<p>${esc(about)}</p>` : ""}</div>${
+      home
+        ? `
       <a href="${esc(home)}/worlds" rel="noopener">Its other worlds</a>
-      <a class="btn btn-primary" href="${esc(home)}" rel="noopener">Go to ${esc(name)}</a></div></li>`;
+      <a class="btn btn-primary" href="${esc(home)}" rel="noopener">Go to ${esc(name)}</a>`
+        : ""
+    }</div>${notice ? `<p class="notice">${esc(notice)}</p>` : ""}</li>`;
 };
 
 export function registerWorldListRoutes(
@@ -111,7 +157,7 @@ export function registerWorldListRoutes(
   if (!isDirectory) return;
   /** Staff add one on their page for the list, so no other page has to change when they do. */
   app.get("/settings", async (_request, reply) => {
-    const settings = await listSettings(db);
+    const settings = (await listSettings(db)).filter(({ isShown }) => isShown);
     return sendPublicPage(reply, config, {
       path: "/settings",
       title: "Supported settings",
@@ -119,18 +165,22 @@ export function registerWorldListRoutes(
       body: settings.length
         ? `${SETTINGS_STYLE}<ul class="settings">${settings.map(settingCard).join("")}</ul>`
         : "<p>None are listed yet.</p>",
-      picturesFrom: settings.map(({ home }) => home).filter((home) => PLAIN_ADDRESS.test(home)),
+      picturesFrom: settings.flatMap(({ home }) =>
+        home && PLAIN_ADDRESS.test(home) ? [home] : [],
+      ),
       cache: "no-store",
     });
   });
   app.get("/settings.json", async (_request, reply) =>
     reply.header("cache-control", "no-store").send({
       format: 1,
-      settings: (await listSettings(db)).map(({ setting, name, home }) => ({
-        setting,
-        name,
-        home,
-      })),
+      settings: (await listSettings(db)).flatMap(({ setting, name, home, isShown }) =>
+        home && isShown ? [{ setting, name, home }] : [],
+      ),
     }),
+  );
+  app.get<{ Params: { setting: string; file: string } }>(
+    "/settings/:setting/:file",
+    ({ params }, reply) => sendPicture(reply, db, params, { forStaff: false }),
   );
 }

@@ -2,6 +2,7 @@ import { sql } from "drizzle-orm";
 import {
   boolean,
   check,
+  customType,
   integer,
   jsonb,
   pgTable,
@@ -11,6 +12,8 @@ import {
   uuid,
 } from "drizzle-orm/pg-core";
 import { players } from "./players.ts";
+
+const bytea = customType<{ data: Buffer }>({ dataType: () => "bytea" });
 
 /**
  * Worlds on sites of their own that staff know. A door on a map may name any address, and leads
@@ -164,7 +167,17 @@ export const listedSettings = pgTable(
     /** As worlds write it: "old-mill". */
     setting: text("setting").primaryKey(),
     name: text("name").notNull(),
-    home: text("home").notNull(),
+    /** Null while it is still being made: people read that it is coming, and worlds don't find it here yet. */
+    home: text("home"),
+    /** One line about it, for people. */
+    about: text("about"),
+    /** What its makers have to say on every page that shows it, such as whose name and art it is. */
+    notice: text("notice"),
+    /** False while staff are still getting it ready: nobody else reads anything of it. */
+    isShown: boolean("is_shown").notNull().default(true),
+    /** WebP pictures of its own (setting-pictures.ts). Without them, those of its home. */
+    banner: bytea("banner"),
+    logo: bytea("logo"),
     updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [

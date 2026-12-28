@@ -64,6 +64,13 @@
       "when": 1798425291912,
       "tag": "0008_world_lists",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1798471713838,
+      "tag": "0009_coming_settings",
+      "breakpoints": true
     }
   ]
 }

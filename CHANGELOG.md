@@ -2,6 +2,22 @@
 
 What changed for people who play or run a game, newest first.
 
+## [Unreleased] (follows 0.1.10)
+
+### Added
+
+- **Settings that are coming soon.** In the town that keeps the directory of settings, staff can list one before
+  there is a world to visit. The Supported settings page says "Coming soon" for it. Each setting can have a banner,
+  a logo, one line about it and a notice in small print, and stays with staff until they show it to everybody.
+
+### Changed
+
+- **The engine's tables change**: `listed_settings` gets `about`, `notice`, `is_shown`, `banner` and `logo`, and its
+  `home` may be empty (0009). A game that keeps a list of its own migrations adds the same. No other game has to
+  change anything.
+- Staff change a setting in the directory with its own Change button. Adding one with a short name that is taken no
+  longer writes over it.
+
 ## [0.1.10] - 2026-12-28
 
 ### Added

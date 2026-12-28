@@ -9,6 +9,7 @@ import {
   parsePlotClassificationManifestBytes,
   plotTypeFromWam,
 } from "@manytowns/wa-maps/src/plot-classification-contract.ts";
+import { readForm } from "../read-form.ts";
 import {
   parsePublishedWamDigestManifest,
   type PublishedWamDigestManifest,
@@ -425,16 +426,9 @@ function bodyJson(body: unknown): unknown {
 }
 
 async function formOf(request: FastifyRequest): Promise<FormData> {
-  const type = request.headers["content-type"] ?? "";
-  if (!type.startsWith("multipart/form-data") || !Buffer.isBuffer(request.body))
-    throw new Refusal(400, "invalid_upload");
-  try {
-    return await new Response(new Uint8Array(request.body), {
-      headers: { "content-type": type },
-    }).formData();
-  } catch {
-    throw new Refusal(400, "invalid_upload");
-  }
+  const form = await readForm(request);
+  if (!form) throw new Refusal(400, "invalid_upload");
+  return form;
 }
 
 function digests(rooms: ReadonlyMap<string, Uint8Array>): PublishedWamDigestManifest {
