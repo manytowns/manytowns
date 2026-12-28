@@ -2,6 +2,7 @@ import { sql } from "drizzle-orm";
 import {
   boolean,
   check,
+  customType,
   integer,
   jsonb,
   pgTable,
@@ -11,6 +12,8 @@ import {
   uuid,
 } from "drizzle-orm/pg-core";
 import { players } from "./players.ts";
+
+const bytea = customType<{ data: Buffer }>({ dataType: () => "bytea" });
 
 /**
  * Worlds on sites of their own that staff know. A door on a map may name any address, and leads
@@ -157,6 +160,20 @@ export const listedWorlds = pgTable(
   ],
 );
 
+export interface SettingLook {
+  /** Behind its lettering. */
+  dark?: string;
+  /** The words on its panel. */
+  ink?: string;
+  /** "Coming soon". */
+  mark?: string;
+  /** Where the words lead somewhere. */
+  link?: string;
+  isStamped?: boolean;
+  /** Its font is only for "Coming soon". */
+  isFontForMark?: boolean;
+}
+
 /** Only in the world that keeps the directory: which settings there are, and who keeps their lists. */
 export const listedSettings = pgTable(
   "listed_settings",
@@ -164,11 +181,49 @@ export const listedSettings = pgTable(
     /** As worlds write it: "old-mill". */
     setting: text("setting").primaryKey(),
     name: text("name").notNull(),
-    home: text("home").notNull(),
+    /** Null while it is still being made: people read that it is coming, and worlds don't find it here yet. */
+    home: text("home"),
+    /** What it is, for people. Each line is a paragraph. */
+    about: text("about"),
+    /** A website about it, such as that of the event it belongs to, and the words that lead there. */
+    site: text("site"),
+    siteWords: text("site_words"),
+    /** What its makers have to say on every page that shows it, such as whose name and art it is. */
+    notice: text("notice"),
+    /** False while staff are still getting it ready: nobody else reads anything of it. */
+    isShown: boolean("is_shown").notNull().default(true),
+    /** Colors of its own, "#1a171a", and whether "Coming soon" is stamped on. */
+    look: jsonb("look").$type<SettingLook>().notNull().default({}),
     updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [
     check("listed_settings_setting_valid", sql`${t.setting} ~ '^[a-z0-9]+(-[a-z0-9]+)*$'`),
     check("listed_settings_home_valid", sql`${t.home} ~ '^https?://[^/?#[:space:]]+$'`),
+    check("listed_settings_site_valid", sql`${t.site} ~ '^https://[^[:space:]]+$'`),
+    check(
+      "listed_settings_site_has_words",
+      sql`(${t.site} is null) = (${t.siteWords} is null)`,
+    ),
+  ],
+);
+
+/** Pictures and lettering of a setting's own (setting-files.ts). Without them, those of its home. */
+export const listedSettingFiles = pgTable(
+  "listed_setting_files",
+  {
+    setting: text("setting")
+      .notNull()
+      .references(() => listedSettings.setting, { onDelete: "cascade" }),
+    kind: text("kind", {
+      enum: ["banner", "phone", "logo", "panel", "post", "font", "license"],
+    }).notNull(),
+    bytes: bytea("bytes").notNull(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.setting, t.kind] }),
+    check(
+      "listed_setting_files_kind_known",
+      sql`${t.kind} in ('banner', 'phone', 'logo', 'panel', 'post', 'font', 'license')`,
+    ),
   ],
 );
