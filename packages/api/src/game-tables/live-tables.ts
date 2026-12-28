@@ -53,6 +53,7 @@ import { raffle } from "./raffle.ts";
 import { roulette } from "./roulette.ts";
 import { slots } from "./slots.ts";
 import { createSettling, settleUp, settleWithHouse } from "./settling.ts";
+import { tarot } from "./tarot.ts";
 import "../table-look.ts";
 import {
   TableError,
@@ -86,6 +87,7 @@ export const TABLE_GAMES: Record<string, TableGame> = {
   dominoes: dominoes as TableGame,
   "hearts-game": hearts as TableGame,
   werewolf: werewolf as TableGame,
+  tarot: tarot as TableGame,
 };
 
 /** A table nobody touched for this long closes, and whoever still sat there has left. */
@@ -151,6 +153,9 @@ export function stakesOf(
     ...(paysItself && table.stakes === "currency" ? { paid: true as const } : {}),
   };
 }
+
+/** Whoever runs scenes can say which cards come up. */
+const canStack = ({ isStaff, isGm }: TablePlayer): boolean => isStaff || isGm;
 
 /** The uuid of the one change that can be made at this step of a table. */
 function bendKey(tableId: string, step: unknown): string {
@@ -572,6 +577,7 @@ export function createLiveTables(
               winner: null,
               canSit: me !== null && match.people.some(({ id }) => id === me),
             },
+        ...(game.stacked && canStack(player) ? { stack: game.stacked(table.state) } : {}),
       },
       last: null,
       currency: null,
@@ -755,6 +761,23 @@ export function createLiveTables(
         );
       });
       await settle(tableId);
+    },
+
+    /** Staff set the cards that come up next. They don't have to sit at the table for it. */
+    async stack(player: TablePlayer, place: TablePlace, tableId: string, cards: unknown) {
+      if (!canStack(player)) throw new TableError("Only staff can do that.");
+      const person = await personFor(player, false);
+      await db.transaction(async (tx) => {
+        const row = await lockTable(tx, tableId);
+        if (row) await catchUp(tx, row);
+        const isHere = row?.roomPath === place.roomPath && row.areaName === place.area;
+        if (!row || !isHere || row.closedAt) throw new TableError("That table has closed.");
+        const by = { playerId: player.id, person };
+        await change(tx, row, { do: "stack" }, by, (game, state) => {
+          if (!game.stack) throw new TableError("There's nothing to set in this game.");
+          game.stack(state, person.name, cards);
+        });
+      });
     },
 
     /** A line to the only other one who may read it now. It is kept the way a whisper is. */

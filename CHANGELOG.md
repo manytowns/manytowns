@@ -37,6 +37,14 @@ What changed for people who play or run a game, newest first.
   played for local currency too.
 - A game can bring its own dominoes, backgammon board and pieces. Hearts uses its cards. See "The game tables" in
   `packages/theme/README.md`.
+- **Tarot readings at the tables.** One player reads the cards, another wants to know something, and everybody at the
+  table sees what comes up. There are six ways to lay the cards, from one card to a Celtic Cross. The reader sees a few
+  words on what each card can mean and can hide them. Nobody wins, and nothing is played for. Cards that come upside
+  down are a house rule. The deck is the one Pamela Colman Smith drew in 1909.
+- **Staff can set which cards come up**, for a scene. Only staff see that it was done, it is kept with the table's
+  record, and "How it works" at the table tells every player that it can happen.
+- **A setting can bring its own deck**: other names and hints for some cards, its own pictures, its own ways to lay the
+  cards, or a whole deck. See "A tarot deck" in `packages/theme/README.md`.
 - **Looking around while held still.** While a script holds a player still, such as in a fight, the arrow keys and WASD
   move the view over the map. It goes back to the player when they may walk again, unless a script had turned it.
 - `WA.camera.panBy(dx, dy)` moves the view at once by a distance on the map, so a page can let people drag it. See
@@ -45,8 +53,10 @@ What changed for people who play or run a game, newest first.
 ### Changed
 
 - **What a game must change**: one with its own copy of `infra/authentik/blueprints/app-forward-auth.yaml` adds
-  `whisper` to the line for `/chat/game-table`. Without it two wolves can't write to each other.
-- Nothing else has to change. Without `purse.pay`, currency is moved by staff as before.
+  `whisper` and `stack` to the line for `/chat/game-table`. Without them two wolves can't write to each other, and staff
+  can't set the tarot cards.
+- Nothing else has to change. A game without a list of games gets tarot at every table. Without
+  `purse.pay`, currency is moved by staff as before.
 - **For a game that keeps its own list of migrations:** 0010 adds `counted` and `moved` to `live_table_seats`, and the
   tables `live_table_results`, `live_table_payments`, `live_table_places`, `tournaments`, `tournament_people` and
   `tournament_matches`.
