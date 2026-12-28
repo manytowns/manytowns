@@ -131,8 +131,8 @@
         },
         {
           "path": "packages/wa-maps/client/lobby-script.ts",
-          "sha256": "324afff8b8e74fd6182761b64593172a31b1730f35ada244f5f122f3ae8086d6",
-          "byteLength": 4265
+          "sha256": "0cb5eb3155766e2411079d9a3e15b2533f5fa25fac0d405e0ecf6b56c4a33da6",
+          "byteLength": 4341
         }
       ]
     }
