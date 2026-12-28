@@ -2,6 +2,12 @@
 
 What changed for people who play or run a game, newest first.
 
+## [Unreleased] (follows 0.1.12)
+
+### Fixed
+
+- On narrow phones, the top of one speech bubble was cut off in the scene on the page about Manytowns.
+
 ## [0.1.12] - 2026-12-28
 
 ### Added
