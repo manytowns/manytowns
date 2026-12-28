@@ -23,6 +23,7 @@ this service never touches the DB (appearance arrives in the derive call, or is
 fetched from the api's token-guarded internal endpoint for cold starts).
 """
 
+import contextlib
 import functools
 import hashlib
 import hmac
@@ -102,7 +103,9 @@ CHAR_PROVENANCE_RE = re.compile(rf"^char-({UUID_PATTERN})\.provenance\.json$")
 # Everything a figure can do besides walk, drawn when somebody first asks for it.
 CHAR_MOVES_RE = re.compile(rf"^char-({UUID_PATTERN})-moves(\.png|\.provenance\.json)$")
 HELD_RE = re.compile(r"^held-([a-z]+)(\.png|\.provenance\.json)$")
-MOVES_WAIT_SECONDS = 5
+# A drawing takes milliseconds, but the look editor asks for dozens at once and everybody in a fight
+# for theirs. They wait in line, for less time than the API waits for an answer.
+RENDER_WAIT_SECONDS = 8.0
 BUNDLE_SUFFIXES = (".png", ".provenance.json", ".lineage.json", ".hash")
 SIGNED_CACHE_VERSION_RE = re.compile(
     r"^avatar-signed-v2-([0-9]{13,20})-([0-9a-f]{64})-([0-9a-f]{64})$"
@@ -124,7 +127,17 @@ APPEARANCE_NOT_FOUND_FIELDS = {
 
 
 class BusyError(RuntimeError):
-    """The bounded compositor pool is currently full."""
+    """The bounded compositor pool stayed full."""
+
+
+@contextlib.contextmanager
+def _render_slot():
+    if not _RENDER_SLOTS.acquire(timeout=RENDER_WAIT_SECONDS):
+        raise BusyError("avatar compositor is busy")
+    try:
+        yield
+    finally:
+        _RENDER_SLOTS.release()
 
 
 @dataclass(frozen=True)
@@ -454,9 +467,7 @@ def _read_snapshot_unlocked(character_id: str) -> AvatarSnapshot | None:
 
 
 def _derive_unlocked(character_id: str, appearance: dict) -> Path | None:
-    if not _RENDER_SLOTS.acquire(blocking=False):
-        raise BusyError("avatar compositor is busy")
-    try:
+    with _render_slot():
         try:
             sheet, sheet_provenance, problems = build_sheet_with_provenance(appearance)
         except Exception as error:  # noqa: BLE001 — malformed input must not crash
@@ -495,8 +506,6 @@ def _derive_unlocked(character_id: str, appearance: dict) -> Path | None:
             print(f"avatar cache write failed ({type(error).__name__})", flush=True)
             return None
         return out
-    finally:
-        _RENDER_SLOTS.release()
 
 
 def _moves_path(character_id: str) -> Path:
@@ -566,25 +575,21 @@ def ensure_moves(
                 return None
         except (OSError, UnicodeError):
             return None
-        # Everybody in a fight asks for theirs at once.
-        if not _RENDER_SLOTS.acquire(timeout=MOVES_WAIT_SECONDS):
-            raise BusyError("avatar compositor is busy")
-        try:
-            sheet, sheet_provenance, _problems = build_moves_with_provenance(fetched.appearance)
-            if sheet is None or sheet_provenance is None:
+        with _render_slot():
+            try:
+                sheet, sheet_provenance, _problems = build_moves_with_provenance(fetched.appearance)
+                if sheet is None or sheet_provenance is None:
+                    return None
+                png_bytes, provenance_bytes, lineage_bytes = _bundle(
+                    target.name, sheet, sheet_provenance
+                )
+                _atomic_write(target, png_bytes)
+                _atomic_write(target.with_suffix(".provenance.json"), provenance_bytes)
+                _atomic_write(target.with_suffix(".lineage.json"), lineage_bytes)
+                _atomic_write(target.with_suffix(".hash"), _moves_mark(want).encode())
+            except Exception as error:  # noqa: BLE001 — it only means they don't move their arms
+                print(f"moves raised {type(error).__name__}", flush=True)
                 return None
-            png_bytes, provenance_bytes, lineage_bytes = _bundle(
-                target.name, sheet, sheet_provenance
-            )
-            _atomic_write(target, png_bytes)
-            _atomic_write(target.with_suffix(".provenance.json"), provenance_bytes)
-            _atomic_write(target.with_suffix(".lineage.json"), lineage_bytes)
-            _atomic_write(target.with_suffix(".hash"), _moves_mark(want).encode())
-        except Exception as error:  # noqa: BLE001 — it only means they don't move their arms
-            print(f"moves raised {type(error).__name__}", flush=True)
-            return None
-        finally:
-            _RENDER_SLOTS.release()
         return _read_moves_unlocked(character_id)
 
 
@@ -1042,19 +1047,18 @@ class Handler(BaseHTTPRequestHandler):
             except ValueError:
                 size = 44
             # match_body_color items are driven by skin tint, not an independent variant.
-            if not _RENDER_SLOTS.acquire(blocking=False):
-                return self._send(503, b"renderer busy")
             try:
-                thumb = build_item_thumb(stem, body, color or skin, size)
+                with _render_slot():
+                    thumb = build_item_thumb(stem, body, color or skin, size)
                 if thumb is None:
                     return self._send(404, b"no preview")
                 buf = io.BytesIO()
                 thumb.save(buf, format="PNG")
                 return self._send(200, buf.getvalue(), "image/png")
+            except BusyError:
+                return self._send(503, b"renderer busy")
             except Exception:  # noqa: BLE001 — validated input must still fail safely
                 return self._send(404, b"no preview")
-            finally:
-                _RENDER_SLOTS.release()
         # A town filling up asks for many figures at once, and a browser asks for each only once.
         if not _PUBLIC_GET_SLOTS.acquire(timeout=PUBLIC_GET_WAIT_SECONDS):
             return self._send(503, b"avatar readers busy")
@@ -1104,10 +1108,9 @@ class Handler(BaseHTTPRequestHandler):
                 return self._send(413, b"request too large")
             except Exception:  # noqa: BLE001
                 return self._send(400, b"bad request")
-            if not _RENDER_SLOTS.acquire(blocking=False):
-                return self._send(503, b"renderer busy")
             try:
-                sheet, _paths, _sa, problems = build_sheet(appearance)
+                with _render_slot():
+                    sheet, _paths, _sa, problems = build_sheet(appearance)
                 if sheet is None:
                     print(
                         f"preview rejected ({len(problems)} compositor problem(s))",
@@ -1117,11 +1120,11 @@ class Handler(BaseHTTPRequestHandler):
                 buf = io.BytesIO()
                 sheet.save(buf, format="PNG")
                 return self._send(200, buf.getvalue(), "image/png")
+            except BusyError:
+                return self._send(503, b"renderer busy")
             except Exception as error:  # noqa: BLE001 — bad payload => 422, not a crash
                 print(f"preview raised {type(error).__name__}", flush=True)
                 return self._send(422, b"preview failed")
-            finally:
-                _RENDER_SLOTS.release()
         return self._send(404, b"not found")
 
     def log_message(self, *_args):

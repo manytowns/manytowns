@@ -452,6 +452,29 @@ class WokaProvenanceTest(unittest.TestCase):
         fall = sheet.crop((0, 16 * lpc2woka.FRAME, 6 * lpc2woka.FRAME, 17 * lpc2woka.FRAME))
         self.assertIsNone(fall.getbbox())
 
+    def test_clothes_that_go_along_leave_no_scraps_in_the_air(self) -> None:
+        figure = Image.new("L", (128, 64), 0)
+        figure.paste(255, (20, 10, 40, 60))
+        clothes = Image.new("RGBA", figure.size, (0, 0, 0, 0))
+        red = (200, 0, 0, 255)
+        clothes.paste(red, (18, 30, 40, 40))  # A sash, a little wider than the body.
+        clothes.paste(red, (40, 40, 45, 50))  # Its end, joined by a corner only.
+        clothes.paste(red, (44, 10, 60, 30))  # Too big for a scrap, so it was meant to be there.
+        clothes.paste(red, (64, 0, 70, 6))  # The next frame shows nobody there.
+        kept = lpc2woka._without_scraps(clothes, figure)
+        self.assertEqual(
+            [kept.getpixel(at)[3] for at in ((18, 30), (39, 39), (42, 45), (50, 20), (66, 3))],
+            [255, 255, 0, 255, 0],
+        )
+        self.assertEqual(clothes.getpixel((42, 45)), red)
+
+    def test_what_stands_out_from_the_body_is_never_a_scrap(self) -> None:
+        def may(kind: str) -> bool:
+            return lpc2woka._may_leave_scraps(lpc2woka.Worn(kind, "stem", "red"))
+
+        self.assertTrue(all(map(may, ("sash", "armour", "bandages", "wrists"))))
+        self.assertFalse(any(map(may, ("shoulders", "wings_edge", "cape_trim", "earrings", "hat"))))
+
     def test_shoes_without_art_for_sitting_are_left_out_of_it(self) -> None:
         appearance = self.moves_fixture()
         self.write_sheet("feet/hoofs/male/walk/light.png")

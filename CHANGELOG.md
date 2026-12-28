@@ -2,7 +2,7 @@
 
 What changed for people who play or run a game, newest first.
 
-## [Unreleased] (follows 0.1.8)
+## [0.1.9] - 2026-12-28
 
 ### Added
 
@@ -23,6 +23,18 @@ What changed for people who play or run a game, newest first.
 - The engine's own `/api/weather` says `isElsewhere` for a room that events are run in, which had no answer
   before, and `place` is null there when the town has no real weather. Only a game that calls it itself
   needs to know.
+- The pages of settings and towns say "None are listed yet" and "None are open now" while they are empty.
+- A game's own part on the trunk, such as wings or a pack, now goes along with the body in moves it has no sheet
+  for, when somebody sits, strikes or casts. `docs/art.md` says for which parts to draw those moves, such as what is
+  on the arms. Pictures of moves are drawn again by themselves.
+
+### Fixed
+
+- Clothes with no picture of somebody sitting or waving, such as sashes, leather armor, bandages, chainmail and many
+  coats, now go along with the body. They stood still before, beside or above it, and left loose bits in the air.
+  **Existing characters look different in those moves.** What still hangs beside them, such as the end of a sash, is left out.
+- The look editor no longer loses pictures of parts, or says "preview stalled", when many are asked for at once. They
+  wait for their turn, and the editor asks again by itself while the drawing service starts.
 
 ## [0.1.8] - 2026-12-28
 
