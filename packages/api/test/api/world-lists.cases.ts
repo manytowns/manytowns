@@ -261,7 +261,7 @@ export function registerWorldListCases() {
       expect(page).toContain("<p>A quiet valley.</p><p>Of millers.</p>");
       expect(page).toContain(`(<a href="https://mill.example/art" rel="noopener">`);
       expect(page).toContain(`--scene:url('${banner}?v=`);
-      expect(page).not.toContain("Go to");
+      expect(page).not.toContain("See its towns");
       const shown = await pages.inject({ url: banner });
       expect(shown.headers["content-type"]).toBe("image/webp");
       expect((await sharp(shown.rawPayload).metadata()).width).toBe(1920);

@@ -158,9 +158,9 @@ const settingForm = (typed: Typed, has: ReadonlySet<Kind>): string => {
         <span class="dim">${typed.changes ? "It can't change, because its worlds are found by it." : "Small letters, digits and dashes, just as its worlds write it."}</span></label>
       <label class="field"><span class="flabel">Address of the world that keeps its list</span>
         <input name="home" maxlength="300" inputmode="url" placeholder="https://play.example.com" value="${esc(typed.home)}">
-        <span class="dim">Leave this empty while nobody can visit it yet. The page then says "Coming soon".</span></label>
+        <span class="dim">Leave this empty while none of its towns can be visited yet. The page then says "Coming soon".</span></label>
       <label class="field"><span class="flabel">What it is</span><textarea name="about" rows="3" maxlength="${LONGEST.about}">${esc(typed.about)}</textarea>
-        <span class="dim">A sentence or two. A new line starts a smaller one.</span></label>
+        <span class="dim">A sentence or two about the setting, which can hold many towns. A new line starts a smaller one.</span></label>
       <label class="field"><span class="flabel">Website about it</span><input name="site" maxlength="300" inputmode="url" placeholder="https://www.example.com" value="${esc(typed.site)}">
         <span class="dim">Only if it has one, such as that of the event it belongs to. Not a way into the game.</span></label>
       <label class="field"><span class="flabel">Words that lead to the website</span><input name="siteWords" maxlength="${LONGEST.siteWords}" placeholder="About the event" value="${esc(typed.siteWords)}"></label>

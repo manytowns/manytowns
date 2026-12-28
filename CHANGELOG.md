@@ -25,7 +25,8 @@ What changed for people who play or run a game, newest first.
 - **The engine's tables change**: `listed_settings` gets `about`, `site`, `site_words`, `notice`, `is_shown` and
   `look`, its `home` may be empty, and `listed_setting_files` is new (0009). A game that keeps a list of its own
   migrations adds the same. No other game has to change anything.
-- On Supported settings, the words stand on a panel over the picture.
+- On Supported settings, the words stand on a panel over the picture. The page says that a setting can hold many towns,
+  and one that is open leads to the list of its towns first.
 - Staff change a setting in the directory with its own Change button. Adding one with a short name that is taken no
   longer writes over it.
 - The `game` service gets `TRUSTED_PROXIES` too, to count visitors by address. A game with a compose file of its own for

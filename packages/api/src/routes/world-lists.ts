@@ -67,9 +67,9 @@ const SETTINGS_STYLE = `<style>
     box-sizing:border-box;overflow:hidden;border-radius:8px;image-rendering:pixelated;
     background:linear-gradient(90deg,var(--dark) 8%,transparent 50%),var(--scene) center/cover var(--dark)}
   .setting.plain{background:linear-gradient(90deg,var(--dark),var(--do-panel-2))}
-  .setting h3{margin:0;flex:0 1 264px;min-width:0}
+  .setting h3{margin:0;flex:0 1 352px;min-width:0}
   .setting h3.words{flex:1 1 0;font:400 clamp(2rem,7cqw,3.4rem)/1 var(--font-display);color:var(--do-amber)}
-  .setting h3 img{display:block;image-rendering:auto;width:100%;height:auto;max-height:12rem;object-fit:contain;object-position:left}
+  .setting h3 img{display:block;image-rendering:auto;width:100%;height:auto;max-height:14rem;object-fit:contain;object-position:left}
   .sign{position:relative;flex:0 1 19rem;box-sizing:border-box;padding:1.75rem 1.75rem 1.5rem;text-align:center;font-size:1.0625rem;line-height:1.35;
     background:color-mix(in srgb,var(--do-black) 90%,transparent);border:1px solid var(--do-line);border-radius:8px}
   .sign p{margin:0 0 .5rem;text-wrap:balance;overflow-wrap:anywhere}
@@ -90,7 +90,7 @@ const SETTINGS_STYLE = `<style>
       background:linear-gradient(180deg,var(--dark),transparent 9rem),linear-gradient(180deg,transparent 60cqw,var(--dark) 93cqw),
         var(--phone,var(--scene)) top/auto 93.4cqw no-repeat var(--dark)}
     .setting.plain{padding-bottom:1rem}
-    .setting h3{flex:none;width:200px;min-height:calc(65cqw - 1rem)}
+    .setting h3{flex:none;width:220px;min-height:calc(65cqw - 1rem)}
     .setting h3.words{flex:none;width:100%;min-height:0;padding:1.5rem 0;text-align:center}
     .setting:not(.plain) h3.words{min-height:calc(65cqw - 1rem)}
     .sign{flex:none;width:100%;max-width:21rem}
@@ -127,8 +127,8 @@ const settingCard = (setting: Setting): string => {
         .map((line) => `<p>${esc(line)}</p>`)
         .join("")}${
         home
-          ? `<a class="btn btn-primary" href="${esc(home)}" rel="noopener">Go to ${esc(name)}</a>
-      <p>${esc(new URL(home).host)}<br><a href="${esc(home)}/worlds" rel="noopener">Its other worlds</a></p>`
+          ? `<a class="btn btn-primary" href="${esc(home)}/worlds" rel="noopener">See its towns</a>
+      <p>or go straight to<br><a href="${esc(home)}" rel="noopener">${esc(new URL(home).host)}</a></p>`
           : `<span class="coming${look.isStamped ? " stamp" : ""}">Coming soon</span>`
       }${
         // It names the website, so that nobody takes it for a way into the game.
@@ -137,7 +137,7 @@ const settingCard = (setting: Setting): string => {
           : ""
       }</div>`;
   return `<li><section class="setting${scene ? "" : " plain"}" style="${style}">
-    ${logo ? `<h3><img src="${esc(logo)}" alt="${esc(name)}" width="264"></h3>` : `<h3 class="words">${esc(name)}</h3>`}
+    ${logo ? `<h3><img src="${esc(logo)}" alt="${esc(name)}" width="352"></h3>` : `<h3 class="words">${esc(name)}</h3>`}
     ${sign}</section>${notice ? `<p class="notice">${withLinks(notice)}</p>` : ""}</li>`;
 };
 
@@ -225,7 +225,7 @@ export function registerWorldListRoutes(
     return sendPublicPage(reply, config, {
       path: "/settings",
       title: "Supported settings",
-      lead: `Each of these is a world of its own to play in, with its own rules, made with Manytowns.`,
+      lead: `A setting has its own stories and rules. It can hold many towns, run by different people: official ones, and places that players make themselves.`,
       body: settings.length
         ? `${SETTINGS_STYLE}${fonts.style}<ul class="settings">${settings.map(settingCard).join("")}</ul>${fonts.licenses}`
         : "<p>None are listed yet.</p>",
