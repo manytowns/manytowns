@@ -5,7 +5,7 @@ import { app, db, PLAY, TOKEN } from "../support/api-harness.ts";
 
 const PLACES = {
   "maps/millbrook.wam": { name: "Boston, MA", stations: ["KBOS", "KBED", "KOWD", "KBVY"] },
-  "maps/fernside.wam": { name: "Darlington, MD", stations: ["K0W3", "KMTN", "KLNS"] },
+  "maps/fernside.wam": { name: "Portland, ME", stations: ["KPWM", "KSFM", "KIWI"] },
 };
 const NOW = new Date("2026-12-26T17:00:00Z");
 const rainAt = (timestamp: string) => ({
@@ -41,6 +41,7 @@ export function registerWeatherCases() {
         expect(one).toEqual({
           town: "maps/millbrook.wam",
           place: "Boston, MA",
+          isElsewhere: false,
           real: { kind: "rain", at: "2026-12-26T16:50:00.000Z" },
         });
       }
@@ -95,8 +96,65 @@ export function registerWeatherCases() {
       });
       expect(await weatherAt(path)).toMatchObject({
         town: "maps/fernside.wam",
-        place: "Darlington, MD",
+        place: "Portland, ME",
       });
+    });
+
+    it("is the main town's for a module, where nobody hears it", async () => {
+      const weatherAt = createTownWeather(db, PLACES, {
+        town: "maps/millbrook.wam",
+        lounge: "maps/lobby/nowhere.wam",
+        fetchImpl: async () => Response.json(rainAt("2026-12-26T16:50:00Z")),
+        now: () => NOW,
+      });
+      expect(await weatherAt("maps/modules/door-3.wam")).toMatchObject({
+        town: "maps/millbrook.wam",
+        isElsewhere: true,
+      });
+      expect(await weatherAt("maps/millbrook.wam")).toMatchObject({ isElsewhere: false });
+    });
+
+    it("is the lounge's town's for a module, when the lounge is in one", async () => {
+      const world = (await db.query.worlds.findFirst({
+        where: eq(schema.worlds.isDefault, true),
+      }))!;
+      const [town] = await db
+        .insert(schema.hubs)
+        .values({ worldId: world.id, slug: "lounge-town", name: "Lounge town" })
+        .returning();
+      const [outside, lounge] = ["maps/lounge-town.wam", "maps/lobby/weather-lounge.wam"];
+      await db.insert(schema.rooms).values(
+        [outside, lounge].map((path) => ({
+          worldId: world.id,
+          hubId: town!.id,
+          path,
+          name: path,
+        })),
+      );
+      const weatherAt = createTownWeather(
+        db,
+        { ...PLACES, [outside]: { name: "Salem, MA", stations: ["KBVY"] } },
+        {
+          town: "maps/millbrook.wam",
+          lounge,
+          fetchImpl: async () => Response.json(rainAt("2026-12-26T16:50:00Z")),
+          now: () => NOW,
+        },
+      );
+      expect(await weatherAt("maps/modules/door-3.wam")).toMatchObject({ town: outside });
+    });
+
+    it("still names a module's town where the game has no real weather", async () => {
+      const fetchImpl = vi.fn(async () => Response.json({}));
+      const weatherAt = createTownWeather(db, {}, { town: "maps/millbrook.wam", fetchImpl });
+      expect(await weatherAt("maps/modules/door-3.wam")).toEqual({
+        town: "maps/millbrook.wam",
+        place: null,
+        isElsewhere: true,
+        real: null,
+      });
+      expect(await weatherAt("maps/millbrook.wam")).toBeNull();
+      expect(fetchImpl).not.toHaveBeenCalled();
     });
   });
 }

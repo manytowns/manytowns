@@ -423,15 +423,16 @@ export function registerAdminApiRoutes(
     }));
 
     // The game server asks this for the rooms people are in; a browser never does.
-    const weatherAt = createTownWeather(db, game.places?.weather ?? {});
+    const weatherAt = createTownWeather(db, game.places?.weather ?? {}, game.places);
     authed.get<{ Querystring: { playUri?: string } }>("/api/weather", async (request, reply) => {
       const { playUri } = request.query;
       if (!playUri || !URL.canParse(playUri)) return reply.code(400).send({ error: "Which room?" });
       const room = classifyMapStorageRoomPathname(new URL(playUri).pathname);
       if (room.kind !== "local") return { weather: null };
       const weather = await weatherAt(mapOf(room.roomPath));
-      // What a Guide picks in a copy of the town counts in that copy.
-      const isCopy = mapOf(room.roomPath) !== room.roomPath;
+      // What a Guide picks in a copy of the town counts in that copy. A copy of a module's room is
+      // no town, so it goes by the real one.
+      const isCopy = mapOf(room.roomPath) !== room.roomPath && !weather?.isElsewhere;
       return { weather: weather && isCopy ? { ...weather, town: room.roomPath } : weather };
     });
 

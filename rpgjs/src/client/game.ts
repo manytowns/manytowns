@@ -62,6 +62,8 @@ import { look } from "./look";
 import { roomTracks } from "./tracks";
 import { controller } from "./controller";
 import { LANTERN, PITCH_DARK_VARIABLE } from "../shared/dark";
+import { skyOutside } from "../shared/outside";
+import { spotsIn } from "../shared/room-light";
 import { isWet } from "../shared/weather";
 import { townMoves } from "./moves";
 import { hasWheels } from "../../../packages/api/src/chat/rp-moves";
@@ -477,10 +479,13 @@ export async function play(
     teleport: (to) => put(fromMiddle(to)),
     walk: (to, speed) => legs.to(to, speed),
     slow: (pace) => legs.slow(pace),
-    sky: () => {
+    sky: (asked) => {
+      const { isOutside } = Object(asked) as { isOutside?: unknown };
+      if (isOutside === true) return skyOutside(scripts.remembered, asked, Date.now());
       const { sky: tint, lamps } = here.light.state();
       return { tint, lamps, weather: here.weather.showing() };
     },
+    lightOn: (asked) => spotsIn(asked).map((spot) => here.light.on(spot)),
     pointTo: (to) => {
       if (!isInside) return;
       const cell = to && ([Math.floor(to.x / TILE), Math.floor(to.y / TILE)] as [number, number]);
