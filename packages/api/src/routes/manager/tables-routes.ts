@@ -103,7 +103,7 @@ function renderTable(
   ${
     table.stakes === "fun"
       ? ""
-      : `<h3>Who owes whom</h3>${debts.length ? `<ul>${debts.join("")}</ul>` : `<p>${slip.paid ? "Everything has been paid." : "Nobody owes anything."}</p>`}`
+      : `<h3>Who owes whom</h3>${debts.length ? `<ul>${debts.join("")}</ul>` : `<p>${slip.stakes.paid ? "Everything has been paid." : "Nobody owes anything."}</p>`}`
   }
   <h3>${chips ? "Every hand" : hasWinner ? "Every game" : "Every reading"}</h3>
   ${table.closedAt || !chips ? "" : '<p class="dim">A hand shows here once it is over.</p>'}

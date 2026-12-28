@@ -320,7 +320,7 @@ one, delete those accounts again.
 **Delete an account** when a player writes to ask for it: check that they wrote from the account's own
 address, then use Delete account on their page under Manage. Only a GM can.
 
-**Update** after a backup: read what the new version says about updating, change `ENGINE_VERSION` in
+**Update** after a backup: read what the new version says about updating ([versions.md](versions.md)), change `ENGINE_VERSION` in
 your game's `engine.sh`, then run `setup.sh` and `start.sh`. Your keys stay.
 
 ## Working on the engine

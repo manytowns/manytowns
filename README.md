@@ -37,6 +37,7 @@ Come here to change the engine itself, or to see how it works.
 - [Making a game](docs/a-game.md)
 - [How a map is stored](docs/maps.md)
 - [Rules for art](docs/art.md)
+- [When there is a new version](docs/versions.md)
 
 ## License
 
