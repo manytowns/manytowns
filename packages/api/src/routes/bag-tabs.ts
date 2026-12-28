@@ -14,10 +14,10 @@ export const bagTabs = (current: keyof typeof TABS): string =>
     .join("")}</nav>`;
 
 export const BAG_TABS_CSS = `  header:has(+#bag-tabs){min-height:60px}
-  #bag-tabs{flex:none;display:flex;gap:2px;padding:0 8px;border-bottom:3px solid #150e08}
+  #bag-tabs{flex:none;display:flex;gap:2px;padding:0 8px;border-bottom:3px solid var(--desk-edge)}
   #bag-tabs a{flex:1;max-width:220px;min-height:44px;display:grid;place-items:center;padding:4px 14px;
-    border:1px solid var(--line-2);border-bottom:0;border-radius:6px 6px 0 0;background:#241b13;color:var(--ink);
-    font:17px var(--heading);text-decoration:none}
-  #bag-tabs a:hover{border-color:var(--amber)}
-  #bag-tabs a[aria-current]{background:#6b4a2b;color:#fff1d6;border-color:#a67c4c}
+    border:1px solid var(--desk-line);border-bottom:0;border-radius:6px 6px 0 0;background:var(--desk-button);
+    color:var(--desk-ink);font:17px var(--desk-heading-font);text-decoration:none}
+  #bag-tabs a:hover{border-color:var(--desk-accent)}
+  #bag-tabs a[aria-current]{background:var(--desk-picked);color:var(--on-desk-picked);border-color:var(--desk-picked-edge)}
 `;
