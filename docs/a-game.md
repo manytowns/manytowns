@@ -5,7 +5,7 @@ by copying Anytown. As it comes, it is already a town to walk and talk in.
 
 A file in it names the version of the engine it is made for. Its scripts fetch that version, and put the
 game in the engine's `games` folder to build the two together. So your game never holds a copy of the
-engine, and a new version changes nothing until you name it.
+engine, and a new version changes nothing until you name it. [versions.md](versions.md) says what the numbers mean.
 
 ## The three rules
 
