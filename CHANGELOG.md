@@ -6,6 +6,8 @@ What changed for people who play or run a game, newest first.
 
 ### Changed
 
+- The sign-up page has the Discord and Google buttons too, where a host has turned them on. Until now only the
+  log-in page did. No game has to change anything.
 - After connecting or removing Discord or Google, the Account page says that it worked. No game has to change
   anything.
 
