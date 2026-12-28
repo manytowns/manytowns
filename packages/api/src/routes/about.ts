@@ -251,10 +251,14 @@ const STYLE = `<style>
     .sami{left:44.6%;top:58%}
     .marta{left:62.6%;top:58%}
   }
-  @media(max-width:380px){
+  @media(max-width:389px){
     .stage{width:880px;margin-left:-483px}
     .say{max-width:7.2rem;font-size:.8rem}
     .otis{width:6.5rem}
+    .robin,.marta{max-width:8.2rem}
+    .robin{margin-left:.4rem}
+    .turn a{gap:.5rem;padding-left:.7rem;font-size:1rem}
+    .turn a b{padding-inline:.9rem}
     .you{padding:.1rem .4rem;font-size:.8rem}
   }
   @media(max-width:600px){
