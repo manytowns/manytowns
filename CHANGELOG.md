@@ -2,6 +2,23 @@
 
 What changed for people who play or run a game, newest first.
 
+## [Unreleased] (follows 0.1.12)
+
+### Added
+
+- **Darts and arm wrestling at the tables**, with others or against the computer, for fun, for something you name or for
+  local currency.
+  - Darts is for two to five, from 101, 301 or 501. The aim sways from side to side. Holding the button fills the
+    power, and letting go throws. "Just throw" needs no timing.
+  - Arm wrestling is for two. Holding the button pushes and costs breath, letting go braces and gets it back. A tired arm
+    is a weak one. A tap works like holding, for people who can't hold a button down.
+- A game can make some arms stronger or let them last longer, by what it knows of a character: `arm` in its `tables`
+  gives each player a `strength` and a `stamina` from 0 to 3. The other player sees them. Without it all arms are the
+  same.
+- The look of a game can bring a dartboard, `board-darts`, and other names for the two games.
+
+A game has to change nothing.
+
 ## [0.1.12] - 2026-12-28
 
 ### Added

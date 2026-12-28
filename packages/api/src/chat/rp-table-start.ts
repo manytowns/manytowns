@@ -28,6 +28,10 @@ const ICONS: Record<GameId, string> = {
     '<path d="M8 5h16l3 17H5z"/><path d="M4 22h24"/><rect class="over" x="12" y="19" width="10" height="10" rx="2"/><g class="full"><circle cx="15" cy="22" r="1.300"/><circle cx="19" cy="26" r="1.300"/></g>',
   "crown-and-anchor":
     '<path d="M4 14V5l4.500 4L12 4l3.500 5L20 5v9z"/><path d="M22 17v11M18.500 20h7M15 23c1 4 4 5.500 7 5.500s6-1.500 7-5.500"/><circle cx="22" cy="15" r="2"/>',
+  darts:
+    '<circle cx="14" cy="18" r="11"/><circle cx="14" cy="18" r="6"/><circle class="full" cx="14" cy="18" r="2"/><path d="M14 18L25 7M22 6l1 4 4 1 3-4-4-1-1-4z"/>',
+  "arm-wrestling":
+    '<path d="M3 28h26M6 27l9-14M26 27l-9-14"/><rect class="over" x="11" y="5" width="10" height="10" rx="3"/><path d="M14 9h7M14 12h7"/>',
   chess:
     '<path d="M10 26h13M11 26c0-6 6-7 6-11-3 0-4 3-6.500 3-2 0-3-2-2-4 2-3 3-6 7-7.500L17 4l3 3c5 2 6 10 2 19"/>',
   checkers:
