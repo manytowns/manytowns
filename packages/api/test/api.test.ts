@@ -10,6 +10,8 @@ import { registerAdminRoomCases } from "./api/admin-room.cases.ts";
 import { registerAppearanceRouteCases } from "./api/appearance-routes.cases.ts";
 import { registerChatRouteCases } from "./api/chat-routes.cases.ts";
 import { registerRoomPropsCases } from "./api/room-props.cases.ts";
+import { registerCrossingCases } from "./api/crossing.cases.ts";
+import { registerWorldListCases } from "./api/world-lists.cases.ts";
 import { registerHomeCases } from "./api/homes.cases.ts";
 import { registerOocChatCases } from "./api/ooc-chat.cases.ts";
 import { registerInboxCases } from "./api/inbox.cases.ts";
@@ -42,6 +44,8 @@ afterEach(() => {
 registerAdminCoreCases();
 registerAdminRoomCases();
 registerRoomPropsCases();
+registerCrossingCases();
+registerWorldListCases();
 registerHomeCases();
 registerOocChatCases();
 registerPaperCases();

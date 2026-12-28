@@ -108,10 +108,11 @@ import {
   type Wood,
   walkConcerns,
 } from "../src/plan/edit.ts";
-import { setGamePieces, type GamePieces } from "../src/game-pieces.ts";
+import { allPieces, setGamePieces, type GamePieces } from "../src/game-pieces.ts";
 import { gameGrounds, setGameProps, type GameProps } from "../src/game-props.ts";
 import { placePiece, standWith } from "../src/plan/fronts.ts";
 import {
+  isElsewhere,
   OUTDOORS,
   placeOf,
   placeUrl,
@@ -381,7 +382,7 @@ const plain = (name: string): string => {
 
 export async function startStudio(root: HTMLElement, config: StudioConfig): Promise<void> {
   setGameZones(config.zones ?? []);
-  setGamePieces(config.pieces);
+  setGamePieces(allPieces(config.props, config.pieces));
   setGameProps(config.props);
   const view = new MapView(
     (name) => config.sheets.replace("{name}", encodeURIComponent(name)),
@@ -2593,7 +2594,7 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
       ...(exit
         ? [
             ...wayFields(exit, (to) => change({ ...bare, ...kept, exit: to })),
-            ...(exit.url ? lockFields(index, change) : []),
+            ...(exit.url && (lock || !isElsewhere(exit.url)) ? lockFields(index, change) : []),
           ]
         : kind === "door"
           ? [

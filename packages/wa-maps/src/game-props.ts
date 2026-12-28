@@ -1,7 +1,7 @@
 /**
- * The props a game brings itself, beside the engine's. They are put in once, where the game is
- * (useGameRooms), and from then on everything that looks up a prop, its sheet or its credits finds
- * them. The engine's own lists stay as they are, and a map gets a game's sheet only when something
+ * The props a game brings itself, beside the engine's, and under them those of its setting. They are
+ * put in once, where the game is (useGameRooms), and from then on everything that looks up a prop,
+ * its sheet or its credits finds them. The engine's own lists stay as they are, and a map gets a game's sheet only when something
  * on it is drawn from that sheet, after the engine's: so no map of the engine's changes.
  */
 import { join } from "node:path";
@@ -13,6 +13,7 @@ import type {
 import type { ProcessedPack } from "../packs/types.ts";
 import type { Prefab } from "./builder.ts";
 import { REPO_ROOT } from "./env.ts";
+import type { GamePieces } from "./game-pieces.ts";
 
 /** One prop on a sheet, in tiles of 32 pixels from the sheet's top left corner. */
 export interface GameProp extends PromotedPrefab {
@@ -54,14 +55,22 @@ export const MOST_SHEET_TILES = 120;
 
 /** Plain data: the server hands it to the thread that builds a map, and to the Maps page. */
 export interface GameProps {
-  /** The game's folder in `games`. */
+  /** The folder in `games` that these are in: the game's, or its setting's. */
   game: string;
+  /** Those of the setting it is played in, which come before its own. */
+  setting?: GameProps;
   sheets: readonly PropSheet[];
   /** Pictures of ground, for under the props. */
   grounds?: readonly GroundSheet[];
   /** Where the art comes from and who made it: one entry for each folder in its `assets`. */
   catalog: readonly PackCatalogEntry[];
+  /** What some of them do. A game may also say it in GameRooms.pieces. */
+  pieces?: Partial<GamePieces>;
 }
+
+/** Each set by itself: the setting's and then the game's. */
+export const propLayers = (props?: GameProps): readonly GameProps[] =>
+  props ? [...propLayers(props.setting), props] : [];
 
 const GAME = /^[a-z0-9]+(?:-[a-z0-9]+)*$/u;
 
@@ -73,6 +82,9 @@ let grounds: Readonly<Record<string, GroundPicture & { pack: string }>> = {};
 const joined: { own: ReadonlySet<string>; all: Record<string, Prefab> }[] = [];
 
 export const gameProps = (): GameProps | undefined => current;
+
+/** The sets that are in: the setting's and then the game's. */
+export const gamePropLayers = (): readonly GameProps[] => propLayers(current);
 
 /** The game's sheets, as the build takes them. */
 export const gamePropPacks = (): readonly ProcessedPack[] => packs;
@@ -136,7 +148,9 @@ export function propPrefab(sheet: Pick<PropSheet, "packName">, prefab: GameProp)
 function assertNew(own: ReadonlySet<string>, more: typeof prefabs): void {
   const twice = Object.keys(more).filter((name) => own.has(name));
   if (twice.length > 0) {
-    throw new Error(`The engine already has props called ${twice.join(", ")}. Rename the game's.`);
+    throw new Error(
+      `The engine already has props called ${twice.join(", ")}. Rename those of the game or its setting.`,
+    );
   }
 }
 
@@ -187,45 +201,69 @@ export function withGameProps(own: Readonly<Record<string, Prefab>>): Record<str
   return all;
 }
 
+/** Takes each name once, and says who has it already. */
+function onlyOnce(what: string): (name: string, layer: GameProps) => void {
+  const taken = new Map<string, GameProps>();
+  return (name, layer) => {
+    const other = taken.get(name);
+    if (other === layer) throw new Error(`games/${layer.game} has two ${what} called ${name}.`);
+    if (other) {
+      throw new Error(
+        `The setting (games/${other.game}) and the game (games/${layer.game}) both have ${what} called ${name}. Rename the game's, or take it out if it is the same.`,
+      );
+    }
+    taken.set(name, layer);
+  };
+}
+
+/** Everything these sets bring, or an error that says what is wrong with them. */
+export function readyProps(next?: GameProps): {
+  packs: ProcessedPack[];
+  prefabs: Record<string, Prefab>;
+  grounds: Record<string, GroundPicture & { pack: string }>;
+} {
+  const packs: ProcessedPack[] = [];
+  const prefabs: Record<string, Prefab> = {};
+  const grounds: Record<string, GroundPicture & { pack: string }> = {};
+  const newSheet = onlyOnce("sheets");
+  const newProp = onlyOnce("props");
+  const newGround = onlyOnce("pictures of ground");
+  for (const layer of propLayers(next)) {
+    const assets = `${gameFolder(layer.game)}/assets`;
+    const addSheet = (sheet: Omit<PropSheet, "prefabs">) => {
+      newSheet(sheet.packName, layer);
+      assertSheetSize(sheet);
+      packs.push(propSheetPack(sheet, assets));
+    };
+    for (const sheet of layer.sheets) {
+      addSheet(sheet);
+      for (const [name, prefab] of Object.entries(sheet.prefabs)) {
+        newProp(name, layer);
+        assertDrawn(name, prefab, sheet);
+        prefabs[name] = propPrefab(sheet, prefab);
+      }
+    }
+    for (const sheet of layer.grounds ?? []) {
+      addSheet(sheet);
+      for (const [name, { x, y, w, h }] of Object.entries(sheet.grounds)) {
+        newGround(name, layer);
+        assertOnSheet(name, { x, y, w, h }, sheet);
+        grounds[name] = { pack: sheet.packName, x, y, w, h };
+      }
+    }
+  }
+  return { packs, prefabs, grounds };
+}
+
 /** Puts a game's props in, instead of those of the game before. */
 export function setGameProps(next?: GameProps): void {
   if (next === current) return;
-  const nextPacks: ProcessedPack[] = [];
-  const nextPrefabs: Record<string, Prefab> = {};
-  const nextGrounds: Record<string, GroundPicture & { pack: string }> = {};
-  if (next) {
-    const assets = `${gameFolder(next.game)}/assets`;
-    const addSheet = (sheet: Omit<PropSheet, "prefabs">) => {
-      if (nextPacks.some(({ pack }) => pack.name === sheet.packName)) {
-        throw new Error(`Two of the game's sheets are called ${sheet.packName}.`);
-      }
-      assertSheetSize(sheet);
-      nextPacks.push(propSheetPack(sheet, assets));
-    };
-    for (const sheet of next.sheets) {
-      addSheet(sheet);
-      for (const [name, prefab] of Object.entries(sheet.prefabs)) {
-        if (Object.hasOwn(nextPrefabs, name)) throw new Error(`The game has two props ${name}.`);
-        assertDrawn(name, prefab, sheet);
-        nextPrefabs[name] = propPrefab(sheet, prefab);
-      }
-    }
-    for (const sheet of next.grounds ?? []) {
-      addSheet(sheet);
-      for (const [name, { x, y, w, h }] of Object.entries(sheet.grounds)) {
-        if (Object.hasOwn(nextGrounds, name)) {
-          throw new Error(`The game has two pictures of ground called ${name}.`);
-        }
-        assertOnSheet(name, { x, y, w, h }, sheet);
-        nextGrounds[name] = { pack: sheet.packName, x, y, w, h };
-      }
-    }
-  }
+  const ready = readyProps(next);
   // Nothing changes unless all of it can.
-  for (const { own } of joined) assertNew(own, nextPrefabs);
+  for (const { own } of joined) assertNew(own, ready.prefabs);
   for (const { all } of joined) {
     for (const name of Object.keys(prefabs)) delete all[name];
-    Object.assign(all, nextPrefabs);
+    Object.assign(all, ready.prefabs);
   }
-  [current, packs, prefabs, grounds] = [next, nextPacks, nextPrefabs, nextGrounds];
+  [current, packs, prefabs, grounds] = [next, ready.packs, ready.prefabs, ready.grounds];
 }

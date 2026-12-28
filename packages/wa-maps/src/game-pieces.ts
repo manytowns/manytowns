@@ -1,3 +1,4 @@
+import type { GameProps } from "./game-props.ts";
 import type { FlickerSet } from "./light/flicker.ts";
 import type { LightSource } from "./light/sources.ts";
 
@@ -27,6 +28,22 @@ export interface GamePieces {
 }
 
 export const NO_PIECES: GamePieces = { lights: {}, unlit: {}, flicker: [], doors: [], fronts: {}, frames: [] };
+
+/** What the props of a setting and a game do, by their own lists, and what the game says beside. */
+export function allPieces(props?: GameProps, beside: GamePieces = NO_PIECES): GamePieces {
+  const under = props?.setting ? allPieces(props.setting) : NO_PIECES;
+  return [props?.pieces ?? {}, beside].reduce<GamePieces>(
+    (all, more) => ({
+      lights: { ...all.lights, ...more.lights },
+      unlit: { ...all.unlit, ...more.unlit },
+      flicker: [...all.flicker, ...(more.flicker ?? [])],
+      doors: [...all.doors, ...(more.doors ?? [])],
+      fronts: { ...all.fronts, ...more.fronts },
+      frames: [...all.frames, ...(more.frames ?? [])],
+    }),
+    under,
+  );
+}
 
 let pieces = NO_PIECES;
 

@@ -9,9 +9,10 @@ PIL crop and collection JSON projection; it owns no parallel taxonomy or
 identity rules.
 
 Run from the repository root:
-  python3 packages/wa-maps/tools/emit-entity-collection.py [OUT_DIR] [--game GAME]
+  python3 packages/wa-maps/tools/emit-entity-collection.py [OUT_DIR] [--game GAME [--setting SETTING]]
 
-With --game, the collection also has the props of ``games/GAME/props/manifest.json``.
+With --game, the collection also has the props of ``games/GAME/props/manifest.json``, and with
+--setting those of the setting it is played in, in ``games/SETTING``.
 
 Output (default ``assets/lpc-composed/props/``): ``PropCollection.json`` plus
 ``props/<namespace>/<PREFAB_NAME>.png``.
@@ -196,14 +197,14 @@ def load_manifest(path: str | os.PathLike[str] = DEFAULT_MANIFEST) -> dict[str, 
 
 
 def with_game(manifest: dict[str, Any], game: str) -> dict[str, Any]:
-    """The engine's props and then the game's."""
+    """The props so far and then those in ``games/<game>``."""
     if not NAMESPACE.fullmatch(game):
         raise ValueError(f"{game!r} cannot be the folder of a game")
     more = load_manifest(REPO / "games" / game / "props" / "manifest.json")["items"]
     known = {item["prefabName"] for item in manifest["items"]}
     twice = sorted(item["prefabName"] for item in more if item["prefabName"] in known)
     if twice:
-        raise ValueError(f"the engine already has props called {', '.join(twice)}")
+        raise ValueError(f"there are already props called {', '.join(twice)}")
     return {**manifest, "items": [*manifest["items"], *more]}
 
 
@@ -741,11 +742,20 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("out_dir", nargs="?", type=Path, default=DEFAULT_OUTPUT)
     parser.add_argument("--game", help="also the props of games/GAME")
+    parser.add_argument("--setting", help="also the props of the game's setting, in games/SETTING")
     args = parser.parse_args(sys.argv[1:])
+    if args.setting and not args.game:
+        parser.error("--setting needs --game")
     out_dir = args.out_dir
     manifest = load_manifest()
-    if args.game:
-        manifest = with_game(manifest, args.game)
+    for folder in filter(None, (args.setting, args.game)):
+        props = REPO / "games" / folder / "props"
+        # One that brings only ground has no list of props, and a game with a setting may bring none.
+        has_ground_only = (props / "grounds.json").is_file()
+        leans_on_setting = args.setting and folder == args.game and props.parent.is_dir()
+        if (has_ground_only or leans_on_setting) and not (props / "sheets.json").is_file():
+            continue
+        manifest = with_game(manifest, folder)
     document = build_collection(manifest)
     materialize_entity_collection(manifest, document, out_dir)
 

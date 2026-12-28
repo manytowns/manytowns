@@ -5,7 +5,7 @@ import {
   characterAvatarPreviewUrl,
   characterAvatarUrl,
   characterWokaTexture,
-  hasWheelchair,
+  figureMarks,
   loadLpcCollectionManifest,
   signAvatarCacheKey,
   type WokaUrls,
@@ -42,9 +42,8 @@ describe("dynamic WOKA cache contract", () => {
 
   it("tells the game who has a wheelchair", () => {
     const layers = { wheelchair: { stem: "wheelchair", color: "blue" } };
-    expect(hasWheelchair({ layers })).toBe(true);
-    expect(hasWheelchair({ layers: {} })).toBe(false);
-    const { url } = characterWokaTexture("abc-123", urls, null, true);
+    expect(figureMarks({ layers: {} })).toEqual({});
+    const { url } = characterWokaTexture("abc-123", urls, null, figureMarks({ layers }));
     expect(new URL(url).searchParams.get("wheels")).toBe("1");
   });
 

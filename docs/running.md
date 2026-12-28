@@ -89,6 +89,11 @@ services:
 - **An open address skips the sign-in for every page of the server.** Name only the paths you mean, with
   `&& PathPrefix(...)`, and have the game check who asks. Headers that start with `X-Authentik-` can't be
   trusted there: anybody can send them.
+- **A page of your game's own under `/chat`** opens inside the town, where the sign-in's cookie doesn't reach. It
+  needs such an address too, on `${APP_DOMAIN}`, with each of its paths:
+  ``Host(`${APP_DOMAIN}`) && (Path(`/chat/mill`) || Path(`/chat/mill.json`))``, and a `priority` of `200`. Anybody
+  can then open those paths, so keep the page itself empty of secrets, and answer 401 to every request for data
+  or a change where `engine.sessionOf(request)` is `null`.
 - Blueprints of your own go in `/blueprints/game`. `/blueprints/custom` is the engine's, and can't take new files.
 - Blueprints in the folder are read as they change. To read one now:
   `docker compose exec authentik-worker ak apply_blueprint game/mine.yaml`.
@@ -130,6 +135,80 @@ emails start with `http://`, and the limits on sign-up count all your players as
 Two games can run on one server. In the second one's `.env`, choose ports nobody else has: `HTTP_PORT`, such
 as `127.0.0.1:8081`, and `PLATFORM_DB_PORT`, such as `5434`. A game on 0.1.1 or older can be the first one.
 
+## Other worlds
+
+A player can walk from your world into one that somebody else hosts, and back. Each side decides for itself, on
+**Other worlds** on the staff pages:
+
+- **Our doors may lead there.** Draw a door in the map builder and pick that world as where it leads. The first
+  time, a player is told who runs it, and has to say that they are 18 or older.
+- **Its players may come in here.** They need no account with you. That world vouches for them, so choose with
+  care. They come in with their character's name and look, as far as you have the same art. That much
+  stays with the other world when they leave, also if they delete their account at home later.
+
+For a way there and back, each of you lists the other. Only staff can change the list; GMs can read it. Take a
+world off it, and its doors are shut and its players can't enter another room here. To put one guest out, ban them
+like any player.
+
+Both worlds need a real address with HTTPS and version 0.1.8 or later. On one computer, for trying it out, two
+`.localhost` addresses do as well.
+
+**Who may come in**, on the same page, is about players from other worlds only. They can need nothing more, a
+password, or an invite link that you send them. Each of them gives it once. When you change the password, those who
+came in with the old one are asked again.
+
+### Being found
+
+**Your world is private until you make it public.** A new one is in no list, and only people who know its address
+can come. The button is on **Other worlds**, under "Is this world public?", and takes it off the list again too.
+
+Once it is public, worlds of the same setting find it by themselves. Every two minutes your world tells whoever
+keeps the list its address, and the list reads your page `/world.json`: the world's name, who runs it, how many
+people are in it, and what guests need to come in. No player's name or address is in it. Others of the setting then
+see your world in their Travel tab. A world without a setting stands in the list at manytowns.com, for anybody to
+read. It needs an HTTPS address for that.
+
+A private world can still have guests. Send them its invite link, or have another world open a door to it. Whoever
+has its address can read `/world.json` too. While it is private, your world reads the list but says nothing about
+itself.
+
+- **Official or not** is for the people who run the setting. No world can say it of itself.
+- **An official world's players** can go to an unofficial one from the Travel tab, when that one lets in "players
+  from every official world". Nobody has to open a way first. To leave one world out, put it on your own list and
+  tick neither box; to leave out all, turn the list in the Travel tab off.
+- **When the list is down**, the last one holds, and doors and visits go on.
+
+### Keeping the list for a setting
+
+One world keeps it, usually the first official one. Set `keepsList: true` in its `site.worldLists`. Everybody can
+read the list at `/worlds` on its `play.` address. On **Other worlds**, its staff get a page where they mark which
+worlds are official and take others off. Then ask whoever keeps the directory at manytowns.com to put your setting
+in it, or have every world of the setting name your address as `settingHome`.
+
+## A lighter world
+
+For a place of your own beside a bigger game, such as a farm that a few players share. **Only you log in.** Everybody
+else walks in with their character from a world that you let in, so there is no sign-up, no mail and no sign-in
+server. It needs about 0.6 GB of memory where a full one needs 1.5 GB, and 3 programs fewer.
+
+In Anytown's `settings.json`, set `"signIn": "host"` and name the `setting` of the bigger game. Then run `setup.sh`
+and `start.sh` as usual, and log in with `HOST_PASSWORD` from `.env`.
+
+1. On **Other worlds**, tick "Players from every official world may come in", or add only the worlds you want.
+2. Make an invite link there and send it to your friends, or make the world public.
+
+What to know:
+
+- `HOST_PASSWORD` needs 16 characters or more. A new one logs you out everywhere. After 100 wrong ones in an hour,
+  nobody can log in for the rest of it, but you stay in where you were.
+- Your guests' own world vouches for them. When it is down, they can't come in.
+- To put a guest out, ban them on the Players page.
+- It needs three addresses with HTTPS: `play.`, `app.` and `maps.` ([A real address](#a-real-address)).
+- A game with a sign-in of its own can't use this. A game without Anytown's scripts adds `docker-compose.light.yml`
+  to `COMPOSE_FILE`, after `docker-compose.blank.yml`.
+- To let people sign up later, set `"signIn": "email"` and fill in the mail settings. You keep your characters when
+  you use the same email address.
+
 ## Email
 
 Nobody can confirm an account or reset a password until the site can send mail. Fill in the
@@ -156,6 +235,35 @@ Send yourself one, in `engine/`:
 docker compose exec authentik-worker ak test_email you@example.com
 ```
 
+## Log in with Discord or Google
+
+Where people sign up with an email address, they can also log in with Discord, Google or both. Each appears
+once its two lines in `.env` are filled in. You register your town with the service first, which is free:
+
+| Service | Where to register                                                        | Return address                                               |
+| ------- | ------------------------------------------------------------------------ | ------------------------------------------------------------ |
+| Discord | [Your applications](https://discord.com/developers/applications), OAuth2 | `https://auth.<your address>/source/oauth/callback/discord/` |
+| Google  | [Your clients](https://console.cloud.google.com/auth/clients)            | `https://auth.<your address>/source/oauth/callback/google/`  |
+
+Copy the return address exactly, with the slash at the end. At Google, choose "Web application", and publish
+the app under Audience: until then, only the testers you name can use it. Then, in `.env`:
+
+```bash
+DISCORD_CLIENT_ID=the client ID
+DISCORD_CLIENT_SECRET=the client secret
+GOOGLE_CLIENT_ID=the client ID
+GOOGLE_CLIENT_SECRET=the client secret
+```
+
+Say in your privacy notice that you use them, then run `start.sh`.
+
+- The first time, people confirm that they are 18 or older. Their address has to be confirmed at the service.
+- An address that already has an account here is never joined to it by itself. Its owner logs in the usual
+  way, then connects the service on the Account page. They can remove it there too.
+- The town keeps the person's number at the service and the email address, and throws away the rest.
+- To stop using a service, empty its lines and run `start.sh`. People who came that way still get in with
+  "Forgot password?".
+
 ## Looking after it
 
 **Back up** the two databases, the maps and `.env` together, and try the copy once before you need it. In
@@ -164,6 +272,7 @@ docker compose exec authentik-worker ak test_email you@example.com
 ```bash
 to=~/town-backup && mkdir -p "$to" && cp .env "$to"
 docker compose exec -T platform-db sh -c 'pg_dump -U "$POSTGRES_USER" "$POSTGRES_DB"' > "$to/game.sql"
+# A lighter world has no accounts, so leave this line out there.
 docker compose exec -T authentik-db sh -c 'pg_dump -U "$POSTGRES_USER" "$POSTGRES_DB"' > "$to/accounts.sql"
 docker compose cp map-storage:/maps "$to/maps"
 ```

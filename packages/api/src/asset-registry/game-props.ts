@@ -1,6 +1,7 @@
-/** The lists of a game's own props (its `props` folder), put together with the engine's. */
+/** The lists of the props of a setting and a game (their `props` folders), put together with the
+ * engine's. */
 import { REPO_ROOT } from "@manytowns/wa-maps/src/env.ts";
-import type { GameProps } from "@manytowns/wa-maps/src/game-props.ts";
+import { propLayers, readyProps, type GameProps } from "@manytowns/wa-maps/src/game-props.ts";
 import { gamePropFile } from "@manytowns/wa-maps/src/read-game-props.ts";
 import { join } from "node:path";
 import {
@@ -21,6 +22,12 @@ export interface PropLists {
 }
 
 export function withPropsOf(props: GameProps, engine: PropLists): PropLists {
+  // It says best what is wrong with them.
+  readyProps(props);
+  return propLayers(props).reduce(withLayer, engine);
+}
+
+function withLayer(engine: PropLists, props: GameProps): PropLists {
   // It brings only ground.
   if (props.sheets.length === 0) return engine;
   const file = (name: "manifest.json" | "taxonomy.json") =>

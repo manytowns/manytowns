@@ -13,7 +13,7 @@ import {
   shippedCreditFiles,
 } from "./attribution.ts";
 import { REPO_ROOT } from "./env.ts";
-import { gamePropPacks, gameProps } from "./game-props.ts";
+import { gamePropLayers, gamePropPacks } from "./game-props.ts";
 import { rewritePackGeometry } from "./pack-geometry.ts";
 import { processAtlases } from "./process-atlases.ts";
 
@@ -34,7 +34,7 @@ export function gameMapSheets(): Map<string, Buffer> {
   for (const [name, picture] of pictures) all.update(name).update(picture);
   // Browsers keep a picture for good, so new pictures need new names.
   const version = all.digest("hex").slice(0, 16);
-  const own = new Set(gameProps()?.catalog.map(({ folder }) => folder));
+  const own = new Set(gamePropLayers().flatMap(({ catalog }) => catalog.map(({ folder }) => folder)));
   const sources = shippedAttributionEntries().filter(({ folder }) => own.has(folder));
   return new Map<string, Buffer>([
     [

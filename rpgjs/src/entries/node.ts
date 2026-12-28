@@ -27,7 +27,10 @@ import game, {
   wallsNow,
   watchWeather,
 } from "../server/game";
+import { addCrossing } from "../server/crossing";
+import { addHostLogin } from "../server/host-login";
 import { addLogin } from "../server/login";
+import { lookWhenAsked } from "../server/look-again";
 import { npcLine } from "../server/npc-line";
 import { askPlatform } from "../server/platform";
 import { passOn } from "../server/pass-on";
@@ -111,16 +114,19 @@ passOn(app, settings);
 const staff = staffLine(settings, people);
 staff.addTo(app);
 walkOns(openStage).addTo(app, settings);
+lookWhenAsked(app, settings, (address) => void rooms.lookNow(idOf(address)));
 answerReach(app, settings, (address) => {
   const walls = wallsNow(idOf(address));
   return walls && { walls, people: stageOf(idOf(address), address).people() };
 });
-const login = addLogin(
-  app,
-  settings,
-  sealedCookies(settings.sessionSecret, settings.playUrl.startsWith("https:")),
-  platform.signedIn,
-);
+const cookies = sealedCookies(settings.sessionSecret, settings.playUrl.startsWith("https:"));
+const signIn = express.Router();
+const login = settings.login
+  ? addLogin(signIn, { ...settings, login: settings.login }, cookies, platform.signedIn)
+  : addHostLogin(signIn, settings, cookies);
+// First: it answers for the sign-in when players of another world are welcome.
+addCrossing(app, settings, cookies, login, platform);
+app.use(signIn);
 
 addTheme(app, theme);
 app.get("/ping", (_request, reply) => reply.send("pong"));
@@ -149,7 +155,10 @@ app.post("/enter", express.json({ limit: "10kb" }), async (request, reply) => {
     answer = await platform.enter(who, settings.playUrl + asked.pathname);
   }
   if ("refused" in answer && answer.signedOut) login.forget(reply);
-  if (!("wamUrl" in answer)) return reply.json(answer);
+  // Somebody without an account here can't be sent to the sign-in: their way is home.
+  if (!("wamUrl" in answer)) {
+    return reply.json({ ...answer, isGuest: Boolean(login.session(request)?.home) });
+  }
   const id = idOf(asked.href);
   const room = await rooms.open(id, answer.wamUrl);
   if (answer.townClock) sayIn(id, TOWN_CLOCK_VARIABLE, answer.townClock);

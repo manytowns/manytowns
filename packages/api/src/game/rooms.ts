@@ -42,6 +42,14 @@ export interface RoomRules {
     ): Promise<ReadonlyArray<{ id: string; name: string; about: string; x: number; y: number }>>;
     /** Asked before the engine's rules, after bans. Default: as usual. */
     enter?(player: Session["player"], roomPath: string): Promise<Entry>;
+    /**
+     * Why this character can't leave for another world now, in words for the player: a fight, say, or
+     * somebody after them. Null when they may. Asked at the door, and again on the way.
+     */
+    whyNotLeave?(
+      player: Session["player"],
+      world: { address: string; name: string },
+    ): Promise<string | null>;
     /** Whether they run things in this room though they are not staff. Default: no. */
     isGuide?(player: Session["player"], roomPath: string): boolean;
     /** More for the client on arrival. Handed on as it is. Default: nothing. */

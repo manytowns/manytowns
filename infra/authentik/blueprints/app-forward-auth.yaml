@@ -78,6 +78,7 @@ entries:
         ^/chat/whisper/attach-to-report$
         ^/chat/travel\.json$
         ^/chat/places\.json$
+        ^/chat/other-worlds\.json$
         ^/chat/inbox(?:\.json|/seen)$
         ^/chat/housing\.json$
         ^/chat/housing/release$

@@ -202,7 +202,14 @@ export function avatarPolicyCacheComponent(
   const missingRegistry = Object.keys(catalogItems)
     .filter((key) => !registered.has(key))
     .sort(lexical);
-  const json = JSON.stringify({ version: 2, catalogSpine, rows, missingRegistry });
+  const json = JSON.stringify({
+    version: 2,
+    catalogSpine,
+    rows,
+    missingRegistry,
+    // Left out without any, so that addresses of pictures stay as they were.
+    ...(catalog.ownDigest ? { own: catalog.ownDigest } : {}),
+  });
   return `avatar-policy-v2-${createHash("sha256").update(json).digest("hex")}`;
 }
 

@@ -63,6 +63,11 @@ test("from another building the way is out of its door, and nowhere from a room 
   assert.equal(goalIn(shop, "maps/interiors/hall.wam", [apart], middleOf([5, 5])), undefined);
 });
 
+test("a door to another world is no way to a room here, whatever it is called there", () => {
+  const away = { ...exit(5, 9, TOWN), to: `https://play.farm.example/~/${TOWN}` };
+  assert.equal(goalIn(shop, "maps/interiors/hall.wam", [away], middleOf([5, 5])), undefined);
+});
+
 test("of several the nearest is the one, and standing beside it is being there", () => {
   const zones: Lead = {
     id: "zone:Artisan Zone",

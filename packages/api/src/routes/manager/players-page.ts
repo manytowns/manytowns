@@ -1,5 +1,6 @@
 import { SILENCE_FOR } from "../../chat/rp-ooc-view.ts";
 import type { AuthentikSourceConnection } from "../../authentik/admin-client.ts";
+import { homeOf } from "../../identity.ts";
 import { outsideIdentity } from "../../outside-identity.ts";
 import { isGameSignIn, provenanceLabel } from "../../player-management/lint.ts";
 import { esc } from "../_layout.ts";
@@ -21,6 +22,8 @@ import {
 export interface PlayerDetailRenderOptions {
   actor: { id: string; isGm: boolean };
   authentikPublicUrl?: string;
+  /** Only the host has an account here (`config.hasOnlyHost`). */
+  onlyHost?: boolean | undefined;
   activePlotClaims?: Array<{
     id: string;
     roomPath: string;
@@ -44,6 +47,7 @@ export interface PlayerCreateFormValues {
 }
 
 export interface PlayerRosterRenderOptions {
+  onlyHost?: boolean | undefined;
   isGm?: boolean;
   createOpen?: boolean;
   createPrefill?: PlayerCreateFormValues;
@@ -51,6 +55,7 @@ export interface PlayerRosterRenderOptions {
 }
 
 export interface PlayerRosterRowRenderOptions {
+  onlyHost?: boolean | undefined;
   isGm?: boolean;
   error?: Exclude<PlayerMutationResult, { ok: true }>;
 }
@@ -63,7 +68,14 @@ export function dateTime(value: string | Date | null): string {
     : "—";
 }
 
-function availabilityNotice(availability: IdentityAvailability, error: string | null): string {
+const ONLY_HOST = `<p class="dim">Only whoever runs this world has an account here. Everybody else is a guest from another world.</p>`;
+
+function availabilityNotice(
+  availability: IdentityAvailability,
+  error: string | null,
+  onlyHost?: boolean,
+): string {
+  if (onlyHost) return ONLY_HOST;
   if (availability === "available") return "";
   if (availability === "disabled") {
     return `<p class="err-note" role="status">Authentik administration is not configured. This is a platform-only view; identity lint and identity actions are unavailable.</p>`;
@@ -94,6 +106,15 @@ const gameLogin = (connection: AuthentikSourceConnection): string | null =>
 
 /** Somebody's or something's id in the game's own database. */
 const outsideLabel = (id: string): string => `${outsideIdentity()?.name ?? ""} #${id}`.trim();
+
+/** How somebody without an account of ours comes in; null for whoever should have one. */
+function withoutAccount(item: PlayerRosterItem, onlyHost?: boolean): string | null {
+  const guestOf = homeOf(item.platform?.authentikSub ?? "");
+  if (guestOf)
+    return `${statusChip("guest", "source")}<br><span class="dim">from ${esc(guestOf)}</span>`;
+  if (!onlyHost) return null;
+  return item.isNpc ? `<span class="dim">no login</span>` : statusChip("host", "active");
+}
 
 function loginMethods(item: PlayerRosterItem): string {
   if (item.loginProvenance === "platform-only") return statusChip("platform only", "warn");
@@ -188,6 +209,7 @@ export function renderPlayerRosterRow(
   options: PlayerRosterRowRenderOptions = {},
 ): string {
   const name = item.displayName || "Unnamed identity";
+  const outsider = item.authentik ? null : withoutAccount(item, options.onlyHost);
   const identity = item.authentik
     ? `${statusChip(item.authentik.isActive ? "active" : "inactive", item.authentik.isActive ? "active" : "inactive")} <span class="dim">AK #${item.authentik.pk}</span><br><span class="dim">Authentik type</span> <code>${esc(item.authentik.type)}</code>`
     : statusChip("missing Authentik", "warn");
@@ -205,7 +227,7 @@ export function renderPlayerRosterRow(
     : "";
   return `<tr${lintRail(item)} id="${esc(item.key)}">
     <td>${rowError}<a class="row-name" href="/manager/players/${encodeURIComponent(item.key)}"><b>${esc(name)}</b></a><br><span class="dim">${esc(item.email || "no email")}</span>${warnings}</td>
-    <td>${identity}<br>${loginMethods(item)}</td>
+    <td>${outsider ?? `${identity}<br>${loginMethods(item)}`}</td>
     <td>${outside}<span class="dim">${item.characterCount} character(s)</span></td>
     <td>${permissionChips(item)}${bans}${inlinePermissions(item, rawQuery, options)}</td>
     <td>${presenceText(item)}</td>
@@ -230,7 +252,9 @@ export function renderPlayerRoster(
     result.page < totalPages ? rosterPageForm(query, result.page + 1, "next →", "next") : "";
   const rows = result.items.length
     ? result.items
-        .map((item) => renderPlayerRosterRow(item, rawQuery, { isGm: options.isGm }))
+        .map((item) =>
+          renderPlayerRosterRow(item, rawQuery, { isGm: options.isGm, onlyHost: options.onlyHost }),
+        )
         .join("")
     : `<tr><td colspan="6" class="dim">No identities match this filter.</td></tr>`;
   const createPrefill = options.createPrefill ?? {
@@ -248,8 +272,8 @@ export function renderPlayerRoster(
   const lintStat = result.lintCount
     ? `<a href="/manager/players/lint"><b>${result.lintCount}</b> lint finding${result.lintCount === 1 ? "" : "s"} to resolve</a>`
     : `<span class="dim">no lint findings</span>`;
-  return `${notice}${noticeBlock({ error: options.error })}${availabilityNotice(result.identityAvailability, result.identityError)}
-  <div class="section-head"><h2>Roster</h2><p>One roster spanning Authentik, platform identity${name ? `, ${name} sync` : ""}, and live presence.</p></div>
+  return `${notice}${noticeBlock({ error: options.error })}${availabilityNotice(result.identityAvailability, result.identityError, options.onlyHost)}
+  <div class="section-head"><h2>Roster</h2>${options.onlyHost ? "" : `<p>One roster spanning Authentik, platform identity${name ? `, ${name} sync` : ""}, and live presence.</p>`}</div>
   <p class="statline"><span><b>${result.total}</b> ${identityWord} in view</span>${lintStat}</p>
   <form method="post" action="/manager/players/search" class="toolbar">
     <label class="field"><span class="flabel">Search</span><input name="q" value="${esc(query.q)}" placeholder="name, email, sub${name ? `, or ${name} id` : ""}"></label>
@@ -257,7 +281,7 @@ export function renderPlayerRoster(
     <label class="field"><span class="flabel">Identity kind</span><select name="isNpc"><option value=""${query.isNpc === null ? " selected" : ""}>people and NPCs</option><option value="0"${query.isNpc === false ? " selected" : ""}>people only</option><option value="1"${query.isNpc === true ? " selected" : ""}>NPCs only</option></select></label>
     <div class="actions"><button class="mini-btn mini-btn-primary" type="submit">Apply</button><a class="mini-link" href="/manager/players">clear</a></div>
   </form>
-  <div class="page-tools"><a class="btn" href="/manager/players/reports">In-game reports</a><a class="btn" href="/manager/players/lint">Identity lint</a>${create}</div>
+  <div class="page-tools"><a class="btn" href="/manager/players/reports">In-game reports</a>${options.onlyHost ? "" : `<a class="btn" href="/manager/players/lint">Identity lint</a>`}${create}</div>
   <div class="table-wrap"><table><thead><tr><th>Player</th><th>Identity / login</th><th>${name ? `${name} / characters` : "Characters"}</th><th>Authority</th><th>Presence</th><th>Created</th></tr></thead><tbody>${rows}</tbody></table></div>
   <nav class="actions" aria-label="Player pages">${previous}<span class="dim">${result.total} result(s) · page ${result.page} of ${totalPages}</span>${next}</nav>`;
 }
@@ -336,6 +360,10 @@ export function reasonInput(label = "Audit reason", value = ""): string {
 
 function identityPanel(player: PlayerDetail, options: PlayerDetailRenderOptions): string {
   const user = player.authentik;
+  const outsider = user ? null : withoutAccount(player, options.onlyHost);
+  if (outsider) {
+    return `<section class="panel panel-main" id="identity-actions"><h2>Identity</h2><p>${outsider}</p><dl><dt>Email</dt><dd>${esc(player.email || "—")}</dd></dl></section>`;
+  }
   const sources = user
     ? player.sourceConnections.length
       ? player.sourceConnections
@@ -574,8 +602,9 @@ export function renderPlayerDetail(
   player: PlayerDetail,
   options: PlayerDetailRenderOptions,
 ): string {
+  const guestOf = homeOf(player.platform?.authentikSub ?? "");
   return `${noticeBlock(options)}<p><a class="mini-link" href="/manager/players">← Players</a></p>
-  <div class="section-head"><div><h2>${esc(player.displayName || "Unnamed identity")}</h2><p>${esc(player.email || "No email")} · <code>${esc(player.key)}</code></p></div><div>${player.lint.length ? statusChip(`${player.lint.length} lint`, "warn") : statusChip("lint clean", "active")}</div></div>
+  <div class="section-head"><div><h2>${esc(player.displayName || "Unnamed identity")}</h2><p>${esc(player.email || (guestOf ? `Guest from ${guestOf}` : "No email"))} · <code>${esc(player.key)}</code></p></div><div>${player.lint.length ? statusChip(`${player.lint.length} lint`, "warn") : statusChip("lint clean", "active")}</div></div>
   <div class="detail-cols">
     <div class="detail-col">${permissionsPanel(player, options)}${systemActorPanel(player, options)}${options.accountPanel ?? ""}${sessionsPanel(player, options)}</div>
     <div class="detail-col">${identityPanel(player, options)}${housingPanel(player, options)}${moderationPanel(player)}${charactersPanel(player, options)}</div>

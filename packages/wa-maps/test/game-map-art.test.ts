@@ -203,7 +203,9 @@ describe("a game's sheet", () => {
     expect(bring({ columns: MOST_SHEET_TILES + 1 })).toThrow(/at most 120/u);
     expect(bring({ grounds: { YARD: { x: 14, y: 0, w: 4, h: 3 } } })).toThrow(/not all on/u);
     expect(bring({ grounds: { YARD: { x: 0, y: 0, w: 1.5, h: 3 } } })).toThrow(/whole tiles/u);
-    expect(bring({ packName: "props-mill-walls" })).toThrow(/Two of the game's sheets/u);
+    expect(bring({ packName: "props-mill-walls" })).toThrow(
+      /has two sheets called props-mill-walls/u,
+    );
     // What was there before stays.
     expect(gamePropPacks()).toHaveLength(2);
   });

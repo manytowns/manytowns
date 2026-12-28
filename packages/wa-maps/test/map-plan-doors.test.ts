@@ -104,6 +104,11 @@ function chapel(): MapPlan {
 }
 
 describe("a locked door on a map", () => {
+  it("can't stand in the way to another world, which has its own say about who comes in", async () => {
+    const away = { exit: { url: "https://play.farm.example/" } };
+    await expect(bundle(seal(lockAt(vault, "door-vault", away)))).rejects.toThrow(/another world/u);
+  });
+
   it("keeps the way it guards out of the map's files", async () => {
     const plan = seal(vault);
     expect(plan.rooms[0]!.address).toBe(ADDRESS);

@@ -1,5 +1,6 @@
 import { createHmac } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
+import { BUILD, getCatalog } from "./lpc-catalog.ts";
 
 /**
  * Pictures of characters. A player's own comes from the avatar service, made from the look they
@@ -140,21 +141,32 @@ function publicAvatarCacheKey(
 
 /** The layer of somebody in a wheelchair. */
 const WHEELCHAIR = "wheelchair";
-/** The game draws the lines of wheels behind them, not footprints, and knows that they sit. */
-export const hasWheelchair = (appearance: { layers: unknown }): boolean =>
-  !!(appearance.layers as Record<string, unknown> | null)?.[WHEELCHAIR];
+/** What the game has to know about a figure, in the address of its picture (chat/rp-moves.ts). */
+export type FigureMarks = Readonly<{ wheels?: "1"; build?: string }>;
+/**
+ * In a wheelchair they draw the lines of wheels behind them, not footprints, and sit. And with a
+ * build of the game's own, their head is higher or lower.
+ */
+export function figureMarks(appearance: { layers: unknown }): FigureMarks {
+  const layers = appearance.layers as Record<string, { stem?: string } | null> | null;
+  const build = getCatalog().builds?.[layers?.[BUILD]?.stem ?? ""];
+  return {
+    ...(layers?.[WHEELCHAIR] ? { wheels: "1" } : {}),
+    ...(build ? { build: `${build.legs}.${build.trunk}` } : {}),
+  };
+}
 
 export function characterAvatarUrl(
   characterId: string,
   urls: Pick<WokaUrls, "avatarPublicUrl" | "avatarCacheSigningKey">,
   version?: AvatarVersion,
-  hasWheels = false,
+  marks: FigureMarks = {},
 ): string {
   const key = publicAvatarCacheKey(characterId, urls, version);
   const base = `${urls.avatarPublicUrl.replace(/\/$/, "")}/char-${characterId}.png`;
   const params = new URLSearchParams({ r: AVATAR_RENDER_URL_VERSION });
   if (key) params.set("v", key);
-  if (hasWheels) params.set("wheels", "1");
+  for (const [name, value] of Object.entries(marks)) params.set(name, value);
   return `${base}?${params.toString()}`;
 }
 
@@ -180,13 +192,13 @@ export function characterWokaTexture(
   characterId: string,
   urls: WokaUrls,
   version?: AvatarVersion,
-  hasWheels = false,
+  marks: FigureMarks = {},
 ): { id: string; url: string } {
   const key = avatarCacheKey(version);
   const textureVersion = key ? `${AVATAR_RENDER_URL_VERSION}-${key}` : AVATAR_RENDER_URL_VERSION;
   return {
     id: `char-${characterId}-${textureVersion}`,
-    url: characterAvatarUrl(characterId, urls, key, hasWheels),
+    url: characterAvatarUrl(characterId, urls, key, marks),
   };
 }
 

@@ -97,6 +97,7 @@ export async function deleteAccount(
 
       await emptyCharacters(tx, now.id);
       await emptyPictures(tx, now.id);
+      await tx.delete(schema.worldCrossings).where(eq(schema.worldCrossings.playerId, now.id));
       await tx.insert(schema.playerAdminAudit).values({
         actorPlayerId: by?.playerId ?? now.id,
         targetPlayerId: now.id,

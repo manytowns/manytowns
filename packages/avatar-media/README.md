@@ -7,6 +7,9 @@ artifacts; none of those consumers owns a private copy.
 ## Layout
 
 - `tools/lpc2woka.py` is the shared compositor and roster CLI.
+- `tools/game_characters.py` checks a game's own parts, skins and builds and writes the list that
+  the API and the avatar service read. `tools/game_parts.py` reads it while drawing, from the folder in
+  `GAME_CHARACTERS_ROOT`. How a game uses them: [docs/art.md](../../docs/art.md#character-parts-of-a-games-own).
 - `tools/process-undead-pack.py` is the byte-bound marker preprocessing tool.
 - `tools/build-catalog.py` and `tools/sample-swatches.py` produce the
   allow-list and swatch sidecar under `generated/`.

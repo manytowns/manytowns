@@ -4,6 +4,7 @@ import type { ApiConfig } from "../../config.ts";
 import type { GameParts } from "../../game/game.ts";
 import { mapAnswers } from "../../game/maps.ts";
 import { createAuthentikAdminClient } from "../../authentik/admin-client.ts";
+import { npcAccounts } from "../../authentik/npc-accounts.ts";
 import { invalidateAvatarPolicyCache } from "../../asset-registry/cache-invalidation.ts";
 import { createAvatarAssetAdminService } from "../../asset-registry/repository.ts";
 import type { WorldPropManifest } from "../../asset-registry/prop-manifest.ts";
@@ -28,6 +29,10 @@ import { createMaterialsAdminService } from "./materials.ts";
 import { registerMaterialsRoutes } from "./materials-routes.ts";
 import { createBuildingsAdminService } from "./buildings.ts";
 import { registerBuildingsRoutes } from "./buildings-routes.ts";
+import { listKeptBy } from "../../crossing/listed.ts";
+import { listOtherWorlds } from "../../crossing/other-worlds.ts";
+import { registerOtherWorldsRoutes } from "./other-worlds-routes.ts";
+import { registerWorldListManagerRoutes } from "./world-list-routes.ts";
 import { registerDoorAdminRoutes } from "./doors-routes.ts";
 import { createMapPlansService } from "./map-plans.ts";
 import { registerMapNpcsRoutes } from "./map-npcs-routes.ts";
@@ -205,7 +210,12 @@ export function registerManagerFeatureRoutes(
   registerMaterialsRoutes(app, config, createMaterialsAdminService(db));
   registerBuildingsRoutes(app, config, createBuildingsAdminService(db));
   const mapPlansService = createMapPlansService(db, config.startRoomUrl, game);
-  registerMapPlansRoutes(app, config, mapPlansService, worldPropTaxonomy, maps);
+  registerMapPlansRoutes(app, config, mapPlansService, worldPropTaxonomy, maps, () =>
+    listOtherWorlds(db),
+  );
+  registerOtherWorldsRoutes(app, config, db);
+  const worldList = listKeptBy(db, config);
+  if (worldList) registerWorldListManagerRoutes(app, config, db, worldList);
   registerMapPicturesRoutes(app, config, () => loadRooms(db));
   registerHousingRoutes(app, config, plotAuthoring);
   registerDoorAdminRoutes(app, config, db, game);
@@ -256,7 +266,7 @@ export function registerManagerFeatureRoutes(
     });
   }
   const npcScenarioService = createNpcScenarioAdminService(db);
-  const npcRuntimeService = createNpcRuntimeAdminService(db, authentikAdmin, {
+  const npcRuntimeService = createNpcRuntimeAdminService(db, npcAccounts(config, db), {
     ...(livePresence ? { livePresence } : {}),
     onAppearanceGenerationOmission: (event) => {
       app.log.warn(

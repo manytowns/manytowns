@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
+  buildOf,
   EMOTE_FACES,
   faceAt,
   FACES,
@@ -43,4 +44,14 @@ test("the address of their picture says who has a wheelchair", () => {
   assert.ok(hasWheels("/avatars/char-1.png?r=a&v=1&wheels=1"));
   assert.ok(!hasWheels("/avatars/char-1.png?r=a&v=1"));
   assert.ok(!hasWheels(null));
+});
+
+test("a face stays on somebody of another build", () => {
+  assert.deepEqual(buildOf("/avatars/char-1.png?r=a&build=-5.2&wheels=1"), { legs: -5, trunk: 2 });
+  assert.deepEqual(buildOf("/avatars/char-1.png?r=a"), { legs: 0, trunk: 0 });
+  // Their legs count while they stand, and not on a chair.
+  assert.deepEqual(headAt(null, 0, 1, false, -5), [0, 0]);
+  assert.deepEqual(headAt("sit", 0, 1, false, -5), [0, 3]);
+  assert.deepEqual(headAt(null, 0, 1, true, -5), [-3, -5]);
+  assert.deepEqual(headAt("sit", 0, 1, true, -5), [-3, -5]);
 });

@@ -8,7 +8,7 @@ test("logging out makes the game forget the player before the sign-in itself end
   const app = { get: (path: string, answer: never) => routes.set(path, answer) };
   const logOutUrl = "https://auth.example.net/flows/-/default/invalidation/";
   const settings = { playUrl: "https://play.example.net", logOutUrl, login: {} };
-  addLogin(app as never, settings as never, {} as never, async () => {});
+  addLogin(app as never, settings as never, { read: () => undefined } as never, async () => {});
 
   const done: unknown[][] = [];
   const note =

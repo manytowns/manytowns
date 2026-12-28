@@ -64,6 +64,11 @@ describe("player identity lint", () => {
     ).toEqual([]);
   });
 
+  it("expects no sign-in of a guest from another world", () => {
+    const guest = player({ authentikSub: "guest:https://play.town.example:abc", email: "" });
+    expect(buildIdentityLint([], [], [guest], { authentikComplete: true })).toEqual([]);
+  });
+
   it("flags case-normalized duplicates and missing cross-store rows", () => {
     const findings = buildIdentityLint(
       [

@@ -81,15 +81,24 @@ export function headAt(
   frame: number,
   facing: number,
   hasWheels: boolean,
+  legs = 0,
 ): Shift {
-  const [right, down] = (move && HEADS[move]?.[frame]?.[facing]) ?? [0, 0];
+  const [right, over] = (move && HEADS[move]?.[frame]?.[facing]) ?? [0, 0];
+  // Whoever sits is no higher for their long legs.
+  const down = over + (move === "sit" || hasWheels ? legs : 0);
   if (!hasWheels || (move === "sit" && frame === 2)) return [right, down];
   const [aside, up] = HEADS.sit![2]![facing] ?? [0, 0];
-  return move === "sit" ? [aside, up] : [right + aside, down + up];
+  return move === "sit" ? [aside, up + legs] : [right + aside, down + up];
 }
 
 /** Our server says so in the address of their picture (packages/api/src/woka.ts). */
 export const hasWheels = (look: string | null): boolean => /[?&]wheels=1(?:&|$)/u.test(look ?? "");
+
+/** How many pixels longer, or shorter, than anybody's their legs and trunk are, from the same place. */
+export function buildOf(look: string | null): { legs: number; trunk: number } {
+  const [, legs = 0, trunk = 0] = /[?&]build=(-?\d+)\.(-?\d+)(?:&|$)/u.exec(look ?? "") ?? [];
+  return { legs: Number(legs), trunk: Number(trunk) };
+}
 
 /** Lying there. */
 export const FALLEN = MOVES.fall.frames - 1;

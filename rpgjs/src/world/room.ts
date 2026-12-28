@@ -354,15 +354,18 @@ export function spotIn(places: Box[], random = Math.random): Point {
 
 /** The doors of a room. `room` is the room's own address on this site. */
 export function exitsOf(wam: Wam, room: string, fronts: readonly Box[] = []): Exit[] {
+  const here = new URL(room, "http://room");
   return wam.areas.flatMap((area) =>
     area.properties
       .filter(({ type, url }) => type === "exit" && url)
       .map(({ url, areaName }) => {
-        const to = new URL(url!, new URL(room, "http://room"));
+        const to = new URL(url!, here);
         if (areaName) to.hash = areaName;
         const { x, y, width, height } = reachOf(area, fronts);
         const isFront = fronts.includes(area);
-        return { x, y, width, height, isFront, to: `${to.pathname}${to.hash}` };
+        // Another world keeps its whole address: the server is asked whether that way is open.
+        const isHere = to.origin === here.origin;
+        return { x, y, width, height, isFront, to: isHere ? to.pathname + to.hash : to.href };
       }),
   );
 }

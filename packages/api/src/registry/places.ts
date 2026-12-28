@@ -69,7 +69,10 @@ function exitsIn(wam: ServedWam, room: string): Exit[] {
     }[];
     const url = properties.find(({ type }) => type === "exit")?.url;
     if (!box || typeof url !== "string" || typeof area.name !== "string") return [];
-    const to = new URL(url, `http://maps/${room}`).pathname.replace(/^\/(?:~\/)?/u, "");
+    const target = new URL(url, `http://maps/${room}`);
+    // A door to another world is no place in this town.
+    if (target.origin !== "http://maps") return [];
+    const to = target.pathname.replace(/^\/(?:~\/)?/u, "");
     return { area: area.name, spot: { room, box }, to };
   });
 }

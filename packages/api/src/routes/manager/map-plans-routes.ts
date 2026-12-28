@@ -84,6 +84,8 @@ export function registerMapPlansRoutes(
   service: MapPlansService,
   taxonomy: PropPresentationTaxonomy,
   { offered, inEveryRoom, placedProps, withRooms, town }: MapAnswers,
+  /** Doors may lead to these too. */
+  otherWorlds: () => Promise<readonly { address: string; name: string }[]> = async () => [],
   build: (job: BuildMapJob) => Promise<BuiltMap> = buildMapInWorker,
 ): void {
   /** Each is offered until it has been opened once. */
@@ -227,7 +229,13 @@ export function registerMapPlansRoutes(
           toOpen: map.builtVersion === null ? null : await toOpen(map),
           sheets: "/manager/maps/sheets/{name}.png",
           gutter: 1,
-          rooms: rooms.map(({ path, name }) => ({ url: wayOutTo(path), name })),
+          rooms: [
+            ...rooms.map(({ path, name }) => ({ url: wayOutTo(path), name })),
+            ...(await otherWorlds()).map(({ address, name }) => ({
+              url: `${address}/`,
+              name: `${name} (another world)`,
+            })),
+          ],
           shelves,
           openers: await service.openers(),
           zones: inEveryRoom.zones,

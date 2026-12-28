@@ -188,11 +188,13 @@ export function openRooms(
     open: openOnce,
     /** Somebody changed it just now. A look that is under way may have been too early. */
     async lookNow(id: string): Promise<void> {
-      const room = rooms.get(id);
-      if (!room || waiting.has(id)) return;
+      if (waiting.has(id)) return;
       waiting.add(id);
       await busy.get(id)?.catch(() => {});
       waiting.delete(id);
+      // Asked for only now: the look under way may be the room's first.
+      const room = rooms.get(id);
+      if (!room) return;
       await openOnce(id, room.wamUrl).catch((error) =>
         console.error("A map can't be read:", error),
       );

@@ -2,6 +2,74 @@
 
 What changed for people who play or run a game, newest first.
 
+## [Unreleased] (follows 0.1.7)
+
+### Added
+
+- **Doors to other worlds.** Staff can list worlds that somebody else hosts, on a new staff page, "Other worlds".
+  A door in the map builder can lead to one, and a player walks through it with their character's name and look.
+  The other world needs no account for them, only to have yours on its list. The first time, players are told who runs
+  the place and that nothing there counts. See "Other worlds" in `docs/running.md`.
+- A game can hold a player back at such a door, with `rooms.whyNotLeave`. See "Doors to other worlds" in
+  `docs/a-game.md`.
+- **Worlds can find each other.** Every world is private until whoever runs it makes it public, on "Other
+  worlds". From then on it stands in the list of its setting, or in the one at manytowns.com when it names no
+  setting: its name, address, who runs it, how many are in it and what guests need. See "Being found" in
+  `docs/running.md`.
+- **A lighter world**, for a place of your own beside a bigger game. Only its host logs in, with a password from
+  `.env`, and everybody else walks in from another world. It runs without the sign-in server and without mail, in
+  less than half the memory. See "A lighter world" in `docs/running.md`.
+- The Travel tab has the other worlds of the setting. Players of an official world can go to an unofficial one
+  from there with their character. Staff can leave out one world, or the whole list.
+- One world can keep the list for its setting (`site.worldLists.keepsList`), with a public page at `/worlds`, and
+  a staff page to mark which worlds are official.
+- Hosts can ask guests for a password or an invite link, on "Other worlds".
+- `/world.json` has more lines: `key`, `runBy`, `isListed`, `lock`, `welcomesOfficial` and `people`. Its `format`
+  is still 1.
+- **Props that a whole setting shares.** A setting can have props of its own, which every world of the setting
+  gets beside the engine's and its own. A copy of Anytown names them in one line of `settings.json`,
+  `settingProps`. See "Props that a whole setting shares" in `docs/art.md`. Maps that are already drawn don't
+  change, and a game that uses none has nothing to do.
+- What a game's props do can be said in `props/pieces.json` instead of in its code.
+- New tables: `other_worlds`, `world_crossings` and `world_keys` (engine migration 0007), `world_gate`,
+  `world_guests`, `world_finds`, `listed_worlds` and `listed_settings` (0008). A game that keeps a list of
+  migrations of its own has to add them. No other table changed.
+- A game with a proxy of its own in front has to let `/worlds`, `/worlds.json` and `/settings.json` on the `play.`
+  address through to the API, but only if it keeps a list.
+- The sign-in server lets one more address through without a login, `/chat/other-worlds.json`
+  (`infra/authentik/blueprints/app-forward-auth.yaml`). Anytown's `start.sh` sees to it. Any other game recreates its
+  two `authentik` containers, or the Travel tab leaves the other worlds out.
+- A game whose own server changes the props of a room can have the people there see it at once, instead of
+  within 20 seconds: `POST /look-again` on the game server. See "Things on the map" in `docs/a-game.md`. No game
+  has to change anything.
+- **Log in with Discord or Google.** Where people sign up with an email address, a host can turn on either or
+  both, with a client ID and secret in `.env`. See "Log in with Discord or Google" in `docs/running.md`.
+  Nothing changes until those lines are filled in. A game with a sign-in of its own has nothing to change.
+- Players connect and remove Discord and Google on their Account page. An address that already has an account is
+  never joined to it by itself.
+- A game that has its own `start.sh` and wants this applies `email-accounts/other-services.yaml` after
+  `email-accounts/email-accounts.yaml`, each time it starts.
+- **Character parts of a game's own.** A game can bring heads, crests, tails, clothes and other parts, in kinds of
+  its own too, with its own skin colors, and builds that are taller, shorter or broader. A part needs only a
+  walking sheet. Somebody has to approve each one before players get it, as with props. See "Character parts
+  of a game's own" in `docs/art.md`. A game without any has nothing to change, and its characters look as before.
+- A game can say which parts fit whom, with `fits` and `onlyAllowedTints` in a character's `lookGuide`. They are shown
+  only those, start with what they need, and the server takes nothing else.
+- To use them, a game with a compose file of its own instead of `docker-compose.blank.yml` adds
+  `GAME_CHARACTERS_ROOT` and its folder to the `avatar` service. `docs/art.md` has the two lines.
+- The credits page names who drew a game's own parts.
+
+### Changed
+
+- The sign-in server reads its settings in seconds instead of minutes: its database no longer compiles queries
+  first (`jit=off`). Docker makes that database's container again on the next start.
+- **Somebody muscular ("Power frame") can wear shirts, coats, armor and trousers.** There were 79 such parts nobody had drawn for
+  that body. It now wears them as they are drawn for the male one. Characters who are already saved look as before.
+- Muscular characters no longer have doubled arms and a hole in the head while they shoot or wave, and they keep
+  their pantaloons on. The art has no such pictures of that body, so it is drawn as the male one there. **Existing
+  muscular characters look different in those two moves**, a little slimmer. Kept pictures are drawn again by themselves.
+- Parts under CC BY-SA 3.0 and CC BY-SA 4.0 can be on one figure. The figure then has the license 4.0.
+
 ## [0.1.7] - 2026-12-27
 
 ### Added

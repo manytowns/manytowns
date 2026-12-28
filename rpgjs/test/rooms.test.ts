@@ -73,3 +73,14 @@ test("a change is seen even when a look was under way", async (t) => {
   await Promise.all([early, rooms.lookNow("room")]);
   assert.deepEqual((told.at(-1) as PropChange).props, { a: null });
 });
+
+test("a change is seen even while the first people come in, and a room nobody was in stays unread", async (t) => {
+  const { files, read, told, open, rooms } = town(t);
+  await rooms.lookNow("room");
+  assert.deepEqual(read, []);
+  // It has read the props by now, and knows no room yet.
+  const first = open();
+  files["/room.wam"].entities = {};
+  await Promise.all([first, rooms.lookNow("room")]);
+  assert.deepEqual((told.at(-1) as PropChange).props, { a: null });
+});

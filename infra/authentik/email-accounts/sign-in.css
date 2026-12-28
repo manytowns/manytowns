@@ -180,3 +180,61 @@ ak-stage-identification .pf-c-form > p,
 .pf-c-form > p:has(+ .pf-c-form__group #ak-identifier-input) {
   display: none;
 }
+
+/* Discord and Google, under the log-in button. */
+fieldset[part="source-list"] {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0 var(--pf-c-login__main-body--PaddingRight, 24px) 8px;
+}
+
+fieldset[part="source-list"]::before {
+  content: "or";
+  color: var(--mt-quiet);
+  text-align: center;
+}
+
+.source-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 100%;
+  min-height: 48px;
+  border: 1px solid var(--mt-line-strong);
+  border-radius: 5px;
+  background: var(--mt-inset);
+  color: var(--mt-text);
+  font-size: 1rem;
+}
+
+.source-button:hover {
+  border-color: var(--mt-button);
+}
+
+.source-button .pf-c-button__icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-right: 0;
+}
+
+.source-button .pf-c-button__icon::after {
+  content: "Continue with";
+}
+
+/* authentik turns every picture's colors around on a dark page. Only Google's black one needs it. */
+.source-button img {
+  width: 22px;
+  height: 22px;
+}
+
+.source-button:not([name="source-google"]) img {
+  filter: none !important;
+}
+
+/* "Request has been denied." says less than the reason under it. */
+ak-empty-state[icon="fa-times"]:has(> [slot="body"]) > span {
+  display: none;
+}

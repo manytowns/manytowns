@@ -1,4 +1,4 @@
-import { gameFolder, gamePropPacks, gameProps } from "../../src/game-props.ts";
+import { gameFolder, gamePropLayers, gamePropPacks } from "../../src/game-props.ts";
 import { PACK_CATALOG } from "./data.ts";
 import type { CreditFileRef, PackCatalogEntry } from "./schema.ts";
 
@@ -8,34 +8,35 @@ import type { CreditFileRef, PackCatalogEntry } from "./schema.ts";
  */
 const BY_FOLDER = new Map(PACK_CATALOG.map((e) => [e.folder, e]));
 
-/** The engine's folders of art, and those the game brings. */
+/** The folders of art of the setting and the game. */
+const broughtEntries = (): readonly PackCatalogEntry[] =>
+  gamePropLayers().flatMap(({ catalog }) => catalog);
+
+/** The engine's folders of art, and those the setting and the game bring. */
 export const allCatalogEntries = (): readonly PackCatalogEntry[] => [
   ...PACK_CATALOG,
-  ...(gameProps()?.catalog ?? []),
+  ...broughtEntries(),
 ];
 
-const ofGame = (folder: string): PackCatalogEntry | undefined =>
-  gameProps()?.catalog.find((entry) => entry.folder === folder);
-
 export function catalogEntry(folder: string): PackCatalogEntry | undefined {
-  return BY_FOLDER.get(folder) ?? ofGame(folder);
+  return BY_FOLDER.get(folder) ?? broughtEntries().find((entry) => entry.folder === folder);
 }
 
 /** Where a folder of art is, from the top of the repository. */
 export function assetFolderPath(folder: string): string {
-  const game = gameProps()?.game;
-  return game && !BY_FOLDER.has(folder) && ofGame(folder)
-    ? `${gameFolder(game)}/assets/${folder}`
-    : `assets/${folder}`;
+  const owner = BY_FOLDER.has(folder)
+    ? undefined
+    : gamePropLayers().find(({ catalog }) => catalog.some((entry) => entry.folder === folder));
+  return owner ? `${gameFolder(owner.game)}/assets/${folder}` : `assets/${folder}`;
 }
 
 /** A game's folders of art have names of their own, and each says whose it is and may be shipped. */
 export function assertGameCatalog(): void {
   const seen = new Set<string>();
-  for (const { folder, electedLicense, originUrls } of gameProps()?.catalog ?? []) {
+  for (const { folder, electedLicense, originUrls } of broughtEntries()) {
     if (!isSafeFolderName(folder) || BY_FOLDER.has(folder) || seen.has(folder)) {
       throw new Error(
-        `The game cannot call a folder of art "${folder}": the engine or the game has one already.`,
+        `The game cannot call a folder of art "${folder}": the engine, its setting or the game itself has one already.`,
       );
     }
     if (!electedLicense || (electedLicense !== "project-owned" && !originUrls[0])) {

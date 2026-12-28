@@ -54,6 +54,11 @@ Give the engine the words, not only the facts: it doesn't know what your things 
 has contests, for example, `contests` in `town.ts` tells the engine who is in one, and `says` is what
 others in the room read over their names. How a contest goes is up to your game.
 
+## Characters
+
+People choose a look from the library's parts. A game can add heads, skins, builds and more of its own, and say
+which fit whom: [art.md](art.md#character-parts-of-a-games-own).
+
 ## The setting
 
 Several worlds can be played in one setting, each run by somebody else. `site` in your `Game` can say which
@@ -69,11 +74,41 @@ Every world answers at `/world.json` on its `play.` address, to anybody who asks
   "name": "The Mill at Night",
   "setting": "old-mill",
   "address": "https://play.mill.example",
-  "engine": "1.2.3"
+  "engine": "1.2.3",
+  "key": "MCowBQYDK2VwAyEA...",
+  "runBy": "The mill crew",
+  "isListed": false,
+  "lock": "open",
+  "welcomesOfficial": false,
+  "people": 3
 }
 ```
 
-All of that is the world's own word. It can't say there that it is an official one.
+`isListed` is true once whoever runs it made it public, on a staff page. All of that is the world's own word. It can't say there that it is an official one. `key` is what the passes it
+gives its players are checked with. The other half is in its database, so keep that when you move the world.
+
+`worldLists` in `site` says how your world is found, and all of it may be left out:
+
+| Name          | What it says                                                             |
+| ------------- | ------------------------------------------------------------------------ |
+| `runBy`       | Who runs this world, as players of other worlds read it                  |
+| `keepsList`   | `true` in the one world that keeps the list for its setting              |
+| `settingHome` | The address of that world, for a setting that isn't in the directory     |
+| `directory`   | Whose directory of settings to ask. Without it, the one at manytowns.com |
+
+[running.md](running.md#being-found) says what is sent, and how staff mark official worlds.
+
+## Doors to other worlds
+
+Staff can open a way to a world that somebody else hosts: [running.md](running.md#other-worlds). A player takes
+their character's name and look there, and nothing else: no sheet, no things, no email address.
+
+Your game can hold somebody back, such as in a fight. `rooms.whyNotLeave` in your `Game` gets the player and
+the other world's address and name. It answers with why not, in words for the player, or with `null`. It is asked at
+the door, and once more on the way.
+
+A guest from another world is a player without a sheet. Your game can tell them by `authentikSub`, which starts
+with `guest:`. Don't count what they do or give them what is meant for your own players.
 
 ## Several packages
 
@@ -116,6 +151,22 @@ the database's owner. The server can't make a table itself.
 ## Things on the map
 
 A game can bring props of its own, with its own art: [art.md](art.md#props-of-a-games-own).
+A setting can bring some for all its worlds: [art.md](art.md#props-that-a-whole-setting-shares).
+
+When your game's own server changes the props of a room, the game server sees it within 20 seconds. To show it
+to the people there at once, ask for a look after the room's file is saved:
+
+```ts
+await fetch(new URL("/look-again", config.gameAdmin?.httpUrl), {
+  method: "POST",
+  headers: { Authorization: config.adminApiToken, "Content-Type": "application/json" },
+  body: JSON.stringify({ room: "https://play.example.com/~/maps/mill.wam" }),
+  signal: AbortSignal.timeout(5_000),
+});
+```
+
+`room` is the room's address, as players have it. The answer is 202, and it comes before the room is read. A
+room nobody has been in is left alone. If this fails, the change still shows within 20 seconds.
 
 ## Services, settings and sign-in of its own
 

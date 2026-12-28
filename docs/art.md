@@ -166,6 +166,53 @@ export const game: Game = {
   run with `--game mytown`.
 - On a site that is running, new props wait on the staff page for props until somebody lets them in.
 
+## Props that a whole setting shares
+
+A setting can have props too, for every world that is played in it, official or not. They come between
+the engine's and the game's own: a world has all three. Nothing on a map that is already drawn changes when a setting's props
+are added.
+
+**If you run the setting**, keep them in a repository of their own. It is made like a game's: `props` and
+`assets` as above, in a folder with the setting's name, such as `old-mill`. To make the rest, put that folder in
+the engine's `games` and run `game:props old-mill`. Commit everything it writes, and give each version a git
+tag. That is all a world needs to fetch it.
+
+- **Only art that may be passed on.** Every world gets a copy. A world won't start with a setting that has a
+  folder with `"committable": false` in its catalog. Bought art stays in the game that bought it.
+- What gives light, moves or is a door is said in `props/pieces.json`, since a setting has no code. It has the
+  parts that `GamePieces` has (`packages/wa-maps/src/game-pieces.ts`), and you leave out those you don't need:
+
+  ```json
+  {
+    "schemaVersion": "game-prop-pieces@1",
+    "lights": { "MILL_LAMP": { "radius": 4, "drop": 1, "kind": "lamp" } },
+    "flicker": [{ "frames": ["MILL_PUMP_A", "MILL_PUMP_B"], "duration": 200 }]
+  }
+  ```
+
+  A game can have this file for its own props too, instead of `pieces` in its code.
+
+- Start the names of props, sheets, art folders and categories with something of your own. A world where the setting and the
+  game use one name twice doesn't start, and says which name it is.
+- Don't rename or take out a prop once worlds use it: it would be missing from their maps.
+
+**If you host a world**, a copy of Anytown needs two lines in `settings.json`, `setting` and `settingProps`. Its
+README has them. Any other game puts the repository's `props` and `map-sheets` in `games/old-mill`, beside its own folder,
+sets `SETTING_PROPS=old-mill` in `.env`, and says so where it reads its props. It needs none of its own for that:
+
+```ts
+const props = readGameProps("mytown", "old-mill");
+```
+
+A game with a Compose file of its own hands `SETTING_PROPS` to its image as `docker-compose.blank.yml` does. For a
+world release, `emit-entity-collection.py` and `evidence:v5b-h` take `--setting old-mill` after `--game mytown`.
+
+**To move a prop from a game to its setting**, move its whole sheet: its entries in `regions.json`, `approvals.json`
+and `catalog.json`, and its folder in `assets`. Keep the names of the sheet and its props, and change only `games/mytown` to `games/old-mill` in the paths.
+Nobody has to look at the things again for `approvals.json`, and the game's maps stay as they are. Take the sheet out
+of the game in the same step as you take the setting's new version. Then tick the props on the staff page for props and choose
+"approve the changed picture", because they come from another folder now.
+
 ## Ground of a game's own
 
 A game's pictures of ground are listed in `props/grounds.json` in its folder. The pictures are in its
@@ -195,6 +242,134 @@ credits page shows that. After any change, run `pnpm --filter @manytowns/wa-maps
   other art, `none` to leave them as they are.
 - In a plan, `pictures` lays one down: `{ "picture": "YARD", "x": 8, "y": 8, "w": 20, "h": 12 }`. It
   repeats until that is full. On the Maps page it is under Ground, Picture.
+
+## Character parts of a game's own
+
+A game can bring heads, crests, tails, clothes and anything else people wear, with skin colors and builds of
+its own. They stand in the look editor beside the library's. Everything is in the game's `characters` folder:
+
+| File             | What it says                                            |
+| ---------------- | ------------------------------------------------------- |
+| `parts.json`     | What there is, and who made it                          |
+| `approvals.json` | That somebody looked at each part, skin and build       |
+| `sheets/`        | The pictures: `sheets/<folder>/<animation>/<color>.png` |
+| `catalog.json`   | What the engine reads. The command below makes it       |
+
+```json
+{
+  "schemaVersion": "game-character-parts@1",
+  "credits": {
+    "painter": {
+      "authors": ["A. Painter"],
+      "licenses": ["CC-BY-SA 4.0"],
+      "urls": ["https://example.com/painter"]
+    }
+  },
+  "kinds": {
+    "mytown_crest": { "label": "Crest", "region": "hair", "z": 121, "moves": "head" }
+  },
+  "skins": {
+    "mytown_moss": {
+      "label": "Moss",
+      "shades": ["#10201a", "#2c5a3a", "#4f8a52", "#78b06c", "#a4d08e", "#d4f0c0"]
+    }
+  },
+  "builds": {
+    "mytown_small": { "name": "Small", "legs": -6, "trunk": -2, "arms": 1 }
+  },
+  "parts": {
+    "mytown_head_long": {
+      "name": "Long head",
+      "kind": "head",
+      "credit": "painter",
+      "colors": "skin",
+      "layers": [{ "folder": "head-long", "z": 100 }],
+      "tags": ["long-head"],
+      "onlyIfFits": true
+    },
+    "mytown_crest_low": {
+      "name": "Low crest",
+      "kind": "mytown_crest",
+      "credit": "painter",
+      "colors": ["ash", "red clay"],
+      "layers": [{ "folder": "crest-low" }],
+      "needs": ["long-head"],
+      "onlyIfFits": true
+    }
+  }
+}
+```
+
+- **Names** start with the name of the game's folder and `_`. Characters are saved with them, so never change one.
+- **Sheets** are laid out as the library's: frames of 64 pixels, a row for each way they look (up, left, down,
+  right). `walk` is the only one a part needs: 9 frames by 4 rows. For every other move it has no sheet for, the
+  part is taken from its walking sheet and follows the body's own head, trunk or limbs. `moves` of its kind says which.
+- **`colors`** is a list with one sheet each (`red clay` is `red_clay.png`), or `"skin"` for a part in the
+  color of the body. That has one sheet called `light.png`, in the six shades of the library's light body, and the
+  engine colors it. A sheet named after a skin is used as it is.
+- **`shades`** of a skin go from the outline to the brightest light. They take the places of `#271920`,
+  `#99423c`, `#cc8665`, `#e4a47c`, `#f9d5ba` and `#faece7`.
+- **`bodies`** lists who a part is drawn for, such as `["male", "female"]`. Without it, all grown-ups. A muscular body wears the
+  library's clothes for the male one where it has none of its own, but of your own parts only those that list it. `folder` can
+  differ by body, with one for each of them: `{ "male": "coat-wide", "female": "coat-slim" }`.
+- **`z`** is the order: what has more is drawn over what has less. A part in front of the body and behind it has two layers.
+- **A build** makes everybody taller or shorter: `legs` from -7 to 4 rows of pixels, `trunk` from -4 to 4, and
+  `arms` from 0 to 5 columns broader, seen from the front and the back. Clothes are fitted to it by themselves.
+- **`needs`** names a tag that another part they wear has to have.
+- **`onlyIfFits`** keeps a part, or a build, from everybody the game doesn't name it for.
+- **Licenses** are the ones in the table at the top. GPL alone isn't enough. A figure with both CC BY-SA 3.0
+  and 4.0 on it has the license 4.0, and each part keeps its own in the credits.
+
+Then, in the engine's folder, after `scripts/get-character-parts.sh`:
+
+```bash
+python3 packages/avatar-media/tools/game_characters.py mytown --picture seen.png   # look at them
+python3 packages/avatar-media/tools/game_characters.py mytown --pending            # approvals to add
+python3 packages/avatar-media/tools/game_characters.py mytown                      # make catalog.json
+python3 packages/avatar-media/tools/game_characters.py mytown --check              # is it up to date?
+```
+
+Say in `reviewReference` of each approval who looked and when. What nobody approved stays out, and a changed
+picture has to be approved again. A part is there for players as soon as the game starts with it. Staff can take
+one down or give it another name under Manage, Avatars.
+
+The game says that it has them, and what fits whom:
+
+```ts
+import { readGameCharacterParts } from "@manytowns/api/src/game/characters.ts";
+
+export const game: Game = {
+  name: "mytown",
+  characterParts: readGameCharacterParts("mytown"),
+  open: () => ({
+    characters: {
+      lookGuide: async (characterId, db) =>
+        (await isOfTheMoss(characterId, db))
+          ? {
+              allowedTints: ["mytown_moss"],
+              onlyAllowedTints: true,
+              fits: {
+                head: { parts: ["mytown_head_long"], isNeeded: true },
+                mytown_crest: { parts: ["mytown_crest_low"] },
+                hair: { parts: [] },
+              },
+            }
+          : null,
+    },
+  }),
+};
+```
+
+- `fits` goes by kind: `head`, `hair`, `build` and so on, or one of the game's own. They are shown only what is
+  listed, and the server takes nothing else. A kind that isn't named is as for anybody.
+- With `isNeeded` they start with the first one, and can't go without.
+- Somebody whose saved look doesn't fit any more keeps it until they save another. The look editor tells them.
+- In another world that somebody walks to, parts that world doesn't have are left out.
+- A head of a game's own has no faces for emotes.
+
+`docker-compose.blank.yml` hands the folder to the drawing service. A game with a compose file of its own
+instead adds this to `avatar`: the setting `GAME_CHARACTERS_ROOT: /game/characters`, and the game's folder at `/game`,
+to read only.
 
 ## Walls at an angle
 

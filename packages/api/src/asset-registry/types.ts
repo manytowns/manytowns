@@ -46,10 +46,12 @@ export interface AvatarRegistryRecord {
 }
 
 /** The subset of the generated catalog used by the pure policy service. */
-export type AvatarCatalog = Pick<Catalog, "items" | "categories">;
+export type AvatarCatalog = Pick<Catalog, "items" | "categories" | "ownDigest">;
 
 /** Lossless, closure-free source identity extracted from the generated catalog. */
 export interface AvatarManifestIdentity {
+  /** From the game's own list, where somebody has approved it already. */
+  isOwn?: true;
   manifestKey: string;
   displayName: string;
   presentationCategory: string;

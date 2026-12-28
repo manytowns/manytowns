@@ -52,12 +52,14 @@ if (SERVER_DIR / "lpc2woka.py").is_file():
 else:
     COMPOSITOR_DIR = SERVER_DIR.parents[1] / "packages" / "avatar-media" / "tools"
 sys.path.insert(0, str(COMPOSITOR_DIR))
+import game_parts  # noqa: E402
 from lpc2woka import (  # noqa: E402
     HELD,
     MOVES_VERSION,
     KNOWN_LICENSES,
     OUT_FRAME,
     SHARE_ALIKE_ORDER,
+    artifact_license_of,
     build_held_with_provenance,
     build_item_thumb,
     build_moves_with_provenance,
@@ -214,8 +216,14 @@ def _signed_cache_generation(value: str | None) -> int | None:
 
 def appearance_hash(appearance: dict) -> str:
     """Stable short hash of an appearance — the freshness key for the cached PNG."""
+    own = game_parts.fingerprint(appearance)
     canon = json.dumps(
-        {"appearance": appearance, "renderSchema": AVATAR_RENDER_SCHEMA},
+        {
+            "appearance": appearance,
+            "renderSchema": AVATAR_RENDER_SCHEMA,
+            # Nothing for who has only the library's, so that kept pictures of them stay good.
+            **({"gameParts": own} if own else {}),
+        },
         sort_keys=True,
         separators=(",", ":"),
     )
@@ -339,8 +347,8 @@ def _parse_provenance(target_name: str, png_bytes: bytes, sidecar_bytes: bytes) 
         if share_alike:
             if (
                 license_class != "share-alike"
-                or len(copyleft) != 1
-                or artifact_license != copyleft[0]
+                or not copyleft
+                or artifact_license != artifact_license_of(copyleft)
             ):
                 return None
         elif (

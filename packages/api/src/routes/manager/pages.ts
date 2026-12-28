@@ -16,6 +16,7 @@ export type ManagerSection =
   | "map-pictures"
   | "housing"
   | "doors"
+  | "other-worlds"
   | "reports"
   | "conduct"
   | "releases"
@@ -43,6 +44,7 @@ export function renderManagerNav(current?: ManagerSection): string {
     ["maps", "/manager/maps", "Maps"],
     ["rooms", "/manager/rooms", "Rooms"],
     ["doors", "/manager/doors", "Doors"],
+    ["other-worlds", "/manager/other-worlds", "Other worlds"],
     ["npc-runtimes", "/manager/npc-runtimes", "NPCs"],
     ["housing", "/manager/housing", "Properties"],
     ["buildings", "/manager/buildings", "Buildings"],
@@ -107,6 +109,9 @@ export function renderStaffToolsHome(): string {
     </a>
     <a class="card card-main" href="/manager/doors">
       <span class="card-copy"><span class="name">Doors</span><span class="dim">Lock a room, hand out its keys, and see who has tried the door.</span></span>
+    </a>
+    <a class="card card-main" href="/manager/other-worlds">
+      <span class="card-copy"><span class="name">Other worlds</span><span class="dim">Open a way to a place that somebody else hosts, or let its players in here.</span></span>
     </a>
     <a class="card card-main" href="/manager/npc-runtimes">
       <span class="card-copy"><span class="name">NPCs</span><span class="dim">Add characters to a town, say what they do, and see who is about.</span></span>

@@ -24,12 +24,19 @@ export interface ApiConfig {
   authentikPublicUrl?: string;
   /** People sign up here with an email address. Never beside a sign-in of the game's own. */
   emailAccounts?: EmailAccounts;
+  /**
+   * One person runs it and is the only one with a login; everybody else comes in with a pass from
+   * another world. There is no sign-in server (rpgjs/src/server/host-login.ts).
+   */
+  hasOnlyHost?: boolean;
   /** Room path the bare domain redirects into (same var the play service uses). */
   startRoomUrl: string;
   /** The name the public sees. */
   brandName: string;
   /** Which setting it is played in, for /world.json. Default: none. */
   setting?: string;
+  /** How it is found by other worlds, and finds them (crossing/finder.ts). */
+  worldLists?: WorldLists;
   /** Small header tagline shown in the player-facing character UI. */
   brandTagline: string;
   /** A small "Powered by Manytowns" under the game's own logo, where people log in. */
@@ -75,6 +82,17 @@ export interface ApiConfig {
   githubApp?: GitHubAppConfig;
   /** Optional encrypted screenshot boundary; intake remains live when disabled. */
   feedbackMedia?: FeedbackMediaConfig;
+}
+
+export interface WorldLists {
+  /** Who runs this world, as its players and other worlds read it. */
+  runBy?: string;
+  /** This world keeps the list for its setting. */
+  keepsList?: boolean;
+  /** Who keeps the setting's list, when the directory of settings doesn't know the setting. */
+  settingHome?: string;
+  /** Whose directory of settings to ask. Default: the one at manytowns.com. */
+  directory?: string;
 }
 
 export interface ReleaseFreezeConfig {
@@ -374,6 +392,10 @@ export function loadConfig(
   const authentikAdmin = loadAuthentikAdminConfig(env);
   const githubApp = loadGitHubAppConfig(env);
   const emailAccounts = loadEmailAccounts(env);
+  const hasOnlyHost = env.HOST_LOGIN?.trim() === "true";
+  if (hasOnlyHost && (emailAccounts || authentikAdmin)) {
+    throw new Error("HOST_LOGIN can't be on beside EMAIL_ACCOUNTS or a sign-in server");
+  }
   const feedbackMedia = loadFeedbackMediaConfig(env);
   const whisperKeyring = loadWhisperKeyring(env, roomTokenSecret);
   assertDistinctAuthorities([
@@ -461,6 +483,7 @@ export function loadConfig(
     gameAdmin,
     authentikAdmin,
     emailAccounts,
+    hasOnlyHost,
     githubApp,
     feedbackMedia,
   };

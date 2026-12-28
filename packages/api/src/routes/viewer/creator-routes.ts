@@ -9,7 +9,9 @@ import {
   overlayAvatarCatalog,
   projectEffectiveAvatarLayers,
   projectServedAvatarCatalog,
+  type AvatarAssetTier,
   type AvatarProjectionReason,
+  type AvatarRegistryRecord,
   type EffectiveAvatarProjection,
   type StoredAvatarLayers,
 } from "../../asset-registry/index.ts";
@@ -17,9 +19,9 @@ import { loadAvatarRegistryRecords } from "../../asset-registry/repository.ts";
 import { appearanceForDerive, appearancePredicateTags } from "../../appearance.ts";
 import { setSelectedCharacter } from "../../character-selection.ts";
 import type { ApiConfig } from "../../config.ts";
-import type { PeopleRules } from "../../game/people.ts";
+import type { LookGuide, PeopleRules } from "../../game/people.ts";
 import { findOrCreatePlayer } from "../../identity.ts";
-import { getCatalog } from "../../lpc-catalog.ts";
+import { getCatalog, type ValidatedLayers } from "../../lpc-catalog.ts";
 import {
   changeStaffCharacterAppearance,
   type CharacterAppearanceValues,
@@ -37,6 +39,7 @@ import {
   validatedItemPreviewInput,
   type CreatorItemPreviewQuery,
 } from "./creator-input.ts";
+import { fitted, offeredCatalog, offeredTints } from "./creator-fit.ts";
 import { renderCreatorPage } from "./creator-presentation.ts";
 
 async function loadStaffCharacter(db: Db, characterId: string) {
@@ -137,8 +140,14 @@ function projectionNotice(projection: EffectiveAvatarProjection): string {
   ].join("");
 }
 
-function insertProjectionNotice(page: string, projection: EffectiveAvatarProjection): string {
-  const notice = projectionNotice(projection);
+const FIT_NOTICE = [
+  '<section class="err-note" role="status" aria-label="Changed to fit">',
+  "<p><b>Not everything you wore fits this character now.</b></p>",
+  "<p>Below is a look that does. Save it to wear it, or change it first.</p>",
+  "</section>",
+].join("");
+
+function insertNotice(page: string, notice: string): string {
   if (!notice) return page;
   const creatorRoot = '<div id="cx" class="cx">';
   return page.replace(creatorRoot, `${notice}\n      ${creatorRoot}`);
@@ -160,6 +169,25 @@ export function registerCharacterCreatorRoutes(
   const avatarUrls = {
     avatarPublicUrl: config.avatarPublicUrl,
     avatarCacheSigningKey: config.avatarInternalToken,
+  };
+  /** Somebody's saved look, with only what fits them now. */
+  const fittedLook = (
+    appearance: typeof schema.characterAppearance.$inferSelect,
+    lookGuide: LookGuide | undefined,
+    registryRows: readonly AvatarRegistryRecord[],
+    authority: AvatarAssetTier,
+  ) => {
+    const look = {
+      ...appearance,
+      bodyType: normalizeFrameType(appearance.bodyType) ?? "male",
+      layers: storedAvatarLayers(appearance.layers) as ValidatedLayers,
+    };
+    const fit = fitted(
+      look,
+      lookGuide,
+      creatorSelectionPolicy(overlayAvatarCatalog(getCatalog(), registryRows, authority)),
+    );
+    return { ...fit, isChanged: fit !== look };
   };
   const wokaUrl = (id: string, version?: AvatarVersion) =>
     characterAvatarUrl(id, avatarUrls, version);
@@ -231,7 +259,16 @@ export function registerCharacterCreatorRoutes(
       return reply
         .header("Cache-Control", "private, no-store")
         .type("text/html")
-        .send(projection ? insertProjectionNotice(page, projection) : page);
+        .send(
+          insertNotice(
+            page,
+            appearance && fittedLook(appearance, lookGuide, registryRows, authority).isChanged
+              ? FIT_NOTICE
+              : projection
+                ? projectionNotice(projection)
+                : "",
+          ),
+        );
     },
   );
 
@@ -374,7 +411,10 @@ export function registerCharacterCreatorRoutes(
     const b = (request.body ?? {}) as Record<string, string>;
     let input: ReturnType<typeof appearanceInputFromForm>;
     try {
-      input = appearanceInputFromForm(b, lookGuide);
+      const { isSelectable } = creatorSelectionPolicy(
+        overlayAvatarCatalog(getCatalog(), registryRows, appearanceAuthority),
+      );
+      input = appearanceInputFromForm(b, lookGuide, undefined, isSelectable);
     } catch (error) {
       if (error instanceof AppearanceInputError) return reply.code(400).send(error.message);
       throw error;
@@ -424,20 +464,21 @@ export function registerCharacterCreatorRoutes(
     const access = await loadCreatorCharacter(db, player, request.params.id, disguises);
     if (!access) return reply.code(404).send({ error: "not found" });
     const { character, appearanceAuthority } = access;
-    const [appearance, lookGuide] = await Promise.all([
+    const [appearance, lookGuide, registryRows] = await Promise.all([
       db.query.characterAppearance.findFirst({
         where: eq(schema.characterAppearance.characterId, character.id),
       }),
       guideFor(character.id),
+      loadAvatarRegistryRecords(db),
     ]);
     const initialAppearance =
-      appearance ??
+      (appearance && fittedLook(appearance, lookGuide, registryRows, appearanceAuthority)) ??
       materializeGeneratedAppearance({
         seed: character.id,
         policy: "starter",
         bodyType: "male",
         ...(lookGuide ? { lookGuide } : {}),
-        registryRows: await loadAvatarRegistryRecords(db),
+        registryRows,
         authority: appearanceAuthority,
         onOmittedSlot: (slot) => {
           request.log.warn(
@@ -458,6 +499,7 @@ export function registerCharacterCreatorRoutes(
       skinTint: initialAppearance.skinTint,
       layers: initialAppearance.layers,
       markerBody: initialAppearance.markerBody ?? null,
+      tints: offeredTints(lookGuide),
       appearanceUpdatedAt: appearance?.updatedAt.toISOString() ?? null,
       lookGuide: lookGuide
         ? {
@@ -483,16 +525,18 @@ export function registerCharacterCreatorRoutes(
       if (request.query.characterId && !access) {
         return reply.code(404).send({ error: "not found" });
       }
-      const registryRows = await loadAvatarRegistryRecords(db);
+      const [registryRows, lookGuide] = await Promise.all([
+        loadAvatarRegistryRecords(db),
+        access ? guideFor(access.character.id) : undefined,
+      ]);
+      const served = projectServedAvatarCatalog(
+        getCatalog(),
+        registryRows,
+        access?.appearanceAuthority ?? avatarAuthorityTier(player),
+      );
       return reply
         .header("cache-control", "private, no-store")
-        .send(
-          projectServedAvatarCatalog(
-            getCatalog(),
-            registryRows,
-            access?.appearanceAuthority ?? avatarAuthorityTier(player),
-          ),
-        );
+        .send(offeredCatalog(served, lookGuide));
     },
   );
 

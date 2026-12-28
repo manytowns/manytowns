@@ -18,7 +18,7 @@ import { basename, dirname, isAbsolute, join, relative, resolve, sep } from "nod
 import { fileURLToPath } from "node:url";
 import { main as buildMaps } from "../src/build.ts";
 import type { GameMaps } from "../src/game-maps.ts";
-import { gameProps } from "../src/game-props.ts";
+import { gamePropLayers } from "../src/game-props.ts";
 import { useGameRooms } from "../src/game-rooms.ts";
 import { gamePropFile } from "../src/read-game-props.ts";
 import { servedMapListHeaders } from "../src/env.ts";
@@ -134,7 +134,7 @@ export interface DrCollectionAssetPreflightOptions {
   repositoryRoot?: string;
   manifestPath?: string;
   /** The manifest of the game's own props. Default: that of the game which is put in, if any. */
-  gameManifestPath?: string | undefined;
+  gameManifestPaths?: readonly string[] | undefined;
   collectionRoot?: string;
 }
 
@@ -292,14 +292,15 @@ export function preflightDrCollectionAssets(
     throw absentCollectionError(collectionPath);
   }
 
-  const game = gameProps()?.game;
-  const gameManifestPath =
-    options.gameManifestPath ??
-    (game && !options.manifestPath
-      ? join(repositoryRoot, gamePropFile(game, "manifest.json"))
-      : undefined);
+  // One that brings only ground has no manifest.
+  const layers = options.manifestPath ? [] : gamePropLayers();
+  const gameManifestPaths =
+    options.gameManifestPaths ??
+    layers
+      .filter(({ sheets }) => sheets.length > 0)
+      .map(({ game }) => join(repositoryRoot, gamePropFile(game, "manifest.json")));
   const manifest = loadPropAssetManifest(manifestPath);
-  if (gameManifestPath) {
+  for (const gameManifestPath of gameManifestPaths) {
     const { items } = loadPropAssetManifest(gameManifestPath);
     manifest.items.push(...items);
     manifest.itemCount += items.length;

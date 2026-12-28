@@ -14,6 +14,7 @@ import {
   frameAt,
   GESTURES,
   hasWheels,
+  buildOf,
   headAt,
   type MoveName,
   MOVES,
@@ -171,7 +172,7 @@ export function townMoves({
       const now = sheet && {
         sheet,
         body: doing && frameAt(doing.move, way, doing.frame),
-        face: face ? faceOn(face, doing, way, body, hasWheels(picture)) : null,
+        face: face ? faceOn(face, doing, way, body, picture) : null,
       };
       draw(id, body, now, chair);
       body.renderable = !now?.body && !fighting.has(id);
@@ -189,13 +190,15 @@ export function townMoves({
     doing: Played | null,
     way: number,
     body: Sprite,
-    wheels: boolean,
+    picture: string,
   ): Cell | null {
+    const wheels = hasWheels(picture);
     if (doing?.move === "fall" || doing?.move === "run") return null;
     // The picture in the middle is the one of them standing.
     const isStanding = !doing && !wheels && body.texture.frame.x === FRAME;
     const cell = faceAt(face, way, isStanding);
-    const [right, down] = headAt(doing?.move ?? null, doing?.frame ?? 0, way, wheels);
+    const { legs } = buildOf(picture);
+    const [right, down] = headAt(doing?.move ?? null, doing?.frame ?? 0, way, wheels, legs);
     return cell && { ...cell, right, down };
   }
 
