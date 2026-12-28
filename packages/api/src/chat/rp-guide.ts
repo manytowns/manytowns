@@ -252,6 +252,9 @@ export function startGuide<V extends GuideView = GuideView>(
   function smallPrint(): HTMLElement[] {
     if (isHeld === undefined) return [];
     const isTouch = matchMedia("(pointer:coarse)").matches;
+    const { about } = byId("guide").dataset;
+    const steps = el("a", "", "First steps, with pictures");
+    if (about) Object.assign(steps, { href: `${about}#steps`, target: "_blank", rel: "noopener" });
     return [
       el(
         "p",
@@ -260,6 +263,7 @@ export function startGuide<V extends GuideView = GuideView>(
           ? "To walk, drag the round stick."
           : "Walk with the arrow keys. SPACE does what the button at the bottom says.",
       ),
+      ...(about ? [el("p", "", steps)] : []),
       el(
         "div",
         "acts",

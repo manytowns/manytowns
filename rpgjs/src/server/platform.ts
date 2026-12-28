@@ -61,6 +61,12 @@ export function askPlatform({ apiUrl, apiToken, playUrl }: Settings) {
     return answer.json();
   }
   return {
+    /** Whether the game shows newcomers what it is, at /about. If in doubt, they get the log-in as before. */
+    hasAboutPage: (): Promise<boolean> =>
+      fetch(new URL("/about", apiUrl), { method: "HEAD", signal: AbortSignal.timeout(2000) }).then(
+        ({ ok }) => ok,
+        () => false,
+      ),
     /** Somebody signed in: which account it is, and its address. */
     async signedIn(account: { sub: string; email: string }): Promise<void> {
       await tell("/api/signed-in", account);

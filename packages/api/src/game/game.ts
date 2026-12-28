@@ -103,6 +103,11 @@ export interface Game<Config extends ApiConfig = ApiConfig> {
      * other (routes/world.ts). Default: a world by itself.
      */
     setting?: string;
+    /**
+     * A page at /about for whoever has never been here: what Manytowns is, the first steps, and what a
+     * setting adds. Meant for a town without a setting. Default: none.
+     */
+    hasAboutPage?: boolean;
     /** How it finds other worlds and is found. Default: it reports in, and can be found. */
     worldLists?: WorldLists;
   };

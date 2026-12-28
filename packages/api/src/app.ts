@@ -44,6 +44,7 @@ import { registerPlotClaimReconciliationRoutes } from "./routes/plot-claim-recon
 import { registerPlotAuthoringRoutes } from "./routes/plot-authoring.ts";
 import { registerReleaseAuthorityRoutes } from "./routes/release-authority.ts";
 import { registerVersionRoute } from "./routes/version.ts";
+import { registerAboutRoute } from "./routes/about.ts";
 import { registerWorldRoute } from "./routes/world.ts";
 import { registerWorldListRoutes } from "./routes/world-lists.ts";
 import { registerPlayerArtEditorRoutes } from "./routes/player-art.ts";
@@ -159,6 +160,7 @@ export function buildApp(deps: AppDeps) {
   });
   const worldList = listKeptBy(db, config);
   if (worldList) registerWorldListRoutes(app, config, db, worldList);
+  if (config.hasAboutPage) registerAboutRoute(app, config);
   const finder = createFinder(db, config, {
     said: async () => ({ ...(await said()) }),
     keeper: worldList,

@@ -98,6 +98,12 @@ gives its players are checked with. The other half is in its database, so keep t
 
 [running.md](running.md#being-found) says what is sent, and how staff mark official worlds.
 
+A town without a setting can show newcomers what Manytowns is: `hasAboutPage: true` in `site` puts a page at
+`/about` on your `play.` address, for anybody to read. Whoever opens that address and isn't logged in sees it first,
+with a button to log in. A link to a room still leads to the log-in at once. It has the first steps in pictures, and says what comes with
+Manytowns and what a setting adds. Help in the town and the page for a new character link to it. A game with rules
+of its own is better served by a page of its own.
+
 ## Doors to other worlds
 
 Staff can open a way to a world that somebody else hosts: [running.md](running.md#other-worlds). A player takes
