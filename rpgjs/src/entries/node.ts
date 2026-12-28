@@ -94,6 +94,7 @@ busy.askWith(platform.busy);
 
 const weather = townWeather(platform.weather, {
   chosen: (town) => keptIn(town, TOWN_WEATHER_VARIABLE),
+  clock: (town) => keptIn(town, TOWN_CLOCK_VARIABLE),
   tell: sayIn,
 });
 watchWeather(weather.picked);
@@ -161,7 +162,10 @@ app.post("/enter", express.json({ limit: "10kb" }), async (request, reply) => {
   }
   const id = idOf(asked.href);
   const room = await rooms.open(id, answer.wamUrl);
-  if (answer.townClock) sayIn(id, TOWN_CLOCK_VARIABLE, answer.townClock);
+  if (answer.townClock) {
+    sayIn(id, TOWN_CLOCK_VARIABLE, answer.townClock);
+    weather.picked(id);
+  }
   weather.open(id, settings.playUrl + asked.pathname);
   const { ticket, id: me } = giveTicket(
     {

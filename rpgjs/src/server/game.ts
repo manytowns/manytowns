@@ -12,6 +12,7 @@ import {
   type TiledObject,
   toMiddle,
 } from "../world/room";
+import { OUTSIDE_VARIABLE } from "../shared/outside";
 import { TOWN_CLOCK_VARIABLE } from "../shared/room-light";
 import {
   REAL_WEATHER_VARIABLE,
@@ -72,7 +73,7 @@ const shown = new Map<string, Record<string, unknown>>();
 /** What a room remembers for everybody in it. */
 const remembered = new Map<string, Map<string, unknown>>();
 /** Said by our own server. No map has them, so nobody in a room can write them. */
-const SERVER_SAYS = [REAL_WEATHER_VARIABLE, WEATHER_NOW_VARIABLE];
+const SERVER_SAYS = [REAL_WEATHER_VARIABLE, WEATHER_NOW_VARIABLE, OUTSIDE_VARIABLE];
 const variables = new Map<string, Map<string, TiledObject>>();
 
 const sent = new WeakMap<RpgPlayer, Map<string, number[]>>();
@@ -174,11 +175,11 @@ function remember(room: string, tags: string[], name: string, value: unknown): v
   if (property(variable, "persist") === true) keep.put(room, name, value);
   open.get(room)?.map.broadcast("remembers", { name, value });
   hearers.get(room)?.forEach((heard) => heard(name, value));
-  if (name === TOWN_WEATHER_VARIABLE) weatherPicked(room);
+  if (name === TOWN_WEATHER_VARIABLE || name === TOWN_CLOCK_VARIABLE) weatherPicked(room);
 }
 
 let weatherPicked = (_room: string): void => {};
-/** Who wants to know that staff picked another weather. */
+/** Who wants to know that staff picked another weather or hour. */
 export const watchWeather = (how: typeof weatherPicked) => void (weatherPicked = how);
 /** What a room keeps, also while nobody has been in it. */
 export const keptIn = (room: string, name: string): unknown =>

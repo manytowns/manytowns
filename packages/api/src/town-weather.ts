@@ -6,7 +6,7 @@
  * that makes a fight harder is the Guide's own (scenes/smoke.ts).
  */
 import { and, eq, inArray, schema, type Db } from "@manytowns/db";
-import type { WeatherPlace } from "./game/rooms.ts";
+import type { Places, WeatherPlace } from "./game/rooms.ts";
 import { moduleDoorOf } from "./world-registry.ts";
 import { townOf } from "./registry/town.ts";
 
@@ -88,8 +88,10 @@ export function readReport(report: unknown, now: Date): Reading | undefined {
 export interface TownWeather {
   /** The room this town is out of doors in. */
   town: string;
-  /** What staff read on their screen, such as "Boston, MA". */
-  place: string;
+  /** What staff read on their screen, such as "Boston, MA". Null when the game names no place. */
+  place: string | null;
+  /** The room is no part of the town, so its weather isn't heard there: one modules are run in. */
+  isElsewhere: boolean;
   /** Null while no airport nearby has said anything lately. */
   real: { kind: RealWeather; at: string } | null;
 }
@@ -99,9 +101,11 @@ export function createTownWeather(
   /** Where each town's sky is (`Places.weather`). */
   places: Readonly<Record<string, WeatherPlace>>,
   {
+    town: main,
+    lounge,
     fetchImpl = globalThis.fetch,
     now = () => new Date(),
-  }: {
+  }: Partial<Pick<Places, "town" | "lounge">> & {
     fetchImpl?: typeof fetch;
     now?: () => Date;
   } = {},
@@ -147,10 +151,11 @@ export function createTownWeather(
     return reading && now().getTime() - reading.at.getTime() < FRESH_MS ? reading : undefined;
   }
 
-  /** The outdoors of the town a room is in. A room modules are run in may stand for anywhere. */
+  /** The outdoors of the town a room is in. */
   async function outsideOf(path: string): Promise<string | undefined> {
     if (Object.hasOwn(places, path)) return path;
-    if (moduleDoorOf(path)) return undefined;
+    // Whoever is in a module came from the town its door is in, or else from where all arrive.
+    if (moduleDoorOf(path)) return (lounge && (await outsideOf(lounge))) ?? main;
     const town = await townOf(db, path);
     if (Object.hasOwn(places, town)) return town;
     if (town === path) return undefined;
@@ -166,11 +171,13 @@ export function createTownWeather(
   return async function weatherAt(path: string): Promise<TownWeather | null> {
     const town = await outsideOf(path);
     if (!town) return null;
-    const place = places[town]!;
-    const sky = await skyOver(place);
+    // A module's town may have no real weather. Staff can still pick its hour and its weather.
+    const place = Object.hasOwn(places, town) ? places[town] : undefined;
+    const sky = place && (await skyOver(place));
     return {
       town,
-      place: place.name,
+      place: place?.name ?? null,
+      isElsewhere: moduleDoorOf(path) !== null,
       real: sky ? { kind: sky.kind, at: sky.at.toISOString() } : null,
     };
   };

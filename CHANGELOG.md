@@ -2,6 +2,24 @@
 
 What changed for people who play or run a game, newest first.
 
+## [Unreleased] (after 0.1.8)
+
+### Added
+
+- A page in a room can ask how it looks out of doors in town: `WA.room.sky({ isOutside: true })`. A room
+  that events are run in has one light of its own and no weather, so until now its pages couldn't know the
+  hour and the weather staff hold the town at. `hour` ("day", "dusk" or "night") and `weather` (any kind
+  the game has) show those instead of the town's own. The answer is what `sky()` gives, and the `hour`.
+  Those rooms go by the town their lounge is in, or else by the game's main town, also when that town has no
+  real weather. A house in such a town isn't told: it gets the real hour and a clear sky. Rooms look and
+  sound as they did, `sky()` is as it was, and no game has to change anything.
+
+### Changed
+
+- The engine's own `/api/weather` says `isElsewhere` for a room that events are run in, which had no answer
+  before, and `place` is null there when the town has no real weather. Only a game that calls it itself
+  needs to know.
+
 ## [Unreleased] (follows 0.1.7)
 
 ### Added

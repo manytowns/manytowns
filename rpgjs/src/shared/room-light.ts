@@ -232,8 +232,10 @@ export interface LightState {
 const hundredths = (value: number) => Math.round(value * 100) / 100;
 
 /** Rounded, so that two moments that look alike compare equal. */
-export function lightAt(time: number): LightState {
-  const { altitude, hourAngle } = sunAt(time);
+export const lightAt = (time: number): LightState => lightFrom(sunAt(time));
+
+/** The light with the sun there. */
+export function lightFrom({ altitude, hourAngle }: ReturnType<typeof sunAt>): LightState {
   const sun = smooth(-4, 8, altitude);
   // -1 with the sun low in the east, 1 with it low in the west.
   const side = clamp(hourAngle / 75, -1, 1);
