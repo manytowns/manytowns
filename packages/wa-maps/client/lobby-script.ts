@@ -55,6 +55,8 @@ export function emitLobbyScript(doors: readonly LobbyDoor[]): string {
     prompt = message
       ? WA.ui.displayActionMessage({
           message,
+          area: door.sensor,
+          isNote: !behind.get(door.door)?.url,
           callback: () => {
             const module = behind.get(door.door);
             if (module && module.url) WA.nav.goToRoom(module.url);

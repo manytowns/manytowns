@@ -21,7 +21,7 @@ import {
 import { EMOTES } from "../world/emotes";
 import { paceOf, quicken, WALK } from "../world/pace";
 import { mindBusy } from "./busy";
-import { type Cast, castOf } from "./cast";
+import { type Cast, castOf, type Npc } from "./cast";
 import { feetAreIn } from "../world/doors";
 import type { Facing } from "../world/facing";
 import { withShut } from "../world/reach";
@@ -160,6 +160,11 @@ const aboutPlayer = (player: RpgPlayer) => {
   return { id, uuid, name, state: shown.get(id) ?? {} };
 };
 
+/** Marked, because a program may send somebody in under any id, also one a player could have. */
+const aboutNpc = ({ id, uuid, name }: Pick<Npc, "id" | "uuid" | "name">) => {
+  return { id, uuid, name, state: {}, isNpc: true };
+};
+
 /** The rooms RPG-JS has open, and the NPCs in them, by the room's id. */
 const open = new Map<string, { map: any; cast: Cast }>();
 const hearers = new Map<string, Set<(name: string, value: unknown) => void>>();
@@ -224,7 +229,7 @@ export function stageOf(room: string, address: string): Stage {
     async enter({ tags, ...npc }, removed) {
       const { uuid, name } = npc;
       const id = nextId();
-      map.broadcast("came", { id, uuid, name, state: {} });
+      map.broadcast("came", aboutNpc({ id, uuid, name }));
       await cast.add({ id, ...npc });
       people.came(address, id, { uuid, name, remove: removed });
       return {
@@ -325,10 +330,7 @@ const map = {
     player.emit("room", {
       people: [
         ...map.getPlayers().filter(isPlayer).map(aboutPlayer),
-        ...open
-          .get(room)!
-          .cast.list()
-          .map(({ id, uuid, name }) => ({ id, uuid, name, state: {} })),
+        ...open.get(room)!.cast.list().map(aboutNpc),
       ],
       remembered: Object.fromEntries(remembered.get(room) ?? []),
       seats: rooms.get(room)!.seats,

@@ -2,7 +2,7 @@
 
 What changed for people who play or run a game, newest first.
 
-## [Unreleased] (follows 0.1.7)
+## [0.1.8] - 2026-12-28
 
 ### Added
 
@@ -66,6 +66,13 @@ What changed for people who play or run a game, newest first.
 - To use them, a game with a compose file of its own instead of `docker-compose.blank.yml` adds
   `GAME_CHARACTERS_ROOT` and its folder to the `avatar` service. `docs/art.md` has the two lines.
 - The credits page names who drew a game's own parts.
+- A page that loads while the connection is lost says so and opens by itself once it is back, with a "Try now"
+  button. It used to stay an empty white box.
+- The menu on a person has a close button, and closes when a page covers the map or the person leaves.
+- Somebody who knocks and gets no answer is told so after 15 seconds, and can knock again.
+- Help says how to walk and how to use things, for a keyboard or for a phone.
+- A page or script can say where the thing it offers is, and whether it comes first or last. See "What Space
+  does" in `docs/a-game.md`. No game has to change anything.
 
 ### Changed
 
@@ -77,6 +84,17 @@ What changed for people who play or run a game, newest first.
   their pantaloons on. The art has no such pictures of that body, so it is drawn as the male one there. **Existing
   muscular characters look different in those two moves**, a little slimmer. Kept pictures are drawn again by themselves.
 - Parts under CC BY-SA 3.0 and CC BY-SA 4.0 can be on one figure. The figure then has the license 4.0.
+- **With several things in reach, Space does the nearest**, and always what the button says. It used to do whichever
+  came into reach last, so a game table could win over the card in front of somebody.
+- On a phone, Back closes what is open over the map, such as the chat, before it leaves the game.
+- Names in a crowd stand above each other instead of over each other.
+- Whoever a game's server sends in with `POST /walk-ons` no longer has Report, Follow and Block voice in their
+  menu, like the townspeople. The rows a game adds stay, and its pages get the same `uuid` as before. They no
+  longer light up a pitch-dark room either.
+- "Inbox" looks like a button. The staff's list of calls says "Nobody has called a Guide" instead of "Nobody is
+  waiting", and the Weather screen no longer says anything about rolls.
+- The new knocking, and which thing Space picks, are in the scripts that are written into each map. **A town gets
+  them when its maps are built or released again.** Until then it works as before. No table changed for any of this.
 
 ## [0.1.7] - 2026-12-27
 

@@ -31,7 +31,7 @@ export const papersScript = (bag: RoomScreen | undefined): string => `
   let deskTip;
   const notePaper = (message) => {
     if (paperNote) paperNote.remove();
-    const note = (paperNote = WA.ui.displayActionMessage({ message, callback: () => {} }));
+    const note = (paperNote = WA.ui.displayActionMessage({ message, isNote: true, callback: () => {} }));
     setTimeout(() => note.remove(), PAPER_NOTE_MS);
   };
   const askPapers = async (path, body) => {
@@ -87,6 +87,7 @@ export const papersScript = (bag: RoomScreen | undefined): string => `
     const greet = () => {
       paperPrompt = WA.ui.displayActionMessage({
         message: "Press SPACE or touch here to look at " + what,
+        at: { x: first.x, y: first.y },
         callback: () => {
           openLeft("Papers", pile.length > 1 ? "/papers#pile=" + key : "/papers#found=" + key);
           if (nearPaper === key) greet();
@@ -208,6 +209,7 @@ export const papersScript = (bag: RoomScreen | undefined): string => `
       const greet = () => {
         counter = WA.ui.displayActionMessage({
           message: "Press SPACE or touch here to use the Post Office",
+          area: name,
           callback: () => {
             openLeft("Post Office", "/papers#post");
             greet();

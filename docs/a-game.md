@@ -174,6 +174,24 @@ await fetch(new URL("/look-again", config.gameAdmin?.httpUrl), {
 `room` is the room's address, as players have it. The answer is 202, and it comes before the room is read. A
 room nobody has been in is left alone. If this fails, the change still shows within 20 seconds.
 
+### What Space does
+
+Several things can be in reach at once. One button shows, and Space does what it says: the nearest of them, or
+the newest where a script doesn't say where it is. A page or script that offers something with
+`WA.ui.displayActionMessage` can say, beside `message` and `callback`:
+
+- `at`: where it is, such as `{ x: 320, y: 96 }`. Or `area`: the name of the area it is in.
+- `turn`: `"first"` for what can't wait, `"last"` for what only shows when nothing else does, and `"everywhere"`
+  for what can be done all over a room. Without one it is `"usual"`.
+- `isNote: true`: it only tells something. It shows as text, not as a button.
+
+None is needed. Without them the newest shows, as before.
+
+### People your server sends in
+
+Whoever comes in through `POST /walk-ons` can be pressed, and has the rows your pages add, but not Report, Follow
+and Block voice. Your pages get the `uuid` your server sent.
+
 ## Services, settings and sign-in of its own
 
 Never change the engine's Compose file or its sign-in. Add to them from the game's folder:

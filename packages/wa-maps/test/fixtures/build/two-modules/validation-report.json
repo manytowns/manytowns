@@ -1,9 +1,9 @@
 {
   "schemaVersion": "validation-report@1",
   "status": "pass",
-  "inputSnapshotHash": "1f9503cad20b6b697f2f9d74a888d16117352bf02598d5d9daae2dcd6fff4b5e",
-  "contentHash": "fbcb9d17da74688a85f6636c7fcebbb9e5ddf449122674d91ad4de18f889df90",
-  "generatorVersion": "0.0.1+git.71a183be5234",
+  "inputSnapshotHash": "9389703ed7278b602c91cf2bea78950a6bdc64ef87babe23a6c43513a080855b",
+  "contentHash": "e2296f9d30373bfe9264bfae66eeaaf93aef8e527876070aef6037980951ffea",
+  "generatorVersion": "0.0.1+git.db29204bac87",
   "workAdventureVersion": "1.32.5",
   "summary": { "passed": 406, "failed": 0, "warnings": 0, "exemptedWarnings": 0 },
   "checks": [
@@ -36,7 +36,7 @@
       "message": "Artifact length and SHA-256 were computed from exact bytes",
       "evidence": {
         "role": "metadata",
-        "sha256": "666caff3483b539eb044eca2f8f74833c7de01245c5a158103c79a9c72278b4f",
+        "sha256": "927c461af1c0cf2c0b04acc8d48334a6261ef697ecec96c22cefca167bf4072f",
         "byteLength": 58944
       },
       "exemptionId": null
@@ -53,7 +53,7 @@
       "message": "Artifact length and SHA-256 were computed from exact bytes",
       "evidence": {
         "role": "input-snapshot",
-        "sha256": "279a4078c0e9a8b0558cc61ae473ca54d7ef0ab24d70264bf14425c8b1c3ec72",
+        "sha256": "1572570ea3140bf1cdac9c406033e8643876851f8c5b9ca985f9fa5fc46d3e62",
         "byteLength": 14888
       },
       "exemptionId": null
@@ -1321,7 +1321,7 @@
       "message": "Artifact length and SHA-256 were computed from exact bytes",
       "evidence": {
         "role": "input-snapshot",
-        "sha256": "84059b9f58641ddb96c5db39c6283e280f645d634f125db83bce6a68c9e88dc3",
+        "sha256": "8c075b07d436bca1b937daf0b4aad233a1e995a23b4d953697673e12d49da131",
         "byteLength": 4796
       },
       "exemptionId": null
@@ -1338,8 +1338,8 @@
       "message": "Artifact length and SHA-256 were computed from exact bytes",
       "evidence": {
         "role": "script",
-        "sha256": "28bcc2e62cb303ffd58510ad7d0aff9d58762a30d9db5c73276b8faedb6cd26d",
-        "byteLength": 4841
+        "sha256": "2bc4f41576f2ec620ed83130e8c3b7a900a1ef865636e12d0d9278789074964a",
+        "byteLength": 4917
       },
       "exemptionId": null
     },
@@ -11229,11 +11229,11 @@
         "emittedArtifact": {
           "path": "lobby/module-lobby.js",
           "role": "script",
-          "sha256": "28bcc2e62cb303ffd58510ad7d0aff9d58762a30d9db5c73276b8faedb6cd26d",
-          "byteLength": 4841
+          "sha256": "2bc4f41576f2ec620ed83130e8c3b7a900a1ef865636e12d0d9278789074964a",
+          "byteLength": 4917
         },
-        "scriptSha256": "28bcc2e62cb303ffd58510ad7d0aff9d58762a30d9db5c73276b8faedb6cd26d",
-        "scriptByteLength": 4841,
+        "scriptSha256": "2bc4f41576f2ec620ed83130e8c3b7a900a1ef865636e12d0d9278789074964a",
+        "scriptByteLength": 4917,
         "doorCount": 2
       },
       "exemptionId": null

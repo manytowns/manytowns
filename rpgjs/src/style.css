@@ -197,6 +197,11 @@ button:active:not(:disabled) {
   color: var(--on-bubble);
   overflow-wrap: anywhere;
 }
+/* What somebody says lies over the names of others, however close they stand. */
+#tags p {
+  position: relative;
+  z-index: 1;
+}
 #tags video {
   width: 112px;
   height: 63px;
@@ -263,7 +268,8 @@ button:active:not(:disabled) {
 }
 #mic path,
 :is(#bar, #menu) button:not(#mic) svg,
-#lantern svg {
+#lantern svg,
+#inbox-open svg {
   fill: none;
   stroke: currentColor;
   stroke-width: 2;
@@ -332,8 +338,26 @@ button:active:not(:disabled) {
   background: var(--panel);
 }
 /* A name, which reads best in the letters of the names on the map. */
+#person header {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 6px;
+}
+#person-close {
+  flex: none;
+  width: 44px;
+  margin: -4px -4px 0 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 22px;
+}
 #person h2 {
-  padding: 0 4px 6px;
+  min-width: 0;
+  padding: 6px 4px 0;
+  overflow-wrap: anywhere;
   font: 700 16px/1.4 var(--font-body);
 }
 #person-actions,
@@ -655,6 +679,14 @@ button:active:not(:disabled) {
   padding: 10px 16px;
   border-color: var(--accent);
 }
+/* It only tells them something. */
+#prompt.note {
+  border-color: var(--edge);
+  cursor: default;
+}
+#prompt.note:active {
+  transform: none;
+}
 /* Over everything else on the map: nothing but the spot is asked for now. */
 #placing {
   position: absolute;
@@ -741,14 +773,23 @@ button:active:not(:disabled) {
   border: 0;
   border-radius: 0;
 }
-#inbox-open {
-  position: relative;
+/* With an edge and a picture, or it reads as the name of whatever is under it. */
+#side-top #inbox-open {
   flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 4px;
+  border: 1px solid var(--edge);
+  border-radius: var(--radius);
+}
+#inbox-open svg {
+  width: 20px;
+  height: 20px;
 }
 #inbox-open .dot {
   display: inline-block;
   min-width: 20px;
-  margin-left: 8px;
   padding: 0 5px;
   border-radius: 10px;
   background: var(--accent);
@@ -894,6 +935,22 @@ dialog::backdrop {
 #modal-page {
   flex: 1;
   min-height: 0;
+}
+iframe.unreached {
+  visibility: hidden;
+}
+/* The two places a page fills have words where it would be. */
+:is(#modal-page, #side-page) .unreached {
+  display: none;
+}
+.no-page {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 12px;
+  height: 100%;
+  padding: 24px;
+  text-align: center;
 }
 #settings-open {
   order: 1;
