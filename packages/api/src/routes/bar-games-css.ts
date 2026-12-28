@@ -46,6 +46,9 @@ export const BAR_GAMES_CSS = `
   #me .aiming{min-height:24px;padding:2px 0;color:var(--dim)}
   #me #aiming{display:inline;font:400 18px/1.2 var(--heading);color:var(--amber-hover)}
   .bout{flex:1;display:grid;grid-template-columns:minmax(136px,1fr) minmax(0,460px) minmax(136px,1fr);align-items:center;gap:8px;padding:8px 12px}
+  /* Before it starts there is no table between them yet. */
+  .bout:not(:has(#arms)){display:flex;justify-content:center}
+  .bout:not(:has(#arms)) .side{flex:0 1 200px}
   .side{display:grid;justify-items:center;text-align:center;gap:3px;min-width:0}
   .side.out{opacity:.55}
   .side b{max-width:100%;overflow-wrap:anywhere}
