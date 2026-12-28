@@ -118,7 +118,9 @@ export function registerGameTableRoutes(
 
   onPost("/chat/game-table/start", async (player, place, body) => {
     const kind = gameKind(String(body.game));
-    if (!kind) throw new TableError("There's no such game.");
+    if (!kind || !tables.games.includes(kind.id)) {
+      throw new TableError("Nobody plays that here.");
+    }
     const stakes = parseStakes(body.stakes);
     if (!stakes) {
       throw new TableError(`Say what you're playing for in ${STAKES_TEXT_MAX} characters.`);

@@ -58,6 +58,19 @@ Towns start at the real time of day. `startHour: "22:00"` has them all start at 
 until staff pick another hour or the real time on the lights page. What they picked is kept, and a map that names an
 hour of its own keeps that.
 
+### Which games are at the tables
+
+People can start any of the engine's games at a table. To offer only some, list them by id in `town.ts`:
+
+```ts
+tables: { games: ["mancala", "liars-dice", "farkle"] },
+```
+
+The ids are `draw-poker`, `holdem`, `twenty-one`, `farkle`, `liars-dice`, `crown-and-anchor`, `chess`, `checkers`,
+`four-in-a-row` and `mancala`. With a list, games that come with a later version stay off until you add them. A
+game that is being played when you take it off the list can be finished. The server doesn't start with an id it
+doesn't know, or with an empty list.
+
 ## Characters
 
 People choose a look from the library's parts. A game can add heads, skins, builds and more of its own, and say

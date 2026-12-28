@@ -4,6 +4,13 @@ What changed for people who play or run a game, newest first.
 
 ## [0.1.13] - 2026-12-28
 
+### Added
+
+- **A game can choose which games its tables offer**, with a list of ids in `tables.games`. People only see those, and
+  the server starts no others. A table where another one is being played can finish it. With a list, games that come
+  with a later version stay off until they are on it. Without one, people can play all of them, as before. See "Which
+  games are at the tables" in `docs/a-game.md`.
+
 ### Changed
 
 - **To update:** a game has to change nothing. The database stays as it is, and no map has to be built again.

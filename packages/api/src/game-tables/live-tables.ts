@@ -21,7 +21,7 @@ import {
   type ShownCharacter,
 } from "../character-selection.ts";
 import type { Debt, GameTableView, Slip, Stakes } from "../chat/rp-game-table.ts";
-import { PLAIN_SETUP, titleOf, type GameId, type Setup } from "../chat/rp-table-games.ts";
+import { gamesOf, PLAIN_SETUP, titleOf, type GameId, type Setup } from "../chat/rp-table-games.ts";
 import type { ApiConfig } from "../config.ts";
 import type { GameParts } from "../game/game.ts";
 import { getCatalog } from "../lpc-catalog.ts";
@@ -135,6 +135,7 @@ export function createLiveTables(
   { tables: rules = {}, openSite }: Pick<GameParts, "tables" | "openSite"> = {},
   now: () => Date = () => new Date(),
 ) {
+  const games = gamesOf(rules);
   /** When anybody playing at a table last looked at it. Only kept on an open site. */
   const lookedAt = new Map<string, number>();
 
@@ -342,7 +343,7 @@ export function createLiveTables(
         lastSlip(place, player.id),
         rules.purse?.name() ?? null,
       ]);
-      return { table: null, last, currency };
+      return { games, table: null, last, currency };
     }
     const game = TABLE_GAMES[table.game]!;
     const setup = setupOf(table);
@@ -353,6 +354,7 @@ export function createLiveTables(
     // Computer players have no character, so the screen gives them a face.
     const faces = setup.computers > 0 ? readyMadeFaces(config.publicMapStorageUrl) : [];
     return {
+      games,
       table: {
         id: table.id,
         title: titleOf(table.game),
@@ -423,6 +425,7 @@ export function createLiveTables(
   }
 
   return {
+    games,
     look,
     readPurse,
 

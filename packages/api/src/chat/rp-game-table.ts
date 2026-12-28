@@ -122,6 +122,8 @@ export interface PokerView {
 export type GameView = PokerView | BoardView | FarkleView | TwentyOneView | LiarsView | AnchorView;
 
 export interface GameTableView {
+  /** What can be started here. */
+  games: GameId[];
   table: {
     id: string;
     game: string;
@@ -682,6 +684,7 @@ function drawNew(): HTMLElement {
   const last = view?.last && isWorthShowing(view.last) ? view.last : null;
   return drawStart({
     chosen,
+    games: view?.games ?? [],
     currency,
     purse,
     note,

@@ -87,6 +87,8 @@ export function whatToSend(
 
 export interface StartPage {
   chosen: Chosen;
+  /** What can be started here. */
+  games: readonly GameId[];
   /** What local currency is called at the game that is on; null where there is none. */
   currency: string | null;
   /** Local currency in the bag, once known, or the line that says why not. */
@@ -107,6 +109,10 @@ function drawIcon(id: GameId): Node {
 
 export function drawStart(page: StartPage): HTMLElement {
   const { chosen } = page;
+  if (!page.games.includes(chosen.game)) {
+    chosen.game = page.games[0] ?? chosen.game;
+    if (chosen.worth === "currency" && !gameKind(chosen.game)!.forCurrency) chosen.worth = "fun";
+  }
   const kind = gameKind(chosen.game)!;
   const setup = setupOf(chosen, kind.id);
   const isTwo = kind.mostComputers === 1;
@@ -150,8 +156,9 @@ export function drawStart(page: StartPage): HTMLElement {
     return el("div", "opt", title, answers);
   };
 
-  const games = GAMES.flatMap(({ id, group, about }, i) => [
-    ...(GAMES[i - 1]?.group === group ? [] : [el("h3", "", group)]),
+  const listed = GAMES.filter(({ id }) => page.games.includes(id));
+  const games = listed.flatMap(({ id, group, about }, i) => [
+    ...(listed[i - 1]?.group === group ? [] : [el("h3", "", group)]),
     el(
       "label",
       "",

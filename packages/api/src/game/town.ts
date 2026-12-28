@@ -1,6 +1,6 @@
 /** Join part 2. Doors, papers, tables, NPCs, and what is going on in a room. */
 import type { Db, schema } from "@manytowns/db";
-import type { BendWords } from "../chat/rp-table-games.ts";
+import type { BendWords, GameId } from "../chat/rp-table-games.ts";
 import type { DoorOpener } from "../doors.ts";
 import type { Session } from "./game.ts";
 
@@ -140,6 +140,11 @@ export interface TownRules {
   whyNotAct?(playerId: string): Promise<string | null>;
   /** At a game table. Default: people play for fun, or for whatever they agree on. */
   tables?: {
+    /**
+     * The games people can start, by id, such as `["mancala", "liars-dice"]`. With a list, games
+     * that come with a later version stay off until they are on it. Default: all of them.
+     */
+    games?: readonly GameId[];
     /** Money to play for, by the coin. */
     purse?: {
       /** What it is called now; null while there is none to play for. */

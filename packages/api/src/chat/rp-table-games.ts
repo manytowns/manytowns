@@ -293,6 +293,17 @@ export const GAMES: readonly GameKind[] = [
 
 export const gameKind = (id: string): GameKind | undefined => GAMES.find((one) => one.id === id);
 
+/**
+ * The games people can start here: those a game lists (`tables.games`), or all of them. A mistake
+ * in the list stops the server, so that nobody finds out at a table.
+ */
+export function gamesOf({ games }: { games?: readonly GameId[] }): GameId[] {
+  const unknown = games?.find((id) => !gameKind(id));
+  if (unknown !== undefined) throw new Error(`tables.games has "${unknown}", which is no game.`);
+  if (games?.length === 0) throw new Error("tables.games is empty. List at least one game.");
+  return GAMES.filter(({ id }) => !games || games.includes(id)).map(({ id }) => id);
+}
+
 /** What a game is called here: a look can give it another name. */
 export const titleOf = (id: string): string => named(id, gameKind(id)?.title ?? id);
 
