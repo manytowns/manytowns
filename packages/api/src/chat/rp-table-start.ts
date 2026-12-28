@@ -34,6 +34,12 @@ const ICONS: Record<GameId, string> = {
     '<circle cx="14" cy="18" r="11"/><circle cx="14" cy="18" r="6"/><circle class="full" cx="14" cy="18" r="2"/><path d="M14 18L25 7M22 6l1 4 4 1 3-4-4-1-1-4z"/>',
   "arm-wrestling":
     '<path d="M3 28h26M6 27l9-14M26 27l-9-14"/><rect class="over" x="11" y="5" width="10" height="10" rx="3"/><path d="M14 9h7M14 12h7"/>',
+  roulette:
+    '<circle cx="16" cy="16" r="12.500"/><circle cx="16" cy="16" r="6.500"/><path d="M16 3.500v6M16 22.500v6M3.500 16h6M22.500 16h6"/><circle class="full" cx="21.500" cy="8.500" r="2"/>',
+  slots:
+    '<rect x="4" y="6" width="21" height="20" rx="3"/><path d="M11 11v10M18 11v10M4 11h21M4 21h21M25 17h3.500V8"/><circle class="full" cx="28.500" cy="7" r="2"/>',
+  raffle:
+    '<path d="M4 9h24v5a2.500 2.500 0 0 0 0 5v5H4v-5a2.500 2.500 0 0 0 0-5z"/><path d="M20 9v3M20 15v3M20 21v3M9 14h6M9 19h4"/>',
   chess:
     '<path d="M10 26h13M11 26c0-6 6-7 6-11-3 0-4 3-6.500 3-2 0-3-2-2-4 2-3 3-6 7-7.500L17 4l3 3c5 2 6 10 2 19"/>',
   checkers:
@@ -56,7 +62,12 @@ export interface Chosen {
 }
 
 export const setupOf = ({ setups, isAlone }: Chosen, id: GameId): Setup =>
-  (setups[id] ??= { rules: {}, computers: isAlone ? 1 : 0, hard: false, each: 0 });
+  (setups[id] ??= {
+    rules: {},
+    computers: isAlone ? Math.min(1, gameKind(id)!.mostComputers) : 0,
+    hard: false,
+    each: 0,
+  });
 
 /** Some rules need a house to play against. */
 const isOffered = (
@@ -64,9 +75,12 @@ const isOffered = (
   { worth, hasHouse }: Pick<Chosen, "worth" | "hasHouse">,
   key: string,
 ): boolean =>
-  worth === "fun" ||
-  (worth === "currency" && hasHouse === true) ||
-  !rules.find((rule) => rule.key === key)?.needsHouse;
+  rules.some(
+    (rule) =>
+      rule.key === key &&
+      (!rule.onlyForCurrency || worth === "currency") &&
+      (!rule.needsHouse || worth === "fun" || (worth === "currency" && hasHouse === true)),
+  );
 
 /** What is sent to the server, or the line that says what is still missing. */
 export function whatToSend(
@@ -79,11 +93,12 @@ export function whatToSend(
   const setup = setupOf(chosen, game);
   const text = words.trim();
   if (worth === "own" && !text) {
+    if (kind.words) return kind.words.missing;
     return kind.chips ? "Write what you're playing for." : "Write what the loser owes.";
   }
   const isPaying = worth === "currency" && !kind.chips;
   if (isPaying && !(/^\d+$/u.test(each) && Number(each) > 0 && Number(each) <= EACH_MAX)) {
-    return "Say how much each loser pays, in whole currency.";
+    return kind.words?.eachMissing ?? "Say how much each loser pays, in whole currency.";
   }
   return {
     game,
@@ -220,11 +235,21 @@ export function drawStart(page: StartPage): HTMLElement {
   const each = el("input");
   Object.assign(each, { id: "each", type: "number", min: "1", max: String(most) });
   each.setAttribute("value", String(Math.min(2, most)));
-  each.setAttribute("aria-label", "Local currency from each loser");
+  each.setAttribute(
+    "aria-label",
+    `Local currency ${kind.words ? "for a ticket" : "from each loser"}`,
+  );
   const words = el("input");
   Object.assign(words, { id: "words", type: "text", maxLength: STAKES_TEXT_MAX });
-  words.placeholder = kind.chips ? "A night on watch for whoever loses most" : "A round of drinks";
-  words.setAttribute("aria-label", kind.chips ? "What you're playing for" : "What the loser owes");
+  words.placeholder = kind.words
+    ? kind.words.example
+    : kind.chips
+      ? "A night on watch for whoever loses most"
+      : "A round of drinks";
+  words.setAttribute(
+    "aria-label",
+    kind.words ? "The prize" : kind.chips ? "What you're playing for" : "What the loser owes",
+  );
   // What was wrong is being put right.
   const mended = () => page.note && page.changed();
   for (const field of [each, words]) field.addEventListener("input", mended);
@@ -234,11 +259,13 @@ export function drawStart(page: StartPage): HTMLElement {
     el(
       "legend",
       "",
-      kind.chips
-        ? "What is a chip worth?"
-        : isTwo
-          ? "What does the loser owe?"
-          : "What does everybody else owe the winner?",
+      kind.words
+        ? kind.words.ask
+        : kind.chips
+          ? "What is a chip worth?"
+          : isTwo
+            ? "What does the loser owe?"
+            : "What does everybody else owe the winner?",
     ),
     ...(house.stakes.includes("fun") ? [worth("fun", "Nothing, just for fun")] : []),
     ...(house.stakes.includes("currency") &&
@@ -248,7 +275,15 @@ export function drawStart(page: StartPage): HTMLElement {
       ? [worth("currency", `Local currency (${page.currency})`, el("small", "", currency.trim()))]
       : []),
     ...(chosen.worth === "currency" && !kind.chips
-      ? [el("label", "each", each, `from each loser${house.most ? `, ${most} at most` : ""}`)]
+      ? [
+          el(
+            "label",
+            "each",
+            each,
+            house.most ? `${most} at most, ` : "",
+            kind.words?.each ?? "from each loser",
+          ),
+        ]
       : []),
     ...(house.stakes.includes("own") && !kind.isAgainstHouse
       ? [worth("own", "Something you name")]
@@ -285,8 +320,8 @@ export function drawStart(page: StartPage): HTMLElement {
       : [el("p", "quiet", "They only play for fun.")]),
   );
 
-  const offered = kind.rules.filter(({ key }) => isOffered(kind, chosen, key));
-  const rules = offered.map(({ key, label, about, of, names, usual }) => {
+  const picks = kind.rules.filter(({ key }) => isOffered(kind, chosen, key));
+  const rules = picks.map(({ key, label, about, of, names, usual }) => {
     const value = setup.rules[key] ?? usual;
     if (names) {
       const options = [true, false].map((on) => [on, names[Number(on)]!] as const);
@@ -333,7 +368,7 @@ export function drawStart(page: StartPage): HTMLElement {
         "div",
         "",
         stakes,
-        computers,
+        ...(kind.mostComputers > 0 ? [computers] : []),
         el("fieldset", "", el("legend", "", "House rules"), ...rules),
       ),
     ),

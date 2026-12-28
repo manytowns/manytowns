@@ -68,24 +68,27 @@ The engine draws the cards, boards, pieces and dice itself. A game can bring any
 `table/`, a `.png` or `.webp` with one of these names. Whatever is missing stays as it is, so one card back is
 enough to begin with.
 
-| Name                                                | What it is                                                                                                                                                                  |
-| --------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `card-back`                                         | The back of every card, 5 wide by 7 high.                                                                                                                                   |
-| `suit-spades` and so on                             | The sign of a suit: `spades`, `hearts`, `diamonds`, `clubs`.                                                                                                                |
-| `card-king-hearts`, `card-king`                     | The face of one card, or of that rank in every suit: `2` to `10`, `jack`, `queen`, `king`, `ace`.                                                                           |
-| `die-1` to `die-6`                                  | A side of a die.                                                                                                                                                            |
-| `symbol-crown` and so on                            | The dice of crown and anchor: `crown`, `anchor`, `heart`, `diamond`, `spade`, `club`.                                                                                       |
-| `board-chess`, `board-checkers`                     | The board, 8 squares by 8, with the light square at the top left.                                                                                                           |
-| `board-four-in-a-row`                               | 7 holes wide by 6 high.                                                                                                                                                     |
-| `board-mancala`                                     | 8 wide by 3 high: a store at each end, and two rows of six pits between them.                                                                                               |
-| `board-darts`                                       | 242 wide by 242 high, with the 20 at the top and the middle in the middle. The rings end this far from the middle: 5.5, 13, 54, 64, 90 and 100. The numbers go around them. |
-| `piece-chess-white-king` and so on                  | `white` or `black`, and `pawn`, `knight`, `bishop`, `rook`, `queen` or `king`.                                                                                              |
-| `piece-checkers-white`, `piece-checkers-white-king` | `white` or `red`.                                                                                                                                                           |
-| `piece-four-in-a-row-white`                         | `white` or `red`.                                                                                                                                                           |
-| `stone`                                             | A stone in mancala.                                                                                                                                                         |
+| Name                                                | What it is                                                                                        |
+| --------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| `card-back`                                         | The back of every card, 5 wide by 7 high.                                                         |
+| `suit-spades` and so on                             | The sign of a suit: `spades`, `hearts`, `diamonds`, `clubs`.                                      |
+| `card-king-hearts`, `card-king`                     | The face of one card, or of that rank in every suit: `2` to `10`, `jack`, `queen`, `king`, `ace`. |
+| `die-1` to `die-6`                                  | A side of a die.                                                                                  |
+| `symbol-crown` and so on                            | The dice of crown and anchor: `crown`, `anchor`, `heart`, `diamond`, `spade`, `club`.             |
+| `reel-cherry` and so on                             | The reels of the slot machines: `cherry`, `lemon`, `clover`, `bell`, `star`, `seven`.             |
+| `board-chess`, `board-checkers`                     | The board, 8 squares by 8, with the light square at the top left.                                 |
+| `board-four-in-a-row`                               | 7 holes wide by 6 high.                                                                           |
+| `board-mancala`                                     | 8 wide by 3 high: a store at each end, and two rows of six pits between them.                     |
+| `board-darts`                                       | As wide as high, with the 20 at the top. See below.                                               |
+| `piece-chess-white-king` and so on                  | `white` or `black`, and `pawn`, `knight`, `bishop`, `rook`, `queen` or `king`.                    |
+| `piece-checkers-white`, `piece-checkers-white-king` | `white` or `red`.                                                                                 |
+| `piece-four-in-a-row-white`                         | `white` or `red`.                                                                                 |
+| `stone`                                             | A stone in mancala.                                                                               |
 
 The rank and the suit stay in the corner of every card, so that any deck can be read. Leave the top left of a
 card's face quiet. The two sides of a board game have to be told apart without their color.
+
+On a dartboard 242 wide, the rings end 5.5, 13, 54, 64, 90 and 100 from the middle, and the numbers go around them.
 
 `theme.json` can give the suits, the symbols and the games other names, and say that the pictures are pixel art:
 
@@ -98,8 +101,8 @@ card's face quiet. The two sides of a board game have to be told apart without t
 }
 ```
 
-The games are `draw-poker`, `holdem`, `twenty-one`, `farkle`, `liars-dice`, `crown-and-anchor`, `chess`,
-`checkers`, `four-in-a-row`, `mancala`, `darts` and `arm-wrestling`. Suits and symbols are written small, as in "king of roses".
+The games are `draw-poker`, `holdem`, `twenty-one`, `farkle`, `liars-dice`, `crown-and-anchor`, `roulette`,
+`slots`, `raffle`, `chess`, `checkers`, `four-in-a-row`, `mancala`, `darts` and `arm-wrestling`. Suits and symbols are written small, as in "king of roses".
 
 The colors `felt`, `feltEdge`, `card`, `cardInk`, `cardRed`, `boardLight`, `boardDark` and `boardEdge` belong to
 `screens`.

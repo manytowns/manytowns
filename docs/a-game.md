@@ -89,6 +89,29 @@ Towns start at the real time of day. `startHour: "22:00"` has them all start at 
 until staff pick another hour or the real time on the lights page. What they picked is kept, and a map that names an
 hour of its own keeps that.
 
+### Which games are at the tables
+
+People can start any of the engine's games at a table, except roulette and the slot machines. To choose which, list
+them by id in `town.ts`:
+
+```ts
+tables: { games: ["mancala", "liars-dice", "raffle"] },
+```
+
+The ids are `draw-poker`, `holdem`, `twenty-one`, `farkle`, `liars-dice`, `crown-and-anchor`, `roulette`, `slots`,
+`raffle`, `darts`, `arm-wrestling`, `chess`, `checkers`, `four-in-a-row` and `mancala`. With a list, games that come with a later version stay
+off until you add them. A game that is being played when you take it off the list can be finished. The server doesn't
+start with an id it doesn't know, or with an empty list.
+
+Everything at the tables is pretend. Never sell chips, tickets or the currency they stand for, and never let
+anybody turn a win into money or something worth money. With real money on either side it can be gambling by
+law. Also without any money, a game where people can play at roulette or a slot machine is rated for adults in some
+countries, such as Australia, and app stores ask about it. If children play your game, keep
+these two off the list.
+
+The odds are part of the house rules, and everybody reads them before they sit down: how many zeros the wheel
+has, and how much a slot machine pays back in the long run.
+
 ## Characters
 
 People choose a look from the library's parts. A game can add heads, skins, builds and more of its own, and say

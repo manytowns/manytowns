@@ -16,7 +16,7 @@ import {
   type BoardGameId,
   type BoardView,
 } from "./rp-board-game.ts";
-import { anchorClock, anchorHow, drawAnchor, type AnchorView } from "./rp-crown-and-anchor.ts";
+import { anchorHow, drawAnchor, type AnchorView } from "./rp-crown-and-anchor.ts";
 import { dartsClock, dartsHow, drawDarts, type DartsView } from "./rp-darts.ts";
 import {
   drawFarkle,
@@ -26,6 +26,10 @@ import {
   onlyChoice,
   type FarkleView,
 } from "./rp-farkle.ts";
+import { drawRaffle, raffleHow, type RaffleView } from "./rp-raffle.ts";
+import { drawRoulette, rouletteHow, type RouletteView } from "./rp-roulette.ts";
+import { drawPays, drawSlots, slotsHow, spinLeft, type SlotsView } from "./rp-slots.ts";
+import { bankClock } from "./rp-bank-game.ts";
 import { drawLiars, liarsClock, liarsHow, type LiarsView } from "./rp-liars-dice.ts";
 import { amount, cardName, drawCard } from "./rp-playing-cards.ts";
 import {
@@ -41,7 +45,6 @@ import {
 } from "./rp-screen.ts";
 import {
   gameKind,
-  GAMES,
   houseLine,
   ruleOf,
   type TableHouse,
@@ -134,7 +137,17 @@ export interface PokerView {
 }
 
 export type GameView =
-  PokerView | BoardView | FarkleView | TwentyOneView | LiarsView | AnchorView | DartsView | ArmView;
+  | PokerView
+  | BoardView
+  | FarkleView
+  | TwentyOneView
+  | LiarsView
+  | AnchorView
+  | RouletteView
+  | SlotsView
+  | RaffleView
+  | DartsView
+  | ArmView;
 
 export interface GameTableView {
   table: {
@@ -174,6 +187,8 @@ export interface GameTableView {
   /** What staff set for this table, and the games that leaves. */
   house: TableHouse;
   games: GameId[];
+  /** What the town has, whatever staff set for this table. */
+  town: GameId[];
   isStaff: boolean;
   tournaments: TournamentView[];
   /** The matches the reader has to play. */
@@ -204,6 +219,9 @@ const PHASES = {
 export function stakesLine({ kind, text, each }: Stakes, game = "draw-poker"): string {
   if (kind === "fun") return "Just for fun";
   const played = gameKind(game);
+  if (played?.words) {
+    return kind === "currency" ? played.words.currency(each ?? 0) : played.words.own(text ?? "");
+  }
   if (kind === "currency") {
     return each
       ? `Everybody else pays the winner ${each} local currency`
@@ -387,11 +405,12 @@ const area =
 let view: GameTableView | undefined;
 let picked: number[] = [];
 let note = "";
+let stopping: ReturnType<typeof setTimeout> | undefined;
 let slip: Slip | null = null;
 /** Another page over the table: the tournaments, or what staff set for the table. */
 let page: null | "tournaments" | "house" = null;
 /** Opened away from a table, there are only the tournaments. */
-let cups: Pick<GameTableView, "tournaments" | "mine" | "isStaff"> | undefined;
+let cups: Pick<GameTableView, "tournaments" | "mine" | "isStaff" | "town"> | undefined;
 let isMaking = false;
 let felt: Felt = "plain";
 let sending = false;
@@ -531,6 +550,19 @@ function drawMine(game: PokerView): HTMLElement {
 
 type Table = NonNullable<GameTableView["table"]>;
 
+/** What the log said when nothing turned; undefined before the first look. */
+let toldBefore: string[] | undefined;
+
+/** How many lines at the end of a log weren't in it before. Old lines may have dropped off. */
+export function newLines(before: readonly string[], now: readonly string[]): number {
+  for (let fresh = 0; fresh < now.length; fresh += 1) {
+    const kept = now.slice(0, now.length - fresh);
+    if (kept.length <= before.length && kept.every((one, i) => one === before.at(i - kept.length)))
+      return fresh;
+  }
+  return now.length;
+}
+
 function drawTable(table: Table): HTMLElement {
   const { view: game } = table;
   const log = el(
@@ -540,6 +572,13 @@ function drawTable(table: Table): HTMLElement {
   );
   log.id = "log";
   const [felt, top, more] = drawGame(table);
+  // The log keeps quiet about a wheel or a reel until it has stopped.
+  const told = game.log.map(({ who, text }) => `${who} ${text}`);
+  if (felt.classList.contains("spins") && toldBefore) {
+    for (const line of [...log.children].slice(told.length - newLines(toldBefore, told))) {
+      line.classList.add("late");
+    }
+  } else toldBefore = told;
   const all = el(
     "div",
     "",
@@ -556,6 +595,7 @@ function drawTable(table: Table): HTMLElement {
     ),
   );
   all.id = "table";
+  all.style.setProperty("--gone", felt.style.getPropertyValue("--gone") || "0ms");
   return all;
 }
 
@@ -662,6 +702,22 @@ function drawGame(table: Table): [felt: HTMLElement, top: HTMLElement[], more: H
   if (game.kind === "arm-wrestling") {
     const felt = drawArms(game, { mode, stakes, rules }, note, { ...page, push: sendPush });
     return [felt, [], [...stands, drawHow(armHow(rules, stakes))]];
+  }
+  if (game.kind === "roulette") {
+    const felt = drawRoulette(game, { picked, stakes, rules }, note, page);
+    holdDeal(felt);
+    return [felt, [], [...stands, drawHow(rouletteHow(rules))]];
+  }
+  if (game.kind === "slots") {
+    const felt = drawSlots(game, { rules, stakes }, note, page);
+    // The buttons come back when the reels have stopped.
+    clearTimeout(stopping);
+    if (spinLeft() > 0) stopping = setTimeout(() => redraw(render), spinLeft() + 20);
+    return [felt, [], [...stands, drawPays(rules), drawHow(slotsHow(rules))]];
+  }
+  if (game.kind === "raffle") {
+    const felt = drawRaffle(game, { mode, stakes, rules }, note, page);
+    return [felt, [], [...stands, drawHow(raffleHow(rules, stakes))]];
   }
   const felt = drawFarkle(game, { picked, mode, bend, stakes, rules }, note, page);
   const how = drawHow(farkleHow(rules, stakes, bend));
@@ -837,7 +893,7 @@ function drawNew(): HTMLElement {
 function drawPage(): HTMLElement {
   if (page === "house" && view) {
     return drawHouse({
-      ...{ house: view.house, currency: view.currency, felt, note },
+      ...{ house: view.house, town: view.town, currency: view.currency, felt, note },
       pickFelt(next) {
         felt = next;
         document.body.dataset.felt = next;
@@ -848,7 +904,7 @@ function drawPage(): HTMLElement {
   }
   return drawTournaments({
     ...(cups ?? view!),
-    ...{ games: GAMES.map(({ id }) => id), note, isMaking },
+    ...{ games: (cups ?? view!).town, note, isMaking },
     make(on) {
       isMaking = on;
       note = "";
@@ -954,6 +1010,7 @@ function render(): void {
         ".acts .main:enabled",
         "#thrown button",
         "#hands button",
+        "#cloth button:enabled",
         "#board.mancala button",
         ".acts button:enabled",
       ];
@@ -977,7 +1034,7 @@ function tick(): void {
   } else if (game.kind === "farkle") farkleClock(game, left);
   else if (game.kind === "twenty-one") twentyOneClock(game, left);
   else if (game.kind === "liars-dice") liarsClock(game, left);
-  else if (game.kind === "crown-and-anchor") anchorClock(game, left);
+  else if (game.kind === "crown-and-anchor" || game.kind === "roulette") bankClock(game, left);
   else if (game.kind === "darts") dartsClock(game, left);
   else if (game.kind === "arm-wrestling") return;
   // Nobody needs a clock ticking over a chess board until it is nearly out.
@@ -1002,7 +1059,8 @@ const isBetweenHands = (game: GameView | undefined): boolean =>
     ? game.phase === "shown"
     : (game?.kind === "poker" ||
         game?.kind === "twenty-one" ||
-        game?.kind === "crown-and-anchor") &&
+        game?.kind === "crown-and-anchor" ||
+        game?.kind === "roulette") &&
       game.phase === "between";
 
 /** What can change without a move at the table. */
@@ -1224,7 +1282,9 @@ if (typeof document !== "undefined" && document.getElementById("game")) {
     const isIn =
       (isOneWinner(game) && game.me?.isPlaying === true) ||
       (game?.kind === "twenty-one" && isInRound(game));
-    if (isIn && game.seats.filter(isStillThere).length > 1) mode = "leave";
+    const isRunning =
+      game?.kind === "raffle" && game.me?.isHost && game.phase === "open" && game.tickets > 0;
+    if (isRunning || (isIn && game.seats.filter(isStillThere).length > 1)) mode = "leave";
     else if (game?.kind === "board" && isGivingUp(game)) askToGiveUp();
     else return void send({ do: "leave" });
     note = "";

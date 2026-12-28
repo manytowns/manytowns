@@ -14,7 +14,11 @@ const OTHERS = [
   "crown-and-anchor",
   "darts",
   "arm-wrestling",
+  "roulette",
+  "slots",
+  "raffle",
 ];
+const REEL = ["cherry", "lemon", "clover", "bell", "star", "seven"];
 
 /** Every picture there can be, without its ending. */
 export const TABLE_PICTURES: ReadonlySet<string> = new Set([
@@ -23,6 +27,7 @@ export const TABLE_PICTURES: ReadonlySet<string> = new Set([
   ...RANKS.flatMap((rank) => [`card-${rank}`, ...SUITS.map((suit) => `card-${rank}-${suit}`)]),
   ...[1, 2, 3, 4, 5, 6].map((die) => `die-${die}`),
   ...SYMBOLS.map((symbol) => `symbol-${symbol}`),
+  ...REEL.map((symbol) => `reel-${symbol}`),
   ...BOARDS.map((board) => `board-${board}`),
   ...["white", "black"].flatMap((side) => CHESS.map((piece) => `piece-chess-${side}-${piece}`)),
   ...["white", "red"].flatMap((side) => [
@@ -34,10 +39,11 @@ export const TABLE_PICTURES: ReadonlySet<string> = new Set([
   "board-darts",
 ]);
 
-/** What can have another name at the tables: the suits, the six symbols, and the games. */
+/** What can have another name at the tables: the suits, the symbols on dice and reels, and the games. */
 export const TABLE_NAMES: ReadonlySet<string> = new Set([
   ...SUITS,
   ...SYMBOLS,
+  ...REEL,
   ...BOARDS,
   ...OTHERS,
 ]);

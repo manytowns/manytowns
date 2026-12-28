@@ -23,6 +23,8 @@ const FELT_NAMES: Record<Felt, string> = {
 };
 
 export interface HousePage {
+  /** The games this town has. */
+  town: readonly GameId[];
   house: TableHouse;
   /** What local currency is called; null where there is none. */
   currency: string | null;
@@ -52,15 +54,15 @@ function field(label: string, about: string, node: HTMLInputElement): HTMLElemen
 }
 
 /** What the boxes say now. */
-function readBoxes({ house, currency, felt }: HousePage): TableHouse {
-  const games = GAMES.map(({ id }) => id).filter((id) => isOn(`house-${id}`));
+function readBoxes({ house, town, currency, felt }: HousePage): TableHouse {
+  const games = town.filter((id) => isOn(`house-${id}`));
   return {
     name: valueOf("house-name"),
     words: valueOf("house-words"),
     dealer: valueOf("house-dealer"),
     most: numberOf("house-most"),
     // Every game stays every game, also when the town gets another one.
-    games: games.length === GAMES.length ? null : (games as GameId[]),
+    games: games.length === town.length ? null : games,
     stakes: STAKES.filter((one) =>
       one === "currency" && !currency ? house.stakes.includes(one) : isOn(`house-for-${one}`),
     ),
@@ -70,8 +72,9 @@ function readBoxes({ house, currency, felt }: HousePage): TableHouse {
 
 export function drawHouse(page: HousePage): HTMLElement {
   const { house, currency } = page;
-  const games = GAMES.flatMap(({ id, group }, i) => [
-    ...(GAMES[i - 1]?.group === group ? [] : [el("h3", "", group)]),
+  const here = GAMES.filter(({ id }) => page.town.includes(id));
+  const games = here.flatMap(({ id, group }, i) => [
+    ...(here[i - 1]?.group === group ? [] : [el("h3", "", group)]),
     box(`house-${id}`, titleOf(id), !house.games || house.games.includes(id)),
   ]);
   const plays = {

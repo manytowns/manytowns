@@ -151,7 +151,9 @@ export function registerGameTableRoutes(
       return tables.look(player, place);
     }
     const kind = gameKind(String(body.game));
-    if (!kind) throw new TableError("There's no such game.");
+    if (!kind) {
+      throw new TableError("Nobody plays that here.");
+    }
     const stakes = parseStakes(body.stakes);
     if (!stakes) {
       throw new TableError(`Say what you're playing for in ${STAKES_TEXT_MAX} characters.`);
@@ -504,6 +506,68 @@ const TABLE_CSS = `  body{display:flex;flex-direction:column}
   button.square:hover:enabled{transform:translateY(-3px)}
   button.square:focus-visible{outline:3px solid #fff3d2;outline-offset:3px}
   button.square:disabled{color:var(--card-ink);background:var(--card)}
+  .roulette .deal{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-content:space-evenly;justify-items:center;gap:14px}
+  .roulette .deal>#result{width:auto;align-self:center}
+  .roulette .deal>#wheel{width:clamp(130px,21vh,230px);display:block}
+  #wheel svg{display:block;width:100%;height:auto}
+  #wheel .rim{fill:#5a3a1f}
+  #wheel path.red{fill:#a32a1c}
+  #wheel path.black{fill:#1b1512}
+  #wheel path.green{fill:#1f6b3f}
+  #wheel path{stroke:#d8b26a;stroke-width:.7}
+  #wheel text{fill:#fff6e0;font:700 9.5px var(--mono);text-anchor:middle}
+  #wheel .hub{fill:#7a5229;stroke:#d8b26a}
+  #wheel .arms{stroke:#d8b26a;stroke-width:5;stroke-linecap:round}
+  #wheel .ball{fill:#fff;stroke:#1b1512;stroke-width:1.5}
+  #wheel .turns{transform:rotate(var(--turn));transform-origin:100px 100px}
+  .roulette .deal>#cloth{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));grid-template-rows:repeat(6,21px) repeat(2,44px);justify-items:stretch;gap:3px;grid-column:1/-1;max-width:820px}
+  .roulette #me{position:sticky;bottom:0;z-index:3;background:var(--felt-edge)}
+  .spot{grid-area:var(--wide);position:relative;display:grid;place-items:center;padding:0;border:0;border-radius:4px;background:color-mix(in srgb,#000 38%,transparent);color:#fff6e0;font:inherit;touch-action:manipulation}
+  .spot b{font:700 16px/1 var(--mono)}
+  .spot.group b{font-size:14px}
+  .spot.red{background:#a32a1c}
+  .spot.black{background:#1b1512}
+  .spot.green{background:#1f6b3f}
+  button.spot:disabled{opacity:1;color:#fff6e0}
+  button.spot:hover:enabled{outline:2px solid #fff6e0}
+  button.spot:focus-visible{outline:3px solid #fff3d2;outline-offset:1px;z-index:2}
+  .spot.hit{outline:4px solid #f1c15c;z-index:1}
+  .spot span{position:absolute;min-width:20px;padding:2px 4px;border-radius:10px;font:700 12px/1.3 var(--mono);text-align:center}
+  .spot .own{right:-3px;top:-4px;z-index:1;background:var(--amber);color:var(--on-amber)}
+  .spot .theirs{left:-3px;bottom:-4px;z-index:1;background:#efe2c4;color:#241a12}
+  .slots .deal{gap:14px}
+  .reels{display:flex;justify-content:center;gap:4px}
+  .reel{flex:0 0 26px;height:26px;overflow:hidden;border-radius:3px;background:var(--card)}
+  .slots .deal>#reels{display:flex;width:auto;gap:10px;padding:16px;border-radius:12px;background:#5a3a1f;box-shadow:inset 0 0 0 3px #d8b26a,0 8px 18px rgba(0,0,0,.45)}
+  .slots .deal .reel{flex:0 0 clamp(60px,min(24vw,24vh),110px);height:clamp(60px,min(24vw,24vh),110px);border-radius:6px;box-shadow:inset 0 6px 10px rgba(0,0,0,.35)}
+  .strip{display:flex;flex-direction:column;height:100%}
+  .strip>.symbol{flex:0 0 100%;width:100%;height:100%;padding:8%}
+  .strip>.symbol:not(:last-child){margin-bottom:0}
+  .deal .strip{transform:translateY(calc(-100%*6))}
+  .symbol .gold{fill:#b87a08}
+  .symbol .green{fill:#2c7a3f}
+  .symbol .blue{fill:#2f5f9e}
+  .symbol .dark{fill:#4a2f10}
+  .symbol .line{fill:none;stroke:#2c5a30;stroke-width:3;stroke-linecap:round}
+  #pays dl{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:4px 14px;margin:0;padding:0 12px 12px}
+  #pays dt{display:flex;gap:3px}
+  #pays .symbol{width:28px;height:28px;padding:2px;border-radius:3px;background:var(--card)}
+  #pays dd{margin:0;color:var(--amber-hover)}
+  .raffle .deal{flex:1;display:flex;flex-direction:column;align-items:center;gap:16px;padding:22px 12px;text-align:center}
+  .raffle #result strong{overflow-wrap:anywhere}
+  #winners,#tickets{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+  .ticket{position:relative;display:grid;gap:2px;justify-items:center;padding:7px 18px;background:#e9dcc0;color:#241a12;font-family:var(--heading);
+    -webkit-mask:radial-gradient(circle 6px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 6px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat;
+    mask:radial-gradient(circle 6px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 6px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat}
+  .ticket b{font-weight:400}
+  #winners .ticket{padding:14px 34px;font-size:20px;overflow-wrap:anywhere}
+  #winners small{font-size:14px}
+  #tickets{max-height:96px;overflow-y:auto;padding-bottom:4px}
+  #holders{width:100%;max-width:420px;margin:0;padding:0;list-style:none;text-align:left}
+  #holders li{display:flex;justify-content:space-between;gap:12px;padding:7px 4px;border-bottom:1px solid rgba(255,240,200,.16)}
+  #holders b{font-weight:400;overflow-wrap:anywhere}
+  #holders span{flex:none}
+  #holders .own-row{color:var(--amber-hover)}
   #board.mancala{--w:16;--h:6;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:1.4%;padding:1.6%;background-color:var(--board-light)}
   .mancala>*{position:relative;display:grid;grid-template-rows:minmax(0,1fr) auto;justify-items:center;gap:3px;min-width:0;min-height:0;padding:0;border:0;background:none;color:#2b1a12;font:inherit}
   .mancala>.far:not(.store){grid-template-rows:auto minmax(0,1fr)}
@@ -607,6 +671,9 @@ const TABLE_CSS = `  body{display:flex;flex-direction:column}
     .twenty-one .deal{min-height:250px;padding:10px 8px}
     #hands .big{--w:64px}
     .anchor .deal>#cloth{grid-template-columns:repeat(3,minmax(0,1fr));max-width:440px}
+    .roulette .deal>#wheel{width:150px}
+    .roulette .deal>#cloth{max-width:440px;grid-template-columns:1.3fr 1.3fr repeat(6,minmax(0,.7fr));grid-template-rows:repeat(14,44px)}
+    .spot{grid-area:var(--tall)}
     .liars .cup{--d:17px;gap:4px 3px}
     .liars #dice{gap:12px;min-height:180px}
     .big{--w:52px}
@@ -623,7 +690,9 @@ const TABLE_CSS = `  body{display:flex;flex-direction:column}
     #games label{gap:7px;padding:4px 6px;font-size:13px}
     #games svg{width:24px;height:24px}
   }
+  @media(max-height:840px){.roulette .face{display:none}}
   @media(max-height:480px){
+    .roulette #me{position:static}
     .farkle :is(.face,.bar),#last.none,#aside:empty{display:none}
     .farkle #pot strong{display:inline;margin-right:8px}
     #aside{--d:26px;min-height:28px}
@@ -641,11 +710,27 @@ const TABLE_CSS = `  body{display:flex;flex-direction:column}
   }
   @media(prefers-reduced-motion:no-preference){
     .card,.die{transition:transform .12s}
+    .spins #wheel .turns{animation:wheel 2.6s cubic-bezier(.12,.6,.2,1) var(--gone) both}
+    .roulette.spins :is(#result strong,.seat small,.seat .chips,.who .chips,.ball),.slots.spins :is(#result,.who .chips){animation:appear .2s calc(var(--late) + var(--gone)) both}
+    #table:has(.roulette.spins){--late:2.5s}
+    #table:has(.slots.spins){--late:1.3s}
+    #log .late{animation:appear .2s calc(var(--late) + var(--gone)) both}
+    .roulette.spins .hit{animation:mark .2s calc(var(--late) + var(--gone)) both}
+    .slots.spins .deal .strip{animation:reel .7s cubic-bezier(.2,.5,.3,1.06) var(--gone) both}
+    .slots.spins .deal .reel:nth-child(2) .strip{animation-duration:1s}
+    .slots.spins .deal .reel:nth-child(3) .strip{animation-duration:1.3s}
+    .new-tickets .ticket{animation:slide .4s ease-out backwards}
+    .new-tickets .ticket:nth-child(2){animation-delay:.5s}
+    .new-tickets .ticket:nth-child(3){animation-delay:1s}
     .new{animation:slide .28s ease-out backwards}
     .fresh .die{animation:tumble .42s cubic-bezier(.2,.7,.3,1) backwards}
     .fresh .die:nth-child(2n){animation-delay:.05s}
     .fresh .die:nth-child(3n){animation-delay:.09s}
   }
+  @keyframes wheel{from{transform:rotate(calc(var(--turn) + 1440deg))}}
+  @keyframes appear{from{opacity:0}}
+  @keyframes mark{from{outline-color:transparent}}
+  @keyframes reel{from{transform:none}}
   @keyframes slide{from{transform:translate(60px,-60px) rotate(12deg);opacity:0}}
   @keyframes tumble{from{transform:translate(-40px,-70px) rotate(-260deg);opacity:0}60%{opacity:1}}
 `;
