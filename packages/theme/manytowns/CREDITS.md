@@ -13,5 +13,7 @@
   - `satchel-*.png`: changed from our own drawing.
 - **Pictures in `about/`**: taken in a town made with Manytowns. What is drawn in them is listed on every
   game's Credits page and stays under the licenses named there.
+- **Pictures in `coming-soon/`**: the picture and logo of Up From Ruin (`up-from-ruin.webp`,
+  `up-from-ruin-logo.webp`): our own drawing. They are not under the license above.
 - **Fonts** (`fonts/`, each with its license): Atkinson Hyperlegible, Jersey 15, Alegreya and Caveat,
   all SIL Open Font License 1.1, made smaller as WOFF2.
