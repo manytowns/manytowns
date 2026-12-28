@@ -17,9 +17,10 @@ const DARK_AT = 2 ** 63;
 /** For marks everybody has to see in the dark. */
 export const OVER_DARK = 2 ** 64;
 const DARK = "8,9,14";
-const UNSEEN = 0.985;
+/** Enough to hint at walls and furniture. What has to stay hidden is taken away (`hides`, `covers`). */
+const UNSEEN = 0.82;
 /** Of the dark that is taken away where they have been. */
-const REMEMBERED = 0.24;
+const REMEMBERED = 0.45;
 /** For the Guide, and while there is a fight: it stays dark, and everything can be seen. */
 const THIN = 0.5;
 /** Light fades to nothing this many squares past where somebody can still be made out. */
@@ -189,14 +190,15 @@ export function roomDark(room: string, drawn: { stand(one: Container): void }, w
     dark.changed();
   }
 
+  const squareAt = (x: number, y: number) => Math.floor(y / TILE) * width + Math.floor(x / TILE);
+
   return {
     isOn: () => isOn,
     /** Whether somebody there can't be made out. */
-    hides({ x, y }: Point): boolean {
-      if (!isOn || isThin) return false;
-      const at = Math.floor((y + MIDDLE_ABOVE_FEET) / TILE) * width + Math.floor(x / TILE);
-      return !lit.has(at);
-    },
+    hides: ({ x, y }: Point): boolean =>
+      isOn && !isThin && !lit.has(squareAt(x, y + MIDDLE_ABOVE_FEET)),
+    /** Whether something that lies on this spot can't be known of: nobody has had light there yet. */
+    covers: ({ x, y }: Point): boolean => isOn && !isThin && !beenIn.get(room)?.has(squareAt(x, y)),
     /** Every frame. Costs next to nothing while nobody moves. */
     look(now: Seeing): void {
       dark.sprite.visible = isOn = now.isDark;

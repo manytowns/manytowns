@@ -1,4 +1,6 @@
 import { Assets, Container, Graphics, Rectangle, Sprite, Texture } from "pixi.js";
+import { MIDDLE_ABOVE_FEET } from "../world/room";
+import type { RoomDark } from "./dark";
 import type { Drawn } from "./draw";
 import { onScreen } from "./screen";
 
@@ -95,8 +97,19 @@ async function spriteOf(
   return both;
 }
 
+interface Shown {
+  mark: Mark;
+  dark: RoomDark;
+  sprite?: Container;
+  label?: HTMLElement;
+}
+
+/** A figure is out of sight like anybody else in the dark. What lies there is, until it was lit once. */
+const isInDark = ({ look, x, y }: Mark, dark: RoomDark): boolean =>
+  look === "person" ? dark.hides({ x, y: y - MIDDLE_ABOVE_FEET }) : dark.covers({ x, y });
+
 export function marksOn() {
-  const shown = new Map<string, { mark: Mark; sprite?: Container; label?: HTMLElement }>();
+  const shown = new Map<string, Shown>();
   const labels = document.getElementById("mark-names")!;
 
   function lift(id: string): void {
@@ -108,7 +121,8 @@ export function marksOn() {
 
   function lay(): void {
     requestAnimationFrame(lay);
-    for (const { mark, label } of shown.values()) {
+    for (const { mark, dark, sprite, label } of shown.values()) {
+      if (sprite && !sprite.destroyed) sprite.visible = !isInDark(mark, dark);
       if (!label) continue;
       const over = mark.look === "person" ? SOLES - 8 : 16;
       const at = onScreen({ x: mark.x, y: mark.y - over });
@@ -118,9 +132,9 @@ export function marksOn() {
   lay();
 
   return {
-    async put(drawn: Drawn, mark: Mark): Promise<void> {
+    async put({ drawn, dark }: { drawn: Drawn; dark: RoomDark }, mark: Mark): Promise<void> {
       lift(mark.id);
-      const one: { mark: Mark; sprite?: Container; label?: HTMLElement } = { mark };
+      const one: Shown = { mark, dark };
       shown.set(mark.id, one);
       if (mark.label) {
         one.label = document.createElement("div");
@@ -131,6 +145,7 @@ export function marksOn() {
       // Taken away, or they left the room, while the picture was on its way.
       if (shown.get(mark.id) !== one) return sprite.destroy();
       one.sprite = sprite;
+      sprite.visible = !isInDark(mark, dark);
       drawn.stand(sprite);
     },
     lift,

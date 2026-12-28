@@ -717,7 +717,7 @@ export async function play(
       remembered: Record<string, unknown>;
       seats: Seat[];
     }) => {
-      const { entrance, wam, map, mapUrl, drawn, doors } = here;
+      const { entrance, wam, map, mapUrl, drawn, dark, doors } = here;
       const { name, uuid, tags, token } = entrance;
       document.title = `${entrance.roomName} · ${SITE_NAME}`;
       isMoving = false;
@@ -733,6 +733,7 @@ export async function play(
         map,
         wam,
         drawn,
+        dark,
         doors,
         people,
         remembered,
