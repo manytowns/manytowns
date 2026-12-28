@@ -25,7 +25,8 @@ export type GameId =
   | "backgammon"
   | "dominoes"
   | "hearts-game"
-  | "werewolf";
+  | "werewolf"
+  | "tarot";
 export type Rules = Record<string, number | boolean>;
 
 /** Fixed when the table starts, and shown to everybody before they sit down. */
@@ -100,6 +101,8 @@ export interface GameKind {
   isAskedFor?: true;
   /** What is played for, where the usual words don't fit. */
   words?: StakesWords;
+  /** Nobody wins, so there is nothing to play for. */
+  hasNoWinner?: true;
   rules: readonly HouseRule[];
 }
 
@@ -590,6 +593,26 @@ export const GAMES: readonly GameKind[] = [
       },
     ],
   },
+  {
+    id: "tarot",
+    group: "Fortune telling",
+    title: "Tarot",
+    about: "Read the cards for somebody, or alone",
+    chips: false,
+    forCurrency: false,
+    mostComputers: 0,
+    noTournament: true,
+    hasNoWinner: true,
+    rules: [
+      {
+        key: "reversed",
+        label: "Cards can come upside down",
+        about: "Then they mean something else.",
+        usual: false,
+        said: (on) => (on ? "cards can come upside down" : ""),
+      },
+    ],
+  },
 ];
 
 export const gameKind = (id: string): GameKind | undefined => GAMES.find((one) => one.id === id);
@@ -613,7 +636,8 @@ export const whenMoved = (paid = false): string =>
 
 /** Whether a game can be played for this at all. */
 export const isPlayedFor = (kind: GameKind, stakes: string): boolean =>
-  stakes === "fun" || (stakes === "currency" ? kind.forCurrency : !kind.isAgainstHouse);
+  stakes === "fun" ||
+  (!kind.hasNoWinner && (stakes === "currency" ? kind.forCurrency : !kind.isAgainstHouse));
 
 /** What a game is called here: a look can give it another name. */
 export const titleOf = (id: string): string => named(id, gameKind(id)?.title ?? id);
@@ -631,6 +655,7 @@ export function readSetup(
 ): Setup | null {
   const canUseHouse = stakes === "fun" || (stakes === "currency" && hasHouse);
   if (kind.isAgainstHouse && !canUseHouse) return null;
+  if (kind.hasNoWinner && stakes !== "fun") return null;
   const sent = (value ?? {}) as Record<string, unknown>;
   const picked = (sent.rules ?? {}) as Record<string, unknown>;
   const rules: Rules = {};

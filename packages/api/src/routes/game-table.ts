@@ -201,6 +201,15 @@ export function registerGameTableRoutes(
     return tables.look(player, place);
   });
 
+  onPost("/chat/game-table/stack", async (player, place, body) => {
+    const { cards } = (body.move ?? {}) as Record<string, unknown>;
+    if (typeof body.table !== "string" || !UUID.test(body.table)) {
+      throw new TableError("The table has moved on. Look again.");
+    }
+    await tables.stack(player, place, body.table, cards);
+    return tables.look(player, place);
+  });
+
   onPost("/chat/game-table/bend", async (player, place, body) => {
     const move = parseMove({ ...(body.move as object), do: "bend" });
     if (!move || typeof body.table !== "string" || !UUID.test(body.table)) {
@@ -614,6 +623,58 @@ const TABLE_CSS = `  body{display:flex;flex-direction:column}
   .mancala button:focus-visible .hollow{outline:4px solid #fff3d2}
   .mancala .was .count{padding:0 6px;border-radius:4px;background:#2b1a12;color:#fff3d2}
   .mancala .to .hollow{outline:4px dashed #fff3d2;outline-offset:-2px}
+  .tarot #others{gap:8px 24px}
+  .tarot .seat{flex:0 1 200px;grid-template-columns:44px minmax(0,1fr);justify-items:start;text-align:left;gap:0 10px}
+  .tarot .seat b{white-space:normal;overflow-wrap:anywhere}
+  .tarot #me{position:sticky;bottom:0;z-index:2;background:color-mix(in srgb,var(--felt-edge) 60%,#000)}
+  .tarot .face{grid-row:span 2;width:44px;height:44px;border-radius:50%;background-color:rgba(0,0,0,.25);background-size:264px 352px;background-position:-110px -18px}
+  #reading{flex:1;display:flex;align-items:center;justify-content:center;gap:20px;padding:12px}
+  #cards{flex:1 1 0;display:grid;justify-items:center;gap:14px;min-width:0;text-align:center}
+  .tarot-card{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8%;width:100%;aspect-ratio:7/12;padding:6%;overflow:hidden;
+    border-radius:5px;background:var(--card);color:var(--card-ink);box-shadow:0 2px 6px rgba(0,0,0,.5)}
+  .tarot-card.down{background:repeating-linear-gradient(45deg,#2c3c66 0 4px,#26345a 4px 8px);box-shadow:inset 0 0 0 3px #d8c7a4,0 2px 6px rgba(0,0,0,.5)}
+  .tarot-card.painted{background:center/100% 100% no-repeat;box-shadow:0 2px 6px rgba(0,0,0,.5)}
+  .tarot-card.reversed{transform:rotate(180deg)}
+  .tarot-card b,.tarot-card i{max-width:100%;font:400 13px/1.15 var(--heading);overflow-wrap:anywhere}
+  #deck{position:relative;width:96px;margin-right:12px}
+  #deck span:not(:first-child){position:absolute;left:6px;top:-4px}
+  #deck span:last-child{left:12px;top:-8px}
+  #spreads{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:520px}
+  #spreads button{min-height:44px;padding:8px 14px;background:var(--panel-2);border:1px solid var(--line-2);border-radius:4px}
+  #spreads button[aria-pressed=true]{border-color:var(--amber);color:var(--amber);background:var(--bg)}
+  #cards{container-type:inline-size}
+  #spread,#later{--fits:calc(100cqw/max(4,var(--across,1)) - 8px);--card-w:clamp(min(64px,var(--fits)),((100dvh - 300px)/var(--down,1) - 44px)*7/12,min(120px,var(--fits)))}
+  #spread{--row:calc(var(--card-w)*12/7 + 44px);--col:min(var(--card-w) + 28px,100cqw/var(--across));position:relative;width:calc(var(--across)*var(--col));height:calc(var(--down)*var(--row))}
+  #spread .place{position:absolute;left:calc(var(--x)*var(--col));top:calc(var(--y)*var(--row));width:var(--col)}
+  #spread .tarot-card{width:var(--card-w);margin:0 auto}
+  #spread .across .tarot-card{transform:rotate(90deg)}
+  #spread .across{pointer-events:none}
+  #spread .across .tarot-card{pointer-events:auto}
+  #spread .across .reversed{transform:rotate(270deg)}
+  #cards .place .tarot-card :is(b,i){font-size:clamp(10px,calc(var(--card-w)*.15),17px)}
+  .place{display:block;width:var(--card-w);padding:0;border:0;background:none;color:var(--ink);font:inherit;text-align:center;touch-action:manipulation}
+  .place small{display:block;height:36px;padding-top:4px;font-size:13px;line-height:16px;overflow:hidden}
+  button.place{cursor:pointer}
+  button.place:hover .tarot-card{filter:brightness(1.12)}
+  .place:focus-visible{outline:none}
+  .place:focus-visible .tarot-card{outline:3px solid #fff3d2;outline-offset:2px}
+  .place.open .tarot-card{outline:3px solid #f1c15c;outline-offset:1px}
+  #later{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;width:100%}
+  #large{position:sticky;top:12px;align-self:flex-start;flex:0 1 300px;display:grid;justify-items:center;gap:12px;text-align:center}
+  #large .tarot-card{width:clamp(130px,(100dvh - 420px)*7/12,230px)}
+  #large .tarot-card b,#large .tarot-card i{font-size:26px}
+  #large>div{width:100%}
+  #large :is(small,strong){display:block}
+  #large{scroll-margin:12px}
+  #large .hint{padding:6px 0 0;font-size:17px;color:var(--ink)}
+  #large small{color:var(--dim);font-size:13px}
+  #large .acts{margin-top:10px}
+  #stack p{padding:0 12px 8px}
+  #stack .row{padding:2px 12px 6px}
+  #stack .row label{flex-wrap:wrap;gap:2px 8px}
+  #stack .row span{flex:1 1 100%}
+  #stack select{width:100%;min-height:44px;padding:8px;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line-2);border-radius:4px}
+  #stack .acts{padding:4px 12px 12px}
   #worth dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0;padding:0 12px 12px}
   #worth dt{color:var(--amber-hover)}
   #worth dd{margin:0}
@@ -716,6 +777,11 @@ const TABLE_CSS = `  body{display:flex;flex-direction:column}
     .werewolf .face{width:52px;height:44px;background-size:192px 256px;background-position:-70px -8px}
     .werewolf #me{position:sticky;bottom:0;background:#17120e}
     .points{font-size:18px}
+    .tarot #others{gap:4px}
+    .tarot .seat{flex:0 1 calc(50% - 4px)}
+    .tarot .face{width:44px;height:44px;background-size:264px 352px;background-position:-110px -18px}
+    #reading{align-items:flex-start}
+    #large .tarot-card{width:clamp(130px,(100dvh - 520px)*7/12,230px)}
     #dice{padding:8px}
     #last.none{display:none}
     #thrown{min-height:84px;padding-inline:4px}
@@ -731,6 +797,10 @@ const TABLE_CSS = `  body{display:flex;flex-direction:column}
     .liars .cup{--d:17px;gap:4px 3px}
     .liars #dice{gap:12px;min-height:180px}
     .big{--w:52px}
+  }
+  @media(max-width:1000px){
+    .has-large #cards{display:none}
+    #large{flex-basis:420px}
   }
   @media(max-width:640px),(max-height:480px){
     .twenty-one .acts{gap:6px}
@@ -777,6 +847,9 @@ const TABLE_CSS = `  body{display:flex;flex-direction:column}
     .new-tickets .ticket:nth-child(2){animation-delay:.5s}
     .new-tickets .ticket:nth-child(3){animation-delay:1s}
     .new{animation:slide .28s ease-out backwards}
+    .place.new{animation:none}
+    .place.new .down{animation:slide .3s ease-out backwards}
+    .place.new .up,#large>.new{animation:turn .35s ease-out backwards}
     .fresh .die{animation:tumble .42s cubic-bezier(.2,.7,.3,1) backwards}
     .fresh .die:nth-child(2n){animation-delay:.05s}
     .fresh .die:nth-child(3n){animation-delay:.09s}
@@ -786,5 +859,6 @@ const TABLE_CSS = `  body{display:flex;flex-direction:column}
   @keyframes mark{from{outline-color:transparent}}
   @keyframes reel{from{transform:none}}
   @keyframes slide{from{transform:translate(60px,-60px) rotate(12deg);opacity:0}}
+  @keyframes turn{from{scale:0 1}}
   @keyframes tumble{from{transform:translate(-40px,-70px) rotate(-260deg);opacity:0}60%{opacity:1}}
 `;

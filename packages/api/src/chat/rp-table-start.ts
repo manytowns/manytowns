@@ -30,6 +30,8 @@ const ICONS: Record<GameId, string> = {
     '<rect x="6" y="4" width="20" height="24" rx="3"/><path class="full" d="M16 22c-5-4-6.500-6-6.500-8.500 0-3.500 4.500-4.500 6.500-1.500 2-3 6.500-2 6.500 1.500 0 2.500-1.500 4.500-6.500 8.500z"/>',
   "liars-dice":
     '<path d="M8 5h16l3 17H5z"/><path d="M4 22h24"/><rect class="over" x="12" y="19" width="10" height="10" rx="2"/><g class="full"><circle cx="15" cy="22" r="1.300"/><circle cx="19" cy="26" r="1.300"/></g>',
+  tarot:
+    '<rect x="8" y="3" width="16" height="26" rx="2"/><circle cx="16" cy="16" r="3.500"/><path d="M16 8.500v1.500M16 22v1.500M10.800 16h.700M20.500 16h.700M12.500 12.500l.500.500M19 19l.500.500M19.500 12.500l-.500.500M13 19l-.500.500"/>',
   "crown-and-anchor":
     '<path d="M4 14V5l4.500 4L12 4l3.500 5L20 5v9z"/><path d="M22 17v11M18.500 20h7M15 23c1 4 4 5.500 7 5.500s6-1.500 7-5.500"/><circle cx="22" cy="15" r="2"/>',
   darts:
@@ -354,7 +356,7 @@ export function drawStart(page: StartPage): HTMLElement {
     return el("label", "", box, el("span", "", label, ...(about ? [el("small", "", about)] : [])));
   });
 
-  const start = el("button", "main", "Start the game");
+  const start = el("button", "main", kind.hasNoWinner ? "Sit down" : "Start the game");
   start.type = "button";
   start.id = "start";
   start.addEventListener("click", () => page.start());
@@ -376,7 +378,7 @@ export function drawStart(page: StartPage): HTMLElement {
       el(
         "div",
         "",
-        stakes,
+        ...(kind.hasNoWinner ? [] : [stakes]),
         ...(kind.mostComputers > 0 ? [computers] : []),
         el("fieldset", "", el("legend", "", "House rules"), ...rules),
       ),

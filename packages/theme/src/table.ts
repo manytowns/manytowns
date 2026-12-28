@@ -20,6 +20,7 @@ const OTHERS = [
   "raffle",
   "hearts-game",
   "dominoes",
+  "tarot",
 ];
 const REEL = ["cherry", "lemon", "clover", "bell", "star", "seven"];
 const ROLES = ["wolf", "seer", "healer", "villager"];
