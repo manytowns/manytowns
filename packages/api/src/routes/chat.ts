@@ -355,6 +355,8 @@ export const CHAT_MODULES: ReadonlyMap<string, URL> = new Map(
     "rp-mancala",
     "rp-table-games",
     "rp-table-start",
+    "rp-table-house",
+    "rp-tournament",
     "rp-game-table",
     "rp-run-game",
     "rp-screen",
