@@ -11,5 +11,7 @@
     ends: changed from "Golden UI - Bigger Than Ever Edition" by Michele "Buch" Bucelli
     (https://opengameart.org/content/golden-ui-bigger-than-ever-edition), CC BY-SA 3.0;
   - `satchel-*.png`: changed from our own drawing.
+- **Pictures in `about/`**: taken in a town made with Manytowns. What is drawn in them is listed on every
+  game's Credits page and stays under the licenses named there.
 - **Fonts** (`fonts/`, each with its license): Atkinson Hyperlegible, Jersey 15, Alegreya and Caveat,
   all SIL Open Font License 1.1, made smaller as WOFF2.

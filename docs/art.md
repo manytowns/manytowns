@@ -364,7 +364,8 @@ export const game: Game = {
   listed, and the server takes nothing else. A kind that isn't named is as for anybody.
 - With `isNeeded` they start with the first one, and can't go without.
 - Somebody whose saved look doesn't fit any more keeps it until they save another. The look editor tells them.
-- In another world that somebody walks to, parts that world doesn't have are left out.
+- In another world that somebody walks to, parts that world doesn't have are left out, and so are those with
+  `onlyIfFits`. A skin it doesn't have becomes an ordinary one.
 - A head of a game's own has no faces for emotes.
 
 `docker-compose.blank.yml` hands the folder to the drawing service. A game with a compose file of its own

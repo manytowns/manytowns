@@ -98,6 +98,12 @@ gives its players are checked with. The other half is in its database, so keep t
 
 [running.md](running.md#being-found) says what is sent, and how staff mark official worlds.
 
+A town without a setting can show newcomers what Manytowns is: `hasAboutPage: true` in `site` puts a page at
+`/about` on your `play.` address, for anybody to read. Whoever opens that address and isn't logged in sees it first,
+with a button to log in. A link to a room still leads to the log-in at once. It has the first steps in pictures, and says what comes with
+Manytowns and what a setting adds. Help in the town and the page for a new character link to it. A game with rules
+of its own is better served by a page of its own.
+
 ## Doors to other worlds
 
 Staff can open a way to a world that somebody else hosts: [running.md](running.md#other-worlds). A player takes
@@ -167,6 +173,24 @@ await fetch(new URL("/look-again", config.gameAdmin?.httpUrl), {
 
 `room` is the room's address, as players have it. The answer is 202, and it comes before the room is read. A
 room nobody has been in is left alone. If this fails, the change still shows within 20 seconds.
+
+### What Space does
+
+Several things can be in reach at once. One button shows, and Space does what it says: the nearest of them, or
+the newest where a script doesn't say where it is. A page or script that offers something with
+`WA.ui.displayActionMessage` can say, beside `message` and `callback`:
+
+- `at`: where it is, such as `{ x: 320, y: 96 }`. Or `area`: the name of the area it is in.
+- `turn`: `"first"` for what can't wait, `"last"` for what only shows when nothing else does, and `"everywhere"`
+  for what can be done all over a room. Without one it is `"usual"`.
+- `isNote: true`: it only tells something. It shows as text, not as a button.
+
+None is needed. Without them the newest shows, as before.
+
+### People your server sends in
+
+Whoever comes in through `POST /walk-ons` can be pressed, and has the rows your pages add, but not Report, Follow
+and Block voice. Your pages get the `uuid` your server sent.
 
 ## Services, settings and sign-in of its own
 

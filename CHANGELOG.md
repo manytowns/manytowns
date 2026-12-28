@@ -2,7 +2,7 @@
 
 What changed for people who play or run a game, newest first.
 
-## [Unreleased] (after 0.1.8)
+## [Unreleased]
 
 ### Added
 
@@ -13,6 +13,10 @@ What changed for people who play or run a game, newest first.
   Those rooms go by the town their lounge is in, or else by the game's main town, also when that town has no
   real weather. A house in such a town isn't told: it gets the real hour and a clear sky. Rooms look and
   sound as they did, `sky()` is as it was, and no game has to change anything.
+- A page that draws figures over the map can put them in the map's light: `WA.room.lightOn([{ x, y }])` gives
+  the color of the light at each spot, in map pixels, as `[red, green, blue]`. It has the room's daylight, its
+  weather and its burning lamps in it, but not the dark of a room somebody made pitch dark. Anything that
+  isn't a list of spots is refused. No game has to change anything.
 
 ### Changed
 
@@ -20,7 +24,7 @@ What changed for people who play or run a game, newest first.
   before, and `place` is null there when the town has no real weather. Only a game that calls it itself
   needs to know.
 
-## [Unreleased] (follows 0.1.7)
+## [0.1.8] - 2026-12-28
 
 ### Added
 
@@ -52,8 +56,16 @@ What changed for people who play or run a game, newest first.
 - New tables: `other_worlds`, `world_crossings` and `world_keys` (engine migration 0007), `world_gate`,
   `world_guests`, `world_finds`, `listed_worlds` and `listed_settings` (0008). A game that keeps a list of
   migrations of its own has to add them. No other table changed.
-- A game with a proxy of its own in front has to let `/worlds`, `/worlds.json` and `/settings.json` on the `play.`
-  address through to the API, but only if it keeps a list.
+- **A page about Manytowns.** A town without a setting can have one at `/about` on its `play.` address, with the
+  first steps in pictures, and what comes with Manytowns and what a setting adds. Turn it on with
+  `site.hasAboutPage`. It is then what people see first on that address, with a button to log in. Help and the page
+  for a new character link to it too. Without it, nothing changes.
+- The world that keeps the directory of settings shows it at `/settings`. Staff add a setting on the page they
+  already have for that, and it stands there at once, with the sign-in picture and logo of its own home.
+- `/worlds` has the look of the page where people log in.
+- A game with a proxy of its own in front has to let `/worlds`, `/worlds.json`, `/settings` and
+  `/settings.json` on the `play.` address through to the API, but only if it keeps a list. The same goes for
+  `/about`, if it has that page.
 - The sign-in server lets one more address through without a login, `/chat/other-worlds.json`
   (`infra/authentik/blueprints/app-forward-auth.yaml`). Anytown's `start.sh` sees to it. Any other game recreates its
   two `authentik` containers, or the Travel tab leaves the other worlds out.
@@ -76,6 +88,13 @@ What changed for people who play or run a game, newest first.
 - To use them, a game with a compose file of its own instead of `docker-compose.blank.yml` adds
   `GAME_CHARACTERS_ROOT` and its folder to the `avatar` service. `docs/art.md` has the two lines.
 - The credits page names who drew a game's own parts.
+- A page that loads while the connection is lost says so and opens by itself once it is back, with a "Try now"
+  button. It used to stay an empty white box.
+- The menu on a person has a close button, and closes when a page covers the map or the person leaves.
+- Somebody who knocks and gets no answer is told so after 15 seconds, and can knock again.
+- Help says how to walk and how to use things, for a keyboard or for a phone.
+- A page or script can say where the thing it offers is, and whether it comes first or last. See "What Space
+  does" in `docs/a-game.md`. No game has to change anything.
 
 ### Changed
 
@@ -87,6 +106,17 @@ What changed for people who play or run a game, newest first.
   their pantaloons on. The art has no such pictures of that body, so it is drawn as the male one there. **Existing
   muscular characters look different in those two moves**, a little slimmer. Kept pictures are drawn again by themselves.
 - Parts under CC BY-SA 3.0 and CC BY-SA 4.0 can be on one figure. The figure then has the license 4.0.
+- **With several things in reach, Space does the nearest**, and always what the button says. It used to do whichever
+  came into reach last, so a game table could win over the card in front of somebody.
+- On a phone, Back closes what is open over the map, such as the chat, before it leaves the game.
+- Names in a crowd stand above each other instead of over each other.
+- Whoever a game's server sends in with `POST /walk-ons` no longer has Report, Follow and Block voice in their
+  menu, like the townspeople. The rows a game adds stay, and its pages get the same `uuid` as before. They no
+  longer light up a pitch-dark room either.
+- "Inbox" looks like a button. The staff's list of calls says "Nobody has called a Guide" instead of "Nobody is
+  waiting", and the Weather screen no longer says anything about rolls.
+- The new knocking, and which thing Space picks, are in the scripts that are written into each map. **A town gets
+  them when its maps are built or released again.** Until then it works as before. No table changed for any of this.
 
 ## [0.1.7] - 2026-12-27
 

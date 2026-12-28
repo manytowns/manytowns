@@ -1,4 +1,6 @@
 /** What a player can do with another one's figure, and with their own microphone. */
+import type { Person } from "./scripts";
+
 const $ = (id: string) => document.getElementById(id)!;
 
 const BLOCKED = "manytowns-blocked";
@@ -12,10 +14,9 @@ function block(uuid: string, on: boolean): void {
 }
 
 const NPC = "npc:";
-/** Our programs give them these ids. An NPC has no voice, and walks alone. */
-export const isNpc = (uuid: string): boolean => uuid.startsWith(NPC);
 /** As our own server knows them. */
-export const accountOf = (uuid: string): string => (isNpc(uuid) ? uuid.slice(NPC.length) : uuid);
+export const accountOf = (uuid: string): string =>
+  uuid.startsWith(NPC) ? uuid.slice(NPC.length) : uuid;
 
 interface Choice {
   label: string;
@@ -62,17 +63,20 @@ export function personMenu() {
     );
     lay();
   }
+  $("person-close").onclick = close;
   addEventListener("keydown", ({ key }) => key === "Escape" && close());
   addEventListener("pointerdown", ({ target }) => !box.contains(target as Node) && close(), true);
   return {
     close,
+    /** Whoever left can't be done anything with. */
+    left: (id: string) => id === about && close(),
     /** `at` is where on the screen they were pressed. */
-    open({ id, uuid, name }: { id: string; uuid: string; name: string }, at: DOMPoint) {
+    open({ id, uuid, name, isNpc }: Pick<Person, "id" | "uuid" | "name" | "isNpc">, at: DOMPoint) {
       about = id;
       pressed = at;
       $("person-actions").replaceChildren();
       const on = !isBlocked(uuid);
-      if (!isNpc(uuid))
+      if (!isNpc)
         add(last(on ? "Block their voice" : "Unblock their voice", () => block(uuid, on)));
       box.hidden = false;
       show(name);

@@ -1,0 +1,117 @@
+/**
+ * The pages anybody can read on the game's own address: /about, /worlds and /settings. Each opens on the
+ * picture and logo that people see where they log in, with the way to the others under it.
+ */
+import type { FastifyReply } from "fastify";
+import type { ApiConfig } from "../config.ts";
+import { THEME_URL } from "../theme.ts";
+import { esc, layout } from "./_layout.ts";
+
+type PublicPath = "/about" | "/settings" | "/worlds";
+
+export interface PublicPage {
+  path: PublicPath;
+  title: string;
+  /** On the picture, where it says something else than the title. */
+  headline?: string;
+  /** What the page is about, on the picture. */
+  lead: string;
+  /** Under the lead, such as the main button. */
+  actions?: string;
+  body: string;
+  /** Other sites that pictures on this page come from. */
+  picturesFrom?: readonly string[];
+  cache: string;
+}
+
+/** This town keeps the directory of settings, so it has a page for them. */
+export const hasSettingsPage = ({
+  setting,
+  worldLists,
+}: Pick<ApiConfig, "setting" | "worldLists">): boolean =>
+  !setting && worldLists?.keepsList === true;
+
+const STYLE = `<style>
+  body.page-sheet{padding-top:0;overflow-x:clip}
+  .top{position:relative;isolation:isolate;margin:0 calc(50% - 50vw) 2.5rem;padding:1.25rem max(1rem,calc(50vw - 480px + 1rem)) 3rem;
+    display:flex;flex-direction:column;align-items:flex-start;gap:1rem;min-height:min(35rem,88vh)}
+  .top::before,.top::after{content:"";position:absolute;inset:0;z-index:-1}
+  .top::before{background:url("${THEME_URL}/sign-in.webp") right 100%/cover;image-rendering:pixelated}
+  .top::after{background:linear-gradient(0deg,var(--do-bg),transparent 14%),linear-gradient(90deg,var(--do-bg) 5%,color-mix(in srgb,var(--do-bg) 85%,transparent) 40%,transparent 75%)}
+  .top nav{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem}
+  .top nav a{padding:.35rem 0;color:var(--do-ink);border-bottom:2px solid transparent}
+  .top nav a[aria-current]{border-color:var(--do-amber)}
+  .top .login-logo{margin-top:auto}
+  .top h1{font-size:2.6rem;line-height:1;margin:.5rem 0 0}
+  .top p{max-width:24rem}
+  .town h2{border:0;padding:0;margin:0 0 .75rem;font-size:2rem;line-height:1.05;color:var(--do-amber)}
+  .town section{margin-bottom:3rem}
+  .town section>p{max-width:38rem;margin-bottom:1.25rem}
+  .town ul,.town ol{list-style:none;padding:0;overflow-wrap:anywhere}
+  .town h3{font:700 1.05rem/1.3 var(--font-body);color:var(--do-ink);text-transform:none;letter-spacing:0;margin:0 0 .2rem}
+  .seam{height:20px;margin:0 0 3rem;background:url("${THEME_URL}/art/seam.png") center/76px 20px no-repeat,
+    linear-gradient(var(--do-line),var(--do-line)) 0 100%/calc(50% - 50px) 2px no-repeat,
+    linear-gradient(var(--do-line),var(--do-line)) 100% 100%/calc(50% - 50px) 2px no-repeat;image-rendering:pixelated}
+  .foot{margin-top:2.5rem;display:flex;flex-wrap:wrap;gap:1rem 1.5rem;align-items:center}
+  @media(max-width:600px){
+    .top{min-height:0;padding-top:.75rem;padding-bottom:2rem}
+    .top::before{bottom:auto;height:21rem;background-position:68% 100%}
+    .top::after{bottom:auto;height:21rem;background:linear-gradient(0deg,var(--do-bg),transparent 45%),linear-gradient(180deg,var(--do-bg),transparent 40%)}
+    .top .login-logo{margin-top:11rem;width:220px}
+    .top h1{font-size:2.2rem}
+  }
+</style>`;
+
+/** Between two parts of a page. */
+export const SEAM = `<div class="seam"></div>`;
+
+export function sendPublicPage(reply: FastifyReply, config: ApiConfig, page: PublicPage) {
+  const {
+    path,
+    title,
+    headline = title,
+    lead,
+    actions = "",
+    body,
+    picturesFrom = [],
+    cache,
+  } = page;
+  const ways: [PublicPath, string, boolean][] = [
+    ["/about", "About", config.hasAboutPage === true],
+    ["/settings", "Supported settings", hasSettingsPage(config)],
+    ["/worlds", config.setting ? "Worlds" : "Towns", config.worldLists?.keepsList === true],
+  ];
+  const open = ways.filter(([, , isHere]) => isHere);
+  const nav =
+    open.length < 2
+      ? ""
+      : `<nav aria-label="Pages">${open
+          .map(
+            ([to, label]) =>
+              `<a href="${to}"${to === path ? ' aria-current="page"' : ""}>${label}</a>`,
+          )
+          .join("")}</nav>`;
+  const credits = new URL("/chat/credits", config.appExternalUrl).href;
+  const html = layout(
+    config,
+    title,
+    `${STYLE}<div class="top">${nav}
+      <img class="login-logo" src="${THEME_URL}/logo.webp" alt="${esc(config.brandName)}" width="264">
+      <h1>${esc(headline)}</h1><p class="lead">${lead}</p>${actions}</div>
+    <main class="town">${body}</main>
+    <p class="foot"><a href="${esc(credits)}">Credits</a></p>`,
+    { width: "sheet", showHeader: false, showTitle: false },
+  );
+  return (
+    reply
+      .header("cache-control", cache)
+      .header(
+        "content-security-policy",
+        `default-src 'none'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src ${["'self'", ...picturesFrom].join(" ")}; base-uri 'none'; form-action 'none'; frame-ancestors 'none'`,
+      )
+      .header("referrer-policy", "no-referrer")
+      .type("text/html")
+      // On the game's own address the look is served by the game (rpgjs/src/server/theme.ts).
+      .send(html.replaceAll(`"${THEME_URL}/`, `"/theme/`).replaceAll(`(${THEME_URL}/`, `(/theme/`))
+  );
+}

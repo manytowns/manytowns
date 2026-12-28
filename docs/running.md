@@ -185,6 +185,10 @@ read the list at `/worlds` on its `play.` address. On **Other worlds**, its staf
 worlds are official and take others off. Then ask whoever keeps the directory at manytowns.com to put your setting
 in it, or have every world of the setting name your address as `settingHome`.
 
+The directory is the list kept by a world without a setting. Its staff add and remove settings on that same page, and
+everybody can read them at `/settings` on its `play.` address. Each one is shown with the sign-in picture and logo of its
+own home, fetched from there, so a setting that changes its look changes it here too.
+
 ## A lighter world
 
 For a place of your own beside a bigger game, such as a farm that a few players share. **Only you log in.** Everybody

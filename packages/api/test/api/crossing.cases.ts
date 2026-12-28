@@ -1,8 +1,10 @@
 import { generateKeyPairSync } from "node:crypto";
 import { eq, schema } from "@manytowns/db";
-import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
+import { activateAvatarManifest } from "../../src/asset-registry/repository.ts";
 import { createCrossing } from "../../src/crossing/crossing.ts";
 import { publicHalf, readPass, writePass, type WorldKey } from "../../src/crossing/pass.ts";
+import { getCatalog, useGameCharacters, type GameCharacterParts } from "../../src/lpc-catalog.ts";
 import { TEST_PROXY_ASSERTION_HEADERS } from "../internal-secret-fixture.ts";
 import { createReadyCharacter } from "../support/api-fixtures.ts";
 import { app, config, db, PLAY, TOKEN } from "../support/api-harness.ts";
@@ -195,6 +197,66 @@ export function registerCrossingCases() {
       expect(JSON.stringify(row!.look.layers)).not.toMatch(/secret|constructor/u);
       // What they wore isn't known here, so they are given something.
       expect(row!.look.layers).toHaveProperty("clothes");
+    });
+
+    describe("with character parts of a game's own", () => {
+      const own = (typeName: string, more = {}) => ({
+        ...{ typeName, name: typeName, variants: ["light"], matchBodyColor: true },
+        ...{ tags: [], requiredTags: [], path: [typeName], region: "face", zBands: [120] },
+        ...{ supportedBodyTypes: ["male", "female"], forcesShareAlike: false, onlyIfFits: false },
+        ...more,
+      });
+      const parts: GameCharacterParts = {
+        ...{ kinds: {}, swatches: {}, digests: {}, definitions: {} },
+        items: {
+          mytown_head: own("head"),
+          mytown_long_head: own("head", { onlyIfFits: true }),
+          mytown_small: own("build", { region: "body", onlyIfFits: true }),
+        },
+        skins: {
+          mytown_moss: { label: "Moss", shades: ["#1", "#2", "#3", "#4", "#a4d08e", "#6"] },
+        },
+        builds: { mytown_small: { legs: -5, trunk: -2, arms: 1 } },
+      };
+      const wearing = async (...stems: string[]) => {
+        const look = {
+          ...{ bodyType: "female", skinTint: "mytown_moss" },
+          layers: Object.fromEntries(
+            stems.map((stem) => [parts.items[stem]!.typeName, { stem, color: "light" }]),
+          ),
+        };
+        const id = crypto.randomUUID().padEnd(43, "x");
+        const answer = await crossing().arrive({
+          ...{ from: FARM, state, pass: passFrom({ id, look }) },
+        });
+        const player = (await playerCalled("who" in answer ? answer.who : ""))!;
+        const [row] = await db
+          .select({ look: characterAppearance })
+          .from(characterAppearance)
+          .innerJoin(characters, eq(characters.id, characterAppearance.characterId))
+          .where(eq(characters.playerId, player.id));
+        return row!.look;
+      };
+      const have = async (some?: GameCharacterParts) => {
+        useGameCharacters(some);
+        await activateAvatarManifest(getCatalog(), db);
+      };
+      afterEach(() => have());
+
+      it("leaves out a skin, a head and a build that this world doesn't have", async () => {
+        const look = await wearing("mytown_head", "mytown_small");
+        expect(look).toMatchObject({ bodyType: "female", skinTint: "amber" });
+        expect(Object.keys(look.layers as object).sort()).toEqual(["clothes", "legs"]);
+      });
+
+      it("keeps those it has, but none that it has only for some characters", async () => {
+        await have(parts);
+        const look = await wearing("mytown_head", "mytown_small");
+        expect(look.skinTint).toBe("mytown_moss");
+        expect(look.layers).toMatchObject({ head: { stem: "mytown_head", color: "mytown_moss" } });
+        expect(look.layers).not.toHaveProperty("build");
+        expect((await wearing("mytown_long_head")).layers).not.toHaveProperty("head");
+      });
     });
 
     it("lets nobody in without a good pass from a world that is welcome", async () => {

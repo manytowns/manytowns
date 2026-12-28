@@ -85,7 +85,6 @@ const LIGHT_BODY = `<div id="light">
       <h2>Weather</h2>
       <div><div id="sky"></div><div id="sky-from"></div></div>
       <div id="skies" role="radiogroup" aria-label="Weather in town"></div>
-      <p class="dim">Never changes a roll.</p>
     </section>
     <section id="darkness" hidden>
       <h2>Darkness</h2>

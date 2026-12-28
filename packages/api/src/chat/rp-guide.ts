@@ -252,14 +252,23 @@ export function startGuide<V extends GuideView = GuideView>(
   function smallPrint(): HTMLElement[] {
     if (isHeld === undefined) return [];
     const isTouch = matchMedia("(pointer:coarse)").matches;
+    const { about } = byId("guide").dataset;
+    const steps = el("a", "", "First steps, with pictures");
+    if (about) Object.assign(steps, { href: `${about}#steps`, target: "_blank", rel: "noopener" });
     return [
       el(
         "p",
         "dim",
         isTouch
           ? "To walk, drag the round stick."
-          : "Walk with the arrow keys. SPACE does what the button at the bottom says.",
+          : "Walk with W A S D or the arrow keys, and hold Shift to run.",
       ),
+      el(
+        "p",
+        "dim",
+        `Next to something you can use, a button says what it does. ${isTouch ? "Tap it." : "Press Space, or click it."}`,
+      ),
+      ...(about ? [el("p", "", steps)] : []),
       el(
         "div",
         "acts",
@@ -320,7 +329,9 @@ export function startGuide<V extends GuideView = GuideView>(
     } else if (asStaff) {
       const waiting = [...(extras.waiting?.(view) ?? []), ...(view.calls ?? []).map(staffCall)];
       parts.push(
-        waiting.length > 0 ? el("div", "", ...waiting) : el("p", "dim", "Nobody is waiting."),
+        waiting.length > 0
+          ? el("div", "", ...waiting)
+          : el("p", "dim", "Nobody has called a Guide."),
         el(
           "div",
           "acts",

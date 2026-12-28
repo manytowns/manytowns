@@ -10,6 +10,7 @@ import { loadSelectedCharacter, setSelectedCharacter } from "../character-select
 import type { ApiConfig } from "../config.ts";
 import { findOrCreatePlayer } from "../identity.ts";
 import { getCatalog } from "../lpc-catalog.ts";
+import { aboutUrl } from "../routes/about.ts";
 import { esc, layout, type LayoutOptions } from "../routes/_layout.ts";
 import { loadOwnedCharacter, sendCharacterNotFound } from "../routes/viewer/character-access.ts";
 import { enterWorldUrl } from "../routes/viewer/character-presentation.ts";
@@ -110,7 +111,10 @@ export function registerPlainCharacterRoutes(
 
   app.get("/characters/new", async (request, reply) => {
     const player = await findOrCreatePlayer(db, request.identity!, config);
-    return send(reply, "New character", newForm(), tools(player));
+    const steps = config.hasAboutPage
+      ? `<p style="margin-bottom:1rem"><a href="${esc(aboutUrl(config))}#steps">New here? See the first steps</a></p>`
+      : "";
+    return send(reply, "New character", steps + newForm(), tools(player));
   });
 
   app.post<{ Body: Record<string, unknown> }>("/characters/new", async (request, reply) => {

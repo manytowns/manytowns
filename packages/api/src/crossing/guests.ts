@@ -7,6 +7,7 @@ import type { ApiConfig } from "../config.ts";
 import { findOrCreatePlayerByIdentifier, GUEST } from "../identity.ts";
 import { getCatalog, validateAppearanceLayers } from "../lpc-catalog.ts";
 import type { CharacterAppearanceValues } from "../player-management/appearance.ts";
+import { isOffered } from "../routes/viewer/creator-fit.ts";
 import {
   appearanceInputFromForm,
   creatorSelectionPolicy,
@@ -44,10 +45,11 @@ async function lookHere(db: Db, seed: string, look: Look): Promise<CharacterAppe
     string,
     { stem?: unknown; color?: unknown } | null
   >;
-  const raw = Object.values(worn).map((part) => ({
-    stem: String(part?.stem),
-    color: String(part?.color),
-  }));
+  const { items } = getCatalog();
+  const raw = Object.values(worn)
+    .map((part) => ({ stem: String(part?.stem), color: String(part?.color) }))
+    // This game can't say yet whether a part it keeps for some characters fits this one.
+    .filter(({ stem }) => Object.hasOwn(items, stem) && isOffered(stem, items[stem]!));
   const layers: Record<string, unknown> = validateAppearanceLayers(
     raw,
     bodyType,
