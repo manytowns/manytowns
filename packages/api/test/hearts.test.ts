@@ -239,9 +239,9 @@ describe("hearts at a table", () => {
     hearts.leave(t, first!);
     expect([t.phase, t.winner]).toEqual(["between", rest[1]]);
     expect(hearts.totals(t).reduce((sum, { balance }) => sum + balance, 0)).toBe(0);
-    const stakes = { kind: "currency", text: null, each: 2 } as const;
+    const stakes = { kind: "currency", text: null, each: 2, paid: true } as const;
     expect(pointsDues(view(t, rest[1]!), stakes)).toBe(
-      "Everybody else owes you 2 local currency each.",
+      "Everybody else owes you 2 local currency each. The game moves it by itself.",
     );
   });
 
