@@ -17,7 +17,9 @@ What changed for people who play or run a game, newest first.
   same.
 - The look of a game can bring a dartboard, `board-darts`, and other names for the two games.
 
-A game has to change nothing.
+### Changed
+
+- **To update:** nothing to change in a game, for these two games.
 
 ## [0.1.12] - 2026-12-28
 
