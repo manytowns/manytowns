@@ -58,6 +58,13 @@ describe("/about", () => {
     expect(body).toMatch(/<meta property="og:description" content="[^"]{20,}">/u);
   });
 
+  it("says which art is made with AI, and where an artist can write", async () => {
+    const { body } = await read();
+    expect(body).toContain("made with AI tools");
+    expect(body).toContain(`href="mailto:art@manytowns.com"`);
+    expect(body).toContain(`href="https://app.mill.example/chat/credits">Credits page<`);
+  });
+
   it("leads to the settings only where the directory is kept", async () => {
     const worldLists = { keepsList: true };
     expect((await read({ worldLists })).body).toContain(`href="/settings"`);

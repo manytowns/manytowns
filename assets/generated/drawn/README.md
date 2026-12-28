@@ -9,6 +9,7 @@ how each is cut.
 Made for Manytowns with AI tools, except where a piece is painted over another artist's:
 
 - `FALLEN_STONE*` over [LPC] Desert Ruins by bluecarrot16, commissioned by Pierre Vigier, OGA-BY 3.0.
+  The same stones lie in `FALLEN_BEAMS*` and `WALL_BREACH`.
 - The ruined and patched sofa, armchair, plank chair, bed, floor lamp and rug over LPC Revised by Eliza
   Wyatt and others, OGA-BY 3.0.
 - The wardrobe, dresser and bookcase over Home Objects by Jannax, CC0.

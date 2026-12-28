@@ -14,6 +14,10 @@ describe("credits", () => {
     expect(page).not.toMatch(/see attribution notice|curated extraction|build artifacts/u);
   });
 
+  it("says what was made with AI tools", () => {
+    expect(page).toContain("<h2>Made with AI tools</h2>");
+  });
+
   it("names everybody whose sounds the game plays", () => {
     const names = [...at("rpgjs/assets/sounds/CREDITS.txt").matchAll(/ by (\w+)/gu)];
     expect(names.length).toBeGreaterThan(10);

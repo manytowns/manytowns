@@ -104,12 +104,13 @@ The tarot cards in `packages/theme/manytowns/tarot` were drawn by Pamela Colman 
 them as public domain. They are **not** under the license above. Spain may protect them until the end of 2031. The card
 back is ours.
 
-The logo, the icon and the sign-in picture are ours and are **not** shared under that license.
+The logo, the icon and the sign-in picture were made for Manytowns with AI tools. They are ours and are **not** shared under that license.
 
 ## The small pictures on the screens
 
 The papers, envelopes, keys, lantern, voices and marks were made for this project with an image generator.
-They copy no artist's set that we know of. The icons redrawn from game-icons.net are in
+They copy no artist's set that we know of, but for the stones in
+`rpgjs/public/marks/rubble.png`: those are from Desert Ruins by bluecarrot16, named above. The icons redrawn from game-icons.net are in
 `THIRD-PARTY-NOTICES.txt`.
 
 ## Anytown

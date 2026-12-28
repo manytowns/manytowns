@@ -1,5 +1,5 @@
 import "../style.css";
-import { comeBack } from "./again";
+import { comeBack, ticketLeft } from "./again";
 import { askIn, play, Refused } from "./game";
 import { startOver, wayHome } from "./settings";
 
@@ -30,7 +30,7 @@ function stop(title: string, text: string, again: string) {
 }
 
 try {
-  const entrance = await askIn(location.pathname + location.hash);
+  const entrance = await askIn(location.pathname + location.hash, { left: ticketLeft() });
   if (entrance) {
     let isRemoved = false;
     await play(entrance, (room, at, removed) => {

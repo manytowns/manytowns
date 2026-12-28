@@ -351,15 +351,18 @@ function drawLines(view: OocNow, isOpened: boolean): void {
     [TOWN]: view.lines,
     [ALL]: view.allTowns?.lines,
   }[current];
+  const kept = view.isVisitor
+    ? "What you write is deleted a day after you were last here."
+    : "Kept for 30 days.";
   const about =
     current === ROOM
       ? "Anybody in this room can read this, and so can whoever comes in within a day."
       : current === TOWN
-        ? "Everybody in this town can read this, in any of its rooms. Kept for 30 days."
+        ? `Everybody in this town can read this, in any of its rooms. ${kept}`
         : current === ALL && !view.allTowns?.isOpen
           ? "Turned off. Only staff see this tab now."
           : current === ALL
-            ? "Everybody in every town can read this. You aren't told about new messages here. Kept for 30 days."
+            ? `Everybody in every town can read this. You aren't told about new messages here. ${kept}`
             : `Only you and ${name} can read this. It waits in their inbox if they aren't here.${
                 thread?.as ? ` ${name} knows you here as ${thread.as}.` : ""
               }`;

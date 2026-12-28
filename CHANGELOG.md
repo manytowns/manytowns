@@ -2,7 +2,7 @@
 
 What changed for people who play or run a game, newest first.
 
-## [Unreleased] (follows 0.1.12)
+## [Unreleased] (follows 0.1.13)
 
 ### Added
 
@@ -75,6 +75,41 @@ What changed for people who play or run a game, newest first.
 - `/api/busy` answers with a list in every game now, never with `null`.
 - `WA.camera.set` with a part of the map goes there at once when `smooth` is `false`. It glided whatever a script said.
   A script that says nothing about it still gets the glide.
+
+## [0.1.13] - 2026-12-28
+
+### Added
+
+- **A game can choose which games its tables offer**, with a list of ids in `tables.games`. People only see those, and
+  the server starts no others. A table where another one is being played can finish it. With a list, games that come
+  with a later version stay off until they are on it. Without one, people can play all of them, as before. See "Which
+  games are at the tables" in `docs/a-game.md`.
+
+### Changed
+
+- **To update:** a game has to change nothing. The database stays as it is, and no map has to be built again.
+  Furniture and other props now show faintly in a pitch-dark room. If one of them was a secret there, leave it as a
+  paper, a track or a figure instead: those stay hidden.
+- The page about Manytowns says how its art is made, which part of it is made with AI tools, and where an artist can
+  write who would like to be paid to replace a piece.
+
+### Fixed
+
+- **Nobody meets a second figure of themselves after losing the connection.** When the page comes back, the figure
+  from before goes at once. Somebody who lost the connection and doesn't come back is gone from the room and from
+  the lists of who is there after about half a minute. A second tab, and a line that falters for less than that,
+  are left alone.
+- **People can find their way in a pitch-dark room.** Walls, houses and furniture show faintly away from the light, and
+  places somebody has had light in show more clearly than before. NPCs still can't be seen in the dark.
+- Papers, tracks and other things that staff leave in a pitch-dark room can't be seen until somebody has had light
+  there. A figure left as a clue is out of sight whenever no light reaches it, like an NPC.
+- What a visitor without an account said is deleted with them in every case. It stayed for up to 30 days when somebody
+  had whispered with them or reported them, or when they were banned. The chat panel now tells visitors that their words
+  go a day after they were last here, not after 30 days. Whispers and private messages stay locked for 30 days, as it
+  says beside them.
+- **The credits page says what was made with AI tools.** It left those props and pictures out.
+- The credits of the fallen beams, the broken wall and the rubble name the artist whose stones are in them.
+- On narrow phones, the top of one speech bubble was cut off in the scene on the page about Manytowns.
 
 ## [0.1.12] - 2026-12-28
 

@@ -1,6 +1,6 @@
 # Credits for Manytowns' look
 
-- **Logo and icon** (`logo.webp`, `icon.png`) and the **sign-in picture** (`sign-in.webp`): our own.
+- **Logo and icon** (`logo.webp`, `icon.png`) and the **sign-in picture** (`sign-in.webp`): our own, made with AI tools.
   They are not under the license below.
 - **Pictures in `art/`**: CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/). Drawn for
   Manytowns with ChatGPT, except:

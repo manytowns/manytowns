@@ -27,6 +27,7 @@ What rooms remember is kept in `rooms.state.json`, or the file `STATE_FILE` name
 - A room's id may hold only letters, digits, `-` and `_`. Anything else fails with "Not found".
 - A player's id must not be a bare number: with several people in a room, the browser crashes.
 - Somebody who leaves stays standing there for minutes unless `onLeave` removes them.
+- It never notices a line that broke without a word. `src/server/lines.ts` asks every ten seconds and ends those.
 - `auth()` runs for every room, not once, so every door needs its own ticket.
 - Pixi lays out all it draws together again whenever one thing changes depth, and somebody who walks
   does so all the time. What many tiles are drawn in needs `isRenderGroup`, away from the people.

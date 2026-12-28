@@ -5,6 +5,7 @@ import { SOUNDS_LAYER } from "../shared/sounds";
 import { readSpatialArea, type SpatialArea } from "../shared/spatial-audio";
 import type { Drawn, TileChange } from "./draw";
 import type { IndoorDoors, NamedPlace } from "./indoor-doors";
+import type { RoomDark } from "./dark";
 import { type Mark, marksOn } from "./marks";
 import { personMenu } from "./people";
 import { type Turn, TURNS } from "./offers";
@@ -74,6 +75,7 @@ export interface Place {
   map: TiledMap;
   wam: Wam;
   drawn: Drawn;
+  dark: RoomDark;
   doors: IndoorDoors;
   people: Person[];
   remembered: Record<string, unknown>;
@@ -260,7 +262,7 @@ export function startScripts(world: World) {
     setTiles: (_from, tiles: TileChange[]) => place!.drawn.setTiles(tiles),
     placeWebsite: (_from, options) => screen.layPaper(options),
     removeWebsite: (_from, name: string) => screen.removePaper(name),
-    putMark: (_from, mark: Mark) => marks.put(place!.drawn, mark),
+    putMark: (_from, mark: Mark) => marks.put(place!, mark),
     chooseSpot: (_from, look: unknown) => world.choose(String(look)),
     liftMark: (_from, id: string) => marks.lift(id),
     pointTo: (_from, to: Point | null) => world.pointTo(to),
