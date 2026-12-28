@@ -66,6 +66,8 @@ export interface GameKind {
   usualComputers?: number;
   /** Always against the house: for fun, or for currency where the house has some. */
   isAgainstHouse?: true;
+  /** Not for tournaments: it doesn't end with one of them ahead. */
+  noTournament?: true;
   /** Nobody can play it well or badly. */
   isLuck?: true;
   rules: readonly HouseRule[];
@@ -127,6 +129,7 @@ export const GAMES: readonly GameKind[] = [
     chips: true,
     forCurrency: true,
     mostComputers: 3,
+    noTournament: true,
     rules: [
       CHIPS,
       {
@@ -262,6 +265,7 @@ export const GAMES: readonly GameKind[] = [
     chips: true,
     forCurrency: true,
     mostComputers: 3,
+    noTournament: true,
     isLuck: true,
     rules: [
       MORE_CHIPS,
@@ -380,6 +384,10 @@ export const GAMES: readonly GameKind[] = [
 
 export const gameKind = (id: string): GameKind | undefined => GAMES.find((one) => one.id === id);
 
+/** Whether a game can be played for this at all. */
+export const isPlayedFor = (kind: GameKind, stakes: string): boolean =>
+  stakes === "fun" || (stakes === "currency" ? kind.forCurrency : !kind.isAgainstHouse);
+
 /** What a game is called here: a look can give it another name. */
 export const titleOf = (id: string): string => named(id, gameKind(id)?.title ?? id);
 
@@ -438,4 +446,76 @@ export interface BendWords {
 /** The same for somebody who can use it, with how much they have left. */
 export interface Bend extends BendWords {
   left: number;
+}
+
+export const TOURNAMENT_NAME_MAX = 60;
+export const TOURNAMENT_PRIZE_MAX = 100;
+/** Hands or rounds after which whoever has the most chips wins a match. */
+export const TOURNAMENT_ROUNDS = 15;
+/** The most people at one table, as the games have it. */
+export const seatsAt = (id: string): number => (gameKind(id)?.mostComputers === 1 ? 2 : 5);
+
+/** How a table can look, beside the way the game's own look has it. */
+export const FELTS = ["plain", "red", "blue", "brown", "black"] as const;
+export type Felt = (typeof FELTS)[number];
+export const STAKES = ["fun", "currency", "own"] as const;
+
+/** The house rules of one table in a room, as staff set them. */
+export interface TableHouse {
+  /** What the table is called, such as "The back table". */
+  name: string | null;
+  /** What can be played there. Null: every game the town has. */
+  games: GameId[] | null;
+  /** What can be played for. */
+  stakes: Array<(typeof STAKES)[number]>;
+  /** The highest bet, and the most a loser pays. */
+  most: number | null;
+  /** Who deals for the house. */
+  dealer: string | null;
+  felt: Felt;
+  /** A line everybody reads before they sit down. */
+  words: string | null;
+}
+
+export const PLAIN_HOUSE: TableHouse = {
+  name: null,
+  games: null,
+  stakes: [...STAKES],
+  most: null,
+  dealer: null,
+  felt: "plain",
+  words: null,
+};
+export const HOUSE_NAME_MAX = 40;
+export const HOUSE_WORDS_MAX = 160;
+
+/** What staff sent, checked, or the line that says what is wrong with it. */
+export function readHouse(value: unknown): TableHouse | string {
+  const sent = (value ?? {}) as Record<string, unknown>;
+  const line = (words: unknown): string | null =>
+    (typeof words === "string" && words.replace(/\s+/gu, " ").trim()) || null;
+  const [name, dealer, words] = [line(sent.name), line(sent.dealer), line(sent.words)];
+  if ([name, dealer].some((one) => one && one.length > HOUSE_NAME_MAX)) {
+    return `Names can have ${HOUSE_NAME_MAX} characters.`;
+  }
+  if (words && words.length > HOUSE_WORDS_MAX) {
+    return `The line can have ${HOUSE_WORDS_MAX} characters.`;
+  }
+  const picked = <T extends string>(from: readonly T[], some: unknown): T[] =>
+    from.filter((one) => Array.isArray(some) && some.includes(one));
+  const ids = GAMES.map(({ id }) => id);
+  const games = sent.games === null || sent.games === undefined ? null : picked(ids, sent.games);
+  if (games?.length === 0) return "Leave at least one game on.";
+  const stakes = picked(STAKES, sent.stakes);
+  if (stakes.length === 0) return "Leave at least one thing to play for.";
+  const left = GAMES.filter(({ id }) => !games || games.includes(id));
+  if (!left.some((kind) => stakes.some((one) => isPlayedFor(kind, one)))) {
+    return "None of these games can be played for that.";
+  }
+  const most = sent.most ?? null;
+  if (most !== null && !(Number.isInteger(most) && Number(most) >= 1 && Number(most) <= EACH_MAX)) {
+    return `The highest bet is a whole number up to ${num(EACH_MAX)}.`;
+  }
+  const felt = FELTS.find((one) => one === sent.felt) ?? "plain";
+  return { name, games, stakes, most: most as number | null, dealer, felt, words };
 }

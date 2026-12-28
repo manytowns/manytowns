@@ -33,6 +33,7 @@ const ASK_MS = 30_000;
 const TOLD_KEY = "mt_inbox_told";
 const TITLES: Record<string, NonNullable<InboxItem["frame"]>> = {
   "/chat/keys": ["Inventory", "center"],
+  "/chat/game-table": ["Tournaments", "center"],
 };
 
 /** Everything in it, the newest first. */

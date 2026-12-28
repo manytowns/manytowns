@@ -43,6 +43,7 @@ import {
   gameKind,
   houseLine,
   ruleOf,
+  type TableHouse,
   type Bend,
   type BendWords,
   type GameId,
@@ -50,6 +51,7 @@ import {
 } from "./rp-table-games.ts";
 import { PLAIN_LOOK, setTableLook, type TableLook } from "./rp-table-look.ts";
 import { drawStart, whatToSend, type Chosen } from "./rp-table-start.ts";
+import type { TournamentMine, TournamentView } from "./rp-tournament.ts";
 import {
   drawTwentyOne,
   drawWorth,
@@ -81,6 +83,8 @@ export interface Slip {
   seats: Array<{ name: string; balance: number }>;
   debts: Debt[];
   closed: boolean;
+  /** The game moves currency after each round, so what is owed is what it couldn't move. */
+  paid?: true;
 }
 
 export interface TableLine {
@@ -111,6 +115,8 @@ export interface PokerView {
   step: number;
   pot: number;
   high: number;
+  /** The most one raise can be at this table; null for all of it. */
+  most: number | null;
   /** The cards everybody shares, or null in a game without them. */
   board: string[] | null;
   turn: string | null;
@@ -139,11 +145,32 @@ export interface GameTableView {
     turnLeftMs: number | null;
     view: GameView;
     slip: Slip;
+    /** Who looks on without sitting here, by name. */
+    watching: string[];
+    /** The tournament match that is played here, while it isn't decided. */
+    match: {
+      name: string;
+      round: number;
+      /** How many games it takes. */
+      wins: number;
+      people: string[];
+      canSit: boolean;
+    } | null;
   } | null;
   /** The reader's last table here, when none is open. */
   last: Slip | null;
   /** With no table open: what local currency is called now, or null where there is none. */
   currency: string | null;
+  /** The game moves currency by itself, and has a house to play against for it. */
+  paysItself: boolean;
+  hasHouse: boolean;
+  /** What staff set for this table, and the games that leaves. */
+  house: TableHouse;
+  games: GameId[];
+  isStaff: boolean;
+  tournaments: TournamentView[];
+  /** The matches the reader has to play. */
+  mine: TournamentMine[];
 }
 
 export const STAKES_TEXT_MAX = 60;
@@ -201,11 +228,16 @@ export function slipLines(slip: Slip): string[] {
 /** After board games there is only something to show when somebody owes something. */
 const isWorthShowing = ({ counts, debts }: Slip): boolean => counts === "chips" || debts.length > 0;
 
-export function slipAdvice({ counts, stakes, closed }: Slip): string {
+export function slipAdvice({ counts, stakes, closed, paid, debts }: Slip): string {
   const open = closed ? "" : " The table is still going, so this can change.";
   if (stakes.kind === "fun") return `You played for fun, so nobody owes anything.${open}`;
   if (stakes.kind === "own")
     return counts === "chips" ? `${stakesLine(stakes)}.${open}` : open.trim();
+  if (paid) {
+    return debts.length === 0
+      ? `What you won or lost is out of your bag or in it already.${open}`
+      : `This much couldn't be moved, because somebody didn't have it any more.${open}`;
+  }
   return `No currency has moved. Staff can move it after the game.${open}`;
 }
 
@@ -304,6 +336,7 @@ export function choices(
     };
   }
   const left = seat.chips - me.owed;
+  const most = Math.min(left, game.most ?? left);
   const verb = game.high === 0 ? "Bet" : "Raise";
   const bet = (id: string, label: string, raise: number): TableButton => ({
     id,
@@ -316,9 +349,12 @@ export function choices(
       { id: "fold", label: "Fold", move: { do: "fold", step } },
       { ...bet("call", me.owed ? `Call ${me.owed}` : "Check", 0), main: true },
       ...(game.board ? [2, 5, 10] : [2, 5])
-        .filter((n) => n < left)
+        .filter((n) => n < left && n <= most)
         .map((n) => bet(`raise-${n}`, `${verb} ${n}`, n)),
-      ...(left > 0 ? [bet("all-in", `All in (${seat.chips})`, left)] : []),
+      ...(most < left && ![2, 5, 10].includes(most)
+        ? [bet(`raise-${most}`, `${verb} ${most}`, most)]
+        : []),
+      ...(left > 0 && most === left ? [bet("all-in", `All in (${seat.chips})`, left)] : []),
     ],
   };
 }
