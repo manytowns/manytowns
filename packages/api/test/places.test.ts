@@ -253,6 +253,53 @@ it("names a locked door to whoever was let in, and never a hidden one", async ()
   expect(await names()).not.toContain("The den");
 });
 
+it("shows a home behind a door that locks to whoever may go in, and its owner's as theirs", async () => {
+  const [room, area] = [inside("locked"), randomUUID()];
+  maps[room] = {
+    areas: [{ ...{ id: area, name: "hut", x: 64, y: 0, width: 32, height: 32 }, properties: plot }],
+    vendor: { manytowns: { plotType: "home" } },
+  };
+  const { doors, homes, plotClaims } = schema;
+  const me = (await db.query.characters.findFirst({ where: eq(schema.characters.id, mine) }))!;
+  const them = (await db.query.characters.findFirst({
+    where: eq(schema.characters.name, "them"),
+  }))!;
+  const den = (await db.query.doors.findFirst({ where: eq(doors.areaName, "door-locked") }))!;
+  const live = async (who: typeof me, unlocked: boolean) => {
+    await db.update(doors).set({ name: "The hut", unlocked }).where(eq(doors.id, den.id));
+    const claimed = { roomPath: room, areaId: area, areaName: "hut", plotType: "home" as const };
+    const [claim] = await db
+      .insert(plotClaims)
+      .values({ ...claimed, playerId: who.playerId })
+      .returning();
+    const home = { claimId: claim!.id, characterId: who.id, name: "The hut", doorId: den.id };
+    await db.insert(homes).values(home);
+    await db
+      .insert(schema.doorPeople)
+      .values({ ...{ doorId: den.id, characterId: who.id }, role: "owner" });
+    return async () => {
+      await db.delete(schema.doorPeople);
+      await db.delete(homes).where(eq(homes.claimId, claim!.id));
+      const releasedAt = new Date(Date.now() + 1000);
+      await db.update(plotClaims).set({ releasedAt }).where(eq(plotClaims.id, claim!.id));
+    };
+  };
+  let leave = await live(them, true);
+  expect(await names()).toContain("The hut");
+  await db.update(doors).set({ unlocked: false }).where(eq(doors.id, den.id));
+  expect(await names()).not.toContain("The hut");
+  await leave();
+
+  leave = await live(me, false);
+  const { places } = await list();
+  const mineHere = places.find(({ room: at }) => at === room)!;
+  expect(mineHere).toMatchObject({ name: "Your home", about: "In the hut" });
+  expect(mineHere.spots.map(({ box }) => box?.x)).toEqual([160, 64]);
+  expect(places.map(({ name }) => name)).not.toContain("The hut");
+  await leave();
+  await db.update(doors).set({ name: "The den", unlocked: false }).where(eq(doors.id, den.id));
+});
+
 it("shows staff the rooms of theirs and what is locked", async () => {
   expect(await names(TOWN, true)).toEqual(expect.arrayContaining(["The den", "The staff room"]));
 });

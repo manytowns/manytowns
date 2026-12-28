@@ -246,6 +246,22 @@ export function atAddresses(plan: MapPlan): MapPlan {
   };
 }
 
+/**
+ * The room of this map whose only spot to claim makes `area` its owner's front door: a plain
+ * locked way in, and the only one. The server finds it the same way (findHomeDoor).
+ */
+export function homeBehind(plan: MapPlan, area: PlanArea): RoomPlan | undefined {
+  const { exit, lock } = area;
+  if (!exit || !lock || lock.hidden || lock.opensFor.length) return undefined;
+  const target = placeOf(exit.url);
+  const room = plan.rooms.find(({ key }) => key === target);
+  if (room?.areas.filter(({ claim }) => claim).length !== 1) return undefined;
+  const ways = placesOf(plan).flatMap(({ place }) =>
+    place.areas.filter((one) => one.lock && one.exit && placeOf(one.exit.url) === target),
+  );
+  return ways.length === 1 ? room : undefined;
+}
+
 /** A lock for a door just drawn. */
 export const newLock = (key: string, name: string): PlanLock => ({ key, name, opensFor: [] });
 

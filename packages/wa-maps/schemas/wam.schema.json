@@ -290,6 +290,13 @@
             "string",
             "null"
           ]
+        },
+        "letsIn": {
+          "description": "Who may come in until its owner says: anybody, unless this says otherwise.",
+          "enum": [
+            "keys",
+            "owner"
+          ]
         }
       },
       "required": [

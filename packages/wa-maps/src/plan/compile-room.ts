@@ -195,7 +195,7 @@ export function compileRoomPlan(
             ? [areaProps.exit(address(area.exit.url), area.exit.to)]
             : []),
           ...(area.arrive ? [areaProps.start()] : []),
-          ...(area.claim ? [areaProps.personalArea("dynamic")] : []),
+          ...(area.claim ? [areaProps.personalArea("dynamic", [], area.letsIn)] : []),
         ],
       })),
       ...(options.areas ?? []),

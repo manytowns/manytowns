@@ -186,6 +186,9 @@ export interface PlanArea extends PlanRect {
   arrive?: boolean;
   /** Inside: a player can claim it as their own, and furnish it. */
   claim?: boolean;
+  /** For one to claim, with a door of its own: who may come in until its owner says. Anybody,
+   * unless this says otherwise. */
+  letsIn?: PlanLetsIn;
   /** A locked door: on a way out it guards the way, else it fills a doorway here. */
   lock?: PlanLock;
   /** For the hidden door of this place: a panel to read, or a light by this spot
@@ -194,6 +197,9 @@ export interface PlanArea extends PlanRect {
   /** Heard by whoever stands here: an id from AREA_SOUNDS (zones.ts). */
   sound?: string;
 }
+
+/** Whoever has a key, or the owner alone. */
+export type PlanLetsIn = "keys" | "owner";
 
 /**
  * Something about a character that opens a door by itself. Which kinds there are

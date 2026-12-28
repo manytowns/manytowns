@@ -10,6 +10,7 @@ import type { BuiltDoor } from "@manytowns/wa-maps/src/plan/built-doors.ts";
 import { atAddresses, openerValue } from "@manytowns/wa-maps/src/plan/doors.ts";
 import { OUTDOORS, placeOf, type MapPlan } from "@manytowns/wa-maps/src/plan/map-plan.ts";
 import type { DoorRules } from "../../doors.ts";
+import { findHomeDoor, giveHomeDoor, keepHomeDoor } from "../../home-doors.ts";
 import { hideDoor, isArrival, openerGroups, removeDoor } from "./doors.ts";
 
 /** What only the server can tell is wrong with a map's doors, or undefined. */
@@ -70,6 +71,21 @@ export async function mapDoorProblem(
   return undefined;
 }
 
+/** Somebody claimed the room before it had a door that locks. */
+async function giveToWhoeverLivesThere(tx: Db, doorId: string, roomPath: string): Promise<void> {
+  const { homes, plotClaims } = schema;
+  const [found] = await tx
+    .select({ home: homes, area: plotClaims.areaName, playerId: plotClaims.playerId })
+    .from(homes)
+    .innerJoin(plotClaims, eq(plotClaims.id, homes.claimId))
+    .where(and(eq(plotClaims.roomPath, roomPath), isNull(plotClaims.releasedAt)));
+  if (!found || found.home.doorId) return;
+  const place = { roomPath, areaName: found.area, isAlone: true };
+  if ((await findHomeDoor(tx, place)) !== doorId) return;
+  await giveHomeDoor(tx, doorId, found.home, found.playerId);
+  await tx.update(homes).set({ doorId }).where(eq(homes.claimId, found.home.claimId));
+}
+
 /** Make the game's doors those of the map that was just built. */
 export async function recordMapDoors(
   tx: Db,
@@ -86,7 +102,7 @@ export async function recordMapDoors(
     .set({ areaName: sql`${doors.id}::text` })
     .where(eq(doors.mapPlanId, mapPlanId));
 
-  for (const { key, hidden, opensFor, ...at } of built) {
+  for (const { key, hidden, opensFor, isHome, ...at } of built) {
     // A door typed on the Doors page for this very spot becomes the map's, keys and all.
     const [mine] = await tx
       .select({ id: doors.id })
@@ -112,9 +128,19 @@ export async function recordMapDoors(
         .set({ ...set, ...(hidden ? { openedAt: null } : {}), updatedAt: new Date() })
         .where(eq(doors.id, id));
     } else {
-      const [row] = await tx.insert(doors).values(set).returning({ id: doors.id });
+      // The front door of a home stands open until somebody lives there.
+      const [row] = await tx
+        .insert(doors)
+        .values({ ...set, unlocked: isHome })
+        .returning({ id: doors.id });
       id = row!.id;
     }
+    const home = await keepHomeDoor(tx, id);
+    if (home) {
+      const now = home === "lost" ? { unlocked: isHome } : { name: home.name };
+      await tx.update(doors).set(now).where(eq(doors.id, id));
+    }
+    if (isHome) await giveToWhoeverLivesThere(tx, id, at.targetPath!);
     await hideDoor(tx, id, hidden);
   }
 }

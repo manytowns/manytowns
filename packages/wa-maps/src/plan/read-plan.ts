@@ -188,6 +188,9 @@ function within(width: number, height: number) {
       ...(area["exit"] === undefined ? {} : { exit: way(area["exit"], label) }),
       ...(area["arrive"] === true ? { arrive: true } : {}),
       ...(area["claim"] === true ? { claim: true } : {}),
+      ...(area["claim"] === true && (area["letsIn"] === "keys" || area["letsIn"] === "owner")
+        ? { letsIn: area["letsIn"] }
+        : {}),
       ...(area["lock"] === undefined
         ? {}
         : { lock: lock(object(area["lock"], "A lock could not be read."), label) }),

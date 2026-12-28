@@ -17,6 +17,8 @@ type LookedAt = Point & { width?: number; height?: number; smooth?: boolean };
 /** What the scripts need of the game around them. Places are a figure's middle, as they count it. */
 export interface World {
   position(): Point;
+  /** The middle of a figure standing where their chair is, while they sit on one. */
+  chair(): Point | undefined;
   picture(): string;
   teleport(to: Point): void;
   /** Walks there, at the script's own speed if it names one. */
@@ -236,7 +238,7 @@ export function startScripts(world: World) {
       const key = `${kind}:${name}`;
       if (!from.asked.has(key)) from.inside.delete(key);
       from.asked.add(key);
-      if (areas.some((area) => area.kind === kind && area.name === name && area.holds(at))) {
+      if (areas.some((area) => area.kind === kind && area.name === name && isIn(area, at))) {
         enter(from, key);
       }
     },
@@ -330,6 +332,11 @@ export function startScripts(world: World) {
     pressToWalk: (_from, on: boolean) => world.pressToWalk(on),
     chatMessage: () => notYet("lines in the out-of-character chat"),
   };
+  /** On a chair they are where they stood, and where the chair is. */
+  function isIn({ holds }: { holds(at: Point): boolean }, at: Point): boolean {
+    const chair = world.chair();
+    return holds(at) || (chair !== undefined && holds(chair));
+  }
   /** Where they stand in the middle of it: in the nearest, if several go by that name. */
   function middleOfArea(name: string): Point | undefined {
     const me = world.position();
@@ -364,8 +371,8 @@ export function startScripts(world: World) {
     const at = world.position();
     for (const { kind, name, holds } of areas) {
       const key = `${kind}:${name}`;
-      const isIn = holds(at);
-      for (const one of frames.values()) (isIn ? enter : leave)(one, key);
+      const now = isIn({ holds }, at);
+      for (const one of frames.values()) (now ? enter : leave)(one, key);
     }
     const now = spotOf(at);
     const following = (what: string) =>
