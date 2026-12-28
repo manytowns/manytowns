@@ -189,3 +189,27 @@ describe("a night of werewolf", () => {
     expect(gone).toMatchObject({ out: "left", left: true });
   });
 });
+
+it("moves computer players on by the clock, without writing each of their turns down", async () => {
+  await db.delete(schema.liveTables);
+  const setup = { rules: { minutes: 2 }, computers: 5 };
+  const begun = await ask(0, "start", { game: "werewolf", stakes: { kind: "fun" }, setup });
+  expect(begun.status, begun.body.message).toBe(200);
+  const night = await move(0, { do: "start", game: 0 });
+  expect(viewOf(night).players.filter(({ computer }) => computer)).toHaveLength(5);
+  const later = () => db.update(schema.liveTables).set({ turnEndsAt: new Date(Date.now() - 1) });
+  await later();
+  let table = await look(0);
+  expect(viewOf(table).phase).toBe("day");
+  const written = await db.select().from(schema.liveTableMoves);
+  for (let turn = 1; turn <= 5; turn += 1) {
+    await later();
+    table = await look(0);
+    expect(viewOf(table).said.length).toBeGreaterThanOrEqual(turn);
+    const left = table.turnLeftMs! + viewOf(table).laterMs;
+    expect(Math.abs(left - (120_000 - turn * 3_000))).toBeLessThan(1_000);
+  }
+  expect(await db.select().from(schema.liveTableMoves)).toHaveLength(written.length);
+  // Only people have a line in the slip.
+  expect(table.slip.seats.map(({ name }) => name)).toEqual(["Ada"]);
+});

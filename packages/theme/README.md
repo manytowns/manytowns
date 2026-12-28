@@ -115,7 +115,7 @@ alone is the suit. Suits and symbols are written small, as in "king of roses".
 
 Werewolf can become another story with the same rules: a traitor on a ship, or a murderer at a dinner. Name the
 roles `wolf`, `seer`, `healer` and `villager`, the two sides `wolves` and `village`, and the game itself. What is
-said uses the new names by itself. `lines` puts it in other words, up to 160 letters each:
+said uses the new names by itself, by computer players too. `lines` puts it in other words, up to 160 letters each:
 
 ```json
 {

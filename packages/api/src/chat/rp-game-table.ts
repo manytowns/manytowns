@@ -464,8 +464,12 @@ function button(label: string, id: string, act: () => void, main = false): HTMLB
 
 /** The table's own view, with a picture for each computer player. */
 function withFaces<T extends GameView>(game: T, faces: readonly string[]): T {
-  if (game.kind === "werewolf") return game;
-  const people = game.kind === "board" ? game.players : game.seats;
+  const people =
+    game.kind === "board"
+      ? game.players
+      : game.kind === "werewolf"
+        ? [...game.players, ...game.waiting]
+        : game.seats;
   people
     .filter(({ computer }) => computer)
     .forEach(
@@ -745,7 +749,7 @@ function drawGame(table: Table): [felt: HTMLElement, top: HTMLElement[], more: H
   }
   if (game.kind === "werewolf") {
     const secret = table.secret && !isBlocked(table.secret.with) ? table.secret : null;
-    const felt = drawWerewolf(game, { mode, rules, secret }, note, {
+    const felt = drawWerewolf(game, { picked, mode, rules, secret }, note, {
       ...page,
       whisper: (line) => post("whisper", { table: table.id, line }),
     });
@@ -1061,6 +1065,9 @@ function render(): void {
   const log = document.getElementById("log");
   const scrolled = log ? log.scrollHeight - log.scrollTop - log.clientHeight > 30 : false;
   const top = log?.scrollTop ?? 0;
+  const talk = document.getElementById("talk");
+  const talkTop =
+    talk && talk.scrollHeight - talk.scrollTop - talk.clientHeight > 30 ? talk.scrollTop : null;
   const feltTop = document.getElementById("felt")?.scrollTop ?? 0;
   byId("game").replaceChildren(slip ? drawSettled(slip) : table ? drawTable(table) : drawNew());
   // A match is only for those who are in it.
@@ -1068,6 +1075,8 @@ function render(): void {
   document.body.dataset.state = "ok";
   const lines = document.getElementById("log");
   if (lines) lines.scrollTop = scrolled ? top : lines.scrollHeight;
+  const talkNow = document.getElementById("talk");
+  if (talkNow) talkNow.scrollTop = talkTop ?? talkNow.scrollHeight;
   const drawnFelt = document.getElementById("felt");
   if (drawnFelt) drawnFelt.scrollTop = feltTop;
   // A button that did its job is gone; the keyboard goes to the next one.
@@ -1107,7 +1116,7 @@ function tick(): void {
   else if (game.kind === "darts") dartsClock(game, left);
   else if (game.kind === "arm-wrestling") return;
   else if (isPoints(game)) pointsClock(game, left);
-  else if (game.kind === "werewolf") werewolfClock(left);
+  else if (game.kind === "werewolf") werewolfClock(left + game.laterMs / 1000);
   // Nobody needs a clock ticking over a chess board until it is nearly out.
   else if (left <= 60) clock.textContent = `${left} seconds left`;
 }
@@ -1136,6 +1145,10 @@ const isBetweenHands = (game: GameView | undefined): boolean =>
         game?.kind === "crown-and-anchor" ||
         game?.kind === "roulette") &&
       game.phase === "between";
+
+/** All there is to see at a table of werewolf, but for the clock. */
+const werewolfShown = (game: GameView | undefined, secret: SecretTalk | null | undefined): string =>
+  JSON.stringify([game?.kind === "werewolf" ? { ...game, laterMs: 0 } : game, secret]);
 
 /** What can change without a move at the table. */
 const roundIt = ({ house, games, tournaments, mine }: GameTableView): string =>
@@ -1176,10 +1189,10 @@ function show(next: GameTableView): boolean {
   const same =
     view !== undefined &&
     was?.id === is?.id &&
-    was?.move === is?.move &&
-    // What is done at night isn't counted.
-    (after?.kind !== "werewolf" ||
-      JSON.stringify([before, was?.secret]) === JSON.stringify([after, is?.secret])) &&
+    // What is done at night isn't counted, and a computer player's turn may bring nothing new.
+    (after?.kind === "werewolf"
+      ? werewolfShown(before, was?.secret) === werewolfShown(after, is?.secret)
+      : was?.move === is?.move) &&
     // Somebody in the middle of a hand doesn't need the page drawn again for this.
     ((is !== null && page === null) || roundIt(view) === roundIt(next));
   view = next;

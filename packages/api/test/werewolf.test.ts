@@ -237,6 +237,138 @@ describe("people who leave werewolf", () => {
   });
 });
 
+describe("computer players in werewolf", () => {
+  /** A table filled up to seven, with these people. */
+  const filled = (...ids: string[]) => {
+    const t = werewolf.create({ ...PLAIN_SETUP, computers: 6 });
+    for (const id of ids) werewolf.sit(t, person(id), Infinity);
+    act(t, ids[0]!, { do: "start" });
+    return t;
+  };
+  const bots = (t: WerewolfState) => inNow(t).filter(({ mind }) => mind);
+  /** Gives somebody this role, from whoever has it. */
+  const deal = (t: WerewolfState, id: string, role: Role) => {
+    const [me, other] = [one(t, id), t.players.find((player) => player.role === role)!];
+    [me.role, other.role] = [other.role, me.role];
+  };
+  const until = (t: WerewolfState, phase: WerewolfState["phase"]) => {
+    for (let i = 0; t.phase !== phase; i += 1) {
+      expect(i).toBeLessThan(500);
+      next(t);
+    }
+  };
+  const talk = (t: WerewolfState, id: string, line: string, who: string) =>
+    act(t, id, { do: "say", line, who });
+
+  it("fill the seats that people leave free, and only where the table chose them", () => {
+    expect(filled("a").players).toHaveLength(7);
+    const t = filled("a", "b", "c");
+    expect(bots(t)).toHaveLength(4);
+    const marked = view(t, "a").players.filter(({ computer }) => computer);
+    expect(marked.map(({ id }) => id).sort()).toEqual(
+      bots(t)
+        .map(({ id }) => id)
+        .sort(),
+    );
+    expect(werewolf.totals(t).map(({ id }) => id)).toEqual(["a", "b", "c"]);
+    const alone = werewolf.create(PLAIN_SETUP);
+    werewolf.sit(alone, person("a"), Infinity);
+    expect(view(alone, "a")).toMatchObject({ canStart: false, waiting: [{ id: "a" }] });
+    expect(() => act(alone, "a", { do: "start" })).toThrow("5 people");
+  });
+
+  it("have done everything when night has fallen, and leave the choice to a person", () => {
+    const t = filled("a", "b");
+    expect(bots(t).every(({ pick }) => pick !== undefined)).toBe(true);
+    expect(werewolf.turn(t)).toMatchObject({ waitingOn: ["clock"], ms: 45_000 });
+    deal(t, "a", "wolf");
+    for (const { id } of bots(t)) if (one(t, id).role === "wolf") one(t, id).pick = "b";
+    const partner = t.players.find(({ id, role }) => role === "wolf" && id !== "a")!;
+    const whom = inNow(t).find(({ role }) => role !== "wolf")!.id;
+    pick(t, "a", whom);
+    if (partner.mind) expect(partner.pick).toBe(whom);
+    expect(partner.mind ? werewolf.pair!(t) : null).toBeNull();
+  });
+
+  it("talk and vote one after the other, inside the time there is", () => {
+    const t = filled("a");
+    until(t, "day");
+    const { step } = t;
+    let ms = 0;
+    for (; t.phase === "day"; next(t)) {
+      const turn = werewolf.turn(t);
+      expect(view(t, "a").laterMs).toBe(4 * 60_000 - ms - turn.ms!);
+      ms += turn.ms!;
+    }
+    expect([ms, t.step]).toEqual([4 * 60_000, step + 1]);
+    expect(new Set(t.said.map(({ by }) => by)).size).toBe(bots(t).length);
+    for (let beat = 1; beat < 9; beat += 1) next(t);
+    expect(bots(t).every(({ pick }) => pick !== undefined)).toBe(true);
+    expect(t.phase).toBe("vote");
+    pick(t, "a", null);
+    expect(t.phase).not.toBe("vote");
+  });
+
+  it("don't count when people want to vote, and don't wait when none are left in", () => {
+    const t = filled("a", "b", "c");
+    until(t, "day");
+    act(t, "a", { do: "vote-now" });
+    expect(t.phase).toBe("day");
+    act(t, "b", { do: "vote-now" });
+    expect(t.phase).toBe("vote");
+    const alone = filled("a");
+    until(alone, "day");
+    one(alone, "a").out = "vote";
+    let beats = 0;
+    for (; alone.phase === "day"; next(alone)) beats += 1;
+    expect(beats).toBeLessThan(60);
+  });
+
+  it("answer what is said to them, and hear only the lines there are", () => {
+    const t = filled("a", "b");
+    expect(() => talk(t, "a", "suspect", bots(t)[0]!.id)).toThrow("moved on");
+    until(t, "day");
+    const [bot] = bots(t);
+    talk(t, "a", "ask", bot!.id);
+    next(t);
+    expect(view(t, "b").said.map(({ by }) => by)).toEqual(["a", bot!.id]);
+    talk(t, "a", "suspect", bot!.id);
+    expect(() => talk(t, "a", "suspect", bot!.id)).toThrow("already");
+    for (const line of ["constructor", "anything"]) {
+      expect(() => talk(t, "a", line, bot!.id)).toThrow("nobody here");
+    }
+    expect(() => talk(t, "a", "suspect", "a")).toThrow("somebody else");
+    expect(() => {
+      for (let i = 0; i < 30; i += 1) talk(t, "a", "ask", bot!.id);
+    }).toThrow("enough");
+    const without = playing();
+    allPick(without);
+    next(without);
+    expect(() => talk(without, "a", "suspect", "b")).toThrow("nobody here");
+  });
+
+  it("decide from what their own screen shows", () => {
+    const t = filled("a");
+    until(t, "day");
+    const bot = bots(t).find(({ role }) => role === "villager")!;
+    const shown = view(t, bot.id);
+    expect(shown.players.filter(({ role }) => role).map(({ id }) => id)).toEqual([bot.id]);
+    // Nothing they keep in mind leaves the server.
+    expect(JSON.stringify(view(t, "a"))).not.toMatch(/mind|seed|hasClaimed/u);
+  });
+
+  it("always play a game to its end", () => {
+    for (let game = 0; game < 60; game += 1) {
+      const t = werewolf.create({ ...PLAIN_SETUP, computers: 4 + (game % 8) });
+      werewolf.sit(t, person("a"), Infinity);
+      act(t, "a", { do: "start" });
+      if (game % 3 === 0) werewolf.leave(t, "a");
+      until(t, "between");
+      expect(t.winner).not.toBeNull();
+    }
+  });
+});
+
 it("says everything in a setting's own words", () => {
   setTableLook({
     ...PLAIN_LOOK,

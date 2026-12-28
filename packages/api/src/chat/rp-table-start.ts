@@ -306,10 +306,17 @@ export function drawStart(page: StartPage): HTMLElement {
     [false, "Easy"],
     [true, "Hard"],
   ];
-  const counts = Array.from(
-    { length: kind.mostComputers + 1 },
-    (_, n) => [n, isTwo ? ["No", "Yes"][n]! : n === 0 ? "None" : String(n)] as const,
-  );
+  const { fillsUpFrom } = kind;
+  const counts = Array.from({ length: kind.mostComputers + 1 }, (_, n) => n)
+    .filter((n) => n === 0 || !fillsUpFrom || n + 1 >= fillsUpFrom)
+    .map((n) => {
+      if (isTwo) return [n, ["No", "Yes"][n]!] as const;
+      if (n === 0) return [n, fillsUpFrom ? "No" : "None"] as const;
+      return [n, String(fillsUpFrom ? n + 1 : n)] as const;
+    });
+  const howMany = fillsUpFrom
+    ? ["Fill the table up to", el("small", "", "Whoever sits down takes one of their seats.")]
+    : [isTwo ? "Play the computer" : "How many"];
   const luck = kind.group === "Dice" ? [el("small", "", "Luck still decides a lot.")] : [];
   const computers = el(
     "fieldset",
@@ -317,14 +324,8 @@ export function drawStart(page: StartPage): HTMLElement {
     el("legend", "", "Computer players"),
     ...(chosen.worth === "fun"
       ? [
-          pick(
-            "computers",
-            [isTwo ? "Play the computer" : "How many"],
-            counts,
-            setup.computers,
-            (n) => (setup.computers = n),
-          ),
-          ...(setup.computers > 0 && !kind.isLuck
+          pick("computers", howMany, counts, setup.computers, (n) => (setup.computers = n)),
+          ...(setup.computers > 0 && !kind.isLuck && !fillsUpFrom
             ? [pick("hard", ["How good", ...luck], how, setup.hard, (hard) => (setup.hard = hard))]
             : []),
         ]
