@@ -21,7 +21,14 @@ import {
   type ShownCharacter,
 } from "../character-selection.ts";
 import type { GameTableView, Slip, Stakes } from "../chat/rp-game-table.ts";
-import { gameKind, PLAIN_SETUP, titleOf, type GameId, type Setup } from "../chat/rp-table-games.ts";
+import {
+  gameKind,
+  gamesOf,
+  PLAIN_SETUP,
+  titleOf,
+  type GameId,
+  type Setup,
+} from "../chat/rp-table-games.ts";
 import type { ApiConfig } from "../config.ts";
 import type { GameParts } from "../game/game.ts";
 import { getCatalog } from "../lpc-catalog.ts";
@@ -38,6 +45,9 @@ import { fourInARow } from "./four-in-a-row.ts";
 import { liarsDice } from "./liars-dice.ts";
 import { houseAt, offeredAt, underHouse, type TablePlace } from "./house.ts";
 import { mancala } from "./mancala.ts";
+import { raffle } from "./raffle.ts";
+import { roulette } from "./roulette.ts";
+import { slots } from "./slots.ts";
 import { createSettling, settleUp, settleWithHouse } from "./settling.ts";
 import "../table-look.ts";
 import {
@@ -60,6 +70,9 @@ export const TABLE_GAMES: Record<string, TableGame> = {
   farkle: farkle as TableGame,
   "liars-dice": liarsDice as TableGame,
   "crown-and-anchor": crownAndAnchor as TableGame,
+  roulette: roulette as TableGame,
+  slots: slots as TableGame,
+  raffle: raffle as TableGame,
   chess: boardGame(chess as BoardRules) as TableGame,
   checkers: boardGame(checkers as BoardRules) as TableGame,
   "four-in-a-row": boardGame(fourInARow, false) as TableGame,
@@ -147,6 +160,7 @@ export function createLiveTables(
   const unsettled = new Set<string>();
   const settling = createSettling(db, rules, { sendAway, warn });
   const matches = createTournaments(db, rules);
+  const town = gamesOf(rules);
   /** Who looks at a table without sitting there: their name, and when they last looked. */
   const watching = new Map<string, Map<string, { name: string; at: number }>>();
 
@@ -174,9 +188,9 @@ export function createLiveTables(
   /** When anybody playing at a table last looked at it. Only kept on an open site. */
   const lookedAt = new Map<string, number>();
 
-  function isLeft({ id, movedAt }: Row): boolean {
+  function isLeft({ id, movedAt, game, state }: Row): boolean {
     const ago = now().getTime() - Math.max(movedAt.getTime(), lookedAt.get(id) ?? 0);
-    return ago > (openSite ? VISITOR_AWAY_MS : IDLE_MS);
+    return ago > (openSite ? VISITOR_AWAY_MS : (TABLE_GAMES[game]!.idleMs?.(state) ?? IDLE_MS));
   }
 
   /** The money that the character this player is playing has on them. */
@@ -437,6 +451,7 @@ export function createLiveTables(
       characterId ? matches.waitingFor(characterId) : [],
     ]);
     return {
+      town,
       tournaments,
       mine: waiting.map(({ id, tournament, game, others, tableId }) => ({
         ...{ id, tournament, game, others },
@@ -454,7 +469,7 @@ export function createLiveTables(
     ]);
     const common = {
       house,
-      games: offeredAt(house),
+      games: offeredAt(house, town),
       isStaff: player.isStaff,
       ...inTournaments,
     };
@@ -635,7 +650,7 @@ export function createLiveTables(
       matchId?: string,
     ) {
       if (await openTable(place)) throw new TableError("Somebody just started a table here.");
-      const setup = underHouse(await houseAt(db, place), gameKind(game)!, stakes, picked);
+      const setup = underHouse(await houseAt(db, place), town, gameKind(game)!, stakes, picked);
       const [person, purse] = await Promise.all([
         personFor(player, true),
         stakes.kind === "currency" ? readPurse(player.id) : Infinity,

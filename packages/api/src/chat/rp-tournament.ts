@@ -10,6 +10,7 @@ import {
   TOURNAMENT_PRIZE_MAX,
   TOURNAMENT_ROUNDS,
   type GameId,
+  type GameKind,
 } from "./rp-table-games.ts";
 
 export interface TournamentMatchView {
@@ -207,12 +208,15 @@ function drawOne(one: TournamentView, page: TournamentPage): HTMLElement {
   );
 }
 
+const gamesFor = ({ games }: TournamentPage): GameKind[] =>
+  GAMES.filter(
+    ({ id, noTournament, isAgainstHouse }) =>
+      games.includes(id) && !noTournament && !isAgainstHouse,
+  );
+
 /** Staff set up a new one. What they typed stays in the boxes while others change the page. */
 function drawMaking(page: TournamentPage): HTMLElement {
-  const games = GAMES.filter(
-    ({ id, noTournament, isAgainstHouse }) =>
-      page.games.includes(id) && !noTournament && !isAgainstHouse,
-  );
+  const games = gamesFor(page);
   const field = (label: string, node: HTMLElement) => {
     const words = el("label", "", label);
     words.htmlFor = node.id;
@@ -288,7 +292,7 @@ export function drawTournaments(page: TournamentPage): HTMLElement {
   set.id = "set-up";
   const acts = [
     ...(back ? [button("Back to the table", back)] : []),
-    ...(isStaff && !isMaking ? [set] : []),
+    ...(isStaff && !isMaking && gamesFor(page).length > 0 ? [set] : []),
   ];
   const waiting = page.mine.map(({ tournament, others, isOn }) =>
     el(

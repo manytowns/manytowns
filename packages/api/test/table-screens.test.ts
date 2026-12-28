@@ -1,7 +1,7 @@
 /** What the screens round a game table say, and what they let somebody pick. */
 import { describe, expect, it } from "vitest";
 import { slipAdvice, type Slip } from "../src/chat/rp-game-table.ts";
-import { PLAIN_HOUSE, readHouse, type TableHouse } from "../src/chat/rp-table-games.ts";
+import { gamesOf, PLAIN_HOUSE, readHouse, type TableHouse } from "../src/chat/rp-table-games.ts";
 import { keepToHouse, type Chosen } from "../src/chat/rp-table-start.ts";
 import { roundName, winsLine } from "../src/chat/rp-tournament.ts";
 import { offeredAt } from "../src/game-tables/house.ts";
@@ -22,16 +22,24 @@ describe("the house rules of a table", () => {
   });
 
   it("offers only what can be played for something allowed there", () => {
-    const games = offeredAt({ games: null, stakes: ["currency"] });
+    const games = offeredAt({ games: null, stakes: ["currency"] }, gamesOf({}));
     expect(games).toContain("holdem");
     expect(games).not.toContain("chess");
+  });
+
+  it("only has what the town has, and never nothing", () => {
+    const anything = { games: null, stakes: PLAIN_HOUSE.stakes };
+    expect(offeredAt(anything, ["chess", "farkle"])).toEqual(["farkle", "chess"]);
+    // Staff left on what the town took off its list later.
+    expect(offeredAt({ ...anything, games: ["holdem"] }, ["chess"])).toEqual(["chess"]);
+    expect(offeredAt({ games: ["chess"], stakes: ["currency"] }, ["chess"])).toEqual(["chess"]);
   });
 
   it("moves the choice to something the table has", () => {
     const pick = (over: Partial<TableHouse>, chosen: Partial<Chosen>, hasCurrency = true) => {
       const now: Chosen = { game: "chess", worth: "fun", setups: {}, ...chosen };
       const house = { ...PLAIN_HOUSE, ...over };
-      keepToHouse(now, house, offeredAt(house), hasCurrency);
+      keepToHouse(now, house, offeredAt(house, gamesOf({})), hasCurrency);
       return [now.game, now.worth];
     };
     expect(pick({}, {})).toEqual(["chess", "fun"]);
