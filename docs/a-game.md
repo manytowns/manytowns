@@ -397,6 +397,23 @@ Until then only that page's own messages show, and Space does nothing else, what
 when the page closes or the player leaves the room. Nobody else can end it. A player somebody is dragging can still get
 loose.
 
+### Looking around
+
+A script decides what the view shows, and players can look further by themselves:
+
+- `WA.camera.set(x, y, width, height, lock, smooth)` shows that part of the map whole. It glides there, unless
+  `smooth` is `false`. Without a size it goes to the spot at once, unless `smooth` is `true` or a part was shown before.
+- `WA.camera.panBy(dx, dy)` moves the view at once by that many pixels of the map, as near as it is. To keep the map
+  under a finger, divide how far the finger went by how large the map is drawn, and turn the sign around. It stops
+  where the map's edge comes out from under the pages that lie over the game.
+- `WA.camera.followPlayer(smooth)` goes back to the player.
+
+What `panBy` shows stays until one of the other two is called.
+
+While `WA.controls.disablePlayerControls()` holds a player still, the arrow keys and WASD move the view the same way.
+If the view was following the player, it goes back to them when they may walk again. These keys reach the game only when
+no page of yours has the keyboard.
+
 ### People your server sends in
 
 Whoever comes in through `POST /walk-ons` can be pressed, and has the rows your pages add, but not Report, Follow

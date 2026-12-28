@@ -45,6 +45,10 @@ What changed for people who play or run a game, newest first.
   record, and "How it works" at the table tells every player that it can happen.
 - **A setting can bring its own deck**: other names and hints for some cards, its own pictures, its own ways to lay the
   cards, or a whole deck. See "A tarot deck" in `packages/theme/README.md`.
+- **Looking around while held still.** While a script holds a player still, such as in a fight, the arrow keys and WASD
+  move the view over the map. It goes back to the player when they may walk again, unless a script had turned it.
+- `WA.camera.panBy(dx, dy)` moves the view at once by a distance on the map, so a page can let people drag it. See
+  "Looking around" in `docs/a-game.md`.
 
 ### Changed
 
@@ -58,6 +62,8 @@ What changed for people who play or run a game, newest first.
   `tournament_matches`.
 - Build the maps again to see who plays at a table before opening it. Older maps go on asking people to sit down.
 - `/api/busy` answers with a list in every game now, never with `null`.
+- `WA.camera.set` with a part of the map goes there at once when `smooth` is `false`. It glided whatever a script said.
+  A script that says nothing about it still gets the glide.
 
 ## [0.1.12] - 2026-12-28
 
