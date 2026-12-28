@@ -2,16 +2,16 @@
   "schemaVersion": "build-manifest@1",
   "fixtureProfile": "hermetic-substitute",
   "publishable": false,
-  "contentHash": "e2296f9d30373bfe9264bfae66eeaaf93aef8e527876070aef6037980951ffea",
-  "inputSnapshotHash": "9389703ed7278b602c91cf2bea78950a6bdc64ef87babe23a6c43513a080855b",
+  "contentHash": "d298d0f38747cbd63bc1da69151553106714931c52b20d3392b6c761de75fdbb",
+  "inputSnapshotHash": "3faacc223f817eb97af27716ff31458ab28bd10daa9c41db12296328f79ec903",
   "generator": {
     "schemaVersion": "compiler-fingerprint@1",
     "packageVersion": "0.0.1",
-    "gitCommitSha": "db29204bac87907243ecd7aee2b367b98abbab2d",
+    "gitCommitSha": "92247330ff24cf670d2d2cb5d720e37ddebf5446",
     "gitState": "clean",
-    "sourceTreeSha256": "1b9e23b11d20ad9109faf664cefd655fe7831f16cbb991c9b91d7eb08c0cabec",
+    "sourceTreeSha256": "0fc2d935b8713ca1d4893af3db92db17569236586d5603f99ffa73ad0a63b4b7",
     "dirtySourceManifestSha256": null,
-    "generatorVersion": "0.0.1+git.db29204bac87",
+    "generatorVersion": "0.0.1+git.92247330ff24",
     "mapSchemaVersion": "map-ir@1",
     "worldSchemaVersion": "world-spec@1",
     "roomSchemaVersion": "room-spec@1",
@@ -27,14 +27,14 @@
   "buildInputs": {
     "path": "build-inputs.json",
     "role": "input-snapshot",
-    "sha256": "1572570ea3140bf1cdac9c406033e8643876851f8c5b9ca985f9fa5fc46d3e62",
-    "byteLength": 14888
+    "sha256": "eca6d688dd33e16bdfc5f90412f5117ec76752751ebc7375bbf7461ec1fa8267",
+    "byteLength": 14943
   },
   "validationReport": {
     "path": "validation-report.json",
     "role": "validation-report",
-    "sha256": "ff1d1eef05dbead4a6eb4db921814831a16076adecbcfbf87243eb24d352c2df",
-    "byteLength": 412751
+    "sha256": "b32951472e576ca8fce9cab80f92a7d2857737edcbc7b0b5c4e3066a8a2136f6",
+    "byteLength": 420519
   },
   "compatibilityProfile": {
     "oracleSha256": "c928bfd948d98f0549dbd3aa2bbafb92f5b500dc273644f59745a262f227a073",
@@ -217,8 +217,8 @@
     {
       "path": "ATTRIBUTION.md",
       "role": "attribution",
-      "sha256": "526e7c3c4943761f2cd45b3339dde670477e9fd02290b5aec2084eba8a0aff89",
-      "byteLength": 16596
+      "sha256": "ee06c79542c5fee3023bbf425b2fbeac2c4ac4ce2e7478d95d94509e2ce9dc32",
+      "byteLength": 17230
     },
     {
       "path": "credits/lpc-beach-desert/lpc-beach-desert/CREDITS-beach-desert.txt",
@@ -245,6 +245,12 @@
       "byteLength": 811
     },
     {
+      "path": "credits/lpc-city-fronts/CREDITS.txt",
+      "role": "attribution",
+      "sha256": "4841f838748ea61e502565ec2b097514c0f4f69745f4b6a19834370a8310ce29",
+      "byteLength": 887
+    },
+    {
       "path": "credits/lpc-city-inside/LPC_city_inside/credits.txt",
       "role": "attribution",
       "sha256": "c64f8ed198c81911791e546bf74295258744fade93b2b90c057add97b6858870",
@@ -255,6 +261,12 @@
       "role": "attribution",
       "sha256": "4a261bf4e84a57017f6f840eecee1a913c676da491c83f274f7645f760c618f8",
       "byteLength": 840
+    },
+    {
+      "path": "credits/lpc-city-streets/CREDITS.txt",
+      "role": "attribution",
+      "sha256": "9236e5efae99d6133fdeb464dc148ff838e400dc0b35dbd3d7378aa533da86b9",
+      "byteLength": 730
     },
     {
       "path": "credits/lpc-conifers/lpc-conifers/CREDITS-conifers.txt",
@@ -483,6 +495,18 @@
       "role": "tileset",
       "sha256": "ac4e3c777f70b41a6920a52de6a29efccb32ad5c0039320976a278cc5d38bafa",
       "byteLength": 12516
+    },
+    {
+      "path": "lobby/tilesets/city-fronts.png",
+      "role": "tileset",
+      "sha256": "42aefded6d688d88fe8aba3ea90b28631b8bcf48c110258f4adcf5e744a953c7",
+      "byteLength": 17761
+    },
+    {
+      "path": "lobby/tilesets/city-streets.png",
+      "role": "tileset",
+      "sha256": "d80ca49029955c7b0cc3bd9d53e4fe6192ff94aec4b547d0635c1548f0d0d755",
+      "byteLength": 4034
     },
     {
       "path": "lobby/tilesets/lpc-fence.png",
@@ -759,6 +783,12 @@
       "role": "tileset",
       "sha256": "9b86b08bc5d7bc9caa0ae25de1406e3b7aa8ac2beefe096b8ee065b3122d6f85",
       "byteLength": 2474
+    },
+    {
+      "path": "lobby/tilesets/props-cars-clean.png",
+      "role": "tileset",
+      "sha256": "a42f5c5dcd7920e22a6369f3be15957539fdc7fda6fe3e4c4d1c3c4f1570dcc2",
+      "byteLength": 33036
     },
     {
       "path": "lobby/tilesets/props-cars.png",
@@ -1103,6 +1133,18 @@
       "byteLength": 12516
     },
     {
+      "path": "modules/tilesets/city-fronts.png",
+      "role": "tileset",
+      "sha256": "42aefded6d688d88fe8aba3ea90b28631b8bcf48c110258f4adcf5e744a953c7",
+      "byteLength": 17761
+    },
+    {
+      "path": "modules/tilesets/city-streets.png",
+      "role": "tileset",
+      "sha256": "d80ca49029955c7b0cc3bd9d53e4fe6192ff94aec4b547d0635c1548f0d0d755",
+      "byteLength": 4034
+    },
+    {
       "path": "modules/tilesets/lpc-fence.png",
       "role": "tileset",
       "sha256": "49c2d2236ff9f0a6778f1d82dd23414134dbd76ba431fab73d00821d3e5911a1",
@@ -1371,6 +1413,12 @@
       "role": "tileset",
       "sha256": "9b86b08bc5d7bc9caa0ae25de1406e3b7aa8ac2beefe096b8ee065b3122d6f85",
       "byteLength": 2474
+    },
+    {
+      "path": "modules/tilesets/props-cars-clean.png",
+      "role": "tileset",
+      "sha256": "a42f5c5dcd7920e22a6369f3be15957539fdc7fda6fe3e4c4d1c3c4f1570dcc2",
+      "byteLength": 33036
     },
     {
       "path": "modules/tilesets/props-cars.png",
@@ -1761,20 +1809,20 @@
     {
       "path": "artifact-digests.json",
       "role": "metadata",
-      "sha256": "927c461af1c0cf2c0b04acc8d48334a6261ef697ecec96c22cefca167bf4072f",
-      "byteLength": 58944
+      "sha256": "7cf5168dfeb9b5484f2e94c1890cfa375a4ff6ac0e80f4eb6e7ccd9d9a15ee96",
+      "byteLength": 60543
     },
     {
       "path": "build-inputs.json",
       "role": "input-snapshot",
-      "sha256": "1572570ea3140bf1cdac9c406033e8643876851f8c5b9ca985f9fa5fc46d3e62",
-      "byteLength": 14888
+      "sha256": "eca6d688dd33e16bdfc5f90412f5117ec76752751ebc7375bbf7461ec1fa8267",
+      "byteLength": 14943
     },
     {
       "path": "inputs/asset-catalog.json",
       "role": "input-snapshot",
-      "sha256": "108bd25666ec4d340bb32e6febde6eca0528c77fcaa25c10fadedeaa67faf731",
-      "byteLength": 43947
+      "sha256": "8618a974606f6a1b2c27ac9bdbc390c096b50d35af4d1a2624341e94612a6cd6",
+      "byteLength": 46098
     },
     {
       "path": "inputs/compatibility/api-world-registry-oracle.json",
@@ -1869,8 +1917,8 @@
     {
       "path": "inputs/runtime-source-manifest.json",
       "role": "input-snapshot",
-      "sha256": "708a937c591acba972844619768971174076480d85bcff4a31c285d38505c3b0",
-      "byteLength": 114211
+      "sha256": "13224a076eab51ae936d1660c3d06823245d2a3409163682de0e778f8bca2039",
+      "byteLength": 118412
     },
     {
       "path": "inputs/sprite-prefabs.json",
@@ -1887,8 +1935,8 @@
     {
       "path": "validation-report.json",
       "role": "validation-report",
-      "sha256": "ff1d1eef05dbead4a6eb4db921814831a16076adecbcfbf87243eb24d352c2df",
-      "byteLength": 412751
+      "sha256": "b32951472e576ca8fce9cab80f92a7d2857737edcbc7b0b5c4e3066a8a2136f6",
+      "byteLength": 420519
     }
   ],
   "dependencies": [
@@ -1924,6 +1972,81 @@
           ],
           "creditsFile": "CREDITS.txt",
           "creditFiles": [{ "folder": "lpc-building-fronts", "path": "CREDITS.txt" }],
+          "sourceMode": "catalog-proxy"
+        }
+      ]
+    },
+    {
+      "id": "pack.city-fronts",
+      "kind": "asset-pack",
+      "version": "compatibility-fixture-pack-v1",
+      "contentSha256": "702bf5b73ad2c7151b4b63fa09231adb36153a0858107352455a4f5310e72102",
+      "catalogEntryIds": ["lpc-city-fronts"],
+      "sourceInputKind": "deterministic-fixture-atlas",
+      "sourceInputSha256": ["3d0a8fc460bb647706e26ccc4fba652daac8b6883d6d96944e8eb80455c28eb9"],
+      "emittedArtifactPaths": [
+        "lobby/tilesets/city-fronts.png",
+        "modules/tilesets/city-fronts.png"
+      ],
+      "electedLicenseIds": ["CC-BY-SA-4.0"],
+      "attributionPaths": ["ATTRIBUTION.md", "credits/lpc-city-fronts/CREDITS.txt"],
+      "registeredPackName": "city-fronts",
+      "catalogRecords": [
+        {
+          "folder": "lpc-city-fronts",
+          "title": "[LPC] Victorian Buildings, fronts and roofs for a modern street",
+          "vendor": "bluecarrot16",
+          "originUrls": [
+            "https://opengameart.org/content/lpc-victorian-buildings",
+            "https://opengameart.org/content/lpc-streets"
+          ],
+          "electedLicense": "CC-BY-SA-4.0",
+          "licenseEvidence": "CREDITS.txt (both packs' own, with what was changed)",
+          "authors": [
+            "bluecarrot16",
+            "Lanea Zimmerman (Sharm)",
+            "Casper Nilsson",
+            "Lyndsay Takacs (cyanowl)",
+            "Stephen Challener (Redshrike)",
+            "Baŝto",
+            "Skorpio",
+            "project (composition and drawings)"
+          ],
+          "creditsFile": "CREDITS.txt",
+          "creditFiles": [{ "folder": "lpc-city-fronts", "path": "CREDITS.txt" }],
+          "sourceMode": "catalog-proxy"
+        }
+      ]
+    },
+    {
+      "id": "pack.city-streets",
+      "kind": "asset-pack",
+      "version": "compatibility-fixture-pack-v1",
+      "contentSha256": "7180b45beadd90d371c56c1cf312ad1995071ebca844959107c7b1b163d792d9",
+      "catalogEntryIds": ["lpc-city-streets"],
+      "sourceInputKind": "deterministic-fixture-atlas",
+      "sourceInputSha256": ["4ab984a2265edccf643c511bcc1e0bd46acabaa3cd77059b116cc8bc1f943d02"],
+      "emittedArtifactPaths": [
+        "lobby/tilesets/city-streets.png",
+        "modules/tilesets/city-streets.png"
+      ],
+      "electedLicenseIds": ["CC-BY-SA-3.0"],
+      "attributionPaths": ["ATTRIBUTION.md", "credits/lpc-city-streets/CREDITS.txt"],
+      "registeredPackName": "city-streets",
+      "catalogRecords": [
+        {
+          "folder": "lpc-city-streets",
+          "title": "[LPC] Streets, asphalt with edges, sidewalk and markings",
+          "vendor": "Baŝto",
+          "originUrls": [
+            "https://opengameart.org/content/lpc-streets",
+            "https://opengameart.org/content/lpc-modern-streets"
+          ],
+          "electedLicense": "CC-BY-SA-3.0",
+          "licenseEvidence": "CREDITS.txt (both packs' own, with what was changed)",
+          "authors": ["Baŝto", "Skorpio", "Faufilage"],
+          "creditsFile": "CREDITS.txt",
+          "creditFiles": [{ "folder": "lpc-city-streets", "path": "CREDITS.txt" }],
           "sourceMode": "catalog-proxy"
         }
       ]
@@ -16236,6 +16359,36 @@
       ]
     },
     {
+      "id": "pack.props-cars-clean",
+      "kind": "asset-pack",
+      "version": "compatibility-fixture-pack-v1",
+      "contentSha256": "05d3bd1c21277a89ad12d4efbcdfde25e5acc692fce28d91f71dd8d5fb67712e",
+      "catalogEntryIds": ["minzinn-vehicles"],
+      "sourceInputKind": "deterministic-fixture-atlas",
+      "sourceInputSha256": ["fe82c452e84919704da4ac6f8253926b1a9aa1e5b998024ab604754beac5ab08"],
+      "emittedArtifactPaths": [
+        "lobby/tilesets/props-cars-clean.png",
+        "modules/tilesets/props-cars-clean.png"
+      ],
+      "electedLicenseIds": ["CC-BY-4.0"],
+      "attributionPaths": ["ATTRIBUTION.md", "credits/minzinn-vehicles/CREDITS.txt"],
+      "registeredPackName": "props-cars-clean",
+      "catalogRecords": [
+        {
+          "folder": "minzinn-vehicles",
+          "title": "Pixel Vehicles",
+          "vendor": "MinZinn",
+          "originUrls": ["https://minzinn.itch.io/pixelvehicles"],
+          "electedLicense": "CC-BY-4.0",
+          "licenseEvidence": "CREDITS.txt (the pack's own readme.txt, v1.17)",
+          "authors": ["MinZinn (@MinZiin_)"],
+          "creditsFile": "CREDITS.txt",
+          "creditFiles": [{ "folder": "minzinn-vehicles", "path": "CREDITS.txt" }],
+          "sourceMode": "catalog-proxy"
+        }
+      ]
+    },
+    {
       "id": "pack.props-containers",
       "kind": "asset-pack",
       "version": "compatibility-fixture-pack-v1",
@@ -30531,7 +30684,7 @@
     "mainPath": "ATTRIBUTION.md",
     "capturedCatalogPath": "inputs/asset-catalog.json",
     "mainSourceMode": "captured-catalog-render",
-    "mainSha256": "526e7c3c4943761f2cd45b3339dde670477e9fd02290b5aec2084eba8a0aff89",
+    "mainSha256": "ee06c79542c5fee3023bbf425b2fbeac2c4ac4ce2e7478d95d94509e2ce9dc32",
     "creditSourceMode": "catalog-proxy",
     "literalElectedCreditFileByteParity": "open",
     "proxyCreditFiles": [
@@ -30560,6 +30713,12 @@
         "byteLength": 811
       },
       {
+        "path": "credits/lpc-city-fronts/CREDITS.txt",
+        "role": "attribution",
+        "sha256": "4841f838748ea61e502565ec2b097514c0f4f69745f4b6a19834370a8310ce29",
+        "byteLength": 887
+      },
+      {
         "path": "credits/lpc-city-inside/LPC_city_inside/credits.txt",
         "role": "attribution",
         "sha256": "c64f8ed198c81911791e546bf74295258744fade93b2b90c057add97b6858870",
@@ -30570,6 +30729,12 @@
         "role": "attribution",
         "sha256": "4a261bf4e84a57017f6f840eecee1a913c676da491c83f274f7645f760c618f8",
         "byteLength": 840
+      },
+      {
+        "path": "credits/lpc-city-streets/CREDITS.txt",
+        "role": "attribution",
+        "sha256": "9236e5efae99d6133fdeb464dc148ff838e400dc0b35dbd3d7378aa533da86b9",
+        "byteLength": 730
       },
       {
         "path": "credits/lpc-conifers/lpc-conifers/CREDITS-conifers.txt",
@@ -30923,6 +31088,8 @@
       ],
       "physicallyEmittedTilesetArtifacts": [
         "lobby/tilesets/brick-fronts.png",
+        "lobby/tilesets/city-fronts.png",
+        "lobby/tilesets/city-streets.png",
         "lobby/tilesets/lpc-fence.png",
         "lobby/tilesets/lpc-road-markings.png",
         "lobby/tilesets/lpc-sidewalk.png",
@@ -30969,6 +31136,7 @@
         "lobby/tilesets/props-cabin-doors.png",
         "lobby/tilesets/props-cabin-porch.png",
         "lobby/tilesets/props-cabin-windows.png",
+        "lobby/tilesets/props-cars-clean.png",
         "lobby/tilesets/props-cars.png",
         "lobby/tilesets/props-containers.png",
         "lobby/tilesets/props-doors.png",
@@ -31032,8 +31200,10 @@
         "credits/lpc-brick-edging/SOURCE.txt",
         "credits/lpc-bricks/lpc-bricks-v6/CREDITS-bricks.txt",
         "credits/lpc-building-fronts/CREDITS.txt",
+        "credits/lpc-city-fronts/CREDITS.txt",
         "credits/lpc-city-inside/LPC_city_inside/credits.txt",
         "credits/lpc-city-outside/LPC_city_outside/credits.txt",
+        "credits/lpc-city-streets/CREDITS.txt",
         "credits/lpc-conifers/lpc-conifers/CREDITS-conifers.txt",
         "credits/lpc-containers/container-v4_1/CREDITS-container.txt",
         "credits/lpc-desert-ruins/lpc-desert-ruins/CREDITS-desert-ruins.txt",

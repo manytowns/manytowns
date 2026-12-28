@@ -21,6 +21,44 @@
       "byteLength": 7985
     },
     {
+      "packName": "city-fronts",
+      "productionSourcePath": "assets/lpc-city-fronts/city-fronts.png",
+      "fixtureSubstitute": {
+        "kind": "project-owned-deterministic-synthetic-png",
+        "generatorId": "two-module-project-owned-sparse-atlas-v1",
+        "geometry": {
+          "tileSize": 32,
+          "columns": 24,
+          "rows": 24,
+          "margin": 0,
+          "spacing": 0,
+          "width": 768,
+          "height": 768
+        }
+      },
+      "sha256": "3d0a8fc460bb647706e26ccc4fba652daac8b6883d6d96944e8eb80455c28eb9",
+      "byteLength": 11298
+    },
+    {
+      "packName": "city-streets",
+      "productionSourcePath": "assets/lpc-city-streets/city-streets.png",
+      "fixtureSubstitute": {
+        "kind": "project-owned-deterministic-synthetic-png",
+        "generatorId": "two-module-project-owned-sparse-atlas-v1",
+        "geometry": {
+          "tileSize": 32,
+          "columns": 16,
+          "rows": 8,
+          "margin": 0,
+          "spacing": 0,
+          "width": 512,
+          "height": 256
+        }
+      },
+      "sha256": "4ab984a2265edccf643c511bcc1e0bd46acabaa3cd77059b116cc8bc1f943d02",
+      "byteLength": 2605
+    },
+    {
       "packName": "lpc-fence",
       "productionSourcePath": "assets/lpc-modern-streets/composed/chainlink-atlas.png",
       "fixtureSubstitute": {
@@ -893,6 +931,25 @@
       },
       "sha256": "226bcf69285bf2d3f741864b70608a3a850957c08659adc37fe208ae8578525a",
       "byteLength": 19955
+    },
+    {
+      "packName": "props-cars-clean",
+      "productionSourcePath": "assets/minzinn-vehicles/cars-clean.png",
+      "fixtureSubstitute": {
+        "kind": "project-owned-deterministic-synthetic-png",
+        "generatorId": "two-module-project-owned-sparse-atlas-v1",
+        "geometry": {
+          "tileSize": 32,
+          "columns": 16,
+          "rows": 67,
+          "margin": 0,
+          "spacing": 0,
+          "width": 512,
+          "height": 2144
+        }
+      },
+      "sha256": "fe82c452e84919704da4ac6f8253926b1a9aa1e5b998024ab604754beac5ab08",
+      "byteLength": 20921
     },
     {
       "packName": "props-containers",
@@ -2043,6 +2100,39 @@
       "byteLength": 811
     },
     {
+      "folder": "lpc-city-fronts",
+      "productionSourcePath": "assets/lpc-city-fronts/CREDITS.txt",
+      "targetPath": "credits/lpc-city-fronts/CREDITS.txt",
+      "fixtureSubstitute": {
+        "kind": "catalog-metadata-credit-proxy",
+        "generatorId": "two-module-catalog-credit-proxy-v1",
+        "catalogMetadata": {
+          "title": "[LPC] Victorian Buildings, fronts and roofs for a modern street",
+          "vendor": "bluecarrot16",
+          "originUrls": [
+            "https://opengameart.org/content/lpc-victorian-buildings",
+            "https://opengameart.org/content/lpc-streets"
+          ],
+          "licenses": ["CC-BY-SA-4.0"],
+          "electedLicense": "CC-BY-SA-4.0",
+          "licenseEvidence": "CREDITS.txt (both packs' own, with what was changed)",
+          "authors": [
+            "bluecarrot16",
+            "Lanea Zimmerman (Sharm)",
+            "Casper Nilsson",
+            "Lyndsay Takacs (cyanowl)",
+            "Stephen Challener (Redshrike)",
+            "Baŝto",
+            "Skorpio",
+            "project (composition and drawings)"
+          ]
+        },
+        "catalogMetadataSha256": "27e74b674746b2bd511522fa6db8d386adccb38600e1ea5ea2d9af315a44296a"
+      },
+      "sha256": "4841f838748ea61e502565ec2b097514c0f4f69745f4b6a19834370a8310ce29",
+      "byteLength": 887
+    },
+    {
       "folder": "lpc-city-inside",
       "productionSourcePath": "assets/lpc-city-inside/LPC_city_inside/credits.txt",
       "targetPath": "credits/lpc-city-inside/LPC_city_inside/credits.txt",
@@ -2100,6 +2190,30 @@
       },
       "sha256": "4a261bf4e84a57017f6f840eecee1a913c676da491c83f274f7645f760c618f8",
       "byteLength": 840
+    },
+    {
+      "folder": "lpc-city-streets",
+      "productionSourcePath": "assets/lpc-city-streets/CREDITS.txt",
+      "targetPath": "credits/lpc-city-streets/CREDITS.txt",
+      "fixtureSubstitute": {
+        "kind": "catalog-metadata-credit-proxy",
+        "generatorId": "two-module-catalog-credit-proxy-v1",
+        "catalogMetadata": {
+          "title": "[LPC] Streets, asphalt with edges, sidewalk and markings",
+          "vendor": "Baŝto",
+          "originUrls": [
+            "https://opengameart.org/content/lpc-streets",
+            "https://opengameart.org/content/lpc-modern-streets"
+          ],
+          "licenses": ["CC-BY-SA-3.0"],
+          "electedLicense": "CC-BY-SA-3.0",
+          "licenseEvidence": "CREDITS.txt (both packs' own, with what was changed)",
+          "authors": ["Baŝto", "Skorpio", "Faufilage"]
+        },
+        "catalogMetadataSha256": "39b89395c924e55da4115bdb7000e9d94836ac19bf0ed869b4c8a0a8d692af84"
+      },
+      "sha256": "9236e5efae99d6133fdeb464dc148ff838e400dc0b35dbd3d7378aa533da86b9",
+      "byteLength": 730
     },
     {
       "folder": "lpc-conifers",
