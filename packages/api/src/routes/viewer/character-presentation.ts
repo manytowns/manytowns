@@ -13,6 +13,7 @@ export function enterWorldUrl(config: ApiConfig): string {
   const startRoom = new URL(config.startRoomUrl, config.playUrl).toString();
   const login = new URL("/login-screen", config.playUrl);
   login.searchParams.set("playUri", startRoom);
-  login.searchParams.set("manuallyTriggered", "true");
+  // They are signed in already, so nobody asks them which way they want in.
+  login.searchParams.set("here", "1");
   return login.toString();
 }
