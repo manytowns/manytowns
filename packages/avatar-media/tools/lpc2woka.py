@@ -157,9 +157,19 @@ FACE_ROWS = ((2, 2), (1, 2), (3, 2), (1, 0), (3, 0))
 MOVES_COLS = max(frames for _, frames, _ in MOVES)
 MOVES_ROWS = sum(4 if turns else 1 for _, _, turns in MOVES) + len(FACE_ROWS)
 # Raise it when the same appearance comes out as another second sheet: kept ones are drawn again.
-MOVES_VERSION = 3
+MOVES_VERSION = 4
 # How much lower the shoulders are in each frame of "sit", for what has no sitting art.
 SIT_DROP = (2, 7, 0)
+# What many clothes were never drawn for. There they go along with the head, or somebody would sit
+# down out of them.
+SELDOM_DRAWN = {"sit", "emote"}
+# A scrap is what a cuff or the end of a sash leaves in the air there: at most this many pixels, and
+# less than a quarter of them on the body. These kinds stand out from it, or are many small pieces.
+SCRAP = 100
+STANDS_OUT = {
+    *("backpack", "bauldron", "cape", "cargo", "charm", "dress", "legs", "prosthesis", "quiver"),
+    *("shadow", "shield", "shoulders", "tail", "weapon", "wings"),
+}
 # Upstream's name for how a wheelchair is drawn: whoever has one sits in it as on a chair, the
 # last frame of "sit", and the wheels turn between two pictures.
 WHEELCHAIR = "wheelchair"
@@ -954,6 +964,14 @@ def _follows_head(stem: str) -> bool:
     return bool(own and own["moves"] == "head")
 
 
+def _goes_along(stem: str, animation: str) -> bool:
+    """Whether a part of the game's without art for a move goes where the head goes. The trunk leans
+    with it, but for a fall. Arms and legs go their own way."""
+    own = game_parts.definition(stem)
+    on_trunk = bool(own and own["moves"] == "trunk")
+    return _follows_head(stem) or (on_trunk and animation not in {"hurt", "run"})
+
+
 def _looks_own(app: dict, stems: list[str]) -> bool:
     """Whether a skin color or a build of the game's changes what is drawn."""
     if app.get("marker_body"):
@@ -1242,6 +1260,45 @@ def _stand_in(walk: Image.Image, frames: int, drops: tuple[int, ...]) -> Image.I
     return sheet
 
 
+def _pieces(mask: Image.Image) -> list[list[tuple[int, int]]]:
+    """The pixels of a mask, one list for all that hang together by more than a corner."""
+    pixels = mask.load()
+    left = {(x, y) for y in range(mask.height) for x in range(mask.width) if pixels[x, y]}
+    pieces = []
+    while left:
+        edge, piece = [left.pop()], []
+        while edge:
+            x, y = edge.pop()
+            piece.append((x, y))
+            around = {(x - 1, y), (x + 1, y), (x, y - 1), (x, y + 1)} & left
+            left -= around
+            edge += around
+        pieces.append(piece)
+    return pieces
+
+
+def _may_leave_scraps(worn: Worn) -> bool:
+    """A game sees to its own parts, and what is on the head never leaves it."""
+    kind = worn.kind
+    stays = kind in game_parts.ON_HEAD or kind.split("_")[0] in STANDS_OUT
+    return not stays and game_parts.definition(worn.stem) is None
+
+
+def _without_scraps(layer: Image.Image, figure: Image.Image) -> Image.Image:
+    """Clothes that go along with somebody, without the bits that end up beside them."""
+    alpha, on = layer.getchannel("A"), figure.load()
+    for top in range(0, layer.height, FRAME):
+        for left in range(0, layer.width, FRAME):
+            for piece in _pieces(alpha.crop((left, top, left + FRAME, top + FRAME))):
+                touching = sum(on[left + x, top + y] > 0 for x, y in piece)
+                if len(piece) <= SCRAP and touching * 4 < len(piece):
+                    for x, y in piece:
+                        alpha.putpixel((left + x, top + y), 0)
+    layer = layer.copy()
+    layer.putalpha(alpha)
+    return layer
+
+
 def _lying(figure: Image.Image, frames: int) -> Image.Image:
     """Somebody whose clothes have no art for falling tips over sideways."""
     sheet = Image.new("RGBA", (frames * FRAME, FRAME), (0, 0, 0, 0))
@@ -1363,7 +1420,7 @@ def build_moves_with_provenance(
             lent = resolve_item(worn.stem, WEARS_CUT_OF[body], worn.color)
             path = dict(lent or []).get(z_position, path)
         drawn = read(worn.stem, z_position, _animated(path, animation), size)
-        if drawn is None and _follows_head(worn.stem):
+        if drawn is None and _goes_along(worn.stem, animation):
             shifts = _head_shifts(body, animation)
             return shifts and game_parts.follow(walk, shifts)
         return drawn
@@ -1413,11 +1470,22 @@ def build_moves_with_provenance(
                     comp.alpha_composite(walk.crop((FRAME, 0, 9 * FRAME, 4 * FRAME)))
             else:
                 drops = SIT_DROP if animation == "sit" else ()
+                shifts = _head_shifts(body, animation) if animation in SELDOM_DRAWN else None
+                figure = Image.new("L", size, 0)
+                for layer, walk, (_, worn, _) in zip(layers, walks, parts, strict=True):
+                    if shifts and worn.kind == "body":
+                        layer = layer or game_parts.follow(walk, shifts)
+                    if shifts and layer:
+                        figure = ImageChops.lighter(figure, layer.getchannel("A"))
                 for layer, walk, (_, worn, path) in zip(layers, walks, parts, strict=True):
                     if layer is None and animation == "sit" and _is_shoe(path, worn.stem):
                         continue
                     if layer is None and animation == "run":
                         layer = _running(walk)
+                    if layer is None and shifts:
+                        layer = game_parts.follow(walk, shifts)
+                        if _may_leave_scraps(worn):
+                            layer = _without_scraps(layer, figure)
                     layer = layer or _stand_in(walk, frames, drops)
                     comp.alpha_composite(_shape(layer, shape, worn, body, animation))
             if chair:

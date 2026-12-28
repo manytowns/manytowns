@@ -15,9 +15,11 @@ import subprocess
 import sys
 import tempfile
 import threading
+import time
 import unittest
 import urllib.error
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from http.server import ThreadingHTTPServer
 from pathlib import Path
 from unittest import mock
@@ -918,6 +920,41 @@ class AvatarProvenanceTest(unittest.TestCase):
             with self.assertRaises(urllib.error.HTTPError) as answered:
                 urllib.request.urlopen(f"http://127.0.0.1:{httpd.server_port}/nobody.png")
         self.assertEqual(answered.exception.code, 404)
+
+    def test_pictures_asked_for_at_once_wait_in_line(self) -> None:
+        httpd = self.start_server()
+        base = f"http://127.0.0.1:{httpd.server_port}"
+        headers = {"Authorization": avatar_server.INTERNAL_TOKEN}
+        body = json.dumps({"appearance": {}}).encode()
+        asked = [
+            urllib.request.Request(f"{base}/item-preview?stem=hat&body=male", headers=headers),
+            urllib.request.Request(f"{base}/preview", body, headers),
+        ] * 6
+        drawn = Image.new("RGBA", (1, 1))
+
+        def draw(*_: object) -> Image.Image:
+            time.sleep(0.02)
+            return drawn
+
+        def answer(request: urllib.request.Request) -> int:
+            try:
+                return urllib.request.urlopen(request).status
+            except urllib.error.HTTPError as error:
+                return error.code
+
+        with (
+            mock.patch.object(avatar_server, "_RENDER_SLOTS", threading.BoundedSemaphore(1)) as slot,
+            mock.patch.object(avatar_server, "build_item_thumb", side_effect=draw),
+            mock.patch.object(
+                avatar_server, "build_sheet", side_effect=lambda _: (draw(), [], False, [])
+            ),
+            ThreadPoolExecutor(len(asked)) as browsers,
+        ):
+            self.assertEqual(set(browsers.map(answer, asked)), {200})
+            slot.acquire()
+            with mock.patch.object(avatar_server, "RENDER_WAIT_SECONDS", 0.01):
+                self.assertEqual([answer(one) for one in asked[:2]], [503, 503])
+            slot.release()
 
     def test_oversized_internal_request_is_rejected_before_render(self) -> None:
         httpd = self.start_server()

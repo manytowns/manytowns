@@ -181,7 +181,7 @@ function creatorScript(cid: string, staffEdit: boolean, returnHref: string): str
   return `(async function(){
   var CID=${JSON.stringify(cid)};
   var STAFF_EDIT=${JSON.stringify(staffEdit)},RETURN_HREF=${JSON.stringify(returnHref)};
-  var THUMB_URL='/creator/item-preview';
+  var THUMB_URL='/creator/item-preview', RETRIES=3;
   var FRAME=64, ROWS={down:0,left:1,right:2,up:3}, ANIM=[1,0,1,2];
   var REGS=['body','face','hair','headwear','accessories','torso','outerwear','legs','feet','gear'];
   var GLYPH={base:'≡',search:'⌕',faves:'★',body:'⬢',face:'◑',hair:'≋',headwear:'⌂',accessories:'✦',torso:'▤',outerwear:'⬓',legs:'⌇',feet:'◍',gear:'⚔'};
@@ -246,9 +246,14 @@ function creatorScript(cid: string, staffEdit: boolean, returnHref: string): str
     if(it.matchBodyColor)q.set('skinTint',state.skinTint); else if(color)q.set('color',color);
     return THUMB_URL+'?'+q.toString();
   }
+  // While the drawing service starts again it has no answer. Asked a little later, it has.
   function fillSq(sq, stem, it, color){
-    var img=new Image(); img.loading='lazy'; img.decoding='async'; img.alt=''; img.src=thumbUrl(stem,it,color);
-    img.onerror=function(){img.remove();}; sq.appendChild(img);
+    // It has no picture of what they can't have or their body can't wear.
+    if((it.policy&&!it.policy.selectable)||it.supportedBodyTypes.indexOf(state.bodyType)<0)return;
+    var url=thumbUrl(stem,it,color), tries=0;
+    var img=new Image(); img.loading='lazy'; img.decoding='async'; img.alt=''; img.src=url;
+    img.onerror=function(){if(++tries>RETRIES)return img.remove();
+      setTimeout(function(){if(img.isConnected)img.src=url;},tries*1500);}; sq.appendChild(img);
   }
   function wornInRegion(r){return catsIn(r).some(function(c){var s=state.layers[c],it=s&&catalog.items[s.stem];return !!it&&it.region===r;});}
   function subpartCatsFor(tags){
@@ -300,11 +305,12 @@ function creatorScript(cid: string, staffEdit: boolean, returnHref: string): str
     s.appendChild(b);if(refocus)setTimeout(function(){b.focus();},0);
   }
   function schedule(){clearTimeout(debTimer);debTimer=setTimeout(doPreview,150);if(!saving)setStatus('● live · unsaved','live');}
-  function doPreview(refocus){var my=++seq;
+  function doPreview(refocus,tries){var my=++seq;tries=tries||0;
     fetch('/characters/'+CID+'/preview',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(previewBody())})
       .then(function(r){if(!r.ok)throw 0;return r.blob();})
       .then(function(bl){if(my!==seq||saving)return;var o=URL.createObjectURL(bl);var w=$('pv');w.style.backgroundImage="url('"+o+"')";if(lastBlob)URL.revokeObjectURL(lastBlob);lastBlob=o;setStatus('● live · unsaved','live');})
-      .catch(function(){if(my===seq&&!saving)previewStalled(!!refocus);});}
+      .catch(function(){if(my!==seq||saving)return;if(tries>=RETRIES)return previewStalled(!!refocus);
+        setTimeout(function(){if(my===seq&&!saving)doPreview(refocus,tries+1);},(tries+1)*1500);});}
   function applyWoka(){var w=$('pv');if(!w||!state)return;var px=FRAME*state.zoom;
     w.style.width=px+'px';w.style.height=px+'px';w.style.backgroundSize=(3*px)+'px '+(4*px)+'px';
     w.style.backgroundPosition=(-(ANIM[state.animI]*px))+'px '+(-(ROWS[state.facing]*px))+'px';}

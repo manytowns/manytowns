@@ -27,7 +27,7 @@ hold in a fight (`held-<name>.png`) is the same for everybody and kept in memory
 the library and none is drawn. Both kinds carry provenance.
 
 The compositor caps JSON requests with `AVATAR_MAX_REQUEST_BYTES` (default
-262144), bounds renders with `AVATAR_MAX_CONCURRENT_RENDERS` (default 2), and
+262144), bounds renders with `AVATAR_MAX_CONCURRENT_RENDERS` (default 2; others wait up to 8 seconds for their turn), and
 bounds public readers with `AVATAR_MAX_CONCURRENT_PUBLIC_GETS` (default 32).
 Sockets and API reads have explicit timeouts. Public cache validation is reused
 for a bounded TTL. A newly derived cache permits one numeric `?v=` binding, but
