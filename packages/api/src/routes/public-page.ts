@@ -33,6 +33,9 @@ export const hasSettingsPage = ({
 }: Pick<ApiConfig, "setting" | "worldLists">): boolean =>
   !setting && worldLists?.keepsList === true;
 
+export const creditsUrl = ({ appExternalUrl }: Pick<ApiConfig, "appExternalUrl">): string =>
+  new URL("/chat/credits", appExternalUrl).href;
+
 const STYLE = `<style>
   body.page-sheet{padding-top:0;overflow-x:clip}
   .top{position:relative;isolation:isolate;margin:0 calc(50% - 50vw) 2.5rem;padding:1.25rem max(1rem,calc(50vw - 480px + 1rem)) 3rem;
@@ -112,7 +115,6 @@ export function sendPublicPage(reply: FastifyReply, config: ApiConfig, page: Pub
         ]
       : []),
   ].join("");
-  const credits = new URL("/chat/credits", config.appExternalUrl).href;
   const html = layout(
     config,
     title,
@@ -120,7 +122,7 @@ export function sendPublicPage(reply: FastifyReply, config: ApiConfig, page: Pub
       <img class="login-logo" src="${THEME_URL}/logo.webp" alt="${esc(config.brandName)}" width="264">
       <h1>${esc(headline)}</h1><p class="lead">${lead}</p>${actions}</div>
     <main class="town">${body}</main>
-    <p class="foot"><a href="${esc(credits)}">Credits</a></p>`,
+    <p class="foot"><a href="${esc(creditsUrl(config))}">Credits</a></p>`,
     { width: "sheet", showHeader: false, showTitle: false, head },
   );
   return (

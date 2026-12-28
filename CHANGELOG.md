@@ -9,6 +9,8 @@ What changed for people who play or run a game, newest first.
 - **To update:** a game has to change nothing. The database stays as it is, and no map has to be built again.
   Furniture and other props now show faintly in a pitch-dark room. If one of them was a secret there, leave it as a
   paper, a track or a figure instead: those stay hidden.
+- The page about Manytowns says how its art is made, which part of it is made with AI tools, and where an artist can
+  write who would like to be paid to replace a piece.
 
 ### Fixed
 
@@ -20,6 +22,9 @@ What changed for people who play or run a game, newest first.
   places somebody has had light in show more clearly than before. NPCs still can't be seen in the dark.
 - Papers, tracks and other things that staff leave in a pitch-dark room can't be seen until somebody has had light
   there. A figure left as a clue is out of sight whenever no light reaches it, like an NPC.
+- **The credits page says what was made with AI tools.** It left those props and pictures out.
+- The credits of the fallen beams, the broken wall and the rubble name the artist whose stones are in them.
+- On narrow phones, the top of one speech bubble was cut off in the scene on the page about Manytowns.
 
 ## [0.1.12] - 2026-12-28
 
