@@ -36,6 +36,7 @@ import type { Room } from "./rooms";
 import { propsSince } from "./rooms";
 import { keepIn } from "./keep";
 import { keepUp } from "./keep-up";
+import { keepLobbyQuiet, leaveLobby } from "./lobby";
 import { presence } from "./presence";
 import { seating } from "./seats";
 import {
@@ -336,6 +337,9 @@ export const tellRoom = (room: string, news: string) => open.get(room)?.map.broa
 export const castAgain = (room: string) => open.get(room)?.cast.drawAgain();
 
 const engine = {
+  onStart({ roomRegistry }: any) {
+    keepLobbyQuiet(roomRegistry.roomClasses);
+  },
   auth(_server: unknown, socket: any) {
     const visit = useTicket(socket.handshake.query.ticket);
     // A ticket is for one room: nobody listens in on another by asking for its socket.
@@ -357,6 +361,7 @@ const player = {
     const { room, at } = visitOf.get(player)!;
     await player.changeMap(room, at);
   },
+  onLeaveRoom: leaveLobby,
 };
 
 const nameOf = (map: any) => String(map.id).replace(/^map-/u, "");
