@@ -4,6 +4,7 @@
  */
 import type { Stakes, TableButton, TableLine, TableMode } from "./rp-game-table.ts";
 import { el } from "./rp-screen.ts";
+import { whenMoved } from "./rp-table-games.ts";
 
 /** `has` is what a game shows of somebody who is in it, or was in the last one. */
 export interface OneWinnerSeat<More> {
@@ -64,7 +65,7 @@ const listOf = (names: readonly string[]): string =>
   names.length < 2 ? (names[0] ?? "") : `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`;
 
 /** Who pays what now that the game is over; nothing after a game for fun. */
-export function duesOf(view: OneWinnerView, { kind, text, each = 0 }: Stakes): string {
+export function duesOf(view: OneWinnerView, { kind, text, each = 0, paid }: Stakes): string {
   const { winner, me } = view;
   if (kind === "fun" || !winner) return "";
   const isMine = winner === me?.id;
@@ -75,7 +76,7 @@ export function duesOf(view: OneWinnerView, { kind, text, each = 0 }: Stakes): s
     : `${listOf(losers.map(({ name }) => name))} ${losers.length > 1 ? "owe" : "owes"}`;
   const to = isMine ? "you" : nameIn(view, winner);
   if (kind === "own") return `${who} ${to}: ${text}`;
-  return `${who} ${to} ${each} local currency${!isMe && losers.length > 1 ? " each" : ""}. Staff can move it after the game.`;
+  return `${who} ${to} ${each} local currency${!isMe && losers.length > 1 ? " each" : ""}.${whenMoved(paid)}`;
 }
 
 /** What the reader can do besides playing; null while they are in the game and it is on. */

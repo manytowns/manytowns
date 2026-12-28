@@ -152,7 +152,7 @@ describe("round a game at a table", () => {
       ].sort(),
     );
     const { slip } = (await look(winner)).table!;
-    expect(slip).toMatchObject({ debts: [], paid: true });
+    expect(slip).toMatchObject({ debts: [], stakes: { paid: true } });
     // A second hand pays only for itself.
     await foldOnce(people);
     expect(paid).toHaveLength(2);
@@ -327,6 +327,15 @@ describe("round a game at a table", () => {
       people.filter(({ character }) => ids.some((one) => one.id === character));
     const playing = who(round!.find((match) => match.people.length === 2)!.people);
     const [resting] = who(rests.people);
+    const news = async (one: Person) => {
+      const answer = await app.inject({
+        url: "/chat/inbox.json",
+        headers: { "x-room-token": one.token },
+      });
+      return JSON.stringify(answer.json());
+    };
+    expect(await news(playing[0]!)).toContain(`You play ${playing[1]!.name} next`);
+    expect(await news(resting!)).not.toContain("You play");
     expect((await cupsOf(resting!)).mine).toEqual([]);
 
     const playMatch = async (two: Person[]) => {
@@ -338,6 +347,7 @@ describe("round a game at a table", () => {
       expect((await move(staff, { do: "sit" })).body.message).toContain("This table is for");
       await move(two[1]!, { do: "sit" });
       const winner = await fourInARow(two);
+      expect((await look(two[0]!)).table!.match).toMatchObject({ winner: winner.name });
       for (const one of two) await move(one, { do: "leave" });
       return winner;
     };
@@ -345,6 +355,7 @@ describe("round a game at a table", () => {
     const last = await playMatch([resting!, winner]);
     const [over] = (await cupsOf(staff)).tournaments;
     expect(over).toMatchObject({ state: "over", winner: last.name });
+    expect(await news(people[0]!)).toContain(`${last.name} won Harvest cup`);
     const tables = createLiveTables(db, config, { tables: withPurse });
     await tables.sweep();
     await tables.sweep();
