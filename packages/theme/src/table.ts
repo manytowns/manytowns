@@ -13,7 +13,11 @@ const OTHERS = [
   "liars-dice",
   "crown-and-anchor",
   "werewolf",
+  "roulette",
+  "slots",
+  "raffle",
 ];
+const REEL = ["cherry", "lemon", "clover", "bell", "star", "seven"];
 const ROLES = ["wolf", "seer", "healer", "villager"];
 /** What a line can call by its name, whatever that is here. */
 const ROLE_NAMES: ReadonlySet<string> = new Set([...ROLES, "wolves", "village"]);
@@ -25,6 +29,7 @@ export const TABLE_PICTURES: ReadonlySet<string> = new Set([
   ...RANKS.flatMap((rank) => [`card-${rank}`, ...SUITS.map((suit) => `card-${rank}-${suit}`)]),
   ...[1, 2, 3, 4, 5, 6].map((die) => `die-${die}`),
   ...SYMBOLS.map((symbol) => `symbol-${symbol}`),
+  ...REEL.map((symbol) => `reel-${symbol}`),
   ...BOARDS.map((board) => `board-${board}`),
   ...["white", "black"].flatMap((side) => CHESS.map((piece) => `piece-chess-${side}-${piece}`)),
   ...["white", "red"].flatMap((side) => [
@@ -36,10 +41,11 @@ export const TABLE_PICTURES: ReadonlySet<string> = new Set([
   ...ROLES.map((role) => `role-${role}`),
 ]);
 
-/** What can have another name at the tables: the suits, the six symbols, the roles, and the games. */
+/** What can have another name at the tables: the suits, the symbols on dice and reels, the roles, and the games. */
 export const TABLE_NAMES: ReadonlySet<string> = new Set([
   ...SUITS,
   ...SYMBOLS,
+  ...REEL,
   ...BOARDS,
   ...OTHERS,
   ...ROLES,

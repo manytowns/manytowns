@@ -1,12 +1,7 @@
 import { randomInt } from "node:crypto";
 import { describe, expect, it } from "vitest";
-import {
-  anchorChoices,
-  anchorResult,
-  SYMBOLS,
-  type AnchorReader,
-  type AnchorView,
-} from "../src/chat/rp-crown-and-anchor.ts";
+import { bankChoices, bankResult, type BankReader } from "../src/chat/rp-bank-game.ts";
+import { SYMBOLS, WORDS, type AnchorView } from "../src/chat/rp-crown-and-anchor.ts";
 import { PLAIN_SETUP, type Setup } from "../src/chat/rp-table-games.ts";
 import { isComputer } from "../src/game-tables/computers.ts";
 import { crownAndAnchor, MOST_BET, type AnchorState } from "../src/game-tables/crown-and-anchor.ts";
@@ -19,7 +14,7 @@ const view = (t: AnchorState, id: string | null) => crownAndAnchor.view(t, id) a
 const on = (bets: Partial<Record<(typeof SYMBOLS)[number], number>>): number[] =>
   SYMBOLS.map((symbol) => bets[symbol] ?? 0);
 const chips = (t: AnchorState): number[] => t.seats.map((seat) => seat.chips);
-const reader: AnchorReader = {
+const reader: BankReader = {
   picked: on({}),
   stakes: { kind: "fun", text: null },
   rules: {},
@@ -74,7 +69,7 @@ describe("a round of crown and anchor", () => {
     act(t, "a", { do: "deal" });
     act(t, "a", { do: "bet", bets: on({}) });
     expect([t.phase, t.dice]).toEqual(["between", []]);
-    expect(anchorResult(view(t, "a")).title).toBe("Nobody bet");
+    expect(bankResult(view(t, "a"), WORDS).title).toBe("Nobody bet");
   });
 
   it("holds bets to what the bank can pay when all three dice show it", () => {
@@ -158,7 +153,9 @@ describe("the crown and anchor screen", () => {
     const t = seated(["a"], house);
     act(t, "a", { do: "deal" });
     const labels = (picked: number[], last?: number[]) =>
-      anchorChoices(view(t, "a"), { ...reader, picked }, last).buttons.map(({ label }) => label);
+      bankChoices(view(t, "a"), { ...reader, picked }, WORDS, last).buttons.map(
+        ({ label }) => label,
+      );
     expect(labels(on({}))).toEqual(["Sit this one out"]);
     expect(labels([])).toEqual(["Sit this one out"]);
     expect(labels(on({}), on({ crown: 2 }))).toEqual(["Same as last time (2)", "Sit this one out"]);

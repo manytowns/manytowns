@@ -12,6 +12,14 @@ What changed for people who play or run a game, newest first.
   at night, and everybody near hears it.
 - **A game can make another story of it.** Its look can rename werewolf, its roles and both sides, put what is said in
   other words, and bring a picture for each role. See "The game tables" in `packages/theme/README.md`.
+- **Raffles at the tables.** Whoever starts one names a prize, or sets what a ticket costs in local currency and the
+  tickets make the prize. Up to 60 people take tickets, and they can walk away: the raffle waits for a day. There can be
+  one to three winners, and half of the pot can go to whoever runs it.
+- **Roulette and slot machines**, for games that have them on their list in `tables.games`. Nobody can play them otherwise,
+  because they raise the age a game is rated for in some countries. The bank at the wheel goes round the table, or
+  the computer holds it. Each machine says how much it pays back in the long run, and the house rules pick how much.
+  For local currency, the machines need a house to pay it.
+- A game's look can bring its own pictures and names for the reels: `reel-cherry` and so on.
 - **What people play for at the tables can move by itself.** A game that answers `purse.pay` is asked to move local
   currency after each round, instead of staff doing it afterwards. With `purse.house` too, people can play twenty-one
   and crown and anchor against the house for local currency. `over` tells a game who won each round, so it can hand over

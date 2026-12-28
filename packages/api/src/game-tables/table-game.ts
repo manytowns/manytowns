@@ -50,6 +50,11 @@ export interface TableGame<State = unknown> {
   bend?(state: State, id: string, action: TableAction, call?: string): void;
   /** The clock ran out on this seat; for a computer player, it makes its move. */
   timeOut(state: State, id: string): void;
+  /**
+   * How long nobody has to touch the table before it closes, while it waits for people who come
+   * and go; null for the usual hour. Not on an open site, where nobody comes back.
+   */
+  idleMs?(state: State): number | null;
   /** Nobody is there any more: end what is on, before everybody is made to leave. */
   stop?(state: State): void;
   /** Who is being waited for, a number that changes with every turn, and for how long. */
