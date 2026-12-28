@@ -2,7 +2,7 @@
 
 What changed for people who play or run a game, newest first.
 
-## [Unreleased] (follows 0.1.7)
+## [0.1.8] - 2026-12-28
 
 ### Added
 
