@@ -63,6 +63,7 @@ import { roomTracks } from "./tracks";
 import { controller } from "./controller";
 import { LANTERN, PITCH_DARK_VARIABLE } from "../shared/dark";
 import { skyOutside } from "../shared/outside";
+import { spotsIn } from "../shared/room-light";
 import { isWet } from "../shared/weather";
 import { townMoves } from "./moves";
 import { hasWheels } from "../../../packages/api/src/chat/rp-moves";
@@ -484,6 +485,7 @@ export async function play(
       const { sky: tint, lamps } = here.light.state();
       return { tint, lamps, weather: here.weather.showing() };
     },
+    lightOn: (asked) => spotsIn(asked).map((spot) => here.light.on(spot)),
     pointTo: (to) => {
       if (!isInside) return;
       const cell = to && ([Math.floor(to.x / TILE), Math.floor(to.y / TILE)] as [number, number]);

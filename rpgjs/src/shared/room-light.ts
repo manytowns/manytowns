@@ -256,6 +256,47 @@ export function poolFalloff(reach: number): number {
   return (1 - reach * reach) ** 2;
 }
 
+/** Pools reach a little past their radius because they fade to nothing. */
+export const POOL_REACH = 1.25;
+
+/** In map pixels. */
+export interface Spot {
+  readonly x: number;
+  readonly y: number;
+}
+
+/** What a page asked about. It hears what is wrong with anything but a list of spots. */
+export function spotsIn(asked: unknown): readonly Spot[] {
+  const isSpot = (one: unknown): one is Spot => {
+    const { x, y } = Object(one) as Partial<Spot>;
+    return Number.isFinite(x) && Number.isFinite(y);
+  };
+  if (!Array.isArray(asked) || !asked.every(isSpot)) {
+    throw new Error("lightOn needs a list of spots, such as [{ x: 320, y: 480 }]");
+  }
+  return asked;
+}
+
+/** The colour the light has at a spot: what `drawPool` paints there, one pool over the other. */
+export function lightOn(
+  spot: Spot,
+  sky: Rgb,
+  pools: readonly Pool[],
+  lamplight: Rgb,
+  strength: number,
+): Rgb {
+  let [red, green, blue] = sky;
+  for (const [x, y, radius] of strength > 0 ? pools : []) {
+    const reach = Math.hypot(spot.x - x, spot.y - y) / (radius * POOL_REACH);
+    if (reach >= 1) continue;
+    const share = strength * poolFalloff(reach);
+    red = mix(red, lamplight[0], share);
+    green = mix(green, lamplight[1], share);
+    blue = mix(blue, lamplight[2], share);
+  }
+  return [Math.round(red), Math.round(green), Math.round(blue)];
+}
+
 /** The pool a hand-placed light throws: on the ground, at the foot of its picture. */
 export function placedPool(
   box: { x: number; y: number; width: number; height: number },
