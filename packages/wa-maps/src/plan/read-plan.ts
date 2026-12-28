@@ -484,6 +484,7 @@ function building(from: Json, height: number): BuildingRecord {
         }
       : {}),
     ...(windows ? { windows: { prefab: text(windows["prefab"], NAME_LENGTH, bad) } } : {}),
+    ...optional("pad"),
     ...(from["shopLit"] === true ? { shopLit: true } : {}),
     ...(from["balconies"] === undefined
       ? {}
@@ -496,6 +497,9 @@ function building(from: Json, height: number): BuildingRecord {
           },
         }),
   };
+  if (record.pad !== undefined && !OVERLAYS.paving.names.includes(record.pad)) {
+    fail(`A building stands on a paving that isn't known: ${record.pad}.`);
+  }
   const reason = validateBuildingRecord(record);
   if (reason) fail(`A building cannot be built: ${reason}.`);
   if (buildingParts(record).some((part) => part.deck && part.row >= height)) {

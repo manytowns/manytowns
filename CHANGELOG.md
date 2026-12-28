@@ -2,7 +2,7 @@
 
 What changed for people who play or run a game, newest first.
 
-## [Unreleased] (follows 0.1.9)
+## [0.1.10] - 2026-12-28
 
 ### Added
 
@@ -17,6 +17,9 @@ What changed for people who play or run a game, newest first.
 - Iron balconies and fire escapes on the front of a brick building, on the floor you choose. A gallery stands on
   posts. People walk under them, and only the posts are in the way. The stairs, landings, railings and posts are
   pieces too. A game can bring its own railing with `railings`: see `docs/art.md`.
+- A building can stand on a paved base, which shows round its foot and goes along when the building is moved. A new
+  brick building on the Maps page gets a sidewalk, and "Paved base" changes it. For buildings already on a map, staff
+  choose it there.
 - Clean versions of all 48 wrecked cars, by MinZinn, under "Cars".
 - **New engine art reaches sites that are already running.** A site that never had a world release gets it the next
   time it starts. One that had a release gets it with its next release. Until then, leave the new pieces out of maps
