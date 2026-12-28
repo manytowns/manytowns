@@ -90,6 +90,7 @@ What changed for people who play or run a game, newest first.
 - Whoever closes a game table can open it again from where they stand.
 - A game table says so when the connection is lost, instead of standing still.
 - The game tables call local currency by the name your game gives it, also in the lines about stakes.
+- Computer players at the tables show as the dim shape of somebody instead of an empty space.
 - On a low screen, picking a game far down the list no longer moves the whole page out of sight.
 
 ## [0.1.13] - 2026-12-28
