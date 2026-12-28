@@ -142,6 +142,44 @@ class LiveMovesTest(unittest.TestCase):
             self.assertEqual(problems, [])
             self.assertIsNotNone(sheet)
 
+    @staticmethod
+    def moves_of(body: str, **layers: str) -> tuple[Image.Image, set[str]]:
+        app = {"body_type": body, "skin": "light", "layers": {}}
+        app["layers"] = {kind: {"stem": stem, "color": "black"} for kind, stem in layers.items()}
+        sheet, provenance, problems = lpc2woka.build_moves_with_provenance(app)
+        assert sheet is not None and provenance is not None, problems
+        return sheet, {one["creditSelector"] for one in provenance["sources"]}
+
+    def test_a_muscular_body_has_arms_in_the_sleeves_of_another_cut(self) -> None:
+        shirt = {"clothes": "torso_clothes_longsleeve2"}
+        muscular, credited = self.moves_of("muscular", **shirt)
+        male, _ = self.moves_of("male", **shirt)
+        row = 0
+        for name, _, turns in lpc2woka.MOVES:
+            height = 4 if turns else 1
+            box = (0, row * 64, muscular.width, (row + height) * 64)
+            is_lent = muscular.crop(box).tobytes() == male.crop(box).tobytes()
+            self.assertEqual(is_lent, name in lpc2woka.LENT_MOVES, name)
+            row += height
+        self.assertLessEqual({"body/bodies/male", "body/bodies/muscular"}, credited)
+
+    def test_a_muscular_body_in_clothes_of_its_own_borrows_nothing(self) -> None:
+        for layers in ({}, {"legs": "legs_pantaloons"}):
+            _, credited = self.moves_of("muscular", **layers)
+            self.assertIn("body/bodies/muscular", credited)
+            self.assertNotIn("body/bodies/male", credited)
+
+    def test_only_the_muscular_body_borrows_clothes_and_never_a_body(self) -> None:
+        shirt = "torso_clothes_tshirt"
+        self.assertEqual(
+            lpc2woka.resolve_item(shirt, "muscular", "black"),
+            lpc2woka.resolve_item(shirt, "male", "black"),
+        )
+        self.assertIsNotNone(lpc2woka.resolve_item("body_skeleton", "male", "skeleton"))
+        self.assertIsNone(lpc2woka.resolve_item("body_skeleton", "muscular", "skeleton"))
+        own = lpc2woka.resolve_item("legs_pantaloons", "muscular", "black")
+        self.assertIn("muscular", str(own))
+
 
 @unittest.skipUnless(lpc2woka.SHEETS.is_dir(), "hydrated LPC assets are required")
 class HeldWeaponTest(unittest.TestCase):

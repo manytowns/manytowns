@@ -1,5 +1,6 @@
 import {
   getCatalog,
+  isWearableBy,
   validateAppearanceLayers,
   type AvatarLayerSelectionPolicy,
   type CatalogItem,
@@ -258,7 +259,7 @@ export function validatedItemPreviewInput(
   const stem = query.stem ?? "";
   const bodyType = normalizeFrameType(query.bodyType) ?? "male";
   const item = getCatalog().items[stem];
-  if (!item || !item.supportedBodyTypes.includes(bodyType)) return null;
+  if (!item || !isWearableBy(item, bodyType)) return null;
   if (policy && !policy.isSelectable(stem, item)) return null;
 
   const skinTint = offeredTints(lookGuide).includes(query.skinTint ?? "")

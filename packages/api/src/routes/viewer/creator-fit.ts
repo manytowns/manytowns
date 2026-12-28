@@ -3,7 +3,9 @@ import type { ServedAvatarCatalog } from "../../asset-registry/types.ts";
 import type { LookGuide } from "../../game/people.ts";
 import {
   getCatalog,
+  isWearableBy,
   validateAppearanceLayers,
+  wearersOf,
   type AvatarLayerSelectionPolicy,
   type CatalogItem,
   type RawSelection,
@@ -89,7 +91,7 @@ export function fitted<L extends Look>(
         const item = items[one];
         return (
           item?.typeName === kind &&
-          item.supportedBodyTypes.includes(look.bodyType) &&
+          isWearableBy(item, look.bodyType) &&
           item.requiredTags.every((tag) => tags.has(tag)) &&
           policy.isSelectable(one, item)
         );
@@ -123,7 +125,9 @@ export function offeredCatalog(
   guide?: LookGuide,
 ): ServedAvatarCatalog & { needed: string[] } {
   const items = Object.fromEntries(
-    Object.entries(served.items).filter(([stem, item]) => isOffered(stem, item, guide)),
+    Object.entries(served.items)
+      .filter(([stem, item]) => isOffered(stem, item, guide))
+      .map(([stem, item]) => [stem, { ...item, supportedBodyTypes: wearersOf(item) }]),
   );
   const categories = Object.fromEntries(
     Object.entries(served.categories)

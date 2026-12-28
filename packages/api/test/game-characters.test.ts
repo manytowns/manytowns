@@ -248,6 +248,8 @@ describe("what fits whom", () => {
     expect(others.categories).not.toHaveProperty("mytown_crest");
     expect(others.items).toHaveProperty("mytown_cap");
     expect(others.needed).toEqual([]);
+    const own = Object.values(others.items).find(({ isOwn }) => isOwn)!;
+    expect(own.supportedBodyTypes).toEqual(ADULTS);
   });
 
   it("draws the picture of a build in their skin", () => {

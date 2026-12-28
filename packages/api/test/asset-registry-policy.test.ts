@@ -224,6 +224,35 @@ describe("reversible effective avatar projection", () => {
     expect(projected.layers.hat).toEqual({ stem: "b_valid", color: "b" });
   });
 
+  it("gives a muscular body a shirt of another cut only in place of one", () => {
+    const shirt = (supportedBodyTypes: string[]) =>
+      item({ typeName: "clothes", supportedBodyTypes });
+    const source = makeCatalog({
+      a_male: shirt(["male"]),
+      b_male: shirt(["male"]),
+      c_muscular: shirt(["muscular"]),
+      d_child: shirt(["child"]),
+    });
+    const wearing = (stem: string, gone: string[] = []) =>
+      projectEffectiveAvatarLayers({
+        catalog: source,
+        registryRows: rowsFor(
+          source,
+          Object.fromEntries(gone.map((one) => [one, { availabilityState: "retired" as const }])),
+        ),
+        authority: "public",
+        storedLayers: { clothes: { stem, color: "red" } },
+        bodyType: "muscular",
+        skinTint: "light",
+      }).layers.clothes?.stem;
+    expect(wearing("b_male")).toBe("b_male");
+    expect(wearing("b_male", ["b_male"])).toBe("a_male");
+    // Who wore only what was drawn for them looks as before.
+    expect(wearing("c_muscular")).toBe("c_muscular");
+    expect(wearing("c_muscular", ["c_muscular"])).toBeUndefined();
+    expect(wearing("d_child")).toBe("c_muscular");
+  });
+
   it("lets immutable source provider tags satisfy dependencies, but excludes denied providers", () => {
     const source = makeCatalog({
       trim: item({

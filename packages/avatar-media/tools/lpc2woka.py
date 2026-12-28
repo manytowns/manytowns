@@ -810,10 +810,36 @@ def compositor_readiness() -> dict:
     }
 
 
+# Few clothes were drawn for a muscular body. It has the outline of the male one but for the arms and
+# shoulders, so it wears the male cut of what has none of its own. packages/api/src/lpc-catalog.ts
+# has the same rule.
+WEARS_CUT_OF = {"muscular": "male"}
+# Nobody drew a muscular body shooting or waving, and it runs with its arms held another way. There
+# the other body stands in under such clothes, or the arms would come out beside the sleeves.
+LENT_MOVES = {"shoot", "emote", "run"}
+
+
 def resolve_item(stem: str, body: str, color: str) -> list[tuple[int, Path]] | None:
-    """All layer_N sheets of a definition for a body type, def-driven paths.
+    """All layer_N sheets of a definition for a body type, or for the one whose clothes it can wear.
     Falls back to the first available color so palette gaps never drop items.
     Returns None if the item doesn't exist for this body type."""
+    return _resolve_cut(stem, body, color) or (
+        _resolve_cut(stem, WEARS_CUT_OF[body], color) if _borrows_cut(stem, body, color) else None
+    )
+
+
+def _borrows_cut(stem: str, body: str, color: str) -> bool:
+    """A game says itself which bodies its own parts are for, and a body is nothing to wear."""
+    if body not in WEARS_CUT_OF or game_parts.definition(stem) is not None:
+        return False
+    try:
+        kind = _load_def_snapshot(stem)[1].get("type_name")
+    except FileNotFoundError:
+        return False
+    return kind != "body" and _resolve_cut(stem, body, color) is None
+
+
+def _resolve_cut(stem: str, body: str, color: str) -> list[tuple[int, Path]] | None:
     if not isinstance(color, str) or VARIANT_RE.fullmatch(color) is None:
         raise ProvenanceError("invalid variant token")
     try:
@@ -1309,6 +1335,7 @@ def build_moves_with_provenance(
     parts.sort(key=lambda part: part[0])
     sources: list[dict] = []
     used_paths: list[str] = []
+    borrows = any(_borrows_cut(worn.stem, body, worn.color) for _, worn, _ in parts)
 
     def read(stem: str, z_position: int, path: Path, size: tuple[int, int]) -> Image.Image | None:
         if not path.is_file():
@@ -1328,6 +1355,9 @@ def build_moves_with_provenance(
     ) -> Image.Image | None:
         """A layer as it is drawn for a move, or as it goes along with their head."""
         size = (frames * FRAME, rows * FRAME)
+        if borrows and worn.kind == "body" and animation in LENT_MOVES:
+            lent = resolve_item(worn.stem, WEARS_CUT_OF[body], worn.color)
+            path = lent[0][1] if lent else path
         drawn = read(worn.stem, z_position, _animated(path, animation), size)
         if drawn is None and _follows_head(worn.stem):
             shifts = _head_shifts(body, animation)

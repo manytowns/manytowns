@@ -1,4 +1,4 @@
-import type { CatalogItem } from "../lpc-catalog.ts";
+import { isWearableBy, type CatalogItem } from "../lpc-catalog.ts";
 import { avatarAuthorityPolicyCacheComponent, avatarPolicyCacheComponent } from "./oracle.ts";
 import { overlayAvatarCatalog } from "./policy.ts";
 import type {
@@ -81,7 +81,7 @@ function requestedSlots(
     const slot = source?.typeName ?? row?.typeName ?? inputSlot;
     let originalReason: AvatarProjectionReason | null = null;
     if (!source) originalReason = "unknown-source";
-    else if (!source.supportedBodyTypes.includes(bodyType)) originalReason = "body-incompatible";
+    else if (!isWearableBy(source, bodyType)) originalReason = "body-incompatible";
     else if (!overlay.decision.selectable) originalReason = overlay.decision.reason;
     const request: RequestedSlot = {
       inputSlot,
@@ -129,7 +129,7 @@ function candidateLists(
     (overlay) =>
       overlay.registry !== null &&
       overlay.decision.selectable &&
-      overlay.catalogItem.supportedBodyTypes.includes(bodyType),
+      isWearableBy(overlay.catalogItem, bodyType),
   );
   const result = new Map<string, Candidate[]>();
   for (const request of requests) {
@@ -139,7 +139,7 @@ function candidateLists(
       original?.registry &&
       original.decision.selectable &&
       original.catalogItem.typeName === request.slot &&
-      original.catalogItem.supportedBodyTypes.includes(bodyType)
+      isWearableBy(original.catalogItem, bodyType)
     ) {
       candidates.push({
         stem: request.selection.stem,
@@ -152,9 +152,15 @@ function candidateLists(
     const { overlay: wanted, slot } = request;
     // Nobody gets a stranger's head for one of a game's own that this world doesn't have now.
     const hasStandIn = (wanted && !wanted.catalogItem.isOwn) || WORN_BY_ALL.has(slot);
+    // Somebody in clothes drawn for their own body only ever gets others drawn for it.
+    const mayBorrow =
+      wanted &&
+      !wanted.catalogItem.supportedBodyTypes.includes(bodyType) &&
+      isWearableBy(wanted.catalogItem, bodyType);
     const fallbacks = (hasStandIn ? publicFallbacks : [])
       .filter(
         (overlay) =>
+          (mayBorrow || overlay.catalogItem.supportedBodyTypes.includes(bodyType)) &&
           !overlay.catalogItem.isOwn &&
           overlay.manifestKey !== request.selection.stem &&
           overlay.catalogItem.typeName === request.slot,

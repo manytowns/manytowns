@@ -262,7 +262,8 @@ its own. They stand in the look editor beside the library's. Everything is in th
   engine colors it. A sheet named after a skin is used as it is.
 - **`shades`** of a skin go from the outline to the brightest light. They take the places of `#271920`,
   `#99423c`, `#cc8665`, `#e4a47c`, `#f9d5ba` and `#faece7`.
-- **`bodies`** lists who a part is drawn for, such as `["male", "female"]`. Without it, all grown-ups. `folder` can
+- **`bodies`** lists who a part is drawn for, such as `["male", "female"]`. Without it, all grown-ups. A muscular body wears the
+  library's clothes for the male one where it has none of its own, but of your own parts only those that list it. `folder` can
   differ by body, with one for each of them: `{ "male": "coat-wide", "female": "coat-slim" }`.
 - **`z`** is the order: what has more is drawn over what has less. A part in front of the body and behind it has two layers.
 - **A build** makes everybody taller or shorter: `legs` from -7 to 4 rows of pixels, `trunk` from -4 to 4, and

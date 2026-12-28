@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { getCatalog, validateAppearanceLayers } from "../src/lpc-catalog.ts";
+import {
+  getCatalog,
+  isWearableBy,
+  validateAppearanceLayers,
+  wearersOf,
+} from "../src/lpc-catalog.ts";
 
 describe("validateAppearanceLayers — catalog security boundary (Increment 2 P2)", () => {
   it("keeps valid selections, keyed by the item's server-derived typeName", () => {
@@ -39,6 +44,25 @@ describe("validateAppearanceLayers — catalog security boundary (Increment 2 P2
     expect(
       validateAppearanceLayers([{ stem: "hair_afro", color: "blonde" }], "male", "light"),
     ).toHaveProperty("hair");
+  });
+
+  it("lets a muscular body wear what was drawn for a male one", () => {
+    const shirt = [{ stem: "torso_clothes_tshirt", color: "black" }];
+    const { items } = getCatalog();
+    expect(items.torso_clothes_tshirt!.supportedBodyTypes).not.toContain("muscular");
+    expect(validateAppearanceLayers(shirt, "muscular", "light")).toHaveProperty("clothes");
+    expect(validateAppearanceLayers(shirt, "child", "light")).toEqual({});
+    expect(wearersOf(items.torso_clothes_tshirt!)).toContain("muscular");
+    expect(wearersOf(items.body!)).toEqual(items.body!.supportedBodyTypes);
+    const left = Object.values(items).filter(
+      (item) => isWearableBy(item, "male") && !isWearableBy(item, "muscular"),
+    );
+    expect(left.map(({ typeName }) => typeName)).toEqual(["body", "body"]);
+  });
+
+  it("leaves it to a game which bodies its own parts are for", () => {
+    const { torso_clothes_tshirt } = getCatalog().items;
+    expect(isWearableBy({ ...torso_clothes_tshirt!, isOwn: true }, "muscular")).toBe(false);
   });
 
   it("falls back to a real variant for an off-palette color", () => {

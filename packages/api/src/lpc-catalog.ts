@@ -185,12 +185,36 @@ export interface AvatarLayerSelectionPolicy {
   reason?(stem: string, item: CatalogItem): string | undefined;
 }
 
+/** Bodies few clothes were drawn for, and whose clothes they wear. lpc2woka.py has the same rule. */
+const WEARS_CUT_OF: Readonly<Record<string, string>> = { muscular: "male" };
+
+/**
+ * Whether a body can wear a part: it was drawn for that body, or for one whose clothes also fit it.
+ * A game says itself which bodies its own parts are for.
+ */
+export function isWearableBy(
+  item: Pick<CatalogItem, "supportedBodyTypes" | "typeName" | "isOwn">,
+  bodyType: string,
+): boolean {
+  if (item.supportedBodyTypes.includes(bodyType)) return true;
+  const cut = WEARS_CUT_OF[bodyType];
+  return !!cut && !item.isOwn && item.typeName !== "body" && item.supportedBodyTypes.includes(cut);
+}
+
+/** Every body that can wear a part. */
+export function wearersOf(
+  item: Pick<CatalogItem, "supportedBodyTypes" | "typeName" | "isOwn">,
+): string[] {
+  const others = Object.keys(WEARS_CUT_OF).filter((bodyType) => isWearableBy(item, bodyType));
+  return [...new Set([...item.supportedBodyTypes, ...others])];
+}
+
 /**
  * Validate raw (stem,color) selections against the catalog into a canonical
  * typeName-keyed layers map. Drops anything not selectable; never throws. Rules:
  *  1. `stem` must be a catalog item (path-traversal guard).
  *  2. the optional request-local registry policy must allow the item.
- *  3. the item must support the chosen `bodyType`.
+ *  3. the chosen `bodyType` must be able to wear the item (`isWearableBy`).
  *  4. `match_body_color` items lock to `skinTint`; else `color` must be one of the
  *     item's variants, else fall back to the first variant (mirrors lpc2woka's
  *     first-color fallback so preview == save == derive).
@@ -217,7 +241,7 @@ export function validateAppearanceLayers(
     ) {
       continue;
     }
-    if (!item.supportedBodyTypes.includes(bodyType)) continue;
+    if (!isWearableBy(item, bodyType)) continue;
     const finalColor = item.matchBodyColor
       ? skinTint
       : item.variants.includes(color)
