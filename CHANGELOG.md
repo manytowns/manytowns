@@ -2,6 +2,19 @@
 
 What changed for people who play or run a game, newest first.
 
+## [Unreleased] (follows 0.1.8)
+
+### Changed
+
+- A game's own part on the trunk, such as wings or a pack, now goes along with the body in moves it has no sheet
+  for, when somebody sits, strikes or casts. `docs/art.md` says for which parts to draw those moves, such as what is
+  on the arms. Pictures of moves are drawn again by themselves.
+
+### Fixed
+
+- The look editor no longer loses pictures of parts, or says "preview stalled", when many are asked for at once. They
+  wait for their turn, and the editor asks again by itself while the drawing service starts.
+
 ## [0.1.8] - 2026-12-28
 
 ### Added
