@@ -49,11 +49,26 @@ What changed for people who play or run a game, newest first.
   never joined to it by itself.
 - A game that has its own `start.sh` and wants this applies `email-accounts/other-services.yaml` after
   `email-accounts/email-accounts.yaml`, each time it starts.
+- **Character parts of a game's own.** A game can bring heads, crests, tails, clothes and other parts, in kinds of
+  its own too, with its own skin colors, and builds that are taller, shorter or broader. A part needs only a
+  walking sheet. Somebody has to approve each one before players get it, as with props. See "Character parts
+  of a game's own" in `docs/art.md`. A game without any has nothing to change, and its characters look as before.
+- A game can say which parts fit whom, with `fits` and `onlyAllowedTints` in a character's `lookGuide`. They are shown
+  only those, start with what they need, and the server takes nothing else.
+- To use them, a game with a compose file of its own instead of `docker-compose.blank.yml` adds
+  `GAME_CHARACTERS_ROOT` and its folder to the `avatar` service. `docs/art.md` has the two lines.
+- The credits page names who drew a game's own parts.
 
 ### Changed
 
 - The sign-in server reads its settings in seconds instead of minutes: its database no longer compiles queries
-  first (`jit=off`). Docker makes that database's container again on the next start. No tables changed.
+  first (`jit=off`). Docker makes that database's container again on the next start.
+- **Somebody muscular ("Power frame") can wear shirts, coats, armor and trousers.** There were 79 such parts nobody had drawn for
+  that body. It now wears them as they are drawn for the male one. Characters who are already saved look as before.
+- Muscular characters no longer have doubled arms and a hole in the head while they shoot or wave, and they keep
+  their pantaloons on. The art has no such pictures of that body, so it is drawn as the male one there. **Existing
+  muscular characters look different in those two moves**, a little slimmer. Kept pictures are drawn again by themselves.
+- Parts under CC BY-SA 3.0 and CC BY-SA 4.0 can be on one figure. The figure then has the license 4.0.
 
 ## [0.1.7] - 2026-12-27
 

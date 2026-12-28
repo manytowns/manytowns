@@ -1,5 +1,5 @@
 import { and, desc, eq, inArray, schema, sql, type Db } from "@manytowns/db";
-import type { Catalog } from "../lpc-catalog.ts";
+import { getCatalog, type Catalog } from "../lpc-catalog.ts";
 import {
   AVATAR_PRESENTATION_CATEGORIES,
   type AvatarAssetAdminService,
@@ -18,6 +18,7 @@ import {
 } from "../routes/manager/avatar-assets.ts";
 import {
   avatarManifestFromCatalog,
+  avatarManifestIdentityFromCatalogItem,
   avatarSourceSpineIssues,
   planAvatarManifestActivation,
   type AvatarManifestActivationPlan,
@@ -51,7 +52,7 @@ export function avatarRegistryRecordFromRow(row: AssetRow): AvatarRegistryRecord
   invariant(row.requiredTags, `${row.manifestKey} has no requiredTags`);
   invariant(row.variants, `${row.manifestKey} has no variants`);
   invariant(row.matchBodyColor !== null, `${row.manifestKey} has no matchBodyColor`);
-  return {
+  const record: AvatarRegistryRecord = {
     manifestKey: row.manifestKey,
     assetType: "avatar_layer",
     displayName: row.displayName,
@@ -71,6 +72,22 @@ export function avatarRegistryRecordFromRow(row: AssetRow): AvatarRegistryRecord
     sourceTags: [...row.sourceTags],
     variants: [...row.variants],
     matchBodyColor: row.matchBodyColor,
+  };
+  // The database keeps what a part was when it came in. A game may change its own afterwards, and
+  // somebody approves that before it is in the game's list, so for those the list says what it is.
+  const item = getCatalog().items[row.manifestKey];
+  if (!item?.isOwn) return record;
+  const now = avatarManifestIdentityFromCatalogItem(row.manifestKey, item);
+  return {
+    ...record,
+    licenseShareAlike: now.forcesShareAlike,
+    typeName: now.typeName,
+    zPositions: [...now.zPositions],
+    supportedBodyTypes: [...now.supportedBodyTypes],
+    requiredTags: [...now.requiredTags],
+    sourceTags: [...now.sourceTags],
+    variants: [...now.variants],
+    matchBodyColor: now.matchBodyColor,
   };
 }
 
@@ -187,7 +204,8 @@ export interface AvatarManifestActivationResult {
 /**
  * Reconcile the generated LPC catalog into the runtime registry atomically.
  * The first empty-registry activation preserves today's live behavior; every
- * later identity is a healthy but unpublished draft. Missing identities and
+ * later identity is a healthy but unpublished draft, but for a game's own, which somebody
+ * approved before it came into the game's list. Missing identities and
  * immutable drift are retained and marked for staff review, never overwritten.
  */
 export async function activateAvatarManifest(

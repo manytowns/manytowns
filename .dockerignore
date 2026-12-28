@@ -72,6 +72,10 @@ packages/theme/*
 !games/*/props/**
 !games/*/map-sheets/
 !games/*/map-sheets/**
+# The list of its own character parts. The avatar service reads their sheets from the disk.
+!games/*/characters/
+games/*/characters/*
+!games/*/characters/catalog.json
 # Its own tables: start.sh makes them from the API image.
 !games/*/migrations/
 !games/*/migrations/**
@@ -131,6 +135,7 @@ packages/avatar-media/*
 !packages/avatar-media/tools/
 packages/avatar-media/tools/*
 !packages/avatar-media/tools/lpc2woka.py
+!packages/avatar-media/tools/game_parts.py
 !packages/avatar-media/tools/process-undead-pack.py
 !packages/avatar-media/generated/
 packages/avatar-media/generated/*

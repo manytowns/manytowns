@@ -16,7 +16,7 @@ import {
   createWorldPropAssetAdminService,
   loadWorldPropRegistryRows,
 } from "../src/asset-registry/prop-repository.ts";
-import { getCatalog } from "../src/lpc-catalog.ts";
+import { getCatalog, useGameCharacters } from "../src/lpc-catalog.ts";
 
 const TEST_DB = "platform_test_asset_repository";
 const OLD_VERSION = new Date("2026-01-01T00:00:00.000Z");
@@ -810,6 +810,39 @@ describe("avatar asset registry repository", () => {
       all.items.filter((item) => item.healthStatus === "orphaned").length,
     );
     expect(healthy.total + orphaned.total).toBeLessThanOrEqual(all.total);
+  });
+});
+
+describe("a game's own character parts", () => {
+  const item = (name: string, variants: string[]) => ({
+    ...{ typeName: "build", name, variants, matchBodyColor: true, tags: [], requiredTags: [] },
+    ...{ path: ["body", "build", name], region: "body", supportedBodyTypes: ["male"] },
+    ...{ forcesShareAlike: false, zBands: [0] },
+  });
+  const activate = async (items: Record<string, ReturnType<typeof item>>) => {
+    useGameCharacters({
+      ...{ kinds: {}, items, swatches: {}, skins: {}, builds: {}, digests: {}, definitions: {} },
+    });
+    await activateAvatarManifest(getCatalog(), db);
+    const records = await loadAvatarRegistryRecords(db);
+    return records.find(({ manifestKey }) => manifestKey === "mytown_tall")!;
+  };
+  afterAll(() => useGameCharacters(undefined));
+
+  it("are there at once, change with the game, and stay down where staff took them down", async () => {
+    const first = await activate({ mytown_tall: item("Tall", ["light"]) });
+    expect(first).toMatchObject({ availabilityState: "live", healthStatus: "healthy" });
+    await db
+      .update(schema.assetRegistry)
+      .set({ availabilityState: "disabled" })
+      .where(eq(schema.assetRegistry.manifestKey, "mytown_tall"));
+
+    const changed = await activate({ mytown_tall: item("Tall", ["dark", "light"]) });
+    expect(changed.variants).toEqual(["dark", "light"]);
+    expect(changed).toMatchObject({ availabilityState: "disabled", healthStatus: "healthy" });
+
+    expect((await activate({})).healthStatus).toBe("orphaned");
+    expect((await activate({ mytown_tall: item("Tall", ["light"]) })).healthStatus).toBe("healthy");
   });
 });
 

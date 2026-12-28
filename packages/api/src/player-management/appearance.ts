@@ -1,5 +1,6 @@
 import type { PeopleRules } from "../game/people.ts";
 import { and, eq, schema, sql, type Db } from "@manytowns/db";
+import { fitted } from "../routes/viewer/creator-fit.ts";
 import { normalizeAdminReason } from "./admin-reason.ts";
 import { lockModerationPlayerRows } from "./moderation.ts";
 import type { PlayerMutationError } from "./types.ts";
@@ -179,7 +180,7 @@ export async function changeStaffCharacterAppearance(
         }
       } else {
         const lookGuide = await input.lookGuide?.(character.id, tx);
-        const defaults: CharacterAppearanceValues = {
+        const plain = {
           bodyBase: lookGuide?.bodyBase ?? "human",
           bodyType: "male",
           skinTint: lookGuide?.defaultTint ?? "amber",
@@ -188,6 +189,9 @@ export async function changeStaffCharacterAppearance(
           matchesPhysrep: true,
           markerBody: null,
         };
+        const defaults: CharacterAppearanceValues = fitted(plain, lookGuide ?? undefined, {
+          isSelectable: () => true,
+        });
         if (before) {
           [appearance] = await tx
             .update(schema.characterAppearance)

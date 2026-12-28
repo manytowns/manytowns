@@ -185,7 +185,6 @@ function creatorScript(cid: string, staffEdit: boolean, returnHref: string): str
   var FRAME=64, ROWS={down:0,left:1,right:2,up:3}, ANIM=[1,0,1,2];
   var REGS=['body','face','hair','headwear','accessories','torso','outerwear','legs','feet','gear'];
   var GLYPH={base:'≡',search:'⌕',faves:'★',body:'⬢',face:'◑',hair:'≋',headwear:'⌂',accessories:'✦',torso:'▤',outerwear:'⬓',legs:'⌇',feet:'◍',gear:'⚔'};
-  var TINTS=['light','amber','brown','black','bronze','olive'];
   var BODIES=['male','female','muscular','teen'];
   var FRAME_LABEL={male:'Classic frame',female:'Curved frame',muscular:'Power frame',teen:'Slim frame'};
   var VARIANT_SWATCH={ash:'#eddf95',amber:'#b07a46',black:'#2a3034',blonde:'#fccf56',blue:'#466ac9',bluegray:'#557e85',
@@ -229,7 +228,14 @@ function creatorScript(cid: string, staffEdit: boolean, returnHref: string): str
     if(it.requiredTags.length){var u=tagUnion();for(var i=0;i<it.requiredTags.length;i++)if(!u.has(it.requiredTags[i]))return {ok:false,why:'needs '+it.requiredTags[i]};}
     return {ok:true};}
   function namedHex(v){return VARIANT_SWATCH[variantKey(v)]||null;}
-  function hexOf(stem,v){var m=catalog.swatches[stem];return namedHex(v)||(m&&m[v])||null;}
+  // The game's own part may mean another color by the same word.
+  function hexOf(stem,v){var m=catalog.swatches[stem],own=catalog.items[stem]&&catalog.items[stem].isOwn;
+    return (own&&m&&m[v])||namedHex(v)||(m&&m[v])||null;}
+  function skinName(t){return (catalog.skins&&catalog.skins[t])||t;}
+  function isNeeded(cat){return (catalog.needed||[]).indexOf(cat)>=0;}
+  function emptyCell(cat,cur){var none=el('button','it none'+(cur?'':' on')),nsq=el('span','sq'),label=catalog.categories[cat].label;
+    nsq.textContent='∅';none.appendChild(nsq);none.appendChild(el('span','nm','None'));
+    none.setAttribute('aria-label','No '+label);pressed(none,!cur);keyControl(none,'item:'+cat+':none');none.onclick=function(){pickNone(cat);};return none;}
   function skinHex(){return hexOf('body',state.skinTint)||'#b07a46';}
   function itemHex(cat,st,it){
     if(it.matchBodyColor)return skinHex();
@@ -263,10 +269,7 @@ function creatorScript(cid: string, staffEdit: boolean, returnHref: string): str
       var meta=catalog.categories[def.cat], cur=state.layers[def.cat];
       var sec=el('div','subsec'); sec.appendChild(el('div','subhead',meta.label));
       var grid=el('div','grid');
-      var none=el('button','it none'+(cur?'':' on'));
-      var nsq=el('span','sq'); nsq.textContent='∅'; none.appendChild(nsq); none.appendChild(el('span','nm','None'));
-      none.setAttribute('aria-label','No '+meta.label);pressed(none,!cur);keyControl(none,'item:'+def.cat+':none');
-      none.onclick=function(){pickNone(def.cat);}; grid.appendChild(none);
+      if(!isNeeded(def.cat))grid.appendChild(emptyCell(def.cat,cur));
       def.stems.forEach(function(st){grid.appendChild(itemCell(def.cat,st,available(catalog.items[st])));});
       sec.appendChild(grid);
       if(cur){
@@ -324,7 +327,7 @@ function creatorScript(cid: string, staffEdit: boolean, returnHref: string): str
   function toggleFav(st){if(FAV.has(st))FAV.delete(st);else FAV.add(st);saveFav();renderRail();renderMain();}
   function undo(){if(!hist.length)return;restore(hist.pop());schedule();renderRail();renderMain();}
   function reset(){pushHist();restore(init);schedule();renderRail();renderMain();}
-  function randomize(){pushHist();['hair','clothes','legs','shoes','hat'].forEach(function(c){
+  function randomize(){pushHist();(catalog.needed||[]).concat(['hair','clothes','legs','shoes','hat']).forEach(function(c){
     var cat=catalog.categories[c];if(!cat)return;var pool=cat.stems.filter(function(s){return available(catalog.items[s]).ok;});
     if(!pool.length)return;var st=pool[Math.floor(Math.random()*pool.length)];var it=catalog.items[st];
     state.layers[c]={stem:st,color:it.matchBodyColor?'':(it.variants[Math.floor(Math.random()*it.variants.length)]||it.variants[0]||'')};});
@@ -344,7 +347,7 @@ function creatorScript(cid: string, staffEdit: boolean, returnHref: string): str
     r.appendChild(railBtn('base',GLYPH.base,'Base',null,false,state.view==='base'));
     r.appendChild(railBtn('search',GLYPH.search,'Search',null,false,state.view==='search'));
     r.appendChild(document.createElement('hr'));
-    REGS.forEach(function(rg){r.appendChild(railBtn(rg,GLYPH[rg]||'▩',cap(rg),catsIn(rg).length,wornInRegion(rg),state.view==='group'&&state.region===rg));});
+    REGS.filter(function(rg){return catsIn(rg).length;}).forEach(function(rg){r.appendChild(railBtn(rg,GLYPH[rg]||'▩',cap(rg),catsIn(rg).length,wornInRegion(rg),state.view==='group'&&state.region===rg));});
     r.appendChild(document.createElement('hr'));
     var fav=railBtn('faves',GLYPH.faves,'Favorites',FAV.size,false,state.view==='faves');fav.classList.add('utility');r.appendChild(fav);
     r.appendChild(railBtn('random','⚄','Randomize',null,false,false,randomize));
@@ -375,7 +378,7 @@ function creatorScript(cid: string, staffEdit: boolean, returnHref: string): str
   function itemCell(cat,st,gate){var it=catalog.items[st];var cur=state.layers[cat];
     var na=gate&&!gate.ok;var on=cur&&cur.stem===st&&!na;var b=el('button','it'+(on?' on':'')+(na?' na':''));
     var clr=(cur&&cur.stem===st)?cur.color:(it.matchBodyColor?state.skinTint:(it.variants[0]||''));
-    b.setAttribute('aria-label',it.name+(clr?', '+clr:'')+(na?', unavailable: '+gate.why:''));pressed(b,!!on);keyControl(b,'item:'+cat+':'+st);
+    b.setAttribute('aria-label',it.name+(clr?', '+skinName(clr):'')+(na?', unavailable: '+gate.why:''));pressed(b,!!on);keyControl(b,'item:'+cat+':'+st);
     if(na){b.appendChild(el('span','badge',gate.why));b.disabled=true;}
     var sq=el('span','sq');var hx=itemHex(cat,st,it);if(hx)b.appendChild(colorDot(hx));fillSq(sq,st,it,clr);b.appendChild(sq);
     b.appendChild(el('span','nm',it.name));
@@ -385,17 +388,17 @@ function creatorScript(cid: string, staffEdit: boolean, returnHref: string): str
   function jumpItemCell(st){var it=catalog.items[st],b=itemCell(it.typeName,st,available(it));
     b.title=it.name+' · '+cap(it.region);if(!b.disabled)b.onclick=function(){equipJump(st);};return b;}
   function renderGrid(){var box=$('grid');if(!box)return;box.innerHTML='';var cat=state.cat;if(!cat)return;var cur=state.layers[cat];
-    var none=el('button','it none'+(cur?'':' on'));var nsq=el('span','sq');nsq.textContent='∅';none.appendChild(nsq);none.appendChild(el('span','nm','None'));
-    none.setAttribute('aria-label','No '+catalog.categories[cat].label);pressed(none,!cur);keyControl(none,'item:'+cat+':none');none.onclick=function(){pickNone(cat);};box.appendChild(none);
+    if(!isNeeded(cat))box.appendChild(emptyCell(cat,cur));
     (catalog.categories[cat]?catalog.categories[cat].stems:[]).forEach(function(st){var it=catalog.items[st];if(it&&it.region===state.region)box.appendChild(itemCell(cat,st,available(it)));});}
   function renderTray(){var box=$('tray');if(!box)return;box.innerHTML='';var cat=state.cat;var cur=cat&&state.layers[cat];
-    if(!cur){box.appendChild(el('span','note','Pick an item to set its color.'));return;}
+    if(!cur){if(cat!=='build')box.appendChild(el('span','note','Pick an item to set its color.'));return;}
     var it=catalog.items[cur.stem];
     if(!it){box.appendChild(el('span','note','Item not in catalog.'));return;}
     var subparts=subpartCatsFor(new Set((it.tags||[]).concat(it.requiredTags||[])));
     var isFav=FAV.has(cur.stem);var fb=el('button','fav'+(isFav?' on':''),isFav?'★ saved':'☆ save to favorites');
     pressed(fb,isFav);keyControl(fb,'favorite:'+cur.stem);fb.setAttribute('aria-label',(isFav?'Remove ':'Add ')+it.name+(isFav?' from favorites':' to favorites'));
     fb.onclick=function(){toggleFav(cur.stem);};box.appendChild(fb);
+    if(it.typeName==='build')return;
     box.appendChild(el('div','tl',it.variants.length<2?'Color':('Color · '+it.variants.length)));
     if(it.matchBodyColor){
       box.appendChild(el('div','locked','\u{1f512} matches skin — set tint in Base'));
@@ -412,9 +415,7 @@ function creatorScript(cid: string, staffEdit: boolean, returnHref: string): str
     var b1=el('div','chips');BODIES.forEach(function(t){var c=el('button','chip'+(t===state.bodyType?' on':''),frameLabel(t));
       pressed(c,t===state.bodyType);keyControl(c,'frame:'+t);c.onclick=function(){setBody(t);};b1.appendChild(c);});m.appendChild(b1);
     m.appendChild(el('div','tl','Skin tint'));
-    var tints=(state.lookGuide&&state.lookGuide.allowedTints&&state.lookGuide.allowedTints.length)?state.lookGuide.allowedTints.slice():[];
-    TINTS.forEach(function(t){if(tints.indexOf(t)<0)tints.push(t);});
-    var sw=el('div','sw');tints.forEach(function(t){sw.appendChild(swatchButton(t,hexOf('body',t)||'#b07a46',t===state.skinTint,'tint:'+t,'Skin tint',function(){setTint(t);}));});m.appendChild(sw);
+    var sw=el('div','sw');state.tints.forEach(function(t){sw.appendChild(swatchButton(skinName(t),hexOf('body',t)||'#b07a46',t===state.skinTint,'tint:'+t,'Skin tint',function(){setTint(t);}));});m.appendChild(sw);
     if(state.lookGuide&&state.lookGuide.markerBody){var lab=el('label','mklabel');var ck=document.createElement('input');ck.type='checkbox';ck.checked=state.showMarkers;
       keyControl(ck,'markers');ck.onchange=function(){toggleMarker();};lab.appendChild(ck);lab.appendChild(document.createTextNode(' show markers ('+state.lookGuide.markerBody+')'));m.appendChild(lab);}
     var baseSubs=subpartCatsFor(baseTags()); if(baseSubs.length){m.appendChild(el('div','tl','Base-driven details')); renderSubpartSections(m,baseSubs);}
@@ -462,7 +463,7 @@ function creatorScript(cid: string, staffEdit: boolean, returnHref: string): str
     var rs=await Promise.all([fetch('/creator/catalog.json?characterId='+encodeURIComponent(CID)),fetch('/characters/'+CID+'/appearance.json')]);
     catalog=await rs[0].json();var a=await rs[1].json();expectedAppearanceUpdatedAt=a.appearanceUpdatedAt==null?null:a.appearanceUpdatedAt;
     var AL={torso:'clothes',feet:'shoes',headwear:'hat'},rl=a.layers||{},nl={};for(var k in rl){if(rl[k])nl[AL[k]||k]=rl[k];}
-    state={view:'group',region:'body',cat:null,search:'',bodyType:a.bodyType,bodyBase:a.bodyBase||'human',skinTint:a.skinTint,layers:nl,showMarkers:!!a.markerBody,lookGuide:a.lookGuide,facing:'down',zoom:3,walk:true,animI:0};
+    state={view:'group',region:'body',cat:null,search:'',bodyType:a.bodyType,bodyBase:a.bodyBase||'human',skinTint:a.skinTint,layers:nl,showMarkers:!!a.markerBody,lookGuide:a.lookGuide,tints:a.tints,facing:'down',zoom:3,walk:true,animI:0};
     var startReg='body';for(var i=0;i<REGS.length;i++){if(wornInRegion(REGS[i])){startReg=REGS[i];break;}}
     state.region=startReg;state.cat=firstCat(startReg);
     init=snap();

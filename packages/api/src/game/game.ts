@@ -22,6 +22,7 @@ import type { MeetingLists } from "../game-host.ts";
 import type { GameFeedbacks } from "../game-feedback.ts";
 import type { GuideCalls } from "../guide-calls.ts";
 import type { Papers } from "../papers.ts";
+import type { GameCharacterParts } from "../lpc-catalog.ts";
 import type { PlotCards } from "../plot-cards.ts";
 import type { EventRules } from "./events.ts";
 import type { MapRules } from "./maps.ts";
@@ -107,6 +108,8 @@ export interface Game<Config extends ApiConfig = ApiConfig> {
   };
   /** Props of its own and of its setting, as readGameProps (packages/wa-maps/src/read-game-props.ts) reads them. */
   props?: GameProps;
+  /** Character parts, skins and builds of its own, as readGameCharacterParts (characters.ts) reads them. */
+  characterParts?: GameCharacterParts;
   /** An address as it may be written to the log, when the game has addresses with a key in them. */
   hideInLog?(url: string): string;
   /** Called once for each app. Starts nothing that `app`'s own onClose does not stop. */

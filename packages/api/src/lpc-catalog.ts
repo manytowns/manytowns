@@ -8,6 +8,7 @@
  * never be smuggled under a "hat" key, and no stem/color can reach the filesystem
  * outside the audited set (the compositor builds `SHEETS/<prefix>/walk/<color>.png`).
  */
+import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 
 export interface CatalogItem {
@@ -22,6 +23,10 @@ export interface CatalogItem {
   supportedBodyTypes: string[];
   forcesShareAlike: boolean;
   zBands: number[];
+  /** The game brought it (game/characters.ts). */
+  isOwn?: true;
+  /** Shown only to whom the game's look guide names it. */
+  onlyIfFits?: boolean;
   preview?: {
     row?: number;
     column?: number;
@@ -47,18 +52,120 @@ export interface Catalog {
   items: Record<string, CatalogItem>;
   /** Sampled `{stem: {variant: "#rrggbb"}}` from lpc-swatches.json (sidecar merge). */
   swatches: Record<string, Record<string, string>>;
+  /** Skin colors of the game's own, with what a player reads. */
+  skins?: Record<string, string>;
+  /** Builds of the game's own: how many rows and columns more, or fewer, than anybody. */
+  builds?: Record<string, CharacterBuild>;
+  /** Whose work the game's own parts are, each once. */
+  credits?: CharacterPartCredit[];
+  /** Changes when a picture made with the game's own parts would. */
+  ownDigest?: string;
 }
 
-const catalog: Catalog = JSON.parse(
+export interface CharacterBuild {
+  legs: number;
+  trunk: number;
+  arms: number;
+}
+
+const library: Catalog = JSON.parse(
   readFileSync(new URL("../../avatar-media/generated/lpc-catalog.json", import.meta.url), "utf8"),
 ) as Catalog;
 
 // The swatch hexes live in a separate sidecar (Pillow-sampled) so the pure-stdlib
 // catalog build never touches raster assets; merge them in at load so the single
 // GET /creator/catalog.json payload carries both.
-catalog.swatches = JSON.parse(
+library.swatches = JSON.parse(
   readFileSync(new URL("../../avatar-media/generated/lpc-swatches.json", import.meta.url), "utf8"),
 ) as Record<string, Record<string, string>>;
+
+let catalog = library;
+
+/** What a game's list has, as packages/avatar-media/tools/game_characters.py writes it. */
+export interface GameCharacterParts {
+  /** Kinds of part the library doesn't have. */
+  kinds: Record<string, { label: string; region: string }>;
+  items: Record<string, Omit<CatalogItem, "isOwn">>;
+  swatches: Record<string, Record<string, string>>;
+  skins: Record<string, { label: string; shades: string[] }>;
+  builds: Record<string, CharacterBuild>;
+  digests: Record<string, string>;
+  definitions: Record<string, { credits: CharacterPartCredit[] }>;
+}
+
+export interface CharacterPartCredit {
+  authors: string[];
+  licenses: string[];
+  urls: string[];
+}
+
+/** The kind of a build. It is no picture itself: it changes how the rest is drawn. */
+export const BUILD = "build";
+/** The shade of a skin that reads as its color, as sample-swatches.py finds the library's. */
+const MAIN_SHADE = 4;
+
+/** Puts a game's own parts beside the library's. The app does it once, before anything asks. */
+export function useGameCharacters(parts: GameCharacterParts | undefined): void {
+  catalog = parts ? withGameCharacters(library, parts) : library;
+}
+
+export function withGameCharacters(library: Catalog, parts: GameCharacterParts): Catalog {
+  const clash = [...Object.keys(parts.items), ...Object.keys(parts.kinds)].find(
+    (name) => library.items[name] ?? library.categories[name],
+  );
+  if (clash) throw new Error(`The library has a character part called ${clash} too. Rename it.`);
+  const together: Catalog = {
+    ...library,
+    counts: {
+      ...library.counts,
+      items: Object.keys(library.items).length + Object.keys(parts.items).length,
+    },
+    groups: structuredClone(library.groups),
+    regions: structuredClone(library.regions),
+    categories: structuredClone(library.categories),
+    items: { ...library.items },
+    swatches: {
+      ...library.swatches,
+      ...parts.swatches,
+      body: {
+        ...library.swatches.body,
+        ...Object.fromEntries(
+          Object.entries(parts.skins).map(([name, { shades }]) => [name, shades[MAIN_SHADE]!]),
+        ),
+      },
+    },
+    skins: Object.fromEntries(
+      Object.entries(parts.skins).map(([name, { label }]) => [name, label]),
+    ),
+    builds: parts.builds,
+    credits: [
+      ...new Map(
+        Object.values(parts.definitions)
+          .flatMap(({ credits }) => credits)
+          .map(({ authors, licenses, urls }) => [
+            JSON.stringify([authors, licenses, urls]),
+            { authors, licenses, urls },
+          ]),
+      ).values(),
+    ],
+    ownDigest: createHash("sha256").update(JSON.stringify(parts.digests)).digest("hex"),
+  };
+  for (const [stem, item] of Object.entries(parts.items)) {
+    together.items[stem] = { ...item, isOwn: true };
+    const kind = item.typeName;
+    const known = together.categories[kind];
+    if (known) {
+      known.stems.push(stem);
+      continue;
+    }
+    const { label = "Build", region = item.region } = parts.kinds[kind] ?? {};
+    // One that needs another part is still found by itself, and says what it needs.
+    together.categories[kind] = { label, region, group: region, stems: [stem], isSubPart: false };
+    (together.regions[region] ??= []).push(kind);
+    (together.groups[region] ??= []).push(kind);
+  }
+  return together;
+}
 
 export function getCatalog(): Catalog {
   return catalog;
@@ -78,12 +185,36 @@ export interface AvatarLayerSelectionPolicy {
   reason?(stem: string, item: CatalogItem): string | undefined;
 }
 
+/** Bodies few clothes were drawn for, and whose clothes they wear. lpc2woka.py has the same rule. */
+const WEARS_CUT_OF: Readonly<Record<string, string>> = { muscular: "male" };
+
+/**
+ * Whether a body can wear a part: it was drawn for that body, or for one whose clothes also fit it.
+ * A game says itself which bodies its own parts are for.
+ */
+export function isWearableBy(
+  item: Pick<CatalogItem, "supportedBodyTypes" | "typeName" | "isOwn">,
+  bodyType: string,
+): boolean {
+  if (item.supportedBodyTypes.includes(bodyType)) return true;
+  const cut = WEARS_CUT_OF[bodyType];
+  return !!cut && !item.isOwn && item.typeName !== "body" && item.supportedBodyTypes.includes(cut);
+}
+
+/** Every body that can wear a part. */
+export function wearersOf(
+  item: Pick<CatalogItem, "supportedBodyTypes" | "typeName" | "isOwn">,
+): string[] {
+  const others = Object.keys(WEARS_CUT_OF).filter((bodyType) => isWearableBy(item, bodyType));
+  return [...new Set([...item.supportedBodyTypes, ...others])];
+}
+
 /**
  * Validate raw (stem,color) selections against the catalog into a canonical
  * typeName-keyed layers map. Drops anything not selectable; never throws. Rules:
  *  1. `stem` must be a catalog item (path-traversal guard).
  *  2. the optional request-local registry policy must allow the item.
- *  3. the item must support the chosen `bodyType`.
+ *  3. the chosen `bodyType` must be able to wear the item (`isWearableBy`).
  *  4. `match_body_color` items lock to `skinTint`; else `color` must be one of the
  *     item's variants, else fall back to the first variant (mirrors lpc2woka's
  *     first-color fallback so preview == save == derive).
@@ -110,7 +241,7 @@ export function validateAppearanceLayers(
     ) {
       continue;
     }
-    if (!item.supportedBodyTypes.includes(bodyType)) continue;
+    if (!isWearableBy(item, bodyType)) continue;
     const finalColor = item.matchBodyColor
       ? skinTint
       : item.variants.includes(color)

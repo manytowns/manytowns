@@ -243,6 +243,134 @@ credits page shows that. After any change, run `pnpm --filter @manytowns/wa-maps
 - In a plan, `pictures` lays one down: `{ "picture": "YARD", "x": 8, "y": 8, "w": 20, "h": 12 }`. It
   repeats until that is full. On the Maps page it is under Ground, Picture.
 
+## Character parts of a game's own
+
+A game can bring heads, crests, tails, clothes and anything else people wear, with skin colors and builds of
+its own. They stand in the look editor beside the library's. Everything is in the game's `characters` folder:
+
+| File             | What it says                                            |
+| ---------------- | ------------------------------------------------------- |
+| `parts.json`     | What there is, and who made it                          |
+| `approvals.json` | That somebody looked at each part, skin and build       |
+| `sheets/`        | The pictures: `sheets/<folder>/<animation>/<color>.png` |
+| `catalog.json`   | What the engine reads. The command below makes it       |
+
+```json
+{
+  "schemaVersion": "game-character-parts@1",
+  "credits": {
+    "painter": {
+      "authors": ["A. Painter"],
+      "licenses": ["CC-BY-SA 4.0"],
+      "urls": ["https://example.com/painter"]
+    }
+  },
+  "kinds": {
+    "mytown_crest": { "label": "Crest", "region": "hair", "z": 121, "moves": "head" }
+  },
+  "skins": {
+    "mytown_moss": {
+      "label": "Moss",
+      "shades": ["#10201a", "#2c5a3a", "#4f8a52", "#78b06c", "#a4d08e", "#d4f0c0"]
+    }
+  },
+  "builds": {
+    "mytown_small": { "name": "Small", "legs": -6, "trunk": -2, "arms": 1 }
+  },
+  "parts": {
+    "mytown_head_long": {
+      "name": "Long head",
+      "kind": "head",
+      "credit": "painter",
+      "colors": "skin",
+      "layers": [{ "folder": "head-long", "z": 100 }],
+      "tags": ["long-head"],
+      "onlyIfFits": true
+    },
+    "mytown_crest_low": {
+      "name": "Low crest",
+      "kind": "mytown_crest",
+      "credit": "painter",
+      "colors": ["ash", "red clay"],
+      "layers": [{ "folder": "crest-low" }],
+      "needs": ["long-head"],
+      "onlyIfFits": true
+    }
+  }
+}
+```
+
+- **Names** start with the name of the game's folder and `_`. Characters are saved with them, so never change one.
+- **Sheets** are laid out as the library's: frames of 64 pixels, a row for each way they look (up, left, down,
+  right). `walk` is the only one a part needs: 9 frames by 4 rows. For every other move it has no sheet for, the
+  part is taken from its walking sheet and follows the body's own head, trunk or limbs. `moves` of its kind says which.
+- **`colors`** is a list with one sheet each (`red clay` is `red_clay.png`), or `"skin"` for a part in the
+  color of the body. That has one sheet called `light.png`, in the six shades of the library's light body, and the
+  engine colors it. A sheet named after a skin is used as it is.
+- **`shades`** of a skin go from the outline to the brightest light. They take the places of `#271920`,
+  `#99423c`, `#cc8665`, `#e4a47c`, `#f9d5ba` and `#faece7`.
+- **`bodies`** lists who a part is drawn for, such as `["male", "female"]`. Without it, all grown-ups. A muscular body wears the
+  library's clothes for the male one where it has none of its own, but of your own parts only those that list it. `folder` can
+  differ by body, with one for each of them: `{ "male": "coat-wide", "female": "coat-slim" }`.
+- **`z`** is the order: what has more is drawn over what has less. A part in front of the body and behind it has two layers.
+- **A build** makes everybody taller or shorter: `legs` from -7 to 4 rows of pixels, `trunk` from -4 to 4, and
+  `arms` from 0 to 5 columns broader, seen from the front and the back. Clothes are fitted to it by themselves.
+- **`needs`** names a tag that another part they wear has to have.
+- **`onlyIfFits`** keeps a part, or a build, from everybody the game doesn't name it for.
+- **Licenses** are the ones in the table at the top. GPL alone isn't enough. A figure with both CC BY-SA 3.0
+  and 4.0 on it has the license 4.0, and each part keeps its own in the credits.
+
+Then, in the engine's folder, after `scripts/get-character-parts.sh`:
+
+```bash
+python3 packages/avatar-media/tools/game_characters.py mytown --picture seen.png   # look at them
+python3 packages/avatar-media/tools/game_characters.py mytown --pending            # approvals to add
+python3 packages/avatar-media/tools/game_characters.py mytown                      # make catalog.json
+python3 packages/avatar-media/tools/game_characters.py mytown --check              # is it up to date?
+```
+
+Say in `reviewReference` of each approval who looked and when. What nobody approved stays out, and a changed
+picture has to be approved again. A part is there for players as soon as the game starts with it. Staff can take
+one down or give it another name under Manage, Avatars.
+
+The game says that it has them, and what fits whom:
+
+```ts
+import { readGameCharacterParts } from "@manytowns/api/src/game/characters.ts";
+
+export const game: Game = {
+  name: "mytown",
+  characterParts: readGameCharacterParts("mytown"),
+  open: () => ({
+    characters: {
+      lookGuide: async (characterId, db) =>
+        (await isOfTheMoss(characterId, db))
+          ? {
+              allowedTints: ["mytown_moss"],
+              onlyAllowedTints: true,
+              fits: {
+                head: { parts: ["mytown_head_long"], isNeeded: true },
+                mytown_crest: { parts: ["mytown_crest_low"] },
+                hair: { parts: [] },
+              },
+            }
+          : null,
+    },
+  }),
+};
+```
+
+- `fits` goes by kind: `head`, `hair`, `build` and so on, or one of the game's own. They are shown only what is
+  listed, and the server takes nothing else. A kind that isn't named is as for anybody.
+- With `isNeeded` they start with the first one, and can't go without.
+- Somebody whose saved look doesn't fit any more keeps it until they save another. The look editor tells them.
+- In another world that somebody walks to, parts that world doesn't have are left out.
+- A head of a game's own has no faces for emotes.
+
+`docker-compose.blank.yml` hands the folder to the drawing service. A game with a compose file of its own
+instead adds this to `avatar`: the setting `GAME_CHARACTERS_ROOT: /game/characters`, and the game's folder at `/game`,
+to read only.
+
 ## Walls at an angle
 
 A wall that isn't square to the map is made of a game's own pieces, one for each step it takes up or
