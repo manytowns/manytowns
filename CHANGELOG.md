@@ -23,6 +23,7 @@ What changed for people who play or run a game, newest first.
 - The engine's own `/api/weather` says `isElsewhere` for a room that events are run in, which had no answer
   before, and `place` is null there when the town has no real weather. Only a game that calls it itself
   needs to know.
+- The pages of settings and towns say "None are listed yet" and "None are open now" while they are empty.
 
 ## [0.1.8] - 2026-12-28
 
