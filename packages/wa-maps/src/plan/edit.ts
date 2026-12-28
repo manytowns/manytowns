@@ -758,10 +758,7 @@ function belongings(plan: MapPlan, house: House): ReadonlySet<PlanArea | PlanPie
     .filter((way) => !own.includes(way));
   const ways = plan.areas.filter(
     (area) =>
-      area.exit &&
-      placeOf(area.exit.url) &&
-      overlap(grow(box, 1), area) &&
-      !others.includes(area),
+      area.exit && placeOf(area.exit.url) && overlap(grow(box, 1), area) && !others.includes(area),
   );
   const outs = ways.map(({ exit }) => comingOut(placeOf(exit!.url)!));
   const spots = plan.areas.filter(
@@ -788,7 +785,9 @@ export function changeBuilding(plan: MapPlan, index: number, next: BuildingRecor
   return {
     ...plan,
     buildings: swap(plan.buildings, index, () => next),
-    pieces: dy ? plan.pieces.map((one) => (isOnRoof(one) ? { ...one, y: one.y + dy } : one)) : plan.pieces,
+    pieces: dy
+      ? plan.pieces.map((one) => (isOnRoof(one) ? { ...one, y: one.y + dy } : one))
+      : plan.pieces,
   };
 }
 

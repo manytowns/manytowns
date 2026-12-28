@@ -49,7 +49,16 @@ import {
   type RockPlan,
   type WallPlan,
 } from "./map-plan.ts";
-import { ASPHALTS, FENCE_PACK, isOfStreet, overlayArt, OVERLAY_SET, OVERLAYS, SIDEWALK } from "./overlays.ts";
+import {
+  ASPHALTS,
+  FENCE_PACK,
+  isOfStreet,
+  overlayArt,
+  OVERLAY_SET,
+  OVERLAYS,
+  SIDEWALK,
+} from "./overlays.ts";
+import { pavingWithPads } from "./pads.ts";
 import { PIECES, mapOnlyPacksOf } from "./pieces.ts";
 import { asphaltCorners, markingTiles } from "./streets.ts";
 import { builtAreas } from "./zones.ts";
@@ -150,16 +159,15 @@ function paintGround(room: RoomBuilder, plan: MapPlan): void {
     corners,
   );
   for (const tile of waterTiles(plan.ground)) room.sealRect(tile.x, tile.y, 1, 1);
+  const paving = pavingWithPads(plan);
   for (const kind of ["tracks", "paving"] as const) {
-    const laid = plan[kind];
-    if (!laid) continue;
-    const names = groundNames(laid);
+    const names = kind === "paving" ? paving : plan.tracks && groundNames(plan.tracks);
+    if (!names) continue;
     const { pack, layer } = OVERLAYS[kind];
     const all = new Set(names.flat().filter(Boolean));
     if (all.size && [...all].every(isOfStreet)) continue;
     if (!room.hasPack(pack.name)) room.registerPack(pack);
-    const color = (name: string) =>
-      name && !isOfStreet(name) ? overlayArt(kind, name).color : 0;
+    const color = (name: string) => (name && !isOfStreet(name) ? overlayArt(kind, name).color : 0);
     room.paintCornerTerrain(
       room.layer(layer),
       pack.name,
@@ -167,14 +175,17 @@ function paintGround(room: RoomBuilder, plan: MapPlan): void {
       names.map((row) => row.map(color)),
     );
   }
-  paintStreet(room, plan);
+  paintStreet(room, plan, paving);
 }
 
 /** Asphalt, sidewalks and what is painted on them. */
-function paintStreet(room: RoomBuilder, plan: MapPlan): void {
+function paintStreet(
+  room: RoomBuilder,
+  plan: MapPlan,
+  paving: readonly (readonly string[])[] | undefined,
+): void {
   const { pack } = PACK_CITY_STREETS;
   const tracks = plan.tracks && groundNames(plan.tracks);
-  const paving = plan.paving && groundNames(plan.paving);
   const lay = (layer: string, name: string, corners: number[][]) => {
     if (!corners.some((row) => row.includes(1))) return;
     if (!room.hasPack(pack.name)) room.registerPack(pack);

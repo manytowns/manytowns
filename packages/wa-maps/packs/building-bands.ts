@@ -683,6 +683,8 @@ export interface BuildingRecord {
   balconies?: { floor: number; col: number; w: number; posts?: boolean; railing?: string }[];
   /** An iron fire escape down the front from its column `col`, FIRE_ESCAPE_WIDTH wide, on brick only. */
   fireEscape?: { col: number };
+  /** The paving it stands on, by name, which shows round its foot. Only a map's plan lays it (plan/pads.ts). */
+  pad?: string;
 }
 
 /** Min footprint by kind — the stamp width floors (pyramid 4, mansard 7).
@@ -722,7 +724,8 @@ function validateIronwork(record: BuildingRecord): string | null {
       return "a balcony's railing must name a prefab";
     }
     const meets = balconies.some(
-      (other, j) => j < i && other.floor === floor && other.col < col + w && col < other.col + other.w,
+      (other, j) =>
+        j < i && other.floor === floor && other.col < col + w && col < other.col + other.w,
     );
     if (meets) return "two balconies of one floor lie over each other";
   }

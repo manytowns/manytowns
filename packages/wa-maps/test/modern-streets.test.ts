@@ -28,6 +28,7 @@ import {
 import { placePiece } from "../src/plan/fronts.ts";
 import type { MapPlan } from "../src/plan/map-plan.ts";
 import { OVERLAYS } from "../src/plan/overlays.ts";
+import { padOf, pavingWithPads } from "../src/plan/pads.ts";
 import { readMapPlan } from "../src/plan/read-plan.ts";
 import type { TmjMap } from "../src/tmj.ts";
 import { shutTiles } from "../studio/shut-tiles.ts";
@@ -369,5 +370,78 @@ describe("ironwork", () => {
       expect(sheetNames(build(plan)), prefab).toContain(CITY_FRONTS);
       expect(readBack(plan)).toEqual({ plan });
     }
+  });
+});
+
+describe("the paved base of a building", () => {
+  const shop: BuildingRecord = {
+    kind: "banded",
+    x: 10,
+    y: 20,
+    width: 7,
+    depth: 2,
+    roofRecipe: "flat",
+    roofFamily: "flat-tar",
+    floors: [{ family: "brick-red" }, { family: "brick-red" }],
+    pad: "Sidewalk",
+  };
+  const on = (plan: MapPlan, ...buildings: BuildingRecord[]): MapPlan => ({ ...plan, buildings });
+  const at = (plan: MapPlan, x: number, y: number) => pavingWithPads(plan)?.[y]?.[x];
+
+  it("shows round its foot, and goes along when the building moves", () => {
+    const plan = on(field(), shop);
+    const tmj = build(plan);
+    for (const [x, y] of [
+      [9, 21],
+      [17, 21],
+      [12, 22],
+    ] as const) {
+      expect(has(tmj, "sidewalks", x, y)).toBe(true);
+    }
+    expect(has(tmj, "sidewalks", 5, 21)).toBe(false);
+    const moved = build(movePicked(plan, { kind: "building", index: 0 }, 12, 0));
+    expect(has(moved, "sidewalks", 9, 21)).toBe(false);
+    expect(has(moved, "sidewalks", 29, 21)).toBe(true);
+  });
+
+  it("is there only when the building asks for it", () => {
+    const { pad: _, ...bare } = shop;
+    expect(pavingWithPads(on(field(), bare))).toBeUndefined();
+    expect(layersOf(build(on(field(), bare))).some(({ name }) => name === "sidewalks")).toBe(false);
+  });
+
+  it("reaches under the posts of a gallery", () => {
+    const { y, h } = padOf({ ...shop, balconies: [{ floor: 1, col: 0, w: 7, posts: true }] });
+    const posts = shop.y + shop.depth + 1;
+    expect(y + h).toBeGreaterThan(posts);
+  });
+
+  it("leaves roads, water and paving laid by hand as they are", () => {
+    const front = rectCorners({ x: 8, y: 23, w: 12, h: 2 });
+    const road = on(layOverlay(field(), "tracks", front, "Asphalt_Dark"), shop);
+    expect(at(road, 12, 22)).toBe("Sidewalk");
+    expect(at(road, 12, 23)).toBe("");
+    const cobbles = on(layOverlay(field(), "paving", front, "Cobble_1_Grey"), shop);
+    expect(at(cobbles, 12, 23)).toBe("Cobble_1_Grey");
+    expect(at(cobbles, 12, 22)).toBe("");
+    expect(at(cobbles, 12, 21)).toBe("Sidewalk");
+    expect(() => build(cobbles)).not.toThrow();
+  });
+
+  it("can be any paving, two kinds side by side too, and nothing else", () => {
+    for (const pad of OVERLAYS.paving.names) {
+      const beside = { ...shop, x: 18, pad };
+      expect(() => build(on(field(), shop, beside))).not.toThrow();
+    }
+    expect(readBack(on(field(), shop))).toMatchObject({
+      plan: { buildings: [{ pad: "Sidewalk" }] },
+    });
+    expect(readBack(on(field(), { ...shop, pad: "Lava" }))).toMatchObject({
+      error: expect.stringContaining("Lava"),
+    });
+  });
+
+  it("stays inside the map", () => {
+    expect(() => build(on(field(), { ...shop, x: 0, y: H - 2 }))).not.toThrow();
   });
 });
