@@ -65,6 +65,11 @@ What changed for people who play or run a game, newest first.
 - `WA.camera.set` with a part of the map goes there at once when `smooth` is `false`. It glided whatever a script said.
   A script that says nothing about it still gets the glide.
 
+### Fixed
+
+- **Mail addresses can be read on the public pages of a town behind Cloudflare.** People saw "[email protected]" in their
+  place, because Cloudflare hides them and the script that shows them again may not run there.
+
 ## [0.1.13] - 2026-12-28
 
 ### Added
