@@ -302,6 +302,8 @@ const TABLE_CSS = `  body{display:flex;flex-direction:column}
   .seat.turn{border-color:var(--amber);background:color-mix(in srgb,var(--amber) 10%,transparent)}
   .seat.out{opacity:.55}
   .face{width:128px;height:92px;background:-128px 0/384px 512px no-repeat;image-rendering:pixelated}
+  /* Whoever has no figure, such as a computer player: a dim shape of somebody. */
+  .face:not([style])::before{content:"";display:block;height:100%;opacity:.3;background:radial-gradient(circle closest-side at 50% 40%,var(--ink) 58%,transparent 62%),radial-gradient(ellipse 34% 34% at 50% 100%,var(--ink) 96%,transparent)}
   .seat b{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .seat small{font-size:13px;min-height:19px}
   .chips{color:var(--amber-hover)}
@@ -838,10 +840,18 @@ const TABLE_CSS = `  body{display:flex;flex-direction:column}
     #games label{gap:7px;padding:4px 6px;font-size:13px}
     #games svg{width:24px;height:24px}
   }
+  /* A phone while somebody picks what to say: everybody's name stays in sight. */
+  @media(max-width:760px) and (max-height:780px){
+    .werewolf:has(#sayings) .face{display:none}
+    .werewolf:has(#sayings) #talk{height:17dvh}
+    .vote:has(#talk) .card-of-mine :is(.role,span:last-child){display:none!important}
+  }
   @media(max-height:840px){.roulette .face{display:none}}
   /* A low laptop screen: a whole cloth, or a card with its buttons, shows without scrolling. */
   @media(max-height:700px) and (min-width:761px){
+    .face{width:80px;height:57px;background-position:-80px 0;background-size:240px 320px}
     #large .tarot-card{width:108px}
+    #talk{height:118px}
     .roulette .deal>#wheel{width:92px}
     .roulette .deal>#cloth{grid-template-rows:repeat(6,21px) repeat(2,36px)}
     .roulette #me>p:not(.who){min-height:22px;padding:2px 0}
