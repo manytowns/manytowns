@@ -79,9 +79,9 @@ it("says who is in something that isn't settled, by the id the room knows them b
   expect((await get(town, SQUARE)).json()).toEqual({ busy: [] });
 });
 
-it("is for the game's server only, and nothing in a game without contests", async () => {
+it("is for the game's server only, and nobody is busy in a game without contests", async () => {
   expect((await get(town, SQUARE, "no")).statusCode).toBe(403);
   expect((await get(town, "not an address")).statusCode).toBe(400);
   expect((await get(town, `${PLAY}/_/global/example.org/map.tmj`)).json()).toEqual({ busy: [] });
-  expect((await get(app, SQUARE)).json()).toEqual({ busy: null });
+  expect((await get(app, SQUARE)).json()).toEqual({ busy: [] });
 });

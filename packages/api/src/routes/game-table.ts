@@ -9,12 +9,13 @@
 import type { FastifyInstance, FastifyReply, FastifyRequest } from "fastify";
 import type { Db } from "@manytowns/db";
 import { STAKES_TEXT_MAX, type Stakes } from "../chat/rp-game-table.ts";
-import { gameKind, readSetup } from "../chat/rp-table-games.ts";
+import { gameKind, readSetup, seatsAt } from "../chat/rp-table-games.ts";
 import type { ApiConfig } from "../config.ts";
 import type { GameParts } from "../game/game.ts";
 import { Refusal } from "../game/town.ts";
 import { isInRoom } from "../doors.ts";
-import { createLiveTables, type TablePlace, type TablePlayer } from "../game-tables/live-tables.ts";
+import { saveHouse, type TablePlace } from "../game-tables/house.ts";
+import { createLiveTables, type TablePlayer } from "../game-tables/live-tables.ts";
 import { TableError, type TableAction } from "../game-tables/table-game.ts";
 import { TABLE_LOOK } from "../table-look.ts";
 import { gameScreenHtml } from "./game-screen.ts";
@@ -23,6 +24,8 @@ import { gameScreenHtml } from "./game-screen.ts";
 const AREA = /^game-table(?:-[2-4])?$/u;
 const UUID = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/u;
 const BODY_LIMIT = 4 * 1024;
+/** How often what the game couldn't do at once is asked again. */
+const SWEEP_MS = 60_000;
 
 interface Session {
   player: TablePlayer;
@@ -52,7 +55,23 @@ export function registerGameTableRoutes(
     game: Pick<GameParts, "tables" | "openSite">;
   },
 ): void {
-  const tables = createLiveTables(db, config, deps.game);
+  const tables = createLiveTables(db, config, deps.game, undefined, (error, message) =>
+    app.log.warn({ err: error }, message),
+  );
+  let timer: NodeJS.Timeout | undefined;
+  let isSweeping = false;
+  const sweep = async (): Promise<void> => {
+    if (isSweeping) return;
+    isSweeping = true;
+    await tables
+      .sweep()
+      .catch((error: unknown) => app.log.warn({ err: error }, "What tables left open failed"));
+    isSweeping = false;
+  };
+  app.addHook("onReady", async () => {
+    timer = setInterval(() => void sweep(), SWEEP_MS).unref();
+  });
+  app.addHook("onClose", async () => clearInterval(timer));
   const { skill, cost, of } = deps.game.tables?.bend ?? {};
   const inScript = (value: unknown) => JSON.stringify(value).replaceAll("<", "\\u003c");
   const words = inScript(skill ? { skill, cost, of } : null);
@@ -90,6 +109,15 @@ export function registerGameTableRoutes(
     return at ? reply.send(await tables.look(at.session.player, at.place)) : reply;
   });
 
+  /** What to offer whoever comes to a table: sitting down, or who there is to watch. */
+  app.get<{ Querystring: { area?: string } }>(
+    "/chat/game-table/peek.json",
+    async (request, reply) => {
+      const at = await atTable(request, reply, request.query.area);
+      return at ? reply.send({ says: await tables.peek(at.session.player, at.place) }) : reply;
+    },
+  );
+
   /** Do something at the table, from inside the room, and answer with how it stands. */
   function onPost(
     path: string,
@@ -117,6 +145,10 @@ export function registerGameTableRoutes(
   }
 
   onPost("/chat/game-table/start", async (player, place, body) => {
+    if (typeof body.match === "string" && UUID.test(body.match)) {
+      await tables.startMatch(player, place, body.match);
+      return tables.look(player, place);
+    }
     const kind = gameKind(String(body.game));
     if (!kind) throw new TableError("There's no such game.");
     const stakes = parseStakes(body.stakes);
@@ -126,7 +158,7 @@ export function registerGameTableRoutes(
     if (stakes.kind === "currency" && !kind.forCurrency) {
       throw new TableError("This game isn't played for currency. Name what the loser owes.");
     }
-    const setup = readSetup(kind, stakes.kind, body.setup);
+    const setup = readSetup(kind, stakes.kind, body.setup, tables.hasHouse);
     if (!setup) throw new TableError("Look over what you picked and try again.");
     await tables.start(player, place, kind.id, stakes, setup);
     return tables.look(player, place);
@@ -149,6 +181,57 @@ export function registerGameTableRoutes(
     const left = await tables.bend(player, place, body.table, move);
     return { mind: left, ...(await tables.look(player, place)) };
   });
+
+  /** Staff set the house rules of this table. */
+  onPost("/chat/game-table/house", async (player, place, body) => {
+    if (!player.isStaff) throw new TableError("Only staff can set the rules of a table.");
+    await saveHouse(db, place, body.house, player.id);
+    return tables.look(player, place);
+  });
+
+  // Tournaments are the same at every table, and can be looked at from anywhere in town.
+  const tournaments = async (player: TablePlayer) => {
+    const me = await tables.whoSits(player).catch(() => null);
+    return {
+      isStaff: player.isStaff,
+      ...(await tables.tournamentsFor(player.id, me?.id ?? null)),
+    };
+  };
+  app.get("/chat/game-table/tournaments.json", async (request, reply) => {
+    reply.header("cache-control", "private, no-store");
+    const session = await deps.resolveSession(request);
+    if (!session) return reply.code(401).send({ error: "unauthenticated" });
+    return reply.send(await tournaments(session.player));
+  });
+  app.post("/chat/game-table/tournament", { bodyLimit: BODY_LIMIT }, async (request, reply) => {
+    reply.header("cache-control", "private, no-store");
+    const session = await deps.resolveSession(request);
+    if (!session) return reply.code(401).send({ error: "unauthenticated" });
+    try {
+      await actOnTournament(session.player, (request.body ?? {}) as Record<string, unknown>);
+      return await reply.send(await tournaments(session.player));
+    } catch (error) {
+      if (!(error instanceof Refusal)) throw error;
+      return reply.code(409).send({ error: "refused", message: error.message });
+    }
+  });
+
+  async function actOnTournament(player: TablePlayer, body: Record<string, unknown>) {
+    const { matches } = tables;
+    const isId = (value: unknown): value is string => typeof value === "string" && UUID.test(value);
+    if (body.do === "create" && player.isStaff) return matches.create(player.id, body, seatsAt);
+    if (!isId(body.id)) throw new TableError("The tournament has moved on. Look again.");
+    if (body.do === "join") {
+      return matches.join(player.id, await tables.whoSits(player), body.id);
+    }
+    // Under whichever name they signed up; staff can take out anybody.
+    if (body.do === "leave") return matches.takeOutPlayer(body.id, player.id);
+    if (!player.isStaff) throw new TableError("Only staff can do that.");
+    if (body.do === "out" && isId(body.who)) return matches.takeOut(body.id, body.who);
+    if (body.do === "start") return matches.start(body.id);
+    if (body.do === "stop") return matches.stop(body.id);
+    throw new TableError("The tournament has moved on. Look again.");
+  }
 
   // Named for what the first game that had it takes; the browser module reads it by this name.
   onPost("/chat/game-table/mind", async (player) => ({ mind: await tables.readBend(player) }));
@@ -444,6 +527,52 @@ const TABLE_CSS = `  body{display:flex;flex-direction:column}
   #worth dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0;padding:0 12px 12px}
   #worth dt{color:var(--amber-hover)}
   #worth dd{margin:0}
+  :root{--felt-usual:var(--felt)}
+  i[data-felt=plain]{--felt:var(--felt-usual)}
+  body[data-felt=red],[data-felt=red]{--felt:#682a25;--felt-edge:#3f1714}
+  body[data-felt=blue],[data-felt=blue]{--felt:#243e58;--felt-edge:#152636}
+  body[data-felt=brown],[data-felt=brown]{--felt:#4f3620;--felt-edge:#302010}
+  body[data-felt=black],[data-felt=black]{--felt:#33302f;--felt-edge:#171515}
+  .top .acts{min-height:0}
+  .words{font:400 17px/1.4 var(--heading);padding-top:4px;overflow-wrap:anywhere}
+  .due{padding:8px 12px;margin-top:10px;border:1px solid var(--amber);border-radius:4px;background:var(--panel-2)}
+  .due.acts{justify-content:space-between;align-items:center}
+  .due p{flex:1 1 240px}
+  #watching{padding:0 12px 6px}
+  #to-tournaments:is(aside *){margin:8px 12px 12px;min-height:44px;background:var(--panel-2);border:1px solid var(--line-2);border-radius:4px}
+  .field{display:grid;gap:2px;margin-bottom:12px}
+  .field label{min-height:0;color:var(--amber)}
+  .field small{color:var(--dim);font-size:13px}
+  select{width:100%;min-height:44px;padding:8px 10px;font-size:16px;background:var(--bg);border:1px solid var(--line-2);border-radius:4px}
+  .house .sides{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .house .games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}
+  .house h3{grid-column:1/-1;font:400 13px/1.3 var(--mono);color:var(--dim);margin:8px 0 0}
+  .house .opts{flex-wrap:wrap}
+  .house .opts i{width:18px;height:18px;border-radius:50%;border:1px solid var(--dim);background:var(--felt)}
+  .cups{max-width:900px;margin:0 auto;padding:14px;display:grid;gap:12px}
+  .top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+  .cups>.note:empty{display:none}
+  .cup{display:grid;gap:8px;padding:12px;border:1px solid var(--line);border-radius:4px;background:var(--bg)}
+  .cup h3{font:400 19px/1.2 var(--heading);overflow-wrap:anywhere}
+  .cup .names{overflow-wrap:anywhere}
+  .cup>.acts{justify-content:flex-end}
+  .cup.making{justify-self:center;width:100%;max-width:520px}
+  .winner{color:var(--amber-hover);font:400 20px/1.2 var(--heading)}
+  .rounds{display:flex;gap:18px;overflow-x:auto;padding:2px 2px 8px}
+  .rounds section{flex:1 0 230px;max-width:330px;display:flex;flex-direction:column;gap:6px}
+  .rounds section>div{flex:1;display:flex;flex-direction:column;justify-content:space-around;gap:10px}
+  .rounds h4{font:400 13px/1.3 var(--mono);color:var(--amber)}
+  .match{border:1px solid var(--line-2);border-radius:4px;background:var(--panel);padding:6px 10px}
+  .match.mine{border-color:var(--amber)}
+  .match ul{list-style:none;padding:0}
+  .match li{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;min-height:28px}
+  .match li span{flex:1 1 90px;overflow-wrap:anywhere}
+  .match small{color:var(--dim);font-size:13px}
+  .match small.on,.match .won :is(span,small){color:var(--amber-hover)}
+  .match .lost span{color:var(--dim)}
+  .match button{min-height:44px;margin:2px 0;padding:4px 10px;background:none;border:1px solid var(--line-2);border-radius:4px;font-size:13px}
+  .match button:hover{border-color:var(--amber)}
+  :is(.match,.cup) button[data-sure]{border-color:var(--low);color:var(--low)}
   @media(max-width:760px),(max-height:560px){
     #stakes.seated .house{display:none}
     #play{display:block}
@@ -486,7 +615,9 @@ const TABLE_CSS = `  body{display:flex;flex-direction:column}
     .twenty-one .acts button{padding:8px 12px;font-size:13px}
   }
   @media(max-width:640px){
-    .sides{display:block}
+    .sides,.house .sides{display:block}
+    .rounds{flex-direction:column-reverse}
+    .rounds section{flex:none;max-width:none}
     #games{border:0;padding:0;margin-bottom:14px}
     #games label{gap:7px;padding:4px 6px;font-size:13px}
     #games svg{width:24px;height:24px}

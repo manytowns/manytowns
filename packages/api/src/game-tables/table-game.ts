@@ -29,6 +29,11 @@ export interface TableGame<State = unknown> {
   turnMs: number;
   /** Played for chips, which can stand for currency; else each game has one winner. */
   chips: boolean;
+  /**
+   * Everybody plays against the house, or somebody can. `house` below is then the most it can still
+   * lose: for a table without currency there is no end to it.
+   */
+  house?: true;
   /** Moves that put more at stake, so what the person can pay for has to be known. */
   pays: readonly string[];
   /** The state keeps the setup as `setup`. */
@@ -36,7 +41,7 @@ export interface TableGame<State = unknown> {
   /** `spare` is how many more chips the person can pay for. */
   sit(state: State, person: TablePerson, spare: number): void;
   leave(state: State, id: string): void;
-  act(state: State, id: string, action: TableAction, spare: number): void;
+  act(state: State, id: string, action: TableAction, spare: number, house?: number): void;
   /**
    * A skill of the game's that swaps a card or throws a die again, right after the draw or the
    * throw. Throws when it can't be used now; the caller takes its price in between. `call` is
@@ -49,6 +54,12 @@ export interface TableGame<State = unknown> {
   stop?(state: State): void;
   /** Who is being waited for, a number that changes with every turn, and for how long. */
   turn(state: State): { waitingOn: string[]; number: number; ms?: number };
+  /**
+   * The round that is over, while the next one hasn't begun; else null. Asked after every change:
+   * a new number means that `totals` now counts it, so the engine pays and tells who won. With
+   * currency, what `totals` doesn't add up to is what the house won or lost.
+   */
+  ended(state: State): Ended | null;
   /** Everybody who ever sat here, also after they left, without the computer players. */
   totals(state: State): SeatTotals[];
   /** Who owes whom, or null when that is simply how the balances stand. */
@@ -57,6 +68,18 @@ export interface TableGame<State = unknown> {
   view(state: State, id: string | null): GameView;
   /** What happened, for staff to look back on. Never what is still hidden. */
   rounds(moves: ReadonlyArray<PastMove<State>>): Round[];
+}
+
+/** A hand, a throw or a game that is over. Computer players are in it too. */
+export interface Ended {
+  /** Counts from 1 at this table, and never comes back. */
+  round: number;
+  /** Everybody who played in it. Empty when it doesn't count. */
+  players: string[];
+  /** Nobody after a draw. */
+  winners: string[];
+  /** What they won it with, such as "a full house". */
+  with?: string;
 }
 
 export interface PastMove<State> {

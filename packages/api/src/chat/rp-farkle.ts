@@ -7,7 +7,7 @@ import { drawDie, markDie } from "./rp-dice.ts";
 import { group, score, scoring, toggle } from "./rp-farkle-rules.ts";
 import type { Stakes, TableButton, TableLine, TableMode } from "./rp-game-table.ts";
 import { byId, el } from "./rp-screen.ts";
-import { num, ruleOf, type Bend, type BendWords, type Rules } from "./rp-table-games.ts";
+import { num, ruleOf, type Bend, type BendWords, type Rules, whenMoved } from "./rp-table-games.ts";
 
 export interface FarkleSeatView {
   id: string;
@@ -88,7 +88,7 @@ export function onlyChoice(dice: readonly number[]): number[] {
 }
 
 /** Who pays what now that the game is over; nothing after a game for fun. */
-export function farkleDues(view: FarkleView, { kind, text, each = 0 }: Stakes): string {
+export function farkleDues(view: FarkleView, { kind, text, each = 0, paid }: Stakes): string {
   const { winner, me } = view;
   if (kind === "fun" || !winner) return "";
   const isMine = winner === me?.id;
@@ -101,7 +101,7 @@ export function farkleDues(view: FarkleView, { kind, text, each = 0 }: Stakes): 
   const who = !isMine && played ? "You owe" : isTwo ? `${other.name} owes` : all;
   if (kind === "own") return `${who} ${to}: ${text}`;
   const isEach = who === all ? " each" : "";
-  return `${who} ${to} ${each} local currency${isEach}. Staff can move it after the game.`;
+  return `${who} ${to} ${each} local currency${isEach}.${whenMoved(paid)}`;
 }
 
 /** What the reader can do now, and the line above the buttons. */

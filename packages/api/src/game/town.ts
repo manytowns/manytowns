@@ -1,8 +1,8 @@
 /** Join part 2. Doors, papers, tables, NPCs, and what is going on in a room. */
 import type { Db, schema } from "@manytowns/db";
-import type { BendWords } from "../chat/rp-table-games.ts";
 import type { DoorOpener } from "../doors.ts";
 import type { Session } from "./game.ts";
+import type { TableRules } from "./tables.ts";
 
 /** The character somebody plays now, or the NPC they stepped into. */
 export interface Playing {
@@ -139,27 +139,7 @@ export interface TownRules {
   /** Why somebody can't do anything with their hands now, in words. Default: everybody can. */
   whyNotAct?(playerId: string): Promise<string | null>;
   /** At a game table. Default: people play for fun, or for whatever they agree on. */
-  tables?: {
-    /** Money to play for, by the coin. */
-    purse?: {
-      /** What it is called now; null while there is none to play for. */
-      name(): Promise<string | null>;
-      /** How much they have on them. Throws `Refusal`: why they can't play for it. */
-      of(playerId: string): Promise<number>;
-    };
-    /** A skill that swaps a card or throws a die again, for a price. */
-    bend?: BendWords & {
-      /** What is called out at the table when it is used. */
-      call: string;
-      /** What they have left to pay with, or null when they can't use it now. */
-      left(playerId: string): Promise<number | null>;
-      /** Takes the price of one use, once for each `key`. Throws `Refusal`. */
-      spend(
-        playerId: string,
-        use: { title: string; key: string },
-      ): Promise<{ left: number; undo(): Promise<void> }>;
-    };
-  };
+  tables?: TableRules;
   /** What NPCs are beyond a name, a look, a line and notes. Default: that is all they are. */
   npcs?: {
     /**
