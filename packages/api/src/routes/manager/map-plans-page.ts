@@ -1,0 +1,176 @@
+import { MAP_SIZE } from "@manytowns/wa-maps/src/plan/edit.ts";
+import { townSlug } from "@manytowns/wa-maps/src/plan/map-plan.ts";
+import type { StudioConfig } from "@manytowns/wa-maps/studio/page.ts";
+import type { ApiConfig } from "../../config.ts";
+import { WORLD_TIME_ZONE } from "../../../../spatial-bot/src/npc-schedule.ts";
+import { esc } from "../_layout.ts";
+import type { MapPlanRow } from "./map-plans.ts";
+import { openingAsks } from "./map-rooms.ts";
+
+export interface NewMapPrefill {
+  name?: string;
+  width?: string;
+  height?: string;
+  start?: string;
+}
+
+export interface MapsPageOptions {
+  error?: string;
+  notice?: string;
+  prefill?: NewMapPrefill;
+  /** Maps we drew that nobody has opened here yet. */
+  ours: readonly { slug: string; label: string }[];
+}
+
+const when = new Intl.DateTimeFormat("en-US", {
+  dateStyle: "medium",
+  timeStyle: "short",
+  timeZone: WORLD_TIME_ZONE,
+});
+const day = (at: Date): string =>
+  `<time datetime="${at.toISOString()}">${esc(when.format(at))}</time>`;
+
+/** Where the map stands, as HTML. */
+function state(row: MapPlanRow): string {
+  const doors = row.access.keyless
+    .map(({ id, name }) => `<a href="/manager/doors/${esc(id)}">${esc(name)}</a>`)
+    .join(", ");
+  return `${esc(standing(row))}${doors ? `<br><span class="dim">Opens for nobody yet: ${doors}</span>` : ""}`;
+}
+
+function standing(row: MapPlanRow): string {
+  if (row.builtVersion === null) {
+    return row.slug === townSlug()
+      ? "Draft. Players see the town from the last release"
+      : "Draft, not in the game";
+  }
+  const inGame =
+    row.builtVersion === row.version ? "In the game" : "In the game, with changes since";
+  if (!row.room) return inGame;
+  if (row.room.retired) return `${inGame}. Its room is retired`;
+  const { open, shut } = row.access;
+  if (!open) return `${inGame}. Staff only`;
+  return `${inGame}. Open to players${shut.length ? `, all but ${shut.join(", ")}` : ""}`;
+}
+
+function actions(row: MapPlanRow): string {
+  const post = (what: string, label: string, ask: string) =>
+    `<form method="post" action="/manager/maps/${esc(row.id)}/${what}" data-confirm="${esc(ask)}"><button class="mini-btn" type="submit">${esc(label)}</button></form>`;
+  const { open, shut } = row.access;
+  const inGame = row.room && !row.room.retired;
+  return [
+    `<a class="mini-link" href="/manager/maps/${esc(row.id)}">Edit</a>`,
+    row.room
+      ? `<a class="mini-link" href="/manager/rooms#room-${esc(encodeURIComponent(row.room.id))}">Room</a>`
+      : "",
+    inGame && shut.length
+      ? post("open", open ? "Open the rest" : "Open to players", openingAsks(row.name, shut))
+      : "",
+    inGame && open
+      ? post(
+          "shut",
+          "Shut to players",
+          `Shut "${row.name}" and its rooms to players? Anyone inside stays until they leave.`,
+        )
+      : "",
+    row.builtVersion === null
+      ? post("delete", "Throw away", `Throw away "${row.name}"? This cannot be undone.`)
+      : row.builtVersion === row.version
+        ? row.hasPrevious
+          ? post(
+              "previous",
+              "Version before",
+              `Bring back "${row.name}" as it was before the version in the game? Nothing changes for players until you put it in the game.`,
+            )
+          : ""
+        : post(
+            "back",
+            "Drop changes",
+            `Go back to "${row.name}" as it is in the game? The changes since then are lost.`,
+          ),
+  ].join(" ");
+}
+
+export function renderMapsPage(rows: readonly MapPlanRow[], options: MapsPageOptions): string {
+  const { prefill = {} } = options;
+  const size = (name: "width" | "height", label: string, value: string) =>
+    `<label class="field"><span class="flabel">${label}</span><input type="number" name="${name}" min="${MAP_SIZE.min}" max="${MAP_SIZE.max}" value="${esc(prefill[name] ?? value)}" required></label>`;
+  const table = rows.length
+    ? `<div class="table-wrap"><table>
+    <thead><tr><th>Map</th><th>State</th><th>Last saved</th><th>Actions</th></tr></thead>
+    <tbody>${rows
+      .map(
+        (row) => `<tr>
+      <td><a href="/manager/maps/${esc(row.id)}"><b>${esc(row.name)}</b></a><br><code>${esc(row.slug)}</code></td>
+      <td>${state(row)}</td>
+      <td>${day(row.updatedAt)}${row.updatedBy ? `<br>${esc(row.updatedBy)}` : ""}</td>
+      <td><div class="actions">${actions(row)}</div></td>
+    </tr>`,
+      )
+      .join("\n")}</tbody></table></div>`
+    : `<p class="dim">No maps yet. Start one below.</p>`;
+  return `${options.error ? `<p class="err-note" role="alert">${esc(options.error)}</p>` : ""}${options.notice ? `<p class="ok-note">${esc(options.notice)}</p>` : ""}
+  <p class="dim">Draw a whole map here: ground, trees, buildings, walls, and ways in and out. Saving changes nothing in the game. A map put in the game is for staff only until you open it to players.</p>
+  ${table}
+  <div class="section-head"><h2>New map</h2></div>
+  <form method="post" action="/manager/maps" class="fields local-character-form">
+    <label class="field"><span class="flabel">Name</span><input name="name" value="${esc(prefill.name ?? "")}" maxlength="60" required></label>
+    ${size("width", "Tiles across", "80")}
+    ${size("height", "Tiles down", "60")}
+    <div class="actions"><button class="btn-primary" type="submit">Start the map</button></div>
+  </form>
+  ${options.ours
+    .map(
+      ({ slug, label }) =>
+        `<form method="post" action="/manager/maps" class="actions"><input type="hidden" name="start" value="${esc(slug)}"><button class="btn" type="submit">${esc(label)}</button></form>`,
+    )
+    .join("\n  ")}`;
+}
+
+export type MapPageConfig = Omit<StudioConfig, "save" | "publish" | "open"> & {
+  id: string;
+  version: number;
+};
+
+/** The map page itself: it fills the window, so it leaves the manager's frame behind. */
+export function renderMapBuilder(
+  config: ApiConfig,
+  page: MapPageConfig,
+  assets: { script: string; style: string },
+): string {
+  const json = JSON.stringify(page).replace(/</gu, "\\u003c");
+  return `<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(page.plan.name)} - ${esc(config.brandName)}</title>
+<link rel="icon" type="image/png" href="/assets/theme/icon.png">
+<link rel="stylesheet" href="${esc(assets.style)}"></head>
+<body><div id="studio"></div>
+<script type="application/json" id="map-config">${json}</script>
+<script type="module">
+import { startStudio } from ${JSON.stringify(assets.script)};
+const { id, version: opened, ...config } = JSON.parse(document.getElementById("map-config").textContent);
+let version = opened;
+async function send(what, body) {
+  let response;
+  try {
+    response = await fetch("/manager/maps/" + id + "/" + what, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    });
+  } catch {
+    throw new Error("The server did not answer.");
+  }
+  const answer = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(answer.error || "The server refused it (" + response.status + ").");
+  return answer;
+}
+config.save = async (plan) => {
+  version = (await send("save", { plan, version })).version;
+};
+config.publish = () => send("publish", { version });
+config.open = async () => (await send("open", {})).message;
+await startStudio(document.getElementById("studio"), config);
+</script></body></html>`;
+}

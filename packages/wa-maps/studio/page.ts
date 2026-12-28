@@ -1,0 +1,3604 @@
+/// <reference lib="dom" />
+/**
+ * The map-building page. The map shown is the map that would be built: every
+ * edit is compiled here with the compiler the server uses, and one it refuses
+ * is taken back with the reason. What each edit does to the plan is in
+ * src/plan/edit.ts.
+ */
+import {
+  MANSARD_FAMILIES,
+  minBuildingWidth,
+  ROOF_FAMILIES,
+  ROOF_RECIPES,
+  STOREFRONT_FAMILIES,
+  validateBuildingRecord,
+  WALL_VICTORIAN,
+  type BuildingRecord,
+} from "../packs/building-bands.ts";
+import { PACK_LPCT_BRICKS, PACK_LPCT_FLOORS, PACK_LPCT_WALLS } from "../packs/lpc-imported.ts";
+import type { TilesetPack } from "../src/pack.ts";
+import { buildingClash, buildingShape, facadeFitError } from "../packs/building-footprint.ts";
+import {
+  buildingDoorPrefabs,
+  buildingSignPrefabs,
+  buildingWindowPrefabs,
+  type FacadePiece,
+} from "../packs/prop-prefabs.ts";
+import {
+  TIMBER_RECIPES,
+  TIMBER_ROOF_FAMILIES,
+  TIMBER_WALL_FAMILIES,
+} from "../packs/timber-buildings.ts";
+import { BACK_WALL_ROWS, floorMaterial } from "../src/interiors/dressing.ts";
+import { LpcWallPlanError } from "../src/interiors/lpc-wall-plan.ts";
+import {
+  BOARDS,
+  compileRoomPlan,
+  ROOM_FLOORS,
+  ROOM_RUGS,
+  ROOM_WALLS,
+} from "../src/plan/compile-room.ts";
+import { compileMapPlan } from "../src/plan/compile.ts";
+import {
+  doorFaults,
+  hasHiddenWay,
+  hideAddresses,
+  hideWay,
+  lampBy,
+  lockConcerns,
+  newLock,
+  openerOf,
+  openerValue,
+  DOOR_SOUNDS,
+  doorSoundOf,
+  SHUTS_AFTER,
+  TOUCHES,
+} from "../src/plan/doors.ts";
+import {
+  addArea,
+  addRoom,
+  blankRoom,
+  boxInRoom,
+  canStandOn,
+  changeRoom,
+  doorTiles,
+  freeDoor,
+  freeRoomKey,
+  joinConcerns,
+  layFloor,
+  MAX_ROOMS,
+  moveInRoom,
+  pickInRoom,
+  removeInRoom,
+  removeRoom,
+  resizeRoom,
+  ROOM_SIZE,
+  roomConcerns,
+  type RoomPicked,
+} from "../src/plan/edit-room.ts";
+import {
+  blankPlan,
+  boxOf,
+  brushCorners,
+  clearTrees,
+  doorsOfBuilding,
+  freeAreaName,
+  GROUNDS,
+  hangGate,
+  layOverlay,
+  MAP_SIZE,
+  movePicked,
+  openFence,
+  overlap,
+  paintGround,
+  pickAt,
+  pieceBox,
+  planConcerns,
+  plantTrees,
+  raiseFence,
+  raiseWall,
+  rectCorners,
+  removePicked,
+  turnSideGate,
+  WOODS,
+  type Concern,
+  type Ground,
+  type House,
+  type Picked,
+  type Wood,
+  walkConcerns,
+} from "../src/plan/edit.ts";
+import { setGamePieces, type GamePieces } from "../src/game-pieces.ts";
+import { gameGrounds, setGameProps, type GameProps } from "../src/game-props.ts";
+import { placePiece, standWith } from "../src/plan/fronts.ts";
+import {
+  OUTDOORS,
+  placeOf,
+  placeUrl,
+  rectTiles,
+  waterTiles,
+  type MapPlan,
+  type HiddenWay,
+  type PlanArea,
+  type PlanLock,
+  type PlanPiece,
+  type PlanPoint,
+  type PlanRect,
+  type PlanWay,
+  type RoomPlan,
+} from "../src/plan/map-plan.ts";
+import { gameOffset, npcConcerns, onPlan, type MapNpc, type MapNpcs } from "../src/plan/npcs.ts";
+import { FENCES, OVERLAY_SET, OVERLAYS, type Overlay } from "../src/plan/overlays.ts";
+import { PIECES } from "../src/plan/pieces.ts";
+import { readMapPlan } from "../src/plan/read-plan.ts";
+import {
+  areaTitle,
+  AREA_SOUNDS,
+  drawZone,
+  isUnnamed,
+  isWide,
+  soundOf,
+  zoneNotes,
+  zoneOf,
+  allZones,
+  setGameZones,
+  type AreaSound,
+  type Zone,
+} from "../src/plan/zones.ts";
+import type { TmjMap } from "../src/tmj.ts";
+import { STAGE_AREA, STAGE_CROWD_AREA } from "../src/stage.ts";
+import { clearPlants } from "./clear-plants.ts";
+import { MapView, TILE } from "./map-view.ts";
+import { shutTiles } from "./shut-tiles.ts";
+
+export interface StudioConfig {
+  plan: MapPlan;
+  /** Where a tileset's picture is: "{name}" stands for its name. */
+  sheets: string;
+  /** Pixels round each tile in those pictures: 1 as the game serves them, 0 as drawn. */
+  gutter?: number;
+  /** Rooms a way out can lead to. */
+  rooms: readonly { url: string; name: string }[];
+  /** What on a character's sheet can open a door, in groups. */
+  openers?: readonly { label: string; options: readonly { value: string; label: string }[] }[];
+  /** Zones of the game's own. */
+  zones?: readonly Zone[];
+  /** What some of the game's own props do. */
+  pieces?: GamePieces;
+  /** The props it brings itself. */
+  props?: GameProps;
+  /** Rooms of this map that are in the game, by key: their addresses stay. */
+  roomsInGame?: readonly string[];
+  /** Where keys and guest lists are kept. */
+  doorsPage?: string;
+  /** Where to ask who lives on this map: answers with {@link MapNpcs}. */
+  npcs?: string;
+  /** Things to place, by the shelf they are on. */
+  shelves: readonly { name: string; pieces: readonly string[] }[];
+  save?: (plan: MapPlan) => Promise<void>;
+  /** Puts the map as last saved in the game. Answers with what to tell the person, and
+   * with the new `toOpen`. */
+  publish?: () => Promise<{ message: string; toOpen: string | null }>;
+  /** What to ask before players are let into the map as it is in the game. Null when
+   * they already are. */
+  toOpen?: string | null;
+  /** Lets players in. Answers with what to tell the person. */
+  open?: () => Promise<string>;
+  /** Whether the plan this page opened with is what players see now. */
+  inGame?: boolean;
+  /** The page this one was opened from. */
+  back?: { url: string; name: string };
+  /** Somebody only trying it out, on a copy of their own. */
+  trial?: Trial;
+}
+
+/** A few tools, nothing to save or name, and a walk through the map at the end. */
+export interface Trial {
+  /** The map as everybody finds it. `plan` is what this visitor made of it. */
+  start: MapPlan;
+  /** Whether they have walked around in theirs. */
+  hasWalked: boolean;
+  /** Called with the map after every change. */
+  keep: (plan: MapPlan) => void;
+  /** Builds the map and goes there. Throws what to tell them when it can't. */
+  walk: (plan: MapPlan) => Promise<void>;
+}
+
+type ToolId =
+  | "pick"
+  | "ground"
+  | "trees"
+  | "building"
+  | "things"
+  | "wall"
+  | "deck"
+  | "ways"
+  | "zones"
+  | "start"
+  | "npcs"
+  | "floor"
+  | "rugs"
+  | "tables";
+
+interface Tool {
+  id: ToolId;
+  name: string;
+  key: string;
+  hint: string;
+}
+
+const TOOLS: readonly Tool[] = [
+  {
+    id: "pick",
+    name: "Select",
+    key: "v",
+    hint: "Click something to change it. Drag it to move it.",
+  },
+  {
+    id: "ground",
+    name: "Ground",
+    key: "g",
+    hint: "Drag to paint fields, water, paths and paving.",
+  },
+  {
+    id: "trees",
+    name: "Trees",
+    key: "t",
+    hint: "Drag to plant. They keep off roads, water and buildings.",
+  },
+  {
+    id: "building",
+    name: "Buildings",
+    key: "b",
+    hint: "Set it up on the right, then click the map.",
+  },
+  { id: "things", name: "Things", key: "h", hint: "Pick one on the right, then click the map." },
+  {
+    id: "wall",
+    name: "Walls and fences",
+    key: "w",
+    hint: "Drag a straight line of wall or fence. Click it for a gate or a gap.",
+  },
+  { id: "deck", name: "Decks and rocks", key: "d", hint: "Drag out a rectangle." },
+  {
+    id: "ways",
+    name: "Ways and doors",
+    key: "e",
+    hint: "Drag over the tiles that lead somewhere else, or over a doorway to hang a door in it.",
+  },
+  {
+    id: "zones",
+    name: "Zones and sound",
+    key: "p",
+    hint: "Pick a zone, a sound or both, then drag over the ground. Click one that is there to change it.",
+  },
+  { id: "start", name: "Arrival", key: "a", hint: "Click the tiles where players arrive." },
+];
+
+const TRIAL_TOOLS: readonly ToolId[] = ["pick", "ground", "trees", "building", "things", "wall"];
+
+/** Only where the page can ask the game who lives there. */
+const NPC_TOOL: Tool = {
+  id: "npcs",
+  name: "NPCs",
+  key: "n",
+  hint: "Click somebody to see what they do, or a spot to add somebody there.",
+};
+
+/** Tiles of wall a hidden door can take out of the picture. */
+const MOST_OPENING = 100;
+
+/** The line and the fill of a spot on the map, by what it does. */
+function areaColors(area: PlanArea): [line: string, fill: string] {
+  const { lock, exit, touch } = area;
+  if (isUnnamed(area) || soundOf(area)) {
+    return ["#5fd3c0", isWide(area) ? "rgba(95,211,192,.09)" : "rgba(95,211,192,.28)"];
+  }
+  if (lock) return ["#ef8a6b", "rgba(239,138,107,.30)"];
+  if (touch) return ["#c9a2f2", "rgba(201,162,242,.28)"];
+  return exit ? ["#f2b13c", "rgba(242,177,60,.28)"] : ["#7cc6e8", "rgba(124,198,232,.25)"];
+}
+
+/** The tools inside a room. */
+const ROOM_TOOLS: readonly Tool[] = [
+  TOOLS.find(({ id }) => id === "pick")!,
+  {
+    id: "floor",
+    name: "Floor and walls",
+    key: "f",
+    hint: "Drag out floor. The walls draw themselves round it.",
+  },
+  { id: "rugs", name: "Rugs", key: "r", hint: "Pick one, then drag it out on the floor." },
+  { id: "tables", name: "Tables", key: "t", hint: "Drag out a table or a counter." },
+  {
+    id: "things",
+    name: "Things",
+    key: "h",
+    hint: "Pick one on the right, then click the room. Small things stand on tables.",
+  },
+  {
+    id: "ways",
+    name: "Ways and doors",
+    key: "e",
+    hint: "Drag over an outer wall to cut another doorway, or over the floor for a door or a spot to arrive at.",
+  },
+  TOOLS.find(({ id }) => id === "zones")!,
+];
+
+const NPC_COLOR = "#f29ac0";
+
+/** What a new room starts as. */
+const LOOKS = [
+  { value: "hall", name: "Cabin, with boards", walls: "wall.lpc.cabin", floor: BOARDS },
+  {
+    value: "house",
+    name: "White walls, with boards",
+    walls: "wall.lpc.panel-white",
+    floor: BOARDS,
+  },
+  { value: "brick", name: "Brick", walls: "wall.lpc.brick", floor: "Square_Brick_Brown" },
+  { value: "cellar", name: "Stone cellar", walls: "wall.lpc.gray", floor: "Cobble_1_Slate" },
+] as const;
+
+type Child = Node | string | null | undefined | false;
+function h<K extends keyof HTMLElementTagNameMap>(
+  tag: K,
+  props: Partial<Omit<HTMLElementTagNameMap[K], "style">> & { style?: string } = {},
+  ...children: Child[]
+): HTMLElementTagNameMap[K] {
+  const el = document.createElement(tag);
+  const { style, ...rest } = props;
+  if (style) el.setAttribute("style", style);
+  Object.assign(el, rest);
+  el.append(...children.filter((c): c is Node | string => Boolean(c)));
+  return el;
+}
+
+const NO_ZONE = "M5 9V5h4M15 5h4v4M19 15v4h-4M9 19H5v-4";
+function zoneIcon(zone: Zone | undefined): SVGSVGElement {
+  const make = <K extends "svg" | "path">(tag: K) =>
+    document.createElementNS("http://www.w3.org/2000/svg", tag);
+  const svg = make("svg");
+  svg.setAttribute("viewBox", "0 0 24 24");
+  svg.setAttribute("aria-hidden", "true");
+  const path = make("path");
+  path.setAttribute("d", zone ? (zone.icon ?? "") : NO_ZONE);
+  svg.append(path);
+  return svg;
+}
+
+/** 32 letters and digits that nobody can guess. */
+const randomName = (): string =>
+  Array.from(crypto.getRandomValues(new Uint8Array(16)), (byte) =>
+    byte.toString(16).padStart(2, "0"),
+  ).join("");
+
+/** "DOOR_BOARD_BROWN" as "Door board brown". */
+const plain = (name: string): string => {
+  const words = name.toLowerCase().replaceAll("_", " ");
+  return words.charAt(0).toUpperCase() + words.slice(1);
+};
+
+export async function startStudio(root: HTMLElement, config: StudioConfig): Promise<void> {
+  setGameZones(config.zones ?? []);
+  setGamePieces(config.pieces);
+  setGameProps(config.props);
+  const view = new MapView(
+    (name) => config.sheets.replace("{name}", encodeURIComponent(name)),
+    config.gutter,
+  );
+  const { trial } = config;
+  let plan = config.plan;
+  let saved = plan;
+  let shown = config.inGame ? plan : null;
+  let busy = false;
+  /** What opening the map to players asks, while there is something of it to open. */
+  let toOpen = config.toOpen ?? null;
+  const past: MapPlan[] = [];
+  let future: MapPlan[] = [];
+  let tool: ToolId = "pick";
+  /** The room shown, by its key. Empty is outdoors. */
+  let inside = OUTDOORS;
+  let picked: Picked | RoomPicked | null = null;
+  let concerns: Concern[] = [];
+  /** What the next drag puts down: a zone, a sound or both. */
+  let zone: Zone | undefined = allZones()[0];
+  let sound: AreaSound | undefined;
+  /** The one the next drag draws again. */
+  let redrawing: number | undefined;
+  /** Worth knowing, but no reason to keep the map out of the game. */
+  let notes: Concern[] = [];
+  let town: MapNpcs = { npcs: [], places: {} };
+  /** The NPC whose panel is open, by key, or the spot picked for somebody new. */
+  let pickedNpc: string | null = null;
+  let npcSpot: PlanPoint | null = null;
+  let hover: PlanPoint | null = null;
+  let drag: Drag | null = null;
+  let message: { text: string; bad: boolean } | null = null;
+
+  const camera = { x: 0, y: 0, zoom: 1 };
+  const brush = {
+    /** What is painted: the ground itself, or what lies over it. */
+    layer: (trial ? "paving" : "ground") as "ground" | "picture" | Overlay,
+    ground: "Dirt" as Ground,
+    tracks: "Gravel_1",
+    paving: "Cobble_1_Grey",
+    /** One of the game's own pictures of ground. */
+    picture: Object.keys(gameGrounds())[0] ?? "",
+    /** Take the path or the paving up again. */
+    lift: false,
+    size: 3,
+    shape: "brush" as "brush" | "rect",
+    wood: "evergreens" as Wood,
+    treeSize: 10,
+    thick: 3,
+    clear: false,
+  };
+  const wall = {
+    mode: "wall" as "wall" | "open" | "shut" | "fence" | "gap",
+    fence: FENCES[0]!.id,
+  };
+  const slab = { kind: "deck" as "deck" | "rock" | "closed" };
+  const things = { shelf: 0, prefab: "", find: "" };
+  const floor = { lay: true, name: "" };
+  const rug = { color: 1 };
+  const table = { cloth: false };
+  /** The next drag shows which wall opens for the hidden door that is picked. */
+  let showingWall = false;
+  let draft: BuildingRecord = {
+    kind: "timber",
+    x: 0,
+    y: 0,
+    width: 6,
+    depth: 1,
+    roofRecipe: "steep-porch",
+    roofFamily: TIMBER_ROOF_FAMILIES[0]!.id,
+    floors: [{ family: TIMBER_WALL_FAMILIES[0]!.id }],
+    door: { prefab: "DOOR_BOARD_BROWN", col: 2 },
+    windows: { prefab: "WINDOW_LIT_A" },
+  };
+
+  type Drag =
+    | { kind: "pan"; x: number; y: number; cameraX: number; cameraY: number }
+    | { kind: "stroke"; before: MapPlan; last: PlanPoint; seed: number }
+    | { kind: "rect"; from: PlanPoint; to: PlanPoint }
+    | { kind: "move"; before: MapPlan; from: PlanPoint; dx: number; dy: number };
+
+  // ---- the page ----
+  const stage = h("canvas", { className: "ms-stage", tabIndex: 0 });
+  stage.setAttribute("aria-label", "The map");
+  const panel = h("div", { className: "ms-panel" });
+  const rail = h("nav", { className: "ms-rail" });
+  const bar = h("header", { className: "ms-bar" });
+  const status = h("div", { className: "ms-status" });
+  status.setAttribute("role", "status");
+  root.append(
+    bar,
+    h(
+      "div",
+      { className: "ms-body" },
+      rail,
+      h("div", { className: "ms-field" }, stage, status),
+      panel,
+    ),
+  );
+
+  // ---- building the map ----
+  const FOR = { slug: "map", entityCollections: [] };
+  const compileRoom = (room: RoomPlan): TmjMap =>
+    compileRoomPlan(room, { ...FOR, unpadded: true }).tmj;
+  const roomIn = (from: MapPlan): RoomPlan | undefined =>
+    from.rooms.find((room) => room.key === inside);
+  /** What is on screen, as it is in this plan: the room shown, or the map. */
+  const compile = (next: MapPlan): TmjMap => {
+    const room = roomIn(next);
+    return room ? compileRoom(room) : compileMapPlan(next, FOR).tmj;
+  };
+  /** The place on screen: a room and the map share their size, things and areas. */
+  const here = (): MapPlan | RoomPlan => roomIn(plan) ?? plan;
+  const amend = (change: { pieces?: PlanPiece[]; areas?: PlanArea[]; plot?: "home" }): MapPlan =>
+    inside ? inRoom((room) => ({ ...room, ...change })) : { ...plan, ...change };
+  const inRoom = (change: (room: RoomPlan) => RoomPlan): MapPlan =>
+    changeRoom(plan, inside, change);
+
+  // What is picked is of the place on screen: a room picks from its own kinds.
+  const pick = (at: PlanPoint): (Picked | RoomPicked)[] => {
+    const room = roomIn(plan);
+    if (room) return pickInRoom(room, at);
+    const under = pickAt(plan, at);
+    return trial ? under.filter(({ kind }) => kind !== "area" && kind !== "spawn") : under;
+  };
+  const boxed = (what: Picked | RoomPicked): PlanRect | null => {
+    const room = roomIn(plan);
+    return room ? boxInRoom(room, what as RoomPicked) : boxOf(plan, what as Picked);
+  };
+  const moved = (from: MapPlan, what: Picked | RoomPicked, dx: number, dy: number): MapPlan => {
+    if (inside) {
+      return changeRoom(from, inside, (room) => moveInRoom(room, what as RoomPicked, dx, dy));
+    }
+    const next = movePicked(from, what as Picked, dx, dy);
+    return what.kind === "building" ? clearPlants(next, what.index) : next;
+  };
+  const removed = (what: Picked | RoomPicked): MapPlan =>
+    inside
+      ? inRoom((room) => removeInRoom(room, what as RoomPicked))
+      : removePicked(plan, what as Picked);
+
+  /** Show this plan, or say why it cannot be built and keep the one before. */
+  function show(next: MapPlan): boolean {
+    try {
+      view.draw(compile(next));
+    } catch (error) {
+      say(refusal(error), true);
+      return false;
+    }
+    plan = next;
+    return true;
+  }
+
+  function refusal(error: unknown): string {
+    if (error instanceof LpcWallPlanError) {
+      return "The walls cannot be drawn like that. Leave two tiles of wall between rooms side by side, and three between a room and the one below it.";
+    }
+    const text = error instanceof Error ? error.message : String(error);
+    if (/depth|overlap|conflict/iu.test(text)) {
+      return "Something is already drawn there. Move it a tile or two.";
+    }
+    if (/outside|out of range|bounds/iu.test(text))
+      return "That would go over the edge of the map.";
+    return `The map cannot be built like that: ${text}`;
+  }
+
+  /** One finished change, that Undo takes back. */
+  function edit(next: MapPlan, before = plan): boolean {
+    if (next === before) return false;
+    if (!show(next)) {
+      show(before);
+      return false;
+    }
+    past.push(before);
+    if (past.length > 200) past.shift();
+    future = [];
+    settle();
+    return true;
+  }
+
+  /** Worked out once for a room as it stands: every edit makes a new one. */
+  type Shut = (x: number, y: number) => boolean;
+  const checked = new WeakMap<RoomPlan, { concerns: Concern[]; shut: Shut }>();
+  function check(room: RoomPlan): { concerns: Concern[]; shut: Shut } {
+    let found = checked.get(room);
+    if (!found) {
+      try {
+        const shut = shutTiles(compileRoom(room));
+        found = { concerns: roomConcerns(room, shut), shut };
+      } catch (error) {
+        const text = `"${room.name}": ${refusal(error)}`;
+        found = { concerns: [{ text, room: room.key }], shut: () => false };
+      }
+      checked.set(room, found);
+    }
+    return found;
+  }
+
+  function shutIn(place: string): Shut {
+    const room = plan.rooms.find(({ key }) => key === place);
+    return room ? check(room).shut : outdoorsShut;
+  }
+
+  let outdoors: Concern[] = [];
+  let outdoorsShut: Shut = () => false;
+  function settle(): void {
+    // Nothing done in a room changes what can be walked to outdoors.
+    if (!inside) {
+      outdoorsShut = view.shut;
+      outdoors = planConcerns(plan, outdoorsShut);
+    }
+    concerns = [
+      ...outdoors,
+      ...plan.rooms.flatMap((room) => check(room).concerns),
+      ...joinConcerns(plan),
+      ...doorFaults(plan),
+      ...lockConcerns(plan),
+    ];
+    notes = [
+      ...zoneNotes(plan),
+      ...npcConcerns(plan, town.npcs, (place, { x, y }) => shutIn(place)(x, y)),
+    ];
+    if (picked && !boxed(picked)) picked = null;
+    if (trial) {
+      trial.keep(plan);
+      drawSteps(trial);
+    }
+    drawBar();
+    paint();
+  }
+
+  function travel(from: MapPlan[], to: MapPlan[]): void {
+    redrawing = undefined;
+    const next = from.pop();
+    if (!next) return;
+    to.push(plan);
+    const was = here();
+    // Go to where the change is, so nothing changes out of sight.
+    const rooms = [...plan.rooms, ...next.rooms];
+    const changed = rooms.find((room) => !plan.rooms.includes(room) || !next.rooms.includes(room));
+    const outside = (Object.keys(next) as (keyof MapPlan)[]).some(
+      (part) => part !== "rooms" && next[part] !== plan[part],
+    );
+    inside = outside ? OUTDOORS : (changed?.key ?? inside);
+    if (!roomIn(next)) inside = OUTDOORS;
+    show(next);
+    const now = here();
+    const resized = now.width !== was.width || now.height !== was.height;
+    pickToolFor();
+    picked = null;
+    settle();
+    drawPanel();
+    if (resized) fit();
+  }
+
+  /** Show another place of the map: a room by its key, or the outdoors. */
+  function goTo(place: string, at?: PlanPoint): void {
+    if (place !== inside) {
+      inside = place;
+      picked = null;
+      pickedNpc = null;
+      npcSpot = null;
+      show(plan);
+      pickToolFor();
+      drawPanel();
+      fit();
+    }
+    if (at) centreOn(at);
+    drawBar();
+    paint();
+  }
+
+  const toolsHere = (): readonly Tool[] =>
+    trial
+      ? TOOLS.filter(({ id }) => TRIAL_TOOLS.includes(id))
+      : [...(inside ? ROOM_TOOLS : TOOLS), ...(config.npcs ? [NPC_TOOL] : [])];
+  /** Not every tool is for every place. */
+  function pickToolFor(): void {
+    if (!toolsHere().some(({ id }) => id === tool)) tool = "pick";
+    drawRail();
+  }
+
+  function say(text: string, bad = false): void {
+    message = { text, bad };
+    drawStatus();
+  }
+
+  view.onSheet = () => {
+    view.draw(compile(plan));
+    paint();
+  };
+
+  // ---- drawing ----
+  let queued = false;
+  function paint(): void {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(() => {
+      queued = false;
+      paintNow();
+    });
+  }
+
+  function paintNow(): void {
+    const ratio = window.devicePixelRatio || 1;
+    const [w, hgt] = [stage.clientWidth, stage.clientHeight];
+    if (stage.width !== Math.round(w * ratio) || stage.height !== Math.round(hgt * ratio)) {
+      stage.width = Math.round(w * ratio);
+      stage.height = Math.round(hgt * ratio);
+    }
+    const c = stage.getContext("2d")!;
+    c.setTransform(ratio, 0, 0, ratio, 0, 0);
+    c.fillStyle = "#15110d";
+    c.fillRect(0, 0, w, hgt);
+    c.translate(-camera.x * camera.zoom, -camera.y * camera.zoom);
+    c.scale(camera.zoom * TILE, camera.zoom * TILE);
+    c.imageSmoothingEnabled = camera.zoom < 1;
+    c.drawImage(view.canvas, 0, 0, here().width, here().height);
+
+    const line = 1 / (camera.zoom * TILE);
+    const box = (r: PlanRect, color: string, fill?: string, dash = false) => {
+      c.strokeStyle = color;
+      c.lineWidth = 2 * line;
+      c.setLineDash(dash ? [6 * line, 4 * line] : []);
+      if (fill) {
+        c.fillStyle = fill;
+        c.fillRect(r.x, r.y, r.w, r.h);
+      }
+      c.strokeRect(r.x, r.y, r.w, r.h);
+      c.setLineDash([]);
+    };
+    const label = (text: string, x: number, y: number, color: string) => {
+      c.font = `600 ${12 * line}px system-ui, sans-serif`;
+      const width = c.measureText(text).width + 8 * line;
+      c.fillStyle = "rgba(20,15,10,.82)";
+      c.fillRect(x, y - 17 * line, width, 16 * line);
+      c.fillStyle = color;
+      c.fillText(text, x + 4 * line, y - 5 * line);
+    };
+
+    /** How far a sound is heard past its own ground, fainter all the way. */
+    const fading = ({ x, y, w, h }: PlanRect, carries: number) => {
+      for (const part of [1 / 3, 2 / 3, 1]) {
+        const by = carries * part;
+        c.beginPath();
+        c.roundRect(x - by, y - by, w + 2 * by, h + 2 * by, by);
+        c.fillStyle = "rgba(95,211,192,.07)";
+        c.fill();
+      }
+      c.strokeStyle = "rgba(95,211,192,.55)";
+      c.lineWidth = line;
+      c.stroke();
+    };
+
+    // Ways out and arrival spots have no picture of their own in the game.
+    if (!trial && (tool === "ways" || tool === "zones" || tool === "pick" || tool === "start")) {
+      for (const area of here().areas) {
+        if (tool === "zones" && !zoneOf(area) && !soundOf(area)) continue;
+        const [color, fill] = areaColors(area);
+        box(area, color, fill, isWide(area));
+        const carries = tool === "zones" ? soundOf(area)?.carries : undefined;
+        if (carries) fading(area, carries);
+        const opening = area.lock?.hidden?.opening;
+        if (opening) box(opening, color, fill, true);
+        const name = area.lock ? `${area.name} (locked)` : areaTitle(area);
+        if (camera.zoom > 0.45 || tool === "zones") label(name, area.x, area.y, color);
+      }
+      const room = roomIn(plan);
+      if (room && tool !== "zones") {
+        const door = doorTiles(room);
+        box(door, "#f2b13c", "rgba(242,177,60,.28)");
+        if (camera.zoom > 0.45) label("The door", door.x, door.y, "#f2b13c");
+      }
+      const spawn = room || tool === "zones" ? [] : plan.spawn;
+      for (const spot of spawn) {
+        box({ ...spot, w: 1, h: 1 }, "#9be08a", "rgba(155,224,138,.4)");
+      }
+      if (spawn[0] && camera.zoom > 0.45) {
+        const top = spawn.reduce((a, b) => (b.y < a.y ? b : a));
+        label("Players arrive here", top.x, top.y, "#9be08a");
+      }
+    }
+    if (!inside && (tool === "deck" || tool === "pick")) {
+      for (const rect of plan.closed ?? []) box(rect, "#d8b4a0", "rgba(120,60,40,.22)", true);
+    }
+    if (tool === "npcs" || tool === "pick") paintNpcs(c, line, box, label);
+    if (picked) {
+      const r = boxed(picked);
+      if (r) box(r, "#ffffff", "rgba(255,255,255,.10)", true);
+    }
+    for (const concern of [...concerns, ...notes]) {
+      if (!concern.at || (concern.room ?? OUTDOORS) !== inside) continue;
+      c.fillStyle = "#e4572e";
+      c.beginPath();
+      c.arc(concern.at.x, concern.at.y, 7 * line, 0, Math.PI * 2);
+      c.fill();
+    }
+    paintCursor(c, line, box);
+  }
+
+  /** The NPCs of the place on screen, by the plan's own tiles. */
+  const npcsHere = (): MapNpc[] =>
+    town.npcs.filter(({ place }) => place === inside).map((npc) => onPlan(plan, npc));
+
+  function paintNpcs(
+    c: CanvasRenderingContext2D,
+    line: number,
+    box: (r: PlanRect, color: string, fill?: string, dash?: boolean) => void,
+    label: (text: string, x: number, y: number, color: string) => void,
+  ): void {
+    for (const npc of npcsHere()) {
+      const [home, ...others] = npc.spots;
+      if (!home) continue;
+      const chosen = npc.key === pickedNpc;
+      const color = chosen ? "#ffffff" : NPC_COLOR;
+      c.globalAlpha = npc.onDuty || chosen ? 1 : 0.55;
+      if (chosen) {
+        for (const watch of npc.watches) box(watch, "#96c8f0", "rgba(120,180,230,.2)");
+        c.strokeStyle = NPC_COLOR;
+        c.lineWidth = 2 * line;
+        c.setLineDash([5 * line, 5 * line]);
+        c.beginPath();
+        for (const { x, y } of [...npc.spots, home]) c.lineTo(x + 0.5, y + 0.5);
+        c.stroke();
+        c.setLineDash([]);
+        for (const { x, y } of others) {
+          c.fillStyle = NPC_COLOR;
+          c.beginPath();
+          c.arc(x + 0.5, y + 0.5, 5 * line, 0, Math.PI * 2);
+          c.fill();
+        }
+      }
+      // A head on a pair of shoulders, big enough to find on a whole map.
+      const size = Math.max(1, 14 * line);
+      const [x, y] = [home.x + 0.5, home.y + 1];
+      c.fillStyle = color;
+      c.strokeStyle = "#1a1208";
+      c.lineWidth = 1.5 * line;
+      c.beginPath();
+      c.roundRect(x - size * 0.4, y - size * 0.75, size * 0.8, size * 0.75, size * 0.25);
+      c.fill();
+      c.stroke();
+      c.beginPath();
+      c.arc(x, y - size, size * 0.32, 0, Math.PI * 2);
+      c.fill();
+      c.stroke();
+      if (camera.zoom > 0.45 || chosen) {
+        label(npc.onDuty ? npc.name : `${npc.name} (off duty)`, home.x, y - size * 1.4, color);
+      }
+      c.globalAlpha = 1;
+    }
+    if (npcSpot) box({ ...npcSpot, w: 1, h: 1 }, "#ffffff", "rgba(242,154,192,.5)");
+  }
+
+  const isAt = (a: PlanPoint, b: PlanPoint): boolean => a.x === b.x && a.y === b.y;
+  /** Who stands on this tile, or just below it: their head is a tile up. */
+  const npcAt = ({ x, y }: PlanPoint): MapNpc | undefined => {
+    const standing = (dy: number) =>
+      npcsHere().find(({ spots: [home] }) => home && isAt(home, { x, y: y + dy }));
+    return standing(0) ?? standing(1);
+  };
+
+  function paintCursor(
+    c: CanvasRenderingContext2D,
+    line: number,
+    box: (r: PlanRect, color: string, fill?: string, dash?: boolean) => void,
+  ): void {
+    if (drag?.kind === "rect") {
+      box(dragRect(drag), "#ffffff", "rgba(255,255,255,.18)");
+      return;
+    }
+    if (!hover || drag?.kind === "pan") return;
+    const round = (size: number, x: number, y: number, color: string) => {
+      c.strokeStyle = color;
+      c.lineWidth = 2 * line;
+      c.beginPath();
+      c.arc(x, y, Math.max(0.5, size / 2), 0, Math.PI * 2);
+      c.stroke();
+    };
+    if (tool === "ground" && brush.layer === "picture") {
+      const { w, h } = gameGrounds()[brush.picture]!;
+      box({ ...hover, w, h }, "#ffffff", undefined, true);
+    } else if (tool === "ground" && brush.shape === "brush") {
+      round(brush.size, corner(hoverAt).x, corner(hoverAt).y, "#ffffff");
+    } else if (tool === "trees") {
+      round(brush.treeSize, hoverAt.x, hoverAt.y, brush.clear ? "#e4572e" : "#9be08a");
+    } else if (tool === "things" && things.prefab) {
+      const piece = { prefab: things.prefab, ...hover };
+      box(pieceBox(piece), "#ffffff", undefined, true);
+      const art = PIECES[things.prefab]!;
+      const sheet = thumbs.get(art.pack);
+      if (sheet) {
+        const b = pieceBox(piece);
+        c.globalAlpha = 0.75;
+        drawArt(c, sheet, art, b, 1);
+        c.globalAlpha = 1;
+      }
+    } else if (tool === "building") {
+      const at = placeDraft(hover);
+      const reason = buildingRefusal(at);
+      const shape = buildingShape(at);
+      const fill = (cells: [number, number][], color: string) => {
+        c.fillStyle = color;
+        for (const [x, y] of cells) c.fillRect(x, y, 1, 1);
+      };
+      fill(shape.roof, reason ? "rgba(228,87,46,.45)" : "rgba(255,225,160,.40)");
+      fill(shape.walls, reason ? "rgba(228,87,46,.65)" : "rgba(255,225,160,.65)");
+      fill(shape.deck, reason ? "rgba(228,87,46,.55)" : "rgba(200,160,110,.6)");
+    } else {
+      box({ ...hover, w: 1, h: 1 }, "rgba(255,255,255,.7)");
+    }
+  }
+
+  // ---- where the pointer is ----
+  let hoverAt: PlanPoint = { x: 0, y: 0 };
+  const corner = (p: PlanPoint): PlanPoint => ({ x: Math.round(p.x), y: Math.round(p.y) });
+  const onMap = (p: PlanPoint): boolean =>
+    p.x >= 0 && p.y >= 0 && p.x < here().width && p.y < here().height;
+  function locate(event: { offsetX: number; offsetY: number }): PlanPoint {
+    return {
+      x: (event.offsetX / camera.zoom + camera.x) / TILE,
+      y: (event.offsetY / camera.zoom + camera.y) / TILE,
+    };
+  }
+  const dragRect = (d: { from: PlanPoint; to: PlanPoint }): PlanRect => ({
+    x: Math.min(d.from.x, d.to.x),
+    y: Math.min(d.from.y, d.to.y),
+    w: Math.abs(d.from.x - d.to.x) + 1,
+    h: Math.abs(d.from.y - d.to.y) + 1,
+  });
+  const clampTile = (p: PlanPoint): PlanPoint => ({
+    x: Math.max(0, Math.min(here().width - 1, Math.floor(p.x))),
+    y: Math.max(0, Math.min(here().height - 1, Math.floor(p.y))),
+  });
+
+  function fit(): void {
+    const [w, hgt] = [stage.clientWidth, stage.clientHeight];
+    const { width, height } = here();
+    // A small room does not need blowing up to fill the screen.
+    camera.zoom = Math.min(1.5, Math.min(w / (width * TILE), hgt / (height * TILE)) * 0.97);
+    camera.x = (width * TILE - w / camera.zoom) / 2;
+    camera.y = (height * TILE - hgt / camera.zoom) / 2;
+    paint();
+  }
+
+  function zoomAt(x: number, y: number, by: number): void {
+    const zoom = Math.max(0.08, Math.min(3, camera.zoom * by));
+    camera.x += x / camera.zoom - x / zoom;
+    camera.y += y / camera.zoom - y / zoom;
+    camera.zoom = zoom;
+    paint();
+    drawBar();
+  }
+
+  function centreOn(at: PlanPoint): void {
+    camera.zoom = Math.max(camera.zoom, 0.8);
+    camera.x = at.x * TILE - stage.clientWidth / camera.zoom / 2;
+    camera.y = at.y * TILE - stage.clientHeight / camera.zoom / 2;
+    paint();
+  }
+
+  // ---- the pointer at work ----
+  let spaceHeld = false;
+  stage.addEventListener("pointerdown", (event) => {
+    stage.focus();
+    stage.setPointerCapture(event.pointerId);
+    hoverAt = locate(event);
+    hover = clampTile(hoverAt);
+    message = null;
+    if (event.button !== 0 || spaceHeld) {
+      drag = {
+        kind: "pan",
+        x: event.offsetX,
+        y: event.offsetY,
+        cameraX: camera.x,
+        cameraY: camera.y,
+      };
+      return;
+    }
+    if (!onMap(hoverAt)) return;
+    if (showingWall) drag = { kind: "rect", from: hover, to: hover };
+    else press(hover, hoverAt);
+    drawStatus();
+    paint();
+  });
+
+  function press(tile: PlanPoint, exact: PlanPoint): void {
+    const seed = Math.floor(Math.random() * 1e9);
+    const before = pickedNpc;
+    pickedNpc = null;
+    npcSpot = null;
+    switch (tool) {
+      case "npcs":
+        pickedNpc = npcAt(tile)?.key ?? null;
+        if (!pickedNpc) npcSpot = tile;
+        drawPanel();
+        return;
+      case "pick": {
+        // Clicking somebody again reaches what they stand on.
+        const npc = npcAt(tile);
+        if (npc && npc.key !== before) {
+          pickedNpc = npc.key;
+          picked = null;
+          drawPanel();
+          return;
+        }
+        const under = pick(tile);
+        // Clicking the same spot again reaches what is behind.
+        const was = picked;
+        const at = picked
+          ? under.findIndex((p) => p.kind === picked!.kind && p.index === picked!.index)
+          : -1;
+        picked = under[at === -1 ? 0 : at] ?? null;
+        behind = at === -1 ? null : (under[(at + 1) % under.length] ?? null);
+        // A picture of ground can lie under the whole map, so it only moves once it was picked.
+        const isMoved = picked?.kind !== "picture" || was?.kind === "picture";
+        if (picked && isMoved) drag = { kind: "move", before: plan, from: tile, dx: 0, dy: 0 };
+        drawPanel();
+        return;
+      }
+      case "ground":
+        if (brush.shape === "rect" || brush.layer === "picture")
+          drag = { kind: "rect", from: tile, to: tile };
+        else {
+          drag = { kind: "stroke", before: plan, last: corner(exact), seed };
+          stroke(corner(exact));
+        }
+        return;
+      case "trees":
+        drag = { kind: "stroke", before: plan, last: exact, seed };
+        stroke(exact);
+        return;
+      case "wall":
+        if (wall.mode === "wall" || wall.mode === "fence") {
+          drag = { kind: "rect", from: tile, to: tile };
+        } else if (wall.mode === "gap") {
+          const next = openFence(plan, tile);
+          if (next) edit(next);
+          else say("Click a fence to leave a gap in it.", true);
+        } else {
+          const next = hangGate(plan, tile, wall.mode === "open");
+          if (next) edit(next);
+          else say("Gates hang in a wall, with room for a few tiles of wall either side.", true);
+        }
+        return;
+      case "deck":
+      case "ways":
+      case "zones":
+      case "floor":
+      case "rugs":
+      case "tables":
+        drag = { kind: "rect", from: tile, to: tile };
+        return;
+      case "building":
+        placeBuilding(tile);
+        return;
+      case "things":
+        if (!things.prefab) say("Pick something from the list first.", true);
+        else edit(amend({ pieces: [...here().pieces, newPiece(tile)] }));
+        return;
+      case "start": {
+        const there = plan.spawn.findIndex((s) => s.x === tile.x && s.y === tile.y);
+        edit({
+          ...plan,
+          spawn: there === -1 ? [...plan.spawn, tile] : plan.spawn.filter((_, i) => i !== there),
+        });
+      }
+    }
+  }
+  let behind: Picked | RoomPicked | null = null;
+
+  function newPiece(tile: PlanPoint): PlanPiece {
+    const piece: PlanPiece = { prefab: things.prefab, ...tile };
+    const { class: kind, w, h: tall } = PIECES[things.prefab]!;
+    const room = roomIn(plan);
+    if (room) {
+      const wall = room.tiles[tile.y]?.[tile.x] === "#";
+      if (kind === "wall-mount" || kind === "drape") {
+        return wall ? piece : { ...piece, standing: true };
+      }
+      return w === 1 && tall === 1 && canStandOn(room, tile) ? { ...piece, on: true } : piece;
+    }
+    return placePiece(plan, things.prefab, tile);
+  }
+
+  function painted(corners: readonly PlanPoint[]): MapPlan {
+    const { layer } = brush;
+    if (layer === "picture") return plan;
+    return layer === "ground"
+      ? paintGround(plan, corners, brush.ground)
+      : layOverlay(plan, layer, corners, brush.lift ? "" : brush[layer]);
+  }
+
+  function stroke(to: PlanPoint): void {
+    if (drag?.kind !== "stroke") return;
+    const from = drag.last;
+    drag.last = to;
+    let next: MapPlan;
+    if (tool === "ground") next = painted(brushCorners(from, to, brush.size));
+    else if (brush.clear) next = clearTrees(plan, from, to, brush.treeSize);
+    else {
+      next = plantTrees(
+        plan,
+        { from, to, size: brush.treeSize },
+        { wood: brush.wood, apart: 1.9 + (5 - brush.thick) * 0.6, seed: drag.seed++ },
+      );
+    }
+    if (next !== plan && show(next)) paint();
+  }
+
+  let pending: PlanPoint | null = null;
+  stage.addEventListener("pointermove", (event) => {
+    const at = locate(event);
+    if (drag?.kind === "pan") {
+      camera.x = drag.cameraX - (event.offsetX - drag.x) / camera.zoom;
+      camera.y = drag.cameraY - (event.offsetY - drag.y) / camera.zoom;
+      paint();
+      return;
+    }
+    hoverAt = at;
+    hover = drag || onMap(at) ? clampTile(at) : null;
+    if (drag?.kind === "rect") drag.to = clampTile(at);
+    // One edit a frame is all the eye can use.
+    if (drag?.kind === "stroke" || drag?.kind === "move") {
+      if (!pending) requestAnimationFrame(follow);
+      pending = at;
+    }
+    drawStatus();
+    paint();
+  });
+
+  function follow(): void {
+    const at = pending;
+    pending = null;
+    if (!at || !drag) return;
+    if (drag.kind === "stroke") {
+      const to = tool === "ground" ? corner(at) : at;
+      const gone = Math.hypot(to.x - drag.last.x, to.y - drag.last.y);
+      if (gone >= (tool === "ground" ? 1 : 1.5)) stroke(to);
+    } else if (drag.kind === "move" && picked) {
+      const tile = clampTile(at);
+      const [dx, dy] = [tile.x - drag.from.x, tile.y - drag.from.y];
+      if (dx === drag.dx && dy === drag.dy) return;
+      drag.dx = dx;
+      drag.dy = dy;
+      const next = moved(drag.before, picked, dx, dy);
+      // Passing over something is not a mistake; only where it is put down counts.
+      try {
+        view.draw(compile(next));
+        plan = next;
+        message = null;
+      } catch (error) {
+        say(refusal(error), true);
+      }
+      paint();
+    }
+  }
+
+  stage.addEventListener("pointerup", () => {
+    if (pending) follow();
+    const done = drag;
+    drag = null;
+    if (!done) return;
+    if (done.kind === "stroke") edit(plan, done.before);
+    else if (done.kind === "move") {
+      if (done.dx || done.dy) {
+        edit(plan, done.before);
+        drawPanel();
+      } else if (behind) {
+        picked = behind;
+        drawPanel();
+      }
+      behind = null;
+    } else if (done.kind === "rect") finishRect(done);
+    paint();
+  });
+  stage.addEventListener("pointerleave", () => {
+    if (drag) return;
+    hover = null;
+    paint();
+  });
+  stage.addEventListener("contextmenu", (event) => event.preventDefault());
+  stage.addEventListener(
+    "wheel",
+    (event) => {
+      event.preventDefault();
+      zoomAt(event.offsetX, event.offsetY, Math.exp(-event.deltaY * 0.0015));
+    },
+    { passive: false },
+  );
+
+  function finishRect(done: { from: PlanPoint; to: PlanPoint }): void {
+    const rect = dragRect(done);
+    if (showingWall) {
+      openWall(rect);
+    } else if (tool === "ground" && brush.layer === "picture") {
+      const { w, h } = gameGrounds()[brush.picture]!;
+      // A click puts it down as it is, as far as the map goes.
+      const isClick = rect.w === 1 && rect.h === 1;
+      const size = isClick
+        ? { w: Math.min(w, plan.width - rect.x), h: Math.min(h, plan.height - rect.y) }
+        : {};
+      const laid = { picture: brush.picture, ...rect, ...size };
+      edit({ ...plan, pictures: [...(plan.pictures ?? []), laid] });
+    } else if (tool === "ground") {
+      edit(painted(rectCorners(rect)));
+    } else if (tool === "wall" && wall.mode === "fence") {
+      if (rect.w < 2 && rect.h < 2) say("Drag a longer line.", true);
+      else edit(raiseFence(plan, done.from, done.to, wall.fence));
+    } else if (tool === "wall") {
+      if (rect.w < 3 && rect.h < 3) say("Drag a longer line.", true);
+      else edit(raiseWall(plan, done.from, done.to));
+    } else if (tool === "deck") {
+      if (slab.kind === "deck") {
+        if (rect.w < 2 || rect.h < 2) say("A deck is at least two tiles each way.", true);
+        else edit({ ...plan, decks: [...plan.decks, rect] });
+      } else if (slab.kind === "closed") {
+        edit({ ...plan, closed: [...(plan.closed ?? []), rect] });
+      } else if (rect.w < 3 || rect.h < 4) {
+        say("A rock is at least three tiles across and four deep.", true);
+      } else edit({ ...plan, rocks: [...plan.rocks, rect] });
+    } else if (tool === "floor") {
+      edit(inRoom((room) => layFloor(room, rect, floor.lay, floor.name || room.floor)));
+      drawPanel();
+    } else if (tool === "rugs") {
+      edit(inRoom((room) => ({ ...room, rugs: [...room.rugs, { color: rug.color, ...rect }] })));
+    } else if (tool === "tables") {
+      if (rect.w < 2 || rect.h < 2) say("A table is at least two tiles each way.", true);
+      else {
+        const top = { ...rect, ...(table.cloth ? { cloth: true } : {}) };
+        edit(inRoom((room) => ({ ...room, tables: [...room.tables, top] })));
+      }
+    } else if (tool === "zones") {
+      placeZone(rect);
+    } else if (tool === "ways" && inside) {
+      const room = roomIn(plan)!;
+      const doorway =
+        rect.x === 0 ||
+        rect.x + rect.w === room.width ||
+        rect.y < BACK_WALL_ROWS ||
+        rect.y + rect.h === room.height;
+      const next = addArea(room, {
+        ...rect,
+        name: freeAreaName(room, doorway ? "way-out" : "arrival"),
+        ...(doorway ? { exit: { url: "" } } : { arrive: true }),
+      });
+      if (!next) say("The room's own door is there.", true);
+      else if (edit(inRoom(() => next))) {
+        picked = { kind: "area", index: next.areas.length - 1 };
+        drawPanel();
+      }
+    } else if (tool === "ways") {
+      const area = {
+        ...offTheEdge(rect),
+        name: freeAreaName(plan, "way-out"),
+        exit: { url: "" },
+      };
+      if (edit({ ...plan, areas: [...plan.areas, area] })) {
+        picked = { kind: "area", index: plan.areas.length - 1 };
+        drawPanel();
+      }
+    }
+  }
+
+  /** Put what is picked on the panel over this ground, or open what a click lands on. */
+  function placeZone(rect: PlanRect): void {
+    const room = roomIn(plan);
+    const { areas } = here();
+    // A sound of its own can come from one spot, also inside a zone.
+    const isPoint = !zone && Boolean(sound?.carries);
+    const isClick = rect.w * rect.h === 1;
+    if (isClick) {
+      // A click opens one that is there: it never moves one by accident.
+      const [under] = areas
+        .map((area, index) => ({ area, index }))
+        .filter(({ area }) =>
+          isPoint ? soundOf(area) && !zoneOf(area) : zoneOf(area) || soundOf(area),
+        )
+        .filter(({ area }) => overlap(area, rect))
+        .sort((a, b) => a.area.w * a.area.h - b.area.w * b.area.h);
+      if (under) {
+        picked = { kind: "area", index: under.index };
+        message = null;
+        drawPanel();
+        return drawStatus();
+      }
+      if (!isPoint) return say("Hold the button and drag over the ground it should cover.", true);
+    }
+    picked = null;
+    const at = room ? onFloor(room, rect) : offTheEdge(rect);
+    if (!at) return say("Drag it out on the floor.", true);
+    if (!zone && !sound) return say("Pick a zone or a sound first.", true);
+    const drawn = drawZone(areas, zone, sound, at, redrawing);
+    if (!drawn) return say(tooMany(zone!), true);
+    if (!edit(amend({ areas: drawn.areas }))) return;
+    redrawing = undefined;
+    // A stage is no use without its crowd, so go straight on to the other half.
+    const other = halfMissing(drawn.areas);
+    if (other) {
+      zone = other;
+      sound = undefined;
+      say(
+        other.wide
+          ? "Now drag over everywhere the stage should be heard."
+          : "Now drag out the stage they listen to.",
+      );
+    } else {
+      const instead = drawn.gone ? `, in place of ${drawn.gone}` : "";
+      say(
+        `${areaTitle(drawn.areas[drawn.index]!)} ${drawn.moved ? "moved here" : "is in"}${instead}.`,
+      );
+    }
+    drawPanel();
+  }
+
+  const tooMany = ({ names }: Zone): string =>
+    `${names.length} is the most one place can have. Click one to change or remove it.`;
+
+  /** The stage or the crowd just drawn without the other. */
+  function halfMissing(areas: readonly PlanArea[]): Zone | undefined {
+    const halves = [STAGE_AREA, STAGE_CROWD_AREA];
+    if (!zone || !halves.includes(zone.names[0]!)) return undefined;
+    const lacking = halves.find((name) => !areas.some((area) => area.name === name));
+    return allZones().find(({ names }) => names[0] === lacking);
+  }
+
+  /** The part of it that is inside the walls. */
+  function onFloor(room: RoomPlan, rect: PlanRect): PlanRect | null {
+    const x = Math.max(rect.x, 1);
+    const y = Math.max(rect.y, BACK_WALL_ROWS);
+    const w = Math.min(rect.x + rect.w, room.width - 1) - x;
+    const h = Math.min(rect.y + rect.h, room.height - 1) - y;
+    return w > 0 && h > 0 ? { x, y, w, h } : null;
+  }
+
+  /** One tile for each zone, and one for ground that is heard and nothing more. */
+  function zoneTiles(value: Zone | undefined, change: (zone: Zone | undefined) => void) {
+    const tile = (one: Zone | undefined) => {
+      const el = button(one?.label ?? "No zone", () => change(one), "");
+      el.setAttribute("aria-pressed", String(one === value));
+      el.prepend(zoneIcon(one));
+      return el;
+    };
+    const shelf = (...tiles: HTMLElement[]) =>
+      h("div", { className: "ms-shelf ms-zones" }, ...tiles);
+    const of = (group: Zone["group"]) =>
+      allZones()
+        .filter((one) => one.group === group)
+        .map((one) => tile(one));
+    const rules = of("rules");
+    if (rules.length === 0) return [h("h3", {}, "Zone"), shelf(...of("play"), tile(undefined))];
+    return [
+      h("h3", {}, "Zone"),
+      shelf(...rules, tile(undefined)),
+      h("h3", {}, "Something to do"),
+      shelf(...of("play")),
+    ];
+  }
+
+  function soundField(value: AreaSound | undefined, change: (sound?: AreaSound) => void) {
+    const el = h("select", {});
+    const option = ({ id, label }: { id: string; label: string }) =>
+      h("option", { value: id, selected: id === (value?.id ?? "") }, label);
+    const group = (label: string, isEcho: boolean) =>
+      h(
+        "optgroup",
+        { label },
+        ...AREA_SOUNDS.filter(({ echo }) => Boolean(echo) === isEcho).map(option),
+      );
+    el.append(option({ id: "", label: "None" }), group("Plays", false), group("Voices echo", true));
+    el.addEventListener("change", () => change(AREA_SOUNDS.find(({ id }) => id === el.value)));
+    return field("Sound", el);
+  }
+
+  function zonePanel(): HTMLElement[] {
+    const room = roomIn(plan);
+    if (picked) {
+      return [
+        ...areaForm(picked.index),
+        removeButton(picked),
+        button(
+          "Draw another",
+          () => {
+            picked = null;
+            drawPanel();
+            paint();
+          },
+          "ms-link",
+        ),
+      ];
+    }
+    const choose = (next: { zone?: Zone | undefined; sound?: AreaSound | undefined }) => {
+      zone = next.zone;
+      sound = next.sound;
+      redrawing = undefined;
+      message = null;
+      drawPanel();
+      drawStatus();
+    };
+    const isWide = zone ? zone.wide : sound?.echo;
+    return [
+      ...zoneTiles(zone, (next) => choose({ zone: next, sound })),
+      ...(zone ? [h("p", { className: "ms-about" }, zone.about)] : []),
+      soundField(sound, (next) => choose({ zone, sound: next })),
+      ...(sound?.carries
+        ? [
+            hint(
+              zone
+                ? "Heard all over the zone, and fades past its edge."
+                : "Click for a sound from one spot, or drag for one all over. It fades with distance.",
+            ),
+          ]
+        : []),
+      ...(room && isWide
+        ? [
+            button("Cover the whole room", () =>
+              placeZone({ x: 0, y: 0, w: room.width, h: room.height }),
+            ),
+          ]
+        : []),
+    ];
+  }
+
+  /** The wall just dragged over is what opens for the hidden door that is picked. */
+  function openWall(opening: PlanRect): void {
+    showingWall = false;
+    message = null;
+    const index = picked!.index;
+    const { areas } = here();
+    const { hidden, ...lock } = areas[index]!.lock!;
+    if (opening.w * opening.h > MOST_OPENING) say("That is a lot of wall. Drag over less.", true);
+    else {
+      const next = { ...lock, hidden: { ...hidden!, opening } };
+      edit(amend({ areas: areas.map((a, i) => (i === index ? { ...a, lock: next } : a)) }));
+    }
+    drawPanel();
+    drawStatus();
+  }
+
+  /** The outermost tiles are closed, so a way out drawn on them moves in by one. */
+  function offTheEdge(rect: PlanRect): PlanRect {
+    const inward = (from: number, length: number, end: number): [number, number] => {
+      const start = Math.min(Math.max(from, 1), end - 2);
+      return [start, Math.max(1, Math.min(from + length, end - 1) - start)];
+    };
+    const [x, w] = inward(rect.x, rect.w, plan.width);
+    const [y, h] = inward(rect.y, rect.h, plan.height);
+    return { x, y, w, h };
+  }
+
+  // ---- buildings ----
+  function placeDraft(tile: PlanPoint): BuildingRecord {
+    return {
+      ...draft,
+      x: tile.x - Math.floor(draft.width / 2),
+      y: tile.y - draft.depth + 1,
+    };
+  }
+
+  function buildingRefusal(record: BuildingRecord, except = -1): string | null {
+    const reason = validateBuildingRecord(record);
+    if (reason) return reason;
+    const door = record.door ? PIECES[record.door.prefab] : undefined;
+    const panes = record.windows ? PIECES[record.windows.prefab] : undefined;
+    const fitError = facadeFitError(record, door, panes);
+    if (fitError) return fitError;
+    const shape = buildingShape(record);
+    if (
+      [...shape.walls, ...shape.roof, ...shape.deck].some(
+        ([x, y]) => x < 0 || y < 0 || x >= plan.width || y >= plan.height,
+      )
+    ) {
+      return "that would go over the edge of the map";
+    }
+    const wet = new Set(waterTiles(plan.ground).map((t) => `${t.x},${t.y}`));
+    if (shape.walls.some(([x, y]) => wet.has(`${x},${y}`))) return "that is in the water";
+    for (const [i, other] of plan.buildings.entries()) {
+      if (i === except) continue;
+      const clash = buildingClash(record, other);
+      if (clash === "ground") return "another building stands there";
+      if (clash === "roof") return "it would cut into the roof of the building beside it";
+    }
+    return null;
+  }
+
+  const sentence = (text: string): string => `${text.charAt(0).toUpperCase()}${text.slice(1)}.`;
+
+  function placeBuilding(tile: PlanPoint): void {
+    const record = placeDraft(tile);
+    const reason = buildingRefusal(record);
+    if (reason) {
+      say(sentence(reason), true);
+      return;
+    }
+    // Trees in the way of a new building come down.
+    const cells = buildingShape(record);
+    const walls = [...cells.walls, ...cells.deck];
+    const pieces = plan.pieces.filter(
+      (piece) =>
+        PIECES[piece.prefab]?.class !== "flora" ||
+        !walls.some(([x, y]) => overlap({ x, y, w: 1, h: 1 }, pieceBox(piece))),
+    );
+    edit({ ...plan, pieces, buildings: [...plan.buildings, record] });
+  }
+
+  // ---- the panel on the right ----
+  const field = (name: string, control: HTMLElement): HTMLElement =>
+    h("label", { className: "ms-field-row" }, h("span", {}, name), control);
+
+  function select(
+    options: readonly { value: string; name: string }[],
+    value: string,
+    change: (value: string) => void,
+  ): HTMLSelectElement {
+    const el = h("select", {});
+    for (const option of options) {
+      el.append(
+        h("option", { value: option.value, selected: option.value === value }, option.name),
+      );
+    }
+    el.addEventListener("change", () => change(el.value));
+    return el;
+  }
+
+  function choices<T extends string>(
+    options: readonly { value: T; name: string; swatch?: string }[],
+    value: T,
+    change: (value: T) => void,
+  ): HTMLElement {
+    return h(
+      "div",
+      { className: "ms-choices" },
+      ...options.map((option) => {
+        const button = h("button", { type: "button" }, option.name);
+        if (option.swatch) button.style.setProperty("--swatch", option.swatch);
+        button.classList.toggle("ms-swatched", Boolean(option.swatch));
+        button.setAttribute("aria-pressed", String(option.value === value));
+        button.addEventListener("click", () => change(option.value));
+        return button;
+      }),
+    );
+  }
+
+  function slider(
+    name: string,
+    range: { min: number; max: number; step?: number; value: number },
+    change: (value: number) => void,
+    words: (value: number) => string = String,
+    /** Once it is let go. */
+    done: (value: number) => void = () => {},
+  ): HTMLElement {
+    const input = h("input", {
+      type: "range",
+      min: String(range.min),
+      max: String(range.max),
+      step: String(range.step ?? 1),
+      value: String(range.value),
+    });
+    const out = h("output", {}, words(range.value));
+    input.addEventListener("input", () => {
+      out.textContent = words(Number(input.value));
+      change(Number(input.value));
+    });
+    input.addEventListener("change", () => done(Number(input.value)));
+    return h("label", { className: "ms-field-row" }, h("span", {}, name, " ", out), input);
+  }
+
+  function button(name: string, press: () => void, className = "ms-button"): HTMLButtonElement {
+    const el = h("button", { type: "button", className }, name);
+    el.addEventListener("click", press);
+    return el;
+  }
+
+  function tick(name: string, on: boolean, change: (on: boolean) => void): HTMLElement {
+    const box = h("input", { type: "checkbox", checked: on });
+    box.addEventListener("change", () => change(box.checked));
+    return h("label", { className: "ms-tick" }, box, h("span", {}, name));
+  }
+
+  const hint = (text: string): HTMLElement => h("p", { className: "ms-hint" }, text);
+
+  function drawPanel(): void {
+    if (!picked) showingWall = false;
+    const active = toolsHere().find((t) => t.id === tool)!;
+    if (trial && tool === "pick" && !picked) {
+      panel.replaceChildren(
+        steps,
+        hint("Only you can see this copy. It's cleared tomorrow."),
+        hint("A chapter's own map maker also does doors, rooms, sounds and NPCs."),
+      );
+      return;
+    }
+    panel.replaceChildren(
+      ...(trial ? [steps] : []),
+      h("h2", {}, active.name),
+      h("p", { className: "ms-hint" }, active.hint),
+      ...toolPanel(),
+    );
+  }
+
+  /** What a visitor can try, each with a tick once it is done. */
+  const steps = h("section", { className: "ms-steps" });
+  function drawSteps({ start, hasWalked }: Trial): void {
+    const stands = ({ x, y }: BuildingRecord) =>
+      plan.buildings.some((other) => other.x === x && other.y === y);
+    const isPainted = (["ground", "tracks", "paving"] as const).some(
+      (layer) => JSON.stringify(plan[layer]) !== JSON.stringify(start[layer]),
+    );
+    const step = (text: string, isDone: boolean, go: () => void) => {
+      const line = button(text, go, isDone ? "ms-done" : "");
+      if (isDone) line.setAttribute("aria-label", `${text} (done)`);
+      return h("li", {}, line);
+    };
+    steps.replaceChildren(
+      h("h2", {}, "Try this"),
+      h(
+        "ol",
+        {},
+        step("Drag a building to a new spot", !start.buildings.every(stands), () =>
+          setTool("pick"),
+        ),
+        step("Paint a road to it", isPainted, () => setTool("ground")),
+        step("Walk around in it", hasWalked, () => void walkIn(trial!)),
+      ),
+    );
+  }
+
+  function toolPanel(): HTMLElement[] {
+    switch (tool) {
+      case "ground":
+        return [
+          choices(
+            [
+              { value: "ground", name: "Ground" },
+              { value: "tracks", name: "Path" },
+              { value: "paving", name: "Paving" },
+              ...(Object.keys(gameGrounds()).length && !trial
+                ? [{ value: "picture" as const, name: "Picture" }]
+                : []),
+            ],
+            brush.layer,
+            (layer) => {
+              brush.layer = layer;
+              drawPanel();
+            },
+          ),
+          ...(brush.layer === "ground"
+            ? [
+                choices(
+                  GROUNDS.map((g) => ({ value: g, name: g, swatch: GROUND_COLORS[g] })),
+                  brush.ground,
+                  (g) => {
+                    brush.ground = g;
+                    drawPanel();
+                  },
+                ),
+              ]
+            : brush.layer === "picture"
+              ? groundPictures()
+              : overlayFields(brush.layer)),
+          ...(brush.layer === "picture"
+            ? []
+            : [
+                choices(
+                  [
+                    { value: "brush", name: "Brush" },
+                    { value: "rect", name: "Rectangle" },
+                  ],
+                  brush.shape,
+                  (shape) => {
+                    brush.shape = shape;
+                    drawPanel();
+                  },
+                ),
+                brush.shape === "brush"
+                  ? slider(
+                      "Width",
+                      { min: 1, max: 15, value: brush.size },
+                      (v) => (brush.size = v),
+                      tiles,
+                    )
+                  : h("p", { className: "ms-hint" }, "Drag out the area to fill."),
+              ]),
+        ];
+      case "trees":
+        return [
+          choices(
+            [
+              { value: "plant", name: "Plant" },
+              { value: "clear", name: "Clear" },
+            ],
+            brush.clear ? "clear" : "plant",
+            (mode) => {
+              brush.clear = mode === "clear";
+              drawPanel();
+            },
+          ),
+          ...(brush.clear
+            ? []
+            : [
+                field(
+                  "Kind",
+                  select(
+                    Object.entries(WOODS).map(([value, wood]) => ({ value, name: wood.label })),
+                    brush.wood,
+                    (wood) => (brush.wood = wood as Wood),
+                  ),
+                ),
+                slider(
+                  "How thick",
+                  { min: 1, max: 5, value: brush.thick },
+                  (v) => (brush.thick = v),
+                  (v) => ["", "Sparse", "Thin", "Normal", "Thick", "Dense"][v]!,
+                ),
+              ]),
+          slider(
+            "Brush",
+            { min: 3, max: 30, value: brush.treeSize },
+            (v) => (brush.treeSize = v),
+            tiles,
+          ),
+        ];
+      case "building":
+        return buildingForm(draft, (next) => {
+          draft = next;
+          drawPanel();
+          paint();
+        });
+      case "things":
+        return [shelf()];
+      case "wall":
+        return [
+          choices(
+            [
+              { value: "wall", name: "Wall" },
+              { value: "open", name: "Open gate" },
+              { value: "shut", name: "Shut gate" },
+              { value: "fence", name: "Fence" },
+              { value: "gap", name: "Gap in a fence" },
+            ],
+            wall.mode,
+            (mode) => {
+              wall.mode = mode;
+              drawPanel();
+            },
+          ),
+          ...(wall.mode === "fence"
+            ? [
+                field(
+                  "Kind",
+                  select(
+                    FENCES.map(({ id, name }) => ({ value: id, name })),
+                    wall.fence,
+                    (id) => (wall.fence = id),
+                  ),
+                ),
+              ]
+            : []),
+          hint(
+            {
+              wall: "A stretch drawn on from another joins it.",
+              open: "Click a wall. In a side wall the gate gets a porch.",
+              shut: "Click a wall. In a side wall the gate gets a porch.",
+              fence: "Lines of the same kind that meet join up.",
+              gap: "Click the tile of a fence to leave out.",
+            }[wall.mode],
+          ),
+        ];
+      case "deck":
+        return [
+          choices(
+            [
+              { value: "deck", name: "Plank deck" },
+              { value: "rock", name: "Rock" },
+              { value: "closed", name: "Closed ground" },
+            ],
+            slab.kind,
+            (kind) => {
+              slab.kind = kind;
+              drawPanel();
+            },
+          ),
+          h(
+            "p",
+            { className: "ms-hint" },
+            {
+              deck: "People can walk on a deck, also over water.",
+              rock: "Nobody can walk over a rock. Select it afterwards to give it a cave mouth.",
+              closed:
+                "Nobody can walk here, and the game shows nothing: for the ground behind a row of buildings.",
+            }[slab.kind],
+          ),
+        ];
+      case "npcs":
+        return npcPanel();
+      case "zones":
+        return zonePanel();
+      case "ways":
+      case "pick": {
+        if (pickedNpc) return npcPanel();
+        const room = roomIn(plan);
+        if (room) return picked ? pickedInRoom(room, picked as RoomPicked) : roomPanel(room);
+        return picked ? pickedPanel(picked as Picked) : overview();
+      }
+      case "floor": {
+        const room = roomIn(plan)!;
+        return [
+          choices(
+            [
+              { value: "lay", name: "Floor" },
+              { value: "fill", name: "Wall up" },
+            ],
+            floor.lay ? "lay" : "fill",
+            (mode) => {
+              floor.lay = mode === "lay";
+              drawPanel();
+            },
+          ),
+          h(
+            "p",
+            { className: "ms-hint" },
+            "Two rooms side by side need two tiles of wall between them, and one room above another needs three. Join them with a strip of floor.",
+          ),
+          ...(floor.lay
+            ? [
+                h("p", { className: "ms-facts" }, "What to lay"),
+                select(
+                  [
+                    { value: "", name: "The room's own floor" },
+                    ...ROOM_FLOORS.filter((name) => name !== room.floor).map((name) => ({
+                      value: name,
+                      name: plain(name),
+                    })),
+                  ],
+                  floor.name === room.floor ? "" : floor.name,
+                  (name) => (floor.name = name),
+                ),
+              ]
+            : []),
+          ...finishes(room),
+        ];
+      }
+      case "rugs":
+        return [rugSwatches(rug.color, (color) => (rug.color = color))];
+      case "tables":
+        return [
+          choices(
+            [
+              { value: "bare", name: "Bare wood" },
+              { value: "cloth", name: "Tablecloth" },
+            ],
+            table.cloth ? "cloth" : "bare",
+            (kind) => {
+              table.cloth = kind === "cloth";
+              drawPanel();
+            },
+          ),
+          h("p", { className: "ms-hint" }, "Put things on it with Things: they stand on its top."),
+        ];
+      case "start":
+        return [
+          h("p", {}, `${plan.spawn.length} arrival ${plan.spawn.length === 1 ? "tile" : "tiles"}.`),
+        ];
+    }
+  }
+
+  // ---- the game's characters ----
+  /** A page of its own in a new tab: this one may hold a map that is not saved. */
+  const opens = (url: string, text: string, className = "ms-button"): HTMLElement =>
+    h("a", { href: url, target: "_blank", rel: "noopener", className }, text);
+
+  function npcPanel(): HTMLElement[] {
+    const npc = town.npcs.find(({ key }) => key === pickedNpc);
+    if (npc) {
+      const { spots, change } = npc;
+      return [
+        h("h3", {}, npc.name),
+        h(
+          "p",
+          { className: "ms-facts" },
+          `${npc.onDuty ? "On duty" : "Off duty: players don't see them"}. ${
+            spots.length ? count(spots.length, "spot", "spots") : "No spots to show"
+          }.`,
+        ),
+        h(
+          "p",
+          { className: "ms-hint" },
+          change
+            ? "What they do opens in a new tab. Come back here to see it on the map."
+            : "What they do can't be changed from here.",
+        ),
+        ...(change ? [opens(change, "Change what they do", "ms-button ms-main")] : []),
+        opens(npc.page, "Their own page"),
+        button(
+          "Everybody here",
+          () => {
+            pickedNpc = null;
+            setTool("npcs");
+          },
+          "ms-link",
+        ),
+      ];
+    }
+    const living = npcsHere();
+    return [
+      ...newNpc(),
+      h("h3", {}, inside ? "In this room" : "Outdoors"),
+      ...(living.length
+        ? living.map((one) =>
+            button(
+              one.onDuty ? one.name : `${one.name} (off duty)`,
+              () => {
+                pickedNpc = one.key;
+                npcSpot = null;
+                if (one.spots[0]) centreOn(one.spots[0]);
+                drawPanel();
+                paint();
+              },
+              "ms-link",
+            ),
+          )
+        : [h("p", { className: "ms-hint" }, "Nobody yet.")]),
+    ];
+  }
+
+  function newNpc(): HTMLElement[] {
+    const hint = (text: string) => [h("p", { className: "ms-hint" }, text)];
+    if (!town.add) return hint("Only GMs can add NPCs.");
+    const path = town.places[inside];
+    // They are put on the ground the game has, so that has to be this ground.
+    if (!path || plan !== shown) {
+      return hint(
+        "NPCs live on the map as it is in the game. Put this one in the game first, then add them.",
+      );
+    }
+    if (!npcSpot) return hint("Click the spot where somebody new should stand.");
+    if (shutIn(inside)(npcSpot.x, npcSpot.y)) return hint("Nobody can stand there. Pick another.");
+    const by = gameOffset(plan, inside);
+    const at = `${npcSpot.x + by.x},${npcSpot.y + by.y}`;
+    return [
+      opens(
+        `${town.add}?${new URLSearchParams({ room: path, at })}`,
+        "Add an NPC here",
+        "ms-button ms-main",
+      ),
+      ...hint("Opens in a new tab, with this spot filled in."),
+    ];
+  }
+
+  /** Ask the game who is about. What was known stays if it does not answer. */
+  async function meet(): Promise<void> {
+    if (!config.npcs) return;
+    try {
+      const response = await fetch(config.npcs);
+      if (!response.ok) return;
+      town = (await response.json()) as MapNpcs;
+    } catch {
+      return;
+    }
+    // Whoever was just added stands where they were put: show them.
+    const added = npcSpot && npcsHere().find(({ spots: [home] }) => home && isAt(home, npcSpot!));
+    if (added) {
+      pickedNpc = added.key;
+      npcSpot = null;
+    }
+    settle();
+    if (tool === "npcs" || pickedNpc) drawPanel();
+  }
+
+  const count = (n: number, one: string, many: string): string => `${n} ${n === 1 ? one : many}`;
+  const tiles = (n: number): string => count(n, "tile", "tiles");
+
+  /** Nothing selected: the map itself. */
+  function overview(): HTMLElement[] {
+    const name = h("input", { type: "text", value: plan.name, maxLength: 60 });
+    name.addEventListener("change", () => edit({ ...plan, name: name.value.trim() }));
+    const about = h("textarea", { value: plan.description, rows: 4, maxLength: 400 });
+    about.addEventListener("change", () => edit({ ...plan, description: about.value.trim() }));
+    return [
+      field("Name", name),
+      field("What players are told about it", about),
+      h("p", { className: "ms-facts" }, `${plan.width} by ${plan.height} tiles`),
+      h(
+        "p",
+        { className: "ms-facts" },
+        [
+          count(plan.buildings.length, "building", "buildings"),
+          count(plan.pieces.length, "tree or thing", "trees and things"),
+          count(plan.areas.filter((area) => area.exit).length, "way out", "ways out"),
+        ].join(", "),
+      ),
+      h("h3", {}, "Rooms inside"),
+      ...(plan.rooms.length
+        ? plan.rooms.map((room) => button(room.name, () => goTo(room.key), "ms-link"))
+        : [h("p", { className: "ms-hint" }, "Select a building with a door to give it one.")]),
+      button("New room", () => newRoom()),
+    ];
+  }
+
+  // ---- rooms ----
+  /** Where on its sheet the plain middle of a painted floor or rug is. */
+  function wangArt(pack: TilesetPack, set: string, color: number): SwatchArt {
+    const tile = pack.wangSets
+      .find((candidate) => candidate.name === set)!
+      .tiles.find(({ wangId }) => [1, 3, 5, 7].every((corner) => wangId[corner] === color))!;
+    return {
+      sheet: pack.name,
+      x: tile.tileId % pack.columns,
+      y: Math.floor(tile.tileId / pack.columns),
+    };
+  }
+  const floorArt = (name: string): SwatchArt => {
+    if (name === BOARDS) return { sheet: PACK_LPCT_FLOORS.pack.name, x: 6, y: 38 };
+    const { wangSet, color } = floorMaterial(name);
+    return wangArt(PACK_LPCT_BRICKS.pack, wangSet, color);
+  };
+
+  /** A grid of pictures to pick one from. */
+  function swatches<T extends string | number>(
+    options: readonly { value: T; name: string; art: SwatchArt }[],
+    value: T,
+    change: (value: T) => void,
+  ): HTMLElement {
+    const grid = h("div", { className: "ms-shelf ms-swatches" });
+    for (const option of options) {
+      const el = h("button", { type: "button", title: option.name });
+      el.setAttribute("aria-label", option.name);
+      el.setAttribute("aria-pressed", String(option.value === value));
+      const tile = h("canvas", { width: TILE, height: TILE });
+      void view.sheet(option.art.sheet).then((sheet) => {
+        const pitch = TILE + 2 * (config.gutter ?? 0);
+        const from = (at: number) => at * pitch + (config.gutter ?? 0);
+        tile
+          .getContext("2d")!
+          .drawImage(sheet, from(option.art.x), from(option.art.y), TILE, TILE, 0, 0, TILE, TILE);
+      });
+      el.append(tile);
+      el.addEventListener("click", () => {
+        grid
+          .querySelectorAll("[aria-pressed=true]")
+          .forEach((b) => b.setAttribute("aria-pressed", "false"));
+        el.setAttribute("aria-pressed", "true");
+        change(option.value);
+      });
+      grid.append(el);
+    }
+    return grid;
+  }
+
+  /** The game's own pictures of ground, to pick one from. */
+  function groundPictures(): HTMLElement[] {
+    const grid = h("div", { className: "ms-shelf" });
+    for (const [name, art] of Object.entries(gameGrounds())) {
+      const el = h("button", { type: "button", title: plain(name) }, artCanvas(art, 60));
+      el.setAttribute("aria-label", plain(name));
+      el.setAttribute("aria-pressed", String(name === brush.picture));
+      el.addEventListener("click", () => {
+        brush.picture = name;
+        drawPanel();
+      });
+      grid.append(el);
+    }
+    return [
+      hint("Click to put it down, or drag to fill an area with it."),
+      grid,
+      hint(
+        "It only shows. The ground painted under it says where the water is, and Closed ground where nobody walks.",
+      ),
+    ];
+  }
+
+  /** The path or the paving to lay over the ground, or to take up. */
+  function overlayFields(layer: Overlay): HTMLElement[] {
+    const { pack, names } = OVERLAYS[layer];
+    const { colors } = pack.wangSets.find(({ name }) => name === OVERLAY_SET)!;
+    return [
+      choices(
+        [
+          { value: "lay", name: "Lay" },
+          { value: "lift", name: "Take up" },
+        ],
+        brush.lift ? "lift" : "lay",
+        (mode) => {
+          brush.lift = mode === "lift";
+          drawPanel();
+        },
+      ),
+      ...(brush.lift
+        ? []
+        : [
+            swatches(
+              names.map((name) => ({
+                value: name,
+                name: plain(name),
+                art: wangArt(pack, OVERLAY_SET, colors.indexOf(name) + 1),
+              })),
+              brush[layer],
+              (name) => (brush[layer] = name),
+            ),
+          ]),
+    ];
+  }
+
+  const rugSwatches = (value: number, change: (color: number) => void): HTMLElement =>
+    swatches(
+      Array.from({ length: ROOM_RUGS }, (_, i) => ({
+        value: i + 1,
+        name: `Rug ${i + 1}`,
+        art: wangArt(PACK_LPCT_FLOORS.pack, "Rugs", i + 1),
+      })),
+      value,
+      change,
+    );
+
+  /** What a room's walls and floor are made of. */
+  function finishes(room: RoomPlan): HTMLElement[] {
+    return [
+      h("p", { className: "ms-facts" }, "Walls"),
+      swatches(
+        ROOM_WALLS.map(({ id, displayName, wallsColor }) => ({
+          value: id,
+          name: displayName,
+          art: wangArt(PACK_LPCT_WALLS.pack, "Walls", wallsColor),
+        })),
+        room.walls,
+        (walls) => edit(inRoom((now) => ({ ...now, walls }))),
+      ),
+      h("p", { className: "ms-facts" }, "Floor"),
+      swatches(
+        ROOM_FLOORS.map((name) => ({ value: name, name: plain(name), art: floorArt(name) })),
+        room.floor,
+        (next) => edit(inRoom((now) => ({ ...now, floor: next }))),
+      ),
+    ];
+  }
+
+  function sized(value: number, limit: { min: number; max: number }): HTMLInputElement {
+    return h("input", {
+      type: "number",
+      min: String(limit.min),
+      max: String(limit.max),
+      value: String(value),
+      required: true,
+    });
+  }
+
+  /** Nothing selected in a room: the room itself. */
+  function roomPanel(room: RoomPlan): HTMLElement[] {
+    const name = h("input", { type: "text", value: room.name, maxLength: 80 });
+    name.addEventListener("change", () => {
+      const next = name.value.trim();
+      if (next) edit(inRoom((now) => ({ ...now, name: next })));
+      else name.value = room.name;
+    });
+    const about = h("textarea", { value: room.description, rows: 3, maxLength: 400 });
+    about.addEventListener("change", () =>
+      edit(inRoom((now) => ({ ...now, description: about.value.trim() }))),
+    );
+    const [across, down] = [sized(room.width, ROOM_SIZE), sized(room.height, ROOM_SIZE)];
+    const resize = () => {
+      if (!across.checkValidity() || !down.checkValidity()) {
+        say(`A room is ${ROOM_SIZE.min} to ${ROOM_SIZE.max} tiles each way.`, true);
+      } else {
+        const next = resizeRoom(roomIn(plan)!, Number(across.value), Number(down.value));
+        if (!next) say("Something stands where the room would end. Move it first.", true);
+        else if (edit(inRoom(() => next))) fit();
+      }
+      drawPanel();
+    };
+    across.addEventListener("change", resize);
+    down.addEventListener("change", resize);
+    return [
+      field("Name", name),
+      field("What players are told about it", about),
+      h("div", { className: "ms-pair" }, field("Tiles across", across), field("Tiles down", down)),
+      ...finishes(room),
+      ...(room.areas.some(({ claim }) => claim)
+        ? [
+            field(
+              "What players can claim here",
+              select(
+                [
+                  { value: "home", name: "A home" },
+                  { value: "shop", name: "A shop" },
+                ],
+                room.plot ?? "home",
+                (plot) => edit(inRoom((now) => ({ ...now, plot: plot as "home" | "shop" }))),
+              ),
+            ),
+          ]
+        : []),
+      button(
+        "Remove this room",
+        () => {
+          const next = removeRoom(plan, room.key);
+          goTo(OUTDOORS);
+          edit(next);
+          drawPanel();
+        },
+        "ms-button ms-danger",
+      ),
+    ];
+  }
+
+  function pickedInRoom(room: RoomPlan, what: RoomPicked): HTMLElement[] {
+    const remove = removeButton(what);
+    switch (what.kind) {
+      case "piece":
+        return [...piecePanel(room.pieces[what.index]!), remove];
+      case "area":
+        return [...areaForm(what.index), remove];
+      case "rug":
+        return [
+          rugSwatches(room.rugs[what.index]!.color, (color) =>
+            edit(
+              inRoom((now) => ({
+                ...now,
+                rugs: now.rugs.map((one, i) => (i === what.index ? { ...one, color } : one)),
+              })),
+            ),
+          ),
+          remove,
+        ];
+      case "table":
+        return [h("p", {}, "Table. What stands on it goes where it goes."), remove];
+      case "door": {
+        const { door } = room;
+        const change = (next: RoomPlan["door"]) => {
+          edit(inRoom((now) => ({ ...now, door: next })));
+          drawPanel();
+        };
+        const { exit, ...bare } = door;
+        const { stairs, ...flat } = door;
+        return [
+          h("p", {}, "The room's own door. Drag it along the wall."),
+          slider(
+            "Width",
+            { min: 1, max: 4, value: door.w },
+            (w) => {
+              const x = Math.min(door.x, room.width - 1 - w);
+              edit(inRoom((now) => ({ ...now, door: { ...flat, x, w } })));
+            },
+            tiles,
+            drawPanel,
+          ),
+          choices(
+            [
+              { value: "own", name: "Out by its building" },
+              { value: "other", name: "Somewhere else" },
+            ],
+            exit ? "other" : "own",
+            (kind) => change(kind === "own" ? bare : { ...bare, exit: { url: "" } }),
+          ),
+          ...(door.w === 2
+            ? [
+                tick("Stairs up, not a doormat", Boolean(stairs), (on) =>
+                  change(on ? { ...flat, stairs: true } : flat),
+                ),
+              ]
+            : []),
+          ...(exit ? wayFields(exit, (next) => change({ ...bare, exit: next })) : []),
+        ];
+      }
+    }
+  }
+
+  function newRoom(door?: PlanRect): void {
+    if (plan.rooms.length >= MAX_ROOMS) {
+      say(`A map has at most ${MAX_ROOMS} rooms.`, true);
+      return;
+    }
+    const name = h("input", { type: "text", value: "", maxLength: 80, required: true });
+    const [across, down] = [sized(18, ROOM_SIZE), sized(12, ROOM_SIZE)];
+    const look = select(LOOKS, LOOKS[0].value, () => {});
+    ask(
+      "New room",
+      [
+        field("Name", name),
+        field("Tiles across", across),
+        field("Tiles down", down),
+        field("Built of", look),
+        h(
+          "p",
+          { className: "ms-hint" },
+          door
+            ? "Players walk in by the building's door, and come out in front of it."
+            : "Draw a way out somewhere that leads here, or nobody can get in.",
+        ),
+      ],
+      () => {
+        const { walls, floor: floorName } = LOOKS.find(({ value }) => value === look.value)!;
+        const room = blankRoom({
+          key: freeRoomKey(plan, name.value),
+          name: name.value.trim(),
+          width: Number(across.value),
+          height: Number(down.value),
+          walls,
+          floor: floorName,
+          doorWidth: door?.w ?? 2,
+        });
+        if (edit(addRoom(plan, room, door))) goTo(room.key);
+      },
+    );
+  }
+
+  const removeButton = (what: Picked | RoomPicked): HTMLButtonElement =>
+    button(
+      "Remove",
+      () => {
+        edit(removed(what));
+        picked = null;
+        drawPanel();
+        paint();
+      },
+      "ms-button ms-danger",
+    );
+
+  /** The gate hung last, with the tall posts it had. */
+  const withPosts = (next: MapPlan): MapPlan => ({
+    ...next,
+    wall: {
+      ...next.wall,
+      gates: next.wall.gates.map((gate, i, all) =>
+        i === all.length - 1 ? { ...gate, posts: true } : gate,
+      ),
+    },
+  });
+
+  function changePiece(piece: PlanPiece, next: PlanPiece): void {
+    edit(amend({ pieces: here().pieces.map((one) => (one === piece ? next : one)) }));
+    drawPanel();
+  }
+
+  /** Outdoors a thing can stand on, under or against another. */
+  function standingOf(piece: PlanPiece): HTMLElement[] {
+    if (inside || (piece.anchor !== undefined && !piece.on)) return [];
+    if (!piece.on && !standWith(plan, piece)) return [];
+    return [
+      tick("Stands on or under what is here", Boolean(piece.on), () =>
+        changePiece(piece, standWith(plan, piece)!),
+      ),
+    ];
+  }
+
+  /** Small things on others, and what hangs on a wall, are never in the way. */
+  function passable(piece: PlanPiece): HTMLElement[] {
+    const { class: kind, h: tall } = PIECES[piece.prefab]!;
+    const flat = kind === "ground-decal" || (piece.on ? inside || tall === 1 : false);
+    if (flat || (piece.anchor !== undefined && !piece.on)) return [];
+    const { walk, ...solid } = piece;
+    return [
+      tick("People can walk through it", Boolean(walk), (on) =>
+        changePiece(piece, on ? { ...solid, walk: true } : solid),
+      ),
+    ];
+  }
+
+  const piecePanel = (piece: PlanPiece): HTMLElement[] => [
+    h("div", { className: "ms-picture" }, picture(piece.prefab, 96)),
+    h("p", {}, plain(piece.prefab)),
+    ...standingOf(piece),
+    ...passable(piece),
+    button("Place another like it", () => {
+      things.prefab = piece.prefab;
+      setTool("things");
+    }),
+  ];
+
+  /** A house's doors: the rooms behind them, and a room for one without. */
+  function insideOf(house: House): HTMLElement[] {
+    const rooms = doorsOfBuilding(plan, house).flatMap(({ way }) => {
+      const key = way?.exit && placeOf(way.exit.url);
+      return plan.rooms.filter((room) => room.key === key);
+    });
+    const free = freeDoor(plan, house);
+    return [
+      ...rooms.map((room) => button(`Go inside: ${room.name}`, () => goTo(room.key))),
+      ...(free ? [button("Make a room inside", () => newRoom(free))] : []),
+    ];
+  }
+
+  function pickedPanel(what: Picked): HTMLElement[] {
+    const remove = removeButton(what);
+    switch (what.kind) {
+      case "building": {
+        const now = plan.buildings[what.index]!;
+        return [
+          ...(trial ? [] : insideOf(now)),
+          ...buildingForm(now, (next) => {
+            const reason = buildingRefusal(next, what.index);
+            if (reason) say(sentence(reason), true);
+            else {
+              message = null;
+              edit({
+                ...plan,
+                buildings: plan.buildings.map((b, i) => (i === what.index ? next : b)),
+              });
+              drawStatus();
+            }
+            drawPanel();
+          }),
+          button("Place another like it", () => {
+            draft = now;
+            setTool("building");
+          }),
+          remove,
+        ];
+      }
+      case "piece":
+        return [
+          ...(trial ? [] : insideOf(plan.pieces[what.index]!)),
+          ...piecePanel(plan.pieces[what.index]!),
+          remove,
+        ];
+      case "area":
+        return [...areaForm(what.index), remove];
+      case "gate": {
+        const gate = plan.wall.gates[what.index]!;
+        return [
+          h("p", {}, gate.open ? "Open gate" : "Shut gate"),
+          tick("Tall posts beside it", Boolean(gate.posts), (on) => {
+            const { posts: _was, ...plainGate } = gate;
+            const next = on ? { ...plainGate, posts: true } : plainGate;
+            edit({ ...plan, wall: { ...plan.wall, gates: swapped(plan.wall.gates, what, next) } });
+            drawPanel();
+          }),
+          button(gate.open ? "Shut it" : "Open it", () => {
+            const bare = removePicked(plan, what);
+            const turned = hangGate(bare, { x: gate.x + 2, y: gate.y }, !gate.open);
+            const next = turned && gate.posts ? withPosts(turned) : turned;
+            if (!next) say("There is no room for it to stand open here.", true);
+            else {
+              edit(next);
+              picked = null;
+              drawPanel();
+            }
+          }),
+          remove,
+        ];
+      }
+      case "sideGate": {
+        const { sideGates = [] } = plan.wall;
+        const gate = sideGates[what.index]!;
+        const next = { ...gate, open: !gate.open };
+        return [
+          h("p", {}, gate.open ? "Open gate" : "Shut gate"),
+          button(gate.open ? "Shut it" : "Open it", () => {
+            edit({ ...plan, wall: { ...plan.wall, sideGates: swapped(sideGates, what, next) } });
+            drawPanel();
+          }),
+          button("Turn its porch round", () => {
+            const turned = turnSideGate(plan, what.index);
+            if (turned) edit(turned);
+            else say("There is no room for its porch on that side.", true);
+          }),
+          remove,
+        ];
+      }
+      case "fence": {
+        const { fences = [] } = plan;
+        const fence = fences[what.index]!;
+        return [
+          field(
+            "Kind",
+            select(
+              FENCES.map(({ id, name }) => ({ value: id, name })),
+              fence.kind,
+              (kind) => edit({ ...plan, fences: swapped(fences, what, { ...fence, kind }) }),
+            ),
+          ),
+          remove,
+        ];
+      }
+      case "rock": {
+        const rock = plan.rocks[what.index]!;
+        return [
+          h("p", {}, "Rock"),
+          button(rock.mouth === undefined ? "Give it a cave mouth" : "Close the cave mouth", () => {
+            const { mouth, ...solid } = rock;
+            const next =
+              mouth === undefined ? { ...rock, mouth: rock.x + Math.floor(rock.w / 2) - 1 } : solid;
+            edit({ ...plan, rocks: plan.rocks.map((r, i) => (i === what.index ? next : r)) });
+            drawPanel();
+          }),
+          remove,
+        ];
+      }
+      default: {
+        const names = {
+          closed: "Ground nobody can walk on",
+          deck: "Plank deck",
+          picture: "Picture of ground",
+          run: "Wall",
+          side: "Wall",
+          spawn: "Arrival tile",
+        };
+        return [h("p", {}, names[what.kind as keyof typeof names]), remove];
+      }
+    }
+  }
+
+  const swapped = <T>(list: readonly T[], { index }: Picked, next: T): T[] =>
+    list.map((one, i) => (i === index ? next : one));
+
+  function areaForm(index: number): HTMLElement[] {
+    const { areas } = here();
+    const area = areas[index]!;
+    const change = (next: typeof area) => {
+      const changed = amend({
+        areas: areas.map((a, i) => (i === index ? next : a)),
+        // A home, until its room says it is a shop.
+        ...(next.claim && !roomIn(plan)?.plot ? { plot: "home" as const } : {}),
+      });
+      edit(hideAddresses(changed, new Set(config.roomsInGame), randomName));
+      drawPanel();
+    };
+    const name = h("input", { type: "text", value: area.name, maxLength: 80 });
+    name.addEventListener("change", () => {
+      const next = name.value.trim();
+      if (!next) return;
+      if (areas.some((a, i) => i !== index && a.name === next)) {
+        say("Another spot here has that name.", true);
+      } else change({ ...area, name: next });
+    });
+    const heard = soundOf(area);
+    if (isUnnamed(area)) {
+      const known = zoneOf(area);
+      const turnInto = (next: Zone | undefined, nextSound: AreaSound | undefined) => {
+        if (!next && !nextSound) {
+          say("Pick a sound first, or remove it.", true);
+          return drawPanel();
+        }
+        const isTaken =
+          next?.names.length === 1 &&
+          next !== known &&
+          areas.some(({ name }) => name === next.names[0]);
+        const drawn = isTaken ? null : drawZone(areas, next, nextSound, area, index);
+        if (!drawn) {
+          say(
+            isTaken ? `There is a ${next.label.toLowerCase()} here already.` : tooMany(next!),
+            true,
+          );
+          return drawPanel();
+        }
+        message = null;
+        edit(amend({ areas: drawn.areas }));
+        picked = { kind: "area", index: drawn.index };
+        drawPanel();
+        drawStatus();
+      };
+      return [
+        ...zoneTiles(known, (next) => turnInto(next, heard)),
+        ...(known ? [h("p", { className: "ms-about" }, known.about)] : []),
+        soundField(heard, (next) => turnInto(known, next)),
+        button("Draw it again", () => {
+          zone = known;
+          sound = heard;
+          setTool("zones");
+          picked = null;
+          redrawing = index;
+          drawPanel();
+          say(`Drag out where ${areaTitle(area)} should be.`);
+        }),
+      ];
+    }
+    const { exit, arrive, claim, lock, touch, ...bare } = area;
+    const { sound: _, ...silent } = bare;
+    const kind = exit
+      ? "exit"
+      : lock
+        ? "door"
+        : touch
+          ? "touch"
+          : claim
+            ? "claim"
+            : arrive
+              ? "arrive"
+              : "name";
+    const kinds: Record<typeof kind, () => typeof area> = {
+      exit: () => ({ ...silent, exit: { url: "" } }),
+      door: () => ({ ...silent, lock: newLock(randomName(), "Door") }),
+      touch: () => ({ ...silent, touch: "panel" }),
+      arrive: () => ({ ...silent, arrive: true }),
+      claim: () => ({ ...silent, claim: true }),
+      name: () => bare,
+    };
+    const kept = lock ? { lock } : {};
+    return [
+      choices(
+        [
+          { value: "exit", name: "Leads out" },
+          { value: "door", name: "Door here" },
+          { value: "arrive", name: "Arrival spot" },
+          { value: "name", name: "Just a name" },
+          ...(inside ? [{ value: "claim" as const, name: "Players can claim it" }] : []),
+          // Only a hidden door has use for these.
+          ...(touch || hasHiddenWay(here())
+            ? [{ value: "touch" as const, name: "Can be touched" }]
+            : []),
+        ],
+        kind,
+        (next) => {
+          if (next !== kind) change(kinds[next]());
+        },
+      ),
+      // A locked door goes by the name players know it by, asked for below.
+      ...(lock && !lock.hidden ? [] : [field("Its name", name)]),
+      ...(exit
+        ? [
+            ...wayFields(exit, (to) => change({ ...bare, ...kept, exit: to })),
+            ...(exit.url ? lockFields(index, change) : []),
+          ]
+        : kind === "door"
+          ? [
+              hint("It stands in a doorway of this place. Draw it from wall to wall."),
+              ...lockFields(index, change),
+            ]
+          : kind === "touch"
+            ? touchFields(area, change)
+            : [
+                hint(
+                  {
+                    arrive: "Players coming back through a door that names this spot stand here.",
+                    claim:
+                      "Whoever claims it first can furnish it as their own. Draw it over the floor of one home or shop.",
+                    name: "Players see its name when they step on it. NPCs can watch it.",
+                  }[kind as "arrive" | "claim" | "name"],
+                ),
+                ...(kind === "name"
+                  ? [
+                      soundField(heard, (next) =>
+                        change(next ? { ...silent, sound: next.id } : silent),
+                      ),
+                    ]
+                  : []),
+              ]),
+    ];
+  }
+
+  /** What a spot is to the hidden door of this place. */
+  function touchFields(area: PlanArea, change: (next: PlanArea) => void): HTMLElement[] {
+    const lamp = lampBy(here(), area);
+    return [
+      choices(
+        [
+          { value: "panel", name: "A panel" },
+          { value: "lit", name: "A light to leave burning" },
+          { value: "out", name: "A light to put out" },
+        ],
+        area.touch!,
+        (touch) => change({ ...area, touch }),
+      ),
+      hint(
+        area.touch === "panel"
+          ? "It reads the same as the hidden door's own panel, and nothing comes of it."
+          : lamp
+            ? `Its light: ${plain(lamp.prefab).toLowerCase()}. Players can put it out here and light it again.`
+            : "Put this spot right by a lamp, a candle or a fire.",
+      ),
+    ];
+  }
+
+  /** The lock on a way out, or of a door in a doorway: who it opens for, and how it shuts. */
+  function lockFields(index: number, change: (next: PlanArea) => void): HTMLElement[] {
+    const area = here().areas[index]!;
+    const { exit, lock, ...bare } = area;
+    const target = exit && placeOf(exit.url);
+    const room = plan.rooms.find(({ key }) => key === target);
+    if (exit && target === OUTDOORS) return [];
+    const setLocked = tick("Locked", Boolean(lock), (on) =>
+      change({
+        ...bare,
+        ...(exit ? { exit } : {}),
+        ...(on ? { lock: newLock(randomName(), room?.name ?? "Door") } : {}),
+      }),
+    );
+    if (!lock) return [setLocked];
+    const set = (next: Partial<PlanLock>) => change({ ...area, lock: { ...lock, ...next } });
+    const without = (part: "shutsAfter" | "locksInside" | "sound" | "hidden") => {
+      const { [part]: _gone, ...rest } = lock;
+      change({ ...area, lock: rest });
+    };
+    const called = h("input", { type: "text", value: lock.name, maxLength: 80 });
+    called.addEventListener("change", () => {
+      if (called.value.trim()) set({ name: called.value.trim() });
+    });
+    const shuts = SHUTS_AFTER.map((seconds) => ({
+      value: String(seconds),
+      name:
+        seconds < 60
+          ? `After ${seconds} seconds`
+          : `After ${count(seconds / 60, "minute", "minutes")}`,
+    }));
+    return [
+      ...(exit ? [setLocked] : []),
+      field(lock.hidden ? "What staff call it" : "What players see it called", called),
+      ...openerFields(lock, set),
+      hint(
+        config.doorsPage && !(lock.hidden && !lock.opensFor.length)
+          ? "Staff always get through. Keys and guest lists are on the Doors page once the map is in the game."
+          : "Staff always get through.",
+      ),
+      ...(config.doorsPage
+        ? [h("a", { href: config.doorsPage, className: "ms-link" }, "Doors")]
+        : []),
+      ...(exit && !lock.hidden
+        ? []
+        : [
+            field(
+              "Shuts by itself",
+              select(
+                [...(lock.hidden ? [] : [{ value: "", name: "Never" }]), ...shuts],
+                String(lock.shutsAfter ?? ""),
+                (value) => (value ? set({ shutsAfter: Number(value) }) : without("shutsAfter")),
+              ),
+            ),
+          ]),
+      ...(lock.hidden
+        ? []
+        : [
+            field(
+              "Sounds like",
+              select(DOOR_SOUNDS, lock.sound ?? "wood", (value) => {
+                const sound = doorSoundOf(value);
+                if (!sound || sound === "wood") without("sound");
+                else set({ sound });
+              }),
+            ),
+          ]),
+      ...(exit
+        ? [
+            tick("Hidden: nothing tells players it is there", Boolean(lock.hidden), (on) => {
+              if (!on) without("hidden");
+              else if (edit(hideWay(plan, inside, index))) drawPanel();
+            }),
+            ...(lock.hidden ? hiddenFields(lock.hidden, (hidden) => set({ hidden })) : []),
+          ]
+        : [
+            tick("Locked from the inside too, like a cell", Boolean(lock.locksInside), (on) =>
+              on ? set({ locksInside: true }) : without("locksInside"),
+            ),
+          ]),
+      ...(room && !room.address
+        ? [
+            hint(
+              "This room was in the game before it was locked, so its address may be known. For a real secret, make a new room.",
+            ),
+          ]
+        : []),
+    ];
+  }
+
+  function openerFields(lock: PlanLock, set: (next: Partial<PlanLock>) => void): HTMLElement[] {
+    const groups = config.openers ?? [];
+    const names = new Map(groups.flatMap(({ options }) => options.map((o) => [o.value, o.label])));
+    const chosen = lock.opensFor.map(openerValue);
+    const add = h("select", {}, h("option", { value: "" }, "Add who it opens for"));
+    for (const { label, options } of groups) {
+      const group = h("optgroup", { label });
+      for (const option of options) {
+        if (!chosen.includes(option.value)) {
+          group.append(h("option", { value: option.value }, option.label));
+        }
+      }
+      add.append(group);
+    }
+    add.addEventListener("change", () => {
+      if (add.value) set({ opensFor: [...lock.opensFor, openerOf(add.value)] });
+    });
+    return [
+      h("h3", {}, "Opens for"),
+      ...(chosen.length
+        ? chosen.map((value, i) => {
+            const name = names.get(value) ?? lock.opensFor[i]!.value;
+            const off = button("Remove", () =>
+              set({ opensFor: lock.opensFor.filter((_, at) => at !== i) }),
+            );
+            off.setAttribute("aria-label", `Remove ${name}`);
+            return h("div", { className: "ms-row" }, h("span", {}, name), off);
+          })
+        : [
+            hint(
+              lock.hidden
+                ? "Anybody who works it out. Add somebody below to keep it for them."
+                : "Only those with a key or on its guest list.",
+            ),
+          ]),
+      ...(groups.length ? [field("Anyone who has one of these", add)] : []),
+    ];
+  }
+
+  function hiddenFields(hidden: HiddenWay, set: (next: HiddenWay) => void): HTMLElement[] {
+    const reads = h("textarea", { value: hidden.panelText, rows: 2, maxLength: 200 });
+    reads.addEventListener("change", () => set({ ...hidden, panelText: reads.value.trim() }));
+    const { areas } = here();
+    const marked = (touch: PlanArea["touch"]) =>
+      areas.filter((area) => area.touch === touch).length;
+    return [
+      field("What every panel says", reads),
+      slider(
+        "Touches in a row",
+        { min: TOUCHES.min, max: TOUCHES.max, value: hidden.touches },
+        () => {},
+        String,
+        (touches) => set({ ...hidden, touches }),
+      ),
+      button(
+        showingWall
+          ? "Now drag over the wall"
+          : hidden.opening
+            ? "Show another wall that opens"
+            : "Show the wall that opens",
+        () => {
+          showingWall = !showingWall;
+          drawPanel();
+        },
+      ),
+      h(
+        "p",
+        { className: "ms-facts" },
+        [
+          count(marked("lit"), "light to leave burning", "lights to leave burning"),
+          count(marked("out"), "light to put out", "lights to put out"),
+          count(marked("panel"), "other panel", "other panels"),
+        ].join(", "),
+      ),
+      hint(
+        "Players see the name of any spot they step on, so name this one like the other panels. Draw a spot by each light and panel and pick Can be touched.",
+      ),
+    ];
+  }
+
+  /** Where a way out leads, and the spot there it comes out at. */
+  function wayFields(way: PlanWay, change: (next: PlanWay) => void): HTMLElement[] {
+    const own = [
+      ...(inside ? [{ value: placeUrl(OUTDOORS), name: `${plan.name}, outdoors` }] : []),
+      ...plan.rooms
+        .filter((room) => room.key !== inside)
+        .map((room) => ({ value: placeUrl(room.key), name: room.name })),
+    ];
+    const maps = config.rooms.map((room) => ({ value: room.url, name: room.name }));
+    const known = [...own, ...maps].some(({ value }) => value === way.url);
+    const key = placeOf(way.url);
+    const place = key === OUTDOORS ? plan : plan.rooms.find((room) => room.key === key);
+    const usual = place === plan ? "Where everyone arrives" : "Its door";
+    const spots = place?.areas.filter((spot) => spot.arrive).map((spot) => spot.name) ?? [];
+    if (way.to && !spots.includes(way.to)) spots.push(way.to);
+    const typed = h("input", {
+      type: "text",
+      value: way.to ?? "",
+      maxLength: 80,
+      placeholder: "Its usual one",
+    });
+    const land = (to: string) => change({ url: way.url, ...(to ? { to } : {}) });
+    typed.addEventListener("change", () => land(typed.value.trim()));
+    return [
+      field(
+        "Where it leads",
+        select(
+          [
+            { value: "", name: "Pick a place" },
+            ...(way.url && !known ? [{ value: way.url, name: way.url }] : []),
+            ...own,
+            ...maps,
+          ],
+          way.url,
+          (url) => change({ url }),
+        ),
+      ),
+      ...(way.url
+        ? [
+            field(
+              "Arrival spot there",
+              place
+                ? select(
+                    [
+                      { value: "", name: usual },
+                      ...spots.map((spot) => ({ value: spot, name: spot })),
+                    ],
+                    way.to ?? "",
+                    land,
+                  )
+                : typed,
+            ),
+          ]
+        : []),
+    ];
+  }
+
+  function buildingForm(
+    record: BuildingRecord,
+    change: (next: BuildingRecord) => void,
+  ): HTMLElement[] {
+    const named = (list: readonly { id: string; name: string }[]) =>
+      list.map((item) => ({ value: item.id, name: item.name }));
+    const kinds: Record<BuildingRecord["kind"], () => BuildingRecord> = {
+      timber: () => ({
+        ...bare,
+        kind: "timber",
+        width: 6,
+        depth: 1,
+        roofRecipe: "steep-porch",
+        roofFamily: TIMBER_ROOF_FAMILIES[0]!.id,
+        floors: [{ family: TIMBER_WALL_FAMILIES[0]!.id }],
+        door: { prefab: "DOOR_BOARD_BROWN", col: 2 },
+        windows: { prefab: "WINDOW_LIT_A" },
+      }),
+      banded: () => ({
+        ...bare,
+        kind: "banded",
+        width: 7,
+        depth: 2,
+        roofRecipe: "long-ridge",
+        roofFamily: ROOF_FAMILIES[0]!.id,
+        floors: [{ family: WALL_VICTORIAN.families[0]!.id }],
+        door: { prefab: "DOOR_BOARD_BROWN", col: 3 },
+        windows: { prefab: "WINDOW_LIT_A" },
+      }),
+      mansard: () => ({
+        ...bare,
+        kind: "mansard",
+        width: 8,
+        depth: 2,
+        roofFamily: MANSARD_FAMILIES[0]!.id,
+        floors: [{ family: WALL_VICTORIAN.families[0]!.id }],
+        door: { prefab: "DOOR_BOARD_BROWN", col: 3 },
+        windows: { prefab: "WINDOW_LIT_A" },
+      }),
+    };
+    const bare = { x: record.x, y: record.y };
+    const doors = buildingDoorPrefabs();
+    const panes = buildingWindowPrefabs();
+    const signs = buildingSignPrefabs();
+    const fits = (list: FacadePiece[], hung: "door" | "windows") =>
+      list.filter(
+        (item) =>
+          !(item.brickOnly && record.kind === "timber") &&
+          !facadeFitError(
+            record,
+            hung === "door" ? { w: item.w, h: item.h } : undefined,
+            hung === "windows" ? { w: item.w, h: item.h } : undefined,
+          ),
+      );
+    const least = minBuildingWidth(record.kind, record.roofRecipe);
+    const width = (value: number): BuildingRecord => {
+      const next = { ...record, width: value };
+      const doorWidth = record.door ? (PIECES[record.door.prefab]?.w ?? 1) : 0;
+      return record.door && record.door.col + doorWidth > value
+        ? { ...next, door: { ...record.door, col: Math.max(0, value - doorWidth) } }
+        : next;
+    };
+    const even =
+      record.kind === "timber" &&
+      Boolean(
+        validateBuildingRecord({ ...record, width: least + 1, door: undefined } as BuildingRecord),
+      );
+    const recipeOptions =
+      record.kind === "timber"
+        ? named(Object.values(TIMBER_RECIPES))
+        : named(ROOF_RECIPES.filter((r) => !r.experimental));
+    const roofs =
+      record.kind === "timber"
+        ? TIMBER_ROOF_FAMILIES
+        : record.kind === "mansard"
+          ? MANSARD_FAMILIES
+          : ROOF_FAMILIES;
+    const walls = record.kind === "timber" ? TIMBER_WALL_FAMILIES : WALL_VICTORIAN.families;
+    return [
+      choices(
+        [
+          { value: "timber", name: "Cabin or hall" },
+          { value: "banded", name: "Brick" },
+          { value: "mansard", name: "Mansard" },
+        ],
+        record.kind,
+        (kind) => kind !== record.kind && change(kinds[kind]()),
+      ),
+      ...(record.kind === "mansard"
+        ? []
+        : [
+            field(
+              "Shape",
+              select(recipeOptions, record.roofRecipe ?? "", (roofRecipe) => {
+                const floor = minBuildingWidth(record.kind, roofRecipe);
+                const next = { ...record, roofRecipe, width: Math.max(record.width, floor) };
+                if (validateBuildingRecord(next)) next.width += 1;
+                if (validateBuildingRecord(next)) {
+                  delete next.door;
+                  delete next.windows;
+                }
+                change(next);
+              }),
+            ),
+          ]),
+      slider(
+        "Width",
+        { min: least, max: 20, step: even ? 2 : 1, value: record.width },
+        (v) => change(width(v)),
+        tiles,
+      ),
+      field(
+        "Roof",
+        select(named(roofs), record.roofFamily, (roofFamily) => change({ ...record, roofFamily })),
+      ),
+      ...record.floors.map((floor, i) =>
+        field(
+          record.floors.length === 1 ? "Walls" : `Floor ${i + 1}`,
+          select(named(walls), floor.family, (family) =>
+            change({ ...record, floors: record.floors.map((f, j) => (j === i ? { family } : f)) }),
+          ),
+        ),
+      ),
+      ...(record.kind === "timber"
+        ? []
+        : [
+            h(
+              "div",
+              { className: "ms-pair" },
+              record.floors.length < 3 &&
+                button("Add a floor", () =>
+                  change({ ...record, floors: [...record.floors, record.floors.at(-1)!] }),
+                ),
+              record.floors.length > 1 &&
+                button("Take one off", () =>
+                  change({ ...record, floors: record.floors.slice(0, -1) }),
+                ),
+            ),
+            field(
+              "Shop front",
+              select(
+                [{ value: "", name: "None" }, ...named(STOREFRONT_FAMILIES)],
+                record.storefront ?? "",
+                (storefront) => {
+                  const { storefront: _was, ...rest } = record;
+                  change(storefront ? { ...rest, storefront } : rest);
+                },
+              ),
+            ),
+          ]),
+      field(
+        "Door",
+        select(
+          [
+            { value: "", name: "None" },
+            ...fits(doors, "door").map((d) => ({ value: d.name, name: plain(d.name) })),
+          ],
+          record.door?.prefab ?? "",
+          (prefab) => {
+            const { door: _was, ...rest } = record;
+            const doorWidth = PIECES[prefab]?.w ?? 1;
+            const centre = Math.floor((record.width - doorWidth) / 2);
+            const { col = centre, sign } = record.door ?? {};
+            const kept = sign && doorWidth === 1 ? { sign } : {};
+            change(prefab ? { ...rest, door: { prefab, col, ...kept } } : rest);
+          },
+        ),
+      ),
+      ...(record.door
+        ? [
+            slider(
+              "Door position",
+              {
+                min: 0,
+                max: Math.max(0, record.width - (PIECES[record.door.prefab]?.w ?? 1)),
+                value: record.door.col,
+              },
+              (col) => change({ ...record, door: { ...record.door!, col } }),
+              (v) => `${v} from the left`,
+            ),
+          ]
+        : []),
+      ...(record.door && record.kind !== "timber" && (PIECES[record.door.prefab]?.w ?? 1) === 1
+        ? [
+            field(
+              "Sign",
+              select(
+                [
+                  { value: "", name: "None" },
+                  ...signs.map((s) => ({ value: s.name, name: plain(s.name) })),
+                ],
+                record.door.sign ?? "",
+                (sign) => {
+                  const { prefab, col } = record.door!;
+                  change({ ...record, door: { prefab, col, ...(sign ? { sign } : {}) } });
+                },
+              ),
+            ),
+          ]
+        : []),
+      field(
+        "Windows",
+        select(
+          [
+            { value: "", name: "None" },
+            ...fits(panes, "windows").map((w) => ({ value: w.name, name: plain(w.name) })),
+          ],
+          record.windows?.prefab ?? "",
+          (prefab) => {
+            const { windows: _was, ...rest } = record;
+            change(prefab ? { ...rest, windows: { prefab } } : rest);
+          },
+        ),
+      ),
+    ];
+  }
+
+  // ---- things to place ----
+  const thumbs = new Map<string, HTMLImageElement>();
+  /** Sheets this game doesn't have yet: what is on them can't be placed. */
+  const missing = new Set<string>();
+  /** Draws a thing from its sheet, whose tiles each have a border when the game serves it. */
+  function drawArt(
+    c: CanvasRenderingContext2D,
+    sheet: HTMLImageElement,
+    art: PlanRect,
+    at: PlanPoint,
+    size: number,
+  ): void {
+    const gutter = config.gutter ?? 0;
+    const from = (tile: number) => tile * (TILE + 2 * gutter) + gutter;
+    for (const { x, y } of rectTiles({ x: 0, y: 0, w: art.w, h: art.h })) {
+      const [sx, sy] = [from(art.x + x), from(art.y + y)];
+      c.drawImage(sheet, sx, sy, TILE, TILE, at.x + x * size, at.y + y * size, size, size);
+    }
+  }
+
+  const picture = (name: string, size: number): HTMLElement => artCanvas(PIECES[name]!, size);
+
+  function artCanvas(art: PlanRect & { pack: string }, size: number): HTMLElement {
+    const el = h("canvas", { width: art.w * TILE, height: art.h * TILE });
+    const scale = Math.min(size / (art.w * TILE), size / (art.h * TILE), 2);
+    el.setAttribute(
+      "style",
+      `width:${art.w * TILE * scale}px;height:${art.h * TILE * scale}px;image-rendering:pixelated`,
+    );
+    void view.sheet(art.pack).then((sheet) => {
+      thumbs.set(art.pack, sheet);
+      drawArt(el.getContext("2d")!, sheet, art, { x: 0, y: 0 }, TILE);
+    });
+    return el;
+  }
+
+  function shelf(): HTMLElement {
+    const list = h("div", { className: "ms-shelf" });
+    const count = h("p", { className: "ms-hint" });
+    const find = h("input", { type: "search", placeholder: "Find a thing", value: things.find });
+    find.setAttribute("aria-label", "Find a thing");
+    const fill = () => {
+      const words = things.find.toLowerCase().split(/\s+/u).filter(Boolean);
+      const from = words.length
+        ? config.shelves.flatMap((s) => s.pieces)
+        : (config.shelves[things.shelf]?.pieces ?? []);
+      const found = from.filter((name) => {
+        const text = plain(name).toLowerCase();
+        return !missing.has(PIECES[name]!.pack) && words.every((word) => text.includes(word));
+      });
+      const say = (left: number) => (count.textContent = `${left} to pick from`);
+      say(found.length);
+      list.replaceChildren();
+      // Pictures are drawn as they scroll into sight.
+      const seen = new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          seen.unobserve(entry.target);
+          const name = (entry.target as HTMLElement).dataset.piece!;
+          entry.target.append(picture(name, 60));
+          const { pack } = PIECES[name]!;
+          view.sheet(pack).catch(() => {
+            missing.add(pack);
+            for (const el of list.querySelectorAll<HTMLElement>("[data-piece]")) {
+              if (PIECES[el.dataset.piece!]!.pack === pack) el.remove();
+            }
+            say(list.childElementCount);
+          });
+        }
+      });
+      for (const name of found) {
+        const el = h("button", { type: "button", title: plain(name) });
+        el.dataset.piece = name;
+        el.setAttribute("aria-label", plain(name));
+        el.setAttribute("aria-pressed", String(name === things.prefab));
+        el.addEventListener("click", () => {
+          things.prefab = name;
+          list
+            .querySelectorAll("[aria-pressed=true]")
+            .forEach((b) => b.setAttribute("aria-pressed", "false"));
+          el.setAttribute("aria-pressed", "true");
+          chosen.textContent = plain(name);
+          void view
+            .sheet(PIECES[name]!.pack)
+            .then((sheet) => thumbs.set(PIECES[name]!.pack, sheet));
+        });
+        seen.observe(el);
+        list.append(el);
+      }
+    };
+    find.addEventListener("input", () => {
+      things.find = find.value;
+      fill();
+    });
+    const chosen = h(
+      "p",
+      { className: "ms-chosen" },
+      things.prefab ? plain(things.prefab) : "Nothing picked",
+    );
+    if (things.prefab) {
+      const { pack } = PIECES[things.prefab]!;
+      void view.sheet(pack).then((sheet) => thumbs.set(pack, sheet));
+    }
+    fill();
+    return h(
+      "div",
+      { className: "ms-things" },
+      find,
+      select(
+        config.shelves.map((s, i) => ({ value: String(i), name: s.name })),
+        String(things.shelf),
+        (value) => {
+          things.shelf = Number(value);
+          things.find = find.value = "";
+          fill();
+        },
+      ),
+      chosen,
+      count,
+      list,
+    );
+  }
+
+  // ---- the bar, the tools and the line at the foot ----
+  function drawBar(): void {
+    const undo = button("Undo", () => travel(past, future));
+    undo.disabled = !past.length;
+    const redo = button("Redo", () => travel(future, past));
+    redo.disabled = !future.length;
+    if (trial) {
+      const again = button("Start over", () => {
+        if (edit(trial.start)) {
+          picked = null;
+          drawPanel();
+          fit();
+        }
+      });
+      again.disabled = plan === trial.start;
+      const walk = button(
+        busy ? "Getting it ready..." : "Walk around in it",
+        () => void walkIn(trial),
+        "ms-button ms-main",
+      );
+      walk.disabled = busy;
+      bar.replaceChildren(
+        ...(config.back
+          ? [h("a", { href: config.back.url, className: "ms-link" }, config.back.name)]
+          : []),
+        h("strong", {}, `Your copy of ${plan.name}`),
+        h("span", { className: "ms-gap" }),
+        undo,
+        redo,
+        again,
+        walk,
+      );
+      return;
+    }
+    const checks = h(
+      "details",
+      { className: "ms-checks" },
+      h(
+        "summary",
+        { className: concerns.length ? "ms-warn" : "ms-fine" },
+        concerns.length
+          ? `${concerns.length + notes.length} to look at`
+          : notes.length
+            ? `Ready to build, ${count(notes.length, "note", "notes")}`
+            : "Ready to build",
+      ),
+      h(
+        "ul",
+        {},
+        ...(concerns.length + notes.length
+          ? [...concerns, ...notes].map((concern) => {
+              const { at, room = OUTDOORS } = concern;
+              return h(
+                "li",
+                {},
+                at || room ? button(concern.text, () => goTo(room, at), "ms-link") : concern.text,
+              );
+            })
+          : [h("li", {}, "Players can arrive, and walk to every way out.")]),
+      ),
+    );
+    const save = button(plan === saved ? "Saved" : "Save", () => void keep());
+    save.disabled = busy || plan === saved;
+    const publish = config.publish;
+    // One button for the next step: into the game, and then open to players.
+    const { open } = config;
+    const opens = plan === shown && open && toOpen ? toOpen : null;
+    const put = button(
+      opens ? "Open to players" : plan === shown ? "In the game" : "Put it in the game",
+      () => {
+        if (opens) {
+          if (window.confirm(opens)) void letPlayersIn(open!);
+        } else if (publish) void putInGame(publish);
+      },
+      "ms-button ms-main",
+    );
+    put.disabled = busy || (!opens && (plan === shown || concerns.length > 0));
+    put.title = !opens && concerns.length ? "First see what there is to look at." : "";
+    if (!publish) save.classList.add("ms-main");
+    bar.replaceChildren(
+      ...(config.back
+        ? [h("a", { href: config.back.url, className: "ms-link" }, config.back.name)]
+        : []),
+      h("strong", {}, plan.name || "Unnamed map"),
+      ...(plan.rooms.length ? [placePicker()] : []),
+      ...(config.back ? [] : [button("New map", newMap)]),
+      button("Open a file", openFile),
+      ...(config.save ? [button("Save a file", () => void keepAsFile(plan))] : []),
+      h("span", { className: "ms-gap" }),
+      undo,
+      redo,
+      button(inside ? "Whole room" : "Whole map", fit),
+      checks,
+      save,
+      ...(publish ? [put] : []),
+    );
+  }
+
+  function placePicker(): HTMLElement {
+    const el = select(
+      [
+        { value: OUTDOORS, name: "Outdoors" },
+        ...plan.rooms.map((room) => ({ value: room.key, name: room.name })),
+      ],
+      inside,
+      (place) => goTo(place),
+    );
+    el.setAttribute("aria-label", "Which part of the map to show");
+    return el;
+  }
+
+  /** In front of a building they moved or added, if there is room and a way on from there. */
+  function besideTheirs({ start }: Trial): PlanPoint | undefined {
+    const stood = new Set(start.buildings.map(({ x, y }) => `${x},${y}`));
+    const cutOff = (spot: PlanPoint) => walkConcerns(plan, [spot], outdoorsShut).length;
+    const usual = walkConcerns(plan, plan.spawn, outdoorsShut).length;
+    return plan.buildings
+      .flatMap((building, index) => {
+        const box = stood.has(`${building.x},${building.y}`)
+          ? null
+          : boxOf(plan, { kind: "building", index });
+        if (!box) return [];
+        return [{ x: box.x + Math.floor(box.w / 2), y: box.y + box.h }];
+      })
+      .findLast((spot) => !outdoorsShut(spot.x, spot.y) && cutOff(spot) <= usual);
+  }
+
+  async function walkIn(trial: Trial): Promise<void> {
+    if (busy) return;
+    const beside = besideTheirs(trial);
+    const going = beside ? { ...plan, spawn: [beside] } : plan;
+    const buried = going.spawn.find(({ x, y }) => outdoorsShut(x, y));
+    if (buried) {
+      centreOn(buried);
+      say("Something stands where you would arrive. Move it out of the way first.", true);
+      return;
+    }
+    busy = true;
+    drawBar();
+    say("Building your town. This takes a few seconds.");
+    try {
+      await trial.walk(going);
+    } catch (error) {
+      say(error instanceof Error ? error.message : String(error), true);
+      busy = false;
+      drawBar();
+    }
+  }
+
+  /** Saves the map as it is now. Answers whether that worked. */
+  async function keep(): Promise<boolean> {
+    const going = plan;
+    busy = true;
+    drawBar();
+    try {
+      await (config.save ?? keepAsFile)(going);
+      saved = going;
+      return true;
+    } catch (error) {
+      say(`It was not saved. ${error instanceof Error ? error.message : String(error)}`, true);
+      return false;
+    } finally {
+      busy = false;
+      drawBar();
+    }
+  }
+
+  async function putInGame(publish: NonNullable<StudioConfig["publish"]>): Promise<void> {
+    if (plan !== saved && !(await keep())) return;
+    const going = saved;
+    busy = true;
+    drawBar();
+    say("Building the map. This takes a few seconds.");
+    try {
+      const answer = await publish();
+      shown = going;
+      toOpen = answer.toOpen;
+      say(answer.message);
+      void meet();
+    } catch (error) {
+      say(
+        `It is saved, but not in the game. ${error instanceof Error ? error.message : String(error)}`,
+        true,
+      );
+    } finally {
+      busy = false;
+      drawBar();
+    }
+  }
+
+  async function letPlayersIn(open: () => Promise<string>): Promise<void> {
+    busy = true;
+    drawBar();
+    try {
+      say(await open());
+      toOpen = null;
+    } catch (error) {
+      say(`It is not open. ${error instanceof Error ? error.message : String(error)}`, true);
+    } finally {
+      busy = false;
+      drawBar();
+    }
+  }
+
+  async function keepAsFile(going: MapPlan): Promise<void> {
+    const url = URL.createObjectURL(
+      new Blob([JSON.stringify(going)], { type: "application/json" }),
+    );
+    h("a", { href: url, download: `${going.name || "map"}.json` }).click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  function openFile(): void {
+    const input = h("input", { type: "file", accept: "application/json,.json" });
+    input.addEventListener("change", async () => {
+      const file = input.files?.[0];
+      if (!file) return;
+      try {
+        const opened = readMapPlan(JSON.parse(await file.text()));
+        if ("error" in opened) throw new Error(opened.error);
+        goTo(OUTDOORS);
+        if (edit(opened.plan)) {
+          picked = null;
+          drawPanel();
+          fit();
+        }
+      } catch (error) {
+        say(
+          `That file did not open. ${error instanceof SyntaxError ? "It is not a saved map." : error instanceof Error ? error.message : String(error)}`,
+          true,
+        );
+      }
+    });
+    input.click();
+  }
+
+  /** A small form over the page. `done` runs when it is sent. */
+  function ask(title: string, fields: readonly HTMLElement[], done: () => void): void {
+    const form = h(
+      "form",
+      { method: "dialog" },
+      h("h2", {}, title),
+      ...fields,
+      h(
+        "div",
+        { className: "ms-pair" },
+        button("Cancel", () => dialog.close()),
+        h("button", { type: "submit", className: "ms-button ms-main" }, "Start"),
+      ),
+    );
+    const dialog = h("dialog", { className: "ms-dialog" }, form);
+    form.addEventListener("submit", done);
+    dialog.addEventListener("close", () => dialog.remove());
+    root.append(dialog);
+    dialog.showModal();
+  }
+
+  function newMap(): void {
+    const name = h("input", { type: "text", value: "", maxLength: 60, required: true });
+    const [across, down] = [sized(80, MAP_SIZE), sized(60, MAP_SIZE)];
+    ask(
+      "New map",
+      [
+        field("Name", name),
+        field("Tiles across", across),
+        field("Tiles down", down),
+        h(
+          "p",
+          { className: "ms-hint" },
+          `From ${MAP_SIZE.min} to ${MAP_SIZE.max} each way. A large town is about 120 by 88. Undo brings the map you have now back.`,
+        ),
+      ],
+      () => {
+        goTo(OUTDOORS);
+        edit(blankPlan(name.value.trim(), Number(across.value), Number(down.value)));
+        picked = null;
+        setTool("ground");
+        fit();
+      },
+    );
+  }
+
+  function drawRail(): void {
+    rail.replaceChildren(
+      ...toolsHere().map((t) => {
+        const el = button(t.name, () => setTool(t.id), "");
+        el.setAttribute("aria-pressed", String(t.id === tool));
+        el.append(h("kbd", {}, t.key.toUpperCase()));
+        return el;
+      }),
+    );
+  }
+
+  function setTool(next: ToolId): void {
+    tool = next;
+    showingWall = false;
+    redrawing = undefined;
+    if (next !== "pick" && next !== "ways") picked = null;
+    pickedNpc = null;
+    npcSpot = null;
+    message = null;
+    drawRail();
+    drawPanel();
+    drawStatus();
+    paint();
+  }
+
+  function drawStatus(): void {
+    status.className = `ms-status${message?.bad ? " ms-bad" : ""}`;
+    status.textContent =
+      message?.text ??
+      (hover && !trial
+        ? `${hover.x} across, ${hover.y} down`
+        : "Scroll to zoom. Hold space and drag to look around.");
+  }
+
+  window.addEventListener("keydown", (event) => {
+    const typing =
+      event.target instanceof Element && event.target.closest("input,textarea,select,dialog");
+    if (typing) return;
+    const command = event.ctrlKey || event.metaKey;
+    const key = event.key.toLowerCase();
+    if (command && key === "z") {
+      event.preventDefault();
+      if (event.shiftKey) travel(future, past);
+      else travel(past, future);
+    } else if (command && key === "y") {
+      event.preventDefault();
+      travel(future, past);
+    } else if (command) {
+      return;
+    } else if (event.key === " ") {
+      if (event.target instanceof HTMLButtonElement) return;
+      spaceHeld = true;
+      event.preventDefault();
+    } else if ((event.key === "Delete" || event.key === "Backspace") && picked) {
+      event.preventDefault();
+      edit(removed(picked));
+      picked = null;
+      drawPanel();
+      paint();
+    } else if (event.key === "Escape") {
+      picked = null;
+      drawPanel();
+      paint();
+    } else {
+      const chosen = toolsHere().find((t) => t.key === key);
+      if (chosen) setTool(chosen.id);
+    }
+  });
+  window.addEventListener("keyup", (event) => {
+    if (event.key === " ") spaceHeld = false;
+  });
+  window.addEventListener("beforeunload", (event) => {
+    if (!trial && plan !== saved) event.preventDefault();
+  });
+  new ResizeObserver(paint).observe(stage);
+
+  drawRail();
+  drawBar();
+  say("Getting the pictures.");
+  const getting = message;
+  const first = compile(plan);
+  await view.loadSheets(first);
+  view.draw(first);
+  // Whatever somebody pressed in the meantime keeps its own words.
+  if (message === getting) message = null;
+  settle();
+  drawPanel();
+  drawStatus();
+  fit();
+  await meet();
+  // Somebody was added or changed in another tab.
+  window.addEventListener("focus", () => void meet());
+}
+
+/** A tile of a sheet, by its column and row. */
+interface SwatchArt {
+  sheet: string;
+  x: number;
+  y: number;
+}
+
+const GROUND_COLORS: Record<Ground, string> = {
+  Grass: "#6f7a45",
+  Dirt: "#8a6a4a",
+  Sand: "#b49a6c",
+  "Shallow Water": "#5f8a8f",
+  "Deep Water": "#365a68",
+};

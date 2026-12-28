@@ -1,0 +1,390 @@
+import type { FastifyInstance, FastifyReply, FastifyRequest } from "fastify";
+import type { OurMap } from "@manytowns/wa-maps/src/game-maps.ts";
+import { builtMapPath, isBuiltRoomOf, wayOutTo } from "@manytowns/wa-maps/src/plan/bundle.ts";
+import { blankPlan, MAP_SIZE } from "@manytowns/wa-maps/src/plan/edit.ts";
+import { slugFor, townSlug, type MapPlan } from "@manytowns/wa-maps/src/plan/map-plan.ts";
+import { readMapPlan } from "@manytowns/wa-maps/src/plan/read-plan.ts";
+import { PROPS } from "@manytowns/wa-maps/packs/prop-prefabs.ts";
+import { RUINED_SHOPS } from "@manytowns/wa-maps/packs/ruined-shops.ts";
+import { WRECKS } from "@manytowns/wa-maps/packs/wrecks.ts";
+import type { PropPresentationTaxonomy } from "../../asset-registry/prop-taxonomy.ts";
+import type { ApiConfig } from "../../config.ts";
+import type { MapAnswers } from "../../game/maps.ts";
+import {
+  BuildMapError,
+  type BuildMapJob,
+  type BuildTarget,
+  type BuiltMap,
+} from "../../map-builder/build-map.ts";
+import { pageFiles } from "../../map-builder/page-files.ts";
+import { createSheetReader } from "../../map-builder/released-art.ts";
+import { buildMapInWorker } from "../../map-builder/run-build.ts";
+import { STARTER_TOWN_SLUG, starterTownPlan } from "../../map-templates/starter-town.ts";
+import { withReleaseStaffMutation } from "../../release-freeze.ts";
+import {
+  renderMapBuilder,
+  renderMapsPage,
+  type MapsPageOptions,
+  type NewMapPrefill,
+} from "./map-plans-page.ts";
+import { loadMapPlan, type MapPlansService, type StoredMapPlan } from "./map-plans.ts";
+import { MapAccessError, openingAsks } from "./map-rooms.ts";
+import { managerLayout, managerPageMessage } from "./pages.ts";
+import { formValue } from "./registry.ts";
+import { isUniqueViolation, releaseFreezeWriteError } from "./write-errors.ts";
+
+/** Offered after the game's own. Nothing of anybody's is in it: a town to change into one's own. */
+const STARTER_TOWN: OurMap = {
+  slug: STARTER_TOWN_SLUG,
+  label: "Open the starter town as a map",
+  plan: starterTownPlan,
+};
+const MAX_PLAN_BYTES = 4 * 1024 * 1024;
+const NOTICES: Record<string, string> = {
+  deleted: "The map was thrown away.",
+  back: "The map is back to what is in the game.",
+  previous:
+    "The version before is back on the page. Open the map to look it over, then put it in the game.",
+  opened: "Players can go there now.",
+  shut: "It is shut to players.",
+};
+
+function staffActorId(request: FastifyRequest): string {
+  const id = request.staffPlayer?.id;
+  if (!id) throw new Error("map routes must be registered inside the authenticated manager scope");
+  return id;
+}
+
+/** Everything the game can place, by the shelf the map editor shows it on, and the
+ * wrecks and ruined shops, which only a whole map can have. */
+export function shelvesOf(
+  taxonomy: PropPresentationTaxonomy,
+): { name: string; pieces: string[] }[] {
+  const shelves = [...taxonomy.categories]
+    .sort((a, b) => a.order - b.order)
+    .map(({ id, label }) => ({
+      name: label,
+      pieces: taxonomy.items
+        .filter((item) => item.presentationCategory === id)
+        .map((item) => item.manifestKey.split(":").at(-1)!)
+        .filter((prefab) => Object.hasOwn(PROPS, prefab)),
+    }))
+    .filter(({ pieces }) => pieces.length > 0);
+  return [
+    ...shelves,
+    { name: "Wrecks", pieces: Object.keys(WRECKS) },
+    { name: "Ruined shops", pieces: Object.keys(RUINED_SHOPS) },
+  ];
+}
+
+/** Register inside the manager's authenticated, origin-checked scope. */
+export function registerMapPlansRoutes(
+  app: FastifyInstance,
+  config: ApiConfig,
+  service: MapPlansService,
+  taxonomy: PropPresentationTaxonomy,
+  { offered, inEveryRoom, placedProps, withRooms, town }: MapAnswers,
+  build: (job: BuildMapJob) => Promise<BuiltMap> = buildMapInWorker,
+): void {
+  /** Each is offered until it has been opened once. */
+  const ours: readonly OurMap[] = [...offered, STARTER_TOWN];
+  const shelves = shelvesOf(taxonomy);
+  const readSheet = createSheetReader(config);
+  const building = new Set<string>();
+  const target: BuildTarget = {
+    internalMapStorageUrl: config.internalMapStorageUrl,
+    mapStorageAuthenticationToken: config.mapStorageAuthenticationToken,
+    publicMapStorageUrl: config.publicMapStorageUrl,
+    playUrl: config.playUrl,
+    appExternalUrl: config.appExternalUrl,
+  };
+
+  const sendList = async (reply: FastifyReply, options: Omit<MapsPageOptions, "ours"> = {}) => {
+    const rows = await service.list();
+    return reply.type("text/html").send(
+      managerLayout(
+        config,
+        "Maps",
+        renderMapsPage(rows, {
+          ...options,
+          ours: ours.filter((map) => !rows.some(({ slug }) => slug === map.slug)),
+        }),
+        { current: "maps" },
+      ),
+    );
+  };
+  const load = (id: string) => loadMapPlan(service, id);
+  const toOpen = async ({ slug, name }: StoredMapPlan): Promise<string | null> => {
+    const { shut } = await service.access(slug);
+    return shut.length ? openingAsks(name, shut) : null;
+  };
+
+  app.get<{ Querystring: { done?: string } }>("/maps", (request, reply) => {
+    const notice = NOTICES[request.query.done ?? ""];
+    return sendList(reply, notice ? { notice } : {});
+  });
+
+  app.post<{ Body: Record<string, unknown> }>("/maps", async (request, reply) => {
+    const body = request.body ?? {};
+    let plan: MapPlan;
+    let slug: string;
+    let prefill: NewMapPrefill = {};
+    const picked = ours.find((map) => map.slug === formValue(body["start"]));
+    if (picked) {
+      plan = await picked.plan({
+        road: wayOutTo(town),
+        townBuildings: () => service.buildingsIn(town),
+      });
+      slug = picked.slug;
+    } else {
+      const name = (formValue(body["name"]) ?? "").trim();
+      const [width, height] = [formValue(body["width"]) ?? "", formValue(body["height"]) ?? ""];
+      prefill = { name, width, height };
+      const fits = (value: string) => {
+        const tiles = Number(value);
+        return Number.isInteger(tiles) && tiles >= MAP_SIZE.min && tiles <= MAP_SIZE.max;
+      };
+      if (!name || name.length > 60) {
+        return sendList(reply.code(400), { prefill, error: "Give the map a name." });
+      }
+      if (!fits(width) || !fits(height)) {
+        return sendList(reply.code(400), {
+          prefill,
+          error: `A map is ${MAP_SIZE.min} to ${MAP_SIZE.max} tiles each way.`,
+        });
+      }
+      plan = blankPlan(name, Number(width), Number(height));
+      slug = slugFor(name);
+      if (slug === townSlug()) {
+        return sendList(reply.code(409), {
+          prefill,
+          error: "There is already a map with that name.",
+        });
+      }
+    }
+    try {
+      const id = await service.create(slug, plan, staffActorId(request));
+      return reply.redirect(`/manager/maps/${id}`);
+    } catch (error) {
+      if (!isUniqueViolation(error)) throw error;
+      return sendList(reply.code(409), {
+        prefill,
+        error: "There is already a map with that name.",
+      });
+    }
+  });
+
+  app.get("/maps/page.js", async (_request, reply) =>
+    reply
+      .header("Cache-Control", "private, max-age=86400")
+      .type("text/javascript; charset=utf-8")
+      .send((await pageFiles()).script),
+  );
+  app.get("/maps/page.css", async (_request, reply) =>
+    reply
+      .header("Cache-Control", "private, max-age=86400")
+      .type("text/css; charset=utf-8")
+      .send((await pageFiles()).style),
+  );
+
+  // The page draws with the art the game is serving, which only the server knows
+  // the address of.
+  app.get<{ Params: { name: string } }>("/maps/sheets/:name", async (request, reply) => {
+    const { name } = request.params;
+    try {
+      const bytes = await readSheet(name);
+      if (!bytes) return reply.code(404).send({ error: "unknown_sheet" });
+      return reply.header("Cache-Control", "private, max-age=300").type("image/png").send(bytes);
+    } catch (error) {
+      request.log.warn({ err: error, sheet: name }, "map page art unavailable");
+      return reply.code(404).send({ error: "sheet_unavailable" });
+    }
+  });
+
+  app.get<{ Params: { id: string } }>("/maps/:id", async (request, reply) => {
+    const map = await load(request.params.id);
+    if (!map) {
+      return reply
+        .code(404)
+        .type("text/html")
+        .send(
+          managerPageMessage(config, "Maps", "That map no longer exists.", "maps", {
+            href: "/manager/maps",
+            label: "Maps",
+          }),
+        );
+    }
+    const rooms = (await service.rooms()).filter(({ path }) => !isBuiltRoomOf(map.slug, path));
+    const { scriptMark, styleMark } = await pageFiles();
+    return reply.type("text/html").send(
+      renderMapBuilder(
+        config,
+        {
+          id: map.id,
+          version: map.version,
+          plan: map.plan,
+          inGame: map.builtVersion === map.version,
+          toOpen: map.builtVersion === null ? null : await toOpen(map),
+          sheets: "/manager/maps/sheets/{name}.png",
+          gutter: 1,
+          rooms: rooms.map(({ path, name }) => ({ url: wayOutTo(path), name })),
+          shelves,
+          openers: await service.openers(),
+          zones: inEveryRoom.zones,
+          pieces: inEveryRoom.pieces,
+          props: inEveryRoom.props,
+          roomsInGame: map.builtPlan?.rooms.map(({ key }) => key) ?? [],
+          doorsPage: "/manager/doors",
+          npcs: `/manager/maps/${map.id}/npcs.json`,
+          back: { url: "/manager/maps", name: "Maps" },
+        },
+        {
+          script: `/manager/maps/page.js?v=${scriptMark}`,
+          style: `/manager/maps/page.css?v=${styleMark}`,
+        },
+      ),
+    );
+  });
+
+  app.post<{ Params: { id: string }; Body: { plan?: unknown; version?: unknown } | null }>(
+    "/maps/:id/save",
+    { bodyLimit: MAX_PLAN_BYTES },
+    async (request, reply) => {
+      const map = await load(request.params.id);
+      if (!map) return reply.code(404).send({ error: "This map no longer exists." });
+      const version = request.body?.version;
+      const read = readMapPlan(request.body?.plan, withRooms);
+      if ("error" in read) return reply.code(400).send({ error: read.error });
+      const saved =
+        typeof version === "number" && Number.isInteger(version)
+          ? await service.save(map.id, read.plan, version, staffActorId(request))
+          : null;
+      if (saved === null) {
+        return reply.code(409).send({
+          error:
+            "Someone else saved this map after you opened it. Save yours to a file, then open the page again.",
+        });
+      }
+      return reply.send({ version: saved });
+    },
+  );
+
+  app.post<{ Params: { id: string }; Body: { version?: unknown } | null }>(
+    "/maps/:id/publish",
+    async (request, reply) => {
+      const map = await load(request.params.id);
+      if (!map) return reply.code(404).send({ error: "This map no longer exists." });
+      if (request.body?.version !== map.version) {
+        return reply.code(409).send({
+          error: "Someone else saved this map after you did. Open the page again to see theirs.",
+        });
+      }
+      const path = builtMapPath(map.slug);
+      if (await service.isRetired(path)) {
+        return reply.code(409).send({
+          error: "Its room is retired. Bring the room back on the Rooms page first.",
+        });
+      }
+      const problem = await service.doorProblem(map);
+      if (problem) return reply.code(409).send({ error: problem });
+      if (building.has(map.id)) {
+        return reply.code(409).send({ error: "It is already on its way into the game." });
+      }
+      building.add(map.id);
+      try {
+        await withReleaseStaffMutation(config.releaseFreeze, async () => {
+          const built = await build({
+            ...target,
+            slug: map.slug,
+            plan: map.plan,
+            placedProps,
+            game: inEveryRoom,
+          });
+          await service.recordBuilt(map, built, staffActorId(request));
+        });
+      } catch (error) {
+        if (error instanceof BuildMapError) {
+          request.log.warn({ err: error, map: map.slug }, "map not built");
+          return reply.code(502).send({ error: error.message });
+        }
+        const blocked = releaseFreezeWriteError(error);
+        return reply.code(blocked.statusCode).send({ error: blocked.message });
+      } finally {
+        building.delete(map.id);
+      }
+      return reply.send({
+        message: (await service.access(map.slug)).open
+          ? "The new version is in the game. Anyone standing in it sees it when they come back in."
+          : "It is in the game, for staff only. Walk it, then open it to players.",
+        toOpen: await toOpen(map),
+      });
+    },
+  );
+
+  app.post<{ Params: { id: string } }>("/maps/:id/back", async (request, reply) => {
+    const map = await load(request.params.id);
+    if (!map || !(await service.goBack(map.id, staffActorId(request)))) {
+      return sendList(reply.code(404), { error: "That map is not in the game." });
+    }
+    return reply.redirect("/manager/maps?done=back");
+  });
+
+  app.post<{ Params: { id: string } }>("/maps/:id/previous", async (request, reply) => {
+    const map = await load(request.params.id);
+    if (!map || !(await service.bringBackPrevious(map.id, staffActorId(request)))) {
+      return sendList(reply.code(409), {
+        error: "There is no version before, or the map has changes that are not in the game yet.",
+      });
+    }
+    return reply.redirect("/manager/maps?done=previous");
+  });
+
+  /** Opens or shuts a map. Answers with what is in the way, if anything is. */
+  const setAccess = async (
+    request: FastifyRequest<{ Params: { id: string } }>,
+    to: "open" | "shut",
+  ): Promise<{ code: number; error: string } | undefined> => {
+    const map = await load(request.params.id);
+    if (!map) return { code: 404, error: "That map no longer exists." };
+    try {
+      await withReleaseStaffMutation(config.releaseFreeze, () =>
+        service[to](map.slug, staffActorId(request)),
+      );
+      return undefined;
+    } catch (error) {
+      if (error instanceof MapAccessError) return { code: 409, error: error.message };
+      const blocked = releaseFreezeWriteError(error);
+      return { code: blocked.statusCode, error: blocked.message };
+    }
+  };
+
+  // The list's buttons post a form; the map page asks for JSON.
+  app.post<{ Params: { id: string } }>("/maps/:id/open", async (request, reply) => {
+    const problem = await setAccess(request, "open");
+    if (request.headers["content-type"]?.startsWith("application/json")) {
+      return problem
+        ? reply.code(problem.code).send({ error: problem.error })
+        : reply.send({ message: NOTICES["opened"] });
+    }
+    return problem
+      ? sendList(reply.code(problem.code), { error: problem.error })
+      : reply.redirect("/manager/maps?done=opened");
+  });
+
+  app.post<{ Params: { id: string } }>("/maps/:id/shut", async (request, reply) => {
+    const problem = await setAccess(request, "shut");
+    return problem
+      ? sendList(reply.code(problem.code), { error: problem.error })
+      : reply.redirect("/manager/maps?done=shut");
+  });
+
+  app.post<{ Params: { id: string } }>("/maps/:id/delete", async (request, reply) => {
+    const map = await load(request.params.id);
+    if (!map || !(await service.remove(map.id))) {
+      return sendList(reply.code(409), {
+        error: "Only a map that was never put in the game can be thrown away.",
+      });
+    }
+    return reply.redirect("/manager/maps?done=deleted");
+  });
+}

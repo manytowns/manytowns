@@ -1,0 +1,473 @@
+{
+  "classifier": {
+    "corpusSha256": "15ad9e2db1ebd21bf4767875817ab1bf0d4a6b7f76618100895b9632882171d8",
+    "model": "google/gemini-3.1-pro-preview",
+    "provider": "magica"
+  },
+  "entries": [
+    {
+      "classifierLabel": "DESERT_RUIN_COLUMN_B",
+      "currentSemanticName": "DESERT_RUIN_COLUMN_A",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "DESERT_RUIN_COLUMN_E"
+        }
+      },
+      "id": "classifier-ruins-r12c22-018",
+      "rect": [
+        704,
+        384,
+        736,
+        416
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "7554f66175d24e20ef4fa35ddf96fbdaec2ba0dcc62acc725950dd3b31be5a22"
+    },
+    {
+      "classifierLabel": "DESERT_RUIN_COLUMN_A",
+      "currentSemanticName": "DESERT_RUIN_COLUMN_B",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "DESERT_RUIN_COLUMN_C"
+        }
+      },
+      "id": "classifier-ruins-r13c22-019",
+      "rect": [
+        704,
+        419,
+        736,
+        540
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "023131b2c356a0560f3ae97edbe1005afd6f289dcf24f86d6159281eec3bfec2"
+    },
+    {
+      "classifierLabel": "DESERT_RUIN_ORNAMENT_WINDOW",
+      "currentSemanticName": "DESERT_RUIN_COLUMN_DECAL",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "DESERT_RUIN_ORNAMENT_WINDOW_A"
+        }
+      },
+      "id": "classifier-ruins-r15c25-021",
+      "rect": [
+        812,
+        482,
+        821,
+        511
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "0b3c1d388cc5b69f2a5ff4b39f8a54081ea7c5cc7404f59d1a2676d2053b4783"
+    },
+    {
+      "classifierLabel": null,
+      "currentSemanticName": "DESERT_RUIN_ORNAMENT_BLOCKS",
+      "fields": {
+        "semanticName": {
+          "confidence": "low",
+          "evidence": [
+            "classifier-abstained",
+            "closed-set-vision-classifier"
+          ],
+          "value": "DESERT_RUIN_ORNAMENT_BLOCKS"
+        }
+      },
+      "id": "classifier-ruins-r24c00-024",
+      "rect": [
+        11,
+        779,
+        92,
+        858
+      ],
+      "reviewStatus": "abstained",
+      "selectionSha256": "5b4f7426178cdb96d5ce3300af469cff888478e00541656f19da7e999c575140"
+    },
+    {
+      "classifierLabel": null,
+      "currentSemanticName": "DESERT_RUIN_DEBRIS_C",
+      "fields": {
+        "semanticName": {
+          "confidence": "low",
+          "evidence": [
+            "classifier-abstained",
+            "closed-set-vision-classifier"
+          ],
+          "value": "DESERT_RUIN_DEBRIS_C"
+        }
+      },
+      "id": "classifier-ruins-r27c01-025",
+      "rect": [
+        32,
+        864,
+        64,
+        882
+      ],
+      "reviewStatus": "abstained",
+      "selectionSha256": "a20dc41fe8a81deb295896854f422614d8e3c9cb5209fa8dfa963b329032b621"
+    },
+    {
+      "classifierLabel": "DESERT_RUIN_ORNAMENT_BLOCKS",
+      "currentSemanticName": "DESERT_RUIN_DEBRIS_L",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "DESERT_RUIN_ORNAMENT_BLOCKS_A"
+        }
+      },
+      "id": "classifier-ruins-r27c21-027",
+      "rect": [
+        672,
+        864,
+        704,
+        896
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "b08d42e49462f5fda44dbd33b656a2e4e9b12b0a165fca9415488be700dfb7c5"
+    },
+    {
+      "classifierLabel": "DESERT_RUIN_COLUMN_DECAL",
+      "currentSemanticName": "DESERT_RUIN_DEBRIS_M",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "DESERT_RUIN_COLUMN_DECAL_A"
+        }
+      },
+      "id": "classifier-ruins-r27c29-028",
+      "rect": [
+        928,
+        888,
+        1024,
+        896
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "85ff2acc7a15af3a7aaca2c7b23e790f1d9bd5e43bd26c8c086752755e363473"
+    },
+    {
+      "classifierLabel": null,
+      "currentSemanticName": "DESERT_RUIN_DEBRIS_A",
+      "fields": {
+        "semanticName": {
+          "confidence": "low",
+          "evidence": [
+            "classifier-abstained",
+            "closed-set-vision-classifier"
+          ],
+          "value": "DESERT_RUIN_DEBRIS_A"
+        }
+      },
+      "id": "classifier-ruins-r28c00-030",
+      "rect": [
+        1,
+        907,
+        32,
+        926
+      ],
+      "reviewStatus": "abstained",
+      "selectionSha256": "e5fe70fbd022d8c28db7c9f8a18107d270a6038df6d8b936e2acbea0d200d380"
+    },
+    {
+      "classifierLabel": null,
+      "currentSemanticName": "DESERT_RUIN_DEBRIS_D",
+      "fields": {
+        "semanticName": {
+          "confidence": "low",
+          "evidence": [
+            "classifier-abstained",
+            "closed-set-vision-classifier"
+          ],
+          "value": "DESERT_RUIN_DEBRIS_D"
+        }
+      },
+      "id": "classifier-ruins-r28c01-029",
+      "rect": [
+        35,
+        903,
+        62,
+        921
+      ],
+      "reviewStatus": "abstained",
+      "selectionSha256": "cb220e67b9615054eb87cfa4582785d6bbac286b1c3e9b7fd41baae99278f00a"
+    },
+    {
+      "classifierLabel": null,
+      "currentSemanticName": "DESERT_RUIN_DEBRIS_N",
+      "fields": {
+        "semanticName": {
+          "confidence": "low",
+          "evidence": [
+            "classifier-abstained",
+            "closed-set-vision-classifier"
+          ],
+          "value": "DESERT_RUIN_DEBRIS_N"
+        }
+      },
+      "id": "classifier-ruins-r28c30-031",
+      "rect": [
+        960,
+        921,
+        992,
+        928
+      ],
+      "reviewStatus": "abstained",
+      "selectionSha256": "f27105b646a71169a22219dcaec9cb094523bc6cc911bc40196a77895653510d"
+    },
+    {
+      "classifierLabel": "DESERT_RUIN_COLUMN_A",
+      "currentSemanticName": "DESERT_RUIN_ORNAMENT_B",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "DESERT_RUIN_COLUMN_D"
+        }
+      },
+      "id": "classifier-ruins-r29c01-034",
+      "rect": [
+        34,
+        954,
+        64,
+        1019
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "f142c4819249697a226c6f09710c90726279296c8852c944a4b1a4d667667428"
+    },
+    {
+      "classifierLabel": "DESERT_RUIN_COLUMN_B",
+      "currentSemanticName": "DESERT_RUIN_ORNAMENT_C",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "DESERT_RUIN_COLUMN_F"
+        }
+      },
+      "id": "classifier-ruins-r29c02-032-s01",
+      "rect": [
+        68,
+        966,
+        96,
+        1019
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "7525b6fee0404fd11f0e0d7392e5d087c5b532a0f8427ca072a524949eb87e9a"
+    },
+    {
+      "classifierLabel": "DESERT_RUIN_ORNAMENT_B",
+      "currentSemanticName": "DESERT_RUIN_DEBRIS_E",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "DESERT_RUIN_ORNAMENT_A"
+        }
+      },
+      "id": "classifier-ruins-r29c02-032-s06",
+      "rect": [
+        289,
+        952,
+        319,
+        985
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "f86472b8a58d838e75e17e86e5eff1e8df2ed8858513afdb72aa662265a41a3b"
+    },
+    {
+      "classifierLabel": "DESERT_RUIN_ORNAMENT_BLOCKS",
+      "currentSemanticName": "DESERT_RUIN_DEBRIS_G",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "DESERT_RUIN_ORNAMENT_BLOCKS_B"
+        }
+      },
+      "id": "classifier-ruins-r29c02-032-s07",
+      "rect": [
+        321,
+        951,
+        350,
+        982
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "0945adae3262444ff3f6f25704eddb03df96efc0760eb2cf37b86531c804bc23"
+    },
+    {
+      "classifierLabel": "DESERT_RUIN_DEBRIS_H",
+      "currentSemanticName": "DESERT_RUIN_DEBRIS_J",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "DESERT_RUIN_DEBRIS_O"
+        }
+      },
+      "id": "classifier-ruins-r29c11-033",
+      "rect": [
+        361,
+        940,
+        406,
+        985
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "7b1cbff55e143bb6afbfb22afb200c8794cce8f697b49d032f40b73350c2b6f8"
+    },
+    {
+      "classifierLabel": "DESERT_RUIN_COLUMN_DECAL",
+      "currentSemanticName": "DESERT_RUIN_DEBRIS_B",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "DESERT_RUIN_COLUMN_DECAL_B"
+        }
+      },
+      "id": "classifier-ruins-r31c00-038",
+      "rect": [
+        2,
+        997,
+        31,
+        1020
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "ef4e2cf981e67235990d665dea91876ff75a245bc55c6dd4db479175cf9b0c2a"
+    },
+    {
+      "classifierLabel": "DESERT_RUIN_DEBRIS_I",
+      "currentSemanticName": "DESERT_RUIN_DEBRIS_F",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "DESERT_RUIN_DEBRIS_P"
+        }
+      },
+      "id": "classifier-ruins-r31c09-035",
+      "rect": [
+        294,
+        992,
+        317,
+        1021
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "acc18da6e9c604d573be5f516648818a976d7df4e1014e1db6b91184b9a95d49"
+    },
+    {
+      "classifierLabel": "DESERT_RUIN_DEBRIS_N",
+      "currentSemanticName": "DESERT_RUIN_DEBRIS_H",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "DESERT_RUIN_DEBRIS_Q"
+        }
+      },
+      "id": "classifier-ruins-r31c10-036-s01",
+      "rect": [
+        321,
+        992,
+        352,
+        1024
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "b6053bd86fbe304cc84826959ca90564b473d28922ae7d315e7dd546ba22b701"
+    },
+    {
+      "classifierLabel": null,
+      "currentSemanticName": "DESERT_RUIN_DEBRIS_I",
+      "fields": {
+        "semanticName": {
+          "confidence": "low",
+          "evidence": [
+            "classifier-abstained",
+            "closed-set-vision-classifier"
+          ],
+          "value": "DESERT_RUIN_DEBRIS_I"
+        }
+      },
+      "id": "classifier-ruins-r31c10-036-s02",
+      "rect": [
+        354,
+        992,
+        384,
+        1021
+      ],
+      "reviewStatus": "abstained",
+      "selectionSha256": "ef99b6e93688becd651787fa38cd293e49a56b6cc29d0f77614c1a286dbd2ade"
+    },
+    {
+      "classifierLabel": null,
+      "currentSemanticName": "DESERT_RUIN_DEBRIS_K",
+      "fields": {
+        "semanticName": {
+          "confidence": "low",
+          "evidence": [
+            "classifier-abstained",
+            "closed-set-vision-classifier"
+          ],
+          "value": "DESERT_RUIN_DEBRIS_K"
+        }
+      },
+      "id": "classifier-ruins-r31c12-037",
+      "rect": [
+        388,
+        993,
+        414,
+        1017
+      ],
+      "reviewStatus": "abstained",
+      "selectionSha256": "0d7c13ad04f2e6b51da29a15736718133a91403e4996a39c7cc7e7868555d3d1"
+    }
+  ],
+  "generatedBy": "tools/import_prop_classifier_suggestions.py",
+  "schemaVersion": "prop-source-semantics@1",
+  "source": "ruins",
+  "sourceSha256": "aa38efc6a987b49354bca452c359503562939746418767aebb6dd9f3d427a8a1"
+}

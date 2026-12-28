@@ -1,0 +1,230 @@
+{
+  "hub/settlement": [
+    {
+      "x": 13,
+      "y": 6,
+      "name": "staging-hall-and-door"
+    },
+    {
+      "x": 13,
+      "y": 13,
+      "name": "plaza"
+    },
+    {
+      "x": 0,
+      "y": 12,
+      "name": "stage-platform-and-west-route"
+    },
+    {
+      "x": 25,
+      "y": 9,
+      "name": "kiosk-terminal"
+    },
+    {
+      "x": 27,
+      "y": 18,
+      "name": "quiet-corner-campfire"
+    },
+    {
+      "x": 14,
+      "y": 20,
+      "name": "spawn-and-south-route-and-fence-gap"
+    }
+  ],
+  "demo/outpost": [
+    {
+      "name": "cabin",
+      "x": 8,
+      "y": 0
+    },
+    {
+      "name": "camp",
+      "x": 0,
+      "y": 11
+    },
+    {
+      "x": 22,
+      "y": 10,
+      "name": "dead-tree-and-log-pile-wilderness"
+    },
+    {
+      "x": 23,
+      "y": 14,
+      "name": "stall-under-awning-occluded"
+    },
+    {
+      "x": 23,
+      "y": 17,
+      "name": "stall-front-of-counter"
+    }
+  ],
+  "lobby/module-lobby": [
+    {
+      "name": "doors",
+      "x": 0,
+      "y": 0
+    }
+  ],
+  "modules/wave1-listening-station": [
+    {
+      "name": "room",
+      "x": 0,
+      "y": 0
+    }
+  ],
+  "demo/terrain": [
+    {
+      "x": 4,
+      "y": 3,
+      "name": "rock-blob-transitions"
+    },
+    {
+      "x": 25,
+      "y": 3,
+      "name": "bridge-deck-north-rail-behind-head"
+    },
+    {
+      "x": 25,
+      "y": 4,
+      "name": "bridge-deck-south-edge"
+    }
+  ],
+  "gallery/buildings": [
+    {
+      "x": 8,
+      "y": 11,
+      "name": "row-a-shipped-sizes"
+    },
+    {
+      "x": 7,
+      "y": 22,
+      "name": "row-b-mass-lit-focal"
+    },
+    {
+      "x": 22,
+      "y": 22,
+      "name": "row-b-overlay-showcase"
+    },
+    {
+      "x": 8,
+      "y": 32,
+      "name": "row-c-adobe-angled"
+    },
+    {
+      "x": 8,
+      "y": 43,
+      "name": "row-d-double-doors"
+    },
+    {
+      "x": 24,
+      "y": 43,
+      "name": "row-d-zelda-gable"
+    }
+  ],
+  "gallery/fences": [
+    {
+      "x": 0,
+      "y": 1,
+      "name": "chainlink-perimeter-run"
+    },
+    {
+      "x": 0,
+      "y": 16,
+      "name": "walls-two-bases"
+    },
+    {
+      "x": 1,
+      "y": 30,
+      "name": "lpcr-edge-fences"
+    },
+    {
+      "x": 25,
+      "y": 29,
+      "name": "fancy-fence-on-pavers"
+    }
+  ],
+  "gallery/terrain": [
+    {
+      "x": 6,
+      "y": 5,
+      "name": "soil-blob"
+    },
+    {
+      "x": 6,
+      "y": 13,
+      "name": "soil-ring-notches"
+    },
+    {
+      "x": 20,
+      "y": 10,
+      "name": "path-junction"
+    },
+    {
+      "x": 6,
+      "y": 24,
+      "name": "lpcr-grass-panel"
+    },
+    {
+      "x": 24,
+      "y": 24,
+      "name": "lpcr-water-panel"
+    },
+    {
+      "x": 6,
+      "y": 36,
+      "name": "organic-cliff-cracked"
+    },
+    {
+      "x": 22,
+      "y": 36,
+      "name": "organic-mound-rock"
+    },
+    {
+      "x": 5,
+      "y": 45,
+      "name": "street-brick-band"
+    },
+    {
+      "x": 4,
+      "y": 53,
+      "name": "prop-band-flora"
+    },
+    {
+      "x": 24,
+      "y": 53,
+      "name": "prop-band-wreck"
+    }
+  ],
+  "gallery/vignettes": [
+    {
+      "x": 0,
+      "y": 6,
+      "name": "barrels-3p1-concave-corner"
+    },
+    {
+      "x": 9,
+      "y": 8,
+      "name": "loading-frozen-verb"
+    },
+    {
+      "x": 0,
+      "y": 15,
+      "name": "fence-plug-and-stagger"
+    },
+    {
+      "x": 23,
+      "y": 1,
+      "name": "campsite-on-patch"
+    },
+    {
+      "x": 24,
+      "y": 8,
+      "name": "rug-anchored-lounge"
+    },
+    {
+      "x": 22,
+      "y": 16,
+      "name": "negative-control"
+    }
+  ]
+}

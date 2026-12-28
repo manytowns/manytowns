@@ -1,0 +1,37 @@
+{
+  "name": "@manytowns/db",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "description": "The engine's tables and migrations.",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./schema": "./src/schema/engine/index.ts",
+    "./widen": "./src/schema/widen.ts",
+    "./operators": "./src/operators.ts",
+    "./env": "./src/env.ts",
+    "./plot-claim-writer-lock": "./src/plot-claim-writer-lock.ts"
+  },
+  "scripts": {
+    "build": "tsc --noEmit",
+    "lint": "tsc --noEmit",
+    "db:generate:engine": "drizzle-kit generate",
+    "db:configure-runtime-roles": "tsx src/configure-runtime-roles.ts",
+    "test": "vitest run",
+    "db:start:engine": "tsx src/start-engine-database.ts && pnpm db:configure-runtime-roles"
+  },
+  "dependencies": {
+    "drizzle-orm": "^0.45.4",
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "@types/pg": "^8.23.1",
+    "drizzle-kit": "^0.31.11",
+    "tsx": "^4.23.16",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
+  }
+}

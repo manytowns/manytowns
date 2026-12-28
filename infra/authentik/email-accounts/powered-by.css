@@ -1,0 +1,12 @@
+/* Under the game's own logo, in a game that sets SHOW_POWERED_BY. */
+.pf-c-login__main-header.pf-c-brand {
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.pf-c-login__main-header.pf-c-brand::after {
+  content: "Powered by Manytowns";
+  color: var(--mt-quiet);
+  font-size: 0.875rem;
+}

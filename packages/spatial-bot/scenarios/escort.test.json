@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "name": "test-range-escort",
+  "actor": "Range Guide",
+  "loop": false,
+  "steps": [
+    {
+      "type": "capture-party",
+      "minimum": 1,
+      "maximum": 4,
+      "radiusPx": 240,
+      "timeoutMs": 30000
+    },
+    {
+      "type": "say",
+      "message": "Stay close. We are moving to the east marker.",
+      "radiusPx": 240
+    },
+    {
+      "type": "move",
+      "name": "east marker",
+      "x": 75,
+      "y": 10,
+      "unit": "tile"
+    },
+    {
+      "type": "wait-for-party",
+      "radiusPx": 96,
+      "timeoutMs": 30000,
+      "stableMs": 1000
+    },
+    {
+      "type": "say",
+      "message": "Everyone is here. Escort check complete.",
+      "radiusPx": 160
+    },
+    { "type": "checkpoint", "name": "escort-complete" }
+  ]
+}

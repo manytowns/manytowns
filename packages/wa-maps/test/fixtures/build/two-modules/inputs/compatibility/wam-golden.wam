@@ -1,0 +1,28 @@
+{
+ "version": "1.0.0",
+ "mapUrl": "./wam-profile.tmj",
+ "entities": {},
+ "entityCollections": [
+  {
+   "url": "https://play.two-module-fixture.invalid/collections/FurnitureCollection.json",
+   "type": "file"
+  },
+  {
+   "url": "https://play.two-module-fixture.invalid/collections/OfficeCollection.json",
+   "type": "file"
+  },
+  {
+   "url": "https://maps.two-module-fixture.invalid/maps/collections/props/PropCollection.json",
+   "type": "file"
+  }
+ ],
+ "areas": [],
+ "vendor": {
+  "manytowns": {
+   "voiceMode": "roomSpatial"
+  }
+ },
+ "metadata": {
+  "name": "WAM ordering profile fixture"
+ }
+}

@@ -1,0 +1,111 @@
+# Art and sounds
+
+The license on the code does not cover any of this. Each piece stays under the license named beside
+it. Fonts and icons are in `THIRD-PARTY-NOTICES.txt`.
+
+**Manytowns carries only art that may be passed on.** `docs/art.md` says what may go in.
+
+## Maps and props
+
+The map maker is built with these sets, and the starter town draws on them. We changed colors, cut
+pieces out and joined them. Our changed versions of CC BY-SA art, and pictures of the map, are
+shared under CC BY-SA 4.0.
+
+- **[Beach / Desert](https://opengameart.org/content/lpc-beach-desert)**, CC BY-SA 3.0. bluecarrot16, Guillaume Lecollinet, Johann Charlot, cynicmusic, Surt, vk, Yar, Michele Bucelli (Buch), Richard Kettering (Jetrel), Zachariah Husiar (Zabin), Hyptosis, Lanea Zimmerman (Sharm), Frode Lindeijer (Modanung), Leonard Pabin, Ali-G, William Thompson, Evol Online (Alige, Coolkid782, Hal9000, Len, Reid).
+- **[Brick Wall Block Edging](https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles)**, OGA-BY 3.0. Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling).
+- **[Bricks](https://opengameart.org/content/lpc-bricks)**, CC BY-SA 4.0. bluecarrot16, Guido Bos, Keith Karnage, Lanea Zimmerman (Sharm), Casper Nilsson, Leonard Pabin, Michele Bucelli (Buch), Arthur Carvalho, Guilherme Vieira (n2liquid).
+- **[City inside](https://opengameart.org/content/lpc-city-inside)**, CC BY-SA 3.0. Tuomo Untinen (Reemax), Lanea Zimmerman (Sharm), Daniel Armstrong (HughSpectrum), Guido Bos.
+- **[City Essential](https://ranitaya-studios.itch.io/ranitayas-city-essential)**, CC BY 4.0. Ranitaya Studios.
+- **[City outside](https://opengameart.org/content/lpc-city-outside)**, CC BY-SA 3.0. Tuomo Untinen (Reemax), Lanea Zimmerman (Sharm), Hyptosis, Guido Bos, Johann C, Johannes Sjölund, Xenodora, William Thompson, Daniel Eddeland (daneeklu), bluecarrot16, caeles.
+- **[Conifers](https://opengameart.org/content/lpc-conifers)**, CC BY-SA 3.0. bluecarrot16, b_o, Lanea Zimmerman (Sharm), Johann Charlot, Yar, Richard Kettering (Jetrel), Zachariah Husiar (Zabin), Hyptosis, Surt, KnoblePersona.
+- **[Containers](https://opengameart.org/content/lpc-containers)**, CC BY-SA 4.0. bluecarrot16, Lanea Zimmerman (Sharm), William Thompson, Tuomo Untinen (Reemax), Evert, Michele Bucelli (Buch), Blarumyrran, n2liquid, Richard Kettering (Jetrel), Guido Bos, Hyptosis, Bonsaiheldin, NaRNeRZz, PriorBlue, Jerom, 7Soul, Wolthera van Hövell tot Westerflier (TheraHedwig).
+- **[Desert Ruins](https://opengameart.org/content/lpc-desert-ruins)**, OGA-BY 3.0. bluecarrot16, commissioned by Pierre Vigier (pvigier).
+- **[Floors](https://opengameart.org/content/lpc-floors)**, CC BY-SA 4.0. bluecarrot16, Lanea Zimmerman (Sharm), William Thompson, Hyptosis, SpiderDave, Cougarmint, Stephen Challener (Redshrike), Bonsaiheldin, Tyler Olsen (Roots), Richard Kettering (Jetrel), jestan, the Open Surge team, Gaurav Munjal, Tuomo Untinen (Reemax), Silveira Neto, bleutailfly, Casper Nilsson, NaRNeRZz, Michele Bucelli (Buch), Keith Karnage, Arthur Carvalho, Guilherme Vieira (n2liquid), Chris Hamons.
+- **[Flowers / Plants / Fungi / Wood](https://opengameart.org/content/lpc-flowers-plants-fungi-wood)**, CC BY-SA 3.0. bluecarrot16, Guido Bos, Ivan Voirol (Silver IV), SpiderDave, William Thompson, Yar, Stephen Challener (Redshrike), the Open Surge team, Gaurav Munjal, Johann Charlot, Casper Nilsson, Richard Kettering (Jetrel), Zachariah Husiar (Zabin), Hyptosis, Surt, Lanea Zimmerman (Sharm), George Bailey, ansimuz, Michele Bucelli (Buch), the Open Pixel Project contributors.
+- **[Home Objects](https://opengameart.org/content/home-objects)**, CC0. Jannax.
+- **[House interior and decorations](https://opengameart.org/content/lpc-house-interior-and-decorations)**, CC BY-SA 3.0. Tuomo Untinen (Reemax), Lanea Zimmerman (Sharm), Daniel Eddeland (daneeklu), Hyptosis, Manuel Riecke (MrBeast), William Thompson, caeles, Matthew Krohn, Johannes Sjölund.
+- **[LPC Revised](https://github.com/ElizaWy/LPC)**, OGA-BY 3.0. Eliza Wyatt (DeathsDarling), Lanea Zimmerman (Sharm), Stephen Challener (Redshrike), Johannes Sjölund (wulax), bluecarrot16, BenCreating, Durrani, YuriNikolai, Craftpix.net 2D Game Assets.
+- **[LPC Revised Paneled House A](https://github.com/ElizaWy/LPC)**, OGA-BY 3.0. Lanea Zimmerman, Eliza Wyatt (DeathsDarling).
+- **[LPC Revised roofing kits](https://github.com/ElizaWy/LPC)**, OGA-BY 3.0. Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling).
+- **[LPC Revised terrain and buildings](https://opengameart.org/content/lpc-revised-fully-configured-4-seasons-tilesets-for-tiled-map-editor)**, OGA-BY 3.0. JaidynReiman, Eliza Wyatt, Lanea Zimmerman, Stephen Challener, Johannes Sjölund, bluecarrot16, BenCreating, Durrani, YuriNikolai, Craftpix.net.
+- **[Medieval Village Decorations](https://opengameart.org/content/lpc-medieval-village-decorations)**, CC BY-SA 4.0. bluecarrot16, Tuomo Untinen (Reemax), Lanea Zimmerman (Sharm), Xenodora, Johann C, Johannes Sjölund (wulax), Hyptosis, Daniel Armstrong (HughSpectrum), Stephen Challener (Redshrike), William Thompson, Casper Nilsson, Daniel Cook, Rayane Félix (RayaneFLX), Wolthera van Hövell tot Westerflier (TheraHedwig), mold, Zachariah Husiar (Zabin), Clint Bellanger, Richard Kettering (Jetrel), Guido Bos, Nemisys, Curt, Daniel Eddeland (daneeklu), Bertram.
+- **[Modern Streets](https://opengameart.org/content/lpc-modern-streets)**, CC0. Faufilage.
+- **[Mountains](https://opengameart.org/content/lpc-mountains)**, CC BY-SA 4.0. bluecarrot16, Lanea Zimmerman (Sharm), Eliza Wyatt (ElizaWy), Richard Kettering (Jetrel), Zachariah Husiar (Zabin), Hyptosis, the Open Pixel Project contributors, Daniel Eddeland (daneeklu), Stephen Challener (Redshrike), Bertram, Daniel Cook, Saphy (TMW), the Open Surge team, Gaurav Munjal, George Bailey, Rayane Félix (RayaneFLX), Michele Bucelli (Buch), Evol Online (Bagzie, IvanMorve, Len, Reid, Crush), Libz0rzz, Leonard Pabin (Len).
+- **[Pixel Vehicles](https://minzinn.itch.io/pixelvehicles)**, CC BY 4.0. MinZinn (@MinZiin_).
+- **[Rocks](https://opengameart.org/content/lpc-rocks)**, CC BY-SA 4.0. bluecarrot16, Johann Charlot, Yar, Hyptosis, Evert, Lanea Zimmerman (Sharm), Guillaume Lecollinet, Richard Kettering (Jetrel), Zachariah Husiar (Zabin), Stephen Challener (Redshrike), Rayane Félix (RayaneFLX), Michele Bucelli (Buch), the Open Pixel Project contributors, Daniel Cook, Saphy (TMW), Bertram, the Open Surge team, Gaurav Munjal, George Bailey.
+- **[Roofs](https://opengameart.org/content/lpc-roofs)**, CC BY-SA 3.0. bluecarrot16, Lanea Zimmerman (Sharm), Michele Bucelli (Buch), Casper Nilsson, Xenodora, Keith Karnage, NaRNeRZz, Talon (Talosaurus), William Thompson.
+- **[Signposts, graves, line cloths and scare crow](https://opengameart.org/content/lpc-signposts-graves-line-cloths-and-scare-crow)**, CC BY-SA 3.0. Tuomo Untinen (Reemax), Nemisys, Daniel Eddeland (daneeklu).
+- **[Streets](https://opengameart.org/content/lpc-streets)**, CC BY-SA 3.0. Baŝto, Skorpio.
+- **[Terrains](https://opengameart.org/content/lpc-terrains)**, CC BY-SA 4.0. bluecarrot16, Lanea Zimmerman (Sharm), Daniel Eddeland (daneeklu), Richard Kettering (Jetrel), Zachariah Husiar (Zabin), Hyptosis, Casper Nilsson, Buko Studios, Nushio, ZaPaper, billknye, William Thompson, caeles, Stephen Challener (Redshrike), Bertram, Rayane Félix (RayaneFLX), the Open Pixel Project contributors.
+- **[Trees](https://opengameart.org/content/lpc-trees)**, CC BY-SA 3.0. bluecarrot16, Richard Kettering (Jetrel), Zachariah Husiar (Zabin), Hyptosis, Surt, Michele Bucelli (Buch), Johann Charlot, Stephen Challener (Redshrike), the Open Surge team, Gaurav Munjal, Ivan Voirol (Silver IV), Guido Bos, Yar, Paulina Riva (PauR), William Thompson, Casper Nilsson, ansimuz, qubodup, Bart K., Blarumyrran, Lanea Zimmerman (Sharm), Leonard Pabin, Chris Phillips, Barbara Rivera, Talosaurus.
+- **[Victorian Buildings](https://opengameart.org/content/lpc-victorian-buildings)**, CC BY-SA 4.0. bluecarrot16, Lanea Zimmerman (Sharm), Casper Nilsson, Lyndsay Takacs (cyanowl), Stephen Challener (Redshrike).
+- **[Victorian Buildings, fronts for brick buildings](https://opengameart.org/content/lpc-victorian-buildings)**, CC BY-SA 4.0. bluecarrot16, Lanea Zimmerman (Sharm), Casper Nilsson, Lyndsay Takacs (cyanowl), Stephen Challener (Redshrike).
+- **[Walls](https://opengameart.org/content/lpc-walls)**, CC BY-SA 3.0. bluecarrot16, Lanea Zimmerman (Sharm), Daniel Armstrong (HughSpectrum), William Thompson, Hyptosis, Zachariah Husiar (Zabin), Daniel Cook, Guido Bos, SpiderDave, Cougarmint, Stephen Challener (Redshrike), Matthew Nash, Wolthera van Hövell tot Westerflier (TheraHedwig), Tuomo Untinen (Reemax), bleutailfly, NaRNeRZz, Sir Spummington, Casper Nilsson, KnoblePersona, jestan.
+- **[Windows & Doors](https://opengameart.org/content/lpc-windows-doors)**, CC BY-SA 3.0. bluecarrot16, Lanea Zimmerman (Sharm), Daniel Armstrong (HughSpectrum), Casper Nilsson, Anamaris, Krusmira, Keith Karnage, Guido Bos, Talosaurus, Evert, Michele Bucelli (Buch).
+
+The Mountains credits file has a second list, with The Mana World's Forest Tileset under GPL v2. That tileset
+went into [a separate set](https://opengameart.org/content/lpc-mountains-from-the-mana-world) by the same
+artist, which Manytowns doesn't carry.
+
+Some of these pictures hold a hidden Content Credentials mark that names Claude, because Claude recolored or
+rearranged them. The artists named here made them.
+
+The names are everybody in the credits file that comes with each set, with the artists of the older sets
+it was made from. Those files say who made which part. A site's map build puts them out beside the art
+(`packages/wa-maps/src/attribution.ts`), and the starter town's are in `assets/map-sheets/credits`. Keep
+them there.
+
+`packages/api/src/routes/manager/material-swatches.generated.ts` also holds a picture of these roofs,
+walls, doors and windows. It is CC BY-SA 4.0 art inside a code file.
+
+## Drawn for Manytowns
+
+The furniture, signs, stretchers, crates and marks of ruin in `assets/generated/drawn` were made for this
+project with AI tools. The marks of ruin are shared under CC BY-SA 3.0 and the rest under CC BY-SA 4.0. Some
+are painted over pieces of Desert Ruins, LPC Revised and Home Objects, whose artists are named above:
+`assets/generated/drawn/README.md` says which.
+
+Art made with AI, here and further down, is offered under the license named beside it as far as we hold rights
+in it.
+
+## People
+
+Built from the
+[Universal LPC Spritesheet Generator](https://github.com/sanderfrenken/Universal-LPC-Spritesheet-Character-Generator),
+by bluecarrot16, JaidynReiman, Benjamin K. Smith (BenCreating), Evert, Eliza Wyatt (ElizaWy),
+TheraHedwig, MuffinElZangano, Durrani, Johannes Sjölund (wulax), Stephen Challener (Redshrike),
+Michael Whitlock (bigbeargames), Matthew Krohn (makrohn), Nila122 and others. The art is OGA-BY 3.0
+or CC BY-SA 3.0, piece by piece. The generator's `CREDITS.csv` names who drew each one. The wheelchair is
+Eliza Wyatt's, from [LPC Revised Elders](https://opengameart.org/content/lpc-revised-elders), OGA-BY 3.0.
+
+## Sounds
+
+From [freesound.org](https://freesound.org), all CC0: skyumori, wjtaylor, JarredGibb, Olichite,
+NeoSpica, gamer500, CastIronCarousel, samuelcable, ceich93, Qvantor and dazzamoo. File by file in
+`rpgjs/assets/sounds/CREDITS.txt`.
+
+## The look
+
+In `packages/theme/manytowns/art`, shared under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/):
+
+- The panel frame, tabs, portrait frame and bars are changed from
+  [[LPC] Pennomi's UI Elements](https://opengameart.org/content/lpc-pennomis-ui-elements) by Pennomi,
+  Buch and cemkalyoncu, CC BY-SA 3.0.
+- The attack, boot, hammer, hat, health, heart, ring, shield and shirt icons, the gear layout and the
+  button ends are changed from
+  [Golden UI - Bigger Than Ever Edition](https://opengameart.org/content/golden-ui-bigger-than-ever-edition)
+  by Michele "Buch" Bucelli, CC BY-SA 3.0.
+- The rest was drawn for Manytowns: the satchel by us, the others with ChatGPT.
+
+The logo, the icon and the sign-in picture are ours and are **not** shared under that license.
+
+## The small pictures on the screens
+
+The papers, envelopes, keys, lantern, voices and marks were made for this project with an image generator.
+They copy no artist's set that we know of. The icons redrawn from game-icons.net are in
+`THIRD-PARTY-NOTICES.txt`.
+
+## Anytown
+
+The game to copy uses a smaller set of the map pictures. A new site gets its own `ATTRIBUTION.md` with the credit
+files for just those, in `pictures/map-sheets`.

@@ -1,0 +1,410 @@
+{
+  "entries": [
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "feature-end",
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "prop"
+        },
+        "semanticName": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "PLAIN_ORANGE_TRAFFIC_CONE"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "road-safety",
+            "traffic-control"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor",
+            "pavement"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "exterior",
+            "industrial",
+            "roadside"
+          ]
+        }
+      },
+      "id": "review-modern-traffic-cones-r00c00-001",
+      "rect": [
+        6,
+        5,
+        27,
+        29
+      ],
+      "selectionSha256": "14181cef7837acfd513696b1a9666ce905e50b45795a286660b589bce721db09"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "feature-end",
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "prop"
+        },
+        "semanticName": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "ORANGE_TRAFFIC_CONE"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "road-safety",
+            "traffic-control"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor",
+            "pavement"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "exterior",
+            "industrial",
+            "roadside"
+          ]
+        }
+      },
+      "id": "review-modern-traffic-cones-r00c01-002",
+      "rect": [
+        38,
+        8,
+        57,
+        28
+      ],
+      "selectionSha256": "b118325be6608392dd778d56f357297961265d7cd48b0aed557c7ffacafd5130"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "feature-end",
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "prop"
+        },
+        "semanticName": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "TRAFFIC_CONE_WHITE_STRIPE"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "road-safety",
+            "traffic-control"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor",
+            "pavement"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "exterior",
+            "industrial",
+            "roadside"
+          ]
+        }
+      },
+      "id": "review-modern-traffic-cones-r00c02-003",
+      "rect": [
+        70,
+        8,
+        89,
+        28
+      ],
+      "selectionSha256": "977f7c44862c110b7343879c6fc4ab9cabd0d8282357efd5d9d5173e9325da2d"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "feature-end",
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "prop"
+        },
+        "semanticName": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "TALL_TRAFFIC_CONE_ORANGE"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "road-safety",
+            "traffic-control"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor",
+            "pavement"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "exterior",
+            "industrial",
+            "roadside"
+          ]
+        }
+      },
+      "id": "review-modern-traffic-cones-r01c00-006",
+      "rect": [
+        5,
+        38,
+        26,
+        62
+      ],
+      "selectionSha256": "ea5befb358948af350d4ba0bf18d141416979168c0de78fa452191194d6815f9"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "feature-end",
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "prop"
+        },
+        "semanticName": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "ORANGE_CONE_ONE_STRIPE"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "road-safety",
+            "traffic-control"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor",
+            "pavement"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "exterior",
+            "industrial",
+            "roadside"
+          ]
+        }
+      },
+      "id": "review-modern-traffic-cones-r01c01-004",
+      "rect": [
+        37,
+        37,
+        58,
+        61
+      ],
+      "selectionSha256": "287fe6a962f8cb6f00846681bc9bedc24946b4bc184e132a9d1ad6729ee3b39f"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "feature-end",
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "prop"
+        },
+        "semanticName": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "ORANGE_TRAFFIC_CONE_TWO_STRIPES"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "road-safety",
+            "traffic-control"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor",
+            "pavement"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "exterior",
+            "industrial",
+            "roadside"
+          ]
+        }
+      },
+      "id": "review-modern-traffic-cones-r01c02-005",
+      "rect": [
+        69,
+        37,
+        90,
+        61
+      ],
+      "selectionSha256": "c70adbbb092041373adaf0a0941f39d0b5a051cd34564be38ea139e3be1f0707"
+    }
+  ],
+  "generatedBy": "tools/seed_prop_semantics.py",
+  "schemaVersion": "prop-source-semantics@1",
+  "source": "modern-traffic-cones",
+  "sourceSha256": "978fc5ab921dcf65d27dd3d6e5e37eb406a008bfd51dcd430eba12caa9a6e781"
+}

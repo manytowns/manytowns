@@ -1,0 +1,147 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://manytowns.local/contracts/asset-request-handoff-v1.schema.json",
+  "title": "Asset request curator handoff wrapper v1",
+  "description": "Check-only transfer contract from staff triage to an asset curator. Unknown fields are rejected so player intake, identity, location, diagnostics, media, and GitHub delivery data cannot cross this boundary.",
+  "$comment": "Consumers must also recompute sha256 and idempotencyKey from recursively key-sorted compact UTF-8 payload JSON, require electedLicenseId to occur in offeredLicenseIds, and reject URL credentials. The lane-specific validators enforce those cross-field constraints without fetching URLs.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["payload", "sha256", "idempotencyKey"],
+  "properties": {
+    "payload": {
+      "$ref": "#/$defs/payload"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "Lowercase SHA-256 of the UTF-8 canonical payload JSON."
+    },
+    "idempotencyKey": {
+      "type": "string",
+      "pattern": "^asset-request-handoff@1:[0-9a-f]{64}$"
+    }
+  },
+  "$defs": {
+    "payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schemaVersion", "route", "curatorBrief", "provenance"],
+      "properties": {
+        "schemaVersion": {
+          "const": "asset-request-handoff@1"
+        },
+        "route": {
+          "enum": ["avatar_layer", "world_prop"]
+        },
+        "curatorBrief": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000,
+          "pattern": "^[^\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f\\u007f]+$"
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sourceLane",
+        "sourceUrls",
+        "offeredLicenseIds",
+        "electedLicenseId",
+        "licenseEvidenceUrls",
+        "authors",
+        "attributionUrls"
+      ],
+      "properties": {
+        "sourceLane": {
+          "enum": ["direct_source", "reference_only"]
+        },
+        "sourceUrls": {
+          "$ref": "#/$defs/urlArray"
+        },
+        "offeredLicenseIds": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 32,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/licenseId"
+          }
+        },
+        "electedLicenseId": {
+          "$ref": "#/$defs/licenseId",
+          "description": "Must also occur in offeredLicenseIds."
+        },
+        "licenseEvidenceUrls": {
+          "$ref": "#/$defs/urlArray"
+        },
+        "authors": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 32,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "^[^\\u0000-\\u001f\\u007f]+$"
+          }
+        },
+        "attributionUrls": {
+          "$ref": "#/$defs/urlArray"
+        },
+        "sourceSha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "sourceLane": {
+                "const": "direct_source"
+              }
+            },
+            "required": ["sourceLane"]
+          },
+          "then": {
+            "required": ["sourceSha256"]
+          }
+        }
+      ]
+    },
+    "urlArray": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 32,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 2048,
+        "pattern": "^https?://",
+        "format": "uri"
+      }
+    },
+    "licenseId": {
+      "enum": [
+        "CC0-1.0",
+        "CC-BY-3.0",
+        "CC-BY-4.0",
+        "OGA-BY-3.0",
+        "OGA-BY-4.0",
+        "CC-BY-SA-3.0",
+        "CC-BY-SA-4.0",
+        "GPL-2.0",
+        "GPL-3.0",
+        "LGPL-3.0",
+        "project-owned"
+      ]
+    }
+  }
+}

@@ -1,0 +1,206 @@
+import type { BuildingRecord } from "../../packs/building-bands.ts";
+import { buildingWindowLayout, validateBuildingRecord } from "../../packs/building-bands.ts";
+import { FRONT_PREFABS, PACK_BRICK_FRONTS, windowHead } from "../../packs/brick-fronts.ts";
+import {
+  CENTRED_DOORS,
+  PACK_CABIN_DOORS,
+  PACK_CABIN_WINDOWS,
+  PACK_STEP_DOORS,
+  RAISED_WINDOWS,
+  STEP_DOORS,
+} from "../../packs/cabin-fronts.ts";
+import { PACK_CABIN_PORCH } from "../../packs/cabin-porch.ts";
+import {
+  PACK_LPCT_FENCE_MED,
+  PACK_LPCT_ROOFS,
+  PACK_LPCT_VICTORIAN,
+  PACK_LPCT_WALLS,
+} from "../../packs/lpc-imported.ts";
+import { PACK_LPCR_BUILDINGS, PACK_LPCR_TERRAIN } from "../../packs/lpc-revised.ts";
+import { LPCR_ROOFING_PACKS } from "../../packs/lpcr-roofing.ts";
+import { gamePropPacks } from "../game-props.ts";
+import { facadePrefab, PROP_PACKS, PROPS } from "../../packs/prop-prefabs.ts";
+import type { ProcessedPack } from "../../packs/types.ts";
+import type { Prefab } from "./kits.ts";
+import type { BrickDoor, BrickWindow } from "./stamps/banded-buildings.ts";
+import type { RoomBuilder } from "../builder.ts";
+
+/**
+ * Stamp one constructor building RECORD into a room. The
+ * record's footprint is a ground plan whose NW tile is (x,y) and whose facade
+ * spans `width`; the facade's base row (yBase) sits at the SOUTH edge of the
+ * footprint so the building rises northward out of its plan — the "footprint,
+ * building above it" semantics the constructor UX locked. `depth` reserves the
+ * ground rows behind the facade (future deep footprints); the facade stamp
+ * registers its own art extent + collision.
+ *
+ * The record is re-validated here (defence in depth — the API validates on
+ * write, but a stamp on unvalidated data would throw deep in the builder).
+ */
+export function applyBuildingRecord(room: RoomBuilder, record: BuildingRecord): void {
+  const reason = validateBuildingRecord(record);
+  if (reason) throw new Error(`applyBuildingRecord: invalid record — ${reason}`);
+  const yBase = record.y + record.depth - 1;
+  const door = resolveDoor(record);
+  if (record.kind === "timber") {
+    applyTimberRecord(room, record, yBase, door);
+    return;
+  }
+  const windows = resolveWindows(record, door);
+  const front = door && brickDoor(record, door);
+  if (record.kind === "mansard") {
+    room.stampMansardBuilding(record.x, yBase, record.width, {
+      roofFamily: record.roofFamily,
+      floors: record.floors,
+      ...(record.storefront ? { storefront: record.storefront } : {}),
+      ...(front ? { door: front } : {}),
+      ...(windows.length ? { windows } : {}),
+    });
+    return;
+  }
+  room.stampBandedBuilding(record.x, yBase, record.width, {
+    roofRecipe: record.roofRecipe!,
+    roofFamily: record.roofFamily,
+    floors: record.floors,
+    ...(record.storefront ? { storefront: record.storefront } : {}),
+    ...(front ? { door: front } : {}),
+    ...(windows.length ? { windows } : {}),
+  });
+}
+
+function applyTimberRecord(
+  room: RoomBuilder,
+  record: BuildingRecord,
+  yBase: number,
+  door: { prefab: Prefab; col: number } | undefined,
+): void {
+  const window = resolveWindowStyle(record);
+  const raised = record.windows && RAISED_WINDOWS[record.windows.prefab];
+  const centred = record.door && CENTRED_DOORS[record.door.prefab];
+  room.stampTimberBuilding(record.x, yBase, record.width, {
+    recipe: record.roofRecipe!,
+    roofFamily: record.roofFamily,
+    wallFamily: record.floors[0]!.family,
+    chimney: PROPS.CHIMNEY_BRICK_BROWN!,
+    ...(door ? { door: { ...door, ...(centred ? { centred } : {}) } } : {}),
+    ...(window ? { window: { prefab: window, ...(raised ? { raised } : {}) } } : {}),
+  });
+}
+
+/** The door as a brick front hangs it: up on a step where its picture has room,
+ * with the record's sign over it. */
+function brickDoor(record: BuildingRecord, door: { prefab: Prefab; col: number }): BrickDoor {
+  const { prefab: name, sign } = record.door!;
+  // The doors drawn for these fronts already stand a step up.
+  const raised = STEP_DOORS[name] ?? (name in FRONT_PREFABS ? door.prefab : undefined);
+  const board = sign === undefined ? undefined : PROPS[sign];
+  if (sign !== undefined && board?.class !== "wall-mount") {
+    throw new Error(`applyBuildingRecord: unknown sign "${sign}"`);
+  }
+  return {
+    prefab: raised ?? door.prefab,
+    col: door.col,
+    ...(raised ? { raised: true } : {}),
+    ...(board ? { sign: board } : {}),
+  };
+}
+
+/** Resolve the record's door name to a stamp prefab, with the checks that
+ * need prefab DIMENSIONS (the grammar validated shape only). */
+function resolveDoor(record: BuildingRecord): { prefab: Prefab; col: number } | undefined {
+  if (!record.door) return undefined;
+  const prefab = facadePrefab(record.door.prefab);
+  if (!prefab) {
+    throw new Error(`applyBuildingRecord: unknown door prefab "${record.door.prefab}"`);
+  }
+  if (prefab.class !== "wall-mount") {
+    throw new Error(`applyBuildingRecord: door "${record.door.prefab}" is not a wall-mount prefab`);
+  }
+  if (record.door.col + prefab.w > record.width) {
+    throw new Error(
+      `applyBuildingRecord: door "${record.door.prefab}" (w ${prefab.w}) at col ` +
+        `${record.door.col} leaves the ${record.width}-wide facade`,
+    );
+  }
+  return { prefab, col: record.door.col };
+}
+
+/** Resolve the record's window STYLE to its wall-mount prefab. */
+function resolveWindowStyle(record: BuildingRecord): Prefab | undefined {
+  if (!record.windows) return undefined;
+  const prefab = facadePrefab(record.windows.prefab);
+  if (!prefab) {
+    throw new Error(`applyBuildingRecord: unknown window prefab "${record.windows.prefab}"`);
+  }
+  if (prefab.class !== "wall-mount") {
+    throw new Error(
+      `applyBuildingRecord: window "${record.windows.prefab}" is not a wall-mount prefab`,
+    );
+  }
+  return prefab;
+}
+
+/** Concrete window placements via the shared buildingWindowLayout rule (the
+ * same rule the studio ghost mirrors). */
+function resolveWindows(
+  record: BuildingRecord,
+  door: { prefab: Prefab; col: number } | undefined,
+): BrickWindow[] {
+  const prefab = resolveWindowStyle(record);
+  if (!prefab) return [];
+  const head = windowHead(record.windows!.prefab, prefab.h);
+  return buildingWindowLayout({
+    width: record.width,
+    wallFloors: record.floors.length,
+    storefront: Boolean(record.storefront),
+    window: { w: prefab.w, h: prefab.h },
+    ...(door ? { door: { col: door.col, w: door.prefab.w } } : {}),
+  }).map((p) => ({ prefab, ...p, ...(head === undefined ? {} : { head }) }));
+}
+
+/** The art sheets a record is drawn from. */
+function buildingPacks(record: BuildingRecord): ProcessedPack[] {
+  const packs: ProcessedPack[] =
+    record.kind === "timber"
+      ? [
+          PACK_LPCT_ROOFS,
+          PACK_LPCT_WALLS,
+          PACK_LPCR_BUILDINGS,
+          PACK_LPCR_TERRAIN,
+          PACK_LPCT_FENCE_MED,
+          PACK_CABIN_PORCH,
+          PACK_CABIN_DOORS,
+          PACK_CABIN_WINDOWS,
+        ]
+      : [
+          PACK_LPCT_ROOFS,
+          PACK_LPCT_VICTORIAN,
+          ...LPCR_ROOFING_PACKS,
+          PACK_BRICK_FRONTS,
+          PACK_STEP_DOORS,
+        ];
+  const pieces = [
+    record.door?.prefab,
+    record.door?.sign,
+    record.windows?.prefab,
+    record.kind === "timber" ? "CHIMNEY_BRICK_BROWN" : undefined,
+  ];
+  for (const name of pieces) {
+    const pack =
+      name && [...PROP_PACKS, ...gamePropPacks()].find((p) => p.pack.name === PROPS[name]?.pack);
+    if (pack) packs.push(pack);
+  }
+  return packs;
+}
+
+/**
+ * Stamp a room's full record set in order (later records draw over earlier).
+ * Art sheets the room does not carry yet are added first, so any map can take
+ * any kind of building and a map without cabins does not load their art.
+ */
+export function applyBuildingRecords(room: RoomBuilder, records: readonly BuildingRecord[]): void {
+  for (const { pack } of records.flatMap(buildingPacks)) {
+    if (!room.hasPack(pack.name)) room.registerPack(pack);
+  }
+  for (const record of records) applyBuildingRecord(room, record);
+}

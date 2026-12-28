@@ -1,0 +1,12 @@
+[LPC] Brick Wall Block Edging
+=============================
+FILE:    Brick Wall Block Edging.png  (192x288 = 6 cols x 9 rows @ 32px)
+         Six wall materials (tan, grey, navy, red, dark, brown), each a 3x3
+         nine-slice with stone-block corners. Used as programmatic interior
+         wall kits (src/rooms/wall-kits.ts).
+ARTISTS: Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling)
+SOURCE:  https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles
+LICENSE: OGA-BY 3.0  (attribution-only)
+DETAILS: Original by Lanea Zimmerman. Recolors by Eliza Wyatt. Extracted from
+         the ElizaWy/LPC upstream (Structure/Walls/Brick Wall Block Edging.png),
+         a curated single-purpose copy for the shipped pack lpcr-brick-edging.

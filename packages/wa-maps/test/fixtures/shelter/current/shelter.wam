@@ -1,0 +1,42 @@
+{
+ "version": "1.0.0",
+ "mapUrl": "./shelter.tmj",
+ "entities": {},
+ "entityCollections": [
+  {
+   "url": "http://play.manytowns.localhost/collections/FurnitureCollection.json",
+   "type": "file"
+  },
+  {
+   "url": "http://play.manytowns.localhost/collections/OfficeCollection.json",
+   "type": "file"
+  },
+  {
+   "url": "http://maps.manytowns.localhost/maps/collections/props/PropCollection.json",
+   "type": "file"
+  }
+ ],
+ "areas": [
+  {
+   "id": "22f1582a-9baa-5859-a0ac-f492e0c05e96",
+   "name": "door-to-lobby",
+   "x": 224,
+   "y": 352,
+   "width": 64,
+   "height": 32,
+   "visible": true,
+   "properties": [
+    {
+     "id": "9cfd3aac-f694-564d-9234-6c243b0555ea",
+     "type": "exit",
+     "url": "../lobby/module-lobby.wam",
+     "areaName": ""
+    }
+   ]
+  }
+ ],
+ "metadata": {
+  "name": "Shelter",
+  "description": "A walled shelter (structure only)."
+ }
+}

@@ -1,0 +1,196 @@
+{
+  "hubs": [
+    {
+      "slug": "millbrook",
+      "name": "Millbrook",
+      "description": "The Millbrook town hub and primary social space.",
+      "visibility": "public"
+    },
+    {
+      "slug": "module-staging",
+      "name": "Module Staging",
+      "description": "A lobby for module doors and shakedown staging.",
+      "visibility": "public"
+    },
+    {
+      "slug": "audio-yard",
+      "name": "Audio Test Yard",
+      "description": "A small public space for checking proximity audio behavior.",
+      "visibility": "public"
+    },
+    {
+      "slug": "builder-gallery",
+      "name": "Builder Gallery",
+      "description": "Staff-only composition and asset review rooms.",
+      "visibility": "staff"
+    },
+    {
+      "slug": "pipeline-lab",
+      "name": "Pipeline Lab",
+      "description": "Staff-only generator and validation test rooms.",
+      "visibility": "staff"
+    }
+  ],
+  "rooms": [
+    {
+      "hubSlug": "millbrook",
+      "path": "maps/demo/mainstreet.wam",
+      "name": "Main Street",
+      "description": "Millbrook's main drag and primary entry.",
+      "visibility": "public",
+      "entry": true,
+      "listed": true,
+      "sortOrder": 10
+    },
+    {
+      "hubSlug": "millbrook",
+      "path": "maps/interiors/row-housing.wam",
+      "name": "Row Housing",
+      "description": "Four private homes opening onto a shared hall.",
+      "visibility": "public",
+      "listed": false,
+      "editorVisible": true,
+      "sortOrder": 16
+    },
+    {
+      "hubSlug": "millbrook",
+      "path": "maps/interiors/shelter.wam",
+      "name": "Shelter",
+      "description": "A small walled interior.",
+      "visibility": "public",
+      "listed": true,
+      "sortOrder": 20
+    },
+    {
+      "hubSlug": "millbrook",
+      "path": "maps/demo/roadside.wam",
+      "name": "Roadside Stop",
+      "description": "An outdoor stop on the edge of town.",
+      "visibility": "public",
+      "listed": true,
+      "sortOrder": 30
+    },
+    {
+      "hubSlug": "millbrook",
+      "path": "maps/interiors/roadside-house.wam",
+      "name": "Roadside House",
+      "description": "A compact furnished interior for the roadside stop.",
+      "visibility": "public",
+      "listed": false,
+      "editorVisible": true,
+      "sortOrder": 31
+    },
+    {
+      "hubSlug": "module-staging",
+      "path": "maps/lobby/module-lobby.wam",
+      "name": "Module Lobby",
+      "description": "Staging for modules and generated antechambers.",
+      "visibility": "public",
+      "entry": true,
+      "listed": true,
+      "sortOrder": 100
+    },
+    {
+      "hubSlug": "audio-yard",
+      "path": "maps/demo/spatial-audio.wam",
+      "name": "Spatial Audio Demo",
+      "description": "A test yard for point and zone audio sources.",
+      "visibility": "public",
+      "entry": true,
+      "listed": true,
+      "sortOrder": 200
+    },
+    {
+      "hubSlug": "pipeline-lab",
+      "path": "maps/sandbox/build-sandbox.wam",
+      "name": "Build Sandbox",
+      "description": "Staff surface for testing claimable building plots and overlays.",
+      "visibility": "staff",
+      "listed": true,
+      "editorVisible": true,
+      "sortOrder": 800
+    },
+    {
+      "hubSlug": "builder-gallery",
+      "path": "maps/zoo/lobby.wam",
+      "name": "The Zoo",
+      "description": "Staff entry to the generated composition gallery.",
+      "visibility": "staff",
+      "entry": true,
+      "editorVisible": true,
+      "sortOrder": 900
+    },
+    {
+      "hubSlug": "builder-gallery",
+      "path": "maps/zoo/buildings.wam",
+      "name": "Zoo: Buildings",
+      "description": "Staff-only buildings composition gallery.",
+      "visibility": "staff",
+      "editorVisible": true,
+      "sortOrder": 910
+    },
+    {
+      "hubSlug": "builder-gallery",
+      "path": "maps/zoo/composition.wam",
+      "name": "Zoo: Composition",
+      "description": "Staff-only composition composition gallery.",
+      "visibility": "staff",
+      "editorVisible": true,
+      "sortOrder": 911
+    },
+    {
+      "hubSlug": "builder-gallery",
+      "path": "maps/zoo/depth.wam",
+      "name": "Zoo: Depth",
+      "description": "Staff-only depth composition gallery.",
+      "visibility": "staff",
+      "editorVisible": true,
+      "sortOrder": 912
+    },
+    {
+      "hubSlug": "builder-gallery",
+      "path": "maps/zoo/elevation.wam",
+      "name": "Zoo: Elevation",
+      "description": "Staff-only elevation composition gallery.",
+      "visibility": "staff",
+      "editorVisible": true,
+      "sortOrder": 913
+    },
+    {
+      "hubSlug": "builder-gallery",
+      "path": "maps/zoo/fences.wam",
+      "name": "Zoo: Fences",
+      "description": "Staff-only fences composition gallery.",
+      "visibility": "staff",
+      "editorVisible": true,
+      "sortOrder": 914
+    },
+    {
+      "hubSlug": "builder-gallery",
+      "path": "maps/zoo/props.wam",
+      "name": "Zoo: Props",
+      "description": "Staff-only props composition gallery.",
+      "visibility": "staff",
+      "editorVisible": true,
+      "sortOrder": 915
+    },
+    {
+      "hubSlug": "builder-gallery",
+      "path": "maps/zoo/terrain.wam",
+      "name": "Zoo: Terrain",
+      "description": "Staff-only terrain composition gallery.",
+      "visibility": "staff",
+      "editorVisible": true,
+      "sortOrder": 916
+    },
+    {
+      "hubSlug": "pipeline-lab",
+      "path": "maps/test/generator-test.wam",
+      "name": "Generator Test Room",
+      "description": "Synthetic generator smoke-test room.",
+      "visibility": "staff",
+      "editorVisible": true,
+      "sortOrder": 1000
+    }
+  ]
+}

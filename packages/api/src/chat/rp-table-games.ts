@@ -1,0 +1,252 @@
+/**
+ * The games that can be played at a table, and what whoever starts one decides: how
+ * many computer players there are and the house rules. Used by the start screen
+ * (rp-table-start.ts), the table itself and the server.
+ */
+
+export type GameId =
+  "draw-poker" | "twenty-one" | "farkle" | "chess" | "checkers" | "four-in-a-row";
+export type Rules = Record<string, number | boolean>;
+
+/** Fixed when the table starts, and shown to everybody before they sit down. */
+export interface Setup {
+  rules: Rules;
+  /** Seats the computer fills until somebody takes them. */
+  computers: number;
+  /** The computer plays well. */
+  hard: boolean;
+  /** Local currency every loser pays the winner, in a game without chips; else 0. */
+  each: number;
+}
+
+export interface HouseRule {
+  key: string;
+  label: string;
+  about?: string;
+  /** What there is to pick from; without it the rule is on or off. */
+  of?: readonly number[];
+  /** What off and on are called, when it is a choice between two things. */
+  names?: readonly [off: string, on: string];
+  /** Only a table for fun can pick anything but the usual. */
+  onlyForFun?: true;
+  usual: number | boolean;
+  /** The rule in the line above the table; nothing when there is nothing to say. */
+  said(value: number | boolean): string;
+}
+
+export interface GameKind {
+  id: GameId;
+  group: string;
+  title: string;
+  about: string;
+  /** Played for chips; else a game has one winner. */
+  chips: boolean;
+  /** Whether local currency can be played for. */
+  forCurrency: boolean;
+  mostComputers: number;
+  rules: readonly HouseRule[];
+}
+
+export const EACH_MAX = 1_000;
+/** What a table goes by when nobody chose anything. */
+export const PLAIN_SETUP: Setup = { rules: {}, computers: 0, hard: false, each: 0 };
+/** The fewest points that count as a first score, where that rule is on. */
+export const FIRST_POINTS = 500;
+
+export const num = (value: number): string => value.toLocaleString("en-US");
+
+const CHIPS: HouseRule = {
+  key: "chips",
+  label: "Chips each",
+  of: [10, 20, 50],
+  usual: 20,
+  said: (chips) => `${chips} chips each`,
+};
+
+const TAKE_BACK: HouseRule = {
+  key: "back",
+  label: "Moves can be taken back",
+  about: "Only if the other player agrees.",
+  usual: false,
+  said: (on) => (on ? "moves can be taken back" : ""),
+};
+
+export const GAMES: readonly GameKind[] = [
+  {
+    id: "draw-poker",
+    group: "Cards",
+    title: "Five-card draw",
+    about: "2-5 players",
+    chips: true,
+    forCurrency: true,
+    mostComputers: 3,
+    rules: [CHIPS],
+  },
+  {
+    id: "twenty-one",
+    group: "Cards",
+    title: "Twenty-one",
+    about: "1-5 players",
+    chips: true,
+    forCurrency: true,
+    mostComputers: 3,
+    rules: [
+      CHIPS,
+      {
+        key: "turns",
+        label: "Who deals",
+        names: ["The computer", "Take turns"],
+        // The computer has no purse to win from or to lose.
+        onlyForFun: true,
+        usual: true,
+        said: (on) => (on ? "" : "the computer deals"),
+      },
+      {
+        key: "natural",
+        label: "Two cards that make 21 pay double",
+        usual: true,
+        said: (on) => (on ? "21 in two cards pays double" : ""),
+      },
+      {
+        key: "stop17",
+        label: "The dealer draws up to 16 and stops at 17",
+        about: "If not, the dealer decides.",
+        usual: true,
+        said: (on) => (on ? "" : "the dealer decides when to stop"),
+      },
+      {
+        key: "double",
+        label: "You can double down and split pairs",
+        usual: true,
+        said: (on) => (on ? "" : "no doubling or splitting"),
+      },
+    ],
+  },
+  {
+    id: "farkle",
+    group: "Dice",
+    title: "Farkle",
+    about: "2-5 players",
+    chips: false,
+    forCurrency: true,
+    mostComputers: 3,
+    rules: [
+      {
+        key: "goal",
+        label: "Play to",
+        of: [2_500, 5_000, 10_000],
+        usual: 5_000,
+        said: (goal) => `first to ${num(Number(goal))}`,
+      },
+      {
+        key: "dice",
+        label: "Dice",
+        of: [5, 6],
+        usual: 6,
+        said: (dice) => (dice === 5 ? "five dice" : ""),
+      },
+      {
+        key: "start",
+        label: `${FIRST_POINTS} points in one turn to get on the board`,
+        usual: false,
+        said: (on) => (on ? `${FIRST_POINTS} to get on the board` : ""),
+      },
+      {
+        key: "strikes",
+        label: "Three farkles in a row cost 500",
+        usual: false,
+        said: (on) => (on ? "three farkles in a row cost 500" : ""),
+      },
+    ],
+  },
+  {
+    id: "chess",
+    group: "Board games",
+    title: "Chess",
+    about: "2 players",
+    chips: false,
+    forCurrency: false,
+    mostComputers: 1,
+    rules: [TAKE_BACK],
+  },
+  {
+    id: "checkers",
+    group: "Board games",
+    title: "Checkers",
+    about: "2 players",
+    chips: false,
+    forCurrency: false,
+    mostComputers: 1,
+    rules: [
+      {
+        key: "must",
+        label: "If you can jump, you have to",
+        usual: true,
+        said: (on) => (on ? "" : "you don't have to jump"),
+      },
+      TAKE_BACK,
+    ],
+  },
+  {
+    id: "four-in-a-row",
+    group: "Board games",
+    title: "Four in a row",
+    about: "2 players",
+    chips: false,
+    forCurrency: false,
+    mostComputers: 1,
+    rules: [TAKE_BACK],
+  },
+];
+
+export const gameKind = (id: string): GameKind | undefined => GAMES.find((one) => one.id === id);
+
+export function ruleOf(id: GameId, { rules }: Pick<Setup, "rules">, key: string): number | boolean {
+  return rules[key] ?? gameKind(id)!.rules.find((rule) => rule.key === key)!.usual;
+}
+
+/** What somebody sent as a setup, checked; null when any of it isn't on offer. */
+export function readSetup(kind: GameKind, stakes: string, value: unknown): Setup | null {
+  const sent = (value ?? {}) as Record<string, unknown>;
+  const picked = (sent.rules ?? {}) as Record<string, unknown>;
+  const rules: Rules = {};
+  for (const { key, of, usual, onlyForFun } of kind.rules) {
+    const choice = picked[key] ?? usual;
+    if (onlyForFun && stakes !== "fun" && choice !== usual) return null;
+    const isOffered = of ? of.includes(choice as number) : typeof choice === "boolean";
+    if (!isOffered) return null;
+    rules[key] = choice as number | boolean;
+  }
+  const isWhole = (n: unknown, most: number): n is number =>
+    Number.isInteger(n) && Number(n) >= 0 && Number(n) <= most;
+  const computers = sent.computers ?? 0;
+  // The computer owes nobody anything, so it only sits at tables for fun.
+  if (!isWhole(computers, stakes === "fun" ? kind.mostComputers : 0)) return null;
+  const pays = stakes === "currency" && !kind.chips;
+  const each = pays ? sent.each : 0;
+  if (!isWhole(each, EACH_MAX) || (pays && each === 0)) return null;
+  return { rules, computers, hard: sent.hard === true, each };
+}
+
+/** The house rules in one line: what is always worth knowing, and what isn't usual. */
+export function houseLine(id: string, { rules }: Pick<Setup, "rules">): string {
+  const kind = gameKind(id);
+  const said = kind?.rules.map((rule) => rule.said(rules[rule.key] ?? rule.usual)) ?? [];
+  const line = said.filter(Boolean).join(", ");
+  return line && `${line[0]!.toUpperCase()}${line.slice(1)}`;
+}
+
+/** How a game words the skill that swaps a card or throws a die again. */
+export interface BendWords {
+  /** Such as "Sleight of Hand". */
+  skill: string;
+  /** What one use takes, such as "1 Luck". */
+  cost: string;
+  /** What that is counted in, such as "Luck". */
+  of: string;
+}
+
+/** The same for somebody who can use it, with how much they have left. */
+export interface Bend extends BendWords {
+  left: number;
+}

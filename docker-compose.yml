@@ -1,0 +1,518 @@
+# Manytowns: everything a game runs on
+#
+# Services: Traefik (proxy) · Authentik (SSO) · the game and its maps · platform Postgres.
+#
+# Plain HTTP on *.localhost, which browsers treat as secure. What adds HTTPS goes in front (docs/running.md).
+#
+# Usage: ./scripts/gen-env.sh && docker compose up -d   (see docs/running.md)
+
+services:
+  reverse-proxy:
+    image: traefik:v3.8.3
+    command:
+      - --log.level=${LOG_LEVEL:-WARN}
+      - --providers.docker
+      # Only this game's own parts. They say manytowns.proxy, not traefik.enable, so that another
+      # game's proxy on the same Docker passes them by: two with the same names stop both.
+      - --providers.docker.exposedbydefault=true
+      - --providers.docker.constraints=Label(`com.docker.compose.project`, `${COMPOSE_PROJECT_NAME}`) && (Label(`manytowns.proxy`, `true`) || Label(`traefik.enable`, `true`))
+      - --providers.docker.network=${COMPOSE_PROJECT_NAME}_edge
+      - --entryPoints.web.address=:80
+      # What stands in front and does HTTPS, if anything. Only its word is taken for who is asking
+      # and for https: without this, links in emails say http and everybody has one address.
+      - --entryPoints.web.forwardedHeaders.trustedIPs=${TRUSTED_PROXIES:-127.0.0.1/32}
+    ports:
+      - "${HTTP_PORT:-80}:80"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    networks:
+      edge:
+        # Split-horizon fix: on the host, *.localhost resolves to loopback; inside
+        # containers it must resolve to Traefik so service-to-service calls that use
+        # public URLs (e.g. the game fetching Authentik's OIDC discovery document) route
+        # through the proxy like a browser's would.
+        aliases:
+          - ${AUTH_DOMAIN}
+          - ${PLAY_DOMAIN:?not in .env. CHANGELOG.md has its name from before}
+          - ${MAPS_DOMAIN}
+          - ${APP_DOMAIN}
+    restart: ${RESTART_POLICY:-unless-stopped}
+
+  # ── Authentik (OIDC / SSO) ────────────────────────────────────────────────
+  authentik-db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: authentik
+      POSTGRES_USER: authentik
+      POSTGRES_PASSWORD: ${AUTHENTIK_PG_PASS:?generate with scripts/gen-env.sh}
+    volumes:
+      - authentik-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -d authentik -U authentik"]
+      start_period: 20s
+      interval: 30s
+      timeout: 5s
+      retries: 5
+    networks:
+      - data
+    restart: ${RESTART_POLICY:-unless-stopped}
+
+  authentik-server:
+    image: ghcr.io/goauthentik/server:2026.8.7
+    user: "1000:1000"
+    command: server
+    environment: &authentik-env
+      AUTHENTIK_SECRET_KEY: ${AUTHENTIK_SECRET_KEY:?generate with scripts/gen-env.sh}
+      AUTHENTIK_POSTGRESQL__HOST: authentik-db
+      AUTHENTIK_POSTGRESQL__NAME: authentik
+      AUTHENTIK_POSTGRESQL__USER: authentik
+      AUTHENTIK_POSTGRESQL__PASSWORD: ${AUTHENTIK_PG_PASS}
+      AUTHENTIK_ERROR_REPORTING__ENABLED: "false"
+      # 2026.8+ honours X-Forwarded-Proto/-Host/-For only from these networks.
+      # Traefik reaches authentik over the compose bridge, whose subnet Docker
+      # assigns from its default pool, so the value must cover the private
+      # ranges. This restates authentik's own default: it does not narrow trust,
+      # it pins it, so an upstream default change cannot break the login path.
+      # MUST be comma-separated, not a JSON array — the Rust and Go loaders that
+      # actually read this key split on "," (ak-common config/mod.rs
+      # list_separator), and a bracketed value parses into invalid CIDRs.
+      AUTHENTIK_LISTEN__TRUSTED_PROXY_CIDRS: "127.0.0.0/8,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16,fe80::/10,::1/128"
+      # First-boot-only bootstrap (no effect on later starts)
+      AUTHENTIK_BOOTSTRAP_PASSWORD: ${AUTHENTIK_BOOTSTRAP_PASSWORD}
+      AUTHENTIK_BOOTSTRAP_TOKEN: ${AUTHENTIK_BOOTSTRAP_TOKEN}
+      AUTHENTIK_BOOTSTRAP_EMAIL: ${AUTHENTIK_BOOTSTRAP_EMAIL}
+      # Consumed by !Env tags in infra/authentik/blueprints/*.yaml
+      PLAY_OIDC_CLIENT_ID: ${PLAY_OIDC_CLIENT_ID:?not in .env. CHANGELOG.md has its name from before}
+      PLAY_OIDC_CLIENT_SECRET: ${PLAY_OIDC_CLIENT_SECRET:?not in .env. CHANGELOG.md has its name from before}
+      PLAY_OIDC_REDIRECT_URI: ${PROTOCOL:-http}://${PLAY_DOMAIN}/openid-callback
+      APP_EXTERNAL_URL: ${PROTOCOL:-http}://${APP_DOMAIN}
+      AUTHENTIK_PUBLIC_URL: ${PROTOCOL:-http}://${AUTH_DOMAIN}
+      AUTHENTIK_EMAIL__HOST: ${AUTHENTIK_EMAIL__HOST:-localhost}
+      AUTHENTIK_EMAIL__PORT: ${AUTHENTIK_EMAIL__PORT:-25}
+      AUTHENTIK_EMAIL__USERNAME: ${AUTHENTIK_EMAIL__USERNAME:-}
+      AUTHENTIK_EMAIL__PASSWORD: ${AUTHENTIK_EMAIL__PASSWORD:-}
+      AUTHENTIK_EMAIL__USE_TLS: ${AUTHENTIK_EMAIL__USE_TLS:-false}
+      AUTHENTIK_EMAIL__USE_SSL: ${AUTHENTIK_EMAIL__USE_SSL:-false}
+      AUTHENTIK_EMAIL__TIMEOUT: ${AUTHENTIK_EMAIL__TIMEOUT:-10}
+      AUTHENTIK_EMAIL__FROM: ${AUTHENTIK_EMAIL__FROM:-}
+    volumes:
+      - type: volume
+        source: authentik-data
+        target: /data
+        volume:
+          nocopy: true
+      - ./infra/authentik/blueprints/app-forward-auth.yaml:/blueprints/custom/app-forward-auth.yaml:ro
+      - ./infra/authentik/blueprints/player-management-service-account.yaml:/blueprints/custom/player-management-service-account.yaml:ro
+      - ./infra/authentik/blueprints/play-oidc.yaml:/blueprints/custom/play-oidc.yaml:ro
+    depends_on:
+      authentik-db:
+        condition: service_healthy
+      authentik-worker:
+        condition: service_healthy
+    labels:
+      manytowns.proxy: "true"
+      traefik.docker.network: "${COMPOSE_PROJECT_NAME}_edge"
+      traefik.http.routers.authentik.rule: "Host(`${AUTH_DOMAIN}`)"
+      traefik.http.routers.authentik.entryPoints: "web"
+      traefik.http.services.authentik.loadbalancer.server.port: "9000"
+    networks:
+      - edge
+      - data
+    restart: ${RESTART_POLICY:-unless-stopped}
+
+  authentik-worker:
+    image: ghcr.io/goauthentik/server:2026.8.7
+    # The pinned lifecycle owns fresh nocopy volumes, then drops the worker to
+    # UID 1000. The server starts only after this one bootstrap owner is healthy.
+    user: root
+    command: worker
+    environment: *authentik-env
+    volumes:
+      - type: volume
+        source: authentik-data
+        target: /data
+        volume:
+          nocopy: true
+      - type: volume
+        source: authentik-certs
+        target: /certs
+        volume:
+          nocopy: true
+      - ./infra/authentik/blueprints/app-forward-auth.yaml:/blueprints/custom/app-forward-auth.yaml:ro
+      - ./infra/authentik/blueprints/player-management-service-account.yaml:/blueprints/custom/player-management-service-account.yaml:ro
+      - ./infra/authentik/blueprints/play-oidc.yaml:/blueprints/custom/play-oidc.yaml:ro
+    depends_on:
+      authentik-db:
+        condition: service_healthy
+    healthcheck:
+      # Avoid re-running the root lifecycle's recursive ownership repair on
+      # every image-default healthcheck.
+      test:
+        [
+          "CMD",
+          "setpriv",
+          "--reuid",
+          "authentik",
+          "--regid",
+          "authentik",
+          "--init-groups",
+          "--",
+          "env",
+          "HOME=/authentik",
+          "ak",
+          "healthcheck",
+        ]
+      start_period: 20s
+      interval: 30s
+      timeout: 5s
+      retries: 5
+    networks:
+      - edge
+      - data
+    restart: ${RESTART_POLICY:-unless-stopped}
+
+  # ── The game (rpgjs/) ─────────────────────────────────────────────────────
+  # The page people play in, the rooms they stand in, and the line the NPCs come in by.
+  game:
+    build:
+      context: .
+      dockerfile: rpgjs/Dockerfile
+      args:
+        THEME: packages/theme/manytowns
+    init: true
+    environment:
+      PLAY_URL: ${PROTOCOL:-http}://${PLAY_DOMAIN}
+      APP_EXTERNAL_URL: ${PROTOCOL:-http}://${APP_DOMAIN}
+      API_URL: http://api:3000
+      START_ROOM_URL: ${START_ROOM_URL}
+      PUBLIC_MAP_STORAGE_URL: ${PROTOCOL:-http}://${MAPS_DOMAIN}
+      INTERNAL_MAP_STORAGE_URL: http://map-storage:3000
+      ADMIN_API_TOKEN: ${ADMIN_API_TOKEN}
+      ADMIN_SOCKETS_TOKEN: ${ADMIN_SOCKETS_TOKEN:?set a dedicated game admin socket token}
+      NPC_SUPERVISOR_TOKEN: ${NPC_SUPERVISOR_TOKEN:?set a dedicated NPC supervisor token}
+      # Seals the cookie that says who signed in.
+      SESSION_SECRET: ${PLAY_SECRET_KEY:?not in .env. CHANGELOG.md has its name from before}
+      # Named after the application in play-oidc.yaml, which is the same on every site. The client ID may differ.
+      OPENID_CLIENT_ISSUER: ${PROTOCOL:-http}://${AUTH_DOMAIN}/application/o/manytowns-hub/
+      # Nobody in here answers https://, so the game doesn't go by that address itself.
+      INTERNAL_OPENID_URL: http://authentik-server:9000
+      OPENID_CLIENT_ID: ${PLAY_OIDC_CLIENT_ID}
+      OPENID_CLIENT_SECRET: ${PLAY_OIDC_CLIENT_SECRET}
+      # Voice for crowds. All three or none.
+      LIVEKIT_HOST: ${LIVEKIT_HOST:-}
+      LIVEKIT_API_KEY: ${LIVEKIT_API_KEY:-}
+      LIVEKIT_API_SECRET: ${LIVEKIT_API_SECRET:-}
+    depends_on:
+      api:
+        condition: service_healthy
+    volumes:
+      # What rooms remember, such as lamps somebody put out.
+      - game-data:/data
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - fetch('http://127.0.0.1:3000/ping').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))
+      start_period: 15s
+      interval: 30s
+      timeout: 5s
+      retries: 5
+    labels:
+      manytowns.proxy: "true"
+      traefik.docker.network: "${COMPOSE_PROJECT_NAME}_edge"
+      traefik.http.routers.game.rule: "Host(`${PLAY_DOMAIN}`)"
+      traefik.http.routers.game.entryPoints: "web"
+      # Every narrower path on this address belongs to somebody else.
+      traefik.http.routers.game.priority: "1"
+      traefik.http.services.game.loadbalancer.server.port: "3000"
+    networks:
+      - edge
+      - app
+    restart: ${RESTART_POLICY:-unless-stopped}
+
+  # ── The maps (packages/api/src/map-store) ─────────────────────────────────
+  # On an address of its own, and in a container of its own so maps outlast an api restart.
+  map-storage:
+    build:
+      context: .
+      dockerfile: packages/api/Dockerfile
+      args:
+        THEME: packages/theme/manytowns
+    command: ["pnpm", "--filter", "@manytowns/api", "start:maps"]
+    # Who the files in the volume already belong to.
+    user: "1000:1000"
+    environment:
+      PORT: "3000"
+      PLATFORM_API_URL: http://api:3000
+      PLAY_URL: ${PROTOCOL:-http}://${PLAY_DOMAIN}
+      # For the map upload pipeline (packages/wa-maps) and the Maps page.
+      MAP_STORAGE_AUTHENTICATION_TOKEN: ${MAP_STORAGE_AUTHENTICATION_TOKEN:?set the map-storage mutation token}
+      REGISTRY_ACTIVATION_TOKEN: ${REGISTRY_ACTIVATION_TOKEN:?set a dedicated registry activation token}
+      RELEASE_APPROVAL_MUTATION_TOKEN: ${RELEASE_APPROVAL_MUTATION_TOKEN:?set the staff mutation lease token}
+      RELEASE_APPROVAL_MAP_STORAGE_HOLDER_EPOCH: ${RELEASE_APPROVAL_MAP_STORAGE_HOLDER_EPOCH:?set the map-storage holder epoch}
+    volumes:
+      - map-storage-data:/maps
+    healthcheck:
+      # Any answer will do: a new world has no maps yet.
+      test:
+        ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/healthz').catch(()=>process.exit(1))"]
+      start_period: 15s
+      interval: 30s
+      timeout: 5s
+      retries: 5
+    labels:
+      manytowns.proxy: "true"
+      traefik.docker.network: "${COMPOSE_PROJECT_NAME}_edge"
+      traefik.http.routers.map-storage.rule: "Host(`${MAPS_DOMAIN}`)"
+      traefik.http.routers.map-storage.entryPoints: "web"
+      traefik.http.services.map-storage.loadbalancer.server.port: "3000"
+    networks:
+      - edge
+      - app
+    restart: ${RESTART_POLICY:-unless-stopped}
+
+  # ── Platform (system of record) ───────────────────────────────────────────
+  api:
+    build:
+      context: .
+      dockerfile: packages/api/Dockerfile
+      args:
+        THEME: packages/theme/manytowns
+    environment:
+      PORT: "3000"
+      ADMIN_API_TOKEN: ${ADMIN_API_TOKEN}
+      ADMIN_SOCKETS_TOKEN: ${ADMIN_SOCKETS_TOKEN:?set a dedicated game admin socket token}
+      PLAY_ADMIN_HTTP_URL: http://game:3000
+      PLAY_ADMIN_WS_URL: ws://game:3000/ws/admin/rooms
+      AUTHENTIK_ADMIN_API_URL: ${AUTHENTIK_ADMIN_API_URL:-}
+      AUTHENTIK_ADMIN_API_TOKEN: ${AUTHENTIK_ADMIN_API_TOKEN:-}
+      AUTHENTIK_PUBLIC_URL: ${PROTOCOL:-http}://${AUTH_DOMAIN}
+      AVATAR_INTERNAL_TOKEN: ${AVATAR_INTERNAL_TOKEN:?set a dedicated avatar service token}
+      REGISTRY_ACTIVATION_TOKEN: ${REGISTRY_ACTIVATION_TOKEN:?set a dedicated registry activation token}
+      ASSET_POLICY_INTERNAL_TOKEN: ${ASSET_POLICY_INTERNAL_TOKEN:?set a dedicated asset policy token}
+      PROXY_ASSERTION_TOKEN: ${PROXY_ASSERTION_TOKEN:?set a dedicated proxy assertion token}
+      ROOM_TOKEN_SECRET: ${ROOM_TOKEN_SECRET:?set a dedicated room token signing secret}
+      NPC_SUPERVISOR_TOKEN: ${NPC_SUPERVISOR_TOKEN:?set a dedicated NPC supervisor token}
+      # Creatures walk a module's room over the line the NPCs use.
+      NPC_SUPERVISOR_GAME_ADDRESS: game:50051
+      # The api is its own freeze/mutation authority now; the client loops back.
+      RELEASE_APPROVAL_FREEZE_STATUS_URL: http://127.0.0.1:3000/internal/freezes/preview
+      RELEASE_APPROVAL_STATUS_TOKEN: ${RELEASE_APPROVAL_STATUS_TOKEN:?set the read-only release freeze token}
+      RELEASE_APPROVAL_MUTATION_TOKEN: ${RELEASE_APPROVAL_MUTATION_TOKEN:?set the staff mutation lease token}
+      RELEASE_APPROVAL_API_HOLDER_EPOCH: ${RELEASE_APPROVAL_API_HOLDER_EPOCH:?set the API holder epoch}
+      GITHUB_APP_ID: ${GITHUB_APP_ID:-}
+      GITHUB_APP_INSTALLATION_ID: ${GITHUB_APP_INSTALLATION_ID:-}
+      GITHUB_APP_PRIVATE_KEY: ${GITHUB_APP_PRIVATE_KEY:-}
+      GITHUB_APP_REPOSITORY: ${GITHUB_APP_REPOSITORY:-}
+      GITHUB_APP_WEBHOOK_SECRET: ${GITHUB_APP_WEBHOOK_SECRET:-}
+      GITHUB_APP_REPOSITORY_ID: ${GITHUB_APP_REPOSITORY_ID:-}
+      FEEDBACK_MEDIA_SECRET: ${FEEDBACK_MEDIA_SECRET:-}
+      FEEDBACK_MEDIA_DIR: ${FEEDBACK_MEDIA_DIR:-}
+      DATABASE_URL: postgres://manytowns_api_login:${PLATFORM_API_DB_PASSWORD:?set the non-superuser platform API database password}@platform-db:5432/platform
+      PUBLIC_MAP_STORAGE_URL: ${PROTOCOL:-http}://${MAPS_DOMAIN}
+      # Internal (service-name) map-storage URL — the map manager lists servable
+      # maps via GET /maps on the compose network, not through Traefik.
+      INTERNAL_MAP_STORAGE_URL: http://map-storage:3000
+      MAP_STORAGE_AUTHENTICATION_TOKEN: ${MAP_STORAGE_AUTHENTICATION_TOKEN:?set the map-storage mutation token}
+      PLAY_URL: ${PROTOCOL:-http}://${PLAY_DOMAIN}
+      APP_EXTERNAL_URL: ${PROTOCOL:-http}://${APP_DOMAIN}
+      START_ROOM_URL: ${START_ROOM_URL}
+      BRAND_TAGLINE: ${BRAND_TAGLINE:-Character Hub}
+      # "true" or empty: a small "Powered by Manytowns" under the game's own logo, where people log in.
+      SHOW_POWERED_BY: ${SHOW_POWERED_BY:-}
+      PLATFORM_ADMIN_EMAILS: ${PLATFORM_ADMIN_EMAILS:-}
+      STUN_SERVER: ${STUN_SERVER:-}
+      CLOUDFLARE_TURN_KEY_ID: ${CLOUDFLARE_TURN_KEY_ID:-}
+      CLOUDFLARE_TURN_API_TOKEN: ${CLOUDFLARE_TURN_API_TOKEN:-}
+      CLOUDFLARE_TURN_TTL_SECONDS: ${CLOUDFLARE_TURN_TTL_SECONDS:-86400}
+    depends_on:
+      platform-db:
+        condition: service_healthy
+    volumes:
+      - feedback-media-data:/data/feedback-media
+      # Deploy-written flag files (version projection, deploy freeze). The
+      # deploy pipeline on the host is the only writer; the api only reads.
+      - ./runtime-data/flags:/run/manytowns-flags:ro
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000/healthz"]
+      start_period: 15s
+      interval: 30s
+      timeout: 5s
+      retries: 5
+    labels:
+      manytowns.proxy: "true"
+      traefik.docker.network: "${COMPOSE_PROJECT_NAME}_edge"
+      # Viewer + /me endpoints, gated by Authentik forward-auth (embedded outpost)
+      traefik.http.routers.platform-app.rule: "Host(`${APP_DOMAIN}`)"
+      traefik.http.routers.platform-app.entryPoints: "web"
+      traefik.http.routers.platform-app.middlewares: "authentik-fa@docker,platform-proxy-assertion@docker"
+      traefik.http.routers.platform-app.service: "platform-app"
+      traefik.http.services.platform-app.loadbalancer.server.port: "3000"
+      # GitHub authenticates this exact raw-body endpoint with its App webhook
+      # HMAC. It intentionally bypasses forward-auth and no other app route.
+      traefik.http.routers.player-reports-github-webhook.rule: "Host(`${APP_DOMAIN}`) && Path(`/webhooks/github/player-reports`) && Method(`POST`)"
+      traefik.http.routers.player-reports-github-webhook.entryPoints: "web"
+      traefik.http.routers.player-reports-github-webhook.priority: "300"
+      traefik.http.routers.player-reports-github-webhook.service: "platform-app"
+      # What the game and its editors read of the props, on the game's own address. The API authenticates the
+      # x-room-token itself, so this narrow route must bypass forward-auth.
+      traefik.http.routers.editor-assets.rule: "Host(`${PLAY_DOMAIN}`) && (Path(`/editor-assets/prop-policy.json`) || Path(`/editor-assets/prop-policy.v2.json`) || Path(`/editor-assets/building-materials.json`) || Path(`/editor-assets/building`) || Path(`/editor-assets/room-props`) || Path(`/editor-assets/homes`) || Path(`/editor-assets/moving-props.json`) || Path(`/editor-assets/art.json`) || Path(`/editor-assets/art-palette.json`) || PathPrefix(`/editor-assets/art/`) || Path(`/editor-assets/radio.json`) || PathPrefix(`/editor-assets/radio/`))"
+      traefik.http.routers.editor-assets.entryPoints: "web"
+      traefik.http.routers.editor-assets.priority: "200"
+      traefik.http.routers.editor-assets.service: "platform-app"
+      # Public live-version projection on the play origin, served by the api.
+      traefik.http.routers.release-version.rule: "Host(`${PLAY_DOMAIN}`) && Path(`/version.json`) && Method(`GET`)"
+      traefik.http.routers.release-version.entryPoints: "web"
+      traefik.http.routers.release-version.priority: "400"
+      traefik.http.routers.release-version.service: "platform-app"
+      # What the world says about itself to anybody, there too.
+      traefik.http.routers.world-page.rule: "Host(`${PLAY_DOMAIN}`) && Path(`/world.json`) && Method(`GET`)"
+      traefik.http.routers.world-page.entryPoints: "web"
+      traefik.http.routers.world-page.priority: "400"
+      traefik.http.routers.world-page.service: "platform-app"
+      traefik.http.middlewares.authentik-fa.forwardauth.address: "http://authentik-server:9000/outpost.goauthentik.io/auth/traefik"
+      traefik.http.middlewares.authentik-fa.forwardauth.trustForwardHeader: "true"
+      # Regex mode strips every matching client header before copying only a
+      # matching Authentik response header. This remains safe when Authentik
+      # intentionally omits an empty optional claim such as mt-user-id.
+      traefik.http.middlewares.authentik-fa.forwardauth.authResponseHeadersRegex: "(?i)^X-Authentik-(Username|Groups|Email|Name|Uid|Jwt)$"
+      # Applied after forward-auth and overwrites any client-supplied value. The
+      # API trusts X-authentik-* identity only when this assertion also matches.
+      traefik.http.middlewares.platform-proxy-assertion.headers.customRequestHeaders.X-Manytowns-Proxy-Assertion: ${PROXY_ASSERTION_TOKEN:?set a dedicated proxy assertion token}
+      # The outpost's own endpoints on the app host (login redirects, callback)
+      # must reach Authentik itself, unauthenticated. Longer rule = higher
+      # priority in Traefik, so this wins over the router above for its paths.
+      traefik.http.routers.platform-app-outpost.rule: "Host(`${APP_DOMAIN}`) && PathPrefix(`/outpost.goauthentik.io/`)"
+      traefik.http.routers.platform-app-outpost.entryPoints: "web"
+      traefik.http.routers.platform-app-outpost.service: "authentik@docker"
+    networks:
+      - edge
+      - app
+      - data
+    restart: ${RESTART_POLICY:-unless-stopped}
+
+  # NPCs have a process of their own, never an in-api background worker. They
+  # join each room on a line of their own to the game, with no browser and no login.
+  # This service is internal-only and reaches the roster through the api, not
+  # PostgreSQL.
+  npc-supervisor:
+    build:
+      context: .
+      dockerfile: packages/spatial-bot/Dockerfile
+    init: true
+    environment:
+      NPC_SUPERVISOR_API_URL: http://api:3000
+      NPC_SUPERVISOR_TOKEN: ${NPC_SUPERVISOR_TOKEN:?set a dedicated NPC supervisor token}
+      NPC_SUPERVISOR_GAME_ADDRESS: game:50051
+      NPC_SUPERVISOR_CAP: ${NPC_SUPERVISOR_CAP:-20}
+      NPC_SUPERVISOR_HEALTH_PORT: "8080"
+      SPATIAL_BOT_ALLOW_NON_TEST_NPC: ${SPATIAL_BOT_ALLOW_NON_TEST_NPC:-false}
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - fetch('http://127.0.0.1:8080/healthz').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))
+      start_period: 20s
+      interval: 30s
+      timeout: 5s
+      retries: 5
+    networks:
+      - edge
+      - app
+    stop_grace_period: 45s
+    restart: ${RESTART_POLICY:-unless-stopped}
+
+  # The ONLY authoritative store for characters, inventories, items, events.
+  # Host port 5433 (5432 is occupied by a host postgres on the dev machine).
+  platform-db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: platform
+      POSTGRES_USER: platform
+      POSTGRES_PASSWORD: ${PLATFORM_DB_PASSWORD:?generate with scripts/gen-env.sh}
+    ports:
+      - "127.0.0.1:${PLATFORM_DB_PORT:-5433}:5432"
+    volumes:
+      - platform-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -d platform -U platform"]
+      start_period: 20s
+      interval: 30s
+      timeout: 5s
+      retries: 5
+    networks:
+      - data
+    restart: ${RESTART_POLICY:-unless-stopped}
+
+  # ── Avatar derive service (character creator live saves) ─────────────
+  # Wraps lpc2woka build_sheet() over HTTP; derives on save + serves the PNG.
+  # Routed under the game domain (/avatars) so woka urls are same-origin with the
+  # game client. Assets are bind-mounted read-only (licensed, never in the image).
+  avatar:
+    build:
+      context: .
+      dockerfile: services/avatar/Dockerfile
+    environment:
+      PORT: "8080"
+      AVATAR_DATA: /data
+      LPC_ASSETS_ROOT: /assets/universal-lpc-generator
+      LPC_DRAWN_FIGURES_ROOT: /assets/drawn-figures
+      API_INTERNAL_URL: http://api:3000
+      AVATAR_INTERNAL_TOKEN: ${AVATAR_INTERNAL_TOKEN:?set a dedicated avatar service token}
+      AVATAR_MAX_REQUEST_BYTES: ${AVATAR_MAX_REQUEST_BYTES:-262144}
+      AVATAR_MAX_CONCURRENT_RENDERS: ${AVATAR_MAX_CONCURRENT_RENDERS:-2}
+      AVATAR_MAX_CONCURRENT_PUBLIC_GETS: ${AVATAR_MAX_CONCURRENT_PUBLIC_GETS:-32}
+      AVATAR_MAX_VALIDATION_CACHE_ENTRIES: ${AVATAR_MAX_VALIDATION_CACHE_ENTRIES:-10000}
+      AVATAR_REQUEST_TIMEOUT_SECONDS: ${AVATAR_REQUEST_TIMEOUT_SECONDS:-15}
+      AVATAR_API_TIMEOUT_SECONDS: ${AVATAR_API_TIMEOUT_SECONDS:-10}
+      AVATAR_CACHE_VALIDATION_TTL_SECONDS: ${AVATAR_CACHE_VALIDATION_TTL_SECONDS:-60}
+      AVATAR_BACKEND_RETRY_SECONDS: ${AVATAR_BACKEND_RETRY_SECONDS:-5}
+    volumes:
+      - ./assets/universal-lpc-generator:/assets/universal-lpc-generator:ro
+      - ./assets/generated/characters:/assets/drawn-figures:ro
+      - avatar-data:/data
+    healthcheck:
+      test:
+        - "CMD"
+        - "python"
+        - "-c"
+        - "import os,urllib.request; r=urllib.request.Request('http://127.0.0.1:8080/readyz',headers={'Authorization':os.environ['AVATAR_INTERNAL_TOKEN']}); urllib.request.urlopen(r)"
+      start_period: 10s
+      interval: 30s
+      timeout: 5s
+      retries: 5
+    labels:
+      manytowns.proxy: "true"
+      traefik.docker.network: "${COMPOSE_PROJECT_NAME}_edge"
+      traefik.http.middlewares.strip-avatars-prefix.stripprefix.prefixes: "/avatars"
+      traefik.http.routers.avatars.middlewares: "strip-avatars-prefix@docker"
+      traefik.http.routers.avatars.rule: "Host(`${PLAY_DOMAIN}`) && PathPrefix(`/avatars`)"
+      traefik.http.routers.avatars.entryPoints: "web"
+      traefik.http.services.avatars.loadbalancer.server.port: "8080"
+    networks:
+      - edge
+      - app
+    restart: ${RESTART_POLICY:-unless-stopped}
+
+networks:
+  edge:
+    driver: bridge
+  app:
+    driver: bridge
+  data:
+    driver: bridge
+
+volumes:
+  authentik-db-data:
+  authentik-data:
+  authentik-certs:
+  game-data:
+  map-storage-data:
+  avatar-data:
+  platform-db-data:
+  feedback-media-data:

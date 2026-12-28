@@ -1,0 +1,2 @@
+ALTER TABLE "character_appearance" ADD COLUMN "palette_class" text DEFAULT 'wasteland_grime' NOT NULL;--> statement-breakpoint
+ALTER TABLE "character_appearance" ADD COLUMN "matches_physrep" boolean DEFAULT true NOT NULL;

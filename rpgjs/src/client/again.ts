@@ -1,0 +1,62 @@
+/** Coming back by itself after the connection was lost, to where the player stood. */
+import type { Point } from "../world/room";
+
+const KEY = "manytowns-lost";
+/** Whoever is away longer comes in by the door. */
+const REMEMBERED_MS = 10 * 60_000;
+/** Losing it this often in a row is no accident, so then they decide. */
+const MOST_TRIES = 3;
+const SAME_TROUBLE_MS = 60_000;
+const WAITS_MS = [1000, 2000, 4000, 8000];
+
+interface Lost extends Point {
+  room: string;
+  at: number;
+  tries: number;
+}
+function read(): Lost | undefined {
+  try {
+    return JSON.parse(sessionStorage.getItem(KEY) ?? "null") ?? undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+let isTrying: boolean | undefined;
+/** False when it keeps going wrong. Otherwise the page loads again once the game answers. */
+export function comeBack(room: string, at: Point): boolean {
+  // RPG-JS tells it again each time its own tries fail.
+  return (isTrying ??= startTrying(room, at));
+}
+function startTrying(room: string, { x, y }: Point): boolean {
+  const before = read();
+  const now = Date.now();
+  const tries = before && now - before.at < SAME_TROUBLE_MS ? before.tries + 1 : 1;
+  sessionStorage.setItem(KEY, JSON.stringify({ room, x, y, at: now, tries } satisfies Lost));
+  if (tries > MOST_TRIES) return false;
+  void (async () => {
+    for (let go = 0; ; go++) {
+      await new Promise((next) => setTimeout(next, WAITS_MS[go] ?? WAITS_MS.at(-1)));
+      const isThere = await fetch("/iframe_api.js", { method: "HEAD", cache: "no-store" }).then(
+        ({ ok }) => ok,
+        () => false,
+      );
+      if (isThere) return location.reload();
+    }
+  })();
+  return true;
+}
+
+/** The same room once more, from the start, at the same spot. */
+export function loadAgain(room: string, { x, y }: Point): void {
+  sessionStorage.setItem(KEY, JSON.stringify({ room, x, y, at: Date.now(), tries: 0 }));
+  location.reload();
+}
+
+/** Where they stood in this room when the connection was lost. Told once. */
+export function placeBefore(room: string): Point | undefined {
+  const lost = read();
+  if (!lost || lost.room !== room || Date.now() - lost.at > REMEMBERED_MS) return undefined;
+  sessionStorage.setItem(KEY, JSON.stringify({ ...lost, room: "" }));
+  return { x: lost.x, y: lost.y };
+}

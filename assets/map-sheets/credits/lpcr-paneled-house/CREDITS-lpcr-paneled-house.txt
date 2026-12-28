@@ -1,0 +1,11 @@
+Paneled House A
+-------------------
+  ARTIST(S): Lanea Zimmerman, Eliza Wyatt (DeathsDarling)
+  LICENSE: OGA-BY 3.0
+  NOTE: Some details hand-painted by Eliza Wyatt
+  ASSETS USED: 
+	- Walls: Siding, Plain
+	- Door: Doorframe A (32x48px)
+	- Window: Ornamental Windows A (resized)
+	- Roof: Gable Shingle Roof A
+	- Steps: Short Steps A

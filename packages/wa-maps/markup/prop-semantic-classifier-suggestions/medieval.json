@@ -1,0 +1,4636 @@
+{
+  "classifier": {
+    "corpusSha256": "15ad9e2db1ebd21bf4767875817ab1bf0d4a6b7f76618100895b9632882171d8",
+    "model": "google/gemini-3.1-pro-preview",
+    "provider": "magica"
+  },
+  "entries": [
+    {
+      "classifierLabel": "STONE_GRAVE_MARKER_B",
+      "currentSemanticName": "STONE_GRAVE_MARKER_G",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "STONE_GRAVE_MARKER_S"
+        }
+      },
+      "id": "classifier-medieval-r00c01-004-s02",
+      "rect": [
+        66,
+        98,
+        95,
+        127
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "2a4e55359e2c736d20a0eda7e3a1b2bc2e13e233855cc7a4e1276fa42ba32e44"
+    },
+    {
+      "classifierLabel": "STONE_GRAVE_MARKER_M",
+      "currentSemanticName": "STONE_GRAVE_MARKER_I",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "STONE_GRAVE_MARKER_Y"
+        }
+      },
+      "id": "classifier-medieval-r00c01-004-s03",
+      "rect": [
+        98,
+        1,
+        159,
+        95
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "8816853b4458bd6a94147564934d52f33d740e5254ba9492078371c98642017c"
+    },
+    {
+      "classifierLabel": "HANGING_SHOP_SIGN_BLANK",
+      "currentSemanticName": "HANGING_SHOP_SIGN_BLANK",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "classifier-unchanged",
+            "closed-set-vision-classifier"
+          ],
+          "value": "HANGING_SHOP_SIGN_BLANK"
+        }
+      },
+      "id": "classifier-medieval-r00c06-003-s01",
+      "rect": [
+        192,
+        3,
+        224,
+        31
+      ],
+      "reviewStatus": "unchanged",
+      "selectionSha256": "1d6beb50705a9a4ade783c1ccf6a2214b8f12750748620fea4ab44b13f72f75d"
+    },
+    {
+      "classifierLabel": "HANGING_SHOP_SIGN_SWORD",
+      "currentSemanticName": "HANGING_SHOP_SIGN_SWORD",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "classifier-unchanged",
+            "closed-set-vision-classifier"
+          ],
+          "value": "HANGING_SHOP_SIGN_SWORD"
+        }
+      },
+      "id": "classifier-medieval-r00c06-003-s02",
+      "rect": [
+        224,
+        3,
+        256,
+        31
+      ],
+      "reviewStatus": "unchanged",
+      "selectionSha256": "73ea2a3a73da650735891256012bcebe7c99d05f2fc6b7cccc83a1b516be47eb"
+    },
+    {
+      "classifierLabel": "HANGING_SHOP_SIGN_BAG",
+      "currentSemanticName": "HANGING_SHOP_SIGN_BAG",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "classifier-unchanged",
+            "closed-set-vision-classifier"
+          ],
+          "value": "HANGING_SHOP_SIGN_BAG"
+        }
+      },
+      "id": "classifier-medieval-r00c06-003-s03",
+      "rect": [
+        256,
+        3,
+        288,
+        31
+      ],
+      "reviewStatus": "unchanged",
+      "selectionSha256": "4e06aa4a18f26b76391f5c767b9ae66ac384c2969403e58f2c339745e7eaa107"
+    },
+    {
+      "classifierLabel": "HANGING_SHOP_SIGN_BAG",
+      "currentSemanticName": "HANGING_SHOP_SIGN_HELMET",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "HANGING_SHOP_SIGN_BAG_B"
+        }
+      },
+      "id": "classifier-medieval-r00c06-003-s04",
+      "rect": [
+        288,
+        3,
+        320,
+        31
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "7b802817de97361a7b77eab5051011602c84591ea3420882d54564ef4215d6ee"
+    },
+    {
+      "classifierLabel": "HANGING_SHOP_SIGN_BAG",
+      "currentSemanticName": "HANGING_SHOP_SIGN_BOTTLE",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "HANGING_SHOP_SIGN_BAG_A"
+        }
+      },
+      "id": "classifier-medieval-r00c06-003-s05",
+      "rect": [
+        320,
+        3,
+        352,
+        31
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "4a9fac64d82f8c23a754a734f2691366cf1e546a188205984471e9c3ccefef6e"
+    },
+    {
+      "classifierLabel": "SETTLEMENT_POST_B",
+      "currentSemanticName": "HANGING_SHOP_SIGN_P",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "SETTLEMENT_POST_B_A"
+        }
+      },
+      "id": "classifier-medieval-r00c06-003-s06",
+      "rect": [
+        352,
+        0,
+        371,
+        28
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "e5f21db5a328e51ee3d960275e0a4259f66a1b2c1f2cb1fb337ccc9bb251095b"
+    },
+    {
+      "classifierLabel": "MARKET_TENT_POLE",
+      "currentSemanticName": "HANGING_SHOP_SIGN_S",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "MARKET_TENT_POLE_E"
+        }
+      },
+      "id": "classifier-medieval-r00c06-003-s07",
+      "rect": [
+        365,
+        28,
+        384,
+        64
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "eca6b872e6d298b3c59f7e2613d8540a94781e1521364ed17c9212cb3fa8e5ae"
+    },
+    {
+      "classifierLabel": "HANGING_CAGE_OR_LANTERN_D",
+      "currentSemanticName": "HANGING_CAGE_OR_LANTERN_A",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "HANGING_CAGE_OR_LANTERN_O"
+        }
+      },
+      "id": "classifier-medieval-r00c12-005",
+      "rect": [
+        384,
+        2,
+        407,
+        31
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "1c130f0de244f7116af21935869e83adc1f92c30c09135698d1f5ba04f84a301"
+    },
+    {
+      "classifierLabel": "CAGE_TORCH_LEFT_1",
+      "currentSemanticName": "HANGING_CAGE_OR_LANTERN_F",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "CAGE_TORCH_LEFT_B"
+        }
+      },
+      "id": "classifier-medieval-r00c13-006",
+      "rect": [
+        416,
+        2,
+        439,
+        31
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "ba897485e4ee24e5d1aef2f8ad577a50feefef9ef3b076f17f2076f710206548"
+    },
+    {
+      "classifierLabel": "HANGING_CAGE_OR_LANTERN_A",
+      "currentSemanticName": "HANGING_BANNER_A",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "HANGING_CAGE_OR_LANTERN_M"
+        }
+      },
+      "id": "classifier-medieval-r00c14-007",
+      "rect": [
+        448,
+        2,
+        470,
+        31
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "5ddde39c947e8b0b96ae364e57b548ae8a38c9b042751f527e2fd6ef741155c8"
+    },
+    {
+      "classifierLabel": "CAGE_TORCH_RIGHT_1",
+      "currentSemanticName": "HANGING_CAGE_OR_LANTERN_Q",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "CAGE_TORCH_RIGHT_B"
+        }
+      },
+      "id": "classifier-medieval-r00c15-008",
+      "rect": [
+        480,
+        2,
+        503,
+        31
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "0ba47c343ba0fdf69bab65ad1d3ce05b9a31e11b67bb0e09d535d926761735d5"
+    },
+    {
+      "classifierLabel": "HANGING_SHOP_SIGN_BOOK",
+      "currentSemanticName": "HANGING_SHOP_SIGN_BOOK",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "classifier-unchanged",
+            "closed-set-vision-classifier"
+          ],
+          "value": "HANGING_SHOP_SIGN_BOOK"
+        }
+      },
+      "id": "classifier-medieval-r01c06-013-s01",
+      "rect": [
+        192,
+        35,
+        224,
+        63
+      ],
+      "reviewStatus": "unchanged",
+      "selectionSha256": "6868bcf8e9c7749d2030c0ec15833cb3733eb4f392fab6ad913507aa7f75a9bf"
+    },
+    {
+      "classifierLabel": "HANGING_SHOP_SIGN_BEER",
+      "currentSemanticName": "HANGING_SHOP_SIGN_BEER",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "classifier-unchanged",
+            "closed-set-vision-classifier"
+          ],
+          "value": "HANGING_SHOP_SIGN_BEER"
+        }
+      },
+      "id": "classifier-medieval-r01c06-013-s02",
+      "rect": [
+        224,
+        35,
+        256,
+        63
+      ],
+      "reviewStatus": "unchanged",
+      "selectionSha256": "0df883aa33adf115c6f7af985eff5c13608a29d5c1bfc3ea07deee3ccd00e2e3"
+    },
+    {
+      "classifierLabel": "HANGING_SHOP_SIGN_INN",
+      "currentSemanticName": "HANGING_SHOP_SIGN_INN",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "classifier-unchanged",
+            "closed-set-vision-classifier"
+          ],
+          "value": "HANGING_SHOP_SIGN_INN"
+        }
+      },
+      "id": "classifier-medieval-r01c06-013-s03",
+      "rect": [
+        256,
+        35,
+        288,
+        63
+      ],
+      "reviewStatus": "unchanged",
+      "selectionSha256": "4a4c932733e211415ce63be269fcb59795cd2acd798e7ba64883872bed5df5fd"
+    },
+    {
+      "classifierLabel": "HANGING_SHOP_SIGN_JEWELRY",
+      "currentSemanticName": "HANGING_SHOP_SIGN_JEWELRY",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "classifier-unchanged",
+            "closed-set-vision-classifier"
+          ],
+          "value": "HANGING_SHOP_SIGN_JEWELRY"
+        }
+      },
+      "id": "classifier-medieval-r01c06-013-s04",
+      "rect": [
+        288,
+        35,
+        320,
+        63
+      ],
+      "reviewStatus": "unchanged",
+      "selectionSha256": "44093635e8393fc6bc9586a7c8d65df85641fbcaeaa83b68cda892f69cc11c80"
+    },
+    {
+      "classifierLabel": "HANGING_SHOP_SIGN_TOOLS",
+      "currentSemanticName": "HANGING_SHOP_SIGN_TOOLS",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "classifier-unchanged",
+            "closed-set-vision-classifier"
+          ],
+          "value": "HANGING_SHOP_SIGN_TOOLS"
+        }
+      },
+      "id": "classifier-medieval-r01c06-013-s05",
+      "rect": [
+        320,
+        35,
+        352,
+        63
+      ],
+      "reviewStatus": "unchanged",
+      "selectionSha256": "aa1c1ab0974cc43c7db682531b713f034b70f1b67bdc1976f5ff20fdc5937c37"
+    },
+    {
+      "classifierLabel": "HANGING_CAGE_OR_LANTERN_D",
+      "currentSemanticName": "HANGING_CAGE_OR_LANTERN_C",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "HANGING_CAGE_OR_LANTERN_N"
+        }
+      },
+      "id": "classifier-medieval-r01c12-009",
+      "rect": [
+        394,
+        34,
+        416,
+        63
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "023372b97a0bfd1b470333781f42b20998ebae7fb54f08a097eec01983ee6c96"
+    },
+    {
+      "classifierLabel": "HANGING_CAGE_OR_LANTERN_A",
+      "currentSemanticName": "HANGING_CAGE_OR_LANTERN_H",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "HANGING_CAGE_OR_LANTERN_K"
+        }
+      },
+      "id": "classifier-medieval-r01c13-010",
+      "rect": [
+        425,
+        34,
+        448,
+        63
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "68c3e5099f4735b4b11b8f3c16889b726bee5ff6daced6983da71401350fd2d8"
+    },
+    {
+      "classifierLabel": "HANGING_CAGE_OR_LANTERN_A",
+      "currentSemanticName": "HANGING_CAGE_OR_LANTERN_X",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "HANGING_CAGE_OR_LANTERN_L"
+        }
+      },
+      "id": "classifier-medieval-r01c14-011",
+      "rect": [
+        458,
+        34,
+        480,
+        63
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "40cb642486b5577ef7bd2fb3482b08f584879c23970ae0f6df27d5edb307dc28"
+    },
+    {
+      "classifierLabel": "HANGING_CAGE_OR_LANTERN_H",
+      "currentSemanticName": "HANGING_CAGE_OR_LANTERN_Y",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "HANGING_CAGE_OR_LANTERN_P"
+        }
+      },
+      "id": "classifier-medieval-r01c15-012",
+      "rect": [
+        489,
+        34,
+        512,
+        63
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "ead99bab1925df49ce0aea6bec07caee1ed744c007c6d68fcf2310c3568f758e"
+    },
+    {
+      "classifierLabel": "HANGING_CAGE_OR_LANTERN_D",
+      "currentSemanticName": "HANGING_CAGE_OR_LANTERN_D",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "classifier-unchanged",
+            "closed-set-vision-classifier"
+          ],
+          "value": "HANGING_CAGE_OR_LANTERN_D"
+        }
+      },
+      "id": "classifier-medieval-r02c12-014-s01",
+      "rect": [
+        394,
+        66,
+        408,
+        96
+      ],
+      "reviewStatus": "unchanged",
+      "selectionSha256": "77a42cd77fed1c00c69b74d7c75a51881ecc093862e2d1c4cafb90e5cdd3f33f"
+    },
+    {
+      "classifierLabel": "HANGING_CAGE_OR_LANTERN_A",
+      "currentSemanticName": "HANGING_CAGE_OR_LANTERN_G",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "HANGING_CAGE_OR_LANTERN_I"
+        }
+      },
+      "id": "classifier-medieval-r02c13-015-s01",
+      "rect": [
+        423,
+        66,
+        442,
+        96
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "261a756375faa7eabcc534095a872302382dabab62a1a881c936a8e1b845486d"
+    },
+    {
+      "classifierLabel": "HANGING_CAGE_OR_LANTERN_A",
+      "currentSemanticName": "HANGING_CAGE_OR_LANTERN_Z",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "HANGING_CAGE_OR_LANTERN_E"
+        }
+      },
+      "id": "classifier-medieval-r02c14-016-s01",
+      "rect": [
+        456,
+        66,
+        475,
+        96
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "0179c621ed96b60734a03dad7f9fa03d2e2c2971097588d787fb2926249b90fc"
+    },
+    {
+      "classifierLabel": "HANGING_CAGE_OR_LANTERN_A",
+      "currentSemanticName": "HANGING_CAGE_OR_LANTERN_W",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "HANGING_CAGE_OR_LANTERN_J"
+        }
+      },
+      "id": "classifier-medieval-r02c15-017-s01",
+      "rect": [
+        488,
+        66,
+        507,
+        96
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "1006f78722116aa23fd708b4b207786ab631e54dfa21b9b8bfe2c0030da8dadc"
+    },
+    {
+      "classifierLabel": "STONE_GRAVE_MARKER_H",
+      "currentSemanticName": "STONE_GRAVE_MARKER_B",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "STONE_GRAVE_MARKER_W"
+        }
+      },
+      "id": "classifier-medieval-r03c00-022",
+      "rect": [
+        3,
+        104,
+        26,
+        123
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "651257b976bd3ac39c37ef159f7091849fa21f71709572a6f414314d1a43498e"
+    },
+    {
+      "classifierLabel": "STONE_GRAVE_MARKER_A",
+      "currentSemanticName": "STONE_GRAVE_MARKER_E",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "STONE_GRAVE_MARKER_Q"
+        }
+      },
+      "id": "classifier-medieval-r03c01-021",
+      "rect": [
+        36,
+        103,
+        59,
+        122
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "3ac09986b482c3de6b7a23b54c0da6f8f27444dc5be0016ae4bf9ef9f5ca6b39"
+    },
+    {
+      "classifierLabel": "STONE_GRAVE_MARKER_B",
+      "currentSemanticName": "STONE_GRAVE_MARKER_J",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "STONE_GRAVE_MARKER_T"
+        }
+      },
+      "id": "classifier-medieval-r03c03-018",
+      "rect": [
+        98,
+        98,
+        127,
+        127
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "a8ea2cd28491c2c9931c733e7ac9236a916b04eec5f2bc5fa6abf5299c844b92"
+    },
+    {
+      "classifierLabel": "WOOD_GRAVE_MARKER_O",
+      "currentSemanticName": "WOOD_GRAVE_MARKER_O",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "classifier-unchanged",
+            "closed-set-vision-classifier"
+          ],
+          "value": "WOOD_GRAVE_MARKER_O"
+        }
+      },
+      "id": "classifier-medieval-r03c04-019-s01-s01",
+      "rect": [
+        166,
+        98,
+        184,
+        127
+      ],
+      "reviewStatus": "unchanged",
+      "selectionSha256": "569e9dc41c1c7264e7269004c677fd565efdfeb046a2223f1f1725ed001d0115"
+    },
+    {
+      "classifierLabel": "STONE_GRAVE_MARKER_K",
+      "currentSemanticName": "STONE_GRAVE_MARKER_N",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "STONE_GRAVE_MARKER_X"
+        }
+      },
+      "id": "classifier-medieval-r03c04-019-s03",
+      "rect": [
+        130,
+        130,
+        159,
+        159
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "8dfc83ff3a8823af123b6369c2704a0abb5a640b6f2599708345a05ca59f215b"
+    },
+    {
+      "classifierLabel": "WOOD_SIGN_POINT_LEFT",
+      "currentSemanticName": "WOOD_SIGN_POINT_LEFT",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "classifier-unchanged",
+            "closed-set-vision-classifier"
+          ],
+          "value": "WOOD_SIGN_POINT_LEFT"
+        }
+      },
+      "id": "classifier-medieval-r03c04-019-s06-s01",
+      "rect": [
+        193,
+        128,
+        223,
+        160
+      ],
+      "reviewStatus": "unchanged",
+      "selectionSha256": "0de74d7963c208ae1005c73b5c74487ad17f4831fb5a224ed7b690c19e409a98"
+    },
+    {
+      "classifierLabel": "WOOD_SIGN_SQUARE",
+      "currentSemanticName": "WOOD_SIGN_SQUARE",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "classifier-unchanged",
+            "closed-set-vision-classifier"
+          ],
+          "value": "WOOD_SIGN_SQUARE"
+        }
+      },
+      "id": "classifier-medieval-r03c04-019-s07-s01",
+      "rect": [
+        193,
+        160,
+        223,
+        192
+      ],
+      "reviewStatus": "unchanged",
+      "selectionSha256": "a08875615df7d06a0461b2c698e98e411194d85c9d9227c2fc9905b7ff6a2e38"
+    },
+    {
+      "classifierLabel": "WOOD_SIGN",
+      "currentSemanticName": "WOOD_SIGN",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "classifier-unchanged",
+            "closed-set-vision-classifier"
+          ],
+          "value": "WOOD_SIGN"
+        }
+      },
+      "id": "classifier-medieval-r03c04-019-s08-s01",
+      "rect": [
+        225,
+        128,
+        255,
+        160
+      ],
+      "reviewStatus": "unchanged",
+      "selectionSha256": "baf66be30a2c303539e58da827e906565e95831d552ba2bf2e2aef95dddef3e9"
+    },
+    {
+      "classifierLabel": "WOOD_SIGN_SQUARE_PAPERS",
+      "currentSemanticName": "WOOD_SIGN_SQUARE_PAPERS",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "classifier-unchanged",
+            "closed-set-vision-classifier"
+          ],
+          "value": "WOOD_SIGN_SQUARE_PAPERS"
+        }
+      },
+      "id": "classifier-medieval-r03c04-019-s09-s01",
+      "rect": [
+        225,
+        160,
+        255,
+        192
+      ],
+      "reviewStatus": "unchanged",
+      "selectionSha256": "b1dae8c5c16d232df0d649ad59dbedd9bd21ed2e84a7ed6642a31299c9866a47"
+    },
+    {
+      "classifierLabel": "WOODEN_CLOTHESLINE",
+      "currentSemanticName": "WOODEN_CLOTHESLINE",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "classifier-unchanged",
+            "closed-set-vision-classifier"
+          ],
+          "value": "WOODEN_CLOTHESLINE"
+        }
+      },
+      "id": "classifier-medieval-r03c04-019-s11-s01",
+      "rect": [
+        204,
+        196,
+        277,
+        224
+      ],
+      "reviewStatus": "unchanged",
+      "selectionSha256": "4221367a91fb73a67a694e419f280fe185e19c55ca94f8ab1556556a2c9ec5df"
+    },
+    {
+      "classifierLabel": "SCARECROW",
+      "currentSemanticName": "SCARECROW",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "classifier-unchanged",
+            "closed-set-vision-classifier"
+          ],
+          "value": "SCARECROW"
+        }
+      },
+      "id": "classifier-medieval-r03c04-019-s15",
+      "rect": [
+        322,
+        130,
+        352,
+        192
+      ],
+      "reviewStatus": "unchanged",
+      "selectionSha256": "7f247ea9226b6a3a265aa1a4daf395f8e2e0731b3178196b0c45df7c3f567c01"
+    },
+    {
+      "classifierLabel": "HANGING_LAUNDRY_SHEET",
+      "currentSemanticName": "HANGING_LAUNDRY_SHEET",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "classifier-unchanged",
+            "closed-set-vision-classifier"
+          ],
+          "value": "HANGING_LAUNDRY_SHEET"
+        }
+      },
+      "id": "classifier-medieval-r03c04-019-s16",
+      "rect": [
+        352,
+        130,
+        385,
+        159
+      ],
+      "reviewStatus": "unchanged",
+      "selectionSha256": "0a3b66bfc017ee7f56e43c7fcbdd8ac87af9725db7159b17ddee954a52eb7ade"
+    },
+    {
+      "classifierLabel": "STONE_GRAVE_POOL_1",
+      "currentSemanticName": "HANGING_CAGE_OR_LANTERN_B",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "STONE_GRAVE_POOL_1_A"
+        }
+      },
+      "id": "classifier-medieval-r03c04-019-s18",
+      "rect": [
+        392,
+        138,
+        406,
+        159
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "1aa0dd06738eea5c31691594e407a4e3f8e5a43f8efbd8f8a55dfb4e14daecb8"
+    },
+    {
+      "classifierLabel": "STONE_GRAVE_MARKER_C",
+      "currentSemanticName": "STONE_GRAVE_MARKER_M",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "STONE_GRAVE_MARKER_U"
+        }
+      },
+      "id": "classifier-medieval-r03c04-020",
+      "rect": [
+        130,
+        98,
+        159,
+        127
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "b61942f4042faa82a89907ca44b8448e7d32773109fcc14744abb9320373537b"
+    },
+    {
+      "classifierLabel": "STONE_GRAVE_MARKER_A",
+      "currentSemanticName": "STONE_GRAVE_MARKER_A",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "classifier-unchanged",
+            "closed-set-vision-classifier"
+          ],
+          "value": "STONE_GRAVE_MARKER_A"
+        }
+      },
+      "id": "classifier-medieval-r04c00-028",
+      "rect": [
+        2,
+        135,
+        15,
+        154
+      ],
+      "reviewStatus": "unchanged",
+      "selectionSha256": "6eac99a36e44c8965c19d3deac936db6474adc867494ba3b1e4d0295a425d0a9"
+    },
+    {
+      "classifierLabel": "STONE_GRAVE_MARKER_F",
+      "currentSemanticName": "STONE_GRAVE_MARKER_D",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "STONE_GRAVE_MARKER_V"
+        }
+      },
+      "id": "classifier-medieval-r04c00-030",
+      "rect": [
+        15,
+        137,
+        30,
+        156
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "99ea59565e84a50845159f5b9b705727a711b86665f16e89534a050989e2944f"
+    },
+    {
+      "classifierLabel": "STONE_GRAVE_MARKER_A",
+      "currentSemanticName": "STONE_GRAVE_MARKER_F",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "STONE_GRAVE_MARKER_R"
+        }
+      },
+      "id": "classifier-medieval-r04c01-029",
+      "rect": [
+        36,
+        135,
+        59,
+        154
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "21b2687e117b6849e21f50fabd9cc572b9a2cc908a6698c6f1329d44a76c306d"
+    },
+    {
+      "classifierLabel": "STONE_GRAVE_MARKER_A",
+      "currentSemanticName": "STONE_GRAVE_MARKER_H",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "STONE_GRAVE_MARKER_P"
+        }
+      },
+      "id": "classifier-medieval-r04c02-023",
+      "rect": [
+        66,
+        130,
+        95,
+        159
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "9a173b5c0f240794e00056006e9122369f20dbbef6763fafffd0d3776f3a88b2"
+    },
+    {
+      "classifierLabel": "STONE_GRAVE_MARKER_A",
+      "currentSemanticName": "STONE_GRAVE_MARKER_K",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "STONE_GRAVE_MARKER_O"
+        }
+      },
+      "id": "classifier-medieval-r04c03-024",
+      "rect": [
+        98,
+        130,
+        127,
+        159
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "8e53e681d3809b1ed897e804c32f26778e61d045b9df318dc361e1df2b5888f4"
+    },
+    {
+      "classifierLabel": "CAGE_TORCH_STRAIGHT_1",
+      "currentSemanticName": "BURNING_CAGE_TORCH_STRAIGHT_1",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "CAGE_TORCH_STRAIGHT_A"
+        }
+      },
+      "id": "classifier-medieval-r04c13-025-s03",
+      "rect": [
+        427,
+        160,
+        440,
+        191
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "c0252fb3642b32e7c126b546c5f2f07b5b9c584a27aec2dd5f370f9e42d5e2cd"
+    },
+    {
+      "classifierLabel": "BURNING_CAGE_TORCH_STRAIGHT_1",
+      "currentSemanticName": "CAGE_TORCH_RIGHT_1",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "BURNING_CAGE_TORCH_STRAIGHT_1_D"
+        }
+      },
+      "id": "classifier-medieval-r04c13-025-s04",
+      "rect": [
+        416,
+        192,
+        431,
+        223
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "966a72b83503aa43f7b959328cc327026ef575b808dea32b1705fae1ec1fd92e"
+    },
+    {
+      "classifierLabel": "CAGE_TORCH_STRAIGHT_1",
+      "currentSemanticName": "CAGE_TORCH_STRAIGHT_1",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "classifier-unchanged",
+            "closed-set-vision-classifier"
+          ],
+          "value": "CAGE_TORCH_STRAIGHT_1"
+        }
+      },
+      "id": "classifier-medieval-r04c14-026-s03",
+      "rect": [
+        459,
+        160,
+        472,
+        191
+      ],
+      "reviewStatus": "unchanged",
+      "selectionSha256": "1e30332313c8fa48377a1cf5890ea16ec84c2d53514e28c9cdf210fde66a990e"
+    },
+    {
+      "classifierLabel": "BURNING_CAGE_TORCH_STRAIGHT_1",
+      "currentSemanticName": "CAGE_TORCH_STRAIGHT_2",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "BURNING_CAGE_TORCH_STRAIGHT_1_B"
+        }
+      },
+      "id": "classifier-medieval-r04c15-027-s03",
+      "rect": [
+        491,
+        160,
+        504,
+        191
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "d740673a42e22517f7aa271809cd33c6d94d834540b090330faef92b7b871628"
+    },
+    {
+      "classifierLabel": "BURNING_CAGE_TORCH_STRAIGHT_1",
+      "currentSemanticName": "CAGE_TORCH_RIGHT_2",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "BURNING_CAGE_TORCH_STRAIGHT_1_A"
+        }
+      },
+      "id": "classifier-medieval-r04c15-027-s04",
+      "rect": [
+        480,
+        192,
+        495,
+        223
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "1d91e3ae34079617205e4d34aee92c30c8a32cec000c31bc9e20525f01e293ce"
+    },
+    {
+      "classifierLabel": "STONE_GRAVE_MARKER_A",
+      "currentSemanticName": "STONE_GRAVE_MARKER_C",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "STONE_GRAVE_MARKER_L"
+        }
+      },
+      "id": "classifier-medieval-r05c00-031-s01",
+      "rect": [
+        8,
+        164,
+        24,
+        192
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "b9368e7da1c2ad008b0a2c7cd30fa9ae4ebc59eac7faa7bf671d169062730065"
+    },
+    {
+      "classifierLabel": "STONE_SARCOPHAGUS_A",
+      "currentSemanticName": "STONE_SARCOPHAGUS_A",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "classifier-unchanged",
+            "closed-set-vision-classifier"
+          ],
+          "value": "STONE_SARCOPHAGUS_A"
+        }
+      },
+      "id": "classifier-medieval-r05c01-034",
+      "rect": [
+        35,
+        171,
+        96,
+        209
+      ],
+      "reviewStatus": "unchanged",
+      "selectionSha256": "57fe2f5676fb1dab15b994dd771c79f55e61e7dbfc93ee376d14dfcc7a1b8b97"
+    },
+    {
+      "classifierLabel": "STONE_GRAVE_POOL_1",
+      "currentSemanticName": "STONE_GRAVE_POOL_1",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "classifier-unchanged",
+            "closed-set-vision-classifier"
+          ],
+          "value": "STONE_GRAVE_POOL_1"
+        }
+      },
+      "id": "classifier-medieval-r05c03-033",
+      "rect": [
+        100,
+        170,
+        124,
+        192
+      ],
+      "reviewStatus": "unchanged",
+      "selectionSha256": "46722aa5fab653beb94ede6968b8f75ad25c0b00d8cc6fba4d80dc24677ca586"
+    },
+    {
+      "classifierLabel": "HANGING_LAUNDRY_SOCKS",
+      "currentSemanticName": "HANGING_LAUNDRY_SOCKS",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "classifier-unchanged",
+            "closed-set-vision-classifier"
+          ],
+          "value": "HANGING_LAUNDRY_SOCKS"
+        }
+      },
+      "id": "classifier-medieval-r05c11-032",
+      "rect": [
+        352,
+        167,
+        384,
+        178
+      ],
+      "reviewStatus": "unchanged",
+      "selectionSha256": "9e21fdb97ff1019d98f3c0b71b8d27132a7eed2c4faeee27d0fd47beaf8fe0bb"
+    },
+    {
+      "classifierLabel": "CAGE_TORCH_CENTER_UNLIT",
+      "currentSemanticName": "CAGE_TORCH_CENTER_UNLIT",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "classifier-unchanged",
+            "closed-set-vision-classifier"
+          ],
+          "value": "CAGE_TORCH_CENTER_UNLIT"
+        }
+      },
+      "id": "classifier-medieval-r05c12-035",
+      "rect": [
+        395,
+        171,
+        408,
+        191
+      ],
+      "reviewStatus": "unchanged",
+      "selectionSha256": "3ec683f5b525a17bca2adef37f6f717469f704ea38d3c3b0aa4ea84536050ba0"
+    },
+    {
+      "classifierLabel": "STONE_GRAVE_POOL_1",
+      "currentSemanticName": "STONE_MONUMENT_POOL",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "STONE_GRAVE_POOL_1_B"
+        }
+      },
+      "id": "classifier-medieval-r06c03-039",
+      "rect": [
+        100,
+        202,
+        124,
+        224
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "eef1820f1277ef57a6bc7c868ab1740265c618b466cc68b59b54b6372f9e0ec2"
+    },
+    {
+      "classifierLabel": "STONE_MONUMENT_BOWL",
+      "currentSemanticName": "STONE_MONUMENT_BOWL",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "classifier-unchanged",
+            "closed-set-vision-classifier"
+          ],
+          "value": "STONE_MONUMENT_BOWL"
+        }
+      },
+      "id": "classifier-medieval-r06c04-040",
+      "rect": [
+        128,
+        202,
+        160,
+        224
+      ],
+      "reviewStatus": "unchanged",
+      "selectionSha256": "d0378036f74a9bb2739fca5a8a2c69ef803d90b7ea961222dfded00d55d1340e"
+    },
+    {
+      "classifierLabel": "LAUNDRY_OR_CLOTH_DISPLAY_A",
+      "currentSemanticName": "LAUNDRY_OR_CLOTH_DISPLAY_A",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "classifier-unchanged",
+            "closed-set-vision-classifier"
+          ],
+          "value": "LAUNDRY_OR_CLOTH_DISPLAY_A"
+        }
+      },
+      "id": "classifier-medieval-r06c09-037",
+      "rect": [
+        288,
+        198,
+        352,
+        224
+      ],
+      "reviewStatus": "unchanged",
+      "selectionSha256": "4e6820ae6cfe468120f9cd2a4edd094ed992aba947ee4753627111e485dddfa1"
+    },
+    {
+      "classifierLabel": "MARKET_TENT_POLE",
+      "currentSemanticName": "SETTLEMENT_POST_B",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "MARKET_TENT_POLE_C"
+        }
+      },
+      "id": "classifier-medieval-r06c11-038",
+      "rect": [
+        364,
+        198,
+        372,
+        277
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "16f852c83ed91d1c3e64771ae3d3efa85c8cf9e8572a3ff7850b82379d49e478"
+    },
+    {
+      "classifierLabel": "CAGE_TORCH_RIGHT_UNLIT",
+      "currentSemanticName": "CAGE_TORCH_RIGHT_UNLIT",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "classifier-unchanged",
+            "closed-set-vision-classifier"
+          ],
+          "value": "CAGE_TORCH_RIGHT_UNLIT"
+        }
+      },
+      "id": "classifier-medieval-r06c12-041",
+      "rect": [
+        384,
+        204,
+        398,
+        223
+      ],
+      "reviewStatus": "unchanged",
+      "selectionSha256": "2e27a5f10a029b290fdb43447d1a988ad533de3c5ad136273e79d2fafed634fe"
+    },
+    {
+      "classifierLabel": "BURNING_CAGE_TORCH_STRAIGHT_1",
+      "currentSemanticName": "CAGE_TORCH_RIGHT_3",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "BURNING_CAGE_TORCH_STRAIGHT_1_C"
+        }
+      },
+      "id": "classifier-medieval-r06c14-036",
+      "rect": [
+        448,
+        192,
+        463,
+        223
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "84ff1fafd65e32cc4f6d4aaeb40e64bfaf708a6e85f83edaf9e510e848831876"
+    },
+    {
+      "classifierLabel": "STONE_MONUMENT_E",
+      "currentSemanticName": "STONE_MONUMENT_C",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "STONE_MONUMENT_M"
+        }
+      },
+      "id": "classifier-medieval-r07c01-043",
+      "rect": [
+        38,
+        225,
+        56,
+        256
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "363588dcf9bc502e40f7e4e9878f267f39f38386d5d73f662ba142d539e80b6d"
+    },
+    {
+      "classifierLabel": "STONE_MONUMENT_C",
+      "currentSemanticName": "STONE_MONUMENT_E",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "STONE_MONUMENT_J"
+        }
+      },
+      "id": "classifier-medieval-r07c03-045",
+      "rect": [
+        99,
+        234,
+        128,
+        284
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "ab33f5012cf3058ccc199c984b98f2500ab85f0b5860eeb8b3216de411211741"
+    },
+    {
+      "classifierLabel": "STONE_MONUMENT_BOWL",
+      "currentSemanticName": "STONE_MONUMENT_H",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "STONE_MONUMENT_BOWL_A"
+        }
+      },
+      "id": "classifier-medieval-r07c04-046",
+      "rect": [
+        128,
+        234,
+        160,
+        288
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "bceb0f6142be7268d7a8ce02ffde4c5026ad1193bbbf396fed6b24a205d5bf2d"
+    },
+    {
+      "classifierLabel": "WOOD_SIGN_RIGHT",
+      "currentSemanticName": "WOOD_SIGN_RIGHT",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "classifier-unchanged",
+            "closed-set-vision-classifier"
+          ],
+          "value": "WOOD_SIGN_RIGHT"
+        }
+      },
+      "id": "classifier-medieval-r07c06-047-s01",
+      "rect": [
+        202,
+        241,
+        223,
+        251
+      ],
+      "reviewStatus": "unchanged",
+      "selectionSha256": "4f54a11969847e64f54831269f4d6cda6176ebcf55ed498c78b7368b47b0fce2"
+    },
+    {
+      "classifierLabel": "WOOD_SIGN_RIGHT",
+      "currentSemanticName": "WOOD_SIGN_LEFT",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "WOOD_SIGN_RIGHT_A"
+        }
+      },
+      "id": "classifier-medieval-r07c06-047-s02",
+      "rect": [
+        223,
+        241,
+        246,
+        251
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "2a521acf7acfcc74aced67d1bceed83263e2f01d8e05d16b50a20c1051163a93"
+    },
+    {
+      "classifierLabel": "WOOD_SIGN_DOWN",
+      "currentSemanticName": "WOOD_SIGN_DOWN",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "classifier-unchanged",
+            "closed-set-vision-classifier"
+          ],
+          "value": "WOOD_SIGN_DOWN"
+        }
+      },
+      "id": "classifier-medieval-r07c10-044-s01",
+      "rect": [
+        331,
+        233,
+        340,
+        255
+      ],
+      "reviewStatus": "unchanged",
+      "selectionSha256": "83e9916ea345168a8754e948c010755cea8dfab84a34edd60f1d75389ad6252c"
+    },
+    {
+      "classifierLabel": "WOOD_GRAVE_MARKER_O",
+      "currentSemanticName": "WOOD_SIGN_UP",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "WOOD_GRAVE_MARKER_O_A"
+        }
+      },
+      "id": "classifier-medieval-r07c10-044-s02",
+      "rect": [
+        331,
+        255,
+        340,
+        279
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "ea3d55a43aa5c1a10ed8bfb864de0850190f99d7ee869095389cae10b829ad25"
+    },
+    {
+      "classifierLabel": "TOOL_STUMP",
+      "currentSemanticName": "CAGE_TORCH_LEFT_UNLIT",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "TOOL_STUMP_A"
+        }
+      },
+      "id": "classifier-medieval-r07c12-042-s01",
+      "rect": [
+        402,
+        236,
+        416,
+        255
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "68b5c1101b20f0259c5f8bdc6e98f084e489bc7f56bb446e6c5d10bf6a9bb3a2"
+    },
+    {
+      "classifierLabel": "CAGE_TORCH_LEFT_1",
+      "currentSemanticName": "CAGE_TORCH_LEFT_1",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "classifier-unchanged",
+            "closed-set-vision-classifier"
+          ],
+          "value": "CAGE_TORCH_LEFT_1"
+        }
+      },
+      "id": "classifier-medieval-r07c12-042-s02",
+      "rect": [
+        433,
+        224,
+        448,
+        255
+      ],
+      "reviewStatus": "unchanged",
+      "selectionSha256": "7a358904b93285c4ba2de1a14f46caaf9559c69cbdc21347bebbd8b50736a144"
+    },
+    {
+      "classifierLabel": "CAGE_TORCH_RIGHT_1",
+      "currentSemanticName": "CAGE_TORCH_LEFT_2",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "CAGE_TORCH_RIGHT_A"
+        }
+      },
+      "id": "classifier-medieval-r07c12-042-s03",
+      "rect": [
+        465,
+        224,
+        480,
+        255
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "fb9fb4a8e9b3a1dd3cf59cdbe7049fee7a69eddcf62e2761ce05fea5de245d07"
+    },
+    {
+      "classifierLabel": "BURNING_CAGE_TORCH_STRAIGHT_1",
+      "currentSemanticName": "CAGE_TORCH_LEFT_3",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "BURNING_CAGE_TORCH_STRAIGHT_1_E"
+        }
+      },
+      "id": "classifier-medieval-r07c12-042-s04",
+      "rect": [
+        497,
+        224,
+        512,
+        255
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "a63f7b9a69e7b94007ec2635137efbf6eb7ee58fc01a6e05ae33e7f80db896e7"
+    },
+    {
+      "classifierLabel": "CAGE_TORCH_LEFT_1",
+      "currentSemanticName": "TWIG_LANTERN_A",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "CAGE_TORCH_LEFT_A"
+        }
+      },
+      "id": "classifier-medieval-r07c12-042-s09",
+      "rect": [
+        479,
+        256,
+        494,
+        288
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "f1fd7e2c13e8e21e2103e64359fcc6475179805676af063c7c32e473c422b341"
+    },
+    {
+      "classifierLabel": "ROOF_PLANK_TILE",
+      "currentSemanticName": "WOOD_SIGN_UPRIGHT",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "ROOF_PLANK_TILE_A"
+        }
+      },
+      "id": "classifier-medieval-r08c06-048-s01",
+      "rect": [
+        206,
+        267,
+        223,
+        283
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "de053a4b6b9392f3c4f49a235ecc2a119294a6aef38f02b42da5d55b57284ce1"
+    },
+    {
+      "classifierLabel": "WOOD_SIGN_UPRIGHT",
+      "currentSemanticName": "WOOD_SIGN_UPLEFT",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "WOOD_SIGN_UPRIGHT_A"
+        }
+      },
+      "id": "classifier-medieval-r08c06-048-s02",
+      "rect": [
+        223,
+        267,
+        242,
+        283
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "2999485c322b3ef71ddea5245d28e03a40b04091a69a5e9f33c86bcaa68399d5"
+    },
+    {
+      "classifierLabel": "WOOD_SIGN_DOWNRIGHT",
+      "currentSemanticName": "WOOD_SIGN_DOWNRIGHT",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "classifier-unchanged",
+            "closed-set-vision-classifier"
+          ],
+          "value": "WOOD_SIGN_DOWNRIGHT"
+        }
+      },
+      "id": "classifier-medieval-r08c08-049-s01",
+      "rect": [
+        265,
+        271,
+        283,
+        287
+      ],
+      "reviewStatus": "unchanged",
+      "selectionSha256": "eee901ea60072040eb74da7c7e92b70a35ce0ed1b7b08579e569f34ec0650788"
+    },
+    {
+      "classifierLabel": "MARKET_TENT_POLE",
+      "currentSemanticName": "WOODEN_RAIL_OR_FRAME_J",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "MARKET_TENT_POLE_A"
+        }
+      },
+      "id": "classifier-medieval-r08c08-049-s02",
+      "rect": [
+        269,
+        288,
+        275,
+        320
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "68d19c7d514e756dac47e91feb5ccf4b6f3604c13a802e90539630690006025b"
+    },
+    {
+      "classifierLabel": "WOOD_SIGN_UPRIGHT",
+      "currentSemanticName": "WOOD_SOUND_DOWNLEFT",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "WOOD_SIGN_UPRIGHT_B"
+        }
+      },
+      "id": "classifier-medieval-r08c09-050-s01",
+      "rect": [
+        293,
+        271,
+        311,
+        287
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "914c10649eff4c567b9faf2f60f7f6a350c474e4b9212ba7696f28f5a77d2073"
+    },
+    {
+      "classifierLabel": "MARKET_TENT_POLE",
+      "currentSemanticName": "WOODEN_RAIL_OR_FRAME_D",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "MARKET_TENT_POLE_F"
+        }
+      },
+      "id": "classifier-medieval-r08c09-050-s02",
+      "rect": [
+        301,
+        288,
+        307,
+        320
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "6efd1e36cbf7136ac6ea43c51014ba4bb55f5c22a25d513240070671f1483d6f"
+    },
+    {
+      "classifierLabel": "STONE_MONUMENT_D",
+      "currentSemanticName": "STONE_MONUMENT_A",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "STONE_MONUMENT_L"
+        }
+      },
+      "id": "classifier-medieval-r09c00-055",
+      "rect": [
+        4,
+        294,
+        28,
+        352
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "afd97159bf9d1a95b22677801efdd776b1305f8dd309300394a86b90d1945e06"
+    },
+    {
+      "classifierLabel": "STONE_MONUMENT_C",
+      "currentSemanticName": "STONE_MONUMENT_B",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "STONE_MONUMENT_K"
+        }
+      },
+      "id": "classifier-medieval-r09c01-054",
+      "rect": [
+        36,
+        292,
+        60,
+        352
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "fd7d050b9d60f1d8984a8ed6e7707b4981b53243eaa777848cee03af9882414a"
+    },
+    {
+      "classifierLabel": "STONE_MONUMENT_A",
+      "currentSemanticName": "STONE_MONUMENT_D",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "STONE_MONUMENT_F"
+        }
+      },
+      "id": "classifier-medieval-r09c03-051-s01",
+      "rect": [
+        97,
+        288,
+        127,
+        352
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "a337ef34cbacb7b807f05cec635a3f3b04fd78660a2a784db8821af736691aa8"
+    },
+    {
+      "classifierLabel": "STONE_MONUMENT_B",
+      "currentSemanticName": "STONE_MONUMENT_I",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "STONE_MONUMENT_G"
+        }
+      },
+      "id": "classifier-medieval-r09c03-051-s02",
+      "rect": [
+        128,
+        292,
+        159,
+        350
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "bc437d34def9f7719090f6a4c11987137c472de254d12219fda95e2e5d10d67f"
+    },
+    {
+      "classifierLabel": "SETTLEMENT_POST_B",
+      "currentSemanticName": "WOODEN_RAIL_OR_FRAME_H",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "SETTLEMENT_POST_B_C"
+        }
+      },
+      "id": "classifier-medieval-r09c07-053",
+      "rect": [
+        237,
+        288,
+        256,
+        320
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "38d1f1b1713bf4caebb128ec625fd7d3db90a3d520c06a969a835cf4d686e632"
+    },
+    {
+      "classifierLabel": "TWISTED_TREE",
+      "currentSemanticName": "TWISTED_TREE",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "classifier-unchanged",
+            "closed-set-vision-classifier"
+          ],
+          "value": "TWISTED_TREE"
+        }
+      },
+      "id": "classifier-medieval-r09c13-056",
+      "rect": [
+        416,
+        299,
+        448,
+        384
+      ],
+      "reviewStatus": "unchanged",
+      "selectionSha256": "d2f7d3fdef9fe0713a3ab9bf810baa1ee3342ee1f44c1093c64f4dce4d56bef2"
+    },
+    {
+      "classifierLabel": "BLACKSMITH_TOOL_A",
+      "currentSemanticName": "WOODEN_RAIL_OR_FRAME_A",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "BLACKSMITH_TOOL_F"
+        }
+      },
+      "id": "classifier-medieval-r11c00-057",
+      "rect": [
+        0,
+        355,
+        128,
+        367
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "27ceb42b7ca64c19c3b7866fb8b973b979bd1f684cd1c832b8d2b94e5db36620"
+    },
+    {
+      "classifierLabel": "WOOD_OUTHOUSE",
+      "currentSemanticName": "WOOD_OUTHOUSE",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "classifier-unchanged",
+            "closed-set-vision-classifier"
+          ],
+          "value": "WOOD_OUTHOUSE"
+        }
+      },
+      "id": "classifier-medieval-r11c11-058",
+      "rect": [
+        360,
+        356,
+        407,
+        444
+      ],
+      "reviewStatus": "unchanged",
+      "selectionSha256": "d45f8d698f30dc507dd0cde49db619ffd38317e635a3ea4da9a27fe74e30cb8f"
+    },
+    {
+      "classifierLabel": "MARKET_TENT_POLE",
+      "currentSemanticName": "WOODEN_RAIL_OR_FRAME_B",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "MARKET_TENT_POLE_D"
+        }
+      },
+      "id": "classifier-medieval-r12c00-059",
+      "rect": [
+        0,
+        387,
+        128,
+        399
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "496760dd8b629ac2345f5dcd08ddc73a552439e83f2c473f8fb23961de376b66"
+    },
+    {
+      "classifierLabel": "STONE_WELL_A",
+      "currentSemanticName": "STONE_WELL_A",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "classifier-unchanged",
+            "closed-set-vision-classifier"
+          ],
+          "value": "STONE_WELL_A"
+        }
+      },
+      "id": "classifier-medieval-r13c00-064",
+      "rect": [
+        0,
+        432,
+        64,
+        480
+      ],
+      "reviewStatus": "unchanged",
+      "selectionSha256": "b35a7e272a99276bc68aacc0ba157bd960e755d5c625509f5b3f9b374d7ff96e"
+    },
+    {
+      "classifierLabel": "HANGING_BUCKET_EMPTY",
+      "currentSemanticName": "HANGING_BUCKET_EMPTY",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "classifier-unchanged",
+            "closed-set-vision-classifier"
+          ],
+          "value": "HANGING_BUCKET_EMPTY"
+        }
+      },
+      "id": "classifier-medieval-r13c02-063-s01",
+      "rect": [
+        70,
+        417,
+        92,
+        480
+      ],
+      "reviewStatus": "unchanged",
+      "selectionSha256": "79399318d1e72fa7ee1446f1fa323ca67a51d45713d6511c843012fb1e3b292a"
+    },
+    {
+      "classifierLabel": "EMPTY_BUCKET",
+      "currentSemanticName": "EMPTY_BUCKET",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "classifier-unchanged",
+            "closed-set-vision-classifier"
+          ],
+          "value": "EMPTY_BUCKET"
+        }
+      },
+      "id": "classifier-medieval-r13c02-063-s02",
+      "rect": [
+        70,
+        481,
+        92,
+        509
+      ],
+      "reviewStatus": "unchanged",
+      "selectionSha256": "5ca0a7255c88e1f896be6f7e450e4f6a377020cbcfdffc3f47d56d0a5addd1cb"
+    },
+    {
+      "classifierLabel": "SETTLEMENT_POST_B",
+      "currentSemanticName": "WOODEN_CRANK",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "SETTLEMENT_POST_B_B"
+        }
+      },
+      "id": "classifier-medieval-r13c03-060",
+      "rect": [
+        96,
+        416,
+        121,
+        448
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "2b6ac2ea18a693078cb919039c2bbae03d098bf3b58e872aca301c52887d59bc"
+    },
+    {
+      "classifierLabel": "WOODEN_CRANK",
+      "currentSemanticName": "WOODEN_CRANK_2",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "WOODEN_CRANK_C"
+        }
+      },
+      "id": "classifier-medieval-r13c04-061",
+      "rect": [
+        128,
+        416,
+        153,
+        448
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "0005f1e181cf3dbff393e53fc8344d99a7f7691f0ab18c262ca36dac628a22c9"
+    },
+    {
+      "classifierLabel": "WOODEN_CRANK",
+      "currentSemanticName": "WOODEN_CRANK_3",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "WOODEN_CRANK_A"
+        }
+      },
+      "id": "classifier-medieval-r13c05-062",
+      "rect": [
+        160,
+        416,
+        185,
+        448
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "661514ef70bc0fdee815ffa7a0cc3b4561a8b3df18d58526a7ec50d9bc40044e"
+    },
+    {
+      "classifierLabel": "WOODEN_CRANK",
+      "currentSemanticName": "WOODEN_CRANK_DOUBLE",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "WOODEN_CRANK_B"
+        }
+      },
+      "id": "classifier-medieval-r13c06-065",
+      "rect": [
+        213,
+        442,
+        250,
+        506
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "2b9cbc035e235e2a5f8d538e88279387e8f84bc67ba9a90b6ba008608f0efd7b"
+    },
+    {
+      "classifierLabel": "HANGING_BUCKET_FULL",
+      "currentSemanticName": "HANGING_BUCKET_FULL",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "classifier-unchanged",
+            "closed-set-vision-classifier"
+          ],
+          "value": "HANGING_BUCKET_FULL"
+        }
+      },
+      "id": "classifier-medieval-r14c03-066-s01",
+      "rect": [
+        102,
+        448,
+        124,
+        480
+      ],
+      "reviewStatus": "unchanged",
+      "selectionSha256": "3f03b9745dfc3b9ddda0f415f1b8bcedce56d5233b07e5222e4525fc281a0825"
+    },
+    {
+      "classifierLabel": "WOOD_BUCKET_FULL_WATER",
+      "currentSemanticName": "WOOD_BUCKET_FULL_WATER",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "classifier-unchanged",
+            "closed-set-vision-classifier"
+          ],
+          "value": "WOOD_BUCKET_FULL_WATER"
+        }
+      },
+      "id": "classifier-medieval-r14c03-066-s02",
+      "rect": [
+        102,
+        481,
+        124,
+        509
+      ],
+      "reviewStatus": "unchanged",
+      "selectionSha256": "b5a97a458322aa1af766a4e95d3675dbee2f78a7b64b5b14123bd44f6c6ba24e"
+    },
+    {
+      "classifierLabel": "ROOF_TILE_SECTION_A",
+      "currentSemanticName": "ROOF_TILE_SECTION_A",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "classifier-unchanged",
+            "closed-set-vision-classifier"
+          ],
+          "value": "ROOF_TILE_SECTION_A"
+        }
+      },
+      "id": "classifier-medieval-r14c08-067",
+      "rect": [
+        270,
+        457,
+        338,
+        506
+      ],
+      "reviewStatus": "unchanged",
+      "selectionSha256": "cb5108b30380947fe6f9fc0e90073a136f66c400da943fc121b143c46ddfa55e"
+    },
+    {
+      "classifierLabel": "WOODEN_RAIL_OR_FRAME_A",
+      "currentSemanticName": "ROOF_PLANK_TILE",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "WOODEN_RAIL_OR_FRAME_C"
+        }
+      },
+      "id": "classifier-medieval-r14c11-068",
+      "rect": [
+        369,
+        457,
+        433,
+        505
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "4466a1c5b28a87b4e7ef6dccba7aff5fb60fd272c3e53ffe3f64381feffcd090"
+    },
+    {
+      "classifierLabel": "STONE_FOUNTAIN_A",
+      "currentSemanticName": "STONE_FOUNTAIN_A",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "classifier-unchanged",
+            "closed-set-vision-classifier"
+          ],
+          "value": "STONE_FOUNTAIN_A"
+        }
+      },
+      "id": "classifier-medieval-r16c00-074-s01",
+      "rect": [
+        2,
+        516,
+        64,
+        580
+      ],
+      "reviewStatus": "unchanged",
+      "selectionSha256": "df839cbf2b63e0d25a3b741d861e361185c5b2b08a8b3c737c14b18ab56ddeed"
+    },
+    {
+      "classifierLabel": "STONE_FOUNTAIN_A",
+      "currentSemanticName": "STONE_FOUNTAIN_B",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "STONE_FOUNTAIN_D"
+        }
+      },
+      "id": "classifier-medieval-r16c00-074-s03",
+      "rect": [
+        66,
+        516,
+        128,
+        580
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "7033e2ced06c7b1fd762568f9430ea613cef38738f38296ebdef90585ddb09e8"
+    },
+    {
+      "classifierLabel": "STONE_FOUNTAIN_A",
+      "currentSemanticName": "STONE_FOUNTAIN_C",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "STONE_FOUNTAIN_E"
+        }
+      },
+      "id": "classifier-medieval-r16c00-074-s05",
+      "rect": [
+        130,
+        516,
+        192,
+        580
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "6f731dbe4fe03f56b0b23cb6e1139f92813dc7ae33d92b998720dad3f8906876"
+    },
+    {
+      "classifierLabel": "WOODEN_HANDCART_F",
+      "currentSemanticName": "WOODEN_HANDCART_D",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "WOODEN_HANDCART_G"
+        }
+      },
+      "id": "classifier-medieval-r16c06-071",
+      "rect": [
+        196,
+        514,
+        278,
+        576
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "313c449b3213b2f037be0350627d174333320ba044ae19969520eee556b57e4e"
+    },
+    {
+      "classifierLabel": "KNIVES_SMALL",
+      "currentSemanticName": "UNFINISHED_BLADES",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "KNIVES_SMALL_A"
+        }
+      },
+      "id": "classifier-medieval-r16c09-072",
+      "rect": [
+        289,
+        514,
+        347,
+        529
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "4249f7e28138c8fd5f9e4211f29b889c4f8a83aba693c8104d51db3347f3cbd8"
+    },
+    {
+      "classifierLabel": "UNFINISHED_BLADES_A",
+      "currentSemanticName": "UNFINISHED_BLADES_A",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "classifier-unchanged",
+            "closed-set-vision-classifier"
+          ],
+          "value": "UNFINISHED_BLADES_A"
+        }
+      },
+      "id": "classifier-medieval-r16c09-075",
+      "rect": [
+        317,
+        530,
+        350,
+        541
+      ],
+      "reviewStatus": "unchanged",
+      "selectionSha256": "e66794b97c9712625a9160adacbd0ffd2508b35532dc61f8d128fec4b8c3e8d3"
+    },
+    {
+      "classifierLabel": "BLACKSMITH_TOOL_A",
+      "currentSemanticName": "TOOLS_A",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "BLACKSMITH_TOOL_E"
+        }
+      },
+      "id": "classifier-medieval-r16c11-070",
+      "rect": [
+        353,
+        513,
+        384,
+        544
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "ad9612815a19adb870d29b561b502e0f503c9e82ad0b81da6f23a96e863a6f29"
+    },
+    {
+      "classifierLabel": "BLACKSMITH_TOOL_A",
+      "currentSemanticName": "TOOLS_B",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "BLACKSMITH_TOOL_D"
+        }
+      },
+      "id": "classifier-medieval-r16c12-073",
+      "rect": [
+        385,
+        514,
+        408,
+        537
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "82eba00bc9306b6d8693ee8a8731e0b276d4c72ebd08f81d6202ec1caa686855"
+    },
+    {
+      "classifierLabel": "HAY_TROUGH_OR_BENCH_A",
+      "currentSemanticName": "HAY_TROUGH_OR_BENCH_A",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "classifier-unchanged",
+            "closed-set-vision-classifier"
+          ],
+          "value": "HAY_TROUGH_OR_BENCH_A"
+        }
+      },
+      "id": "classifier-medieval-r16c13-076-s01",
+      "rect": [
+        426,
+        536,
+        500,
+        576
+      ],
+      "reviewStatus": "unchanged",
+      "selectionSha256": "7ec7c7755f2da50e394d20a1db5e2ce6fc2a3f4497d0c4164ba1a5da0345434e"
+    },
+    {
+      "classifierLabel": "WOOD_WATER_TROUGH",
+      "currentSemanticName": "WOOD_WATER_TROUGH",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "classifier-unchanged",
+            "closed-set-vision-classifier"
+          ],
+          "value": "WOOD_WATER_TROUGH"
+        }
+      },
+      "id": "classifier-medieval-r16c13-076-s02",
+      "rect": [
+        426,
+        577,
+        500,
+        608
+      ],
+      "reviewStatus": "unchanged",
+      "selectionSha256": "bfd68307bb0cfacf16c60cd7933d67796428e9f281afb5efbfde8d956dbc0039"
+    },
+    {
+      "classifierLabel": "WOOD_EMPTY_TROUGH",
+      "currentSemanticName": "WOOD_EMPTY_TROUGH",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "classifier-unchanged",
+            "closed-set-vision-classifier"
+          ],
+          "value": "WOOD_EMPTY_TROUGH"
+        }
+      },
+      "id": "classifier-medieval-r16c13-076-s03",
+      "rect": [
+        426,
+        609,
+        500,
+        640
+      ],
+      "reviewStatus": "unchanged",
+      "selectionSha256": "fc8e7cda313e3ab14358aeacc0b474d7dc60dd3be5185fdb1880c2f5a98a33df"
+    },
+    {
+      "classifierLabel": "UNFINISHED_BLADES",
+      "currentSemanticName": "UNFINISHED_BLADES_B",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "UNFINISHED_BLADES_E"
+        }
+      },
+      "id": "classifier-medieval-r17c09-077",
+      "rect": [
+        292,
+        544,
+        318,
+        558
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "b45de33caf35addaf3277501a30b394f0b460ea67451a803f3725fb0884dc152"
+    },
+    {
+      "classifierLabel": "UNFINISHED_BLADES",
+      "currentSemanticName": "KNIVES_SMALL",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "UNFINISHED_BLADES_D"
+        }
+      },
+      "id": "classifier-medieval-r17c10-079",
+      "rect": [
+        320,
+        553,
+        348,
+        563
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "6dc274f7627f82d98fa3c89cdaf2b6e8ea6815b9ebc8762c63348ee9ea443420"
+    },
+    {
+      "classifierLabel": "MARKET_CURTAIN_BLUE",
+      "currentSemanticName": "WOODSAW_LARGE",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "MARKET_CURTAIN_BLUE_A"
+        }
+      },
+      "id": "classifier-medieval-r17c11-078",
+      "rect": [
+        358,
+        550,
+        407,
+        564
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "ae0f36635e1ede488767b991b9c4cfc741a0aaed0a82fbcc95c3d48894519d81"
+    },
+    {
+      "classifierLabel": "SHOVEL",
+      "currentSemanticName": "SHOVEL",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "classifier-unchanged",
+            "closed-set-vision-classifier"
+          ],
+          "value": "SHOVEL"
+        }
+      },
+      "id": "classifier-medieval-r18c06-083",
+      "rect": [
+        202,
+        586,
+        213,
+        638
+      ],
+      "reviewStatus": "unchanged",
+      "selectionSha256": "d75fe6fcee8d91bfa2ddc14a5e736d0ed9b1d57f3456c768610ac28b56ee4aa1"
+    },
+    {
+      "classifierLabel": "RAKE",
+      "currentSemanticName": "RAKE",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "classifier-unchanged",
+            "closed-set-vision-classifier"
+          ],
+          "value": "RAKE"
+        }
+      },
+      "id": "classifier-medieval-r18c07-084",
+      "rect": [
+        230,
+        587,
+        244,
+        639
+      ],
+      "reviewStatus": "unchanged",
+      "selectionSha256": "781a141ba9f70a1ee9b0eff86499770c2bdf6d1f5f469084e41126f5eb8da547"
+    },
+    {
+      "classifierLabel": "HOE",
+      "currentSemanticName": "HOE",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "classifier-unchanged",
+            "closed-set-vision-classifier"
+          ],
+          "value": "HOE"
+        }
+      },
+      "id": "classifier-medieval-r18c08-085",
+      "rect": [
+        261,
+        587,
+        275,
+        639
+      ],
+      "reviewStatus": "unchanged",
+      "selectionSha256": "76f79610d5cf322ea07dfe746aae66270d5d602a19410bf8a540fd209e37541c"
+    },
+    {
+      "classifierLabel": "PITCHFORK",
+      "currentSemanticName": "PITCHFORK",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "classifier-unchanged",
+            "closed-set-vision-classifier"
+          ],
+          "value": "PITCHFORK"
+        }
+      },
+      "id": "classifier-medieval-r18c09-081",
+      "rect": [
+        293,
+        582,
+        310,
+        638
+      ],
+      "reviewStatus": "unchanged",
+      "selectionSha256": "d6338c8077bf935043b15da654c92684e0e6c509c1f1b81442d9923da7ee59ed"
+    },
+    {
+      "classifierLabel": "PITCHFORK",
+      "currentSemanticName": "PITCKFORK_2",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "PITCHFORK_A"
+        }
+      },
+      "id": "classifier-medieval-r18c10-082",
+      "rect": [
+        328,
+        583,
+        340,
+        638
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "7e9e9e89e0228a55ad55dfcbb44e70e3302240906f576a8165bbae139067d38f"
+    },
+    {
+      "classifierLabel": "SLEDGEHAMMER",
+      "currentSemanticName": "SLEDGEHAMMER",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "classifier-unchanged",
+            "closed-set-vision-classifier"
+          ],
+          "value": "SLEDGEHAMMER"
+        }
+      },
+      "id": "classifier-medieval-r18c11-086",
+      "rect": [
+        358,
+        593,
+        375,
+        638
+      ],
+      "reviewStatus": "unchanged",
+      "selectionSha256": "46600c1c9b1fe89989467ac00dfd5ac6da2f4b4a8648632cd70e96b625b55065"
+    },
+    {
+      "classifierLabel": "BLACKSMITH_TOOL_A",
+      "currentSemanticName": "TOOLS_C",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "BLACKSMITH_TOOL_C"
+        }
+      },
+      "id": "classifier-medieval-r18c12-080",
+      "rect": [
+        384,
+        578,
+        413,
+        604
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "086df2d11104a5864684bddd697992cc2e5991475451e1897a9b4300771c7613"
+    },
+    {
+      "classifierLabel": "HANDSAW_A",
+      "currentSemanticName": "HANDSAW_A",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "classifier-unchanged",
+            "closed-set-vision-classifier"
+          ],
+          "value": "HANDSAW_A"
+        }
+      },
+      "id": "classifier-medieval-r19c12-087",
+      "rect": [
+        387,
+        611,
+        413,
+        619
+      ],
+      "reviewStatus": "unchanged",
+      "selectionSha256": "18ca85e5c7e93748165e3a1ad876e3526a138eacf318a2803b2233bcdc9c1047"
+    },
+    {
+      "classifierLabel": "HANDSAW_B",
+      "currentSemanticName": "HANDSAW_B",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "classifier-unchanged",
+            "closed-set-vision-classifier"
+          ],
+          "value": "HANDSAW_B"
+        }
+      },
+      "id": "classifier-medieval-r19c12-088",
+      "rect": [
+        385,
+        622,
+        417,
+        632
+      ],
+      "reviewStatus": "unchanged",
+      "selectionSha256": "f2c0befb4c9ccf43b37714720851e17b1b421a743727a3f09f9d6804f753593f"
+    },
+    {
+      "classifierLabel": "HAY_BALE_B",
+      "currentSemanticName": "HAY_BALE_B",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "classifier-unchanged",
+            "closed-set-vision-classifier"
+          ],
+          "value": "HAY_BALE_B"
+        }
+      },
+      "id": "classifier-medieval-r20c00-092",
+      "rect": [
+        5,
+        649,
+        56,
+        727
+      ],
+      "reviewStatus": "unchanged",
+      "selectionSha256": "6607cf25ef281d6f53e08f4999017da569176b1442de8a53bf2251225d9c801a"
+    },
+    {
+      "classifierLabel": "HAY_PILE_A",
+      "currentSemanticName": "HAY_BALE_C",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "HAY_PILE_A_A"
+        }
+      },
+      "id": "classifier-medieval-r20c02-090",
+      "rect": [
+        70,
+        646,
+        121,
+        691
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "5ca21e634aa88927ba8f4de75efd7029790f2ed60c7e6f2c4006eda0c8ec8432"
+    },
+    {
+      "classifierLabel": "HAY_BALE_A",
+      "currentSemanticName": "HAY_PILE_A",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "HAY_BALE_D"
+        }
+      },
+      "id": "classifier-medieval-r20c03-089-s01-s01",
+      "rect": [
+        96,
+        706,
+        124,
+        734
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "b838795fa485e955fc9dbeff1bae001a302356b364f4240143e92ff4becd4ee4"
+    },
+    {
+      "classifierLabel": "HAY_PILE_PITCHFORK",
+      "currentSemanticName": "HAY_PILE_PITCHFORK",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "classifier-unchanged",
+            "closed-set-vision-classifier"
+          ],
+          "value": "HAY_PILE_PITCHFORK"
+        }
+      },
+      "id": "classifier-medieval-r20c03-089-s02",
+      "rect": [
+        192,
+        640,
+        227,
+        702
+      ],
+      "reviewStatus": "unchanged",
+      "selectionSha256": "c864370fd4de338caecd0f37afd29dd905da9d35542fdce7292e7aa9591e853b"
+    },
+    {
+      "classifierLabel": "WOODEN_HANDCART_F",
+      "currentSemanticName": "WOODEN_HANDCART_E",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "WOODEN_HANDCART_I"
+        }
+      },
+      "id": "classifier-medieval-r20c03-089-s04",
+      "rect": [
+        227,
+        647,
+        286,
+        692
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "6ec8331392a521d9afe754a319f93d70317f6f4ad8f7320f5610e27b6188e7c5"
+    },
+    {
+      "classifierLabel": "WOODEN_HANDCART_D",
+      "currentSemanticName": "WOODEN_HANDCART_F",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "WOODEN_HANDCART_C"
+        }
+      },
+      "id": "classifier-medieval-r20c03-089-s05",
+      "rect": [
+        227,
+        708,
+        286,
+        763
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "94a20659d17ceae68edd3a582d72498e930f82fcaf344c187056d7f721917985"
+    },
+    {
+      "classifierLabel": "WOODEN_STORAGE_SHED_A",
+      "currentSemanticName": "WOODEN_STORAGE_SHED_A",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "classifier-unchanged",
+            "closed-set-vision-classifier"
+          ],
+          "value": "WOODEN_STORAGE_SHED_A"
+        }
+      },
+      "id": "classifier-medieval-r20c03-089-s06",
+      "rect": [
+        286,
+        652,
+        355,
+        762
+      ],
+      "reviewStatus": "unchanged",
+      "selectionSha256": "bdaefa209d5369169fb40aa0a7ec5de162eec607fcc1ce60686576bee7753974"
+    },
+    {
+      "classifierLabel": "STACKED_FIREWOOD_A",
+      "currentSemanticName": "STACKED_FIREWOOD_B",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "STACKED_FIREWOOD_F"
+        }
+      },
+      "id": "classifier-medieval-r20c03-089-s07",
+      "rect": [
+        398,
+        641,
+        432,
+        675
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "18e732edcbe24bcda2e1dff83f7dc5fcdee41a2ce5fdcdf47ae13cb2040f9da1"
+    },
+    {
+      "classifierLabel": "STACKED_FIREWOOD_A",
+      "currentSemanticName": "STACKED_FIREWOOD_D",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "STACKED_FIREWOOD_E"
+        }
+      },
+      "id": "classifier-medieval-r20c03-089-s09",
+      "rect": [
+        421,
+        705,
+        443,
+        735
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "57037a0f9f561fec7104c266f347bce0cd56deda4fabdef7ff1d2e6301bd83a5"
+    },
+    {
+      "classifierLabel": "ANVIL_LARGE",
+      "currentSemanticName": "BLACKSMITH_TOOL_A",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "ANVIL_LARGE_C"
+        }
+      },
+      "id": "classifier-medieval-r20c03-089-s10",
+      "rect": [
+        417,
+        737,
+        446,
+        767
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "017b50d8371e924ecc3028434678f699f60bc17a04ee38c110a75438beaa0f05"
+    },
+    {
+      "classifierLabel": "ANVIL_LARGE",
+      "currentSemanticName": "BLACKSMITH_TOOL_B",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "ANVIL_LARGE_A"
+        }
+      },
+      "id": "classifier-medieval-r20c03-089-s11",
+      "rect": [
+        419,
+        769,
+        448,
+        800
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "cbfaae9fb80cf8f0038aaf64d8b25b0ed4ea057588b9a83daae5d3309ce64264"
+    },
+    {
+      "classifierLabel": "STACKED_FIREWOOD_C",
+      "currentSemanticName": "STACKED_FIREWOOD_A",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "STACKED_FIREWOOD_H"
+        }
+      },
+      "id": "classifier-medieval-r20c11-093",
+      "rect": [
+        354,
+        657,
+        384,
+        689
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "480e7d7f00ee9fd23ff27abece1e7fca0b3f8eed6a1f79f6818e1bf18e9255d2"
+    },
+    {
+      "classifierLabel": "STACKED_FIREWOOD_B",
+      "currentSemanticName": "FIREWOOD_PILE_A",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "STACKED_FIREWOOD_G"
+        }
+      },
+      "id": "classifier-medieval-r20c14-091",
+      "rect": [
+        455,
+        646,
+        507,
+        701
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "a2ccff89e5727422a3f77d658d5c297765b6fb5584de8adaa152a040896e530e"
+    },
+    {
+      "classifierLabel": "SPLITTING_LOG_A",
+      "currentSemanticName": "STACKED_FIREWOOD_C",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "SPLITTING_LOG_C"
+        }
+      },
+      "id": "classifier-medieval-r21c13-094",
+      "rect": [
+        421,
+        680,
+        444,
+        694
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "f7048dfa600cf4d79552546d1538f13070d5b93d296d16cfcc00a81c5751f226"
+    },
+    {
+      "classifierLabel": "BUTTER_CHURN",
+      "currentSemanticName": "BUTTER_CHURN",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "classifier-unchanged",
+            "closed-set-vision-classifier"
+          ],
+          "value": "BUTTER_CHURN"
+        }
+      },
+      "id": "classifier-medieval-r22c02-097",
+      "rect": [
+        67,
+        710,
+        92,
+        763
+      ],
+      "reviewStatus": "unchanged",
+      "selectionSha256": "59837094e54dedb04121e194905ddf1c404028f1f764659f44610d0f231447fd"
+    },
+    {
+      "classifierLabel": "SPLITTING_LOG_A",
+      "currentSemanticName": "SPLITTING_LOG_B",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "SPLITTING_LOG_D"
+        }
+      },
+      "id": "classifier-medieval-r22c14-096",
+      "rect": [
+        448,
+        705,
+        480,
+        736
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "d010bcd4eda929f6640a97e194509304e5606097182eebbdfdd2b9f1469feac4"
+    },
+    {
+      "classifierLabel": "SPLITTING_LOG_A",
+      "currentSemanticName": "SPLITTING_LOG_A",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "classifier-unchanged",
+            "closed-set-vision-classifier"
+          ],
+          "value": "SPLITTING_LOG_A"
+        }
+      },
+      "id": "classifier-medieval-r22c15-095",
+      "rect": [
+        485,
+        704,
+        507,
+        736
+      ],
+      "reviewStatus": "unchanged",
+      "selectionSha256": "16b9d5c81884f0518b1d0b49636bb258e8c147270bfd8da52fc9ab821755b9fd"
+    },
+    {
+      "classifierLabel": "HAY_BALE_A",
+      "currentSemanticName": "HAY_BALE_A",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "classifier-unchanged",
+            "closed-set-vision-classifier"
+          ],
+          "value": "HAY_BALE_A"
+        }
+      },
+      "id": "classifier-medieval-r23c00-098",
+      "rect": [
+        4,
+        738,
+        56,
+        766
+      ],
+      "reviewStatus": "unchanged",
+      "selectionSha256": "bd9fef4fcd974fd1072663eadc73ea6d89183eb7389bbfe744043843f5dc56d9"
+    },
+    {
+      "classifierLabel": "MARKET_CURTAIN_GREEN",
+      "currentSemanticName": "MARKET_OVERHANG_GREEN_LEFT",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "MARKET_CURTAIN_GREEN_A"
+        }
+      },
+      "id": "classifier-medieval-r23c00-102-s10",
+      "rect": [
+        432,
+        800,
+        481,
+        865
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "e18cf359addda302507d3c8a4f2ed52b9f882a9ed8fd9e032cab53c4e0fb75cd"
+    },
+    {
+      "classifierLabel": "WOOD_BENCH",
+      "currentSemanticName": "MARKET_STALL_FRAME_D",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "WOOD_BENCH_B"
+        }
+      },
+      "id": "classifier-medieval-r23c00-102-s13",
+      "rect": [
+        257,
+        1122,
+        315,
+        1166
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "1016b46d3f286cb71d5de2b6839c4a6404660987236251bff18faa9c4629cce1"
+    },
+    {
+      "classifierLabel": "MARKET_CURTAIN_GREEN",
+      "currentSemanticName": "MARKET_POST_GREEN",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "MARKET_CURTAIN_GREEN_B"
+        }
+      },
+      "id": "classifier-medieval-r23c00-102-s16",
+      "rect": [
+        320,
+        1284,
+        388,
+        1408
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "c847708a969cda2b7d038f5a6e57eedf53b11e4d97e7758615cb8c60f3c1962b"
+    },
+    {
+      "classifierLabel": "MARKET_STALL_FRAME_GREEN",
+      "currentSemanticName": "MARKET_STALL_FRAME_GREEN",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "classifier-unchanged",
+            "closed-set-vision-classifier"
+          ],
+          "value": "MARKET_STALL_FRAME_GREEN"
+        }
+      },
+      "id": "classifier-medieval-r23c00-102-s17",
+      "rect": [
+        388,
+        1284,
+        480,
+        1344
+      ],
+      "reviewStatus": "unchanged",
+      "selectionSha256": "b3424477fde8c48b49975d68b6d6713fe6a37b4fca65297d281c090686903db9"
+    },
+    {
+      "classifierLabel": "MARKET_TENT_POLE",
+      "currentSemanticName": "MARKET_TENT_POLE",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "classifier-unchanged",
+            "closed-set-vision-classifier"
+          ],
+          "value": "MARKET_TENT_POLE"
+        }
+      },
+      "id": "classifier-medieval-r23c00-102-s18",
+      "rect": [
+        491,
+        864,
+        495,
+        928
+      ],
+      "reviewStatus": "unchanged",
+      "selectionSha256": "d8697d6af9f4d0b43115c27cd14706833f9d01218588acf7f57c2f0e35e93096"
+    },
+    {
+      "classifierLabel": "MARKET_TENT_POLE_B",
+      "currentSemanticName": "MARKET_TENT_POLE_B",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "classifier-unchanged",
+            "closed-set-vision-classifier"
+          ],
+          "value": "MARKET_TENT_POLE_B"
+        }
+      },
+      "id": "classifier-medieval-r23c00-102-s19",
+      "rect": [
+        496,
+        800,
+        500,
+        864
+      ],
+      "reviewStatus": "unchanged",
+      "selectionSha256": "f1d34e5065c7458ade381b31e0662ca1d29223f6d23a2ebd33145ceb5086cc17"
+    },
+    {
+      "classifierLabel": "WOODEN_HANDCART_F",
+      "currentSemanticName": "WOODEN_HANDCART_B",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "WOODEN_HANDCART_H"
+        }
+      },
+      "id": "classifier-medieval-r23c04-099",
+      "rect": [
+        136,
+        739,
+        216,
+        794
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "a39a349247eccdfd6ee814c26f455d88968520593bddeca42d579466e6e98dd1"
+    },
+    {
+      "classifierLabel": "ANVIL_LARGE",
+      "currentSemanticName": "ANVIL_SMALL",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "ANVIL_LARGE_B"
+        }
+      },
+      "id": "classifier-medieval-r23c14-101",
+      "rect": [
+        451,
+        744,
+        477,
+        761
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "41a628a585f950778c45d5e0ea9c9f981604603030df13163adef469570232ec"
+    },
+    {
+      "classifierLabel": "TOOL_STUMP",
+      "currentSemanticName": "TOOL_STUMP",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "classifier-unchanged",
+            "closed-set-vision-classifier"
+          ],
+          "value": "TOOL_STUMP"
+        }
+      },
+      "id": "classifier-medieval-r23c15-100",
+      "rect": [
+        483,
+        742,
+        511,
+        767
+      ],
+      "reviewStatus": "unchanged",
+      "selectionSha256": "4ad7796dfa7183bb4df0a522d9f06064f9f5edee4901142361ada91eea6aa182"
+    },
+    {
+      "classifierLabel": "ANVIL_LARGE",
+      "currentSemanticName": "ANVIL_LARGE",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "classifier-unchanged",
+            "closed-set-vision-classifier"
+          ],
+          "value": "ANVIL_LARGE"
+        }
+      },
+      "id": "classifier-medieval-r24c14-103",
+      "rect": [
+        459,
+        773,
+        505,
+        796
+      ],
+      "reviewStatus": "unchanged",
+      "selectionSha256": "efc10a623b575e0768316b477a8d1d5ba2c4886ebe9f1bc6002b193bdcfff9a4"
+    },
+    {
+      "classifierLabel": "WOODEN_RAIL_OR_FRAME_A",
+      "currentSemanticName": "WOODEN_MARKET_TABLE_SQUARE",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "WOODEN_RAIL_OR_FRAME_E"
+        }
+      },
+      "id": "classifier-medieval-r31c04-104",
+      "rect": [
+        151,
+        1020,
+        201,
+        1066
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "5b0278b0964bf7797459e99b10249a3c38c9e2876a4248d5c8f58b1c310c20ab"
+    },
+    {
+      "classifierLabel": "WOOD_STOOL_A",
+      "currentSemanticName": "WOOD_SINGLE_BENCH_A",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "WOOD_STOOL_A_A"
+        }
+      },
+      "id": "classifier-medieval-r34c04-106",
+      "rect": [
+        138,
+        1090,
+        152,
+        1117
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "3c1666b20ecd06587565b219dd84c1a6ccbd022b0f94d269494d1d74dd11bc7b"
+    },
+    {
+      "classifierLabel": "WOOD_BENCH",
+      "currentSemanticName": "WOOD_STOOL_A",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "WOOD_BENCH_C"
+        }
+      },
+      "id": "classifier-medieval-r34c05-108",
+      "rect": [
+        164,
+        1092,
+        188,
+        1115
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "4a0dd01aecdaa255445fadd20c212cca28db1e886e8a1fd23a3138c9a6fcaa67"
+    },
+    {
+      "classifierLabel": "WOOD_BENCH",
+      "currentSemanticName": "WOOD_BENCH",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "classifier-unchanged",
+            "closed-set-vision-classifier"
+          ],
+          "value": "WOOD_BENCH"
+        }
+      },
+      "id": "classifier-medieval-r34c06-107",
+      "rect": [
+        193,
+        1091,
+        256,
+        1119
+      ],
+      "reviewStatus": "unchanged",
+      "selectionSha256": "1f4af8b199779a1516798a61c1a98f4852ed975ca169d8d33d77ab95543cae97"
+    },
+    {
+      "classifierLabel": "WOOD_BENCH_RIGHT",
+      "currentSemanticName": "WOOD_BENCH_RIGHT",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "classifier-unchanged",
+            "closed-set-vision-classifier"
+          ],
+          "value": "WOOD_BENCH_RIGHT"
+        }
+      },
+      "id": "classifier-medieval-r35c04-109",
+      "rect": [
+        134,
+        1120,
+        153,
+        1183
+      ],
+      "reviewStatus": "unchanged",
+      "selectionSha256": "90cae323e4693c7336e8ee395cc9af447cdd861eb29f52a7d2f09665350b229f"
+    },
+    {
+      "classifierLabel": "ARCHERY_RANGE_PROP_J",
+      "currentSemanticName": "WOOD_BENCH_LEFT",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "ARCHERY_RANGE_PROP_C"
+        }
+      },
+      "id": "classifier-medieval-r35c05-110",
+      "rect": [
+        168,
+        1120,
+        187,
+        1183
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "3a375c3e3b5f16d3dc3ef96fbb392d8587fda7d823b2bb2b465dde25a025354c"
+    },
+    {
+      "classifierLabel": "WOOD_BENCH",
+      "currentSemanticName": "WOOD_BENCH_DOWN",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "WOOD_BENCH_A"
+        }
+      },
+      "id": "classifier-medieval-r35c06-111-s01",
+      "rect": [
+        193,
+        1145,
+        256,
+        1183
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "e8b8d4605aad5bf4d22c85f8d4f08dad77d381d7467bfc26569c6959fd7786f8"
+    },
+    {
+      "classifierLabel": "HANGING_BANNER_A",
+      "currentSemanticName": "MARKET_CURTAIN_WHITE",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "HANGING_BANNER_A_C"
+        }
+      },
+      "id": "classifier-medieval-r38c00-112-s01",
+      "rect": [
+        0,
+        1218,
+        31,
+        1289
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "5f1f36943f647d26a3ef68ebb30e568c80692d76c1c16870d5cf1888d48c546d"
+    },
+    {
+      "classifierLabel": "MARKET_CURTAIN_BLUE",
+      "currentSemanticName": "MARKET_CURTAIN_BLUE",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "classifier-unchanged",
+            "closed-set-vision-classifier"
+          ],
+          "value": "MARKET_CURTAIN_BLUE"
+        }
+      },
+      "id": "classifier-medieval-r38c00-112-s02",
+      "rect": [
+        31,
+        1218,
+        63,
+        1289
+      ],
+      "reviewStatus": "unchanged",
+      "selectionSha256": "0141fd064b09450a775eb10b87d3ba8499bfbf86bfe52f87bd85e223a579a478"
+    },
+    {
+      "classifierLabel": "HANGING_BANNER_A",
+      "currentSemanticName": "MARKET_CURTAIN_GREEN",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "HANGING_BANNER_A_A"
+        }
+      },
+      "id": "classifier-medieval-r38c00-112-s03",
+      "rect": [
+        63,
+        1218,
+        95,
+        1289
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "867ee37719a2717a4d86a776d3090b346cb59f857cab1441734f4c6c3ea89250"
+    },
+    {
+      "classifierLabel": "HANGING_BANNER_A",
+      "currentSemanticName": "MARKET_CURTAIN_RED",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "HANGING_BANNER_A_D"
+        }
+      },
+      "id": "classifier-medieval-r38c00-112-s04",
+      "rect": [
+        95,
+        1218,
+        127,
+        1289
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "c93f06fcd0f29a4bd9b1699efde1e491936bf49a328526ceadf1c0026fd1db1d"
+    },
+    {
+      "classifierLabel": "HANGING_BANNER_A",
+      "currentSemanticName": "MARKET_CURTAIN_TAN",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "HANGING_BANNER_A_B"
+        }
+      },
+      "id": "classifier-medieval-r38c00-112-s05",
+      "rect": [
+        127,
+        1218,
+        159,
+        1289
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "7204c8f581c1cf81d0698967ff0a75b31f70bf87c687db3b3f683748e99c1658"
+    },
+    {
+      "classifierLabel": "MARKET_HANGING_SHEILD_TOWER",
+      "currentSemanticName": "MARKET_HANGING_SHEILD_TOWER",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "classifier-unchanged",
+            "closed-set-vision-classifier"
+          ],
+          "value": "MARKET_HANGING_SHEILD_TOWER"
+        }
+      },
+      "id": "classifier-medieval-r38c00-112-s06",
+      "rect": [
+        159,
+        1219,
+        191,
+        1280
+      ],
+      "reviewStatus": "unchanged",
+      "selectionSha256": "5453c96374957468ea584e71e11f9b36197a4425ef4ebc7f4908d8028aab3a32"
+    },
+    {
+      "classifierLabel": "STAGE_OR_GALLERY",
+      "currentSemanticName": "STAGE_OR_GALLERY",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "classifier-unchanged",
+            "closed-set-vision-classifier"
+          ],
+          "value": "STAGE_OR_GALLERY"
+        }
+      },
+      "id": "classifier-medieval-r41c00-113-s05",
+      "rect": [
+        64,
+        1326,
+        160,
+        1394
+      ],
+      "reviewStatus": "unchanged",
+      "selectionSha256": "4fb510a69c9a3953ec08eb66a19694cadd3e4d9b45d81113937b56c6dd743264"
+    },
+    {
+      "classifierLabel": "STAGE_OR_GALLERY",
+      "currentSemanticName": "MARKET_STALL_D",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "STAGE_OR_GALLERY_A"
+        }
+      },
+      "id": "classifier-medieval-r42c12-114",
+      "rect": [
+        401,
+        1352,
+        492,
+        1433
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "a144a6c2e7b07005a3dfb2b38f48d651de1b1ac04d6eb9ebafe41890ad59e757"
+    },
+    {
+      "classifierLabel": "GIBBET",
+      "currentSemanticName": "GIBBET",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "classifier-unchanged",
+            "closed-set-vision-classifier"
+          ],
+          "value": "GIBBET"
+        }
+      },
+      "id": "classifier-medieval-r44c00-117",
+      "rect": [
+        1,
+        1426,
+        53,
+        1485
+      ],
+      "reviewStatus": "unchanged",
+      "selectionSha256": "e063b8cee010df97947af103b819beea553aa5ddd40f0af813a2a3939d70f586"
+    },
+    {
+      "classifierLabel": "GUILLOTINE",
+      "currentSemanticName": "GUILLOTINE",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "classifier-unchanged",
+            "closed-set-vision-classifier"
+          ],
+          "value": "GUILLOTINE"
+        }
+      },
+      "id": "classifier-medieval-r44c02-116",
+      "rect": [
+        69,
+        1415,
+        125,
+        1490
+      ],
+      "reviewStatus": "unchanged",
+      "selectionSha256": "07ab466ffb23f87b9c50cc4a0a1c9d84e66aefb46e1e5724e18272b8a724c37a"
+    },
+    {
+      "classifierLabel": "WOODEN_HANDCART_B",
+      "currentSemanticName": "MARKET_STALL_OR_WAGON_B",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "WOODEN_HANDCART_A"
+        }
+      },
+      "id": "classifier-medieval-r44c06-115",
+      "rect": [
+        199,
+        1408,
+        315,
+        1479
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "338b72d65f1219791a8f6e42a9d1057d3d804ff581d2ba499b1d9f016bb68d57"
+    },
+    {
+      "classifierLabel": "WAGON_WHEEL_A",
+      "currentSemanticName": "WAGON_WHEEL_A",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "classifier-unchanged",
+            "closed-set-vision-classifier"
+          ],
+          "value": "WAGON_WHEEL_A"
+        }
+      },
+      "id": "classifier-medieval-r45c15-119",
+      "rect": [
+        485,
+        1445,
+        506,
+        1469
+      ],
+      "reviewStatus": "unchanged",
+      "selectionSha256": "449c8cd078da7855a3c4dc00e25a788331d477fbc259a6f431c0331a798c1c57"
+    },
+    {
+      "classifierLabel": "STOCKS",
+      "currentSemanticName": "STOCKS",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "classifier-unchanged",
+            "closed-set-vision-classifier"
+          ],
+          "value": "STOCKS"
+        }
+      },
+      "id": "classifier-medieval-r46c04-120",
+      "rect": [
+        133,
+        1472,
+        191,
+        1504
+      ],
+      "reviewStatus": "unchanged",
+      "selectionSha256": "643223659854288c25ead521a7f12baa6c967b1e752edc93207ec0abb572b6d4"
+    },
+    {
+      "classifierLabel": "WAGON_WHEEL_B",
+      "currentSemanticName": "WAGON_WHEEL_B",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "classifier-unchanged",
+            "closed-set-vision-classifier"
+          ],
+          "value": "WAGON_WHEEL_B"
+        }
+      },
+      "id": "classifier-medieval-r46c15-121",
+      "rect": [
+        485,
+        1477,
+        508,
+        1501
+      ],
+      "reviewStatus": "unchanged",
+      "selectionSha256": "48d7bc9ed1bea633cd5462017073c3d7af08dade338d0b40563981c92d61abd5"
+    },
+    {
+      "classifierLabel": "SPEAR_RACK_EMPTY",
+      "currentSemanticName": "SPEAR_RACK_EMPTY",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "classifier-unchanged",
+            "closed-set-vision-classifier"
+          ],
+          "value": "SPEAR_RACK_EMPTY"
+        }
+      },
+      "id": "classifier-medieval-r47c00-123",
+      "rect": [
+        0,
+        1507,
+        32,
+        1536
+      ],
+      "reviewStatus": "unchanged",
+      "selectionSha256": "6838a4f9e6b7a5ff63b6f78ca1c686af72c64492d4e2efa7fccceb07e937a8c9"
+    },
+    {
+      "classifierLabel": "BOW_RACK_FULL",
+      "currentSemanticName": "BOW_RACK_FULL",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "classifier-unchanged",
+            "closed-set-vision-classifier"
+          ],
+          "value": "BOW_RACK_FULL"
+        }
+      },
+      "id": "classifier-medieval-r47c00-128-s01",
+      "rect": [
+        64,
+        1548,
+        96,
+        1602
+      ],
+      "reviewStatus": "unchanged",
+      "selectionSha256": "e0bbd1f300c052fb3b3fbd2521b5b8ab34bbbf9ba56f7557e5a62ee75c87434f"
+    },
+    {
+      "classifierLabel": "ARCHERY_RANGE_PROP_H",
+      "currentSemanticName": "ARCHERY_RANGE_PROP_G",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "ARCHERY_RANGE_PROP_B"
+        }
+      },
+      "id": "classifier-medieval-r47c00-128-s02",
+      "rect": [
+        97,
+        1522,
+        128,
+        1568
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "64b1dd3d8c984811e0b5715e806a877cbb3dc12336922e425663473131884308"
+    },
+    {
+      "classifierLabel": "ARCHERY_RANGE_PROP_H",
+      "currentSemanticName": "ARCHERY_RANGE_PROP_H",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "classifier-unchanged",
+            "closed-set-vision-classifier"
+          ],
+          "value": "ARCHERY_RANGE_PROP_H"
+        }
+      },
+      "id": "classifier-medieval-r47c00-128-s03",
+      "rect": [
+        102,
+        1570,
+        122,
+        1600
+      ],
+      "reviewStatus": "unchanged",
+      "selectionSha256": "1b3e690de20304ef2e4206502ff1e92e834ab9e2411150e28ba8c6f49e616846"
+    },
+    {
+      "classifierLabel": "TENT_LARGE_OPEN",
+      "currentSemanticName": "TENT_LARGE_OPEN",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "classifier-unchanged",
+            "closed-set-vision-classifier"
+          ],
+          "value": "TENT_LARGE_OPEN"
+        }
+      },
+      "id": "classifier-medieval-r47c00-128-s04",
+      "rect": [
+        9,
+        1604,
+        212,
+        1755
+      ],
+      "reviewStatus": "unchanged",
+      "selectionSha256": "be9c04ecabad32c9caa970cc0027f76a2ada0b883ef482a0286d310563f551c3"
+    },
+    {
+      "classifierLabel": "UNFINISHED_BLADES",
+      "currentSemanticName": "SPEAR_RACK_FULL",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "UNFINISHED_BLADES_C"
+        }
+      },
+      "id": "classifier-medieval-r47c01-122",
+      "rect": [
+        38,
+        1504,
+        87,
+        1536
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "cee199d5e0963e322b821efc051156cac4297eecd7c86bf52ac0ebfed9a0e462"
+    },
+    {
+      "classifierLabel": "ARCHERY_RANGE_PROP_G",
+      "currentSemanticName": "ARCHERY_RANGE_PROP_J",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "ARCHERY_RANGE_PROP_A"
+        }
+      },
+      "id": "classifier-medieval-r47c04-127",
+      "rect": [
+        142,
+        1517,
+        176,
+        1565
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "dfbb579494d5b3d7df466c05d80e1017847623132e3ef2550e85a156b9119fff"
+    },
+    {
+      "classifierLabel": "BOW_STACK",
+      "currentSemanticName": "BOW_STACK",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "classifier-unchanged",
+            "closed-set-vision-classifier"
+          ],
+          "value": "BOW_STACK"
+        }
+      },
+      "id": "classifier-medieval-r47c06-125",
+      "rect": [
+        194,
+        1512,
+        249,
+        1531
+      ],
+      "reviewStatus": "unchanged",
+      "selectionSha256": "aee0c9f4272d529cbfcf10669e9c3c639495896fdf6527e747359e5415cdf600"
+    },
+    {
+      "classifierLabel": "CAMPFIRE_A",
+      "currentSemanticName": "CAMPFIRE_A",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "classifier-unchanged",
+            "closed-set-vision-classifier"
+          ],
+          "value": "CAMPFIRE_A"
+        }
+      },
+      "id": "classifier-medieval-r47c08-126-s01",
+      "rect": [
+        256,
+        1519,
+        287,
+        1568
+      ],
+      "reviewStatus": "unchanged",
+      "selectionSha256": "dfcf175097c4203430c47eaedb0b69e56a2ce9e56a0eeb585b8b55b66397b9dc"
+    },
+    {
+      "classifierLabel": "CAMPFIRE_A",
+      "currentSemanticName": "CAMPFIRE_B",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "CAMPFIRE_D"
+        }
+      },
+      "id": "classifier-medieval-r47c08-126-s02",
+      "rect": [
+        287,
+        1517,
+        319,
+        1568
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "18f0b2434bd56fcbe2b390b0227677ea5cb70b97e53dc33709b3e6d1f9e2b8bb"
+    },
+    {
+      "classifierLabel": "CAMPFIRE_A",
+      "currentSemanticName": "CAMPFIRE_C",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "CAMPFIRE_I"
+        }
+      },
+      "id": "classifier-medieval-r47c08-126-s03",
+      "rect": [
+        319,
+        1523,
+        351,
+        1568
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "d80038341535806b6922c0e7f4d0a9f0a08351565b348170411f0d64d09a8f5a"
+    },
+    {
+      "classifierLabel": "CAMPFIRE_A",
+      "currentSemanticName": "CAMPFIRE_E",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "CAMPFIRE_F"
+        }
+      },
+      "id": "classifier-medieval-r47c08-126-s04",
+      "rect": [
+        351,
+        1514,
+        385,
+        1568
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "c34000ecc2d9ec4fdbe26581e3c97eebba9492bc1a8c579aa14e63a004136053"
+    },
+    {
+      "classifierLabel": "CAMPFIRE_A",
+      "currentSemanticName": "CAMPFIRE_G",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "CAMPFIRE_H"
+        }
+      },
+      "id": "classifier-medieval-r47c08-126-s05",
+      "rect": [
+        385,
+        1531,
+        416,
+        1568
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "df418ab6858091edae43b395c04f3834cdb6aed8794d9cdd1ac18074c849ef20"
+    },
+    {
+      "classifierLabel": "IRON_CAULDRON_FULL",
+      "currentSemanticName": "IRON_CAULDRON_FULL",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "classifier-unchanged",
+            "closed-set-vision-classifier"
+          ],
+          "value": "IRON_CAULDRON_FULL"
+        }
+      },
+      "id": "classifier-medieval-r47c08-126-s06",
+      "rect": [
+        355,
+        1569,
+        382,
+        1599
+      ],
+      "reviewStatus": "unchanged",
+      "selectionSha256": "acfbee50964729c926e18626823779bebe21df81d849cd3f806b61c068bb75cd"
+    },
+    {
+      "classifierLabel": "COOKING_FIRE_EMPTY",
+      "currentSemanticName": "COOKING_FIRE_EMPTY",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "classifier-unchanged",
+            "closed-set-vision-classifier"
+          ],
+          "value": "COOKING_FIRE_EMPTY"
+        }
+      },
+      "id": "classifier-medieval-r47c14-124-s01",
+      "rect": [
+        448,
+        1510,
+        478,
+        1568
+      ],
+      "reviewStatus": "unchanged",
+      "selectionSha256": "d320b2f18ab6580f5cd574f444b572f21b3937dc7467701164ff86968dc8b761"
+    },
+    {
+      "classifierLabel": "COOKING_FIRE_EMPTY",
+      "currentSemanticName": "COOKING_FIRE_BURNT",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "COOKING_FIRE_EMPTY_A"
+        }
+      },
+      "id": "classifier-medieval-r47c14-124-s02",
+      "rect": [
+        478,
+        1510,
+        512,
+        1568
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "f02351ad6751aee51db8fb1531794cacc8e166f2edf1c68a7bc37dc622878e5e"
+    },
+    {
+      "classifierLabel": "SPEAR_RACK_EMPTY",
+      "currentSemanticName": "BOW_RACK_EMPTY",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "SPEAR_RACK_EMPTY_A"
+        }
+      },
+      "id": "classifier-medieval-r48c00-129",
+      "rect": [
+        6,
+        1539,
+        58,
+        1568
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "62908dcedfe373866caa1dc05d274fef5e6132f753181be1122ecfd81f1f9a18"
+    },
+    {
+      "classifierLabel": "CROSSBOW_RIGHT",
+      "currentSemanticName": "CROSSBOW_RIGHT",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "classifier-unchanged",
+            "closed-set-vision-classifier"
+          ],
+          "value": "CROSSBOW_RIGHT"
+        }
+      },
+      "id": "classifier-medieval-r48c06-130",
+      "rect": [
+        195,
+        1539,
+        218,
+        1564
+      ],
+      "reviewStatus": "unchanged",
+      "selectionSha256": "5804fb503fe32a1cf59349576291b80de97f8001a039e2ece2f330051a58d59a"
+    },
+    {
+      "classifierLabel": "CROSSBOW_LEFT",
+      "currentSemanticName": "CROSSBOW_LEFT",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "classifier-unchanged",
+            "closed-set-vision-classifier"
+          ],
+          "value": "CROSSBOW_LEFT"
+        }
+      },
+      "id": "classifier-medieval-r48c07-131",
+      "rect": [
+        229,
+        1541,
+        253,
+        1564
+      ],
+      "reviewStatus": "unchanged",
+      "selectionSha256": "c500cc5ce397644262b75718b7ca4f176fc49fe1e8e58b4b84f7567841ad7040"
+    },
+    {
+      "classifierLabel": "ARROWS_DOWN",
+      "currentSemanticName": "ARROWS_DOWN",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "classifier-unchanged",
+            "closed-set-vision-classifier"
+          ],
+          "value": "ARROWS_DOWN"
+        }
+      },
+      "id": "classifier-medieval-r49c00-135",
+      "rect": [
+        3,
+        1573,
+        30,
+        1599
+      ],
+      "reviewStatus": "unchanged",
+      "selectionSha256": "d2e5eb18dc361a259746a6806ff36bf6f80a33c08320da06f4b9e9ccdc247202"
+    },
+    {
+      "classifierLabel": "ARROWS_RIGHT",
+      "currentSemanticName": "ARROWS_RIGHT",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "classifier-unchanged",
+            "closed-set-vision-classifier"
+          ],
+          "value": "ARROWS_RIGHT"
+        }
+      },
+      "id": "classifier-medieval-r49c01-133",
+      "rect": [
+        36,
+        1572,
+        61,
+        1598
+      ],
+      "reviewStatus": "unchanged",
+      "selectionSha256": "cf5a163b9513b9b2a06b8c9ea913224ce11e961c95c4963d8c6c4553369fb739"
+    },
+    {
+      "classifierLabel": "THROWING_AXE_A",
+      "currentSemanticName": "THROWING_AXE_A",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "classifier-unchanged",
+            "closed-set-vision-classifier"
+          ],
+          "value": "THROWING_AXE_A"
+        }
+      },
+      "id": "classifier-medieval-r49c04-134-s01",
+      "rect": [
+        141,
+        1572,
+        149,
+        1595
+      ],
+      "reviewStatus": "unchanged",
+      "selectionSha256": "2b1aec02b6e2e7084c8a38547624307c0ecdb5c525a5f5683bcc61bb885c324f"
+    },
+    {
+      "classifierLabel": "THROWING_AXE_A",
+      "currentSemanticName": "THROWING_AXE_B",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "THROWING_AXE_C"
+        }
+      },
+      "id": "classifier-medieval-r49c04-134-s02",
+      "rect": [
+        150,
+        1574,
+        159,
+        1599
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "e9d22791a7989c14ae6f48175614636cfecb1ff094ea3edf9a7ac9a9d8808b19"
+    },
+    {
+      "classifierLabel": "ARCHERY_RANGE_PROP_J",
+      "currentSemanticName": "ARCHERY_RANGE_PROP_L",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "ARCHERY_RANGE_PROP_D"
+        }
+      },
+      "id": "classifier-medieval-r49c05-132",
+      "rect": [
+        162,
+        1570,
+        190,
+        1598
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "26144da9551013d21634cab56370ef7bad6e21c99a9e500c2e01c345610b9f33"
+    },
+    {
+      "classifierLabel": "BOW_B",
+      "currentSemanticName": "BOW_A",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "BOW_D"
+        }
+      },
+      "id": "classifier-medieval-r49c06-136",
+      "rect": [
+        195,
+        1573,
+        249,
+        1583
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "3fd72e45f45a77950e2420ef1cb4b074163d6dfd6ebc428f112df4dfef7266d9"
+    },
+    {
+      "classifierLabel": "BOW_A",
+      "currentSemanticName": "BOW_B",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "BOW_C"
+        }
+      },
+      "id": "classifier-medieval-r49c06-138",
+      "rect": [
+        199,
+        1586,
+        243,
+        1593
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "a458ce8bccf7780b63b3079cf23352f1e0e15f61938dec821a53a767ea996ae3"
+    },
+    {
+      "classifierLabel": "CAMPFIRE_BURNT",
+      "currentSemanticName": "CAMPFIRE_BURNT",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "classifier-unchanged",
+            "closed-set-vision-classifier"
+          ],
+          "value": "CAMPFIRE_BURNT"
+        }
+      },
+      "id": "classifier-medieval-r49c10-137",
+      "rect": [
+        321,
+        1576,
+        352,
+        1600
+      ],
+      "reviewStatus": "unchanged",
+      "selectionSha256": "cafc758bf9855bd171777dccc41f88048aeeb47738fd2e89c850132deb483e76"
+    },
+    {
+      "classifierLabel": "CROSSBOW_DOWN",
+      "currentSemanticName": "CROSSBOW_DOWN",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "classifier-unchanged",
+            "closed-set-vision-classifier"
+          ],
+          "value": "CROSSBOW_DOWN"
+        }
+      },
+      "id": "classifier-medieval-r50c06-140",
+      "rect": [
+        193,
+        1608,
+        222,
+        1628
+      ],
+      "reviewStatus": "unchanged",
+      "selectionSha256": "57ff31f428821ccaa12a4f18b36f5418fbead6674e0904066161778f6b3dacb4"
+    },
+    {
+      "classifierLabel": "TENT_MEDIUM_CLOSED",
+      "currentSemanticName": "TENT_MEDIUM_CLOSED",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "classifier-unchanged",
+            "closed-set-vision-classifier"
+          ],
+          "value": "TENT_MEDIUM_CLOSED"
+        }
+      },
+      "id": "classifier-medieval-r50c07-139",
+      "rect": [
+        245,
+        1604,
+        392,
+        1755
+      ],
+      "reviewStatus": "unchanged",
+      "selectionSha256": "41a428950ec5dfdd825e6061662b9f0059dd881703b2ced9c47e76656d992621"
+    },
+    {
+      "classifierLabel": "TENT_SMALL_OPEN",
+      "currentSemanticName": "TENT_SMALL_OPEN",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "classifier-unchanged",
+            "closed-set-vision-classifier"
+          ],
+          "value": "TENT_SMALL_OPEN"
+        }
+      },
+      "id": "classifier-medieval-r54c12-141",
+      "rect": [
+        386,
+        1733,
+        510,
+        1883
+      ],
+      "reviewStatus": "unchanged",
+      "selectionSha256": "3fd54fa6adb3aa94b4af431decd48d004e9763ef5fff1bb49e09d2a5521aa8ba"
+    }
+  ],
+  "generatedBy": "tools/import_prop_classifier_suggestions.py",
+  "schemaVersion": "prop-source-semantics@1",
+  "source": "medieval",
+  "sourceSha256": "b3702f06722a8d7fa60f34afb340c5d392a2974a3746a8d3dcb1494d6bf90f55"
+}

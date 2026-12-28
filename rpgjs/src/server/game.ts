@@ -1,0 +1,503 @@
+import { PITCH_DARK_VARIABLE } from "../shared/dark";
+import { createServer, provideServerModules, type RpgPlayer } from "@rpgjs/server";
+import {
+  allLayers,
+  FEET,
+  feetOf,
+  property,
+  type PropChange,
+  soundMapOf,
+  TILE,
+  type TiledMap,
+  type TiledObject,
+  toMiddle,
+} from "../world/room";
+import { TOWN_CLOCK_VARIABLE } from "../shared/room-light";
+import {
+  REAL_WEATHER_VARIABLE,
+  TOWN_WEATHER_VARIABLE,
+  WEATHER_NOW_VARIABLE,
+} from "../shared/weather";
+import { EMOTES } from "../world/emotes";
+import { paceOf, quicken, WALK } from "../world/pace";
+import { mindBusy } from "./busy";
+import { type Cast, castOf } from "./cast";
+import { feetAreIn } from "../world/doors";
+import type { Facing } from "../world/facing";
+import { withShut } from "../world/reach";
+import { SEATED } from "../world/seats";
+import type { SoundMap } from "../shared/sound-paths";
+import { doors } from "./doors";
+import { mindFallen } from "./fallen";
+import type { Stage } from "./npc-line";
+import type { Room } from "./rooms";
+import { propsSince } from "./rooms";
+import { keepIn } from "./keep";
+import { keepUp } from "./keep-up";
+import { presence } from "./presence";
+import { seating } from "./seats";
+import { cameIn, forgetTickets, nextId, type Visit, useTicket, wentOut } from "./visits";
+
+const LONGEST_LINE = 200;
+const LONGEST_NOTE = 20_000;
+/** What one person may send in ten seconds. */
+const MOST = {
+  say: 10,
+  emote: 10,
+  event: 100,
+  remember: 60,
+  call: 400,
+  pace: 100,
+  props: 60,
+  drag: 10,
+  sit: 20,
+};
+const PER_MS = 10_000;
+/** What a room script sends when it moved a door. */
+const DOORS_CHANGED = "manytowns-doors";
+/** What pages send when the game changed something about the people in the room. */
+const GAME_CHANGED = "manytowns-game";
+/** When somebody was healed, or died. */
+const HEALTH_CHANGED = ["manytowns-heal", GAME_CHANGED];
+/** As long as the way through a door may take. */
+const ON_THE_WAY_MS = 10_000;
+
+export const people = presence();
+export const keep = keepIn(process.env.STATE_FILE ?? "rooms.state.json");
+
+const addresses = new Map<string, string>();
+const visitOf = new WeakMap<RpgPlayer, Visit>();
+/** What people show of themselves to each other: a disguise, a wound, a stand they mind. */
+const shown = new Map<string, Record<string, unknown>>();
+/** What a room remembers for everybody in it. */
+const remembered = new Map<string, Map<string, unknown>>();
+/** Said by our own server. No map has them, so nobody in a room can write them. */
+const SERVER_SAYS = [REAL_WEATHER_VARIABLE, WEATHER_NOW_VARIABLE];
+const variables = new Map<string, Map<string, TiledObject>>();
+
+const sent = new WeakMap<RpgPlayer, Map<string, number[]>>();
+function mayDo(player: RpgPlayer, what: keyof typeof MOST): boolean {
+  const now = Date.now();
+  const mine = sent.get(player) ?? new Map<string, number[]>();
+  const recent = (mine.get(what) ?? []).filter((at) => now - at < PER_MS);
+  sent.set(player, mine.set(what, recent));
+  return recent.length < MOST[what] && !!recent.push(now);
+}
+const isPlayer = (one: RpgPlayer) => visitOf.has(one);
+const fits = (note: unknown) => JSON.stringify(note ?? null).length <= LONGEST_NOTE;
+
+function variablesOf(map: TiledMap): Map<string, TiledObject> {
+  const found = [...allLayers(map.layers)]
+    .flatMap(([, { objects }]) => objects ?? [])
+    .filter((one) => (one.class || one.type) === "variable");
+  const known = new Map(found.map((one) => [one.name, one]));
+  // Where there is a time of day there is weather, kept by the same people.
+  const clock = known.get(TOWN_CLOCK_VARIABLE);
+  if (clock) known.set(TOWN_WEATHER_VARIABLE, { ...clock, name: TOWN_WEATHER_VARIABLE });
+  // Any room can be made pitch dark, by whoever keeps the lights, until everybody has gone.
+  const properties = [
+    { name: "writableBy", type: "string", value: "lightkeeper" },
+    { name: "default", type: "bool", value: false },
+  ];
+  const dark = { name: PITCH_DARK_VARIABLE, type: "variable", properties };
+  known.set(PITCH_DARK_VARIABLE, dark as TiledObject);
+  return known;
+}
+
+/** What props stop people, laid over the walls of the map so it can change around them. */
+const PROPS = "props";
+/** Where people can sit in the room. */
+const SEATS = "seats";
+const rooms = new Map<string, Room>();
+let lookAtProps = (_room: string): void => {};
+/** Who can read a room again when somebody in it says they changed its props. */
+export const readPropsWith = (how: typeof lookAtProps) => void (lookAtProps = how);
+
+/** After a room was set up, and after each change to its props. */
+export function layProps(room: Room, change?: PropChange): void {
+  rooms.set(room.id, room);
+  const map = open.get(room.id)?.map;
+  map?.replaceStreamedStaticHitboxes(PROPS, room.propWalls);
+  if (!change) return;
+  map?.broadcast(PROPS, change);
+  map?.broadcast(SEATS, room.seats);
+}
+
+/** Who lies where, and who drags them. A place is as RPG-JS counts it. */
+export const fallen = mindFallen((map, at) => {
+  const { x, y } = feetOf(at);
+  const isWall = rooms.get(nameOf(map))?.grid[Math.floor(y / TILE)]?.[Math.floor(x / TILE)];
+  return !!isWall || doors.shut(map).some((door) => feetAreIn(at, door));
+});
+
+/** Who is in the middle of something the game settles. */
+export const busy = mindBusy();
+
+const sitters = seating();
+/** They stand again, for everybody to see. */
+function standUp(map: any, id: string): void {
+  if (sitters.leave(nameOf(map), id)) showOf(map, id, SEATED, null);
+}
+function showOf(map: any, id: string, name: string, value: unknown): void {
+  shown.set(id, { ...shown.get(id), [name]: value });
+  map.broadcast("shows", { id, name, value });
+}
+
+/** A room as it is now. What it remembers stays, apart from what the map no longer has. */
+export function setUpRoom({ id, map }: Room): void {
+  const known = variablesOf(map);
+  const before = remembered.get(id) ?? new Map(Object.entries(keep.of(id)));
+  variables.set(id, known);
+  const now = new Map(
+    [...known].map(([name, one]) => [name, before.get(name) ?? property(one, "default")]),
+  );
+  for (const name of SERVER_SAYS) if (before.has(name)) now.set(name, before.get(name));
+  remembered.set(id, now);
+}
+
+const aboutPlayer = (player: RpgPlayer) => {
+  const { id, uuid, name } = visitOf.get(player)!;
+  return { id, uuid, name, state: shown.get(id) ?? {} };
+};
+
+/** The rooms RPG-JS has open, and the NPCs in them, by the room's id. */
+const open = new Map<string, { map: any; cast: Cast }>();
+const hearers = new Map<string, Set<(name: string, value: unknown) => void>>();
+
+/** Everybody in the room hears of it, unless the map says they may not change it. */
+function remember(room: string, tags: string[], name: string, value: unknown): void {
+  const variable = variables.get(room)?.get(name);
+  if (!variable) return;
+  const keeper = property(variable, "writableBy");
+  if (keeper && !tags.includes(String(keeper))) return;
+  remembered.get(room)!.set(name, value);
+  if (property(variable, "persist") === true) keep.put(room, name, value);
+  open.get(room)?.map.broadcast("remembers", { name, value });
+  hearers.get(room)?.forEach((heard) => heard(name, value));
+  if (name === TOWN_WEATHER_VARIABLE) weatherPicked(room);
+}
+
+let weatherPicked = (_room: string): void => {};
+/** Who wants to know that staff picked another weather. */
+export const watchWeather = (how: typeof weatherPicked) => void (weatherPicked = how);
+/** What a room keeps, also while nobody has been in it. */
+export const keptIn = (room: string, name: string): unknown =>
+  remembered.get(room)?.get(name) ?? keep.of(room)[name];
+/** Our own server's word, to everybody in the room and whoever comes in later. */
+export function sayIn(room: string, name: string, value: unknown): void {
+  remembered.get(room)?.set(name, value);
+  open.get(room)?.map.broadcast("remembers", { name, value });
+}
+
+/** Long enough to come back after a lost connection. */
+const EMPTY_MS = 5 * 60_000;
+const emptied = new Map<string, NodeJS.Timeout>();
+/** Whoever comes next must not find a room dark that nobody there can light up again. */
+function liftDarkLater(room: string): void {
+  clearTimeout(emptied.get(room));
+  const lift = () => {
+    if (!isInUse(room)) sayIn(room, PITCH_DARK_VARIABLE, false);
+  };
+  emptied.set(room, setTimeout(lift, EMPTY_MS).unref());
+}
+
+/** A room as the NPCs' program sees it. */
+export function stageOf(room: string, address: string): Stage {
+  const { map, cast } = open.get(room)!;
+  return {
+    remembered: () => [...(remembered.get(room) ?? [])],
+    people: () => [
+      ...map
+        .getPlayers()
+        .filter(isPlayer)
+        .map((one: RpgPlayer) => {
+          const { id, uuid, name } = visitOf.get(one)!;
+          return { id, uuid, name, at: toMiddle({ x: one.x(), y: one.y() }) };
+        }),
+      ...cast.list(),
+    ],
+    onRemember(heard) {
+      const all = hearers.get(room) ?? new Set();
+      hearers.set(room, all.add(heard));
+      return () => void all.delete(heard);
+    },
+    async enter({ tags, ...npc }, removed) {
+      const { uuid, name } = npc;
+      const id = nextId();
+      map.broadcast("came", { id, uuid, name, state: {} });
+      await cast.add({ id, ...npc });
+      people.came(address, id, { uuid, name, remove: removed });
+      return {
+        move: (at, facing) => cast.move(id, at, facing),
+        say: (text) => map.broadcast("said", { id, text, kind: "say", ms: 0 }),
+        tell(name, data) {
+          map.broadcast("event", { name, data, from: id });
+          if (name === DOORS_CHANGED) doors.look(map);
+        },
+        remember: (name, value) => remember(room, tags, name, value),
+        leave() {
+          cast.remove(id);
+          people.left(address, id);
+          map.broadcast("left", { id });
+        },
+      };
+    },
+  };
+}
+/** What somebody in that room could reach past, with its doors as they stand now. */
+export function wallsNow(room: string): SoundMap | undefined {
+  const [there, map] = [rooms.get(room), open.get(room)?.map];
+  return there && map && withShut(soundMapOf(there.map, there.wam, there.props), doors.shut(map));
+}
+export const isInUse = (room: string) => !!open.get(room)?.map.getPlayers().some(isPlayer);
+export const tellRoom = (room: string, news: string) => open.get(room)?.map.broadcast(news, {});
+/** After a map changed: RPG-JS cleared it. */
+export const castAgain = (room: string) => open.get(room)?.cast.drawAgain();
+
+const engine = {
+  auth(_server: unknown, socket: any) {
+    const visit = useTicket(socket.handshake.query.ticket);
+    // A ticket is for one room: nobody listens in on another by asking for its socket.
+    const asked = new URL(socket.request.url).pathname.split("/").at(-1);
+    if (!visit || ![`map-${visit.room}`, "lobby-1"].includes(asked!)) throw new Error("No ticket");
+    return { id: visit.id, data: visit };
+  },
+};
+
+const player = {
+  onAuthSuccess(player: RpgPlayer, { data }: any) {
+    visitOf.set(player, data);
+    player.name = data.name;
+    player.setGraphic(`person:${data.picture}`);
+    player.setHitbox(FEET.w, FEET.h);
+    player.speed = WALK;
+  },
+  async onConnected(player: RpgPlayer) {
+    const { room, at } = visitOf.get(player)!;
+    await player.changeMap(room, at);
+  },
+};
+
+const nameOf = (map: any) => String(map.id).replace(/^map-/u, "");
+
+/** Where people are goes out this often: 30 times a second. RPG-JS does it 20 times. */
+const TELL_MS = 33;
+
+/** The last step of each player after which we told their browser where they came to stand. */
+const stoodAfter = new WeakMap<RpgPlayer, number>();
+
+const map = {
+  onStart(map: any) {
+    // RPG-JS writes its own number over ours right after this, and reads it later.
+    Object.defineProperty(map, "throttleSync", { get: () => TELL_MS, set() {} });
+  },
+  onTick(map: any) {
+    open.get(nameOf(map))?.cast.tick();
+    fallen.tick(map);
+    const room = nameOf(map);
+    const placeOf = (id: string) => {
+      const one = visitOf.has(map.players()[id]) && !fallen.isDown(map, id) && map.players()[id];
+      return one ? { x: one.x(), y: one.y() } : undefined;
+    };
+    for (const id of sitters.gone(room, rooms.get(room)?.seats ?? [], placeOf)) standUp(map, id);
+    // RPG-JS keeps telling a browser where its player stood at their last step. They glide on a
+    // little after it, and may be put elsewhere, and the browser would pull them back there.
+    for (const player of map.getPlayers()) {
+      const told = player._lastFramePositions?.position;
+      if (!told || player.lastProcessedInputTs || player.pendingInputs.length) continue;
+      const { x, y } = map.getBodyPosition(player.id, "top-left") ?? told;
+      Object.assign(told, { x: Math.round(x), y: Math.round(y) });
+      // A small difference is left alone while they walk. Once they stand it would stay for good.
+      const { frame } = player._lastFramePositions;
+      const speed = map.getBody(player.id)?.velocity;
+      if (stoodAfter.get(player) === frame || !speed || speed.x || speed.y) continue;
+      stoodAfter.set(player, frame);
+      player.emit("stands", { frame, x: told.x, y: told.y });
+    }
+  },
+  async onJoin(player: RpgPlayer, map: any) {
+    const { room, address, account, name, token, propsVersion, at } = visitOf.get(player)!;
+    // Whoever took too long to load the room was forgotten on the way (see onLoad), and comes in as
+    // somebody new, in the corner of the map.
+    if (player.x() !== at.x || player.y() !== at.y) await player.teleport(at);
+    cameIn(player.id, room);
+    map.broadcast("came", aboutPlayer(player));
+    player.emit("room", {
+      people: [
+        ...map.getPlayers().filter(isPlayer).map(aboutPlayer),
+        ...open
+          .get(room)!
+          .cast.list()
+          .map(({ id, uuid, name }) => ({ id, uuid, name, state: {} })),
+      ],
+      remembered: Object.fromEntries(remembered.get(room) ?? []),
+      seats: rooms.get(room)!.seats,
+    });
+    // Moved between reading the map and getting here.
+    const now = rooms.get(room)!;
+    if (now.propsVersion !== propsVersion) player.emit(PROPS, propsSince(now));
+    doors.join(room, map, player, token);
+    fallen.join(map, address, player, account);
+    busy.join(map, address, player);
+    addresses.set(map.id, address);
+    people.came(address, player.id, {
+      uuid: account,
+      name,
+      remove(message) {
+        forgetTickets(account);
+        player.emit("removed", message);
+        // Once they have heard why, or in any case.
+        setTimeout(() => (player as any).conn?.close(), 500);
+      },
+    });
+  },
+  onLeave({ id }: RpgPlayer, map: any) {
+    wentOut(id, nameOf(map));
+    standUp(map, id);
+    liftDarkLater(nameOf(map));
+    doors.leave(map, id);
+    fallen.leave(map, id);
+    busy.leave(map, id);
+    people.left(addresses.get(map.id) ?? "", id);
+    map.broadcast("left", { id });
+    // RPG-JS keeps a place for five minutes for whoever may come back. Ours come back with a new
+    // ticket, so the old figure must not stand about.
+    setTimeout(() => delete map.players()[id]);
+  },
+  /** Each time RPG-JS loads a room's walls it forgets everything else that is solid there. */
+  onPhysicsInit(map: any) {
+    const room = rooms.get(nameOf(map));
+    if (room) map.replaceStreamedStaticHitboxes(PROPS, room.propWalls);
+    doors.layAgain(map);
+  },
+  onLoad(map: any) {
+    // RPG-JS loads a map again when several people come at once. Its ground is new then, and its
+    // props with it, but it still listens: twice over, everything said here was heard twice.
+    const isAgain = open.get(nameOf(map))?.map === map;
+    if (!isAgain) open.set(nameOf(map), { map, cast: castOf(map) });
+    const room = rooms.get(nameOf(map));
+    if (room) layProps(room);
+    if (isAgain) return;
+    keepUp(map.inputProcessor, map);
+    // RPG-JS puts somebody in a room before their browser is there. Closed on the way, they never
+    // come and never leave, and would stand there as a name without a figure.
+    let late = new Set<RpgPlayer>();
+    setInterval(() => {
+      const people = Object.entries<RpgPlayer>(map.players());
+      const missing = people.filter(([, one]) => !visitOf.has(one));
+      for (const [id, one] of missing) if (late.has(one)) delete map.players()[id];
+      late = new Set(missing.map(([, one]) => one));
+    }, ON_THE_WAY_MS).unref();
+    // Browsers can send us anything. Whatever goes wrong with one note must not stop the game.
+    const hear = (what: string, take: (from: RpgPlayer, note: any) => unknown) =>
+      map.on(what, async (from: RpgPlayer, note: unknown) => {
+        try {
+          await take(from, note);
+        } catch (error) {
+          console.error(`A "${what}" from ${from.id} went wrong`, error);
+        }
+      });
+    // Not map.getPlayer(): it looks the id up in a plain object, which "constructor" is in too.
+    const whoIs = (id: unknown): RpgPlayer | undefined =>
+      map.getPlayers().find((one: RpgPlayer) => one.id === String(id));
+    hear("say", (from: RpgPlayer, note: any) => {
+      const text = String(note?.text ?? "")
+        .replace(/\s+/gu, " ")
+        .trim()
+        .slice(0, LONGEST_LINE);
+      if (!mayDo(from, "say")) return;
+      map.broadcast("said", {
+        id: from.id,
+        text,
+        kind: note?.kind === "think" ? "think" : "say",
+        ms: Number(note?.ms) || 0,
+      });
+    });
+    hear("emote", (from: RpgPlayer, which: any) => {
+      if (Number.isInteger(which) && EMOTES[which] && mayDo(from, "emote"))
+        map.broadcast("emoted", { id: from.id, which });
+    });
+    hear("event", (from: RpgPlayer, note: any) => {
+      if (typeof note?.name !== "string" || !fits(note) || !mayDo(from, "event")) return;
+      const line = { name: note.name, data: note.data, from: from.id };
+      if (note.to === undefined) map.broadcast("event", line);
+      else whoIs(note.to)?.emit("event", line);
+      // The script of whoever moved a door. We look for ourselves, so a made-up note opens nothing.
+      if (note.name === DOORS_CHANGED) doors.look(map);
+      if (HEALTH_CHANGED.includes(note.name)) fallen.look(map);
+      if (note.name === GAME_CHANGED) busy.look(map);
+    });
+    /** Take hold of somebody who lies there. */
+    hear("drag", async (from: RpgPlayer, whom: unknown) => {
+      if (!mayDo(from, "drag")) return;
+      const why = await fallen.start(map, from.id, String(whom));
+      if (why) from.emit("drag", { by: from.id, whom: String(whom), isOver: true, why });
+    });
+    hear("let go", (from: RpgPlayer, couldNotCome: unknown) =>
+      fallen.letGo(from.id, couldNotCome === true),
+    );
+    /** Two browsers setting up a voice call. */
+    hear("call", (from: RpgPlayer, note: any) => {
+      if (!fits(note) || !mayDo(from, "call")) return;
+      whoIs(note?.to)?.emit("call", { from: from.id, data: note.data });
+    });
+    hear("show", (from: RpgPlayer, note: any) => {
+      if (typeof note?.name !== "string" || !fits(note) || !mayDo(from, "remember")) return;
+      // Who has which seat is ours to say.
+      if (note.name === SEATED) return;
+      if (!fits({ ...shown.get(from.id), [note.name]: note.value })) return;
+      showOf(map, from.id, note.name, note.value);
+    });
+    /** On a chair, or up from it. */
+    hear("sit", (from: RpgPlayer, seat: any) => {
+      if (!mayDo(from, "sit")) return;
+      if (!seat) return standUp(map, from.id);
+      if (fallen.isDown(map, from.id)) return;
+      const room = nameOf(map);
+      const at = { x: from.x(), y: from.y() };
+      const who = { id: from.id, at };
+      const seated = sitters.take(room, rooms.get(room)?.seats ?? [], who, seat);
+      if (seated) showOf(map, from.id, SEATED, seated);
+    });
+    hear("remember", (from: RpgPlayer, note: any) => {
+      const visit = visitOf.get(from);
+      if (!visit || typeof note?.name !== "string" || !fits(note) || !mayDo(from, "remember"))
+        return;
+      remember(visit.room, visit.tags, note.name, note.value);
+    });
+    /** Staff turn off a microphone somebody left on. */
+    hear("mute", (from: RpgPlayer, id: unknown) => {
+      if (visitOf.get(from)?.tags.includes("admin")) whoIs(id)?.emit("mute");
+    });
+    /** Our own server let them change a prop. We read the room for ourselves. */
+    hear(PROPS, (from: RpgPlayer) => {
+      if (mayDo(from, "props")) lookAtProps(nameOf(map));
+    });
+    /** Running, or limping. */
+    hear("pace", (from: RpgPlayer, asked: unknown) => {
+      if (!mayDo(from, "pace")) return;
+      const pace = paceOf(asked);
+      from.speed = WALK * (fallen.isDragging(from.id) ? Math.min(pace, 1) : pace);
+      quicken(map.getBody(from.id));
+    });
+    hear("teleport", (from: RpgPlayer, to: any) => {
+      const { width, height } = rooms.get(nameOf(map))!.shape;
+      // Far outside the room, looking for what stands there never ends.
+      if (!(to?.x >= 0 && to?.x <= width && to?.y >= 0 && to?.y <= height)) return;
+      map.stopMovement(from);
+      return from.teleport({ x: Number(to.x), y: Number(to.y) });
+    });
+    /** Through a door: the new ticket was given after our server let them in. */
+    hear("go", async (from: RpgPlayer, ticket: unknown) => {
+      const visit = useTicket(ticket);
+      if (!visit || visit.id !== from.id) return;
+      visitOf.set(from, visit);
+      fallen.goThrough(from.id, visit.address);
+      await from.changeMap(visit.room, visit.at);
+    });
+  },
+};
+
+export default createServer({
+  providers: [provideServerModules([{ engine, player, map } as any])],
+});

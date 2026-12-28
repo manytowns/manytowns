@@ -1,0 +1,8 @@
+packages:
+  - "packages/*"
+  - "games/*"
+  # Such as a game's maps or its database, when they are packages of their own.
+  - "games/*/*"
+# Only for drawing PDFs in Node. We do that in the Guide's browser (chat/rp-paper-pictures.ts).
+ignoredOptionalDependencies:
+  - "@napi-rs/canvas"

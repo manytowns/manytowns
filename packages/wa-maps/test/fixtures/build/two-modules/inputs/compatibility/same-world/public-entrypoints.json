@@ -1,0 +1,20 @@
+[
+  {
+    "name": "Millbrook / Main Street",
+    "roomUrl": "/~/maps/demo/mainstreet.wam",
+    "wamUrl": "https://maps.registry-golden.invalid/map-storage/maps/demo/mainstreet.wam",
+    "description": "Millbrook's main drag and primary entry."
+  },
+  {
+    "name": "Module Staging / Module Lobby",
+    "roomUrl": "/~/maps/lobby/module-lobby.wam",
+    "wamUrl": "https://maps.registry-golden.invalid/map-storage/maps/lobby/module-lobby.wam",
+    "description": "Staging for modules and generated antechambers."
+  },
+  {
+    "name": "Audio Test Yard / Spatial Audio Demo",
+    "roomUrl": "/~/maps/demo/spatial-audio.wam",
+    "wamUrl": "https://maps.registry-golden.invalid/map-storage/maps/demo/spatial-audio.wam",
+    "description": "A test yard for point and zone audio sources."
+  }
+]

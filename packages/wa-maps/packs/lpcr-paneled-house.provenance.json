@@ -1,0 +1,125 @@
+{
+  "schema": "lpcr-paneled-house-intake-v1",
+  "source": {
+    "repositoryPath": "lpc-revised-upstream/Structure/Structures/Paneled House A.png",
+    "imageSha256": "576434a3c3079259e8a503827e54a2eed1bd9ee8beae48f060c634d13ea2cdac",
+    "creditsPath": "lpc-revised-upstream/Structure/Structures/Credits.txt",
+    "creditsSha256": "1315c96f1e19b7ca02b1af58609fbfe6c1c7dc491fd70c0b94a0088693c715ed",
+    "cropPx": {
+      "x": 0,
+      "y": 0,
+      "width": 160,
+      "height": 160
+    }
+  },
+  "output": {
+    "image": "assets/lpcr-paneled-house/paneled-house-a.png",
+    "credits": "assets/lpcr-paneled-house/CREDITS-lpcr-paneled-house.txt",
+    "geometryProbe": "assets/lpcr-paneled-house/paneled-house-a-geometry-probe.png"
+  },
+  "credit": {
+    "title": "Paneled House A",
+    "artists": [
+      "Lanea Zimmerman",
+      "Eliza Wyatt (DeathsDarling)"
+    ],
+    "electedLicense": "OGA-BY-3.0",
+    "stanzaSha256": "6818f4ac40d809d78a8e07af553abf85122e1bce1bc27e89f7627dbda65ea156"
+  },
+  "geometry": {
+    "widthPx": 160,
+    "heightPx": 160,
+    "tileSizePx": 32,
+    "widthTiles": 5,
+    "heightTiles": 5,
+    "alphaValues": [
+      0,
+      255
+    ],
+    "alphaRuns": [
+      {
+        "startY": 0,
+        "endY": 135,
+        "startX": 0,
+        "endX": 160
+      },
+      {
+        "startY": 135,
+        "endY": 149,
+        "startX": 96,
+        "endX": 160
+      },
+      {
+        "startY": 149,
+        "endY": 160,
+        "startX": 112,
+        "endX": 144
+      }
+    ],
+    "opaquePixelsByTile": [
+      [
+        1024,
+        1024,
+        1024,
+        1024,
+        1024
+      ],
+      [
+        1024,
+        1024,
+        1024,
+        1024,
+        1024
+      ],
+      [
+        1024,
+        1024,
+        1024,
+        1024,
+        1024
+      ],
+      [
+        1024,
+        1024,
+        1024,
+        1024,
+        1024
+      ],
+      [
+        224,
+        224,
+        224,
+        848,
+        848
+      ]
+    ],
+    "sourceCropPx": {
+      "x": 0,
+      "y": 0,
+      "width": 160,
+      "height": 160
+    },
+    "southernApronPx": {
+      "x": 96,
+      "y": 135,
+      "width": 64,
+      "height": 14
+    },
+    "terminalStepsPx": {
+      "x": 112,
+      "y": 149,
+      "width": 32,
+      "height": 11
+    },
+    "entranceCenterXPx": 128,
+    "entranceCenterOnTileBoundary": true,
+    "southernProjectionTileColumns": [
+      3,
+      4
+    ]
+  },
+  "review": {
+    "finding": "The 64px southern entrance apron spans tile columns 3 and 4, while its 32px terminal step is centered on the x=128 tile boundary.",
+    "rendererPolicy": "The art binding is paint-only. A semantic caller must supply the complete render masks and the independently materialized collision authority; the renderer does not infer a one-cell doorway or mutate collision."
+  }
+}

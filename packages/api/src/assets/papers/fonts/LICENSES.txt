@@ -1,0 +1,17 @@
+The handwriting on papers in the game. Latin subsets from Fontsource (fontsource.org).
+
+SIL Open Font License 1.1 (https://openfontlicense.org):
+  kalam.woff2    Kalam, Indian Type Foundry
+  caveat.woff2   Caveat, The Caveat Project Authors
+  shadows.woff2  Shadows Into Light, Kimberly Geswein
+  cedar.woff2    Cedarville Cursive, Kimberly Geswein
+  aurore.woff2   La Belle Aurore, Kimberly Geswein
+  grace.woff2    Covered By Your Grace, Kimberly Geswein
+  reenie.woff2   Reenie Beanie, James Grieshaber
+  gochi.woff2    Gochi Hand, Juan Pablo del Peral (Huerta Tipografica)
+
+Apache License 2.0 (https://www.apache.org/licenses/LICENSE-2.0):
+  apple.woff2    Homemade Apple, Font Diner
+  salt.woff2     Rock Salt, Font Diner
+  marker.woff2   Permanent Marker, Font Diner
+  elite.woff2    Special Elite, Astigmatic, for typed letters

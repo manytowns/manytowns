@@ -1,0 +1,1884 @@
+{
+  "entries": [
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "feature-end",
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "prop"
+        },
+        "semanticName": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "WHEEL_WITH_TIRE_RIM"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "salvage",
+            "vehicle-part"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor",
+            "pavement"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "exterior",
+            "industrial",
+            "roadside"
+          ]
+        }
+      },
+      "id": "review-modern-tires-r00c00-001",
+      "rect": [
+        5,
+        3,
+        27,
+        30
+      ],
+      "selectionSha256": "876e2b8ee2d9957bfc2507541369fc0f17cfa3b4f6bf2cf9439d68b2ccdca512"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "feature-end",
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "prop"
+        },
+        "semanticName": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "WHEEL_SIDE_VIEW"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "salvage",
+            "vehicle-part"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor",
+            "pavement"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "exterior",
+            "industrial",
+            "roadside"
+          ]
+        }
+      },
+      "id": "review-modern-tires-r00c01-002",
+      "rect": [
+        37,
+        3,
+        59,
+        30
+      ],
+      "selectionSha256": "5f4cb7515240ec741b1dab8080903e6ea4d8ad5982dd68f7b8f8df4a8863007c"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "feature-end",
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "prop"
+        },
+        "semanticName": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "WHEEL_SIDE_VIEW_SMALL"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "salvage",
+            "vehicle-part"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor",
+            "pavement"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "exterior",
+            "industrial",
+            "roadside"
+          ]
+        }
+      },
+      "id": "review-modern-tires-r00c02-003",
+      "rect": [
+        69,
+        3,
+        91,
+        30
+      ],
+      "selectionSha256": "45232d502949effb75bfc1c7c8ba5e98247e6d2ec7997f7273bc70d7766573ef"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "feature-end",
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "prop"
+        },
+        "semanticName": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "WHEEL_SIDE"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "salvage",
+            "vehicle-part"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor",
+            "pavement"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "exterior",
+            "industrial",
+            "roadside"
+          ]
+        }
+      },
+      "id": "review-modern-tires-r00c03-004",
+      "rect": [
+        101,
+        3,
+        123,
+        30
+      ],
+      "selectionSha256": "185c1334aa6df2a880ea97bf7d1483c646234aedc500ceee0bfab9abf93a9030"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "feature-end",
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "prop"
+        },
+        "semanticName": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "TIRE_FRONT_VIEW"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "salvage",
+            "vehicle-part"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor",
+            "pavement"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "exterior",
+            "industrial",
+            "roadside"
+          ]
+        }
+      },
+      "id": "review-modern-tires-r00c04-006",
+      "rect": [
+        139,
+        5,
+        149,
+        30
+      ],
+      "selectionSha256": "324680ebdb43d46ffc3d1bf4b9f696c0e1f64df4a5f6633d0088de8679df9664"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "feature-end",
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "prop"
+        },
+        "semanticName": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "EMPTY_TIRE"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "salvage",
+            "vehicle-part"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor",
+            "pavement"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "exterior",
+            "industrial",
+            "roadside"
+          ]
+        }
+      },
+      "id": "review-modern-tires-r00c05-005",
+      "rect": [
+        165,
+        3,
+        187,
+        30
+      ],
+      "selectionSha256": "16dd1e87c86f77a9ea6605df11507fd22048ab3a3c92b7bd03f543a346c9c06a"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "feature-end",
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "prop"
+        },
+        "semanticName": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "BLACK_TIRE_FRONT"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "salvage",
+            "vehicle-part"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor",
+            "pavement"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "exterior",
+            "industrial",
+            "roadside"
+          ]
+        }
+      },
+      "id": "review-modern-tires-r01c00-007",
+      "rect": [
+        12,
+        35,
+        20,
+        62
+      ],
+      "selectionSha256": "0e4ed5ee8cbb97baaa009c729353328b51995efaef54b0f3f3f38a4ad8a0e673"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "feature-end",
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "prop"
+        },
+        "semanticName": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "BLACK_TIRE_FRONT_VIEW"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "salvage",
+            "vehicle-part"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor",
+            "pavement"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "exterior",
+            "industrial",
+            "roadside"
+          ]
+        }
+      },
+      "id": "review-modern-tires-r01c01-008",
+      "rect": [
+        44,
+        35,
+        52,
+        62
+      ],
+      "selectionSha256": "fd2a931aba6bad2d7e27a00f5803bb0bd0db2f3ce55000f1562002c08e31f13b"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "feature-end",
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "prop"
+        },
+        "semanticName": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "FRONT_VIEW_TIRE"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "salvage",
+            "vehicle-part"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor",
+            "pavement"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "exterior",
+            "industrial",
+            "roadside"
+          ]
+        }
+      },
+      "id": "review-modern-tires-r01c02-009",
+      "rect": [
+        76,
+        35,
+        84,
+        62
+      ],
+      "selectionSha256": "25ddb5230e90d9cd858d07619da8c567cebfb64524444c7ffe2857febe973a7f"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "feature-end",
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "prop"
+        },
+        "semanticName": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "TIRE_FRONT_VIEW_DARK"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "salvage",
+            "vehicle-part"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor",
+            "pavement"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "exterior",
+            "industrial",
+            "roadside"
+          ]
+        }
+      },
+      "id": "review-modern-tires-r01c03-010",
+      "rect": [
+        108,
+        35,
+        116,
+        62
+      ],
+      "selectionSha256": "c3547441148587d5eb495e905fce6ba4d2a5a2793c722ff3f0d687aeec25a1e1"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "feature-end",
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "prop"
+        },
+        "semanticName": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "EMPTY_BLACK_TIRE"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "salvage",
+            "vehicle-part"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor",
+            "pavement"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "exterior",
+            "industrial",
+            "roadside"
+          ]
+        }
+      },
+      "id": "review-modern-tires-r01c04-011",
+      "rect": [
+        133,
+        37,
+        155,
+        62
+      ],
+      "selectionSha256": "06cc844228dcdb0c4ae2dc03a55bd3be5108e133bd5c667b5c96f9e01de0875d"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "feature-end",
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "prop"
+        },
+        "semanticName": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "UPRIGHT_TIRE_WITH_RIM"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "salvage",
+            "vehicle-part"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor",
+            "pavement"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "exterior",
+            "industrial",
+            "roadside"
+          ]
+        }
+      },
+      "id": "review-modern-tires-r01c05-012",
+      "rect": [
+        165,
+        37,
+        187,
+        62
+      ],
+      "selectionSha256": "e4cbec16d73333d23ed3de223ae876c2633867712ebf83a7e4924e09fbc1126d"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "feature-end",
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "prop"
+        },
+        "semanticName": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "PURPLE_WHEEL_RIM"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "salvage",
+            "vehicle-part"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor",
+            "pavement"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "exterior",
+            "industrial",
+            "roadside"
+          ]
+        }
+      },
+      "id": "review-modern-tires-r02c00-015",
+      "rect": [
+        10,
+        77,
+        22,
+        89
+      ],
+      "selectionSha256": "cfcd34d908dc1439ea80f58fb22cab3b395c3f04fbe136a5bb36897821efdf29"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "feature-end",
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "prop"
+        },
+        "semanticName": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "DARK_ALLOY_WHEEL"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "salvage",
+            "vehicle-part"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor",
+            "pavement"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "exterior",
+            "industrial",
+            "roadside"
+          ]
+        }
+      },
+      "id": "review-modern-tires-r02c01-016",
+      "rect": [
+        42,
+        77,
+        54,
+        89
+      ],
+      "selectionSha256": "7dc59a139d33e3988b79674474b61c2e7453b195a573ed4f110b153354225a39"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "feature-end",
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "prop"
+        },
+        "semanticName": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "DARK_PURPLE_WHEEL"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "salvage",
+            "vehicle-part"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor",
+            "pavement"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "exterior",
+            "industrial",
+            "roadside"
+          ]
+        }
+      },
+      "id": "review-modern-tires-r02c02-017",
+      "rect": [
+        74,
+        77,
+        86,
+        89
+      ],
+      "selectionSha256": "6890c4ff3d4485344818447667ebd66e51f49f41cd56f6f42167ac7f711b2879"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "feature-end",
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "prop"
+        },
+        "semanticName": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "BROWN_HUB_CAP"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "salvage",
+            "vehicle-part"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor",
+            "pavement"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "exterior",
+            "industrial",
+            "roadside"
+          ]
+        }
+      },
+      "id": "review-modern-tires-r02c03-018",
+      "rect": [
+        106,
+        77,
+        118,
+        89
+      ],
+      "selectionSha256": "d59e8c16a06a89ec09f33f7233ea9e6866e20146150ff5306be24aededfc1236"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "feature-end",
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "prop"
+        },
+        "semanticName": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "FLAT_TIRE"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "salvage",
+            "vehicle-part"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor",
+            "pavement"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "exterior",
+            "industrial",
+            "roadside"
+          ]
+        }
+      },
+      "id": "review-modern-tires-r02c04-014",
+      "rect": [
+        133,
+        76,
+        155,
+        94
+      ],
+      "selectionSha256": "f20afa6c9b99ce153ecb90f3e733b19ce2af3a0698a55a2532d7ef71d413137f"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "feature-end",
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "prop"
+        },
+        "semanticName": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "TWO_TIRES"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "salvage",
+            "vehicle-part"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor",
+            "pavement"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "exterior",
+            "industrial",
+            "roadside"
+          ]
+        }
+      },
+      "id": "review-modern-tires-r02c05-013",
+      "rect": [
+        160,
+        69,
+        192,
+        94
+      ],
+      "selectionSha256": "d2365b72f517456d56db62eb1e4c94444de7a7fefb012ae69c6034d7f0691b72"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "feature-end",
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "prop"
+        },
+        "semanticName": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "STEEL_WHEEL_RIM"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "salvage",
+            "vehicle-part"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor",
+            "pavement"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "exterior",
+            "industrial",
+            "roadside"
+          ]
+        }
+      },
+      "id": "review-modern-tires-r03c00-019",
+      "rect": [
+        10,
+        109,
+        22,
+        121
+      ],
+      "selectionSha256": "92c83112fd4eae7726920b800deaccbdc3d22b9d753cd8477043f15753ca3b7c"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "feature-end",
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "prop"
+        },
+        "semanticName": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "SILVER_WHEEL_RIM"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "salvage",
+            "vehicle-part"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor",
+            "pavement"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "exterior",
+            "industrial",
+            "roadside"
+          ]
+        }
+      },
+      "id": "review-modern-tires-r03c01-020",
+      "rect": [
+        42,
+        109,
+        54,
+        121
+      ],
+      "selectionSha256": "f3bb4a448b701e99f673ffd299a853c6f33aa1f6379b6de0ba077c41db45e1c0"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "feature-end",
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "prop"
+        },
+        "semanticName": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "SILVER_ALLOY_WHEEL"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "salvage",
+            "vehicle-part"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor",
+            "pavement"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "exterior",
+            "industrial",
+            "roadside"
+          ]
+        }
+      },
+      "id": "review-modern-tires-r03c02-021",
+      "rect": [
+        74,
+        109,
+        86,
+        121
+      ],
+      "selectionSha256": "4312a9720ea9904f230b79c5c4d01f25b05d9256d727dd12ad1314b32f3138b7"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "feature-end",
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "prop"
+        },
+        "semanticName": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "SILVER_GEAR"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "salvage",
+            "vehicle-part"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor",
+            "pavement"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "exterior",
+            "industrial",
+            "roadside"
+          ]
+        }
+      },
+      "id": "review-modern-tires-r03c03-022",
+      "rect": [
+        106,
+        109,
+        118,
+        121
+      ],
+      "selectionSha256": "baa3d234edad75bb803b019d9876873ebb730553392c1b96ed007bd5afa601ed"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "feature-end",
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "prop"
+        },
+        "semanticName": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "STACK_OF_THREE_TIRES"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "salvage",
+            "vehicle-part"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor",
+            "pavement"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "exterior",
+            "industrial",
+            "roadside"
+          ]
+        }
+      },
+      "id": "review-modern-tires-r03c04-024",
+      "rect": [
+        133,
+        124,
+        156,
+        158
+      ],
+      "selectionSha256": "36f68de88fff34495a7de47d23d87910ad7ae9dd19c4151612efb104883e919a"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "feature-end",
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "prop"
+        },
+        "semanticName": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "STACKED_TIRES_WITH_ONE_LEANING"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "salvage",
+            "vehicle-part"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor",
+            "pavement"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "exterior",
+            "industrial",
+            "roadside"
+          ]
+        }
+      },
+      "id": "review-modern-tires-r03c05-023",
+      "rect": [
+        162,
+        118,
+        190,
+        158
+      ],
+      "selectionSha256": "307b4cd0fa8462c80d9c299c0a8f45d34253e0a11c148b42192a729a905b867b"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "feature-end",
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "prop"
+        },
+        "semanticName": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "DARK_SILVER_WHEEL"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "salvage",
+            "vehicle-part"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor",
+            "pavement"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "exterior",
+            "industrial",
+            "roadside"
+          ]
+        }
+      },
+      "id": "review-modern-tires-r04c00-025",
+      "rect": [
+        10,
+        141,
+        22,
+        153
+      ],
+      "selectionSha256": "0659aac411400b64e27760f8dc62d8303e3d5204932d07d4886334d4e429564d"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "feature-end",
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "prop"
+        },
+        "semanticName": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "RUSTY_METAL_HUB_CAP"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "salvage",
+            "vehicle-part"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor",
+            "pavement"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "exterior",
+            "industrial",
+            "roadside"
+          ]
+        }
+      },
+      "id": "review-modern-tires-r04c01-026",
+      "rect": [
+        42,
+        141,
+        54,
+        153
+      ],
+      "selectionSha256": "89edd08e5b6aedcb25f50db056f24df046bc5bc4fcb9bc86bf2256949ab0803b"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "feature-end",
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "prop"
+        },
+        "semanticName": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "BROWN_WHEEL_SIDE"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "salvage",
+            "vehicle-part"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor",
+            "pavement"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "exterior",
+            "industrial",
+            "roadside"
+          ]
+        }
+      },
+      "id": "review-modern-tires-r04c02-027",
+      "rect": [
+        74,
+        141,
+        86,
+        153
+      ],
+      "selectionSha256": "cd672ba64764832eafaa2509dacf0d95d325e881390054bfbab7a5e23d8cabb4"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "feature-end",
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "prop"
+        },
+        "semanticName": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "RUSTY_WHEEL_RIM"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "salvage",
+            "vehicle-part"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor",
+            "pavement"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "exterior",
+            "industrial",
+            "roadside"
+          ]
+        }
+      },
+      "id": "review-modern-tires-r04c03-028",
+      "rect": [
+        106,
+        141,
+        118,
+        153
+      ],
+      "selectionSha256": "4b1c5aa626b1847d5b4cd24b5105214d113042d29e11be888ea3fd4a17a5cf55"
+    }
+  ],
+  "generatedBy": "tools/seed_prop_semantics.py",
+  "schemaVersion": "prop-source-semantics@1",
+  "source": "modern-tires",
+  "sourceSha256": "901986db0af02cf877b8c6ed0e30d04c5daa698959e8cd19117a8bdfc7ea88f4"
+}

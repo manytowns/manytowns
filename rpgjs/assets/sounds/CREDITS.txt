@@ -1,0 +1,16 @@
+Sounds of the world, cut and levelled from recordings on freesound.org. All of them are
+released under Creative Commons Zero (https://creativecommons.org/publicdomain/zero/1.0/).
+
+wood-open      https://freesound.org/s/104533/ by skyumori
+wood-shut      https://freesound.org/s/266682/ by wjtaylor
+creaky-open    https://freesound.org/s/219492/ by JarredGibb
+creaky-shut    https://freesound.org/s/219499/ by JarredGibb, and 266682
+metal-open     https://freesound.org/s/238891/ by Olichite
+metal-shut     https://freesound.org/s/425089/ by NeoSpica
+knock-wood     https://freesound.org/s/268500/ by wjtaylor
+knock-metal    https://freesound.org/s/679321/ by gamer500
+rattle-wood    https://freesound.org/s/216875/ by CastIronCarousel
+rattle-metal   https://freesound.org/s/348006/ by samuelcable
+fire           https://freesound.org/s/263864/ by ceich93
+generator      https://freesound.org/s/883870/ by Qvantor
+tavern         https://freesound.org/s/651364/ by dazzamoo

@@ -1,0 +1,100 @@
+{
+  "schemaVersion": "world-registry-oracle@1",
+  "sourceCompiler": {
+    "schemaVersion": "compiler-fingerprint@1",
+    "packageVersion": "0.0.1",
+    "gitCommitSha": "e75aa46fa636ca4c100bb7ba7a2947d973a9b9ab",
+    "gitState": "clean",
+    "sourceTreeSha256": "30f0eb883c19ae2f0097abbc41071714678eb53670e44fc84ea181210bbbde87",
+    "dirtySourceManifestSha256": null,
+    "generatorVersion": "0.0.1+git.e75aa46fa636",
+    "mapSchemaVersion": "map-ir@1",
+    "worldSchemaVersion": "world-spec@1",
+    "roomSchemaVersion": "room-spec@1",
+    "prefabSchemaVersion": "structural-prefab@1",
+    "canonicalizationVersion": "dystopia-cjson-v1",
+    "cellMaskVersion": "row-spans-v1",
+    "prngVersion": "xoshiro256ss-sha256-v1",
+    "backendVariantHashVersion": "cell-hash-v1",
+    "workAdventureVersion": "1.32.5",
+    "authorTilePx": 32,
+    "worldTilePx": 32
+  },
+  "config": {
+    "playUrl": "https://play.registry-golden.invalid",
+    "publicMapStorageUrl": "https://maps.registry-golden.invalid/map-storage/"
+  },
+  "registry": {
+    "path": "packages/api/test/fixtures/world-registry/current/registry.json",
+    "sha256": "fd31ecd3145a16277484f3341ce11911334b6a685ffe7980846685824d1ab00b",
+    "byteLength": 5580
+  },
+  "sameWorldCases": [
+    {
+      "id": "public-entrypoints",
+      "request": {},
+      "response": {
+        "path": "packages/api/test/fixtures/world-registry/current/same-world/public-entrypoints.json",
+        "sha256": "9b7e057dd106409d5001ff2b603a0e6ec0184c1065f2f84d958a463a08fbee84",
+        "byteLength": 787
+      }
+    },
+    {
+      "id": "public-module-staging-relative-url",
+      "request": {
+        "roomUrl": "/~/maps/lobby/module-lobby.wam"
+      },
+      "response": {
+        "path": "packages/api/test/fixtures/world-registry/current/same-world/public-module-staging-relative-url.json",
+        "sha256": "9b7e057dd106409d5001ff2b603a0e6ec0184c1065f2f84d958a463a08fbee84",
+        "byteLength": 787
+      }
+    },
+    {
+      "id": "public-town",
+      "request": {
+        "roomUrl": "https://play.registry-golden.invalid/~/maps/demo/mainstreet.wam"
+      },
+      "response": {
+        "path": "packages/api/test/fixtures/world-registry/current/same-world/public-town.json",
+        "sha256": "6702ec5bf63d811ea13411aa71b1425ffa2627af8fc0604a3edd081ae3f3d8e0",
+        "byteLength": 1259
+      }
+    },
+    {
+      "id": "public-unknown-room",
+      "request": {
+        "roomUrl": "https://play.registry-golden.invalid/~/maps/not-registered.wam"
+      },
+      "response": {
+        "path": "packages/api/test/fixtures/world-registry/current/same-world/public-unknown-room.json",
+        "sha256": "9b7e057dd106409d5001ff2b603a0e6ec0184c1065f2f84d958a463a08fbee84",
+        "byteLength": 787
+      }
+    },
+    {
+      "id": "staff-bypass-string",
+      "request": {
+        "roomUrl": "https://play.registry-golden.invalid/~/maps/lobby/module-lobby.wam",
+        "bypassTagFilter": "true"
+      },
+      "response": {
+        "path": "packages/api/test/fixtures/world-registry/current/same-world/staff-bypass-string.json",
+        "sha256": "5ba4239da60b129d2e44a0a68f30037376ae7372bfb0a4e51fe14b5d125e24a8",
+        "byteLength": 4326
+      }
+    },
+    {
+      "id": "staff-editor-tag",
+      "request": {
+        "roomUrl": "https://play.registry-golden.invalid/~/maps/demo/mainstreet.wam",
+        "tags": "viewer,editor"
+      },
+      "response": {
+        "path": "packages/api/test/fixtures/world-registry/current/same-world/staff-editor-tag.json",
+        "sha256": "5ba4239da60b129d2e44a0a68f30037376ae7372bfb0a4e51fe14b5d125e24a8",
+        "byteLength": 4326
+      }
+    }
+  ]
+}

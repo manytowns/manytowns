@@ -1,0 +1,17 @@
+[tool.black]
+line-length = 100
+target-version = ["py312"]
+exclude = '''
+/(
+  \.git
+  | \.turbo
+  | \.claude
+  | node_modules
+  | dist
+  | build
+  | __pycache__
+  | packages/wa-maps/dist
+  | packages/wa-maps/preview
+  | packages/wa-maps/layer-preview
+)/
+'''

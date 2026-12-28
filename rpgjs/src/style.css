@@ -1,0 +1,1013 @@
+:root {
+  /* The colors, fonts and corners come from the game's look: /theme/map.css (packages/theme). */
+  color-scheme: dark;
+  font: 16px/1.4 var(--font-body);
+  color: var(--ink);
+}
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+body {
+  margin: 0;
+  height: 100dvh;
+  display: flex;
+  overflow: hidden;
+  background: var(--ground);
+}
+button {
+  font: inherit;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--edge);
+  border-radius: var(--radius);
+  background: var(--panel);
+  color: inherit;
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 1px;
+}
+iframe {
+  border: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  /* The game's pages are dark. In another scheme, one made to be seen through gets a solid ground. */
+  color-scheme: dark;
+}
+h1,
+h2,
+p {
+  margin: 0;
+}
+h1,
+h2 {
+  font-family: var(--font-heading);
+  font-weight: var(--weight-heading);
+}
+h2 {
+  font-size: var(--heading-size);
+  line-height: var(--heading-line);
+}
+button:active:not(:disabled) {
+  transform: translateY(var(--press-by));
+}
+
+#stage {
+  position: relative;
+  /* However high the pages on the map stack, they stay under what covers the map. */
+  isolation: isolate;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+#rpg,
+#over-map,
+#papers,
+#prop-marks,
+#mark-names,
+#plaques,
+#tags,
+#corners {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+#over-map,
+#papers,
+#prop-marks,
+#mark-names,
+#plaques,
+#tags,
+#corners {
+  pointer-events: none;
+}
+/* Within itself only: in a fight a roll lies over people's names, and never over the buttons. */
+#over-map {
+  isolation: isolate;
+}
+#over-map:has(iframe[src*="/scene/board"]) #papers {
+  z-index: 1;
+}
+
+/* The board has the names of who is in the fight, and their bars belong where these are. */
+#over-map:has(iframe[src*="/scene/board"]) #tags :is(span, small) {
+  display: none;
+}
+
+#papers iframe {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  /* The lit squares of a fight are pressed right on the map. */
+  pointer-events: auto;
+}
+
+#mark-names > div {
+  position: absolute;
+  left: 0;
+  top: 0;
+  padding: 0 6px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--label) max(85%, var(--label-least)), transparent);
+  color: var(--accent);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+#plaques > div {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: max-content;
+  max-width: 230px;
+  padding: 1px 8px;
+  border: 1px solid var(--edge);
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--label) max(85%, var(--label-least)), transparent);
+  font-size: 13px;
+  line-height: 1.35;
+  text-align: center;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+#plaques .mine {
+  border-color: var(--accent);
+}
+#plaques small {
+  display: block;
+  font-size: 12px;
+  color: var(--accent);
+}
+
+#tags > div {
+  position: absolute;
+  width: 0;
+  height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+}
+#tags span {
+  transition: background 0.3s;
+  white-space: nowrap;
+  font-size: 14px;
+  padding: 0 6px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--label) max(75%, var(--label-least)), transparent);
+}
+#tags span.talking {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+/* People in a contest stand close together: a label goes under everybody's names and words. */
+#tags {
+  isolation: isolate;
+}
+#tags small {
+  position: relative;
+  z-index: -1;
+  /* The box round it has no height to share out. */
+  flex: none;
+  max-width: 120px;
+  margin-bottom: 1px;
+  padding: 0 6px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--label) max(85%, var(--label-least)), transparent);
+  color: var(--accent);
+  font-size: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#tags p {
+  width: max-content;
+  max-width: 240px;
+  margin-bottom: 4px;
+  padding: 6px 10px;
+  border-radius: var(--radius-panel);
+  box-shadow: 0 0 0 1px var(--bubble-edge);
+  background: var(--bubble);
+  color: var(--on-bubble);
+  overflow-wrap: anywhere;
+}
+#tags video {
+  width: 112px;
+  height: 63px;
+  margin-bottom: 2px;
+  border: 1px solid var(--edge);
+  border-radius: 4px;
+  background: var(--ground);
+  object-fit: cover;
+}
+#tags video.mine {
+  border-color: var(--accent);
+  scale: -1 1;
+}
+#tags b {
+  font-size: 32px;
+  line-height: 1.2;
+  animation: emote 3s ease-out forwards;
+}
+@keyframes emote {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+  }
+  15%,
+  80% {
+    opacity: 1;
+    translate: 0 0;
+  }
+  to {
+    opacity: 0;
+    translate: 0 -8px;
+  }
+}
+#tags p.thought {
+  font-style: italic;
+  border-radius: 18px;
+}
+
+.corner {
+  position: absolute;
+  inset: 0;
+  display: flex;
+}
+.corner iframe {
+  flex: none;
+  max-width: 100%;
+  max-height: 100%;
+  pointer-events: auto;
+}
+
+#bar {
+  position: absolute;
+  top: 8px;
+  left: calc(50% + var(--taken, 0px) / 2);
+  translate: -50% 0;
+  display: flex;
+  gap: 4px;
+  max-width: calc(100% - var(--taken, 0px) - 16px);
+  overflow-x: auto;
+  padding: 4px;
+  border-radius: var(--radius-panel);
+  box-shadow: 0 0 0 1px var(--bar-edge);
+  background: color-mix(in srgb, var(--label) max(80%, var(--label-least)), transparent);
+}
+#mic path,
+:is(#bar, #menu) button:not(#mic) svg,
+#lantern svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+#mic[aria-pressed="true"],
+#lantern[aria-pressed="true"],
+#camera-stop,
+#cameras-float[aria-pressed="true"] {
+  background: var(--picked);
+  color: var(--on-picked);
+}
+#mic[aria-pressed="true"] #mic-off {
+  display: none;
+}
+#emotes {
+  position: absolute;
+  /* Over the chat button, on a phone. */
+  z-index: 1;
+  top: 68px;
+  left: 50%;
+  translate: -50% 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  /* Six of them side by side; sitting down goes under them. */
+  width: 316px;
+  padding: 4px;
+  border-radius: var(--radius-panel);
+  background: var(--panel);
+}
+#emotes .sit {
+  width: 100%;
+  font-size: 16px;
+}
+#settings select {
+  /* No wider than the screen it is on, however long the name of a microphone. */
+  flex: 1;
+  width: 0;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 8px;
+  border: 1px solid var(--edge);
+  border-radius: var(--radius);
+  background: var(--ground);
+  color: inherit;
+  font: inherit;
+}
+#settings label[hidden],
+#emotes[hidden],
+#emotes [hidden] {
+  display: none;
+}
+#emotes button {
+  width: 48px;
+  padding: 0;
+  font-size: 24px;
+}
+#person {
+  position: absolute;
+  min-width: 180px;
+  max-width: calc(100% - 16px);
+  padding: 8px;
+  border: 1px solid var(--edge);
+  border-radius: var(--radius-panel);
+  background: var(--panel);
+}
+/* A name, which reads best in the letters of the names on the map. */
+#person h2 {
+  padding: 0 4px 6px;
+  font: 700 16px/1.4 var(--font-body);
+}
+#person-actions,
+#person-choices {
+  display: grid;
+  gap: 4px;
+}
+#person-choices {
+  max-height: 50vh;
+  overflow-y: auto;
+}
+#person .more::after {
+  content: "\203a";
+  margin-left: 8px;
+}
+#bar button,
+#menu button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+#bar button {
+  flex: none;
+  border-color: var(--tool-edge);
+  padding: 0 10px;
+  font-size: 15px;
+  white-space: nowrap;
+}
+:is(#bar, #menu) :is(img, svg) {
+  flex: none;
+  width: 24px;
+  height: 24px;
+}
+#bar button:not(.named) .word,
+#bar .short {
+  display: none;
+}
+#bar.words button:not(.plain) .word {
+  display: inline;
+}
+:is(#bar, #menu) .new {
+  border-color: var(--accent);
+}
+:is(#bar, #menu) .dot {
+  position: absolute;
+  top: 0;
+  right: 0;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 9px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 13px;
+  line-height: 18px;
+  text-align: center;
+}
+/* A number stands beside the last letters and not on them. */
+#bar button:has(.dot:not(:empty)) .word {
+  padding-right: 8px;
+}
+:is(#bar, #menu) .dot:empty,
+#menu-open.new::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  min-width: 0;
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border-radius: 5px;
+  background: var(--accent);
+}
+:is(#menu-open, #side-open)[aria-expanded="true"] {
+  background: var(--picked);
+  color: var(--on-picked);
+}
+#menu {
+  position: absolute;
+  /* With the emotes, over whatever stands under the bar. */
+  z-index: 60000;
+  top: 68px;
+  right: 8px;
+  width: min(360px, calc(100% - 16px));
+  max-height: calc(100% - 76px);
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  padding: 8px;
+  border: 1px solid var(--edge);
+  border-radius: var(--radius-panel);
+  background: var(--panel);
+}
+#menu button {
+  gap: 10px;
+  text-align: left;
+}
+/* Everything waits behind the Guide's page, on a phone. */
+.covered > :is(#bar, #menu, #prompt, #lantern, #emotes),
+.covered :is(#lead, #news),
+.covered .corner:not(.covers) {
+  visibility: hidden;
+}
+.covered .corner:not(.covers) iframe {
+  pointer-events: none;
+}
+#props-open[aria-expanded="true"] {
+  background: var(--picked);
+  color: var(--on-picked);
+}
+#props {
+  position: absolute;
+  /* Over the small pages in the corners, under one that fills the game. */
+  z-index: 50000;
+  top: 72px;
+  bottom: 8px;
+  left: 8px;
+  width: 320px;
+  max-width: calc(100% - 16px);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px;
+  border: 1px solid var(--edge);
+  border-radius: var(--radius-panel);
+  background: var(--panel);
+}
+#props header,
+#props-actions,
+#props-find {
+  display: flex;
+  gap: 4px;
+}
+#props h2 {
+  flex: 1;
+  align-self: center;
+  padding-left: 4px;
+}
+#props p,
+#props a {
+  padding: 0 4px;
+}
+#props a {
+  padding-block: 10px;
+  color: var(--accent);
+}
+#props button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+#props-now {
+  /* The list stays where it is whatever is said here. */
+  min-height: 76px;
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+#props-problem {
+  color: var(--accent);
+}
+#props p:empty,
+#props-actions:not(.busy *) {
+  display: none;
+}
+#props-put {
+  background: var(--action);
+  color: var(--on-action);
+  box-shadow: var(--action-lip);
+}
+@media (hover: hover) {
+  /* A click on the map does it. */
+  #props-put:not(.by-key) {
+    display: none;
+  }
+}
+#props-find > * {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 8px;
+  border: 1px solid var(--edge);
+  border-radius: var(--radius);
+  background: var(--ground);
+  color: inherit;
+  font: inherit;
+}
+#props-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: 116px;
+  gap: 4px;
+}
+#props-list button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  overflow: hidden;
+  font-size: 13px;
+  line-height: 1.2;
+}
+#props-list img {
+  width: 100%;
+  height: 56px;
+  flex: none;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+#prop-marks > * {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+#prop-ghost {
+  max-width: none;
+  image-rendering: pixelated;
+  opacity: 0.75;
+  outline: 2px dashed var(--accent);
+}
+#prop-ghost.wrong {
+  outline-color: #e5533d;
+  filter: sepia(1) hue-rotate(-50deg) saturate(4);
+}
+#prop-frame {
+  outline: 3px solid var(--accent);
+}
+#prop-home {
+  outline: 2px dashed var(--ink);
+}
+/* What is said under the bar, one below the other. */
+#notices {
+  position: absolute;
+  top: 72px;
+  left: calc(var(--taken, 0px) + 8px);
+  right: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  pointer-events: none;
+}
+/* Clear of the lantern, which stands in the corner. */
+@media (max-width: 800px) {
+  :has(> #lantern:not([hidden])) > #notices {
+    top: 126px;
+  }
+}
+#notices :is(p, button) {
+  pointer-events: auto;
+}
+#banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: min(560px, 100%);
+  margin: 0;
+  padding: 4px 4px 4px 14px;
+  border: 1px solid var(--edge);
+  border-radius: var(--radius-panel);
+  background: var(--panel);
+}
+#banner button {
+  min-width: 44px;
+  background: none;
+  border: 0;
+  color: inherit;
+}
+#lead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  max-width: 100%;
+  margin: 0;
+  padding: 0 12px;
+  border: 1px solid var(--edge);
+  border-radius: var(--radius-panel);
+  background: var(--panel);
+}
+#lead.going {
+  padding-right: 0;
+}
+#lead svg {
+  flex: none;
+  fill: var(--good);
+}
+#lead-stop {
+  min-height: 42px;
+  padding: 0 12px;
+  border: 0;
+  border-left: 1px solid var(--edge);
+  border-radius: 0 8px 8px 0;
+  background: none;
+  white-space: nowrap;
+}
+.fighting :is(#lead, #news) {
+  display: none;
+}
+#news {
+  max-width: min(560px, 100%);
+  min-height: 44px;
+  padding: 8px 14px;
+  border-color: var(--accent);
+  overflow-wrap: anywhere;
+}
+#prompt {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  translate: -50% 0;
+  max-width: calc(100% - 32px);
+  padding: 10px 16px;
+  border-color: var(--accent);
+}
+/* Over everything else on the map: nothing but the spot is asked for now. */
+#placing {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+#placing[hidden] {
+  display: none;
+}
+#reach,
+#to-place {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+#reach {
+  box-sizing: border-box;
+  aspect-ratio: 1;
+  border: 3px dashed #ffe2a8;
+  border-radius: 50%;
+  box-shadow: 0 0 0 200vmax rgb(10 8 6 / 50%);
+}
+#to-place {
+  max-width: none;
+  image-rendering: pixelated;
+  outline: 2px solid #8fd06a;
+  outline-offset: 3px;
+}
+#to-place.wrong {
+  outline-color: #e5533d;
+  opacity: 0.6;
+}
+#placing p {
+  position: absolute;
+  top: 72px;
+  left: 50%;
+  translate: -50% 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: max-content;
+  max-width: calc(100% - 32px);
+  margin: 0;
+  padding: 8px 8px 8px 16px;
+  border: 1px solid var(--accent);
+  background: var(--panel);
+  pointer-events: auto;
+}
+#placing button {
+  flex: none;
+}
+#lantern {
+  position: absolute;
+  top: 72px;
+}
+/* Not in the bar: with its words it pushed others off the end. */
+#lantern {
+  left: calc(var(--taken, 0px) + 8px);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+#lantern span:empty {
+  display: none;
+}
+
+#side {
+  display: none;
+  flex: 0 0 max(390px, var(--wide, 30%));
+  flex-direction: column;
+  border-left: 1px solid var(--edge);
+  background: var(--panel);
+}
+.beside #side {
+  display: flex;
+}
+#side-top {
+  display: flex;
+  border-bottom: 1px solid var(--edge);
+}
+#side-top button {
+  border: 0;
+  border-radius: 0;
+}
+#inbox-open {
+  position: relative;
+  flex: none;
+}
+#inbox-open .dot {
+  display: inline-block;
+  min-width: 20px;
+  margin-left: 8px;
+  padding: 0 5px;
+  border-radius: 10px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 13px;
+  line-height: 20px;
+}
+#side-close {
+  flex: 1;
+  text-align: right;
+}
+#side-page {
+  flex: 1;
+  min-height: 0;
+}
+@media (max-width: 800px) {
+  /* Clear of the stick, the corner pages and the page about a lock, which is right under it. */
+  #prompt {
+    bottom: 276px;
+    width: max-content;
+  }
+  #bar {
+    top: 4px;
+    gap: 2px;
+    max-width: calc(100% - 4px);
+    padding: 3px;
+  }
+  /* What is always there fits a phone held upright. */
+  #bar button {
+    padding: 0 6px;
+    gap: 3px;
+    justify-content: center;
+    font-size: 14px;
+  }
+  #to-demo {
+    padding-left: 0 !important;
+  }
+  #bar .long {
+    display: none;
+  }
+  #bar .short {
+    display: inline;
+  }
+  #props {
+    top: auto;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    max-width: none;
+    /* The figure in the middle of the screen stays in sight. */
+    height: 45%;
+    border-radius: 8px 8px 0 0;
+  }
+  /* The room and the stick are wanted now, not the list. */
+  #props.busy {
+    top: 72px;
+    bottom: auto;
+    height: auto;
+  }
+  #props-now {
+    min-height: 0;
+  }
+  #props.busy > :is(#props-find, #props-list, #props-none, a) {
+    display: none;
+  }
+  .beside #side {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+  }
+}
+/* A phone on its side has room between them instead. */
+@media (max-height: 500px) {
+  #prompt {
+    bottom: 24px;
+    width: max-content;
+    max-width: 50%;
+  }
+}
+
+dialog {
+  padding: 0;
+  border: 1px solid var(--edge);
+  border-radius: var(--radius-panel);
+  background: var(--panel);
+  color: inherit;
+}
+dialog::backdrop {
+  background: rgb(0 0 0 / 55%);
+}
+/* Our pages say what they are, and leave room for a button in their corner when they are narrow.
+   On a wider screen it stands beside them. */
+#modal[open] {
+  display: flex;
+  flex-direction: column;
+  width: min(767px, 100% - 16px);
+  height: min(860px, 100% - 16px);
+  overflow: visible;
+}
+#modal.left[open] {
+  margin-left: 8px;
+  width: min(480px, 100% - 16px);
+}
+/* What staff change there shows on the map beside it. */
+#modal.left::backdrop {
+  background: none;
+}
+/* While its page shows something large. That page has its own way out. */
+#modal.large[open] {
+  width: calc(100% - 16px);
+  height: calc(100% - 16px);
+}
+#modal.large #modal-close {
+  display: none;
+}
+#modal-title {
+  position: absolute;
+  clip-path: inset(50%);
+}
+#modal-close {
+  position: absolute;
+  z-index: 1;
+  top: 8px;
+  right: 8px;
+}
+@media (min-width: 600px) {
+  #modal.left #modal-close {
+    top: 0;
+    right: auto;
+    left: calc(100% + 8px);
+  }
+}
+@media (min-width: 960px) {
+  #modal[open]:not(.left) {
+    width: min(960px, 100% - 180px);
+  }
+  #modal-close {
+    top: 0;
+    right: auto;
+    left: calc(100% + 8px);
+  }
+}
+#modal-page {
+  flex: 1;
+  min-height: 0;
+}
+#settings-open {
+  order: 1;
+}
+#notice form,
+#settings form {
+  display: grid;
+  gap: 12px;
+  max-width: 420px;
+  padding: 20px;
+}
+#settings label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  cursor: pointer;
+}
+#settings input {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--accent);
+}
+#notice button,
+#settings button {
+  justify-self: end;
+}
+#settings-more {
+  display: flex;
+  gap: 24px;
+  margin: 0;
+}
+#settings-more a {
+  padding: 12px 0;
+  color: var(--accent);
+}
+
+/* The dark between two rooms. */
+#curtain {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  /* As it is past the edge of a map, whatever the game's own colors. */
+  background: #000;
+  color: #fff;
+  opacity: 0;
+  visibility: hidden;
+  /* Opens slower than it closes: whoever opened a door waits for the one, and looks at the other. */
+  transition:
+    opacity 0.4s ease-out,
+    visibility 0s 0.4s;
+}
+#curtain.closed {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.2s ease-in;
+}
+#curtain p {
+  font: var(--weight-heading) var(--heading-size) / var(--heading-line) var(--font-heading);
+}
+/* Only for a room that takes a while, and gone before it opens. Otherwise the words would blink. */
+.walking-in {
+  opacity: 0;
+}
+#curtain.closed .walking-in,
+#cover .walking-in {
+  animation: come-in 0.3s 1.2s forwards;
+}
+@keyframes come-in {
+  to {
+    opacity: 1;
+  }
+}
+
+#cover a {
+  color: var(--accent);
+}
+#cover {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 12px;
+  padding: 16px;
+  text-align: center;
+  background: var(--ground);
+}
+
+#cover:is(.opens, .wakes) {
+  pointer-events: none;
+  animation: open 0.4s ease-out forwards;
+}
+#cover.wakes {
+  background: #000;
+  animation: open 2.6s 0.4s ease-in-out forwards;
+}
+#cover:is(.opens, .wakes) > * {
+  visibility: hidden;
+}
+@keyframes open {
+  to {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #cover:is(.opens, .wakes) {
+    animation-duration: 0.01s;
+    animation-delay: 0s;
+  }
+}
+
+#cover-text {
+  white-space: pre-line;
+}

@@ -1,0 +1,174 @@
+{
+  "classifier": {
+    "corpusSha256": "15ad9e2db1ebd21bf4767875817ab1bf0d4a6b7f76618100895b9632882171d8",
+    "model": "google/gemini-3.1-pro-preview",
+    "provider": "magica"
+  },
+  "entries": [
+    {
+      "classifierLabel": "HOME_FURNISHING_DRAWER",
+      "currentSemanticName": "HOME_FURNISHING_END_TABLE",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "HOME_FURNISHING_DRAWER_A"
+        }
+      },
+      "id": "classifier-home-objects-r02c00-003-s04-s01",
+      "rect": [
+        64,
+        128,
+        96,
+        160
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "05ea07d4255be0998c530205172c3ff849acf99442059aed1828ae43a15c4980"
+    },
+    {
+      "classifierLabel": "HOME_FURNISHING_END_TABLE",
+      "currentSemanticName": "HOME_FURNISHING_HOME_ENDTABLE_2",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "HOME_FURNISHING_END_TABLE_A"
+        }
+      },
+      "id": "classifier-home-objects-r02c00-003-s04-s02",
+      "rect": [
+        96,
+        131,
+        128,
+        160
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "3688bab52b7b399a79a12592e2b7fc49740cb349f8a18863b2326ecf0db64f0a"
+    },
+    {
+      "classifierLabel": "HOME_FURNISHING_DRAWER",
+      "currentSemanticName": "HOME_FURNISHING_DRAWER",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "classifier-unchanged",
+            "closed-set-vision-classifier"
+          ],
+          "value": "HOME_FURNISHING_DRAWER"
+        }
+      },
+      "id": "classifier-home-objects-r02c00-003-s04-s03-s01",
+      "rect": [
+        64,
+        160,
+        128,
+        192
+      ],
+      "reviewStatus": "unchanged",
+      "selectionSha256": "84c95720a06dfbd7812f75a1d153e8f90e956a329d6f23bcdd27ce40fefff3e4"
+    },
+    {
+      "classifierLabel": "HOME_FURNISHING_WHITE_BED",
+      "currentSemanticName": "HOME_FURNISHING_WHITE_BED",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "classifier-unchanged",
+            "closed-set-vision-classifier"
+          ],
+          "value": "HOME_FURNISHING_WHITE_BED"
+        }
+      },
+      "id": "classifier-home-objects-r02c00-003-s05-s01",
+      "rect": [
+        128,
+        128,
+        160,
+        191
+      ],
+      "reviewStatus": "unchanged",
+      "selectionSha256": "7ad8c547ae6d6047207d0107a1325c6afc01f9506de43ac014e2f510cb104382"
+    },
+    {
+      "classifierLabel": "HOME_FURNISHING_BLUE_BED",
+      "currentSemanticName": "HOME_FURNISHING_BLUE_BED",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "classifier-unchanged",
+            "closed-set-vision-classifier"
+          ],
+          "value": "HOME_FURNISHING_BLUE_BED"
+        }
+      },
+      "id": "classifier-home-objects-r02c00-003-s05-s02",
+      "rect": [
+        160,
+        128,
+        192,
+        191
+      ],
+      "reviewStatus": "unchanged",
+      "selectionSha256": "335bc3600fc09cd5dd25d71eddd21d3a9c8b955588780f83c32d2f226e458fca"
+    },
+    {
+      "classifierLabel": "HOME_FURNISHING_BOOKCASE2",
+      "currentSemanticName": "HOME_FURNISHING_SHELVES",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "HOME_FURNISHING_BOOKCASE2_A"
+        }
+      },
+      "id": "classifier-home-objects-r02c00-003-s06-s01",
+      "rect": [
+        0,
+        139,
+        32,
+        192
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "02ecc0decf1bf991b1ec8e09a9709c08e02671a4a08ebcaf8de734f94d974555"
+    },
+    {
+      "classifierLabel": "HOME_FURNISHING_WARDROBE",
+      "currentSemanticName": "HOME_FURNISHING_CABINET",
+      "fields": {
+        "semanticName": {
+          "confidence": "medium",
+          "evidence": [
+            "closed-set-vision-classifier",
+            "collision-safe-variant"
+          ],
+          "value": "HOME_FURNISHING_WARDROBE_A"
+        }
+      },
+      "id": "classifier-home-objects-r02c00-003-s06-s02",
+      "rect": [
+        32,
+        139,
+        64,
+        192
+      ],
+      "reviewStatus": "collision-disambiguated",
+      "selectionSha256": "2ed7d1129cb1814d3831713a4c9a27a0316ff52c628c839f40718534bdd09f60"
+    }
+  ],
+  "generatedBy": "tools/import_prop_classifier_suggestions.py",
+  "schemaVersion": "prop-source-semantics@1",
+  "source": "home-objects",
+  "sourceSha256": "e1ba391f0dfac8b5ebd085a901826ee3da570373f7da9150aa5f0e77003b5272"
+}

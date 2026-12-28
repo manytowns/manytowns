@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "shelter-golden@1",
+  "sourceCompiler": {
+    "schemaVersion": "compiler-fingerprint@1",
+    "packageVersion": "0.0.1",
+    "gitCommitSha": "c0f55c07701548d26555964d34ef516d29a978ac",
+    "gitState": "clean",
+    "sourceTreeSha256": "968bc99016a82fb644678d006a520bf2aae32903b84a631cfb2e1d360e16705c",
+    "dirtySourceManifestSha256": null,
+    "generatorVersion": "0.0.1+git.c0f55c077015",
+    "mapSchemaVersion": "map-ir@1",
+    "worldSchemaVersion": "world-spec@1",
+    "roomSchemaVersion": "room-spec@1",
+    "prefabSchemaVersion": "structural-prefab@1",
+    "canonicalizationVersion": "dystopia-cjson-v1",
+    "cellMaskVersion": "row-spans-v1",
+    "prngVersion": "xoshiro256ss-sha256-v1",
+    "backendVariantHashVersion": "cell-hash-v1",
+    "workAdventureVersion": "1.32.5",
+    "authorTilePx": 32,
+    "worldTilePx": 32
+  },
+  "tmj": {
+    "path": "packages/wa-maps/test/fixtures/shelter/current/shelter.tmj",
+    "sha256": "cb3cbcb7ae2329c58e56d902c7fce59e58010c02ffebcec276f4486b1b39d13e",
+    "byteLength": 241631
+  },
+  "wam": {
+    "path": "packages/wa-maps/test/fixtures/shelter/current/shelter.wam",
+    "sha256": "25069013204549bae22cfde36b317786b99f63f31dea20bba7a70858d7901226",
+    "byteLength": 868
+  },
+  "semanticAssertions": {
+    "roomSize": {
+      "width": 16,
+      "height": 12
+    },
+    "packOrder": [
+      "lpcr-brick-edging",
+      "lpct-bricks",
+      "synthetic-test"
+    ],
+    "floorLayerObjectCount": 0,
+    "tmjDoorToLobbyObjectCount": 0,
+    "startMarkers": [
+      {
+        "x": 7,
+        "y": 2
+      },
+      {
+        "x": 8,
+        "y": 2
+      }
+    ],
+    "exitAreaName": "door-to-lobby",
+    "exitUrl": "../lobby/module-lobby.wam"
+  }
+}

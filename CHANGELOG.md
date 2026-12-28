@@ -1,0 +1,255 @@
+# Changelog
+
+What changed for people who play or run a game, newest first.
+
+## [0.1.7] - 2026-12-27
+
+### Added
+
+- Where people sign up with an email address, a GM can delete a player's account for good, on the player's
+  page under Manage. It asks for a reason and for the player's address, and does what "Delete my account"
+  does. Accounts of staff, banned players and players with a home stay until that ends. A game with a
+  sign-in of its own has no such button, and no game has to change anything.
+
+### Changed
+
+- The license says what its words mean, in a new section called "Definitions". The rules are meant to be the
+  same. It now says plainly that a server you rent counts as yours, and that charging isn't only about money.
+
+## [0.1.6] - 2026-12-27
+
+### Added
+
+- Every world says at `/world.json`, on its `play.` address, what it is called, which setting it is played
+  in, its address and its engine's version. Anybody can read it, and nothing is sent anywhere. It is the
+  first step to worlds of one setting finding each other.
+- A game names its setting with `setting` in its `site`, such as `old-mill`. Without one it is a world by
+  itself, so no game has to change anything. It can't call itself an official world of a setting: that
+  will be for whoever keeps the list of worlds to say.
+
+### Changed
+
+- No table of the engine's changed. For a new version, `version` in `packages/api/package.json` goes up with
+  the heading in this file. A test compares the two.
+- The license no longer names Up From Ruin, which is a game of its own. What people may do with the engine
+  is the same.
+- The license says more clearly that charging other organizers for a copy you host isn't allowed, and that you
+  may charge them for looking after one on a server of their own. The rules are meant to be the same.
+- `ART-CREDITS.md` says that the GPL tileset in the Mountains credits isn't part of what the engine carries,
+  why some pictures hold a mark that names Claude, and how far the license on art made with AI goes.
+
+## [0.1.5] - 2026-12-27
+
+### Added
+
+- A game can show a small "Powered by Manytowns" under its own logo, where people log in, sign up and reset
+  a password: `SHOW_POWERED_BY=true` in its `.env`. It is off unless a game asks for it, and "false" is
+  refused: leave it empty instead. A game with sign-in pages of its own gets it on the page before them.
+
+### Fixed
+
+- A game that releases a world of its own can include its props in the evidence for the release:
+  `evidence:v5b-h prepare` and `evidence:v5b-h check` take `--game <game>`, as `emit-entity-collection.py`
+  does. Without it they knew only the engine's props, and the release refused what they made. A game without
+  props of its own has nothing to change.
+- A release no longer stops at `assets/map-sheets`, the finished pictures that come with the engine, and
+  the Medieval Village and Victorian Buildings packs, once put in `assets`, no longer make the checkout look
+  changed.
+- `author_prop_decisions.py` and `promote:prefabs` take the army, medical and science furnishings and the
+  marks of ruin again. They stopped with "owner approval is stale", since the props of a game had been
+  taken off those two sheets. All 106 that stayed were compared with what was approved, pixel by pixel:
+  nothing about them changed. Each keeps its place on its sheet, so maps and approved props stay as they are.
+- `regen-assets.py` no longer stops at "pack definitions changed" on an untouched checkout. The list of
+  promoted props was kept in another order than the tool writes. Maps list their sheets in the order they
+  did, so none of them changes.
+- A running site gets the engine's new sign-in settings when it updates. Until now the sign-in server went on
+  reading the old files, and `start.sh` applied those. The first update to this version makes its containers
+  anew, so nobody can log in for about half a minute.
+
+### Changed
+
+- No table of the engine's changed. A game that uses `docker-compose.blank.yml` and adds blueprints of its own
+  under `/blueprints/custom` moves them to `/blueprints/game`, or its sign-in doesn't start:
+  [docs/running.md](docs/running.md#adding-to-what-runs). Replacing one of the engine's files by name still works.
+- A game that leaves `docker-compose.blank.yml` out has nothing to change. After an update that touches
+  `infra/authentik/blueprints`, it makes the sign-in containers anew itself:
+  `docker compose up -d --force-recreate authentik-worker authentik-server`.
+- A game that releases a world with props of its own names the game when its evidence is made, as said above.
+
+## [0.1.4] - 2026-12-27
+
+### Added
+
+- Anybody can choose a wheelchair for their character, in five colors: Body, then Wheelchair. It rolls
+  wherever people walk, leaves the lines of its wheels on soft ground, and they stay in it while they send
+  an emote or swing. They can still move over to a bench. No game rule goes with it. It fits every grown-up
+  figure; nobody has drawn one for a child yet.
+- Emotes show in the face, also while somebody sits or walks. Six are new: crying, angry, surprised,
+  embarrassed, rolling eyes and asleep.
+- Whoever runs is seen running. Clothes that were never drawn that way walk faster, as all did until now.
+- Water moves along shores, beaches and banks, on every map as it is. It stays still for people whose
+  device asks for less movement.
+- **A site that is already running** gets the wheelchair and the running by deleting
+  `assets/universal-lpc-generator` and running `scripts/get-character-parts.sh` again, then
+  starting. Faces and water need neither. Without it everything goes on working.
+- Props of a game's own can move where staff put them down, such as a fire or a pump. The game names their
+  drawings and timing in `flicker` of its `pieces`: [docs/art.md](docs/art.md#props-of-a-games-own). What is
+  there already for painted maps now counts for these too. It no longer has to give light.
+
+### Fixed
+
+- After a break in somebody's connection, their own screen could show them up to 30 pixels away from where
+  everybody else saw them, for as long as they stood there. They are now eased to the right spot once they
+  stand.
+- Name tags no longer stay behind in the air when somebody comes in while others do.
+- A site whose `PLAY_OIDC_CLIENT_ID` isn't `manytowns-hub` can let people into its town. The game looked for
+  the sign-in under that ID, but it is always at `/application/o/manytowns-hub/`. Other sites notice nothing,
+  and an `OPENID_CLIENT_ISSUER` of a game's own still counts. Only a site whose own blueprint moved the
+  application called `manytowns-hub` to another address has to set `OPENID_CLIENT_ISSUER` to that.
+
+### Changed
+
+- No table of the engine's changed. Engine migration `0006_wheelchair.sql` adds the wheelchair to the parts
+  people can choose, open to everybody. A game that keeps its own list of migrations needs it too, or its
+  staff publish the wheelchair under Manage, Avatars.
+- The art for characters is about 390 MB of pictures now, which take about 920 MB of disk.
+- A figure's second sheet (`char-<id>-moves.png`) is longer: running and faces come after what was there,
+  and old rows stay where they were. Kept sheets are drawn again by themselves.
+- A game that reads `GESTURES` from `rp-moves.ts` finds `null` there for emotes that only show in the face.
+
+## [0.1.3] - 2026-12-27
+
+### Added
+
+- People can sit on chairs, sofas, benches and stools: walk up and press Space, or tap the seat. One person
+  to a seat, and a step stands them up. It works on every map as it is, and games have nothing to change. A
+  game that brings chairs of its own adds a `seat` line to each: [docs/art.md](docs/art.md#props-of-a-games-own).
+
+### Changed
+
+- No table of the engine's changed.
+- After a game of cards for currency, players no longer read about a "production form": the note says that
+  staff can move the currency. Games have nothing to change.
+- `ART-CREDITS.md` says who made the props drawn for Manytowns, and under which licenses. The credit line of
+  the Beach / Desert props says CC BY-SA 3.0, as its artists do. Approved props stay approved.
+
+### Fixed
+
+- People can enter a town at an `https://` address. The game asked the sign-in for its details by that
+  address, where nobody answers inside Docker, so "Something is wrong on our side" was all they saw. It
+  asks at `INTERNAL_OPENID_URL` now, which `docker-compose.yml` fills in. **A game that signs people in
+  somewhere else**, with an `OPENID_CLIENT_ISSUER` of its own, sets `INTERNAL_OPENID_URL` to nothing.
+- Other people are seen walking sooner, and no longer fall further and further behind. A short break in
+  somebody's connection used to make everybody else see them late from then on, until they came into the
+  room again. The server now makes up for it within a few seconds. It also tells where people are 30 times
+  a second instead of 20, so it sends more to each player.
+- Whoever stops running jumps back on their own screen far less often.
+
+## [0.1.2] - 2026-12-27
+
+### Added
+
+- A game can bring its own props, with its own art, credits, categories and approvals. The map maker, the
+  server, new sites and the prop tools see them beside the engine's, and the engine's maps don't change:
+  [docs/art.md](docs/art.md#props-of-a-games-own).
+- For a game that moves its props over from its own copy of the engine: their pictures are in a new place,
+  which counts as a change, so staff have to let them in again. The game's own migration can prevent that
+  by setting `current_source_spine_sha256` and `reviewed_source_spine_sha256` of each prop to the new value.
+- A game can be made of several packages (`games/*/*`), and the Docker build copies them.
+- A game can add containers, settings, addresses, sign-in blueprints and a fact about who is signed in, from
+  a Compose file and a blueprint in its own folder: [docs/running.md](docs/running.md#adding-to-what-runs).
+- A game that is older than the engine can name what browsers kept under other names
+  (`theme/former-names.json`), so nobody loses their block list or settings:
+  [docs/a-game.md](docs/a-game.md#a-game-that-is-older-than-the-engine).
+- Such a game can also say what its list of props was called (`formerPropCollection`).
+- A game can bring its own pictures of ground, and lay them on a map in a plan or on the Maps page:
+  [docs/art.md](docs/art.md#ground-of-a-games-own).
+- A game can keep the colors of its own map art as they were drawn (`"retone": "none"`).
+- How to make walls at an angle from a game's own pieces: [docs/art.md](docs/art.md#walls-at-an-angle).
+- A game can keep tables of its own as SQL files, and put them in place each time it starts. To use it, a
+  game adds a `migrations` folder, a script that calls `startGameDatabase`, and a step in its `start.sh`:
+  [docs/a-game.md](docs/a-game.md#the-database). A game that makes its tables with Drizzle keeps its own way.
+- People in a contest have a label over their name, so others in the room see that they are busy. A game
+  that answers `contests` gets it without a change, and says "Busy". `says` on a contest gives other words,
+  such as "In a race".
+- `SIGN_UP_MAILS_A_DAY`: the most sign-ups that send an email in one day. No limit unless you set it.
+- `docs/running.md` says how to send mail with Resend, and how to try it.
+
+### Changed
+
+- **To update, rename settings in `.env` first.** `WA_DOMAIN`, `WA_SECRET_KEY`, and every name that starts
+  with `WA_OIDC_` or `WA_ADMIN_`, now start with `PLAY_`. Keep what they say. This does it:
+  `sed -i.before -E 's/^WA_(DOMAIN|SECRET_KEY|OIDC_|ADMIN_)/PLAY_\1/' .env`. The copy it leaves holds your
+  keys too, so delete it once the game runs. Docker says so when a name is missing.
+- **To update, change `wa-oidc.yaml` to `play-oidc.yaml`** in a `start.sh` or a Compose file of your own
+  that names it. Signing in stays the same.
+- **An engine table changed.** In `players`, the column `work_adventure_user_uuid` is `game_user_uuid`, and
+  its constraints, triggers and functions have new names. Nothing in it is lost. A game with a migration
+  list of its own adds `packages/db/migrations/engine/0005_names_of_our_own.sql` to it.
+- **Back up before you update.** The version before this one can't use the database afterwards.
+- **In a game's code,** `workAdventureUserUuid` is `gameUserUuid`, and other names with `WorkAdventure` in
+  them have `Game` instead. `lowerMapIrToWorkAdventure` is `lowerMapIrToTiled`. In the database,
+  `players_authentik_sub_reconciliation_guard` asks for `preserve-game-user-uuid@1`.
+- **The list of art has only art the engine comes with.** 32 packs it never had are off it. A map drawn
+  from one of them no longer builds.
+- The staff history calls putting somebody out of the game `game.player.kick`. What it already says stays.
+- Somebody without a name or a character is shown as "Somebody".
+- The Properties page says how to add a place to claim. It told staff to use an editor that is gone.
+- The map fades out and in when somebody goes through a door or travels, where it used to blink. The
+  buttons and the chat stay. "Walking in..." shows only when a room takes a while to load. Games have
+  nothing to change.
+
+### Fixed
+
+- Every set of map art names all its artists. Five sets that others are put together from had no
+  credit in what a site serves: City inside, City outside, Conifers, Flowers and House interior. A
+  running site gets them when its map pictures are copied again. Beach / Desert has its right
+  license, CC BY-SA 3.0.
+- The Maps page shows the right picture for each thing you can place. Most were a little off.
+- A world release keeps the scripts a game puts in every room. They were left out.
+- The docs and `scripts/get-character-parts.sh` give the right size of the character art: about 330 MB of
+  pictures, which take about 820 MB of disk.
+- On a new site, an owner who signed in at the town's own address first was locked out of the character
+  pages. A site where that happened is put right when the owner signs in again after the update.
+- An account with no name of its own is no longer shown to others by its email address, or the first half
+  of it: as the runner of an event, in the credit of a picture, or in what a report says of who sent it.
+  A site only has to update. A game that shows an account's `displayName` itself takes it from
+  `nameForOthers` in `@manytowns/api/src/identity.ts`.
+- Email addresses no longer reach other players. Whoever the game first knew by their email address had it
+  as the id that browsers in the same room are sent, and in the map file of a home they took, which anybody
+  can read. A site only has to update: saved data stays as it is.
+- That was the staff named in `.env` on a site with email sign-up, and on a site with a game's own sign-in
+  every player who entered the town before they opened their character page. A player who blocked such a
+  person's voice has to block them once more.
+- For the same fix, a program of your own that reads owners from the map files has to send
+  `MAP_STORAGE_AUTHENTICATION_TOKEN`, as the engine's own do. A game that sends ids to browsers itself takes
+  them from `idForOthers` in `@manytowns/api/src/identity.ts`.
+- Behind something that does HTTPS, links in emails start with `https://`, and the limits on sign-up and on
+  guessing passwords count each player apart. To update a site at a real address, set `TRUSTED_PROXIES` in
+  `.env` to where that something reaches Docker from. On the same computer that is
+  `127.0.0.0/8,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16`.
+- Two games can run on one server. Until now the second one stopped both. Give each its own `HTTP_PORT` and
+  `PLATFORM_DB_PORT` in `.env`.
+- Emails no longer call every game's account a Manytowns account.
+
+### Removed
+
+- The script for `assets/ATTRIBUTION.md`, a file the engine never had. `ART-CREDITS.md` has the credits.
+- `FORMER_WORLD_PROP_COLLECTION_NAME`. A game that needs it answers `formerPropCollection` instead.
+- `characterStatusLabel` and the `mtStatusRaw` it read. No page of the engine showed it. A game that shows
+  a status of its own does so on its own pages.
+
+## [0.1.1] - 2026-12-27
+
+### Fixed
+
+- Figures sit down, gesture and fall in the town. A new site's figures only stood there, because the
+  download of their art left those pictures out. A site that is already running gets them by
+  deleting `assets/universal-lpc-generator` and running `scripts/get-character-parts.sh` again.
+- A site copied under a strict file mask starts.
+
+## [0.1.0] - 2026-12-27
+
+### Added
+
+- The first version of Manytowns in a repository of its own.

@@ -1,0 +1,1271 @@
+{
+  "entries": [
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "feature-end",
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "prop"
+        },
+        "semanticName": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "FLAT_TOP_BRASS_STREET_LANTERN"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "street-furnishing",
+            "urban-exterior"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor",
+            "pavement"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "exterior",
+            "settlement",
+            "urban"
+          ]
+        }
+      },
+      "id": "review-city-outside-r00c00-001-s13",
+      "rect": [
+        711,
+        324,
+        729,
+        352
+      ],
+      "selectionSha256": "085de9303994f0a020b0842815751074b407acbda9eb31b9cd41f38a0625fbef"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "feature-end",
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "prop"
+        },
+        "semanticName": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "POINTED_BRASS_STREET_LANTERN"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "street-furnishing",
+            "urban-exterior"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor",
+            "pavement"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "exterior",
+            "settlement",
+            "urban"
+          ]
+        }
+      },
+      "id": "review-city-outside-r00c00-001-s14",
+      "rect": [
+        711,
+        352,
+        729,
+        384
+      ],
+      "selectionSha256": "29c9d1e7594e6724b6f02d02dd4b5a55d3287d9d57670414f79b781276ad1db7"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "feature-end",
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "prop"
+        },
+        "semanticName": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "ORNATE_BRASS_STREET_LANTERN"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "street-furnishing",
+            "urban-exterior"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor",
+            "pavement"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "exterior",
+            "settlement",
+            "urban"
+          ]
+        }
+      },
+      "id": "review-city-outside-r00c00-001-s15",
+      "rect": [
+        710,
+        384,
+        729,
+        416
+      ],
+      "selectionSha256": "30ec926c9e7497e4b2f44946a17edee0697a0512e5900d0345dcac26c746d4d4"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "feature-end",
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "prop"
+        },
+        "semanticName": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "BROWN_WOODEN_SQUARE_WINDOW"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "street-furnishing",
+            "urban-exterior"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor",
+            "pavement"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "exterior",
+            "settlement",
+            "urban"
+          ]
+        }
+      },
+      "id": "review-city-outside-r00c20-002",
+      "rect": [
+        642,
+        2,
+        670,
+        30
+      ],
+      "selectionSha256": "d11bfd17a794656e724e4a03feea0cff6e9e1cc11b54309bce63ff90e7321916"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "feature-end",
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "prop"
+        },
+        "semanticName": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "WOOD_WINDOW_GREEN_VINES"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "street-furnishing",
+            "urban-exterior"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor",
+            "pavement"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "exterior",
+            "settlement",
+            "urban"
+          ]
+        }
+      },
+      "id": "review-city-outside-r01c20-004",
+      "rect": [
+        641,
+        34,
+        670,
+        64
+      ],
+      "selectionSha256": "71dec86836a6bdae8856ce8475833bfc8c2347c0a2ef01936b239252cee34055"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "structure"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "wall-mount"
+        },
+        "semanticName": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "ARCHED_WINDOW_GREY_FRAME"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "architectural-ornament",
+            "urban-exterior"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor",
+            "pavement"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "exterior",
+            "settlement",
+            "urban"
+          ]
+        }
+      },
+      "id": "review-city-outside-r02c18-006",
+      "rect": [
+        579,
+        78,
+        606,
+        124
+      ],
+      "selectionSha256": "a7693bc97cff9eb886f48728153934ebea0caf1b7ecd9cf6429972ca2977e5ed"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "structure"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "wall-mount"
+        },
+        "semanticName": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "WINDOW_GREY_PLANT"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "architectural-ornament",
+            "urban-exterior"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor",
+            "pavement"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "exterior",
+            "settlement",
+            "urban"
+          ]
+        }
+      },
+      "id": "review-city-outside-r02c19-007",
+      "rect": [
+        609,
+        82,
+        639,
+        127
+      ],
+      "selectionSha256": "ecc6864d7d44a52e1bddca3e409d5286c3f1034ddbcedab6faf9721b7517fed7"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "feature-end",
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "prop"
+        },
+        "semanticName": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "BROWN_WOODEN_WINDOW_BLUE_FLOWERS"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "street-furnishing",
+            "urban-exterior"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor",
+            "pavement"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "exterior",
+            "settlement",
+            "urban"
+          ]
+        }
+      },
+      "id": "review-city-outside-r02c20-005",
+      "rect": [
+        641,
+        66,
+        670,
+        96
+      ],
+      "selectionSha256": "5210062bb8585e7287b2045450c743df95370a9e04feb84ba9b36c22382e4aa8"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "structure"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "drape"
+        },
+        "semanticName": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "RED_FLAG_POLE_RIGHT_LEAN"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "banner",
+            "urban-exterior"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor",
+            "pavement"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "exterior",
+            "settlement",
+            "urban"
+          ]
+        }
+      },
+      "id": "review-city-outside-r03c20-008",
+      "rect": [
+        644,
+        97,
+        670,
+        157
+      ],
+      "selectionSha256": "bb9072260f5ad1f4e20e457a0029773b4cfe751c131118d0a1bf0f17ef85f097"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "structure"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "drape"
+        },
+        "semanticName": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "RED_PENNANT_FLAG_LEFT"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "banner",
+            "urban-exterior"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor",
+            "pavement"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "exterior",
+            "settlement",
+            "urban"
+          ]
+        }
+      },
+      "id": "review-city-outside-r03c21-009",
+      "rect": [
+        676,
+        97,
+        702,
+        157
+      ],
+      "selectionSha256": "7ddbb55fd628b5900024e7f6aaf72ad8af9fe2b22368c13c967cf536b5b3f972"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "structure"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "drape"
+        },
+        "semanticName": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "RED_FLAG_POLE_RIGHT"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "banner",
+            "urban-exterior"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor",
+            "pavement"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "exterior",
+            "settlement",
+            "urban"
+          ]
+        }
+      },
+      "id": "review-city-outside-r03c22-010",
+      "rect": [
+        708,
+        97,
+        734,
+        157
+      ],
+      "selectionSha256": "36fcf41de9d24ce941880129763a5000054be9f9ab6320fea5bb34a3b987d1ba"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "structure"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "drape"
+        },
+        "semanticName": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "STONE_OBELISK_PILLAR"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "banner",
+            "urban-exterior"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor",
+            "pavement"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "exterior",
+            "settlement",
+            "urban"
+          ]
+        }
+      },
+      "id": "review-city-outside-r03c23-011",
+      "rect": [
+        740,
+        101,
+        767,
+        160
+      ],
+      "selectionSha256": "9cd5972c6ceccc4a7b2ac79507045a3fece801ab170faa08c3f7daecc99659b5"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "structure"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "drape"
+        },
+        "semanticName": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "RED_FLAG_POLE_RIGHT_A"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "banner",
+            "urban-exterior"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor",
+            "pavement"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "exterior",
+            "settlement",
+            "urban"
+          ]
+        }
+      },
+      "id": "review-city-outside-r05c21-012",
+      "rect": [
+        674,
+        161,
+        700,
+        221
+      ],
+      "selectionSha256": "7a4c4a4a2e4f56202b304fd6fad9093895eadc78dce16e370980cf5bfc9b67dc"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "structure"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "drape"
+        },
+        "semanticName": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "RED_FLAG_POLE"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "banner",
+            "urban-exterior"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor",
+            "pavement"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "exterior",
+            "settlement",
+            "urban"
+          ]
+        }
+      },
+      "id": "review-city-outside-r05c22-013",
+      "rect": [
+        706,
+        161,
+        732,
+        221
+      ],
+      "selectionSha256": "a03dfc5072c794f40e900cf945f734d98bb9bd7c55cdcc9857ac687085a40429"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "structure"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "drape"
+        },
+        "semanticName": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "RED_PENNANT_FLAG_DIAGONAL"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "banner",
+            "urban-exterior"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor",
+            "pavement"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "exterior",
+            "settlement",
+            "urban"
+          ]
+        }
+      },
+      "id": "review-city-outside-r05c23-014",
+      "rect": [
+        738,
+        161,
+        764,
+        221
+      ],
+      "selectionSha256": "3afb1ba358a584d72155c445546de8037ba4b62c367f92601903a614ca8de839"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "feature-end",
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "prop"
+        },
+        "semanticName": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "WOODEN_FOUR_PANE_WINDOW"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "street-furnishing",
+            "urban-exterior"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor",
+            "pavement"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "exterior",
+            "settlement",
+            "urban"
+          ]
+        }
+      },
+      "id": "review-city-outside-r07c06-016",
+      "rect": [
+        194,
+        226,
+        222,
+        254
+      ],
+      "selectionSha256": "25e2161265138aea42f4025a3eba921eb5ba0f4aa13e80d7e4007398af147bb9"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "feature-end",
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "prop"
+        },
+        "semanticName": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "GREY_STONE_PILLAR"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "street-furnishing",
+            "urban-exterior"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor",
+            "pavement"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "exterior",
+            "settlement",
+            "urban"
+          ]
+        }
+      },
+      "id": "review-city-outside-r07c23-017",
+      "rect": [
+        740,
+        234,
+        767,
+        288
+      ],
+      "selectionSha256": "749da3790cea510958595deaa709adb5876baaeae1e0cee38ab03990ad31fb19"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "feature-end",
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "prop"
+        },
+        "semanticName": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "STONE_SUNDIAL_PEDESTAL"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "street-furnishing",
+            "urban-exterior"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor",
+            "pavement"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "exterior",
+            "settlement",
+            "urban"
+          ]
+        }
+      },
+      "id": "review-city-outside-r09c23-018",
+      "rect": [
+        742,
+        295,
+        762,
+        320
+      ],
+      "selectionSha256": "7f40c9f9bed230a483c672737a5f72d62a50034fca038beb1d3ed912af3125e9"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "structure"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "wall-mount"
+        },
+        "semanticName": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "ROUND_CLOCK_FACE"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "architectural-ornament",
+            "urban-exterior"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor",
+            "pavement"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "exterior",
+            "settlement",
+            "urban"
+          ]
+        }
+      },
+      "id": "review-city-outside-r12c11-019",
+      "rect": [
+        356,
+        388,
+        380,
+        412
+      ],
+      "selectionSha256": "570aa8c1cc64a59420994020a60eb46403ecdbab508c80d0121f0f5984f13ab3"
+    }
+  ],
+  "generatedBy": "tools/seed_prop_semantics.py",
+  "schemaVersion": "prop-source-semantics@1",
+  "source": "city-outside",
+  "sourceSha256": "4ed826be9b85ec896b7f12f856460b42cbfe20e0d1400c2aded7e0448a7d682c"
+}

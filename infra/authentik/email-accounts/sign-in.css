@@ -1,0 +1,182 @@
+/* Manytowns' sign-in pages. Colors and sizes come from the Lamplight look. */
+@font-face {
+  font-family: "Jersey";
+  src: url("/static/dist/assets/email-accounts/jersey15.ttf") format("truetype");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Atkinson";
+  src: url("/static/dist/assets/email-accounts/atkinson.ttf") format("truetype");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Atkinson";
+  font-weight: 700;
+  src: url("/static/dist/assets/email-accounts/atkinson-bold.ttf") format("truetype");
+  font-display: swap;
+}
+
+:root {
+  --mt-page: #211c2b;
+  --mt-panel: #282337;
+  --mt-inset: #181523;
+  --mt-line: #675871;
+  --mt-line-strong: #a896af;
+  --mt-text: #fff2d8;
+  --mt-quiet: #d4c4bd;
+  --mt-button: #f6d69e;
+  --mt-button-hover: #ffefce;
+  --mt-link: #ffce7b;
+  --mt-on-button: #30232c;
+  --mt-focus: #ffcf89;
+  --mt-wrong: #f48b7a;
+  --pf-global--FontFamily--sans-serif: Atkinson, sans-serif;
+  --pf-global--FontFamily--heading--sans-serif: Jersey, monospace;
+  --pf-global--link--Color: var(--mt-link);
+  --pf-global--link--Color--hover: var(--mt-button-hover);
+  --pf-global--primary-color--100: var(--mt-button);
+  --pf-global--Color--100: var(--mt-text);
+  --pf-global--danger-color--100: var(--mt-wrong);
+}
+
+body,
+ak-drawer,
+ak-flow-executor {
+  background: var(--mt-page);
+  color: var(--mt-text);
+  font-size: 1rem;
+}
+
+/* Nothing here is needed to sign in. */
+ak-locale-select,
+ak-brand-links,
+.pf-c-login__footer,
+.pf-c-check__label ~ .pf-c-form__helper-text,
+ak-flow-inspector-button {
+  display: none;
+}
+
+.pf-c-login__main {
+  --pf-c-login__main--BackgroundColor: var(--mt-panel);
+  background: var(--mt-panel);
+  border: 1px solid var(--mt-line-strong);
+  border-radius: 8px;
+  box-shadow: none;
+}
+
+.pf-c-login__main-header.pf-c-brand .branding-logo {
+  image-rendering: pixelated;
+  width: 264px;
+  max-width: 100%;
+  height: auto;
+}
+
+.pf-c-title {
+  color: var(--mt-text);
+  font-family: Jersey, monospace;
+  font-size: 1.875rem;
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.pf-c-form__label,
+.pf-c-form__label-text,
+.pf-c-check__label,
+.pf-c-form p,
+.pf-c-login__main-footer-band-item {
+  color: var(--mt-text);
+  font-size: 1rem;
+}
+
+.pf-c-form__label-required {
+  display: none;
+}
+
+.pf-c-form-control {
+  min-height: 44px;
+  padding-inline: 12px;
+  border: 1px solid var(--mt-line-strong);
+  border-radius: 5px;
+  background-color: var(--mt-inset);
+  color: var(--mt-text);
+  font-size: 1rem;
+}
+
+.pf-c-form-control::placeholder {
+  color: transparent;
+}
+
+.pf-c-check {
+  align-items: center;
+  min-height: 44px;
+  grid-template-columns: auto 1fr;
+  column-gap: 12px;
+}
+
+.pf-c-check__input {
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  accent-color: var(--mt-button);
+}
+
+.pf-c-check__label {
+  padding-block: 10px;
+}
+
+.pf-c-button.pf-m-primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  border-radius: 5px;
+  background: var(--mt-button);
+  color: var(--mt-on-button);
+  font-size: 1.0625rem;
+  font-weight: 700;
+}
+
+.pf-c-button.pf-m-primary:hover {
+  background: var(--mt-button-hover);
+}
+
+.pf-c-login__main-footer-band {
+  background: transparent;
+}
+
+a {
+  color: var(--mt-link);
+}
+
+.pf-c-alert.pf-m-inline {
+  background: var(--mt-inset);
+}
+
+.pf-c-form__helper-text.pf-m-error,
+.pf-c-alert.pf-m-danger .pf-c-alert__title {
+  color: var(--mt-text);
+  font-size: 1rem;
+}
+
+input:focus-visible,
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--mt-focus);
+  outline-offset: 1px;
+}
+
+/* There are no usernames here, so the built-in "Forgot username or password?" is reworded. */
+.pf-c-login__main-footer-band-item a[href*="reset-password"] {
+  font-size: 0;
+}
+
+.pf-c-login__main-footer-band-item a[href*="reset-password"]::after {
+  content: "Forgot password?";
+  font-size: 1rem;
+}
+
+/* "Enter the email address or username...": the field's own label says enough. */
+ak-stage-identification .pf-c-form > p,
+.pf-c-form > p:has(+ .pf-c-form__group #ak-identifier-input) {
+  display: none;
+}

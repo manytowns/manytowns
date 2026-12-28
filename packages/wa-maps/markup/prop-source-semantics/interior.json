@@ -1,0 +1,5211 @@
+{
+  "entries": [
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "prop"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "household",
+            "interior-furnishing"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "interior",
+            "settlement"
+          ]
+        }
+      },
+      "id": "review-interior-r00c00-001-s01-s01",
+      "rect": [
+        0,
+        0,
+        32,
+        32
+      ],
+      "selectionSha256": "1a14fe131dc656e0aceb044f8c94fb620297aa70c42017917cc3df4f196f4d04"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "prop"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "household",
+            "interior-furnishing"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "interior",
+            "settlement"
+          ]
+        }
+      },
+      "id": "review-interior-r00c00-001-s01-s02",
+      "rect": [
+        32,
+        0,
+        64,
+        32
+      ],
+      "selectionSha256": "da9eccabee0a93709d4a8a4afb3ffc4798b73583423ba2a9c5a292335f462efb"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "structure"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "ground-decal"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "furnishing",
+            "hearth",
+            "interior-fixture"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "interior",
+            "settlement"
+          ]
+        }
+      },
+      "id": "review-interior-r00c00-001-s10-s01",
+      "rect": [
+        289,
+        66,
+        320,
+        96
+      ],
+      "selectionSha256": "6751044f3c9161798e6660b92778d8831b82b75cc2d82b82e4f02790fd87575b"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "ground-decal"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "furnishing",
+            "household",
+            "interior-furnishing"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "interior",
+            "settlement"
+          ]
+        }
+      },
+      "id": "review-interior-r00c00-001-s10-s02",
+      "rect": [
+        261,
+        77,
+        278,
+        96
+      ],
+      "selectionSha256": "22fb328782fed8409a881acb847a395a4c127fb1b300e187ac78fbbcef3f27f6"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "decal"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "ground-decal"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "decor",
+            "furnishing",
+            "interior-furnishing"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "interior",
+            "settlement"
+          ]
+        }
+      },
+      "id": "review-interior-r00c00-001-s11",
+      "rect": [
+        0,
+        96,
+        64,
+        128
+      ],
+      "selectionSha256": "451d247446b9402c0a085d4bc2ea02c78ed897d4c6f125c992e157e09eec579e"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "structure"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "wall-mount"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "furnishing",
+            "hearth",
+            "interior-fixture"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "interior",
+            "settlement"
+          ]
+        }
+      },
+      "id": "review-interior-r00c00-001-s14-s01",
+      "rect": [
+        288,
+        96,
+        352,
+        128
+      ],
+      "selectionSha256": "33dd67217365ec30dba7e99e32d07a6bd6dc5651c36848a5f5aeafcc2585d4c6"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "prop"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "furnishing",
+            "household",
+            "interior-furnishing"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "interior",
+            "settlement"
+          ]
+        }
+      },
+      "id": "review-interior-r00c00-001-s15-s01",
+      "rect": [
+        128,
+        108,
+        160,
+        154
+      ],
+      "selectionSha256": "de8464002bfda02aeb7580cadfab2816c80b072a94dc0af3470a7b440c008089"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "prop"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "household",
+            "interior-furnishing"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "interior",
+            "settlement"
+          ]
+        }
+      },
+      "id": "review-interior-r00c00-001-s15-s02-s01",
+      "rect": [
+        160,
+        101,
+        192,
+        192
+      ],
+      "selectionSha256": "e24beb18d328daea2c2d183661ac55845696b08f8e057e566c148bc083150fd7"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "ground-decal"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "furnishing",
+            "household",
+            "interior-furnishing"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "interior",
+            "settlement"
+          ]
+        }
+      },
+      "id": "review-interior-r00c00-001-s17-s01",
+      "rect": [
+        0,
+        128,
+        32,
+        160
+      ],
+      "selectionSha256": "e1d90edf59e66dc623411f518f375aeb5baeea878a30f13324ee6f3dfdfd97b5"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "ground-decal"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "furnishing",
+            "household",
+            "interior-furnishing"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "interior",
+            "settlement"
+          ]
+        }
+      },
+      "id": "review-interior-r00c00-001-s17-s02",
+      "rect": [
+        32,
+        128,
+        64,
+        160
+      ],
+      "selectionSha256": "e857e3eef42be484c132eb62cb995e151a9d0115aaea584e3f272b52c9fcb3fc"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "prop"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "furnishing",
+            "household",
+            "interior-furnishing"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "interior",
+            "settlement"
+          ]
+        }
+      },
+      "id": "review-interior-r00c00-001-s18-s01",
+      "rect": [
+        64,
+        103,
+        96,
+        154
+      ],
+      "selectionSha256": "7a60fd35251feb145cfb2f274e236d475e984c1a95bc1ebadc22a98b23d9cd1e"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "prop"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "furnishing",
+            "household",
+            "interior-furnishing"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "interior",
+            "settlement"
+          ]
+        }
+      },
+      "id": "review-interior-r00c00-001-s18-s02",
+      "rect": [
+        96,
+        108,
+        128,
+        154
+      ],
+      "selectionSha256": "a987e94a118f4ff77db22ff7530a04425556a7daac5dedfb5055c2bf709c75a7"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "prop"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "household",
+            "interior-furnishing"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "interior",
+            "settlement"
+          ]
+        }
+      },
+      "id": "review-interior-r00c00-001-s19-s01",
+      "rect": [
+        128,
+        128,
+        160,
+        154
+      ],
+      "selectionSha256": "3981bb51af295280f4b3989e5cff0958a4f2b5466656905b6e02d3407bd8dabf"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "prop"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "household",
+            "interior-furnishing"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "interior",
+            "settlement"
+          ]
+        }
+      },
+      "id": "review-interior-r00c00-001-s20-s02",
+      "rect": [
+        225,
+        128,
+        255,
+        145
+      ],
+      "selectionSha256": "e82d6bed4d93b343de298fd070d8b48caf2337ebcb1a443f3db95075efe85497"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "structure"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "wall-mount"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "decor",
+            "furnishing",
+            "interior-furnishing"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "interior",
+            "settlement"
+          ]
+        }
+      },
+      "id": "review-interior-r00c00-001-s21",
+      "rect": [
+        257,
+        128,
+        320,
+        145
+      ],
+      "selectionSha256": "1c149205ee189411f9d1d432c0cc08cc70a031db8e24c5f918278d19ce117291"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "ground-decal"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "furnishing",
+            "household",
+            "interior-furnishing"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "interior",
+            "settlement"
+          ]
+        }
+      },
+      "id": "review-interior-r00c00-001-s22-s01",
+      "rect": [
+        0,
+        160,
+        32,
+        192
+      ],
+      "selectionSha256": "1cfe82543d76758c87b13bcb4ed3d09e9f3895e19340a1e6f936e3cbc28af6e5"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "ground-decal"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "furnishing",
+            "household",
+            "interior-furnishing"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "interior",
+            "settlement"
+          ]
+        }
+      },
+      "id": "review-interior-r00c00-001-s22-s02",
+      "rect": [
+        32,
+        160,
+        64,
+        192
+      ],
+      "selectionSha256": "f402bdba4e58ff067cb313b754f981b108101ff8b87167dafa887b7e4c52adcb"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "prop"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "furnishing",
+            "household",
+            "interior-furnishing"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "interior",
+            "settlement"
+          ]
+        }
+      },
+      "id": "review-interior-r00c00-001-s24-s02",
+      "rect": [
+        128,
+        171,
+        160,
+        192
+      ],
+      "selectionSha256": "99eb7fb239f9a14a99cbf783ec70bdfa856180c2e04b984037a1d52002a62e88"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "prop"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "furnishing",
+            "household",
+            "interior-furnishing"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "interior",
+            "settlement"
+          ]
+        }
+      },
+      "id": "review-interior-r00c00-001-s25-s01",
+      "rect": [
+        192,
+        160,
+        224,
+        186
+      ],
+      "selectionSha256": "03e361eb46b821a48846cc226ee2c5cee1446696d85a40c8b2e17a7a0985ddbc"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "prop"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "furnishing",
+            "household",
+            "interior-furnishing"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "interior",
+            "settlement"
+          ]
+        }
+      },
+      "id": "review-interior-r00c00-001-s25-s02",
+      "rect": [
+        224,
+        160,
+        256,
+        186
+      ],
+      "selectionSha256": "4536a73ad2ec70e886e6693dd6fa6da8c40ec7fdddb6788d602d0126523066c6"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "prop"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "furnishing",
+            "household",
+            "interior-furnishing"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "interior",
+            "settlement"
+          ]
+        }
+      },
+      "id": "review-interior-r00c00-001-s26",
+      "rect": [
+        256,
+        160,
+        288,
+        186
+      ],
+      "selectionSha256": "8080ee1e6cda7012c5dccc1539fc6237b6e2534dc2813afea8274858d4cb1cbe"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "prop"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "furnishing",
+            "household",
+            "interior-furnishing"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "interior",
+            "settlement"
+          ]
+        }
+      },
+      "id": "review-interior-r00c00-001-s27-s01",
+      "rect": [
+        0,
+        192,
+        32,
+        256
+      ],
+      "selectionSha256": "0378fdd65f62f1bd1e5a20873d2a8661e15da9fad21d617fdb7913d3f5f9825d"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "prop"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "furnishing",
+            "household",
+            "interior-furnishing"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "interior",
+            "settlement"
+          ]
+        }
+      },
+      "id": "review-interior-r00c00-001-s27-s02",
+      "rect": [
+        32,
+        192,
+        64,
+        256
+      ],
+      "selectionSha256": "667e2ccbc0a6a8538f812d2e85cd433728bf2142ec03b4386fcdfc1413fd9805"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "prop"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "furnishing",
+            "household",
+            "interior-furnishing"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "interior",
+            "settlement"
+          ]
+        }
+      },
+      "id": "review-interior-r00c00-001-s29-s01",
+      "rect": [
+        192,
+        197,
+        224,
+        224
+      ],
+      "selectionSha256": "42b51c8a9cb584f47ee0b6b3a82ecf8d70b0e6c0f5b558e535fde5db3cd11f82"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "prop"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "furnishing",
+            "household",
+            "interior-furnishing"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "interior",
+            "settlement"
+          ]
+        }
+      },
+      "id": "review-interior-r00c00-001-s29-s02",
+      "rect": [
+        224,
+        203,
+        256,
+        224
+      ],
+      "selectionSha256": "3446180f35c6eec02d9bc2e28864b3b021f272768157b8931dbd573b54ceefa5"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "prop"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "furnishing",
+            "household",
+            "interior-furnishing"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "interior",
+            "settlement"
+          ]
+        }
+      },
+      "id": "review-interior-r00c00-001-s30-s01",
+      "rect": [
+        128,
+        208,
+        160,
+        250
+      ],
+      "selectionSha256": "b7a8c70a27ddbebb5bace1f098632d35ae7b69879c7868b16b214e8ab6095f89"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "prop"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "furnishing",
+            "household",
+            "interior-furnishing"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "interior",
+            "settlement"
+          ]
+        }
+      },
+      "id": "review-interior-r00c00-001-s30-s02",
+      "rect": [
+        160,
+        200,
+        192,
+        250
+      ],
+      "selectionSha256": "c1e0e465be2a6e1ef2bd96e67c88a669c26194d8ef300aef0446e7627b17772a"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "prop"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "furnishing",
+            "household",
+            "interior-furnishing"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "interior",
+            "settlement"
+          ]
+        }
+      },
+      "id": "review-interior-r00c00-001-s33-s01",
+      "rect": [
+        128,
+        224,
+        160,
+        250
+      ],
+      "selectionSha256": "778217d1a046e76988f9837a3d2978e6e401dfa0b6d259274c6a184ec81ab85b"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "prop"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "furnishing",
+            "household",
+            "interior-furnishing"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "interior",
+            "settlement"
+          ]
+        }
+      },
+      "id": "review-interior-r00c00-001-s33-s02",
+      "rect": [
+        160,
+        224,
+        192,
+        250
+      ],
+      "selectionSha256": "eb8bd8c4dca7c75d141555dce204c4b4a65dc10374a90c1623092e98d46b9feb"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "prop"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "furnishing",
+            "household",
+            "interior-furnishing"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "interior",
+            "settlement"
+          ]
+        }
+      },
+      "id": "review-interior-r00c00-001-s34-s01",
+      "rect": [
+        192,
+        197,
+        224,
+        250
+      ],
+      "selectionSha256": "ea8b4c2cef15cb040afe0266e5076eded65d061936eb5804f544f7534260760a"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "prop"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "furnishing",
+            "household",
+            "interior-furnishing"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "interior",
+            "settlement"
+          ]
+        }
+      },
+      "id": "review-interior-r00c00-001-s35-s01",
+      "rect": [
+        0,
+        256,
+        32,
+        320
+      ],
+      "selectionSha256": "2e4fce824e9a4838a9f9da76930b08021037f232b59b1797132d1535b7a224eb"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "prop"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "furnishing",
+            "household",
+            "interior-furnishing"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "interior",
+            "settlement"
+          ]
+        }
+      },
+      "id": "review-interior-r00c00-001-s37",
+      "rect": [
+        0,
+        320,
+        32,
+        352
+      ],
+      "selectionSha256": "ad56334bdcefd6e3ccb45798c3e6dfe591543e262b2b6fa56fee48ee5f29b6b9"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "prop"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "furnishing",
+            "household",
+            "interior-furnishing"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "interior",
+            "settlement"
+          ]
+        }
+      },
+      "id": "review-interior-r00c05-002",
+      "rect": [
+        172,
+        1,
+        180,
+        15
+      ],
+      "selectionSha256": "a84e1d1db7e7fe03a4f038446b0904ae1746171cf7019167b77036c54dec8a3b"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "prop"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "furnishing",
+            "household",
+            "interior-furnishing"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "interior",
+            "settlement"
+          ]
+        }
+      },
+      "id": "review-interior-r00c06-003",
+      "rect": [
+        210,
+        1,
+        218,
+        15
+      ],
+      "selectionSha256": "86482746193659cf27f6ab354bbf33723587fc214267c75042a3f4613ab3001d"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "wall-mount"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "furnishing",
+            "household",
+            "interior-furnishing"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "interior",
+            "settlement"
+          ]
+        }
+      },
+      "id": "review-interior-r00c07-008-s01",
+      "rect": [
+        226,
+        3,
+        256,
+        14
+      ],
+      "selectionSha256": "c4291c1617a546182fed48db82a860cf415a2b64b8f71e2054f9f273057429da"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "wall-mount"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "furnishing",
+            "household",
+            "interior-furnishing"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "interior",
+            "settlement"
+          ]
+        }
+      },
+      "id": "review-interior-r00c07-008-s02",
+      "rect": [
+        256,
+        5,
+        288,
+        19
+      ],
+      "selectionSha256": "bde42de770c67e55a5b718613cea69e48dee4f5f073220529579eb1e3f148845"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "wall-mount"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "furnishing",
+            "household",
+            "interior-furnishing"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "wall"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "interior",
+            "settlement"
+          ]
+        }
+      },
+      "id": "review-interior-r00c07-010",
+      "rect": [
+        226,
+        18,
+        256,
+        29
+      ],
+      "selectionSha256": "910ceb6026b4ff98d87e6dc046ce4a2df03c639f8c936fe379e186e57278bda3"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "decal"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "wall-mount"
+        },
+        "semanticName": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "HOUSEHOLD_OBJECT_ROPES"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "furnishing",
+            "household",
+            "interior-furnishing"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "interior",
+            "settlement"
+          ]
+        }
+      },
+      "id": "review-interior-r00c09-007",
+      "rect": [
+        288,
+        2,
+        320,
+        31
+      ],
+      "selectionSha256": "3411e8b6e81497401221be670c48d64a420bab8d78fbcb455f97ff02e3464413"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "prop"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "furnishing",
+            "household",
+            "interior-furnishing"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "interior",
+            "settlement"
+          ]
+        }
+      },
+      "id": "review-interior-r00c10-004",
+      "rect": [
+        331,
+        1,
+        341,
+        16
+      ],
+      "selectionSha256": "c501268f8e4e992bfc7426a13c63def65295b71a1261dabf95eefa1de9f4fbef"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "prop"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "furnishing",
+            "household",
+            "interior-furnishing"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "interior",
+            "settlement"
+          ]
+        }
+      },
+      "id": "review-interior-r00c11-005",
+      "rect": [
+        362,
+        1,
+        373,
+        16
+      ],
+      "selectionSha256": "ec10f16917c22c247927d76134428d9f5b3652891779e66b6d906da21d662990"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "prop"
+        },
+        "semanticName": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "HOUSEHOLD_OBJECT_SACKSTACK"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "furnishing",
+            "household",
+            "interior-furnishing"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "interior",
+            "settlement"
+          ]
+        }
+      },
+      "id": "review-interior-r00c12-009",
+      "rect": [
+        384,
+        3,
+        416,
+        64
+      ],
+      "selectionSha256": "6be7d60bfb0220666abaeae07e15532e6e75ef7fe463b865408ceb83fc41435a"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "structure"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "structure"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "furnishing",
+            "hearth",
+            "interior-fixture"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "interior",
+            "settlement"
+          ]
+        }
+      },
+      "id": "review-interior-r00c13-006-s05",
+      "rect": [
+        416,
+        64,
+        448,
+        96
+      ],
+      "selectionSha256": "a075321b57ba844be0099668b6bce2c36368bdc331d6a7ba8dc58783c0960c13"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "prop"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "furnishing",
+            "household",
+            "interior-furnishing"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "interior",
+            "settlement"
+          ]
+        }
+      },
+      "id": "review-interior-r01c05-014",
+      "rect": [
+        167,
+        34,
+        185,
+        48
+      ],
+      "selectionSha256": "317694d7d20b4cae5933f9aa8fe67e567f8d4913c83ecedfe2265199aba3ddc6"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "wall-mount"
+        },
+        "semanticName": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "HOUSEHOLD_OBJECT_WALL_BOW"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "furnishing",
+            "household",
+            "interior-furnishing"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "wall"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "interior",
+            "settlement"
+          ]
+        }
+      },
+      "id": "review-interior-r01c07-015",
+      "rect": [
+        226,
+        34,
+        255,
+        43
+      ],
+      "selectionSha256": "4a90a8d81587b269e8e08b3a82604c52a0afeec749d13ec19c5e52a1eb63928f"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "prop"
+        },
+        "semanticName": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "HOUSEHOLD_OBJECT_WALL_BOW2"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "furnishing",
+            "household",
+            "interior-furnishing"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "interior",
+            "settlement"
+          ]
+        }
+      },
+      "id": "review-interior-r01c07-017",
+      "rect": [
+        226,
+        51,
+        255,
+        60
+      ],
+      "selectionSha256": "c43bbe37fe07a4a5606685033f6a211665a5da674720134c3beffc793a474dd8"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "wall-mount"
+        },
+        "semanticName": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "HOUSEHOLD_OBJECT_WALL_SHIELD"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "furnishing",
+            "household",
+            "interior-furnishing"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "interior",
+            "settlement"
+          ]
+        }
+      },
+      "id": "review-interior-r01c08-016",
+      "rect": [
+        263,
+        36,
+        281,
+        58
+      ],
+      "selectionSha256": "3167485f5f1e21a857b9a9fb7bd1ecb75ab698e457cf8a7da8a055f67f75188c"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "prop"
+        },
+        "semanticName": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "HOUSEHOLD_OBJECT_SKULL"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "furnishing",
+            "household",
+            "interior-furnishing"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "interior",
+            "settlement"
+          ]
+        }
+      },
+      "id": "review-interior-r01c09-011",
+      "rect": [
+        295,
+        32,
+        312,
+        48
+      ],
+      "selectionSha256": "7204d8e359039672b662e544c4607ab97b99bc91c48debd4351c5ff0bfbd069a"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "prop"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "furnishing",
+            "household",
+            "interior-furnishing"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "interior",
+            "settlement"
+          ]
+        }
+      },
+      "id": "review-interior-r01c10-012",
+      "rect": [
+        330,
+        33,
+        342,
+        48
+      ],
+      "selectionSha256": "f2b9b3239c214a31e927a35ee518752b6bb737f7e42cf0b1dfbeca6969975aa3"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "prop"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "furnishing",
+            "household",
+            "interior-furnishing"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "interior",
+            "settlement"
+          ]
+        }
+      },
+      "id": "review-interior-r01c11-013",
+      "rect": [
+        362,
+        33,
+        373,
+        48
+      ],
+      "selectionSha256": "ae74e6130f6f85465d79a1819363ab422f3884d234f0a87195b8da18be0a9659"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "prop"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "furnishing",
+            "household",
+            "interior-furnishing"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "interior",
+            "settlement"
+          ]
+        }
+      },
+      "id": "review-interior-r02c05-023",
+      "rect": [
+        169,
+        69,
+        181,
+        78
+      ],
+      "selectionSha256": "2eff04908e0f96dcc42276a01069167dddb8191470ec7fd9261c9a20e3110b6c"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "prop"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "furnishing",
+            "household",
+            "interior-furnishing"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "interior",
+            "settlement"
+          ]
+        }
+      },
+      "id": "review-interior-r02c06-021",
+      "rect": [
+        202,
+        65,
+        214,
+        80
+      ],
+      "selectionSha256": "e777d9cac7b6fa0bc5d4715d2a96bf3e27f29711de40f12bf4abccc1d09389c4"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "prop"
+        },
+        "semanticName": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "HOUSEHOLD_OBJECT_FANCYBOWL"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "furnishing",
+            "household",
+            "interior-furnishing"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "interior",
+            "settlement"
+          ]
+        }
+      },
+      "id": "review-interior-r02c07-018",
+      "rect": [
+        229,
+        64,
+        251,
+        80
+      ],
+      "selectionSha256": "e7ceecc862a58984bfd971f2b53dfbeea7aeb48228a4bf4e0973252dea3a703f"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "structure"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "wall-mount"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "furnishing",
+            "hearth",
+            "interior-fixture"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "interior",
+            "settlement"
+          ]
+        }
+      },
+      "id": "review-interior-r02c09-024-s01",
+      "rect": [
+        363,
+        80,
+        375,
+        96
+      ],
+      "selectionSha256": "bc0bb6943cba2a115b6cf04c8490cacb86dcbd66bd25e78935562dab2f7355e4"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "structure"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "wall-mount"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "furnishing",
+            "hearth",
+            "interior-fixture"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "interior",
+            "settlement"
+          ]
+        }
+      },
+      "id": "review-interior-r02c09-024-s02",
+      "rect": [
+        363,
+        96,
+        375,
+        128
+      ],
+      "selectionSha256": "a408fde7c5a4afe8cff1c61741129151c8ae9ab4391d563bb7707f7483386dba"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "structure"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "wall-mount"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "furnishing",
+            "hearth",
+            "interior-fixture"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "interior",
+            "settlement"
+          ]
+        }
+      },
+      "id": "review-interior-r02c09-024-s03",
+      "rect": [
+        391,
+        100,
+        407,
+        128
+      ],
+      "selectionSha256": "8898880b9e87ced968aa4cd9e9c48046e5376dc9d0113e24c54603a795c80c96"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "structure"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "structure"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "furnishing",
+            "hearth",
+            "interior-fixture"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "interior",
+            "settlement"
+          ]
+        }
+      },
+      "id": "review-interior-r02c09-024-s04-s01",
+      "rect": [
+        352,
+        128,
+        384,
+        160
+      ],
+      "selectionSha256": "f93945b91e06a4422605e1a8e3a8fc5ce2eedc3ef3add9b761c9c102ceb57c27"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "structure"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "wall-mount"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "furnishing",
+            "hearth",
+            "interior-fixture"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "interior",
+            "settlement"
+          ]
+        }
+      },
+      "id": "review-interior-r02c09-024-s04-s02",
+      "rect": [
+        331,
+        130,
+        343,
+        160
+      ],
+      "selectionSha256": "21347ac8144c8ca2a981130359b59b24b57ab63876d9c9cb0185464aaaa5c72e"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "structure"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "structure"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "furnishing",
+            "hearth",
+            "interior-fixture"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "interior",
+            "settlement"
+          ]
+        }
+      },
+      "id": "review-interior-r02c09-024-s05",
+      "rect": [
+        384,
+        128,
+        416,
+        160
+      ],
+      "selectionSha256": "61c910f3540422f13271a7c396261fee3c151c5136a392c09c9894d2edd09347"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "structure"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "structure"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "furnishing",
+            "hearth",
+            "interior-fixture"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "interior",
+            "settlement"
+          ]
+        }
+      },
+      "id": "review-interior-r02c09-024-s06-s01",
+      "rect": [
+        320,
+        160,
+        352,
+        192
+      ],
+      "selectionSha256": "cb509450bc8ee3b4f50bf53def024c0b663a98ce5fcc8682c85761c74a41650d"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "structure"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "structure"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "furnishing",
+            "hearth",
+            "interior-fixture"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "interior",
+            "settlement"
+          ]
+        }
+      },
+      "id": "review-interior-r02c09-024-s06-s02",
+      "rect": [
+        352,
+        160,
+        384,
+        192
+      ],
+      "selectionSha256": "cf9b3e2e171cdf63e65c66ceb42333e8256ab3a20b4563e38440937ce92e98df"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "structure"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "structure"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "furnishing",
+            "hearth",
+            "interior-fixture"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "interior",
+            "settlement"
+          ]
+        }
+      },
+      "id": "review-interior-r02c09-024-s07",
+      "rect": [
+        384,
+        160,
+        416,
+        192
+      ],
+      "selectionSha256": "82eb00fbf15901ef94482caf317938359d329d16265c9606800a11565009d140"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "structure"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "structure"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "furnishing",
+            "hearth",
+            "interior-fixture"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "interior",
+            "settlement"
+          ]
+        }
+      },
+      "id": "review-interior-r02c09-024-s09-s01",
+      "rect": [
+        320,
+        192,
+        342,
+        224
+      ],
+      "selectionSha256": "5cdc285620210fac4c292e5622552d28365b1063ffab122503a6e1ad3aa16b61"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "structure"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "structure"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "furnishing",
+            "hearth",
+            "interior-fixture"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "interior",
+            "settlement"
+          ]
+        }
+      },
+      "id": "review-interior-r02c09-024-s09-s02",
+      "rect": [
+        352,
+        192,
+        384,
+        201
+      ],
+      "selectionSha256": "f095ba53b24db72e02f7477004f08549158d0ba5ca9dfcf891305c60c6089218"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "structure"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "wall-mount"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "furnishing",
+            "hearth",
+            "interior-fixture"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "interior",
+            "settlement"
+          ]
+        }
+      },
+      "id": "review-interior-r02c09-024-s10-s01",
+      "rect": [
+        330,
+        224,
+        342,
+        256
+      ],
+      "selectionSha256": "4bc62a256a0f6a33cf81e21472acda8a612e65b01da2fa90cd67011121fa4723"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "structure"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "wall-mount"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "furnishing",
+            "hearth",
+            "interior-fixture"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "interior",
+            "settlement"
+          ]
+        }
+      },
+      "id": "review-interior-r02c09-024-s10-s02",
+      "rect": [
+        362,
+        224,
+        374,
+        256
+      ],
+      "selectionSha256": "f1cf9939eb14f3427bf038ee1cd50444b2f7f101b36ff2c985c2b6ea6fa215af"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "structure"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "structure"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "furnishing",
+            "hearth",
+            "interior-fixture"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "interior",
+            "settlement"
+          ]
+        }
+      },
+      "id": "review-interior-r02c09-024-s11",
+      "rect": [
+        288,
+        256,
+        320,
+        288
+      ],
+      "selectionSha256": "bd40d0572dc58e559ecce33b97f711046b5c53902f6ad2645a2c3dfd4e713c18"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "structure"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "structure"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "furnishing",
+            "hearth",
+            "interior-fixture"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "interior",
+            "settlement"
+          ]
+        }
+      },
+      "id": "review-interior-r02c09-024-s12-s01",
+      "rect": [
+        320,
+        256,
+        352,
+        288
+      ],
+      "selectionSha256": "acf5fa4a8c0456e08849149e6547890f547b48add3c53792403150aad1e472c3"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "structure"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "structure"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "furnishing",
+            "hearth",
+            "interior-fixture"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "interior",
+            "settlement"
+          ]
+        }
+      },
+      "id": "review-interior-r02c09-024-s12-s02",
+      "rect": [
+        352,
+        256,
+        384,
+        283
+      ],
+      "selectionSha256": "ecd9af30743c2c0e2f71d5cbc4400393c3fe04b3aa47ed90b8789c15e0704aad"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "structure"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "structure"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "hearth",
+            "interior-fixture"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "interior",
+            "settlement"
+          ]
+        }
+      },
+      "id": "review-interior-r02c09-024-s13",
+      "rect": [
+        384,
+        256,
+        416,
+        283
+      ],
+      "selectionSha256": "14ae3c1f5f0e69bb3e12e7917c00eca32e1b7cccdb115d833ead14a15d63eb27"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "structure"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "structure"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "furnishing",
+            "hearth",
+            "interior-fixture"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "interior",
+            "settlement"
+          ]
+        }
+      },
+      "id": "review-interior-r02c09-024-s14-s01",
+      "rect": [
+        320,
+        288,
+        352,
+        315
+      ],
+      "selectionSha256": "0ae6400eed1debb266255e548ae88af18259af64267b5431fa64e01d87ce2e39"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "structure"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "structure"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "furnishing",
+            "hearth",
+            "interior-fixture"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "interior",
+            "settlement"
+          ]
+        }
+      },
+      "id": "review-interior-r02c09-024-s14-s02",
+      "rect": [
+        352,
+        288,
+        384,
+        315
+      ],
+      "selectionSha256": "4195e6c3cf79413d2b868ebe79ff27b6fe1bc7e35b95400069f2b804825302ec"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "decal"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "wall-mount"
+        },
+        "semanticName": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "HEARTH_FIXTURE_HANGBAG1"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "furnishing",
+            "hearth",
+            "interior-fixture"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "interior",
+            "settlement"
+          ]
+        }
+      },
+      "id": "review-interior-r02c10-019",
+      "rect": [
+        321,
+        64,
+        336,
+        91
+      ],
+      "selectionSha256": "55c44786875a4b2c79d1e2f16927f29a2246a26ebbe128b4a833c26285e75666"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "decal"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "wall-mount"
+        },
+        "semanticName": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "HEARTH_FIXTURE_HANGBAG2"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "furnishing",
+            "hearth",
+            "interior-fixture"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "interior",
+            "settlement"
+          ]
+        }
+      },
+      "id": "review-interior-r02c10-020",
+      "rect": [
+        337,
+        64,
+        351,
+        94
+      ],
+      "selectionSha256": "58020edb2e3feb2a765535f740874c60a00b67f0e94e3a3252436079c1a7f1d9"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "structure"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "structure"
+        },
+        "semanticName": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "HEARTH_FIXTURE_CHIMNEY"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "furnishing",
+            "hearth",
+            "interior-fixture"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "interior",
+            "settlement"
+          ]
+        }
+      },
+      "id": "review-interior-r02c12-022",
+      "rect": [
+        395,
+        65,
+        407,
+        96
+      ],
+      "selectionSha256": "78b4812d36834156a6adb913217d6b06cbf427d35f7bb0a56f8be62a2638f337"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "wall-mount"
+        },
+        "semanticName": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "HOUSEHOLD_OBJECT_WALLROPE"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "furnishing",
+            "household",
+            "interior-furnishing"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "interior",
+            "settlement"
+          ]
+        }
+      },
+      "id": "review-interior-r07c07-027",
+      "rect": [
+        231,
+        225,
+        249,
+        254
+      ],
+      "selectionSha256": "f33ada8c84d4ddddd1c41cbaab4c37c09bf2eca391a524b982a4f19ef7b1ad5b"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "prop"
+        },
+        "semanticName": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "HOUSEHOLD_OBJECT_BARRELSTACK"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "furnishing",
+            "household",
+            "interior-furnishing"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "interior",
+            "settlement"
+          ]
+        }
+      },
+      "id": "review-interior-r08c01-030",
+      "rect": [
+        35,
+        267,
+        95,
+        311
+      ],
+      "selectionSha256": "4c66aecdd43a846999001c7d605dcb6526003f54694754b6f398f5699ced7254"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "prop"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "furnishing",
+            "household",
+            "interior-furnishing"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "interior",
+            "settlement"
+          ]
+        }
+      },
+      "id": "review-interior-r08c03-029-s02-s01",
+      "rect": [
+        128,
+        264,
+        160,
+        288
+      ],
+      "selectionSha256": "7c71dbe47134c57e6fbf45fcb3118cf262f1fd1edfb1afe12f930421295ca19b"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "prop"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "furnishing",
+            "household",
+            "interior-furnishing"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "interior",
+            "settlement"
+          ]
+        }
+      },
+      "id": "review-interior-r08c03-029-s02-s02",
+      "rect": [
+        160,
+        264,
+        192,
+        288
+      ],
+      "selectionSha256": "32e107d8600d24e6b8061ed9743444a6795052ec292c6e0497ee75572dede9d8"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "prop"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "furnishing",
+            "household",
+            "interior-furnishing"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "interior",
+            "settlement"
+          ]
+        }
+      },
+      "id": "review-interior-r08c03-029-s04",
+      "rect": [
+        128,
+        296,
+        160,
+        320
+      ],
+      "selectionSha256": "1bac90419e9b9d44af17880466e76bf80cba81fee1cde872f7723feba1aca4cf"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "prop"
+        },
+        "semanticName": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "HOUSEHOLD_OBJECT_SPEARBOX"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "furnishing",
+            "household",
+            "interior-furnishing"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "interior",
+            "settlement"
+          ]
+        }
+      },
+      "id": "review-interior-r08c06-028",
+      "rect": [
+        192,
+        258,
+        224,
+        320
+      ],
+      "selectionSha256": "0b50c134842385fde8425cf94b1fad30e9bb7a6ba0566db5a7a8c3e82744d084"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "prop"
+        },
+        "semanticName": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "HOUSEHOLD_OBJECT_GRANDFATHERCLOCK"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "furnishing",
+            "household",
+            "interior-furnishing"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "interior",
+            "settlement"
+          ]
+        }
+      },
+      "id": "review-interior-r10c01-031",
+      "rect": [
+        40,
+        320,
+        57,
+        352
+      ],
+      "selectionSha256": "22104e8062c8c73d8b4bdf9baca1c83cdc77b0ee60b777fcc9996940e2f7f4f3"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "prop"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "furnishing",
+            "household",
+            "interior-furnishing"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "interior",
+            "settlement"
+          ]
+        }
+      },
+      "id": "review-interior-r10c02-032-s01",
+      "rect": [
+        72,
+        320,
+        89,
+        352
+      ],
+      "selectionSha256": "cbd5a3d487e60746a0133fc4a5c458431b656e30a5beb2db4c3287d235ea7eec"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "prop"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "furnishing",
+            "household",
+            "interior-furnishing"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "interior",
+            "settlement"
+          ]
+        }
+      },
+      "id": "review-interior-r10c02-032-s02",
+      "rect": [
+        64,
+        352,
+        96,
+        382
+      ],
+      "selectionSha256": "ac5591032be3f5e6aea258ea7c438a713d695ce9cf3dae3de63da857c19831c6"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "prop"
+        },
+        "semanticName": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "HOUSEHOLD_OBJECT_GRANDFATHERCLOCK2"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "furnishing",
+            "household",
+            "interior-furnishing"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "interior",
+            "settlement"
+          ]
+        }
+      },
+      "id": "review-interior-r10c03-033",
+      "rect": [
+        104,
+        320,
+        121,
+        352
+      ],
+      "selectionSha256": "87e25cbba6c9f2425223078ca28c8395117829ca9019b0a8ca2915b9def79f25"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "prop"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "furnishing",
+            "household",
+            "interior-furnishing"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "interior",
+            "settlement"
+          ]
+        }
+      },
+      "id": "review-interior-r11c00-034-s01-s01",
+      "rect": [
+        0,
+        354,
+        64,
+        414
+      ],
+      "selectionSha256": "360bca3caef6c38d5cc4f47fa8c519943bd715310745bd8f246c644f4422618f"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "prop"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "furnishing",
+            "household",
+            "interior-furnishing"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "interior",
+            "settlement"
+          ]
+        }
+      },
+      "id": "review-interior-r11c00-034-s03-s01",
+      "rect": [
+        64,
+        384,
+        96,
+        414
+      ],
+      "selectionSha256": "bdd3d9458d891a07883bd4ab37e5aa0a9cf25fe08f49bf959fc260ffc613e116"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "prop"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "furnishing",
+            "household",
+            "interior-furnishing"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "interior",
+            "settlement"
+          ]
+        }
+      },
+      "id": "review-interior-r11c00-034-s03-s02",
+      "rect": [
+        96,
+        399,
+        114,
+        416
+      ],
+      "selectionSha256": "8b8d7d14f6633bef7c344018b10c9d9609bad6a2b34b1179c36fa3e2e4ae0a24"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "wall-mount"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "furnishing",
+            "household",
+            "interior-furnishing"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "interior",
+            "settlement"
+          ]
+        }
+      },
+      "id": "review-interior-r12c04-035",
+      "rect": [
+        128,
+        395,
+        144,
+        416
+      ],
+      "selectionSha256": "443226bdee3177871ff324f460355fb13d77d2da01bbe7826e65de24e6642b37"
+    }
+  ],
+  "generatedBy": "tools/seed_prop_semantics.py",
+  "schemaVersion": "prop-source-semantics@1",
+  "source": "interior",
+  "sourceSha256": "75da3be7ff3bfa993b04d6f4bda1b73e87ead9d98eaa4e94e113662519987a53"
+}

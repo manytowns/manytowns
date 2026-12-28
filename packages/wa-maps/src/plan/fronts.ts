@@ -1,0 +1,122 @@
+/**
+ * Pieces that are more than something put down on the ground: a building's whole
+ * front drawn as one picture, a gate to walk under, and the marks that go over a
+ * building (test/map-plan-fronts.test.ts).
+ */
+import { buildingShape } from "../../packs/building-footprint.ts";
+import { RUINED_SHOP_FRONTS } from "../../packs/ruined-shops.ts";
+import type { RoomBuilder } from "../builder.ts";
+import { gamePieces, type Front } from "../game-pieces.ts";
+import type { MapPlan, PlanPiece, PlanPoint, PlanRect } from "./map-plan.ts";
+import { PIECES } from "./pieces.ts";
+
+const frontOf = (prefab: string): Front | undefined => {
+  const fronts = { ...RUINED_SHOP_FRONTS, ...gamePieces().fronts };
+  return Object.hasOwn(fronts, prefab) ? fronts[prefab] : undefined;
+};
+/** Drawn over whoever walks under it, with a post in each end tile. */
+const isFrame = (prefab: string): boolean => gamePieces().frames.includes(prefab);
+const MARK = /^(?:ROOF_(?:HOLE|PATCH)|IVY_WALL|WALL_(?:BREACH|CRACK)|WINDOW_BOARDED)/u;
+
+/** The tiles of a front's door, or undefined for any other piece. */
+export function frontDoor({ prefab, x, y }: PlanPiece): PlanRect | undefined {
+  const front = frontOf(prefab);
+  return front && { x: x + front.door.x, y, w: front.door.w, h: 1 };
+}
+
+/**
+ * Where a new piece goes outdoors. A mark lies over the building or the front it was
+ * put on, a lamp or a sign hangs on the wall behind it, and either one stands on the
+ * ground where there is nothing to hold it. A small thing put on a table or a stall
+ * stands on it.
+ */
+export function placePiece(plan: MapPlan, prefab: string, at: PlanPoint): PlanPiece {
+  const piece: PlanPiece = { prefab, x: at.x, y: at.y };
+  const { class: kind, w, h } = PIECES[prefab]!;
+  const under = w === 1 && h === 1 ? plan.pieces.find((one) => canCarry(one, at)) : undefined;
+  if (under) return { ...piece, anchor: under.y, on: true };
+  if ((kind !== "wall-mount" && kind !== "drape") || isFrame(prefab)) return piece;
+  const mark = MARK.test(prefab);
+  const holds = (cells: readonly (readonly [number, number])[]) =>
+    cells.some(([x, y]) => x === at.x && y === at.y);
+  const rows = plan.buildings
+    .filter((record) => {
+      const { walls, roof } = buildingShape(record);
+      return holds(walls) || (mark && holds(roof));
+    })
+    .map(({ y, depth }) => y + depth - 1);
+  if (mark) {
+    for (const front of plan.pieces) {
+      if (!frontDoor(front)) continue;
+      const { w, h } = PIECES[front.prefab]!;
+      if (at.x >= front.x && at.x < front.x + w && at.y > front.y - h && at.y <= front.y) {
+        rows.push(front.y);
+      }
+    }
+  }
+  if (!rows.length) return { ...piece, standing: true };
+  return { ...piece, anchor: Math.max(...rows), ...(mark ? { over: true } : {}) };
+}
+
+/** Low enough to put something down on, with this tile of its picture above its foot. */
+function canCarry(piece: PlanPiece, at: PlanPoint): boolean {
+  const { class: kind, w, h } = PIECES[piece.prefab]!;
+  const across = at.x >= piece.x && at.x < piece.x + w;
+  const table = kind === "prop" || (kind === "structure" && !piece.prefab.startsWith("ROOF_"));
+  return table && !piece.on && h === 2 && across && at.y === piece.y - 1;
+}
+
+/**
+ * Stand a piece on, under or against what is drawn where it is, or put it back on the
+ * ground. Null when nothing is there to stand with.
+ */
+export function standWith(plan: MapPlan, piece: PlanPiece): PlanPiece | null {
+  const { anchor, on, over: _over, standing: _standing, ...bare } = piece;
+  if (on && anchor !== undefined) return bare;
+  const box = boxOfPiece(piece);
+  const rows = plan.pieces
+    .filter((other) => other !== piece && !other.on && PIECES[other.prefab]!.class !== "flora")
+    .filter((other) => meets(boxOfPiece(other), box))
+    .map(({ y }) => y);
+  return rows.length ? { ...bare, anchor: Math.max(piece.y, ...rows), on: true } : null;
+}
+
+const boxOfPiece = ({ prefab, x, y }: PlanPiece): PlanRect => {
+  const { w, h } = PIECES[prefab]!;
+  return { x, y: y - h + 1, w, h };
+};
+const meets = (a: PlanRect, b: PlanRect): boolean =>
+  a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
+
+/** Stamp a front or a gate frame. False for any other piece. */
+export function raiseFront(room: RoomBuilder, { prefab, x, y }: PlanPiece): boolean {
+  const art = PIECES[prefab]!;
+  if (isFrame(prefab)) {
+    room.stampPrefab(art, x, y);
+    for (const post of [x, x + art.w - 1]) room.sealRect(post, y, 1, 1);
+    return true;
+  }
+  const front = frontOf(prefab);
+  if (!front) return false;
+  // In two parts: the foot of its wall, and all that rises above a walker's head,
+  // eaves included. Lower buildings may stand against it on either side.
+  const { wallRows, door } = front;
+  const upper = art.h - wallRows;
+  const nave = art.footprint!;
+  const foot = (col: number, w: number) => ({
+    ...art,
+    x: art.x + col,
+    y: art.y + upper,
+    w,
+    h: wallRows,
+    footprint: { x: 0, w },
+  });
+  room.stampPrefab({ ...art, class: "drape", h: upper }, x, y - wallRows, { anchorRow: y });
+  room.stampPrefab(foot(nave.x, nave.w), x + nave.x, y);
+  // A front's corners can lean a few pixels out over whatever stands against it.
+  for (const col of nave.w < art.w ? [0, art.w - 1] : []) {
+    room.stampPrefab({ ...foot(col, 1), class: "wall-mount" }, x + col, y);
+  }
+  for (let dx = 0; dx < door.w; dx++) room.clearCollision(x + door.x + dx, y);
+  return true;
+}

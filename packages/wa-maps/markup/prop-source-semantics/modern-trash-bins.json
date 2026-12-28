@@ -1,0 +1,1013 @@
+{
+  "entries": [
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "feature-end",
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "prop"
+        },
+        "semanticName": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "SQUARE_RED_TRASH_BIN"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "street-furnishing",
+            "waste-container"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor",
+            "pavement"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "exterior",
+            "industrial",
+            "roadside"
+          ]
+        }
+      },
+      "id": "review-modern-trash-bins-r00c00-004",
+      "rect": [
+        8,
+        16,
+        24,
+        38
+      ],
+      "selectionSha256": "46a25ffeb30bc0d01779b10e502b8136c717bfd0cd90a00f91559cdffdb6ac6b"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "feature-end",
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "prop"
+        },
+        "semanticName": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "RED_ROUNDED_TRASH_BIN"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "street-furnishing",
+            "waste-container"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor",
+            "pavement"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "exterior",
+            "industrial",
+            "roadside"
+          ]
+        }
+      },
+      "id": "review-modern-trash-bins-r00c01-001",
+      "rect": [
+        39,
+        11,
+        57,
+        38
+      ],
+      "selectionSha256": "735ddf8d8906388d7656bcb414ed7d8b15477ff5ca9e6a987f05d7be6687fe5d"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "feature-end",
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "prop"
+        },
+        "semanticName": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "ORANGE_OPEN_TOP_BIN"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "street-furnishing",
+            "waste-container"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor",
+            "pavement"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "exterior",
+            "industrial",
+            "roadside"
+          ]
+        }
+      },
+      "id": "review-modern-trash-bins-r00c02-005",
+      "rect": [
+        72,
+        16,
+        88,
+        38
+      ],
+      "selectionSha256": "a73a5f2bb43749f35bb8b01d89afe819d6f6e609833435179b1e1c01f31192c4"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "feature-end",
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "prop"
+        },
+        "semanticName": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "ORANGE_DOMED_TRASH_BIN"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "street-furnishing",
+            "waste-container"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor",
+            "pavement"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "exterior",
+            "industrial",
+            "roadside"
+          ]
+        }
+      },
+      "id": "review-modern-trash-bins-r00c03-002",
+      "rect": [
+        103,
+        11,
+        121,
+        38
+      ],
+      "selectionSha256": "a22ecfcb73d422999d9fe46ef8c3a0b0fe63d779dab7dcca98a41359bc0bb0e6"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "feature-end",
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "prop"
+        },
+        "semanticName": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "GREEN_SQUARE_TRASH_BIN"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "street-furnishing",
+            "waste-container"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor",
+            "pavement"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "exterior",
+            "industrial",
+            "roadside"
+          ]
+        }
+      },
+      "id": "review-modern-trash-bins-r00c04-006",
+      "rect": [
+        136,
+        16,
+        152,
+        38
+      ],
+      "selectionSha256": "494715f26547efa794dfb0d32074ea95c46a38af7488eb5196011edb29326f6a"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "feature-end",
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "prop"
+        },
+        "semanticName": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "GREEN_TRASH_BIN_HOODED"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "street-furnishing",
+            "waste-container"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor",
+            "pavement"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "exterior",
+            "industrial",
+            "roadside"
+          ]
+        }
+      },
+      "id": "review-modern-trash-bins-r00c05-003",
+      "rect": [
+        167,
+        11,
+        185,
+        38
+      ],
+      "selectionSha256": "d76e70a9f99253860a37da440a5dcb062343180f418c68c2f5e6ef686853b2d3"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "feature-end",
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "prop"
+        },
+        "semanticName": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "RED_DOMED_TRASH_BIN_LID"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "street-furnishing",
+            "waste-container"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor",
+            "pavement"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "exterior",
+            "industrial",
+            "roadside"
+          ]
+        }
+      },
+      "id": "review-modern-trash-bins-r02c00-007",
+      "rect": [
+        7,
+        75,
+        25,
+        87
+      ],
+      "selectionSha256": "d64c3738dcff50c945b3a186aefc389d35c6831d26b4eb7f3fd62e5ca5a252b6"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "feature-end",
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "prop"
+        },
+        "semanticName": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "RED_CLOSED_TRASH_BIN"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "street-furnishing",
+            "waste-container"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor",
+            "pavement"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "exterior",
+            "industrial",
+            "roadside"
+          ]
+        }
+      },
+      "id": "review-modern-trash-bins-r02c01-010",
+      "rect": [
+        39,
+        91,
+        57,
+        118
+      ],
+      "selectionSha256": "76b0d3a877f8ed874d3ddb7c6d68b687df65a596b743102f33029c39fab6f005"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "feature-end",
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "prop"
+        },
+        "semanticName": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "ORANGE_TRASH_BIN_LID"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "street-furnishing",
+            "waste-container"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor",
+            "pavement"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "exterior",
+            "industrial",
+            "roadside"
+          ]
+        }
+      },
+      "id": "review-modern-trash-bins-r02c02-008",
+      "rect": [
+        71,
+        75,
+        89,
+        87
+      ],
+      "selectionSha256": "5b3785ee3fa317a238f70f9acf8f200445c4222850e507c6584c3b0422b5318f"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "feature-end",
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "prop"
+        },
+        "semanticName": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "ORANGE_HOODED_TRASH_BIN"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "street-furnishing",
+            "waste-container"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor",
+            "pavement"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "exterior",
+            "industrial",
+            "roadside"
+          ]
+        }
+      },
+      "id": "review-modern-trash-bins-r02c03-011",
+      "rect": [
+        103,
+        91,
+        121,
+        118
+      ],
+      "selectionSha256": "4ea82e3817d966092eaa8801f12edff2039866af7e73c8ec6f1463c4ab879cef"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "feature-end",
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "prop"
+        },
+        "semanticName": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "GREEN_DOMED_TRASH_BIN_LID"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "street-furnishing",
+            "waste-container"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor",
+            "pavement"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "exterior",
+            "industrial",
+            "roadside"
+          ]
+        }
+      },
+      "id": "review-modern-trash-bins-r02c04-009",
+      "rect": [
+        135,
+        75,
+        153,
+        87
+      ],
+      "selectionSha256": "4644d547c068d668f7bee895b5847abf28cf9a17657e14ef2aee63d252ca2f5c"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "feature-end",
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "prop"
+        },
+        "semanticName": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "GREEN_ROUND_TRASH_BIN"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "street-furnishing",
+            "waste-container"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor",
+            "pavement"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "exterior",
+            "industrial",
+            "roadside"
+          ]
+        }
+      },
+      "id": "review-modern-trash-bins-r02c05-012",
+      "rect": [
+        167,
+        91,
+        185,
+        118
+      ],
+      "selectionSha256": "7b0276313801bc5fc465c83c3b1b709d78ec32f62ad4946e4a77d8a8cb639ec0"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "feature-end",
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "prop"
+        },
+        "semanticName": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "RED_TRASH_BIN_FRONT"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "street-furnishing",
+            "waste-container"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor",
+            "pavement"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "exterior",
+            "industrial",
+            "roadside"
+          ]
+        }
+      },
+      "id": "review-modern-trash-bins-r03c00-013",
+      "rect": [
+        8,
+        96,
+        24,
+        118
+      ],
+      "selectionSha256": "99acc622e8c92b357e11fef0ce550ac40fb4c7fab07583dd033e975346d6aa36"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "feature-end",
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "prop"
+        },
+        "semanticName": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "ORANGE_TRASH_BIN"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "street-furnishing",
+            "waste-container"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor",
+            "pavement"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "exterior",
+            "industrial",
+            "roadside"
+          ]
+        }
+      },
+      "id": "review-modern-trash-bins-r03c02-014",
+      "rect": [
+        72,
+        96,
+        88,
+        118
+      ],
+      "selectionSha256": "9ea38f07c5ebf3770b3a2eef82f9a14d298fc612769700bdbce7bbb52ad7370d"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "feature-end",
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "prop"
+        },
+        "semanticName": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "GREEN_SQUARE_TRASH_BIN_A"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "street-furnishing",
+            "waste-container"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor",
+            "pavement"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "exterior",
+            "industrial",
+            "roadside"
+          ]
+        }
+      },
+      "id": "review-modern-trash-bins-r03c04-015",
+      "rect": [
+        136,
+        96,
+        152,
+        118
+      ],
+      "selectionSha256": "c325ac4170d8eeb918cad41b48fb4a68e60ab28ece50252cc8ffb8defc6f75cc"
+    }
+  ],
+  "generatedBy": "tools/seed_prop_semantics.py",
+  "schemaVersion": "prop-source-semantics@1",
+  "source": "modern-trash-bins",
+  "sourceSha256": "2fd301d7ac330317bbbd7d226aed72ccc54c5db361f6f665e4a3558765947b21"
+}

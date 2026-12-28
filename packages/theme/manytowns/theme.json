@@ -1,0 +1,140 @@
+{
+  "colors": {
+    "ground": "#211c2b",
+    "well": "#1d192b",
+    "strip": "#231d30",
+    "panel": "#282337",
+    "raised": "#45364f",
+    "line": "#675871",
+    "edge": "#a896af",
+    "ink": "#fff2d8",
+    "quiet": "#d4c4bd",
+    "accent": "#ffce7b",
+    "accentHover": "#ffefce",
+    "accentDim": "#c6a478",
+    "onAccent": "#30232c",
+    "action": "#f6d69e",
+    "actionHover": "#ffefce",
+    "onAction": "#30232c",
+    "picked": "#316458",
+    "onPicked": "#fff9e9",
+    "focus": "#ffcf89",
+    "good": "#a6ddbc",
+    "bad": "#f48b7a",
+    "danger": "#842f3d",
+    "gate": "#89c4ba",
+    "locked": "#a896af",
+    "label": "#21192c",
+    "bubble": "#ead4b0",
+    "onBubble": "#30232c",
+    "note": "#45364f",
+    "leading": "#316458",
+    "onLeading": "#fff9e9",
+    "alarm": "#f48b7a"
+  },
+  "fonts": {
+    "body": {
+      "family": "Atkinson Hyperlegible",
+      "fallback": "system-ui, sans-serif",
+      "weight": 400,
+      "faces": [
+        {
+          "file": "fonts/atkinson-400.woff2",
+          "weight": "400"
+        },
+        {
+          "file": "fonts/atkinson-700.woff2",
+          "weight": "700"
+        }
+      ]
+    },
+    "heading": {
+      "family": "Jersey 15",
+      "fallback": "system-ui, sans-serif",
+      "weight": 400,
+      "faces": [
+        {
+          "file": "fonts/jersey15.woff2",
+          "weight": "400"
+        }
+      ]
+    },
+    "book": {
+      "family": "Alegreya",
+      "fallback": "Georgia, serif",
+      "weight": 400,
+      "faces": [
+        {
+          "file": "fonts/alegreya.woff2",
+          "weight": "400 700"
+        }
+      ]
+    },
+    "hand": {
+      "family": "Caveat",
+      "fallback": "cursive",
+      "weight": 600,
+      "faces": [
+        {
+          "file": "fonts/caveat-600.woff2",
+          "weight": "600"
+        }
+      ]
+    },
+    "small": {
+      "family": "Atkinson Hyperlegible",
+      "fallback": "system-ui, sans-serif",
+      "weight": 700,
+      "faces": [
+        {
+          "file": "fonts/atkinson-400.woff2",
+          "weight": "400"
+        },
+        {
+          "file": "fonts/atkinson-700.woff2",
+          "weight": "700"
+        }
+      ]
+    }
+  },
+  "shape": {
+    "radius": "5px",
+    "radiusPanel": "8px",
+    "headingSize": "28px",
+    "actionLip": "inset 0 -2px #bf996d",
+    "pressBy": "2px",
+    "pageScale": "118.75%",
+    "pageText": "17px",
+    "headingLine": "1.05",
+    "toolEdge": "transparent",
+    "barEdge": "var(--edge)",
+    "bubbleEdge": "var(--on-bubble)",
+    "labelLeast": "100%",
+    "pageTitle": "30px",
+    "pageHeading": "26px"
+  },
+  "pages": {
+    "colors": {
+      "wellSmall": "#1d192b",
+      "quietStrong": "#d4c4bd",
+      "quietPanel": "#d4c4bd",
+      "edgeOff": "#675871"
+    }
+  },
+  "screens": {
+    "fonts": {
+      "heading": {
+        "family": "Jersey 15",
+        "fallback": "system-ui, sans-serif",
+        "weight": 400,
+        "faces": [
+          {
+            "file": "fonts/jersey15.woff2",
+            "weight": "400",
+            "sizeAdjust": "130%"
+          }
+        ]
+      }
+    }
+  }
+}

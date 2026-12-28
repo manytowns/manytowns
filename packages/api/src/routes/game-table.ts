@@ -1,0 +1,446 @@
+/**
+ * The game table: the screen that opens from a table in a room, and the moves made
+ * at it (game-tables/live-tables.ts).
+ *
+ * Like the rest of /chat, each path is listed in the forward-auth skip_path_regex,
+ * and every data route takes only the room token. The token carries the room the
+ * server saw the player enter, so nobody plays at a table in another room.
+ */
+import type { FastifyInstance, FastifyReply, FastifyRequest } from "fastify";
+import type { Db } from "@manytowns/db";
+import { STAKES_TEXT_MAX, type Stakes } from "../chat/rp-game-table.ts";
+import { gameKind, readSetup } from "../chat/rp-table-games.ts";
+import type { ApiConfig } from "../config.ts";
+import type { GameParts } from "../game/game.ts";
+import { Refusal } from "../game/town.ts";
+import { isInRoom } from "../doors.ts";
+import { createLiveTables, type TablePlace, type TablePlayer } from "../game-tables/live-tables.ts";
+import { TableError, type TableAction } from "../game-tables/table-game.ts";
+import { gameScreenHtml } from "./game-screen.ts";
+
+/** What the area round a table is called; the map script listens for the same names. */
+const AREA = /^game-table(?:-[2-4])?$/u;
+const UUID = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/u;
+const BODY_LIMIT = 4 * 1024;
+
+interface Session {
+  player: TablePlayer;
+  roomId: string;
+  roomUrl: string;
+}
+
+function parseStakes(value: unknown): Stakes | null {
+  const { kind, text } = (value ?? {}) as Record<string, unknown>;
+  if (kind === "fun" || kind === "currency") return { kind, text: null };
+  if (kind !== "own" || typeof text !== "string") return null;
+  const words = text.replace(/\s+/gu, " ").trim();
+  return words && words.length <= STAKES_TEXT_MAX ? { kind, text: words } : null;
+}
+
+function parseMove(value: unknown): TableAction | null {
+  const move = value as Record<string, unknown> | null | undefined;
+  return typeof move?.do === "string" ? (move as TableAction) : null;
+}
+
+export function registerGameTableRoutes(
+  app: FastifyInstance,
+  config: ApiConfig,
+  db: Db,
+  deps: {
+    resolveSession: (request: FastifyRequest) => Promise<Session | null>;
+    game: Pick<GameParts, "tables" | "openSite">;
+  },
+): void {
+  const tables = createLiveTables(db, config, deps.game);
+  const { skill, cost, of } = deps.game.tables?.bend ?? {};
+  const words = JSON.stringify(skill ? { skill, cost, of } : null).replaceAll("<", "\\u003c");
+  const page = gameScreenHtml(config.playUrl, {
+    title: "Game table",
+    module: "rp-game-table",
+    css: TABLE_CSS,
+    body: `${TABLE_BODY}<script>window.BEND=${words}</script>`,
+  });
+  app.get("/chat/game-table", async (_request, reply) =>
+    reply.type("text/html").header("cache-control", "no-store").send(page),
+  );
+
+  /** The session and the table's place, or null once the refusal has been sent. */
+  async function atTable(
+    request: FastifyRequest,
+    reply: FastifyReply,
+    area: unknown,
+  ): Promise<{ session: Session; place: TablePlace } | null> {
+    reply.header("cache-control", "private, no-store");
+    const session = await deps.resolveSession(request);
+    if (!session) {
+      await reply.code(401).send({ error: "unauthenticated" });
+      return null;
+    }
+    if (typeof area === "string" && AREA.test(area)) {
+      return { session, place: { roomPath: session.roomId, area } };
+    }
+    await reply.code(404).send({ error: "no_table", message: "There's no table here." });
+    return null;
+  }
+
+  app.get<{ Querystring: { area?: string } }>("/chat/game-table.json", async (request, reply) => {
+    const at = await atTable(request, reply, request.query.area);
+    return at ? reply.send(await tables.look(at.session.player, at.place)) : reply;
+  });
+
+  /** Do something at the table, from inside the room, and answer with how it stands. */
+  function onPost(
+    path: string,
+    work: (
+      player: TablePlayer,
+      place: TablePlace,
+      body: Record<string, unknown>,
+    ) => Promise<unknown>,
+  ): void {
+    app.post(path, { bodyLimit: BODY_LIMIT }, async (request, reply) => {
+      const body = (request.body ?? {}) as Record<string, unknown>;
+      const at = await atTable(request, reply, body.area);
+      if (!at) return reply;
+      const { player, roomUrl } = at.session;
+      if (!(await isInRoom(db, player.id, roomUrl))) {
+        return reply.code(403).send({ error: "not_here", message: "You're not in this room." });
+      }
+      try {
+        return await reply.send(await work(player, at.place, body));
+      } catch (error) {
+        if (!(error instanceof Refusal)) throw error;
+        return reply.code(409).send({ error: "refused", message: error.message });
+      }
+    });
+  }
+
+  onPost("/chat/game-table/start", async (player, place, body) => {
+    const kind = gameKind(String(body.game));
+    if (!kind) throw new TableError("There's no such game.");
+    const stakes = parseStakes(body.stakes);
+    if (!stakes) {
+      throw new TableError(`Say what you're playing for in ${STAKES_TEXT_MAX} characters.`);
+    }
+    if (stakes.kind === "currency" && !kind.forCurrency) {
+      throw new TableError("This game isn't played for currency. Name what the loser owes.");
+    }
+    const setup = readSetup(kind, stakes.kind, body.setup);
+    if (!setup) throw new TableError("Look over what you picked and try again.");
+    await tables.start(player, place, kind.id, stakes, setup);
+    return tables.look(player, place);
+  });
+
+  onPost("/chat/game-table/move", async (player, place, body) => {
+    const move = parseMove(body.move);
+    if (!move || typeof body.table !== "string" || !UUID.test(body.table)) {
+      throw new TableError("The table has moved on. Look again.");
+    }
+    await tables.act(player, place, body.table, move);
+    return tables.look(player, place);
+  });
+
+  onPost("/chat/game-table/bend", async (player, place, body) => {
+    const move = parseMove({ ...(body.move as object), do: "bend" });
+    if (!move || typeof body.table !== "string" || !UUID.test(body.table)) {
+      throw new TableError("The table has moved on. Look again.");
+    }
+    const left = await tables.bend(player, place, body.table, move);
+    return { mind: left, ...(await tables.look(player, place)) };
+  });
+
+  // Named for what the first game that had it takes; the browser module reads it by this name.
+  onPost("/chat/game-table/mind", async (player) => ({ mind: await tables.readBend(player) }));
+
+  onPost("/chat/game-table/purse", async (player) => ({
+    purse: await tables.readPurse(player.id),
+  }));
+}
+
+const TABLE_BODY = `<header><h1 id="title">Game table</h1><span id="stakes"></span><button type="button" id="leave" hidden>Leave</button></header>
+<main id="game"></main>
+<div id="message" role="status"></div>`;
+
+const TABLE_CSS = `  body{display:flex;flex-direction:column}
+  body:not([data-state=ok]) :is(header,#game){display:none}
+  header{flex-wrap:wrap;gap:4px 14px;align-items:center}
+  #stakes{flex:1 1 0;color:var(--dim);overflow-wrap:anywhere}
+  #leave,.acts button{background:var(--panel-2);border:1px solid var(--line-2);border-radius:4px;padding:8px 16px;min-height:44px}
+  #leave:hover,.acts button:hover:enabled{border-color:var(--amber)}
+  .acts .main{background:var(--amber);border-color:var(--amber);color:var(--on-amber);font-weight:700}
+  .acts .main:hover:enabled{background:var(--amber-hover)}
+  .acts{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;min-height:44px}
+  #game{flex:1;min-height:0;overflow-y:auto}
+  #table{height:100%;display:grid;grid-template-columns:minmax(0,1fr) 250px}
+  #felt{display:flex;flex-direction:column;overflow-y:auto;background:radial-gradient(ellipse at 50% 34%,#5b3322,#3a2118 75%)}
+  #others{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:12px 12px 0}
+  .seat{flex:0 1 164px;display:grid;align-content:start;justify-items:center;text-align:center;gap:2px;padding:0 4px 6px;border:1px solid transparent;border-radius:6px}
+  .seat.turn{border-color:var(--amber);background:color-mix(in srgb,var(--amber) 10%,transparent)}
+  .seat.out{opacity:.55}
+  .face{width:128px;height:92px;background:-128px 0/384px 512px no-repeat;image-rendering:pixelated}
+  .seat b{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .seat small{font-size:13px;min-height:19px}
+  .chips{color:var(--amber-hover)}
+  .hand{display:flex;justify-content:center;min-height:56px}
+  .card{position:relative;flex:none;width:38px;height:54px;padding:6px 0 0 4px;border:1px solid #2b2018;border-radius:5px;
+    background:#e9dcc0;color:#241a12;font:17px/1 var(--heading);text-align:left;box-shadow:0 2px 0 rgba(0,0,0,.4)}
+  .card.red{color:#a32a1c}
+  .card.back{background:repeating-linear-gradient(45deg,#7c3a22 0 4px,#6a2f1b 4px 8px);
+    box-shadow:inset 0 0 0 3px #d8c7a4,0 2px 0 rgba(0,0,0,.4)}
+  .seat .card+.card{margin-left:-13px}
+  .card i,.card em{font-style:normal}
+  .seat .card{letter-spacing:-1.5px}
+  .card i{display:block;font-size:.94em}
+  #pot{flex:1;display:grid;place-content:center;justify-items:center;gap:4px;padding:10px 16px;text-align:center}
+  #pot strong{font:400 28px/1.1 var(--heading);color:var(--amber-hover)}
+  #me{padding:10px 12px 14px;background:rgba(20,16,13,.55);border-top:1px solid rgba(0,0,0,.4)}
+  #me .who{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;max-width:560px;margin:0 auto 14px}
+  #me>p:not(.who){text-align:center;padding:12px 0 8px;min-height:41px}
+  #mine{gap:8px}
+  #mine.folded{opacity:.4}
+  #mine .card{width:min(84px,calc((100% - 32px)/5));height:auto;aspect-ratio:5/7;padding:0;font-size:clamp(20px,4vw,30px)}
+  #mine .card span{position:absolute;left:8%;top:9%;text-align:center}
+  #mine .card em{position:absolute;right:9%;bottom:4%;font-size:1.5em}
+  #mine .old{opacity:.45}
+  #mine button.card:hover{transform:translateY(-4px)}
+  #mine .card[aria-pressed=true]{transform:translateY(-12px);outline:3px solid var(--amber)}
+  .note{color:var(--low)}
+  aside{display:flex;flex-direction:column;min-height:0;overflow-y:auto;border-left:1px solid var(--line);background:var(--bg)}
+  aside h2{font-size:16px;padding:10px 12px 6px}
+  #log{flex:1 1 120px;min-height:120px;overflow-y:auto;padding:0 12px 12px;font-size:13px}
+  #log p{padding:2px 0}
+  #log b{color:var(--amber);font-weight:400}
+  details{border-top:1px solid var(--line);font-size:13px}
+  summary{padding:12px;min-height:44px;cursor:pointer}
+  ol{padding:0 12px 12px 36px}
+  .slip{background:#e9dcc0;color:#241a12;font-family:var(--heading);padding:14px;border-radius:2px}
+  #play{display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;min-height:0;background:radial-gradient(ellipse at 50% 34%,#5b3322,#3a2118 75%)}
+  .player{display:flex;align-items:center;gap:10px;width:100%;max-width:560px;min-height:54px;margin:0 auto;padding:5px 12px}
+  .player.empty{color:var(--dim)}
+  .mug{flex:none;width:44px;height:44px;border-radius:50%;background:rgba(0,0,0,.25) -110px -18px/264px 352px no-repeat;image-rendering:pixelated}
+  .player svg{flex:none;width:20px;height:20px}
+  .player b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .player em{flex:none;font-style:normal;font-size:13px;color:var(--dim)}
+  .player span{flex:none;margin-left:auto;font-size:13px;color:var(--dim)}
+  .player.empty span{margin:0}
+  .player.turn :is(b,span){color:var(--amber-hover)}
+  #hold{display:grid;place-items:center;container-type:size}
+  #board{--w:8;--h:8;position:relative;display:grid;width:min(100cqw - 24px,(100cqh - 16px)*var(--w)/var(--h));aspect-ratio:var(--w)/var(--h);
+    grid-template-columns:repeat(var(--w),minmax(0,1fr));outline:6px solid #2b1a12;border-radius:1px;box-shadow:0 8px 18px 4px rgba(0,0,0,.45)}
+  .sq{position:relative;display:grid;place-items:center;aspect-ratio:1;padding:0;border:0;background:#c49a68;cursor:default;touch-action:manipulation}
+  .sq.dark{background:#845231}
+  .sq.can{cursor:pointer}
+  .sq svg{position:relative;z-index:1;width:88%;height:88%;overflow:visible;pointer-events:none}
+  svg.white{fill:#efe2c4;stroke:#33231a}
+  svg.black{fill:#2f231c;stroke:#e8d3a6}
+  svg.red{fill:#a9402a;stroke:#43150c}
+  .player svg,.sq svg{stroke-width:1.8;stroke-linejoin:round}
+  svg .cut{fill:none}
+  svg.white .cut{stroke:#33231a}
+  svg.white :is(.rim,.mark){fill:#33231a}
+  svg.red :is(.rim,.mark){fill:#43150c}
+  .sq::before{position:absolute;inset:0}
+  .sq.was::before{content:"";background:rgba(232,176,72,.38)}
+  .sq.sel::before{content:"";background:rgba(240,190,80,.75)}
+  .sq.must::before{content:"";box-shadow:inset 0 0 0 4px #f1c15c}
+  .sq.bad::before{content:"";background:radial-gradient(circle,#e2492c 25%,rgba(226,73,44,.25) 75%)}
+  .sq.to::after{content:"";position:absolute;z-index:2;width:30%;height:30%;border-radius:50%;background:#1d120b;opacity:.62;pointer-events:none}
+  .sq.take::after{width:92%;height:92%;background:none;border:5px solid #1d120b;opacity:.7}
+  .sq:focus-visible{z-index:3;outline:3px solid #fff3d2;outline-offset:-3px}
+  .sq small{position:absolute;z-index:1;font-size:clamp(9px,2.4cqw,12px);line-height:1;color:#2b1a12;pointer-events:none}
+  .sq.dark small{color:#f0dcb8}
+  .file{right:4%;bottom:4%}
+  .rank{left:4%;top:5%}
+  #board.four-in-a-row{--w:7;--h:6;background:#46555a;outline-color:#2a3336}
+  .four-in-a-row .sq{background:none}
+  .four-in-a-row u{position:absolute;inset:8%;border-radius:50%;background:#1b1310;box-shadow:inset 0 4px 6px rgba(0,0,0,.7)}
+  .four-in-a-row .sq.on{background:rgba(255,235,190,.16)}
+  .four-in-a-row .to::after{width:74%;height:74%;opacity:.4;background:none;border:3px dashed #f3dfb5}
+  .four-in-a-row .sq svg{width:84%;height:84%}
+  .four-in-a-row .was::before{content:none}
+  .four-in-a-row .was svg{filter:drop-shadow(0 0 3px #f1c15c)}
+  .four-in-a-row .win::before{content:"";inset:2%;border-radius:50%;background:#f1c15c}
+  #play #me{padding:8px 12px 12px;text-align:center}
+  #play #me>p{padding:0 0 8px;min-height:30px;font-size:15px;overflow-wrap:anywhere}
+  #me strong{display:block;font:400 22px/1.2 var(--heading);color:var(--amber-hover)}
+  details ul{padding:0 12px 12px 28px}
+  details li{padding:2px 0}
+  details .slip{margin:0 12px 12px}
+  .slip p{display:flex;justify-content:space-between;gap:12px;padding:3px 0;white-space:nowrap}
+  .slip span{white-space:normal}
+  .slip hr{border:0;border-top:1px dashed #8a7657;margin:8px 0}
+  .panel{display:grid;gap:14px;max-width:560px;margin:0 auto;padding:18px 14px}
+  .panel h2,.start h2{font-size:21px}
+  .panel .acts{justify-content:flex-end}
+  .acts button:disabled{background:var(--panel-2);border-color:var(--line-2);color:var(--dim);font-weight:400}
+  .quiet{color:var(--dim);font-size:13px}
+  .start{display:flex;flex-direction:column;max-width:820px;min-height:100%;margin:0 auto;padding:14px 14px 0}
+  .sides{flex:1;display:grid;grid-template-columns:230px minmax(0,1fr);gap:0 22px;padding-top:10px}
+  .start fieldset{margin-bottom:12px}
+  fieldset{border:0;padding:0}
+  legend{color:var(--amber);padding:0;margin-bottom:4px}
+  label{display:flex;gap:10px;align-items:center;min-height:44px}
+  label small,.opt small{display:block;color:var(--dim);font-size:13px}
+  input:is([type=radio],[type=checkbox]){accent-color:var(--amber);width:18px;height:18px;flex:none}
+  input:is([type=text],[type=number]){width:100%;min-height:44px;padding:8px 10px;font-size:16px;background:var(--bg);border:1px solid var(--line-2);border-radius:4px}
+  .each{padding-left:28px}
+  .each input{width:90px}
+  #games{border-right:1px solid var(--line);padding-right:16px}
+  #games h3{font:400 13px/1.3 var(--mono);color:var(--dim);margin:12px 0 4px}
+  #games h3:first-child{margin-top:0}
+  #games label{border:1px solid transparent;border-radius:4px;padding:4px 8px;min-height:50px;cursor:pointer}
+  #games label:hover{background:var(--panel-2)}
+  #games label:has(:checked){border-color:var(--amber);background:var(--panel-2)}
+  :is(#games,.opts) input{position:absolute;opacity:0;width:1px;height:1px}
+  :is(#games,.opts) label:has(:focus-visible){outline:2px solid var(--amber);outline-offset:2px}
+  #games svg{flex:none;width:32px;height:32px;fill:none;stroke:var(--amber);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+  #games .over{fill:var(--panel)}
+  #games .full{fill:var(--amber);stroke:none}
+  .opt{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 12px;padding:4px 0}
+  .opts{display:flex;gap:4px}
+  .opts label{background:var(--bg);border:1px solid var(--line-2);border-radius:4px;padding:4px 12px;cursor:pointer;color:var(--dim)}
+  .opts label:has(:checked){color:var(--amber);border-color:var(--amber)}
+  .end{position:sticky;bottom:0;display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:8px 14px;background:var(--panel);border-top:1px solid var(--line);padding:10px 0 14px}
+  .end p{flex:1 1 260px}
+  .farkle #others{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);flex-wrap:nowrap}
+  .farkle .seat{padding:4px 4px 8px}
+  .farkle .seat.turn{background:color-mix(in srgb,var(--amber) 12%,transparent)}
+  .farkle .face{width:64px;height:60px;background-size:288px 384px;background-position:-112px -14px}
+  .points{color:var(--amber-hover);font:400 20px/1.2 var(--heading);min-height:24px}
+  .bar{width:100%;max-width:130px;height:5px;border-radius:3px;background:rgba(0,0,0,.45);overflow:hidden}
+  .bar i{display:block;height:100%;background:var(--amber)}
+  #dice{flex:1;display:grid;grid-template-rows:auto auto minmax(0,1fr);justify-items:center;padding:8px 12px}
+  #last{min-height:29px;margin-bottom:6px;padding:4px 12px;border-radius:4px;background:var(--amber);color:var(--on-amber);font-weight:700;text-align:center}
+  #last.none{visibility:hidden}
+  .farkle #pot{flex:none;display:block;min-height:56px;padding:0}
+  .farkle #pot strong{display:block;min-height:31px}
+  #pot.low strong{color:var(--low)}
+  .rows{align-self:center;display:grid;justify-items:center;gap:12px;width:100%}
+  #thrown,#aside{display:flex;justify-content:center;align-items:center;width:100%}
+  #thrown{--d:min(72px,calc((100% - 34px)/6));gap:clamp(6px,1.6vw,14px);max-width:520px;min-height:100px;padding-top:14px}
+  #aside{--d:36px;gap:6px;min-height:40px}
+  #aside span{color:var(--dim);font-size:13px;margin-right:4px}
+  .die{flex:none;width:var(--d);aspect-ratio:1;padding:0;border:1px solid #2b2018;border-radius:18%;
+    background:linear-gradient(150deg,#f1e6cc,#d8c7a0);box-shadow:0 3px 0 #8d7650,0 6px 8px rgba(0,0,0,.45);touch-action:manipulation}
+  .die svg{display:block;width:100%;height:100%;fill:#33231a}
+  .die.no{opacity:.45}
+  button.die:hover{transform:translateY(-3px)}
+  .die[aria-pressed=true]{transform:translateY(-10px);outline:4px solid #f1c15c;outline-offset:1px}
+  .die:focus-visible{outline:3px solid #fff3d2;outline-offset:3px}
+  .farkle #me .who{align-items:center;justify-content:center;gap:2px 12px;margin-bottom:0}
+  .farkle #me>p:not(.who){padding:4px 0 8px;min-height:34px;font-size:15px}
+  #scores{border-top:0}
+  #scores>div{display:grid;gap:8px;padding:0 12px 12px}
+  #scores h3{font:400 13px/1.45 var(--mono);color:var(--dim);border-top:1px solid var(--line);padding-top:7px}
+  #scores h3:first-child{border:0;padding:0}
+  #scores dl{display:grid;grid-template-columns:auto auto;justify-content:space-between;gap:7px 6px;margin:0}
+  #scores dl.wide{grid-template-columns:minmax(0,1fr) auto}
+  #scores dl>div{display:flex;align-items:center;gap:6px}
+  #scores dl.wide>div{display:contents}
+  #scores dt{display:flex;gap:2px}
+  #scores dd{margin:0;text-align:right;color:var(--amber-hover);white-space:nowrap}
+  #scores .die{--d:22px;box-shadow:0 1px 0 #8d7650}
+  #scores .two .die{--d:19px}
+  #scores+h2{border-top:1px solid var(--line)}
+  .twenty-one .deal{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;gap:8px;padding:10px 12px}
+  .twenty-one .deal>div{width:100%;text-align:center}
+  .deal>div:not(#hands),#hands>div{display:grid;justify-items:center;gap:6px}
+  #hands{display:flex;justify-content:center;gap:16px}
+  #hands>div{flex:1 1 0;max-width:440px;border:1px solid transparent;border-radius:6px}
+  #hands>div:not(:only-child){padding:8px 6px 4px}
+  #hands>.on{border-color:var(--amber);background:color-mix(in srgb,var(--amber) 12%,transparent)}
+  .big{--w:56px;--g:8px;display:flex;justify-content:center;gap:var(--g);width:100%;max-width:440px}
+  #hands .big{--w:68px}
+  .big .card{width:min(var(--w),calc((100% - (var(--n) - 1)*var(--g))/var(--n)));height:auto;aspect-ratio:5/7;padding:0;font-size:clamp(17px,calc(var(--w)*.36),28px);touch-action:manipulation}
+  .big .card span{position:absolute;left:8%;top:8%;text-align:center}
+  .big .card em{position:absolute;right:9%;bottom:4%;font-size:1.4em}
+  .big button.card:hover{transform:translateY(-4px)}
+  .big .card[aria-pressed=true]{transform:translateY(-8px);outline:4px solid #f1c15c;outline-offset:1px}
+  .sum{color:var(--dim)}
+  .sum b,.twenty-one small b{color:var(--ink);font-weight:400}
+  #result{color:var(--dim)}
+  #result strong{display:block;font:400 26px/1.15 var(--heading);color:var(--amber-hover)}
+  #result.low strong,.twenty-one small.low{color:var(--low)}
+  .twenty-one small.up{color:var(--amber-hover)}
+  .twenty-one .face{width:64px;height:60px;background-size:288px 384px;background-position:-112px -14px}
+  .twenty-one .hand{gap:6px;min-height:46px;margin-top:2px}
+  .twenty-one .hand>div{display:flex;border-radius:5px}
+  .twenty-one .hand>.on{outline:2px solid var(--amber);outline-offset:1px}
+  .twenty-one .seat .card{width:32px;height:46px;font-size:15px;padding:4px 0 0 3px}
+  .twenty-one .seat .card+.card{margin-left:calc(var(--step) - 32px)}
+  .twenty-one #me .who{align-items:center;justify-content:center;gap:2px 14px;margin-bottom:0}
+  .twenty-one #me>p:not(.who){padding:4px 0 8px;min-height:34px;font-size:15px}
+  #worth dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0;padding:0 12px 12px}
+  #worth dt{color:var(--amber-hover)}
+  #worth dd{margin:0}
+  @media(max-width:760px),(max-height:560px){
+    #stakes.seated .house{display:none}
+    #play{display:block}
+    #hold{container-type:inline-size;padding:10px 0}
+    #board{width:min(100cqw - 20px,(100dvh - 24px)*var(--w)/var(--h))}
+    #play #me>p{min-height:46px;display:grid;align-content:center}
+  }
+  @media(max-width:760px){
+    #stakes{order:1;flex-basis:100%}
+    #leave{margin-left:auto}
+    #table{display:block;height:auto}
+    #felt{overflow:visible}
+    #others{gap:4px;padding:8px 6px 0}
+    .seat{flex:0 1 calc(50% - 4px)}
+    .seat:nth-last-child(3):first-child,.seat:nth-last-child(3):first-child~.seat{flex-basis:calc(33% - 4px)}
+    .face{width:96px;height:68px;background-position:-96px 0;background-size:288px 384px}
+    .seat .card{width:30px;height:44px;font-size:14px;padding:5px 0 0 3px}
+    .hand{min-height:46px}
+    aside{border:0;border-top:1px solid var(--line)}
+    #log{max-height:190px}
+    .farkle #others{gap:2px;padding:6px 4px 0}
+    .farkle .seat{padding:2px 2px 6px}
+    .farkle .face{width:56px;height:46px;background-size:240px 320px;background-position:-92px -12px}
+    .points{font-size:18px}
+    #dice{padding:8px}
+    #last.none{display:none}
+    #thrown{min-height:84px;padding-inline:4px}
+    :is(.farkle,.twenty-one) #me>p:not(.who){min-height:52px;display:grid;align-content:center}
+    .twenty-one .face{width:56px;height:46px;background-size:240px 320px;background-position:-92px -12px}
+    .twenty-one #others:has(.seat:nth-child(4)) .face{display:none}
+    .twenty-one .deal{min-height:250px;padding:10px 8px}
+    #hands .big{--w:64px}
+    .big{--w:52px}
+  }
+  @media(max-width:640px),(max-height:480px){
+    .twenty-one .acts{gap:6px}
+    .twenty-one .acts button{padding:8px 12px;font-size:13px}
+  }
+  @media(max-width:640px){
+    .sides{display:block}
+    #games{border:0;padding:0;margin-bottom:14px}
+    #games>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 6px}
+    #games h3{grid-column:1/-1}
+    #games label{gap:7px;padding:4px 6px;font-size:13px}
+    #games svg{width:24px;height:24px}
+  }
+  @media(max-height:480px){
+    .farkle :is(.face,.bar),#last.none,#aside:empty{display:none}
+    .farkle #pot strong{display:inline;margin-right:8px}
+    #aside{--d:26px;min-height:28px}
+    .farkle .rows{gap:4px}
+    #dice{padding:4px 8px}
+    .farkle #pot,.farkle #me>p:not(.who){min-height:0}
+    #thrown{--d:min(56px,calc((100% - 34px)/6));min-height:74px}
+    .twenty-one .face{display:none}
+    .twenty-one #others{flex-wrap:nowrap;gap:4px;padding-top:4px}
+    .twenty-one .deal{flex-direction:row;min-height:104px;padding:6px 8px;gap:18px}
+    .twenty-one .deal>#result{flex:0 1 auto;width:auto}
+    #result strong{font-size:20px;white-space:nowrap}
+    .big,#hands .big{--w:50px;--g:4px}
+    .twenty-one #me>p:not(.who){min-height:0}
+  }
+  @media(prefers-reduced-motion:no-preference){
+    .card,.die{transition:transform .12s}
+    .new{animation:slide .28s ease-out backwards}
+    .fresh .die{animation:tumble .42s cubic-bezier(.2,.7,.3,1) backwards}
+    .fresh .die:nth-child(2n){animation-delay:.05s}
+    .fresh .die:nth-child(3n){animation-delay:.09s}
+  }
+  @keyframes slide{from{transform:translate(60px,-60px) rotate(12deg);opacity:0}}
+  @keyframes tumble{from{transform:translate(-40px,-70px) rotate(-260deg);opacity:0}60%{opacity:1}}
+`;

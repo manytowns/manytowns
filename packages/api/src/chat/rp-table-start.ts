@@ -1,0 +1,290 @@
+/**
+ * In-game table browser module: starting a game at an empty table. The games are on one
+ * side; what goes with the picked one is on the other.
+ */
+import { STAKES_TEXT_MAX, type Stakes } from "./rp-game-table.ts";
+import { el } from "./rp-screen.ts";
+import {
+  EACH_MAX,
+  gameKind,
+  GAMES,
+  type GameId,
+  type GameKind,
+  type Setup,
+} from "./rp-table-games.ts";
+
+/** Line drawings, each the inside of a 32 by 32 picture. */
+const ICONS: Record<GameId, string> = {
+  "draw-poker":
+    '<rect x="5" y="8" width="13" height="18" rx="2" transform="rotate(-10 11 17)"/><rect class="over" x="14" y="7" width="13" height="18" rx="2" transform="rotate(9 20 16)"/><path class="full" d="M20.500 12c3 3 4 4 3.500 6-.500 1.500-2 1.500-3 .500-1.500 1-3 .500-3-1 0-2 1-3 2.500-5.500z"/>',
+  "twenty-one":
+    '<rect x="4" y="5" width="24" height="22" rx="3"/><path d="M9 13c0-4 6-4 6 0 0 3-6 4-6 8h6M20 12l2.500-2v11"/>',
+  farkle:
+    '<rect x="4" y="12" width="15" height="15" rx="3"/><rect class="over" x="15" y="4" width="13" height="13" rx="3" transform="rotate(14 21 10)"/><g class="full"><circle cx="8.500" cy="16.500" r="1.600"/><circle cx="14.500" cy="22.500" r="1.600"/><circle cx="11.500" cy="19.500" r="1.600"/><circle cx="21.500" cy="10.500" r="1.800"/></g>',
+  chess:
+    '<path d="M10 26h13M11 26c0-6 6-7 6-11-3 0-4 3-6.500 3-2 0-3-2-2-4 2-3 3-6 7-7.500L17 4l3 3c5 2 6 10 2 19"/>',
+  checkers:
+    '<ellipse cx="16" cy="20" rx="11" ry="5"/><path d="M5 20v4c0 3 5 5 11 5s11-2 11-5v-4M5 13v5M27 13v5"/><ellipse class="over" cx="16" cy="12" rx="11" ry="5"/>',
+  "four-in-a-row":
+    '<rect x="4" y="4" width="24" height="24" rx="3"/><g class="full"><circle cx="10" cy="22" r="2.600"/><circle cx="16" cy="16" r="2.600"/><circle cx="22" cy="10" r="2.600"/></g><circle cx="22" cy="22" r="1.500"/><circle cx="16" cy="22" r="1.500"/>',
+};
+
+export interface Chosen {
+  game: GameId;
+  worth: Stakes["kind"];
+  /** What was picked for each game, so that looking at another one loses nothing. */
+  setups: Partial<Record<GameId, Setup>>;
+  /** Nobody else is near, so a game starts with a computer player. */
+  isAlone?: boolean;
+}
+
+export const setupOf = ({ setups, isAlone }: Chosen, id: GameId): Setup =>
+  (setups[id] ??= { rules: {}, computers: isAlone ? 1 : 0, hard: false, each: 0 });
+
+/** Some rules can only be picked at a table for fun. */
+const isOffered = ({ rules }: GameKind, worth: Stakes["kind"], key: string): boolean =>
+  worth === "fun" || !rules.find((rule) => rule.key === key)?.onlyForFun;
+
+/** What is sent to the server, or the line that says what is still missing. */
+export function whatToSend(
+  chosen: Chosen,
+  words: string,
+  each: string,
+): { game: GameId; stakes: Stakes; setup: Setup } | string {
+  const { game, worth } = chosen;
+  const kind = gameKind(game)!;
+  const setup = setupOf(chosen, game);
+  const text = words.trim();
+  if (worth === "own" && !text) {
+    return kind.chips ? "Write what you're playing for." : "Write what the loser owes.";
+  }
+  const isPaying = worth === "currency" && !kind.chips;
+  if (isPaying && !(/^\d+$/u.test(each) && Number(each) > 0 && Number(each) <= EACH_MAX)) {
+    return "Say how much each loser pays, in whole currency.";
+  }
+  return {
+    game,
+    stakes: { kind: worth, text: worth === "own" ? text : null },
+    setup: {
+      ...setup,
+      rules: Object.fromEntries(
+        Object.entries(setup.rules).filter(([key]) => isOffered(kind, worth, key)),
+      ),
+      computers: worth === "fun" ? setup.computers : 0,
+      each: isPaying ? Number(each) : 0,
+    },
+  };
+}
+
+export interface StartPage {
+  chosen: Chosen;
+  /** What local currency is called at the game that is on; null where there is none. */
+  currency: string | null;
+  /** Local currency in the bag, once known, or the line that says why not. */
+  purse: number | string | undefined;
+  note: string;
+  /** Something was picked: draw again, and look in the bag when that matters now. */
+  changed(): void;
+  start(): void;
+  /** Buttons that go left of the one that starts. */
+  more: Node[];
+}
+
+function drawIcon(id: GameId): Node {
+  const holder = document.createElement("template");
+  holder.innerHTML = `<svg viewBox="0 0 32 32" aria-hidden="true">${ICONS[id]}</svg>`;
+  return holder.content.firstElementChild!;
+}
+
+export function drawStart(page: StartPage): HTMLElement {
+  const { chosen } = page;
+  const kind = gameKind(chosen.game)!;
+  const setup = setupOf(chosen, kind.id);
+  const isTwo = kind.mostComputers === 1;
+
+  const radio = (name: string, id: string, on: boolean, act: () => void) => {
+    const input = el("input");
+    input.type = "radio";
+    input.name = name;
+    input.id = id;
+    input.checked = on;
+    input.addEventListener("change", () => {
+      act();
+      page.changed();
+    });
+    return input;
+  };
+  /** A question with a few answers next to each other. */
+  const pick = <T>(
+    key: string,
+    label: Array<Node | string>,
+    of: ReadonlyArray<readonly [value: T, label: string]>,
+    on: T,
+    act: (value: T) => void,
+  ) => {
+    const answers = el(
+      "div",
+      "opts",
+      ...of.map(([value, text]) =>
+        el(
+          "label",
+          "",
+          radio(key, `${key}-${String(value)}`, on === value, () => act(value)),
+          text,
+        ),
+      ),
+    );
+    const title = el("span", "", ...label);
+    title.id = `${key}-label`;
+    answers.setAttribute("role", "radiogroup");
+    answers.setAttribute("aria-labelledby", title.id);
+    return el("div", "opt", title, answers);
+  };
+
+  const games = GAMES.flatMap(({ id, group, title, about }, i) => [
+    ...(GAMES[i - 1]?.group === group ? [] : [el("h3", "", group)]),
+    el(
+      "label",
+      "",
+      radio("what", `what-${id}`, chosen.game === id, () => {
+        chosen.game = id;
+        if (chosen.worth === "currency" && !gameKind(id)!.forCurrency) chosen.worth = "fun";
+      }),
+      drawIcon(id),
+      el("span", "", title, el("small", "", about)),
+    ),
+  ]);
+
+  const worth = (which: Stakes["kind"], ...label: Array<Node | string>) =>
+    el(
+      "label",
+      "",
+      radio("worth", `worth-${which}`, chosen.worth === which, () => (chosen.worth = which)),
+      el("span", "", ...label),
+    );
+  const bag =
+    typeof page.purse === "number" ? `You have ${page.purse} in your bag.` : (page.purse ?? "");
+  const currency = kind.chips
+    ? `A chip is 1, settled after the game. ${bag}`
+    : `Settled after the game. ${bag}`;
+  const each = el("input");
+  Object.assign(each, { id: "each", type: "number", min: "1", max: String(EACH_MAX) });
+  each.setAttribute("value", "2");
+  each.setAttribute("aria-label", "Local currency from each loser");
+  const words = el("input");
+  Object.assign(words, { id: "words", type: "text", maxLength: STAKES_TEXT_MAX });
+  words.placeholder = kind.chips ? "A night on watch for whoever loses most" : "A round of drinks";
+  words.setAttribute("aria-label", kind.chips ? "What you're playing for" : "What the loser owes");
+  // What was wrong is being put right.
+  const mended = () => page.note && page.changed();
+  for (const field of [each, words]) field.addEventListener("input", mended);
+  const stakes = el(
+    "fieldset",
+    "",
+    el(
+      "legend",
+      "",
+      kind.chips
+        ? "What is a chip worth?"
+        : isTwo
+          ? "What does the loser owe?"
+          : "What does everybody else owe the winner?",
+    ),
+    worth("fun", "Nothing, just for fun"),
+    ...(kind.forCurrency && page.currency
+      ? [worth("currency", `Local currency (${page.currency})`, el("small", "", currency.trim()))]
+      : []),
+    ...(chosen.worth === "currency" && !kind.chips
+      ? [el("label", "each", each, "from each loser")]
+      : []),
+    worth("own", "Something you name"),
+    ...(chosen.worth === "own" ? [words] : []),
+  );
+
+  const how: Array<readonly [boolean, string]> = [
+    [false, "Easy"],
+    [true, "Hard"],
+  ];
+  const counts = Array.from(
+    { length: kind.mostComputers + 1 },
+    (_, n) => [n, isTwo ? ["No", "Yes"][n]! : n === 0 ? "None" : String(n)] as const,
+  );
+  const luck = kind.id === "farkle" ? [el("small", "", "Luck still decides a lot.")] : [];
+  const computers = el(
+    "fieldset",
+    "",
+    el("legend", "", "Computer players"),
+    ...(chosen.worth === "fun"
+      ? [
+          pick(
+            "computers",
+            [isTwo ? "Play the computer" : "How many"],
+            counts,
+            setup.computers,
+            (n) => (setup.computers = n),
+          ),
+          ...(setup.computers > 0
+            ? [pick("hard", ["How good", ...luck], how, setup.hard, (hard) => (setup.hard = hard))]
+            : []),
+        ]
+      : [el("p", "quiet", "They only play for fun.")]),
+  );
+
+  const offered = kind.rules.filter(({ key }) => isOffered(kind, chosen.worth, key));
+  const rules = offered.map(({ key, label, about, of, names, usual }) => {
+    const value = setup.rules[key] ?? usual;
+    if (names) {
+      const options = [true, false].map((on) => [on, names[Number(on)]!] as const);
+      return pick(`rule-${key}`, [label], options, value === true, (on) => {
+        setup.rules[key] = on;
+      });
+    }
+    if (of) {
+      const options = of.map((n) => [n, n.toLocaleString("en-US")] as const);
+      return pick(`rule-${key}`, [label], options, value as number, (n) => (setup.rules[key] = n));
+    }
+    const box = el("input");
+    box.type = "checkbox";
+    box.id = `rule-${kind.id}-${key}`;
+    box.defaultChecked = value === true;
+    box.addEventListener("change", () => {
+      setup.rules[key] = box.checked;
+      page.changed();
+    });
+    return el("label", "", box, el("span", "", label, ...(about ? [el("small", "", about)] : [])));
+  });
+
+  const start = el("button", "main", "Start the game");
+  start.type = "button";
+  start.id = "start";
+  start.addEventListener("click", () => page.start());
+  const list = el("fieldset", "", el("legend", "", "Game"), el("div", "", ...games));
+  list.id = "games";
+  return el(
+    "section",
+    "start",
+    el("h2", "", "Start a game"),
+    el(
+      "div",
+      "sides",
+      list,
+      el(
+        "div",
+        "",
+        stakes,
+        computers,
+        el("fieldset", "", el("legend", "", "House rules"), ...rules),
+      ),
+    ),
+    el(
+      "div",
+      "end",
+      el(
+        "p",
+        page.note ? "note" : "quiet",
+        page.note || "Everybody sees this before they sit down. It stays until the table closes.",
+      ),
+      el("div", "acts", ...page.more, start),
+    ),
+  );
+}

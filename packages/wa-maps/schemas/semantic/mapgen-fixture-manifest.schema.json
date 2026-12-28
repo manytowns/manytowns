@@ -1,0 +1,19 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://manytowns.local/schemas/mapgen/mapgen-fixture-manifest-v1.json",
+  "title": "MapgenFixtureManifestV1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "sourceCommitSha", "fixtures"],
+  "properties": {
+    "schemaVersion": { "const": "mapgen-fixture-manifest@1" },
+    "sourceCommitSha": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+    "fixtures": {
+      "type": "array",
+      "maxItems": 100000,
+      "items": {
+        "$ref": "https://manytowns.local/schemas/mapgen/mapgen-fixture-v1.json"
+      }
+    }
+  }
+}

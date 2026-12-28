@@ -1,0 +1,1031 @@
+import {
+  inject,
+  provideClientGlobalConfig,
+  provideClientModules,
+  provideLoadMap,
+  provideMmorpg,
+  RpgClientEngine,
+  RpgGui,
+  startGame,
+  WebSocketToken,
+  withMobile,
+} from "@rpgjs/client";
+import { Animation, Direction } from "@rpgjs/common";
+import {
+  allLayers,
+  exitsOf,
+  frontDoors,
+  fromMiddle,
+  gridOf,
+  type Box,
+  MIDDLE_ABOVE_FEET,
+  type Point,
+  soundMapOf,
+  standsIn,
+  areaCalled,
+  TILE,
+  toMiddle,
+  type PropChange,
+  propWallsOf,
+  squareAside,
+  wallsOf,
+  cellOf,
+  middleOf,
+} from "../world/room";
+import {
+  FIGURES_PATH,
+  LIT_EVENT,
+  LURK_EVENT,
+  type LurkNews,
+} from "../../../packages/api/src/chat/rp-lurk-view";
+import { parseNoise } from "../shared/sounds";
+import { type Doorway, inPixels } from "../world/doors";
+import { type Facing, facingOf } from "../world/facing";
+import { quicken, WALK } from "../world/pace";
+import { loadAgain, placeBefore } from "./again";
+import Anchor from "./anchor.ce";
+import { drawRoom, readRoom } from "./draw";
+import { hearingIn } from "./hearing";
+import { EMOTES } from "../world/emotes";
+import { propEditor } from "./editor";
+import { emoteRow } from "./emotes";
+import { HOMES_CHANGED, homesHere } from "./homes";
+import { fallenHere } from "./fallen";
+import { indoorDoors } from "./indoor-doors";
+import Room from "./room.ce";
+import { roomLight } from "./room-light";
+import { OVER_DARK, roomDark } from "./dark";
+import { leading } from "./leading";
+import { lanternButton } from "./lantern";
+import { look } from "./look";
+import { roomTracks } from "./tracks";
+import { controller } from "./controller";
+import { LANTERN, PITCH_DARK_VARIABLE } from "../shared/dark";
+import { isWet } from "../shared/weather";
+import { townMoves } from "./moves";
+import { hasWheels } from "../../../packages/api/src/chat/rp-moves";
+import { type Person, startScripts } from "./scripts";
+import { cameraSwitch } from "./camera";
+import { roomCurtain, whenDrawn } from "./curtain";
+import { floatingCameras } from "./floating";
+import { accountOf, isBlocked, isNpc, microphone } from "./people";
+import {
+  bodyOf,
+  LOOK_MS,
+  lookAsUsual,
+  lookAt,
+  onMap,
+  showBubble,
+  showBusy,
+  showEmote,
+  showPerson,
+  showStill,
+  showWhole,
+  showCamera,
+  showTalking,
+  whoIsAt,
+} from "./screen";
+import { seatsHere } from "./seats";
+import { settingsScreen } from "./settings";
+import { settle } from "./settle";
+import { type NamedBox, roomSounds } from "./sounds";
+import { stageVoice } from "./stage";
+import { walkSteadily } from "./steady";
+import { touchStick } from "./stick";
+import type { Busy } from "../server/busy";
+import type { DragNote } from "../server/fallen";
+import type { VoicePass } from "../server/voice-server";
+import { NORMAL, voices } from "./voice";
+import { placing } from "./placing";
+import { reached } from "../world/reach";
+import { SEATED, type Seat, type Seated } from "../world/seats";
+import { walking } from "./walk";
+import { watchedGround } from "./watched";
+import { roomWeather } from "./weather";
+import { weatherSound } from "./weather-sound";
+
+/** As the server wrote it into the page. */
+const SITE_NAME = document.title;
+const PERSON = "person:";
+/** What somebody shows the others while they sit. */
+const SITS = "sits";
+/** The figures our server draws: a row for each way they face, a step to each side of standing. */
+const ROWS: Record<string, number> = {
+  [Direction.Down]: 0,
+  [Direction.Left]: 1,
+  [Direction.Right]: 2,
+  [Direction.Up]: 3,
+};
+const STANDING = 1;
+const STRIDE = [0, 1, 2, 1];
+const STEP = 8;
+/** The live game's keys: arrows, WASD, and ZQSD for French keyboards. */
+const KEYS = {
+  up: ["up", "w", "z"],
+  left: ["left", "a", "q"],
+  down: ["down", "s"],
+  right: ["right", "d"],
+  // Shift runs, and there is no dashing here.
+  dash: [],
+};
+/** Anything longer or further than this was no tap. */
+const TAP_MS = 250;
+const TAP_PX = 10;
+/** A page over the game that grows by a line at a time is only looked at once it is done. */
+const PAGE_RESTS_MS = 250;
+/** Where RPG-JS draws the stick on a phone: its middle, from the bottom right corner. */
+const STICK = { right: 126, bottom: 103, radius: 62 };
+const stick = touchStick();
+const TOUCH_STICK = {
+  id: "touch-stick",
+  joystick: { outerColor: look("panel"), innerColor: look("action"), ...stick.hears },
+  buttons: { action: false, back: false, dash: false },
+};
+/**
+ * Further than this from where the server has them, they are put right. It is as far as somebody who
+ * ran glides on after their last step: the server only tells of that once they stand.
+ */
+const CORRECTED_PX = 30;
+/** Whoever walks without a key held stands again this long after the last step, once they are still. */
+const STANDS_MS = 160;
+/** An id nobody has, so that the view follows nobody. */
+const NOBODY = "-";
+
+/** What the server gives whoever it lets into a room. */
+export interface Entrance {
+  ticket: string;
+  id: string;
+  room: string;
+  wamUrl: string;
+  roomName: string;
+  name: string;
+  uuid: string;
+  picture: string;
+  /** Where our own screens are. */
+  pagesUrl: string;
+  tags: string[];
+  token: string;
+  iceServers: RTCIceServer[];
+  voicePass?: VoicePass;
+  /** They wake up here, so the picture comes slowly. */
+  wakesUp?: boolean;
+}
+
+/** A figure nobody has seen yet is still being drawn when it is first asked for. */
+async function drawn(picture: string): Promise<void> {
+  for (const wait of [0, 500, 1500, 4000]) {
+    await new Promise((go) => setTimeout(go, wait));
+    if (
+      await fetch(picture, { cache: "reload" }).then(
+        ({ ok }) => ok,
+        () => false,
+      )
+    )
+      return;
+  }
+}
+
+/** The creatures out of the books: eight steps after the one standing, on sheets our app keeps. */
+const CREATURE_ROWS: Record<string, number> = {
+  [Direction.Down]: 2,
+  [Direction.Left]: 1,
+  [Direction.Right]: 3,
+  [Direction.Up]: 0,
+};
+const CREATURE_STRIDE = [1, 2, 3, 4, 5, 6, 7, 8];
+const isCreature = (picture: string): boolean => picture.startsWith(`${FIGURES_PATH}/`);
+
+const spritesheetResolver = (pagesUrl: () => string) => async (id: string) => {
+  if (!id.startsWith(PERSON)) return undefined;
+  const picture = id.slice(PERSON.length);
+  const isWide = isCreature(picture);
+  if (!isWide) await drawn(picture);
+  const [rows, standing, stride, step] = isWide
+    ? ([CREATURE_ROWS, 0, CREATURE_STRIDE, STEP / 2] as const)
+    : ([ROWS, STANDING, STRIDE, STEP] as const);
+  return {
+    id,
+    image: isWide ? `${pagesUrl()}${picture}` : picture,
+    width: isWide ? 576 : 192,
+    height: 256,
+    framesWidth: isWide ? 9 : 3,
+    framesHeight: 4,
+    textures: {
+      [Animation.Stand]: {
+        animations: ({ direction }: any) => [
+          [{ time: 0, frameX: standing, frameY: rows[direction] }],
+        ],
+      },
+      [Animation.Walk]: {
+        animations: ({ direction }: any) => [
+          [
+            ...stride.map((frameX, i) => ({ time: i * step, frameX, frameY: rows[direction] })),
+            { time: stride.length * step },
+          ],
+        ],
+      },
+    },
+  };
+};
+
+/** Asks to be let into a room. Leaves the page when they have to sign in or belong elsewhere. */
+export async function askIn(room: string, ticket?: string): Promise<Entrance | undefined> {
+  const answer = await fetch("/enter", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ room, ticket }),
+  });
+  const said = await answer.json();
+  if (said.ticket) return said;
+  if (said.refused) throw new Refused(said.refused, said.title);
+  location.href =
+    said.goTo ?? `/login-screen?playUri=${encodeURIComponent(new URL(room, location.href).href)}`;
+  return undefined;
+}
+export class Refused extends Error {
+  constructor(
+    message: string,
+    readonly title = "You can't go in",
+  ) {
+    super(message);
+  }
+}
+
+interface Told {
+  moved(door: Doorway): void;
+  remembered(name: string): unknown;
+}
+async function prepare(entrance: Entrance, { moved, remembered }: Told) {
+  const { wam, map, mapUrl, book } = await readRoom(entrance.wamUrl);
+  const { props } = book;
+  const drawn = await drawRoom(map, mapUrl, wam, book);
+  let grid = gridOf(map, wam, props);
+  const fronts = frontDoors(map, wam);
+  const doors = indoorDoors({
+    map,
+    wam,
+    drawn,
+    grid,
+    sound: soundMapOf(map, wam, props),
+    moved,
+  });
+  /** Every place with a name: drawn by staff, or in the map file. */
+  const named = [
+    ...wam.areas,
+    ...[...allLayers(map.layers)].flatMap(([, { objects }]) => objects ?? []),
+  ] as NamedBox[];
+  const weather = roomWeather(map, drawn, remembered, named);
+  return {
+    entrance,
+    /** What stops people, with these doors shut. */
+    gridWith: (shut: Box[]) =>
+      grid.map((line, row) =>
+        line.map((solid, column) =>
+          solid ||
+          shut.some(
+            ({ x, y, width, height }) =>
+              x < (column + 1) * TILE &&
+              x + width > column * TILE &&
+              y < (row + 1) * TILE &&
+              y + height > row * TILE,
+          )
+            ? 1
+            : 0,
+        ),
+      ),
+    wam,
+    map,
+    mapUrl,
+    drawn,
+    book,
+    light: roomLight(map, drawn, remembered, weather),
+    tracks: roomTracks(drawn),
+    dark: roomDark(entrance.id, drawn, () => doors.sound()),
+    weather,
+    named,
+    fronts,
+    exits: exitsOf(wam, entrance.room, fronts),
+    walls: wallsOf(map),
+    propWalls: () => propWallsOf(map, wam, props),
+    async changeProps(change: PropChange): Promise<void> {
+      await drawn.changeProps(change);
+      grid = gridOf(map, wam, props);
+      doors.placeAgain(grid, soundMapOf(map, wam, props));
+    },
+    doors,
+  };
+}
+type Prepared = Awaited<ReturnType<typeof prepare>>;
+
+/** Resolves once they stand in the room. */
+export async function play(
+  first: Entrance,
+  /** With a reason when staff removed them. */
+  lost: (room: string, at: Point, removed?: string) => void,
+): Promise<void> {
+  const told: Told = {
+    moved: ({ sound, open, opening }) =>
+      void sounds.door(sound, open ? "open" : "shut", inPixels(opening)),
+    remembered: (name) => scripts.remembered(name),
+  };
+  let here: Prepared = await prepare(first, told);
+  let ticket = first.ticket;
+  const curtain = roomCurtain(document.getElementById("curtain")!);
+  let isMoving = false;
+  let isInside = false;
+  let stoodAt: Point = { x: 0, y: 0 };
+  let shutDoors: Box[] = [];
+
+  /** On the way in they stand nowhere yet: then they come back by the door. */
+  const disconnected = () => lost(isInside ? here.entrance.room : "", stoodAt);
+  await startGame({
+    providers: [
+      provideLoadMap((id) => {
+        if (id !== here.entrance.id) throw new Error(`Not on the way to ${id}`);
+        return {
+          id,
+          component: Room,
+          width: here.map.width * TILE,
+          height: here.map.height * TILE,
+          hitboxes: here.walls,
+          data: { ground: here.drawn.ground, standing: here.drawn.standing },
+        };
+      }),
+      provideClientGlobalConfig({
+        keyboardControls: KEYS,
+        diagonalMovement: true,
+        prediction: { correctionThreshold: CORRECTED_PX },
+        // Others are drawn walking to where they are in as long as the next news takes, and no longer.
+        remoteSmoothing: { factor: 1 },
+      } as any),
+      provideClientModules([
+        {
+          engine: { onConnectError: disconnected },
+          spritesheetResolver: spritesheetResolver(() => here.entrance.pagesUrl),
+          sprite: { componentsInFront: [Anchor] },
+          // Each time RPG-JS loads a room's walls it forgets everything else that is solid there.
+          sceneMap: {
+            onPhysicsInit(scene: typeof engine.sceneMap) {
+              scene.replaceStreamedStaticHitboxes("props", here.propWalls());
+              scene.replaceStreamedStaticHitboxes("doors", shutDoors);
+            },
+          },
+        } as any,
+        withMobile(TOUCH_STICK),
+      ]),
+      // Each tab is its own visit. The ticket opens the socket of the room they were let into.
+      provideMmorpg({
+        connectionIdScope: "ephemeral",
+        // Left alone it asks for wss anywhere but on localhost itself, and play.*.localhost is http.
+        socketOptions: { protocol: location.protocol === "https:" ? "wss" : "ws" },
+        query: () => ({ ticket }),
+        onConnectionClosed: disconnected,
+      }),
+    ] as any,
+  });
+  const engine: any = inject(RpgClientEngine);
+  walkSteadily(engine);
+  const screens: RpgGui = inject(RpgGui);
+  const socket: any = inject(WebSocketToken);
+  /** Players, and the NPCs among them. */
+  const people = () =>
+    Object.entries<any>({ ...engine.sceneMap.players(), ...engine.sceneMap.events() });
+  const feet = (): Point | undefined => {
+    const me = engine.sceneMap.players()[engine.playerIdSignal()];
+    return me && { x: me.x(), y: me.y() };
+  };
+
+  const settling = settle({
+    lastStep: () => (engine as any).prediction?.frameCounter ?? 0,
+    at: () => (engine.sceneMap.getCurrentPlayer()?.canMove ? feet() : undefined),
+    put(spot) {
+      const before = feet();
+      engine.applyAuthoritativeState(spot);
+      const now = feet();
+      if (!before || !now) return;
+      const shift = { x: now.x - before.x, y: now.y - before.y };
+      seats.shifted(shift);
+      moves.shifted(shift);
+      here.tracks.shifted(engine.playerIdSignal()!, shift);
+    },
+    furthest: CORRECTED_PX,
+    nextPicture: (go) => void requestAnimationFrame(go),
+  });
+  socket.on("stands", settling.stands);
+
+  /** Puts their feet there, whatever steps were still on the way. */
+  const put = (spot: Point) => {
+    settling.forget();
+    engine.interruptCurrentPlayerMovement();
+    engine.applyAuthoritativeState(spot);
+    socket.emit("teleport", spot);
+  };
+  const moves = townMoves({
+    me: () => engine.playerIdSignal(),
+    send: (value) => socket.emit("show", { name: SITS, value }),
+    around: () => here.drawn,
+  });
+  const lantern = lanternButton((isLit) => {
+    socket.emit("show", { name: LANTERN, value: isLit });
+    if (isLit) scripts.event({ name: LIT_EVENT, data: {}, from: String(engine.playerIdSignal()) });
+  });
+  /** Whoever uses Stealth to get past something, by our own server's ids. */
+  let hiding: readonly string[] = [];
+  let moving: number | undefined;
+  const pagesMoved = () => {
+    clearTimeout(moving);
+    moving = window.setTimeout(() => showStill(scripts.screen.free()), PAGE_RESTS_MS);
+  };
+  addEventListener("resize", pagesMoved);
+  const scripts = startScripts({
+    position: () => toMiddle(feet() ?? { x: 0, y: 0 }),
+    picture: () => here.entrance.picture,
+    teleport: (to) => put(fromMiddle(to)),
+    walk: (to, speed) => legs.to(to, speed),
+    slow: (pace) => legs.slow(pace),
+    sky: () => {
+      const { sky: tint, lamps } = here.light.state();
+      return { tint, lamps, weather: here.weather.showing() };
+    },
+    pointTo: (to) => {
+      if (!isInside) return;
+      const cell = to && ([Math.floor(to.x / TILE), Math.floor(to.y / TILE)] as [number, number]);
+      way.show(here.drawn.ground, { eyes: [], hiding: [], goal: cell });
+    },
+    lead(to) {
+      lead.to(to);
+      // On a phone the panel lies over the map they are to walk on.
+      if (to) scripts.screen.showMap();
+    },
+    leadsTo: () => lead.now(),
+    follow: (id) => void (held.byDragger || legs.follow(id)),
+    look(at, isSmooth) {
+      engine.setCameraFollow(at ? NOBODY : null, isSmooth && { time: LOOK_MS });
+      const { width, height } = at ?? {};
+      if (!at) lookAsUsual();
+      else if (!width || !height) lookAt(at, isSmooth, scripts.screen.free);
+      else {
+        const [x, y] = [at.x - width / 2, at.y - height / 2];
+        showWhole({ x, y, width, height }, scripts.screen.free());
+      }
+    },
+    pagesMoved,
+    pressToWalk: (on) => (mayPress = on),
+    holdStill: (on) => holdStill({ byScript: on }),
+    noise(value) {
+      const asked = parseNoise(value);
+      const area = asked && here.named.find(({ name }) => name === asked.area);
+      if (area) void sounds.door(asked.sound, asked.noise, area);
+    },
+    send: (message, data) => socket.emit(message, data),
+    go,
+    places: () =>
+      Object.fromEntries(people().map(([id, one]) => [id, toMiddle({ x: one.x(), y: one.y() })])),
+    hideBodies: (ids) => moves.fight(ids),
+    offerFor: (id) => fallen.offerFor(id),
+    choose: (look) => places.choose(look),
+  });
+  const held = { byScript: false, byDragger: false, byPlacing: false, byDoor: false };
+  function holdStill(change: Partial<typeof held>): void {
+    Object.assign(held, change);
+    engine.stopProcessingInput = Object.values(held).some(Boolean);
+  }
+  const places = placing({
+    me: () => middle(),
+    reached: (at) => {
+      const me = middle();
+      return me ? reached(here.doors.sound(), me, at) : "far";
+    },
+    holdStill(on) {
+      if (on) legs.stop();
+      holdStill({ byPlacing: on });
+    },
+  });
+  const fallen = fallenHere({
+    me: () => engine.playerIdSignal(),
+    nameOf: (id) => scripts.people().find((one) => one.id === id)?.name ?? "them",
+    screen: scripts.screen,
+    send: (message, data) => socket.emit(message, data),
+    drags: (on) => legs.drag(on),
+    held(on) {
+      if (on) legs.stop();
+      holdStill({ byDragger: on });
+    },
+    put: (at) => engine.applyAuthoritativeState(at),
+    come: async (url) => {
+      await go(url, true);
+      return isMoving;
+    },
+  });
+  socket.on("fallen", fallen.lie);
+  let busy: Busy = {};
+  socket.on("busy", (now: Busy) => (busy = now));
+  socket.on("pulled", fallen.pulled);
+  socket.on("drag", (note: DragNote) => void fallen.told(note));
+
+  let toldSitting = (_isSitting: boolean) => {};
+  const seats = seatsHere({
+    me: () => String(engine.playerIdSignal()),
+    feet: () => (isInside ? feet() : undefined),
+    looks: () => engine.sceneMap.players()[engine.playerIdSignal()]?.direction() ?? "down",
+    picture: () => here.entrance.picture,
+    isHeld: () =>
+      engine.stopProcessingInput || moves.isFight() || fallen.isDown(engine.playerIdSignal()),
+    send: (seat) => socket.emit("sit", seat),
+    walk: ({ column, row }) => legs.beside([column, row]),
+    screen: scripts.screen,
+    changed(isSitting) {
+      if (isSitting) {
+        legs.stop();
+        moves.sit(false);
+      }
+      toldSitting(isSitting || moves.isSitting());
+    },
+  });
+
+  /** Whoever is dragged along isn't told when the door is shut to them: who drags them is. */
+  async function go(url: string, isDragged = false): Promise<void> {
+    const to = new URL(url, here.entrance.room);
+    if (to.origin !== location.origin) return void (location.href = to.href);
+    if (isMoving) return;
+    isMoving = true;
+    try {
+      const entrance = await askIn(to.pathname + to.hash, ticket);
+      if (!entrance) return;
+      // They are let in. From here on they see nothing of the way, and don't walk on in the dark.
+      legs.stop();
+      holdStill({ byDoor: true });
+      const [next] = await Promise.all([prepare(entrance, told), curtain.close()]);
+      sounds.leave();
+      shutDoors = [];
+      scripts.leaveRoom();
+      moves.leave();
+      seats.leave();
+      fallen.leave();
+      busy = {};
+      lantern.leave();
+      editor.leave();
+      places.leave();
+      homes.leave();
+      watched.clear();
+      way.clear();
+      lead.leave();
+      isInside = false;
+      here = next;
+      voice.enter(entrance.voicePass);
+      ticket = entrance.ticket;
+      history.pushState(null, "", new URL(entrance.room).pathname);
+      socket.emit("go", ticket);
+    } catch (error) {
+      isMoving = false;
+      holdStill({ byDoor: false });
+      void curtain.open();
+      if (!(error instanceof Refused)) console.error(error);
+      if (isDragged) return;
+      scripts.screen.tell(
+        error instanceof Refused ? error.title : "The door won't open",
+        error instanceof Refused
+          ? error.message
+          : "Something went wrong on the way. Try again in a moment.",
+      );
+    }
+  }
+  // The server stops people at shut doors. Knowing where, our own steps stop there at once.
+  socket.on("doors", (shut: Box[]) => {
+    shutDoors = shut;
+    engine.sceneMap.replaceStreamedStaticHitboxes("doors", shut);
+  });
+  const layProps = () => engine.sceneMap.replaceStreamedStaticHitboxes("props", here.propWalls());
+  let propsLaid = Promise.resolve();
+  socket.on("props", (change: PropChange) => {
+    propsLaid = propsLaid
+      .then(async () => {
+        const there = here;
+        if (change.room !== there.entrance.id) return;
+        const before = there.gridWith([]);
+        await there.changeProps(change);
+        if (here !== there || !isInside) return;
+        layProps();
+        stepAside(before);
+        editor.look();
+      })
+      .catch((error) => console.error("Could not change the props", error));
+  });
+  /** Something solid was put down right on them. */
+  function stepAside(before: number[][]): void {
+    const at = middle();
+    if (!at) return;
+    const [now, cell] = [here.gridWith([]), cellOf(at)];
+    const isUnder = (grid: number[][]) => grid[cell[1]]?.[cell[0]] === 1;
+    const free = isUnder(now) && !isUnder(before) && squareAside(before, now, cell);
+    if (free) put(fromMiddle(middleOf(free)));
+  }
+  socket.on("seats", seats.changed);
+  addEventListener("popstate", () => location.reload());
+
+  const arrived = Promise.withResolvers<void>();
+  socket.on(
+    "room",
+    ({
+      people,
+      remembered,
+      seats: free,
+    }: {
+      people: Person[];
+      remembered: Record<string, unknown>;
+      seats: Seat[];
+    }) => {
+      const { entrance, wam, map, mapUrl, drawn, doors } = here;
+      const { name, uuid, tags, token } = entrance;
+      document.title = `${entrance.roomName} · ${SITE_NAME}`;
+      isMoving = false;
+      isInside = true;
+      holdStill({ byDoor: false });
+      layProps();
+      standingIn = undefined;
+      scripts.enterRoom({
+        me: { id: engine.playerIdSignal(), uuid, name, tags, token },
+        url: entrance.room,
+        pagesUrl: entrance.pagesUrl,
+        mapUrl,
+        map,
+        wam,
+        drawn,
+        doors,
+        people,
+        remembered,
+      });
+      seats.enter(free, people);
+      editor.enter({
+        wam,
+        book: here.book,
+        placed: drawn.placed,
+        width: map.width * TILE,
+        height: map.height * TILE,
+        uuid,
+        tags,
+        token,
+      });
+      homes.enter({ wam, token, pagesUrl: entrance.pagesUrl });
+      // At once, or a dark room shows bright for a moment.
+      lookAround();
+      legs.arrive();
+      const isDrawn = whenDrawn(() => !!bodyOf(engine.playerIdSignal()));
+      void curtain.open(isDrawn);
+      void isDrawn.then(arrived.resolve);
+      const before = placeBefore(entrance.room);
+      if (!before) return;
+      const { x, y } = toMiddle(before);
+      const isSolid = here.gridWith([])[Math.floor(y / TILE)]?.[Math.floor(x / TILE)];
+      // Something may stand there since the map changed: then they stay at the way in.
+      if (!isSolid) put(before);
+    },
+  );
+  const middle = () => {
+    const at = isInside && feet();
+    return at ? toMiddle(at) : undefined;
+  };
+  const lookAround = () => {
+    if (!isInside) return;
+    here.weather.look(middle(), here.light.darkness());
+    here.light.look();
+  };
+  // Their own keys and stick come first: they end a walk of the figure's own.
+  const process = engine.processInput.bind(engine);
+  engine.processInput = (input: unknown) => {
+    if (!engine.stopProcessingInput) legs.stop();
+    return process(input);
+  };
+  let faces: Facing | undefined;
+  const towards = (vector: Point) => {
+    const direction = (faces = facingOf(vector, faces));
+    return { input: { type: "move", direction, vector } };
+  };
+  /**
+   * RPG-JS counts somebody as walking while a key is held. Without one, their figure takes its first
+   * step over and over, once for each picture, and seems to glide.
+   */
+  let stands: ReturnType<typeof setTimeout> | undefined;
+  const moveLegs = () => {
+    const me = engine.sceneMap.getCurrentPlayer();
+    if (!me?.canMove) return;
+    if (!me.animationPlayback()) me.animationPlayback.set({ name: Animation.Walk });
+    clearTimeout(stands);
+    stands = setTimeout(() => me.animationPlayback.set(null), STANDS_MS);
+  };
+  stick.walks((way) => {
+    if (!isInside || engine.stopProcessingInput) return;
+    moveLegs();
+    void engine.processInput(towards(way));
+  });
+  const legs = walking({
+    at: middle,
+    grid: () => here.gridWith(shutDoors),
+    placeOf: (id) => scripts.places()[id],
+    put: (to) => put(fromMiddle(to)),
+    setPace(pace) {
+      const me = engine.sceneMap.players()[engine.playerIdSignal()];
+      // At once here too, or our own steps run ahead of the server's.
+      if (me) me.speed = WALK * pace;
+      quicken(engine.sceneMap.getBody(engine.playerIdSignal()));
+      socket.emit("pace", pace);
+    },
+    step(way) {
+      // A script walks people who may not walk themselves.
+      const isHeld = engine.stopProcessingInput;
+      engine.stopProcessingInput = false;
+      moveLegs();
+      void process(towards(way));
+      engine.stopProcessingInput = isHeld;
+    },
+  });
+  for (const [type, on] of [
+    ["keydown", true],
+    ["keyup", false],
+  ] as const) {
+    addEventListener(type, ({ key }) => key === "Shift" && legs.run(on));
+  }
+  addEventListener("blur", () => legs.run(false));
+  controller({
+    run: legs.run,
+    act: () => scripts.screen.act(),
+    back: () => document.querySelector<HTMLDialogElement>("dialog[open]")?.requestClose(),
+    isBusy: () => document.querySelector("dialog[open]") !== null,
+    ready: () =>
+      scripts.screen.openBanner({
+        text: "Controller ready. The stick walks. Of the four buttons, hold the left one to run, press the bottom one to open doors and talk.",
+        timeToClose: 8000,
+      }),
+  });
+  const hearing = hearingIn({
+    walls: () => here.doors.sound(),
+    muffler: (door) => here.doors.muffler(door),
+  });
+  const sounds = roomSounds({
+    me: middle,
+    areas: () => here.named,
+    burning: () => here.light.burning(),
+    hearing,
+    token: () => here.entrance.token,
+  });
+  settingsScreen(
+    () => again(),
+    () => camera.again(),
+    () => here.entrance.pagesUrl,
+  );
+  const editor = propEditor({ me: middle, changed: () => socket.emit("props") });
+  const homes = homesHere({
+    feet: () => (isInside ? feet() : undefined),
+    screen: scripts.screen,
+    tell: () => socket.emit("event", { name: HOMES_CHANGED, data: {} }),
+    mayFurnish: editor.mayFurnish,
+    furnish: editor.furnish,
+  });
+  emoteRow((which) => socket.emit("emote", which), {
+    change() {
+      const chair = seats.ahead();
+      if (seats.seatOf(engine.playerIdSignal())) seats.getUp();
+      else if (chair && !moves.isSitting()) seats.sit(chair);
+      else moves.sit(!moves.isSitting());
+    },
+    isOffered: () =>
+      moves.isSitting() ||
+      !!seats.seatOf(engine.playerIdSignal()) ||
+      !!seats.ahead() ||
+      !hasWheels(here.entrance.picture),
+    told(tell) {
+      toldSitting = tell;
+      moves.onSit(tell);
+    },
+  });
+  const voice = voices({
+    me: () => {
+      const at = middle();
+      return at && { id: engine.playerIdSignal(), uuid: here.entrance.uuid, state: {}, ...at };
+    },
+    others: () => {
+      const places = isInside ? scripts.places() : {};
+      return scripts.people().flatMap((one) => {
+        const at = places[one.id];
+        return at && !isNpc(one.uuid)
+          ? [{ id: one.id, uuid: one.uuid, state: one.state, ...at }]
+          : [];
+      });
+    },
+    hearing,
+    fromStage: stageVoice(
+      {
+        areaCalled: (name) => areaCalled(name, here.map, here.wam),
+        remembered: scripts.remembered,
+        hearing,
+      },
+      NORMAL,
+    ),
+    together: () => scripts.together(),
+    iceServers: () => here.entrance.iceServers,
+    isBlocked,
+    send: (to, data) => socket.emit("call", { to, data }),
+    talking: showTalking,
+    show: (id, video) => showCamera(id, video, id === engine.playerIdSignal()),
+  });
+  voice.enter(here.entrance.voicePass);
+  socket.on("call", ({ from, data }: any) => voice.take(from, data));
+  const { mute, again } = microphone(voice.speak, scripts.screen.tell);
+  socket.on("mute", mute);
+  const camera = cameraSwitch(voice.film, scripts.screen.tell);
+  floatingCameras();
+  // Not by itself: it would cut them off in the middle of a sentence or a fight.
+  socket.on("changed", () =>
+    scripts.screen.offer("changed", "This place has changed. See it now", () =>
+      curtain.close().then(() => loadAgain(here.entrance.room, stoodAt)),
+    ),
+  );
+  socket.on("removed", (message: string) => {
+    lost(here.entrance.room, stoodAt, message);
+  });
+  Object.assign(window, { voiceLevels: voice.levels, soundLevels: sounds.levels });
+
+  let mayPress = true;
+  let pressed: PointerEvent | undefined;
+  const walkTo = (x: number, y: number) => {
+    const spot = onMap(x, y);
+    const canWalk = mayPress && isInside && !engine.stopProcessingInput;
+    // The spot is on the ground, and a figure's middle is above it.
+    if (!spot || !canWalk) return;
+    const [column, row] = [Math.floor(spot.x / TILE), Math.floor(spot.y / TILE)];
+    const isDoor = here.fronts.some(
+      ({ x, y, width }) =>
+        row === Math.round(y / TILE) &&
+        column >= Math.round(x / TILE) &&
+        column < Math.round((x + width) / TILE),
+    );
+    legs.near({ x: spot.x, y: spot.y - MIDDLE_ABOVE_FEET }, isDoor);
+  };
+  const ground = document.getElementById("rpg")!;
+  ground.addEventListener("pointerdown", (event) => (pressed = event), true);
+  // On a fight's board people move by pressing squares, and the stick would lie over some.
+  let hasStick = true;
+  const showStick = (isShown: boolean) => {
+    if (isShown === hasStick) return;
+    hasStick = isShown;
+    if (isShown) screens.display(TOUCH_STICK.id, TOUCH_STICK);
+    else {
+      stick.letGo();
+      screens.hide(TOUCH_STICK.id);
+    }
+  };
+  const isOnStick = (x: number, y: number) =>
+    hasStick &&
+    Math.hypot(innerWidth - STICK.right - x, innerHeight - STICK.bottom - y) < STICK.radius;
+  ground.addEventListener("click", ({ clientX, clientY, timeStamp }) => {
+    if (places.press(clientX, clientY)) return;
+    const isTouch = pressed?.pointerType === "touch";
+    const isForStick = isTouch && isOnStick(clientX, clientY);
+    if (!isForStick && editor.press(clientX, clientY, isTouch)) return;
+    const id = whoIsAt(clientX, clientY, engine.playerIdSignal());
+    if (id) return scripts.press(id, new DOMPoint(clientX, clientY));
+    if (!pressed || isForStick) return;
+    if (Math.hypot(clientX - pressed.clientX, clientY - pressed.clientY) > TAP_PX) return;
+    if (isTouch && timeStamp - pressed.timeStamp > TAP_MS) return;
+    const spot = mayPress && isInside && onMap(clientX, clientY);
+    if (spot && seats.press(spot)) return;
+    if (isTouch) walkTo(clientX, clientY);
+  });
+  ground.addEventListener("contextmenu", (event) => {
+    event.preventDefault();
+    if (pressed?.pointerType === "mouse") walkTo(event.clientX, event.clientY);
+  });
+  const me = () => {
+    const at = isInside && feet();
+    return at ? toMiddle(at) : undefined;
+  };
+  /** Neither in the dark nor off the edge of the screen. */
+  const canSee = ([column, row]: readonly [number, number]) => {
+    const spot = { x: (column + 0.5) * TILE, y: row * TILE };
+    const [from, to] = [onMap(0, 0), onMap(innerWidth, innerHeight)];
+    const isOnScreen =
+      !from || !to || (spot.x > from.x && spot.x < to.x && spot.y > from.y && spot.y < to.y);
+    return isOnScreen && !here.dark.hides(spot);
+  };
+  const watched = watchedGround(me, canSee);
+  /** To what a page says is next. It says so for as long as it is. */
+  const way = watchedGround(me, undefined, 30_000);
+  const lead = leading({
+    me,
+    here: () => ({
+      ground: here.drawn.ground,
+      wamUrl: here.entrance.wamUrl,
+      exits: here.exits,
+      grid: here.gridWith(shutDoors),
+    }),
+    isLed: () => way.isGoalShown() || watched.isGoalShown(),
+    changed: scripts.leadChanged,
+  });
+  socket.on("came", scripts.came);
+  socket.on("left", ({ id }: { id: string }) => {
+    seats.left(id);
+    scripts.left(id);
+  });
+  socket.on("shows", (note: Parameters<typeof scripts.shows>[0]) => {
+    if (note.name === SEATED) seats.told(note.id, note.value as Seated | null);
+    scripts.shows(note);
+  });
+  socket.on("remembers", scripts.remembers);
+  socket.on("event", (note: Parameters<typeof scripts.event>[0]) => {
+    scripts.event(note);
+    if (note.name === HOMES_CHANGED) homes.changed();
+    if (note.name === LURK_EVENT && isInside) {
+      // Nobody could keep off ground they can't see.
+      const over = here.dark.isOn() ? { stand: here.drawn.stand, zIndex: OVER_DARK } : undefined;
+      const news = note.data as LurkNews;
+      const { uuid } = here.entrance;
+      if (news.hiding.includes(uuid) && !hiding.includes(uuid)) lantern.putOut();
+      hiding = news.hiding;
+      watched.show(here.drawn.ground, news, over);
+    }
+  });
+  socket.on("emoted", ({ id, which }: any) => {
+    showEmote(id, EMOTES[which] ?? "");
+    moves.gesture(id, which);
+  });
+  socket.on("said", ({ id, text, kind, ms }: any) => showBubble(id, text, kind, ms));
+
+  // A door opens when somebody steps into it, not when they arrive standing in one.
+  let standingIn: string | undefined;
+  const watchDoors = () => {
+    requestAnimationFrame(watchDoors);
+    const at = isInside && !isMoving && feet();
+    if (!at) return;
+    stoodAt = at;
+    here.doors.look(toMiddle(at), editor.seesAll());
+    const states = new Map(scripts.people().map(({ id, state }) => [id, state]));
+    const players = new Set(scripts.people().flatMap(({ id, uuid }) => (isNpc(uuid) ? [] : [id])));
+    const uuids = new Map(scripts.people().map(({ id, uuid }) => [id, uuid]));
+    const mine = engine.playerIdSignal();
+    here.dark.look({
+      isDark: scripts.remembered(PITCH_DARK_VARIABLE) === true,
+      people: people()
+        .filter(([id]) => id === mine || players.has(id))
+        .map(([id, one]) => ({
+          id,
+          ...toMiddle({ x: one.x(), y: one.y() }),
+          hasLantern: id === mine ? lantern.isLit() : states.get(id)?.[LANTERN] === true,
+          isHiding: hiding.includes(uuids.get(id) ?? ""),
+        })),
+      lamps: here.light.pools(),
+      isThin: here.entrance.tags.includes("lightkeeper") || moves.isFight(),
+    });
+    lantern.look(here.dark.isOn());
+    watched.look();
+    const walkers = new Map<string, Point>();
+    const inSight = new Set<string>();
+    const pictures = new Map(
+      people().map(([id, one]) => [id, String(one.graphics()[0] ?? "").slice(PERSON.length)]),
+    );
+    for (const [id, one] of people()) {
+      const spot = toMiddle({ x: one.x(), y: one.y() });
+      const isSeen = id === mine || (!here.doors.hides(spot) && !here.dark.hides(spot));
+      if (id !== mine) showPerson(id, isSeen);
+      if (isSeen) inSight.add(id);
+      showBusy(id, busy[accountOf(id === mine ? here.entrance.uuid : (uuids.get(id) ?? ""))]);
+      // Whoever hides, or fights on the board, must not be given away by their feet.
+      if (isSeen && !fallen.isDown(id) && !moves.isBoarded(id))
+        walkers.set(id, { x: spot.x, y: spot.y + MIDDLE_ABOVE_FEET });
+    }
+    here.tracks.look(
+      walkers,
+      here.weather.showing().some(([kind]) => isWet(kind)),
+      (id) => hasWheels(pictures.get(id) ?? ""),
+    );
+    moves.look(
+      people().map(([id, one]) => ({
+        id,
+        picture: pictures.get(id)!,
+        facing: ROWS[one.direction()] ?? 0,
+        at: { x: one.x(), y: one.y() },
+        sits: states.get(id)?.[SITS] === true,
+        seat: seats.seatOf(id),
+        isSeen: inSight.has(id),
+        isDown: fallen.isDown(id),
+      })),
+    );
+    document.body.classList.toggle("fighting", moves.isFight());
+    showStick(!moves.isBoarded(mine));
+    const faces = engine.sceneMap.players()[mine]?.direction();
+    const door =
+      here.exits.find((exit) => standsIn(at, exit) && (!exit.isFront || faces === Direction.Up))
+        ?.to ?? "";
+    const before = standingIn;
+    standingIn = door;
+    if (door && before === "" && !held.byDragger) void go(door);
+  };
+  watchDoors();
+  setInterval(lookAround, 100);
+  const heard = weatherSound();
+  setInterval(() => {
+    const { showing, isOutdoors, isUnderRoof } = here.weather;
+    heard.look(isInside ? showing() : [], !isOutdoors || isUnderRoof());
+  }, 200);
+  setInterval(sounds.look, 200);
+  await arrived.promise;
+}

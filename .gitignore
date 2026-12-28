@@ -1,0 +1,95 @@
+# Secrets — never commit
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+# npm auth tokens live in .npmrc as `//registry…/:_authToken=`. Nothing in this
+# repo needs a checked-in .npmrc, and one at the root would otherwise be
+# committable.
+.npmrc
+**/.npmrc
+
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+build/
+!packages/wa-maps/test/fixtures/build/
+!packages/wa-maps/test/fixtures/build/**
+.turbo/
+dist.zip
+
+# Runtime data (docker volumes are named, but belt-and-suspenders)
+data/
+backups/
+.deploy/
+.release-state/
+.release-handoff/
+.release-cache/
+.release-openssl3.*
+.preview-operation.lock
+DEPLOYED_REVISION
+*.log
+# ...except a game's own data.
+!games/*/api/src/data/
+
+# Neutral generated runtime handoff. The README owns the boundary; the manifest
+# is hydrated locally or materialized by coordinated release activation.
+/runtime-data/*
+!/runtime-data/README.md
+
+# Art that may not be passed on stays out: this folder may hold it on your own computer, so what is
+# in the repository is listed one by one (docs/art.md).
+assets/*
+!assets/README.md
+# Our own drawings.
+!assets/generated/
+# Wrecks made from a CC BY pack, which may be passed on with credit (its own README).
+!assets/minzinn-vehicles/
+# Ruined shops made from a CC BY pack, on the same terms.
+!assets/ranitaya-city-shops/
+# Doors, chimneys and dormers cut from a CC-BY-SA pack (its own README).
+!assets/lpc-building-fronts/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+# Local agent state stays out.
+.claude/
+packages/wa-maps/preview/
+packages/wa-maps/layer-preview/
+packages/wa-maps/.blockout/
+packages/wa-maps/.world-releases/
+packages/wa-maps/.wam-backups/
+packages/wa-maps/.v5b-h-evidence/
+__pycache__/
+
+# spatial-bot diagnostic screenshots (never commit)
+packages/spatial-bot/login-smoke-fail-*.png
+packages/spatial-bot/bubble-probe-*.png
+packages/spatial-bot/login-trace-final.png
+
+# Claude Code session-notes artifact, regenerated per session at the repo root.
+# Untracked and unformatted; committing it would red the gate on formatting.
+/CHECKPOINT.md
+
+# Made by scripts/get-character-parts.sh.
+packages/avatar-media/generated/
+
+# Games are repositories of their own, put here to be built.
+/games/*
+
+# The map pictures a new town starts with.
+!assets/map-sheets/
+# Of these two packs only a tileset file each. The packs themselves are too large, and one that is put
+# here for a release would make the checkout look changed.
+!assets/lpc-medieval-village-decorations/
+assets/lpc-medieval-village-decorations/**
+!assets/lpc-medieval-village-decorations/decoration_medieval/
+!assets/lpc-medieval-village-decorations/decoration_medieval/fence_medieval_v2.tsx
+!assets/lpc-victorian-buildings/
+assets/lpc-victorian-buildings/**
+!assets/lpc-victorian-buildings/lpc-victorian-buildings/
+!assets/lpc-victorian-buildings/lpc-victorian-buildings/lpc-tilesets-victorian-buildings.tsx

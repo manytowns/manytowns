@@ -1,0 +1,33 @@
+{
+  "name": "@manytowns/rpgjs",
+  "version": "0.0.0",
+  "scripts": {
+    "build": "tsc --noEmit && RPG_TYPE=mmorpg vite build && cp ../THIRD-PARTY-NOTICES.txt dist/client/third-party-notices.txt",
+    "start": "node --env-file-if-exists=.platform/env dist/server/node.js",
+    "test": "node --test 'test/*.test.ts'"
+  },
+  "description": "The town as players see it, and the server that moves them, on RPG-JS 5",
+  "devDependencies": {
+    "@canvasengine/compiler": "2.5.1",
+    "@types/express": "^5.0.6",
+    "@types/node": "^24.19.5",
+    "@types/ws": "^8.18.2",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.5"
+  },
+  "private": true,
+  "dependencies": {
+    "@canvasengine/presets": "2.6.2",
+    "@rpgjs/client": "5.6.0",
+    "@rpgjs/common": "5.4.0",
+    "@rpgjs/server": "5.5.0",
+    "@rpgjs/vite": "5.0.8",
+    "@signe/di": "^3.1.1",
+    "canvasengine": "2.7.1",
+    "express": "^5.3.0",
+    "livekit-client": "^2.26.3",
+    "pixi.js": "^8.24.0",
+    "ws": "^8.23.4"
+  },
+  "type": "module"
+}

@@ -1,0 +1,291 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://manytowns.local/schemas/mapgen/world-spec-v1.json",
+  "title": "WorldSpecV1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "id", "name", "profiles", "hubs", "components", "rooms"],
+  "properties": {
+    "schemaVersion": { "const": "world-spec@1" },
+    "id": {
+      "$ref": "https://manytowns.local/schemas/mapgen/common-v1.json#/$defs/stableId"
+    },
+    "name": { "$ref": "#/definitions/name" },
+    "profiles": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 5,
+      "items": { "$ref": "#/definitions/profile" }
+    },
+    "hubs": {
+      "type": "array",
+      "maxItems": 10000,
+      "items": { "$ref": "#/definitions/hub" }
+    },
+    "components": {
+      "type": "array",
+      "maxItems": 10000,
+      "items": { "$ref": "#/definitions/component" }
+    },
+    "rooms": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 10000,
+      "items": { "$ref": "#/definitions/room" }
+    }
+  },
+  "definitions": {
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200,
+      "pattern": "^(?!\\s)(?!.*[\\u0000-\\u001f\\u007f]).*\\S$|^[^\\s\\u0000-\\u001f\\u007f]$"
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 4000
+    },
+    "profileId": {
+      "enum": ["development", "preview", "production", "review", "test"]
+    },
+    "nullableStableId": {
+      "anyOf": [
+        {
+          "$ref": "https://manytowns.local/schemas/mapgen/common-v1.json#/$defs/stableId"
+        },
+        { "type": "null" }
+      ]
+    },
+    "nonNegativeSafeInteger": {
+      "allOf": [
+        {
+          "$ref": "https://manytowns.local/schemas/mapgen/common-v1.json#/$defs/safeInteger"
+        },
+        { "minimum": 0 }
+      ]
+    },
+    "profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "audience", "primaryEntryRoomId"],
+      "properties": {
+        "id": { "$ref": "#/definitions/profileId" },
+        "name": { "$ref": "#/definitions/name" },
+        "audience": { "enum": ["public", "staff"] },
+        "primaryEntryRoomId": { "$ref": "#/definitions/nullableStableId" }
+      }
+    },
+    "hub": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "description", "visibility", "sortOrder"],
+      "properties": {
+        "id": {
+          "$ref": "https://manytowns.local/schemas/mapgen/common-v1.json#/$defs/stableId"
+        },
+        "name": { "$ref": "#/definitions/name" },
+        "description": { "$ref": "#/definitions/description" },
+        "visibility": { "enum": ["public", "staff"] },
+        "sortOrder": { "$ref": "#/definitions/nonNegativeSafeInteger" }
+      }
+    },
+    "component": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "entryRoomId"],
+      "properties": {
+        "id": {
+          "$ref": "https://manytowns.local/schemas/mapgen/common-v1.json#/$defs/stableId"
+        },
+        "name": { "$ref": "#/definitions/name" },
+        "entryRoomId": {
+          "$ref": "https://manytowns.local/schemas/mapgen/common-v1.json#/$defs/stableId"
+        }
+      }
+    },
+    "registryIntent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "hubId",
+        "visibility",
+        "isEntry",
+        "isListed",
+        "editorVisible",
+        "overlayPolicy",
+        "sortOrder"
+      ],
+      "properties": {
+        "hubId": { "$ref": "#/definitions/nullableStableId" },
+        "visibility": { "enum": ["public", "staff"] },
+        "isEntry": { "type": "boolean" },
+        "isListed": { "type": "boolean" },
+        "editorVisible": { "type": "boolean" },
+        "overlayPolicy": { "enum": ["frozen", "merge", "regenerate"] },
+        "sortOrder": { "$ref": "#/definitions/nonNegativeSafeInteger" }
+      }
+    },
+    "topologyIntent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["componentId", "mode", "returnPolicy", "allowedTargetComponents"],
+      "properties": {
+        "componentId": { "$ref": "#/definitions/nullableStableId" },
+        "mode": { "enum": ["egress-only", "isolated", "member", "router", "terminal"] },
+        "returnPolicy": { "enum": ["any-component-entry", "none", "same-entry"] },
+        "allowedTargetComponents": {
+          "type": "array",
+          "maxItems": 10000,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "https://manytowns.local/schemas/mapgen/common-v1.json#/$defs/stableId"
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": { "mode": { "const": "isolated" } },
+            "required": ["mode"]
+          },
+          "then": {
+            "properties": {
+              "componentId": { "type": "null" },
+              "returnPolicy": { "const": "none" },
+              "allowedTargetComponents": { "maxItems": 0 }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": { "mode": { "const": "terminal" } },
+            "required": ["mode"]
+          },
+          "then": {
+            "properties": {
+              "returnPolicy": { "const": "none" },
+              "allowedTargetComponents": { "maxItems": 0 }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": { "mode": { "enum": ["member", "router"] } },
+            "required": ["mode"]
+          },
+          "then": {
+            "properties": {
+              "componentId": {
+                "$ref": "https://manytowns.local/schemas/mapgen/common-v1.json#/$defs/stableId"
+              },
+              "returnPolicy": { "not": { "const": "none" } }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": { "mode": { "enum": ["router", "egress-only"] } },
+            "required": ["mode"]
+          },
+          "then": {
+            "properties": {
+              "returnPolicy": { "not": { "const": "none" } },
+              "allowedTargetComponents": { "minItems": 1 }
+            }
+          }
+        }
+      ]
+    },
+    "room": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "path",
+        "name",
+        "description",
+        "role",
+        "profiles",
+        "emission",
+        "lifecycle",
+        "registry",
+        "topology"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "https://manytowns.local/schemas/mapgen/common-v1.json#/$defs/stableId"
+        },
+        "path": {
+          "allOf": [
+            {
+              "$ref": "https://manytowns.local/schemas/mapgen/common-v1.json#/$defs/relativePath"
+            },
+            {
+              "pattern": "^maps/(?![^/]*:)(?!.*[\\\\%?#\\u0000-\\u001f\\u007f])(?!\\.{1,3}wam$)(?!.*\\/\\.{1,3}wam$).+\\.wam$"
+            }
+          ]
+        },
+        "name": { "$ref": "#/definitions/name" },
+        "description": { "$ref": "#/definitions/description" },
+        "role": {
+          "enum": ["gallery", "integration", "legacy", "module", "play", "sandbox", "system"]
+        },
+        "profiles": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 5,
+          "uniqueItems": true,
+          "items": { "$ref": "#/definitions/profileId" }
+        },
+        "emission": {
+          "enum": ["development-opt-in", "dynamic-module", "legacy-opt-in", "static"]
+        },
+        "lifecycle": { "enum": ["active", "retired"] },
+        "plotType": { "enum": ["home", "shop", "market"] },
+        "registry": { "$ref": "#/definitions/registryIntent" },
+        "topology": { "$ref": "#/definitions/topologyIntent" }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": { "emission": { "const": "dynamic-module" } },
+            "required": ["emission"]
+          },
+          "then": { "properties": { "role": { "const": "module" } } }
+        },
+        {
+          "if": {
+            "properties": { "role": { "const": "module" } },
+            "required": ["role"]
+          },
+          "then": { "properties": { "emission": { "const": "dynamic-module" } } }
+        },
+        {
+          "if": {
+            "properties": { "emission": { "const": "legacy-opt-in" } },
+            "required": ["emission"]
+          },
+          "then": { "properties": { "role": { "const": "legacy" } } }
+        },
+        {
+          "if": {
+            "properties": { "role": { "const": "legacy" } },
+            "required": ["role"]
+          },
+          "then": { "properties": { "emission": { "const": "legacy-opt-in" } } }
+        },
+        {
+          "if": {
+            "properties": { "emission": { "const": "development-opt-in" } },
+            "required": ["emission"]
+          },
+          "then": {
+            "properties": {
+              "profiles": { "contains": { "const": "development" } }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

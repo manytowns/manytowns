@@ -1,0 +1,1084 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://manytowns.local/schemas/mapgen/room-spec-v1.json",
+  "title": "RoomSpecV1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "id",
+    "wamPath",
+    "metadata",
+    "tileSizePx",
+    "frame",
+    "boundary",
+    "dependencies",
+    "structuralPlacements",
+    "wallFaceProjections",
+    "starts",
+    "endpoints",
+    "externalConnections",
+    "circulationSpines",
+    "furnishingZones",
+    "sitePropClusters",
+    "terrain",
+    "hydrology",
+    "elevation",
+    "routes",
+    "foundations"
+  ],
+  "properties": {
+    "schemaVersion": { "const": "room-spec@1" },
+    "id": { "$ref": "https://manytowns.local/schemas/mapgen/common-v1.json#/$defs/stableId" },
+    "wamPath": { "$ref": "#/definitions/wamPath" },
+    "metadata": { "$ref": "#/definitions/metadata" },
+    "tileSizePx": { "const": 32 },
+    "frame": {
+      "$ref": "https://manytowns.local/schemas/mapgen/cell-mask-v1.json#/properties/frame"
+    },
+    "boundary": { "$ref": "#/definitions/roomBoundary" },
+    "dependencies": { "$ref": "#/definitions/dependencies" },
+    "structuralPlacements": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 16,
+      "items": { "$ref": "#/definitions/fixedPlacement" }
+    },
+    "wallFaceProjections": {
+      "type": "array",
+      "maxItems": 10000,
+      "items": { "$ref": "#/definitions/wallFaceProjection" }
+    },
+    "starts": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 1,
+      "items": { "$ref": "#/definitions/start" }
+    },
+    "endpoints": {
+      "type": "array",
+      "maxItems": 10000,
+      "items": { "$ref": "#/definitions/endpoint" }
+    },
+    "externalConnections": {
+      "type": "array",
+      "maxItems": 10000,
+      "items": { "$ref": "#/definitions/externalConnection" }
+    },
+    "circulationSpines": {
+      "type": "array",
+      "maxItems": 10000,
+      "items": { "$ref": "#/definitions/circulationSpine" }
+    },
+    "furnishingZones": {
+      "type": "array",
+      "maxItems": 10000,
+      "items": { "$ref": "#/definitions/furnishingZone" }
+    },
+    "sitePropClusters": {
+      "type": "array",
+      "maxItems": 10000,
+      "items": { "$ref": "#/definitions/anchoredSitePropCluster" }
+    },
+    "terrain": {
+      "type": "array",
+      "maxItems": 10000,
+      "items": { "$ref": "#/definitions/groundSurfacePatch" }
+    },
+    "hydrology": {
+      "type": "array",
+      "maxItems": 1,
+      "items": { "$ref": "#/definitions/impassableWaterBody" }
+    },
+    "elevation": {
+      "type": "array",
+      "maxItems": 1,
+      "items": { "$ref": "#/definitions/impassableCliffMass" }
+    },
+    "routes": {
+      "type": "array",
+      "maxItems": 16,
+      "items": { "$ref": "#/definitions/requiredGroundRoute" }
+    },
+    "foundations": {
+      "type": "array",
+      "maxItems": 16,
+      "items": { "$ref": "#/definitions/structureFoundation" }
+    }
+  },
+  "definitions": {
+    "roomBoundary": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind"],
+          "properties": { "kind": { "const": "open-room-boundary-v1" } }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind"],
+          "properties": { "kind": { "const": "sealed-perimeter-room-boundary-v1" } }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "materialFamilyId", "gates"],
+          "properties": {
+            "kind": { "const": "sealed-perimeter-with-gates-v1" },
+            "materialFamilyId": { "$ref": "#/definitions/stableId" },
+            "gates": {
+              "type": "array",
+              "maxItems": 64,
+              "items": { "$ref": "#/definitions/roomBoundaryGate" }
+            }
+          }
+        }
+      ]
+    },
+    "roomBoundaryGate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "side",
+        "offsetTiles",
+        "widthTiles",
+        "approachDepthTiles",
+        "requiredConnection"
+      ],
+      "properties": {
+        "id": { "$ref": "#/definitions/stableId" },
+        "side": { "enum": ["north", "east", "south", "west"] },
+        "offsetTiles": { "$ref": "#/definitions/nonNegativeInteger" },
+        "widthTiles": { "type": "integer", "minimum": 1, "maximum": 4096 },
+        "approachDepthTiles": { "type": "integer", "minimum": 1, "maximum": 4096 },
+        "requiredConnection": { "type": "boolean" }
+      }
+    },
+    "stableId": {
+      "$ref": "https://manytowns.local/schemas/mapgen/common-v1.json#/$defs/stableId"
+    },
+    "groundRouteId": {
+      "allOf": [{ "$ref": "#/definitions/stableId" }, { "maxLength": 152 }]
+    },
+    "foundationId": {
+      "allOf": [{ "$ref": "#/definitions/stableId" }, { "maxLength": 152 }]
+    },
+    "waterBodyId": {
+      "allOf": [{ "$ref": "#/definitions/stableId" }, { "maxLength": 152 }]
+    },
+    "cliffMassId": {
+      "allOf": [{ "$ref": "#/definitions/stableId" }, { "maxLength": 152 }]
+    },
+    "safeInteger": {
+      "$ref": "https://manytowns.local/schemas/mapgen/common-v1.json#/$defs/safeInteger"
+    },
+    "nonNegativeInteger": {
+      "allOf": [{ "$ref": "#/definitions/safeInteger" }, { "minimum": 0 }]
+    },
+    "wamPath": {
+      "allOf": [
+        {
+          "$ref": "https://manytowns.local/schemas/mapgen/common-v1.json#/$defs/relativePath"
+        },
+        { "pattern": "^maps/(?![^/]*:)(?!.*[\\\\%?#\\u0000-\\u001f\\u007f]).+\\.wam$" }
+      ]
+    },
+    "displayName": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200,
+      "pattern": "^(?!\\s)(?!.*[\\u0000-\\u001f\\u007f]).*\\S$|^[^\\s\\u0000-\\u001f\\u007f]$"
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000,
+      "pattern": "^(?!\\s)(?!.*[\\u0000-\\u001f\\u007f]).*\\S$|^[^\\s\\u0000-\\u001f\\u007f]$"
+    },
+    "copyright": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000,
+          "pattern": "^(?!\\s)(?!.*[\\u0000-\\u001f\\u007f]).*\\S$|^[^\\s\\u0000-\\u001f\\u007f]$"
+        },
+        { "type": "null" }
+      ]
+    },
+    "outputMetadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "description", "copyright"],
+      "properties": {
+        "name": { "$ref": "#/definitions/displayName" },
+        "description": { "$ref": "#/definitions/description" },
+        "copyright": { "$ref": "#/definitions/copyright" }
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tmj", "wam"],
+      "properties": {
+        "tmj": { "$ref": "#/definitions/outputMetadata" },
+        "wam": { "$ref": "#/definitions/outputMetadata" }
+      }
+    },
+    "stableIdArray": {
+      "type": "array",
+      "maxItems": 10000,
+      "uniqueItems": true,
+      "items": { "$ref": "#/definitions/stableId" }
+    },
+    "propKey": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160,
+      "pattern": "^(?!\\s)(?!.*[\\u0000-\\u001f\\u007f]).*\\S$|^[^\\s\\u0000-\\u001f\\u007f]$"
+    },
+    "propKeyArray": {
+      "type": "array",
+      "maxItems": 10000,
+      "uniqueItems": true,
+      "items": { "$ref": "#/definitions/propKey" }
+    },
+    "dependencies": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["structuralPrefabIds", "materialFamilyIds", "propPrefabKeys"],
+      "properties": {
+        "structuralPrefabIds": { "$ref": "#/definitions/stableIdArray" },
+        "materialFamilyIds": { "$ref": "#/definitions/stableIdArray" },
+        "propPrefabKeys": { "$ref": "#/definitions/propKeyArray" }
+      }
+    },
+    "tilePoint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "y"],
+      "properties": {
+        "x": { "$ref": "#/definitions/safeInteger" },
+        "y": { "$ref": "#/definitions/safeInteger" }
+      }
+    },
+    "tileRect": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "y", "width", "height"],
+      "properties": {
+        "x": { "$ref": "#/definitions/safeInteger" },
+        "y": { "$ref": "#/definitions/safeInteger" },
+        "width": { "type": "integer", "minimum": 1, "maximum": 4096 },
+        "height": { "type": "integer", "minimum": 1, "maximum": 4096 }
+      }
+    },
+    "variantSelection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind"],
+      "properties": { "kind": { "const": "none" } }
+    },
+    "opening": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "side",
+        "offsetTiles",
+        "widthTiles",
+        "portType",
+        "approachDepthTiles",
+        "requiredConnection"
+      ],
+      "properties": {
+        "id": { "$ref": "#/definitions/stableId" },
+        "side": { "enum": ["north", "east", "south", "west"] },
+        "offsetTiles": { "type": "integer", "minimum": 0, "maximum": 4096 },
+        "widthTiles": { "type": "integer", "minimum": 1, "maximum": 16 },
+        "portType": { "enum": ["door", "path", "corridor", "portal", "bridge", "water", "stairs"] },
+        "approachDepthTiles": { "type": "integer", "minimum": 1, "maximum": 16 },
+        "requiredConnection": { "type": "boolean" }
+      }
+    },
+    "rectShellInternalDoorway": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "passageMask", "approachMasks"],
+      "properties": {
+        "id": { "$ref": "#/definitions/stableId" },
+        "passageMask": {
+          "$ref": "https://manytowns.local/schemas/mapgen/cell-mask-v1.json"
+        },
+        "approachMasks": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": [
+            { "$ref": "https://manytowns.local/schemas/mapgen/cell-mask-v1.json" },
+            { "$ref": "https://manytowns.local/schemas/mapgen/cell-mask-v1.json" }
+          ]
+        }
+      }
+    },
+    "rectShellPartitions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["wallMask", "doorways"],
+      "properties": {
+        "wallMask": {
+          "$ref": "https://manytowns.local/schemas/mapgen/cell-mask-v1.json"
+        },
+        "doorways": {
+          "type": "array",
+          "maxItems": 16,
+          "items": { "$ref": "#/definitions/rectShellInternalDoorway" }
+        }
+      }
+    },
+    "bindingValue": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "value"],
+          "properties": {
+            "kind": { "const": "resource-id" },
+            "value": { "$ref": "#/definitions/stableId" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "value"],
+          "properties": {
+            "kind": { "const": "integer" },
+            "value": { "$ref": "#/definitions/safeInteger" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "value"],
+          "properties": {
+            "kind": { "const": "boolean" },
+            "value": { "type": "boolean" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "value"],
+          "properties": {
+            "kind": { "const": "string" },
+            "value": { "type": "string", "maxLength": 4096 }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "value"],
+          "properties": {
+            "kind": { "const": "rect-shell-openings" },
+            "value": {
+              "type": "array",
+              "maxItems": 1024,
+              "items": { "$ref": "#/definitions/opening" }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "value"],
+          "properties": {
+            "kind": { "const": "rect-shell-partitions" },
+            "value": { "$ref": "#/definitions/rectShellPartitions" }
+          }
+        }
+      ]
+    },
+    "binding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["slotId", "value"],
+      "properties": {
+        "slotId": { "$ref": "#/definitions/stableId" },
+        "value": { "$ref": "#/definitions/bindingValue" }
+      }
+    },
+    "fixedPlacement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "prefabId",
+        "roleIds",
+        "instanceKeys",
+        "variantSelection",
+        "bindings",
+        "mode",
+        "origin",
+        "transform"
+      ],
+      "properties": {
+        "id": { "$ref": "#/definitions/stableId" },
+        "prefabId": {
+          "enum": [
+            "structure.exterior.paneled-house-a",
+            "structure.exterior.paneled-house-a-footprint-v2",
+            "structure.room-shell.rect"
+          ]
+        },
+        "roleIds": {
+          "oneOf": [
+            { "const": ["building-exterior"] },
+            { "const": ["room-shell"] }
+          ]
+        },
+        "instanceKeys": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 1,
+          "items": { "$ref": "#/definitions/stableId" }
+        },
+        "variantSelection": { "$ref": "#/definitions/variantSelection" },
+        "bindings": {
+          "type": "array",
+          "maxItems": 10000,
+          "items": { "$ref": "#/definitions/binding" }
+        },
+        "mode": { "const": "fixed" },
+        "origin": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["x", "y"],
+          "properties": {
+            "x": { "$ref": "#/definitions/nonNegativeInteger" },
+            "y": { "$ref": "#/definitions/nonNegativeInteger" }
+          }
+        },
+        "transform": { "const": "identity" }
+      }
+    },
+    "start": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "isDefault", "mask"],
+      "properties": {
+        "id": { "$ref": "#/definitions/stableId" },
+        "isDefault": { "type": "boolean" },
+        "mask": { "$ref": "https://manytowns.local/schemas/mapgen/cell-mask-v1.json" }
+      }
+    },
+    "placementRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["placementRequestId", "instanceKey"],
+      "properties": {
+        "placementRequestId": { "$ref": "#/definitions/stableId" },
+        "instanceKey": { "$ref": "#/definitions/stableId" }
+      }
+    },
+    "wallFaceProjection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "sourcePlacement", "sourceComponentId", "kind", "placement", "rowCount"],
+      "properties": {
+        "id": { "$ref": "#/definitions/stableId" },
+        "sourcePlacement": { "$ref": "#/definitions/placementRef" },
+        "sourceComponentId": { "$ref": "#/definitions/stableId" },
+        "kind": { "const": "south-facing-wall-v1" },
+        "placement": { "enum": ["overhang", "in-band"] },
+        "rowCount": { "type": "integer", "minimum": 1, "maximum": 16 }
+      }
+    },
+    "circulationSpine": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "mask", "startIds", "endpointIds"],
+      "properties": {
+        "id": { "$ref": "#/definitions/stableId" },
+        "mask": { "$ref": "https://manytowns.local/schemas/mapgen/cell-mask-v1.json" },
+        "startIds": { "$ref": "#/definitions/stableIdArray" },
+        "endpointIds": { "$ref": "#/definitions/stableIdArray" }
+      }
+    },
+    "furnishingSupport": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "placement", "side"],
+      "properties": {
+        "id": { "$ref": "#/definitions/stableId" },
+        "placement": { "$ref": "#/definitions/placementRef" },
+        "sourceComponentId": { "enum": ["wall", "shell-partitions"] },
+        "side": { "enum": ["north", "east", "south", "west"] }
+      }
+    },
+    "furnishingExplicitPlacement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["propKey", "x", "yBase"],
+      "properties": {
+        "id": { "$ref": "#/definitions/stableId" },
+        "propKey": { "$ref": "#/definitions/propKey" },
+        "x": { "$ref": "#/definitions/safeInteger" },
+        "yBase": { "$ref": "#/definitions/safeInteger" },
+        "hostPlacementId": {
+          "anyOf": [{ "$ref": "#/definitions/stableId" }, { "type": "null" }]
+        }
+      }
+    },
+    "furnishingOverrides": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["include", "exclude", "place"],
+      "properties": {
+        "mode": { "enum": ["augment", "exact"] },
+        "include": { "$ref": "#/definitions/propKeyArray" },
+        "exclude": { "$ref": "#/definitions/propKeyArray" },
+        "place": {
+          "type": "array",
+          "maxItems": 10000,
+          "items": { "$ref": "#/definitions/furnishingExplicitPlacement" }
+        }
+      }
+    },
+    "furnishingZone": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "planningOrder",
+        "rect",
+        "function",
+        "density",
+        "seed",
+        "supports",
+        "overrides"
+      ],
+      "properties": {
+        "id": { "$ref": "#/definitions/stableId" },
+        "planningOrder": { "$ref": "#/definitions/nonNegativeInteger" },
+        "rect": { "$ref": "#/definitions/tileRect" },
+        "function": {
+          "enum": ["bedroom", "kitchen", "study", "workshop", "parlor", "social"]
+        },
+        "density": { "enum": ["sparse", "normal", "dense"] },
+        "seed": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 400,
+          "pattern": "^(?!\\s)(?!.*[\\u0000-\\u001f\\u007f]).*\\S$|^[^\\s\\u0000-\\u001f\\u007f]$"
+        },
+        "wallProjectionMode": { "const": "curated-overlap-v1" },
+        "supports": {
+          "type": "array",
+          "maxItems": 10000,
+          "items": { "$ref": "#/definitions/furnishingSupport" }
+        },
+        "overrides": { "$ref": "#/definitions/furnishingOverrides" }
+      }
+    },
+    "sitePropPlacement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "propKey", "dx", "dy"],
+      "properties": {
+        "id": { "$ref": "#/definitions/stableId" },
+        "propKey": { "$ref": "#/definitions/propKey" },
+        "dx": { "$ref": "#/definitions/safeInteger" },
+        "dy": { "$ref": "#/definitions/safeInteger" }
+      }
+    },
+    "structuralPlacementSitePropAnchor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "placement", "point", "maximumDistanceTiles"],
+      "properties": {
+        "kind": { "const": "structural-placement-proximity-v1" },
+        "placement": { "$ref": "#/definitions/placementRef" },
+        "point": { "$ref": "#/definitions/tilePoint" },
+        "maximumDistanceTiles": { "const": 5 }
+      }
+    },
+    "structuralWallSitePropAnchor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "placement",
+        "sourceComponentId",
+        "point",
+        "maximumDistanceTiles"
+      ],
+      "properties": {
+        "kind": { "const": "structural-wall-render-v1" },
+        "placement": { "$ref": "#/definitions/placementRef" },
+        "sourceComponentId": { "const": "wall" },
+        "point": { "$ref": "#/definitions/tilePoint" },
+        "maximumDistanceTiles": { "const": 5 }
+      }
+    },
+    "placementPortSitePropAnchor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "placement",
+        "localPortId",
+        "part",
+        "point",
+        "maximumDistanceTiles"
+      ],
+      "properties": {
+        "kind": { "const": "placement-port-proximity-v1" },
+        "placement": { "$ref": "#/definitions/placementRef" },
+        "localPortId": { "$ref": "#/definitions/stableId" },
+        "part": { "enum": ["threshold", "approach"] },
+        "point": { "$ref": "#/definitions/tilePoint" },
+        "maximumDistanceTiles": { "const": 5 }
+      }
+    },
+    "hydrologyEdgeSitePropAnchor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "hydrologyId", "point", "maximumDistanceTiles"],
+      "properties": {
+        "kind": { "const": "hydrology-edge-v1" },
+        "hydrologyId": { "$ref": "#/definitions/stableId" },
+        "point": { "$ref": "#/definitions/tilePoint" },
+        "maximumDistanceTiles": { "const": 5 }
+      }
+    },
+    "elevationEdgeSitePropAnchor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "elevationId", "point", "maximumDistanceTiles"],
+      "properties": {
+        "kind": { "const": "elevation-edge-v1" },
+        "elevationId": { "$ref": "#/definitions/stableId" },
+        "point": { "$ref": "#/definitions/tilePoint" },
+        "maximumDistanceTiles": { "const": 5 }
+      }
+    },
+    "sitePropClusterAnchor": {
+      "oneOf": [
+        { "$ref": "#/definitions/structuralPlacementSitePropAnchor" },
+        { "$ref": "#/definitions/structuralWallSitePropAnchor" },
+        { "$ref": "#/definitions/placementPortSitePropAnchor" },
+        { "$ref": "#/definitions/hydrologyEdgeSitePropAnchor" },
+        { "$ref": "#/definitions/elevationEdgeSitePropAnchor" }
+      ]
+    },
+    "anchoredSitePropCluster": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "id", "anchor", "placements"],
+      "properties": {
+        "kind": { "const": "anchored-site-prop-cluster-v1" },
+        "id": { "$ref": "#/definitions/stableId" },
+        "anchor": { "$ref": "#/definitions/sitePropClusterAnchor" },
+        "placements": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 10000,
+          "items": { "$ref": "#/definitions/sitePropPlacement" }
+        }
+      }
+    },
+    "placementPortSource": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "placement", "localPortId", "part"],
+      "properties": {
+        "kind": { "const": "placement-port" },
+        "placement": { "$ref": "#/definitions/placementRef" },
+        "localPortId": { "$ref": "#/definitions/stableId" },
+        "part": { "enum": ["threshold", "approach", "threshold-and-approach"] }
+      }
+    },
+    "boundaryGateSource": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "gateId", "part"],
+      "properties": {
+        "kind": { "const": "boundary-gate" },
+        "gateId": { "$ref": "#/definitions/stableId" },
+        "part": { "enum": ["threshold", "approach"] }
+      }
+    },
+    "wamTarget": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "rectanglePolicy", "visible"],
+      "properties": {
+        "kind": { "const": "wam-area" },
+        "rectanglePolicy": { "enum": ["single", "decompose"] },
+        "visible": { "type": "boolean" }
+      }
+    },
+    "tmjTarget": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "layerName", "objectType", "rectanglePolicy"],
+      "properties": {
+        "kind": { "const": "tmj-object-area" },
+        "layerName": { "const": "floorLayer" },
+        "objectType": { "const": "area" },
+        "rectanglePolicy": { "enum": ["single", "decompose"] }
+      }
+    },
+    "nullableWamTarget": {
+      "anyOf": [{ "$ref": "#/definitions/wamTarget" }, { "type": "null" }]
+    },
+    "nullableTmjTarget": {
+      "anyOf": [{ "$ref": "#/definitions/tmjTarget" }, { "type": "null" }]
+    },
+    "emissionTargets": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["wam", "tmj"],
+      "properties": {
+        "wam": { "$ref": "#/definitions/nullableWamTarget" },
+        "tmj": { "$ref": "#/definitions/nullableTmjTarget" }
+      }
+    },
+    "endpointProperty": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind"],
+          "properties": { "kind": { "const": "external-exit" } }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "isDefault"],
+          "properties": {
+            "kind": { "const": "start" },
+            "isDefault": { "type": ["boolean", "null"] }
+          }
+        }
+      ]
+    },
+    "endpointProperties": {
+      "type": "array",
+      "maxItems": 16,
+      "items": { "$ref": "#/definitions/endpointProperty" }
+    },
+    "triggerSources": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["trigger", "approach"],
+      "properties": {
+        "trigger": { "$ref": "#/definitions/placementPortSource" },
+        "approach": { "$ref": "#/definitions/placementPortSource" }
+      }
+    },
+    "arrivalSources": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["arrival", "approach"],
+      "properties": {
+        "arrival": { "$ref": "#/definitions/placementPortSource" },
+        "approach": { "$ref": "#/definitions/placementPortSource" }
+      }
+    },
+    "endpointTrigger": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["triggerName", "emissionOrder", "sources", "emissionTargets", "wamProperties"],
+      "properties": {
+        "triggerName": { "type": "string", "minLength": 1, "maxLength": 400 },
+        "emissionOrder": { "$ref": "#/definitions/nonNegativeInteger" },
+        "sources": { "$ref": "#/definitions/triggerSources" },
+        "emissionTargets": { "$ref": "#/definitions/emissionTargets" },
+        "wamProperties": { "$ref": "#/definitions/endpointProperties" }
+      }
+    },
+    "boundaryGateTriggerSources": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["trigger", "approach"],
+      "properties": {
+        "trigger": { "$ref": "#/definitions/boundaryGateSource" },
+        "approach": { "$ref": "#/definitions/boundaryGateSource" }
+      }
+    },
+    "boundaryGateEndpointTrigger": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["triggerName", "emissionOrder", "sources", "emissionTargets", "wamProperties"],
+      "properties": {
+        "triggerName": { "type": "string", "minLength": 1, "maxLength": 400 },
+        "emissionOrder": { "$ref": "#/definitions/nonNegativeInteger" },
+        "sources": { "$ref": "#/definitions/boundaryGateTriggerSources" },
+        "emissionTargets": { "$ref": "#/definitions/emissionTargets" },
+        "wamProperties": { "$ref": "#/definitions/endpointProperties" }
+      }
+    },
+    "namedArrivalTargets": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["wam", "tmj"],
+      "properties": {
+        "wam": { "$ref": "#/definitions/wamTarget" },
+        "tmj": { "$ref": "#/definitions/nullableTmjTarget" }
+      }
+    },
+    "namedArrival": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "arrivalTargetName",
+        "emissionOrder",
+        "sources",
+        "emissionTargets",
+        "wamProperties"
+      ],
+      "properties": {
+        "kind": { "const": "named-wam-start" },
+        "arrivalTargetName": { "type": "string", "minLength": 1, "maxLength": 400 },
+        "emissionOrder": { "$ref": "#/definitions/nonNegativeInteger" },
+        "sources": { "$ref": "#/definitions/arrivalSources" },
+        "emissionTargets": { "$ref": "#/definitions/namedArrivalTargets" },
+        "wamProperties": { "$ref": "#/definitions/endpointProperties" }
+      }
+    },
+    "defaultStartArrival": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "startId"],
+      "properties": {
+        "kind": { "const": "default-start" },
+        "startId": { "$ref": "#/definitions/stableId" }
+      }
+    },
+    "endpointArrival": {
+      "oneOf": [
+        { "$ref": "#/definitions/namedArrival" },
+        { "$ref": "#/definitions/defaultStartArrival" }
+      ]
+    },
+    "placementPortEndpoint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "role", "trigger", "arrival", "minimumWidthTiles"],
+      "properties": {
+        "id": { "$ref": "#/definitions/stableId" },
+        "role": { "enum": ["entry", "exit", "bidirectional"] },
+        "trigger": {
+          "anyOf": [{ "$ref": "#/definitions/endpointTrigger" }, { "type": "null" }]
+        },
+        "arrival": {
+          "anyOf": [{ "$ref": "#/definitions/namedArrival" }, { "type": "null" }]
+        },
+        "minimumWidthTiles": { "type": "integer", "minimum": 1, "maximum": 16 }
+      }
+    },
+    "defaultStartEndpoint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "role", "trigger", "arrival", "minimumWidthTiles"],
+      "properties": {
+        "id": { "$ref": "#/definitions/stableId" },
+        "role": { "const": "entry" },
+        "trigger": { "type": "null" },
+        "arrival": { "$ref": "#/definitions/defaultStartArrival" },
+        "minimumWidthTiles": { "type": "integer", "minimum": 1, "maximum": 16 }
+      }
+    },
+    "boundaryGateEndpoint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "role", "trigger", "arrival", "minimumWidthTiles"],
+      "properties": {
+        "id": { "$ref": "#/definitions/stableId" },
+        "role": { "const": "exit" },
+        "trigger": { "$ref": "#/definitions/boundaryGateEndpointTrigger" },
+        "arrival": { "type": "null" },
+        "minimumWidthTiles": { "type": "integer", "minimum": 1, "maximum": 16 }
+      }
+    },
+    "endpoint": {
+      "oneOf": [
+        { "$ref": "#/definitions/placementPortEndpoint" },
+        { "$ref": "#/definitions/defaultStartEndpoint" },
+        { "$ref": "#/definitions/boundaryGateEndpoint" }
+      ]
+    },
+    "externalConnection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "worldPortalId",
+        "fromEndpointId",
+        "toRoomId",
+        "toEndpointId",
+        "targetWamPath",
+        "targetArrivalName"
+      ],
+      "properties": {
+        "id": { "$ref": "#/definitions/stableId" },
+        "worldPortalId": { "$ref": "#/definitions/stableId" },
+        "fromEndpointId": { "$ref": "#/definitions/stableId" },
+        "toRoomId": { "$ref": "#/definitions/stableId" },
+        "toEndpointId": { "$ref": "#/definitions/stableId" },
+        "targetWamPath": { "$ref": "#/definitions/wamPath" },
+        "targetArrivalName": { "type": "string", "maxLength": 400 }
+      }
+    },
+    "cornerVertexMask": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["frameId", "roomWidth", "roomHeight", "points"],
+      "properties": {
+        "frameId": { "$ref": "#/definitions/stableId" },
+        "roomWidth": { "type": "integer", "minimum": 1, "maximum": 4096 },
+        "roomHeight": { "type": "integer", "minimum": 1, "maximum": 4096 },
+        "points": {
+          "type": "array",
+          "maxItems": 100000,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["x", "y"],
+            "properties": {
+              "x": { "$ref": "#/definitions/nonNegativeInteger" },
+              "y": { "$ref": "#/definitions/nonNegativeInteger" }
+            }
+          }
+        }
+      }
+    },
+    "groundSurfacePatch": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "band", "materialFamilyId", "geometry", "priority"],
+      "properties": {
+        "id": { "$ref": "#/definitions/stableId" },
+        "band": { "const": "ground" },
+        "materialFamilyId": { "$ref": "#/definitions/stableId" },
+        "geometry": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "vertices"],
+          "properties": {
+            "kind": { "const": "corner-vertex-mask" },
+            "vertices": { "$ref": "#/definitions/cornerVertexMask" }
+          }
+        },
+        "priority": { "$ref": "#/definitions/safeInteger" }
+      }
+    },
+    "impassableWaterBody": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "id", "waterMask", "materialFamilyId", "priority"],
+      "properties": {
+        "kind": { "const": "impassable-water-body-v1" },
+        "id": { "$ref": "#/definitions/waterBodyId" },
+        "waterMask": {
+          "$ref": "https://manytowns.local/schemas/mapgen/cell-mask-v1.json"
+        },
+        "materialFamilyId": { "$ref": "#/definitions/stableId" },
+        "priority": { "$ref": "#/definitions/safeInteger" }
+      }
+    },
+    "southFacingCliffFaceProjection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "placement", "rowCount"],
+      "properties": {
+        "kind": { "const": "south-facing-cliff-v1" },
+        "placement": { "const": "in-band" },
+        "rowCount": { "type": "integer", "minimum": 2, "maximum": 16 }
+      }
+    },
+    "southHangingCliffFaceProjection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "placement", "rowCount"],
+      "properties": {
+        "kind": { "const": "south-hanging-cliff-v2" },
+        "placement": { "const": "below-top" },
+        "rowCount": { "type": "integer", "minimum": 2, "maximum": 16 }
+      }
+    },
+    "cliffFaceProjection": {
+      "oneOf": [
+        { "$ref": "#/definitions/southFacingCliffFaceProjection" },
+        { "$ref": "#/definitions/southHangingCliffFaceProjection" }
+      ]
+    },
+    "impassableCliffMass": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "id", "cliffMask", "materialFamilyId", "priority"],
+      "properties": {
+        "kind": { "const": "impassable-cliff-mass-v1" },
+        "id": { "$ref": "#/definitions/cliffMassId" },
+        "cliffMask": {
+          "$ref": "https://manytowns.local/schemas/mapgen/cell-mask-v1.json"
+        },
+        "materialFamilyId": { "$ref": "#/definitions/stableId" },
+        "priority": { "$ref": "#/definitions/safeInteger" },
+        "faceProjection": { "$ref": "#/definitions/cliffFaceProjection" }
+      }
+    },
+    "requiredGroundRoute": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "id",
+        "fromEndpointId",
+        "toEndpointId",
+        "widthTiles",
+        "materialFamilyId",
+        "priority"
+      ],
+      "properties": {
+        "kind": { "const": "required-ground-route-v1" },
+        "id": { "$ref": "#/definitions/groundRouteId" },
+        "fromEndpointId": { "$ref": "#/definitions/stableId" },
+        "toEndpointId": { "$ref": "#/definitions/stableId" },
+        "widthTiles": { "type": "integer", "minimum": 1, "maximum": 16 },
+        "materialFamilyId": { "$ref": "#/definitions/stableId" },
+        "priority": { "$ref": "#/definitions/safeInteger" }
+      }
+    },
+    "structureFoundation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "id",
+        "sourcePlacement",
+        "sourceRouteId",
+        "materialFamilyId",
+        "priority"
+      ],
+      "properties": {
+        "kind": { "const": "structure-foundation-v1" },
+        "id": { "$ref": "#/definitions/foundationId" },
+        "sourcePlacement": { "$ref": "#/definitions/placementRef" },
+        "sourceRouteId": { "$ref": "#/definitions/stableId" },
+        "materialFamilyId": { "$ref": "#/definitions/stableId" },
+        "priority": { "$ref": "#/definitions/safeInteger" }
+      }
+    },
+    "deferredEmpty": {
+      "type": "array",
+      "maxItems": 0,
+      "items": false
+    }
+  }
+}

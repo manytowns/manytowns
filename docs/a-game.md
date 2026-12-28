@@ -1,0 +1,153 @@
+# Making a game
+
+A game is a repository of its own: settings, notices, a look, towns, and code only if it has rules. Start
+by copying Anytown. As it comes, it is already a town to walk and talk in.
+
+A file in it names the version of the engine it is made for. Its scripts fetch that version, and put the
+game in the engine's `games` folder to build the two together. So your game never holds a copy of the
+engine, and a new version changes nothing until you name it.
+
+## The three rules
+
+1. **The engine never names a game's things.** It shows what a game answers, or hands it back, as it
+   came.
+2. **The engine assumes nothing about how a game plays.** No dice, no turns, no health.
+3. **What depends on what a player does or finds is the engine's. What reads a character sheet is the
+   game's.** A door with a key is the engine's. A door for people with a certain skill asks the game.
+
+`tools/engine-wall` checks that nothing in the engine points at a game.
+
+## The look
+
+A folder of files and no code: colors, fonts and pictures. What you leave out comes from Manytowns. See
+[packages/theme/README.md](../packages/theme/README.md).
+
+## The rules
+
+The game's server hands the engine one `Game`. Anytown's is in its `src/game.ts`, and starts almost empty:
+
+```ts
+import type { Game } from "@manytowns/api/src/game/game.ts";
+
+export const game: Game = {
+  name: "mytown",
+  open: (engine) => ({
+    // The answers go here.
+  }),
+};
+```
+
+`open` is given what a game works with: the web server, the settings, the database, and who is asking.
+It gives back answers. **Every answer may be left out**, and the comment on each says what the engine
+does then.
+
+| File in `packages/api/src/game` | What it asks about                                                   |
+| ------------------------------- | -------------------------------------------------------------------- |
+| `rooms.ts`                      | Where people arrive, who may talk, what happens as somebody comes in |
+| `people.ts`                     | How people sign in, what a character is, disguises                   |
+| `town.ts`                       | Who can open a door, who can read a paper, tables, what staff see    |
+| `events.ts`                     | Events, the inbox, the news, house rules, credits                    |
+| `maps.ts`                       | The towns it has, and what is in every room                          |
+| `game.ts`                       | All of it together, and its own pages, browser code and buttons      |
+
+Give the engine the words, not only the facts: it doesn't know what your things are called. If your game
+has contests, for example, `contests` in `town.ts` tells the engine who is in one, and `says` is what
+others in the room read over their names. How a contest goes is up to your game.
+
+## The setting
+
+Several worlds can be played in one setting, each run by somebody else. `site` in your `Game` can say which
+one yours is in, such as `setting: "old-mill"`: small letters, digits and dashes, 40 at most. Agree on it with
+the others, since it has to be the same letter for letter. Without it, yours is a world by itself, and
+`setting` below is `null`.
+
+Every world answers at `/world.json` on its `play.` address, to anybody who asks:
+
+```json
+{
+  "format": 1,
+  "name": "The Mill at Night",
+  "setting": "old-mill",
+  "address": "https://play.mill.example",
+  "engine": "1.2.3"
+}
+```
+
+All of that is the world's own word. It can't say there that it is an official one.
+
+## Several packages
+
+A game's folder can hold packages of its own, one level down, such as `games/mytown/db`. Name each
+`package.json` for itself, and list it in the game's own with `"workspace:*"`. The engine installs them and
+its Docker build copies them.
+
+## The database
+
+`@manytowns/db` has the tables every game needs. Put your own tables in your game, with
+migrations of their own. If a game needs one more fact on a table of the engine's, it can add a column
+with `widen` (`@manytowns/db/widen`). The column has to be empty or have a default, since the engine doesn't know it is there.
+
+The simplest way to make your own tables is a `migrations` folder in your game, with SQL files that run in
+the order of their names: `0001_races.sql`, `0002_prizes.sql`. A script of your game's runs the ones that
+haven't run yet:
+
+```ts
+// src/database.ts, and in package.json: "database": "tsx src/database.ts"
+import { fileURLToPath } from "node:url";
+import { startGameDatabase } from "@manytowns/api/src/first-start/game-database.ts";
+
+await startGameDatabase({
+  migrations: fileURLToPath(new URL("../migrations", import.meta.url)),
+});
+```
+
+`start.sh` runs it after the engine's own tables are in place and before the server starts, signed in as
+the database's owner. The server can't make a table itself.
+
+- Start the names of your tables with your game's name, such as `mytown_races`. A later version of the
+  engine may add a table called `races`.
+- Never change or remove a file that has run. Put the next change in a new file. The script stops if an
+  old one is different.
+- The files run all together or not at all, so one that fails leaves the database as it was.
+- The server may read and write a new table unless the file gives it rights itself.
+- The folder has to be there, even with no SQL in it yet. Keep a README in it, since git drops an empty one.
+- If your game makes its tables with Drizzle, keep doing that. The script refuses to mix the two.
+
+## Things on the map
+
+A game can bring props of its own, with its own art: [art.md](art.md#props-of-a-games-own).
+
+## Services, settings and sign-in of its own
+
+Never change the engine's Compose file or its sign-in. Add to them from the game's folder:
+[running.md](running.md#adding-to-what-runs).
+
+## A game that is older than the engine
+
+Two things help a game that ran on an engine of its own before.
+
+- **What browsers keep.** Put the old names and the new ones in `theme/former-names.json`:
+  `{ "mytown-blocked": "manytowns-blocked", "mytown-mine:": "manytowns-mine:" }`. A name that ends in `:`
+  stands for all that start with it. Each is copied once, as a player opens the game. What is there
+  already stays, and two lists become one, so nobody loses the people they blocked.
+- **What its list of props was called.** `formerPropCollection` in `maps.ts` names it. Without that, props
+  from the last world release are refused. The list is looked for at
+  `/maps/collections/props/PropCollection.json`. If yours was elsewhere, it shows as missing until the world is
+  released again.
+
+The names the engine keeps in browsers:
+
+| Name                                                                                     | What it is                               |
+| ---------------------------------------------------------------------------------------- | ---------------------------------------- |
+| `manytowns-blocked` `mt_rp_blocked`                                                      | People who can't be heard, and in chat   |
+| `manytownsMicrophone` `manytownsCamera` `manytownsSpeaker`                               | Which ones to use                        |
+| `manytownsWorldSounds` `manytownsRadio` `manytownsWeather`                               | What they turned off                     |
+| `manytowns-mine:`                                                                        | What scripts in a room remember          |
+| `mt_ooc_read` `mt_announcement_seen` `mt_inbox_told` `manytowns.rp.news.lastSeenVersion` | What they have read                      |
+| `mt.travel.recents.v1`                                                                   | Where they went last                     |
+| `manytowns-letter` `manytowns-easy-reading`                                              | A letter not sent yet, and plain writing |
+
+## The towns
+
+Draw them in the map maker, on the staff pages, or write them as plans: [maps.md](maps.md).
+Anytown's `src/towns.ts` lists the ones a game starts with.

@@ -1,0 +1,5 @@
+Confirm your email to finish signing up. The link works for an hour.
+
+{{ url|safe }}
+
+Didn't sign up? Ignore this email.

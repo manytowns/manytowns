@@ -1,0 +1,410 @@
+{
+  "entries": [
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "feature-end",
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "prop"
+        },
+        "semanticName": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "FLAT_CAP_POLE_TOP"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "sign-support",
+            "wayfinding"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor",
+            "pavement"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "exterior",
+            "industrial",
+            "roadside"
+          ]
+        }
+      },
+      "id": "review-modern-sign-poles-r00c01-001",
+      "rect": [
+        45,
+        21,
+        51,
+        32
+      ],
+      "selectionSha256": "20efe374c7a80f656492bf633f77bab5410fa42fa071fa685cb394e28a6fcbc4"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "feature-end",
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "prop"
+        },
+        "semanticName": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "BALL_FINIAL"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "sign-support",
+            "wayfinding"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor",
+            "pavement"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "exterior",
+            "industrial",
+            "roadside"
+          ]
+        }
+      },
+      "id": "review-modern-sign-poles-r00c02-002",
+      "rect": [
+        77,
+        21,
+        83,
+        32
+      ],
+      "selectionSha256": "694b1639f99c2c6064b142af32f2790df00d20831bfe181715290de1a03f7ffc"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "feature-end",
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "prop"
+        },
+        "semanticName": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "BENT_POLE_FLAT_TOP"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "sign-support",
+            "wayfinding"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor",
+            "pavement"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "exterior",
+            "industrial",
+            "roadside"
+          ]
+        }
+      },
+      "id": "review-modern-sign-poles-r01c01-003",
+      "rect": [
+        43,
+        37,
+        51,
+        126
+      ],
+      "selectionSha256": "dce2df76bcecc8d69ce71802c0a4f517d64c8426bf49625d5760e13c07063022"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "feature-end",
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "prop"
+        },
+        "semanticName": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "BENT_METAL_POLE_BALL_ENDS"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "sign-support",
+            "wayfinding"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor",
+            "pavement"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "exterior",
+            "industrial",
+            "roadside"
+          ]
+        }
+      },
+      "id": "review-modern-sign-poles-r01c02-004",
+      "rect": [
+        76,
+        37,
+        84,
+        126
+      ],
+      "selectionSha256": "bb6644ab82a6cfe3dcf8db471005d74fe72a4dafa440f7332bbd8fda9fa77040"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "feature-end",
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "prop"
+        },
+        "semanticName": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "THICK_METAL_POLE"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "sign-support",
+            "wayfinding"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor",
+            "pavement"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "exterior",
+            "industrial",
+            "roadside"
+          ]
+        }
+      },
+      "id": "review-modern-sign-poles-r04c01-005",
+      "rect": [
+        45,
+        128,
+        51,
+        142
+      ],
+      "selectionSha256": "41d5fbf892fd7e3e37d5e64142f3c6b526bf3ec6d46e0e113cb24edfa8f4c469"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "feature-end",
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "prop"
+        },
+        "semanticName": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "METAL_POLE_BASE"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "sign-support",
+            "wayfinding"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "floor",
+            "pavement"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "exterior",
+            "industrial",
+            "roadside"
+          ]
+        }
+      },
+      "id": "review-modern-sign-poles-r04c02-006",
+      "rect": [
+        76,
+        128,
+        84,
+        142
+      ],
+      "selectionSha256": "f1cfaf36a32781d1e453e07cbda1942f483be0e04468690f8376230bb7e3139a"
+    }
+  ],
+  "generatedBy": "tools/seed_prop_semantics.py",
+  "schemaVersion": "prop-source-semantics@1",
+  "source": "modern-sign-poles",
+  "sourceSha256": "0e2a5183d6f13cd8a3c78c4215995e2594b62d78bd1e9264aa97c5edf7cbd945"
+}

@@ -1,0 +1,10 @@
+"[LPC] Streets" by Baŝto.
+CC-BY-SA 3.0 / GPL 3.0. Used here under CC-BY-SA 3.0.
+https://opengameart.org/content/lpc-streets
+
+Based on:
+
+[LPC] Skorpio's SciFi Sprite Pack
+Skorpio
+CC-BY-SA 3.0 / GPL 3.0
+https://opengameart.org/content/lpc-skorpios-scifi-sprite-pack

@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "name": "summon-station",
+  "actor": "Summoned NPC",
+  "loop": false,
+  "steps": [
+    {
+      "type": "move",
+      "name": "summon approach",
+      "waypointParameter": "approach",
+      "unit": "tile",
+      "timeoutMs": 30000,
+      "maxAttempts": 3
+    },
+    {
+      "type": "move",
+      "name": "summon station",
+      "waypointParameter": "station",
+      "unit": "tile",
+      "timeoutMs": 30000,
+      "maxAttempts": 3
+    },
+    { "type": "hold" }
+  ]
+}

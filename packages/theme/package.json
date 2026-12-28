@@ -1,0 +1,16 @@
+{
+  "name": "@manytowns/theme",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "description": "What a game looks like: colors, fonts and pictures in one folder, with Manytowns' own look under it.",
+  "scripts": {
+    "build": "tsc --noEmit",
+    "lint": "tsc --noEmit",
+    "test": "node --test 'test/*.test.ts'"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "typescript": "^6.0.3"
+  }
+}

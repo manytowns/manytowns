@@ -1,0 +1,5 @@
+Choose a new password for your account. The link works for 30 minutes.
+
+{{ url|safe }}
+
+Didn't ask for this? Ignore this email. Your password stays the same.

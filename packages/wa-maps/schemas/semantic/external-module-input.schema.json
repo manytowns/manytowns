@@ -1,0 +1,87 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://manytowns.local/schemas/mapgen/external-module-input-v1.json",
+  "title": "ExternalModuleInputV1",
+  "$defs": {
+    "module": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "moduleId",
+        "eventId",
+        "name",
+        "description",
+        "wave",
+        "capacity",
+        "waRoomSlug",
+        "moduleLaunchUrl"
+      ],
+      "properties": {
+        "schemaVersion": { "const": "external-module@1" },
+        "moduleId": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "eventId": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "name": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "description": { "type": ["string", "null"], "maxLength": 4000 },
+        "wave": {
+          "type": ["integer", "null"],
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "capacity": { "type": "integer", "minimum": 1, "maximum": 12 },
+        "waRoomSlug": {
+          "type": "string",
+          "pattern": "^maps/modules/[^/\\\\]+\\.wam$"
+        },
+        "moduleLaunchUrl": { "type": "null" }
+      }
+    }
+  },
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode", "queryVersion", "rowsSha256", "modules"],
+      "properties": {
+        "mode": { "const": "production-db" },
+        "queryVersion": { "const": "modules-with-wa-room-slug-v1" },
+        "rowsSha256": {
+          "$ref": "https://manytowns.local/schemas/mapgen/common-v1.json#/$defs/sha256"
+        },
+        "modules": {
+          "type": "array",
+          "maxItems": 100000,
+          "items": { "$ref": "#/$defs/module" }
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode", "fixturePath", "fixtureSha256", "rowsSha256", "modules"],
+      "properties": {
+        "mode": { "const": "checked-fixture" },
+        "fixturePath": {
+          "$ref": "https://manytowns.local/schemas/mapgen/common-v1.json#/$defs/relativePath"
+        },
+        "fixtureSha256": {
+          "$ref": "https://manytowns.local/schemas/mapgen/common-v1.json#/$defs/sha256"
+        },
+        "rowsSha256": {
+          "$ref": "https://manytowns.local/schemas/mapgen/common-v1.json#/$defs/sha256"
+        },
+        "modules": {
+          "type": "array",
+          "maxItems": 100000,
+          "items": { "$ref": "#/$defs/module" }
+        }
+      }
+    }
+  ]
+}

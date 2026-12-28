@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Manytowns</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <link rel="icon" href="/theme/icon.png" />
+    <link rel="stylesheet" href="/theme/map.css" />
+  </head>
+  <body>
+    <main id="stage">
+      <div id="rpg"></div>
+      <div id="over-map">
+        <div id="papers"></div>
+        <div id="mark-names"></div>
+        <div id="prop-marks">
+          <div id="prop-home" hidden></div>
+          <div id="prop-frame" hidden></div>
+          <img id="prop-ghost" alt="" hidden />
+        </div>
+        <div id="plaques"></div>
+        <div id="tags"></div>
+      </div>
+      <div id="curtain"><p class="walking-in">Walking in...</p></div>
+      <div id="placing" hidden>
+        <div id="reach"></div>
+        <img id="to-place" alt="" />
+        <p><span id="placing-says" role="status"></span> <button id="keep-it">Keep it</button></p>
+      </div>
+      <div id="corners"></div>
+      <button id="prompt" hidden></button>
+      <nav id="bar" aria-label="Your screens">
+        <button id="to-demo" class="named" aria-label="Back to demo" hidden>
+          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+            <path d="M14 6l-6 6 6 6" />
+          </svg>
+          <span class="word"
+            ><span class="long">Back to demo</span><span class="short">Demo</span></span
+          >
+        </button>
+        <button class="plain" id="mic">
+          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+            <rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor" />
+            <path d="M6 11a6 6 0 0 0 12 0M12 17v4M8 21h8" />
+            <path id="mic-off" d="M4 3l16 18" />
+          </svg>
+          <span class="word">Microphone</span>
+        </button>
+        <button
+          class="plain"
+          id="camera-stop"
+          title="Your camera is on. Turn it off"
+          aria-label="Your camera is on. Turn it off"
+          hidden
+        >
+          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+            <rect x="3" y="7" width="12" height="10" rx="2" />
+            <path d="M15 11l6-3v8l-6-3" />
+          </svg>
+          <span class="word">Camera</span>
+        </button>
+        <button class="plain" id="cameras-float" hidden>
+          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+            <path d="M10 19H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v5" />
+            <rect x="13" y="14" width="8" height="6" rx="1" fill="currentColor" />
+          </svg>
+          <span class="word">Small window for cameras</span>
+        </button>
+        <button
+          class="plain"
+          id="emote-open"
+          title="Emotes"
+          aria-label="Emotes"
+          aria-expanded="false"
+        >
+          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M8 14a5 5 0 0 0 8 0M9 9v1M15 9v1" />
+          </svg>
+          <span class="word">Emotes</span>
+        </button>
+        <button id="home-open" hidden>
+          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+            <path d="M3 11l9-7 9 7M6 9v11h12V9M10 20v-6h4v6" />
+          </svg>
+          <span class="word">This place</span>
+        </button>
+        <button
+          id="menu-open"
+          title="Menu"
+          aria-label="Menu"
+          aria-expanded="false"
+          aria-controls="menu"
+        >
+          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          <span class="word">Menu</span>
+        </button>
+        <button id="side-open" title="Chat" aria-label="Chat" aria-expanded="false" hidden>
+          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+            <path d="M4 5h16v11H11l-5 4v-4H4z" />
+          </svg>
+          <span class="word">Chat</span>
+        </button>
+      </nav>
+      <div id="menu" role="group" aria-label="Menu" hidden>
+        <button id="travel-open">
+          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+            <path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M15 9l-2 4-4 2 2-4z" />
+          </svg>
+          <span class="word">Travel</span>
+        </button>
+        <button id="housing-open" hidden>
+          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+            <path d="M4 11l8-7 8 7M6 10v10h12V10M10 20v-6h4v6" />
+          </svg>
+          <span class="word">Properties</span>
+        </button>
+        <button id="props-open" title="Props" aria-label="Props" aria-expanded="false" hidden>
+          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+            <path d="M7 3v10M7 13h10v8M7 13v8M7 17h10M7 5h2" />
+          </svg>
+          <span class="word">Props</span>
+        </button>
+        <button id="characters-open">
+          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+            <circle cx="12" cy="8" r="4" />
+            <path d="M4 21c0-5 3.5-7 8-7s8 2 8 7" />
+          </svg>
+          <span class="word">Characters</span>
+        </button>
+        <button id="settings-open" title="Settings" aria-label="Settings">
+          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+            <path d="M4 7h9M19 7h1M4 17h1M11 17h9" />
+            <circle cx="16" cy="7" r="3" />
+            <circle cx="8" cy="17" r="3" />
+          </svg>
+          <span class="word">Settings</span>
+        </button>
+      </div>
+      <div id="emotes" role="group" aria-label="Emotes" hidden></div>
+      <div id="person" role="group" aria-labelledby="person-name" hidden>
+        <h2 id="person-name"></h2>
+        <div id="person-actions"></div>
+        <div id="person-choices" hidden></div>
+      </div>
+      <section id="props" aria-labelledby="props-name" hidden>
+        <header>
+          <h2 id="props-name"></h2>
+          <button id="props-undo" disabled>Undo</button>
+          <button id="props-done">Done</button>
+        </header>
+        <div id="props-now">
+          <p id="props-help"></p>
+          <p id="props-problem" role="status"></p>
+          <div id="props-actions">
+            <button id="props-put">Put it here</button>
+            <button id="props-move">Move</button>
+            <button id="props-remove">Remove</button>
+            <button id="props-away">Never mind</button>
+          </div>
+        </div>
+        <div id="props-find">
+          <input
+            id="props-search"
+            type="search"
+            placeholder="Search"
+            aria-label="Search the props"
+          />
+          <select id="props-category" aria-label="Kind"></select>
+        </div>
+        <div id="props-list"></div>
+        <p id="props-none" hidden>Nothing by that name.</p>
+        <a id="props-art" target="_blank" rel="noopener">Add your own art</a>
+      </section>
+      <div id="notices">
+        <p id="banner" role="status" hidden>
+          <span id="banner-text"></span>
+          <button id="banner-close" aria-label="Close this message">×</button>
+        </p>
+        <p id="lead" role="status" hidden>
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+            <path d="M21 12L5 4l4 8-4 8z" />
+          </svg>
+          <span id="lead-text"></span>
+          <button id="lead-stop">Stop ×</button>
+        </p>
+        <div role="status"><button id="news" hidden></button></div>
+      </div>
+      <button id="lantern" aria-pressed="false" hidden>
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+          <path
+            d="M9 6a3 3 0 0 1 6 0M8 6h8M7 9h10l-1 10H8zM6 21h12M12 16a2 2 0 0 0 2-2c0-1-2-3-2-3s-2 2-2 3a2 2 0 0 0 2 2"
+          />
+        </svg>
+        <span></span>
+      </button>
+    </main>
+    <aside id="side">
+      <div id="side-top">
+        <button id="inbox-open" hidden>Inbox</button>
+        <button id="side-close">Close ×</button>
+      </div>
+      <div id="side-page"></div>
+    </aside>
+    <dialog id="modal" aria-labelledby="modal-title">
+      <h2 id="modal-title"></h2>
+      <button id="modal-close">Close</button>
+      <div id="modal-page"></div>
+    </dialog>
+    <dialog id="settings" aria-labelledby="settings-title">
+      <form method="dialog">
+        <h2 id="settings-title">Settings</h2>
+        <label
+          ><input id="hear-world" type="checkbox" /> Sounds of the world (doors, fires, rain)</label
+        >
+        <label><input id="hear-radio" type="checkbox" /> The radio</label>
+        <p id="song" hidden></p>
+        <label><input id="see-weather" type="checkbox" /> Rain, snow and fog on the screen</label>
+        <label><input id="camera-on" type="checkbox" /> Show my camera over my figure</label>
+        <label hidden
+          >Microphone
+          <select id="microphone"></select
+        ></label>
+        <label hidden
+          >Camera
+          <select id="camera"></select
+        ></label>
+        <label hidden
+          >Speaker
+          <select id="speaker"></select
+        ></label>
+        <p id="devices-note">
+          To pick a microphone, camera or speaker, turn your microphone or camera on first.
+        </p>
+        <p id="settings-more">
+          <a id="credits" href="#" target="_blank" rel="noopener">Credits</a>
+          <a id="log-out" href="/log-out">Log out</a>
+        </p>
+        <button>Done</button>
+      </form>
+    </dialog>
+    <dialog id="notice" aria-labelledby="notice-title">
+      <form method="dialog">
+        <h2 id="notice-title"></h2>
+        <p id="notice-text"></p>
+        <button>OK</button>
+      </form>
+    </dialog>
+    <div id="scripts" hidden></div>
+    <div id="cover" role="alert">
+      <h1 id="cover-title" class="walking-in">Walking in...</h1>
+      <p id="cover-text"></p>
+      <button id="cover-again" hidden></button>
+      <a id="cover-home" href="/" hidden>Go to the start</a>
+    </div>
+    <script type="module" src="/src/client/main.ts"></script>
+  </body>
+</html>

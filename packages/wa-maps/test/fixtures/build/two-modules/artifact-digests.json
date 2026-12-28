@@ -1,0 +1,1699 @@
+{
+  "schemaVersion": "artifact-digests@1",
+  "fixtureId": "build.two-modules",
+  "fixtureHarness": {
+    "id": "two-module-compatibility-harness-v1",
+    "runtimeToolchain": {
+      "architecture": "x64",
+      "nodeVersion": "v24.12.0",
+      "platform": "linux",
+      "pngEncoder": "pngjs-sync-write-lockfile-pinned",
+      "zlibVersion": "1.3.1-470d3a2"
+    },
+    "sourceFiles": [
+      {
+        "byteLength": 93836,
+        "path": "packages/wa-maps/test/fixtures/build/two-modules/fixture-lib.ts",
+        "sha256": "0da64e2a2e012c6f088bcb9d32b3ec879ce2ed64cd22ecf8bbee49a5e9ded6a8"
+      },
+      {
+        "byteLength": 573,
+        "path": "packages/wa-maps/test/fixtures/build/two-modules/generate-current.ts",
+        "sha256": "18286e44e941569dcfa43c995a618ac8d5012eb2b14ef60e9920a86384a170d0"
+      }
+    ]
+  },
+  "inputSnapshotHash": "1f9503cad20b6b697f2f9d74a888d16117352bf02598d5d9daae2dcd6fff4b5e",
+  "contentHash": "a7e3c1ba46a9d6c1528c95035ce4bd20442e5c95701b2032b402904b8deed6e6",
+  "runtimeArtifacts": [
+    {
+      "path": "ATTRIBUTION.md",
+      "role": "attribution",
+      "sha256": "526e7c3c4943761f2cd45b3339dde670477e9fd02290b5aec2084eba8a0aff89",
+      "byteLength": 16596
+    },
+    {
+      "path": "credits/lpc-beach-desert/lpc-beach-desert/CREDITS-beach-desert.txt",
+      "role": "attribution",
+      "sha256": "38f03eca3888fc1310daa0ab59b50053a93b0c01e30f2a39f26a8f2fefce02c5",
+      "byteLength": 1036
+    },
+    {
+      "path": "credits/lpc-brick-edging/SOURCE.txt",
+      "role": "attribution",
+      "sha256": "1eb8dfdc9f6a65295ff25e8cb56e303e093c50b79f6a5268e0ff2935763a061a",
+      "byteLength": 732
+    },
+    {
+      "path": "credits/lpc-bricks/lpc-bricks-v6/CREDITS-bricks.txt",
+      "role": "attribution",
+      "sha256": "45d191adb4e968b9899c6672d152acf308d367ed5896497442cb1152b7f6a115",
+      "byteLength": 806
+    },
+    {
+      "path": "credits/lpc-building-fronts/CREDITS.txt",
+      "role": "attribution",
+      "sha256": "06953ca3bd2eb7f9eb747e2397bd92cf673db7c7b20d39148aaef76b39484361",
+      "byteLength": 811
+    },
+    {
+      "path": "credits/lpc-city-inside/LPC_city_inside/credits.txt",
+      "role": "attribution",
+      "sha256": "c64f8ed198c81911791e546bf74295258744fade93b2b90c057add97b6858870",
+      "byteLength": 742
+    },
+    {
+      "path": "credits/lpc-city-outside/LPC_city_outside/credits.txt",
+      "role": "attribution",
+      "sha256": "4a261bf4e84a57017f6f840eecee1a913c676da491c83f274f7645f760c618f8",
+      "byteLength": 840
+    },
+    {
+      "path": "credits/lpc-conifers/lpc-conifers/CREDITS-conifers.txt",
+      "role": "attribution",
+      "sha256": "a408fda0064717ee674ae88ac0d70bb5fea2de448787d6563d2d97ab9a346752",
+      "byteLength": 808
+    },
+    {
+      "path": "credits/lpc-containers/container-v4_1/CREDITS-container.txt",
+      "role": "attribution",
+      "sha256": "f9122d4d41825ba4527ffe53601cbdb8f57f72b31e679f3432ae5d4a4c2c0dbb",
+      "byteLength": 946
+    },
+    {
+      "path": "credits/lpc-desert-ruins/lpc-desert-ruins/CREDITS-desert-ruins.txt",
+      "role": "attribution",
+      "sha256": "b7c88624031adf5fa50ce125e9917ff9f31fd1dad5b63b5abcac809bb997c4e8",
+      "byteLength": 761
+    },
+    {
+      "path": "credits/lpc-floors/lpc-floors/CREDITS-floors.txt",
+      "role": "attribution",
+      "sha256": "7a61340a6b016b86bcc54d39a535d93e58e8cd42d1080f7bee3747aa4c1b9c28",
+      "byteLength": 1039
+    },
+    {
+      "path": "credits/lpc-flowers-plants-fungi-wood/lpc-flowers-plants-fungi-wood/CREDITS-plants.txt",
+      "role": "attribution",
+      "sha256": "28bf133c85265ae95648a23123905a31ec8b0f12d6ad4b98a536a7c654b2e46c",
+      "byteLength": 1133
+    },
+    {
+      "path": "credits/lpc-house-interior-and-decorations/LPC_house_interior/credits.txt",
+      "role": "attribution",
+      "sha256": "a5744b7c569cab4ad298e1ff5309c1137f0df467d97ba9acff529f502a342db3",
+      "byteLength": 927
+    },
+    {
+      "path": "credits/lpc-medieval-village-decorations/decoration_medieval/CREDITS-decorations-medieval.txt",
+      "role": "attribution",
+      "sha256": "c5922f1ebc9c3b07d3fd4f14750ddc3cf78bdf7ff75857c847e861b1d66d24a0",
+      "byteLength": 1254
+    },
+    {
+      "path": "credits/lpc-mountains/tiled/CREDITS-mountains.txt",
+      "role": "attribution",
+      "sha256": "ef264d5c9dfee276b474e56a62c1b260c5aeafde218c34fd3c9d186ca2d96f0c",
+      "byteLength": 1097
+    },
+    {
+      "path": "credits/lpc-revised-upstream/Credits.txt",
+      "role": "attribution",
+      "sha256": "c6fab7a67097bab755ac5248d9e3913bf2609502ee9df17836cf93a35e530779",
+      "byteLength": 825
+    },
+    {
+      "path": "credits/lpc-revised-upstream/Objects/Furniture/Beds/Credits.txt",
+      "role": "attribution",
+      "sha256": "42583e469e600206f5570464850dac9d38cb5ad6f425a4743422b9989781cc6c",
+      "byteLength": 871
+    },
+    {
+      "path": "credits/lpc-revised-upstream/Objects/Furniture/Credits.txt",
+      "role": "attribution",
+      "sha256": "d67ede5d761b8e2725ad68f0cd58a504883d81d1edc72252a2f3428bab152368",
+      "byteLength": 861
+    },
+    {
+      "path": "credits/lpc-revised-upstream/Objects/Furniture/Rugs/Credits.txt",
+      "role": "attribution",
+      "sha256": "9d6bb11d83cb686a1372bd5ba567792d7528b6d79d7958870e37c30f6e2dc894",
+      "byteLength": 871
+    },
+    {
+      "path": "credits/lpc-revised-upstream/Objects/Furniture/Seating/Credits.txt",
+      "role": "attribution",
+      "sha256": "4d2d13fd76afdef9847094948c32013fa61d9b9adb52836a8ac542abdfbaf91b",
+      "byteLength": 877
+    },
+    {
+      "path": "credits/lpc-revised-upstream/Objects/Furniture/Sewing & Weaving/Credits.txt",
+      "role": "attribution",
+      "sha256": "15ff7f201a5c8996e1226475d54c2e05b82f5619e10970abe8c747ed2a45939a",
+      "byteLength": 895
+    },
+    {
+      "path": "credits/lpc-revised-upstream/Objects/Furniture/Smithing/Credits.txt",
+      "role": "attribution",
+      "sha256": "46c832821874528960962826d712188849199fc4652707c3263cb7f0f0b7fe87",
+      "byteLength": 879
+    },
+    {
+      "path": "credits/lpc-revised-upstream/Objects/Small Items/Credits.txt",
+      "role": "attribution",
+      "sha256": "bf0cbfd8125ce1b98516fd4e954d344352ddb59ff2c019a42c1e32c26965eb4f",
+      "byteLength": 865
+    },
+    {
+      "path": "credits/lpc-revised-upstream/Objects/Small Items/Ores & Ingots/Credits.txt",
+      "role": "attribution",
+      "sha256": "212b12143e983a6c9676f2878236b3f32e08790209ec5a6c5a76d316338a14e4",
+      "byteLength": 893
+    },
+    {
+      "path": "credits/lpc-revised-upstream/Objects/Wall Items/Credits.txt",
+      "role": "attribution",
+      "sha256": "1165bdb7666060b542998cf01b93e471d2f3fa8b930f507ce65111ae9a0f23ac",
+      "byteLength": 863
+    },
+    {
+      "path": "credits/lpc-rocks/rocks/CREDITS-rocks.txt",
+      "role": "attribution",
+      "sha256": "380437ed895762179efa6696f9f430494a699fdd9673b16b08f43b3302c44b03",
+      "byteLength": 985
+    },
+    {
+      "path": "credits/lpc-roofs/lpc-roofs-v2/CREDITS-roofs.txt",
+      "role": "attribution",
+      "sha256": "32acf7caab7a438f1b814a3e3a97b4b6d1fcaa7c74a0bf3e335aed0e8c0bf711",
+      "byteLength": 778
+    },
+    {
+      "path": "credits/lpc-signposts-graves/SOURCE.txt",
+      "role": "attribution",
+      "sha256": "cc90afabfbbae977c6e818d2f4d6b89e51a45f98bdf2f4d14f723dee23d61b5b",
+      "byteLength": 746
+    },
+    {
+      "path": "credits/lpc-streets-bc16/SOURCE.txt",
+      "role": "attribution",
+      "sha256": "fe44a98187ed9156721347294fc30e62ece2400659574dc41a281482b0831b19",
+      "byteLength": 615
+    },
+    {
+      "path": "credits/lpc-terrains/lpc-terrains/CREDITS-terrain.txt",
+      "role": "attribution",
+      "sha256": "0c80e0efda5781f20030a1643763e0e50d5bc101bee863de956642c37cb971a5",
+      "byteLength": 976
+    },
+    {
+      "path": "credits/lpc-trees/lpc-trees/CREDITS-trees.txt",
+      "role": "attribution",
+      "sha256": "63312dd9daf16964803c0b05731a80f9b9641a8fe704d8e241f02a422f8db702",
+      "byteLength": 1037
+    },
+    {
+      "path": "credits/lpc-victorian-buildings/lpc-victorian-buildings/CREDITS-victorian.txt",
+      "role": "attribution",
+      "sha256": "100e4636eebc8daf95dec51673d872c7d97964c8c15da81471776d5db9964b14",
+      "byteLength": 849
+    },
+    {
+      "path": "credits/lpc-walls/lpc-walls/CREDITS-walls.txt",
+      "role": "attribution",
+      "sha256": "e3952002bbccb920a799d438ed31b0cb470329d9b77598e4b0a6ea7cccb3209e",
+      "byteLength": 995
+    },
+    {
+      "path": "credits/lpc-windows-doors/SOURCE.txt",
+      "role": "attribution",
+      "sha256": "2f35f161ffd50315bb491126084c7817d7c4be7f47f682806cc32ec0b6f2c396",
+      "byteLength": 807
+    },
+    {
+      "path": "credits/lpc-windows-doors/lpc-windows-doors-v2/CREDITS-windows-doors.txt",
+      "role": "attribution",
+      "sha256": "2630aff147d44b41f78afc2ac6ff2e7a443a79739447ba76895c5400c03be9f9",
+      "byteLength": 879
+    },
+    {
+      "path": "credits/lpcr-paneled-house/CREDITS-lpcr-paneled-house.txt",
+      "role": "attribution",
+      "sha256": "ffe941297bb8aad97f07b54036d4c82a6659c6a023d244351c948be172ee806f",
+      "byteLength": 919
+    },
+    {
+      "path": "credits/lpcr-roofing/CREDITS-lpcr-roofing.txt",
+      "role": "attribution",
+      "sha256": "b85b065fddf9468b4569157354a69227d1b97139b43e34a62c5750bb3f8ae77e",
+      "byteLength": 793
+    },
+    {
+      "path": "credits/minzinn-vehicles/CREDITS.txt",
+      "role": "attribution",
+      "sha256": "309256efd931737a67b14cad0753bc0806a912367b8341aaec8bc29dd3039582",
+      "byteLength": 609
+    },
+    {
+      "path": "credits/ranitaya-city-shops/CREDITS.txt",
+      "role": "attribution",
+      "sha256": "6dcb31c53a133c47309644b31d3b7878b4140c0068b8dd33b2379097464abb9a",
+      "byteLength": 671
+    },
+    {
+      "path": "credits/universal-lpc-generator/CREDITS.csv",
+      "role": "attribution",
+      "sha256": "ce97959269b2d9a67d4323c6bbefc1924a7c0a734fc6e70e9146d260f7385203",
+      "byteLength": 755
+    },
+    {
+      "path": "credits/universal-lpc-generator/LICENSE",
+      "role": "attribution",
+      "sha256": "0bd7e8cd58588433843f8c7b85d82bb710e0d0a34e6fd6d5045de89f66d53c55",
+      "byteLength": 747
+    },
+    {
+      "path": "lobby/module-lobby.js",
+      "role": "script",
+      "sha256": "28bcc2e62cb303ffd58510ad7d0aff9d58762a30d9db5c73276b8faedb6cd26d",
+      "byteLength": 4841
+    },
+    {
+      "path": "lobby/module-lobby.tmj",
+      "role": "tmj",
+      "sha256": "2cf7bf1c0bbec53ae12b5e8d72367d5b982a9233b7c34b710fe101a100fe5c02",
+      "byteLength": 955379
+    },
+    {
+      "path": "lobby/module-lobby.wam",
+      "role": "wam",
+      "sha256": "22dd7d34fd72e14317d7e25c150699a1e1fec44c8541dec5f769aa91a899a9ae",
+      "byteLength": 970
+    },
+    {
+      "path": "lobby/tilesets/brick-fronts.png",
+      "role": "tileset",
+      "sha256": "ac4e3c777f70b41a6920a52de6a29efccb32ad5c0039320976a278cc5d38bafa",
+      "byteLength": 12516
+    },
+    {
+      "path": "lobby/tilesets/lpc-fence.png",
+      "role": "tileset",
+      "sha256": "49c2d2236ff9f0a6778f1d82dd23414134dbd76ba431fab73d00821d3e5911a1",
+      "byteLength": 1236
+    },
+    {
+      "path": "lobby/tilesets/lpc-road-markings.png",
+      "role": "tileset",
+      "sha256": "c3995007af7a1f2e66b094339fa260febfa726639f4cba023da31ee4f38ca157",
+      "byteLength": 2250
+    },
+    {
+      "path": "lobby/tilesets/lpc-sidewalk.png",
+      "role": "tileset",
+      "sha256": "5a188e4ecb992f864fcf58422e4331a4a26bb4551033cd926108671b0a091bb1",
+      "byteLength": 2272
+    },
+    {
+      "path": "lobby/tilesets/lpc-street-light.png",
+      "role": "tileset",
+      "sha256": "9f6a1036eb2487456c8d6cb72f5871154ad42ba8a68fefd35da4cb550b39fb36",
+      "byteLength": 862
+    },
+    {
+      "path": "lobby/tilesets/lpcr-brick-edging.png",
+      "role": "tileset",
+      "sha256": "913757c013b36b7dac7be288768fc4fcd3a7d9783ee5ff1e8728e29173e0b272",
+      "byteLength": 1761
+    },
+    {
+      "path": "lobby/tilesets/lpcr-buildings.png",
+      "role": "tileset",
+      "sha256": "adc930f49d5fce151860cb8e4056c694a3f966b4658e52543fa14790895191ae",
+      "byteLength": 122623
+    },
+    {
+      "path": "lobby/tilesets/lpcr-mansard-composed.png",
+      "role": "tileset",
+      "sha256": "1185944fafd6fb4f93d720fc9624c3958ae5d0a983ca1439d6ae8aa9e0e67b47",
+      "byteLength": 877
+    },
+    {
+      "path": "lobby/tilesets/lpcr-paneled-house.png",
+      "role": "tileset",
+      "sha256": "96d7e9ccbe95a6f8128fdc2cf655d79912971b17327b310382b137f020091edb",
+      "byteLength": 905
+    },
+    {
+      "path": "lobby/tilesets/lpcr-roofing-flat.png",
+      "role": "tileset",
+      "sha256": "2f172ddc085764792e8c80e20f919c17aae5ae9bc8bad50b22d3e284259c4106",
+      "byteLength": 8771
+    },
+    {
+      "path": "lobby/tilesets/lpcr-roofing-gable.png",
+      "role": "tileset",
+      "sha256": "5ed98960d9f8cb3bd2f662b5e158f75f3f32a647463ab134dabc0a20aabb5206",
+      "byteLength": 10724
+    },
+    {
+      "path": "lobby/tilesets/lpcr-roofing-trim.png",
+      "role": "tileset",
+      "sha256": "8bad17cb19a7a451112be8677058bd9210d4fc7bc864c1e0594ea8d1fd06dcaf",
+      "byteLength": 13036
+    },
+    {
+      "path": "lobby/tilesets/lpcr-terrain.png",
+      "role": "tileset",
+      "sha256": "d4a985529640d8f7011b1297437266f5d784aa43413e8776f3f52fdbca166838",
+      "byteLength": 122543
+    },
+    {
+      "path": "lobby/tilesets/lpct-bricks.png",
+      "role": "tileset",
+      "sha256": "e7f042d069492e207bcce1d2862754f362c40237e095db3d01dc373a0f55ef8f",
+      "byteLength": 62314
+    },
+    {
+      "path": "lobby/tilesets/lpct-containers.png",
+      "role": "tileset",
+      "sha256": "28c2a1a9cefcf0307ad4aa90eb5f2ae8c85884671c5629b099b9c0a84bb9701b",
+      "byteLength": 31267
+    },
+    {
+      "path": "lobby/tilesets/lpct-deco-med.png",
+      "role": "tileset",
+      "sha256": "20ab26b61ce687305b101b5e38a3435f10c5fa7ac3cfee024d011fa0b8dbcb1f",
+      "byteLength": 31148
+    },
+    {
+      "path": "lobby/tilesets/lpct-desert-ruins.png",
+      "role": "tileset",
+      "sha256": "7754cae91ab913ab24d32923ffe441070301203d9e3c45b751f38ba914014628",
+      "byteLength": 31154
+    },
+    {
+      "path": "lobby/tilesets/lpct-fence-med.png",
+      "role": "tileset",
+      "sha256": "69287983f13d768834bc073f453e5da70b40e07da3dea74f121d31af8d779e8a",
+      "byteLength": 15703
+    },
+    {
+      "path": "lobby/tilesets/lpct-floors.png",
+      "role": "tileset",
+      "sha256": "f3c2b88a721dcdea60ba539928375b1c59a49032bb4c41fed899df4330c2c266",
+      "byteLength": 62275
+    },
+    {
+      "path": "lobby/tilesets/lpct-mountains.png",
+      "role": "tileset",
+      "sha256": "c12295afa620582612c304da3a2d3e30d24b630695eb5e81d6e53b715349332b",
+      "byteLength": 155170
+    },
+    {
+      "path": "lobby/tilesets/lpct-roofs.png",
+      "role": "tileset",
+      "sha256": "e1fe1640777cc7c22d3662ef05b33b03c93a40fdf0975531ea7f34b8bcfb8690",
+      "byteLength": 123776
+    },
+    {
+      "path": "lobby/tilesets/lpct-street.png",
+      "role": "tileset",
+      "sha256": "4b9548ca908ceb861da362bb9f21e34b3162e60963e057a8fd07d36388c2a22e",
+      "byteLength": 877
+    },
+    {
+      "path": "lobby/tilesets/lpct-terrains.png",
+      "role": "tileset",
+      "sha256": "395676d062f6cbfc7c2326bcb1cf5faf508536b2cb160be4ecedd2c77bb3ad91",
+      "byteLength": 62128
+    },
+    {
+      "path": "lobby/tilesets/lpct-trees.png",
+      "role": "tileset",
+      "sha256": "c7558d131e8a54294f12c3cff4e927bf320045d69e3d110a84e84c3b703e51b9",
+      "byteLength": 31149
+    },
+    {
+      "path": "lobby/tilesets/lpct-victorian.png",
+      "role": "tileset",
+      "sha256": "3dfdfa9ec3de0180eaecd67b331ddffd606f84ecf755788e48490a30962629b0",
+      "byteLength": 93070
+    },
+    {
+      "path": "lobby/tilesets/lpct-walls.png",
+      "role": "tileset",
+      "sha256": "fb68fdba04ee7c7e2c15f9c5a3283d6f8001d95a93337585f90d328b9879e076",
+      "byteLength": 187164
+    },
+    {
+      "path": "lobby/tilesets/lpcu-props.png",
+      "role": "tileset",
+      "sha256": "95eeccc86c0e763012b31fd4cab75d548cd3065d5b6c6ff9fa5e9846a82f7c05",
+      "byteLength": 620
+    },
+    {
+      "path": "lobby/tilesets/lpcw-doors.png",
+      "role": "tileset",
+      "sha256": "9d43f4ee5a078c9042277a9057270d297c7d8eb93d11bde8a25caa1ac5e6ae79",
+      "byteLength": 620
+    },
+    {
+      "path": "lobby/tilesets/lpcw-windows.png",
+      "role": "tileset",
+      "sha256": "98a86f39ba4aacedf3ff95c1aa8b98f7eed177a7ac954cd1a0770242d7a89522",
+      "byteLength": 7849
+    },
+    {
+      "path": "lobby/tilesets/module-lobby-light.png",
+      "role": "tileset",
+      "sha256": "c042a5893bae0491f7b86cabe2dc4269f7d8ec09b859ee2ce27c75ba5a8c0169",
+      "byteLength": 84
+    },
+    {
+      "path": "lobby/tilesets/props-authored-colonial.png",
+      "role": "tileset",
+      "sha256": "ce5b9d456ca9f298cb547c7229df6b03501ccb3e82178bcb0d76edcefeb3a816",
+      "byteLength": 7921
+    },
+    {
+      "path": "lobby/tilesets/props-authored-domestic-furnishings.png",
+      "role": "tileset",
+      "sha256": "27f1697069964ea7b344576e2a3478bb22bbb9b81faea5548d34921aab2877b4",
+      "byteLength": 2568
+    },
+    {
+      "path": "lobby/tilesets/props-authored-drawn-home-worn.png",
+      "role": "tileset",
+      "sha256": "f382f823418bd8e5baf8de2a87db433c270715dde6f11c78e6bc293e72edf010",
+      "byteLength": 4479
+    },
+    {
+      "path": "lobby/tilesets/props-authored-drawn-home.png",
+      "role": "tileset",
+      "sha256": "87db0327a647bcba12e49951b657eb967d6f06cda033b60e82e45a3cdb240c50",
+      "byteLength": 6934
+    },
+    {
+      "path": "lobby/tilesets/props-authored-drawn-rooms.png",
+      "role": "tileset",
+      "sha256": "f1a5c5d795e47c6d51863db415aa373238e159baf07b6723723faa722e897a7d",
+      "byteLength": 10810
+    },
+    {
+      "path": "lobby/tilesets/props-authored-drawn-ruins.png",
+      "role": "tileset",
+      "sha256": "daa9b4dcb79f44d83ffd570e9ea4f18787aa9662767d3e25abf4501fea4764c4",
+      "byteLength": 14173
+    },
+    {
+      "path": "lobby/tilesets/props-authored-drawn-shelter.png",
+      "role": "tileset",
+      "sha256": "a721f36702d656101ea11c3d3eb2c92e9479ba8f1d046f5dc16f10aad82d91ec",
+      "byteLength": 8893
+    },
+    {
+      "path": "lobby/tilesets/props-authored-lpcu-domestic.png",
+      "role": "tileset",
+      "sha256": "798b1c91763297a5a96761ff1b0efeeceb3ee1367627d74df4697522294cb049",
+      "byteLength": 613
+    },
+    {
+      "path": "lobby/tilesets/props-authored-revised-seats-lights.png",
+      "role": "tileset",
+      "sha256": "a6088be9a41873b51e39819465f61e5cf52618a3915a4c1a453b8dbe4c0e38b9",
+      "byteLength": 3998
+    },
+    {
+      "path": "lobby/tilesets/props-authored-revised-work-yards.png",
+      "role": "tileset",
+      "sha256": "3e67e09db38f61c20a49694735f5cb967cc7858f432ce7b21a848afe33b4283b",
+      "byteLength": 2086
+    },
+    {
+      "path": "lobby/tilesets/props-authored-victorian-accessories.png",
+      "role": "tileset",
+      "sha256": "28dbde7ab8e9fad63e855a5ac303bde575f119ab2317d0e70a87fca26da7d037",
+      "byteLength": 4502
+    },
+    {
+      "path": "lobby/tilesets/props-authored-victorian-mansion.png",
+      "role": "tileset",
+      "sha256": "65701dec4892fb58a5a195c2e2b23d94f48bc1f81ccdeb7657588dbcb043a3d5",
+      "byteLength": 1585
+    },
+    {
+      "path": "lobby/tilesets/props-authored-victorian-tenement.png",
+      "role": "tileset",
+      "sha256": "b1ed2371a3f53f0351dada75b973e0e289dcb7d4bbfa67ec6badb800dfdf2c48",
+      "byteLength": 3536
+    },
+    {
+      "path": "lobby/tilesets/props-beach-desert.png",
+      "role": "tileset",
+      "sha256": "48fcc13a97966f3059c852a364b134c5256df4652efb7e5d2eb4c68850366095",
+      "byteLength": 5504
+    },
+    {
+      "path": "lobby/tilesets/props-cabin-doors.png",
+      "role": "tileset",
+      "sha256": "3f0dd78da9f1cd0eecff62e9b97ab0ed520e4c41fb96bec4d5075cf67efc59cf",
+      "byteLength": 1187
+    },
+    {
+      "path": "lobby/tilesets/props-cabin-porch.png",
+      "role": "tileset",
+      "sha256": "a9c41ed52fa26c2a82f4bc991862d6608c67039d5b4ec4e0b30211519635908e",
+      "byteLength": 2511
+    },
+    {
+      "path": "lobby/tilesets/props-cabin-windows.png",
+      "role": "tileset",
+      "sha256": "9b86b08bc5d7bc9caa0ae25de1406e3b7aa8ac2beefe096b8ee065b3122d6f85",
+      "byteLength": 2474
+    },
+    {
+      "path": "lobby/tilesets/props-cars.png",
+      "role": "tileset",
+      "sha256": "7fd323db6ec860f27d90b67f0a08d1f9adba27866dd41303294048568f791120",
+      "byteLength": 31307
+    },
+    {
+      "path": "lobby/tilesets/props-containers.png",
+      "role": "tileset",
+      "sha256": "98606ffe1386e7b2dae555ea4fe2a586c022d050a8b324c08986daeacc64db07",
+      "byteLength": 15212
+    },
+    {
+      "path": "lobby/tilesets/props-doors.png",
+      "role": "tileset",
+      "sha256": "6982e574a32e572e2e9cfc87bedc3c81299fac3d9bca3e745830db28bc44a533",
+      "byteLength": 3007
+    },
+    {
+      "path": "lobby/tilesets/props-reviewed-city-inside.png",
+      "role": "tileset",
+      "sha256": "0353157487c03289b2198f00d51c3e76f936448428af2049c18843d072f8aebe",
+      "byteLength": 2075
+    },
+    {
+      "path": "lobby/tilesets/props-reviewed-city-outside.png",
+      "role": "tileset",
+      "sha256": "95081dd7ef0ccb3ce0c6b52796bb255e199afbcac0b62a3cb37e57b996efdcdd",
+      "byteLength": 1576
+    },
+    {
+      "path": "lobby/tilesets/props-reviewed-conifers.png",
+      "role": "tileset",
+      "sha256": "2ea099b939b29d0776adf390d0c4844d5fb8d0f4f79cf8194ba6d4b4c46ca87b",
+      "byteLength": 8439
+    },
+    {
+      "path": "lobby/tilesets/props-reviewed-home-objects.png",
+      "role": "tileset",
+      "sha256": "2b2e7e63c60731e646da6e867939ff9e72c5fa95117a97e68ea2c9061f1ae3f2",
+      "byteLength": 1602
+    },
+    {
+      "path": "lobby/tilesets/props-reviewed-interior.png",
+      "role": "tileset",
+      "sha256": "ac2b30f2a6254c122cea992a7b7eddfe73e02c5fec3249c9e1ce252449e63105",
+      "byteLength": 3541
+    },
+    {
+      "path": "lobby/tilesets/props-reviewed-medieval.png",
+      "role": "tileset",
+      "sha256": "70572b992dc8b9a4d6f9371113966faa6ea9757343c263b501374badb22eb594",
+      "byteLength": 16718
+    },
+    {
+      "path": "lobby/tilesets/props-reviewed-modern-sign-poles.png",
+      "role": "tileset",
+      "sha256": "93ae5f07304690cfcfd4e5865c36791e6d77cc7b990f6115f79f6e1efcd58258",
+      "byteLength": 1588
+    },
+    {
+      "path": "lobby/tilesets/props-reviewed-modern-tires.png",
+      "role": "tileset",
+      "sha256": "79e4d734187072eb4a7a8a6c8cd2f073def7bb3df4879667c57760a4fdda3c29",
+      "byteLength": 1591
+    },
+    {
+      "path": "lobby/tilesets/props-reviewed-modern-traffic-cones.png",
+      "role": "tileset",
+      "sha256": "71e2f328ff4f9ef777da26257a52151f5f273be8c73b2f5958039c5b4a027bee",
+      "byteLength": 617
+    },
+    {
+      "path": "lobby/tilesets/props-reviewed-modern-trash-bins.png",
+      "role": "tileset",
+      "sha256": "5d4fa02c33142a6de231c4e96e651015cbedf651ab5f6f81056fcaad3b241f7f",
+      "byteLength": 610
+    },
+    {
+      "path": "lobby/tilesets/props-reviewed-plants-wood.png",
+      "role": "tileset",
+      "sha256": "1a7e1e2de1546d0bedf17a67995c699f5d5060235ed3fe1a5cf70bcfe3da8952",
+      "byteLength": 7887
+    },
+    {
+      "path": "lobby/tilesets/props-reviewed-ruins.png",
+      "role": "tileset",
+      "sha256": "5d3c855433711322431a9234fc01ccf34fe4db85ef77ca797b7fdf58f0e9c569",
+      "byteLength": 2576
+    },
+    {
+      "path": "lobby/tilesets/props-rocks.png",
+      "role": "tileset",
+      "sha256": "b01a36fac76ba35b3b357171763b34fdc2f2a9c67b21c58516fdc398067ee516",
+      "byteLength": 19029
+    },
+    {
+      "path": "lobby/tilesets/props-signposts.png",
+      "role": "tileset",
+      "sha256": "89a5c22bcb86e83917097bffe41a08fa0f0d7f3c35f6d3f49288a24df5f5cac4",
+      "byteLength": 1107
+    },
+    {
+      "path": "lobby/tilesets/props-step-doors.png",
+      "role": "tileset",
+      "sha256": "9e5bf8a825760528db19d6f2b6b5be2133a8421ba89bae697db52d53b3489b96",
+      "byteLength": 1364
+    },
+    {
+      "path": "lobby/tilesets/props-trees.png",
+      "role": "tileset",
+      "sha256": "bcde18b498188e26dc644a50d3113049d68773029cbf3e0be40459e2ac2bc7c5",
+      "byteLength": 19147
+    },
+    {
+      "path": "lobby/tilesets/props-windows.png",
+      "role": "tileset",
+      "sha256": "99b59b08333cf15ef27343fbd3a4178a58633ec7ddba6fd6b8d7575a7859b54c",
+      "byteLength": 5361
+    },
+    {
+      "path": "lobby/tilesets/props-wreck-ambulance-burnt.png",
+      "role": "tileset",
+      "sha256": "f3a3f1143d206cf74f2adba14d23392328f2b5a7505a4250510d451aa5e552dd",
+      "byteLength": 9461
+    },
+    {
+      "path": "lobby/tilesets/props-wreck-ambulance-rusted.png",
+      "role": "tileset",
+      "sha256": "cd9b263a61114fcf5b460fd8fe6e77efd48de70809c8277bc059e90848483386",
+      "byteLength": 8903
+    },
+    {
+      "path": "lobby/tilesets/props-wreck-boxtruck-burnt.png",
+      "role": "tileset",
+      "sha256": "ab6d966dd2129ee8bc299855713eb36705c157af4b1ad420b8a8372babcb7d9e",
+      "byteLength": 8865
+    },
+    {
+      "path": "lobby/tilesets/props-wreck-boxtruck-rusted.png",
+      "role": "tileset",
+      "sha256": "d26cdf965361ba361c7ea32e94512e7a7eab2a146b0f33e72dccdada4e040fe4",
+      "byteLength": 8940
+    },
+    {
+      "path": "lobby/tilesets/props-wreck-bus-burnt.png",
+      "role": "tileset",
+      "sha256": "e2c0d9c2cba3baf1cf251a1863543560f6a144d99e1a381fd4e8c6b3317d1c9e",
+      "byteLength": 16612
+    },
+    {
+      "path": "lobby/tilesets/props-wreck-bus-rusted.png",
+      "role": "tileset",
+      "sha256": "9d09916dc23460b5d32289db44b67180332db23b5ef574eb143b788a67c022ad",
+      "byteLength": 16680
+    },
+    {
+      "path": "lobby/tilesets/props-wreck-camper-burnt.png",
+      "role": "tileset",
+      "sha256": "0b594dae4d5b8d10e7acf04741e4876c57a706b6cb7abd723ba2e48aef015317",
+      "byteLength": 9468
+    },
+    {
+      "path": "lobby/tilesets/props-wreck-camper-rusted.png",
+      "role": "tileset",
+      "sha256": "b2296d91038d9ff913b210987ed2f22ab41316971f193c53ca7c1efc1c94d5a3",
+      "byteLength": 9477
+    },
+    {
+      "path": "lobby/tilesets/props-wreck-cargo-truck-burnt.png",
+      "role": "tileset",
+      "sha256": "2990f79917382134ac69ed5dc1bf7c797530a880050e74b1ffaa75a5c92a73bf",
+      "byteLength": 9464
+    },
+    {
+      "path": "lobby/tilesets/props-wreck-cargo-truck-rusted.png",
+      "role": "tileset",
+      "sha256": "b3c96f10fd30fb5d52dccdcea697700b3d23ad6afc7664b462011d4c1d34801f",
+      "byteLength": 9963
+    },
+    {
+      "path": "lobby/tilesets/props-wreck-coupe-rusted.png",
+      "role": "tileset",
+      "sha256": "8d203fc7d5f27699a6718b5a18bb1f4c9e3001c30d0e945d5e0d34c58d8f9cc8",
+      "byteLength": 7270
+    },
+    {
+      "path": "lobby/tilesets/props-wreck-hatchback-burnt.png",
+      "role": "tileset",
+      "sha256": "cc69b14c757fcc4db11dfb69a6737ef773810a97ab071480548011f2979c638d",
+      "byteLength": 6723
+    },
+    {
+      "path": "lobby/tilesets/props-wreck-hatchback-rusted.png",
+      "role": "tileset",
+      "sha256": "7500f3766e1d0169b06f2b39b2644ec1982557081614a8012c495d7fae65eab3",
+      "byteLength": 6741
+    },
+    {
+      "path": "lobby/tilesets/props-wreck-jeep-burnt.png",
+      "role": "tileset",
+      "sha256": "1ed7700e09880f9017aaed66f368f6aff0f2e271601d22126e1eb3baf5300588",
+      "byteLength": 4519
+    },
+    {
+      "path": "lobby/tilesets/props-wreck-jeep-rusted.png",
+      "role": "tileset",
+      "sha256": "ce11362975e2cc52ec3db0f89e92712002ff85cc84945df6922d579656aadc94",
+      "byteLength": 4516
+    },
+    {
+      "path": "lobby/tilesets/props-wreck-limo-rusted.png",
+      "role": "tileset",
+      "sha256": "c5b3f046ca56ec3defb8bf90a1fee23159e64e88580a4e2656d79e67142198af",
+      "byteLength": 12215
+    },
+    {
+      "path": "lobby/tilesets/props-wreck-luxury-sedan-rusted.png",
+      "role": "tileset",
+      "sha256": "9ecb58759a5a9da4726475539211752ad9b0e3a9b63f39ec2ee69433fcee224f",
+      "byteLength": 7275
+    },
+    {
+      "path": "lobby/tilesets/props-wreck-minivan-burnt.png",
+      "role": "tileset",
+      "sha256": "a2217f58a232501dccefe01ec1b89abee55e8ffc48c3a268f38aa284e9442c65",
+      "byteLength": 7272
+    },
+    {
+      "path": "lobby/tilesets/props-wreck-minivan-rusted.png",
+      "role": "tileset",
+      "sha256": "8d1c52bafdc81967eeb99e4bdab03b5e343f7e833347ab5a00e85c4a53a4fc4d",
+      "byteLength": 7272
+    },
+    {
+      "path": "lobby/tilesets/props-wreck-muscle-car-rusted.png",
+      "role": "tileset",
+      "sha256": "907598875b7ede74b66a323dc767b7457b9b3ae4ec917d1e2f465fb631b35706",
+      "byteLength": 7256
+    },
+    {
+      "path": "lobby/tilesets/props-wreck-pickup-burnt.png",
+      "role": "tileset",
+      "sha256": "4056405ac661d7d6a50cf33b7125c0b2397e6027a2b70d60fd0488241a5a8c83",
+      "byteLength": 7279
+    },
+    {
+      "path": "lobby/tilesets/props-wreck-pickup-rusted.png",
+      "role": "tileset",
+      "sha256": "804d893aef6f793ab55c0f66cf3a1b18e1f2051f1660dde0580c0128bf89ea7f",
+      "byteLength": 7258
+    },
+    {
+      "path": "lobby/tilesets/props-wreck-police-rusted.png",
+      "role": "tileset",
+      "sha256": "65c76f06fb43b2f568732dabac3ea21e31359a42fad746f8b84c408223e3e821",
+      "byteLength": 7242
+    },
+    {
+      "path": "lobby/tilesets/props-wreck-sedan-burnt.png",
+      "role": "tileset",
+      "sha256": "cef38df59c5715704c1ff122a7fafec05224f816fa872c9060e3248bbc0589bd",
+      "byteLength": 7253
+    },
+    {
+      "path": "lobby/tilesets/props-wreck-sedan-rusted.png",
+      "role": "tileset",
+      "sha256": "6d46eb8d81479d5be2957d084117fc2e48aa1d5eb70f070cc0b0e9e99a92ac07",
+      "byteLength": 7241
+    },
+    {
+      "path": "lobby/tilesets/props-wreck-small-hatch-rusted.png",
+      "role": "tileset",
+      "sha256": "bbd349e968c91e0f5710f4210c2bc8bf4ffc172ecf4e4f7fa4b07415f8626456",
+      "byteLength": 4512
+    },
+    {
+      "path": "lobby/tilesets/props-wreck-sports-car-rusted.png",
+      "role": "tileset",
+      "sha256": "ccf6ac07f615d85a60a3ef49dbb154386caa2cc1bd0aeab21218a8ddaf0faf11",
+      "byteLength": 6721
+    },
+    {
+      "path": "lobby/tilesets/props-wreck-suv-burnt.png",
+      "role": "tileset",
+      "sha256": "31982d53bd006b00aed37c2d48bcf8393f712821fa9ddea4c6b97f79a19cec1a",
+      "byteLength": 5619
+    },
+    {
+      "path": "lobby/tilesets/props-wreck-suv-rusted.png",
+      "role": "tileset",
+      "sha256": "548905a108d4ba6e1ef6d0809e886773d9541227f0d49a72b803f71509f7e6b1",
+      "byteLength": 5618
+    },
+    {
+      "path": "lobby/tilesets/props-wreck-taxi-rusted.png",
+      "role": "tileset",
+      "sha256": "df032ddda4a3ce81ce4d67c182fb434ff589303df165067817f0320a2d6121dc",
+      "byteLength": 7271
+    },
+    {
+      "path": "lobby/tilesets/props-wreck-van-burnt.png",
+      "role": "tileset",
+      "sha256": "ee405350b926b66197607ffb39f6a126cacc4399f4a010d2d1269e99993c2a98",
+      "byteLength": 6686
+    },
+    {
+      "path": "lobby/tilesets/props-wreck-van-rusted.png",
+      "role": "tileset",
+      "sha256": "ae6f5f5ef40ae1af63aa81e7744c219646464d31767b2dbc75149a7cffe01971",
+      "byteLength": 6724
+    },
+    {
+      "path": "lobby/tilesets/props-wreck-wagon-burnt.png",
+      "role": "tileset",
+      "sha256": "b9f2d77821164cee367b75ded121b67a2ad99b9214827904e082c07770d0a910",
+      "byteLength": 7275
+    },
+    {
+      "path": "lobby/tilesets/props-wreck-wagon-rusted.png",
+      "role": "tileset",
+      "sha256": "a8155004ed8bc9e39418a49a99a492fa153c6c0021088a972de197eb6a386fdf",
+      "byteLength": 7266
+    },
+    {
+      "path": "lobby/tilesets/ruined-shops.png",
+      "role": "tileset",
+      "sha256": "a9f20f20d6bdb7c314308e06cd315c3bf7ccd41daa8faf3249508a408a81a85e",
+      "byteLength": 5978
+    },
+    {
+      "path": "lobby/tilesets/synthetic.png",
+      "role": "tileset",
+      "sha256": "a7404e1191a54b5d7b501d62f175cbb57fa9eed5aa41b7ffc68ff7d4ec8a6e90",
+      "byteLength": 6619
+    },
+    {
+      "path": "modules/tilesets/brick-fronts.png",
+      "role": "tileset",
+      "sha256": "ac4e3c777f70b41a6920a52de6a29efccb32ad5c0039320976a278cc5d38bafa",
+      "byteLength": 12516
+    },
+    {
+      "path": "modules/tilesets/lpc-fence.png",
+      "role": "tileset",
+      "sha256": "49c2d2236ff9f0a6778f1d82dd23414134dbd76ba431fab73d00821d3e5911a1",
+      "byteLength": 1236
+    },
+    {
+      "path": "modules/tilesets/lpc-road-markings.png",
+      "role": "tileset",
+      "sha256": "c3995007af7a1f2e66b094339fa260febfa726639f4cba023da31ee4f38ca157",
+      "byteLength": 2250
+    },
+    {
+      "path": "modules/tilesets/lpc-sidewalk.png",
+      "role": "tileset",
+      "sha256": "5a188e4ecb992f864fcf58422e4331a4a26bb4551033cd926108671b0a091bb1",
+      "byteLength": 2272
+    },
+    {
+      "path": "modules/tilesets/lpc-street-light.png",
+      "role": "tileset",
+      "sha256": "9f6a1036eb2487456c8d6cb72f5871154ad42ba8a68fefd35da4cb550b39fb36",
+      "byteLength": 862
+    },
+    {
+      "path": "modules/tilesets/lpcr-brick-edging.png",
+      "role": "tileset",
+      "sha256": "913757c013b36b7dac7be288768fc4fcd3a7d9783ee5ff1e8728e29173e0b272",
+      "byteLength": 1761
+    },
+    {
+      "path": "modules/tilesets/lpcr-buildings.png",
+      "role": "tileset",
+      "sha256": "adc930f49d5fce151860cb8e4056c694a3f966b4658e52543fa14790895191ae",
+      "byteLength": 122623
+    },
+    {
+      "path": "modules/tilesets/lpcr-mansard-composed.png",
+      "role": "tileset",
+      "sha256": "1185944fafd6fb4f93d720fc9624c3958ae5d0a983ca1439d6ae8aa9e0e67b47",
+      "byteLength": 877
+    },
+    {
+      "path": "modules/tilesets/lpcr-paneled-house.png",
+      "role": "tileset",
+      "sha256": "96d7e9ccbe95a6f8128fdc2cf655d79912971b17327b310382b137f020091edb",
+      "byteLength": 905
+    },
+    {
+      "path": "modules/tilesets/lpcr-roofing-flat.png",
+      "role": "tileset",
+      "sha256": "2f172ddc085764792e8c80e20f919c17aae5ae9bc8bad50b22d3e284259c4106",
+      "byteLength": 8771
+    },
+    {
+      "path": "modules/tilesets/lpcr-roofing-gable.png",
+      "role": "tileset",
+      "sha256": "5ed98960d9f8cb3bd2f662b5e158f75f3f32a647463ab134dabc0a20aabb5206",
+      "byteLength": 10724
+    },
+    {
+      "path": "modules/tilesets/lpcr-roofing-trim.png",
+      "role": "tileset",
+      "sha256": "8bad17cb19a7a451112be8677058bd9210d4fc7bc864c1e0594ea8d1fd06dcaf",
+      "byteLength": 13036
+    },
+    {
+      "path": "modules/tilesets/lpcr-terrain.png",
+      "role": "tileset",
+      "sha256": "d4a985529640d8f7011b1297437266f5d784aa43413e8776f3f52fdbca166838",
+      "byteLength": 122543
+    },
+    {
+      "path": "modules/tilesets/lpct-bricks.png",
+      "role": "tileset",
+      "sha256": "e7f042d069492e207bcce1d2862754f362c40237e095db3d01dc373a0f55ef8f",
+      "byteLength": 62314
+    },
+    {
+      "path": "modules/tilesets/lpct-containers.png",
+      "role": "tileset",
+      "sha256": "28c2a1a9cefcf0307ad4aa90eb5f2ae8c85884671c5629b099b9c0a84bb9701b",
+      "byteLength": 31267
+    },
+    {
+      "path": "modules/tilesets/lpct-deco-med.png",
+      "role": "tileset",
+      "sha256": "20ab26b61ce687305b101b5e38a3435f10c5fa7ac3cfee024d011fa0b8dbcb1f",
+      "byteLength": 31148
+    },
+    {
+      "path": "modules/tilesets/lpct-desert-ruins.png",
+      "role": "tileset",
+      "sha256": "7754cae91ab913ab24d32923ffe441070301203d9e3c45b751f38ba914014628",
+      "byteLength": 31154
+    },
+    {
+      "path": "modules/tilesets/lpct-fence-med.png",
+      "role": "tileset",
+      "sha256": "69287983f13d768834bc073f453e5da70b40e07da3dea74f121d31af8d779e8a",
+      "byteLength": 15703
+    },
+    {
+      "path": "modules/tilesets/lpct-floors.png",
+      "role": "tileset",
+      "sha256": "f3c2b88a721dcdea60ba539928375b1c59a49032bb4c41fed899df4330c2c266",
+      "byteLength": 62275
+    },
+    {
+      "path": "modules/tilesets/lpct-mountains.png",
+      "role": "tileset",
+      "sha256": "c12295afa620582612c304da3a2d3e30d24b630695eb5e81d6e53b715349332b",
+      "byteLength": 155170
+    },
+    {
+      "path": "modules/tilesets/lpct-roofs.png",
+      "role": "tileset",
+      "sha256": "e1fe1640777cc7c22d3662ef05b33b03c93a40fdf0975531ea7f34b8bcfb8690",
+      "byteLength": 123776
+    },
+    {
+      "path": "modules/tilesets/lpct-street.png",
+      "role": "tileset",
+      "sha256": "4b9548ca908ceb861da362bb9f21e34b3162e60963e057a8fd07d36388c2a22e",
+      "byteLength": 877
+    },
+    {
+      "path": "modules/tilesets/lpct-terrains.png",
+      "role": "tileset",
+      "sha256": "395676d062f6cbfc7c2326bcb1cf5faf508536b2cb160be4ecedd2c77bb3ad91",
+      "byteLength": 62128
+    },
+    {
+      "path": "modules/tilesets/lpct-trees.png",
+      "role": "tileset",
+      "sha256": "c7558d131e8a54294f12c3cff4e927bf320045d69e3d110a84e84c3b703e51b9",
+      "byteLength": 31149
+    },
+    {
+      "path": "modules/tilesets/lpct-victorian.png",
+      "role": "tileset",
+      "sha256": "3dfdfa9ec3de0180eaecd67b331ddffd606f84ecf755788e48490a30962629b0",
+      "byteLength": 93070
+    },
+    {
+      "path": "modules/tilesets/lpct-walls.png",
+      "role": "tileset",
+      "sha256": "fb68fdba04ee7c7e2c15f9c5a3283d6f8001d95a93337585f90d328b9879e076",
+      "byteLength": 187164
+    },
+    {
+      "path": "modules/tilesets/lpcu-props.png",
+      "role": "tileset",
+      "sha256": "95eeccc86c0e763012b31fd4cab75d548cd3065d5b6c6ff9fa5e9846a82f7c05",
+      "byteLength": 620
+    },
+    {
+      "path": "modules/tilesets/lpcw-doors.png",
+      "role": "tileset",
+      "sha256": "9d43f4ee5a078c9042277a9057270d297c7d8eb93d11bde8a25caa1ac5e6ae79",
+      "byteLength": 620
+    },
+    {
+      "path": "modules/tilesets/lpcw-windows.png",
+      "role": "tileset",
+      "sha256": "98a86f39ba4aacedf3ff95c1aa8b98f7eed177a7ac954cd1a0770242d7a89522",
+      "byteLength": 7849
+    },
+    {
+      "path": "modules/tilesets/props-authored-colonial.png",
+      "role": "tileset",
+      "sha256": "ce5b9d456ca9f298cb547c7229df6b03501ccb3e82178bcb0d76edcefeb3a816",
+      "byteLength": 7921
+    },
+    {
+      "path": "modules/tilesets/props-authored-domestic-furnishings.png",
+      "role": "tileset",
+      "sha256": "27f1697069964ea7b344576e2a3478bb22bbb9b81faea5548d34921aab2877b4",
+      "byteLength": 2568
+    },
+    {
+      "path": "modules/tilesets/props-authored-drawn-home-worn.png",
+      "role": "tileset",
+      "sha256": "f382f823418bd8e5baf8de2a87db433c270715dde6f11c78e6bc293e72edf010",
+      "byteLength": 4479
+    },
+    {
+      "path": "modules/tilesets/props-authored-drawn-home.png",
+      "role": "tileset",
+      "sha256": "87db0327a647bcba12e49951b657eb967d6f06cda033b60e82e45a3cdb240c50",
+      "byteLength": 6934
+    },
+    {
+      "path": "modules/tilesets/props-authored-drawn-rooms.png",
+      "role": "tileset",
+      "sha256": "f1a5c5d795e47c6d51863db415aa373238e159baf07b6723723faa722e897a7d",
+      "byteLength": 10810
+    },
+    {
+      "path": "modules/tilesets/props-authored-drawn-ruins.png",
+      "role": "tileset",
+      "sha256": "daa9b4dcb79f44d83ffd570e9ea4f18787aa9662767d3e25abf4501fea4764c4",
+      "byteLength": 14173
+    },
+    {
+      "path": "modules/tilesets/props-authored-drawn-shelter.png",
+      "role": "tileset",
+      "sha256": "a721f36702d656101ea11c3d3eb2c92e9479ba8f1d046f5dc16f10aad82d91ec",
+      "byteLength": 8893
+    },
+    {
+      "path": "modules/tilesets/props-authored-lpcu-domestic.png",
+      "role": "tileset",
+      "sha256": "798b1c91763297a5a96761ff1b0efeeceb3ee1367627d74df4697522294cb049",
+      "byteLength": 613
+    },
+    {
+      "path": "modules/tilesets/props-authored-revised-seats-lights.png",
+      "role": "tileset",
+      "sha256": "a6088be9a41873b51e39819465f61e5cf52618a3915a4c1a453b8dbe4c0e38b9",
+      "byteLength": 3998
+    },
+    {
+      "path": "modules/tilesets/props-authored-revised-work-yards.png",
+      "role": "tileset",
+      "sha256": "3e67e09db38f61c20a49694735f5cb967cc7858f432ce7b21a848afe33b4283b",
+      "byteLength": 2086
+    },
+    {
+      "path": "modules/tilesets/props-authored-victorian-accessories.png",
+      "role": "tileset",
+      "sha256": "28dbde7ab8e9fad63e855a5ac303bde575f119ab2317d0e70a87fca26da7d037",
+      "byteLength": 4502
+    },
+    {
+      "path": "modules/tilesets/props-authored-victorian-mansion.png",
+      "role": "tileset",
+      "sha256": "65701dec4892fb58a5a195c2e2b23d94f48bc1f81ccdeb7657588dbcb043a3d5",
+      "byteLength": 1585
+    },
+    {
+      "path": "modules/tilesets/props-authored-victorian-tenement.png",
+      "role": "tileset",
+      "sha256": "b1ed2371a3f53f0351dada75b973e0e289dcb7d4bbfa67ec6badb800dfdf2c48",
+      "byteLength": 3536
+    },
+    {
+      "path": "modules/tilesets/props-beach-desert.png",
+      "role": "tileset",
+      "sha256": "48fcc13a97966f3059c852a364b134c5256df4652efb7e5d2eb4c68850366095",
+      "byteLength": 5504
+    },
+    {
+      "path": "modules/tilesets/props-cabin-doors.png",
+      "role": "tileset",
+      "sha256": "3f0dd78da9f1cd0eecff62e9b97ab0ed520e4c41fb96bec4d5075cf67efc59cf",
+      "byteLength": 1187
+    },
+    {
+      "path": "modules/tilesets/props-cabin-porch.png",
+      "role": "tileset",
+      "sha256": "a9c41ed52fa26c2a82f4bc991862d6608c67039d5b4ec4e0b30211519635908e",
+      "byteLength": 2511
+    },
+    {
+      "path": "modules/tilesets/props-cabin-windows.png",
+      "role": "tileset",
+      "sha256": "9b86b08bc5d7bc9caa0ae25de1406e3b7aa8ac2beefe096b8ee065b3122d6f85",
+      "byteLength": 2474
+    },
+    {
+      "path": "modules/tilesets/props-cars.png",
+      "role": "tileset",
+      "sha256": "7fd323db6ec860f27d90b67f0a08d1f9adba27866dd41303294048568f791120",
+      "byteLength": 31307
+    },
+    {
+      "path": "modules/tilesets/props-containers.png",
+      "role": "tileset",
+      "sha256": "98606ffe1386e7b2dae555ea4fe2a586c022d050a8b324c08986daeacc64db07",
+      "byteLength": 15212
+    },
+    {
+      "path": "modules/tilesets/props-doors.png",
+      "role": "tileset",
+      "sha256": "6982e574a32e572e2e9cfc87bedc3c81299fac3d9bca3e745830db28bc44a533",
+      "byteLength": 3007
+    },
+    {
+      "path": "modules/tilesets/props-reviewed-city-inside.png",
+      "role": "tileset",
+      "sha256": "0353157487c03289b2198f00d51c3e76f936448428af2049c18843d072f8aebe",
+      "byteLength": 2075
+    },
+    {
+      "path": "modules/tilesets/props-reviewed-city-outside.png",
+      "role": "tileset",
+      "sha256": "95081dd7ef0ccb3ce0c6b52796bb255e199afbcac0b62a3cb37e57b996efdcdd",
+      "byteLength": 1576
+    },
+    {
+      "path": "modules/tilesets/props-reviewed-conifers.png",
+      "role": "tileset",
+      "sha256": "2ea099b939b29d0776adf390d0c4844d5fb8d0f4f79cf8194ba6d4b4c46ca87b",
+      "byteLength": 8439
+    },
+    {
+      "path": "modules/tilesets/props-reviewed-home-objects.png",
+      "role": "tileset",
+      "sha256": "2b2e7e63c60731e646da6e867939ff9e72c5fa95117a97e68ea2c9061f1ae3f2",
+      "byteLength": 1602
+    },
+    {
+      "path": "modules/tilesets/props-reviewed-interior.png",
+      "role": "tileset",
+      "sha256": "ac2b30f2a6254c122cea992a7b7eddfe73e02c5fec3249c9e1ce252449e63105",
+      "byteLength": 3541
+    },
+    {
+      "path": "modules/tilesets/props-reviewed-medieval.png",
+      "role": "tileset",
+      "sha256": "70572b992dc8b9a4d6f9371113966faa6ea9757343c263b501374badb22eb594",
+      "byteLength": 16718
+    },
+    {
+      "path": "modules/tilesets/props-reviewed-modern-sign-poles.png",
+      "role": "tileset",
+      "sha256": "93ae5f07304690cfcfd4e5865c36791e6d77cc7b990f6115f79f6e1efcd58258",
+      "byteLength": 1588
+    },
+    {
+      "path": "modules/tilesets/props-reviewed-modern-tires.png",
+      "role": "tileset",
+      "sha256": "79e4d734187072eb4a7a8a6c8cd2f073def7bb3df4879667c57760a4fdda3c29",
+      "byteLength": 1591
+    },
+    {
+      "path": "modules/tilesets/props-reviewed-modern-traffic-cones.png",
+      "role": "tileset",
+      "sha256": "71e2f328ff4f9ef777da26257a52151f5f273be8c73b2f5958039c5b4a027bee",
+      "byteLength": 617
+    },
+    {
+      "path": "modules/tilesets/props-reviewed-modern-trash-bins.png",
+      "role": "tileset",
+      "sha256": "5d4fa02c33142a6de231c4e96e651015cbedf651ab5f6f81056fcaad3b241f7f",
+      "byteLength": 610
+    },
+    {
+      "path": "modules/tilesets/props-reviewed-plants-wood.png",
+      "role": "tileset",
+      "sha256": "1a7e1e2de1546d0bedf17a67995c699f5d5060235ed3fe1a5cf70bcfe3da8952",
+      "byteLength": 7887
+    },
+    {
+      "path": "modules/tilesets/props-reviewed-ruins.png",
+      "role": "tileset",
+      "sha256": "5d3c855433711322431a9234fc01ccf34fe4db85ef77ca797b7fdf58f0e9c569",
+      "byteLength": 2576
+    },
+    {
+      "path": "modules/tilesets/props-rocks.png",
+      "role": "tileset",
+      "sha256": "b01a36fac76ba35b3b357171763b34fdc2f2a9c67b21c58516fdc398067ee516",
+      "byteLength": 19029
+    },
+    {
+      "path": "modules/tilesets/props-signposts.png",
+      "role": "tileset",
+      "sha256": "89a5c22bcb86e83917097bffe41a08fa0f0d7f3c35f6d3f49288a24df5f5cac4",
+      "byteLength": 1107
+    },
+    {
+      "path": "modules/tilesets/props-step-doors.png",
+      "role": "tileset",
+      "sha256": "9e5bf8a825760528db19d6f2b6b5be2133a8421ba89bae697db52d53b3489b96",
+      "byteLength": 1364
+    },
+    {
+      "path": "modules/tilesets/props-trees.png",
+      "role": "tileset",
+      "sha256": "bcde18b498188e26dc644a50d3113049d68773029cbf3e0be40459e2ac2bc7c5",
+      "byteLength": 19147
+    },
+    {
+      "path": "modules/tilesets/props-windows.png",
+      "role": "tileset",
+      "sha256": "99b59b08333cf15ef27343fbd3a4178a58633ec7ddba6fd6b8d7575a7859b54c",
+      "byteLength": 5361
+    },
+    {
+      "path": "modules/tilesets/props-wreck-ambulance-burnt.png",
+      "role": "tileset",
+      "sha256": "f3a3f1143d206cf74f2adba14d23392328f2b5a7505a4250510d451aa5e552dd",
+      "byteLength": 9461
+    },
+    {
+      "path": "modules/tilesets/props-wreck-ambulance-rusted.png",
+      "role": "tileset",
+      "sha256": "cd9b263a61114fcf5b460fd8fe6e77efd48de70809c8277bc059e90848483386",
+      "byteLength": 8903
+    },
+    {
+      "path": "modules/tilesets/props-wreck-boxtruck-burnt.png",
+      "role": "tileset",
+      "sha256": "ab6d966dd2129ee8bc299855713eb36705c157af4b1ad420b8a8372babcb7d9e",
+      "byteLength": 8865
+    },
+    {
+      "path": "modules/tilesets/props-wreck-boxtruck-rusted.png",
+      "role": "tileset",
+      "sha256": "d26cdf965361ba361c7ea32e94512e7a7eab2a146b0f33e72dccdada4e040fe4",
+      "byteLength": 8940
+    },
+    {
+      "path": "modules/tilesets/props-wreck-bus-burnt.png",
+      "role": "tileset",
+      "sha256": "e2c0d9c2cba3baf1cf251a1863543560f6a144d99e1a381fd4e8c6b3317d1c9e",
+      "byteLength": 16612
+    },
+    {
+      "path": "modules/tilesets/props-wreck-bus-rusted.png",
+      "role": "tileset",
+      "sha256": "9d09916dc23460b5d32289db44b67180332db23b5ef574eb143b788a67c022ad",
+      "byteLength": 16680
+    },
+    {
+      "path": "modules/tilesets/props-wreck-camper-burnt.png",
+      "role": "tileset",
+      "sha256": "0b594dae4d5b8d10e7acf04741e4876c57a706b6cb7abd723ba2e48aef015317",
+      "byteLength": 9468
+    },
+    {
+      "path": "modules/tilesets/props-wreck-camper-rusted.png",
+      "role": "tileset",
+      "sha256": "b2296d91038d9ff913b210987ed2f22ab41316971f193c53ca7c1efc1c94d5a3",
+      "byteLength": 9477
+    },
+    {
+      "path": "modules/tilesets/props-wreck-cargo-truck-burnt.png",
+      "role": "tileset",
+      "sha256": "2990f79917382134ac69ed5dc1bf7c797530a880050e74b1ffaa75a5c92a73bf",
+      "byteLength": 9464
+    },
+    {
+      "path": "modules/tilesets/props-wreck-cargo-truck-rusted.png",
+      "role": "tileset",
+      "sha256": "b3c96f10fd30fb5d52dccdcea697700b3d23ad6afc7664b462011d4c1d34801f",
+      "byteLength": 9963
+    },
+    {
+      "path": "modules/tilesets/props-wreck-coupe-rusted.png",
+      "role": "tileset",
+      "sha256": "8d203fc7d5f27699a6718b5a18bb1f4c9e3001c30d0e945d5e0d34c58d8f9cc8",
+      "byteLength": 7270
+    },
+    {
+      "path": "modules/tilesets/props-wreck-hatchback-burnt.png",
+      "role": "tileset",
+      "sha256": "cc69b14c757fcc4db11dfb69a6737ef773810a97ab071480548011f2979c638d",
+      "byteLength": 6723
+    },
+    {
+      "path": "modules/tilesets/props-wreck-hatchback-rusted.png",
+      "role": "tileset",
+      "sha256": "7500f3766e1d0169b06f2b39b2644ec1982557081614a8012c495d7fae65eab3",
+      "byteLength": 6741
+    },
+    {
+      "path": "modules/tilesets/props-wreck-jeep-burnt.png",
+      "role": "tileset",
+      "sha256": "1ed7700e09880f9017aaed66f368f6aff0f2e271601d22126e1eb3baf5300588",
+      "byteLength": 4519
+    },
+    {
+      "path": "modules/tilesets/props-wreck-jeep-rusted.png",
+      "role": "tileset",
+      "sha256": "ce11362975e2cc52ec3db0f89e92712002ff85cc84945df6922d579656aadc94",
+      "byteLength": 4516
+    },
+    {
+      "path": "modules/tilesets/props-wreck-limo-rusted.png",
+      "role": "tileset",
+      "sha256": "c5b3f046ca56ec3defb8bf90a1fee23159e64e88580a4e2656d79e67142198af",
+      "byteLength": 12215
+    },
+    {
+      "path": "modules/tilesets/props-wreck-luxury-sedan-rusted.png",
+      "role": "tileset",
+      "sha256": "9ecb58759a5a9da4726475539211752ad9b0e3a9b63f39ec2ee69433fcee224f",
+      "byteLength": 7275
+    },
+    {
+      "path": "modules/tilesets/props-wreck-minivan-burnt.png",
+      "role": "tileset",
+      "sha256": "a2217f58a232501dccefe01ec1b89abee55e8ffc48c3a268f38aa284e9442c65",
+      "byteLength": 7272
+    },
+    {
+      "path": "modules/tilesets/props-wreck-minivan-rusted.png",
+      "role": "tileset",
+      "sha256": "8d1c52bafdc81967eeb99e4bdab03b5e343f7e833347ab5a00e85c4a53a4fc4d",
+      "byteLength": 7272
+    },
+    {
+      "path": "modules/tilesets/props-wreck-muscle-car-rusted.png",
+      "role": "tileset",
+      "sha256": "907598875b7ede74b66a323dc767b7457b9b3ae4ec917d1e2f465fb631b35706",
+      "byteLength": 7256
+    },
+    {
+      "path": "modules/tilesets/props-wreck-pickup-burnt.png",
+      "role": "tileset",
+      "sha256": "4056405ac661d7d6a50cf33b7125c0b2397e6027a2b70d60fd0488241a5a8c83",
+      "byteLength": 7279
+    },
+    {
+      "path": "modules/tilesets/props-wreck-pickup-rusted.png",
+      "role": "tileset",
+      "sha256": "804d893aef6f793ab55c0f66cf3a1b18e1f2051f1660dde0580c0128bf89ea7f",
+      "byteLength": 7258
+    },
+    {
+      "path": "modules/tilesets/props-wreck-police-rusted.png",
+      "role": "tileset",
+      "sha256": "65c76f06fb43b2f568732dabac3ea21e31359a42fad746f8b84c408223e3e821",
+      "byteLength": 7242
+    },
+    {
+      "path": "modules/tilesets/props-wreck-sedan-burnt.png",
+      "role": "tileset",
+      "sha256": "cef38df59c5715704c1ff122a7fafec05224f816fa872c9060e3248bbc0589bd",
+      "byteLength": 7253
+    },
+    {
+      "path": "modules/tilesets/props-wreck-sedan-rusted.png",
+      "role": "tileset",
+      "sha256": "6d46eb8d81479d5be2957d084117fc2e48aa1d5eb70f070cc0b0e9e99a92ac07",
+      "byteLength": 7241
+    },
+    {
+      "path": "modules/tilesets/props-wreck-small-hatch-rusted.png",
+      "role": "tileset",
+      "sha256": "bbd349e968c91e0f5710f4210c2bc8bf4ffc172ecf4e4f7fa4b07415f8626456",
+      "byteLength": 4512
+    },
+    {
+      "path": "modules/tilesets/props-wreck-sports-car-rusted.png",
+      "role": "tileset",
+      "sha256": "ccf6ac07f615d85a60a3ef49dbb154386caa2cc1bd0aeab21218a8ddaf0faf11",
+      "byteLength": 6721
+    },
+    {
+      "path": "modules/tilesets/props-wreck-suv-burnt.png",
+      "role": "tileset",
+      "sha256": "31982d53bd006b00aed37c2d48bcf8393f712821fa9ddea4c6b97f79a19cec1a",
+      "byteLength": 5619
+    },
+    {
+      "path": "modules/tilesets/props-wreck-suv-rusted.png",
+      "role": "tileset",
+      "sha256": "548905a108d4ba6e1ef6d0809e886773d9541227f0d49a72b803f71509f7e6b1",
+      "byteLength": 5618
+    },
+    {
+      "path": "modules/tilesets/props-wreck-taxi-rusted.png",
+      "role": "tileset",
+      "sha256": "df032ddda4a3ce81ce4d67c182fb434ff589303df165067817f0320a2d6121dc",
+      "byteLength": 7271
+    },
+    {
+      "path": "modules/tilesets/props-wreck-van-burnt.png",
+      "role": "tileset",
+      "sha256": "ee405350b926b66197607ffb39f6a126cacc4399f4a010d2d1269e99993c2a98",
+      "byteLength": 6686
+    },
+    {
+      "path": "modules/tilesets/props-wreck-van-rusted.png",
+      "role": "tileset",
+      "sha256": "ae6f5f5ef40ae1af63aa81e7744c219646464d31767b2dbc75149a7cffe01971",
+      "byteLength": 6724
+    },
+    {
+      "path": "modules/tilesets/props-wreck-wagon-burnt.png",
+      "role": "tileset",
+      "sha256": "b9f2d77821164cee367b75ded121b67a2ad99b9214827904e082c07770d0a910",
+      "byteLength": 7275
+    },
+    {
+      "path": "modules/tilesets/props-wreck-wagon-rusted.png",
+      "role": "tileset",
+      "sha256": "a8155004ed8bc9e39418a49a99a492fa153c6c0021088a972de197eb6a386fdf",
+      "byteLength": 7266
+    },
+    {
+      "path": "modules/tilesets/ruined-shops.png",
+      "role": "tileset",
+      "sha256": "a9f20f20d6bdb7c314308e06cd315c3bf7ccd41daa8faf3249508a408a81a85e",
+      "byteLength": 5978
+    },
+    {
+      "path": "modules/tilesets/synthetic.png",
+      "role": "tileset",
+      "sha256": "a7404e1191a54b5d7b501d62f175cbb57fa9eed5aa41b7ffc68ff7d4ec8a6e90",
+      "byteLength": 6619
+    },
+    {
+      "path": "modules/tilesets/wave1-listening-station-light.png",
+      "role": "tileset",
+      "sha256": "c042a5893bae0491f7b86cabe2dc4269f7d8ec09b859ee2ce27c75ba5a8c0169",
+      "byteLength": 84
+    },
+    {
+      "path": "modules/tilesets/wave2-grave-silence-light.png",
+      "role": "tileset",
+      "sha256": "c042a5893bae0491f7b86cabe2dc4269f7d8ec09b859ee2ce27c75ba5a8c0169",
+      "byteLength": 84
+    },
+    {
+      "path": "modules/wave1-listening-station.js",
+      "role": "script",
+      "sha256": "dafb53ab5fc67009bddc9dead1e688c2ecaab1525099046f72f126f0661a2415",
+      "byteLength": 1106
+    },
+    {
+      "path": "modules/wave1-listening-station.tmj",
+      "role": "tmj",
+      "sha256": "51078e68d533670eec708dc3aedf86898618e153f64c3563689c41b4095a42af",
+      "byteLength": 970000
+    },
+    {
+      "path": "modules/wave1-listening-station.wam",
+      "role": "wam",
+      "sha256": "505ee51e36edb1334b53a9fb177df764a9c0f80515215ad0b362baf5f610b7b6",
+      "byteLength": 979
+    },
+    {
+      "path": "modules/wave2-grave-silence.js",
+      "role": "script",
+      "sha256": "dafb53ab5fc67009bddc9dead1e688c2ecaab1525099046f72f126f0661a2415",
+      "byteLength": 1106
+    },
+    {
+      "path": "modules/wave2-grave-silence.tmj",
+      "role": "tmj",
+      "sha256": "a049c471fee098f2936ad1399811e513a540b90bc386959eda8112eb37464e68",
+      "byteLength": 969988
+    },
+    {
+      "path": "modules/wave2-grave-silence.wam",
+      "role": "wam",
+      "sha256": "dc8a7581edb8a44a6600406c0239e5e7922f007bdec7b20fa55d33f4f3059873",
+      "byteLength": 975
+    }
+  ],
+  "metadataArtifacts": [
+    {
+      "path": "build-inputs.json",
+      "role": "input-snapshot",
+      "sha256": "ee7e70ba78f15a2288d360e6af638ed5922129f4bdc6eabca6740c47fd7e84d3",
+      "byteLength": 14888
+    },
+    {
+      "path": "inputs/asset-catalog.json",
+      "role": "input-snapshot",
+      "sha256": "108bd25666ec4d340bb32e6febde6eca0528c77fcaa25c10fadedeaa67faf731",
+      "byteLength": 43947
+    },
+    {
+      "path": "inputs/compatibility/api-world-registry-oracle.json",
+      "role": "input-snapshot",
+      "sha256": "3704030df7d37b581cace12ee74d673e8594a88adb443695a66112ee5bb80b3d",
+      "byteLength": 3635
+    },
+    {
+      "path": "inputs/compatibility/module-lobby-collision.json",
+      "role": "input-snapshot",
+      "sha256": "9d82ff193e951d18e6fdedd0c4f895b32eafeb61954b9d75a4581c27963ae966",
+      "byteLength": 2125
+    },
+    {
+      "path": "inputs/compatibility/registry.json",
+      "role": "input-snapshot",
+      "sha256": "fd31ecd3145a16277484f3341ce11911334b6a685ffe7980846685824d1ab00b",
+      "byteLength": 5580
+    },
+    {
+      "path": "inputs/compatibility/same-world/public-entrypoints.json",
+      "role": "input-snapshot",
+      "sha256": "9b7e057dd106409d5001ff2b603a0e6ec0184c1065f2f84d958a463a08fbee84",
+      "byteLength": 787
+    },
+    {
+      "path": "inputs/compatibility/same-world/public-module-staging-relative-url.json",
+      "role": "input-snapshot",
+      "sha256": "9b7e057dd106409d5001ff2b603a0e6ec0184c1065f2f84d958a463a08fbee84",
+      "byteLength": 787
+    },
+    {
+      "path": "inputs/compatibility/same-world/public-town.json",
+      "role": "input-snapshot",
+      "sha256": "6702ec5bf63d811ea13411aa71b1425ffa2627af8fc0604a3edd081ae3f3d8e0",
+      "byteLength": 1259
+    },
+    {
+      "path": "inputs/compatibility/same-world/public-unknown-room.json",
+      "role": "input-snapshot",
+      "sha256": "9b7e057dd106409d5001ff2b603a0e6ec0184c1065f2f84d958a463a08fbee84",
+      "byteLength": 787
+    },
+    {
+      "path": "inputs/compatibility/same-world/staff-bypass-string.json",
+      "role": "input-snapshot",
+      "sha256": "5ba4239da60b129d2e44a0a68f30037376ae7372bfb0a4e51fe14b5d125e24a8",
+      "byteLength": 4326
+    },
+    {
+      "path": "inputs/compatibility/same-world/staff-editor-tag.json",
+      "role": "input-snapshot",
+      "sha256": "5ba4239da60b129d2e44a0a68f30037376ae7372bfb0a4e51fe14b5d125e24a8",
+      "byteLength": 4326
+    },
+    {
+      "path": "inputs/compatibility/wam-golden.wam",
+      "role": "input-snapshot",
+      "sha256": "99bf806e5368a63d2612ab0d5b3340177dbbc3d55d068a037c33c4e0fc86ac3b",
+      "byteLength": 595
+    },
+    {
+      "path": "inputs/compatibility/wam-profile.json",
+      "role": "input-snapshot",
+      "sha256": "fda82f23010547cedcbcb91246d5b8ef396f13e4f185c7a2f52f0b82599d92b7",
+      "byteLength": 700
+    },
+    {
+      "path": "inputs/liberated-lut.json",
+      "role": "input-snapshot",
+      "sha256": "c2760999d62b545694fd82c52dbdd95007a2fca7efb72d76988205e49b34c0c2",
+      "byteLength": 6699
+    },
+    {
+      "path": "inputs/master-palette.json",
+      "role": "input-snapshot",
+      "sha256": "c1230bf19dccc11a77f2d58dbc4ebacc938e8f6bca2eafba10c94f93c0acc3cb",
+      "byteLength": 3469
+    },
+    {
+      "path": "inputs/material-bindings.json",
+      "role": "input-snapshot",
+      "sha256": "5d9804ada3a65e5408f69aa4f7e18a1bfb18982e72db921907e2a73547f50496",
+      "byteLength": 174499
+    },
+    {
+      "path": "inputs/modules.json",
+      "role": "input-snapshot",
+      "sha256": "153b92bc35dab23d3901c18684a380bb6d476e33f9a0e565e759d0c78bc956fb",
+      "byteLength": 832
+    },
+    {
+      "path": "inputs/runtime-source-manifest.json",
+      "role": "input-snapshot",
+      "sha256": "708a937c591acba972844619768971174076480d85bcff4a31c285d38505c3b0",
+      "byteLength": 114211
+    },
+    {
+      "path": "inputs/sprite-prefabs.json",
+      "role": "input-snapshot",
+      "sha256": "d055e8e2368bae5dc986be89e0c0848d193a24bb3288930b693f1a5f192958b4",
+      "byteLength": 2502
+    },
+    {
+      "path": "inputs/structural-prefabs.json",
+      "role": "input-snapshot",
+      "sha256": "84059b9f58641ddb96c5db39c6283e280f645d634f125db83bce6a68c9e88dc3",
+      "byteLength": 4796
+    }
+  ],
+  "selfReferenceExclusions": [
+    "artifact-digests.json",
+    "build-manifest.json",
+    "validation-report.json"
+  ]
+}

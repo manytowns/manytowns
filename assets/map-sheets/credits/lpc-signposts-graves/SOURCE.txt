@@ -1,0 +1,15 @@
+"[LPC] Signposts, graves, line cloths and scare crow" by Tuomo Untinen (Reemax), Nemisys and Daniel Eddeland (daneeklu).
+CC-BY-SA 3.0 / GPL 3.0. Used here under CC-BY-SA 3.0.
+https://opengameart.org/content/lpc-signposts-graves-line-cloths-and-scare-crow
+
+Based on:
+
+LPC Sign Post
+Nemisys
+CC-BY 3.0 / CC-BY-SA 3.0 / GPL 3.0 / OGA-BY 3.0
+https://opengameart.org/content/lpc-sign-post
+
+[LPC] Farming tilesets, magic animations and UI elements
+Daniel Eddeland (daneeklu)
+CC-BY-SA 3.0 / GPL 3.0
+https://opengameart.org/content/lpc-farming-tilesets-magic-animations-and-ui-elements

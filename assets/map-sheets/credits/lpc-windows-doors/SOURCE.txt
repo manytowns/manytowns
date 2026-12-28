@@ -1,0 +1,5 @@
+"[LPC] Windows & Doors" by bluecarrot16, Lanea Zimmerman (Sharm), Daniel Armstrong (HughSpectrum), Casper Nilsson, Anamaris, Krusmira, Keith Karnage, Guido Bos and Talosaurus.
+CC-BY-SA 3.0 / GPL 3.0+. Used here under CC-BY-SA 3.0.
+https://opengameart.org/content/lpc-windows-doors
+
+lpc-windows-doors-v2/CREDITS-windows-doors.txt lists the sets it was made from.

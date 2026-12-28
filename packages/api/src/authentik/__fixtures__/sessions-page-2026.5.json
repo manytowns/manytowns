@@ -1,0 +1,30 @@
+{
+  "pagination": {
+    "next": 0,
+    "previous": 0,
+    "count": 1,
+    "current": 1,
+    "total_pages": 1,
+    "start_index": 1,
+    "end_index": 1
+  },
+  "results": [
+    {
+      "uuid": "b93f4e7c-01e9-4f1b-a6a2-2e521c20dba5",
+      "current": false,
+      "user_agent": {
+        "device": {},
+        "os": {},
+        "user_agent": {}
+      },
+      "geo_ip": null,
+      "asn": null,
+      "user": 17,
+      "last_ip": "192.0.2.10",
+      "last_user_agent": "Mozilla/5.0",
+      "last_used": "2026-07-21T19:20:21.000Z",
+      "expires": "2026-07-22T19:20:21.000Z"
+    }
+  ],
+  "autocomplete": {}
+}

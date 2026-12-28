@@ -1,0 +1,7 @@
+# Pinned wa-maps preprocessing dependencies for the map-deploy venv.
+# pixel-snap.py imports numpy and shells
+# out to the vendored pixeldetector.py (numpy + scipy); the compliance suite
+# exercises both. Kept separate from services/avatar/requirements.txt so the
+# avatar service image stays Pillow-only — install BOTH files for that venv.
+numpy==2.4.2
+scipy==1.17.1

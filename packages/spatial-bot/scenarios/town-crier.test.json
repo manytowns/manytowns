@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "name": "test-range-town-crier",
+  "actor": "Signal Crier",
+  "loop": true,
+  "steps": [
+    {
+      "type": "move",
+      "name": "east marker",
+      "x": 75,
+      "y": 10,
+      "unit": "tile",
+      "timeoutMs": 30000,
+      "maxAttempts": 3
+    },
+    {
+      "type": "say",
+      "message": "Automated range check at the east marker.",
+      "radiusPx": 240
+    },
+    { "type": "wait", "durationMs": 3000 },
+    {
+      "type": "move",
+      "name": "west marker",
+      "x": 45,
+      "y": 10,
+      "unit": "tile",
+      "timeoutMs": 30000,
+      "maxAttempts": 3
+    },
+    {
+      "type": "say",
+      "message": "Automated range check at the west marker.",
+      "radiusPx": 240
+    },
+    { "type": "wait", "durationMs": 3000 }
+  ]
+}

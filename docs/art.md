@@ -1,0 +1,221 @@
+# Rules for art
+
+The towns are built from Liberated Pixel Cup (LPC) art, by many people. Anything new has to look as if
+it had always been there, and has to be free to pass on.
+
+## What may go in
+
+| License              | May it go in? | What it asks                                         |
+| -------------------- | ------------- | ---------------------------------------------------- |
+| CC0                  | Yes           | Nothing. We name the artist anyway                   |
+| OGA-BY, CC BY        | Yes           | Name the artist, the license and the source          |
+| CC BY-SA             | Yes           | The same, and what you make from it has that license |
+| "Don't redistribute" | No            | Not even if you paid. Keep it in your own game       |
+| No license stated    | No            | Ask the artist, and keep the answer                  |
+
+Anybody who gets a copy of the engine gets its art, so being allowed to use a picture is not enough.
+
+Add the picture and its credit in one change: a line in `ART-CREDITS.md`, and an entry in
+`packages/wa-maps/packs/catalog`. The build stops at art without one. If you drew it with an image
+generator, say so there.
+
+## How it is drawn
+
+Two guides set the style: [the first](https://lpc.opengameart.org/static/LPC-Style-Guide/build/styleguide.html)
+and [LPC Revised](https://github.com/ElizaWy/LPC/wiki/Style-Guide). Where they differ, Revised wins.
+
+1. **Tiles** are 32 pixels. Draw on whole tiles.
+2. **The view** is from above and in front, at about 60 degrees, with no perspective. What stands on the
+   ground shows its top and, under that, its front.
+3. **Size**: 32 pixels across are 3 feet. Up the screen, 24 pixels are 3 feet, for height and for depth.
+   A person is about 24 wide and 45 tall.
+4. **Slanted lines** go up one pixel for every two across.
+5. **Light** comes from above, a little to the front and left. Tops are lightest, then fronts, then right
+   sides and undersides.
+6. **Shadow** is one flat color, `#2a1722` at 120 of 255, below and to the right. No dots or checks.
+   What lies flat has none.
+7. **Color** comes from the Liberated Palette (`packages/wa-maps/palette/liberated-lut.json`). No pure
+   black.
+8. **The outline** is one pixel, in a dark shade of the color inside it.
+9. **Shade with blocks of color**, not lines or texture.
+10. **Glass** is `#818e97` at 120 of 255. Nothing else can be seen through.
+11. **It stands out** from grass and from dirt.
+12. **It is placed the way it is drawn.** A ladder that leans needs something to lean on.
+13. **Its sides agree.** From the front, the back or the end, it is the same thing at the same size.
+14. **Against a wall, it touches the wall.** It doesn't float in the middle of its tile.
+
+## Drawing and checking
+
+`packages/wa-maps/tools/drawn_art_kit.py` has the palette, the shadow and the outline built in. Its
+`example_crate()` is a piece to start from. Then, in `packages/wa-maps`:
+
+```bash
+python3 tools/check_drawn_art.py NEW.png    # colors, shadow, outline
+python3 tools/check_prop_shapes.py FOLDER   # sizes, and sides that agree
+```
+
+A program can't see rules 2, 4, 5, 9, 11 and 12. Look at the piece on a map, at its real size, beside
+something of the same kind.
+
+## Props of a game's own
+
+A game can bring things to put on its maps, from pictures in its own folder. Bought art may be among
+them: it stays in the game. The engine's own props and maps don't change.
+
+You write three files in the game's `props` folder:
+
+| File             | What it says                                                                            |
+| ---------------- | --------------------------------------------------------------------------------------- |
+| `catalog.json`   | For each folder in the game's `assets`: who made the art, where it is from, the license |
+| `regions.json`   | Where each thing is on its picture, and what it is                                      |
+| `approvals.json` | That somebody looked at each thing, and when                                            |
+
+A thing in `regions.json`:
+
+```json
+{
+  "schemaVersion": "authored-prop-regions@1",
+  "categories": [
+    { "id": "mt-millworks", "label": "The mill", "description": "What a mill is made of." }
+  ],
+  "sources": [
+    {
+      "key": "mill",
+      "title": "Things of the mill",
+      "path": "games/mytown/assets/mill-art/raw/mill.png",
+      "promotion": {
+        "folder": "mill-art",
+        "packName": "props-mill",
+        "retone": "oklab",
+        "copyright": "The mill, by A. Painter (CC BY 4.0)"
+      },
+      "prefabs": {
+        "MILL_WHEEL": {
+          "rect": [0, 0, 64, 64],
+          "class": "prop",
+          "category": "mt-millworks",
+          "tags": ["wheel"],
+          "semanticRoles": ["settlement-decor"],
+          "zoneTags": ["exterior", "settlement"],
+          "terrainTags": ["floor", "soil"],
+          "placementAnchors": ["freestanding"]
+        }
+      }
+    }
+  ]
+}
+```
+
+- `rect` is left, top, width and height in pixels, on whole tiles of 32.
+- `category` is the shelf it is on in the map maker: one of the engine's
+  (`packages/wa-maps/generated/prop-presentation-taxonomy.json`) or one from `categories`. Its id starts with `mt-`.
+- `solid` is for a thing that stands at an angle. It has a row for each row of tiles the thing stands on,
+  with `#` where nobody can walk and `.` where they can: `["..#", ".#."]`.
+- `seat` is for a thing people can sit on, and says which way they look: `"up"`, `"down"`, `"left"`,
+  `"right"`, or `"any"` for a stool, where they look the way they came. Every tile of it that nobody
+  can walk on seats one person. The engine's own chairs, sofas, benches and stools have it already.
+- `packages/wa-maps/test/support/prop-game.ts` is a whole example, `catalog.json` included.
+
+Then, in the engine's folder:
+
+```bash
+pnpm --filter @manytowns/wa-maps game:props mytown --pending   # what somebody has to look at
+pnpm --filter @manytowns/wa-maps game:props mytown             # make the rest
+pnpm --filter @manytowns/wa-maps game:props mytown --check     # is it up to date?
+```
+
+It needs Python with Pillow. It writes four more files in `props`, the game's `map-sheets` folder, and the
+finished pictures in `assets`. Keep them all in the game's repository, and never change them by hand.
+
+`--pending` prints the approvals to add to `approvals.json`, once you have looked at the things. A thing
+whose picture changes has to be approved again.
+
+The game then says that it has them, in its `Game` and in what is in every room. Both have to be the same:
+
+```ts
+import { readGameProps } from "@manytowns/wa-maps/src/read-game-props.ts";
+
+const props = readGameProps("mytown");
+export const inEveryRoom: GameRooms = { ...NO_GAME_ROOMS, props };
+export const game: Game = {
+  name: "mytown",
+  props,
+  open: () => ({ maps: { offered: [], inEveryRoom } }),
+};
+```
+
+- What moves or gives light is named in `pieces`, beside `props`. For what moves, draw the same thing a few
+  times, at one size and on one picture, each a thing of its own in `regions.json`. Name them in the order they
+  take turns, with the milliseconds for each. It works on maps as they are, wherever staff put one down:
+
+  ```ts
+  import { NO_PIECES } from "@manytowns/wa-maps/src/game-pieces.ts";
+
+  const pieces = {
+    ...NO_PIECES,
+    flicker: [{ frames: ["MILL_PUMP_A", "MILL_PUMP_B", "MILL_PUMP_C"], duration: 200 }],
+  };
+  export const inEveryRoom: GameRooms = { ...NO_GAME_ROOMS, props, pieces };
+  ```
+
+- Hand `inEveryRoom` to `firstStart` too. It puts the pictures where the maps are. Run `first-start` again
+  after you change a thing.
+- The credits page names the art. It says of bought art that it isn't free to copy.
+- If the game releases a world with a script of its own, that script calls `useGameRooms(inEveryRoom)`
+  first, and `emit-entity-collection.py` and both `evidence:v5b-h prepare` and `evidence:v5b-h check` are
+  run with `--game mytown`.
+- On a site that is running, new props wait on the staff page for props until somebody lets them in.
+
+## Ground of a game's own
+
+A game's pictures of ground are listed in `props/grounds.json` in its folder. The pictures are in its
+`assets`, and each folder there needs an entry in its catalog, with who made it and the license. The
+credits page shows that. After any change, run `pnpm --filter @manytowns/wa-maps game:props <game>`.
+
+```json
+{
+  "schemaVersion": "game-ground-sheets@1",
+  "sheets": [
+    {
+      "image": "yard/yard.png",
+      "packName": "props-yard-ground",
+      "retone": "none",
+      "copyright": "Yard, by A. Painter (CC BY 4.0)",
+      "columns": 16,
+      "rows": 8,
+      "grounds": { "YARD": { "x": 0, "y": 0, "w": 4, "h": 3 } }
+    }
+  ]
+}
+```
+
+- Sizes and places are in tiles of 32 pixels. A sheet has at most 120 each way, so cut a larger picture
+  in two.
+- `retone` fits the colors to the engine's: `lut` for art in the colors of LPC Revised, `oklab` for
+  other art, `none` to leave them as they are.
+- In a plan, `pictures` lays one down: `{ "picture": "YARD", "x": 8, "y": 8, "w": 20, "h": 12 }`. It
+  repeats until that is full. On the Maps page it is under Ground, Picture.
+
+## Walls at an angle
+
+A wall that isn't square to the map is made of a game's own pieces, one for each step it takes up or
+down. In `props/regions.json`, `solid` says which of a piece's lowest tiles are wall (`#`), and which can
+be walked on (`.`). For a wall that goes down one tile in every two:
+
+```json
+"WALL_DOWN": { "rect": [0, 0, 64, 128], "class": "structure", "solid": ["##", ".#"] }
+```
+
+The next piece stands two tiles east and one south.
+
+- **Set `"keepFrame": true` on the picture** they are cut from. Without it the clear edge round each is
+  cut off, and the steps don't meet.
+- **Draw one step a piece**, not the whole wall. A piece stands on one row, and that decides who is in
+  front of it and who is behind.
+- **Solid tiles of two pieces touch side by side**, not only at a corner, and never lie on each other.
+  Somebody could slip through a corner, and the build stops at two on one tile.
+- A wall of one step in every tile is one tile wide, with `"solid": ["#", "#"]`.
+
+## Screens
+
+Buttons, frames and icons belong to a look, not to the map: [packages/theme](../packages/theme/README.md).

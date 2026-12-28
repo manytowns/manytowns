@@ -1,0 +1,20 @@
+{
+  "name": "@manytowns/spatial-bot",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "description": "The program that stands the NPCs in the game.",
+  "scripts": {
+    "build": "tsc --noEmit",
+    "lint": "tsc --noEmit",
+    "start:supervisor": "tsx src/supervisor-main.ts",
+    "test": "tsx --test src/*.test.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "@types/ws": "^8.18.2",
+    "tsx": "^4.23.16",
+    "typescript": "^6.0.3",
+    "ws": "^8.23.4"
+  }
+}

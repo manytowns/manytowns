@@ -1,0 +1,140 @@
+{
+  "schemaVersion": "structural-prefabs-fixture@1",
+  "prefabs": [
+    {
+      "id": "legacy.module-antechamber",
+      "implementation": "packages/wa-maps/src/rooms/antechamber.ts#buildAntechamber",
+      "widthTiles": 17,
+      "heightTiles": 14,
+      "registeredPackOrder": [
+        "lpct-bricks",
+        "lpct-floors",
+        "lpct-walls",
+        "lpct-deco-med",
+        "props-trees",
+        "props-doors",
+        "props-windows",
+        "props-containers",
+        "props-cars",
+        "props-beach-desert",
+        "props-rocks",
+        "props-signposts",
+        "props-authored-colonial",
+        "props-authored-domestic-furnishings",
+        "props-authored-drawn-ruins",
+        "props-authored-drawn-home",
+        "props-authored-drawn-home-worn",
+        "props-authored-drawn-rooms",
+        "props-authored-drawn-shelter",
+        "props-authored-lpcu-domestic",
+        "props-authored-revised-seats-lights",
+        "props-authored-revised-work-yards",
+        "props-authored-victorian-accessories",
+        "props-authored-victorian-mansion",
+        "props-authored-victorian-tenement",
+        "props-reviewed-city-inside",
+        "props-reviewed-city-outside",
+        "props-reviewed-conifers",
+        "props-reviewed-home-objects",
+        "props-reviewed-interior",
+        "props-reviewed-medieval",
+        "props-reviewed-modern-sign-poles",
+        "props-reviewed-modern-tires",
+        "props-reviewed-modern-traffic-cones",
+        "props-reviewed-modern-trash-bins",
+        "props-reviewed-plants-wood",
+        "props-reviewed-ruins",
+        "synthetic-test"
+      ],
+      "sourceFiles": [
+        {
+          "path": "packages/wa-maps/src/rooms/antechamber.ts",
+          "sha256": "4e09a54feab9a85871963a800ceee83ec9250f41479503994e5020462d5d952d",
+          "byteLength": 2474
+        },
+        {
+          "path": "packages/wa-maps/src/rooms/furnish.ts",
+          "sha256": "41cf5e5406e397340adc88ccbaa590307c6142bf954b441a61c9a6e63e5861cd",
+          "byteLength": 1487
+        },
+        {
+          "path": "packages/wa-maps/src/plan/compile-room.ts",
+          "sha256": "4cd58b337be67959c6748d3bbbfebc9b5298867d81113470511ec6f098fc66c9",
+          "byteLength": 7339
+        }
+      ]
+    },
+    {
+      "id": "legacy.module-lobby",
+      "implementation": "packages/wa-maps/src/rooms/module-lobby.ts#buildModuleLobby",
+      "widthRule": "2 + max(6, moduleCount) * 3",
+      "heightTiles": 13,
+      "registeredPackOrder": [
+        "lpct-bricks",
+        "lpct-floors",
+        "lpct-walls",
+        "lpct-deco-med",
+        "props-trees",
+        "props-doors",
+        "props-windows",
+        "props-containers",
+        "props-cars",
+        "props-beach-desert",
+        "props-rocks",
+        "props-signposts",
+        "props-authored-colonial",
+        "props-authored-domestic-furnishings",
+        "props-authored-drawn-ruins",
+        "props-authored-drawn-home",
+        "props-authored-drawn-home-worn",
+        "props-authored-drawn-rooms",
+        "props-authored-drawn-shelter",
+        "props-authored-lpcu-domestic",
+        "props-authored-revised-seats-lights",
+        "props-authored-revised-work-yards",
+        "props-authored-victorian-accessories",
+        "props-authored-victorian-mansion",
+        "props-authored-victorian-tenement",
+        "props-reviewed-city-inside",
+        "props-reviewed-city-outside",
+        "props-reviewed-conifers",
+        "props-reviewed-home-objects",
+        "props-reviewed-interior",
+        "props-reviewed-medieval",
+        "props-reviewed-modern-sign-poles",
+        "props-reviewed-modern-tires",
+        "props-reviewed-modern-traffic-cones",
+        "props-reviewed-modern-trash-bins",
+        "props-reviewed-plants-wood",
+        "props-reviewed-ruins",
+        "synthetic-test"
+      ],
+      "script": {
+        "path": "lobby/module-lobby.js",
+        "generator": "legacy.module-lobby-door-script-v1"
+      },
+      "sourceFiles": [
+        {
+          "path": "packages/wa-maps/src/rooms/module-lobby.ts",
+          "sha256": "098e62515d8694d1946f97a24b30d7fd8127d3c816a35d30d6833dcb9808d0e0",
+          "byteLength": 4602
+        },
+        {
+          "path": "packages/wa-maps/src/rooms/furnish.ts",
+          "sha256": "41cf5e5406e397340adc88ccbaa590307c6142bf954b441a61c9a6e63e5861cd",
+          "byteLength": 1487
+        },
+        {
+          "path": "packages/wa-maps/src/plan/compile-room.ts",
+          "sha256": "4cd58b337be67959c6748d3bbbfebc9b5298867d81113470511ec6f098fc66c9",
+          "byteLength": 7339
+        },
+        {
+          "path": "packages/wa-maps/client/lobby-script.ts",
+          "sha256": "324afff8b8e74fd6182761b64593172a31b1730f35ada244f5f122f3ae8086d6",
+          "byteLength": 4265
+        }
+      ]
+    }
+  ]
+}

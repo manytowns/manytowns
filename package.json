@@ -1,0 +1,27 @@
+{
+  "name": "manytowns",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Small pixel towns that people walk around in together, and an engine for games in them.",
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "packageManager": "pnpm@10.12.1",
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "test": "node --test tools/engine-wall/check.test.mjs && turbo run test",
+    "gate": "pnpm lint && pnpm test && pnpm format:check",
+    "lint": "node tools/engine-wall/check.mjs && turbo run lint",
+    "format": "prettier --write . --ignore-unknown",
+    "format:check": "prettier --check . --ignore-unknown",
+    "stack:up": "docker compose up -d",
+    "stack:down": "docker compose down",
+    "stack:logs": "docker compose logs -f --tail=100"
+  },
+  "devDependencies": {
+    "prettier": "^3.10.3",
+    "turbo": "^2.11.17"
+  },
+  "license": "SEE LICENSE IN LICENSE"
+}

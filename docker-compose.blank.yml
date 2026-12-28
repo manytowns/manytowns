@@ -1,0 +1,90 @@
+# The blank game: the engine with no setting and no rules, and any game copied from it.
+# A game's setup.sh writes the .env that names this file and the game's folder (GAME), so a
+# copy needs no file like this of its own. See docs/running.md.
+#
+# Needs Docker Compose 2.24.4 or newer, for !override and !reset.
+
+# Of the shared sign-in setup, only what every game needs, and signing up with an email address.
+x-authentik-blueprints:
+  # The whole folder: a file mounted by itself stays the old one after an update, until its container is
+  # made anew. Files a game puts over these by name still win.
+  - &engine-login ./infra/authentik/blueprints:/blueprints/custom:ro
+  - &email-accounts ./infra/authentik/email-accounts:/blueprints/email-accounts:ro
+  - &email-mails ./infra/authentik/email-accounts/mail:/templates/email-accounts:ro
+  - &email-pages ./infra/authentik/email-accounts/assets:/web/dist/assets/email-accounts:ro
+
+# The game's own look and its own server.
+x-build: &build
+  build:
+    args:
+      GAME: ${GAME:?run setup.sh in the game's folder}
+      THEME: games/${GAME:?run setup.sh in the game's folder}/theme
+
+services:
+  game:
+    <<: *build
+    environment:
+      EMAIL_ACCOUNTS: "true"
+      SITE_NAME: ${BRAND_NAME:?run setup.sh in the game's folder}
+
+  map-storage: *build
+
+  avatar:
+    environment:
+      # No computer enemies: their figures aren't in the art scripts/get-character-parts.sh fetches.
+      AVATAR_MARKER_BODIES: "false"
+
+  npc-supervisor:
+    environment:
+      SPATIAL_BOT_ALLOW_NON_TEST_NPC: "true"
+
+  authentik-server:
+    environment: &authentik-env
+      BRAND_NAME: ${BRAND_NAME:?run setup.sh in the game's folder}
+      BRAND_LOGO: ${PROTOCOL}://${APP_DOMAIN}/assets/theme/logo.webp
+      BRAND_ICON: ${PROTOCOL}://${APP_DOMAIN}/assets/theme/icon.png
+      SHOW_POWERED_BY: ${SHOW_POWERED_BY:-}
+      PLAYER_MANAGEMENT_TOKEN: ${AUTHENTIK_ADMIN_API_TOKEN:?run setup.sh in the game's folder}
+      # The most sign-ups that send an email in one day. Empty: no daily limit.
+      SIGN_UP_MAILS_A_DAY: ${SIGN_UP_MAILS_A_DAY:-}
+    volumes: !override
+      - type: volume
+        source: authentik-data
+        target: /data
+        volume:
+          nocopy: true
+      - *engine-login
+      - *email-accounts
+      - *email-mails
+      - *email-pages
+
+  authentik-worker:
+    environment: *authentik-env
+    volumes: !override
+      - type: volume
+        source: authentik-data
+        target: /data
+        volume:
+          nocopy: true
+      - type: volume
+        source: authentik-certs
+        target: /certs
+        volume:
+          nocopy: true
+      - *engine-login
+      - *email-accounts
+      - *email-mails
+      - *email-pages
+
+  api:
+    <<: *build
+    environment:
+      EMAIL_ACCOUNTS: "true"
+      # For the button that deletes an account, and for the accounts of NPCs.
+      AUTHENTIK_ADMIN_API_URL: http://authentik-server:9000
+      AUTHENTIK_ADMIN_API_TOKEN: ${AUTHENTIK_ADMIN_API_TOKEN:?run setup.sh in the game's folder}
+      MAP_PICTURES: /map-sheets
+      PRIVACY_NOTICE_FILE: /notices/privacy.md
+    volumes:
+      - ./games/${GAME:?run setup.sh in the game's folder}/notices:/notices:ro
+      - ./assets/map-sheets:/map-sheets:ro

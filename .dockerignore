@@ -1,0 +1,227 @@
+# The API, avatar and game images use the repository root as
+# their Docker build context. Keep that context deny-by-default so private
+# assets, credentials, backups, Git history, and unrelated project state never
+# become eligible for transfer to a builder.
+**
+
+# API workspace metadata.
+!package.json
+!pnpm-lock.yaml
+!pnpm-workspace.yaml
+
+# API runtime source.
+!packages/
+packages/*
+!packages/api/
+packages/api/*
+!packages/api/package.json
+!packages/api/tsconfig.json
+!packages/api/src/
+!packages/api/src/**
+
+# The games. What of each comes along is further down.
+!games/
+games/*
+
+# Whose software the game is made with, which it serves.
+!THIRD-PARTY-NOTICES.txt
+
+# The game world and what a player's browser runs.
+!rpgjs/
+rpgjs/*
+!rpgjs/Dockerfile
+!rpgjs/package.json
+!rpgjs/package-lock.json
+!rpgjs/tsconfig.json
+!rpgjs/vite.config.ts
+!rpgjs/index.html
+!rpgjs/src/
+!rpgjs/src/**
+!rpgjs/public/
+!rpgjs/public/**
+!rpgjs/assets/
+!rpgjs/assets/**
+
+# What a game looks like: Manytowns' own look, and each game's.
+!packages/theme/
+packages/theme/*
+!packages/theme/package.json
+!packages/theme/src/
+!packages/theme/src/**
+!packages/theme/manytowns/
+!packages/theme/manytowns/**
+!games/*/theme/
+!games/*/theme/**
+
+# Any other game, such as the blank one and its copies: its server and its settings.
+!games/*/package.json
+!games/*/tsconfig.json
+!games/*/settings.json
+!games/*/src/
+!games/*/src/**
+# What it keeps in packages of their own, such as its maps or its database.
+!games/*/*/package.json
+!games/*/*/tsconfig.json
+!games/*/*/drizzle.config.ts
+!games/*/*/src/
+!games/*/*/src/**
+!games/*/*/migrations/
+!games/*/*/migrations/**
+# The lists of its own props, and their finished pictures for a new site's map storage.
+!games/*/props/
+!games/*/props/**
+!games/*/map-sheets/
+!games/*/map-sheets/**
+# Its own tables: start.sh makes them from the API image.
+!games/*/migrations/
+!games/*/migrations/**
+
+# NPC supervisor. Admit only its executable TypeScript and the player-facing scenarios; tests
+# and diagnostic/test scenarios stay outside the production image context.
+!packages/spatial-bot/
+packages/spatial-bot/*
+!packages/spatial-bot/Dockerfile
+!packages/spatial-bot/package.json
+!packages/spatial-bot/tsconfig.json
+!packages/spatial-bot/tsconfig.production.json
+!packages/spatial-bot/src/
+!packages/spatial-bot/src/**
+packages/spatial-bot/src/*.test.ts
+packages/spatial-bot/src/room-test-support.ts
+!packages/spatial-bot/scenarios/
+packages/spatial-bot/scenarios/*
+!packages/spatial-bot/scenarios/summon-station.json
+
+# Exact generated runtime handoff required by the API image. Do not reopen the
+# rest of runtime-data.
+!runtime-data/
+runtime-data/*
+!runtime-data/world/
+runtime-data/world/*
+!runtime-data/world/lpc-collection.json
+
+# Figures and vehicles a game draws of its own, which action mode shows. Every other asset stays out.
+!assets/
+assets/*
+!assets/generated/
+assets/generated/*
+!assets/generated/characters/
+assets/generated/characters/*
+!assets/generated/characters/drawn_*.png
+!assets/generated/vehicles/
+assets/generated/vehicles/*
+!assets/generated/vehicles/*.png
+!assets/generated/vehicles/*.webp
+
+# The engine's database: its tables, and the migrations that start an empty one.
+!packages/db/
+packages/db/*
+!packages/db/package.json
+!packages/db/tsconfig.json
+!packages/db/drizzle.config.ts
+!packages/db/src/
+!packages/db/src/**
+!packages/db/migrations/
+!packages/db/migrations/**
+
+# Exact cross-language avatar-media runtime inputs. Generators, tests, docs, and
+# licensed source assets remain outside the build context.
+!packages/avatar-media/
+packages/avatar-media/*
+!packages/avatar-media/tools/
+packages/avatar-media/tools/*
+!packages/avatar-media/tools/lpc2woka.py
+!packages/avatar-media/tools/process-undead-pack.py
+!packages/avatar-media/generated/
+packages/avatar-media/generated/*
+!packages/avatar-media/generated/lpc-catalog.json
+!packages/avatar-media/generated/lpc-swatches.json
+
+# The map compiler, which the API runs: the manager's Maps page builds a map on
+# the server, and its page runs the same compiler in the browser. Source only;
+# maps, generated atlases, and licensed assets stay excluded.
+!packages/wa-maps/
+packages/wa-maps/*
+!packages/wa-maps/package.json
+!packages/wa-maps/src/
+!packages/wa-maps/src/**
+!packages/wa-maps/client/
+packages/wa-maps/client/*
+!packages/wa-maps/client/*.ts
+!packages/wa-maps/studio/
+!packages/wa-maps/studio/**
+!packages/wa-maps/schemas/
+packages/wa-maps/schemas/*
+!packages/wa-maps/schemas/wam.schema.json
+!packages/wa-maps/packs/
+packages/wa-maps/packs/*
+!packages/wa-maps/packs/brick-fronts.ts
+!packages/wa-maps/packs/brick-fronts.generated.ts
+!packages/wa-maps/packs/building-bands.ts
+!packages/wa-maps/packs/building-footprint.ts
+!packages/wa-maps/packs/cabin-fronts.ts
+!packages/wa-maps/packs/cabin-porch.ts
+!packages/wa-maps/packs/catalog.ts
+!packages/wa-maps/packs/interior-curation.ts
+!packages/wa-maps/packs/interior-curation.generated.ts
+!packages/wa-maps/packs/lpc-imported.ts
+!packages/wa-maps/packs/lpc-imported.generated.ts
+!packages/wa-maps/packs/lpc-palisade.ts
+!packages/wa-maps/packs/lpc-revised.ts
+!packages/wa-maps/packs/lpc-revised.generated.ts
+!packages/wa-maps/packs/lpc-roads.ts
+!packages/wa-maps/packs/lpc-streets.ts
+!packages/wa-maps/packs/lpcr-paneled-house.ts
+!packages/wa-maps/packs/lpcr-roofing.ts
+!packages/wa-maps/packs/lpct-walls-opacity.generated.ts
+!packages/wa-maps/packs/prop-prefabs.ts
+!packages/wa-maps/packs/prop-prefabs.generated.ts
+!packages/wa-maps/packs/prop-prefabs.promoted.generated.ts
+!packages/wa-maps/packs/ruined-shops.ts
+!packages/wa-maps/packs/shipped.ts
+!packages/wa-maps/packs/timber-buildings.ts
+!packages/wa-maps/packs/types.ts
+!packages/wa-maps/packs/wrecks.ts
+!packages/wa-maps/packs/wrecks.generated.ts
+!packages/wa-maps/packs/catalog/
+!packages/wa-maps/packs/catalog/**
+!packages/wa-maps/generated/
+packages/wa-maps/generated/*
+!packages/wa-maps/generated/prop-asset-manifest.json
+!packages/wa-maps/generated/prop-presentation-taxonomy.json
+# The API image executes two compiler TOOLS: the plot-claim reconciler
+# (`packages/api/src/routes/plot-claim-reconciliation.ts`) and the overlay merge
+# that keeps staff's in-game edits when a map is built again
+# (`packages/api/src/map-builder/build-map.ts`). Admit those two files and nothing
+# else from tools/ — the rest is release tooling, not an image input.
+!packages/wa-maps/tools/
+packages/wa-maps/tools/*
+!packages/wa-maps/tools/merge-overlays.ts
+!packages/wa-maps/tools/reconcile-plot-claims.ts
+
+# Root-context service inputs.
+!services/
+services/*
+!services/avatar/
+services/avatar/*
+!services/avatar/requirements.txt
+!services/avatar/server.py
+
+# Defense in depth inside recursively reopened source directories. Keep these
+# last: Docker applies the final matching rule.
+**/.env
+**/.env.*
+**/*.key
+**/*.p12
+**/*.pem
+**/*.pfx
+**/__pycache__/**
+**/*.pyc
+**/coverage/**
+**/dist/**
+**/node_modules/**
+
+# The release-approval service reopens the compiler source needed to validate
+# immutable records. Keep the private/generated prop inventory outside every
+# root build context even after that recursive exception.
+packages/wa-maps/src/asset-library/prop-asset-manifest.ts

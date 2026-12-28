@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "prop-presentation-taxonomy-overrides@1",
+  "entries": {
+    "mt:reviewed-medieval:MARKET_STALL_OR_WAGON_B": {
+      "semanticInputDigest": "850d6e939f5c04614a46b9af12f38dfbc42c4b89cc4372c9deb82ca30ffa2b9b",
+      "presentationCategory": "mt-structures",
+      "addTags": ["stall"],
+      "removeTags": [],
+      "reason": "Ambiguous stall-or-wagon sprite reads as a complete market structure in review; pinned to mt-structures rather than encoding the ambiguous name as a token rule."
+    },
+    "mt:reviewed-medieval:STAGE_OR_GALLERY": {
+      "semanticInputDigest": "6e09ea124bca1d2be33145450cae4e867b37aaf286b588098be0c9a8bc01d77c",
+      "presentationCategory": "mt-structures",
+      "addTags": ["gallery", "market", "stage", "stall"],
+      "removeTags": [],
+      "reason": "Ambiguous stage-or-gallery sprite is a complete placeable platform structure; pinned to mt-structures rather than encoding the ambiguous name as a token rule."
+    }
+  }
+}

@@ -1,0 +1,144 @@
+/// <reference lib="dom" />
+/**
+ * Draws a built map (its tmj) from the real tilesets, the way the game stacks
+ * them. After an edit only the tiles whose stack changed are drawn again.
+ */
+import type { TmjMap } from "../src/tmj.ts";
+import { shutTiles, type Layer } from "./shut-tiles.ts";
+
+export const TILE = 32;
+
+interface Sheet {
+  first: number;
+  last: number;
+  columns: number;
+  /** Missing until it has loaded. */
+  image?: HTMLImageElement;
+}
+
+/** Layers the game uses to steer walkers, never to show anything. */
+const HIDDEN = new Set(["collisions", "start"]);
+const FLIPS = 0x1fffffff;
+const drawn = (tmj: TmjMap) => tmj.tilesets.filter((set) => !set.name.startsWith("synthetic"));
+
+export class MapView {
+  readonly canvas = document.createElement("canvas");
+  private sheets: Sheet[] = [];
+  private readonly images = new Map<string, Promise<HTMLImageElement>>();
+  private stacks: string[] = [];
+  private order = "";
+  /** Whether the map as drawn keeps walkers off this tile. */
+  shut: (x: number, y: number) => boolean = () => false;
+  private readonly arrived = new Map<string, HTMLImageElement>();
+  /** Called when a sheet the map needed has come in, to draw it again. */
+  onSheet: () => void = () => {};
+
+  /** `gutter`: how many pixels each tile in a sheet is bordered by, all round. */
+  constructor(
+    private readonly sheetUrl: (name: string) => string,
+    private readonly gutter = 0,
+  ) {}
+
+  /** The picture of a tileset, once it has arrived. */
+  sheet(name: string): Promise<HTMLImageElement> {
+    let image = this.images.get(name);
+    if (!image) {
+      image = new Promise((resolve, reject) => {
+        const el = new Image();
+        el.onload = () => {
+          this.arrived.set(name, el);
+          resolve(el);
+        };
+        el.onerror = () => reject(new Error(`The picture sheet ${name} did not load.`));
+        el.src = this.sheetUrl(name);
+      });
+      this.images.set(name, image);
+    }
+    return image;
+  }
+
+  /** Wait for every sheet this map draws from. */
+  async loadSheets(tmj: TmjMap): Promise<void> {
+    await Promise.all(drawn(tmj).map((set) => this.sheet(set.name)));
+  }
+
+  /**
+   * Line the sheets up with this map's tile numbers. A room only lists the
+   * sheets it uses, so the first brick house can bring new ones and move the
+   * numbers of the rest.
+   */
+  private arrange(tmj: TmjMap): void {
+    const order = drawn(tmj)
+      .map((set) => `${set.name}@${set.firstgid}`)
+      .join();
+    if (order === this.order) return;
+    this.order = order;
+    this.stacks = [];
+    this.sheets = drawn(tmj).map((set) => {
+      const sheet: Sheet = {
+        first: set.firstgid,
+        last: set.firstgid + set.tilecount - 1,
+        columns: set.columns,
+      };
+      const ready = this.arrived.get(set.name);
+      if (ready) sheet.image = ready;
+      else {
+        void this.sheet(set.name).then(() => {
+          this.order = "";
+          this.onSheet();
+        });
+      }
+      return sheet;
+    });
+  }
+
+  draw(tmj: TmjMap): void {
+    this.arrange(tmj);
+    const cells = tmj.width * tmj.height;
+    if (this.canvas.width !== tmj.width * TILE || this.canvas.height !== tmj.height * TILE) {
+      this.canvas.width = tmj.width * TILE;
+      this.canvas.height = tmj.height * TILE;
+      this.stacks = [];
+    }
+    this.shut = shutTiles(tmj);
+    const stacks: number[][] = Array.from({ length: cells }, () => []);
+    const walk = (layers: Layer[]) => {
+      for (const layer of layers) {
+        if (layer.layers) walk(layer.layers);
+        else if (layer.data && !HIDDEN.has(layer.name) && layer.visible !== false) {
+          const { data } = layer;
+          for (let i = 0; i < cells; i++) if (data[i]) stacks[i]!.push(data[i]!);
+        }
+      }
+    };
+    walk(tmj.layers as unknown as Layer[]);
+    const context = this.canvas.getContext("2d")!;
+    context.imageSmoothingEnabled = false;
+    const pitch = TILE + 2 * this.gutter;
+    for (let i = 0; i < cells; i++) {
+      const stack = stacks[i]!;
+      const key = stack.join();
+      if (this.stacks[i] === key) continue;
+      this.stacks[i] = key;
+      const [x, y] = [(i % tmj.width) * TILE, Math.floor(i / tmj.width) * TILE];
+      context.clearRect(x, y, TILE, TILE);
+      for (const raw of stack) {
+        const gid = raw & FLIPS;
+        const sheet = this.sheets.find((s) => gid >= s.first && gid <= s.last);
+        if (!sheet?.image) continue;
+        const id = gid - sheet.first;
+        context.drawImage(
+          sheet.image,
+          (id % sheet.columns) * pitch + this.gutter,
+          Math.floor(id / sheet.columns) * pitch + this.gutter,
+          TILE,
+          TILE,
+          x,
+          y,
+          TILE,
+          TILE,
+        );
+      }
+    }
+  }
+}

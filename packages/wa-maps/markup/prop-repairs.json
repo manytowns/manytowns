@@ -1,0 +1,249 @@
+{
+  "schemaVersion": "prop-repairs@1",
+  "repairs": {
+    "BOTTLE_BLUE_TALL_B": {
+      "reason": "The cut held two things; it keeps this one.",
+      "layers": [
+        {
+          "rect": [480, 1409, 32, 31]
+        }
+      ]
+    },
+    "BOTTLE_BLUE_TALL_E": {
+      "reason": "The cut held two things; it keeps this one.",
+      "layers": [
+        {
+          "rect": [390, 1408, 20, 32]
+        }
+      ]
+    },
+    "BOTTLE_BLUE_TALL_J": {
+      "reason": "The cut held two things; it keeps this one.",
+      "layers": [
+        {
+          "rect": [53, 1426, 7, 12]
+        }
+      ]
+    },
+    "BOTTLE_BLUE_TALL_N1": {
+      "reason": "The cut held two things; it keeps this one.",
+      "layers": [
+        {
+          "rect": [136, 1569, 15, 31]
+        }
+      ]
+    },
+    "CAN_STACK": {
+      "reason": "Loose bits of the next picture on the sheet were in the cut.",
+      "layers": [
+        {
+          "rect": [240, 1062, 16, 25],
+          "at": [8, 39]
+        },
+        {
+          "rect": [256, 1051, 32, 36],
+          "at": [24, 28]
+        }
+      ]
+    },
+    "COOKING_FIRE_BURNT": {
+      "reason": "The cut held the edge of the fire beside it.",
+      "layers": [
+        {
+          "rect": [480, 1510, 32, 58],
+          "at": [16, 6]
+        }
+      ]
+    },
+    "COOKING_FIRE_EMPTY": {
+      "reason": "The cut took two pixels off its right side.",
+      "layers": [
+        {
+          "rect": [448, 1510, 32, 58],
+          "at": [0, 6]
+        }
+      ]
+    },
+    "CRATE_DARKOAK_TALL_A": {
+      "reason": "The cut held the left half of the crate.",
+      "layers": [
+        {
+          "rect": [352, 546, 32, 30]
+        }
+      ]
+    },
+    "FLASK_ALCHEMY": {
+      "reason": "The cut held two things; it keeps this one.",
+      "layers": [
+        {
+          "rect": [262, 1536, 21, 32]
+        }
+      ]
+    },
+    "FLOWERBOX_H": {
+      "reason": "The window behind the flowers had no top to its frame.",
+      "layers": [
+        {
+          "rect": [449, 288, 30, 10],
+          "at": [1, 0]
+        },
+        {
+          "rect": [480, 298, 32, 22],
+          "at": [0, 10]
+        }
+      ]
+    },
+    "FLOWERBOX_I": {
+      "reason": "The window behind the flowers had no top to its frame.",
+      "layers": [
+        {
+          "rect": [321, 288, 30, 10],
+          "at": [1, 0]
+        },
+        {
+          "rect": [480, 330, 32, 22],
+          "at": [0, 10]
+        }
+      ]
+    },
+    "FLOWERBOX_J": {
+      "reason": "The window behind the flowers had no top to its frame.",
+      "layers": [
+        {
+          "rect": [321, 352, 30, 10],
+          "at": [1, 0]
+        },
+        {
+          "rect": [480, 362, 32, 22],
+          "at": [0, 10]
+        }
+      ]
+    },
+    "FLOWERBOX_K": {
+      "reason": "The window behind the flowers had no top to its frame.",
+      "layers": [
+        {
+          "rect": [449, 352, 30, 10],
+          "at": [1, 0]
+        },
+        {
+          "rect": [480, 394, 32, 22],
+          "at": [0, 10]
+        }
+      ]
+    },
+    "HAY_PILE_PITCHFORK": {
+      "reason": "Loose bits of the next picture on the sheet were in the cut.",
+      "keepLargest": true,
+      "layers": [
+        {
+          "rect": [192, 640, 32, 62],
+          "at": [14, 2]
+        }
+      ]
+    },
+    "MARKET_POST_GREEN": {
+      "reason": "Loose bits of the next picture on the sheet were in the cut.",
+      "keepLargest": true,
+      "layers": [
+        {
+          "rect": [320, 1284, 64, 124],
+          "at": [14, 4]
+        }
+      ]
+    },
+    "POTION_STACK": {
+      "reason": "The cut held four bottles; it keeps one.",
+      "layers": [
+        {
+          "rect": [489, 1582, 16, 17]
+        }
+      ]
+    },
+    "POT_BLUE_TALL_C": {
+      "reason": "The cut held two things; it keeps this one.",
+      "layers": [
+        {
+          "rect": [192, 1216, 32, 32]
+        }
+      ]
+    },
+    "POT_BLUE_TALL_D": {
+      "reason": "The cut held two things; it keeps this one.",
+      "layers": [
+        {
+          "rect": [225, 1216, 30, 32]
+        }
+      ]
+    },
+    "POT_RED_TALL": {
+      "reason": "The cut held two things; it keeps this one.",
+      "layers": [
+        {
+          "rect": [290, 1175, 28, 40]
+        }
+      ]
+    },
+    "STACKED_FIREWOOD_B": {
+      "reason": "Loose bits of the next picture on the sheet were in the cut.",
+      "keepLargest": true
+    },
+    "STILL_ALCHEMY": {
+      "reason": "The cut held two things; it keeps this one.",
+      "layers": [
+        {
+          "rect": [291, 1543, 28, 25]
+        }
+      ]
+    },
+    "TREE_AUT_GNARLED": {
+      "reason": "Loose bits of the next picture on the sheet were in the cut.",
+      "keepLargest": true
+    },
+    "TREE_AUT_GRAND": {
+      "reason": "Loose bits of the next picture on the sheet were in the cut.",
+      "keepLargest": true,
+      "layers": [
+        {
+          "rect": [424, 96, 112, 128],
+          "at": [8, 32]
+        }
+      ]
+    },
+    "VESSEL_COPPER_TALL_E": {
+      "reason": "The cut held two things; it keeps this one.",
+      "layers": [
+        {
+          "rect": [320, 1952, 32, 32]
+        }
+      ]
+    },
+    "WINDOW_DARKOAK_H": {
+      "reason": "The cut held two things; it keeps this one.",
+      "layers": [
+        {
+          "rect": [352, 204, 32, 43]
+        }
+      ]
+    },
+    "WOODEN_HANDCART_D": {
+      "reason": "Drawn from a corner. It shows the square-on cart from the same sheet.",
+      "layers": [
+        {
+          "rect": [224, 647, 64, 45],
+          "at": [0, 19]
+        }
+      ]
+    },
+    "WOODEN_STORAGE_SHED_A": {
+      "reason": "Loose bits of the next picture on the sheet were in the cut.",
+      "layers": [
+        {
+          "rect": [288, 656, 64, 106],
+          "at": [15, 22]
+        }
+      ],
+      "keepLargest": true
+    }
+  }
+}

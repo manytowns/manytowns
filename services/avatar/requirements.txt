@@ -1,0 +1,2 @@
+# Raster implementation shared by the service image and local compliance tests.
+Pillow==11.0.0

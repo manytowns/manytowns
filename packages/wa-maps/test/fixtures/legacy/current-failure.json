@@ -1,0 +1,11 @@
+{
+  "schemaVersion": "legacy-build-failure@1",
+  "fixtureId": "registry/legacy-empty-modules",
+  "stage": "room-construction",
+  "roomId": "hub/settlement",
+  "code": "legacy.room-placement-conflict",
+  "cause": {
+    "name": "Error",
+    "message": "placement conflict: wang-building@(30,10) footprint/feature lands on footprint wang-building@(27,10) at (30,8) — move it clear"
+  }
+}

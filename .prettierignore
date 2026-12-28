@@ -1,0 +1,77 @@
+node_modules/
+.turbo/
+.claude/
+.pytest_cache/
+
+dist/
+build/
+coverage/
+data/
+*.log
+# A local copy of a game, for playing it on your own computer.
+rpgjs/.platform/
+
+.env
+.env.*
+
+assets/*
+!assets/README.md
+!assets/generated/
+
+packages/wa-maps/dist/
+packages/wa-maps/preview/
+packages/wa-maps/layer-preview/
+packages/wa-maps/.blockout/
+packages/wa-maps/.lpc-wokas/
+packages/wa-maps/markup/**/*.tsx
+
+# Deterministic Python generator output; semantics:check owns exact bytes.
+packages/wa-maps/markup/prop-source-semantics/*.json
+packages/wa-maps/markup/prop-semantic-suggestions/*.json
+packages/wa-maps/markup/prop-semantic-classifier-suggestions/*.json
+packages/wa-maps/markup/prop-semantic-naming-suggestions/*.json
+
+# Reviewer/server-owned ledgers; their serializers own stable ordering and bytes.
+packages/wa-maps/markup/prop-candidate-decisions.json
+packages/wa-maps/markup/prop-candidate-retries.json
+# Authored Path-A ledgers; Python tools own their byte-exact serialization.
+packages/wa-maps/markup/authored-prop-regions.json
+packages/wa-maps/markup/authored-prop-decisions.json
+
+# Compiler-fingerprint closure. Formatting these paths requires the
+# source-commit-then-fixture regeneration gate in the compiler fixture README.
+packages/db/src/
+packages/wa-maps/packs/
+packages/wa-maps/src/
+packages/wa-maps/schemas/
+
+# Build-input data whose raw bytes may participate in generated identities.
+packages/wa-maps/palette/
+
+# Byte-exact generator output; formatting would break regeneration parity.
+packages/wa-maps/test/fixtures/shelter/current/golden.json
+
+# Generator-owned curation table; generate-interior-curation.ts owns its bytes.
+# (The sibling .json source stays prettier-formatted — the generator reads it.)
+packages/wa-maps/curation/interior-curation.md
+
+games/*/api/src/data/*.json
+# Byte-exact avatar catalog generator output; regeneration parity owns formatting.
+packages/avatar-media/generated/*.json
+# Byte-exact compiler handoff; its generator owns stable key and item ordering.
+packages/wa-maps/generated/prop-asset-manifest.json
+# Byte-exact presentation handoff; classify_prop_presentation.py owns its bytes.
+packages/wa-maps/generated/prop-presentation-taxonomy.json
+# Byte-exact material-swatch atlas; generate-material-swatches.ts owns its bytes.
+packages/api/src/routes/manager/material-swatches.generated.ts
+runtime-data/**/*.json
+packages/db/migrations/engine/meta/
+pnpm-lock.yaml
+
+# Claude Code session-notes artifact (also gitignored). Listed here explicitly so
+# `pnpm format:check` passes in a worktree where the file is present.
+/CHECKPOINT.md
+
+
+# Written by tools/engine-wall/check.mjs --update
+tools/engine-wall/known.json

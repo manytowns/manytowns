@@ -1,0 +1,489 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "A room as map storage keeps it",
+  "description": "What src/wam.ts writes, and what the map editor adds to it. Closed, so a field nobody reads fails the build.",
+  "type": "object",
+  "properties": {
+    "version": {
+      "type": "string"
+    },
+    "mapUrl": {
+      "type": "string"
+    },
+    "entities": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/prop"
+      }
+    },
+    "areas": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/area"
+      }
+    },
+    "entityCollections": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/collection"
+      }
+    },
+    "metadata": {
+      "$ref": "#/$defs/metadata"
+    },
+    "vendor": {
+      "description": "Ours: how voices carry, and whether the room is a home or a shop.",
+      "type": "object"
+    }
+  },
+  "required": [
+    "version",
+    "mapUrl",
+    "entities",
+    "areas",
+    "entityCollections"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "metadata": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "copyright": {
+          "type": "string"
+        },
+        "thumbnail": {
+          "type": "string"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "collection": {
+      "description": "A list of props that this room may use.",
+      "type": "object",
+      "properties": {
+        "url": {
+          "type": "string"
+        },
+        "type": {
+          "const": "file"
+        }
+      },
+      "required": [
+        "url",
+        "type"
+      ],
+      "additionalProperties": false
+    },
+    "prop": {
+      "description": "A prop, by its top left corner in pixels.",
+      "type": "object",
+      "properties": {
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "prefabRef": {
+          "type": "object",
+          "properties": {
+            "collectionName": {
+              "type": "string"
+            },
+            "id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "collectionName",
+            "id"
+          ],
+          "additionalProperties": false
+        },
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "width": {
+          "type": "number",
+          "minimum": 0
+        },
+        "height": {
+          "type": "number",
+          "minimum": 0
+        },
+        "modifyProperties": {
+          "type": "boolean"
+        },
+        "properties": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/property"
+          }
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "prefabRef"
+      ],
+      "additionalProperties": false
+    },
+    "area": {
+      "description": "A rectangle in pixels, with what happens there.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "width": {
+          "type": "number",
+          "minimum": 0
+        },
+        "height": {
+          "type": "number",
+          "minimum": 0
+        },
+        "visible": {
+          "type": "boolean"
+        },
+        "properties": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/property"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "x",
+        "y",
+        "width",
+        "height",
+        "visible",
+        "properties"
+      ],
+      "additionalProperties": false
+    },
+    "property": {
+      "type": "object",
+      "required": [
+        "type"
+      ],
+      "discriminator": {
+        "propertyName": "type"
+      },
+      "oneOf": [
+        {
+          "$ref": "#/$defs/start"
+        },
+        {
+          "$ref": "#/$defs/exit"
+        },
+        {
+          "$ref": "#/$defs/plot"
+        },
+        {
+          "$ref": "#/$defs/website"
+        },
+        {
+          "$ref": "#/$defs/meeting"
+        },
+        {
+          "$ref": "#/$defs/stage"
+        },
+        {
+          "$ref": "#/$defs/audience"
+        },
+        {
+          "$ref": "#/$defs/extension"
+        }
+      ]
+    },
+    "start": {
+      "description": "People arrive here.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "type": {
+          "const": "start"
+        },
+        "isDefault": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "type"
+      ],
+      "additionalProperties": false
+    },
+    "exit": {
+      "description": "Leads to another room, or to one area of it.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "type": {
+          "const": "exit"
+        },
+        "url": {
+          "type": "string"
+        },
+        "areaName": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "url"
+      ],
+      "additionalProperties": false
+    },
+    "plot": {
+      "description": "A home or shop somebody can claim. Its owner may change what stands in it.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "type": {
+          "const": "personalAreaPropertyData"
+        },
+        "accessClaimMode": {
+          "enum": [
+            "dynamic",
+            "static"
+          ]
+        },
+        "allowedTags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "ownerId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "accessClaimMode",
+        "allowedTags",
+        "ownerId"
+      ],
+      "additionalProperties": false
+    },
+    "website": {
+      "description": "Opens a page.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "type": {
+          "const": "openWebsite"
+        },
+        "link": {
+          "type": "string"
+        },
+        "closable": {
+          "type": "boolean"
+        },
+        "width": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "trigger": {
+          "enum": [
+            "onaction",
+            "onicon"
+          ]
+        },
+        "triggerMessage": {
+          "type": "string"
+        },
+        "policy": {
+          "type": "string"
+        },
+        "allowAPI": {
+          "type": "boolean"
+        },
+        "newTab": {
+          "type": "boolean"
+        },
+        "forceNewTab": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "link"
+      ],
+      "additionalProperties": false
+    },
+    "meeting": {
+      "description": "Opens a video meeting.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "type": {
+          "const": "jitsiRoomProperty"
+        },
+        "roomName": {
+          "type": "string"
+        },
+        "jitsiRoomConfig": {
+          "type": "object",
+          "properties": {
+            "startWithAudioMuted": {
+              "type": "boolean"
+            },
+            "startWithVideoMuted": {
+              "type": "boolean"
+            },
+            "jitsiRoomAdminTag": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "closable": {
+          "type": "boolean"
+        },
+        "width": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "trigger": {
+          "enum": [
+            "onaction",
+            "onicon"
+          ]
+        },
+        "triggerMessage": {
+          "type": "string"
+        },
+        "noPrefix": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "roomName",
+        "jitsiRoomConfig"
+      ],
+      "additionalProperties": false
+    },
+    "stage": {
+      "description": "Whoever stands here is heard in the areas that listen to it.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "type": {
+          "const": "speakerMegaphone"
+        },
+        "name": {
+          "type": "string"
+        },
+        "chatEnabled": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "name",
+        "chatEnabled"
+      ],
+      "additionalProperties": false
+    },
+    "audience": {
+      "description": "Hears a stage.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "type": {
+          "const": "listenerMegaphone"
+        },
+        "speakerZoneName": {
+          "type": "string"
+        },
+        "chatEnabled": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "speakerZoneName",
+        "chatEnabled"
+      ],
+      "additionalProperties": false
+    },
+    "extension": {
+      "description": "Something of our own, such as sound that comes from a place.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "type": {
+          "const": "extensionModule"
+        },
+        "subtype": {
+          "type": "string"
+        },
+        "data": {}
+      },
+      "required": [
+        "id",
+        "type",
+        "subtype",
+        "data"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

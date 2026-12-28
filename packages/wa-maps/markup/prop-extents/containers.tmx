@@ -1,0 +1,431 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="16" height="64" tilewidth="32" tileheight="32" infinite="0" nextlayerid="4" nextobjectid="537">
+ <tileset firstgid="1" source="containers.tsx"/>
+ <layer id="1" name="sheet" width="16" height="64">
+  <data encoding="csv">
+1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,
+17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,
+33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,
+49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,
+65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,
+81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,
+97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,
+113,114,115,116,117,118,119,120,121,122,123,124,125,126,127,128,
+129,130,131,132,133,134,135,136,137,138,139,140,141,142,143,144,
+145,146,147,148,149,150,151,152,153,154,155,156,157,158,159,160,
+161,162,163,164,165,166,167,168,169,170,171,172,173,174,175,176,
+177,178,179,180,181,182,183,184,185,186,187,188,189,190,191,192,
+193,194,195,196,197,198,199,200,201,202,203,204,205,206,207,208,
+209,210,211,212,213,214,215,216,217,218,219,220,221,222,223,224,
+225,226,227,228,229,230,231,232,233,234,235,236,237,238,239,240,
+241,242,243,244,245,246,247,248,249,250,251,252,253,254,255,256,
+257,258,259,260,261,262,263,264,265,266,267,268,269,270,271,272,
+273,274,275,276,277,278,279,280,281,282,283,284,285,286,287,288,
+289,290,291,292,293,294,295,296,297,298,299,300,301,302,303,304,
+305,306,307,308,309,310,311,312,313,314,315,316,317,318,319,320,
+321,322,323,324,325,326,327,328,329,330,331,332,333,334,335,336,
+337,338,339,340,341,342,343,344,345,346,347,348,349,350,351,352,
+353,354,355,356,357,358,359,360,361,362,363,364,365,366,367,368,
+369,370,371,372,373,374,375,376,377,378,379,380,381,382,383,384,
+385,386,387,388,389,390,391,392,393,394,395,396,397,398,399,400,
+401,402,403,404,405,406,407,408,409,410,411,412,413,414,415,416,
+417,418,419,420,421,422,423,424,425,426,427,428,429,430,431,432,
+433,434,435,436,437,438,439,440,441,442,443,444,445,446,447,448,
+449,450,451,452,453,454,455,456,457,458,459,460,461,462,463,464,
+465,466,467,468,469,470,471,472,473,474,475,476,477,478,479,480,
+481,482,483,484,485,486,487,488,489,490,491,492,493,494,495,496,
+497,498,499,500,501,502,503,504,505,506,507,508,509,510,511,512,
+513,514,515,516,517,518,519,520,521,522,523,524,525,526,527,528,
+529,530,531,532,533,534,535,536,537,538,539,540,541,542,543,544,
+545,546,547,548,549,550,551,552,553,554,555,556,557,558,559,560,
+561,562,563,564,565,566,567,568,569,570,571,572,573,574,575,576,
+577,578,579,580,581,582,583,584,585,586,587,588,589,590,591,592,
+593,594,595,596,597,598,599,600,601,602,603,604,605,606,607,608,
+609,610,611,612,613,614,615,616,617,618,619,620,621,622,623,624,
+625,626,627,628,629,630,631,632,633,634,635,636,637,638,639,640,
+641,642,643,644,645,646,647,648,649,650,651,652,653,654,655,656,
+657,658,659,660,661,662,663,664,665,666,667,668,669,670,671,672,
+673,674,675,676,677,678,679,680,681,682,683,684,685,686,687,688,
+689,690,691,692,693,694,695,696,697,698,699,700,701,702,703,704,
+705,706,707,708,709,710,711,712,713,714,715,716,717,718,719,720,
+721,722,723,724,725,726,727,728,729,730,731,732,733,734,735,736,
+737,738,739,740,741,742,743,744,745,746,747,748,749,750,751,752,
+753,754,755,756,757,758,759,760,761,762,763,764,765,766,767,768,
+769,770,771,772,773,774,775,776,777,778,779,780,781,782,783,784,
+785,786,787,788,789,790,791,792,793,794,795,796,797,798,799,800,
+801,802,803,804,805,806,807,808,809,810,811,812,813,814,815,816,
+817,818,819,820,821,822,823,824,825,826,827,828,829,830,831,832,
+833,834,835,836,837,838,839,840,841,842,843,844,845,846,847,848,
+849,850,851,852,853,854,855,856,857,858,859,860,861,862,863,864,
+865,866,867,868,869,870,871,872,873,874,875,876,877,878,879,880,
+881,882,883,884,885,886,887,888,889,890,891,892,893,894,895,896,
+897,898,899,900,901,902,903,904,905,906,907,908,909,910,911,912,
+913,914,915,916,917,918,919,920,921,922,923,924,925,926,927,928,
+929,930,931,932,933,934,935,936,937,938,939,940,941,942,943,944,
+945,946,947,948,949,950,951,952,953,954,955,956,957,958,959,960,
+961,962,963,964,965,966,967,968,969,970,971,972,973,974,975,976,
+977,978,979,980,981,982,983,984,985,986,987,988,989,990,991,992,
+993,994,995,996,997,998,999,1000,1001,1002,1003,1004,1005,1006,1007,1008,
+1009,1010,1011,1012,1013,1014,1015,1016,1017,1018,1019,1020,1021,1022,1023,1024
+</data>
+ </layer>
+ <objectgroup id="2" name="extents">
+  <object id="1" name="BARREL_DARKOAK_A" type="auto" x="457" y="0" width="48" height="64"/>
+  <object id="2" name="BARREL_DARKOAK_B" type="auto" x="72" y="1" width="48" height="61"/>
+  <object id="4" name="BARREL_DARKOAK_C" type="auto" x="258" y="1" width="28" height="38"/>
+  <object id="5" name="BARREL_DARKOAK_TALL_A" type="auto" x="322" y="1" width="25" height="42"/>
+  <object id="6" name="BARREL_DARKOAK_TALL_B" type="auto" x="387" y="2" width="25" height="42"/>
+  <object id="7" name="BARREL_DARKOAK_D" type="auto" x="197" y="5" width="55" height="50"/>
+  <object id="9" name="BARREL_DARKOAK_E" type="auto" x="130" y="20" width="28" height="39"/>
+  <object id="12" name="BARREL_DARKOAK_F" type="auto" x="70" y="64" width="52" height="60"/>
+  <object id="14" name="BARREL_DARKOAK_TALL_C" type="auto" x="258" y="64" width="30" height="64"/>
+  <object id="15" name="BARREL_DARKOAK_G" type="auto" x="457" y="64" width="48" height="64"/>
+  <object id="16" name="BARREL_DARKOAK_H" type="auto" x="384" y="65" width="32" height="30"/>
+  <object id="17" name="BARREL_STACK_HOOPED" type="auto" x="195" y="69" width="59" height="57"/>
+  <object id="19" name="BARREL_DARKOAK_I" type="auto" x="423" y="69" width="17" height="20"/>
+  <object id="21" name="BARREL_DARKOAK_J" type="auto" x="292" y="70" width="59" height="53"/>
+  <object id="26" name="BARREL_DARKOAK_M" type="auto" x="354" y="84" width="28" height="38"/>
+  <object id="27" name="BARREL_DARKOAK_O" type="auto" x="420" y="98" width="24" height="27"/>
+  <object id="29" name="BARREL_DARKOAK_P" type="auto" x="391" y="100" width="18" height="23"/>
+  <object id="30" name="BARREL_DARKOAK_Q" type="auto" x="288" y="128" width="30" height="44"/>
+  <object id="31" name="BASKET_BERRIES" type="auto" x="353" y="128" width="31" height="37"/>
+  <object id="35" name="BARREL_DARKOAK_R" type="auto" x="134" y="131" width="20" height="24"/>
+  <object id="36" name="BARREL_DARKOAK_S" type="auto" x="320" y="131" width="32" height="40"/>
+  <object id="39" name="BARREL_DARKOAK_T" type="auto" x="165" y="135" width="18" height="19"/>
+  <object id="40" name="BARREL_DARKOAK_U" type="auto" x="67" y="147" width="21" height="24"/>
+  <object id="41" name="BARREL_PICKLE" type="auto" x="99" y="147" width="21" height="24"/>
+  <object id="42" name="BARREL_DARKOAK_W" type="auto" x="131" y="163" width="21" height="24"/>
+  <object id="89" name="CHEST_DARKOAK_TALL_D" type="auto" x="195" y="416" width="26" height="63"/>
+  <object id="91" name="WARDROBE_DARK" type="auto" x="227" y="422" width="26" height="57"/>
+  <object id="93" name="CHEST_OAK_B" type="auto" x="71" y="426" width="50" height="50"/>
+  <object id="95" name="CHEST_OAK_C" type="auto" x="135" y="426" width="50" height="50"/>
+  <object id="97" name="CHEST_DARKOAK_K" type="auto" x="8" y="431" width="48" height="47"/>
+  <object id="109" name="CHEST_DARKOAK_L" type="auto" x="33" y="491" width="62" height="53"/>
+  <object id="110" name="CHEST_DARKOAK_M" type="auto" x="160" y="492" width="32" height="36"/>
+  <object id="111" name="CHEST_DARKOAK_N" type="auto" x="97" y="496" width="30" height="32"/>
+  <object id="112" name="CHEST_DARKOAK_O" type="auto" x="128" y="496" width="31" height="32"/>
+  <object id="113" name="CHEST_DARKOAK_P" type="auto" x="480" y="502" width="32" height="41"/>
+  <object id="115" name="CRATE_DARKOAK_B" type="auto" x="192" y="544" width="31" height="32"/>
+  <object id="116" name="CRATE_DARKOAK_C" type="auto" x="352" y="544" width="32" height="32"/>
+  <object id="120" name="CRATE_DARKOAK_E" type="auto" x="224" y="545" width="32" height="30"/>
+  <object id="125" name="CRATE_DARKOAK_F" type="auto" x="257.25" y="545.75" width="29" height="30"/>
+  <object id="130" name="CRATE_DARKOAK_TALL_A" type="auto" x="352" y="546" width="16" height="30"/>
+  <object id="131" name="CRATE_DARKOAK_TALL_B" type="auto" x="368" y="546" width="16" height="30"/>
+  <object id="132" name="CRATE_DARKOAK_H" type="auto" x="392" y="546" width="49" height="59"/>
+  <object id="133" name="CRATE_DARKOAK_I" type="auto" x="0" y="551" width="63" height="55"/>
+  <object id="135" name="CRATE_DARKOAK_J" type="auto" x="292" y="561" width="57" height="44"/>
+  <object id="139" name="CRATE_DARKOAK_K" type="auto" x="292" y="561" width="57" height="47"/>
+  <object id="141" name="CRATE_DARKOAK_L" type="auto" x="192" y="576" width="31" height="32"/>
+  <object id="143" name="CRATE_DARKOAK_TALL_C" type="auto" x="354" y="577" width="14" height="28"/>
+  <object id="144" name="CRATE_DARKOAK_N" type="auto" x="354" y="577" width="29" height="28"/>
+  <object id="146" name="CRATE_DARKOAK_O" type="auto" x="354" y="577" width="29" height="30"/>
+  <object id="147" name="CRATE_DARKOAK_TALL_D" type="auto" x="368" y="577" width="15" height="28"/>
+  <object id="152" name="CRATE_DARKOAK_R" type="auto" x="257.5" y="578.25" width="29" height="30"/>
+  <object id="153" name="CRATE_DARKOAK_S" type="auto" x="232" y="582" width="17" height="20"/>
+  <object id="161" name="CRATE_DARKOAK_U" type="auto" x="192" y="608" width="32" height="32"/>
+  <object id="162" name="CRATE_OAK_A" type="auto" x="392" y="608" width="49" height="61"/>
+  <object id="165" name="CRATE_DARKOAK_V" type="auto" x="224" y="609" width="32" height="30"/>
+  <object id="166" name="CRATE_DARKOAK_W" type="auto" x="256" y="609" width="28" height="30"/>
+  <object id="167" name="CRATE_DARKOAK_X" type="auto" x="0" y="615" width="64" height="57"/>
+  <object id="169" name="CRATE_DARKOAK_Y" type="auto" x="290" y="627" width="60" height="45"/>
+  <object id="171" name="CRATE_DARKOAK_Z" type="auto" x="192" y="640" width="32" height="32"/>
+  <object id="173" name="CRATE_DARKOAK_B1" type="auto" x="258" y="641" width="26" height="30"/>
+  <object id="176" name="CRATE_DARKOAK_C1" type="auto" x="354" y="641" width="29" height="30"/>
+  <object id="178" name="CRATE_DARKOAK_D1" type="auto" x="232" y="646" width="17" height="20"/>
+  <object id="182" name="CRATE_DARKOAK_E1" type="auto" x="97" y="674" width="31" height="30"/>
+  <object id="183" name="CRATE_DARKOAK_WIDE_C" type="auto" x="137" y="675" width="50" height="29"/>
+  <object id="184" name="BASKET_OAK_A" type="auto" x="32" y="736" width="32" height="27"/>
+  <object id="186" name="BASKET_DARKOAK_A" type="auto" x="96" y="736" width="32" height="26"/>
+  <object id="190" name="BASKET_DARKOAK_E" type="auto" x="2" y="742" width="28" height="23"/>
+  <object id="191" name="BASKET_OAK_B" type="auto" x="32" y="768" width="32" height="27"/>
+  <object id="192" name="BASKET_OAK_C" type="auto" x="96" y="768" width="32" height="26"/>
+  <object id="193" name="BASKET_OAK_D" type="auto" x="2" y="773" width="27" height="23"/>
+  <object id="195" name="SACK_OAK_A" type="auto" x="162" y="800" width="29" height="32"/>
+  <object id="196" name="SACK_OAK_TALL_A" type="auto" x="192" y="800" width="32" height="51"/>
+  <object id="197" name="SACK_OAK_B" type="auto" x="48" y="801" width="32" height="31"/>
+  <object id="198" name="SACK_OAK_C" type="auto" x="97" y="801" width="61" height="63"/>
+  <object id="200" name="SACK_OAK_D" type="auto" x="288" y="802" width="32" height="29"/>
+  <object id="201" name="SACK_OAK_WIDE_A" type="auto" x="288" y="802" width="64" height="29"/>
+  <object id="202" name="SACK_OAK_E" type="auto" x="362" y="802" width="46" height="29"/>
+  <object id="203" name="SACK_OAK_F" type="auto" x="225" y="803" width="29" height="28"/>
+  <object id="204" name="SACK_OAK_G" type="auto" x="257" y="803" width="29" height="28"/>
+  <object id="207" name="SACK_OAK_H" type="auto" x="161" y="832" width="29" height="32"/>
+  <object id="208" name="SACK_OAK_I" type="auto" x="226" y="832" width="29" height="32"/>
+  <object id="209" name="SACK_OAK_WIDE_B" type="auto" x="32" y="833" width="64" height="31"/>
+  <object id="210" name="SACK_DARKOAK_A" type="auto" x="261" y="833" width="24" height="30"/>
+  <object id="211" name="SACK_OAK_J" type="auto" x="325" y="833" width="24" height="30"/>
+  <object id="212" name="SACK_DARKOAK_B" type="auto" x="296" y="835" width="20" height="24"/>
+  <object id="214" name="SACK_OAK_K" type="auto" x="360" y="835" width="20" height="24"/>
+  <object id="216" name="SACK_DARKOAK_C" type="auto" x="423" y="841" width="14" height="17"/>
+  <object id="217" name="SACK_OAK_L" type="auto" x="487" y="841" width="14" height="17"/>
+  <object id="218" name="SACK_RED_A" type="auto" x="392" y="845" width="11" height="13"/>
+  <object id="219" name="SACK_OAK_M" type="auto" x="456" y="845" width="11" height="13"/>
+  <object id="220" name="SACK_OAK_N" type="auto" x="162" y="864" width="29" height="32"/>
+  <object id="221" name="SACK_OAK_O" type="auto" x="224" y="864" width="32" height="32"/>
+  <object id="222" name="SACK_OAK_P" type="auto" x="32" y="865" width="64" height="63"/>
+  <object id="223" name="SACK_OAK_Q" type="auto" x="96" y="865" width="64" height="63"/>
+  <object id="225" name="SACK_DARKOAK_D" type="auto" x="257" y="865" width="29" height="30"/>
+  <object id="226" name="SACK_OAK_R" type="auto" x="321" y="865" width="29" height="30"/>
+  <object id="227" name="SACK_DARKOAK_E" type="auto" x="293" y="871" width="24" height="22"/>
+  <object id="229" name="SACK_OAK_S" type="auto" x="357" y="871" width="24" height="22"/>
+  <object id="231" name="SACK_RED_B" type="auto" x="421" y="871" width="21" height="23"/>
+  <object id="232" name="SACK_OAK_T" type="auto" x="485" y="871" width="21" height="23"/>
+  <object id="233" name="SACK_OAK_TALL_B" type="auto" x="192" y="872" width="32" height="48"/>
+  <object id="234" name="SACK_DARKOAK_F" type="auto" x="390" y="873" width="20" height="20"/>
+  <object id="235" name="SACK_OAK_U" type="auto" x="454" y="873" width="20" height="20"/>
+  <object id="236" name="SACK_OAK_V" type="auto" x="0" y="885" width="32" height="31"/>
+  <object id="237" name="SACK_OAK_W" type="auto" x="160" y="896" width="29" height="32"/>
+  <object id="238" name="SACK_DARKOAK_G" type="auto" x="224" y="896" width="32" height="32"/>
+  <object id="239" name="SACK_DARKOAK_H" type="auto" x="289" y="896" width="30" height="32"/>
+  <object id="240" name="SACK_OAK_X" type="auto" x="353" y="896" width="30" height="32"/>
+  <object id="241" name="SACK_DARKOAK_I" type="auto" x="258" y="897" width="29" height="30"/>
+  <object id="242" name="SACK_OAK_Y" type="auto" x="322" y="897" width="29" height="30"/>
+  <object id="243" name="SACK_DARKOAK_J" type="auto" x="391" y="905" width="14" height="17"/>
+  <object id="244" name="SACK_RED_C" type="auto" x="423" y="905" width="14" height="17"/>
+  <object id="245" name="SACK_DARKOAK_K" type="auto" x="162" y="928" width="29" height="32"/>
+  <object id="246" name="SACK_RED_TALL" type="auto" x="224" y="928" width="32" height="64"/>
+  <object id="247" name="SACK_DARKOAK_L" type="auto" x="48" y="929" width="32" height="31"/>
+  <object id="248" name="SACK_DARKOAK_M" type="auto" x="96" y="929" width="64" height="63"/>
+  <object id="250" name="SACK_DARKOAK_WIDE" type="auto" x="256" y="930" width="64" height="30"/>
+  <object id="251" name="SACK_OAK_Z" type="auto" x="400" y="935" width="32" height="25"/>
+  <object id="257" name="SACK_DARKOAK_TALL" type="auto" x="192" y="936" width="32" height="48"/>
+  <object id="258" name="SACK_DARKOAK_N" type="auto" x="0" y="949" width="32" height="31"/>
+  <object id="260" name="SACK_DARKOAK_O" type="auto" x="160" y="960" width="29" height="32"/>
+  <object id="261" name="SACK_DARKOAK_P" type="auto" x="32" y="961" width="32" height="31"/>
+  <object id="265" name="CAULDRON_BLACK" type="auto" x="418" y="1027" width="27" height="27"/>
+  <object id="266" name="POT_IRON_TALL" type="auto" x="72" y="1028" width="16" height="26"/>
+  <object id="267" name="KETTLE_CAMP" type="auto" x="103" y="1028" width="23" height="26"/>
+  <object id="268" name="CAN_TIN_A" type="auto" x="6" y="1029" width="21" height="24"/>
+  <object id="269" name="POT_VIOLET_TALL_A" type="auto" x="42" y="1030" width="13" height="22"/>
+  <object id="270" name="CAN_TIN_B" type="auto" x="227" y="1030" width="19" height="24"/>
+  <object id="271" name="POT_VIOLET_A" type="auto" x="360" y="1030" width="20" height="22"/>
+  <object id="272" name="POT_VIOLET_B" type="auto" x="389" y="1030" width="23" height="25"/>
+  <object id="273" name="POT_VIOLET_C" type="auto" x="136" y="1032" width="15" height="21"/>
+  <object id="274" name="POT_VIOLET_D" type="auto" x="168" y="1033" width="15" height="20"/>
+  <object id="275" name="POT_VIOLET_E" type="auto" x="199" y="1035" width="15" height="21"/>
+  <object id="276" name="POT_VIOLET_F" type="auto" x="459" y="1043" width="42" height="41"/>
+  <object id="277" name="CAN_STACK" type="auto" x="240" y="1051" width="48" height="36"/>
+  <object id="278" name="POT_COPPER_A" type="auto" x="386" y="1059" width="27" height="26"/>
+  <object id="279" name="CAULDRON_BREW" type="auto" x="418" y="1059" width="27" height="26"/>
+  <object id="280" name="POT_COPPER_B" type="auto" x="261" y="1109" width="22" height="16"/>
+  <object id="281" name="POT_IRON" type="auto" x="293" y="1109" width="22" height="16"/>
+  <object id="282" name="POT_COPPER_C" type="auto" x="322" y="1111" width="28" height="40"/>
+  <object id="283" name="POT_COPPER_D" type="auto" x="354" y="1111" width="28" height="40"/>
+  <object id="284" name="POT_BLUE_A" type="auto" x="386" y="1111" width="28" height="40"/>
+  <object id="285" name="POT_BLUE_B" type="auto" x="418" y="1111" width="28" height="40"/>
+  <object id="286" name="POT_COPPER_E" type="auto" x="450" y="1111" width="28" height="40"/>
+  <object id="287" name="POT_COPPER_F" type="auto" x="482" y="1111" width="28" height="40"/>
+  <object id="288" name="POT_COPPER_G" type="auto" x="38" y="1123" width="20" height="24"/>
+  <object id="289" name="POT_COPPER_H" type="auto" x="70" y="1123" width="20" height="24"/>
+  <object id="290" name="POT_COPPER_I" type="auto" x="102" y="1123" width="20" height="24"/>
+  <object id="291" name="POT_COPPER_J" type="auto" x="131" y="1125" width="25" height="27"/>
+  <object id="292" name="POT_COPPER_K" type="auto" x="7" y="1129" width="18" height="20"/>
+  <object id="293" name="POT_COPPER_TALL_A" type="auto" x="164" y="1138" width="24" height="38"/>
+  <object id="294" name="POT_COPPER_TALL_B" type="auto" x="196" y="1138" width="24" height="38"/>
+  <object id="295" name="POT_VIOLET_TALL_B" type="auto" x="228" y="1138" width="24" height="38"/>
+  <object id="296" name="POT_BLUE_TALL_A" type="auto" x="107" y="1158" width="12" height="23"/>
+  <object id="297" name="POT_COPPER_L" type="auto" x="73" y="1159" width="15" height="16"/>
+  <object id="298" name="POT_BLUE_C" type="auto" x="9" y="1160" width="15" height="16"/>
+  <object id="299" name="POT_BLUE_TALL_B" type="auto" x="140" y="1160" width="8" height="16"/>
+  <object id="300" name="POT_COPPER_M" type="auto" x="42" y="1161" width="14" height="13"/>
+  <object id="301" name="POT_VIOLET_G" type="auto" x="258" y="1175" width="28" height="40"/>
+  <object id="302" name="POT_RED_TALL" type="auto" x="290" y="1175" width="28" height="55"/>
+  <object id="304" name="POT_COPPER_N" type="auto" x="322" y="1175" width="28" height="40"/>
+  <object id="305" name="POT_COPPER_O" type="auto" x="354" y="1175" width="28" height="40"/>
+  <object id="306" name="POT_BLUE_D" type="auto" x="386" y="1175" width="28" height="40"/>
+  <object id="307" name="POT_BLUE_E" type="auto" x="418" y="1175" width="28" height="40"/>
+  <object id="308" name="POT_COPPER_P" type="auto" x="450" y="1175" width="28" height="40"/>
+  <object id="309" name="POT_COPPER_Q" type="auto" x="482" y="1175" width="28" height="40"/>
+  <object id="310" name="POT_BLUE_TALL_C" type="auto" x="192" y="1188" width="32" height="60"/>
+  <object id="311" name="POT_BLUE_TALL_D" type="auto" x="225" y="1188" width="30" height="60"/>
+  <object id="312" name="POT_VIOLET_H" type="auto" x="39" y="1190" width="19" height="22"/>
+  <object id="313" name="POT_VIOLET_I" type="auto" x="71" y="1190" width="19" height="22"/>
+  <object id="314" name="POT_BLUE_F" type="auto" x="4" y="1193" width="22" height="19"/>
+  <object id="315" name="POT_VIOLET_TALL_C" type="auto" x="110" y="1194" width="8" height="14"/>
+  <object id="316" name="POT_VIOLET_J" type="auto" x="137" y="1194" width="14" height="15"/>
+  <object id="317" name="POT_VIOLET_K" type="auto" x="169" y="1194" width="12" height="14"/>
+  <object id="318" name="POT_BLUE_G" type="auto" x="257" y="1216" width="30" height="31"/>
+  <object id="319" name="POT_COPPER_R" type="auto" x="322" y="1216" width="28" height="32"/>
+  <object id="320" name="POT_BLUE_H" type="auto" x="482" y="1216" width="28" height="32"/>
+  <object id="321" name="POT_RED" type="auto" x="352" y="1217" width="32" height="31"/>
+  <object id="322" name="POT_COPPER_S" type="auto" x="416" y="1217" width="32" height="31"/>
+  <object id="323" name="POT_BLUE_I" type="auto" x="132" y="1220" width="24" height="26"/>
+  <object id="324" name="POT_COPPER_T" type="auto" x="164" y="1220" width="24" height="26"/>
+  <object id="325" name="POT_CLAY" type="auto" x="39" y="1222" width="18" height="22"/>
+  <object id="326" name="POT_COPPER_U" type="auto" x="388" y="1222" width="24" height="23"/>
+  <object id="327" name="POT_COPPER_V" type="auto" x="9" y="1224" width="14" height="17"/>
+  <object id="328" name="POT_BLUE_J" type="auto" x="135" y="1252" width="18" height="15"/>
+  <object id="329" name="POT_COPPER_W" type="auto" x="167" y="1252" width="18" height="15"/>
+  <object id="330" name="POT_COPPER_X" type="auto" x="40" y="1254" width="16" height="11"/>
+  <object id="331" name="BOTTLE_BLUE_TALL_A" type="auto" x="265" y="1377" width="15" height="30"/>
+  <object id="332" name="BOTTLE_DEMIJOHN" type="auto" x="295" y="1377" width="19" height="30"/>
+  <object id="333" name="BOTTLE_RED_TALL_A" type="auto" x="457" y="1377" width="15" height="30"/>
+  <object id="334" name="BOTTLE_BLUE_TALL_B" type="auto" x="480" y="1377" width="32" height="63"/>
+  <object id="336" name="BOTTLE_BLUE_TALL_C" type="auto" x="235" y="1378" width="9" height="27"/>
+  <object id="337" name="BOTTLE_RED_TALL_B" type="auto" x="427" y="1378" width="9" height="27"/>
+  <object id="338" name="BOTTLE_BLUE_TALL_D" type="auto" x="203" y="1379" width="9" height="27"/>
+  <object id="339" name="BOTTLE_BLUE_TALL_E" type="auto" x="390" y="1379" width="20" height="61"/>
+  <object id="341" name="BOTTLE_WINE_GREEN" type="auto" x="15" y="1382" width="7" height="21"/>
+  <object id="342" name="BOTTLE_BLUE_TALL_F" type="auto" x="132" y="1382" width="7" height="13"/>
+  <object id="343" name="BOTTLE_RED_TALL_C" type="auto" x="324" y="1382" width="7" height="13"/>
+  <object id="344" name="BOTTLE_RED_TALL_D" type="auto" x="43" y="1383" width="7" height="21"/>
+  <object id="345" name="BOTTLE_RED_TALL_E" type="auto" x="75" y="1383" width="7" height="21"/>
+  <object id="346" name="BOTTLE_BLUE_TALL_G" type="auto" x="107" y="1383" width="7" height="21"/>
+  <object id="347" name="BOTTLE_BLUE_TALL_H" type="auto" x="145" y="1384" width="11" height="19"/>
+  <object id="348" name="BOTTLE_RED_TALL_F" type="auto" x="337" y="1384" width="11" height="19"/>
+  <object id="349" name="BOTTLE_BLUE_TALL_I" type="auto" x="171" y="1386" width="11" height="18"/>
+  <object id="350" name="BOTTLE_RED_TALL_G" type="auto" x="363" y="1386" width="11" height="18"/>
+  <object id="351" name="BOTTLE_BLUE_A" type="auto" x="453" y="1408" width="22" height="31"/>
+  <object id="352" name="BOTTLE_BLUE_TALL_J" type="auto" x="53" y="1409" width="7" height="29"/>
+  <object id="353" name="BOTTLE_BLUE_TALL_K" type="auto" x="362" y="1410" width="13" height="26"/>
+  <object id="354" name="BOTTLE_BLUE_B" type="auto" x="70" y="1414" width="20" height="20"/>
+  <object id="355" name="BOTTLE_BLUE_C" type="auto" x="202" y="1414" width="15" height="19"/>
+  <object id="356" name="BOTTLE_BLUE_D" type="auto" x="266" y="1414" width="15" height="16"/>
+  <object id="357" name="BOTTLE_BLUE_E" type="auto" x="420" y="1414" width="24" height="23"/>
+  <object id="358" name="BOTTLE_BLUE_TALL_L" type="auto" x="171" y="1415" width="12" height="22"/>
+  <object id="359" name="BOTTLE_BLUE_TALL_M" type="auto" x="331" y="1415" width="10" height="23"/>
+  <object id="360" name="BOTTLE_BLUE_F" type="auto" x="298" y="1416" width="14" height="14"/>
+  <object id="361" name="BOTTLE_BLUE_G" type="auto" x="234" y="1419" width="14" height="15"/>
+  <object id="362" name="BOTTLE_BLUE_TALL_N" type="auto" x="13" y="1420" width="7" height="11"/>
+  <object id="363" name="BOTTLE_BLUE_TALL_O" type="auto" x="456" y="1441" width="17" height="30"/>
+  <object id="364" name="BOTTLE_BLUE_TALL_P" type="auto" x="234" y="1443" width="14" height="24"/>
+  <object id="365" name="BOTTLE_BLUE_TALL_Q" type="auto" x="140" y="1444" width="8" height="23"/>
+  <object id="366" name="BOTTLE_BLUE_H" type="auto" x="392" y="1444" width="19" height="25"/>
+  <object id="367" name="BOTTLE_BLUE_TALL_R" type="auto" x="107" y="1445" width="10" height="23"/>
+  <object id="368" name="BOTTLE_BLUE_TALL_S" type="auto" x="172" y="1445" width="10" height="25"/>
+  <object id="369" name="BOTTLE_BLUE_I" type="auto" x="420" y="1445" width="24" height="24"/>
+  <object id="370" name="BOTTLE_BLUE_J" type="auto" x="74" y="1446" width="19" height="22"/>
+  <object id="371" name="BOTTLE_BLUE_K" type="auto" x="295" y="1446" width="18" height="22"/>
+  <object id="372" name="BOTTLE_BLUE_L" type="auto" x="326" y="1447" width="18" height="22"/>
+  <object id="373" name="BOTTLE_BLUE_TALL_T" type="auto" x="203" y="1448" width="11" height="19"/>
+  <object id="374" name="BOTTLE_BLUE_TALL_U" type="auto" x="264" y="1448" width="14" height="22"/>
+  <object id="375" name="BOTTLE_BLUE_TALL_V" type="auto" x="44" y="1449" width="9" height="14"/>
+  <object id="376" name="BOTTLE_BLUE_M" type="auto" x="361" y="1449" width="13" height="19"/>
+  <object id="377" name="BOTTLE_BLUE_TALL_W" type="auto" x="13" y="1450" width="7" height="13"/>
+  <object id="378" name="BOTTLE_BLUE_TALL_X" type="auto" x="484" y="1455" width="22" height="35"/>
+  <object id="379" name="JAR_MASON" type="auto" x="455" y="1472" width="19" height="32"/>
+  <object id="380" name="BOTTLE_BLUE_TALL_Y" type="auto" x="202" y="1473" width="12" height="29"/>
+  <object id="381" name="BOTTLE_BLUE_TALL_Z" type="auto" x="423" y="1473" width="18" height="31"/>
+  <object id="382" name="BOTTLE_BLUE_TALL_A1" type="auto" x="107" y="1474" width="9" height="27"/>
+  <object id="383" name="BOTTLE_BLUE_TALL_B1" type="auto" x="139" y="1474" width="9" height="27"/>
+  <object id="384" name="BOTTLE_BLUE_TALL_C1" type="auto" x="329" y="1474" width="16" height="27"/>
+  <object id="385" name="BOTTLE_BLUE_TALL_D1" type="auto" x="42" y="1475" width="12" height="27"/>
+  <object id="386" name="BOTTLE_BLUE_TALL_E1" type="auto" x="169" y="1476" width="14" height="23"/>
+  <object id="387" name="BOTTLE_BLUE_TALL_F1" type="auto" x="265" y="1476" width="14" height="23"/>
+  <object id="388" name="BOTTLE_BLUE_TALL_G1" type="auto" x="296" y="1476" width="16" height="25"/>
+  <object id="389" name="BOTTLE_BLUE_TALL_H1" type="auto" x="363" y="1476" width="10" height="25"/>
+  <object id="390" name="MILKCAN_BLUE" type="auto" x="391" y="1477" width="16" height="22"/>
+  <object id="391" name="BOTTLE_BLUE_TALL_I1" type="auto" x="12" y="1479" width="10" height="23"/>
+  <object id="392" name="BOTTLE_BLUE_TALL_J1" type="auto" x="75" y="1479" width="7" height="21"/>
+  <object id="393" name="BOTTLE_BLUE_TALL_K1" type="auto" x="235" y="1480" width="10" height="18"/>
+  <object id="394" name="PITCHER_BLUE_A" type="auto" x="488" y="1506" width="22" height="28"/>
+  <object id="395" name="LADLE_BLUE" type="auto" x="422" y="1508" width="21" height="26"/>
+  <object id="396" name="MUG_BLUE" type="auto" x="454" y="1508" width="23" height="27"/>
+  <object id="397" name="BOTTLE_BLUE_N" type="auto" x="134" y="1511" width="20" height="16"/>
+  <object id="398" name="BOTTLE_BLUE_O" type="auto" x="262" y="1511" width="20" height="16"/>
+  <object id="399" name="BOTTLE_BLUE_P" type="auto" x="74" y="1513" width="13" height="17"/>
+  <object id="400" name="GOBLET_BLUE" type="auto" x="326" y="1513" width="20" height="17"/>
+  <object id="401" name="GRAVYBOAT_BLUE" type="auto" x="390" y="1513" width="22" height="16"/>
+  <object id="402" name="PITCHER_BLUE_B" type="auto" x="104" y="1514" width="18" height="20"/>
+  <object id="403" name="ALEMBIC_ALCHEMY" type="auto" x="297" y="1514" width="14" height="15"/>
+  <object id="404" name="LAMP_OIL_A" type="auto" x="230" y="1515" width="20" height="14"/>
+  <object id="405" name="LAMP_OIL_B" type="auto" x="198" y="1516" width="20" height="15"/>
+  <object id="406" name="BOTTLE_BLUE_Q" type="auto" x="358" y="1516" width="19" height="15"/>
+  <object id="407" name="BOTTLE_BLUE_R" type="auto" x="166" y="1517" width="20" height="13"/>
+  <object id="408" name="FLASK_ALCHEMY" type="auto" x="262" y="1536" width="21" height="64"/>
+  <object id="409" name="BOTTLE_BLUE_TALL_L1" type="auto" x="426" y="1537" width="17" height="31"/>
+  <object id="410" name="POTION_STACK" type="auto" x="489" y="1537" width="16" height="62"/>
+  <object id="411" name="BOTTLE_BLUE_TALL_M1" type="auto" x="233" y="1538" width="16" height="28"/>
+  <object id="412" name="BOTTLE_BLUE_S" type="auto" x="390" y="1538" width="22" height="28"/>
+  <object id="413" name="BOTTLE_BLUE_T" type="auto" x="71" y="1540" width="19" height="28"/>
+  <object id="414" name="BOTTLE_BLUE_TALL_N1" type="auto" x="136" y="1540" width="15" height="60"/>
+  <object id="415" name="STILL_ALCHEMY" type="auto" x="291" y="1543" width="28" height="56"/>
+  <object id="417" name="RETORT_ALCHEMY" type="auto" x="329" y="1543" width="44" height="25"/>
+  <object id="418" name="BOTTLE_BLUE_U" type="auto" x="44" y="1544" width="11" height="16"/>
+  <object id="419" name="BOTTLE_BLUE_TALL_O1" type="auto" x="12" y="1545" width="7" height="15"/>
+  <object id="420" name="BOTTLE_BLUE_V" type="auto" x="169" y="1545" width="14" height="20"/>
+  <object id="421" name="BOTTLE_BLUE_W" type="auto" x="200" y="1545" width="15" height="20"/>
+  <object id="422" name="BOTTLE_BLUE_X" type="auto" x="452" y="1551" width="18" height="14"/>
+  <object id="423" name="TUMBLER_BLUE_A" type="auto" x="195" y="1569" width="26" height="31"/>
+  <object id="424" name="BOTTLE_BLUE_Y" type="auto" x="391" y="1569" width="20" height="28"/>
+  <object id="425" name="BOTTLE_BLUE_TALL_P1" type="auto" x="427" y="1571" width="11" height="26"/>
+  <object id="426" name="TEAPOT_BLUE" type="auto" x="455" y="1572" width="23" height="26"/>
+  <object id="427" name="TUMBLER_BLUE_B" type="auto" x="166" y="1573" width="20" height="25"/>
+  <object id="428" name="BOTTLE_BLUE_Z" type="auto" x="324" y="1574" width="24" height="24"/>
+  <object id="429" name="CAULDRON_MINI" type="auto" x="360" y="1578" width="17" height="16"/>
+  <object id="430" name="CHEST_DARKOAK_Q" type="auto" x="175" y="1787" width="49" height="37"/>
+  <object id="431" name="CHEST_DARKOAK_R" type="auto" x="2" y="1795" width="30" height="27"/>
+  <object id="432" name="CHEST_GREEN" type="auto" x="34" y="1795" width="30" height="27"/>
+  <object id="433" name="CHEST_OAK_F" type="auto" x="65" y="1795" width="30" height="27"/>
+  <object id="434" name="CHEST_RED_D" type="auto" x="98" y="1795" width="30" height="27"/>
+  <object id="435" name="CHEST_OAK_G" type="auto" x="263" y="1796" width="24" height="23"/>
+  <object id="436" name="CHEST_DARKOAK_S" type="auto" x="131" y="1798" width="19" height="24"/>
+  <object id="437" name="VESSEL_COPPER_TALL_A" type="auto" x="326" y="1888" width="20" height="32"/>
+  <object id="438" name="VESSEL_COPPER_A" type="auto" x="357" y="1888" width="22" height="31"/>
+  <object id="439" name="VESSEL_COPPER_B" type="auto" x="485" y="1889" width="23" height="31"/>
+  <object id="440" name="VESSEL_COPPER_TALL_B" type="auto" x="267" y="1895" width="10" height="23"/>
+  <object id="441" name="PAN_COPPER" type="auto" x="388" y="1897" width="28" height="22"/>
+  <object id="442" name="PLATE_COPPER_B" type="auto" x="4" y="1898" width="24" height="14"/>
+  <object id="443" name="VESSEL_COPPER_C" type="auto" x="104" y="1898" width="18" height="20"/>
+  <object id="444" name="VESSEL_COPPER_D" type="auto" x="73" y="1899" width="16" height="18"/>
+  <object id="445" name="VESSEL_COPPER_E" type="auto" x="198" y="1899" width="20" height="14"/>
+  <object id="446" name="VESSEL_COPPER_F" type="auto" x="166" y="1900" width="20" height="15"/>
+  <object id="447" name="VESSEL_COPPER_G" type="auto" x="230" y="1900" width="19" height="15"/>
+  <object id="448" name="VESSEL_COPPER_H" type="auto" x="39" y="1901" width="18" height="15"/>
+  <object id="449" name="VESSEL_COPPER_I" type="auto" x="134" y="1901" width="20" height="13"/>
+  <object id="450" name="VESSEL_COPPER_TALL_C" type="auto" x="292" y="1903" width="22" height="36"/>
+  <object id="451" name="VESSEL_COPPER_TALL_D" type="auto" x="419" y="1907" width="26" height="45"/>
+  <object id="452" name="VESSEL_COPPER_J" type="auto" x="448" y="1907" width="32" height="44"/>
+  <object id="453" name="VESSEL_COPPER_K" type="auto" x="481" y="1920" width="30" height="32"/>
+  <object id="454" name="VESSEL_COPPER_TALL_E" type="auto" x="320" y="1921" width="32" height="63"/>
+  <object id="455" name="VESSEL_COPPER_TALL_F" type="auto" x="266" y="1922" width="13" height="26"/>
+  <object id="456" name="VESSEL_COPPER_L" type="auto" x="356" y="1922" width="24" height="23"/>
+  <object id="457" name="VESSEL_COPPER_M" type="auto" x="390" y="1922" width="21" height="30"/>
+  <object id="458" name="LADLE_COPPER" type="auto" x="102" y="1924" width="21" height="26"/>
+  <object id="459" name="VESSEL_COPPER_N" type="auto" x="134" y="1927" width="20" height="16"/>
+  <object id="460" name="VESSEL_COPPER_O" type="auto" x="74" y="1929" width="13" height="17"/>
+  <object id="461" name="VESSEL_COPPER_P" type="auto" x="198" y="1929" width="20" height="17"/>
+  <object id="462" name="VESSEL_COPPER_Q" type="auto" x="232" y="1929" width="16" height="20"/>
+  <object id="463" name="VESSEL_COPPER_R" type="auto" x="169" y="1930" width="14" height="15"/>
+  <object id="464" name="PLATE_COPPER_A" type="auto" x="4" y="1934" width="24" height="14"/>
+  <object id="465" name="VESSEL_COPPER_S" type="auto" x="482" y="1952" width="30" height="32"/>
+  <object id="466" name="VESSEL_COPPER_T" type="auto" x="356" y="1954" width="24" height="25"/>
+  <object id="467" name="VESSEL_COPPER_U" type="auto" x="421" y="1957" width="22" height="26"/>
+  <object id="468" name="VESSEL_COPPER_V" type="auto" x="390" y="1962" width="23" height="15"/>
+  <object id="473" name="BARREL_DARKOAK_V" type="auto2" x="417" y="149" width="31" height="22"/>
+  <object id="476" name="TUB_SHALLOW" type="auto2" x="4" y="134" width="57" height="55.75"/>
+  <object id="499" name="CHEST_OPEN_DARKOAK_B" type="auto2" x="257" y="258" width="31" height="27"/>
+  <object id="501" name="CHEST_DARKOAK_D" type="auto2" x="353" y="258" width="31" height="28"/>
+  <object id="503" name="CHEST_OPEN_DARKOAK_C" type="auto2" x="449" y="261" width="31" height="27"/>
+  <object id="504" name="CHEST_DARKOAK_F" type="auto2" x="420" y="263" width="26" height="25"/>
+  <object id="511" name="CHEST_OPEN_VIOLET_A" type="auto2" x="192" y="322" width="32" height="30"/>
+  <object id="512" name="CHEST_OPEN_VIOLET_B" type="auto2" x="224" y="322" width="32" height="30"/>
+  <object id="513" name="CHEST_DARKOAK_G" type="auto2" x="449" y="323" width="31" height="29"/>
+  <object id="514" name="CHEST_VIOLET_A" type="auto2" x="288" y="324" width="32" height="28"/>
+  <object id="515" name="CHEST_VIOLET_B" type="auto2" x="320" y="324" width="32" height="28"/>
+  <object id="516" name="CHEST_RED_A" type="auto2" x="257" y="325" width="31" height="24"/>
+  <object id="517" name="CHEST_RED_B" type="auto2" x="353" y="325" width="31" height="25"/>
+  <object id="518" name="CHEST_VIOLET_C" type="auto2" x="385" y="326" width="31" height="26"/>
+  <object id="521" name="CHEST_DARKOAK_H" type="auto2" x="420" y="328" width="26" height="24"/>
+  <object id="522" name="CHEST_RED" type="auto2" x="161" y="354" width="30" height="29"/>
+  <object id="523" name="CHEST_BLUE" type="auto2" x="193" y="354" width="30" height="29"/>
+  <object id="524" name="CHEST_DARKOAK_I" type="auto2" x="259" y="355" width="28" height="26"/>
+  <object id="525" name="CHEST_DARKOAK_J" type="auto2" x="290" y="357" width="30" height="25"/>
+  <object id="526" name="CHEST_VIOLET_D" type="auto2" x="322" y="357" width="30" height="25"/>
+  <object id="528" name="CHEST_OPEN_DARKOAK_H" type="auto2" x="32" y="386" width="32" height="30"/>
+  <object id="529" name="CHEST_OPEN_DARKOAK_I" type="auto2" x="64" y="386" width="32" height="30"/>
+  <object id="530" name="CHEST_OPEN_VIOLET_C" type="auto2" x="96" y="386" width="32" height="30"/>
+  <object id="531" name="CHEST_OPEN_VIOLET_D" type="auto2" x="128" y="386" width="32" height="30"/>
+  <object id="532" name="CHEST_OPEN_VIOLET_E" type="auto2" x="161" y="386" width="30" height="29"/>
+  <object id="533" name="CHEST_OPEN_BLUE_B" type="auto2" x="193" y="386" width="30" height="29"/>
+  <object id="534" name="CHEST_RED_C" type="auto2" x="259" y="389" width="28" height="24"/>
+  <object id="535" name="CHEST_VIOLET_E" type="auto2" x="290" y="389" width="30" height="25"/>
+  <object id="536" name="CHEST_VIOLET_F" type="auto2" x="322" y="389" width="30" height="25"/>
+ </objectgroup>
+ <objectgroup id="3" name="footprints">
+  <object id="303" name="POT_RED_TALL" type="auto" x="294" y="1217" width="20" height="13"/>
+  <object id="335" name="BOTTLE_BLUE_TALL_B" type="auto" x="485" y="1425" width="23" height="15"/>
+  <object id="340" name="BOTTLE_BLUE_TALL_E" type="auto" x="393" y="1425" width="14" height="15"/>
+  <object id="416" name="STILL_ALCHEMY" type="auto" x="300" y="1585" width="9" height="14"/>
+ </objectgroup>
+</map>

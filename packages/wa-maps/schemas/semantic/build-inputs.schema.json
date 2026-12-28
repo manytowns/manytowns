@@ -1,0 +1,380 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://manytowns.local/schemas/mapgen/build-inputs-v1.json",
+  "title": "BuildInputsV1",
+  "$defs": {
+    "canonicalJsonValue": {
+      "anyOf": [
+        { "type": "null" },
+        { "type": "boolean" },
+        {
+          "$ref": "https://manytowns.local/schemas/mapgen/common-v1.json#/$defs/safeInteger"
+        },
+        { "type": "string" },
+        {
+          "type": "array",
+          "maxItems": 100000,
+          "items": { "$ref": "#/$defs/canonicalJsonValue" }
+        },
+        {
+          "type": "object",
+          "additionalProperties": { "$ref": "#/$defs/canonicalJsonValue" }
+        }
+      ]
+    },
+    "inputBlob": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "mediaType", "sha256", "byteLength"],
+      "properties": {
+        "path": {
+          "allOf": [
+            {
+              "$ref": "https://manytowns.local/schemas/mapgen/common-v1.json#/$defs/relativePath"
+            },
+            { "pattern": "^inputs/" }
+          ]
+        },
+        "mediaType": { "enum": ["application/json", "image/png", "text/plain"] },
+        "sha256": {
+          "$ref": "https://manytowns.local/schemas/mapgen/common-v1.json#/$defs/sha256"
+        },
+        "byteLength": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      }
+    },
+    "goldenArtifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256", "byteLength"],
+      "properties": {
+        "path": {
+          "$ref": "https://manytowns.local/schemas/mapgen/common-v1.json#/$defs/relativePath"
+        },
+        "sha256": {
+          "$ref": "https://manytowns.local/schemas/mapgen/common-v1.json#/$defs/sha256"
+        },
+        "byteLength": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      }
+    },
+    "catalogInput": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "mediaType",
+        "sha256",
+        "byteLength",
+        "catalogId",
+        "schemaVersion",
+        "catalogVersion",
+        "selectedEntryIds"
+      ],
+      "properties": {
+        "path": {
+          "allOf": [
+            {
+              "$ref": "https://manytowns.local/schemas/mapgen/common-v1.json#/$defs/relativePath"
+            },
+            { "pattern": "^inputs/" }
+          ]
+        },
+        "mediaType": { "enum": ["application/json", "image/png", "text/plain"] },
+        "sha256": {
+          "$ref": "https://manytowns.local/schemas/mapgen/common-v1.json#/$defs/sha256"
+        },
+        "byteLength": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "catalogId": {
+          "enum": ["asset-catalog", "material-bindings", "sprite-prefabs", "structural-prefabs"]
+        },
+        "schemaVersion": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "catalogVersion": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "selectedEntryIds": {
+          "type": "array",
+          "maxItems": 100000,
+          "items": {
+            "$ref": "https://manytowns.local/schemas/mapgen/common-v1.json#/$defs/stableId"
+          }
+        }
+      }
+    },
+    "catalogInputSet": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "assetCatalog",
+        "materialBindings",
+        "spritePrefabs",
+        "structuralPrefabs",
+        "masterPalette",
+        "liberatedPaletteLut"
+      ],
+      "properties": {
+        "schemaVersion": { "const": "catalog-input-set@1" },
+        "assetCatalog": { "$ref": "#/$defs/catalogInput" },
+        "materialBindings": { "$ref": "#/$defs/catalogInput" },
+        "spritePrefabs": { "$ref": "#/$defs/catalogInput" },
+        "structuralPrefabs": { "$ref": "#/$defs/catalogInput" },
+        "masterPalette": { "$ref": "#/$defs/inputBlob" },
+        "liberatedPaletteLut": { "$ref": "#/$defs/inputBlob" }
+      }
+    },
+    "compilerFingerprint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "packageVersion",
+        "gitCommitSha",
+        "gitState",
+        "sourceTreeSha256",
+        "dirtySourceManifestSha256",
+        "generatorVersion",
+        "mapSchemaVersion",
+        "worldSchemaVersion",
+        "roomSchemaVersion",
+        "prefabSchemaVersion",
+        "canonicalizationVersion",
+        "cellMaskVersion",
+        "prngVersion",
+        "backendVariantHashVersion",
+        "workAdventureVersion",
+        "authorTilePx",
+        "worldTilePx"
+      ],
+      "properties": {
+        "schemaVersion": { "const": "compiler-fingerprint@1" },
+        "packageVersion": {
+          "type": "string",
+          "pattern": "^[0-9A-Za-z][0-9A-Za-z.+-]*$",
+          "maxLength": 200
+        },
+        "gitCommitSha": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+        "gitState": { "enum": ["clean", "dirty"] },
+        "sourceTreeSha256": {
+          "$ref": "https://manytowns.local/schemas/mapgen/common-v1.json#/$defs/sha256"
+        },
+        "dirtySourceManifestSha256": {
+          "anyOf": [
+            {
+              "$ref": "https://manytowns.local/schemas/mapgen/common-v1.json#/$defs/sha256"
+            },
+            { "type": "null" }
+          ]
+        },
+        "generatorVersion": { "type": "string", "minLength": 1, "maxLength": 400 },
+        "mapSchemaVersion": { "const": "map-ir@1" },
+        "worldSchemaVersion": { "const": "world-spec@1" },
+        "roomSchemaVersion": { "const": "room-spec@1" },
+        "prefabSchemaVersion": { "const": "structural-prefab@1" },
+        "canonicalizationVersion": { "const": "dystopia-cjson-v1" },
+        "cellMaskVersion": { "const": "row-spans-v1" },
+        "prngVersion": { "const": "xoshiro256ss-sha256-v1" },
+        "backendVariantHashVersion": { "const": "cell-hash-v1" },
+        "workAdventureVersion": { "const": "1.32.5" },
+        "authorTilePx": { "const": 32 },
+        "worldTilePx": { "const": 32 }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "gitState": { "const": "clean" } } },
+          "then": { "properties": { "dirtySourceManifestSha256": { "type": "null" } } },
+          "else": {
+            "properties": {
+              "dirtySourceManifestSha256": {
+                "$ref": "https://manytowns.local/schemas/mapgen/common-v1.json#/$defs/sha256"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "entityCollection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["url", "type"],
+      "properties": {
+        "url": { "type": "string", "minLength": 1, "maxLength": 2048 },
+        "type": { "enum": ["file", "marketplace"] }
+      }
+    },
+    "publicRuntime": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["playBaseUrl", "viewerCharactersUrl", "mapsBaseUrl", "entityCollections"],
+      "properties": {
+        "playBaseUrl": { "type": "string", "minLength": 1, "maxLength": 2048 },
+        "viewerCharactersUrl": { "type": "string", "minLength": 1, "maxLength": 2048 },
+        "mapsBaseUrl": { "type": "string", "minLength": 1, "maxLength": 2048 },
+        "entityCollections": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": { "$ref": "#/$defs/entityCollection" }
+        }
+      }
+    },
+    "orderedJsonValue": {
+      "anyOf": [
+        { "type": "null" },
+        { "type": "boolean" },
+        {
+          "$ref": "https://manytowns.local/schemas/mapgen/common-v1.json#/$defs/safeInteger"
+        },
+        { "type": "string" },
+        {
+          "type": "array",
+          "maxItems": 100000,
+          "items": { "$ref": "#/$defs/orderedJsonValue" }
+        },
+        { "$ref": "#/$defs/orderedJsonObject" }
+      ]
+    },
+    "orderedJsonObject": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["members"],
+      "properties": {
+        "members": {
+          "type": "array",
+          "maxItems": 100000,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["key", "value"],
+            "properties": {
+              "key": { "type": "string" },
+              "value": { "$ref": "#/$defs/orderedJsonValue" }
+            }
+          }
+        }
+      }
+    },
+    "wamCompatibilityProfile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "topLevelKeyOrder",
+        "entityCollections",
+        "vendorBeforeMetadata",
+        "goldenSource"
+      ],
+      "properties": {
+        "schemaVersion": { "const": "wam-compatibility-profile@1" },
+        "topLevelKeyOrder": {
+          "type": "array",
+          "maxItems": 9,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "version",
+              "mapUrl",
+              "entities",
+              "entityCollections",
+              "areas",
+              "lastCommandId",
+              "settings",
+              "vendor",
+              "metadata"
+            ]
+          }
+        },
+        "entityCollections": {
+          "type": "array",
+          "maxItems": 100000,
+          "items": { "$ref": "#/$defs/entityCollection" }
+        },
+        "vendorBeforeMetadata": { "const": true },
+        "goldenSource": { "$ref": "#/$defs/goldenArtifact" }
+      }
+    },
+    "sameWorldCase": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "request", "response"],
+      "properties": {
+        "id": {
+          "$ref": "https://manytowns.local/schemas/mapgen/common-v1.json#/$defs/stableId"
+        },
+        "request": { "$ref": "#/$defs/orderedJsonObject" },
+        "response": { "$ref": "#/$defs/goldenArtifact" }
+      }
+    },
+    "compatibilityOracle": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schemaVersion", "compiler", "registry", "sameWorldCases", "wamProfile"],
+      "properties": {
+        "schemaVersion": { "const": "live-compatibility-oracle@1" },
+        "compiler": { "$ref": "#/$defs/compilerFingerprint" },
+        "registry": { "$ref": "#/$defs/goldenArtifact" },
+        "sameWorldCases": {
+          "type": "array",
+          "maxItems": 100000,
+          "items": { "$ref": "#/$defs/sameWorldCase" }
+        },
+        "wamProfile": { "$ref": "#/$defs/wamCompatibilityProfile" }
+      }
+    },
+    "externalInputs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schemaVersion", "moduleInput", "publicRuntime", "developmentBlockout"],
+      "properties": {
+        "schemaVersion": { "const": "external-inputs@1" },
+        "moduleInput": {
+          "$ref": "https://manytowns.local/schemas/mapgen/external-module-input-v1.json"
+        },
+        "publicRuntime": { "$ref": "#/$defs/publicRuntime" },
+        "developmentBlockout": {
+          "anyOf": [{ "$ref": "#/$defs/inputBlob" }, { "type": "null" }]
+        }
+      }
+    }
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "seed",
+    "world",
+    "roomSpecs",
+    "catalogs",
+    "external",
+    "policies",
+    "rollout",
+    "compatibilityOracle",
+    "compiler"
+  ],
+  "properties": {
+    "schemaVersion": { "const": "build-inputs@1" },
+    "seed": { "type": "string", "minLength": 1, "maxLength": 256 },
+    "world": { "$ref": "#/$defs/canonicalJsonValue" },
+    "roomSpecs": {
+      "type": "array",
+      "maxItems": 100000,
+      "items": { "$ref": "#/$defs/canonicalJsonValue" }
+    },
+    "catalogs": { "$ref": "#/$defs/catalogInputSet" },
+    "external": { "$ref": "#/$defs/externalInputs" },
+    "policies": { "$ref": "#/$defs/canonicalJsonValue" },
+    "rollout": {
+      "$ref": "https://manytowns.local/schemas/mapgen/rollout-flags-v1.json"
+    },
+    "compatibilityOracle": { "$ref": "#/$defs/compatibilityOracle" },
+    "compiler": { "$ref": "#/$defs/compilerFingerprint" }
+  }
+}

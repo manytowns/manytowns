@@ -1,0 +1,104 @@
+[
+  {
+    "name": "Millbrook / Main Street",
+    "roomUrl": "/~/maps/demo/mainstreet.wam",
+    "wamUrl": "https://maps.registry-golden.invalid/map-storage/maps/demo/mainstreet.wam",
+    "description": "Millbrook's main drag and primary entry."
+  },
+  {
+    "name": "Millbrook / Row Housing",
+    "roomUrl": "/~/maps/interiors/row-housing.wam",
+    "wamUrl": "https://maps.registry-golden.invalid/map-storage/maps/interiors/row-housing.wam",
+    "description": "Four private homes opening onto a shared hall."
+  },
+  {
+    "name": "Millbrook / Shelter",
+    "roomUrl": "/~/maps/interiors/shelter.wam",
+    "wamUrl": "https://maps.registry-golden.invalid/map-storage/maps/interiors/shelter.wam",
+    "description": "A small walled interior."
+  },
+  {
+    "name": "Millbrook / Roadside Stop",
+    "roomUrl": "/~/maps/demo/roadside.wam",
+    "wamUrl": "https://maps.registry-golden.invalid/map-storage/maps/demo/roadside.wam",
+    "description": "An outdoor stop on the edge of town."
+  },
+  {
+    "name": "Millbrook / Roadside House",
+    "roomUrl": "/~/maps/interiors/roadside-house.wam",
+    "wamUrl": "https://maps.registry-golden.invalid/map-storage/maps/interiors/roadside-house.wam",
+    "description": "A compact furnished interior for the roadside stop."
+  },
+  {
+    "name": "Module Staging / Module Lobby",
+    "roomUrl": "/~/maps/lobby/module-lobby.wam",
+    "wamUrl": "https://maps.registry-golden.invalid/map-storage/maps/lobby/module-lobby.wam",
+    "description": "Staging for modules and generated antechambers."
+  },
+  {
+    "name": "Audio Test Yard / Spatial Audio Demo",
+    "roomUrl": "/~/maps/demo/spatial-audio.wam",
+    "wamUrl": "https://maps.registry-golden.invalid/map-storage/maps/demo/spatial-audio.wam",
+    "description": "A test yard for point and zone audio sources."
+  },
+  {
+    "name": "Pipeline Lab / Build Sandbox",
+    "roomUrl": "/~/maps/sandbox/build-sandbox.wam",
+    "wamUrl": "https://maps.registry-golden.invalid/map-storage/maps/sandbox/build-sandbox.wam",
+    "description": "Staff surface for testing claimable building plots and overlays."
+  },
+  {
+    "name": "Builder Gallery / The Zoo",
+    "roomUrl": "/~/maps/zoo/lobby.wam",
+    "wamUrl": "https://maps.registry-golden.invalid/map-storage/maps/zoo/lobby.wam",
+    "description": "Staff entry to the generated composition gallery."
+  },
+  {
+    "name": "Builder Gallery / Zoo: Buildings",
+    "roomUrl": "/~/maps/zoo/buildings.wam",
+    "wamUrl": "https://maps.registry-golden.invalid/map-storage/maps/zoo/buildings.wam",
+    "description": "Staff-only buildings composition gallery."
+  },
+  {
+    "name": "Builder Gallery / Zoo: Composition",
+    "roomUrl": "/~/maps/zoo/composition.wam",
+    "wamUrl": "https://maps.registry-golden.invalid/map-storage/maps/zoo/composition.wam",
+    "description": "Staff-only composition composition gallery."
+  },
+  {
+    "name": "Builder Gallery / Zoo: Depth",
+    "roomUrl": "/~/maps/zoo/depth.wam",
+    "wamUrl": "https://maps.registry-golden.invalid/map-storage/maps/zoo/depth.wam",
+    "description": "Staff-only depth composition gallery."
+  },
+  {
+    "name": "Builder Gallery / Zoo: Elevation",
+    "roomUrl": "/~/maps/zoo/elevation.wam",
+    "wamUrl": "https://maps.registry-golden.invalid/map-storage/maps/zoo/elevation.wam",
+    "description": "Staff-only elevation composition gallery."
+  },
+  {
+    "name": "Builder Gallery / Zoo: Fences",
+    "roomUrl": "/~/maps/zoo/fences.wam",
+    "wamUrl": "https://maps.registry-golden.invalid/map-storage/maps/zoo/fences.wam",
+    "description": "Staff-only fences composition gallery."
+  },
+  {
+    "name": "Builder Gallery / Zoo: Props",
+    "roomUrl": "/~/maps/zoo/props.wam",
+    "wamUrl": "https://maps.registry-golden.invalid/map-storage/maps/zoo/props.wam",
+    "description": "Staff-only props composition gallery."
+  },
+  {
+    "name": "Builder Gallery / Zoo: Terrain",
+    "roomUrl": "/~/maps/zoo/terrain.wam",
+    "wamUrl": "https://maps.registry-golden.invalid/map-storage/maps/zoo/terrain.wam",
+    "description": "Staff-only terrain composition gallery."
+  },
+  {
+    "name": "Pipeline Lab / Generator Test Room",
+    "roomUrl": "/~/maps/test/generator-test.wam",
+    "wamUrl": "https://maps.registry-golden.invalid/map-storage/maps/test/generator-test.wam",
+    "description": "Synthetic generator smoke-test room."
+  }
+]

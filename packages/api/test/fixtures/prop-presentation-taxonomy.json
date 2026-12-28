@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "prop-presentation-taxonomy@1",
+  "taxonomyRevision": 1,
+  "manifestSourceDigest": "8087d450ee1e411e17e9137cd617f8d7a0065129e75974488e167f32165a2bdb",
+  "classificationInputDigest": "0000000000000000000000000000000000000000000000000000000000000000",
+  "itemCount": 0,
+  "categories": [
+    {
+      "id": "mt-fixture",
+      "label": "Fixture Props",
+      "order": 1,
+      "description": "Empty test-suite presentation taxonomy."
+    }
+  ],
+  "items": [],
+  "assignmentDigest": "493e972885b72e774c58fc92fadc1cabd5364f68d420808c907cdf3d6f8dcef8"
+}

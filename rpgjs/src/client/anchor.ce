@@ -1,0 +1,12 @@
+<Container />
+
+<script>
+  import { mount } from "canvasengine";
+  import { follow } from "./screen";
+
+  const { object } = defineProps();
+
+  const person = object();
+
+  mount((element) => follow(person.id, person.name, element.componentInstance));
+</script>

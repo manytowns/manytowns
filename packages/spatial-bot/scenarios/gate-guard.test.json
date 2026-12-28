@@ -1,0 +1,236 @@
+{
+  "version": 1,
+  "name": "gate-guard-duty",
+  "actor": "Bram",
+  "loop": true,
+  "steps": [
+    {
+      "type": "move",
+      "name": "west post approach",
+      "x": 34,
+      "y": 50,
+      "unit": "tile",
+      "timeoutMs": 30000,
+      "maxAttempts": 3
+    },
+    {
+      "type": "move",
+      "name": "west post facing south",
+      "x": 34,
+      "y": 51,
+      "unit": "tile",
+      "timeoutMs": 30000,
+      "maxAttempts": 3
+    },
+    {
+      "type": "wait-for-zone-entry",
+      "zone": {
+        "x": 34,
+        "y": 49,
+        "w": 4,
+        "h": 5
+      },
+      "timeoutMs": 900000,
+      "onTimeout": "continue"
+    },
+    {
+      "type": "say",
+      "message": "The gate shuts at dusk. If you're coming in, come in.",
+      "radiusPx": 160
+    },
+    {
+      "type": "wait",
+      "durationMs": 20000
+    },
+    {
+      "type": "move",
+      "name": "east post approach",
+      "x": 37,
+      "y": 50,
+      "unit": "tile",
+      "timeoutMs": 30000,
+      "maxAttempts": 3
+    },
+    {
+      "type": "move",
+      "name": "east post facing south",
+      "x": 37,
+      "y": 51,
+      "unit": "tile",
+      "timeoutMs": 30000,
+      "maxAttempts": 3
+    },
+    {
+      "type": "wait-for-zone-entry",
+      "zone": {
+        "x": 34,
+        "y": 49,
+        "w": 4,
+        "h": 5
+      },
+      "timeoutMs": 900000,
+      "onTimeout": "continue"
+    },
+    {
+      "type": "say",
+      "message": "Lamps go up at dusk. Stand where you can see them, so we learn each other's faces.",
+      "radiusPx": 160
+    },
+    {
+      "type": "wait",
+      "durationMs": 20000
+    },
+    {
+      "type": "move",
+      "name": "west post approach",
+      "x": 34,
+      "y": 50,
+      "unit": "tile",
+      "timeoutMs": 30000,
+      "maxAttempts": 3
+    },
+    {
+      "type": "move",
+      "name": "west post facing south",
+      "x": 34,
+      "y": 51,
+      "unit": "tile",
+      "timeoutMs": 30000,
+      "maxAttempts": 3
+    },
+    {
+      "type": "wait-for-zone-entry",
+      "zone": {
+        "x": 34,
+        "y": 49,
+        "w": 4,
+        "h": 5
+      },
+      "timeoutMs": 900000,
+      "onTimeout": "continue"
+    },
+    {
+      "type": "say",
+      "message": "A lit lamp over a door means you may knock. An unlit one means don't.",
+      "radiusPx": 160
+    },
+    {
+      "type": "wait",
+      "durationMs": 20000
+    },
+    {
+      "type": "move",
+      "name": "east post approach",
+      "x": 37,
+      "y": 50,
+      "unit": "tile",
+      "timeoutMs": 30000,
+      "maxAttempts": 3
+    },
+    {
+      "type": "move",
+      "name": "east post facing south",
+      "x": 37,
+      "y": 51,
+      "unit": "tile",
+      "timeoutMs": 30000,
+      "maxAttempts": 3
+    },
+    {
+      "type": "wait-for-zone-entry",
+      "zone": {
+        "x": 34,
+        "y": 49,
+        "w": 4,
+        "h": 5
+      },
+      "timeoutMs": 900000,
+      "onTimeout": "continue"
+    },
+    {
+      "type": "say",
+      "message": "Curfew's when the tower rings. Not a moment after.",
+      "radiusPx": 160
+    },
+    {
+      "type": "wait",
+      "durationMs": 20000
+    },
+    {
+      "type": "move",
+      "name": "west post approach",
+      "x": 34,
+      "y": 50,
+      "unit": "tile",
+      "timeoutMs": 30000,
+      "maxAttempts": 3
+    },
+    {
+      "type": "move",
+      "name": "west post facing south",
+      "x": 34,
+      "y": 51,
+      "unit": "tile",
+      "timeoutMs": 30000,
+      "maxAttempts": 3
+    },
+    {
+      "type": "wait-for-zone-entry",
+      "zone": {
+        "x": 34,
+        "y": 49,
+        "w": 4,
+        "h": 5
+      },
+      "timeoutMs": 900000,
+      "onTimeout": "continue"
+    },
+    {
+      "type": "say",
+      "message": "You're inside the wall. That counts for more than it sounds like.",
+      "radiusPx": 160
+    },
+    {
+      "type": "wait",
+      "durationMs": 20000
+    },
+    {
+      "type": "move",
+      "name": "east post approach",
+      "x": 37,
+      "y": 50,
+      "unit": "tile",
+      "timeoutMs": 30000,
+      "maxAttempts": 3
+    },
+    {
+      "type": "move",
+      "name": "east post facing south",
+      "x": 37,
+      "y": 51,
+      "unit": "tile",
+      "timeoutMs": 30000,
+      "maxAttempts": 3
+    },
+    {
+      "type": "wait-for-zone-entry",
+      "zone": {
+        "x": 34,
+        "y": 49,
+        "w": 4,
+        "h": 5
+      },
+      "timeoutMs": 900000,
+      "onTimeout": "continue"
+    },
+    {
+      "type": "say",
+      "message": "Keep to the main street until someone knows your face.",
+      "radiusPx": 160
+    },
+    {
+      "type": "wait",
+      "durationMs": 20000
+    }
+  ]
+}

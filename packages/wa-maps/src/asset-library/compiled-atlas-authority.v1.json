@@ -1,0 +1,208 @@
+{
+  "schemaVersion": "compiled-atlas-authority@1",
+  "atlases": [
+    {
+      "packName": "lpc-fence",
+      "relativeTargetPath": "tilesets/lpc-fence.png",
+      "sha256": "e14e412d60a0628ff5b692427bdcd6b4bab1012a22ee1c27085a88abfc2f8f30",
+      "byteLength": 13725,
+      "pixelDimensions": { "width": 162, "height": 72 }
+    },
+    {
+      "packName": "lpcr-brick-edging",
+      "relativeTargetPath": "tilesets/lpcr-brick-edging.png",
+      "sha256": "f48dabb429c4822747c006193181b8b9d2112f9553fa34024a48760d38fe2d87",
+      "byteLength": 18845,
+      "pixelDimensions": { "width": 108, "height": 162 }
+    },
+    {
+      "packName": "lpcr-buildings",
+      "relativeTargetPath": "tilesets/lpcr-buildings.png",
+      "sha256": "b8ca15295b60115a7fec4431014c438f823cb076db9bd2f7a7e1e12d09f55054",
+      "byteLength": 478611,
+      "pixelDimensions": { "width": 1152, "height": 1152 }
+    },
+    {
+      "packName": "lpcr-terrain",
+      "relativeTargetPath": "tilesets/lpcr-terrain.png",
+      "sha256": "330ca97a0885bfac9bc2b65e4c9acf9837ac996d21b09c5d5d4f9178bf096654",
+      "byteLength": 789016,
+      "pixelDimensions": { "width": 1152, "height": 1152 }
+    },
+    {
+      "packName": "lpct-bricks",
+      "relativeTargetPath": "tilesets/lpct-bricks.png",
+      "sha256": "f7e4d059aa8ef86493e61ae4cbd4dd1ee5391ac13331ca7d8dacc934cfd33737",
+      "byteLength": 672975,
+      "pixelDimensions": { "width": 576, "height": 1152 }
+    },
+    {
+      "packName": "lpct-containers",
+      "relativeTargetPath": "tilesets/lpct-containers.png",
+      "sha256": "e44cb6048b7a495276d1f07bc4384ed2be3b6e784bfb699c5c12e316d289280d",
+      "byteLength": 199062,
+      "pixelDimensions": { "width": 288, "height": 1152 }
+    },
+    {
+      "packName": "lpct-deco-med",
+      "relativeTargetPath": "tilesets/lpct-deco-med.png",
+      "sha256": "b96d685b04fef07d94222810d8aef444f836acbe6bb8ea38e13670a645531575",
+      "byteLength": 256071,
+      "pixelDimensions": { "width": 288, "height": 1152 }
+    },
+    {
+      "packName": "lpct-desert-ruins",
+      "relativeTargetPath": "tilesets/lpct-desert-ruins.png",
+      "sha256": "5c0721fb6f09cea42126c0cbc8a191ebf4b2e280314f821b546756bda7a5ef6e",
+      "byteLength": 156772,
+      "pixelDimensions": { "width": 576, "height": 576 }
+    },
+    {
+      "packName": "lpct-fence-med",
+      "relativeTargetPath": "tilesets/lpct-fence-med.png",
+      "sha256": "2fa5643aec20009388a09745d6f18f58d6e45dc4db347b26d0278e42aeed09a7",
+      "byteLength": 102361,
+      "pixelDimensions": { "width": 288, "height": 576 }
+    },
+    {
+      "packName": "lpct-floors",
+      "relativeTargetPath": "tilesets/lpct-floors.png",
+      "sha256": "4e93b43d1eb9c0166e11bacdef0f25f0d2fb2ceed6fdca0530df42735231df90",
+      "byteLength": 583389,
+      "pixelDimensions": { "width": 576, "height": 1152 }
+    },
+    {
+      "packName": "lpct-mountains",
+      "relativeTargetPath": "tilesets/lpct-mountains.png",
+      "sha256": "31ed5542d38b061f2a4c53e585fe5eef07c5d31d46c717ea3b79ba4a45ff05e9",
+      "byteLength": 1378080,
+      "pixelDimensions": { "width": 1152, "height": 1440 }
+    },
+    {
+      "packName": "lpct-roofs",
+      "relativeTargetPath": "tilesets/lpct-roofs.png",
+      "sha256": "45473dfa6751bf1cea9b723dff5a50d1389b1d59ed2668a2cb5acabcf582b60c",
+      "byteLength": 1080725,
+      "pixelDimensions": { "width": 1152, "height": 1152 }
+    },
+    {
+      "packName": "lpct-street",
+      "relativeTargetPath": "tilesets/lpct-street.png",
+      "sha256": "adb9987c36f47601b56a9255a999dee04578754c3e7d1d7052ebe62cbcb3bb43",
+      "byteLength": 1776,
+      "pixelDimensions": { "width": 108, "height": 72 }
+    },
+    {
+      "packName": "lpct-terrains",
+      "relativeTargetPath": "tilesets/lpct-terrains.png",
+      "sha256": "745106bbdfa071a8efbc1535ab3bf4f0ee3250241e24f49627184a76526c8dbd",
+      "byteLength": 677373,
+      "pixelDimensions": { "width": 576, "height": 1152 }
+    },
+    {
+      "packName": "lpct-trees",
+      "relativeTargetPath": "tilesets/lpct-trees.png",
+      "sha256": "551166e0f89f8b0c82d2de50a0eaa8d0277c20e334962df8d3532c619593355d",
+      "byteLength": 309102,
+      "pixelDimensions": { "width": 576, "height": 576 }
+    },
+    {
+      "packName": "lpct-victorian",
+      "relativeTargetPath": "tilesets/lpct-victorian.png",
+      "sha256": "d7d2e5ee4be6bf64e09715b1b57f77137d41536655f90f35c508f78e88348dcf",
+      "byteLength": 472147,
+      "pixelDimensions": { "width": 576, "height": 1728 }
+    },
+    {
+      "packName": "lpct-walls",
+      "relativeTargetPath": "tilesets/lpct-walls.png",
+      "sha256": "642fe5dbcefa1a600cae6aba8eff05c64700f6e05c82f86a49155eb771f5e5a8",
+      "byteLength": 1220233,
+      "pixelDimensions": { "width": 1152, "height": 1728 }
+    },
+    {
+      "packName": "lpcu-props",
+      "relativeTargetPath": "tilesets/lpcu-props.png",
+      "sha256": "e61655cd5fbae6e090989fe1279b2a63a1b2ab2421869771d6f5a1ed31629d8f",
+      "byteLength": 3609,
+      "pixelDimensions": { "width": 144, "height": 36 }
+    },
+    {
+      "packName": "lpcw-doors",
+      "relativeTargetPath": "tilesets/lpcw-doors.png",
+      "sha256": "abd60a87da8b2615327bd5b5a975f35e473110639d43efd1ca9036ca5fbfdffc",
+      "byteLength": 5005,
+      "pixelDimensions": { "width": 144, "height": 36 }
+    },
+    {
+      "packName": "lpcw-windows",
+      "relativeTargetPath": "tilesets/lpcw-windows.png",
+      "sha256": "f157168c464121c93ab419822a8d207dffc0ef826ab459260f4519dac1c65d64",
+      "byteLength": 61330,
+      "pixelDimensions": { "width": 288, "height": 288 }
+    },
+    {
+      "packName": "props-beach-desert",
+      "relativeTargetPath": "tilesets/props-beach-desert.png",
+      "sha256": "5686639fb371cf33585d9fd5a6d5a76afadb13ee8e8083ae8d4bb840cbed0401",
+      "byteLength": 61092,
+      "pixelDimensions": { "width": 288, "height": 216 }
+    },
+    {
+      "packName": "props-cars",
+      "relativeTargetPath": "tilesets/props-cars.png",
+      "sha256": "a5f3be1fb1423c3300cca744207bfe96e1330f1a18380c342b8751a4317014b0",
+      "byteLength": 121755,
+      "pixelDimensions": { "width": 288, "height": 1116 }
+    },
+    {
+      "packName": "props-containers",
+      "relativeTargetPath": "tilesets/props-containers.png",
+      "sha256": "d5ee1d3d450e09db7cc72917a172ce8e918e9af84182c7abe633d8edfb01bcbe",
+      "byteLength": 159047,
+      "pixelDimensions": { "width": 288, "height": 558 }
+    },
+    {
+      "packName": "props-doors",
+      "relativeTargetPath": "tilesets/props-doors.png",
+      "sha256": "65ed4fbefcdaedf2bde1c84088087ea234a5e2e798cf9fd013884c36f829d886",
+      "byteLength": 21631,
+      "pixelDimensions": { "width": 288, "height": 108 }
+    },
+    {
+      "packName": "props-rocks",
+      "relativeTargetPath": "tilesets/props-rocks.png",
+      "sha256": "fb08f10cf646a9e482ea9a780615cfe0badbf9b062676beb7ee15c69cc1fcf60",
+      "byteLength": 232258,
+      "pixelDimensions": { "width": 288, "height": 702 }
+    },
+    {
+      "packName": "props-signposts",
+      "relativeTargetPath": "tilesets/props-signposts.png",
+      "sha256": "71c30c71081dfed2850baffd1a6bbbe0518f37b5be8399fbf82c2d88e12cecdd",
+      "byteLength": 3835,
+      "pixelDimensions": { "width": 288, "height": 36 }
+    },
+    {
+      "packName": "props-trees",
+      "relativeTargetPath": "tilesets/props-trees.png",
+      "sha256": "5d019c3cc7de995e0e5831980a01e4c1212c1589899a739aaf46bf4a5f3760f0",
+      "byteLength": 207244,
+      "pixelDimensions": { "width": 288, "height": 702 }
+    },
+    {
+      "packName": "props-windows",
+      "relativeTargetPath": "tilesets/props-windows.png",
+      "sha256": "5b3a8993071aa439c847dcd22f2676c26ea66c73e15641af7f32e88c143bded2",
+      "byteLength": 47158,
+      "pixelDimensions": { "width": 288, "height": 198 }
+    },
+    {
+      "packName": "synthetic-test",
+      "relativeTargetPath": "tilesets/synthetic.png",
+      "sha256": "f90946cb1be749943641eafa4207f2781e6e6734a74117b82f14a8372c1c71fb",
+      "byteLength": 3071,
+      "pixelDimensions": { "width": 128, "height": 128 }
+    }
+  ]
+}

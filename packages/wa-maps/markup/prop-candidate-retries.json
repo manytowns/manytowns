@@ -1,0 +1,402 @@
+{
+  "schemaVersion": "prop-candidate-retries@1",
+  "retries": {
+    "CONIFERS_R00C00_001_S03": {
+      "source": "conifers",
+      "sourceSha256": "e53f2b6e1bcab1bec991cac93a10a60d272dc3d0e6c3ec7a85772bf31cc5fcd4",
+      "candidateSha256": "1d1f8cf4b1e1709dc3d504f2ac405c9c73793b2ba99eecff6c2683bc12caa1d0",
+      "decision": "needs-split",
+      "action": "replace-with-regions",
+      "regions": [[159, 15, 195, 64]],
+      "reason": "Keep the discrete conifer and exclude the adjacent foliage tile."
+    },
+    "CONIFERS_R00C00_001_S06": {
+      "source": "conifers",
+      "sourceSha256": "e53f2b6e1bcab1bec991cac93a10a60d272dc3d0e6c3ec7a85772bf31cc5fcd4",
+      "candidateSha256": "bf969e8c45ff3b99b7d26ee88787039a3a7830b8a23d2232190b76018789e63b",
+      "decision": "needs-split",
+      "action": "replace-with-regions",
+      "regions": [[97, 96, 151, 192]],
+      "reason": "Keep the discrete conifer and exclude the detached trunk tiles."
+    },
+    "CONIFERS_R00C00_001_S09": {
+      "source": "conifers",
+      "sourceSha256": "e53f2b6e1bcab1bec991cac93a10a60d272dc3d0e6c3ec7a85772bf31cc5fcd4",
+      "candidateSha256": "64e0d1f99ccde95e5cd911e19486f086ce95a78a770763864d0fb7f496df0322",
+      "decision": "needs-split",
+      "action": "replace-with-regions",
+      "regions": [[159, 239, 195, 288]],
+      "reason": "Keep the discrete snow conifer and exclude the adjacent foliage tile."
+    },
+    "CONIFERS_R00C00_001_S12": {
+      "source": "conifers",
+      "sourceSha256": "e53f2b6e1bcab1bec991cac93a10a60d272dc3d0e6c3ec7a85772bf31cc5fcd4",
+      "candidateSha256": "06afa9c6e8289ab86f9fdd7cd4d857fefb210a60c4312d39f8a6740dc43831ee",
+      "decision": "needs-split",
+      "action": "replace-with-regions",
+      "regions": [[97, 320, 151, 416]],
+      "reason": "Keep the discrete snow conifer and exclude the detached trunk tiles."
+    },
+    "INTERIOR_R00C00_001_S14": {
+      "source": "interior",
+      "sourceSha256": "75da3be7ff3bfa993b04d6f4bda1b73e87ead9d98eaa4e94e113662519987a53",
+      "candidateSha256": "e1f044f96301dbcf16b02eb9b02878f0cba335c2d11960b9cb583517edf6d66c",
+      "decision": "needs-combine",
+      "action": "replace-with-regions",
+      "regions": [[288, 96, 352, 128]],
+      "reason": "Recombine both authored halves of the armor shelf."
+    },
+    "INTERIOR_R00C00_001_S15": {
+      "source": "interior",
+      "sourceSha256": "75da3be7ff3bfa993b04d6f4bda1b73e87ead9d98eaa4e94e113662519987a53",
+      "candidateSha256": "1bcb3526bc5dcd16ed9d5153424eb534c87f28bd5cae648dd5d145ccdefe172c",
+      "decision": "needs-combine",
+      "action": "replace-with-regions",
+      "regions": [
+        [128, 96, 160, 160],
+        [160, 96, 192, 160]
+      ],
+      "reason": "Recombine the countertop with its cabinet row."
+    },
+    "INTERIOR_R00C00_001_S18": {
+      "source": "interior",
+      "sourceSha256": "75da3be7ff3bfa993b04d6f4bda1b73e87ead9d98eaa4e94e113662519987a53",
+      "candidateSha256": "68f4b74474b7a4947e09aa30456201ea039ca8c19ab866143fd961b958b5007e",
+      "decision": "needs-combine",
+      "action": "replace-with-regions",
+      "regions": [
+        [64, 96, 96, 160],
+        [96, 96, 128, 160]
+      ],
+      "reason": "Recombine the cabinet with its countertop row."
+    },
+    "INTERIOR_R00C00_001_S23": {
+      "source": "interior",
+      "sourceSha256": "75da3be7ff3bfa993b04d6f4bda1b73e87ead9d98eaa4e94e113662519987a53",
+      "candidateSha256": "098fa85b09d5bf759e01b8f47559b7818dba2cc0ce20964c52a0ea17eec8de14",
+      "decision": "needs-combine",
+      "action": "replace-with-regions",
+      "regions": [
+        [64, 160, 96, 224],
+        [96, 160, 128, 224]
+      ],
+      "reason": "Recombine the countertop with its cabinet row."
+    },
+    "INTERIOR_R00C00_001_S27": {
+      "source": "interior",
+      "sourceSha256": "75da3be7ff3bfa993b04d6f4bda1b73e87ead9d98eaa4e94e113662519987a53",
+      "candidateSha256": "a8d38986c61c44e5798784cd0eb8b63c3199f1dfa030faa6e91f9f2ac0d36765",
+      "decision": "needs-combine",
+      "action": "replace-with-regions",
+      "regions": [
+        [0, 192, 32, 256],
+        [32, 192, 64, 256]
+      ],
+      "reason": "Recombine and separate the two authored one-by-two cabinet units."
+    },
+    "INTERIOR_R00C00_001_S30": {
+      "source": "interior",
+      "sourceSha256": "75da3be7ff3bfa993b04d6f4bda1b73e87ead9d98eaa4e94e113662519987a53",
+      "candidateSha256": "90dcf018b2017683b567b78cb75a0842d2e9b41c62f0d9d8e7d91789f2272f30",
+      "decision": "needs-combine",
+      "action": "replace-with-regions",
+      "regions": [
+        [128, 192, 160, 256],
+        [160, 192, 192, 256]
+      ],
+      "reason": "Recombine the countertop with its cabinet row."
+    },
+    "INTERIOR_R00C00_001_S34": {
+      "source": "interior",
+      "sourceSha256": "75da3be7ff3bfa993b04d6f4bda1b73e87ead9d98eaa4e94e113662519987a53",
+      "candidateSha256": "722c79fff4a520c72964a1dc07a402078bdcfa2fccbebf94484da2df5e5ee8e8",
+      "decision": "needs-combine",
+      "action": "replace-with-regions",
+      "regions": [[192, 192, 224, 256]],
+      "reason": "Recombine the authored countertop and lower cabinet tile."
+    },
+    "INTERIOR_R00C00_001_S35": {
+      "source": "interior",
+      "sourceSha256": "75da3be7ff3bfa993b04d6f4bda1b73e87ead9d98eaa4e94e113662519987a53",
+      "candidateSha256": "cd474d549a7a14588e1f4f54868929e08cecb723b3af7478dd62859f7217b26b",
+      "decision": "needs-combine",
+      "action": "replace-with-regions",
+      "regions": [[0, 256, 32, 320]],
+      "reason": "Recombine the vertically authored shelf halves."
+    },
+    "INTERIOR_R00C00_001_S36": {
+      "source": "interior",
+      "sourceSha256": "75da3be7ff3bfa993b04d6f4bda1b73e87ead9d98eaa4e94e113662519987a53",
+      "candidateSha256": "0cf56c927a0d3e0c26fe972bf38bc584681973d85c71200f942301f15193de0d",
+      "decision": "needs-combine",
+      "action": "exclude",
+      "reason": "Superseded by the combined retry from INTERIOR_R00C00_001_S35."
+    },
+    "INTERIOR_R00C13_006_S02": {
+      "source": "interior",
+      "sourceSha256": "75da3be7ff3bfa993b04d6f4bda1b73e87ead9d98eaa4e94e113662519987a53",
+      "candidateSha256": "3b419af90440e97404a4ac629d526216eb4073391861f7089036a3a68e6fad1b",
+      "decision": "needs-combine",
+      "action": "replace-with-regions",
+      "regions": [[448, 0, 480, 96]],
+      "reason": "Recombine the three authored rows of the bed."
+    },
+    "INTERIOR_R11C00_034_S01": {
+      "source": "interior",
+      "sourceSha256": "75da3be7ff3bfa993b04d6f4bda1b73e87ead9d98eaa4e94e113662519987a53",
+      "candidateSha256": "73320623ecc3643218a9350eab26059e0095127a3b65c9409ea097589ee17aea",
+      "decision": "needs-combine",
+      "action": "replace-with-regions",
+      "regions": [[0, 352, 64, 416]],
+      "reason": "Recombine the vertically authored alchemy-table halves."
+    },
+    "INTERIOR_R11C00_034_S02": {
+      "source": "interior",
+      "sourceSha256": "75da3be7ff3bfa993b04d6f4bda1b73e87ead9d98eaa4e94e113662519987a53",
+      "candidateSha256": "0bd566c7fb0a6d4ab102589b630df7fbc59bd8932e1f293e79a3cdfbd5d21eab",
+      "decision": "needs-combine",
+      "action": "exclude",
+      "reason": "Superseded by the combined retry from INTERIOR_R11C00_034_S01."
+    },
+    "PLANTS_WOOD_R25C12_091": {
+      "source": "plants-wood",
+      "sourceSha256": "35317691a1b4c2ef5469c9971c56fc5e3134c8cf47847a3f4f9bbe653394c0cb",
+      "candidateSha256": "e14a8e3495adb1d2056ee978170d3bf363d349429341a0113b25a37cac809fc9",
+      "decision": "needs-split",
+      "action": "replace-with-regions",
+      "regions": [
+        [384, 806, 416, 832],
+        [384, 832, 416, 864]
+      ],
+      "reason": "Separate the vertically authored shrub and topiary variants."
+    },
+    "HOME_OBJECTS_R02C00_003_S04_S03": {
+      "source": "home-objects",
+      "sourceSha256": "e1ba391f0dfac8b5ebd085a901826ee3da570373f7da9150aa5f0e77003b5272",
+      "candidateSha256": "831c986149f89ad5032785300875cb0e4e1964f4023f77ada58a8d2ad941cae2",
+      "decision": "needs-combine",
+      "action": "replace-with-regions",
+      "regions": [[64, 160, 128, 192]],
+      "reason": "Recombine the two contiguous halves of the authored cabinet."
+    },
+    "HOME_OBJECTS_R02C00_003_S04_S04": {
+      "source": "home-objects",
+      "sourceSha256": "e1ba391f0dfac8b5ebd085a901826ee3da570373f7da9150aa5f0e77003b5272",
+      "candidateSha256": "dc7bf55ee063d7ce840908c3ba4d6c46bfc222f38caf01e09990a7471018e717",
+      "decision": "needs-combine",
+      "action": "exclude",
+      "reason": "Superseded by the combined retry from HOME_OBJECTS_R02C00_003_S04_S03."
+    },
+    "INTERIOR_R00C00_001_S15_S02": {
+      "source": "interior",
+      "sourceSha256": "75da3be7ff3bfa993b04d6f4bda1b73e87ead9d98eaa4e94e113662519987a53",
+      "candidateSha256": "fb4cc0ad44288de7b073ec431586a18ec6738fdbe1226be05b931e69ed97fb8e",
+      "decision": "needs-combine",
+      "action": "replace-with-regions",
+      "regions": [[160, 96, 192, 192]],
+      "reason": "Recombine the vertically contiguous upper and lower furniture sections."
+    },
+    "INTERIOR_R00C00_001_S24_S01": {
+      "source": "interior",
+      "sourceSha256": "75da3be7ff3bfa993b04d6f4bda1b73e87ead9d98eaa4e94e113662519987a53",
+      "candidateSha256": "393eda1f8d71924390b48ac2b12e3ffeed0ee841b44dfa7fe1eccc2b9ac7d28f",
+      "decision": "needs-combine",
+      "action": "exclude",
+      "reason": "Superseded by the combined retry from INTERIOR_R00C00_001_S15_S02."
+    },
+    "INTERIOR_R00C00_001_S31_S01": {
+      "source": "interior",
+      "sourceSha256": "75da3be7ff3bfa993b04d6f4bda1b73e87ead9d98eaa4e94e113662519987a53",
+      "candidateSha256": "ed0bb0885dd23b86c47e9eee102199e1fb1f7efec3a5f52c9befbc917f89e19d",
+      "decision": "needs-combine",
+      "action": "exclude",
+      "reason": "Duplicate pixels already contained by the approved INTERIOR_R00C00_001_S27_S01 crop."
+    },
+    "INTERIOR_R00C00_001_S31_S02": {
+      "source": "interior",
+      "sourceSha256": "75da3be7ff3bfa993b04d6f4bda1b73e87ead9d98eaa4e94e113662519987a53",
+      "candidateSha256": "b3daf2f6c8a45c18beeb3a4869351e40055bec3c262be30234312ab04fcd9ce5",
+      "decision": "needs-combine",
+      "action": "exclude",
+      "reason": "Duplicate pixels already contained by the approved INTERIOR_R00C00_001_S27_S02 crop."
+    },
+    "INTERIOR_R00C13_006_S04": {
+      "source": "interior",
+      "sourceSha256": "75da3be7ff3bfa993b04d6f4bda1b73e87ead9d98eaa4e94e113662519987a53",
+      "candidateSha256": "f609e717251149e6ba843a1f9a263bfff37231ca8ef762689351d729d0062fef",
+      "decision": "needs-combine",
+      "action": "exclude",
+      "reason": "Duplicate pixels already contained by the combined right-bed retry."
+    },
+    "INTERIOR_R00C13_006_S06": {
+      "source": "interior",
+      "sourceSha256": "75da3be7ff3bfa993b04d6f4bda1b73e87ead9d98eaa4e94e113662519987a53",
+      "candidateSha256": "195a258a63a782820ceb40080fc7ea14a56a7260eb623bc702e86538d4c9a2ba",
+      "decision": "needs-combine",
+      "action": "exclude",
+      "reason": "Duplicate pixels already contained by the combined right-bed retry."
+    },
+    "MEDIEVAL_R03C04_019_S01": {
+      "source": "medieval",
+      "sourceSha256": "b3702f06722a8d7fa60f34afb340c5d392a2974a3746a8d3dcb1494d6bf90f55",
+      "candidateSha256": "643cecb246912135ecae8d42ea5b611a2534ea0fded043b2ae0140e293a2a8c4",
+      "decision": "needs-combine",
+      "action": "replace-with-regions",
+      "regions": [[160, 96, 192, 128]],
+      "reason": "Recombine the sign face and post fragments in one authored cell."
+    },
+    "MEDIEVAL_R03C04_019_S02": {
+      "source": "medieval",
+      "sourceSha256": "b3702f06722a8d7fa60f34afb340c5d392a2974a3746a8d3dcb1494d6bf90f55",
+      "candidateSha256": "1563c408e2b9f48a69153db04ccace8bfb1a7d8e97235d811eb502ccc87f61e6",
+      "decision": "needs-combine",
+      "action": "exclude",
+      "reason": "Superseded by the combined retry from MEDIEVAL_R03C04_019_S01."
+    },
+    "MEDIEVAL_R03C04_019_S06": {
+      "source": "medieval",
+      "sourceSha256": "b3702f06722a8d7fa60f34afb340c5d392a2974a3746a8d3dcb1494d6bf90f55",
+      "candidateSha256": "fec09b9989708077713ff753cbe15a5e94cdb2370e85a9ed0a7b6ade654561c4",
+      "decision": "needs-combine",
+      "action": "replace-with-regions",
+      "regions": [[192, 128, 224, 160]],
+      "reason": "Recombine the upper sign fragments on the authored 32px boundary."
+    },
+    "MEDIEVAL_R03C04_019_S07": {
+      "source": "medieval",
+      "sourceSha256": "b3702f06722a8d7fa60f34afb340c5d392a2974a3746a8d3dcb1494d6bf90f55",
+      "candidateSha256": "eab9bce5d2631d62c23d48ea3d6fed5f666c0ba16de11c0ef6e619040b905ff3",
+      "decision": "needs-split",
+      "action": "replace-with-regions",
+      "regions": [[192, 160, 224, 192]],
+      "reason": "Retain the lower sign variant below the authored 32px boundary."
+    },
+    "MEDIEVAL_R03C04_019_S08": {
+      "source": "medieval",
+      "sourceSha256": "b3702f06722a8d7fa60f34afb340c5d392a2974a3746a8d3dcb1494d6bf90f55",
+      "candidateSha256": "c72acffcccf39ad9cdba710da740e672d7b7d475a5b261d3f2d38b2fbab2204a",
+      "decision": "needs-combine",
+      "action": "replace-with-regions",
+      "regions": [[224, 128, 256, 160]],
+      "reason": "Recombine the upper sign fragments on the authored 32px boundary."
+    },
+    "MEDIEVAL_R03C04_019_S09": {
+      "source": "medieval",
+      "sourceSha256": "b3702f06722a8d7fa60f34afb340c5d392a2974a3746a8d3dcb1494d6bf90f55",
+      "candidateSha256": "0fb47d6c3b01432d9f3a6d906f2d8b5c566ac5273fb72b8d7faafd52ba1bcbb9",
+      "decision": "needs-split",
+      "action": "replace-with-regions",
+      "regions": [[224, 160, 256, 192]],
+      "reason": "Retain the lower sign variant below the authored 32px boundary."
+    },
+    "MEDIEVAL_R03C04_019_S11": {
+      "source": "medieval",
+      "sourceSha256": "b3702f06722a8d7fa60f34afb340c5d392a2974a3746a8d3dcb1494d6bf90f55",
+      "candidateSha256": "c2045732fb00c9312db280d097f1c96c5d0c2e7af21e27b809e2cfbe4c657e03",
+      "decision": "needs-combine",
+      "action": "replace-with-regions",
+      "regions": [[204, 196, 277, 224]],
+      "reason": "Recombine the four touching fragments of the authored stall frame."
+    },
+    "MEDIEVAL_R03C04_019_S12": {
+      "source": "medieval",
+      "sourceSha256": "b3702f06722a8d7fa60f34afb340c5d392a2974a3746a8d3dcb1494d6bf90f55",
+      "candidateSha256": "a5bfe0bfac253e2e2fa6559133ec79a8d581981af1dfe9f99ebd4a47a72ee988",
+      "decision": "needs-combine",
+      "action": "exclude",
+      "reason": "Superseded by the combined retry from MEDIEVAL_R03C04_019_S11."
+    },
+    "MEDIEVAL_R03C04_019_S13": {
+      "source": "medieval",
+      "sourceSha256": "b3702f06722a8d7fa60f34afb340c5d392a2974a3746a8d3dcb1494d6bf90f55",
+      "candidateSha256": "ce13f0d7d91c90d0b252872ce8e98f8c37a26ed8f27183817b2dd697d9c2ccd7",
+      "decision": "needs-combine",
+      "action": "exclude",
+      "reason": "Superseded by the combined retry from MEDIEVAL_R03C04_019_S11."
+    },
+    "MEDIEVAL_R03C04_019_S14": {
+      "source": "medieval",
+      "sourceSha256": "b3702f06722a8d7fa60f34afb340c5d392a2974a3746a8d3dcb1494d6bf90f55",
+      "candidateSha256": "1b153100db5b382aa37baa8c312e64b9c1913ccb0f942b0553dc6b82d5edd3b8",
+      "decision": "needs-combine",
+      "action": "exclude",
+      "reason": "Superseded by the combined retry from MEDIEVAL_R03C04_019_S11."
+    },
+    "PLANTS_WOOD_R08C04_012_S01": {
+      "source": "plants-wood",
+      "sourceSha256": "35317691a1b4c2ef5469c9971c56fc5e3134c8cf47847a3f4f9bbe653394c0cb",
+      "candidateSha256": "13b6345928d7cd4fbce88fe4be37a60273cad610e7ab68ff34c9936df5665995",
+      "decision": "needs-combine",
+      "action": "replace-with-regions",
+      "regions": [[128, 256, 192, 288]],
+      "reason": "Recombine the mirrored halves of the large flower cluster."
+    },
+    "PLANTS_WOOD_R08C04_012_S02": {
+      "source": "plants-wood",
+      "sourceSha256": "35317691a1b4c2ef5469c9971c56fc5e3134c8cf47847a3f4f9bbe653394c0cb",
+      "candidateSha256": "c8973f3d5de56c7d7ce560ac180a67c7d2797e27dc1f2e03f7eaa49b9dc637d5",
+      "decision": "needs-combine",
+      "action": "exclude",
+      "reason": "Superseded by the combined retry from PLANTS_WOOD_R08C04_012_S01."
+    },
+    "PLANTS_WOOD_R12C12_032_S02": {
+      "source": "plants-wood",
+      "sourceSha256": "35317691a1b4c2ef5469c9971c56fc5e3134c8cf47847a3f4f9bbe653394c0cb",
+      "candidateSha256": "2972cffb707c9b8d52a78fb1a2a6ad77b572539c6c2a29864df1ca3bcb180e74",
+      "decision": "needs-combine",
+      "action": "replace-with-regions",
+      "regions": [[416, 384, 448, 416]],
+      "reason": "Recombine the two touching halves inside one authored plant cell."
+    },
+    "PLANTS_WOOD_R12C12_032_S03": {
+      "source": "plants-wood",
+      "sourceSha256": "35317691a1b4c2ef5469c9971c56fc5e3134c8cf47847a3f4f9bbe653394c0cb",
+      "candidateSha256": "b5532270a44e127e374767234d21130042bf474c1d194b5e0a5d3a8f766ac8f5",
+      "decision": "needs-combine",
+      "action": "exclude",
+      "reason": "Superseded by the combined retry from PLANTS_WOOD_R12C12_032_S02."
+    },
+    "PLANTS_WOOD_R26C07_094_S05_S03": {
+      "source": "plants-wood",
+      "sourceSha256": "35317691a1b4c2ef5469c9971c56fc5e3134c8cf47847a3f4f9bbe653394c0cb",
+      "candidateSha256": "da7baef35710bca881066baba33623240f14590c9a105b2f897bc1cd96024790",
+      "decision": "needs-combine",
+      "action": "replace-with-regions",
+      "regions": [[318, 897, 354, 960]],
+      "reason": "Recombine the matching upper and lower hedge sections."
+    },
+    "PLANTS_WOOD_R26C07_094_S05_S05": {
+      "source": "plants-wood",
+      "sourceSha256": "35317691a1b4c2ef5469c9971c56fc5e3134c8cf47847a3f4f9bbe653394c0cb",
+      "candidateSha256": "af8dfe637fb4b4a7740b9ba3cd25610277a7d7ee0da0b09785bba4656862c779",
+      "decision": "needs-combine",
+      "action": "exclude",
+      "reason": "Superseded by the combined retry from PLANTS_WOOD_R26C07_094_S05_S03."
+    },
+    "PLANTS_WOOD_R29C02_111_S01": {
+      "source": "plants-wood",
+      "sourceSha256": "35317691a1b4c2ef5469c9971c56fc5e3134c8cf47847a3f4f9bbe653394c0cb",
+      "candidateSha256": "61399e6bad1ad2e8c593adc7cc352d514d328dde18f02f21cdf68079dda164c8",
+      "decision": "needs-combine",
+      "action": "replace-with-regions",
+      "regions": [[64, 928, 160, 960]],
+      "reason": "Recombine the three contiguous sections of the horizontal fallen log."
+    },
+    "PLANTS_WOOD_R29C02_111_S02": {
+      "source": "plants-wood",
+      "sourceSha256": "35317691a1b4c2ef5469c9971c56fc5e3134c8cf47847a3f4f9bbe653394c0cb",
+      "candidateSha256": "99738c36e3b8a7cb02b393e24ac257626f664a9cf780699673d81f0660cbcc5d",
+      "decision": "needs-combine",
+      "action": "exclude",
+      "reason": "Superseded by the combined retry from PLANTS_WOOD_R29C02_111_S01."
+    },
+    "PLANTS_WOOD_R29C02_111_S03": {
+      "source": "plants-wood",
+      "sourceSha256": "35317691a1b4c2ef5469c9971c56fc5e3134c8cf47847a3f4f9bbe653394c0cb",
+      "candidateSha256": "e4330f63c40bd478e1d266c956b2ccae07c4e9f0fc4654b8214f9a6f538ba33e",
+      "decision": "needs-combine",
+      "action": "exclude",
+      "reason": "Superseded by the combined retry from PLANTS_WOOD_R29C02_111_S01."
+    }
+  }
+}

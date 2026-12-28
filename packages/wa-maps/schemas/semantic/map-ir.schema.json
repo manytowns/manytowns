@@ -1,0 +1,1170 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://manytowns.local/schemas/mapgen/map-ir-v1.json",
+  "title": "MapIRV1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "roomId",
+    "wamPath",
+    "metadata",
+    "tileSizePx",
+    "frame",
+    "boundary",
+    "dependencies",
+    "placedStructures",
+    "ports",
+    "starts",
+    "endpoints",
+    "externalConnections",
+    "renderContributions",
+    "circulationSpines",
+    "furnishingZones",
+    "sitePropClusters",
+    "spatial",
+    "terrain",
+    "hydrology",
+    "elevation",
+    "routes",
+    "foundations"
+  ],
+  "properties": {
+    "schemaVersion": { "const": "map-ir@1" },
+    "roomId": { "$ref": "#/definitions/stableId" },
+    "wamPath": {
+      "$ref": "https://manytowns.local/schemas/mapgen/room-spec-v1.json#/definitions/wamPath"
+    },
+    "metadata": {
+      "$ref": "https://manytowns.local/schemas/mapgen/room-spec-v1.json#/definitions/metadata"
+    },
+    "tileSizePx": { "const": 32 },
+    "frame": {
+      "$ref": "https://manytowns.local/schemas/mapgen/cell-mask-v1.json#/properties/frame"
+    },
+    "boundary": { "$ref": "#/definitions/materializedRoomBoundary" },
+    "dependencies": {
+      "$ref": "https://manytowns.local/schemas/mapgen/room-spec-v1.json#/definitions/dependencies"
+    },
+    "placedStructures": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 16,
+      "items": { "$ref": "#/definitions/placedStructure" }
+    },
+    "ports": {
+      "type": "array",
+      "maxItems": 10000,
+      "items": { "$ref": "#/definitions/port" }
+    },
+    "starts": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 1,
+      "items": {
+        "$ref": "https://manytowns.local/schemas/mapgen/room-spec-v1.json#/definitions/start"
+      }
+    },
+    "endpoints": {
+      "type": "array",
+      "maxItems": 10000,
+      "items": { "$ref": "#/definitions/endpoint" }
+    },
+    "externalConnections": {
+      "type": "array",
+      "maxItems": 10000,
+      "items": { "$ref": "#/definitions/externalConnection" }
+    },
+    "renderContributions": {
+      "type": "array",
+      "maxItems": 10000,
+      "items": { "$ref": "#/definitions/renderContribution" }
+    },
+    "circulationSpines": {
+      "type": "array",
+      "maxItems": 10000,
+      "items": { "$ref": "#/definitions/circulationSpine" }
+    },
+    "furnishingZones": {
+      "type": "array",
+      "maxItems": 10000,
+      "items": { "$ref": "#/definitions/furnishingZone" }
+    },
+    "sitePropClusters": {
+      "type": "array",
+      "maxItems": 10000,
+      "items": { "$ref": "#/definitions/materializedAnchoredSitePropCluster" }
+    },
+    "spatial": { "$ref": "#/definitions/spatial" },
+    "terrain": {
+      "type": "array",
+      "maxItems": 10000,
+      "items": {
+        "$ref": "https://manytowns.local/schemas/mapgen/room-spec-v1.json#/definitions/groundSurfacePatch"
+      }
+    },
+    "hydrology": {
+      "type": "array",
+      "maxItems": 1,
+      "items": { "$ref": "#/definitions/materializedImpassableWaterBody" }
+    },
+    "elevation": {
+      "type": "array",
+      "maxItems": 1,
+      "items": { "$ref": "#/definitions/materializedImpassableCliffMass" }
+    },
+    "routes": {
+      "type": "array",
+      "maxItems": 16,
+      "items": { "$ref": "#/definitions/materializedGroundRoute" }
+    },
+    "foundations": {
+      "type": "array",
+      "maxItems": 16,
+      "items": { "$ref": "#/definitions/materializedStructureFoundation" }
+    }
+  },
+  "definitions": {
+    "materializedRoomBoundary": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "sourceKind", "collisionMask"],
+          "properties": {
+            "kind": { "const": "materialized-room-boundary-v1" },
+            "sourceKind": {
+              "enum": ["open-room-boundary-v1", "sealed-perimeter-room-boundary-v1"]
+            },
+            "collisionMask": {
+              "$ref": "https://manytowns.local/schemas/mapgen/cell-mask-v1.json"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "sourceKind",
+            "frame",
+            "materialFamilyId",
+            "gates",
+            "fullPerimeterMask",
+            "gateThresholdMask",
+            "boundaryMask",
+            "collisionMask",
+            "visualMask",
+            "approachClearanceMask"
+          ],
+          "properties": {
+            "kind": { "const": "materialized-sealed-perimeter-with-gates-v1" },
+            "sourceKind": { "const": "sealed-perimeter-with-gates-v1" },
+            "frame": {
+              "$ref": "https://manytowns.local/schemas/mapgen/cell-mask-v1.json#/properties/frame"
+            },
+            "materialFamilyId": { "$ref": "#/definitions/stableId" },
+            "gates": {
+              "type": "array",
+              "maxItems": 64,
+              "items": { "$ref": "#/definitions/materializedBoundaryGate" }
+            },
+            "fullPerimeterMask": {
+              "$ref": "https://manytowns.local/schemas/mapgen/cell-mask-v1.json"
+            },
+            "gateThresholdMask": {
+              "$ref": "https://manytowns.local/schemas/mapgen/cell-mask-v1.json"
+            },
+            "boundaryMask": {
+              "$ref": "https://manytowns.local/schemas/mapgen/cell-mask-v1.json"
+            },
+            "collisionMask": {
+              "$ref": "https://manytowns.local/schemas/mapgen/cell-mask-v1.json"
+            },
+            "visualMask": {
+              "$ref": "https://manytowns.local/schemas/mapgen/cell-mask-v1.json"
+            },
+            "approachClearanceMask": {
+              "$ref": "https://manytowns.local/schemas/mapgen/cell-mask-v1.json"
+            }
+          }
+        }
+      ]
+    },
+    "materializedBoundaryGate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "side",
+        "offsetTiles",
+        "widthTiles",
+        "approachDepthTiles",
+        "requiredConnection",
+        "thresholdMask",
+        "approachMask"
+      ],
+      "properties": {
+        "id": { "$ref": "#/definitions/stableId" },
+        "side": { "enum": ["north", "east", "south", "west"] },
+        "offsetTiles": { "$ref": "#/definitions/nonNegativeInteger" },
+        "widthTiles": { "type": "integer", "minimum": 1, "maximum": 4096 },
+        "approachDepthTiles": { "type": "integer", "minimum": 1, "maximum": 4096 },
+        "requiredConnection": { "type": "boolean" },
+        "thresholdMask": {
+          "$ref": "https://manytowns.local/schemas/mapgen/cell-mask-v1.json"
+        },
+        "approachMask": {
+          "$ref": "https://manytowns.local/schemas/mapgen/cell-mask-v1.json"
+        }
+      }
+    },
+    "stableId": {
+      "$ref": "https://manytowns.local/schemas/mapgen/common-v1.json#/$defs/stableId"
+    },
+    "groundRouteId": {
+      "allOf": [{ "$ref": "#/definitions/stableId" }, { "maxLength": 152 }]
+    },
+    "foundationId": {
+      "allOf": [{ "$ref": "#/definitions/stableId" }, { "maxLength": 152 }]
+    },
+    "waterBodyId": {
+      "allOf": [{ "$ref": "#/definitions/stableId" }, { "maxLength": 152 }]
+    },
+    "cliffMassId": {
+      "allOf": [{ "$ref": "#/definitions/stableId" }, { "maxLength": 152 }]
+    },
+    "safeInteger": {
+      "$ref": "https://manytowns.local/schemas/mapgen/common-v1.json#/$defs/safeInteger"
+    },
+    "nonNegativeInteger": {
+      "allOf": [{ "$ref": "#/definitions/safeInteger" }, { "minimum": 0 }]
+    },
+    "stableIdArray": {
+      "type": "array",
+      "maxItems": 10000,
+      "uniqueItems": true,
+      "items": { "$ref": "#/definitions/stableId" }
+    },
+    "tilePoint": {
+      "$ref": "https://manytowns.local/schemas/mapgen/room-spec-v1.json#/definitions/tilePoint"
+    },
+    "tileRect": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "y", "width", "height"],
+      "properties": {
+        "x": { "$ref": "#/definitions/safeInteger" },
+        "y": { "$ref": "#/definitions/safeInteger" },
+        "width": { "type": "integer", "minimum": 1, "maximum": 4096 },
+        "height": { "type": "integer", "minimum": 1, "maximum": 4096 }
+      }
+    },
+    "resolvedBinding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["slotId", "value", "source"],
+      "properties": {
+        "slotId": { "$ref": "#/definitions/stableId" },
+        "value": {
+          "$ref": "https://manytowns.local/schemas/mapgen/room-spec-v1.json#/definitions/bindingValue"
+        },
+        "source": { "enum": ["authored", "default"] }
+      }
+    },
+    "structuralMasks": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["occupancy", "collision", "clearance", "collisionOnly"],
+      "properties": {
+        "occupancy": { "$ref": "https://manytowns.local/schemas/mapgen/cell-mask-v1.json" },
+        "collision": { "$ref": "https://manytowns.local/schemas/mapgen/cell-mask-v1.json" },
+        "clearance": { "$ref": "https://manytowns.local/schemas/mapgen/cell-mask-v1.json" },
+        "collisionOnly": {
+          "$ref": "https://manytowns.local/schemas/mapgen/cell-mask-v1.json"
+        },
+        "collisionOnlyReason": { "type": "string", "minLength": 1, "maxLength": 1000 }
+      }
+    },
+    "placedStructure": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "requestId",
+        "instanceKey",
+        "prefabId",
+        "resolvedBindings",
+        "selectedVariant",
+        "origin",
+        "transform",
+        "bounds",
+        "masks",
+        "componentIds",
+        "portInstanceIds",
+        "interactionAnchorInstanceIds"
+      ],
+      "properties": {
+        "id": { "$ref": "#/definitions/stableId" },
+        "requestId": { "$ref": "#/definitions/stableId" },
+        "instanceKey": { "$ref": "#/definitions/stableId" },
+        "prefabId": { "$ref": "#/definitions/stableId" },
+        "resolvedBindings": {
+          "type": "array",
+          "maxItems": 10000,
+          "items": { "$ref": "#/definitions/resolvedBinding" }
+        },
+        "selectedVariant": { "type": "null" },
+        "origin": { "$ref": "#/definitions/tilePoint" },
+        "transform": {
+          "$ref": "https://manytowns.local/schemas/mapgen/common-v1.json#/$defs/tileTransform"
+        },
+        "bounds": { "$ref": "#/definitions/tileRect" },
+        "masks": { "$ref": "#/definitions/structuralMasks" },
+        "componentIds": { "$ref": "#/definitions/stableIdArray" },
+        "portInstanceIds": { "$ref": "#/definitions/stableIdArray" },
+        "interactionAnchorInstanceIds": { "$ref": "#/definitions/stableIdArray" }
+      }
+    },
+    "port": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "placementId",
+        "localPortId",
+        "type",
+        "direction",
+        "widthTiles",
+        "thresholdMask",
+        "passageMask",
+        "approachMask",
+        "required",
+        "connectionCapacity",
+        "providesTags",
+        "requiresTags"
+      ],
+      "properties": {
+        "id": { "$ref": "#/definitions/stableId" },
+        "placementId": { "$ref": "#/definitions/stableId" },
+        "localPortId": { "$ref": "#/definitions/stableId" },
+        "type": { "enum": ["door", "path", "corridor", "portal", "bridge", "water", "stairs"] },
+        "direction": { "enum": ["north", "east", "south", "west"] },
+        "widthTiles": { "type": "integer", "minimum": 1, "maximum": 16 },
+        "thresholdMask": {
+          "$ref": "https://manytowns.local/schemas/mapgen/cell-mask-v1.json"
+        },
+        "passageMask": {
+          "$ref": "https://manytowns.local/schemas/mapgen/cell-mask-v1.json"
+        },
+        "approachMask": {
+          "$ref": "https://manytowns.local/schemas/mapgen/cell-mask-v1.json"
+        },
+        "required": { "type": "boolean" },
+        "connectionCapacity": { "type": "integer", "minimum": 1, "maximum": 16 },
+        "providesTags": { "$ref": "#/definitions/stableIdArray" },
+        "requiresTags": { "$ref": "#/definitions/stableIdArray" }
+      }
+    },
+    "endpointProperties": {
+      "$ref": "https://manytowns.local/schemas/mapgen/room-spec-v1.json#/definitions/endpointProperties"
+    },
+    "emissionTargets": {
+      "$ref": "https://manytowns.local/schemas/mapgen/room-spec-v1.json#/definitions/emissionTargets"
+    },
+    "namedArrivalTargets": {
+      "$ref": "https://manytowns.local/schemas/mapgen/room-spec-v1.json#/definitions/namedArrivalTargets"
+    },
+    "materializedTrigger": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "triggerName",
+        "emissionOrder",
+        "triggerMask",
+        "approachMask",
+        "emissionTargets",
+        "wamProperties"
+      ],
+      "properties": {
+        "triggerName": { "type": "string", "minLength": 1, "maxLength": 400 },
+        "emissionOrder": { "$ref": "#/definitions/nonNegativeInteger" },
+        "triggerMask": { "$ref": "https://manytowns.local/schemas/mapgen/cell-mask-v1.json" },
+        "approachMask": {
+          "$ref": "https://manytowns.local/schemas/mapgen/cell-mask-v1.json"
+        },
+        "emissionTargets": { "$ref": "#/definitions/emissionTargets" },
+        "wamProperties": { "$ref": "#/definitions/endpointProperties" }
+      }
+    },
+    "materializedNamedArrival": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "arrivalTargetName",
+        "emissionOrder",
+        "arrivalMask",
+        "approachMask",
+        "emissionTargets",
+        "wamProperties"
+      ],
+      "properties": {
+        "kind": { "const": "named-wam-start" },
+        "arrivalTargetName": { "type": "string", "minLength": 1, "maxLength": 400 },
+        "emissionOrder": { "$ref": "#/definitions/nonNegativeInteger" },
+        "arrivalMask": { "$ref": "https://manytowns.local/schemas/mapgen/cell-mask-v1.json" },
+        "approachMask": {
+          "$ref": "https://manytowns.local/schemas/mapgen/cell-mask-v1.json"
+        },
+        "sourcePart": { "const": "approach" },
+        "emissionTargets": { "$ref": "#/definitions/namedArrivalTargets" },
+        "wamProperties": { "$ref": "#/definitions/endpointProperties" }
+      }
+    },
+    "materializedDefaultStartArrival": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "startId"],
+      "properties": {
+        "kind": { "const": "default-start" },
+        "startId": { "$ref": "#/definitions/stableId" }
+      }
+    },
+    "materializedArrival": {
+      "oneOf": [
+        { "$ref": "#/definitions/materializedNamedArrival" },
+        { "$ref": "#/definitions/materializedDefaultStartArrival" }
+      ]
+    },
+    "placementPortEndpoint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "role", "sourcePortInstanceId", "trigger", "arrival", "minimumWidthTiles"],
+      "properties": {
+        "id": { "$ref": "#/definitions/stableId" },
+        "role": { "enum": ["entry", "exit", "bidirectional"] },
+        "sourcePortInstanceId": { "$ref": "#/definitions/stableId" },
+        "trigger": {
+          "anyOf": [{ "$ref": "#/definitions/materializedTrigger" }, { "type": "null" }]
+        },
+        "arrival": {
+          "anyOf": [{ "$ref": "#/definitions/materializedNamedArrival" }, { "type": "null" }]
+        },
+        "minimumWidthTiles": { "type": "integer", "minimum": 1, "maximum": 16 }
+      }
+    },
+    "defaultStartEndpoint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "role", "sourcePortInstanceId", "trigger", "arrival", "minimumWidthTiles"],
+      "properties": {
+        "id": { "$ref": "#/definitions/stableId" },
+        "role": { "const": "entry" },
+        "sourcePortInstanceId": { "type": "null" },
+        "trigger": { "type": "null" },
+        "arrival": { "$ref": "#/definitions/materializedDefaultStartArrival" },
+        "minimumWidthTiles": { "type": "integer", "minimum": 1, "maximum": 16 }
+      }
+    },
+    "boundaryGateEndpoint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "role",
+        "sourcePortInstanceId",
+        "sourceBoundaryGateId",
+        "trigger",
+        "arrival",
+        "minimumWidthTiles"
+      ],
+      "properties": {
+        "id": { "$ref": "#/definitions/stableId" },
+        "role": { "const": "exit" },
+        "sourcePortInstanceId": { "type": "null" },
+        "sourceBoundaryGateId": { "$ref": "#/definitions/stableId" },
+        "trigger": { "$ref": "#/definitions/materializedTrigger" },
+        "arrival": { "type": "null" },
+        "minimumWidthTiles": { "type": "integer", "minimum": 1, "maximum": 16 }
+      }
+    },
+    "endpoint": {
+      "oneOf": [
+        { "$ref": "#/definitions/placementPortEndpoint" },
+        { "$ref": "#/definitions/defaultStartEndpoint" },
+        { "$ref": "#/definitions/boundaryGateEndpoint" }
+      ]
+    },
+    "externalConnection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "worldPortalId",
+        "fromRoomId",
+        "fromEndpointId",
+        "fromTriggerName",
+        "toRoomId",
+        "toEndpointId",
+        "targetWamPath",
+        "targetArrivalName",
+        "relativeExitUrl"
+      ],
+      "properties": {
+        "id": { "$ref": "#/definitions/stableId" },
+        "worldPortalId": { "$ref": "#/definitions/stableId" },
+        "fromRoomId": { "$ref": "#/definitions/stableId" },
+        "fromEndpointId": { "$ref": "#/definitions/stableId" },
+        "fromTriggerName": { "type": "string", "minLength": 1, "maxLength": 400 },
+        "toRoomId": { "$ref": "#/definitions/stableId" },
+        "toEndpointId": { "$ref": "#/definitions/stableId" },
+        "targetWamPath": {
+          "$ref": "https://manytowns.local/schemas/mapgen/room-spec-v1.json#/definitions/wamPath"
+        },
+        "targetArrivalName": { "type": "string", "maxLength": 400 },
+        "relativeExitUrl": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^(?!/)(?!.*//)(?!.*[\\\\%?#\\u0000-\\u001f\\u007f]).+\\.wam$"
+        }
+      }
+    },
+    "renderDepth": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind"],
+          "properties": { "kind": { "const": "static" } }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "row"],
+          "properties": {
+            "kind": { "const": "room-row" },
+            "row": { "$ref": "#/definitions/nonNegativeInteger" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind"],
+          "properties": { "kind": { "const": "each-cell-row" } }
+        }
+      ]
+    },
+    "projectedFace": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "placement", "rowCount", "mask"],
+      "properties": {
+        "kind": { "const": "south-facing-wall-v1" },
+        "placement": { "enum": ["overhang", "in-band"] },
+        "rowCount": { "type": "integer", "minimum": 1, "maximum": 16 },
+        "mask": { "$ref": "https://manytowns.local/schemas/mapgen/cell-mask-v1.json" }
+      }
+    },
+    "renderContribution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "sourcePlacementId",
+        "sourceComponentId",
+        "materialFamilyId",
+        "band",
+        "depth",
+        "order",
+        "mask",
+        "projectedFace"
+      ],
+      "properties": {
+        "id": { "$ref": "#/definitions/stableId" },
+        "sourcePlacementId": { "$ref": "#/definitions/stableId" },
+        "sourceComponentId": { "$ref": "#/definitions/stableId" },
+        "materialFamilyId": { "$ref": "#/definitions/stableId" },
+        "band": {
+          "enum": [
+            "ground",
+            "water",
+            "paths",
+            "decals",
+            "structures",
+            "flora",
+            "props",
+            "deco",
+            "above-props",
+            "above-flora"
+          ]
+        },
+        "depth": { "$ref": "#/definitions/renderDepth" },
+        "order": { "$ref": "#/definitions/nonNegativeInteger" },
+        "mask": { "$ref": "https://manytowns.local/schemas/mapgen/cell-mask-v1.json" },
+        "projectedFace": {
+          "anyOf": [{ "$ref": "#/definitions/projectedFace" }, { "type": "null" }]
+        }
+      }
+    },
+    "circulationSpine": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "mask", "startIds", "endpointIds"],
+      "properties": {
+        "id": { "$ref": "#/definitions/stableId" },
+        "mask": { "$ref": "https://manytowns.local/schemas/mapgen/cell-mask-v1.json" },
+        "startIds": { "$ref": "#/definitions/stableIdArray" },
+        "endpointIds": { "$ref": "#/definitions/stableIdArray" }
+      }
+    },
+    "furnishingSupport": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "sourcePlacementId", "side", "wallMask", "mountRow"],
+      "properties": {
+        "id": { "$ref": "#/definitions/stableId" },
+        "sourcePlacementId": { "$ref": "#/definitions/stableId" },
+        "sourceComponentId": { "const": "shell-partitions" },
+        "side": { "const": "north" },
+        "wallMask": { "$ref": "https://manytowns.local/schemas/mapgen/cell-mask-v1.json" },
+        "mountRow": { "$ref": "#/definitions/nonNegativeInteger" }
+      }
+    },
+    "furnishingPlacement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "propKey",
+        "x",
+        "yBase",
+        "anchor",
+        "hostPlacementId",
+        "collisionMask",
+        "visualMask"
+      ],
+      "properties": {
+        "id": { "$ref": "#/definitions/stableId" },
+        "propKey": {
+          "$ref": "https://manytowns.local/schemas/mapgen/room-spec-v1.json#/definitions/propKey"
+        },
+        "x": { "$ref": "#/definitions/safeInteger" },
+        "yBase": { "$ref": "#/definitions/safeInteger" },
+        "anchor": {
+          "enum": [
+            "against-wall",
+            "wall-mount",
+            "on-surface",
+            "floor-decal",
+            "freestanding",
+            "corner"
+          ]
+        },
+        "hostPlacementId": {
+          "anyOf": [{ "$ref": "#/definitions/stableId" }, { "type": "null" }]
+        },
+        "collisionMask": {
+          "$ref": "https://manytowns.local/schemas/mapgen/cell-mask-v1.json"
+        },
+        "visualMask": {
+          "$ref": "https://manytowns.local/schemas/mapgen/cell-mask-v1.json"
+        }
+      }
+    },
+    "furnishingSkipped": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["key", "reason"],
+      "properties": {
+        "key": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 400,
+          "pattern": "^(?!\\s)(?!.*[\\u0000-\\u001f\\u007f]).*\\S$|^[^\\s\\u0000-\\u001f\\u007f]$"
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000,
+          "pattern": "^(?!\\s)(?!.*[\\u0000-\\u001f\\u007f]).*\\S$|^[^\\s\\u0000-\\u001f\\u007f]$"
+        }
+      }
+    },
+    "furnishingZone": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "planningOrder",
+        "rect",
+        "navigationDomain",
+        "function",
+        "density",
+        "seed",
+        "overrides",
+        "supports",
+        "placements",
+        "skipped",
+        "collisionMask",
+        "visualMask"
+      ],
+      "properties": {
+        "id": { "$ref": "#/definitions/stableId" },
+        "planningOrder": { "$ref": "#/definitions/nonNegativeInteger" },
+        "rect": { "$ref": "#/definitions/tileRect" },
+        "navigationDomain": { "$ref": "#/definitions/tileRect" },
+        "function": {
+          "enum": ["bedroom", "kitchen", "study", "workshop", "parlor", "social"]
+        },
+        "density": { "enum": ["sparse", "normal", "dense"] },
+        "seed": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 400,
+          "pattern": "^(?!\\s)(?!.*[\\u0000-\\u001f\\u007f]).*\\S$|^[^\\s\\u0000-\\u001f\\u007f]$"
+        },
+        "wallProjectionMode": { "const": "curated-overlap-v1" },
+        "overrides": {
+          "$ref": "https://manytowns.local/schemas/mapgen/room-spec-v1.json#/definitions/furnishingOverrides"
+        },
+        "supports": {
+          "type": "array",
+          "maxItems": 10000,
+          "items": { "$ref": "#/definitions/furnishingSupport" }
+        },
+        "placements": {
+          "type": "array",
+          "maxItems": 10000,
+          "items": { "$ref": "#/definitions/furnishingPlacement" }
+        },
+        "skipped": {
+          "type": "array",
+          "maxItems": 10000,
+          "items": { "$ref": "#/definitions/furnishingSkipped" }
+        },
+        "collisionMask": {
+          "$ref": "https://manytowns.local/schemas/mapgen/cell-mask-v1.json"
+        },
+        "visualMask": {
+          "$ref": "https://manytowns.local/schemas/mapgen/cell-mask-v1.json"
+        }
+      }
+    },
+    "materializedSitePropPlacement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "clusterId",
+        "id",
+        "propKey",
+        "dx",
+        "dy",
+        "x",
+        "yBase",
+        "collisionMask",
+        "visualMask"
+      ],
+      "properties": {
+        "kind": { "const": "materialized-site-prop-placement-v1" },
+        "clusterId": { "$ref": "#/definitions/stableId" },
+        "id": { "$ref": "#/definitions/stableId" },
+        "propKey": {
+          "$ref": "https://manytowns.local/schemas/mapgen/room-spec-v1.json#/definitions/propKey"
+        },
+        "dx": { "$ref": "#/definitions/safeInteger" },
+        "dy": { "$ref": "#/definitions/safeInteger" },
+        "x": { "$ref": "#/definitions/safeInteger" },
+        "yBase": { "$ref": "#/definitions/safeInteger" },
+        "collisionMask": {
+          "$ref": "https://manytowns.local/schemas/mapgen/cell-mask-v1.json"
+        },
+        "visualMask": {
+          "$ref": "https://manytowns.local/schemas/mapgen/cell-mask-v1.json"
+        }
+      }
+    },
+    "materializedStructuralPlacementSitePropAnchor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "placement",
+        "point",
+        "maximumDistanceTiles",
+        "authorityMask"
+      ],
+      "properties": {
+        "kind": { "const": "structural-placement-proximity-v1" },
+        "placement": {
+          "$ref": "https://manytowns.local/schemas/mapgen/room-spec-v1.json#/definitions/placementRef"
+        },
+        "point": {
+          "$ref": "https://manytowns.local/schemas/mapgen/room-spec-v1.json#/definitions/tilePoint"
+        },
+        "maximumDistanceTiles": { "const": 5 },
+        "authorityMask": {
+          "$ref": "https://manytowns.local/schemas/mapgen/cell-mask-v1.json"
+        }
+      }
+    },
+    "materializedStructuralWallSitePropAnchor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "placement",
+        "sourceComponentId",
+        "point",
+        "maximumDistanceTiles",
+        "authorityMask"
+      ],
+      "properties": {
+        "kind": { "const": "structural-wall-render-v1" },
+        "placement": {
+          "$ref": "https://manytowns.local/schemas/mapgen/room-spec-v1.json#/definitions/placementRef"
+        },
+        "sourceComponentId": { "const": "wall" },
+        "point": {
+          "$ref": "https://manytowns.local/schemas/mapgen/room-spec-v1.json#/definitions/tilePoint"
+        },
+        "maximumDistanceTiles": { "const": 5 },
+        "authorityMask": {
+          "$ref": "https://manytowns.local/schemas/mapgen/cell-mask-v1.json"
+        }
+      }
+    },
+    "materializedPlacementPortSitePropAnchor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "placement",
+        "localPortId",
+        "part",
+        "point",
+        "maximumDistanceTiles",
+        "authorityMask"
+      ],
+      "properties": {
+        "kind": { "const": "placement-port-proximity-v1" },
+        "placement": {
+          "$ref": "https://manytowns.local/schemas/mapgen/room-spec-v1.json#/definitions/placementRef"
+        },
+        "localPortId": { "$ref": "#/definitions/stableId" },
+        "part": { "enum": ["threshold", "approach"] },
+        "point": {
+          "$ref": "https://manytowns.local/schemas/mapgen/room-spec-v1.json#/definitions/tilePoint"
+        },
+        "maximumDistanceTiles": { "const": 5 },
+        "authorityMask": {
+          "$ref": "https://manytowns.local/schemas/mapgen/cell-mask-v1.json"
+        }
+      }
+    },
+    "materializedHydrologyEdgeSitePropAnchor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "hydrologyId", "point", "maximumDistanceTiles", "authorityMask"],
+      "properties": {
+        "kind": { "const": "hydrology-edge-v1" },
+        "hydrologyId": { "$ref": "#/definitions/stableId" },
+        "point": {
+          "$ref": "https://manytowns.local/schemas/mapgen/room-spec-v1.json#/definitions/tilePoint"
+        },
+        "maximumDistanceTiles": { "const": 5 },
+        "authorityMask": {
+          "$ref": "https://manytowns.local/schemas/mapgen/cell-mask-v1.json"
+        }
+      }
+    },
+    "materializedElevationEdgeSitePropAnchor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "elevationId", "point", "maximumDistanceTiles", "authorityMask"],
+      "properties": {
+        "kind": { "const": "elevation-edge-v1" },
+        "elevationId": { "$ref": "#/definitions/stableId" },
+        "point": {
+          "$ref": "https://manytowns.local/schemas/mapgen/room-spec-v1.json#/definitions/tilePoint"
+        },
+        "maximumDistanceTiles": { "const": 5 },
+        "authorityMask": {
+          "$ref": "https://manytowns.local/schemas/mapgen/cell-mask-v1.json"
+        }
+      }
+    },
+    "materializedSitePropClusterAnchor": {
+      "oneOf": [
+        { "$ref": "#/definitions/materializedStructuralPlacementSitePropAnchor" },
+        { "$ref": "#/definitions/materializedStructuralWallSitePropAnchor" },
+        { "$ref": "#/definitions/materializedPlacementPortSitePropAnchor" },
+        { "$ref": "#/definitions/materializedHydrologyEdgeSitePropAnchor" },
+        { "$ref": "#/definitions/materializedElevationEdgeSitePropAnchor" }
+      ]
+    },
+    "materializedAnchoredSitePropCluster": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "id",
+        "anchor",
+        "placements",
+        "collisionMask",
+        "visualMask"
+      ],
+      "properties": {
+        "kind": { "const": "materialized-anchored-site-prop-cluster-v1" },
+        "id": { "$ref": "#/definitions/stableId" },
+        "anchor": { "$ref": "#/definitions/materializedSitePropClusterAnchor" },
+        "placements": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 10000,
+          "items": { "$ref": "#/definitions/materializedSitePropPlacement" }
+        },
+        "collisionMask": {
+          "$ref": "https://manytowns.local/schemas/mapgen/cell-mask-v1.json"
+        },
+        "visualMask": {
+          "$ref": "https://manytowns.local/schemas/mapgen/cell-mask-v1.json"
+        }
+      }
+    },
+    "spatial": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["occupancy", "collision", "clearance", "visualOccupancy"],
+      "properties": {
+        "occupancy": { "$ref": "https://manytowns.local/schemas/mapgen/cell-mask-v1.json" },
+        "collision": { "$ref": "https://manytowns.local/schemas/mapgen/cell-mask-v1.json" },
+        "clearance": { "$ref": "https://manytowns.local/schemas/mapgen/cell-mask-v1.json" },
+        "visualOccupancy": {
+          "$ref": "https://manytowns.local/schemas/mapgen/cell-mask-v1.json"
+        }
+      }
+    },
+    "waterSurfacePatch": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "band", "materialFamilyId", "geometry", "priority", "renderMask"],
+      "properties": {
+        "id": { "$ref": "#/definitions/stableId" },
+        "band": { "const": "water" },
+        "materialFamilyId": { "$ref": "#/definitions/stableId" },
+        "geometry": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "vertices"],
+          "properties": {
+            "kind": { "const": "corner-vertex-mask" },
+            "vertices": {
+              "$ref": "https://manytowns.local/schemas/mapgen/room-spec-v1.json#/definitions/cornerVertexMask"
+            }
+          }
+        },
+        "priority": { "$ref": "#/definitions/safeInteger" },
+        "renderMask": {
+          "$ref": "https://manytowns.local/schemas/mapgen/cell-mask-v1.json"
+        }
+      }
+    },
+    "materializedImpassableWaterBody": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "id",
+        "waterMask",
+        "materialFamilyId",
+        "priority",
+        "collisionMask",
+        "surfacePatch"
+      ],
+      "properties": {
+        "kind": { "const": "materialized-impassable-water-body-v1" },
+        "id": { "$ref": "#/definitions/waterBodyId" },
+        "waterMask": {
+          "$ref": "https://manytowns.local/schemas/mapgen/cell-mask-v1.json"
+        },
+        "materialFamilyId": { "$ref": "#/definitions/stableId" },
+        "priority": { "$ref": "#/definitions/safeInteger" },
+        "collisionMask": {
+          "$ref": "https://manytowns.local/schemas/mapgen/cell-mask-v1.json"
+        },
+        "surfacePatch": { "$ref": "#/definitions/waterSurfacePatch" }
+      }
+    },
+    "cliffSurfacePatch": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "band", "materialFamilyId", "geometry", "priority", "renderMask"],
+      "properties": {
+        "id": { "$ref": "#/definitions/stableId" },
+        "band": { "const": "paths" },
+        "materialFamilyId": { "$ref": "#/definitions/stableId" },
+        "geometry": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "vertices"],
+          "properties": {
+            "kind": { "const": "corner-vertex-mask" },
+            "vertices": {
+              "$ref": "https://manytowns.local/schemas/mapgen/room-spec-v1.json#/definitions/cornerVertexMask"
+            }
+          }
+        },
+        "priority": { "$ref": "#/definitions/safeInteger" },
+        "renderMask": {
+          "$ref": "https://manytowns.local/schemas/mapgen/cell-mask-v1.json"
+        }
+      }
+    },
+    "materializedSouthFacingCliffFaceProjection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "placement", "rowCount", "mask"],
+      "properties": {
+        "kind": { "const": "south-facing-cliff-v1" },
+        "placement": { "const": "in-band" },
+        "rowCount": { "type": "integer", "minimum": 2, "maximum": 16 },
+        "mask": {
+          "$ref": "https://manytowns.local/schemas/mapgen/cell-mask-v1.json"
+        }
+      }
+    },
+    "materializedSouthHangingCliffFaceProjection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "placement",
+        "rowCount",
+        "topMask",
+        "northRimMask",
+        "sideEdgeMask",
+        "mask"
+      ],
+      "properties": {
+        "kind": { "const": "south-hanging-cliff-v2" },
+        "placement": { "const": "below-top" },
+        "rowCount": { "type": "integer", "minimum": 2, "maximum": 16 },
+        "topMask": {
+          "$ref": "https://manytowns.local/schemas/mapgen/cell-mask-v1.json"
+        },
+        "northRimMask": {
+          "$ref": "https://manytowns.local/schemas/mapgen/cell-mask-v1.json"
+        },
+        "sideEdgeMask": {
+          "$ref": "https://manytowns.local/schemas/mapgen/cell-mask-v1.json"
+        },
+        "mask": {
+          "$ref": "https://manytowns.local/schemas/mapgen/cell-mask-v1.json"
+        }
+      }
+    },
+    "materializedCliffFaceProjection": {
+      "oneOf": [
+        { "$ref": "#/definitions/materializedSouthFacingCliffFaceProjection" },
+        { "$ref": "#/definitions/materializedSouthHangingCliffFaceProjection" }
+      ]
+    },
+    "materializedImpassableCliffMass": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "id",
+        "cliffMask",
+        "materialFamilyId",
+        "priority",
+        "collisionMask",
+        "surfacePatch"
+      ],
+      "properties": {
+        "kind": { "const": "materialized-impassable-cliff-mass-v1" },
+        "id": { "$ref": "#/definitions/cliffMassId" },
+        "cliffMask": {
+          "$ref": "https://manytowns.local/schemas/mapgen/cell-mask-v1.json"
+        },
+        "materialFamilyId": { "$ref": "#/definitions/stableId" },
+        "priority": { "$ref": "#/definitions/safeInteger" },
+        "collisionMask": {
+          "$ref": "https://manytowns.local/schemas/mapgen/cell-mask-v1.json"
+        },
+        "surfacePatch": { "$ref": "#/definitions/cliffSurfacePatch" },
+        "faceProjection": {
+          "$ref": "#/definitions/materializedCliffFaceProjection"
+        }
+      }
+    },
+    "materializedGroundRoute": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "id",
+        "fromEndpointId",
+        "toEndpointId",
+        "widthTiles",
+        "materialFamilyId",
+        "priority",
+        "routeMask",
+        "surfacePatch"
+      ],
+      "properties": {
+        "kind": { "const": "materialized-ground-route-v1" },
+        "id": { "$ref": "#/definitions/groundRouteId" },
+        "fromEndpointId": { "$ref": "#/definitions/stableId" },
+        "toEndpointId": { "$ref": "#/definitions/stableId" },
+        "widthTiles": { "type": "integer", "minimum": 1, "maximum": 16 },
+        "materialFamilyId": { "$ref": "#/definitions/stableId" },
+        "priority": { "$ref": "#/definitions/safeInteger" },
+        "routeMask": { "$ref": "https://manytowns.local/schemas/mapgen/cell-mask-v1.json" },
+        "surfacePatch": {
+          "$ref": "https://manytowns.local/schemas/mapgen/room-spec-v1.json#/definitions/groundSurfacePatch"
+        }
+      }
+    },
+    "materializedStructureFoundation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "id",
+        "sourcePlacementId",
+        "sourceRouteId",
+        "materialFamilyId",
+        "priority",
+        "foundationMask",
+        "routeConnectionMask",
+        "surfacePatch"
+      ],
+      "properties": {
+        "kind": { "const": "materialized-structure-foundation-v1" },
+        "id": { "$ref": "#/definitions/foundationId" },
+        "sourcePlacementId": { "$ref": "#/definitions/stableId" },
+        "sourceRouteId": { "$ref": "#/definitions/stableId" },
+        "materialFamilyId": { "$ref": "#/definitions/stableId" },
+        "priority": { "$ref": "#/definitions/safeInteger" },
+        "foundationMask": {
+          "$ref": "https://manytowns.local/schemas/mapgen/cell-mask-v1.json"
+        },
+        "routeConnectionMask": {
+          "$ref": "https://manytowns.local/schemas/mapgen/cell-mask-v1.json"
+        },
+        "surfacePatch": {
+          "$ref": "https://manytowns.local/schemas/mapgen/room-spec-v1.json#/definitions/groundSurfacePatch"
+        }
+      }
+    },
+    "deferredEmpty": {
+      "type": "array",
+      "maxItems": 0,
+      "items": false
+    }
+  }
+}

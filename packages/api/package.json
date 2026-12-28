@@ -1,0 +1,37 @@
+{
+  "name": "@manytowns/api",
+  "version": "0.1.7",
+  "private": true,
+  "type": "module",
+  "description": "Platform API \u2014 system-of-record service: what the game server asks, and the pages of players and staff.",
+  "scripts": {
+    "build": "tsc --noEmit",
+    "lint": "tsc --noEmit",
+    "start:maps": "tsx src/map-store/main.ts",
+    "npc:clear-failures": "tsx src/npc-clear-failures-cli.ts",
+    "prop-taxonomy": "tsx src/asset-registry/prop-taxonomy-cli.ts",
+    "preview:pages": "tsx tools/render-manager-pages.ts",
+    "room-manifest:activate": "tsx src/registry/manifest-activation-cli.ts",
+    "gen:material-swatches": "tsx ../wa-maps/tools/generate-material-swatches.ts",
+    "check:material-swatches": "tsx ../wa-maps/tools/generate-material-swatches.ts --check",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@manytowns/db": "workspace:*",
+    "@manytowns/wa-maps": "workspace:*",
+    "esbuild": "^0.28.2",
+    "fastify": "^5.12.10",
+    "pdfjs-dist": "6.5.438",
+    "sharp": "0.35.6"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "@types/pg": "^8.23.1",
+    "drizzle-orm": "^0.45.4",
+    "graphql": "^17.1.0",
+    "pg": "^8.23.1",
+    "tsx": "^4.23.16",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
+  }
+}

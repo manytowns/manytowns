@@ -1,0 +1,2368 @@
+{
+  "entries": [
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "feature-end",
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "flora"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "conifer",
+            "tree",
+            "vegetation"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "soil"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "exterior",
+            "wilderness",
+            "woodland"
+          ]
+        }
+      },
+      "id": "review-conifers-r00c00-001-s02",
+      "rect": [
+        68,
+        8,
+        159,
+        96
+      ],
+      "selectionSha256": "162d53c3311888f8dbee7939eb6e33da1c6b2184133262836e3d9a3c4ee527bc"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "feature-end",
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "flora"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "conifer",
+            "tree",
+            "vegetation"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "soil"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "exterior",
+            "wilderness",
+            "woodland"
+          ]
+        }
+      },
+      "id": "review-conifers-r00c00-001-s04",
+      "rect": [
+        195,
+        15,
+        224,
+        61
+      ],
+      "selectionSha256": "fc9745d45915257cd76aebb9b7a7fac78db0f0ad18ce084833f1166dc752ed06"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "feature-end",
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "flora"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "conifer",
+            "tree",
+            "vegetation"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "soil"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "exterior",
+            "wilderness",
+            "woodland"
+          ]
+        }
+      },
+      "id": "review-conifers-r00c00-001-s05",
+      "rect": [
+        4,
+        96,
+        92,
+        222
+      ],
+      "selectionSha256": "61ac1c3bad3dc6db62524d24578ea59237fd4d085640a4387b3d6ae122159cbd"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "feature-end",
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "flora"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "conifer",
+            "tree",
+            "vegetation"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "soil"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "exterior",
+            "wilderness",
+            "woodland"
+          ]
+        }
+      },
+      "id": "review-conifers-r00c00-001-s06-s01",
+      "rect": [
+        104,
+        96,
+        150,
+        192
+      ],
+      "selectionSha256": "007a9b759f2eca8b64c0fc07b25b50b2f1b4bc915c25fb6ca6217521e0755ae3"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "feature-end",
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "flora"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "conifer",
+            "tree",
+            "vegetation"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "snow",
+            "soil"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "exterior",
+            "wilderness",
+            "winter"
+          ]
+        }
+      },
+      "id": "review-conifers-r00c00-001-s08",
+      "rect": [
+        68,
+        232,
+        159,
+        320
+      ],
+      "selectionSha256": "c1de54113fd7ad191cf8eb665f2e7495b15b117030ca1a5144b8e01c3c5c2635"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "feature-end",
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "flora"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "conifer",
+            "tree",
+            "vegetation"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "snow",
+            "soil"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "exterior",
+            "wilderness",
+            "winter"
+          ]
+        }
+      },
+      "id": "review-conifers-r00c00-001-s09-s01",
+      "rect": [
+        159,
+        239,
+        195,
+        285
+      ],
+      "selectionSha256": "d4959ab9f8e01713003987ae590d65a2073839cdb06ec5126fdb9e751bf0a891"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "feature-end",
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "flora"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "conifer",
+            "tree",
+            "vegetation"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "snow",
+            "soil"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "exterior",
+            "wilderness",
+            "winter"
+          ]
+        }
+      },
+      "id": "review-conifers-r00c00-001-s10",
+      "rect": [
+        195,
+        239,
+        224,
+        285
+      ],
+      "selectionSha256": "7f77aeab8a46902a17a87e91242dee1c7a9790f75b936e20342c76003a63bd56"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "feature-end",
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "flora"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "conifer",
+            "tree",
+            "vegetation"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "snow",
+            "soil"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "exterior",
+            "wilderness",
+            "winter"
+          ]
+        }
+      },
+      "id": "review-conifers-r00c00-001-s11",
+      "rect": [
+        4,
+        320,
+        92,
+        446
+      ],
+      "selectionSha256": "175fad1b8a1ff9616310cdbae0ced1d09a8f2b18ff50c8d56bc58f00c456e06a"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "feature-end",
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "flora"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "conifer",
+            "tree",
+            "vegetation"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "snow",
+            "soil"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "exterior",
+            "wilderness",
+            "winter"
+          ]
+        }
+      },
+      "id": "review-conifers-r00c00-001-s12-s01",
+      "rect": [
+        104,
+        320,
+        150,
+        416
+      ],
+      "selectionSha256": "7913bf074653ca1ae1913bd1f8aba6138aa08d4a2763974e3870867c6ed829c6"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "feature-end",
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "flora"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "conifer",
+            "tree",
+            "vegetation"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "soil"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "exterior",
+            "wilderness",
+            "woodland"
+          ]
+        }
+      },
+      "id": "review-conifers-r00c07-006",
+      "rect": [
+        224,
+        8,
+        288,
+        157
+      ],
+      "selectionSha256": "3b55a2e8b41d666c31a8cbb1cb3676e04dde5cb3170cd12bb0edbb12dfc8a42c"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "feature-end",
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "flora"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "conifer",
+            "tree",
+            "vegetation"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "soil"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "exterior",
+            "wilderness",
+            "woodland"
+          ]
+        }
+      },
+      "id": "review-conifers-r00c09-005",
+      "rect": [
+        302,
+        3,
+        376,
+        157
+      ],
+      "selectionSha256": "93df4433334980f86a9da8f9e6e872a7dfb8892acbb4ae8448f1d0738a66813e"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "feature-end",
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "flora"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "conifer",
+            "tree",
+            "vegetation"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "soil"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "exterior",
+            "wilderness",
+            "woodland"
+          ]
+        }
+      },
+      "id": "review-conifers-r00c12-002-s01",
+      "rect": [
+        391,
+        1,
+        473,
+        159
+      ],
+      "selectionSha256": "1161a0f00f319a9782b96a556ee456547f9d26bf5c6d4f09810bf949ef9cfb10"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "feature-end",
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "flora"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "conifer",
+            "tree",
+            "vegetation"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "soil"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "exterior",
+            "wilderness",
+            "woodland"
+          ]
+        }
+      },
+      "id": "review-conifers-r00c12-002-s02",
+      "rect": [
+        422,
+        160,
+        440,
+        191
+      ],
+      "selectionSha256": "013b1d4dee66e28df72f73d158bd78b3f4ed67e34ea56fa29c6984fa383ebc40"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "feature-end",
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "flora"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "conifer",
+            "tree",
+            "vegetation"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "soil"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "exterior",
+            "wilderness",
+            "woodland"
+          ]
+        }
+      },
+      "id": "review-conifers-r00c15-003",
+      "rect": [
+        487,
+        2,
+        561,
+        160
+      ],
+      "selectionSha256": "a07f489a6c9bed276830b99c7e6d97325b8c03c70969db45f45a2b266002a544"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "feature-end",
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "flora"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "conifer",
+            "tree",
+            "vegetation"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "soil"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "exterior",
+            "wilderness",
+            "woodland"
+          ]
+        }
+      },
+      "id": "review-conifers-r00c18-007",
+      "rect": [
+        580,
+        11,
+        636,
+        89
+      ],
+      "selectionSha256": "f55e2f8a5be7a22903239c185b906b6dbdba6a57c5d9e984289423732217c3f5"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "feature-end",
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "flora"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "conifer",
+            "tree",
+            "vegetation"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "soil"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "exterior",
+            "wilderness",
+            "woodland"
+          ]
+        }
+      },
+      "id": "review-conifers-r00c20-004",
+      "rect": [
+        641,
+        2,
+        768,
+        217
+      ],
+      "selectionSha256": "b23a88e49188bfde66acc3a210a92d1d4e366ef1f72654a6d66c12dc13fb03c4"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "feature-end",
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "flora"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "conifer",
+            "tree",
+            "vegetation"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "soil"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "exterior",
+            "wilderness",
+            "woodland"
+          ]
+        }
+      },
+      "id": "review-conifers-r02c06-008",
+      "rect": [
+        199,
+        69,
+        216,
+        95
+      ],
+      "selectionSha256": "f0577c8cec80f32ac218799641e704d9f09490921f9014cb4253efbbdff064b1"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "feature-end",
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "flora"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "conifer",
+            "tree",
+            "vegetation"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "soil"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "exterior",
+            "wilderness",
+            "woodland"
+          ]
+        }
+      },
+      "id": "review-conifers-r03c05-009-s01",
+      "rect": [
+        162,
+        96,
+        222,
+        191
+      ],
+      "selectionSha256": "5bebfa2bfeb8fc64598bf30ba75058e1cf503bdd80cde272f69d2c50d94abb4c"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "feature-end",
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "flora"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "conifer",
+            "tree",
+            "vegetation"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "soil"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "exterior",
+            "wilderness",
+            "woodland"
+          ]
+        }
+      },
+      "id": "review-conifers-r03c18-010",
+      "rect": [
+        590,
+        101,
+        628,
+        181
+      ],
+      "selectionSha256": "e8f7f44c051970842edd8590f7a4f1dc11dc3029f416324f214027661d94c0a0"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "feature-end",
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "flora"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "conifer",
+            "tree",
+            "vegetation"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "soil"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "exterior",
+            "wilderness",
+            "woodland"
+          ]
+        }
+      },
+      "id": "review-conifers-r05c07-011",
+      "rect": [
+        240,
+        160,
+        276,
+        224
+      ],
+      "selectionSha256": "86db57b8686b9494ad4e0479c8328b5519d80885f7b34bcdeb057771ed465e22"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "feature-end",
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "flora"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "conifer",
+            "tree",
+            "vegetation"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "soil"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "exterior",
+            "wilderness",
+            "woodland"
+          ]
+        }
+      },
+      "id": "review-conifers-r05c09-012-s01",
+      "rect": [
+        288,
+        162,
+        320,
+        222
+      ],
+      "selectionSha256": "3a77ac188398fda81f07fba13704775137fb10141db85470357188341222426d"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "feature-end",
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "flora"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "conifer",
+            "tree",
+            "vegetation"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "soil"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "exterior",
+            "wilderness",
+            "woodland"
+          ]
+        }
+      },
+      "id": "review-conifers-r05c09-012-s02",
+      "rect": [
+        321,
+        163,
+        351,
+        222
+      ],
+      "selectionSha256": "abd4d366438ede14881e77a04e180269d4bc4d61e8bc027f4eb36ea83a948185"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "feature-end",
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "flora"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "conifer",
+            "tree",
+            "vegetation"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "soil"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "exterior",
+            "wilderness",
+            "woodland"
+          ]
+        }
+      },
+      "id": "review-conifers-r05c11-013",
+      "rect": [
+        353,
+        170,
+        383,
+        212
+      ],
+      "selectionSha256": "7be3a0a53fe8e7f2ee3d0c3b5ad60d0215d9f495c8d77996a09cf10489f8a56b"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "feature-end",
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "flora"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "conifer",
+            "tree",
+            "vegetation"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "soil"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "exterior",
+            "wilderness",
+            "woodland"
+          ]
+        }
+      },
+      "id": "review-conifers-r05c12-014",
+      "rect": [
+        389,
+        170,
+        410,
+        214
+      ],
+      "selectionSha256": "c0f2e945e674657b5dd1a5ec9ca48eb9736a2b78e49f8d8e53ed45342f809ef2"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "feature-end",
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "flora"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "conifer",
+            "tree",
+            "vegetation"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "snow",
+            "soil"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "exterior",
+            "wilderness",
+            "winter"
+          ]
+        }
+      },
+      "id": "review-conifers-r07c07-019",
+      "rect": [
+        224,
+        232,
+        288,
+        381
+      ],
+      "selectionSha256": "a29a1006b9a7fccb2c3ca5829d000da3882a8bcd193643bf22c94d33a3ccdf75"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "feature-end",
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "flora"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "conifer",
+            "tree",
+            "vegetation"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "snow",
+            "soil"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "exterior",
+            "wilderness",
+            "winter"
+          ]
+        }
+      },
+      "id": "review-conifers-r07c09-018",
+      "rect": [
+        297,
+        228,
+        371,
+        382
+      ],
+      "selectionSha256": "e9e863b261ace648e9bdef48a889a7c8c2ba7c789ec80c7252dfe54430717388"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "feature-end",
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "flora"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "conifer",
+            "tree",
+            "vegetation"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "snow",
+            "soil"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "exterior",
+            "wilderness",
+            "winter"
+          ]
+        }
+      },
+      "id": "review-conifers-r07c12-015-s01",
+      "rect": [
+        391,
+        225,
+        473,
+        383
+      ],
+      "selectionSha256": "971dc7250fb7df2828e03d3db70e9cdb9ec38b8abe9c9ac48a9ff8c0daa95f1f"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "feature-end",
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "flora"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "conifer",
+            "tree",
+            "vegetation"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "snow",
+            "soil"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "exterior",
+            "wilderness",
+            "winter"
+          ]
+        }
+      },
+      "id": "review-conifers-r07c12-015-s02",
+      "rect": [
+        422,
+        384,
+        440,
+        415
+      ],
+      "selectionSha256": "ab640dc1c40e82415bb053b3a3893e82a518fd20f25b6f1c95fddf9e93317489"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "feature-end",
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "flora"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "conifer",
+            "tree",
+            "vegetation"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "snow",
+            "soil"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "exterior",
+            "wilderness",
+            "winter"
+          ]
+        }
+      },
+      "id": "review-conifers-r07c15-016",
+      "rect": [
+        487,
+        226,
+        561,
+        384
+      ],
+      "selectionSha256": "86b2ab3478393202c6d2eba9955dfb52caebd3795d3f32cbcca8cf2319cc1614"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "feature-end",
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "flora"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "conifer",
+            "tree",
+            "vegetation"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "snow",
+            "soil"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "exterior",
+            "wilderness",
+            "winter"
+          ]
+        }
+      },
+      "id": "review-conifers-r07c18-020",
+      "rect": [
+        580,
+        235,
+        636,
+        313
+      ],
+      "selectionSha256": "0d307663f9978348f25bf059a643cba34323eda815ed6ae65df7bb4f7aeda4c2"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "feature-end",
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "flora"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "conifer",
+            "tree",
+            "vegetation"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "snow",
+            "soil"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "exterior",
+            "wilderness",
+            "winter"
+          ]
+        }
+      },
+      "id": "review-conifers-r07c20-017",
+      "rect": [
+        641,
+        226,
+        768,
+        441
+      ],
+      "selectionSha256": "f139f314f62c0e76ff21a8aca5d82ba0a233a0eaadd180003d87126e6eb1a181"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "feature-end",
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "flora"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "conifer",
+            "tree",
+            "vegetation"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "snow",
+            "soil"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "exterior",
+            "wilderness",
+            "winter"
+          ]
+        }
+      },
+      "id": "review-conifers-r09c06-021",
+      "rect": [
+        199,
+        293,
+        216,
+        319
+      ],
+      "selectionSha256": "26ad5666966cd12c203765745714100e3222dc160c6e28b1109abe7881f5cbc3"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "feature-end",
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "flora"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "conifer",
+            "tree",
+            "vegetation"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "snow",
+            "soil"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "exterior",
+            "wilderness",
+            "winter"
+          ]
+        }
+      },
+      "id": "review-conifers-r10c05-022-s01",
+      "rect": [
+        162,
+        320,
+        222,
+        415
+      ],
+      "selectionSha256": "1d555a4021f1fd78bed3f0f963a191af45774c8c8130681fa086974cdb4e5a28"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "feature-end",
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "flora"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "conifer",
+            "tree",
+            "vegetation"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "snow",
+            "soil"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "exterior",
+            "wilderness",
+            "winter"
+          ]
+        }
+      },
+      "id": "review-conifers-r10c18-023",
+      "rect": [
+        590,
+        325,
+        628,
+        405
+      ],
+      "selectionSha256": "d30e40ff4463c737fe53d2f2f8e737fec33b30a8c989d57c229697449530670c"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "feature-end",
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "flora"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "conifer",
+            "tree",
+            "vegetation"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "snow",
+            "soil"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "exterior",
+            "wilderness",
+            "winter"
+          ]
+        }
+      },
+      "id": "review-conifers-r12c07-024",
+      "rect": [
+        240,
+        384,
+        276,
+        448
+      ],
+      "selectionSha256": "1fc7242478a26af139537ddb195b6b64e3431465063f9d7686dd380bf2bdc81d"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "feature-end",
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "flora"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "conifer",
+            "tree",
+            "vegetation"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "snow",
+            "soil"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "exterior",
+            "wilderness",
+            "winter"
+          ]
+        }
+      },
+      "id": "review-conifers-r12c09-025-s01",
+      "rect": [
+        288,
+        386,
+        320,
+        446
+      ],
+      "selectionSha256": "04ee92d6ce18b4e58c17256b836ac47e0b2f5231cdff3e762b92869533209bce"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "feature-end",
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "flora"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "conifer",
+            "tree",
+            "vegetation"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "snow",
+            "soil"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "exterior",
+            "wilderness",
+            "winter"
+          ]
+        }
+      },
+      "id": "review-conifers-r12c09-025-s02",
+      "rect": [
+        321,
+        387,
+        351,
+        446
+      ],
+      "selectionSha256": "2d9552a4b2ec0287937f145e53abf8af5abdd1b9cd8e4cff1f47e4e3a18c9f23"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "feature-end",
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "flora"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "conifer",
+            "tree",
+            "vegetation"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "snow",
+            "soil"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "exterior",
+            "wilderness",
+            "winter"
+          ]
+        }
+      },
+      "id": "review-conifers-r12c11-026",
+      "rect": [
+        353,
+        394,
+        383,
+        436
+      ],
+      "selectionSha256": "ea0bdc7dfe3afac75bf524bc906dc6324ec2f1c9e62b1c45146ac84b03704497"
+    },
+    {
+      "fields": {
+        "placementAnchors": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "feature-end",
+            "freestanding"
+          ]
+        },
+        "prefabClass": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": "flora"
+        },
+        "semanticRoles": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "conifer",
+            "tree",
+            "vegetation"
+          ]
+        },
+        "terrainTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "snow",
+            "soil"
+          ]
+        },
+        "zoneTags": {
+          "confidence": "high",
+          "evidence": [
+            "owner-accepted-review"
+          ],
+          "value": [
+            "exterior",
+            "wilderness",
+            "winter"
+          ]
+        }
+      },
+      "id": "review-conifers-r12c12-027",
+      "rect": [
+        389,
+        394,
+        410,
+        438
+      ],
+      "selectionSha256": "67c363a3db1692376dba1964ff993d1c84c8616ebc84809d6eaa589c1d2ab9a0"
+    }
+  ],
+  "generatedBy": "tools/seed_prop_semantics.py",
+  "schemaVersion": "prop-source-semantics@1",
+  "source": "conifers",
+  "sourceSha256": "e53f2b6e1bcab1bec991cac93a10a60d272dc3d0e6c3ec7a85772bf31cc5fcd4"
+}

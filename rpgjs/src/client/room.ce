@@ -1,0 +1,18 @@
+<Container>
+  <Container />
+  <EventLayerComponent pixiChildren={standing} />
+</Container>
+
+<script>
+  import { EventLayerComponent } from "@rpgjs/client";
+  import { mount } from "canvasengine";
+  import { zoomIn } from "./screen";
+
+  const { data } = defineProps();
+  const { ground, standing } = data();
+
+  mount((element) => {
+    element.componentInstance.addChildAt(ground, 0);
+    return zoomIn(element.componentInstance);
+  });
+</script>

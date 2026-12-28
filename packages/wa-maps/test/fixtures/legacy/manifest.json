@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "mapgen-fixture-manifest@1",
+  "sourceCommitSha": "c05e062b77891ab98dc74172baa006d2fb9d4522",
+  "fixtures": [
+    {
+      "id": "registry/legacy-empty-modules",
+      "purpose": "Executable compatibility record for the current legacy hub placement conflict",
+      "rollout": {
+        "schemaVersion": "rollout-flags@1",
+        "includeLegacyRooms": true,
+        "includeDevelopmentBlockout": false,
+        "shelterProvider": "legacy-oracle",
+        "registryAuthority": "legacy-build-all-rooms",
+        "publicationStrategy": "legacy-direct-upload"
+      },
+      "modules": [],
+      "developmentBlockout": null,
+      "expectedBuildOutcome": {
+        "kind": "expected-failure",
+        "stage": "room-construction",
+        "roomId": "hub/settlement",
+        "code": "legacy.room-placement-conflict",
+        "exactFailureGolden": {
+          "path": "packages/wa-maps/test/fixtures/legacy/current-failure.json",
+          "sha256": "7202694cc721bbf269fce2f87251e57634dc0bcff4142492833f65af863ab3e0",
+          "byteLength": 387
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,891 @@
+# Accounts made with an email and a password, for a game that has no sign-in of its own.
+#
+# NEVER mount this folder in a game that signs in some other way. Accounts are matched by email there, so somebody could sign up here with
+# another person's address and take their account over. The "lock" policy below refuses
+# sign-up whenever any other sign-in source exists, and the API refuses to start with
+# both on; keeping this folder out is still the first line.
+#
+# The order of sign-up matters: address, email link, and only then a password. Nobody
+# can choose a password for an address they cannot read.
+version: 1
+metadata:
+  name: manytowns-email-accounts
+  labels:
+    blueprints.goauthentik.io/description: "Email and password accounts: sign up, log in, reset"
+entries:
+  # On a first start everything arrives at once: what this file builds on goes in first.
+  # The last one is the game itself, where a login ends up.
+  - model: authentik_blueprints.metaapplyblueprint
+    attrs:
+      identifiers:
+        name: Default - Authentication flow
+      required: true
+
+  - model: authentik_blueprints.metaapplyblueprint
+    attrs:
+      identifiers:
+        name: Default - Invalidation flow
+      required: true
+
+  - model: authentik_blueprints.metaapplyblueprint
+    attrs:
+      identifiers:
+        name: Default - Provider invalidation flow
+      required: true
+
+  - model: authentik_blueprints.metaapplyblueprint
+    attrs:
+      identifiers:
+        name: Default - Provider authorization flow (implicit consent)
+      required: true
+
+  - model: authentik_blueprints.metaapplyblueprint
+    attrs:
+      identifiers:
+        name: System - OAuth2 Provider - Scopes
+      required: true
+
+  - model: authentik_blueprints.metaapplyblueprint
+    attrs:
+      identifiers:
+        name: System - Proxy Provider - Scopes
+      required: true
+
+  - model: authentik_blueprints.metaapplyblueprint
+    attrs:
+      identifiers:
+        name: manytowns-app-forward-auth
+      required: true
+
+  # ── Shared rules ──────────────────────────────────────────────────────────
+  - model: authentik_policies_expression.expressionpolicy
+    id: lock
+    state: present
+    identifiers:
+      name: email-accounts-lock
+    attrs:
+      expression: |
+        from authentik.core.models import Source
+
+        # Any other source counts, switched on or not: only authentik's own is allowed.
+        if Source.objects.exclude(managed=Source.MANAGED_INBUILT).exists():
+            ak_message("Sign-up is closed.")
+            return False
+        return True
+
+  # True while the address in this flow belongs to a sign-up nobody has confirmed yet.
+  - model: authentik_policies_expression.expressionpolicy
+    id: waiting
+    state: present
+    identifiers:
+      name: email-accounts-waiting
+    attrs:
+      expression: |
+        from authentik.core.models import User
+
+        pending = request.context.get("pending_user")
+        user = User.objects.filter(pk=getattr(pending, "pk", None)).first()
+        return bool(
+            user
+            and user.path == "users/email"
+            and not user.is_active
+            and "email_confirmed_at" not in user.attributes
+        )
+
+  # Used on "stop" steps, which run when this is true. An error also counts as true there.
+  - model: authentik_policies_expression.expressionpolicy
+    id: must-stop
+    state: present
+    identifiers:
+      name: email-accounts-must-stop
+    attrs:
+      expression: |
+        open_here = ak_call_policy("email-accounts-lock").passing
+        waiting = ak_call_policy("email-accounts-waiting").passing
+        return not (open_here and waiting)
+
+  # Set by the step that saved the new password; without it nobody is logged in.
+  - model: authentik_policies_expression.expressionpolicy
+    id: finished
+    state: present
+    identifiers:
+      name: email-accounts-finished
+    attrs:
+      expression: |
+        return request.context.get("email_accounts_finished") is True
+
+  - model: authentik_policies_password.passwordpolicy
+    id: password-rule
+    state: present
+    identifiers:
+      name: email-accounts-password-rule
+    attrs:
+      password_field: password
+      check_static_rules: true
+      length_min: 10
+      check_have_i_been_pwned: false
+      check_zxcvbn: true
+      zxcvbn_score_threshold: 1
+      error_message: Use at least 10 characters, and nothing easy to guess.
+
+  # ── Fields ────────────────────────────────────────────────────────────────
+  - model: authentik_stages_prompt.prompt
+    id: field-email
+    state: present
+    identifiers:
+      name: email-accounts-field-email
+    attrs:
+      field_key: email
+      label: Email
+      type: email
+      required: true
+      placeholder: ""
+      order: 0
+
+  - model: authentik_stages_prompt.prompt
+    id: field-over-18
+    state: present
+    identifiers:
+      name: email-accounts-field-over-18
+    attrs:
+      field_key: over_18
+      label: I am 18 or older
+      type: checkbox
+      required: true
+      placeholder: ""
+      order: 1
+
+  - model: authentik_stages_prompt.prompt
+    id: field-privacy
+    state: present
+    identifiers:
+      name: email-accounts-field-privacy
+    attrs:
+      field_key: privacy
+      label: Privacy
+      type: static
+      required: false
+      placeholder: ""
+      initial_value:
+        !Format [
+          '<a href="%s/privacy" target="_blank" rel="noopener">Privacy</a>',
+          !Env APP_EXTERNAL_URL,
+        ]
+      order: 2
+
+  - model: authentik_stages_prompt.prompt
+    id: field-password
+    state: present
+    identifiers:
+      name: email-accounts-field-password
+    attrs:
+      field_key: password
+      label: Password (10 characters or more)
+      type: password
+      required: true
+      placeholder: ""
+      order: 0
+
+  - model: authentik_stages_prompt.prompt
+    id: field-password-repeat
+    state: present
+    identifiers:
+      name: email-accounts-field-password-repeat
+    attrs:
+      field_key: password_repeat
+      label: Password again
+      type: password
+      required: true
+      placeholder: ""
+      order: 1
+
+  # ── Sign up ───────────────────────────────────────────────────────────────
+  - model: authentik_flows.flow
+    id: sign-up
+    state: present
+    identifiers:
+      slug: sign-up
+    attrs:
+      designation: enrollment
+      authentication: require_unauthenticated
+      name: Email accounts, sign up
+      title: Create your account
+      denied_action: message
+
+  - model: authentik_policies.policybinding
+    state: present
+    identifiers:
+      target: !KeyOf sign-up
+      policy: !KeyOf lock
+      order: 0
+    attrs:
+      failure_result: false
+
+  - model: authentik_policies_expression.expressionpolicy
+    id: sign-up-check
+    state: present
+    identifiers:
+      name: email-accounts-sign-up-check
+    attrs:
+      expression: |
+        from hashlib import sha256
+        from os import environ
+        from time import time
+
+        from django.core.cache import cache
+
+        data = request.context.get("prompt_data", {})
+        email = str(data.get("email") or "").strip().lower()
+        if data.get("over_18") is not True:
+            ak_message("You must be 18 or older to play.")
+            return False
+        # The address is also the username, which holds 150 characters.
+        if "@" not in email or len(email) > 150:
+            ak_message("Enter a valid email address.")
+            return False
+
+        # Counted by the hour, so sign-up can't be used to flood somebody with mail.
+        hour, day = 3600, 86400
+        address = sha256(email.encode("utf-8")).hexdigest()
+        limits = [
+            (f"address/{address}", 3, hour),
+            (f"ip/{ak_client_ip}", 20, hour),
+            ("everyone", 200, hour),
+        ]
+        # A mail service has a daily limit too. Stopping short of it leaves some for resets.
+        a_day = environ.get("SIGN_UP_MAILS_A_DAY", "").strip()
+        if a_day:
+            limits.append(("everyone-today", int(a_day), day))
+        for name, most, seconds in limits:
+            key = f"email-accounts/sign-up/{int(time() // seconds)}/{name}"
+            tries = cache.get(key, 0) + 1
+            cache.set(key, tries, seconds)
+            if tries > most:
+                ak_message(
+                    "Too many tries. Check your spam folder, or try again in an hour."
+                    if seconds == hour
+                    else "Sign-up is full for today. Try again tomorrow."
+                )
+                return False
+        return True
+
+  - model: authentik_stages_prompt.promptstage
+    id: sign-up-address
+    state: present
+    identifiers:
+      name: email-accounts-sign-up-address
+    attrs:
+      fields:
+        - !KeyOf field-email
+        - !KeyOf field-over-18
+        - !KeyOf field-privacy
+      validation_policies:
+        - !KeyOf sign-up-check
+
+  # Decides what this address gets. New: an account that cannot log in yet. Waiting: the
+  # same one again. Taken, or switched off by staff: nothing is touched and the mail says
+  # there is already an account. The screen is the same each time, so it tells nobody
+  # which addresses play here.
+  - model: authentik_policies_expression.expressionpolicy
+    id: sign-up-prepare
+    state: present
+    identifiers:
+      name: email-accounts-sign-up-prepare
+    attrs:
+      expression: |
+        from datetime import timedelta
+
+        from django.db.models import Q
+        from django.utils.timezone import now
+
+        from authentik.core.models import User
+
+        plan = request.context["flow_plan"]
+        data = plan.context["prompt_data"]
+        email = data["email"].strip().lower()
+
+        unconfirmed = User.objects.filter(
+            path="users/email",
+            is_active=False,
+            attributes__email_confirmed_at__isnull=True,
+        )
+        # Addresses nobody confirmed are not kept.
+        unconfirmed.filter(date_joined__lt=now() - timedelta(days=1)).delete()
+
+        data["email"] = email
+        data["username"] = email
+        data["attributes.over_18_at"] = now().isoformat()
+        plan.context["email"] = email
+
+        same = User.objects.filter(Q(email__iexact=email) | Q(username__iexact=email))
+        waiting = same.filter(pk__in=unconfirmed.values("pk"))
+        known = same.exclude(pk__in=unconfirmed.values("pk")).first() or waiting.first()
+        if known is None:
+            return True
+        plan.context["pending_user"] = known
+        return False
+
+  - model: authentik_stages_user_write.userwritestage
+    id: sign-up-create
+    state: present
+    identifiers:
+      name: email-accounts-sign-up-create
+    attrs:
+      user_creation_mode: create_when_required
+      create_users_as_inactive: true
+      # External: a player has no use for authentik's own pages, where a name can be changed.
+      user_type: external
+      user_path_template: users/email
+
+  - model: authentik_stages_email.emailstage
+    id: sign-up-confirm-mail
+    state: present
+    identifiers:
+      name: email-accounts-confirm-mail
+    attrs:
+      use_global_settings: true
+      subject: Confirm your email
+      template: email-accounts/confirm.html
+      token_expiry: hours=1
+      # The account is switched on only together with its password, further down.
+      activate_user_on_success: false
+      recovery_max_attempts: 3
+      recovery_cache_timeout: hours=1
+
+  - model: authentik_stages_email.emailstage
+    id: sign-up-taken-mail
+    state: present
+    identifiers:
+      name: email-accounts-taken-mail
+    attrs:
+      use_global_settings: true
+      subject: You already have an account
+      template: email-accounts/taken.html
+      token_expiry: minutes=1
+      activate_user_on_success: false
+      recovery_max_attempts: 3
+      recovery_cache_timeout: hours=1
+
+  - model: authentik_stages_deny.denystage
+    id: sign-up-stop
+    state: present
+    identifiers:
+      name: email-accounts-sign-up-stop
+    attrs:
+      deny_message: This link no longer works. Log in, or sign up again.
+
+  - model: authentik_stages_prompt.promptstage
+    id: new-password
+    state: present
+    identifiers:
+      name: email-accounts-new-password
+    attrs:
+      fields:
+        - !KeyOf field-password
+        - !KeyOf field-password-repeat
+      validation_policies:
+        - !KeyOf password-rule
+
+  # The plan came out of an email link, so its copy of the user can be an hour old. Read
+  # the account again before saving, or a stale copy would undo what happened since.
+  - model: authentik_policies_expression.expressionpolicy
+    id: sign-up-finish
+    state: present
+    identifiers:
+      name: email-accounts-sign-up-finish
+    attrs:
+      expression: |
+        from django.utils.timezone import now
+
+        from authentik.core.models import User
+
+        if not ak_call_policy("email-accounts-lock").passing:
+            return False
+        if not ak_call_policy("email-accounts-waiting").passing:
+            return False
+        plan = request.context["flow_plan"]
+        plan.context["pending_user"] = User.objects.get(pk=plan.context["pending_user"].pk)
+        plan.context["prompt_data"]["is_active"] = True
+        plan.context["prompt_data"]["attributes.email_confirmed_at"] = now().isoformat()
+        plan.context["email_accounts_finished"] = True
+        return True
+
+  - model: authentik_stages_user_write.userwritestage
+    id: save-existing
+    state: present
+    identifiers:
+      name: email-accounts-save-existing
+    attrs:
+      user_creation_mode: never_create
+
+  - model: authentik_stages_user_login.userloginstage
+    id: log-in-stage
+    state: present
+    identifiers:
+      name: email-accounts-log-in
+
+  - model: authentik_flows.flowstagebinding
+    state: present
+    identifiers:
+      target: !KeyOf sign-up
+      stage: !KeyOf sign-up-address
+      order: 10
+
+  - model: authentik_flows.flowstagebinding
+    id: sign-up-create-binding
+    state: present
+    identifiers:
+      target: !KeyOf sign-up
+      stage: !KeyOf sign-up-create
+      order: 20
+    attrs:
+      evaluate_on_plan: false
+      re_evaluate_policies: true
+
+  - model: authentik_policies.policybinding
+    state: present
+    identifiers:
+      target: !KeyOf sign-up-create-binding
+      policy: !KeyOf sign-up-prepare
+      order: 0
+    attrs:
+      failure_result: false
+
+  - model: authentik_flows.flowstagebinding
+    id: sign-up-confirm-mail-binding
+    state: present
+    identifiers:
+      target: !KeyOf sign-up
+      stage: !KeyOf sign-up-confirm-mail
+      order: 30
+    attrs:
+      evaluate_on_plan: false
+      re_evaluate_policies: true
+
+  - model: authentik_policies.policybinding
+    state: present
+    identifiers:
+      target: !KeyOf sign-up-confirm-mail-binding
+      policy: !KeyOf waiting
+      order: 0
+    attrs:
+      failure_result: false
+
+  - model: authentik_flows.flowstagebinding
+    id: sign-up-taken-mail-binding
+    state: present
+    identifiers:
+      target: !KeyOf sign-up
+      stage: !KeyOf sign-up-taken-mail
+      order: 40
+    attrs:
+      evaluate_on_plan: false
+      re_evaluate_policies: true
+
+  - model: authentik_policies.policybinding
+    state: present
+    identifiers:
+      target: !KeyOf sign-up-taken-mail-binding
+      policy: !KeyOf waiting
+      order: 0
+    attrs:
+      negate: true
+      failure_result: false
+
+  - model: authentik_flows.flowstagebinding
+    id: sign-up-stop-before
+    state: present
+    identifiers:
+      target: !KeyOf sign-up
+      stage: !KeyOf sign-up-stop
+      order: 50
+    attrs:
+      evaluate_on_plan: false
+      re_evaluate_policies: true
+
+  - model: authentik_policies.policybinding
+    state: present
+    identifiers:
+      target: !KeyOf sign-up-stop-before
+      policy: !KeyOf must-stop
+      order: 0
+    attrs:
+      failure_result: true
+
+  - model: authentik_flows.flowstagebinding
+    state: present
+    identifiers:
+      target: !KeyOf sign-up
+      stage: !KeyOf new-password
+      order: 60
+
+  - model: authentik_flows.flowstagebinding
+    id: sign-up-stop-after
+    state: present
+    identifiers:
+      target: !KeyOf sign-up
+      stage: !KeyOf sign-up-stop
+      order: 70
+    attrs:
+      evaluate_on_plan: false
+      re_evaluate_policies: true
+
+  - model: authentik_policies.policybinding
+    state: present
+    identifiers:
+      target: !KeyOf sign-up-stop-after
+      policy: !KeyOf must-stop
+      order: 0
+    attrs:
+      failure_result: true
+
+  - model: authentik_flows.flowstagebinding
+    id: sign-up-save-binding
+    state: present
+    identifiers:
+      target: !KeyOf sign-up
+      stage: !KeyOf save-existing
+      order: 80
+    attrs:
+      evaluate_on_plan: false
+      re_evaluate_policies: true
+
+  - model: authentik_policies.policybinding
+    state: present
+    identifiers:
+      target: !KeyOf sign-up-save-binding
+      policy: !KeyOf sign-up-finish
+      order: 0
+    attrs:
+      failure_result: false
+
+  - model: authentik_flows.flowstagebinding
+    id: sign-up-log-in-binding
+    state: present
+    identifiers:
+      target: !KeyOf sign-up
+      stage: !KeyOf log-in-stage
+      order: 100
+    attrs:
+      evaluate_on_plan: false
+      re_evaluate_policies: true
+
+  - model: authentik_policies.policybinding
+    state: present
+    identifiers:
+      target: !KeyOf sign-up-log-in-binding
+      policy: !KeyOf finished
+      order: 0
+    attrs:
+      failure_result: false
+
+  # ── Reset a password ──────────────────────────────────────────────────────
+  # Open to somebody already logged in too: it is also how a password is changed.
+  - model: authentik_flows.flow
+    id: reset
+    state: present
+    identifiers:
+      slug: reset-password
+    attrs:
+      designation: recovery
+      authentication: none
+      name: Email accounts, reset password
+      title: Reset your password
+
+  - model: authentik_stages_identification.identificationstage
+    id: reset-address
+    state: present
+    identifiers:
+      name: email-accounts-reset-address
+    attrs:
+      user_fields:
+        - email
+      case_insensitive_matching: true
+      show_matched_user: false
+      # Says "sent" for every address, so it tells nobody who plays here.
+      pretend_user_exists: true
+      sources: []
+
+  # Only confirmed email accounts that staff have not switched off get a link. Anything
+  # else carries on as an address nobody has: the screen is the same and no mail goes out.
+  - model: authentik_policies_expression.expressionpolicy
+    id: reset-who
+    state: present
+    identifiers:
+      name: email-accounts-reset-who
+    attrs:
+      expression: |
+        from authentik.core.models import User
+
+        plan = request.context["flow_plan"]
+        pending = plan.context.get("pending_user")
+        typed = str(plan.context.get("pending_user_identifier") or "").strip().lower()
+        user = User.objects.filter(
+            pk=getattr(pending, "pk", None),
+            path="users/email",
+            is_active=True,
+            attributes__email_confirmed_at__isnull=False,
+        ).first()
+        plan.context["pending_user"] = user or User(username=typed, email=typed)
+        return True
+
+  - model: authentik_stages_email.emailstage
+    id: reset-mail
+    state: present
+    identifiers:
+      name: email-accounts-reset-mail
+    attrs:
+      use_global_settings: true
+      subject: Choose a new password
+      template: email-accounts/reset.html
+      token_expiry: minutes=30
+      activate_user_on_success: false
+      recovery_max_attempts: 3
+      recovery_cache_timeout: hours=1
+
+  - model: authentik_policies_expression.expressionpolicy
+    id: reset-finish
+    state: present
+    identifiers:
+      name: email-accounts-reset-finish
+    attrs:
+      expression: |
+        from authentik.core.models import AuthenticatedSession, Session, User
+
+        plan = request.context["flow_plan"]
+        user = User.objects.filter(
+            pk=getattr(plan.context.get("pending_user"), "pk", None),
+            path="users/email",
+            is_active=True,
+        ).first()
+        if user is None:
+            return False
+        # Whoever else was logged in with the old password is not any more.
+        others = AuthenticatedSession.objects.filter(user=user).exclude(
+            session__session_key=http_request.session.session_key
+        )
+        for one in others:
+            Session.objects.filter(pk=one.pk).delete()
+        plan.context["pending_user"] = user
+        plan.context["email_accounts_finished"] = True
+        return True
+
+  - model: authentik_flows.flowstagebinding
+    state: present
+    identifiers:
+      target: !KeyOf reset
+      stage: !KeyOf reset-address
+      order: 10
+
+  - model: authentik_flows.flowstagebinding
+    id: reset-mail-binding
+    state: present
+    identifiers:
+      target: !KeyOf reset
+      stage: !KeyOf reset-mail
+      order: 20
+    attrs:
+      evaluate_on_plan: false
+      re_evaluate_policies: true
+
+  - model: authentik_policies.policybinding
+    state: present
+    identifiers:
+      target: !KeyOf reset-mail-binding
+      policy: !KeyOf reset-who
+      order: 0
+    attrs:
+      # The mail step must never be skipped: what follows it is the new password.
+      failure_result: true
+
+  - model: authentik_flows.flowstagebinding
+    state: present
+    identifiers:
+      target: !KeyOf reset
+      stage: !KeyOf new-password
+      order: 30
+
+  # A second step on a staff member's account still counts when they reset.
+  - model: authentik_flows.flowstagebinding
+    state: present
+    identifiers:
+      target: !KeyOf reset
+      stage:
+        !Find [
+          authentik_stages_authenticator_validate.authenticatorvalidatestage,
+          [name, default-authentication-mfa-validation],
+        ]
+      order: 40
+
+  - model: authentik_flows.flowstagebinding
+    id: reset-save-binding
+    state: present
+    identifiers:
+      target: !KeyOf reset
+      stage: !KeyOf save-existing
+      order: 50
+    attrs:
+      evaluate_on_plan: false
+      re_evaluate_policies: true
+
+  - model: authentik_policies.policybinding
+    state: present
+    identifiers:
+      target: !KeyOf reset-save-binding
+      policy: !KeyOf reset-finish
+      order: 0
+    attrs:
+      failure_result: false
+
+  - model: authentik_flows.flowstagebinding
+    id: reset-log-in-binding
+    state: present
+    identifiers:
+      target: !KeyOf reset
+      stage: !KeyOf log-in-stage
+      order: 100
+    attrs:
+      evaluate_on_plan: false
+      re_evaluate_policies: true
+
+  - model: authentik_policies.policybinding
+    state: present
+    identifiers:
+      target: !KeyOf reset-log-in-binding
+      policy: !KeyOf finished
+      order: 0
+    attrs:
+      failure_result: false
+
+  # ── Log in ────────────────────────────────────────────────────────────────
+  # Staff accounts made by hand can still use /if/flow/default-authentication-flow/.
+  - model: authentik_flows.flow
+    id: log-in
+    state: present
+    identifiers:
+      slug: log-in
+    attrs:
+      designation: authentication
+      authentication: none
+      name: Email accounts, log in
+      title: Log in
+
+  - model: authentik_policies_reputation.reputationpolicy
+    id: guessing
+    state: present
+    identifiers:
+      name: email-accounts-guessing-passwords
+    attrs:
+      check_ip: true
+      check_username: false
+      threshold: -30
+
+  - model: authentik_policies.policybinding
+    state: present
+    identifiers:
+      target: !KeyOf log-in
+      policy: !KeyOf guessing
+      order: 0
+    attrs:
+      negate: true
+      failure_result: true
+
+  - model: authentik_stages_password.passwordstage
+    id: log-in-password
+    state: present
+    identifiers:
+      name: email-accounts-log-in-password
+    attrs:
+      backends:
+        - authentik.core.auth.InbuiltBackend
+      failed_attempts_before_cancel: 5
+
+  - model: authentik_stages_identification.identificationstage
+    id: log-in-address
+    state: present
+    identifiers:
+      name: email-accounts-log-in-address
+    attrs:
+      user_fields:
+        - email
+      password_stage: !KeyOf log-in-password
+      case_insensitive_matching: true
+      show_matched_user: false
+      pretend_user_exists: true
+      enrollment_flow: !KeyOf sign-up
+      recovery_flow: !KeyOf reset
+      sources: []
+
+  - model: authentik_flows.flowstagebinding
+    state: present
+    identifiers:
+      target: !KeyOf log-in
+      stage: !KeyOf log-in-address
+      order: 10
+
+  - model: authentik_flows.flowstagebinding
+    state: present
+    identifiers:
+      target: !KeyOf log-in
+      stage:
+        !Find [
+          authentik_stages_authenticator_validate.authenticatorvalidatestage,
+          [name, default-authentication-mfa-validation],
+        ]
+      order: 30
+
+  - model: authentik_flows.flowstagebinding
+    state: present
+    identifiers:
+      target: !KeyOf log-in
+      stage: !KeyOf log-in-stage
+      order: 100
+
+  # ── Look ──────────────────────────────────────────────────────────────────
+  # The only owner of the default brand in a game with email accounts. A game with its
+  # own look puts its files in the same places and sets BRAND_NAME.
+  - model: authentik_brands.brand
+    state: present
+    identifiers:
+      domain: authentik-default
+    attrs:
+      domain: authentik-default
+      default: true
+      default_application: !Find [authentik_core.application, [slug, manytowns-app]]
+      flow_authentication: !KeyOf log-in
+      flow_recovery: !KeyOf reset
+      flow_invalidation: !Find [authentik_flows.flow, [slug, default-invalidation-flow]]
+      flow_user_settings: null
+      branding_title: !Env [BRAND_NAME, Manytowns]
+      branding_logo: !Env [BRAND_LOGO, /static/dist/assets/email-accounts/logo.png]
+      branding_favicon: !Env [BRAND_ICON, /static/dist/assets/email-accounts/icon.png]
+      branding_default_flow_background: /static/dist/assets/email-accounts/background.png
+      branding_custom_css:
+        !Format [
+          "%s%s",
+          !File [/blueprints/email-accounts/sign-in.css, ""],
+          !If [
+            !Env [SHOW_POWERED_BY, ""],
+            !File [/blueprints/email-accounts/powered-by.css, ""],
+            "",
+          ],
+        ]
+      attributes:
+        settings:
+          locale: en
+          theme:
+            base: dark
+
+  - model: authentik_flows.flow
+    state: present
+    identifiers:
+      slug: default-invalidation-flow
+    attrs:
+      title: Logged out
+
+  - model: authentik_flows.flow
+    state: present
+    identifiers:
+      slug: default-provider-invalidation-flow
+    attrs:
+      title: Logged out

@@ -1,0 +1,10 @@
+{
+  "collectionName": "Survivors",
+  "textures": [
+    {
+      "id": "lpc-test-survivor",
+      "name": "Test Survivor",
+      "url": "maps/wokas/lpc/test-survivor.png"
+    }
+  ]
+}

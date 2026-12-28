@@ -1,0 +1,94 @@
+name: Check
+
+# Pull requests only: what reaches main has been through here already.
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Types, tests and formatting
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_DB: platform
+          POSTGRES_USER: platform
+          POSTGRES_PASSWORD: platform-ci
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U platform -d platform"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgres://platform:platform-ci@127.0.0.1:5432/platform
+      # The full art sets aren't in the repository, so their credit files can't be read here.
+      WA_MAPS_V5B_H_VERIFY_CREDITS: "0"
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # The map tests look up the commit their recorded maps were made from.
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24.12.0"
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Install
+        run: |
+          corepack enable
+          corepack install
+          pnpm install --frozen-lockfile
+          npm --prefix rpgjs ci
+          python -m pip install -q \
+            -r services/avatar/requirements.txt \
+            -r packages/wa-maps/tools/requirements.txt
+
+      - name: Check formatting
+        run: pnpm format:check
+
+      # Made from about 330 MB of art, so kept until the script or the tools change.
+      - name: Find the lists of character parts
+        id: parts
+        uses: actions/cache@v6
+        with:
+          path: packages/avatar-media/generated
+          key: parts-${{ hashFiles('scripts/get-character-parts.sh', 'packages/avatar-media/tools/*.py') }}
+
+      - name: Make the lists of character parts
+        if: steps.parts.outputs.cache-hit != 'true'
+        run: scripts/get-character-parts.sh
+
+      - name: Check types, and that the engine names no game
+        run: pnpm lint
+
+      - name: Test
+        run: pnpm test
+
+      - name: Check the town
+        working-directory: rpgjs
+        run: |
+          npx tsc --noEmit
+          npm test
+
+      - name: Test the art and character tools
+        run: |
+          for suite in packages/avatar-media/tools/test_*.py services/avatar/test_server.py; do
+            echo "=== $suite ==="
+            python "$suite"
+          done
+          pnpm --filter ./packages/wa-maps test:compliance:python

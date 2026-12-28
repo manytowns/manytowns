@@ -1,0 +1,23 @@
+# The key the platform uses for the player management account, for a game that makes its own keys
+# (docker-compose.blank.yml). Not mounted anywhere an operator mints it by hand.
+version: 1
+metadata:
+  name: manytowns-player-management-token
+  labels:
+    blueprints.goauthentik.io/description: "API key for player identity administration"
+entries:
+  - model: authentik_blueprints.metaapplyblueprint
+    attrs:
+      identifiers:
+        name: manytowns-player-management-service-account
+      required: true
+  - model: authentik_core.token
+    state: present
+    identifiers:
+      identifier: manytowns-player-management
+    attrs:
+      user: !Find [authentik_core.user, [username, manytowns-player-management]]
+      intent: api
+      expiring: false
+      description: Player management
+      key: !Env PLAYER_MANAGEMENT_TOKEN

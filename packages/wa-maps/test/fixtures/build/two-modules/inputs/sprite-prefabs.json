@@ -1,0 +1,125 @@
+{
+  "schemaVersion": "sprite-prefabs-fixture@1",
+  "prefabs": [
+    {
+      "id": "props/cast-iron-stove",
+      "prefab": {
+        "pack": "props-authored-revised-seats-lights",
+        "x": 7,
+        "y": 3,
+        "w": 1,
+        "h": 2,
+        "footprintRows": 1,
+        "class": "prop"
+      }
+    },
+    {
+      "id": "props/door-rustic-brown",
+      "prefab": {
+        "pack": "props-doors",
+        "x": 5,
+        "y": 2,
+        "w": 1,
+        "h": 2,
+        "footprintRows": 1,
+        "class": "wall-mount"
+      }
+    },
+    {
+      "id": "props/iron-wall-lantern-lit",
+      "prefab": {
+        "pack": "props-authored-revised-work-yards",
+        "x": 11,
+        "y": 2,
+        "w": 1,
+        "h": 1,
+        "footprintRows": 0,
+        "class": "wall-mount"
+      }
+    },
+    {
+      "id": "props/plank-chair-n",
+      "prefab": {
+        "pack": "props-authored-revised-seats-lights",
+        "x": 15,
+        "y": 6,
+        "w": 1,
+        "h": 1,
+        "footprintRows": 1,
+        "class": "prop"
+      }
+    },
+    {
+      "id": "props/plank-chair-s",
+      "prefab": {
+        "pack": "props-authored-revised-seats-lights",
+        "x": 0,
+        "y": 7,
+        "w": 1,
+        "h": 1,
+        "footprintRows": 1,
+        "class": "prop"
+      }
+    },
+    {
+      "id": "props/sofa-brown-n",
+      "prefab": {
+        "pack": "props-authored-revised-seats-lights",
+        "x": 0,
+        "y": 5,
+        "w": 3,
+        "h": 1,
+        "footprintRows": 1,
+        "class": "prop"
+      }
+    },
+    {
+      "id": "props/sofa-brown-s",
+      "prefab": {
+        "pack": "props-authored-revised-seats-lights",
+        "x": 9,
+        "y": 0,
+        "w": 3,
+        "h": 2,
+        "footprintRows": 1,
+        "class": "prop"
+      }
+    },
+    {
+      "id": "props/window-boarded",
+      "prefab": {
+        "pack": "props-authored-drawn-ruins",
+        "x": 10,
+        "y": 26,
+        "w": 1,
+        "h": 2,
+        "footprintRows": 1,
+        "class": "wall-mount"
+      }
+    },
+    {
+      "id": "props/wood-bench",
+      "prefab": {
+        "pack": "props-reviewed-medieval",
+        "x": 14,
+        "y": 26,
+        "w": 2,
+        "h": 1,
+        "footprintRows": 1,
+        "class": "prop"
+      }
+    },
+    {
+      "id": "props/wood-bench-down",
+      "prefab": {
+        "pack": "props-reviewed-medieval",
+        "x": 6,
+        "y": 19,
+        "w": 2,
+        "h": 2,
+        "footprintRows": 1,
+        "class": "structure"
+      }
+    }
+  ]
+}
