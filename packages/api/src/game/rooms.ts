@@ -68,11 +68,13 @@ export interface RoomRules {
     whyNotDrag(ask: { roomUrl: string; who: string; whom: string }): Promise<string | null>;
   };
   /**
-   * An open site, where anybody with the link comes in for a while. Nobody has a page outside
-   * the game there, and nothing one visitor does reaches another. Default: people sign in.
+   * An open site, where anybody with the link comes in for a while. The game itself signs visitors
+   * in and gives them a character. They share the rooms they are in: a game that wants them apart
+   * gives each a room of their own. See "A site anybody can try" in docs/a-game.md. Default: people
+   * sign in.
    */
   openSite?: {
-    /** The front page, which every way out leads to. */
+    /** The front page. Whoever has no character is sent there. */
     home: string;
     /** The visitor as staff's own screens should see them, when they may try those. */
     asStaff<P extends Session["player"]>(player: P): P;

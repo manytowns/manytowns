@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { type Offer, offerNow, type Turn } from "../src/client/offers.ts";
+import { isHeldBack, type Offer, offerNow, type Turn } from "../src/client/offers.ts";
 
 const offer = (message: string, turn: Turn = "usual", x?: number): Offer => ({
   message,
@@ -36,4 +36,16 @@ test("without a place the newest comes first", () => {
 test("an area that went away counts for nothing", () => {
   const gone: Offer = { ...offer("gone"), at: () => undefined };
   assert.equal(says([gone, offer("cup", "usual", 500)]), "cup");
+});
+
+test("while a page holds the others back only its own show, and what can't be put off", () => {
+  const holds = new Set(["12:3"]);
+  const isBack = (id: string, turn?: Turn) => isHeldBack(id, offer("", turn), holds);
+  assert.equal(isBack("12:7", "last"), false);
+  assert.equal(isBack("1:7"), true);
+  // However pressing another page thinks it is.
+  assert.equal(isBack("1:8", "first"), true);
+  assert.equal(isBack("seat", "last"), true);
+  assert.equal(isBack("dragged", "first"), false);
+  assert.equal(isHeldBack("1:7", offer(""), new Set()), false);
 });

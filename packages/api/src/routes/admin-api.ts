@@ -74,7 +74,7 @@ export function registerAdminApiRoutes(
   prepareWorldPlotClaims: PrepareWorldPlotClaimRelease,
   game: Pick<
     GameParts,
-    "places" | "rooms" | "fallen" | "openSite" | "openers" | "doorWork" | "contests"
+    "places" | "rooms" | "fallen" | "openSite" | "openers" | "doorWork" | "contests" | "startHour"
   > = {},
 ) {
   const mapOf = game.rooms?.mapOf ?? ((roomPath: string) => roomPath);
@@ -393,6 +393,7 @@ export function registerAdminApiRoutes(
         messages: [],
         world: "manytowns",
         canEdit: localRoom.kind === "local" && canEditCurrentRoom,
+        startHour: game.startHour,
       };
     });
 

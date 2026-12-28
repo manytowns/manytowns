@@ -10,6 +10,8 @@
 export const ROOM_LIGHT_PROPERTY = "roomLight";
 /** Shared variable with the hour staff have picked: "real" or "20:30". */
 export const TOWN_CLOCK_VARIABLE = "townClock";
+/** What it says while the town follows the real clock. */
+export const REAL_TIME = "real";
 /**
  * Shared variable with the lights somebody has switched, as an object. A key is
  * one light (a compiled one by its map cell, "31,23"; a hand-placed one by its id

@@ -25,6 +25,7 @@ import { registerPrivacyNotice } from "./accounts/privacy-notice.ts";
 import { setAccountLink, setFootNote } from "./routes/_layout.ts";
 import { NO_GAME, type Engine, type Game, type GameParts } from "./game/game.ts";
 import { mapAnswers } from "./game/maps.ts";
+import { assertStartHour } from "./game/town.ts";
 import { getCatalog, useGameCharacters } from "./lpc-catalog.ts";
 import { registerAdminApiRoutes } from "./routes/admin-api.ts";
 import { registerAvatarInternalRoutes } from "./routes/avatar-internal.ts";
@@ -204,6 +205,7 @@ export function buildApp(deps: AppDeps) {
     warn,
   });
   const parts = withItsProps(game, opened);
+  assertStartHour(parts);
   useGameRooms(mapAnswers(parts.maps).inEveryRoom);
   const { emailAccounts } = config;
   if (emailAccounts) {

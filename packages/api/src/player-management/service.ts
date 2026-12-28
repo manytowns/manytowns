@@ -77,6 +77,7 @@ export interface CreatePlayerManagementServiceOptions {
   /** The game's own accounts, when it has them. */
   outsideAccount?: PeopleRules["outsideAccount"];
   lookGuide?: NonNullable<PeopleRules["characters"]>["lookGuide"];
+  accountDeleted?: PeopleRules["accountDeleted"];
   platformAdminEmails?: readonly string[];
   /** People sign up with an email address here, so staff can delete an account for good. */
   emailAccounts?: boolean;
@@ -2452,8 +2453,8 @@ export function createPlayerManagementService(
         return errorResult(statusCode, title, message);
       }
       const outcome = await deleteAccount(db, authentik, player.id, options.warn ?? (() => {}), {
-        playerId: input.playerId,
-        reason,
+        by: { playerId: input.playerId, reason },
+        game: options,
       });
       invalidateIdentity();
       if (outcome === "deleted") return { ok: true, notice: "Account deleted." };

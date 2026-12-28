@@ -54,10 +54,29 @@ Give the engine the words, not only the facts: it doesn't know what your things 
 has contests, for example, `contests` in `town.ts` tells the engine who is in one, and `says` is what
 others in the room read over their names. How a contest goes is up to your game.
 
+Towns start at the real time of day. `startHour: "22:00"` has them all start at that hour and stay there,
+until staff pick another hour or the real time on the lights page. What they picked is kept, and a map that names an
+hour of its own keeps that.
+
 ## Characters
 
 People choose a look from the library's parts. A game can add heads, skins, builds and more of its own, and say
 which fit whom: [art.md](art.md#character-parts-of-a-games-own).
+
+### When somebody deletes their account
+
+With the engine's email accounts, players can delete theirs, and staff can do it for them. The engine empties what
+it keeps. If your game keeps something about people too, `accountDeleted` is where you delete it:
+
+```ts
+accountDeleted: async (tx, { playerId, characterIds }) => {
+  await tx.delete(recipes).where(eq(recipes.playerId, playerId));
+},
+```
+
+Use `tx` for it: then both parts are done, or neither. If it throws, the account stays as it was and the player is
+asked to try again. The rows of the player and their characters stay, without a name, so what points at them still
+holds.
 
 ## The setting
 
@@ -103,6 +122,45 @@ A town without a setting can show newcomers what Manytowns is: `hasAboutPage: tr
 with a button to log in. A link to a room still leads to the log-in at once. It has the first steps in pictures, and says what comes with
 Manytowns and what a setting adds. Help in the town and the page for a new character link to it. A game with rules
 of its own is better served by a page of its own.
+
+## A site anybody can try
+
+`openSite` is for a site where people come in for a while without an account, such as a demo of your game:
+
+```ts
+openSite: {
+  // The page where somebody picks who to play.
+  home: "https://play.mill.example/demo",
+  // Visitors may try the staff's screens.
+  asStaff: (player) => ({ ...player, isStaff: true }),
+},
+```
+
+**It lets nobody in by itself.** It only tells the engine that its players are visitors. Your game brings the rest:
+
+- **A session.** The town still sends whoever it doesn't know to its log-in, which speaks OpenID Connect. So a
+  visitor needs an account there, or your game answers as the log-in itself, with `OPENID_CLIENT_ISSUER` and the
+  settings beside it on the `game` service.
+- **A player and a character with a look**, chosen as the one they play, in the engine's tables. The player's
+  `authentikSub` or `email` is what the log-in says of them. Somebody without a character is sent to `home`. With a
+  character but no look they are sent to the look editor, which a visitor can't open.
+- **The end of a visit.** The engine doesn't clean up after visitors.
+
+What the engine does differently:
+
+- Somebody without a character goes to `home`, not to `/characters`.
+- The staff's screens in the town see a visitor as `asStaff` returns them: papers, events, who is here, the inbox,
+  homes and the reports on a game. Return the player unchanged if visitors shouldn't try those. It doesn't make them
+  staff anywhere else: not for NPCs, doors or the manager.
+- Papers take no pictures, and the prop editor has no link to send art in.
+- The chat panel has no list of homes, and the form about a game has no link to a page outside the town.
+- A game table is free again two minutes after its players left, not after an hour.
+- Staff hear of each call for a Guide, and whoever sends a message to players gets it too.
+
+**Visitors in one room still see and hear each other**, and what one changes there, others find. If each should have
+the place to themselves, give each a room of their own. If they may try the staff's screens, answer
+`whosHere.insteadOfVisitors` too: it says who those screens list, and so who gets the messages visitors send as staff.
+`reportsOn` says whom the report on a game counts.
 
 ## Doors to other worlds
 
@@ -186,6 +244,18 @@ the newest where a script doesn't say where it is. A page or script that offers 
 - `isNote: true`: it only tells something. It shows as text, not as a button.
 
 None is needed. Without them the newest shows, as before.
+
+A page that keeps the player busy, such as a fight, can hold all the others back:
+
+```js
+const hold = WA.ui.holdActionMessages();
+// ... and when it is over:
+hold.remove();
+```
+
+Until then only that page's own messages show, and Space does nothing else, whatever their `turn` is. It also ends
+when the page closes or the player leaves the room. Nobody else can end it. A player somebody is dragging can still get
+loose.
 
 ### People your server sends in
 

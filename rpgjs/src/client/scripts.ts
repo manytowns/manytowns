@@ -8,6 +8,7 @@ import type { IndoorDoors, NamedPlace } from "./indoor-doors";
 import { type Mark, marksOn } from "./marks";
 import { personMenu } from "./people";
 import { type Turn, TURNS } from "./offers";
+import { hasVoice } from "./settings";
 import { gameScreen } from "./ui";
 import type { Walked } from "./walk";
 
@@ -124,8 +125,15 @@ export function startScripts(world: World) {
           inside: new Set(),
           asked: new Set(),
         });
+        // A page may lead on to another one in the same frame. That one says again what it holds.
+        frame.addEventListener("load", () => {
+          const one = frames.get(frame);
+          if (one && screen.letOffers(promptKey(one, ""))) news("holds", undefined, [one]);
+        });
       },
       drop: (frame) => {
+        const gone = frames.get(frame);
+        if (gone) screen.letOffers(promptKey(gone, ""));
         frames.delete(frame);
         hideBodies();
       },
@@ -291,6 +299,8 @@ export function startScripts(world: World) {
       });
     },
     removePrompt: (from, id: string) => screen.withdraw(promptKey(from, id)),
+    holdPrompts: (from, id: string) => screen.holdOffers(promptKey(from, String(id))),
+    letPrompts: (from, id: string) => screen.letOffers(promptKey(from, String(id))),
     addAction: (from, id: string, label: string) =>
       menu.offer(id, label, () => fire(`action:${id}:${label}`, undefined, [from])),
     addChoices: (from, id: string, label: string, title: string, choices: string[]) =>
@@ -414,7 +424,7 @@ export function startScripts(world: World) {
       const { me } = place!;
       // The menu puts the last one offered on top.
       if (!me.tags.includes("lightkeeper")) menu.offer(id, "Report them", () => report(person));
-      if (me.tags.includes("admin"))
+      if (me.tags.includes("admin") && hasVoice())
         menu.offer(id, "Turn off their microphone", () => world.send("mute", id));
       menu.offer(id, "Follow them", () => world.follow(id));
       const more = world.offerFor(id);

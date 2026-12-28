@@ -318,6 +318,9 @@ button:active:not(:disabled) {
   color: inherit;
   font: inherit;
 }
+.voiceless #mic,
+.voiceless #devices-note,
+.voiceless #settings label:has(#camera-on, #microphone, #camera),
 #settings label[hidden],
 #emotes[hidden],
 #emotes [hidden] {

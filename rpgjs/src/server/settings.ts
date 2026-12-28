@@ -20,6 +20,12 @@ function readHost() {
     openPages: readOpenPages(readFileSync(need("OPEN_PAGES_FILE"), "utf8")),
   };
 }
+/** Whether browsers may call each other directly, which shows each of them the other's internet address. */
+export function readDirectCalls(value = process.env.DIRECT_CALLS): boolean {
+  if (!value || value === "on") return true;
+  if (value === "off") return false;
+  throw new Error('DIRECT_CALLS is "on" or "off"');
+}
 /** Anybody on the internet can try to guess it. */
 const SHORTEST_PASSWORD = 16;
 
@@ -67,6 +73,7 @@ export function readSettings() {
            */
           byAccount: process.env.EMAIL_ACCOUNTS === "true",
         },
+    directCalls: readDirectCalls(),
     /** For crowds. All three or none. */
     voiceServer:
       process.env.LIVEKIT_HOST && process.env.LIVEKIT_API_KEY && process.env.LIVEKIT_API_SECRET

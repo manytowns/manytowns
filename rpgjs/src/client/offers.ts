@@ -34,3 +34,16 @@ export function offerNow<One extends Offer>(offers: One[], me: Point | undefined
   }
   return best;
 }
+
+/** Whose it is: a page's or script's own begin with its number and a colon, the game's own don't. */
+export const ownerOf = (id: string): string => id.slice(0, id.indexOf(":") + 1);
+
+/**
+ * While somebody holds the others back, such as a fight's page, only theirs show. What the game
+ * itself can't put off, such as getting loose from somebody who drags you, still does.
+ */
+export function isHeldBack(id: string, { turn }: Offer, holds: ReadonlySet<string>): boolean {
+  if (!holds.size) return false;
+  const owner = ownerOf(id);
+  return owner ? ![...holds].some((hold) => ownerOf(hold) === owner) : turn !== "first";
+}

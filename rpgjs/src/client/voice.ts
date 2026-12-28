@@ -1,8 +1,8 @@
 /**
  * Voices by distance, and the cameras of who turned theirs on. They come by the voice server
  * (voice-server.ts). Where there is none, browsers call each other directly (WebRTC), and the game
- * server only passes on the notes that set a call up. How loud somebody is, from which side and past
- * which walls is the live game's own arithmetic.
+ * server only passes on the notes that set a call up. A host can turn direct calls off. How loud
+ * somebody is, from which side and past which walls is the live game's own arithmetic.
  */
 import {
   CLEAR_CUTOFF_HZ,
@@ -65,6 +65,10 @@ interface Room {
   hearing: Hearing;
   /** Where everybody hears everybody, such as round a fight. */
   together(): SpatialArea | undefined;
+  /** Whether browsers may call each other directly here. */
+  mayCall(): boolean;
+  /** Without direct calls: the voice server stopped or started answering. */
+  lost(isLost: boolean, isInUse: boolean): void;
   iceServers(): RTCIceServer[];
   isBlocked(uuid: string): boolean;
   send(to: string, data: unknown): void;
@@ -96,6 +100,7 @@ export function voices(room: Room) {
   let server = voiceServer(undefined, heard);
   let mic: MediaStreamTrack | undefined;
   let camera: MediaStreamTrack | undefined;
+  let isLost = false;
   let mine: { from: MediaStreamAudioSourceNode; level: AnalyserNode } | undefined;
 
   function mixOf(me: Point, other: Speaker): MuffledMix {
@@ -175,6 +180,7 @@ export function voices(room: Room) {
   }
 
   function look(): void {
+    lookForServer();
     const me = room.me();
     if (me) room.show(me.id, camera);
     if (mine && me) room.talking(me.id, !!mic && levelOf(mine.level) > TALKING);
@@ -211,17 +217,24 @@ export function voices(room: Room) {
       if (distance > IN_REACH || calls.has(id)) continue;
       if (server.has(id)) hearFrom(id);
       // One of the two rings, or both would at once.
-      else if (me!.id < id && !server.isComing()) void ring(id).catch(failed);
+      else if (room.mayCall() && me!.id < id && !server.isComing()) void ring(id).catch(failed);
     }
     server.near([...calls].flatMap(([id, { peer }]) => (peer ? [] : [id])));
   }
   setInterval(look, EVERY_MS);
+  /** While it is still coming, such as in the next room, what we last knew holds. */
+  function lookForServer(): void {
+    if (room.mayCall() || !(isLost ? server.isUp() : server.isDown())) return;
+    isLost = !isLost;
+    room.lost(isLost, !!mic || !!camera);
+  }
   /** Somebody who walks off in the middle of setting up a call is no fault. */
   const failed = (error: Error) => {
     if (error.name !== "InvalidStateError") console.error(error);
   };
 
   async function take(from: string, data: any): Promise<void> {
+    if (!room.mayCall()) return;
     const other = room.others().find(({ id }) => id === from);
     if (!other || room.isBlocked(other.uuid)) return;
     if (data?.description?.type === "offer") {
@@ -298,12 +311,13 @@ export function voices(room: Room) {
     enter(pass: VoicePass | undefined): void {
       for (const id of [...calls.keys()]) hangUp(id);
       server.leave();
-      server = voiceServer(pass, heard);
+      server = voiceServer(pass, heard, !room.mayCall());
       server.speak(mic);
       server.film(camera);
     },
     speak,
     film,
+    isLost: () => isLost,
     take: (from: string, data: unknown) => void take(from, data).catch(failed),
     /** For trying it out: how everybody comes in. */
     levels: () =>

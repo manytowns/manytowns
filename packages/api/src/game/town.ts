@@ -93,6 +93,11 @@ export interface NpcLook {
 }
 
 export interface TownRules {
+  /**
+   * The hour the towns start at, such as "22:00", and stay at until staff pick another one or the real
+   * time. A map that names an hour of its own keeps it. Default: the real time.
+   */
+  startHour?: string;
   /** What on a character opens a door. Default: only keys, guest lists and the engine's secrets. */
   openers?: {
     groups(): Promise<readonly OpenerGroup[]>;
@@ -269,6 +274,12 @@ export interface Contest {
   page: string;
   /** What stands over their names, in a word or two, such as "In a duel". Default: "Busy". */
   says?: string;
+}
+
+/** Said wrong, every town would quietly start at the real time. */
+export function assertStartHour({ startHour }: Pick<TownRules, "startHour">): void {
+  if (startHour === undefined || /^([01]\d|2[0-3]):[0-5]\d$/u.test(startHour)) return;
+  throw new Error(`startHour is "${startHour}". Write it as "22:00", from "00:00" to "23:59".`);
 }
 
 /** Why something can't be done, in words for the player. Answered with 400. */

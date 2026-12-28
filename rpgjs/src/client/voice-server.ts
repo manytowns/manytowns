@@ -17,11 +17,14 @@ interface Heard {
   dark(id: string): void;
 }
 
-export function voiceServer(pass: VoicePass | undefined, heard: Heard) {
+/** `isOnlyWay` is for a world without direct calls: it never stops trying. */
+export function voiceServer(pass: VoicePass | undefined, heard: Heard, isOnlyWay = false) {
   const startedAt = Date.now();
   let room: Room | undefined;
   let livekit: typeof import("livekit-client") | undefined;
   let isUp = false;
+  /** It dropped, and the library is trying to get it back by itself, which can take a minute. */
+  let brokenAt: number | undefined;
   let hasFailed = !pass;
   let isOver = false;
   let near = "";
@@ -76,7 +79,11 @@ export function voiceServer(pass: VoicePass | undefined, heard: Heard) {
       .on(RoomEvent.TrackUnsubscribed, (track, _publication, person) => {
         if (track.kind === Track.Kind.Video) heard.dark(person.identity);
       })
+      .on(RoomEvent.SignalReconnecting, () => (brokenAt ??= Date.now()))
+      .on(RoomEvent.Reconnecting, () => (brokenAt ??= Date.now()))
+      .on(RoomEvent.Reconnected, () => (brokenAt = undefined))
       .on(RoomEvent.Disconnected, (reason) => {
+        brokenAt = undefined;
         // The same person came in again, in another tab: that one has the line now.
         const isLost = isUp && !isOver && reason !== DisconnectReason.DUPLICATE_IDENTITY;
         isUp = false;
@@ -97,17 +104,20 @@ export function voiceServer(pass: VoicePass | undefined, heard: Heard) {
       } catch (error) {
         if (isOver) return;
         hasFailed = true;
-        if (!tries) console.warn("No line to the voice server. Calling people directly.", error);
-        if (++tries < TRIES) setTimeout(() => void join(), AGAIN_MS);
+        if (!tries) console.warn("No line to the voice server.", error);
+        if (++tries < TRIES || isOnlyWay) setTimeout(() => void join(), AGAIN_MS);
       }
     };
     await join();
   }
   if (pass) void connect(pass).catch(() => (hasFailed = true));
+  const isComing = () => !isUp && !hasFailed && Date.now() - startedAt < COMING_MS;
 
   return {
     /** Whether to hold on with direct calls. */
-    isComing: () => !isUp && !hasFailed && Date.now() - startedAt < COMING_MS,
+    isComing,
+    isDown: () => (isUp ? !!brokenAt && Date.now() - brokenAt > COMING_MS : !isComing()),
+    isUp: () => isUp && !brokenAt,
     /** Both of two people see each other there, or neither does, so they agree which way to talk. */
     has: (id: string) => isUp && !!room?.remoteParticipants.has(id),
     /** Who may hear me, and whom I listen to. */

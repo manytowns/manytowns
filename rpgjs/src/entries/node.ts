@@ -20,9 +20,11 @@ import game, {
   layProps,
   people,
   readPropsWith,
+  refuseCalls,
   sayIn,
   setUpRoom,
   stageOf,
+  startAt,
   tellRoom,
   wallsNow,
   watchWeather,
@@ -48,6 +50,7 @@ import { TOWN_WEATHER_VARIABLE } from "../shared/weather";
 import { fromMiddle } from "../world/room";
 
 const settings = readSettings();
+if (!settings.directCalls) refuseCalls();
 const pages = resolve(dirname(fileURLToPath(import.meta.url)), "../client");
 const theme = readTheme(settings.theme.base, settings.theme.game);
 const page = readFileSync(resolve(pages, "index.html"), "utf8").replace(
@@ -163,6 +166,7 @@ app.post("/enter", express.json({ limit: "10kb" }), async (request, reply) => {
   if (!("wamUrl" in answer)) {
     return reply.json({ ...answer, isGuest: Boolean(login.session(request)?.home) });
   }
+  startAt(answer.startHour);
   const id = idOf(asked.href);
   const room = await rooms.open(id, answer.wamUrl);
   if (answer.townClock) {
@@ -194,6 +198,8 @@ app.post("/enter", express.json({ limit: "10kb" }), async (request, reply) => {
     ticket,
     id,
     voicePass: voicePass(settings.voiceServer, id, me),
+    directCalls: settings.directCalls,
+    ...(settings.directCalls ? {} : { iceServers: [] }),
     room: settings.playUrl + asked.pathname,
     pagesUrl: settings.pagesUrl,
   });

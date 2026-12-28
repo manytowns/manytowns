@@ -13,7 +13,7 @@ import {
   toMiddle,
 } from "../world/room";
 import { OUTSIDE_VARIABLE } from "../shared/outside";
-import { TOWN_CLOCK_VARIABLE } from "../shared/room-light";
+import { REAL_TIME, TOWN_CLOCK_VARIABLE } from "../shared/room-light";
 import {
   REAL_WEATHER_VARIABLE,
   TOWN_WEATHER_VARIABLE,
@@ -65,6 +65,10 @@ const ON_THE_WAY_MS = 10_000;
 
 export const people = presence();
 export const keep = keepIn(process.env.STATE_FILE ?? "rooms.state.json");
+
+let mayCall = true;
+/** Without this no browser can set up a direct call, whatever it was changed to ask for. */
+export const refuseCalls = (): void => void (mayCall = false);
 
 const addresses = new Map<string, string>();
 const visitOf = new WeakMap<RpgPlayer, Visit>();
@@ -145,12 +149,35 @@ function showOf(map: any, id: string, name: string, value: unknown): void {
 }
 
 /** A room as it is now. What it remembers stays, apart from what the map no longer has. */
+/** The hour the game's towns start at, until staff pick one. */
+let startHour: string | undefined;
+function firstOf(name: string, variable: TiledObject): unknown {
+  const said = property(variable, "default");
+  return name === TOWN_CLOCK_VARIABLE && said === REAL_TIME ? (startHour ?? said) : said;
+}
+/** Known once somebody comes in. Rooms that are open by then, such as for the NPCs, change over. */
+export function startAt(hour: string | undefined): void {
+  if (hour === startHour) return;
+  startHour = hour;
+  for (const [room, known] of variables) {
+    const clock = known.get(TOWN_CLOCK_VARIABLE);
+    if (!clock || keep.of(room)[TOWN_CLOCK_VARIABLE] !== undefined) continue;
+    sayIn(room, TOWN_CLOCK_VARIABLE, firstOf(TOWN_CLOCK_VARIABLE, clock));
+    hearers
+      .get(room)
+      ?.forEach((heard) =>
+        heard(TOWN_CLOCK_VARIABLE, remembered.get(room)!.get(TOWN_CLOCK_VARIABLE)),
+      );
+    weatherPicked(room);
+  }
+}
+
 export function setUpRoom({ id, map }: Room): void {
   const known = variablesOf(map);
   const before = remembered.get(id) ?? new Map(Object.entries(keep.of(id)));
   variables.set(id, known);
   const now = new Map(
-    [...known].map(([name, one]) => [name, before.get(name) ?? property(one, "default")]),
+    [...known].map(([name, one]) => [name, before.get(name) ?? firstOf(name, one)]),
   );
   for (const name of SERVER_SAYS) if (before.has(name)) now.set(name, before.get(name));
   remembered.set(id, now);
@@ -188,7 +215,9 @@ let weatherPicked = (_room: string): void => {};
 export const watchWeather = (how: typeof weatherPicked) => void (weatherPicked = how);
 /** What a room keeps, also while nobody has been in it. */
 export const keptIn = (room: string, name: string): unknown =>
-  remembered.get(room)?.get(name) ?? keep.of(room)[name];
+  remembered.get(room)?.get(name) ??
+  keep.of(room)[name] ??
+  (name === TOWN_CLOCK_VARIABLE ? startHour : undefined);
 /** Our own server's word, to everybody in the room and whoever comes in later. */
 export function sayIn(room: string, name: string, value: unknown): void {
   remembered.get(room)?.set(name, value);
@@ -441,6 +470,7 @@ const map = {
     );
     /** Two browsers setting up a voice call. */
     hear("call", (from: RpgPlayer, note: any) => {
+      if (!mayCall) return;
       if (!fits(note) || !mayDo(from, "call")) return;
       whoIs(note?.to)?.emit("call", { from: from.id, data: note.data });
     });

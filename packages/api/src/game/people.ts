@@ -53,6 +53,9 @@ export interface LookGuide {
 /** The database, or a change to it under way. */
 type Reader = Pick<Db, "query" | "select">;
 
+/** The change to the database that deletes an account. */
+export type DeletionTx = Parameters<Parameters<Db["transaction"]>[0]>[0];
+
 export interface PeopleRules {
   /**
    * The game signs people in itself. The engine then refuses to start with its email accounts
@@ -104,6 +107,17 @@ export interface PeopleRules {
       characterIds: readonly string[],
     ): Promise<ReadonlyMap<string, { characterId: string; playerId: string }>>;
   };
+  /**
+   * Somebody's account is deleted, by themselves or by staff they asked. Delete or empty what the game
+   * keeps about them, in `tx`: it is kept together with the engine's own part, or not at all. A throw
+   * keeps the whole account, and they are asked to try again. The ids stay in the engine's tables,
+   * without a name. Asked before the sign-in is deleted, so do nothing here that can't be undone.
+   * Only with the engine's email accounts. Default: the game keeps nothing about people.
+   */
+  accountDeleted?(
+    tx: DeletionTx,
+    who: { playerId: string; characterIds: readonly string[] },
+  ): Promise<void>;
   /** The id people have in the game's own database, brought along by its sign-in. Default: none. */
   outsideIdentity?: OutsideIdentity;
   /** What GET /me says besides who somebody is. Default: nothing more. */

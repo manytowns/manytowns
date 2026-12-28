@@ -1,5 +1,6 @@
 /** What a player can do with another one's figure, and with their own microphone. */
 import type { Person } from "./scripts";
+import { hasVoice } from "./settings";
 
 const $ = (id: string) => document.getElementById(id)!;
 
@@ -76,7 +77,7 @@ export function personMenu() {
       pressed = at;
       $("person-actions").replaceChildren();
       const on = !isBlocked(uuid);
-      if (!isNpc)
+      if (!isNpc && hasVoice())
         add(last(on ? "Block their voice" : "Unblock their voice", () => block(uuid, on)));
       box.hidden = false;
       show(name);
@@ -105,10 +106,19 @@ export function personMenu() {
   };
 }
 
+/** Read by whoever turns their microphone or camera on while the voice server doesn't answer. */
+export const VOICE_LOST = {
+  title: "Voice isn't working right now",
+  text: "Nobody can hear or see you at the moment. We keep trying, so try again in a minute.",
+  /** For somebody who had theirs on. It stays on. */
+  went: "Nobody can hear or see you at the moment. What you turned on stays on, and works again by itself.",
+} as const;
+
 /** Off until they turn it on, also after a reload, so nobody is heard without knowing it. */
 export function microphone(
   speak: (on: boolean) => Promise<void>,
   tell: (title: string, text: string) => void,
+  isLost: () => boolean,
 ) {
   const button = $("mic") as HTMLButtonElement;
   let isOn = false;
@@ -122,10 +132,13 @@ export function microphone(
   };
   const show = () => {
     button.setAttribute("aria-pressed", String(isOn));
-    button.title = isOn ? "Your microphone is on. Turn it off" : "Turn your microphone on";
+    if (isLost())
+      button.title = isOn ? `${VOICE_LOST.title}. Turn your microphone off` : VOICE_LOST.title;
+    else button.title = isOn ? "Your microphone is on. Turn it off" : "Turn your microphone on";
     button.setAttribute("aria-label", button.title);
   };
   button.onclick = async () => {
+    if (!isOn && isLost()) return tell(VOICE_LOST.title, VOICE_LOST.text);
     button.disabled = true;
     try {
       await speak(!isOn);
@@ -143,5 +156,5 @@ export function microphone(
   show();
   /** They picked another one under Settings. */
   const again = () => void (isOn && speak(true).catch(mute));
-  return { mute, again };
+  return { mute, again, show };
 }
