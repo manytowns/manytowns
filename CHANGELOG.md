@@ -2,7 +2,7 @@
 
 What changed for people who play or run a game, newest first.
 
-## [Unreleased]
+## [Unreleased] (follows 0.1.8)
 
 ### Added
 
