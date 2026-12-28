@@ -24,7 +24,6 @@ What changed for people who play or run a game, newest first.
 - **A wide piece's light can sit where its lamp or window is.** `across` moves it to the right, beside `drop`, in
   a game's `lights`. See "Props that a whole setting shares" in `docs/art.md`. Maps that are already built don't
   change, and no game has to change anything.
-
 - **A host can turn direct voice calls off**, so that no player can find out another one's internet address:
   `DIRECT_CALLS=off` in `.env`. Voice then needs a voice server. Without one, the microphone and camera buttons are
   gone. Direct calls stay on unless you do this. See "Voice" in `docs/running.md`.
