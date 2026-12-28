@@ -1,6 +1,6 @@
 import type { Container, Sprite } from "pixi.js";
 import { lifts } from "./crowd";
-import { type Box, framed, isInside } from "./framing";
+import { type Box, framed, isInside, movedBy } from "./framing";
 
 /** Tall enough to read a face, small enough to see who is coming. */
 const TILES_HIGH = 15;
@@ -22,7 +22,9 @@ export function zoomIn(inside: Container): () => void {
   if (!view) return () => {};
   camera = view;
   lookAsUsual();
-  const fit = () => view.setZoom(usualZoom(), true);
+  const fit = () => {
+    if (!isMoved) view.setZoom(usualZoom(), true);
+  };
   fit();
   addEventListener("resize", fit);
   return () => removeEventListener("resize", fit);
@@ -52,6 +54,10 @@ let world: Container | undefined;
 let camera: any;
 /** What the view shows whole, for as long as it does. */
 let framing: Box | undefined;
+/** How near the view comes to show that, once it is there. */
+let aimed = 1;
+/** Somebody moved the view themselves. It stays there, whatever the pages over the game do. */
+let isMoved = false;
 export const onScreen = (at: { x: number; y: number }) =>
   world && !world.destroyed
     ? {
@@ -68,16 +74,19 @@ export const onMap = (x: number, y: number) =>
  */
 export function lookAt(
   position: { x: number; y: number },
-  isSmooth: boolean,
+  isSmooth: boolean | undefined,
   free: () => Box,
 ): void {
-  if (framing) showWhole({ ...position, width: 0, height: 0 }, free());
-  else if (isSmooth) camera?.animate({ position, time: LOOK_MS, ease: "easeInOutSine" });
+  if (framing) return showWhole({ ...position, width: 0, height: 0 }, free(), isSmooth);
+  isMoved = false;
+  camera?.plugins.resume("clamp");
+  if (isSmooth) camera?.animate({ position, time: LOOK_MS, ease: "easeInOutSine" });
   else camera?.moveCenter(position.x, position.y);
 }
 /** The view as it is when it follows somebody: as near as usual, and never past the map's edge. */
 export function lookAsUsual(): void {
   framing = undefined;
+  isMoved = false;
   if (!camera) return;
   camera.plugins.resume("clamp");
   if (camera.scale.x !== usualZoom()) camera.setZoom(usualZoom(), true);
@@ -86,20 +95,48 @@ export function lookAsUsual(): void {
  * All of this part of the map, between the pages that lie over the game. Past the map's edge if it
  * must be, or a page would cover what is down there. A spot alone keeps how near the view is.
  */
-export function showWhole(area: Box, free: Box): void {
+export function showWhole(area: Box, free: Box, isSmooth?: boolean): void {
   if (!camera) return;
   framing = area;
+  isMoved = false;
   const size = { width: camera.screenWidth, height: camera.screenHeight };
   const isSpot = area.width === 0;
   const { zoom, middle } = framed(area, free, size, isSpot ? camera.scale.x : usualZoom(), {
     width: camera.worldWidth,
     height: camera.worldHeight,
   });
+  aimed = zoom;
   camera.plugins.pause("clamp");
-  camera.animate({ position: middle, scale: zoom, time: LOOK_MS, ease: "easeInOutSine" });
+  // Scripts that say nothing about it have always had it glide.
+  if (isSmooth !== false) {
+    camera.animate({ position: middle, scale: zoom, time: LOOK_MS, ease: "easeInOutSine" });
+    return;
+  }
+  camera.plugins.remove("animate");
+  camera.setZoom(zoom, true);
+  camera.moveCenter(middle.x, middle.y);
+}
+/**
+ * Moves the view this far over the map, at once and as near as it is. Whoever it followed must be let
+ * go first.
+ */
+export function moveView(by: { x: number; y: number }, free: Box): void {
+  if (!camera) return;
+  // On its way somewhere it stops there, but not halfway to how near it was to come.
+  if (camera.plugins.get("animate")) {
+    camera.plugins.remove("animate");
+    if (framing) camera.setZoom(aimed, true);
+  }
+  isMoved = true;
+  camera.plugins.pause("clamp");
+  const size = { width: camera.screenWidth, height: camera.screenHeight };
+  const world = { width: camera.worldWidth, height: camera.worldHeight };
+  const { x, y } = movedBy(camera.center, by, free, size, camera.scale.x, world);
+  camera.moveCenter(x, y);
 }
 /** A page over the game grew or moved: turns the view again if that hid part of what it shows. */
 export function showStill(free: Box): void {
+  if (isMoved) return;
   const from = framing && onScreen(framing);
   if (!framing || !from) return;
   const { x, y, scale } = from;

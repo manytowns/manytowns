@@ -54,6 +54,32 @@ export function framed(
   return { zoom, middle: { x: along("x", "width"), y: along("y", "height") } };
 }
 
+/**
+ * Where the middle of the view goes when it is moved `by` this far on the map. It stops where the
+ * map's edge comes to the edge of what is free, as `framed` does for a spot there, so nothing stays
+ * under a page. Whatever already lies further out stays, or the map would slip from under a finger.
+ */
+export function movedBy(
+  middle: { x: number; y: number },
+  by: { x: number; y: number },
+  free: Box,
+  screen: { width: number; height: number },
+  zoom: number,
+  world: { width: number; height: number },
+): { x: number; y: number } {
+  const along = (start: "x" | "y", size: "width" | "height") => {
+    const half = screen[size] / 2 / zoom;
+    const first = half - free[start] / zoom;
+    const last = world[size] + half - (free[start] + free[size]) / zoom;
+    // With room for all of the map there is nothing to look for.
+    const rest = Math.min(Math.max(world[size] / 2, last), first);
+    const [least, most] = first < last ? [first, last] : [rest, rest];
+    const at = middle[start];
+    return Math.min(Math.max(at + by[start], Math.min(least, at)), Math.max(most, at));
+  };
+  return { x: along("x", "width"), y: along("y", "height") };
+}
+
 /** What is left of the screen between pages along its top and its bottom. */
 export function freeOf(screen: { width: number; height: number }, pages: readonly Box[]): Box {
   let [top, bottom] = [0, screen.height];

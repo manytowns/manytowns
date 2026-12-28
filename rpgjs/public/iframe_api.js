@@ -369,6 +369,8 @@
       set: (x, y, width, height, lock, smooth) =>
         tell("lookAt", { x, y, width, height, lock, smooth }),
       followPlayer: (smooth) => tell("lookAt", null, smooth),
+      // This game's own: moves the view this far over the map, until the next of the two above.
+      panBy: (dx, dy) => tell("panBy", dx, dy),
     },
     chat: {
       sendChatMessage: (message, options) => tell("chatMessage", message, options),

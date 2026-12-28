@@ -27,7 +27,9 @@ export interface World {
   slow(pace: unknown): void;
   follow(id: string): void;
   /** Turns the view to a spot, to all of the part of the map round it, or back to the player. */
-  look(at: LookedAt | null, isSmooth: boolean): void;
+  look(at: LookedAt | null, isSmooth?: boolean): void;
+  /** Moves the view this far over the map, at once. */
+  moveView(by: Point): void;
   /** Something that lies over the game came, went or changed its size. */
   pagesMoved(): void;
   pressToWalk(on: boolean): void;
@@ -328,7 +330,11 @@ export function startScripts(world: World) {
     closeSide: (_from, id?: string) => screen.closeSide(id),
     holdStill: (_from, on: boolean) => world.holdStill(on),
     lookAt: (_from, at: LookedAt | null, isSmooth?: boolean) =>
-      world.look(at, !!(at ? at.smooth : isSmooth)),
+      world.look(at, at ? at.smooth : isSmooth),
+    panBy(_from, x: unknown, y: unknown) {
+      if (![x, y].every(Number.isFinite)) throw new Error("panBy needs two numbers");
+      world.moveView({ x: Number(x), y: Number(y) });
+    },
     pressToWalk: (_from, on: boolean) => world.pressToWalk(on),
     chatMessage: () => notYet("lines in the out-of-character chat"),
   };
