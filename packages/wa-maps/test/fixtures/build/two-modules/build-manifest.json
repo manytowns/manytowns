@@ -2,16 +2,16 @@
   "schemaVersion": "build-manifest@1",
   "fixtureProfile": "hermetic-substitute",
   "publishable": false,
-  "contentHash": "6f3d3805c247ea9a84c501600bf1bf8ab022aaf0819e4ce915024893e8fe16ff",
+  "contentHash": "6d2402cf7a1b6522d63c3a6ba0c0a32aec0cf9570304b2694036c7ae5f3d2e04",
   "inputSnapshotHash": "67c9cff21f71e760b0f9ae17736c76b51b2bb6a823606eaab97bb63e6c4ccb6c",
   "generator": {
     "schemaVersion": "compiler-fingerprint@1",
     "packageVersion": "0.0.1",
-    "gitCommitSha": "17aaba73feb923196cb70eb6eaa26decb2f483f9",
+    "gitCommitSha": "e808db7e7de4ced66f9c29ae7cc5b97fc3b7fe92",
     "gitState": "clean",
     "sourceTreeSha256": "06d9841b4ee25f63c8239d9b8953f66c6583f55bf6085d411e72e08fc2299dfc",
     "dirtySourceManifestSha256": null,
-    "generatorVersion": "0.0.1+git.17aaba73feb9",
+    "generatorVersion": "0.0.1+git.e808db7e7de4",
     "mapSchemaVersion": "map-ir@1",
     "worldSchemaVersion": "world-spec@1",
     "roomSchemaVersion": "room-spec@1",
@@ -27,13 +27,13 @@
   "buildInputs": {
     "path": "build-inputs.json",
     "role": "input-snapshot",
-    "sha256": "33b3c643a2fe51462e5b66226429ec5dbd53ee536cfc7892214e3416a61d45ac",
+    "sha256": "960da01fbe84774ed00a1e09934123f86dc4a2249940bee28eb0bc7bbad93a35",
     "byteLength": 15002
   },
   "validationReport": {
     "path": "validation-report.json",
     "role": "validation-report",
-    "sha256": "e6cae412fc5d4e05a08cf5f96846037d2a89e3c9ea854ef020bf0503c3774594",
+    "sha256": "b81e106a8f797864d812855cbb5a303659cdd549dd3e4dfdb15a9a1bcfbfe8da",
     "byteLength": 452883
   },
   "compatibilityProfile": {
@@ -1869,13 +1869,13 @@
     {
       "path": "artifact-digests.json",
       "role": "metadata",
-      "sha256": "651855f44f26c13cd23c43ef494443610889692e1846bd54b3425f11b8776217",
+      "sha256": "a8349fbf917f35abb6fa9222365f2c6d3dece08c12b7c99229820a13f64f05b6",
       "byteLength": 62663
     },
     {
       "path": "build-inputs.json",
       "role": "input-snapshot",
-      "sha256": "33b3c643a2fe51462e5b66226429ec5dbd53ee536cfc7892214e3416a61d45ac",
+      "sha256": "960da01fbe84774ed00a1e09934123f86dc4a2249940bee28eb0bc7bbad93a35",
       "byteLength": 15002
     },
     {
@@ -1995,7 +1995,7 @@
     {
       "path": "validation-report.json",
       "role": "validation-report",
-      "sha256": "e6cae412fc5d4e05a08cf5f96846037d2a89e3c9ea854ef020bf0503c3774594",
+      "sha256": "b81e106a8f797864d812855cbb5a303659cdd549dd3e4dfdb15a9a1bcfbfe8da",
       "byteLength": 452883
     }
   ],

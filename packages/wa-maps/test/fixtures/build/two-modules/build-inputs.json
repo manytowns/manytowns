@@ -414,11 +414,11 @@
   "compiler": {
     "schemaVersion": "compiler-fingerprint@1",
     "packageVersion": "0.0.1",
-    "gitCommitSha": "17aaba73feb923196cb70eb6eaa26decb2f483f9",
+    "gitCommitSha": "e808db7e7de4ced66f9c29ae7cc5b97fc3b7fe92",
     "gitState": "clean",
     "sourceTreeSha256": "06d9841b4ee25f63c8239d9b8953f66c6583f55bf6085d411e72e08fc2299dfc",
     "dirtySourceManifestSha256": null,
-    "generatorVersion": "0.0.1+git.17aaba73feb9",
+    "generatorVersion": "0.0.1+git.e808db7e7de4",
     "mapSchemaVersion": "map-ir@1",
     "worldSchemaVersion": "world-spec@1",
     "roomSchemaVersion": "room-spec@1",
