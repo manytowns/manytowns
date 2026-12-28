@@ -3,6 +3,7 @@
  * server throws the dice and keeps the points; this marks what scores and sends what
  * was picked.
  */
+import { drawDie, markDie } from "./rp-dice.ts";
 import { group, score, scoring, toggle } from "./rp-farkle-rules.ts";
 import type { Stakes, TableButton, TableLine, TableMode } from "./rp-game-table.ts";
 import { byId, el } from "./rp-screen.ts";
@@ -255,59 +256,6 @@ function changingADie(
   };
 }
 
-const PIPS: ReadonlyArray<ReadonlyArray<readonly [number, number]>> = [
-  [],
-  [[1, 1]],
-  [
-    [0, 0],
-    [2, 2],
-  ],
-  [
-    [0, 0],
-    [1, 1],
-    [2, 2],
-  ],
-  [
-    [0, 0],
-    [0, 2],
-    [2, 0],
-    [2, 2],
-  ],
-  [
-    [0, 0],
-    [0, 2],
-    [1, 1],
-    [2, 0],
-    [2, 2],
-  ],
-  [
-    [0, 0],
-    [0, 1],
-    [0, 2],
-    [2, 0],
-    [2, 1],
-    [2, 2],
-  ],
-];
-
-/** The face of a die. Drawn from numbers only, so nothing from the server is in the markup. */
-function drawPips(die: number): Node {
-  const holder = document.createElement("template");
-  const size = die === 1 ? 7.5 : 5.5;
-  const dots = (PIPS[die] ?? []).map(
-    ([x, y]) => `<circle cx="${15 + x * 15}" cy="${15 + y * 15}" r="${size}"/>`,
-  );
-  holder.innerHTML = `<svg viewBox="0 0 60 60" aria-hidden="true">${dots.join("")}</svg>`;
-  return holder.content.firstElementChild!;
-}
-
-function drawDie(die: number, label = String(die)): HTMLElement {
-  const node = el("div", "die", drawPips(die));
-  node.setAttribute("role", "img");
-  node.setAttribute("aria-label", label);
-  return node;
-}
-
 /** What drawing the table needs from the page round it. */
 export interface FarklePage {
   press(button: TableButton): void;
@@ -477,7 +425,7 @@ function drawDice(view: FarkleView, reader: FarkleReader, page: FarklePage): HTM
               ? `, scores with ${together.length - 1} others`
               : ", scores";
       const label = `${die}${more}`;
-      const node = together ? el("button", "die", drawPips(die)) : drawDie(die, label);
+      const node = together ? markDie(el("button", "die"), die) : drawDie(die, label);
       if (node instanceof HTMLButtonElement) {
         node.type = "button";
         node.id = `die-${place}`;

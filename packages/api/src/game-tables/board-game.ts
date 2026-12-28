@@ -96,6 +96,13 @@ function seatComputer(t: BoardState): void {
   }
 }
 
+/** The board before the first move, by the house rules. */
+const firstPosition = (t: BoardState, rules: BoardRules): Position =>
+  rules.create({
+    ...(rules.id === "checkers" ? { mustJump: isOn(t, rules, "must") } : {}),
+    ...(rules.id === "mancala" ? { stones: Number(ruleOf(rules.id, t.setup, "stones")) } : {}),
+  });
+
 /** Start a game between the two who sit here. */
 function begin(t: BoardState, rules: BoardRules): void {
   seatComputer(t);
@@ -106,7 +113,7 @@ function begin(t: BoardState, rules: BoardRules): void {
   t.sides = [first, ids.find((id) => id !== first)!];
   Object.assign(t, {
     phase: "playing",
-    position: rules.create({ mustJump: rules.id !== "checkers" || isOn(t, rules, "must") }),
+    position: firstPosition(t, rules),
     last: [],
     past: [],
     back: null,
@@ -120,7 +127,8 @@ function begin(t: BoardState, rules: BoardRules): void {
   });
   t.games += 1;
   t.step += 1;
-  say(t, null, `${byId(t, first).name} plays ${rules.colors[0]} and starts.`);
+  const plays = rules.colors ? `plays ${rules.colors[0]} and starts` : "starts";
+  say(t, null, `${byId(t, first).name} ${plays}.`);
 }
 
 function finish(
@@ -352,7 +360,7 @@ export function boardGame(rules: BoardRules, hasDraws = true): TableGame<BoardSt
         phase: t.phase,
         games: t.games,
         step: t.step,
-        cells: position?.cells ?? rules.create().cells,
+        cells: (position ?? firstPosition(t, rules)).cells,
         players: players.map(({ id: one, name, face, wins, left }, side) => ({
           id: one,
           name,

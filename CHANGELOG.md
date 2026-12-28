@@ -6,6 +6,12 @@ What changed for people who play or run a game, newest first.
 
 ### Added
 
+- **Four more games at the tables**: Texas hold'em, liar's dice, crown and anchor, and mancala. All of them can be
+  played with others or against the computer, for fun or for something you name. The first three can be played for
+  local currency too.
+- **A game can bring its own cards, boards, pieces and dice.** They are pictures in the `table/` folder of its look.
+  Whatever it leaves out is drawn as before. It can also give the suits, the symbols and the games other names, and
+  change the colors of the felt, the cards and the boards. See "The game tables" in `packages/theme/README.md`.
 - A link to the page about Manytowns shows a picture and a sentence where it is shared, such as in a chat. Links to
   Supported settings and to the list of towns show their title and a sentence.
 - `isFree: true` in a game's `site` puts "Free to play" on the page about Manytowns.
@@ -16,7 +22,9 @@ What changed for people who play or run a game, newest first.
   It says that players are 18 or older and that there is nothing to install. The first steps come after what there is
   to do, and a new part tells people who run a game how to run a town of their own. Where people can try the game
   without an account, that is the main button.
-- No game has to change anything.
+- The list of games on the start screen has two columns, so that all of them fit.
+- A game has to change nothing. A skill that swaps a card or throws a die again works in the same games as before,
+  not in the new ones.
 
 ## [0.1.11] - 2026-12-28
 

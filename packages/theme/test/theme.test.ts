@@ -113,6 +113,33 @@ test("only fonts and pictures in the folder can be asked for", () => {
   }
 });
 
+test("a look can bring pictures and names for the game tables", () => {
+  const game = pack({ table: { names: { spades: "swords" }, isPixelArt: true } });
+  mkdirSync(join(game, "table"));
+  for (const file of ["card-back.webp", "card-queen-hearts.png", "LICENSE.txt"]) {
+    writeFileSync(join(game, "table", file), "x");
+  }
+  assert.deepEqual(readTheme(MANYTOWNS, game).table, {
+    pictures: {
+      "card-back": "table/card-back.webp",
+      "card-queen-hearts": "table/card-queen-hearts.png",
+    },
+    names: { spades: "swords" },
+    isPixelArt: true,
+  });
+  assert.deepEqual(readTheme(MANYTOWNS).table, { pictures: {}, names: {}, isPixelArt: false });
+  writeFileSync(join(game, "table", "card-qeen.png"), "x");
+  assert.throws(() => readTheme(MANYTOWNS, game), /card-qeen/u);
+  for (const [wrong, about] of [
+    [{ names: { swords: "spades" } }, /swords/u],
+    [{ names: { spades: "" } }, /spades/u],
+    [{ pictures: {} }, /pictures/u],
+    [[], /table/u],
+  ] as const) {
+    assert.throws(() => readTheme(MANYTOWNS, pack({ table: wrong })), about);
+  }
+});
+
 function light(hex: string): number {
   const [r, g, b] = [1, 3, 5].map((start) => {
     const part = parseInt(hex.slice(start, start + 2), 16) / 255;
@@ -147,6 +174,18 @@ function check(theme: Theme, place: Place) {
     colors.quietPanel ? "quietPanel" : "quiet",
     ["ground", "panel"],
   ];
+  // Only the screens over the map have game tables.
+  if (place === "screens") {
+    for (const [front, back] of [
+      ["ink", "felt"],
+      ["quiet", "felt"],
+      ["cardInk", "card"],
+      ["cardRed", "card"],
+    ] as const) {
+      const found = contrast(colors[front]!, colors[back]!);
+      assert.ok(found >= 4.5, `${front} on ${back} is ${found.toFixed(2)} to 1`);
+    }
+  }
   // The screens over the map put fields and quiet words on these as well.
   const screens = place === "screens" ? ["well", "raised"] : [];
   for (const [pairs, least] of [
