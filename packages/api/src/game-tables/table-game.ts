@@ -57,6 +57,11 @@ export interface TableGame<State = unknown> {
   stacked?(state: State): StackView;
   /** The clock ran out on this seat; for a computer player, it makes its move. */
   timeOut(state: State, id: string): void;
+  /**
+   * How long nobody has to touch the table before it closes, while it waits for people who come
+   * and go; null for the usual hour. Not on an open site, where nobody comes back.
+   */
+  idleMs?(state: State): number | null;
   /** Nobody is there any more: end what is on, before everybody is made to leave. */
   stop?(state: State): void;
   /** Who is being waited for, a number that changes with every turn, and for how long. */
@@ -67,6 +72,13 @@ export interface TableGame<State = unknown> {
    * currency, what `totals` doesn't add up to is what the house won or lost.
    */
   ended(state: State): Ended | null;
+  /**
+   * Now nothing at the table may show that somebody did something, only that the time ran out: no
+   * count of moves goes up, and no other screen is told to look. Default: never.
+   */
+  isQuiet?(state: State): boolean;
+  /** Two people who can write to each other now without the others knowing. Default: nobody. */
+  pair?(state: State): readonly [string, string] | null;
   /** Everybody who ever sat here, also after they left, without the computer players. */
   totals(state: State): SeatTotals[];
   /** Who owes whom, or null when that is simply how the balances stand. */

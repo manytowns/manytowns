@@ -258,6 +258,7 @@ export function readTheme(base: string, game?: string): Theme {
     table: {
       pictures: Object.assign({}, ...packs.toReversed().map(({ pictures }) => pictures)),
       names: Object.assign({}, ...packs.toReversed().map(({ table }) => table?.names)),
+      lines: Object.assign({}, ...packs.toReversed().map(({ table }) => table?.lines)),
       isPixelArt:
         packs.find(({ table }) => table?.isPixelArt !== undefined)?.table?.isPixelArt ?? false,
     },

@@ -115,7 +115,13 @@ test("only fonts, pictures and styles in the folder can be asked for", () => {
 });
 
 test("a look can bring pictures and names for the game tables", () => {
-  const game = pack({ table: { names: { spades: "swords" }, isPixelArt: true } });
+  const game = pack({
+    table: {
+      names: { spades: "swords" },
+      lines: { night: "The {wolves} wake." },
+      isPixelArt: true,
+    },
+  });
   mkdirSync(join(game, "table"));
   for (const file of ["card-back.webp", "card-queen-hearts.png", "LICENSE.txt"]) {
     writeFileSync(join(game, "table", file), "x");
@@ -126,14 +132,23 @@ test("a look can bring pictures and names for the game tables", () => {
       "card-queen-hearts": "table/card-queen-hearts.png",
     },
     names: { spades: "swords" },
+    lines: { night: "The {wolves} wake." },
     isPixelArt: true,
   });
-  assert.deepEqual(readTheme(MANYTOWNS).table, { pictures: {}, names: {}, isPixelArt: false });
+  assert.deepEqual(readTheme(MANYTOWNS).table, {
+    pictures: {},
+    names: {},
+    lines: {},
+    isPixelArt: false,
+  });
   writeFileSync(join(game, "table", "card-qeen.png"), "x");
   assert.throws(() => readTheme(MANYTOWNS, game), /card-qeen/u);
   for (const [wrong, about] of [
     [{ names: { swords: "spades" } }, /swords/u],
     [{ names: { spades: "" } }, /spades/u],
+    [{ lines: { nigth: "Lights out." } }, /nigth/u],
+    [{ lines: { night: "{name} sleeps." } }, /\{name\}/u],
+    [{ lines: { "dawn-out": "Somebody is gone." } }, /\{name\}/u],
     [{ pictures: {} }, /pictures/u],
     [[], /table/u],
   ] as const) {

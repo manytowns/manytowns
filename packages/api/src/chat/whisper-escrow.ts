@@ -34,6 +34,7 @@ const SALT_BYTES = 16;
 /** The consent window: unreported whispers are deleted unread after this. */
 export const WHISPER_RETENTION_DAYS = 30;
 export const MAX_WHISPER_BODY = 400;
+const PAIR_LINES = 30;
 
 function rowKey(secret: string, salt: Buffer): Buffer {
   return Buffer.from(hkdfSync("sha256", Buffer.from(secret, "utf8"), salt, HKDF_INFO, KEY_BYTES));
@@ -162,6 +163,11 @@ export interface WhisperEscrowService {
   }): Promise<void>;
   /** The newest private messages to and from this player, oldest first. Never a whisper. */
   readOwnPrivate(playerId: string, limit: number): Promise<PrivateMessage[]>;
+  /** What these two whispered to each other since then, oldest first. For the two alone. */
+  readPair(
+    pair: readonly [playerA: string, playerB: string],
+    since: Date,
+  ): Promise<Array<{ senderPlayerId: string; body: string }>>;
   /**
    * Participant consent: unseal ONE reported conversation — a single
    * threadKey (pair + day) that the reporter must themselves be part of.
@@ -257,6 +263,28 @@ export function createWhisperEscrowService(db: Db, keyring: WhisperKeyring): Whi
         body: open(row) ?? "This message can't be read any more.",
         at: row.createdAt,
       }));
+    },
+
+    async readPair([one, other], since) {
+      const { whisperEscrow } = schema;
+      const sent = (from: string, to: string) =>
+        and(eq(whisperEscrow.senderPlayerId, from), eq(whisperEscrow.recipientPlayerId, to));
+      const rows = await db
+        .select()
+        .from(whisperEscrow)
+        .where(
+          and(
+            isNull(whisperEscrow.senderName),
+            sql`${whisperEscrow.createdAt} >= ${since.toISOString()}::timestamptz`,
+            or(sent(one, other), sent(other, one)),
+          ),
+        )
+        .orderBy(desc(whisperEscrow.id))
+        .limit(PAIR_LINES);
+      return rows.reverse().flatMap((row) => {
+        const body = open(row);
+        return body === null ? [] : [{ senderPlayerId: row.senderPlayerId, body }];
+      });
     },
 
     async unsealForReport({ reporterPlayerId, threadKey, reportId, at }) {

@@ -11,6 +11,7 @@ import { and, asc, desc, eq, gt, inArray, isNull, or, schema, sql } from "@manyt
 import type { TournamentMatchView, TournamentView } from "../chat/rp-tournament.ts";
 import {
   gameKind,
+  gamesOf,
   houseLine,
   readSetup,
   TOURNAMENT_NAME_MAX,
@@ -84,7 +85,7 @@ export function matchWinner(
   return first && second && chips(first) > chips(second) ? first.id : null;
 }
 
-export function createTournaments(db: Db, rules: Pick<TableRules, "tournament"> = {}) {
+export function createTournaments(db: Db, rules: Pick<TableRules, "tournament" | "games"> = {}) {
   const matchesOf = (tx: Db | Tx, id: string): Promise<Match[]> =>
     tx
       .select()
@@ -238,7 +239,9 @@ export function createTournaments(db: Db, rules: Pick<TableRules, "tournament"> 
         typeof one === "string" ? one.replace(/\s+/gu, " ").trim() : "";
       const [name, prize] = [words(sent.name), words(sent.prize)];
       const kind = gameKind(String(sent.game));
-      if (!kind || kind.noTournament || kind.isAgainstHouse) throw new TableError("Pick a game.");
+      if (!kind || kind.noTournament || kind.isAgainstHouse || !gamesOf(rules).includes(kind.id)) {
+        throw new TableError("Pick a game.");
+      }
       if (!name || name.length > TOURNAMENT_NAME_MAX) {
         throw new TableError(`Give it a name of up to ${TOURNAMENT_NAME_MAX} characters.`);
       }

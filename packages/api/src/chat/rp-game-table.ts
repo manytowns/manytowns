@@ -15,7 +15,7 @@ import {
   type BoardGameId,
   type BoardView,
 } from "./rp-board-game.ts";
-import { anchorClock, anchorHow, drawAnchor, type AnchorView } from "./rp-crown-and-anchor.ts";
+import { anchorHow, drawAnchor, type AnchorView } from "./rp-crown-and-anchor.ts";
 import {
   drawFarkle,
   drawScores,
@@ -24,8 +24,15 @@ import {
   onlyChoice,
   type FarkleView,
 } from "./rp-farkle.ts";
+import { dominoesHow, drawDominoes } from "./rp-dominoes.ts";
+import { drawHearts, heartsHow } from "./rp-hearts.ts";
+import { drawRaffle, raffleHow, type RaffleView } from "./rp-raffle.ts";
+import { drawRoulette, rouletteHow, type RouletteView } from "./rp-roulette.ts";
+import { drawPays, drawSlots, slotsHow, spinLeft, type SlotsView } from "./rp-slots.ts";
+import { bankClock } from "./rp-bank-game.ts";
 import { drawLiars, liarsClock, liarsHow, type LiarsView } from "./rp-liars-dice.ts";
 import { amount, cardName, drawCard } from "./rp-playing-cards.ts";
+import { pointsClock, type PointsView } from "./rp-points-game.ts";
 import {
   askScreen,
   byId,
@@ -39,7 +46,6 @@ import {
 } from "./rp-screen.ts";
 import {
   gameKind,
-  GAMES,
   houseLine,
   ruleOf,
   type TableHouse,
@@ -64,6 +70,7 @@ import {
   twentyOneHow,
   type TwentyOneView,
 } from "./rp-twenty-one.ts";
+import { drawWerewolf, werewolfClock, werewolfHow, type WerewolfView } from "./rp-werewolf.ts";
 
 export interface Stakes {
   kind: "fun" | "currency" | "own";
@@ -134,7 +141,18 @@ export interface PokerView {
 
 export type { StackView } from "./rp-tarot.ts";
 export type GameView =
-  PokerView | BoardView | FarkleView | TwentyOneView | LiarsView | AnchorView | TarotView;
+  | PokerView
+  | BoardView
+  | FarkleView
+  | TwentyOneView
+  | LiarsView
+  | AnchorView
+  | RouletteView
+  | SlotsView
+  | RaffleView
+  | PointsView
+  | WerewolfView
+  | TarotView;
 
 export interface GameTableView {
   table: {
@@ -150,6 +168,8 @@ export interface GameTableView {
     turnLeftMs: number | null;
     view: GameView;
     slip: Slip;
+    /** What the reader and one other write to each other now, without the others knowing. */
+    secret?: SecretTalk | null;
     /** Who looks on without sitting here, by name. */
     watching: string[];
     /** The tournament match that is, or was, played here. */
@@ -176,14 +196,23 @@ export interface GameTableView {
   /** What staff set for this table, and the games that leaves. */
   house: TableHouse;
   games: GameId[];
+  /** What the town has, whatever staff set for this table. */
+  town: GameId[];
   isStaff: boolean;
   tournaments: TournamentView[];
   /** The matches the reader has to play. */
   mine: TournamentMine[];
 }
 
+export interface SecretTalk {
+  with: string;
+  lines: Array<{ isMine: boolean; body: string }>;
+}
+
 export const STAKES_TEXT_MAX = 60;
 const POLL_MS = 5_000;
+/** At night in werewolf, for everybody alike: a line from another wolf shouldn't take long. */
+const NIGHT_POLL_MS = 2_000;
 /** Time to read the cards before the next hand can be dealt over them. */
 const READ_MS = 4_000;
 const MAX_CHANGE = 3;
@@ -204,6 +233,9 @@ const PHASES = {
 export function stakesLine({ kind, text, each }: Stakes, game = "draw-poker"): string {
   if (kind === "fun") return "Just for fun";
   const played = gameKind(game);
+  if (played?.words) {
+    return kind === "currency" ? played.words.currency(each ?? 0) : played.words.own(text ?? "");
+  }
   if (kind === "currency") {
     return each
       ? `Everybody else pays the winner ${each} local currency`
@@ -387,11 +419,12 @@ const area =
 let view: GameTableView | undefined;
 let picked: number[] = [];
 let note = "";
+let stopping: ReturnType<typeof setTimeout> | undefined;
 let slip: Slip | null = null;
 /** Another page over the table: the tournaments, or what staff set for the table. */
 let page: null | "tournaments" | "house" = null;
 /** Opened away from a table, there are only the tournaments. */
-let cups: Pick<GameTableView, "tournaments" | "mine" | "isStaff"> | undefined;
+let cups: Pick<GameTableView, "tournaments" | "mine" | "isStaff" | "town"> | undefined;
 let isMaking = false;
 let felt: Felt = "plain";
 let sending = false;
@@ -422,6 +455,7 @@ function button(label: string, id: string, act: () => void, main = false): HTMLB
 
 /** The table's own view, with a picture for each computer player. */
 function withFaces<T extends GameView>(game: T, faces: readonly string[]): T {
+  if (game.kind === "werewolf") return game;
   const people = game.kind === "board" ? game.players : game.seats;
   people
     .filter(({ computer }) => computer)
@@ -531,6 +565,19 @@ function drawMine(game: PokerView): HTMLElement {
 
 type Table = NonNullable<GameTableView["table"]>;
 
+/** What the log said when nothing turned; undefined before the first look. */
+let toldBefore: string[] | undefined;
+
+/** How many lines at the end of a log weren't in it before. Old lines may have dropped off. */
+export function newLines(before: readonly string[], now: readonly string[]): number {
+  for (let fresh = 0; fresh < now.length; fresh += 1) {
+    const kept = now.slice(0, now.length - fresh);
+    if (kept.length <= before.length && kept.every((one, i) => one === before.at(i - kept.length)))
+      return fresh;
+  }
+  return now.length;
+}
+
 function drawTable(table: Table): HTMLElement {
   const { view: game } = table;
   const log = el(
@@ -540,6 +587,13 @@ function drawTable(table: Table): HTMLElement {
   );
   log.id = "log";
   const [felt, top, more] = drawGame(table);
+  // The log keeps quiet about a wheel or a reel until it has stopped.
+  const told = game.log.map(({ who, text }) => `${who} ${text}`);
+  if (felt.classList.contains("spins") && toldBefore) {
+    for (const line of [...log.children].slice(told.length - newLines(toldBefore, told))) {
+      line.classList.add("late");
+    }
+  } else toldBefore = told;
   const all = el(
     "div",
     "",
@@ -556,6 +610,7 @@ function drawTable(table: Table): HTMLElement {
     ),
   );
   all.id = "table";
+  all.style.setProperty("--gone", felt.style.getPropertyValue("--gone") || "0ms");
   return all;
 }
 
@@ -661,9 +716,53 @@ function drawGame(table: Table): [felt: HTMLElement, top: HTMLElement[], more: H
     const staff = table.stack ? [drawStack(table.stack, cards)] : [];
     return [felt, [], [...staff, drawHow(tarotHow(rules))]];
   }
+  if (game.kind === "hearts-game") {
+    const felt = drawHearts(game, { picked, mode, stakes, rules }, note, page);
+    holdDeal(felt);
+    return [felt, [], [...stands, drawHow(heartsHow(rules, stakes))]];
+  }
+  if (game.kind === "dominoes") {
+    const felt = drawDominoes(game, { picked, mode, stakes, rules }, note, page);
+    holdDeal(felt);
+    return [felt, [], [...stands, drawHow(dominoesHow(rules, stakes))]];
+  }
+  if (game.kind === "werewolf") {
+    const secret = table.secret && !isBlocked(table.secret.with) ? table.secret : null;
+    const felt = drawWerewolf(game, { mode, rules, secret }, note, {
+      ...page,
+      whisper: (line) => post("whisper", { table: table.id, line }),
+    });
+    return [felt, [], [...stands, drawHow(werewolfHow(rules))]];
+  }
+  if (game.kind === "roulette") {
+    const felt = drawRoulette(game, { picked, stakes, rules }, note, page);
+    holdDeal(felt);
+    return [felt, [], [...stands, drawHow(rouletteHow(rules))]];
+  }
+  if (game.kind === "slots") {
+    const felt = drawSlots(game, { rules, stakes }, note, page);
+    // The buttons come back when the reels have stopped.
+    clearTimeout(stopping);
+    if (spinLeft() > 0) stopping = setTimeout(() => redraw(render), spinLeft() + 20);
+    return [felt, [], [...stands, drawPays(rules), drawHow(slotsHow(rules))]];
+  }
+  if (game.kind === "raffle") {
+    const felt = drawRaffle(game, { mode, stakes, rules }, note, page);
+    return [felt, [], [...stands, drawHow(raffleHow(rules, stakes))]];
+  }
   const felt = drawFarkle(game, { picked, mode, bend, stakes, rules }, note, page);
   const how = drawHow(farkleHow(rules, stakes, bend));
   return [felt, [drawScores(rules)], [...stands, how]];
+}
+
+/** Whoever blocked somebody in chat isn't written to by them here either. */
+function isBlocked(name: string): boolean {
+  try {
+    const names: unknown = JSON.parse(localStorage.getItem("mt_rp_blocked") ?? "[]");
+    return Array.isArray(names) && names.includes(name);
+  } catch {
+    return false;
+  }
 }
 
 const holdemHow = (): string[] => [
@@ -835,7 +934,7 @@ function drawNew(): HTMLElement {
 function drawPage(): HTMLElement {
   if (page === "house" && view) {
     return drawHouse({
-      ...{ house: view.house, currency: view.currency, felt, note },
+      ...{ house: view.house, town: view.town, currency: view.currency, felt, note },
       pickFelt(next) {
         felt = next;
         document.body.dataset.felt = next;
@@ -846,7 +945,7 @@ function drawPage(): HTMLElement {
   }
   return drawTournaments({
     ...(cups ?? view!),
-    ...{ games: GAMES.map(({ id }) => id), note, isMaking },
+    ...{ games: (cups ?? view!).town, note, isMaking },
     make(on) {
       isMaking = on;
       note = "";
@@ -935,7 +1034,9 @@ function render(): void {
   const active = document.activeElement;
   if (active && active !== document.body)
     held =
-      active.closest(".acts,#thrown,#mine,#hands,#cloth,#bidding,#board.mancala,#reading") !== null;
+      active.closest(
+        ".acts,#thrown,#mine,#hands,#cloth,#bidding,#board.mancala,#board.backgammon,#reading",
+      ) !== null;
   const log = document.getElementById("log");
   const scrolled = log ? log.scrollHeight - log.scrollTop - log.clientHeight > 30 : false;
   const top = log?.scrollTop ?? 0;
@@ -956,6 +1057,8 @@ function render(): void {
         ".acts .main:enabled",
         "#thrown button",
         "#hands button",
+        "#mine button",
+        "#cloth button:enabled",
         "#board.mancala button",
         ".acts button:enabled",
       ];
@@ -979,7 +1082,9 @@ function tick(): void {
   } else if (game.kind === "farkle") farkleClock(game, left);
   else if (game.kind === "twenty-one") twentyOneClock(game, left);
   else if (game.kind === "liars-dice") liarsClock(game, left);
-  else if (game.kind === "crown-and-anchor") anchorClock(game, left);
+  else if (game.kind === "crown-and-anchor" || game.kind === "roulette") bankClock(game, left);
+  else if (isPoints(game)) pointsClock(game, left);
+  else if (game.kind === "werewolf") werewolfClock(left);
   // Nobody needs a clock ticking over a chess board until it is nearly out.
   else if (left <= 60) clock.textContent = `${left} seconds left`;
 }
@@ -991,13 +1096,17 @@ const isStillThere = ({ computer, left }: { computer: boolean; left: boolean }):
 const isMyThrow = ({ turn, me, dice, isBust }: FarkleView): boolean =>
   me !== null && turn === me.id && dice.length > 0 && !isBust;
 
+const isPoints = (game: GameView): game is PointsView =>
+  game.kind === "hearts-game" || game.kind === "dominoes";
+
 /** Cards or dice lie open that the next deal or throw takes away. */
 const isBetweenHands = (game: GameView | undefined): boolean =>
-  game?.kind === "liars-dice"
+  game?.kind === "liars-dice" || (game && isPoints(game))
     ? game.phase === "shown"
     : (game?.kind === "poker" ||
         game?.kind === "twenty-one" ||
-        game?.kind === "crown-and-anchor") &&
+        game?.kind === "crown-and-anchor" ||
+        game?.kind === "roulette") &&
       game.phase === "between";
 
 /** What can change without a move at the table. */
@@ -1033,6 +1142,9 @@ function show(next: GameTableView): boolean {
     view !== undefined &&
     was?.id === is?.id &&
     was?.move === is?.move &&
+    // What is done at night isn't counted.
+    (after?.kind !== "werewolf" ||
+      JSON.stringify([before, was?.secret]) === JSON.stringify([after, is?.secret])) &&
     // Somebody in the middle of a hand doesn't need the page drawn again for this.
     ((is !== null && page === null) || roundIt(view) === roundIt(next));
   view = next;
@@ -1116,6 +1228,12 @@ async function load(): Promise<void> {
   }
 }
 
+const isNight = (game: GameView | undefined): boolean =>
+  game?.kind === "werewolf" && game.phase === "night";
+/** Sitting down and leaving can be seen by all, at night too. */
+const comesOrGoes = (body: { move?: { do?: unknown } }): boolean =>
+  body.move?.do === "sit" || body.move?.do === "leave";
+
 async function post(path: string, body: object): Promise<boolean> {
   if (sending) return false;
   sending = true;
@@ -1128,8 +1246,12 @@ async function post(path: string, body: object): Promise<boolean> {
   let isDrawn = false;
   if (answer.ok) {
     if (answer.body.mind !== undefined) bend = bendOf(answer.body.mind);
+    const before = view?.table?.view;
     isDrawn = show(answer.body);
-    tellOthers();
+    const after = view?.table?.view;
+    // The others would be told whose screen it came from.
+    const isSecret = isNight(before) && isNight(after) && !comesOrGoes(body);
+    if (!isSecret) tellOthers();
   } else {
     note = answer.message;
   }
@@ -1188,9 +1310,13 @@ if (typeof document !== "undefined" && document.getElementById("game")) {
   byId("leave").addEventListener("click", () => {
     const game = view?.table?.view;
     const isIn =
-      ((game?.kind === "farkle" || game?.kind === "liars-dice") && game.me?.isPlaying === true) ||
+      ((game?.kind === "farkle" || game?.kind === "liars-dice" || (game && isPoints(game))) &&
+        game.me?.isPlaying === true) ||
       (game?.kind === "twenty-one" && isInRound(game));
-    if (isIn && game.seats.filter(isStillThere).length > 1) mode = "leave";
+    const isRunning =
+      game?.kind === "raffle" && game.me?.isHost && game.phase === "open" && game.tickets > 0;
+    if (game?.kind === "werewolf" && game.me?.isPlaying) mode = "leave";
+    else if (isRunning || (isIn && game.seats.filter(isStillThere).length > 1)) mode = "leave";
     else if (game?.kind === "board" && isGivingUp(game)) askToGiveUp();
     else return void send({ do: "leave" });
     note = "";
@@ -1199,6 +1325,9 @@ if (typeof document !== "undefined" && document.getElementById("game")) {
   });
   void load();
   setInterval(() => void load(), POLL_MS);
+  setInterval(() => {
+    if (isNight(view?.table?.view)) void load();
+  }, NIGHT_POLL_MS);
   setInterval(tick, 1_000);
   void wa()
     ?.onInit?.()
