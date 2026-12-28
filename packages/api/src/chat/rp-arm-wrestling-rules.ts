@@ -111,5 +111,3 @@ export function push(arm: Arm, isOn: boolean): void {
 /** What can be seen of somebody's breath: 0 fresh, 1 working, 2 straining, 3 shaking or spent. */
 export const strainOf = ({ breath, isSpent }: Pick<Arm, "breath" | "isSpent">): number =>
   isSpent || breath < 0.2 ? 3 : breath < 0.45 ? 2 : breath < 0.75 ? 1 : 0;
-/** About how much breath that is, to keep the arms moving on the page. */
-export const BREATH_AT = [0.88, 0.6, 0.33, 0.1] as const;

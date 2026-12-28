@@ -93,7 +93,7 @@ it("plays both games for currency, with the arms the game says they have", async
   expect(await move(bo, board, { do: "start", game: 0 })).toBe(200);
   const { view: darts } = await look<DartsView>(ada, board);
   const [one, other] = darts.turn === ada.character ? [ada, bo] : [bo, ada];
-  const dart = { do: "throw", game: 1, step: darts.step, number: 20, times: 1, at: 0, held: 900 };
+  const dart = { do: "throw", game: 1, step: darts.step, x: 0, y: -77, at: 0, held: 900 };
   expect(await move(other, board, dart)).toBe(409);
   expect(await move(one, board, dart)).toBe(200);
   expect((await look<DartsView>(other, board)).view.darts).toHaveLength(1);

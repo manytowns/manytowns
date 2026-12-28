@@ -191,6 +191,8 @@ export interface Hold {
   since: number | null;
   /** Lets go without having done anything. */
   drop(): void;
+  /** Something was pressed that isn't its button. Letting go anywhere ends it. */
+  press(): void;
   onto(button: HTMLElement): void;
 }
 
@@ -204,19 +206,19 @@ export function makeHold(began: () => boolean, ended: (heldMs: number) => void):
       hold.since = null;
       isTapped = false;
     },
+    press() {
+      isDown = true;
+      start();
+    },
     onto(button) {
       button.addEventListener("pointerdown", (event) => {
-        if (event.button !== 0) return;
-        isDown = true;
-        start();
+        if (event.button === 0) hold.press();
       });
       button.addEventListener("contextmenu", (event) => event.preventDefault());
       button.addEventListener("keydown", (event) => {
         if (event.key !== " " && event.key !== "Enter") return;
         event.preventDefault();
-        if (event.repeat) return;
-        isDown = true;
-        start();
+        if (!event.repeat) hold.press();
       });
       button.addEventListener("click", () => {
         // A finger and a key have been dealt with; this is something else that presses.

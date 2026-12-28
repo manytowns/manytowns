@@ -46,6 +46,8 @@ import { TableError, type TableGame } from "./table-game.ts";
 /** Long enough for the other screen to show it as well. */
 const READY_MS = 4_000;
 const DOWN_MS = 4_500;
+/** An easy computer has a weak arm, so that somebody who only ever pushes can beat it. */
+const WEAK: Might = { strength: -5, stamina: 0 };
 const LONGEST_MS = DECIDED_AFTER_S * 1_000;
 
 interface Wrestler extends Player {
@@ -89,7 +91,11 @@ const HOW: Playing<ArmState> = {
 function getReady(t: ArmState, from: number): void {
   Object.assign(t, {
     stage: "ready",
-    arms: freshArms(t.players.map(({ id }) => t.mights[id] ?? PLAIN_MIGHT)),
+    arms: freshArms(
+      t.players.map(
+        ({ id }) => t.mights[id] ?? (isComputer(id) && !t.setup.hard ? WEAK : PLAIN_MIGHT),
+      ),
+    ),
     clock: from + READY_MS,
     isTried: false,
   });
@@ -244,9 +250,8 @@ export const armWrestling: TableGame<ArmState> = {
         isPushing: arm.isPushing,
         isSpent: arm.isSpent,
         strain: strainOf(arm),
-        // The other one only sees how it shows.
-        breath: player.id === id ? arm.breath : null,
-        strength: arm.strength,
+        breath: arm.breath,
+        strength: Math.max(0, arm.strength),
         stamina: arm.stamina,
       };
     };

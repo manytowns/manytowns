@@ -1,5 +1,11 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { armHeadline, isSameBout, lookOf, type ArmView } from "../src/chat/rp-arm-wrestling.ts";
+import {
+  armHeadline,
+  cueFor,
+  isSameBout,
+  lookOf,
+  type ArmView,
+} from "../src/chat/rp-arm-wrestling.ts";
 import {
   freshArm,
   isDown,
@@ -91,6 +97,19 @@ describe("two arms", () => {
     expect(arms.both[0].isPushing).toBe(true);
   });
 
+  it("come with advice that fits how both are doing", () => {
+    const arm = (breath: number, isPushing = false, isSpent = false) => ({
+      ...freshArm(PLAIN_MIGHT),
+      breath,
+      isPushing,
+      isSpent,
+    });
+    expect(cueFor(arm(0.6), arm(0.1, true))).toBe("They're tired. Push now!");
+    expect(cueFor(arm(0.2, true), arm(0.8))).toContain("Let go!");
+    expect(cueFor(arm(0.5), arm(0.8, true))).toBe("Get your breath back.");
+    expect(cueFor(arm(0.2, false, true), arm(0.1))).toContain("out of breath");
+  });
+
   it("take whatever a game says about them within bounds", () => {
     expect(readMight({ strength: 9, stamina: -2 })).toEqual({ strength: 3, stamina: 0 });
     expect(readMight({ strength: Number.NaN, stamina: 1.4 })).toEqual({ strength: 0, stamina: 1 });
@@ -119,7 +138,7 @@ describe("a game of arm wrestling", () => {
     expect(armHeadline(view(t, "b"), 2).title).toBe("A wins");
   });
 
-  it("shows each their own side first, and never the other one's breath", () => {
+  it("shows each their own side first, and everybody's breath", () => {
     const t = playing(["a", "b"]);
     begin(t);
     act(t, "a", { do: "push", on: true });
@@ -133,9 +152,8 @@ describe("a game of arm wrestling", () => {
     expect(mine.at).toBeCloseTo(-theirs.at);
     const has = (one: ArmView, id: string) => one.seats.find((seat) => seat.id === id)!.has!;
     expect(has(mine, "a").breath).toBeLessThan(0.7);
-    expect(has(mine, "b").breath).toBeNull();
-    expect(has(theirs, "a").breath).toBeNull();
-    expect(has(watching, "a").breath).toBeNull();
+    expect(has(mine, "b").breath).toBe(1);
+    expect(has(theirs, "a").breath).toBe(has(mine, "a").breath);
     expect(lookOf(has(theirs, "a"))).toBe("Breathing hard");
     // Looking changes nothing.
     expect(t.arms.both[0].breath).toBe(1);
@@ -183,6 +201,21 @@ describe("a game of arm wrestling", () => {
     const t = playing(["a", "b"], {}, { strength: 2, stamina: 1 });
     expect(view(t, "b").seats[0]!.has).toMatchObject({ strength: 2, stamina: 1 });
     expect(view(t, "b").seats[1]!.has).toMatchObject({ strength: 0, stamina: 0 });
+  });
+
+  it("can be won from an easy computer by pushing all the time", () => {
+    let won = 0;
+    for (let i = 0; i < 60; i += 1) {
+      const t = playing(["a"], { computers: 1, rules: { pins: 1 } });
+      begin(t);
+      while (t.isOn) {
+        const { has } = view(t, "a").seats[0]!;
+        if (!has!.isPushing && !has!.isSpent) act(t, "a", { do: "push", on: true });
+        pass(t, 300);
+      }
+      won += Number(t.winner === "a");
+    }
+    expect(won).toBeGreaterThan(30);
   });
 
   it("can be played against a computer, who gets tired as well", () => {

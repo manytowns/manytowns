@@ -8,11 +8,12 @@ import { randomInt } from "node:crypto";
 import type { DartsPlayerView, DartsView } from "../chat/rp-darts.ts";
 import {
   DARTS,
+  EDGE,
   FILL_MS,
   goodAim,
-  isSpot,
   landing,
   leftAfter,
+  middleOf,
   spotAt,
   spotName,
   SWAY_MS,
@@ -110,14 +111,14 @@ function passOn(t: DartsState, isOver = false): void {
   startTurn(t);
 }
 
-function throwAt(t: DartsState, aim: Spot, thrown: Throw): void {
+function throwAt(t: DartsState, aim: Point, thrown: Throw): void {
   const player = current(t);
   player.played = true;
   const point = landing(aim, thrown, t.mark, luck(), luck());
   const spot = spotAt(point);
   const at = (value: number): number => Math.round(value * 10) / 10;
   t.darts.push({ ...spot, x: at(point.x), y: at(point.y) });
-  writeLine(t, player.name, `aims at ${spotName(aim)} and hits ${spotName(spot)}.`, true);
+  writeLine(t, player.name, `aims at ${spotName(spotAt(aim))} and hits ${spotName(spot)}.`, true);
   const left = leftAfter(player.left, spot, rule(t, "double") === true);
   const total = t.darts.reduce((sum, dart) => sum + worth(dart), 0);
   if (left === null) {
@@ -138,6 +139,13 @@ function throwAt(t: DartsState, aim: Spot, thrown: Throw): void {
   }
   t.mark = randomInt(MARKS.from, MARKS.to + 1) / 100;
   t.step += 1;
+}
+
+/** The point they picked, from the middle of the board. */
+function readAim({ x, y }: TableAction): Point {
+  const isNear = (far: unknown): far is number => typeof far === "number" && Math.abs(far) <= EDGE;
+  if (!isNear(x) || !isNear(y)) throw new TableError("Aim at the board.");
+  return { x, y };
 }
 
 /** When it was pressed and for how long; null for a throw that wasn't timed. */
@@ -192,9 +200,7 @@ export const darts: TableGame<DartsState> = {
     if (!t.isOn || current(t).id !== id || action.step !== t.step || action.do !== "throw") {
       throw new TableError("The game has moved on. Look again.");
     }
-    const aim = { number: Number(action.number), times: Number(action.times) };
-    if (!isSpot(aim)) throw new TableError("Pick something to aim at.");
-    throwAt(t, aim, readThrow(action));
+    throwAt(t, readAim(action), readThrow(action));
   },
 
   timeOut(t, id) {
@@ -202,7 +208,8 @@ export const darts: TableGame<DartsState> = {
     if (isComputer(id)) {
       const off = OFF_BY[t.setup.hard ? "hard" : "easy"];
       const { at, held } = computerThrow(t.mark, off);
-      return throwAt(t, goodAim(current(t).left, rule(t, "double") === true), { at, held });
+      const aim = middleOf(goodAim(current(t).left, rule(t, "double") === true));
+      return throwAt(t, aim, { at, held });
     }
     const seat = seatOf(t, id);
     seat.away = true;
@@ -246,5 +253,6 @@ export const darts: TableGame<DartsState> = {
 /** A throw that is up to `off` milliseconds from the best one, both ways. */
 function computerThrow(mark: number, off: number): { at: number; held: number } {
   const miss = (): number => (luck() + luck() - 1) * off;
-  return { at: SWAY_MS + miss(), held: mark * FILL_MS + miss() };
+  // Each time through the middle comes from another side.
+  return { at: SWAY_MS * randomInt(1, 20) + miss(), held: mark * FILL_MS + miss() };
 }

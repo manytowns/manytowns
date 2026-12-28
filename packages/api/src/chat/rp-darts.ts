@@ -1,11 +1,11 @@
 /**
  * In-game table browser module: darts, drawn at the game table (rp-game-table.ts). It moves the
- * aim and the power, and sends when the button was pressed and let go. Where the dart lands comes
+ * aim and the power, and sends where was aimed, and when the button was pressed and let go. Where the dart lands comes
  * from the server.
  */
 import {
-  BULL,
   DARTS,
+  EDGE,
   goodAim,
   middleOf,
   NUMBERS,
@@ -13,6 +13,7 @@ import {
   RINGS,
   spotAt,
   spotName,
+  SWAY_MS,
   swayAt,
   worth,
   type Point,
@@ -53,13 +54,7 @@ export interface DartsView extends OneWinnerView<DartsPlayerView> {
 }
 
 export interface DartsReader extends OneWinnerReader {
-  /** What the reader aims at: the number, and how many times it counts. */
-  picked: readonly number[];
   rules: Rules;
-}
-
-export interface DartsPage extends OneWinnerPage {
-  pick(aim: number[]): void;
 }
 
 const endsOnDouble = (rules: Rules): boolean => ruleOf("darts", { rules }, "double") === true;
@@ -67,12 +62,9 @@ const endsOnDouble = (rules: Rules): boolean => ruleOf("darts", { rules }, "doub
 export const isMyThrow = ({ turn, me, isPaused }: DartsView): boolean =>
   me !== null && turn === me.id && !me.away && !isPaused;
 
-/** What the reader aims at: what they picked, or what makes sense with so much left. */
-export function aimOf(view: DartsView, { picked, rules }: DartsReader): Spot {
-  const [number, times] = picked;
-  if (number !== undefined && times !== undefined) return { number, times };
-  return goodAim(seatIn(view, view.me?.id)?.has?.left ?? 501, endsOnDouble(rules));
-}
+/** What makes sense to aim at with so much left, until the reader aims somewhere else. */
+export const suggested = (view: DartsView, { rules }: DartsReader): Spot =>
+  goodAim(seatIn(view, view.me?.id)?.has?.left ?? 501, endsOnDouble(rules));
 
 const sumOf = (darts: readonly Spot[]): number => darts.reduce((sum, dart) => sum + worth(dart), 0);
 
@@ -117,6 +109,11 @@ let shownAt = 0;
 let send: ((at: number, held: number) => void) | null = null;
 let mark = 0;
 let isGone = false;
+/** Where the reader aims, and what was suggested when they did. */
+let aim: Point = { x: 0, y: 0 };
+let advice = "";
+/** A mouse stays where it points; a finger or a key takes up each new suggestion. */
+let isMouse = false;
 const hold = makeHold(
   () => {
     if (!send || isGone) return false;
@@ -134,19 +131,32 @@ let isMoving = false;
 
 /** Moves the aim and the power, for as long as there is a throw to make. */
 function move(): void {
-  const aim = document.getElementById("aim");
+  const sight = document.getElementById("aim");
   const fill = document.getElementById("fill");
-  if (!aim || !fill || !send) {
+  const ring = document.getElementById("ring");
+  if (!sight || !ring || !fill || !send) {
     isMoving = false;
     return;
   }
   const now = performance.now();
   const at = hold.since === null && !isGone ? now - shownAt : pressedAt;
-  aim.setAttribute("transform", `translate(${swayAt(at).toFixed(2)} 0)`);
+  const sway = swayAt(at);
+  sight.setAttribute(
+    "transform",
+    `translate(${(aim.x + sway.x).toFixed(2)} ${(aim.y + sway.y).toFixed(2)})`,
+  );
+  document
+    .getElementById("goal")
+    ?.setAttribute("transform", `translate(${aim.x.toFixed(2)} ${aim.y.toFixed(2)})`);
   if (!isGone) {
     const power = hold.since === null ? 0 : powerAfter(now - hold.since);
     fill.style.transform = `scaleY(${power.toFixed(3)})`;
-    fill.classList.toggle("near", Math.abs(power - mark) < 0.06);
+    const isNear = Math.abs(power - mark) < 0.06;
+    fill.classList.toggle("near", isNear);
+    // The same power around the aim, where the reader looks.
+    ring.classList.toggle("on", hold.since !== null);
+    ring.classList.toggle("near", isNear);
+    ring.style.setProperty("--power", power.toFixed(3));
   }
   const button = document.getElementById("throw");
   const label = isGone ? "..." : hold.since === null ? "Hold to throw" : "Let go at the mark";
@@ -158,7 +168,7 @@ export function drawDarts(
   view: DartsView,
   reader: DartsReader,
   note: string,
-  page: DartsPage,
+  page: OneWinnerPage,
 ): HTMLElement {
   const mine = seatIn(view, view.me?.id);
   const others = el(
@@ -172,15 +182,16 @@ export function drawDarts(
   pot.id = "pot";
   const choice = dartsChoices(view, reader);
   const isThrowing = choice === null;
-  const aim = isThrowing ? aimOf(view, reader) : null;
-  const target = drawBoard(view, aim, (spot) => page.pick([spot.number, spot.times]));
+  if (isThrowing) takeAdvice(suggested(view, reader));
+  const target = drawBoard(view, isThrowing);
   const range = el("div", "range", target, ...(isThrowing ? [drawPower(view.mark)] : []));
 
-  if (aim) {
+  if (isThrowing) {
     const now = `${view.games} ${view.step}`;
     if (throwing !== now) {
       throwing = now;
-      shownAt = performance.now();
+      // Not in the middle to begin with, or pressing at once would always be right.
+      shownAt = performance.now() - (0.15 + Math.random() * 7) * SWAY_MS;
       isGone = false;
       hold.drop();
     }
@@ -191,7 +202,7 @@ export function drawDarts(
       page.press({
         id: "throw",
         label: "",
-        move: { do: "throw", step: view.step, ...aim, at, held },
+        move: { do: "throw", step: view.step, x: aim.x, y: aim.y, at, held },
       });
     send = act;
     if (!isMoving) {
@@ -209,13 +220,13 @@ export function drawDarts(
     plain.addEventListener("click", () => {
       if (!isGone && hold.since === null) act(null, null);
     });
-    const line = el("p", note ? "note" : "", note || "Hold when the aim is in line.");
+    const line = el("p", note ? "note" : "", note || howToAim());
     line.setAttribute("aria-live", "polite");
     const foot = el(
       "div",
       "",
       ...(mine ? [drawMe(mine, reader)] : []),
-      drawAim(aim, page),
+      drawAim(),
       line,
       el("div", "acts", button, plain),
     );
@@ -277,47 +288,92 @@ function drawMe(seat: OneWinnerSeat<DartsPlayerView>, { rules }: DartsReader): H
   );
 }
 
-/** The other way to aim, for whoever can't touch a ring that thin. */
-function drawAim(aim: Spot, page: DartsPage): HTMLElement {
-  const isBull = aim.number === BULL;
-  const button = (id: string, text: string, label: string, spot: Spot, isOn?: boolean) => {
-    const node = el("button", "", text);
-    node.type = "button";
-    node.id = id;
-    node.setAttribute("aria-label", label);
-    if (isOn !== undefined) node.setAttribute("aria-pressed", String(isOn));
-    node.addEventListener("click", () => page.pick([spot.number, spot.times]));
-    return node;
-  };
-  const place = isBull ? 0 : NUMBERS.indexOf(aim.number as 20);
-  const next = (by: number): Spot => ({
-    number: NUMBERS[(place + by + NUMBERS.length) % NUMBERS.length]!,
-    times: isBull ? 1 : aim.times,
-  });
-  const number = isBull ? 20 : aim.number;
-  const now = el("b", "", spotName(aim));
+const howToAim = (): string =>
+  matchMedia("(hover:hover) and (pointer:fine)").matches
+    ? "Point, press and hold, and let go at the mark."
+    : "Drag to aim. Hold, and let go at the mark.";
+
+/** Aims at what makes sense now, unless the reader has aimed since. */
+function takeAdvice(spot: Spot): void {
+  const now = spotName(spot);
+  if (advice === now || hold.since !== null) return;
+  advice = now;
+  if (!isMouse) aim = middleOf(spot);
+}
+
+function aimAt({ x, y }: Point): void {
+  if (hold.since !== null || isGone) return;
+  const within = (far: number): number => Math.min(EDGE, Math.max(-EDGE, far));
+  aim = { x: within(x), y: within(y) };
+  const name = document.getElementById("aiming");
+  if (name) name.textContent = spotName(spotAt(aim));
+}
+
+/** What the aim is on, in words. */
+function drawAim(): HTMLElement {
+  const now = el("b", "", spotName(spotAt(aim)));
+  now.id = "aiming";
   now.setAttribute("aria-live", "polite");
-  const row = el(
-    "div",
-    "",
-    button("aim-left", "\u2039", `Aim at ${next(-1).number}`, next(-1)),
-    now,
-    button("aim-right", "\u203a", `Aim at ${next(1).number}`, next(1)),
-    ...[1, 2, 3].map((times) =>
-      button(
-        `aim-${times}`,
-        `\u00d7${times}`,
-        spotName({ number, times }),
-        { number, times },
-        !isBull && aim.times === times,
-      ),
-    ),
-    button("aim-bull", "Bull", "the bull", { number: BULL, times: 2 }, isBull),
-  );
-  row.id = "aiming";
-  row.setAttribute("role", "group");
-  row.setAttribute("aria-label", "What you aim at");
-  return row;
+  return el("p", "aiming", el("span", "", "Aiming at ", now));
+}
+
+const KEYS: Record<string, Point> = {
+  ArrowLeft: { x: -1, y: 0 },
+  ArrowRight: { x: 1, y: 0 },
+  ArrowUp: { x: 0, y: -1 },
+  ArrowDown: { x: 0, y: 1 },
+};
+
+/**
+ * Aiming on the board. A mouse points and presses in one place. A finger would hide what it
+ * points at, so it drags the aim along from wherever it is, and the button throws. Arrow keys
+ * move it too.
+ */
+function takesAim(board: HTMLElement): void {
+  const pointAt = (event: PointerEvent): Point => {
+    const box = board.getBoundingClientRect();
+    const at = (px: number, from: number, size: number) => ((px - from) / size - 0.5) * 2 * EDGE;
+    return { x: at(event.clientX, box.left, box.width), y: at(event.clientY, box.top, box.height) };
+  };
+  let drag: { from: Point; aim: Point; isMoved: boolean } | null = null;
+  board.addEventListener("pointerdown", (event) => {
+    if (event.button !== 0) return;
+    isMouse = event.pointerType === "mouse";
+    const from = pointAt(event);
+    if (isMouse) {
+      aimAt(from);
+      return hold.press();
+    }
+    drag = { from, aim, isMoved: false };
+    board.setPointerCapture(event.pointerId);
+  });
+  board.addEventListener("pointermove", (event) => {
+    if (event.pointerType === "mouse") {
+      isMouse = true;
+      return aimAt(pointAt(event));
+    }
+    if (!drag) return;
+    const to = pointAt(event);
+    const by = { x: to.x - drag.from.x, y: to.y - drag.from.y };
+    drag.isMoved ||= Math.hypot(by.x, by.y) > 5;
+    if (drag.isMoved) aimAt({ x: drag.aim.x + by.x, y: drag.aim.y + by.y });
+  });
+  board.addEventListener("pointerup", () => {
+    if (drag && !drag.isMoved) aimAt(drag.from);
+    drag = null;
+  });
+  board.addEventListener("pointercancel", () => (drag = null));
+  board.addEventListener("contextmenu", (event) => event.preventDefault());
+  board.addEventListener("keydown", (event) => {
+    const way = KEYS[event.key];
+    if (way) {
+      isMouse = false;
+      const step = event.shiftKey ? 12 : 3;
+      aimAt({ x: aim.x + way.x * step, y: aim.y + way.y * step });
+    } else if (event.key !== " " && event.key !== "Enter") return;
+    else if (!event.repeat) hold.press();
+    event.preventDefault();
+  });
 }
 
 function drawPower(right: number): HTMLElement {
@@ -364,7 +420,7 @@ const numbers = (): string =>
 
 let drawnDarts = "";
 
-function drawBoard(view: DartsView, aim: Spot | null, pick: (spot: Spot) => void): HTMLElement {
+function drawBoard(view: DartsView, isThrowing: boolean): HTMLElement {
   const board = el("div");
   board.id = "target";
   const isPainted = paint(board, "board-darts");
@@ -379,31 +435,26 @@ function drawBoard(view: DartsView, aim: Spot | null, pick: (spot: Spot) => void
     // The point is where it counts; the rest leans away from the board.
     return `<g transform="translate(${Number(x)} ${Number(y)})"><g class="${cls}"><path class="edge" d="M0 0L10 17"/><path class="shaft" d="M0 0L10 17"/><path class="flight" d="M8 13L20 20L16 23L14 29L7 17Z"/><circle r="2.200"/></g></g>`;
   });
-  const cross = aim ? middleOf(aim) : null;
-  const sight = cross
-    ? `<g transform="translate(${cross.x.toFixed(2)} ${cross.y.toFixed(2)})"><path class="goal" d="M-26 0H26"/><g id="aim"><circle class="under" r="7"/><circle class="over" r="7"/><path class="under" d="M0-12V12M-12 0H12"/><path class="over" d="M0-12V12M-12 0H12"/></g></g>`
+  const cross = "M0-12V12M-12 0H12";
+  const tick = `rotate(${view.mark * 360})`;
+  const sight = isThrowing
+    ? `<circle id="goal" r="2.500"/><g id="aim"><g id="ring"><circle class="track" r="19"/><circle class="fills" r="19" pathLength="1" transform="rotate(-90)"/><path transform="${tick}" d="M0-14V-24"/></g><circle class="under" r="7"/><circle class="over" r="7"/><path class="under" d="${cross}"/><path class="over" d="${cross}"/></g>`
     : "";
-  const drawn = isPainted ? "" : `<circle class="rim" r="121"/>${boardLines()}${numbers()}`;
+  const drawn = isPainted ? "" : `<circle class="rim" r="${EDGE}"/>${boardLines()}${numbers()}`;
   const svg = drawSvg(
-    242,
-    `<g transform="translate(121 121)">${drawn}<g class="${isOld ? "old" : ""}">${stuck.join("")}</g>${sight}</g>`,
+    2 * EDGE,
+    `<g transform="translate(${EDGE} ${EDGE})">${drawn}<g class="${isOld ? "old" : ""}">${stuck.join("")}</g>${sight}</g>`,
   );
   board.append(svg);
   board.setAttribute("role", "img");
   const said = darts.map((dart) => spotName(dart)).join(", ");
   board.setAttribute("aria-label", said ? `Dartboard with darts in ${said}` : "Dartboard");
-  if (aim) {
+  if (isThrowing) {
     board.classList.add("can");
-    board.addEventListener("click", (event) => {
-      const box = board.getBoundingClientRect();
-      const at = (px: number, from: number, size: number) => ((px - from) / size) * 242 - 121;
-      const spot = spotAt({
-        x: at(event.clientX, box.left, box.width),
-        y: at(event.clientY, box.top, box.height),
-      });
-      // Around the edge is the number, so that is what is meant.
-      pick(spot.times === 0 ? { ...spot, times: 2 } : spot);
-    });
+    board.tabIndex = 0;
+    board.setAttribute("role", "application");
+    board.setAttribute("aria-label", "Dartboard. Arrow keys move your aim, and space throws.");
+    takesAim(board);
   }
   return board;
 }
@@ -420,8 +471,8 @@ export function dartsHow(rules: Rules, stakes: Stakes): string[] {
   const from = Number(ruleOf("darts", { rules }, "from"));
   return [
     `Everybody starts with ${from}. Throw ${DARTS} darts a turn, and take off what they score.`,
-    "Tap the board to pick what you aim at. The outer ring counts double and the inner ring three times. The bull is 50, and the ring round it 25.",
-    "Your aim sways from side to side. Press and hold when it's in line, and let go when the power reaches the mark. Too little lands low, too much lands high.",
+    "Point at the board with a mouse, or drag your aim with a finger. The arrow keys move it too. The outer ring counts double and the inner ring three times. The bull is 50, and the ring round it 25.",
+    "Your aim loops around that point. Press and hold when it comes back through the middle, and let go when the power reaches the mark. Too little lands low, too much lands high.",
     "You can tap once to start and once more to throw. Just throw does it without timing, and lands about as well as most people do.",
     endsOnDouble(rules)
       ? "The first to reach exactly 0 wins, and the last dart has to be a double or the bull."

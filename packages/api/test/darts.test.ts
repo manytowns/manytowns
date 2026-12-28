@@ -1,15 +1,20 @@
 import { describe, expect, it } from "vitest";
-import { aimOf, dartsHeadline, type DartsReader, type DartsView } from "../src/chat/rp-darts.ts";
+import {
+  dartsHeadline,
+  suggested,
+  type DartsReader,
+  type DartsView,
+} from "../src/chat/rp-darts.ts";
 import {
   BULL,
   FILL_MS,
   goodAim,
-  isSpot,
   landing,
   leftAfter,
   middleOf,
   NUMBERS,
   spotAt,
+  swayAt,
   SWAY_MS,
   worth,
   type Spot,
@@ -30,7 +35,6 @@ const turn = (t: DartsState): string => t.players[t.turn]!.id;
 const view = (t: DartsState, id: string | null) => darts.view(t, id) as DartsView;
 const best = (t: DartsState) => ({ at: 0, held: t.mark * FILL_MS });
 const reader: DartsReader = {
-  picked: [],
   mode: null,
   stakes: { kind: "fun", text: null },
   rules: {},
@@ -49,7 +53,7 @@ function hit(t: DartsState, spot: Spot): void {
   for (let tries = 0; tries < 2_000; tries += 1) {
     const copy = structuredClone(t);
     const id = turn(copy);
-    act(copy, id, { do: "throw", ...spot, ...best(copy) });
+    act(copy, id, { do: "throw", ...middleOf(spot), ...best(copy) });
     const dart = copy.darts.at(-1) ?? copy.last!.darts.at(-1)!;
     if (dart.number !== spot.number || dart.times !== spot.times) continue;
     Object.assign(t, copy);
@@ -67,33 +71,35 @@ const spots: Spot[] = [
 describe("the dartboard", () => {
   it("has every part where it is aimed at", () => {
     for (const spot of spots) {
-      expect(isSpot(spot)).toBe(true);
       if (spot.number !== BULL) expect(spotAt(middleOf(spot))).toEqual(spot);
     }
     expect(spotAt({ x: 0, y: 0 })).toEqual({ number: BULL, times: 2 });
     expect(spotAt({ x: 9, y: 0 })).toEqual({ number: BULL, times: 1 });
     expect(spotAt({ x: 101, y: 0 }).times).toBe(0);
-    for (const spot of [
-      { number: 21, times: 1 },
-      { number: 20, times: 4 },
-      { number: 20, times: 0 },
-      { number: BULL, times: 3 },
-      { number: Number.NaN, times: 1 },
-    ]) {
-      expect(isSpot(spot)).toBe(false);
-    }
   });
 
-  it("takes a dart low with too little power, high with too much, and aside with the sway", () => {
-    const spot = { number: BULL, times: 2 };
+  it("takes a dart low with too little power, high with too much, and aside with the loop", () => {
+    const middle = { x: 0, y: 0 };
     const at = (ms: number, power: number) =>
-      landing(spot, { at: ms, held: power * FILL_MS }, 0.7, 0, 0);
+      landing(middle, { at: ms, held: power * FILL_MS }, 0.7, 0, 0);
     expect(at(0, 0.7).x).toBeCloseTo(0);
     expect(at(0, 0.7).y).toBeCloseTo(0);
     expect(at(0, 0.5).y).toBeGreaterThan(10);
     expect(at(0, 0.9).y).toBeLessThan(-10);
     expect(at(SWAY_MS / 4, 0.7).x).toBeGreaterThan(10);
-    expect(at((SWAY_MS * 3) / 4, 0.7).x).toBeLessThan(-10);
+    expect(at((SWAY_MS * 3) / 4, 0.7).x).toBeLessThan(-5);
+  });
+
+  it("loops the aim around the point, back through it from ever other sides", () => {
+    const ways = Array.from({ length: 12 }, (_, i) => {
+      const [on, past] = [swayAt((i * SWAY_MS) / 2), swayAt((i * SWAY_MS) / 2 + 100)];
+      expect(Math.hypot(on.x, on.y)).toBeCloseTo(0);
+      return Math.round(Math.atan2(past.y, past.x) * 10);
+    });
+    expect(new Set(ways).size).toBeGreaterThan(8);
+    const far = Array.from({ length: 500 }, (_, i) => swayAt(i * 37));
+    expect(Math.max(...far.map(({ x, y }) => Math.hypot(x, y)))).toBeLessThan(24);
+    expect(Math.max(...far.map(({ y }) => Math.abs(y)))).toBeGreaterThan(15);
   });
 
   it("leaves luck the last word, however well it is thrown", () => {
@@ -103,7 +109,7 @@ describe("the dartboard", () => {
     for (let far = 0; far < steps; far += 1) {
       for (let way = 0; way < steps; way += 1) {
         const point = landing(
-          treble,
+          middleOf(treble),
           { at: 0, held: 0.7 * FILL_MS },
           0.7,
           far / steps,
@@ -134,7 +140,7 @@ describe("the dartboard", () => {
         let count = 0;
         while (left > 0) {
           const aim = goodAim(left, isDouble);
-          expect(isSpot(aim), `${left}`).toBe(true);
+          expect(spots, `${left}`).toContainEqual(aim);
           const next = leftAfter(left, aim, isDouble);
           expect(next, `${left} ${isDouble}`).not.toBeNull();
           left = next!;
@@ -175,11 +181,11 @@ describe("a game of darts", () => {
 
   it("refuses throws out of turn, twice, at nothing or that make no sense", () => {
     const t = playing(["a", "b"]);
-    const good = { do: "throw", number: 20, times: 1, at: 0, held: 900 };
+    const good = { do: "throw", x: 0, y: -77, at: 0, held: 900 };
     expect(() => act(t, "b", good)).toThrow("moved on");
     expect(() => act(t, "c", good)).toThrow("not sitting");
-    for (const wrong of [{ number: 21 }, { times: 4 }, { number: "x" }]) {
-      expect(() => act(t, "a", { ...good, ...wrong })).toThrow("aim at");
+    for (const wrong of [{ x: 122 }, { y: "1" }, { x: Number.NaN }, { y: undefined }]) {
+      expect(() => act(t, "a", { ...good, ...wrong })).toThrow("Aim at");
     }
     for (const wrong of [{ at: -1 }, { held: undefined }, { at: "0" }, { held: Infinity }]) {
       expect(() => act(t, "a", { ...good, ...wrong }), JSON.stringify(wrong)).toThrow("again");
@@ -230,12 +236,11 @@ describe("a game of darts", () => {
     expect(() => darts.sit(t, person("f"), 5)).toThrow("Every seat");
   });
 
-  it("aims for the reader until they pick something", () => {
+  it("suggests something to aim at with what is left", () => {
     const t = playing(["a", "b"]);
-    expect(aimOf(view(t, "a"), reader)).toEqual({ number: 20, times: 3 });
+    expect(suggested(view(t, "a"), reader)).toEqual({ number: 20, times: 3 });
     t.players[0]!.left = 7;
-    expect(aimOf(view(t, "a"), reader)).toEqual({ number: 7, times: 1 });
-    expect(aimOf(view(t, "a"), { ...reader, picked: [19, 2] })).toEqual({ number: 19, times: 2 });
+    expect(suggested(view(t, "a"), reader)).toEqual({ number: 7, times: 1 });
   });
 
   it("is played to the end by computers, good and bad", () => {
@@ -246,7 +251,7 @@ describe("a game of darts", () => {
         while (t.isOn && turns < 5_000) {
           const [id] = darts.turn(t).waitingOn;
           if (isComputer(id!)) darts.timeOut(t, id!);
-          else act(t, "a", { do: "throw", number: 1, times: 1, at: null, held: null });
+          else act(t, "a", { do: "throw", x: 0, y: 0, at: null, held: null });
           turns += 1;
         }
         expect(t.winner).not.toBeNull();

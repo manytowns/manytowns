@@ -8,7 +8,8 @@ export const BAR_GAMES_CSS = `
   .darts #me{grid-column:1/-1}
   .range{flex:1;display:grid;grid-template-columns:auto auto;justify-content:center;align-items:center;gap:14px;min-height:0;padding:6px 12px}
   #target{width:min(460px,100%,max(200px,calc(100dvh - 350px)));aspect-ratio:1}
-  #target.can{cursor:crosshair}
+  #target.can{cursor:crosshair;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+  @media(hover:hover) and (pointer:fine){#target.can{cursor:none}}
   #target svg{display:block;width:100%;height:100%;overflow:visible}
   #target .rim{fill:#17120f;stroke:#000;stroke-width:1}
   #target path:is(.dark,.light,.red,.green),#target circle:is(.red,.green){stroke:#8d8577;stroke-width:.7}
@@ -22,21 +23,26 @@ export const BAR_GAMES_CSS = `
   .dart .flight{fill:#4fb3d9;stroke:#0d1a20;stroke-width:1.4;stroke-linejoin:round}
   .dart circle{fill:#fff;stroke:#111;stroke-width:1}
   #target .old{opacity:.5}
-  #target :is(.under,.over,.goal){fill:none}
+  #target :is(.under,.over){fill:none}
   #target .under{stroke:#1b1310;stroke-width:4.4}
   #target .over{stroke:#ffe38a;stroke-width:2}
-  #target .goal{stroke:#ffe38a;stroke-width:1.4;stroke-dasharray:2 3;opacity:.7}
+  #target #goal{fill:#ffe38a;stroke:#1b1310;stroke-width:1.2}
+  #ring{visibility:hidden}
+  #ring.on{visibility:visible}
+  #ring circle,#ring path{fill:none;stroke-width:5}
+  #ring .track{stroke:#1b1310;stroke-width:8;opacity:.85}
+  #ring .fills{stroke:var(--amber);stroke-dasharray:var(--power,0) 2}
+  #ring.near .fills{stroke:#8fd18a}
+  #ring path{stroke:#fff3d2;stroke-width:3.5}
   .gauge{display:grid;justify-items:center;gap:4px;justify-self:start;color:var(--dim)}
   #power{position:relative;width:26px;height:min(300px,max(140px,calc(100dvh - 420px)));border:1px solid var(--line-2);border-radius:6px;background:rgba(0,0,0,.45);overflow:hidden}
   #power i{position:absolute;inset:0;background:var(--amber);transform:scaleY(0);transform-origin:bottom}
   #power i.near{background:#8fd18a}
   #power u{position:absolute;left:0;right:0;height:14px;margin-bottom:-7px;border:solid #fff3d2;border-width:3px 0}
   :is(#throw,#push){min-width:min(280px,64vw);min-height:56px;font-size:16px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
-  #aiming{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;margin-top:8px}
-  #aiming button{min-width:44px;min-height:44px;padding:4px 10px;border:1px solid var(--line-2);border-radius:4px;background:var(--panel-2)}
-  #aiming button[aria-pressed=true]{border-color:var(--amber);color:var(--amber-hover)}
-  #aiming b{min-width:104px;overflow-wrap:anywhere;text-align:center;font:400 18px/1.2 var(--heading);color:var(--amber-hover)}
-  .bout{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px) minmax(0,1fr);align-items:center;gap:8px;padding:8px 12px}
+  #me .aiming{min-height:24px;padding:2px 0;color:var(--dim)}
+  #me #aiming{display:inline;font:400 18px/1.2 var(--heading);color:var(--amber-hover)}
+  .bout{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px) minmax(0,1fr);align-items:center;gap:8px;padding:8px 12px}
   .side{display:grid;justify-items:center;text-align:center;gap:3px;min-width:0}
   .side.out{opacity:.55}
   .side b{max-width:100%;overflow-wrap:anywhere}
@@ -53,20 +59,26 @@ export const BAR_GAMES_CSS = `
   .pins i{width:12px;height:12px;border:2px solid var(--amber);border-radius:50%}
   .pins .won{background:var(--amber)}
   .arms #pot{padding-top:16px}
-  #arms svg{display:block;width:100%;height:auto;overflow:visible}
-  #arms .top{fill:var(--board-dark)}
-  #arms .pad{fill:var(--board-edge);stroke:var(--board-light);stroke-width:1.5}
-  .sleeve{fill:none;stroke-width:27;stroke-linecap:round;stroke-linejoin:round}
-  .sleeve.one{stroke:#c98f3c}
-  .sleeve.two{stroke:#557d8c}
-  .fist{stroke:#1d130d;stroke-width:2}
-  .fist.one{fill:#dba550}
-  .fist.two{fill:#6c97a7}
-  .knuckle{fill:none;stroke:#1d130d;stroke-width:1.6;stroke-linecap:round}
-  .own{display:flex;align-items:center;justify-content:center;gap:12px;max-width:560px;margin:0 auto}
-  .breath{flex:1;max-width:320px;height:18px;border:1px solid var(--line-2);border-radius:9px;background:rgba(0,0,0,.45);overflow:hidden}
+  #arms svg{display:block;width:100%;height:auto;overflow:hidden}
+  #arms :is(.top,.edge){stroke:#1d130d;stroke-width:2.5;stroke-linejoin:round}
+  #arms .top{fill:#8a5a34}
+  #arms .edge{fill:#5f3b20}
+  #arms .grain{fill:none;stroke:#6f4526;stroke-width:2;stroke-linecap:round}
+  #arms :is(.skin,.cloth,.cuff){stroke:#22140c;stroke-width:3;stroke-linejoin:round}
+  #arms :is(.one .skin,.skin.one){fill:#d99a6c}
+  #arms :is(.two .skin,.skin.two){fill:#b87749}
+  #arms .one .cloth{fill:#c98f3c}
+  #arms .one .cuff{fill:#e3ad5a}
+  #arms .two .cloth{fill:#3f6f86}
+  #arms .two .cuff{fill:#5f93ab}
+  #arms .shade{fill:#2a0f05;opacity:.24}
+  #arms :is(.vein,.fold){fill:none;stroke:#2a0f05;stroke-width:2.5;stroke-linecap:round;opacity:.35}
+  .breath{width:min(150px,100%);height:14px;border:1px solid var(--line-2);border-radius:7px;background:rgba(0,0,0,.5);overflow:hidden}
   .breath i{display:block;height:100%;background:#8fd18a;transform-origin:left}
+  .breath i.low{background:var(--amber)}
   .breath i.spent{background:var(--low)}
+  .arms #cue{min-height:28px;font-size:18px}
+  .arms #cue.go{color:var(--amber-hover);font-weight:700}
   #push.held{background:var(--amber-hover);box-shadow:inset 0 0 0 3px var(--on-amber)}
   @media(max-width:760px){
     #felt.darts{display:flex}
@@ -81,9 +93,6 @@ export const BAR_GAMES_CSS = `
     #power{height:min(240px,calc(100vw - 150px),max(150px,calc(100dvh - 450px)))}
     :is(.darts,.arms) #me{padding:6px 8px 10px}
     :is(.darts,.arms) #me>p:not(.who){min-height:26px;padding:2px 0 4px}
-    #aiming{flex-wrap:nowrap;gap:4px;margin-top:4px}
-    #aiming button{flex:none;padding:4px}
-    #aiming b{flex:1;min-width:0;max-width:110px;font-size:15px}
     .bout{grid-template-columns:repeat(2,minmax(0,1fr));padding:0 8px 4px}
     .arms #pot{padding-block:4px}
     #arms{grid-row:1;grid-column:1/-1;width:min(100%,360px,calc((100dvh - 440px)*1.6));min-width:220px;margin:0 auto}
@@ -105,12 +114,10 @@ export const BAR_GAMES_CSS = `
     #arms{grid-row:1;grid-column:1/-1;width:min(100%,calc((100dvh - 230px)*1.6));min-width:180px;margin:0 auto}
     .arms .side .face{display:none}
     :is(#throw,#push){min-width:min(200px,30vw)}
-    #aiming{flex-wrap:wrap;margin-top:0}
-    #aiming b{order:-1;flex:1 0 100%;max-width:none}
-    .own{flex-wrap:wrap;gap:4px 12px}
   }
   @media(prefers-reduced-motion:no-preference){
     .lands{animation:lands .16s ease-in}
+    .bout:has(.side:is([data-strain="2"],[data-strain="3"]).pushes) .pull{animation:strain .16s linear infinite}
     .side[data-strain="2"] .face{animation:strain .22s linear infinite}
     .side[data-strain="3"] .face{animation:strain .11s linear infinite}
   }

@@ -4,7 +4,6 @@
  * don't jump. While it goes on nothing is drawn anew: a button that is held has to stay there.
  */
 import {
-  BREATH_AT,
   DECIDED_AFTER_S,
   push,
   tick,
@@ -38,8 +37,8 @@ export interface ArmPlayerView {
   isSpent: boolean;
   /** How tired they look, from 0 to 3. */
   strain: number;
-  /** Only the reader's own. */
-  breath: number | null;
+  /** From 1, fresh, to 0. */
+  breath: number;
   strength: number;
   stamina: number;
 }
@@ -108,6 +107,18 @@ export function armHeadline(view: ArmView, pins: number): { title: string; line:
   return { title: "", line: pins > 1 ? `First to ${pins} wins the game.` : "" };
 }
 
+/** What to do now, in a few words. It is what somebody who plays well would do. */
+export function cueFor(mine: Arm, theirs: Arm): string {
+  const areTired = strainOf(theirs) >= 2;
+  if (mine.isSpent) return "You're out of breath. Wait for your bar to fill.";
+  if (mine.isPushing) {
+    if (mine.breath < 0.3) return "You're nearly out of breath. Let go!";
+    return areTired ? "They're tired. Keep pushing!" : "You're pushing.";
+  }
+  if (areTired && mine.breath > 0.35) return "They're tired. Push now!";
+  return mine.breath > 0.85 ? "You're fresh. Push!" : "Get your breath back.";
+}
+
 /** What moves while they are at it. The rest of the page stays as it was drawn. */
 let view: ArmView | null = null;
 let arms: Arms | null = null;
@@ -134,7 +145,7 @@ const hold = makeHold(
 const armOf = (has: ArmPlayerView): Arm => ({
   isPushing: has.isPushing,
   isSpent: has.isSpent,
-  breath: has.breath ?? BREATH_AT[has.strain]!,
+  breath: has.breath,
   strength: has.strength,
   stamina: has.stamina,
 });
@@ -160,7 +171,11 @@ export function armSeen(next: ArmView): void {
   }
 }
 
-const HAND = 104;
+/** Where the elbows stand, how long a forearm is, and how far it turns until it is down. */
+const ELBOWS = [134, 186] as const;
+const ELBOW = 214;
+const HAND = 124;
+const TURNS = 1.28;
 /** Puts the hands where they are and lets everybody's breath show. */
 function move(): void {
   const hands = document.getElementById("arms");
@@ -183,15 +198,24 @@ function move(): void {
   }
   shownAt += (arms.at - shownAt) * 0.16;
   if (Math.abs(arms.at - shownAt) < 0.002) shownAt = arms.at;
-  const turn = shownAt * 1.3;
-  const x = 160 + Math.sin(turn) * HAND;
-  const y = 168 - Math.cos(turn) * HAND;
-  const place = (id: string, d: string) => document.getElementById(id)?.setAttribute("d", d);
-  place("arm-0", `M42 160L132 172L${x.toFixed(1)} ${y.toFixed(1)}`);
-  place("arm-1", `M278 160L188 172L${x.toFixed(1)} ${y.toFixed(1)}`);
+  const turn = shownAt * TURNS;
+  const [x, y] = [160 + Math.sin(turn) * HAND, ELBOW - Math.cos(turn) * HAND];
+  ELBOWS.forEach((from, i) => {
+    const [across, up] = [x - from, ELBOW - y];
+    const lean = (Math.atan2(across, up) * 180) / Math.PI;
+    document
+      .getElementById(`arm-${i}`)
+      ?.setAttribute(
+        "transform",
+        `translate(${from} ${ELBOW}) rotate(${lean.toFixed(2)}) scale(1 ${(Math.hypot(across, up) / HAND).toFixed(3)})`,
+      );
+  });
   document
     .getElementById("fists")
-    ?.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${turn * 50})`);
+    ?.setAttribute(
+      "transform",
+      `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${((turn * 180) / Math.PI).toFixed(1)})`,
+    );
 
   view.sides.forEach((id, i) => {
     const has = seatIn(view!, id)?.has;
@@ -209,12 +233,19 @@ function move(): void {
     const words = document.getElementById(`look-${i}`);
     if (words && words.textContent !== look) words.textContent = look;
   });
-  const own = arms.both[0];
-  const breath = document.getElementById("breath");
-  if (breath) {
-    breath.style.transform = `scaleX(${own.breath.toFixed(3)})`;
-    breath.classList.toggle("spent", own.isSpent);
-    breath.parentElement!.setAttribute("aria-valuenow", String(Math.round(own.breath * 10) * 10));
+  arms.both.forEach(({ breath, isSpent }, i) => {
+    const fill = document.getElementById(`breath-${i}`);
+    if (!fill) return;
+    fill.style.transform = `scaleX(${breath.toFixed(3)})`;
+    fill.className = isSpent ? "spent" : breath < 0.45 ? "low" : "";
+    fill.parentElement!.setAttribute("aria-valuenow", String(Math.round(breath * 10) * 10));
+  });
+  const [own, other] = arms.both;
+  const cue = document.getElementById("cue");
+  if (cue) {
+    const now = isPulling ? cueFor(own, other) : "Push while they're tired. Breathe while you are.";
+    if (cue.textContent !== now) cue.textContent = now;
+    cue.classList.toggle("go", isPulling && now.endsWith("!"));
   }
   const button = document.getElementById("push");
   if (button) {
@@ -272,19 +303,24 @@ export function drawArms(
 }
 
 function drawPush(note: string): HTMLElement[] {
-  const fill = el("i");
-  fill.id = "breath";
-  const bar = el("div", "breath", fill);
-  bar.setAttribute("role", "meter");
-  bar.setAttribute("aria-label", "Your breath");
-  bar.setAttribute("aria-valuemin", "0");
-  bar.setAttribute("aria-valuemax", "100");
   const button = el("button", "main", "Get ready");
   button.type = "button";
   button.id = "push";
   hold.onto(button);
-  const line = el("p", note ? "note" : "", note || "Let them tire, then push.");
-  return [el("div", "own", el("span", "", "Your breath"), bar), line, el("div", "acts", button)];
+  const line = el("p", note ? "note" : "", note);
+  if (!note) line.id = "cue";
+  return [line, el("div", "acts", button)];
+}
+
+function drawBreath(name: string, i: number): HTMLElement {
+  const fill = el("i");
+  fill.id = `breath-${i}`;
+  const bar = el("div", "breath", fill);
+  bar.setAttribute("role", "meter");
+  bar.setAttribute("aria-label", `${name}'s breath`);
+  bar.setAttribute("aria-valuemin", "0");
+  bar.setAttribute("aria-valuemax", "100");
+  return bar;
 }
 
 function drawSide(now: ArmView, seat: Side, i: number, pins: number): HTMLElement {
@@ -304,6 +340,7 @@ function drawSide(now: ArmView, seat: Side, i: number, pins: number): HTMLElemen
     drawFace(seat),
     el("b", "", seat.id === now.me?.id ? `${seat.name} (you)` : seat.name),
     ...(pins > 1 ? [dots] : []),
+    drawBreath(seat.name, i),
     look,
     ...(might ? [el("small", "might", might)] : []),
   );
@@ -311,15 +348,41 @@ function drawSide(now: ArmView, seat: Side, i: number, pins: number): HTMLElemen
   return box;
 }
 
-/** Two arms on a table, seen from the front, with a pad for each hand to go down on. */
+/** A forearm standing on its elbow, with the sleeve rolled up over it. */
+const forearm = (
+  cls: string,
+  side: 1 | -1,
+): string => `<g id="arm-${cls === "one" ? 0 : 1}" class="arm ${cls}">
+  <path class="skin" d="M-20 4C-28-16-24-46-13-74L-10-112H10L13-74C24-46 28-16 20 4C14 20-14 20-20 4Z"/>
+  <path class="shade" transform="scale(${side} 1)" d="M4-110H10L13-74C24-46 28-16 20 4C17 13 6 17-4 16C14-6 13-48 5-76Z"/>
+  <path class="vein" transform="scale(${side} 1)" d="M-13-40C-8-52-7-60-7-72M-15-18C-13-26-12-30-10-35"/>
+</g>`;
+/** The upper arm comes from the shoulder at the edge and ends at the elbow. */
+const upperArm = (
+  cls: string,
+  side: 1 | -1,
+): string => `<g class="arm ${cls}" transform="translate(${side === 1 ? 134 : 186} 214) scale(${side} 1)">
+  <path class="cloth" d="M-150-66C-104-62-60-44-14-24C8-14 18 4 8 14C-4 24-26 16-44 12C-84 6-120-2-150-4Z"/>
+  <path class="shade" d="M-150-22C-104-18-60-6-30-2C-12 0 4 2 12 6C6 24-26 16-44 12C-84 6-120-2-150-4Z"/>
+  <path class="fold" d="M-52-40C-44-28-44-14-50-2M-92-54C-86-40-88-24-94-12"/>
+  <path class="cuff" d="M-24-30C-4-26 24-20 25-12C27-4 24 2 19 4C4-4-14-8-28-8C-34-14-32-28-24-30Z"/>
+</g>`;
+/** Two hands in each other's grip: the back of one, and the fingers of the other around it. */
+const HANDS = `<g id="fists">
+  <path class="skin two" d="M-6-24C8-32 26-22 25-4C25 10 18 20 6 22L-8 18Z"/>
+  <path class="skin one" d="M-10 26C-22 18-28 4-25-10C-22-24-8-30 4-27C12-24 15-16 13-6L9 24Z"/>
+  <path class="shade" d="M2 25L9 24L13-6C15-16 12-24 4-27C9-16 6 4 2 25Z"/>
+  ${[-19, -8, 3, 13].map((y, i) => `<rect class="skin two" x="${[-9, -12, -11, -7][i]}" y="${y}" width="${[27, 31, 30, 25][i]}" height="11.500" rx="5.700"/>`).join("")}
+  <path class="skin one" d="M-20-14C-20-26-8-34 6-33C15-32 17-24 9-22C0-21-6-18-9-10Z"/>
+</g>`;
+
+/** Two arms on a table, seen from the front. */
 function drawPicture(): HTMLElement {
-  const fist =
-    '<g id="fists"><rect class="fist one" x="-17" y="-15" width="24" height="30" rx="9"/><rect class="fist two" x="-7" y="-13" width="24" height="28" rx="9"/><path class="knuckle" d="M1-7h12M1 0h13M1 7h12"/></g>';
   const svg = drawSvg(
     320,
-    `<g transform="translate(0 30)"><path class="top" d="M14 186h292v16H14z"/><rect class="pad" x="22" y="172" width="58" height="14" rx="6"/><rect class="pad" x="240" y="172" width="58" height="14" rx="6"/><path id="arm-1" class="sleeve two"/><path id="arm-0" class="sleeve one"/>${fist}</g>`,
+    `<path class="top" d="M22 196H298L320 242H0Z"/><path class="grain" d="M60 206H190M210 212H282M30 228H140M170 232H300"/><path class="edge" d="M0 242H320V258H0Z"/><g class="pull">${upperArm("two", -1)}${upperArm("one", 1)}${forearm("two", -1)}${forearm("one", 1)}${HANDS}</g>`,
   );
-  svg.setAttribute("viewBox", "0 40 320 200");
+  svg.setAttribute("viewBox", "0 46 320 212");
   const box = el("div");
   box.id = "arms";
   box.append(svg);
@@ -332,7 +395,7 @@ export function armHow(rules: Rules, stakes: Stakes): string[] {
   return [
     "Hold the button to push. Let go to breathe while you hold your ground.",
     "Pushing uses up your breath. A tired arm is a weak one, whether it pushes or not.",
-    "Watch the other one: when they strain or shake, it's time to push.",
+    "Watch their breath as well as yours. When theirs runs low, it's time to push.",
     "If you run out of breath you can't push at all until some of it is back.",
     `Get their arm all the way down to win${pins > 1 ? `. The first to win ${pins} wins the game` : ""}.`,
     `After ${DECIDED_AFTER_S} seconds, whoever is ahead has it.`,

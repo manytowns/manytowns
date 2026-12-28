@@ -656,7 +656,7 @@ function drawGame(table: Table): [felt: HTMLElement, top: HTMLElement[], more: H
     return [felt, [], [...stands, drawHow(anchorHow(rules))]];
   }
   if (game.kind === "darts") {
-    const felt = drawDarts(game, { picked, mode, stakes, rules }, note, page);
+    const felt = drawDarts(game, { mode, stakes, rules }, note, page);
     return [felt, [], [...stands, drawHow(dartsHow(rules, stakes))]];
   }
   if (game.kind === "arm-wrestling") {
