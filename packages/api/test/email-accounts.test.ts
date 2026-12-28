@@ -248,8 +248,8 @@ describe("the first member of staff, whose row waits under their address", () =>
 });
 
 describe("other ways to log in", () => {
-  const page = async (one: ReturnType<typeof somebody>) =>
-    (await withServices.inject({ url: "/account", headers: one.headers })).body;
+  const page = async (one: ReturnType<typeof somebody>, url = "/account") =>
+    (await withServices.inject({ url, headers: one.headers })).body;
 
   it("are offered only where the site has them", async () => {
     const tess = somebody();
@@ -275,7 +275,16 @@ describe("other ways to log in", () => {
     const front = (cookies = "") =>
       withServices.inject({ url: "/", headers: { ...tess.headers, cookie: cookies } });
     const back = await front(`other=1; ${cookie}`);
-    expect(back.headers.location).toBe("/account");
+    expect(back.headers.location).toBe("/account?connected=discord");
+    const said = "You can now log in with Discord.";
+    // They turned back at Discord.
+    expect(await page(tess, "/account?connected=discord")).not.toContain(said);
+    connections = [{ pk: 1, userPk: tess.pk, sourceSlug: "discord" }];
+    expect(await page(tess, "/account?connected=discord")).toContain(said);
+    expect(await page(tess)).not.toContain(said);
+    const strange = await page(tess, "/account?connected=%3Cb%3E&connected=toString&removed=x");
+    expect(strange).not.toContain('ok-note"');
+    expect((await front("connecting=elsewhere")).headers.location).toBe("/characters");
     expect(back.headers["set-cookie"]).toContain("Max-Age=0");
     expect((await front()).headers.location).toBe("/characters");
   });
@@ -289,7 +298,9 @@ describe("other ways to log in", () => {
     ];
     expect(await page(tess)).toContain("Remove Discord");
     const answer = await tess.post("/account/disconnect/discord", {}, withServices);
-    expect(answer.headers.location).toBe("/account");
+    expect(answer.headers.location).toBe("/account?removed=discord");
+    expect(await page(tess, "/account?removed=discord")).toContain("Discord is removed.");
+    expect(await page(tess, "/account?removed=google")).not.toContain("Google is removed.");
     expect(connections.map(({ pk }) => pk)).toEqual([2, 3]);
     expect(await page(tess)).toContain("Connect Discord");
   });

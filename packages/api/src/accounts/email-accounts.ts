@@ -18,7 +18,8 @@ export interface EmailAccounts {
 /** By the name each has on the sign-in server, which is also its address there. */
 export const SERVICES = { discord: "Discord", google: "Google" } as const;
 export type Service = keyof typeof SERVICES;
-export const isService = (name: string): name is Service => Object.hasOwn(SERVICES, name);
+export const isService = (name: unknown): name is Service =>
+  typeof name === "string" && Object.hasOwn(SERVICES, name);
 
 export function loadEmailAccounts(env: NodeJS.ProcessEnv): EmailAccounts | undefined {
   const asked = env.EMAIL_ACCOUNTS?.trim() ?? "";

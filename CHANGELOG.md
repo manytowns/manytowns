@@ -2,6 +2,13 @@
 
 What changed for people who play or run a game, newest first.
 
+## [Unreleased] (follows 0.1.9)
+
+### Changed
+
+- After connecting or removing Discord or Google, the Account page says that it worked. No game has to change
+  anything.
+
 ## [0.1.9] - 2026-12-28
 
 ### Added
