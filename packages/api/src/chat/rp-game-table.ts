@@ -61,6 +61,7 @@ import { PLAIN_LOOK, setTableLook, type TableLook } from "./rp-table-look.ts";
 import { drawHouse } from "./rp-table-house.ts";
 import { drawStart, keepToHouse, whatToSend, type Chosen } from "./rp-table-start.ts";
 import { drawTournaments, type TournamentMine, type TournamentView } from "./rp-tournament.ts";
+import { drawStack, drawTarot, tarotHow, type StackView, type TarotView } from "./rp-tarot.ts";
 import {
   drawTwentyOne,
   drawWorth,
@@ -138,6 +139,7 @@ export interface PokerView {
   log: TableLine[];
 }
 
+export type { StackView } from "./rp-tarot.ts";
 export type GameView =
   | PokerView
   | BoardView
@@ -149,7 +151,8 @@ export type GameView =
   | SlotsView
   | RaffleView
   | PointsView
-  | WerewolfView;
+  | WerewolfView
+  | TarotView;
 
 export interface GameTableView {
   table: {
@@ -180,6 +183,8 @@ export interface GameTableView {
       winner: string | null;
       canSit: boolean;
     } | null;
+    /** Only for staff, in a game where they can set the next cards. */
+    stack?: StackView;
   } | null;
   /** The reader's last table here, when none is open. */
   last: Slip | null;
@@ -705,6 +710,12 @@ function drawGame(table: Table): [felt: HTMLElement, top: HTMLElement[], more: H
     holdDeal(felt);
     return [felt, [], [...stands, drawHow(anchorHow(rules))]];
   }
+  if (game.kind === "tarot") {
+    const cards = { press: page.press, again };
+    const felt = drawTarot(game, table.id, note, cards);
+    const staff = table.stack ? [drawStack(table.stack, cards)] : [];
+    return [felt, [], [...staff, drawHow(tarotHow(rules))]];
+  }
   if (game.kind === "hearts-game") {
     const felt = drawHearts(game, { picked, mode, stakes, rules }, note, page);
     holdDeal(felt);
@@ -990,7 +1001,7 @@ function wayOut({ view: game }: Table): string | null {
 
 /** What a table is about: its stakes, or the match that is played at it. */
 function aboutLine({ match, stakes, game }: Table): string {
-  if (!match) return stakesLine(stakes, game);
+  if (!match) return gameKind(game)?.hasNoWinner ? "" : stakesLine(stakes, game);
   if (match.winner) return `${match.name}, round ${match.round}: ${match.winner} won`;
   const wins = match.wins > 1 ? `, first to win ${match.wins}` : "";
   return `${match.name}, round ${match.round}${wins}`;
@@ -1024,17 +1035,20 @@ function render(): void {
   if (active && active !== document.body)
     held =
       active.closest(
-        ".acts,#thrown,#mine,#hands,#cloth,#bidding,#board.mancala,#board.backgammon",
+        ".acts,#thrown,#mine,#hands,#cloth,#bidding,#board.mancala,#board.backgammon,#reading",
       ) !== null;
   const log = document.getElementById("log");
   const scrolled = log ? log.scrollHeight - log.scrollTop - log.clientHeight > 30 : false;
   const top = log?.scrollTop ?? 0;
+  const feltTop = document.getElementById("felt")?.scrollTop ?? 0;
   byId("game").replaceChildren(slip ? drawSettled(slip) : table ? drawTable(table) : drawNew());
   // A match is only for those who are in it.
   if (table?.match && !table.match.canSit) document.getElementById("sit")?.remove();
   document.body.dataset.state = "ok";
   const lines = document.getElementById("log");
   if (lines) lines.scrollTop = scrolled ? top : lines.scrollHeight;
+  const drawnFelt = document.getElementById("felt");
+  if (drawnFelt) drawnFelt.scrollTop = feltTop;
   // A button that did its job is gone; the keyboard goes to the next one.
   if (held && document.hasFocus()) {
     queueMicrotask(() => {

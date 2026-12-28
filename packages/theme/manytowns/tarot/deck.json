@@ -1,0 +1,656 @@
+{
+  "cards": [
+    {
+      "id": "fool",
+      "name": "The Fool",
+      "number": "0",
+      "hint": "a fresh start, a leap of faith",
+      "reversed": "a rash step, holding back out of fear"
+    },
+    {
+      "id": "magician",
+      "name": "The Magician",
+      "number": "I",
+      "hint": "skill, making it happen",
+      "reversed": "tricks, talent left unused"
+    },
+    {
+      "id": "high-priestess",
+      "name": "The High Priestess",
+      "number": "II",
+      "hint": "a secret, trust your instinct",
+      "reversed": "something kept from you"
+    },
+    {
+      "id": "empress",
+      "name": "The Empress",
+      "number": "III",
+      "hint": "plenty, care, things that grow",
+      "reversed": "smothering, or giving too much"
+    },
+    {
+      "id": "emperor",
+      "name": "The Emperor",
+      "number": "IV",
+      "hint": "order, a firm hand",
+      "reversed": "stubbornness, a bully"
+    },
+    {
+      "id": "hierophant",
+      "name": "The Hierophant",
+      "number": "V",
+      "hint": "tradition, a teacher",
+      "reversed": "breaking with custom"
+    },
+    {
+      "id": "lovers",
+      "name": "The Lovers",
+      "number": "VI",
+      "hint": "love, a choice from the heart",
+      "reversed": "a bond out of balance"
+    },
+    {
+      "id": "chariot",
+      "name": "The Chariot",
+      "number": "VII",
+      "hint": "drive, winning by will",
+      "reversed": "losing control, no direction"
+    },
+    {
+      "id": "strength",
+      "name": "Strength",
+      "number": "VIII",
+      "hint": "quiet courage, patience",
+      "reversed": "doubt, a short temper"
+    },
+    {
+      "id": "hermit",
+      "name": "The Hermit",
+      "number": "IX",
+      "hint": "time alone, a search for truth",
+      "reversed": "loneliness, shutting others out"
+    },
+    {
+      "id": "wheel-of-fortune",
+      "name": "Wheel of Fortune",
+      "number": "X",
+      "hint": "luck turns, a change of season",
+      "reversed": "bad luck, clinging to what was"
+    },
+    {
+      "id": "justice",
+      "name": "Justice",
+      "number": "XI",
+      "hint": "fairness, what you did comes back",
+      "reversed": "an unfair ruling, dodging the blame"
+    },
+    {
+      "id": "hanged-man",
+      "name": "The Hanged Man",
+      "number": "XII",
+      "hint": "a pause, seeing it another way",
+      "reversed": "a delay, giving up too much"
+    },
+    {
+      "id": "death",
+      "name": "Death",
+      "number": "XIII",
+      "hint": "an ending that makes room",
+      "reversed": "refusing to let go"
+    },
+    {
+      "id": "temperance",
+      "name": "Temperance",
+      "number": "XIV",
+      "hint": "balance, patience, a good mix",
+      "reversed": "too much of something"
+    },
+    {
+      "id": "devil",
+      "name": "The Devil",
+      "number": "XV",
+      "hint": "temptation, a chain you could take off",
+      "reversed": "breaking free"
+    },
+    {
+      "id": "tower",
+      "name": "The Tower",
+      "number": "XVI",
+      "hint": "sudden change, a truth comes out",
+      "reversed": "a disaster put off, not avoided"
+    },
+    {
+      "id": "star",
+      "name": "The Star",
+      "number": "XVII",
+      "hint": "hope, healing",
+      "reversed": "losing heart"
+    },
+    {
+      "id": "moon",
+      "name": "The Moon",
+      "number": "XVIII",
+      "hint": "doubt, dreams, not what it seems",
+      "reversed": "confusion lifts, a fear faced"
+    },
+    {
+      "id": "sun",
+      "name": "The Sun",
+      "number": "XIX",
+      "hint": "joy, success, nothing hidden",
+      "reversed": "joy that is late or dimmed"
+    },
+    {
+      "id": "judgement",
+      "name": "Judgement",
+      "number": "XX",
+      "hint": "a call, being forgiven",
+      "reversed": "a lesson ignored, harsh on yourself"
+    },
+    {
+      "id": "world",
+      "name": "The World",
+      "number": "XXI",
+      "hint": "it is finished, a journey done",
+      "reversed": "a loose end, almost there"
+    },
+    {
+      "id": "wands-ace",
+      "name": "Ace of Wands",
+      "hint": "a spark, a new venture",
+      "reversed": "a false start"
+    },
+    {
+      "id": "wands-2",
+      "name": "Two of Wands",
+      "number": "2",
+      "hint": "plans, the world within reach",
+      "reversed": "afraid to set out"
+    },
+    {
+      "id": "wands-3",
+      "name": "Three of Wands",
+      "number": "3",
+      "hint": "ships on the way, looking ahead",
+      "reversed": "delays, help that doesn't come"
+    },
+    {
+      "id": "wands-4",
+      "name": "Four of Wands",
+      "number": "4",
+      "hint": "a celebration, coming home",
+      "reversed": "a welcome that isn't warm"
+    },
+    {
+      "id": "wands-5",
+      "name": "Five of Wands",
+      "number": "5",
+      "hint": "rivals, a noisy quarrel",
+      "reversed": "peace made, or a fight avoided"
+    },
+    {
+      "id": "wands-6",
+      "name": "Six of Wands",
+      "number": "6",
+      "hint": "victory, being cheered",
+      "reversed": "pride, no thanks for your work"
+    },
+    {
+      "id": "wands-7",
+      "name": "Seven of Wands",
+      "number": "7",
+      "hint": "standing your ground",
+      "reversed": "overwhelmed, giving way"
+    },
+    {
+      "id": "wands-8",
+      "name": "Eight of Wands",
+      "number": "8",
+      "hint": "fast news, things in motion",
+      "reversed": "hold-ups, crossed messages"
+    },
+    {
+      "id": "wands-9",
+      "name": "Nine of Wands",
+      "number": "9",
+      "hint": "weary but still standing",
+      "reversed": "worn out, trusting nobody"
+    },
+    {
+      "id": "wands-10",
+      "name": "Ten of Wands",
+      "number": "10",
+      "hint": "a heavy load",
+      "reversed": "setting a burden down"
+    },
+    {
+      "id": "wands-page",
+      "name": "Page of Wands",
+      "hint": "an eager messenger, a new idea",
+      "reversed": "all talk, bad news"
+    },
+    {
+      "id": "wands-knight",
+      "name": "Knight of Wands",
+      "hint": "bold, off on an adventure",
+      "reversed": "reckless, quick to anger"
+    },
+    {
+      "id": "wands-queen",
+      "name": "Queen of Wands",
+      "hint": "warm, sure of herself",
+      "reversed": "jealous, demanding"
+    },
+    {
+      "id": "wands-king",
+      "name": "King of Wands",
+      "hint": "a leader with a vision",
+      "reversed": "a tyrant, promises too much"
+    },
+    {
+      "id": "cups-ace",
+      "name": "Ace of Cups",
+      "hint": "new love, an open heart",
+      "reversed": "feelings bottled up"
+    },
+    {
+      "id": "cups-2",
+      "name": "Two of Cups",
+      "number": "2",
+      "hint": "two people, a promise",
+      "reversed": "a falling-out"
+    },
+    {
+      "id": "cups-3",
+      "name": "Three of Cups",
+      "number": "3",
+      "hint": "friends, a toast",
+      "reversed": "too much of a party, gossip"
+    },
+    {
+      "id": "cups-4",
+      "name": "Four of Cups",
+      "number": "4",
+      "hint": "bored, missing what is offered",
+      "reversed": "ready to look up again"
+    },
+    {
+      "id": "cups-5",
+      "name": "Five of Cups",
+      "number": "5",
+      "hint": "grief, but not all is lost",
+      "reversed": "moving on"
+    },
+    {
+      "id": "cups-6",
+      "name": "Six of Cups",
+      "number": "6",
+      "hint": "memories, an old friend",
+      "reversed": "stuck in the past"
+    },
+    {
+      "id": "cups-7",
+      "name": "Seven of Cups",
+      "number": "7",
+      "hint": "daydreams, too many choices",
+      "reversed": "seeing clearly, choosing one"
+    },
+    {
+      "id": "cups-8",
+      "name": "Eight of Cups",
+      "number": "8",
+      "hint": "walking away for something better",
+      "reversed": "staying too long"
+    },
+    {
+      "id": "cups-9",
+      "name": "Nine of Cups",
+      "number": "9",
+      "hint": "a wish granted",
+      "reversed": "smug, a wish that costs"
+    },
+    {
+      "id": "cups-10",
+      "name": "Ten of Cups",
+      "number": "10",
+      "hint": "a happy home",
+      "reversed": "trouble in the family"
+    },
+    {
+      "id": "cups-page",
+      "name": "Page of Cups",
+      "hint": "a sweet surprise, a gentle message",
+      "reversed": "sulking, a childish mood"
+    },
+    {
+      "id": "cups-knight",
+      "name": "Knight of Cups",
+      "hint": "a romantic, an offer",
+      "reversed": "moody, sweet words only"
+    },
+    {
+      "id": "cups-queen",
+      "name": "Queen of Cups",
+      "hint": "kind, she understands",
+      "reversed": "swept away by feelings"
+    },
+    {
+      "id": "cups-king",
+      "name": "King of Cups",
+      "hint": "calm, wise with feelings",
+      "reversed": "cold, playing on feelings"
+    },
+    {
+      "id": "swords-ace",
+      "name": "Ace of Swords",
+      "hint": "a clear thought, the truth",
+      "reversed": "a confused mind, a cruel word"
+    },
+    {
+      "id": "swords-2",
+      "name": "Two of Swords",
+      "number": "2",
+      "hint": "a hard choice, eyes shut",
+      "reversed": "the truth can't be put off"
+    },
+    {
+      "id": "swords-3",
+      "name": "Three of Swords",
+      "number": "3",
+      "hint": "heartbreak, painful news",
+      "reversed": "a wound that heals"
+    },
+    {
+      "id": "swords-4",
+      "name": "Four of Swords",
+      "number": "4",
+      "hint": "rest, a time to recover",
+      "reversed": "restless, back too soon"
+    },
+    {
+      "id": "swords-5",
+      "name": "Five of Swords",
+      "number": "5",
+      "hint": "winning at a cost",
+      "reversed": "making up, sorry for it"
+    },
+    {
+      "id": "swords-6",
+      "name": "Six of Swords",
+      "number": "6",
+      "hint": "leaving trouble behind",
+      "reversed": "unable to get away"
+    },
+    {
+      "id": "swords-7",
+      "name": "Seven of Swords",
+      "number": "7",
+      "hint": "slyness, something taken",
+      "reversed": "owning up, found out"
+    },
+    {
+      "id": "swords-8",
+      "name": "Eight of Swords",
+      "number": "8",
+      "hint": "feeling trapped",
+      "reversed": "seeing the way out"
+    },
+    {
+      "id": "swords-9",
+      "name": "Nine of Swords",
+      "number": "9",
+      "hint": "worry, a sleepless night",
+      "reversed": "the worst was only fear"
+    },
+    {
+      "id": "swords-10",
+      "name": "Ten of Swords",
+      "number": "10",
+      "hint": "rock bottom, a betrayal",
+      "reversed": "the only way is up"
+    },
+    {
+      "id": "swords-page",
+      "name": "Page of Swords",
+      "hint": "curious, watching, a sharp eye",
+      "reversed": "spying, careless talk"
+    },
+    {
+      "id": "swords-knight",
+      "name": "Knight of Swords",
+      "hint": "charging in, blunt",
+      "reversed": "all rush and no plan"
+    },
+    {
+      "id": "swords-queen",
+      "name": "Queen of Swords",
+      "hint": "clear, honest, she has seen a lot",
+      "reversed": "bitter, cutting"
+    },
+    {
+      "id": "swords-king",
+      "name": "King of Swords",
+      "hint": "fair, a judge, a cool head",
+      "reversed": "cold, abusing power"
+    },
+    {
+      "id": "pentacles-ace",
+      "name": "Ace of Pentacles",
+      "hint": "a chance to earn, a solid start",
+      "reversed": "a chance missed"
+    },
+    {
+      "id": "pentacles-2",
+      "name": "Two of Pentacles",
+      "number": "2",
+      "hint": "juggling, keeping up",
+      "reversed": "dropping something"
+    },
+    {
+      "id": "pentacles-3",
+      "name": "Three of Pentacles",
+      "number": "3",
+      "hint": "good work, done together",
+      "reversed": "careless work, no teamwork"
+    },
+    {
+      "id": "pentacles-4",
+      "name": "Four of Pentacles",
+      "number": "4",
+      "hint": "holding on tight, saving",
+      "reversed": "letting go, or greed"
+    },
+    {
+      "id": "pentacles-5",
+      "name": "Five of Pentacles",
+      "number": "5",
+      "hint": "hard times, left out in the cold",
+      "reversed": "help is near"
+    },
+    {
+      "id": "pentacles-6",
+      "name": "Six of Pentacles",
+      "number": "6",
+      "hint": "giving, a fair share",
+      "reversed": "a gift with strings"
+    },
+    {
+      "id": "pentacles-7",
+      "name": "Seven of Pentacles",
+      "number": "7",
+      "hint": "waiting for a harvest",
+      "reversed": "impatience, work for nothing"
+    },
+    {
+      "id": "pentacles-8",
+      "name": "Eight of Pentacles",
+      "number": "8",
+      "hint": "practice, learning a trade",
+      "reversed": "cutting corners, dull work"
+    },
+    {
+      "id": "pentacles-9",
+      "name": "Nine of Pentacles",
+      "number": "9",
+      "hint": "comfort you earned yourself",
+      "reversed": "living beyond your means"
+    },
+    {
+      "id": "pentacles-10",
+      "name": "Ten of Pentacles",
+      "number": "10",
+      "hint": "family, wealth that lasts",
+      "reversed": "a quarrel over money"
+    },
+    {
+      "id": "pentacles-page",
+      "name": "Page of Pentacles",
+      "hint": "a keen student, a small gain",
+      "reversed": "dreaming, not doing"
+    },
+    {
+      "id": "pentacles-knight",
+      "name": "Knight of Pentacles",
+      "hint": "steady, reliable, slow",
+      "reversed": "stuck, stubborn"
+    },
+    {
+      "id": "pentacles-queen",
+      "name": "Queen of Pentacles",
+      "hint": "practical, a generous home",
+      "reversed": "worry about money and home"
+    },
+    {
+      "id": "pentacles-king",
+      "name": "King of Pentacles",
+      "hint": "success, a safe pair of hands",
+      "reversed": "greedy, only money counts"
+    }
+  ],
+  "spreads": [
+    {
+      "id": "three",
+      "name": "Past, present, future",
+      "places": [
+        {
+          "name": "Past",
+          "at": [0, 0]
+        },
+        {
+          "name": "Present",
+          "at": [1, 0]
+        },
+        {
+          "name": "Future",
+          "at": [2, 0]
+        }
+      ]
+    },
+    {
+      "id": "advice",
+      "name": "Trouble and advice",
+      "places": [
+        {
+          "name": "How things are",
+          "at": [0, 0]
+        },
+        {
+          "name": "The trouble",
+          "at": [1, 0]
+        },
+        {
+          "name": "What to do",
+          "at": [2, 0]
+        }
+      ]
+    },
+    {
+      "id": "one",
+      "name": "One card",
+      "places": [
+        {
+          "name": "The answer",
+          "at": [0, 0]
+        }
+      ]
+    },
+    {
+      "id": "five",
+      "name": "Cross of five",
+      "places": [
+        {
+          "name": "Now",
+          "at": [1, 1]
+        },
+        {
+          "name": "Before",
+          "at": [0, 1]
+        },
+        {
+          "name": "Ahead",
+          "at": [2, 1]
+        },
+        {
+          "name": "The cause",
+          "at": [1, 2]
+        },
+        {
+          "name": "What could be",
+          "at": [1, 0]
+        }
+      ]
+    },
+    {
+      "id": "celtic-cross",
+      "name": "Celtic Cross",
+      "places": [
+        {
+          "name": "The matter",
+          "at": [1, 1.5]
+        },
+        {
+          "name": "What crosses it",
+          "at": [1, 1.5],
+          "across": true
+        },
+        {
+          "name": "What you aim for",
+          "at": [1, 0.5]
+        },
+        {
+          "name": "The root of it",
+          "at": [1, 2.5]
+        },
+        {
+          "name": "Behind you",
+          "at": [0, 1.5]
+        },
+        {
+          "name": "Ahead of you",
+          "at": [2, 1.5]
+        },
+        {
+          "name": "Yourself",
+          "at": [3, 3]
+        },
+        {
+          "name": "Those around you",
+          "at": [3, 2]
+        },
+        {
+          "name": "Hopes and fears",
+          "at": [3, 1]
+        },
+        {
+          "name": "How it ends",
+          "at": [3, 0]
+        }
+      ]
+    },
+    {
+      "id": "free",
+      "name": "Card by card",
+      "places": []
+    }
+  ]
+}

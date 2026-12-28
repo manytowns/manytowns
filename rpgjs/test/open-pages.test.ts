@@ -13,7 +13,7 @@ test("everything the chat panel asks for loads inside the town, also for guests"
     .filter((file) => file.endsWith(".ts") && !file.endsWith(".test.ts"))
     .flatMap((file) => [
       ...readFileSync(new URL(file, folder), "utf8").matchAll(
-        /\bapp\s*\.(?:get|post)(?:<[^(]*>)?\(\s*"(\/chat[^"]*)"/gu,
+        /\b(?:app\s*\.(?:get|post)|onPost)(?:<[^(]*>)?\(\s*"(\/chat[^"]*)"/gu,
       ),
     ])
     .map(([, path]) => path!);
