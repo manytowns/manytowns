@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { framed, freeOf, isInside } from "../src/client/framing.ts";
+import { framed, freeOf, isInside, movedBy } from "../src/client/framing.ts";
 
 const phone = { width: 390, height: 664 };
 const bar = { x: 20, y: 4, width: 350, height: 50 };
@@ -51,4 +51,32 @@ test("it never comes nearer than usual, nor so far that squares can't be pressed
   const free = freeOf(phone, [bar, card]);
   assert.equal(framed({ x: 0, y: 0, width: 64, height: 64 }, free, phone, 1.5).zoom, 1.5);
   assert.equal(framed({ x: 0, y: 0, width: 3000, height: 64 }, free, phone, 1.5).zoom, 0.75);
+});
+
+test("moved by hand, the view stops where the map's edge comes to the edge of what is free", () => {
+  const free = freeOf(phone, [bar, card]);
+  const world = { width: 1600, height: 1600 };
+  const go = (x: number, y: number, by: { x: number; y: number }, zoom = 1) =>
+    movedBy({ x, y }, by, free, phone, zoom, world);
+  assert.deepEqual(go(800, 800, { x: 30, y: -20 }), { x: 830, y: 780 });
+  // As far as a spot in each corner may bring it.
+  const farthest = (x: number, y: number) =>
+    framed({ x, y, width: 0, height: 0 }, free, phone, 1, world).middle;
+  assert.deepEqual(go(800, 800, { x: -5000, y: -5000 }), { x: 195, y: 332 - 54 });
+  assert.deepEqual(go(800, 800, { x: 5000, y: 5000 }), { x: 1405, y: 1600 + 332 - 456 });
+  assert.ok(farthest(0, 0).y >= 332 - 54 && farthest(1600, 1600).y <= 1600 + 332 - 456);
+  // Nearer, the pages over it cover less of the map.
+  assert.equal(go(800, 800, { x: 0, y: -5000 }, 2).y, (332 - 54) / 2);
+});
+
+test("a view that is further out already doesn't jump, and a small map stays put", () => {
+  const free = freeOf(phone, [bar, card]);
+  const world = { width: 1600, height: 1600 };
+  const out = { x: 800, y: 1500 };
+  const go = (y: number) => movedBy(out, { x: 0, y }, free, phone, 1, world).y;
+  assert.equal(go(10), 1500);
+  assert.equal(go(-10), 1490);
+  const small = { width: 200, height: 200 };
+  const middle = framed({ x: 100, y: 100, width: 0, height: 0 }, free, phone, 1, small).middle;
+  assert.deepEqual(movedBy(middle, { x: 90, y: -90 }, free, phone, 1, small), middle);
 });

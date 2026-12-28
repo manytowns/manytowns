@@ -229,7 +229,7 @@ function seatOf(t: LiarsState, id: string): Seat {
 function join(t: LiarsState, seat: Seat, spare: number): void {
   const { each } = t.setup;
   if (spare < each) {
-    throw new TableError(`You need ${each} local currency in your bag that isn't already in play.`);
+    throw new TableError(`You need ${each} in your bag that isn't already in play.`);
   }
   seat.in = true;
 }
@@ -419,6 +419,16 @@ export const liarsDice: TableGame<LiarsState> = {
       waitingOn: isWaiting ? [current(t).id] : [],
       number: t.step,
       ...(isShort ? { ms: t.phase === "shown" ? SHOWN_MS : BID_MS } : {}),
+    };
+  },
+
+  ended({ phase, games, winner, won }) {
+    if (phase !== "between" || games === 0) return null;
+    const losers = winner ? won.at(-1)!.losers : [];
+    return {
+      round: games,
+      players: winner ? [winner, ...losers] : [],
+      winners: winner ? [winner] : [],
     };
   },
 

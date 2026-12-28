@@ -67,16 +67,14 @@ export function emitChatPanelScript(
   // The game's small pages, open in every room.
   const CORNERS = ${JSON.stringify(corners)};
   const DOOR_EXTRAS = ${JSON.stringify(doors ?? null)};
+  const TABLE_POLL_MS = 20000;
   // The api takes the same names (routes/game-table.ts).
   const GAME_TABLES = ["game-table", "game-table-2", "game-table-3", "game-table-4"];
-  const openScreen = (name, title, position = "center") => {
-    WA.ui.modal.openModal({
-      title,
-      src: CHAT_URL + "/" + name,
-      position,
-      allow: null,
-      allowApi: true,
-    });
+  const openScreen = (name, title, position = "center", ...onClosed) => {
+    WA.ui.modal.openModal(
+      { title, src: CHAT_URL + "/" + name, position, allow: null, allowApi: true },
+      ...onClosed,
+    );
   };
   // The game offers one thing at a time (rpgjs/src/client/offers.ts). A zone can fill a whole
   // shop, so anything else there comes before its work.
@@ -1026,20 +1024,49 @@ export function emitChatPanelScript(
       // Game tables open the same way: draw an area by one of these names round a table.
       try {
         let prompt;
+        let at;
+        let said;
+        const offer = (area, says) => {
+          const before = prompt;
+          said = says;
+          prompt = showPrompt({
+            message: "Press SPACE or touch here to " + says,
+            area,
+            // A press uses the message up. Whoever closes the table still stands at it.
+            callback: () => {
+              offer(area, says);
+              openScreen("game-table?area=" + area, "Game table", "center", () => {
+                if (at === area) lookWho(area);
+              });
+            },
+          });
+          if (before) before.remove();
+        };
+        // Whoever walks past reads who plays there, and what.
+        const lookWho = async (area) => {
+          try {
+            const { says } = await askServer("/game-table/peek.json?area=" + area);
+            if (says && at === area && says !== said) offer(area, says);
+          } catch (error) {
+            console.error("Game tables: could not see who plays", error);
+          }
+        };
+        // Somebody who stays there sees when another game starts.
+        setInterval(() => {
+          if (at) lookWho(at);
+        }, TABLE_POLL_MS);
         for (const area of GAME_TABLES) {
           for (const areas of [WA.room.area, WA.mapEditor.area]) {
             areas.onEnter(area).subscribe(() => {
-              if (prompt) prompt.remove();
-              prompt = showPrompt({
-                message: "Press SPACE or touch here to sit at the game table",
-                area,
-                callback: () => openScreen("game-table?area=" + area, "Game table"),
-              });
+              at = area;
+              offer(area, "sit at the game table");
+              lookWho(area);
             });
             areas.onLeave(area).subscribe((event) => {
               if (event?.reason === "initial") return;
               if (prompt) prompt.remove();
               prompt = undefined;
+              at = undefined;
             });
           }
         }

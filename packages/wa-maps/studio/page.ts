@@ -3596,16 +3596,21 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
     const { open } = config;
     const opens = plan === shown && open && toOpen ? toOpen : null;
     const put = button(
-      opens ? "Open to players" : plan === shown ? "In the game" : "Put it in the game",
+      opens ? "Open to players" : plan === shown ? "Build it again" : "Put it in the game",
       () => {
         if (opens) {
           if (window.confirm(opens)) void letPlayersIn(open!);
         } else if (publish) void putInGame(publish);
       },
-      "ms-button ms-main",
+      plan === shown && !opens ? "ms-button" : "ms-button ms-main",
     );
-    put.disabled = busy || (!opens && (plan === shown || concerns.length > 0));
-    put.title = !opens && concerns.length ? "First see what there is to look at." : "";
+    put.disabled = busy || (!opens && concerns.length > 0);
+    put.title =
+      !opens && concerns.length
+        ? "First see what there is to look at."
+        : !opens && plan === shown
+          ? "It is in the game. Build it again after an update, to give it what is new."
+          : "";
     if (!publish) save.classList.add("ms-main");
     bar.replaceChildren(
       ...(config.back

@@ -59,6 +59,7 @@ import { OVER_DARK, roomDark } from "./dark";
 import { leading } from "./leading";
 import { lanternButton } from "./lantern";
 import { look } from "./look";
+import { lookingKeys } from "./looking";
 import { roomTracks } from "./tracks";
 import { controller } from "./controller";
 import { LANTERN, PITCH_DARK_VARIABLE } from "../shared/dark";
@@ -77,6 +78,7 @@ import {
   LOOK_MS,
   lookAsUsual,
   lookAt,
+  moveView,
   onMap,
   showBubble,
   showBusy,
@@ -511,18 +513,29 @@ export async function play(
     leadsTo: () => lead.now(),
     follow: (id) => void (held.byDragger || legs.follow(id)),
     look(at, isSmooth) {
-      engine.setCameraFollow(at ? NOBODY : null, isSmooth && { time: LOOK_MS });
+      isLookingAround = false;
+      engine.setCameraFollow(at ? NOBODY : null, isSmooth ? { time: LOOK_MS } : false);
       const { width, height } = at ?? {};
       if (!at) lookAsUsual();
       else if (!width || !height) lookAt(at, isSmooth, scripts.screen.free);
       else {
         const [x, y] = [at.x - width / 2, at.y - height / 2];
-        showWhole({ x, y, width, height }, scripts.screen.free());
+        showWhole({ x, y, width, height }, scripts.screen.free(), isSmooth);
       }
+    },
+    moveView(by) {
+      isLookingAround = false;
+      lookFurther(by);
     },
     pagesMoved,
     pressToWalk: (on) => (mayPress = on),
-    holdStill: (on) => holdStill({ byScript: on }),
+    holdStill(on) {
+      holdStill({ byScript: on });
+      if (on || !isLookingAround) return;
+      isLookingAround = false;
+      engine.setCameraFollow(null, { time: LOOK_MS });
+      lookAsUsual();
+    },
     noise(value) {
       const asked = parseNoise(value);
       const area = asked && here.named.find(({ name }) => name === asked.area);
@@ -542,6 +555,21 @@ export async function play(
     Object.assign(held, change);
     engine.stopProcessingInput = Object.values(held).some(Boolean);
   }
+  /** Their keys took the view off their own figure. It goes back there once they may walk again. */
+  let isLookingAround = false;
+  const isFollowing = () => engine.cameraFollowTargetId() !== NOBODY;
+  function lookFurther(by: Point): void {
+    if (isFollowing()) engine.setCameraFollow(NOBODY, false);
+    moveView(by, scripts.screen.free());
+  }
+  lookingKeys(KEYS, {
+    mayLook: () =>
+      isInside && held.byScript && !held.byDoor && !document.querySelector("dialog[open]"),
+    move(by) {
+      if (isFollowing()) isLookingAround = true;
+      lookFurther(by);
+    },
+  });
   const places = placing({
     me: () => middle(),
     reached: (at) => {

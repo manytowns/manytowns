@@ -109,11 +109,12 @@ const MANYTOWNS_HAS: readonly Feature[] = [
     size: "half",
   },
   {
-    name: "Day, night and weather",
-    about: "Staff set the hour and the sky: clear, snow, rain, fog, or fireflies on a warm night.",
+    name: "Game night",
+    about:
+      "Cards, dice, darts, dominoes, chess, backgammon and more, with others or against the computer. Get a group together for the party game Werewolf, watch a table, or enter a tournament. Whatever you play for is only pretend.",
     picture: picture(
-      "weather.webp",
-      "One town square in four strips: by day, in snow, in rain, and with fireflies",
+      "games.webp",
+      "Three games: a hand of poker, a dart in a dartboard, and a long line of dominoes",
       1120,
       430,
     ),
@@ -126,9 +127,14 @@ const MANYTOWNS_HAS: readonly Feature[] = [
     size: "third",
   },
   {
-    name: "Table games",
-    about: "Poker, twenty-one, dice games, chess, checkers, mancala and four in a row.",
-    picture: picture("games.webp", "A hand of five playing cards", 584, 365),
+    name: "Have your cards read",
+    about: "Bring a question. Another player turns the tarot cards and tells you what they see.",
+    picture: picture(
+      "tarot.webp",
+      "Tarot cards laid out, with the Tower across the middle",
+      584,
+      365,
+    ),
     size: "third",
   },
   {
@@ -136,6 +142,17 @@ const MANYTOWNS_HAS: readonly Feature[] = [
     about: "Some walk their own rounds. Staff can step into any of them.",
     picture: picture("townspeople.webp", "Two townspeople by a campfire", 320, 200),
     size: "third",
+  },
+  {
+    name: "Day, night and weather",
+    about: "Staff set the hour and the sky: clear, snow, rain, fog, or fireflies on a warm night.",
+    picture: picture(
+      "weather.webp",
+      "One town square in four strips: by day, in snow, in rain, and with fireflies",
+      1120,
+      430,
+    ),
+    size: "wide",
   },
   {
     name: "Voice and cameras",
@@ -350,8 +367,8 @@ export function registerAboutRoute(
     ${SEAM}
     <section id="run-your-own" class="own">${show(BUILDER)}
       <div><h2>Have a game of your own?</h2>
-        <p>Give your players somewhere to meet between events. Draw the town in your browser, play its people yourself,
-          and add your own rules, sheets and look.</p>
+        <p>Give your players somewhere to meet between events. Draw an old village or a modern street in your
+          browser, play its people yourself, and add your own rules, sheets and look.</p>
         <p>Manytowns is free to run for your own players. You need a server, and somebody who is at home with one.</p>
         <a class="btn second" href="${RUN_YOUR_OWN}">Run your own town</a></div></section>
     ${SEAM}

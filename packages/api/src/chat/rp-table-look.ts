@@ -1,6 +1,6 @@
 /**
  * What a game's look brings to the tables: its own cards, boards, pieces and dice, and names
- * for the suits, the symbols and the games. Whatever it leaves out is drawn by the engine.
+ * for the suits, the symbols, the roles and the games. Whatever it leaves out is drawn by the engine.
  *
  * The server and the page each set it once as they start (packages/theme/src/table.ts).
  */
@@ -10,10 +10,12 @@ export interface TableLook {
   /** The address of each picture, by its name. */
   pictures: Readonly<Record<string, string>>;
   names: Readonly<Record<string, string>>;
+  /** What is said in a game, in the look's own words. */
+  lines: Readonly<Record<string, string>>;
   isPixelArt: boolean;
 }
 
-export const PLAIN_LOOK: TableLook = { pictures: {}, names: {}, isPixelArt: false };
+export const PLAIN_LOOK: TableLook = { pictures: {}, names: {}, lines: {}, isPixelArt: false };
 let look = PLAIN_LOOK;
 
 export function setTableLook(next: TableLook): void {
@@ -22,6 +24,9 @@ export function setTableLook(next: TableLook): void {
 
 /** What the game calls something at its tables, or what it is usually called. */
 export const named = (id: string, usual = id): string => look.names[id] ?? usual;
+
+/** What the game says at this point in its own words, or what is usually said. */
+export const lineOf = (id: string, usual: string): string => look.lines[id] ?? usual;
 
 /** The address of the first of these pictures that the game has. */
 export const pictureOf = (...names: string[]): string | undefined =>

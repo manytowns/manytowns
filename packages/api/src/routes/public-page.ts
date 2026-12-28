@@ -67,6 +67,12 @@ const STYLE = `<style>
   }
 </style>`;
 
+/**
+ * Cloudflare, where a town is behind it, takes mail addresses off a page and has a script put them back. No
+ * script may run here, so nobody would see them. These tell it to leave what is between them alone.
+ */
+const WITH_ADDRESSES = ["<!--email_off-->", "<!--/email_off-->"] as const;
+
 /** Between two parts of a page. */
 export const SEAM = `<div class="seam"></div>`;
 
@@ -121,7 +127,7 @@ export function sendPublicPage(reply: FastifyReply, config: ApiConfig, page: Pub
     `${STYLE}<div class="top">${nav}
       <img class="login-logo" src="${THEME_URL}/logo.webp" alt="${esc(config.brandName)}" width="264">
       <h1>${esc(headline)}</h1><p class="lead">${lead}</p>${actions}</div>
-    <main class="town">${body}</main>
+    <main class="town">${WITH_ADDRESSES[0]}${body}${WITH_ADDRESSES[1]}</main>
     <p class="foot"><a href="${esc(creditsUrl(config))}">Credits</a></p>`,
     { width: "sheet", showHeader: false, showTitle: false, head },
   );

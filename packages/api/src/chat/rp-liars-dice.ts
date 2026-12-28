@@ -2,11 +2,12 @@
  * In-game table browser module: liar's dice, drawn at the game table (rp-game-table.ts). The
  * server throws the dice and only sends the reader their own, until the cups come up.
  */
+import { money } from "./rp-money.ts";
 import { drawDie } from "./rp-dice.ts";
 import type { Stakes, TableButton, TableLine, TableMode } from "./rp-game-table.ts";
 import { bidName, countsFor, leastOf, type Bid } from "./rp-liars-dice-rules.ts";
 import { el } from "./rp-screen.ts";
-import { ruleOf, type Rules } from "./rp-table-games.ts";
+import { ruleOf, type Rules, whenMoved } from "./rp-table-games.ts";
 
 export interface LiarsSeatView {
   id: string;
@@ -82,7 +83,7 @@ export function bidReady({ bid, dice }: LiarsView, [count, face]: readonly numbe
 }
 
 /** Who pays what now that the game is over; nothing after a game for fun. */
-export function liarsDues(view: LiarsView, { kind, text, each = 0 }: Stakes): string {
+export function liarsDues(view: LiarsView, { kind, text, each = 0, paid }: Stakes): string {
   const { winner, me } = view;
   if (kind === "fun" || !winner) return "";
   const isMine = winner === me?.id;
@@ -93,7 +94,7 @@ export function liarsDues(view: LiarsView, { kind, text, each = 0 }: Stakes): st
   const who = isMe ? "You owe" : isAll ? "Everybody else owes" : `${others[0]?.name ?? ""} owes`;
   const to = isMine ? "you" : nameOf(view, winner);
   if (kind === "own") return `${who} ${to}: ${text}`;
-  return `${who} ${to} ${each} local currency${isAll ? " each" : ""}. Staff can move it after the game.`;
+  return `${who} ${to} ${money(each)}${isAll ? " each" : ""}.${whenMoved(paid)}`;
 }
 
 /** What the reader can do now, and the line above the buttons. */

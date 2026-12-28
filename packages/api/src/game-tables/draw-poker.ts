@@ -427,7 +427,7 @@ function seatOf(t: PokerState, id: string): Seat {
 
 function chipsFor(t: PokerState, spare: number): number {
   if (spare < 1) {
-    throw new TableError("Every local currency in your bag is already in play at a table.");
+    throw new TableError("All you have in your bag is already in play at a table.");
   }
   return Math.min(buyIn(t), spare);
 }
@@ -471,6 +471,8 @@ function takeTurn(t: PokerState, seat: Seat, action: TableAction): void {
     if (typeof raise !== "number" || !Number.isInteger(raise) || raise < 0) {
       throw new TableError("Bet a whole number of chips.");
     }
+    const most = t.setup.most ?? Infinity;
+    if (raise > most) throw new TableError(`You can raise by ${most} at most at this table.`);
     bet(t, seat, raise);
   } else {
     throw new TableError("It's time to bet.");
@@ -598,6 +600,17 @@ const poker = (id: PokerId, title: string): TableGame<PokerState> => ({
     ...(t.phase !== "between" && isComputer(t.seats[t.turn]!.id) ? { ms: COMPUTER_MS } : {}),
   }),
 
+  ended(t) {
+    if (t.phase !== "between" || t.hands === 0) return null;
+    const winners = t.seats.filter(({ id, total }) => (t.won[id] ?? 0) > total);
+    return {
+      round: t.hands,
+      players: t.seats.filter(({ total }) => total > 0).map(({ id }) => id),
+      winners: winners.map(({ id }) => id),
+      ...(t.shown && winners[0] ? { with: describeHand(cardsOf(t, winners[0])) } : {}),
+    };
+  },
+
   totals: (t): SeatTotals[] =>
     t.seats
       .filter(({ id }) => !isComputer(id))
@@ -619,6 +632,7 @@ const poker = (id: PokerId, title: string): TableGame<PokerState> => ({
       step: t.step,
       pot: over ? 0 : pot(t),
       high: t.high,
+      most: t.setup.most ?? null,
       board: isHoldem(t) ? t.board! : null,
       turn: over ? null : t.seats[t.turn]!.id,
       seats: t.seats

@@ -2,6 +2,97 @@
 
 What changed for people who play or run a game, newest first.
 
+## [Unreleased] (follows 0.1.14)
+
+### Added
+
+- **Darts at the tables**, for two to five, from 101, 301 or 501. Point at the board, press and hold for power, and let go
+  to throw. The aim loops around that point. On a phone, where and how long you press is the throw. "Just throw" needs no
+  timing.
+- **Arm wrestling at the tables**, for two. Holding the button pushes and costs breath, letting go braces and gets it
+  back. A tired arm is a weak one, and both can see how tired the other is. A tap works like holding, for people who
+  can't hold a button down.
+- Both can be played with others or against the computer, for fun, for something you name or for local currency.
+- A game can make some arms stronger or let them last longer, by what it knows of a character: `arm` in its `tables`
+  gives each player a `strength` and a `stamina` from 0 to 3. The other player sees them. Without it all arms are the
+  same.
+- The look of a game can bring a dartboard, `board-darts`, and other names for the two games.
+- **Werewolf at the tables**, for 5 to 12 people. The table runs it: it deals the roles, keeps the time and counts the
+  votes, so that nobody has to sit out. Nothing on a screen gives away who does something at night. Two wolves can
+  write to each other then. Their lines are kept as whispers are, and can be reported in the same way. Voice stays on
+  at night, and everybody near hears it.
+- Werewolf can be filled up with computer players, so that a few people are enough, or one. It is off unless whoever
+  starts the table chooses it. They are always marked as computer players and know only what a person in their seat
+  would. They hear the ready-made lines that people press at the table, not voice or chat.
+- **A game can make another story of it.** Its look can rename werewolf, its roles and both sides, put what is said in
+  other words, and bring a picture for each role. See "The game tables" in `packages/theme/README.md`.
+- **Raffles at the tables.** Whoever starts one names a prize, or sets what a ticket costs in local currency and the
+  tickets make the prize. Up to 60 people take tickets, and they can walk away: the raffle waits for a day. There can be
+  one to three winners, and half of the pot can go to whoever runs it.
+- **Roulette and slot machines**, for games that have them on their list in `tables.games`. Nobody can play them otherwise,
+  because they raise the age a game is rated for in some countries. The bank at the wheel goes round the table, or
+  the computer holds it. Each machine says how much it pays back in the long run, and the house rules pick how much.
+  For local currency, the machines need a house to pay it.
+- A game's look can bring its own pictures and names for the reels: `reel-cherry` and so on.
+- **What people play for at the tables can move by itself.** A game that answers `purse.pay` is asked to move local
+  currency after each round, instead of staff doing it afterwards. With `purse.house` too, people can play twenty-one
+  and crown and anchor against the house for local currency. `over` tells a game who won each round, so it can hand over
+  an item. See "Playing at the tables for something of your game's own" in `docs/a-game.md`. All of it is pretend.
+- **Tournaments.** Staff set one up at any game table: a game, how many sit together, and a prize in words. People
+  sign up, the engine draws who plays whom, and everybody can see the rounds and who is winning. Matches can be played
+  at any table in town. The inbox says when somebody has a match to play, and who won.
+- **Watching.** Walking up to a table shows who plays there and what. Those who play see who is watching. A win shows over
+  the winner's head for a moment, for everybody in the room.
+- **Rules for each table.** Staff can give a table a name, a line to read, a color and a dealer's name, and pick its games,
+  what can be played for and the highest bet.
+- **Hearts, dominoes and backgammon at the tables**, with others or against the computer. Hearts takes three to five:
+  computer players fill the empty seats, and play on for whoever leaves. A line of dominoes turns at the edges, so all
+  of it fits on a phone. In backgammon a whole throw can be taken back until it is done. Hearts and dominoes can be
+  played for local currency too.
+- A game can bring its own dominoes, backgammon board and pieces. Hearts uses its cards. See "The game tables" in
+  `packages/theme/README.md`.
+- **Tarot readings at the tables.** One player reads the cards, another wants to know something, and everybody at the
+  table sees what comes up. There are six ways to lay the cards, from one card to a Celtic Cross. The reader sees a few
+  words on what each card can mean and can hide them. Nobody wins, and nothing is played for. Cards that come upside
+  down are a house rule. The deck is the one Pamela Colman Smith drew in 1909.
+- **Staff can set which cards come up**, for a scene. Only staff see that it was done, it is kept with the table's
+  record, and "How it works" at the table tells every player that it can happen.
+- **A setting can bring its own deck**: other names and hints for some cards, its own pictures, its own ways to lay the
+  cards, or a whole deck. See "A tarot deck" in `packages/theme/README.md`.
+- **Looking around while held still.** While a script holds a player still, such as in a fight, the arrow keys and WASD
+  move the view over the map. It goes back to the player when they may walk again, unless a script had turned it.
+- `WA.camera.panBy(dx, dy)` moves the view at once by a distance on the map, so a page can let people drag it. See
+  "Looking around" in `docs/a-game.md`.
+
+### Changed
+
+- **To update:** a game with its own copy of `infra/authentik/blueprints/app-forward-auth.yaml` adds
+  `whisper` and `stack` to the line for `/chat/game-table`. Without them two wolves can't write to each other, and staff
+  can't set the tarot cards.
+  The database changes by itself (migration 0010). Build the maps again: open each one on the Maps page and press
+  "Build it again". Older maps still work, but don't say who plays at a table, and offer a closed table again only to
+  whoever steps away first.
+- Nothing else has to change. A game without a list of games gets tarot at every table. Without
+  `purse.pay`, currency is moved by staff as before.
+- **For a game that keeps its own list of migrations:** 0010 adds `counted` and `moved` to `live_table_seats`, and the
+  tables `live_table_results`, `live_table_payments`, `live_table_places`, `tournaments`, `tournament_people` and
+  `tournament_matches`.
+- A map that is in the game already can be built again without changing it first.
+- `/api/busy` answers with a list in every game now, never with `null`.
+- The page about Manytowns shows game night and tarot readings, with new pictures.
+- `WA.camera.set` with a part of the map goes there at once when `smooth` is `false`. It glided whatever a script said.
+  A script that says nothing about it still gets the glide.
+
+### Fixed
+
+- **Mail addresses can be read on the public pages of a town behind Cloudflare.** People saw "[email protected]" in their
+  place, because Cloudflare hides them and the script that shows them again may not run there.
+- Whoever closes a game table can open it again from where they stand.
+- A game table says so when the connection is lost, instead of standing still.
+- The game tables call local currency by the name your game gives it, also in the lines about stakes.
+- Computer players at the tables show as the dim shape of somebody instead of an empty space.
+- On a low screen, picking a game far down the list no longer moves the whole page out of sight.
+
 ## [0.1.14] - 2026-12-28
 
 ### Changed
