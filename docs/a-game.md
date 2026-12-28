@@ -125,7 +125,65 @@ of its own is better served by a page of its own.
 
 ## A site anybody can try
 
-`openSite` is for a site where people come in for a while without an account, such as a demo of your game:
+### Without an account
+
+`visitors` lets people try your game without an account, such as in a demo. Whoever isn't logged in can choose "Try it
+without an account" beside the log-in, and you can link to the page they start from: `/try` on your `play.` address.
+
+```ts
+visitors: {
+  welcome: "Ten minutes in a small town by a mill.",
+  pick: {
+    question: "Who are your people?",
+    choices: [
+      { id: "millers", name: "Millers", about: "They grind the grain." },
+      { id: "cooks", name: "Cooks" },
+    ],
+  },
+  names: ["Ash", "Wren", "Robin"],
+  haveTownAlone: true,
+  made: async (tx, { characterId, choice }) => {
+    await tx.insert(sheets).values({ characterId, people: choice });
+  },
+},
+accountDeleted: async (tx, { characterIds }) => {
+  await tx.delete(sheets).where(inArray(sheets.characterId, characterIds));
+},
+```
+
+Everything in it is optional: `visitors: {}` is enough to turn it on. One press on the page lets somebody in, with a
+name from your list, the first choice and a figure made for them.
+
+- **They are deleted a day after they were last here**, with their character and what they made. Until then, the same
+  browser finds the same character. `accountDeleted` is called for each, as when somebody deletes an account. If it
+  throws, the engine tries again an hour later. A visitor in a report or with a ban is emptied and not deleted.
+- **`pick`** is up to you: a people, a trade, a team. What they picked reaches `made`, in the same transaction as their
+  character. Their look is made after it, so it fits what `characters.lookGuide` says of them by then.
+- **`limits`** says how many new visitors may come in: `anHour`, 100 unless you change it, and `anHourFromOneAddress`,
+  10. After that the page says `whenFull`. Whoever has a character already still gets in. Internet addresses are kept
+  in memory for a day and written down nowhere, so a restart starts the count again. The count by address needs
+  `TRUSTED_PROXIES`: see [A real address](running.md#a-real-address).
+- **A visitor is a player without an account.** Their `authentikSub` starts with `visitor:`. They can't have a home,
+  walk to another world, or open the pages on your `app.` address, so they can't change their look. On the Players page
+  they are marked "visitor", and staff can ban them. A banned visitor's address gets no new visitor for a day.
+- They can talk, and be seen and heard. To turn voice off for the whole site, see [Voice](running.md#voice).
+
+**`haveTownAlone`** gives each visitor the town and the rooms behind its doors to themselves, from the same maps.
+Nobody else can come in, staff neither. Doors, papers and what is remembered in a room are each visitor's own. Without
+it, visitors share the town with everybody. With it:
+
+- A room's address is different for each visitor. `made` gets `roomOf(path)`, which says where a room is for this one,
+  such as to leave a paper there. Papers that staff left in the shared rooms aren't in the copies.
+- In your own code, compare rooms by their end, not by the whole path: `maps/visits/<player>/maps/mill.wam` is a copy
+  of `maps/mill.wam`.
+- NPCs that the engine plays stay in the shared rooms. People your server sends in come where you send them:
+  [People your server sends in](#people-your-server-sends-in).
+- A town that nobody is in stops, and leaves the memory after five minutes. Each visitor who is here takes 2 to 3 MB
+  in a small town.
+
+### Players from a log-in of your own
+
+`openSite` is for a demo that brings its own way in, or lets visitors try the staff's screens:
 
 ```ts
 openSite: {
@@ -136,7 +194,7 @@ openSite: {
 },
 ```
 
-**It lets nobody in by itself.** It only tells the engine that its players are visitors. Your game brings the rest:
+**It lets nobody in by itself.** It only tells the engine that all its players are visitors. Your game brings the rest:
 
 - **A session.** The town still sends whoever it doesn't know to its log-in, which speaks OpenID Connect. So a
   visitor needs an account there, or your game answers as the log-in itself, with `OPENID_CLIENT_ISSUER` and the

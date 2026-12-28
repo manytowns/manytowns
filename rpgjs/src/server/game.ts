@@ -29,6 +29,7 @@ import { withShut } from "../world/reach";
 import { SEATED } from "../world/seats";
 import type { SoundMap } from "../shared/sound-paths";
 import { doors } from "./doors";
+import { isCopy } from "./forget-rooms";
 import { mindFallen } from "./fallen";
 import type { Stage } from "./npc-line";
 import type { Room } from "./rooms";
@@ -37,7 +38,15 @@ import { keepIn } from "./keep";
 import { keepUp } from "./keep-up";
 import { presence } from "./presence";
 import { seating } from "./seats";
-import { cameIn, forgetTickets, nextId, type Visit, useTicket, wentOut } from "./visits";
+import {
+  cameIn,
+  forgetTickets,
+  isExpected,
+  nextId,
+  type Visit,
+  useTicket,
+  wentOut,
+} from "./visits";
 
 const LONGEST_LINE = 200;
 const LONGEST_NOTE = 20_000;
@@ -231,7 +240,9 @@ const emptied = new Map<string, NodeJS.Timeout>();
 function liftDarkLater(room: string): void {
   clearTimeout(emptied.get(room));
   const lift = () => {
-    if (!isInUse(room)) sayIn(room, PITCH_DARK_VARIABLE, false);
+    if (isInUse(room)) return;
+    sayIn(room, PITCH_DARK_VARIABLE, false);
+    if (isCopy(room) && !emptyCopy(room)) liftDarkLater(room);
   };
   emptied.set(room, setTimeout(lift, EMPTY_MS).unref());
 }
@@ -285,6 +296,41 @@ export function wallsNow(room: string): SoundMap | undefined {
   return there && map && withShut(soundMapOf(there.map, there.wam, there.props), doors.shut(map));
 }
 export const isInUse = (room: string) => !!open.get(room)?.map.getPlayers().some(isPlayer);
+/** Whether a program of ours or of the game's has somebody standing there. */
+const hasCast = (room: string) => !!open.get(room)?.cast.list().length;
+/** Each room looks after its people now and then, until it is put away. */
+const lookers = new Map<string, NodeJS.Timeout>();
+/**
+ * Puts away what an empty room is made of. What it remembers stays, and it is built again when somebody
+ * comes. For the rooms only one person is ever in: there can be thousands of those.
+ */
+export function putAway(room: string, forget: (room: string) => boolean): boolean {
+  if (isInUse(room) || isExpected(room) || hasCast(room) || !forget(room)) return false;
+  clearInterval(lookers.get(room));
+  lookers.delete(room);
+  open.delete(room);
+  rooms.delete(room);
+  doors.forget(room);
+  return true;
+}
+let emptyCopy = (_room: string): boolean => true;
+/** Who puts away the rooms only one person is ever in, once they have been empty for a while. */
+export const whenCopyEmpties = (how: typeof emptyCopy) => void (emptyCopy = how);
+/** What these rooms remember goes too. */
+export function forgetRooms(isGone: (room: string) => boolean): string[] {
+  const gone = [...remembered.keys()].filter(
+    (room) => isGone(room) && !isInUse(room) && !isExpected(room),
+  );
+  for (const room of gone) {
+    clearTimeout(emptied.get(room));
+    emptied.delete(room);
+    remembered.delete(room);
+    variables.delete(room);
+    hearers.delete(room);
+  }
+  keep.forget((room) => isGone(room) && !isInUse(room) && !isExpected(room));
+  return gone;
+}
 export const tellRoom = (room: string, news: string) => open.get(room)?.map.broadcast(news, {});
 /** After a map changed: RPG-JS cleared it. */
 export const castAgain = (room: string) => open.get(room)?.cast.drawAgain();
@@ -414,12 +460,13 @@ const map = {
     // RPG-JS puts somebody in a room before their browser is there. Closed on the way, they never
     // come and never leave, and would stand there as a name without a figure.
     let late = new Set<RpgPlayer>();
-    setInterval(() => {
+    const looker = setInterval(() => {
       const people = Object.entries<RpgPlayer>(map.players());
       const missing = people.filter(([, one]) => !visitOf.has(one));
       for (const [id, one] of missing) if (late.has(one)) delete map.players()[id];
       late = new Set(missing.map(([, one]) => one));
     }, ON_THE_WAY_MS).unref();
+    lookers.set(nameOf(map), looker);
     // Browsers can send us anything. Whatever goes wrong with one note must not stop the game.
     const hear = (what: string, take: (from: RpgPlayer, note: any) => unknown) =>
       map.on(what, async (from: RpgPlayer, note: unknown) => {

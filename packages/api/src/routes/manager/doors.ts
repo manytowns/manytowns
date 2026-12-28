@@ -16,6 +16,7 @@ import {
   type DoorRules,
 } from "../../doors.ts";
 import type { DoorSecret } from "../../hidden-doors.ts";
+import { isOwnDoor } from "../../visitors/copies.ts";
 import { arrivalRegistryPath } from "./inventory.ts";
 
 export const DOOR_ADMIN_BASE_PATH = "/doors";
@@ -266,7 +267,11 @@ export async function removeDoor(tx: Db, door: Pick<Door, "id" | "targetPath">):
   await tx.delete(schema.doors).where(eq(schema.doors.id, door.id));
   if (!door.targetPath) return;
   const other = await tx.query.doors.findFirst({
-    where: and(eq(schema.doors.targetPath, door.targetPath), ne(schema.doors.id, door.id)),
+    where: and(
+      eq(schema.doors.targetPath, door.targetPath),
+      ne(schema.doors.id, door.id),
+      isOwnDoor,
+    ),
   });
   if (other) return;
   await tx.delete(schema.doorPasses).where(eq(schema.doorPasses.targetPath, door.targetPath));
@@ -351,7 +356,7 @@ export function createDoorAdminService(db: Db, startRoomUrl: string, game: DoorR
 
   return {
     openerGroups: () => openerGroups(game),
-    list: () => db.query.doors.findMany({ orderBy: asc(schema.doors.name) }),
+    list: () => db.query.doors.findMany({ where: isOwnDoor, orderBy: asc(schema.doors.name) }),
     keyless: () => keylessDoors(db, game),
     /** Which of them are hidden, by id. */
     hidden: async (): Promise<Set<string>> => {

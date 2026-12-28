@@ -52,6 +52,16 @@ export function forGuest(): void {
   $("characters-open").hidden = true;
   wayHome($<HTMLAnchorElement>("log-out"));
 }
+/** Somebody without an account has one character and no property, and can only start over. */
+export function forVisitor(): void {
+  document.body.classList.add("visiting");
+  $("characters-open").hidden = true;
+  startOver($<HTMLAnchorElement>("log-out"));
+}
+export function startOver(link: HTMLAnchorElement): void {
+  link.href = "/try";
+  link.textContent = "Start as somebody new";
+}
 export function wayHome(link: HTMLAnchorElement): void {
   link.href = "/log-out";
   link.textContent = "Go back to your own world";

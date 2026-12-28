@@ -41,6 +41,8 @@ export function readSettings() {
     /** What the site is called, in the browser's tab. */
     siteName: process.env.SITE_NAME || "Manytowns",
     port: Number(process.env.PORT ?? 3100),
+    /** As Traefik has them: whose word on where somebody is asking from counts. */
+    trustedProxies: process.env.TRUSTED_PROXIES ?? "",
     playUrl: need("PLAY_URL").replace(/\/$/u, ""),
     /** Where a browser finds our own screens. */
     pagesUrl: need("APP_EXTERNAL_URL").replace(/\/$/u, ""),

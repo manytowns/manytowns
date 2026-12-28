@@ -112,7 +112,8 @@ export interface PeopleRules {
    * keeps about them, in `tx`: it is kept together with the engine's own part, or not at all. A throw
    * keeps the whole account, and they are asked to try again. The ids stay in the engine's tables,
    * without a name. Asked before the sign-in is deleted, so do nothing here that can't be undone.
-   * Only with the engine's email accounts. Default: the game keeps nothing about people.
+   * Also called for visitors without an account (`visitors`), a day after they were last here. Otherwise
+   * only with the engine's email accounts. Default: the game keeps nothing about people.
    */
   accountDeleted?(
     tx: DeletionTx,

@@ -1,8 +1,9 @@
 import { SILENCE_FOR } from "../../chat/rp-ooc-view.ts";
 import type { AuthentikSourceConnection } from "../../authentik/admin-client.ts";
-import { homeOf } from "../../identity.ts";
+import { homeOf, isVisitor } from "../../identity.ts";
 import { outsideIdentity } from "../../outside-identity.ts";
 import { isGameSignIn, provenanceLabel } from "../../player-management/lint.ts";
+import { readCopy } from "../../visitors/copies.ts";
 import { esc } from "../_layout.ts";
 import type { PlotTypeV1 } from "@manytowns/wa-maps/src/plot-classification-contract.ts";
 import {
@@ -68,7 +69,7 @@ export function dateTime(value: string | Date | null): string {
     : "—";
 }
 
-const ONLY_HOST = `<p class="dim">Only whoever runs this world has an account here. Everybody else is a guest from another world.</p>`;
+const ONLY_HOST = `<p class="dim">Only whoever runs this world has an account here. Everybody else comes in without one.</p>`;
 
 function availabilityNotice(
   availability: IdentityAvailability,
@@ -112,6 +113,8 @@ function withoutAccount(item: PlayerRosterItem, onlyHost?: boolean): string | nu
   const guestOf = homeOf(item.platform?.authentikSub ?? "");
   if (guestOf)
     return `${statusChip("guest", "source")}<br><span class="dim">from ${esc(guestOf)}</span>`;
+  if (item.platform && isVisitor(item.platform))
+    return `${statusChip("visitor", "source")}<br><span class="dim">no account</span>`;
   if (!onlyHost) return null;
   return item.isNpc ? `<span class="dim">no login</span>` : statusChip("host", "active");
 }
@@ -163,11 +166,15 @@ function inlinePermissions(
 /** Compact room label from a game room URL — the map path after `/maps/` or `/built/` with the
  *  `.wam` suffix dropped — so a dense presence cell shows `settlement/mainstreet`
  *  instead of wrapping the full URL over three lines. The exact URL stays on the
- *  title attribute for staff who need it. */
+ *  title attribute for staff who need it. A visitor's own copy goes by the room it is of. */
 function roomLabel(url: string): string {
   try {
     const path = decodeURIComponent(new URL(url).pathname);
-    const captured = path.match(/\/(?:maps|built)\/(.+?)(?:\.wam)?$/)?.[1];
+    const copy = readCopy(path.replace(/^\/~\//, ""));
+    const captured = (copy ? `/${copy.roomPath}` : path).match(
+      /\/(?:maps|built)\/(.+?)(?:\.wam)?$/,
+    )?.[1];
+    if (copy) return `${captured ?? copy.roomPath}, alone`;
     return captured ?? path.replace(/\.wam$/, "").replace(/^\//, "");
   } catch {
     return url.replace(/\.wam$/, "");
@@ -603,8 +610,13 @@ export function renderPlayerDetail(
   options: PlayerDetailRenderOptions,
 ): string {
   const guestOf = homeOf(player.platform?.authentikSub ?? "");
+  const withoutEmail = guestOf
+    ? `Guest from ${guestOf}`
+    : player.platform && isVisitor(player.platform)
+      ? "Visitor without an account, deleted a day after they were last here"
+      : "No email";
   return `${noticeBlock(options)}<p><a class="mini-link" href="/manager/players">← Players</a></p>
-  <div class="section-head"><div><h2>${esc(player.displayName || "Unnamed identity")}</h2><p>${esc(player.email || (guestOf ? `Guest from ${guestOf}` : "No email"))} · <code>${esc(player.key)}</code></p></div><div>${player.lint.length ? statusChip(`${player.lint.length} lint`, "warn") : statusChip("lint clean", "active")}</div></div>
+  <div class="section-head"><div><h2>${esc(player.displayName || "Unnamed identity")}</h2><p>${esc(player.email || withoutEmail)} · <code>${esc(player.key)}</code></p></div><div>${player.lint.length ? statusChip(`${player.lint.length} lint`, "warn") : statusChip("lint clean", "active")}</div></div>
   <div class="detail-cols">
     <div class="detail-col">${permissionsPanel(player, options)}${systemActorPanel(player, options)}${options.accountPanel ?? ""}${sessionsPanel(player, options)}</div>
     <div class="detail-col">${identityPanel(player, options)}${housingPanel(player, options)}${moderationPanel(player)}${charactersPanel(player, options)}</div>

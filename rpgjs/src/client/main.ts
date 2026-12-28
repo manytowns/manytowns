@@ -1,7 +1,7 @@
 import "../style.css";
 import { comeBack } from "./again";
 import { askIn, play, Refused } from "./game";
-import { wayHome } from "./settings";
+import { startOver, wayHome } from "./settings";
 
 // The game before this one had a helper that may still sit in the browser.
 void navigator.serviceWorker
@@ -62,7 +62,11 @@ try {
 } catch (error) {
   if (error instanceof Refused) {
     stop(error.title, error.message, "Try again");
-    if (error.isGuest) wayHome(document.getElementById("cover-home") as HTMLAnchorElement);
+    const home = document.getElementById("cover-home") as HTMLAnchorElement;
+    if (error.who.isGuest) wayHome(home);
+    if (error.who.isVisitor) startOver(home);
+    // Their character is gone, so trying again leads nowhere.
+    if (error.who.isOver) document.getElementById("cover-again")!.hidden = true;
   } else {
     console.error(error);
     stop("The game didn't answer", "Try again in a moment.", "Try again");
