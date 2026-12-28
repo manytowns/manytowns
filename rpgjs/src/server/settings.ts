@@ -20,6 +20,8 @@ function readHost() {
     openPages: readOpenPages(readFileSync(need("OPEN_PAGES_FILE"), "utf8")),
   };
 }
+export const logOutAt = (issuer: string): string =>
+  new URL("/flows/-/default/invalidation/", issuer).href;
 /** Whether browsers may call each other directly, which shows each of them the other's internet address. */
 export function readDirectCalls(value = process.env.DIRECT_CALLS): boolean {
   if (!value || value === "on") return true;
@@ -46,12 +48,10 @@ export function readSettings() {
     playUrl: need("PLAY_URL").replace(/\/$/u, ""),
     /** Where a browser finds our own screens. */
     pagesUrl: need("APP_EXTERNAL_URL").replace(/\/$/u, ""),
-    /** Ends the sign-in itself. Found the way our own screens find it (_layout.ts). */
+    /** Ends the sign-in itself, on the server people signed in at. */
     logOutUrl: host
       ? `${need("APP_EXTERNAL_URL").replace(/\/$/u, "")}/host-out`
-      : `${need("APP_EXTERNAL_URL")
-          .replace("//app.", "//auth.")
-          .replace(/\/$/u, "")}/flows/-/default/invalidation/`,
+      : logOutAt(need("OPENID_CLIENT_ISSUER")),
     apiUrl: need("API_URL").replace(/\/$/u, ""),
     apiToken: need("ADMIN_API_TOKEN"),
     socketsToken: need("ADMIN_SOCKETS_TOKEN"),
