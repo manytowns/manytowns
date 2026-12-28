@@ -12,9 +12,9 @@ const config = {
   appExternalUrl: "https://app.mill.example/",
 } as ApiConfig;
 
-const read = async (change: Partial<ApiConfig> = {}) => {
+const read = async (change: Partial<ApiConfig> = {}, ways: { canTry?: boolean } = {}) => {
   const app = Fastify();
-  registerAboutRoute(app, { ...config, ...change });
+  registerAboutRoute(app, { ...config, ...change }, ways);
   const answer = await app.inject({ url: "/about" });
   await app.close();
   return answer;
@@ -35,6 +35,27 @@ describe("/about", () => {
     for (const path of pictures) {
       expect(existsSync(new URL(`packages/theme/manytowns/${path}`, root)), path).toBe(true);
     }
+  });
+
+  it("offers to try it first where people can come in without an account", async () => {
+    const { body } = await read({}, { canTry: true });
+    expect(body).toContain(`btn-primary enter" href="/try">Try it without an account<`);
+    expect(body).toContain(`href="/login-screen">Log in to play<`);
+    expect((await read()).body).not.toContain("/try");
+  });
+
+  it("says that it is free only where the game says so", async () => {
+    expect((await read({ isFree: true })).body).toContain("Free to play.");
+    expect((await read()).body).not.toContain("Free to play");
+  });
+
+  it("has a picture and a sentence for whoever shares a link to it", async () => {
+    const { body } = await read();
+    expect(body).toContain(
+      `<meta property="og:image" content="https://play.mill.example/theme/about/link.png">`,
+    );
+    expect(body).toContain(`<meta property="og:url" content="https://play.mill.example/about">`);
+    expect(body).toMatch(/<meta property="og:description" content="[^"]{20,}">/u);
   });
 
   it("leads to the settings only where the directory is kept", async () => {
