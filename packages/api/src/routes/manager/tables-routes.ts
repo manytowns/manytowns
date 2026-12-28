@@ -98,7 +98,7 @@ function renderTable(
   ${
     table.stakes === "fun"
       ? ""
-      : `<h3>Who owes whom</h3>${debts.length ? `<ul>${debts.join("")}</ul>` : "<p>Nobody owes anything.</p>"}`
+      : `<h3>Who owes whom</h3>${debts.length ? `<ul>${debts.join("")}</ul>` : `<p>${slip.paid ? "Everything has been paid." : "Nobody owes anything."}</p>`}`
   }
   <h3>${chips ? "Every hand" : "Every game"}</h3>
   ${table.closedAt || !chips ? "" : '<p class="dim">A hand shows here once it is over.</p>'}
@@ -106,7 +106,12 @@ function renderTable(
 }
 
 /** Register only inside the authenticated, origin-checked manager scope. */
-export function registerTablesRoutes(app: FastifyInstance, config: ApiConfig, db: Db): void {
+export function registerTablesRoutes(
+  app: FastifyInstance,
+  config: ApiConfig,
+  db: Db,
+  paysItself = false,
+): void {
   const page = (title: string, body: string) =>
     managerLayout(config, title, body, { current: "tables" });
 
@@ -169,6 +174,7 @@ export function registerTablesRoutes(app: FastifyInstance, config: ApiConfig, db
     const slip = slipOf(
       table,
       seats.map(({ seat }) => seat),
+      paysItself,
     );
     const people = seats.map(({ seat, player }) => ({
       ...seat,

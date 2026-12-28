@@ -19,3 +19,6 @@ export function computersFor({ computers }: Setup, people: number): TablePerson[
     face: null,
   }));
 }
+
+/** Who deals or holds the bank when nobody at the table does. */
+export const houseName = ({ dealer }: Setup): string => dealer ?? "The computer";

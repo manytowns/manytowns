@@ -483,11 +483,10 @@ export function registerAdminApiRoutes(
       },
     );
 
-    // Who in a room is busy with something the game settles. Null: this game has nothing like it.
+    // What stands over people's heads in a room: something the game settles, or a win at a table.
     authed.get<{ Querystring: { playUri?: string } }>("/api/busy", async (request, reply) => {
       const { playUri } = request.query;
       if (!playUri || !URL.canParse(playUri)) return reply.code(400).send({ error: "Which room?" });
-      if (!game.contests) return { busy: null };
       const room = classifyMapStorageRoomPathname(new URL(playUri).pathname);
       return { busy: room.kind === "local" ? await busyIn(db, game.contests, room.roomPath) : [] };
     });
