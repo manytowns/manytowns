@@ -163,9 +163,8 @@ const A_SETTING_ADDS: readonly [what: string, without: string, within: string][]
   ["Evenings", "Whoever is around.", "Events to sign up for."],
 ];
 
-/** Where Help and the page for a new character lead: to the first steps. */
 export const aboutUrl = ({ playUrl }: Pick<ApiConfig, "playUrl">): string =>
-  new URL("/about#steps", playUrl).href;
+  new URL("/about", playUrl).href;
 
 const STYLE = `<style>
   .top h1{max-width:24rem;font-size:3.1rem;line-height:.95}
