@@ -154,6 +154,7 @@ function think(t: ArmState, place: number): void {
   const mine = both[place]!;
   const isOn = wantsToPush(mine, both[1 - place]!, place === 0 ? at : -at, hard);
   push(mine, isOn);
+  if (isOn) t.isTried = true;
   t.thinksAt = t.clock + (hard ? randomInt(500, 1_000) : randomInt(900, 1_900));
 }
 
@@ -201,8 +202,8 @@ export const armWrestling: TableGame<ArmState> = {
     if (betweenGames(t, seat, action, spare, HOW)) return;
     if (action.do !== "push") throw new TableError("The game has moved on. Look again.");
     const place = t.players.findIndex((one) => one.id === id);
-    // A press that comes in just before or after is no mistake of theirs.
-    if (!t.isOn || t.stage !== "on" || place < 0) return;
+    // A press that comes in just after is no mistake of theirs. Just before, it counts from the start.
+    if (!t.isOn || t.stage === "down" || place < 0) return;
     push(t.arms.both[place]!, action.on === true);
     if (action.on === true) Object.assign(t, { isTried: true });
     t.players[place]!.played = true;

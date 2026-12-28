@@ -109,15 +109,30 @@ let shownAt = 0;
 let send: ((at: number, held: number) => void) | null = null;
 let mark = 0;
 let isGone = false;
-/** Where the reader aims, and what was suggested when they did. */
+/** Where the reader aims, and what is suggested. */
 let aim: Point = { x: 0, y: 0 };
-let advice = "";
-/** A mouse stays where it points; a finger or a key takes up each new suggestion. */
-let isMouse = false;
+let advice: Spot = { number: 20, times: 3 };
+/** Where the mouse is on the screen, until a finger or a key is used instead. */
+let mouse: Point | null = null;
+let isOnBoard = false;
+/** A finger is no steady thing, and hides what it points at: the aim doesn't loop as well. */
+let isTouch = typeof matchMedia !== "undefined" && matchMedia("(hover:none)").matches;
+if (typeof window !== "undefined") {
+  const follow = (event: PointerEvent): void => {
+    if (event.pointerType !== "mouse") mouse = null;
+    else {
+      mouse = { x: event.clientX, y: event.clientY };
+      isTouch = false;
+    }
+  };
+  window.addEventListener("pointermove", follow);
+  window.addEventListener("pointerdown", follow, true);
+}
 const hold = makeHold(
   () => {
     if (!send || isGone) return false;
-    pressedAt = performance.now() - shownAt;
+    // The middle of the loop is where a finger is.
+    pressedAt = isTouch ? 0 : performance.now() - shownAt;
     return true;
   },
   (held) => {
@@ -138,9 +153,10 @@ function move(): void {
     isMoving = false;
     return;
   }
+  followMouse();
   const now = performance.now();
   const at = hold.since === null && !isGone ? now - shownAt : pressedAt;
-  const sway = swayAt(at);
+  const sway = isTouch ? { x: 0, y: 0 } : swayAt(at);
   sight.setAttribute(
     "transform",
     `translate(${(aim.x + sway.x).toFixed(2)} ${(aim.y + sway.y).toFixed(2)})`,
@@ -156,11 +172,14 @@ function move(): void {
     // The same power around the aim, where the reader looks.
     ring.classList.toggle("on", hold.since !== null);
     ring.classList.toggle("near", isNear);
+    // Wide enough to be seen around a finger.
+    ring.classList.toggle("wide", isTouch);
+    ring.setAttribute("transform", `scale(${isTouch ? 2.4 : 1})`);
     ring.style.setProperty("--power", power.toFixed(3));
   }
-  const button = document.getElementById("throw");
-  const label = isGone ? "..." : hold.since === null ? "Hold to throw" : "Let go at the mark";
-  if (button && button.textContent !== label) button.textContent = label;
+  const line = document.getElementById("how-to-aim");
+  const says = isGone ? "" : hold.since === null ? howToAim() : "Let go at the mark.";
+  if (line && line.textContent !== says) line.textContent = says;
   requestAnimationFrame(move);
 }
 
@@ -209,10 +228,6 @@ export function drawDarts(
       isMoving = true;
       requestAnimationFrame(move);
     }
-    const button = el("button", "main", "Hold to throw");
-    button.type = "button";
-    button.id = "throw";
-    hold.onto(button);
     const plain = el("button", "", "Just throw");
     plain.type = "button";
     plain.id = "plain";
@@ -221,14 +236,15 @@ export function drawDarts(
       if (!isGone && hold.since === null) act(null, null);
     });
     const line = el("p", note ? "note" : "", note || howToAim());
-    line.setAttribute("aria-live", "polite");
+    if (!note) line.id = "how-to-aim";
+    else line.setAttribute("aria-live", "polite");
     const foot = el(
       "div",
       "",
       ...(mine ? [drawMe(mine, reader)] : []),
       drawAim(),
       line,
-      el("div", "acts", button, plain),
+      el("div", "acts", plain),
     );
     foot.id = "me";
     return felt(others, pot, range, foot);
@@ -289,16 +305,15 @@ function drawMe(seat: OneWinnerSeat<DartsPlayerView>, { rules }: DartsReader): H
 }
 
 const howToAim = (): string =>
-  matchMedia("(hover:hover) and (pointer:fine)").matches
-    ? "Point, press and hold, and let go at the mark."
-    : "Drag to aim. Hold, and let go at the mark.";
+  isTouch
+    ? "Press where you aim and hold. Let go at the mark."
+    : "Point, press and hold. Let go at the mark.";
 
 /** Aims at what makes sense now, unless the reader has aimed since. */
 function takeAdvice(spot: Spot): void {
-  const now = spotName(spot);
-  if (advice === now || hold.since !== null) return;
-  advice = now;
-  if (!isMouse) aim = middleOf(spot);
+  if (hold.since !== null || spotName(advice) === spotName(spot)) return;
+  advice = spot;
+  if (!isOnBoard) aim = middleOf(spot);
 }
 
 function aimAt({ x, y }: Point): void {
@@ -306,7 +321,25 @@ function aimAt({ x, y }: Point): void {
   const within = (far: number): number => Math.min(EDGE, Math.max(-EDGE, far));
   aim = { x: within(x), y: within(y) };
   const name = document.getElementById("aiming");
-  if (name) name.textContent = spotName(spotAt(aim));
+  const says = spotName(spotAt(aim));
+  if (name && name.textContent !== says) name.textContent = says;
+}
+
+const onBoard = (board: HTMLElement, { x, y }: Point): Point => {
+  const box = board.getBoundingClientRect();
+  const at = (px: number, from: number, size: number) => ((px - from) / size - 0.5) * 2 * EDGE;
+  return { x: at(x, box.left, box.width), y: at(y, box.top, box.height) };
+};
+
+/** The aim is wherever the mouse is on the board. Off the board, it goes back to what makes sense. */
+function followMouse(): void {
+  const board = document.getElementById("target");
+  if (!board || !mouse || hold.since !== null || isGone) return;
+  const point = onBoard(board, mouse);
+  const was = isOnBoard;
+  isOnBoard = Math.max(Math.abs(point.x), Math.abs(point.y)) <= EDGE;
+  if (isOnBoard) aimAt(point);
+  else if (was) aimAt(middleOf(advice));
 }
 
 /** What the aim is on, in words. */
@@ -325,54 +358,30 @@ const KEYS: Record<string, Point> = {
 };
 
 /**
- * Aiming on the board. A mouse points and presses in one place. A finger would hide what it
- * points at, so it drags the aim along from wherever it is, and the button throws. Arrow keys
- * move it too.
+ * Throwing on the board: where it is pressed is the aim, and letting go throws. A tap with a
+ * finger only aims, for Just throw. Arrow keys move the aim, and space is pressed like a mouse.
  */
 function takesAim(board: HTMLElement): void {
-  const pointAt = (event: PointerEvent): Point => {
-    const box = board.getBoundingClientRect();
-    const at = (px: number, from: number, size: number) => ((px - from) / size - 0.5) * 2 * EDGE;
-    return { x: at(event.clientX, box.left, box.width), y: at(event.clientY, box.top, box.height) };
-  };
-  let drag: { from: Point; aim: Point; isMoved: boolean } | null = null;
   board.addEventListener("pointerdown", (event) => {
-    if (event.button !== 0) return;
-    isMouse = event.pointerType === "mouse";
-    const from = pointAt(event);
-    if (isMouse) {
-      aimAt(from);
-      return hold.press();
-    }
-    drag = { from, aim, isMoved: false };
-    board.setPointerCapture(event.pointerId);
+    if (event.button !== 0 || !event.isPrimary) return;
+    isTouch = event.pointerType !== "mouse";
+    if (isTouch) isOnBoard = false;
+    aimAt(onBoard(board, { x: event.clientX, y: event.clientY }));
+    hold.press(isTouch);
   });
-  board.addEventListener("pointermove", (event) => {
-    if (event.pointerType === "mouse") {
-      isMouse = true;
-      return aimAt(pointAt(event));
-    }
-    if (!drag) return;
-    const to = pointAt(event);
-    const by = { x: to.x - drag.from.x, y: to.y - drag.from.y };
-    drag.isMoved ||= Math.hypot(by.x, by.y) > 5;
-    if (drag.isMoved) aimAt({ x: drag.aim.x + by.x, y: drag.aim.y + by.y });
-  });
-  board.addEventListener("pointerup", () => {
-    if (drag && !drag.isMoved) aimAt(drag.from);
-    drag = null;
-  });
-  board.addEventListener("pointercancel", () => (drag = null));
+  // The phone wanted the finger for something else, so it wasn't a throw.
+  board.addEventListener("pointercancel", () => hold.drop());
   board.addEventListener("contextmenu", (event) => event.preventDefault());
   board.addEventListener("keydown", (event) => {
     const way = KEYS[event.key];
+    if (!way && event.key !== " " && event.key !== "Enter") return;
+    event.preventDefault();
+    isTouch = false;
     if (way) {
-      isMouse = false;
+      mouse = null;
       const step = event.shiftKey ? 12 : 3;
       aimAt({ x: aim.x + way.x * step, y: aim.y + way.y * step });
-    } else if (event.key !== " " && event.key !== "Enter") return;
-    else if (!event.repeat) hold.press();
-    event.preventDefault();
+    } else if (!event.repeat) hold.press();
   });
 }
 
@@ -471,9 +480,10 @@ export function dartsHow(rules: Rules, stakes: Stakes): string[] {
   const from = Number(ruleOf("darts", { rules }, "from"));
   return [
     `Everybody starts with ${from}. Throw ${DARTS} darts a turn, and take off what they score.`,
-    "Point at the board with a mouse, or drag your aim with a finger. The arrow keys move it too. The outer ring counts double and the inner ring three times. The bull is 50, and the ring round it 25.",
-    "Your aim loops around that point. Press and hold when it comes back through the middle, and let go when the power reaches the mark. Too little lands low, too much lands high.",
-    "You can tap once to start and once more to throw. Just throw does it without timing, and lands about as well as most people do.",
+    "Point at the board with a mouse, press and hold, and let go to throw. On a phone, press where you aim. The outer ring counts double and the inner ring three times. The bull is 50, and the ring round it 25.",
+    "With a mouse, your aim loops around that point. Press when it comes back through the middle. Let go when the power reaches the mark. Too little lands low, too much lands high.",
+    "With a keyboard, the arrow keys move your aim and space throws. A short press holds on until the next one.",
+    "Just throw needs no timing, and lands about as well as most people do. On a phone, a tap picks where it goes.",
     endsOnDouble(rules)
       ? "The first to reach exactly 0 wins, and the last dart has to be a double or the bull."
       : "The first to reach exactly 0 wins.",

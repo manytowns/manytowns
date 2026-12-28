@@ -34,12 +34,15 @@ export const BAR_GAMES_CSS = `
   #ring .fills{stroke:var(--amber);stroke-dasharray:var(--power,0) 2}
   #ring.near .fills{stroke:#8fd18a}
   #ring path{stroke:#fff3d2;stroke-width:3.5}
+  #ring.wide .track{stroke-width:4}
+  #ring.wide .fills{stroke-width:2.6}
+  #ring.wide path{stroke-width:2}
   .gauge{display:grid;justify-items:center;gap:4px;justify-self:start;color:var(--dim)}
   #power{position:relative;width:26px;height:min(300px,max(140px,calc(100dvh - 420px)));border:1px solid var(--line-2);border-radius:6px;background:rgba(0,0,0,.45);overflow:hidden}
   #power i{position:absolute;inset:0;background:var(--amber);transform:scaleY(0);transform-origin:bottom}
   #power i.near{background:#8fd18a}
   #power u{position:absolute;left:0;right:0;height:14px;margin-bottom:-7px;border:solid #fff3d2;border-width:3px 0}
-  :is(#throw,#push){min-width:min(280px,64vw);min-height:56px;font-size:16px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+  #push{min-width:min(280px,64vw);min-height:56px;font-size:16px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
   #me .aiming{min-height:24px;padding:2px 0;color:var(--dim)}
   #me #aiming{display:inline;font:400 18px/1.2 var(--heading);color:var(--amber-hover)}
   .bout{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px) minmax(0,1fr);align-items:center;gap:8px;padding:8px 12px}
@@ -113,7 +116,7 @@ export const BAR_GAMES_CSS = `
     .bout{grid-template-columns:repeat(2,minmax(0,1fr));align-content:center}
     #arms{grid-row:1;grid-column:1/-1;width:min(100%,calc((100dvh - 230px)*1.6));min-width:180px;margin:0 auto}
     .arms .side .face{display:none}
-    :is(#throw,#push){min-width:min(200px,30vw)}
+    #push{min-width:min(200px,30vw)}
   }
   @media(prefers-reduced-motion:no-preference){
     .lands{animation:lands .16s ease-in}

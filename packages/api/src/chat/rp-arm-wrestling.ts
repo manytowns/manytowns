@@ -132,14 +132,20 @@ const hasBegun = (one: ArmView): boolean =>
   one.stage === "on" ||
   (one.stage === "ready" && performance.now() - seenAt >= (one.untilNextMs ?? 0));
 
+/** What the finger does shows at once; the server hears of it as well. */
+function pushNow(isOn: boolean): void {
+  if (arms) push(arms.both[0], isOn);
+  pushes?.(isOn);
+}
+
 const hold = makeHold(
   () => {
     if (!pushes) return false;
     // Whoever holds before it starts pushes from the start.
-    if (view && hasBegun(view)) pushes(true);
+    pushNow(true);
     return true;
   },
-  () => pushes?.(false),
+  () => pushNow(false),
 );
 
 const armOf = (has: ArmPlayerView): Arm => ({
@@ -154,17 +160,16 @@ const armOf = (has: ArmPlayerView): Arm => ({
 export function armSeen(next: ArmView): void {
   const [one, other] = sidesOf(next);
   if (!one || !other) return;
-  const was = view;
   view = next;
   seenAt = performance.now();
   ticked = 0;
   arms = { at: next.at, both: [armOf(one.has), armOf(other.has)] };
-  if (next.isOn && isMe(next) && hold.since !== null && next.stage === "on") {
-    // What the finger does counts sooner than what the server has heard of it.
-    if (!one.has.isPushing && was?.stage !== "on") pushes?.(true);
-    push(arms.both[0], true);
-  }
   if (!next.isOn || next.stage === "down") hold.drop();
+  // The server may not have heard of the finger yet, or have missed it: then it is told again.
+  else if (isMe(next) && pushes) {
+    const isHeld = hold.since !== null;
+    if (isHeld !== one.has.isPushing && !(isHeld && one.has.isSpent)) pushNow(isHeld);
+  }
   if (!isMoving) {
     isMoving = true;
     requestAnimationFrame(move);
@@ -187,10 +192,6 @@ function move(): void {
   const isPulling = view.isOn && hasBegun(view);
   if (isPulling) {
     const from = view.stage === "ready" ? (view.untilNextMs ?? 0) : 0;
-    if (view.stage === "ready" && ticked === 0 && hold.since !== null) {
-      pushes?.(true);
-      push(arms.both[0], true);
-    }
     for (; ticked * TICK_MS < now - seenAt - from; ticked += 1) {
       // Only the server says when an arm is down.
       if (Math.abs(arms.at) < 0.96) tick(arms);

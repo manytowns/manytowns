@@ -1227,18 +1227,21 @@ async function send(move: Record<string, unknown>, path = "move"): Promise<void>
 
 /** What the reader's hand does in arm wrestling, and the last of it that was sent. */
 let isPushing = false;
-let sentPush = false;
 let isSendingPush = false;
 
-/** One at a time, in order: letting go is never lost because the push was still on its way. */
+/**
+ * One at a time, in order: letting go is never lost because the push was still on its way. It is
+ * always sent, because a new round and running out of breath end a push without a word from here.
+ */
 async function sendPush(isOn: boolean): Promise<void> {
   isPushing = isOn;
   if (isSendingPush) return;
   isSendingPush = true;
-  while (sentPush !== isPushing) {
-    sentPush = isPushing;
-    await send({ do: "push", on: sentPush });
-  }
+  let sent: boolean;
+  do {
+    sent = isPushing;
+    await send({ do: "push", on: sent });
+  } while (sent !== isPushing);
   isSendingPush = false;
 }
 

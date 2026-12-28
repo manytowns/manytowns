@@ -191,14 +191,18 @@ export interface Hold {
   since: number | null;
   /** Lets go without having done anything. */
   drop(): void;
-  /** Something was pressed that isn't its button. Letting go anywhere ends it. */
-  press(): void;
+  /**
+   * Something was pressed that isn't its button. Letting go anywhere ends it. With `noTap` a tap
+   * does nothing, instead of holding on until the next one.
+   */
+  press(noTap?: boolean): void;
   onto(button: HTMLElement): void;
 }
 
 export function makeHold(began: () => boolean, ended: (heldMs: number) => void): Hold {
   let isTapped = false;
   let isDown = false;
+  let isTapless = false;
   let handledAt = -Infinity;
   const hold: Hold = {
     since: null,
@@ -206,8 +210,9 @@ export function makeHold(began: () => boolean, ended: (heldMs: number) => void):
       hold.since = null;
       isTapped = false;
     },
-    press() {
+    press(noTap = false) {
       isDown = true;
+      isTapless = noTap;
       start();
     },
     onto(button) {
@@ -223,8 +228,7 @@ export function makeHold(began: () => boolean, ended: (heldMs: number) => void):
       button.addEventListener("click", () => {
         // A finger and a key have been dealt with; this is something else that presses.
         if (performance.now() - handledAt < 600) return;
-        isDown = true;
-        start();
+        hold.press();
         stop(true);
       });
     },
@@ -245,6 +249,7 @@ export function makeHold(began: () => boolean, ended: (heldMs: number) => void):
     isDown = false;
     handledAt = performance.now();
     if (hold.since === null) return;
+    if (isTapless && handledAt - hold.since < TAP_MS) return hold.drop();
     if (!isTapped && (isTap || handledAt - hold.since < TAP_MS)) isTapped = true;
     else finish();
   }

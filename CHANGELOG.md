@@ -7,7 +7,8 @@ What changed for people who play or run a game, newest first.
 ### Added
 
 - **Darts at the tables**, for two to five, from 101, 301 or 501. Point at the board, press and hold for power, and let go
-  to throw. The aim loops around that point. With a finger you drag the aim, and "Just throw" needs no timing.
+  to throw. The aim loops around that point. On a phone, where and how long you press is the throw. "Just throw" needs no
+  timing.
 - **Arm wrestling at the tables**, for two. Holding the button pushes and costs breath, letting go braces and gets it
   back. A tired arm is a weak one, and both can see how tired the other is. A tap works like holding, for people who
   can't hold a button down.

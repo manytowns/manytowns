@@ -121,8 +121,12 @@ describe("a game of arm wrestling", () => {
     const t = playing(["a", "b"]);
     expect(t.stage).toBe("ready");
     act(t, "a", { do: "push", on: true });
-    expect(t.arms.both[0].isPushing).toBe(false);
+    later(2_000);
+    expect(view(t, "a")).toMatchObject({ stage: "ready", at: 0 });
+    expect(t.arms.both[0].breath).toBe(1);
     begin(t);
+    // Held before it began, so it counts from the start.
+    expect(t.arms.both[0].isPushing).toBe(true);
     expect(t.stage).toBe("on");
     const pushes = () => {
       act(t, "a", { do: "push", on: true });
@@ -201,6 +205,12 @@ describe("a game of arm wrestling", () => {
     const t = playing(["a", "b"], {}, { strength: 2, stamina: 1 });
     expect(view(t, "b").seats[0]!.has).toMatchObject({ strength: 2, stamina: 1 });
     expect(view(t, "b").seats[1]!.has).toMatchObject({ strength: 0, stamina: 0 });
+  });
+
+  it("is won by a computer when only that one pushes", () => {
+    const t = playing(["a"], { computers: 1, hard: true });
+    pass(t, 400_000);
+    expect([t.isOn, t.winner]).toEqual([false, "computer-1"]);
   });
 
   it("can be won from an easy computer by pushing all the time", () => {
