@@ -10,6 +10,7 @@ from Manytowns, never from another game.**
 | `icon.png`          | The browser tab, and the bar at the top of the character pages.                                                             |
 | `logo.webp`         | The game's own logo, where people log in. Without one they see Manytowns'.                                                  |
 | `sign-in.webp`      | The picture beside it.                                                                                                      |
+| `try.css`           | A style for the page visitors start from: [docs/a-game.md](../../docs/a-game.md#the-page-visitors-start-from).              |
 | `fonts/`            | The fonts `theme.json` names, each with its license.                                                                        |
 | `former-names.json` | Only for a game that is older than the engine: [docs/a-game.md](../../docs/a-game.md#a-game-that-is-older-than-the-engine). |
 | `art/`              | Pictures for the screens. Nothing shows Manytowns' yet: the screens will.                                                   |

@@ -26,5 +26,6 @@ describe("credits", () => {
     expect(own).toMatch(/^<p>Made by fans\.<\/p>/u);
     expect(own).toContain("<li>Hats &#38; Coats by Ada (CC0)</li>");
     expect(page).not.toContain("This game");
+    expect(page).toContain("and pictures of the map, are shared under CC BY-SA 4.0.");
   });
 });

@@ -95,11 +95,12 @@ test("a pack with a mistake in it is refused", () => {
   }
 });
 
-test("only fonts and pictures in the folder can be asked for", () => {
-  const folder = pack({}, { "a.png": "x" });
+test("only fonts, pictures and styles in the folder can be asked for", () => {
+  const folder = pack({}, { "a.png": "x", "try.css": "x" });
   symlinkSync(join(MANYTOWNS, "icon.png"), join(folder, "link.png"));
   const theme = readTheme(folder);
   assert.equal(theme.file("a.png")!.type, "image/png");
+  assert.equal(theme.file("try.css")!.type, "text/css");
   for (const name of [
     "theme.json",
     "link.png",

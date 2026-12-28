@@ -174,6 +174,8 @@ describe("a server whose game brings props", () => {
     const page = creditsHtml([]);
     expect(page).toContain("Things of the mill</a> by The mill's painter");
     expect(page).toContain("Bought statues</a> by A made-up shop (not free to copy)");
+    expect(page).toContain("versions of CC BY-SA art are shared under CC BY-SA 4.0.");
+    expect(page).toMatch(/pictures of the map, except\s+for the art/u);
   });
 
   it("does not start when its rooms have props the game does not name", () => {

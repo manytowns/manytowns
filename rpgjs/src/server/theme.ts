@@ -11,7 +11,8 @@ export function addTheme(app: Express, theme: Theme): void {
   app.get(/^\/theme\/(.+)$/u, (request, reply) => {
     const file = theme.file(request.params[0]!);
     if (!file) return reply.sendStatus(404);
-    reply.type(file.type).set("cache-control", "public, max-age=3600");
+    const isStyle = file.type === "text/css";
+    reply.type(file.type).set("cache-control", isStyle ? "no-cache" : "public, max-age=3600");
     reply.sendFile(file.path, { dotfiles: "allow" });
   });
 }

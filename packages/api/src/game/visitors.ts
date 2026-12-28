@@ -5,7 +5,7 @@ export interface VisitorRules {
   /**
    * Anybody can come in for a while without an account: they get a character of their own, and it is
    * deleted a day after they were last here. Beside the sign-in, or in place of it. The page they start
-   * from is /try. See "A site anybody can try" in docs/a-game.md. Default: people sign in.
+   * from is /try, and `try.css` in the game's look styles it. See "A site anybody can try" in docs/a-game.md. Default: people sign in.
    */
   visitors?: {
     /** A line or two on the page they start from. Default: only that no account is needed. */
@@ -48,6 +48,11 @@ export interface VisitorChoice {
   name: string;
   /** A few words under the name. */
   about?: string;
+  /**
+   * A small picture beside it, by its name in the game's look, such as "try/millers.png". It is shown at
+   * its own size, 64 pixels at most.
+   */
+  picture?: string;
 }
 
 export interface NewVisitor {

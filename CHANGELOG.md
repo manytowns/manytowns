@@ -2,6 +2,21 @@
 
 What changed for people who play or run a game, newest first.
 
+## [Unreleased] (follows 0.1.11)
+
+### Added
+
+- **A game can style the page visitors start from.** A `try.css` in its look comes after the page's own style, with
+  a picture behind the page, a panel or a font. Each thing to pick can have a small `picture`. See "The page visitors
+  start from" in `docs/a-game.md`.
+
+### Changed
+
+- **The credits page no longer promises bought art.** Where a game has art on its maps that isn't free to copy, the page
+  says that pictures of the map are shared under CC BY-SA 4.0 except for that art. The game's catalog has to
+  say `custom-no-redistribution` for it. A game without bought art keeps the sentence it had. No game has to change
+  anything.
+
 ## [0.1.11] - 2026-12-28
 
 ### Added

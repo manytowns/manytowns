@@ -20,7 +20,7 @@ export interface VisitorsPage {
   welcome: string | null;
   pick: {
     question: string;
-    choices: readonly { id: string; name: string; about?: string }[];
+    choices: readonly { id: string; name: string; about?: string; picture?: string }[];
   } | null;
   /** To start with. */
   name: string;
