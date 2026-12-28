@@ -47,6 +47,11 @@ services:
       PLAYER_MANAGEMENT_TOKEN: ${AUTHENTIK_ADMIN_API_TOKEN:?run setup.sh in the game's folder}
       # The most sign-ups that send an email in one day. Empty: no daily limit.
       SIGN_UP_MAILS_A_DAY: ${SIGN_UP_MAILS_A_DAY:-}
+      # Signing in with an account from elsewhere, each only where both of its keys are filled in.
+      DISCORD_CLIENT_ID: ${DISCORD_CLIENT_ID:-}
+      DISCORD_CLIENT_SECRET: ${DISCORD_CLIENT_SECRET:-}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
     volumes: !override
       - type: volume
         source: authentik-data
@@ -83,6 +88,8 @@ services:
       # For the button that deletes an account, and for the accounts of NPCs.
       AUTHENTIK_ADMIN_API_URL: http://authentik-server:9000
       AUTHENTIK_ADMIN_API_TOKEN: ${AUTHENTIK_ADMIN_API_TOKEN:?run setup.sh in the game's folder}
+      # Which of them the Account page offers. Never their keys.
+      SIGN_IN_WITH: ${DISCORD_CLIENT_SECRET:+${DISCORD_CLIENT_ID:+discord}} ${GOOGLE_CLIENT_SECRET:+${GOOGLE_CLIENT_ID:+google}}
       MAP_PICTURES: /map-sheets
       PRIVACY_NOTICE_FILE: /notices/privacy.md
     volumes:

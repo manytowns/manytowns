@@ -156,6 +156,35 @@ Send yourself one, in `engine/`:
 docker compose exec authentik-worker ak test_email you@example.com
 ```
 
+## Log in with Discord or Google
+
+Where people sign up with an email address, they can also log in with Discord, Google or both. Each appears
+once its two lines in `.env` are filled in. You register your town with the service first, which is free:
+
+| Service | Where to register                                                        | Return address                                               |
+| ------- | ------------------------------------------------------------------------ | ------------------------------------------------------------ |
+| Discord | [Your applications](https://discord.com/developers/applications), OAuth2 | `https://auth.<your address>/source/oauth/callback/discord/` |
+| Google  | [Your clients](https://console.cloud.google.com/auth/clients)            | `https://auth.<your address>/source/oauth/callback/google/`  |
+
+Copy the return address exactly, with the slash at the end. At Google, choose "Web application", and publish
+the app under Audience: until then, only the testers you name can use it. Then, in `.env`:
+
+```bash
+DISCORD_CLIENT_ID=the client ID
+DISCORD_CLIENT_SECRET=the client secret
+GOOGLE_CLIENT_ID=the client ID
+GOOGLE_CLIENT_SECRET=the client secret
+```
+
+Say in your privacy notice that you use them, then run `start.sh`.
+
+- The first time, people confirm that they are 18 or older. Their address has to be confirmed at the service.
+- An address that already has an account here is never joined to it by itself. Its owner logs in the usual
+  way, then connects the service on the Account page. They can remove it there too.
+- The town keeps the person's number at the service and the email address, and throws away the rest.
+- To stop using a service, empty its lines and run `start.sh`. People who came that way still get in with
+  "Forgot password?".
+
 ## Looking after it
 
 **Back up** the two databases, the maps and `.env` together, and try the copy once before you need it. In

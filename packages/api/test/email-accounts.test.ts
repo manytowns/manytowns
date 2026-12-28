@@ -4,7 +4,7 @@ import { join } from "node:path";
 import Fastify, { type FastifyInstance } from "fastify";
 import { eq, or, schema, sql } from "@manytowns/db";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
-import { assertEngineDatabase } from "../src/accounts/email-accounts.ts";
+import { assertEngineDatabase, type Service } from "../src/accounts/email-accounts.ts";
 import { buildApp } from "../src/app.ts";
 import type { Game } from "../src/game/game.ts";
 import { AuthentikAdminError, type AuthentikAdminClient } from "../src/authentik/admin-client.ts";
@@ -23,9 +23,11 @@ import { TEST_PROXY_ASSERTION_HEADERS } from "./internal-secret-fixture.ts";
 const config = { ...base, authentikPublicUrl: "http://auth.example.test" };
 let app: FastifyInstance;
 let withoutSignIns: FastifyInstance;
+let withServices: FastifyInstance;
 
 /** The sign-in server, as far as deleting goes. */
 const users = new Map<number, { pk: number; uid: string; path: string }>();
+let connections: { pk: number; userPk: number; sourceSlug: string }[] = [];
 let deleteUser = async (pk: number): Promise<void> => void users.delete(pk);
 const signIns = {
   listUsers: async () => [...users.values()],
@@ -35,14 +37,22 @@ const signIns = {
     return user;
   },
   deleteUser: (pk: number) => deleteUser(pk),
+  listSourceConnections: async () => connections,
+  deleteSourceConnection: async (pk: number) => {
+    connections = connections.filter((one) => one.pk !== pk);
+  },
 } as unknown as AuthentikAdminClient;
 
 /** The whole server, for a game that signs nobody in itself. */
-function site(signInServer: AuthentikAdminClient | undefined, game?: Game) {
+function site(
+  signInServer: AuthentikAdminClient | undefined,
+  game?: Game,
+  services: Service[] = [],
+) {
   const privacyNoticeFile = join(mkdtempSync(join(tmpdir(), "notice-")), "privacy.md");
   writeFileSync(privacyNoticeFile, "# Privacy\n\n## What we keep\n\n- Your email address.\n");
   return buildApp({
-    config: { ...config, emailAccounts: { privacyNoticeFile } },
+    config: { ...config, emailAccounts: { privacyNoticeFile, services } },
     db,
     ...{ signIns: signInServer, game },
   });
@@ -93,10 +103,11 @@ beforeAll(async () => {
   await markAsEngine();
   app = site(signIns);
   withoutSignIns = site(undefined);
-  await Promise.all([app.ready(), withoutSignIns.ready()]);
+  withServices = site(signIns, undefined, ["discord"]);
+  await Promise.all([app.ready(), withoutSignIns.ready(), withServices.ready()]);
 }, 120_000);
 afterAll(async () => {
-  await Promise.all([app?.close(), withoutSignIns?.close()]);
+  await Promise.all([app?.close(), withoutSignIns?.close(), withServices?.close()]);
   await stopApiHarness();
 });
 beforeEach(() => {
@@ -233,6 +244,68 @@ describe("the first member of staff, whose row waits under their address", () =>
     expect((await app.inject(asked)).statusCode).toBe(403);
     const headers = { authorization: config.adminApiToken };
     expect((await app.inject({ ...asked, headers })).statusCode).toBe(400);
+  });
+});
+
+describe("other ways to log in", () => {
+  const page = async (one: ReturnType<typeof somebody>) =>
+    (await withServices.inject({ url: "/account", headers: one.headers })).body;
+
+  it("are offered only where the site has them", async () => {
+    const tess = somebody();
+    expect(await page(tess)).toContain("Connect Discord");
+    expect(await page(tess)).not.toContain("Google");
+    expect((await tess.get("/account")).body).not.toContain("Other ways to log in");
+    for (const [service, server] of [
+      ["google", withServices],
+      ["elsewhere", withServices],
+      ["discord", app],
+      ["discord", withoutSignIns],
+    ] as const) {
+      expect((await tess.post(`/account/connect/${service}`, {}, server)).statusCode).toBe(404);
+      expect((await tess.post(`/account/disconnect/${service}`, {}, server)).statusCode).toBe(404);
+    }
+  });
+
+  it("lead to the service, and back to the Account page once", async () => {
+    const tess = somebody();
+    const away = await tess.post("/account/connect/discord", {}, withServices);
+    expect(away.headers.location).toBe("http://auth.example.test/source/oauth/login/discord/");
+    const cookie = String(away.headers["set-cookie"]).split(";")[0]!;
+    const front = (cookies = "") =>
+      withServices.inject({ url: "/", headers: { ...tess.headers, cookie: cookies } });
+    const back = await front(`other=1; ${cookie}`);
+    expect(back.headers.location).toBe("/account");
+    expect(back.headers["set-cookie"]).toContain("Max-Age=0");
+    expect((await front()).headers.location).toBe("/characters");
+  });
+
+  it("are removed for that person and that service only", async () => {
+    const [tess, bo] = [somebody(), somebody()];
+    connections = [
+      { pk: 1, userPk: tess.pk, sourceSlug: "discord" },
+      { pk: 2, userPk: tess.pk, sourceSlug: "google" },
+      { pk: 3, userPk: bo.pk, sourceSlug: "discord" },
+    ];
+    expect(await page(tess)).toContain("Remove Discord");
+    const answer = await tess.post("/account/disconnect/discord", {}, withServices);
+    expect(answer.headers.location).toBe("/account");
+    expect(connections.map(({ pk }) => pk)).toEqual([2, 3]);
+    expect(await page(tess)).toContain("Connect Discord");
+  });
+
+  it("can't be changed from another site", async () => {
+    const tess = somebody();
+    connections = [{ pk: 1, userPk: tess.pk, sourceSlug: "discord" }];
+    for (const to of ["connect", "disconnect"]) {
+      const answer = await withServices.inject({
+        method: "POST",
+        url: `/account/${to}/discord`,
+        headers: { ...tess.headers, origin: "https://elsewhere.example.test" },
+      });
+      expect(answer.statusCode).toBe(403);
+    }
+    expect(connections).toHaveLength(1);
   });
 });
 

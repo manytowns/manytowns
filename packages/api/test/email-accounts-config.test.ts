@@ -15,8 +15,20 @@ describe("the switch for email accounts", () => {
   });
 
   it("comes on with a privacy notice only", () => {
-    expect(loadEmailAccounts(on)).toEqual({ privacyNoticeFile: "/notices/privacy.md" });
+    expect(loadEmailAccounts(on)).toEqual({
+      privacyNoticeFile: "/notices/privacy.md",
+      services: [],
+    });
     expect(() => loadEmailAccounts({ EMAIL_ACCOUNTS: "true" })).toThrow("PRIVACY_NOTICE_FILE");
+  });
+
+  it("knows the services the sign-in server has, and no other", () => {
+    // What docker-compose.blank.yml makes of two pairs of keys, one pair, and none.
+    const services = (names: string) => loadEmailAccounts({ ...on, SIGN_IN_WITH: names })?.services;
+    expect(services("discord google")).toEqual(["discord", "google"]);
+    expect(services(" google")).toEqual(["google"]);
+    expect(services(" ")).toEqual([]);
+    expect(() => services("discord constructor")).toThrow('"constructor"');
   });
 
   it("stops the start where people sign in another way", () => {
@@ -32,11 +44,11 @@ describe("the sign-in server's half", () => {
   const root = new URL("../../../", import.meta.url);
   const read = (path: string) => readFileSync(new URL(path, root), "utf8");
   const accounts = read("infra/authentik/email-accounts/email-accounts.yaml");
+  const services = read("infra/authentik/email-accounts/other-services.yaml");
 
   it("refuses beside any other sign-in, at each step that makes or changes an account", () => {
-    expect(accounts).toMatch(
-      /Source\.objects\.exclude\(managed=Source\.MANAGED_INBUILT\)\.exists\(\)/u,
-    );
+    expect(accounts).toMatch(/Source\.objects\.exclude\(managed=Source\.MANAGED_INBUILT\)/u);
+    expect(accounts).toMatch(/if others\.exclude\(pk__in=ours\.values\("pk"\)\)\.exists\(\)/u);
     expect(accounts).toMatch(/open_here = ak_call_policy\("email-accounts-lock"\)/u);
     const bindings = accounts
       .split("\n  - model: ")
@@ -47,6 +59,13 @@ describe("the sign-in server's half", () => {
     expect(stops).toHaveLength(2);
     // An error in the check has to stop people too.
     for (const stop of stops) expect(stop).toContain("failure_result: true");
+  });
+
+  it("never matches somebody from another service by their address", () => {
+    expect(services.match(/user_matching_mode: .*/gu)).toEqual([
+      "user_matching_mode: identifier",
+      "user_matching_mode: identifier",
+    ]);
   });
 });
 
