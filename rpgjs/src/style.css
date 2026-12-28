@@ -589,7 +589,7 @@ button:active:not(:disabled) {
   outline: 2px dashed var(--accent);
 }
 #prop-ghost.wrong {
-  outline-color: #e5533d;
+  outline-color: var(--bad);
   filter: sepia(1) hue-rotate(-50deg) saturate(4);
 }
 #prop-frame {
@@ -711,18 +711,18 @@ button:active:not(:disabled) {
 #reach {
   box-sizing: border-box;
   aspect-ratio: 1;
-  border: 3px dashed #ffe2a8;
+  border: 3px dashed var(--accent);
   border-radius: 50%;
   box-shadow: 0 0 0 200vmax rgb(10 8 6 / 50%);
 }
 #to-place {
   max-width: none;
   image-rendering: pixelated;
-  outline: 2px solid #8fd06a;
+  outline: 2px solid var(--good);
   outline-offset: 3px;
 }
 #to-place.wrong {
-  outline-color: #e5533d;
+  outline-color: var(--bad);
   opacity: 0.6;
 }
 #placing p {

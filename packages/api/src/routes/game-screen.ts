@@ -9,11 +9,9 @@ import { theme, THEME_URL } from "../theme.ts";
 
 const { colors, fonts, shape } = theme.values("screens");
 
-/** Those of letters, papers and keys keep the names they have in theme.json: `--desk-ink`. */
-const deskLook = [
-  ...Object.entries(colors)
-    .filter(([name]) => /^(?:desk|onDesk|paper|onPaper)(?![a-z])/u.test(name))
-    .map(([name, color]) => `--${kebab(name)}:${color}`),
+/** Every color keeps the name it has in theme.json, too: `--desk-ink`. */
+const look = [
+  ...Object.entries(colors).map(([name, color]) => `--${kebab(name)}:${color}`),
   `--desk-font:${stack(fonts.desk!)}`,
   `--desk-heading-font:${stack(fonts.deskHeading ?? fonts.heading!)}`,
   `--desk-size:${shape.deskSize}`,
@@ -21,14 +19,10 @@ const deskLook = [
 
 /** The colors and fonts of the game's look, under the names these screens have for them. */
 export const SCREEN_LOOK = `  ${theme.faces("screens", THEME_URL)}
-  :root{color-scheme:dark;--well:${colors.well};--bg:${colors.ground};--strip:${colors.strip};
-    --panel:${colors.panel};--panel-2:${colors.raised};--note:${colors.note};
-    --line:${colors.line};--line-2:${colors.edge};--ink:${colors.ink};--dim:${colors.quiet};
+  :root{color-scheme:dark;--bg:${colors.ground};--panel-2:${colors.raised};--line-2:${colors.edge};--dim:${colors.quiet};
     --amber:${colors.accent};--amber-hover:${colors.accentHover};--on-amber:${colors.onAccent};
-    --felt:${colors.felt};--felt-edge:${colors.feltEdge};--card:${colors.card};--card-ink:${colors.cardInk};
-    --card-red:${colors.cardRed};--board-light:${colors.boardLight};--board-dark:${colors.boardDark};
-    --board-edge:${colors.boardEdge};--ok:${colors.good};--low:${colors.bad};--mono:${stack(fonts.body!)};--heading:${stack(fonts.heading!)};
-    ${deskLook}}
+    --ok:${colors.good};--low:${colors.bad};--mono:${stack(fonts.body!)};--heading:${stack(fonts.heading!)};
+    ${look}}
 `;
 
 const SCREEN_CSS = `${SCREEN_LOOK}  *{box-sizing:border-box;min-width:0;margin:0}

@@ -20,28 +20,28 @@ export const BAR_GAMES_CSS = `
   #target text{fill:#f0e6d2;font:13px/1 var(--heading);text-anchor:middle;dominant-baseline:central}
   .dart .shaft{fill:none;stroke:#f4efe4;stroke-width:3;stroke-linecap:round}
   .dart .edge{fill:none;stroke:#111;stroke-width:5.6;stroke-linecap:round}
-  .dart .flight{fill:#4fb3d9;stroke:#0d1a20;stroke-width:1.4;stroke-linejoin:round}
+  .dart .flight{fill:var(--dart);stroke:#0d1a20;stroke-width:1.4;stroke-linejoin:round}
   .dart circle{fill:#fff;stroke:#111;stroke-width:1}
   #target .old{opacity:.5}
   #target :is(.under,.over){fill:none}
-  #target .under{stroke:#1b1310;stroke-width:4.4}
-  #target .over{stroke:#ffe38a;stroke-width:2}
-  #target #goal{fill:#ffe38a;stroke:#1b1310;stroke-width:1.2}
+  #target .under{stroke:var(--table-mark);stroke-width:4.4}
+  #target .over{stroke:var(--table-aim);stroke-width:2}
+  #target #goal{fill:var(--table-aim);stroke:var(--table-mark);stroke-width:1.2}
   #ring{visibility:hidden}
   #ring.on{visibility:visible}
   #ring circle,#ring path{fill:none;stroke-width:5}
-  #ring .track{stroke:#1b1310;stroke-width:8;opacity:.85}
+  #ring .track{stroke:var(--table-mark);stroke-width:8;opacity:.85}
   #ring .fills{stroke:var(--amber);stroke-dasharray:var(--power,0) 2}
-  #ring.near .fills{stroke:#8fd18a}
-  #ring path{stroke:#fff3d2;stroke-width:3.5}
+  #ring.near .fills{stroke:var(--table-good)}
+  #ring path{stroke:var(--table-focus);stroke-width:3.5}
   #ring.wide .track{stroke-width:4}
   #ring.wide .fills{stroke-width:2.6}
   #ring.wide path{stroke-width:2}
   .gauge{display:grid;justify-items:center;gap:4px;justify-self:start;color:var(--dim)}
   #power{position:relative;width:26px;height:min(300px,max(140px,calc(100dvh - 420px)));border:1px solid var(--line-2);border-radius:6px;background:rgba(0,0,0,.45);overflow:hidden}
   #power i{position:absolute;inset:0;background:var(--amber);transform:scaleY(0);transform-origin:bottom}
-  #power i.near{background:#8fd18a}
-  #power u{position:absolute;left:0;right:0;height:14px;margin-bottom:-7px;border:solid #fff3d2;border-width:3px 0}
+  #power i.near{background:var(--table-good)}
+  #power u{position:absolute;left:0;right:0;height:14px;margin-bottom:-7px;border:solid var(--table-focus);border-width:3px 0}
   #push{min-width:min(280px,64vw);min-height:56px;font-size:16px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
   #me .aiming{min-height:24px;padding:2px 0;color:var(--dim)}
   #me #aiming{display:inline;font:400 18px/1.2 var(--heading);color:var(--amber-hover)}
@@ -67,20 +67,20 @@ export const BAR_GAMES_CSS = `
   .arms #pot{padding-top:16px}
   #arms svg{display:block;width:100%;height:auto;overflow:hidden}
   #arms :is(.top,.edge){stroke:#1d130d;stroke-width:2.5;stroke-linejoin:round}
-  #arms .top{fill:#8a5a34}
-  #arms .edge{fill:#5f3b20}
-  #arms .grain{fill:none;stroke:#6f4526;stroke-width:2;stroke-linecap:round}
+  #arms .top{fill:var(--board-dark)}
+  #arms .edge{fill:var(--table-wood)}
+  #arms .grain{fill:none;stroke:color-mix(in srgb,var(--board-dark) 82%,#000);stroke-width:2;stroke-linecap:round}
   #arms :is(.skin,.cloth,.cuff){stroke:#22140c;stroke-width:3;stroke-linejoin:round}
   #arms :is(.one .skin,.skin.one){fill:#d99a6c}
   #arms :is(.two .skin,.skin.two){fill:#b87749}
-  #arms .one .cloth{fill:#c98f3c}
-  #arms .one .cuff{fill:#e3ad5a}
-  #arms .two .cloth{fill:#3f6f86}
-  #arms .two .cuff{fill:#5f93ab}
+  #arms .one .cloth{fill:var(--sleeve-one)}
+  #arms .one .cuff{fill:color-mix(in srgb,var(--sleeve-one) 75%,#fff)}
+  #arms .two .cloth{fill:var(--sleeve-two)}
+  #arms .two .cuff{fill:color-mix(in srgb,var(--sleeve-two) 80%,#fff)}
   #arms .shade{fill:#2a0f05;opacity:.24}
   #arms :is(.vein,.fold){fill:none;stroke:#2a0f05;stroke-width:2.5;stroke-linecap:round;opacity:.35}
   .breath{width:min(150px,100%);height:14px;border:1px solid var(--line-2);border-radius:7px;background:rgba(0,0,0,.5);overflow:hidden}
-  .breath i{display:block;height:100%;background:#8fd18a;transform-origin:left}
+  .breath i{display:block;height:100%;background:var(--table-good);transform-origin:left}
   .breath i.low{background:var(--amber)}
   .breath i.spent{background:var(--low)}
   .arms #cue{min-height:28px;font-size:18px}

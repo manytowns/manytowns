@@ -139,8 +139,25 @@ said uses the new names by itself, by computer players too. `lines` puts it in o
 `dawn-out` and `vote-out` need `{name}`. In every line `{wolf}`, `{wolves}`, `{seer}`, `{healer}`, `{villager}` and
 `{village}` stand for what those are called.
 
-The colors `felt`, `feltEdge`, `card`, `cardInk`, `cardRed`, `boardLight`, `boardDark` and `boardEdge` belong to
-`screens`.
+The colors of the tables belong to `screens`:
+
+| Color                                          | For                                                                        |
+| ---------------------------------------------- | -------------------------------------------------------------------------- |
+| `felt` `feltEdge`                              | The cloth, and its edge. Staff can choose another cloth for a table.       |
+| `tableShade`                                   | The band behind your own cards and words. On a light cloth, make it light. |
+| `night` `nightEdge`                            | The cloth at night, in werewolf.                                           |
+| `card` `cardInk` `cardRed` `cardEdge`          | The face of a card, and slips and tickets of paper.                        |
+| `cardBack` `cardBackEdge` `tarotBack`          | The backs of cards.                                                        |
+| `die` `dieShade` `dieEdge` `dieInk`            | Dice and dominoes: two shades, their side, and their dots.                 |
+| `boardLight` `boardDark` `boardEdge`           | Boards.                                                                    |
+| `dropBoard` `dropBoardEdge`                    | The board of four in a row.                                                |
+| `pieceLight` `pieceDark` `pieceRed`            | Pieces, and the lines on them: `onPieceLight` and so on.                   |
+| `wheelRed` `wheelBlack` `wheelGreen` `onWheel` | Roulette, and its numbers.                                                 |
+| `tableWood` `tableTrim`                        | The wheel, the slot machines, and the edge of the arm wrestling table.     |
+| `sleeveOne` `sleeveTwo` `dart`                 | The two arm wrestlers, and the darts.                                      |
+| `tablePicked` `tableFocus`                     | What is chosen or has won, and where the keyboard is or a move can go.     |
+| `tableAim` `tableGood` `tableBad`              | The aim at darts, the right moment, and a king in check.                   |
+| `tableMark`                                    | The dots where a piece can go, and holes.                                  |
 
 ## Letters, papers and keys
 
@@ -157,6 +174,7 @@ names of their own, so that a new `ink` for the other screens doesn't end up on 
 | `deskPicked` `onDeskPicked` `deskPickedEdge` | The tab that is open.                                                                          |
 | `deskEdge` `deskShadow`                      | The heavy lines, and the shadow behind text and boxes. On a light desk, make the shadow light. |
 | `deskTag` `onDeskTag` `deskTagEdge`          | The label on a key and on the mailboxes.                                                       |
+| `paper`                                      | Plain paper, where a hosted game hands out something to read.                                  |
 | `paperInk` `paperQuiet`                      | What is written, and the smaller words on paper.                                               |
 | `paperAccent` `onPaperAccent`                | What only some can read on a paper, and its button.                                            |
 
@@ -174,6 +192,7 @@ The pictures go in `letters/`, a `.png` or `.webp` each. Whatever is missing sta
 | `marks`                                          | The 16 marks by themselves, side by side, each square. Only their shape: they are drawn in `deskInk`. |
 | `mailboxes`                                      | Behind the heading at the Post Office, 6 wide by 5 high, repeated.                                    |
 | `key-brass` `key-iron` `key-rust`                | Keys, 14 wide by 30 high.                                                                             |
+| `mail` `mail-new`                                | The button for handouts and mail over the map, 48 by 48. The second says that letters to NPCs wait.   |
 
 `letters` in `theme.json` gives papers, handwritings, waxes and marks other names, and brings other handwritings:
 
