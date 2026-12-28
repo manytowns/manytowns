@@ -6,6 +6,15 @@ What changed for people who play or run a game, newest first.
 
 ### Added
 
+- **People can try a game without an account**, such as in a demo. A game turns it on with `visitors`: nobody has to
+  change anything. Visitors get a name and a figure in one press, and are deleted a day after they were last here. The
+  same browser finds the same character until then. See "Without an account" in `docs/a-game.md`.
+- A game can have its visitors pick something first, such as a people or a trade, and hears what they picked.
+- Each visitor can have the town and its rooms alone, as copies of the same maps where nobody else can come:
+  `haveTownAlone`.
+- A game says how many new visitors may come in an hour, in all and from one internet address, and what the page says
+  when it is full. It is 100 and 10 unless a game changes it.
+- Staff see visitors on the Players page, marked "visitor", and can ban them.
 - **A home that is a room of its own can be locked.** When a room has one spot to claim, and one locked way
   leads to it from outside, that door is the home's. Whoever claims the room gets the door with it: they say who
   may come in, hand out keys, name it, and answer knocks, as with a door inside a building. The name hangs over
@@ -18,6 +27,11 @@ What changed for people who play or run a game, newest first.
 - **A game that does neither has nothing to do.** One thing can be new to it: a room that already has one spot to
   claim, and one plain locked way in, has a home's door the next time somebody claims it. A door stays with staff
   when it is hidden, when it has something in `opensFor`, or when it is locked and has people on its list.
+
+### Changed
+
+- The `game` service gets `TRUSTED_PROXIES` too, to count visitors by address. A game with a compose file of its own for
+  that service adds it when it turns `visitors` on.
 
 ### Fixed
 

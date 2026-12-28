@@ -129,6 +129,10 @@ export function createWhosHere(
   return {
     heard,
 
+    /** Whether this player's game is running. */
+    isHere: (playerId: string, now: Date): boolean =>
+      now.getTime() - (heardFrom.get(playerId)?.at ?? 0) <= QUIET_MS,
+
     /** How many are in the game at all, staff too. */
     everybody(now: Date): number {
       const since = now.getTime() - QUIET_MS;

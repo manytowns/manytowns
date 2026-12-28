@@ -4,6 +4,7 @@ import type { SealedCookies } from "./cookies";
 import { placesOn, sessions, type Session } from "./login.ts";
 import { esc, page, PAGE_RULES } from "./page.ts";
 import type { Settings } from "./settings";
+import { isVisit } from "./visitors.ts";
 
 /**
  * The login of a world that has no sign-in server: one person runs it and logs in with the password
@@ -42,7 +43,7 @@ export function addHostLogin(
     app,
     cookies,
     logOutUrl,
-    (session) => session.home !== undefined || isHost(session),
+    (session) => session.home !== undefined || isVisit(session) || isHost(session),
   );
   const placeOf = placesOn(playUrl, ["/leave", "/to-pages"]);
   /** One of our own screens, as a path. */
@@ -125,7 +126,11 @@ export function addHostLogin(
           page(
             siteName,
             "Only the host has pages here",
-            `<p>You are a guest in ${esc(siteName)}. Your characters are in your own world.</p>
+            `<p>${
+              isVisit(session)
+                ? `You are visiting ${esc(siteName)} without an account.`
+                : `You are a guest in ${esc(siteName)}. Your characters are in your own world.`
+            }</p>
             <div class="ways"><a class="main" href="/">Back to ${esc(siteName)}</a></div>`,
           ),
         );

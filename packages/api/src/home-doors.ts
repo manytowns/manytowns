@@ -1,6 +1,7 @@
 /** What a claimed home or shop does to the door it has (homes.ts makes the claims). */
 import { and, eq, inArray, isNull, not, schema, type Db } from "@manytowns/db";
 import type { PlotTypeV1 } from "@manytowns/wa-maps/src/plot-classification-contract.ts";
+import { isOwnDoor } from "./visitors/copies.ts";
 
 type Writer = Pick<Db, "select" | "insert" | "update" | "delete">;
 type HomeLetsIn = schema.HomeLetsIn;
@@ -35,7 +36,7 @@ export async function findHomeDoor(
     .select({ door: doors, secret: doorSecrets.doorId })
     .from(doors)
     .leftJoin(doorSecrets, eq(doorSecrets.doorId, doors.id))
-    .where(eq(doors.targetPath, place.roomPath))
+    .where(and(eq(doors.targetPath, place.roomPath), isOwnDoor))
     .limit(2);
   const [way] = ways;
   if (!way || ways.length > 1 || way.secret || way.door.opensFor.length > 0) return null;

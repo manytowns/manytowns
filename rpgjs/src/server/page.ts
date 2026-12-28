@@ -35,6 +35,14 @@ export const page = (siteName: string, title: string, body: string) => `<!doctyp
   .ask input:not([type="hidden"]) { display: block; box-sizing: border-box; width: 100%; min-height: 48px;
     margin-top: 6px; padding: 10px 12px; font: inherit; color: var(--ink); background: var(--panel, var(--ground));
     border: 1px solid var(--edge); border-radius: var(--radius, 6px); }
+  .ask fieldset { border: 0; margin: 20px 0 0; padding: 0; min-width: 0; display: grid; gap: 8px; }
+  .ask legend { padding: 0 0 8px; }
+  .ask .choice { display: flex; gap: 12px; align-items: flex-start; margin: 0; min-height: 48px;
+    box-sizing: border-box; padding: 11px 14px; border: 1px solid var(--edge);
+    border-radius: var(--radius, 6px); cursor: pointer; }
+  .ask .choice:has(:checked) { outline: 2px solid var(--action); outline-offset: -1px; }
+  .ask .choice input[type="radio"] { width: 20px; min-height: 20px; height: 20px; flex: none;
+    margin: 2px 0 0; padding: 0; accent-color: var(--action); }
   .ways .main { background: var(--action); color: var(--on-action); border-color: var(--action); }
   :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 </style></head>

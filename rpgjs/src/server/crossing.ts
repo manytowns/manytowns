@@ -4,6 +4,7 @@ import type { Login } from "./login";
 import { esc, page, PAGE_RULES } from "./page.ts";
 import type { Arriving, Leaving } from "./platform";
 import type { Settings } from "./settings";
+import type { VisitorsIn } from "./visitors";
 import { useTicket } from "./visits.ts";
 import { randomBytes } from "node:crypto";
 
@@ -51,6 +52,7 @@ export function addCrossing(
   cookies: SealedCookies,
   login: Login,
   platform: Platform,
+  visitors?: VisitorsIn,
 ) {
   const own = new URL(playUrl).origin;
 
@@ -266,25 +268,31 @@ export function addCrossing(
     }),
   );
 
-  /** Before the sign-in: somebody may have a character in a world that is welcome here. */
+  /** Before the sign-in: somebody may have a character in a world that is welcome here, or need none. */
   app.get("/login-screen", (request, reply, next) => {
     if (request.query.here) return next();
     return steps(async ({ query }, reply) => {
       // Whoever has an account here must get in, also when this list can't be read.
-      const worlds = await platform.welcomed().catch(() => []);
-      if (!worlds.length) return next();
       const room = pathOn(own, query.playUri);
+      const [worlds, trying] = await Promise.all([
+        platform.welcomed().catch(() => []),
+        visitors?.way(room ?? "/"),
+      ]);
+      if (!worlds.length && !trying) return next();
       const ways = worlds.map(({ address, name }) => {
         const visit = new URLSearchParams({ from: address, ...(room && { room }) });
-        return `<a class="main" href="/visit?${esc(String(visit))}">Come in from ${esc(name)}</a>`;
+        return `<a ${trying ? "" : 'class="main" '}href="/visit?${esc(String(visit))}">Come in from ${esc(name)}</a>`;
       });
       const login = new URLSearchParams({ here: "1", ...(room && { playUri: room }) });
+      const says = trying
+        ? trying.welcome
+        : `Come in with your character from another world${host ? "" : ", or log in to an account you have here"}.`;
       const isInvited = cookies.read(request, INVITE) !== undefined;
       show(
         reply,
         isInvited ? `You're invited to ${siteName}` : siteName,
-        `<p>Come in with your character from another world${host ? "" : ", or log in to an account you have here"}.</p>
-        <div class="ways">${ways.join("")}<a href="/login-screen?${esc(String(login))}">${host ? "I run this world" : "Log in here"}</a></div>`,
+        `${says ? `<p>${esc(says)}</p>` : ""}
+        <div class="ways">${trying ? `<a class="main" href="${trying.href}">Try it without an account</a>` : ""}${ways.join("")}<a href="/login-screen?${esc(String(login))}">${host ? "I run this world" : "Log in here"}</a></div>`,
       );
     })(request, reply);
   });

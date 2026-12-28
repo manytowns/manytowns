@@ -9,6 +9,8 @@ import { loadAvatarRegistryRecords } from "../asset-registry/repository.ts";
 import type { ApiConfig } from "../config.ts";
 import type { GameParts } from "../game/game.ts";
 import type { Entry } from "../game/rooms.ts";
+import { copyFor, readCopy, sharedRoom } from "../visitors/copies.ts";
+import type { Visitors } from "../visitors/visitors.ts";
 import { characterWokaTexture, figureMarks, type WokaUrls } from "../woka.ts";
 import { createCrossing } from "../crossing/crossing.ts";
 import { busyIn } from "../busy.ts";
@@ -22,6 +24,7 @@ import {
   idForOthers,
   IdentityReconciliationError,
   homeOf,
+  isVisitor,
 } from "../identity.ts";
 import { getCatalog } from "../lpc-catalog.ts";
 import { signRoomToken } from "../room-token.ts";
@@ -76,6 +79,7 @@ export function registerAdminApiRoutes(
     GameParts,
     "places" | "rooms" | "fallen" | "openSite" | "openers" | "doorWork" | "contests" | "startHour"
   > = {},
+  visitors?: Visitors,
 ) {
   const mapOf = game.rooms?.mapOf ?? ((roomPath: string) => roomPath);
   const doorService = createDoorService(db, game);
@@ -250,12 +254,16 @@ export function registerAdminApiRoutes(
       // room in an active public hub. Staff and global GMs retain their diagnostic
       // bypass for ordinary paths only.
       const localRoom = classifyMapStorageRoomPathname(playUriUrl.pathname);
+      // Every rule is about the room as everybody knows it, also in a visitor's own copy of it.
+      const shared = localRoom.kind === "local" ? sharedRoom(localRoom.roomPath) : "";
       const entry: Entry =
         localRoom.kind === "local" && game.rooms?.enter
-          ? await game.rooms.enter(player, localRoom.roomPath)
+          ? await game.rooms.enter(player, shared)
           : { state: "as-usual" };
-      if (entry.state === "elsewhere") {
-        playUriUrl.pathname = `/~/${entry.path}`;
+      const target = entry.state === "elsewhere" ? entry.path : shared;
+      const theirs = visitors?.roomFor(player, target) ?? target;
+      if (localRoom.kind === "local" && theirs !== localRoom.roomPath) {
+        playUriUrl.pathname = `/~/${theirs}`;
         return reply
           .code(200)
           .send({ type: "redirect" as const, urlToRedirect: playUriUrl.toString() });
@@ -264,7 +272,7 @@ export function registerAdminApiRoutes(
       if (localRoom.kind !== "nonlocal") {
         const accessDecision =
           localRoom.kind === "local"
-            ? await roomAccessDecisionByPath(db, localRoom.roomPath)
+            ? await roomAccessDecisionByPath(db, shared)
             : ({ kind: "ordinary", access: "denied" } as const);
         if (entry.state === "in") {
           if (entry.isPrivate) tags.push(PRIVATE_ROOM_TAG);
@@ -289,8 +297,8 @@ export function registerAdminApiRoutes(
             canEditMap ||
             (accessDecision.registered &&
               played !== null &&
-              ((await hasDoorPass(db, played.id, localRoom.roomPath)) ||
-                (await takesOpenWay(db, config, player.id, played.id, localRoom.roomPath))));
+              ((await hasDoorPass(db, played.id, shared)) ||
+                (await takesOpenWay(db, config, player.id, played.id, shared))));
           if (!admitted) return reply.code(200).send(lockedDoorEnvelope());
           tags.push(PRIVATE_ROOM_TAG);
         } else if (
@@ -301,7 +309,7 @@ export function registerAdminApiRoutes(
         ) {
           return reply.code(200).send(staffOnlyEnvelope());
         }
-        if (localRoom.kind === "local" && game.rooms?.isGuide?.(player, localRoom.roomPath)) {
+        if (localRoom.kind === "local" && game.rooms?.isGuide?.(player, shared)) {
           tags.push(LIGHT_KEEPER_TAG);
         }
       }
@@ -358,7 +366,7 @@ export function registerAdminApiRoutes(
         request.log.warn({ err: error }, "room-access presence observation failed");
       }
 
-      const room = localRoom.kind === "local" ? localRoom.roomPath : null;
+      const room = localRoom.kind === "local" ? shared : null;
       return {
         ...(room && game.rooms?.arrival?.(player, room)),
         status: "ok" as const,
@@ -372,6 +380,7 @@ export function registerAdminApiRoutes(
         // The only one of the two that may leave the game's server.
         uuidForOthers: idForOthers(player),
         isGuest,
+        isVisitor: isVisitor(player),
         // A signed token WA plumbs to WA.player.userRoomToken so the (third-party
         // iframe) chat panel can authenticate to the api WITHOUT a cross-site
         // cookie. `uid` is the player's current authentikSub (not the mutable
@@ -423,6 +432,19 @@ export function registerAdminApiRoutes(
       isInvited: await crossing.isInvited(said(body, "code") ?? ""),
     }));
 
+    // Somebody who tries the game without an account: visitors/visitors.ts.
+    authed.post("/api/visitors/page", async ({ body }) => ({
+      page: (await visitors?.page(said(body, "address") ?? null, said(body, "who"))) ?? null,
+    }));
+    authed.post("/api/visitors", async ({ body }, reply) => {
+      const answer = await visitors?.letIn({
+        address: said(body, "address") ?? null,
+        name: said(body, "name") ?? "",
+        choice: said(body, "choice"),
+      });
+      return answer ?? reply.code(404).send({ error: "This game has no visitors" });
+    });
+
     // The game server asks this for the rooms people are in; a browser never does.
     const weatherAt = createTownWeather(db, game.places?.weather ?? {}, game.places);
     authed.get<{ Querystring: { playUri?: string } }>("/api/weather", async (request, reply) => {
@@ -434,6 +456,10 @@ export function registerAdminApiRoutes(
       // What a Guide picks in a copy of the town counts in that copy. A copy of a module's room is
       // no town, so it goes by the real one.
       const isCopy = mapOf(room.roomPath) !== room.roomPath && !weather?.isElsewhere;
+      const visit = readCopy(room.roomPath);
+      if (weather && isCopy && visit) {
+        return { weather: { ...weather, town: copyFor(visit.playerId, weather.town) } };
+      }
       return { weather: weather && isCopy ? { ...weather, town: room.roomPath } : weather };
     });
 

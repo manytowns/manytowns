@@ -11,6 +11,7 @@ import { createPlotClaimLifecycleService } from "../../src/plot-claim-lifecycle.
 import { createRoomProps } from "../../src/room-props.ts";
 import { recordMapDoors } from "../../src/routes/manager/map-doors.ts";
 import { registerHomeRoutes } from "../../src/routes/homes.ts";
+import { copyFor } from "../../src/visitors/copies.ts";
 import { config, db, PLAY } from "../support/api-harness.ts";
 import { mapStorage } from "../support/map-storage.ts";
 
@@ -269,7 +270,7 @@ export function registerHomeCases() {
         Object.assign(file.areas[0].properties[1], more);
       };
       afterEach(async () => {
-        await db.delete(schema.doors).where(eq(schema.doors.roomPath, TOWN));
+        await db.delete(schema.doors).where(eq(schema.doors.targetPath, ROOM));
         await db.delete(schema.doorPasses).where(eq(schema.doorPasses.targetPath, ROOM));
       });
 
@@ -314,6 +315,8 @@ export function registerHomeCases() {
       it("starts the way its map says", async () => {
         alone("cabin", { letsIn: "keys" });
         const { id } = await inTown();
+        // Somebody without an account has the town alone, with a door of their own to the same room.
+        await inTown({ roomPath: copyFor(randomUUID(), TOWN) });
         const [ana, ben] = [await person("Ana"), await person("Ben")];
         await state(ana, id);
         await state(ben, id);

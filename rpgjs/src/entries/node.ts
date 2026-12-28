@@ -14,11 +14,13 @@ import game, {
   busy,
   castAgain,
   fallen,
+  forgetRooms,
   isInUse,
   keep,
   keptIn,
   layProps,
   people,
+  putAway,
   readPropsWith,
   refuseCalls,
   sayIn,
@@ -28,10 +30,12 @@ import game, {
   tellRoom,
   wallsNow,
   watchWeather,
+  whenCopyEmpties,
 } from "../server/game";
 import { addCrossing } from "../server/crossing";
 import { addHostLogin } from "../server/host-login";
 import { addLogin } from "../server/login";
+import { forgetWhenAsked } from "../server/forget-rooms";
 import { lookWhenAsked } from "../server/look-again";
 import { npcLine } from "../server/npc-line";
 import { askPlatform } from "../server/platform";
@@ -42,6 +46,7 @@ import { readSettings } from "../server/settings";
 import { STAFF_LINE, staffLine } from "../server/staff-line";
 import { giveTicket } from "../server/visits";
 import { walkOns } from "../server/walk-ons";
+import { addVisitors, isVisit } from "../server/visitors";
 import { voicePass } from "../server/voice-server";
 import { addTheme } from "../server/theme";
 import { townWeather } from "../server/weather";
@@ -119,6 +124,27 @@ const staff = staffLine(settings, people);
 staff.addTo(app);
 walkOns(openStage).addTo(app, settings);
 lookWhenAsked(app, settings, (address) => void rooms.lookNow(idOf(address)));
+/** RPG-JS has no way to close a room, so we take it out of its lists. */
+function closeRoom(id: string): boolean {
+  if (!putAway(id, rooms.forget)) return false;
+  weather.forget(id);
+  const {
+    rooms: opened,
+    servers,
+    transport: inner,
+  } = transport as unknown as Record<"rooms" | "servers", Map<string, unknown>> & {
+    transport: { records: Map<string, unknown>; storage: { rooms: Map<string, unknown> } };
+  };
+  opened.delete(`map-${id}`);
+  servers.delete(`map-${id}`);
+  inner.records.delete(`main:map-${id}`);
+  inner.storage.rooms.delete(`main:map-${id}`);
+  return true;
+}
+whenCopyEmpties(closeRoom);
+forgetWhenAsked(app, settings, (isGone) => {
+  for (const id of forgetRooms(isGone)) closeRoom(id);
+});
 answerReach(app, settings, (address) => {
   const walls = wallsNow(idOf(address));
   return walls && { walls, people: stageOf(idOf(address), address).people() };
@@ -129,7 +155,8 @@ const login = settings.login
   ? addLogin(signIn, { ...settings, login: settings.login }, cookies, platform.signedIn)
   : addHostLogin(signIn, settings, cookies);
 // First: it answers for the sign-in when players of another world are welcome.
-addCrossing(app, settings, cookies, login, platform);
+const visitors = addVisitors(app, settings, login, platform);
+addCrossing(app, settings, cookies, login, platform, visitors);
 app.use(signIn);
 
 addTheme(app, theme);
@@ -146,6 +173,12 @@ app.get(/^\/~\/.+/u, (request, reply) => {
   reply.set("cache-control", "no-store").type("html").send(page);
 });
 
+const VISIT_OVER = {
+  isOver: true,
+  title: "Your visit is over",
+  refused:
+    "A day after you were last here, your character was deleted. You can come in again as somebody new.",
+};
 /** May they come into this room? Asked for the first one and at every door. */
 app.post("/enter", express.json({ limit: "10kb" }), async (request, reply) => {
   reply.set("cache-control", "no-store");
@@ -161,11 +194,16 @@ app.post("/enter", express.json({ limit: "10kb" }), async (request, reply) => {
     asked.pathname = other.pathname;
     answer = await platform.enter(who, settings.playUrl + asked.pathname);
   }
-  if ("refused" in answer && answer.signedOut) login.forget(reply);
+  const isVisitor = isVisit(login.session(request));
+  if ("refused" in answer && answer.signedOut) {
+    login.forget(reply);
+    if (isVisitor) answer = VISIT_OVER;
+  }
   // Somebody without an account here can't be sent to the sign-in: their way is home.
   if (!("wamUrl" in answer)) {
-    return reply.json({ ...answer, isGuest: Boolean(login.session(request)?.home) });
+    return reply.json({ ...answer, isGuest: Boolean(login.session(request)?.home), isVisitor });
   }
+  visitors.stay(request, reply);
   startAt(answer.startHour);
   const id = idOf(asked.href);
   const room = await rooms.open(id, answer.wamUrl);
