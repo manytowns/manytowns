@@ -45,14 +45,22 @@ export interface Chosen {
   setups: Partial<Record<GameId, Setup>>;
   /** Nobody else is near, so a game starts with a computer player. */
   isAlone?: boolean;
+  /** The house has local currency to play against. */
+  hasHouse?: boolean;
 }
 
 export const setupOf = ({ setups, isAlone }: Chosen, id: GameId): Setup =>
   (setups[id] ??= { rules: {}, computers: isAlone ? 1 : 0, hard: false, each: 0 });
 
-/** Some rules can only be picked at a table for fun. */
-const isOffered = ({ rules }: GameKind, worth: Stakes["kind"], key: string): boolean =>
-  worth === "fun" || !rules.find((rule) => rule.key === key)?.onlyForFun;
+/** Some rules need a house to play against. */
+const isOffered = (
+  { rules }: GameKind,
+  { worth, hasHouse }: Pick<Chosen, "worth" | "hasHouse">,
+  key: string,
+): boolean =>
+  worth === "fun" ||
+  (worth === "currency" && hasHouse === true) ||
+  !rules.find((rule) => rule.key === key)?.needsHouse;
 
 /** What is sent to the server, or the line that says what is still missing. */
 export function whatToSend(
@@ -77,7 +85,7 @@ export function whatToSend(
     setup: {
       ...setup,
       rules: Object.fromEntries(
-        Object.entries(setup.rules).filter(([key]) => isOffered(kind, worth, key)),
+        Object.entries(setup.rules).filter(([key]) => isOffered(kind, chosen, key)),
       ),
       computers: worth === "fun" ? setup.computers : 0,
       each: isPaying ? Number(each) : 0,
@@ -239,7 +247,7 @@ export function drawStart(page: StartPage): HTMLElement {
       : [el("p", "quiet", "They only play for fun.")]),
   );
 
-  const offered = kind.rules.filter(({ key }) => isOffered(kind, chosen.worth, key));
+  const offered = kind.rules.filter(({ key }) => isOffered(kind, chosen, key));
   const rules = offered.map(({ key, label, about, of, names, usual }) => {
     const value = setup.rules[key] ?? usual;
     if (names) {

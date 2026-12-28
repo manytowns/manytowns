@@ -598,6 +598,17 @@ const poker = (id: PokerId, title: string): TableGame<PokerState> => ({
     ...(t.phase !== "between" && isComputer(t.seats[t.turn]!.id) ? { ms: COMPUTER_MS } : {}),
   }),
 
+  ended(t) {
+    if (t.phase !== "between" || t.hands === 0) return null;
+    const winners = t.seats.filter(({ id, total }) => (t.won[id] ?? 0) > total);
+    return {
+      round: t.hands,
+      players: t.seats.filter(({ total }) => total > 0).map(({ id }) => id),
+      winners: winners.map(({ id }) => id),
+      ...(t.shown && winners[0] ? { with: describeHand(cardsOf(t, winners[0])) } : {}),
+    };
+  },
+
   totals: (t): SeatTotals[] =>
     t.seats
       .filter(({ id }) => !isComputer(id))

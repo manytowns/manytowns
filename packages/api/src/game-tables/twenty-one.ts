@@ -555,6 +555,16 @@ export const twentyOne: TableGame<TwentyOneState> = {
     return { waitingOn: waiting, number: t.step, ...(isAuto ? { ms: COMPUTER_MS } : {}) };
   },
 
+  ended({ phase, rounds, seats }) {
+    if (phase !== "between" || rounds === 0) return null;
+    const played = seats.filter(({ won }) => won !== null);
+    return {
+      round: rounds,
+      players: played.map(({ id }) => id),
+      winners: played.filter(({ won }) => won! > 0).map(({ id }) => id),
+    };
+  },
+
   totals: (t): SeatTotals[] =>
     t.seats
       .filter(({ id }) => !isComputer(id))

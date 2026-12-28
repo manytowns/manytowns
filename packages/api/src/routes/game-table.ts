@@ -126,7 +126,7 @@ export function registerGameTableRoutes(
     if (stakes.kind === "currency" && !kind.forCurrency) {
       throw new TableError("This game isn't played for currency. Name what the loser owes.");
     }
-    const setup = readSetup(kind, stakes.kind, body.setup);
+    const setup = readSetup(kind, stakes.kind, body.setup, tables.hasHouse);
     if (!setup) throw new TableError("Look over what you picked and try again.");
     await tables.start(player, place, kind.id, stakes, setup);
     return tables.look(player, place);

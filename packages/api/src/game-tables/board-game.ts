@@ -64,7 +64,14 @@ export interface BoardState extends TableLog {
   /** Who wants another game. */
   again: string[];
   /** `who` did what `why` says; without it the board ended the game. */
-  result: { winner: string | null; why: string; who: string | null; line: number[] } | null;
+  result: {
+    winner: string | null;
+    why: string;
+    who: string | null;
+    line: number[];
+    /** False when it stopped too soon to count. */
+    counts?: false;
+  } | null;
   /** Every game somebody won. */
   won: Array<{ winner: string; loser: string }>;
 }
@@ -142,7 +149,10 @@ function finish(
   t.step += 1;
   // Somebody who was never really there loses nothing.
   if (who && t.turns < 2) {
-    t.result = { winner: null, why: "stopped before both had moved", who: null, line };
+    t.result = {
+      ...{ winner: null, why: "stopped before both had moved", who: null, line },
+      counts: false,
+    };
     return say(t, null, "The game stopped before both had moved, so it doesn't count.");
   }
   t.result = { winner, why, who, line };
@@ -337,6 +347,15 @@ export function boardGame(rules: BoardRules, hasDraws = true): TableGame<BoardSt
       number: t.step,
       ...(t.phase === "playing" && isComputer(onTurn(t)) ? { ms: COMPUTER_MS } : {}),
     }),
+
+    ended: ({ phase, games, result, sides }) =>
+      phase === "over" && result && sides
+        ? {
+            round: games,
+            players: result.counts === false ? [] : [...sides],
+            winners: result.winner ? [result.winner] : [],
+          }
+        : null,
 
     totals: (t): SeatTotals[] =>
       t.seats

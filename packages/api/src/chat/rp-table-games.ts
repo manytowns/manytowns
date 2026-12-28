@@ -28,6 +28,10 @@ export interface Setup {
   hard: boolean;
   /** Local currency every loser pays the winner, in a game without chips; else 0. */
   each: number;
+  /** What the house rules of the place add: the name of whoever deals for the house. */
+  dealer?: string;
+  /** The most one bet can be there, in chips. */
+  most?: number;
 }
 
 export interface HouseRule {
@@ -38,8 +42,8 @@ export interface HouseRule {
   of?: readonly number[];
   /** What off and on are called, when it is a choice between two things. */
   names?: readonly [off: string, on: string];
-  /** Only a table for fun can pick anything but the usual. */
-  onlyForFun?: true;
+  /** Anything but the usual is against the house: for fun, or where the house has currency. */
+  needsHouse?: true;
   usual: number | boolean;
   /** The rule in the line above the table; nothing when there is nothing to say. */
   said(value: number | boolean): string;
@@ -55,6 +59,8 @@ export interface GameKind {
   /** Whether local currency can be played for. */
   forCurrency: boolean;
   mostComputers: number;
+  /** Always against the house: for fun, or for currency where the house has some. */
+  isAgainstHouse?: true;
   /** Nobody can play it well or badly. */
   isLuck?: true;
   rules: readonly HouseRule[];
@@ -122,8 +128,7 @@ export const GAMES: readonly GameKind[] = [
         key: "turns",
         label: "Who deals",
         names: ["The computer", "Take turns"],
-        // The computer has no purse to win from or to lose.
-        onlyForFun: true,
+        needsHouse: true,
         usual: true,
         said: (on) => (on ? "" : "the computer deals"),
       },
@@ -225,8 +230,7 @@ export const GAMES: readonly GameKind[] = [
         key: "turns",
         label: "Who holds the bank",
         names: ["The computer", "Take turns"],
-        // The computer has no purse to win from or to lose.
-        onlyForFun: true,
+        needsHouse: true,
         usual: true,
         said: (on) => (on ? "" : "the computer holds the bank"),
       },
@@ -301,13 +305,20 @@ export function ruleOf(id: GameId, { rules }: Pick<Setup, "rules">, key: string)
 }
 
 /** What somebody sent as a setup, checked; null when any of it isn't on offer. */
-export function readSetup(kind: GameKind, stakes: string, value: unknown): Setup | null {
+export function readSetup(
+  kind: GameKind,
+  stakes: string,
+  value: unknown,
+  hasHouse = false,
+): Setup | null {
+  const canUseHouse = stakes === "fun" || (stakes === "currency" && hasHouse);
+  if (kind.isAgainstHouse && !canUseHouse) return null;
   const sent = (value ?? {}) as Record<string, unknown>;
   const picked = (sent.rules ?? {}) as Record<string, unknown>;
   const rules: Rules = {};
-  for (const { key, of, usual, onlyForFun } of kind.rules) {
+  for (const { key, of, usual, needsHouse } of kind.rules) {
     const choice = picked[key] ?? usual;
-    if (onlyForFun && stakes !== "fun" && choice !== usual) return null;
+    if (needsHouse && !canUseHouse && choice !== usual) return null;
     const isOffered = of ? of.includes(choice as number) : typeof choice === "boolean";
     if (!isOffered) return null;
     rules[key] = choice as number | boolean;

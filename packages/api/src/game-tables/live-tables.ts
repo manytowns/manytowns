@@ -149,6 +149,15 @@ export function createLiveTables(
     return rules.purse.of(playerId);
   }
 
+  const hasHouse = Boolean(rules.purse?.pay && rules.purse.house);
+
+  /** The most the house can lose at a table now. */
+  async function houseFor(stakes: Row["stakes"]): Promise<number> {
+    if (stakes === "fun") return Infinity;
+    if (stakes === "own" || !hasHouse) return 0;
+    return Math.max(0, await rules.purse!.house!());
+  }
+
   /** What they can still pay for, with everything they could owe elsewhere taken off. */
   async function spareChips(
     tx: Tx,
@@ -425,6 +434,7 @@ export function createLiveTables(
   return {
     look,
     readPurse,
+    hasHouse,
 
     /** Start a table and sit down at it. */
     async start(
@@ -468,6 +478,7 @@ export function createLiveTables(
       const person = await personFor(player, action.do === "sit");
       const pays = action.do === "sit" || TABLE_GAMES[table.game]!.pays.includes(action.do);
       const purse = pays && table.stakes === "currency" ? await readPurse(player.id) : Infinity;
+      const house = TABLE_GAMES[table.game]!.house ? await houseFor(table.stakes) : 0;
       await db.transaction(async (tx) => {
         const row = (await lockTable(tx, tableId))!;
         await catchUp(tx, row);
@@ -478,7 +489,7 @@ export function createLiveTables(
         await change(tx, row, action, by, (game, state) =>
           action.do === "leave"
             ? game.leave(state, person.id)
-            : game.act(state, person.id, action, spare),
+            : game.act(state, person.id, action, spare, house),
         );
       });
     },
