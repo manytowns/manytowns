@@ -358,6 +358,26 @@ class DrawingTest(TownTest):
             frame = moves.crop((column * 64, top * 64, column * 64 + 64, top * 64 + 64))
             self.assertEqual(frame.getbbox()[1], 4 + down)
 
+    def test_what_is_on_the_trunk_goes_along_and_what_is_on_a_limb_does_not(self) -> None:
+        kinds, parts = self.town.parts["kinds"], self.town.parts["parts"]
+        for moves in ("trunk", "limbs"):
+            kinds[f"mytown_{moves}"] = {"label": moves, "region": "hair", "z": 126, "moves": moves}
+            parts[f"mytown_on_{moves}"] = {
+                **parts["mytown_crest_low"],
+                "name": moves,
+                "kind": f"mytown_{moves}",
+                "needs": [],
+                "layers": [{"folder": "crest"}],
+            }
+        self.town.publish()
+        top = sum(4 if turns else 1 for name, _, turns in lpc2woka.MOVES[:5])
+        for moves, drops in (("trunk", [down for _, down in SIT]), ("limbs", lpc2woka.SIT_DROP)):
+            worn = {f"mytown_{moves}": (f"mytown_on_{moves}", "white")}
+            sheet, _ = self.draw(moves=True, **worn)
+            for column, down in enumerate(drops):
+                frame = sheet.crop((column * 64, top * 64, column * 64 + 64, top * 64 + 64))
+                self.assertEqual(frame.getbbox()[1], 4 + down, moves)
+
     def test_a_build_is_as_high_on_a_chair_but_for_the_trunk(self) -> None:
         top = sum(4 if turns else 1 for name, _, turns in lpc2woka.MOVES[:5])
         chair = (lpc2woka.ON_CHAIR * 64, top * 64, lpc2woka.ON_CHAIR * 64 + 64, top * 64 + 64)

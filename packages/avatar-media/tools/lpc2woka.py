@@ -157,7 +157,7 @@ FACE_ROWS = ((2, 2), (1, 2), (3, 2), (1, 0), (3, 0))
 MOVES_COLS = max(frames for _, frames, _ in MOVES)
 MOVES_ROWS = sum(4 if turns else 1 for _, _, turns in MOVES) + len(FACE_ROWS)
 # Raise it when the same appearance comes out as another second sheet: kept ones are drawn again.
-MOVES_VERSION = 3
+MOVES_VERSION = 4
 # How much lower the shoulders are in each frame of "sit", for what has no sitting art.
 SIT_DROP = (2, 7, 0)
 # Upstream's name for how a wheelchair is drawn: whoever has one sits in it as on a chair, the
@@ -954,6 +954,14 @@ def _follows_head(stem: str) -> bool:
     return bool(own and own["moves"] == "head")
 
 
+def _goes_along(stem: str, animation: str) -> bool:
+    """Whether a part of the game's without art for a move goes where the head goes. The trunk leans
+    with it, but for a fall. Arms and legs go their own way."""
+    own = game_parts.definition(stem)
+    on_trunk = bool(own and own["moves"] == "trunk")
+    return _follows_head(stem) or (on_trunk and animation not in {"hurt", "run"})
+
+
 def _looks_own(app: dict, stems: list[str]) -> bool:
     """Whether a skin color or a build of the game's changes what is drawn."""
     if app.get("marker_body"):
@@ -1363,7 +1371,7 @@ def build_moves_with_provenance(
             lent = resolve_item(worn.stem, WEARS_CUT_OF[body], worn.color)
             path = dict(lent or []).get(z_position, path)
         drawn = read(worn.stem, z_position, _animated(path, animation), size)
-        if drawn is None and _follows_head(worn.stem):
+        if drawn is None and _goes_along(worn.stem, animation):
             shifts = _head_shifts(body, animation)
             return shifts and game_parts.follow(walk, shifts)
         return drawn
