@@ -137,6 +137,33 @@ entries:
       error_message: Use at least 10 characters, and nothing easy to guess.
 
   # ── Fields ────────────────────────────────────────────────────────────────
+  # The buttons of other-services.yaml, which authentik itself shows only where people log in.
+  # Empty where the site has none.
+  - model: authentik_stages_prompt.prompt
+    id: field-services
+    state: present
+    identifiers:
+      name: email-accounts-field-services
+    attrs:
+      field_key: services
+      label: Other ways to sign up
+      type: static
+      required: false
+      placeholder: ""
+      initial_value_expression: true
+      initial_value: |
+        from django.utils.html import format_html_join
+
+        from authentik.core.models import Source
+
+        on = Source.objects.filter(slug__in=("discord", "google"), enabled=True).order_by("slug")
+        return format_html_join(
+            "",
+            '<a href="/source/oauth/login/{}/">Continue with {}</a>',
+            ((source.slug, source.name) for source in on),
+        )
+      order: -1
+
   - model: authentik_stages_prompt.prompt
     id: field-email
     state: present
@@ -284,6 +311,7 @@ entries:
       name: email-accounts-sign-up-address
     attrs:
       fields:
+        - !KeyOf field-services
         - !KeyOf field-email
         - !KeyOf field-over-18
         - !KeyOf field-privacy

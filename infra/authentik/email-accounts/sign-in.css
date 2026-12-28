@@ -234,6 +234,55 @@ fieldset[part="source-list"]::before {
   filter: none !important;
 }
 
+/* The same two on the sign-up page, where they are plain links above the email box. */
+.pf-c-form > p:has(> a[href^="/source/"]) {
+  display: grid;
+  gap: 12px;
+}
+
+.pf-c-form > p:has(> a[href^="/source/"])::after {
+  content: "or";
+  color: var(--mt-quiet);
+  text-align: center;
+}
+
+.pf-c-form > p:empty {
+  display: none;
+}
+
+a[href^="/source/"] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 48px;
+  border: 1px solid var(--mt-line-strong);
+  border-radius: 5px;
+  background: var(--mt-inset);
+  color: var(--mt-text);
+  text-decoration: none;
+}
+
+a[href^="/source/"]:hover {
+  border-color: var(--mt-button);
+}
+
+a[href^="/source/"]::before {
+  content: "";
+  width: 22px;
+  height: 22px;
+  background: center / contain no-repeat;
+}
+
+a[href="/source/oauth/login/discord/"]::before {
+  background-image: url("/static/authentik/sources/discord.svg");
+}
+
+a[href="/source/oauth/login/google/"]::before {
+  background-image: url("/static/authentik/sources/google.svg");
+  filter: invert(1);
+}
+
 /* "Request has been denied." says less than the reason under it. */
 ak-empty-state[icon="fa-times"]:has(> [slot="body"]) > span {
   display: none;

@@ -345,6 +345,26 @@ const checks = {
 };
 
 Object.assign(checks, {
+  "a service: the sign-up page has those that are on": async () => {
+    const offered = async () => {
+      const page = await new Browser().open("sign-up");
+      const { initial_value: links } = page.fields.find((field) => field.field_key === "services");
+      return [...links.matchAll(/href="\/source\/oauth\/login\/(\w+)\/"/g)].map(([, name]) => name);
+    };
+    const turn = (to, ...names) =>
+      sql(`UPDATE authentik_core_source SET enabled = ${to}
+        WHERE slug IN (${names.map((name) => `'${name}'`).join(", ")})`);
+    try {
+      assert.deepEqual(await offered(), ["discord", "google"]);
+      turn(false, "google");
+      assert.deepEqual(await offered(), ["discord"]);
+      turn(false, "discord");
+      assert.deepEqual(await offered(), []);
+    } finally {
+      turn(true, "discord", "google");
+    }
+  },
+
   "a service: joins, and the next time only logs in": async () => {
     for (const [service, them] of [
       ["discord", onDiscord(at("Dora"))],
