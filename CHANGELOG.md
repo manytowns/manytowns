@@ -4,6 +4,12 @@ What changed for people who play or run a game, newest first.
 
 ## [Unreleased] (follows 0.1.9)
 
+### Added
+
+- **A wide piece's light can sit where its lamp or window is.** `across` moves it to the right, beside `drop`, in
+  a game's `lights`. See "Props that a whole setting shares" in `docs/art.md`. Maps that are already built don't
+  change, and no game has to change anything.
+
 ### Changed
 
 - The sign-up page has the Discord and Google buttons too, where a host has turned them on. Until now only the

@@ -29,6 +29,7 @@ export const CLOCK_CHANGE_MS = 6000;
 const MINUTE = 60_000;
 const DAY_MINUTES = 24 * 60;
 const RAD = Math.PI / 180;
+const TILE = 32;
 
 export type Rgb = readonly [number, number, number];
 export type LightKind = "window" | "lamp" | "fire";
@@ -56,9 +57,12 @@ export interface RoomLight {
     right: number,
     up: number,
   ])[];
-  /** Hand-placed lights by prefab name. */
+  /** Hand-placed lights by prefab name. `across`: how many tiles right of its leftmost one. */
   readonly props: Readonly<
-    Record<string, readonly [radius: number, kind: LightKind, unlit?: string]>
+    Record<
+      string,
+      readonly [radius: number, kind: LightKind, unlit?: string | null, across?: number]
+    >
   >;
   /** Cells lamplight does not reach: first, count. */
   readonly solid: readonly (readonly [first: number, count: number])[];
@@ -301,6 +305,9 @@ export function lightOn(
 export function placedPool(
   box: { x: number; y: number; width: number; height: number },
   radius: number,
+  /** In tiles from the leftmost one. Default: in the middle. */
+  across?: number,
 ): Pool {
-  return [box.x + box.width / 2, box.y + box.height - 16, radius];
+  const right = across === undefined ? box.width / 2 : (across + 0.5) * TILE;
+  return [box.x + right, box.y + box.height - 16, radius];
 }

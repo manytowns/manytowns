@@ -87,6 +87,19 @@ describe("things of a game's own that move", () => {
     expect([...litProps().keys()]).toEqual(before);
   });
 
+  it("throw their light where the map has it, also when somebody put them down by hand", () => {
+    const window = { radius: 2, drop: 0, kind: "window" as const };
+    setGamePieces({ ...NO_PIECES, lights: { WALL: window, SHOP: { ...window, across: 2 } } });
+    const { props } = client.parseRoomLight(
+      JSON.stringify(roomLightFor([], { lights: [], solid: [] }, "sun")),
+    )!;
+    expect(props.WALL).toEqual([64, "window"]);
+    expect(props.SHOP).toEqual([64, "window", null, 2]);
+    const box = { x: 320, y: 64, width: 128, height: 96 };
+    expect(client.placedPool(box, 64)).toEqual([384, 144, 64]);
+    expect(client.placedPool(box, 64, 2)).toEqual([400, 144, 64]);
+  });
+
   it("are all alight when one of them is", () => {
     const fire = { radius: 3, drop: 0, kind: "fire" as const };
     setGamePieces({

@@ -190,6 +190,9 @@ tag. That is all a world needs to fetch it.
   }
   ```
 
+  A light hangs on the leftmost tile of its prop. `drop` moves it down and `across` to the right, both in tiles:
+  a lit window in the middle of a wall three tiles wide has `"across": 1`.
+
   A game can have this file for its own props too, instead of `pieces` in its code.
 
 - Start the names of props, sheets, art folders and categories with something of your own. A world where the setting and the

@@ -4,7 +4,8 @@
  *
  * `radius` is the pool's reach in tiles. `drop` moves the pool down from the
  * tile that holds the flame to the ground under it (a lantern on a post or a
- * wall hangs above the ground it lights).
+ * wall hangs above the ground it lights). `across` moves it to the right, for a
+ * wide prop whose light isn't at its left end.
  */
 import { FRONT_LIT_WINDOWS, FRONT_WINDOW_SILL } from "../../packs/brick-fronts.ts";
 import { RAISED_WINDOWS, WINDOW_LIFT } from "../../packs/cabin-fronts.ts";
@@ -23,6 +24,8 @@ export type LightKind = "window" | "lamp" | "fire";
 export interface LightSource {
   radius: number;
   drop: number;
+  /** In tiles, from the middle of the prop's leftmost one. Default: 0. */
+  across?: number;
   kind: LightKind;
 }
 
@@ -106,7 +109,7 @@ export const lightSources = (): Readonly<Record<string, LightSource>> => ({
 
 /**
  * Tiles that hold a flame: tileset name -> local tile id -> light. A prefab's
- * light is hung on its top-left tile; `drop` is measured from there.
+ * light is hung on its bottom left tile; `drop` and `across` are measured from there.
  */
 export function lightTilesByTileset(
   columnsOf: (tilesetName: string) => number | undefined,

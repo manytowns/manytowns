@@ -167,6 +167,20 @@ describe("baked light", () => {
     expect(lightsIn("indoor")).toEqual([]);
   });
 
+  it("a wide piece's light can be moved to the right, and is switched by the same tile", () => {
+    const lightsWith = (more: { across?: number }) => {
+      const lamp = { radius: 2, drop: 1, kind: "lamp" as const, ...more };
+      const tiles = new Map([["art", new Map([[1, lamp]])]]);
+      const sheet = { name: "room-light", image: "tilesets/room-light.png" };
+      return bakeLight(room(), atlas, tiles, [], sheet, "sun").lights;
+    };
+    const plain = lightsWith({});
+    expect(plain.length).toBeGreaterThan(0);
+    expect(lightsWith({ across: 1.5 })).toEqual(
+      plain.map((light) => ({ ...light, x: light.x + 1.5 * TILE })),
+    );
+  });
+
   it("takes no shadow or light from a hidden layer", () => {
     const shown = room();
     const hidden = room();

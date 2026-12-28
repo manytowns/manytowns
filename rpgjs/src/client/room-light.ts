@@ -165,11 +165,11 @@ export function roomLight(
       const name = prop.prefab.slice(prop.prefab.lastIndexOf(":") + 1);
       const lamp = Object.hasOwn(room.props, name) ? room.props[name] : undefined;
       if (!lamp) continue;
-      const [radius, kind] = lamp;
+      const [radius, kind, , across] = lamp;
       const isOn = lit(prop.id, kind);
       prop.light(isOn);
       if (!isOn) continue;
-      const pool = placedPool(prop, radius);
+      const pool = placedPool(prop, radius, across);
       const [x, y] = pool;
       pools.push(pool);
       if (kind === "fire") burning.push({ x, y, kind });
