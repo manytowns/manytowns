@@ -2,6 +2,19 @@
 
 What changed for people who play or run a game, newest first.
 
+## [0.1.14] - 2026-12-28
+
+### Changed
+
+- **To update:** a game has to change nothing. The database stays as it is, and no map has to be built again.
+
+### Fixed
+
+- **Nobody sees people who aren't in their room.** People who came in shortly before could show up at the entrance with
+  their names, frozen, also for a visitor who has the town alone. Names of others no longer reach a browser that way.
+- **Log out works at any addresses.** It led to the wrong place when a town's addresses don't begin with `app.` and
+  `auth.`.
+
 ## [0.1.13] - 2026-12-28
 
 ### Added
