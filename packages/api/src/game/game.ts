@@ -113,6 +113,8 @@ export interface Game<Config extends ApiConfig = ApiConfig> {
      * setting adds. Meant for a town without a setting. Default: none.
      */
     hasAboutPage?: boolean;
+    /** Nobody pays to play here, and the page at /about says so. Default: it says nothing about money. */
+    isFree?: boolean;
     /** How it finds other worlds and is found. Default: it reports in, and can be found. */
     worldLists?: WorldLists;
   };

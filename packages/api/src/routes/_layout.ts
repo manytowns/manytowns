@@ -33,6 +33,8 @@ export interface LayoutOptions {
   staffToolsCurrent?: boolean;
   /** The links in the bar at the top, before the staff's own and "Log out". */
   links?: readonly PageLink[];
+  /** More for the head of the page. HTML. */
+  head?: string;
 }
 
 export interface PageLink {
@@ -87,7 +89,7 @@ export function layout(
 	<html lang="en"><head><meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>${esc(title)} — ${esc(config.brandName)}</title>
-	<link rel="icon" type="image/png" href="${THEME_URL}/icon.png">
+	<link rel="icon" type="image/png" href="${THEME_URL}/icon.png">${options.head ?? ""}
 	<style>
 	  ${theme.faces("pages", THEME_URL)}
 	  :root {

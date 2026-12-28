@@ -173,7 +173,6 @@ export function buildApp(deps: AppDeps) {
   });
   const worldList = listKeptBy(db, config);
   if (worldList) registerWorldListRoutes(app, config, db, worldList);
-  if (config.hasAboutPage) registerAboutRoute(app, config);
   const finder = createFinder(db, config, {
     said: async () => ({ ...(await said()) }),
     keeper: worldList,
@@ -218,6 +217,9 @@ export function buildApp(deps: AppDeps) {
   });
   const parts = withVisitorsCopies(withItsProps(game, opened));
   assertVisitors(parts);
+  if (config.hasAboutPage) {
+    registerAboutRoute(app, config, { canTry: parts.visitors !== undefined });
+  }
   let isHere = (_playerId: string) => false;
   const visitors = createVisitors(db, config, parts, { warn, isHere: (id) => isHere(id) });
   assertStartHour(parts);
