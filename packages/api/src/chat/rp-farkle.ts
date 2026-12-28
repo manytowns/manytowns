@@ -3,6 +3,7 @@
  * server throws the dice and keeps the points; this marks what scores and sends what
  * was picked.
  */
+import { money } from "./rp-money.ts";
 import { drawDie, markDie } from "./rp-dice.ts";
 import { group, score, scoring, toggle } from "./rp-farkle-rules.ts";
 import type { Stakes, TableButton, TableLine, TableMode } from "./rp-game-table.ts";
@@ -101,7 +102,7 @@ export function farkleDues(view: FarkleView, { kind, text, each = 0, paid }: Sta
   const who = !isMine && played ? "You owe" : isTwo ? `${other.name} owes` : all;
   if (kind === "own") return `${who} ${to}: ${text}`;
   const isEach = who === all ? " each" : "";
-  return `${who} ${to} ${each} local currency${isEach}.${whenMoved(paid)}`;
+  return `${who} ${to} ${money(each)}${isEach}.${whenMoved(paid)}`;
 }
 
 /** What the reader can do now, and the line above the buttons. */

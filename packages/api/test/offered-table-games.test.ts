@@ -17,6 +17,12 @@ describe("the list of games", () => {
     expect(gamesOf({})).toEqual(games.filter((id) => id !== "roulette" && id !== "slots"));
   });
 
+  it("has each group in one piece, because its name stands over it once", () => {
+    const groups = GAMES.map(({ group }) => group);
+    const headings = groups.filter((group, i) => group !== groups[i - 1]);
+    expect(headings).toEqual([...new Set(groups)]);
+  });
+
   it("is only what a game lists", () => {
     expect(gamesOf({ games: ["mancala", "farkle"] })).toEqual(["farkle", "mancala"]);
   });

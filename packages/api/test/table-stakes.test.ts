@@ -264,6 +264,15 @@ describe("round a game at a table", () => {
       (await ask<{ says: string }>(who, `/peek.json?area=${AREA}`)).body.says;
     expect(await peek(cy)).toBe("watch Ada and Bo at Four in a row");
     expect(await peek(ada)).toBe("go back to your game");
+    // The room's script asks, from a frame of its own: the browser first wants to know if it may.
+    const fromScript = { origin: "null", "x-room-token": cy.token };
+    const url = `/chat/game-table/peek.json?area=${AREA}`;
+    const first = await app.inject({ method: "OPTIONS", url, headers: { origin: "null" } });
+    const then = await app.inject({ url, headers: fromScript });
+    expect([first.statusCode, then.statusCode]).toEqual([204, 200]);
+    for (const { headers } of [first, then]) {
+      expect(headers["access-control-allow-origin"]).toBe("null");
+    }
     const winner = await fourInARow([ada, bo]);
     const busy = await app.inject({
       url: `/api/busy?playUri=${encodeURIComponent(`${PLAY}/~/${ROOM}`)}`,

@@ -66,7 +66,8 @@ function readBoxes({ house, town, currency, felt }: HousePage): TableHouse {
     stakes: STAKES.filter((one) =>
       one === "currency" && !currency ? house.stakes.includes(one) : isOn(`house-for-${one}`),
     ),
-    felt,
+    // Picking a color doesn't draw this page again, so `felt` may be the one from before.
+    felt: FELTS.find((one) => isOn(`felt-${one}`)) ?? felt,
   };
 }
 

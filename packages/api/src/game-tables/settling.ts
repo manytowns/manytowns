@@ -50,6 +50,8 @@ export function settleWithHouse<Who>(
 }
 
 function headline(row: Row, game: TableGame, won: number, bought: number, ended: Ended) {
+  // The pot of a raffle and what its winner is up by differ, so it shows neither.
+  if (!game.chips && ended.with) return `Wins with ${ended.with}`;
   const isPaid = game.chips || (row.stakes === "currency" && won > 1);
   if (!isPaid) return `Wins at ${titleOf(row.game)}`;
   if (game.chips && won < BIG_WIN && won < bought) return null;

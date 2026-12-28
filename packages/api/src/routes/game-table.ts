@@ -21,6 +21,7 @@ import { TableError, type TableAction } from "../game-tables/table-game.ts";
 import { TABLE_LOOK } from "../table-look.ts";
 import { BAR_GAMES_CSS } from "./bar-games-css.ts";
 import { gameScreenHtml } from "./game-screen.ts";
+import { answerPreflight, forScript } from "./map-script.ts";
 import { BACKGAMMON_CSS } from "./table-css-backgammon.ts";
 import { POINTS_CSS } from "./table-css-points.ts";
 
@@ -124,9 +125,11 @@ export function registerGameTableRoutes(
   });
 
   /** What to offer whoever comes to a table: sitting down, or who there is to watch. */
+  answerPreflight(app, ["/chat/game-table/peek.json"]);
   app.get<{ Querystring: { area?: string } }>(
     "/chat/game-table/peek.json",
     async (request, reply) => {
+      forScript(request, reply);
       const at = await atTable(request, reply, request.query.area);
       return at ? reply.send({ says: await tables.peek(at.session.player, at.place) }) : reply;
     },
@@ -405,6 +408,8 @@ const TABLE_CSS = `  body{display:flex;flex-direction:column}
   .quiet{color:var(--dim);font-size:13px}
   .start{display:flex;flex-direction:column;max-width:820px;min-height:100%;margin:0 auto;padding:14px 14px 0}
   .sides{flex:1;display:grid;grid-template-columns:350px minmax(0,1fr);gap:0 22px;padding-top:10px}
+  /* The house rules stay in sight next to a long list of games. */
+  .start .sides>div{position:sticky;top:0;align-self:start;padding-top:4px}
   .start fieldset{margin-bottom:12px}
   fieldset{border:0;padding:0}
   legend{color:var(--amber);padding:0;margin-bottom:4px}
@@ -421,6 +426,7 @@ const TABLE_CSS = `  body{display:flex;flex-direction:column}
   #games label{border:1px solid transparent;border-radius:4px;padding:4px 8px;min-height:50px;cursor:pointer}
   #games label:hover{background:var(--panel-2)}
   #games label:has(:checked){border-color:var(--amber);background:var(--panel-2)}
+  :is(#games,.opts) label{position:relative}
   :is(#games,.opts) input{position:absolute;opacity:0;width:1px;height:1px}
   :is(#games,.opts) label:has(:focus-visible){outline:2px solid var(--amber);outline-offset:2px}
   #games svg{flex:none;width:28px;height:28px;fill:none;stroke:var(--amber);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
@@ -735,10 +741,10 @@ const TABLE_CSS = `  body{display:flex;flex-direction:column}
   .cup>.acts{justify-content:flex-end}
   .cup.making{justify-self:center;width:100%;max-width:520px}
   .winner{color:var(--amber-hover);font:400 20px/1.2 var(--heading)}
-  .rounds{display:flex;gap:18px;overflow-x:auto;padding:2px 2px 8px}
-  .rounds section{flex:1 0 230px;max-width:330px;display:flex;flex-direction:column;gap:6px}
-  .rounds section>div{flex:1;display:flex;flex-direction:column;justify-content:space-around;gap:10px}
-  .rounds h4{font:400 13px/1.3 var(--mono);color:var(--amber)}
+  .cup .rounds{display:flex;gap:18px;overflow-x:auto;padding:2px 2px 8px}
+  .cup .rounds section{flex:1 0 230px;max-width:330px;display:flex;flex-direction:column;gap:6px}
+  .cup .rounds section>div{flex:1;display:flex;flex-direction:column;justify-content:space-around;gap:10px}
+  .cup .rounds h4{font:400 13px/1.3 var(--mono);color:var(--amber)}
   .match{border:1px solid var(--line-2);border-radius:4px;background:var(--panel);padding:6px 10px}
   .match.mine{border-color:var(--amber)}
   .match ul{list-style:none;padding:0}
@@ -808,13 +814,21 @@ const TABLE_CSS = `  body{display:flex;flex-direction:column}
   }
   @media(max-width:640px){
     .sides,.house .sides{display:block}
-    .rounds{flex-direction:column-reverse}
-    .rounds section{flex:none;max-width:none}
+    .start .sides>div{position:static}
+    .cup .rounds{flex-direction:column-reverse}
+    .cup .rounds section{flex:none;max-width:none}
     #games{border:0;padding:0;margin-bottom:14px}
     #games label{gap:7px;padding:4px 6px;font-size:13px}
     #games svg{width:24px;height:24px}
   }
   @media(max-height:840px){.roulette .face{display:none}}
+  /* A low laptop screen: a whole cloth, or a card with its buttons, shows without scrolling. */
+  @media(max-height:700px) and (min-width:761px){
+    #large .tarot-card{width:108px}
+    .roulette .deal>#wheel{width:92px}
+    .roulette .deal>#cloth{grid-template-rows:repeat(6,21px) repeat(2,36px)}
+    .roulette #me>p:not(.who){min-height:22px;padding:2px 0}
+  }
   @media(max-height:480px){
     .roulette #me{position:static}
     .farkle :is(.face,.bar),#last.none,#aside:empty{display:none}

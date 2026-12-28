@@ -584,7 +584,7 @@ export function createLiveTables(
         ...(game.stacked && canStack(player) ? { stack: game.stacked(table.state) } : {}),
       },
       last: null,
-      currency: null,
+      currency: table.stakes === "currency" ? ((await rules.purse?.name()) ?? null) : null,
     };
   }
 

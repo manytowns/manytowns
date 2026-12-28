@@ -416,6 +416,9 @@ While `WA.controls.disablePlayerControls()` holds a player still, the arrow keys
 If the view was following the player, it goes back to them when they may walk again. These keys reach the game only when
 no page of yours has the keyboard.
 
+A page that lies over the whole map needs `:root { color-scheme: dark }` in its styles. Without it, browsers put white
+behind the page and hide the map.
+
 ### People your server sends in
 
 Whoever comes in through `POST /walk-ons` can be pressed, and has the rows your pages add, but not Report, Follow

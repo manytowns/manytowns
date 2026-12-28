@@ -185,9 +185,7 @@ export const raffle: TableGame<RaffleState> = {
     if (many > mayTake(t, id)) throw new TableError("You can't take that many tickets.");
     const cost = many * t.setup.each;
     if (cost > spare) {
-      throw new TableError(
-        `You need ${cost} local currency in your bag that isn't already in play.`,
-      );
+      throw new TableError(`You need ${cost} in your bag that isn't already in play.`);
     }
     seat.net -= cost;
     t.tickets.push(...Array<string>(many).fill(id));

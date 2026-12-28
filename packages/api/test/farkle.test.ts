@@ -261,7 +261,7 @@ describe("coming to a game of Farkle, and going", () => {
 
   it("asks for what a game can cost, and counts a game somebody left as lost", () => {
     const t = playing(["a", "b", "c"], { each: 4 });
-    expect(() => farkle.sit(t, person("d"), 3)).toThrow("need 4 local currency");
+    expect(() => farkle.sit(t, person("d"), 3)).toThrow("need 4 in your bag");
     const at = (id: string) => farkle.totals(t).find((one) => one.id === id)!;
     expect(at("a")).toMatchObject({ bought: 4, balance: 0 });
     keepOne(t);

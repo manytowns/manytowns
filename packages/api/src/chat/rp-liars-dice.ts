@@ -2,6 +2,7 @@
  * In-game table browser module: liar's dice, drawn at the game table (rp-game-table.ts). The
  * server throws the dice and only sends the reader their own, until the cups come up.
  */
+import { money } from "./rp-money.ts";
 import { drawDie } from "./rp-dice.ts";
 import type { Stakes, TableButton, TableLine, TableMode } from "./rp-game-table.ts";
 import { bidName, countsFor, leastOf, type Bid } from "./rp-liars-dice-rules.ts";
@@ -93,7 +94,7 @@ export function liarsDues(view: LiarsView, { kind, text, each = 0, paid }: Stake
   const who = isMe ? "You owe" : isAll ? "Everybody else owes" : `${others[0]?.name ?? ""} owes`;
   const to = isMine ? "you" : nameOf(view, winner);
   if (kind === "own") return `${who} ${to}: ${text}`;
-  return `${who} ${to} ${each} local currency${isAll ? " each" : ""}.${whenMoved(paid)}`;
+  return `${who} ${to} ${money(each)}${isAll ? " each" : ""}.${whenMoved(paid)}`;
 }
 
 /** What the reader can do now, and the line above the buttons. */

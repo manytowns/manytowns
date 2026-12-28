@@ -217,7 +217,7 @@ function seatOf(t: FarkleState, id: string): Seat {
 function join(t: FarkleState, seat: Seat, spare: number): void {
   const { each } = t.setup;
   if (spare < each) {
-    throw new TableError(`You need ${each} local currency in your bag that isn't already in play.`);
+    throw new TableError(`You need ${each} in your bag that isn't already in play.`);
   }
   seat.in = true;
 }

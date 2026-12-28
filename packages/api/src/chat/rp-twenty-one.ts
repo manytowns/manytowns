@@ -2,6 +2,7 @@
  * In-game table browser module: twenty-one, drawn at the game table (rp-game-table.ts).
  * The server deals the cards and settles the bets; this says what can be done and shows it.
  */
+import { money } from "./rp-money.ts";
 import { amount, cardName, drawCard } from "./rp-playing-cards.ts";
 import type { Stakes, TableButton, TableLine, TableMode } from "./rp-game-table.ts";
 import { el } from "./rp-screen.ts";
@@ -119,8 +120,7 @@ export function twentyOneChoices(
   const mine = seatOf(view, me?.id);
   if (!me || !mine) {
     if (!view.hasFreeSeat) return { say: "You're watching. Every seat is taken.", buttons: [] };
-    const label =
-      stakes.kind === "currency" ? `Sit down with up to ${each} local currency` : "Take a seat";
+    const label = stakes.kind === "currency" ? `Sit down with up to ${money(each)}` : "Take a seat";
     return {
       say: "You're watching.",
       buttons: [button("sit", label, { do: "sit" }, { main: true })],
