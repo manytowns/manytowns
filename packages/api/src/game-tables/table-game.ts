@@ -1,6 +1,6 @@
 /** What a game needs to be played at a live table (live-tables.ts). */
 
-import type { Debt, GameView, TableLine } from "../chat/rp-game-table.ts";
+import type { Debt, GameView, StackView, TableLine } from "../chat/rp-game-table.ts";
 import type { Setup } from "../chat/rp-table-games.ts";
 import { Refusal } from "../game/town.ts";
 
@@ -48,6 +48,13 @@ export interface TableGame<State = unknown> {
    * what they call out.
    */
   bend?(state: State, id: string, action: TableAction, call?: string): void;
+  /**
+   * Staff say which cards come up next, for a scene. `name` is who did, for the lines that only
+   * staff see. Throws when it can't be done now.
+   */
+  stack?(state: State, name: string, cards: unknown): void;
+  /** What staff can set, and what is set already. Never shown to anybody else. */
+  stacked?(state: State): StackView;
   /** The clock ran out on this seat; for a computer player, it makes its move. */
   timeOut(state: State, id: string): void;
   /** Nobody is there any more: end what is on, before everybody is made to leave. */

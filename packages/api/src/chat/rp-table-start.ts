@@ -26,6 +26,8 @@ const ICONS: Record<GameId, string> = {
     '<rect x="4" y="12" width="15" height="15" rx="3"/><rect class="over" x="15" y="4" width="13" height="13" rx="3" transform="rotate(14 21 10)"/><g class="full"><circle cx="8.500" cy="16.500" r="1.600"/><circle cx="14.500" cy="22.500" r="1.600"/><circle cx="11.500" cy="19.500" r="1.600"/><circle cx="21.500" cy="10.500" r="1.800"/></g>',
   "liars-dice":
     '<path d="M8 5h16l3 17H5z"/><path d="M4 22h24"/><rect class="over" x="12" y="19" width="10" height="10" rx="2"/><g class="full"><circle cx="15" cy="22" r="1.300"/><circle cx="19" cy="26" r="1.300"/></g>',
+  tarot:
+    '<rect x="8" y="3" width="16" height="26" rx="2"/><circle cx="16" cy="16" r="3.500"/><path d="M16 8.500v1.500M16 22v1.500M10.800 16h.700M20.500 16h.700M12.500 12.500l.500.500M19 19l.500.500M19.500 12.500l-.500.500M13 19l-.500.500"/>',
   "crown-and-anchor":
     '<path d="M4 14V5l4.500 4L12 4l3.500 5L20 5v9z"/><path d="M22 17v11M18.500 20h7M15 23c1 4 4 5.500 7 5.500s6-1.500 7-5.500"/><circle cx="22" cy="15" r="2"/>',
   chess:
@@ -50,7 +52,12 @@ export interface Chosen {
 }
 
 export const setupOf = ({ setups, isAlone }: Chosen, id: GameId): Setup =>
-  (setups[id] ??= { rules: {}, computers: isAlone ? 1 : 0, hard: false, each: 0 });
+  (setups[id] ??= {
+    rules: {},
+    computers: isAlone ? Math.min(1, gameKind(id)!.mostComputers) : 0,
+    hard: false,
+    each: 0,
+  });
 
 /** Some rules need a house to play against. */
 const isOffered = (
@@ -165,7 +172,8 @@ export function drawStart(page: StartPage): HTMLElement {
       "",
       radio("what", `what-${id}`, chosen.game === id, () => {
         chosen.game = id;
-        if (chosen.worth === "currency" && !gameKind(id)!.forCurrency) chosen.worth = "fun";
+        const { forCurrency, hasNoWinner } = gameKind(id)!;
+        if (hasNoWinner || (chosen.worth === "currency" && !forCurrency)) chosen.worth = "fun";
       }),
       drawIcon(id),
       el("span", "", titleOf(id), el("small", "", about)),
@@ -272,7 +280,7 @@ export function drawStart(page: StartPage): HTMLElement {
     return el("label", "", box, el("span", "", label, ...(about ? [el("small", "", about)] : [])));
   });
 
-  const start = el("button", "main", "Start the game");
+  const start = el("button", "main", kind.hasNoWinner ? "Sit down" : "Start the game");
   start.type = "button";
   start.id = "start";
   start.addEventListener("click", () => page.start());
@@ -289,8 +297,8 @@ export function drawStart(page: StartPage): HTMLElement {
       el(
         "div",
         "",
-        stakes,
-        computers,
+        ...(kind.hasNoWinner ? [] : [stakes]),
+        ...(kind.mostComputers > 0 ? [computers] : []),
         el("fieldset", "", el("legend", "", "House rules"), ...rules),
       ),
     ),

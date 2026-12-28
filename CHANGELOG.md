@@ -2,6 +2,23 @@
 
 What changed for people who play or run a game, newest first.
 
+## [Unreleased] (follows 0.1.12)
+
+### Added
+
+- **Tarot readings at the tables.** One player reads the cards, another wants to know something, and everybody at the
+  table sees what comes up. There are six ways to lay the cards, from one card to a Celtic Cross. The reader sees a few
+  words on what each card can mean and can hide them. Nobody wins, and nothing is played for. Cards that come upside
+  down are a house rule. The deck is the one Pamela Colman Smith drew in 1909.
+- **Staff can set which cards come up**, for a scene. Only staff see that it was done, it is kept with the table's
+  record, and "How it works" at the table tells every player that it can happen.
+- **A setting can bring its own deck**: other names and hints for some cards, its own pictures, its own ways to lay the
+  cards, or a whole deck. See "A tarot deck" in `packages/theme/README.md`.
+
+### Changed
+
+- A game has to change nothing. Tarot is on offer at every table. Staff can turn it off for a table.
+
 ## [0.1.12] - 2026-12-28
 
 ### Added

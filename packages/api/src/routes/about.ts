@@ -124,7 +124,8 @@ const MANYTOWNS_HAS: readonly Feature[] = [
   },
   {
     name: "Table games",
-    about: "Poker, twenty-one, dice games, chess, checkers, mancala and four in a row.",
+    about:
+      "Poker, twenty-one, dice games, chess, checkers, mancala and four in a row. Or have the cards read.",
     picture: picture("games.webp", "A hand of five playing cards", 584, 365),
     size: "third",
   },

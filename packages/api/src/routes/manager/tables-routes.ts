@@ -4,7 +4,7 @@
  */
 import type { FastifyInstance } from "fastify";
 import { asc, desc, eq, inArray, schema, type Db } from "@manytowns/db";
-import { houseLine } from "../../chat/rp-table-games.ts";
+import { gameKind, houseLine } from "../../chat/rp-table-games.ts";
 import { cardName } from "../../chat/rp-playing-cards.ts";
 import { debtLine, stakesLine, type Slip } from "../../chat/rp-game-table.ts";
 import type { ApiConfig } from "../../config.ts";
@@ -37,7 +37,7 @@ function renderList(
     <td>${esc(room)}</td>
     <td>${esc(names.join(", "))}</td>
     <td>${esc(titleOf(table.game))}</td>
-    <td>${esc(stakesLine(stakesOf(table), table.game))}</td>
+    <td>${gameKind(table.game)?.hasNoWinner ? "" : esc(stakesLine(stakesOf(table), table.game))}</td>
     <td>${table.closedAt ? "Closed" : "Still open"}</td>
   </tr>`,
     )
@@ -70,10 +70,11 @@ function renderTable(
 ): string {
   const debts = slip.debts.map((debt) => `<li>${esc(debtLine(debt, slip))}</li>`);
   const chips = slip.counts === "chips";
+  const hasWinner = !gameKind(table.game)?.hasNoWinner;
   const heads = {
     chips: ["Chips taken", "Up or down"],
     currency: ["Local currency up or down"],
-    games: ["Games won"],
+    games: hasWinner ? ["Games won"] : [],
   }[slip.counts];
   const setup = setupOf(table);
   const computers =
@@ -83,15 +84,19 @@ function renderTable(
   const house = houseLine(table.game, setup);
   return `<p><a class="mini-link" href="/manager/tables">← Game tables</a></p>
   <div class="section-head"><h2>${esc(titleOf(table.game))}, ${esc(room)}</h2>
-    <p>${when(table.startedAt)}. ${house ? `${esc(house)}. ` : ""}${esc(stakesLine(slip.stakes, table.game))}.${computers} ${
-      slip.closed ? "Closed." : "Still open, so these numbers can change."
+    <p>${when(table.startedAt)}. ${house ? `${esc(house)}. ` : ""}${hasWinner ? `${esc(stakesLine(slip.stakes, table.game))}.` : ""}${computers} ${
+      slip.closed
+        ? "Closed."
+        : hasWinner
+          ? "Still open, so these numbers can change."
+          : "Still open."
     }</p></div>
   <div class="table-wrap"><table>
     <thead><tr><th scope="col">Character</th><th scope="col">Player</th>${heads.map((head) => `<th scope="col">${head}</th>`).join("")}</tr></thead>
     <tbody>${people
       .map(
         ({ name, player, bought, balance }) =>
-          `<tr><td>${esc(name)}</td><td>${esc(player)}</td>${chips ? `<td>${bought}</td>` : ""}<td>${slip.counts !== "games" && balance > 0 ? "+" : ""}${balance}</td></tr>`,
+          `<tr><td>${esc(name)}</td><td>${esc(player)}</td>${chips ? `<td>${bought}</td>` : ""}${hasWinner ? `<td>${slip.counts !== "games" && balance > 0 ? "+" : ""}${balance}</td>` : ""}</tr>`,
       )
       .join("")}</tbody>
   </table></div>
@@ -100,7 +105,7 @@ function renderTable(
       ? ""
       : `<h3>Who owes whom</h3>${debts.length ? `<ul>${debts.join("")}</ul>` : `<p>${slip.paid ? "Everything has been paid." : "Nobody owes anything."}</p>`}`
   }
-  <h3>${chips ? "Every hand" : "Every game"}</h3>
+  <h3>${chips ? "Every hand" : hasWinner ? "Every game" : "Every reading"}</h3>
   ${table.closedAt || !chips ? "" : '<p class="dim">A hand shows here once it is over.</p>'}
   ${rounds.map(renderRound).join("")}`;
 }

@@ -16,7 +16,8 @@ export type GameId =
   | "chess"
   | "checkers"
   | "four-in-a-row"
-  | "mancala";
+  | "mancala"
+  | "tarot";
 export type Rules = Record<string, number | boolean>;
 
 /** Fixed when the table starts, and shown to everybody before they sit down. */
@@ -65,6 +66,8 @@ export interface GameKind {
   noTournament?: true;
   /** Nobody can play it well or badly. */
   isLuck?: true;
+  /** Nobody wins, so there is nothing to play for. */
+  hasNoWinner?: true;
   rules: readonly HouseRule[];
 }
 
@@ -297,6 +300,26 @@ export const GAMES: readonly GameKind[] = [
       TAKE_BACK,
     ],
   },
+  {
+    id: "tarot",
+    group: "Fortune telling",
+    title: "Tarot",
+    about: "Read the cards for somebody, or alone",
+    chips: false,
+    forCurrency: false,
+    mostComputers: 0,
+    noTournament: true,
+    hasNoWinner: true,
+    rules: [
+      {
+        key: "reversed",
+        label: "Cards can come upside down",
+        about: "Then they mean something else.",
+        usual: false,
+        said: (on) => (on ? "cards can come upside down" : ""),
+      },
+    ],
+  },
 ];
 
 export const gameKind = (id: string): GameKind | undefined => GAMES.find((one) => one.id === id);
@@ -321,6 +344,7 @@ export function readSetup(
 ): Setup | null {
   const canUseHouse = stakes === "fun" || (stakes === "currency" && hasHouse);
   if (kind.isAgainstHouse && !canUseHouse) return null;
+  if (kind.hasNoWinner && stakes !== "fun") return null;
   const sent = (value ?? {}) as Record<string, unknown>;
   const picked = (sent.rules ?? {}) as Record<string, unknown>;
   const rules: Rules = {};

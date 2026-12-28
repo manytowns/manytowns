@@ -49,6 +49,7 @@ import {
 import { PLAIN_LOOK, setTableLook, type TableLook } from "./rp-table-look.ts";
 import { drawStart, whatToSend, type Chosen } from "./rp-table-start.ts";
 import type { TournamentMine, TournamentView } from "./rp-tournament.ts";
+import { drawStack, drawTarot, tarotHow, type StackView, type TarotView } from "./rp-tarot.ts";
 import {
   drawTwentyOne,
   drawWorth,
@@ -125,7 +126,9 @@ export interface PokerView {
   log: TableLine[];
 }
 
-export type GameView = PokerView | BoardView | FarkleView | TwentyOneView | LiarsView | AnchorView;
+export type { StackView } from "./rp-tarot.ts";
+export type GameView =
+  PokerView | BoardView | FarkleView | TwentyOneView | LiarsView | AnchorView | TarotView;
 
 export interface GameTableView {
   table: {
@@ -152,6 +155,8 @@ export interface GameTableView {
       people: string[];
       canSit: boolean;
     } | null;
+    /** Only for staff, in a game where they can set the next cards. */
+    stack?: StackView;
   } | null;
   /** The reader's last table here, when none is open. */
   last: Slip | null;
@@ -580,6 +585,12 @@ function drawGame(table: Table): [felt: HTMLElement, top: HTMLElement[], more: H
     holdDeal(felt);
     return [felt, [], [...stands, drawHow(anchorHow(rules))]];
   }
+  if (game.kind === "tarot") {
+    const cards = { press: page.press, again };
+    const felt = drawTarot(game, table.id, note, cards);
+    const staff = table.stack ? [drawStack(table.stack, cards)] : [];
+    return [felt, [], [...staff, drawHow(tarotHow(rules))]];
+  }
   const felt = drawFarkle(game, { picked, mode, bend, stakes, rules }, note, page);
   const how = drawHow(farkleHow(rules, stakes, bend));
   return [felt, [drawScores(rules)], [...stands, how]];
@@ -762,7 +773,7 @@ function render(): void {
   const house = table ? houseLine(table.game, table) : "";
   byId("stakes").replaceChildren(
     el("span", "house", house && `${house}. `),
-    table ? stakesLine(table.stakes, table.game) : "",
+    table && !gameKind(table.game)?.hasNoWinner ? stakesLine(table.stakes, table.game) : "",
   );
   // On a small screen the house rules make way once they have been read; the rules below have them.
   byId("stakes").classList.toggle("seated", Boolean(table?.view.me));
@@ -772,14 +783,18 @@ function render(): void {
   leave.textContent = out;
   const active = document.activeElement;
   if (active && active !== document.body)
-    held = active.closest(".acts,#thrown,#mine,#hands,#cloth,#bidding,#board.mancala") !== null;
+    held =
+      active.closest(".acts,#thrown,#mine,#hands,#cloth,#bidding,#board.mancala,#reading") !== null;
   const log = document.getElementById("log");
   const scrolled = log ? log.scrollHeight - log.scrollTop - log.clientHeight > 30 : false;
   const top = log?.scrollTop ?? 0;
+  const feltTop = document.getElementById("felt")?.scrollTop ?? 0;
   byId("game").replaceChildren(slip ? drawSettled(slip) : table ? drawTable(table) : drawNew());
   document.body.dataset.state = "ok";
   const lines = document.getElementById("log");
   if (lines) lines.scrollTop = scrolled ? top : lines.scrollHeight;
+  const felt = document.getElementById("felt");
+  if (felt) felt.scrollTop = feltTop;
   // A button that did its job is gone; the keyboard goes to the next one.
   if (held && document.hasFocus()) {
     queueMicrotask(() => {

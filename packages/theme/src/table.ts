@@ -5,7 +5,15 @@ const RANKS = ["2", "3", "4", "5", "6", "7", "8", "9", "10", "jack", "queen", "k
 const SYMBOLS = ["crown", "anchor", "heart", "diamond", "spade", "club"];
 const CHESS = ["pawn", "knight", "bishop", "rook", "queen", "king"];
 const BOARDS = ["chess", "checkers", "four-in-a-row", "mancala"];
-const OTHERS = ["draw-poker", "holdem", "twenty-one", "farkle", "liars-dice", "crown-and-anchor"];
+const OTHERS = [
+  "draw-poker",
+  "holdem",
+  "twenty-one",
+  "farkle",
+  "liars-dice",
+  "crown-and-anchor",
+  "tarot",
+];
 
 /** Every picture there can be, without its ending. */
 export const TABLE_PICTURES: ReadonlySet<string> = new Set([

@@ -353,6 +353,7 @@ export const CHAT_MODULES: ReadonlyMap<string, URL> = new Map(
     "rp-liars-dice-rules",
     "rp-crown-and-anchor",
     "rp-mancala",
+    "rp-tarot",
     "rp-table-games",
     "rp-table-start",
     "rp-game-table",

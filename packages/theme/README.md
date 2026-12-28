@@ -13,6 +13,7 @@ from Manytowns, never from another game.**
 | `try.css`           | A style for the page visitors start from: [docs/a-game.md](../../docs/a-game.md#the-page-visitors-start-from).              |
 | `fonts/`            | The fonts `theme.json` names, each with its license.                                                                        |
 | `former-names.json` | Only for a game that is older than the engine: [docs/a-game.md](../../docs/a-game.md#a-game-that-is-older-than-the-engine). |
+| `tarot/`            | The deck for tarot readings: [below](#a-tarot-deck).                                                                        |
 | `table/`            | Cards, boards, pieces and dice for the game tables: [below](#the-game-tables).                                              |
 | `art/`              | Pictures for the screens. Nothing shows Manytowns' yet: the screens will.                                                   |
 
@@ -98,10 +99,67 @@ card's face quiet. The two sides of a board game have to be told apart without t
 ```
 
 The games are `draw-poker`, `holdem`, `twenty-one`, `farkle`, `liars-dice`, `crown-and-anchor`, `chess`,
-`checkers`, `four-in-a-row` and `mancala`. Suits and symbols are written small, as in "king of roses".
+`checkers`, `four-in-a-row`, `mancala` and `tarot`. Suits and symbols are written small, as in "king of roses".
 
 The colors `felt`, `feltEdge`, `card`, `cardInk`, `cardRed`, `boardLight`, `boardDark` and `boardEdge` belong to
 `screens`.
+
+## A tarot deck
+
+At a table one player can read tarot for another. The deck is in `tarot/`: `deck.json`, and a `.png` or `.webp` for
+each card, 7 wide by 12 high, named for the card's id. `card-back` is the back of all of them. Everything is optional.
+
+To keep our 78 cards and call some of them something else, write `changes`:
+
+```json
+{
+  "changes": {
+    "tower": { "name": "The Signal Mast", "hint": "a sudden fall", "reversed": "a fall put off" }
+  }
+}
+```
+
+Our pictures have the name of the card printed on them. So a card with another `name` or `number` loses our picture and
+shows its name, until you bring one for it. The ids are in `manytowns/tarot/deck.json`: `fool`, `magician`, `wands-ace`,
+`cups-2`, `swords-queen` and so on.
+
+For a whole deck of your own, write `cards`, 10 to 100 of them. None of our pictures are used then:
+
+```json
+{
+  "cards": [
+    {
+      "id": "lantern",
+      "name": "The Lantern",
+      "number": "I",
+      "hint": "a way out",
+      "reversed": "a false light"
+    }
+  ]
+}
+```
+
+`spreads` replaces the ways to lay the cards. `at` is a place in cards from the left (0 to 6) and from the top (0 to 4),
+and can have halves. A card with `across` lies over another one. A spread without places lets the reader lay down one
+card at a time:
+
+```json
+{
+  "spreads": [
+    {
+      "id": "two-roads",
+      "name": "Two roads",
+      "places": [
+        { "name": "Left", "at": [0, 0] },
+        { "name": "Right", "at": [1, 0] }
+      ]
+    },
+    { "id": "free", "name": "Card by card", "places": [] }
+  ]
+}
+```
+
+`"isPixelArt": true` keeps the pixels sharp. The hints are only shown to the reader.
 
 ## Using one
 
