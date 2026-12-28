@@ -32,15 +32,17 @@ export interface Ending {
 /** The house rules a board game can be played by. */
 export interface BoardOptions {
   /** Checkers: whoever can jump, has to. */
-  mustJump: boolean;
+  mustJump?: boolean;
+  /** Mancala: how many stones each pit starts with. */
+  stones?: number;
 }
 
 /** Plain functions: `play` answers with a new position and leaves the old one alone. */
 export interface BoardRules<P extends Position = Position, M extends BoardMove = BoardMove> {
   id: GameId;
   title: string;
-  /** What the two sides are called. */
-  colors: readonly [string, string];
+  /** What the two sides are called, when their pieces look different. */
+  colors?: readonly [string, string];
   create(options?: BoardOptions): P;
   /** Every move the side to move may make. */
   moves(position: P): M[];

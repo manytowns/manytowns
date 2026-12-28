@@ -21,7 +21,7 @@ import {
   type ShownCharacter,
 } from "../character-selection.ts";
 import type { Debt, GameTableView, Slip, Stakes } from "../chat/rp-game-table.ts";
-import { PLAIN_SETUP, type GameId, type Setup } from "../chat/rp-table-games.ts";
+import { PLAIN_SETUP, titleOf, type GameId, type Setup } from "../chat/rp-table-games.ts";
 import type { ApiConfig } from "../config.ts";
 import type { GameParts } from "../game/game.ts";
 import { getCatalog } from "../lpc-catalog.ts";
@@ -31,9 +31,13 @@ import type { BoardRules } from "./board-rules.ts";
 import { checkers } from "./checkers.ts";
 import { chess } from "./chess.ts";
 import { isComputer } from "./computers.ts";
-import { drawPoker } from "./draw-poker.ts";
+import { crownAndAnchor } from "./crown-and-anchor.ts";
+import { drawPoker, holdem } from "./draw-poker.ts";
 import { farkle } from "./farkle.ts";
 import { fourInARow } from "./four-in-a-row.ts";
+import { liarsDice } from "./liars-dice.ts";
+import { mancala } from "./mancala.ts";
+import "../table-look.ts";
 import { TableError, type TableAction, type TableGame, type TablePerson } from "./table-game.ts";
 import { twentyOne } from "./twenty-one.ts";
 
@@ -41,11 +45,15 @@ const { liveTables, liveTableSeats, liveTableMoves } = schema;
 
 export const TABLE_GAMES: Record<string, TableGame> = {
   "draw-poker": drawPoker as TableGame,
+  holdem: holdem as TableGame,
   "twenty-one": twentyOne as TableGame,
   farkle: farkle as TableGame,
+  "liars-dice": liarsDice as TableGame,
+  "crown-and-anchor": crownAndAnchor as TableGame,
   chess: boardGame(chess as BoardRules) as TableGame,
   checkers: boardGame(checkers as BoardRules) as TableGame,
   "four-in-a-row": boardGame(fourInARow, false) as TableGame,
+  mancala: boardGame(mancala, false) as TableGame,
 };
 
 /** A table nobody touched for this long closes, and whoever still sat there has left. */
@@ -347,7 +355,7 @@ export function createLiveTables(
     return {
       table: {
         id: table.id,
-        title: game.title,
+        title: titleOf(table.game),
         move: table.moves,
         stakes: stakesOf(table),
         faces,
@@ -500,7 +508,7 @@ export function createLiveTables(
       // One key for each throw or draw, so that pressing twice pays once.
       const { call } = rules.bend;
       const spent = await rules.bend.spend(player.id, {
-        title: game.title,
+        title: titleOf(table.game),
         key: bendKey(tableId, action.step),
       });
       try {

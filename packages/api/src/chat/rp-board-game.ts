@@ -1,13 +1,17 @@
 /**
- * In-game table browser module: chess, checkers and Four in a row, drawn at the game
+ * In-game table browser module: chess, checkers, Four in a row and mancala, drawn at the game
  * table (rp-game-table.ts). The server sends every move the reader may make, so there
  * are no rules here: tap a piece, then where it goes.
  */
 import type { Stakes, TableButton, TableLine } from "./rp-game-table.ts";
+import { drawMancala, goesAgain } from "./rp-mancala.ts";
 import { byId, el } from "./rp-screen.ts";
 import { ruleOf, type Rules } from "./rp-table-games.ts";
+import { drawPicture, drawSvg, paint } from "./rp-table-look.ts";
 
-export type BoardGameId = "chess" | "checkers" | "four-in-a-row";
+/** Played with pieces on squares. */
+type GridGameId = "chess" | "checkers" | "four-in-a-row";
+export type BoardGameId = GridGameId | "mancala";
 
 export interface BoardPlayer {
   id: string;
@@ -31,7 +35,7 @@ export interface BoardView {
   phase: "waiting" | "playing" | "over";
   games: number;
   step: number;
-  /** The side and the kind of each piece, row by row from the top left. */
+  /** The side and the kind of each piece, row by row from the top left (mancala.ts has pits). */
   cells: Array<string | null>;
   players: BoardPlayer[];
   me: string | null;
@@ -60,7 +64,7 @@ export interface BoardView {
   log: TableLine[];
 }
 
-const COLORS: Record<BoardGameId, readonly [string, string]> = {
+const COLORS: Record<GridGameId, readonly [string, string]> = {
   chess: ["white", "black"],
   checkers: ["white", "red"],
   "four-in-a-row": ["white", "red"],
@@ -93,6 +97,13 @@ const HOW: Record<BoardGameId, readonly string[]> = {
     "Four in a line wins: across, up or slanting.",
     "Nobody wins if the board fills up.",
   ],
+  mancala: [
+    "Tap one of your pits, along the bottom. Its stones drop one by one into the pits after it, to the right and on round the board.",
+    "Your store is on the right, and takes a stone as you pass. The other player's store is skipped.",
+    "If your last stone lands in your store, you go again.",
+    "If it lands in an empty pit of yours, you take it and all the stones across from it.",
+    "When either side is empty, the other player keeps the stones left on theirs. Whoever has the most wins.",
+  ],
 };
 const HOW_ALL = [
   "After five minutes without a move, the other player can take the win.",
@@ -107,7 +118,7 @@ const howJumps = (isFree: boolean): string =>
 
 type Ask = "give-up" | BoardMoveView[] | null;
 
-const width = (game: BoardGameId): number => (game === "four-in-a-row" ? 7 : 8);
+const width = (game: GridGameId): number => (game === "four-in-a-row" ? 7 : 8);
 const capital = (text: string): string => text[0]!.toUpperCase() + text.slice(1);
 const playerOf = ({ players }: BoardView, id: string | null): BoardPlayer | undefined =>
   players.find((player) => player.id === id);
@@ -241,6 +252,9 @@ export function boardChoices(
   if (id === "checkers" && mustTake(view, rules)) {
     return { say: "Your move. You can jump, so you have to.", buttons };
   }
+  if (id === "mancala" && goesAgain(view)) {
+    return { say: "Your last stone went in your store. Go again.", buttons };
+  }
   if (view.back) return { say: `You asked ${them} to let you take a move back.`, buttons };
   return { say: view.offer ? `You offered a draw. It's your move.` : "Your move.", buttons };
 }
@@ -280,17 +294,18 @@ const MARKS = [
   '<path class="cut" stroke-width="3" d="M16 15l13 13M29 15L16 28"/>',
 ] as const;
 
-/** A piece as a drawing. All of it is ours: nothing from the server ends up in the markup. */
-function drawPiece(id: BoardGameId, piece: string): SVGSVGElement {
+/** A piece: the game's own picture, or a drawing with nothing from the server in the markup. */
+function drawPiece(id: GridGameId, piece: string): Element {
   const side = piece[0] === "0" ? 0 : 1;
-  const holder = document.createElement("template");
+  const kind = id === "chess" ? `-${PIECES[piece[1]!]}` : piece[1] === "k" ? "-king" : "";
+  const picture = drawPicture("piece", `piece-${id}-${COLORS[id][side]}${kind}`);
+  if (picture) return picture;
   const mark = piece[1] === "k" ? CROWN : MARKS[side];
   const inner =
     id === "chess"
       ? SHAPES[piece[1]!]
       : `<circle class="rim" cx="22.5" cy="24" r="19"/><circle cx="22.5" cy="21.5" r="19"/>${mark}`;
-  holder.innerHTML = `<svg viewBox="0 0 45 45" aria-hidden="true" class="${COLORS[id][side]}">${inner}</svg>`;
-  return holder.content.firstElementChild as SVGSVGElement;
+  return drawSvg(45, inner ?? "", `piece ${COLORS[id][side]}`);
 }
 
 /** What drawing the board needs from the page round it. */
@@ -326,7 +341,7 @@ function isJumping({ turn, me, moves, last }: BoardView): boolean {
   );
 }
 
-function tap(id: BoardGameId, view: BoardView, square: number, page: BoardPage): void {
+function tap(id: GridGameId, view: BoardView, square: number, page: BoardPage): void {
   if (view.moves.length === 0) return;
   // A tap on the board also takes back a question, such as what a pawn becomes.
   ask = null;
@@ -354,7 +369,7 @@ function tap(id: BoardGameId, view: BoardView, square: number, page: BoardPage):
   page.hint(isOwn && !canMove ? whyStuck(id, view, square, page.rules) : "");
 }
 
-function squareLabel(id: BoardGameId, view: BoardView, square: number, isTarget: boolean): string {
+function squareLabel(id: GridGameId, view: BoardView, square: number, isTarget: boolean): string {
   const piece = view.cells[square];
   const what = piece ? `${COLORS[id][piece[0] === "0" ? 0 : 1]} ${PIECES[piece[1]!]}` : "empty";
   if (id === "four-in-a-row") {
@@ -366,10 +381,15 @@ const fileOf = (square: number): string => "abcdefgh"[square % 8]!;
 const rankOf = (square: number): number => 8 - Math.floor(square / 8);
 
 /** The board is turned for whoever plays the side at the top. */
-const isTurned = (id: BoardGameId, view: BoardView): boolean =>
+const isTurned = (id: GridGameId, view: BoardView): boolean =>
   id !== "four-in-a-row" && playerOf(view, view.me)?.side === 1;
 
 function drawBoard(id: BoardGameId, view: BoardView, page: BoardPage): HTMLElement {
+  if (id === "mancala") {
+    return drawMancala(view, (move) =>
+      page.send({ do: "move", game: view.games, step: view.step, ...move }),
+    );
+  }
   const wide = width(id);
   const { cells, moves } = view;
   const targets = moves.filter(
@@ -380,6 +400,7 @@ function drawBoard(id: BoardGameId, view: BoardView, page: BoardPage): HTMLEleme
   );
   const board = el("div", id);
   board.id = "board";
+  paint(board, `board-${id}`);
   board.setAttribute("role", "group");
   board.setAttribute("aria-label", "The board. Arrow keys move between squares.");
   const order = cells.map((_, i) => (isTurned(id, view) ? cells.length - 1 - i : i));
@@ -484,7 +505,7 @@ function drawPlayer(
     "div",
     `player${isTurn ? " turn" : ""}`,
     face,
-    ...(view.phase === "waiting"
+    ...(view.phase === "waiting" || id === "mancala"
       ? []
       : [drawPiece(id, `${player.side}${{ chess: "p", checkers: "m" }[id as string] ?? "d"}`)]),
     el("b", "", `${player.name}${player.id === view.me ? " (you)" : ""}`),
@@ -505,7 +526,7 @@ export function drawBoardFelt(
   const mine = playerOf(view, view.me);
   const bottom = mine ?? view.players[0];
   const top = view.players.find((player) => player !== bottom);
-  const choices = boardChoices(id, view, ask, isJumping(view), page.rules);
+  const choices = boardChoices(id, view, ask, id !== "mancala" && isJumping(view), page.rules);
   const line = el("p", note || choices.isAlarm ? "note" : "");
   line.setAttribute("aria-live", "polite");
   if (note) line.textContent = note;
@@ -559,8 +580,10 @@ export function drawHow(lines: readonly string[]): HTMLElement {
 /** Slide the piece that just moved to where it now stands. */
 export function slideLast(id: BoardGameId, view: BoardView): void {
   if (matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+  if (id === "mancala") return;
   const to = view.last.at(-1);
-  const piece = to === undefined ? null : byId(`sq-${to}`)?.querySelector("svg");
+  const piece =
+    to === undefined ? null : byId(`sq-${to}`)?.querySelector<HTMLElement | SVGElement>(".piece");
   if (to === undefined || !piece) return;
   const wide = width(id);
   const from = view.last.length > 1 ? view.last[0]! : (to % wide) - wide;

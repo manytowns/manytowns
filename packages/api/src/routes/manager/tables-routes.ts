@@ -9,6 +9,7 @@ import { cardName } from "../../chat/rp-playing-cards.ts";
 import { debtLine, stakesLine, type Slip } from "../../chat/rp-game-table.ts";
 import type { ApiConfig } from "../../config.ts";
 import type { Round } from "../../game-tables/table-game.ts";
+import { titleOf } from "../../chat/rp-table-games.ts";
 import { setupOf, slipOf, stakesOf, TABLE_GAMES } from "../../game-tables/live-tables.ts";
 import { esc } from "../_layout.ts";
 import { managerLayout, managerPageMessage } from "./pages.ts";
@@ -35,7 +36,7 @@ function renderList(
     <td><b class="row-name"><a href="/manager/tables/${esc(table.id)}">${when(table.startedAt)}</a></b></td>
     <td>${esc(room)}</td>
     <td>${esc(names.join(", "))}</td>
-    <td>${esc(TABLE_GAMES[table.game]?.title ?? table.game)}</td>
+    <td>${esc(titleOf(table.game))}</td>
     <td>${esc(stakesLine(stakesOf(table), table.game))}</td>
     <td>${table.closedAt ? "Closed" : "Still open"}</td>
   </tr>`,
@@ -81,7 +82,7 @@ function renderTable(
       : "";
   const house = houseLine(table.game, setup);
   return `<p><a class="mini-link" href="/manager/tables">← Game tables</a></p>
-  <div class="section-head"><h2>${esc(TABLE_GAMES[table.game]?.title ?? table.game)}, ${esc(room)}</h2>
+  <div class="section-head"><h2>${esc(titleOf(table.game))}, ${esc(room)}</h2>
     <p>${when(table.startedAt)}. ${house ? `${esc(house)}. ` : ""}${esc(stakesLine(slip.stakes, table.game))}.${computers} ${
       slip.closed ? "Closed." : "Still open, so these numbers can change."
     }</p></div>

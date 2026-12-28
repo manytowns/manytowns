@@ -1,5 +1,8 @@
-import { existsSync, readFileSync, realpathSync } from "node:fs";
-import { extname, join, resolve, sep } from "node:path";
+import { existsSync, readdirSync, readFileSync, realpathSync } from "node:fs";
+import { basename, extname, join, resolve, sep } from "node:path";
+import { TABLE_PICTURES, wrongTable, type TableLook } from "./table.ts";
+
+export type { TableLook } from "./table.ts";
 
 /**
  * A game's look is a folder: `theme.json`, and the fonts and pictures it names. Whatever a game
@@ -34,7 +37,12 @@ interface Values {
   /** Corners, sizes and the like, as CSS has them. */
   shape: Record<string, string>;
 }
-type Pack = Partial<Values> & Partial<Record<Place, Partial<Values>>>;
+type Pack = Partial<Values> &
+  Partial<Record<Place, Partial<Values>>> & {
+    table?: Partial<Omit<TableLook, "pictures">>;
+    /** From the `table/` folder. */
+    pictures: Record<string, string>;
+  };
 
 export interface Theme {
   values(place: Place): Values;
@@ -48,6 +56,8 @@ export interface Theme {
   faces(place: Place, filesUrl: string): string;
   /** Where a file of the look is on this machine, or undefined when no pack has it. */
   file(name: string): { path: string; type: string } | undefined;
+  /** What the game tables look like: only what is different from how the engine draws them. */
+  table: TableLook;
   /**
    * A <script> for the top of a page, before any that reads what this browser keeps. It copies what
    * the game used to keep under other names (`former-names.json`), once. "" when there is no list.
@@ -73,12 +83,12 @@ const kebab = (name: string) => name.replace(/[A-Z]/gu, (letter) => `-${letter.t
 
 function readPack(folder: string): Pack {
   const path = join(folder, "theme.json");
-  const pack = JSON.parse(readFileSync(path, "utf8")) as Pack;
+  const pack = JSON.parse(readFileSync(path, "utf8")) as Omit<Pack, "pictures">;
   const wrong = (what: string): never => {
     throw new Error(`${path}: ${what}`);
   };
   for (const key of Object.keys(pack)) {
-    if (![...KINDS, ...PLACES].includes(key)) wrong(`there is no "${key}"`);
+    if (![...KINDS, ...PLACES, "table"].includes(key)) wrong(`there is no "${key}"`);
   }
   for (const part of [pack, pack.map, pack.pages, pack.screens, pack.chat]) {
     if (!part) continue;
@@ -105,7 +115,26 @@ function readPack(folder: string): Pack {
       }
     }
   }
-  return pack;
+  const wrongNames = pack.table === undefined ? null : wrongTable(pack.table);
+  if (wrongNames) wrong(wrongNames);
+  return { ...pack, pictures: readPictures(folder) };
+}
+
+/** The pictures in `table/`. One with a name nothing looks for is a slip of the pen. */
+function readPictures(folder: string): Record<string, string> {
+  const pictures: Record<string, string> = {};
+  const inside = join(folder, "table");
+  if (!existsSync(inside)) return pictures;
+  for (const file of readdirSync(inside)) {
+    if (!TYPES[extname(file)]?.startsWith("image/")) continue;
+    const name = basename(file, extname(file));
+    if (!TABLE_PICTURES.has(name)) {
+      throw new Error(`${join(inside, file)}: nothing at the tables has a picture of that name`);
+    }
+    if (pictures[name]) throw new Error(`${inside}: there are two pictures called ${name}`);
+    pictures[name] = `table/${file}`;
+  }
+  return pictures;
 }
 
 /** Only what is really in the folder, whatever the name asks for. */
@@ -213,6 +242,12 @@ export function readTheme(base: string, game?: string): Theme {
   return {
     values,
     faces,
+    table: {
+      pictures: Object.assign({}, ...packs.toReversed().map(({ pictures }) => pictures)),
+      names: Object.assign({}, ...packs.toReversed().map(({ table }) => table?.names)),
+      isPixelArt:
+        packs.find(({ table }) => table?.isPixelArt !== undefined)?.table?.isPixelArt ?? false,
+    },
     formerNames:
       Object.keys(former).length === 0
         ? ""

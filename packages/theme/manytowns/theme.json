@@ -122,6 +122,16 @@
     }
   },
   "screens": {
+    "colors": {
+      "felt": "#5b3322",
+      "feltEdge": "#3a2118",
+      "card": "#e9dcc0",
+      "cardInk": "#241a12",
+      "cardRed": "#a32a1c",
+      "boardLight": "#c49a68",
+      "boardDark": "#845231",
+      "boardEdge": "#2b1a12"
+    },
     "fonts": {
       "heading": {
         "family": "Jersey 15",

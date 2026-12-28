@@ -15,7 +15,7 @@ import {
   type BoardGameId,
   type BoardView,
 } from "./rp-board-game.ts";
-import { amount, cardName, drawCard } from "./rp-playing-cards.ts";
+import { anchorClock, anchorHow, drawAnchor, type AnchorView } from "./rp-crown-and-anchor.ts";
 import {
   drawFarkle,
   drawScores,
@@ -24,6 +24,8 @@ import {
   onlyChoice,
   type FarkleView,
 } from "./rp-farkle.ts";
+import { drawLiars, liarsClock, liarsHow, type LiarsView } from "./rp-liars-dice.ts";
+import { amount, cardName, drawCard } from "./rp-playing-cards.ts";
 import {
   byId,
   closeOnEscape,
@@ -40,8 +42,10 @@ import {
   ruleOf,
   type Bend,
   type BendWords,
+  type GameId,
   type Rules,
 } from "./rp-table-games.ts";
+import { PLAIN_LOOK, setTableLook, type TableLook } from "./rp-table-look.ts";
 import { drawStart, whatToSend, type Chosen } from "./rp-table-start.ts";
 import {
   drawTwentyOne,
@@ -99,11 +103,13 @@ export interface PokerSeatView {
 
 export interface PokerView {
   kind: "poker";
-  phase: "between" | "bet1" | "draw" | "bet2";
+  phase: "between" | "bet1" | "draw" | "bet2" | "flop" | "turn" | "river";
   hands: number;
   step: number;
   pot: number;
   high: number;
+  /** The cards everybody shares, or null in a game without them. */
+  board: string[] | null;
   turn: string | null;
   seats: PokerSeatView[];
   /** `fresh`: places of the cards just drawn, while one of them can still be swapped. */
@@ -113,7 +119,7 @@ export interface PokerView {
   log: TableLine[];
 }
 
-export type GameView = PokerView | BoardView | FarkleView | TwentyOneView;
+export type GameView = PokerView | BoardView | FarkleView | TwentyOneView | LiarsView | AnchorView;
 
 export interface GameTableView {
   table: {
@@ -142,7 +148,17 @@ const POLL_MS = 5_000;
 const READ_MS = 4_000;
 const MAX_CHANGE = 3;
 const CHANGED = "manytowns-game-table";
-const PHASES = { between: "", bet1: "First bets", draw: "Changing cards", bet2: "Last bets" };
+/** The same for three dice, which are read sooner. */
+const READ_DICE_MS = 3_000;
+const PHASES = {
+  between: "",
+  bet1: "First bets",
+  draw: "Changing cards",
+  bet2: "Last bets",
+  flop: "The flop",
+  turn: "The turn",
+  river: "The river",
+};
 
 /** What is played for, in the words of the game. */
 export function stakesLine({ kind, text, each }: Stakes, game = "draw-poker"): string {
@@ -295,7 +311,9 @@ export function choices(
     buttons: [
       { id: "fold", label: "Fold", move: { do: "fold", step } },
       { ...bet("call", me.owed ? `Call ${me.owed}` : "Check", 0), main: true },
-      ...[2, 5].filter((n) => n < left).map((n) => bet(`raise-${n}`, `${verb} ${n}`, n)),
+      ...(game.board ? [2, 5, 10] : [2, 5])
+        .filter((n) => n < left)
+        .map((n) => bet(`raise-${n}`, `${verb} ${n}`, n)),
       ...(left > 0 ? [bet("all-in", `All in (${seat.chips})`, left)] : []),
     ],
   };
@@ -384,17 +402,42 @@ function drawSeat(seat: PokerSeatView, game: PokerView): HTMLElement {
   );
 }
 
+let drawnBoard = "";
+
+/** The cards everybody shares, with a place kept for each that is still to come. */
+function drawShared(game: PokerView): HTMLElement[] {
+  if (!game.board || (game.phase === "between" && game.board.length === 0)) return [];
+  const cards = game.board;
+  const before = drawnBoard.startsWith(`${game.hands} `) ? drawnBoard.split(" ").length - 1 : 0;
+  drawnBoard = [game.hands, ...cards].join(" ");
+  const row = el(
+    "div",
+    "",
+    ...Array.from({ length: 5 }, (_, i) => {
+      if (!cards[i]) return el("div", "gap");
+      const node = drawCard(cards[i], true);
+      if (i >= before) node.classList.add("new");
+      return node;
+    }),
+  );
+  row.id = "shared";
+  row.setAttribute("role", "group");
+  row.setAttribute("aria-label", "On the table");
+  return [row];
+}
+
 function drawPot(game: PokerView): Node[] {
   if (game.phase !== "between") {
     const clock = el("span", "", PHASES[game.phase]);
     clock.id = "clock";
-    return [el("strong", "", `${game.pot} in the pot`), clock];
+    return [...drawShared(game), el("strong", "", `${game.pot} in the pot`), clock];
   }
   if (game.won.length === 0) return [el("strong", "", "No cards dealt yet")];
   const takes = game.won.map(({ id, name, chips }) =>
     id === game.me?.id ? `You take ${chips}` : `${name} takes ${chips}`,
   );
   return [
+    ...drawShared(game),
     el("strong", "", takes.join(", ")),
     el("span", "", game.won[0]!.with ? `with ${game.won[0]!.with}` : "Everybody else folded"),
   ];
@@ -455,7 +498,10 @@ function drawTable(table: Table): HTMLElement {
 function drawGame(table: Table): [felt: HTMLElement, top: HTMLElement[], more: HTMLElement[]] {
   const { view: game, stakes, rules } = table;
   const id = table.game as BoardGameId;
-  if (game.kind === "poker") return [drawPoker(game, table), [], drawPokerHelp(table.slip)];
+  if (game.kind === "poker") {
+    const how = game.board ? [drawHow(holdemHow())] : [];
+    return [drawPoker(game, table), [], [...drawPokerHelp(table.slip), ...how]];
+  }
   if (game.kind === "board") {
     const felt = drawBoardFelt(id, game, stakes, note, {
       rules,
@@ -488,13 +534,31 @@ function drawGame(table: Table): [felt: HTMLElement, top: HTMLElement[], more: H
     holdDeal(felt);
     return [felt, [], [...stands, drawWorth(), drawHow(twentyOneHow(rules, bend))]];
   }
+  if (game.kind === "liars-dice") {
+    const felt = drawLiars(game, { picked, mode, stakes, rules }, note, page);
+    holdDeal(felt);
+    return [felt, [], [...stands, drawHow(liarsHow(rules, stakes))]];
+  }
+  if (game.kind === "crown-and-anchor") {
+    const felt = drawAnchor(game, { picked, stakes, rules }, note, page);
+    holdDeal(felt);
+    return [felt, [], [...stands, drawHow(anchorHow(rules))]];
+  }
   const felt = drawFarkle(game, { picked, mode, bend, stakes, rules }, note, page);
   const how = drawHow(farkleHow(rules, stakes, bend));
   return [felt, [drawScores(rules)], [...stands, how]];
 }
 
-function drawPoker(game: PokerView, { stakes, rules }: Table): HTMLElement {
-  const chips = Number(ruleOf("draw-poker", { rules }, "chips"));
+const holdemHow = (): string[] => [
+  "Everybody gets two cards. Five more come face up on the table for all to use: three, then one, then one.",
+  "Your hand is the best five cards out of those seven.",
+  "The two players after the dealer put in 1 and 2 chips before they see their cards. Then there are bets, and again each time cards come on the table.",
+  "Call to put in as much as the others, raise to ask for more, or fold and lose what you put in.",
+  "The best hand takes the pot. If everybody else folds, you don't have to show yours.",
+];
+
+function drawPoker(game: PokerView, { stakes, rules, game: id }: Table): HTMLElement {
+  const chips = Number(ruleOf(id as GameId, { rules }, "chips"));
   const { say, buttons } = choices(game, picked, stakes, { bend, chips });
   const seat = game.seats.find(({ id }) => id === game.me?.id);
   const others = el("div", "", ...seatsAround(game).map((one) => drawSeat(one, game)));
@@ -530,15 +594,15 @@ function drawPoker(game: PokerView, { stakes, rules }: Table): HTMLElement {
     acts,
   );
   me.id = "me";
-  const felt = el("div", "", others, pot, me);
+  const felt = el("div", game.board ? "holdem" : "", others, pot, me);
   felt.id = "felt";
   holdDeal(felt);
   return felt;
 }
 
-/** Nobody deals the next cards over the last ones before they can be read. */
+/** Nobody deals or throws again over the last cards or dice before they can be read. */
 function holdDeal(felt: HTMLElement): void {
-  const deal = felt.querySelector<HTMLButtonElement>("#deal");
+  const deal = felt.querySelector<HTMLButtonElement>("#deal,#next");
   if (deal && Date.now() < readableAt) deal.disabled = true;
 }
 
@@ -672,7 +736,7 @@ function render(): void {
   leave.textContent = out;
   const active = document.activeElement;
   if (active && active !== document.body)
-    held = active.closest(".acts,#thrown,#mine,#hands") !== null;
+    held = active.closest(".acts,#thrown,#mine,#hands,#cloth,#bidding,#board.mancala") !== null;
   const log = document.getElementById("log");
   const scrolled = log ? log.scrollHeight - log.scrollTop - log.clientHeight > 30 : false;
   const top = log?.scrollTop ?? 0;
@@ -688,6 +752,7 @@ function render(): void {
         ".acts .main:enabled",
         "#thrown button",
         "#hands button",
+        "#board.mancala button",
         ".acts button:enabled",
       ];
       next
@@ -709,6 +774,8 @@ function tick(): void {
     clock.textContent = `${PHASES[game.phase]}${isQuick ? "" : `, ${left} seconds left`}`;
   } else if (game.kind === "farkle") farkleClock(game, left);
   else if (game.kind === "twenty-one") twentyOneClock(game, left);
+  else if (game.kind === "liars-dice") liarsClock(game, left);
+  else if (game.kind === "crown-and-anchor") anchorClock(game, left);
   // Nobody needs a clock ticking over a chess board until it is nearly out.
   else if (left <= 60) clock.textContent = `${left} seconds left`;
 }
@@ -720,8 +787,14 @@ const isStillThere = ({ computer, left }: { computer: boolean; left: boolean }):
 const isMyThrow = ({ turn, me, dice, isBust }: FarkleView): boolean =>
   me !== null && turn === me.id && dice.length > 0 && !isBust;
 
+/** Cards or dice lie open that the next deal or throw takes away. */
 const isBetweenHands = (game: GameView | undefined): boolean =>
-  (game?.kind === "poker" || game?.kind === "twenty-one") && game.phase === "between";
+  game?.kind === "liars-dice"
+    ? game.phase === "shown"
+    : (game?.kind === "poker" ||
+        game?.kind === "twenty-one" ||
+        game?.kind === "crown-and-anchor") &&
+      game.phase === "between";
 
 /** Takes in how the table stands, and draws it unless it is what was there already. */
 function show(next: GameTableView): boolean {
@@ -740,8 +813,9 @@ function show(next: GameTableView): boolean {
     boardChanged(before?.kind === "board" && was?.id === is?.id ? before : undefined, after);
   }
   if (before && after && !isBetweenHands(before) && isBetweenHands(after)) {
-    readableAt = Date.now() + READ_MS;
-    setTimeout(() => redraw(render), READ_MS);
+    const wait = after.kind === "crown-and-anchor" ? READ_DICE_MS : READ_MS;
+    readableAt = Date.now() + wait;
+    setTimeout(() => redraw(render), wait);
   }
   // Whoever got up while cards were out still sees their slip change.
   if (slip && !slip.closed) slip = is?.slip ?? next.last ?? slip;
@@ -861,7 +935,9 @@ async function startTable(): Promise<void> {
 
 /** Once a game, for somebody who plays it: what they have to swap a card or throw a die again with. */
 async function askBend({ id, view: game }: Table): Promise<void> {
-  if (game.kind === "board" || !game.me) return;
+  // Only the games that have something to swap or throw again.
+  if (!["poker", "farkle", "twenty-one"].includes(game.kind) || game.kind === "board") return;
+  if (!game.me || (game.kind === "poker" && game.board)) return;
   const asked = `${id} ${game.kind === "poker" ? game.hands : game.games}`;
   if (bendFor === asked) return;
   bendFor = asked;
@@ -879,12 +955,13 @@ async function askPurse(): Promise<void> {
 }
 
 if (typeof document !== "undefined" && document.getElementById("game")) {
+  setTableLook((window as { TABLE_LOOK?: TableLook }).TABLE_LOOK ?? PLAIN_LOOK);
   closeOnEscape();
   showScreenMessage(["Pulling up a chair...", "One moment."]);
   byId("leave").addEventListener("click", () => {
     const game = view?.table?.view;
     const isIn =
-      (game?.kind === "farkle" && game.me?.isPlaying === true) ||
+      ((game?.kind === "farkle" || game?.kind === "liars-dice") && game.me?.isPlaying === true) ||
       (game?.kind === "twenty-one" && isInRound(game));
     if (isIn && game.seats.filter(isStillThere).length > 1) mode = "leave";
     else if (game?.kind === "board" && isGivingUp(game)) askToGiveUp();
