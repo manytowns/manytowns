@@ -37,14 +37,19 @@ const PIPS: ReadonlyArray<ReadonlyArray<readonly [number, number]>> = [
   ],
 ];
 
+/** The dots of a number, for a drawing 60 by 60. */
+export function pipMarks(number: number): string {
+  const size = number === 1 ? 7.5 : 5.5;
+  const dots = (PIPS[number] ?? []).map(
+    ([x, y]) => `<circle cx="${15 + x * 15}" cy="${15 + y * 15}" r="${size}"/>`,
+  );
+  return dots.join("");
+}
+
 /** Puts the face on a die. */
 export function markDie<T extends HTMLElement>(node: T, die: number): T {
   if (paint(node, `die-${die}`)) return node;
-  const size = die === 1 ? 7.5 : 5.5;
-  const dots = (PIPS[die] ?? []).map(
-    ([x, y]) => `<circle cx="${15 + x * 15}" cy="${15 + y * 15}" r="${size}"/>`,
-  );
-  node.append(drawSvg(60, dots.join("")));
+  node.append(drawSvg(60, pipMarks(die)));
   return node;
 }
 

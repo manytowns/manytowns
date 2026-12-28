@@ -1,17 +1,30 @@
 /**
- * In-game table browser module: chess, checkers, Four in a row and mancala, drawn at the game
+ * In-game table browser module: chess, checkers, Four in a row, mancala and backgammon, drawn at the game
  * table (rp-game-table.ts). The server sends every move the reader may make, so there
  * are no rules here: tap a piece, then where it goes.
  */
+import {
+  BACKGAMMON_HOW,
+  backgammonChoices,
+  drawBackgammon,
+  drawPiece as drawDisc,
+  slidePiece,
+} from "./rp-backgammon.ts";
 import type { Stakes, TableButton, TableLine } from "./rp-game-table.ts";
 import { drawMancala, goesAgain } from "./rp-mancala.ts";
 import { byId, el } from "./rp-screen.ts";
-import { ruleOf, type Rules } from "./rp-table-games.ts";
+import { gameKind, ruleOf, type Rules } from "./rp-table-games.ts";
 import { drawPicture, drawSvg, paint } from "./rp-table-look.ts";
 
 /** Played with pieces on squares. */
 type GridGameId = "chess" | "checkers" | "four-in-a-row";
-export type BoardGameId = GridGameId | "mancala";
+export type BoardGameId = GridGameId | "mancala" | "backgammon";
+
+/** A die of this turn. */
+export interface BoardDie {
+  die: number;
+  used: boolean;
+}
 
 export interface BoardPlayer {
   id: string;
@@ -35,7 +48,7 @@ export interface BoardView {
   phase: "waiting" | "playing" | "over";
   games: number;
   step: number;
-  /** The side and the kind of each piece, row by row from the top left (mancala.ts has pits). */
+  /** The side and the kind of each piece, row by row from the top left (mancala.ts has pits, backgammon.ts points). */
   cells: Array<string | null>;
   players: BoardPlayer[];
   me: string | null;
@@ -45,6 +58,8 @@ export interface BoardView {
   /** The reader's pieces that only stay put to guard the king. */
   held: number[];
   last: number[];
+  /** What was thrown for this turn, in a game with dice. */
+  dice: BoardDie[];
   check: number | null;
   late: boolean;
   /** Both have moved, so giving up now loses the game. */
@@ -97,6 +112,7 @@ const HOW: Record<BoardGameId, readonly string[]> = {
     "Four in a line wins: across, up or slanting.",
     "Nobody wins if the board fills up.",
   ],
+  backgammon: BACKGAMMON_HOW,
   mancala: [
     "Tap one of your pits, along the bottom. Its stones drop one by one into the pits after it, to the right and on round the board.",
     "Your store is on the right, and takes a stone as you pass. The other player's store is skipped.",
@@ -118,6 +134,8 @@ const howJumps = (isFree: boolean): string =>
 
 type Ask = "give-up" | BoardMoveView[] | null;
 
+/** The others have pits or points in place of squares. */
+const isGrid = (id: BoardGameId): id is GridGameId => id !== "mancala" && id !== "backgammon";
 const width = (game: GridGameId): number => (game === "four-in-a-row" ? 7 : 8);
 const capital = (text: string): string => text[0]!.toUpperCase() + text.slice(1);
 const playerOf = ({ players }: BoardView, id: string | null): BoardPlayer | undefined =>
@@ -231,6 +249,11 @@ export function boardChoices(
       say: `${them} hasn't moved for five minutes. You can wait, or stop here.`,
       buttons: [doing("claim", view.counts ? "Take the win" : "Stop the game")],
     };
+  }
+  if (id === "backgammon") {
+    const { say, buttons: turn } = backgammonChoices(view);
+    if (!view.late) return { say, buttons: turn };
+    return { say: `${say} ${them} can end the game now.`, isAlarm: true, buttons: turn };
   }
   const buttons = [...(view.canOffer ? [doing("offer", "Offer a draw")] : []), ...takeBack];
   if (view.late)
@@ -390,6 +413,13 @@ function drawBoard(id: BoardGameId, view: BoardView, page: BoardPage): HTMLEleme
       page.send({ do: "move", game: view.games, step: view.step, ...move }),
     );
   }
+  if (id === "backgammon") {
+    return drawBackgammon(
+      view,
+      (move) => page.send({ do: "move", game: view.games, step: view.step, ...move }),
+      page.hint,
+    );
+  }
   const wide = width(id);
   const { cells, moves } = view;
   const targets = moves.filter(
@@ -500,14 +530,16 @@ function drawPlayer(
   if (player.face) face.style.backgroundImage = `url("${encodeURI(player.face)}")`;
   const rest = player.left ? "Left" : player.computer ? "Computer" : "";
   const state = el("span", "", isTurn ? "To move" : rest);
-  if (isTurn) state.id = "clock";
+  if (isTurn && !player.computer) state.id = "clock";
   return el(
     "div",
     `player${isTurn ? " turn" : ""}`,
     face,
     ...(view.phase === "waiting" || id === "mancala"
       ? []
-      : [drawPiece(id, `${player.side}${{ chess: "p", checkers: "m" }[id as string] ?? "d"}`)]),
+      : id === "backgammon"
+        ? [drawDisc(player.side)]
+        : [drawPiece(id, `${player.side}${{ chess: "p", checkers: "m" }[id as string] ?? "d"}`)]),
     el("b", "", `${player.name}${player.id === view.me ? " (you)" : ""}`),
     ...(player.wins > 0 ? [el("em", "", `${player.wins} won`)] : []),
     state,
@@ -526,7 +558,7 @@ export function drawBoardFelt(
   const mine = playerOf(view, view.me);
   const bottom = mine ?? view.players[0];
   const top = view.players.find((player) => player !== bottom);
-  const choices = boardChoices(id, view, ask, id !== "mancala" && isJumping(view), page.rules);
+  const choices = boardChoices(id, view, ask, isGrid(id) && isJumping(view), page.rules);
   const line = el("p", note || choices.isAlarm ? "note" : "");
   line.setAttribute("aria-live", "polite");
   if (note) line.textContent = note;
@@ -559,7 +591,8 @@ export function drawBoardFelt(
 }
 
 export function boardHow(id: BoardGameId, rules: Rules): string[] {
-  const rule = (key: string) => ruleOf(id, { rules }, key);
+  const rule = (key: string) =>
+    gameKind(id)!.rules.some((one) => one.key === key) && ruleOf(id, { rules }, key);
   return [
     ...HOW[id].slice(0, 1),
     ...(id === "checkers" ? [howJumps(!rule("must"))] : []),
@@ -580,6 +613,7 @@ export function drawHow(lines: readonly string[]): HTMLElement {
 /** Slide the piece that just moved to where it now stands. */
 export function slideLast(id: BoardGameId, view: BoardView): void {
   if (matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+  if (id === "backgammon") return slidePiece(view);
   if (id === "mancala") return;
   const to = view.last.at(-1);
   const piece =

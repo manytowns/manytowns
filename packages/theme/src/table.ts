@@ -4,7 +4,7 @@ const SUITS = ["spades", "hearts", "diamonds", "clubs"];
 const RANKS = ["2", "3", "4", "5", "6", "7", "8", "9", "10", "jack", "queen", "king", "ace"];
 const SYMBOLS = ["crown", "anchor", "heart", "diamond", "spade", "club"];
 const CHESS = ["pawn", "knight", "bishop", "rook", "queen", "king"];
-const BOARDS = ["chess", "checkers", "four-in-a-row", "mancala"];
+const BOARDS = ["chess", "checkers", "four-in-a-row", "mancala", "backgammon"];
 const OTHERS = [
   "draw-poker",
   "holdem",
@@ -16,6 +16,8 @@ const OTHERS = [
   "roulette",
   "slots",
   "raffle",
+  "hearts-game",
+  "dominoes",
 ];
 const REEL = ["cherry", "lemon", "clover", "bell", "star", "seven"];
 const ROLES = ["wolf", "seer", "healer", "villager"];
@@ -36,8 +38,11 @@ export const TABLE_PICTURES: ReadonlySet<string> = new Set([
     `piece-checkers-${side}`,
     `piece-checkers-${side}-king`,
     `piece-four-in-a-row-${side}`,
+    `piece-backgammon-${side}`,
   ]),
   "stone",
+  ...[0, 1, 2, 3, 4, 5, 6].map((number) => `domino-${number}`),
+  "domino-back",
   ...ROLES.map((role) => `role-${role}`),
 ]);
 

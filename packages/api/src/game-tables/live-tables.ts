@@ -34,15 +34,18 @@ import type { ApiConfig } from "../config.ts";
 import type { GameParts } from "../game/game.ts";
 import { getCatalog } from "../lpc-catalog.ts";
 import { characterAvatarUrl, readyMadeFaces } from "../woka.ts";
+import { backgammon } from "./backgammon.ts";
 import { boardGame } from "./board-game.ts";
 import type { BoardRules } from "./board-rules.ts";
 import { checkers } from "./checkers.ts";
 import { chess } from "./chess.ts";
 import { houseName, isComputer } from "./computers.ts";
 import { crownAndAnchor } from "./crown-and-anchor.ts";
+import { dominoes } from "./dominoes.ts";
 import { drawPoker, holdem } from "./draw-poker.ts";
 import { farkle } from "./farkle.ts";
 import { fourInARow } from "./four-in-a-row.ts";
+import { hearts } from "./hearts.ts";
 import { liarsDice } from "./liars-dice.ts";
 import { houseAt, offeredAt, underHouse, type TablePlace } from "./house.ts";
 import { mancala } from "./mancala.ts";
@@ -79,6 +82,9 @@ export const TABLE_GAMES: Record<string, TableGame> = {
   checkers: boardGame(checkers as BoardRules) as TableGame,
   "four-in-a-row": boardGame(fourInARow, false) as TableGame,
   mancala: boardGame(mancala, false) as TableGame,
+  backgammon: boardGame(backgammon as BoardRules, false) as TableGame,
+  dominoes: dominoes as TableGame,
+  "hearts-game": hearts as TableGame,
   werewolf: werewolf as TableGame,
 };
 
