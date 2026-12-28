@@ -5,10 +5,10 @@
     "id": "two-module-compatibility-harness-v1",
     "runtimeToolchain": {
       "architecture": "x64",
-      "nodeVersion": "v24.12.0",
+      "nodeVersion": "v24.24.0",
       "platform": "linux",
       "pngEncoder": "pngjs-sync-write-lockfile-pinned",
-      "zlibVersion": "1.3.1-470d3a2"
+      "zlibVersion": "1.4-02826db"
     },
     "sourceFiles": [
       {
@@ -23,14 +23,14 @@
       }
     ]
   },
-  "inputSnapshotHash": "9a73ab1b474f25bb5bc4d5eb33de33552811b3a2f4daf913424ef1934f85f537",
-  "contentHash": "9605d6b2baddb1bbc6b15dd6e7923fc8de0cd5a25a3b4c9df4c2c12e6f1de7ca",
+  "inputSnapshotHash": "67c9cff21f71e760b0f9ae17736c76b51b2bb6a823606eaab97bb63e6c4ccb6c",
+  "contentHash": "6f3d3805c247ea9a84c501600bf1bf8ab022aaf0819e4ce915024893e8fe16ff",
   "runtimeArtifacts": [
     {
       "path": "ATTRIBUTION.md",
       "role": "attribution",
-      "sha256": "ee06c79542c5fee3023bbf425b2fbeac2c4ac4ce2e7478d95d94509e2ce9dc32",
-      "byteLength": 17230
+      "sha256": "7809c5ca27b658542686ca5e5af3e15a415fdd732cf760c386140dac31829958",
+      "byteLength": 18399
     },
     {
       "path": "credits/lpc-beach-desert/lpc-beach-desert/CREDITS-beach-desert.txt",
@@ -117,6 +117,12 @@
       "byteLength": 927
     },
     {
+      "path": "credits/lpc-market-stalls/CREDITS.txt",
+      "role": "attribution",
+      "sha256": "4d9be601e137b4a3c986bb168b03341b237e71653a918530253e83cb15a5b328",
+      "byteLength": 1238
+    },
+    {
       "path": "credits/lpc-medieval-village-decorations/decoration_medieval/CREDITS-decorations-medieval.txt",
       "role": "attribution",
       "sha256": "c5922f1ebc9c3b07d3fd4f14750ddc3cf78bdf7ff75857c847e861b1d66d24a0",
@@ -127,6 +133,12 @@
       "role": "attribution",
       "sha256": "ef264d5c9dfee276b474e56a62c1b260c5aeafde218c34fd3c9d186ca2d96f0c",
       "byteLength": 1097
+    },
+    {
+      "path": "credits/lpc-revised-everyday/CREDITS.txt",
+      "role": "attribution",
+      "sha256": "b8e73c3db568a1e0f279c4d91cd3e8f61f01ba4a2dd82c76ae1e5228023d80c1",
+      "byteLength": 808
     },
     {
       "path": "credits/lpc-revised-upstream/Credits.txt",
@@ -537,10 +549,34 @@
       "byteLength": 8893
     },
     {
+      "path": "lobby/tilesets/props-authored-everyday-bright.png",
+      "role": "tileset",
+      "sha256": "be57b103d95fd1e8f4e415f7deb65dddd7eee20e8f4a07911928c1e16dfe843a",
+      "byteLength": 4478
+    },
+    {
+      "path": "lobby/tilesets/props-authored-everyday-food.png",
+      "role": "tileset",
+      "sha256": "f9e93c1b131f1e9b5fffa3ce1728b7445b8f97a4fbb660ac97a5f4898e50a3fe",
+      "byteLength": 1115
+    },
+    {
+      "path": "lobby/tilesets/props-authored-everyday-home.png",
+      "role": "tileset",
+      "sha256": "d42718e78ca060b8bb3b9b515c7110c09eeb47d118f1228ae821029b2f260373",
+      "byteLength": 6960
+    },
+    {
       "path": "lobby/tilesets/props-authored-lpcu-domestic.png",
       "role": "tileset",
       "sha256": "798b1c91763297a5a96761ff1b0efeeceb3ee1367627d74df4697522294cb049",
       "byteLength": 613
+    },
+    {
+      "path": "lobby/tilesets/props-authored-market-stalls.png",
+      "role": "tileset",
+      "sha256": "f9ea4f21a4a4f8ef2f72670bb2de6bbdca0d74f019dc3cb8276fa90b447b8059",
+      "byteLength": 2072
     },
     {
       "path": "lobby/tilesets/props-authored-revised-seats-lights.png",
@@ -1167,10 +1203,34 @@
       "byteLength": 8893
     },
     {
+      "path": "modules/tilesets/props-authored-everyday-bright.png",
+      "role": "tileset",
+      "sha256": "be57b103d95fd1e8f4e415f7deb65dddd7eee20e8f4a07911928c1e16dfe843a",
+      "byteLength": 4478
+    },
+    {
+      "path": "modules/tilesets/props-authored-everyday-food.png",
+      "role": "tileset",
+      "sha256": "f9e93c1b131f1e9b5fffa3ce1728b7445b8f97a4fbb660ac97a5f4898e50a3fe",
+      "byteLength": 1115
+    },
+    {
+      "path": "modules/tilesets/props-authored-everyday-home.png",
+      "role": "tileset",
+      "sha256": "d42718e78ca060b8bb3b9b515c7110c09eeb47d118f1228ae821029b2f260373",
+      "byteLength": 6960
+    },
+    {
       "path": "modules/tilesets/props-authored-lpcu-domestic.png",
       "role": "tileset",
       "sha256": "798b1c91763297a5a96761ff1b0efeeceb3ee1367627d74df4697522294cb049",
       "byteLength": 613
+    },
+    {
+      "path": "modules/tilesets/props-authored-market-stalls.png",
+      "role": "tileset",
+      "sha256": "f9ea4f21a4a4f8ef2f72670bb2de6bbdca0d74f019dc3cb8276fa90b447b8059",
+      "byteLength": 2072
     },
     {
       "path": "modules/tilesets/props-authored-revised-seats-lights.png",
@@ -1621,14 +1681,14 @@
     {
       "path": "build-inputs.json",
       "role": "input-snapshot",
-      "sha256": "99de782bfe61ed1b77bdb316d377aa17d584c4fa484fca7c7996994f9faf37cc",
-      "byteLength": 14943
+      "sha256": "33b3c643a2fe51462e5b66226429ec5dbd53ee536cfc7892214e3416a61d45ac",
+      "byteLength": 15002
     },
     {
       "path": "inputs/asset-catalog.json",
       "role": "input-snapshot",
-      "sha256": "8618a974606f6a1b2c27ac9bdbc390c096b50d35af4d1a2624341e94612a6cd6",
-      "byteLength": 46098
+      "sha256": "442cce95362e24f610c38571e3d65c04ae147d7444e9efe5d4ae465a63357978",
+      "byteLength": 48957
     },
     {
       "path": "inputs/compatibility/api-world-registry-oracle.json",
@@ -1723,8 +1783,8 @@
     {
       "path": "inputs/runtime-source-manifest.json",
       "role": "input-snapshot",
-      "sha256": "13224a076eab51ae936d1660c3d06823245d2a3409163682de0e778f8bca2039",
-      "byteLength": 118412
+      "sha256": "27d5dce9dacd27c908e066e3feff1d19f30b141fb6ac89af00e88d46ead3885e",
+      "byteLength": 124051
     },
     {
       "path": "inputs/sprite-prefabs.json",

@@ -1,11 +1,11 @@
 {
   "schemaVersion": "validation-report@1",
   "status": "pass",
-  "inputSnapshotHash": "9a73ab1b474f25bb5bc4d5eb33de33552811b3a2f4daf913424ef1934f85f537",
-  "contentHash": "9605d6b2baddb1bbc6b15dd6e7923fc8de0cd5a25a3b4c9df4c2c12e6f1de7ca",
-  "generatorVersion": "0.0.1+git.31783c56b71e",
+  "inputSnapshotHash": "67c9cff21f71e760b0f9ae17736c76b51b2bb6a823606eaab97bb63e6c4ccb6c",
+  "contentHash": "6f3d3805c247ea9a84c501600bf1bf8ab022aaf0819e4ce915024893e8fe16ff",
+  "generatorVersion": "0.0.1+git.17aaba73feb9",
   "workAdventureVersion": "1.32.5",
-  "summary": { "passed": 417, "failed": 0, "warnings": 0, "exemptedWarnings": 0 },
+  "summary": { "passed": 431, "failed": 0, "warnings": 0, "exemptedWarnings": 0 },
   "checks": [
     {
       "id": "validation.0001",
@@ -19,8 +19,8 @@
       "message": "Artifact length and SHA-256 were computed from exact bytes",
       "evidence": {
         "role": "attribution",
-        "sha256": "ee06c79542c5fee3023bbf425b2fbeac2c4ac4ce2e7478d95d94509e2ce9dc32",
-        "byteLength": 17230
+        "sha256": "7809c5ca27b658542686ca5e5af3e15a415fdd732cf760c386140dac31829958",
+        "byteLength": 18399
       },
       "exemptionId": null
     },
@@ -36,8 +36,8 @@
       "message": "Artifact length and SHA-256 were computed from exact bytes",
       "evidence": {
         "role": "metadata",
-        "sha256": "eeff812e1ee840d80f9b7f7df5f6c3a276da0b59da41672c4301a87ba60190bc",
-        "byteLength": 60543
+        "sha256": "651855f44f26c13cd23c43ef494443610889692e1846bd54b3425f11b8776217",
+        "byteLength": 62663
       },
       "exemptionId": null
     },
@@ -53,8 +53,8 @@
       "message": "Artifact length and SHA-256 were computed from exact bytes",
       "evidence": {
         "role": "input-snapshot",
-        "sha256": "99de782bfe61ed1b77bdb316d377aa17d584c4fa484fca7c7996994f9faf37cc",
-        "byteLength": 14943
+        "sha256": "33b3c643a2fe51462e5b66226429ec5dbd53ee536cfc7892214e3416a61d45ac",
+        "byteLength": 15002
       },
       "exemptionId": null
     },
@@ -378,6 +378,28 @@
         "roomId": null,
         "x": null,
         "y": null,
+        "path": "credits/lpc-market-stalls/CREDITS.txt"
+      },
+      "message": "Artifact length and SHA-256 were computed from exact bytes",
+      "evidence": {
+        "role": "attribution",
+        "sha256": "4d9be601e137b4a3c986bb168b03341b237e71653a918530253e83cb15a5b328",
+        "byteLength": 1238
+      },
+      "exemptionId": null
+    },
+    {
+      "id": "validation.0019",
+      "checkId": "artifact.digest",
+      "stage": "artifact",
+      "severity": "error",
+      "status": "pass",
+      "scopeId": "fixture.two-modules",
+      "entityId": null,
+      "location": {
+        "roomId": null,
+        "x": null,
+        "y": null,
         "path": "credits/lpc-medieval-village-decorations/decoration_medieval/CREDITS-decorations-medieval.txt"
       },
       "message": "Artifact length and SHA-256 were computed from exact bytes",
@@ -389,7 +411,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0019",
+      "id": "validation.0020",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -411,7 +433,29 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0020",
+      "id": "validation.0021",
+      "checkId": "artifact.digest",
+      "stage": "artifact",
+      "severity": "error",
+      "status": "pass",
+      "scopeId": "fixture.two-modules",
+      "entityId": null,
+      "location": {
+        "roomId": null,
+        "x": null,
+        "y": null,
+        "path": "credits/lpc-revised-everyday/CREDITS.txt"
+      },
+      "message": "Artifact length and SHA-256 were computed from exact bytes",
+      "evidence": {
+        "role": "attribution",
+        "sha256": "b8e73c3db568a1e0f279c4d91cd3e8f61f01ba4a2dd82c76ae1e5228023d80c1",
+        "byteLength": 808
+      },
+      "exemptionId": null
+    },
+    {
+      "id": "validation.0022",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -433,7 +477,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0021",
+      "id": "validation.0023",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -455,7 +499,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0022",
+      "id": "validation.0024",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -477,7 +521,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0023",
+      "id": "validation.0025",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -499,7 +543,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0024",
+      "id": "validation.0026",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -521,7 +565,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0025",
+      "id": "validation.0027",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -543,7 +587,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0026",
+      "id": "validation.0028",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -565,7 +609,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0027",
+      "id": "validation.0029",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -587,7 +631,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0028",
+      "id": "validation.0030",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -609,7 +653,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0029",
+      "id": "validation.0031",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -631,7 +675,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0030",
+      "id": "validation.0032",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -653,7 +697,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0031",
+      "id": "validation.0033",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -675,7 +719,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0032",
+      "id": "validation.0034",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -697,7 +741,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0033",
+      "id": "validation.0035",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -719,7 +763,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0034",
+      "id": "validation.0036",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -741,7 +785,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0035",
+      "id": "validation.0037",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -763,7 +807,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0036",
+      "id": "validation.0038",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -785,7 +829,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0037",
+      "id": "validation.0039",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -807,7 +851,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0038",
+      "id": "validation.0040",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -829,7 +873,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0039",
+      "id": "validation.0041",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -851,7 +895,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0040",
+      "id": "validation.0042",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -873,7 +917,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0041",
+      "id": "validation.0043",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -895,7 +939,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0042",
+      "id": "validation.0044",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -917,7 +961,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0043",
+      "id": "validation.0045",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -939,7 +983,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0044",
+      "id": "validation.0046",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -961,7 +1005,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0045",
+      "id": "validation.0047",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -983,7 +1027,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0046",
+      "id": "validation.0048",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -994,13 +1038,13 @@
       "message": "Artifact length and SHA-256 were computed from exact bytes",
       "evidence": {
         "role": "input-snapshot",
-        "sha256": "8618a974606f6a1b2c27ac9bdbc390c096b50d35af4d1a2624341e94612a6cd6",
-        "byteLength": 46098
+        "sha256": "442cce95362e24f610c38571e3d65c04ae147d7444e9efe5d4ae465a63357978",
+        "byteLength": 48957
       },
       "exemptionId": null
     },
     {
-      "id": "validation.0047",
+      "id": "validation.0049",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -1022,7 +1066,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0048",
+      "id": "validation.0050",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -1044,7 +1088,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0049",
+      "id": "validation.0051",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -1066,7 +1110,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0050",
+      "id": "validation.0052",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -1088,7 +1132,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0051",
+      "id": "validation.0053",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -1110,7 +1154,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0052",
+      "id": "validation.0054",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -1132,7 +1176,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0053",
+      "id": "validation.0055",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -1154,7 +1198,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0054",
+      "id": "validation.0056",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -1176,7 +1220,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0055",
+      "id": "validation.0057",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -1198,7 +1242,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0056",
+      "id": "validation.0058",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -1220,7 +1264,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0057",
+      "id": "validation.0059",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -1242,7 +1286,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0058",
+      "id": "validation.0060",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -1259,7 +1303,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0059",
+      "id": "validation.0061",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -1276,7 +1320,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0060",
+      "id": "validation.0062",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -1293,7 +1337,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0061",
+      "id": "validation.0063",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -1310,7 +1354,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0062",
+      "id": "validation.0064",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -1326,13 +1370,13 @@
       "message": "Artifact length and SHA-256 were computed from exact bytes",
       "evidence": {
         "role": "input-snapshot",
-        "sha256": "13224a076eab51ae936d1660c3d06823245d2a3409163682de0e778f8bca2039",
-        "byteLength": 118412
+        "sha256": "27d5dce9dacd27c908e066e3feff1d19f30b141fb6ac89af00e88d46ead3885e",
+        "byteLength": 124051
       },
       "exemptionId": null
     },
     {
-      "id": "validation.0063",
+      "id": "validation.0065",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -1349,7 +1393,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0064",
+      "id": "validation.0066",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -1371,7 +1415,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0065",
+      "id": "validation.0067",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -1388,7 +1432,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0066",
+      "id": "validation.0068",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -1405,7 +1449,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0067",
+      "id": "validation.0069",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -1422,7 +1466,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0068",
+      "id": "validation.0070",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -1444,7 +1488,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0069",
+      "id": "validation.0071",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -1466,7 +1510,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0070",
+      "id": "validation.0072",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -1488,7 +1532,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0071",
+      "id": "validation.0073",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -1505,7 +1549,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0072",
+      "id": "validation.0074",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -1527,7 +1571,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0073",
+      "id": "validation.0075",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -1549,7 +1593,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0074",
+      "id": "validation.0076",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -1571,7 +1615,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0075",
+      "id": "validation.0077",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -1593,7 +1637,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0076",
+      "id": "validation.0078",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -1615,7 +1659,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0077",
+      "id": "validation.0079",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -1637,7 +1681,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0078",
+      "id": "validation.0080",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -1659,7 +1703,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0079",
+      "id": "validation.0081",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -1681,7 +1725,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0080",
+      "id": "validation.0082",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -1703,7 +1747,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0081",
+      "id": "validation.0083",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -1725,7 +1769,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0082",
+      "id": "validation.0084",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -1747,7 +1791,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0083",
+      "id": "validation.0085",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -1769,7 +1813,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0084",
+      "id": "validation.0086",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -1791,7 +1835,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0085",
+      "id": "validation.0087",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -1813,7 +1857,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0086",
+      "id": "validation.0088",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -1835,7 +1879,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0087",
+      "id": "validation.0089",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -1857,7 +1901,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0088",
+      "id": "validation.0090",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -1879,7 +1923,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0089",
+      "id": "validation.0091",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -1901,7 +1945,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0090",
+      "id": "validation.0092",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -1918,7 +1962,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0091",
+      "id": "validation.0093",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -1940,7 +1984,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0092",
+      "id": "validation.0094",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -1962,7 +2006,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0093",
+      "id": "validation.0095",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -1979,7 +2023,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0094",
+      "id": "validation.0096",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -2001,7 +2045,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0095",
+      "id": "validation.0097",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -2018,7 +2062,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0096",
+      "id": "validation.0098",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -2035,7 +2079,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0097",
+      "id": "validation.0099",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -2052,7 +2096,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0098",
+      "id": "validation.0100",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -2074,7 +2118,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0099",
+      "id": "validation.0101",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -2096,7 +2140,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0100",
+      "id": "validation.0102",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -2118,7 +2162,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0101",
+      "id": "validation.0103",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -2140,7 +2184,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0102",
+      "id": "validation.0104",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -2162,7 +2206,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0103",
+      "id": "validation.0105",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -2184,7 +2228,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0104",
+      "id": "validation.0106",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -2206,7 +2250,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0105",
+      "id": "validation.0107",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -2228,7 +2272,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0106",
+      "id": "validation.0108",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -2250,7 +2294,73 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0107",
+      "id": "validation.0109",
+      "checkId": "artifact.digest",
+      "stage": "artifact",
+      "severity": "error",
+      "status": "pass",
+      "scopeId": "fixture.two-modules",
+      "entityId": null,
+      "location": {
+        "roomId": null,
+        "x": null,
+        "y": null,
+        "path": "lobby/tilesets/props-authored-everyday-bright.png"
+      },
+      "message": "Artifact length and SHA-256 were computed from exact bytes",
+      "evidence": {
+        "role": "tileset",
+        "sha256": "be57b103d95fd1e8f4e415f7deb65dddd7eee20e8f4a07911928c1e16dfe843a",
+        "byteLength": 4478
+      },
+      "exemptionId": null
+    },
+    {
+      "id": "validation.0110",
+      "checkId": "artifact.digest",
+      "stage": "artifact",
+      "severity": "error",
+      "status": "pass",
+      "scopeId": "fixture.two-modules",
+      "entityId": null,
+      "location": {
+        "roomId": null,
+        "x": null,
+        "y": null,
+        "path": "lobby/tilesets/props-authored-everyday-food.png"
+      },
+      "message": "Artifact length and SHA-256 were computed from exact bytes",
+      "evidence": {
+        "role": "tileset",
+        "sha256": "f9e93c1b131f1e9b5fffa3ce1728b7445b8f97a4fbb660ac97a5f4898e50a3fe",
+        "byteLength": 1115
+      },
+      "exemptionId": null
+    },
+    {
+      "id": "validation.0111",
+      "checkId": "artifact.digest",
+      "stage": "artifact",
+      "severity": "error",
+      "status": "pass",
+      "scopeId": "fixture.two-modules",
+      "entityId": null,
+      "location": {
+        "roomId": null,
+        "x": null,
+        "y": null,
+        "path": "lobby/tilesets/props-authored-everyday-home.png"
+      },
+      "message": "Artifact length and SHA-256 were computed from exact bytes",
+      "evidence": {
+        "role": "tileset",
+        "sha256": "d42718e78ca060b8bb3b9b515c7110c09eeb47d118f1228ae821029b2f260373",
+        "byteLength": 6960
+      },
+      "exemptionId": null
+    },
+    {
+      "id": "validation.0112",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -2272,7 +2382,29 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0108",
+      "id": "validation.0113",
+      "checkId": "artifact.digest",
+      "stage": "artifact",
+      "severity": "error",
+      "status": "pass",
+      "scopeId": "fixture.two-modules",
+      "entityId": null,
+      "location": {
+        "roomId": null,
+        "x": null,
+        "y": null,
+        "path": "lobby/tilesets/props-authored-market-stalls.png"
+      },
+      "message": "Artifact length and SHA-256 were computed from exact bytes",
+      "evidence": {
+        "role": "tileset",
+        "sha256": "f9ea4f21a4a4f8ef2f72670bb2de6bbdca0d74f019dc3cb8276fa90b447b8059",
+        "byteLength": 2072
+      },
+      "exemptionId": null
+    },
+    {
+      "id": "validation.0114",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -2294,7 +2426,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0109",
+      "id": "validation.0115",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -2316,7 +2448,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0110",
+      "id": "validation.0116",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -2338,7 +2470,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0111",
+      "id": "validation.0117",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -2360,7 +2492,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0112",
+      "id": "validation.0118",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -2382,7 +2514,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0113",
+      "id": "validation.0119",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -2404,7 +2536,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0114",
+      "id": "validation.0120",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -2426,7 +2558,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0115",
+      "id": "validation.0121",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -2448,7 +2580,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0116",
+      "id": "validation.0122",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -2470,7 +2602,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0117",
+      "id": "validation.0123",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -2492,7 +2624,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0118",
+      "id": "validation.0124",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -2509,7 +2641,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0119",
+      "id": "validation.0125",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -2531,7 +2663,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0120",
+      "id": "validation.0126",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -2553,7 +2685,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0121",
+      "id": "validation.0127",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -2575,7 +2707,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0122",
+      "id": "validation.0128",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -2597,7 +2729,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0123",
+      "id": "validation.0129",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -2619,7 +2751,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0124",
+      "id": "validation.0130",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -2641,7 +2773,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0125",
+      "id": "validation.0131",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -2663,7 +2795,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0126",
+      "id": "validation.0132",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -2685,7 +2817,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0127",
+      "id": "validation.0133",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -2707,7 +2839,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0128",
+      "id": "validation.0134",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -2729,7 +2861,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0129",
+      "id": "validation.0135",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -2751,7 +2883,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0130",
+      "id": "validation.0136",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -2773,7 +2905,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0131",
+      "id": "validation.0137",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -2795,7 +2927,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0132",
+      "id": "validation.0138",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -2817,7 +2949,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0133",
+      "id": "validation.0139",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -2839,7 +2971,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0134",
+      "id": "validation.0140",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -2861,7 +2993,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0135",
+      "id": "validation.0141",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -2883,7 +3015,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0136",
+      "id": "validation.0142",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -2905,7 +3037,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0137",
+      "id": "validation.0143",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -2927,7 +3059,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0138",
+      "id": "validation.0144",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -2949,7 +3081,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0139",
+      "id": "validation.0145",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -2971,7 +3103,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0140",
+      "id": "validation.0146",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -2993,7 +3125,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0141",
+      "id": "validation.0147",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -3015,7 +3147,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0142",
+      "id": "validation.0148",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -3037,7 +3169,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0143",
+      "id": "validation.0149",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -3059,7 +3191,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0144",
+      "id": "validation.0150",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -3081,7 +3213,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0145",
+      "id": "validation.0151",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -3103,7 +3235,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0146",
+      "id": "validation.0152",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -3125,7 +3257,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0147",
+      "id": "validation.0153",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -3147,7 +3279,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0148",
+      "id": "validation.0154",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -3169,7 +3301,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0149",
+      "id": "validation.0155",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -3191,7 +3323,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0150",
+      "id": "validation.0156",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -3213,7 +3345,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0151",
+      "id": "validation.0157",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -3235,7 +3367,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0152",
+      "id": "validation.0158",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -3257,7 +3389,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0153",
+      "id": "validation.0159",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -3279,7 +3411,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0154",
+      "id": "validation.0160",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -3301,7 +3433,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0155",
+      "id": "validation.0161",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -3323,7 +3455,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0156",
+      "id": "validation.0162",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -3345,7 +3477,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0157",
+      "id": "validation.0163",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -3367,7 +3499,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0158",
+      "id": "validation.0164",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -3389,7 +3521,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0159",
+      "id": "validation.0165",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -3411,7 +3543,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0160",
+      "id": "validation.0166",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -3433,7 +3565,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0161",
+      "id": "validation.0167",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -3455,7 +3587,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0162",
+      "id": "validation.0168",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -3477,7 +3609,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0163",
+      "id": "validation.0169",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -3499,7 +3631,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0164",
+      "id": "validation.0170",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -3521,7 +3653,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0165",
+      "id": "validation.0171",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -3543,7 +3675,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0166",
+      "id": "validation.0172",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -3565,7 +3697,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0167",
+      "id": "validation.0173",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -3587,7 +3719,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0168",
+      "id": "validation.0174",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -3609,7 +3741,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0169",
+      "id": "validation.0175",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -3631,7 +3763,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0170",
+      "id": "validation.0176",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -3653,7 +3785,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0171",
+      "id": "validation.0177",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -3675,7 +3807,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0172",
+      "id": "validation.0178",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -3697,7 +3829,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0173",
+      "id": "validation.0179",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -3714,7 +3846,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0174",
+      "id": "validation.0180",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -3736,7 +3868,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0175",
+      "id": "validation.0181",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -3758,7 +3890,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0176",
+      "id": "validation.0182",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -3780,7 +3912,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0177",
+      "id": "validation.0183",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -3802,7 +3934,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0178",
+      "id": "validation.0184",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -3824,7 +3956,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0179",
+      "id": "validation.0185",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -3846,7 +3978,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0180",
+      "id": "validation.0186",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -3868,7 +4000,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0181",
+      "id": "validation.0187",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -3890,7 +4022,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0182",
+      "id": "validation.0188",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -3912,7 +4044,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0183",
+      "id": "validation.0189",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -3934,7 +4066,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0184",
+      "id": "validation.0190",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -3956,7 +4088,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0185",
+      "id": "validation.0191",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -3978,7 +4110,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0186",
+      "id": "validation.0192",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -4000,7 +4132,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0187",
+      "id": "validation.0193",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -4022,7 +4154,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0188",
+      "id": "validation.0194",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -4044,7 +4176,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0189",
+      "id": "validation.0195",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -4066,7 +4198,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0190",
+      "id": "validation.0196",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -4088,7 +4220,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0191",
+      "id": "validation.0197",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -4110,7 +4242,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0192",
+      "id": "validation.0198",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -4132,7 +4264,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0193",
+      "id": "validation.0199",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -4154,7 +4286,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0194",
+      "id": "validation.0200",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -4176,7 +4308,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0195",
+      "id": "validation.0201",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -4198,7 +4330,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0196",
+      "id": "validation.0202",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -4220,7 +4352,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0197",
+      "id": "validation.0203",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -4242,7 +4374,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0198",
+      "id": "validation.0204",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -4264,7 +4396,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0199",
+      "id": "validation.0205",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -4286,7 +4418,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0200",
+      "id": "validation.0206",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -4308,7 +4440,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0201",
+      "id": "validation.0207",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -4330,7 +4462,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0202",
+      "id": "validation.0208",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -4352,7 +4484,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0203",
+      "id": "validation.0209",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -4374,7 +4506,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0204",
+      "id": "validation.0210",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -4396,7 +4528,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0205",
+      "id": "validation.0211",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -4418,7 +4550,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0206",
+      "id": "validation.0212",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -4440,7 +4572,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0207",
+      "id": "validation.0213",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -4462,7 +4594,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0208",
+      "id": "validation.0214",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -4484,7 +4616,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0209",
+      "id": "validation.0215",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -4506,7 +4638,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0210",
+      "id": "validation.0216",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -4528,7 +4660,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0211",
+      "id": "validation.0217",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -4550,7 +4682,73 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0212",
+      "id": "validation.0218",
+      "checkId": "artifact.digest",
+      "stage": "artifact",
+      "severity": "error",
+      "status": "pass",
+      "scopeId": "fixture.two-modules",
+      "entityId": null,
+      "location": {
+        "roomId": null,
+        "x": null,
+        "y": null,
+        "path": "modules/tilesets/props-authored-everyday-bright.png"
+      },
+      "message": "Artifact length and SHA-256 were computed from exact bytes",
+      "evidence": {
+        "role": "tileset",
+        "sha256": "be57b103d95fd1e8f4e415f7deb65dddd7eee20e8f4a07911928c1e16dfe843a",
+        "byteLength": 4478
+      },
+      "exemptionId": null
+    },
+    {
+      "id": "validation.0219",
+      "checkId": "artifact.digest",
+      "stage": "artifact",
+      "severity": "error",
+      "status": "pass",
+      "scopeId": "fixture.two-modules",
+      "entityId": null,
+      "location": {
+        "roomId": null,
+        "x": null,
+        "y": null,
+        "path": "modules/tilesets/props-authored-everyday-food.png"
+      },
+      "message": "Artifact length and SHA-256 were computed from exact bytes",
+      "evidence": {
+        "role": "tileset",
+        "sha256": "f9e93c1b131f1e9b5fffa3ce1728b7445b8f97a4fbb660ac97a5f4898e50a3fe",
+        "byteLength": 1115
+      },
+      "exemptionId": null
+    },
+    {
+      "id": "validation.0220",
+      "checkId": "artifact.digest",
+      "stage": "artifact",
+      "severity": "error",
+      "status": "pass",
+      "scopeId": "fixture.two-modules",
+      "entityId": null,
+      "location": {
+        "roomId": null,
+        "x": null,
+        "y": null,
+        "path": "modules/tilesets/props-authored-everyday-home.png"
+      },
+      "message": "Artifact length and SHA-256 were computed from exact bytes",
+      "evidence": {
+        "role": "tileset",
+        "sha256": "d42718e78ca060b8bb3b9b515c7110c09eeb47d118f1228ae821029b2f260373",
+        "byteLength": 6960
+      },
+      "exemptionId": null
+    },
+    {
+      "id": "validation.0221",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -4572,7 +4770,29 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0213",
+      "id": "validation.0222",
+      "checkId": "artifact.digest",
+      "stage": "artifact",
+      "severity": "error",
+      "status": "pass",
+      "scopeId": "fixture.two-modules",
+      "entityId": null,
+      "location": {
+        "roomId": null,
+        "x": null,
+        "y": null,
+        "path": "modules/tilesets/props-authored-market-stalls.png"
+      },
+      "message": "Artifact length and SHA-256 were computed from exact bytes",
+      "evidence": {
+        "role": "tileset",
+        "sha256": "f9ea4f21a4a4f8ef2f72670bb2de6bbdca0d74f019dc3cb8276fa90b447b8059",
+        "byteLength": 2072
+      },
+      "exemptionId": null
+    },
+    {
+      "id": "validation.0223",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -4594,7 +4814,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0214",
+      "id": "validation.0224",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -4616,7 +4836,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0215",
+      "id": "validation.0225",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -4638,7 +4858,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0216",
+      "id": "validation.0226",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -4660,7 +4880,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0217",
+      "id": "validation.0227",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -4682,7 +4902,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0218",
+      "id": "validation.0228",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -4704,7 +4924,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0219",
+      "id": "validation.0229",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -4726,7 +4946,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0220",
+      "id": "validation.0230",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -4748,7 +4968,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0221",
+      "id": "validation.0231",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -4770,7 +4990,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0222",
+      "id": "validation.0232",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -4792,7 +5012,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0223",
+      "id": "validation.0233",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -4814,7 +5034,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0224",
+      "id": "validation.0234",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -4836,7 +5056,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0225",
+      "id": "validation.0235",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -4858,7 +5078,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0226",
+      "id": "validation.0236",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -4880,7 +5100,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0227",
+      "id": "validation.0237",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -4902,7 +5122,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0228",
+      "id": "validation.0238",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -4924,7 +5144,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0229",
+      "id": "validation.0239",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -4946,7 +5166,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0230",
+      "id": "validation.0240",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -4968,7 +5188,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0231",
+      "id": "validation.0241",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -4990,7 +5210,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0232",
+      "id": "validation.0242",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -5012,7 +5232,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0233",
+      "id": "validation.0243",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -5034,7 +5254,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0234",
+      "id": "validation.0244",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -5056,7 +5276,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0235",
+      "id": "validation.0245",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -5078,7 +5298,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0236",
+      "id": "validation.0246",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -5100,7 +5320,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0237",
+      "id": "validation.0247",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -5122,7 +5342,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0238",
+      "id": "validation.0248",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -5144,7 +5364,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0239",
+      "id": "validation.0249",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -5166,7 +5386,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0240",
+      "id": "validation.0250",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -5188,7 +5408,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0241",
+      "id": "validation.0251",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -5210,7 +5430,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0242",
+      "id": "validation.0252",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -5232,7 +5452,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0243",
+      "id": "validation.0253",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -5254,7 +5474,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0244",
+      "id": "validation.0254",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -5276,7 +5496,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0245",
+      "id": "validation.0255",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -5298,7 +5518,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0246",
+      "id": "validation.0256",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -5320,7 +5540,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0247",
+      "id": "validation.0257",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -5342,7 +5562,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0248",
+      "id": "validation.0258",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -5364,7 +5584,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0249",
+      "id": "validation.0259",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -5386,7 +5606,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0250",
+      "id": "validation.0260",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -5408,7 +5628,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0251",
+      "id": "validation.0261",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -5430,7 +5650,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0252",
+      "id": "validation.0262",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -5452,7 +5672,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0253",
+      "id": "validation.0263",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -5474,7 +5694,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0254",
+      "id": "validation.0264",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -5496,7 +5716,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0255",
+      "id": "validation.0265",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -5518,7 +5738,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0256",
+      "id": "validation.0266",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -5540,7 +5760,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0257",
+      "id": "validation.0267",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -5562,7 +5782,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0258",
+      "id": "validation.0268",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -5584,7 +5804,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0259",
+      "id": "validation.0269",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -5606,7 +5826,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0260",
+      "id": "validation.0270",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -5628,7 +5848,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0261",
+      "id": "validation.0271",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -5650,7 +5870,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0262",
+      "id": "validation.0272",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -5672,7 +5892,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0263",
+      "id": "validation.0273",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -5694,7 +5914,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0264",
+      "id": "validation.0274",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -5716,7 +5936,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0265",
+      "id": "validation.0275",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -5738,7 +5958,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0266",
+      "id": "validation.0276",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -5760,7 +5980,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0267",
+      "id": "validation.0277",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -5782,7 +6002,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0268",
+      "id": "validation.0278",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -5804,7 +6024,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0269",
+      "id": "validation.0279",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -5826,7 +6046,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0270",
+      "id": "validation.0280",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -5848,7 +6068,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0271",
+      "id": "validation.0281",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -5870,7 +6090,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0272",
+      "id": "validation.0282",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -5892,7 +6112,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0273",
+      "id": "validation.0283",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -5914,7 +6134,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0274",
+      "id": "validation.0284",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -5936,7 +6156,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0275",
+      "id": "validation.0285",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -5958,7 +6178,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0276",
+      "id": "validation.0286",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -5980,7 +6200,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0277",
+      "id": "validation.0287",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -6002,7 +6222,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0278",
+      "id": "validation.0288",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -6024,7 +6244,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0279",
+      "id": "validation.0289",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -6046,7 +6266,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0280",
+      "id": "validation.0290",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -6068,7 +6288,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0281",
+      "id": "validation.0291",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -6090,7 +6310,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0282",
+      "id": "validation.0292",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -6112,7 +6332,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0283",
+      "id": "validation.0293",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -6134,7 +6354,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0284",
+      "id": "validation.0294",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -6156,7 +6376,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0285",
+      "id": "validation.0295",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -6178,7 +6398,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0286",
+      "id": "validation.0296",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -6200,7 +6420,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0287",
+      "id": "validation.0297",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -6224,7 +6444,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0288",
+      "id": "validation.0298",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -6248,7 +6468,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0289",
+      "id": "validation.0299",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -6272,7 +6492,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0290",
+      "id": "validation.0300",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -6293,7 +6513,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0291",
+      "id": "validation.0301",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -6317,7 +6537,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0292",
+      "id": "validation.0302",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -6341,7 +6561,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0293",
+      "id": "validation.0303",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -6365,7 +6585,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0294",
+      "id": "validation.0304",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -6389,7 +6609,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0295",
+      "id": "validation.0305",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -6413,7 +6633,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0296",
+      "id": "validation.0306",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -6434,7 +6654,9 @@
           "lpc-desert-ruins",
           "lpc-flowers-plants-fungi-wood",
           "lpc-house-interior-and-decorations",
+          "lpc-market-stalls",
           "lpc-medieval-village-decorations",
+          "lpc-revised-everyday",
           "lpc-revised-upstream",
           "lpc-rocks",
           "lpc-roofs",
@@ -6446,6 +6668,8 @@
           "lpcr-roofing"
         ],
         "sourceModes": [
+          "catalog-proxy",
+          "catalog-proxy",
           "catalog-proxy",
           "catalog-proxy",
           "catalog-proxy",
@@ -6481,7 +6705,9 @@
           "credits/lpc-desert-ruins/lpc-desert-ruins/CREDITS-desert-ruins.txt",
           "credits/lpc-flowers-plants-fungi-wood/lpc-flowers-plants-fungi-wood/CREDITS-plants.txt",
           "credits/lpc-house-interior-and-decorations/LPC_house_interior/credits.txt",
+          "credits/lpc-market-stalls/CREDITS.txt",
           "credits/lpc-medieval-village-decorations/decoration_medieval/CREDITS-decorations-medieval.txt",
+          "credits/lpc-revised-everyday/CREDITS.txt",
           "credits/lpc-revised-upstream/Credits.txt",
           "credits/lpc-revised-upstream/Objects/Furniture/Beds/Credits.txt",
           "credits/lpc-revised-upstream/Objects/Furniture/Credits.txt",
@@ -6507,7 +6733,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0297",
+      "id": "validation.0307",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -6534,7 +6760,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0298",
+      "id": "validation.0308",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -6558,7 +6784,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0299",
+      "id": "validation.0309",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -6582,7 +6808,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0300",
+      "id": "validation.0310",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -6606,7 +6832,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0301",
+      "id": "validation.0311",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -6630,7 +6856,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0302",
+      "id": "validation.0312",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -6657,7 +6883,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0303",
+      "id": "validation.0313",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -6684,7 +6910,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0304",
+      "id": "validation.0314",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -6711,7 +6937,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0305",
+      "id": "validation.0315",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -6738,7 +6964,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0306",
+      "id": "validation.0316",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -6765,7 +6991,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0307",
+      "id": "validation.0317",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -6789,7 +7015,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0308",
+      "id": "validation.0318",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -6813,7 +7039,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0309",
+      "id": "validation.0319",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -6837,7 +7063,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0310",
+      "id": "validation.0320",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -6861,7 +7087,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0311",
+      "id": "validation.0321",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -6888,7 +7114,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0312",
+      "id": "validation.0322",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -6912,7 +7138,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0313",
+      "id": "validation.0323",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -6939,7 +7165,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0314",
+      "id": "validation.0324",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -6963,7 +7189,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0315",
+      "id": "validation.0325",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -6984,7 +7210,9 @@
           "lpc-desert-ruins",
           "lpc-flowers-plants-fungi-wood",
           "lpc-house-interior-and-decorations",
+          "lpc-market-stalls",
           "lpc-medieval-village-decorations",
+          "lpc-revised-everyday",
           "lpc-revised-upstream",
           "lpc-rocks",
           "lpc-roofs",
@@ -6996,6 +7224,8 @@
           "lpcr-roofing"
         ],
         "sourceModes": [
+          "catalog-proxy",
+          "catalog-proxy",
           "catalog-proxy",
           "catalog-proxy",
           "catalog-proxy",
@@ -7031,7 +7261,9 @@
           "credits/lpc-desert-ruins/lpc-desert-ruins/CREDITS-desert-ruins.txt",
           "credits/lpc-flowers-plants-fungi-wood/lpc-flowers-plants-fungi-wood/CREDITS-plants.txt",
           "credits/lpc-house-interior-and-decorations/LPC_house_interior/credits.txt",
+          "credits/lpc-market-stalls/CREDITS.txt",
           "credits/lpc-medieval-village-decorations/decoration_medieval/CREDITS-decorations-medieval.txt",
+          "credits/lpc-revised-everyday/CREDITS.txt",
           "credits/lpc-revised-upstream/Credits.txt",
           "credits/lpc-revised-upstream/Objects/Furniture/Beds/Credits.txt",
           "credits/lpc-revised-upstream/Objects/Furniture/Credits.txt",
@@ -7057,7 +7289,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0316",
+      "id": "validation.0326",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -7078,7 +7310,9 @@
           "lpc-desert-ruins",
           "lpc-flowers-plants-fungi-wood",
           "lpc-house-interior-and-decorations",
+          "lpc-market-stalls",
           "lpc-medieval-village-decorations",
+          "lpc-revised-everyday",
           "lpc-revised-upstream",
           "lpc-rocks",
           "lpc-roofs",
@@ -7090,6 +7324,8 @@
           "lpcr-roofing"
         ],
         "sourceModes": [
+          "catalog-proxy",
+          "catalog-proxy",
           "catalog-proxy",
           "catalog-proxy",
           "catalog-proxy",
@@ -7125,7 +7361,9 @@
           "credits/lpc-desert-ruins/lpc-desert-ruins/CREDITS-desert-ruins.txt",
           "credits/lpc-flowers-plants-fungi-wood/lpc-flowers-plants-fungi-wood/CREDITS-plants.txt",
           "credits/lpc-house-interior-and-decorations/LPC_house_interior/credits.txt",
+          "credits/lpc-market-stalls/CREDITS.txt",
           "credits/lpc-medieval-village-decorations/decoration_medieval/CREDITS-decorations-medieval.txt",
+          "credits/lpc-revised-everyday/CREDITS.txt",
           "credits/lpc-revised-upstream/Credits.txt",
           "credits/lpc-revised-upstream/Objects/Furniture/Beds/Credits.txt",
           "credits/lpc-revised-upstream/Objects/Furniture/Credits.txt",
@@ -7151,7 +7389,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0317",
+      "id": "validation.0327",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -7179,7 +7417,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0318",
+      "id": "validation.0328",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -7200,7 +7438,9 @@
           "lpc-desert-ruins",
           "lpc-flowers-plants-fungi-wood",
           "lpc-house-interior-and-decorations",
+          "lpc-market-stalls",
           "lpc-medieval-village-decorations",
+          "lpc-revised-everyday",
           "lpc-revised-upstream",
           "lpc-rocks",
           "lpc-roofs",
@@ -7212,6 +7452,8 @@
           "lpcr-roofing"
         ],
         "sourceModes": [
+          "catalog-proxy",
+          "catalog-proxy",
           "catalog-proxy",
           "catalog-proxy",
           "catalog-proxy",
@@ -7247,7 +7489,9 @@
           "credits/lpc-desert-ruins/lpc-desert-ruins/CREDITS-desert-ruins.txt",
           "credits/lpc-flowers-plants-fungi-wood/lpc-flowers-plants-fungi-wood/CREDITS-plants.txt",
           "credits/lpc-house-interior-and-decorations/LPC_house_interior/credits.txt",
+          "credits/lpc-market-stalls/CREDITS.txt",
           "credits/lpc-medieval-village-decorations/decoration_medieval/CREDITS-decorations-medieval.txt",
+          "credits/lpc-revised-everyday/CREDITS.txt",
           "credits/lpc-revised-upstream/Credits.txt",
           "credits/lpc-revised-upstream/Objects/Furniture/Beds/Credits.txt",
           "credits/lpc-revised-upstream/Objects/Furniture/Credits.txt",
@@ -7273,7 +7517,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0319",
+      "id": "validation.0329",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -7294,7 +7538,9 @@
           "lpc-desert-ruins",
           "lpc-flowers-plants-fungi-wood",
           "lpc-house-interior-and-decorations",
+          "lpc-market-stalls",
           "lpc-medieval-village-decorations",
+          "lpc-revised-everyday",
           "lpc-revised-upstream",
           "lpc-rocks",
           "lpc-roofs",
@@ -7306,6 +7552,8 @@
           "lpcr-roofing"
         ],
         "sourceModes": [
+          "catalog-proxy",
+          "catalog-proxy",
           "catalog-proxy",
           "catalog-proxy",
           "catalog-proxy",
@@ -7341,7 +7589,9 @@
           "credits/lpc-desert-ruins/lpc-desert-ruins/CREDITS-desert-ruins.txt",
           "credits/lpc-flowers-plants-fungi-wood/lpc-flowers-plants-fungi-wood/CREDITS-plants.txt",
           "credits/lpc-house-interior-and-decorations/LPC_house_interior/credits.txt",
+          "credits/lpc-market-stalls/CREDITS.txt",
           "credits/lpc-medieval-village-decorations/decoration_medieval/CREDITS-decorations-medieval.txt",
+          "credits/lpc-revised-everyday/CREDITS.txt",
           "credits/lpc-revised-upstream/Credits.txt",
           "credits/lpc-revised-upstream/Objects/Furniture/Beds/Credits.txt",
           "credits/lpc-revised-upstream/Objects/Furniture/Credits.txt",
@@ -7367,7 +7617,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0320",
+      "id": "validation.0330",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -7388,7 +7638,9 @@
           "lpc-desert-ruins",
           "lpc-flowers-plants-fungi-wood",
           "lpc-house-interior-and-decorations",
+          "lpc-market-stalls",
           "lpc-medieval-village-decorations",
+          "lpc-revised-everyday",
           "lpc-revised-upstream",
           "lpc-rocks",
           "lpc-roofs",
@@ -7400,6 +7652,8 @@
           "lpcr-roofing"
         ],
         "sourceModes": [
+          "catalog-proxy",
+          "catalog-proxy",
           "catalog-proxy",
           "catalog-proxy",
           "catalog-proxy",
@@ -7435,7 +7689,9 @@
           "credits/lpc-desert-ruins/lpc-desert-ruins/CREDITS-desert-ruins.txt",
           "credits/lpc-flowers-plants-fungi-wood/lpc-flowers-plants-fungi-wood/CREDITS-plants.txt",
           "credits/lpc-house-interior-and-decorations/LPC_house_interior/credits.txt",
+          "credits/lpc-market-stalls/CREDITS.txt",
           "credits/lpc-medieval-village-decorations/decoration_medieval/CREDITS-decorations-medieval.txt",
+          "credits/lpc-revised-everyday/CREDITS.txt",
           "credits/lpc-revised-upstream/Credits.txt",
           "credits/lpc-revised-upstream/Objects/Furniture/Beds/Credits.txt",
           "credits/lpc-revised-upstream/Objects/Furniture/Credits.txt",
@@ -7461,7 +7717,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0321",
+      "id": "validation.0331",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -7482,7 +7738,9 @@
           "lpc-desert-ruins",
           "lpc-flowers-plants-fungi-wood",
           "lpc-house-interior-and-decorations",
+          "lpc-market-stalls",
           "lpc-medieval-village-decorations",
+          "lpc-revised-everyday",
           "lpc-revised-upstream",
           "lpc-rocks",
           "lpc-roofs",
@@ -7494,6 +7752,8 @@
           "lpcr-roofing"
         ],
         "sourceModes": [
+          "catalog-proxy",
+          "catalog-proxy",
           "catalog-proxy",
           "catalog-proxy",
           "catalog-proxy",
@@ -7529,7 +7789,9 @@
           "credits/lpc-desert-ruins/lpc-desert-ruins/CREDITS-desert-ruins.txt",
           "credits/lpc-flowers-plants-fungi-wood/lpc-flowers-plants-fungi-wood/CREDITS-plants.txt",
           "credits/lpc-house-interior-and-decorations/LPC_house_interior/credits.txt",
+          "credits/lpc-market-stalls/CREDITS.txt",
           "credits/lpc-medieval-village-decorations/decoration_medieval/CREDITS-decorations-medieval.txt",
+          "credits/lpc-revised-everyday/CREDITS.txt",
           "credits/lpc-revised-upstream/Credits.txt",
           "credits/lpc-revised-upstream/Objects/Furniture/Beds/Credits.txt",
           "credits/lpc-revised-upstream/Objects/Furniture/Credits.txt",
@@ -7555,7 +7817,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0322",
+      "id": "validation.0332",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -7576,7 +7838,9 @@
           "lpc-desert-ruins",
           "lpc-flowers-plants-fungi-wood",
           "lpc-house-interior-and-decorations",
+          "lpc-market-stalls",
           "lpc-medieval-village-decorations",
+          "lpc-revised-everyday",
           "lpc-revised-upstream",
           "lpc-rocks",
           "lpc-roofs",
@@ -7588,6 +7852,8 @@
           "lpcr-roofing"
         ],
         "sourceModes": [
+          "catalog-proxy",
+          "catalog-proxy",
           "catalog-proxy",
           "catalog-proxy",
           "catalog-proxy",
@@ -7623,7 +7889,9 @@
           "credits/lpc-desert-ruins/lpc-desert-ruins/CREDITS-desert-ruins.txt",
           "credits/lpc-flowers-plants-fungi-wood/lpc-flowers-plants-fungi-wood/CREDITS-plants.txt",
           "credits/lpc-house-interior-and-decorations/LPC_house_interior/credits.txt",
+          "credits/lpc-market-stalls/CREDITS.txt",
           "credits/lpc-medieval-village-decorations/decoration_medieval/CREDITS-decorations-medieval.txt",
+          "credits/lpc-revised-everyday/CREDITS.txt",
           "credits/lpc-revised-upstream/Credits.txt",
           "credits/lpc-revised-upstream/Objects/Furniture/Beds/Credits.txt",
           "credits/lpc-revised-upstream/Objects/Furniture/Credits.txt",
@@ -7649,7 +7917,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0323",
+      "id": "validation.0333",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -7670,7 +7938,9 @@
           "lpc-desert-ruins",
           "lpc-flowers-plants-fungi-wood",
           "lpc-house-interior-and-decorations",
+          "lpc-market-stalls",
           "lpc-medieval-village-decorations",
+          "lpc-revised-everyday",
           "lpc-revised-upstream",
           "lpc-rocks",
           "lpc-roofs",
@@ -7682,6 +7952,8 @@
           "lpcr-roofing"
         ],
         "sourceModes": [
+          "catalog-proxy",
+          "catalog-proxy",
           "catalog-proxy",
           "catalog-proxy",
           "catalog-proxy",
@@ -7717,7 +7989,9 @@
           "credits/lpc-desert-ruins/lpc-desert-ruins/CREDITS-desert-ruins.txt",
           "credits/lpc-flowers-plants-fungi-wood/lpc-flowers-plants-fungi-wood/CREDITS-plants.txt",
           "credits/lpc-house-interior-and-decorations/LPC_house_interior/credits.txt",
+          "credits/lpc-market-stalls/CREDITS.txt",
           "credits/lpc-medieval-village-decorations/decoration_medieval/CREDITS-decorations-medieval.txt",
+          "credits/lpc-revised-everyday/CREDITS.txt",
           "credits/lpc-revised-upstream/Credits.txt",
           "credits/lpc-revised-upstream/Objects/Furniture/Beds/Credits.txt",
           "credits/lpc-revised-upstream/Objects/Furniture/Credits.txt",
@@ -7743,7 +8017,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0324",
+      "id": "validation.0334",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -7764,7 +8038,9 @@
           "lpc-desert-ruins",
           "lpc-flowers-plants-fungi-wood",
           "lpc-house-interior-and-decorations",
+          "lpc-market-stalls",
           "lpc-medieval-village-decorations",
+          "lpc-revised-everyday",
           "lpc-revised-upstream",
           "lpc-rocks",
           "lpc-roofs",
@@ -7776,6 +8052,8 @@
           "lpcr-roofing"
         ],
         "sourceModes": [
+          "catalog-proxy",
+          "catalog-proxy",
           "catalog-proxy",
           "catalog-proxy",
           "catalog-proxy",
@@ -7811,7 +8089,9 @@
           "credits/lpc-desert-ruins/lpc-desert-ruins/CREDITS-desert-ruins.txt",
           "credits/lpc-flowers-plants-fungi-wood/lpc-flowers-plants-fungi-wood/CREDITS-plants.txt",
           "credits/lpc-house-interior-and-decorations/LPC_house_interior/credits.txt",
+          "credits/lpc-market-stalls/CREDITS.txt",
           "credits/lpc-medieval-village-decorations/decoration_medieval/CREDITS-decorations-medieval.txt",
+          "credits/lpc-revised-everyday/CREDITS.txt",
           "credits/lpc-revised-upstream/Credits.txt",
           "credits/lpc-revised-upstream/Objects/Furniture/Beds/Credits.txt",
           "credits/lpc-revised-upstream/Objects/Furniture/Credits.txt",
@@ -7837,7 +8117,307 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0325",
+      "id": "validation.0335",
+      "checkId": "attribution.proxy-target-closure",
+      "stage": "artifact",
+      "severity": "error",
+      "status": "pass",
+      "scopeId": "pack.props-authored-everyday-bright",
+      "entityId": null,
+      "location": { "roomId": null, "x": null, "y": null, "path": null },
+      "message": "Dependency has exact runtime and catalog-proxy target closure",
+      "evidence": {
+        "registeredPackName": "props-authored-everyday-bright",
+        "catalogEntryIds": [
+          "lpc-beach-desert",
+          "lpc-city-inside",
+          "lpc-city-outside",
+          "lpc-composed",
+          "lpc-conifers",
+          "lpc-containers",
+          "lpc-desert-ruins",
+          "lpc-flowers-plants-fungi-wood",
+          "lpc-house-interior-and-decorations",
+          "lpc-market-stalls",
+          "lpc-medieval-village-decorations",
+          "lpc-revised-everyday",
+          "lpc-revised-upstream",
+          "lpc-rocks",
+          "lpc-roofs",
+          "lpc-signposts-graves",
+          "lpc-trees",
+          "lpc-victorian-buildings",
+          "lpc-walls",
+          "lpc-windows-doors",
+          "lpcr-roofing"
+        ],
+        "sourceModes": [
+          "catalog-proxy",
+          "catalog-proxy",
+          "catalog-proxy",
+          "catalog-proxy",
+          "catalog-proxy",
+          "catalog-proxy",
+          "catalog-proxy",
+          "catalog-proxy",
+          "catalog-proxy",
+          "catalog-proxy",
+          "catalog-proxy",
+          "catalog-proxy",
+          "catalog-proxy",
+          "catalog-proxy",
+          "catalog-proxy",
+          "catalog-proxy",
+          "catalog-proxy",
+          "catalog-proxy",
+          "catalog-proxy",
+          "catalog-proxy",
+          "catalog-proxy"
+        ],
+        "electedLicenseIds": ["CC-BY-SA-3.0", "CC-BY-SA-4.0", "OGA-BY-3.0"],
+        "emittedArtifactPaths": [
+          "lobby/tilesets/props-authored-everyday-bright.png",
+          "modules/tilesets/props-authored-everyday-bright.png"
+        ],
+        "attributionPaths": [
+          "ATTRIBUTION.md",
+          "credits/lpc-beach-desert/lpc-beach-desert/CREDITS-beach-desert.txt",
+          "credits/lpc-city-inside/LPC_city_inside/credits.txt",
+          "credits/lpc-city-outside/LPC_city_outside/credits.txt",
+          "credits/lpc-conifers/lpc-conifers/CREDITS-conifers.txt",
+          "credits/lpc-containers/container-v4_1/CREDITS-container.txt",
+          "credits/lpc-desert-ruins/lpc-desert-ruins/CREDITS-desert-ruins.txt",
+          "credits/lpc-flowers-plants-fungi-wood/lpc-flowers-plants-fungi-wood/CREDITS-plants.txt",
+          "credits/lpc-house-interior-and-decorations/LPC_house_interior/credits.txt",
+          "credits/lpc-market-stalls/CREDITS.txt",
+          "credits/lpc-medieval-village-decorations/decoration_medieval/CREDITS-decorations-medieval.txt",
+          "credits/lpc-revised-everyday/CREDITS.txt",
+          "credits/lpc-revised-upstream/Credits.txt",
+          "credits/lpc-revised-upstream/Objects/Furniture/Beds/Credits.txt",
+          "credits/lpc-revised-upstream/Objects/Furniture/Credits.txt",
+          "credits/lpc-revised-upstream/Objects/Furniture/Rugs/Credits.txt",
+          "credits/lpc-revised-upstream/Objects/Furniture/Seating/Credits.txt",
+          "credits/lpc-revised-upstream/Objects/Furniture/Sewing & Weaving/Credits.txt",
+          "credits/lpc-revised-upstream/Objects/Furniture/Smithing/Credits.txt",
+          "credits/lpc-revised-upstream/Objects/Small Items/Credits.txt",
+          "credits/lpc-revised-upstream/Objects/Small Items/Ores & Ingots/Credits.txt",
+          "credits/lpc-revised-upstream/Objects/Wall Items/Credits.txt",
+          "credits/lpc-rocks/rocks/CREDITS-rocks.txt",
+          "credits/lpc-roofs/lpc-roofs-v2/CREDITS-roofs.txt",
+          "credits/lpc-signposts-graves/SOURCE.txt",
+          "credits/lpc-trees/lpc-trees/CREDITS-trees.txt",
+          "credits/lpc-victorian-buildings/lpc-victorian-buildings/CREDITS-victorian.txt",
+          "credits/lpc-walls/lpc-walls/CREDITS-walls.txt",
+          "credits/lpc-windows-doors/SOURCE.txt",
+          "credits/lpc-windows-doors/lpc-windows-doors-v2/CREDITS-windows-doors.txt",
+          "credits/lpcr-roofing/CREDITS-lpcr-roofing.txt"
+        ],
+        "missing": []
+      },
+      "exemptionId": null
+    },
+    {
+      "id": "validation.0336",
+      "checkId": "attribution.proxy-target-closure",
+      "stage": "artifact",
+      "severity": "error",
+      "status": "pass",
+      "scopeId": "pack.props-authored-everyday-food",
+      "entityId": null,
+      "location": { "roomId": null, "x": null, "y": null, "path": null },
+      "message": "Dependency has exact runtime and catalog-proxy target closure",
+      "evidence": {
+        "registeredPackName": "props-authored-everyday-food",
+        "catalogEntryIds": [
+          "lpc-beach-desert",
+          "lpc-city-inside",
+          "lpc-city-outside",
+          "lpc-composed",
+          "lpc-conifers",
+          "lpc-containers",
+          "lpc-desert-ruins",
+          "lpc-flowers-plants-fungi-wood",
+          "lpc-house-interior-and-decorations",
+          "lpc-market-stalls",
+          "lpc-medieval-village-decorations",
+          "lpc-revised-everyday",
+          "lpc-revised-upstream",
+          "lpc-rocks",
+          "lpc-roofs",
+          "lpc-signposts-graves",
+          "lpc-trees",
+          "lpc-victorian-buildings",
+          "lpc-walls",
+          "lpc-windows-doors",
+          "lpcr-roofing"
+        ],
+        "sourceModes": [
+          "catalog-proxy",
+          "catalog-proxy",
+          "catalog-proxy",
+          "catalog-proxy",
+          "catalog-proxy",
+          "catalog-proxy",
+          "catalog-proxy",
+          "catalog-proxy",
+          "catalog-proxy",
+          "catalog-proxy",
+          "catalog-proxy",
+          "catalog-proxy",
+          "catalog-proxy",
+          "catalog-proxy",
+          "catalog-proxy",
+          "catalog-proxy",
+          "catalog-proxy",
+          "catalog-proxy",
+          "catalog-proxy",
+          "catalog-proxy",
+          "catalog-proxy"
+        ],
+        "electedLicenseIds": ["CC-BY-SA-3.0", "CC-BY-SA-4.0", "OGA-BY-3.0"],
+        "emittedArtifactPaths": [
+          "lobby/tilesets/props-authored-everyday-food.png",
+          "modules/tilesets/props-authored-everyday-food.png"
+        ],
+        "attributionPaths": [
+          "ATTRIBUTION.md",
+          "credits/lpc-beach-desert/lpc-beach-desert/CREDITS-beach-desert.txt",
+          "credits/lpc-city-inside/LPC_city_inside/credits.txt",
+          "credits/lpc-city-outside/LPC_city_outside/credits.txt",
+          "credits/lpc-conifers/lpc-conifers/CREDITS-conifers.txt",
+          "credits/lpc-containers/container-v4_1/CREDITS-container.txt",
+          "credits/lpc-desert-ruins/lpc-desert-ruins/CREDITS-desert-ruins.txt",
+          "credits/lpc-flowers-plants-fungi-wood/lpc-flowers-plants-fungi-wood/CREDITS-plants.txt",
+          "credits/lpc-house-interior-and-decorations/LPC_house_interior/credits.txt",
+          "credits/lpc-market-stalls/CREDITS.txt",
+          "credits/lpc-medieval-village-decorations/decoration_medieval/CREDITS-decorations-medieval.txt",
+          "credits/lpc-revised-everyday/CREDITS.txt",
+          "credits/lpc-revised-upstream/Credits.txt",
+          "credits/lpc-revised-upstream/Objects/Furniture/Beds/Credits.txt",
+          "credits/lpc-revised-upstream/Objects/Furniture/Credits.txt",
+          "credits/lpc-revised-upstream/Objects/Furniture/Rugs/Credits.txt",
+          "credits/lpc-revised-upstream/Objects/Furniture/Seating/Credits.txt",
+          "credits/lpc-revised-upstream/Objects/Furniture/Sewing & Weaving/Credits.txt",
+          "credits/lpc-revised-upstream/Objects/Furniture/Smithing/Credits.txt",
+          "credits/lpc-revised-upstream/Objects/Small Items/Credits.txt",
+          "credits/lpc-revised-upstream/Objects/Small Items/Ores & Ingots/Credits.txt",
+          "credits/lpc-revised-upstream/Objects/Wall Items/Credits.txt",
+          "credits/lpc-rocks/rocks/CREDITS-rocks.txt",
+          "credits/lpc-roofs/lpc-roofs-v2/CREDITS-roofs.txt",
+          "credits/lpc-signposts-graves/SOURCE.txt",
+          "credits/lpc-trees/lpc-trees/CREDITS-trees.txt",
+          "credits/lpc-victorian-buildings/lpc-victorian-buildings/CREDITS-victorian.txt",
+          "credits/lpc-walls/lpc-walls/CREDITS-walls.txt",
+          "credits/lpc-windows-doors/SOURCE.txt",
+          "credits/lpc-windows-doors/lpc-windows-doors-v2/CREDITS-windows-doors.txt",
+          "credits/lpcr-roofing/CREDITS-lpcr-roofing.txt"
+        ],
+        "missing": []
+      },
+      "exemptionId": null
+    },
+    {
+      "id": "validation.0337",
+      "checkId": "attribution.proxy-target-closure",
+      "stage": "artifact",
+      "severity": "error",
+      "status": "pass",
+      "scopeId": "pack.props-authored-everyday-home",
+      "entityId": null,
+      "location": { "roomId": null, "x": null, "y": null, "path": null },
+      "message": "Dependency has exact runtime and catalog-proxy target closure",
+      "evidence": {
+        "registeredPackName": "props-authored-everyday-home",
+        "catalogEntryIds": [
+          "lpc-beach-desert",
+          "lpc-city-inside",
+          "lpc-city-outside",
+          "lpc-composed",
+          "lpc-conifers",
+          "lpc-containers",
+          "lpc-desert-ruins",
+          "lpc-flowers-plants-fungi-wood",
+          "lpc-house-interior-and-decorations",
+          "lpc-market-stalls",
+          "lpc-medieval-village-decorations",
+          "lpc-revised-everyday",
+          "lpc-revised-upstream",
+          "lpc-rocks",
+          "lpc-roofs",
+          "lpc-signposts-graves",
+          "lpc-trees",
+          "lpc-victorian-buildings",
+          "lpc-walls",
+          "lpc-windows-doors",
+          "lpcr-roofing"
+        ],
+        "sourceModes": [
+          "catalog-proxy",
+          "catalog-proxy",
+          "catalog-proxy",
+          "catalog-proxy",
+          "catalog-proxy",
+          "catalog-proxy",
+          "catalog-proxy",
+          "catalog-proxy",
+          "catalog-proxy",
+          "catalog-proxy",
+          "catalog-proxy",
+          "catalog-proxy",
+          "catalog-proxy",
+          "catalog-proxy",
+          "catalog-proxy",
+          "catalog-proxy",
+          "catalog-proxy",
+          "catalog-proxy",
+          "catalog-proxy",
+          "catalog-proxy",
+          "catalog-proxy"
+        ],
+        "electedLicenseIds": ["CC-BY-SA-3.0", "CC-BY-SA-4.0", "OGA-BY-3.0"],
+        "emittedArtifactPaths": [
+          "lobby/tilesets/props-authored-everyday-home.png",
+          "modules/tilesets/props-authored-everyday-home.png"
+        ],
+        "attributionPaths": [
+          "ATTRIBUTION.md",
+          "credits/lpc-beach-desert/lpc-beach-desert/CREDITS-beach-desert.txt",
+          "credits/lpc-city-inside/LPC_city_inside/credits.txt",
+          "credits/lpc-city-outside/LPC_city_outside/credits.txt",
+          "credits/lpc-conifers/lpc-conifers/CREDITS-conifers.txt",
+          "credits/lpc-containers/container-v4_1/CREDITS-container.txt",
+          "credits/lpc-desert-ruins/lpc-desert-ruins/CREDITS-desert-ruins.txt",
+          "credits/lpc-flowers-plants-fungi-wood/lpc-flowers-plants-fungi-wood/CREDITS-plants.txt",
+          "credits/lpc-house-interior-and-decorations/LPC_house_interior/credits.txt",
+          "credits/lpc-market-stalls/CREDITS.txt",
+          "credits/lpc-medieval-village-decorations/decoration_medieval/CREDITS-decorations-medieval.txt",
+          "credits/lpc-revised-everyday/CREDITS.txt",
+          "credits/lpc-revised-upstream/Credits.txt",
+          "credits/lpc-revised-upstream/Objects/Furniture/Beds/Credits.txt",
+          "credits/lpc-revised-upstream/Objects/Furniture/Credits.txt",
+          "credits/lpc-revised-upstream/Objects/Furniture/Rugs/Credits.txt",
+          "credits/lpc-revised-upstream/Objects/Furniture/Seating/Credits.txt",
+          "credits/lpc-revised-upstream/Objects/Furniture/Sewing & Weaving/Credits.txt",
+          "credits/lpc-revised-upstream/Objects/Furniture/Smithing/Credits.txt",
+          "credits/lpc-revised-upstream/Objects/Small Items/Credits.txt",
+          "credits/lpc-revised-upstream/Objects/Small Items/Ores & Ingots/Credits.txt",
+          "credits/lpc-revised-upstream/Objects/Wall Items/Credits.txt",
+          "credits/lpc-rocks/rocks/CREDITS-rocks.txt",
+          "credits/lpc-roofs/lpc-roofs-v2/CREDITS-roofs.txt",
+          "credits/lpc-signposts-graves/SOURCE.txt",
+          "credits/lpc-trees/lpc-trees/CREDITS-trees.txt",
+          "credits/lpc-victorian-buildings/lpc-victorian-buildings/CREDITS-victorian.txt",
+          "credits/lpc-walls/lpc-walls/CREDITS-walls.txt",
+          "credits/lpc-windows-doors/SOURCE.txt",
+          "credits/lpc-windows-doors/lpc-windows-doors-v2/CREDITS-windows-doors.txt",
+          "credits/lpcr-roofing/CREDITS-lpcr-roofing.txt"
+        ],
+        "missing": []
+      },
+      "exemptionId": null
+    },
+    {
+      "id": "validation.0338",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -7858,7 +8438,9 @@
           "lpc-desert-ruins",
           "lpc-flowers-plants-fungi-wood",
           "lpc-house-interior-and-decorations",
+          "lpc-market-stalls",
           "lpc-medieval-village-decorations",
+          "lpc-revised-everyday",
           "lpc-revised-upstream",
           "lpc-rocks",
           "lpc-roofs",
@@ -7870,6 +8452,8 @@
           "lpcr-roofing"
         ],
         "sourceModes": [
+          "catalog-proxy",
+          "catalog-proxy",
           "catalog-proxy",
           "catalog-proxy",
           "catalog-proxy",
@@ -7905,7 +8489,9 @@
           "credits/lpc-desert-ruins/lpc-desert-ruins/CREDITS-desert-ruins.txt",
           "credits/lpc-flowers-plants-fungi-wood/lpc-flowers-plants-fungi-wood/CREDITS-plants.txt",
           "credits/lpc-house-interior-and-decorations/LPC_house_interior/credits.txt",
+          "credits/lpc-market-stalls/CREDITS.txt",
           "credits/lpc-medieval-village-decorations/decoration_medieval/CREDITS-decorations-medieval.txt",
+          "credits/lpc-revised-everyday/CREDITS.txt",
           "credits/lpc-revised-upstream/Credits.txt",
           "credits/lpc-revised-upstream/Objects/Furniture/Beds/Credits.txt",
           "credits/lpc-revised-upstream/Objects/Furniture/Credits.txt",
@@ -7931,7 +8517,107 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0326",
+      "id": "validation.0339",
+      "checkId": "attribution.proxy-target-closure",
+      "stage": "artifact",
+      "severity": "error",
+      "status": "pass",
+      "scopeId": "pack.props-authored-market-stalls",
+      "entityId": null,
+      "location": { "roomId": null, "x": null, "y": null, "path": null },
+      "message": "Dependency has exact runtime and catalog-proxy target closure",
+      "evidence": {
+        "registeredPackName": "props-authored-market-stalls",
+        "catalogEntryIds": [
+          "lpc-beach-desert",
+          "lpc-city-inside",
+          "lpc-city-outside",
+          "lpc-composed",
+          "lpc-conifers",
+          "lpc-containers",
+          "lpc-desert-ruins",
+          "lpc-flowers-plants-fungi-wood",
+          "lpc-house-interior-and-decorations",
+          "lpc-market-stalls",
+          "lpc-medieval-village-decorations",
+          "lpc-revised-everyday",
+          "lpc-revised-upstream",
+          "lpc-rocks",
+          "lpc-roofs",
+          "lpc-signposts-graves",
+          "lpc-trees",
+          "lpc-victorian-buildings",
+          "lpc-walls",
+          "lpc-windows-doors",
+          "lpcr-roofing"
+        ],
+        "sourceModes": [
+          "catalog-proxy",
+          "catalog-proxy",
+          "catalog-proxy",
+          "catalog-proxy",
+          "catalog-proxy",
+          "catalog-proxy",
+          "catalog-proxy",
+          "catalog-proxy",
+          "catalog-proxy",
+          "catalog-proxy",
+          "catalog-proxy",
+          "catalog-proxy",
+          "catalog-proxy",
+          "catalog-proxy",
+          "catalog-proxy",
+          "catalog-proxy",
+          "catalog-proxy",
+          "catalog-proxy",
+          "catalog-proxy",
+          "catalog-proxy",
+          "catalog-proxy"
+        ],
+        "electedLicenseIds": ["CC-BY-SA-3.0", "CC-BY-SA-4.0", "OGA-BY-3.0"],
+        "emittedArtifactPaths": [
+          "lobby/tilesets/props-authored-market-stalls.png",
+          "modules/tilesets/props-authored-market-stalls.png"
+        ],
+        "attributionPaths": [
+          "ATTRIBUTION.md",
+          "credits/lpc-beach-desert/lpc-beach-desert/CREDITS-beach-desert.txt",
+          "credits/lpc-city-inside/LPC_city_inside/credits.txt",
+          "credits/lpc-city-outside/LPC_city_outside/credits.txt",
+          "credits/lpc-conifers/lpc-conifers/CREDITS-conifers.txt",
+          "credits/lpc-containers/container-v4_1/CREDITS-container.txt",
+          "credits/lpc-desert-ruins/lpc-desert-ruins/CREDITS-desert-ruins.txt",
+          "credits/lpc-flowers-plants-fungi-wood/lpc-flowers-plants-fungi-wood/CREDITS-plants.txt",
+          "credits/lpc-house-interior-and-decorations/LPC_house_interior/credits.txt",
+          "credits/lpc-market-stalls/CREDITS.txt",
+          "credits/lpc-medieval-village-decorations/decoration_medieval/CREDITS-decorations-medieval.txt",
+          "credits/lpc-revised-everyday/CREDITS.txt",
+          "credits/lpc-revised-upstream/Credits.txt",
+          "credits/lpc-revised-upstream/Objects/Furniture/Beds/Credits.txt",
+          "credits/lpc-revised-upstream/Objects/Furniture/Credits.txt",
+          "credits/lpc-revised-upstream/Objects/Furniture/Rugs/Credits.txt",
+          "credits/lpc-revised-upstream/Objects/Furniture/Seating/Credits.txt",
+          "credits/lpc-revised-upstream/Objects/Furniture/Sewing & Weaving/Credits.txt",
+          "credits/lpc-revised-upstream/Objects/Furniture/Smithing/Credits.txt",
+          "credits/lpc-revised-upstream/Objects/Small Items/Credits.txt",
+          "credits/lpc-revised-upstream/Objects/Small Items/Ores & Ingots/Credits.txt",
+          "credits/lpc-revised-upstream/Objects/Wall Items/Credits.txt",
+          "credits/lpc-rocks/rocks/CREDITS-rocks.txt",
+          "credits/lpc-roofs/lpc-roofs-v2/CREDITS-roofs.txt",
+          "credits/lpc-signposts-graves/SOURCE.txt",
+          "credits/lpc-trees/lpc-trees/CREDITS-trees.txt",
+          "credits/lpc-victorian-buildings/lpc-victorian-buildings/CREDITS-victorian.txt",
+          "credits/lpc-walls/lpc-walls/CREDITS-walls.txt",
+          "credits/lpc-windows-doors/SOURCE.txt",
+          "credits/lpc-windows-doors/lpc-windows-doors-v2/CREDITS-windows-doors.txt",
+          "credits/lpcr-roofing/CREDITS-lpcr-roofing.txt"
+        ],
+        "missing": []
+      },
+      "exemptionId": null
+    },
+    {
+      "id": "validation.0340",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -7952,7 +8638,9 @@
           "lpc-desert-ruins",
           "lpc-flowers-plants-fungi-wood",
           "lpc-house-interior-and-decorations",
+          "lpc-market-stalls",
           "lpc-medieval-village-decorations",
+          "lpc-revised-everyday",
           "lpc-revised-upstream",
           "lpc-rocks",
           "lpc-roofs",
@@ -7964,6 +8652,8 @@
           "lpcr-roofing"
         ],
         "sourceModes": [
+          "catalog-proxy",
+          "catalog-proxy",
           "catalog-proxy",
           "catalog-proxy",
           "catalog-proxy",
@@ -7999,7 +8689,9 @@
           "credits/lpc-desert-ruins/lpc-desert-ruins/CREDITS-desert-ruins.txt",
           "credits/lpc-flowers-plants-fungi-wood/lpc-flowers-plants-fungi-wood/CREDITS-plants.txt",
           "credits/lpc-house-interior-and-decorations/LPC_house_interior/credits.txt",
+          "credits/lpc-market-stalls/CREDITS.txt",
           "credits/lpc-medieval-village-decorations/decoration_medieval/CREDITS-decorations-medieval.txt",
+          "credits/lpc-revised-everyday/CREDITS.txt",
           "credits/lpc-revised-upstream/Credits.txt",
           "credits/lpc-revised-upstream/Objects/Furniture/Beds/Credits.txt",
           "credits/lpc-revised-upstream/Objects/Furniture/Credits.txt",
@@ -8025,7 +8717,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0327",
+      "id": "validation.0341",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -8046,7 +8738,9 @@
           "lpc-desert-ruins",
           "lpc-flowers-plants-fungi-wood",
           "lpc-house-interior-and-decorations",
+          "lpc-market-stalls",
           "lpc-medieval-village-decorations",
+          "lpc-revised-everyday",
           "lpc-revised-upstream",
           "lpc-rocks",
           "lpc-roofs",
@@ -8058,6 +8752,8 @@
           "lpcr-roofing"
         ],
         "sourceModes": [
+          "catalog-proxy",
+          "catalog-proxy",
           "catalog-proxy",
           "catalog-proxy",
           "catalog-proxy",
@@ -8093,7 +8789,9 @@
           "credits/lpc-desert-ruins/lpc-desert-ruins/CREDITS-desert-ruins.txt",
           "credits/lpc-flowers-plants-fungi-wood/lpc-flowers-plants-fungi-wood/CREDITS-plants.txt",
           "credits/lpc-house-interior-and-decorations/LPC_house_interior/credits.txt",
+          "credits/lpc-market-stalls/CREDITS.txt",
           "credits/lpc-medieval-village-decorations/decoration_medieval/CREDITS-decorations-medieval.txt",
+          "credits/lpc-revised-everyday/CREDITS.txt",
           "credits/lpc-revised-upstream/Credits.txt",
           "credits/lpc-revised-upstream/Objects/Furniture/Beds/Credits.txt",
           "credits/lpc-revised-upstream/Objects/Furniture/Credits.txt",
@@ -8119,7 +8817,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0328",
+      "id": "validation.0342",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -8140,7 +8838,9 @@
           "lpc-desert-ruins",
           "lpc-flowers-plants-fungi-wood",
           "lpc-house-interior-and-decorations",
+          "lpc-market-stalls",
           "lpc-medieval-village-decorations",
+          "lpc-revised-everyday",
           "lpc-revised-upstream",
           "lpc-rocks",
           "lpc-roofs",
@@ -8152,6 +8852,8 @@
           "lpcr-roofing"
         ],
         "sourceModes": [
+          "catalog-proxy",
+          "catalog-proxy",
           "catalog-proxy",
           "catalog-proxy",
           "catalog-proxy",
@@ -8187,7 +8889,9 @@
           "credits/lpc-desert-ruins/lpc-desert-ruins/CREDITS-desert-ruins.txt",
           "credits/lpc-flowers-plants-fungi-wood/lpc-flowers-plants-fungi-wood/CREDITS-plants.txt",
           "credits/lpc-house-interior-and-decorations/LPC_house_interior/credits.txt",
+          "credits/lpc-market-stalls/CREDITS.txt",
           "credits/lpc-medieval-village-decorations/decoration_medieval/CREDITS-decorations-medieval.txt",
+          "credits/lpc-revised-everyday/CREDITS.txt",
           "credits/lpc-revised-upstream/Credits.txt",
           "credits/lpc-revised-upstream/Objects/Furniture/Beds/Credits.txt",
           "credits/lpc-revised-upstream/Objects/Furniture/Credits.txt",
@@ -8213,7 +8917,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0329",
+      "id": "validation.0343",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -8234,7 +8938,9 @@
           "lpc-desert-ruins",
           "lpc-flowers-plants-fungi-wood",
           "lpc-house-interior-and-decorations",
+          "lpc-market-stalls",
           "lpc-medieval-village-decorations",
+          "lpc-revised-everyday",
           "lpc-revised-upstream",
           "lpc-rocks",
           "lpc-roofs",
@@ -8246,6 +8952,8 @@
           "lpcr-roofing"
         ],
         "sourceModes": [
+          "catalog-proxy",
+          "catalog-proxy",
           "catalog-proxy",
           "catalog-proxy",
           "catalog-proxy",
@@ -8281,7 +8989,9 @@
           "credits/lpc-desert-ruins/lpc-desert-ruins/CREDITS-desert-ruins.txt",
           "credits/lpc-flowers-plants-fungi-wood/lpc-flowers-plants-fungi-wood/CREDITS-plants.txt",
           "credits/lpc-house-interior-and-decorations/LPC_house_interior/credits.txt",
+          "credits/lpc-market-stalls/CREDITS.txt",
           "credits/lpc-medieval-village-decorations/decoration_medieval/CREDITS-decorations-medieval.txt",
+          "credits/lpc-revised-everyday/CREDITS.txt",
           "credits/lpc-revised-upstream/Credits.txt",
           "credits/lpc-revised-upstream/Objects/Furniture/Beds/Credits.txt",
           "credits/lpc-revised-upstream/Objects/Furniture/Credits.txt",
@@ -8307,7 +9017,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0330",
+      "id": "validation.0344",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -8328,7 +9038,9 @@
           "lpc-desert-ruins",
           "lpc-flowers-plants-fungi-wood",
           "lpc-house-interior-and-decorations",
+          "lpc-market-stalls",
           "lpc-medieval-village-decorations",
+          "lpc-revised-everyday",
           "lpc-revised-upstream",
           "lpc-rocks",
           "lpc-roofs",
@@ -8340,6 +9052,8 @@
           "lpcr-roofing"
         ],
         "sourceModes": [
+          "catalog-proxy",
+          "catalog-proxy",
           "catalog-proxy",
           "catalog-proxy",
           "catalog-proxy",
@@ -8375,7 +9089,9 @@
           "credits/lpc-desert-ruins/lpc-desert-ruins/CREDITS-desert-ruins.txt",
           "credits/lpc-flowers-plants-fungi-wood/lpc-flowers-plants-fungi-wood/CREDITS-plants.txt",
           "credits/lpc-house-interior-and-decorations/LPC_house_interior/credits.txt",
+          "credits/lpc-market-stalls/CREDITS.txt",
           "credits/lpc-medieval-village-decorations/decoration_medieval/CREDITS-decorations-medieval.txt",
+          "credits/lpc-revised-everyday/CREDITS.txt",
           "credits/lpc-revised-upstream/Credits.txt",
           "credits/lpc-revised-upstream/Objects/Furniture/Beds/Credits.txt",
           "credits/lpc-revised-upstream/Objects/Furniture/Credits.txt",
@@ -8401,7 +9117,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0331",
+      "id": "validation.0345",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -8422,7 +9138,9 @@
           "lpc-desert-ruins",
           "lpc-flowers-plants-fungi-wood",
           "lpc-house-interior-and-decorations",
+          "lpc-market-stalls",
           "lpc-medieval-village-decorations",
+          "lpc-revised-everyday",
           "lpc-revised-upstream",
           "lpc-rocks",
           "lpc-roofs",
@@ -8434,6 +9152,8 @@
           "lpcr-roofing"
         ],
         "sourceModes": [
+          "catalog-proxy",
+          "catalog-proxy",
           "catalog-proxy",
           "catalog-proxy",
           "catalog-proxy",
@@ -8469,7 +9189,9 @@
           "credits/lpc-desert-ruins/lpc-desert-ruins/CREDITS-desert-ruins.txt",
           "credits/lpc-flowers-plants-fungi-wood/lpc-flowers-plants-fungi-wood/CREDITS-plants.txt",
           "credits/lpc-house-interior-and-decorations/LPC_house_interior/credits.txt",
+          "credits/lpc-market-stalls/CREDITS.txt",
           "credits/lpc-medieval-village-decorations/decoration_medieval/CREDITS-decorations-medieval.txt",
+          "credits/lpc-revised-everyday/CREDITS.txt",
           "credits/lpc-revised-upstream/Credits.txt",
           "credits/lpc-revised-upstream/Objects/Furniture/Beds/Credits.txt",
           "credits/lpc-revised-upstream/Objects/Furniture/Credits.txt",
@@ -8495,7 +9217,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0332",
+      "id": "validation.0346",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -8516,7 +9238,9 @@
           "lpc-desert-ruins",
           "lpc-flowers-plants-fungi-wood",
           "lpc-house-interior-and-decorations",
+          "lpc-market-stalls",
           "lpc-medieval-village-decorations",
+          "lpc-revised-everyday",
           "lpc-revised-upstream",
           "lpc-rocks",
           "lpc-roofs",
@@ -8528,6 +9252,8 @@
           "lpcr-roofing"
         ],
         "sourceModes": [
+          "catalog-proxy",
+          "catalog-proxy",
           "catalog-proxy",
           "catalog-proxy",
           "catalog-proxy",
@@ -8563,7 +9289,9 @@
           "credits/lpc-desert-ruins/lpc-desert-ruins/CREDITS-desert-ruins.txt",
           "credits/lpc-flowers-plants-fungi-wood/lpc-flowers-plants-fungi-wood/CREDITS-plants.txt",
           "credits/lpc-house-interior-and-decorations/LPC_house_interior/credits.txt",
+          "credits/lpc-market-stalls/CREDITS.txt",
           "credits/lpc-medieval-village-decorations/decoration_medieval/CREDITS-decorations-medieval.txt",
+          "credits/lpc-revised-everyday/CREDITS.txt",
           "credits/lpc-revised-upstream/Credits.txt",
           "credits/lpc-revised-upstream/Objects/Furniture/Beds/Credits.txt",
           "credits/lpc-revised-upstream/Objects/Furniture/Credits.txt",
@@ -8589,7 +9317,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0333",
+      "id": "validation.0347",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -8616,7 +9344,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0334",
+      "id": "validation.0348",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -8637,7 +9365,9 @@
           "lpc-desert-ruins",
           "lpc-flowers-plants-fungi-wood",
           "lpc-house-interior-and-decorations",
+          "lpc-market-stalls",
           "lpc-medieval-village-decorations",
+          "lpc-revised-everyday",
           "lpc-revised-upstream",
           "lpc-rocks",
           "lpc-roofs",
@@ -8649,6 +9379,8 @@
           "lpcr-roofing"
         ],
         "sourceModes": [
+          "catalog-proxy",
+          "catalog-proxy",
           "catalog-proxy",
           "catalog-proxy",
           "catalog-proxy",
@@ -8684,7 +9416,9 @@
           "credits/lpc-desert-ruins/lpc-desert-ruins/CREDITS-desert-ruins.txt",
           "credits/lpc-flowers-plants-fungi-wood/lpc-flowers-plants-fungi-wood/CREDITS-plants.txt",
           "credits/lpc-house-interior-and-decorations/LPC_house_interior/credits.txt",
+          "credits/lpc-market-stalls/CREDITS.txt",
           "credits/lpc-medieval-village-decorations/decoration_medieval/CREDITS-decorations-medieval.txt",
+          "credits/lpc-revised-everyday/CREDITS.txt",
           "credits/lpc-revised-upstream/Credits.txt",
           "credits/lpc-revised-upstream/Objects/Furniture/Beds/Credits.txt",
           "credits/lpc-revised-upstream/Objects/Furniture/Credits.txt",
@@ -8710,7 +9444,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0335",
+      "id": "validation.0349",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -8734,7 +9468,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0336",
+      "id": "validation.0350",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -8758,7 +9492,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0337",
+      "id": "validation.0351",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -8779,7 +9513,9 @@
           "lpc-desert-ruins",
           "lpc-flowers-plants-fungi-wood",
           "lpc-house-interior-and-decorations",
+          "lpc-market-stalls",
           "lpc-medieval-village-decorations",
+          "lpc-revised-everyday",
           "lpc-revised-upstream",
           "lpc-rocks",
           "lpc-roofs",
@@ -8791,6 +9527,8 @@
           "lpcr-roofing"
         ],
         "sourceModes": [
+          "catalog-proxy",
+          "catalog-proxy",
           "catalog-proxy",
           "catalog-proxy",
           "catalog-proxy",
@@ -8826,7 +9564,9 @@
           "credits/lpc-desert-ruins/lpc-desert-ruins/CREDITS-desert-ruins.txt",
           "credits/lpc-flowers-plants-fungi-wood/lpc-flowers-plants-fungi-wood/CREDITS-plants.txt",
           "credits/lpc-house-interior-and-decorations/LPC_house_interior/credits.txt",
+          "credits/lpc-market-stalls/CREDITS.txt",
           "credits/lpc-medieval-village-decorations/decoration_medieval/CREDITS-decorations-medieval.txt",
+          "credits/lpc-revised-everyday/CREDITS.txt",
           "credits/lpc-revised-upstream/Credits.txt",
           "credits/lpc-revised-upstream/Objects/Furniture/Beds/Credits.txt",
           "credits/lpc-revised-upstream/Objects/Furniture/Credits.txt",
@@ -8852,7 +9592,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0338",
+      "id": "validation.0352",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -8873,7 +9613,9 @@
           "lpc-desert-ruins",
           "lpc-flowers-plants-fungi-wood",
           "lpc-house-interior-and-decorations",
+          "lpc-market-stalls",
           "lpc-medieval-village-decorations",
+          "lpc-revised-everyday",
           "lpc-revised-upstream",
           "lpc-rocks",
           "lpc-roofs",
@@ -8885,6 +9627,8 @@
           "lpcr-roofing"
         ],
         "sourceModes": [
+          "catalog-proxy",
+          "catalog-proxy",
           "catalog-proxy",
           "catalog-proxy",
           "catalog-proxy",
@@ -8920,7 +9664,9 @@
           "credits/lpc-desert-ruins/lpc-desert-ruins/CREDITS-desert-ruins.txt",
           "credits/lpc-flowers-plants-fungi-wood/lpc-flowers-plants-fungi-wood/CREDITS-plants.txt",
           "credits/lpc-house-interior-and-decorations/LPC_house_interior/credits.txt",
+          "credits/lpc-market-stalls/CREDITS.txt",
           "credits/lpc-medieval-village-decorations/decoration_medieval/CREDITS-decorations-medieval.txt",
+          "credits/lpc-revised-everyday/CREDITS.txt",
           "credits/lpc-revised-upstream/Credits.txt",
           "credits/lpc-revised-upstream/Objects/Furniture/Beds/Credits.txt",
           "credits/lpc-revised-upstream/Objects/Furniture/Credits.txt",
@@ -8946,7 +9692,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0339",
+      "id": "validation.0353",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -8967,7 +9713,9 @@
           "lpc-desert-ruins",
           "lpc-flowers-plants-fungi-wood",
           "lpc-house-interior-and-decorations",
+          "lpc-market-stalls",
           "lpc-medieval-village-decorations",
+          "lpc-revised-everyday",
           "lpc-revised-upstream",
           "lpc-rocks",
           "lpc-roofs",
@@ -8979,6 +9727,8 @@
           "lpcr-roofing"
         ],
         "sourceModes": [
+          "catalog-proxy",
+          "catalog-proxy",
           "catalog-proxy",
           "catalog-proxy",
           "catalog-proxy",
@@ -9014,7 +9764,9 @@
           "credits/lpc-desert-ruins/lpc-desert-ruins/CREDITS-desert-ruins.txt",
           "credits/lpc-flowers-plants-fungi-wood/lpc-flowers-plants-fungi-wood/CREDITS-plants.txt",
           "credits/lpc-house-interior-and-decorations/LPC_house_interior/credits.txt",
+          "credits/lpc-market-stalls/CREDITS.txt",
           "credits/lpc-medieval-village-decorations/decoration_medieval/CREDITS-decorations-medieval.txt",
+          "credits/lpc-revised-everyday/CREDITS.txt",
           "credits/lpc-revised-upstream/Credits.txt",
           "credits/lpc-revised-upstream/Objects/Furniture/Beds/Credits.txt",
           "credits/lpc-revised-upstream/Objects/Furniture/Credits.txt",
@@ -9040,7 +9792,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0340",
+      "id": "validation.0354",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -9061,7 +9813,9 @@
           "lpc-desert-ruins",
           "lpc-flowers-plants-fungi-wood",
           "lpc-house-interior-and-decorations",
+          "lpc-market-stalls",
           "lpc-medieval-village-decorations",
+          "lpc-revised-everyday",
           "lpc-revised-upstream",
           "lpc-rocks",
           "lpc-roofs",
@@ -9073,6 +9827,8 @@
           "lpcr-roofing"
         ],
         "sourceModes": [
+          "catalog-proxy",
+          "catalog-proxy",
           "catalog-proxy",
           "catalog-proxy",
           "catalog-proxy",
@@ -9108,7 +9864,9 @@
           "credits/lpc-desert-ruins/lpc-desert-ruins/CREDITS-desert-ruins.txt",
           "credits/lpc-flowers-plants-fungi-wood/lpc-flowers-plants-fungi-wood/CREDITS-plants.txt",
           "credits/lpc-house-interior-and-decorations/LPC_house_interior/credits.txt",
+          "credits/lpc-market-stalls/CREDITS.txt",
           "credits/lpc-medieval-village-decorations/decoration_medieval/CREDITS-decorations-medieval.txt",
+          "credits/lpc-revised-everyday/CREDITS.txt",
           "credits/lpc-revised-upstream/Credits.txt",
           "credits/lpc-revised-upstream/Objects/Furniture/Beds/Credits.txt",
           "credits/lpc-revised-upstream/Objects/Furniture/Credits.txt",
@@ -9134,7 +9892,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0341",
+      "id": "validation.0355",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -9155,7 +9913,9 @@
           "lpc-desert-ruins",
           "lpc-flowers-plants-fungi-wood",
           "lpc-house-interior-and-decorations",
+          "lpc-market-stalls",
           "lpc-medieval-village-decorations",
+          "lpc-revised-everyday",
           "lpc-revised-upstream",
           "lpc-rocks",
           "lpc-roofs",
@@ -9167,6 +9927,8 @@
           "lpcr-roofing"
         ],
         "sourceModes": [
+          "catalog-proxy",
+          "catalog-proxy",
           "catalog-proxy",
           "catalog-proxy",
           "catalog-proxy",
@@ -9202,7 +9964,9 @@
           "credits/lpc-desert-ruins/lpc-desert-ruins/CREDITS-desert-ruins.txt",
           "credits/lpc-flowers-plants-fungi-wood/lpc-flowers-plants-fungi-wood/CREDITS-plants.txt",
           "credits/lpc-house-interior-and-decorations/LPC_house_interior/credits.txt",
+          "credits/lpc-market-stalls/CREDITS.txt",
           "credits/lpc-medieval-village-decorations/decoration_medieval/CREDITS-decorations-medieval.txt",
+          "credits/lpc-revised-everyday/CREDITS.txt",
           "credits/lpc-revised-upstream/Credits.txt",
           "credits/lpc-revised-upstream/Objects/Furniture/Beds/Credits.txt",
           "credits/lpc-revised-upstream/Objects/Furniture/Credits.txt",
@@ -9228,7 +9992,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0342",
+      "id": "validation.0356",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -9249,7 +10013,9 @@
           "lpc-desert-ruins",
           "lpc-flowers-plants-fungi-wood",
           "lpc-house-interior-and-decorations",
+          "lpc-market-stalls",
           "lpc-medieval-village-decorations",
+          "lpc-revised-everyday",
           "lpc-revised-upstream",
           "lpc-rocks",
           "lpc-roofs",
@@ -9261,6 +10027,8 @@
           "lpcr-roofing"
         ],
         "sourceModes": [
+          "catalog-proxy",
+          "catalog-proxy",
           "catalog-proxy",
           "catalog-proxy",
           "catalog-proxy",
@@ -9296,7 +10064,9 @@
           "credits/lpc-desert-ruins/lpc-desert-ruins/CREDITS-desert-ruins.txt",
           "credits/lpc-flowers-plants-fungi-wood/lpc-flowers-plants-fungi-wood/CREDITS-plants.txt",
           "credits/lpc-house-interior-and-decorations/LPC_house_interior/credits.txt",
+          "credits/lpc-market-stalls/CREDITS.txt",
           "credits/lpc-medieval-village-decorations/decoration_medieval/CREDITS-decorations-medieval.txt",
+          "credits/lpc-revised-everyday/CREDITS.txt",
           "credits/lpc-revised-upstream/Credits.txt",
           "credits/lpc-revised-upstream/Objects/Furniture/Beds/Credits.txt",
           "credits/lpc-revised-upstream/Objects/Furniture/Credits.txt",
@@ -9322,7 +10092,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0343",
+      "id": "validation.0357",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -9343,7 +10113,9 @@
           "lpc-desert-ruins",
           "lpc-flowers-plants-fungi-wood",
           "lpc-house-interior-and-decorations",
+          "lpc-market-stalls",
           "lpc-medieval-village-decorations",
+          "lpc-revised-everyday",
           "lpc-revised-upstream",
           "lpc-rocks",
           "lpc-roofs",
@@ -9355,6 +10127,8 @@
           "lpcr-roofing"
         ],
         "sourceModes": [
+          "catalog-proxy",
+          "catalog-proxy",
           "catalog-proxy",
           "catalog-proxy",
           "catalog-proxy",
@@ -9390,7 +10164,9 @@
           "credits/lpc-desert-ruins/lpc-desert-ruins/CREDITS-desert-ruins.txt",
           "credits/lpc-flowers-plants-fungi-wood/lpc-flowers-plants-fungi-wood/CREDITS-plants.txt",
           "credits/lpc-house-interior-and-decorations/LPC_house_interior/credits.txt",
+          "credits/lpc-market-stalls/CREDITS.txt",
           "credits/lpc-medieval-village-decorations/decoration_medieval/CREDITS-decorations-medieval.txt",
+          "credits/lpc-revised-everyday/CREDITS.txt",
           "credits/lpc-revised-upstream/Credits.txt",
           "credits/lpc-revised-upstream/Objects/Furniture/Beds/Credits.txt",
           "credits/lpc-revised-upstream/Objects/Furniture/Credits.txt",
@@ -9416,7 +10192,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0344",
+      "id": "validation.0358",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -9437,7 +10213,9 @@
           "lpc-desert-ruins",
           "lpc-flowers-plants-fungi-wood",
           "lpc-house-interior-and-decorations",
+          "lpc-market-stalls",
           "lpc-medieval-village-decorations",
+          "lpc-revised-everyday",
           "lpc-revised-upstream",
           "lpc-rocks",
           "lpc-roofs",
@@ -9449,6 +10227,8 @@
           "lpcr-roofing"
         ],
         "sourceModes": [
+          "catalog-proxy",
+          "catalog-proxy",
           "catalog-proxy",
           "catalog-proxy",
           "catalog-proxy",
@@ -9484,7 +10264,9 @@
           "credits/lpc-desert-ruins/lpc-desert-ruins/CREDITS-desert-ruins.txt",
           "credits/lpc-flowers-plants-fungi-wood/lpc-flowers-plants-fungi-wood/CREDITS-plants.txt",
           "credits/lpc-house-interior-and-decorations/LPC_house_interior/credits.txt",
+          "credits/lpc-market-stalls/CREDITS.txt",
           "credits/lpc-medieval-village-decorations/decoration_medieval/CREDITS-decorations-medieval.txt",
+          "credits/lpc-revised-everyday/CREDITS.txt",
           "credits/lpc-revised-upstream/Credits.txt",
           "credits/lpc-revised-upstream/Objects/Furniture/Beds/Credits.txt",
           "credits/lpc-revised-upstream/Objects/Furniture/Credits.txt",
@@ -9510,7 +10292,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0345",
+      "id": "validation.0359",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -9531,7 +10313,9 @@
           "lpc-desert-ruins",
           "lpc-flowers-plants-fungi-wood",
           "lpc-house-interior-and-decorations",
+          "lpc-market-stalls",
           "lpc-medieval-village-decorations",
+          "lpc-revised-everyday",
           "lpc-revised-upstream",
           "lpc-rocks",
           "lpc-roofs",
@@ -9543,6 +10327,8 @@
           "lpcr-roofing"
         ],
         "sourceModes": [
+          "catalog-proxy",
+          "catalog-proxy",
           "catalog-proxy",
           "catalog-proxy",
           "catalog-proxy",
@@ -9578,7 +10364,9 @@
           "credits/lpc-desert-ruins/lpc-desert-ruins/CREDITS-desert-ruins.txt",
           "credits/lpc-flowers-plants-fungi-wood/lpc-flowers-plants-fungi-wood/CREDITS-plants.txt",
           "credits/lpc-house-interior-and-decorations/LPC_house_interior/credits.txt",
+          "credits/lpc-market-stalls/CREDITS.txt",
           "credits/lpc-medieval-village-decorations/decoration_medieval/CREDITS-decorations-medieval.txt",
+          "credits/lpc-revised-everyday/CREDITS.txt",
           "credits/lpc-revised-upstream/Credits.txt",
           "credits/lpc-revised-upstream/Objects/Furniture/Beds/Credits.txt",
           "credits/lpc-revised-upstream/Objects/Furniture/Credits.txt",
@@ -9604,7 +10392,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0346",
+      "id": "validation.0360",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -9625,7 +10413,9 @@
           "lpc-desert-ruins",
           "lpc-flowers-plants-fungi-wood",
           "lpc-house-interior-and-decorations",
+          "lpc-market-stalls",
           "lpc-medieval-village-decorations",
+          "lpc-revised-everyday",
           "lpc-revised-upstream",
           "lpc-rocks",
           "lpc-roofs",
@@ -9637,6 +10427,8 @@
           "lpcr-roofing"
         ],
         "sourceModes": [
+          "catalog-proxy",
+          "catalog-proxy",
           "catalog-proxy",
           "catalog-proxy",
           "catalog-proxy",
@@ -9672,7 +10464,9 @@
           "credits/lpc-desert-ruins/lpc-desert-ruins/CREDITS-desert-ruins.txt",
           "credits/lpc-flowers-plants-fungi-wood/lpc-flowers-plants-fungi-wood/CREDITS-plants.txt",
           "credits/lpc-house-interior-and-decorations/LPC_house_interior/credits.txt",
+          "credits/lpc-market-stalls/CREDITS.txt",
           "credits/lpc-medieval-village-decorations/decoration_medieval/CREDITS-decorations-medieval.txt",
+          "credits/lpc-revised-everyday/CREDITS.txt",
           "credits/lpc-revised-upstream/Credits.txt",
           "credits/lpc-revised-upstream/Objects/Furniture/Beds/Credits.txt",
           "credits/lpc-revised-upstream/Objects/Furniture/Credits.txt",
@@ -9698,7 +10492,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0347",
+      "id": "validation.0361",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -9719,7 +10513,9 @@
           "lpc-desert-ruins",
           "lpc-flowers-plants-fungi-wood",
           "lpc-house-interior-and-decorations",
+          "lpc-market-stalls",
           "lpc-medieval-village-decorations",
+          "lpc-revised-everyday",
           "lpc-revised-upstream",
           "lpc-rocks",
           "lpc-roofs",
@@ -9731,6 +10527,8 @@
           "lpcr-roofing"
         ],
         "sourceModes": [
+          "catalog-proxy",
+          "catalog-proxy",
           "catalog-proxy",
           "catalog-proxy",
           "catalog-proxy",
@@ -9766,7 +10564,9 @@
           "credits/lpc-desert-ruins/lpc-desert-ruins/CREDITS-desert-ruins.txt",
           "credits/lpc-flowers-plants-fungi-wood/lpc-flowers-plants-fungi-wood/CREDITS-plants.txt",
           "credits/lpc-house-interior-and-decorations/LPC_house_interior/credits.txt",
+          "credits/lpc-market-stalls/CREDITS.txt",
           "credits/lpc-medieval-village-decorations/decoration_medieval/CREDITS-decorations-medieval.txt",
+          "credits/lpc-revised-everyday/CREDITS.txt",
           "credits/lpc-revised-upstream/Credits.txt",
           "credits/lpc-revised-upstream/Objects/Furniture/Beds/Credits.txt",
           "credits/lpc-revised-upstream/Objects/Furniture/Credits.txt",
@@ -9792,7 +10592,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0348",
+      "id": "validation.0362",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -9813,7 +10613,9 @@
           "lpc-desert-ruins",
           "lpc-flowers-plants-fungi-wood",
           "lpc-house-interior-and-decorations",
+          "lpc-market-stalls",
           "lpc-medieval-village-decorations",
+          "lpc-revised-everyday",
           "lpc-revised-upstream",
           "lpc-rocks",
           "lpc-roofs",
@@ -9825,6 +10627,8 @@
           "lpcr-roofing"
         ],
         "sourceModes": [
+          "catalog-proxy",
+          "catalog-proxy",
           "catalog-proxy",
           "catalog-proxy",
           "catalog-proxy",
@@ -9860,7 +10664,9 @@
           "credits/lpc-desert-ruins/lpc-desert-ruins/CREDITS-desert-ruins.txt",
           "credits/lpc-flowers-plants-fungi-wood/lpc-flowers-plants-fungi-wood/CREDITS-plants.txt",
           "credits/lpc-house-interior-and-decorations/LPC_house_interior/credits.txt",
+          "credits/lpc-market-stalls/CREDITS.txt",
           "credits/lpc-medieval-village-decorations/decoration_medieval/CREDITS-decorations-medieval.txt",
+          "credits/lpc-revised-everyday/CREDITS.txt",
           "credits/lpc-revised-upstream/Credits.txt",
           "credits/lpc-revised-upstream/Objects/Furniture/Beds/Credits.txt",
           "credits/lpc-revised-upstream/Objects/Furniture/Credits.txt",
@@ -9886,7 +10692,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0349",
+      "id": "validation.0363",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -9907,7 +10713,9 @@
           "lpc-desert-ruins",
           "lpc-flowers-plants-fungi-wood",
           "lpc-house-interior-and-decorations",
+          "lpc-market-stalls",
           "lpc-medieval-village-decorations",
+          "lpc-revised-everyday",
           "lpc-revised-upstream",
           "lpc-rocks",
           "lpc-roofs",
@@ -9919,6 +10727,8 @@
           "lpcr-roofing"
         ],
         "sourceModes": [
+          "catalog-proxy",
+          "catalog-proxy",
           "catalog-proxy",
           "catalog-proxy",
           "catalog-proxy",
@@ -9954,7 +10764,9 @@
           "credits/lpc-desert-ruins/lpc-desert-ruins/CREDITS-desert-ruins.txt",
           "credits/lpc-flowers-plants-fungi-wood/lpc-flowers-plants-fungi-wood/CREDITS-plants.txt",
           "credits/lpc-house-interior-and-decorations/LPC_house_interior/credits.txt",
+          "credits/lpc-market-stalls/CREDITS.txt",
           "credits/lpc-medieval-village-decorations/decoration_medieval/CREDITS-decorations-medieval.txt",
+          "credits/lpc-revised-everyday/CREDITS.txt",
           "credits/lpc-revised-upstream/Credits.txt",
           "credits/lpc-revised-upstream/Objects/Furniture/Beds/Credits.txt",
           "credits/lpc-revised-upstream/Objects/Furniture/Credits.txt",
@@ -9980,7 +10792,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0350",
+      "id": "validation.0364",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -10001,7 +10813,9 @@
           "lpc-desert-ruins",
           "lpc-flowers-plants-fungi-wood",
           "lpc-house-interior-and-decorations",
+          "lpc-market-stalls",
           "lpc-medieval-village-decorations",
+          "lpc-revised-everyday",
           "lpc-revised-upstream",
           "lpc-rocks",
           "lpc-roofs",
@@ -10013,6 +10827,8 @@
           "lpcr-roofing"
         ],
         "sourceModes": [
+          "catalog-proxy",
+          "catalog-proxy",
           "catalog-proxy",
           "catalog-proxy",
           "catalog-proxy",
@@ -10048,7 +10864,9 @@
           "credits/lpc-desert-ruins/lpc-desert-ruins/CREDITS-desert-ruins.txt",
           "credits/lpc-flowers-plants-fungi-wood/lpc-flowers-plants-fungi-wood/CREDITS-plants.txt",
           "credits/lpc-house-interior-and-decorations/LPC_house_interior/credits.txt",
+          "credits/lpc-market-stalls/CREDITS.txt",
           "credits/lpc-medieval-village-decorations/decoration_medieval/CREDITS-decorations-medieval.txt",
+          "credits/lpc-revised-everyday/CREDITS.txt",
           "credits/lpc-revised-upstream/Credits.txt",
           "credits/lpc-revised-upstream/Objects/Furniture/Beds/Credits.txt",
           "credits/lpc-revised-upstream/Objects/Furniture/Credits.txt",
@@ -10074,7 +10892,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0351",
+      "id": "validation.0365",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -10095,7 +10913,9 @@
           "lpc-desert-ruins",
           "lpc-flowers-plants-fungi-wood",
           "lpc-house-interior-and-decorations",
+          "lpc-market-stalls",
           "lpc-medieval-village-decorations",
+          "lpc-revised-everyday",
           "lpc-revised-upstream",
           "lpc-rocks",
           "lpc-roofs",
@@ -10107,6 +10927,8 @@
           "lpcr-roofing"
         ],
         "sourceModes": [
+          "catalog-proxy",
+          "catalog-proxy",
           "catalog-proxy",
           "catalog-proxy",
           "catalog-proxy",
@@ -10142,7 +10964,9 @@
           "credits/lpc-desert-ruins/lpc-desert-ruins/CREDITS-desert-ruins.txt",
           "credits/lpc-flowers-plants-fungi-wood/lpc-flowers-plants-fungi-wood/CREDITS-plants.txt",
           "credits/lpc-house-interior-and-decorations/LPC_house_interior/credits.txt",
+          "credits/lpc-market-stalls/CREDITS.txt",
           "credits/lpc-medieval-village-decorations/decoration_medieval/CREDITS-decorations-medieval.txt",
+          "credits/lpc-revised-everyday/CREDITS.txt",
           "credits/lpc-revised-upstream/Credits.txt",
           "credits/lpc-revised-upstream/Objects/Furniture/Beds/Credits.txt",
           "credits/lpc-revised-upstream/Objects/Furniture/Credits.txt",
@@ -10168,7 +10992,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0352",
+      "id": "validation.0366",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -10189,7 +11013,9 @@
           "lpc-desert-ruins",
           "lpc-flowers-plants-fungi-wood",
           "lpc-house-interior-and-decorations",
+          "lpc-market-stalls",
           "lpc-medieval-village-decorations",
+          "lpc-revised-everyday",
           "lpc-revised-upstream",
           "lpc-rocks",
           "lpc-roofs",
@@ -10201,6 +11027,8 @@
           "lpcr-roofing"
         ],
         "sourceModes": [
+          "catalog-proxy",
+          "catalog-proxy",
           "catalog-proxy",
           "catalog-proxy",
           "catalog-proxy",
@@ -10236,7 +11064,9 @@
           "credits/lpc-desert-ruins/lpc-desert-ruins/CREDITS-desert-ruins.txt",
           "credits/lpc-flowers-plants-fungi-wood/lpc-flowers-plants-fungi-wood/CREDITS-plants.txt",
           "credits/lpc-house-interior-and-decorations/LPC_house_interior/credits.txt",
+          "credits/lpc-market-stalls/CREDITS.txt",
           "credits/lpc-medieval-village-decorations/decoration_medieval/CREDITS-decorations-medieval.txt",
+          "credits/lpc-revised-everyday/CREDITS.txt",
           "credits/lpc-revised-upstream/Credits.txt",
           "credits/lpc-revised-upstream/Objects/Furniture/Beds/Credits.txt",
           "credits/lpc-revised-upstream/Objects/Furniture/Credits.txt",
@@ -10262,7 +11092,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0353",
+      "id": "validation.0367",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -10283,7 +11113,9 @@
           "lpc-desert-ruins",
           "lpc-flowers-plants-fungi-wood",
           "lpc-house-interior-and-decorations",
+          "lpc-market-stalls",
           "lpc-medieval-village-decorations",
+          "lpc-revised-everyday",
           "lpc-revised-upstream",
           "lpc-rocks",
           "lpc-roofs",
@@ -10295,6 +11127,8 @@
           "lpcr-roofing"
         ],
         "sourceModes": [
+          "catalog-proxy",
+          "catalog-proxy",
           "catalog-proxy",
           "catalog-proxy",
           "catalog-proxy",
@@ -10330,7 +11164,9 @@
           "credits/lpc-desert-ruins/lpc-desert-ruins/CREDITS-desert-ruins.txt",
           "credits/lpc-flowers-plants-fungi-wood/lpc-flowers-plants-fungi-wood/CREDITS-plants.txt",
           "credits/lpc-house-interior-and-decorations/LPC_house_interior/credits.txt",
+          "credits/lpc-market-stalls/CREDITS.txt",
           "credits/lpc-medieval-village-decorations/decoration_medieval/CREDITS-decorations-medieval.txt",
+          "credits/lpc-revised-everyday/CREDITS.txt",
           "credits/lpc-revised-upstream/Credits.txt",
           "credits/lpc-revised-upstream/Objects/Furniture/Beds/Credits.txt",
           "credits/lpc-revised-upstream/Objects/Furniture/Credits.txt",
@@ -10356,7 +11192,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0354",
+      "id": "validation.0368",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -10377,7 +11213,9 @@
           "lpc-desert-ruins",
           "lpc-flowers-plants-fungi-wood",
           "lpc-house-interior-and-decorations",
+          "lpc-market-stalls",
           "lpc-medieval-village-decorations",
+          "lpc-revised-everyday",
           "lpc-revised-upstream",
           "lpc-rocks",
           "lpc-roofs",
@@ -10389,6 +11227,8 @@
           "lpcr-roofing"
         ],
         "sourceModes": [
+          "catalog-proxy",
+          "catalog-proxy",
           "catalog-proxy",
           "catalog-proxy",
           "catalog-proxy",
@@ -10424,7 +11264,9 @@
           "credits/lpc-desert-ruins/lpc-desert-ruins/CREDITS-desert-ruins.txt",
           "credits/lpc-flowers-plants-fungi-wood/lpc-flowers-plants-fungi-wood/CREDITS-plants.txt",
           "credits/lpc-house-interior-and-decorations/LPC_house_interior/credits.txt",
+          "credits/lpc-market-stalls/CREDITS.txt",
           "credits/lpc-medieval-village-decorations/decoration_medieval/CREDITS-decorations-medieval.txt",
+          "credits/lpc-revised-everyday/CREDITS.txt",
           "credits/lpc-revised-upstream/Credits.txt",
           "credits/lpc-revised-upstream/Objects/Furniture/Beds/Credits.txt",
           "credits/lpc-revised-upstream/Objects/Furniture/Credits.txt",
@@ -10450,7 +11292,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0355",
+      "id": "validation.0369",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -10471,7 +11313,9 @@
           "lpc-desert-ruins",
           "lpc-flowers-plants-fungi-wood",
           "lpc-house-interior-and-decorations",
+          "lpc-market-stalls",
           "lpc-medieval-village-decorations",
+          "lpc-revised-everyday",
           "lpc-revised-upstream",
           "lpc-rocks",
           "lpc-roofs",
@@ -10483,6 +11327,8 @@
           "lpcr-roofing"
         ],
         "sourceModes": [
+          "catalog-proxy",
+          "catalog-proxy",
           "catalog-proxy",
           "catalog-proxy",
           "catalog-proxy",
@@ -10518,7 +11364,9 @@
           "credits/lpc-desert-ruins/lpc-desert-ruins/CREDITS-desert-ruins.txt",
           "credits/lpc-flowers-plants-fungi-wood/lpc-flowers-plants-fungi-wood/CREDITS-plants.txt",
           "credits/lpc-house-interior-and-decorations/LPC_house_interior/credits.txt",
+          "credits/lpc-market-stalls/CREDITS.txt",
           "credits/lpc-medieval-village-decorations/decoration_medieval/CREDITS-decorations-medieval.txt",
+          "credits/lpc-revised-everyday/CREDITS.txt",
           "credits/lpc-revised-upstream/Credits.txt",
           "credits/lpc-revised-upstream/Objects/Furniture/Beds/Credits.txt",
           "credits/lpc-revised-upstream/Objects/Furniture/Credits.txt",
@@ -10544,7 +11392,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0356",
+      "id": "validation.0370",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -10568,7 +11416,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0357",
+      "id": "validation.0371",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -10592,7 +11440,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0358",
+      "id": "validation.0372",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -10616,7 +11464,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0359",
+      "id": "validation.0373",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -10640,7 +11488,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0360",
+      "id": "validation.0374",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -10664,7 +11512,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0361",
+      "id": "validation.0375",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -10688,7 +11536,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0362",
+      "id": "validation.0376",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -10712,7 +11560,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0363",
+      "id": "validation.0377",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -10736,7 +11584,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0364",
+      "id": "validation.0378",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -10760,7 +11608,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0365",
+      "id": "validation.0379",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -10784,7 +11632,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0366",
+      "id": "validation.0380",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -10808,7 +11656,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0367",
+      "id": "validation.0381",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -10832,7 +11680,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0368",
+      "id": "validation.0382",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -10856,7 +11704,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0369",
+      "id": "validation.0383",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -10880,7 +11728,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0370",
+      "id": "validation.0384",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -10904,7 +11752,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0371",
+      "id": "validation.0385",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -10928,7 +11776,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0372",
+      "id": "validation.0386",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -10952,7 +11800,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0373",
+      "id": "validation.0387",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -10976,7 +11824,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0374",
+      "id": "validation.0388",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -11000,7 +11848,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0375",
+      "id": "validation.0389",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -11024,7 +11872,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0376",
+      "id": "validation.0390",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -11048,7 +11896,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0377",
+      "id": "validation.0391",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -11072,7 +11920,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0378",
+      "id": "validation.0392",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -11096,7 +11944,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0379",
+      "id": "validation.0393",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -11120,7 +11968,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0380",
+      "id": "validation.0394",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -11144,7 +11992,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0381",
+      "id": "validation.0395",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -11168,7 +12016,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0382",
+      "id": "validation.0396",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -11192,7 +12040,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0383",
+      "id": "validation.0397",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -11216,7 +12064,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0384",
+      "id": "validation.0398",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -11240,7 +12088,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0385",
+      "id": "validation.0399",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -11264,7 +12112,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0386",
+      "id": "validation.0400",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -11288,7 +12136,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0387",
+      "id": "validation.0401",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -11312,7 +12160,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0388",
+      "id": "validation.0402",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -11336,7 +12184,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0389",
+      "id": "validation.0403",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -11360,7 +12208,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0390",
+      "id": "validation.0404",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -11384,7 +12232,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0391",
+      "id": "validation.0405",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -11405,7 +12253,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0392",
+      "id": "validation.0406",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -11430,7 +12278,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0393",
+      "id": "validation.0407",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -11451,7 +12299,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0394",
+      "id": "validation.0408",
       "checkId": "room.script.safe-path",
       "stage": "artifact",
       "severity": "error",
@@ -11487,7 +12335,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0395",
+      "id": "validation.0409",
       "checkId": "room.collision.semantic-equal",
       "stage": "semantic",
       "severity": "error",
@@ -11512,7 +12360,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0396",
+      "id": "validation.0410",
       "checkId": "room.reachability",
       "stage": "semantic",
       "severity": "error",
@@ -11530,7 +12378,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0397",
+      "id": "validation.0411",
       "checkId": "room.reachability",
       "stage": "semantic",
       "severity": "error",
@@ -11548,7 +12396,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0398",
+      "id": "validation.0412",
       "checkId": "room.reachability",
       "stage": "semantic",
       "severity": "error",
@@ -11571,7 +12419,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0399",
+      "id": "validation.0413",
       "checkId": "room.reachability",
       "stage": "semantic",
       "severity": "error",
@@ -11594,7 +12442,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0400",
+      "id": "validation.0414",
       "checkId": "room.reachability",
       "stage": "semantic",
       "severity": "error",
@@ -11612,7 +12460,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0401",
+      "id": "validation.0415",
       "checkId": "room.reachability",
       "stage": "semantic",
       "severity": "error",
@@ -11630,7 +12478,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0402",
+      "id": "validation.0416",
       "checkId": "room.spawn-on-exit",
       "stage": "semantic",
       "severity": "error",
@@ -11649,7 +12497,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0403",
+      "id": "validation.0417",
       "checkId": "room.spawn-on-exit",
       "stage": "semantic",
       "severity": "error",
@@ -11668,7 +12516,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0404",
+      "id": "validation.0418",
       "checkId": "room.spawn-on-exit",
       "stage": "semantic",
       "severity": "error",
@@ -11692,7 +12540,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0405",
+      "id": "validation.0419",
       "checkId": "room.spawn-on-exit",
       "stage": "semantic",
       "severity": "error",
@@ -11716,7 +12564,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0406",
+      "id": "validation.0420",
       "checkId": "room.spawn-on-exit",
       "stage": "semantic",
       "severity": "error",
@@ -11735,7 +12583,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0407",
+      "id": "validation.0421",
       "checkId": "room.spawn-on-exit",
       "stage": "semantic",
       "severity": "error",
@@ -11754,7 +12602,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0408",
+      "id": "validation.0422",
       "checkId": "room.tmj.schema-and-gids",
       "stage": "tmj",
       "severity": "error",
@@ -11772,7 +12620,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0409",
+      "id": "validation.0423",
       "checkId": "room.tmj.schema-and-gids",
       "stage": "tmj",
       "severity": "error",
@@ -11790,7 +12638,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0410",
+      "id": "validation.0424",
       "checkId": "room.tmj.schema-and-gids",
       "stage": "tmj",
       "severity": "error",
@@ -11808,7 +12656,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0411",
+      "id": "validation.0425",
       "checkId": "room.entity-collections.parity",
       "stage": "wam",
       "severity": "error",
@@ -11855,7 +12703,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0412",
+      "id": "validation.0426",
       "checkId": "room.wam.ordering-profile",
       "stage": "wam",
       "severity": "error",
@@ -11924,7 +12772,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0413",
+      "id": "validation.0427",
       "checkId": "room.wam.schema",
       "stage": "wam",
       "severity": "error",
@@ -11942,7 +12790,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0414",
+      "id": "validation.0428",
       "checkId": "room.wam.schema",
       "stage": "wam",
       "severity": "error",
@@ -11960,7 +12808,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0415",
+      "id": "validation.0429",
       "checkId": "room.wam.schema",
       "stage": "wam",
       "severity": "error",
@@ -11978,7 +12826,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0416",
+      "id": "validation.0430",
       "checkId": "world.exit.resolve",
       "stage": "world",
       "severity": "error",
@@ -11991,7 +12839,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0417",
+      "id": "validation.0431",
       "checkId": "world.round-trip.current-root",
       "stage": "world",
       "severity": "error",
