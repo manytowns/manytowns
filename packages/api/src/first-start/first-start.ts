@@ -10,6 +10,7 @@ import { npcAccounts } from "../authentik/npc-accounts.ts";
 import type { ApiConfig } from "../config.ts";
 import { findOrCreatePlayerByIdentifier } from "../identity.ts";
 import type { BuildTarget } from "../map-builder/build-map.ts";
+import { installPropCollection } from "../map-builder/prop-collection.ts";
 import { hasRelease } from "../map-builder/released-art.ts";
 import { buildMapInWorker } from "../map-builder/run-build.ts";
 import { installEngineSheets, installGameSheets } from "../map-builder/shared-sheets.ts";
@@ -63,13 +64,19 @@ export async function firstStart(asked: FirstStart): Promise<void> {
 
   const target: BuildTarget = config;
   // A world release brings its own.
+  const isReleased = await hasRelease(config, asked.fetchImpl);
   const isThere =
-    (await hasRelease(config, asked.fetchImpl)) ||
-    !(await installEngineSheets(target, asked.pictures, asked.fetchImpl));
+    isReleased || !(await installEngineSheets(target, asked.pictures, asked.fetchImpl));
   say(isThere ? "The map pictures are there." : "Put the map pictures in place.");
   const { props } = asked.inEveryRoom ?? NO_GAME_ROOMS;
   if (props && (await installGameSheets(target, props, asked.fetchImpl))) {
     say("Put the pictures of the game's props in place.");
+  }
+  if (
+    !isReleased &&
+    (await installPropCollection(target, asked.pictures, props, asked.fetchImpl))
+  ) {
+    say("Put the props people can place in their homes in place.");
   }
   await buildTown(asked, staff.id, say);
   if (town.greeter) await addGreeter(asked, town.greeter, staff.id, say);

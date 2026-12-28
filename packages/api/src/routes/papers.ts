@@ -11,6 +11,7 @@ import type { ApiConfig } from "../config.ts";
 import { Refusal } from "../game/town.ts";
 import { PaperError, type Papers, type PaperSession } from "../papers.ts";
 import { ConductReportError } from "../reports/conduct-service.ts";
+import { theme } from "../theme.ts";
 import { gameScreenHtml } from "./game-screen.ts";
 import { answerPreflight, forScript } from "./map-script.ts";
 import { bagTabs } from "./bag-tabs.ts";
@@ -67,6 +68,14 @@ export function registerPaperRoutes(
     ["fonts/", ".woff2", "font/woff2"],
   ] as const) {
     for (const name of readdirSync(new URL(folder, ASSETS)).filter((one) => one.endsWith(end))) {
+      const own = theme.file(theme.letters.pictures[name.slice(0, -end.length)] ?? "");
+      if (own && end === ".png") {
+        const file = readFileSync(own.path);
+        app.get(`/chat/papers/${name}`, async (_request, reply) =>
+          reply.type(own.type).header("cache-control", "public, max-age=3600").send(file),
+        );
+        continue;
+      }
       const file = readFileSync(new URL(folder + name, ASSETS));
       app.get(`/chat/papers/${name}`, async (_request, reply) =>
         reply.type(type).header("cache-control", "public, max-age=3600").send(file),

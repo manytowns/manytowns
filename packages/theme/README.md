@@ -15,6 +15,7 @@ from Manytowns, never from another game.**
 | `former-names.json` | Only for a game that is older than the engine: [docs/a-game.md](../../docs/a-game.md#a-game-that-is-older-than-the-engine). |
 | `tarot/`            | The deck for tarot readings: [below](#a-tarot-deck).                                                                        |
 | `table/`            | Cards, boards, pieces and dice for the game tables: [below](#the-game-tables).                                              |
+| `letters/`          | The desk, papers, envelopes, seals and keys: [below](#letters-papers-and-keys).                                             |
 | `art/`              | Pictures for the screens. Nothing shows Manytowns' yet: the screens will.                                                   |
 
 A picture is replaced by one with the same name.
@@ -140,6 +141,58 @@ said uses the new names by itself, by computer players too. `lines` puts it in o
 
 The colors `felt`, `feltEdge`, `card`, `cardInk`, `cardRed`, `boardLight`, `boardDark` and `boardEdge` belong to
 `screens`.
+
+## Letters, papers and keys
+
+Letters, papers, keys, and the staff's handouts and mail all lie on one desk. Its colors belong to `screens`, and have
+names of their own, so that a new `ink` for the other screens doesn't end up on dark wood.
+
+| Color                                        | For                                                                                            |
+| -------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `desk`                                       | The desk. With this and no picture of its own, a game has a plain desk in this color.          |
+| `deskInk` `deskQuiet` `deskHeading`          | Text on the desk, text that matters less, and headings.                                        |
+| `deskAccent` `onDeskAccent`                  | The main button and the text on it, and what is chosen.                                        |
+| `deskBad`                                    | Something went wrong, and "New".                                                               |
+| `deskButton` `deskWell` `deskLine`           | Other buttons and tabs, fields to write in, and the lines around both.                         |
+| `deskPicked` `onDeskPicked` `deskPickedEdge` | The tab that is open.                                                                          |
+| `deskEdge` `deskShadow`                      | The heavy lines, and the shadow behind text and boxes. On a light desk, make the shadow light. |
+| `deskTag` `onDeskTag` `deskTagEdge`          | The label on a key and on the mailboxes.                                                       |
+| `paperInk` `paperQuiet`                      | What is written, and the smaller words on paper.                                               |
+| `paperAccent` `onPaperAccent`                | What only some can read on a paper, and its button.                                            |
+
+The fonts are `desk`, and `deskHeading`, which is `heading` when a game doesn't name it. `deskSize` in `shape` says how
+large the desk's picture is drawn: `288px 192px`, repeated, unless it says something else, such as `cover`.
+
+The pictures go in `letters/`, a `.png` or `.webp` each. Whatever is missing stays as it is.
+
+| Name                                             | What it is                                                                                            |
+| ------------------------------------------------ | ----------------------------------------------------------------------------------------------------- |
+| `desk`                                           | The desk, 3 wide by 2 high unless you set `deskSize`. Its edges have to meet.                         |
+| `paper-plain` `-lined` `-kraft` `-torn` `-burnt` | A sheet, square. Its border, a tenth of the way in, stays; the middle is stretched.                   |
+| `envelope-plain` `envelope-kraft`                | The front of a shut letter, 64 wide by 42 high. With `-back`, where the seal goes.                    |
+| `seals`                                          | 16 marks across and 8 waxes down, each square.                                                        |
+| `marks`                                          | The 16 marks by themselves, side by side, each square. Only their shape: they are drawn in `deskInk`. |
+| `mailboxes`                                      | Behind the heading at the Post Office, 6 wide by 5 high, repeated.                                    |
+| `key-brass` `key-iron` `key-rust`                | Keys, 14 wide by 30 high.                                                                             |
+
+`letters` in `theme.json` gives papers, handwritings, waxes and marks other names, and brings other handwritings:
+
+```json
+{
+  "letters": {
+    "names": { "kraft": "Bark", "elite": "Runes", "crow": "Raven" },
+    "hands": { "elite": { "file": "fonts/runes.woff2", "sizeAdjust": "120%" } },
+    "isPixelArt": false
+  }
+}
+```
+
+- The papers are `plain`, `lined`, `kraft`, `torn` and `burnt`.
+- The handwritings are `kalam`, `caveat`, `shadows`, `cedar`, `aurore`, `apple`, `reenie`, `salt`, `gochi`, `grace`,
+  `marker` and `elite`. One that is replaced is replaced in letters written before, too.
+- The waxes and marks have the names players see, in small letters: `red`, `crow`.
+- `isPixelArt` is `true` unless you say otherwise: the pictures keep their hard edges when they are drawn larger.
+- Anybody can still press "Easier to read" on a paper and get plain letters.
 
 ## A tarot deck
 

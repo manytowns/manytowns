@@ -130,7 +130,29 @@
       "cardRed": "#a32a1c",
       "boardLight": "#c49a68",
       "boardDark": "#845231",
-      "boardEdge": "#2b1a12"
+      "boardEdge": "#2b1a12",
+      "desk": "#362517",
+      "deskInk": "#efe6d6",
+      "deskQuiet": "#c9bba2",
+      "deskHeading": "#efe6d6",
+      "deskAccent": "#e0a347",
+      "onDeskAccent": "#1a1208",
+      "deskBad": "#ee9a80",
+      "deskButton": "#241b13",
+      "deskWell": "#130f0b",
+      "deskPicked": "#6b4a2b",
+      "onDeskPicked": "#fff1d6",
+      "deskPickedEdge": "#a67c4c",
+      "deskLine": "#5e4a34",
+      "deskEdge": "#150e08",
+      "deskShadow": "#000000",
+      "deskTag": "#d9c594",
+      "onDeskTag": "#2a2013",
+      "deskTagEdge": "#6a5a35",
+      "paperInk": "#2a2013",
+      "paperQuiet": "#4d3c20",
+      "paperAccent": "#6d2f14",
+      "onPaperAccent": "#f6ecd0"
     },
     "fonts": {
       "heading": {
@@ -144,7 +166,14 @@
             "sizeAdjust": "130%"
           }
         ]
+      },
+      "desk": {
+        "fallback": "system-ui, sans-serif",
+        "weight": 400
       }
+    },
+    "shape": {
+      "deskSize": "288px 192px"
     }
   }
 }

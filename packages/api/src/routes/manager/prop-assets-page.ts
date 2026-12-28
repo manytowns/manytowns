@@ -576,6 +576,15 @@ function countedProps(count: number): string {
   return `<b>${count.toLocaleString("en-US")}</b> ${count === 1 ? "prop" : "props"}`;
 }
 
+/** What an update brought was looked at before it was sent out, so nobody has to tick it all. */
+function renderPublishNew(count: number): string {
+  if (count === 0) return "";
+  const all = count === 1 ? "the new prop" : `all ${count.toLocaleString("en-US")} new props`;
+  const them = count === 1 ? "it" : "them";
+  const confirm = `Publish ${all}? Players and builders can place ${them} right away. You can still disable any prop later.`;
+  return `<form method="post" action="/manager${PROP_ASSET_ADMIN_BASE_PATH}/publish-new" data-confirm="${esc(confirm)}" class="publish-new"><button class="mini-btn mini-btn-primary" type="submit">Publish ${all}</button></form>`;
+}
+
 /** Says, above the table, what is waiting on staff and where to find it: the
  * filters alone hid both the counts and the next step. */
 function renderWaiting(result: PropAssetListResult, filter: PropAssetListFilter): string {
@@ -594,13 +603,16 @@ function renderWaiting(result: PropAssetListResult, filter: PropAssetListFilter)
   }
   const unpublished = result.unpublishedCount ?? 0;
   if (unpublished) {
+    // Some may be drafts because staff took them back.
+    const newCount = result.newCount ?? 0;
+    const isAllNew = newCount === unpublished;
     const them = unpublished === 1 ? "it" : "them";
     const next =
       filter.status === "draft"
         ? ` Tick the ones to release and publish them with the bar under the table.`
         : ` <a href="${esc(propAssetListHref({ ...base, status: "draft" }, 1))}">Show ${them}</a>`;
     notes.push(
-      `<p class="notes" role="status">${countedProps(unpublished)} ${unpublished === 1 ? "is" : "are"} new and not published yet, so builders cannot use ${them}.${next}</p>`,
+      `<p class="notes" role="status">${countedProps(unpublished)} ${unpublished === 1 ? "is" : "are"} ${isAllNew ? "new and " : ""}not published yet, so builders cannot use ${them}.${next}</p>${renderPublishNew(newCount)}`,
     );
   }
   return notes.join("\n  ");

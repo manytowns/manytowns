@@ -157,20 +157,45 @@ function failure(
   return { ok: false, statusCode, title, message };
 }
 
+async function staffProblem(
+  tx: AssetTransaction,
+  actorPlayerId: string,
+): Promise<MutationFailure | null> {
+  const [actor] = await tx
+    .select({ isStaff: schema.players.isStaff, isGm: schema.players.isGm })
+    .from(schema.players)
+    .where(eq(schema.players.id, actorPlayerId))
+    .for("update");
+  return actor?.isStaff || actor?.isGm
+    ? null
+    : failure(403, "Staff access changed", "Your staff authority is no longer active.");
+}
+
+/** A draft whose picture is the one that was reviewed. */
+function canPublish(row: AssetRow, item: WorldPropManifestItem | undefined): boolean {
+  return (
+    item !== undefined &&
+    row.availabilityState === "draft" &&
+    row.moderationState === "draft" &&
+    row.healthStatus === "healthy" &&
+    row.currentSourceSpineSha256 === item.sourceDigest &&
+    row.licenseShareAlike === item.licenseShareAlike &&
+    row.currentSourceSpineSha256 === row.reviewedSourceSpineSha256
+  );
+}
+
+/** One that was published once is a draft because somebody on staff took it back. */
+const isNew = (row: AssetRow, item: WorldPropManifestItem | undefined): boolean =>
+  row.publishedAt === null && canPublish(row, item);
+
 async function mutationContext(
   tx: AssetTransaction,
   id: string,
   actorPlayerId: string,
   expectedVersion: string,
 ): Promise<{ ok: true; row: AssetRow } | MutationFailure> {
-  const [actor] = await tx
-    .select({ isStaff: schema.players.isStaff, isGm: schema.players.isGm })
-    .from(schema.players)
-    .where(eq(schema.players.id, actorPlayerId))
-    .for("update");
-  if (!actor?.isStaff && !actor?.isGm) {
-    return failure(403, "Staff access changed", "Your staff authority is no longer active.");
-  }
+  const notStaff = await staffProblem(tx, actorPlayerId);
+  if (notStaff) return notStaff;
   if (!ASSET_ID.test(id)) {
     return failure(404, "Asset not found", "No such world-prop registry row.");
   }
@@ -610,6 +635,7 @@ export function createWorldPropAssetAdminService(
         page,
         pageSize: filter.pageSize,
         unpublishedCount: rows.filter((row) => row.availabilityState === "draft").length,
+        newCount: rows.filter((row) => isNew(row, items.get(row.manifestKey))).length,
         drift: {
           missingRegistry: manifest.items
             .filter((item) => !rowKeys.has(item.manifestKey))
@@ -831,16 +857,7 @@ export function createWorldPropAssetAdminService(
         let set: Partial<typeof schema.assetRegistry.$inferInsert>;
         switch (input.action) {
           case "publish": {
-            const item = items.get(before.manifestKey);
-            if (
-              !item ||
-              before.availabilityState !== "draft" ||
-              before.moderationState !== "draft" ||
-              before.healthStatus !== "healthy" ||
-              before.currentSourceSpineSha256 !== item.sourceDigest ||
-              before.licenseShareAlike !== item.licenseShareAlike ||
-              before.currentSourceSpineSha256 !== before.reviewedSourceSpineSha256
-            ) {
+            if (!canPublish(before, items.get(before.manifestKey))) {
               return failure(
                 422,
                 "Cannot publish",
@@ -936,6 +953,47 @@ export function createWorldPropAssetAdminService(
           reason,
         });
         return { ok: true };
+      });
+    },
+
+    async publishNewProps({ actorPlayerId }) {
+      return db.transaction(async (tx) => {
+        await lockAssetRegistry(tx);
+        const notStaff = await staffProblem(tx, actorPlayerId);
+        if (notStaff) return notStaff;
+        const drafts = await tx
+          .select()
+          .from(schema.assetRegistry)
+          .where(
+            and(
+              eq(schema.assetRegistry.assetType, "world_prop"),
+              eq(schema.assetRegistry.availabilityState, "draft"),
+            ),
+          )
+          .for("update");
+        const fresh = drafts.filter((row) => isNew(row, items.get(row.manifestKey)));
+        for (const before of fresh) {
+          const now = nextMutationTime(before);
+          const [after] = await tx
+            .update(schema.assetRegistry)
+            .set({
+              availabilityState: "live",
+              moderationState: "live",
+              publishedAt: now,
+              publishedBy: actorPlayerId,
+              updatedBy: actorPlayerId,
+              updatedAt: now,
+            })
+            .where(eq(schema.assetRegistry.id, before.id))
+            .returning();
+          invariant(after, `publishing lost ${before.manifestKey}`);
+          await writeStaffAudit(tx, before, after, actorPlayerId, "publish", {
+            field: "availabilityState",
+            oldValue: before.availabilityState,
+            newValue: after.availabilityState,
+          });
+        }
+        return { ok: true, published: fresh.length };
       });
     },
 

@@ -255,6 +255,7 @@ export function layout(
 	  .actions { display:flex; flex-wrap:wrap; gap:.5rem; align-items:center; margin-top:.75rem; }
 	  .detail-stack .actions > details[open] { flex-basis:100%; }
 	  .detail-stack .actions > details[open] > .fields { display:flex; margin-top:.75rem; }
+	  .publish-new { margin:0 0 1rem; }
 	  .actions form, .card-actions form { display:inline; }
 	  /* Keeps the two halves of a segmented toggle on one line inside an actions row. */
 	  .actions form.seg-toggle, .card-actions form.seg-toggle { display:inline-flex; }

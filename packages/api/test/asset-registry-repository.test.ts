@@ -1090,6 +1090,53 @@ describe("world-prop asset registry repository", () => {
     }
   });
 
+  it("publishes what updates brought in one go, but not what staff took back", async () => {
+    const source = productionWorldPropManifest();
+    const known = new Set((await loadWorldPropRegistryRows(db)).map((row) => row.manifestKey));
+    const added = source.items.filter((item) => !known.has(item.manifestKey)).slice(0, 3);
+    const items = [...source.items.filter((item) => known.has(item.manifestKey)), ...added];
+    const manifest = { ...source, itemCount: items.length, items };
+    await activateWorldPropManifest(manifest, db);
+    const service = createWorldPropAssetAdminService(db, manifest, "https://maps.example.test");
+    const rowOf = async (index: number) =>
+      (await loadWorldPropRegistryRows(db)).find(
+        (row) => row.manifestKey === added[index]!.manifestKey,
+      )!;
+    const change = async (action: "publish" | "revoke") =>
+      expect(
+        await service.transitionProp({
+          id: (await rowOf(0)).id,
+          actorPlayerId: staff.id,
+          expectedVersion: versionOf(await rowOf(0)),
+          action,
+          reason: action === "revoke" ? "not here" : undefined,
+        }),
+      ).toEqual({ ok: true });
+    await change("publish");
+    await change("revoke");
+
+    const newCount = async () =>
+      (await service.listProps({ q: "", page: 1, pageSize: 1 })).newCount!;
+    const waiting = await newCount();
+    expect(waiting).toBeGreaterThanOrEqual(2);
+    expect(await service.publishNewProps({ actorPlayerId: player.id })).toMatchObject({
+      ok: false,
+      statusCode: 403,
+    });
+    expect(await service.publishNewProps({ actorPlayerId: staff.id })).toEqual({
+      ok: true,
+      published: waiting,
+    });
+    expect(await rowOf(0)).toMatchObject({ availabilityState: "draft" });
+    expect(await rowOf(1)).toMatchObject({ availabilityState: "live", publishedBy: staff.id });
+    expect((await auditsFor((await rowOf(2)).id)).at(-1)).toMatchObject({
+      actorPlayerId: staff.id,
+      action: "publish",
+      newValue: "live",
+    });
+    expect(await newCount()).toBe(0);
+  });
+
   it("answers not found for an id that is not an id, without asking the database", async () => {
     const manifest = productionWorldPropManifest();
     const service = createWorldPropAssetAdminService(db, manifest, "https://maps.example.test");

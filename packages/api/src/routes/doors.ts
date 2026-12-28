@@ -38,7 +38,7 @@ import { findCharacterInRoom, othersInRoom } from "../room-characters.ts";
 import { bagTabs } from "./bag-tabs.ts";
 import { gameScreenHtml } from "./game-screen.ts";
 import { answerPreflight, forScript } from "./map-script.ts";
-import { DESK_CSS } from "./papers-page.ts";
+import { DESK_CSS, PIXELS } from "./papers-page.ts";
 
 const UUID = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/iu;
 
@@ -303,25 +303,25 @@ export function registerDoorRoutes(
   });
 }
 
-const KEYS_CSS = `${DESK_CSS}  main{flex:1;overflow-y:auto;padding:18px 14px;scrollbar-color:#7a5c3c transparent}
+const KEYS_CSS = `${DESK_CSS}  main{flex:1;overflow-y:auto;padding:18px 14px;scrollbar-color:var(--desk-picked-edge) transparent}
   #keys{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px;align-items:start}
   #say{margin:0 0 12px}
   #say:empty{display:none}
   .key{display:grid;grid-template-columns:44px 1fr;gap:10px;align-items:start}
-  .key>i{width:42px;height:90px;background:url("/chat/papers/k-brass.png") 0 0/100% 100%;image-rendering:pixelated;
+  .key>i{width:42px;height:90px;background:url("/chat/papers/k-brass.png") 0 0/100% 100%;image-rendering:${PIXELS};
     filter:drop-shadow(3px 3px 0 #0008);transform-origin:50% 8px;rotate:6deg}
   .key.k-iron>i{background-image:url("/chat/papers/k-iron.png");rotate:-4deg}
   .key.k-rust>i{background-image:url("/chat/papers/k-rust.png")}
-  .tag{background:#d9c594;color:#2a2013;border:3px solid #6a5a35;padding:10px 12px 10px 20px;display:grid;gap:8px;
+  .tag{background:var(--desk-tag);color:var(--on-desk-tag);border:3px solid var(--desk-tag-edge);padding:10px 12px 10px 20px;display:grid;gap:8px;
     text-shadow:none;clip-path:polygon(14px 0,100% 0,100% 100%,14px 100%,0 calc(100% - 14px),0 14px)}
-  .tag h2{overflow-wrap:anywhere}
-  .tag .dim{color:#4d3c20}
+  .tag h2{overflow-wrap:anywhere;color:inherit}
+  .tag .dim{color:color-mix(in srgb,var(--on-desk-tag) 85%,var(--desk-tag))}
   .tag :is(button,select){color:var(--ink)}
   ul{list-style:none;padding:0;display:grid;gap:6px}
   li{display:flex;align-items:center;justify-content:space-between;gap:10px}
   li span{overflow-wrap:anywhere}
   .row{display:flex;flex-wrap:wrap;gap:8px}
-  .row select{flex:1 1 180px;background:#130f0b;border:1px solid var(--line-2);border-radius:4px;min-height:44px;
+  .row select{flex:1 1 180px;background:var(--desk-well);border:1px solid var(--line-2);border-radius:4px;min-height:44px;
     padding:4px 10px;font-size:16px}
 `;
 
