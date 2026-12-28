@@ -24,12 +24,15 @@ import {
   onlyChoice,
   type FarkleView,
 } from "./rp-farkle.ts";
+import { dominoesHow, drawDominoes } from "./rp-dominoes.ts";
+import { drawHearts, heartsHow } from "./rp-hearts.ts";
 import { drawRaffle, raffleHow, type RaffleView } from "./rp-raffle.ts";
 import { drawRoulette, rouletteHow, type RouletteView } from "./rp-roulette.ts";
 import { drawPays, drawSlots, slotsHow, spinLeft, type SlotsView } from "./rp-slots.ts";
 import { bankClock } from "./rp-bank-game.ts";
 import { drawLiars, liarsClock, liarsHow, type LiarsView } from "./rp-liars-dice.ts";
 import { amount, cardName, drawCard } from "./rp-playing-cards.ts";
+import { pointsClock, type PointsView } from "./rp-points-game.ts";
 import {
   askScreen,
   byId,
@@ -143,7 +146,8 @@ export type GameView =
   | AnchorView
   | RouletteView
   | SlotsView
-  | RaffleView;
+  | RaffleView
+  | PointsView;
 
 export interface GameTableView {
   table: {
@@ -689,6 +693,16 @@ function drawGame(table: Table): [felt: HTMLElement, top: HTMLElement[], more: H
     holdDeal(felt);
     return [felt, [], [...stands, drawHow(anchorHow(rules))]];
   }
+  if (game.kind === "hearts-game") {
+    const felt = drawHearts(game, { picked, mode, stakes, rules }, note, page);
+    holdDeal(felt);
+    return [felt, [], [...stands, drawHow(heartsHow(rules, stakes))]];
+  }
+  if (game.kind === "dominoes") {
+    const felt = drawDominoes(game, { picked, mode, stakes, rules }, note, page);
+    holdDeal(felt);
+    return [felt, [], [...stands, drawHow(dominoesHow(rules, stakes))]];
+  }
   if (game.kind === "roulette") {
     const felt = drawRoulette(game, { picked, stakes, rules }, note, page);
     holdDeal(felt);
@@ -978,7 +992,10 @@ function render(): void {
   leave.textContent = out;
   const active = document.activeElement;
   if (active && active !== document.body)
-    held = active.closest(".acts,#thrown,#mine,#hands,#cloth,#bidding,#board.mancala") !== null;
+    held =
+      active.closest(
+        ".acts,#thrown,#mine,#hands,#cloth,#bidding,#board.mancala,#board.backgammon",
+      ) !== null;
   const log = document.getElementById("log");
   const scrolled = log ? log.scrollHeight - log.scrollTop - log.clientHeight > 30 : false;
   const top = log?.scrollTop ?? 0;
@@ -996,6 +1013,7 @@ function render(): void {
         ".acts .main:enabled",
         "#thrown button",
         "#hands button",
+        "#mine button",
         "#cloth button:enabled",
         "#board.mancala button",
         ".acts button:enabled",
@@ -1021,6 +1039,7 @@ function tick(): void {
   else if (game.kind === "twenty-one") twentyOneClock(game, left);
   else if (game.kind === "liars-dice") liarsClock(game, left);
   else if (game.kind === "crown-and-anchor" || game.kind === "roulette") bankClock(game, left);
+  else if (isPoints(game)) pointsClock(game, left);
   // Nobody needs a clock ticking over a chess board until it is nearly out.
   else if (left <= 60) clock.textContent = `${left} seconds left`;
 }
@@ -1032,9 +1051,12 @@ const isStillThere = ({ computer, left }: { computer: boolean; left: boolean }):
 const isMyThrow = ({ turn, me, dice, isBust }: FarkleView): boolean =>
   me !== null && turn === me.id && dice.length > 0 && !isBust;
 
+const isPoints = (game: GameView): game is PointsView =>
+  game.kind === "hearts-game" || game.kind === "dominoes";
+
 /** Cards or dice lie open that the next deal or throw takes away. */
 const isBetweenHands = (game: GameView | undefined): boolean =>
-  game?.kind === "liars-dice"
+  game?.kind === "liars-dice" || (game && isPoints(game))
     ? game.phase === "shown"
     : (game?.kind === "poker" ||
         game?.kind === "twenty-one" ||
@@ -1230,7 +1252,8 @@ if (typeof document !== "undefined" && document.getElementById("game")) {
   byId("leave").addEventListener("click", () => {
     const game = view?.table?.view;
     const isIn =
-      ((game?.kind === "farkle" || game?.kind === "liars-dice") && game.me?.isPlaying === true) ||
+      ((game?.kind === "farkle" || game?.kind === "liars-dice" || (game && isPoints(game))) &&
+        game.me?.isPlaying === true) ||
       (game?.kind === "twenty-one" && isInRound(game));
     const isRunning =
       game?.kind === "raffle" && game.me?.isHost && game.phase === "open" && game.tickets > 0;

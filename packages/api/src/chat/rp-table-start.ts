@@ -26,6 +26,8 @@ const ICONS: Record<GameId, string> = {
     '<rect x="4" y="5" width="24" height="22" rx="3"/><path d="M9 13c0-4 6-4 6 0 0 3-6 4-6 8h6M20 12l2.500-2v11"/>',
   farkle:
     '<rect x="4" y="12" width="15" height="15" rx="3"/><rect class="over" x="15" y="4" width="13" height="13" rx="3" transform="rotate(14 21 10)"/><g class="full"><circle cx="8.500" cy="16.500" r="1.600"/><circle cx="14.500" cy="22.500" r="1.600"/><circle cx="11.500" cy="19.500" r="1.600"/><circle cx="21.500" cy="10.500" r="1.800"/></g>',
+  "hearts-game":
+    '<rect x="6" y="4" width="20" height="24" rx="3"/><path class="full" d="M16 22c-5-4-6.500-6-6.500-8.500 0-3.500 4.500-4.500 6.500-1.500 2-3 6.500-2 6.500 1.500 0 2.500-1.500 4.500-6.500 8.500z"/>',
   "liars-dice":
     '<path d="M8 5h16l3 17H5z"/><path d="M4 22h24"/><rect class="over" x="12" y="19" width="10" height="10" rx="2"/><g class="full"><circle cx="15" cy="22" r="1.300"/><circle cx="19" cy="26" r="1.300"/></g>',
   "crown-and-anchor":
@@ -42,6 +44,10 @@ const ICONS: Record<GameId, string> = {
     '<ellipse cx="16" cy="20" rx="11" ry="5"/><path d="M5 20v4c0 3 5 5 11 5s11-2 11-5v-4M5 13v5M27 13v5"/><ellipse class="over" cx="16" cy="12" rx="11" ry="5"/>',
   "four-in-a-row":
     '<rect x="4" y="4" width="24" height="24" rx="3"/><g class="full"><circle cx="10" cy="22" r="2.600"/><circle cx="16" cy="16" r="2.600"/><circle cx="22" cy="10" r="2.600"/></g><circle cx="22" cy="22" r="1.500"/><circle cx="16" cy="22" r="1.500"/>',
+  backgammon:
+    '<rect x="3" y="4" width="26" height="24" rx="2"/><path d="M16 4v24"/><path class="full" d="M5 6h4l-2 9zM10 6h4l-2 9zM18 26h4l-2-9zM23 26h4l-2-9z"/><circle cx="7" cy="23" r="2.500"/><circle cx="25" cy="9" r="2.500"/>',
+  dominoes:
+    '<rect x="4" y="3" width="12" height="22" rx="2.500"/><path d="M4 14h12"/><rect class="over" x="13" y="17" width="17" height="11" rx="2.500"/><path d="M21.500 17v11"/><g class="full"><circle cx="10" cy="8.500" r="1.600"/><circle cx="7.500" cy="17" r="1.500"/><circle cx="17.300" cy="22.500" r="1.500"/><circle cx="24.500" cy="20" r="1.300"/><circle cx="27" cy="25" r="1.300"/></g>',
   mancala:
     '<rect x="2" y="8" width="28" height="16" rx="6"/><circle cx="12" cy="13" r="2.300"/><circle cx="20" cy="13" r="2.300"/><circle cx="12" cy="20" r="2.300"/><circle cx="20" cy="20" r="2.300"/><g class="full"><circle cx="6.500" cy="14.500" r="1.300"/><circle cx="6.500" cy="18" r="1.300"/><circle cx="25.500" cy="16" r="1.300"/></g>',
 };
@@ -60,7 +66,8 @@ export interface Chosen {
 export const setupOf = ({ setups, isAlone }: Chosen, id: GameId): Setup =>
   (setups[id] ??= {
     rules: {},
-    computers: isAlone ? Math.min(1, gameKind(id)!.mostComputers) : 0,
+    computers:
+      gameKind(id)!.usualComputers ?? (isAlone ? Math.min(1, gameKind(id)!.mostComputers) : 0),
     hard: false,
     each: 0,
   });
