@@ -39,6 +39,11 @@ export function homeOf(authentikSub: string): string | null {
   return authentikSub.slice(GUEST.length, authentikSub.lastIndexOf(":"));
 }
 
+/** How somebody is known who came in without an account (visitors/visitors.ts). */
+export const VISITOR = "visitor:";
+export const isVisitor = (player: { authentikSub: string }): boolean =>
+  player.authentikSub.startsWith(VISITOR);
+
 export class IdentityReconciliationError extends Error {
   constructor(message = "Trusted identity keys resolve to conflicting player rows") {
     super(message);
@@ -88,7 +93,7 @@ export function identityFromHeaders(
   const email = request.headers["x-authentik-email"];
   const username = request.headers["x-authentik-username"];
   if (typeof sub !== "string" || sub.trim().length === 0) return null;
-  if (sub.trim().startsWith(GUEST)) return null;
+  if (sub.trim().startsWith(GUEST) || sub.trim().startsWith(VISITOR)) return null;
   return {
     sub: sub.trim(),
     email: typeof email === "string" ? normalizeEmail(email) : "",
@@ -560,7 +565,8 @@ async function dropEmptySecondRow(tx: DbLike, { sub, email }: Identity): Promise
   }
 }
 
-function isHeldByAnotherRow(error: unknown): boolean {
+/** Whether a row could not be deleted because others point at it. */
+export function isHeldByAnotherRow(error: unknown): boolean {
   const { code } = ((error as Error).cause ?? error) as { code?: string };
   return code === "23001" || code === "23503";
 }
@@ -674,6 +680,10 @@ export async function findOrCreatePlayerByIdentifier(
     );
     if (existing) {
       return applyPlatformAdminFlags(tx as unknown as Db, existing, normalizedIdentifier, options);
+    }
+    // An old browser must not bring back a visitor who was deleted.
+    if (normalizedIdentifier.startsWith(VISITOR)) {
+      throw new IdentityReconciliationError("This visit is over");
     }
     const [created] = await tx
       .insert(schema.players)

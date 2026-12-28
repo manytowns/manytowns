@@ -207,6 +207,7 @@ export function housingErrorMessage(status: number, code: string | null): string
   return "That didn't work just now. Try again in a minute.";
 }
 
+const NOT_FOR_VISITORS = "You need an account to have a property here.";
 const LIST_FAILED = "The list isn't loading. Try again in a minute.";
 
 /** "maps/demo/rust-market.wam" and "shop-55" as a player would say them. */
@@ -369,6 +370,11 @@ async function loadHousing(
     });
     const body = await responseJson(response);
     if (generation !== loadGeneration) return "stale";
+    if (response.status === 403) {
+      renderIncomplete();
+      setState(NOT_FOR_VISITORS);
+      return "loaded";
+    }
     if (!response.ok) {
       renderIncomplete();
       setState(

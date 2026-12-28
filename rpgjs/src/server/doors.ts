@@ -106,6 +106,7 @@ export function mindDoors() {
         place(one);
       }
     },
+    forget: (room: string): void => void rooms.delete(room),
     /** Something may stand in a doorway now, or no longer. */
     placeAgain(room: string): void {
       for (const one of minded.values()) if (one.room === room) place(one);

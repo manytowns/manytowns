@@ -24,7 +24,7 @@ export const guestName = ({ from, id }: Pick<Pass, "from" | "id">): string =>
   `${GUEST}${from}:${id}`;
 
 /** As a new character's name is read (accounts/plain-characters.ts). */
-const plainName = (name: string): string =>
+export const plainName = (name: string): string =>
   name
     .replace(/\p{Cf}/gu, "")
     .replace(/[\s\p{Cc}]+/gu, " ")

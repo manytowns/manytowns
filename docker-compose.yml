@@ -192,6 +192,8 @@ services:
       ADMIN_API_TOKEN: ${ADMIN_API_TOKEN}
       ADMIN_SOCKETS_TOKEN: ${ADMIN_SOCKETS_TOKEN:?set a dedicated game admin socket token}
       NPC_SUPERVISOR_TOKEN: ${NPC_SUPERVISOR_TOKEN:?set a dedicated NPC supervisor token}
+      # Where visitors without an account come from, to count them by address. As the proxy above has it.
+      TRUSTED_PROXIES: ${TRUSTED_PROXIES:-}
       # Seals the cookie that says who signed in.
       SESSION_SECRET: ${PLAY_SECRET_KEY:?not in .env. CHANGELOG.md has its name from before}
       # Named after the application in play-oidc.yaml, which is the same on every site. The client ID may differ.

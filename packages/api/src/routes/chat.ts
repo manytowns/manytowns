@@ -36,11 +36,13 @@ import {
   findOrCreatePlayerByIdentifier,
   identityFromHeaders,
   IdentityReconciliationError,
+  isVisitor,
 } from "../identity.ts";
 import { activeBanForPlayer, canonicalRoomUrl } from "../player-management/moderation.ts";
 import { isCanonicalRoomStoragePath } from "../registry/room-path.ts";
 import { findCharacterInRoom } from "../room-characters.ts";
 import { roomTokenMatchesPlayer, verifyRoomToken } from "../room-token.ts";
+import { sharedRoom } from "../visitors/copies.ts";
 import { mapStorageRoomUrl } from "../world-registry.ts";
 import { createInbox } from "../inbox.ts";
 import { createStaffMessages } from "../staff-messages.ts";
@@ -984,7 +986,9 @@ export function registerChatRoutes(
         scheduleWindow: schema.npcs.scheduleWindow,
       })
       .from(schema.npcs)
-      .where(and(eq(schema.npcs.roomPath, session.roomId), eq(schema.npcs.enabled, true)));
+      .where(
+        and(eq(schema.npcs.roomPath, sharedRoom(session.roomId)), eq(schema.npcs.enabled, true)),
+      );
     const now = deps.npcNow?.() ?? new Date();
     return reply.send({
       npcs: rows
@@ -1615,6 +1619,9 @@ export function registerChatRoutes(
         error: "unauthenticated",
         code: "unauthenticated",
       });
+    }
+    if (isVisitor(session.player)) {
+      return housingResponse(reply, 403, { error: "visitor", code: "visitor" });
     }
     if (!deps.plotClaims || !deps.plotOccupancy) return housingUnavailable(request, reply);
     try {

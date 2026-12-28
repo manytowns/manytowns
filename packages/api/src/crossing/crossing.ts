@@ -13,7 +13,7 @@ import { and, eq, schema, type Db } from "@manytowns/db";
 import { loadPlayedCharacter } from "../character-selection.ts";
 import type { ApiConfig } from "../config.ts";
 import type { GameParts } from "../game/game.ts";
-import { findPlayerByIdentifier, homeOf } from "../identity.ts";
+import { findPlayerByIdentifier, homeOf, isVisitor } from "../identity.ts";
 import { activeBanForPlayer } from "../player-management/moderation.ts";
 import { admit, createPasswordCheck, isAdmitted, isInvite, readGate } from "./gate.ts";
 import { readFinds } from "./finder.ts";
@@ -156,6 +156,9 @@ export function createCrossing(
       return world.welcomes ? { go: to.href } : NO_WAY;
     }
     if (home) return refuse("You are a guest here", "Go home first, and set out from there.");
+    if (isVisitor(player)) {
+      return refuse("You are visiting", "Only somebody with an account here can go there.");
+    }
 
     const room = new URL(from ?? "/", own).href;
     const { ban } = await activeBanForPlayer(db, player.id, room);

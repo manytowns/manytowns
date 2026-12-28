@@ -34,6 +34,8 @@ import { registerViewerRoutes } from "./routes/viewer.ts";
 import { registerManagerRoutes } from "./routes/manager.ts";
 import { chatPlayer, chatRoomTokenSession, registerChatRoutes } from "./routes/chat.ts";
 import { sweepChat } from "./chat/ooc-chat.ts";
+import { sharedRoom } from "./visitors/copies.ts";
+import { assertVisitors, createVisitors } from "./visitors/visitors.ts";
 import { sweepStaffMessages } from "./staff-messages.ts";
 import { registerChatRetentionScheduler } from "./chat/chat-retention-scheduler.ts";
 import {
@@ -107,6 +109,16 @@ function withItsProps({ name, props }: Game, parts: GameParts): GameParts {
   return props
     ? { ...parts, maps: { ...others, offered, inEveryRoom: { ...inEveryRoom, props } } }
     : parts;
+}
+
+/** Visitors' copies of a room are drawn from its map, or from the one the game draws it from. */
+function withVisitorsCopies(parts: GameParts): GameParts {
+  if (!parts.visitors?.haveTownAlone) return parts;
+  const mapOf = parts.rooms?.mapOf ?? ((roomPath: string) => roomPath);
+  return {
+    ...parts,
+    rooms: { ...parts.rooms, mapOf: (roomPath) => mapOf(sharedRoom(roomPath)) },
+  };
 }
 
 export function buildApp(deps: AppDeps) {
@@ -204,7 +216,10 @@ export function buildApp(deps: AppDeps) {
     propTaxonomy: worldPropTaxonomy,
     warn,
   });
-  const parts = withItsProps(game, opened);
+  const parts = withVisitorsCopies(withItsProps(game, opened));
+  assertVisitors(parts);
+  let isHere = (_playerId: string) => false;
+  const visitors = createVisitors(db, config, parts, { warn, isHere: (id) => isHere(id) });
   assertStartHour(parts);
   useGameRooms(mapAnswers(parts.maps).inEveryRoom);
   const { emailAccounts } = config;
@@ -245,7 +260,7 @@ export function buildApp(deps: AppDeps) {
   // prefix in ADMIN_API_URL silently breaks joinRoom while the pusher (string
   // concatenation) keeps working. ADMIN_API_URL must be origin-only.
   app.register(async (scope) => {
-    registerAdminApiRoutes(scope, config, db, plotClaims.prepareWorldBanRelease, parts);
+    registerAdminApiRoutes(scope, config, db, plotClaims.prepareWorldBanRelease, parts, visitors);
   });
 
   // Avatar cache self-heal uses its own least-privilege token, never the game's master
@@ -384,6 +399,7 @@ export function buildApp(deps: AppDeps) {
       game: parts,
     });
     peopleHere = () => chat.whosHere.everybody(new Date());
+    isHere = (playerId) => chat.whosHere.isHere(playerId, new Date());
     // The retention sweep ships WITH the disclosure that promises it: the
     // panel tells players whispers are kept 30 days, which is only true while
     // something deletes them.
@@ -391,6 +407,7 @@ export function buildApp(deps: AppDeps) {
       whispers: () => chat.whisperEscrow.sweepExpired(),
       "chat messages": () => sweepChat(db),
       "staff messages": () => sweepStaffMessages(db),
+      ...(visitors.isOn && { visitors: () => visitors.sweep() }),
     });
   });
 

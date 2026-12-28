@@ -20,6 +20,7 @@ import type { DoorState, Playing, TownRules } from "./game/town.ts";
 import { isOwnerOnly } from "./home-doors.ts";
 import { canonicalRoomUrl } from "./player-management/moderation.ts";
 import { ROOM_TOKEN_TTL_MS } from "./room-token.ts";
+import { isOwnDoor, sharedRoom } from "./visitors/copies.ts";
 import { mapStorageRoomUrl } from "./world-registry.ts";
 
 export type Door = typeof schema.doors.$inferSelect;
@@ -71,14 +72,17 @@ export async function doorAt(
 export async function isBehindDoor(db: Db, path: string): Promise<boolean> {
   const door = await db.query.doors.findFirst({
     columns: { id: true },
-    where: eq(schema.doors.targetPath, path),
+    where: and(eq(schema.doors.targetPath, sharedRoom(path)), isOwnDoor),
   });
   return door !== undefined;
 }
 
 /** Every room that a door leads to, for lists that must not show them to players. */
 export async function pathsBehindDoors(db: Db): Promise<Set<string>> {
-  const rows = await db.selectDistinct({ path: schema.doors.targetPath }).from(schema.doors);
+  const rows = await db
+    .selectDistinct({ path: schema.doors.targetPath })
+    .from(schema.doors)
+    .where(isOwnDoor);
   return new Set(rows.flatMap(({ path }) => path ?? []));
 }
 

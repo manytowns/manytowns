@@ -3,7 +3,7 @@ import {
   type AuthentikSourceConnection,
   type AuthentikUser,
 } from "../authentik/admin-client.ts";
-import { homeOf } from "../identity.ts";
+import { homeOf, isVisitor } from "../identity.ts";
 import { outsideIdentity } from "../outside-identity.ts";
 import {
   authentikPlayerKey,
@@ -162,8 +162,8 @@ export function buildIdentityLint(
     }
 
     for (const player of players) {
-      // Guests from another world never have one.
-      if (homeOf(player.authentikSub)) continue;
+      // Guests from another world and visitors never have one.
+      if (homeOf(player.authentikSub) || isVisitor(player)) continue;
       if (!userBySub.has(player.authentikSub)) {
         findings.push(
           finding(
