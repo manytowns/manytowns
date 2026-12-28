@@ -87,6 +87,7 @@ const SHAPES: readonly ((x: number, y: number) => BuildingRecord)[] = [
   (x, y) => brick(x, y, { width: 7, roofRecipe: "steep-hip-dormers" }),
   (x, y) => brick(x, y, { width: 4, roofRecipe: "side-gable" }),
   (x, y) => brick(x, y, { width: 8, roofRecipe: "side-gable-dormers" }),
+  (x, y) => brick(x, y, { width: 6, roofRecipe: "flat", roofFamily: "flat-tar" }),
   (x, y) =>
     brick(x, y, {
       floors: [

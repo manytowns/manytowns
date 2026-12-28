@@ -6,15 +6,19 @@
  * src/plan/edit.ts.
  */
 import {
+  FIRE_ESCAPE_WIDTH,
   MANSARD_FAMILIES,
   minBuildingWidth,
   ROOF_FAMILIES,
   ROOF_RECIPES,
+  roofFamiliesOf,
   STOREFRONT_FAMILIES,
+  upperFloors,
   validateBuildingRecord,
   WALL_VICTORIAN,
   type BuildingRecord,
 } from "../packs/building-bands.ts";
+import { MARKING_TILES, markingLineTile, PACK_CITY_STREETS } from "../packs/city-streets.ts";
 import { PACK_LPCT_BRICKS, PACK_LPCT_FLOORS, PACK_LPCT_WALLS } from "../packs/lpc-imported.ts";
 import type { TilesetPack } from "../src/pack.ts";
 import { buildingClash, buildingShape, facadeFitError } from "../packs/building-footprint.ts";
@@ -80,6 +84,7 @@ import {
   blankPlan,
   boxOf,
   brushCorners,
+  changeBuilding,
   clearTrees,
   doorsOfBuilding,
   freeAreaName,
@@ -91,6 +96,7 @@ import {
   openFence,
   overlap,
   paintGround,
+  paintMarking,
   pickAt,
   pieceBox,
   planConcerns,
@@ -108,7 +114,7 @@ import {
   type Wood,
   walkConcerns,
 } from "../src/plan/edit.ts";
-import { allPieces, setGamePieces, type GamePieces } from "../src/game-pieces.ts";
+import { allPieces, gamePieces, setGamePieces, type GamePieces } from "../src/game-pieces.ts";
 import { gameGrounds, setGameProps, type GameProps } from "../src/game-props.ts";
 import { placePiece, standWith } from "../src/plan/fronts.ts";
 import {
@@ -129,7 +135,7 @@ import {
   type RoomPlan,
 } from "../src/plan/map-plan.ts";
 import { gameOffset, npcConcerns, onPlan, type MapNpc, type MapNpcs } from "../src/plan/npcs.ts";
-import { FENCES, OVERLAY_SET, OVERLAYS, type Overlay } from "../src/plan/overlays.ts";
+import { FENCES, MARKINGS, overlayArt, OVERLAYS, type Overlay } from "../src/plan/overlays.ts";
 import { PIECES } from "../src/plan/pieces.ts";
 import { readMapPlan } from "../src/plan/read-plan.ts";
 import {
@@ -239,7 +245,7 @@ const TOOLS: readonly Tool[] = [
     id: "ground",
     name: "Ground",
     key: "g",
-    hint: "Drag to paint fields, water, paths and paving.",
+    hint: "Drag to paint fields, water, roads and paving.",
   },
   {
     id: "trees",
@@ -285,6 +291,9 @@ const NPC_TOOL: Tool = {
   key: "n",
   hint: "Click somebody to see what they do, or a spot to add somebody there.",
 };
+
+/** Either crosswalk: which one it is depends on how it is dragged out. */
+const CROSSWALK = "crosswalk";
 
 /** Tiles of wall a hidden door can take out of the picture. */
 const MOST_OPENING = 100;
@@ -420,10 +429,12 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
   const camera = { x: 0, y: 0, zoom: 1 };
   const brush = {
     /** What is painted: the ground itself, or what lies over it. */
-    layer: (trial ? "paving" : "ground") as "ground" | "picture" | Overlay,
+    layer: (trial ? "paving" : "ground") as "ground" | "markings" | "picture" | Overlay,
     ground: "Dirt" as Ground,
     tracks: "Gravel_1",
     paving: "Cobble_1_Grey",
+    /** A line of MARKINGS, or a crosswalk either way. */
+    marking: "dashes-yellow",
     /** One of the game's own pictures of ground. */
     picture: Object.keys(gameGrounds())[0] ?? "",
     /** Take the path or the paving up again. */
@@ -852,7 +863,11 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
     box: (r: PlanRect, color: string, fill?: string, dash?: boolean) => void,
   ): void {
     if (drag?.kind === "rect") {
-      box(dragRect(drag), "#ffffff", "rgba(255,255,255,.18)");
+      box(
+        tool === "ground" && brush.layer === "markings" ? markedRect(drag) : dragRect(drag),
+        "#ffffff",
+        "rgba(255,255,255,.18)",
+      );
       return;
     }
     if (!hover || drag?.kind === "pan") return;
@@ -866,7 +881,7 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
     if (tool === "ground" && brush.layer === "picture") {
       const { w, h } = gameGrounds()[brush.picture]!;
       box({ ...hover, w, h }, "#ffffff", undefined, true);
-    } else if (tool === "ground" && brush.shape === "brush") {
+    } else if (tool === "ground" && brush.shape === "brush" && !isLaidOut()) {
       round(brush.size, corner(hoverAt).x, corner(hoverAt).y, "#ffffff");
     } else if (tool === "trees") {
       round(brush.treeSize, hoverAt.x, hoverAt.y, brush.clear ? "#e4572e" : "#9be08a");
@@ -914,6 +929,12 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
     w: Math.abs(d.from.x - d.to.x) + 1,
     h: Math.abs(d.from.y - d.to.y) + 1,
   });
+  /** What the drag would paint: a line runs one way only. */
+  const markedRect = (d: { from: PlanPoint; to: PlanPoint }): PlanRect => {
+    const rect = dragRect(d);
+    if (brush.marking === CROSSWALK) return rect;
+    return rect.w >= rect.h ? { ...rect, y: d.from.y, h: 1 } : { ...rect, x: d.from.x, w: 1 };
+  };
   const clampTile = (p: PlanPoint): PlanPoint => ({
     x: Math.max(0, Math.min(here().width - 1, Math.floor(p.x))),
     y: Math.max(0, Math.min(here().height - 1, Math.floor(p.y))),
@@ -1005,8 +1026,7 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
         return;
       }
       case "ground":
-        if (brush.shape === "rect" || brush.layer === "picture")
-          drag = { kind: "rect", from: tile, to: tile };
+        if (brush.shape === "rect" || isLaidOut()) drag = { kind: "rect", from: tile, to: tile };
         else {
           drag = { kind: "stroke", before: plan, last: corner(exact), seed };
           stroke(corner(exact));
@@ -1069,9 +1089,12 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
     return placePiece(plan, things.prefab, tile);
   }
 
+  /** Markings and pictures are dragged out, never brushed on. */
+  const isLaidOut = (): boolean => brush.layer === "markings" || brush.layer === "picture";
+
   function painted(corners: readonly PlanPoint[]): MapPlan {
     const { layer } = brush;
-    if (layer === "picture") return plan;
+    if (layer === "picture" || layer === "markings") return plan;
     return layer === "ground"
       ? paintGround(plan, corners, brush.ground)
       : layOverlay(plan, layer, corners, brush.lift ? "" : brush[layer]);
@@ -1188,6 +1211,11 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
         : {};
       const laid = { picture: brush.picture, ...rect, ...size };
       edit({ ...plan, pictures: [...(plan.pictures ?? []), laid] });
+    } else if (tool === "ground" && brush.layer === "markings") {
+      // People walk along a crosswalk's longer side.
+      const way = rect.h >= rect.w ? "north-south" : "east-west";
+      const kind = brush.marking === CROSSWALK ? `${CROSSWALK}-${way}` : brush.marking;
+      edit(paintMarking(plan, done.from, done.to, kind));
     } else if (tool === "ground") {
       edit(painted(rectCorners(rect)));
     } else if (tool === "wall" && wall.mode === "fence") {
@@ -1618,8 +1646,9 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
           choices(
             [
               { value: "ground", name: "Ground" },
-              { value: "tracks", name: "Path" },
+              { value: "tracks", name: "Road or path" },
               { value: "paving", name: "Paving" },
+              { value: "markings", name: "Markings" },
               ...(Object.keys(gameGrounds()).length && !trial
                 ? [{ value: "picture" as const, name: "Picture" }]
                 : []),
@@ -1643,8 +1672,10 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
               ]
             : brush.layer === "picture"
               ? groundPictures()
-              : overlayFields(brush.layer)),
-          ...(brush.layer === "picture"
+              : brush.layer === "markings"
+                ? markingFields()
+                : overlayFields(brush.layer)),
+          ...(isLaidOut()
             ? []
             : [
                 choices(
@@ -2003,7 +2034,7 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
 
   /** A grid of pictures to pick one from. */
   function swatches<T extends string | number>(
-    options: readonly { value: T; name: string; art: SwatchArt }[],
+    options: readonly { value: T; name: string; art: SwatchArt; under?: SwatchArt }[],
     value: T,
     change: (value: T) => void,
   ): HTMLElement {
@@ -2013,12 +2044,14 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
       el.setAttribute("aria-label", option.name);
       el.setAttribute("aria-pressed", String(option.value === value));
       const tile = h("canvas", { width: TILE, height: TILE });
-      void view.sheet(option.art.sheet).then((sheet) => {
+      const layers = [...(option.under ? [option.under] : []), option.art];
+      void Promise.all(layers.map(({ sheet }) => view.sheet(sheet))).then((sheets) => {
         const pitch = TILE + 2 * (config.gutter ?? 0);
         const from = (at: number) => at * pitch + (config.gutter ?? 0);
-        tile
-          .getContext("2d")!
-          .drawImage(sheet, from(option.art.x), from(option.art.y), TILE, TILE, 0, 0, TILE, TILE);
+        const c = tile.getContext("2d")!;
+        layers.forEach(({ x, y }, i) =>
+          c.drawImage(sheets[i]!, from(x), from(y), TILE, TILE, 0, 0, TILE, TILE),
+        );
       });
       el.append(tile);
       el.addEventListener("click", () => {
@@ -2057,8 +2090,6 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
 
   /** The path or the paving to lay over the ground, or to take up. */
   function overlayFields(layer: Overlay): HTMLElement[] {
-    const { pack, names } = OVERLAYS[layer];
-    const { colors } = pack.wangSets.find(({ name }) => name === OVERLAY_SET)!;
     return [
       choices(
         [
@@ -2075,15 +2106,63 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
         ? []
         : [
             swatches(
-              names.map((name) => ({
-                value: name,
-                name: plain(name),
-                art: wangArt(pack, OVERLAY_SET, colors.indexOf(name) + 1),
-              })),
+              OVERLAYS[layer].names.map((name) => {
+                const { pack, set, color } = overlayArt(layer, name);
+                return { value: name, name: plain(name), art: wangArt(pack, set, color) };
+              }),
               brush[layer],
               (name) => (brush[layer] = name),
             ),
+            ...(layer === "paving"
+              ? [hint("A sidewalk laid against asphalt gets its curb by itself.")]
+              : []),
           ]),
+    ];
+  }
+
+  /** What can be painted on a road. */
+  function markingFields(): HTMLElement[] {
+    const sheet = PACK_CITY_STREETS.pack;
+    const at = (tile: number): SwatchArt => ({
+      sheet: sheet.name,
+      x: tile % sheet.columns,
+      y: Math.floor(tile / sheet.columns),
+    });
+    const road = overlayArt("tracks", "Asphalt_Dark");
+    const under = wangArt(road.pack, road.set, road.color);
+    const tileOf: Record<string, number> = {
+      "line-white": markingLineTile("white", 10),
+      "line-yellow": markingLineTile("yellow", 10),
+      "dashes-white": MARKING_TILES.whiteDashEastWest,
+      "dashes-yellow": MARKING_TILES.yellowDashEastWest,
+    };
+    return [
+      swatches(
+        [
+          ...MARKINGS.filter(({ line }) => line).map(({ id, name }) => ({
+            value: id,
+            name,
+            art: at(tileOf[id]!),
+            under,
+          })),
+          {
+            value: CROSSWALK,
+            name: "Crosswalk",
+            art: at(MARKING_TILES.crossingNorthSouth),
+            under,
+          },
+        ],
+        brush.marking,
+        (kind) => {
+          brush.marking = kind;
+          drawPanel();
+        },
+      ),
+      hint(
+        brush.marking === CROSSWALK
+          ? "Drag it over the road, longest the way people walk."
+          : "Drag a straight line. Lines of one color that meet join up.",
+      ),
     ];
   }
 
@@ -2377,10 +2456,7 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
             if (reason) say(sentence(reason), true);
             else {
               message = null;
-              edit({
-                ...plan,
-                buildings: plan.buildings.map((b, i) => (i === what.index ? next : b)),
-              });
+              edit(changeBuilding(plan, what.index, next));
               drawStatus();
             }
             drawPanel();
@@ -2456,6 +2532,33 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
           ),
           remove,
         ];
+      }
+      case "marking": {
+        const { markings = [] } = plan;
+        const marking = markings[what.index]!;
+        const change = (kind: string) => {
+          edit({ ...plan, markings: swapped(markings, what, { ...marking, kind }) });
+          drawPanel();
+        };
+        const isLine = MARKINGS.find(({ id }) => id === marking.kind)!.line;
+        return [
+          isLine
+            ? field(
+                "Kind",
+                select(
+                  MARKINGS.filter(({ line }) => line).map(({ id, name }) => ({ value: id, name })),
+                  marking.kind,
+                  change,
+                ),
+              )
+            : h("p", {}, "Crosswalk"),
+          !isLine &&
+            button("Turn its stripes", () => {
+              const isUp = marking.kind.endsWith("north-south");
+              change(`${CROSSWALK}-${isUp ? "east-west" : "north-south"}`);
+            }),
+          remove,
+        ].filter((part): part is HTMLElement => Boolean(part));
       }
       case "rock": {
         const rock = plan.rocks[what.index]!;
@@ -2873,10 +2976,153 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
     ];
   }
 
-  function buildingForm(
+  /** Less of the iron on its front than it had, where a change left no room for it. */
+  function withRoomForIron(record: BuildingRecord): BuildingRecord {
+    const { balconies = [], fireEscape, ...rest } = record;
+    const floors = record.kind === "timber" ? 0 : upperFloors(record);
+    const kept = balconies
+      .map((one) => ({ ...one, w: Math.min(one.w, record.width - one.col) }))
+      .filter(({ floor, w }) => floor <= floors && w >= 2);
+    const hasRoom = floors > 0 && record.width >= FIRE_ESCAPE_WIDTH;
+    return {
+      ...rest,
+      ...(kept.length ? { balconies: kept } : {}),
+      ...(fireEscape && hasRoom
+        ? { fireEscape: { col: Math.min(fireEscape.col, record.width - FIRE_ESCAPE_WIDTH) } }
+        : {}),
+    };
+  }
+
+  /** The balconies and the fire escape of a brick building with a floor over the street. */
+  function ironFields(
     record: BuildingRecord,
     change: (next: BuildingRecord) => void,
   ): HTMLElement[] {
+    const floors = upperFloors(record);
+    if (floors < 1) return [];
+    const { balconies = [], fireEscape, ...rest } = record;
+    type Balcony = (typeof balconies)[number];
+    const build = (next: readonly Balcony[], escape = fireEscape) =>
+      change({
+        ...rest,
+        ...(next.length ? { balconies: [...next] } : {}),
+        ...(escape ? { fireEscape: escape } : {}),
+      });
+    // Counted as the walls above are: a shop front has no number of its own.
+    const numberOf = (floor: number) => String(floor + (record.storefront ? 0 : 1));
+    /** The widest stretch of front that is free, on the lowest floor that has one. */
+    const free = (): Balcony | undefined => {
+      const { width } = record;
+      for (let floor = 1; floor <= floors; floor++) {
+        for (let w = width; w >= 2; w--) {
+          for (let col = 0; col + w <= width; col++) {
+            const one = { floor, col, w };
+            const next = { ...record, balconies: [...balconies, one] };
+            if (!validateBuildingRecord(next)) return one;
+          }
+        }
+      }
+      return undefined;
+    };
+    const freeForEscape = Array.from(
+      { length: Math.max(0, record.width - FIRE_ESCAPE_WIDTH + 1) },
+      (_, col) => col,
+    ).find((col) => !validateBuildingRecord({ ...record, fireEscape: { col } }));
+    const railings = Object.keys(gamePieces().railings ?? {});
+    const fromLeft = (col: number) => `${tiles(col)} from the left`;
+    const { door } = record;
+    const hidesSign =
+      door?.sign !== undefined &&
+      balconies.some(({ floor, col, w }) => floor === 1 && col <= door.col && door.col < col + w);
+    return [
+      h("h3", {}, "Ironwork"),
+      ...(hidesSign ? [hint("The balcony over the door hides its sign.")] : []),
+      ...balconies.flatMap((one, i) => {
+        const set = (next: Balcony) => build(balconies.map((was, j) => (j === i ? next : was)));
+        const { posts: _posts, railing: _railing, ...bare } = one;
+        const style = one.railing ? { railing: one.railing } : {};
+        return [
+          choices(
+            [
+              { value: "balcony", name: "Balcony" },
+              { value: "gallery", name: "Gallery on posts" },
+            ],
+            one.posts ? "gallery" : "balcony",
+            (kind) => set({ ...bare, ...style, ...(kind === "gallery" ? { posts: true } : {}) }),
+          ),
+          floors > 1 &&
+            field(
+              "On floor",
+              select(
+                Array.from({ length: floors }, (_, f) => ({
+                  value: String(f + 1),
+                  name: numberOf(f + 1),
+                })),
+                String(one.floor),
+                (floor) => set({ ...one, floor: Number(floor) }),
+              ),
+            ),
+          slider(
+            "Starts",
+            { min: 0, max: record.width - 2, value: one.col },
+            (col) => set({ ...one, col, w: Math.min(one.w, record.width - col) }),
+            fromLeft,
+          ),
+          slider(
+            "Length",
+            { min: 2, max: record.width - one.col, value: one.w },
+            (w) => set({ ...one, w }),
+            tiles,
+          ),
+          railings.length > 0 &&
+            field(
+              "Railing",
+              select(
+                [
+                  { value: "", name: "Iron" },
+                  ...railings.map((name) => ({ value: name, name: plain(name) })),
+                ],
+                one.railing ?? "",
+                (railing) =>
+                  set({
+                    ...bare,
+                    ...(one.posts ? { posts: true } : {}),
+                    ...(railing ? { railing } : {}),
+                  }),
+              ),
+            ),
+          button("Take this balcony off", () => build(balconies.filter((_, j) => j !== i))),
+        ].filter((part): part is HTMLElement => Boolean(part));
+      }),
+      button(balconies.length ? "Add another balcony" : "Add a balcony", () => {
+        const one = free();
+        if (one) build([...balconies, one]);
+        else say("There is no room left for a balcony.", true);
+      }),
+      tick("Fire escape", Boolean(fireEscape), (on) => {
+        if (on && freeForEscape === undefined) {
+          say(`A fire escape needs ${FIRE_ESCAPE_WIDTH} tiles of front with no balcony.`, true);
+          drawPanel();
+        } else change({ ...record, fireEscape: on ? { col: freeForEscape! } : undefined });
+      }),
+      ...(fireEscape
+        ? [
+            slider(
+              "Fire escape",
+              { min: 0, max: record.width - FIRE_ESCAPE_WIDTH, value: fireEscape.col },
+              (col) => build(balconies, { col }),
+              fromLeft,
+            ),
+          ]
+        : []),
+    ];
+  }
+
+  function buildingForm(
+    record: BuildingRecord,
+    apply: (next: BuildingRecord) => void,
+  ): HTMLElement[] {
+    const change = (next: BuildingRecord) => apply(withRoomForIron(next));
     const named = (list: readonly { id: string; name: string }[]) =>
       list.map((item) => ({ value: item.id, name: item.name }));
     const kinds: Record<BuildingRecord["kind"], () => BuildingRecord> = {
@@ -2949,7 +3195,7 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
         ? TIMBER_ROOF_FAMILIES
         : record.kind === "mansard"
           ? MANSARD_FAMILIES
-          : ROOF_FAMILIES;
+          : roofFamiliesOf(record.roofRecipe ?? "");
     const walls = record.kind === "timber" ? TIMBER_WALL_FAMILIES : WALL_VICTORIAN.families;
     return [
       choices(
@@ -2969,6 +3215,11 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
               select(recipeOptions, record.roofRecipe ?? "", (roofRecipe) => {
                 const floor = minBuildingWidth(record.kind, roofRecipe);
                 const next = { ...record, roofRecipe, width: Math.max(record.width, floor) };
+                const covers = roofFamiliesOf(roofRecipe);
+                // A flat roof is covered with other things than a pitched one.
+                if (record.kind === "banded" && !covers.some(({ id }) => id === next.roofFamily)) {
+                  next.roofFamily = covers[0]!.id;
+                }
                 if (validateBuildingRecord(next)) next.width += 1;
                 if (validateBuildingRecord(next)) {
                   delete next.door;
@@ -3017,11 +3268,24 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
                 [{ value: "", name: "None" }, ...named(STOREFRONT_FAMILIES)],
                 record.storefront ?? "",
                 (storefront) => {
-                  const { storefront: _was, ...rest } = record;
-                  change(storefront ? { ...rest, storefront } : rest);
+                  const { storefront: was, shopLit, ...rest } = record;
+                  const isLit = was ? shopLit : true;
+                  change(
+                    storefront
+                      ? { ...rest, storefront, ...(isLit ? { shopLit: true } : {}) }
+                      : rest,
+                  );
                 },
               ),
             ),
+            ...(record.storefront
+              ? [
+                  tick("Lights on in the shop", Boolean(record.shopLit), (on) => {
+                    const { shopLit: _was, ...rest } = record;
+                    change(on ? { ...rest, shopLit: true } : rest);
+                  }),
+                ]
+              : []),
           ]),
       field(
         "Door",
@@ -3087,6 +3351,7 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
           },
         ),
       ),
+      ...(record.kind === "timber" ? [] : ironFields(record, change)),
     ];
   }
 

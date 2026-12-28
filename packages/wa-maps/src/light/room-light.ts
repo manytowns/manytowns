@@ -6,6 +6,8 @@
  * the shapes and names here (test/wa-room-light.test.ts).
  */
 import { FRONT_LIT_WINDOWS, FRONT_PREFABS } from "../../packs/brick-fronts.ts";
+import { CITY_FRONTS } from "../../packs/city-fronts.ts";
+import { LIT_SHOP_WINDOWS } from "../../packs/lit-shops.ts";
 import { RAISED_WINDOWS } from "../../packs/cabin-fronts.ts";
 import { PROPS } from "../../packs/prop-prefabs.ts";
 import type { LightBakeResult, LightMode, TmjTilesetLike } from "./bake.ts";
@@ -175,7 +177,24 @@ function drawnTiles(tilesets: readonly TmjTilesetLike[]): RoomLight["tiles"] {
       }
     }
   }
-  return tiles;
+  return [...tiles, ...shopTiles(byName)];
+}
+
+/** Shop windows go dark into another sheet. */
+function shopTiles(byName: ReadonlyMap<string, TmjTilesetLike>): RoomLight["tiles"] {
+  const city = byName.get(CITY_FRONTS);
+  if (!city) return [];
+  return LIT_SHOP_WINDOWS.flatMap(({ lit, dark }) => {
+    const sheet = byName.get(dark.pack);
+    if (!sheet) return [];
+    return Array.from({ length: lit.w * lit.h }, (_, i): RoomLight["tiles"][number] => {
+      const [right, down] = [i % lit.w, Math.floor(i / lit.w)];
+      const [col, row] = dark.tileAt(right, down);
+      const gid = city.firstgid + (lit.y + down) * city.columns + lit.x + right;
+      const unlit = sheet.firstgid + row * sheet.columns + col;
+      return [gid, unlit, "window", right, lit.h - 1 - down];
+    });
+  });
 }
 
 function runs(cells: readonly number[]): [number, number][] {

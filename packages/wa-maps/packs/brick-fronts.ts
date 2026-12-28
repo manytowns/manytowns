@@ -125,7 +125,8 @@ export interface FinishArgs {
   /** Rows of wall, up to and including the cornice. */
   wallRows: number;
   wallFloors: number;
-  shop?: { panes: readonly { col: number; w: number }[]; dark: boolean };
+  /** `lit`: its windows are drawn from another sheet (packs/city-fronts.ts). */
+  shop?: { panes: readonly { col: number; w: number }[]; dark: boolean; lit?: boolean };
   /** `raised`: the door's picture stands on a step. */
   door?: { col: number; w: number; raised: boolean };
   windows: readonly FinishWindow[];
@@ -163,7 +164,7 @@ export function brickFinish(args: FinishArgs): FinishCell[] {
     out.push(...place(`SILL_${w}`, "trim", window.col, window.rowsUp - 1));
   }
 
-  for (const pane of shop?.panes ?? []) {
+  for (const pane of shop?.lit ? [] : (shop?.panes ?? [])) {
     if (pane.w === 1)
       out.push(...place(shop!.dark ? "PANE_DARK" : "PANE_PALE", "trim", pane.col, 0));
   }

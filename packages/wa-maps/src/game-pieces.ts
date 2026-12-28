@@ -25,6 +25,12 @@ export interface GamePieces {
   fronts: Readonly<Record<string, Front>>;
   /** Gates to walk under, with a post in each end tile. */
   frames: readonly string[];
+  /**
+   * Railings a balcony can have instead of the iron one. The picture is three tiles wide, a left
+   * end, a middle that repeats and a right end, and stands on the balcony's front edge. `sides`
+   * is another of three tiles, one high: the rail along both ends, with nothing in the middle.
+   */
+  railings?: Readonly<Record<string, { sides?: string }>>;
 }
 
 export const NO_PIECES: GamePieces = { lights: {}, unlit: {}, flicker: [], doors: [], fronts: {}, frames: [] };
@@ -40,6 +46,7 @@ export function allPieces(props?: GameProps, beside: GamePieces = NO_PIECES): Ga
       doors: [...all.doors, ...(more.doors ?? [])],
       fronts: { ...all.fronts, ...more.fronts },
       frames: [...all.frames, ...(more.frames ?? [])],
+      railings: { ...all.railings, ...more.railings },
     }),
     under,
   );

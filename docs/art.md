@@ -158,6 +158,15 @@ export const game: Game = {
   export const inEveryRoom: GameRooms = { ...NO_GAME_ROOMS, props, pieces };
   ```
 
+- A balcony's iron railing can be another picture, such as wood or ropes. It is a thing three tiles wide: a left
+  end, a middle that repeats and a right end. Name it in `railings`, and the Maps page offers it for each balcony.
+  `sides` can name a second one for the ends, seen from the front: three tiles wide, one high, with nothing in the
+  middle.
+
+  ```ts
+  const pieces = { ...NO_PIECES, railings: { MILL_RAIL: { sides: "MILL_RAIL_SIDES" } } };
+  ```
+
 - Hand `inEveryRoom` to `firstStart` too. It puts the pictures where the maps are. Run `first-start` again
   after you change a thing.
 - The credits page names the art. It says of bought art that it isn't free to copy.

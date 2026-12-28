@@ -160,6 +160,7 @@ packages/wa-maps/schemas/*
 !packages/wa-maps/schemas/wam.schema.json
 !packages/wa-maps/packs/
 packages/wa-maps/packs/*
+!packages/wa-maps/packs/balconies.ts
 !packages/wa-maps/packs/brick-fronts.ts
 !packages/wa-maps/packs/brick-fronts.generated.ts
 !packages/wa-maps/packs/building-bands.ts
@@ -167,8 +168,13 @@ packages/wa-maps/packs/*
 !packages/wa-maps/packs/cabin-fronts.ts
 !packages/wa-maps/packs/cabin-porch.ts
 !packages/wa-maps/packs/catalog.ts
+!packages/wa-maps/packs/city-art.generated.ts
+!packages/wa-maps/packs/city-fronts.ts
+!packages/wa-maps/packs/city-streets.ts
+!packages/wa-maps/packs/clean-cars.generated.ts
 !packages/wa-maps/packs/interior-curation.ts
 !packages/wa-maps/packs/interior-curation.generated.ts
+!packages/wa-maps/packs/lit-shops.ts
 !packages/wa-maps/packs/lpc-imported.ts
 !packages/wa-maps/packs/lpc-imported.generated.ts
 !packages/wa-maps/packs/lpc-palisade.ts

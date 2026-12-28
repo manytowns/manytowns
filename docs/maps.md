@@ -12,8 +12,13 @@ Everything is in tiles, x to the right and y down.
   column than the map does. Each is rows of letters, and a `legend` that says what a letter is.
 - `pictures` are pictures of ground that a game brings, laid over the painted ground and under all else.
   They only show: the ground painted under one says where the water is, and `closed` where nobody walks.
+- A modern street is made of the same two: `Asphalt_Dark` and `Asphalt_Light` are names in `tracks`, and
+  `Sidewalk` is one in `paving`. The curb draws itself. `markings` are the lines and crosswalks painted on it.
 - `decks`, `rocks`, `wall`, `fences`, `buildings` and `pieces` are what stands on it. `closed` is ground
   nobody walks on.
+- A brick building can say `shopLit` for a shop with its lights on, `balconies` for iron balconies and galleries,
+  and `fireEscape`. With the `roofRecipe` "flat" its roof is flat, and `flat-tar`, `flat-gravel` or `flat-clay`.
+  People walk under a balcony. Only the posts of a gallery are in their way.
 - `spawn` is where people arrive. `areas` are the places where something happens.
 - `rooms` are the insides, each with its own walls, floor, door, tables and pieces.
 
@@ -31,14 +36,14 @@ Two files with one name:
 
 The layers, from the bottom up:
 
-| Layers                                                            | What they are                                  |
-| ----------------------------------------------------------------- | ---------------------------------------------- |
-| `ground` `ground-pictures-1` `water` `paths` `sidewalks` `decals` | What people walk on                            |
-| `structures` `flora` `props` `deco`                               | What stands on it                              |
-| `collisions`                                                      | Where nobody can go. Not drawn                 |
-| `start`                                                           | Where people arrive. Not drawn                 |
-| `floorLayer`                                                      | Where people are drawn. **A map must have it** |
-| `above`, with `above-props`, `above-flora` and `above-roof` in it | What hides them: treetops and roofs            |
+| Layers                                                                               | What they are                                  |
+| ------------------------------------------------------------------------------------ | ---------------------------------------------- |
+| `ground` `ground-pictures-1` `water` `roads` `paths` `sidewalks` `markings` `decals` | What people walk on                            |
+| `structures` `flora` `props` `deco`                                                  | What stands on it                              |
+| `collisions`                                                                         | Where nobody can go. Not drawn                 |
+| `start`                                                                              | Where people arrive. Not drawn                 |
+| `floorLayer`                                                                         | Where people are drawn. **A map must have it** |
+| `above`, with `above-props`, `above-flora` and `above-roof` in it                    | What hides them: treetops and roofs            |
 
 - **Solid** is any tile on `collisions`, any layer or tile with `collides`, and the tiles of a placed
   thing's `collisionGrid`.

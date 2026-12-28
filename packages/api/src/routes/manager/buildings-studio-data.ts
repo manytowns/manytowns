@@ -489,7 +489,7 @@ export function studioConfigPayload(
     signs: buildingSignPrefabs().map(({ name }) => ({ name })),
     windows: withPrefabRects(buildingWindowPrefabs(), "window"),
     constraints: {
-      recipes: ROOF_RECIPES.filter((r) => !r.experimental).map((r) => ({
+      recipes: ROOF_RECIPES.filter((r) => !r.experimental && !r.flat).map((r) => ({
         id: r.id,
         name: r.name,
         minWidth: r.minWidth,

@@ -24,6 +24,7 @@ import {
   PALISADE_SIDE,
   PALISADE_SIDE_UNDER,
 } from "../../packs/lpc-palisade.ts";
+import { PACK_CITY_STREETS } from "../../packs/city-streets.ts";
 import { PROP_PACKS, PROPS } from "../../packs/prop-prefabs.ts";
 import { groundPictureLayer } from "../builder/core.ts";
 import { RoomBuilder } from "../builder.ts";
@@ -48,8 +49,9 @@ import {
   type RockPlan,
   type WallPlan,
 } from "./map-plan.ts";
-import { FENCE_PACK, OVERLAY_SET, overlayColor, OVERLAYS } from "./overlays.ts";
+import { ASPHALTS, FENCE_PACK, isOfStreet, overlayArt, OVERLAY_SET, OVERLAYS, SIDEWALK } from "./overlays.ts";
 import { PIECES, mapOnlyPacksOf } from "./pieces.ts";
+import { asphaltCorners, markingTiles } from "./streets.ts";
 import { builtAreas } from "./zones.ts";
 
 /** Plank deck tiles on the Summer Terrain sheet: [col, row]. */
@@ -151,15 +153,48 @@ function paintGround(room: RoomBuilder, plan: MapPlan): void {
   for (const kind of ["tracks", "paving"] as const) {
     const laid = plan[kind];
     if (!laid) continue;
+    const names = groundNames(laid);
     const { pack, layer } = OVERLAYS[kind];
+    const all = new Set(names.flat().filter(Boolean));
+    if (all.size && [...all].every(isOfStreet)) continue;
     if (!room.hasPack(pack.name)) room.registerPack(pack);
+    const color = (name: string) =>
+      name && !isOfStreet(name) ? overlayArt(kind, name).color : 0;
     room.paintCornerTerrain(
       room.layer(layer),
       pack.name,
       OVERLAY_SET,
-      groundNames(laid).map((row) => row.map((name) => overlayColor(kind, name))),
+      names.map((row) => row.map(color)),
     );
   }
+  paintStreet(room, plan);
+}
+
+/** Asphalt, sidewalks and what is painted on them. */
+function paintStreet(room: RoomBuilder, plan: MapPlan): void {
+  const { pack } = PACK_CITY_STREETS;
+  const tracks = plan.tracks && groundNames(plan.tracks);
+  const paving = plan.paving && groundNames(plan.paving);
+  const lay = (layer: string, name: string, corners: number[][]) => {
+    if (!corners.some((row) => row.includes(1))) return;
+    if (!room.hasPack(pack.name)) room.registerPack(pack);
+    room.paintCornerTerrain(room.layer(layer), pack.name, name, corners);
+  };
+  if (tracks) {
+    const corners = asphaltCorners(tracks, paving);
+    for (const name of ASPHALTS) {
+      lay(name === ASPHALTS[0] ? OVERLAYS.tracks.layer : "roads", name, corners[name]!);
+    }
+  }
+  if (paving) {
+    const corners = paving.map((row) => row.map((name) => (name === SIDEWALK ? 1 : 0)));
+    lay(OVERLAYS.paving.layer, SIDEWALK, corners);
+  }
+  const painted = markingTiles(plan.markings ?? []);
+  if (!painted.length) return;
+  if (!room.hasPack(pack.name)) room.registerPack(pack);
+  const layer = room.layer("markings");
+  for (const { x, y, tile } of painted) layer.set(x, y, room.gid(pack.name, tile));
 }
 
 /** One that lies over another goes a layer up, so that what is clear in it shows the other. */

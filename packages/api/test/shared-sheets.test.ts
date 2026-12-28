@@ -10,6 +10,7 @@ import { REPO_ROOT } from "@manytowns/wa-maps/src/env.ts";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import {
   collectSharedSheets,
+  installEngineSheets,
   installGameSheets,
   installSharedSheets,
   sharedSheets,
@@ -186,6 +187,39 @@ describe("the map pictures every site may have", () => {
         await rm(join(REPO_ROOT, "games", whose), { recursive: true, force: true });
       }
     }
+  });
+
+  it("come to a site that has them again when an update brings others, and those before stay", async () => {
+    const from = join(folder, "sheets");
+    const bring = async (version: string, sheets: string[]) => {
+      await rm(from, { recursive: true, force: true });
+      const pictures = sheets.map(
+        (name) => [`tilesets/${name}.${version}.png`, Buffer.from(`${name} ${version}`)] as const,
+      );
+      await write(new Map([["sheets.json", bytes({ version, sheets })], ...pictures]), from);
+      return installEngineSheets(site, from, ask);
+    };
+    const drawn = async (name: string) => (await ask((await releasedArt(site, ask))(name))).text();
+    const [one, two, three] = ["1", "2", "3"].map((digit) => digit.repeat(16)) as [
+      string,
+      string,
+      string,
+    ];
+    expect(await bring(one, ["trees"])).toBe(true);
+    expect(await bring(one, ["trees"])).toBe(false);
+    const before = (await releasedArt(site, ask))("trees");
+    expect(before.pathname).toBe(`/pictures/map-sheets/tilesets/trees.${one}.png`);
+
+    expect(await bring(two, ["trees", "streets"])).toBe(true);
+    expect(await bring(two, ["trees", "streets"])).toBe(false);
+    expect(await drawn("streets")).toBe(`streets ${two}`);
+    expect(await (await ask(before)).text()).toBe(`trees ${one}`);
+
+    expect(await bring(three, ["trees", "streets"])).toBe(true);
+    expect(await drawn("trees")).toBe(`trees ${three}`);
+    // Back to the version it started with.
+    expect(await bring(one, ["trees"])).toBe(true);
+    expect(await drawn("trees")).toBe(`trees ${one}`);
   });
 
   it("get new names when a picture changes, since browsers keep the old ones", async () => {

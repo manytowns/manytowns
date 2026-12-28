@@ -6,6 +6,21 @@ What changed for people who play or run a game, newest first.
 
 ### Added
 
+- **Modern streets.** The Maps page and a map's plan have what a city block needs. Maps that are already drawn
+  don't change, and no game has to change anything.
+  - Dark and light asphalt, and a sidewalk with a curb where it meets them. Lane lines, dashed lines and
+    crosswalks can be painted on the asphalt.
+  - Every storefront window has a lit version, and its light falls on the pavement after dark. Each brick building
+    says whether the lights are on in its shop.
+  - A flat roof with a raised edge in the building's own brick, in tar, gravel or clay, and things to stand on it,
+    such as a water tank and vents.
+  - Iron balconies and fire escapes on the front of a brick building, on the floor you choose. A gallery stands on
+    posts. People walk under them, and only the posts are in the way. The stairs, landings, railings and posts are
+    pieces too. A game can bring its own railing with `railings`: see `docs/art.md`.
+  - Clean versions of all 48 wrecked cars, by MinZinn, under "Cars".
+- **New engine art reaches sites that are already running.** A site that never had a world release gets it the next
+  time it starts. One that had a release gets it with its next release. Until then, leave the new pieces out of maps
+  there: their pictures are missing.
 - **A wide piece's light can sit where its lamp or window is.** `across` moves it to the right, beside `drop`, in
   a game's `lights`. See "Props that a whole setting shares" in `docs/art.md`. Maps that are already built don't
   change, and no game has to change anything.

@@ -121,6 +121,17 @@ describe("a setting's props", () => {
     }
   });
 
+  it("can be the railing of a balcony", () => {
+    const pieces = setting.read<object>("props/pieces.json");
+    const railings = { KILN_WHEEL: {} };
+    try {
+      setting.json("props/pieces.json", { ...pieces, railings });
+      expect(readGameProps(setting.game).pieces?.railings).toEqual(railings);
+    } finally {
+      setting.json("props/pieces.json", pieces);
+    }
+  });
+
   it("are in the evidence for a release, each from its own list", () => {
     const stopped = (): string => {
       try {

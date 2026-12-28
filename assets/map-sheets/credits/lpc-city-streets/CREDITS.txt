@@ -1,0 +1,19 @@
+city-streets.png is made from "[LPC] Streets" and "LPC Modern Streets" by
+packages/wa-maps/tools/build_city_art.py: the asphalt of the first was given edges, and the sidewalk and
+the road markings of the second were moved and joined into new tiles. It is shared under CC-BY-SA 3.0,
+as the first is. The credits of both follow.
+
+"[LPC] Streets" by Baŝto.
+CC-BY-SA 3.0 / GPL 3.0. Used here under CC-BY-SA 3.0.
+https://opengameart.org/content/lpc-streets
+
+Based on:
+
+[LPC] Skorpio's SciFi Sprite Pack
+Skorpio
+CC-BY-SA 3.0 / GPL 3.0
+https://opengameart.org/content/lpc-skorpios-scifi-sprite-pack
+
+"LPC Modern Streets" by Faufilage.
+CC0
+https://opengameart.org/content/lpc-modern-streets

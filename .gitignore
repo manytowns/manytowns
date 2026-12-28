@@ -52,6 +52,9 @@ assets/*
 !assets/ranitaya-city-shops/
 # Doors, chimneys and dormers cut from a CC-BY-SA pack (its own README).
 !assets/lpc-building-fronts/
+# A modern street's ground and fronts, made from CC-BY-SA packs (their own READMEs).
+!assets/lpc-city-streets/
+!assets/lpc-city-fronts/
 
 # OS / editor noise
 .DS_Store

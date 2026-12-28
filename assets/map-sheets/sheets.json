@@ -1,5 +1,5 @@
 {
-  "version": "20a292adfce66f84",
+  "version": "ba3ded127bd01544",
   "sheets": [
     "lpc-fence",
     "lpc-street-light",
@@ -66,6 +66,9 @@
     "props-cabin-windows",
     "props-cabin-porch",
     "props-step-doors",
-    "brick-fronts"
+    "brick-fronts",
+    "city-streets",
+    "city-fronts",
+    "props-cars-clean"
   ]
 }

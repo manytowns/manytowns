@@ -5,6 +5,7 @@ import {
   PACK_LPCT_FENCE_MED,
   PACK_LPCT_TERRAINS,
 } from "../../packs/lpc-imported.ts";
+import { PACK_CITY_STREETS } from "../../packs/city-streets.ts";
 import type { TilesetPack } from "../pack.ts";
 
 /** Both sheets draw each of these with an edge of its own, over any ground. */
@@ -14,13 +15,22 @@ export type Overlay = "tracks" | "paving";
 /** An overlay's letter where there is none of it. */
 export const BARE = ".";
 
+/** The two asphalts, which may touch: the dark one lies over the light. */
+export const ASPHALTS: readonly string[] = ["Asphalt_Dark", "Asphalt_Light"];
+export const SIDEWALK = "Sidewalk";
+
+const DIRT = PACK_LPCT_TERRAINS.pack;
+const STONE = PACK_LPCT_BRICKS.pack;
+
+/** `pack` draws all of `names` but those of a modern street, which are on a sheet of their own. */
 export const OVERLAYS: Readonly<
   Record<Overlay, { pack: TilesetPack; layer: string; names: readonly string[] }>
 > = {
   tracks: {
-    pack: PACK_LPCT_TERRAINS.pack,
+    pack: DIRT,
     layer: "paths",
     names: [
+      ...ASPHALTS,
       "Gravel_1",
       "Dirt_Tan",
       "Dirt_Brown",
@@ -31,22 +41,35 @@ export const OVERLAYS: Readonly<
     ],
   },
   paving: {
-    pack: PACK_LPCT_BRICKS.pack,
+    pack: STONE,
     layer: "sidewalks",
-    // Kerbs and trims are edges and no paving.
-    names: Object.keys(importedColors(PACK_LPCT_BRICKS, OVERLAY_SET)).filter((name) =>
-      /^(?:Cobble_[12]|Pavers|Square_Brick|Fieldstones?|Fanstones?|Brick)_/u.test(name),
-    ),
+    names: [
+      SIDEWALK,
+      // Kerbs and trims are edges and no paving.
+      ...Object.keys(importedColors(PACK_LPCT_BRICKS, OVERLAY_SET)).filter((name) =>
+        /^(?:Cobble_[12]|Pavers|Square_Brick|Fieldstones?|Fanstones?|Brick)_/u.test(name),
+      ),
+    ],
   },
 };
 
-/** The sheet's own colour for an overlay's name, or 0 where there is none. */
-export function overlayColor(overlay: Overlay, name: string): number {
+export const isOfStreet = (name: string): boolean => name === SIDEWALK || ASPHALTS.includes(name);
+
+/** Where an overlay's name is drawn: a sheet, a set on it and the set's own colour for the name. */
+export function overlayArt(
+  overlay: Overlay,
+  name: string,
+): { pack: TilesetPack; set: string; color: number } {
   const { pack, names } = OVERLAYS[overlay];
-  if (!name) return 0;
   if (!names.includes(name)) throw new Error(`unknown ${overlay} ${JSON.stringify(name)}`);
-  return pack.wangSets.find((set) => set.name === OVERLAY_SET)!.colors.indexOf(name) + 1;
+  if (isOfStreet(name)) return { pack: PACK_CITY_STREETS.pack, set: name, color: 1 };
+  const { colors } = pack.wangSets.find((set) => set.name === OVERLAY_SET)!;
+  return { pack, set: OVERLAY_SET, color: colors.indexOf(name) + 1 };
 }
+
+/** Whether these two can lie side by side: any others need bare ground between them. */
+export const canTouch = (a: string, b: string): boolean =>
+  a === b || (ASPHALTS.includes(a) && ASPHALTS.includes(b));
 
 export const FENCE_PACK = PACK_LPCT_FENCE_MED.pack;
 
@@ -59,4 +82,14 @@ export const FENCES: readonly { id: string; name: string }[] = [
   { id: "Fence 5_Rope", name: "Rope" },
   { id: "Fence 7_Crooked", name: "Crooked" },
   { id: "Fence 8_Rock", name: "Stones" },
+];
+
+/** What can be painted on a street. A line is a tile wide or high. */
+export const MARKINGS: readonly { id: string; name: string; line: boolean }[] = [
+  { id: "line-white", name: "White line", line: true },
+  { id: "line-yellow", name: "Yellow line", line: true },
+  { id: "dashes-white", name: "White dashes", line: true },
+  { id: "dashes-yellow", name: "Yellow dashes", line: true },
+  { id: "crosswalk-north-south", name: "Crosswalk, walked north and south", line: false },
+  { id: "crosswalk-east-west", name: "Crosswalk, walked east and west", line: false },
 ];

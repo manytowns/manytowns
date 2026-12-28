@@ -1,6 +1,8 @@
 import { PACK_BRICK_FRONTS } from "./brick-fronts.ts";
 import { PACK_CABIN_DOORS, PACK_CABIN_WINDOWS, PACK_STEP_DOORS } from "./cabin-fronts.ts";
 import { PACK_CABIN_PORCH } from "./cabin-porch.ts";
+import { PACK_CITY_FRONTS } from "./city-fronts.ts";
+import { PACK_CITY_STREETS } from "./city-streets.ts";
 import { assertGameCatalog, folderForSourcePath } from "./catalog.ts";
 import {
   LPC_IMPORTED_PACKS,
@@ -23,7 +25,7 @@ import { PROP_PACKS } from "./prop-prefabs.ts";
 import { PACK_RUINED_SHOPS } from "./ruined-shops.ts";
 import { gamePropPacks } from "../src/game-props.ts";
 import type { ProcessedPack } from "./types.ts";
-import { WRECK_PACKS } from "./wrecks.ts";
+import { PACK_CLEAN_CARS, WRECK_PACKS } from "./wrecks.ts";
 
 /**
  * The authoritative list of player-facing art packs the build ships
@@ -56,6 +58,9 @@ export const SHIPPED_PACKS: ProcessedPack[] = [
   PACK_CABIN_PORCH,
   PACK_STEP_DOORS,
   PACK_BRICK_FRONTS,
+  PACK_CITY_STREETS,
+  PACK_CITY_FRONTS,
+  PACK_CLEAN_CARS,
 ];
 
 /** The engine's sheets and then the game's: what a build ships for this game. */

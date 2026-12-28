@@ -1,7 +1,14 @@
 import { describe, expect, it } from "vitest";
 import { PROPS } from "../packs/prop-prefabs.ts";
 import { SHIPPED_PACKS } from "../packs/shipped.ts";
-import { CARS, OLD_WRECKS, WRECK_PACKS, WRECKS } from "../packs/wrecks.ts";
+import {
+  CARS,
+  CLEAN_CARS,
+  OLD_WRECKS,
+  PACK_CLEAN_CARS,
+  WRECK_PACKS,
+  WRECKS,
+} from "../packs/wrecks.ts";
 import { RoomBuilder } from "../src/builder.ts";
 import { PIECES, mapOnlyPacksOf } from "../src/plan/pieces.ts";
 import { COLLIDER_TILE, SYNTHETIC_PACK } from "../src/synthetic-pack.ts";
@@ -25,6 +32,20 @@ describe("wrecks", () => {
     expect(wrecks.size).toBe(34);
     for (const wreck of wrecks)
       for (const heading of HEADINGS) expect(WRECKS).toHaveProperty(`${wreck}_${heading}`);
+  });
+
+  it("has every car clean as well, standing where the rusted one does", () => {
+    expect(SHIPPED_PACKS).toContain(PACK_CLEAN_CARS);
+    for (const [name, car] of Object.entries(CARS)) {
+      const clean = CLEAN_CARS[name.replace(/_(SIDE|TOP)_/u, "_CLEAN_$1_")];
+      expect(clean, name).toBeDefined();
+      expect([clean!.w, clean!.h, clean!.footprintRows], name).toEqual([
+        car.w,
+        car.h,
+        car.footprintRows,
+      ]);
+      expect(PIECES).toHaveProperty(name.replace(/_(SIDE|TOP)_/u, "_CLEAN_$1_"));
+    }
   });
 
   it("still knows the wrecks and cars an older map names", () => {
