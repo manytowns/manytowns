@@ -174,7 +174,10 @@ export const game: Game = {
 - If the game releases a world with a script of its own, that script calls `useGameRooms(inEveryRoom)`
   first, and `emit-entity-collection.py` and both `evidence:v5b-h prepare` and `evidence:v5b-h check` are
   run with `--game mytown`.
-- On a site that is running, new props wait on the staff page for props until somebody lets them in.
+- On a site that is running, new props wait on the staff page for props until somebody lets them in. One button there
+  publishes all the new ones at once. Those that staff took back stay as they are.
+- The list that people choose from in their homes, and its pictures, are put in place each time the game starts, from
+  the finished `map-sheets`. That covers the engine's props, a setting's and the game's own.
 
 ## Props that a whole setting shares
 

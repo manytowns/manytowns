@@ -4,10 +4,20 @@
  * helpers are in chat/rp-screen.ts.
  */
 
-import { stack } from "../../../theme/src/index.ts";
+import { kebab, stack } from "../../../theme/src/index.ts";
 import { theme, THEME_URL } from "../theme.ts";
 
-const { colors, fonts } = theme.values("screens");
+const { colors, fonts, shape } = theme.values("screens");
+
+/** Those of letters, papers and keys keep the names they have in theme.json: `--desk-ink`. */
+const deskLook = [
+  ...Object.entries(colors)
+    .filter(([name]) => /^(?:desk|onDesk|paper|onPaper)(?![a-z])/u.test(name))
+    .map(([name, color]) => `--${kebab(name)}:${color}`),
+  `--desk-font:${stack(fonts.desk!)}`,
+  `--desk-heading-font:${stack(fonts.deskHeading ?? fonts.heading!)}`,
+  `--desk-size:${shape.deskSize}`,
+].join(";");
 
 /** The colors and fonts of the game's look, under the names these screens have for them. */
 export const SCREEN_LOOK = `  ${theme.faces("screens", THEME_URL)}
@@ -17,7 +27,8 @@ export const SCREEN_LOOK = `  ${theme.faces("screens", THEME_URL)}
     --amber:${colors.accent};--amber-hover:${colors.accentHover};--on-amber:${colors.onAccent};
     --felt:${colors.felt};--felt-edge:${colors.feltEdge};--card:${colors.card};--card-ink:${colors.cardInk};
     --card-red:${colors.cardRed};--board-light:${colors.boardLight};--board-dark:${colors.boardDark};
-    --board-edge:${colors.boardEdge};--ok:${colors.good};--low:${colors.bad};--mono:${stack(fonts.body!)};--heading:${stack(fonts.heading!)}}
+    --board-edge:${colors.boardEdge};--ok:${colors.good};--low:${colors.bad};--mono:${stack(fonts.body!)};--heading:${stack(fonts.heading!)};
+    ${deskLook}}
 `;
 
 const SCREEN_CSS = `${SCREEN_LOOK}  *{box-sizing:border-box;min-width:0;margin:0}

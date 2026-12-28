@@ -156,6 +156,56 @@ test("a look can bring pictures and names for the game tables", () => {
   }
 });
 
+test("a look can bring pictures, names and handwritings for letters", () => {
+  const game = pack(
+    {
+      letters: {
+        names: { kalam: "Runes", crow: "Raven" },
+        hands: { kalam: { file: "fonts/runes.woff2", sizeAdjust: "120%" } },
+        isPixelArt: false,
+      },
+    },
+    { "fonts/runes.woff2": "x" },
+  );
+  mkdirSync(join(game, "letters"));
+  for (const file of ["desk.webp", "envelope-plain-back.png", "LICENSE.txt"]) {
+    writeFileSync(join(game, "letters", file), "x");
+  }
+  assert.deepEqual(readTheme(MANYTOWNS, game).letters, {
+    // By the names the engine's own have.
+    pictures: { desk: "letters/desk.webp", "e-plain-b": "letters/envelope-plain-back.png" },
+    names: { kalam: "Runes", crow: "Raven" },
+    hands: { kalam: { file: "fonts/runes.woff2", sizeAdjust: "120%" } },
+    isPixelArt: false,
+    isPlainDesk: false,
+  });
+  writeFileSync(join(game, "letters", "dekk.png"), "x");
+  assert.throws(() => readTheme(MANYTOWNS, game), /dekk/u);
+  for (const [wrong, about] of [
+    [{ names: { raven: "Crow" } }, /raven/u],
+    [{ names: { crow: "" } }, /crow/u],
+    [{ hands: { runes: { file: "fonts/a.ttf" } } }, /runes/u],
+    [{ hands: { kalam: { file: "fonts/none.woff2" } } }, /none\.woff2/u],
+    [{ hands: { kalam: { file: "../theme.json" } } }, /theme\.json/u],
+    [{ hands: { kalam: "fonts/a.ttf" } }, /kalam/u],
+    [{ ink: "#123456" }, /ink/u],
+    [[], /letters/u],
+  ] as const) {
+    assert.throws(() => readTheme(MANYTOWNS, pack({ letters: wrong })), about);
+  }
+});
+
+test("a game that only gives the desk a color has no wood on it", () => {
+  const isPlain = (theme: unknown) => readTheme(MANYTOWNS, pack(theme)).letters.isPlainDesk;
+  assert.equal(readTheme(MANYTOWNS).letters.isPlainDesk, false);
+  assert.equal(isPlain({ colors: { ink: "#ffffff" } }), false);
+  assert.equal(isPlain({ screens: { colors: { desk: "#20303a" } } }), true);
+  const game = pack({ colors: { desk: "#20303a" } });
+  mkdirSync(join(game, "letters"));
+  writeFileSync(join(game, "letters", "desk.png"), "x");
+  assert.equal(readTheme(MANYTOWNS, game).letters.isPlainDesk, false);
+});
+
 function light(hex: string): number {
   const [r, g, b] = [1, 3, 5].map((start) => {
     const part = parseInt(hex.slice(start, start + 2), 16) / 255;
@@ -200,6 +250,23 @@ function check(theme: Theme, place: Place) {
     ] as const) {
       const found = contrast(colors[front]!, colors[back]!);
       assert.ok(found >= 4.5, `${front} on ${back} is ${found.toFixed(2)} to 1`);
+    }
+  }
+  if (place === "screens") {
+    for (const [fronts, back] of [
+      [["deskInk", "deskQuiet", "deskHeading", "deskAccent", "deskBad"], "desk"],
+      [["deskInk", "deskQuiet", "deskAccent"], "deskButton"],
+      [["deskInk", "deskQuiet"], "deskWell"],
+      [["onDeskAccent"], "deskAccent"],
+      [["onDeskAccent"], "deskBad"],
+      [["onDeskPicked"], "deskPicked"],
+      [["onDeskTag"], "deskTag"],
+      [["onPaperAccent"], "paperAccent"],
+    ] as const) {
+      for (const front of fronts) {
+        const found = contrast(colors[front]!, colors[back]!);
+        assert.ok(found >= 4.5, `${front} on ${back} is ${found.toFixed(2)} to 1`);
+      }
     }
   }
   // The screens over the map put fields and quiet words on these as well.

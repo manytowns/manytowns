@@ -9,6 +9,7 @@ import {
   WAXES,
   WORDS_MAX,
   type PaperLook,
+  type PapersLook,
 } from "./rp-paper-types.ts";
 import { el } from "./rp-screen.ts";
 
@@ -74,6 +75,11 @@ function swatches(
   return group;
 }
 
+const { names }: PapersLook = JSON.parse(
+  document.getElementById("papers-look")?.textContent ?? '{"names":{}}',
+);
+const called = (key: string, ours: string) => names[key.toLowerCase()] ?? ours;
+
 const pictured = (name: string) => () => {
   const node = el("i", "swatch");
   node.style.backgroundImage = `url("/chat/papers/s-${name}.png")`;
@@ -115,7 +121,7 @@ export function paperForm(draft: Draft, kind: "letter" | "handout", changed: () 
   const papers = swatches(
     "Paper",
     "papers",
-    sheets.map((name) => ({ name: PAPER_KINDS[name], picture: pictured(name) })),
+    sheets.map((name) => ({ name: called(name, PAPER_KINDS[name]), picture: pictured(name) })),
     sheets.indexOf(draft.sheet),
     (at) => {
       change({ sheet: sheets[at]! });
@@ -124,7 +130,7 @@ export function paperForm(draft: Draft, kind: "letter" | "handout", changed: () 
   );
   const hand = el("select");
   for (const [name, [label, font]] of Object.entries(HANDS)) {
-    const option = el("option", "", label);
+    const option = el("option", "", called(name, label));
     option.value = name;
     option.style.fontFamily = `"${font}"`;
     hand.append(option);
@@ -161,14 +167,17 @@ export function paperForm(draft: Draft, kind: "letter" | "handout", changed: () 
     swatches(
       "Wax",
       "seals",
-      WAXES.map((name, wax) => ({ name, picture: () => waxSeal({ wax, mark: draft.mark }) })),
+      WAXES.map((name, wax) => ({
+        name: called(name, name),
+        picture: () => waxSeal({ wax, mark: draft.mark }),
+      })),
       draft.wax,
       (wax) => change({ wax }),
     );
   const marks = swatches(
     "Mark",
     "seals",
-    MARKS.map((name, mark) => ({ name, picture: markOf(mark) })),
+    MARKS.map((name, mark) => ({ name: called(name, name), picture: markOf(mark) })),
     draft.mark,
     (mark) => {
       change({ mark });

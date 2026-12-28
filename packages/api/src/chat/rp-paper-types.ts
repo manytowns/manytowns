@@ -33,6 +33,12 @@ export const MARKS = [
   ...["Anchor", "Blade", "Flower", "Tree", "Hand", "Bell", "Crown", "Gear"],
 ];
 
+/** What the page tells its script about the game's look (routes/papers-page.ts). */
+export interface PapersLook {
+  /** Other names for papers, handwritings, waxes and marks, by the engine's in small letters. */
+  names: Record<string, string>;
+}
+
 export const OUTSIDE_MAX = 60;
 export const SIGNED_MAX = 40;
 export const WORDS_MAX = 2000;

@@ -64,6 +64,13 @@ What changed for people who play or run a game, newest first.
 - `WA.camera.panBy(dx, dy)` moves the view at once by a distance on the map, so a page can let people drag it. See
   "Looking around" in `docs/a-game.md`.
 
+- **A game can give letters, papers and keys its own look.** Its `theme.json` sets the desk's picture and size, the
+  colors of buttons, tabs, headings and ink, and the fonts. A `letters` folder in its theme can bring its own papers,
+  envelope, seal, marks and icons, and it can swap or rename the handwritings. What it leaves out stays as it was. See
+  "Letters, papers and keys" in `packages/theme/README.md`.
+- **Staff can publish all new props at once**, with one button on the staff page for props. Those that staff took back
+  stay as they are.
+
 ### Changed
 
 - **To update:** a game with its own copy of `infra/authentik/blueprints/app-forward-auth.yaml` adds
@@ -85,6 +92,9 @@ What changed for people who play or run a game, newest first.
 
 ### Fixed
 
+- **Props in a claimed home are no longer an empty list in a game copied from Anytown.** Starting the game puts the list
+  and its pictures in place, the engine's, a setting's and the game's own, and again when they change. A game that sends
+  requests for `/maps/collections/props/` somewhere else itself can go on doing so, or take that out.
 - **Mail addresses can be read on the public pages of a town behind Cloudflare.** People saw "[email protected]" in their
   place, because Cloudflare hides them and the script that shows them again may not run there.
 - Whoever closes a game table can open it again from where they stand.

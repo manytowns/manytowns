@@ -220,6 +220,25 @@ function expectedEntry(item: WorldPropManifestItem): ServedWorldPropCatalogEntry
   };
 }
 
+/** The list as a release makes it (packages/wa-maps/tools/emit-entity-collection.py). */
+export function servedPropCatalogOf(
+  manifest: Pick<WorldPropManifest, "collectionName" | "items">,
+): ServedWorldPropCatalog {
+  return {
+    collectionName: manifest.collectionName,
+    tags: [],
+    version: "1",
+    collection: manifest.items
+      .map(expectedEntry)
+      .sort(
+        (left, right) =>
+          lexical(left.tags[0] ?? "", right.tags[0] ?? "") ||
+          lexical(left.name, right.name) ||
+          lexical(left.id, right.id),
+      ),
+  };
+}
+
 function equalJson(left: unknown, right: unknown): boolean {
   return JSON.stringify(left) === JSON.stringify(right);
 }
@@ -258,14 +277,7 @@ export function compareServedWorldPropCatalog(
     });
   }
 
-  const expected = manifest.items
-    .map(expectedEntry)
-    .sort(
-      (left, right) =>
-        lexical(left.tags[0] ?? "", right.tags[0] ?? "") ||
-        lexical(left.name, right.name) ||
-        lexical(left.id, right.id),
-    );
+  const { collection: expected } = servedPropCatalogOf(manifest);
   const expectedById = new Map(expected.map((entry) => [entry.id, entry]));
   const actualById = new Map(catalog.collection.map((entry) => [entry.id, entry]));
 

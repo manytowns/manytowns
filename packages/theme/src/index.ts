@@ -1,8 +1,10 @@
 import { existsSync, readdirSync, readFileSync, realpathSync } from "node:fs";
 import { basename, extname, join, resolve, sep } from "node:path";
 import { TABLE_PICTURES, wrongTable, type TableLook } from "./table.ts";
+import { LETTER_PICTURES, wrongLetters, type LettersLook, type LettersPack } from "./letters.ts";
 import { readTarot, tarotDeck, type TarotDeck, type TarotPack } from "./tarot.ts";
 
+export type { LettersLook } from "./letters.ts";
 export type { TableLook } from "./table.ts";
 export type { TarotCard, TarotDeck, TarotPlace, TarotSpread } from "./tarot.ts";
 
@@ -42,8 +44,11 @@ interface Values {
 type Pack = Partial<Values> &
   Partial<Record<Place, Partial<Values>>> & {
     table?: Partial<Omit<TableLook, "pictures">>;
+    letters?: LettersPack;
     /** From the `table/` folder. */
     pictures: Record<string, string>;
+    /** From the `letters/` folder. */
+    letterPictures: Record<string, string>;
     /** From the `tarot/` folder. */
     tarot?: TarotPack;
   };
@@ -62,6 +67,8 @@ export interface Theme {
   file(name: string): { path: string; type: string } | undefined;
   /** What the game tables look like: only what is different from how the engine draws them. */
   table: TableLook;
+  /** What letters, papers and keys look like, beyond their colors and fonts. */
+  letters: LettersLook;
   /** The deck for readings at the tables. */
   tarot: TarotDeck;
   /**
@@ -86,16 +93,21 @@ const NAME = /^[a-z][a-zA-Z0-9]*$/u;
 /** Nothing that could end the line, the rule or the <style> it is written into. */
 const PLAIN = /^[^;{}<>\\]+$/u;
 
-const kebab = (name: string) => name.replace(/[A-Z]/gu, (letter) => `-${letter.toLowerCase()}`);
+/** A name in a theme as CSS has it: `onDeskTag` is `on-desk-tag`. */
+export const kebab = (name: string) =>
+  name.replace(/[A-Z]/gu, (letter) => `-${letter.toLowerCase()}`);
 
 function readPack(folder: string): Pack {
   const path = join(folder, "theme.json");
-  const pack = JSON.parse(readFileSync(path, "utf8")) as Omit<Pack, "pictures" | "tarot">;
+  const pack = JSON.parse(readFileSync(path, "utf8")) as Omit<
+    Pack,
+    "pictures" | "letterPictures" | "tarot"
+  >;
   const wrong = (what: string): never => {
     throw new Error(`${path}: ${what}`);
   };
   for (const key of Object.keys(pack)) {
-    if (![...KINDS, ...PLACES, "table"].includes(key)) wrong(`there is no "${key}"`);
+    if (![...KINDS, ...PLACES, "table", "letters"].includes(key)) wrong(`there is no "${key}"`);
   }
   for (const part of [pack, pack.map, pack.pages, pack.screens, pack.chat]) {
     if (!part) continue;
@@ -124,24 +136,42 @@ function readPack(folder: string): Pack {
   }
   const wrongNames = pack.table === undefined ? null : wrongTable(pack.table);
   if (wrongNames) wrong(wrongNames);
-  return { ...pack, pictures: readPictures(folder), tarot: readTarot(folder, isPicture) };
+  const wrongInLetters =
+    pack.letters === undefined
+      ? null
+      : wrongLetters(pack.letters, (name) => fileIn(folder, name) !== undefined);
+  if (wrongInLetters) wrong(wrongInLetters);
+  const letterPictures = readPictures(folder, "letters", LETTER_PICTURES);
+  return {
+    ...pack,
+    pictures: readPictures(folder, "table", TABLE_PICTURES),
+    letterPictures: Object.fromEntries(
+      Object.entries(letterPictures).map(([name, file]) => [LETTER_PICTURES.get(name)!, file]),
+    ),
+    tarot: readTarot(folder, isPicture),
+  };
 }
 
 const isPicture = (file: string) => TYPES[extname(file)]?.startsWith("image/") === true;
 
-/** The pictures in `table/`. One with a name nothing looks for is a slip of the pen. */
-function readPictures(folder: string): Record<string, string> {
+/** The pictures in `table/` or `letters/`. One with a name nothing looks for is a slip of the pen. */
+function readPictures(
+  folder: string,
+  part: "table" | "letters",
+  names: { has(name: string): boolean },
+): Record<string, string> {
   const pictures: Record<string, string> = {};
-  const inside = join(folder, "table");
+  const inside = join(folder, part);
   if (!existsSync(inside)) return pictures;
   for (const file of readdirSync(inside)) {
     if (!isPicture(file)) continue;
     const name = basename(file, extname(file));
-    if (!TABLE_PICTURES.has(name)) {
-      throw new Error(`${join(inside, file)}: nothing at the tables has a picture of that name`);
+    if (!names.has(name)) {
+      const where = part === "table" ? "at the tables" : "in letters";
+      throw new Error(`${join(inside, file)}: nothing ${where} has a picture of that name`);
     }
     if (pictures[name]) throw new Error(`${inside}: there are two pictures called ${name}`);
-    pictures[name] = `table/${file}`;
+    pictures[name] = `${part}/${file}`;
   }
   return pictures;
 }
@@ -261,6 +291,19 @@ export function readTheme(base: string, game?: string): Theme {
       lines: Object.assign({}, ...packs.toReversed().map(({ table }) => table?.lines)),
       isPixelArt:
         packs.find(({ table }) => table?.isPixelArt !== undefined)?.table?.isPixelArt ?? false,
+    },
+    letters: {
+      pictures: Object.assign({}, ...packs.toReversed().map((pack) => pack.letterPictures)),
+      names: Object.assign({}, ...packs.toReversed().map(({ letters }) => letters?.names)),
+      hands: Object.assign({}, ...packs.toReversed().map(({ letters }) => letters?.hands)),
+      isPixelArt:
+        packs.find(({ letters }) => letters?.isPixelArt !== undefined)?.letters?.isPixelArt ?? true,
+      isPlainDesk: packs
+        .slice(0, -1)
+        .some(
+          ({ colors, screens, letterPictures }) =>
+            (screens?.colors?.desk ?? colors?.desk) !== undefined && !letterPictures.desk,
+        ),
     },
     tarot,
     formerNames:
