@@ -1,5 +1,6 @@
 import { relative, sep } from "node:path";
 import { catalogEntry, folderForSourcePath } from "../../packs/catalog.ts";
+import { PROP_DISPLAY_NAMES } from "../../packs/prop-display-names.ts";
 import { ENGINE_PROPS, PROP_PACKS, PROP_SEMANTICS } from "../../packs/prop-prefabs.ts";
 import type { ProcessedPack } from "../../packs/types.ts";
 import type { LicenseId } from "../../packs/catalog/schema.ts";
@@ -602,7 +603,7 @@ function manifestOf(
       manifestKey: `mt:${pack.namespace}:${prefabName}`,
       prefabName,
       namespace: pack.namespace,
-      displayName: humanizePrefabName(prefabName),
+      displayName: PROP_DISPLAY_NAMES[prefabName] ?? humanizePrefabName(prefabName),
       presentationCategory: category,
       tags: [category],
       imagePath: `props/${pack.namespace}/${prefabName}.png`,

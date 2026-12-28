@@ -82,6 +82,10 @@ What changed for people who play or run a game, newest first.
 - The page about Manytowns shows game night and tarot readings, with new pictures.
 - `WA.camera.set` with a part of the map goes there at once when `smooth` is `false`. It glided whatever a script said.
   A script that says nothing about it still gets the glide.
+- **Props have names that say what they are.** About 900 went by a letter or a place on a sheet: "Rock R00C00" is now
+  "Pale boulder with pebbles", and "Fungus or vine A" is "Water lilies pink". The map maker, the list of props and homes
+  find them by these words, and the map maker and the list also by the old ones. Maps stay as they are. A name that staff
+  gave a prop stays.
 
 ### Fixed
 

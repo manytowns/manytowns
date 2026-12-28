@@ -950,6 +950,40 @@ describe("world-prop asset registry repository", () => {
     expect(orphanDetail?.imageUrl).toMatch(/^data:image\/svg\+xml/u);
   });
 
+  it("takes a prop's new name at the next start, unless staff gave it one", async () => {
+    const source = productionWorldPropManifest();
+    const [rock, renamed] = source.items.filter(({ prefabName }) => /^ROCK_R/u.test(prefabName));
+    const called = (first: string, second: string) => ({
+      ...source,
+      itemCount: 2,
+      items: [
+        { ...rock!, displayName: first },
+        { ...renamed!, displayName: second },
+      ],
+    });
+    const before = [rock!, renamed!].map(({ prefabName }) => prefabName.replace("ROCK_", "Rock "));
+    await activateWorldPropManifest(called(before[0]!, before[1]!), db);
+    await db
+      .update(schema.assetRegistry)
+      .set({ displayName: "Old Tom" })
+      .where(eq(schema.assetRegistry.manifestKey, renamed!.manifestKey));
+
+    const after = called("Pale Boulder", "Pale Rock Arch");
+    await activateWorldPropManifest(after, db);
+    const rows = await loadWorldPropRegistryRows(db);
+    const named = (key: string) => rows.find(({ manifestKey }) => manifestKey === key)!;
+    expect(named(rock!.manifestKey)).toMatchObject({
+      displayName: "Pale Boulder",
+      aliases: [before[0]],
+      healthStatus: "healthy",
+    });
+    expect(named(renamed!.manifestKey)).toMatchObject({ displayName: "Old Tom", aliases: [] });
+
+    await activateWorldPropManifest(after, db);
+    const audits = await auditsFor(named(rock!.manifestKey).id);
+    expect(audits.map(({ action }) => action)).toEqual(["manifest_discovered", "manifest_renamed"]);
+  });
+
   it("returns stored display-name aliases on prop detail records", async () => {
     const manifest = productionWorldPropManifest();
     const service = createWorldPropAssetAdminService(db, manifest, "https://maps.example.test");

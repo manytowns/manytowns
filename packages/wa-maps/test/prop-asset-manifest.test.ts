@@ -1,3 +1,4 @@
+import { PROP_DISPLAY_NAMES } from "../packs/prop-display-names.ts";
 import { createHash } from "node:crypto";
 import { existsSync, lstatSync, readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -17,7 +18,7 @@ import {
 
 // The 48 cars were redrawn under their own names on 2026-12-27, so their grids are new.
 const BASELINE_COLLECTION_PROJECTION_SHA256 =
-  "d3cddbf759d816aa342b26fa5bf39734be85794f290a474dc07c2e2f3323534c";
+  "e34fe25f9c8cf6ed04f3f5121ba961c20650d72be663b3ff7e0664567a057718";
 const BASELINE_ITEM_COUNT = 1_339;
 const HOME_FURNISHING_ITEM_COUNT = 68;
 // The second cut of LPC Revised (2026-12-23) is one source of its own. Most of
@@ -419,6 +420,21 @@ describe("world prop asset manifest", () => {
       const image = join(HYDRATED_COLLECTION_ROOT, ...item.imagePath.split("/"));
       expect(existsSync(image) && lstatSync(image).isFile(), item.imagePath).toBe(true);
     }
+  });
+
+  it("names props in words, each its own, never by a letter or a place on a sheet", () => {
+    const { items } = buildWorldPropAssetManifest();
+    const own = new Set(items.map(({ prefabName }) => prefabName));
+    expect(Object.keys(PROP_DISPLAY_NAMES).filter((name) => !own.has(name))).toEqual([]);
+    const names = Object.values(PROP_DISPLAY_NAMES);
+    const others = items.filter(({ prefabName }) => !PROP_DISPLAY_NAMES[prefabName]);
+    const all = [...names, ...others.map(({ displayName }) => displayName)];
+    expect(all.filter((name, at) => all.indexOf(name) !== at)).toEqual([]);
+    // N, E, S and W say which way a prop faces.
+    const code = / (?:R\d+C\d+(?: \d+)?|(?![NESW]$)[A-Z]\d*|\d+)$/u;
+    expect(others.map(({ displayName }) => displayName).filter((name) => code.test(name))).toEqual(
+      [],
+    );
   });
 
   it("preserves stable legacy and promoted identity, geometry, taxonomy, and license facts", () => {

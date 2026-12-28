@@ -117,6 +117,7 @@ import {
 } from "../src/plan/edit.ts";
 import { allPieces, gamePieces, setGamePieces, type GamePieces } from "../src/game-pieces.ts";
 import { gameGrounds, setGameProps, type GameProps } from "../src/game-props.ts";
+import { PROP_DISPLAY_NAMES } from "../packs/prop-display-names.ts";
 import { placePiece, standWith } from "../src/plan/fronts.ts";
 import {
   isElsewhere,
@@ -393,9 +394,14 @@ const randomName = (): string =>
   ).join("");
 
 /** "DOOR_BOARD_BROWN" as "Door board brown". */
-const plain = (name: string): string => {
+const spelled = (name: string): string => {
   const words = name.toLowerCase().replaceAll("_", " ");
   return words.charAt(0).toUpperCase() + words.slice(1);
+};
+/** What a thing is called: a name of its own, where the one its maps go by says little. */
+const plain = (name: string): string => {
+  const own = PROP_DISPLAY_NAMES[name];
+  return own ? own[0]! + own.slice(1).toLowerCase() : spelled(name);
 };
 
 export async function startStudio(root: HTMLElement, config: StudioConfig): Promise<void> {
@@ -3452,7 +3458,8 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
         ? config.shelves.flatMap((s) => s.pieces)
         : (config.shelves[things.shelf]?.pieces ?? []);
       const found = from.filter((name) => {
-        const text = plain(name).toLowerCase();
+        // Also by the name its maps go by, for whoever knows that one.
+        const text = `${plain(name)} ${spelled(name)}`.toLowerCase();
         return !missing.has(PIECES[name]!.pack) && words.every((word) => text.includes(word));
       });
       const say = (left: number) => (count.textContent = `${left} to pick from`);
