@@ -11,7 +11,12 @@ export const esc = (text: string) => text.replace(/[&<>"]/gu, (sign) => SIGNS[si
 export const PAGE_RULES =
   "default-src 'none'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; base-uri 'none'; frame-ancestors 'none'";
 
-/** `own`: what a game's own style sheet holds on to, and where that is when the game has one. */
+/**
+ * The marks round the body are for Cloudflare, where a town is behind it. It hides mail addresses and has a
+ * script show them again, which PAGE_RULES don't let run.
+ *
+ * `own`: what a game's own style sheet holds on to, and where that is when the game has one.
+ */
 export const page = (
   siteName: string,
   title: string,
@@ -59,4 +64,4 @@ export const page = (
 <link rel="stylesheet" href="${esc(own.css)}">`
     : ""
 }</head>
-<body${own ? ` class="${esc(own.name)}"` : ""}><main><h1>${esc(title)}</h1>${body}</main></body></html>`;
+<body${own ? ` class="${esc(own.name)}"` : ""}><main><h1>${esc(title)}</h1><!--email_off-->${body}<!--/email_off--></main></body></html>`;

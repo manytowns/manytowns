@@ -200,7 +200,8 @@ describe("hearts at a table", () => {
 
   it("is played well by the computer", () => {
     const points = { hard: 0, easy: 0 };
-    for (let game = 0; game < 300; game += 1) {
+    // It takes about 0.71 of the points. With 300 games luck alone brought it over 0.8 once in 40 runs.
+    for (let game = 0; game < 2000; game += 1) {
       const ids = ["a", "b", "c", "d"];
       const now = heartsRules.deal(ids, () => true, (game % 4) + 1, null, quiet);
       for (let [id] = heartsRules.waitingFor(now); id; [id] = heartsRules.waitingFor(now)) {
