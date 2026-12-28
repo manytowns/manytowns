@@ -6,12 +6,32 @@ What changed for people who play or run a game, newest first.
 
 ### Added
 
+- **What people play for at the tables can move by itself.** A game that answers `purse.pay` is asked to move local
+  currency after each round, instead of staff doing it afterwards. With `purse.house` too, people can play twenty-one
+  and crown and anchor against the house for local currency. `over` tells a game who won each round, so it can hand over
+  an item. See "Playing at the tables for something of your game's own" in `docs/a-game.md`. All of it is pretend.
+- **Tournaments.** Staff set one up at any game table: a game, how many sit together, and a prize in words. People
+  sign up, the engine draws who plays whom, and everybody can see the rounds and who is winning. Matches can be played
+  at any table in town. The inbox says when somebody has a match to play, and who won.
+- **Watching.** Walking up to a table shows who plays there and what. Those who play see who is watching. A win shows over
+  the winner's head for a moment, for everybody in the room.
+- **Rules for each table.** Staff can give a table a name, a line to read, a color and a dealer's name, and pick its games,
+  what can be played for and the highest bet.
 - **Hearts, dominoes and backgammon at the tables**, with others or against the computer. Hearts takes three to five:
   computer players fill the empty seats, and play on for whoever leaves. A line of dominoes turns at the edges, so all
   of it fits on a phone. In backgammon a whole throw can be taken back until it is done. Hearts and dominoes can be
   played for local currency too.
 - A game can bring its own dominoes, backgammon board and pieces. Hearts uses its cards. See "The game tables" in
   `packages/theme/README.md`.
+
+### Changed
+
+- A game has to change nothing. Without `purse.pay`, currency is moved by staff as before.
+- **For a game that keeps its own list of migrations:** 0010 adds `counted` and `moved` to `live_table_seats`, and the
+  tables `live_table_results`, `live_table_payments`, `live_table_places`, `tournaments`, `tournament_people` and
+  `tournament_matches`.
+- Build the maps again to see who plays at a table before opening it. Older maps go on asking people to sit down.
+- `/api/busy` answers with a list in every game now, never with `null`.
 
 ## [0.1.12] - 2026-12-28
 

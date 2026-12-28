@@ -7,7 +7,7 @@ import type { DominoesView } from "./rp-dominoes.ts";
 import type { Stakes, TableButton, TableLine, TableMode } from "./rp-game-table.ts";
 import type { HeartsView } from "./rp-hearts.ts";
 import { el } from "./rp-screen.ts";
-import type { Rules } from "./rp-table-games.ts";
+import { whenMoved, type Rules } from "./rp-table-games.ts";
 
 export interface PointsSeatView {
   id: string;
@@ -81,7 +81,7 @@ export const countOf = (count: number, one: string): string =>
   `${count} ${one}${count === 1 ? "" : "s"}`;
 
 /** Who pays what now that the game is over; nothing after a game for fun. */
-export function pointsDues(view: PointsBase, { kind, text, each = 0 }: Stakes): string {
+export function pointsDues(view: PointsBase, { kind, text, each = 0, paid }: Stakes): string {
   const { winner, me } = view;
   if (kind === "fun" || !winner) return "";
   const isMine = winner === me?.id;
@@ -91,7 +91,7 @@ export function pointsDues(view: PointsBase, { kind, text, each = 0 }: Stakes): 
   const who = isMe ? "You owe" : isAll ? "Everybody else owes" : `${others[0]?.name ?? ""} owes`;
   const to = isMine ? "you" : nameOf(view, winner);
   if (kind === "own") return `${who} ${to}: ${text}`;
-  return `${who} ${to} ${each} local currency${isAll ? " each" : ""}.`;
+  return `${who} ${to} ${each} local currency${isAll ? " each" : ""}.${whenMoved(paid)}`;
 }
 
 /**

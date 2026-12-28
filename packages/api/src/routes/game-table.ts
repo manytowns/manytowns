@@ -529,6 +529,52 @@ const TABLE_CSS = `  body{display:flex;flex-direction:column}
   #worth dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0;padding:0 12px 12px}
   #worth dt{color:var(--amber-hover)}
   #worth dd{margin:0}
+  :root{--felt-usual:var(--felt)}
+  i[data-felt=plain]{--felt:var(--felt-usual)}
+  body[data-felt=red],[data-felt=red]{--felt:#682a25;--felt-edge:#3f1714}
+  body[data-felt=blue],[data-felt=blue]{--felt:#243e58;--felt-edge:#152636}
+  body[data-felt=brown],[data-felt=brown]{--felt:#4f3620;--felt-edge:#302010}
+  body[data-felt=black],[data-felt=black]{--felt:#33302f;--felt-edge:#171515}
+  .top .acts{min-height:0}
+  .words{font:400 17px/1.4 var(--heading);padding-top:4px;overflow-wrap:anywhere}
+  .due{padding:8px 12px;margin-top:10px;border:1px solid var(--amber);border-radius:4px;background:var(--panel-2)}
+  .due.acts{justify-content:space-between;align-items:center}
+  .due p{flex:1 1 240px}
+  #watching{padding:0 12px 6px}
+  #to-tournaments:is(aside *){margin:8px 12px 12px;min-height:44px;background:var(--panel-2);border:1px solid var(--line-2);border-radius:4px}
+  .field{display:grid;gap:2px;margin-bottom:12px}
+  .field label{min-height:0;color:var(--amber)}
+  .field small{color:var(--dim);font-size:13px}
+  select{width:100%;min-height:44px;padding:8px 10px;font-size:16px;background:var(--bg);border:1px solid var(--line-2);border-radius:4px}
+  .house .sides{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .house .games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}
+  .house h3{grid-column:1/-1;font:400 13px/1.3 var(--mono);color:var(--dim);margin:8px 0 0}
+  .house .opts{flex-wrap:wrap}
+  .house .opts i{width:18px;height:18px;border-radius:50%;border:1px solid var(--dim);background:var(--felt)}
+  .cups{max-width:900px;margin:0 auto;padding:14px;display:grid;gap:12px}
+  .top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+  .cups>.note:empty{display:none}
+  .cup{display:grid;gap:8px;padding:12px;border:1px solid var(--line);border-radius:4px;background:var(--bg)}
+  .cup h3{font:400 19px/1.2 var(--heading);overflow-wrap:anywhere}
+  .cup .names{overflow-wrap:anywhere}
+  .cup>.acts{justify-content:flex-end}
+  .cup.making{justify-self:center;width:100%;max-width:520px}
+  .winner{color:var(--amber-hover);font:400 20px/1.2 var(--heading)}
+  .rounds{display:flex;gap:18px;overflow-x:auto;padding:2px 2px 8px}
+  .rounds section{flex:1 0 230px;max-width:330px;display:flex;flex-direction:column;gap:6px}
+  .rounds section>div{flex:1;display:flex;flex-direction:column;justify-content:space-around;gap:10px}
+  .rounds h4{font:400 13px/1.3 var(--mono);color:var(--amber)}
+  .match{border:1px solid var(--line-2);border-radius:4px;background:var(--panel);padding:6px 10px}
+  .match.mine{border-color:var(--amber)}
+  .match ul{list-style:none;padding:0}
+  .match li{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;min-height:28px}
+  .match li span{flex:1 1 90px;overflow-wrap:anywhere}
+  .match small{color:var(--dim);font-size:13px}
+  .match small.on,.match .won :is(span,small){color:var(--amber-hover)}
+  .match .lost span{color:var(--dim)}
+  .match button{min-height:44px;margin:2px 0;padding:4px 10px;background:none;border:1px solid var(--line-2);border-radius:4px;font-size:13px}
+  .match button:hover{border-color:var(--amber)}
+  :is(.match,.cup) button[data-sure]{border-color:var(--low);color:var(--low)}
   @media(max-width:760px),(max-height:560px){
     #stakes.seated .house{display:none}
     #play{display:block}
@@ -571,7 +617,9 @@ const TABLE_CSS = `  body{display:flex;flex-direction:column}
     .twenty-one .acts button{padding:8px 12px;font-size:13px}
   }
   @media(max-width:640px){
-    .sides{display:block}
+    .sides,.house .sides{display:block}
+    .rounds{flex-direction:column-reverse}
+    .rounds section{flex:none;max-width:none}
     #games{border:0;padding:0;margin-bottom:14px}
     #games label{gap:7px;padding:4px 6px;font-size:13px}
     #games svg{width:24px;height:24px}
