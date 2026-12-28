@@ -2,7 +2,7 @@
 
 What changed for people who play or run a game, newest first.
 
-## [Unreleased] (follows 0.1.10)
+## [0.1.11] - 2026-12-28
 
 ### Added
 
@@ -27,7 +27,7 @@ What changed for people who play or run a game, newest first.
   `"keys"` or `"owner"`. The map maker asks for it as "Who comes in, until its owner says". Without it, anybody
   may, as before.
 - To use both, a game puts a `lock` on the way in to such a room in its plan, and builds the map again. Somebody
-  who claimed the room before keeps it, and gets the door. No table changed.
+  who claimed the room before keeps it, and gets the door.
 - **A game that does neither has nothing to do.** One thing can be new to it: a room that already has one spot to
   claim, and one plain locked way in, has a home's door the next time somebody claims it. A door stays with staff
   when it is hidden, when it has something in `opensFor`, or when it is locked and has people on its list.
