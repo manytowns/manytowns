@@ -2,6 +2,22 @@
 
 What changed for people who play or run a game, newest first.
 
+## [Unreleased] (follows 0.1.12)
+
+### Added
+
+- **Werewolf at the tables**, for 5 to 12 people. The table runs it: it deals the roles, keeps the time and counts the
+  votes, so that nobody has to sit out. Nothing on a screen gives away who does something at night. Two wolves can
+  write to each other then. Their lines are kept as whispers are, and can be reported in the same way. Voice stays on
+  at night, and everybody near hears it.
+- **A game can make another story of it.** Its look can rename werewolf, its roles and both sides, put what is said in
+  other words, and bring a picture for each role. See "The game tables" in `packages/theme/README.md`.
+
+### For whoever runs a game
+
+- A game that keeps its own copy of `infra/authentik/blueprints/app-forward-auth.yaml` adds `whisper` to the line for
+  `/chat/game-table`. Without it two wolves can't write to each other.
+
 ## [0.1.12] - 2026-12-28
 
 ### Added

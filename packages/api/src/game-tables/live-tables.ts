@@ -22,6 +22,7 @@ import {
 } from "../character-selection.ts";
 import type { Debt, GameTableView, Slip, Stakes } from "../chat/rp-game-table.ts";
 import { PLAIN_SETUP, titleOf, type GameId, type Setup } from "../chat/rp-table-games.ts";
+import type { WhisperEscrowService } from "../chat/whisper-escrow.ts";
 import type { ApiConfig } from "../config.ts";
 import type { GameParts } from "../game/game.ts";
 import { getCatalog } from "../lpc-catalog.ts";
@@ -40,6 +41,7 @@ import { mancala } from "./mancala.ts";
 import "../table-look.ts";
 import { TableError, type TableAction, type TableGame, type TablePerson } from "./table-game.ts";
 import { twentyOne } from "./twenty-one.ts";
+import { werewolf } from "./werewolf.ts";
 
 const { liveTables, liveTableSeats, liveTableMoves } = schema;
 
@@ -54,6 +56,7 @@ export const TABLE_GAMES: Record<string, TableGame> = {
   checkers: boardGame(checkers as BoardRules) as TableGame,
   "four-in-a-row": boardGame(fourInARow, false) as TableGame,
   mancala: boardGame(mancala, false) as TableGame,
+  werewolf: werewolf as TableGame,
 };
 
 /** A table nobody touched for this long closes, and whoever still sat there has left. */
@@ -67,6 +70,9 @@ const SLIP_MS = 24 * 60 * 60_000;
  * game. For this long it can't be staked again.
  */
 const OWED_MS = 3 * 24 * 60 * 60_000;
+
+/** Everybody sees these anyway, whatever else is secret. */
+const COMES_AND_GOES: ReadonlySet<string> = new Set(["sit", "leave"]);
 
 type Tx = Parameters<Parameters<Db["transaction"]>[0]>[0];
 type Row = typeof liveTables.$inferSelect;
@@ -134,6 +140,7 @@ export function createLiveTables(
   config: ApiConfig,
   { tables: rules = {}, openSite }: Pick<GameParts, "tables" | "openSite"> = {},
   now: () => Date = () => new Date(),
+  whispers?: Pick<WhisperEscrowService, "record" | "readPair">,
 ) {
   /** When anybody playing at a table last looked at it. Only kept on an open site. */
   const lookedAt = new Map<string, number>();
@@ -227,6 +234,13 @@ export function createLiveTables(
     const before = game.turn(state);
     work(game, state);
     const at = now();
+    if (by && game.isQuiet?.(row.state) && game.isQuiet(state) && !COMES_AND_GOES.has(action.do)) {
+      // Kept, but not counted: a number that went up would tell the others.
+      row.state = state;
+      row.movedAt = at;
+      await tx.update(liveTables).set({ state, movedAt: at }).where(eq(liveTables.id, row.id));
+      return;
+    }
     const { waitingOn, number, ms = game.turnMs } = game.turn(state);
     const totals = game.totals(state);
     row.state = state;
@@ -325,6 +339,39 @@ export function createLiveTables(
       .where(eq(liveTableSeats.tableId, tableId))
       .orderBy(liveTableSeats.satAt);
 
+  /** The other of the two who can write to each other now, for one of them. */
+  async function partnerOf(
+    table: Row,
+    player: TablePlayer,
+    me: string | null,
+  ): Promise<{ name: string; playerId: string; since: Date } | null> {
+    const game = TABLE_GAMES[table.game]!;
+    const pair = game.pair?.(table.state);
+    if (!me || !pair?.includes(me) || !table.turnEndsAt) return null;
+    const seats = await seatsOf(table.id);
+    const isMine = seats.some(
+      ({ characterId, playerId }) => characterId === me && playerId === player.id,
+    );
+    const other = seats.find(({ characterId }) => pair.includes(characterId) && characterId !== me);
+    if (!isMine || !other) return null;
+    const { ms = game.turnMs } = game.turn(table.state);
+    const since = new Date(table.turnEndsAt.getTime() - ms);
+    return { name: other.name, playerId: other.playerId, since };
+  }
+
+  async function readPair(table: Row, player: TablePlayer, me: string | null) {
+    const other = whispers && (await partnerOf(table, player, me));
+    if (!other) return null;
+    const lines = await whispers.readPair([player.id, other.playerId], other.since);
+    return {
+      with: other.name,
+      lines: lines.map(({ senderPlayerId, body }) => ({
+        isMine: senderPlayerId === player.id,
+        body,
+      })),
+    };
+  }
+
   /** The slip of the last table here that this player sat at. */
   async function lastSlip(place: TablePlace, playerId: string): Promise<Slip | null> {
     const [last] = await db
@@ -375,6 +422,7 @@ export function createLiveTables(
         rules: setup.rules,
         view: game.view(table.state, me),
         slip: slipOf(table, seats),
+        secret: await readPair(table, player, me),
       },
       last: null,
       currency: null,
@@ -492,6 +540,17 @@ export function createLiveTables(
             : game.act(state, person.id, action, spare, house),
         );
       });
+    },
+
+    /** A line to the only other one who may read it now. It is kept the way a whisper is. */
+    async whisper(player: TablePlayer, place: TablePlace, tableId: string, body: string) {
+      const table = await openTable(place);
+      if (!table || table.id !== tableId) throw new TableError("That table has closed.");
+      const shown = await loadShownCharacter(db, player.id);
+      const other = whispers && (await partnerOf(table, player, shown?.id ?? null));
+      if (!other) throw new TableError("Nobody can read that now.");
+      const { playerId: recipientPlayerId } = other;
+      await whispers.record({ senderPlayerId: player.id, recipientPlayerId, body, at: now() });
     },
 
     /** What the player has left to swap a card or throw a die again with; null for can't. */

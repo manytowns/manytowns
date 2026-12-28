@@ -10,6 +10,7 @@ import type { FastifyInstance, FastifyReply, FastifyRequest } from "fastify";
 import type { Db } from "@manytowns/db";
 import { STAKES_TEXT_MAX, type Stakes } from "../chat/rp-game-table.ts";
 import { gameKind, readSetup } from "../chat/rp-table-games.ts";
+import { MAX_WHISPER_BODY, type WhisperEscrowService } from "../chat/whisper-escrow.ts";
 import type { ApiConfig } from "../config.ts";
 import type { GameParts } from "../game/game.ts";
 import { Refusal } from "../game/town.ts";
@@ -30,6 +31,8 @@ interface Session {
   roomUrl: string;
 }
 
+type ChatSession = Session & { player: { authentikSub: string } };
+
 function parseStakes(value: unknown): Stakes | null {
   const { kind, text } = (value ?? {}) as Record<string, unknown>;
   if (kind === "fun" || kind === "currency") return { kind, text: null };
@@ -48,11 +51,14 @@ export function registerGameTableRoutes(
   config: ApiConfig,
   db: Db,
   deps: {
-    resolveSession: (request: FastifyRequest) => Promise<Session | null>;
+    resolveSession: (request: FastifyRequest) => Promise<ChatSession | null>;
     game: Pick<GameParts, "tables" | "openSite">;
+    whispers: WhisperEscrowService;
+    /** Why this player may not whisper now, or null. Counts as one line. */
+    mayNotWhisper(session: ChatSession): Promise<string | null>;
   },
 ): void {
-  const tables = createLiveTables(db, config, deps.game);
+  const tables = createLiveTables(db, config, deps.game, undefined, deps.whispers);
   const { skill, cost, of } = deps.game.tables?.bend ?? {};
   const inScript = (value: unknown) => JSON.stringify(value).replaceAll("<", "\\u003c");
   const words = inScript(skill ? { skill, cost, of } : null);
@@ -71,7 +77,7 @@ export function registerGameTableRoutes(
     request: FastifyRequest,
     reply: FastifyReply,
     area: unknown,
-  ): Promise<{ session: Session; place: TablePlace } | null> {
+  ): Promise<{ session: ChatSession; place: TablePlace } | null> {
     reply.header("cache-control", "private, no-store");
     const session = await deps.resolveSession(request);
     if (!session) {
@@ -97,6 +103,7 @@ export function registerGameTableRoutes(
       player: TablePlayer,
       place: TablePlace,
       body: Record<string, unknown>,
+      session: ChatSession,
     ) => Promise<unknown>,
   ): void {
     app.post(path, { bodyLimit: BODY_LIMIT }, async (request, reply) => {
@@ -108,7 +115,7 @@ export function registerGameTableRoutes(
         return reply.code(403).send({ error: "not_here", message: "You're not in this room." });
       }
       try {
-        return await reply.send(await work(player, at.place, body));
+        return await reply.send(await work(player, at.place, body, at.session));
       } catch (error) {
         if (!(error instanceof Refusal)) throw error;
         return reply.code(409).send({ error: "refused", message: error.message });
@@ -129,6 +136,17 @@ export function registerGameTableRoutes(
     const setup = readSetup(kind, stakes.kind, body.setup, tables.hasHouse);
     if (!setup) throw new TableError("Look over what you picked and try again.");
     await tables.start(player, place, kind.id, stakes, setup);
+    return tables.look(player, place);
+  });
+
+  onPost("/chat/game-table/whisper", async (player, place, body, session) => {
+    const line = typeof body.line === "string" ? body.line.replace(/\s+/gu, " ").trim() : "";
+    if (!line || line.length > MAX_WHISPER_BODY) {
+      throw new TableError(`Write a line of up to ${MAX_WHISPER_BODY} letters.`);
+    }
+    const refused = await deps.mayNotWhisper(session);
+    if (refused) throw new TableError(refused);
+    await tables.whisper(player, place, String(body.table), line);
     return tables.look(player, place);
   });
 
@@ -444,6 +462,32 @@ const TABLE_CSS = `  body{display:flex;flex-direction:column}
   #worth dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0;padding:0 12px 12px}
   #worth dt{color:var(--amber-hover)}
   #worth dd{margin:0}
+  .werewolf #pot{flex:none;display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:2px 14px;min-height:52px}
+  .werewolf #pot span{font-variant-numeric:tabular-nums}
+  .werewolf #others{flex:1;display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));align-content:start;gap:6px;padding:0 10px 12px}
+  .werewolf .seat{padding:4px 4px 6px;background:rgba(0,0,0,.18);color:inherit;font:inherit}
+  .werewolf button.seat{border-color:var(--line-2);cursor:pointer;touch-action:manipulation}
+  .werewolf button.seat:hover{border-color:var(--amber)}
+  .werewolf .seat[aria-pressed=true]{border-color:var(--amber);background:color-mix(in srgb,var(--amber) 22%,transparent);outline:2px solid var(--amber)}
+  .werewolf .seat.partner{border-style:dashed;border-color:var(--amber)}
+  .werewolf .face{width:64px;height:56px;background-size:240px 320px;background-position:-88px -10px}
+  .werewolf .seat b{white-space:normal;line-height:1.25}
+  .werewolf .out{opacity:1;color:#c9b8a6}
+  .werewolf .out .face{filter:grayscale(1);opacity:.6}
+  .werewolf #news{flex-basis:100%;text-align:center;font-size:16px;padding:2px 12px 10px}
+  #felt.night{background:radial-gradient(ellipse at 50% 20%,#26314a,#10141f 80%)}
+  .card-of-mine{display:flex;align-items:center;gap:12px;max-width:560px;margin:0 auto}
+  .card-of-mine :is(b,span){display:block}
+  .card-of-mine b{color:var(--amber-hover);font-weight:400;font-family:var(--heading);font-size:18px}
+  .role{flex:none;width:50px;height:70px}
+  .role.plain{display:grid!important;place-items:center;border:1px solid #2b2018;border-radius:5px;background:var(--card)}
+  .role svg{width:34px;height:34px;fill:var(--card-ink)}
+  .role .cut{fill:var(--card)}
+  #secret{max-width:560px;margin:10px auto 0}
+  #secret form{display:flex;gap:8px;margin:6px 0}
+  #secret form button{min-height:44px;padding:8px 16px;background:var(--panel-2);border:1px solid var(--line-2);border-radius:4px}
+  #secret b{color:var(--amber);font-weight:400}
+  #secret small{color:var(--dim)}
   @media(max-width:760px),(max-height:560px){
     #stakes.seated .house{display:none}
     #play{display:block}
@@ -467,6 +511,9 @@ const TABLE_CSS = `  body{display:flex;flex-direction:column}
     .farkle #others{gap:2px;padding:6px 4px 0}
     .farkle .seat{padding:2px 2px 6px}
     .farkle .face{width:56px;height:46px;background-size:240px 320px;background-position:-92px -12px}
+    .werewolf #others{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:0 6px 8px}
+    .werewolf .face{width:52px;height:44px;background-size:192px 256px;background-position:-70px -8px}
+    .werewolf #me{position:sticky;bottom:0;background:#17120e}
     .points{font-size:18px}
     #dice{padding:8px}
     #last.none{display:none}

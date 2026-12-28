@@ -352,6 +352,8 @@ export const CHAT_MODULES: ReadonlyMap<string, URL> = new Map(
     "rp-liars-dice",
     "rp-liars-dice-rules",
     "rp-crown-and-anchor",
+    "rp-werewolf",
+    "rp-werewolf-words",
     "rp-mancala",
     "rp-table-games",
     "rp-table-start",
@@ -910,7 +912,19 @@ export function registerChatRoutes(
     resolvePlayer: async (request) => (await staffSession(request))?.player ?? null,
     feedback,
   });
-  registerGameTableRoutes(app, config, db, { resolveSession: sessionOf, game });
+  registerGameTableRoutes(app, config, db, {
+    resolveSession: sessionOf,
+    game,
+    whispers: whisperEscrow,
+    // The same as for a whisper in chat.
+    async mayNotWhisper({ player, roomUrl }) {
+      if ((await activeBanForPlayer(db, player.id, roomUrl)).banned) return "You are banned.";
+      const silenced = await game.talk?.mayNotSpeak?.(player.id);
+      if (silenced) return "Your character can't speak now.";
+      const { allowed } = await oocRateLimits.consume("ic", player.authentikSub);
+      return allowed ? null : "Slow down a little, and try again.";
+    },
+  });
   registerLightRoutes(app, config);
   registerStageRoutes(app, config);
   registerVoiceRoutes(app);
