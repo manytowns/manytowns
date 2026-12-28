@@ -159,8 +159,7 @@ name from your list, the first choice and a figure made for them.
   throws, the engine tries again an hour later. A visitor in a report or with a ban is emptied and not deleted.
 - **`pick`** is up to you: a people, a trade, a team. What they picked reaches `made`, in the same transaction as their
   character. Their look is made after it, so it fits what `characters.lookGuide` says of them by then.
-- **`limits`** says how many new visitors may come in: `anHour`, 100 unless you change it, and `anHourFromOneAddress`,
-  10. After that the page says `whenFull`. Whoever has a character already still gets in. Internet addresses are kept
+- **`limits`** says how many new visitors may come in: `anHour`, 100 unless you change it, and `anHourFromOneAddress`, 10. After that the page says `whenFull`. Whoever has a character already still gets in. Internet addresses are kept
   in memory for a day and written down nowhere, so a restart starts the count again. The count by address needs
   `TRUSTED_PROXIES`: see [A real address](running.md#a-real-address).
 - **A visitor is a player without an account.** Their `authentikSub` starts with `visitor:`. They can't have a home,
