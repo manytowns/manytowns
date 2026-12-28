@@ -19,6 +19,8 @@ Everything is in tiles, x to the right and y down.
 - A brick building can say `shopLit` for a shop with its lights on, `balconies` for iron balconies and galleries,
   and `fireEscape`. With the `roofRecipe` "flat" its roof is flat, and `flat-tar`, `flat-gravel` or `flat-clay`.
   People walk under a balcony. Only the posts of a gallery are in their way.
+- Any building can say `pad`, a name that `paving` can have. It then stands on a base of that paving, which goes
+  where the building goes.
 - `spawn` is where people arrive. `areas` are the places where something happens.
 - `rooms` are the insides, each with its own walls, floor, door, tables and pieces.
 
