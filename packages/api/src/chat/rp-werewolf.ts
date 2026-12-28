@@ -235,7 +235,7 @@ export function werewolfChoices(
     const isNew = whom !== null && whom.id !== pick;
     const voted = pick === null ? "nobody" : nameOf(view, pick);
     const say = isNew
-      ? `You chose ${whom.name}. It counts once you press the button.`
+      ? `You chose ${whom.name}. Press the button to vote.`
       : pick === undefined
         ? "Tap who has to go, then press the button."
         : `You voted for ${voted}. You can still change it.`;
