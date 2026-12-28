@@ -4,7 +4,7 @@
  */
 import { randomInt } from "node:crypto";
 import type { BoardView } from "../chat/rp-board-game.ts";
-import { PLAIN_SETUP, ruleOf, type Setup } from "../chat/rp-table-games.ts";
+import { gameKind, PLAIN_SETUP, ruleOf, type Setup } from "../chat/rp-table-games.ts";
 import { chooseMove } from "./board-computer.ts";
 import type { BoardMove, BoardRules, Position, Side } from "./board-rules.ts";
 import { COMPUTER_MS, computersFor, isComputer } from "./computers.ts";
@@ -64,12 +64,20 @@ export interface BoardState extends TableLog {
   /** Who wants another game. */
   again: string[];
   /** `who` did what `why` says; without it the board ended the game. */
-  result: { winner: string | null; why: string; who: string | null; line: number[] } | null;
+  result: {
+    winner: string | null;
+    why: string;
+    who: string | null;
+    line: number[];
+    /** False when it stopped too soon to count. */
+    counts?: false;
+  } | null;
   /** Every game somebody won. */
   won: Array<{ winner: string; loser: string }>;
 }
 
 const isOn = (t: BoardState, rules: BoardRules, key: string): boolean =>
+  gameKind(rules.id)!.rules.some((rule) => rule.key === key) &&
   ruleOf(rules.id, t.setup, key) === true;
 const seated = (t: BoardState): Seat[] => t.seats.filter(({ left }) => !left);
 const say = (t: BoardState, seat: Seat | null, text: string): void =>
@@ -100,6 +108,7 @@ function seatComputer(t: BoardState): void {
 const firstPosition = (t: BoardState, rules: BoardRules): Position =>
   rules.create({
     ...(rules.id === "checkers" ? { mustJump: isOn(t, rules, "must") } : {}),
+    ...(rules.id === "backgammon" ? { pieces: Number(ruleOf(rules.id, t.setup, "pieces")) } : {}),
     ...(rules.id === "mancala" ? { stones: Number(ruleOf(rules.id, t.setup, "stones")) } : {}),
   });
 
@@ -142,7 +151,10 @@ function finish(
   t.step += 1;
   // Somebody who was never really there loses nothing.
   if (who && t.turns < 2) {
-    t.result = { winner: null, why: "stopped before both had moved", who: null, line };
+    t.result = {
+      ...{ winner: null, why: "stopped before both had moved", who: null, line },
+      counts: false,
+    };
     return say(t, null, "The game stopped before both had moved, so it doesn't count.");
   }
   t.result = { winner, why, who, line };
@@ -165,11 +177,12 @@ function play(t: BoardState, rules: BoardRules, seat: Seat, action: TableAction)
     .moves(before)
     .find(({ from, to, up }) => from === action.from && to === action.to && up === action.up);
   if (!move) throw new TableError("That piece can't go there.");
-  say(t, seat, rules.tell(before, move));
+  const told = rules.tell(before, move);
+  if (told) say(t, seat, told);
   const position = rules.play(before, move);
   const wasLast = t.last;
   t.position = position;
-  t.last = move.from === undefined ? [move.to] : [move.from, move.to];
+  t.last = rules.marks?.(position) ?? (move.from === undefined ? [move.to] : [move.from, move.to]);
   t.step += 1;
   t.late = false;
   // Moving instead of answering turns a draw down.
@@ -325,7 +338,8 @@ export function boardGame(rules: BoardRules, hasDraws = true): TableGame<BoardSt
     timeOut(t, id) {
       if (t.phase !== "playing" || onTurn(t) !== id) return;
       if (isComputer(id)) {
-        const move = chooseMove(rules, t.position!, t.setup.hard);
+        const { hard } = t.setup;
+        const move = rules.choose?.(t.position!, hard) ?? chooseMove(rules, t.position!, hard);
         return play(t, rules, byId(t, id), { do: "move", step: t.step, ...move });
       }
       t.late = true;
@@ -335,8 +349,19 @@ export function boardGame(rules: BoardRules, hasDraws = true): TableGame<BoardSt
     turn: (t) => ({
       waitingOn: t.phase === "playing" && !t.late ? [onTurn(t)] : [],
       number: t.step,
-      ...(t.phase === "playing" && isComputer(onTurn(t)) ? { ms: COMPUTER_MS } : {}),
+      ...(t.phase === "playing" && isComputer(onTurn(t))
+        ? { ms: rules.computerMs ?? COMPUTER_MS }
+        : {}),
     }),
+
+    ended: ({ phase, games, result, sides }) =>
+      phase === "over" && result && sides
+        ? {
+            round: games,
+            players: result.counts === false ? [] : [...sides],
+            winners: result.winner ? [result.winner] : [],
+          }
+        : null,
 
     totals: (t): SeatTotals[] =>
       t.seats
@@ -376,6 +401,7 @@ export function boardGame(rules: BoardRules, hasDraws = true): TableGame<BoardSt
         moves: isMyTurn ? rules.moves(position!).map(({ from, to, up }) => ({ from, to, up })) : [],
         held: isMyTurn ? (rules.held?.(position!) ?? []) : [],
         last: t.last,
+        dice: position ? (rules.dice?.(position) ?? []) : [],
         check: position ? (rules.check?.(position) ?? null) : null,
         late: t.late,
         counts: t.turns >= 2,

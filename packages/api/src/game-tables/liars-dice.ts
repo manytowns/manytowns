@@ -422,6 +422,16 @@ export const liarsDice: TableGame<LiarsState> = {
     };
   },
 
+  ended({ phase, games, winner, won }) {
+    if (phase !== "between" || games === 0) return null;
+    const losers = winner ? won.at(-1)!.losers : [];
+    return {
+      round: games,
+      players: winner ? [winner, ...losers] : [],
+      winners: winner ? [winner] : [],
+    };
+  },
+
   totals: (t): SeatTotals[] =>
     t.seats.map((seat) => {
       const net = seat.net - lostAlready(t, seat.id);
