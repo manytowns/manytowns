@@ -1,0 +1,60 @@
+import { existsSync, readFileSync, readdirSync } from "node:fs";
+import Fastify from "fastify";
+import { describe, expect, it } from "vitest";
+import type { ApiConfig } from "../src/config.ts";
+import { registerAboutRoute } from "../src/routes/about.ts";
+import { floorBody } from "../src/routes/game-floor.ts";
+
+const root = new URL("../../../", import.meta.url);
+const config = {
+  brandName: "The <Old> Mill",
+  playUrl: "https://play.mill.example/",
+  appExternalUrl: "https://app.mill.example/",
+} as ApiConfig;
+
+const read = async (change: Partial<ApiConfig> = {}) => {
+  const app = Fastify();
+  registerAboutRoute(app, { ...config, ...change });
+  const answer = await app.inject({ url: "/about" });
+  await app.close();
+  return answer;
+};
+
+describe("/about", () => {
+  it("can be read by anybody, with pictures that are there", async () => {
+    const { statusCode, body } = await read();
+    expect(statusCode).toBe(200);
+    expect(body).toContain("The &lt;Old&gt; Mill");
+    expect(body).toContain(`href="/login-screen">Log in to play<`);
+    const pictures = [...body.matchAll(/\/theme\/(about\/[^")]+)/gu)].map(([, path]) => path!);
+    // Every picture in the folder is on the page, and none that isn't there.
+    expect(pictures.map((path) => path.slice("about/".length)).sort()).toEqual(
+      readdirSync(new URL("packages/theme/manytowns/about/", root)).sort(),
+    );
+    pictures.push(...[...body.matchAll(/\/theme\/(art\/[^")]+)/gu)].map(([, path]) => path!));
+    for (const path of pictures) {
+      expect(existsSync(new URL(`packages/theme/manytowns/${path}`, root)), path).toBe(true);
+    }
+  });
+
+  it("leads to the settings only where the directory is kept", async () => {
+    const worldLists = { keepsList: true };
+    expect((await read({ worldLists })).body).toContain(`href="/settings"`);
+    expect((await read()).body).not.toContain("/settings");
+    expect((await read({ worldLists, setting: "mill-valley" })).body).not.toContain("/settings");
+  });
+
+  it("is let past the sign-in on the game's address, for reading only", () => {
+    const compose = readFileSync(new URL("docker-compose.yml", root), "utf8");
+    expect(compose).toContain(
+      'about-page.rule: "Host(`${PLAY_DOMAIN}`) && Path(`/about`) && Method(`GET`)"',
+    );
+  });
+
+  it("is linked from Help only in a town that has it", () => {
+    expect(floorBody("guide", "https://play.mill.example/about")).toContain(
+      `data-about="https://play.mill.example/about"`,
+    );
+    expect(floorBody("guide")).not.toContain("data-about");
+  });
+});

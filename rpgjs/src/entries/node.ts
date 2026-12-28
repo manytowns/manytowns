@@ -130,7 +130,10 @@ app.use(signIn);
 
 addTheme(app, theme);
 app.get("/ping", (_request, reply) => reply.send("pong"));
-app.get("/", (_request, reply) => reply.redirect(303, settings.startRoom));
+app.get("/", async (request, reply) => {
+  const isNew = !login.who(request) && (await platform.hasAboutPage());
+  reply.set("cache-control", "no-store").redirect(303, isNew ? "/about" : settings.startRoom);
+});
 app.get(/^\/~\/.+/u, (request, reply) => {
   if (!login.who(request)) {
     const room = encodeURIComponent(settings.playUrl + request.path);

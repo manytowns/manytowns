@@ -148,6 +148,7 @@ export function registerWorldListCases() {
       expect(body).toContain("Farm &lt;i&gt;");
       expect(body).toContain("Needs a password");
       expect((await pages.inject({ url: "/settings.json" })).statusCode).toBe(404);
+      expect((await pages.inject({ url: "/settings" })).statusCode).toBe(404);
 
       let isStaff = false;
       const staff = Fastify();
@@ -181,11 +182,24 @@ export function registerWorldListCases() {
         .insert(listedSettings)
         .values({ setting: "mill-valley", name: "Mill Valley", home: FARM });
       const pages = Fastify();
-      registerWorldListRoutes(pages, { ...config, setting: undefined }, db, keep(null));
+      const directory = { ...config, setting: undefined, worldLists: { keepsList: true } };
+      registerWorldListRoutes(pages, directory, db, keep(null));
       expect((await pages.inject({ url: "/settings.json" })).json()).toEqual({
         ...{ format: 1, settings: [{ setting: "mill-valley", name: "Mill Valley", home: FARM }] },
       });
-      expect((await pages.inject({ url: "/worlds" })).body).toContain(`href="${FARM}/worlds"`);
+      expect((await pages.inject({ url: "/worlds" })).body).toContain(`href="/settings"`);
+      const page = await pages.inject({ url: "/settings" });
+      expect(page.body).toContain(`href="${FARM}/worlds"`);
+      expect(page.body).not.toContain("/about");
+      // Its picture and logo come from its own home, and from nowhere else.
+      expect(page.body).toContain(`url('${FARM}/theme/sign-in.webp')`);
+      expect(page.body).toContain(`src="${FARM}/theme/logo.webp"`);
+      expect(page.headers["content-security-policy"]).toContain(`img-src 'self' ${FARM};`);
+      const odd = "https://a;script-src'*";
+      await db.update(listedSettings).set({ home: odd });
+      const guarded = await pages.inject({ url: "/settings" });
+      expect(guarded.headers["content-security-policy"]).toContain("img-src 'self';");
+      expect(guarded.body).not.toContain("url('https:");
       await pages.close();
     });
 

@@ -1,0 +1,272 @@
+/**
+ * What Manytowns is, the first steps in a town, and which things come with it and which ones a
+ * setting adds: /about on the game's own address, for anybody. It is also the front page for whoever
+ * isn't signed in (rpgjs/src/entries/node.ts). A game asks for it with `site.hasAboutPage`. Which settings there are is on a page of its own (world-lists.ts), so that this
+ * one stays as it is when one is added.
+ *
+ * Its pictures are in packages/theme/manytowns/about. When the engine gains something players can do,
+ * it gets its line in MANYTOWNS_HAS.
+ */
+import type { FastifyInstance } from "fastify";
+import type { ApiConfig } from "../config.ts";
+import { THEME_URL } from "../theme.ts";
+import { esc } from "./_layout.ts";
+import { hasSettingsPage, SEAM, sendPublicPage } from "./public-page.ts";
+
+interface Picture {
+  file: string;
+  /** What is in the picture. */
+  alt: string;
+  width: number;
+  height: number;
+}
+
+interface Step {
+  title: string;
+  /** HTML, for the keys. */
+  says: string;
+  picture: Picture;
+}
+
+const picture = (file: string, alt: string, width: number, height: number): Picture => ({
+  file,
+  alt,
+  width,
+  height,
+});
+
+const STEPS: readonly Step[] = [
+  {
+    title: "Make a character",
+    says: "Give them a name, then pick a body, hair and clothes. Press Play, and you are standing in the town.",
+    picture: picture("character.webp", "Choosing a character's hair", 597, 373),
+  },
+  {
+    title: "Walk around",
+    says: `Use <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> or the arrow keys, and hold <kbd>Shift</kbd> to run.
+      On a phone, drag the round stick. Walk into a door to go through it.`,
+    picture: picture("walk.webp", "A character on a path between two street lamps", 960, 600),
+  },
+  {
+    title: "Try things",
+    says: `Next to something you can use, a button says what it does. Press <kbd>Space</kbd>, or tap it.
+      Start with a chair, a notice board or a game table.`,
+    picture: picture("use.webp", "A character by a bench, with a button to sit down", 960, 598),
+  },
+  {
+    title: "Say hello",
+    says: `Open Chat at the top and write something. Only people near you hear it. Yell carries further, and
+      Whisper is for one person. To talk aloud, turn on your microphone.`,
+    picture: picture("talk.webp", "A character talking to people round a campfire", 560, 350),
+  },
+  {
+    title: "Stop whenever you want",
+    says: "Help at the top calls the staff. It can also pause a scene or stop it, and you never have to say why.",
+    picture: picture("help.webp", "The buttons that pause a scene or stop it", 960, 600),
+  },
+];
+
+interface Feature {
+  name: string;
+  about: string;
+  picture?: Picture;
+  /** How wide its picture is on a computer. Three small ones, or two halves, fill a row. */
+  size?: "half" | "third" | "wide" | "beside";
+}
+
+/** What the engine brings, by what a player would look for. The ones with a picture come first. */
+const MANYTOWNS_HAS: readonly Feature[] = [
+  {
+    name: "Look how you like",
+    about: "Hundreds of faces, hairstyles and clothes to mix, and a wheelchair.",
+    picture: picture("people.webp", "Four characters, one of them in a wheelchair", 360, 225),
+    size: "half",
+  },
+  {
+    name: "Have a place of your own",
+    about: "Claim an empty house or shop, furnish it, and choose who gets a key.",
+    picture: picture("homes.webp", "A small home with a bed, a rug and a bookcase", 494, 309),
+    size: "half",
+  },
+  {
+    name: "Day, night and weather",
+    about: "Staff set the hour and the sky: clear, snow, rain, fog, or fireflies on a warm night.",
+    picture: picture(
+      "weather.webp",
+      "One town square in four strips: by day, in snow, in rain, and with fireflies",
+      1120,
+      430,
+    ),
+    size: "wide",
+  },
+  {
+    name: "Letters",
+    about: "Write one, seal it, and hand it over or mail it. A broken seal shows.",
+    picture: picture("letters.webp", "An envelope with a red wax seal", 392, 245),
+    size: "third",
+  },
+  {
+    name: "Table games",
+    about: "Five-card draw, twenty-one, Farkle, chess, checkers and four in a row.",
+    picture: picture("games.webp", "A hand of five playing cards", 584, 365),
+    size: "third",
+  },
+  {
+    name: "Townspeople",
+    about: "Some walk their own rounds. Staff can step into any of them.",
+    picture: picture("townspeople.webp", "Two townspeople by a campfire", 320, 200),
+    size: "third",
+  },
+  {
+    name: "Build the town",
+    about: `Staff draw the map in the browser: ground, buildings, doors, lights and who lives there. They also
+      have tools for looking after players and answering reports.`,
+    picture: picture("builder.webp", "A town in the map builder, seen from above", 632, 395),
+    size: "beside",
+  },
+  {
+    name: "Voice and cameras",
+    about: "Louder the closer you are, and muffled through walls.",
+  },
+  {
+    name: "Doors and secrets",
+    about: "Locks, guest lists, hidden doors, and clues left lying around.",
+  },
+  {
+    name: "In and out of character",
+    about: "A chat for the story, and one beside it for everything else.",
+  },
+  {
+    name: "Safety",
+    about: "Pause or stop a scene, mute or report somebody, and call the staff.",
+  },
+];
+
+/** What the engine leaves to a game on purpose (docs/a-game.md), beside what there is without one. */
+const A_SETTING_ADDS: readonly [what: string, without: string, within: string][] = [
+  ["The story", "You make it up together.", "A world with a past, and its own look."],
+  ["Your character", "A name and a look.", "Also a sheet, with skills or classes."],
+  ["A fight", "You agree how it goes.", "The rules decide, with or without dice."],
+  ["Getting hurt", "Only if you say so.", "Health, healing, and maybe death."],
+  ["What you carry", "Papers and keys.", "Also gear, crafting and money."],
+  ["A locked door", "Opens for a key or a guest list.", "Can also open for a skill."],
+  ["Evenings", "Whoever is around.", "Events to sign up for."],
+];
+
+export const aboutUrl = ({ playUrl }: Pick<ApiConfig, "playUrl">): string =>
+  new URL("/about", playUrl).href;
+
+const STYLE = `<style>
+  .top h1{max-width:24rem;font-size:3.1rem;line-height:.95}
+  .top .lead{font-size:1.15rem;line-height:1.5;max-width:24rem}
+  .enter{font-size:1.15rem;padding:.7rem 1.6rem}
+  .town figure{margin:0}
+  .town img{display:block;width:100%;height:auto;border-radius:6px}
+  .town li p{color:var(--do-dim-strong)}
+  .steps{display:grid;gap:3.5rem;margin-top:2rem}
+  .steps li{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:2.5rem;align-items:center}
+  .steps li:nth-child(even){grid-template-columns:minmax(0,6fr) minmax(0,5fr)}
+  .steps li:nth-child(even)>div{order:2}
+  .steps li+li::before{content:"";position:absolute;left:50%;top:-3.1rem;height:2.7rem;border-left:6px dotted var(--do-line-2)}
+  .steps b{display:block;font:400 4rem/.75 var(--font-display);color:var(--do-amber);margin-bottom:.9rem}
+  .steps h3{font:400 1.7rem/1.1 var(--font-display);margin-bottom:.5rem}
+  .steps img{border:1px solid var(--do-line)}
+  kbd{display:inline-block;min-width:1.6em;padding:0 .4em;font:700 .85em/1.6 var(--font-body);text-align:center;color:var(--do-ink);
+    background:var(--do-panel-2);border:1px solid var(--do-line-2);border-bottom-width:3px;border-radius:4px}
+  .has{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2rem 1.5rem;margin-top:1.5rem}
+  .has h3,.also h3{font:400 1.45rem/1.1 var(--font-display);margin:.8rem 0 .25rem}
+  .has .half{grid-column:span 3}
+  .has .third{grid-column:span 2}
+  .has .wide,.has .beside{grid-column:1/-1}
+  .has .half img,.has .third img{aspect-ratio:8/5;object-fit:cover}
+  .has .beside{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:2rem;align-items:center}
+  .also{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem 2.5rem;margin-top:2rem;padding-top:.75rem!important;border-top:1px solid var(--do-line)}
+  .sheet{background:#ead4b0;color:#30232c;border-radius:4px;padding:1.75rem 2rem;box-shadow:0 0 0 1px #30232c,inset 0 0 0 4px #ead4b0,inset 0 0 0 5px #a8875c}
+  .sheet table{width:100%;border-collapse:collapse;table-layout:fixed}
+  .sheet th,.sheet td{padding:.7rem 1rem .7rem 0;text-align:left;vertical-align:baseline;border:0;border-bottom:1px solid #bd9d70;
+    background:none;color:inherit;text-transform:none;letter-spacing:0;font:400 1rem/1.4 var(--font-body)}
+  .sheet thead th,.sheet tbody th{font:400 1.35rem/1.1 var(--font-display)}
+  .sheet thead td{width:24%}
+  .sheet thead th:last-child{width:43%}
+  .sheet tbody tr:last-child>*{border-bottom:0}
+  .night{position:relative;margin:4.5rem calc(50% - 50vw) 0!important;display:grid;justify-items:center;gap:1.25rem;text-align:center}
+  .night::after{content:"";width:100%;height:max(460px,41vw);background:linear-gradient(180deg,var(--do-bg),transparent 22%,transparent 80%,var(--do-bg)),
+    url("${THEME_URL}/about/evening.webp") 56% 0/cover}
+  .night h2{font-size:2.6rem;margin:0}
+  @media(max-width:600px){
+    .top h1{font-size:2.8rem}
+    .steps{gap:3rem}
+    .steps li,.steps li:nth-child(even){grid-template-columns:minmax(0,1fr);gap:1rem}
+    .steps li>div,.steps li:nth-child(even)>div{order:2;display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 1rem}
+    .steps li+li::before{top:-2.6rem;height:2.2rem}
+    .steps b{grid-row:span 2;margin:0}
+    .has .half,.has .third{grid-column:1/-1}
+    .has .beside,.also{grid-template-columns:minmax(0,1fr);gap:0}
+    .sheet{padding:1rem 1.25rem}
+    .sheet thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+    .sheet tr{display:block;padding:.8rem 0;border-bottom:1px solid #bd9d70}
+    .sheet tbody tr:last-child{border:0}
+    .sheet tbody th,.sheet td{display:block;padding:0;border:0}
+    .sheet tbody th{margin-bottom:.3rem}
+    .sheet td::before{content:attr(data-in) ": ";font-weight:700}
+    .night{margin-top:3rem!important}
+    .night::after{height:380px}
+  }
+</style>`;
+
+const show = ({ file, alt, width, height }: Picture): string =>
+  `<img src="${THEME_URL}/about/${file}" alt="${esc(alt)}" width="${width}" height="${height}" loading="lazy">`;
+
+const step = ({ title, says, picture: shown }: Step, at: number): string =>
+  `<li><div><b aria-hidden="true">${at + 1}</b><h3>${esc(title)}</h3><p>${says}</p></div>${show(shown)}</li>`;
+
+const feature = ({ name, about, picture: shown, size }: Feature): string =>
+  `<li${size ? ` class="${size}"` : ""}>${shown ? show(shown) : ""}<div><h3>${esc(name)}</h3><p>${esc(about)}</p></div></li>`;
+
+const ANY_TOWN = "In any town";
+const IN_A_SETTING = "In a setting";
+
+const compared = `<div class="sheet"><table>
+  <thead><tr><td></td><th scope="col">${ANY_TOWN}</th><th scope="col">${IN_A_SETTING}</th></tr></thead>
+  <tbody>${A_SETTING_ADDS.map(
+    ([what, without, within]) =>
+      `<tr><th scope="row">${esc(what)}</th><td data-in="${ANY_TOWN}">${esc(without)}</td><td data-in="${IN_A_SETTING}">${esc(within)}</td></tr>`,
+  ).join("")}</tbody></table></div>`;
+
+export function registerAboutRoute(app: FastifyInstance, config: ApiConfig): void {
+  // Whoever is signed in already goes straight through it into the town.
+  const enter = `<div class="actions"><a class="btn btn-primary enter" href="/login-screen">${
+    config.emailAccounts ? "Log in or sign up" : "Log in to play"
+  }</a></div>`;
+  const body = `${STYLE}
+    <section id="steps"><h2>Your first evening</h2>
+      <ol class="steps">${STEPS.map(step).join("")}</ol></section>
+    ${SEAM}
+    <section id="comes-with-manytowns"><h2>What every town has</h2>
+      <p>All of this comes with Manytowns, whichever town you walk into.</p>
+      <ul class="has">${MANYTOWNS_HAS.filter((one) => one.picture)
+        .map(feature)
+        .join("")}</ul>
+      <ul class="also">${MANYTOWNS_HAS.filter((one) => !one.picture)
+        .map(feature)
+        .join("")}</ul></section>
+    ${SEAM}
+    <section id="a-setting-adds"><h2>What a setting adds</h2>
+      <p>A town works fine with nothing but people in it. Some are also part of a setting, a game with a world and
+        rules of its own.${hasSettingsPage(config) ? ` <a href="/settings">See the supported settings</a>.` : ""}</p>
+      ${compared}</section>
+    <section class="night"><h2>The fire is lit.</h2>${enter}</section>`;
+
+  app.get("/about", async (_request, reply) =>
+    sendPublicPage(reply, config, {
+      path: "/about",
+      title: "About Manytowns",
+      headline: "Be somebody else for an evening",
+      lead: `Manytowns are small pixel towns where people meet and play characters. Walk up to somebody, say
+        something, and see where the evening goes. It all happens in your browser.`,
+      actions: enter,
+      body,
+      cache: "public, max-age=300",
+    }),
+  );
+}

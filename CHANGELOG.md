@@ -34,8 +34,16 @@ What changed for people who play or run a game, newest first.
 - New tables: `other_worlds`, `world_crossings` and `world_keys` (engine migration 0007), `world_gate`,
   `world_guests`, `world_finds`, `listed_worlds` and `listed_settings` (0008). A game that keeps a list of
   migrations of its own has to add them. No other table changed.
-- A game with a proxy of its own in front has to let `/worlds`, `/worlds.json` and `/settings.json` on the `play.`
-  address through to the API, but only if it keeps a list.
+- **A page about Manytowns.** A town without a setting can have one at `/about` on its `play.` address, with the
+  first steps in pictures, and what comes with Manytowns and what a setting adds. Turn it on with
+  `site.hasAboutPage`. It is then what people see first on that address, with a button to log in. Help and the page
+  for a new character link to it too. Without it, nothing changes.
+- The world that keeps the directory of settings shows it at `/settings`. Staff add a setting on the page they
+  already have for that, and it stands there at once, with the sign-in picture and logo of its own home.
+- `/worlds` has the look of the page where people log in.
+- A game with a proxy of its own in front has to let `/worlds`, `/worlds.json`, `/settings` and
+  `/settings.json` on the `play.` address through to the API, but only if it keeps a list. The same goes for
+  `/about`, if it has that page.
 - The sign-in server lets one more address through without a login, `/chat/other-worlds.json`
   (`infra/authentik/blueprints/app-forward-auth.yaml`). Anytown's `start.sh` sees to it. Any other game recreates its
   two `authentik` containers, or the Travel tab leaves the other worlds out.

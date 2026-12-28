@@ -19,6 +19,8 @@ import { GuideError, type GuideCalls } from "../guide-calls.ts";
 import type { Papers } from "../papers.ts";
 import { CardError, type PlotCards } from "../plot-cards.ts";
 import { roomNameByPath } from "../registry/db-registry.ts";
+import { esc } from "./_layout.ts";
+import { aboutUrl } from "./about.ts";
 import { gameScreenHtml } from "./game-screen.ts";
 import { fetchRoomRender, resolveRoomTilesetImage } from "./manager/buildings-studio-data.ts";
 
@@ -104,7 +106,7 @@ export function registerGameFloorRoutes(
       title: "Call a Guide",
       module: game.guide?.browserModule ?? "rp-help",
       css: FLOOR_CSS,
-      body: floorBody("guide"),
+      body: floorBody("guide", config.hasAboutPage ? aboutUrl(config) : undefined),
     }),
     "/chat/cards": gameScreenHtml(config.playUrl, {
       title: "Plot cards",
@@ -304,10 +306,10 @@ export function registerGameFloorRoutes(
   });
 }
 
-/** A page of these, with its part under `id`. */
-export const floorBody = (id: string) => `<div class="page">
+/** A page of these, with its part under `id`. `about`: where the first steps are, for the Help page. */
+export const floorBody = (id: string, about?: string) => `<div class="page">
   <header><button id="back" type="button" aria-label="Back" hidden>&larr;</button><h1 id="title"></h1></header>
-  <main id="${id}"></main>
+  <main id="${id}"${about ? ` data-about="${esc(about)}"` : ""}></main>
   <div id="message" role="status"></div>
 </div>`;
 
@@ -320,6 +322,7 @@ export const FLOOR_CSS = `${LINE_ICON_CSS}  .page{height:100%;display:flex;flex-
   .dim{color:var(--dim)}
   .ok{color:var(--ok)}
   textarea{font:inherit}
+  #guide a{color:var(--amber)}
   input,select,textarea{color:var(--ink);background:var(--well);border:1px solid var(--line-2);border-radius:4px;
     padding:8px 10px;min-height:40px;width:100%}
   textarea{resize:vertical}
