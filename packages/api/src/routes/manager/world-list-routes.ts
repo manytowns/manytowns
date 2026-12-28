@@ -40,7 +40,7 @@ const NOTICES: Record<string, string> = {
   deleted: "That setting is off the directory.",
 };
 const LONGEST = { name: 80, about: 300, siteWords: 60, notice: 1500 };
-const COLORS = ["dark", "ink", "mark"] as const;
+const COLORS = ["dark", "ink", "mark", "link"] as const;
 const COLOR = /^#[0-9a-f]{6}$/u;
 
 /** What the form for a setting has in it, as typed. */
@@ -123,6 +123,7 @@ const COLOR_LABELS: Record<(typeof COLORS)[number], string> = {
   dark: "Dark color behind the lettering",
   ink: "Color of the words on its own panel",
   mark: 'Color of "Coming soon" on its own panel',
+  link: "Color of links on its own panel",
 };
 const notTaken = (kind: Kind): string => {
   const what = `"${WHAT[kind].label}"`;
@@ -174,6 +175,7 @@ const settingForm = (typed: Typed, has: ReadonlySet<Kind>): string => {
           `<label class="field"><span class="flabel">${esc(COLOR_LABELS[name])}</span><input name="${name}" maxlength="7" pattern="#[0-9a-fA-F]{6}" placeholder="#1a171a" autocapitalize="none" value="${esc(look[name] ?? "")}"></label>`,
       ).join("\n      ")}
       <label><input type="checkbox" name="isStamped" value="yes"${look.isStamped ? " checked" : ""}> Stamp "Coming soon" on at a slant</label>
+      <label><input type="checkbox" name="isFontForMark" value="yes"${look.isFontForMark ? " checked" : ""}> Use the font only for "Coming soon"</label>
       </div></details>
       <label class="field"><span class="flabel">Notice or credits</span><textarea name="notice" rows="3" maxlength="${LONGEST.notice}">${esc(typed.notice)}</textarea>
         <span class="dim">Small print under it, such as who made the picture. An address that starts with https:// becomes a link.</span></label>
@@ -325,6 +327,7 @@ export function registerWorldListManagerRoutes(
             ),
           ),
           ...(form.has("isStamped") ? { isStamped: true } : {}),
+          ...(form.has("isFontForMark") ? { isFontForMark: true } : {}),
         },
       };
       const hasFiles = KINDS.some((kind) => (form.get(kind) as File | null)?.size);

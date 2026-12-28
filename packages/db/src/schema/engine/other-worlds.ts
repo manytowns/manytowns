@@ -167,7 +167,11 @@ export interface SettingLook {
   ink?: string;
   /** "Coming soon". */
   mark?: string;
+  /** Where the words lead somewhere. */
+  link?: string;
   isStamped?: boolean;
+  /** Its font is only for "Coming soon". */
+  isFontForMark?: boolean;
 }
 
 /** Only in the world that keeps the directory: which settings there are, and who keeps their lists. */

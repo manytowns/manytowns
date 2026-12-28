@@ -80,7 +80,7 @@ const SETTINGS_STYLE = `<style>
   .sign .btn{margin:.35rem 0 .75rem}
   .sign.own{color:var(--ink);background:none;border:0 solid transparent;border-radius:0;border-image:var(--panel) 33.3334% fill/32px/0 stretch}
   .sign.own .coming{color:var(--mark)}
-  .sign.own a:not(.btn){color:inherit;text-decoration:underline}
+  .sign.own a:not(.btn){color:var(--link);text-decoration:underline}
   .sign.posts::before{content:"";position:absolute;z-index:-1;inset:-.75rem 2.5rem -4rem;
     background:var(--post) left/16px auto repeat-y,var(--post) right/16px auto repeat-y}
   .settings .notice{margin:.6rem 0 0;font-size:.85rem;color:var(--do-dim)}
@@ -113,14 +113,13 @@ const settingCard = (setting: Setting): string => {
     `--dark:${look.dark ?? "var(--do-black)"}`,
     `--ink:${look.ink ?? "var(--do-ink)"}`,
     `--mark:${look.mark ?? "currentColor"}`,
+    `--link:${look.link ?? "inherit"}`,
     ...Object.entries(pictures).flatMap(([value, url]) =>
       url ? [`--${value}:url('${url}')`] : [],
     ),
   ].join(";");
-  const signStyle = has.has("font")
-    ? ` style="font-family:'${fontOf(setting)}',var(--font-body)"`
-    : "";
-  const sign = `<div class="sign${panel ? " own" : ""}${panel && pictures.post ? " posts" : ""}"${signStyle}>
+  const font = has.has("font") ? ` style="font-family:'${fontOf(setting)}',var(--font-body)"` : "";
+  const sign = `<div class="sign${panel ? " own" : ""}${panel && pictures.post ? " posts" : ""}"${look.isFontForMark ? "" : font}>
       ${(about ?? "")
         .split("\n")
         .filter(Boolean)
@@ -129,7 +128,7 @@ const settingCard = (setting: Setting): string => {
         home
           ? `<a class="btn btn-primary" href="${esc(home)}/worlds" rel="noopener">See its towns</a>
       <p>or go straight to<br><a href="${esc(home)}" rel="noopener">${esc(new URL(home).host)}</a></p>`
-          : `<span class="coming${look.isStamped ? " stamp" : ""}">Coming soon</span>`
+          : `<span class="coming${look.isStamped ? " stamp" : ""}"${look.isFontForMark ? font : ""}>Coming soon</span>`
       }${
         // It names the website, so that nobody takes it for a way into the game.
         site && siteWords
