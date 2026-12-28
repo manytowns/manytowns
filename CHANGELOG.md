@@ -20,6 +20,9 @@ What changed for people who play or run a game, newest first.
 
 - **Somebody muscular ("Power frame") can wear shirts, coats, armor and trousers.** There were 79 such parts nobody had drawn for
   that body. It now wears them as they are drawn for the male one. Characters who are already saved look as before.
+- Muscular characters no longer have doubled arms and a hole in the head while they shoot or wave, and they keep
+  their pantaloons on. The art has no such pictures of that body, so it is drawn as the male one there. **Existing
+  muscular characters look different in those two moves**, a little slimmer. Kept pictures are drawn again by themselves.
 - Parts under CC BY-SA 3.0 and CC BY-SA 4.0 can be on one figure. The figure then has the license 4.0.
 - No table of the engine's changed.
 

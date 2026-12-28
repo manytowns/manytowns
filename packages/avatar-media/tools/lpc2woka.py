@@ -157,7 +157,7 @@ FACE_ROWS = ((2, 2), (1, 2), (3, 2), (1, 0), (3, 0))
 MOVES_COLS = max(frames for _, frames, _ in MOVES)
 MOVES_ROWS = sum(4 if turns else 1 for _, _, turns in MOVES) + len(FACE_ROWS)
 # Raise it when the same appearance comes out as another second sheet: kept ones are drawn again.
-MOVES_VERSION = 2
+MOVES_VERSION = 3
 # How much lower the shoulders are in each frame of "sit", for what has no sitting art.
 SIT_DROP = (2, 7, 0)
 # Upstream's name for how a wheelchair is drawn: whoever has one sits in it as on a chair, the
@@ -814,9 +814,11 @@ def compositor_readiness() -> dict:
 # shoulders, so it wears the male cut of what has none of its own. packages/api/src/lpc-catalog.ts
 # has the same rule.
 WEARS_CUT_OF = {"muscular": "male"}
-# Nobody drew a muscular body shooting or waving, and it runs with its arms held another way. There
-# the other body stands in under such clothes, or the arms would come out beside the sleeves.
-LENT_MOVES = {"shoot", "emote", "run"}
+# Nobody drew a muscular body shooting or waving, so there the other body always stands in. It runs
+# with its arms held another way: under such clothes the other body runs, or the arms would come out
+# beside the sleeves.
+LENT_MOVES = {"shoot", "emote"}
+LENT_UNDER_CLOTHES = {"run"}
 
 
 def resolve_item(stem: str, body: str, color: str) -> list[tuple[int, Path]] | None:
@@ -1355,9 +1357,11 @@ def build_moves_with_provenance(
     ) -> Image.Image | None:
         """A layer as it is drawn for a move, or as it goes along with their head."""
         size = (frames * FRAME, rows * FRAME)
-        if borrows and worn.kind == "body" and animation in LENT_MOVES:
+        is_lent = animation in LENT_MOVES or (borrows and animation in LENT_UNDER_CLOTHES)
+        if is_lent and body in WEARS_CUT_OF:
+            # Clothes of the muscular body's own come in the cut of the body that is lent.
             lent = resolve_item(worn.stem, WEARS_CUT_OF[body], worn.color)
-            path = lent[0][1] if lent else path
+            path = dict(lent or []).get(z_position, path)
         drawn = read(worn.stem, z_position, _animated(path, animation), size)
         if drawn is None and _follows_head(worn.stem):
             shifts = _head_shifts(body, animation)

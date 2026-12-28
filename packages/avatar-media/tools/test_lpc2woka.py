@@ -159,15 +159,22 @@ class LiveMovesTest(unittest.TestCase):
             height = 4 if turns else 1
             box = (0, row * 64, muscular.width, (row + height) * 64)
             is_lent = muscular.crop(box).tobytes() == male.crop(box).tobytes()
-            self.assertEqual(is_lent, name in lpc2woka.LENT_MOVES, name)
+            self.assertEqual(is_lent, name in {"shoot", "emote", "run"}, name)
             row += height
         self.assertLessEqual({"body/bodies/male", "body/bodies/muscular"}, credited)
 
-    def test_a_muscular_body_in_clothes_of_its_own_borrows_nothing(self) -> None:
-        for layers in ({}, {"legs": "legs_pantaloons"}):
-            _, credited = self.moves_of("muscular", **layers)
-            self.assertIn("body/bodies/muscular", credited)
-            self.assertNotIn("body/bodies/male", credited)
+    def test_a_muscular_body_is_lent_only_the_moves_nobody_drew(self) -> None:
+        # Their own pantaloons have an empty picture of somebody waving.
+        muscular, credited = self.moves_of("muscular", legs="legs_pantaloons")
+        male, _ = self.moves_of("male", legs="legs_pantaloons")
+        row = 0
+        for name, _, turns in lpc2woka.MOVES:
+            height = 4 if turns else 1
+            box = (0, row * 64, muscular.width, (row + height) * 64)
+            is_lent = muscular.crop(box).tobytes() == male.crop(box).tobytes()
+            self.assertEqual(is_lent, name in {"shoot", "emote"}, name)
+            row += height
+        self.assertLessEqual({"body/bodies/male", "body/bodies/muscular"}, credited)
 
     def test_only_the_muscular_body_borrows_clothes_and_never_a_body(self) -> None:
         shirt = "torso_clothes_tshirt"
