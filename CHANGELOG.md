@@ -79,6 +79,7 @@ What changed for people who play or run a game, newest first.
   `tournament_matches`.
 - A map that is in the game already can be built again without changing it first.
 - `/api/busy` answers with a list in every game now, never with `null`.
+- The page about Manytowns shows game night and tarot readings, with new pictures.
 - `WA.camera.set` with a part of the map goes there at once when `smooth` is `false`. It glided whatever a script said.
   A script that says nothing about it still gets the glide.
 
