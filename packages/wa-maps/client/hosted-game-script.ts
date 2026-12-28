@@ -34,8 +34,8 @@ export function emitHostedGameScript(
   const SEEN = "manytownsGameSeen";
   const GO = "manytowns-your-room";
   const TABLE = "manytowns-table";
-  const AMBER = "#f0b455";
-  const INK = "#14120f";
+  const AMBER = "var(--accent)";
+  const INK = "var(--on-accent)";
   let mine;
   let goes = false;
   // The module this room was open for when the player came in.

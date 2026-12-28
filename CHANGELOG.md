@@ -68,6 +68,9 @@ What changed for people who play or run a game, newest first.
   colors of buttons, tabs, headings and ink, and the fonts. A `letters` folder in its theme can bring its own papers,
   envelope, seal, marks and icons, and it can swap or rename the handwritings. What it leaves out stays as it was. See
   "Letters, papers and keys" in `packages/theme/README.md`.
+- **A game's look reaches the game tables too, and the last few screens.** Its `theme.json` sets the colors of cards,
+  dice, dominoes, boards, pieces, the wheel, what is chosen, and the paper that a hosted game hands out. Banners and the
+  signs over the lobby's doors follow its colors. See "The game tables" in `packages/theme/README.md`.
 - **Staff can publish all new props at once**, with one button on the staff page for props. Those that staff took back
   stay as they are.
 
@@ -89,6 +92,8 @@ What changed for people who play or run a game, newest first.
 - The page about Manytowns shows game night and tarot readings, with new pictures.
 - `WA.camera.set` with a part of the map goes there at once when `smooth` is `false`. It glided whatever a script said.
   A script that says nothing about it still gets the glide.
+- A game that has its own `card` colors sees them on the paper slips and tickets at the tables as well. One with a light
+  `felt` sets `tableShade`, the band behind a player's own cards, to a light color.
 
 ### Fixed
 

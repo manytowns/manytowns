@@ -745,8 +745,8 @@ export function emitChatPanelScript(
       WA.ui.banner.openBanner({
         id: "manytowns-stage",
         text,
-        bgColor: "#f0b455",
-        textColor: "#14120f",
+        bgColor: "var(--accent)",
+        textColor: "var(--on-accent)",
         closable: true,
       });
     };
