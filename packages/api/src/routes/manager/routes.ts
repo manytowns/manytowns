@@ -219,7 +219,7 @@ export function registerManagerFeatureRoutes(
   registerMapPicturesRoutes(app, config, () => loadRooms(db));
   registerHousingRoutes(app, config, plotAuthoring);
   registerDoorAdminRoutes(app, config, db, game);
-  registerTablesRoutes(app, config, db);
+  registerTablesRoutes(app, config, db, Boolean(game.tables?.purse?.pay));
   registerRadioAdminRoutes(app, config, db);
   if (game.houseRules) game.houseRules.managerRoutes(app);
   else {

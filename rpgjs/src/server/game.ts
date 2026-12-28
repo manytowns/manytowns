@@ -67,6 +67,8 @@ const PER_MS = 10_000;
 const DOORS_CHANGED = "manytowns-doors";
 /** What pages send when the game changed something about the people in the room. */
 const GAME_CHANGED = "manytowns-game";
+/** Somebody made a move at a game table, which may have won it (api: chat/rp-game-table.ts). */
+const TABLE_CHANGED = "manytowns-game-table";
 /** When somebody was healed, or died. */
 const HEALTH_CHANGED = ["manytowns-heal", GAME_CHANGED];
 /** As long as the way through a door may take. */
@@ -504,7 +506,7 @@ const map = {
       // The script of whoever moved a door. We look for ourselves, so a made-up note opens nothing.
       if (note.name === DOORS_CHANGED) doors.look(map);
       if (HEALTH_CHANGED.includes(note.name)) fallen.look(map);
-      if (note.name === GAME_CHANGED) busy.look(map);
+      if (note.name === GAME_CHANGED || note.name === TABLE_CHANGED) busy.look(map);
     });
     /** Take hold of somebody who lies there. */
     hear("drag", async (from: RpgPlayer, whom: unknown) => {
