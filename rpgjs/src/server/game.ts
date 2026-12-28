@@ -439,7 +439,7 @@ const map = {
     people.left(addresses.get(map.id) ?? "", id);
     map.broadcast("left", { id });
     // RPG-JS keeps a place for five minutes for whoever may come back. Ours come back with a new
-    // ticket, so the old figure must not stand about.
+    // ticket (see lines.ts), so the old figure must not stand about.
     setTimeout(() => delete map.players()[id]);
   },
   /** Each time RPG-JS loads a room's walls it forgets everything else that is solid there. */

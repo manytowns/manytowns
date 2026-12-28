@@ -2,6 +2,19 @@
 
 What changed for people who play or run a game, newest first.
 
+## [Unreleased] (follows 0.1.12)
+
+### Changed
+
+- **To update:** a game has to change nothing. The database stays as it is, and no map has to be built again.
+
+### Fixed
+
+- **Nobody meets a second figure of themselves after losing the connection.** When the page comes back, the figure
+  from before goes at once. Somebody who lost the connection and doesn't come back is gone from the room and from
+  the lists of who is there after about half a minute. A second tab, and a line that falters for less than that,
+  are left alone.
+
 ## [0.1.12] - 2026-12-28
 
 ### Added

@@ -2,6 +2,7 @@
 import type { Point } from "../world/room";
 
 const KEY = "manytowns-lost";
+const LEFT_KEY = "manytowns-left";
 /** Whoever is away longer comes in by the door. */
 const REMEMBERED_MS = 10 * 60_000;
 /** Unless they went to another world: an evening there, and they are back at the door they took. */
@@ -60,6 +61,20 @@ export function loadAgain(room: string, { x, y }: Point): void {
 export function rememberSpot(room: string, { x, y }: Point): void {
   const note: Lost = { room, x, y, at: Date.now(), tries: 0, isAway: true };
   sessionStorage.setItem(KEY, JSON.stringify(note));
+}
+
+/**
+ * The page goes, and its line with it. The server may not notice when the connection was bad, so the
+ * next page in this tab names the ticket. Not kept any sooner: a copy of the tab gets a copy of this,
+ * and would end the visit of a page that is still open.
+ */
+export const leaveTicket = (ticket: string): void => sessionStorage.setItem(LEFT_KEY, ticket);
+export function ticketLeft(): string | undefined {
+  try {
+    return sessionStorage.getItem(LEFT_KEY) ?? undefined;
+  } catch {
+    return undefined;
+  }
 }
 
 /** Where they stood in this room when the connection was lost. Told once. */
