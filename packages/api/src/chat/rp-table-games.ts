@@ -4,8 +4,19 @@
  * (rp-table-start.ts), the table itself and the server.
  */
 
+import { named } from "./rp-table-look.ts";
+
 export type GameId =
-  "draw-poker" | "twenty-one" | "farkle" | "chess" | "checkers" | "four-in-a-row";
+  | "draw-poker"
+  | "holdem"
+  | "twenty-one"
+  | "farkle"
+  | "liars-dice"
+  | "crown-and-anchor"
+  | "chess"
+  | "checkers"
+  | "four-in-a-row"
+  | "mancala";
 export type Rules = Record<string, number | boolean>;
 
 /** Fixed when the table starts, and shown to everybody before they sit down. */
@@ -44,6 +55,8 @@ export interface GameKind {
   /** Whether local currency can be played for. */
   forCurrency: boolean;
   mostComputers: number;
+  /** Nobody can play it well or badly. */
+  isLuck?: true;
   rules: readonly HouseRule[];
 }
 
@@ -63,6 +76,9 @@ const CHIPS: HouseRule = {
   said: (chips) => `${chips} chips each`,
 };
 
+/** Where bets are larger, or somebody has to be able to pay everybody else. */
+const MORE_CHIPS: HouseRule = { ...CHIPS, of: [20, 50, 100], usual: 50 };
+
 const TAKE_BACK: HouseRule = {
   key: "back",
   label: "Moves can be taken back",
@@ -81,6 +97,16 @@ export const GAMES: readonly GameKind[] = [
     forCurrency: true,
     mostComputers: 3,
     rules: [CHIPS],
+  },
+  {
+    id: "holdem",
+    group: "Cards",
+    title: "Texas hold'em",
+    about: "2-5 players",
+    chips: true,
+    forCurrency: true,
+    mostComputers: 3,
+    rules: [MORE_CHIPS],
   },
   {
     id: "twenty-one",
@@ -160,6 +186,53 @@ export const GAMES: readonly GameKind[] = [
     ],
   },
   {
+    id: "liars-dice",
+    group: "Dice",
+    title: "Liar's dice",
+    about: "2-5 players",
+    chips: false,
+    forCurrency: true,
+    mostComputers: 3,
+    rules: [
+      {
+        key: "dice",
+        label: "Dice each",
+        about: "With fewer, a game is over sooner.",
+        of: [3, 4, 5],
+        usual: 5,
+        said: (dice) => (dice === 5 ? "" : `${dice} dice each`),
+      },
+      {
+        key: "wild",
+        label: "Ones count as every number",
+        usual: true,
+        said: (on) => (on ? "ones count as every number" : ""),
+      },
+    ],
+  },
+  {
+    id: "crown-and-anchor",
+    group: "Dice",
+    title: "Crown and anchor",
+    about: "1-5 players",
+    chips: true,
+    forCurrency: true,
+    mostComputers: 3,
+    isLuck: true,
+    rules: [
+      MORE_CHIPS,
+      {
+        key: "turns",
+        label: "Who holds the bank",
+        names: ["The computer", "Take turns"],
+        // The computer has no purse to win from or to lose.
+        onlyForFun: true,
+        usual: true,
+        said: (on) => (on ? "" : "the computer holds the bank"),
+      },
+    ],
+  },
+  {
     id: "chess",
     group: "Board games",
     title: "Chess",
@@ -197,9 +270,31 @@ export const GAMES: readonly GameKind[] = [
     mostComputers: 1,
     rules: [TAKE_BACK],
   },
+  {
+    id: "mancala",
+    group: "Board games",
+    title: "Mancala",
+    about: "2 players",
+    chips: false,
+    forCurrency: false,
+    mostComputers: 1,
+    rules: [
+      {
+        key: "stones",
+        label: "Stones in each pit",
+        of: [3, 4, 6],
+        usual: 4,
+        said: (stones) => (stones === 4 ? "" : `${stones} stones in each pit`),
+      },
+      TAKE_BACK,
+    ],
+  },
 ];
 
 export const gameKind = (id: string): GameKind | undefined => GAMES.find((one) => one.id === id);
+
+/** What a game is called here: a look can give it another name. */
+export const titleOf = (id: string): string => named(id, gameKind(id)?.title ?? id);
 
 export function ruleOf(id: GameId, { rules }: Pick<Setup, "rules">, key: string): number | boolean {
   return rules[key] ?? gameKind(id)!.rules.find((rule) => rule.key === key)!.usual;

@@ -1,10 +1,13 @@
 /**
- * Five-card draw: ante, bets, change up to three cards, bets, show.
+ * Poker, two ways to deal it, with the same bets, pots and hands.
  *
- * Drawing on your own turn is what a skill that swaps a card needs
- * (p. 47: replace a card just drawn), which is why the game is draw and not hold'em.
+ * Five-card draw: ante, bets, change up to three cards, bets, show. Drawing on your own turn is
+ * what a skill that swaps a card needs, so only this one has it.
+ *
+ * Texas hold'em: two cards each, and five on the table for everybody, with bets in between.
  */
 import { randomInt } from "node:crypto";
+import { cardName } from "../chat/rp-playing-cards.ts";
 import type { PokerSeatView, PokerView } from "../chat/rp-game-table.ts";
 import { PLAIN_SETUP, ruleOf, type Setup } from "../chat/rp-table-games.ts";
 import { COMPUTER_MS, computersFor, isComputer } from "./computers.ts";
@@ -24,6 +27,8 @@ import {
 export const MAX_SEATS = 5;
 const ANTE = 1;
 const HAND = 5;
+/** Hold'em: what the two left of the dealer put in before there are cards. */
+const BLINDS = [1, 2] as const;
 const MAX_CHANGE = 3;
 const RANKS = "23456789TJQKA";
 const SUITS = "shdc";
@@ -63,9 +68,31 @@ interface Seat extends TablePerson {
   said: string;
 }
 
+type PokerId = "draw-poker" | "holdem";
+type Phase = PokerView["phase"];
+
+/** The rounds of a hand, and how many cards come on the table as each begins. */
+const ROUNDS: Record<PokerId, ReadonlyArray<readonly [phase: Phase, cards: number]>> = {
+  "draw-poker": [
+    ["bet1", 0],
+    ["draw", 0],
+    ["bet2", 0],
+  ],
+  holdem: [
+    ["bet1", 0],
+    ["flop", 3],
+    ["turn", 1],
+    ["river", 1],
+  ],
+};
+
 export interface PokerState extends TableLog {
   setup: Setup;
-  phase: "between" | "bet1" | "draw" | "bet2";
+  /** Which poker; tables from before there were two have five-card draw. */
+  game?: PokerId;
+  /** Hold'em: the cards on the table. */
+  board?: string[];
+  phase: Phase;
   hands: number;
   /** Counts turns, so a second press of a button can't act on the next one. */
   step: number;
@@ -82,7 +109,9 @@ export interface PokerState extends TableLog {
   fresh?: number[];
 }
 
-const buyIn = (t: PokerState): number => Number(ruleOf("draw-poker", t.setup, "chips"));
+const gameOf = (t: PokerState): PokerId => t.game ?? "draw-poker";
+const isHoldem = (t: PokerState): boolean => t.game === "holdem";
+const buyIn = (t: PokerState): number => Number(ruleOf(gameOf(t), t.setup, "chips"));
 const rank = (card: string): number => RANKS.indexOf(card[0]!);
 
 export function shuffledDeck(): string[] {
@@ -94,13 +123,16 @@ export function shuffledDeck(): string[] {
   return deck;
 }
 
-/** A list to compare from left to right: the kind of hand, then its ranks by weight. */
+/**
+ * A list to compare from left to right: the kind of hand, then its ranks by weight. With fewer
+ * than five cards, only what is alike in them counts.
+ */
 export function scoreHand(hand: readonly string[]): number[] {
   const count = new Map<number, number>();
   for (const card of hand) count.set(rank(card), (count.get(rank(card)) ?? 0) + 1);
   let ranks = [...count.keys()].sort((a, b) => count.get(b)! - count.get(a)! || b - a);
   const [first = 0, second = 0] = ranks.map((r) => count.get(r)!);
-  const flush = hand.every((card) => card[1] === hand[0]![1]);
+  const flush = hand.length === HAND && hand.every((card) => card[1] === hand[0]![1]);
   let straight = ranks.length === HAND && ranks[0]! - ranks[4]! === 4;
   if (ranks.join() === "12,3,2,1,0") {
     // An ace below the two.
@@ -126,8 +158,26 @@ export function compareScores(a: readonly number[], b: readonly number[]): numbe
   return 0;
 }
 
-export function describeHand(hand: readonly string[]): string {
-  const [kind = 0, a = 0, b = 0] = scoreHand(hand);
+/** The best five of up to seven cards, scored. */
+export function scoreBest(cards: readonly string[]): number[] {
+  if (cards.length <= HAND) return scoreHand(cards);
+  let best: number[] = [];
+  const walk = (from: number, hand: string[]): void => {
+    if (hand.length === HAND) {
+      const score = scoreHand(hand);
+      if (best.length === 0 || compareScores(score, best) > 0) best = score;
+      return;
+    }
+    for (let i = from; i <= cards.length - (HAND - hand.length); i += 1) {
+      walk(i + 1, [...hand, cards[i]!]);
+    }
+  };
+  walk(0, []);
+  return best;
+}
+
+export function describeHand(cards: readonly string[]): string {
+  const [kind = 0, a = 0, b = 0] = scoreBest(cards);
   const [one, many] = RANK_NAMES[a]!;
   const others = RANK_NAMES[b]?.[1] ?? "";
   return [
@@ -147,6 +197,8 @@ const say = (t: PokerState, seat: Seat | null, text: string): void => {
   writeLine(t, seat?.name ?? "", text);
   if (seat) seat.said = text;
 };
+/** Everything a seat can make a hand of. */
+const cardsOf = (t: PokerState, seat: Seat): string[] => [...seat.hand, ...(t.board ?? [])];
 const pot = (t: PokerState): number => t.seats.reduce((sum, seat) => sum + seat.total, 0);
 const inHand = (t: PokerState): Seat[] => t.seats.filter((seat) => seat.in);
 const canBeDealt = (seat: Seat): boolean => !seat.left && !seat.away && seat.chips >= ANTE;
@@ -162,6 +214,7 @@ function deal(t: PokerState): void {
     throw new TableError("It takes two people with chips to deal a hand.");
   }
   Object.assign(t, { phase: "bet1", high: 0, won: {}, shown: false });
+  if (isHoldem(t)) t.board = [];
   t.hands += 1;
   t.deck = shuffledDeck();
   for (const seat of t.seats) {
@@ -173,15 +226,39 @@ function deal(t: PokerState): void {
       drew: null,
       said: "",
     });
-    seat.hand = seat.in ? t.deck.splice(0, HAND) : [];
-    if (!seat.in) continue;
+    seat.hand = seat.in ? t.deck.splice(0, isHoldem(t) ? 2 : HAND) : [];
+    if (!seat.in || isHoldem(t)) continue;
     seat.chips -= ANTE;
     seat.total = ANTE;
   }
   t.dealer = roundFrom(t, t.dealer + 1).find((i) => t.seats[i]!.in)!;
-  say(t, null, `${t.seats[t.dealer]!.name} deals. Everybody puts in ${ANTE}.`);
-  t.turn = t.dealer;
+  if (isHoldem(t)) {
+    postBlinds(t);
+  } else {
+    say(t, null, `${t.seats[t.dealer]!.name} deals. Everybody puts in ${ANTE}.`);
+    t.turn = t.dealer;
+  }
   passTurn(t);
+}
+
+/** Two people put in the first chips, so that there is something to play for. */
+function postBlinds(t: PokerState): void {
+  const dealt = roundFrom(t, t.dealer + 1).filter((i) => t.seats[i]!.in);
+  // With two at the table, the dealer is the one who puts in the least.
+  const both = dealt.length === 2 ? dealt.toReversed() : dealt.slice(0, 2);
+  const paid = both.map((i, at) => {
+    const seat = t.seats[i]!;
+    const chips = Math.min(BLINDS[at]!, seat.chips);
+    seat.chips -= chips;
+    seat.bet = chips;
+    seat.total = chips;
+    return `${seat.name} puts in ${chips}`;
+  });
+  say(t, null, `${t.seats[t.dealer]!.name} deals. ${paid.join(", ")}.`);
+  // Nobody has to match more than the only other player could put in.
+  const most = Math.max(...both.map((i) => t.seats[i]!.bet));
+  t.high = dealt.length === 2 ? most : BLINDS[1];
+  t.turn = both[1]!;
 }
 
 const people = (t: PokerState): Seat[] =>
@@ -237,8 +314,16 @@ function passTurn(t: PokerState): void {
       passFor(t, t.seats[next]!);
       continue;
     }
-    if (t.phase === "bet2") return endHand(t);
-    t.phase = t.phase === "bet1" ? "draw" : "bet2";
+    const rounds = ROUNDS[gameOf(t)];
+    const round = rounds[rounds.findIndex(([phase]) => phase === t.phase) + 1];
+    if (!round) return endHand(t);
+    const [phase, cards] = round;
+    t.phase = phase;
+    if (cards > 0) {
+      const dealt = t.deck.splice(0, cards);
+      t.board!.push(...dealt);
+      say(t, null, `The ${phase}: ${dealt.map(cardName).join(", ")}.`);
+    }
     t.turn = t.dealer;
     t.high = 0;
     for (const seat of t.seats) Object.assign(seat, { bet: 0, acted: false });
@@ -319,16 +404,16 @@ function endHand(t: PokerState): void {
     if (eligible.length > 0) {
       winners = eligible;
       if (t.shown) {
-        const scores = eligible.map((seat) => scoreHand(seat.hand)).sort(compareScores);
+        const scores = eligible.map((seat) => scoreBest(cardsOf(t, seat))).sort(compareScores);
         const best = scores.at(-1)!;
-        winners = eligible.filter((seat) => compareScores(scoreHand(seat.hand), best) === 0);
+        winners = eligible.filter((seat) => compareScores(scoreBest(cardsOf(t, seat)), best) === 0);
       }
     }
     give(winners, size);
     below = level;
   }
   for (const seat of t.seats) seat.chips += t.won[seat.id] ?? 0;
-  if (t.shown) for (const seat of left) say(t, seat, `shows ${describeHand(seat.hand)}.`);
+  if (t.shown) for (const seat of left) say(t, seat, `shows ${describeHand(cardsOf(t, seat))}.`);
   for (const seat of inOrder) {
     if (t.won[seat.id]) say(t, seat, `wins ${t.won[seat.id]}.`);
   }
@@ -417,20 +502,22 @@ function playForComputer(t: PokerState, seat: Seat): void {
     pot: pot(t),
     owed: owed(t, seat),
     chips: seat.chips,
-    isRaised: t.high > 0,
+    board: t.board ?? null,
+    isRaised: t.high > (isHoldem(t) && t.phase === "bet1" ? BLINDS[1] : 0),
     hard: t.setup.hard,
   });
   bet(t, seat, raise);
 }
 
-export const drawPoker: TableGame<PokerState> = {
-  title: "Five-card draw",
+const poker = (id: PokerId, title: string): TableGame<PokerState> => ({
+  title,
   turnMs: 60_000,
   chips: true,
   pays: ["buy"],
 
   create: (setup = PLAIN_SETUP) => ({
     setup,
+    ...(id === "holdem" ? { game: id, board: [] } : {}),
     phase: "between",
     hands: 0,
     step: 0,
@@ -491,19 +578,6 @@ export const drawPoker: TableGame<PokerState> = {
     takeTurn(t, seat, action);
   },
 
-  bend(t, id, action, call) {
-    const seat = seatOf(t, id);
-    const spot = Number(action.card);
-    if (t.phase !== "draw" || t.seats[t.turn] !== seat || action.step !== t.step) {
-      throw new TableError("The table has moved on. Look again.");
-    }
-    if (!t.fresh?.includes(spot)) throw new TableError("Pick a card you just drew.");
-    t.deck.push(seat.hand[spot]!);
-    seat.hand[spot] = t.deck.shift()!;
-    say(t, seat, `${calling(call)}swaps a new card for the next one.`);
-    passTurn(t);
-  },
-
   timeOut(t, id) {
     const seat = t.seats.find((one) => one.id === id);
     if (!seat || t.phase === "between" || t.seats[t.turn] !== seat) return;
@@ -545,6 +619,7 @@ export const drawPoker: TableGame<PokerState> = {
       step: t.step,
       pot: over ? 0 : pot(t),
       high: t.high,
+      board: isHoldem(t) ? t.board! : null,
       turn: over ? null : t.seats[t.turn]!.id,
       seats: t.seats
         .filter((seat) => !seat.left || seat.total > 0)
@@ -553,7 +628,7 @@ export const drawPoker: TableGame<PokerState> = {
         ? {
             id: mine.id,
             owed: over ? 0 : owed(t, mine),
-            has: mine.hand.length ? describeHand(mine.hand) : null,
+            has: mine.hand.length ? describeHand(cardsOf(t, mine)) : null,
             fresh: !over && t.seats[t.turn] === mine ? (t.fresh ?? []) : [],
           }
         : null,
@@ -564,7 +639,7 @@ export const drawPoker: TableGame<PokerState> = {
           id: seatId,
           name: seat.name,
           chips,
-          with: t.shown ? describeHand(seat.hand) : null,
+          with: t.shown ? describeHand(cardsOf(t, seat)) : null,
         };
       }),
       log: t.log,
@@ -578,12 +653,35 @@ export const drawPoker: TableGame<PokerState> = {
         at,
         lines,
         // Also what somebody held who folded.
-        held: end.seats
-          .filter(({ hand }) => hand.length > 0)
-          .map(({ name, hand }) => ({ name, cards: hand })),
+        held: [
+          ...(end.board?.length ? [{ name: "On the table", cards: end.board }] : []),
+          ...end.seats
+            .filter(({ hand }) => hand.length > 0)
+            .map(({ name, hand }) => ({ name, cards: hand })),
+        ],
       }),
     );
     // Staff may be playing at this very table, so the hand that is on stays closed.
     return moves.at(-1)?.state.phase === "between" ? hands : hands.slice(0, -1);
   },
+});
+
+/** Swaps a card that was just drawn, for a skill of the game's. */
+const swapDrawn: NonNullable<TableGame<PokerState>["bend"]> = (t, id, action, call) => {
+  const seat = seatOf(t, id);
+  const spot = Number(action.card);
+  if (t.phase !== "draw" || t.seats[t.turn] !== seat || action.step !== t.step) {
+    throw new TableError("The table has moved on. Look again.");
+  }
+  if (!t.fresh?.includes(spot)) throw new TableError("Pick a card you just drew.");
+  t.deck.push(seat.hand[spot]!);
+  seat.hand[spot] = t.deck.shift()!;
+  say(t, seat, `${calling(call)}swaps a new card for the next one.`);
+  passTurn(t);
 };
+
+export const drawPoker: TableGame<PokerState> = {
+  ...poker("draw-poker", "Five-card draw"),
+  bend: swapDrawn,
+};
+export const holdem = poker("holdem", "Texas hold'em");

@@ -15,7 +15,9 @@ export const SCREEN_LOOK = `  ${theme.faces("screens", THEME_URL)}
     --panel:${colors.panel};--panel-2:${colors.raised};--note:${colors.note};
     --line:${colors.line};--line-2:${colors.edge};--ink:${colors.ink};--dim:${colors.quiet};
     --amber:${colors.accent};--amber-hover:${colors.accentHover};--on-amber:${colors.onAccent};
-    --ok:${colors.good};--low:${colors.bad};--mono:${stack(fonts.body!)};--heading:${stack(fonts.heading!)}}
+    --felt:${colors.felt};--felt-edge:${colors.feltEdge};--card:${colors.card};--card-ink:${colors.cardInk};
+    --card-red:${colors.cardRed};--board-light:${colors.boardLight};--board-dark:${colors.boardDark};
+    --board-edge:${colors.boardEdge};--ok:${colors.good};--low:${colors.bad};--mono:${stack(fonts.body!)};--heading:${stack(fonts.heading!)}}
 `;
 
 const SCREEN_CSS = `${SCREEN_LOOK}  *{box-sizing:border-box;min-width:0;margin:0}

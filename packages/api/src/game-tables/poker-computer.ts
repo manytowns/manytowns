@@ -1,6 +1,6 @@
-/** How a computer player bets and draws in five-card draw. */
+/** How a computer player bets in poker, and draws in five-card draw. */
 import { randomInt } from "node:crypto";
-import { compareScores, scoreHand, shuffledDeck } from "./draw-poker.ts";
+import { compareScores, scoreBest, scoreHand, shuffledDeck } from "./draw-poker.ts";
 
 const TRIALS = 120;
 
@@ -13,6 +13,23 @@ export function winChance(hand: readonly string[], others: number): number {
     let isBest = true;
     for (let i = 0; i < others && isBest; i += 1) {
       isBest = compareScores(mine, scoreHand(deck.slice(i * 5, i * 5 + 5))) >= 0;
+    }
+    if (isBest) wins += 1;
+  }
+  return wins / TRIALS;
+}
+
+/** The same in hold'em: the cards still to come on the table are part of the luck. */
+function holdemChance(hand: readonly string[], board: readonly string[], others: number): number {
+  const seen = [...hand, ...board];
+  let wins = 0;
+  for (let trial = 0; trial < TRIALS; trial += 1) {
+    const deck = shuffledDeck().filter((card) => !seen.includes(card));
+    const table = [...board, ...deck.splice(0, 5 - board.length)];
+    const mine = scoreBest([...hand, ...table]);
+    let isBest = true;
+    for (let i = 0; i < others && isBest; i += 1) {
+      isBest = compareScores(mine, scoreBest([...deck.slice(i * 2, i * 2 + 2), ...table])) >= 0;
     }
     if (isBest) wins += 1;
   }
@@ -36,6 +53,7 @@ const rankOf = (card: string): number => "23456789TJQKA".indexOf(card[0]!);
 /** What it adds on top of the call, or null to fold. */
 export function chooseBet({
   hand,
+  board = null,
   others,
   pot,
   owed,
@@ -44,6 +62,8 @@ export function chooseBet({
   hard,
 }: {
   hand: readonly string[];
+  /** Hold'em: the cards on the table. */
+  board?: readonly string[] | null;
   others: number;
   pot: number;
   owed: number;
@@ -51,7 +71,7 @@ export function chooseBet({
   isRaised: boolean;
   hard: boolean;
 }): number | null {
-  const chance = winChance(hand, others);
+  const chance = board ? holdemChance(hand, board, others) : winChance(hand, others);
   const fair = 1 / (others + 1);
   const luck = randomInt(100);
   if (!hard) {

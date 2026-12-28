@@ -8,6 +8,7 @@ import {
   EACH_MAX,
   gameKind,
   GAMES,
+  titleOf,
   type GameId,
   type GameKind,
   type Setup,
@@ -17,16 +18,24 @@ import {
 const ICONS: Record<GameId, string> = {
   "draw-poker":
     '<rect x="5" y="8" width="13" height="18" rx="2" transform="rotate(-10 11 17)"/><rect class="over" x="14" y="7" width="13" height="18" rx="2" transform="rotate(9 20 16)"/><path class="full" d="M20.500 12c3 3 4 4 3.500 6-.500 1.500-2 1.500-3 .500-1.500 1-3 .500-3-1 0-2 1-3 2.500-5.500z"/>',
+  holdem:
+    '<rect x="2" y="4" width="8" height="12" rx="1.500"/><rect x="12" y="4" width="8" height="12" rx="1.500"/><rect x="22" y="4" width="8" height="12" rx="1.500"/><rect class="over" x="8" y="15" width="10" height="14" rx="2" transform="rotate(-9 13 22)"/><rect class="over" x="15" y="15" width="10" height="14" rx="2" transform="rotate(8 20 22)"/>',
   "twenty-one":
     '<rect x="4" y="5" width="24" height="22" rx="3"/><path d="M9 13c0-4 6-4 6 0 0 3-6 4-6 8h6M20 12l2.500-2v11"/>',
   farkle:
     '<rect x="4" y="12" width="15" height="15" rx="3"/><rect class="over" x="15" y="4" width="13" height="13" rx="3" transform="rotate(14 21 10)"/><g class="full"><circle cx="8.500" cy="16.500" r="1.600"/><circle cx="14.500" cy="22.500" r="1.600"/><circle cx="11.500" cy="19.500" r="1.600"/><circle cx="21.500" cy="10.500" r="1.800"/></g>',
+  "liars-dice":
+    '<path d="M8 5h16l3 17H5z"/><path d="M4 22h24"/><rect class="over" x="12" y="19" width="10" height="10" rx="2"/><g class="full"><circle cx="15" cy="22" r="1.300"/><circle cx="19" cy="26" r="1.300"/></g>',
+  "crown-and-anchor":
+    '<path d="M4 14V5l4.500 4L12 4l3.500 5L20 5v9z"/><path d="M22 17v11M18.500 20h7M15 23c1 4 4 5.500 7 5.500s6-1.500 7-5.500"/><circle cx="22" cy="15" r="2"/>',
   chess:
     '<path d="M10 26h13M11 26c0-6 6-7 6-11-3 0-4 3-6.500 3-2 0-3-2-2-4 2-3 3-6 7-7.500L17 4l3 3c5 2 6 10 2 19"/>',
   checkers:
     '<ellipse cx="16" cy="20" rx="11" ry="5"/><path d="M5 20v4c0 3 5 5 11 5s11-2 11-5v-4M5 13v5M27 13v5"/><ellipse class="over" cx="16" cy="12" rx="11" ry="5"/>',
   "four-in-a-row":
     '<rect x="4" y="4" width="24" height="24" rx="3"/><g class="full"><circle cx="10" cy="22" r="2.600"/><circle cx="16" cy="16" r="2.600"/><circle cx="22" cy="10" r="2.600"/></g><circle cx="22" cy="22" r="1.500"/><circle cx="16" cy="22" r="1.500"/>',
+  mancala:
+    '<rect x="2" y="8" width="28" height="16" rx="6"/><circle cx="12" cy="13" r="2.300"/><circle cx="20" cy="13" r="2.300"/><circle cx="12" cy="20" r="2.300"/><circle cx="20" cy="20" r="2.300"/><g class="full"><circle cx="6.500" cy="14.500" r="1.300"/><circle cx="6.500" cy="18" r="1.300"/><circle cx="25.500" cy="16" r="1.300"/></g>',
 };
 
 export interface Chosen {
@@ -141,7 +150,7 @@ export function drawStart(page: StartPage): HTMLElement {
     return el("div", "opt", title, answers);
   };
 
-  const games = GAMES.flatMap(({ id, group, title, about }, i) => [
+  const games = GAMES.flatMap(({ id, group, about }, i) => [
     ...(GAMES[i - 1]?.group === group ? [] : [el("h3", "", group)]),
     el(
       "label",
@@ -151,7 +160,7 @@ export function drawStart(page: StartPage): HTMLElement {
         if (chosen.worth === "currency" && !gameKind(id)!.forCurrency) chosen.worth = "fun";
       }),
       drawIcon(id),
-      el("span", "", title, el("small", "", about)),
+      el("span", "", titleOf(id), el("small", "", about)),
     ),
   ]);
 
@@ -209,7 +218,7 @@ export function drawStart(page: StartPage): HTMLElement {
     { length: kind.mostComputers + 1 },
     (_, n) => [n, isTwo ? ["No", "Yes"][n]! : n === 0 ? "None" : String(n)] as const,
   );
-  const luck = kind.id === "farkle" ? [el("small", "", "Luck still decides a lot.")] : [];
+  const luck = kind.group === "Dice" ? [el("small", "", "Luck still decides a lot.")] : [];
   const computers = el(
     "fieldset",
     "",
@@ -223,7 +232,7 @@ export function drawStart(page: StartPage): HTMLElement {
             setup.computers,
             (n) => (setup.computers = n),
           ),
-          ...(setup.computers > 0
+          ...(setup.computers > 0 && !kind.isLuck
             ? [pick("hard", ["How good", ...luck], how, setup.hard, (hard) => (setup.hard = hard))]
             : []),
         ]
@@ -241,7 +250,8 @@ export function drawStart(page: StartPage): HTMLElement {
     }
     if (of) {
       const options = of.map((n) => [n, n.toLocaleString("en-US")] as const);
-      return pick(`rule-${key}`, [label], options, value as number, (n) => (setup.rules[key] = n));
+      const words = [label, ...(about ? [el("small", "", about)] : [])];
+      return pick(`rule-${key}`, words, options, value as number, (n) => (setup.rules[key] = n));
     }
     const box = el("input");
     box.type = "checkbox";

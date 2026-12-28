@@ -2,6 +2,23 @@
 
 What changed for people who play or run a game, newest first.
 
+## [Unreleased] (follows 0.1.11)
+
+### Added
+
+- **Four more games at the tables**: Texas hold'em, liar's dice, crown and anchor, and mancala. All of them can be
+  played with others or against the computer, for fun or for something you name. The first three can be played for
+  local currency too.
+- **A game can bring its own cards, boards, pieces and dice.** They are pictures in the `table/` folder of its look.
+  Whatever it leaves out is drawn as before. It can also give the suits, the symbols and the games other names, and
+  change the colors of the felt, the cards and the boards. See "The game tables" in `packages/theme/README.md`.
+
+### Changed
+
+- The list of games on the start screen has two columns, so that all of them fit.
+- A game has to change nothing. A skill that swaps a card or throws a die again works in the same games as before,
+  not in the new ones.
+
 ## [0.1.11] - 2026-12-28
 
 ### Added
