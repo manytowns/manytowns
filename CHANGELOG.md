@@ -2,11 +2,13 @@
 
 What changed for people who play or run a game, newest first.
 
-## [Unreleased] (follows 0.1.12)
+## [0.1.13] - 2026-12-28
 
 ### Changed
 
 - **To update:** a game has to change nothing. The database stays as it is, and no map has to be built again.
+  Furniture and other props now show faintly in a pitch-dark room. If one of them was a secret there, leave it as a
+  paper, a track or a figure instead: those stay hidden.
 
 ### Fixed
 
