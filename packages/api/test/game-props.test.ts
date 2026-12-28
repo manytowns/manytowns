@@ -22,7 +22,7 @@ import type { GameParts } from "../src/game/game.ts";
 import { shelvesOf } from "../src/routes/manager/map-plans-routes.ts";
 import { config } from "./support/api-harness.ts";
 
-const SEATS = 71;
+const SEATS = 79;
 const mill = new PropGame("test-mill-server");
 const barn = new PropGame("test-barn-server", "barn");
 let props: GameProps;
