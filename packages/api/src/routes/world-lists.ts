@@ -91,6 +91,7 @@ const SETTINGS_STYLE = `<style>
         var(--phone,var(--scene)) top/auto 93.4cqw no-repeat var(--dark)}
     .setting.plain{padding-bottom:1rem}
     .setting h3{flex:none;width:220px;min-height:calc(65cqw - 1rem)}
+    .setting h3 img{max-height:6.5rem;object-position:center}
     .setting h3.words{flex:none;width:100%;min-height:0;padding:1.5rem 0;text-align:center}
     .setting:not(.plain) h3.words{min-height:calc(65cqw - 1rem)}
     .sign{flex:none;width:100%;max-width:21rem}

@@ -149,6 +149,8 @@ describe("a plain character", () => {
     expect(list.body).toContain('aria-label="Play as Tess Marlow"');
     const play = await tess.post(`/characters/${id}/select`);
     expect(play.headers.location).toContain(`${PLAY}/login-screen`);
+    // Signed in here already: the page that offers other ways in is passed by.
+    expect(new URL(play.headers.location!).searchParams.get("here")).toBe("1");
     expect((await tess.get("/characters")).body).toContain("selected-card");
   });
 
