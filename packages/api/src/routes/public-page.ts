@@ -14,13 +14,15 @@ export interface PublicPage {
   title: string;
   /** On the picture, where it says something else than the title. */
   headline?: string;
-  /** What the page is about, on the picture. */
+  /** What the page is about, on the picture. Also what other sites show under a link to it. */
   lead: string;
   /** Under the lead, such as the main button. */
   actions?: string;
   body: string;
   /** Other sites that pictures on this page come from. */
   picturesFrom?: readonly string[];
+  /** What other sites show with a link to it: a picture of 1200 by 630, in the look's folder. */
+  linkPicture?: { file: string; alt: string };
   cache: string;
 }
 
@@ -74,6 +76,7 @@ export function sendPublicPage(reply: FastifyReply, config: ApiConfig, page: Pub
     actions = "",
     body,
     picturesFrom = [],
+    linkPicture,
     cache,
   } = page;
   const ways: [PublicPath, string, boolean][] = [
@@ -91,6 +94,24 @@ export function sendPublicPage(reply: FastifyReply, config: ApiConfig, page: Pub
               `<a href="${to}"${to === path ? ' aria-current="page"' : ""}>${label}</a>`,
           )
           .join("")}</nav>`;
+  const about = lead.replace(/\s+/gu, " ");
+  const head = [
+    `<meta name="description" content="${about}">`,
+    `<meta property="og:type" content="website">`,
+    `<meta property="og:site_name" content="${esc(config.brandName)}">`,
+    `<meta property="og:title" content="${esc(headline)}">`,
+    `<meta property="og:description" content="${about}">`,
+    `<meta property="og:url" content="${esc(new URL(path, config.playUrl).href)}">`,
+    ...(linkPicture
+      ? [
+          `<meta property="og:image" content="${esc(new URL(`/theme/${linkPicture.file}`, config.playUrl).href)}">`,
+          `<meta property="og:image:width" content="1200">`,
+          `<meta property="og:image:height" content="630">`,
+          `<meta property="og:image:alt" content="${esc(linkPicture.alt)}">`,
+          `<meta name="twitter:card" content="summary_large_image">`,
+        ]
+      : []),
+  ].join("");
   const credits = new URL("/chat/credits", config.appExternalUrl).href;
   const html = layout(
     config,
@@ -100,7 +121,7 @@ export function sendPublicPage(reply: FastifyReply, config: ApiConfig, page: Pub
       <h1>${esc(headline)}</h1><p class="lead">${lead}</p>${actions}</div>
     <main class="town">${body}</main>
     <p class="foot"><a href="${esc(credits)}">Credits</a></p>`,
-    { width: "sheet", showHeader: false, showTitle: false },
+    { width: "sheet", showHeader: false, showTitle: false, head },
   );
   return (
     reply
