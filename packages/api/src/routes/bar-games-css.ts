@@ -45,7 +45,7 @@ export const BAR_GAMES_CSS = `
   #push{min-width:min(280px,64vw);min-height:56px;font-size:16px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
   #me .aiming{min-height:24px;padding:2px 0;color:var(--dim)}
   #me #aiming{display:inline;font:400 18px/1.2 var(--heading);color:var(--amber-hover)}
-  .bout{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px) minmax(0,1fr);align-items:center;gap:8px;padding:8px 12px}
+  .bout{flex:1;display:grid;grid-template-columns:minmax(136px,1fr) minmax(0,460px) minmax(136px,1fr);align-items:center;gap:8px;padding:8px 12px}
   .side{display:grid;justify-items:center;text-align:center;gap:3px;min-width:0}
   .side.out{opacity:.55}
   .side b{max-width:100%;overflow-wrap:anywhere}

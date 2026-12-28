@@ -2,6 +2,7 @@
  * In-game table browser module: what the games with one winner share on the page, such as darts
  * and arm wrestling. Who sits where, who owes whom, and what can be done between two games.
  */
+import { money } from "./rp-money.ts";
 import type { Stakes, TableButton, TableLine, TableMode } from "./rp-game-table.ts";
 import { el } from "./rp-screen.ts";
 import { whenMoved } from "./rp-table-games.ts";
@@ -76,7 +77,7 @@ export function duesOf(view: OneWinnerView, { kind, text, each = 0, paid }: Stak
     : `${listOf(losers.map(({ name }) => name))} ${losers.length > 1 ? "owe" : "owes"}`;
   const to = isMine ? "you" : nameIn(view, winner);
   if (kind === "own") return `${who} ${to}: ${text}`;
-  return `${who} ${to} ${each} local currency${!isMe && losers.length > 1 ? " each" : ""}.${whenMoved(paid)}`;
+  return `${who} ${to} ${money(each)}${!isMe && losers.length > 1 ? " each" : ""}.${whenMoved(paid)}`;
 }
 
 /** What the reader can do besides playing; null while they are in the game and it is on. */

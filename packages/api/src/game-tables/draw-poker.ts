@@ -427,7 +427,7 @@ function seatOf(t: PokerState, id: string): Seat {
 
 function chipsFor(t: PokerState, spare: number): number {
   if (spare < 1) {
-    throw new TableError("Every local currency in your bag is already in play at a table.");
+    throw new TableError("All you have in your bag is already in play at a table.");
   }
   return Math.min(buyIn(t), spare);
 }

@@ -219,9 +219,7 @@ export function pointsGame<R extends Round>(rules: RoundRules<R>): TableGame<Poi
   function join(t: State, seat: Seat, spare: number): void {
     const { each } = t.setup;
     if (spare < each) {
-      throw new TableError(
-        `You need ${each} local currency in your bag that isn't already in play.`,
-      );
+      throw new TableError(`You need ${each} in your bag that isn't already in play.`);
     }
     seat.in = true;
   }

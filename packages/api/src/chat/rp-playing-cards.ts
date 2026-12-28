@@ -1,4 +1,5 @@
 /** Playing cards, for every card game at a table (rp-game-table.ts). */
+import { money } from "./rp-money.ts";
 import type { Stakes } from "./rp-game-table.ts";
 import { el } from "./rp-screen.ts";
 import { drawPicture, named, paint } from "./rp-table-look.ts";
@@ -18,7 +19,7 @@ export const cardName = (card: string): string => `${rankOf(card)} of ${named(su
 
 /** Chips, or the currency they stand for. */
 export const amount = (chips: number, { kind }: Stakes): string =>
-  `${chips} ${kind === "currency" ? "local currency" : chips === 1 ? "chip" : "chips"}`;
+  kind === "currency" ? money(chips) : `${chips} ${chips === 1 ? "chip" : "chips"}`;
 
 /** The rank and the suit stay in the corner of a picture too, so that every deck can be read. */
 function cardFace(card: string, big: boolean): Node[] {

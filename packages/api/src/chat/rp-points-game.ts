@@ -3,6 +3,7 @@
  * screen, such as hearts and dominoes: who sits here, how they stand, and starting, leaving and
  * playing again. The server's side is game-tables/points-game.ts.
  */
+import { money } from "./rp-money.ts";
 import type { DominoesView } from "./rp-dominoes.ts";
 import type { Stakes, TableButton, TableLine, TableMode } from "./rp-game-table.ts";
 import type { HeartsView } from "./rp-hearts.ts";
@@ -91,7 +92,7 @@ export function pointsDues(view: PointsBase, { kind, text, each = 0, paid }: Sta
   const who = isMe ? "You owe" : isAll ? "Everybody else owes" : `${others[0]?.name ?? ""} owes`;
   const to = isMine ? "you" : nameOf(view, winner);
   if (kind === "own") return `${who} ${to}: ${text}`;
-  return `${who} ${to} ${each} local currency${isAll ? " each" : ""}.${whenMoved(paid)}`;
+  return `${who} ${to} ${money(each)}${isAll ? " each" : ""}.${whenMoved(paid)}`;
 }
 
 /**
