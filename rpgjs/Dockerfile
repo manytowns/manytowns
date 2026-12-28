@@ -8,6 +8,7 @@ COPY packages/api/src/chat/rp-lurk-view.ts /repo/packages/api/src/chat/rp-lurk-v
 COPY packages/api/src/chat/rp-moves.ts /repo/packages/api/src/chat/rp-moves.ts
 COPY packages/api/src/seat-list.ts /repo/packages/api/src/seat-list.ts
 COPY packages/theme/src/index.ts /repo/packages/theme/src/index.ts
+COPY packages/theme/src/table.ts /repo/packages/theme/src/table.ts
 COPY THIRD-PARTY-NOTICES.txt /repo/THIRD-PARTY-NOTICES.txt
 COPY rpgjs ./
 RUN npm run build && npm prune --omit=dev
