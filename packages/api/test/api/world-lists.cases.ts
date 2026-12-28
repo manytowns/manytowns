@@ -232,7 +232,11 @@ export function registerWorldListCases() {
             .toBuffer(),
         ),
       ]);
-      const mill = { name: "Mill <b>", setting: "mill-valley", about: "A quiet valley." };
+      const mill = {
+        name: "Mill <b>",
+        setting: "mill-valley",
+        about: "A quiet valley.\nOf millers.",
+      };
 
       // Kept to staff until they show it, its pictures too.
       expect((await save({ ...mill, banner: picture })).statusCode).toBe(303);
@@ -244,27 +248,53 @@ export function registerWorldListCases() {
       // Adding it again doesn't write over it. What was typed stays in the form.
       const twice = await save(mill);
       expect(twice.statusCode).toBe(400);
-      expect(twice.body).toContain('value="A quiet valley."');
+      expect(twice.body).toContain("A quiet valley.\nOf millers.</textarea>");
 
       const changes = { ...mill, changes: "mill-valley", isShown: "yes" };
-      expect((await save({ ...changes, notice: "Art by a miller." })).statusCode).toBe(303);
+      expect(
+        (await save({ ...changes, notice: "Art by a miller (https://mill.example/art)." }))
+          .statusCode,
+      ).toBe(303);
       const page = await read();
       expect(page).toContain("Coming soon");
       expect(page).toContain("Mill &lt;b&gt;");
-      expect(page).toContain("A quiet valley.");
-      expect(page).toContain("Art by a miller.");
-      expect(page).toContain(`src="${banner}?v=`);
+      expect(page).toContain("<p>A quiet valley.</p><p>Of millers.</p>");
+      expect(page).toContain(`(<a href="https://mill.example/art" rel="noopener">`);
+      expect(page).toContain(`--scene:url('${banner}?v=`);
       expect(page).not.toContain("Go to");
       const shown = await pages.inject({ url: banner });
       expect(shown.headers["content-type"]).toBe("image/webp");
       expect((await sharp(shown.rawPayload).metadata()).width).toBe(1920);
       expect((await pages.inject({ url: "/settings/mill-valley/logo.webp" })).statusCode).toBe(404);
-      expect((await pages.inject({ url: "/settings/mill-valley/name.webp" })).statusCode).toBe(404);
+      expect((await pages.inject({ url: "/settings/mill-valley/banner" })).statusCode).toBe(404);
       // Worlds would look for its list, and there is none.
       expect((await pages.inject({ url: "/settings.json" })).json().settings).toEqual([]);
       expect((await staff.inject({ url: "/world-list?change=mill-valley" })).body).toContain(
-        "Art by a miller.",
+        "Art by a miller",
       );
+
+      // A website is named, so that it isn't taken for a way into the game.
+      const site = "https://www.mill.example/event";
+      expect((await save({ ...changes, site })).statusCode).toBe(400);
+      expect((await save({ ...changes, site: "javascript:a", siteWords: "A" })).statusCode).toBe(
+        400,
+      );
+      expect((await save({ ...changes, site, siteWords: "About the event" })).statusCode).toBe(303);
+      expect(await read()).toContain(
+        `<a href="${site}" rel="noopener">About the event</a><br>mill.example`,
+      );
+
+      // A font only comes with its license, and a color is only a color.
+      const font = new Blob(["wOF2 and its letters"]);
+      expect((await save({ ...changes, font })).statusCode).toBe(400);
+      expect((await save({ ...changes, dark: "red;}" })).statusCode).toBe(400);
+      const styled = { ...changes, font, license: new Blob(["Pass it on."]), ink: "#2B1f17" };
+      expect((await save(styled)).statusCode).toBe(303);
+      expect(await read()).toContain("--ink:#2b1f17");
+      expect((await pages.inject({ url: "/settings/mill-valley/license.txt" })).body).toBe(
+        "Pass it on.",
+      );
+      expect((await save({ ...changes, "drop-license": "yes" })).statusCode).toBe(400);
 
       // Only pictures, and not a drawing that can name other files.
       const drawing = new Blob([`<svg xmlns="http://www.w3.org/2000/svg" width="9" height="9"/>`]);
@@ -274,7 +304,7 @@ export function registerWorldListCases() {
       // Once it has a world, and without a picture of its own again.
       const open = { ...changes, home: FARM, "drop-banner": "yes" };
       expect((await save(open)).statusCode).toBe(303);
-      expect(await read()).toContain(`url('${FARM}/theme/sign-in.webp')`);
+      expect(await read()).toContain(`--scene:url('${FARM}/theme/sign-in.webp')`);
       expect(await read()).not.toContain("Coming soon");
       expect((await pages.inject({ url: "/settings.json" })).json().settings).toHaveLength(1);
       await Promise.all([pages.close(), staff.close()]);

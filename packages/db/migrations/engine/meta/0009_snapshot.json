@@ -1,5 +1,5 @@
 {
-  "id": "9cd4f9fc-7f0e-4635-ab78-4af01cb13a0e",
+  "id": "2e030054-e95e-4cf7-8a22-c3e55d0e14db",
   "prevId": "d34ff92b-b196-4d6a-986c-d57fca0bfdef",
   "version": "7",
   "dialect": "postgresql",
@@ -8677,6 +8677,64 @@
       },
       "isRLSEnabled": false
     },
+    "public.listed_setting_files": {
+      "name": "listed_setting_files",
+      "schema": "",
+      "columns": {
+        "setting": {
+          "name": "setting",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "kind": {
+          "name": "kind",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "bytes": {
+          "name": "bytes",
+          "type": "bytea",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "listed_setting_files_setting_listed_settings_setting_fk": {
+          "name": "listed_setting_files_setting_listed_settings_setting_fk",
+          "tableFrom": "listed_setting_files",
+          "tableTo": "listed_settings",
+          "columnsFrom": [
+            "setting"
+          ],
+          "columnsTo": [
+            "setting"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "listed_setting_files_setting_kind_pk": {
+          "name": "listed_setting_files_setting_kind_pk",
+          "columns": [
+            "setting",
+            "kind"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "listed_setting_files_kind_known": {
+          "name": "listed_setting_files_kind_known",
+          "value": "\"listed_setting_files\".\"kind\" in ('banner', 'phone', 'logo', 'panel', 'post', 'font', 'license')"
+        }
+      },
+      "isRLSEnabled": false
+    },
     "public.listed_settings": {
       "name": "listed_settings",
       "schema": "",
@@ -8705,6 +8763,18 @@
           "primaryKey": false,
           "notNull": false
         },
+        "site": {
+          "name": "site",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "site_words": {
+          "name": "site_words",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
         "notice": {
           "name": "notice",
           "type": "text",
@@ -8718,17 +8788,12 @@
           "notNull": true,
           "default": true
         },
-        "banner": {
-          "name": "banner",
-          "type": "bytea",
+        "look": {
+          "name": "look",
+          "type": "jsonb",
           "primaryKey": false,
-          "notNull": false
-        },
-        "logo": {
-          "name": "logo",
-          "type": "bytea",
-          "primaryKey": false,
-          "notNull": false
+          "notNull": true,
+          "default": "'{}'::jsonb"
         },
         "updated_at": {
           "name": "updated_at",
@@ -8751,6 +8816,14 @@
         "listed_settings_home_valid": {
           "name": "listed_settings_home_valid",
           "value": "\"listed_settings\".\"home\" ~ '^https?://[^/?#[:space:]]+$'"
+        },
+        "listed_settings_site_valid": {
+          "name": "listed_settings_site_valid",
+          "value": "\"listed_settings\".\"site\" ~ '^https://[^[:space:]]+$'"
+        },
+        "listed_settings_site_has_words": {
+          "name": "listed_settings_site_has_words",
+          "value": "(\"listed_settings\".\"site\" is null) = (\"listed_settings\".\"site_words\" is null)"
         }
       },
       "isRLSEnabled": false

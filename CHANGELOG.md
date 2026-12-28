@@ -7,14 +7,16 @@ What changed for people who play or run a game, newest first.
 ### Added
 
 - **Settings that are coming soon.** In the town that keeps the directory of settings, staff can list one before
-  there is a world to visit. The Supported settings page says "Coming soon" for it. Each setting can have a banner,
-  a logo, one line about it and a notice in small print, and stays with staff until they show it to everybody.
+  there is a world to visit. The Supported settings page says "Coming soon" for it. Each setting can have a picture,
+  lettering, a sentence or two, a link to a website about it and a notice in small print, and stays with staff until they show it to everybody. Its
+  card can have a panel, a font and colors of its own.
 
 ### Changed
 
-- **The engine's tables change**: `listed_settings` gets `about`, `notice`, `is_shown`, `banner` and `logo`, and its
-  `home` may be empty (0009). A game that keeps a list of its own migrations adds the same. No other game has to
+- **The engine's tables change**: `listed_settings` gets `about`, `site`, `site_words`, `notice`, `is_shown` and `look`, its `home` may be
+  empty, and `listed_setting_files` is new (0009). A game that keeps a list of its own migrations adds the same. No other game has to
   change anything.
+- On Supported settings, the words stand on a panel over the picture.
 - Staff change a setting in the directory with its own Change button. Adding one with a short name that is taken no
   longer writes over it.
 

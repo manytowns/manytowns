@@ -14,13 +14,15 @@ import {
 import { ownAddress, plainWords, worldAddress } from "../../crossing/other-worlds.ts";
 import { readForm } from "../../read-form.ts";
 import {
-  drawPicture,
-  MOST_PICTURE_BYTES,
-  PICTURES,
-  pictureUrl,
-  sendPicture,
-  type Picture,
-} from "../../setting-pictures.ts";
+  fileUrl,
+  isPicture,
+  KINDS,
+  MOST_FORM_BYTES,
+  readFile,
+  saveFiles,
+  sendFile,
+  type Kind,
+} from "../../setting-files.ts";
 import { esc } from "../_layout.ts";
 import { listSettings, LOCK_WORDS, type Setting } from "../world-lists.ts";
 import { isSetting } from "../world.ts";
@@ -37,7 +39,9 @@ const NOTICES: Record<string, string> = {
   saved: "Saved. Other worlds hear it within a few minutes.",
   deleted: "That setting is off the directory.",
 };
-const LONGEST = { name: 80, about: 200, notice: 1500 };
+const LONGEST = { name: 80, about: 300, siteWords: 60, notice: 1500 };
+const COLORS = ["dark", "ink", "mark"] as const;
+const COLOR = /^#[0-9a-f]{6}$/u;
 
 /** What the form for a setting has in it, as typed. */
 interface Typed {
@@ -47,23 +51,43 @@ interface Typed {
   setting: string;
   home: string;
   about: string;
+  site: string;
+  siteWords: string;
   notice: string;
   isShown: boolean;
+  look: Setting["look"];
 }
 const NEW: Typed = {
-  ...{ changes: "", name: "", setting: "", home: "", about: "", notice: "", isShown: true },
+  ...{ changes: "", name: "", setting: "", home: "", about: "", notice: "" },
+  ...{ site: "", siteWords: "" },
+  ...{ isShown: true, look: {} },
 };
 const typedOf = (one: Setting): Typed => ({
   ...{ changes: one.setting, name: one.name, setting: one.setting, isShown: one.isShown },
   ...{ home: one.home ?? "", about: one.about ?? "", notice: one.notice ?? "" },
+  ...{ look: one.look, site: one.site ?? "", siteWords: one.siteWords ?? "" },
 });
+
+const websiteOf = (typed: string): string | null => {
+  if (!URL.canParse(typed)) return null;
+  const { protocol, username, password, href } = new URL(typed);
+  return protocol === "https:" && !username && !password ? href : null;
+};
+const linesOf = (said: unknown): string =>
+  typeof said === "string"
+    ? said
+        .split(/\r?\n/u)
+        .map((line) => plainWords(line, LONGEST.about))
+        .filter(Boolean)
+        .join("\n")
+    : "";
 
 const settingRow = (one: Setting): string => {
   const shown = !one.isShown ? "Only staff see it" : one.home ? "On the page" : "Coming soon";
-  const pictures = PICTURES.filter((kind) => (kind === "banner" ? one.hasBanner : one.hasLogo))
+  const pictures = KINDS.filter((kind) => isPicture(kind) && one.has.has(kind))
     .map(
       (kind) =>
-        `<img src="${pictureUrl(`${BASE}/settings`, one, kind)}" alt="Its ${kind}" style="max-width:160px;max-height:64px">`,
+        `<img src="${fileUrl(`${BASE}/settings`, one, kind)}" alt="Its ${kind}" style="max-width:160px;max-height:64px">`,
     )
     .join(" ");
   return `<tr><td><b>${esc(one.name)}</b><br><span class="dim">${esc(one.setting)}</span></td>
@@ -74,14 +98,58 @@ const settingRow = (one: Setting): string => {
           <button class="mini-btn mini-btn-danger" type="submit" aria-label="Take ${esc(one.name)} off">Take it off</button></form></div></td></tr>`;
 };
 
-const settingForm = (typed: Typed, has: Record<Picture, boolean>): string => {
-  const picture = (kind: Picture, label: string, hint: string) =>
-    `<label class="field"><span class="flabel">${label}</span><input type="file" name="${kind}" accept="image/png,image/jpeg,image/webp">
-        <span class="dim">${hint}${has[kind] ? " It has one now, which stays if you pick nothing." : ""}</span></label>${
-          has[kind]
-            ? `<label><input type="checkbox" name="drop-${kind}" value="yes"> Take its ${kind} away</label>`
+const WHAT: Record<Kind, { label: string; hint: string }> = {
+  banner: {
+    label: "Picture",
+    hint: "About 10 wide to 3 high, without lettering. Keep what matters in the middle: the name stands at the left and the words at the right.",
+  },
+  logo: { label: "Lettering", hint: "Its name as a picture, on a clear background." },
+  phone: {
+    label: "Picture for phones",
+    hint: "About as high as wide. Without it, the middle of the other one shows.",
+  },
+  panel: {
+    label: "Panel behind the words",
+    hint: "A square, cut in thirds: the corners stay, the rest stretches. Without it, the panel is dark.",
+  },
+  post: { label: "Posts under the panel", hint: "A narrow piece that repeats downward." },
+  font: { label: "Font", hint: "A WOFF2 file, and its license below." },
+  license: {
+    label: "The font's license",
+    hint: "A text file. It has to allow passing the font on, and people can read it from the page.",
+  },
+};
+const COLOR_LABELS: Record<(typeof COLORS)[number], string> = {
+  dark: "Dark color behind the lettering",
+  ink: "Color of the words on its own panel",
+  mark: 'Color of "Coming soon" on its own panel',
+};
+const notTaken = (kind: Kind): string => {
+  const what = `"${WHAT[kind].label}"`;
+  if (isPicture(kind)) return `${what} has to be a PNG, JPEG or WebP picture of up to 8 MB.`;
+  return kind === "font"
+    ? `${what} has to be a WOFF2 file of up to 512 KB.`
+    : `${what} has to be a text file of up to 64 KB.`;
+};
+const LOOK_KINDS = KINDS.filter((kind) => kind !== "banner" && kind !== "logo");
+
+const settingForm = (typed: Typed, has: ReadonlySet<Kind>): string => {
+  const file = (kind: Kind) => {
+    const { label, hint } = WHAT[kind];
+    const takes = isPicture(kind)
+      ? "image/png,image/jpeg,image/webp"
+      : kind === "font"
+        ? ".woff2"
+        : ".txt,text/plain";
+    return `<label class="field"><span class="flabel">${label}</span><input type="file" name="${kind}" accept="${takes}">
+        <span class="dim">${hint}${has.has(kind) ? " It has one now, which stays if you pick nothing." : ""}</span></label>${
+          has.has(kind)
+            ? `<label><input type="checkbox" name="drop-${kind}" value="yes"> Take this one away: ${label.toLowerCase()}</label>`
             : ""
         }`;
+  };
+  const { look } = typed;
+  const hasLook = Object.keys(look).length > 0 || LOOK_KINDS.some((kind) => has.has(kind));
   return `<form id="setting" method="post" action="${BASE}/settings" enctype="multipart/form-data" class="fields local-character-form">
       <h3>${typed.changes ? `Change ${esc(typed.name || typed.changes)}` : "Add a setting"}</h3>
       <input type="hidden" name="changes" value="${esc(typed.changes)}">
@@ -91,11 +159,24 @@ const settingForm = (typed: Typed, has: Record<Picture, boolean>): string => {
       <label class="field"><span class="flabel">Address of the world that keeps its list</span>
         <input name="home" maxlength="300" inputmode="url" placeholder="https://play.example.com" value="${esc(typed.home)}">
         <span class="dim">Leave this empty while nobody can visit it yet. The page then says "Coming soon".</span></label>
-      <label class="field"><span class="flabel">One line about it</span><input name="about" maxlength="${LONGEST.about}" value="${esc(typed.about)}"></label>
-      ${picture("banner", "Banner", "A PNG, JPEG or WebP of up to 8 MB. Without a logo it shows whole. With one, the logo stands on its left and its top and bottom are cut.")}
-      ${picture("logo", "Logo", "On a clear background.")}
+      <label class="field"><span class="flabel">What it is</span><textarea name="about" rows="3" maxlength="${LONGEST.about}">${esc(typed.about)}</textarea>
+        <span class="dim">A sentence or two. A new line starts a smaller one.</span></label>
+      <label class="field"><span class="flabel">Website about it</span><input name="site" maxlength="300" inputmode="url" placeholder="https://www.example.com" value="${esc(typed.site)}">
+        <span class="dim">Only if it has one, such as that of the event it belongs to. Not a way into the game.</span></label>
+      <label class="field"><span class="flabel">Words that lead to the website</span><input name="siteWords" maxlength="${LONGEST.siteWords}" placeholder="About the event" value="${esc(typed.siteWords)}"></label>
+      ${file("banner")}
+      ${file("logo")}
+      <p class="dim">Pictures are PNG, JPEG or WebP, up to 8 MB each. A setting with a world shows that world's own until you give it others.</p>
+      <details${hasLook ? " open" : ""}><summary class="mini-btn">More of its own look</summary><div class="fields" style="margin-top:1rem">
+      ${LOOK_KINDS.map(file).join("\n      ")}
+      ${COLORS.map(
+        (name) =>
+          `<label class="field"><span class="flabel">${esc(COLOR_LABELS[name])}</span><input name="${name}" maxlength="7" pattern="#[0-9a-fA-F]{6}" placeholder="#1a171a" autocapitalize="none" value="${esc(look[name] ?? "")}"></label>`,
+      ).join("\n      ")}
+      <label><input type="checkbox" name="isStamped" value="yes"${look.isStamped ? " checked" : ""}> Stamp "Coming soon" on at a slant</label>
+      </div></details>
       <label class="field"><span class="flabel">Notice or credits</span><textarea name="notice" rows="3" maxlength="${LONGEST.notice}">${esc(typed.notice)}</textarea>
-        <span class="dim">Small print under it, such as who made the picture.</span></label>
+        <span class="dim">Small print under it, such as who made the picture. An address that starts with https:// becomes a link.</span></label>
       <label><input type="checkbox" name="isShown" value="yes"${typed.isShown ? " checked" : ""}> Show it to everybody</label>
       <div class="actions"><button class="btn-primary" type="submit">Save</button>${typed.changes ? `<a class="mini-link" href="${BASE}">Cancel</a>` : ""}</div></form>`;
 };
@@ -160,7 +241,7 @@ export function registerWorldListManagerRoutes(
       <tbody>${
         settings.map(settingRow).join("") || '<tr><td colspan="5" class="dim">None yet.</td></tr>'
       }</tbody></table></div>
-    ${settingForm(typed, { banner: asked?.hasBanner ?? false, logo: asked?.hasLogo ?? false })}`
+    ${settingForm(typed, asked?.has ?? new Set())}`
     }`;
     return reply
       .header("Cache-Control", "no-store")
@@ -219,11 +300,11 @@ export function registerWorldListManagerRoutes(
   );
   app.get<{ Params: { setting: string; file: string } }>(
     "/world-list/settings/:setting/:file",
-    ({ params }, reply) => sendPicture(reply, db, params, { forStaff: true }),
+    ({ params }, reply) => sendFile(reply, db, params, { forStaff: true }),
   );
   app.post(
     "/world-list/settings",
-    { preHandler: staffOnly, bodyLimit: PICTURES.length * MOST_PICTURE_BYTES + 64 * 1024 },
+    { preHandler: staffOnly, bodyLimit: MOST_FORM_BYTES },
     async (request, reply) => {
       const form = await readForm(request);
       if (!form) return show(reply, { error: "That didn't arrive whole. Try again." });
@@ -232,13 +313,23 @@ export function registerWorldListManagerRoutes(
         name: plainWords(form.get("name"), LONGEST.name),
         setting: plainWords(form.get("setting")),
         home: plainWords(form.get("home"), 300),
-        about: plainWords(form.get("about"), LONGEST.about),
+        about: linesOf(form.get("about")).slice(0, LONGEST.about),
+        site: plainWords(form.get("site"), 300),
+        siteWords: plainWords(form.get("siteWords"), LONGEST.siteWords),
         notice: plainWords(form.get("notice"), LONGEST.notice),
         isShown: form.has("isShown"),
+        look: {
+          ...Object.fromEntries(
+            COLORS.map((one) => [one, plainWords(form.get(one)).toLowerCase()]).filter(
+              ([, is]) => is,
+            ),
+          ),
+          ...(form.has("isStamped") ? { isStamped: true } : {}),
+        },
       };
-      const hasFiles = PICTURES.some((kind) => (form.get(kind) as File | null)?.size);
+      const hasFiles = KINDS.some((kind) => (form.get(kind) as File | null)?.size);
       const refuse = (error: string) =>
-        show(reply, { error: hasFiles ? `${error} Then pick its pictures again.` : error, typed });
+        show(reply, { error: hasFiles ? `${error} Then pick its files again.` : error, typed });
       const { changes, name } = typed;
       const short = changes || typed.setting;
       const home = typed.home ? worldAddress(typed.home, own) : null;
@@ -253,37 +344,55 @@ export function registerWorldListManagerRoutes(
           "That can't be another world's address. It has to start with https://. Leave it empty while there is none.",
         );
       }
-      const pictures: Partial<Record<Picture, Buffer | null>> = {};
-      for (const kind of PICTURES) {
+      const site = typed.site ? websiteOf(typed.site) : null;
+      if (typed.site && !site) return refuse("The website's address has to start with https://.");
+      if (!site !== !typed.siteWords) {
+        return refuse("Give the website both its address and the words that lead there.");
+      }
+      if (COLORS.some((one) => typed.look[one] && !COLOR.test(typed.look[one]))) {
+        return refuse("A color is a # and six digits or letters a to f, such as #1a171a.");
+      }
+      const files: Partial<Record<Kind, Buffer | null>> = {};
+      for (const kind of KINDS) {
         const sent = form.get(kind);
         if (sent instanceof File && sent.size > 0) {
-          const drawn =
-            sent.size <= MOST_PICTURE_BYTES
-              ? await drawPicture(kind, new Uint8Array(await sent.arrayBuffer()))
-              : null;
-          if (!drawn) {
-            return refuse(`The ${kind} has to be a PNG, JPEG or WebP picture of up to 8 MB.`);
-          }
-          pictures[kind] = drawn;
-        } else if (form.has(`drop-${kind}`)) pictures[kind] = null;
+          const read = await readFile(kind, sent);
+          if (!read) return refuse(notTaken(kind));
+          files[kind] = read;
+        } else if (form.has(`drop-${kind}`)) files[kind] = null;
       }
-      const { about, notice, isShown } = typed;
+      const before = changes
+        ? (await listSettings(db)).find((one) => one.setting === short)
+        : undefined;
+      const willHave = (kind: Kind) =>
+        files[kind] === undefined ? before?.has.has(kind) === true : files[kind] !== null;
+      if (willHave("font") && !willHave("license")) {
+        return refuse(
+          "Give the font's license too, as a text file. Without one we can't pass it on.",
+        );
+      }
+      const { about, notice, isShown, look } = typed;
       const set = {
-        ...{ name, home, isShown, about: about || null, notice: notice || null },
-        ...{ ...pictures, updatedAt: new Date() },
+        ...{ name, home, isShown, look, about: about || null, notice: notice || null },
+        ...{ site, siteWords: site && typed.siteWords },
+        updatedAt: new Date(),
       };
-      const saved = changes
-        ? await db
-            .update(listedSettings)
-            .set(set)
-            .where(eq(listedSettings.setting, short))
-            .returning({ setting: listedSettings.setting })
-        : await db
-            .insert(listedSettings)
-            .values({ setting: short, ...set })
-            .onConflictDoNothing()
-            .returning({ setting: listedSettings.setting });
-      if (!saved.length) {
+      const isSaved = await db.transaction(async (tx) => {
+        const saved = changes
+          ? await tx
+              .update(listedSettings)
+              .set(set)
+              .where(eq(listedSettings.setting, short))
+              .returning({ setting: listedSettings.setting })
+          : await tx
+              .insert(listedSettings)
+              .values({ setting: short, ...set })
+              .onConflictDoNothing()
+              .returning({ setting: listedSettings.setting });
+        if (saved.length) await saveFiles(tx, short, files);
+        return saved.length > 0;
+      });
+      if (!isSaved) {
         return changes
           ? show(reply, {
               error: "Somebody took that setting off in the meantime. Save again to add it anew.",

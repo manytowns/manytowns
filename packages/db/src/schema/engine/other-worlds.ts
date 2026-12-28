@@ -160,6 +160,16 @@ export const listedWorlds = pgTable(
   ],
 );
 
+export interface SettingLook {
+  /** Behind its lettering. */
+  dark?: string;
+  /** The words on its panel. */
+  ink?: string;
+  /** "Coming soon". */
+  mark?: string;
+  isStamped?: boolean;
+}
+
 /** Only in the world that keeps the directory: which settings there are, and who keeps their lists. */
 export const listedSettings = pgTable(
   "listed_settings",
@@ -169,19 +179,47 @@ export const listedSettings = pgTable(
     name: text("name").notNull(),
     /** Null while it is still being made: people read that it is coming, and worlds don't find it here yet. */
     home: text("home"),
-    /** One line about it, for people. */
+    /** What it is, for people. Each line is a paragraph. */
     about: text("about"),
+    /** A website about it, such as that of the event it belongs to, and the words that lead there. */
+    site: text("site"),
+    siteWords: text("site_words"),
     /** What its makers have to say on every page that shows it, such as whose name and art it is. */
     notice: text("notice"),
     /** False while staff are still getting it ready: nobody else reads anything of it. */
     isShown: boolean("is_shown").notNull().default(true),
-    /** WebP pictures of its own (setting-pictures.ts). Without them, those of its home. */
-    banner: bytea("banner"),
-    logo: bytea("logo"),
+    /** Colors of its own, "#1a171a", and whether "Coming soon" is stamped on. */
+    look: jsonb("look").$type<SettingLook>().notNull().default({}),
     updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [
     check("listed_settings_setting_valid", sql`${t.setting} ~ '^[a-z0-9]+(-[a-z0-9]+)*$'`),
     check("listed_settings_home_valid", sql`${t.home} ~ '^https?://[^/?#[:space:]]+$'`),
+    check("listed_settings_site_valid", sql`${t.site} ~ '^https://[^[:space:]]+$'`),
+    check(
+      "listed_settings_site_has_words",
+      sql`(${t.site} is null) = (${t.siteWords} is null)`,
+    ),
+  ],
+);
+
+/** Pictures and lettering of a setting's own (setting-files.ts). Without them, those of its home. */
+export const listedSettingFiles = pgTable(
+  "listed_setting_files",
+  {
+    setting: text("setting")
+      .notNull()
+      .references(() => listedSettings.setting, { onDelete: "cascade" }),
+    kind: text("kind", {
+      enum: ["banner", "phone", "logo", "panel", "post", "font", "license"],
+    }).notNull(),
+    bytes: bytea("bytes").notNull(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.setting, t.kind] }),
+    check(
+      "listed_setting_files_kind_known",
+      sql`${t.kind} in ('banner', 'phone', 'logo', 'panel', 'post', 'font', 'license')`,
+    ),
   ],
 );
