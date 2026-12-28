@@ -8,6 +8,7 @@ import {
   isLit,
   LIGHT_SWITCHES_VARIABLE,
   lightAt,
+  lightOn,
   type LightKind,
   type LightState,
   type LightSwitches,
@@ -16,8 +17,11 @@ import {
   parseTownClock,
   placedPool,
   type Pool,
+  type Rgb,
+  POOL_REACH,
   poolFalloff,
   ROOM_LIGHT_PROPERTY,
+  type Spot,
   TOWN_CLOCK_VARIABLE,
   TownClock,
 } from "../shared/room-light";
@@ -31,10 +35,8 @@ const CELL = 4;
 /** Over the roofs, under the dark of a room behind a shut door. */
 const LIGHT_AT = 2 ** 60;
 const REST_MS = 500;
-/** Pools reach a little past their radius because they fade to nothing. */
-const REACH = 1.25;
-const OUTDOORS = "255,226,166";
-const INDOORS = "255,250,242";
+const OUTDOORS: Rgb = [255, 226, 166];
+const INDOORS: Rgb = [255, 250, 242];
 const STRENGTH = 0.94;
 const GLOW = "70,38,10";
 const GLOW_REACH = 0.6;
@@ -92,9 +94,11 @@ export function roomLight(
       pools: none as () => readonly Pool[],
       darkness: () => 0,
       state: (): LightState => NOON,
+      on: (): Rgb => NOON.sky,
     };
   }
   const room = found;
+  const lamplight = room.dim ? INDOORS : OUTDOORS;
 
   const size = [
     Math.ceil((map.width * TILE) / CELL),
@@ -181,7 +185,7 @@ export function roomLight(
     context.fillRect(0, 0, ...size);
     // Painting lamplight over the sky, rather than adding it, keeps its colour where pools overlap.
     for (const pool of lamps > 0 ? pools : []) {
-      drawPool(context, pool, REACH, room.dim ? INDOORS : OUTDOORS, STRENGTH * lamps);
+      drawPool(context, pool, POOL_REACH, lamplight.join(","), STRENGTH * lamps);
     }
     const cell = TILE / CELL;
     context.fillStyle = `rgb(${sky.join(",")})`;
@@ -225,6 +229,14 @@ export function roomLight(
     darkness: () => darkness,
     /** What the daylight is multiplied by, the weather in it. */
     state: () => shown,
+    /** What whoever stands there is multiplied by, the lamps near them in it. */
+    on: ({ x, y }: Spot): Rgb => {
+      const cell = Math.floor(y / TILE) * map.width + Math.floor(x / TILE);
+      // No lamp shines into the walls.
+      const isSolid = room.solid.some(([first, count]) => cell >= first && cell < first + count);
+      const near = isSolid ? [] : shining;
+      return lightOn({ x, y }, shown.sky, near, lamplight, STRENGTH * shown.lamps);
+    },
     /** Several times a second. An ordinary minute costs next to nothing. */
     look(): void {
       const now = Date.now();

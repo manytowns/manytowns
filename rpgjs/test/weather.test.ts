@@ -82,14 +82,16 @@ const settle = () => new Promise((go) => setImmediate(go));
 function weatherWith(answer: (address: string) => Promise<TownSky | null>) {
   const told: Record<string, unknown> = {};
   const picked: Record<string, unknown> = { [TOWN]: "" };
+  const clocks: Record<string, unknown> = {};
   let time = Date.parse("2026-12-26T17:00:00Z");
   let asked = 0;
   const weather = townWeather((address) => (asked++, answer(address)), {
     chosen: (town) => picked[town],
+    clock: (town) => clocks[town],
     tell: (room, name, value) => void (told[`${room} ${name}`] = value),
     now: () => time,
   });
-  return { weather, told, picked, wait: (ms: number) => (time += ms), asked: () => asked };
+  return { weather, told, picked, clocks, wait: (ms: number) => (time += ms), asked: () => asked };
 }
 
 test("staff's pick wins in the whole town, and letting go brings the real sky back", async () => {
@@ -132,4 +134,37 @@ test("without an answer staff can still pick, and rooms in no town have no weath
   nowhere.weather.open("module", "module");
   await settle();
   assert.deepEqual(nowhere.told, {});
+});
+
+test("a module's room is told the town's hour and weather, and hears neither", async () => {
+  const { weather, told, picked } = weatherWith(async (address) => ({
+    ...sky("rain"),
+    isElsewhere: address === "module",
+  }));
+  weather.open("module", "module");
+  weather.open("shop", "shop");
+  await settle();
+  assert.deepEqual(told["module outside"], { clock: "real", weather: "rain" });
+  assert.deepEqual(told["shop outside"], told["module outside"]);
+  assert.equal(told["module weatherNow"], undefined);
+  picked[TOWN] = "ash";
+  weather.picked(TOWN);
+  assert.deepEqual(told["module outside"], { clock: "real", weather: "ash" });
+});
+
+test("a module's room follows the hour staff hold, also in a town with no real weather", async () => {
+  const { weather, told, picked, clocks } = weatherWith(async () => ({
+    town: "maps/town.wam",
+    place: null,
+    isElsewhere: true,
+    real: null,
+  }));
+  weather.open("module", "module");
+  await settle();
+  assert.deepEqual(told["module outside"], { clock: "real", weather: "clear" });
+  clocks[TOWN] = "23:00";
+  picked[TOWN] = "rain";
+  weather.picked(TOWN);
+  assert.deepEqual(told["module outside"], { clock: "23:00", weather: "rain" });
+  assert.equal(told["module realWeather"], undefined);
 });
