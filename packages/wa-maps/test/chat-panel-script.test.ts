@@ -217,13 +217,14 @@ describe("chat panel opener fragment", () => {
       });
       return { onEnter: on("enter"), onLeave: on("leave") };
     };
-    const up: { message: string; callback: () => void }[] = [];
+    const up: { message: string; turn?: string; callback: () => void }[] = [];
     const displayActionMessage = vi.fn((shown: (typeof up)[number]) => {
       up.push(shown);
       return { remove: () => up.splice(up.indexOf(shown) >>> 0, 1) };
     });
-    // What the game does with SPACE: every prompt that is up answers, and goes.
-    const press = () => up.splice(0).forEach(({ callback }) => callback());
+    // What the game does (rpgjs/src/client/offers.ts): this one is offered, and SPACE takes it.
+    const offered = () => up.findLast(({ turn }) => turn !== "everywhere") ?? up.at(-1);
+    const press = () => up.splice(up.indexOf(offered()!), 1)[0]!.callback();
     const openModal = vi.fn();
     const openCoWebSite = vi.fn(async () => undefined);
     new Function("WA", script)({
@@ -235,7 +236,7 @@ describe("chat panel opener fragment", () => {
     });
     await vi.waitFor(() => expect(openCoWebSite).toHaveBeenCalledOnce());
     const says = (...messages: string[]) =>
-      vi.waitFor(() => expect(up.map(({ message }) => message)).toEqual(messages));
+      vi.waitFor(() => expect(offered() ? [offered()!.message] : []).toEqual(messages));
 
     seen["editor enter Forge 2"]!();
     await says("Press SPACE or touch here to smith");
@@ -577,6 +578,33 @@ describe("chat panel opener fragment", () => {
       await flush();
       expect(goToRoom).toHaveBeenCalledWith(url);
       expect(openModal).not.toHaveBeenCalled();
+    });
+
+    it("has a word for whoever knocks and gets no answer, and goes on waiting", async () => {
+      const replies: Record<string, unknown> = {
+        ".json": list,
+        "/try": { state: "locked" },
+        "/knock": { state: "locked" },
+        "/wait": { state: "locked" },
+      };
+      const { seen, prompts, goToRoom, tick } = await room(replies);
+      seen["editor enter door-a"]!();
+      for (const at of [0, 1]) {
+        prompts[at]!.callback();
+        await flush();
+      }
+      // A note: there is nothing to press while they wait.
+      expect(prompts[2]).toMatchObject({ message: "You knock, and wait.", isNote: true });
+      for (let times = 0; times < 5; times++) {
+        tick();
+        await flush();
+      }
+      expect(prompts.at(-1)!.message).toMatch(/^Nobody has come yet\. Press SPACE/);
+      expect(prompts.at(-1)).toMatchObject({ area: "door-a" });
+      replies["/wait"] = { state: "open", url: "/~/maps/vault.wam" };
+      tick();
+      await flush();
+      expect(goToRoom).toHaveBeenCalledOnce();
     });
 
     describe("with a lock or a trap", () => {

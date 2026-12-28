@@ -78,52 +78,38 @@ export function emitChatPanelScript(
       allowApi: true,
     });
   };
-  // One press of SPACE answers every prompt on the screen. A zone can fill a whole
-  // shop, so its prompt steps aside for any other and comes back after it.
-  const prompts = new Set();
+  // The game offers one thing at a time (rpgjs/src/client/offers.ts). A zone can fill a whole
+  // shop, so anything else there comes before its work.
   const zonesHere = new Map();
   let zonePrompt;
-  let zoneOffer;
   const offerZone = () => {
     if (zonePrompt) zonePrompt.remove();
     zonePrompt = undefined;
-    clearTimeout(zoneOffer);
     const work = [...zonesHere.values()].pop();
-    if (!work || prompts.size > 0) return;
-    // A door says one thing right after another: wait for the last.
-    zoneOffer = setTimeout(() => {
-      zonePrompt = WA.ui.displayActionMessage({
-        message: "Press SPACE or touch here to " + work,
-        callback: () => {
-          zonePrompt = undefined;
-          openScreen(WORK_PAGE.path, WORK_PAGE.title);
-          offerZone();
-        },
-      });
-    }, 300);
-  };
-  const showPrompt = ({ message, callback }) => {
-    const id = {};
-    const gone = () => prompts.delete(id) && offerZone();
-    prompts.add(id);
-    offerZone();
-    const prompt = WA.ui.displayActionMessage({
-      message,
+    if (!work) return;
+    zonePrompt = WA.ui.displayActionMessage({
+      message: "Press SPACE or touch here to " + work,
+      turn: "everywhere",
       callback: () => {
-        gone();
-        callback();
+        zonePrompt = undefined;
+        openScreen(WORK_PAGE.path, WORK_PAGE.title);
+        offerZone();
       },
     });
-    return {
-      remove: () => {
-        prompt.remove();
-        gone();
-      },
-    };
   };
+  /** Without anything to do it is a note, which a press leaves where it is. */
+  const showPrompt = ({ message, area, callback }) =>
+    WA.ui.displayActionMessage({
+      message,
+      ...(area ? { area } : {}),
+      ...(callback ? { callback } : { isNote: true, callback: () => {} }),
+    });
   const KNOCK_POLL_MS = 6000;
   const KNOCK_ASK_MS = 3000;
   const KNOCK_WAIT_MS = 120000;
+  // Nobody stands at a door for two minutes without a word.
+  const KNOCK_WORD_MS = 15000;
+  const NO_WORD = "Nobody has come yet. Press SPACE or touch here to knock again, or wait";
   const askServer = async (path, body) => {
     const response = await fetch(CHAT_URL + path, {
       method: body ? "POST" : "GET",
@@ -210,10 +196,14 @@ export function emitChatPanelScript(
     let prompt;
     // Counts arrivals at the door, so nothing is said to somebody who has walked off.
     let visit = 0;
+    // Counts knocks and what ends one, so an older knock says nothing any more.
+    let knocks = 0;
     let isAjar = false;
-    const say = (message, callback = () => {}) => {
-      if (prompt) prompt.remove();
-      prompt = message ? showPrompt({ message, callback }) : undefined;
+    const say = (message, callback) => {
+      // The next one first, so nothing else is offered in between.
+      const before = prompt;
+      prompt = message ? showPrompt({ message, area: area, callback }) : undefined;
+      if (before) before.remove();
     };
     // The server decides, and only a door that opens says where it leads.
     const ask = async (path, more = {}) => {
@@ -225,6 +215,7 @@ export function emitChatPanelScript(
       }
     };
     const sayAjar = (here, { gave, isTrapped }) => {
+      knocks += 1;
       isAjar = true;
       say(
         isTrapped
@@ -260,26 +251,28 @@ export function emitChatPanelScript(
       );
     };
     const knock = async (here) => {
+      const mine = ++knocks;
+      const isOver = () => here !== visit || mine !== knocks;
+      const again = () => knock(here);
       const { state } = await ask("/knock");
-      if (here !== visit) return;
+      if (isOver()) return;
       if (state !== "unsure") makeNoise(area, "knock");
       if (state === "unsure") {
-        return say("That didn't go through. Press SPACE or touch here to knock again", () =>
-          knock(here),
-        );
+        return say("That didn't go through. Press SPACE or touch here to knock again", again);
       }
       say("You knock, and wait.");
       for (let waited = 0; waited < KNOCK_WAIT_MS; waited += KNOCK_ASK_MS) {
         await new Promise((resolve) => setTimeout(resolve, KNOCK_ASK_MS));
-        if (here !== visit) return;
+        if (isOver()) return;
+        if (waited + KNOCK_ASK_MS === KNOCK_WORD_MS) say(NO_WORD, again);
         const answer = await ask("/wait");
-        if (here !== visit) return;
+        if (isOver()) return;
         if (answer.state === "open") {
           makeNoise(area, "open");
           return WA.nav.goToRoom(answer.url);
         }
       }
-      say("Nobody comes to the door. Press SPACE or touch here to knock again", () => knock(here));
+      say("Nobody comes to the door. Press SPACE or touch here to knock again", again);
     };
     // A lock gave, somebody locked it again, or a trap was found or is gone.
     const onWork = (here, work) => {
@@ -329,9 +322,11 @@ export function emitChatPanelScript(
     let side;
     let visit = 0;
     let prompt;
-    const say = (message, callback = () => {}) => {
-      if (prompt) prompt.remove();
-      prompt = message ? showPrompt({ message, callback }) : undefined;
+    const say = (message, callback) => {
+      // The next one first, so nothing else is offered in between.
+      const before = prompt;
+      prompt = message ? showPrompt({ message, area: "manytowns-door:" + id + ":" + side, callback }) : undefined;
+      if (before) before.remove();
     };
     const ask = async (path, more = {}) => {
       try {
@@ -342,7 +337,10 @@ export function emitChatPanelScript(
       }
     };
     let isAjar = false;
+    // Counts knocks and what ends one, so an older knock says nothing any more.
+    let knocks = 0;
     const sayAjar = ({ gave, isTrapped }) => {
+      knocks += 1;
       isAjar = true;
       say(
         isTrapped
@@ -397,18 +395,23 @@ export function emitChatPanelScript(
     };
     const knock = async () => {
       const here = visit;
+      const mine = ++knocks;
+      const isOver = () => here !== visit || mine !== knocks;
       const { state } = await ask("/knock");
       if (state !== "unsure") {
         makeNoise(area, "knock");
         tellRoom();
       }
-      if (here !== visit) return;
+      if (isOver()) return;
       if (state === "unsure") {
         return say("That didn't go through. Press SPACE or touch here to knock again", knock);
       }
       say("You knock, and wait.");
-      await new Promise((resolve) => setTimeout(resolve, KNOCK_WAIT_MS));
-      if (here !== visit) return;
+      await new Promise((resolve) => setTimeout(resolve, KNOCK_WORD_MS));
+      if (isOver()) return;
+      say(NO_WORD, knock);
+      await new Promise((resolve) => setTimeout(resolve, KNOCK_WAIT_MS - KNOCK_WORD_MS));
+      if (isOver()) return;
       say("Nobody comes to the door. Press SPACE or touch here to knock again", knock);
     };
     const on = (place, enter, leave) => {
@@ -498,7 +501,7 @@ export function emitChatPanelScript(
   let keyNote;
   const noteKey = (message) => {
     if (keyNote) keyNote.remove();
-    const note = (keyNote = showPrompt({ message, callback: () => {} }));
+    const note = (keyNote = showPrompt({ message }));
     setTimeout(() => note === keyNote && note.remove(), NOTE_MS);
   };
   const giveKey = async (player, { id, name }) => {
@@ -636,9 +639,11 @@ export function emitChatPanelScript(
     let prompt;
     let shutWall;
     let shutting;
-    const say = (message, callback = () => {}) => {
-      if (prompt) prompt.remove();
-      prompt = message ? showPrompt({ message, callback }) : undefined;
+    const say = (message, callback) => {
+      // The next one first, so nothing else is offered in between.
+      const before = prompt;
+      prompt = message ? showPrompt({ message, area: here, callback }) : undefined;
+      if (before) before.remove();
     };
     const lightHere = () => room.lights.find(({ area }) => area === here);
     const isWay = () => Boolean(here && room.open && room.open.area === here);
@@ -1027,6 +1032,7 @@ export function emitChatPanelScript(
               if (prompt) prompt.remove();
               prompt = showPrompt({
                 message: "Press SPACE or touch here to sit at the game table",
+                area,
                 callback: () => openScreen("game-table?area=" + area, "Game table"),
               });
             });

@@ -15,6 +15,7 @@ import {
   fromMiddle,
   gridOf,
   MIDDLE_ABOVE_FEET,
+  middleOfBox,
   type Point,
   standsIn,
   TILE,
@@ -40,6 +41,8 @@ const PLANK = { width: 10, edge: 0x1f1411, wood: 0x5b3527 };
 
 export interface NamedPlace {
   name: string;
+  /** Where a figure's middle is for somebody in the middle of it. */
+  middle: Point;
   holds(at: Point): boolean;
 }
 interface Room {
@@ -153,6 +156,7 @@ export function indoorDoors({ map, wam, grid, sound, drawn, moved }: Room) {
     return plan.doors.flatMap(({ sides, parts, opening }, index) => {
       const put = (place: string, box: Box): NamedPlace => ({
         name: `manytowns-door:${doors[index]!.id}:${place}`,
+        middle: middleOfBox(box),
         holds: (at) => standsIn(fromMiddle(at), box),
       });
       const [behind, front] = sides.map(({ where }) => standingPlace(opening, where, TILE));
