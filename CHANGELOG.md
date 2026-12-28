@@ -8,8 +8,8 @@ What changed for people who play or run a game, newest first.
 
 - **Settings that are coming soon.** In the town that keeps the directory of settings, staff can list one before
   there is a world to visit. The Supported settings page says "Coming soon" for it. Each setting can have a picture,
-  lettering, a sentence or two, a link to a website about it and a notice in small print. It stays with staff until
-  they show it to everybody. Its card can have a panel, a font and colors of its own.
+  lettering, a sentence or two, a link to a website about it and a notice in small print. Staff can keep it
+  to themselves until it is ready. Its card can have a panel, a font and colors of its own.
 - **People can try a game without an account**, such as in a demo. A game turns it on with `visitors`: nobody has to
   change anything. Visitors get a name and a figure in one press, and are deleted a day after they were last here. The
   same browser finds the same character until then. See "Without an account" in `docs/a-game.md`.
