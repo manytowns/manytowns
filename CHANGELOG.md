@@ -2,6 +2,12 @@
 
 What changed for people who play or run a game, newest first.
 
+## [Unreleased] (follows 0.1.8)
+
+### Changed
+
+- The pages of settings and towns say "None are listed yet" and "None are open now" while they are empty.
+
 ## [0.1.8] - 2026-12-28
 
 ### Added

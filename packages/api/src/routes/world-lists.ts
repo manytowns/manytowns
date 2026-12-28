@@ -96,7 +96,7 @@ export function registerWorldListRoutes(
           : `<section><h2>Unofficial</h2><p>Players host these themselves. What happens there doesn't count in the official ones.</p>${rows(others)}</section>`
         : ""
     }
-    ${worlds.length ? "" : "<p>None is open now.</p>"}`;
+    ${worlds.length ? "" : "<p>None are open now.</p>"}`;
     return sendPublicPage(reply, config, {
       path: "/worlds",
       title: isDirectory ? "Towns" : "Worlds",
@@ -118,7 +118,7 @@ export function registerWorldListRoutes(
       lead: `Each of these is a world of its own to play in, with its own rules, made with Manytowns.`,
       body: settings.length
         ? `${SETTINGS_STYLE}<ul class="settings">${settings.map(settingCard).join("")}</ul>`
-        : "<p>None is listed yet.</p>",
+        : "<p>None are listed yet.</p>",
       picturesFrom: settings.map(({ home }) => home).filter((home) => PLAIN_ADDRESS.test(home)),
       cache: "no-store",
     });
