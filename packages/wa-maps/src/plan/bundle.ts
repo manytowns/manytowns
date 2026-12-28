@@ -21,7 +21,7 @@ import { compileMap } from "./compile-map.ts";
 import { builtDoors, type BuiltDoor } from "./built-doors.ts";
 import { builtMapDirectory, roomsDirectory } from "./built-paths.ts";
 import { atAddresses, doorFaults } from "./doors.ts";
-import { MAP_SLUG, type MapPlan } from "./map-plan.ts";
+import { isElsewhere, MAP_SLUG, type MapPlan } from "./map-plan.ts";
 import { withoutSpareArt } from "./spare-art.ts";
 
 export {
@@ -226,6 +226,8 @@ function assertWaysOut(
   for (const area of room.wam.areas) {
     for (const property of area.properties as { type?: string; url?: string }[]) {
       if (property.type !== "exit" || !property.url) continue;
+      // Whether that world is one staff opened the way to is asked at the door (crossing.ts).
+      if (isElsewhere(property.url)) continue;
       const target = posix.join(addresses, posix.dirname(room.path), property.url);
       if (!own.has(target) && !hasRoom(target)) {
         throw new MapPlanError(`The way out "${area.name}" leads to a map the game does not have.`);

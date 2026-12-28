@@ -127,7 +127,7 @@ describe("the map pictures every site may have", () => {
         [`tilesets/props-mill.${version}.png`, picture] as const,
       ];
       await write(new Map(files), own);
-      return installGameSheets(site, game, ask);
+      return installGameSheets(site, { game }, ask);
     };
     try {
       expect(await make("1".repeat(16))).toBe(true);
@@ -142,6 +142,49 @@ describe("the map pictures every site may have", () => {
       );
     } finally {
       await rm(join(REPO_ROOT, "games", game), { recursive: true, force: true });
+    }
+  });
+
+  it("are joined by a setting's sheets too, and a sheet the game has as well is the game's", async () => {
+    await write(
+      new Map([
+        [
+          "pictures/map-sheets/sheets.json",
+          bytes({ version: "0123456789abcdef", sheets: ["lpcr-terrain"] }),
+        ],
+      ]),
+      join(folder, "maps"),
+    );
+    const [setting, game] = ["test-setting-sheets", "test-farm-sheets"] as const;
+    const make = async (whose: string, version: string, sheets: string[]) => {
+      const own = join(REPO_ROOT, "games", whose, "map-sheets");
+      await rm(own, { recursive: true, force: true });
+      const pictures = sheets.map(
+        (name) => [`tilesets/${name}.${version}.png`, Buffer.from(`${name} of ${whose}`)] as const,
+      );
+      await write(new Map([["sheets.json", bytes({ version, sheets })], ...pictures]), own);
+    };
+    const under = { game: setting, sheets: [], catalog: [] };
+    const drawn = async (name: string) => (await ask((await releasedArt(site, ask))(name))).text();
+    try {
+      await make(setting, "1".repeat(16), ["props-mill"]);
+      await make(game, "2".repeat(16), ["props-barn"]);
+      expect(await installGameSheets(site, { game, setting: under }, ask)).toBe(true);
+      expect(await installGameSheets(site, { game, setting: under }, ask)).toBe(false);
+      expect(await drawn("props-mill")).toBe(`props-mill of ${setting}`);
+      expect(await drawn("props-barn")).toBe(`props-barn of ${game}`);
+      // A new version of the setting's alone.
+      await make(setting, "3".repeat(16), ["props-mill", "props-well"]);
+      expect(await installGameSheets(site, { game, setting: under }, ask)).toBe(true);
+      expect(await drawn("props-well")).toBe(`props-well of ${setting}`);
+      // The game leaves its setting and keeps one of its sheets.
+      await make(game, "4".repeat(16), ["props-mill"]);
+      await installGameSheets(site, { game }, ask);
+      expect(await drawn("props-mill")).toBe(`props-mill of ${game}`);
+    } finally {
+      for (const whose of [setting, game]) {
+        await rm(join(REPO_ROOT, "games", whose), { recursive: true, force: true });
+      }
     }
   });
 

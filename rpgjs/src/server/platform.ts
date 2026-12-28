@@ -3,6 +3,18 @@ import type { Settings } from "./settings";
 import type { Point } from "../world/room";
 import type { TownSky } from "./weather";
 
+/** Whether somebody may go to another world: why not, or first whose place it is, or where to. */
+export type Leaving =
+  | { refused: string; title: string }
+  | { ask: { address: string; name: string; runBy: string } }
+  | { go: string };
+
+/** Somebody from another world at our gate. */
+export type Arriving =
+  | { refused: string; title: string }
+  | { askPassword: { isWrong: boolean; name: string } }
+  | { who: string };
+
 export type Entrance =
   /** Why not, in words for the player. */
   | { refused: string; title?: string; signedOut?: boolean }
@@ -17,6 +29,8 @@ export type Entrance =
       uuid: string;
       picture: string;
       tags: string[];
+      /** Here with a pass from another world, without an account. */
+      isGuest: boolean;
       token: string;
       /** Ways round firewalls for voice. */
       iceServers: unknown[];
@@ -50,6 +64,15 @@ export function askPlatform({ apiUrl, apiToken, playUrl }: Settings) {
     /** Somebody signed in: which account it is, and its address. */
     async signedIn(account: { sub: string; email: string }): Promise<void> {
       await tell("/api/signed-in", account);
+    },
+    leave: (asked: object): Promise<Leaving> => tell("/api/crossing/leave", asked),
+    arrive: (asked: object): Promise<Arriving> => tell("/api/crossing/arrive", asked),
+    invited: async (code: string): Promise<boolean> =>
+      (await tell("/api/crossing/invited", { code })).isInvited === true,
+    async welcomed(): Promise<{ address: string; name: string }[]> {
+      const { worlds, error } = await ask("/api/crossing/welcomed", {});
+      if (!worlds) throw new Error(`No list of the worlds that are welcome: ${error}`);
+      return worlds;
     },
     /** The doors inside the room this token is for, and how long until one shuts by itself. */
     async doors(token: string): Promise<{ doors: IndoorDoor[]; shutsIn: number }> {
@@ -118,6 +141,7 @@ export function askPlatform({ apiUrl, apiToken, playUrl }: Settings) {
         uuid: access.uuidForOthers,
         picture: access.characterTextures[0].url.replace(playUrl, ""),
         tags: access.tags,
+        isGuest: access.isGuest === true,
         token: access.userRoomToken,
         // Not every install has them, and voice still works without on most networks.
         iceServers: Array.isArray(ways) ? ways : [],

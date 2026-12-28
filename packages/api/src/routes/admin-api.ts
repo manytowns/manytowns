@@ -10,6 +10,7 @@ import type { ApiConfig } from "../config.ts";
 import type { GameParts } from "../game/game.ts";
 import type { Entry } from "../game/rooms.ts";
 import { characterWokaTexture, hasWheelchair, type WokaUrls } from "../woka.ts";
+import { createCrossing } from "../crossing/crossing.ts";
 import { busyIn } from "../busy.ts";
 import { loadPlayedCharacter, loadShownCharacter } from "../character-selection.ts";
 import { createDoorService, hasDoorPass, PRIVATE_ROOM_TAG } from "../doors.ts";
@@ -20,6 +21,7 @@ import {
   findOrCreatePlayerByIdentifier,
   idForOthers,
   IdentityReconciliationError,
+  homeOf,
 } from "../identity.ts";
 import { getCatalog } from "../lpc-catalog.ts";
 import { signRoomToken } from "../room-token.ts";
@@ -77,6 +79,7 @@ export function registerAdminApiRoutes(
 ) {
   const mapOf = game.rooms?.mapOf ?? ((roomPath: string) => roomPath);
   const doorService = createDoorService(db, game);
+  const crossing = createCrossing(db, config, game);
   const cloudflareTurnService = config.cloudflareTurn
     ? new CloudflareTurnService(config.cloudflareTurn)
     : undefined;
@@ -208,6 +211,16 @@ export function registerAdminApiRoutes(
       }
       if (!player.identityActive || player.roomTokenReauthRequired) {
         return reply.code(200).send(identitySessionUnavailableEnvelope());
+      }
+
+      const isGuest = homeOf(player.authentikSub) !== null;
+      const notHere = isGuest && (await crossing.whyNotHere(player));
+      if (notHere) {
+        const { title, refused } = notHere;
+        return reply.code(200).send({
+          ...{ status: "error", type: "unauthorized", code: "GUEST_NOT_WELCOME" },
+          ...{ title, subtitle: refused, details: "" },
+        });
       }
 
       // Platform bans are the durable authority. Any lookup failure denies entry
@@ -358,6 +371,7 @@ export function registerAdminApiRoutes(
         userUuid: player.gameUserUuid,
         // The only one of the two that may leave the game's server.
         uuidForOthers: idForOthers(player),
+        isGuest,
         // A signed token WA plumbs to WA.player.userRoomToken so the (third-party
         // iframe) chat panel can authenticate to the api WITHOUT a cross-site
         // cookie. `uid` is the player's current authentikSub (not the mutable
@@ -381,6 +395,32 @@ export function registerAdminApiRoutes(
         canEdit: localRoom.kind === "local" && canEditCurrentRoom,
       };
     });
+
+    // Going to another world and coming from one: crossing/crossing.ts has the steps.
+    const said = (body: unknown, name: string): string | undefined => {
+      const value = (body as Record<string, unknown> | null)?.[name];
+      return typeof value === "string" ? value : undefined;
+    };
+    authed.post("/api/crossing/leave", async ({ body }, reply) => {
+      const [who, to] = [said(body, "who"), said(body, "to")];
+      if (!who || !to) return reply.code(400).send({ error: "Who, and where to?" });
+      return crossing.leave({
+        ...{ who, to, from: said(body, "from"), state: said(body, "state") },
+        hasAgreed: (body as { hasAgreed?: unknown }).hasAgreed === true,
+      });
+    });
+    authed.get("/api/crossing/welcomed", async () => ({ worlds: await crossing.welcomed() }));
+    authed.post("/api/crossing/arrive", async ({ body }, reply) => {
+      const [from, state, pass] = [said(body, "from"), said(body, "state"), said(body, "pass")];
+      if (!from || !state || !pass) return reply.code(400).send({ error: "What pass?" });
+      return crossing.arrive({
+        ...{ from, state, pass },
+        ...{ password: said(body, "password"), invite: said(body, "invite") },
+      });
+    });
+    authed.post("/api/crossing/invited", async ({ body }) => ({
+      isInvited: await crossing.isInvited(said(body, "code") ?? ""),
+    }));
 
     // The game server asks this for the rooms people are in; a browser never does.
     const weatherAt = createTownWeather(db, game.places?.weather ?? {});

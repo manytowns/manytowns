@@ -57,7 +57,9 @@ export function goalIn(
   // From somewhere else in town: out of the door that leads to a room on the way.
   const boxes = here.length
     ? here
-    : exits.filter(({ to }) => spots.some((spot) => spot.room === mapPathOf(to)));
+    : exits.filter(
+        ({ to }) => to.startsWith("/") && spots.some((spot) => spot.room === mapPathOf(to)),
+      );
   return [...boxes].sort((a, b) => pxTo(a, at) - pxTo(b, at))[0];
 }
 

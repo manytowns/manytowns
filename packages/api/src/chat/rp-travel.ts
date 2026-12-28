@@ -61,6 +61,22 @@ export interface TownPlaces {
   places: TownPlace[];
 }
 
+/** A world on a site of its own, in the same setting (crossing/crossing.ts, OtherWorlds). */
+export interface OtherWorldRow {
+  address: string;
+  name: string;
+  runBy: string | null;
+  lock: "open" | "password" | "invited";
+  isOfficial: boolean;
+  isUp: boolean;
+  people: number | null;
+  canWalk: boolean;
+}
+export interface Beyond {
+  home: { address: string; name: string } | null;
+  worlds: OtherWorldRow[];
+}
+
 export const TRAVEL_CACHE_TTL_MS = 60_000;
 const RECENTS_KEY = "mt.travel.recents.v1";
 const MAX_RECENTS = 5;
@@ -314,6 +330,77 @@ function townSection({ town, places }: TownPlaces): HTMLElement | null {
   return section;
 }
 
+const LOCK_WORDS = { open: "", password: "Needs a password", invited: "By invitation" } as const;
+
+/** What is said of a world under its name. */
+export function aboutOtherWorld({ runBy, isUp, people, lock }: OtherWorldRow): string {
+  const there = people === null ? "" : people === 0 ? "nobody there now" : `${people} there now`;
+  return [runBy ? `Run by ${runBy}` : "", isUp ? there : "closed now", LOCK_WORDS[lock]]
+    .filter(Boolean)
+    .map((fact) => fact[0]!.toUpperCase() + fact.slice(1))
+    .join(" · ");
+}
+
+function worldRow(world: OtherWorldRow): HTMLElement {
+  const row = el("div", "rp-place");
+  const words = el("div");
+  words.append(el("b", "", world.name), el("p", "", aboutOtherWorld(world)));
+  row.append(words);
+  indexFor(row, [world.name, world.runBy ?? ""]);
+  if (!world.isUp) return row;
+  const go = el("button", "", world.canWalk ? "Go" : "Open");
+  go.type = "button";
+  go.setAttribute(
+    "aria-label",
+    world.canWalk ? `Go to ${world.name}` : `Open ${world.name} in a new tab`,
+  );
+  go.addEventListener("click", () => {
+    if (world.canWalk) wa()?.nav?.goToRoom?.(`${world.address}/`);
+    else wa()?.nav?.openTab?.(`${world.address}/`);
+  });
+  row.append(go);
+  return row;
+}
+
+/** The worlds beyond this one: the official ones, those that players host, or a guest's way home. */
+function beyondSections({ home, worlds }: Beyond): HTMLElement[] {
+  const section = (title: string, about: string, rows: HTMLElement[]) => {
+    const part = el("div", "rp-beyond");
+    part.dataset.travelGroup = "beyond";
+    part.append(el("h2", "", title));
+    if (about) part.append(el("p", "rp-dimmed", about));
+    part.append(...rows);
+    return part;
+  };
+  if (home) {
+    const row = el("div", "rp-place");
+    const words = el("div");
+    words.append(el("b", "", home.name), el("p", "", "Where you came from"));
+    const go = el("button", "", "Go home");
+    go.type = "button";
+    go.addEventListener("click", () => wa()?.nav?.goToRoom?.(`${home.address}/`));
+    row.append(words, go);
+    indexFor(row, [home.name]);
+    return [section("Your own world", "", [row])];
+  }
+  const official = worlds.filter(({ isOfficial }) => isOfficial);
+  const others = worlds.filter(({ isOfficial }) => !isOfficial);
+  return [
+    ...(official.length
+      ? [section("Other official worlds", "Each has accounts of its own.", official.map(worldRow))]
+      : []),
+    ...(others.length
+      ? [
+          section(
+            "Unofficial",
+            "Other players host these. What happens there doesn't count here.",
+            others.map(worldRow),
+          ),
+        ]
+      : []),
+  ];
+}
+
 function applyFilter(view: HTMLElement, query: string): void {
   let visible = 0;
   for (const item of Array.from(view.querySelectorAll<HTMLElement>("[data-travel-search]"))) {
@@ -342,7 +429,7 @@ function applyFilter(view: HTMLElement, query: string): void {
   }
 }
 
-function render(tree: TravelTree, here: TownPlaces): void {
+function render(tree: TravelTree, here: TownPlaces, beyond: Beyond): void {
   const view = document.getElementById("rp-travel-view");
   if (!view) return;
   view.textContent = "";
@@ -350,7 +437,7 @@ function render(tree: TravelTree, here: TownPlaces): void {
   const town = townSection(here);
   const rooms = destinationMap(tree).size;
   // A few places are read faster than searched.
-  if (rooms + (town ? here.places.length : 0) > FEW_PLACES) {
+  if (rooms + (town ? here.places.length : 0) + beyond.worlds.length > FEW_PLACES) {
     const filter = el("input", "rp-travel-filter");
     filter.type = "search";
     filter.placeholder = "Find a place";
@@ -361,6 +448,9 @@ function render(tree: TravelTree, here: TownPlaces): void {
   }
   const elsewhere = el("div");
   elsewhere.dataset.travelGroup = "elsewhere";
+  const others = beyondSections(beyond);
+  // A guest looks for the way home first, and it can be far from any door.
+  if (beyond.home) view.append(...others);
   if (town) view.append(town);
   view.append(elsewhere);
   if (town) elsewhere.append(el("h2", "", "Elsewhere"));
@@ -380,6 +470,8 @@ function render(tree: TravelTree, here: TownPlaces): void {
     sec.append(...tree.modules.map(roomRow));
     elsewhere.append(sec);
   }
+
+  if (!beyond.home) view.append(...others);
 
   const empty = el("div", "rp-tv-msg", "There is nowhere to go from here yet.");
   empty.id = "rp-travel-empty";
@@ -403,6 +495,17 @@ async function townPlaces(headers: Record<string, string>): Promise<TownPlaces> 
   }
 }
 
+/** And without these. */
+async function otherWorlds(headers: Record<string, string>): Promise<Beyond> {
+  const none: Beyond = { home: null, worlds: [] };
+  try {
+    const res = await fetch("/chat/other-worlds.json", { headers });
+    return res.ok ? ((await res.json()) as Beyond) : none;
+  } catch {
+    return none;
+  }
+}
+
 async function loadTree(): Promise<void> {
   const view = document.getElementById("rp-travel-view");
   if (!view) return;
@@ -412,9 +515,10 @@ async function loadTree(): Promise<void> {
   await ready;
   try {
     const headers: Record<string, string> = roomToken ? { "X-Room-Token": roomToken } : {};
-    const [res, places] = await Promise.all([
+    const [res, places, beyond] = await Promise.all([
       fetch(`/chat/travel.json?roomUrl=${encodeURIComponent(currentRoomId())}`, { headers }),
       townPlaces(headers),
+      otherWorlds(headers),
     ]);
     if (res.status === 401) {
       view.textContent = "";
@@ -422,7 +526,7 @@ async function loadTree(): Promise<void> {
       loadState = "idle"; // a later sign-in should let a re-open retry
       return;
     }
-    render((await res.json()) as TravelTree, places);
+    render((await res.json()) as TravelTree, places, beyond);
     lastLoadedAt = Date.now();
     loadState = "done"; // commit ONLY after a successful render
   } catch {

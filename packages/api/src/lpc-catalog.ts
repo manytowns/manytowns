@@ -101,7 +101,7 @@ export function validateAppearanceLayers(
   // Pass 1: resolve valid items + lock colors.
   const chosen: { stem: string; item: CatalogItem; color: string }[] = [];
   for (const { stem, color } of raw) {
-    const item = items[stem];
+    const item = Object.hasOwn(items, stem) ? items[stem] : undefined;
     if (!item) continue; // not a catalog def — the path-traversal guard
     if (
       policy &&

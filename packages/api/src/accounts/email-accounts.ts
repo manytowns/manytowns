@@ -34,9 +34,9 @@ interface SignInRules {
 }
 
 /** As the game opens, before it answers anything: one sign-in for each game, its own or this one. */
-export function assertOnlySignIn(game: SignInRules): void {
+export function assertOnlySignIn(game: SignInRules, setting = "EMAIL_ACCOUNTS"): void {
   if (game.hasOwnSignIn || game.outsideIdentity || game.outsideAccount) {
-    throw new Error("EMAIL_ACCOUNTS can't be on: this game signs people in itself");
+    throw new Error(`${setting} can't be on: this game signs people in itself`);
   }
 }
 

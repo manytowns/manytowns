@@ -6,7 +6,7 @@ import { eq, schema, type Db } from "@manytowns/db";
 import { NO_GAME_ROOMS, type GameRooms } from "@manytowns/wa-maps/src/game-rooms.ts";
 import { builtMapPath } from "@manytowns/wa-maps/src/plan/built-paths.ts";
 import type { MapPlan } from "@manytowns/wa-maps/src/plan/map-plan.ts";
-import { createAuthentikAdminClient } from "../authentik/admin-client.ts";
+import { npcAccounts } from "../authentik/npc-accounts.ts";
 import type { ApiConfig } from "../config.ts";
 import { findOrCreatePlayerByIdentifier } from "../identity.ts";
 import type { BuildTarget } from "../map-builder/build-map.ts";
@@ -68,8 +68,8 @@ export async function firstStart(asked: FirstStart): Promise<void> {
     say("Put the map pictures in place.");
   }
   const { props } = asked.inEveryRoom ?? NO_GAME_ROOMS;
-  if (props && (await installGameSheets(target, props.game, asked.fetchImpl))) {
-    say("Put the pictures of the game's own props in place.");
+  if (props && (await installGameSheets(target, props, asked.fetchImpl))) {
+    say("Put the pictures of the game's props in place.");
   }
   await buildTown(asked, staff.id, say);
   if (town.greeter) await addGreeter(asked, town.greeter, staff.id, say);
@@ -120,13 +120,7 @@ async function addGreeter(
     .limit(1);
   if (anybody) return say("Somebody is in town to talk to.");
 
-  const signIns =
-    authentik ??
-    (config.authentikAdmin &&
-      createAuthentikAdminClient({
-        apiUrl: config.authentikAdmin.apiUrl,
-        apiToken: config.authentikAdmin.token,
-      }));
+  const signIns = authentik ?? npcAccounts(config, db);
   const roomPath = `/~/${builtMapPath(slug)}`;
   const scenarios = createNpcScenarioAdminService(db);
   const scenario = await scenarios.createScenario({

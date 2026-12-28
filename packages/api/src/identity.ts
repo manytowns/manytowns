@@ -27,6 +27,18 @@ export interface Identity {
   authenticatedAt?: Date | null;
 }
 
+/**
+ * How somebody is known who came in with a pass from another world (crossing/guests.ts). The sign-in
+ * server never gives out a name like it.
+ */
+export const GUEST = "guest:";
+
+/** The world somebody is a guest from, or null for one of our own players. */
+export function homeOf(authentikSub: string): string | null {
+  if (!authentikSub.startsWith(GUEST)) return null;
+  return authentikSub.slice(GUEST.length, authentikSub.lastIndexOf(":"));
+}
+
 export class IdentityReconciliationError extends Error {
   constructor(message = "Trusted identity keys resolve to conflicting player rows") {
     super(message);
@@ -76,6 +88,7 @@ export function identityFromHeaders(
   const email = request.headers["x-authentik-email"];
   const username = request.headers["x-authentik-username"];
   if (typeof sub !== "string" || sub.trim().length === 0) return null;
+  if (sub.trim().startsWith(GUEST)) return null;
   return {
     sub: sub.trim(),
     email: typeof email === "string" ? normalizeEmail(email) : "",
@@ -668,7 +681,10 @@ export async function findOrCreatePlayerByIdentifier(
         authentikSub: normalizedIdentifier,
         email: normalizedIdentifier.includes("@") ? normalizedIdentifier : "",
         // Everybody in a room is told this id, and it never changes: it can't be an address.
-        ...(normalizedIdentifier.includes("@") && { gameUserUuid: randomUUID() }),
+        // Nor where a guest is from, with what they are known by there.
+        ...((normalizedIdentifier.includes("@") || normalizedIdentifier.startsWith(GUEST)) && {
+          gameUserUuid: randomUUID(),
+        }),
         displayName: normalizedIdentifier.split("@")[0] || "Somebody",
         ...platformAdminFlagsForEmail(normalizedIdentifier, options),
       })

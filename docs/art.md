@@ -166,6 +166,53 @@ export const game: Game = {
   run with `--game mytown`.
 - On a site that is running, new props wait on the staff page for props until somebody lets them in.
 
+## Props that a whole setting shares
+
+A setting can have props too, for every world that is played in it, official or not. They come between
+the engine's and the game's own: a world has all three. Nothing on a map that is already drawn changes when a setting's props
+are added.
+
+**If you run the setting**, keep them in a repository of their own. It is made like a game's: `props` and
+`assets` as above, in a folder with the setting's name, such as `old-mill`. To make the rest, put that folder in
+the engine's `games` and run `game:props old-mill`. Commit everything it writes, and give each version a git
+tag. That is all a world needs to fetch it.
+
+- **Only art that may be passed on.** Every world gets a copy. A world won't start with a setting that has a
+  folder with `"committable": false` in its catalog. Bought art stays in the game that bought it.
+- What gives light, moves or is a door is said in `props/pieces.json`, since a setting has no code. It has the
+  parts that `GamePieces` has (`packages/wa-maps/src/game-pieces.ts`), and you leave out those you don't need:
+
+  ```json
+  {
+    "schemaVersion": "game-prop-pieces@1",
+    "lights": { "MILL_LAMP": { "radius": 4, "drop": 1, "kind": "lamp" } },
+    "flicker": [{ "frames": ["MILL_PUMP_A", "MILL_PUMP_B"], "duration": 200 }]
+  }
+  ```
+
+  A game can have this file for its own props too, instead of `pieces` in its code.
+
+- Start the names of props, sheets, art folders and categories with something of your own. A world where the setting and the
+  game use one name twice doesn't start, and says which name it is.
+- Don't rename or take out a prop once worlds use it: it would be missing from their maps.
+
+**If you host a world**, a copy of Anytown needs two lines in `settings.json`, `setting` and `settingProps`. Its
+README has them. Any other game puts the repository's `props` and `map-sheets` in `games/old-mill`, beside its own folder,
+sets `SETTING_PROPS=old-mill` in `.env`, and says so where it reads its props. It needs none of its own for that:
+
+```ts
+const props = readGameProps("mytown", "old-mill");
+```
+
+A game with a Compose file of its own hands `SETTING_PROPS` to its image as `docker-compose.blank.yml` does. For a
+world release, `emit-entity-collection.py` and `evidence:v5b-h` take `--setting old-mill` after `--game mytown`.
+
+**To move a prop from a game to its setting**, move its whole sheet: its entries in `regions.json`, `approvals.json`
+and `catalog.json`, and its folder in `assets`. Keep the names of the sheet and its props, and change only `games/mytown` to `games/old-mill` in the paths.
+Nobody has to look at the things again for `approvals.json`, and the game's maps stay as they are. Take the sheet out
+of the game in the same step as you take the setting's new version. Then tick the props on the staff page for props and choose
+"approve the changed picture", because they come from another folder now.
+
 ## Ground of a game's own
 
 A game's pictures of ground are listed in `props/grounds.json` in its folder. The pictures are in its

@@ -42,7 +42,7 @@ import { parseNoise } from "../shared/sounds";
 import { type Doorway, inPixels } from "../world/doors";
 import { type Facing, facingOf } from "../world/facing";
 import { quicken, WALK } from "../world/pace";
-import { loadAgain, placeBefore } from "./again";
+import { loadAgain, placeBefore, rememberSpot } from "./again";
 import Anchor from "./anchor.ce";
 import { drawRoom, readRoom } from "./draw";
 import { hearingIn } from "./hearing";
@@ -86,7 +86,7 @@ import {
   whoIsAt,
 } from "./screen";
 import { seatsHere } from "./seats";
-import { settingsScreen } from "./settings";
+import { forGuest, settingsScreen } from "./settings";
 import { settle } from "./settle";
 import { type NamedBox, roomSounds } from "./sounds";
 import { stageVoice } from "./stage";
@@ -148,6 +148,8 @@ const TOUCH_STICK = {
 const CORRECTED_PX = 30;
 /** Whoever walks without a key held stands again this long after the last step, once they are still. */
 const STANDS_MS = 160;
+/** Longer than being put back takes. */
+const BACK_MS = 3000;
 /** An id nobody has, so that the view follows nobody. */
 const NOBODY = "-";
 
@@ -164,6 +166,8 @@ export interface Entrance {
   /** Where our own screens are. */
   pagesUrl: string;
   tags: string[];
+  /** From another world, without an account here. */
+  isGuest: boolean;
   token: string;
   iceServers: RTCIceServer[];
   voicePass?: VoicePass;
@@ -237,7 +241,7 @@ export async function askIn(room: string, ticket?: string): Promise<Entrance | u
   });
   const said = await answer.json();
   if (said.ticket) return said;
-  if (said.refused) throw new Refused(said.refused, said.title);
+  if (said.refused) throw new Refused(said.refused, said.title, said.isGuest);
   location.href =
     said.goTo ?? `/login-screen?playUri=${encodeURIComponent(new URL(room, location.href).href)}`;
   return undefined;
@@ -246,6 +250,7 @@ export class Refused extends Error {
   constructor(
     message: string,
     readonly title = "You can't go in",
+    readonly isGuest = false,
   ) {
     super(message);
   }
@@ -479,6 +484,7 @@ export async function play(
     },
     send: (message, data) => socket.emit(message, data),
     go,
+    leaveFor,
     places: () =>
       Object.fromEntries(people().map(([id, one]) => [id, toMiddle({ x: one.x(), y: one.y() })])),
     hideBodies: (ids) => moves.fight(ids),
@@ -590,6 +596,36 @@ export async function play(
       );
     }
   }
+  /** Through a door to another world, on a site of its own. */
+  async function leaveFor(to: string): Promise<void> {
+    if (isMoving) return;
+    isMoving = true;
+    const { room } = here.entrance;
+    try {
+      const answer = await fetch("/leave", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ to, ticket }),
+      });
+      const said = await answer.json();
+      if (said.refused) throw new Refused(said.refused, said.title);
+      legs.stop();
+      holdStill({ byDoor: true });
+      rememberSpot(room, stoodAt);
+      await curtain.close();
+      location.assign(said.go ?? `/login-screen?playUri=${encodeURIComponent(room)}`);
+    } catch (error) {
+      isMoving = false;
+      if (!(error instanceof Refused)) console.error(error);
+      scripts.screen.tell(
+        error instanceof Refused ? (error.title ?? "This way is shut") : "The door won't open",
+        error instanceof Refused ? error.message : "Something went wrong. Try again in a moment.",
+      );
+    }
+  }
+  // Back from there with the browser's own button: some browsers show the page as it was left.
+  addEventListener("pageshow", ({ persisted }) => persisted && location.reload());
+
   // The server stops people at shut doors. Knowing where, our own steps stop there at once.
   socket.on("doors", (shut: Box[]) => {
     shutDoors = shut;
@@ -678,7 +714,11 @@ export async function play(
       const { x, y } = toMiddle(before);
       const isSolid = here.gridWith([])[Math.floor(y / TILE)]?.[Math.floor(x / TILE)];
       // Something may stand there since the map changed: then they stay at the way in.
-      if (!isSolid) put(before);
+      if (isSolid) return;
+      put(before);
+      // They left by that door: finding themselves in it again is not going through it.
+      const door = here.exits.find((exit) => standsIn(before, exit));
+      if (door) backIn = { to: door.to, until: Date.now() + BACK_MS };
     },
   );
   const middle = () => {
@@ -773,6 +813,7 @@ export async function play(
     () => camera.again(),
     () => here.entrance.pagesUrl,
   );
+  if (first.isGuest) forGuest();
   const editor = propEditor({ me: middle, changed: () => socket.emit("props") });
   const homes = homesHere({
     feet: () => (isInside ? feet() : undefined),
@@ -952,6 +993,8 @@ export async function play(
 
   // A door opens when somebody steps into it, not when they arrive standing in one.
   let standingIn: string | undefined;
+  /** The door they are being put back in, until they stand there. */
+  let backIn: { to: string; until: number } | undefined;
   const watchDoors = () => {
     requestAnimationFrame(watchDoors);
     const at = isInside && !isMoving && feet();
@@ -1015,9 +1058,11 @@ export async function play(
     const door =
       here.exits.find((exit) => standsIn(at, exit) && (!exit.isFront || faces === Direction.Up))
         ?.to ?? "";
+    if (backIn && backIn.to !== door && Date.now() < backIn.until) return;
+    backIn = undefined;
     const before = standingIn;
     standingIn = door;
-    if (door && before === "" && !held.byDragger) void go(door);
+    if (door && before === "" && !held.byDragger) void (door.startsWith("/") ? go : leaveFor)(door);
   };
   watchDoors();
   setInterval(lookAround, 100);

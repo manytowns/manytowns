@@ -114,6 +114,19 @@ test("a door leads to an address on this site", () => {
   );
 });
 
+test("a door to another world keeps its whole address, and our own address never counts as one", () => {
+  const to = (url: string, room: string) => {
+    const box = { x: 1, y: 2, width: 3, height: 4 };
+    const door = { ...box, id: "d", name: "door", properties: [{ type: "exit", url }] };
+    return exitsOf(wam({ areas: [door] }), room)[0]!.to;
+  };
+  const room = "https://play.town.example/~/maps/town.wam";
+  assert.equal(to("https://play.farm.example/", room), "https://play.farm.example/");
+  assert.equal(to("https://play.farm.example/", "/~/maps/town.wam"), "https://play.farm.example/");
+  assert.equal(to("hall.wam", room), "/~/maps/hall.wam");
+  assert.equal(to("https://play.town.example/~/maps/hall.wam", room), "/~/maps/hall.wam");
+});
+
 test("a front door is solid, and whoever walks up against it stands at it", () => {
   const front = [2, 2, 2, 0, 2, 0, 2, 0, 0, 0, 0, 0];
   const room = map([{ type: "tilelayer", name: "structures", data: front }]);

@@ -7,9 +7,11 @@ const read = (path: string) => readFileSync(new URL(`../../../${path}`, import.m
 const config = { brandName: "The Old Mill", playUrl: "https://play.mill.example/" };
 
 describe("/world.json", () => {
-  it("tells anybody the world's name, setting, address and engine, and no more", async () => {
+  it("tells anybody the world's name, setting, address, engine and key, and no more", async () => {
     const app = Fastify();
-    registerWorldRoute(app, { ...config, setting: "mill-valley" });
+    registerWorldRoute(app, { ...config, setting: "mill-valley" }, async () => ({
+      ...{ key: "a-key", isListed: false, lock: "open", welcomesOfficial: false, people: 3 },
+    }));
     const answer = await app.inject({ method: "GET", url: "/world.json" });
     expect(answer.statusCode).toBe(200);
     expect(answer.json()).toEqual({
@@ -18,6 +20,12 @@ describe("/world.json", () => {
       setting: "mill-valley",
       address: "https://play.mill.example",
       engine: expect.stringMatching(/^\d+\.\d+\.\d+$/u),
+      key: "a-key",
+      runBy: null,
+      isListed: false,
+      lock: "open",
+      welcomesOfficial: false,
+      people: 3,
     });
     await app.close();
   });
@@ -42,5 +50,10 @@ describe("/world.json", () => {
       .split("\n")
       .find((line) => line.includes("routers.world-page.rule"));
     expect(rule).toContain("Host(`${PLAY_DOMAIN}`) && Path(`/world.json`) && Method(`GET`)");
+  });
+
+  it("says who runs it in one plain line", () => {
+    const worldLists = { runBy: " Ada\n& Bo " };
+    expect(worldPage({ ...config, worldLists }).runBy).toBe("Ada & Bo");
   });
 });

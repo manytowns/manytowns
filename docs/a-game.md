@@ -69,11 +69,41 @@ Every world answers at `/world.json` on its `play.` address, to anybody who asks
   "name": "The Mill at Night",
   "setting": "old-mill",
   "address": "https://play.mill.example",
-  "engine": "1.2.3"
+  "engine": "1.2.3",
+  "key": "MCowBQYDK2VwAyEA...",
+  "runBy": "The mill crew",
+  "isListed": false,
+  "lock": "open",
+  "welcomesOfficial": false,
+  "people": 3
 }
 ```
 
-All of that is the world's own word. It can't say there that it is an official one.
+`isListed` is true once whoever runs it made it public, on a staff page. All of that is the world's own word. It can't say there that it is an official one. `key` is what the passes it
+gives its players are checked with. The other half is in its database, so keep that when you move the world.
+
+`worldLists` in `site` says how your world is found, and all of it may be left out:
+
+| Name          | What it says                                                             |
+| ------------- | ------------------------------------------------------------------------ |
+| `runBy`       | Who runs this world, as players of other worlds read it                  |
+| `keepsList`   | `true` in the one world that keeps the list for its setting              |
+| `settingHome` | The address of that world, for a setting that isn't in the directory     |
+| `directory`   | Whose directory of settings to ask. Without it, the one at manytowns.com |
+
+[running.md](running.md#being-found) says what is sent, and how staff mark official worlds.
+
+## Doors to other worlds
+
+Staff can open a way to a world that somebody else hosts: [running.md](running.md#other-worlds). A player takes
+their character's name and look there, and nothing else: no sheet, no things, no email address.
+
+Your game can hold somebody back, such as in a fight. `rooms.whyNotLeave` in your `Game` gets the player and
+the other world's address and name. It answers with why not, in words for the player, or with `null`. It is asked at
+the door, and once more on the way.
+
+A guest from another world is a player without a sheet. Your game can tell them by `authentikSub`, which starts
+with `guest:`. Don't count what they do or give them what is meant for your own players.
 
 ## Several packages
 
@@ -116,6 +146,7 @@ the database's owner. The server can't make a table itself.
 ## Things on the map
 
 A game can bring props of its own, with its own art: [art.md](art.md#props-of-a-games-own).
+A setting can bring some for all its worlds: [art.md](art.md#props-that-a-whole-setting-shares).
 
 ## Services, settings and sign-in of its own
 

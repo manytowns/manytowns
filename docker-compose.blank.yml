@@ -18,6 +18,7 @@ x-build: &build
   build:
     args:
       GAME: ${GAME:?run setup.sh in the game's folder}
+      SETTING_PROPS: ${SETTING_PROPS:-}
       THEME: games/${GAME:?run setup.sh in the game's folder}/theme
 
 services:

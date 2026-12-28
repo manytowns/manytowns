@@ -17,7 +17,7 @@ import type { Db } from "@manytowns/db";
 import type { GameProps } from "@manytowns/wa-maps/src/game-props.ts";
 import type { FastifyInstance, FastifyRequest } from "fastify";
 import type { PropPresentationTaxonomy } from "../asset-registry/prop-taxonomy.ts";
-import type { ApiConfig } from "../config.ts";
+import type { ApiConfig, WorldLists } from "../config.ts";
 import type { MeetingLists } from "../game-host.ts";
 import type { GameFeedbacks } from "../game-feedback.ts";
 import type { GuideCalls } from "../guide-calls.ts";
@@ -102,8 +102,10 @@ export interface Game<Config extends ApiConfig = ApiConfig> {
      * other (routes/world.ts). Default: a world by itself.
      */
     setting?: string;
+    /** How it finds other worlds and is found. Default: it reports in, and can be found. */
+    worldLists?: WorldLists;
   };
-  /** Props of its own, as readGameProps (packages/wa-maps/src/read-game-props.ts) reads them. */
+  /** Props of its own and of its setting, as readGameProps (packages/wa-maps/src/read-game-props.ts) reads them. */
   props?: GameProps;
   /** An address as it may be written to the log, when the game has addresses with a key in them. */
   hideInLog?(url: string): string;

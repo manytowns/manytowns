@@ -69,15 +69,21 @@ const entry = {
 export class PropGame {
   readonly folder: string;
   readonly path: string;
-  constructor(readonly game: string) {
+  /** With another word than "mill", nothing in it has the same name, and it has no bought art. */
+  constructor(
+    readonly game: string,
+    private readonly word = "mill",
+  ) {
     this.folder = `games/${game}`;
     this.path = join(REPO_ROOT, this.folder);
     this.remove();
-    this.write("assets/mill-art/raw/mill.png", picture(192, 96, Object.values(MILL_PROPS)));
-    this.write("assets/shop-art/raw/statue.png", picture(32, 64, Object.values(BOUGHT_PROPS)));
-    this.write("assets/mill-art/CREDITS.txt", "Drawn by the mill's painter.\n");
-    this.write("assets/shop-art/LICENSE.txt", "Not to be passed on.\n");
-    this.json("props/catalog.json", {
+    const isMill = word === "mill";
+    this.write(`assets/${word}-art/raw/${word}.png`, picture(192, 96, Object.values(MILL_PROPS)));
+    if (isMill)
+      this.write("assets/shop-art/raw/statue.png", picture(32, 64, Object.values(BOUGHT_PROPS)));
+    this.write(`assets/${word}-art/CREDITS.txt`, "Drawn by the mill's painter.\n");
+    if (isMill) this.write("assets/shop-art/LICENSE.txt", "Not to be passed on.\n");
+    this.named("props/catalog.json", {
       schemaVersion: "game-prop-catalog@1",
       entries: [
         {
@@ -92,7 +98,7 @@ export class PropGame {
           authors: ["The mill's painter"],
           creditsFile: "CREDITS.txt",
         },
-        {
+        isMill && {
           ...entry,
           folder: "shop-art",
           title: "Bought statues",
@@ -104,18 +110,28 @@ export class PropGame {
           authors: ["A made-up shop"],
           creditsFile: "LICENSE.txt",
         },
-      ],
+      ].filter(Boolean),
     });
-    this.json("props/regions.json", {
+    this.named("props/regions.json", {
       schemaVersion: "authored-prop-regions@1",
       categories: [
         { id: "mt-millworks", label: "The mill", description: "What a mill is made of." },
       ],
       sources: [
         this.source("authored-mill", "mill-art", "raw/mill.png", MILL_PROPS),
-        this.source("authored-statues", "shop-art", "raw/statue.png", BOUGHT_PROPS),
-      ],
+        isMill && this.source("authored-statues", "shop-art", "raw/statue.png", BOUGHT_PROPS),
+      ].filter(Boolean),
     });
+  }
+
+  /** The mill's list, by this one's own word. */
+  private named(file: string, content: unknown): void {
+    const word = this.word;
+    const text = JSON.stringify(content)
+      .replaceAll(this.folder, "\0")
+      .replace(/mill/giu, (as) => (as === "MILL" ? word.toUpperCase() : word))
+      .replaceAll("\0", this.folder);
+    this.json(file, JSON.parse(text));
   }
 
   private source(key: string, folder: string, image: string, prefabs: Record<string, Region>) {

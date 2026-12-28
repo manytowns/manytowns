@@ -40,6 +40,8 @@ export interface World {
   leadsTo(): string | null;
   send(message: string, data: unknown): void;
   go(url: string): Promise<void>;
+  /** To another world, on a site of its own. */
+  leaveFor(url: string): Promise<void>;
   places(): Record<string, Point>;
   /** Leaves out the bodies of these: a page draws them itself. */
   hideBodies(ids: string[]): void;
@@ -269,7 +271,8 @@ export function startScripts(world: World) {
           act: () => fire(`action:${id}:${label}`, at, [from]),
         })),
       ),
-    goToRoom: (_from, url: string) => world.go(url),
+    goToRoom: (_from, url: string) =>
+      new URL(url, location.href).origin === location.origin ? world.go(url) : world.leaveFor(url),
     goToPage: (_from, url: string) => {
       if (/^https?:$/u.test(new URL(url, location.href).protocol)) location.href = url;
     },
