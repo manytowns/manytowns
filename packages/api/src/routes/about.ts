@@ -1,8 +1,9 @@
 /**
- * What Manytowns is, the first steps in a town, and which things come with it and which ones a
- * setting adds: /about on the game's own address, for anybody. It is also the front page for whoever
- * isn't signed in (rpgjs/src/entries/node.ts). A game asks for it with `site.hasAboutPage`. Which settings there are is on a page of its own (world-lists.ts), so that this
- * one stays as it is when one is added.
+ * What Manytowns is: a scene in a town, what comes with it, the first steps, what a setting adds, and
+ * how to run a town of your own. It is /about on the game's own address, for anybody. It is also the front page for whoever
+ * isn't signed in (rpgjs/src/entries/node.ts). A game asks for it with
+ * `site.hasAboutPage`. Which settings there are is on a page of its own (world-lists.ts), so that this one
+ * stays as it is when one is added.
  *
  * Its pictures are in packages/theme/manytowns/about. When the engine gains something players can do,
  * it gets its line in MANYTOWNS_HAS.
@@ -34,6 +35,20 @@ const picture = (file: string, alt: string, width: number, height: number): Pict
   width,
   height,
 });
+
+/**
+ * What is said in the scene at the fire, over evening.webp. It ends where the reader would speak. `at` is
+ * where in that picture somebody stands (STYLE), and `side` is where their words go on a computer.
+ */
+const SCENE: readonly { at: string; side: "left" | "right"; who: string; says: string }[] = [
+  { at: "otis", side: "left", who: "Otis", says: "The mill light was on again." },
+  { at: "robin", side: "right", who: "Robin", says: "Nobody has lived there for years." },
+  { at: "sami", side: "left", who: "Sami", says: "And that door is always locked." },
+  { at: "marta", side: "right", who: "Old Marta", says: "Then somebody here has the key." },
+];
+
+/** The blank game, made to be copied. Its README has the steps. */
+const RUN_YOUR_OWN = "https://github.com/manytowns/anytown";
 
 const STEPS: readonly Step[] = [
   {
@@ -71,8 +86,10 @@ interface Feature {
   about: string;
   picture?: Picture;
   /** How wide its picture is on a computer. Three small ones, or two halves, fill a row. */
-  size?: "half" | "third" | "wide" | "beside";
+  size?: "half" | "third" | "wide";
 }
+
+const BUILDER = picture("builder.webp", "A town in the map builder, seen from above", 632, 395);
 
 /** What the engine brings, by what a player would look for. The ones with a picture come first. */
 const MANYTOWNS_HAS: readonly Feature[] = [
@@ -118,13 +135,6 @@ const MANYTOWNS_HAS: readonly Feature[] = [
     size: "third",
   },
   {
-    name: "Build the town",
-    about: `Staff draw the map in the browser: ground, buildings, doors, lights and who lives there. They also
-      have tools for looking after players and answering reports.`,
-    picture: picture("builder.webp", "A town in the map builder, seen from above", 632, 395),
-    size: "beside",
-  },
-  {
     name: "Voice and cameras",
     about: "Louder the closer you are, and muffled through walls.",
   },
@@ -153,8 +163,9 @@ const A_SETTING_ADDS: readonly [what: string, without: string, within: string][]
   ["Evenings", "Whoever is around.", "Events to sign up for."],
 ];
 
+/** Where Help and the page for a new character lead: to the first steps. */
 export const aboutUrl = ({ playUrl }: Pick<ApiConfig, "playUrl">): string =>
-  new URL("/about", playUrl).href;
+  new URL("/about#steps", playUrl).href;
 
 const STYLE = `<style>
   .top h1{max-width:24rem;font-size:3.1rem;line-height:.95}
@@ -177,9 +188,8 @@ const STYLE = `<style>
   .has h3,.also h3{font:400 1.45rem/1.1 var(--font-display);margin:.8rem 0 .25rem}
   .has .half{grid-column:span 3}
   .has .third{grid-column:span 2}
-  .has .wide,.has .beside{grid-column:1/-1}
+  .has .wide{grid-column:1/-1}
   .has .half img,.has .third img{aspect-ratio:8/5;object-fit:cover}
-  .has .beside{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:2rem;align-items:center}
   .also{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem 2.5rem;margin-top:2rem;padding-top:.75rem!important;border-top:1px solid var(--do-line)}
   .sheet{background:#ead4b0;color:#30232c;border-radius:4px;padding:1.75rem 2rem;box-shadow:0 0 0 1px #30232c,inset 0 0 0 4px #ead4b0,inset 0 0 0 5px #a8875c}
   .sheet table{width:100%;border-collapse:collapse;table-layout:fixed}
@@ -189,19 +199,79 @@ const STYLE = `<style>
   .sheet thead td{width:24%}
   .sheet thead th:last-child{width:43%}
   .sheet tbody tr:last-child>*{border-bottom:0}
+  .top{margin-bottom:0;min-height:min(33rem,74vh);padding-bottom:2.2rem}
+  .top .actions,.night .actions{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center}
+  .second{padding:.7rem 1.3rem;font-size:1.05rem;color:var(--do-ink);background:color-mix(in srgb,var(--do-bg) 70%,transparent)}
+  .top .facts{max-width:none;color:var(--do-dim-strong);font-size:.95rem}
+  .scene{margin:0 calc(50% - 50vw) 4rem!important;overflow:hidden;view-timeline:--scene}
+  .stage{position:relative;width:min(100%,1440px);margin:0 auto;aspect-ratio:1120/460;
+    background:linear-gradient(180deg,var(--do-bg),transparent 12%,transparent 82%,var(--do-bg)),url("${THEME_URL}/about/evening.webp") 0 0/100% 100%}
+  @media(min-width:1441px){.stage{mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}}
+  .say{position:absolute;margin:0;max-width:15rem;padding:.5rem .8rem;background:#ead4ad;color:#1f1b2c;border:2px solid #1f1b2c;border-radius:8px;line-height:1.35}
+  .say::after{content:"";position:absolute;top:50%;width:10px;height:10px;background:inherit;border:solid #1f1b2c;border-width:2px 2px 0 0}
+  .say.left{transform:translate(-100%,-50%)}
+  .say.right{transform:translate(0,-50%)}
+  .say.left::after{right:-7px;transform:translateY(-50%) rotate(45deg)}
+  .say.right::after{left:-7px;transform:translateY(-50%) rotate(225deg)}
+  .say span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .otis{left:46.6%;top:40%}
+  .robin{left:65.8%;top:30%}
+  .sami{left:42.4%;top:71%}
+  .marta{left:65.4%;top:72%}
+  .you{position:absolute;left:51.35%;top:8.8%;transform:translate(-50%,-50%);padding:.12rem .7rem;border-radius:4px;background:var(--do-amber);color:var(--do-on-amber);font-weight:700}
+  .turn{display:grid;justify-items:center;gap:1rem;padding:.5rem 1rem 0;text-align:center}
+  .turn h2{font-size:2.6rem;margin:0}
+  .turn a{display:flex;align-items:center;gap:1rem;width:min(34rem,100%);padding:.5rem .5rem .5rem 1.1rem;background:var(--do-panel);
+    border:2px solid var(--do-amber);border-radius:8px;text-decoration:none;color:var(--do-dim-panel);font-size:1.1rem;text-align:left}
+  .turn a span{flex:1;padding-left:.4rem;border-left:2px solid var(--do-amber)}
+  .turn a b{padding:.55rem 1.2rem;border-radius:5px;background:var(--do-amber);color:var(--do-on-amber)}
+  .turn a:hover b{background:var(--do-amber-hover)}
+  /* They speak one after another as the page is scrolled. Where a browser can't do that, all of it is there. */
+  @supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){
+    .say{animation:say linear both;animation-timeline:--scene;animation-range:entry 30% entry 36%}
+    .robin{animation-range:entry 46% entry 52%}
+    .sami{animation-range:entry 62% entry 68%}
+    .marta{animation-range:entry 78% entry 84%}
+  }}
+  @keyframes say{from{opacity:0}}
+  .own{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:2.5rem;align-items:center}
+  .own p{margin-bottom:1rem}
   .night{position:relative;margin:4.5rem calc(50% - 50vw) 0!important;display:grid;justify-items:center;gap:1.25rem;text-align:center}
-  .night::after{content:"";width:100%;height:max(460px,41vw);background:linear-gradient(180deg,var(--do-bg),transparent 22%,transparent 80%,var(--do-bg)),
-    url("${THEME_URL}/about/evening.webp") 56% 0/cover}
+  .night .actions{justify-content:center}
+  .night::after{content:"";width:100%;height:max(460px,41vw);background:linear-gradient(180deg,var(--do-bg),transparent 25%,transparent 75%,var(--do-bg)),
+    url("${THEME_URL}/sign-in.webp") 50% 100%/cover;image-rendering:pixelated}
   .night h2{font-size:2.6rem;margin:0}
+  @media(max-width:800px){
+    .stage{left:50%;width:1072px;margin:0 0 0 -589px}
+    .say{width:max-content;max-width:8.4rem;padding:.35rem .6rem;font-size:.92rem;line-height:1.25}
+    .say.left,.say.right{transform:translate(-50%,-100%)}
+    .say.left::after,.say.right::after{inset:auto auto -7px 50%;transform:translateX(-50%) rotate(135deg)}
+    .otis{left:43.7%;top:27%;width:7.8rem}
+    .say.otis::after{left:92%}
+    .robin{left:62.3%;top:16.5%}
+    .sami{left:44.6%;top:58%}
+    .marta{left:62.6%;top:58%}
+  }
+  @media(max-width:380px){
+    .stage{width:880px;margin-left:-483px}
+    .say{max-width:7.2rem;font-size:.8rem}
+    .otis{width:6.5rem}
+    .you{padding:.1rem .4rem;font-size:.8rem}
+  }
   @media(max-width:600px){
-    .top h1{font-size:2.8rem}
+    .top{min-height:0;padding-bottom:1.25rem}
+    .top::before,.top::after{height:17rem}
+    .top .login-logo{margin-top:7rem;width:200px}
+    .top h1{font-size:2.6rem}
+    .top .btn{width:100%;text-align:center}
+    .turn h2{font-size:2.1rem}
     .steps{gap:3rem}
     .steps li,.steps li:nth-child(even){grid-template-columns:minmax(0,1fr);gap:1rem}
     .steps li>div,.steps li:nth-child(even)>div{order:2;display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 1rem}
     .steps li+li::before{top:-2.6rem;height:2.2rem}
     .steps b{grid-row:span 2;margin:0}
     .has .half,.has .third{grid-column:1/-1}
-    .has .beside,.also{grid-template-columns:minmax(0,1fr);gap:0}
+    .also,.own{grid-template-columns:minmax(0,1fr);gap:1rem 0}
     .sheet{padding:1rem 1.25rem}
     .sheet thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
     .sheet tr{display:block;padding:.8rem 0;border-bottom:1px solid #bd9d70}
@@ -233,17 +303,30 @@ const compared = `<div class="sheet"><table>
       `<tr><th scope="row">${esc(what)}</th><td data-in="${ANY_TOWN}">${esc(without)}</td><td data-in="${IN_A_SETTING}">${esc(within)}</td></tr>`,
   ).join("")}</tbody></table></div>`;
 
-export function registerAboutRoute(app: FastifyInstance, config: ApiConfig): void {
-  // Whoever is signed in already goes straight through it into the town.
-  const enter = `<div class="actions"><a class="btn btn-primary enter" href="/login-screen">${
-    config.emailAccounts ? "Log in or sign up" : "Log in to play"
-  }</a></div>`;
+const says = ({ at, side, who, says: words }: (typeof SCENE)[number]): string =>
+  `<p class="say ${at} ${side}"><span>${esc(who)}: </span>${esc(words)}</p>`;
+
+export function registerAboutRoute(
+  app: FastifyInstance,
+  config: ApiConfig,
+  /** `canTry`: people may come in without an account (game/visitors.ts). */
+  { canTry = false }: { canTry?: boolean } = {},
+): void {
+  // Whoever is signed in already goes straight through the log-in into the town.
+  const logIn = config.emailAccounts ? "Log in or sign up" : "Log in to play";
+  const enter = `<div class="actions">${
+    canTry
+      ? `<a class="btn btn-primary enter" href="/try">Try it without an account</a><a class="btn second" href="/login-screen">${logIn}</a>`
+      : `<a class="btn btn-primary enter" href="/login-screen">${logIn}</a>`
+  }</div>`;
+  const facts = `<p class="facts">${config.isFree ? "Free to play. " : ""}For adults, 18 and over. Nothing to install.</p>`;
   const body = `${STYLE}
-    <section id="steps"><h2>Your first evening</h2>
-      <ol class="steps">${STEPS.map(step).join("")}</ol></section>
-    ${SEAM}
-    <section id="comes-with-manytowns"><h2>What every town has</h2>
-      <p>All of this comes with Manytowns, whichever town you walk into.</p>
+    <section class="scene" aria-label="An evening at the fire">
+      <div class="stage">${SCENE.map(says).join("")}<span class="you" aria-hidden="true">You</span></div>
+      <div class="turn"><h2>The key is in your pocket.</h2>
+        <a href="${canTry ? "/try" : "/login-screen"}"><span>What do you say?</span><b>Walk in</b></a></div></section>
+    <section id="comes-with-manytowns"><h2>What you can get up to</h2>
+      <p>All of it works in every town.</p>
       <ul class="has">${MANYTOWNS_HAS.filter((one) => one.picture)
         .map(feature)
         .join("")}</ul>
@@ -251,10 +334,20 @@ export function registerAboutRoute(app: FastifyInstance, config: ApiConfig): voi
         .map(feature)
         .join("")}</ul></section>
     ${SEAM}
-    <section id="a-setting-adds"><h2>What a setting adds</h2>
+    <section id="steps"><h2>Your first evening</h2>
+      <ol class="steps">${STEPS.map(step).join("")}</ol></section>
+    ${SEAM}
+    <section id="a-setting-adds"><h2>Some towns have a world and rules</h2>
       <p>A town works fine with nothing but people in it. Some are also part of a setting, a game with a world and
         rules of its own.${hasSettingsPage(config) ? ` <a href="/settings">See the supported settings</a>.` : ""}</p>
       ${compared}</section>
+    ${SEAM}
+    <section id="run-your-own" class="own">${show(BUILDER)}
+      <div><h2>Have a game of your own?</h2>
+        <p>Give your players somewhere to meet between events. Draw the town in your browser, play its people yourself,
+          and add your own rules, sheets and look.</p>
+        <p>Manytowns is free to run for your own players. You need a server, and somebody who is at home with one.</p>
+        <a class="btn second" href="${RUN_YOUR_OWN}">Run your own town</a></div></section>
     <section class="night"><h2>The fire is lit.</h2>${enter}</section>`;
 
   app.get("/about", async (_request, reply) =>
@@ -262,10 +355,13 @@ export function registerAboutRoute(app: FastifyInstance, config: ApiConfig): voi
       path: "/about",
       title: "About Manytowns",
       headline: "Be somebody else for an evening",
-      lead: `Manytowns are small pixel towns where people meet and play characters. Walk up to somebody, say
-        something, and see where the evening goes. It all happens in your browser.`,
-      actions: enter,
+      lead: "Small pixel towns where people meet and play characters, right in your browser.",
+      actions: enter + facts,
       body,
+      linkPicture: {
+        file: "about/link.png",
+        alt: "People talking round a campfire in a small pixel town",
+      },
       cache: "public, max-age=300",
     }),
   );

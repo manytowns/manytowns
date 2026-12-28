@@ -39,6 +39,8 @@ export interface ApiConfig {
   worldLists?: WorldLists;
   /** The page about Manytowns and the first steps in it (routes/about.ts). */
   hasAboutPage?: boolean;
+  /** That page says that playing is free. */
+  isFree?: boolean;
   /** Small header tagline shown in the player-facing character UI. */
   brandTagline: string;
   /** A small "Powered by Manytowns" under the game's own logo, where people log in. */

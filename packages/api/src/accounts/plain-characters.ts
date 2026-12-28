@@ -112,7 +112,7 @@ export function registerPlainCharacterRoutes(
   app.get("/characters/new", async (request, reply) => {
     const player = await findOrCreatePlayer(db, request.identity!, config);
     const steps = config.hasAboutPage
-      ? `<p style="margin-bottom:1rem"><a href="${esc(aboutUrl(config))}#steps">New here? See the first steps</a></p>`
+      ? `<p style="margin-bottom:1rem"><a href="${esc(aboutUrl(config))}">New here? See the first steps</a></p>`
       : "";
     return send(reply, "New character", steps + newForm(), tools(player));
   });

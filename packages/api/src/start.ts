@@ -7,11 +7,11 @@ import type { Game } from "./game/game.ts";
 export function configFor({ site }: Pick<Game, "site">): ApiConfig {
   const config = loadConfig();
   if (!site) return config;
-  const { name, tagline, setting, worldLists, hasAboutPage } = site;
+  const { name, tagline, setting, worldLists, hasAboutPage, isFree } = site;
   return {
     ...config,
     ...{ brandName: name, worldName: name, brandTagline: tagline },
-    ...{ setting, worldLists, hasAboutPage },
+    ...{ setting, worldLists, hasAboutPage, isFree },
   };
 }
 

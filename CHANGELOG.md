@@ -2,6 +2,22 @@
 
 What changed for people who play or run a game, newest first.
 
+## [Unreleased] (follows 0.1.11)
+
+### Added
+
+- A link to the page about Manytowns shows a picture and a sentence where it is shared, such as in a chat. Links to
+  Supported settings and to the list of towns show their title and a sentence.
+- `isFree: true` in a game's `site` puts "Free to play" on the page about Manytowns.
+
+### Changed
+
+- **The page about Manytowns** (`hasAboutPage`) opens with people talking at a fire, and then it is the reader's turn.
+  It says that players are 18 or older and that there is nothing to install. The first steps come after what there is
+  to do, and a new part tells people who run a game how to run a town of their own. Where people can try the game
+  without an account, that is the main button.
+- No game has to change anything.
+
 ## [0.1.11] - 2026-12-28
 
 ### Added
