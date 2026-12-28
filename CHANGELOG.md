@@ -13,10 +13,10 @@ What changed for people who play or run a game, newest first.
 - **A game can make another story of it.** Its look can rename werewolf, its roles and both sides, put what is said in
   other words, and bring a picture for each role. See "The game tables" in `packages/theme/README.md`.
 
-### For whoever runs a game
+### Changed
 
-- A game that keeps its own copy of `infra/authentik/blueprints/app-forward-auth.yaml` adds `whisper` to the line for
-  `/chat/game-table`. Without it two wolves can't write to each other.
+- **What a game must change**: one with its own copy of `infra/authentik/blueprints/app-forward-auth.yaml` adds
+  `whisper` to the line for `/chat/game-table`. Without it two wolves can't write to each other.
 
 ## [0.1.12] - 2026-12-28
 
