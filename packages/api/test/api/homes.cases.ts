@@ -4,10 +4,12 @@ import { and, eq, isNull, schema } from "@manytowns/db";
 import Fastify from "fastify";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import type { HomePanel } from "../../src/chat/rp-home.ts";
-import { createDoorService } from "../../src/doors.ts";
+import type { BuiltDoor } from "@manytowns/wa-maps/src/plan/built-doors.ts";
+import { answerKnock, createDoorService, hasDoorPass, knocksAt } from "../../src/doors.ts";
 import { readHomeChanges, type Place } from "../../src/homes.ts";
 import { createPlotClaimLifecycleService } from "../../src/plot-claim-lifecycle.ts";
 import { createRoomProps } from "../../src/room-props.ts";
+import { recordMapDoors } from "../../src/routes/manager/map-doors.ts";
 import { registerHomeRoutes } from "../../src/routes/homes.ts";
 import { config, db, PLAY } from "../support/api-harness.ts";
 import { mapStorage } from "../support/map-storage.ts";
@@ -85,14 +87,16 @@ export function registerHomeCases() {
       );
       const app = Fastify();
       let who: Person;
+      let room = ROOM;
       registerHomeRoutes(app, config, db, {
-        resolveSession: async () => ({ player: who.player, roomId: ROOM, roomUrl: ROOM_URL }),
+        resolveSession: async () => ({ player: who.player, roomId: room, roomUrl: ROOM_URL }),
         plotClaims: createPlotClaimLifecycleService(db, config, { fetchImpl: storage.fetchImpl }),
         fetchImpl: storage.fetchImpl,
       });
       const idOf = (name: string) => areas.find((area) => area.name === name)!.id;
-      const ask = async (as: Person, url: string, payload?: object) => {
+      const ask = async (as: Person, url: string, payload?: object, from = ROOM) => {
         who = as;
+        room = from;
         return app.inject({ method: payload ? "POST" : "GET", url, ...(payload && { payload }) });
       };
       return {
@@ -236,6 +240,181 @@ export function registerHomeCases() {
       expect((await service.open(ben.player, door, { inside: true })).state).toBe("open");
       const { keys } = (await world.panel(ana, "cottage")).json<HomePanel>();
       expect(keys).toEqual({ door: door.id, holders: ["Ben"] });
+    });
+
+    describe("a home that is a room of its own", () => {
+      const TOWN = "maps/homes/town.wam";
+      const inTown = async (values: Partial<typeof schema.doors.$inferInsert> = {}) => {
+        const [door] = await db
+          .insert(schema.doors)
+          .values({
+            ...{ name: "The hut", roomPath: TOWN, areaName: "The hut", targetPath: ROOM },
+            ...{ unlocked: true, ...values },
+          })
+          .returning();
+        return door!;
+      };
+      const theDoor = async (id: string) =>
+        (await db.query.doors.findFirst({ where: eq(schema.doors.id, id) }))!;
+      const service = () => createDoorService(db, {});
+      const state = async (who: Person, id: string) =>
+        (await service().open(who.player, await theDoor(id))).state;
+      const mayEnter = (who: Person) => hasDoorPass(db, who.character.id, ROOM);
+      /** Only this one can be claimed. */
+      const alone = (name: string, more: object = {}) => {
+        const file = world.storage.file();
+        file.areas = file.areas.filter((area: { name: string }) =>
+          [name, "square"].includes(area.name),
+        );
+        Object.assign(file.areas[0].properties[1], more);
+      };
+      afterEach(async () => {
+        await db.delete(schema.doors).where(eq(schema.doors.roomPath, TOWN));
+        await db.delete(schema.doorPasses).where(eq(schema.doorPasses.targetPath, ROOM));
+      });
+
+      it("is locked by its owner, from the town's side", async () => {
+        alone("cabin");
+        const { id } = await inTown();
+        const [ana, ben, cat] = [await person("Ana"), await person("Ben"), await person("Cat")];
+        // Anybody looks round it while it is empty.
+        expect([await state(ana, id), await state(cat, id)]).toEqual(["open", "open"]);
+        expect((await world.claim(ana, "cabin")).statusCode).toBe(200);
+        expect(await theDoor(id)).toMatchObject({ name: "Ana's home", unlocked: true });
+        await db
+          .insert(schema.doorPeople)
+          .values({ doorId: id, characterId: ben.character.id, role: "key" });
+        await state(ben, id);
+
+        const save = (changes: object) => world.panel(ana, "cabin", "/save", changes);
+        const shut = await save({ letsIn: "keys" });
+        expect(shut.json<HomePanel>().keys).toEqual({ door: id, holders: ["Ben"] });
+        // Cat was in before. That doesn't let them in again.
+        expect(await mayEnter(cat)).toBe(false);
+        expect([await state(ana, id), await state(ben, id), await state(cat, id)]).toEqual([
+          ...["open", "open", "locked"],
+        ]);
+        await save({ letsIn: "owner", name: "Nest" });
+        expect([await mayEnter(ana), await mayEnter(ben)]).toEqual([true, false]);
+        expect([await state(ana, id), await state(ben, id)]).toEqual(["open", "locked"]);
+        expect(await theDoor(id)).toMatchObject({ name: "Nest" });
+
+        // Whoever lives there opens to a knock.
+        await service().knock(cat.player, await theDoor(id));
+        const [knock] = await knocksAt(db, ROOM, ana.player.id, {});
+        expect(knock).toMatchObject({ door: "Nest", who: "Cat" });
+        await answerKnock(db, ana.player, ROOM, knock!.id);
+        expect(await mayEnter(cat)).toBe(true);
+
+        await world.panel(ana, "cabin", "/end", {});
+        expect(await theDoor(id)).toMatchObject({ name: "Empty home", unlocked: true });
+        expect(await state(ben, id)).toBe("open");
+      });
+
+      it("starts the way its map says", async () => {
+        alone("cabin", { letsIn: "keys" });
+        const { id } = await inTown();
+        const [ana, ben] = [await person("Ana"), await person("Ben")];
+        await state(ana, id);
+        await state(ben, id);
+        await world.claim(ana, "cabin");
+        expect((await world.panel(ana, "cabin")).json<HomePanel>().letsIn).toBe("keys");
+        expect([await mayEnter(ana), await mayEnter(ben)]).toEqual([true, false]);
+        expect(await state(ben, id)).toBe("locked");
+      });
+
+      it("has no lock where one would shut out others, or is not its owner's to have", async () => {
+        const ana = await person("Ana");
+        const claimed = async (name: string) => {
+          expect((await world.claim(ana, name)).statusCode).toBe(200);
+          const { letsIn } = (await world.panel(ana, name)).json<HomePanel>();
+          const [home] = await db.query.homes.findMany();
+          await world.panel(ana, name, "/end", {});
+          return { letsIn, doorId: home!.doorId };
+        };
+        const none = { letsIn: "anyone", doorId: null };
+        // Others live in this house too.
+        const { id } = await inTown();
+        expect(await claimed("cabin")).toEqual(none);
+        alone("cabin", { letsIn: "keys" });
+        expect(await claimed("cabin")).toEqual({ letsIn: "keys", doorId: id });
+        // A second way in would stay open.
+        const back = await inTown({ areaName: "back" });
+        expect(await claimed("cabin")).toEqual(none);
+        await db.delete(schema.doors).where(eq(schema.doors.id, back.id));
+        const set = (values: Partial<typeof schema.doors.$inferInsert>) =>
+          db.update(schema.doors).set(values).where(eq(schema.doors.id, id));
+        await set({ opensFor: [{ kind: "trade", value: "miller" }] });
+        expect(await claimed("cabin")).toEqual(none);
+        // Staff keep a guest list for this one.
+        await set({ opensFor: [], unlocked: false });
+        const guest = { doorId: id, characterId: ana.character.id, role: "guest" as const };
+        await db.insert(schema.doorPeople).values(guest);
+        expect(await claimed("cabin")).toEqual(none);
+        expect(await db.query.doorPeople.findMany()).toMatchObject([guest]);
+      });
+
+      it("shows whose it is at the door outside, to everybody there", async () => {
+        alone("store");
+        await db.delete(schema.doors).where(eq(schema.doors.areaName, "store-door"));
+        await inTown();
+        const [ana, ben] = [await person("Ana"), await person("Ben")];
+        await world.claim(ana, "store");
+        await world.panel(ana, "store", "/save", { isOpen: true, offers: "Rope" });
+        const outside = async (who: Person) =>
+          (await world.ask(who, "/editor-assets/homes?only=doors", undefined, TOWN)).json();
+        const sign = { isOpen: true, offers: "Rope" };
+        const plaque = { door: "The hut", name: "Ana's shop", sign };
+        expect(await outside(ana)).toMatchObject({
+          places: [],
+          behind: [{ ...plaque, isMine: true }],
+        });
+        expect((await outside(ben)).behind).toEqual([{ ...plaque, isMine: false }]);
+        expect((await world.ask(ben, "/editor-assets/homes")).json().behind).toEqual([]);
+      });
+
+      it("keeps its door, name and keys when its map is built again", async () => {
+        alone("cabin");
+        const [ana, ben] = [await person("Ana"), await person("Ben")];
+        const [plan] = await db
+          .insert(schema.mapPlans)
+          .values({ slug: `homes-${ana.player.id}`, name: "Homes", plan: {} })
+          .returning();
+        const built: BuiltDoor = {
+          ...{ key: "door-1", name: "The hut", opensFor: [], roomPath: TOWN },
+          ...{ areaName: "The hut", targetPath: ROOM, targetEntry: null, locksInside: false },
+          ...{ shutsAfterSeconds: null, sound: "wood", isHome: true, hidden: null },
+        };
+        const build = (over: Partial<BuiltDoor> = {}) =>
+          db.transaction((tx) =>
+            recordMapDoors(tx as unknown as typeof db, plan!.id, [{ ...built, ...over }]),
+          );
+        const onMap = async () =>
+          (await db.query.doors.findFirst({ where: eq(schema.doors.mapPlanId, plan!.id) }))!;
+        try {
+          // They lived there before it had a lock.
+          await world.claim(ana, "cabin");
+          await build();
+          expect(await onMap()).toMatchObject({ name: "Ana's home", unlocked: true });
+          await world.panel(ana, "cabin", "/save", { letsIn: "keys", name: "Nest" });
+          const { id } = await onMap();
+          await db
+            .insert(schema.doorPeople)
+            .values({ doorId: id, characterId: ben.character.id, role: "key" });
+          await build({ areaName: "The other hut" });
+          expect(await onMap()).toMatchObject({ id, name: "Nest", unlocked: false });
+          expect([await state(ana, id), await state(ben, id)]).toEqual(["open", "open"]);
+          // Staff lead that door somewhere else: it isn't Ana's to open and shut any more.
+          await build({ targetPath: "maps/homes/hall.wam", isHome: false });
+          expect(await onMap()).toMatchObject({ id, name: "The hut", unlocked: false });
+          expect(await db.query.doorPeople.findMany()).toEqual([]);
+          expect((await world.panel(ana, "cabin", "/save", { letsIn: "owner" })).statusCode).toBe(
+            409,
+          );
+        } finally {
+          await db.delete(schema.mapPlans).where(eq(schema.mapPlans.id, plan!.id));
+        }
+      });
     });
 
     it("shows the name and the sign to everybody", async () => {

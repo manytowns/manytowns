@@ -108,15 +108,18 @@ export const areaProps = {
    * build time (`ownerId: null`); a player claims it by entering, after which the game
    * enforces owner-only edit inside — the per-area gate the map-storage fork relies
    * on. `dynamic` = any player may claim an empty plot; `static` = only `allowedTags`.
+   * `letsIn`: who may come in until its owner says, when that isn't anybody.
    */
   personalArea: (
     accessClaimMode: "dynamic" | "static" = "dynamic",
     allowedTags: string[] = [],
+    letsIn?: "keys" | "owner",
   ) =>
     makeProperty("personalAreaPropertyData", {
       accessClaimMode,
       allowedTags,
       ownerId: null,
+      ...(letsIn ? { letsIn } : {}),
     }),
   jitsi: (roomName: string, extra: Record<string, unknown> = {}) =>
     makeProperty("jitsiRoomProperty", {

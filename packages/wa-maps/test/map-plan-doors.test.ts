@@ -21,6 +21,7 @@ import {
   placeUrl,
   type MapPlan,
   type PlanArea,
+  type PlanLock,
   type RoomPlan,
 } from "../src/plan/map-plan.ts";
 import { readMapPlan } from "../src/plan/read-plan.ts";
@@ -134,6 +135,7 @@ describe("a locked door on a map", () => {
         locksInside: false,
         shutsAfterSeconds: null,
         sound: "wood",
+        isHome: false,
         hidden: null,
       },
     ]);
@@ -280,6 +282,30 @@ describe("a hidden door on a map", () => {
     const outdoors = Buffer.from(files.get("field.tmj")!).toString("utf8");
     expect(switches(outdoors)).toContain("writableBy");
     expect(tmj + JSON.stringify(rooms[1]!.wam)).not.toMatch(new RegExp(`${ADDRESS}|elow`, "u"));
+  });
+
+  it("knows the front door of a home that is a room of its own", async () => {
+    const claim: PlanArea = { name: "home", x: 3, y: 4, w: 5, h: 4, claim: true, letsIn: "keys" };
+    const home = (more: readonly PlanArea[] = [], lock: Partial<PlanLock> = {}): MapPlan => {
+      const plan = lockAt(vault, "door-vault", {
+        lock: { ...newLock("door-1", "The hut"), ...lock },
+      });
+      const [room] = plan.rooms;
+      return { ...plan, rooms: [{ ...room!, plot: "home", areas: [claim, ...more] }] };
+    };
+    const isHome = async (plan: MapPlan) => (await bundle(seal(plan))).doors.map((d) => d.isHome);
+    expect(await isHome(home())).toEqual([true]);
+    expect(await isHome(vault)).toEqual([false]);
+    // Two live there, or staff say who may come in.
+    expect(await isHome(home([{ ...claim, name: "other", x: 9, w: 2 }]))).toEqual([false]);
+    expect(await isHome(home([], { opensFor: [{ kind: "trade", value: "miller" }] }))).toEqual([
+      false,
+    ]);
+    const { rooms } = await bundle(home());
+    const built = rooms[1]!.wam.areas.find(({ name }) => name === "home")!;
+    expect(built.properties).toContainEqual(expect.objectContaining({ letsIn: "keys" }));
+    const read = readMapPlan(JSON.parse(JSON.stringify(home())));
+    expect("plan" in read && read.plan.rooms[0]!.areas).toEqual([claim]);
   });
 
   it("names what is missing", () => {

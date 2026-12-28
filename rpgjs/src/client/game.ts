@@ -477,6 +477,10 @@ export async function play(
   addEventListener("resize", pagesMoved);
   const scripts = startScripts({
     position: () => toMiddle(feet() ?? { x: 0, y: 0 }),
+    chair() {
+      const seat = seats.seatOf(engine.playerIdSignal());
+      return seat && middleOf([seat.column, seat.row]);
+    },
     picture: () => here.entrance.picture,
     teleport: (to) => put(fromMiddle(to)),
     walk: (to, speed) => legs.to(to, speed),

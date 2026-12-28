@@ -92,13 +92,19 @@ export function registerHomeRoutes(
     }
   }
 
-  const list = async ({ player, roomId }: Session) => ({
-    places: await homes.list(player, roomId),
-    /** They may open the panel of anybody's place. */
-    isStaff: player.isStaff || player.isGm,
-  });
+  /** `isBare`: its map has nothing to claim, so only its doors are worth asking about. */
+  const list = async ({ player, roomId }: Session, isBare = false) => {
+    const [places, behind] = await Promise.all([
+      isBare ? [] : homes.list(player, roomId),
+      homes.behindDoors(player, roomId),
+    ]);
+    /** `isStaff`: they may open the panel of anybody's place. */
+    return { places, behind, isStaff: player.isStaff || player.isGm };
+  };
 
-  app.get("/editor-assets/homes", (request, reply) => as(request, reply, list));
+  app.get("/editor-assets/homes", (request, reply) =>
+    as(request, reply, (session) => list(session, text(request.query, "only") === "doors")),
+  );
 
   app.post("/editor-assets/homes", { bodyLimit: 1024 }, (request, reply) =>
     as(request, reply, async (session) => {

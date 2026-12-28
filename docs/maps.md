@@ -26,7 +26,19 @@ Everything is in tiles, x to the right and y down.
 
 `packages/api/src/map-templates/starter-town.ts` is a whole town written this way.
 
-**A plan never says who may open a door.** Locks are kept on the server, because everybody who walks
+### Homes and shops
+
+An area with `claim` is one that a player can have as their own. `letsIn` says who may come in until they decide:
+`"keys"` for people with a key, `"owner"` for nobody else, and anybody when it is left out. It only counts where
+a door can keep people out. There are two kinds of door:
+
+- **Inside a building**, the area that fills the doorway, named after the place: `room-1` and `room-1-door`.
+- **For a room of its own**, the way in from outside, when it has a `lock`. The room has one spot to claim, and
+  this is the only locked way there. A hidden door, or one with something in `opensFor`, stays with staff.
+
+Such a front door stands open until somebody claims the room.
+
+**A built room never says who may open a door.** Locks are kept on the server, because everybody who walks
 into a room gets its files.
 
 ## A built room

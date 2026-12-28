@@ -116,7 +116,7 @@ export function createPlaces(
     const { doors, doorPasses, homes, plotClaims, rooms, worlds } = schema;
     const exits = exitsIn(townMap, town);
     const played = await loadPlayedCharacter(db, player.id);
-    const [known, doorRows, passes, keys, mine, back, lockedAway] = await Promise.all([
+    const [known, doorRows, homeDoors, passes, keys, mine, back, lockedAway] = await Promise.all([
       db
         .select({
           path: rooms.path,
@@ -133,6 +133,11 @@ export function createPlaces(
         .select({ door: doors, isHidden: sql<boolean>`${isHidden}` })
         .from(doors)
         // A copy of the town has doors of its own.
+        .where(eq(doors.roomPath, town === here ? current : town)),
+      db
+        .select({ id: doors.id })
+        .from(doors)
+        .innerJoin(homes, eq(homes.doorId, doors.id))
         .where(eq(doors.roomPath, town === here ? current : town)),
       played
         ? db
@@ -166,6 +171,8 @@ export function createPlaces(
     const open: { exit: Exit; name: string; wam: ServedWam | null }[] = [];
     const outside: Found[] = [];
     const waysOut: Found[] = [];
+    // Somebody's home or shop behind a door that locks. Only its own entry says what is in it.
+    const behind: typeof open = [];
     for (const area of townMap.areas) {
       const row = doorAt.get(String(area.name));
       if (row && (row.isHidden || !mayKnow(row.door))) continue;
@@ -175,13 +182,16 @@ export function createPlaces(
       if (!target || !box) continue;
       if (!exit) {
         // Its own screen opens this one, and the map doesn't say where it leads.
+        const spot = { room: town, box };
+        const name = nameWithin(townName, row!.door.name);
         outside.push({
-          id: `door:${String(area.name)}`,
-          name: nameWithin(townName, row!.door.name),
-          about: "",
-          spots: [{ room: town, box }, { room: target }],
-          room: target,
+          ...{ id: `door:${String(area.name)}`, name, about: "" },
+          ...{ spots: [spot, { room: target }], room: target },
         });
+        if (homeDoors.some(({ id }) => id === row!.door.id)) {
+          const way = { area: String(area.name), spot, to: target };
+          behind.push({ exit: way, name, wam: await mapAt(target) });
+        }
         continue;
       }
       // A second way into a room that is locked elsewhere would give it away.
@@ -237,8 +247,9 @@ export function createPlaces(
     for (const { exit, name, wam } of open) if (wam) addZones(wam, exit.to, { exit, name });
 
     // Their own home and shop, wherever in town those are
+    const insides = [...open, ...behind];
     const own = mine.flatMap(({ room, area, kind }): Found[] => {
-      const inside = open.find(({ exit }) => exit.to === room);
+      const inside = insides.find(({ exit }) => exit.to === room);
       const wam = room === town ? townMap : inside?.wam;
       const found = wam?.areas.find(({ id }) => id === area);
       const box = found && boxOf(found);
@@ -253,10 +264,10 @@ export function createPlaces(
         },
       ];
     });
-    const shops = (await openShops([town, ...open.map(({ exit }) => exit.to)])).flatMap(
+    const shops = (await openShops([town, ...insides.map(({ exit }) => exit.to)])).flatMap(
       ({ room, area, name, offers }): Found[] => {
         if (mine.some((one) => one.area === area)) return [];
-        const inside = open.find(({ exit }) => exit.to === room);
+        const inside = insides.find(({ exit }) => exit.to === room);
         const found = (room === town ? townMap : inside?.wam)?.areas.find(({ id }) => id === area);
         const box = found && boxOf(found);
         if (!box) return [];
@@ -279,6 +290,12 @@ export function createPlaces(
       room: town,
     }));
 
+    // One of those says all that its door would.
+    const said = new Set([...own, ...shops].map(({ room }) => room));
+    const isSaid = ({ room }: Found) =>
+      said.has(room) && behind.some(({ exit }) => exit.to === room);
+    const doorways = outside.filter((one) => !isSaid(one));
+
     const plain = ({ name }: Found) => name.replace(/^The /u, "");
     const byName = (a: Found, b: Found) =>
       plain(a).localeCompare(plain(b), "en", { numeric: true });
@@ -287,7 +304,7 @@ export function createPlaces(
       places: [
         ...own.map((one) => ({ ...one, called: asCalled(one.name) })),
         ...[...zones.values()].sort(byName).map((one) => ({ ...one, called: `the ${one.name}` })),
-        ...[...shops, ...returns, ...outside]
+        ...[...shops, ...returns, ...doorways]
           .sort(byName)
           .map((one) => ({ ...one, called: asCalled(one.name) })),
         ...waysOut.map((one) => ({ ...one, called: `the ${one.name.replace(/^The /u, "")}` })),

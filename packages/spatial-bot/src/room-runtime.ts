@@ -12,6 +12,8 @@ const STEP_MS = 200;
 /** The game's walking speed, and the pixels a second one unit is worth. */
 const WALKING_SPEED = 9;
 const PX_PER_SPEED = 20;
+/** How close a player has to be for whoever speaks to turn to them, in pixels: six tiles. */
+const TURNS_WITHIN = 192;
 
 export interface RoomRuntimeOptions {
   presence: Pick<RoomPresence, "getPosition" | "place" | "showBubble" | "broadcast"> & {
@@ -21,6 +23,8 @@ export interface RoomRuntimeOptions {
   map: () => Promise<RoomMap>;
   players: () => TrackedPlayer[];
   ownUuid: string;
+  /** Everybody who is no player, this one included. */
+  npcUuids: readonly string[];
   /** Have the api sign and record a line; resolves to what the panels expect. */
   speak: (message: string, position: WorldPoint) => Promise<unknown>;
 }
@@ -115,6 +119,7 @@ export class RoomBotRuntime implements BotRuntime {
   public async sayViaPanel(message: string): Promise<void> {
     assertPanelSpeechLine(message);
     const { presence } = this.options;
+    this.turnToListener();
     const line = await this.options.speak(message, presence.getPosition());
     await presence.broadcast(SPEECH_EVENT, line);
     // Resolves once the last part is up, so the next step cannot cut the line short.
@@ -131,6 +136,22 @@ export class RoomBotRuntime implements BotRuntime {
     this.disposed = true;
     clearTimeout(this.bubble);
     this.turnPage?.();
+  }
+
+  /** Whoever speaks while standing still looks at the nearest player, not where they last walked. */
+  private turnToListener(): void {
+    if (this.walk) return;
+    const here = this.options.presence.getPosition();
+    const away = ({ position }: TrackedPlayer) =>
+      Math.hypot(position.x - here.x, position.y - here.y);
+    const { players, npcUuids } = this.options;
+    const [nearest] = players()
+      .filter((player) => !npcUuids.includes(player.uuid) && away(player) <= TURNS_WITHIN)
+      .sort((a, b) => away(a) - away(b));
+    const facing = nearest && facingAlong(here, nearest.position);
+    if (!facing || facing === this.facing) return;
+    this.facing = facing;
+    this.options.presence.place(here, facing);
   }
 
   /** Shows a line over the head, a long one in parts, each up long enough to read. */
