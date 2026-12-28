@@ -371,6 +371,11 @@ services:
       traefik.http.routers.world-page.entryPoints: "web"
       traefik.http.routers.world-page.priority: "400"
       traefik.http.routers.world-page.service: "platform-app"
+      # The list of worlds, in a world that keeps one (site.worldLists.keepsList). In others these answer 404.
+      traefik.http.routers.world-lists.rule: "Host(`${PLAY_DOMAIN}`) && ((Path(`/worlds`) || Path(`/worlds.json`) || Path(`/settings.json`)) && Method(`GET`) || Path(`/worlds.json`) && Method(`POST`))"
+      traefik.http.routers.world-lists.entryPoints: "web"
+      traefik.http.routers.world-lists.priority: "400"
+      traefik.http.routers.world-lists.service: "platform-app"
       traefik.http.middlewares.authentik-fa.forwardauth.address: "http://authentik-server:9000/outpost.goauthentik.io/auth/traefik"
       traefik.http.middlewares.authentik-fa.forwardauth.trustForwardHeader: "true"
       # Regex mode strips every matching client header before copying only a

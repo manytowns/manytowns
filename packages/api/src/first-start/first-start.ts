@@ -6,7 +6,7 @@ import { eq, schema, type Db } from "@manytowns/db";
 import { NO_GAME_ROOMS, type GameRooms } from "@manytowns/wa-maps/src/game-rooms.ts";
 import { builtMapPath } from "@manytowns/wa-maps/src/plan/built-paths.ts";
 import type { MapPlan } from "@manytowns/wa-maps/src/plan/map-plan.ts";
-import { createAuthentikAdminClient } from "../authentik/admin-client.ts";
+import { npcAccounts } from "../authentik/npc-accounts.ts";
 import type { ApiConfig } from "../config.ts";
 import { findOrCreatePlayerByIdentifier } from "../identity.ts";
 import type { BuildTarget } from "../map-builder/build-map.ts";
@@ -120,13 +120,7 @@ async function addGreeter(
     .limit(1);
   if (anybody) return say("Somebody is in town to talk to.");
 
-  const signIns =
-    authentik ??
-    (config.authentikAdmin &&
-      createAuthentikAdminClient({
-        apiUrl: config.authentikAdmin.apiUrl,
-        apiToken: config.authentikAdmin.token,
-      }));
+  const signIns = authentik ?? npcAccounts(config, db);
   const roomPath = `/~/${builtMapPath(slug)}`;
   const scenarios = createNpcScenarioAdminService(db);
   const scenario = await scenarios.createScenario({

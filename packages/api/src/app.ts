@@ -15,6 +15,11 @@ import { activateWorldPropManifest } from "./asset-registry/prop-repository.ts";
 import { activateAvatarManifest } from "./asset-registry/repository.ts";
 import type { ApiConfig } from "./config.ts";
 import { assertEngineDatabase, assertOnlySignIn } from "./accounts/email-accounts.ts";
+import { createFinder } from "./crossing/finder.ts";
+import { readGate } from "./crossing/gate.ts";
+import { listKeptBy } from "./crossing/listed.ts";
+import { worldKey } from "./crossing/other-worlds.ts";
+import { publicHalf } from "./crossing/pass.ts";
 import { registerPrivacyNotice } from "./accounts/privacy-notice.ts";
 import { setAccountLink, setFootNote } from "./routes/_layout.ts";
 import { NO_GAME, type Engine, type Game, type GameParts } from "./game/game.ts";
@@ -39,6 +44,7 @@ import { registerPlotAuthoringRoutes } from "./routes/plot-authoring.ts";
 import { registerReleaseAuthorityRoutes } from "./routes/release-authority.ts";
 import { registerVersionRoute } from "./routes/version.ts";
 import { registerWorldRoute } from "./routes/world.ts";
+import { registerWorldListRoutes } from "./routes/world-lists.ts";
 import { registerPlayerArtEditorRoutes } from "./routes/player-art.ts";
 import { registerCreditsRoutes } from "./routes/credits.ts";
 import { registerRadioRoutes } from "./routes/radio.ts";
@@ -141,7 +147,25 @@ export function buildApp(deps: AppDeps) {
   // this api's own release-freeze client consume. Registered at the root so
   // no scoped auth hook applies; both carry their own admission checks.
   registerVersionRoute(app, { versionFilePath: config.releaseFlags.versionFilePath });
-  registerWorldRoute(app, config);
+  let peopleHere = () => 0;
+  const said = registerWorldRoute(app, config, async () => {
+    const [key, { isListed, lock, welcomesOfficial }] = await Promise.all([
+      worldKey(db),
+      readGate(db),
+    ]);
+    return { key: publicHalf(key), isListed, lock, welcomesOfficial, people: peopleHere() };
+  });
+  const worldList = listKeptBy(db, config);
+  if (worldList) registerWorldListRoutes(app, config, db, worldList);
+  const finder = createFinder(db, config, {
+    said: async () => ({ ...(await said()) }),
+    keeper: worldList,
+    warn: (err, message) => app.log.warn({ err }, message),
+  });
+  app.decorate("lookForWorlds", () => finder.lookNow());
+  let stopLooking = () => {};
+  app.addHook("onListen", async () => void (stopLooking = finder.start()));
+  app.addHook("onClose", async () => stopLooking());
   registerReleaseAuthorityRoutes(app, {
     statusToken: config.releaseFreeze.statusToken,
     mutationToken: config.releaseFreeze.mutationToken,
@@ -182,6 +206,7 @@ export function buildApp(deps: AppDeps) {
     assertOnlySignIn(parts);
     registerPrivacyNotice(app, config, emailAccounts);
   }
+  if (config.hasOnlyHost) assertOnlySignIn(parts, "HOST_LOGIN");
   setAccountLink(emailAccounts ? { href: "/account", label: "Account" } : parts.accountLink);
   setFootNote(parts.signIn?.note);
   setOutsideIdentity(parts.outsideIdentity);
@@ -351,6 +376,7 @@ export function buildApp(deps: AppDeps) {
       plotOccupancy,
       game: parts,
     });
+    peopleHere = () => chat.whosHere.everybody(new Date());
     // The retention sweep ships WITH the disclosure that promises it: the
     // panel tells players whispers are kept 30 days, which is only true while
     // something deletes them.

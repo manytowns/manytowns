@@ -47,6 +47,16 @@ export function settingsScreen(
   }
 }
 
+/** Somebody from another world has no account here, only a way back. */
+export function forGuest(): void {
+  $("characters-open").hidden = true;
+  wayHome($<HTMLAnchorElement>("log-out"));
+}
+export function wayHome(link: HTMLAnchorElement): void {
+  link.href = "/log-out";
+  link.textContent = "Go back to your own world";
+}
+
 /** The song the player hears, with thanks to whoever made it. */
 export function showSong(thanks: string | undefined): void {
   $("song").hidden = !thanks;

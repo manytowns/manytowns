@@ -1,6 +1,7 @@
 import "../style.css";
 import { comeBack } from "./again";
 import { askIn, play, Refused } from "./game";
+import { wayHome } from "./settings";
 
 // The game before this one had a helper that may still sit in the browser.
 void navigator.serviceWorker
@@ -59,8 +60,10 @@ try {
     setTimeout(isOpen, OPEN_MS);
   }
 } catch (error) {
-  if (error instanceof Refused) stop(error.title, error.message, "Try again");
-  else {
+  if (error instanceof Refused) {
+    stop(error.title, error.message, "Try again");
+    if (error.isGuest) wayHome(document.getElementById("cover-home") as HTMLAnchorElement);
+  } else {
     console.error(error);
     stop("The game didn't answer", "Try again in a moment.", "Try again");
   }

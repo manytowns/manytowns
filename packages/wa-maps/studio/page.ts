@@ -112,6 +112,7 @@ import { setGamePieces, type GamePieces } from "../src/game-pieces.ts";
 import { gameGrounds, setGameProps, type GameProps } from "../src/game-props.ts";
 import { placePiece, standWith } from "../src/plan/fronts.ts";
 import {
+  isElsewhere,
   OUTDOORS,
   placeOf,
   placeUrl,
@@ -2593,7 +2594,7 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
       ...(exit
         ? [
             ...wayFields(exit, (to) => change({ ...bare, ...kept, exit: to })),
-            ...(exit.url ? lockFields(index, change) : []),
+            ...(exit.url && (lock || !isElsewhere(exit.url)) ? lockFields(index, change) : []),
           ]
         : kind === "door"
           ? [

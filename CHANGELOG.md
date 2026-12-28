@@ -2,6 +2,39 @@
 
 What changed for people who play or run a game, newest first.
 
+## [Unreleased] (follows 0.1.7)
+
+### Added
+
+- **Doors to other worlds.** Staff can list worlds that somebody else hosts, on a new staff page, "Other worlds".
+  A door in the map builder can lead to one, and a player walks through it with their character's name and look.
+  The other world needs no account for them, only to have yours on its list. The first time, players are told who runs
+  the place and that nothing there counts. See "Other worlds" in `docs/running.md`.
+- A game can hold a player back at such a door, with `rooms.whyNotLeave`. See "Doors to other worlds" in
+  `docs/a-game.md`.
+- **Worlds can find each other.** Every world is private until whoever runs it makes it public, on "Other
+  worlds". From then on it stands in the list of its setting, or in the one at manytowns.com when it names no
+  setting: its name, address, who runs it, how many are in it and what guests need. See "Being found" in
+  `docs/running.md`.
+- **A lighter world**, for a place of your own beside a bigger game. Only its host logs in, with a password from
+  `.env`, and everybody else walks in from another world. It runs without the sign-in server and without mail, in
+  less than half the memory. See "A lighter world" in `docs/running.md`.
+- The Travel tab has the other worlds of the setting. Players of an official world can go to an unofficial one
+  from there with their character. Staff can leave out one world, or the whole list.
+- One world can keep the list for its setting (`site.worldLists.keepsList`), with a public page at `/worlds`, and
+  a staff page to mark which worlds are official.
+- Hosts can ask guests for a password or an invite link, on "Other worlds".
+- `/world.json` has more lines: `key`, `runBy`, `isListed`, `lock`, `welcomesOfficial` and `people`. Its `format`
+  is still 1.
+- New tables: `other_worlds`, `world_crossings` and `world_keys` (engine migration 0007), `world_gate`,
+  `world_guests`, `world_finds`, `listed_worlds` and `listed_settings` (0008). A game that keeps a list of
+  migrations of its own has to add them. No other table changed.
+- A game with a proxy of its own in front has to let `/worlds`, `/worlds.json` and `/settings.json` on the `play.`
+  address through to the API, but only if it keeps a list.
+- The sign-in server lets one more address through without a login, `/chat/other-worlds.json`
+  (`infra/authentik/blueprints/app-forward-auth.yaml`). Anytown's `start.sh` sees to it. Any other game recreates its
+  two `authentik` containers, or the Travel tab leaves the other worlds out.
+
 ## [0.1.7] - 2026-12-27
 
 ### Added

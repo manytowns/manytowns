@@ -129,6 +129,12 @@ export function createWhosHere(
   return {
     heard,
 
+    /** How many are in the game at all, staff too. */
+    everybody(now: Date): number {
+      const since = now.getTime() - QUIET_MS;
+      return [...heardFrom.values()].filter(({ at }) => at >= since).length;
+    },
+
     /** How many players are here. */
     async count(event: HostedGame | null, now: Date): Promise<number> {
       return (await load(event, now)).filter((row) => row.heard).length;

@@ -6,6 +6,7 @@
 import { lightSources } from "../light/sources.ts";
 import { comingOut, freeAreaName, grow, overlap, pieceBox, swap, type Concern } from "./edit.ts";
 import {
+  isElsewhere,
   OUTDOORS,
   placeOf,
   placeUrl,
@@ -164,6 +165,9 @@ export function doorFaults(plan: MapPlan): Concern[] {
       const door = `The door "${lock.name}"`;
       if (exit && placeOf(exit.url) === OUTDOORS) {
         fault(`${door} leads outdoors, where players arrive, so it can't be locked.`, area);
+      }
+      if (exit && isElsewhere(exit.url)) {
+        fault(`${door} leads to another world, so it can't be locked here.`, area);
       }
       if (place.areas.some((other) => other !== area && other.name === name)) {
         fault(`Two spots are called "${name}", and one is a locked door. Rename one.`, area);

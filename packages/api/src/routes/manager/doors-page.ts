@@ -78,7 +78,7 @@ export function renderDoorsPage(
   return `${notice ? `<p class="ok-note">${esc(notice)}</p>` : ""}
   <div class="section-head"><h2>Doors</h2>
     <p>Lock a room, or a doorway inside a map, and choose whose character gets in.</p></div>
-  <p><a class="btn-primary" href="${BASE}/new">New door</a></p>
+  <p><a class="btn btn-primary" href="${BASE}/new">New door</a></p>
   <div class="table-wrap"><table>
     <thead><tr><th scope="col">Door</th><th scope="col">Stands in</th>
       <th scope="col">Leads to</th><th scope="col">Opens for</th></tr></thead>

@@ -50,6 +50,20 @@
       "when": 1798399959192,
       "tag": "0006_wheelchair",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1798423730997,
+      "tag": "0007_other_worlds",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1798425291912,
+      "tag": "0008_world_lists",
+      "breakpoints": true
     }
   ]
 }

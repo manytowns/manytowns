@@ -199,7 +199,11 @@ export function registerPlayerManagementRoutes(
         managerLayout(
           config,
           "Players",
-          renderPlayerRoster(result, query, { ...options, isGm: staff.isGm }),
+          renderPlayerRoster(result, query, {
+            ...options,
+            isGm: staff.isGm,
+            onlyHost: config.hasOnlyHost,
+          }),
           {
             current: "players",
           },
@@ -243,6 +247,7 @@ export function registerPlayerManagementRoutes(
           renderPlayerDetail(player, {
             actor: { id: staff.id, isGm: staff.isGm },
             authentikPublicUrl: config.authentikPublicUrl,
+            onlyHost: config.hasOnlyHost,
             activePlotClaims,
             mergePrefill,
             accountPanel: await outsideAccount?.panel(player, staff.isGm),
@@ -491,7 +496,11 @@ export function registerPlayerManagementRoutes(
                 isNpc: text(request.body.isNpc),
                 page: text(request.body.page),
               },
-              { isGm: staff.isGm, ...(result.ok ? {} : { error: result }) },
+              {
+                isGm: staff.isGm,
+                onlyHost: config.hasOnlyHost,
+                ...(result.ok ? {} : { error: result }),
+              },
             ),
           );
       };

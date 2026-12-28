@@ -46,6 +46,7 @@ import { createInbox } from "../inbox.ts";
 import { createStaffMessages } from "../staff-messages.ts";
 import { createServedMaps } from "../served-wam.ts";
 import { createPlaces, type PlacesFor } from "../registry/places.ts";
+import { createCrossing } from "../crossing/crossing.ts";
 import { worldTreeForPlayer } from "../registry/travel-tree.ts";
 import type { LiveReleaseVersionResolver } from "../live-release-version.ts";
 import { createMeetingLists, loadHostedGame } from "../game-host.ts";
@@ -53,7 +54,7 @@ import { createGuideCalls } from "../guide-calls.ts";
 import { createGameFeedback } from "../game-feedback.ts";
 import { noteAttendance } from "../attendance.ts";
 import { createDoorService } from "../doors.ts";
-import { createWhosHere } from "../whos-here.ts";
+import { createWhosHere, type WhosHere } from "../whos-here.ts";
 import { createGameReport } from "../game-report.ts";
 import { createReach } from "../paper-reach.ts";
 import { createPapers } from "../papers.ts";
@@ -631,7 +632,8 @@ ${theme.formerNames}
   .rp-place button{min-width:64px;min-height:44px;font-size:14px}
   .rp-here{color:var(--do-amber)}
   #rp-travel-view h2{font-size:15px;margin:.5rem 0 0}
-  #rp-travel-view .rp-town>:is(h2,p),#rp-travel-view>h2{padding-left:.5rem}
+  #rp-travel-view .rp-town>:is(h2,p),#rp-travel-view .rp-beyond>:is(h2,p),#rp-travel-view>h2{padding-left:.5rem}
+  .rp-beyond{margin-top:1rem}
   .rp-town{margin-bottom:.8rem}
   .rp-dimmed{color:var(--do-dim)}
   .rp-lead{display:flex;align-items:center;gap:.6rem;width:100%;min-height:48px;padding:.35rem .5rem;
@@ -808,7 +810,7 @@ export function registerChatRoutes(
     game?: GameParts;
     placesFor?: PlacesFor;
   } = {},
-): { whisperEscrow: WhisperEscrowService } {
+): { whisperEscrow: WhisperEscrowService; whosHere: WhosHere } {
   const { game = {} } = deps;
   const modules = new Map([...CHAT_MODULES, ...(game.browserModules ?? [])]);
   const isOpenSite = game.openSite !== undefined;
@@ -1530,6 +1532,17 @@ export function registerChatRoutes(
     }
   });
 
+  // Its lowest list: the other worlds of the setting, or a guest's way home.
+  const { others } = createCrossing(db, config, game);
+  app.get("/chat/other-worlds.json", async (request, reply) => {
+    const player = await chatPlayer(request, db, config);
+    if (!player) return reply.code(401).send({ error: "unauthenticated" });
+    return reply
+      .header("cache-control", "private, no-store")
+      .header("vary", ROOM_TOKEN_HEADER)
+      .send(await others(player));
+  });
+
   const placesFor = deps.placesFor ?? createPlaces(db, config, mapAt, game.rooms);
   // The Travel tab's upper list: where the arrow can lead somebody in the town they are in.
   app.get<{ Querystring: { roomUrl?: string } }>("/chat/places.json", async (request, reply) => {
@@ -1777,5 +1790,5 @@ export function registerChatRoutes(
     },
   );
 
-  return { whisperEscrow };
+  return { whisperEscrow, whosHere };
 }

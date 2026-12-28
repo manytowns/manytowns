@@ -1,0 +1,33 @@
+# A lighter world, for somebody who hosts a place of their own beside a bigger game. It has no sign-in
+# server and sends no mail: one person runs it and logs in with HOST_PASSWORD, and everybody else comes
+# in from another world, which vouches for them. See "A lighter world" in docs/running.md.
+#
+# Laid over docker-compose.blank.yml, so COMPOSE_FILE names it after that one. HOST_PASSWORD is in .env.
+
+services:
+  authentik-db: !reset null
+  authentik-server: !reset null
+  authentik-worker: !reset null
+
+  game:
+    environment:
+      HOST_EMAIL: ${PLATFORM_ADMIN_EMAILS:?say who runs this world}
+      HOST_PASSWORD: ${HOST_PASSWORD:?choose a long password for whoever runs this world}
+      OPEN_PAGES_FILE: /open-pages.yaml
+      EMAIL_ACCOUNTS: "false"
+    volumes:
+      # Which of our screens a guest may load, in the sign-in server's own words.
+      - ./infra/authentik/blueprints/app-forward-auth.yaml:/open-pages.yaml:ro
+
+  api:
+    environment:
+      HOST_LOGIN: "true"
+      EMAIL_ACCOUNTS: "false"
+      AUTHENTIK_ADMIN_API_URL: ""
+      AUTHENTIK_ADMIN_API_TOKEN: ""
+      AUTHENTIK_PUBLIC_URL: ""
+    labels:
+      # The game says who is asking for our own screens, where the sign-in server would (host-login.ts).
+      traefik.http.middlewares.authentik-fa.forwardauth.address: "http://game:3000/host-check"
+      traefik.http.routers.platform-app-outpost.rule: "Host(`${APP_DOMAIN}`) && (Path(`/host-in`) || Path(`/host-out`))"
+      traefik.http.routers.platform-app-outpost.service: "game@docker"

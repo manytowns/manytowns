@@ -266,6 +266,9 @@ export const placeUrl = (place: string): string => `${OWN}${place}`;
 export const placeOf = (url: string): string | undefined =>
   url.startsWith(OWN) ? url.slice(OWN.length) : undefined;
 
+/** Whether a way leads to another world, on a site of its own. It has a whole address. */
+export const isElsewhere = (url: string): boolean => /^https?:\/\//u.test(url);
+
 /** Where a map keeps its rooms, from its own folder and without an ending. */
 export const roomPath = (slug: string, key: string): string => `interiors/${slug}/${key}`;
 
@@ -276,6 +279,7 @@ const fromTown = (url: string): string =>
 
 /** The address the game follows for a way out, from outdoors or from a room. */
 export function wayAddress(url: string, slug: string, from: "outdoors" | "room"): string {
+  if (isElsewhere(url)) return url;
   const place = placeOf(url);
   const file =
     place === undefined

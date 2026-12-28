@@ -52,6 +52,8 @@ const maps: Record<string, object> = {
       area("door-flats", 64, exit("./interiors/town/flats.wam")),
       area("door-staff", 96, exit("./interiors/town/staff.wam")),
       area("door-unknown", 128, exit("./interiors/town/unknown.wam")),
+      // Another world's room is none of ours, also when it goes by the same name.
+      area("gate-farm", 144, exit("https://play.farm.example/~/maps/elsewhere.wam")),
       area("door-locked", 160),
       area("door-hidden", 192),
       area("post-office", 224),

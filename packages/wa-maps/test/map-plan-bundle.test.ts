@@ -66,6 +66,18 @@ describe("a map packed for the game", () => {
     ]);
   });
 
+  it("keeps the whole address of a way to another world", async () => {
+    const url = "https://play.farm.example/";
+    const plan: MapPlan = {
+      ...blankPlan("Field", 30, 20),
+      areas: [{ name: "gate-farm", x: 4, y: 5, w: 2, h: 1, exit: { url } }],
+    };
+    const { rooms } = await bundle({ slug: "field", plan });
+    expect(rooms[0]!.wam.areas.flatMap(({ properties }) => properties)).toContainEqual(
+      expect.objectContaining({ type: "exit", url }),
+    );
+  });
+
   it("refuses a way to a room that is gone", async () => {
     const plan: MapPlan = {
       ...blankPlan("Field", 30, 20),

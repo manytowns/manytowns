@@ -4,6 +4,8 @@ import type { Point } from "../world/room";
 const KEY = "manytowns-lost";
 /** Whoever is away longer comes in by the door. */
 const REMEMBERED_MS = 10 * 60_000;
+/** Unless they went to another world: an evening there, and they are back at the door they took. */
+const AWAY_MS = 12 * 60 * 60_000;
 /** Losing it this often in a row is no accident, so then they decide. */
 const MOST_TRIES = 3;
 const SAME_TROUBLE_MS = 60_000;
@@ -13,6 +15,7 @@ interface Lost extends Point {
   room: string;
   at: number;
   tries: number;
+  isAway?: boolean;
 }
 function read(): Lost | undefined {
   try {
@@ -53,10 +56,17 @@ export function loadAgain(room: string, { x, y }: Point): void {
   location.reload();
 }
 
+/** They leave for another world, and may come back to this room in the same tab. */
+export function rememberSpot(room: string, { x, y }: Point): void {
+  const note: Lost = { room, x, y, at: Date.now(), tries: 0, isAway: true };
+  sessionStorage.setItem(KEY, JSON.stringify(note));
+}
+
 /** Where they stood in this room when the connection was lost. Told once. */
 export function placeBefore(room: string): Point | undefined {
   const lost = read();
-  if (!lost || lost.room !== room || Date.now() - lost.at > REMEMBERED_MS) return undefined;
+  if (!lost || lost.room !== room || Date.now() - lost.at > (lost.isAway ? AWAY_MS : REMEMBERED_MS))
+    return undefined;
   sessionStorage.setItem(KEY, JSON.stringify({ ...lost, room: "" }));
   return { x: lost.x, y: lost.y };
 }
