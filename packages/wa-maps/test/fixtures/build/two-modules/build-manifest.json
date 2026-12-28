@@ -2,16 +2,16 @@
   "schemaVersion": "build-manifest@1",
   "fixtureProfile": "hermetic-substitute",
   "publishable": false,
-  "contentHash": "6d2402cf7a1b6522d63c3a6ba0c0a32aec0cf9570304b2694036c7ae5f3d2e04",
-  "inputSnapshotHash": "67c9cff21f71e760b0f9ae17736c76b51b2bb6a823606eaab97bb63e6c4ccb6c",
+  "contentHash": "7ee8fd65472b0f2fa526ba9e5c4c1223808071fdb793dbccf8738e9987c5799e",
+  "inputSnapshotHash": "8d7cba31f0859e981732151ad9b3aa7600f530057b3d01827da5157803310f80",
   "generator": {
     "schemaVersion": "compiler-fingerprint@1",
     "packageVersion": "0.0.1",
-    "gitCommitSha": "e808db7e7de4ced66f9c29ae7cc5b97fc3b7fe92",
+    "gitCommitSha": "a8ad1d4a4b241943b8250c30e39b88c345ef2279",
     "gitState": "clean",
     "sourceTreeSha256": "06d9841b4ee25f63c8239d9b8953f66c6583f55bf6085d411e72e08fc2299dfc",
     "dirtySourceManifestSha256": null,
-    "generatorVersion": "0.0.1+git.e808db7e7de4",
+    "generatorVersion": "0.0.1+git.a8ad1d4a4b24",
     "mapSchemaVersion": "map-ir@1",
     "worldSchemaVersion": "world-spec@1",
     "roomSchemaVersion": "room-spec@1",
@@ -27,13 +27,13 @@
   "buildInputs": {
     "path": "build-inputs.json",
     "role": "input-snapshot",
-    "sha256": "960da01fbe84774ed00a1e09934123f86dc4a2249940bee28eb0bc7bbad93a35",
-    "byteLength": 15002
+    "sha256": "81e9fc82bf7235101a43badb24a6a2a7c2948afea8edc1c2c927572d9d95bf90",
+    "byteLength": 15004
   },
   "validationReport": {
     "path": "validation-report.json",
     "role": "validation-report",
-    "sha256": "b81e106a8f797864d812855cbb5a303659cdd549dd3e4dfdb15a9a1bcfbfe8da",
+    "sha256": "477c3fb3c51d8a6c9c8e7be2c8fad255fae8ef41ebe0fd62b2730c3097616da6",
     "byteLength": 452883
   },
   "compatibilityProfile": {
@@ -1869,14 +1869,14 @@
     {
       "path": "artifact-digests.json",
       "role": "metadata",
-      "sha256": "a8349fbf917f35abb6fa9222365f2c6d3dece08c12b7c99229820a13f64f05b6",
-      "byteLength": 62663
+      "sha256": "cbc252c8c5a3e8ac9f070c113322e8e7ee065fb8b7bf6131f40dc45363a97f3b",
+      "byteLength": 62665
     },
     {
       "path": "build-inputs.json",
       "role": "input-snapshot",
-      "sha256": "960da01fbe84774ed00a1e09934123f86dc4a2249940bee28eb0bc7bbad93a35",
-      "byteLength": 15002
+      "sha256": "81e9fc82bf7235101a43badb24a6a2a7c2948afea8edc1c2c927572d9d95bf90",
+      "byteLength": 15004
     },
     {
       "path": "inputs/asset-catalog.json",
@@ -1995,7 +1995,7 @@
     {
       "path": "validation-report.json",
       "role": "validation-report",
-      "sha256": "b81e106a8f797864d812855cbb5a303659cdd549dd3e4dfdb15a9a1bcfbfe8da",
+      "sha256": "477c3fb3c51d8a6c9c8e7be2c8fad255fae8ef41ebe0fd62b2730c3097616da6",
       "byteLength": 452883
     }
   ],
@@ -36863,10 +36863,10 @@
         "id": "two-module-compatibility-harness-v1",
         "runtimeToolchain": {
           "architecture": "x64",
-          "nodeVersion": "v24.24.0",
+          "nodeVersion": "v24.12.0",
           "platform": "linux",
           "pngEncoder": "pngjs-sync-write-lockfile-pinned",
-          "zlibVersion": "1.4-02826db"
+          "zlibVersion": "1.3.1-470d3a2"
         },
         "sourceFiles": [
           {

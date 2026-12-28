@@ -5,10 +5,10 @@
     "id": "two-module-compatibility-harness-v1",
     "runtimeToolchain": {
       "architecture": "x64",
-      "nodeVersion": "v24.24.0",
+      "nodeVersion": "v24.12.0",
       "platform": "linux",
       "pngEncoder": "pngjs-sync-write-lockfile-pinned",
-      "zlibVersion": "1.4-02826db"
+      "zlibVersion": "1.3.1-470d3a2"
     },
     "sourceFiles": [
       {
@@ -23,8 +23,8 @@
       }
     ]
   },
-  "inputSnapshotHash": "67c9cff21f71e760b0f9ae17736c76b51b2bb6a823606eaab97bb63e6c4ccb6c",
-  "contentHash": "6d2402cf7a1b6522d63c3a6ba0c0a32aec0cf9570304b2694036c7ae5f3d2e04",
+  "inputSnapshotHash": "8d7cba31f0859e981732151ad9b3aa7600f530057b3d01827da5157803310f80",
+  "contentHash": "7ee8fd65472b0f2fa526ba9e5c4c1223808071fdb793dbccf8738e9987c5799e",
   "runtimeArtifacts": [
     {
       "path": "ATTRIBUTION.md",
@@ -1681,8 +1681,8 @@
     {
       "path": "build-inputs.json",
       "role": "input-snapshot",
-      "sha256": "960da01fbe84774ed00a1e09934123f86dc4a2249940bee28eb0bc7bbad93a35",
-      "byteLength": 15002
+      "sha256": "81e9fc82bf7235101a43badb24a6a2a7c2948afea8edc1c2c927572d9d95bf90",
+      "byteLength": 15004
     },
     {
       "path": "inputs/asset-catalog.json",

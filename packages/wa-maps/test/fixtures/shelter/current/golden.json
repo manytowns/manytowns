@@ -3,11 +3,11 @@
   "sourceCompiler": {
     "schemaVersion": "compiler-fingerprint@1",
     "packageVersion": "0.0.1",
-    "gitCommitSha": "e808db7e7de4ced66f9c29ae7cc5b97fc3b7fe92",
+    "gitCommitSha": "a8ad1d4a4b241943b8250c30e39b88c345ef2279",
     "gitState": "clean",
     "sourceTreeSha256": "06d9841b4ee25f63c8239d9b8953f66c6583f55bf6085d411e72e08fc2299dfc",
     "dirtySourceManifestSha256": null,
-    "generatorVersion": "0.0.1+git.e808db7e7de4",
+    "generatorVersion": "0.0.1+git.a8ad1d4a4b24",
     "mapSchemaVersion": "map-ir@1",
     "worldSchemaVersion": "world-spec@1",
     "roomSchemaVersion": "room-spec@1",
