@@ -22,7 +22,8 @@ export type GameId =
   | "mancala"
   | "backgammon"
   | "dominoes"
-  | "hearts-game";
+  | "hearts-game"
+  | "werewolf";
 export type Rules = Record<string, number | boolean>;
 
 /** Fixed when the table starts, and shown to everybody before they sit down. */
@@ -515,6 +516,33 @@ export const GAMES: readonly GameKind[] = [
         names: ["Pass", "Draw tiles"],
         usual: true,
         said: (on) => (on ? "" : "no drawing"),
+      },
+    ],
+  },
+  {
+    id: "werewolf",
+    group: "Talking",
+    title: "Werewolf",
+    about: "5-12 players",
+    chips: false,
+    forCurrency: false,
+    mostComputers: 0,
+    noTournament: true,
+    rules: [
+      {
+        key: "minutes",
+        label: "Minutes to talk each day",
+        about: "It ends sooner when most want to vote.",
+        of: [2, 4, 6],
+        usual: 4,
+        said: (minutes) => `${minutes} minutes to talk each day`,
+      },
+      {
+        key: "show",
+        label: "Say what somebody was when they go out",
+        about: "If not, nobody knows until the end.",
+        usual: true,
+        said: (on) => (on ? "" : "what people were stays secret until the end"),
       },
     ],
   },

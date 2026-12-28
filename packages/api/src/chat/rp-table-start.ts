@@ -50,6 +50,8 @@ const ICONS: Record<GameId, string> = {
     '<rect x="4" y="3" width="12" height="22" rx="2.500"/><path d="M4 14h12"/><rect class="over" x="13" y="17" width="17" height="11" rx="2.500"/><path d="M21.500 17v11"/><g class="full"><circle cx="10" cy="8.500" r="1.600"/><circle cx="7.500" cy="17" r="1.500"/><circle cx="17.300" cy="22.500" r="1.500"/><circle cx="24.500" cy="20" r="1.300"/><circle cx="27" cy="25" r="1.300"/></g>',
   mancala:
     '<rect x="2" y="8" width="28" height="16" rx="6"/><circle cx="12" cy="13" r="2.300"/><circle cx="20" cy="13" r="2.300"/><circle cx="12" cy="20" r="2.300"/><circle cx="20" cy="20" r="2.300"/><g class="full"><circle cx="6.500" cy="14.500" r="1.300"/><circle cx="6.500" cy="18" r="1.300"/><circle cx="25.500" cy="16" r="1.300"/></g>',
+  werewolf:
+    '<path d="M5 4l6 5h10l6-5 1 12-6 5-6 8-6-8-6-5z"/><g class="full"><circle cx="11.500" cy="15" r="1.700"/><circle cx="20.500" cy="15" r="1.700"/><path d="M13.500 22h5L16 25z"/></g>',
 };
 
 export interface Chosen {

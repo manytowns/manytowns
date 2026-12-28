@@ -69,6 +69,7 @@ import {
   twentyOneHow,
   type TwentyOneView,
 } from "./rp-twenty-one.ts";
+import { drawWerewolf, werewolfClock, werewolfHow, type WerewolfView } from "./rp-werewolf.ts";
 
 export interface Stakes {
   kind: "fun" | "currency" | "own";
@@ -147,7 +148,8 @@ export type GameView =
   | RouletteView
   | SlotsView
   | RaffleView
-  | PointsView;
+  | PointsView
+  | WerewolfView;
 
 export interface GameTableView {
   table: {
@@ -163,6 +165,8 @@ export interface GameTableView {
     turnLeftMs: number | null;
     view: GameView;
     slip: Slip;
+    /** What the reader and one other write to each other now, without the others knowing. */
+    secret?: SecretTalk | null;
     /** Who looks on without sitting here, by name. */
     watching: string[];
     /** The tournament match that is, or was, played here. */
@@ -195,8 +199,15 @@ export interface GameTableView {
   mine: TournamentMine[];
 }
 
+export interface SecretTalk {
+  with: string;
+  lines: Array<{ isMine: boolean; body: string }>;
+}
+
 export const STAKES_TEXT_MAX = 60;
 const POLL_MS = 5_000;
+/** At night in werewolf, for everybody alike: a line from another wolf shouldn't take long. */
+const NIGHT_POLL_MS = 2_000;
 /** Time to read the cards before the next hand can be dealt over them. */
 const READ_MS = 4_000;
 const MAX_CHANGE = 3;
@@ -439,6 +450,7 @@ function button(label: string, id: string, act: () => void, main = false): HTMLB
 
 /** The table's own view, with a picture for each computer player. */
 function withFaces<T extends GameView>(game: T, faces: readonly string[]): T {
+  if (game.kind === "werewolf") return game;
   const people = game.kind === "board" ? game.players : game.seats;
   people
     .filter(({ computer }) => computer)
@@ -703,6 +715,14 @@ function drawGame(table: Table): [felt: HTMLElement, top: HTMLElement[], more: H
     holdDeal(felt);
     return [felt, [], [...stands, drawHow(dominoesHow(rules, stakes))]];
   }
+  if (game.kind === "werewolf") {
+    const secret = table.secret && !isBlocked(table.secret.with) ? table.secret : null;
+    const felt = drawWerewolf(game, { mode, rules, secret }, note, {
+      ...page,
+      whisper: (line) => post("whisper", { table: table.id, line }),
+    });
+    return [felt, [], [...stands, drawHow(werewolfHow(rules))]];
+  }
   if (game.kind === "roulette") {
     const felt = drawRoulette(game, { picked, stakes, rules }, note, page);
     holdDeal(felt);
@@ -722,6 +742,16 @@ function drawGame(table: Table): [felt: HTMLElement, top: HTMLElement[], more: H
   const felt = drawFarkle(game, { picked, mode, bend, stakes, rules }, note, page);
   const how = drawHow(farkleHow(rules, stakes, bend));
   return [felt, [drawScores(rules)], [...stands, how]];
+}
+
+/** Whoever blocked somebody in chat isn't written to by them here either. */
+function isBlocked(name: string): boolean {
+  try {
+    const names: unknown = JSON.parse(localStorage.getItem("mt_rp_blocked") ?? "[]");
+    return Array.isArray(names) && names.includes(name);
+  } catch {
+    return false;
+  }
 }
 
 const holdemHow = (): string[] => [
@@ -1040,6 +1070,7 @@ function tick(): void {
   else if (game.kind === "liars-dice") liarsClock(game, left);
   else if (game.kind === "crown-and-anchor" || game.kind === "roulette") bankClock(game, left);
   else if (isPoints(game)) pointsClock(game, left);
+  else if (game.kind === "werewolf") werewolfClock(left);
   // Nobody needs a clock ticking over a chess board until it is nearly out.
   else if (left <= 60) clock.textContent = `${left} seconds left`;
 }
@@ -1097,6 +1128,9 @@ function show(next: GameTableView): boolean {
     view !== undefined &&
     was?.id === is?.id &&
     was?.move === is?.move &&
+    // What is done at night isn't counted.
+    (after?.kind !== "werewolf" ||
+      JSON.stringify([before, was?.secret]) === JSON.stringify([after, is?.secret])) &&
     // Somebody in the middle of a hand doesn't need the page drawn again for this.
     ((is !== null && page === null) || roundIt(view) === roundIt(next));
   view = next;
@@ -1180,6 +1214,12 @@ async function load(): Promise<void> {
   }
 }
 
+const isNight = (game: GameView | undefined): boolean =>
+  game?.kind === "werewolf" && game.phase === "night";
+/** Sitting down and leaving can be seen by all, at night too. */
+const comesOrGoes = (body: { move?: { do?: unknown } }): boolean =>
+  body.move?.do === "sit" || body.move?.do === "leave";
+
 async function post(path: string, body: object): Promise<boolean> {
   if (sending) return false;
   sending = true;
@@ -1192,8 +1232,12 @@ async function post(path: string, body: object): Promise<boolean> {
   let isDrawn = false;
   if (answer.ok) {
     if (answer.body.mind !== undefined) bend = bendOf(answer.body.mind);
+    const before = view?.table?.view;
     isDrawn = show(answer.body);
-    tellOthers();
+    const after = view?.table?.view;
+    // The others would be told whose screen it came from.
+    const isSecret = isNight(before) && isNight(after) && !comesOrGoes(body);
+    if (!isSecret) tellOthers();
   } else {
     note = answer.message;
   }
@@ -1257,7 +1301,8 @@ if (typeof document !== "undefined" && document.getElementById("game")) {
       (game?.kind === "twenty-one" && isInRound(game));
     const isRunning =
       game?.kind === "raffle" && game.me?.isHost && game.phase === "open" && game.tickets > 0;
-    if (isRunning || (isIn && game.seats.filter(isStillThere).length > 1)) mode = "leave";
+    if (game?.kind === "werewolf" && game.me?.isPlaying) mode = "leave";
+    else if (isRunning || (isIn && game.seats.filter(isStillThere).length > 1)) mode = "leave";
     else if (game?.kind === "board" && isGivingUp(game)) askToGiveUp();
     else return void send({ do: "leave" });
     note = "";
@@ -1266,6 +1311,9 @@ if (typeof document !== "undefined" && document.getElementById("game")) {
   });
   void load();
   setInterval(() => void load(), POLL_MS);
+  setInterval(() => {
+    if (isNight(view?.table?.view)) void load();
+  }, NIGHT_POLL_MS);
   setInterval(tick, 1_000);
   void wa()
     ?.onInit?.()

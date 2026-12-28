@@ -6,6 +6,12 @@ What changed for people who play or run a game, newest first.
 
 ### Added
 
+- **Werewolf at the tables**, for 5 to 12 people. The table runs it: it deals the roles, keeps the time and counts the
+  votes, so that nobody has to sit out. Nothing on a screen gives away who does something at night. Two wolves can
+  write to each other then. Their lines are kept as whispers are, and can be reported in the same way. Voice stays on
+  at night, and everybody near hears it.
+- **A game can make another story of it.** Its look can rename werewolf, its roles and both sides, put what is said in
+  other words, and bring a picture for each role. See "The game tables" in `packages/theme/README.md`.
 - **Raffles at the tables.** Whoever starts one names a prize, or sets what a ticket costs in local currency and the
   tickets make the prize. Up to 60 people take tickets, and they can walk away: the raffle waits for a day. There can be
   one to three winners, and half of the pot can go to whoever runs it.
@@ -34,7 +40,9 @@ What changed for people who play or run a game, newest first.
 
 ### Changed
 
-- A game has to change nothing. Without `purse.pay`, currency is moved by staff as before.
+- **What a game must change**: one with its own copy of `infra/authentik/blueprints/app-forward-auth.yaml` adds
+  `whisper` to the line for `/chat/game-table`. Without it two wolves can't write to each other.
+- Nothing else has to change. Without `purse.pay`, currency is moved by staff as before.
 - **For a game that keeps its own list of migrations:** 0010 adds `counted` and `moved` to `live_table_seats`, and the
   tables `live_table_results`, `live_table_payments`, `live_table_places`, `tournaments`, `tournament_people` and
   `tournament_matches`.

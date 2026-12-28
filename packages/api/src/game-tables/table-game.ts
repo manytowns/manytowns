@@ -65,6 +65,13 @@ export interface TableGame<State = unknown> {
    * currency, what `totals` doesn't add up to is what the house won or lost.
    */
   ended(state: State): Ended | null;
+  /**
+   * Now nothing at the table may show that somebody did something, only that the time ran out: no
+   * count of moves goes up, and no other screen is told to look. Default: never.
+   */
+  isQuiet?(state: State): boolean;
+  /** Two people who can write to each other now without the others knowing. Default: nobody. */
+  pair?(state: State): readonly [string, string] | null;
   /** Everybody who ever sat here, also after they left, without the computer players. */
   totals(state: State): SeatTotals[];
   /** Who owes whom, or null when that is simply how the balances stand. */

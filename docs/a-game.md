@@ -99,7 +99,7 @@ tables: { games: ["mancala", "liars-dice", "raffle"] },
 ```
 
 The ids are `draw-poker`, `holdem`, `twenty-one`, `hearts-game`, `farkle`, `liars-dice`, `crown-and-anchor`,
-`roulette`, `slots`, `raffle`, `chess`, `checkers`, `four-in-a-row`, `mancala`, `backgammon` and `dominoes`. With a list, games that come with a later version stay
+`roulette`, `slots`, `raffle`, `chess`, `checkers`, `four-in-a-row`, `mancala`, `backgammon`, `dominoes` and `werewolf`. With a list, games that come with a later version stay
 off until you add them. A game that is being played when you take it off the list can be finished. The server doesn't
 start with an id it doesn't know, or with an empty list.
 
