@@ -127,6 +127,8 @@ describe("a game with a house that asks for all three", () => {
       move: { ...spin, spins: after.spins },
     });
     expect(poor.status).toBe(409);
+    // Or what she may have won here counts against the 40 she has again in a later test.
+    await post("Ada", "move", { area, table: id, move: { do: "leave" } });
     house = 1000;
   });
 
