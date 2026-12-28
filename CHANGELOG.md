@@ -6,13 +6,13 @@ What changed for people who play or run a game, newest first.
 
 ### Added
 
-- A page in a room can ask how it looks out of doors in town: `WA.room.sky({ isOutside: true })`. A room
-  that events are run in has one light of its own and no weather, so until now its pages couldn't know the
-  hour and the weather staff hold the town at. `hour` ("day", "dusk" or "night") and `weather` (any kind
-  the game has) show those instead of the town's own. The answer is what `sky()` gives, and the `hour`.
-  Those rooms go by the town their lounge is in, or else by the game's main town, also when that town has no
-  real weather. A house in such a town isn't told: it gets the real hour and a clear sky. Rooms look and
-  sound as they did, `sky()` is as it was, and no game has to change anything.
+- A page in a room can ask how it looks out of doors in town: `WA.room.sky({ isOutside: true })`, with the hour
+  and the weather staff hold the town at. Until now the pages of a room that events are run in couldn't know them.
+  `hour` ("day", "dusk" or "night") and `weather` (any kind the game has) show those instead of the town's own.
+  The answer is what `sky()` gives, and the `hour`. No game has to change anything.
+- For that answer, a room that events are run in goes by the town its lounge is in, or else by the game's main
+  town, also when that town has no real weather. A house in such a town isn't told: it gets the real hour and a
+  clear sky. All rooms look and sound as they did.
 - A page that draws figures over the map can put them in the map's light: `WA.room.lightOn([{ x, y }])` gives
   the color of the light at each spot, in map pixels, as `[red, green, blue]`. It has the room's daylight, its
   weather and its burning lamps in it, but not the dark of a room somebody made pitch dark. Anything that
