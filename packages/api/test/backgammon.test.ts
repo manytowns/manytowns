@@ -135,17 +135,19 @@ describe("backgammon", () => {
   });
 
   it("is played well by the computer", { timeout: 60_000 }, () => {
+    const computer = (hard: boolean) => (now: BackgammonPosition) => backgammon.choose!(now, hard);
+    const hard = computer(true);
+    const easy = computer(false);
     const wins = { anything: 0, easy: 0 };
     for (let game = 0; game < 30; game += 1) {
-      const computer = (hard: boolean) => (now: BackgammonPosition) =>
-        backgammon.choose!(now, hard);
-      const hard = computer(true);
-      const easy = computer(false);
       if (play(15, (now) => (now.turn ? hard(now) : anything(now))) === 1) wins.anything += 1;
+    }
+    // Dice are luck: the better one wins about 6 in 10, which only shows in many games.
+    for (let game = 0; game < 400; game += 1) {
       if (play(15, (now) => (now.turn ? hard(now) : easy(now))) === 1) wins.easy += 1;
     }
     expect(wins.anything).toBeGreaterThanOrEqual(28);
-    expect(wins.easy).toBeGreaterThanOrEqual(15);
+    expect(wins.easy).toBeGreaterThan(200);
   });
 
   it("finds its turn soon enough, also with a double", () => {
