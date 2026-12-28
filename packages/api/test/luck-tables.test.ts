@@ -76,14 +76,14 @@ describe("a game that says nothing about the tables", () => {
   });
 });
 
-describe("a game with a house and all of them", () => {
+describe("a game with a house that asks for all three", () => {
   let house = 1000;
   /** What everybody has, by player; whoever isn't in it yet has 40. */
   const bags: Record<string, number> = {};
   const has = (id: string) => bags[id] ?? 40;
   const { post, look } = people(
     {
-      games: { roulette: true, slots: true, chess: false },
+      games: ["roulette", "slots", "raffle"],
       purse: {
         name: async () => "silver",
         of: async (id) => has(id),
@@ -101,7 +101,7 @@ describe("a game with a house and all of them", () => {
   const start = (name: string, area: string, game: string, more: object = {}) =>
     post(name, "start", { area, game, stakes: { kind: "currency" }, setup: {}, ...more });
 
-  it("leaves out the one it turned off", async () => {
+  it("leaves out what isn't on its list", async () => {
     expect((await look("Ada", "game-table")).games).not.toContain("chess");
     expect((await start("Ada", "game-table", "chess")).status).toBe(409);
   });

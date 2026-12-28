@@ -434,9 +434,22 @@ export const GAMES: readonly GameKind[] = [
 
 export const gameKind = (id: string): GameKind | undefined => GAMES.find((one) => one.id === id);
 
-/** The games people can play here, from what the game says (`games` in game/tables.ts). */
-export const gamesOf = ({ games = {} }: { games?: Partial<Record<GameId, boolean>> }): GameId[] =>
-  GAMES.filter(({ id, isAskedFor }) => games[id] ?? !isAskedFor).map(({ id }) => id);
+/**
+ * The games people can start here: those a game lists (`tables.games`), or all but the ones it has
+ * to ask for. A mistake in the list stops the server, so that nobody finds out at a table.
+ */
+export function gamesOf({ games }: { games?: readonly GameId[] }): GameId[] {
+  const unknown = games?.find((id) => !gameKind(id));
+  if (unknown !== undefined) throw new Error(`tables.games has "${unknown}", which is no game.`);
+  if (games?.length === 0) throw new Error("tables.games is empty. List at least one game.");
+  return GAMES.filter(({ id, isAskedFor }) => (games ? games.includes(id) : !isAskedFor)).map(
+    ({ id }) => id,
+  );
+}
+
+/** How currency changes hands, after the line that says who owes it. */
+export const whenMoved = (paid = false): string =>
+  paid ? " The game moves it by itself." : " Staff can move it after the game.";
 
 /** Whether a game can be played for this at all. */
 export const isPlayedFor = (kind: GameKind, stakes: string): boolean =>

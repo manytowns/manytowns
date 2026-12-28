@@ -23,16 +23,19 @@ export interface TablePlace {
 
 /**
  * The games that can be played at a table: what the town has (`gamesOf`), less what staff turned
- * off. When the town has none of those staff left on any more, it is all the town has.
+ * off. When the town has none of those staff left on any more, it is what the town has.
  */
 export function offeredAt(
   { games, stakes }: Pick<TableHouse, "games" | "stakes">,
   town: readonly GameId[],
 ): GameId[] {
   const left = town.filter((id) => games?.includes(id));
-  return GAMES.filter(({ id }) => (left.length > 0 ? left : town).includes(id))
-    .filter((kind) => stakes.some((one) => isPlayedFor(kind, one)))
-    .map(({ id }) => id);
+  const fits = (ids: readonly GameId[]) =>
+    GAMES.filter((kind) => ids.includes(kind.id))
+      .filter((kind) => stakes.some((one) => isPlayedFor(kind, one)))
+      .map(({ id }) => id);
+  // There is always something to pick, also when what staff set no longer fits the town.
+  return [fits(left), fits(town), [...town]].find((ids) => ids.length > 0) ?? [];
 }
 
 export async function houseAt(db: Db, { roomPath, area }: TablePlace): Promise<TableHouse> {

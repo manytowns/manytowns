@@ -70,11 +70,12 @@ export interface TournamentResult {
 
 export interface TableRules {
   /**
-   * Which games people can play, such as `{ roulette: true, raffle: false }`. Default: all but
-   * roulette and slot machines. Playing at those raises the age a game is rated for in some
-   * countries, also without any money.
+   * The games people can start, by id, such as `["mancala", "liars-dice"]`. With a list, games
+   * that come with a later version stay off until they are on it. Default: all but roulette and
+   * the slot machines. Playing at those raises the age a game is rated for in some countries,
+   * also without any money.
    */
-  games?: Partial<Record<GameId, boolean>>;
+  games?: readonly GameId[];
   /** Money to play for, by the coin. Default: people play for fun, or for what they agree on. */
   purse?: {
     /** What it is called now; null while there is none to play for. */

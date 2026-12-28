@@ -10,8 +10,10 @@ import {
   GAMES,
   titleOf,
   type GameId,
+  isPlayedFor,
   type GameKind,
   type Setup,
+  type TableHouse,
 } from "./rp-table-games.ts";
 
 /** Line drawings, each the inside of a 32 by 32 picture. */
@@ -76,15 +78,6 @@ const isOffered = (
       (!rule.needsHouse || worth === "fun" || (worth === "currency" && hasHouse === true)),
   );
 
-/** What a game can be played for. */
-const canPlayFor = (
-  { forCurrency, isAgainstHouse }: GameKind,
-  worth: Stakes["kind"],
-  hasHouse = false,
-): boolean =>
-  worth === "fun" ||
-  (worth === "own" ? !isAgainstHouse : forCurrency && (!isAgainstHouse || hasHouse));
-
 /** What is sent to the server, or the line that says what is still missing. */
 export function whatToSend(
   chosen: Chosen,
@@ -119,13 +112,20 @@ export function whatToSend(
 
 export interface StartPage {
   chosen: Chosen;
-  /** What can be played here. */
-  games: readonly GameId[];
   /** What local currency is called at the game that is on; null where there is none. */
   currency: string | null;
   /** Local currency in the bag, once known, or the line that says why not. */
   purse: number | string | undefined;
   note: string;
+  /** What staff set for this table, and the games that leaves. */
+  house: TableHouse;
+  games: readonly GameId[];
+  /** The game moves currency by itself. */
+  paysItself: boolean;
+  /** What goes above everything, such as a match the reader has to play. */
+  first: Node[];
+  /** Buttons to other pages of this table. */
+  other: Node[];
   /** Something was picked: draw again, and look in the bag when that matters now. */
   changed(): void;
   start(): void;
@@ -139,9 +139,26 @@ function drawIcon(id: GameId): Node {
   return holder.content.firstElementChild!;
 }
 
+/** Move the choice to something this table has. */
+export function keepToHouse(
+  chosen: Chosen,
+  { stakes }: Pick<TableHouse, "stakes">,
+  games: readonly GameId[],
+  hasCurrency: boolean,
+): void {
+  if (!games.includes(chosen.game)) chosen.game = games[0]!;
+  const kind = gameKind(chosen.game)!;
+  const canPick = (one: Stakes["kind"]): boolean =>
+    stakes.includes(one) &&
+    isPlayedFor(kind, one) &&
+    (one !== "currency" || (hasCurrency && (!kind.isAgainstHouse || chosen.hasHouse === true)));
+  if (!canPick(chosen.worth)) {
+    chosen.worth = (["fun", "currency", "own"] as const).find(canPick) ?? "fun";
+  }
+}
+
 export function drawStart(page: StartPage): HTMLElement {
-  const { chosen } = page;
-  if (!page.games.includes(chosen.game)) chosen.game = page.games[0] ?? chosen.game;
+  const { chosen, house } = page;
   const kind = gameKind(chosen.game)!;
   const setup = setupOf(chosen, kind.id);
   const isTwo = kind.mostComputers === 1;
@@ -185,16 +202,13 @@ export function drawStart(page: StartPage): HTMLElement {
     return el("div", "opt", title, answers);
   };
 
-  const offered = GAMES.filter(({ id }) => page.games.includes(id));
-  const games = offered.flatMap(({ id, group, about }, i) => [
-    ...(offered[i - 1]?.group === group ? [] : [el("h3", "", group)]),
+  const here = GAMES.filter(({ id }) => page.games.includes(id));
+  const games = here.flatMap(({ id, group, about }, i) => [
+    ...(here[i - 1]?.group === group ? [] : [el("h3", "", group)]),
     el(
       "label",
       "",
-      radio("what", `what-${id}`, chosen.game === id, () => {
-        chosen.game = id;
-        if (!canPlayFor(gameKind(id)!, chosen.worth, chosen.hasHouse)) chosen.worth = "fun";
-      }),
+      radio("what", `what-${id}`, chosen.game === id, () => (chosen.game = id)),
       drawIcon(id),
       el("span", "", titleOf(id), el("small", "", about)),
     ),
@@ -209,12 +223,14 @@ export function drawStart(page: StartPage): HTMLElement {
     );
   const bag =
     typeof page.purse === "number" ? `You have ${page.purse} in your bag.` : (page.purse ?? "");
+  const settled = page.paysItself ? "paid after each round" : "settled after the game";
   const currency = kind.chips
-    ? `A chip is 1, settled after the game. ${bag}`
-    : `Settled after the game. ${bag}`;
+    ? `A chip is 1, ${settled}. ${bag}`
+    : `${settled[0]!.toUpperCase()}${settled.slice(1)}. ${bag}`;
+  const most = Math.min(EACH_MAX, house.most ?? EACH_MAX);
   const each = el("input");
-  Object.assign(each, { id: "each", type: "number", min: "1", max: String(EACH_MAX) });
-  each.setAttribute("value", "2");
+  Object.assign(each, { id: "each", type: "number", min: "1", max: String(most) });
+  each.setAttribute("value", String(Math.min(2, most)));
   each.setAttribute(
     "aria-label",
     `Local currency ${kind.words ? "for a ticket" : "from each loser"}`,
@@ -247,14 +263,27 @@ export function drawStart(page: StartPage): HTMLElement {
             ? "What does the loser owe?"
             : "What does everybody else owe the winner?",
     ),
-    worth("fun", "Nothing, just for fun"),
-    ...(page.currency && canPlayFor(kind, "currency", chosen.hasHouse)
+    ...(house.stakes.includes("fun") ? [worth("fun", "Nothing, just for fun")] : []),
+    ...(house.stakes.includes("currency") &&
+    kind.forCurrency &&
+    page.currency &&
+    (!kind.isAgainstHouse || chosen.hasHouse)
       ? [worth("currency", `Local currency (${page.currency})`, el("small", "", currency.trim()))]
       : []),
     ...(chosen.worth === "currency" && !kind.chips
-      ? [el("label", "each", each, kind.words?.each ?? "from each loser")]
+      ? [
+          el(
+            "label",
+            "each",
+            each,
+            house.most ? `${most} at most, ` : "",
+            kind.words?.each ?? "from each loser",
+          ),
+        ]
       : []),
-    ...(canPlayFor(kind, "own") ? [worth("own", "Something you name")] : []),
+    ...(house.stakes.includes("own") && !kind.isAgainstHouse
+      ? [worth("own", "Something you name")]
+      : []),
     ...(chosen.worth === "own" ? [words] : []),
   );
 
@@ -321,7 +350,12 @@ export function drawStart(page: StartPage): HTMLElement {
   return el(
     "section",
     "start",
-    el("h2", "", "Start a game"),
+    el("div", "top", el("h2", "", "Start a game"), el("div", "acts", ...page.other)),
+    ...(house.words ? [el("p", "words", house.words)] : []),
+    ...(house.most && kind.chips
+      ? [el("p", "quiet", `Nobody bets more than ${house.most} at a time here.`)]
+      : []),
+    ...page.first,
     el(
       "div",
       "sides",

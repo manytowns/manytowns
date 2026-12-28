@@ -5,7 +5,7 @@ by copying Anytown. As it comes, it is already a town to walk and talk in.
 
 A file in it names the version of the engine it is made for. Its scripts fetch that version, and put the
 game in the engine's `games` folder to build the two together. So your game never holds a copy of the
-engine, and a new version changes nothing until you name it.
+engine, and a new version changes nothing until you name it. [versions.md](versions.md) says what the numbers mean.
 
 ## The three rules
 
@@ -54,23 +54,60 @@ Give the engine the words, not only the facts: it doesn't know what your things 
 has contests, for example, `contests` in `town.ts` tells the engine who is in one, and `says` is what
 others in the room read over their names. How a contest goes is up to your game.
 
+### Playing at the tables for something of your game's own
+
+The engine keeps the cards and works out who owes what. It never touches a coin or an item itself: it asks your
+game. All of it is pretend, never for real money. In `tables` you can answer:
+
+```ts
+tables: {
+  purse: {
+    name: async () => "Mill pennies",
+    of: async (playerId) => pennies.of(playerId),
+    // After each round. All of it or nothing, and only once for each key.
+    pay: async ({ key, from, to, amount, title }) => pennies.move({ key, from, to, amount, title }),
+    // The most the house can lose now. Leave it out, and games against the house are only for fun.
+    house: async () => pennies.inTheTill(),
+  },
+  // Who won a round, whatever it was for. Hand over an item here, or count wins.
+  over: async (result) => { ... },
+  // The same for a whole tournament.
+  tournament: async (result) => { ... },
+},
+```
+
+- `from` or `to` is `null` when it is the house that pays or is paid.
+- The engine asks again with the same `key` when it couldn't tell whether something worked, for up to three days. Keep the
+  keys, and do nothing the second time.
+- Throw `Refusal` when somebody can't pay. They get up from the table, and the debt stays on its slip for staff.
+- Without `pay`, nothing moves by itself. The slip says who owes what, and staff move it.
+
+Staff set the rules of each table from the table itself: its name, the games, what can be played for, the highest bet, who
+deals for the house and the color. Your game has to do nothing for that, nor for tournaments and for watching.
+
 Towns start at the real time of day. `startHour: "22:00"` has them all start at that hour and stay there,
 until staff pick another hour or the real time on the lights page. What they picked is kept, and a map that names an
 hour of its own keeps that.
 
 ### Which games are at the tables
 
-People can start any game at a table except roulette and the slot machines, which your game has to ask for.
-`tables.games` in `town.ts` turns each one on or off by its id:
+People can start any of the engine's games at a table, except roulette and the slot machines. To choose which, list
+them by id in `town.ts`:
 
 ```ts
-tables: { games: { roulette: true, slots: true, raffle: false } },
+tables: { games: ["mancala", "liars-dice", "raffle"] },
 ```
+
+The ids are `draw-poker`, `holdem`, `twenty-one`, `farkle`, `liars-dice`, `crown-and-anchor`, `roulette`, `slots`,
+`raffle`, `chess`, `checkers`, `four-in-a-row` and `mancala`. With a list, games that come with a later version stay
+off until you add them. A game that is being played when you take it off the list can be finished. The server doesn't
+start with an id it doesn't know, or with an empty list.
 
 Everything at the tables is pretend. Never sell chips, tickets or the currency they stand for, and never let
 anybody turn a win into money or something worth money. With real money on either side it can be gambling by
 law. Also without any money, a game where people can play at roulette or a slot machine is rated for adults in some
-countries, such as Australia, and app stores ask about it. If children play your game, leave these two off.
+countries, such as Australia, and app stores ask about it. If children play your game, keep
+these two off the list.
 
 The odds are part of the house rules, and everybody reads them before they sit down: how many zeros the wheel
 has, and how much a slot machine pays back in the long run.

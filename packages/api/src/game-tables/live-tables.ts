@@ -116,11 +116,10 @@ export function slipOf(table: Row, seats: readonly SeatRow[], paysItself = false
     (paysItself ? settleWithHouse(owed, houseName(setupOf(table))) : settleUp(played));
   return {
     counts: game.chips ? "chips" : setupOf(table).each > 0 ? "currency" : "games",
-    stakes: stakesOf(table),
+    stakes: stakesOf(table, paysItself),
     seats: played,
     debts: table.stakes === "fun" ? [] : debts,
     closed: table.closedAt !== null,
-    ...(paysItself && table.stakes === "currency" ? { paid: true as const } : {}),
   };
 }
 
@@ -128,9 +127,17 @@ export function slipOf(table: Row, seats: readonly SeatRow[], paysItself = false
 export const setupOf = ({ state }: Pick<Row, "state">): Setup =>
   (state as { setup?: Setup }).setup ?? PLAIN_SETUP;
 
-export function stakesOf(table: Pick<Row, "stakes" | "stakesText" | "state">): Stakes {
+export function stakesOf(
+  table: Pick<Row, "stakes" | "stakesText" | "state">,
+  paysItself = false,
+): Stakes {
   const { each } = setupOf(table);
-  return { kind: table.stakes, text: table.stakesText, ...(each > 0 ? { each } : {}) };
+  return {
+    kind: table.stakes,
+    text: table.stakesText,
+    ...(each > 0 ? { each } : {}),
+    ...(paysItself && table.stakes === "currency" ? { paid: true as const } : {}),
+  };
 }
 
 /** The uuid of the one change that can be made at this step of a table. */
@@ -444,6 +451,7 @@ export function createLiveTables(
       characterId ? matches.waitingFor(characterId) : [],
     ]);
     return {
+      town,
       tournaments,
       mine: waiting.map(({ id, tournament, game, others, tableId }) => ({
         ...{ id, tournament, game, others },
@@ -480,6 +488,7 @@ export function createLiveTables(
     if (openSite && isSeated) lookedAt.set(table.id, now().getTime());
     if (shown) seeWatching(table.id, player.id, isSeated ? null : nameOf(shown));
     const match = await matches.matchAt(db, table.id);
+    const decided = match ? null : await matches.decidedAt(table.id);
     // Computer players have no character, so the screen gives them a face.
     const faces = setup.computers > 0 ? readyMadeFaces(config.publicMapStorageUrl) : [];
     return {
@@ -489,7 +498,7 @@ export function createLiveTables(
         id: table.id,
         title: titleOf(table.game),
         move: table.moves,
-        stakes: stakesOf(table),
+        stakes: stakesOf(table, paysItself),
         faces,
         turnLeftMs: table.turnEndsAt
           ? Math.max(0, table.turnEndsAt.getTime() - now().getTime())
@@ -499,13 +508,16 @@ export function createLiveTables(
         view: game.view(table.state, me),
         slip: slipOf(table, seats, paysItself),
         watching: watchersOf(table.id),
-        match: match && {
-          name: match.tournament.name,
-          round: match.round,
-          wins: match.tournament.wins,
-          people: match.people.map(({ name }) => name),
-          canSit: me !== null && match.people.some(({ id }) => id === me),
-        },
+        match: decided
+          ? { ...decided, wins: 1, people: [], canSit: true }
+          : match && {
+              name: match.tournament.name,
+              round: match.round,
+              wins: match.tournament.wins,
+              people: match.people.map(({ name }) => name),
+              winner: null,
+              canSit: me !== null && match.people.some(({ id }) => id === me),
+            },
       },
       last: null,
       currency: null,

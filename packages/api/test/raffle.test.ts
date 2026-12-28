@@ -159,7 +159,7 @@ describe("which games there are", () => {
     expect(gamesOf({})).toContain("raffle");
     expect(gamesOf({})).not.toContain("roulette");
     expect(gamesOf({})).not.toContain("slots");
-    const some = gamesOf({ games: { roulette: true, raffle: false, chess: false } });
+    const some = gamesOf({ games: ["roulette", "mancala"] });
     expect(some).toContain("roulette");
     expect(some).not.toContain("raffle");
     expect(some).not.toContain("chess");

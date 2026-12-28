@@ -216,7 +216,7 @@ export function createTournaments(db: Db, rules: Pick<TableRules, "tournament" |
             }),
             winner: match.winnerCharacterId,
             isOn,
-            where: isOn ? (room ?? "town") : null,
+            where: isOn ? room : null,
           });
         }
         const final = rounds.at(-1);
@@ -408,6 +408,27 @@ export function createTournaments(db: Db, rules: Pick<TableRules, "tournament" |
           .filter(({ characterId }) => found.match.characterIds.includes(characterId))
           .map(({ characterId, name }) => ({ id: characterId, name })),
       };
+    },
+
+    /** What was decided at a table last, for whoever still sits there. */
+    async decidedAt(tableId: string) {
+      const [found] = await db
+        .select({
+          name: tournaments.name,
+          round: tournamentMatches.round,
+          winner: tournamentPeople.name,
+        })
+        .from(tournamentMatches)
+        .innerJoin(tournaments, eq(tournaments.id, tournamentMatches.tournamentId))
+        .innerJoin(
+          tournamentPeople,
+          and(
+            eq(tournamentPeople.tournamentId, tournaments.id),
+            eq(tournamentPeople.characterId, tournamentMatches.winnerCharacterId),
+          ),
+        )
+        .where(eq(tournamentMatches.tableId, tableId));
+      return found ?? null;
     },
 
     /**
