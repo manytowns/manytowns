@@ -72,6 +72,15 @@ packages/theme/*
 !games/*/props/**
 !games/*/map-sheets/
 !games/*/map-sheets/**
+# The same of the engine's packs of props that a game may turn on.
+!themes/
+themes/*
+!themes/*/
+themes/*/*
+!themes/*/props/
+!themes/*/props/**
+!themes/*/map-sheets/
+!themes/*/map-sheets/**
 # The list of its own character parts. The avatar service reads their sheets from the disk.
 !games/*/characters/
 games/*/characters/*

@@ -1,3 +1,4 @@
+import { THEMES } from "@manytowns/wa-maps/src/game-props.ts";
 import type { ApiConfig } from "../config.ts";
 import { fetchBoundedMapStorageBytes, fetchServedWam, mapStorageRoot } from "../served-wam.ts";
 
@@ -14,6 +15,9 @@ export const ENGINE_SHEETS_FOLDER = "pictures/engine-sheets";
  * because a map goes on showing those it was built with. */
 export const GAME_SHEETS_FOLDER = "pictures/game-sheets";
 export const SETTING_SHEETS_FOLDER = "pictures/setting-sheets";
+/** Where it keeps the list of the sheets of one of the engine's packs, "themes/offices". */
+export const themeSheetsFolder = (theme: string): string =>
+  `pictures/${theme.replace("themes/", "theme-")}-sheets`;
 /** Where it keeps the list of the props people can place, and their pictures (prop-collection.ts). */
 export const PROP_COLLECTION_FOLDER = "pictures/prop-collection";
 export const sheetsFolderOf = (list: string, version: string): string => `${list}-${version}`;
@@ -49,10 +53,14 @@ async function sharedArt(
   config: MapStorageConfig,
   fetchImpl: typeof fetch,
 ): Promise<(tileset: string) => URL> {
+  const folders = [
+    ...[ENGINE_SHEETS_FOLDER, GAME_SHEETS_FOLDER, SETTING_SHEETS_FOLDER],
+    ...THEMES.map((theme) => themeSheetsFolder(`themes/${theme}`)),
+  ];
   // Most games bring no props. The game's own list is always the newest, so it goes first.
   const [first, newer, ...brought] = await Promise.all([
     readSheetsList(config, SHARED_SHEETS_FOLDER, fetchImpl),
-    ...[ENGINE_SHEETS_FOLDER, GAME_SHEETS_FOLDER, SETTING_SHEETS_FOLDER].map((folder) =>
+    ...folders.map((folder) =>
       readSheetsList(config, folder, fetchImpl).then(
         (list) => ({ ...list, folder: sheetsFolderOf(folder, list.version) }),
         () => null,

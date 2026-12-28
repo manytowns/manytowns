@@ -1,0 +1,646 @@
+{
+  "schemaVersion": "authored-prop-regions@1",
+  "categories": [
+    {
+      "id": "mt-kitchen",
+      "label": "Modern Kitchen",
+      "description": "Counters, cabinets, a fridge, a stove and small machines."
+    }
+  ],
+  "sources": [
+    {
+      "key": "authored-modern-kitchens-wood",
+      "title": "Modern Kitchens: wood and dark things",
+      "path": "themes/modern-kitchens/assets/lpc-revised-modern-kitchens/wood.png",
+      "keepFrame": true,
+      "promotion": {
+        "folder": "lpc-revised-modern-kitchens",
+        "packName": "props-authored-modern-kitchens-wood",
+        "retone": "oklab",
+        "copyright": "LPC Revised - Eliza Wyatt, Lanea Zimmerman et al. (OGA-BY-3.0; CREDITS.txt ships)",
+        "toneRange": [
+          0.181837724948108,
+          0.7596435981022153
+        ]
+      },
+      "prefabs": {
+        "TALL_CABINET_WITH_DISHES": {
+          "rect": [
+            0,
+            0,
+            32,
+            96
+          ],
+          "class": "prop",
+          "category": "mt-kitchen",
+          "tags": [
+            "modern-kitchens"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          }
+        },
+        "TALL_PANTRY": {
+          "rect": [
+            32,
+            0,
+            32,
+            96
+          ],
+          "class": "prop",
+          "category": "mt-kitchen",
+          "tags": [
+            "modern-kitchens"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          }
+        },
+        "MODERN_COUNTER_WITH_DISHES": {
+          "rect": [
+            64,
+            0,
+            32,
+            64
+          ],
+          "class": "prop",
+          "category": "mt-kitchen",
+          "tags": [
+            "modern-kitchens"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          }
+        },
+        "MODERN_COUNTER_WITH_DOORS": {
+          "rect": [
+            96,
+            0,
+            32,
+            64
+          ],
+          "class": "prop",
+          "category": "mt-kitchen",
+          "tags": [
+            "modern-kitchens"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          }
+        },
+        "MODERN_COUNTER_WITH_DRAWERS": {
+          "rect": [
+            128,
+            0,
+            32,
+            64
+          ],
+          "class": "prop",
+          "category": "mt-kitchen",
+          "tags": [
+            "modern-kitchens"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          }
+        },
+        "MODERN_COUNTER_WITH_POTS": {
+          "rect": [
+            160,
+            0,
+            32,
+            64
+          ],
+          "class": "prop",
+          "category": "mt-kitchen",
+          "tags": [
+            "modern-kitchens"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          }
+        },
+        "MODERN_COUNTER_WITH_SINK": {
+          "rect": [
+            192,
+            0,
+            32,
+            64
+          ],
+          "class": "prop",
+          "category": "mt-kitchen",
+          "tags": [
+            "modern-kitchens"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          }
+        },
+        "KITCHEN_ISLAND": {
+          "rect": [
+            224,
+            0,
+            96,
+            64
+          ],
+          "class": "prop",
+          "category": "mt-kitchen",
+          "tags": [
+            "modern-kitchens"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 3,
+            "rows": 1
+          }
+        },
+        "WALL_CABINET_WITH_COOKBOOKS": {
+          "rect": [
+            320,
+            0,
+            32,
+            32
+          ],
+          "class": "wall-mount",
+          "category": "mt-kitchen",
+          "tags": [
+            "modern-kitchens"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "wall"
+          ],
+          "placementAnchors": [
+            "structure"
+          ],
+          "collision": "none"
+        },
+        "WALL_CABINET_WITH_DISHES": {
+          "rect": [
+            352,
+            0,
+            32,
+            32
+          ],
+          "class": "wall-mount",
+          "category": "mt-kitchen",
+          "tags": [
+            "modern-kitchens"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "wall"
+          ],
+          "placementAnchors": [
+            "structure"
+          ],
+          "collision": "none"
+        },
+        "WALL_CABINET_WITH_DOORS": {
+          "rect": [
+            384,
+            0,
+            32,
+            32
+          ],
+          "class": "wall-mount",
+          "category": "mt-kitchen",
+          "tags": [
+            "modern-kitchens"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "wall"
+          ],
+          "placementAnchors": [
+            "structure"
+          ],
+          "collision": "none"
+        },
+        "WALL_CABINET_WITH_POTS": {
+          "rect": [
+            416,
+            0,
+            32,
+            32
+          ],
+          "class": "wall-mount",
+          "category": "mt-kitchen",
+          "tags": [
+            "modern-kitchens"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "wall"
+          ],
+          "placementAnchors": [
+            "structure"
+          ],
+          "collision": "none"
+        }
+      }
+    },
+    {
+      "key": "authored-modern-kitchens-bright",
+      "title": "Modern Kitchens: other things",
+      "path": "themes/modern-kitchens/assets/lpc-revised-modern-kitchens/bright.png",
+      "keepFrame": true,
+      "promotion": {
+        "folder": "lpc-revised-modern-kitchens",
+        "packName": "props-authored-modern-kitchens-bright",
+        "retone": "lut",
+        "copyright": "LPC Revised - Eliza Wyatt, Lanea Zimmerman et al. (OGA-BY-3.0; CREDITS.txt ships)"
+      },
+      "prefabs": {
+        "FRIDGE_E": {
+          "rect": [
+            0,
+            0,
+            32,
+            64
+          ],
+          "class": "prop",
+          "category": "mt-kitchen",
+          "tags": [
+            "modern-kitchens"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          }
+        },
+        "FRIDGE_S": {
+          "rect": [
+            32,
+            0,
+            32,
+            64
+          ],
+          "class": "prop",
+          "category": "mt-kitchen",
+          "tags": [
+            "modern-kitchens"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          }
+        },
+        "FRIDGE_W": {
+          "rect": [
+            64,
+            0,
+            32,
+            64
+          ],
+          "class": "prop",
+          "category": "mt-kitchen",
+          "tags": [
+            "modern-kitchens"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          }
+        },
+        "WHITE_STOVE": {
+          "rect": [
+            96,
+            0,
+            32,
+            64
+          ],
+          "class": "prop",
+          "category": "mt-kitchen",
+          "tags": [
+            "modern-kitchens"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          }
+        },
+        "COFFEE_CUP": {
+          "rect": [
+            128,
+            0,
+            32,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-kitchen",
+          "tags": [
+            "modern-kitchens"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none"
+        },
+        "COFFEE_MAKER": {
+          "rect": [
+            160,
+            0,
+            32,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-kitchen",
+          "tags": [
+            "modern-kitchens"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none"
+        }
+      }
+    },
+    {
+      "key": "authored-modern-kitchens-drawn",
+      "title": "Modern Kitchens: drawn for Manytowns",
+      "path": "themes/modern-kitchens/assets/drawn-modern-kitchens/drawn.png",
+      "keepFrame": true,
+      "promotion": {
+        "folder": "drawn-modern-kitchens",
+        "packName": "props-authored-modern-kitchens-drawn",
+        "retone": "lut",
+        "copyright": "Modern Kitchens, drawn for Manytowns"
+      },
+      "prefabs": {
+        "MICROWAVE": {
+          "rect": [
+            0,
+            0,
+            32,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-kitchen",
+          "tags": [
+            "modern-kitchens"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none"
+        },
+        "TOASTER": {
+          "rect": [
+            32,
+            0,
+            32,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-kitchen",
+          "tags": [
+            "modern-kitchens"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none"
+        }
+      }
+    }
+  ]
+}

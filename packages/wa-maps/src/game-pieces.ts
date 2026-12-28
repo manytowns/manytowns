@@ -38,7 +38,8 @@ export const NO_PIECES: GamePieces = { lights: {}, unlit: {}, flicker: [], doors
 /** What the props of a setting and a game do, by their own lists, and what the game says beside. */
 export function allPieces(props?: GameProps, beside: GamePieces = NO_PIECES): GamePieces {
   const under = props?.setting ? allPieces(props.setting) : NO_PIECES;
-  return [props?.pieces ?? {}, beside].reduce<GamePieces>(
+  const packs = (props?.themes ?? []).map((theme) => theme.pieces ?? {});
+  return [...packs, props?.pieces ?? {}, beside].reduce<GamePieces>(
     (all, more) => ({
       lights: { ...all.lights, ...more.lights },
       unlit: { ...all.unlit, ...more.unlit },

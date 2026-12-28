@@ -36,7 +36,7 @@ export function assertGameCatalog(): void {
   for (const { folder, electedLicense, originUrls } of broughtEntries()) {
     if (!isSafeFolderName(folder) || BY_FOLDER.has(folder) || seen.has(folder)) {
       throw new Error(
-        `The game cannot call a folder of art "${folder}": the engine, its setting or the game itself has one already.`,
+        `The game cannot call a folder of art "${folder}": the engine, one of its packs, its setting or the game itself has one already.`,
       );
     }
     if (!electedLicense || (electedLicense !== "project-owned" && !originUrls[0])) {

@@ -13,7 +13,7 @@ const PREFAB_NAME = /^[A-Z0-9]+(?:_[A-Z0-9]+)*$/u;
 const NAMESPACE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/u;
 const PRESENTATION_CATEGORY = /^mt-[a-z0-9]+(?:-[a-z0-9]+)*$/u;
 /** Under `assets`, the engine's or a game's. */
-const ATLAS_PATH = /^(?:games\/[a-z0-9]+(?:-[a-z0-9]+)*\/)?assets\//u;
+const ATLAS_PATH = /^(?:(?:games|themes)\/[a-z0-9]+(?:-[a-z0-9]+)*\/)?assets\//u;
 const MAX_ATLAS_DIMENSION = 4_096;
 const MAX_PROP_DIMENSION = 256;
 const MAX_PROP_CELLS = 65_536;

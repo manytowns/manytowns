@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "game-prop-catalog@1",
+  "entries": [
+    {
+      "folder": "lpc-revised-offices",
+      "title": "LPC Revised, offices",
+      "vendor": "Eliza Wyatt",
+      "originUrls": [
+        "https://github.com/ElizaWy/LPC"
+      ],
+      "license": [
+        "OGA-BY-3.0"
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseEvidence": "CREDITS.txt (LPC Revised says it for each picture)",
+      "shippable": true,
+      "committable": true,
+      "camera": "lpc",
+      "categories": [
+        "props"
+      ],
+      "wang": "none",
+      "status": "active-lpc",
+      "utilized": true,
+      "authors": [
+        "Eliza Wyatt (DeathsDarling)",
+        "Lanea Zimmerman (Sharm)"
+      ],
+      "creditsFile": "CREDITS.txt"
+    },
+    {
+      "folder": "drawn-offices",
+      "title": "Offices, drawn for Manytowns",
+      "vendor": "Manytowns, with AI tools",
+      "originUrls": [],
+      "license": [
+        "project-owned"
+      ],
+      "electedLicense": "project-owned",
+      "licenseEvidence": "CREDITS.txt",
+      "shippable": true,
+      "committable": true,
+      "camera": "lpc",
+      "categories": [
+        "props"
+      ],
+      "wang": "none",
+      "status": "active-lpc",
+      "utilized": true,
+      "authors": [
+        "project-owned"
+      ],
+      "creditsFile": "CREDITS.txt"
+    }
+  ]
+}

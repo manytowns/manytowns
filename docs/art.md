@@ -177,7 +177,35 @@ export const game: Game = {
 - On a site that is running, new props wait on the staff page for props until somebody lets them in. One button there
   publishes all the new ones at once. Those that staff took back stay as they are.
 - The list that people choose from in their homes, and its pictures, are put in place each time the game starts, from
-  the finished `map-sheets`. That covers the engine's props, a setting's and the game's own.
+  the finished `map-sheets`. That covers the engine's props and its packs, a setting's and the game's own.
+
+## Packs of props a game can turn on
+
+Every town gets the engine's everyday things. Things for one kind of place are in packs, in `themes` at the top of the
+repository, and a game has only those it asks for:
+
+| Pack              | What is in it                                                                                       |
+| ----------------- | --------------------------------------------------------------------------------------------------- |
+| `modern-kitchens` | Counters with doors, drawers, dishes or a sink, an island, wall cabinets, a fridge and a stove      |
+| `offices`         | Desks, office chairs, a reception desk, bookcases, filing cabinets, computers, phones and paper     |
+| `shops`           | Shelves with goods, vending machines, a cash register, shopping carts, and what a tailor works with |
+
+Name them where the game reads its props. It needs none of its own for that, and it can have a setting's too:
+
+```ts
+const props = readGameProps("mytown", { themes: ["offices", "shops"] });
+const all = readGameProps("mytown", { setting: "old-mill", themes: ["offices"] });
+```
+
+- Each pack has a shelf in the map maker. On a site that is running, its props wait on the staff page for props like
+  other new ones. Run `first-start` again after you turn on a pack, so that its pictures are where the maps are.
+- Leave a pack on once something from it stands on a map. A map can't be built again without it.
+- A game or a setting can't use the names of a pack it turned on. The build says which name it is.
+- For a world release, `emit-entity-collection.py` and `evidence:v5b-h` take `--themes offices,shops` after
+  `--game mytown`.
+
+**To change a pack or add one**, work in `themes/<name>` as in a game's folder and run `game:props themes/<name>`. A new
+one goes into `THEMES` in `packages/wa-maps/src/game-props.ts` too. Only art that may be passed on can be in it.
 
 ## Props that a whole setting shares
 

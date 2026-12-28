@@ -19,7 +19,7 @@ const PREFAB_NAME = /^[A-Z0-9]+(?:_[A-Z0-9]+)*$/;
 const NAMESPACE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const PRESENTATION_CATEGORY = /^mt-[a-z0-9]+(?:-[a-z0-9]+)*$/;
 /** Under `assets`, the engine's or a game's. */
-const ATLAS_PATH = /^(?:games\/[a-z0-9]+(?:-[a-z0-9]+)*\/)?assets\//;
+const ATLAS_PATH = /^(?:(?:games|themes)\/[a-z0-9]+(?:-[a-z0-9]+)*\/)?assets\//;
 const SHA256 = /^[0-9a-f]{64}$/;
 const SEMANTIC_ROLE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 

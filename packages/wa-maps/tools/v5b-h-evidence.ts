@@ -18,6 +18,7 @@ import {
 interface WhoseProps {
   readonly game?: string;
   readonly setting?: string;
+  readonly themes?: string;
 }
 
 type Command =
@@ -40,8 +41,8 @@ type Command =
 
 function usage(): never {
   throw new V5bHEvidenceError(
-    "usage: prepare --authorization-reference <nonsecret-id> --output <new-path> [--game <game> [--setting <setting>]] " +
-      "| check --evidence <existing-path> [--game <game> [--setting <setting>]] " +
+    "usage: prepare --authorization-reference <nonsecret-id> --output <new-path> [--game <game> [--setting <setting>] [--themes <pack,pack>]] " +
+      "| check --evidence <existing-path> [--game <game> [--setting <setting>] [--themes <pack,pack>]] " +
       "| diff --approved <approved-path> --candidate <fresh-path>",
   );
 }
@@ -57,21 +58,23 @@ function option(args: readonly string[], name: string): string {
 
 /** The game and the setting that `prepare` and `check` may name, and the other options. */
 function splitGame(args: readonly string[]): { own: readonly string[]; whose: WhoseProps } {
-  const whose: { game?: string; setting?: string } = {};
+  const whose: { game?: string; setting?: string; themes?: string } = {};
   let own = args;
-  for (const name of ["game", "setting"] as const) {
+  for (const name of ["game", "setting", "themes"] as const) {
     const at = own.indexOf(`--${name}`);
     if (at < 0) continue;
     whose[name] = option(own, `--${name}`);
     own = own.toSpliced(at, 2);
   }
-  if (whose.setting !== undefined && whose.game === undefined) usage();
+  if ((whose.setting ?? whose.themes) !== undefined && whose.game === undefined) usage();
   return { own, whose };
 }
 
 /** Puts in the props the release will have, as the game's own release script does. */
-function useProps({ game, setting }: WhoseProps): void {
-  setGameProps(game === undefined ? undefined : readGameProps(game, setting));
+function useProps({ game, setting, themes }: WhoseProps): void {
+  setGameProps(
+    game === undefined ? undefined : readGameProps(game, { setting, themes: themes?.split(",") }),
+  );
   assertGamePropsFit();
 }
 

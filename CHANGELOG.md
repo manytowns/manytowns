@@ -70,6 +70,10 @@ What changed for people who play or run a game, newest first.
   "Food & Meals".
 - **Market stalls with cloth roofs**, six of them: bread, fruit and vegetables, cheese, and empty ones in red, green and
   blue to set your own goods out on.
+- **Packs of props that a game can turn on**: `offices` (50 pieces), `modern-kitchens` (20) and `shops` (32, with what a
+  tailor needs). They are off until a game names them: `readGameProps("mytown", { themes: ["offices"] })`. They are out of
+  LPC Revised by Eliza Wyatt and others, and nine pieces are drawn for Manytowns. See "Packs of props a game can turn on"
+  in `docs/art.md`.
 - **A game can give letters, papers and keys its own look.** Its `theme.json` sets the desk's picture and size, the
   colors of buttons, tabs, headings and ink, and the fonts. A `letters` folder in its theme can bring its own papers,
   envelope, seal, marks and icons, and it can swap or rename the handwritings. What it leaves out stays as it was. See

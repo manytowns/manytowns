@@ -1,0 +1,614 @@
+{
+  "schemaVersion": "prop-presentation-taxonomy@1",
+  "taxonomyRevision": 3,
+  "manifestSourceDigest": "4a403066c958dc4761d2ab9014fc22c69ec06796e8518a68351bd96734704207",
+  "classificationInputDigest": "188444c04a4985cc12f0a560ba1ff42cab6e0de06acffebaf6a834c81adb04f6",
+  "itemCount": 50,
+  "categories": [
+    {
+      "id": "mt-building",
+      "label": "Building Pieces",
+      "order": 1,
+      "description": "Doors, windows, floors, columns, pillars, canopies, bridges, and structural sections."
+    },
+    {
+      "id": "mt-structures",
+      "label": "Structures & Shelters",
+      "order": 2,
+      "description": "Tents, market stalls, sheds, outhouses, stages, roof sections, and other complete placeable structures."
+    },
+    {
+      "id": "mt-furniture",
+      "label": "Furniture & Decor",
+      "order": 3,
+      "description": "Beds, seating, tables, counters, shelving, cabinets, curtains, paintings, statuary, and room decor."
+    },
+    {
+      "id": "mt-storage",
+      "label": "Crates, Barrels & Sacks",
+      "order": 4,
+      "description": "Crates, barrels, chests, sacks, baskets, hay, firewood, and stored cargo."
+    },
+    {
+      "id": "mt-containers",
+      "label": "Bottles, Pots & Buckets",
+      "order": 5,
+      "description": "Bottles, pots, buckets, cauldrons, bowls, plates, and other portable vessels."
+    },
+    {
+      "id": "mt-workshop",
+      "label": "Workshop & Tools",
+      "order": 6,
+      "description": "Anvils, blacksmithing equipment, farm and hand tools, workbenches, and craft gear."
+    },
+    {
+      "id": "mt-weapons",
+      "label": "Weapons & Training",
+      "order": 7,
+      "description": "Bows, crossbows, arrows, spears, axes, weapon racks, armor, and targets."
+    },
+    {
+      "id": "mt-fire-light",
+      "label": "Fire & Light",
+      "order": 8,
+      "description": "Torches, lanterns, braziers, fires, hearths, stoves, ovens, and heaters."
+    },
+    {
+      "id": "mt-signs",
+      "label": "Signs & Markers",
+      "order": 9,
+      "description": "Wayfinding and shop signs, banners, flags, grave markers, and monuments."
+    },
+    {
+      "id": "mt-town-fixtures",
+      "label": "Street & Town Fixtures",
+      "order": 10,
+      "description": "Bins, traffic control, fountains, wells, clotheslines, civic apparatus, and street fixtures."
+    },
+    {
+      "id": "mt-vehicles",
+      "label": "Vehicles & Carts",
+      "order": 11,
+      "description": "Cars, carts, wagons, wheels, tires, and vehicle parts."
+    },
+    {
+      "id": "mt-trees",
+      "label": "Trees & Bushes",
+      "order": 12,
+      "description": "Trees, conifers, bushes, shrubs, stumps, and woody deadfall."
+    },
+    {
+      "id": "mt-plants",
+      "label": "Plants & Ground Cover",
+      "order": 13,
+      "description": "Flowers, grasses, reeds, vines, fungi, cacti, and low vegetation."
+    },
+    {
+      "id": "mt-terrain",
+      "label": "Rocks & Ground Details",
+      "order": 14,
+      "description": "Rocks, sand features, puddles, bones, and natural ground dressing."
+    },
+    {
+      "id": "mt-ruins",
+      "label": "Ruins & Scrap",
+      "order": 15,
+      "description": "Rubble, broken floors, ruined structures, debris, and salvage."
+    },
+    {
+      "id": "mt-food",
+      "label": "Food & Meals",
+      "order": 16,
+      "description": "Bread, cakes, fruit, vegetables, meat, fish, wine, and meals in a bowl or on a plate."
+    },
+    {
+      "id": "mt-office",
+      "label": "Office",
+      "order": 17,
+      "description": "Desks, office chairs, machines, computers and paper."
+    }
+  ],
+  "items": [
+    {
+      "manifestKey": "mt:authored-offices-bright:BLACK_LAPTOP_N",
+      "sourceDigest": "970c038f43df276f987b70a4a26553ad4e45d615c039ef949c31b337c106cdb5",
+      "semanticInputDigest": "4a01a1e336f9a4c24ef6a331d202c78d36b3f9002c5f994e4bc9c4b5a6a7af0d",
+      "presentationCategory": "mt-office",
+      "tags": [
+        "offices"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-offices-bright:BLACK_LAPTOP_S",
+      "sourceDigest": "2f91859a83ddb5a22d35f85adb5f061c9e2859b1a66a5d67de184469695cfd4b",
+      "semanticInputDigest": "9f00faffd62674fdb93513140cc0aa563d34a92a359d79de8f5fb6a5aaa7b121",
+      "presentationCategory": "mt-office",
+      "tags": [
+        "offices"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-offices-bright:BLACK_WASTE_BIN",
+      "sourceDigest": "681558bcba438bca79c8ebeca41a9e6f66fa24ed3a53e79eb49ff8e30367d0eb",
+      "semanticInputDigest": "3f08f33da0f0f456f4357e4ebf324d1ca680f4d17b0e0561a929cf9647336dce",
+      "presentationCategory": "mt-office",
+      "tags": [
+        "offices"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-offices-bright:BLUE_PHONE",
+      "sourceDigest": "1b69f8b19a04bb768b881db424f4878fa49142616e3fd9e82e69016c480060be",
+      "semanticInputDigest": "4d6f1382f8ed4a9b654fc16e622e9bc4870b5113e20b414f4f90036e85ae8331",
+      "presentationCategory": "mt-office",
+      "tags": [
+        "offices"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-offices-bright:BLUE_RECYCLING_BIN",
+      "sourceDigest": "1038ad0a8027bc74052d2b022ba8fc44bce5c584f2e6fe92d1de906e541a2f2b",
+      "semanticInputDigest": "7b68bb7c0502776cb8220e482056bf1170781274d3e29bff3ab2b68a72b99e53",
+      "presentationCategory": "mt-office",
+      "tags": [
+        "offices"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-offices-bright:BLUE_WASTE_BIN",
+      "sourceDigest": "dd088e230c24722eaeccbdbf61e67c85e695ec291e06ac6aaccf9f602c7d1399",
+      "semanticInputDigest": "626e125abd77ca547b7838b8b218a7b22eba2be9e287d1f1a22efd882f04bb7a",
+      "presentationCategory": "mt-office",
+      "tags": [
+        "offices"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-offices-bright:COPY_MACHINE",
+      "sourceDigest": "d97ed269cc2131f034e07cca99735105067ea20a51444ab4c7e7cf76995dfebc",
+      "semanticInputDigest": "41e9cfcc90b7291542c87463b3b5cc86d1c99dd8c02ca521a279270ff8ca226d",
+      "presentationCategory": "mt-office",
+      "tags": [
+        "offices"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-offices-bright:CREAM_WASTE_BIN",
+      "sourceDigest": "7472399a79c61f98ef9631e66675dc61cb215e5e4b80391a357f3db66430a4a7",
+      "semanticInputDigest": "7a9de2a962edfba23f1adbbc9b3025ce1c38c43247f7a0b0780c342c6616d3ad",
+      "presentationCategory": "mt-office",
+      "tags": [
+        "offices"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-offices-bright:DESK_PHOTO",
+      "sourceDigest": "5b95185b82733c21f60e7ba1590301e04691251e3ab0494003f7730bc62fa976",
+      "semanticInputDigest": "fdf1e5cbf8d7beb0713958dca7f6450f74ec06d256a903214a0fa82ee766fe06",
+      "presentationCategory": "mt-office",
+      "tags": [
+        "offices"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-offices-bright:GRAY_RECYCLING_BIN",
+      "sourceDigest": "160a9b6862276d5bd8864d4101a4f7066cc62b78cd061de8c7167fdf07d9fce4",
+      "semanticInputDigest": "4260b5b91d0efaf683357ee0ba83d25da9c4bba916e40d99187f9dbb0ad8c2b1",
+      "presentationCategory": "mt-office",
+      "tags": [
+        "offices"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-offices-bright:GREEN_PHONE",
+      "sourceDigest": "66baef8582c15c49215edd0873ba0849e770e1a1f6fa62d6df84f8ad9af62468",
+      "semanticInputDigest": "8b5f5fa0a7f6cea019c219e6f55d8d32631e705b3af18d490f98eae3b6d22a6a",
+      "presentationCategory": "mt-office",
+      "tags": [
+        "offices"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-offices-bright:GREEN_RECYCLING_BIN",
+      "sourceDigest": "0641c23fe3e071ea294112e1014e9955163723bf428e14a85bd1ca1d058d01ac",
+      "semanticInputDigest": "3a82f54e1a48df52142c35b21f6c083a4c3bee7dcc1199ad46d605bef211f72b",
+      "presentationCategory": "mt-office",
+      "tags": [
+        "offices"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-offices-bright:MESSY_PILE_OF_PAPER",
+      "sourceDigest": "dcd627e55c9d6a80312485048691b16ae41947b6abc43f65d11ee06d84b7f309",
+      "semanticInputDigest": "a808c3ba86cd73e00b3e4d92b5710ac4d4df36d5e37d6da072868273eabc84fe",
+      "presentationCategory": "mt-office",
+      "tags": [
+        "offices"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-offices-bright:METAL_DESK_LAMP",
+      "sourceDigest": "af74acee78534ff7c30da33094e7c2eb975d44f8c11104ff5ebdf647949fa3f6",
+      "semanticInputDigest": "076cfb6eb1be014ecdb62189dd67e3ff887f158008c863699ba7795b91ab86f7",
+      "presentationCategory": "mt-office",
+      "tags": [
+        "offices"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-offices-bright:RED_PHONE",
+      "sourceDigest": "412a4298aed4623dd96ae9ffc5b15441f78e57b7afaf7cbfadf3a3038ab4096e",
+      "semanticInputDigest": "8a522f5c92f31c99a5d8019643f2eacc23639bb19889bf6a7e8ddae133e94354",
+      "presentationCategory": "mt-office",
+      "tags": [
+        "offices"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-offices-bright:SHEETS_OF_PAPER",
+      "sourceDigest": "8295bf589a7e05d7d47b08406eaf79e6f1fb39dedaa56c5ecd28a0c6b025aed5",
+      "semanticInputDigest": "a1811f7d15c681caf63e3061db909915460c49a5923669b7042d77dd198b9ee2",
+      "presentationCategory": "mt-office",
+      "tags": [
+        "offices"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-offices-bright:TALL_PILE_OF_PAPER",
+      "sourceDigest": "5061a4d125247589e3af8d54a31a8db6a1f5753e6e96c36a85e7e49baa602539",
+      "semanticInputDigest": "1257f4cfa25df14fa210186eb90e5aa015d3fd92a5f5d24f6d6aea6d74a2fc48",
+      "presentationCategory": "mt-office",
+      "tags": [
+        "offices"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-offices-bright:TELEVISION_OFF",
+      "sourceDigest": "f47cfcd33286469904ad5045901509621894ff8da93dbd0667875b8615550311",
+      "semanticInputDigest": "4165188fc04f2b5cc7ccfa525bf637a1ee546210a5804bcbff89faa457ea5ca2",
+      "presentationCategory": "mt-office",
+      "tags": [
+        "offices"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-offices-bright:TELEVISION_STATIC",
+      "sourceDigest": "680300731f19d31ecac1f7b91cbeeca5fb28544d465a09fccd4aae00e9141869",
+      "semanticInputDigest": "65efb184c6c702318103e7f79e42dd5fdd591a5aa31576995dbdb26d3682a7a6",
+      "presentationCategory": "mt-office",
+      "tags": [
+        "offices"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-offices-bright:TELEVISION_TEST_CARD",
+      "sourceDigest": "0f2459c05b740625d04df18cda80eb25f78c0ca245874a6e26336e8e21faf0d2",
+      "semanticInputDigest": "39daf40dcbea0db8778bc06c5e2833806787145ceb8e951da05aa089173ab4a8",
+      "presentationCategory": "mt-office",
+      "tags": [
+        "offices"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-offices-bright:WATER_COOLER_E",
+      "sourceDigest": "a3496dd9fa7dfc41fe811569c683933d0504500a886c87a572563788cf81afaf",
+      "semanticInputDigest": "78ec7c2eae2df50cd4abcbd7de68bcb8a762e05d69258e1af6d8d85ba6893242",
+      "presentationCategory": "mt-office",
+      "tags": [
+        "offices"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-offices-bright:WATER_COOLER_S",
+      "sourceDigest": "594c7755eb3ee03b3f038877fd6e095e8fa5d922fb8379ce885cad676915c9bc",
+      "semanticInputDigest": "795dc8a4c46d9c60f7d86067edef952f71e726709478dee8acc6b0f431487634",
+      "presentationCategory": "mt-office",
+      "tags": [
+        "offices"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-offices-bright:WATER_COOLER_W",
+      "sourceDigest": "a53169a7da7871ce1cd4a964b525fef0ff8f4c49ee985ac44db9155d8191b14d",
+      "semanticInputDigest": "289a127c51ae321ebba8be4a68361ef195465c52f119ad9fe6da55098cc54e87",
+      "presentationCategory": "mt-office",
+      "tags": [
+        "offices"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-offices-bright:WHITE_LAPTOP_E",
+      "sourceDigest": "07da6b8cf906faaec058ac66e49777d2a897a7591a88d3718e24f83377f6633d",
+      "semanticInputDigest": "92e34bc1fb3568c1074e9d4019a13cedbacb34b175ed435446b8ac8664d5e026",
+      "presentationCategory": "mt-office",
+      "tags": [
+        "offices"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-offices-bright:WHITE_LAPTOP_N",
+      "sourceDigest": "73f56d84625e7c5ff0d3567d8a91b7cdd0f71b93bba87c05c3c4a5a3d7810143",
+      "semanticInputDigest": "d03da20f8bbbce41d3fb3ec40181d2e75db97632449c40e3ad55e57229f38e99",
+      "presentationCategory": "mt-office",
+      "tags": [
+        "offices"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-offices-bright:WHITE_LAPTOP_S",
+      "sourceDigest": "cf5313d77648fb330182082e4e2375457aaf5b78d0f2611e82dfe7a41fc57a94",
+      "semanticInputDigest": "c64d92419758c69387eabad279a716d1acdd124a6ac69cc2cea02ab3a2fed99f",
+      "presentationCategory": "mt-office",
+      "tags": [
+        "offices"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-offices-bright:WHITE_LAPTOP_W",
+      "sourceDigest": "d09a103b65ecca42b917f801d97cbaf5055b70dc226d534c9a381b5357d53d89",
+      "semanticInputDigest": "72ddb8448c1b7beda2eedc343d12a8a8ad95e29f5bd31aacff6634ef90d26435",
+      "presentationCategory": "mt-office",
+      "tags": [
+        "offices"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-offices-bright:WHITE_OFFICE_DESK",
+      "sourceDigest": "ecbd9abd5c1ce0b9f90ba3db87ce3c7dbcff8d7873ad9f79277f734b5e84e771",
+      "semanticInputDigest": "cf732cda5b00c60ae7990680ca0388e2024017794e2a682255aeea522e6ba843",
+      "presentationCategory": "mt-office",
+      "tags": [
+        "offices"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-offices-bright:WHITE_PHONE",
+      "sourceDigest": "5bbb0b38c475b9992a0fd991df3dd422d6e1743c4bd6111fe1bd37f6977620eb",
+      "semanticInputDigest": "d937f095f92cd853afb4b5c97bb69092c4804fbdcf446f105896c74253442105",
+      "presentationCategory": "mt-office",
+      "tags": [
+        "offices"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-offices-drawn:BLACK_COMPUTER",
+      "sourceDigest": "8f3fb5bdcf1b38da8d600f5799521f13db15a9a269b02347ec57f74951e732ae",
+      "semanticInputDigest": "dfefd2bf99b5e855192e2850b42da87a2c8fc9a156922635233092a9efc8459a",
+      "presentationCategory": "mt-office",
+      "tags": [
+        "offices"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-offices-drawn:CREAM_COMPUTER",
+      "sourceDigest": "6fe21c892b3f9201f066113245803a72016fd2e1165f150ca610bef1cb717079",
+      "semanticInputDigest": "4fa4c38cf2bb6ca58dae41edab171508fe1f552aaee2d34eaadf89674739dadc",
+      "presentationCategory": "mt-office",
+      "tags": [
+        "offices"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-offices-drawn:CREAM_FILING_CABINET",
+      "sourceDigest": "4856d5e0bf1cc30904cdf024438418b31514a5b04f96d5352158dc1e7be9658a",
+      "semanticInputDigest": "955b31230f6ff14bcd34036b11f495295cb474b1e1dfb9d4deaf833073333b94",
+      "presentationCategory": "mt-office",
+      "tags": [
+        "offices"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-offices-drawn:GRAY_FILING_CABINET",
+      "sourceDigest": "a70edd06818a0cad7d1891665fc1e7fa99dc6d1478b5486906136b8a35dfb051",
+      "semanticInputDigest": "4c21d56cea95f32da3cbec0ad510ef96837fa55ada15ae3a043204120ae630f6",
+      "presentationCategory": "mt-office",
+      "tags": [
+        "offices"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-offices-drawn:GREEN_FILING_CABINET",
+      "sourceDigest": "d98bf3777df171c55efb53821913f71f6dc660822de9816ce53d7cfc79614dbf",
+      "semanticInputDigest": "651759c60a22abd15e54457f26fb3b5dbee463f716790493615c025990f75fc2",
+      "presentationCategory": "mt-office",
+      "tags": [
+        "offices"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-offices-drawn:WHITEBOARD",
+      "sourceDigest": "50e6d5d6410773f637eaaf9197d5175f26966c49bd7f5318b82eca2f0b1bfd1f",
+      "semanticInputDigest": "f48033c0c28390db3b5df5ed03563fc27937ba705a1abfeed44d02f7baa13cfd",
+      "presentationCategory": "mt-office",
+      "tags": [
+        "offices"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-offices-wood:BLACK_OFFICE_DESK",
+      "sourceDigest": "61c5ae718f02696869614859e48f0bac60a0658077cab13039c946511fb07c4a",
+      "semanticInputDigest": "7a1930c1aee2ec636785de785cdf24ee1254e4e84b4dd670beaa87dc052d1dca",
+      "presentationCategory": "mt-office",
+      "tags": [
+        "offices"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-offices-wood:BROWN_OFFICE_DESK",
+      "sourceDigest": "e1fb1d2542f650b432187e5c00e8d6299d2da7e9135f08302ddaa40e615cd5e4",
+      "semanticInputDigest": "22ed2498104d307764df272ef214054e8a9c7593e8665a857cae558d41349cf4",
+      "presentationCategory": "mt-office",
+      "tags": [
+        "offices"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-offices-wood:GRAY_OFFICE_DESK",
+      "sourceDigest": "e984977530456b8fd13544c909f51d0e0e53caa472306805bc4b1d74610210cb",
+      "semanticInputDigest": "7f4b1c50383ced4664b6f706d40d087e1bedda9e621cd26996dc29a8e3627eb7",
+      "presentationCategory": "mt-office",
+      "tags": [
+        "offices"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-offices-wood:LOW_BOOKCASE",
+      "sourceDigest": "a5db0e8fed42240355619416ed1e25500d08f06d50eef18e596b2c65a37c16dd",
+      "semanticInputDigest": "d15f8d90cf34422aa40abd868d117c425b322ebbe1b188625466dbe6c68eaa8b",
+      "presentationCategory": "mt-office",
+      "tags": [
+        "offices"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-offices-wood:OFFICE_CHAIR_E",
+      "sourceDigest": "d7c8b27c1363fa35ed76f02702989d55c04ca0d5b14f49d052d9c5832ecfeb17",
+      "semanticInputDigest": "13e7c2b0db062a59483b373425b4d9c8f67c1d17202802e5f7af1c1afa34b6ac",
+      "presentationCategory": "mt-office",
+      "tags": [
+        "offices"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-offices-wood:OFFICE_CHAIR_N",
+      "sourceDigest": "fc0b211b73fa7511eab8dfb3ed05db13c82a58620ada4fbd09a91f1223a23af4",
+      "semanticInputDigest": "4c6270cf1652b2211f7ef7acbc58200e91fa1f100698597af6a7357dc74f5c86",
+      "presentationCategory": "mt-office",
+      "tags": [
+        "offices"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-offices-wood:OFFICE_CHAIR_S",
+      "sourceDigest": "ee98174a26d4b519a39b939d5561256d7c87beec62c6df5fa22fa9ae4988f4da",
+      "semanticInputDigest": "1a70ebc37bc40c148afd393c7366ba600233f194b068405803034798b5a63190",
+      "presentationCategory": "mt-office",
+      "tags": [
+        "offices"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-offices-wood:OFFICE_CHAIR_W",
+      "sourceDigest": "d7942dd2d26488c5bf3411df20fffa88fa5531338fbbff6b4fd5fe68ebbc0e9a",
+      "semanticInputDigest": "1f13922483bd94d9604b129db44dcc13d2047f28fcc6c57d272d39a8e860cd34",
+      "presentationCategory": "mt-office",
+      "tags": [
+        "offices"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-offices-wood:RECEPTION_DESK_N",
+      "sourceDigest": "71fa195bf139c4c89b3217f82937d210047f3fbc93277ffc575b5236b8e1ab06",
+      "semanticInputDigest": "83a8927d15482a26e7d0c889d343b3838a383fd8807c9589785494c760493bb9",
+      "presentationCategory": "mt-office",
+      "tags": [
+        "offices"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-offices-wood:RECEPTION_DESK_S",
+      "sourceDigest": "80eee176f2572a4c4783788a80481ba858684d31319a2d507a4584eb00e75138",
+      "semanticInputDigest": "53e19c6bd7ec24bd543610bd1e7e1efe1686d3047023fb5ee975d0cd61fdd8e2",
+      "presentationCategory": "mt-office",
+      "tags": [
+        "offices"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-offices-wood:RECEPTION_DESK_SIDE",
+      "sourceDigest": "51fb40f90c7effc947721d5b2ab01195feb1ec168163cba99149513554bbb2b3",
+      "semanticInputDigest": "a3978513d9cfc43a291e904cf5c8a170e99c1d2ab2d153e9c9e53eacb54f0475",
+      "presentationCategory": "mt-office",
+      "tags": [
+        "offices"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-offices-wood:TALL_BOOKCASE",
+      "sourceDigest": "0421cbab6704ac3e750a73d2ea282f1d7d2a7998451c55b338bd4d816d319dda",
+      "semanticInputDigest": "f5650c4c1e6465760a32998eb055928d7429335ecccaff2e1800f51c13798f7c",
+      "presentationCategory": "mt-office",
+      "tags": [
+        "offices"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-offices-wood:TALL_BOOKCASE_HALF_EMPTY",
+      "sourceDigest": "1cefaf5d94c8b8466a76ed09c4b8ce3ce3d1e923481d6fbbd4afc3ad6d1f6f98",
+      "semanticInputDigest": "7a88c2d102ef236cb4edde6bf52547ed4c14e291358d9249ee600c32db2fa486",
+      "presentationCategory": "mt-office",
+      "tags": [
+        "offices"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-offices-wood:TALL_CABINET_WITH_DOORS",
+      "sourceDigest": "81ca7a32f71bf86b9e93aa702c5e893dcc6a2e251562ebd94111da4c23325f49",
+      "semanticInputDigest": "1f5a53bb4c5910b61af754accd2fb595783ad0108c1855387421955cd2b109bf",
+      "presentationCategory": "mt-office",
+      "tags": [
+        "offices"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-offices-wood:TALL_CABINET_WITH_DRAWERS",
+      "sourceDigest": "37ef035a985277b084be38b027ebebb3c407a28f11781e26a045c5026b096ea7",
+      "semanticInputDigest": "0a9d7a15853f785e2a57d83bfe3d4563371408f596dc33303646bdd2bd3c2ecb",
+      "presentationCategory": "mt-office",
+      "tags": [
+        "offices"
+      ],
+      "ruleId": "game"
+    }
+  ],
+  "assignmentDigest": "d63fd8332bb00e120887c76c17f264811a208d7fd4f30b04f29b68521ebfa171"
+}

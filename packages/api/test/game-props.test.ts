@@ -157,6 +157,16 @@ describe("a server whose game brings props", () => {
     expect(creditsHtml([])).toContain("Things of the barn</a>");
   });
 
+  it("has the engine's packs it turned on, and their chairs to sit on", () => {
+    const both = readGameProps(mill.game, { themes: ["offices"] });
+    const shelves = shelvesOf(open({}, both)).map(({ name }) => name);
+    expect(shelves).toEqual(expect.arrayContaining(["Office", "The mill"]));
+    expect(shelves).not.toContain("Modern Kitchen");
+    const seats = Object.keys(seatList(withPropsOf(both, engine).manifest, both).props);
+    expect(seats.filter((id) => id.includes("OFFICE_CHAIR"))).toHaveLength(4);
+    expect(creditsHtml([])).toContain("LPC Revised, offices</a>");
+  });
+
   it("does not start when the game still has what its setting brings, and says what", () => {
     const own = new PropGame("test-barn-twin", "barn");
     try {

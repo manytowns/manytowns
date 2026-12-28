@@ -5,6 +5,8 @@
  *   pnpm --filter @manytowns/wa-maps game:props <game> --check     say whether it is up to date
  *   pnpm --filter @manytowns/wa-maps game:props <game> --pending   what is still to be approved
  *
+ * For one of the engine's own packs, <game> is its folder: themes/offices.
+ *
  * docs/art.md says what goes in the game's `props` folder. Needs Python with Pillow.
  */
 import { spawnSync } from "node:child_process";

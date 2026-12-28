@@ -184,10 +184,10 @@ export class V5bHEvidenceError extends Error {
   }
 }
 
-/** A game's part of the inputs lies in its own folder. */
-const OF_GAME = /^games\/[a-z0-9]+(?:-[a-z0-9]+)*\//u;
-const ART_PATH = /^(?:games\/[a-z0-9]+(?:-[a-z0-9]+)*\/)?assets\//u;
-const GAME_MANIFEST = /^games\/[a-z0-9]+(?:-[a-z0-9]+)*\/props\/manifest\.json$/u;
+/** A game's part of the inputs lies in its own folder, as its setting's and that of each pack do. */
+const OF_GAME = /^(?:games|themes)\/[a-z0-9]+(?:-[a-z0-9]+)*\//u;
+const ART_PATH = /^(?:(?:games|themes)\/[a-z0-9]+(?:-[a-z0-9]+)*\/)?assets\//u;
+const GAME_MANIFEST = /^(?:games|themes)\/[a-z0-9]+(?:-[a-z0-9]+)*\/props\/manifest\.json$/u;
 const ENGINE_MANIFEST = "packages/wa-maps/generated/prop-asset-manifest.json";
 
 function compareUtf8(left: string, right: string): number {
@@ -724,7 +724,7 @@ export function validateV5bHEvidence(value: unknown): V5bHEvidenceV1 {
   };
   const gameManifests = sourceInputs.filter((input) => GAME_MANIFEST.test(input.artifact.path));
   if (
-    gameManifests.length > 1 ||
+    new Set(gameManifests.map(({ logicalId }) => logicalId)).size !== gameManifests.length ||
     gameManifests.some(
       ({ kind, logicalId, artifact, electedLicense }) =>
         kind !== "tracked-manifest" ||

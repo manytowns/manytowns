@@ -4,7 +4,15 @@ import { join } from "node:path";
 import type { PackCatalogEntry } from "../packs/catalog/schema.ts";
 import { REPO_ROOT } from "./env.ts";
 import type { GamePieces } from "./game-pieces.ts";
-import { gameFolder, type GameProps, type GroundSheet, type PropSheet } from "./game-props.ts";
+import {
+  gameFolder,
+  type GameProps,
+  type GroundSheet,
+  isTheme,
+  type PropSheet,
+  type Theme,
+  THEMES,
+} from "./game-props.ts";
 
 export const GAME_SHEETS_SCHEMA = "game-prop-sheets@1";
 export const GAME_GROUNDS_SCHEMA = "game-ground-sheets@1";
@@ -54,13 +62,41 @@ function readPieces(path: string): Partial<GamePieces> {
   return pieces;
 }
 
+/** What a game has beside props of its own. */
+export interface MoreProps {
+  /** The folder in `games` with the props of its setting. */
+  setting?: string | undefined;
+  /** The engine's packs it turns on, such as "offices". docs/art.md lists them. */
+  themes?: readonly string[] | undefined;
+}
+
+/** The engine's packs of these names, always in the same order. */
+function readThemes(names: readonly string[]): GameProps[] {
+  const unknown = names.filter((name) => !isTheme(name));
+  if (unknown.length > 0) {
+    throw new Error(
+      `There is no pack of props called ${unknown.join(", ")}. There are: ${THEMES.join(", ")}.`,
+    );
+  }
+  return THEMES.filter((theme: Theme) => names.includes(theme)).map((theme) =>
+    readGameProps(`themes/${theme}`),
+  );
+}
+
 /**
  * The props of the game in `games/<game>`, for GameRooms.props and Game.props. Before the first
  * sheet is made there is only the catalog. With a `setting`, those in `games/<setting>` are under
- * them, and the game needs none of its own.
+ * them, and with `themes` those of the engine's packs. Then the game needs none of its own.
  */
-export function readGameProps(game: string, setting?: string): GameProps {
+export function readGameProps(game: string, more: string | MoreProps = {}): GameProps {
+  const { setting, themes = [] } = typeof more === "string" ? { setting: more } : more;
   const catalog = gamePropFile(game, "catalog.json");
+  if (themes.length > 0) {
+    const isBare = setting === undefined && !isThere(catalog);
+    if (isBare && !isThere(gameFolder(game))) throw new Error(`There is no ${gameFolder(game)}.`);
+    const own = isBare ? { game, sheets: [], catalog: [] } : readGameProps(game, { setting });
+    return { ...own, themes: readThemes(themes) };
+  }
   if (setting !== undefined) {
     if (setting === game) throw new Error(`"${game}" is the game's own folder, not its setting's.`);
     if (!isThere(gameFolder(game))) throw new Error(`There is no games/${game}.`);
