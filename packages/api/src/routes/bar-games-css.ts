@@ -89,6 +89,26 @@ export const BAR_GAMES_CSS = `
     #arms{grid-row:1;grid-column:1/-1;width:min(100%,360px,calc((100dvh - 440px)*1.6));min-width:220px;margin:0 auto}
     .arms .side .face{width:96px;height:80px;background-size:432px 576px;background-position:-168px -22px}
   }
+  /* A phone on its side: the game on the left, what to press on the right. */
+  @media(max-height:480px) and (min-width:560px){
+    body:has(#felt:is(.darts,.arms)) header{padding-block:4px}
+    #felt.darts,#felt.arms{display:grid;grid-template:auto auto 1fr/minmax(0,1fr) minmax(0,1fr);min-height:0}
+    #felt:is(.darts,.arms) #me{grid-column:2;grid-row:2/4;align-self:start;border:0;background:none;padding:2px 8px 8px}
+    #felt :is(.range,.bout){grid-column:1;grid-row:1/4;padding:4px 8px}
+    .darts #others{grid-column:2;grid-row:1;grid-auto-flow:column;align-content:start;padding:2px 4px 0}
+    .darts #others :is(.face,.bar){display:none}
+    .darts #pot{display:none}
+    .arms #pot{grid-column:2;grid-row:1;padding:6px 8px 0}
+    #target{width:min(calc(50vw - 70px),calc(100dvh - 84px))}
+    #power{height:calc(100dvh - 130px);min-height:120px}
+    .bout{grid-template-columns:repeat(2,minmax(0,1fr));align-content:center}
+    #arms{grid-row:1;grid-column:1/-1;width:min(100%,calc((100dvh - 230px)*1.6));min-width:180px;margin:0 auto}
+    .arms .side .face{display:none}
+    :is(#throw,#push){min-width:min(200px,30vw)}
+    #aiming{flex-wrap:wrap;margin-top:0}
+    #aiming b{order:-1;flex:1 0 100%;max-width:none}
+    .own{flex-wrap:wrap;gap:4px 12px}
+  }
   @media(prefers-reduced-motion:no-preference){
     .lands{animation:lands .16s ease-in}
     .side[data-strain="2"] .face{animation:strain .22s linear infinite}
