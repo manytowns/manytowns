@@ -75,6 +75,7 @@ enough to begin with.
 | `card-king-hearts`, `card-king`                     | The face of one card, or of that rank in every suit: `2` to `10`, `jack`, `queen`, `king`, `ace`. |
 | `die-1` to `die-6`                                  | A side of a die.                                                                                  |
 | `symbol-crown` and so on                            | The dice of crown and anchor: `crown`, `anchor`, `heart`, `diamond`, `spade`, `club`.             |
+| `reel-cherry` and so on                             | The reels of the slot machines: `cherry`, `lemon`, `clover`, `bell`, `star`, `seven`.             |
 | `board-chess`, `board-checkers`                     | The board, 8 squares by 8, with the light square at the top left.                                 |
 | `board-four-in-a-row`                               | 7 holes wide by 6 high.                                                                           |
 | `board-mancala`                                     | 8 wide by 3 high: a store at each end, and two rows of six pits between them.                     |
@@ -103,7 +104,8 @@ The backgammon board is turned a quarter on a phone held upright, so writing on 
 ```
 
 The games are `draw-poker`, `holdem`, `twenty-one`, `hearts-game`, `farkle`, `liars-dice`, `crown-and-anchor`,
-`chess`, `checkers`, `four-in-a-row`, `mancala`, `backgammon` and `dominoes`. `hearts` alone is the suit. Suits and symbols are written small, as in "king of roses".
+`roulette`, `slots`, `raffle`, `chess`, `checkers`, `four-in-a-row`, `mancala`, `backgammon` and `dominoes`. `hearts`
+alone is the suit. Suits and symbols are written small, as in "king of roses".
 
 The colors `felt`, `feltEdge`, `card`, `cardInk`, `cardRed`, `boardLight`, `boardDark` and `boardEdge` belong to
 `screens`.
