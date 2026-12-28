@@ -12,7 +12,7 @@ import type { FastifyInstance } from "fastify";
 import type { ApiConfig } from "../config.ts";
 import { THEME_URL } from "../theme.ts";
 import { esc } from "./_layout.ts";
-import { hasSettingsPage, SEAM, sendPublicPage } from "./public-page.ts";
+import { creditsUrl, hasSettingsPage, SEAM, sendPublicPage } from "./public-page.ts";
 
 interface Picture {
   file: string;
@@ -49,6 +49,9 @@ const SCENE: readonly { at: string; side: "left" | "right"; who: string; says: s
 
 /** The blank game, made to be copied. Its README has the steps. */
 const RUN_YOUR_OWN = "https://github.com/manytowns/anytown";
+
+/** Artists write here. It is Manytowns' own address, whoever runs the town. */
+const ART_MAIL = "art@manytowns.com";
 
 const STEPS: readonly Step[] = [
   {
@@ -347,6 +350,16 @@ export function registerAboutRoute(
           and add your own rules, sheets and look.</p>
         <p>Manytowns is free to run for your own players. You need a server, and somebody who is at home with one.</p>
         <a class="btn second" href="${RUN_YOUR_OWN}">Run your own town</a></div></section>
+    ${SEAM}
+    <section id="our-art"><h2>How our art is made</h2>
+      <p>We're a very small team without a budget for custom art. Our characters and most of our maps are drawn from the
+        work of artists who share it freely, most of them from the Liberated Pixel Cup. They're named on our
+        <a href="${esc(creditsUrl(config))}">Credits page</a>. About a fifth of the props you can put on a map, and most of
+        the small pictures on our screens, were made with AI tools. So were our logo, icon and sign-in picture.</p>
+      <p>If you're an artist and would like to replace an AI-made piece, we'd love to pay you for it, as funds allow. Write
+        to <a href="mailto:${ART_MAIL}">${ART_MAIL}</a> with the piece and your price, and we'll agree on both before you
+        start. Your name goes in the credits, and the piece is shared under a free license, like the rest of our art.</p>
+      <p>This is about Manytowns itself. Games made with it have art of their own.</p></section>
     <section class="night"><h2>The fire is lit.</h2>${enter}</section>`;
 
   app.get("/about", async (_request, reply) =>

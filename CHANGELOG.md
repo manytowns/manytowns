@@ -2,6 +2,18 @@
 
 What changed for people who play or run a game, newest first.
 
+## [Unreleased] (follows 0.1.12)
+
+### Changed
+
+- The page about Manytowns says how its art is made, which part of it is made with AI tools, and where an artist can
+  write who would like to be paid to replace a piece.
+
+### Fixed
+
+- **The credits page says what was made with AI tools.** It left those props and pictures out.
+- The credits of the fallen beams, the broken wall and the rubble name the artist whose stones are in them.
+
 ## [0.1.12] - 2026-12-28
 
 ### Added
