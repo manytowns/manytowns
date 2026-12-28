@@ -2,16 +2,16 @@
   "schemaVersion": "build-manifest@1",
   "fixtureProfile": "hermetic-substitute",
   "publishable": false,
-  "contentHash": "2279883d67e14d9001325843d68c5122995a87f000a9df20f861369f59491c34",
-  "inputSnapshotHash": "3faacc223f817eb97af27716ff31458ab28bd10daa9c41db12296328f79ec903",
+  "contentHash": "390bab30cb82b4271c29cb4b9704d43802a49b106d3f8f7a80e916e92a586537",
+  "inputSnapshotHash": "9a73ab1b474f25bb5bc4d5eb33de33552811b3a2f4daf913424ef1934f85f537",
   "generator": {
     "schemaVersion": "compiler-fingerprint@1",
     "packageVersion": "0.0.1",
-    "gitCommitSha": "be8f646f5cd8ad149e27b1c9ea5361de2cfe10b9",
+    "gitCommitSha": "ab3436c6598753e40d8041fe4351ac2f7ffab5b0",
     "gitState": "clean",
-    "sourceTreeSha256": "73c937e1705b48a33dea9bf6411ca7d3d56a7a28cf083cabfe06251a437d4d97",
+    "sourceTreeSha256": "f03f6ea7961f4c6e0b180c33a73f7028e84f27943506349feb64d07fc59ac5ca",
     "dirtySourceManifestSha256": null,
-    "generatorVersion": "0.0.1+git.be8f646f5cd8",
+    "generatorVersion": "0.0.1+git.ab3436c65987",
     "mapSchemaVersion": "map-ir@1",
     "worldSchemaVersion": "world-spec@1",
     "roomSchemaVersion": "room-spec@1",
@@ -27,13 +27,13 @@
   "buildInputs": {
     "path": "build-inputs.json",
     "role": "input-snapshot",
-    "sha256": "045ac8680704fa3b7e0fb2b9d924bdb355e535fe8dbd2334126c39a168b180dd",
+    "sha256": "5da2cdd557ec27d2789289b7cf86eefc817a34255c6ddf4dc67f569c57cd63b6",
     "byteLength": 14943
   },
   "validationReport": {
     "path": "validation-report.json",
     "role": "validation-report",
-    "sha256": "9be5c175551915538185c6167d4e7916d207a752adff0f0577831f0c9d2042ca",
+    "sha256": "a6826d7df41961dae54c685899abd1c0f122bbf22594852bc88f386afa07e38a",
     "byteLength": 420519
   },
   "compatibilityProfile": {
@@ -1809,13 +1809,13 @@
     {
       "path": "artifact-digests.json",
       "role": "metadata",
-      "sha256": "5216114d63e2c9d273c474e46c0e30093d8feebb2ee1927ac5ba91848f796a9d",
+      "sha256": "a5e86ef6a2f90810416f2973ae4ffce4a8727c90e70f693fba876da7a41b05f5",
       "byteLength": 60543
     },
     {
       "path": "build-inputs.json",
       "role": "input-snapshot",
-      "sha256": "045ac8680704fa3b7e0fb2b9d924bdb355e535fe8dbd2334126c39a168b180dd",
+      "sha256": "5da2cdd557ec27d2789289b7cf86eefc817a34255c6ddf4dc67f569c57cd63b6",
       "byteLength": 14943
     },
     {
@@ -1929,13 +1929,13 @@
     {
       "path": "inputs/structural-prefabs.json",
       "role": "input-snapshot",
-      "sha256": "8c075b07d436bca1b937daf0b4aad233a1e995a23b4d953697673e12d49da131",
+      "sha256": "050df316dab5701a686838d8bd79d2c1811eebe8b3563e9644a5af6187c75dc4",
       "byteLength": 4796
     },
     {
       "path": "validation-report.json",
       "role": "validation-report",
-      "sha256": "9be5c175551915538185c6167d4e7916d207a752adff0f0577831f0c9d2042ca",
+      "sha256": "a6826d7df41961dae54c685899abd1c0f122bbf22594852bc88f386afa07e38a",
       "byteLength": 420519
     }
   ],
