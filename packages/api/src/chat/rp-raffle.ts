@@ -2,6 +2,7 @@
  * In-game table browser module: a raffle, drawn at the game table (rp-game-table.ts).
  * Whoever starts it runs it. The others take tickets, and the server draws the winners.
  */
+import { money } from "./rp-money.ts";
 import type { Stakes, TableButton, TableLine, TableMode } from "./rp-game-table.ts";
 import { el } from "./rp-screen.ts";
 import { num, ruleOf, type Rules } from "./rp-table-games.ts";
@@ -53,8 +54,7 @@ export function raffleChoices(
   { mode, stakes }: RaffleReader,
 ): { say: string; buttons: TableButton[] } {
   const { me, games: game, phase, host } = view;
-  const cost = (n: number): string =>
-    stakes.each ? ` for ${num(n * stakes.each)} local currency` : "";
+  const cost = (n: number): string => (stakes.each ? ` for ${money(num(n * stakes.each))}` : "");
   if (!me) {
     if (phase === "drawn") return { say: "This raffle is over.", buttons: [] };
     if (!view.hasFreeSeat) return { say: "No more people can take part.", buttons: [] };
@@ -126,7 +126,7 @@ export function prizeLine(view: RaffleView, { stakes, rules }: Omit<RaffleReader
   if (stakes.kind === "fun") return winners > 1 ? `${winners} names are drawn` : "A name is drawn";
   if (stakes.kind === "own") return stakes.text ?? "";
   const pot = potOf(view, stakes);
-  return `${num(rules.half ? pot - Math.floor(pot / 2) : pot)} local currency`;
+  return money(num(rules.half ? pot - Math.floor(pot / 2) : pot));
 }
 
 let drawnGame: string | undefined;
@@ -159,7 +159,7 @@ export function drawRaffle(
           winners.length === 0
             ? "Nobody pays anything"
             : myPrize
-              ? `${num(myPrize)} local currency`
+              ? money(num(myPrize))
               : prizeLine(view, reader),
         ),
       ]
@@ -176,7 +176,7 @@ export function drawRaffle(
       "ticket",
       el("b", "", `No. ${ticket}`),
       ...(name ? [el("span", "", name)] : []),
-      ...(won ? [el("small", "", `${num(won)} local currency`)] : []),
+      ...(won ? [el("small", "", money(num(won)))] : []),
     );
   const drawn = el(
     "div",
@@ -252,7 +252,7 @@ export function raffleHow(rules: Rules, { kind, each = 0 }: Stakes): string[] {
     `Take ${most === 1 ? "one ticket" : `up to ${most} tickets`}. Every ticket is as likely to be drawn as every other.`,
     ...(kind === "currency"
       ? [
-          `A ticket is ${num(each)} local currency. ${isHalf ? "Whoever runs it gets half, and " : ""}${winners > 1 ? `the winners share ${share}` : `the winner gets ${share}`}.`,
+          `A ticket is ${money(num(each))}. ${isHalf ? "Whoever runs it gets half, and " : ""}${winners > 1 ? `the winners share ${share}` : `the winner gets ${share}`}.`,
         ]
       : []),
     ...(winners > 1

@@ -69,12 +69,15 @@ What changed for people who play or run a game, newest first.
 - **To update:** a game with its own copy of `infra/authentik/blueprints/app-forward-auth.yaml` adds
   `whisper` and `stack` to the line for `/chat/game-table`. Without them two wolves can't write to each other, and staff
   can't set the tarot cards.
+  The database changes by itself (migration 0010). Build the maps again: open each one on the Maps page and press
+  "Build it again". Older maps still work, but don't say who plays at a table, and offer a closed table again only to
+  whoever steps away first.
 - Nothing else has to change. A game without a list of games gets tarot at every table. Without
   `purse.pay`, currency is moved by staff as before.
 - **For a game that keeps its own list of migrations:** 0010 adds `counted` and `moved` to `live_table_seats`, and the
   tables `live_table_results`, `live_table_payments`, `live_table_places`, `tournaments`, `tournament_people` and
   `tournament_matches`.
-- Build the maps again to see who plays at a table before opening it. Older maps go on asking people to sit down.
+- A map that is in the game already can be built again without changing it first.
 - `/api/busy` answers with a list in every game now, never with `null`.
 - `WA.camera.set` with a part of the map goes there at once when `smooth` is `false`. It glided whatever a script said.
   A script that says nothing about it still gets the glide.
@@ -83,6 +86,10 @@ What changed for people who play or run a game, newest first.
 
 - **Mail addresses can be read on the public pages of a town behind Cloudflare.** People saw "[email protected]" in their
   place, because Cloudflare hides them and the script that shows them again may not run there.
+- Whoever closes a game table can open it again from where they stand.
+- A game table says so when the connection is lost, instead of standing still.
+- The game tables call local currency by the name your game gives it, also in the lines about stakes.
+- On a low screen, picking a game far down the list no longer moves the whole page out of sight.
 
 ## [0.1.13] - 2026-12-28
 

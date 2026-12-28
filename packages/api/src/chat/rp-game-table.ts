@@ -5,6 +5,7 @@
  * sends moves; the cards and the turn are kept there (game-tables/). After a move it
  * tells the other screens in the room to look again.
  */
+import { chipLine, money, nameMoney } from "./rp-money.ts";
 import { armHow, armSeen, drawArms, isSameBout, type ArmView } from "./rp-arm-wrestling.ts";
 import {
   askToGiveUp,
@@ -62,7 +63,12 @@ import {
 import { PLAIN_LOOK, setTableLook, type TableLook } from "./rp-table-look.ts";
 import { drawHouse } from "./rp-table-house.ts";
 import { drawStart, keepToHouse, whatToSend, type Chosen } from "./rp-table-start.ts";
-import { drawTournaments, type TournamentMine, type TournamentView } from "./rp-tournament.ts";
+import {
+  drawTournaments,
+  roundName,
+  type TournamentMine,
+  type TournamentView,
+} from "./rp-tournament.ts";
 import { drawStack, drawTarot, tarotHow, type StackView, type TarotView } from "./rp-tarot.ts";
 import {
   drawTwentyOne,
@@ -192,7 +198,7 @@ export interface GameTableView {
   } | null;
   /** The reader's last table here, when none is open. */
   last: Slip | null;
-  /** With no table open: what local currency is called now, or null where there is none. */
+  /** What local currency is called now, or null where there is none or it isn't played for. */
   currency: string | null;
   /** The game moves currency by itself, and has a house to play against for it. */
   paysItself: boolean;
@@ -243,9 +249,7 @@ export function stakesLine({ kind, text, each }: Stakes, game = "draw-poker"): s
     return kind === "currency" ? played.words.currency(each ?? 0) : played.words.own(text ?? "");
   }
   if (kind === "currency") {
-    return each
-      ? `Everybody else pays the winner ${each} local currency`
-      : "A chip is 1 local currency";
+    return each ? `Everybody else pays the winner ${money(each)}` : chipLine();
   }
   if (!played || played.chips) return `Playing for: ${text ?? ""}`;
   const loser = played.mostComputers === 1 ? "The loser owes" : "Everybody else owes the winner";
@@ -324,8 +328,7 @@ export function choices(
   const { me, step } = game;
   const canSwap = (bend?.left ?? 0) > 0;
   if (!me) {
-    const seat =
-      stakes.kind === "currency" ? `Sit down with up to ${chips} local currency` : "Take a seat";
+    const seat = stakes.kind === "currency" ? `Sit down with up to ${money(chips)}` : "Take a seat";
     return {
       say: `You're watching. ${stakesLine(stakes)}.`,
       buttons: [{ id: "sit", label: seat, main: true, move: { do: "sit" } }],
@@ -939,7 +942,7 @@ function drawNew(): HTMLElement {
     ],
     more: last
       ? [
-          button("See your last table", "last", () => {
+          button("See your last table", "last-table", () => {
             slip = last;
             redraw(render);
           }),
@@ -1020,9 +1023,13 @@ function wayOut({ view: game }: Table): string | null {
 /** What a table is about: its stakes, or the match that is played at it. */
 function aboutLine({ match, stakes, game }: Table): string {
   if (!match) return gameKind(game)?.hasNoWinner ? "" : stakesLine(stakes, game);
-  if (match.winner) return `${match.name}, round ${match.round}: ${match.winner} won`;
+  const rounds = view?.tournaments.find(({ name }) => name === match.name)?.rounds;
+  const round = rounds?.[match.round - 1]
+    ? roundName(match.round - 1, rounds).toLowerCase()
+    : `round ${match.round}`;
+  if (match.winner) return `${match.name}, ${round}: ${match.winner} won`;
   const wins = match.wins > 1 ? `, first to win ${match.wins}` : "";
-  return `${match.name}, round ${match.round}${wins}`;
+  return `${match.name}, ${round}${wins}`;
 }
 
 function render(): void {
@@ -1150,6 +1157,7 @@ const roundIt = ({ house, games, tournaments, mine }: GameTableView): string =>
 /** Takes in how the table stands, and draws it unless it is what was there already. */
 function show(next: GameTableView): boolean {
   const [was, is] = [view?.table, next.table];
+  nameMoney(next.currency);
   if (is) withFaces(is.view, is.faces);
   // Answers can come back out of order.
   if (was && is && was.id === is.id && is.move < was.move) return false;
@@ -1252,13 +1260,18 @@ async function loadCups(): Promise<void> {
   redraw(render);
 }
 
+const NO_ANSWER = "The table isn't answering. It comes back by itself.";
+
 async function load(): Promise<void> {
   if (sending) return;
   if (!area) return loadCups();
   const read = await fetchScreen<GameTableView>(`/chat/game-table.json${query}`);
   if (sending) return;
   if (read.state === "ok") {
+    const wasLost = note === NO_ANSWER;
+    if (wasLost) note = "";
     show(read.body);
+    if (wasLost) redraw(render);
     // Ask again just after the turn runs out, so that the server plays it.
     clearTimeout(ending);
     if (turnEndsAt !== null) {
@@ -1271,6 +1284,10 @@ async function load(): Promise<void> {
         : ["The table isn't answering", "Try again in a minute."],
       read.state === "signed_out" ? undefined : () => void load(),
     );
+  } else if (note !== NO_ANSWER) {
+    // The table stays as it was last seen, which looks as if the others had stopped.
+    note = NO_ANSWER;
+    redraw(render);
   }
 }
 

@@ -264,7 +264,7 @@ describe("hearts at a table", () => {
 
   it("asks for what can be lost before each game", () => {
     const t = hearts.create({ ...PLAIN_SETUP, each: 5 });
-    expect(() => hearts.sit(t, person("a"), 4)).toThrow("5 local currency");
+    expect(() => hearts.sit(t, person("a"), 4)).toThrow("need 5 in your bag");
   });
 
   it("offers the only card there is, and explains itself", () => {

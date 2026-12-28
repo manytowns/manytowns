@@ -3,6 +3,7 @@
  * Everybody at the table has a machine of their own. The server stops the reels; what lies on
  * them and what it pays is here, for both of them, and so is what a machine pays back.
  */
+import { money } from "./rp-money.ts";
 import type { Stakes, TableButton, TableLine } from "./rp-game-table.ts";
 import { amount } from "./rp-playing-cards.ts";
 import { el } from "./rp-screen.ts";
@@ -97,9 +98,7 @@ export function slotsChoices(
       buttons: [
         {
           id: "sit",
-          label: isCurrency
-            ? `Take a machine with up to ${chips} local currency`
-            : "Take a machine",
+          label: isCurrency ? `Take a machine with up to ${money(chips)}` : "Take a machine",
           main: true,
           move: { do: "sit" },
         },

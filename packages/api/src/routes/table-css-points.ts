@@ -63,6 +63,12 @@ export const POINTS_CSS = `
     .dominoes #mine{gap:7px}
     .dominoes #mine .tile{width:min(42px,calc((100% - 42px)/7))}
   }
+  /* A low laptop screen: what is in the hand comes before the faces. */
+  @media(max-height:700px) and (min-width:761px){
+    .rounds .face{display:none}
+    .dominoes .table{min-height:140px}
+    .dominoes #mine .tile{width:38px}
+  }
   @media(max-height:560px){
     .rounds .face,.rounds .seat .bar{display:none}
     .rounds #others{padding-top:4px}

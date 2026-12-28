@@ -114,7 +114,7 @@ function begin<T extends OneWinner>(t: T, how: Playing<T>): void {
 /** Whoever plays needs what it can cost still in the bag. */
 function needSpare({ setup: { each } }: OneWinner, spare: number): void {
   if (spare < each) {
-    throw new TableError(`You need ${each} local currency in your bag that isn't already in play.`);
+    throw new TableError(`You need ${each} in your bag that isn't already in play.`);
   }
 }
 

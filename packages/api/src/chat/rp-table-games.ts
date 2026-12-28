@@ -4,6 +4,7 @@
  * (rp-table-start.ts), the table itself and the server.
  */
 
+import { money } from "./rp-money.ts";
 import { named } from "./rp-table-look.ts";
 import { MAX_PLAYERS, MIN_PLAYERS } from "./rp-werewolf-words.ts";
 
@@ -345,6 +346,24 @@ export const GAMES: readonly GameKind[] = [
     ],
   },
   {
+    id: "arm-wrestling",
+    group: "At the bar",
+    title: "Arm wrestling",
+    about: "2 players",
+    chips: false,
+    forCurrency: true,
+    mostComputers: 1,
+    rules: [
+      {
+        key: "pins",
+        label: "Wins needed",
+        of: [1, 2, 3],
+        usual: 2,
+        said: (pins) => (pins === 1 ? "one try" : `first to win ${pins}`),
+      },
+    ],
+  },
+  {
     id: "roulette",
     group: "Luck",
     title: "Roulette",
@@ -372,24 +391,6 @@ export const GAMES: readonly GameKind[] = [
         of: [0, 1, 2],
         usual: 1,
         said: (zeros) => ["no zero", "one zero", "two zeros"][Number(zeros)]!,
-      },
-    ],
-  },
-  {
-    id: "arm-wrestling",
-    group: "At the bar",
-    title: "Arm wrestling",
-    about: "2 players",
-    chips: false,
-    forCurrency: true,
-    mostComputers: 1,
-    rules: [
-      {
-        key: "pins",
-        label: "Wins needed",
-        of: [1, 2, 3],
-        usual: 2,
-        said: (pins) => (pins === 1 ? "one try" : `first to win ${pins}`),
       },
     ],
   },
@@ -434,7 +435,7 @@ export const GAMES: readonly GameKind[] = [
       example: "A basket of apples",
       missing: "Write what the prize is.",
       fun: "Just for fun",
-      currency: (each) => `A ticket is ${each} local currency`,
+      currency: (each) => `A ticket is ${money(each)}`,
       own: (text) => `The prize: ${text}`,
     },
     rules: [

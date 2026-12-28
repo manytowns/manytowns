@@ -251,6 +251,9 @@ describe("chat panel opener fragment", () => {
     press();
     expect(openModal).toHaveBeenCalledOnce();
     expect(openModal.mock.calls[0]![0].src).toContain("/chat/game-table");
+    // Whoever closes the table still stands at it, and can go back.
+    await says("Press SPACE or touch here to sit at the game table");
+    seen["map leave game-table"]!({ reason: "move" });
 
     await says("Press SPACE or touch here to smith");
     press();
@@ -351,6 +354,7 @@ describe("chat panel opener fragment", () => {
         src: "http://app.manytowns.localhost/chat/game-table?area=game-table-2",
         allowApi: true,
       }),
+      expect.any(Function),
     );
   });
 

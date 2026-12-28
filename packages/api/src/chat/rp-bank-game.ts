@@ -3,6 +3,7 @@
  * roulette), drawn at the game table (rp-game-table.ts). The server settles the bets; this has
  * what those games share: who sits there, the buttons, and how the round went.
  */
+import { money } from "./rp-money.ts";
 import type { Stakes, TableButton, TableLine } from "./rp-game-table.ts";
 import { amount } from "./rp-playing-cards.ts";
 import { el } from "./rp-screen.ts";
@@ -91,7 +92,7 @@ export function bankChoices(
   const isCurrency = stakes.kind === "currency";
   if (!me || !mine) {
     if (!view.hasFreeSeat) return { say: "You're watching. Every seat is taken.", buttons: [] };
-    const label = isCurrency ? `Sit down with up to ${each} local currency` : "Take a seat";
+    const label = isCurrency ? `Sit down with up to ${money(each)}` : "Take a seat";
     return {
       say: "You're watching.",
       buttons: [{ id: "sit", label, main: true, move: { do: "sit" } }],
