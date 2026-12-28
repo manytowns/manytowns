@@ -21,9 +21,9 @@ export const BACKGAMMON_CSS = `
   .backgammon>*{position:relative;padding:0;border:0;background:none;color:#fff3d2;font:inherit;touch-action:manipulation;cursor:default}
   .backgammon>.top{grid-area:1/var(--c)}
   .backgammon>.bottom{grid-area:2/var(--c)}
-  .backgammon>.cloth{position:absolute;inset:0;pointer-events:none}
-  .backgammon>:is(.bar,.off){background:var(--board-edge)}
-  .backgammon.own>:is(.bar,.off),.backgammon.own .wedge{background:none}
+  .backgammon>.cloth{position:absolute;inset:0;background-size:100% 100%;pointer-events:none}
+  .backgammon>:is(.middle,.off){background:var(--board-edge)}
+  .backgammon.own>:is(.middle,.off),#board.own .wedge{background:none}
   .backgammon .wedge{position:absolute;inset:0;background:color-mix(in srgb,var(--board-light) 60%,#fff3d2);clip-path:polygon(4% 100%,96% 100%,50% 14%)}
   .backgammon .top .wedge{clip-path:polygon(4% 0,96% 0,50% 86%)}
   .backgammon .dark .wedge{background:var(--board-dark)}

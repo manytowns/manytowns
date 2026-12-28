@@ -64,13 +64,20 @@ export const POINTS_CSS = `
     .dominoes #mine .tile{width:min(42px,calc((100% - 42px)/7))}
   }
   @media(max-height:560px){
-    .rounds .face{display:none}
-    .trick{min-height:96px}
+    .rounds .face,.rounds .seat .bar{display:none}
+    .rounds #others{padding-top:4px}
+    .rounds .seat{padding:2px 4px}
+    .rounds #pot{padding:0 12px}
+    .rounds #pot strong{display:inline;font-size:19px;margin-right:8px}
+    .rounds #me{padding-top:4px}
+    .rounds #me>p:not(.who){padding:2px 0 4px;font-size:14px}
+    .rounds #mine{padding-top:10px}
+    .trick{min-height:90px;padding:4px}
     .trick>div{flex-basis:50px}
     .rounds #me>p:not(.who){min-height:0}
     .hearts #mine{gap:6px 4px}
-    .hearts #mine .card{width:min(44px,calc((100% - 48px)/13))}
-    .dominoes .table{min-height:130px}
+    .hearts #mine .card{width:min(44px,calc((100% - 48px)/13));font-size:15px}
+    .dominoes .table{min-height:84px;margin:2px 10px}
     .dominoes #mine .tile{width:32px}
   }
   @media(prefers-reduced-motion:no-preference){

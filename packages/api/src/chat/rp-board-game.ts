@@ -530,7 +530,7 @@ function drawPlayer(
   if (player.face) face.style.backgroundImage = `url("${encodeURI(player.face)}")`;
   const rest = player.left ? "Left" : player.computer ? "Computer" : "";
   const state = el("span", "", isTurn ? "To move" : rest);
-  if (isTurn) state.id = "clock";
+  if (isTurn && !player.computer) state.id = "clock";
   return el(
     "div",
     `player${isTurn ? " turn" : ""}`,

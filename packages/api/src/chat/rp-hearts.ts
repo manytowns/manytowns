@@ -99,7 +99,7 @@ export function heartsChoices(view: HeartsView, reader: PointsReader): Choice {
   if (!isMyTurn(view)) return { say: "", buttons: [] };
   const [card] = ready;
   const play: TableButton = {
-    id: "play",
+    id: "play-card",
     label: card ? `Play the ${cardName(card)}` : "Pick a card",
     main: true,
     off: !card,

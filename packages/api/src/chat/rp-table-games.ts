@@ -64,6 +64,8 @@ export interface GameKind {
   mostComputers: number;
   /** Computer players it starts with, unless somebody picks another number. */
   usualComputers?: number;
+  /** The most people at a tournament's table, where that isn't two or five. */
+  mostPeople?: number;
   /** Always against the house: for fun, or for currency where the house has some. */
   isAgainstHouse?: true;
   /** Not for tournaments: it doesn't end with one of them ahead. */
@@ -172,6 +174,8 @@ export const GAMES: readonly GameKind[] = [
     mostComputers: 3,
     // It takes three, and is best with four.
     usualComputers: 3,
+    // A tournament's tables can come out at two people.
+    noTournament: true,
     rules: [
       {
         key: "goal",
@@ -363,6 +367,7 @@ export const GAMES: readonly GameKind[] = [
     chips: false,
     forCurrency: true,
     mostComputers: 3,
+    mostPeople: 4,
     rules: [
       {
         key: "goal",
@@ -453,7 +458,10 @@ export const TOURNAMENT_PRIZE_MAX = 100;
 /** Hands or rounds after which whoever has the most chips wins a match. */
 export const TOURNAMENT_ROUNDS = 15;
 /** The most people at one table, as the games have it. */
-export const seatsAt = (id: string): number => (gameKind(id)?.mostComputers === 1 ? 2 : 5);
+export const seatsAt = (id: string): number => {
+  const kind = gameKind(id);
+  return kind?.mostPeople ?? (kind?.mostComputers === 1 ? 2 : 5);
+};
 
 /** How a table can look, beside the way the game's own look has it. */
 export const FELTS = ["plain", "red", "blue", "brown", "black"] as const;

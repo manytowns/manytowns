@@ -78,13 +78,18 @@ enough to begin with.
 | `board-chess`, `board-checkers`                     | The board, 8 squares by 8, with the light square at the top left.                                 |
 | `board-four-in-a-row`                               | 7 holes wide by 6 high.                                                                           |
 | `board-mancala`                                     | 8 wide by 3 high: a store at each end, and two rows of six pits between them.                     |
+| `board-backgammon`                                  | 14 wide by 12 high: six points, the bar, six points, and the place for pieces that are off.       |
 | `piece-chess-white-king` and so on                  | `white` or `black`, and `pawn`, `knight`, `bishop`, `rook`, `queen` or `king`.                    |
 | `piece-checkers-white`, `piece-checkers-white-king` | `white` or `red`.                                                                                 |
 | `piece-four-in-a-row-white`                         | `white` or `red`.                                                                                 |
+| `piece-backgammon-white`                            | `white` or `red`.                                                                                 |
+| `domino-0` to `domino-6`                            | Half of a domino, square.                                                                         |
+| `domino-back`                                       | The back of a domino, 1 wide by 2 high.                                                           |
 | `stone`                                             | A stone in mancala.                                                                               |
 
 The rank and the suit stay in the corner of every card, so that any deck can be read. Leave the top left of a
 card's face quiet. The two sides of a board game have to be told apart without their color.
+The backgammon board is turned a quarter on a phone held upright, so writing on it would lie on its side.
 
 `theme.json` can give the suits, the symbols and the games other names, and say that the pictures are pixel art:
 
@@ -97,8 +102,8 @@ card's face quiet. The two sides of a board game have to be told apart without t
 }
 ```
 
-The games are `draw-poker`, `holdem`, `twenty-one`, `farkle`, `liars-dice`, `crown-and-anchor`, `chess`,
-`checkers`, `four-in-a-row` and `mancala`. Suits and symbols are written small, as in "king of roses".
+The games are `draw-poker`, `holdem`, `twenty-one`, `hearts-game`, `farkle`, `liars-dice`, `crown-and-anchor`,
+`chess`, `checkers`, `four-in-a-row`, `mancala`, `backgammon` and `dominoes`. `hearts` alone is the suit. Suits and symbols are written small, as in "king of roses".
 
 The colors `felt`, `feltEdge`, `card`, `cardInk`, `cardRed`, `boardLight`, `boardDark` and `boardEdge` belong to
 `screens`.

@@ -2,6 +2,17 @@
 
 What changed for people who play or run a game, newest first.
 
+## [Unreleased] (follows 0.1.12)
+
+### Added
+
+- **Hearts, dominoes and backgammon at the tables**, with others or against the computer. Hearts takes three to five:
+  computer players fill the empty seats, and play on for whoever leaves. A line of dominoes turns at the edges, so all
+  of it fits on a phone. In backgammon a whole throw can be taken back until it is done. Hearts and dominoes can be
+  played for local currency too.
+- A game can bring its own dominoes, backgammon board and pieces. Hearts uses its cards. See "The game tables" in
+  `packages/theme/README.md`.
+
 ## [0.1.12] - 2026-12-28
 
 ### Added

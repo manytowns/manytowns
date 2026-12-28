@@ -91,7 +91,7 @@ export function drawBackgammon(
     const count = held ? Number(held.slice(1)) : 0;
     const owner = held?.[0] === "1" ? 1 : 0;
     const isPoint = cell < BAR;
-    const kind = isPoint ? "point" : cell < OFF ? "bar" : "off";
+    const kind = isPoint ? "point" : cell < OFF ? "middle" : "off";
     const isTarget = targets.includes(cell);
     const canMove = steps.some(({ from }) => from === cell);
     const node = el(
