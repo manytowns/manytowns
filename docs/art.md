@@ -304,7 +304,8 @@ its own. They stand in the look editor beside the library's. Everything is in th
 - **Sheets** are laid out as the library's: frames of 64 pixels, a row for each way they look (up, left, down,
   right). `walk` is the only one a part needs: 9 frames by 4 rows. For every other move it has no sheet for, the
   part is taken from its walking sheet and follows the body as `moves` of its kind says: `head` and `trunk` go up,
-  down and sideways with it. `limbs` can't follow an arm or a leg and stays where it was.
+  down and sideways with it. `limbs` can't follow an arm or a leg: it goes along only when they sit or wave, and
+  stays where it was in the rest.
 - **Draw more moves for what is on arms, hands or legs**, or it hangs beside them: `sit`, `spellcast`, `shoot`, `slash`
   and `thrust`. The library's kinds for tails and capes count as `limbs` too. Each move is a folder beside `walk`, with
   a sheet for each color and the same four rows: `sit` has 3 frames in each, `spellcast` 7, `shoot` 13, `slash` 6 and

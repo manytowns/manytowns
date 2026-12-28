@@ -29,6 +29,9 @@ What changed for people who play or run a game, newest first.
 
 ### Fixed
 
+- Clothes with no picture of somebody sitting or waving, such as sashes, leather armor, bandages, chainmail and many
+  coats, now go along with the body. They stood still before, beside or above it, and left loose bits in the air.
+  **Existing characters look different in those moves.** What still hangs beside them, such as the end of a sash, is left out.
 - The look editor no longer loses pictures of parts, or says "preview stalled", when many are asked for at once. They
   wait for their turn, and the editor asks again by itself while the drawing service starts.
 
