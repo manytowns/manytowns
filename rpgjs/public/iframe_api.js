@@ -7,6 +7,8 @@
   "use strict";
   const listeners = new Map();
   const asked = new Map();
+  /** What this page holds the others' action messages back with. */
+  const holds = new Set();
   let last = 0;
   let me;
   let room = {};
@@ -104,6 +106,8 @@
       }
     },
     fire: ({ key, data }) => fire(key, data),
+    /** The frame loaded: what it held may have been the page before this one. */
+    holds: () => holds.forEach((id) => tell("holdPrompts", id)),
     event: ({ name, data, from }) =>
       fire(`event:${name}`, { name, data, senderId: numberOf(from) }),
   };
@@ -309,6 +313,18 @@
         call(`prompt:${id}`, callback);
         tell("prompt", id, prompt);
         return { remove: () => ask("removePrompt", id) };
+      },
+      // This game's own: until it is removed, or this page goes, only this page's messages show.
+      holdActionMessages: () => {
+        const id = `${++last}`;
+        holds.add(id);
+        tell("holdPrompts", id);
+        return {
+          remove: () => {
+            holds.delete(id);
+            return ask("letPrompts", id);
+          },
+        };
       },
       onRemotePlayerClicked: {
         subscribe: (listener) =>

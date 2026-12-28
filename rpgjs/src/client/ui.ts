@@ -1,6 +1,7 @@
 import { gameBar } from "./bar";
 import { freeOf } from "./framing";
-import { type Offer, offerNow, type Turn } from "./offers";
+import { isHeldBack, type Offer, offerNow, ownerOf, type Turn } from "./offers";
+import { hasVoice, LOUDNESS_BUTTON } from "./settings";
 import { onScreen } from "./screen";
 import { untilReached } from "./unreached";
 import type { Point } from "../world/room";
@@ -317,10 +318,15 @@ export function gameScreen(
   /** A door says one thing after another: what is offered everywhere doesn't show in between. */
   const SETTLES_MS = 300;
   let wentAt = -Infinity;
+  /** Who asked for quiet, by the start of their prompts' names. */
+  const holds = new Set<string>();
   const showPrompt = () => {
     const isSettled = performance.now() - wentAt > SETTLES_MS;
     const now = offerNow(
-      [...prompts.values()].filter(({ turn }) => isSettled || turn !== "everywhere"),
+      [...prompts]
+        .filter(([id, offer]) => !isHeldBack(id, offer, holds))
+        .map(([, offer]) => offer)
+        .filter(({ turn }) => isSettled || turn !== "everywhere"),
       me(),
     );
     if (now === offered) return;
@@ -527,6 +533,7 @@ export function gameScreen(
       if ($("side").offsetWidth > innerWidth / 2) showSide(false);
     },
     addButton(button: Button, pressed: () => void) {
+      if (button.id === LOUDNESS_BUTTON && !hasVoice()) return;
       const node = buttons.get(button.id) ?? make("button");
       node.replaceChildren();
       const word = bar.wordOf(button.id);
@@ -690,6 +697,17 @@ export function gameScreen(
       prompts.set(id, { message, act: pressed, turn, ...more });
       showPrompt();
     },
+    holdOffers(id: string) {
+      holds.add(id);
+      showPrompt();
+    },
+    /** One hold, or all of a page when `id` ends in a colon. Whether there was one. */
+    letOffers(id: string): boolean {
+      const gone = [...holds].filter((hold) => hold === id || ownerOf(hold) === id);
+      for (const hold of gone) holds.delete(hold);
+      if (gone.length) showPrompt();
+      return gone.length > 0;
+    },
     /** As SPACE does. */
     act,
     withdraw(id: string) {
@@ -745,6 +763,7 @@ export function gameScreen(
       for (const id of [...sites.keys()]) self.closeWebsite(id);
       for (const name of [...papers.keys()]) self.removePaper(name);
       prompts.clear();
+      holds.clear();
       showPrompt();
       self.closeSide();
     },

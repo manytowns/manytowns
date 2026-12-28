@@ -82,6 +82,9 @@ export interface GameParts extends RoomRules, PeopleRules, TownRules, EventRules
   routes?(app: FastifyInstance, parts: EngineParts): void;
   /** Its browser modules, by the name they have under /chat/mod, such as "rp-sheet". */
   browserModules?: ReadonlyArray<readonly [name: string, file: URL]>;
+  /**
+   * @deprecated Nothing reads it. The buttons in every room are `maps.inEveryRoom.screens`.
+   */
   screens?: readonly GameScreen[];
   /** Added to the chat panel: a bar over the talk, with class "rp-strip", and what it loads. */
   chatPanel?: { strip: string; modules: readonly string[] };

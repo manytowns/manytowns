@@ -135,6 +135,30 @@ emails start with `http://`, and the limits on sign-up count all your players as
 Two games can run on one server. In the second one's `.env`, choose ports nobody else has: `HTTP_PORT`, such
 as `127.0.0.1:8081`, and `PLATFORM_DB_PORT`, such as `5434`. A game on 0.1.1 or older can be the first one.
 
+## Voice
+
+People near each other can talk, and see each other's camera. Without anything set up, their browsers call each
+other directly. **Then each of them can find out the other's internet address**, which says roughly where they
+live. To rule that out, put this in `.env` and start again:
+
+```
+DIRECT_CALLS=off
+```
+
+Voice then goes only through a voice server, which is [LiveKit](https://docs.livekit.io), and it is also better for
+crowds. Run one, or rent one, and put `LIVEKIT_HOST`, `LIVEKIT_API_KEY` and `LIVEKIT_API_SECRET` in `.env`, all three.
+The address starts with `https://`. Players' browsers talk to it themselves.
+
+| Direct calls | Voice server | What players have                                                                                   |
+| ------------ | ------------ | --------------------------------------------------------------------------------------------------- |
+| on           | none         | Direct calls. This is how it starts                                                                 |
+| on           | yes          | The voice server, and direct calls while it doesn't answer                                          |
+| off          | yes          | Only the voice server. While it doesn't answer nobody has voice, and whoever wants to talk reads so |
+| off          | none         | No voice or cameras, and no buttons for them                                                        |
+
+This is about the engine's own voice. A page of your game that opens calls by itself isn't covered. Without voice, the
+page at `/about` still names it.
+
 ## Other worlds
 
 A player can walk from your world into one that somebody else hosts, and back. Each side decides for itself, on

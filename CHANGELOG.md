@@ -10,10 +10,22 @@ What changed for people who play or run a game, newest first.
   a game's `lights`. See "Props that a whole setting shares" in `docs/art.md`. Maps that are already built don't
   change, and no game has to change anything.
 
+- **A host can turn direct voice calls off**, so that no player can find out another one's internet address:
+  `DIRECT_CALLS=off` in `.env`. Voice then needs a voice server. Without one, the microphone and camera buttons are
+  gone. Direct calls stay on unless you do this. See "Voice" in `docs/running.md`.
+- A game is told when somebody's account is deleted, so it can delete what it keeps about them: `accountDeleted`.
+  A game that keeps anything about people and uses the engine's email accounts should add it. See `docs/a-game.md`.
+- A game can choose the hour its towns start at, such as `startHour: "22:00"`. Staff can still change it, and what they
+  chose before stays. Maps don't have to be built again.
+- A page that keeps the player busy, such as a fight, can hold everybody else's messages back:
+  `WA.ui.holdActionMessages()`. See "What Space does" in `docs/a-game.md`.
+
 ### Changed
 
 - The sign-up page has the Discord and Google buttons too, where a host has turned them on. Until now only the
   log-in page did. No game has to change anything.
+- `screens` at the top of a game's answers is marked as out of use. Nothing ever read it, and it may stay. The one
+  that works is `maps.inEveryRoom.screens`.
 - After connecting or removing Discord or Google, the Account page says that it worked. No game has to change
   anything.
 

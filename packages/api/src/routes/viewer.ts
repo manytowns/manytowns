@@ -25,7 +25,13 @@ export function registerViewerRoutes(
   app: FastifyInstance,
   config: ApiConfig,
   db: Db,
-  { signIn, characters, disguises, openSite }: PeopleRules & Pick<GameParts, "openSite"> = {},
+  {
+    signIn,
+    accountDeleted,
+    characters,
+    disguises,
+    openSite,
+  }: PeopleRules & Pick<GameParts, "openSite"> = {},
   signIns?: AuthentikAdminClient,
 ) {
   const {
@@ -125,7 +131,7 @@ export function registerViewerRoutes(
   const { routes } = characters ?? {};
   if (routes) routes(app, { feedback });
   else registerPlainCharacterRoutes(app, config, db);
-  if (config.emailAccounts) registerAccountPage(app, config, db, signIns);
+  if (config.emailAccounts) registerAccountPage(app, config, db, signIns, { accountDeleted });
   registerCharacterCreatorRoutes(
     app,
     config,

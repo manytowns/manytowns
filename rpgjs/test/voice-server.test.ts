@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { createHmac } from "node:crypto";
 import { test } from "node:test";
+import { readDirectCalls } from "../src/server/settings.ts";
 import { voicePass } from "../src/server/voice-server.ts";
 
 const SERVER = { url: "https://voice.example", key: "key", secret: "secret" };
@@ -27,4 +28,11 @@ test("a pass opens one room, for one person, for a day", () => {
 
 test("without a voice server there is no pass", () => {
   assert.equal(voicePass(undefined, "town", "p7"), undefined);
+});
+
+test("direct calls are on unless a host turns them off, and a slip of the pen stops the start", () => {
+  for (const said of [undefined, "", "on"]) assert.equal(readDirectCalls(said), true);
+  assert.equal(readDirectCalls("off"), false);
+  for (const said of ["false", "OFF", "no"])
+    assert.throws(() => readDirectCalls(said), /DIRECT_CALLS/u);
 });

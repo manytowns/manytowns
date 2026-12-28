@@ -4,6 +4,7 @@ import type { AuthentikAdminClient } from "../authentik/admin-client.ts";
 import type { ApiConfig } from "../config.ts";
 import { findOrCreatePlayer } from "../identity.ts";
 import { esc, layout } from "../routes/_layout.ts";
+import type { PeopleRules } from "../game/people.ts";
 import { deleteAccount, type Deletion } from "./delete-account.ts";
 import { isService, SERVICES, type Service } from "./email-accounts.ts";
 
@@ -47,6 +48,7 @@ export function registerAccountPage(
   config: ApiConfig,
   db: Db,
   signIns: AuthentikAdminClient | undefined,
+  game: Pick<PeopleRules, "accountDeleted">,
 ): void {
   const services = config.authentikPublicUrl ? (config.emailAccounts?.services ?? []) : [];
 
@@ -172,8 +174,12 @@ ${deletion}
     if (!player.email || typed.trim().toLowerCase() !== player.email) {
       return send(reply.code(400), player, "That isn't this account's email address.");
     }
-    const outcome = await deleteAccount(db, signIns, player.id, (error, message) =>
-      request.log.error({ err: error }, message),
+    const outcome = await deleteAccount(
+      db,
+      signIns,
+      player.id,
+      (error, message) => request.log.error({ err: error }, message),
+      { game },
     );
     if (outcome !== "deleted") {
       return send(reply.code(outcome === "try-again" ? 503 : 409), player, PROBLEMS[outcome]);

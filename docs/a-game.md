@@ -54,10 +54,29 @@ Give the engine the words, not only the facts: it doesn't know what your things 
 has contests, for example, `contests` in `town.ts` tells the engine who is in one, and `says` is what
 others in the room read over their names. How a contest goes is up to your game.
 
+Towns start at the real time of day. `startHour: "22:00"` has them all start at that hour and stay there,
+until staff pick another hour or the real time on the lights page. What they picked is kept, and a map that names an
+hour of its own keeps that.
+
 ## Characters
 
 People choose a look from the library's parts. A game can add heads, skins, builds and more of its own, and say
 which fit whom: [art.md](art.md#character-parts-of-a-games-own).
+
+### When somebody deletes their account
+
+With the engine's email accounts, players can delete theirs, and staff can do it for them. The engine empties what
+it keeps. If your game keeps something about people too, `accountDeleted` is where you delete it:
+
+```ts
+accountDeleted: async (tx, { playerId, characterIds }) => {
+  await tx.delete(recipes).where(eq(recipes.playerId, playerId));
+},
+```
+
+Use `tx` for it: then both parts are done, or neither. If it throws, the account stays as it was and the player is
+asked to try again. The rows of the player and their characters stay, without a name, so what points at them still
+holds.
 
 ## The setting
 
@@ -186,6 +205,18 @@ the newest where a script doesn't say where it is. A page or script that offers 
 - `isNote: true`: it only tells something. It shows as text, not as a button.
 
 None is needed. Without them the newest shows, as before.
+
+A page that keeps the player busy, such as a fight, can hold all the others back:
+
+```js
+const hold = WA.ui.holdActionMessages();
+// ... and when it is over:
+hold.remove();
+```
+
+Until then only that page's own messages show, and Space does nothing else, whatever their `turn` is. It also ends
+when the page closes or the player leaves the room. Nobody else can end it. A player somebody is dragging can still get
+loose.
 
 ### People your server sends in
 

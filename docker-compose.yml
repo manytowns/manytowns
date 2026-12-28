@@ -200,6 +200,9 @@ services:
       INTERNAL_OPENID_URL: http://authentik-server:9000
       OPENID_CLIENT_ID: ${PLAY_OIDC_CLIENT_ID}
       OPENID_CLIENT_SECRET: ${PLAY_OIDC_CLIENT_SECRET}
+      # "off": browsers never call each other, so no player can learn another one's internet address.
+      # Voice then needs the voice server below. See "Voice" in docs/running.md.
+      DIRECT_CALLS: ${DIRECT_CALLS:-}
       # Voice for crowds. All three or none.
       LIVEKIT_HOST: ${LIVEKIT_HOST:-}
       LIVEKIT_API_KEY: ${LIVEKIT_API_KEY:-}

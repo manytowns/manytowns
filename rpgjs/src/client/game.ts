@@ -71,7 +71,7 @@ import { type Person, startScripts } from "./scripts";
 import { cameraSwitch } from "./camera";
 import { roomCurtain, whenDrawn } from "./curtain";
 import { floatingCameras } from "./floating";
-import { accountOf, isBlocked, microphone } from "./people";
+import { accountOf, isBlocked, microphone, VOICE_LOST } from "./people";
 import {
   bodyOf,
   LOOK_MS,
@@ -89,7 +89,7 @@ import {
   whoIsAt,
 } from "./screen";
 import { seatsHere } from "./seats";
-import { forGuest, settingsScreen } from "./settings";
+import { forGuest, settingsScreen, withoutVoice } from "./settings";
 import { settle } from "./settle";
 import { type NamedBox, roomSounds } from "./sounds";
 import { stageVoice } from "./stage";
@@ -174,6 +174,8 @@ export interface Entrance {
   token: string;
   iceServers: RTCIceServer[];
   voicePass?: VoicePass;
+  /** Whether browsers may call each other. Without a voice server either, nobody has a voice here. */
+  directCalls: boolean;
   /** They wake up here, so the picture comes slowly. */
   wakesUp?: boolean;
 }
@@ -848,6 +850,7 @@ export async function play(
     () => here.entrance.pagesUrl,
   );
   if (first.isGuest) forGuest();
+  if (!first.directCalls && !first.voicePass) withoutVoice();
   const editor = propEditor({ me: middle, changed: () => socket.emit("props") });
   const homes = homesHere({
     feet: () => (isInside ? feet() : undefined),
@@ -895,6 +898,11 @@ export async function play(
       NORMAL,
     ),
     together: () => scripts.together(),
+    mayCall: () => here.entrance.directCalls,
+    lost(isLost, isInUse) {
+      showMicrophone();
+      if (isLost && isInUse) scripts.screen.tell(VOICE_LOST.title, VOICE_LOST.went);
+    },
     iceServers: () => here.entrance.iceServers,
     isBlocked,
     send: (to, data) => socket.emit("call", { to, data }),
@@ -903,9 +911,13 @@ export async function play(
   });
   voice.enter(here.entrance.voicePass);
   socket.on("call", ({ from, data }: any) => voice.take(from, data));
-  const { mute, again } = microphone(voice.speak, scripts.screen.tell);
+  const {
+    mute,
+    again,
+    show: showMicrophone,
+  } = microphone(voice.speak, scripts.screen.tell, voice.isLost);
   socket.on("mute", mute);
-  const camera = cameraSwitch(voice.film, scripts.screen.tell);
+  const camera = cameraSwitch(voice.film, scripts.screen.tell, voice.isLost);
   floatingCameras();
   // Not by itself: it would cut them off in the middle of a sentence or a fight.
   socket.on("changed", () =>

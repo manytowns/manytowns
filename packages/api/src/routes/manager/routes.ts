@@ -304,6 +304,7 @@ export function registerManagerFeatureRoutes(
       ...(authentikAdmin ? { authentik: authentikAdmin } : {}),
       outsideAccount: game.outsideAccount,
       lookGuide: game.characters?.lookGuide,
+      accountDeleted: game.accountDeleted,
       platformAdminEmails: config.platformAdminEmails,
       emailAccounts: config.emailAccounts !== undefined,
       warn: (error, message) => app.log.error({ err: error }, message),
