@@ -91,7 +91,7 @@ entries:
         ^/chat/game-night(?:\.json|/ticket\.png)?$
         ^/chat/game/(?:now\.json|signs|table(?:\.json|/call|/end)?|run(?:\.json)?|minions(?:\.json)?|loot(?:\.json)?|here(?:\.json)?|messages(?:\.json)?|(?:report|feedback)(?:\.json)?)$
         ^/chat/loot(?:\.json|/bag(?:-dot)?\.png)?$
-        ^/chat/game-table(?:\.json|/(?:start|move|bend|mind|purse|house|tournament|tournaments\.json|peek\.json))?$
+        ^/chat/game-table(?:\.json|/(?:start|move|whisper|bend|mind|purse|house|tournament|tournaments\.json|peek\.json))?$
         ^/chat/guide(?:\.json|/hand(?:-dot)?\.png)?$
         ^/chat/research(?:\.json)?$
         ^/chat/cards(?:\.json|/(?:paper|card\.png|read|save|place|pickup|remove|room\.json|tileset\.png))?$

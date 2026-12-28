@@ -125,6 +125,7 @@ let arms: Arms | null = null;
 let seenAt = 0;
 let ticked = 0;
 let shownAt = 0;
+const shownBreath = [1, 1];
 let pushes: ((isOn: boolean) => void) | null = null;
 let isMoving = false;
 const isMe = (one: ArmView): boolean => one.me !== null && one.sides[0] === one.me.id;
@@ -237,7 +238,10 @@ function move(): void {
   arms.both.forEach(({ breath, isSpent }, i) => {
     const fill = document.getElementById(`breath-${i}`);
     if (!fill) return;
-    fill.style.transform = `scaleX(${breath.toFixed(3)})`;
+    // Word from the server is a little late, so what it corrects glides instead of jumping.
+    const shown = shownBreath[i]! + (breath - shownBreath[i]!) * 0.12;
+    shownBreath[i] = shown;
+    fill.style.transform = `scaleX(${shown.toFixed(3)})`;
     fill.className = isSpent ? "spent" : breath < 0.45 ? "low" : "";
     fill.parentElement!.setAttribute("aria-valuenow", String(Math.round(breath * 10) * 10));
   });

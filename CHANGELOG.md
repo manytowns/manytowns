@@ -17,6 +17,12 @@ What changed for people who play or run a game, newest first.
   gives each player a `strength` and a `stamina` from 0 to 3. The other player sees them. Without it all arms are the
   same.
 - The look of a game can bring a dartboard, `board-darts`, and other names for the two games.
+- **Werewolf at the tables**, for 5 to 12 people. The table runs it: it deals the roles, keeps the time and counts the
+  votes, so that nobody has to sit out. Nothing on a screen gives away who does something at night. Two wolves can
+  write to each other then. Their lines are kept as whispers are, and can be reported in the same way. Voice stays on
+  at night, and everybody near hears it.
+- **A game can make another story of it.** Its look can rename werewolf, its roles and both sides, put what is said in
+  other words, and bring a picture for each role. See "The game tables" in `packages/theme/README.md`.
 - **Raffles at the tables.** Whoever starts one names a prize, or sets what a ticket costs in local currency and the
   tickets make the prize. Up to 60 people take tickets, and they can walk away: the raffle waits for a day. There can be
   one to three winners, and half of the pot can go to whoever runs it.
@@ -36,15 +42,29 @@ What changed for people who play or run a game, newest first.
   the winner's head for a moment, for everybody in the room.
 - **Rules for each table.** Staff can give a table a name, a line to read, a color and a dealer's name, and pick its games,
   what can be played for and the highest bet.
+- **Hearts, dominoes and backgammon at the tables**, with others or against the computer. Hearts takes three to five:
+  computer players fill the empty seats, and play on for whoever leaves. A line of dominoes turns at the edges, so all
+  of it fits on a phone. In backgammon a whole throw can be taken back until it is done. Hearts and dominoes can be
+  played for local currency too.
+- A game can bring its own dominoes, backgammon board and pieces. Hearts uses its cards. See "The game tables" in
+  `packages/theme/README.md`.
+- **Looking around while held still.** While a script holds a player still, such as in a fight, the arrow keys and WASD
+  move the view over the map. It goes back to the player when they may walk again, unless a script had turned it.
+- `WA.camera.panBy(dx, dy)` moves the view at once by a distance on the map, so a page can let people drag it. See
+  "Looking around" in `docs/a-game.md`.
 
 ### Changed
 
-- **To update:** a game has to change nothing. Without `purse.pay`, currency is moved by staff as before.
+- **To update:** a game with its own copy of `infra/authentik/blueprints/app-forward-auth.yaml` adds
+  `whisper` to the line for `/chat/game-table`. Without it two wolves can't write to each other.
+- Nothing else has to change. Without `purse.pay`, currency is moved by staff as before.
 - **For a game that keeps its own list of migrations:** 0010 adds `counted` and `moved` to `live_table_seats`, and the
   tables `live_table_results`, `live_table_payments`, `live_table_places`, `tournaments`, `tournament_people` and
   `tournament_matches`.
 - Build the maps again to see who plays at a table before opening it. Older maps go on asking people to sit down.
 - `/api/busy` answers with a list in every game now, never with `null`.
+- `WA.camera.set` with a part of the map goes there at once when `smooth` is `false`. It glided whatever a script said.
+  A script that says nothing about it still gets the glide.
 
 ## [0.1.12] - 2026-12-28
 

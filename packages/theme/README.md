@@ -80,13 +80,19 @@ enough to begin with.
 | `board-four-in-a-row`                               | 7 holes wide by 6 high.                                                                           |
 | `board-mancala`                                     | 8 wide by 3 high: a store at each end, and two rows of six pits between them.                     |
 | `board-darts`                                       | As wide as high, with the 20 at the top. See below.                                               |
+| `board-backgammon`                                  | 14 wide by 12 high: six points, the bar, six points, and the place for pieces that are off.       |
 | `piece-chess-white-king` and so on                  | `white` or `black`, and `pawn`, `knight`, `bishop`, `rook`, `queen` or `king`.                    |
 | `piece-checkers-white`, `piece-checkers-white-king` | `white` or `red`.                                                                                 |
 | `piece-four-in-a-row-white`                         | `white` or `red`.                                                                                 |
+| `piece-backgammon-white`                            | `white` or `red`.                                                                                 |
+| `domino-0` to `domino-6`                            | Half of a domino, square.                                                                         |
+| `domino-back`                                       | The back of a domino, 1 wide by 2 high.                                                           |
 | `stone`                                             | A stone in mancala.                                                                               |
+| `role-wolf` and so on                               | What somebody is in werewolf, 5 wide by 7 high: `wolf`, `seer`, `healer`, `villager`.             |
 
 The rank and the suit stay in the corner of every card, so that any deck can be read. Leave the top left of a
 card's face quiet. The two sides of a board game have to be told apart without their color.
+The backgammon board is turned a quarter on a phone held upright, so writing on it would lie on its side.
 
 On a dartboard 242 wide, the rings end 5.5, 13, 54, 64, 90 and 100 from the middle, and the numbers go around them.
 
@@ -101,8 +107,34 @@ On a dartboard 242 wide, the rings end 5.5, 13, 54, 64, 90 and 100 from the midd
 }
 ```
 
-The games are `draw-poker`, `holdem`, `twenty-one`, `farkle`, `liars-dice`, `crown-and-anchor`, `roulette`,
-`slots`, `raffle`, `chess`, `checkers`, `four-in-a-row`, `mancala`, `darts` and `arm-wrestling`. Suits and symbols are written small, as in "king of roses".
+The games are `draw-poker`, `holdem`, `twenty-one`, `hearts-game`, `farkle`, `liars-dice`, `crown-and-anchor`,
+`roulette`, `slots`, `raffle`, `chess`, `checkers`, `four-in-a-row`, `mancala`, `backgammon`, `dominoes`, `darts`, `arm-wrestling` and `werewolf`. `hearts`
+alone is the suit. Suits and symbols are written small, as in "king of roses".
+
+Werewolf can become another story with the same rules: a traitor on a ship, or a murderer at a dinner. Name the
+roles `wolf`, `seer`, `healer` and `villager`, the two sides `wolves` and `village`, and the game itself. What is
+said uses the new names by itself. `lines` puts it in other words, up to 160 letters each:
+
+```json
+{
+  "table": {
+    "names": { "werewolf": "Mutiny", "wolf": "traitor", "wolves": "traitors", "village": "crew" },
+    "lines": { "dawn-out": "At first light, {name} is nowhere on board." }
+  }
+}
+```
+
+| Line                                 | When it is said                                                       |
+| ------------------------------------ | --------------------------------------------------------------------- |
+| `about-wolf` and so on               | On the card of each role: what it can do. The rules stay the same.    |
+| `night-first` `night`                | Night falls. In the first one nobody goes.                            |
+| `dawn-first` `dawn-quiet` `dawn-out` | The first morning, one when nobody is gone, and one when `{name}` is. |
+| `vote` `vote-out` `vote-none`        | It is time to vote, `{name}` is sent away, and nobody is.             |
+| `was-role`                           | What somebody who is out was: needs `{name}` and `{role}`.            |
+| `village-wins` `wolves-win`          | The end.                                                              |
+
+`dawn-out` and `vote-out` need `{name}`. In every line `{wolf}`, `{wolves}`, `{seer}`, `{healer}`, `{villager}` and
+`{village}` stand for what those are called.
 
 The colors `felt`, `feltEdge`, `card`, `cardInk`, `cardRed`, `boardLight`, `boardDark` and `boardEdge` belong to
 `screens`.

@@ -31,6 +31,7 @@ function escrowStub(overrides: Partial<WhisperEscrowService> = {}): WhisperEscro
   return {
     record: async () => {},
     readOwnPrivate: async () => [],
+    readPair: async () => [],
     unsealForReport: async () => 0,
     breakGlass: async () => 1,
     readUnsealed: async () => [
