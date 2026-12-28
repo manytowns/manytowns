@@ -1,8 +1,9 @@
-# Accounts made with an email and a password, for a game that has no sign-in of its own.
+# Accounts made with an email and a password, for a game that has no sign-in of its own. Where the site
+# has keys for it, people can use their Discord or Google account instead (other-services.yaml).
 #
 # NEVER mount this folder in a game that signs in some other way. Accounts are matched by email there, so somebody could sign up here with
 # another person's address and take their account over. The "lock" policy below refuses
-# sign-up whenever any other sign-in source exists, and the API refuses to start with
+# sign-up whenever any sign-in source but those two exists, and the API refuses to start with
 # both on; keeping this folder out is still the first line.
 #
 # The order of sign-up matters: address, email link, and only then a password. Nobody
@@ -65,10 +66,17 @@ entries:
       name: email-accounts-lock
     attrs:
       expression: |
-        from authentik.core.models import Source
+        from authentik.core.models import Source, SourceUserMatchingModes
 
-        # Any other source counts, switched on or not: only authentik's own is allowed.
-        if Source.objects.exclude(managed=Source.MANAGED_INBUILT).exists():
+        # Any other source counts, switched on or not. Allowed are authentik's own, and those of
+        # other-services.yaml, as long as they never match people by their address.
+        ours = Source.objects.filter(
+            slug__in=("discord", "google"),
+            user_matching_mode=SourceUserMatchingModes.IDENTIFIER,
+            enrollment_flow__slug="join-with",
+        )
+        others = Source.objects.exclude(managed=Source.MANAGED_INBUILT)
+        if others.exclude(pk__in=ours.values("pk")).exists():
             ak_message("Sign-up is closed.")
             return False
         return True
@@ -814,7 +822,7 @@ entries:
       pretend_user_exists: true
       enrollment_flow: !KeyOf sign-up
       recovery_flow: !KeyOf reset
-      sources: []
+      # Its "sources" are in other-services.yaml.
 
   - model: authentik_flows.flowstagebinding
     state: present

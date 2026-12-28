@@ -9,8 +9,7 @@ const run = Date.now().toString(36);
 const at = (name) => `${name}-${run}@example.test`;
 const GOOD = "lantern orchard forty-two";
 
-/** Clears the counts of sign-ups whose name is like this. */
-const forget = (like) =>
+const sql = (query) =>
   execFileSync("docker", [
     "compose",
     "-f",
@@ -19,11 +18,21 @@ const forget = (like) =>
     "-T",
     "db",
     "psql",
-    "-qU",
+    "-qtAU",
     "authentik",
     "-c",
-    `DELETE FROM django_postgres_cache_cacheentry WHERE cache_key LIKE '${like}'`,
-  ]);
+    query,
+  ])
+    .toString()
+    .trim();
+/** Clears the counts of sign-ups whose name is like this. */
+const forget = (like) =>
+  sql(`DELETE FROM django_postgres_cache_cacheentry WHERE cache_key LIKE '${like}'`);
+/** How many keys to somebody's account elsewhere are kept. */
+const keysKept = (number) =>
+  sql(`SELECT count(*) FROM authentik_sources_oauth_useroauthsourceconnection o
+    JOIN authentik_core_usersourceconnection c ON c.id = o.usersourceconnection_ptr_id
+    WHERE c.identifier = '${number}' AND (o.access_token <> '' OR o.refresh_token <> '')`);
 
 /** One browser: its cookies, and the flow it is in. */
 class Browser {
@@ -60,6 +69,22 @@ class Browser {
       headers: { "content-type": "application/json" },
       body: JSON.stringify(body),
     });
+  }
+  /** Presses "Continue with ...", signs in there as `them`, and comes back. */
+  async through(service, them) {
+    const away = new URL(
+      (await this.go(`${AUTH}/source/oauth/login/${service}/`)).headers.get("location"),
+    );
+    const back = new URL(away.searchParams.get("redirect_uri"));
+    assert.equal(back.pathname, `/source/oauth/callback/${service}/`);
+    back.searchParams.set("code", Buffer.from(JSON.stringify(them)).toString("base64url"));
+    back.searchParams.set("state", away.searchParams.get("state"));
+    const answer = await this.go(back);
+    const to = answer.headers.get("location");
+    if (answer.status !== 302) return { status: answer.status, text: await answer.text() };
+    const url = new URL(to, AUTH);
+    const [, , flow] = url.pathname.split("/").filter(Boolean);
+    return url.pathname.startsWith("/if/flow/") ? this.open(flow, url.search.slice(1)) : { to };
   }
   async who() {
     const answer = await this.go(`${AUTH}/api/v3/core/users/me/`);
@@ -139,6 +164,35 @@ const join = async (email, secret = GOOD) => {
   assert.equal(await browser.who(), email);
 };
 const words = (challenge) => JSON.stringify(challenge.response_errors ?? challenge);
+
+let numbers = Date.now();
+const onDiscord = (email, more) => ({
+  id: String((numbers += 1)),
+  username: "a_name_there",
+  email,
+  verified: true,
+  ...more,
+});
+const onGoogle = (email, more) => ({
+  id: String((numbers += 1)),
+  name: "A Name There",
+  email,
+  verified_email: true,
+  ...more,
+});
+const isOver18 = { component: "ak-stage-prompt", over_18: true };
+const joinWith = async (service, them) => {
+  const browser = new Browser();
+  const asked = await browser.through(service, them);
+  assert.equal(asked.component, "ak-stage-prompt", words(asked));
+  await browser.send(isOver18);
+  assert.equal(await browser.who(), them.email.toLowerCase());
+  return browser;
+};
+const connections = async (pk) =>
+  (await admin(`sources/user_connections/oauth/?user=${pk}`)).results.map(
+    (one) => one.source_obj.slug,
+  );
 
 const checks = {
   "sign-up: address, link, password, logged in": async () => {
@@ -290,6 +344,167 @@ const checks = {
   },
 };
 
+Object.assign(checks, {
+  "a service: joins, and the next time only logs in": async () => {
+    for (const [service, them] of [
+      ["discord", onDiscord(at("Dora"))],
+      ["google", onGoogle(at("Gil"))],
+    ]) {
+      const email = them.email.toLowerCase();
+      const first = new Browser();
+      const asked = await first.through(service, them);
+      assert.deepEqual(
+        asked.fields?.map((field) => field.field_key),
+        ["joining_as", "over_18", "privacy"],
+        words(asked),
+      );
+      assert.equal(asked.fields[0].initial_value, them.email);
+      assert.equal(await account(email), undefined, "nothing is kept before they say yes");
+      assert.match(words(await first.send({ ...isOver18, over_18: false })), /18 or older/);
+      await first.send(isOver18);
+      assert.equal(await first.who(), email);
+      const made = await account(email);
+      assert.equal(made.path, "users/email");
+      assert.equal(made.type, "external");
+      assert.equal(made.name, "");
+      assert.doesNotMatch(JSON.stringify(made), /name.there/i, "their name there isn't kept");
+      assert.deepEqual(await connections(made.pk), [service]);
+      const later = new Browser();
+      await later.through(service, { ...them, email: at("changed-there") });
+      assert.equal(await later.who(), email, "known by their number, not by an address");
+      assert.equal((await mails(email)).length, 0);
+    }
+  },
+  "a service: its key isn't kept": async () => {
+    const them = onDiscord(at("keys"));
+    await joinWith("discord", them);
+    assert.equal(keysKept(them.id), "0");
+    await new Browser().through("discord", them);
+    assert.equal(keysKept(them.id), "0");
+  },
+  "a service: an address that has an account isn't handed over": async () => {
+    const email = at("owner");
+    await join(email);
+    for (const [service, them] of [
+      ["discord", onDiscord(email.toUpperCase())],
+      ["google", onGoogle(email)],
+      ["google", onGoogle("admin@example.test")],
+    ]) {
+      const thief = new Browser();
+      const seen = await thief.through(service, them);
+      assert.equal(seen.component, "ak-stage-access-denied", words(seen));
+      assert.match(words(seen), /already has an account/);
+      await thief.send(isOver18);
+      assert.equal(await thief.who(), undefined);
+    }
+    assert.deepEqual(await connections((await account(email)).pk), []);
+  },
+  "a service: an address it hasn't confirmed is refused": async () => {
+    for (const [service, them] of [
+      ["discord", onDiscord(at("loose"), { verified: false })],
+      ["discord", onDiscord(at("loose"), { verified: undefined, verified_email: true })],
+      ["discord", onDiscord(null)],
+      ["google", onGoogle(at("loose"), { verified_email: "true" })],
+      ["google", onGoogle(at("loose"), { verified_email: undefined, verified: true })],
+    ]) {
+      const browser = new Browser();
+      const seen = await browser.through(service, them);
+      assert.equal(seen.component, "ak-stage-access-denied", words(seen));
+      assert.match(words(seen), /isn't confirmed there/);
+      await browser.send(isOver18);
+      assert.equal(await browser.who(), undefined);
+    }
+    assert.equal(await account(at("loose")), undefined);
+  },
+  "a service: the address is taken while the question waits": async () => {
+    const email = at("race");
+    const slow = new Browser();
+    await slow.through("discord", onDiscord(email));
+    await join(email);
+    const late = await slow.send(isOver18);
+    assert.match(words(late), /already has an account/);
+    assert.equal(await slow.who(), undefined);
+  },
+  "a service: a sign-up nobody confirmed doesn't stand in the way": async () => {
+    const email = at("half");
+    await askToJoin(new Browser(), email);
+    const { link } = await mail(email);
+    await joinWith("discord", onDiscord(email));
+    const old = new Browser();
+    await old.follow(link);
+    await old.send(password("a stranger's own words"));
+    assert.equal(await old.who(), undefined);
+    assert.equal((await logIn(email, "a stranger's own words")).who, undefined);
+  },
+  "a service: connected while logged in, then either way in works": async () => {
+    const email = at("both");
+    await join(email);
+    const { browser } = await logIn(email, GOOD);
+    const them = onDiscord(at("elsewhere"));
+    let { to } = await browser.through("discord", them);
+    // It ends at the app's front page, which sends them on to their Account page.
+    for (let hops = 0; to?.startsWith("/") && hops < 5; hops += 1) {
+      to = (await browser.go(`${AUTH}${to}`)).headers.get("location");
+    }
+    assert.match(String(to), /^http:\/\/app\.example\.test\/?$/);
+    const { pk } = await account(email);
+    assert.deepEqual(await connections(pk), ["discord"]);
+    const later = new Browser();
+    await later.through("discord", them);
+    assert.equal(await later.who(), email);
+    assert.equal((await logIn(email, GOOD)).who, email);
+  },
+  "a service: one that is somebody else's can't be connected": async () => {
+    const them = onDiscord(at("first"));
+    await joinWith("discord", them);
+    const email = at("second");
+    await join(email);
+    const { browser } = await logIn(email, GOOD);
+    const seen = await browser.through("discord", them);
+    assert.match(words(seen), /another account here/);
+    assert.equal(await browser.who(), email, "still themselves");
+    assert.deepEqual(await connections((await account(email)).pk), []);
+  },
+  "a service: someone staff switched off stays off": async () => {
+    const them = onDiscord(at("off"));
+    await joinWith("discord", them);
+    const { pk } = await account(them.email);
+    await admin(`core/users/${pk}/`, { method: "PATCH", body: '{"is_active":false}' });
+    const same = new Browser();
+    await same.through("discord", them);
+    assert.equal(await same.who(), undefined);
+    const other = new Browser();
+    assert.match(words(await other.through("google", onGoogle(them.email))), /already has/);
+    assert.equal(await other.who(), undefined);
+  },
+  "a service: losing it leaves the password reset": async () => {
+    const email = at("lost");
+    await joinWith("discord", onDiscord(email));
+    await askToReset(email);
+    const browser = new Browser();
+    await browser.follow((await mail(email)).link);
+    await browser.send(password(GOOD));
+    assert.equal((await logIn(email, GOOD)).who, email);
+  },
+  "a service: its pages can't be opened by themselves": async () => {
+    for (const flow of ["join-with", "log-in-with"]) {
+      const browser = new Browser();
+      const seen = await browser.open(flow);
+      assert.equal(seen.component, "ak-stage-access-denied", words(seen));
+      await browser.send(isOver18);
+      assert.equal(await browser.who(), undefined);
+    }
+  },
+  "a service: an answer meant for another browser is refused": async () => {
+    const browser = new Browser();
+    await browser.go(`${AUTH}/source/oauth/login/discord/`);
+    const code = Buffer.from(JSON.stringify(onDiscord(at("planted")))).toString("base64url");
+    await browser.go(`${AUTH}/source/oauth/callback/discord/?code=${code}&state=made-up`);
+    assert.equal((await browser.open("join-with")).component, "ak-stage-access-denied");
+    assert.equal(await browser.who(), undefined);
+  },
+});
+
 const lock = async () => {
   const email = at("locked");
   await askToJoin(new Browser(), email);
@@ -349,6 +564,7 @@ const check = async (name, body) => {
 // The try-out runs from one address, so the hourly count per address would stop it.
 forget("%email-accounts%");
 for (const [name, body] of Object.entries(checks)) await check(name, body);
-await check("the lock: any other sign-in source closes sign-up, even part way", lock);
+forget("%email-accounts%ip%");
+await check("the lock: a sign-in source not from here closes sign-up, even part way", lock);
 await check("sign-up: a full day closes it, and not resets", fullDay);
 process.exit(failed ? 1 : 0);

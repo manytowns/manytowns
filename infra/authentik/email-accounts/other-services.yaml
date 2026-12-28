@@ -1,0 +1,461 @@
+# Signing in with a Discord or Google account, beside email accounts. Each is on only where the site has
+# both its keys (docs/running.md). A file of its own because authentik asks Google for its settings when
+# it reads this: if Google doesn't answer, email accounts still work.
+#
+# It builds on email-accounts.yaml, so apply that first: until it is there, this one is refused as a whole.
+# Naming it here as a blueprint to apply first would work too, and make each start about twice as slow.
+#
+# Somebody is known by their number there, never by an address that happens to match: an address that
+# already has an account is refused, and its owner logs in and connects the service on their Account page.
+version: 1
+metadata:
+  name: manytowns-other-services
+  labels:
+    blueprints.goauthentik.io/description: "Signing in with Discord or Google"
+entries:
+  - model: authentik_policies_expression.expressionpolicy
+    id: from-a-service
+    state: present
+    identifiers:
+      name: email-accounts-from-a-service
+    attrs:
+      expression: |
+        # Both flows start only at the service's answer, never at their own address.
+        return "goauthentik.io/sources/connection" in request.context
+
+  # The key to read their account there has done its work. It isn't kept.
+  - model: authentik_policies_expression.expressionpolicy
+    id: drop-keys
+    state: present
+    identifiers:
+      name: email-accounts-drop-keys
+    attrs:
+      expression: |
+        connection = request.context["flow_plan"].context["goauthentik.io/sources/connection"]
+        connection.access_token = None
+        connection.refresh_token = None
+        return True
+
+  # True unless the service says the address is confirmed. An error counts as true.
+  - model: authentik_policies_expression.expressionpolicy
+    id: join-with-unconfirmed
+    state: present
+    identifiers:
+      name: email-accounts-join-with-unconfirmed
+    attrs:
+      expression: |
+        them = request.context["oauth_userinfo"]
+        # Discord's word for it, and Google's.
+        said = {"discord": "verified", "google": "verified_email"}
+        email = them.get("email")
+        return not (
+            them.get(said[request.context["source"].slug]) is True
+            and isinstance(email, str)
+            and "@" in email
+            and len(email) <= 150
+        )
+
+  - model: authentik_policies_expression.expressionpolicy
+    id: join-with-taken
+    state: present
+    identifiers:
+      name: email-accounts-join-with-taken
+    attrs:
+      expression: |
+        from django.db.models import Q
+
+        from authentik.core.models import User
+
+        email = request.context["oauth_userinfo"]["email"].strip().lower()
+        # A sign-up nobody confirmed holds no address back.
+        unconfirmed = User.objects.filter(
+            path="users/email",
+            is_active=False,
+            attributes__email_confirmed_at__isnull=True,
+        )
+        return (
+            User.objects.filter(Q(email__iexact=email) | Q(username__iexact=email))
+            .exclude(pk__in=unconfirmed.values("pk"))
+            .exists()
+        )
+
+  - model: authentik_policies_expression.expressionpolicy
+    id: join-with-check
+    state: present
+    identifiers:
+      name: email-accounts-join-with-check
+    attrs:
+      expression: |
+        if request.context.get("prompt_data", {}).get("over_18") is not True:
+            ak_message("You must be 18 or older to play.")
+            return False
+        return True
+
+  # What is kept: the address and when they said they are 18. Not their name or picture there.
+  - model: authentik_policies_expression.expressionpolicy
+    id: join-with-prepare
+    state: present
+    identifiers:
+      name: email-accounts-join-with-prepare
+    attrs:
+      expression: |
+        from django.utils.timezone import now
+
+        from authentik.core.models import User
+
+        plan = request.context["flow_plan"]
+        if plan.context["prompt_data"].get("over_18") is not True:
+            return False
+        email = plan.context["oauth_userinfo"]["email"].strip().lower()
+        User.objects.filter(
+            username__iexact=email,
+            path="users/email",
+            is_active=False,
+            attributes__email_confirmed_at__isnull=True,
+        ).delete()
+        moment = now().isoformat()
+        plan.context["prompt_data"] = {
+            "username": email,
+            "email": email,
+            "name": "",
+            "attributes.over_18_at": moment,
+            "attributes.email_confirmed_at": moment,
+        }
+        return True
+
+  - model: authentik_stages_prompt.prompt
+    id: field-joining-as
+    state: present
+    identifiers:
+      name: email-accounts-field-joining-as
+    attrs:
+      field_key: joining_as
+      label: Email
+      type: static
+      required: false
+      placeholder: ""
+      initial_value_expression: true
+      initial_value: |
+        from django.utils.html import escape
+
+        return escape(prompt_context["email"])
+      order: 0
+
+  - model: authentik_flows.flow
+    id: join-with
+    state: present
+    identifiers:
+      slug: join-with
+    attrs:
+      designation: enrollment
+      authentication: require_unauthenticated
+      name: Email accounts, sign up with another service
+      title: Create your account
+      denied_action: message
+
+  - model: authentik_policies.policybinding
+    state: present
+    identifiers:
+      target: !KeyOf join-with
+      policy: !KeyOf from-a-service
+      order: 0
+    attrs:
+      failure_result: false
+
+  - model: authentik_policies.policybinding
+    state: present
+    identifiers:
+      target: !KeyOf join-with
+      policy: !Find [authentik_policies_expression.expressionpolicy, [name, email-accounts-lock]]
+      order: 1
+    attrs:
+      failure_result: false
+
+  - model: authentik_stages_deny.denystage
+    id: join-with-unconfirmed-stop
+    state: present
+    identifiers:
+      name: email-accounts-join-with-unconfirmed
+    attrs:
+      deny_message: Your email address isn't confirmed there. Confirm it, or sign up here with an email address.
+
+  - model: authentik_stages_deny.denystage
+    id: join-with-taken-stop
+    state: present
+    identifiers:
+      name: email-accounts-join-with-taken
+    attrs:
+      deny_message: This email address already has an account here. Log in the way you did before. Then you can add this way in on your Account page.
+
+  - model: authentik_stages_prompt.promptstage
+    id: join-with-questions
+    state: present
+    identifiers:
+      name: email-accounts-join-with-questions
+    attrs:
+      fields:
+        - !KeyOf field-joining-as
+        - !Find [authentik_stages_prompt.prompt, [name, email-accounts-field-over-18]]
+        - !Find [authentik_stages_prompt.prompt, [name, email-accounts-field-privacy]]
+      validation_policies:
+        - !KeyOf join-with-check
+
+  - model: authentik_stages_user_write.userwritestage
+    id: join-with-create
+    state: present
+    identifiers:
+      name: email-accounts-join-with-create
+    attrs:
+      user_creation_mode: always_create
+      create_users_as_inactive: false
+      user_type: external
+      user_path_template: users/email
+
+  - model: authentik_flows.flowstagebinding
+    id: join-with-unconfirmed-binding
+    state: present
+    identifiers:
+      target: !KeyOf join-with
+      stage: !KeyOf join-with-unconfirmed-stop
+      order: 10
+    attrs:
+      evaluate_on_plan: false
+      re_evaluate_policies: true
+
+  - model: authentik_policies.policybinding
+    state: present
+    identifiers:
+      target: !KeyOf join-with-unconfirmed-binding
+      policy: !KeyOf join-with-unconfirmed
+      order: 0
+    attrs:
+      failure_result: true
+
+  - model: authentik_flows.flowstagebinding
+    id: join-with-taken-before
+    state: present
+    identifiers:
+      target: !KeyOf join-with
+      stage: !KeyOf join-with-taken-stop
+      order: 20
+    attrs:
+      evaluate_on_plan: false
+      re_evaluate_policies: true
+
+  - model: authentik_policies.policybinding
+    state: present
+    identifiers:
+      target: !KeyOf join-with-taken-before
+      policy: !KeyOf join-with-taken
+      order: 0
+    attrs:
+      failure_result: true
+
+  - model: authentik_flows.flowstagebinding
+    state: present
+    identifiers:
+      target: !KeyOf join-with
+      stage: !KeyOf join-with-questions
+      order: 30
+
+  # Asked again: somebody can take the address while the questions wait.
+  - model: authentik_flows.flowstagebinding
+    id: join-with-taken-after
+    state: present
+    identifiers:
+      target: !KeyOf join-with
+      stage: !KeyOf join-with-taken-stop
+      order: 40
+    attrs:
+      evaluate_on_plan: false
+      re_evaluate_policies: true
+
+  - model: authentik_policies.policybinding
+    state: present
+    identifiers:
+      target: !KeyOf join-with-taken-after
+      policy: !KeyOf join-with-taken
+      order: 0
+    attrs:
+      failure_result: true
+
+  - model: authentik_flows.flowstagebinding
+    id: join-with-create-binding
+    state: present
+    identifiers:
+      target: !KeyOf join-with
+      stage: !KeyOf join-with-create
+      order: 50
+    attrs:
+      evaluate_on_plan: false
+      re_evaluate_policies: true
+
+  - model: authentik_policies.policybinding
+    state: present
+    identifiers:
+      target: !KeyOf join-with-create-binding
+      policy: !KeyOf join-with-prepare
+      order: 0
+    attrs:
+      failure_result: false
+
+  - model: authentik_flows.flowstagebinding
+    id: join-with-log-in-binding
+    state: present
+    identifiers:
+      target: !KeyOf join-with
+      stage: !Find [authentik_stages_user_login.userloginstage, [name, email-accounts-log-in]]
+      order: 100
+    attrs:
+      evaluate_on_plan: false
+      re_evaluate_policies: true
+
+  - model: authentik_policies.policybinding
+    state: present
+    identifiers:
+      target: !KeyOf join-with-log-in-binding
+      policy: !KeyOf drop-keys
+      order: 0
+    attrs:
+      failure_result: false
+
+  - model: authentik_flows.flow
+    id: log-in-with
+    state: present
+    identifiers:
+      slug: log-in-with
+    attrs:
+      designation: authentication
+      authentication: none
+      name: Email accounts, log in with another service
+      title: Log in
+      denied_action: message
+
+  - model: authentik_policies.policybinding
+    state: present
+    identifiers:
+      target: !KeyOf log-in-with
+      policy: !KeyOf from-a-service
+      order: 0
+    attrs:
+      failure_result: false
+
+  # Connecting a service that already belongs to another account comes here too. It must not
+  # quietly log them in as that one.
+  - model: authentik_policies_expression.expressionpolicy
+    id: log-in-with-another
+    state: present
+    identifiers:
+      name: email-accounts-log-in-with-another
+    attrs:
+      expression: |
+        them = http_request.user
+        return them.is_authenticated and them.pk != request.context["pending_user"].pk
+
+  - model: authentik_stages_deny.denystage
+    id: log-in-with-another-stop
+    state: present
+    identifiers:
+      name: email-accounts-log-in-with-another
+    attrs:
+      deny_message: That one belongs to another account here. To use it, log out first.
+
+  - model: authentik_flows.flowstagebinding
+    id: log-in-with-another-binding
+    state: present
+    identifiers:
+      target: !KeyOf log-in-with
+      stage: !KeyOf log-in-with-another-stop
+      order: 10
+    attrs:
+      evaluate_on_plan: false
+      re_evaluate_policies: true
+
+  - model: authentik_policies.policybinding
+    state: present
+    identifiers:
+      target: !KeyOf log-in-with-another-binding
+      policy: !KeyOf log-in-with-another
+      order: 0
+    attrs:
+      failure_result: true
+
+  # A second step on a staff member's account still counts.
+  - model: authentik_flows.flowstagebinding
+    state: present
+    identifiers:
+      target: !KeyOf log-in-with
+      stage:
+        !Find [
+          authentik_stages_authenticator_validate.authenticatorvalidatestage,
+          [name, default-authentication-mfa-validation],
+        ]
+      order: 30
+
+  - model: authentik_flows.flowstagebinding
+    id: log-in-with-log-in-binding
+    state: present
+    identifiers:
+      target: !KeyOf log-in-with
+      stage: !Find [authentik_stages_user_login.userloginstage, [name, email-accounts-log-in]]
+      order: 100
+    attrs:
+      evaluate_on_plan: false
+      re_evaluate_policies: true
+
+  - model: authentik_policies.policybinding
+    state: present
+    identifiers:
+      target: !KeyOf log-in-with-log-in-binding
+      policy: !KeyOf drop-keys
+      order: 0
+    attrs:
+      failure_result: false
+
+  - model: authentik_sources_oauth.oauthsource
+    id: discord
+    state: present
+    identifiers:
+      slug: discord
+    attrs:
+      name: Discord
+      slug: discord
+      provider_type: discord
+      enabled: !Condition [AND, !Env [DISCORD_CLIENT_ID, ""], !Env [DISCORD_CLIENT_SECRET, ""]]
+      # Never empty here, also where it is off.
+      consumer_key: !If [!Env [DISCORD_CLIENT_ID, ""], !Env [DISCORD_CLIENT_ID, ""], "off"]
+      consumer_secret:
+        !If [!Env [DISCORD_CLIENT_SECRET, ""], !Env [DISCORD_CLIENT_SECRET, ""], "off"]
+      user_matching_mode: identifier
+      user_path_template: users/email
+      authentication_flow: !KeyOf log-in-with
+      enrollment_flow: !KeyOf join-with
+
+  - model: authentik_sources_oauth.oauthsource
+    id: google
+    state: present
+    identifiers:
+      slug: google
+    attrs:
+      name: Google
+      slug: google
+      provider_type: google
+      enabled: !Condition [AND, !Env [GOOGLE_CLIENT_ID, ""], !Env [GOOGLE_CLIENT_SECRET, ""]]
+      # Never empty here, also where it is off.
+      consumer_key: !If [!Env [GOOGLE_CLIENT_ID, ""], !Env [GOOGLE_CLIENT_ID, ""], "off"]
+      consumer_secret: !If [!Env [GOOGLE_CLIENT_SECRET, ""], !Env [GOOGLE_CLIENT_SECRET, ""], "off"]
+      user_matching_mode: identifier
+      user_path_template: users/email
+      authentication_flow: !KeyOf log-in-with
+      enrollment_flow: !KeyOf join-with
+
+  # The buttons on the log-in page. One that is off doesn't show.
+  - model: authentik_stages_identification.identificationstage
+    state: present
+    identifiers:
+      name: email-accounts-log-in-address
+    attrs:
+      show_source_labels: true
+      sources:
+        - !KeyOf discord
+        - !KeyOf google

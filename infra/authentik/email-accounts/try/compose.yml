@@ -1,13 +1,16 @@
 # A sign-in server for trying email accounts on this machine only. Mail goes to Mailpit
 # (http://localhost:8025) and never leaves. The secrets below open nothing else.
 #
-#   docker compose -f infra/authentik/email-accounts/try/compose.yml up -d
+#   docker compose -f infra/authentik/email-accounts/try/compose.yml up -d --wait
+#   docker compose -f infra/authentik/email-accounts/try/compose.yml exec worker \
+#     ak apply_blueprint email-accounts/email-accounts.yaml email-accounts/other-services.yaml
 #   node infra/authentik/email-accounts/try/try.mjs
 #   docker compose -f infra/authentik/email-accounts/try/compose.yml down -v
 name: email-accounts-try
 services:
   db:
     image: postgres:17-alpine
+    command: ["postgres", "-c", "jit=off"]
     environment: { POSTGRES_DB: authentik, POSTGRES_USER: authentik, POSTGRES_PASSWORD: tryout }
     healthcheck: { test: ["CMD-SHELL", "pg_isready -U authentik"], interval: 3s }
   mail:
@@ -38,6 +41,12 @@ services:
       # Enough for every check in try.mjs but the last.
       SIGN_UP_MAILS_A_DAY: "60"
       SHOW_POWERED_BY: ${SHOW_POWERED_BY:-}
+      # Discord and Google are played by stand-in.py: nothing reaches the real ones.
+      DISCORD_CLIENT_ID: try-discord
+      DISCORD_CLIENT_SECRET: try-discord-secret
+      GOOGLE_CLIENT_ID: try-google
+      GOOGLE_CLIENT_SECRET: try-google-secret
+      REQUESTS_CA_BUNDLE: /stand-in/cert.pem
       APP_EXTERNAL_URL: http://app.example.test
       AUTHENTIK_PUBLIC_URL: http://localhost:9000
     volumes: &vol
@@ -45,7 +54,19 @@ services:
       - ../mail:/templates/email-accounts:ro
       - ../assets:/web/dist/assets/email-accounts:ro
       - ../../blueprints/app-forward-auth.yaml:/blueprints/custom/app-forward-auth.yaml:ro
-    depends_on: { db: { condition: service_healthy } }
+      - stand-in:/stand-in:ro
+    depends_on:
+      db: { condition: service_healthy }
+      stand-in: { condition: service_healthy }
+  stand-in:
+    image: ghcr.io/goauthentik/server:2026.8.7
+    entrypoint: ["python", "/stand-in.py"]
+    user: root
+    volumes: ["./stand-in.py:/stand-in.py:ro", "stand-in:/stand-in"]
+    healthcheck: { test: ["CMD", "test", "-s", "/stand-in/cert.pem"], interval: 2s }
+    networks:
+      default:
+        aliases: [discord.com, accounts.google.com, oauth2.googleapis.com, www.googleapis.com]
   worker:
     image: ghcr.io/goauthentik/server:2026.8.7
     command: worker
@@ -53,3 +74,5 @@ services:
     environment: *env
     volumes: *vol
     depends_on: { db: { condition: service_healthy } }
+volumes:
+  stand-in:

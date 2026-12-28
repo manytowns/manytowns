@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises";
 import type { FastifyInstance } from "fastify";
 import type { Db } from "@manytowns/db";
-import { registerAccountPage } from "../accounts/account-page.ts";
+import { CONNECTING_OVER, isConnecting, registerAccountPage } from "../accounts/account-page.ts";
 import { registerPlainCharacterRoutes } from "../accounts/plain-characters.ts";
 import { signedOutPage } from "../accounts/signed-out-page.ts";
 import type { AuthentikAdminClient } from "../authentik/admin-client.ts";
@@ -110,7 +110,10 @@ export function registerViewerRoutes(
     },
   );
 
-  app.get("/", async (_request, reply) => reply.redirect("/characters"));
+  app.get("/", async (request, reply) => {
+    if (!isConnecting(request.headers.cookie)) return reply.redirect("/characters");
+    return reply.header("Set-Cookie", CONNECTING_OVER).redirect("/account");
+  });
 
   const feedback = createGameFeedback(db, config, openSite !== undefined);
   registerGameFeedbackRoutes(app, config, {

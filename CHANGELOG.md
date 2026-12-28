@@ -42,6 +42,18 @@ What changed for people who play or run a game, newest first.
 - A game whose own server changes the props of a room can have the people there see it at once, instead of
   within 20 seconds: `POST /look-again` on the game server. See "Things on the map" in `docs/a-game.md`. No game
   has to change anything.
+- **Log in with Discord or Google.** Where people sign up with an email address, a host can turn on either or
+  both, with a client ID and secret in `.env`. See "Log in with Discord or Google" in `docs/running.md`.
+  Nothing changes until those lines are filled in. A game with a sign-in of its own has nothing to change.
+- Players connect and remove Discord and Google on their Account page. An address that already has an account is
+  never joined to it by itself.
+- A game that has its own `start.sh` and wants this applies `email-accounts/other-services.yaml` after
+  `email-accounts/email-accounts.yaml`, each time it starts.
+
+### Changed
+
+- The sign-in server reads its settings in seconds instead of minutes: its database no longer compiles queries
+  first (`jit=off`). Docker makes that database's container again on the next start. No tables changed.
 
 ## [0.1.7] - 2026-12-27
 

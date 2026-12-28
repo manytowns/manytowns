@@ -41,6 +41,8 @@ services:
   # ── Authentik (OIDC / SSO) ────────────────────────────────────────────────
   authentik-db:
     image: postgres:17-alpine
+    # Reading the sign-in settings takes minutes with it on: it compiles thousands of small queries.
+    command: ["postgres", "-c", "jit=off"]
     environment:
       POSTGRES_DB: authentik
       POSTGRES_USER: authentik
