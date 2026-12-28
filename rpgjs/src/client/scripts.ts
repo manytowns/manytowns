@@ -1,12 +1,13 @@
 import type { Area, Layer, Point, TiledMap, Wam } from "../world/room";
-import { allLayers, fromMiddle, frontDoors, reachOf, standsIn } from "../world/room";
+import { allLayers, fromMiddle, frontDoors, middleOfBox, reachOf, standsIn } from "../world/room";
 import { INDOOR_DOORS_LAYER } from "../shared/indoor-doors";
 import { SOUNDS_LAYER } from "../shared/sounds";
 import { readSpatialArea, type SpatialArea } from "../shared/spatial-audio";
 import type { Drawn, TileChange } from "./draw";
 import type { IndoorDoors, NamedPlace } from "./indoor-doors";
 import { type Mark, marksOn } from "./marks";
-import { isNpc, personMenu } from "./people";
+import { personMenu } from "./people";
+import { type Turn, TURNS } from "./offers";
 import { gameScreen } from "./ui";
 import type { Walked } from "./walk";
 
@@ -55,6 +56,8 @@ export interface Person {
   uuid: string;
   name: string;
   state: Record<string, unknown>;
+  /** Our own programs sent them in: they have no voice and walk alone. */
+  isNpc?: boolean;
 }
 export interface Place {
   me: { id: string; uuid: string; name: string; tags: string[]; token: string };
@@ -83,6 +86,16 @@ interface Frame {
   draws?: string[];
 }
 
+/** What a script says of something that can be done, beside the words (offers.ts). */
+interface Prompt {
+  message: string;
+  turn?: Turn;
+  at?: Point;
+  /** The name of the area it is in, instead of a spot. */
+  area?: string;
+  isNote?: boolean;
+}
+
 const LOOK_MS = 100;
 const KEPT = "manytowns-mine:";
 const spotOf = ({ x, y }: Point) => `${Math.round(x)},${Math.round(y)}`;
@@ -98,19 +111,29 @@ const PACE_LAYER = "manytowns-pace";
  */
 export function startScripts(world: World) {
   const frames = new Map<HTMLIFrameElement, Frame>();
-  const screen = gameScreen({
-    add: (frame, origin) => {
-      frames.set(frame, { frame, origin, follows: new Set(), inside: new Set(), asked: new Set() });
+  const menu = personMenu();
+  const screen = gameScreen(
+    {
+      add: (frame, origin) => {
+        frames.set(frame, {
+          frame,
+          origin,
+          follows: new Set(),
+          inside: new Set(),
+          asked: new Set(),
+        });
+      },
+      drop: (frame) => {
+        frames.delete(frame);
+        hideBodies();
+      },
     },
-    drop: (frame) => {
-      frames.delete(frame);
-      hideBodies();
-    },
-  });
+    menu.close,
+    world.position,
+  );
   const hideBodies = () =>
     world.hideBodies([...frames.values()].flatMap(({ draws = [] }) => draws));
   let place: Place | undefined;
-  const menu = personMenu();
   const marks = marksOn();
   let together: SpatialArea | undefined;
   let mine: Record<string, unknown> = {};
@@ -251,11 +274,17 @@ export function startScripts(world: World) {
       world.pagesMoved();
     },
     websites: () => screen.websites(),
-    prompt: (from, id: string, { message }: { message: string }) => {
+    prompt: (from, id: string, { message, turn, at, area, isNote }: Prompt) => {
       const key = promptKey(from, id);
-      screen.offer(key, message, () => {
+      const press = () => {
         screen.withdraw(key);
         fire(`prompt:${id}`, undefined, [from]);
+      };
+      const isSpot = Number.isFinite(at?.x) && Number.isFinite(at?.y);
+      screen.offer(key, message, press, TURNS.includes(turn!) ? turn : "usual", {
+        ...(isSpot && { at: () => at }),
+        ...(!isSpot && area && { at: () => middleOfArea(area) }),
+        isNote: isNote === true,
       });
     },
     removePrompt: (from, id: string) => screen.withdraw(promptKey(from, id)),
@@ -288,6 +317,15 @@ export function startScripts(world: World) {
     pressToWalk: (_from, on: boolean) => world.pressToWalk(on),
     chatMessage: () => notYet("lines in the out-of-character chat"),
   };
+  /** Where they stand in the middle of it: in the nearest, if several go by that name. */
+  function middleOfArea(name: string): Point | undefined {
+    const me = world.position();
+    const far = ({ x, y }: Point) => Math.hypot(x - me.x, y - me.y);
+    return areas
+      .filter((area) => area.name === name)
+      .map(({ middle }) => middle)
+      .sort((a, b) => far(a) - far(b))[0];
+  }
   const numbers = new WeakMap<HTMLIFrameElement, number>();
   let counted = 0;
   function promptKey({ frame }: Frame, id: string) {
@@ -369,7 +407,7 @@ export function startScripts(world: World) {
       if (!person || id === place!.me.id) return;
       menu.open(person, at);
       news("clicked", person);
-      if (isNpc(person.uuid)) return;
+      if (person.isNpc) return;
       const { me } = place!;
       // The menu puts the last one offered on top.
       if (!me.tags.includes("lightkeeper")) menu.offer(id, "Report them", () => report(person));
@@ -407,11 +445,13 @@ export function startScripts(world: World) {
         ...next.wam.areas.map((area: Area) => ({
           kind: "drawn",
           name: area.name,
+          middle: middleOfBox(area),
           holds: (at: Point) => holdsMiddle(at, reachOf(area, fronts)),
         })),
         ...objectsOf(next.map.layers).map((area) => ({
           kind: "map",
           name: area.name,
+          middle: middleOfBox(area),
           holds: (at: Point) => holdsMiddle(at, area),
         })),
       ];
@@ -424,6 +464,7 @@ export function startScripts(world: World) {
       news("came", person);
     },
     left(id: string) {
+      menu.left(id);
       if (!place) return;
       place.people = place.people.filter((person) => person.id !== id);
       news("left", { id });

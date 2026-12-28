@@ -23,8 +23,8 @@
       }
     ]
   },
-  "inputSnapshotHash": "1f9503cad20b6b697f2f9d74a888d16117352bf02598d5d9daae2dcd6fff4b5e",
-  "contentHash": "fbcb9d17da74688a85f6636c7fcebbb9e5ddf449122674d91ad4de18f889df90",
+  "inputSnapshotHash": "9389703ed7278b602c91cf2bea78950a6bdc64ef87babe23a6c43513a080855b",
+  "contentHash": "e2296f9d30373bfe9264bfae66eeaaf93aef8e527876070aef6037980951ffea",
   "runtimeArtifacts": [
     {
       "path": "ATTRIBUTION.md",
@@ -275,8 +275,8 @@
     {
       "path": "lobby/module-lobby.js",
       "role": "script",
-      "sha256": "28bcc2e62cb303ffd58510ad7d0aff9d58762a30d9db5c73276b8faedb6cd26d",
-      "byteLength": 4841
+      "sha256": "2bc4f41576f2ec620ed83130e8c3b7a900a1ef865636e12d0d9278789074964a",
+      "byteLength": 4917
     },
     {
       "path": "lobby/module-lobby.tmj",
@@ -1573,7 +1573,7 @@
     {
       "path": "build-inputs.json",
       "role": "input-snapshot",
-      "sha256": "279a4078c0e9a8b0558cc61ae473ca54d7ef0ab24d70264bf14425c8b1c3ec72",
+      "sha256": "1572570ea3140bf1cdac9c406033e8643876851f8c5b9ca985f9fa5fc46d3e62",
       "byteLength": 14888
     },
     {
@@ -1687,7 +1687,7 @@
     {
       "path": "inputs/structural-prefabs.json",
       "role": "input-snapshot",
-      "sha256": "84059b9f58641ddb96c5db39c6283e280f645d634f125db83bce6a68c9e88dc3",
+      "sha256": "8c075b07d436bca1b937daf0b4aad233a1e995a23b4d953697673e12d49da131",
       "byteLength": 4796
     }
   ],

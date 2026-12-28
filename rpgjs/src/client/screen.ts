@@ -1,4 +1,5 @@
 import type { Container, Sprite } from "pixi.js";
+import { lifts } from "./crowd";
 import { type Box, framed, isInside } from "./framing";
 
 /** Tall enough to read a face, small enough to see who is coming. */
@@ -6,6 +7,9 @@ const TILES_HIGH = 15;
 const TILE = 32;
 /** As long as the view takes to get somewhere. */
 export const LOOK_MS = 700;
+/** How often names look whether they lie on each other, and how much of the way they go in a frame. */
+const CROWD_MS = 150;
+const LIFT_EASE = 0.2;
 const SHOWN_MS = 4000;
 const PER_LETTER_MS = 60;
 /** From the foot of somebody on a seat to over their head. */
@@ -32,6 +36,9 @@ interface Tag {
   name: HTMLElement;
   bubble: HTMLElement;
   timer?: number;
+  /** Where its foot is on the screen without that, and how far up it goes to be read. */
+  spot: { x: number; y: number };
+  lift: number;
   body?: Sprite;
   /** The foot of their picture on a seat, away from where RPG-JS has them. */
   seat?: { x: number; y: number };
@@ -112,12 +119,14 @@ export function follow(idOf: unknown, nameOf: unknown, at: Container): () => voi
   bubble.hidden = true;
   box.append(bubble, name);
   layer().append(box);
-  const tag: Tag = { at, box, name, bubble };
+  parting ??= setInterval(partNames, CROWD_MS);
+  const tag: Tag = { at, box, name, bubble, spot: { x: NaN, y: NaN }, lift: 0 };
   // While a room loads, figures can be made again and again, and not each of them says goodbye.
   tags.get(id)?.box.remove();
   tags.set(id, tag);
   let shown = "";
   let [left, top] = [NaN, NaN];
+  let lifted = 0;
   const takeAway = () => {
     box.remove();
     if (tags.get(id) === tag) tags.delete(id);
@@ -133,14 +142,30 @@ export function follow(idOf: unknown, nameOf: unknown, at: Container): () => voi
       seat && world && !world.destroyed
         ? world.toGlobal({ x: seat.x, y: seat.y - ON_SEAT_PX })
         : at.toGlobal({ x: 10, y: -40 });
+    tag.spot = { x, y };
+    lifted += (tag.lift - lifted) * LIFT_EASE;
+    const up = Math.round(y - lifted);
     // Not a transform: that would keep one person's bubble under the next one's name.
     if (Math.round(x) !== left) box.style.left = `${(left = Math.round(x))}px`;
-    if (Math.round(y) !== top) box.style.top = `${(top = Math.round(y))}px`;
+    if (up !== top) box.style.top = `${(top = up)}px`;
     requestAnimationFrame(place);
   };
   place();
   return takeAway;
 }
+
+/** Names that lie on each other step apart. */
+function partNames(): void {
+  const names = new Map(
+    [...tags].flatMap(([id, { box, name, spot }]) => {
+      const width = box.hidden || Number.isNaN(spot.x) ? 0 : name.offsetWidth;
+      return width > 0 ? [[id, { ...spot, width }] as const] : [];
+    }),
+  );
+  const up = lifts(names);
+  for (const [id, tag] of tags) tag.lift = up.get(id) ?? 0;
+}
+let parting: ReturnType<typeof setInterval> | undefined;
 
 /** An empty line takes the bubble away. */
 export function showBubble(id: string, text: string, kind: "say" | "think", ms = 0): void {

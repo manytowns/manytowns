@@ -1,6 +1,9 @@
 import { gameBar } from "./bar";
 import { freeOf } from "./framing";
+import { type Offer, offerNow, type Turn } from "./offers";
 import { onScreen } from "./screen";
+import { untilReached } from "./unreached";
+import type { Point } from "../world/room";
 
 /** Everything over the map that map scripts and pages can put there. */
 const $ = (id: string) => document.getElementById(id)!;
@@ -40,8 +43,6 @@ export interface Frames {
   drop(frame: HTMLIFrameElement): void;
 }
 
-/** Which of the things that can be done here is offered: only one is, at a time. */
-type Turn = "first" | "usual" | "last";
 const ALONG: Record<string, string> = { left: "flex-start", middle: "center", right: "flex-end" };
 const DOWN: Record<string, string> = { top: "flex-start", middle: "center", bottom: "flex-end" };
 
@@ -63,12 +64,41 @@ function drawn(path: string): SVGSVGElement {
   return svg;
 }
 
-export function gameScreen(frames: Frames) {
+const ENVELOPE = "M3 6h18v12H3zM3 7l9 7 9-7";
+
+export function gameScreen(
+  frames: Frames,
+  /** Something lies over the map now. */
+  covered: () => void,
+  me: () => Point,
+) {
+  /** In place of a page that couldn't be fetched. The small ones in the corners just stay away. */
+  function sayUnreached(frame: HTMLIFrameElement, isOut: boolean, again?: () => void) {
+    frame.classList.toggle("unreached", isOut);
+    const box = frame.parentElement!;
+    if (!box.matches("#modal-page, #side-page")) return;
+    box.querySelector(".no-page")?.remove();
+    if (!isOut) return;
+    const note = make("div", "no-page");
+    const now = make("button", "", "Try now");
+    now.onclick = () => again?.();
+    note.role = "status";
+    note.append(
+      make("h2", "", "This page didn't load"),
+      make("p", "", "The connection dropped. The page opens by itself once it is back."),
+      now,
+    );
+    box.append(note);
+  }
+
   function page(url: string, title: string, allowApi = false, allow: string | null = "") {
     const frame = make("iframe");
     frame.title = title;
     frame.allow = allow ?? "";
-    if (allowApi) frames.add(frame, new URL(url, location.href).origin);
+    if (allowApi) {
+      frames.add(frame, new URL(url, location.href).origin);
+      untilReached(frame, (isOut, again) => sayUnreached(frame, isOut, again));
+    }
     frame.src = url;
     return frame;
   }
@@ -192,6 +222,7 @@ export function gameScreen(frames: Frames) {
         frame.offsetWidth >= offsetWidth &&
         frame.offsetHeight >= offsetHeight,
     );
+    if (found && !covering) covered();
     covering = found?.frame;
     $("stage").classList.toggle("covered", !!found);
     for (const { box } of sites.values()) box.classList.toggle("covers", box === found?.box);
@@ -279,17 +310,23 @@ export function gameScreen(frames: Frames) {
   // What can be done here: SPACE, or a tap
   const hasNoKeys = matchMedia("(hover: none)").matches;
   const hasMouse = !matchMedia("(any-pointer: coarse)").matches;
-  const prompts = new Map<string, { message: string; act: () => void; turn: Turn }>();
+  const prompts = new Map<string, Offer & { isNote?: boolean }>();
   const prompt = $("prompt") as HTMLButtonElement;
-  /** The newest, but at the door of an empty home the door comes before claiming it. */
-  const firstPrompt = () => {
-    const all = [...prompts.values()];
-    const newest = (asked: Turn) => all.findLast(({ turn }) => turn === asked);
-    return newest("first") ?? newest("usual") ?? newest("last");
-  };
+  /** The one they read is the one SPACE does. */
+  let offered: (Offer & { isNote?: boolean }) | undefined;
+  /** A door says one thing after another: what is offered everywhere doesn't show in between. */
+  const SETTLES_MS = 300;
+  let wentAt = -Infinity;
   const showPrompt = () => {
-    const now = firstPrompt();
+    const isSettled = performance.now() - wentAt > SETTLES_MS;
+    const now = offerNow(
+      [...prompts.values()].filter(({ turn }) => isSettled || turn !== "everywhere"),
+      me(),
+    );
+    if (now === offered) return;
+    offered = now;
     prompt.hidden = !now;
+    prompt.classList.toggle("note", !!now?.isNote);
     const message = now?.message ?? "";
     // The room scripts name both. On a phone the key only makes it a line longer.
     prompt.textContent = hasNoKeys
@@ -299,7 +336,12 @@ export function gameScreen(frames: Frames) {
         : message;
     clearPrompt();
   };
-  const act = () => firstPrompt()?.act();
+  // Which is the nearest changes as they walk.
+  const NEAREST_MS = 100;
+  setInterval(() => prompts.size > 0 && showPrompt(), NEAREST_MS);
+  const act = () => {
+    if (!offered?.isNote) offered?.act();
+  };
   prompt.onclick = () => {
     prompt.blur();
     act();
@@ -317,6 +359,7 @@ export function gameScreen(frames: Frames) {
   /** Whether it was open in the room they came from. */
   let wasBeside = false;
   const showSide = (shown: boolean) => {
+    if (shown) covered();
     document.body.classList.toggle("beside", shown);
     sideOpen.hidden = !sideIds.length;
     sideOpen.setAttribute("aria-expanded", String(shown));
@@ -366,7 +409,12 @@ export function gameScreen(frames: Frames) {
     waiting.set("chat", count);
     tellWaiting();
     if (tab === "inbox") inboxOpen.textContent = "← Chat";
-    else inboxOpen.replaceChildren("Inbox", ...(inbox.count > 0 ? [badge(inbox.count)] : []));
+    else
+      inboxOpen.replaceChildren(
+        drawn(ENVELOPE),
+        "Inbox",
+        ...(inbox.count > 0 ? [badge(inbox.count)] : []),
+      );
     inboxOpen.setAttribute(
       "aria-label",
       tab === "inbox"
@@ -528,6 +576,7 @@ export function gameScreen(frames: Frames) {
       closed: () => void,
     ) {
       closeModal();
+      covered();
       modalClosed = closed;
       $("modal-title").textContent = title;
       modal.className = position ?? "center";
@@ -628,13 +677,24 @@ export function gameScreen(frames: Frames) {
       papers.delete(name);
     },
 
-    offer(id: string, message: string, pressed: () => void, turn: Turn = "usual") {
-      prompts.set(id, { message, act: pressed, turn });
+    offer(
+      id: string,
+      message: string,
+      pressed: () => void,
+      turn: Turn = "usual",
+      /** Where it is. A note only tells them something: pressing it does nothing. */
+      more: { at?: () => Point | undefined; isNote?: boolean } = {},
+    ) {
+      // Said again, it is the newest.
+      prompts.delete(id);
+      prompts.set(id, { message, act: pressed, turn, ...more });
       showPrompt();
     },
     /** As SPACE does. */
     act,
     withdraw(id: string) {
+      const gone = prompts.get(id);
+      if (gone && gone.turn !== "everywhere") wentAt = performance.now();
       prompts.delete(id);
       showPrompt();
     },

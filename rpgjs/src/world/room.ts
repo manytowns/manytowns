@@ -150,6 +150,12 @@ export const fromMiddle = ({ x, y }: Point): Point => ({
   y: y + MIDDLE_ABOVE_FEET - FEET.h / 2,
 });
 
+/** Where a figure's middle is while they stand in the middle of this. */
+export const middleOfBox = ({ x, y, width, height }: Box): Point => ({
+  x: x + width / 2,
+  y: y + height / 2 - MIDDLE_ABOVE_FEET,
+});
+
 /** The square somebody stands on, by their figure's middle, and that middle on a square. */
 export const cellOf = ({ x, y }: Point): Cell => [
   Math.floor(x / TILE),

@@ -213,6 +213,7 @@ export function emitHostedGameScript(
     cardPrompt = close
       ? WA.ui.displayActionMessage({
           message: wordsAt(close),
+          at: { x: close.x, y: close.y },
           callback: () => openLeft(close.name ? "Plot cards" : "A closer look", "/cards#" + close.id),
         })
       : undefined;

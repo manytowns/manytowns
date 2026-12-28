@@ -43,6 +43,7 @@ import { type Doorway, inPixels } from "../world/doors";
 import { type Facing, facingOf } from "../world/facing";
 import { quicken, WALK } from "../world/pace";
 import { loadAgain, placeBefore, rememberSpot } from "./again";
+import { backButton, type Layer } from "./back";
 import Anchor from "./anchor.ce";
 import { drawRoom, readRoom } from "./draw";
 import { hearingIn } from "./hearing";
@@ -68,7 +69,7 @@ import { type Person, startScripts } from "./scripts";
 import { cameraSwitch } from "./camera";
 import { roomCurtain, whenDrawn } from "./curtain";
 import { floatingCameras } from "./floating";
-import { accountOf, isBlocked, isNpc, microphone } from "./people";
+import { accountOf, isBlocked, microphone } from "./people";
 import {
   bodyOf,
   LOOK_MS,
@@ -321,6 +322,34 @@ async function prepare(entrance: Entrance, { moved, remembered }: Told) {
   };
 }
 type Prepared = Awaited<ReturnType<typeof prepare>>;
+
+/** What Back closes, the topmost first. */
+function overMap(): Layer[] {
+  const $ = (id: string) => document.getElementById(id)!;
+  /** With the button that shuts it. */
+  const box = (id: string, shuts: string): Layer => ({
+    watched: $(id),
+    isOpen: () => !$(id).hidden,
+    close: () => $(shuts).click(),
+  });
+  const dialogs = [...document.querySelectorAll("dialog")].map((dialog) => ({
+    watched: dialog,
+    isOpen: () => dialog.open,
+    close: () => dialog.requestClose(),
+  }));
+  return [
+    ...dialogs.reverse(),
+    box("person", "person-close"),
+    box("menu", "menu-open"),
+    box("emotes", "emote-open"),
+    {
+      watched: document.body,
+      // Beside the map it is no more in the way than the map is.
+      isOpen: () => $("side").offsetWidth > innerWidth / 2,
+      close: () => $("side-close").click(),
+    },
+  ];
+}
 
 /** Resolves once they stand in the room. */
 export async function play(
@@ -580,7 +609,7 @@ export async function play(
       here = next;
       voice.enter(entrance.voicePass);
       ticket = entrance.ticket;
-      history.pushState(null, "", new URL(entrance.room).pathname);
+      back.moved(new URL(entrance.room).pathname);
       socket.emit("go", ticket);
     } catch (error) {
       isMoving = false;
@@ -657,7 +686,7 @@ export async function play(
     if (free) put(fromMiddle(middleOf(free)));
   }
   socket.on("seats", seats.changed);
-  addEventListener("popstate", () => location.reload());
+  const back = backButton(overMap(), () => location.reload());
 
   const arrived = Promise.withResolvers<void>();
   socket.on(
@@ -848,9 +877,7 @@ export async function play(
       const places = isInside ? scripts.places() : {};
       return scripts.people().flatMap((one) => {
         const at = places[one.id];
-        return at && !isNpc(one.uuid)
-          ? [{ id: one.id, uuid: one.uuid, state: one.state, ...at }]
-          : [];
+        return at && !one.isNpc ? [{ id: one.id, uuid: one.uuid, state: one.state, ...at }] : [];
       });
     },
     hearing,
@@ -1002,7 +1029,7 @@ export async function play(
     stoodAt = at;
     here.doors.look(toMiddle(at), editor.seesAll());
     const states = new Map(scripts.people().map(({ id, state }) => [id, state]));
-    const players = new Set(scripts.people().flatMap(({ id, uuid }) => (isNpc(uuid) ? [] : [id])));
+    const players = new Set(scripts.people().flatMap(({ id, isNpc }) => (isNpc ? [] : [id])));
     const uuids = new Map(scripts.people().map(({ id, uuid }) => [id, uuid]));
     const mine = engine.playerIdSignal();
     here.dark.look({
