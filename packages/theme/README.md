@@ -13,6 +13,7 @@ from Manytowns, never from another game.**
 | `try.css`           | A style for the page visitors start from: [docs/a-game.md](../../docs/a-game.md#the-page-visitors-start-from).              |
 | `fonts/`            | The fonts `theme.json` names, each with its license.                                                                        |
 | `former-names.json` | Only for a game that is older than the engine: [docs/a-game.md](../../docs/a-game.md#a-game-that-is-older-than-the-engine). |
+| `table/`            | Cards, boards, pieces and dice for the game tables: [below](#the-game-tables).                                              |
 | `art/`              | Pictures for the screens. Nothing shows Manytowns' yet: the screens will.                                                   |
 
 A picture is replaced by one with the same name.
@@ -60,6 +61,47 @@ character and staff pages keep their older names (`--do-ink`), set from the same
 | `note` `leading`        | A note to read first, and the way somebody is being led.    |
 | `alarm`                 | Somebody stopped the scene.                                 |
 | `label` `bubble`        | Behind a name over the map, and behind what somebody says.  |
+
+## The game tables
+
+The engine draws the cards, boards, pieces and dice itself. A game can bring any of them as a picture in
+`table/`, a `.png` or `.webp` with one of these names. Whatever is missing stays as it is, so one card back is
+enough to begin with.
+
+| Name                                                | What it is                                                                                        |
+| --------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| `card-back`                                         | The back of every card, 5 wide by 7 high.                                                         |
+| `suit-spades` and so on                             | The sign of a suit: `spades`, `hearts`, `diamonds`, `clubs`.                                      |
+| `card-king-hearts`, `card-king`                     | The face of one card, or of that rank in every suit: `2` to `10`, `jack`, `queen`, `king`, `ace`. |
+| `die-1` to `die-6`                                  | A side of a die.                                                                                  |
+| `symbol-crown` and so on                            | The dice of crown and anchor: `crown`, `anchor`, `heart`, `diamond`, `spade`, `club`.             |
+| `board-chess`, `board-checkers`                     | The board, 8 squares by 8, with the light square at the top left.                                 |
+| `board-four-in-a-row`                               | 7 holes wide by 6 high.                                                                           |
+| `board-mancala`                                     | 8 wide by 3 high: a store at each end, and two rows of six pits between them.                     |
+| `piece-chess-white-king` and so on                  | `white` or `black`, and `pawn`, `knight`, `bishop`, `rook`, `queen` or `king`.                    |
+| `piece-checkers-white`, `piece-checkers-white-king` | `white` or `red`.                                                                                 |
+| `piece-four-in-a-row-white`                         | `white` or `red`.                                                                                 |
+| `stone`                                             | A stone in mancala.                                                                               |
+
+The rank and the suit stay in the corner of every card, so that any deck can be read. Leave the top left of a
+card's face quiet. The two sides of a board game have to be told apart without their color.
+
+`theme.json` can give the suits, the symbols and the games other names, and say that the pictures are pixel art:
+
+```json
+{
+  "table": {
+    "names": { "hearts": "roses", "crown": "dragon", "crown-and-anchor": "Dragon's dice" },
+    "isPixelArt": true
+  }
+}
+```
+
+The games are `draw-poker`, `holdem`, `twenty-one`, `farkle`, `liars-dice`, `crown-and-anchor`, `chess`,
+`checkers`, `four-in-a-row` and `mancala`. Suits and symbols are written small, as in "king of roses".
+
+The colors `felt`, `feltEdge`, `card`, `cardInk`, `cardRed`, `boardLight`, `boardDark` and `boardEdge` belong to
+`screens`.
 
 ## Using one
 

@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { TABLE_NAMES } from "../../theme/src/table.ts";
 import { boardChoices, type BoardView } from "../src/chat/rp-board-game.ts";
 import { choices, stakesLine, type PokerView } from "../src/chat/rp-game-table.ts";
 import {
@@ -31,6 +32,10 @@ describe("setting up a table", () => {
     expect(GAMES.map(({ id }) => id).sort()).toEqual(Object.keys(TABLE_GAMES).sort());
     for (const { id, title, chips } of GAMES)
       expect(TABLE_GAMES[id]).toMatchObject({ title, chips });
+  });
+
+  it("lets a look name every game", () => {
+    for (const { id } of GAMES) expect(TABLE_NAMES.has(id), id).toBe(true);
   });
 
   it("fills in the usual rules and refuses anything that isn't on offer", () => {

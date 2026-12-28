@@ -6,6 +6,12 @@ What changed for people who play or run a game, newest first.
 
 ### Added
 
+- **Four more games at the tables**: Texas hold'em, liar's dice, crown and anchor, and mancala. All of them can be
+  played with others or against the computer, for fun or for something you name. The first three can be played for
+  local currency too.
+- **A game can bring its own cards, boards, pieces and dice.** They are pictures in the `table/` folder of its look.
+  Whatever it leaves out is drawn as before. It can also give the suits, the symbols and the games other names, and
+  change the colors of the felt, the cards and the boards. See "The game tables" in `packages/theme/README.md`.
 - **A game can style the page visitors start from.** A `try.css` in its look comes after the page's own style, with
   a picture behind the page, a panel or a font. Each thing to pick can have a small `picture`. See "The page visitors
   start from" in `docs/a-game.md`.
@@ -16,6 +22,9 @@ What changed for people who play or run a game, newest first.
   says that pictures of the map are shared under CC BY-SA 4.0 except for that art. The game's catalog has to
   say `custom-no-redistribution` for it. A game without bought art keeps the sentence it had. No game has to change
   anything.
+- The list of games on the start screen has two columns, so that all of them fit.
+- A game has to change nothing. A skill that swaps a card or throws a die again works in the same games as before,
+  not in the new ones.
 
 ## [0.1.11] - 2026-12-28
 
