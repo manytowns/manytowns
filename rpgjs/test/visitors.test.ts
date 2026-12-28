@@ -25,7 +25,7 @@ const PAGE: VisitorsPage = {
 };
 
 async function start(
-  change: { page?: VisitorsPage | null; host?: boolean; worlds?: object[] } = {},
+  change: { page?: VisitorsPage | null; host?: boolean; worlds?: object[]; css?: boolean } = {},
 ) {
   const app = express();
   const server = app.listen(0, "127.0.0.1");
@@ -58,10 +58,16 @@ async function start(
   const login = change.host
     ? addHostLogin(signIn, settings, cookies)
     : sessions(signIn, cookies, "https://auth.example/out");
-  const visitors = addVisitors(app, settings, login, {
-    visitorsPage: async (what) => (asked.push(what), says.page),
-    letVisitorIn: async (what) => (asked.push(what), says.letIn as never),
-  });
+  const visitors = addVisitors(
+    app,
+    settings,
+    login,
+    {
+      visitorsPage: async (what) => (asked.push(what), says.page),
+      letVisitorIn: async (what) => (asked.push(what), says.letIn as never),
+    },
+    { file: () => (change.css ? { path: "/try.css", type: "text/css" } : undefined) },
+  );
   addCrossing(
     app,
     settings,
@@ -97,6 +103,23 @@ async function start(
   };
   return { go, says, asked };
 }
+
+test("a game gives the page its own style, and its choices pictures", async () => {
+  const plain = await (await start()).go("/try");
+  assert.doesNotMatch(plain.text, /try\.css|<img/u);
+  const [first, second] = PAGE.pick!.choices;
+  const choices = [{ ...first!, picture: "try/the mill #1.png" }, second!];
+  const page = { ...PAGE, pick: { ...PAGE.pick!, choices } };
+  const { go, says } = await start({ css: true, page });
+  const styled = (await go("/try")).text;
+  assert.match(styled, /<\/style>\s*<link rel="stylesheet" href="\/theme\/try\.css">/u);
+  assert.match(styled, /<body class="try">/u);
+  assert.match(styled, /data-choice="miller"/u);
+  assert.equal(styled.match(/<img/gu)?.length, 1);
+  assert.match(styled, /<img src="\/theme\/try\/the%20mill%20%231\.png" alt="">/u);
+  says.page = { ...page, full: "Come back later." };
+  assert.match((await go("/try")).text, /theme\/try\.css/u);
+});
 
 test("somebody comes in from the page, to the room they asked for, and is remembered", async () => {
   const { go, asked } = await start();

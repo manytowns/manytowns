@@ -18,6 +18,7 @@ import {
   VISITOR,
 } from "../identity.ts";
 import { materializeGeneratedAppearance } from "../routes/viewer/creator-input.ts";
+import { theme } from "../theme.ts";
 import { moduleDoorOf } from "../world-registry.ts";
 import { copiesOf, copyFor, isOwnDoor } from "./copies.ts";
 import { createVisitorLimits } from "./limits.ts";
@@ -39,6 +40,10 @@ export function assertVisitors({ visitors }: Parts): void {
   const ids = pick?.choices.map(({ id }) => id) ?? [];
   if (pick && !ids.length) throw new Error("visitors.pick has nothing to pick from");
   if (new Set(ids).size !== ids.length) throw new Error("visitors.pick has the same id twice");
+  for (const { id, picture } of pick?.choices ?? []) {
+    if (picture !== undefined && !theme.file(picture)?.type.startsWith("image/"))
+      throw new Error(`visitors.pick: ${id} has a picture that is not in the look: ${picture}`);
+  }
   for (const [name, most] of Object.entries(limits)) {
     if (most !== undefined && !(Number.isInteger(most) && most > 0))
       throw new Error(`visitors.limits.${name} is a whole number above 0`);

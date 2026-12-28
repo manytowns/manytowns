@@ -155,7 +155,7 @@ const login = settings.login
   ? addLogin(signIn, { ...settings, login: settings.login }, cookies, platform.signedIn)
   : addHostLogin(signIn, settings, cookies);
 // First: it answers for the sign-in when players of another world are welcome.
-const visitors = addVisitors(app, settings, login, platform);
+const visitors = addVisitors(app, settings, login, platform, theme);
 addCrossing(app, settings, cookies, login, platform, visitors);
 app.use(signIn);
 

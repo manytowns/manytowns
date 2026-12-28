@@ -45,12 +45,15 @@ const IN_PLAIN_WORDS: Record<string, { title: string; by?: string }> = {
 /** Named under Characters. */
 const FIGURES = new Set(["universal-lpc-generator", "undead lpc pack"]);
 
+/** Bought art. Only a game can have it. */
+const isNotFree = ({ electedLicense }: PackCatalogEntry) =>
+  electedLicense === "custom-no-redistribution";
+
 function mapLine(entry: PackCatalogEntry): string {
   const { folder, authors, originUrls, electedLicense } = entry;
   const page = originUrls[0];
   const terms = electedLicense && LICENSES[electedLicense];
-  // Only a game can have art like that.
-  const isBought = electedLicense === "custom-no-redistribution";
+  const isBought = isNotFree(entry);
   if (!page || !(terms || isBought)) throw new Error(`the credits page can't name ${folder}`);
   const plain = IN_PLAIN_WORDS[folder];
   const title = plain?.title ?? entry.title.replace(/^\[LPC\] /u, "");
@@ -60,13 +63,19 @@ function mapLine(entry: PackCatalogEntry): string {
 }
 
 /** Read from what the maps are built with, so a new set can't be left out. */
-const mapLines = (): string =>
-  shippedAttributionEntries()
-    .filter(
-      ({ folder, electedLicense }) => !FIGURES.has(folder) && electedLicense !== "project-owned",
-    )
-    .map(mapLine)
-    .join("");
+function mapCredits(): string {
+  const sets = shippedAttributionEntries().filter(
+    ({ folder, electedLicense }) => !FIGURES.has(folder) && electedLicense !== "project-owned",
+  );
+  // CC BY-SA asks the first half of us. Pictures of the map we can only share as far as they are ours to
+  // share, which bought art in them isn't.
+  const shared = sets.some(isNotFree)
+    ? `Our changed versions of CC BY-SA art are shared under CC BY-SA 4.0. So are pictures of the map, except
+for the art in them that this list calls not free to copy.`
+    : "Our changed versions of CC BY-SA art, and pictures of the map, are shared under CC BY-SA 4.0.";
+  return `<ul>${sets.map(mapLine).join("")}</ul>
+<p>${shared}</p>`;
+}
 
 const REST = readFileSync(new URL("./assets/credits.html", import.meta.url), "utf8");
 
@@ -140,5 +149,5 @@ export const creditsHtml = (
 <h2>Map and props</h2>
 <p>From the Liberated Pixel Cup (LPC) and its artists. We changed colors, cut pieces out and joined
 them. Each set's page names everybody who drew for it.</p>
-<ul>${mapLines()}</ul>
+${mapCredits()}
 ${REST}${ownPartCredits()}${gameCredits(game)}${radioCredits(songs)}`;

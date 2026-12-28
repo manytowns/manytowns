@@ -359,6 +359,11 @@ export function registerVisitorCases() {
         "twice",
       );
       expect(check({ limits: { anHour: 0 } })).toThrow("anHour");
+      const picture = (name: string) =>
+        check({ pick: { question: "Who?", choices: [{ ...PEOPLES[0]!, picture: name }] } });
+      expect(picture("try/none.png")).toThrow("miller has a picture that is not in the look");
+      expect(picture("fonts/atkinson-400.woff2")).toThrow("not in the look");
+      expect(picture("icon.png")).not.toThrow();
       expect(check({})).not.toThrow();
     });
   });
