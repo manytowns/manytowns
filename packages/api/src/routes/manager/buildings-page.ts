@@ -115,7 +115,7 @@ function optionList(
 
 /** No-JS fallback: the pre-studio form, kept inside <noscript>. */
 function legacyAddForm(roomId: string, enabled: ReadonlySet<string>): string {
-  const roofRecipes = ROOF_RECIPES.filter((r) => !r.experimental)
+  const roofRecipes = ROOF_RECIPES.filter((r) => !r.experimental && !r.flat)
     .map((r) => `<option value="${esc(r.id)}">${esc(r.name)}</option>`)
     .join("");
   const bandedRoofs = optionList(ROOF_FAMILIES, enabled, "roof");

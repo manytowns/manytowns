@@ -47,8 +47,10 @@ const BELOW_ORDER = [
   "ground",
   GROUND_PICTURES,
   "water", // water bodies sit above base terrain, below paths (bridges cross over)
+  "roads", // light asphalt, under the dark one on "paths"
   "paths",
   "sidewalks",
+  "markings", // painted on a road
   "decals",
   "structures",
   // banded-building overlay strips (quoins/string/cornice) stack over the
@@ -65,6 +67,9 @@ const ABOVE_ORDER = [
   "above-props-detail",
   "above-props-chimneys",
   "above-props-dormers",
+  "above-props-balcony",
+  "above-props-railing",
+  "above-props-posts",
   "above-flora",
 ];
 

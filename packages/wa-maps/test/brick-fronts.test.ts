@@ -83,8 +83,9 @@ describe("the sheet of fronts", () => {
 
 describe("the finish on a brick building", () => {
   it("puts a chimney on every roof, standing in the roof and clear of its ends", () => {
-    for (const { id, minWidth, experimental } of ROOF_RECIPES) {
-      if (experimental) continue;
+    for (const { id, minWidth, experimental, flat } of ROOF_RECIPES) {
+      // What stands on a flat roof is put there by hand.
+      if (experimental || flat) continue;
       const { door: _door, windows: _windows, ...bare } = shop;
       const record = { ...bare, roofRecipe: id, width: minWidth };
       const at = cells(record, "above-props-chimneys");

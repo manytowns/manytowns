@@ -1,5 +1,9 @@
 import type { BuildingRecord } from "../../packs/building-bands.ts";
-import { buildingWindowLayout, validateBuildingRecord } from "../../packs/building-bands.ts";
+import {
+  buildingWindowLayout,
+  ROOF_FLAT,
+  validateBuildingRecord,
+} from "../../packs/building-bands.ts";
 import { FRONT_PREFABS, PACK_BRICK_FRONTS, windowHead } from "../../packs/brick-fronts.ts";
 import {
   CENTRED_DOORS,
@@ -9,6 +13,7 @@ import {
   RAISED_WINDOWS,
   STEP_DOORS,
 } from "../../packs/cabin-fronts.ts";
+import { PACK_CITY_FRONTS } from "../../packs/city-fronts.ts";
 import { PACK_CABIN_PORCH } from "../../packs/cabin-porch.ts";
 import {
   PACK_LPCT_FENCE_MED,
@@ -53,9 +58,11 @@ export function applyBuildingRecord(room: RoomBuilder, record: BuildingRecord): 
       roofFamily: record.roofFamily,
       floors: record.floors,
       ...(record.storefront ? { storefront: record.storefront } : {}),
+    ...(record.shopLit ? { shopLit: true } : {}),
       ...(front ? { door: front } : {}),
       ...(windows.length ? { windows } : {}),
     });
+    room.stampIronwork(record);
     return;
   }
   room.stampBandedBuilding(record.x, yBase, record.width, {
@@ -63,9 +70,11 @@ export function applyBuildingRecord(room: RoomBuilder, record: BuildingRecord): 
     roofFamily: record.roofFamily,
     floors: record.floors,
     ...(record.storefront ? { storefront: record.storefront } : {}),
+    ...(record.shopLit ? { shopLit: true } : {}),
     ...(front ? { door: front } : {}),
     ...(windows.length ? { windows } : {}),
   });
+  room.stampIronwork(record);
 }
 
 function applyTimberRecord(
@@ -184,14 +193,21 @@ function buildingPacks(record: BuildingRecord): ProcessedPack[] {
     record.door?.sign,
     record.windows?.prefab,
     record.kind === "timber" ? "CHIMNEY_BRICK_BROWN" : undefined,
+    ...(record.balconies ?? []).map(({ railing }) => railing),
   ];
   for (const name of pieces) {
     const pack =
       name && [...PROP_PACKS, ...gamePropPacks()].find((p) => p.pack.name === PROPS[name]?.pack);
     if (pack) packs.push(pack);
   }
+  if (isOfCity(record)) packs.push(PACK_CITY_FRONTS);
   return packs;
 }
+
+/** Whether any of it is drawn from the modern street's sheet. */
+const isOfCity = (record: BuildingRecord): boolean =>
+  record.roofRecipe === ROOF_FLAT.id ||
+  Boolean((record.storefront && record.shopLit) || record.balconies?.length || record.fireEscape);
 
 /**
  * Stamp a room's full record set in order (later records draw over earlier).

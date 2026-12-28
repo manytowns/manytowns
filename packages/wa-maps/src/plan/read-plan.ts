@@ -2,6 +2,8 @@ import { validateBuildingRecord, type BuildingRecord } from "../../packs/buildin
 import { doorSoundOf, ROOM_ADDRESS, SHUTS_AFTER, TOUCHES } from "./doors.ts";
 import { ROOM_FLOORS, ROOM_RUGS, ROOM_WALLS } from "./compile-room.ts";
 import { MAX_ROOMS, ROOM_SIZE } from "./edit-room.ts";
+import { buildingParts } from "../../packs/building-footprint.ts";
+import { gamePieces } from "../game-pieces.ts";
 import { gameGrounds } from "../game-props.ts";
 import { GROUNDS, MAP_SIZE } from "./edit.ts";
 import {
@@ -17,7 +19,7 @@ import {
   type PlanWay,
   type RoomPlan,
 } from "./map-plan.ts";
-import { BARE, FENCES, OVERLAYS, type Overlay } from "./overlays.ts";
+import { BARE, FENCES, MARKINGS, OVERLAYS, type Overlay } from "./overlays.ts";
 import { PIECES } from "./pieces.ts";
 import { AREA_SOUNDS, withZoneNames } from "./zones.ts";
 
@@ -323,6 +325,18 @@ function read(from: Json, withRooms: (plan: Omit<MapPlan, "rooms">) => MapPlan):
     ground: corners(from["ground"], GROUNDS),
     ...overlay("tracks"),
     ...overlay("paving"),
+    ...(from["markings"] === undefined
+      ? {}
+      : {
+          markings: each(from["markings"], "A road marking", (marking) => {
+            const at = box(marking, "A road marking");
+            const kind = MARKINGS.find(({ id }) => id === marking["kind"]);
+            if (!kind || (kind.line && Math.min(at.w, at.h) > 1)) {
+              fail("A road marking could not be read.");
+            }
+            return { ...at, kind: kind.id };
+          }),
+        }),
     ...(from["pictures"] === undefined
       ? {}
       : {
@@ -402,7 +416,7 @@ function read(from: Json, withRooms: (plan: Omit<MapPlan, "rooms">) => MapPlan):
             return { ...at, kind: kind as string };
           }),
         }),
-    buildings: each(from["buildings"], "A building", building),
+    buildings: each(from["buildings"], "A building", (one) => building(one, height)),
     pieces: each(from["pieces"], "A thing on the map", piece),
     spawn: each(from["spawn"], "An arrival tile", (at) => spot(at, "An arrival tile")),
     areas: withZoneNames(each(from["areas"], "A way out", area)),
@@ -421,7 +435,25 @@ function read(from: Json, withRooms: (plan: Omit<MapPlan, "rooms">) => MapPlan):
   return { ...plan, rooms };
 }
 
-function building(from: Json): BuildingRecord {
+type Balcony = NonNullable<BuildingRecord["balconies"]>[number];
+
+function balcony(from: Json): Balcony {
+  const bad = "A balcony could not be read.";
+  const at = (key: string) => whole(from[key], 0, MAP_SIZE.max, bad);
+  const railing = from["railing"];
+  if (railing !== undefined && !Object.hasOwn(gamePieces().railings ?? {}, String(railing))) {
+    fail("The map uses a railing this page does not have.");
+  }
+  return {
+    floor: at("floor"),
+    col: at("col"),
+    w: at("w"),
+    ...(from["posts"] === true ? { posts: true } : {}),
+    ...(railing === undefined ? {} : { railing: railing as string }),
+  };
+}
+
+function building(from: Json, height: number): BuildingRecord {
   const bad = "A building could not be read.";
   const kind = from["kind"];
   if (kind !== "banded" && kind !== "mansard" && kind !== "timber") fail(bad);
@@ -452,8 +484,22 @@ function building(from: Json): BuildingRecord {
         }
       : {}),
     ...(windows ? { windows: { prefab: text(windows["prefab"], NAME_LENGTH, bad) } } : {}),
+    ...(from["shopLit"] === true ? { shopLit: true } : {}),
+    ...(from["balconies"] === undefined
+      ? {}
+      : { balconies: each(from["balconies"], "A balcony", balcony) }),
+    ...(from["fireEscape"] === undefined
+      ? {}
+      : {
+          fireEscape: {
+            col: whole(object(from["fireEscape"], bad)["col"], 0, MAP_SIZE.max, bad),
+          },
+        }),
   };
   const reason = validateBuildingRecord(record);
   if (reason) fail(`A building cannot be built: ${reason}.`);
+  if (buildingParts(record).some((part) => part.deck && part.row >= height)) {
+    fail("A balcony goes over the edge of the map.");
+  }
   return record;
 }

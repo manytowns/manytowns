@@ -5,6 +5,7 @@
  * stampTimberBuilding hand to RoomBuilderCore.placeExtent;
  * test/building-footprint.test.ts holds the two together.
  */
+import { buildingIronwork, type Ironwork } from "./balconies.ts";
 import {
   MANSARD_SCAFFOLD,
   ROOF_RECIPES,
@@ -41,7 +42,7 @@ export interface BuildingPart {
   above: FootprintCell[];
   /** Cells nobody can walk through. */
   solid: FootprintCell[];
-  /** The rail and posts of a porch or an open pavilion. */
+  /** The rail and posts of a porch or an open pavilion, or ironwork on a brick front. */
   deck?: true;
 }
 
@@ -163,7 +164,20 @@ function timberParts(record: BuildingRecord, row: number): BuildingPart[] {
 /** Every piece of a valid record, in map tiles. */
 export function buildingParts(record: BuildingRecord): BuildingPart[] {
   const row = record.y + record.depth - 1;
-  return record.kind === "timber" ? timberParts(record, row) : [brickPart(record, row)];
+  if (record.kind === "timber") return timberParts(record, row);
+  return [brickPart(record, row), ...buildingIronwork(record).map(ironPart)];
+}
+
+/** Balconies are over whoever walks by; only the feet of their posts are in the way. */
+function ironPart({ row, cells }: Ironwork): BuildingPart {
+  const at = (feet: boolean) => [
+    ...new Map(
+      cells
+        .filter(({ layer }) => (layer === "foot") === feet)
+        .map(({ x, y }) => [`${x},${y}`, { x, y }]),
+    ).values(),
+  ];
+  return { row, below: at(true), above: at(false), solid: at(true), deck: true };
 }
 
 /**
@@ -200,7 +214,7 @@ export function buildingDoorways(
 export interface BuildingShape {
   walls: [number, number][];
   roof: [number, number][];
-  /** The rails and posts of a porch or an open pavilion. */
+  /** The rails and posts of a porch or an open pavilion, and ironwork on a brick front. */
   deck: [number, number][];
 }
 

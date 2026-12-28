@@ -4,10 +4,13 @@
  *
  * `radius` is the pool's reach in tiles. `drop` moves the pool down from the
  * tile that holds the flame to the ground under it (a lantern on a post or a
- * wall hangs above the ground it lights).
+ * wall hangs above the ground it lights). `across` moves it to the right, for a
+ * wide prop whose light isn't at its left end.
  */
 import { FRONT_LIT_WINDOWS, FRONT_WINDOW_SILL } from "../../packs/brick-fronts.ts";
 import { RAISED_WINDOWS, WINDOW_LIFT } from "../../packs/cabin-fronts.ts";
+import { CITY_FRONTS } from "../../packs/city-fronts.ts";
+import { LIT_SHOP_WINDOWS } from "../../packs/lit-shops.ts";
 import { facadePrefab } from "../../packs/prop-prefabs.ts";
 import { gamePieces } from "../game-pieces.ts";
 
@@ -23,6 +26,8 @@ export type LightKind = "window" | "lamp" | "fire";
 export interface LightSource {
   radius: number;
   drop: number;
+  /** In tiles, from the middle of the prop's leftmost one. Default: 0. */
+  across?: number;
   kind: LightKind;
 }
 
@@ -34,6 +39,14 @@ const SMALL: LightSource = { radius: 1.8, drop: 0.3, kind: "lamp" };
 // A lit window: a soft glow on the wall round it, spilling to the ground below.
 const WINDOW: LightSource = { radius: 1.9, drop: -0.15, kind: "window" };
 const SMALL_WINDOW: LightSource = { radius: 1.5, drop: 0.1, kind: "window" };
+
+/** A shop window: its light falls on the pavement before it, further the wider it is. */
+const shopWindow = (w: number): LightSource => ({
+  radius: 1.6 + w * 0.35,
+  drop: 0.9,
+  ...(w > 1 ? { across: (w - 1) / 2 } : {}),
+  kind: "window",
+});
 
 const LIGHT_SOURCES: Readonly<Record<string, LightSource>> = {
   FLAT_TOP_BRASS_STREET_LANTERN: STREET_LANTERN,
@@ -106,7 +119,7 @@ export const lightSources = (): Readonly<Record<string, LightSource>> => ({
 
 /**
  * Tiles that hold a flame: tileset name -> local tile id -> light. A prefab's
- * light is hung on its top-left tile; `drop` is measured from there.
+ * light is hung on its bottom left tile; `drop` and `across` are measured from there.
  */
 export function lightTilesByTileset(
   columnsOf: (tilesetName: string) => number | undefined,
@@ -136,6 +149,14 @@ export function lightTilesByTileset(
       ...source,
       drop: source.drop - WINDOW_LIFT / TILE_PX,
     });
+  }
+  // The lit shop windows of whole maps, which nobody puts down by hand.
+  const columns = columnsOf(CITY_FRONTS);
+  if (columns !== undefined) {
+    const windows = LIT_SHOP_WINDOWS.map(
+      ({ lit: { x, y, w, h } }): [number, LightSource] => [(y + h - 1) * columns + x, shopWindow(w)],
+    );
+    out.set(CITY_FRONTS, new Map(windows));
   }
   return out;
 }

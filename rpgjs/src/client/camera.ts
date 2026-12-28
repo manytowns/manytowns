@@ -1,4 +1,5 @@
 import { cameraAsked } from "./devices";
+import { VOICE_LOST } from "./people";
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 /** It is shown no larger than a stamp, to everybody near at once. */
@@ -11,6 +12,7 @@ const SMALL = { width: { ideal: 320 }, height: { ideal: 180 }, frameRate: { max:
 export function cameraSwitch(
   film: (video: MediaStreamTrack | undefined) => Promise<void>,
   tell: (title: string, text: string) => void,
+  isLost: () => boolean,
 ) {
   const box = $<HTMLInputElement>("camera-on");
   const stop = $<HTMLButtonElement>("camera-stop");
@@ -42,7 +44,11 @@ export function cameraSwitch(
     }
     box.disabled = false;
   }
-  box.onchange = () => void tryTo(box.checked);
+  box.onchange = () => {
+    if (!box.checked || !isLost()) return void tryTo(box.checked);
+    box.checked = false;
+    tell(VOICE_LOST.title, VOICE_LOST.text);
+  };
   stop.onclick = () => void tryTo(false);
   /** They picked another one under Settings. */
   return { again: () => void (video && tryTo(true)) };

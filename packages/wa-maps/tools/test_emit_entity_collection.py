@@ -956,6 +956,26 @@ class GamePropsTest(unittest.TestCase):
         self.assertEqual([entry["id"] for entry in added], ["mt:authored-mill:MILL_WHEEL"])
         self.assertEqual(len(after), len(before) + 1)
 
+    def test_a_game_with_only_ground_brings_no_props_and_stops_nothing(self) -> None:
+        with tempfile.TemporaryDirectory() as folder:
+            props = Path(folder) / "games" / "mill" / "props"
+            props.mkdir(parents=True)
+            (props / "grounds.json").write_text("[]")
+            built: list[int] = []
+            with (
+                mock.patch.object(exporter, "REPO", Path(folder)),
+                mock.patch.object(exporter, "load_manifest", return_value=self.manifest),
+                mock.patch.object(
+                    exporter,
+                    "materialize_entity_collection",
+                    side_effect=lambda manifest, *_: built.append(len(manifest["items"])),
+                ),
+                mock.patch.object(exporter.sys, "argv", ["emit", folder, "--game", "mill"]),
+                mock.patch("builtins.print"),
+            ):
+                exporter.main()
+            self.assertEqual(built, [len(self.manifest["items"])])
+
     def test_refuses_a_name_the_engine_has_and_art_from_elsewhere(self) -> None:
         name = self.manifest["items"][0]["prefabName"]
         twin = {

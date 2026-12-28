@@ -1,5 +1,6 @@
 import { and, eq, gt, inArray, isNull, ne, or, schema, sql, type Db } from "@manytowns/db";
 import { AuthentikAdminError, type AuthentikAdminClient } from "../authentik/admin-client.ts";
+import type { DeletionTx as Tx, PeopleRules } from "../game/people.ts";
 import {
   AUTHENTIK_SUB_RECONCILIATION_PROTOCOL,
   AUTHENTIK_SUB_RECONCILIATION_PROTOCOL_SETTING,
@@ -45,7 +46,7 @@ export async function deleteAccount(
   signIns: SignIns,
   playerId: string,
   warn: (error: unknown, message: string) => void,
-  by?: DeletedBy,
+  { by, game = {} }: { by?: DeletedBy; game?: Pick<PeopleRules, "accountDeleted"> } = {},
 ): Promise<Deletion> {
   const player = await db.query.players.findFirst({ where: eq(schema.players.id, playerId) });
   if (!player || isDeleted(player)) return "try-again";
@@ -95,8 +96,9 @@ export async function deleteAccount(
       });
       if (home) return "home";
 
-      await emptyCharacters(tx, now.id);
+      const characterIds = await emptyCharacters(tx, now.id);
       await emptyPictures(tx, now.id);
+      await game.accountDeleted?.(tx, { playerId: now.id, characterIds });
       await tx.delete(schema.worldCrossings).where(eq(schema.worldCrossings.playerId, now.id));
       await tx.insert(schema.playerAdminAudit).values({
         actorPlayerId: by?.playerId ?? now.id,
@@ -144,23 +146,19 @@ async function deleteSignIn(signIns: SignIns, pk: number): Promise<void> {
   }
 }
 
-type Tx = Parameters<Parameters<Db["transaction"]>[0]>[0];
-
-async function emptyCharacters(tx: Tx, playerId: string): Promise<void> {
+async function emptyCharacters(tx: Tx, playerId: string): Promise<string[]> {
   const characters = await tx
     .select({ id: schema.characters.id })
     .from(schema.characters)
     .where(eq(schema.characters.playerId, playerId));
-  if (characters.length === 0) return;
+  const ids = characters.map(({ id }) => id);
+  if (ids.length === 0) return ids;
   await tx
     .delete(schema.playerCharacterSelections)
     .where(eq(schema.playerCharacterSelections.playerId, playerId));
-  await tx.delete(schema.characterAppearance).where(
-    inArray(
-      schema.characterAppearance.characterId,
-      characters.map(({ id }) => id),
-    ),
-  );
+  await tx
+    .delete(schema.characterAppearance)
+    .where(inArray(schema.characterAppearance.characterId, ids));
   // Names are only unique for each player, and the id keeps them so.
   await tx
     .update(schema.characters)
@@ -171,6 +169,7 @@ async function emptyCharacters(tx: Tx, playerId: string): Promise<void> {
       updatedAt: new Date(),
     })
     .where(eq(schema.characters.playerId, playerId));
+  return ids;
 }
 
 /** Pictures in use stay on the maps, without a name and without the photo they were made from. */

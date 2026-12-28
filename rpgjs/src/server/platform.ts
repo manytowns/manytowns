@@ -40,6 +40,8 @@ export type Entrance =
       wakesUp?: boolean;
       /** What the hour in this room should be from now on. */
       townClock?: string;
+      /** The hour the game's towns start at, until staff pick one. */
+      startHour?: string;
     };
 
 /** Our own server decides who gets in where. */
@@ -154,6 +156,7 @@ export function askPlatform({ apiUrl, apiToken, playUrl }: Settings) {
         arriveAt: access.arriveAt ?? undefined,
         wakesUp: access.wakesUp,
         townClock: access.townClock ?? undefined,
+        startHour: access.startHour ?? undefined,
       };
     },
   };

@@ -10,9 +10,9 @@ import { npcAccounts } from "../authentik/npc-accounts.ts";
 import type { ApiConfig } from "../config.ts";
 import { findOrCreatePlayerByIdentifier } from "../identity.ts";
 import type { BuildTarget } from "../map-builder/build-map.ts";
-import { releasedArt } from "../map-builder/released-art.ts";
+import { hasRelease } from "../map-builder/released-art.ts";
 import { buildMapInWorker } from "../map-builder/run-build.ts";
-import { installGameSheets, installSharedSheets } from "../map-builder/shared-sheets.ts";
+import { installEngineSheets, installGameSheets } from "../map-builder/shared-sheets.ts";
 import { createMapPlansService } from "../routes/manager/map-plans.ts";
 import {
   createNpcRuntimeAdminService,
@@ -62,11 +62,11 @@ export async function firstStart(asked: FirstStart): Promise<void> {
   const staff = await findOrCreatePlayerByIdentifier(db, email, config);
 
   const target: BuildTarget = config;
-  if (await hasPictures(config, asked.fetchImpl)) say("The map pictures are there.");
-  else {
-    await installSharedSheets(target, asked.pictures, asked.fetchImpl);
-    say("Put the map pictures in place.");
-  }
+  // A world release brings its own.
+  const isThere =
+    (await hasRelease(config, asked.fetchImpl)) ||
+    !(await installEngineSheets(target, asked.pictures, asked.fetchImpl));
+  say(isThere ? "The map pictures are there." : "Put the map pictures in place.");
   const { props } = asked.inEveryRoom ?? NO_GAME_ROOMS;
   if (props && (await installGameSheets(target, props, asked.fetchImpl))) {
     say("Put the pictures of the game's props in place.");
@@ -74,12 +74,6 @@ export async function firstStart(asked: FirstStart): Promise<void> {
   await buildTown(asked, staff.id, say);
   if (town.greeter) await addGreeter(asked, town.greeter, staff.id, say);
 }
-
-const hasPictures = (config: ApiConfig, fetchImpl?: typeof fetch): Promise<boolean> =>
-  releasedArt(config, fetchImpl).then(
-    () => true,
-    () => false,
-  );
 
 async function buildTown(
   { config, db, town: { slug, plan }, inEveryRoom = NO_GAME_ROOMS, build }: FirstStart,

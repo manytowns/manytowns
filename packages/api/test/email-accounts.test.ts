@@ -2,11 +2,11 @@ import { mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import Fastify, { type FastifyInstance } from "fastify";
-import { eq, or, schema, sql } from "@manytowns/db";
+import { eq, inArray, or, schema, sql } from "@manytowns/db";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { assertEngineDatabase, type Service } from "../src/accounts/email-accounts.ts";
 import { buildApp } from "../src/app.ts";
-import type { Game } from "../src/game/game.ts";
+import type { Game, GameParts } from "../src/game/game.ts";
 import { AuthentikAdminError, type AuthentikAdminClient } from "../src/authentik/admin-client.ts";
 import { createPlayerManagementService } from "../src/player-management/service.ts";
 import { findOrCreatePlayer, findOrCreatePlayerByIdentifier } from "../src/identity.ts";
@@ -483,10 +483,97 @@ describe("deleting an account", () => {
   });
 });
 
+describe("a game whose towns start at an hour of their own", () => {
+  const night = (startHour: string) => site(signIns, { name: "town", open: () => ({ startHour }) });
+
+  it("has the game's server told with everybody who comes in", async () => {
+    const town = night("22:00");
+    await town.ready();
+    try {
+      const tess = somebody();
+      const id = await tess.character("Tess");
+      await giveLook(id);
+      await tess.post(`/characters/${id}/select`);
+      const playUri = `${PLAY}/~/maps/interiors/shelter.wam`;
+      const enter = async (server: FastifyInstance) =>
+        (
+          await server.inject({
+            url: `/api/room/access?${new URLSearchParams({ userIdentifier: tess.uid, playUri })}`,
+            headers: { authorization: config.adminApiToken },
+          })
+        ).json();
+      expect(await enter(town)).toMatchObject({ status: "ok", startHour: "22:00" });
+      expect(await enter(app)).not.toHaveProperty("startHour");
+    } finally {
+      await town.close();
+    }
+  });
+
+  it("doesn't start with an hour that isn't one", () => {
+    for (const hour of ["10 PM", "24:00", "7:30", ""]) {
+      expect(() => night(hour)).toThrow("startHour");
+    }
+  });
+});
+
+describe("a game that keeps things about people", () => {
+  const told: { playerId: string; characterIds: readonly string[] }[] = [];
+  let answer = async () => {};
+  const accountDeleted: GameParts["accountDeleted"] = async (tx, who) => {
+    told.push(who);
+    await tx
+      .update(schema.characters)
+      .set({ notes: "Emptied by the game" })
+      .where(inArray(schema.characters.id, [...who.characterIds]));
+    await answer();
+  };
+  let town: FastifyInstance;
+  beforeAll(async () => {
+    town = site(signIns, { name: "town", open: () => ({ accountDeleted }) });
+    await town.ready();
+  });
+  afterAll(() => town?.close());
+  const notesOf = async (id: string) =>
+    (await db.query.characters.findFirst({ where: eq(schema.characters.id, id) }))?.notes;
+
+  it("is told of it, and what it changes is kept with the rest", async () => {
+    told.length = 0;
+    const tess = somebody();
+    const player = await tess.player();
+    const cook = await tess.character("Cook", "A secret");
+    const done = await tess.post("/account/delete", { email: tess.email }, town);
+    expect(done.statusCode).toBe(302);
+    expect(told).toEqual([{ playerId: player.id, characterIds: [cook] }]);
+    expect(await notesOf(cook)).toBe("Emptied by the game");
+  });
+
+  it("can stop it, and then nothing has changed on either side", async () => {
+    const tess = somebody();
+    const cook = await tess.character("Cook", "A secret");
+    answer = async () => {
+      throw new Error("the game's own table is locked");
+    };
+    const tried = await tess.post("/account/delete", { email: tess.email }, town);
+    expect(tried.statusCode).toBe(503);
+    expect(users.has(tess.pk)).toBe(true);
+    expect((await tess.player()).email).toBe(tess.email);
+    expect(await notesOf(cook)).toBe("A secret");
+
+    answer = async () => {};
+    // Its part is undone too when the sign-in can't be deleted after it.
+    deleteUser = async () => {
+      throw new AuthentikAdminError("delete user failed", "delete user failed", 502);
+    };
+    await tess.post("/account/delete", { email: tess.email }, town);
+    expect(await notesOf(cook)).toBe("A secret");
+  });
+});
+
 describe("staff deleting an account for somebody", () => {
   /** What the staff pages use, with the sign-in server above. */
-  const staffPages = (emailAccounts = true) =>
+  const staffPages = (emailAccounts = true, game: Pick<GameParts, "accountDeleted"> = {}) =>
     createPlayerManagementService({
+      ...game,
       db,
       emailAccounts,
       platformAdminEmails: ["pinned@example.test"],
@@ -551,6 +638,22 @@ describe("staff deleting an account for somebody", () => {
     expect(await ask(tess, staff, { targetKey: `db-${player.id}` })).toMatchObject({
       statusCode: 404,
     });
+  });
+
+  it("tells the game too", async () => {
+    const [tess, staff] = [somebody(), await gm()];
+    const player = await tess.player();
+    const told: string[] = [];
+    const accountDeleted = async (_tx: unknown, who: { playerId: string }) =>
+      void told.push(who.playerId);
+    const done = await staffPages(true, { accountDeleted }).deleteAccount({
+      playerId: staff,
+      targetKey: `ak-${tess.pk}`,
+      reason: "They wrote on Monday",
+      confirm: tess.email,
+    });
+    expect(done).toMatchObject({ ok: true });
+    expect(told).toEqual([player.id]);
   });
 
   it("wants a GM, a reason without the address, and the address", async () => {

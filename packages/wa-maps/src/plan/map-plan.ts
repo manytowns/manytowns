@@ -23,6 +23,9 @@ export interface MapPlan {
    * with neither is a ".". */
   tracks?: GroundPlan;
   paving?: GroundPlan;
+  /** Lines and crosswalks painted on the road. Lines of one kind that meet join up; elsewhere a
+   * later one lies over an earlier one. */
+  markings?: readonly MarkingPlan[];
   /** Pictures of ground the game brings, over the painted ground and under everything else. Later
    * ones lie over earlier ones. */
   pictures?: readonly PicturePlan[];
@@ -145,6 +148,11 @@ export const SIDE_GATE_HEIGHT = 4;
 
 export interface FencePlan extends PlanRect {
   /** One of FENCES (overlays.ts). */
+  kind: string;
+}
+
+/** A line is one tile wide or high, a crosswalk any size (MARKINGS in overlays.ts). */
+export interface MarkingPlan extends PlanRect {
   kind: string;
 }
 

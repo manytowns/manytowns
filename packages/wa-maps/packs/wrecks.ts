@@ -1,17 +1,22 @@
 /**
- * Wrecks: MinZinn's "Pixel Vehicles", rusted or burnt by tools/build_wrecks.py.
+ * Cars and wrecks: MinZinn's "Pixel Vehicles", rusted or burnt by tools/build_wrecks.py.
  *
  * Two uses of the one art. The CAR_* props (packs/prop-prefabs.ts) are the ones staff can stand up
- * inside the game, four ways round. The WRECK_* pieces here are for whole maps: every vehicle from
+ * inside the game, four ways round, and PACK_CLEAN_CARS has the same cars unrusted. The WRECK_* pieces here are for whole maps: every vehicle from
  * eight sides, compiled into the map's tiles and not in the editor's prop collection.
  */
 import { join } from "node:path";
 import type { Prefab } from "../src/builder.ts";
 import { REPO_ROOT } from "../src/env.ts";
 import type { ProcessedPack } from "./types.ts";
+import { CLEAN_CAR_SHEET } from "./clean-cars.generated.ts";
 import { CAR_SHEET, WRECK_SHEETS, type WreckSheet } from "./wrecks.generated.ts";
 
-function packOf(name: string, sheet: WreckSheet): ProcessedPack {
+function packOf(
+  name: string,
+  sheet: WreckSheet,
+  change = "enlarged and rusted or burnt for this game",
+): ProcessedPack {
   // Not retoned: the palette turns the rust pink and the burnt ones pale.
   return {
     source: {
@@ -37,7 +42,7 @@ function packOf(name: string, sheet: WreckSheet): ProcessedPack {
       wangSets: [],
       copyright:
         "Pixel Vehicles by MinZinn (CC BY 4.0, https://minzinn.itch.io/pixelvehicles), " +
-        "enlarged and rusted or burnt for this game",
+        change,
     },
   };
 }
@@ -54,6 +59,15 @@ function prefabsOf(pack: ProcessedPack, sheet: WreckSheet): Record<string, Prefa
 // The old car sheet's pack name: placed cars are known by it.
 export const PACK_CARS = packOf("props-cars", CAR_SHEET);
 export const CARS = prefabsOf(PACK_CARS, CAR_SHEET);
+
+/** The same cars as they came, before the rust. Like the wrecks they are for whole maps, not in the
+ * editor's prop collection. */
+export const PACK_CLEAN_CARS = packOf(
+  "props-cars-clean",
+  CLEAN_CAR_SHEET,
+  "enlarged and repainted for this game",
+);
+export const CLEAN_CARS = prefabsOf(PACK_CLEAN_CARS, CLEAN_CAR_SHEET);
 
 const WRECK_ART = Object.entries(WRECK_SHEETS).map(([name, sheet]) => ({
   sheet,

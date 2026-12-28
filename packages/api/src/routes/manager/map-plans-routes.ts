@@ -5,8 +5,9 @@ import { blankPlan, MAP_SIZE } from "@manytowns/wa-maps/src/plan/edit.ts";
 import { slugFor, townSlug, type MapPlan } from "@manytowns/wa-maps/src/plan/map-plan.ts";
 import { readMapPlan } from "@manytowns/wa-maps/src/plan/read-plan.ts";
 import { PROPS } from "@manytowns/wa-maps/packs/prop-prefabs.ts";
+import { IRONWORK, ROOFTOP } from "@manytowns/wa-maps/packs/city-fronts.ts";
 import { RUINED_SHOPS } from "@manytowns/wa-maps/packs/ruined-shops.ts";
-import { WRECKS } from "@manytowns/wa-maps/packs/wrecks.ts";
+import { CLEAN_CARS, WRECKS } from "@manytowns/wa-maps/packs/wrecks.ts";
 import type { PropPresentationTaxonomy } from "../../asset-registry/prop-taxonomy.ts";
 import type { ApiConfig } from "../../config.ts";
 import type { MapAnswers } from "../../game/maps.ts";
@@ -56,7 +57,7 @@ function staffActorId(request: FastifyRequest): string {
 }
 
 /** Everything the game can place, by the shelf the map editor shows it on, and the
- * wrecks and ruined shops, which only a whole map can have. */
+ * wrecks, ruined shops, clean cars and city pieces, which only a whole map can have. */
 export function shelvesOf(
   taxonomy: PropPresentationTaxonomy,
 ): { name: string; pieces: string[] }[] {
@@ -74,6 +75,9 @@ export function shelvesOf(
     ...shelves,
     { name: "Wrecks", pieces: Object.keys(WRECKS) },
     { name: "Ruined shops", pieces: Object.keys(RUINED_SHOPS) },
+    { name: "Cars", pieces: Object.keys(CLEAN_CARS) },
+    { name: "Ironwork", pieces: Object.keys(IRONWORK) },
+    { name: "On a flat roof", pieces: Object.keys(ROOFTOP) },
   ];
 }
 

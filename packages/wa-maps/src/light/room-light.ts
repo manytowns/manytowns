@@ -6,6 +6,8 @@
  * the shapes and names here (test/wa-room-light.test.ts).
  */
 import { FRONT_LIT_WINDOWS, FRONT_PREFABS } from "../../packs/brick-fronts.ts";
+import { CITY_FRONTS } from "../../packs/city-fronts.ts";
+import { LIT_SHOP_WINDOWS } from "../../packs/lit-shops.ts";
 import { RAISED_WINDOWS } from "../../packs/cabin-fronts.ts";
 import { PROPS } from "../../packs/prop-prefabs.ts";
 import type { LightBakeResult, LightMode, TmjTilesetLike } from "./bake.ts";
@@ -113,8 +115,11 @@ export interface RoomLight {
    * its kind, and how far right and up it is from the light's own cell.
    */
   tiles: [lit: number, unlit: number, kind: LightKind, right: number, up: number][];
-  /** Hand-placed lights by prefab name: reach in pixels, kind, unlit prefab. */
-  props: Record<string, [radius: number, kind: LightKind, unlit?: string]>;
+  /**
+   * Hand-placed lights by prefab name: reach in pixels, kind, unlit prefab, and where the light
+   * is, in tiles from the leftmost one, when it isn't in the middle.
+   */
+  props: Record<string, [radius: number, kind: LightKind, unlit?: string | null, across?: number]>;
   /** Cells of solid masonry, which lamplight does not reach: first, count. */
   solid: [first: number, count: number][];
 }
@@ -172,7 +177,24 @@ function drawnTiles(tilesets: readonly TmjTilesetLike[]): RoomLight["tiles"] {
       }
     }
   }
-  return tiles;
+  return [...tiles, ...shopTiles(byName)];
+}
+
+/** Shop windows go dark into another sheet. */
+function shopTiles(byName: ReadonlyMap<string, TmjTilesetLike>): RoomLight["tiles"] {
+  const city = byName.get(CITY_FRONTS);
+  if (!city) return [];
+  return LIT_SHOP_WINDOWS.flatMap(({ lit, dark }) => {
+    const sheet = byName.get(dark.pack);
+    if (!sheet) return [];
+    return Array.from({ length: lit.w * lit.h }, (_, i): RoomLight["tiles"][number] => {
+      const [right, down] = [i % lit.w, Math.floor(i / lit.w)];
+      const [col, row] = dark.tileAt(right, down);
+      const gid = city.firstgid + (lit.y + down) * city.columns + lit.x + right;
+      const unlit = sheet.firstgid + row * sheet.columns + col;
+      return [gid, unlit, "window", right, lit.h - 1 - down];
+    });
+  });
 }
 
 function runs(cells: readonly number[]): [number, number][] {
@@ -209,9 +231,10 @@ export function roomLightFor(
     props: Object.fromEntries(
       [...litProps()]
         .filter(([, source]) => counts(source))
-        .map(([name, { radius, kind }]) => {
+        .map(([name, { radius, kind, across }]) => {
           const pixels = Math.round(radius * TILE * reach);
           const unlit = twins[name];
+          if (across !== undefined) return [name, [pixels, kind, unlit ?? null, across]];
           return [name, unlit ? [pixels, kind, unlit] : [pixels, kind]];
         }),
     ),

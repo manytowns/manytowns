@@ -1,7 +1,7 @@
 /**
  * Pieces that are more than something put down on the ground: a building's whole
- * front drawn as one picture, a gate to walk under, and the marks that go over a
- * building (test/map-plan-fronts.test.ts).
+ * front drawn as one picture, a gate to walk under, and the marks and rooftop pieces
+ * that go over a building (test/map-plan-fronts.test.ts).
  */
 import { buildingShape } from "../../packs/building-footprint.ts";
 import { RUINED_SHOP_FRONTS } from "../../packs/ruined-shops.ts";
@@ -16,7 +16,7 @@ const frontOf = (prefab: string): Front | undefined => {
 };
 /** Drawn over whoever walks under it, with a post in each end tile. */
 const isFrame = (prefab: string): boolean => gamePieces().frames.includes(prefab);
-const MARK = /^(?:ROOF_(?:HOLE|PATCH)|IVY_WALL|WALL_(?:BREACH|CRACK)|WINDOW_BOARDED)/u;
+const MARK = /^(?:ROOFTOP_|ROOF_(?:HOLE|PATCH)|IVY_WALL|WALL_(?:BREACH|CRACK)|WINDOW_BOARDED)/u;
 
 /** The tiles of a front's door, or undefined for any other piece. */
 export function frontDoor({ prefab, x, y }: PlanPiece): PlanRect | undefined {

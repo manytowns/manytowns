@@ -6,6 +6,7 @@ import {
   MANSARD_FAMILIES,
   MANSARD_PACKS,
   MANSARD_SCAFFOLD,
+  FLAT_ROOF_FAMILIES,
   ROOF_FAMILIES,
   ROOF_RECIPES,
   SHOP_WINDOW,
@@ -19,6 +20,7 @@ import {
   shopWindows,
   type BandRef,
   type BandRow,
+  type BuildingRecord,
   type MansardCell,
   type MansardRow,
   type StorefrontFamily,
@@ -31,6 +33,15 @@ import {
   type FinishCell,
   type FinishWindow,
 } from "../../../packs/brick-fronts.ts";
+import { buildingIronwork, type IronCell } from "../../../packs/balconies.ts";
+import {
+  CITY_FRONTS,
+  cityPiece,
+  litShopWindow,
+  parapetOf,
+  type CityPiece,
+} from "../../../packs/city-fronts.ts";
+import { facadePrefab } from "../../../packs/prop-prefabs.ts";
 
 /** Tiled horizontal-flip flag — stampInto passes gids verbatim, so mirrored
  * right-edge tiles (quoins, pilasters) ride the standard TMJ flip bit, the
@@ -75,17 +86,26 @@ function finishArgs(options: {
   wallRows: number;
   floors: readonly WallFamily[];
   storefront?: StorefrontFamily;
+  shopLit?: boolean;
   door?: BrickDoor;
   windows?: readonly BrickWindow[];
 }): FinishArgs {
-  const { w, wallRows, floors, storefront, door, windows = [] } = options;
+  const { w, wallRows, floors, storefront, shopLit, door, windows = [] } = options;
   const at = door && { col: door.col, w: door.prefab.w, raised: door.raised === true };
   const floorRows = WALL_VICTORIAN.rowsPerFloor + 1;
   return {
     width: w,
     wallRows,
     wallFloors: floors.length,
-    ...(storefront ? { shop: { panes: shopWindows(w, at), dark: storefront.dark === true } } : {}),
+    ...(storefront
+      ? {
+          shop: {
+            panes: shopWindows(w, at),
+            dark: storefront.dark === true,
+            ...(shopLit ? { lit: true } : {}),
+          },
+        }
+      : {}),
     ...(at ? { door: at } : {}),
     windows: windows.map((window) => ({
       col: window.col,
@@ -107,6 +127,13 @@ function finishArgs(options: {
 
 /** Rows a chimney reaches from its foot up, that row included. */
 const CHIMNEY_ROWS = 3;
+
+const IRON_LAYERS: Record<IronCell["layer"], string> = {
+  balcony: "above-props-balcony",
+  railing: "above-props-railing",
+  posts: "above-props-posts",
+  foot: "structures",
+};
 
 const FINISH_LAYERS: Record<FinishCell["layer"], string> = {
   footing: "structures-detail",
@@ -135,10 +162,12 @@ function stampBrickFloors(
     /** Bottom-first. */
     floors: readonly WallFamily[];
     storefront?: StorefrontFamily;
+    /** Its windows are drawn by stampLitShop instead. */
+    shopLit?: boolean;
     door?: BrickDoor;
   },
 ): void {
-  const { w, floors, storefront, door } = options;
+  const { w, floors, storefront, shopLit, door } = options;
   const wall = WALL_VICTORIAN;
   let y = options.top;
   const cornerStones = (rowOffset: number) => {
@@ -171,7 +200,7 @@ function stampBrickFloors(
     }
   }
   if (!storefront) return;
-  const panes = shopWindows(w, door && { col: door.col, w: door.prefab.w });
+  const panes = shopLit ? [] : shopWindows(w, door && { col: door.col, w: door.prefab.w });
   for (let dr = 0; dr < STOREFRONT_ROWS; dr++, y++) {
     const rowOffset = storefront.topRow + dr;
     for (let cx = 0; cx < w; cx++) {
@@ -233,6 +262,67 @@ export function withBandedBuildings<TBase extends Ctor<RoomBuilderCore & WithPre
       this.stampPrefab(door.sign, x + door.col, yBase - up, { anchorRow: yBase });
     }
 
+    /** Stamp one tile of the modern street's sheet. */
+    stampCityTile(layer: string, x: number, y: number, name: CityPiece, col = 0, row = 0): void {
+      const piece = cityPiece(name);
+      const gid = this.tileAt(CITY_FRONTS, piece.y + row, piece.x + col);
+      this.stampInto(this.layer(layer), x, y, gid, false);
+    }
+
+    /** A shopfront's windows with the lights on. */
+    stampLitShop(
+      x: number,
+      yBase: number,
+      w: number,
+      storefront: StorefrontFamily,
+      door: BrickDoor | undefined,
+    ): void {
+      for (const pane of shopWindows(w, door && { col: door.col, w: door.prefab.w })) {
+        const name = litShopWindow(storefront.id, pane.w, storefront.dark === true);
+        const layer = pane.w === 1 ? "structures-trim" : "structures-detail";
+        for (let row = 0; row < STOREFRONT_ROWS; row++) {
+          for (let col = 0; col < pane.w; col++) {
+            const y = yBase - STOREFRONT_ROWS + 1 + row;
+            this.stampCityTile(`${layer}@${yBase}`, x + pane.col + col, y, name, col, row);
+          }
+        }
+      }
+    }
+
+    /** The balconies, galleries and fire escape of a brick building. */
+    stampIronwork(record: BuildingRecord): void {
+      for (const { row, cells } of buildingIronwork(record)) {
+        if (row >= this.height) {
+          throw new Error(`stampIronwork: row ${row} under a balcony is off the map`);
+        }
+        const feet = cells.filter(({ layer }) => layer === "foot");
+        const above = new Map(
+          cells.filter(({ layer }) => layer !== "foot").map(({ x, y }) => [`${x},${y}`, { x, y }]),
+        );
+        this.placeExtent({
+          label: `ironwork@(${record.x},${row})`,
+          anchorRow: row,
+          extent: [
+            ...[...above.values()].map((c) => ({ ...c, band: "above" as const })),
+            ...feet.map(({ x, y }) => ({ x, y, band: "below" as const })),
+          ],
+          footprint: feet.map(({ x, y }) => ({ x, y })),
+        });
+        for (const { layer, x, y, piece, col, row: down } of cells) {
+          const at = `${IRON_LAYERS[layer]}@${row}`;
+          if ("city" in piece) {
+            this.stampCityTile(at, x, y, piece.city, col, down);
+            continue;
+          }
+          const art = facadePrefab(piece.prefab);
+          if (art?.w !== 3) throw new Error(`stampIronwork: no railing "${piece.prefab}"`);
+          const gid = this.tileAt(art.pack, art.y + down, art.x + col);
+          this.stampInto(this.layer(at), x, y, gid, false);
+        }
+        for (const { x, y } of feet) this.collideRect(x, y, 1, 1);
+      }
+    }
+
     stampBandedBuilding(
       x: number,
       yBase: number,
@@ -251,6 +341,7 @@ export function withBandedBuildings<TBase extends Ctor<RoomBuilderCore & WithPre
         floors: { family: string }[];
         /** Storefront family id — adds a 3-row ground band. */
         storefront?: string;
+        shopLit?: boolean;
         door?: BrickDoor;
         windows?: BrickWindow[];
       },
@@ -258,8 +349,13 @@ export function withBandedBuildings<TBase extends Ctor<RoomBuilderCore & WithPre
       const recipe = ROOF_RECIPES.find((r) => r.id === options.roofRecipe);
       if (!recipe)
         throw new Error(`stampBandedBuilding: unknown roof recipe "${options.roofRecipe}"`);
-      const roofFamily = ROOF_FAMILIES.find((f) => f.id === options.roofFamily);
-      if (!roofFamily)
+      const flatFamily = recipe.flat
+        ? FLAT_ROOF_FAMILIES.find((f) => f.id === options.roofFamily)
+        : undefined;
+      const roofFamily = recipe.flat
+        ? undefined
+        : ROOF_FAMILIES.find((f) => f.id === options.roofFamily);
+      if (!roofFamily && !flatFamily)
         throw new Error(`stampBandedBuilding: unknown roof family "${options.roofFamily}"`);
       if (options.floors.length < 1) {
         throw new Error("stampBandedBuilding: at least one wall floor is required");
@@ -359,14 +455,26 @@ export function withBandedBuildings<TBase extends Ctor<RoomBuilderCore & WithPre
 
       const roofScaffold = this.layer(`above-props@${yBase}`);
       const roofDetail =
-        roofFamily.colOffset > 0 ? this.layer(`above-props-detail@${yBase}`) : undefined;
+        flatFamily || roofFamily!.colOffset > 0 ? this.layer(`above-props-detail@${yBase}`) : undefined;
       const field = this.layer(`structures@${yBase}`);
       const detail = this.layer(`structures-detail@${yBase}`);
 
       // ── roof: scaffold + family recolor stacked (TMX idiom). Drawing only
       // the offset family leaves transparent notches at the apex (v5 verify
       // finding) — the scaffold underlay is load-bearing.
+      const topFam = floorFams[floors - 1]!;
+      const drawFlatRow = (row: BandRow, y: number) => {
+        expandRow(row).forEach((ref, cx) => {
+          // Its first or last few tiles have a crack or a patch, so they come seldom.
+          const { w: kinds } = cityPiece(flatFamily!.piece);
+          const kind = (cx * 7 + y * 3) % kinds;
+          this.stampCityTile(`above-props@${yBase}`, x + cx, y, flatFamily!.piece, kind);
+          const edge = parapetOf(topFam.id);
+          this.stampCityTile(`above-props-detail@${yBase}`, x + cx, y, edge, ref![0], ref![1]);
+        });
+      };
       const drawRoofRow = (row: BandRow, y: number) => {
+        if (flatFamily) return drawFlatRow(row, y);
         expandRow(row).forEach((ref, cx) => {
           if (!ref) return;
           this.stampInto(roofScaffold, x + cx, y, gidOf(roofEntry, ref), true);
@@ -375,7 +483,7 @@ export function withBandedBuildings<TBase extends Ctor<RoomBuilderCore & WithPre
               roofDetail,
               x + cx,
               y,
-              gidOf(roofEntry, ref, roofFamily.colOffset),
+              gidOf(roofEntry, ref, roofFamily!.colOffset),
               false,
             );
           }
@@ -391,7 +499,6 @@ export function withBandedBuildings<TBase extends Ctor<RoomBuilderCore & WithPre
       // ── walls, top-down: cornice row, then the shared brick stack.
       // The cornice row's corner cells carry their stones baked in, because the
       // strip already takes the one overlay layer there.
-      const topFam = floorFams[floors - 1]!;
       for (let cx = 0; cx < w; cx++) {
         const edge = edgeOf(cx, w);
         const cell = topFam.baked === undefined ? undefined : brick(topFam, edge, PLAIN_ROW);
@@ -414,28 +521,37 @@ export function withBandedBuildings<TBase extends Ctor<RoomBuilderCore & WithPre
           const under = layer === "field";
           this.stampInto(under ? field : detail, x + cx, y, flip ? flipH(gid) : gid, under);
         },
-        { w, top: wallTop + 1, floors: floorFams, storefront, door: options.door },
+        {
+          w,
+          top: wallTop + 1,
+          floors: floorFams,
+          storefront,
+          shopLit: options.shopLit,
+          door: options.door,
+        },
       );
+      if (storefront && options.shopLit) this.stampLitShop(x, yBase, w, storefront, options.door);
       this.collideRect(x, wallTop, w, wallRows);
       const chimney = chimneySpot(recipe, w);
-      const chimneyRow = wallRows + chimney.up;
+      const chimneyRow = wallRows + (chimney?.up ?? 0);
       this.stampBrickFinish(
         x,
         yBase,
         {
           ...finishArgs({ ...options, w, wallRows, floors: floorFams, storefront }),
           // At the map's top edge there is no sky for it to stand in.
-          ...(yBase - chimneyRow - (recipe.chimney.peak ? CHIMNEY_ROWS : CHIMNEY_ROWS - 1) >= 0
+          ...(chimney &&
+          yBase - chimneyRow - (chimney.peak ? CHIMNEY_ROWS : CHIMNEY_ROWS - 1) >= 0
             ? {
                 chimney: {
                   color: topFam.chimney,
-                  peak: recipe.chimney.peak,
+                  peak: chimney.peak,
                   col: chimney.col,
                   up: chimneyRow,
                 },
               }
             : {}),
-          ...(recipe.dormers
+          ...(recipe.dormers && roofFamily
             ? { dormers: { style: roofFamily.dormers, size: recipe.dormers, up: wallRows } }
             : {}),
         },
@@ -490,6 +606,7 @@ export function withBandedBuildings<TBase extends Ctor<RoomBuilderCore & WithPre
         /** Wall floors, BOTTOM-FIRST, as in stampBandedBuilding. */
         floors: { family: string }[];
         storefront?: string;
+        shopLit?: boolean;
         door?: BrickDoor;
         windows?: BrickWindow[];
       },
@@ -643,8 +760,16 @@ export function withBandedBuildings<TBase extends Ctor<RoomBuilderCore & WithPre
           const under = layer === "field";
           this.stampInto(under ? field : detail, x + cx, y, flip ? flipH(gid) : gid, under);
         },
-        { w, top: wallTop, floors: floorFams, storefront, door: options.door },
+        {
+          w,
+          top: wallTop,
+          floors: floorFams,
+          storefront,
+          shopLit: options.shopLit,
+          door: options.door,
+        },
       );
+      if (storefront && options.shopLit) this.stampLitShop(x, yBase, w, storefront, options.door);
       this.collideRect(x, wallTop, w, wallRows);
       this.stampBrickFinish(
         x,

@@ -69,7 +69,10 @@ export interface RoofRecipe {
   dormers?: "BIG" | "SMALL";
   /** The roof row the chimney's foot is in, and whether it straddles a ridge
    * there: then the foot comes a little way down the front slope. */
-  chimney: { row: "ridge" | "plateau" | "course"; peak: boolean };
+  chimney: { row: "ridge" | "plateau" | "course"; peak: boolean } | null;
+  /** A flat roof behind a raised edge in the brick of the top floor: `rows` are that edge's, on
+   * its piece of the sheet, and the roof's own family (FLAT_ROOF_FAMILIES) is laid inside it. */
+  flat?: true;
 }
 
 /** A roof's rows in map tiles, top first. The cap and the lip lie over the rows
@@ -81,17 +84,22 @@ export function roofBodyRows(recipe: RoofRecipe, width: number): BandRow[] {
 }
 
 /** Where the chimney of a brick building stands: its column, and how many rows
- * up from the roof's lowest row. */
-export function chimneySpot(recipe: RoofRecipe, width: number): { col: number; up: number } {
+ * up from the roof's lowest row. A flat roof has none of its own: what stands on it is put there by hand. */
+export function chimneySpot(
+  recipe: RoofRecipe,
+  width: number,
+): { col: number; up: number; peak: boolean } | null {
+  const { chimney } = recipe;
+  if (!chimney) return null;
   const body = roofBodyRows(recipe, width);
-  const row = body.findIndex((r) => r.role === recipe.chimney.row);
+  const row = body.findIndex((r) => r.role === chimney.row);
   const col =
     recipe.maxWidth !== undefined
       ? Math.floor(width / 2)
       : recipe.rows.some((r) => r.role === "lip")
         ? width - 2
         : width - 3;
-  return { col, up: body.length - 1 - row };
+  return { col, up: body.length - 1 - row, peak: chimney.peak };
 }
 
 /**
@@ -452,6 +460,33 @@ export const ROOF_SIDE_GABLE: RoofRecipe = {
   ],
 };
 
+/** A flat roof with a raised edge all round: the usual roof of a brick block in a town. */
+export const ROOF_FLAT: RoofRecipe = {
+  id: "flat",
+  name: "Flat, Raised Edge",
+  pack: "city-fronts",
+  minWidth: 4,
+  chimney: null,
+  flat: true,
+  rows: [0, 1, 2].map((row) => ({
+    role: "plateau",
+    left: [[0, row]],
+    rep: [1, row],
+    right: [[2, row]],
+  })),
+};
+
+/** What lies on a flat roof. */
+export const FLAT_ROOF_FAMILIES = [
+  { id: "flat-tar", name: "Tar", piece: "DECK_TAR" },
+  { id: "flat-gravel", name: "Gravel", piece: "DECK_GRAVEL" },
+  { id: "flat-clay", name: "Clay Tiles", piece: "DECK_CLAY" },
+] as const;
+
+/** The roofs a recipe can have. */
+export const roofFamiliesOf = (recipeId: string): readonly { id: string; name: string }[] =>
+  recipeId === ROOF_FLAT.id ? FLAT_ROOF_FAMILIES : ROOF_FAMILIES;
+
 export const ROOF_RECIPES: readonly RoofRecipe[] = [
   ROOF_PYRAMID_HIP,
   ROOF_LONG_RIDGE,
@@ -460,6 +495,7 @@ export const ROOF_RECIPES: readonly RoofRecipe[] = [
   ROOF_SIDE_GABLE,
   { ...ROOF_SIDE_GABLE, id: "side-gable-dormers", name: "Side Gable, Dormers", dormers: "SMALL" },
   ROOF_FLAT_TOP_HIP,
+  ROOF_FLAT,
 ];
 
 /**
@@ -467,7 +503,8 @@ export const ROOF_RECIPES: readonly RoofRecipe[] = [
  * every toggleable family id, namespaced by kind. The DB stores per-world
  * toggles keyed by these ids and validates against this list at write time —
  * the catalog itself lives here in code, mirroring the manifest-reconcile
- * precedent (no seed-SQL drift).
+ * precedent (no seed-SQL drift). Flat roofs are left out: only maps drawn on
+ * the Maps page have them, and those don't ask these toggles.
  */
 export function buildingMaterialFamilyIds(): string[] {
   return [
@@ -636,6 +673,16 @@ export interface BuildingRecord {
    * known (the manager on write, the stamp on build).
    */
   windows?: { prefab: string };
+  /** The shopfront's windows have the lights on inside. Without it they stay dark. */
+  shopLit?: boolean;
+  /**
+   * Iron balconies, on brick only. `floor` 1 is the first over the street, and `col` and `w` say
+   * which part of the front it runs along. `posts` makes it a gallery two tiles deep, on posts
+   * that stand on the ground. `railing` names a picture the game brings (GamePieces.railings).
+   */
+  balconies?: { floor: number; col: number; w: number; posts?: boolean; railing?: string }[];
+  /** An iron fire escape down the front from its column `col`, FIRE_ESCAPE_WIDTH wide, on brick only. */
+  fireEscape?: { col: number };
 }
 
 /** Min footprint by kind — the stamp width floors (pyramid 4, mansard 7).
@@ -649,6 +696,45 @@ export function minBuildingWidth(kind: BuildingRecord["kind"], roofRecipe?: stri
   if (kind === "timber") return timberRecipe(roofRecipe)?.minWidth ?? 4;
   const recipe = ROOF_RECIPES.find((r) => r.id === roofRecipe);
   return recipe?.minWidth ?? 4;
+}
+
+/** Storeys that have the street below them: those a balcony can be on. */
+export const upperFloors = ({ floors, storefront }: BuildingRecord): number =>
+  floors.length - (storefront ? 0 : 1);
+export const FIRE_ESCAPE_WIDTH = 3;
+
+/** Why a brick record's balconies or fire escape cannot be built, or null. The names of railings
+ * are left to whoever knows the game's. */
+function validateIronwork(record: BuildingRecord): string | null {
+  const { balconies = [], fireEscape } = record;
+  if (!Array.isArray(balconies)) return "balconies must be a list";
+  if (!balconies.length && !fireEscape) return null;
+  if (record.kind === "timber") return "balconies and fire escapes go on brick buildings";
+  const floors = upperFloors(record);
+  if (floors < 1) return "a balcony or a fire escape needs a floor above the street";
+  for (const [i, { floor, col, w, posts, railing }] of balconies.entries()) {
+    if (![floor, col, w].every(Number.isInteger)) return "a balcony is in whole tiles";
+    if (floor < 1 || floor > floors) return `there is no upper floor ${floor} for a balcony`;
+    if (w < 2) return "a balcony is at least 2 tiles wide";
+    if (col < 0 || col + w > record.width) return "a balcony is wider than its front";
+    if (posts !== undefined && typeof posts !== "boolean") return "posts is yes or no";
+    if (railing !== undefined && !/^[A-Z][A-Z0-9_]{0,63}$/u.test(String(railing))) {
+      return "a balcony's railing must name a prefab";
+    }
+    const meets = balconies.some(
+      (other, j) => j < i && other.floor === floor && other.col < col + w && col < other.col + other.w,
+    );
+    if (meets) return "two balconies of one floor lie over each other";
+  }
+  if (!fireEscape) return null;
+  const { col } = fireEscape;
+  if (!Number.isInteger(col) || col < 0 || col + FIRE_ESCAPE_WIDTH > record.width) {
+    return `a fire escape needs ${FIRE_ESCAPE_WIDTH} tiles of its front`;
+  }
+  if (balconies.some((one) => one.col < col + FIRE_ESCAPE_WIDTH && col < one.col + one.w)) {
+    return "a balcony is in the way of the fire escape";
+  }
+  return null;
 }
 
 /** The timber half of validateBuildingRecord. */
@@ -710,7 +796,7 @@ export function validateBuildingRecord(
       return `recipe "${recipe.id}" supports width ${recipe.minWidth}-${recipe.maxWidth}`;
     }
     if (recipe.experimental) return `recipe "${recipe.id}" is not placeable`;
-    if (!ROOF_FAMILIES.some((f) => f.id === record.roofFamily)) {
+    if (!roofFamiliesOf(recipe.id).some((f) => f.id === record.roofFamily)) {
       return `unknown roof family "${record.roofFamily}"`;
     }
   } else if (!MANSARD_FAMILIES.some((f) => f.id === record.roofFamily)) {
@@ -722,6 +808,11 @@ export function validateBuildingRecord(
     if (!walls.some((f) => f.id === floor.family)) {
       return `unknown wall family "${floor.family}"`;
     }
+  }
+  const iron = validateIronwork(record);
+  if (iron) return iron;
+  if (record.shopLit !== undefined && typeof record.shopLit !== "boolean") {
+    return "shopLit is yes or no";
   }
   if (record.storefront && !STOREFRONT_FAMILIES.some((s) => s.id === record.storefront)) {
     return `unknown storefront family "${record.storefront}"`;

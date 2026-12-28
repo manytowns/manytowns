@@ -57,6 +57,17 @@ export function wayHome(link: HTMLAnchorElement): void {
   link.textContent = "Go back to your own world";
 }
 
+/**
+ * Nobody can be heard or seen in this world, so what turns a microphone or camera on is gone
+ * (style.css), and so is what changes or blocks a voice.
+ */
+export function withoutVoice(): void {
+  document.body.classList.add("voiceless");
+}
+export const hasVoice = (): boolean => !document.body.classList.contains("voiceless");
+/** The button of every room's script that says how loud a player speaks (chat-panel-script.ts). */
+export const LOUDNESS_BUTTON = "manytowns-voice";
+
 /** The song the player hears, with thanks to whoever made it. */
 export function showSong(thanks: string | undefined): void {
   $("song").hidden = !thanks;

@@ -18,6 +18,7 @@ import { REPO_ROOT } from "@manytowns/wa-maps/src/env.ts";
 import { gameFolder, type GameProps } from "@manytowns/wa-maps/src/game-props.ts";
 import { uploadToMapStorage, type BuildTarget } from "./build-map.ts";
 import {
+  ENGINE_SHEETS_FOLDER,
   GAME_SHEETS_FOLDER,
   readSheetsList,
   SHARED_SHEETS_FOLDER,
@@ -101,15 +102,47 @@ export async function installGameSheets(
   return (await installSheetsOf(target, game, GAME_SHEETS_FOLDER, fetchImpl)) || under;
 }
 
-async function installSheetsOf(
+const installSheetsOf = (
   target: BuildTarget,
   game: string,
   into: string,
   fetchImpl: typeof fetch,
+): Promise<boolean> =>
+  installNewer(target, join(REPO_ROOT, gameFolder(game), "map-sheets"), into, fetchImpl);
+
+/**
+ * Puts the engine's finished sheets in the map storage of a site that never had a release: as they
+ * are on a new site, and beside the ones it started with when an update brought others. Says
+ * whether they had to be.
+ */
+export async function installEngineSheets(
+  target: BuildTarget,
+  folder: string,
+  fetchImpl: typeof fetch = fetch,
 ): Promise<boolean> {
-  const folder = join(REPO_ROOT, gameFolder(game), "map-sheets");
+  const first = await readSheetsList(target, SHARED_SHEETS_FOLDER, fetchImpl).catch(() => null);
+  if (!first) {
+    await installSharedSheets(target, folder, fetchImpl);
+    return true;
+  }
+  const newer = await readSheetsList(target, ENGINE_SHEETS_FOLDER, fetchImpl).catch(() => null);
+  if (!newer && first.version === (await versionIn(folder)).version) return false;
+  return installNewer(target, folder, ENGINE_SHEETS_FOLDER, fetchImpl);
+}
+
+async function versionIn(folder: string): Promise<{ list: Buffer; version: string }> {
   const list = await readFile(join(folder, SHARED_SHEETS_LIST));
-  const { version } = JSON.parse(list.toString("utf8")) as { version: string };
+  return { list, version: (JSON.parse(list.toString("utf8")) as { version: string }).version };
+}
+
+/** Puts these sheets in a folder of their version, unless the list in `into` names it already. */
+async function installNewer(
+  target: BuildTarget,
+  folder: string,
+  into: string,
+  fetchImpl: typeof fetch,
+): Promise<boolean> {
+  const { list, version } = await versionIn(folder);
   const there = await readSheetsList(target, into, fetchImpl).catch(() => null);
   if (there?.version === version) return false;
   await installSharedSheets(target, folder, fetchImpl, sheetsFolderOf(into, version));

@@ -15,6 +15,7 @@ import {
   rectTiles,
   SIDE_GATE_HEIGHT,
   type FencePlan,
+  type MarkingPlan,
   type GroundPlan,
   type MapPlan,
   type PlanArea,
@@ -22,7 +23,7 @@ import {
   type PlanPoint,
   type PlanRect,
 } from "./map-plan.ts";
-import { BARE, type Overlay } from "./overlays.ts";
+import { BARE, canTouch, MARKINGS, type Overlay } from "./overlays.ts";
 import { PIECES } from "./pieces.ts";
 
 export const MAP_SIZE = { min: 20, max: 200 } as const;
@@ -188,7 +189,7 @@ function cheapestJoin(
 
 /**
  * Lay a track or a paving over these corners, or take it up again where there is no
- * name. Two kinds have no tile to meet on, so the one laid last clears a tile's
+ * name. Two kinds (but for the two asphalts) have no tile to meet on, so the one laid last clears a tile's
  * width of bare ground beside it.
  */
 export function layOverlay(
@@ -214,7 +215,7 @@ export function layOverlay(
     for (const { x, y } of inside) {
       for (let vy = Math.max(0, y - 1); vy <= Math.min(plan.height, y + 1); vy++) {
         for (let vx = Math.max(0, x - 1); vx <= Math.min(plan.width, x + 1); vx++) {
-          if (names[vy]![vx] !== name) put(vx, vy, "");
+          if (!canTouch(names[vy]![vx]!, name)) put(vx, vy, "");
         }
       }
     }
@@ -528,20 +529,29 @@ function gateInRun(plan: MapPlan, at: PlanPoint, open: boolean): MapPlan | null 
 // ---- fences ----
 
 /** Raise a straight line of fence, joining any of its kind it runs on from. */
-export function raiseFence(plan: MapPlan, a: PlanPoint, b: PlanPoint, kind: string): MapPlan {
-  const fences = plan.fences ?? [];
+export const raiseFence = (plan: MapPlan, a: PlanPoint, b: PlanPoint, kind: string): MapPlan => ({
+  ...plan,
+  fences: withLine(plan.fences ?? [], a, b, kind),
+});
+
+function withLine<T extends FencePlan | MarkingPlan>(
+  lines: readonly T[],
+  a: PlanPoint,
+  b: PlanPoint,
+  kind: string,
+): (T | (PlanRect & { kind: string }))[] {
   const across = Math.abs(b.x - a.x) >= Math.abs(b.y - a.y);
-  const alike = (f: FencePlan) => f.kind === kind && (across ? f.h === 1 : f.w === 1);
+  const alike = (f: T) => f.kind === kind && (across ? f.h === 1 : f.w === 1);
   const joined = across
     ? join(
-        fences.filter(alike).map((f) => ({ line: f.y, from: f.x, to: f.x + f.w })),
+        lines.filter(alike).map((f) => ({ line: f.y, from: f.x, to: f.x + f.w })),
         { line: a.y, from: Math.min(a.x, b.x), to: Math.max(a.x, b.x) + 1 },
-      ).map((s): FencePlan => ({ x: s.from, y: s.line, w: s.to - s.from, h: 1, kind }))
+      ).map((s) => ({ x: s.from, y: s.line, w: s.to - s.from, h: 1, kind }))
     : join(
-        fences.filter(alike).map((f) => ({ line: f.x, from: f.y, to: f.y + f.h })),
+        lines.filter(alike).map((f) => ({ line: f.x, from: f.y, to: f.y + f.h })),
         { line: a.x, from: Math.min(a.y, b.y), to: Math.max(a.y, b.y) + 1 },
-      ).map((s): FencePlan => ({ x: s.line, y: s.from, w: 1, h: s.to - s.from, kind }));
-  return { ...plan, fences: [...fences.filter((f) => !alike(f)), ...joined] };
+      ).map((s) => ({ x: s.line, y: s.from, w: 1, h: s.to - s.from, kind }));
+  return [...lines.filter((f) => !alike(f)), ...joined];
 }
 
 /** Leave this tile out of every fence that crosses it, or null if none does. */
@@ -568,6 +578,19 @@ export function openFence(plan: MapPlan, at: PlanPoint): MapPlan | null {
   };
 }
 
+// ---- road markings ----
+
+/** Paint a line, or fill the rectangle between two tiles with a crosswalk. */
+export function paintMarking(plan: MapPlan, a: PlanPoint, b: PlanPoint, kind: string): MapPlan {
+  const markings = plan.markings ?? [];
+  if (MARKINGS.find(({ id }) => id === kind)!.line) {
+    return { ...plan, markings: withLine(markings, a, b, kind) };
+  }
+  const [x, y] = [Math.min(a.x, b.x), Math.min(a.y, b.y)];
+  const box = { x, y, w: Math.abs(a.x - b.x) + 1, h: Math.abs(a.y - b.y) + 1 };
+  return { ...plan, markings: [...markings, { ...box, kind }] };
+}
+
 // ---- picking things up ----
 
 export type Picked =
@@ -584,7 +607,8 @@ export type Picked =
         | "side"
         | "gate"
         | "sideGate"
-        | "fence";
+        | "fence"
+        | "marking";
       index: number;
     }
   | { kind: "spawn"; index: number };
@@ -636,6 +660,9 @@ export function pickAt(plan: MapPlan, at: PlanPoint): Picked[] {
   plan.closed?.forEach((rect, i) => {
     if (overlap(spot, rect)) add("closed", i, -3);
   });
+  plan.markings?.forEach((marking, i) => {
+    if (overlap(spot, marking)) add("marking", i, -3.5 + i / (4 * plan.markings!.length));
+  });
   plan.pictures?.forEach((laid, i) => {
     if (overlap(spot, laid)) add("picture", i, -4 + i / plan.pictures!.length);
   });
@@ -678,6 +705,8 @@ export function boxOf(plan: MapPlan, { kind, index }: Picked): PlanRect | null {
     }
     case "fence":
       return plan.fences?.[index] ?? null;
+    case "marking":
+      return plan.markings?.[index] ?? null;
   }
 }
 
@@ -745,6 +774,22 @@ function belongings(plan: MapPlan, house: House): ReadonlySet<PlanArea | PlanPie
     (piece) => piece.anchor === base && overlap(pieceBox(piece), box),
   );
   return new Set([...ways, ...spots, ...hung]);
+}
+
+/** Build a building another way. What stands on its roof goes up or down with it. */
+export function changeBuilding(plan: MapPlan, index: number, next: BuildingRecord): MapPlan {
+  const was = plan.buildings[index]!;
+  const { roof } = buildingShape(was);
+  const top = (record: BuildingRecord) => Math.min(...buildingShape(record).roof.map(([, y]) => y));
+  const dy = top(next) - top(was);
+  const base = was.y + was.depth - 1;
+  const isOnRoof = ({ x, y, over, anchor }: PlanPiece) =>
+    over === true && anchor === base && roof.some(([col, row]) => col === x && row === y);
+  return {
+    ...plan,
+    buildings: swap(plan.buildings, index, () => next),
+    pieces: dy ? plan.pieces.map((one) => (isOnRoof(one) ? { ...one, y: one.y + dy } : one)) : plan.pieces,
+  };
 }
 
 /** What stands on a piece, or hangs from it, and goes where it goes. */
@@ -816,6 +861,8 @@ export function removePicked(plan: MapPlan, { kind, index }: Picked): MapPlan {
       return { ...plan, wall: { ...wall, sideGates: without(wall.sideGates ?? [], index) } };
     case "fence":
       return { ...plan, fences: without(plan.fences ?? [], index) };
+    case "marking":
+      return { ...plan, markings: without(plan.markings ?? [], index) };
     case "gate":
       return { ...plan, wall: { ...wall, gates: without(wall.gates, index) } };
     case "run": {
@@ -929,6 +976,8 @@ export function movePicked(
       };
     case "fence":
       return { ...plan, fences: swap(plan.fences ?? [], index, shift) };
+    case "marking":
+      return { ...plan, markings: swap(plan.markings ?? [], index, shift) };
     case "gate":
       return {
         ...plan,

@@ -35,7 +35,7 @@ function read(path: string, schema: string): Record<string, unknown> {
 
 const isThere = (path: string): boolean => existsSync(join(REPO_ROOT, path));
 
-const NAMED: readonly string[] = ["lights", "unlit", "fronts"];
+const NAMED: readonly string[] = ["lights", "unlit", "fronts", "railings"];
 const LISTED: readonly string[] = ["flicker", "doors", "frames"];
 
 /** Only the names of its parts are checked here. What they say of each prop is up to its maker. */

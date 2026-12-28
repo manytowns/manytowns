@@ -1,5 +1,8 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { afterAll, beforeAll, expect, it, vi } from "vitest";
 import { schema } from "@manytowns/db";
+import { REPO_ROOT } from "@manytowns/wa-maps/src/env.ts";
 import { firstStart, type FirstStart } from "../src/first-start/first-start.ts";
 import { STARTER_TOWN_SLUG, starterTownPlan } from "../src/map-templates/starter-town.ts";
 import type { NpcRuntimeIdentityAdmin } from "../src/routes/manager/npc-runtimes.ts";
@@ -26,10 +29,12 @@ const authentik = {
   createNpcIdentity,
   listUsers: async () => [],
 } as unknown as NpcRuntimeIdentityAdmin;
+const pictures = join(REPO_ROOT, "assets/map-sheets");
+const list = readFileSync(join(pictures, "sheets.json"), "utf8");
 /** A map store that has the shared pictures and no release. */
 const fetchImpl = (async (url: URL | string) =>
   String(url).endsWith("/sheets.json")
-    ? Response.json({ version: "0123456789abcdef", sheets: [] })
+    ? new Response(list)
     : new Response(null, { status: 404 })) as typeof fetch;
 
 it("makes the town and somebody in it, and only once", async () => {
@@ -42,7 +47,7 @@ it("makes the town and somebody in it, and only once", async () => {
       plan: starterTownPlan(),
       greeter: { name: "Robin", x: 28, y: 19, lines: ["Hello.", "Welcome."] },
     },
-    pictures: "nowhere",
+    pictures,
     say: (line) => said.push(line),
     build,
     authentik,

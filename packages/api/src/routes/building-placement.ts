@@ -177,7 +177,7 @@ function constructorOptions(enabled: ReadonlySet<string>) {
     maxFloors: STUDIO_MAX_UPPER_FLOORS + 1,
     kinds: {
       banded: {
-        recipes: ROOF_RECIPES.filter((r) => !r.experimental).map((r) => ({
+        recipes: ROOF_RECIPES.filter((r) => !r.experimental && !r.flat).map((r) => ({
           id: r.id,
           name: r.name,
           minWidth: r.minWidth,

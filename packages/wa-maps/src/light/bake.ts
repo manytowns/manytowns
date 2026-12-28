@@ -217,7 +217,7 @@ export function bakeLight(
   const lights: LightPoint[] = [];
   const seenLight = new Set<string>();
   const addLight = (source: LightSource, px: number, py: number) => {
-    const x = px + TILE / 2;
+    const x = px + TILE / 2 + (source.across ?? 0) * TILE;
     const y = py + TILE / 2 + source.drop * TILE;
     const key = `${Math.round(x)},${Math.round(y)}`;
     if (seenLight.has(key)) return;
