@@ -16,7 +16,10 @@ export type GameId =
   | "chess"
   | "checkers"
   | "four-in-a-row"
-  | "mancala";
+  | "mancala"
+  | "backgammon"
+  | "dominoes"
+  | "hearts-game";
 export type Rules = Record<string, number | boolean>;
 
 /** Fixed when the table starts, and shown to everybody before they sit down. */
@@ -59,6 +62,8 @@ export interface GameKind {
   /** Whether local currency can be played for. */
   forCurrency: boolean;
   mostComputers: number;
+  /** Computer players it starts with, unless somebody picks another number. */
+  usualComputers?: number;
   /** Always against the house: for fun, or for currency where the house has some. */
   isAgainstHouse?: true;
   /** Nobody can play it well or badly. */
@@ -150,6 +155,40 @@ export const GAMES: readonly GameKind[] = [
         label: "You can double down and split pairs",
         usual: true,
         said: (on) => (on ? "" : "no doubling or splitting"),
+      },
+    ],
+  },
+  {
+    // The suit is called "hearts" already.
+    id: "hearts-game",
+    group: "Cards",
+    title: "Hearts",
+    about: "3-5 players",
+    chips: false,
+    forCurrency: true,
+    mostComputers: 3,
+    // It takes three, and is best with four.
+    usualComputers: 3,
+    rules: [
+      {
+        key: "goal",
+        label: "Play until somebody has",
+        about: "The fewest points win.",
+        of: [25, 50, 100],
+        usual: 50,
+        said: (goal) => `until somebody has ${goal} points`,
+      },
+      {
+        key: "pass",
+        label: "Pass three cards before most hands",
+        usual: true,
+        said: (on) => (on ? "" : "no cards are passed"),
+      },
+      {
+        key: "moon",
+        label: "Taking every point gives them to the others",
+        usual: true,
+        said: (on) => (on ? "" : "taking every point is just bad luck"),
       },
     ],
   },
@@ -291,6 +330,50 @@ export const GAMES: readonly GameKind[] = [
         said: (stones) => (stones === 4 ? "" : `${stones} stones in each pit`),
       },
       TAKE_BACK,
+    ],
+  },
+  {
+    id: "backgammon",
+    group: "Board games",
+    title: "Backgammon",
+    about: "2 players",
+    chips: false,
+    forCurrency: false,
+    mostComputers: 1,
+    rules: [
+      {
+        key: "pieces",
+        label: "Pieces each",
+        about: "With three, a game takes a few minutes.",
+        of: [3, 15],
+        usual: 15,
+        said: (pieces) => (pieces === 15 ? "" : `${pieces} pieces each`),
+      },
+    ],
+  },
+  {
+    id: "dominoes",
+    group: "Board games",
+    title: "Dominoes",
+    about: "2-4 players",
+    chips: false,
+    forCurrency: true,
+    mostComputers: 3,
+    rules: [
+      {
+        key: "goal",
+        label: "Play to",
+        of: [25, 50, 100],
+        usual: 50,
+        said: (goal) => `first to ${goal}`,
+      },
+      {
+        key: "draw",
+        label: "If nothing fits",
+        names: ["Pass", "Draw tiles"],
+        usual: true,
+        said: (on) => (on ? "" : "no drawing"),
+      },
     ],
   },
 ];
