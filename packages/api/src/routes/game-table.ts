@@ -19,6 +19,7 @@ import { saveHouse, type TablePlace } from "../game-tables/house.ts";
 import { createLiveTables, type TablePlayer } from "../game-tables/live-tables.ts";
 import { TableError, type TableAction } from "../game-tables/table-game.ts";
 import { TABLE_LOOK } from "../table-look.ts";
+import { BAR_GAMES_CSS } from "./bar-games-css.ts";
 import { gameScreenHtml } from "./game-screen.ts";
 import { BACKGAMMON_CSS } from "./table-css-backgammon.ts";
 import { POINTS_CSS } from "./table-css-points.ts";
@@ -91,7 +92,7 @@ export function registerGameTableRoutes(
   const page = gameScreenHtml(config.playUrl, {
     title: "Game table",
     module: "rp-game-table",
-    css: `${TABLE_CSS}${POINTS_CSS}${BACKGAMMON_CSS}`,
+    css: `${TABLE_CSS}${POINTS_CSS}${BACKGAMMON_CSS}${BAR_GAMES_CSS}`,
     body: `${TABLE_BODY}<script>window.BEND=${words};window.TABLE_LOOK=${inScript(TABLE_LOOK)}</script>`,
   });
   app.get("/chat/game-table", async (_request, reply) =>

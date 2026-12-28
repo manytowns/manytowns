@@ -3,6 +3,7 @@
  * has won. The engine keeps the cards and works out who owes what. It never moves anything itself.
  * All of it is pretend: nothing here is meant for real money.
  */
+import type { Might } from "../chat/rp-arm-wrestling-rules.ts";
 import type { BendWords, GameId } from "../chat/rp-table-games.ts";
 
 /** Somebody who played. In a disguise or as an NPC, `characterId` is who the others saw. */
@@ -101,6 +102,12 @@ export interface TableRules {
    * Default: nobody is told.
    */
   over?(result: TableResult): Promise<void>;
+  /**
+   * How strong a character's arm is and how long it lasts, each from 0 to 3, for arm wrestling. Asked
+   * as they sit down, and everybody at the table sees it. One point more wins about 6 games in 10, so
+   * it helps without deciding. Null, or no answer at all: 0 and 0, like everybody else.
+   */
+  arm?(playerId: string): Promise<Might | null>;
   /** A tournament is over. Its matches went through `over` as well. Default: nobody is told. */
   tournament?(result: TournamentResult): Promise<void>;
   /** A skill that swaps a card or throws a die again, for a price. */

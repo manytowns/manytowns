@@ -13,6 +13,8 @@ export type GameId =
   | "farkle"
   | "liars-dice"
   | "crown-and-anchor"
+  | "darts"
+  | "arm-wrestling"
   | "roulette"
   | "slots"
   | "raffle"
@@ -313,6 +315,30 @@ export const GAMES: readonly GameKind[] = [
     ],
   },
   {
+    id: "darts",
+    group: "At the bar",
+    title: "Darts",
+    about: "2-5 players",
+    chips: false,
+    forCurrency: true,
+    mostComputers: 3,
+    rules: [
+      {
+        key: "from",
+        label: "Count down from",
+        of: [101, 301, 501],
+        usual: 301,
+        said: (from) => `from ${from}`,
+      },
+      {
+        key: "double",
+        label: "The last dart has to be a double",
+        usual: false,
+        said: (on) => (on ? "finish on a double" : ""),
+      },
+    ],
+  },
+  {
     id: "roulette",
     group: "Luck",
     title: "Roulette",
@@ -340,6 +366,24 @@ export const GAMES: readonly GameKind[] = [
         of: [0, 1, 2],
         usual: 1,
         said: (zeros) => ["no zero", "one zero", "two zeros"][Number(zeros)]!,
+      },
+    ],
+  },
+  {
+    id: "arm-wrestling",
+    group: "At the bar",
+    title: "Arm wrestling",
+    about: "2 players",
+    chips: false,
+    forCurrency: true,
+    mostComputers: 1,
+    rules: [
+      {
+        key: "pins",
+        label: "Wins needed",
+        of: [1, 2, 3],
+        usual: 2,
+        said: (pins) => (pins === 1 ? "one try" : `first to win ${pins}`),
       },
     ],
   },

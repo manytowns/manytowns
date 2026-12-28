@@ -1,5 +1,6 @@
 /** What a game needs to be played at a live table (live-tables.ts). */
 
+import type { Might } from "../chat/rp-arm-wrestling-rules.ts";
 import type { Debt, GameView, StackView, TableLine } from "../chat/rp-game-table.ts";
 import type { Setup } from "../chat/rp-table-games.ts";
 import { Refusal } from "../game/town.ts";
@@ -15,6 +16,8 @@ export interface TablePerson {
   name: string;
   /** Address of their picture. */
   face: string | null;
+  /** How strong their arm is, as they sit down to a game that asks for it. */
+  might?: Might;
 }
 
 export type TableAction = { do: string } & Record<string, unknown>;
@@ -29,6 +32,8 @@ export interface TableGame<State = unknown> {
   turnMs: number;
   /** Played for chips, which can stand for currency; else each game has one winner. */
   chips: boolean;
+  /** Strength counts, so the game is asked how strong somebody is as they sit down. */
+  asksMight?: true;
   /**
    * Everybody plays against the house, or somebody can. `house` below is then the most it can still
    * lose: for a table without currency there is no end to it.

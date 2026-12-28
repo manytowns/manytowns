@@ -80,6 +80,7 @@ enough to begin with.
 | `board-chess`, `board-checkers`                     | The board, 8 squares by 8, with the light square at the top left.                                 |
 | `board-four-in-a-row`                               | 7 holes wide by 6 high.                                                                           |
 | `board-mancala`                                     | 8 wide by 3 high: a store at each end, and two rows of six pits between them.                     |
+| `board-darts`                                       | As wide as high, with the 20 at the top. See below.                                               |
 | `board-backgammon`                                  | 14 wide by 12 high: six points, the bar, six points, and the place for pieces that are off.       |
 | `piece-chess-white-king` and so on                  | `white` or `black`, and `pawn`, `knight`, `bishop`, `rook`, `queen` or `king`.                    |
 | `piece-checkers-white`, `piece-checkers-white-king` | `white` or `red`.                                                                                 |
@@ -94,6 +95,8 @@ The rank and the suit stay in the corner of every card, so that any deck can be 
 card's face quiet. The two sides of a board game have to be told apart without their color.
 The backgammon board is turned a quarter on a phone held upright, so writing on it would lie on its side.
 
+On a dartboard 242 wide, the rings end 5.5, 13, 54, 64, 90 and 100 from the middle, and the numbers go around them.
+
 `theme.json` can give the suits, the symbols and the games other names, and say that the pictures are pixel art:
 
 ```json
@@ -106,7 +109,7 @@ The backgammon board is turned a quarter on a phone held upright, so writing on 
 ```
 
 The games are `draw-poker`, `holdem`, `twenty-one`, `hearts-game`, `farkle`, `liars-dice`, `crown-and-anchor`,
-`roulette`, `slots`, `raffle`, `chess`, `checkers`, `four-in-a-row`, `mancala`, `backgammon`, `dominoes`, `werewolf` and
+`roulette`, `slots`, `raffle`, `chess`, `checkers`, `four-in-a-row`, `mancala`, `backgammon`, `dominoes`, `darts`, `arm-wrestling`, `werewolf` and
 `tarot`. `hearts`
 alone is the suit. Suits and symbols are written small, as in "king of roses".
 

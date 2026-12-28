@@ -5,6 +5,7 @@
  * sends moves; the cards and the turn are kept there (game-tables/). After a move it
  * tells the other screens in the room to look again.
  */
+import { armHow, armSeen, drawArms, isSameBout, type ArmView } from "./rp-arm-wrestling.ts";
 import {
   askToGiveUp,
   boardChanged,
@@ -16,6 +17,7 @@ import {
   type BoardView,
 } from "./rp-board-game.ts";
 import { anchorHow, drawAnchor, type AnchorView } from "./rp-crown-and-anchor.ts";
+import { dartsClock, dartsHow, drawDarts, type DartsView } from "./rp-darts.ts";
 import {
   drawFarkle,
   drawScores,
@@ -150,6 +152,8 @@ export type GameView =
   | RouletteView
   | SlotsView
   | RaffleView
+  | DartsView
+  | ArmView
   | PointsView
   | WerewolfView
   | TarotView;
@@ -211,6 +215,8 @@ export interface SecretTalk {
 
 export const STAKES_TEXT_MAX = 60;
 const POLL_MS = 5_000;
+/** In arm wrestling somebody tires while nobody presses anything. */
+const ARM_POLL_MS = 1_000;
 /** At night in werewolf, for everybody alike: a line from another wolf shouldn't take long. */
 const NIGHT_POLL_MS = 2_000;
 /** Time to read the cards before the next hand can be dealt over them. */
@@ -710,6 +716,14 @@ function drawGame(table: Table): [felt: HTMLElement, top: HTMLElement[], more: H
     holdDeal(felt);
     return [felt, [], [...stands, drawHow(anchorHow(rules))]];
   }
+  if (game.kind === "darts") {
+    const felt = drawDarts(game, { mode, stakes, rules }, note, page);
+    return [felt, [], [...stands, drawHow(dartsHow(rules, stakes))]];
+  }
+  if (game.kind === "arm-wrestling") {
+    const felt = drawArms(game, { mode, stakes, rules }, note, { ...page, push: sendPush });
+    return [felt, [], [...stands, drawHow(armHow(rules, stakes))]];
+  }
   if (game.kind === "tarot") {
     const cards = { press: page.press, again };
     const felt = drawTarot(game, table.id, note, cards);
@@ -1083,11 +1097,18 @@ function tick(): void {
   else if (game.kind === "twenty-one") twentyOneClock(game, left);
   else if (game.kind === "liars-dice") liarsClock(game, left);
   else if (game.kind === "crown-and-anchor" || game.kind === "roulette") bankClock(game, left);
+  else if (game.kind === "darts") dartsClock(game, left);
+  else if (game.kind === "arm-wrestling") return;
   else if (isPoints(game)) pointsClock(game, left);
   else if (game.kind === "werewolf") werewolfClock(left);
   // Nobody needs a clock ticking over a chess board until it is nearly out.
   else if (left <= 60) clock.textContent = `${left} seconds left`;
 }
+
+const isOneWinner = (
+  game: GameView | undefined,
+): game is FarkleView | LiarsView | DartsView | ArmView =>
+  game !== undefined && ["farkle", "liars-dice", "darts", "arm-wrestling"].includes(game.kind);
 
 /** Somebody the reader would leave behind. Nobody minds leaving the computer. */
 const isStillThere = ({ computer, left }: { computer: boolean; left: boolean }): boolean =>
@@ -1138,6 +1159,12 @@ function show(next: GameTableView): boolean {
   if (slip && !slip.closed) slip = is?.slip ?? next.last ?? slip;
   // The table closed under somebody who sat at it: show how it ended.
   if (before?.me && !is && next.last && isWorthShowing(next.last)) slip = next.last;
+  const isPulling =
+    before?.kind === "arm-wrestling" &&
+    after?.kind === "arm-wrestling" &&
+    was?.id === is?.id &&
+    slip === null &&
+    isSameBout(before, after);
   const same =
     view !== undefined &&
     was?.id === is?.id &&
@@ -1149,6 +1176,12 @@ function show(next: GameTableView): boolean {
     ((is !== null && page === null) || roundIt(view) === roundIt(next));
   view = next;
   turnEndsAt = is && is.turnLeftMs !== null ? Date.now() + is.turnLeftMs : null;
+  if (isPulling) {
+    // Whatever moves there is moved without drawing it anew.
+    armSeen(after);
+    document.getElementById("watching")?.replaceWith(drawWatching(is!));
+    return true;
+  }
   const draws = !same || document.body.dataset.state !== "ok";
   if (draws) redraw(render);
   else if (is) document.getElementById("watching")?.replaceWith(drawWatching(is));
@@ -1272,6 +1305,26 @@ async function send(move: Record<string, unknown>, path = "move"): Promise<void>
   }
 }
 
+/** What the reader's hand does in arm wrestling, and the last of it that was sent. */
+let isPushing = false;
+let isSendingPush = false;
+
+/**
+ * One at a time, in order: letting go is never lost because the push was still on its way. It is
+ * always sent, because a new round and running out of breath end a push without a word from here.
+ */
+async function sendPush(isOn: boolean): Promise<void> {
+  isPushing = isOn;
+  if (isSendingPush) return;
+  isSendingPush = true;
+  let sent: boolean;
+  do {
+    sent = isPushing;
+    await send({ do: "push", on: sent });
+  } while (sent !== isPushing);
+  isSendingPush = false;
+}
+
 async function startTable(): Promise<void> {
   const typed = (id: string) => (document.getElementById(id) as HTMLInputElement | null)?.value;
   const what = whatToSend(chosen, typed("words") ?? "", typed("each") ?? "");
@@ -1310,8 +1363,7 @@ if (typeof document !== "undefined" && document.getElementById("game")) {
   byId("leave").addEventListener("click", () => {
     const game = view?.table?.view;
     const isIn =
-      ((game?.kind === "farkle" || game?.kind === "liars-dice" || (game && isPoints(game))) &&
-        game.me?.isPlaying === true) ||
+      ((isOneWinner(game) || (game && isPoints(game))) && game.me?.isPlaying === true) ||
       (game?.kind === "twenty-one" && isInRound(game));
     const isRunning =
       game?.kind === "raffle" && game.me?.isHost && game.phase === "open" && game.tickets > 0;
@@ -1325,6 +1377,10 @@ if (typeof document !== "undefined" && document.getElementById("game")) {
   });
   void load();
   setInterval(() => void load(), POLL_MS);
+  setInterval(() => {
+    const game = view?.table?.view;
+    if (game?.kind === "arm-wrestling" && game.isOn && !document.hidden) void load();
+  }, ARM_POLL_MS);
   setInterval(() => {
     if (isNight(view?.table?.view)) void load();
   }, NIGHT_POLL_MS);

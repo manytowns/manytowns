@@ -34,6 +34,10 @@ const ICONS: Record<GameId, string> = {
     '<rect x="8" y="3" width="16" height="26" rx="2"/><circle cx="16" cy="16" r="3.500"/><path d="M16 8.500v1.500M16 22v1.500M10.800 16h.700M20.500 16h.700M12.500 12.500l.500.500M19 19l.500.500M19.500 12.500l-.500.500M13 19l-.500.500"/>',
   "crown-and-anchor":
     '<path d="M4 14V5l4.500 4L12 4l3.500 5L20 5v9z"/><path d="M22 17v11M18.500 20h7M15 23c1 4 4 5.500 7 5.500s6-1.500 7-5.500"/><circle cx="22" cy="15" r="2"/>',
+  darts:
+    '<circle cx="14" cy="18" r="11"/><circle cx="14" cy="18" r="6"/><circle class="full" cx="14" cy="18" r="2"/><path d="M14 18L25 7M22 6l1 4 4 1 3-4-4-1-1-4z"/>',
+  "arm-wrestling":
+    '<path d="M3 28h26M6 27l9-14M26 27l-9-14"/><rect class="over" x="11" y="5" width="10" height="10" rx="3"/><path d="M14 9h7M14 12h7"/>',
   roulette:
     '<circle cx="16" cy="16" r="12.500"/><circle cx="16" cy="16" r="6.500"/><path d="M16 3.500v6M16 22.500v6M3.500 16h6M22.500 16h6"/><circle class="full" cx="21.500" cy="8.500" r="2"/>',
   slots:

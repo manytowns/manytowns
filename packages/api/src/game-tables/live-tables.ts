@@ -34,6 +34,7 @@ import type { ApiConfig } from "../config.ts";
 import type { GameParts } from "../game/game.ts";
 import { getCatalog } from "../lpc-catalog.ts";
 import { characterAvatarUrl, readyMadeFaces } from "../woka.ts";
+import { armWrestling } from "./arm-wrestling.ts";
 import { backgammon } from "./backgammon.ts";
 import { boardGame } from "./board-game.ts";
 import type { BoardRules } from "./board-rules.ts";
@@ -41,6 +42,7 @@ import { checkers } from "./checkers.ts";
 import { chess } from "./chess.ts";
 import { houseName, isComputer } from "./computers.ts";
 import { crownAndAnchor } from "./crown-and-anchor.ts";
+import { darts } from "./darts.ts";
 import { dominoes } from "./dominoes.ts";
 import { drawPoker, holdem } from "./draw-poker.ts";
 import { farkle } from "./farkle.ts";
@@ -76,6 +78,8 @@ export const TABLE_GAMES: Record<string, TableGame> = {
   farkle: farkle as TableGame,
   "liars-dice": liarsDice as TableGame,
   "crown-and-anchor": crownAndAnchor as TableGame,
+  darts: darts as TableGame,
+  "arm-wrestling": armWrestling as TableGame,
   roulette: roulette as TableGame,
   slots: slots as TableGame,
   raffle: raffle as TableGame,
@@ -651,11 +655,17 @@ export function createLiveTables(
    * Who sits down: whoever the world sees. A disguise is somebody else at the table too,
    * so putting one on or taking it off never carries a hand from one name to the other.
    */
-  async function personFor(player: TablePlayer, sits: boolean): Promise<TablePerson> {
+  async function personFor(
+    player: TablePlayer,
+    sits: boolean,
+    game?: string,
+  ): Promise<TablePerson> {
     const shown = await loadShownCharacter(db, player.id);
     if (!shown) throw new TableError("Pick a character first.");
     const face = sits ? await faceOf(player, shown.id) : null;
-    return { id: shown.id, name: nameOf(shown), face };
+    const asksMight = sits && game !== undefined && TABLE_GAMES[game]!.asksMight;
+    const might = asksMight ? ((await rules.arm?.(player.id)) ?? undefined) : undefined;
+    return { id: shown.id, name: nameOf(shown), face, ...(might ? { might } : {}) };
   }
 
   return {
@@ -712,7 +722,7 @@ export function createLiveTables(
       if (await openTable(place)) throw new TableError("Somebody just started a table here.");
       const setup = underHouse(await houseAt(db, place), town, gameKind(game)!, stakes, picked);
       const [person, purse] = await Promise.all([
-        personFor(player, true),
+        personFor(player, true, game),
         stakes.kind === "currency" ? readPurse(player.id) : Infinity,
       ]);
       await db.transaction(async (tx) => {
@@ -742,7 +752,7 @@ export function createLiveTables(
     async act(player: TablePlayer, place: TablePlace, tableId: string, action: TableAction) {
       const table = await openTable(place);
       if (!table || table.id !== tableId) throw new TableError("That table has closed.");
-      const person = await personFor(player, action.do === "sit");
+      const person = await personFor(player, action.do === "sit", table.game);
       const pays = action.do === "sit" || TABLE_GAMES[table.game]!.pays.includes(action.do);
       const purse = pays && table.stakes === "currency" ? await readPurse(player.id) : Infinity;
       const house = TABLE_GAMES[table.game]!.house ? await houseFor(table.stakes) : 0;

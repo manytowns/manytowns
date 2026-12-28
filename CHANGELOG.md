@@ -6,6 +6,17 @@ What changed for people who play or run a game, newest first.
 
 ### Added
 
+- **Darts at the tables**, for two to five, from 101, 301 or 501. Point at the board, press and hold for power, and let go
+  to throw. The aim loops around that point. On a phone, where and how long you press is the throw. "Just throw" needs no
+  timing.
+- **Arm wrestling at the tables**, for two. Holding the button pushes and costs breath, letting go braces and gets it
+  back. A tired arm is a weak one, and both can see how tired the other is. A tap works like holding, for people who
+  can't hold a button down.
+- Both can be played with others or against the computer, for fun, for something you name or for local currency.
+- A game can make some arms stronger or let them last longer, by what it knows of a character: `arm` in its `tables`
+  gives each player a `strength` and a `stamina` from 0 to 3. The other player sees them. Without it all arms are the
+  same.
+- The look of a game can bring a dartboard, `board-darts`, and other names for the two games.
 - **Werewolf at the tables**, for 5 to 12 people. The table runs it: it deals the roles, keeps the time and counts the
   votes, so that nobody has to sit out. Nothing on a screen gives away who does something at night. Two wolves can
   write to each other then. Their lines are kept as whispers are, and can be reported in the same way. Voice stays on
@@ -52,7 +63,7 @@ What changed for people who play or run a game, newest first.
 
 ### Changed
 
-- **What a game must change**: one with its own copy of `infra/authentik/blueprints/app-forward-auth.yaml` adds
+- **To update:** a game with its own copy of `infra/authentik/blueprints/app-forward-auth.yaml` adds
   `whisper` and `stack` to the line for `/chat/game-table`. Without them two wolves can't write to each other, and staff
   can't set the tarot cards.
 - Nothing else has to change. A game without a list of games gets tarot at every table. Without
