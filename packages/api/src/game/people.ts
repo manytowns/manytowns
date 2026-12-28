@@ -32,6 +32,17 @@ export interface LookGuide {
   defaultTint?: string | null;
   /** Skin that fits. Anything else may be picked, and is marked. Missing: all of it fits. */
   allowedTints?: string[];
+  /** Nothing but `allowedTints` may be picked. */
+  onlyAllowedTints?: boolean;
+  /**
+   * Which parts fit, by their kind, such as "head", "hair", "build" or a kind of the game's own.
+   * Somebody is shown only those, and nothing else of that kind can be saved. Kinds that aren't
+   * named are as for anybody.
+   */
+  fits?: Record<
+    string,
+    { parts: readonly string[]; /** They start with the first. */ isNeeded?: boolean }
+  >;
   paletteClass?: string | null;
   /** Marks on the body the player may show. */
   markerBody?: string | null;

@@ -95,6 +95,7 @@ export function avatarManifestIdentityFromCatalogItem(
     variants: [...item.variants],
     matchBodyColor: item.matchBodyColor,
     forcesShareAlike: item.forcesShareAlike,
+    ...(item.isOwn ? { isOwn: true as const } : {}),
   };
 }
 
@@ -141,7 +142,7 @@ export function seedAvatarRegistryRecord(
   manifest: AvatarManifestIdentity,
   mode: AvatarActivationMode,
 ): AvatarRegistryRecord {
-  const baseline = mode === "baseline";
+  const baseline = mode === "baseline" || manifest.isOwn === true;
   return {
     manifestKey: manifest.manifestKey,
     assetType: AVATAR_ASSET_TYPE,

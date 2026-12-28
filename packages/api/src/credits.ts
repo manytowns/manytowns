@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import type { PackCatalogEntry } from "@manytowns/wa-maps/packs/catalog/schema.ts";
 import { shippedAttributionEntries } from "@manytowns/wa-maps/src/attribution.ts";
 import type { EventRules } from "./game/events.ts";
+import { getCatalog } from "./lpc-catalog.ts";
 
 export const escape = (text: string) =>
   text.replace(/[&<>"]/gu, (mark) => `&#${mark.charCodeAt(0)};`);
@@ -105,6 +106,24 @@ ${songs.length > named.length ? "<p>The other songs are old records, in the publ
 export const softwareNotices = (playUrl = ""): string =>
   `<p>${link(`${playUrl.replace(/\/+$/u, "")}/third-party-notices.txt`, "Notices of the software in this game")}</p>`;
 
+/** Who drew the game's own character parts. A license the page has no address for is named only. */
+function ownPartCredits(): string {
+  const { credits = [] } = getCatalog();
+  if (credits.length === 0) return "";
+  const terms = (license: string) => {
+    const known = Object.entries(LICENSES).find(
+      ([, [name]]) => plainName(name) === plainName(license),
+    );
+    return known ? link(known[1][1], known[1][0]) : escape(license);
+  };
+  const lines = credits.map(
+    ({ authors, licenses, urls }) =>
+      `<li>${link(urls[0]!, authors.join(", "))} (${licenses.map(terms).join(" or ")})</li>`,
+  );
+  return `<h2>Character parts of this game's own</h2><ul>${lines.join("")}</ul>`;
+}
+const plainName = (license: string) => license.replace(/[ +-]/gu, "");
+
 type GameCredits = NonNullable<EventRules["credits"]>;
 
 function gameCredits({ entries }: GameCredits): string {
@@ -122,4 +141,4 @@ export const creditsHtml = (
 <p>From the Liberated Pixel Cup (LPC) and its artists. We changed colors, cut pieces out and joined
 them. Each set's page names everybody who drew for it.</p>
 <ul>${mapLines()}</ul>
-${REST}${gameCredits(game)}${radioCredits(songs)}`;
+${REST}${ownPartCredits()}${gameCredits(game)}${radioCredits(songs)}`;

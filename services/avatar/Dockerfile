@@ -5,6 +5,7 @@ WORKDIR /app
 COPY services/avatar/requirements.txt /app/requirements.txt
 RUN pip install --no-cache-dir -r /app/requirements.txt
 COPY packages/avatar-media/tools/lpc2woka.py /app/lpc2woka.py
+COPY packages/avatar-media/tools/game_parts.py /app/game_parts.py
 COPY packages/avatar-media/tools/process-undead-pack.py /app/process-undead-pack.py
 COPY packages/avatar-media/generated/lpc-catalog.json /app/lpc-catalog.json
 COPY services/avatar/server.py /app/server.py

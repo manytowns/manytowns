@@ -14,7 +14,7 @@ import { activeBanForPlayer, recordRoomAccess } from "./player-management/modera
 import { roomStoragePathFromUrl } from "./registry/room-path.ts";
 import { createEmitSigningAuthority } from "./routes/chat.ts";
 import { wordFor } from "./town-word.ts";
-import { characterWokaTexture, hasWheelchair } from "./woka.ts";
+import { characterWokaTexture, figureMarks } from "./woka.ts";
 
 export interface NpcPresence {
   name: string;
@@ -153,7 +153,7 @@ export function createNpcStageService(
                 avatarCacheSigningKey: config.avatarInternalToken,
               },
               avatarVersion,
-              hasWheelchair(appearance),
+              figureMarks(appearance),
             ),
           ],
           roomUrl,

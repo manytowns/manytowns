@@ -9,7 +9,7 @@ import { loadAvatarRegistryRecords } from "../asset-registry/repository.ts";
 import type { ApiConfig } from "../config.ts";
 import type { GameParts } from "../game/game.ts";
 import type { Entry } from "../game/rooms.ts";
-import { characterWokaTexture, hasWheelchair, type WokaUrls } from "../woka.ts";
+import { characterWokaTexture, figureMarks, type WokaUrls } from "../woka.ts";
 import { busyIn } from "../busy.ts";
 import { loadPlayedCharacter, loadShownCharacter } from "../character-selection.ts";
 import { createDoorService, hasDoorPass, PRIVATE_ROOM_TAG } from "../doors.ts";
@@ -329,7 +329,7 @@ export function registerAdminApiRoutes(
           selectedCharacter.id,
           wokaUrls,
           avatarVersion,
-          hasWheelchair(appearance),
+          figureMarks(appearance),
         ),
       ];
 

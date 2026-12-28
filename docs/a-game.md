@@ -54,6 +54,11 @@ Give the engine the words, not only the facts: it doesn't know what your things 
 has contests, for example, `contests` in `town.ts` tells the engine who is in one, and `says` is what
 others in the room read over their names. How a contest goes is up to your game.
 
+## Characters
+
+People choose a look from the library's parts. A game can add heads, skins, builds and more of its own, and say
+which fit whom: [art.md](art.md#character-parts-of-a-games-own).
+
 ## The setting
 
 Several worlds can be played in one setting, each run by somebody else. `site` in your `Game` can say which

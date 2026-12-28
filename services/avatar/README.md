@@ -49,6 +49,12 @@ The current Compose healthcheck runs it every 30 seconds with a five-second
 timeout. Monitor that cost as the cache grows; split the exhaustive audit from
 the frequent readiness probe before volume scale can approach that timeout.
 
+## A game's own parts
+
+`GAME_CHARACTERS_ROOT` is the game's `characters` folder, mounted to read only. With it, the game's parts,
+skins and builds are drawn beside the library's, and `/readyz` names a sheet that is missing. A figure that
+wears one is drawn again when that part changes. Without it nothing is different.
+
 ## Local tests
 
 The compositor and LPC provenance tests use the same pinned Pillow version as

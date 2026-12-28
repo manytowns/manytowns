@@ -19,7 +19,7 @@ import { registerPrivacyNotice } from "./accounts/privacy-notice.ts";
 import { setAccountLink, setFootNote } from "./routes/_layout.ts";
 import { NO_GAME, type Engine, type Game, type GameParts } from "./game/game.ts";
 import { mapAnswers } from "./game/maps.ts";
-import { getCatalog } from "./lpc-catalog.ts";
+import { getCatalog, useGameCharacters } from "./lpc-catalog.ts";
 import { registerAdminApiRoutes } from "./routes/admin-api.ts";
 import { registerAvatarInternalRoutes } from "./routes/avatar-internal.ts";
 import { registerMeRoutes } from "./routes/me.ts";
@@ -102,6 +102,7 @@ function withItsProps({ name, props }: Game, parts: GameParts): GameParts {
 
 export function buildApp(deps: AppDeps) {
   const { config, db, game = NO_GAME } = deps;
+  useGameCharacters(game.characterParts);
   const { manifest: worldPropManifest, taxonomy: worldPropTaxonomy } = propListsOf(deps, game);
   // ONE resolver for the whole app so the staff Releases page and the player
   // News feed share a single cache — and therefore a single outbound call per

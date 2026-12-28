@@ -12,6 +12,9 @@ import type {
   StoredAvatarLayers,
 } from "./types.ts";
 
+/** What anybody has on. Of anything else, no other part is like the one that isn't there. */
+const WORN_BY_ALL = new Set(["clothes", "legs", "shoes", "hair"]);
+
 const lexical = (left: string, right: string): number => (left < right ? -1 : left > right ? 1 : 0);
 
 export function resolveAvatarLayerColor(
@@ -146,9 +149,13 @@ function candidateLists(
       });
     }
 
-    const fallbacks = publicFallbacks
+    const { overlay: wanted, slot } = request;
+    // Nobody gets a stranger's head for one of a game's own that this world doesn't have now.
+    const hasStandIn = (wanted && !wanted.catalogItem.isOwn) || WORN_BY_ALL.has(slot);
+    const fallbacks = (hasStandIn ? publicFallbacks : [])
       .filter(
         (overlay) =>
+          !overlay.catalogItem.isOwn &&
           overlay.manifestKey !== request.selection.stem &&
           overlay.catalogItem.typeName === request.slot,
       )

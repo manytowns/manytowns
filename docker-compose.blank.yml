@@ -33,6 +33,11 @@ services:
     environment:
       # No computer enemies: their figures aren't in the art scripts/get-character-parts.sh fetches.
       AVATAR_MARKER_BODIES: "false"
+      # Character parts of the game's own, if it has any (docs/art.md).
+      GAME_CHARACTERS_ROOT: /game/characters
+    volumes:
+      # The whole folder, because Docker would make a characters folder in a game that has none.
+      - ./games/${GAME:?run setup.sh in the game's folder}:/game:ro
 
   npc-supervisor:
     environment:

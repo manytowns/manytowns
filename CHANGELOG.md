@@ -2,6 +2,25 @@
 
 What changed for people who play or run a game, newest first.
 
+## [Unreleased] (follows 0.1.7)
+
+### Added
+
+- **Character parts of a game's own.** A game can bring heads, crests, tails, clothes and other parts, in kinds of
+  its own too, with its own skin colors, and builds that are taller, shorter or broader. A part needs only a
+  walking sheet. Somebody has to approve each one before players get it, as with props. See "Character parts
+  of a game's own" in `docs/art.md`. A game without any has nothing to change, and its characters look as before.
+- A game can say which parts fit whom, with `fits` and `onlyAllowedTints` in a character's `lookGuide`. They are shown
+  only those, start with what they need, and the server takes nothing else.
+- To use them, a game with a compose file of its own instead of `docker-compose.blank.yml` adds
+  `GAME_CHARACTERS_ROOT` and its folder to the `avatar` service. `docs/art.md` has the two lines.
+- The credits page names who drew a game's own parts.
+
+### Changed
+
+- Parts under CC BY-SA 3.0 and CC BY-SA 4.0 can be on one figure. The figure then has the license 4.0.
+- No table of the engine's changed.
+
 ## [0.1.7] - 2026-12-27
 
 ### Added

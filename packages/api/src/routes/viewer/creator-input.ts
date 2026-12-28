@@ -24,7 +24,8 @@ import {
   type GeneratedAppearanceSlot,
 } from "../../appearance-generator.ts";
 import type { CharacterAppearanceValues } from "../../player-management/appearance.ts";
-import { EXTRA_TINTS, normalizeFrameType } from "./appearance-values.ts";
+import { normalizeFrameType } from "./appearance-values.ts";
+import { fitted, isOffered, offeredTints, tintInstead } from "./creator-fit.ts";
 
 export interface CreatorItemPreviewQuery {
   stem?: string;
@@ -43,21 +44,6 @@ export interface ValidatedItemPreviewInput {
 }
 
 export class AppearanceInputError extends Error {}
-
-const CATALOG_SKIN_TINTS = new Set(
-  Object.values(getCatalog().items)
-    .filter((item) => item.typeName === "body")
-    .flatMap((item) => item.variants),
-);
-
-function acceptedSkinTint(value: string, lookGuide?: LookGuide): boolean {
-  if (!CATALOG_SKIN_TINTS.has(value)) return false;
-  return (
-    EXTRA_TINTS.includes(value) ||
-    lookGuide?.defaultTint === value ||
-    (lookGuide?.allowedTints ?? []).includes(value)
-  );
-}
 
 export function creatorSelectionPolicy(
   overlays: Record<string, AvatarAssetOverlay>,
@@ -112,7 +98,8 @@ export interface MaterializeGeneratedAppearanceInput {
 
 function generatedSkinTint(lookGuide?: LookGuide): string {
   if (!lookGuide?.allowedTints) return "amber";
-  const allowedTints = lookGuide.allowedTints.filter((tint) => CATALOG_SKIN_TINTS.has(tint));
+  const offered = offeredTints(lookGuide);
+  const allowedTints = lookGuide.allowedTints.filter((tint) => offered.includes(tint));
   const defaultTint = lookGuide.defaultTint ?? null;
   if (defaultTint && allowedTints.includes(defaultTint)) return defaultTint;
   if (allowedTints.length > 0) return allowedTints[0]!;
@@ -139,7 +126,10 @@ export function materializeGeneratedAppearance(
       paletteClass: input.lookGuide?.paletteClass ?? "wasteland_grime",
       markerBody: input.lookGuide?.markerBody ?? null,
     },
-    selectable: selectableCatalogProjection(overlays, selectionPolicy),
+    selectable: selectableCatalogProjection(overlays, {
+      isSelectable: (stem, item) =>
+        selectionPolicy.isSelectable(stem, item) && isOffered(stem, item, input.lookGuide),
+    }),
   });
   const normalized = appearanceInputFromForm(
     {
@@ -182,13 +172,17 @@ export function appearanceInputFromForm(
   body: Record<string, unknown>,
   lookGuide: LookGuide | undefined,
   policy?: AvatarLayerSelectionPolicy,
+  /** What can be picked for a kind they need, where `policy` doesn't say. */
+  isSelectable: AvatarLayerSelectionPolicy["isSelectable"] = policy?.isSelectable ?? (() => true),
 ) {
   const s = (value: unknown) => (typeof value === "string" ? value : "");
   const requestedFrame = s(body.bodyType);
   const bodyType = requestedFrame ? normalizeFrameType(requestedFrame) : "male";
   if (!bodyType) throw new AppearanceInputError("Unsupported frame");
   const requestedSkinTint = s(body.skinTint);
-  const skinTint = acceptedSkinTint(requestedSkinTint, lookGuide) ? requestedSkinTint : "amber";
+  const skinTint = offeredTints(lookGuide).includes(requestedSkinTint)
+    ? requestedSkinTint
+    : tintInstead(lookGuide);
 
   // Collect raw (stem,color) selections from EITHER the JSON `layers` map (the
   // SPA) OR the legacy *_stem/*_color urlencoded fields (the current form).
@@ -235,13 +229,16 @@ export function appearanceInputFromForm(
 
   // The security boundary: every stem is validated against the catalog and its
   // category is derived from the item, never trusted from the client.
-  const layers = validateAppearanceLayers(
+  const asked = validateAppearanceLayers(
     raw,
     bodyType,
     skinTint,
     policy,
     appearancePredicateTags(bodyBase),
   );
+  const { layers } = fitted({ bodyType, bodyBase, skinTint, layers: asked }, lookGuide, {
+    isSelectable,
+  });
 
   const matchesPhysrep = !lookGuide?.allowedTints || lookGuide.allowedTints.includes(skinTint);
   const markerBody =
@@ -264,7 +261,9 @@ export function validatedItemPreviewInput(
   if (!item || !item.supportedBodyTypes.includes(bodyType)) return null;
   if (policy && !policy.isSelectable(stem, item)) return null;
 
-  const skinTint = acceptedSkinTint(query.skinTint ?? "", lookGuide) ? query.skinTint! : "light";
+  const skinTint = offeredTints(lookGuide).includes(query.skinTint ?? "")
+    ? query.skinTint!
+    : "light";
   const requestedColor = query.color ?? "";
   const color = item.matchBodyColor
     ? skinTint

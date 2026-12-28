@@ -40,8 +40,15 @@ import urllib.parse
 from copy import deepcopy
 from io import BytesIO
 from pathlib import Path
+from typing import NamedTuple
 
 from PIL import Image, ImageChops
+
+# Beside this file, wherever it was loaded from.
+if str(Path(__file__).resolve().parent) not in sys.path:
+    sys.path.append(str(Path(__file__).resolve().parent))
+
+import game_parts
 
 PKG = Path(__file__).resolve().parent.parent
 DEFAULT_ROSTER_OUT = PKG.parent / "wa-maps" / ".lpc-wokas"
@@ -105,6 +112,10 @@ MARKER_RAW_IDENTITIES = {
     "undead_viking": "viking undead.png",
 }
 MARKER_NOTICE_PATHS = ("CREDITS.csv", "LICENSE")
+
+# What is made of CC-BY-SA 3.0 art may go out under a later version of it (its section 4b), so a
+# figure with both versions goes out under the later one.
+BY_SA_VERSIONS = {"CC-BY-SA 3.0", "CC-BY-SA 4.0"}
 
 PROVENANCE_SCHEMA_VERSION = 2
 CHANGE_STATEMENT = (
@@ -175,6 +186,11 @@ MOVES_CHANGE_STATEMENT = (
     "Modified from the credited LPC sources: selected animation layers were z-ordered, "
     "composited and reordered into one sheet at their native 64-pixel frame resolution; "
     "a layer without an animation is shown by its standing frame, or left out."
+)
+# Added to either statement for who has a skin color or a build of the game's own.
+OWN_LOOK_STATEMENT = (
+    " The colors of the skin were replaced, or rows and columns of pixels taken out or repeated, "
+    "to make a skin or a build of the game's own."
 )
 # What somebody is seen to hold while they attack: definition, then the sheets in front of
 # and behind them, which may have frames larger than 64px round the same middle.
@@ -277,6 +293,9 @@ ALLOWED_ROSTER_SKIPS = {
 def _load_def_snapshot(stem: str) -> tuple[bytes, dict]:
     if not isinstance(stem, str) or STEM_RE.fullmatch(stem) is None:
         raise ProvenanceError("invalid sheet-definition stem")
+    own = game_parts.definition(stem)
+    if own is not None:
+        return json.dumps(own, sort_keys=True).encode(), own
     content = (DEFS / f"{stem}.json").read_bytes()
     cached = _DEF_CACHE.get(stem)
     if cached is None or cached[0] != content:
@@ -346,7 +365,7 @@ def _credit_match_path(layer_path: str) -> str:
     return "/".join(parts)
 
 
-def _validated_credit(raw: dict, *, stem: str, index: int) -> dict:
+def validated_credit(raw: dict, *, stem: str, index: int) -> dict:
     """Copy the upstream credit record after validating distribution fields."""
     if not isinstance(raw, dict):
         raise ProvenanceError(f"{stem} credits[{index}] is not an object")
@@ -394,14 +413,32 @@ def _digest_record(content: bytes) -> dict:
     }
 
 
-def _artifact_license(elected_licenses: list[str]) -> str:
+def artifact_license_of(elected_licenses: list[str]) -> str:
     """Return the governing artifact license or reject incompatible copyleft."""
     copyleft = sorted(set(elected_licenses) & set(SHARE_ALIKE_ORDER))
+    if set(copyleft) == BY_SA_VERSIONS:
+        return "CC-BY-SA 4.0"
     if len(copyleft) > 1:
         raise ProvenanceError(
             "selected layers elect incompatible copyleft grants: " + ", ".join(copyleft)
         )
     return copyleft[0] if copyleft else "attribution-only"
+
+
+def _sheets_of(stem: str) -> Path:
+    """The folder a part's sheets are in: the library's, or the game's."""
+    own = game_parts.sheets()
+    return own if own is not None and game_parts.definition(stem) else SHEETS
+
+
+def _listed_path(stem: str, path: Path) -> str:
+    """How a sheet is named in the lineage of a figure."""
+    root = _sheets_of(stem)
+    try:
+        relative = path.relative_to(root).as_posix()
+    except ValueError as error:
+        raise ProvenanceError(f"selected layer escapes spritesheets root: {path}") from error
+    return relative if root == SHEETS else f"game/{relative}"
 
 
 def resolve_layer_provenance(
@@ -418,11 +455,8 @@ def resolve_layer_provenance(
     model the compositor cannot safely infer whether they are cumulative grants
     or alternatives.
     """
-    try:
-        relative = path.relative_to(SHEETS).as_posix()
-    except ValueError as error:
-        raise ProvenanceError(f"selected layer escapes spritesheets root: {path}") from error
-    match_path = _credit_match_path(relative)
+    relative = _listed_path(stem, path)
+    match_path = _credit_match_path(path.relative_to(_sheets_of(stem)).as_posix())
     definition_bytes, definition = _load_def_snapshot(stem)
     credits = definition.get("credits")
     if not isinstance(credits, list) or not credits:
@@ -434,7 +468,7 @@ def resolve_layer_provenance(
             raise ProvenanceError(f"{stem} credits[{index}] is not an object")
         selector = _safe_relative_path(raw.get("file"), label=f"{stem} credits[{index}].file")
         if match_path == selector or match_path.startswith(selector + "/"):
-            candidates.append(_validated_credit(raw, stem=stem, index=index))
+            candidates.append(validated_credit(raw, stem=stem, index=index))
     if not candidates:
         raise ProvenanceError(f"{stem} has no credit for selected layer {relative}")
 
@@ -461,7 +495,9 @@ def resolve_layer_provenance(
         "selectedArtifact": _digest_record(
             selected_bytes if selected_bytes is not None else path.read_bytes()
         ),
-        "definition": f"sheet_definitions/{stem}.json",
+        "definition": (
+            f"game/{stem}" if game_parts.definition(stem) else f"sheet_definitions/{stem}.json"
+        ),
         "definitionArtifact": _digest_record(definition_bytes),
         "zPosition": int(z_position),
         "creditSelector": next(iter(selectors)),
@@ -699,7 +735,7 @@ def resolve_drawn_provenance(
     credits = []
     forces_share_alike = False
     for index, raw in enumerate(raw_credits):
-        credit = _validated_credit(raw, stem=marker_body, index=index)
+        credit = validated_credit(raw, stem=marker_body, index=index)
         elected, is_share_alike = _elect_license(credit["licenses"])
         credits.append({**credit, "electedLicense": elected})
         forces_share_alike = forces_share_alike or is_share_alike
@@ -763,6 +799,10 @@ def compositor_readiness() -> dict:
         except (KeyError, OSError, TypeError, ValueError, ProvenanceError, json.JSONDecodeError):
             failures.append("invalid marker manifest")
         failures.extend(_drawn_readiness_failures())
+    try:
+        failures.extend(f"missing sheet {name}" for name in game_parts.missing_sheets())
+    except (OSError, ValueError):
+        failures.append("invalid character parts of the game")
     return {
         "schemaVersion": 1,
         "ok": not failures,
@@ -789,7 +829,8 @@ def resolve_item(stem: str, body: str, color: str) -> list[tuple[int, Path]] | N
             return None
         prefix = resolve_prefix_template(d, prefix, body)
         _safe_relative_path(prefix.rstrip("/"), label=f"{stem} layer path")
-        base = SHEETS / prefix
+        root = _sheets_of(stem)
+        base = root / prefix
         if layer.get("custom_animation") != WHEELCHAIR:
             base /= "walk"
         # Definitions such as wound_ribs encode their only selectable filename
@@ -802,7 +843,9 @@ def resolve_item(stem: str, body: str, color: str) -> list[tuple[int, Path]] | N
             underscored = selected_color.replace(" ", "_")
             if underscored != selected_color:
                 color_names.append(underscored)
-        candidates = [*(base / f"{name}.png" for name in color_names), SHEETS / prefix / "walk.png"]
+        if d.get("match_body_color") and _shades_for(stem, color) is not None:
+            color_names.append(game_parts.LIGHT)
+        candidates = [*(base / f"{name}.png" for name in color_names), root / prefix / "walk.png"]
         chosen = next((c for c in candidates if c.exists()), None)
         if chosen is None and base.is_dir():
             pngs = sorted(base.glob("*.png"))
@@ -810,20 +853,53 @@ def resolve_item(stem: str, body: str, color: str) -> list[tuple[int, Path]] | N
         if chosen is None:
             return None
         try:
-            chosen.resolve().relative_to(SHEETS.resolve())
+            chosen.resolve().relative_to(root.resolve())
         except ValueError as error:
             raise ProvenanceError(f"{stem} selected sheet escapes spritesheets root") from error
         out.append((int(layer.get("zPos", 50)), chosen))
     return out or None
 
 
-def composite_layers(layers: list[tuple[int, Path]]) -> Image.Image:
+def composite_layers(
+    layers: list[tuple[int, Path]], stem: str | None = None, color: str = ""
+) -> Image.Image:
     """Composite resolved LPC layer sheets into one 576x256 atlas."""
     comp = Image.new("RGBA", (576, 256), (0, 0, 0, 0))
     for _, p in sorted(layers, key=lambda t: t[0]):
         im = Image.open(p).convert("RGBA")
-        comp.alpha_composite(im)
+        comp.alpha_composite(im if stem is None else _in_skin(im, stem, p, color))
     return comp
+
+
+@functools.lru_cache(maxsize=64)
+def _library_shades(light: Path, other: Path) -> tuple[str, ...] | None:
+    """The six shades of a skin of the library's, read off two of its bodies."""
+    if not other.is_file():
+        return None
+    pair = [Image.open(path).convert("RGB").tobytes() for path in (light, other)]
+    pixels = [[band[at : at + 3] for at in range(0, len(band), 3)] for band in pair]
+    shades = {f"#{a.hex()}": f"#{b.hex()}" for a, b in zip(*pixels, strict=True)}
+    found = tuple(shades.get(shade, "") for shade in game_parts.LIGHT_SHADES)
+    return found if all(found) else None
+
+
+def _shades_for(stem: str, skin: str) -> tuple[str, ...] | None:
+    """What to draw the light skin of a part in, where nobody drew it in this one: a skin of the
+    game's on any part, and any skin on a part of the game's."""
+    own = game_parts.catalog()["skins"].get(skin)
+    if own is not None:
+        return tuple(own["shades"])
+    if game_parts.definition(stem) is None or skin == game_parts.LIGHT:
+        return None
+    walk = SHEETS / "body" / "bodies" / "male" / "walk"
+    return _library_shades(walk / "light.png", walk / f"{skin}.png")
+
+
+def _in_skin(image: Image.Image, stem: str, path: Path, skin: str) -> Image.Image:
+    if path.stem != game_parts.LIGHT or skin == game_parts.LIGHT or not _match_body_color(stem):
+        return image
+    shades = _shades_for(stem, skin)
+    return image if shades is None else game_parts.in_shades(image, shades)
 
 
 def _match_body_color(stem: str) -> bool:
@@ -832,6 +908,31 @@ def _match_body_color(stem: str) -> bool:
         return bool(_load_def_snapshot(stem)[1].get("match_body_color"))
     except FileNotFoundError:
         return False
+
+
+def _head_shifts(body: str, animation: str) -> list[list[tuple[int, int]]] | None:
+    """Where the library's own head is in each frame of an animation. Everything on the head of
+    somebody whose art only walks goes with it."""
+    found = resolve_item(HUMAN_HEADS.get(body, "heads_human_male"), body, game_parts.LIGHT)
+    if not found:
+        return None
+    walk = found[0][1]
+    moving = _animated(walk, animation)
+    return game_parts.head_shifts(walk, moving) if moving.is_file() else None
+
+
+def _follows_head(stem: str) -> bool:
+    own = game_parts.definition(stem)
+    return bool(own and own["moves"] == "head")
+
+
+def _looks_own(app: dict, stems: list[str]) -> bool:
+    """Whether a skin color or a build of the game's changes what is drawn."""
+    if app.get("marker_body"):
+        return False
+    skin = app.get("skin", "light")
+    own_skin = any(_match_body_color(stem) and _shades_for(stem, skin) for stem in stems)
+    return own_skin or game_parts.build_of(app) is not None
 
 
 def appearance_parts(app: dict) -> list[tuple[str, str, str]]:
@@ -861,6 +962,11 @@ def appearance_parts(app: dict) -> list[tuple[str, str, str]]:
         selections = [(tn, sel) for tn, sel in layers.items() if sel]
     else:
         selections = [(lbl, app[lbl]) for lbl in SLOTS if app.get(lbl)]
+    # A build changes how the rest is drawn, and is no picture itself.
+    selections = [(tn, sel) for tn, sel in selections if not game_parts.is_build(sel["stem"])]
+    # A head of the library's lies over the plain one. One of the game's comes in its place.
+    replaced = {tn for tn, sel in selections if game_parts.definition(sel["stem"])}
+    parts = [part for part in parts if part[0] not in replaced]
     for label, item in selections:
         # match_body_color items follow the skin tint, not a chosen variant.
         color = skin if _match_body_color(item["stem"]) else item.get("color", "")
@@ -870,6 +976,32 @@ def appearance_parts(app: dict) -> list[tuple[str, str, str]]:
         color = "" if isinstance(w, str) else w.get("color", "")
         parts.append(("wound", stem, color))
     return parts
+
+
+class Worn(NamedTuple):
+    """What a sheet is of, for how it is drawn on somebody."""
+
+    kind: str
+    stem: str
+    color: str
+
+
+def _shape(
+    sheet: Image.Image, build: dict | None, worn: Worn, body: str, animation: str
+) -> Image.Image:
+    """A finished sheet of one animation, on somebody of this build."""
+    if build is None:
+        return sheet
+    shifts = [] if animation == "walk" else _head_shifts(body, animation)
+    if shifts is None:
+        shifts = [[(0, 0)] * (sheet.width // FRAME)] * (sheet.height // FRAME)
+    on_head = game_parts.on_head(worn.kind, worn.stem)
+    return game_parts.shaped(sheet, build, animation, on_head, shifts)
+
+
+def _seated_build(build: dict | None) -> dict | None:
+    """In a wheelchair their legs reach the same place, however long they are."""
+    return build and {**build, "legs": 0}
 
 
 def _has_wheels(stem: str) -> bool:
@@ -922,7 +1054,7 @@ def _sheet_provenance(sources: list[dict], used_paths: list[str], change: str) -
     return {
         "licenseClass": "share-alike" if share_alike else "attribution-only",
         "shareAlike": share_alike,
-        "artifactLicense": _artifact_license(elected),
+        "artifactLicense": artifact_license_of(elected),
         "electedLicenses": elected,
         "usedLayerPaths": used_paths,
         "sources": sources,
@@ -940,11 +1072,12 @@ def build_sheet_with_provenance(
     never copied into it.
     """
     bt = app.get("body_type", "male")
-    layers: list[tuple[int, Path, bytes]] = []
+    layers: list[tuple[int, Path, bytes, Worn]] = []
     used_paths: list[str] = []
     sources: list[dict] = []
     problems: list[str] = []
     parts = appearance_parts(app)
+    build = game_parts.build_of(app)
     wheels = {stem for _, stem, _ in parts if _has_wheels(stem)}
     # Marker body (undead/gore) replaces body+head at the bottom of the stack.
     marker_body = app.get("marker_body")
@@ -957,7 +1090,7 @@ def build_sheet_with_provenance(
             problems.append(f"marker_body:{marker_body} (no sheet)")
         else:
             marker_bytes = mb_path.read_bytes()
-            layers.append((0, mb_path, marker_bytes))
+            layers.append((0, mb_path, marker_bytes, Worn("marker_body", "", "")))
             try:
                 if drawn:
                     source = resolve_drawn_provenance(marker_body, mb_path, marker_bytes)
@@ -978,38 +1111,49 @@ def build_sheet_with_provenance(
             chair_paths.update(path for _, path in r)
         elif wheels:
             # Shoes that stand while the legs are bent look like somebody else's.
-            r = [(z, _sat(path)) for z, path in r if _sat(path) != path or not _is_shoe(path)]
-        used_paths.extend(p.relative_to(SHEETS).as_posix() for _, p in r)
+            r = [(z, _sat(path)) for z, path in r if _sat(path) != path or not _is_shoe(path, stem)]
+        used_paths.extend(_listed_path(stem, p) for _, p in r)
         for z_position, path in r:
             try:
                 selected_bytes = path.read_bytes()
-                layers.append((z_position, path, selected_bytes))
+                worn = Worn(stem if label == "wound" else label, stem, color)
+                layers.append((z_position, path, selected_bytes, worn))
                 sources.append(resolve_layer_provenance(stem, path, z_position, selected_bytes))
             except (OSError, ProvenanceError) as error:
                 problems.append(f"{label}:{stem} (provenance: {error})")
     if problems:
         return None, None, problems
-    for _, p, content in layers:
+    drawn_layers: list[tuple[int, Path, Image.Image, Worn]] = []
+    for z, p, content, worn in layers:
         im = Image.open(BytesIO(content)).convert("RGBA")
         if im.size != _size_of(p, chair_paths):
             problems.append(f"bad sheet {p} {im.size}")
             return None, None, problems
+        drawn_layers.append((z, p, _in_skin(im, worn.stem, p, worn.color), worn))
+    change = CHANGE_STATEMENT
+    if _looks_own(app, [stem for _, stem, _ in parts]):
+        change += OWN_LOOK_STATEMENT
     try:
-        provenance = _sheet_provenance(sources, used_paths, CHANGE_STATEMENT)
+        provenance = _sheet_provenance(sources, used_paths, change)
     except ProvenanceError as error:
         return None, None, [f"license provenance: {error}"]
     if wheels:
-        opened = [(z, p, Image.open(BytesIO(content)).convert("RGBA")) for z, p, content in layers]
-        chair = [(z, image) for z, p, image in opened if p in chair_paths]
-        rest = [
-            (z, image, image if p.parent.name == "sit" or p.name == "sit.png" else None)
-            for z, p, image in opened
-            if p not in chair_paths
-        ]
+        chair = [(z, image) for z, p, image, _ in drawn_layers if p in chair_paths]
+        build = _seated_build(build)
+        rest = []
+        for z, p, image, worn in drawn_layers:
+            if p in chair_paths:
+                continue
+            sit = image if _is_sitting(p) else None
+            if sit is None and _follows_head(worn.stem):
+                shifts = _head_shifts(bt, "sit")
+                sit = shifts and game_parts.follow(image, shifts)
+            image = _shape(image, build, worn, bt, "sit" if _is_sitting(p) else "walk")
+            rest.append((z, image, sit and _shape(sit, build, worn, bt, "sit")))
         return _rolling(chair, rest), provenance, problems
     comp = Image.new("RGBA", (576, 256), (0, 0, 0, 0))
-    for _, _, content in sorted(layers, key=lambda layer: layer[0]):
-        comp.alpha_composite(Image.open(BytesIO(content)).convert("RGBA"))
+    for _, _, image, worn in sorted(drawn_layers, key=lambda layer: layer[0]):
+        comp.alpha_composite(_shape(image, build, worn, bt, "walk"))
     return convert(comp), provenance, problems
 
 
@@ -1026,15 +1170,19 @@ def _sat(walk: Path) -> Path:
     return sit if sit.is_file() else walk
 
 
-def _is_shoe(path: Path) -> bool:
-    return path.is_relative_to(SHEETS / "feet")
+def _is_shoe(path: Path, stem: str) -> bool:
+    own = game_parts.definition(stem)
+    return own["region"] == "feet" if own else path.is_relative_to(SHEETS / "feet")
+
+
+def _is_sitting(path: Path) -> bool:
+    return path.parent.name == "sit" or path.name == "sit.png"
 
 
 def _size_of(path: Path, chair_paths: set[Path]) -> tuple[int, int]:
     if path in chair_paths:
         return (WHEEL_FRAMES * FRAME, 4 * FRAME)
-    is_sitting = path.parent.name == "sit" or path.name == "sit.png"
-    return ((ON_CHAIR + 1) * FRAME if is_sitting else 576, 4 * FRAME)
+    return ((ON_CHAIR + 1) * FRAME if _is_sitting(path) else 576, 4 * FRAME)
 
 
 def _rolling(
@@ -1110,7 +1258,10 @@ def _face_layers(app: dict, definition: str, eyes: str) -> list[tuple[str, int, 
             return None
         prefix = resolve_prefix_template(defn, prefix, body, **chosen)
         _safe_relative_path(prefix.rstrip("/"), label=f"{stem} layer path")
-        path = SHEETS / prefix / "walk" / f"{color.replace(' ', '_')}.png"
+        walk = _sheets_of(stem) / prefix / "walk"
+        path = walk / f"{color.replace(' ', '_')}.png"
+        if not path.is_file() and _match_body_color(stem) and _shades_for(stem, color):
+            path = walk / f"{game_parts.LIGHT}.png"
         return (stem, int(layer.get("zPos", 50)), path) if path.is_file() else None
 
     face = path_of(definition, app.get("skin", "light"))
@@ -1119,6 +1270,11 @@ def _face_layers(app: dict, definition: str, eyes: str) -> list[tuple[str, int, 
     tinted = worn.get("eye_color")
     eye = path_of(tinted["stem"], tinted.get("color", "")) if tinted else None
     return [face, eye] if eye else [face]
+
+
+def _rides_along(worn: Worn) -> bool:
+    own = game_parts.definition(worn.stem)
+    return own["moves"] != "limbs" if own else worn.kind in RIDES_ALONG
 
 
 # A face of their own goes when another one comes, and the eyes with it.
@@ -1133,7 +1289,9 @@ def build_moves_with_provenance(
     if app.get("marker_body"):
         return None, None, ["marker_body (walks only)"]
     body = app.get("body_type", "male")
-    parts: list[tuple[int, str, str, Path]] = []
+    build = game_parts.build_of(app)
+    skin = app.get("skin", "light")
+    parts: list[tuple[int, Worn, Path]] = []
     chair_parts: list[tuple[int, str, Path]] = []
     problems: list[str] = []
     for label, stem, color in appearance_parts(app):
@@ -1145,7 +1303,7 @@ def build_moves_with_provenance(
             chair_parts += [(z_position, stem, path) for z_position, path in resolved]
             continue
         kind = stem if label == "wound" else label
-        parts += [(z_position, kind, stem, path) for z_position, path in resolved]
+        parts += [(z_position, Worn(kind, stem, color), path) for z_position, path in resolved]
     if problems:
         return None, None, problems
     parts.sort(key=lambda part: part[0])
@@ -1159,54 +1317,75 @@ def build_moves_with_provenance(
         image = Image.open(BytesIO(content)).convert("RGBA")
         if image.size != size:
             return None
-        relative = path.relative_to(SHEETS).as_posix()
+        relative = _listed_path(stem, path)
         if relative not in used_paths:
             used_paths.append(relative)
             sources.append(resolve_layer_provenance(stem, path, z_position, content))
-        return image
+        return _in_skin(image, stem, path, skin)
+
+    def read_move(
+        worn: Worn, z_position: int, path: Path, walk: Image.Image, animation: str, frames: int, rows: int
+    ) -> Image.Image | None:
+        """A layer as it is drawn for a move, or as it goes along with their head."""
+        size = (frames * FRAME, rows * FRAME)
+        drawn = read(worn.stem, z_position, _animated(path, animation), size)
+        if drawn is None and _follows_head(worn.stem):
+            shifts = _head_shifts(body, animation)
+            return shifts and game_parts.follow(walk, shifts)
+        return drawn
 
     sheet = Image.new("RGBA", (MOVES_COLS * FRAME, MOVES_ROWS * FRAME), (0, 0, 0, 0))
     try:
-        walks = [read(stem, z, path, (576, 256)) for z, _, stem, path in parts]
+        walks = [read(worn.stem, z, path, (576, 256)) for z, worn, path in parts]
         wheels = (WHEEL_FRAMES * FRAME, 4 * FRAME)
         chair = [(z, read(stem, z, path, wheels)) for z, stem, path in chair_parts]
         if any(walk is None for walk in [*walks, *(half for _, half in chair)]):
             return None, None, ["bad walk sheet"]
         standing = Image.new("RGBA", (FRAME, FRAME), (0, 0, 0, 0))
-        for walk in walks:
+        shaped_walks = [
+            _shape(walk, build, worn, body, "walk")
+            for walk, (_, worn, _) in zip(walks, parts, strict=True)
+        ]
+        for walk in shaped_walks:
             standing.alpha_composite(walk.crop((0, 2 * FRAME, FRAME, 3 * FRAME)))
         seated: list[list[tuple[int, Image.Image]]] = [[] for _ in range(4)]
         if chair:
-            for (z, _, stem, path), walk in zip(parts, walks, strict=True):
-                sit = read(stem, z, _animated(path, "sit"), ((ON_CHAIR + 1) * FRAME, 4 * FRAME))
-                if sit is None and _is_shoe(path):
+            for (z, worn, path), walk in zip(parts, walks, strict=True):
+                sit = read_move(worn, z, path, walk, "sit", ON_CHAIR + 1, 4)
+                if sit is None and _is_shoe(path, worn.stem):
                     continue
+                walk = _shape(walk, _seated_build(build), worn, body, "walk")
+                sit = sit and _shape(sit, _seated_build(build), worn, body, "sit")
                 for row in range(4):
                     seated[row].append((z, _seated(walk, sit, row)))
         top = 0
         for animation, frames, turns in MOVES:
             size = (frames * FRAME, (4 if turns else 1) * FRAME)
             layers = [
-                read(stem, z, _animated(path, animation), size) for z, _, stem, path in parts
+                read_move(worn, z, path, walk, animation, frames, size[1] // FRAME)
+                for (z, worn, path), walk in zip(parts, walks, strict=True)
             ]
+            # Out of a wheelchair, and while they fall out of it, their legs are their own.
+            shape = _seated_build(build) if chair and animation != "hurt" else build
             comp = Image.new("RGBA", size, (0, 0, 0, 0))
             if not turns and any(layer is None for layer in layers):
                 comp = _lying(standing, frames)
             elif animation == "run" and any(
-                layer is None and kind not in RIDES_ALONG
-                for layer, (_, kind, _, _) in zip(layers, parts, strict=True)
+                layer is None and not _rides_along(worn)
+                for layer, (_, worn, _) in zip(layers, parts, strict=True)
             ):
                 # Somebody whose clothes can't run walks faster.
-                for walk in walks:
+                for walk in shaped_walks:
                     comp.alpha_composite(walk.crop((FRAME, 0, 9 * FRAME, 4 * FRAME)))
             else:
                 drops = SIT_DROP if animation == "sit" else ()
-                for layer, walk, (_, _, _, path) in zip(layers, walks, parts, strict=True):
-                    if layer is None and animation == "sit" and _is_shoe(path):
+                for layer, walk, (_, worn, path) in zip(layers, walks, parts, strict=True):
+                    if layer is None and animation == "sit" and _is_shoe(path, worn.stem):
                         continue
                     if layer is None and animation == "run":
                         layer = _running(walk)
-                    comp.alpha_composite(layer or _stand_in(walk, frames, drops))
+                    layer = layer or _stand_in(walk, frames, drops)
+                    comp.alpha_composite(_shape(layer, shape, worn, body, animation))
             if chair:
                 comp = _wheeled(comp, animation, frames, chair, seated)
             for row, source_row in enumerate(WA_ROWS if turns else (0,)):
@@ -1220,19 +1399,25 @@ def build_moves_with_provenance(
             faces = [(z, read(stem, z, path, (576, 256))) for stem, z, path in chosen]
             if any(face is None for _, face in faces):
                 continue
+            faces = [
+                (z, _shape(face, build, Worn("expression", "", ""), body, "walk")) for z, face in faces
+            ]
             kept = [
                 (z, walk)
-                for (z, kind, _, _), walk in zip(parts, walks, strict=True)
-                if kind not in OWN_FACE
+                for (z, worn, _), walk in zip(parts, shaped_walks, strict=True)
+                if worn.kind not in OWN_FACE
             ]
             changed = sorted([*kept, *faces], key=lambda layer: layer[0])
             for row, (source_row, source_column) in enumerate(FACE_ROWS):
                 face = _difference(
-                    [_frame(walk, source_column, source_row) for walk in walks],
+                    [_frame(walk, source_column, source_row) for walk in shaped_walks],
                     [_frame(layer, source_column, source_row) for _, layer in changed],
                 )
                 sheet.alpha_composite(face, (column * FRAME, (top + row) * FRAME))
-        return sheet, _sheet_provenance(sources, used_paths, MOVES_CHANGE_STATEMENT), []
+        change = MOVES_CHANGE_STATEMENT
+        if _looks_own(app, [worn.stem for _, worn, _ in parts]):
+            change += OWN_LOOK_STATEMENT
+        return sheet, _sheet_provenance(sources, used_paths, change), []
     except (OSError, ProvenanceError) as error:
         return None, None, [f"provenance: {error}"]
 
@@ -1386,6 +1571,17 @@ def lineage_document(artifact_name: str, artifact_bytes: bytes, sheet_provenance
     }
 
 
+def _build_thumb(stem: str, body: str, skin: str, size: int) -> Image.Image | None:
+    """Somebody of a build, all at the same scale, or the builds would look alike."""
+    layers = {"build": {"stem": stem, "color": ""}}
+    sheet, _, _ = build_sheet_with_provenance({"body_type": body, "skin": skin, "layers": layers})
+    if sheet is None:
+        return None
+    side = FRAME - 8
+    figure = crop_woka_down_frame(sheet).crop((4, 8, 4 + side, FRAME))
+    return figure.resize((size, size), Image.NEAREST if size >= side else Image.BOX)
+
+
 def build_item_thumb(
     stem: str,
     body: str,
@@ -1393,10 +1589,12 @@ def build_item_thumb(
     size: int = 44,
 ) -> Image.Image | None:
     """Render one item's down-facing preview into a small square thumbnail."""
+    if game_parts.is_build(stem):
+        return _build_thumb(stem, body, color, size)
     layers = resolve_item(stem, body, color)
     if layers is None:
         return None
-    comp = composite_layers(layers)
+    comp = composite_layers(layers, stem, color)
     _, meta = _load_def_snapshot(stem)
     col = int(meta.get("preview_column", 0))
     row = int(meta.get("preview_row", 2))
