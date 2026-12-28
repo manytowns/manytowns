@@ -2,6 +2,15 @@
 
 What changed for people who play or run a game, newest first.
 
+## [Unreleased] (follows 0.1.12)
+
+### Fixed
+
+- **People can find their way in a pitch-dark room.** Walls, houses and furniture show faintly away from the light, and
+  places somebody has had light in show more clearly than before. NPCs still can't be seen in the dark.
+- Papers, tracks and other things that staff leave in a pitch-dark room can't be seen until somebody has had light
+  there. A figure left as a clue is out of sight whenever no light reaches it, like an NPC.
+
 ## [0.1.12] - 2026-12-28
 
 ### Added
