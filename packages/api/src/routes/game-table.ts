@@ -688,6 +688,8 @@ const TABLE_CSS = `  body{display:flex;flex-direction:column}
   .werewolf .seat.partner{border-style:dashed;border-color:var(--amber)}
   .werewolf .face{width:64px;height:56px;background-size:240px 320px;background-position:-88px -10px}
   .werewolf .seat b{white-space:normal;line-height:1.25}
+  .werewolf .seat i{font-style:normal;font-size:12px;line-height:1.2;color:var(--amber)}
+  .werewolf .seat.speaks{box-shadow:inset 0 0 0 2px var(--amber-hover)}
   .werewolf .out{opacity:1;color:#c9b8a6}
   .werewolf .out .face{filter:grayscale(1);opacity:.6}
   .werewolf #news{flex-basis:100%;text-align:center;font-size:16px;padding:2px 12px 10px}
@@ -699,6 +701,16 @@ const TABLE_CSS = `  body{display:flex;flex-direction:column}
   .role.plain{display:grid!important;place-items:center;border:1px solid #2b2018;border-radius:5px;background:var(--card)}
   .role svg{width:34px;height:34px;fill:var(--card-ink)}
   .role .cut{fill:var(--card)}
+  .werewolf:is(.day,.vote):has(#talk) #others{flex:1 0 auto;grid-template-columns:repeat(auto-fill,minmax(92px,1fr))}
+  #talk{flex:none;height:clamp(110px,25dvh,240px);overflow-y:auto;margin:0 10px 10px;padding:8px 12px;border-radius:6px;background:rgba(0,0,0,.28);font-size:15px;overflow-wrap:anywhere}
+  #talk p{margin:3px 0}
+  #talk em{color:var(--amber-hover);font-style:normal}
+  #talk b{color:var(--amber);font-weight:400}
+  .vote #talk{height:min(18dvh,120px)}
+  .day:has(#talk) .card-of-mine :is(.role,span:last-child){display:none!important}
+  #sayings{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:6px;max-width:680px;margin:0 auto 10px}
+  #sayings button{min-height:44px;padding:6px 8px;background:var(--panel-2);border:1px solid var(--line-2);border-radius:4px}
+  #sayings button:hover{border-color:var(--amber)}
   #secret{max-width:560px;margin:10px auto 0}
   #secret form{display:flex;gap:8px;margin:6px 0}
   #secret form button{min-height:44px;padding:8px 16px;background:var(--panel-2);border:1px solid var(--line-2);border-radius:4px}
@@ -775,6 +787,11 @@ const TABLE_CSS = `  body{display:flex;flex-direction:column}
     .farkle .face{width:56px;height:46px;background-size:240px 320px;background-position:-92px -12px}
     .werewolf #others{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:0 6px 8px}
     .werewolf .face{width:52px;height:44px;background-size:192px 256px;background-position:-70px -8px}
+    .werewolf:is(.day,.vote):has(#talk) #others{grid-template-columns:repeat(4,minmax(0,1fr))}
+    .werewolf:is(.day,.vote):has(#talk) .face{width:40px;height:34px;background-size:144px 192px;background-position:-52px -6px}
+    #talk{height:22dvh;margin:0 6px 8px}
+    #me:has(#sayings) .card-of-mine{display:none}
+    #sayings{margin-bottom:0;grid-template-columns:repeat(2,minmax(0,1fr))}
     .werewolf #me{position:sticky;bottom:0;background:#17120e}
     .points{font-size:18px}
     .tarot #others{gap:4px}

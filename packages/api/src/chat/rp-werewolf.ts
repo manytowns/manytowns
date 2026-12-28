@@ -27,7 +27,11 @@ export interface WerewolfPlayerView {
   /** Who they picked, null for nobody. Missing when nothing is picked, or it isn't the reader's to see. */
   pick?: string | null;
   left: boolean;
+  computer: boolean;
 }
+
+/** What can be said to the computer players about somebody. */
+export type WerewolfSaying = "suspect" | "trust" | "ask" | "wolf" | "clear";
 
 export interface WerewolfView {
   kind: "werewolf";
@@ -38,7 +42,13 @@ export interface WerewolfView {
   day: number;
   players: WerewolfPlayerView[];
   /** At the table without being in this game. */
-  waiting: Array<{ id: string; name: string; face: string | null; in: boolean }>;
+  waiting: Array<{
+    id: string;
+    name: string;
+    face: string | null;
+    in: boolean;
+    computer: boolean;
+  }>;
   me: {
     id: string;
     in: boolean;
@@ -62,10 +72,16 @@ export interface WerewolfView {
   hasWon: boolean;
   canStart: boolean;
   hasFreeSeat: boolean;
+  /** What was said today to and by the computer players. */
+  said: Array<{ by: string; text: string }>;
+  /** How much of this day or vote is left once the turn that is on now is over. */
+  laterMs: number;
   log: TableLine[];
 }
 
 export interface WerewolfReader {
+  /** The place in `players` of whoever the reader chose, to vote for or to say something about. */
+  picked: readonly number[];
   mode: TableMode;
   rules: Rules;
   /** What the two wolves write to each other tonight. */
@@ -74,6 +90,7 @@ export interface WerewolfReader {
 
 export interface WerewolfPage {
   press(button: TableButton): void;
+  pick(places: number[]): void;
   mode(mode: TableMode): void;
   /** Whether it was sent. */
   whisper(line: string): Promise<boolean>;
@@ -92,10 +109,19 @@ const nameOf = ({ players }: WerewolfView, id: string | null | undefined): strin
 const mine = ({ players, me }: WerewolfView): WerewolfPlayerView | undefined =>
   players.find(({ id }) => id === me?.id);
 
+const hasComputers = ({ players }: WerewolfView): boolean =>
+  players.some(({ computer, out }) => computer && !out);
+/** Whoever the reader chose, as long as they can be chosen. */
+function chosenIn(view: WerewolfView, [place = -1]: readonly number[]): WerewolfPlayerView | null {
+  const one = view.players[place];
+  return one && view.phase !== "night" && canPick(view, one) ? one : null;
+}
+
 /** Whether the reader can pick this one now. */
 export function canPick(view: WerewolfView, { id, out, role }: WerewolfPlayerView): boolean {
   const { me, phase } = view;
   if (!me?.isPlaying || out) return false;
+  if (phase === "day") return id !== me.id && hasComputers(view);
   if (phase === "vote") return id !== me.id;
   if (phase !== "night") return false;
   if (me.role === "healer") return id !== me.kept;
@@ -127,7 +153,7 @@ function nightLine(view: WerewolfView): string {
 /** What the reader can do now, and the line above the buttons. */
 export function werewolfChoices(
   view: WerewolfView,
-  { mode }: Pick<WerewolfReader, "mode">,
+  { picked, mode }: Pick<WerewolfReader, "picked" | "mode">,
 ): { say: string; buttons: TableButton[] } {
   const { me, phase, step, games: game } = view;
   if (!me) {
@@ -148,8 +174,10 @@ export function werewolfChoices(
     };
   }
   if (phase === "between") {
-    const ready = view.waiting.filter((one) => one.in).length;
+    const coming = view.waiting.filter((one) => one.in);
+    const [ready, computers] = [coming.length, coming.filter(({ computer }) => computer).length];
     const missing = MIN_PLAYERS - ready;
+    const them = computers ? `, ${computers} of them computer players` : "";
     const start = { id: "start", label: "Start the game", move: { do: "start", game } };
     if (!me.in) {
       return {
@@ -160,7 +188,7 @@ export function werewolfChoices(
     if (missing > 0) {
       return { say: `Waiting for ${missing} more. ${ready} are ready.`, buttons: [] };
     }
-    return { say: `${ready} are ready.`, buttons: [{ ...start, main: true }] };
+    return { say: `${ready} are ready${them}.`, buttons: [{ ...start, main: true }] };
   }
   if (!me.role) return { say: "You play in the next game.", buttons: [] };
   if (!me.isPlaying) {
@@ -176,15 +204,20 @@ export function werewolfChoices(
   const { pick } = mine(view)!;
   if (phase === "day") {
     const isReady = view.ready.includes(me.id);
-    const still = view.players.filter(({ out }) => !out);
+    const still = view.players.filter(({ out, computer }) => !out && !computer);
     const news = me.seen.find((one) => one.day === view.day);
     const needed = Math.floor(still.length / 2) + 1 - view.ready.length;
+    const whom = chosenIn(view, picked);
     return {
-      say: isReady
-        ? `The vote starts when ${needed} more want to.`
-        : news
-          ? `You looked at ${nameOf(view, news.id)}: ${isOrNot(news)}.`
-          : "Talk it over.",
+      say: whom
+        ? `About ${whom.name}:`
+        : isReady
+          ? `The vote starts when ${needed} more want to.`
+          : news
+            ? `You looked at ${nameOf(view, news.id)}: ${isOrNot(news)}.`
+            : hasComputers(view)
+              ? "Tap somebody to say something about them."
+              : "Talk it over.",
       buttons: isReady
         ? stop
         : [{ id: "vote-now", label: "I'm ready to vote", move: { do: "vote-now", step } }, ...stop],
@@ -197,12 +230,23 @@ export function werewolfChoices(
     move: { do: "pick", step, who: null },
   };
   if (phase === "vote") {
-    const say = pick
-      ? `You vote for ${nameOf(view, pick)}. You can still change it.`
-      : pick === null
-        ? "You vote for nobody. You can still change it."
-        : "Pick who has to go.";
-    return { say, buttons: [nobody, ...stop] };
+    // Tapping somebody only chooses them, so that nobody votes by accident.
+    const whom = chosenIn(view, picked);
+    const isNew = whom !== null && whom.id !== pick;
+    const voted = pick === null ? "nobody" : nameOf(view, pick);
+    const say = isNew
+      ? `You chose ${whom.name}. It counts once you press the button.`
+      : pick === undefined
+        ? "Tap who has to go, then press the button."
+        : `You voted for ${voted}. You can still change it.`;
+    const vote: TableButton = {
+      id: "vote",
+      label: isNew ? `Vote for ${whom.name}` : pick ? `You voted for ${voted}` : "Vote",
+      main: true,
+      off: !isNew,
+      move: { do: "pick", step, who: whom?.id },
+    };
+    return { say, buttons: [vote, nobody, ...stop] };
   }
   return { say: nightLine(view), buttons: [nobody, ...stop] };
 }
@@ -232,28 +276,92 @@ export function standingOf(view: WerewolfView, one: WerewolfPlayerView): string 
   return phase === "day" && view.ready.includes(one.id) ? "Ready to vote" : "";
 }
 
-function drawPerson(view: WerewolfView, one: WerewolfPlayerView, page: WerewolfPage): HTMLElement {
+const computerTag = (computer: boolean): HTMLElement[] =>
+  computer ? [el("i", "", "Computer")] : [];
+
+function drawPerson(
+  view: WerewolfView,
+  one: WerewolfPlayerView,
+  picked: readonly number[],
+  page: WerewolfPage,
+): HTMLElement {
   const { me, phase, step } = view;
   const isMe = one.id === me?.id;
-  const picked = mine(view)?.pick === one.id;
+  const isAtNight = phase === "night";
+  const chosen = chosenIn(view, picked)?.id;
+  const isPicked = one.id === (isAtNight ? mine(view)?.pick : chosen);
   const face = el("span", "face");
   if (one.face) face.style.backgroundImage = `url("${encodeURI(one.face)}")`;
-  const who = [face, el("b", "", isMe ? `${one.name} (you)` : one.name)];
+  const name = el("b", "", isMe ? `${one.name} (you)` : one.name);
+  const who = [face, name, ...computerTag(one.computer)];
   const partner =
-    phase === "night" && me?.role === "wolf"
+    isAtNight && me?.role === "wolf"
       ? view.players.find(({ id, pick }) => id !== me.id && pick === one.id)
       : undefined;
   const doing = partner ? `${partner.name}'s pick` : standingOf(view, one);
-  const cls = `seat${one.out ? " out" : ""}${partner ? " partner" : ""}`;
+  const isSpeaking = phase === "day" && view.said.at(-1)?.by === one.id;
+  const cls = `seat${one.out ? " out" : ""}${partner ? " partner" : ""}${isSpeaking ? " speaks" : ""}`;
   if (!canPick(view, one)) return el("div", cls, ...who, el("small", "", doing));
   const node = el("button", cls, ...who, el("small", "", doing));
   node.type = "button";
   node.id = `pick-${one.id}`;
-  node.setAttribute("aria-pressed", String(picked));
-  node.addEventListener("click", () =>
-    page.press({ id: node.id, label: one.name, move: { do: "pick", step, who: one.id } }),
-  );
+  node.setAttribute("aria-pressed", String(isPicked));
+  node.addEventListener("click", () => {
+    if (!isAtNight) return page.pick(isPicked ? [] : [view.players.indexOf(one)]);
+    page.press({ id: node.id, label: one.name, move: { do: "pick", step, who: one.id } });
+  });
   return node;
+}
+
+/** The news of the day, and what was said to and by the computer players. */
+function drawTalk({ phase, news, said, players }: WerewolfView): HTMLElement {
+  const talk = el(
+    "div",
+    "",
+    ...(phase === "day" ? news.map((text) => el("p", "", el("em", "", text))) : []),
+    ...said.map(({ by, text }) => {
+      const name = players.find(({ id }) => id === by)?.name ?? "";
+      return el("p", "", el("b", "", `${name}:`), ` ${text}`);
+    }),
+  );
+  talk.id = "talk";
+  talk.tabIndex = 0;
+  talk.setAttribute("role", "log");
+  talk.setAttribute("aria-label", "What is said to and by the computer players");
+  return talk;
+}
+
+/** What the reader can say about whoever they chose. */
+function drawSayings(
+  { step }: WerewolfView,
+  { id: who, computer }: WerewolfPlayerView,
+  acts: readonly HTMLElement[],
+  page: WerewolfPage,
+): HTMLElement {
+  const [seer, wolf] = [roleName("seer"), aRole(roleName("wolf"))];
+  const sayings: Array<readonly [WerewolfSaying, string]> = [
+    ["suspect", "I suspect them"],
+    ["trust", "I trust them"],
+    ...(computer ? [["ask", "Who do you suspect?"] as const] : []),
+    ["wolf", `I'm the ${seer}: ${wolf}`],
+    ["clear", `I'm the ${seer}: not ${wolf}`],
+  ];
+  const all = el(
+    "div",
+    "",
+    ...sayings.map(([line, label]) => {
+      const node = el("button", "", label);
+      node.type = "button";
+      node.id = `say-${line}`;
+      node.addEventListener("click", () =>
+        page.press({ id: node.id, label, move: { do: "say", step, line, who } }),
+      );
+      return node;
+    }),
+    ...acts,
+  );
+  all.id = "sayings";
+  return all;
 }
 
 function drawRole(role: Role): HTMLElement {
@@ -316,16 +424,17 @@ function drawSecret({ with: other, lines }: SecretTalk, page: WerewolfPage): HTM
 
 export function drawWerewolf(
   view: WerewolfView,
-  { mode, secret }: WerewolfReader,
+  { picked, mode, secret }: WerewolfReader,
   note: string,
   page: WerewolfPage,
 ): HTMLElement {
   const isOn = view.phase !== "between";
-  const people = view.players.map((one) => drawPerson(view, one, page));
+  const isTalking = (view.phase === "day" || view.phase === "vote") && hasComputers(view);
+  const people = view.players.map((one) => drawPerson(view, one, picked, page));
   const inGame = new Set(view.players.map(({ id }) => id));
   const waiting = view.waiting
     .filter(({ id }) => isOn || !inGame.has(id))
-    .map(({ name, face: url, in: isIn, id }) => {
+    .map(({ name, face: url, in: isIn, id, computer }) => {
       const face = el("span", "face");
       if (url) face.style.backgroundImage = `url("${encodeURI(url)}")`;
       const state = isOn ? "Next game" : isIn ? "Ready" : "";
@@ -334,6 +443,7 @@ export function drawWerewolf(
         "seat",
         face,
         el("b", "", id === view.me?.id ? `${name} (you)` : name),
+        ...computerTag(computer),
         el("small", "", state),
       );
     });
@@ -347,8 +457,9 @@ export function drawWerewolf(
   news.id = "news";
   news.setAttribute("aria-live", "polite");
   // The vote needs the room, and everybody has read it by then.
-  if (view.phase !== "vote" && view.news.length > 0) pot.append(news);
-  const { say, buttons } = werewolfChoices(view, { mode });
+  if (view.phase !== "vote" && !isTalking && view.news.length > 0) pot.append(news);
+  const { say, buttons } = werewolfChoices(view, { picked, mode });
+  const about = view.phase === "day" && !mode ? chosenIn(view, picked) : null;
   const line = el("p", note ? "note" : "", note || say);
   line.setAttribute("aria-live", "polite");
   const acts = buttons.map((one) => {
@@ -364,16 +475,18 @@ export function drawWerewolf(
     "",
     ...(isOn && view.me?.role ? [drawRole(view.me.role)] : []),
     line,
-    el("div", "acts", ...acts),
+    about ? drawSayings(view, about, acts, page) : el("div", "acts", ...acts),
     ...(secret ? [drawSecret(secret, page)] : []),
   );
   foot.id = "me";
-  const felt = el("div", `werewolf ${view.phase}`, pot, others, foot);
+  const talk = isTalking ? [drawTalk(view)] : [];
+  const felt = el("div", `werewolf ${view.phase}`, pot, ...talk, others, foot);
   felt.id = "felt";
   return felt;
 }
 
-export function werewolfClock(seconds: number): void {
+export function werewolfClock(left: number): void {
+  const seconds = Math.round(left);
   const clock = document.getElementById("clock");
   if (!clock) return;
   const rest = String(seconds % 60).padStart(2, "0");
@@ -393,8 +506,9 @@ export function werewolfHow(rules: Rules): string[] {
       return `${capital(name)}: ${werewolfLine(`about-${role}`)}${from}`;
     }),
     `By day you have ${String(minutes)} minutes to talk, out loud or in chat. The vote starts sooner when more than half are ready.`,
-    "Whoever gets the most votes is out. If it's a tie, or most want nobody, nobody is.",
+    "In a vote, tap somebody and then press the button. Whoever gets the most votes is out. If it's a tie, or most want nobody, nobody is.",
     `The ${village} wins when no ${wolf} is left. The ${wolves} win when they are half of those left.`,
+    "If the table is filled up with computer players, they are marked as such. They know only what a person in their seat would. They hear only the lines you press at the table, not your voice or the chat.",
     "Your voice stays on at night, and everybody near hears it.",
     "Miss a night and a vote in a row and you're out. If you leave, you're out too.",
     "Dmitry Davidoff made up the first game like this, and Andrew Plotkin brought in the wolves.",

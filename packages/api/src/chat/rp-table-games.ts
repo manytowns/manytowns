@@ -5,6 +5,7 @@
  */
 
 import { named } from "./rp-table-look.ts";
+import { MAX_PLAYERS, MIN_PLAYERS } from "./rp-werewolf-words.ts";
 
 export type GameId =
   | "draw-poker"
@@ -89,6 +90,11 @@ export interface GameKind {
   mostComputers: number;
   /** Computer players it starts with, unless somebody picks another number. */
   usualComputers?: number;
+  /**
+   * Computer players only make up the numbers here, and all play alike. This is the fewest that
+   * can play, so it is asked how many the table is filled up to, from this many.
+   */
+  fillsUpFrom?: number;
   /** The most people at a tournament's table, where that isn't two or five. */
   mostPeople?: number;
   /** Always against the house: for fun, or for currency where the house has some. */
@@ -573,7 +579,9 @@ export const GAMES: readonly GameKind[] = [
     about: "5-12 players",
     chips: false,
     forCurrency: false,
-    mostComputers: 0,
+    mostComputers: MAX_PLAYERS - 1,
+    usualComputers: 0,
+    fillsUpFrom: MIN_PLAYERS,
     noTournament: true,
     rules: [
       {

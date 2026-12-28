@@ -3,7 +3,20 @@
 import type { Setup } from "../chat/rp-table-games.ts";
 import type { TablePerson } from "./table-game.ts";
 
-const NAMES = ["Old Hob", "Nettie Crane", "Silas Toe"] as const;
+/** Most games only need the first three. */
+const NAMES = [
+  "Old Hob",
+  "Nettie Crane",
+  "Silas Toe",
+  "Maud Fenn",
+  "Perrin Moss",
+  "Odile Marsh",
+  "Tam Rusk",
+  "Griet Holloway",
+  "Wren Abbey",
+  "Barnaby Pike",
+  "Isolde Thorn",
+] as const;
 const PREFIX = "computer-";
 
 /** How long they seem to think, so that people can follow what they do. */

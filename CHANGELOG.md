@@ -21,6 +21,9 @@ What changed for people who play or run a game, newest first.
   votes, so that nobody has to sit out. Nothing on a screen gives away who does something at night. Two wolves can
   write to each other then. Their lines are kept as whispers are, and can be reported in the same way. Voice stays on
   at night, and everybody near hears it.
+- Werewolf can be filled up with computer players, so that a few people are enough, or one. It is off unless whoever
+  starts the table chooses it. They are always marked as computer players and know only what a person in their seat
+  would. They hear the ready-made lines that people press at the table, not voice or chat.
 - **A game can make another story of it.** Its look can rename werewolf, its roles and both sides, put what is said in
   other words, and bring a picture for each role. See "The game tables" in `packages/theme/README.md`.
 - **Raffles at the tables.** Whoever starts one names a prize, or sets what a ticket costs in local currency and the

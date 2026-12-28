@@ -6,6 +6,9 @@
  * Who is what only leaves the server for those who may know: yourself, a wolf's own kind, everybody
  * who is out, and all of them when it is over. A night always takes its full time and nothing a
  * screen shows the others changes in it, or people could tell who has something to do.
+ *
+ * Computer players (werewolf-computers.ts) are always shown as such. They have picked by the time
+ * night has fallen, and by day and in the vote one of them does something every few seconds.
  */
 import { randomInt } from "node:crypto";
 import { PLAIN_SETUP, ruleOf, type Setup } from "../chat/rp-table-games.ts";
@@ -20,7 +23,8 @@ import {
   type Role,
   type Side,
 } from "../chat/rp-werewolf-words.ts";
-import type { WerewolfPlayerView, WerewolfView } from "../chat/rp-werewolf.ts";
+import type { WerewolfPlayerView, WerewolfSaying, WerewolfView } from "../chat/rp-werewolf.ts";
+import { computersFor, isComputer } from "./computers.ts";
 import {
   linesByRound,
   TableError,
@@ -31,9 +35,25 @@ import {
   type TableLog,
   type TablePerson,
 } from "./table-game.ts";
+import {
+  newMind,
+  pickAtNight,
+  speak,
+  voteOf,
+  type CastVote,
+  type Mind,
+  type Spoken,
+  type SpokenKind,
+} from "./werewolf-computers.ts";
 
 const NIGHT_MS = 45_000;
 const VOTE_MS = 30_000;
+/** With computer players, days and votes are cut into pieces of this length. All divide by it. */
+const BEAT_MS = 3_000;
+/** They have all voted after so many of the ten beats in a vote. */
+const VOTE_BEATS = 6;
+/** The most lines one person can say to the computer players in a day. */
+const MOST_LINES = 20;
 /** Below this, when people got up in the middle, those left can agree to stop. */
 const TOO_FEW = 4;
 /** So many nights and votes in a row without a sign, and somebody is out. */
@@ -44,6 +64,8 @@ const MOVED_ON = "The game has moved on. Look again.";
  * people would also say who hasn't done anything yet.
  */
 const CLOCK = "clock";
+/** The same, while it is only time for the next computer player to do something. */
+const COMPUTER_CLOCK = "computer-clock";
 
 interface Seat extends TablePerson {
   /** Plays in the next game. */
@@ -63,6 +85,8 @@ interface Player extends TablePerson {
   missed: number;
   /** For the seer: everybody they looked at, and whether that was a wolf. */
   seen: Array<{ id: string; isWolf: boolean; day: number }>;
+  /** Only a computer player has one. */
+  mind?: Mind;
 }
 
 export interface WerewolfState extends TableLog {
@@ -85,6 +109,14 @@ export interface WerewolfState extends TableLog {
   news: string[];
   /** Who won the last game; null when it was stopped. */
   winner: Side | null;
+  /** How many beats of this day or vote are over. */
+  beat: number;
+  /** What was said to and by the computer players in this game. Only today's lines have words. */
+  said: Spoken[];
+  /** Who voted for whom in this game. */
+  votes: CastVote[];
+  /** The computer players who speak next, and what was said to them. */
+  turns: Array<{ id: string; asked?: SpokenKind }>;
 }
 
 const seated = (t: WerewolfState): Seat[] => t.seats.filter(({ left }) => !left);
@@ -104,9 +136,16 @@ const canStop = (t: WerewolfState): boolean =>
   isOn(t) &&
   still(t).length < TOO_FEW &&
   t.players.some(({ out }) => out === "left" || out === "missing");
-/** More than half of those still in. */
+const people = (t: WerewolfState): Player[] => still(t).filter(({ mind }) => !mind);
+const computers = (t: WerewolfState): Player[] => still(t).filter(({ mind }) => mind);
+/** More than half of the people still in. Computer players go along with them. */
 const isMost = (t: WerewolfState, who: readonly string[]): boolean =>
-  still(t).filter(({ id }) => who.includes(id)).length * 2 > still(t).length;
+  people(t).filter(({ id }) => who.includes(id)).length * 2 > people(t).length;
+/** Who would play if the game started now, computer players last. */
+function comingTo(t: WerewolfState): TablePerson[] {
+  const ready = seated(t).filter((seat) => seat.in);
+  return ready.length > 0 ? [...ready, ...computersFor(t.setup, ready.length)] : [];
+}
 
 function shuffled<T>(list: readonly T[]): T[] {
   const mixed = [...list];
@@ -126,7 +165,7 @@ function mostPicked(players: readonly Player[]): string[] {
 }
 
 function begin(t: WerewolfState): void {
-  const coming = seated(t).filter((seat) => seat.in);
+  const coming = comingTo(t);
   if (coming.length < MIN_PLAYERS) {
     throw new TableError(`It takes ${MIN_PLAYERS} people to play.`);
   }
@@ -137,9 +176,10 @@ function begin(t: WerewolfState): void {
     out: null,
     missed: 0,
     seen: [],
+    ...(isComputer(id) ? { mind: newMind() } : {}),
   }));
   for (const seat of t.seats) seat.in = false;
-  Object.assign(t, { winner: null, kept: null, stops: [], news: [], day: 0 });
+  Object.assign(t, { winner: null, kept: null, stops: [], news: [], day: 0, said: [], votes: [] });
   t.games += 1;
   for (const player of t.players) note(t, player, `is ${aRole(roleName(player.role))}.`);
   fallAsleep(t);
@@ -148,7 +188,9 @@ function begin(t: WerewolfState): void {
 function enter(t: WerewolfState, phase: WerewolfState["phase"]): void {
   t.phase = phase;
   t.step += 1;
+  t.beat = 0;
   t.ready = [];
+  t.turns = [];
   for (const player of t.players) delete player.pick;
 }
 
@@ -156,6 +198,70 @@ function fallAsleep(t: WerewolfState): void {
   t.day += 1;
   enter(t, "night");
   say(t, null, werewolfLine(t.day === 1 ? "night-first" : "night"));
+  // All at once, so that nothing shows when any of them did something.
+  for (const one of computers(t)) one.pick = pickAtNight(viewFor(t, one.id), one.mind!, t);
+}
+
+/** Every computer player says something, and some of them more than once. */
+function startDay(t: WerewolfState): void {
+  enter(t, "day");
+  // Later on it only matters who said what about whom.
+  t.said = t.said
+    .filter(({ kind }) => kind !== "other" && kind !== "ask")
+    .map((one) => ({ ...one, text: "" }));
+  const order = shuffled(computers(t)).map(({ id }) => ({ id }));
+  const again = () => order.filter(() => randomInt(100) < 45);
+  t.turns = [...order, ...again(), ...again()];
+}
+
+/** Whoever is next in turn and has something to say. */
+function letOneSpeak(t: WerewolfState): void {
+  for (let next = t.turns.shift(); next; next = t.turns.shift()) {
+    const one = computers(t).find(({ id }) => id === next!.id);
+    const line = one && speak(viewFor(t, one.id), one.mind!, t, next.asked);
+    if (!line) continue;
+    hear(t, line, randomInt(100) < 60);
+    return;
+  }
+  // With no people left in there is nobody to wait for.
+  if (people(t).length === 0) callVote(t);
+}
+
+/** Something was said. A computer player who is accused or asked may answer next. */
+function hear(t: WerewolfState, line: Spoken, isAnswered: boolean): void {
+  t.said.push(line);
+  const { who, kind, isWolf } = line;
+  const isAgainst = kind === "suspect" || kind === "ask" || (kind === "result" && isWolf);
+  if (isAnswered && isAgainst && computers(t).some(({ id }) => id === who)) {
+    t.turns.unshift({ id: who!, asked: kind });
+  }
+}
+
+function letSomeVote(t: WerewolfState, most: number): void {
+  const waiting = shuffled(computers(t).filter(({ pick }) => pick === undefined));
+  for (const one of waiting.slice(0, most)) one.pick = voteOf(viewFor(t, one.id), one.mind!, t);
+}
+
+const isVoted = (t: WerewolfState): boolean => still(t).every(({ pick }) => pick !== undefined);
+
+/** How long this night, day or vote takes. */
+const phaseMs = (t: WerewolfState): number =>
+  t.phase === "night"
+    ? NIGHT_MS
+    : t.phase === "vote"
+      ? VOTE_MS
+      : Number(ruleOf("werewolf", t.setup, "minutes")) * 60_000;
+const hasBeats = (t: WerewolfState): boolean =>
+  (t.phase === "day" || t.phase === "vote") && computers(t).length > 0;
+/** How many beats come after this one. */
+const beatsLeft = (t: WerewolfState): number =>
+  hasBeats(t) ? phaseMs(t) / BEAT_MS - 1 - t.beat : 0;
+
+function playBeat(t: WerewolfState): void {
+  t.beat += 1;
+  if (t.phase === "day") return letOneSpeak(t);
+  letSomeVote(t, Math.ceil(computers(t).length / VOTE_BEATS));
+  if (isVoted(t)) countVotes(t);
 }
 
 function putOut(t: WerewolfState, player: Player, how: Out): void {
@@ -200,7 +306,7 @@ function wake(t: WerewolfState): void {
     putOut(t, victim, "night");
   } else tell(t, werewolfLine(t.day === 1 ? "dawn-first" : "dawn-quiet"));
   dropMissing(t);
-  if (!isOver(t)) enter(t, "day");
+  if (!isOver(t)) startDay(t);
 }
 
 function callVote(t: WerewolfState): void {
@@ -210,10 +316,13 @@ function callVote(t: WerewolfState): void {
 
 function countVotes(t: WerewolfState): void {
   t.news = [];
+  letSomeVote(t, MAX_PLAYERS);
   const voters = still(t);
-  for (const { name, pick } of voters) {
+  for (const { id: by, name, pick } of voters) {
     const whom = t.players.find(({ id }) => id === pick);
-    if (whom) say(t, { name }, `votes for ${whom.name}.`);
+    if (!whom) continue;
+    say(t, { name }, `votes for ${whom.name}.`);
+    t.votes.push({ day: t.day, by, who: whom.id });
   }
   const most = mostPicked(voters);
   const nobody = voters.filter(({ pick }) => pick === null).length;
@@ -272,6 +381,43 @@ function checkPick(t: WerewolfState, me: Player, pick: string | null): void {
   }
 }
 
+/** The lines people can say to the computer players, who don't hear anything else. */
+const SAYINGS: Record<WerewolfSaying, (name: string) => Pick<Spoken, "kind" | "text" | "isWolf">> =
+  {
+    suspect: (name) => ({ kind: "suspect", text: `I suspect ${name}.` }),
+    trust: (name) => ({ kind: "trust", text: `I trust ${name}.` }),
+    ask: (name) => ({ kind: "ask", text: `Who do you suspect, ${name}?` }),
+    wolf: (name) => ({ kind: "result", isWolf: true, text: seerSays(name, "") }),
+    clear: (name) => ({ kind: "result", isWolf: false, text: seerSays(name, "not ") }),
+  };
+const seerSays = (name: string, not: string): string =>
+  `I'm the ${roleName("seer")}. I looked at ${name}: ${not}${aRole(roleName("wolf"))}.`;
+
+function sayLine(t: WerewolfState, me: Player, { line, who }: TableAction): void {
+  if (t.phase !== "day") throw new TableError(MOVED_ON);
+  const whom = still(t).find(({ id }) => id === who);
+  if (!whom || whom === me) throw new TableError("Pick somebody else who is still in.");
+  if (computers(t).length === 0 || typeof line !== "string" || !Object.hasOwn(SAYINGS, line)) {
+    throw new TableError("There's nobody here who would hear that.");
+  }
+  const said = SAYINGS[line as WerewolfSaying](whom.name);
+  const mine = t.said.filter(({ by, day }) => by === me.id && day === t.day);
+  if (mine.length >= MOST_LINES) throw new TableError("You've said enough for today.");
+  if (said.kind !== "ask" && mine.some(({ text }) => text === said.text)) {
+    throw new TableError("You said that already today.");
+  }
+  me.missed = 0;
+  hear(t, { by: me.id, day: t.day, who: whom.id, ...said }, true);
+  // Late in the day, when they had all said their piece, somebody still has an answer.
+  if (t.turns.length < 2 && said.kind !== "ask") {
+    t.turns.push(
+      ...shuffled(computers(t))
+        .slice(0, 2)
+        .map(({ id }) => ({ id })),
+    );
+  }
+}
+
 function takePart(t: WerewolfState, me: Player, action: TableAction): void {
   if (action.do === "pick") {
     if (t.phase !== "night" && t.phase !== "vote") throw new TableError(MOVED_ON);
@@ -280,9 +426,14 @@ function takePart(t: WerewolfState, me: Player, action: TableAction): void {
     checkPick(t, me, who);
     me.pick = who;
     // Votes are open, so nothing is given away by ending early.
-    if (t.phase === "vote" && still(t).every(({ pick }) => pick !== undefined)) countVotes(t);
+    if (t.phase === "vote" && isVoted(t)) countVotes(t);
+    // A computer player leaves it to the person who is a wolf with it.
+    if (t.phase === "night" && me.role === "wolf") {
+      for (const one of computers(t)) if (one.role === "wolf") one.pick = who;
+    }
     return;
   }
+  if (action.do === "say") return sayLine(t, me, action);
   if (action.do === "vote-now") {
     if (t.phase !== "day") throw new TableError(MOVED_ON);
     me.missed = 0;
@@ -304,7 +455,7 @@ function takePart(t: WerewolfState, me: Player, action: TableAction): void {
 }
 
 function viewPlayer(t: WerewolfState, player: Player, me?: Player): WerewolfPlayerView {
-  const { id, name, face, role, out, pick } = player;
+  const { id, name, face, role, out, pick, mind } = player;
   const isShown = out !== null && ruleOf("werewolf", t.setup, "show") === true;
   const areBothWolves = me?.role === "wolf" && role === "wolf";
   const mayKnow = !isOn(t) || player === me || isShown || areBothWolves || Boolean(me?.out);
@@ -313,7 +464,56 @@ function viewPlayer(t: WerewolfState, player: Player, me?: Player): WerewolfPlay
     ...{ id, name, face, out },
     role: mayKnow ? role : null,
     ...(maySeePick && pick !== undefined ? { pick } : {}),
-    left: t.seats.find((seat) => seat.id === id)?.left ?? true,
+    left: !mind && (t.seats.find((seat) => seat.id === id)?.left ?? true),
+    computer: mind !== undefined,
+  };
+}
+
+function viewFor(t: WerewolfState, id: string | null): WerewolfView {
+  const me = t.players.find(
+    (one) => one.id === id && (one.mind || seated(t).some((s) => s.id === id)),
+  );
+  const seat = seated(t).find((one) => one.id === id) ?? (me && { id: me.id, in: false });
+  const filling = isOn(t) ? [] : comingTo(t).filter((one) => isComputer(one.id));
+  const waiting = [
+    ...seated(t).filter((one) => !isOn(t) || !t.players.some((p) => p.id === one.id)),
+    ...filling.map((one) => ({ ...one, in: true })),
+  ];
+  return {
+    kind: "werewolf",
+    phase: t.phase,
+    games: t.games,
+    step: t.step,
+    day: t.day,
+    players: t.players.map((player) => viewPlayer(t, player, me)),
+    waiting: waiting.map((one) => ({
+      ...{ id: one.id, name: one.name, face: one.face },
+      in: one.in,
+      computer: isComputer(one.id),
+    })),
+    me: seat
+      ? {
+          id: seat.id,
+          in: seat.in,
+          role: me?.role ?? null,
+          isPlaying: isOn(t) && me !== undefined && !me.out,
+          seen: me?.seen ?? [],
+          kept: me?.role === "healer" ? t.kept : null,
+        }
+      : null,
+    ready: t.ready,
+    stops: t.stops,
+    canStop: canStop(t),
+    news: t.news,
+    winner: t.winner,
+    hasWon: me !== undefined && hasWon(t, me),
+    canStart: !isOn(t) && comingTo(t).length >= MIN_PLAYERS,
+    hasFreeSeat: seated(t).length < MAX_PLAYERS,
+    said: t.said
+      .filter(({ day, text }) => day === t.day && text)
+      .map(({ by, text }) => ({ by, text })),
+    laterMs: beatsLeft(t) * BEAT_MS,
+    log: t.log.filter(({ staffOnly }) => !staffOnly),
   };
 }
 
@@ -336,6 +536,10 @@ export const werewolf: TableGame<WerewolfState> = {
     stops: [],
     news: [],
     winner: null,
+    beat: 0,
+    said: [],
+    votes: [],
+    turns: [],
     log: [],
     lines: 0,
   }),
@@ -359,7 +563,7 @@ export const werewolf: TableGame<WerewolfState> = {
     // Nobody can be voted out who isn't there, and whoever picked them has to pick again.
     if (t.phase === "vote") for (const one of t.players) if (one.pick === id) delete one.pick;
     if (isOver(t)) return;
-    if (t.phase === "vote" && still(t).every(({ pick }) => pick !== undefined)) countVotes(t);
+    if (t.phase === "vote" && isVoted(t)) countVotes(t);
     else if (t.phase === "day" && isMost(t, t.ready)) callVote(t);
   },
 
@@ -385,7 +589,8 @@ export const werewolf: TableGame<WerewolfState> = {
   },
 
   timeOut(t) {
-    if (t.phase === "night") wake(t);
+    if (beatsLeft(t) > 0) playBeat(t);
+    else if (t.phase === "night") wake(t);
     else if (t.phase === "day") callVote(t);
     else if (t.phase === "vote") countVotes(t);
   },
@@ -395,21 +600,17 @@ export const werewolf: TableGame<WerewolfState> = {
   },
 
   turn: (t) => ({
-    waitingOn: isOn(t) ? [CLOCK] : [],
-    number: t.step,
-    ms:
-      t.phase === "night"
-        ? NIGHT_MS
-        : t.phase === "vote"
-          ? VOTE_MS
-          : Number(ruleOf("werewolf", t.setup, "minutes")) * 60_000,
+    waitingOn: !isOn(t) ? [] : [beatsLeft(t) > 0 ? COMPUTER_CLOCK : CLOCK],
+    number: t.step * 1_000 + t.beat,
+    ms: hasBeats(t) ? BEAT_MS : phaseMs(t),
   }),
 
   isQuiet: (t) => t.phase === "night",
 
   pair(t) {
     const [one, other, more] = still(t).filter(({ role }) => role === "wolf");
-    return t.phase === "night" && one && other && !more ? [one.id, other.id] : null;
+    const isBetweenPeople = one && other && !more && !one.mind && !other.mind;
+    return t.phase === "night" && isBetweenPeople ? [one.id, other.id] : null;
   },
 
   ended: (t) =>
@@ -427,44 +628,7 @@ export const werewolf: TableGame<WerewolfState> = {
   // A side wins together, so nobody owes anybody in particular.
   debts: () => [],
 
-  view(t, id): WerewolfView {
-    const seat = seated(t).find((one) => one.id === id);
-    const me = seat && t.players.find((one) => one.id === seat.id);
-    const waiting = seated(t).filter((one) => !isOn(t) || !t.players.some((p) => p.id === one.id));
-    return {
-      kind: "werewolf",
-      phase: t.phase,
-      games: t.games,
-      step: t.step,
-      day: t.day,
-      players: t.players.map((player) => viewPlayer(t, player, me)),
-      waiting: waiting.map(({ id: who, name, face, in: isIn }) => ({
-        id: who,
-        name,
-        face,
-        in: isIn,
-      })),
-      me: seat
-        ? {
-            id: seat.id,
-            in: seat.in,
-            role: me?.role ?? null,
-            isPlaying: isOn(t) && me !== undefined && !me.out,
-            seen: me?.seen ?? [],
-            kept: me?.role === "healer" ? t.kept : null,
-          }
-        : null,
-      ready: t.ready,
-      stops: t.stops,
-      canStop: canStop(t),
-      news: t.news,
-      winner: t.winner,
-      hasWon: me !== undefined && hasWon(t, me),
-      canStart: !isOn(t) && seated(t).filter((one) => one.in).length >= MIN_PLAYERS,
-      hasFreeSeat: seated(t).length < MAX_PLAYERS,
-      log: t.log.filter(({ staffOnly }) => !staffOnly),
-    };
-  },
+  view: viewFor,
 
   rounds: (moves) =>
     linesByRound(moves, ({ games }) => games).map(({ round, at, lines, end: last }) => ({
