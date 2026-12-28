@@ -28,7 +28,16 @@ const KEPT_FOR = sql`interval '24 hours'`;
 const FULL = "Too many people came in just now. Come back in an hour.";
 const DEADLINE_MS = 5_000;
 
-const { characters, doors, doorSecrets, papers, playerBans, playerRoomPresence, players } = schema;
+const {
+  characters,
+  chatMessages,
+  doors,
+  doorSecrets,
+  papers,
+  playerBans,
+  playerRoomPresence,
+  players,
+} = schema;
 
 type Parts = Pick<GameParts, "visitors" | "characters" | "accountDeleted">;
 
@@ -158,6 +167,8 @@ export function createVisitors(
       const characterIds = theirs.map(({ id }) => id);
       await game.accountDeleted?.(tx, { playerId, characterIds });
       await emptyPictures(tx, playerId);
+      // Here, and not with the row below, which may have to stay.
+      await tx.delete(chatMessages).where(eq(chatMessages.playerId, playerId));
       const copies = copiesOf(playerId);
       await tx.delete(doors).where(sql`starts_with(${doors.roomPath}, ${copies})`);
       await tx

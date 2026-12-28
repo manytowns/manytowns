@@ -2,6 +2,15 @@
 
 What changed for people who play or run a game, newest first.
 
+## [Unreleased] (follows 0.1.12)
+
+### Fixed
+
+- What a visitor without an account said is deleted with them in every case. It stayed for up to 30 days when somebody
+  had whispered with them or reported them, or when they were banned. The chat panel now tells visitors that their words
+  go a day after they were last here, not after 30 days. Whispers and private messages stay locked for 30 days, as it
+  says beside them.
+
 ## [0.1.12] - 2026-12-28
 
 ### Added

@@ -699,7 +699,7 @@ ${theme.formerNames}
     <div id="rp-announcement" role="status" hidden></div>
     <div id="rp-ic-half">
       <div class="rp-log" id="rp-log" role="log" aria-live="polite" aria-label="In character">
-        <p class="rp-system">People near you hear this. What is said aloud is kept for ${CHAT_KEPT_DAYS} days.</p>
+        <p class="rp-system" id="rp-ic-kept">People near you hear this. What is said aloud is kept for ${CHAT_KEPT_DAYS} days.</p>
       </div>
       <div class="rp-modes"><div class="rp-pick" role="group" aria-label="How to say it">
         <button class="rp-mode" id="rp-mode-say" type="button" aria-pressed="true">Say</button>
@@ -962,6 +962,7 @@ export function registerChatRoutes(
     }
     return reply.header("cache-control", "no-store").send({
       ...(await personaPayload(db, player)),
+      isVisitor: isVisitor(player),
       emitVerification: emitSigner.verificationKey,
     });
   });
