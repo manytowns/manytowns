@@ -329,6 +329,10 @@ export const GAMES: readonly GameKind[] = [
 
 export const gameKind = (id: string): GameKind | undefined => GAMES.find((one) => one.id === id);
 
+/** How currency changes hands, after the line that says who owes it. */
+export const whenMoved = (paid = false): string =>
+  paid ? " The game moves it by itself." : " Staff can move it after the game.";
+
 /** Whether a game can be played for this at all. */
 export const isPlayedFor = (kind: GameKind, stakes: string): boolean =>
   stakes === "fun" || (stakes === "currency" ? kind.forCurrency : !kind.isAgainstHouse);
