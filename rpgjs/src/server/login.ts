@@ -2,6 +2,7 @@ import { createHash, randomBytes } from "node:crypto";
 import type { Request, Response, Router } from "express";
 import type { SealedCookies } from "./cookies";
 import type { Settings } from "./settings";
+import { isVisit } from "./visitors.ts";
 
 const SESSION = "do-session";
 const ON_THE_WAY = "do-login";
@@ -175,9 +176,10 @@ export function sessions(
   // Logging out starts here and then ends the sign-in too.
   app.get("/log-out", (request, reply) => {
     const home = session(request)?.home;
+    const isVisiting = isVisit(session(request));
     reply.set("cache-control", "no-store").clearCookie(SESSION);
-    // A guest has no account here to be signed out of.
-    reply.redirect(303, home ?? logOutUrl);
+    // Neither a guest nor a visitor has an account here to be signed out of.
+    reply.redirect(303, home ?? (isVisiting ? "/" : logOutUrl));
   });
 
   return {

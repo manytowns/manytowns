@@ -1,6 +1,7 @@
 import { and, eq, isNull, schema, type Db } from "@manytowns/db";
 import type { ApiConfig } from "../config.ts";
 import { isBehindDoor, pathsBehindDoors } from "../doors.ts";
+import { sharedRoom } from "../visitors/copies.ts";
 import {
   moduleDoorOf,
   mapStorageRoomUrl,
@@ -95,7 +96,8 @@ export async function roomAccessDecisionByPath(db: Db, path: string): Promise<Ro
 }
 
 /** What staff called the room at this path, or its module. */
-export async function roomNameByPath(db: Db, path: string): Promise<string | undefined> {
+export async function roomNameByPath(db: Db, asked: string): Promise<string | undefined> {
+  const path = sharedRoom(asked);
   const [room] = await db
     .select({ name: schema.rooms.name })
     .from(schema.rooms)

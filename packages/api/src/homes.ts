@@ -14,6 +14,7 @@ import {
 import { loadSelectedCharacter } from "./character-selection.ts";
 import type { ApiConfig } from "./config.ts";
 import { doorAreaOf } from "./home-doors.ts";
+import { isVisitor } from "./identity.ts";
 import {
   fetchServedWam,
   mapStorageRoot,
@@ -185,12 +186,22 @@ export function createHomes(
     return new Map(mine.map(({ kind, name }) => [kind, name]));
   }
 
+  /** Somebody who is deleted tomorrow takes no place from anybody. */
+  async function isVisiting(id: string): Promise<boolean> {
+    const player = await db.query.players.findFirst({
+      columns: { authentikSub: true },
+      where: eq(players.id, id),
+    });
+    return player !== undefined && isVisitor(player);
+  }
+
   async function read(player: HomePlayer, room: string): Promise<PlaceSettings[]> {
-    const [wam, claims, doorsHere, character] = await Promise.all([
+    const [wam, claims, doorsHere, character, visits] = await Promise.all([
       fetchServedWam(config, room, fetchImpl),
       claimsIn(room),
       db.select({ area: doors.areaName }).from(doors).where(eq(doors.roomPath, room)),
       loadSelectedCharacter(db, player.id),
+      isVisiting(player.id),
     ]);
     const has = character ? await kindsOf(db, character.id) : new Map();
     return plotsIn(wam, room).map(({ area: { id, name }, kind, owner, isForAnybody }) => {
@@ -204,7 +215,10 @@ export function createHomes(
         isTaken: !isVacant,
         isMine: home !== null && home.characterId === character?.id,
         isFree:
-          character !== null && !has.has(kind) && ((isVacant && isForAnybody) || isTheirsUnset),
+          character !== null &&
+          !visits &&
+          !has.has(kind) &&
+          ((isVacant && isForAnybody) || isTheirsUnset),
         name: home?.name ?? null,
         door: doorsHere.some((door) => door.area === doorArea) ? doorArea : null,
         sign: home && kind !== "home" ? { isOpen: home.isOpen, offers: home.offers } : null,
@@ -252,6 +266,8 @@ export function createHomes(
     const uuid = player.gameUserUuid;
     const character = await loadSelectedCharacter(db, player.id);
     if (!uuid || !character) throw new HomeRefusal(409, "Pick a character first.");
+    if (await isVisiting(player.id))
+      throw new HomeRefusal(403, "Only somebody with an account can have a place here.");
     if (character.status !== "active")
       throw new HomeRefusal(409, `${character.name} can't take a place now.`);
     const wam = await fetchServedWam(config, room, fetchImpl);

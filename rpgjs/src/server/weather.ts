@@ -88,6 +88,7 @@ export function townWeather(
       if (!rooms.has(room)) rooms.set(room, { address, askAt: 0 });
       look(room).catch((error) => console.error("No word of the weather:", error));
     },
+    forget: (room: string): void => void rooms.delete(room),
     async lookAgain(isInUse: (room: string) => boolean): Promise<void> {
       for (const room of rooms.keys()) {
         if (!isInUse(room)) continue;

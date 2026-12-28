@@ -206,6 +206,12 @@ export function openRooms(
         await openOnce(id, wamUrl).catch((error) => console.error("A map can't be read:", error));
       }
     },
+    /** Read afresh when somebody comes again. False while somebody is on the way in. */
+    forget(id: string): boolean {
+      if (busy.has(id)) return false;
+      rooms.delete(id);
+      return true;
+    },
     arrive: ({ map, wam }: Room, at: string): Point => spotIn(arrivalsAt(map, wam, at)),
   };
 }

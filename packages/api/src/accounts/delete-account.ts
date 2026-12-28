@@ -146,7 +146,7 @@ async function deleteSignIn(signIns: SignIns, pk: number): Promise<void> {
   }
 }
 
-async function emptyCharacters(tx: Tx, playerId: string): Promise<string[]> {
+export async function emptyCharacters(tx: Tx, playerId: string): Promise<string[]> {
   const characters = await tx
     .select({ id: schema.characters.id })
     .from(schema.characters)
@@ -173,7 +173,7 @@ async function emptyCharacters(tx: Tx, playerId: string): Promise<string[]> {
 }
 
 /** Pictures in use stay on the maps, without a name and without the photo they were made from. */
-async function emptyPictures(tx: Tx, playerId: string): Promise<void> {
+export async function emptyPictures(tx: Tx, playerId: string): Promise<void> {
   const theirs = eq(schema.playerArt.playerId, playerId);
   await tx.delete(schema.playerArt).where(and(theirs, ne(schema.playerArt.state, "approved")));
   await tx

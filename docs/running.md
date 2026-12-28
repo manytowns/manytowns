@@ -130,7 +130,8 @@ a page the microphone without it.
 
 In `.env`, `TRUSTED_PROXIES` says where that something reaches Docker from, as address ranges with commas
 between them. Anytown's `setup.sh` fills it in for something on the same computer. Without it, links in
-emails start with `http://`, and the limits on sign-up count all your players as one.
+emails start with `http://`, the limits on sign-up count all your players as one, and [visitors without an
+account](a-game.md#without-an-account) are only counted all together.
 
 Two games can run on one server. In the second one's `.env`, choose ports nobody else has: `HTTP_PORT`, such
 as `127.0.0.1:8081`, and `PLATFORM_DB_PORT`, such as `5434`. A game on 0.1.1 or older can be the first one.
@@ -240,6 +241,8 @@ What to know:
 - It needs three addresses with HTTPS: `play.`, `app.` and `maps.` ([A real address](#a-real-address)).
 - A game with a sign-in of its own can't use this. A game without Anytown's scripts adds `docker-compose.light.yml`
   to `COMPOSE_FILE`, after `docker-compose.blank.yml`.
+- A demo works here too: with [`visitors`](a-game.md#without-an-account) in your game, anybody can try it without an
+  account, and there is still no sign-in server.
 - To let people sign up later, set `"signIn": "email"` and fill in the mail settings. You keep your characters when
   you use the same email address.
 

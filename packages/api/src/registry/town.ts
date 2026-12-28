@@ -1,4 +1,5 @@
 import { and, eq, isNotNull, schema, type Db } from "@manytowns/db";
+import { isOwnDoor, readCopy } from "../visitors/copies.ts";
 import { moduleDoorOf } from "../world-registry.ts";
 
 const { doors, rooms, worlds } = schema;
@@ -19,16 +20,19 @@ async function hubOf(db: Db, path: string): Promise<string | null> {
 /**
  * Which town a room belongs to: the group staff put it in on the Maps page. The rooms modules are
  * run in belong to the town whose lounge their doors are in, and a room behind a door, when it is
- * in no group, to the town the door is in. Any other room is a town by itself.
+ * in no group, to the town the door is in. Any other room is a town by itself. A visitor who has the
+ * town alone has it to themselves.
  */
 export async function townOf(db: Db, path: string, lounge?: string): Promise<string> {
+  const copy = readCopy(path);
+  if (copy) return `visit:${copy.playerId}`;
   let at = moduleDoorOf(path) ? (lounge ?? path) : path;
   for (let deep = 0; deep < DEEPEST; deep++) {
     const hub = await hubOf(db, at);
     if (hub) return hub;
     const door = await db.query.doors.findFirst({
       columns: { roomPath: true },
-      where: eq(doors.targetPath, at),
+      where: and(eq(doors.targetPath, at), isOwnDoor),
       orderBy: doors.id,
     });
     if (!door) break;

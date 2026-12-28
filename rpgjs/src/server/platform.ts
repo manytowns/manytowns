@@ -15,6 +15,22 @@ export type Arriving =
   | { askPassword: { isWrong: boolean; name: string } }
   | { who: string };
 
+/** What the page for visitors says (visitors.ts). */
+export interface VisitorsPage {
+  welcome: string | null;
+  pick: {
+    question: string;
+    choices: readonly { id: string; name: string; about?: string }[];
+  } | null;
+  /** To start with. */
+  name: string;
+  /** Who this browser came in as before, when they are still there. */
+  me: string | null;
+  /** Why nobody new can come in now. */
+  full: string | null;
+}
+export type LetIn = { refused: string; title: string } | { who: string };
+
 export type Entrance =
   /** Why not, in words for the player. */
   | { refused: string; title?: string; signedOut?: boolean }
@@ -32,6 +48,8 @@ export type Entrance =
       /** Here with a pass from another world, without an account. */
       isGuest: boolean;
       token: string;
+      /** Here for a while, without an account. */
+      isVisitor: boolean;
       /** Ways round firewalls for voice. */
       iceServers: unknown[];
       /** Where they start, as scripts count. Otherwise the map says. */
@@ -77,6 +95,11 @@ export function askPlatform({ apiUrl, apiToken, playUrl }: Settings) {
     arrive: (asked: object): Promise<Arriving> => tell("/api/crossing/arrive", asked),
     invited: async (code: string): Promise<boolean> =>
       (await tell("/api/crossing/invited", { code })).isInvited === true,
+    visitorsPage: async (asked: {
+      address: string | null;
+      who?: string;
+    }): Promise<VisitorsPage | null> => (await tell("/api/visitors/page", asked)).page,
+    letVisitorIn: (asked: object): Promise<LetIn> => tell("/api/visitors", asked),
     async welcomed(): Promise<{ address: string; name: string }[]> {
       const { worlds, error } = await ask("/api/crossing/welcomed", {});
       if (!worlds) throw new Error(`No list of the worlds that are welcome: ${error}`);
@@ -150,6 +173,7 @@ export function askPlatform({ apiUrl, apiToken, playUrl }: Settings) {
         picture: access.characterTextures[0].url.replace(playUrl, ""),
         tags: access.tags,
         isGuest: access.isGuest === true,
+        isVisitor: access.isVisitor === true,
         token: access.userRoomToken,
         // Not every install has them, and voice still works without on most networks.
         iceServers: Array.isArray(ways) ? ways : [],

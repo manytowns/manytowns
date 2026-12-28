@@ -8,17 +8,28 @@ What changed for people who play or run a game, newest first.
 
 - **Settings that are coming soon.** In the town that keeps the directory of settings, staff can list one before
   there is a world to visit. The Supported settings page says "Coming soon" for it. Each setting can have a picture,
-  lettering, a sentence or two, a link to a website about it and a notice in small print, and stays with staff until they show it to everybody. Its
-  card can have a panel, a font and colors of its own.
+  lettering, a sentence or two, a link to a website about it and a notice in small print. It stays with staff until
+  they show it to everybody. Its card can have a panel, a font and colors of its own.
+- **People can try a game without an account**, such as in a demo. A game turns it on with `visitors`: nobody has to
+  change anything. Visitors get a name and a figure in one press, and are deleted a day after they were last here. The
+  same browser finds the same character until then. See "Without an account" in `docs/a-game.md`.
+- A game can have its visitors pick something first, such as a people or a trade, and hears what they picked.
+- Each visitor can have the town and its rooms alone, as copies of the same maps where nobody else can come:
+  `haveTownAlone`.
+- A game says how many new visitors may come in an hour, in all and from one internet address, and what the page says
+  when it is full. It is 100 and 10 unless a game changes it.
+- Staff see visitors on the Players page, marked "visitor", and can ban them.
 
 ### Changed
 
-- **The engine's tables change**: `listed_settings` gets `about`, `site`, `site_words`, `notice`, `is_shown` and `look`, its `home` may be
-  empty, and `listed_setting_files` is new (0009). A game that keeps a list of its own migrations adds the same. No other game has to
-  change anything.
+- **The engine's tables change**: `listed_settings` gets `about`, `site`, `site_words`, `notice`, `is_shown` and
+  `look`, its `home` may be empty, and `listed_setting_files` is new (0009). A game that keeps a list of its own
+  migrations adds the same. No other game has to change anything.
 - On Supported settings, the words stand on a panel over the picture.
 - Staff change a setting in the directory with its own Change button. Adding one with a short name that is taken no
   longer writes over it.
+- The `game` service gets `TRUSTED_PROXIES` too, to count visitors by address. A game with a compose file of its own for
+  that service adds it when it turns `visitors` on.
 
 ## [0.1.10] - 2026-12-28
 

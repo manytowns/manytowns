@@ -52,6 +52,10 @@ export function forgetTickets(account: string): void {
   for (const [ticket, visit] of visits) if (visit.account === account) visits.delete(ticket);
 }
 
+/** Somebody was let into this room and may still be on the way. */
+export const isExpected = (room: string): boolean =>
+  [...visits.values()].some((visit) => visit.room === room && Date.now() <= visit.until);
+
 export function useTicket(ticket: unknown): Visit | undefined {
   const visit = visits.get(String(ticket));
   return visit && Date.now() <= visit.until ? visit : undefined;

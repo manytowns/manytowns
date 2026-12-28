@@ -29,6 +29,7 @@ import type { MapRules } from "./maps.ts";
 import type { PeopleRules } from "./people.ts";
 import type { RoomRules } from "./rooms.ts";
 import type { TownRules } from "./town.ts";
+import type { VisitorRules } from "./visitors.ts";
 
 /** Somebody signed in, in the room the server saw them enter. */
 export interface Session {
@@ -74,7 +75,8 @@ export interface GameScreen {
   isForStaff?: boolean;
 }
 
-export interface GameParts extends RoomRules, PeopleRules, TownRules, EventRules, MapRules {
+export interface GameParts
+  extends RoomRules, PeopleRules, TownRules, EventRules, MapRules, VisitorRules {
   /**
    * The game's own pages and answers, under /chat. Whatever needs a scope of its own, such as
    * what only another server asks, goes on `engine.app` in `open`.

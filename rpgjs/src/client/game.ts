@@ -89,7 +89,7 @@ import {
   whoIsAt,
 } from "./screen";
 import { seatsHere } from "./seats";
-import { forGuest, settingsScreen, withoutVoice } from "./settings";
+import { forGuest, forVisitor, settingsScreen, withoutVoice } from "./settings";
 import { settle } from "./settle";
 import { type NamedBox, roomSounds } from "./sounds";
 import { stageVoice } from "./stage";
@@ -171,6 +171,7 @@ export interface Entrance {
   tags: string[];
   /** From another world, without an account here. */
   isGuest: boolean;
+  isVisitor: boolean;
   token: string;
   iceServers: RTCIceServer[];
   voicePass?: VoicePass;
@@ -246,7 +247,7 @@ export async function askIn(room: string, ticket?: string): Promise<Entrance | u
   });
   const said = await answer.json();
   if (said.ticket) return said;
-  if (said.refused) throw new Refused(said.refused, said.title, said.isGuest);
+  if (said.refused) throw new Refused(said.refused, said.title, said);
   location.href =
     said.goTo ?? `/login-screen?playUri=${encodeURIComponent(new URL(room, location.href).href)}`;
   return undefined;
@@ -255,7 +256,7 @@ export class Refused extends Error {
   constructor(
     message: string,
     readonly title = "You can't go in",
-    readonly isGuest = false,
+    readonly who: { isGuest?: boolean; isVisitor?: boolean; isOver?: boolean } = {},
   ) {
     super(message);
   }
@@ -850,6 +851,7 @@ export async function play(
     () => here.entrance.pagesUrl,
   );
   if (first.isGuest) forGuest();
+  if (first.isVisitor) forVisitor();
   if (!first.directCalls && !first.voicePass) withoutVoice();
   const editor = propEditor({ me: middle, changed: () => socket.emit("props") });
   const homes = homesHere({
