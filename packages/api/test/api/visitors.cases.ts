@@ -318,6 +318,49 @@ export function registerVisitorCases() {
       expect(await db.$count(doors, left)).toBe(0);
     });
 
+    it("deletes what they said with them, also when a whisper has to stay", async () => {
+      const [quiet, whispered] = [await letIn(), await letIn()];
+      const [friend] = await db
+        .insert(players)
+        .values({ authentikSub: `friend-${crypto.randomUUID()}`, email: "", displayName: "Ada" })
+        .returning();
+      const line = (playerId: string, body: string) => ({
+        ...{ lane: "ic" as const, playerId, roomId: STREET, name: "Tess", body },
+        ...{ txn: crypto.randomUUID(), verb: "say" as const, x: 1, y: 1 },
+      });
+      const { chatMessages, whisperEscrow } = schema;
+      await db
+        .insert(chatMessages)
+        .values([
+          line(quiet.player.id, "Fresh bread!"),
+          line(whispered.player.id, "Good evening."),
+          line(friend!.id, "Good evening to you."),
+        ]);
+      await db.insert(whisperEscrow).values({
+        ...{ threadKey: crypto.randomUUID(), ciphertext: "x", nonce: "x", keySalt: "x" },
+        ...{ senderPlayerId: whispered.player.id, recipientPlayerId: friend!.id },
+        expiresAt: new Date(Date.now() + 30 * 86_400_000),
+      });
+      const { userRoomToken } = await enter(quiet.who, copyFor(quiet.player.id, STREET));
+      const ask = async (url: string) =>
+        (await open.inject({ url, headers: { "x-room-token": userRoomToken } })).json();
+      expect(await ask("/chat/persona.json")).toMatchObject({ isVisitor: true });
+      expect(await ask("/chat/ooc/now")).toMatchObject({ isVisitor: true });
+
+      for (const { player } of [quiet, whispered]) await lastHere(player.id, 30);
+      await db
+        .delete(schema.playerRoomPresence)
+        .where(eq(schema.playerRoomPresence.playerId, quiet.player.id));
+      await service().sweep();
+      const said = (id: string) => db.$count(chatMessages, eq(chatMessages.playerId, id));
+      expect(await said(quiet.player.id)).toBe(0);
+      expect(await said(whispered.player.id)).toBe(0);
+      expect(await said(friend!.id)).toBe(1);
+      const kept = await db.query.players.findFirst({ where: eq(players.id, whispered.player.id) });
+      expect(kept).toMatchObject({ displayName: "Deleted visitor" });
+      await db.delete(chatMessages).where(eq(chatMessages.playerId, friend!.id));
+    });
+
     it("has no list of properties for them", async () => {
       const { who, player } = await letIn();
       const { userRoomToken } = await enter(who, copyFor(player.id, STREET));

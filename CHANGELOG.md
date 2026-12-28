@@ -22,6 +22,10 @@ What changed for people who play or run a game, newest first.
   places somebody has had light in show more clearly than before. NPCs still can't be seen in the dark.
 - Papers, tracks and other things that staff leave in a pitch-dark room can't be seen until somebody has had light
   there. A figure left as a clue is out of sight whenever no light reaches it, like an NPC.
+- What a visitor without an account said is deleted with them in every case. It stayed for up to 30 days when somebody
+  had whispered with them or reported them, or when they were banned. The chat panel now tells visitors that their words
+  go a day after they were last here, not after 30 days. Whispers and private messages stay locked for 30 days, as it
+  says beside them.
 - **The credits page says what was made with AI tools.** It left those props and pictures out.
 - The credits of the fallen beams, the broken wall and the rubble name the artist whose stones are in them.
 - On narrow phones, the top of one speech bubble was cut off in the scene on the page about Manytowns.

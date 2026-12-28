@@ -5,7 +5,7 @@ by copying Anytown. As it comes, it is already a town to walk and talk in.
 
 A file in it names the version of the engine it is made for. Its scripts fetch that version, and put the
 game in the engine's `games` folder to build the two together. So your game never holds a copy of the
-engine, and a new version changes nothing until you name it.
+engine, and a new version changes nothing until you name it. [versions.md](versions.md) says what the numbers mean.
 
 ## The three rules
 
@@ -158,7 +158,9 @@ name from your list, the first choice and a figure made for them.
 
 - **They are deleted a day after they were last here**, with their character and what they made. Until then, the same
   browser finds the same character. `accountDeleted` is called for each, as when somebody deletes an account. If it
-  throws, the engine tries again an hour later. A visitor in a report or with a ban is emptied and not deleted.
+  throws, the engine tries again an hour later. A visitor who is in a report or a whisper, or has a
+  ban, is emptied and not deleted. What they said aloud goes either way. Whispers and private messages stay
+  locked for 30 days, like everybody's.
 - **`pick`** is up to you: a people, a trade, a team. What they picked reaches `made`, in the same transaction as their
   character. Their look is made after it, so it fits what `characters.lookGuide` says of them by then.
 - **A picture beside a choice**: put it in your look and name it, such as `picture: "try/millers.png"` for

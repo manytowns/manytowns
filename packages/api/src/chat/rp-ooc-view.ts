@@ -33,6 +33,8 @@ export interface OocNow {
   room: string;
   name: string;
   isStaff: boolean;
+  /** Without an account: they go a day after they were last here, and what they wrote goes with them. */
+  isVisitor: boolean;
   /** What was written in this town. */
   lines: OocLine[];
   /** What was written in this room only. */
