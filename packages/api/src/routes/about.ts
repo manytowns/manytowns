@@ -111,7 +111,7 @@ const MANYTOWNS_HAS: readonly Feature[] = [
   {
     name: "Game night",
     about:
-      "Cards, dice, darts, dominoes, chess, backgammon and more, with others or against the computer. Watch a table, or enter a tournament. Whatever you play for is only pretend.",
+      "Cards, dice, darts, dominoes, chess, backgammon and more, with others or against the computer. Get a group together for the party game Werewolf, watch a table, or enter a tournament. Whatever you play for is only pretend.",
     picture: picture(
       "games.webp",
       "Three games: a hand of poker, a dart in a dartboard, and a long line of dominoes",
@@ -153,10 +153,6 @@ const MANYTOWNS_HAS: readonly Feature[] = [
       430,
     ),
     size: "wide",
-  },
-  {
-    name: "Werewolf",
-    about: "Somebody at the table is lying. The table runs the game, so everybody gets to play.",
   },
   {
     name: "Voice and cameras",
