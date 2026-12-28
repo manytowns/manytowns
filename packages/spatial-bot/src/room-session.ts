@@ -96,6 +96,7 @@ function startRoomSession(
         map: room.map,
         players: room.players,
         ownUuid: who.userUuid,
+        npcUuids: runtime.npcPlayerUuids,
         speak: (message, { x, y }) => stage.speak(runtime.key, { launchId, message, x, y }),
       });
       const context = new RuntimeBotContext(body, {

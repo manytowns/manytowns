@@ -19,6 +19,18 @@ What changed for people who play or run a game, newest first.
 - A game says how many new visitors may come in an hour, in all and from one internet address, and what the page says
   when it is full. It is 100 and 10 unless a game changes it.
 - Staff see visitors on the Players page, marked "visitor", and can ban them.
+- **A home that is a room of its own can be locked.** When a room has one spot to claim, and one locked way
+  leads to it from outside, that door is the home's. Whoever claims the room gets the door with it: they say who
+  may come in, hand out keys, name it, and answer knocks, as with a door inside a building. The name hangs over
+  the door outside, and a shop's sign too. The door stands open while nobody lives there.
+- A map's plan can say who comes into a claimed place until its owner decides, with `letsIn` beside `claim`:
+  `"keys"` or `"owner"`. The map maker asks for it as "Who comes in, until its owner says". Without it, anybody
+  may, as before.
+- To use both, a game puts a `lock` on the way in to such a room in its plan, and builds the map again. Somebody
+  who claimed the room before keeps it, and gets the door. No table changed.
+- **A game that does neither has nothing to do.** One thing can be new to it: a room that already has one spot to
+  claim, and one plain locked way in, has a home's door the next time somebody claims it. A door stays with staff
+  when it is hidden, when it has something in `opensFor`, or when it is locked and has people on its list.
 
 ### Changed
 
@@ -31,6 +43,13 @@ What changed for people who play or run a game, newest first.
   longer writes over it.
 - The `game` service gets `TRUSTED_PROXIES` too, to count visitors by address. A game with a compose file of its own for
   that service adds it when it turns `visitors` on.
+
+### Fixed
+
+- An NPC who speaks while standing still turns to the nearest player within six tiles. The greeter of a new town
+  could stand with their back to whoever arrived.
+- Whoever sits on a chair inside an area counts as being in it, for map scripts. Somebody who sat down at a game
+  table from just outside it wasn't offered the game.
 
 ## [0.1.10] - 2026-12-28
 

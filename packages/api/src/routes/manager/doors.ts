@@ -16,6 +16,7 @@ import {
   type DoorRules,
 } from "../../doors.ts";
 import type { DoorSecret } from "../../hidden-doors.ts";
+import { keepHomeDoor } from "../../home-doors.ts";
 import { isOwnDoor } from "../../visitors/copies.ts";
 import { arrivalRegistryPath } from "./inventory.ts";
 
@@ -401,6 +402,7 @@ export function createDoorAdminService(db: Db, startRoomUrl: string, game: DoorR
               updatedAt: new Date(),
             })
             .where(eq(schema.doors.id, id));
+          await keepHomeDoor(tx, id);
           if (secret) await game.doorWork?.takeOff(tx as unknown as Db, id);
           await hideDoor(tx as unknown as Db, id, secret);
         })

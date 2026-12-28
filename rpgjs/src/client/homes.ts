@@ -28,17 +28,24 @@ interface Place {
   sign: { isOpen: boolean; offers: string } | null;
 }
 
+/** Somebody's place that is a room of its own: what hangs at its door out here. */
+interface Behind extends Pick<Place, "name" | "isMine" | "sign"> {
+  door: string;
+}
+
 export interface RoomOfHomes {
   wam: Wam;
   token: string;
   pagesUrl: string;
 }
-interface Shown {
-  place: Place;
-  box: Box;
+interface Plaque {
   plaque: HTMLElement;
   /** What the plaque hangs over. */
   over: Box;
+}
+interface Shown extends Plaque {
+  place: Place;
+  box: Box;
 }
 
 const hasPlaces = ({ areas }: Wam) =>
@@ -47,12 +54,27 @@ const hasPlaces = ({ areas }: Wam) =>
   );
 
 /** What is written at the door, for everybody. */
-export function wordsAt({ name, kind, isTaken, sign }: Place): { name: string; sign: string } {
-  if (!isTaken) return { name: `Empty ${CALLED[kind]}`, sign: "" };
+export function wordsAt(place: Place): { name: string; sign: string } {
+  if (!place.isTaken) return { name: `Empty ${CALLED[place.kind]}`, sign: "" };
+  return wordsOf(place);
+}
+function wordsOf({ name, sign }: Pick<Place, "name" | "sign">): { name: string; sign: string } {
   if (!name) return { name: "", sign: "" };
   if (!sign) return { name, sign: "" };
   const offers = sign.isOpen && sign.offers ? `: ${sign.offers}` : "";
   return { name, sign: (sign.isOpen ? "Open" : "Closed") + offers };
+}
+
+function plaqueOf({ name, sign }: { name: string; sign: string }, isMine: boolean): HTMLElement {
+  const plaque = document.createElement("div");
+  plaque.className = isMine ? "mine" : "";
+  plaque.append(name);
+  if (sign) {
+    const line = document.createElement("small");
+    line.textContent = sign;
+    plaque.append(line);
+  }
+  return plaque;
 }
 
 export function homesHere(game: {
@@ -70,14 +92,18 @@ export function homesHere(game: {
   const plaques = document.getElementById("plaques")!;
   let room: RoomOfHomes | undefined;
   let shown: Shown[] = [];
+  let outside: Plaque[] = [];
   let here: Shown | undefined;
   let isClaiming = false;
   let isStaff = false;
+  /** They had a place in this room, and may have changed what hangs at its door outside. */
+  let hadPlace = false;
 
   async function ask(now: RoomOfHomes, place?: string): Promise<string> {
     let problem = "The game didn't answer. Try that again.";
     try {
-      const answer = await fetch("/editor-assets/homes", {
+      const only = place || hasPlaces(now.wam) ? "" : "?only=doors";
+      const answer = await fetch(`/editor-assets/homes${only}`, {
         method: place ? "POST" : "GET",
         headers: {
           "x-room-token": now.token,
@@ -89,7 +115,7 @@ export function homesHere(game: {
       if (answer.ok) {
         if (room !== now) return "";
         isStaff = said.isStaff;
-        show(now, said.places);
+        show(now, said.places, said.behind);
         return "";
       }
       problem = said.message ?? problem;
@@ -99,26 +125,25 @@ export function homesHere(game: {
     return problem;
   }
 
-  function show(now: RoomOfHomes, places: Place[]): void {
+  function show(now: RoomOfHomes, places: Place[], behind: Behind[]): void {
+    outside = behind.flatMap(({ door, isMine, ...place }) => {
+      const over = now.wam.areas.find(({ name }) => name === door);
+      return over ? [{ plaque: plaqueOf(wordsOf(place), isMine), over }] : [];
+    });
     shown = places.flatMap((place) => {
       const box = now.wam.areas.find(({ id }) => id === place.id);
       if (!box) return [];
       const door = place.door && now.wam.areas.find(({ name }) => name === place.door);
-      const plaque = document.createElement("div");
-      const { name, sign } = wordsAt(place);
-      plaque.className = place.isMine ? "mine" : "";
-      plaque.append(name);
-      if (sign) {
-        const line = document.createElement("small");
-        line.textContent = sign;
-        plaque.append(line);
-      }
+      const plaque = plaqueOf(wordsAt(place), place.isMine);
       // Without a door it hangs at the top of the place.
       return [{ place, box, plaque, over: door || { ...box, height: 0 } }];
     });
     plaques.replaceChildren(
-      ...shown.filter(({ plaque }) => plaque.textContent).map(({ plaque }) => plaque),
+      ...[...shown, ...outside]
+        .filter(({ plaque }) => plaque.textContent)
+        .map(({ plaque }) => plaque),
     );
+    hadPlace ||= shown.some(({ place }) => place.isMine);
     // One they had claimed before places had a door and a name is theirs to furnish too.
     const mine = shown.filter(({ place }) => place.isMine || (place.isFree && place.isTaken));
     game.mayFurnish(mine.map(({ box }) => box));
@@ -174,7 +199,7 @@ export function homesHere(game: {
 
   function lay(): void {
     requestAnimationFrame(lay);
-    for (const { plaque, over } of shown) {
+    for (const { plaque, over } of [...shown, ...outside]) {
       const top = Math.max(over.y, over.y + over.height - LEAF_PX);
       const at = onScreen({ x: over.x + over.width / 2, y: top });
       if (at) plaque.style.transform = `translate(${at.x}px, ${at.y}px) translate(-50%, -100%)`;
@@ -185,15 +210,20 @@ export function homesHere(game: {
   return {
     enter(now: RoomOfHomes): void {
       room = now;
-      if (hasPlaces(now.wam)) void ask(now);
+      const isFromTheirs = hadPlace;
+      hadPlace = false;
+      void ask(now).then(() => {
+        if (isFromTheirs && room === now) game.tell();
+      });
     },
     leave(): void {
       room = undefined;
       shown = [];
+      outside = [];
       here = undefined;
       button.hidden = true;
       plaques.replaceChildren();
     },
-    changed: () => void (room && hasPlaces(room.wam) && ask(room)),
+    changed: () => void (room && ask(room)),
   };
 }

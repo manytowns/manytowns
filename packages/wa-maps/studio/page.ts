@@ -49,6 +49,7 @@ import {
   hideAddresses,
   hideWay,
   lampBy,
+  homeBehind,
   lockConcerns,
   newLock,
   openerOf,
@@ -127,6 +128,7 @@ import {
   type MapPlan,
   type HiddenWay,
   type PlanArea,
+  type PlanLetsIn,
   type PlanLock,
   type PlanPiece,
   type PlanPoint,
@@ -2659,7 +2661,7 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
         }),
       ];
     }
-    const { exit, arrive, claim, lock, touch, ...bare } = area;
+    const { exit, arrive, claim, letsIn, lock, touch, ...bare } = area;
     const { sound: _, ...silent } = bare;
     const kind = exit
       ? "exit"
@@ -2722,6 +2724,7 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
                     name: "Players see its name when they step on it. NPCs can watch it.",
                   }[kind as "arrive" | "claim" | "name"],
                 ),
+                ...(kind === "claim" ? startsFields(area, change) : []),
                 ...(kind === "name"
                   ? [
                       soundField(heard, (next) =>
@@ -2730,6 +2733,24 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
                     ]
                   : []),
               ]),
+    ];
+  }
+
+  /** Who a claimed place lets in at first, when a door of its own can keep anybody out. */
+  function startsFields(area: PlanArea, change: (next: PlanArea) => void): HTMLElement[] {
+    const { letsIn, ...rest } = area;
+    const starts = select(
+      [
+        { value: "", name: "Anybody" },
+        { value: "keys", name: "People with a key" },
+        { value: "owner", name: "Only its owner" },
+      ],
+      letsIn ?? "",
+      (value) => change(value ? { ...rest, letsIn: value as PlanLetsIn } : rest),
+    );
+    return [
+      field("Who comes in, until its owner says", starts),
+      hint("It needs a door that locks. For a room with one home, lock the way in from outside."),
     ];
   }
 
@@ -2790,7 +2811,7 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
     return [
       ...(exit ? [setLocked] : []),
       field(lock.hidden ? "What staff call it" : "What players see it called", called),
-      ...openerFields(lock, set),
+      ...openerFields(lock, set, homeBehind(plan, area) !== undefined),
       hint(
         config.doorsPage && !(lock.hidden && !lock.opensFor.length)
           ? "Staff always get through. Keys and guest lists are on the Doors page once the map is in the game."
@@ -2846,7 +2867,11 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
     ];
   }
 
-  function openerFields(lock: PlanLock, set: (next: Partial<PlanLock>) => void): HTMLElement[] {
+  function openerFields(
+    lock: PlanLock,
+    set: (next: Partial<PlanLock>) => void,
+    isHome: boolean,
+  ): HTMLElement[] {
     const groups = config.openers ?? [];
     const names = new Map(groups.flatMap(({ options }) => options.map((o) => [o.value, o.label])));
     const chosen = lock.opensFor.map(openerValue);
@@ -2878,7 +2903,9 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
             hint(
               lock.hidden
                 ? "Anybody who works it out. Add somebody below to keep it for them."
-                : "Only those with a key or on its guest list.",
+                : isHome
+                  ? "Everybody, until somebody claims the room. Then its owner says who. If you add somebody below, the door stays yours instead."
+                  : "Only those with a key or on its guest list.",
             ),
           ]),
       ...(groups.length ? [field("Anyone who has one of these", add)] : []),

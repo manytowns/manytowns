@@ -228,6 +228,37 @@ test("a long line shows over the head in parts, none of it lost", () => {
   );
 });
 
+test("an NPC turns to the nearest player it speaks to", async () => {
+  const looks: string[] = [];
+  const at = (uuid: string, x: number, y: number) => ({
+    playerId: 1,
+    uuid,
+    name: uuid,
+    position: { x, y },
+  });
+  let there = [at("wick-uuid", 0, 0), at("other-npc", 32, 0), at("far", 0, -400)];
+  const runtime = new RoomBotRuntime({
+    presence: {
+      getPosition: () => ({ x: 0, y: 0 }),
+      place: (_: unknown, facing: string) => void looks.push(facing),
+      showBubble() {},
+      broadcast: async () => undefined,
+    } as unknown as RoomRuntimeOptions["presence"],
+    map: () => Promise.reject(new Error("no map needed")),
+    players: () => there,
+    ownUuid: "wick-uuid",
+    npcUuids: ["wick-uuid", "other-npc"],
+    speak: async () => ({}),
+  });
+  await runtime.sayViaPanel("Nobody near.");
+  assert.deepEqual(looks, []);
+  there = [...there, at("near", 0, -64), at("further", 90, 0)];
+  await runtime.sayViaPanel("Welcome.");
+  await runtime.sayViaPanel("Mind the step.");
+  assert.deepEqual(looks, ["UP"]);
+  runtime.dispose();
+});
+
 test("an NPC waits for its long line to be read before the next step", async (t) => {
   t.mock.timers.enable({ apis: ["setTimeout"] });
   const shown: string[] = [];
@@ -240,6 +271,7 @@ test("an NPC waits for its long line to be read before the next step", async (t)
     map: () => Promise.reject(new Error("no map needed")),
     players: () => [],
     ownUuid: "wick-uuid",
+    npcUuids: ["wick-uuid"],
     speak: async () => ({}),
   });
   const first = `${"a".repeat(70)}.`;

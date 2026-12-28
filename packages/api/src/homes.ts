@@ -6,14 +6,24 @@
  * may come in, a shop's sign, and its door (doors.ts) with the keys to it. Giving a place up and
  * taking it away go through plot-claim-lifecycle.ts.
  */
-import { acquirePlotClaimWriterLock, and, eq, isNull, schema, type Db } from "@manytowns/db";
+import {
+  acquirePlotClaimWriterLock,
+  and,
+  eq,
+  isNotNull,
+  isNull,
+  not,
+  schema,
+  type Db,
+} from "@manytowns/db";
 import {
   plotTypeOfArea,
   type PlotTypeV1,
 } from "@manytowns/wa-maps/src/plot-classification-contract.ts";
 import { loadSelectedCharacter } from "./character-selection.ts";
 import type { ApiConfig } from "./config.ts";
-import { doorAreaOf } from "./home-doors.ts";
+import { doorAreaOf, findHomeDoor, forgetVisitors, giveHomeDoor } from "./home-doors.ts";
+import { isHidden } from "./doors.ts";
 import { isVisitor } from "./identity.ts";
 import {
   fetchServedWam,
@@ -60,6 +70,15 @@ export interface Place {
   /** The doorway's area, for a place with a door of its own. */
   door: string | null;
   sign: { isOpen: boolean; offers: string } | null;
+}
+
+/** What stands at the door of a home or shop that is a room of its own, for the room outside. */
+export interface PlaceBehind {
+  /** The door's area in the map. */
+  door: string;
+  name: string;
+  isMine: boolean;
+  sign: Place["sign"];
 }
 
 /** What its owner sees on its panel, and staff with `owner` on it. */
@@ -129,6 +148,8 @@ interface Plot {
   path: string;
   /** False for one that staff hand out themselves. */
   isForAnybody: boolean;
+  /** Who may come in until its owner says. */
+  letsIn: HomeLetsIn;
 }
 
 function plotsIn(wam: ServedWam, room: string): Plot[] {
@@ -139,7 +160,7 @@ function plotsIn(wam: ServedWam, room: string): Plot[] {
     if (at < 0 || typeof id !== "string" || typeof name !== "string") return [];
     const { type } = plotTypeOfArea(wam, room, name);
     if (!type) return [];
-    const { ownerId, accessClaimMode, allowedTags } = properties[at]!;
+    const { ownerId, accessClaimMode, allowedTags, letsIn } = properties[at]!;
     const isForAnybody =
       accessClaimMode === "dynamic" && !(Array.isArray(allowedTags) && allowedTags.length > 0);
     return {
@@ -148,6 +169,7 @@ function plotsIn(wam: ServedWam, room: string): Plot[] {
       owner: typeof ownerId === "string" ? ownerId : null,
       path: `/areas/${index}/properties/${at}/ownerId`,
       isForAnybody,
+      letsIn: letsIn === "keys" || letsIn === "owner" ? letsIn : "anyone",
     };
   });
 }
@@ -157,7 +179,7 @@ export function createHomes(
   config: Pick<ApiConfig, "internalMapStorageUrl" | "mapStorageAuthenticationToken">,
   fetchImpl: typeof fetch = fetch,
 ) {
-  const { homes, plotClaims, doors, doorPeople, characters, players } = schema;
+  const { homes, plotClaims, doors, characters, players } = schema;
   const standing = isNull(plotClaims.releasedAt);
 
   const claimsIn = (room: string) =>
@@ -271,7 +293,8 @@ export function createHomes(
     if (character.status !== "active")
       throw new HomeRefusal(409, `${character.name} can't take a place now.`);
     const wam = await fetchServedWam(config, room, fetchImpl);
-    const plot = plotsIn(wam, room).find(({ area }) => area.id === areaId);
+    const plots = plotsIn(wam, room);
+    const plot = plots.find(({ area }) => area.id === areaId);
     if (!plot) throw new HomeRefusal(404, "There is no home or shop here.");
     const isForThem = plot.isForAnybody || byStaff || plot.owner === uuid;
     if (!isForThem) throw new HomeRefusal(403, "Staff hand this one out. Ask them.");
@@ -303,28 +326,17 @@ export function createHomes(
             })
             .returning({ id: plotClaims.id });
       const name = firstName(character.name, kind);
-      const [door] = await tx
-        .update(doors)
-        .set({ name, unlocked: true, openedAt: null })
-        .where(
-          and(
-            eq(doors.roomPath, room),
-            eq(doors.areaName, doorAreaOf(area.name)),
-            isNull(doors.targetPath),
-          ),
-        )
-        .returning({ id: doors.id });
-      if (door) {
-        await tx.delete(doorPeople).where(eq(doorPeople.doorId, door.id));
-        await tx.insert(doorPeople).values({
-          ...{ doorId: door.id, characterId: character.id },
-          ...{ role: "owner" as const, addedByPlayerId: player.id },
-        });
-      }
-      await tx.insert(homes).values({
-        ...{ claimId: made!.id, characterId: character.id, name },
-        doorId: door?.id ?? null,
+      const doorId = await findHomeDoor(tx, {
+        ...{ roomPath: room, areaName: area.name },
+        isAlone: plots.length === 1,
       });
+      const home = {
+        ...{ characterId: character.id, name },
+        // Without a door, nobody can be kept out.
+        letsIn: doorId ? plot.letsIn : "anyone",
+      };
+      if (doorId) await giveHomeDoor(tx, doorId, home, player.id);
+      await tx.insert(homes).values({ ...home, claimId: made!.id, doorId });
       await setOwner(room, plot, uuid);
     });
   }
@@ -348,6 +360,23 @@ export function createHomes(
       return (await read(player, room)).map(
         ({ letsIn: _, doorId: __, owner: ___, ...place }) => place,
       );
+    },
+
+    /** The doors of this room that lead to somebody's place. */
+    async behindDoors(player: HomePlayer, room: string): Promise<PlaceBehind[]> {
+      const [rows, character] = await Promise.all([
+        db
+          .select({ door: doors.areaName, home: homes, kind: plotClaims.plotType })
+          .from(doors)
+          .innerJoin(homes, eq(homes.doorId, doors.id))
+          .innerJoin(plotClaims, and(eq(plotClaims.id, homes.claimId), standing))
+          .where(and(eq(doors.roomPath, room), isNotNull(doors.targetPath), not(isHidden))),
+        loadSelectedCharacter(db, player.id),
+      ]);
+      return rows.map(({ door, home, kind }) => ({
+        ...{ door, name: home.name, isMine: home.characterId === character?.id },
+        sign: kind === "home" ? null : { isOpen: home.isOpen, offers: home.offers },
+      }));
     },
 
     async settings(player: HomePlayer, room: string, areaId: string): Promise<PlaceSettings> {
@@ -386,6 +415,7 @@ export function createHomes(
             ...(changes.letsIn && { unlocked: changes.letsIn === "anyone" }),
           })
           .where(eq(doors.id, home.doorId));
+        if (changes.letsIn) await forgetVisitors(tx, home.doorId, changes.letsIn);
       });
     },
 

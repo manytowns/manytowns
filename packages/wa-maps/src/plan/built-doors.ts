@@ -2,7 +2,7 @@ import { posix } from "node:path";
 import { ROOM_LIGHT_PROPERTY, type RoomLight } from "../light/room-light.ts";
 import type { TmjMap } from "../tmj.ts";
 import type { WamFile } from "../wam.ts";
-import { lampBy, shownName } from "./doors.ts";
+import { homeBehind, lampBy, shownName } from "./doors.ts";
 import { pieceBox } from "./edit.ts";
 import { builtMapDirectory, builtPlacePath } from "./built-paths.ts";
 import {
@@ -26,6 +26,8 @@ export interface BuiltDoor extends Pick<PlanLock, "key" | "name" | "opensFor"> {
   locksInside: boolean;
   shutsAfterSeconds: number | null;
   sound: DoorSound;
+  /** The front door of a room that somebody can claim as their own. */
+  isHome: boolean;
   hidden: {
     lights: { area: string; light: string }[];
     panels: string[];
@@ -45,6 +47,7 @@ interface BuiltPlace {
 
 /** The locked doors of a finished map: the outdoors first, then its rooms. */
 export function builtDoors(slug: string, places: readonly BuiltPlace[]): BuiltDoor[] {
+  const plan = places.map(({ place }) => place).find((place) => "rooms" in place);
   const address = (key: string) => builtPlacePath(slug, key);
   const target = (url: string) => {
     const key = placeOf(url);
@@ -67,6 +70,7 @@ export function builtDoors(slug: string, places: readonly BuiltPlace[]): BuiltDo
           locksInside: !exit && Boolean(lock.locksInside),
           shutsAfterSeconds: ((!exit || lock.hidden) && lock.shutsAfter) || null,
           sound: lock.sound ?? "wood",
+          isHome: plan !== undefined && homeBehind(plan, area) !== undefined,
           hidden: lock.hidden ? hiddenPart(built, area) : null,
         },
       ];

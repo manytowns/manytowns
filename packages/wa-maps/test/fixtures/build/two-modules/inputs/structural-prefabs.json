@@ -59,8 +59,8 @@
         },
         {
           "path": "packages/wa-maps/src/plan/compile-room.ts",
-          "sha256": "4cd58b337be67959c6748d3bbbfebc9b5298867d81113470511ec6f098fc66c9",
-          "byteLength": 7339
+          "sha256": "3dde063c23bdb16fbb7147e012eccf3ba1137064a46142bda7cc72e98e5721f6",
+          "byteLength": 7356
         }
       ]
     },
@@ -126,8 +126,8 @@
         },
         {
           "path": "packages/wa-maps/src/plan/compile-room.ts",
-          "sha256": "4cd58b337be67959c6748d3bbbfebc9b5298867d81113470511ec6f098fc66c9",
-          "byteLength": 7339
+          "sha256": "3dde063c23bdb16fbb7147e012eccf3ba1137064a46142bda7cc72e98e5721f6",
+          "byteLength": 7356
         },
         {
           "path": "packages/wa-maps/client/lobby-script.ts",
