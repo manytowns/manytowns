@@ -426,6 +426,7 @@ describe("world-prop manager pages", () => {
           drift,
         ),
         unpublishedCount: 12,
+        newCount: 12,
       },
       { ...filter, q: "bowl" },
       { categories },
@@ -474,12 +475,26 @@ describe("world-prop manager pages", () => {
 
     // On the unpublished filter, publishing is preselected.
     const drafts = renderPropAssetList(
-      { ...listResult([summary({ availabilityState: "draft" })]), unpublishedCount: 1 },
+      {
+        ...listResult([summary({ availabilityState: "draft" })]),
+        unpublishedCount: 1,
+        newCount: 1,
+      },
       { ...filter, status: "draft" },
       { categories },
     );
     expect(drafts).toContain("<b>1</b> prop is new and not published yet");
     expect(drafts).toMatch(/<option value="publish"[^>]* selected>publish</u);
+
+    // What an update brought can go out together. Drafts that staff took back are not in it.
+    const updated = renderPropAssetList(
+      { ...listResult([summary()]), unpublishedCount: 14, newCount: 12 },
+      filter,
+      { categories },
+    );
+    expect(updated).toContain("<b>14</b> props are not published yet");
+    expect(updated).toContain('action="/manager/assets/props/publish-new"');
+    expect(updated).toContain(">Publish all 12 new props</button>");
 
     // Nothing waiting: neither note is rendered.
     const calm = renderPropAssetList(listResult([summary()]), filter, { categories });

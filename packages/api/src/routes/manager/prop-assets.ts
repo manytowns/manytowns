@@ -133,6 +133,8 @@ export interface PropAssetListResult {
   pageSize: number;
   /** Props in the whole catalog still waiting to be published (drafts). */
   unpublishedCount?: number;
+  /** Those of them that never were, and that nothing stands in the way of. */
+  newCount?: number;
   drift: PropAssetDriftSummary;
 }
 
@@ -177,6 +179,9 @@ export type PropAssetMutationResult =
       message: string;
     };
 
+export type PropAssetPublishNewResult =
+  { ok: true; published: number } | Extract<PropAssetMutationResult, { ok: false }>;
+
 /** Every implementation re-checks actor authority, version, and lifecycle in-transaction. */
 export interface PropAssetAdminService {
   listProps(filter: PropAssetListFilter): Promise<PropAssetListResult>;
@@ -185,6 +190,8 @@ export interface PropAssetAdminService {
   addPropLicense(input: PropAssetLicenseMutation): Promise<PropAssetMutationResult>;
   transitionProp(input: PropAssetTransitionMutation): Promise<PropAssetMutationResult>;
   reviewPropSpine(input: PropAssetSpineReviewMutation): Promise<PropAssetMutationResult>;
+  /** Publishes every prop an update brought. One that staff took back stays as they left it. */
+  publishNewProps(input: { actorPlayerId: string }): Promise<PropAssetPublishNewResult>;
 }
 
 export interface PropAssetMetadataForm {

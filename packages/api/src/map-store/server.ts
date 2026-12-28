@@ -9,6 +9,7 @@ import {
   parsePlotClassificationManifestBytes,
   plotTypeFromWam,
 } from "@manytowns/wa-maps/src/plot-classification-contract.ts";
+import { PROP_COLLECTION_FOLDER } from "../map-builder/released-art.ts";
 import { readForm } from "../read-form.ts";
 import {
   parsePublishedWamDigestManifest,
@@ -25,6 +26,10 @@ const WORLD = "maps";
 const CLASSIFICATION = `${WORLD}/${PLOT_CLASSIFICATION_MANIFEST_ARCHIVE_PATH}`;
 /** Folders an ordinary upload may replace: one built map, one picture, or the test rooms. */
 const UPLOAD_FOLDER = /^(?:(?:built|pictures)\/[^/]+|maps\/test(?:\/[^/]+)*)$/u;
+
+/** What people can place in their homes. Only a release puts it here; a site without one keeps its own
+ * in the other folder, and is answered from there. */
+const RELEASED_PROPS = `${WORLD}/collections/props/`;
 
 const MB = 1024 * 1024;
 const MOST_UPLOAD_BYTES = 512 * MB;
@@ -379,7 +384,11 @@ async function send(
   isOurs: boolean,
 ) {
   const path = storePath((request.params as { "*": string })["*"]);
-  const handle = path === null ? null : await open(files.at(path), "r").catch(() => null);
+  const openFile = (name: string) => open(files.at(name), "r").catch(() => null);
+  let handle = path === null ? null : await openFile(path);
+  if (!handle && path?.startsWith(RELEASED_PROPS)) {
+    handle = await openFile(`${PROP_COLLECTION_FOLDER}/${path.slice(RELEASED_PROPS.length)}`);
+  }
   if (!path || !handle) return reply.code(404).send({ error: "not_found" });
   let isSent = false;
   try {
