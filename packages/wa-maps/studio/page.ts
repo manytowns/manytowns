@@ -135,7 +135,14 @@ import {
   type RoomPlan,
 } from "../src/plan/map-plan.ts";
 import { gameOffset, npcConcerns, onPlan, type MapNpc, type MapNpcs } from "../src/plan/npcs.ts";
-import { FENCES, MARKINGS, overlayArt, OVERLAYS, type Overlay } from "../src/plan/overlays.ts";
+import {
+  FENCES,
+  MARKINGS,
+  overlayArt,
+  OVERLAYS,
+  SIDEWALK,
+  type Overlay,
+} from "../src/plan/overlays.ts";
 import { PIECES } from "../src/plan/pieces.ts";
 import { readMapPlan } from "../src/plan/read-plan.ts";
 import {
@@ -3147,6 +3154,7 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
         floors: [{ family: WALL_VICTORIAN.families[0]!.id }],
         door: { prefab: "DOOR_BOARD_BROWN", col: 3 },
         windows: { prefab: "WINDOW_LIT_A" },
+        pad: SIDEWALK,
       }),
       mansard: () => ({
         ...bare,
@@ -3157,6 +3165,7 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
         floors: [{ family: WALL_VICTORIAN.families[0]!.id }],
         door: { prefab: "DOOR_BOARD_BROWN", col: 3 },
         windows: { prefab: "WINDOW_LIT_A" },
+        pad: SIDEWALK,
       }),
     };
     const bare = { x: record.x, y: record.y };
@@ -3348,6 +3357,20 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
           (prefab) => {
             const { windows: _was, ...rest } = record;
             change(prefab ? { ...rest, windows: { prefab } } : rest);
+          },
+        ),
+      ),
+      field(
+        "Paved base",
+        select(
+          [
+            { value: "", name: "None" },
+            ...OVERLAYS.paving.names.map((name) => ({ value: name, name: plain(name) })),
+          ],
+          record.pad ?? "",
+          (pad) => {
+            const { pad: _was, ...rest } = record;
+            change(pad ? { ...rest, pad } : rest);
           },
         ),
       ),
