@@ -7,6 +7,12 @@ import { esc, layout } from "../routes/_layout.ts";
 import { deleteAccount, type Deletion } from "./delete-account.ts";
 import { isService, SERVICES, type Service } from "./email-accounts.ts";
 
+/** From the address, so it can be anything. */
+interface Changed {
+  connected?: unknown;
+  removed?: unknown;
+}
+
 const PROBLEMS: Record<Exclude<Deletion, "deleted">, string> = {
   staff: "Staff accounts can't be deleted here.",
   banned: "You can't delete your account while you are banned.",
@@ -17,14 +23,19 @@ const PROBLEMS: Record<Exclude<Deletion, "deleted">, string> = {
 
 /**
  * The sign-in server ends a new connection at our front page, wherever it started. This says that
- * it was on the Account page.
+ * it was on the Account page, and which service it is.
  */
 const CONNECTING = "connecting";
 const cookie = (value: string, seconds: number) =>
   `${CONNECTING}=${value}; Path=/; Max-Age=${seconds}; HttpOnly; SameSite=Lax`;
 export const CONNECTING_OVER = cookie("", 0);
-export const isConnecting = (cookies = ""): boolean =>
-  cookies.split(";").some((one) => one.trim() === `${CONNECTING}=1`);
+export const connectingTo = (cookies = ""): Service | undefined =>
+  cookies
+    .split(";")
+    .map((one) => one.trim())
+    .filter((one) => one.startsWith(`${CONNECTING}=`))
+    .map((one) => one.slice(CONNECTING.length + 1))
+    .find(isService);
 
 /**
  * Somebody's own account: their password, what else they sign in with, and deleting it all. Goes inside the login check of
@@ -47,7 +58,8 @@ export function registerAccountPage(
     return all.filter(({ userPk, sourceSlug }) => userPk === user.pk && isService(sourceSlug));
   };
 
-  const otherWays = async (sub: string, problem: string): Promise<string> => {
+  /** `changed` is what they just connected or removed. It is said only if it is true by now. */
+  const otherWays = async (sub: string, problem: string, changed: Changed): Promise<string> => {
     if (!signIns || services.length === 0) return "";
     let connected: Set<string>;
     try {
@@ -65,7 +77,15 @@ export function registerAccountPage(
       return `<form method="post" action="/account/${to}/${service}" target="_top">
   <button class="btn" type="submit">${label}</button></form>`;
     };
+    const { connected: added, removed } = changed;
+    let done = "";
+    if (isService(added) && connected.has(added)) {
+      done = `You can now log in with ${SERVICES[added]}.`;
+    } else if (isService(removed) && !connected.has(removed)) {
+      done = `${SERVICES[removed]} is removed.`;
+    }
     return `<h2>Other ways to log in</h2>
+${done ? `<p class="ok-note" role="status">${done}</p>` : ""}
 ${problem ? `<p class="err-note" role="alert">${esc(problem)}</p>` : ""}
 ${connected.size > 0 ? "<p>If you remove one, you can still log in with your email address. Choose a password first if you have none.</p>" : ""}
 <div class="ways">${services.map(row).join("\n")}</div>`;
@@ -76,6 +96,7 @@ ${connected.size > 0 ? "<p>If you remove one, you can still log in with your ema
     player: { authentikSub: string; email: string; isStaff: boolean; isGm: boolean },
     problem = "",
     waysProblem = "",
+    changed: Changed = {},
   ) =>
     reply
       .header("Cache-Control", "private, no-store")
@@ -84,7 +105,7 @@ ${connected.size > 0 ? "<p>If you remove one, you can still log in with your ema
         layout(
           config,
           "Your account",
-          page(player.email, problem, await otherWays(player.authentikSub, waysProblem)),
+          page(player.email, problem, await otherWays(player.authentikSub, waysProblem, changed)),
           {
             showStaffTools: player.isStaff || player.isGm,
           },
@@ -113,8 +134,8 @@ ${deletion}
 <p><a href="/privacy">Privacy</a></p></div>`;
   };
 
-  app.get("/account", async (request, reply) =>
-    send(reply, await findOrCreatePlayer(db, request.identity!, config)),
+  app.get<{ Querystring: Changed }>("/account", async (request, reply) =>
+    send(reply, await findOrCreatePlayer(db, request.identity!, config), "", "", request.query),
   );
 
   if (!signIns) return;
@@ -123,7 +144,7 @@ ${deletion}
     const { service } = request.params;
     if (!isService(service) || !services.includes(service)) return reply.callNotFound();
     return reply
-      .header("Set-Cookie", cookie("1", 600))
+      .header("Set-Cookie", cookie(service, 600))
       .redirect(new URL(`/source/oauth/login/${service}/`, config.authentikPublicUrl).toString());
   });
 
@@ -141,7 +162,7 @@ ${deletion}
         request.log.error({ err: error }, "A connected service could not be removed");
         return send(reply.code(503), player, "", "That didn't work. Try again in a few minutes.");
       }
-      return reply.redirect("/account");
+      return reply.redirect(`/account?removed=${service}`);
     },
   );
 
