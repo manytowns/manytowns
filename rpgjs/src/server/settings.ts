@@ -20,6 +20,15 @@ function readHost() {
     openPages: readOpenPages(readFileSync(need("OPEN_PAGES_FILE"), "utf8")),
   };
 }
+/**
+ * Where a browser goes to end the sign-in itself. A game that answers as the log-in in place of the
+ * sign-in server has no such page there, so that one keeps the address found from our own screens'.
+ */
+export const logOutAt = (issuer: string, pagesUrl: string): string =>
+  new URL(
+    "/flows/-/default/invalidation/",
+    issuer.includes("/application/o/") ? issuer : pagesUrl.replace("//app.", "//auth."),
+  ).href;
 /** Whether browsers may call each other directly, which shows each of them the other's internet address. */
 export function readDirectCalls(value = process.env.DIRECT_CALLS): boolean {
   if (!value || value === "on") return true;
@@ -46,12 +55,10 @@ export function readSettings() {
     playUrl: need("PLAY_URL").replace(/\/$/u, ""),
     /** Where a browser finds our own screens. */
     pagesUrl: need("APP_EXTERNAL_URL").replace(/\/$/u, ""),
-    /** Ends the sign-in itself. Found the way our own screens find it (_layout.ts). */
+    /** Ends the sign-in itself, on the server people signed in at. */
     logOutUrl: host
       ? `${need("APP_EXTERNAL_URL").replace(/\/$/u, "")}/host-out`
-      : `${need("APP_EXTERNAL_URL")
-          .replace("//app.", "//auth.")
-          .replace(/\/$/u, "")}/flows/-/default/invalidation/`,
+      : logOutAt(need("OPENID_CLIENT_ISSUER"), need("APP_EXTERNAL_URL")),
     apiUrl: need("API_URL").replace(/\/$/u, ""),
     apiToken: need("ADMIN_API_TOKEN"),
     socketsToken: need("ADMIN_SOCKETS_TOKEN"),
