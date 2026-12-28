@@ -34,7 +34,9 @@ export interface World {
   /** Shows the way to a spot on the map, or no longer. */
   pointTo(to: Point | null): void;
   /** The light and the weather here just now, for a page that draws its own picture of outside. */
-  sky(): unknown;
+  sky(asked: unknown): unknown;
+  /** The colour of the light at each spot, for a page that draws over the map. */
+  lightOn(asked: unknown): unknown;
   /** Leads them to a place in town (world/lead.ts), or no longer. */
   lead(to: unknown): void;
   /** The id of the place they are led to. */
@@ -250,7 +252,8 @@ export function startScripts(world: World) {
     chooseSpot: (_from, look: unknown) => world.choose(String(look)),
     liftMark: (_from, id: string) => marks.lift(id),
     pointTo: (_from, to: Point | null) => world.pointTo(to),
-    sky: () => world.sky(),
+    sky: (_from, asked: unknown) => world.sky(asked),
+    lightOn: (_from, asked: unknown) => world.lightOn(asked),
     lead: (_from, to: unknown) => world.lead(to),
     leadsTo: () => world.leadsTo(),
     addButton: (from, button) =>

@@ -261,7 +261,15 @@
       // Ours too: an arrow beside the player to a spot ({ x, y } in map pixels), or null for none.
       pointTo: (at) => tell("pointTo", at),
       // The light and the weather here just now: { tint, lamps, weather } (src/client/game.ts).
-      sky: () => ask("sky"),
+      // With { isOutside: true }, out of doors in the town this room belongs to, whatever this room
+      // is lit by. { hour: "day" | "dusk" | "night" } and { weather: "rain" } put those in place of
+      // the town's own. That answer has the `hour` too, by the same three names. A house in a town that
+      // names no place for its weather isn't told what staff hold: it gets the real hour, and clear.
+      sky: (asked) => ask("sky", asked),
+      // The colour of the light at each of these spots ([{ x, y }] in map pixels), as [red, green, blue]:
+      // the daylight of this room, the weather in it, and its burning lamps. For a page that draws
+      // figures over the map. The dark of a pitch dark room isn't in it.
+      lightOn: (spots) => ask("lightOn", spots),
       // And one that leads to a place in town, round the houses and through the doors, until they are
       // there or press Stop. `now` is the id of that place, and `onChange` is told each time.
       lead: {

@@ -9,6 +9,7 @@ import {
   type Weather,
   WEATHER_NOW_VARIABLE,
 } from "../shared/weather.ts";
+import { OUTSIDE_VARIABLE, type Outside } from "../shared/outside.ts";
 import { roomId } from "../world/room.ts";
 
 /** Our server asks the real sky less often than this, and answers from what it knows. */
@@ -19,8 +20,10 @@ const RETRY_MS = 30_000;
 export interface TownSky {
   /** The room it is out of doors in, by its path among the maps. */
   town: string;
-  /** Such as "Boston, MA". */
-  place: string;
+  /** Such as "Boston, MA". Null when the game names no place for it. */
+  place: string | null;
+  /** A room that modules are run in: people came from this town, but don't hear its rain. */
+  isElsewhere?: boolean;
   real: { kind: string; at: string } | null;
 }
 
@@ -28,11 +31,14 @@ export function townWeather(
   ask: (address: string) => Promise<TownSky | null>,
   {
     chosen,
+    clock = () => undefined,
     tell,
     now = Date.now,
   }: {
     /** What staff picked in the room with this id, a town's outdoors. */
     chosen(town: string): unknown;
+    /** The hour they picked there. */
+    clock?(town: string): unknown;
     tell(room: string, name: string, value: unknown): void;
     now?: () => number;
   },
@@ -48,12 +54,19 @@ export function townWeather(
   function tellRoom(room: string): void {
     const sky = rooms.get(room)?.sky;
     const picked = chosen(townOf(room));
+    const real = isWeather(sky?.real?.kind) ? sky.real.kind : "clear";
+    const kind: Weather =
+      real === "clear" && sky?.place && isFireflyHour(now()) ? "fireflies" : real;
+    const weather = isWeather(picked) ? picked : kind;
+    if (sky && townOf(room) !== room) {
+      const outside: Outside = { clock: clock(townOf(room)) ?? "real", weather };
+      tell(room, OUTSIDE_VARIABLE, outside);
+    }
+    if (sky?.isElsewhere) return;
     if (sky) tell(room, REAL_WEATHER_VARIABLE, { place: sky.place, ...sky.real });
     // Rooms that are neither in a town nor out of doors have no weather at all.
     else if (picked === undefined) return;
-    const real = isWeather(sky?.real?.kind) ? sky.real.kind : "clear";
-    const kind: Weather = real === "clear" && sky && isFireflyHour(now()) ? "fireflies" : real;
-    tell(room, WEATHER_NOW_VARIABLE, isWeather(picked) ? picked : kind);
+    tell(room, WEATHER_NOW_VARIABLE, weather);
   }
 
   async function look(room: string): Promise<void> {
@@ -81,7 +94,7 @@ export function townWeather(
         await look(room).catch((error) => console.error("No word of the weather:", error));
       }
     },
-    /** Staff picked another weather in this town. */
+    /** Staff picked another weather or hour in this town. */
     picked(town: string): void {
       for (const room of rooms.keys()) if (townOf(room) === town) tellRoom(room);
     },

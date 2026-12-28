@@ -4,8 +4,25 @@ What changed for people who play or run a game, newest first.
 
 ## [Unreleased] (follows 0.1.8)
 
+### Added
+
+- A page in a room can ask how it looks out of doors in town: `WA.room.sky({ isOutside: true })`, with the hour
+  and the weather staff hold the town at. Until now the pages of a room that events are run in couldn't know them.
+  `hour` ("day", "dusk" or "night") and `weather` (any kind the game has) show those instead of the town's own.
+  The answer is what `sky()` gives, and the `hour`. No game has to change anything.
+- For that answer, a room that events are run in goes by the town its lounge is in, or else by the game's main
+  town, also when that town has no real weather. A house in such a town isn't told: it gets the real hour and a
+  clear sky. All rooms look and sound as they did.
+- A page that draws figures over the map can put them in the map's light: `WA.room.lightOn([{ x, y }])` gives
+  the color of the light at each spot, in map pixels, as `[red, green, blue]`. It has the room's daylight, its
+  weather and its burning lamps in it, but not the dark of a room somebody made pitch dark. Anything that
+  isn't a list of spots is refused. No game has to change anything.
+
 ### Changed
 
+- The engine's own `/api/weather` says `isElsewhere` for a room that events are run in, which had no answer
+  before, and `place` is null there when the town has no real weather. Only a game that calls it itself
+  needs to know.
 - A game's own part on the trunk, such as wings or a pack, now goes along with the body in moves it has no sheet
   for, when somebody sits, strikes or casts. `docs/art.md` says for which parts to draw those moves, such as what is
   on the arms. Pictures of moves are drawn again by themselves.
