@@ -169,7 +169,8 @@ export const game: Game = {
 
 - Hand `inEveryRoom` to `firstStart` too. It puts the pictures where the maps are. Run `first-start` again
   after you change a thing.
-- The credits page names the art. It says of bought art that it isn't free to copy.
+- The credits page names the art. It says of bought art that it isn't free to copy, and that pictures of the
+  map are shared except for that art. For this, the catalog has to say `custom-no-redistribution` for it.
 - If the game releases a world with a script of its own, that script calls `useGameRooms(inEveryRoom)`
   first, and `emit-entity-collection.py` and both `evidence:v5b-h prepare` and `evidence:v5b-h check` are
   run with `--game mytown`.

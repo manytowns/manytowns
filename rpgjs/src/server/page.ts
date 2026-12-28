@@ -11,7 +11,13 @@ export const esc = (text: string) => text.replace(/[&<>"]/gu, (sign) => SIGNS[si
 export const PAGE_RULES =
   "default-src 'none'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; base-uri 'none'; frame-ancestors 'none'";
 
-export const page = (siteName: string, title: string, body: string) => `<!doctype html>
+/** `own`: what a game's own style sheet holds on to, and where that is when the game has one. */
+export const page = (
+  siteName: string,
+  title: string,
+  body: string,
+  own?: { name: string; css?: string },
+) => `<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title === siteName ? title : `${title} · ${siteName}`)}</title>
@@ -43,7 +49,14 @@ export const page = (siteName: string, title: string, body: string) => `<!doctyp
   .ask .choice:has(:checked) { outline: 2px solid var(--action); outline-offset: -1px; }
   .ask .choice input[type="radio"] { width: 20px; min-height: 20px; height: 20px; flex: none;
     margin: 2px 0 0; padding: 0; accent-color: var(--action); }
+  .ask .choice img { flex: none; max-width: 64px; max-height: 64px; image-rendering: pixelated; }
+  .ask .choice span { min-width: 0; overflow-wrap: anywhere; }
   .ways .main { background: var(--action); color: var(--on-action); border-color: var(--action); }
   :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
-</style></head>
-<body><main><h1>${esc(title)}</h1>${body}</main></body></html>`;
+</style>${
+  own?.css
+    ? `
+<link rel="stylesheet" href="${esc(own.css)}">`
+    : ""
+}</head>
+<body${own ? ` class="${esc(own.name)}"` : ""}><main><h1>${esc(title)}</h1>${body}</main></body></html>`;

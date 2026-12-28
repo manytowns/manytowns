@@ -4,6 +4,7 @@ import type { Login, Session } from "./login";
 import { esc, page, PAGE_RULES } from "./page.ts";
 import type { LetIn, VisitorsPage } from "./platform";
 import type { Settings } from "./settings";
+import type { Theme } from "../../../packages/theme/src/index";
 
 /**
  * People who try the game without an account, where the game has that turned on. Our own server makes
@@ -30,7 +31,10 @@ export function addVisitors(
   { playUrl, siteName, host, trustedProxies }: Settings,
   login: Login,
   platform: Platform,
+  theme?: Pick<Theme, "file">,
 ) {
+  // The game's own style for these pages, over ours.
+  const look = { name: "try", css: theme?.file("try.css") && "/theme/try.css" };
   const own = new URL(playUrl).origin;
   const addressOf = addressReader(trustedProxies);
 
@@ -45,7 +49,7 @@ export function addVisitors(
     void reply
       .status(code)
       .type("html")
-      .send(page(siteName, title, body));
+      .send(page(siteName, title, body, look));
   const toLogin = (room: string) =>
     `/login-screen?${esc(String(new URLSearchParams({ here: "1", ...(room !== "/" && { playUri: room }) })))}`;
   const logIn = (room: string) =>
@@ -83,8 +87,9 @@ export function addVisitors(
 
   function form({ welcome, pick, name }: VisitorsPage, room: string): string {
     const choices = pick?.choices.map(
-      ({ id, name: called, about }, index) =>
-        `<label class="choice"><input type="radio" name="choice" value="${esc(id)}" ${index ? "" : "checked"}>
+      ({ id, name: called, about, picture }, index) =>
+        `<label class="choice" data-choice="${esc(id)}"><input type="radio" name="choice" value="${esc(id)}" ${index ? "" : "checked"}>
+          ${picture ? `<img src="/theme/${picture.split("/").map(encodeURIComponent).join("/")}" alt="">` : ""}
           <span><b>${esc(called)}</b>${about ? `<br>${esc(about)}` : ""}</span></label>`,
     );
     return `${welcome ? `<p>${esc(welcome)}</p>` : ""}

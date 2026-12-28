@@ -161,6 +161,9 @@ name from your list, the first choice and a figure made for them.
   throws, the engine tries again an hour later. A visitor in a report or with a ban is emptied and not deleted.
 - **`pick`** is up to you: a people, a trade, a team. What they picked reaches `made`, in the same transaction as their
   character. Their look is made after it, so it fits what `characters.lookGuide` says of them by then.
+- **A picture beside a choice**: put it in your look and name it, such as `picture: "try/millers.png"` for
+  `theme/try/millers.png`. It is shown at its own size, 64 pixels at most. A name that isn't there stops the start.
+- **A look of its own**: see [The page visitors start from](#the-page-visitors-start-from).
 - **`limits`** says how many new visitors may come in: `anHour`, 100 unless you change it, and `anHourFromOneAddress`, 10. After that the page says `whenFull`. Whoever has a character already still gets in. Internet addresses are kept
   in memory for a day and written down nowhere, so a restart starts the count again. The count by address needs
   `TRUSTED_PROXIES`: see [A real address](running.md#a-real-address).
@@ -181,6 +184,30 @@ it, visitors share the town with everybody. With it:
   [People your server sends in](#people-your-server-sends-in).
 - A town that nobody is in stops, and leaves the memory after five minutes. Each visitor who is here takes 2 to 3 MB
   in a small town.
+
+#### The page visitors start from
+
+`/try` has the colors and fonts of your look. For more, put a `try.css` beside your `theme.json`. It comes after the page's
+own style, and it is also on "Welcome back" and on the page that says it is full. This one gives it a picture
+and a panel:
+
+```css
+.try {
+  background: #141210 url("try/mill.webp") center / cover;
+}
+.try main {
+  padding: 32px;
+  background: #211c2b;
+}
+```
+
+- Addresses in it start from your `theme` folder. Pictures (`.png`, `.webp`) and fonts (`.ttf`, `.woff2`) come from there
+  only: browsers are told to load nothing from another site. Name each one's artist in `credits`.
+- A panel drawn for a setting's card on Supported settings works here too:
+  `border: 32px solid transparent; border-image: url("try/panel.png") 33.3334% fill`, with `background: none`.
+- What you can hold on to: `.try` is the page and `main` what stands on it. `.choice` is one thing to pick, and
+  `[data-choice="millers"]` the one with that id. `.ways` holds the buttons, and `.main` is the one that lets them in.
+- Keep text easy to read on what is behind it, and look at the page on a phone.
 
 ### Players from a log-in of your own
 
