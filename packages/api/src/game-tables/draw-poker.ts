@@ -471,6 +471,8 @@ function takeTurn(t: PokerState, seat: Seat, action: TableAction): void {
     if (typeof raise !== "number" || !Number.isInteger(raise) || raise < 0) {
       throw new TableError("Bet a whole number of chips.");
     }
+    const most = t.setup.most ?? Infinity;
+    if (raise > most) throw new TableError(`You can raise by ${most} at most at this table.`);
     bet(t, seat, raise);
   } else {
     throw new TableError("It's time to bet.");
@@ -630,6 +632,7 @@ const poker = (id: PokerId, title: string): TableGame<PokerState> => ({
       step: t.step,
       pot: over ? 0 : pot(t),
       high: t.high,
+      most: t.setup.most ?? null,
       board: isHoldem(t) ? t.board! : null,
       turn: over ? null : t.seats[t.turn]!.id,
       seats: t.seats

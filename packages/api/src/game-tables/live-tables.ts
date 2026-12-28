@@ -20,8 +20,15 @@ import {
   loadShownCharacter,
   type ShownCharacter,
 } from "../character-selection.ts";
-import type { Debt, GameTableView, Slip, Stakes } from "../chat/rp-game-table.ts";
-import { gamesOf, PLAIN_SETUP, titleOf, type GameId, type Setup } from "../chat/rp-table-games.ts";
+import type { GameTableView, Slip, Stakes } from "../chat/rp-game-table.ts";
+import {
+  gameKind,
+  gamesOf,
+  PLAIN_SETUP,
+  titleOf,
+  type GameId,
+  type Setup,
+} from "../chat/rp-table-games.ts";
 import type { ApiConfig } from "../config.ts";
 import type { GameParts } from "../game/game.ts";
 import { getCatalog } from "../lpc-catalog.ts";
@@ -30,18 +37,28 @@ import { boardGame } from "./board-game.ts";
 import type { BoardRules } from "./board-rules.ts";
 import { checkers } from "./checkers.ts";
 import { chess } from "./chess.ts";
-import { isComputer } from "./computers.ts";
+import { houseName, isComputer } from "./computers.ts";
 import { crownAndAnchor } from "./crown-and-anchor.ts";
 import { drawPoker, holdem } from "./draw-poker.ts";
 import { farkle } from "./farkle.ts";
 import { fourInARow } from "./four-in-a-row.ts";
 import { liarsDice } from "./liars-dice.ts";
+import { houseAt, offeredAt, underHouse, type TablePlace } from "./house.ts";
 import { mancala } from "./mancala.ts";
 import { raffle } from "./raffle.ts";
 import { roulette } from "./roulette.ts";
 import { slots } from "./slots.ts";
+import { createSettling, settleUp, settleWithHouse } from "./settling.ts";
 import "../table-look.ts";
-import { TableError, type TableAction, type TableGame, type TablePerson } from "./table-game.ts";
+import {
+  TableError,
+  type Ended,
+  type SeatTotals,
+  type TableAction,
+  type TableGame,
+  type TablePerson,
+} from "./table-game.ts";
+import { createTournaments } from "./tournaments.ts";
 import { twentyOne } from "./twenty-one.ts";
 
 const { liveTables, liveTableSeats, liveTableMoves } = schema;
@@ -66,6 +83,8 @@ export const TABLE_GAMES: Record<string, TableGame> = {
 const IDLE_MS = 60 * 60_000;
 /** On an open site a table closes this soon after the last player at it stops looking. */
 const VISITOR_AWAY_MS = 2 * 60_000;
+/** An open screen asks every five seconds, so whoever hasn't for this long stopped watching. */
+const WATCHES_MS = 15_000;
 /** How long the slip of a closed table can be looked up from where it stood. */
 const SLIP_MS = 24 * 60 * 60_000;
 /**
@@ -84,37 +103,24 @@ export interface TablePlayer {
   isGm: boolean;
 }
 
-export interface TablePlace {
-  roomPath: string;
-  area: string;
-}
-
-/** Who hands what to whom, so that everybody ends with what they won or lost. */
-export function settleUp(seats: ReadonlyArray<{ name: string; balance: number }>): Debt[] {
-  const up = seats.filter(({ balance }) => balance > 0).map((seat) => ({ ...seat }));
-  const down = seats.filter(({ balance }) => balance < 0).map((seat) => ({ ...seat }));
-  const debts: Debt[] = [];
-  while (up[0] && down[0]) {
-    const chips = Math.min(up[0].balance, -down[0].balance);
-    debts.push({ from: down[0].name, to: up[0].name, chips });
-    up[0].balance -= chips;
-    down[0].balance += chips;
-    if (up[0].balance === 0) up.shift();
-    if (down[0].balance === 0) down.shift();
-  }
-  return debts;
-}
-
-export function slipOf(table: Row, seats: readonly SeatRow[]): Slip {
+/** `paysItself`: the game moves currency after each round, so only what it couldn't is owed. */
+export function slipOf(table: Row, seats: readonly SeatRow[], paysItself = false): Slip {
   const game = TABLE_GAMES[table.game]!;
   const played = seats.map(({ name, balance }) => ({ name, balance }));
-  const debts = game.debts?.(table.state) ?? settleUp(played);
+  const owed = seats.map(({ name, balance, counted, moved }) => ({
+    name,
+    balance: (counted ?? balance) - moved,
+  }));
+  const debts =
+    game.debts?.(table.state) ??
+    (paysItself ? settleWithHouse(owed, houseName(setupOf(table))) : settleUp(played));
   return {
     counts: game.chips ? "chips" : setupOf(table).each > 0 ? "currency" : "games",
     stakes: stakesOf(table),
     seats: played,
     debts: table.stakes === "fun" ? [] : debts,
     closed: table.closedAt !== null,
+    ...(paysItself && table.stakes === "currency" ? { paid: true as const } : {}),
   };
 }
 
@@ -140,7 +146,38 @@ export function createLiveTables(
   config: ApiConfig,
   { tables: rules = {}, openSite }: Pick<GameParts, "tables" | "openSite"> = {},
   now: () => Date = () => new Date(),
+  warn: (error: unknown, message: string) => void = () => {},
 ) {
+  const paysItself = rules.purse?.pay !== undefined;
+  /** Tables where a round ended, until that is settled. */
+  const unsettled = new Set<string>();
+  const settling = createSettling(db, rules, { sendAway, warn });
+  const matches = createTournaments(db, rules);
+  const town = gamesOf(rules);
+  /** Who looks at a table without sitting there: their name, and when they last looked. */
+  const watching = new Map<string, Map<string, { name: string; at: number }>>();
+
+  /** Once a change is in the database: move the currency, and tell the game who won. */
+  async function settle(tableId: string): Promise<void> {
+    if (unsettled.delete(tableId)) await settling.settle(tableId);
+  }
+
+  /** They couldn't pay for the last round, so they get up. They owe it until somebody sorts it out. */
+  async function sendAway(tableId: string, characterId: string): Promise<void> {
+    await db.transaction(async (tx) => {
+      const row = await lockTable(tx, tableId);
+      const [seat] = await tx
+        .select()
+        .from(liveTableSeats)
+        .where(
+          and(eq(liveTableSeats.tableId, tableId), eq(liveTableSeats.characterId, characterId)),
+        );
+      if (!row || row.closedAt || !seat || seat.leftAt) return;
+      await change(tx, row, { do: "leave" }, null, (game, state) => game.leave(state, characterId));
+    });
+    await settle(tableId);
+  }
+
   /** When anybody playing at a table last looked at it. Only kept on an open site. */
   const lookedAt = new Map<string, number>();
 
@@ -178,7 +215,11 @@ export function createLiveTables(
       sql`SELECT pg_advisory_xact_lock(hashtextextended(${`stakes:${player.id}`}, 0))`,
     );
     const seats = await tx
-      .select({ seat: liveTableSeats, closedAt: liveTables.closedAt })
+      .select({
+        seat: liveTableSeats,
+        game: liveTables.game,
+        closedAt: liveTables.closedAt,
+      })
       .from(liveTableSeats)
       .innerJoin(liveTables, eq(liveTables.id, liveTableSeats.tableId))
       .where(
@@ -188,11 +229,15 @@ export function createLiveTables(
           gt(liveTables.movedAt, new Date(now().getTime() - OWED_MS)),
         ),
       );
-    const spokenFor = seats.map(({ seat, closedAt }) =>
-      (seat.tableId === tableId && seat.characterId === person.id) || (!closedAt && !seat.leftAt)
-        ? seat.bought
-        : Math.max(0, -seat.balance),
-    );
+    const spokenFor = seats.map(({ seat, game, closedAt }) => {
+      // What was moved already is out of the bag, or in it.
+      const owed = Math.max(0, seat.moved - seat.balance);
+      const isHere = seat.tableId === tableId && seat.characterId === person.id;
+      if (!isHere && (closedAt || seat.leftAt)) return owed;
+      return TABLE_GAMES[game]!.chips
+        ? seat.bought + seat.moved
+        : seat.bought - Math.max(0, -seat.balance) + owed;
+    });
     return purse - spokenFor.reduce((sum, chips) => sum + chips, 0);
   }
 
@@ -231,6 +276,7 @@ export function createLiveTables(
     const game = TABLE_GAMES[row.game]!;
     const state = structuredClone({ ...(row.state as object), setup: setupOf(row) });
     const before = game.turn(state);
+    const endedBefore = game.ended(state)?.round;
     work(game, state);
     const at = now();
     const { waitingOn, number, ms = game.turnMs } = game.turn(state);
@@ -277,6 +323,29 @@ export function createLiveTables(
         .set(standing)
         .where(and(eq(liveTableSeats.tableId, row.id), eq(liveTableSeats.characterId, id)));
     }
+    const over = game.ended(state);
+    const ended = over && over.round !== endedBefore ? over : null;
+    if (ended) {
+      await settling.record(tx, row, game, ended, at);
+      unsettled.add(row.id);
+    }
+    await decideMatch(tx, row, game, totals, over);
+  }
+
+  /** At a tournament's table, whether this decided the match. */
+  async function decideMatch(
+    tx: Tx,
+    row: Row,
+    game: TableGame,
+    totals: SeatTotals[],
+    ended: Ended | null,
+  ): Promise<void> {
+    const match = await matches.matchAt(tx, row.id);
+    if (!match) return;
+    const done = await matches.afterChange(tx, row, match, game, totals, ended);
+    if (!done) return;
+    if (ended) await settling.sayOver(tx, row.id, ended.round, { [done.winner]: done.says });
+    unsettled.add(row.id);
   }
 
   /** Play out what the clock decided since anybody last looked. */
@@ -321,6 +390,7 @@ export function createLiveTables(
       if (isDue(locked)) await catchUp(tx, locked);
       return locked;
     });
+    await settle(row.id);
     return current.closedAt ? undefined : current;
   }
 
@@ -346,29 +416,75 @@ export function createLiveTables(
       )
       .orderBy(desc(liveTables.closedAt))
       .limit(1);
-    return last ? slipOf(last.table, await seatsOf(last.table.id)) : null;
+    return last ? slipOf(last.table, await seatsOf(last.table.id), paysItself) : null;
+  }
+
+  /** Somebody looks at a table they don't sit at; null when they sit there now. */
+  function seeWatching(tableId: string, playerId: string, name: string | null): void {
+    const there = watching.get(tableId) ?? new Map<string, { name: string; at: number }>();
+    if (name) there.set(playerId, { name, at: now().getTime() });
+    else there.delete(playerId);
+    watching.set(tableId, there);
+  }
+
+  function watchersOf(tableId: string): string[] {
+    const there = watching.get(tableId);
+    if (!there) return [];
+    for (const [id, { at }] of there) if (now().getTime() - at > WATCHES_MS) there.delete(id);
+    if (there.size === 0) watching.delete(tableId);
+    return [...there.values()].map(({ name }) => name);
+  }
+
+  const hasChips = (game: string): boolean => TABLE_GAMES[game]?.chips ?? false;
+
+  /** The tournaments that are on, and what this character still has to play in them. */
+  async function tournamentsFor(playerId: string, characterId: string | null) {
+    const [tournaments, waiting] = await Promise.all([
+      matches.list(playerId, hasChips),
+      characterId ? matches.waitingFor(characterId) : [],
+    ]);
+    return {
+      tournaments,
+      mine: waiting.map(({ id, tournament, game, others, tableId }) => ({
+        ...{ id, tournament, game, others },
+        isOn: tableId !== null,
+      })),
+    };
   }
 
   async function look(player: TablePlayer, place: TablePlace): Promise<GameTableView> {
     const [table, shown] = await Promise.all([openTable(place), loadShownCharacter(db, player.id)]);
     const me = shown?.id ?? null;
+    const [house, inTournaments] = await Promise.all([
+      houseAt(db, place),
+      tournamentsFor(player.id, me),
+    ]);
+    const common = {
+      house,
+      games: offeredAt(house, town),
+      isStaff: player.isStaff,
+      ...inTournaments,
+    };
     if (!table) {
       const [last, currency] = await Promise.all([
         lastSlip(place, player.id),
         rules.purse?.name() ?? null,
       ]);
-      return { games: gamesOf(rules), table: null, last, currency };
+      const pays = { paysItself, hasHouse };
+      return { ...common, ...pays, table: null, last, currency };
     }
     const game = TABLE_GAMES[table.game]!;
     const setup = setupOf(table);
     const seats = await seatsOf(table.id);
-    if (openSite && seats.some(({ playerId, leftAt }) => playerId === player.id && !leftAt)) {
-      lookedAt.set(table.id, now().getTime());
-    }
+    const isSeated = seats.some(({ playerId, leftAt }) => playerId === player.id && !leftAt);
+    if (openSite && isSeated) lookedAt.set(table.id, now().getTime());
+    if (shown) seeWatching(table.id, player.id, isSeated ? null : nameOf(shown));
+    const match = await matches.matchAt(db, table.id);
     // Computer players have no character, so the screen gives them a face.
     const faces = setup.computers > 0 ? readyMadeFaces(config.publicMapStorageUrl) : [];
     return {
-      games: gamesOf(rules),
+      ...common,
+      ...{ paysItself, hasHouse },
       table: {
         id: table.id,
         title: titleOf(table.game),
@@ -381,7 +497,15 @@ export function createLiveTables(
         game: table.game,
         rules: setup.rules,
         view: game.view(table.state, me),
-        slip: slipOf(table, seats),
+        slip: slipOf(table, seats, paysItself),
+        watching: watchersOf(table.id),
+        match: match && {
+          name: match.tournament.name,
+          round: match.round,
+          wins: match.tournament.wins,
+          people: match.people.map(({ name }) => name),
+          canSit: me !== null && match.people.some(({ id }) => id === me),
+        },
       },
       last: null,
       currency: null,
@@ -411,6 +535,14 @@ export function createLiveTables(
       await change(tx, row, { do: "leave" }, null, (game, state) => game.leave(state, characterId));
     }
     const spare = await spareChips(tx, player, person, purse, row.id);
+    // Whoever comes back plays on with the chips they left, so they have to be good for them.
+    if (paysItself && spare < 0) {
+      throw new TableError("You have less on you than the chips you left here are worth.");
+    }
+    const match = await matches.matchAt(tx, row.id);
+    if (match && !match.people.some(({ id }) => id === person.id)) {
+      throw new TableError(`This table is for ${match.people.map(({ name }) => name).join(", ")}.`);
+    }
     row.closedAt = null;
     await tx
       .insert(liveTableSeats)
@@ -419,12 +551,28 @@ export function createLiveTables(
         characterId: person.id,
         playerId: player.id,
         name: person.name,
+        counted: 0,
         satAt: now(),
       })
       .onConflictDoNothing();
     await change(tx, row, { do: "sit" }, { playerId: player.id, person }, (game, state) =>
       game.sit(state, person, spare),
     );
+  }
+
+  /** At a tournament's table everybody has the same chips, and nobody starts without the others. */
+  async function checkMatch(tx: Tx, row: Row, action: TableAction): Promise<void> {
+    if (!["buy", "deal", "start", "again"].includes(action.do)) return;
+    const match = await matches.matchAt(tx, row.id);
+    if (!match) return;
+    if (action.do === "buy") throw new TableError("Nobody gets more chips in a tournament.");
+    const seats = await tx.select().from(liveTableSeats).where(eq(liveTableSeats.tableId, row.id));
+    const missing = match.people.filter(
+      ({ id }) => !seats.some(({ characterId }) => characterId === id),
+    );
+    if (missing.length > 0) {
+      throw new TableError(`Waiting for ${missing.map(({ name }) => name).join(" and ")}.`);
+    }
   }
 
   /**
@@ -442,6 +590,43 @@ export function createLiveTables(
     look,
     readPurse,
     hasHouse,
+    matches,
+    tournamentsFor,
+    whoSits: (player: TablePlayer) => personFor(player, false),
+
+    /** Start the match somebody has to play in a tournament. */
+    async startMatch(player: TablePlayer, place: TablePlace, matchId: string): Promise<void> {
+      const { id } = await personFor(player, false);
+      const { game, setup } = await matches.setupFor(matchId, id);
+      await this.start(player, place, game, { kind: "fun", text: null }, setup, matchId);
+    },
+
+    /** What there is to do at a table, to go after "Press SPACE or touch here to". */
+    async peek(player: TablePlayer, place: TablePlace): Promise<string> {
+      const table = await openTable(place);
+      if (!table) {
+        const { name } = await houseAt(db, place);
+        return name ? `sit at ${name}` : "sit at the game table";
+      }
+      const seats = (await seatsOf(table.id)).filter(({ leftAt }) => !leftAt);
+      if (seats.some(({ playerId }) => playerId === player.id)) return "go back to your game";
+      const [first, second] = seats.map(({ name }) => name);
+      const title = titleOf(table.game);
+      if (!first) return `see ${title}`;
+      const rest = seats.length - 1;
+      const who = !second
+        ? first
+        : rest === 1
+          ? `${first} and ${second}`
+          : `${first} and ${rest} others`;
+      return `watch ${who} at ${title}`;
+    },
+
+    /** What is still open from before: currency to move, and wins the game hasn't heard of. */
+    async sweep(): Promise<void> {
+      await settling.sweep(now());
+      await matches.tell();
+    },
 
     /** Start a table and sit down at it. */
     async start(
@@ -449,9 +634,11 @@ export function createLiveTables(
       place: TablePlace,
       game: GameId,
       stakes: Stakes,
-      setup: Setup,
+      picked: Setup,
+      matchId?: string,
     ) {
       if (await openTable(place)) throw new TableError("Somebody just started a table here.");
+      const setup = underHouse(await houseAt(db, place), town, gameKind(game)!, stakes, picked);
       const [person, purse] = await Promise.all([
         personFor(player, true),
         stakes.kind === "currency" ? readPurse(player.id) : Infinity,
@@ -474,6 +661,7 @@ export function createLiveTables(
           .onConflictDoNothing()
           .returning();
         if (!row) throw new TableError("Somebody just started a table here.");
+        if (matchId) await matches.sitAt(tx, matchId, person.id, row.id);
         await sitDown(tx, row, player, person, purse);
       });
     },
@@ -491,6 +679,7 @@ export function createLiveTables(
         await catchUp(tx, row);
         if (row.closedAt) throw new TableError("That table has closed.");
         if (action.do === "sit") return sitDown(tx, row, player, person, purse);
+        await checkMatch(tx, row, action);
         const spare = pays ? await spareChips(tx, player, person, purse, row.id) : 0;
         const by = { playerId: player.id, person };
         await change(tx, row, action, by, (game, state) =>
@@ -499,6 +688,7 @@ export function createLiveTables(
             : game.act(state, person.id, action, spare, house),
         );
       });
+      await settle(tableId);
     },
 
     /** What the player has left to swap a card or throw a die again with; null for can't. */
@@ -538,6 +728,7 @@ export function createLiveTables(
             game.bend!(state, person.id, action, call),
           );
         });
+        await settle(tableId);
       } catch (error) {
         const [done] = await db
           .select({ number: liveTableMoves.number })

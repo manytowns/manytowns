@@ -9,12 +9,13 @@
 import type { FastifyInstance, FastifyReply, FastifyRequest } from "fastify";
 import type { Db } from "@manytowns/db";
 import { STAKES_TEXT_MAX, type Stakes } from "../chat/rp-game-table.ts";
-import { gameKind, gamesOf, readSetup } from "../chat/rp-table-games.ts";
+import { gameKind, readSetup, seatsAt } from "../chat/rp-table-games.ts";
 import type { ApiConfig } from "../config.ts";
 import type { GameParts } from "../game/game.ts";
 import { Refusal } from "../game/town.ts";
 import { isInRoom } from "../doors.ts";
-import { createLiveTables, type TablePlace, type TablePlayer } from "../game-tables/live-tables.ts";
+import { saveHouse, type TablePlace } from "../game-tables/house.ts";
+import { createLiveTables, type TablePlayer } from "../game-tables/live-tables.ts";
 import { TableError, type TableAction } from "../game-tables/table-game.ts";
 import { TABLE_LOOK } from "../table-look.ts";
 import { gameScreenHtml } from "./game-screen.ts";
@@ -23,6 +24,8 @@ import { gameScreenHtml } from "./game-screen.ts";
 const AREA = /^game-table(?:-[2-4])?$/u;
 const UUID = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/u;
 const BODY_LIMIT = 4 * 1024;
+/** How often what the game couldn't do at once is asked again. */
+const SWEEP_MS = 60_000;
 
 interface Session {
   player: TablePlayer;
@@ -52,7 +55,23 @@ export function registerGameTableRoutes(
     game: Pick<GameParts, "tables" | "openSite">;
   },
 ): void {
-  const tables = createLiveTables(db, config, deps.game);
+  const tables = createLiveTables(db, config, deps.game, undefined, (error, message) =>
+    app.log.warn({ err: error }, message),
+  );
+  let timer: NodeJS.Timeout | undefined;
+  let isSweeping = false;
+  const sweep = async (): Promise<void> => {
+    if (isSweeping) return;
+    isSweeping = true;
+    await tables
+      .sweep()
+      .catch((error: unknown) => app.log.warn({ err: error }, "What tables left open failed"));
+    isSweeping = false;
+  };
+  app.addHook("onReady", async () => {
+    timer = setInterval(() => void sweep(), SWEEP_MS).unref();
+  });
+  app.addHook("onClose", async () => clearInterval(timer));
   const { skill, cost, of } = deps.game.tables?.bend ?? {};
   const inScript = (value: unknown) => JSON.stringify(value).replaceAll("<", "\\u003c");
   const words = inScript(skill ? { skill, cost, of } : null);
@@ -90,6 +109,15 @@ export function registerGameTableRoutes(
     return at ? reply.send(await tables.look(at.session.player, at.place)) : reply;
   });
 
+  /** What to offer whoever comes to a table: sitting down, or who there is to watch. */
+  app.get<{ Querystring: { area?: string } }>(
+    "/chat/game-table/peek.json",
+    async (request, reply) => {
+      const at = await atTable(request, reply, request.query.area);
+      return at ? reply.send({ says: await tables.peek(at.session.player, at.place) }) : reply;
+    },
+  );
+
   /** Do something at the table, from inside the room, and answer with how it stands. */
   function onPost(
     path: string,
@@ -117,8 +145,12 @@ export function registerGameTableRoutes(
   }
 
   onPost("/chat/game-table/start", async (player, place, body) => {
+    if (typeof body.match === "string" && UUID.test(body.match)) {
+      await tables.startMatch(player, place, body.match);
+      return tables.look(player, place);
+    }
     const kind = gameKind(String(body.game));
-    if (!kind || !gamesOf(deps.game.tables ?? {}).includes(kind.id)) {
+    if (!kind) {
       throw new TableError("Nobody plays that here.");
     }
     const stakes = parseStakes(body.stakes);
@@ -151,6 +183,57 @@ export function registerGameTableRoutes(
     const left = await tables.bend(player, place, body.table, move);
     return { mind: left, ...(await tables.look(player, place)) };
   });
+
+  /** Staff set the house rules of this table. */
+  onPost("/chat/game-table/house", async (player, place, body) => {
+    if (!player.isStaff) throw new TableError("Only staff can set the rules of a table.");
+    await saveHouse(db, place, body.house, player.id);
+    return tables.look(player, place);
+  });
+
+  // Tournaments are the same at every table, and can be looked at from anywhere in town.
+  const tournaments = async (player: TablePlayer) => {
+    const me = await tables.whoSits(player).catch(() => null);
+    return {
+      isStaff: player.isStaff,
+      ...(await tables.tournamentsFor(player.id, me?.id ?? null)),
+    };
+  };
+  app.get("/chat/game-table/tournaments.json", async (request, reply) => {
+    reply.header("cache-control", "private, no-store");
+    const session = await deps.resolveSession(request);
+    if (!session) return reply.code(401).send({ error: "unauthenticated" });
+    return reply.send(await tournaments(session.player));
+  });
+  app.post("/chat/game-table/tournament", { bodyLimit: BODY_LIMIT }, async (request, reply) => {
+    reply.header("cache-control", "private, no-store");
+    const session = await deps.resolveSession(request);
+    if (!session) return reply.code(401).send({ error: "unauthenticated" });
+    try {
+      await actOnTournament(session.player, (request.body ?? {}) as Record<string, unknown>);
+      return await reply.send(await tournaments(session.player));
+    } catch (error) {
+      if (!(error instanceof Refusal)) throw error;
+      return reply.code(409).send({ error: "refused", message: error.message });
+    }
+  });
+
+  async function actOnTournament(player: TablePlayer, body: Record<string, unknown>) {
+    const { matches } = tables;
+    const isId = (value: unknown): value is string => typeof value === "string" && UUID.test(value);
+    if (body.do === "create" && player.isStaff) return matches.create(player.id, body, seatsAt);
+    if (!isId(body.id)) throw new TableError("The tournament has moved on. Look again.");
+    if (body.do === "join") {
+      return matches.join(player.id, await tables.whoSits(player), body.id);
+    }
+    // Under whichever name they signed up; staff can take out anybody.
+    if (body.do === "leave") return matches.takeOutPlayer(body.id, player.id);
+    if (!player.isStaff) throw new TableError("Only staff can do that.");
+    if (body.do === "out" && isId(body.who)) return matches.takeOut(body.id, body.who);
+    if (body.do === "start") return matches.start(body.id);
+    if (body.do === "stop") return matches.stop(body.id);
+    throw new TableError("The tournament has moved on. Look again.");
+  }
 
   // Named for what the first game that had it takes; the browser module reads it by this name.
   onPost("/chat/game-table/mind", async (player) => ({ mind: await tables.readBend(player) }));

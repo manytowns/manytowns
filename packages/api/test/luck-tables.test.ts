@@ -78,13 +78,21 @@ describe("a game that says nothing about the tables", () => {
 
 describe("a game with a house and all of them", () => {
   let house = 1000;
+  /** What everybody has, by player; whoever isn't in it yet has 40. */
+  const bags: Record<string, number> = {};
+  const has = (id: string) => bags[id] ?? 40;
   const { post, look } = people(
     {
       games: { roulette: true, slots: true, chess: false },
       purse: {
         name: async () => "silver",
-        of: async () => 40,
-        pay: async () => {},
+        of: async (id) => has(id),
+        pay: async ({ from, to, amount }) => {
+          if (from) bags[from.playerId] = has(from.playerId) - amount;
+          else house -= amount;
+          if (to) bags[to.playerId] = has(to.playerId) + amount;
+          else house += amount;
+        },
         house: async () => house,
       },
     },
@@ -110,6 +118,8 @@ describe("a game with a house and all of them", () => {
     expect(spun.status, JSON.stringify(spun.body)).toBe(200);
     const after = spun.body.table.view.seats[0];
     expect(after.chips).toBe(40 - 1 + after.out);
+    expect(house).toBe(1000 + 1 - after.out);
+    expect(Object.values(bags)).toEqual([after.chips]);
     house = 100;
     const poor = await post("Ada", "move", {
       area,
@@ -120,7 +130,29 @@ describe("a game with a house and all of them", () => {
     house = 1000;
   });
 
-  it("settles a raffle between the people who took tickets", async () => {
+  it("spins the wheel against the house, and pays each bet once", async () => {
+    const area = "game-table-3";
+    const { status, body } = await start("Bram", area, "roulette", {
+      setup: { rules: { turns: false } },
+    });
+    expect(status, JSON.stringify(body)).toBe(200);
+    const move = (what: object) =>
+      post("Bram", "move", { area, table: body.table.id, move: { game: 1, ...what } });
+    const before = house;
+    const dealt = await move({ do: "deal", game: 0 });
+    expect(dealt.status, JSON.stringify(dealt.body)).toBe(200);
+    const bets = Array.from({ length: 50 }, (_, spot) => Number(spot === 17));
+    const spun = await move({ do: "bet", bets });
+    expect(spun.status, JSON.stringify(spun.body)).toBe(200);
+    const [seat] = spun.body.table.view.seats;
+    expect([-1, 35]).toContain(seat.won);
+    expect(house).toBe(before - seat.won);
+    await post("Bram", "move", { area, table: body.table.id, move: { do: "leave" } });
+    house = 1000;
+    for (const id of Object.keys(bags)) delete bags[id];
+  });
+
+  it("pays a raffle's prize out of what the tickets cost", async () => {
     const area = "game-table-2";
     const { status, body } = await start("Ada", area, "raffle", {
       setup: { each: 3 },
@@ -143,15 +175,13 @@ describe("a game with a house and all of them", () => {
     const { table } = await move("Ada", { do: "draw" });
     const [won] = table.view.winners;
     expect(won.won).toBe(21);
-    const due = Object.fromEntries(
-      table.slip.seats.map(({ name, balance }: { name: string; balance: number }) => [
-        name,
-        balance,
-      ]),
-    );
-    expect(due).toEqual(
-      won.name === "Bram" ? { Ada: 0, Bram: 15, Cleo: -15 } : { Ada: 0, Bram: -6, Cleo: 6 },
-    );
+    // Ada runs it and took no ticket. The prize is what the others paid, and it is in the bag.
+    expect(house).toBe(1000);
+    expect(
+      Object.values(bags)
+        .slice(-2)
+        .sort((x, y) => x - y),
+    ).toEqual(won.name === "Bram" ? [25, 55] : [34, 46]);
   });
 });
 

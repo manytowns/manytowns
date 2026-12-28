@@ -1026,20 +1026,37 @@ export function emitChatPanelScript(
       // Game tables open the same way: draw an area by one of these names round a table.
       try {
         let prompt;
+        let at;
+        const offer = (area, says) => {
+          const before = prompt;
+          prompt = showPrompt({
+            message: "Press SPACE or touch here to " + says,
+            area,
+            callback: () => openScreen("game-table?area=" + area, "Game table"),
+          });
+          if (before) before.remove();
+        };
+        // Whoever walks past reads who plays there, and what.
+        const lookWho = async (area) => {
+          try {
+            const { says } = await askServer("/game-table/peek.json?area=" + area);
+            if (says && at === area) offer(area, says);
+          } catch (error) {
+            console.error("Game tables: could not see who plays", error);
+          }
+        };
         for (const area of GAME_TABLES) {
           for (const areas of [WA.room.area, WA.mapEditor.area]) {
             areas.onEnter(area).subscribe(() => {
-              if (prompt) prompt.remove();
-              prompt = showPrompt({
-                message: "Press SPACE or touch here to sit at the game table",
-                area,
-                callback: () => openScreen("game-table?area=" + area, "Game table"),
-              });
+              at = area;
+              offer(area, "sit at the game table");
+              lookWho(area);
             });
             areas.onLeave(area).subscribe((event) => {
               if (event?.reason === "initial") return;
               if (prompt) prompt.remove();
               prompt = undefined;
+              at = undefined;
             });
           }
         }

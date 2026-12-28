@@ -9,7 +9,7 @@ import { randomInt } from "node:crypto";
 import type { BankView } from "../chat/rp-bank-game.ts";
 import type { GameView } from "../chat/rp-game-table.ts";
 import { PLAIN_SETUP, ruleOf, type GameId, type Setup } from "../chat/rp-table-games.ts";
-import { COMPUTER_MS, computersFor, isComputer } from "./computers.ts";
+import { COMPUTER_MS, computersFor, houseName, isComputer } from "./computers.ts";
 import { MAX_SEATS } from "./draw-poker.ts";
 import {
   linesByRound,
@@ -90,7 +90,7 @@ export function bankGame<View extends BankView & GameView>(
   const people = (t: BankState): Seat[] =>
     t.seats.filter(({ id, left }) => !left && !isComputer(id));
   const bankSeat = (t: BankState): Seat | undefined => t.seats.find(({ id }) => id === t.bank);
-  const bankName = (t: BankState): string => bankSeat(t)?.name ?? t.setup.dealer ?? "The computer";
+  const bankName = (t: BankState): string => bankSeat(t)?.name ?? houseName(t.setup);
   const playersOf = (t: BankState): Seat[] =>
     t.seats.filter((seat) => seat.in && seat.id !== t.bank);
 
@@ -156,7 +156,12 @@ export function bankGame<View extends BankView & GameView>(
   const cover = (t: BankState): number =>
     coverFor(bankSeat(t)?.chips ?? t.house ?? Number.MAX_SAFE_INTEGER, playersOf(t).length);
   const mostFor = (t: BankState, seat: Seat): number =>
-    Math.min(seat.chips, t.setup.most ?? game.mostBet, Math.floor(cover(t) / game.leastRisk));
+    Math.min(
+      seat.chips,
+      t.setup.most ?? game.mostBet,
+      game.mostBet,
+      Math.floor(cover(t) / game.leastRisk),
+    );
 
   /** A few chips here and there, as far as the bank can pay for them. */
   function computerBets(t: BankState, seat: Seat): number[] {

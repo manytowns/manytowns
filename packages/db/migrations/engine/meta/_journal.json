@@ -71,6 +71,13 @@
       "when": 1798472455351,
       "tag": "0009_coming_settings",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1798478681995,
+      "tag": "0010_tables_pay",
+      "breakpoints": true
     }
   ]
 }
