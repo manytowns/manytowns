@@ -148,6 +148,21 @@ the database's owner. The server can't make a table itself.
 A game can bring props of its own, with its own art: [art.md](art.md#props-of-a-games-own).
 A setting can bring some for all its worlds: [art.md](art.md#props-that-a-whole-setting-shares).
 
+When your game's own server changes the props of a room, the game server sees it within 20 seconds. To show it
+to the people there at once, ask for a look after the room's file is saved:
+
+```ts
+await fetch(new URL("/look-again", config.gameAdmin?.httpUrl), {
+  method: "POST",
+  headers: { Authorization: config.adminApiToken, "Content-Type": "application/json" },
+  body: JSON.stringify({ room: "https://play.example.com/~/maps/mill.wam" }),
+  signal: AbortSignal.timeout(5_000),
+});
+```
+
+`room` is the room's address, as players have it. The answer is 202, and it comes before the room is read. A
+room nobody has been in is left alone. If this fails, the change still shows within 20 seconds.
+
 ## Services, settings and sign-in of its own
 
 Never change the engine's Compose file or its sign-in. Add to them from the game's folder:

@@ -89,6 +89,11 @@ services:
 - **An open address skips the sign-in for every page of the server.** Name only the paths you mean, with
   `&& PathPrefix(...)`, and have the game check who asks. Headers that start with `X-Authentik-` can't be
   trusted there: anybody can send them.
+- **A page of your game's own under `/chat`** opens inside the town, where the sign-in's cookie doesn't reach. It
+  needs such an address too, on `${APP_DOMAIN}`, with each of its paths:
+  ``Host(`${APP_DOMAIN}`) && (Path(`/chat/mill`) || Path(`/chat/mill.json`))``, and a `priority` of `200`. Anybody
+  can then open those paths, so keep the page itself empty of secrets, and answer 401 to every request for data
+  or a change where `engine.sessionOf(request)` is `null`.
 - Blueprints of your own go in `/blueprints/game`. `/blueprints/custom` is the engine's, and can't take new files.
 - Blueprints in the folder are read as they change. To read one now:
   `docker compose exec authentik-worker ak apply_blueprint game/mine.yaml`.

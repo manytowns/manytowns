@@ -30,6 +30,7 @@ import game, {
 import { addCrossing } from "../server/crossing";
 import { addHostLogin } from "../server/host-login";
 import { addLogin } from "../server/login";
+import { lookWhenAsked } from "../server/look-again";
 import { npcLine } from "../server/npc-line";
 import { askPlatform } from "../server/platform";
 import { passOn } from "../server/pass-on";
@@ -113,6 +114,7 @@ passOn(app, settings);
 const staff = staffLine(settings, people);
 staff.addTo(app);
 walkOns(openStage).addTo(app, settings);
+lookWhenAsked(app, settings, (address) => void rooms.lookNow(idOf(address)));
 answerReach(app, settings, (address) => {
   const walls = wallsNow(idOf(address));
   return walls && { walls, people: stageOf(idOf(address), address).people() };

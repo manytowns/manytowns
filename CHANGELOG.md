@@ -39,6 +39,9 @@ What changed for people who play or run a game, newest first.
 - The sign-in server lets one more address through without a login, `/chat/other-worlds.json`
   (`infra/authentik/blueprints/app-forward-auth.yaml`). Anytown's `start.sh` sees to it. Any other game recreates its
   two `authentik` containers, or the Travel tab leaves the other worlds out.
+- A game whose own server changes the props of a room can have the people there see it at once, instead of
+  within 20 seconds: `POST /look-again` on the game server. See "Things on the map" in `docs/a-game.md`. No game
+  has to change anything.
 
 ## [0.1.7] - 2026-12-27
 
