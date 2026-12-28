@@ -305,12 +305,13 @@ describe("chat panel opener fragment", () => {
     await vi.waitFor(() =>
       expect(shown).toEqual(["Press SPACE or touch here to watch Ada and Bo at Chess"]),
     );
-    expect(fetch.mock.lastCall![0]).toContain("/game-table/peek.json?area=game-table");
+    const asked = () => fetch.mock.calls.filter(([url]) => url.includes("/game-table/peek.json"));
+    expect(asked()[0]![0]).toContain("?area=game-table");
     // Whoever walked on before the answer came isn't offered anything.
     seen["leave game-table"]!({ reason: "move" });
     seen["enter game-table"]!();
     seen["leave game-table"]!({ reason: "move" });
-    await vi.waitFor(() => expect(fetch).toHaveBeenCalledTimes(2));
+    await vi.waitFor(() => expect(asked()).toHaveLength(2));
     await new Promise((done) => setTimeout(done, 20));
     expect(shown).toEqual([]);
   });
