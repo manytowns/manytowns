@@ -1,8 +1,9 @@
 import { describe, expect, it } from "vitest";
+import { PROPS } from "../packs/prop-prefabs.ts";
 import { MODULE_DOORS } from "../src/module-doors.ts";
 import { slugToDistPath } from "../src/paths.ts";
 import { buildAntechamber, slugBasename } from "../src/rooms/antechamber.ts";
-import { buildLounge } from "../src/rooms/lounge.ts";
+import { buildLounge, loungePlan } from "../src/rooms/lounge.ts";
 import { buildModuleLobby } from "../src/rooms/module-lobby.ts";
 import { collisionWarnings, lintTmj, reachabilityErrors, validateWam } from "../src/validate.ts";
 import { RoomBuilder } from "../src/builder.ts";
@@ -103,6 +104,21 @@ describe("the Lounge", () => {
     expect(validateWam(wam)).toEqual([]);
     expect(reachabilityErrors(tmj, wam)).toEqual([]);
     expect(exitUrls(wam)).toEqual(["../millbrook.wam"]);
+  });
+
+  it("should keep the spots free that games use by position", () => {
+    const { width, height, pieces, areas } = loungePlan();
+    expect([width, height]).toEqual([19, 13]);
+    expect(areas).toEqual([{ name: "game-table", x: 11, y: 5, w: 7, h: 6 }]);
+    const taken = (x: number, y: number) =>
+      pieces.some(({ prefab, x: left, y: base }) => {
+        const { w, h } = PROPS[prefab]!;
+        return x >= left && x < left + w && y <= base && y > base - h;
+      });
+    // The wall right of the stove with the floor before it, and the left edge of the game table.
+    for (const x of [10, 11, 12, 13, 14]) expect(taken(x, 2)).toBe(false);
+    for (const x of [11, 12, 13, 14]) for (const y of [3, 4]) expect(taken(x, y)).toBe(false);
+    for (const y of [7, 8, 9]) expect(taken(11, y)).toBe(false);
   });
 });
 
