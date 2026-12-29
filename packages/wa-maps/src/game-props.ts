@@ -54,7 +54,7 @@ export interface GroundSheet extends Omit<PropSheet, "prefabs"> {
 export const MOST_SHEET_TILES = 120;
 
 /** The engine's packs of props that a game may turn on, each in a folder of its own in `themes`. */
-export const THEMES = ["castles", "coast", "holidays", "modern-kitchens", "offices", "shops"] as const;
+export const THEMES = ["castles", "coast", "farms", "holidays", "modern-kitchens", "offices", "shops"] as const;
 export type Theme = (typeof THEMES)[number];
 export const isTheme = (name: string): name is Theme => (THEMES as readonly string[]).includes(name);
 

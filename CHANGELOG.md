@@ -70,12 +70,12 @@ What changed for people who play or run a game, newest first.
   "Food & Meals".
 - **Market stalls with cloth roofs**, six of them: bread, fruit and vegetables, cheese, and empty ones in red, green and
   blue to set your own goods out on.
-- **Packs of props that a game can turn on**: `castles` (117 pieces, with great halls and dungeons), `coast` (84, with
-  boats, a catch of fish and a lighthouse that shines), `holidays` (58, for winter, Halloween, birthdays and Pride),
-  `offices` (50), `modern-kitchens` (20) and `shops` (32, with what a tailor needs). They are off until a game names
-  them: `readGameProps("mytown", { themes: ["offices"] })`. See "Packs of props a game can turn on" in `docs/art.md`.
-- **Who made the packs' art**: Eliza Wyatt and others, out of LPC Revised, and for the coast's fish and palms
-  bluecarrot16, Daniel Eddeland and others. 85 pieces are drawn for Manytowns. Every name is in `ART-CREDITS.md`.
+- **Packs of props that a game can turn on**: `castles` (117 pieces), `coast` (84, with a lighthouse that shines), `farms`
+  (206, with barns, crops, a windmill that turns and animals that graze), `holidays` (58, for winter, Halloween,
+  birthdays and Pride), `offices` (50), `modern-kitchens` (20) and `shops` (32). They are off until a game names them:
+  `readGameProps("mytown", { themes: ["offices"] })`. See "Packs of props a game can turn on" in `docs/art.md`.
+- **Who made the packs' art**: Eliza Wyatt and others, out of LPC Revised, and for farms and fish bluecarrot16, Daniel
+  Eddeland and others. 85 pieces are drawn for Manytowns. Every name is in `ART-CREDITS.md`.
 - **Tables and platforms of any size.** A game or a pack can name tables that are dragged out in a room with the Tables
   tool, and platforms with steps that are with the rugs. `castles` has a banquet table, with and without a cloth, and
   the steps for a throne. See `tables` and `platforms` in `docs/art.md`.

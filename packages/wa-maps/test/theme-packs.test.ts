@@ -89,7 +89,7 @@ describe("the engine's packs of props", () => {
 
   it("have to be ones there are, for a game there is", () => {
     expect(() => readGameProps(bare, { themes: ["ofices"] })).toThrow(
-      "no pack of props called ofices. There are: castles, coast, holidays, modern-kitchens, offices, shops.",
+      "no pack of props called ofices. There are: castles, coast, farms, holidays, modern-kitchens, offices, shops.",
     );
     expect(() => readGameProps("test-theme-gone", { themes: ["offices"] })).toThrow(
       "There is no games/test-theme-gone",

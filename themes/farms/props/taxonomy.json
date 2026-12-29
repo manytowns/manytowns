@@ -1,0 +1,2406 @@
+{
+  "schemaVersion": "prop-presentation-taxonomy@1",
+  "taxonomyRevision": 3,
+  "manifestSourceDigest": "8ca3f006ebcc6e68ad728339bbfb105bbdd23dcda164805431977895b2536630",
+  "classificationInputDigest": "9c864dfe1346a03dcfc57e7521f10a14971b4e0c93f4337275831a4632c9b353",
+  "itemCount": 228,
+  "categories": [
+    {
+      "id": "mt-building",
+      "label": "Building Pieces",
+      "order": 1,
+      "description": "Doors, windows, floors, columns, pillars, canopies, bridges, and structural sections."
+    },
+    {
+      "id": "mt-structures",
+      "label": "Structures & Shelters",
+      "order": 2,
+      "description": "Tents, market stalls, sheds, outhouses, stages, roof sections, and other complete placeable structures."
+    },
+    {
+      "id": "mt-furniture",
+      "label": "Furniture & Decor",
+      "order": 3,
+      "description": "Beds, seating, tables, counters, shelving, cabinets, curtains, paintings, statuary, and room decor."
+    },
+    {
+      "id": "mt-storage",
+      "label": "Crates, Barrels & Sacks",
+      "order": 4,
+      "description": "Crates, barrels, chests, sacks, baskets, hay, firewood, and stored cargo."
+    },
+    {
+      "id": "mt-containers",
+      "label": "Bottles, Pots & Buckets",
+      "order": 5,
+      "description": "Bottles, pots, buckets, cauldrons, bowls, plates, and other portable vessels."
+    },
+    {
+      "id": "mt-workshop",
+      "label": "Workshop & Tools",
+      "order": 6,
+      "description": "Anvils, blacksmithing equipment, farm and hand tools, workbenches, and craft gear."
+    },
+    {
+      "id": "mt-weapons",
+      "label": "Weapons & Training",
+      "order": 7,
+      "description": "Bows, crossbows, arrows, spears, axes, weapon racks, armor, and targets."
+    },
+    {
+      "id": "mt-fire-light",
+      "label": "Fire & Light",
+      "order": 8,
+      "description": "Torches, lanterns, braziers, fires, hearths, stoves, ovens, and heaters."
+    },
+    {
+      "id": "mt-signs",
+      "label": "Signs & Markers",
+      "order": 9,
+      "description": "Wayfinding and shop signs, banners, flags, grave markers, and monuments."
+    },
+    {
+      "id": "mt-town-fixtures",
+      "label": "Street & Town Fixtures",
+      "order": 10,
+      "description": "Bins, traffic control, fountains, wells, clotheslines, civic apparatus, and street fixtures."
+    },
+    {
+      "id": "mt-vehicles",
+      "label": "Vehicles & Carts",
+      "order": 11,
+      "description": "Cars, carts, wagons, wheels, tires, and vehicle parts."
+    },
+    {
+      "id": "mt-trees",
+      "label": "Trees & Bushes",
+      "order": 12,
+      "description": "Trees, conifers, bushes, shrubs, stumps, and woody deadfall."
+    },
+    {
+      "id": "mt-plants",
+      "label": "Plants & Ground Cover",
+      "order": 13,
+      "description": "Flowers, grasses, reeds, vines, fungi, cacti, and low vegetation."
+    },
+    {
+      "id": "mt-terrain",
+      "label": "Rocks & Ground Details",
+      "order": 14,
+      "description": "Rocks, sand features, puddles, bones, and natural ground dressing."
+    },
+    {
+      "id": "mt-ruins",
+      "label": "Ruins & Scrap",
+      "order": 15,
+      "description": "Rubble, broken floors, ruined structures, debris, and salvage."
+    },
+    {
+      "id": "mt-food",
+      "label": "Food & Meals",
+      "order": 16,
+      "description": "Bread, cakes, fruit, vegetables, meat, fish, wine, and meals in a bowl or on a plate."
+    },
+    {
+      "id": "mt-farm",
+      "label": "Farm Buildings & Tools",
+      "order": 17,
+      "description": "Barns, silos, coops, stables, a windmill, beehives, troughs, fences and tools."
+    },
+    {
+      "id": "mt-crops",
+      "label": "Crops & Orchard",
+      "order": 18,
+      "description": "Vegetables and fruit in the ground, wheat, plowed soil and fruit trees."
+    },
+    {
+      "id": "mt-animals",
+      "label": "Farm Animals",
+      "order": 19,
+      "description": "Cows, sheep, a ram, llamas, pigs, chickens and wild boar, standing or with their heads down."
+    }
+  ],
+  "items": [
+    {
+      "manifestKey": "mt:authored-farms-crops:ACORN_SQUASH_CROP",
+      "sourceDigest": "704e610bd85c972165411263fe4ff003b12230b2acbd9acd4c6fd0c7ea9080e3",
+      "semanticInputDigest": "2d4ca54cd649c98818902893d5627e81b9fedee410f8fb4e2425294f929ad013",
+      "presentationCategory": "mt-crops",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-crops:ARTICHOKE_CROP",
+      "sourceDigest": "be02bbd62a90da8d2832c87071cb586279ea7cae43680a66483285ca1a92157d",
+      "semanticInputDigest": "9ccda632efc43f3d06e543290436df2f5d3316738b96b61f7b1a40d8fbcd9960",
+      "presentationCategory": "mt-crops",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-crops:ASPARAGUS_CROP",
+      "sourceDigest": "5af45d3ef3a3d11102ded12ab730c3d3f18b1eac3a16bf8e4fb02dadb337a84b",
+      "semanticInputDigest": "ef3fa3daf067c9586275ca899f5792c61dfd2d24add416df323f6e1bd3b79219",
+      "presentationCategory": "mt-crops",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-crops:BEET_CROP",
+      "sourceDigest": "0974992f28c2236a865528cb7a80924a093e29db5d57501cff73475e415de68f",
+      "semanticInputDigest": "3404e339470dfa579fe09122090a0955adf5aeff1d6e3e4e86c24b3d8338c0b6",
+      "presentationCategory": "mt-crops",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-crops:BLACKBERRY_CROP",
+      "sourceDigest": "47c0fb9a483fbc431b03009ac93f3b4bcfaf56eed34bf0fb616214ae2c813ec4",
+      "semanticInputDigest": "16d17da93fd51dbca08d906a5298a4da5cfd052e973f10aa1d8a3a2d35d66b3f",
+      "presentationCategory": "mt-crops",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-crops:BLUEBERRY_CROP",
+      "sourceDigest": "928b9b1cae3aca5fb241728d05676afbc897cd2c9739c0fe2efb91401e28a68e",
+      "semanticInputDigest": "79c07f8e2a97b3536a622cd87b3ec623970350bddce274fdd3976a71a24c4a40",
+      "presentationCategory": "mt-crops",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-crops:BOK_CHOY_CROP",
+      "sourceDigest": "6d6309bad24ce23edf239d1bd8c4b2ec28f6779f902340d2c879e227d7aeb5ca",
+      "semanticInputDigest": "80286671913fda142a5def00703ace0f41fd234f34fd2920ad32088a41ac25a3",
+      "presentationCategory": "mt-crops",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-crops:BROCCOLI_CROP",
+      "sourceDigest": "b04f39e2e2c0f8fcd2360d6e3eb480365c83cf1d9b3a5572174d26c6cd7713d8",
+      "semanticInputDigest": "d83660c36a9433e4c7baa81f037bb2ae6d768b247aee36bdff6294ce67a50784",
+      "presentationCategory": "mt-crops",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-crops:BRUSSELS_SPROUTS_CROP",
+      "sourceDigest": "b260cb5cf859e70dd3435110de843a348c4dbf8bca64226948ce20f0b4b9d9f8",
+      "semanticInputDigest": "00488d74360e0e7979b6e7358921441418da793da58bde4dbfc89b30e6877147",
+      "presentationCategory": "mt-crops",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-crops:BUTTERNUT_SQUASH_CROP",
+      "sourceDigest": "7744cee7bf44fc2c551f8ab15e1e419ba99ad5656dedebe085024cd897d0e835",
+      "semanticInputDigest": "9cc10c4af90f075dbd8e151c69e39daf209306fafc70f619a43f526f44868a80",
+      "presentationCategory": "mt-crops",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-crops:CANTALOUPE_CROP",
+      "sourceDigest": "831f5680b2b2debb18e2f711193e7d834353bf934f95072ff6d56ac8fb26c7f3",
+      "semanticInputDigest": "a2b385847bc0b02effb6ea502e80e3344e365ac7f622d274acc96cd275164d1d",
+      "presentationCategory": "mt-crops",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-crops:CARROT_CROP",
+      "sourceDigest": "d629626a1ce173e34d5bae587a441db90385e2a90873dfd33a553abf9f166fb2",
+      "semanticInputDigest": "0ed1038ee7af4eaa7df15a0b6d36436cb12b7d17a5c5df50823cb039cf1af3cf",
+      "presentationCategory": "mt-crops",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-crops:CAULIFLOWER_CROP",
+      "sourceDigest": "bd4828027d4663db651004c4cf49df0fb96c1771a17dc67af3cbbdd231e23380",
+      "semanticInputDigest": "25f2c94db2e1bb99ae009d29e8103cda77839c76563b27633d10c23be22da03a",
+      "presentationCategory": "mt-crops",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-crops:CELERY_CROP",
+      "sourceDigest": "677f4a9a48d544744a959d305215ab2a32f820a7982a1ee1681e768b4d14b86a",
+      "semanticInputDigest": "3e5ea7be4a3a3796041b0ef82222401bcb8f146366a356c5a3406bbd4351001b",
+      "presentationCategory": "mt-crops",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-crops:CHERRY_TOMATO_CROP",
+      "sourceDigest": "fd57422886a948f29b4acea3c81c51c99d241fe78ae7f402247433afe1bf4c8e",
+      "semanticInputDigest": "147b1c611f424d67bbe8132f8d758eee9fbf08cce47b08071cdbb9e7080bb9b0",
+      "presentationCategory": "mt-crops",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-crops:CHILI_PEPPER_CROP",
+      "sourceDigest": "6599b2a7c645aa027e86cff77c9fcbc99308624f708cd61db59ab5b43a9f986f",
+      "semanticInputDigest": "28ac02f963c194c1d4c02476a248a422c6f75f8834989bff017993c206edc39f",
+      "presentationCategory": "mt-crops",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-crops:COFFEE_CROP",
+      "sourceDigest": "56c58c0a2db16c83d9efd0aa5b562c182bb2e05edf027fbc9d1c672844b5c8cc",
+      "semanticInputDigest": "00886daa40e3dcc8af9d58235ce12cc0c9ba807b502fb6969ee7156e516bacc7",
+      "presentationCategory": "mt-crops",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-crops:CORN_CROP",
+      "sourceDigest": "4fd7071aef76dcb3848b7e688b9efa959f2d028fd5953d53b6453a621bbda2ac",
+      "semanticInputDigest": "5b5133f358397eb5221ae3dc7deb0d0ec46c6e9d58814f77a337ddab5d56c6f5",
+      "presentationCategory": "mt-crops",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-crops:CROOKNECK_SQUASH_CROP",
+      "sourceDigest": "cf870c4db358880a526c94c3ffeb15cbdfa0e323f4fa0ea7253282c00cbeb2d2",
+      "semanticInputDigest": "2088324e649ab2199f527cb599e6bcacbbafd8e152a807acd672942dc848333a",
+      "presentationCategory": "mt-crops",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-crops:CUCUMBER_CROP",
+      "sourceDigest": "adec0662f0893004918a315af3e295ed953c6bfbed61b36c7e9f0cbd31e1ec29",
+      "semanticInputDigest": "f4275dcfae998dbadab2bf940f3834514af543828db1c61980198bbdd85214d9",
+      "presentationCategory": "mt-crops",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-crops:DAIKON_CROP",
+      "sourceDigest": "1fefbb307b6a6e3b04d078d2e82389ae3d39f952541a8e898a7ed4c018b139c7",
+      "semanticInputDigest": "b7965c38927aefb53c1d84eaf8c55c68578fb24ef5a363f6ad6f406a1c756f99",
+      "presentationCategory": "mt-crops",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-crops:DUG_HOLE",
+      "sourceDigest": "6a2a933adece02a92040dc62de2f20a9d279d1033d919216ddd3f0ae2a2648e1",
+      "semanticInputDigest": "e7d9850f402780b3f8f2ca5e529c2664dbad28f4c4ada05329f146162929e8b1",
+      "presentationCategory": "mt-crops",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-crops:EGGPLANT_CROP",
+      "sourceDigest": "9363082d79475fed43dd4617168ccd3d040bc17c1630e57561cfc6b7e0eb6b63",
+      "semanticInputDigest": "45477958ac2be271e7b98c036dffbd28893503aa078ad48bafdd01342b1a360c",
+      "presentationCategory": "mt-crops",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-crops:FENNEL_CROP",
+      "sourceDigest": "c934bd6eef111d1e7cb298a5f0fc4ab317138019530a79fba0f4c7af8d04cc61",
+      "semanticInputDigest": "ca3444c5239c6c78dca2d8189518170db48fe3dc44a4e0daf8d4a164f91c1f7f",
+      "presentationCategory": "mt-crops",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-crops:GARLIC_CROP",
+      "sourceDigest": "79be7031255a29463280f15107b8e85fa88a556d083b129d5f57142e50a21891",
+      "semanticInputDigest": "8f3daa42695c5d51af17e121c158f2257bb55922d1ebddced4d67dbb0606b164",
+      "presentationCategory": "mt-crops",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-crops:GOLD_POTATO_CROP",
+      "sourceDigest": "f3340934eb9bc5beb85c36bf01f335eb731f21e254f15a8e76c549a4b4df80f3",
+      "semanticInputDigest": "cf384c7610d4c58504b6798210aed619dbe23ba3ff140a04be878bc83e3af19a",
+      "presentationCategory": "mt-crops",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-crops:GREEN_BEAN_CROP",
+      "sourceDigest": "e907f0332725182f22761c4ba0032890126031d49488713596d8539b3aad51be",
+      "semanticInputDigest": "234b2b8e477332bf218d377c7900c14d3a6ed61622dab84177573ba6a976226a",
+      "presentationCategory": "mt-crops",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-crops:GREEN_BELL_PEPPER_CROP",
+      "sourceDigest": "a9bfb5e1620bc2d683c73b4c89612ecec8c37377f66d1dc46298aef9784f4281",
+      "semanticInputDigest": "afcd91e8505fa7ea23f9451da0dd366d7e9a0643665376a4ffc5d5e4b83b22a2",
+      "presentationCategory": "mt-crops",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-crops:GREEN_CABBAGE_CROP",
+      "sourceDigest": "62a2cfe785924066ef6264e68000d8c6adb36da1ababb5aa117fd4c446f7255a",
+      "semanticInputDigest": "40dceee2cc33a64fcfd5bf6937fffd191830d23687dc545ff5ab0b3796ab6123",
+      "presentationCategory": "mt-crops",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-crops:GREEN_GRAPE_CROP",
+      "sourceDigest": "f66abf1aedcfbe667f3b1e8a5de432ce36c7dd327474202565663a8d225d1420",
+      "semanticInputDigest": "a269c89f1824b3f68fdec8f149cd296bb9a111f09e9306fa0053c886f7b23ab7",
+      "presentationCategory": "mt-crops",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-crops:GREEN_ONION_CROP",
+      "sourceDigest": "2f56407e4957846b0da1b5294aa6ff9a82ad1b47b397b076cb2f707ccb411589",
+      "semanticInputDigest": "9ab3444dd79b58bb090cebd52691ce9c279bff8dc23e830ad3f14bc970cabbfc",
+      "presentationCategory": "mt-crops",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-crops:HONEYDEW_MELON_CROP",
+      "sourceDigest": "22fb814aea29d8222187ac4b6dd29e19e1bb8161c74589e4e245de872d3eb645",
+      "semanticInputDigest": "3217d017ad1bb8cbde59ebe31b630cb1d40c069a3e598f649d032435dca2ab03",
+      "presentationCategory": "mt-crops",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-crops:HOP_CROP",
+      "sourceDigest": "84759bdfdd3a917ad366f00711351469d219ed234013028d6e8324ed0d0c2c80",
+      "semanticInputDigest": "472d854a3781231d6eecaddbd8dd33feaeb825134e078289eafefc83be4762bf",
+      "presentationCategory": "mt-crops",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-crops:HOT_PEPPER_CROP",
+      "sourceDigest": "7e2966d73ec6f9638c571332820362750992e6af1c5159ff218d826ff2eda0e7",
+      "semanticInputDigest": "35e1881a17c23542b03de5dcbf0e7c3539581848f1c21e8a190cb36434a7f43d",
+      "presentationCategory": "mt-crops",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-crops:ICEBERG_LETTUCE_CROP",
+      "sourceDigest": "cd88595d06fe44a80c00143058f7e571055745e4b3fc1d6b47b853a29d834de3",
+      "semanticInputDigest": "3a12541479b6eb4445673868d992a5d7fe66d7720449f8848624d456f1c864a0",
+      "presentationCategory": "mt-crops",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-crops:KALE_CROP",
+      "sourceDigest": "5ff47cebb7a34f69e6a9f5859786b325d9236b564a0c9953b8f1041bb42f4e1c",
+      "semanticInputDigest": "1a1a14b3555ae0fdaa3bb9cba72fc513372192dc165ec18a4f8b2935452c8901",
+      "presentationCategory": "mt-crops",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-crops:KIWI_CROP",
+      "sourceDigest": "2d6432980620c498f0be05d56b01280631825aafdcd4c1d17a8ff614f64f0d05",
+      "semanticInputDigest": "eaa987c23e7bf6edc77834c0dd12bdf922fa4942144187a18cf1b83b60198a76",
+      "presentationCategory": "mt-crops",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-crops:KOHLRABI_CROP",
+      "sourceDigest": "8fbcd224add7b2b928d278a1303ed021868f748a64bbf11a50252354dc3374f1",
+      "semanticInputDigest": "655ee933baba291bacd7602ac5ad108f998497c8ce926bb2655f51fe49f8f355",
+      "presentationCategory": "mt-crops",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-crops:LARGE_TOMATO_CROP",
+      "sourceDigest": "7f6f4a125c6011294e5dde526ca18cfbbdc167c70a0470490030c295172a4794",
+      "semanticInputDigest": "2c54725b31b4734e3cd414f61ab6056f0585ba40b09c16e9ef3054c22ff4ea79",
+      "presentationCategory": "mt-crops",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-crops:LEEK_CROP",
+      "sourceDigest": "30549051310e403aaf6ec69615322fd65bc557395698f47e27244e43f42abf50",
+      "semanticInputDigest": "b66a3292cab4e9b99722636d4402a04be6ba7d4320b815c47fdaadd86396c342",
+      "presentationCategory": "mt-crops",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-crops:ORANGE_BELL_PEPPER_CROP",
+      "sourceDigest": "55e7a1d21592d68b130fa41dbe3b0805324b410ab966f3e172a8cd322cd40df9",
+      "semanticInputDigest": "a6f5e2cca1130ce56da085bf285c8745ef57e4434c0a755844e0742337ddddca",
+      "presentationCategory": "mt-crops",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-crops:PARSNIP_CROP",
+      "sourceDigest": "30e883f692d59630cacb38df55cae8ad4f7a289c0bc4e4686604425e467685d1",
+      "semanticInputDigest": "351c829cbc8cd436b5d180cb612f99868995ba49996f0156b248ddbc90d4f04e",
+      "presentationCategory": "mt-crops",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-crops:PEA_CROP",
+      "sourceDigest": "2fae5de4367d2211473998de73ec27932b2de34ef92e6ed92468e852018b53bc",
+      "semanticInputDigest": "50f6e245d9c50ce3de8602c9f352018a30d9e21d608944de5cb3a11fe8ad62dd",
+      "presentationCategory": "mt-crops",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-crops:PINEAPPLE_CROP",
+      "sourceDigest": "de41a511e577974913e6e0cc6d5520381bd619b054dfb29b090c3f813e055636",
+      "semanticInputDigest": "8b2053d0b80333e6013a1220ed2a432a68de29fb87494331f4aca48dac6c0e6d",
+      "presentationCategory": "mt-crops",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-crops:PUMPKIN_CROP",
+      "sourceDigest": "22383f28c636e794b888909ef9519fdc87ef0fc1d43988a7ab28b59b7c20d76e",
+      "semanticInputDigest": "227c02b4c0a4f2de84fc4fe90351e8746ae51aab823df6b6303ea4442ac7c6fe",
+      "presentationCategory": "mt-crops",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-crops:PURPLE_POTATO_CROP",
+      "sourceDigest": "ea5f4592273abbf576f20f2bca49c07239d77ef3653bfde9f90fd331e4443275",
+      "semanticInputDigest": "8c6e2aa3292a78dec2f462994206df51438d2f4692031d00fd10d3f969b3361f",
+      "presentationCategory": "mt-crops",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-crops:RADISH_CROP",
+      "sourceDigest": "4bc2570c4e60f1c2d5a06890dad862285ef321b502a0a74d1517213e0203ff6d",
+      "semanticInputDigest": "cb4f5ae8592b48f856088a346ea74649e1bdefd3ed7aa14e5d070e39ff2451e7",
+      "presentationCategory": "mt-crops",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-crops:RASPBERRY_CROP",
+      "sourceDigest": "a2c7e2a75c87848fc551fdf0d123f9dd9beaf6b272e03f7868c0b38b991ef598",
+      "semanticInputDigest": "d580408a78cfbe28c3c8d4f7d977fb7c09ba7ae76b305f137d36fcc24dcf45b4",
+      "presentationCategory": "mt-crops",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-crops:RED_BELL_PEPPER_CROP",
+      "sourceDigest": "77b1ba440cb1b0322ac404437c47b4b1eab866b385f9c08f54e7de11971a42fc",
+      "semanticInputDigest": "2f3b07945a4a1cc0ecd7cc203007f00b2ca46cf27255494a0bddddb266767010",
+      "presentationCategory": "mt-crops",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-crops:RED_CABBAGE_CROP",
+      "sourceDigest": "e56bb78274b7129e74c9b7a0f1204338fe872ebee92e60885020c3f52db3b61d",
+      "semanticInputDigest": "e6097f019b9748baac0e99f6c84e3a10dc4e28061e04e2e26a8d57a2c7cc13e8",
+      "presentationCategory": "mt-crops",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-crops:RED_GRAPE_CROP",
+      "sourceDigest": "f71de85a20ab5443d3535f6bd0c393da3fe5df3fae1f0796aa9463dc9f2eb76f",
+      "semanticInputDigest": "b74f33f1430ff8de25fea5118258700e4bd7bff3a29a28014fb7015b439e0f34",
+      "presentationCategory": "mt-crops",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-crops:RED_ONION_CROP",
+      "sourceDigest": "21aae82f6e78ab81442b5695e19a77c1fd03cf786682bb41488999edf5f31cc8",
+      "semanticInputDigest": "0d21558a17a5dceb746b482cba728ef069d1825af787be3a4497a7e46261bea3",
+      "presentationCategory": "mt-crops",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-crops:RHUBARB_CROP",
+      "sourceDigest": "f28062a6f2f9de1958086c1c469fe6a01d819ee491b74be43b20a5e8ffb89aa6",
+      "semanticInputDigest": "9fc37cd4321b466b877453cb22fa40665a2eef6ecbb5686c10b485a6fdd3dd60",
+      "presentationCategory": "mt-crops",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-crops:RIPE_CORN_CROP",
+      "sourceDigest": "3dcb31f6d410d19badf713b7f7242d9f6cfcf46724e94059fa20ffa96bd7393e",
+      "semanticInputDigest": "2a76a78e0573d666010cdd174025d21f3f1c7682339ad67582534632527aaeb0",
+      "presentationCategory": "mt-crops",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-crops:ROMAINE_LETTUCE_CROP",
+      "sourceDigest": "b8f8009782930dbae374ba248d20dd8ffe8af1526ad310af4110d7e46f329b5e",
+      "semanticInputDigest": "5e847c3ce84d9da032ff0ed1904d7a979664d8a826d9337da99a393d2b8655a0",
+      "presentationCategory": "mt-crops",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-crops:RUSSET_POTATO_CROP",
+      "sourceDigest": "7bb4cf1f49f6046c4b97368ba1d42abfdd4266e3b826287b580adc7344bb5ab7",
+      "semanticInputDigest": "a302488eeca80bc36a50457a446171b681ba0b6f7d56d54cc68a6f55f436eeb3",
+      "presentationCategory": "mt-crops",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-crops:RUTABAGA_CROP",
+      "sourceDigest": "a4ef8bf90f1e3f8fb19f15cd27b8668b4f7a8ccd96cc197d0852df2116799fc8",
+      "semanticInputDigest": "742aa2cf619853a39edcd685fae5852aaee5f42f442f74a6728c3345ba8f1ff3",
+      "presentationCategory": "mt-crops",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-crops:SEEDLING_CABBAGE",
+      "sourceDigest": "7d1fc67a05d77dd61bcec650d55efa59a4bd5585dd5d7b76ff7a41b89aae49cc",
+      "semanticInputDigest": "b4152995934f76564ee0c7892370e26a7c0255cceca5868ec9c91ee48d77245e",
+      "presentationCategory": "mt-crops",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-crops:SEEDLING_CORN",
+      "sourceDigest": "6ba70b7ad10e8db92f385f2382decf549eb7624690f87ac54dfe868380f349af",
+      "semanticInputDigest": "a2c9aa426ace65e6411502dd1a62571a96460dfc559e480f168cabf4a65fd3d3",
+      "presentationCategory": "mt-crops",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-crops:SEEDLING_PEPPER",
+      "sourceDigest": "a983b97fab3bad2ceee76b5bf528835edadba4a6c8b6b67f3617eaf14be802c9",
+      "semanticInputDigest": "26ea187743b31479ace3a4f107c7ac9c707d4ea02b7f28b9940b1eca3829ec33",
+      "presentationCategory": "mt-crops",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-crops:SEEDLING_TOMATO",
+      "sourceDigest": "484b12539e0c863017cfc7c858243943689f7b5fa6d53d1e5a3882b44995280c",
+      "semanticInputDigest": "3ad89c51f692663b98c4903a20aeafe4cd0af6d3cdc82fc1531f1c5708738058",
+      "presentationCategory": "mt-crops",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-crops:SPROUTS_LEAFY",
+      "sourceDigest": "cdcf3a023cdd18c8afdf1c3124148e94b3deec39289009e10a1d85b0df1809f1",
+      "semanticInputDigest": "493dc558b82c0234b902c9cb751004cb99b8d28bd906278e928de6b4b4f3127f",
+      "presentationCategory": "mt-crops",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-crops:SPROUTS_SMALL",
+      "sourceDigest": "4500ba1a8859a7066d6d0d02540b00ee5127a789d5e5000570dae1935ef32903",
+      "semanticInputDigest": "f46c86b208ccf81c31cf5050ca76f45614b23517146a96f650d3e30e3aedf44b",
+      "presentationCategory": "mt-crops",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-crops:STRAWBERRY_CROP",
+      "sourceDigest": "5b0246f7126c881d88ce22af10942bc9d2aa61aeba8545b6dde310d5d494d22b",
+      "semanticInputDigest": "86f7902b7ce5f67f01d429784ce2c6293bf76d24c863ee9c041a37a9882094ec",
+      "presentationCategory": "mt-crops",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-crops:SWEET_POTATO_CROP",
+      "sourceDigest": "71c359b8e865ae74a5a69b53bb37e3f30f8c6229e71e5ebc5d20bbf9a78afe60",
+      "semanticInputDigest": "c00203f96d4fdbbfaa1e45c00702bc3c38e4e86b709b4bd3c5afabcd7bc7205e",
+      "presentationCategory": "mt-crops",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-crops:TOMATO_CROP",
+      "sourceDigest": "9f1b35207a6305b49cc39b7f751ca31849cced5e36c83278ef2692e26df4d5c6",
+      "semanticInputDigest": "eb7337fc3e44743fdf62daea330a44a6ac30cd1e29ba3fef18dd1c8e50cc7160",
+      "presentationCategory": "mt-crops",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-crops:TURNIP_CROP",
+      "sourceDigest": "6fb9e263a4f37996ef850f30f8c65dbd283f8747fbe411c010e38d77b8ca235f",
+      "semanticInputDigest": "1bc2bebdb172051bed239b89ee2d96429141a5d07d372bcc0a1bd2d79fe87ab7",
+      "presentationCategory": "mt-crops",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-crops:WATERMELON_CROP",
+      "sourceDigest": "aa02ed39e7da62f4d7e8d588bc1441264a1b17938fafc46cac2fb24a4baf8275",
+      "semanticInputDigest": "e87cff575226627dae0b4d933f7ba56421a1d553663a946fd7f08f4ebc062cee",
+      "presentationCategory": "mt-crops",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-crops:WHITE_ONION_CROP",
+      "sourceDigest": "a02a50543becfb072bd397a4e739161efddc5036b7745904e57c3857bf02abba",
+      "semanticInputDigest": "f19e0f814690519307948d0576d9fc688456f1b294e81041569ce317e759d7a4",
+      "presentationCategory": "mt-crops",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-crops:YELLOW_BELL_PEPPER_CROP",
+      "sourceDigest": "b22e5a04256bbb97ad1c890ea1ee6417dfcea37beaa2d881ae3a2b67b34d10a5",
+      "semanticInputDigest": "da388b98dc8a7611a5467d26936a6846dadf476f314410a4edb7079a81b5acc4",
+      "presentationCategory": "mt-crops",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-crops:YELLOW_ONION_CROP",
+      "sourceDigest": "58ba6605582025ac16573209723f4ed59be7dcd3a6b2b4c1a993828853d6d433",
+      "semanticInputDigest": "bdc561a5ba06525a9be128cc51bf806c8786cd28489a08c83f7e8d43911d3f8d",
+      "presentationCategory": "mt-crops",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-crops:YELLOW_SQUASH_CROP",
+      "sourceDigest": "f89037ae0d1498c3fbbc6982a31ef1a030063bda31618afccfd91e1056513cac",
+      "semanticInputDigest": "f253b9ac9bcd392e4296e4b387af7a5456eb50e8636d9490dfbd490624fab83c",
+      "presentationCategory": "mt-crops",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-crops:YOUNG_CORN",
+      "sourceDigest": "1e4cd76a0f11de81d929dfec22a738986e536c3b4bbe820b30600940ad441ec8",
+      "semanticInputDigest": "c5e307934d1698d69d8844d9713abbe6208dbd6396200d6821c3f481e4426d6c",
+      "presentationCategory": "mt-crops",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-crops:YOUNG_TOMATO",
+      "sourceDigest": "c374eb64a9f223a790584fed4352b83e989b36ab94e2b2a76d87fc562ccc2417",
+      "semanticInputDigest": "f840e4a19a5c51437d8205dd6e72e3c5a0e6aa099a2219ccc64fd0d5b5207424",
+      "presentationCategory": "mt-crops",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-crops:YOUNG_VINE",
+      "sourceDigest": "3ce398e034a8c08e6ead2ea5e53492e1f1bf87492f48f8d27ebbcaaf95fdf473",
+      "semanticInputDigest": "a651682f45d0bebddaf29704c844b994a641bf30cd111d70a1cdcedd24e186ec",
+      "presentationCategory": "mt-crops",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-crops:YUCA_CROP",
+      "sourceDigest": "8e750f91fc7e2cf36b825a63ff2461f94b530817f889fa60df361f7c3e40d666",
+      "semanticInputDigest": "dbde609ec02e879e067681fa0f4f7e5952c8413b8b3fd0d9c9f86b549e01f6d8",
+      "presentationCategory": "mt-crops",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-crops:ZUCCHINI_CROP",
+      "sourceDigest": "4df13c561d9e4c98c13e7f70e51936696f73b479eddacb9c0cc9990194731f9e",
+      "semanticInputDigest": "3348e19097801f8b7a9441d37215f575d266c91862148e2c59440cf98159abcb",
+      "presentationCategory": "mt-crops",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-farm-animals:CHICKEN_BACK",
+      "sourceDigest": "0754ca9764db0bb0058153874f4da59031a8cd656031e77ca9832a01fa0c8576",
+      "semanticInputDigest": "48124efe5a60740e5e86e45c81cc0e997f706a133fa2a265244d6b2f71858f5c",
+      "presentationCategory": "mt-animals",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-farm-animals:CHICKEN_FRONT",
+      "sourceDigest": "74949e6e62896ef5e0c9eb2fabe8d8a21fddb15e7bdff3c6fc282ba06efad864",
+      "semanticInputDigest": "05eb9794c4e8005fe9e138dc20379cad750e95110e685234da5309edc8f15940",
+      "presentationCategory": "mt-animals",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-farm-animals:CHICKEN_LEFT",
+      "sourceDigest": "c7047cab0edbd2f687fe93f88bbadcc1138aaa6bbf42f161147255dd9700af25",
+      "semanticInputDigest": "1f6c41c1f1be2a6870a25375f0abb8b643a8e75f9eefdb0e974f84285ae8ee36",
+      "presentationCategory": "mt-animals",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-farm-animals:CHICKEN_PECKING_LEFT_A",
+      "sourceDigest": "0099111d9de80f0ecc740a22b1f994cb80164a0a571615abaeea75e0037325bc",
+      "semanticInputDigest": "e51f682c8f0e8573d349967abd3b5ec0882235c04655dc6d390a87c40f01cae1",
+      "presentationCategory": "mt-animals",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-farm-animals:CHICKEN_PECKING_LEFT_B",
+      "sourceDigest": "74ada53d10f3c9945fb3560fe1e7b0b918e51dfa357063dd90450a46c19761bb",
+      "semanticInputDigest": "22d8a9200d01751949f9fbf3bc29b8283075f8636c6b308acdf2d9c40aecbf9a",
+      "presentationCategory": "mt-animals",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-farm-animals:CHICKEN_PECKING_RIGHT_A",
+      "sourceDigest": "37fa68f99a9fc01b8b6c645c8a78ef53b49e8e65e3950e509a93144927a7b9fe",
+      "semanticInputDigest": "72f7096954ae89f8bbce6febeeb952f96f94d54c2d9b6010113a6de7edef62c5",
+      "presentationCategory": "mt-animals",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-farm-animals:CHICKEN_PECKING_RIGHT_B",
+      "sourceDigest": "eebcdd46e69c7e1672376171482a1b1a5e270450a2ddb04f0975ae52fb8246d7",
+      "semanticInputDigest": "1ca65e53b89874d3f97c5d1c62eb174e58eac1196ec09a871717d65c1f608324",
+      "presentationCategory": "mt-animals",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-farm-animals:CHICKEN_RIGHT",
+      "sourceDigest": "531b436ba6045bb7ee978d07f30c2f88a7cfbb81718ae6e43b1ba2a8017ada1f",
+      "semanticInputDigest": "1b280731d84ceb2593c190a1a5ed46293c4df79af5c15ff20ca26263473b0bf8",
+      "presentationCategory": "mt-animals",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-farm-animals:COW_BACK",
+      "sourceDigest": "d9c377ba02fbc9555f7da3a2ea7364e77907c12f2c17ae78aabf0c7522798f6a",
+      "semanticInputDigest": "a356eb2af0ca365110efb130dfd10e125a31c5b8449bd77e4b1e04f10c1c0a97",
+      "presentationCategory": "mt-animals",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-farm-animals:COW_FRONT",
+      "sourceDigest": "8e64f8d044f087214cb17a57fc34fabf38ebc9fb08afa5c82041665ae8faa0d7",
+      "semanticInputDigest": "c30e8bcc27277239837fd2c6aa1d0bd2d8ab51d907b94e239be765922c021a5a",
+      "presentationCategory": "mt-animals",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-farm-animals:COW_GRAZING_LEFT_A",
+      "sourceDigest": "024fea50d74e15c08280898c3de0d3149466cdcdb8ef2d0e72706b783a802f67",
+      "semanticInputDigest": "a522f915ca28f8a52a63088d80fff84b6b90a7f406a891e00fa6251845d707b7",
+      "presentationCategory": "mt-animals",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-farm-animals:COW_GRAZING_LEFT_B",
+      "sourceDigest": "3a28bd9fd95b3824f2b3aa71b9f3b27ee1abc7e440c5c67d845520bed3086048",
+      "semanticInputDigest": "74f9ea15bdaebeefe2e84a7dedc8efa668f96af7be579e806fc177b7d513e119",
+      "presentationCategory": "mt-animals",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-farm-animals:COW_GRAZING_RIGHT_A",
+      "sourceDigest": "a7c19dfbdb0d25ccb6fbf067262e3578f8a2fa4f00d493d5251e1e36e8ca3758",
+      "semanticInputDigest": "4322c8e6950c84ce315b58d0d4a9896f700bb996bbf7dd1cdb7e1f12684f9653",
+      "presentationCategory": "mt-animals",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-farm-animals:COW_GRAZING_RIGHT_B",
+      "sourceDigest": "8d497e8dcb06e0f83e69db07baf8f183b5b5a4f9114bdfda5ee542bc4ba86737",
+      "semanticInputDigest": "8761033f4a5868fd4f2224b03c407b08dddacbfae9153ca8049cae151817a38a",
+      "presentationCategory": "mt-animals",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-farm-animals:COW_LEFT",
+      "sourceDigest": "2423717f7833b5d04f647d56450c7d9063a15396991160265a998100b6484f99",
+      "semanticInputDigest": "ccbae1404ccaeca84c31e4a8bbf1224a8d823fb2ef6ca0e01817c4bbbff9a492",
+      "presentationCategory": "mt-animals",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-farm-animals:COW_RIGHT",
+      "sourceDigest": "8372968f91e9a2fde20394138f34c9b37c8bfc183a211d41ee7af1e05010cb39",
+      "semanticInputDigest": "4c11af934dc459cd0c9e8d955365e0fb61898afa92f3cfeabd8d43ed98a3298b",
+      "presentationCategory": "mt-animals",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-farm-animals:LLAMA_BACK",
+      "sourceDigest": "d959996b1383a4f227bb7f3744d20f74460fb22671902c76b9a5ac11b470119b",
+      "semanticInputDigest": "7e184f5d753b0d4a3045d1a5871fde5b0b222da6cb12a00a8bbbf8e322fe5d0b",
+      "presentationCategory": "mt-animals",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-farm-animals:LLAMA_FRONT",
+      "sourceDigest": "9c8247c7392284e67b4c28930049a966a350c2a036242a764f4f867dedc676f9",
+      "semanticInputDigest": "e808cf869dceba2512de591dcbbb12c78732e0a86b69f0f8e1bf735b3a997815",
+      "presentationCategory": "mt-animals",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-farm-animals:LLAMA_GRAZING_LEFT_A",
+      "sourceDigest": "e2cb4562c6b2ea65591f9fa83c0d5359dbd5bc38c3c0320a0955856066906395",
+      "semanticInputDigest": "8ae235a0988ece6fa2ac46ad8183cb4f3b1248654862aa29ca1a5bcf708bc903",
+      "presentationCategory": "mt-animals",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-farm-animals:LLAMA_GRAZING_LEFT_B",
+      "sourceDigest": "2c04a45d24c3d4cba8da79f9997adbe1d5e4ba951e998f229acb306754242fc9",
+      "semanticInputDigest": "c3e3c405ddd85045b90075e9739698397295236ca2fd9d778d041295c645a441",
+      "presentationCategory": "mt-animals",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-farm-animals:LLAMA_GRAZING_RIGHT_A",
+      "sourceDigest": "da89c5a031e78a0406a17547940e1f26ab2bb2091ff37682499d4c3ece9f3f7d",
+      "semanticInputDigest": "ae9f6d65a777a965583cb55190d72adfafcfcdefbd6ee040086773b54e1d144a",
+      "presentationCategory": "mt-animals",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-farm-animals:LLAMA_GRAZING_RIGHT_B",
+      "sourceDigest": "d4f1ee5c24e664137426770607a6a0c6d2f54404802ace23eac48a1035cd8d7c",
+      "semanticInputDigest": "dde931f0af41db119de5f8340a972c769ed2027a1a0e15c79b8195f3bd9c47e5",
+      "presentationCategory": "mt-animals",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-farm-animals:LLAMA_LEFT",
+      "sourceDigest": "16d247dee6f50ef0549cba3e66d1404452f9fa0bde0cb9f8db4a10938e7cb555",
+      "semanticInputDigest": "ca1ecaf383cd0820a7159b32b33188d07e0a573eda1f43629f36e596d8f69ee7",
+      "presentationCategory": "mt-animals",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-farm-animals:LLAMA_RIGHT",
+      "sourceDigest": "1a48306c42804c25d59447e4f7aa824f3d538d30c5aaf6d4fde1f800580718b9",
+      "semanticInputDigest": "cdcae66576779bc8ce484f95bc5f3c8efb7d90a97e5b354b62953de2cfd6af4e",
+      "presentationCategory": "mt-animals",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-farm-animals:PIG_BACK",
+      "sourceDigest": "d23b0b84e46dcdc01916c43e3fdb01c42380301b04ac6a46be3ed939c6e30470",
+      "semanticInputDigest": "9bd0bfb42cfe570f9a35c1d553d2d8c9bfedaaeefbb869f3fabedca06f453375",
+      "presentationCategory": "mt-animals",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-farm-animals:PIG_FRONT",
+      "sourceDigest": "8c5151cad463791dbf90a6d5978c0cff0f347282691b92705f476243874a32cb",
+      "semanticInputDigest": "8622482cfd76d011587f7ab431adbdfe8aed2d306ad84b07698b310a115f65d3",
+      "presentationCategory": "mt-animals",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-farm-animals:PIG_GRAZING_LEFT_A",
+      "sourceDigest": "a3e772e2be6e785b2d989c77acf0d659f075e233ac01b18d9191ff5c6a9fb843",
+      "semanticInputDigest": "ab6baf9f6214abb7107a7138cc25f552cc64bc08324e620d175dcb074ffcf6fc",
+      "presentationCategory": "mt-animals",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-farm-animals:PIG_GRAZING_LEFT_B",
+      "sourceDigest": "ea8e404183234de838348a24ad68bb0002077fe9f9d7cfdf8d795ddb5511ed82",
+      "semanticInputDigest": "8e3b856b9059cf8b2ea8ef7ffc9305dfe99ee652045478ac982cb97e2c91b414",
+      "presentationCategory": "mt-animals",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-farm-animals:PIG_GRAZING_RIGHT_A",
+      "sourceDigest": "a4c6ef2227c91c312022a2924b1470be0ba0eafcfe27e0f3403f2421bdfc7a4d",
+      "semanticInputDigest": "f92834b6392442fa3c26dea4bab76f30ae06194e5910cd95c3e22aa7b24bb529",
+      "presentationCategory": "mt-animals",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-farm-animals:PIG_GRAZING_RIGHT_B",
+      "sourceDigest": "dc2f200e378c51591abc02189c01ef15a0da8522001f8f02b0e02cad78489a86",
+      "semanticInputDigest": "4891756aa65fb01b34edb951697c3a4f33842c2f732f7a1fd6065a2df0f6d625",
+      "presentationCategory": "mt-animals",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-farm-animals:PIG_LEFT",
+      "sourceDigest": "25c0ab65e6aba97923017580ee3f9484158a81497da416ad7ab07362883cca05",
+      "semanticInputDigest": "01988557d6b7d570525492e8edee66718f9f36b82bb113682c194d6f00f7e3f8",
+      "presentationCategory": "mt-animals",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-farm-animals:PIG_RIGHT",
+      "sourceDigest": "b786a93d76b06e6e1c18e250e04ab4db27b55ef5b1ecebe47c9e2d9ea2d92b44",
+      "semanticInputDigest": "fb64d6a08742fa30cbe2f1e924e9c1f0f82c4cd5c86f63c5ea04e21adf938fd1",
+      "presentationCategory": "mt-animals",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-farm-animals:SHEEP_BACK",
+      "sourceDigest": "8ebb10b62dcfcc0884fc59d9ee60ce4029dcb0f9b958a1139d836cbc29247e1d",
+      "semanticInputDigest": "41780dfce825a20589aabd97840e85ee8adf21fba99a60402ae8d5b35e56a42d",
+      "presentationCategory": "mt-animals",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-farm-animals:SHEEP_FRONT",
+      "sourceDigest": "9ddaa4751aba4c193e612295b98c7d5f4fd92afe21937952c7871b805516fd2d",
+      "semanticInputDigest": "54bc9919f7aba49824db469c7a5adcc91b1a4cf92dc4519e3bad787e9e605aff",
+      "presentationCategory": "mt-animals",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-farm-animals:SHEEP_GRAZING_LEFT_A",
+      "sourceDigest": "cd56b2eee094e6957d693bab7ae1aa3ed7a41611d066aa84ee548841c326f7ef",
+      "semanticInputDigest": "990b53cb99393f393cf7e1150540de7b650558123dc15e8f9af48ab204c2b909",
+      "presentationCategory": "mt-animals",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-farm-animals:SHEEP_GRAZING_LEFT_B",
+      "sourceDigest": "c590e22f5f8400892be65e582ee76fe44f4dec7922e5864dc449355bac29f690",
+      "semanticInputDigest": "bc8e95e7b85f78f896bfe96f33d4aedfa5e6ea417af02e1bbe47acd2fb47521e",
+      "presentationCategory": "mt-animals",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-farm-animals:SHEEP_GRAZING_RIGHT_A",
+      "sourceDigest": "e84395ae678348034376239abb28cfbb0de7927d585ccb93e0c280ed05ea78b8",
+      "semanticInputDigest": "9a49861b60b2f8f9550dcdbdcc12660d318bb9a92efc7a90b82ecb4700bdd057",
+      "presentationCategory": "mt-animals",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-farm-animals:SHEEP_GRAZING_RIGHT_B",
+      "sourceDigest": "547e002bab2244aab23610123acce1fb0b3119235954f56c9e4b4beae84ef66e",
+      "semanticInputDigest": "910d919a447dccb438d6baab43ecd5855958f06f3e7a029e967dad864628ce99",
+      "presentationCategory": "mt-animals",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-farm-animals:SHEEP_LEFT",
+      "sourceDigest": "a384cd5ea8fdeece1e71275ef6d50ef22ed411b553b1b14b95ce39eb34430a54",
+      "semanticInputDigest": "a3634a31a37254956df8b46eb73ff207cd2c2e140c1e9387af23aeb7fc6e1852",
+      "presentationCategory": "mt-animals",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-farm-animals:SHEEP_RIGHT",
+      "sourceDigest": "2d0bfe9f15c4cd037c9f58ccaf86171ce084625753cf624052ff5f2d48694e7d",
+      "semanticInputDigest": "2f6f1dd3bdbaa80da6cde1f8fd58331cb9c4141795033eb03484e7887b0746cd",
+      "presentationCategory": "mt-animals",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-farm:BEEHIVE_SHELVES",
+      "sourceDigest": "801cb0c381dcf1acf467b3bd22b097552f6747f0c6cb3385dea0f710decf40fc",
+      "semanticInputDigest": "583c70bba8ca1e413fed7638c9a99768fb1eacca08f6bd8134c7f9d8df50d3b0",
+      "presentationCategory": "mt-farm",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-farm:BROWN_BARN_SLATE_ROOF",
+      "sourceDigest": "22cc42aa104cf169aa0b4810d715f485cb91bb57da90aaf4b3080ff7a9778b1a",
+      "semanticInputDigest": "6b43fd350583ee029fd72538ceb9daaf57d6d17c038088afd33571fc945cd066",
+      "presentationCategory": "mt-farm",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-farm:BROWN_BARN_THATCHED_ROOF",
+      "sourceDigest": "81cac8916162c99df5acba9be7c5239d3e0a33bc32e9b8da84411ffc08c54113",
+      "semanticInputDigest": "fb1fcd1cb9f8a137b21e645441029a446a49a37ce239552f4e14b2888c8a7bb4",
+      "presentationCategory": "mt-farm",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-farm:BROWN_WOODSHED",
+      "sourceDigest": "72856f46d5690c3e6dc7fa6745c143b5b2fdce62a7a3f5079adace32b55b8053",
+      "semanticInputDigest": "c4fe0a82b9c76cbdb7d82cc1c9371dd4bbae11a719d0cbaa5631b66ed0aa91c5",
+      "presentationCategory": "mt-farm",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-farm:CHEESE_PRESS",
+      "sourceDigest": "7a9e4a487b11f4b77af63c11fb32c10f03d4179360d3920da2c5217c59a2b8b6",
+      "semanticInputDigest": "00043480fc2dd222bb784cada0678215be949a8512e22dfbc46892d01f46e4d1",
+      "presentationCategory": "mt-farm",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-farm:CHICKEN_COOP_SLATE_ROOF",
+      "sourceDigest": "9f67349abe6138d40193f38c81e28a0968aa40fd6171b07ff76ee0b8dceead0b",
+      "semanticInputDigest": "e6e0943828ab055c57d5a45eb424ca3585e1525ca528adb92a55970e0c5579e4",
+      "presentationCategory": "mt-farm",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-farm:CHICKEN_COOP_THATCHED_ROOF",
+      "sourceDigest": "e813ddb7541343e2aea5407ae1449e4f568c7a901a480086740f495b32c9809d",
+      "semanticInputDigest": "2d5c224bdaad78834dd1e5efd24f6dcb2e9b74fffb5c6360adb420d66739ef86",
+      "presentationCategory": "mt-farm",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-farm:EGG_MIXER",
+      "sourceDigest": "155ffdea01dbf5bcf84ad85d5b5189dc11f6b5b2ccde19ec2de1533ebbda6d5a",
+      "semanticInputDigest": "2b1fb576bf313cff103d444845a03fa408946ef2eec9d50aa1a3d0d79221e4da",
+      "presentationCategory": "mt-farm",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-farm:GRANARY_SLATE_ROOF",
+      "sourceDigest": "4745743afff3a70f3ee31c3c4bf16cd6742f3544b1b7dc9bd37a5b4ea5fab98d",
+      "semanticInputDigest": "9c7be5b578fd77ce6d330693b01cab8e273d32c64e7c089b53bbe72be1c8ad6f",
+      "presentationCategory": "mt-farm",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-farm:GRANARY_THATCHED_ROOF",
+      "sourceDigest": "374d6dcb5a2ad1fe562fa29369848cef17b49cf5efda27627c0b67d2f9d36830",
+      "semanticInputDigest": "733f1eb1d8a5f3867547141fb062ffc1a82894de657c90ddae4f17ec97a31598",
+      "presentationCategory": "mt-farm",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-farm:LOG_BEEHIVE",
+      "sourceDigest": "1bc10f931bf589a9b0e4511316a1e82c9ad003b4cb5d33924906368aa6a7259d",
+      "semanticInputDigest": "138784589d79609d5e2aca6bc2be6f6fe7da79ac30168d9fb46774bad6f99438",
+      "presentationCategory": "mt-farm",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-farm:LONG_EMPTY_TROUGH",
+      "sourceDigest": "ef22ceaac810b049814121cfc28ef6660c730f743e841ce82ba50fe441a70ea6",
+      "semanticInputDigest": "b9cca8daf2780e57d8d20ca91464e8b491999821f5466a3e9f7baea9e37779e6",
+      "presentationCategory": "mt-farm",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-farm:LONG_WATER_TROUGH",
+      "sourceDigest": "ed14f26db0f6f779fe60ef481a22719f097dd34b27bb088de2cd9799ead8c1c6",
+      "semanticInputDigest": "ba0e0da673273725bf8f7848eb3dd0dae5d8c87ca47575a5f221c162f80973c3",
+      "presentationCategory": "mt-farm",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-farm:NARROW_EMPTY_TROUGH",
+      "sourceDigest": "c4052d9f8ffec0af390edb0cf50e3aa18ffbf82faeb901676b67f49cd867f788",
+      "semanticInputDigest": "cfb3afa27e5c9d8a7749662de74982a5b69605c94e305ff84818914efce34c51",
+      "presentationCategory": "mt-farm",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-farm:NARROW_WATER_TROUGH",
+      "sourceDigest": "593aae9a8cbdef92b4fee9c731a6fbf10924da4421a5a4a34495225e920fab86",
+      "semanticInputDigest": "615e46a048db4cd667847ae36f4818da6829c9ee190a7b8d33b53155edcf7e1e",
+      "presentationCategory": "mt-farm",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-farm:NESTING_BOXES_SLATE_ROOF",
+      "sourceDigest": "1e8ceaa86f7ad53f85a73fb98ec6f7fa52acb719ead77a2cd06803ad1f2989d0",
+      "semanticInputDigest": "d31033cc2f5b69ca9c74b5281696a8bfd1631ca4f5bde0639f41b6e607cc797f",
+      "presentationCategory": "mt-farm",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-farm:NESTING_BOXES_THATCHED_ROOF",
+      "sourceDigest": "1b159375db1c6f8c91fd41d22dcb50cd77e58b97d0828a55ddde2fba25603468",
+      "semanticInputDigest": "f983a971c0b1a0233327e4f6cb2faf7cbd34c028635b4159c182d0b745d4c494",
+      "presentationCategory": "mt-farm",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-farm:OPEN_STABLE_SLATE_ROOF",
+      "sourceDigest": "2c9801c24ecc5404eff0017e7c5b0169be7df920fb63c03b4a5e019a285c9cbb",
+      "semanticInputDigest": "7c4cad869d878263261378f9023af6c42622f73f9daa1dbc7b54ad40b7dc3126",
+      "presentationCategory": "mt-farm",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-farm:OPEN_STABLE_THATCHED_ROOF",
+      "sourceDigest": "65b835e9d41875e03f8bb84d566a1a2fc1638c1b19c766cdcd748a019394ddf8",
+      "semanticInputDigest": "0459f057aa6b458e38774c5578d81adb7110de6245dd24484677a82b4469d795",
+      "presentationCategory": "mt-farm",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-farm:OUTHOUSE",
+      "sourceDigest": "3271848f12206c67967ddf40ae8fd5be23447d1ca28bef44fd6b1bb93da00243",
+      "semanticInputDigest": "14eba5ba96f4397fd7c8b67cdd1cb124f8be0ec8044df1fe97efce0abd25a8f7",
+      "presentationCategory": "mt-farm",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-farm:RAIL_FENCE_CORNER_NE",
+      "sourceDigest": "733e7edbf7d4c9682b875c1c16ba9facd197ff475563984401c31ece447c2d29",
+      "semanticInputDigest": "4f0e58304516e615c34d0d0323d932a9fd0ebaa3a68a4da2543fbb90a6404664",
+      "presentationCategory": "mt-farm",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-farm:RAIL_FENCE_CORNER_NW",
+      "sourceDigest": "59e474cdc230805f7a518c7600ba44c8dd8bdd2007592c66831a380963b2f09c",
+      "semanticInputDigest": "77484c9aa645770ef7959c4ecd690ecd8c9b8ab031c6f0c6388fe6ef636df41e",
+      "presentationCategory": "mt-farm",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-farm:RAIL_FENCE_CORNER_SE",
+      "sourceDigest": "6bd18962e9105909d0907f80f9e487b883b86ba7b2f07c4ed65ab523cf0a6a81",
+      "semanticInputDigest": "91fe48581eac9e26771b19e06fd3096c5c81cc22eb6a2d115d23830e0e611e36",
+      "presentationCategory": "mt-farm",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-farm:RAIL_FENCE_CORNER_SW",
+      "sourceDigest": "0fdb43c9560412568f0c445bec24353733c29879126d93775de3afe940f8016d",
+      "semanticInputDigest": "40c5556185d493e740a3c99b7a75acde5e9f832cfc5fb894aa0447f90ed1876f",
+      "presentationCategory": "mt-farm",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-farm:RAIL_FENCE_LONG",
+      "sourceDigest": "5ab03c0df3bfd4081ab519737c552e9259f1ed1eedcf2fe6559029f3515e82c6",
+      "semanticInputDigest": "fe14c681d25a07e0490263971ff7ff233cf8ef01dd686a13ffb3065fbcf99110",
+      "presentationCategory": "mt-farm",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-farm:RAIL_FENCE_MIDDLE",
+      "sourceDigest": "f57d5f0be3f8e73b164ab0814d50df24f82a11ba0458fd35783dcf0aacab34b9",
+      "semanticInputDigest": "9cecd71d1f85b29e43e6bbed1c09097a7d352a297e532377682d208734c2a6ee",
+      "presentationCategory": "mt-farm",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-farm:RAIL_FENCE_POST",
+      "sourceDigest": "bb16441f1cf5921c6cd31f09c25379c8607decbf89e540b933d61f5cbde87d60",
+      "semanticInputDigest": "9b41956e841dbb3786b82e995c52a47a9f0f7c0deb43c3989fabc828d880d750",
+      "presentationCategory": "mt-farm",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-farm:RAIL_FENCE_SIDE",
+      "sourceDigest": "75840db4235300a7e5038ff8a478deec401f056b7c0d2c93c1b7647e22989aeb",
+      "semanticInputDigest": "87dc8c24d9be5a0238788ab9823e3ae503a7ded0d5b779afe0dc944fca6b65d5",
+      "presentationCategory": "mt-farm",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-farm:RED_BARN_SLATE_ROOF",
+      "sourceDigest": "87dc78ff9d025be351504e88e03df4096da2943cf527eb9def601a8921922756",
+      "semanticInputDigest": "a19ddacbc1c79c09f9c6e368b674f754aac21580a554d54383da30715b9bd6cd",
+      "presentationCategory": "mt-farm",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-farm:RED_BARN_THATCHED_ROOF",
+      "sourceDigest": "29ff3089d7051f7fb184b37bab7cbf94a2588bffaf07bdd26ef9d4c103c4bd3b",
+      "semanticInputDigest": "da7fea411a199e509248aac66f8dee1edc39c8e83f61478c22c3b03491747c01",
+      "presentationCategory": "mt-farm",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-farm:RED_SILO_SLATE_ROOF",
+      "sourceDigest": "499a36d9f65b2e67f512fd62fd6a8cdc9cfd231668361ae2d27c8245186e5313",
+      "semanticInputDigest": "2bb476b0beb3bf3786d3661958ce1f3b267ae1dd0f89db10f9bf4883c770729c",
+      "presentationCategory": "mt-farm",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-farm:RED_WOODSHED",
+      "sourceDigest": "f6de9b77635262ce98b571c4e1bbd71f6096a28a342bf760156176d9b3ae248f",
+      "semanticInputDigest": "8e61849644eec38eacb6eaddb64fd3b36ffb081e34a24554a17a91f39610dc1f",
+      "presentationCategory": "mt-farm",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-farm:SKEP_BEEHIVE",
+      "sourceDigest": "2f2b233235038afa3f1e0e80aa5cc020421b62da29a86bb1e3ad02a43af95deb",
+      "semanticInputDigest": "7cf617dd516a2e570f0f039fdb343feed50a798afde3f910657d59ab4f0dcb8c",
+      "presentationCategory": "mt-farm",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-farm:SMALL_SKEP_BEEHIVE",
+      "sourceDigest": "4c70123d55f6539902ced1828e1572fdacd10c5aee0c8996d38c311b5214b50d",
+      "semanticInputDigest": "a9f17b8a004c606889bbe3ed64174d24c3efb176627866635eb319046a3b2893",
+      "presentationCategory": "mt-farm",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-farm:STONE_SILO_SLATE_ROOF",
+      "sourceDigest": "a115da827451c1af01ae4b7a3dced1d2b4dfa4102e54b8f78d7d2040230dcd08",
+      "semanticInputDigest": "b73ab17b38cedfab075c0064f8fb6ada89b84e921e1536af3a8f657cfc05da4e",
+      "presentationCategory": "mt-farm",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-farm:STONE_SILO_THATCHED_ROOF",
+      "sourceDigest": "133d5ecaa19145093076d066815dc92a0a6ef2b11ed4f1bcaf1ff0e4b86c711c",
+      "semanticInputDigest": "bcc399c3c440636985bed065da20680f8ee8bf26e16bfaae040e0f9a069ca0f6",
+      "presentationCategory": "mt-farm",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-farm:STRAW_SHEAF",
+      "sourceDigest": "417715bcd033e61672f40a69f68efa8ccb0097eb6751659725c6b20ba7682001",
+      "semanticInputDigest": "28892708ed341fa3bfcf28ab61e6ad34d07a11da1542cb9df7827419de77eb38",
+      "presentationCategory": "mt-farm",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-farm:STUMP_STAND",
+      "sourceDigest": "a887fcfa7195852586200d308db824168373907351c1038b436c2dc9ef04ecd1",
+      "semanticInputDigest": "bf697ec48dd22acbdeef6f15dfa4a52522b5778a7dfdbf8e7c19218f5dd3e955",
+      "presentationCategory": "mt-farm",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-farm:TALL_HAYSTACK",
+      "sourceDigest": "93c5141c88ce6c8fac96857bbb6912bd93fa8747a2e7d05e0a9c5bebb5a605d2",
+      "semanticInputDigest": "082490bac35c6943a3fc99d802d82012df98a7f4fec5c2b23e6a166a6e499608",
+      "presentationCategory": "mt-farm",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-farm:TALL_SKEP_BEEHIVE",
+      "sourceDigest": "57db9165a76a2fd27432e448e63cd57ba5494a3da6398f9a890ebc88c69fa029",
+      "semanticInputDigest": "edfe61cb7972082bedce61c48f668aef6427ac2344af888568d3688d76577632",
+      "presentationCategory": "mt-farm",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-farm:TWO_STALL_STABLE_SLATE_ROOF",
+      "sourceDigest": "c7181c3f6b2f5dfa35738e0e420d4cb863e292be903e0b1934744cc3efcebda8",
+      "semanticInputDigest": "d945e3e65e3bee638a4c6c66682dc7fe7924a7c6383283dcd896f953024fa0a2",
+      "presentationCategory": "mt-farm",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-farm:TWO_STALL_STABLE_THATCHED_ROOF",
+      "sourceDigest": "a9bf48f90c5c99c4309e2807ce30b0c5708bd0b04eea62c179a8983d4306dd05",
+      "semanticInputDigest": "6c6d5c95a4aedf06566778897f2b3b1a5eaa08ef4d7095b4db1a558b7e29cb6b",
+      "presentationCategory": "mt-farm",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-farm:WATER_WHEEL_A",
+      "sourceDigest": "f68b9fb8cf368031f5d709e5fd055a04fc80d658a4254fa35696e150374e02cd",
+      "semanticInputDigest": "0ea9112191b7ed4e406c59c57be9c4aa3d17749b0a53546350a9276015561bcd",
+      "presentationCategory": "mt-farm",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-farm:WATER_WHEEL_B",
+      "sourceDigest": "b3ba8d86b307952984b783c427cbea793cd9523e0670b19ea41a828e9125d7cc",
+      "semanticInputDigest": "0ef3598a0a2d74dccbea7b8ad210e322499e4f1d897e6ed33885aebcbb7e0f92",
+      "presentationCategory": "mt-farm",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-farm:WATER_WHEEL_C",
+      "sourceDigest": "f748fba758a125a63310b6837029406d711e5ead16641ff0b5a1741f1c96d97c",
+      "semanticInputDigest": "96082aa06dcf2f2789ee0a6f61fcb891f198d06292d43af5c486898bb8d75784",
+      "presentationCategory": "mt-farm",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-farm:WATER_WHEEL_D",
+      "sourceDigest": "2e3c22759efee7512fc457f73c575e9fd24a6f1373b035773a09333cee6cd42b",
+      "semanticInputDigest": "de9b0a5db36bb0f336244455ff9d8676732f3cf8cdd191708ed4c41e167ee060",
+      "presentationCategory": "mt-farm",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-farm:WATTLE_FENCE_CORNER_NE",
+      "sourceDigest": "8ccb92a87827a43903f6b08dbfd4ba7d9f36fae54a295e8518556e2fa8d33ff5",
+      "semanticInputDigest": "d757762192292a3a83c475f47cf65cae086e15c80588f3bc732c46026b5115d5",
+      "presentationCategory": "mt-farm",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-farm:WATTLE_FENCE_CORNER_NW",
+      "sourceDigest": "29320153a8b5ba8d22f3c63996024a30f268d6e51d009821307447a73aaf88d3",
+      "semanticInputDigest": "9b90fd9f081f27cbec4a2074419db5d440f3ed004158f2d0c888408e4461b6c4",
+      "presentationCategory": "mt-farm",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-farm:WATTLE_FENCE_CORNER_SE",
+      "sourceDigest": "435e705edcc16f1c2224d82c58cfd2214e27e7cc8e4deca928f00ac124937649",
+      "semanticInputDigest": "8c2bc4ca3262df8588f534a12b40ce4795f886bc16a88d667934a276ef08fec1",
+      "presentationCategory": "mt-farm",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-farm:WATTLE_FENCE_CORNER_SW",
+      "sourceDigest": "84a10fb78b219cc30de128c1cc656d6a142a795aede218f217e5b85901587ae4",
+      "semanticInputDigest": "bd04b4bc6598cc3010de162b2c63425083c8be7fb6428c271154938c9d323379",
+      "presentationCategory": "mt-farm",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-farm:WATTLE_FENCE_GATE",
+      "sourceDigest": "6cb38f90eb1269b7326c0ba95dc966e6c5a23a1766e656ac43990dd36e26fe63",
+      "semanticInputDigest": "1ab83788ffa1be3ba10d50fe717316275a47a048ba1a9384b37ab6fbeb7a95d2",
+      "presentationCategory": "mt-farm",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-farm:WATTLE_FENCE_LONG",
+      "sourceDigest": "32b5997192f165a316de9afc5f259f011a61bef85fb38893aa6be3234efa821c",
+      "semanticInputDigest": "4191ba9c12756c7ee9c3165ffbd5a8a38dac721704a94d335ceae0978fece913",
+      "presentationCategory": "mt-farm",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-farm:WATTLE_FENCE_MIDDLE",
+      "sourceDigest": "b94220a4b308231a8a67ebe3bafa46af2614fd74ad9905d42621585ed4a67d58",
+      "semanticInputDigest": "9e21d8900b989070a1adbff94cf23cc103ba1118333fad840224290bfcc59d2a",
+      "presentationCategory": "mt-farm",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-farm:WATTLE_FENCE_SIDE",
+      "sourceDigest": "f3c361581b1ab3847c031851df0aca2c5e471d5d17b3389976987a3b0626b985",
+      "semanticInputDigest": "13898fd69ac63d52b6fe66ccc53c75885e1daacb5b66ea124a534bfa74384e3a",
+      "presentationCategory": "mt-farm",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-farm:WINDMILL_A",
+      "sourceDigest": "9d36637371cfc48ebd7e14032de3539f318d2dca2a461ef9607101416f5e5bdc",
+      "semanticInputDigest": "87b6bd7fe45fac8dd3ed9eca898c7cc4d222aedbef6f628be85ede1e30373751",
+      "presentationCategory": "mt-farm",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-farm:WINDMILL_B",
+      "sourceDigest": "78c24102f4b7f6ad1c82852a0b7da4e51529870259553a5db77483362576fdbd",
+      "semanticInputDigest": "a00b39148bd0986c09fe3a5e0b59d8f2da464a12f81ec36f359964f78192b5a4",
+      "presentationCategory": "mt-farm",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-farm:WINDMILL_C",
+      "sourceDigest": "da7c8f7bb4bee84d2545ef7da463b8bb55a11f5ff01b9b17b98a9018f6073795",
+      "semanticInputDigest": "f9e15451aa4dc2ebbf68949fcddc6db1c67819aab13ca5c0a44ce2d90099223f",
+      "presentationCategory": "mt-farm",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-farm:WINDMILL_D",
+      "sourceDigest": "2d6af210b7565be2acbf35de53a5e1e9be4f3ff91e76a500e7225b5bf78188d0",
+      "semanticInputDigest": "d304c6b8f50e9875b172d33ad431884ae5b4ecd88cf1f10c8dd77ab6286deff3",
+      "presentationCategory": "mt-farm",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-farm:WINDMILL_E",
+      "sourceDigest": "149a7d7d37964163607fbbae799fec04ff740dcc1af23f6439e47560874699e1",
+      "semanticInputDigest": "8bdbd16383cf18628b686cd20bd066fa5760e658ecfb5680057454d7a0e746e5",
+      "presentationCategory": "mt-farm",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-farm:WINDMILL_F",
+      "sourceDigest": "cd615a5f643085549b909a8c1189df6b522f60ee4ab575e42f530acd3c37c17a",
+      "semanticInputDigest": "b7e4a8a585ad47f6a981465b24d2725eab4bfdff56ceb89ccd950937373ec630",
+      "presentationCategory": "mt-farm",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-farm:WINDMILL_G",
+      "sourceDigest": "93a1ff3635a2fc81b880cae7ad4a85ecaca9a5dfb11fe700fc361ba1668f07c8",
+      "semanticInputDigest": "c9034b0e3c233122822dc0b1d64f9051488a5cdacbb25b71b3adab8a5ab78e08",
+      "presentationCategory": "mt-farm",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-farm:WINDMILL_H",
+      "sourceDigest": "1be1ec9db2f7cfff49bbda9967aff3353736b778f6b9ee5db9780daf27fd02d7",
+      "semanticInputDigest": "8824f4ed8275c7ec60007963e99570c7c674bf8a3cbb5dcea5cec169ee3a21ec",
+      "presentationCategory": "mt-farm",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-farm:WOOD_SHELTER_SLATE_ROOF",
+      "sourceDigest": "1327fd3d103630b031cfc73f549a586e4aa1051422985c6a271c00989b057e42",
+      "semanticInputDigest": "042eca2ff926e9b6b8f27ce5f877370487fb4c7deac0579fe5e7c77dffb81864",
+      "presentationCategory": "mt-farm",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-farm:WOOD_SHELTER_THATCHED_ROOF",
+      "sourceDigest": "0bcd281804e5808a3dfc1a223cc9367e4929326f53794d5863ac60811fd2f259",
+      "semanticInputDigest": "efca3b582c9ac79cf1cee7a52a5fd053443cb68a336f129d0ffdb484c1e1c365",
+      "presentationCategory": "mt-farm",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-farm:WOOD_SILO_THATCHED_ROOF",
+      "sourceDigest": "30a96835b14feceac6e63a48334b047c1733f0b1211cef4b41219825447f491c",
+      "semanticInputDigest": "7a13f5d6a8ea49c554c0bd542b0436fa3e93e1a6fb60dec5fb301c9e5497f2b5",
+      "presentationCategory": "mt-farm",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-fields:GRAIN_SACKS_OPEN",
+      "sourceDigest": "7903248e4d946ae96ca9067a668f529edb98bb3f3b11757bfe1e7a850d0f5723",
+      "semanticInputDigest": "8637d4fd0d59d164d9820c60bd8cfcb6f9f21f8b4fed579fa7155cbc0f86af92",
+      "presentationCategory": "mt-farm",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-fields:GRAIN_SACK_OPEN",
+      "sourceDigest": "4d92f0c5980514a728ef178349790505dd0cc9bcdbc5790af68d479215c38ac1",
+      "semanticInputDigest": "62f190b6414d7aa4e05dc1977e4cd01da6f0a6370cc9d925d0be15ecd90c79c7",
+      "presentationCategory": "mt-farm",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-fields:GREEN_WHEAT_FIELD_3_BY_3",
+      "sourceDigest": "b9dd83bbfbc834df033fb19e94f5e688b06c3ee05d14d20793d90654cc68bd3f",
+      "semanticInputDigest": "a5375f188217f8e496e4c0f2d54906125330e04773351bca503ea74fe5d2be95",
+      "presentationCategory": "mt-crops",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-fields:GREEN_WHEAT_FIELD_6_BY_4",
+      "sourceDigest": "5af620e630d4e878a84d645cb19aa45b711e5971f88995fdf2ce49e07304bd12",
+      "semanticInputDigest": "c9d42f8a39061db7524a66d6c35e27e8e8b835bed88395ab9a90b05a37024608",
+      "presentationCategory": "mt-crops",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-fields:PEA_SACKS_OPEN",
+      "sourceDigest": "dfce5d8f401c7c38c26beff4d2f8dad18daa802322ad43976967b4c950732f00",
+      "semanticInputDigest": "a670f9c67aa9f8dd239139d8d3928c31b8f8b0f6e5edd8e8fc9c9a03cfb377f5",
+      "presentationCategory": "mt-farm",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-fields:PEA_SACK_OPEN",
+      "sourceDigest": "54e09c4f47cf54b91a36a1dcca97bac4fe76a7adc1d318de766fdbc950db4c13",
+      "semanticInputDigest": "358a57b7935c8f35566f633207781eb3d9ba7b8cd75338f2392de65dfc4ecc13",
+      "presentationCategory": "mt-farm",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-fields:PLOWED_SOIL_3_BY_3",
+      "sourceDigest": "52dfbb244666a83cef70b97b4731798f32d13a3576b5e9f7d8cbe831916d36db",
+      "semanticInputDigest": "dafb36a4ffaf9ae9606123fe18cc7cb42299dd811ab269f8057964227f916eee",
+      "presentationCategory": "mt-crops",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-fields:PLOWED_SOIL_6_BY_4",
+      "sourceDigest": "abab801cc751b67df2d2bf9ef943b923477deb97893bad98f3f7386783a3314b",
+      "semanticInputDigest": "5d9a9ea7177341341d7a5da310936e06a016f48e14cfe14793ada447837f3824",
+      "presentationCategory": "mt-crops",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-fields:WHEAT_FIELD_3_BY_3",
+      "sourceDigest": "e52267431af640be8a081a43a52545075d449211076a13dd82948f17d33c7ab2",
+      "semanticInputDigest": "4b3f7386a1752ccafcfb2d97f6027f01801b1c5002e518fc81f55159135beacc",
+      "presentationCategory": "mt-crops",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-fields:WHEAT_FIELD_6_BY_4",
+      "sourceDigest": "d99100e0821be889b9ba75b29da9abdbc91e27a2c2c3ce55bdfcdc23b2a11f36",
+      "semanticInputDigest": "2128a9e78c810513acffbadecfd24f50e92f05427ff72e0c271a39d6ac41ebe0",
+      "presentationCategory": "mt-crops",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-orchard:APRICOT_TREE",
+      "sourceDigest": "85ac27eea1caea66f910d26b0b4681514a416c550f8ba5c2562c563579bb537d",
+      "semanticInputDigest": "55451bccf64dd5bc7ed54c286bf8bc004fc8a06a860ff3e893986913b2f16344",
+      "presentationCategory": "mt-crops",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-orchard:AVOCADO_TREE",
+      "sourceDigest": "e97d48911a7061a3d07d2da36a5ba3c0aacd2d80937c1dd2fd80cded763abd01",
+      "semanticInputDigest": "dbb3b8704bef6206a68201237f9fa3d8238ffdcf425fe46d2c6d96ab95172629",
+      "presentationCategory": "mt-crops",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-orchard:BRIGHT_RED_APPLE_TREE",
+      "sourceDigest": "231c3ddbc40cf990ac0df4805dd6e7d3a53002774acbb9ed8094dc11a962babb",
+      "semanticInputDigest": "3d5232c897ddcfe65d714e53f816a7f908614e5c8144b145297196f202d934af",
+      "presentationCategory": "mt-crops",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-orchard:BROWN_PEAR_TREE",
+      "sourceDigest": "309a44ca328af4c5aae9ad7dc106e9741bf2ff300752519ddc4d8029164b9a5e",
+      "semanticInputDigest": "4fbdbf3114fe5631e1810f71da3df9e14d7e571a49e2deae2c5f698f8370510d",
+      "presentationCategory": "mt-crops",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-orchard:CHERRY_TREE",
+      "sourceDigest": "875a46af2422f6b018c96547d968077de2b7ab2e470eabd5a2a887baa566ec53",
+      "semanticInputDigest": "b08438088a9f5e949e6417bfcbf3f7b282381448b1058aec61da22fad264ea47",
+      "presentationCategory": "mt-crops",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-orchard:GOLDEN_APPLE_TREE",
+      "sourceDigest": "8cb8af6c669f788d64fe0df98a51d41ee2a5ff3b37c8aac0c06a2262a6131c4d",
+      "semanticInputDigest": "b36ba904af7452b86f7c1c5fb965a7a1c667d1ccf06d3b7ab3aad9a4a7b3fb24",
+      "presentationCategory": "mt-crops",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-orchard:GREEN_APPLE_TREE",
+      "sourceDigest": "fa986b302a3f939f9b03bdc883118dae6163f520a31efc66b2ff0233655f3452",
+      "semanticInputDigest": "28b42d0dce0bf20aff08125649bcf51cad872678112363b599075b61be995dca",
+      "presentationCategory": "mt-crops",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-orchard:GREEN_PEAR_TREE",
+      "sourceDigest": "3e02fcdfc898be0715604f1aea9033a0d0d0d09b88cb394b201e57fecdd1b277",
+      "semanticInputDigest": "9f8bf48a7b00bf6d73d376abfdeb2ba65d57f366f10c71fce66591b7572336c5",
+      "presentationCategory": "mt-crops",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-orchard:LEMON_TREE",
+      "sourceDigest": "891021bf9fe2975bd2074f8371b8e4685dc1698e584610e46c8deee56d391517",
+      "semanticInputDigest": "091cab73dd5c203d705a4d33365c7dccc0d0fce003ff726bf59e1a174190f2d3",
+      "presentationCategory": "mt-crops",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-orchard:LIME_TREE",
+      "sourceDigest": "26822d7cd63f8d86fb7510bbda4bc380c6c80fe3b8ff96f06d094fcad6d7cc58",
+      "semanticInputDigest": "8353962463839e795571a2d4d17cec6527af1dd1737d45a6f7cf57c83fb997bc",
+      "presentationCategory": "mt-crops",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-orchard:MANGO_TREE",
+      "sourceDigest": "85fb40e58c074d1e93726d225addcb8992519d8150f3263ddd8c5f6be8e622a9",
+      "semanticInputDigest": "e31b5c3c3ce45068c5b1e4f87ed4b739be7a404577a9504c424e6c5518acf943",
+      "presentationCategory": "mt-crops",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-orchard:ORANGE_TREE",
+      "sourceDigest": "038feabca9599e71d08b1a03e5353087bffc7211c34cd7956ee326f04318e9ba",
+      "semanticInputDigest": "74ae3ee1d9e446773f1c041b7612c417889bf450f937058c9b77fa6321ff0af8",
+      "presentationCategory": "mt-crops",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-orchard:PEACH_TREE",
+      "sourceDigest": "2f6cfe7afddcc47cb57f3ce0202e8d041dab0b879d03598896c9766daac6bbd1",
+      "semanticInputDigest": "eb5607bff85ffd45f8138b06f76cfe4bd5b3698cdb03a0e63dd8db676a578612",
+      "presentationCategory": "mt-crops",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-orchard:PLUM_TREE",
+      "sourceDigest": "eb7a10d7614eeb3ced1e84e485cdba3869fa019469f51473da685cdfb5a4935d",
+      "semanticInputDigest": "f2363461e4ec69bbbeb64d3d1311babcbb4378ecf65b910232200c9e6f713cbf",
+      "presentationCategory": "mt-crops",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-orchard:RED_APPLE_TREE",
+      "sourceDigest": "f83d24e71f7f792276f535f19f120615c79301d2d7930e883c89f5babd3d8c01",
+      "semanticInputDigest": "340a6855c2d2391d8db3607cc4da8c4f6b206d3e9fb1f43fe26bfb67f9b00468",
+      "presentationCategory": "mt-crops",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-orchard:TANGERINE_TREE",
+      "sourceDigest": "55b7ff91bfece73b0d8807ec9b5ef461a889912ef812169afc71554cd499b235",
+      "semanticInputDigest": "f7336ac2367012e4580f6b3dfd8cf8fe05fe01c26ee1fcc64cbd56af08089879",
+      "presentationCategory": "mt-crops",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-orchard:WHITE_APPLE_TREE",
+      "sourceDigest": "6c1d62f07e307ef5b3b460969aa7f06468ad5fbc9fc4df8ea241a94c8697ad42",
+      "semanticInputDigest": "caef248239dcfe2490fd0c80ec540abae9fce0f96b12dfa771ba7f587917a25c",
+      "presentationCategory": "mt-crops",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-orchard:YELLOW_PEAR_TREE",
+      "sourceDigest": "4377e64c0172561447d7b08186554aeb082e97738d4ad58252bcd9cf480f020c",
+      "semanticInputDigest": "330b56bdb457247c749b8c9d4ff2526b8de7364aa073121bade8d63e4c50bac4",
+      "presentationCategory": "mt-crops",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-orchard:YOUNG_APPLE_TREE",
+      "sourceDigest": "bfabddd9a8c51111c4730c72346c11e2627d7f377a66b0236083a80b519bcdad",
+      "semanticInputDigest": "d81f980bb84fe85dc42feeff93d52f7ecca58a2282e5893ddf3ab091a634ace0",
+      "presentationCategory": "mt-crops",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-orchard:YOUNG_PEAR_TREE",
+      "sourceDigest": "a0c7bd4bd14af01ba54780579a0922faa8d29d622ed2f4deba1353d3f7915fd4",
+      "semanticInputDigest": "729d2c7c9318ca36c466fbf907db252c327f0e1823f4b5411dd634e41e960377",
+      "presentationCategory": "mt-crops",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-piglet:PIGLET_BACK",
+      "sourceDigest": "a79b0ab0c4ff864d6205271a8079c27bec9a93e70c24c38102bb44bee42060a3",
+      "semanticInputDigest": "39a94168a43367045aa5efe9263cfe4abeea66e7f95a47980d9050770506578c",
+      "presentationCategory": "mt-animals",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-piglet:PIGLET_FRONT",
+      "sourceDigest": "ae09f9958c680332839ee823273637f7899c902066a1ae2fc72c92c4b2cfd8df",
+      "semanticInputDigest": "2ff7a5a9f512a5fad6cdfa2c71275d4d245130f5c856da7fcb5951f222d899e6",
+      "presentationCategory": "mt-animals",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-piglet:PIGLET_LEFT",
+      "sourceDigest": "2854684b716fccae6cf6c10fb73328965b61fb917f1b84657bb013d716471339",
+      "semanticInputDigest": "aed42124d8c1b4d33ce2b9946e432fafba71b0c18941ed694a7842940a93b93b",
+      "presentationCategory": "mt-animals",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-piglet:PIGLET_RIGHT",
+      "sourceDigest": "abfba8bbdd43cca22fe61a10e8a1cde2662b15c43017e8ad039e934db878c5e9",
+      "semanticInputDigest": "0e7d29e9300101b690489222212232a6c7abcbb5481f08f420795010d8e731b6",
+      "presentationCategory": "mt-animals",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-ram:RAM_BACK",
+      "sourceDigest": "2023a44b343b78872bef8c0fcd4422808395134baa4b195a861fe156c3ac78dc",
+      "semanticInputDigest": "6972923376d569b5705d03c3931b14872ce7c66cc074f344d1b1bfe15ac75e12",
+      "presentationCategory": "mt-animals",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-ram:RAM_FRONT",
+      "sourceDigest": "74230a1abc1e94f8cbe72bd7397e6273d97d8b50aa7c734200cf021c7c979e47",
+      "semanticInputDigest": "b8da38286bf39f0d57d044251fd4cbd7945935c5fb87ff770866dba9d888db52",
+      "presentationCategory": "mt-animals",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-ram:RAM_GRAZING_LEFT_A",
+      "sourceDigest": "553338165b70b78c042635f3fffd00a59a74d0d2475850fae1578e11517c62fd",
+      "semanticInputDigest": "5d35724107cddd9819c093d76986231311f78804e46457b4edf92b43886cb885",
+      "presentationCategory": "mt-animals",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-ram:RAM_GRAZING_LEFT_B",
+      "sourceDigest": "6d887c0c1996c6fcfb9aaf05bf4cb6a3afbdc38d08f56aabe01a0fa993fbecff",
+      "semanticInputDigest": "4ca0a2c6a17cc75432dbfb3a7c4d4c1c62bc3bdc12a3f54cfd2c833fce5d735b",
+      "presentationCategory": "mt-animals",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-ram:RAM_GRAZING_RIGHT_A",
+      "sourceDigest": "12b43fa7cee61407b1ba379b6c93c26796def1ad6b5834c16d7e4b256aa6de00",
+      "semanticInputDigest": "93bf7328dfaf3ce07fb7b00cb44032b226d38c0eed951b4ac5be80ce703d6e3c",
+      "presentationCategory": "mt-animals",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-ram:RAM_GRAZING_RIGHT_B",
+      "sourceDigest": "18860d9e89994457d39f14e8364cd00bc0d48e7818ede3ce2e07449e8dd42e33",
+      "semanticInputDigest": "412a97b943d7211e8f8c40190f121ea2da59d31b209622a16739663df7c626bb",
+      "presentationCategory": "mt-animals",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-ram:RAM_LEFT",
+      "sourceDigest": "7dfabf92f43be2d5649d63e5171f7da45dcead4199f29708e29997fd9331d93a",
+      "semanticInputDigest": "3dd22f0765b5ea25e4a884bbc3426da6c580e13bfa9e9ac5f07caa310d24eac3",
+      "presentationCategory": "mt-animals",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-ram:RAM_RIGHT",
+      "sourceDigest": "f730c956b23030171f74da6a69a1896e1d19c568fcdda6f3a9fb9f91a5e86f11",
+      "semanticInputDigest": "3f9bbf7e778fbdba5fc2ff5964cca44e10899ad8fca4686d31a4674eec269fa4",
+      "presentationCategory": "mt-animals",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-wild-boar:WILD_BOAR_BACK",
+      "sourceDigest": "b6b544a6fccc2f8ad36c6d36e3eb3b86ff03d70c46e89f270ddcd1f509128f55",
+      "semanticInputDigest": "2f54a712a2f0c62ee772bc0d3b41df330a29f9d5b655f09833607fa118e3fcea",
+      "presentationCategory": "mt-animals",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-wild-boar:WILD_BOAR_FRONT",
+      "sourceDigest": "3e1bb66049dc940d3096c9c833198700366c14c2ece30e51bfe46929f0afc335",
+      "semanticInputDigest": "da83044124f5c65b97cbfe26a9395c25430867c1438462d896f3685f4e85bc53",
+      "presentationCategory": "mt-animals",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-wild-boar:WILD_BOAR_LEFT",
+      "sourceDigest": "0af4b2a8fa48563447cb41b79150c4e0c29b3aa1551582e2c67677c84fb425fe",
+      "semanticInputDigest": "e0457dca5efc92230772ab05b118e8a7e098e37e554f15daae7a4711218776d0",
+      "presentationCategory": "mt-animals",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-wild-boar:WILD_BOAR_RIGHT",
+      "sourceDigest": "2fbe8c61f40d75591eb34cd316f8645721fdc27b269ad06adfca7a4ab0e26082",
+      "semanticInputDigest": "fa25bd6a535670851a77c7794a4eb96fbaa366d0f2ff9e4bb3eaafe8bd204fe2",
+      "presentationCategory": "mt-animals",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    }
+  ],
+  "assignmentDigest": "6919ceb593fb5d5773e900a951f70684b063917b1b0f1b39dd14edaff4c585f8"
+}
