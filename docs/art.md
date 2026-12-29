@@ -383,6 +383,7 @@ you like. To have a picture looked at afresh, delete its file: things then may g
 | `at`      | Left, top, width and height on the picture, in pixels.                                                            |
 | `stands`  | `floor`: people walk round its foot. `small`: they walk over it. `flat`: it lies on the ground. `wall`: it hangs. |
 | `solid`   | May be left out. Which tiles are solid, as in "Props of a game's own".                                            |
+| `tile`    | May be left out. The same for one thing: at 16 on a sheet of 48 it is three times as large as the others.         |
 | `stretch` | May be left out. Which ways it is [dragged to size](#things-that-are-dragged-to-size). `at` is whole tiles then.  |
 | `skip`    | `true` leaves one thing out, or the whole sheet when it is at the top.                                            |
 | `grounds` | Pictures of ground, whole tiles each. The map maker has them under Ground, "Picture".                             |

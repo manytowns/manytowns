@@ -173,6 +173,29 @@ class DroppedArt(unittest.TestCase):
         self.assertFalse(list(self.root.rglob("*.sh")))
         self.assertTrue(list((self.root / "Pack").rglob("yard.png")))
 
+    def test_one_thing_can_be_larger_than_the_others(self) -> None:
+        self.put("Mill/Yard.png", things())
+        self.run_it()
+        beside = self.root / "Mill/Yard.sheet.json"
+        sheet = json.loads(beside.read_text())
+        sheet["things"][0] |= {"tile": 16, "solid": ["###", "###"]}
+        dropped.write_sheet(beside, sheet)
+        self.run_it()
+        [source] = self.made("regions.json")["sources"]
+        tall, wide, _coin = source["prefabs"].values()
+        self.assertEqual((tall["rect"][2:], wide["rect"][2:]), ([96, 192], [64, 32]))
+        dropped.write_sheet(beside, {**sheet, "things": [{**sheet["things"][0], "tile": 20}]})
+        with self.assertRaisesRegex(dropped.DroppedArtError, '"tile" is one of'):
+            self.run_it()
+
+    def test_what_is_too_much_for_one_sheet_goes_on_more(self) -> None:
+        large = Image.new("RGBA", (512, 32 * 40))
+        self.assertEqual(
+            [len(one) for one in dropped.in_sheets(dict.fromkeys("abc", large))], [1] * 3
+        )
+        small = Image.new("RGBA", (32, 32))
+        self.assertEqual(len(dropped.in_sheets(dict.fromkeys("abc", small))), 1)
+
     def test_ground_joins_up(self) -> None:
         sheet = Image.new("RGBA", (48 * 16, 48 * 12))
         sheet.paste(block(), (96, 0))

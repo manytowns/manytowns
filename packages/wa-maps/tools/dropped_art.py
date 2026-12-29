@@ -315,7 +315,10 @@ def check(sheet: Any, where: str, size: tuple[int, int]) -> None:
             if kind == "things":
                 if one.get("stands", "floor") not in STANDS:
                     fail(f'{name}: "stands" is one of {", ".join(STANDS)}.')
-                across, down = in_tiles(one["at"], tile)
+                own = one.get("tile", tile)
+                if own not in cut.SIZES:
+                    fail(f'{name}: "tile" is one of {", ".join(map(str, cut.SIZES))}.')
+                across, down = in_tiles(one["at"], own)
                 if across > COLUMNS or down > MOST_ROWS:
                     fail(f"{name}: it is wider than {COLUMNS} tiles. Cut it in two.")
                 solid = one.get("solid")
@@ -328,9 +331,9 @@ def check(sheet: Any, where: str, size: tuple[int, int]) -> None:
                     )
                 ):
                     fail(f'{name}: "solid" is 1 to {down} rows of {across} "#" or ".".')
-                if one.get("stretch") and any(value % tile for value in one["at"][2:]):
+                if one.get("stretch") and any(value % own for value in one["at"][2:]):
                     fail(
-                        f'{name}: with "stretch" its "at" has to be whole tiles of {tile} pixels, '
+                        f'{name}: with "stretch" its "at" has to be whole tiles of {own} pixels, '
                         "clear edges too."
                     )
                 if type(one.get("part", 1)) is not int or one.get("part", 1) < 1:
@@ -523,16 +526,36 @@ def resized(picture: Image.Image, size: tuple[int, int]) -> Image.Image:
     return small
 
 
+def doubled(picture: Image.Image) -> Image.Image:
+    """Twice as large, with a slanting edge in steps half as large (Scale2x)."""
+    wide, high = picture.size
+    old, out = picture.load(), Image.new("RGBA", (wide * 2, high * 2))
+    new = out.load()
+    for y in range(high):
+        for x in range(wide):
+            here = old[x, y]
+            up, down = old[x, max(0, y - 1)], old[x, min(high - 1, y + 1)]
+            left, right = old[max(0, x - 1), y], old[min(wide - 1, x + 1), y]
+            turns = up != down and left != right
+            new[2 * x, 2 * y] = left if turns and left == up else here
+            new[2 * x + 1, 2 * y] = right if turns and right == up else here
+            new[2 * x, 2 * y + 1] = left if turns and left == down else here
+            new[2 * x + 1, 2 * y + 1] = right if turns and right == down else here
+    return out
+
+
 def on_tiles(sheet: Sheet, thing: dict[str, Any]) -> Image.Image:
     """The thing as it stands on whole tiles of a map: in the middle, with its foot at the bottom."""
     x, y, w, h = thing["at"]
-    tile = sheet.said["tile"]
+    tile = thing.get("tile", sheet.said["tile"])
     across, down = in_tiles(thing["at"], tile)
     picture = sheet.image.crop((x, y, x + w, y + h))
     size = (
         max(1, min(across * TILE, round(w * TILE / tile))),
         max(1, min(down * TILE, round(h * TILE / tile))),
     )
+    while "tile" in thing and picture.width < size[0]:
+        picture = doubled(picture)
     picture = resized(picture, size)
     out = Image.new("RGBA", (across * TILE, down * TILE))
     top = out.height - size[1]
@@ -540,6 +563,20 @@ def on_tiles(sheet: Sheet, thing: dict[str, Any]) -> Image.Image:
         top //= 2
     out.paste(picture, ((out.width - size[0]) // 2, top))
     return out
+
+
+def in_sheets(pictures: dict[str, Image.Image]) -> list[dict[str, Image.Image]]:
+    """In as many lots as keep each on one sheet. Most often that is one."""
+    lots: list[dict[str, Image.Image]] = [{}]
+    held = 0
+    for name, picture in pictures.items():
+        tiles = picture.width * picture.height // TILE**2
+        if lots[-1] and held + tiles > MOST_IN_PART:
+            lots.append({})
+            held = 0
+        lots[-1][name] = picture
+        held += tiles
+    return lots
 
 
 def standing(thing: dict[str, Any], picture: Image.Image) -> dict[str, Any]:
@@ -696,23 +733,23 @@ def make(sheets: list[Sheet], root: Path, repo: Path) -> None:
         for thing in said.get("things", []):
             if not thing.get("skip"):
                 parts.setdefault(thing.get("part", 1), []).append(thing)
+        lots = []
         for part, things in sorted(parts.items()):
-            key = f"authored-own-{name}" + (f"-part{part}" if part > 1 else "")
             pictures = {thing["id"]: on_tiles(sheet, thing) for thing in things}
-            pictures = {one: picture for one, picture in pictures.items() if picture.getbbox()}
-            raw = (
-                Image.new(
-                    "RGBA",
-                    (
-                        max(one.width for one in pictures.values()),
-                        sum(one.height for one in pictures.values()),
-                    ),
-                )
-                if pictures
-                else None
-            )
-            if raw is None:
+            drawn = {one: picture for one, picture in pictures.items() if picture.getbbox()}
+            for more, lot in enumerate(in_sheets(drawn), 1):
+                key = f"authored-own-{name}" + (f"-part{part}" if part > 1 else "")
+                lots.append((key + (f"-more{more}" if more > 1 else ""), things, lot))
+        for key, things, pictures in lots:
+            if not pictures:
                 continue
+            raw = Image.new(
+                "RGBA",
+                (
+                    max(one.width for one in pictures.values()),
+                    sum(one.height for one in pictures.values()),
+                ),
+            )
             prefabs, y = {}, 0
             for thing in things:
                 picture = pictures.get(thing["id"])
