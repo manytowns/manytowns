@@ -260,6 +260,11 @@ export function readTheme(base: string, game?: string): Theme {
   const ours = packs.at(-1)!.tarot ?? { pictures: {} };
   const theirs = packs.length > 1 ? packs[0]!.tarot : undefined;
   const tarot = tarotDeck(ours, theirs, join(folders[0]!, "tarot"));
+  // A game that only gives the backs a color wants to see it, not our picture.
+  const isBackColored = packs
+    .slice(0, -1)
+    .some(({ colors, screens }) => (screens?.colors?.tarotBack ?? colors?.tarotBack) !== undefined);
+  if (isBackColored && !theirs?.pictures["card-back"]) delete tarot.back;
 
   const values = (place: Place): Values => {
     const found: Values = { colors: {}, fonts: {}, shape: {} };
