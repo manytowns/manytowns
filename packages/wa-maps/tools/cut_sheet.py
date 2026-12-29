@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import math
 import re
+from collections.abc import Callable
 from itertools import groupby, product
 from pathlib import Path
 
@@ -430,11 +431,54 @@ def _edge_depth(block: Image.Image, tile: int, side: str) -> int:
     return depth
 
 
-def from_rpg_maker(block: Image.Image, tile: int) -> dict[str, Image.Image]:
-    """The tiles of one block of an RPG Maker A2 sheet, two tiles across and three down, by corners.
+def _around() -> list[str]:
+    """What a tile of ground can have around it, clockwise from the top left. A neighbor at a
+    corner counts only where the two between are there."""
+    out = []
+    for number in range(256):
+        around = f"{number:08b}"
+        if all(around[at] == "0" or around[at - 1] == around[at + 1] == "1" for at in (0, 2, 4, 6)):
+            out.append(around)
+    return out
 
-    Such a block is drawn in quarters of a tile. The corner of a tile here is the middle of one
-    there, so each quarter is the one its cell has on the side that looks at the other three.
+
+AROUND = _around()
+
+
+def _of_quarters(tile: int, quarter: Callable[..., Image.Image]) -> dict[str, Image.Image]:
+    """Each tile, of a quarter for each of its corners: which one that is (right, low), and
+    whether the ground is beside it, above or below it, and at that corner."""
+    half, out = tile // 2, {}
+    for around in AROUND:
+        nw, n, ne, e, se, s, sw, w = (bit == "1" for bit in around)
+        picture = Image.new("RGBA", (tile, tile))
+        picture.paste(quarter(0, 0, w, n, nw), (0, 0))
+        picture.paste(quarter(1, 0, e, n, ne), (half, 0))
+        picture.paste(quarter(1, 1, e, s, se), (half, half))
+        picture.paste(quarter(0, 1, w, s, sw), (0, half))
+        out[around] = picture
+    return out
+
+
+def wall_from_rpg_maker(face: Image.Image, tile: int) -> dict[str, Image.Image]:
+    """The same for the face of a wall on an A4 sheet, two tiles across and two down. It is as
+    wide and as high as you like: what is at its edges stays there, and its middle repeats."""
+    half = tile // 2
+    face = face.convert("RGBA")
+
+    def quarter(right: int, low: int, beside: bool, above: bool, _corner: bool) -> Image.Image:
+        x = (1 if beside else 3) if right else (2 if beside else 0)
+        y = (1 if above else 3) if low else (2 if above else 0)
+        return face.crop((x * half, y * half, (x + 1) * half, (y + 1) * half))
+
+    return _of_quarters(tile, quarter)
+
+
+def from_rpg_maker(block: Image.Image, tile: int) -> dict[str, Image.Image]:
+    """The tiles of one block of an RPG Maker A2 sheet, two tiles across and three down, by what
+    is around them.
+
+    Such a block is drawn in quarters of a tile, each by the three neighbors it looks at.
     """
     half = tile // 2
     block = block.convert("RGBA")
@@ -458,29 +502,15 @@ def from_rpg_maker(block: Image.Image, tile: int) -> dict[str, Image.Image]:
                     picture.putpixel((px, py), color)
         return picture
 
-    def quarter(right: int, low: int, beside: bool, above: bool, across: bool) -> Image.Image:
-        if beside and above and not across:
+    def quarter(right: int, low: int, beside: bool, above: bool, corner: bool) -> Image.Image:
+        if beside and above and not corner:
             return turn(right, low)
         return at(
             (1 if beside else 3) if right else (2 if beside else 0),
             (3 if above else 5) if low else (4 if above else 2),
         )
 
-    out = {}
-    for corners in CORNERS[1:]:
-        nw, ne, se, sw = (bit == "1" for bit in corners)
-        picture = Image.new("RGBA", (tile, tile))
-        # Which cell a quarter is of, which side of that cell it is, and the cell's neighbors.
-        for on, place, side, beside, above, opposite in (
-            (nw, (0, 0), (1, 1), ne, sw, se),
-            (ne, (half, 0), (0, 1), nw, se, sw),
-            (se, (half, half), (0, 0), sw, ne, nw),
-            (sw, (0, half), (1, 0), se, nw, ne),
-        ):
-            if on:
-                picture.paste(quarter(*side, beside, above, opposite), place)
-        out[corners] = picture
-    return out
+    return _of_quarters(tile, quarter)
 
 
 def rpg_maker_kind(image: Image.Image, path: Path) -> str | None:

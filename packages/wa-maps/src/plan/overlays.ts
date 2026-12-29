@@ -79,6 +79,14 @@ export function overlayArt(
   return { pack, set: OVERLAY_SET, color: colors.indexOf(name) + 1 };
 }
 
+/**
+ * Whether this ground of the game fills whole tiles. A plan then has its name by its tiles, each
+ * at the tile's top left corner, and all other ground by its corners.
+ */
+export const fillsTiles = (name: string): boolean =>
+  Object.hasOwn(gameJoining(), name) &&
+  gameJoining()[name]!.wangSets.find((set) => set.name === name)!.type === "mixed";
+
 /** Whether these two can lie side by side: any others need bare ground between them. */
 export const canTouch = (a: string, b: string): boolean =>
   a === b || (ASPHALTS.includes(a) && ASPHALTS.includes(b));

@@ -3,6 +3,7 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import type { PackCatalogEntry } from "../packs/catalog/schema.ts";
 import { collidesAt } from "../src/gallery/util.ts";
 import {
+  ALL_AROUND,
   gameLabel,
   gamePropPacks,
   groundShelf,
@@ -19,6 +20,7 @@ import {
   movePicked,
   paintGround,
   pickAt,
+  brushCorners,
   rectCorners,
   removePicked,
 } from "../src/plan/edit.ts";
@@ -42,8 +44,11 @@ const wall = (x: number, solid: string[], over: Partial<GameProp> = {}): GamePro
   ...over,
 });
 
-const sheet = { retone: "none", copyright: "Drawn for this test", columns: 16, rows: 8 } as const;
+const sheet = { retone: "none", copyright: "Drawn for this test", columns: 16, rows: 12 } as const;
 const ALL_CORNERS = Array.from({ length: 15 }, (_, i) => (i + 1).toString(2).padStart(4, "0"));
+/** Every tile of ground that fills whole ones, three rows of them from this one on. */
+const whole = (row: number) =>
+  ALL_AROUND.map((around, i) => ({ x: i % 16, y: row + Math.floor(i / 16), around }));
 const PROPS: GameProps = {
   game: "mill",
   catalog: [] as PackCatalogEntry[],
@@ -75,6 +80,8 @@ const PROPS: GameProps = {
         // A tile for each set of corners in the fifth row, by its number.
         MUD: { label: "Wet mud", tiles: ALL_CORNERS.map((corners, x) => ({ x, y: 4, corners })) },
         CLAY: { tiles: ALL_CORNERS.map((corners, x) => ({ x, y: 5, corners })) },
+        PLANKS: { tiles: whole(6) },
+        SLABS: { tiles: whole(9) },
       },
     },
   ],
@@ -193,6 +200,78 @@ describe("a game's ground that joins up", () => {
     expect(at(3, 6)).toBeNull();
     const turned = layOverlay(mud, "joining", rectCorners({ x: 7, y: 8, w: 1, h: 3 }), "MUD");
     expect(laid(turned)(6, 8)).toEqual([4, "1110"]);
+  });
+
+  describe("filling whole tiles", () => {
+    const at = (plan: MapPlan, x: number, y: number) => {
+      const tmj = build(plan);
+      const layer = tmj.layers.find((one) => one.name === "joining");
+      const set = tmj.tilesets.find((one) => one.name === "props-mill-ground")!;
+      const tile = layer && "data" in layer ? layer.data[y * plan.width + x]! : 0;
+      if (!tile) return null;
+      const number = tile - set.firstgid - 6 * 16;
+      if (number < 0) return "corners";
+      return `${number < 48 ? "PLANKS" : "SLABS"} ${ALL_AROUND[number % 48]}`;
+    };
+    const lay = (plan: MapPlan, name: string, x: number, y: number, w: number, h: number) =>
+      layOverlay(plan, "joining", rectCorners({ x, y, w, h }), name);
+    let planks: MapPlan;
+    beforeAll(() => {
+      planks = lay(field(), "PLANKS", 5, 6, 3, 2);
+    });
+
+    it("covers just the tiles that were dragged over", () => {
+      expect(ALL_AROUND).toHaveLength(47);
+      expect(at(planks, 4, 6)).toBeNull();
+      expect(at(planks, 5, 5)).toBeNull();
+      expect(at(planks, 8, 7)).toBeNull();
+      expect(at(planks, 5, 8)).toBeNull();
+      expect(at(planks, 5, 6)).toBe("PLANKS 00011100");
+      expect(at(planks, 6, 6)).toBe("PLANKS 00011111");
+      expect(at(planks, 7, 7)).toBe("PLANKS 11000001");
+    });
+
+    it("has an inner corner where it turns, and goes on at the border of the map", () => {
+      const turned = lay(planks, "PLANKS", 7, 8, 1, 2);
+      expect(at(turned, 7, 7)).toBe("PLANKS 11000101");
+      expect(at(lay(field(), "PLANKS", 0, 0, 40, 1), 0, 0)).toBe("PLANKS 11110001");
+    });
+
+    it("lies right beside another such ground, and takes its tiles", () => {
+      const both = lay(planks, "SLABS", 7, 6, 3, 2);
+      expect(at(both, 6, 6)).toBe("PLANKS 00000111");
+      expect(at(both, 7, 6)).toBe("SLABS 00011100");
+    });
+
+    it("shares no tile with ground that joins by its corners", () => {
+      const wet = lay(planks, "MUD", 8, 6, 2, 2);
+      expect(at(wet, 7, 6)).toBe("corners");
+      expect(at(wet, 6, 6)).toBe("PLANKS 00000111");
+      const dry = lay(wet, "PLANKS", 7, 6, 1, 2);
+      expect(at(dry, 7, 6)).toBe("PLANKS 00000111");
+      expect(at(dry, 8, 6)).toBe("corners");
+    });
+
+    it("is brushed on and taken up by its tiles", () => {
+      const tile = { x: 20, y: 20 };
+      const dot = layOverlay(field(), "joining", [], "PLANKS", brushCorners(tile, tile, 1));
+      expect(at(dot, 20, 20)).toBe("PLANKS 00000000");
+      expect(at(dot, 21, 20)).toBeNull();
+      expect(layOverlay(dot, "joining", [tile], "").joining).toBeDefined();
+      expect(layOverlay(dot, "joining", [tile], "", [tile]).joining).toBeUndefined();
+      expect(lay(planks, "", 5, 6, 3, 2).joining).toBeUndefined();
+      expect(readMapPlan(JSON.parse(JSON.stringify(dot)))).toEqual({ plan: dot });
+    });
+
+    it("is refused without a tile for all that can be around one", () => {
+      const [ground] = PROPS.grounds!;
+      const bring = (tiles: readonly { x: number; y: number; around: string }[]) => () =>
+        setGameProps({ ...PROPS, grounds: [{ ...ground!, joining: { PLANKS: { tiles } } }] });
+      expect(bring(whole(6).slice(1))).toThrow("PLANKS has no tile with 00000000 around it.");
+      expect(bring([...whole(6), { x: 0, y: 6, around: "10000000" }])).toThrow(
+        'PLANKS has a tile with "10000000" around it',
+      );
+    });
   });
 
   it("lies between the painted ground and the roads, each kind by itself", () => {

@@ -23,7 +23,7 @@ import {
   type PlanPoint,
   type PlanRect,
 } from "./map-plan.ts";
-import { BARE, canTouch, MARKINGS, type Laid } from "./overlays.ts";
+import { BARE, canTouch, fillsTiles, MARKINGS, type Laid } from "./overlays.ts";
 import { artOf, pieceBox, PIECES } from "./pieces.ts";
 import { type Size, sizeWithin } from "../stretch.ts";
 
@@ -192,13 +192,15 @@ function cheapestJoin(
 /**
  * Lay a track or a paving over these corners, or take it up again where there is no
  * name. Two kinds (but for the two asphalts) have no tile to meet on, so the one laid last clears a tile's
- * width of bare ground beside it.
+ * width of bare ground beside it. A game's ground that fills whole `tiles` needs none beside
+ * others that do: it lies on those with all four corners here, unless the tiles are given.
  */
 export function layOverlay(
   plan: MapPlan,
   kind: Laid,
   corners: readonly PlanPoint[],
   name: string,
+  tiles?: readonly PlanPoint[],
 ): MapPlan {
   const names = plan[kind]
     ? groundNames(plan[kind])
@@ -206,18 +208,44 @@ export function layOverlay(
   const inside = corners.filter(
     ({ x, y }) => x >= 0 && y >= 0 && x <= plan.width && y <= plan.height,
   );
+  const whole = () =>
+    (tiles ?? tilesWithin(corners)).filter(
+      ({ x, y }) => x >= 0 && y >= 0 && x < plan.width && y < plan.height,
+    );
   let changed = false;
   const put = (x: number, y: number, to: string) => {
     if (names[y]![x] === to) return;
     names[y]![x] = to;
     changed = true;
   };
-  for (const { x, y } of inside) put(x, y, name);
-  if (name) {
+  /** Takes ground away that reaches a tile which other ground now has. */
+  const clear = (x: number, y: number, isInTheWay: (other: string) => boolean) => {
+    const other = names[y]?.[x];
+    if (other && isInTheWay(other)) put(x, y, "");
+  };
+  if (!name) {
+    for (const { x, y } of inside) clear(x, y, (other) => !fillsTiles(other));
+    for (const { x, y } of whole()) clear(x, y, fillsTiles);
+  } else if (fillsTiles(name)) {
+    for (const { x, y } of whole()) {
+      put(x, y, name);
+      for (const [cx, cy] of [
+        [x + 1, y],
+        [x, y + 1],
+        [x + 1, y + 1],
+      ] as const) {
+        clear(cx, cy, (other) => !fillsTiles(other));
+      }
+    }
+  } else {
+    for (const { x, y } of inside) put(x, y, name);
     for (const { x, y } of inside) {
       for (let vy = Math.max(0, y - 1); vy <= Math.min(plan.height, y + 1); vy++) {
         for (let vx = Math.max(0, x - 1); vx <= Math.min(plan.width, x + 1); vx++) {
-          if (!canTouch(names[vy]![vx]!, name)) put(vx, vy, "");
+          const other = names[vy]![vx]!;
+          // Of whole tiles, only those that this corner is one of.
+          if (fillsTiles(other) && (vx > x || vy > y)) continue;
+          if (!canTouch(other, name)) put(vx, vy, "");
         }
       }
     }
@@ -228,7 +256,16 @@ export function layOverlay(
   return { ...rest, [kind]: rowsOf(names, { ...plan[kind]?.legend, [BARE]: "" }) };
 }
 
-/** The corners a round brush of this size covers, dragged from a to b. */
+/** The tiles that have all four of their corners here. */
+function tilesWithin(corners: readonly PlanPoint[]): PlanPoint[] {
+  const all = new Set(corners.map(({ x, y }) => `${x},${y}`));
+  return corners.filter(
+    ({ x, y }) =>
+      all.has(`${x + 1},${y}`) && all.has(`${x},${y + 1}`) && all.has(`${x + 1},${y + 1}`),
+  );
+}
+
+/** The corners a round brush of this size covers, dragged from a to b. For tiles, the same. */
 export function brushCorners(a: PlanPoint, b: PlanPoint, size: number): PlanPoint[] {
   const reach = size / 2;
   const out: PlanPoint[] = [];

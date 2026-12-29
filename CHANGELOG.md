@@ -110,8 +110,8 @@ What changed for people who play or run a game, newest first.
   meanwhile. On a computer, the arrow keys and Enter work too, and the mouse drags the map. A game has to do nothing.
 - **Your own art sheets become props by themselves.** Put art you bought or downloaded in the `dropped-art` folder, and
   every thing on every sheet is in the map maker, with a shelf for each folder. Ground tiles join up at their edges, with
-  a brush under Ground, "Your own". The pictures stay on your computer and out of git. See "Your own sheets" in
-  `docs/art.md`.
+  a brush under Ground, "Your own", and walls can be as wide and as high as you lay them. The pictures stay on your
+  computer and out of git. See "Your own sheets" in `docs/art.md`.
 - A page, `dropped-art/look.html`, shows what was found on each sheet. Name things there, and put right what was cut wrong.
 - A game takes in what was made of `dropped-art` with `droppedArt: true` in `readGameProps`. Anytown does that.
 - Props and ground of a game's own can have a `label`, which is what people read, and a sheet of ground a `shelf`. A

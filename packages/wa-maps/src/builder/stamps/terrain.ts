@@ -1,4 +1,4 @@
-import { cellHash, resolveCornerTerrain } from "../../autotile.ts";
+import { cellHash, resolveCornerTerrain, resolveWholeTiles } from "../../autotile.ts";
 import { RoomBuilderCore, type Ctor } from "../core.ts";
 import type { MesaKit, TileLayerHandle } from "../kits.ts";
 
@@ -257,6 +257,21 @@ export function withTerrain<TBase extends Ctor<RoomBuilderCore>>(Base: TBase) {
         // for a blob whose cells the corner resolver picks, not a rectangle)
         if (options.collide) this.collideTerrain(x, y);
       }
+    }
+
+    /** Paint ground that fills whole tiles, where `presence` has it. */
+    paintWholeTiles(
+      handle: TileLayerHandle,
+      packName: string,
+      wangSetName: string,
+      presence: readonly (readonly boolean[])[],
+    ): void {
+      const entry = this.packs.find((p) => p.pack.name === packName);
+      const set = entry?.pack.wangSets.find((s) => s.name === wangSetName);
+      if (!entry || !set) throw new Error(`Wang set "${wangSetName}" not in pack "${packName}"`);
+      resolveWholeTiles(presence, set, this.width, this.height).forEach((tile, i) => {
+        if (tile !== -1) handle.layer.data[i] = entry.firstgid + tile;
+      });
     }
 
     /**
