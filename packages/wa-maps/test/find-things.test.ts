@@ -54,4 +54,13 @@ describe("finding a thing", () => {
       "Hay trough",
     ]);
   });
+
+  it("puts what is called just that first", () => {
+    const barrels = ["Barrel of apples", "Water barrel", "Barrel"];
+    expect(findThings(barrels, "barrels", (name) => [name])).toEqual([
+      "Barrel",
+      "Barrel of apples",
+      "Water barrel",
+    ]);
+  });
 });

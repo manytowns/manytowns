@@ -51,6 +51,11 @@ LICENSES = {
 }  # fmt: skip
 #: How many pixels one thing can have to a tile. A whole sheet has one of cut.SIZES.
 SMALLEST_TILE, LARGEST_TILE = 8, 256
+#: As in src/prop-groups.ts.
+FACINGS = (
+    "front", "back", "left", "right", "front-left", "front-right", "back-left", "back-right",
+    "angle", "turned", "upright",
+)  # fmt: skip
 ABOUT_FIELDS = {"label", "by", "from", "license", "mayPassOn", "tile", "colors"}
 
 
@@ -284,6 +289,44 @@ def is_box(value: Any, size: tuple[int, int]) -> bool:
     )
 
 
+def mirrored_facing(thing: dict[str, Any]) -> str | None:
+    """The way it faces in a mirror, for one that faces to a side."""
+    other = {"left": "right", "right": "left"}
+    parts = thing.get("facing", "").split("-")
+    if not other.keys() & set(parts):
+        return None
+    return "-".join(other.get(part, part) for part in parts)
+
+
+def with_mirrored(things: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """And each that says so a second time, seen in a mirror. `of` is the one it is drawn from."""
+    out = []
+    for thing in things:
+        out.append(thing)
+        if not thing.get("mirror"):
+            continue
+        other = {**thing, "id": f"{thing['id']}_MIRRORED", "facing": mirrored_facing(thing)}
+        other["mirrored"] = True
+        if thing.get("name"):
+            other["name"] = f"{thing['name']}, mirrored"
+        if thing.get("solid"):
+            other["solid"] = [row[::-1] for row in thing["solid"]]
+        if across := (thing.get("stretch") or {}).get("across"):
+            ends = {"ends": across["ends"][::-1]} if "ends" in across else {}
+            other["stretch"] = {**thing["stretch"], "across": {**across, **ends}}
+        out.append(other)
+    return out
+
+
+def group_of(thing: dict[str, Any], there: set[str]) -> dict[str, str] | None:
+    """What says which thing it is a look or a facing of (src/prop-groups.ts)."""
+    if not thing.get("group"):
+        return None
+    said = {name: thing[name] for name in ("kind", "look", "facing") if name in thing}
+    like = {"like": f"OWN_{thing['like']}"} if thing.get("like") in there else {}
+    return {"name": thing["group"], **said, **like}
+
+
 def check(sheet: Any, where: str, size: tuple[int, int]) -> None:
     """Says in words what is wrong with a file somebody changed."""
 
@@ -356,6 +399,13 @@ def check(sheet: Any, where: str, size: tuple[int, int]) -> None:
                         f'{name}: with "stretch" its "at" has to be whole tiles of {own} pixels, '
                         "clear edges too."
                     )
+                for said in ("kind", "group", "look", "like"):
+                    if said in one and not (isinstance(one[said], str) and one[said].strip()):
+                        fail(f'{name}: its "{said}" has to be words.')
+                if one.get("facing", "front") not in FACINGS:
+                    fail(f'{name}: "facing" is one of {", ".join(FACINGS)}.')
+                if one.get("mirror") and mirrored_facing(one) is None:
+                    fail(f'{name}: only a thing that faces to a side can have a "mirror".')
                 if type(one.get("part", 1)) is not int or one.get("part", 1) < 1:
                     fail(f'{name}: "part" is a number, and nothing you need to change.')
             if kind == "grounds" and any(value % tile for value in one["at"][2:]):
@@ -586,7 +636,7 @@ def on_tiles(sheet: Sheet, thing: dict[str, Any]) -> Image.Image:
     if thing.get("stands") in ("flat", "wall"):
         top //= 2
     out.paste(picture, ((out.width - size[0]) // 2, top))
-    return out
+    return out.transpose(Image.Transpose.FLIP_LEFT_RIGHT) if thing.get("mirrored") else out
 
 
 def in_sheets(pictures: dict[str, Image.Image]) -> list[dict[str, Image.Image]]:
@@ -732,6 +782,13 @@ def make(sheets: list[Sheet], root: Path, repo: Path) -> None:
     shelf_names = {one["id"]: one["label"] for one in [*engine, *own]}
     sources, grounds, entries = [], [], {}
     folders: dict[tuple[str, ...], str] = {}
+    there = {
+        thing["id"]
+        for sheet in sheets
+        if not sheet.said.get("skip")
+        for thing in sheet.said.get("things", [])
+        if not thing.get("skip")
+    }
     for sheet in sheets:
         said = sheet.said
         if said.get("skip"):
@@ -775,7 +832,7 @@ def make(sheets: list[Sheet], root: Path, repo: Path) -> None:
         rights = f"{by} ({license_name or 'license not said'})"
         tags = sorted({slug(part) for part in inside[1:]})
         parts: dict[int, list[dict[str, Any]]] = {}
-        for thing in said.get("things", []):
+        for thing in with_mirrored(said.get("things", [])):
             if not thing.get("skip"):
                 parts.setdefault(thing.get("part", 1), []).append(thing)
         lots = []
@@ -814,6 +871,7 @@ def make(sheets: list[Sheet], root: Path, repo: Path) -> None:
                     "placementAnchors": anchors,
                     **standing(thing, picture),
                     **({"stretch": thing["stretch"]} if thing.get("stretch") else {}),
+                    **({"group": group} if (group := group_of(thing, there)) else {}),
                 }
                 y += picture.height
             path = assets / folder / f"{key}.png"

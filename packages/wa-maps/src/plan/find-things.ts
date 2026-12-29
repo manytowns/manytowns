@@ -85,6 +85,8 @@ export function findThings<T>(
       if (by === undefined) return [];
       far += near === undefined ? by + 3 : by;
     }
+    // Just what was asked for comes before what only has the word in it.
+    if (far === 0 && own.length === words.length) far = -1;
     return [{ thing, far }];
   });
   if (found.length) return found.sort((a, b) => a.far - b.far).map(({ thing }) => thing);
