@@ -202,10 +202,14 @@ function drawingsOf(prefab: string, map: TiledMap) {
   };
 }
 
-export async function picture(url: string): Promise<Texture | undefined> {
+/**
+ * Smoothed when it is enlarged, as figures are. With one of them smooth and the other in hard pixels,
+ * people look as if they came from another game.
+ */
+async function picture(url: string): Promise<Texture | undefined> {
   try {
     const texture = await Assets.load<Texture>(url);
-    texture.source.scaleMode = "nearest";
+    texture.source.scaleMode = "linear";
     return texture;
   } catch (error) {
     // One missing picture leaves a gap, not a room nobody can enter.
@@ -265,7 +269,10 @@ export async function drawRoom(map: TiledMap, mapUrl: string, wam: Wam, book: Pr
   const sheets = new Map<Tileset, Texture>();
   const fetchSheet = async (set: Tileset) => {
     const sheet = sheets.get(set) ?? (await picture(beside(mapUrl, set.image)));
-    if (sheet) sheets.set(set, sheet);
+    if (!sheet) return;
+    // Smoothing looks a pixel past each tile. Ours have a rim for it, others would show their neighbors.
+    if ((set.spacing ?? 0) < 2) sheet.source.scaleMode = "nearest";
+    sheets.set(set, sheet);
   };
   const setOf = (gid: number) => map.tilesets.findLast(({ firstgid }) => firstgid <= gid)!;
   await Promise.all([...new Set(used.map(setOf))].map(fetchSheet));

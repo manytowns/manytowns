@@ -32,7 +32,7 @@ function dots(rows: string[]): Texture {
     [...row].forEach((dot, x) => dot === "#" && context.fillRect(x, y, 1, 1)),
   );
   const texture = Texture.from(canvas);
-  texture.source.scaleMode = "nearest";
+  texture.source.scaleMode = "linear";
   return texture;
 }
 /** A thin line from corner to corner. */

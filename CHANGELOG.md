@@ -127,6 +127,10 @@ What changed for people who play or run a game, newest first.
 
 ### Changed
 
+- **Every map looks a little softer, to match the figures in it.** The ground, buildings and props are smoothed when they
+  are enlarged, as figures always were. Before, figures looked blurry beside them. It goes for a game's own props too.
+  Nothing has another size or place, and no map needs building again. A game with map sheets of its own that have no
+  room between their tiles keeps those in hard pixels.
 - **To update:** a game with its own copy of `infra/authentik/blueprints/app-forward-auth.yaml` adds
   `whisper` and `stack` to the line for `/chat/game-table`. Without them two wolves can't write to each other, and staff
   can't set the tarot cards.
@@ -162,9 +166,6 @@ What changed for people who play or run a game, newest first.
 
 ### Fixed
 
-- **Figures are as sharp as the town around them.** They were smoothed when they were enlarged and the scenery was not,
-  so they looked blurry beside it. Phones and other fine screens now show both with crisp pixels too, where the whole
-  picture was drawn small and stretched. Nothing has another size or place, and no map needs building again.
 - **Props in a claimed home are no longer an empty list in a game copied from Anytown.** Starting the game puts the list
   and its pictures in place, the engine's, a setting's and the game's own, and again when they change. A game that sends
   requests for `/maps/collections/props/` somewhere else itself can go on doing so, or take that out.
