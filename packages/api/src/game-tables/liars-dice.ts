@@ -12,6 +12,7 @@ import { PLAIN_SETUP, ruleOf, type Setup } from "../chat/rp-table-games.ts";
 import { COMPUTER_MS, computersFor, isComputer } from "./computers.ts";
 import { chooseBid } from "./liars-dice-computer.ts";
 import {
+  calling,
   countDebts,
   linesByRound,
   TableError,
@@ -48,6 +49,8 @@ interface Player extends TablePerson {
   bid: Bid | null;
   /** Has had a turn, so the game counts for them. */
   played: boolean;
+  /** Has thrown a die again this round. */
+  bent?: boolean;
   /** Got up before it was over. */
   out: boolean;
 }
@@ -128,6 +131,7 @@ function throwAll(t: LiarsState): void {
   for (const player of t.players) {
     player.dice = player.dice.map(() => randomInt(1, 7));
     player.bid = null;
+    player.bent = false;
   }
   Object.assign(t, { phase: "bidding", bid: null, bidder: null, shown: null });
   t.step += 1;
@@ -265,7 +269,9 @@ function playForComputer(t: LiarsState): void {
   const { dice } = current(t);
   const bid = chooseBid({
     dice,
-    others: allDice(t).length - dice.length,
+    rivals: [...t.players.slice(t.turn + 1), ...t.players.slice(0, t.turn)]
+      .filter((player) => still(t).includes(player))
+      .map((player) => ({ dice: player.dice.length, bid: player.bid })),
     bid: t.bid,
     isWild: isWild(t),
     hard: t.setup.hard,
@@ -392,6 +398,24 @@ export const liarsDice: TableGame<LiarsState> = {
     takeTurn(t, id, action);
   },
 
+  bend(t, id, action, call) {
+    if (t.phase !== "bidding" || current(t).id !== id || action.step !== t.step) {
+      throw new TableError(MOVED_ON);
+    }
+    const player = current(t);
+    const place = Number(action.die);
+    const was = player.dice[place];
+    if (!Number.isInteger(place) || was === undefined) throw new TableError("Pick a die.");
+    if (player.bent) throw new TableError("You can do that once each round.");
+    const now = randomInt(1, 7);
+    player.dice[place] = now;
+    player.bent = true;
+    t.step += 1;
+    // The others hear that it was done, but not what lies there.
+    say(t, player, `${calling(call)}throws one die again under the cup.`);
+    writeLine(t, player.name, `threw the ${was} again. It came up ${now}.`, true);
+  },
+
   timeOut(t, id) {
     if (t.phase === "between" || current(t).id !== id) return;
     // Nobody has to do anything while the cups are up.
@@ -460,7 +484,10 @@ export const liarsDice: TableGame<LiarsState> = {
       step: t.step,
       seats: viewSeats(t, me?.id ?? null),
       me: me
-        ? { id: me.id, in: me.in, away: me.away, isPlaying: !!player, owes: !!player?.played }
+        ? {
+            ...{ id: me.id, in: me.in, away: me.away },
+            ...{ isPlaying: !!player, owes: !!player?.played, bent: !!player?.bent },
+          }
         : null,
       turn: isOn ? current(t).id : null,
       isPaused: isOn && isPaused(t),

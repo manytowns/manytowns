@@ -4,10 +4,10 @@
  * what those games share: who sits there, the buttons, and how the round went.
  */
 import { money } from "./rp-money.ts";
-import type { Stakes, TableButton, TableLine } from "./rp-game-table.ts";
+import type { Stakes, TableButton, TableLine, TableMode } from "./rp-game-table.ts";
 import { amount } from "./rp-playing-cards.ts";
 import { el } from "./rp-screen.ts";
-import { ruleOf, type GameId, type Rules } from "./rp-table-games.ts";
+import { ruleOf, type Bend, type GameId, type Rules } from "./rp-table-games.ts";
 
 export interface BankSeatView {
   id: string;
@@ -19,12 +19,15 @@ export interface BankSeatView {
   /** Chips on each place; null until they bet. */
   bets: number[] | null;
   won: number | null;
+  /** The dice are down, and they can still throw one again. */
+  looks: boolean;
   away: boolean;
   left: boolean;
 }
 
 export interface BankView {
-  phase: "between" | "bet";
+  /** `thrown`: the dice are down, but somebody can still throw one again. */
+  phase: "between" | "bet" | "thrown";
   /** Rounds so far. */
   games: number;
   step: number;
@@ -35,9 +38,9 @@ export interface BankView {
   dice: number[];
   /**
    * `most`: what the reader can bet now, or 0 when they don't have to. `cover`: what the bank
-   * can lose to them.
+   * can lose to them. `stands`: what they win or lose as the dice lie, while that can still change.
    */
-  me: { id: string; most: number; cover: number } | null;
+  me: { id: string; most: number; cover: number; stands: number | null } | null;
   canDeal: boolean;
   /** Nobody has the chips to hold the bank. */
   isShort: boolean;
@@ -48,6 +51,9 @@ export interface BankView {
 export interface BankReader {
   /** The chips the reader is putting down, by place. */
   picked: readonly number[];
+  mode?: TableMode;
+  /** To throw a die again with, or null when they can't. */
+  bend?: Bend | null;
   stakes: Stakes;
   rules: Rules;
 }
@@ -55,6 +61,7 @@ export interface BankReader {
 export interface BankPage {
   press(button: TableButton): void;
   pick(chips: number[]): void;
+  mode(mode: TableMode): void;
 }
 
 /** What sets one of these games apart on the screen. */
@@ -66,6 +73,8 @@ export interface BankWords {
   isDown: string;
   /** The most the bank could have to pay for these bets. */
   risk(bets: readonly number[]): number;
+  /** What a die shows, where one can be thrown again. */
+  die?(side: number): string;
 }
 
 /** What the reader bet last in each game, so that the same bet is one press away. */
@@ -79,10 +88,58 @@ const holdsBank = ({ me, bank }: BankView): boolean => me !== null && me.id === 
 /** The reader still has to bet. */
 export const isPlacing = ({ me }: BankView): boolean => (me?.most ?? 0) > 0;
 
+/** The reader can throw a die again now. */
+export const isLooking = (view: BankView, bend: Bend | null | undefined): boolean =>
+  Boolean(seatOf(view, view.me?.id)?.looks) && (bend?.left ?? 0) > 0;
+
+/** The dice are down, and the reader or somebody else can still throw one of them again. */
+function whileThrown(
+  view: BankView,
+  { mode, bend }: Pick<BankReader, "mode" | "bend">,
+  words: BankWords,
+): { say: string; buttons: TableButton[] } {
+  const { step } = view;
+  const { stands } = view.me!;
+  const lies = stands ? `You ${stands > 0 ? "win" : "lose"} ${Math.abs(stands)} like this.` : "";
+  if (!seatOf(view, view.me?.id)?.looks) {
+    const who = view.seats.filter(({ looks }) => looks).map(({ name }) => name);
+    const say = `${who.join(" and ")} can still throw a die again.`;
+    return { say: lies ? `${lies} ${say}` : say, buttons: [] };
+  }
+  const isDone = !isLooking(view, bend);
+  const stand: TableButton = {
+    id: "stand",
+    label: "Leave them",
+    main: isDone,
+    move: { do: "stand", step },
+  };
+  if (isDone) return { say: lies, buttons: [stand] };
+  const die = typeof mode === "object" ? (mode?.spot ?? null) : null;
+  if (die === null) {
+    return {
+      say: `${lies || "You come out even like this."} Tap a die to throw it again.`,
+      buttons: [stand],
+    };
+  }
+  return {
+    say: `${bend!.skill}: the new throw stays.`,
+    buttons: [
+      {
+        id: "bend-it",
+        label: `Throw the ${words.die!(view.dice[die]!)} again (${bend!.cost})`,
+        main: true,
+        path: "bend",
+        move: { do: "bend", step, die },
+      },
+      stand,
+    ],
+  };
+}
+
 /** What the reader can do now, and the line above the buttons. */
 export function bankChoices(
   view: BankView,
-  { picked, stakes, rules }: BankReader,
+  { picked, stakes, rules, mode, bend }: BankReader,
   words: BankWords,
   last: readonly number[] = [],
 ): { say: string; buttons: Array<TableButton & { chips?: readonly number[] }> } {
@@ -104,6 +161,7 @@ export function bankChoices(
       buttons: [{ id: "back", label: "I'm back", main: true, move: { do: "back" } }],
     };
   }
+  if (view.phase === "thrown" && mine.in) return whileThrown(view, { mode, bend }, words);
   const buy = {
     id: "buy",
     label: isCurrency ? `Get up to ${each} more from your bag` : `Get ${each} more`,
@@ -184,7 +242,9 @@ export function drawBank(
   );
   others.id = "others";
   const { title, isLoss } =
-    view.phase === "between" ? bankResult(view, words) : { title: "", isLoss: false };
+    view.phase === "between"
+      ? bankResult(view, words)
+      : { title: view.phase === "thrown" ? words.isDown : "", isLoss: false };
   const who =
     view.bank && (holdsBank(view) ? "You hold the bank" : `${view.bank.name} holds the bank`);
   const result = el("div", isLoss ? "low" : "", el("strong", "", title), who ?? "");
@@ -199,7 +259,7 @@ export function drawBank(
   const foot = el(
     "div",
     "",
-    ...(mine ? [drawMe(view, mine)] : []),
+    ...(mine ? [drawMe(view, mine, reader.bend)] : []),
     line,
     el(
       "div",
@@ -244,7 +304,7 @@ export function oneMore(
 export const othersOn = ({ seats, me }: BankView, spot: number): number =>
   sum(seats.filter(({ id }) => id !== me?.id).map(({ bets }) => bets?.[spot] ?? 0));
 
-function drawMe(view: BankView, seat: BankSeatView): HTMLElement {
+function drawMe(view: BankView, seat: BankSeatView, bend?: Bend | null): HTMLElement {
   const clock = el("span");
   clock.id = "clock";
   return el(
@@ -252,7 +312,8 @@ function drawMe(view: BankView, seat: BankSeatView): HTMLElement {
     "who",
     el("b", "", `${seat.name} (you)`),
     el("span", "chips", chipsLine(seat.chips)),
-    ...(isPlacing(view) ? [clock] : []),
+    ...(seat.looks && bend ? [el("span", "", `${bend.left} ${bend.of}`)] : []),
+    ...(isPlacing(view) || seat.looks ? [clock] : []),
   );
 }
 
@@ -267,6 +328,7 @@ function doing(view: BankView, seat: BankSeatView): string {
   if (isOver) return seat.computer ? "Computer" : "";
   if (!seat.in) return "Next round";
   if (seat.id === view.bank?.id) return "Holds the bank";
+  if (seat.looks) return "Looks at the dice";
   if (!seat.bets) return "Betting";
   return sum(seat.bets) ? `Bet ${sum(seat.bets)}` : "Sits out";
 }
@@ -285,7 +347,7 @@ function drawSeat(view: BankView, seat: BankSeatView): HTMLElement {
   );
 }
 
-export const bankClock = (view: BankView, seconds: number): void => {
+export const bankClock = (seconds: number): void => {
   const clock = document.getElementById("clock");
-  if (clock && isPlacing(view)) clock.textContent = `${seconds} seconds left`;
+  if (clock) clock.textContent = `${seconds} seconds left`;
 };

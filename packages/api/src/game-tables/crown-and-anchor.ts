@@ -32,6 +32,7 @@ export const crownAndAnchor = bankGame<AnchorView>(
         return sum + (hits > 0 ? chips * hits : -chips);
       }, 0),
     risk: anchorRisk,
+    die: { sides: SYMBOLS.length, name: symbolName },
   },
   "crown-and-anchor",
 );

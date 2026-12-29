@@ -163,3 +163,114 @@ describe("the crown and anchor screen", () => {
     expect(labels(on({}), on({ crown: MOST_BET + 1 }))).toEqual(["Sit this one out"]);
   });
 });
+
+describe("a skill that throws a die again at crown and anchor", () => {
+  const skill = { skill: "Quick Fingers", cost: "1 Luck", of: "Luck", left: 2 };
+  const bet = (t: AnchorState, id: string, bets: number[], canBend = true) =>
+    crownAndAnchor.act(t, id, { do: "bet", game: t.rounds, bets }, Infinity, Infinity, canBend);
+  const bend = (t: AnchorState, id: string, die: unknown, step = t.step) =>
+    crownAndAnchor.bend!(t, id, { do: "bend", step, die }, "Quick Fingers");
+  /** The dice are down, b can change one and c can't. */
+  function thrown(canBend = { b: true, c: false }): AnchorState {
+    const t = seated(["a", "b", "c"]);
+    act(t, "a", { do: "deal" });
+    bet(t, "b", on({ crown: 2 }), canBend.b);
+    // Nobody sees who has it before the throw.
+    expect(JSON.stringify(view(t, "c"))).not.toMatch(/canBend|"looks":true/);
+    bet(t, "c", on({ anchor: 1 }), canBend.c);
+    return t;
+  }
+
+  it("holds the bets until they used it or left the dice as they are", () => {
+    const t = thrown();
+    t.dice = [1, 1, 2];
+    expect(crownAndAnchor.turn(t)).toMatchObject({ waitingOn: ["b"], ms: 15_000 });
+    expect([t.phase, ...chips(t)]).toEqual(["thrown", 50, 50, 50]);
+    expect(crownAndAnchor.ended(t)).toBeNull();
+    expect([view(t, "a"), view(t, "b"), view(t, "c")].map(({ me }) => me!.stands)).toEqual([
+      0, -2, 2,
+    ]);
+    for (const [who, die] of [
+      ["a", 0],
+      ["c", 0],
+      ["b", 3],
+      ["b", undefined],
+      ["b", 0.5],
+    ] as const)
+      expect(() => bend(t, who, die)).toThrow();
+    expect(() => bend(t, "b", 0, t.step - 1)).toThrow("moved on");
+    const { step } = t;
+    bend(t, "b", 0);
+    expect(t.dice.slice(1)).toEqual([1, 2]);
+    expect(t.step).toBeGreaterThan(step);
+    expect(t.phase).toBe("between");
+    expect(chips(t).reduce((sum, one) => sum + one, 0)).toBe(150);
+    expect(t.seats[1]!.won).toBe(t.dice[0] === 0 ? 2 : -2);
+    expect(t.log.some(({ text }) => text.startsWith('calls "Quick Fingers" and throws'))).toBe(
+      true,
+    );
+    expect(() => bend(t, "b", 0)).toThrow("moved on");
+    expect(crownAndAnchor.ended(t)).toMatchObject({ round: 1 });
+  });
+
+  it("goes on when they leave the dice, are too slow or get up", () => {
+    const ways: Array<(t: AnchorState) => void> = [
+      (t) => act(t, "b", { do: "stand", step: t.step }),
+      (t) => crownAndAnchor.timeOut(t, "b"),
+      (t) => crownAndAnchor.leave(t, "b"),
+    ];
+    for (const way of ways) {
+      const t = thrown();
+      t.dice = [1, 1, 2];
+      way(t);
+      expect([t.phase, ...chips(t)]).toEqual(["between", 50, 48, 52]);
+      expect(t.seats[1]!.away).toBe(false);
+    }
+  });
+
+  it("counts what somebody who got up is about to lose, while another can still change it", () => {
+    const t = thrown({ b: true, c: true });
+    t.dice = [2, 3, 4];
+    crownAndAnchor.leave(t, "c");
+    crownAndAnchor.leave(t, "a");
+    expect(t.phase).toBe("thrown");
+    expect(crownAndAnchor.totals(t).map(({ balance }) => balance)).toEqual([3, 0, -1]);
+    act(t, "b", { do: "stand", step: t.step });
+    expect(chips(t)).toEqual([53, 48, 49]);
+  });
+
+  it("changes one die a throw when two people could", () => {
+    const t = thrown({ b: true, c: true });
+    const { step } = t;
+    bend(t, "c", 1);
+    expect(() => bend(t, "b", 1, step)).toThrow("moved on");
+  });
+
+  it("doesn't wait after a bet that was withdrawn, or without the skill", () => {
+    expect(thrown({ b: false, c: false }).phase).toBe("between");
+    const t = seated(["a", "b", "c"]);
+    act(t, "a", { do: "deal" });
+    bet(t, "b", on({ crown: 1 }));
+    crownAndAnchor.leave(t, "b");
+    bet(t, "c", on({ crown: 1 }), false);
+    expect(t.phase).toBe("between");
+  });
+
+  it("asks for the die on the screen, and tells the others what they wait for", () => {
+    const t = thrown();
+    t.dice = [1, 1, 2];
+    const shown = (id: string, more: Partial<BankReader> = {}) =>
+      bankChoices(view(t, id), { ...reader, bend: skill, ...more }, WORDS);
+    expect(shown("b").say).toBe("You lose 2 like this. Tap a die to throw it again.");
+    expect(shown("b", { mode: { spot: 2 } }).buttons[0]).toMatchObject({
+      label: "Throw the heart again (1 Luck)",
+      path: "bend",
+      move: { do: "bend", die: 2, step: t.step },
+    });
+    expect(shown("b", { bend: null }).buttons.map(({ id }) => id)).toEqual(["stand"]);
+    expect(shown("c")).toEqual({
+      say: "You win 2 like this. B can still throw a die again.",
+      buttons: [],
+    });
+  });
+});

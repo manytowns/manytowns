@@ -714,14 +714,14 @@ function drawGame(table: Table): [felt: HTMLElement, top: HTMLElement[], more: H
     return [felt, [], [...stands, drawWorth(), drawHow(twentyOneHow(rules, bend))]];
   }
   if (game.kind === "liars-dice") {
-    const felt = drawLiars(game, { picked, mode, stakes, rules }, note, page);
+    const felt = drawLiars(game, { picked, mode, bend, stakes, rules }, note, page);
     holdDeal(felt);
-    return [felt, [], [...stands, drawHow(liarsHow(rules, stakes))]];
+    return [felt, [], [...stands, drawHow(liarsHow(rules, stakes, bend))]];
   }
   if (game.kind === "crown-and-anchor") {
-    const felt = drawAnchor(game, { picked, stakes, rules }, note, page);
+    const felt = drawAnchor(game, { picked, mode, bend, stakes, rules }, note, page);
     holdDeal(felt);
-    return [felt, [], [...stands, drawHow(anchorHow(rules))]];
+    return [felt, [], [...stands, drawHow(anchorHow(rules, bend))]];
   }
   if (game.kind === "darts") {
     const felt = drawDarts(game, { mode, stakes, rules }, note, page);
@@ -1112,7 +1112,7 @@ function tick(): void {
   } else if (game.kind === "farkle") farkleClock(game, left);
   else if (game.kind === "twenty-one") twentyOneClock(game, left);
   else if (game.kind === "liars-dice") liarsClock(game, left);
-  else if (game.kind === "crown-and-anchor" || game.kind === "roulette") bankClock(game, left);
+  else if (game.kind === "crown-and-anchor" || game.kind === "roulette") bankClock(left);
   else if (game.kind === "darts") dartsClock(game, left);
   else if (game.kind === "arm-wrestling") return;
   else if (isPoints(game)) pointsClock(game, left);
@@ -1364,10 +1364,17 @@ async function startTable(): Promise<void> {
   } else await post("start", what);
 }
 
+const canBeBent = (game: GameView) =>
+  game.kind === "poker" ||
+  game.kind === "farkle" ||
+  game.kind === "twenty-one" ||
+  game.kind === "liars-dice" ||
+  game.kind === "crown-and-anchor";
+
 /** Once a game, for somebody who plays it: what they have to swap a card or throw a die again with. */
 async function askBend({ id, view: game }: Table): Promise<void> {
   // Only the games that have something to swap or throw again.
-  if (!["poker", "farkle", "twenty-one"].includes(game.kind) || game.kind === "board") return;
+  if (!canBeBent(game)) return;
   if (!game.me || (game.kind === "poker" && game.board)) return;
   const asked = `${id} ${game.kind === "poker" ? game.hands : game.games}`;
   if (bendFor === asked) return;
