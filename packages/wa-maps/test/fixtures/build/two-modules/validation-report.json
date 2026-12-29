@@ -2,8 +2,8 @@
   "schemaVersion": "validation-report@1",
   "status": "pass",
   "inputSnapshotHash": "8d7cba31f0859e981732151ad9b3aa7600f530057b3d01827da5157803310f80",
-  "contentHash": "e692df52b90fa1aef5d9657a114376cce75a2aa39a98209f159743b3cb2d9ae8",
-  "generatorVersion": "0.0.1+git.b991fc1dce4f",
+  "contentHash": "fe43a64c93f0e5f341a2a49581ecee099c9fda061e110943ebf5e7b7d02bd75f",
+  "generatorVersion": "0.0.1+git.e17be278dc43",
   "workAdventureVersion": "1.32.5",
   "summary": { "passed": 431, "failed": 0, "warnings": 0, "exemptedWarnings": 0 },
   "checks": [
@@ -36,7 +36,7 @@
       "message": "Artifact length and SHA-256 were computed from exact bytes",
       "evidence": {
         "role": "metadata",
-        "sha256": "f984de64f2a572c6ccadb59296a639ee37337be51a954504c67e529bbe9e9bdb",
+        "sha256": "b7b905472b06b9bb48bb9968f6099a57e7dcf65f5e5da5b3dbe4c2a3df917296",
         "byteLength": 62665
       },
       "exemptionId": null
@@ -53,7 +53,7 @@
       "message": "Artifact length and SHA-256 were computed from exact bytes",
       "evidence": {
         "role": "input-snapshot",
-        "sha256": "0f7760ff9683a9e4fbef73690a7519420a00b97318d6c39f20a2ffcbb534aa94",
+        "sha256": "5b460454efd2a73a1c2dcb0978b3284a4b6dd91d1a58dedaff92849c06c6e638",
         "byteLength": 15004
       },
       "exemptionId": null
