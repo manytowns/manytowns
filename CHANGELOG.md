@@ -70,7 +70,8 @@ What changed for people who play or run a game, newest first.
   "Letters, papers and keys" in `packages/theme/README.md`.
 - **A game's look reaches the game tables too, and the last few screens.** Its `theme.json` sets the colors of cards,
   dice, dominoes, boards, pieces, the wheel, what is chosen, and the paper that a hosted game hands out. Banners and the
-  signs over the lobby's doors follow its colors. See "The game tables" in `packages/theme/README.md`.
+  signs over the lobby's doors follow its colors, and the signs its font. In a light look, the cloths that staff choose
+  from are light too. See "The game tables" in `packages/theme/README.md`.
 - **Staff can publish all new props at once**, with one button on the staff page for props. Those that staff took back
   stay as they are.
 
@@ -80,8 +81,8 @@ What changed for people who play or run a game, newest first.
   `whisper` and `stack` to the line for `/chat/game-table`. Without them two wolves can't write to each other, and staff
   can't set the tarot cards.
   The database changes by itself (migration 0010). Build the maps again: open each one on the Maps page and press
-  "Build it again". Older maps still work, but don't say who plays at a table, and offer a closed table again only to
-  whoever steps away first.
+  "Build it again". Older maps still work, but don't say who plays at a table, offer a closed table again only to
+  whoever steps away first, and keep our amber on banners and "Go to your room".
 - Nothing else has to change. A game without a list of games gets tarot at every table. Without
   `purse.pay`, currency is moved by staff as before.
 - **For a game that keeps its own list of migrations:** 0010 adds `counted` and `moved` to `live_table_seats`, and the
@@ -92,8 +93,8 @@ What changed for people who play or run a game, newest first.
 - The page about Manytowns shows game night and tarot readings, with new pictures.
 - `WA.camera.set` with a part of the map goes there at once when `smooth` is `false`. It glided whatever a script said.
   A script that says nothing about it still gets the glide.
-- A game that has its own `card` colors sees them on the paper slips and tickets at the tables as well. One with a light
-  `felt` sets `tableShade`, the band behind a player's own cards, to a light color.
+- A game that has its own `card` colors sees them on the paper slips and tickets at the tables as well. A cloth, or
+  `tableShade`, the band behind a player's own cards, that the text can't be read on is made lighter or darker.
 
 ### Fixed
 
@@ -106,6 +107,7 @@ What changed for people who play or run a game, newest first.
 - A game table says so when the connection is lost, instead of standing still.
 - The game tables call local currency by the name your game gives it, also in the lines about stakes.
 - Computer players at the tables show as the dim shape of somebody instead of an empty space.
+- A page that opens over the game no longer has square corners in its round frame.
 - On a low screen, picking a game far down the list no longer moves the whole page out of sight.
 
 ## [0.1.14] - 2026-12-28

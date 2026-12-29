@@ -8,6 +8,7 @@
  */
 import type { FastifyInstance, FastifyReply, FastifyRequest } from "fastify";
 import type { Db } from "@manytowns/db";
+import { groundFor } from "../../../theme/src/readable.ts";
 import { STAKES_TEXT_MAX, type Stakes } from "../chat/rp-game-table.ts";
 import { gameKind, readSetup, seatsAt } from "../chat/rp-table-games.ts";
 import { MAX_WHISPER_BODY, type WhisperEscrowService } from "../chat/whisper-escrow.ts";
@@ -19,6 +20,7 @@ import { saveHouse, type TablePlace } from "../game-tables/house.ts";
 import { createLiveTables, type TablePlayer } from "../game-tables/live-tables.ts";
 import { TableError, type TableAction } from "../game-tables/table-game.ts";
 import { TABLE_LOOK } from "../table-look.ts";
+import { theme } from "../theme.ts";
 import { BAR_GAMES_CSS } from "./bar-games-css.ts";
 import { gameScreenHtml } from "./game-screen.ts";
 import { answerPreflight, forScript } from "./map-script.ts";
@@ -284,6 +286,10 @@ export function registerGameTableRoutes(
 const TABLE_BODY = `<header><h1 id="title">Game table</h1><span id="stakes"></span><button type="button" id="leave" hidden>Leave</button></header>
 <main id="game"></main>
 <div id="message" role="status"></div>`;
+
+const { colors } = theme.values("screens");
+/** A cloth that names, scores and hints can be read on, also in a light look. */
+const cloth = (color: string) => groundFor(color, [colors.ink!, colors.quiet!, colors.accent!]);
 
 const TABLE_CSS = `  body{display:flex;flex-direction:column}
   body:not([data-state=ok]) :is(header,#game){display:none}
@@ -724,12 +730,13 @@ const TABLE_CSS = `  body{display:flex;flex-direction:column}
   #secret form button{min-height:44px;padding:8px 16px;background:var(--panel-2);border:1px solid var(--line-2);border-radius:4px}
   #secret b{color:var(--amber);font-weight:400}
   #secret small{color:var(--dim)}
-  :root{--felt-usual:var(--felt)}
+  :root{--felt:${cloth(colors.felt!)};--felt-edge:${cloth(colors.feltEdge!)};--night:${cloth(colors.night!)};--night-edge:${cloth(colors.nightEdge!)};
+    --table-shade:${cloth(colors.tableShade!)};--felt-usual:var(--felt)}
   i[data-felt=plain]{--felt:var(--felt-usual)}
-  body[data-felt=red],[data-felt=red]{--felt:#682a25;--felt-edge:#3f1714}
-  body[data-felt=blue],[data-felt=blue]{--felt:#243e58;--felt-edge:#152636}
-  body[data-felt=brown],[data-felt=brown]{--felt:#4f3620;--felt-edge:#302010}
-  body[data-felt=black],[data-felt=black]{--felt:#33302f;--felt-edge:#171515}
+  body[data-felt=red],[data-felt=red]{--felt:${cloth("#682a25")};--felt-edge:${cloth("#3f1714")}}
+  body[data-felt=blue],[data-felt=blue]{--felt:${cloth("#243e58")};--felt-edge:${cloth("#152636")}}
+  body[data-felt=brown],[data-felt=brown]{--felt:${cloth("#4f3620")};--felt-edge:${cloth("#302010")}}
+  body[data-felt=black],[data-felt=black]{--felt:${cloth("#33302f")};--felt-edge:${cloth("#171515")}}
   .top .acts{min-height:0}
   .words{font:400 17px/1.4 var(--heading);padding-top:4px;overflow-wrap:anywhere}
   .due{padding:8px 12px;margin-top:10px;border:1px solid var(--amber);border-radius:4px;background:var(--panel-2)}
