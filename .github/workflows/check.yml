@@ -1,8 +1,10 @@
 name: Check
 
-# Pull requests only: what reaches main has been through here already.
+# Pull requests, and a weekly version just before it is published. What else reaches main has been
+# through here already.
 on:
   pull_request:
+  workflow_call:
 
 permissions:
   contents: read
