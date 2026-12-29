@@ -8,7 +8,9 @@ import {
   GESTURES,
   hasWheels,
   headAt,
+  headOver,
   MOVES,
+  sizeOf,
 } from "../../packages/api/src/chat/rp-moves.ts";
 import { EMOTES } from "../src/world/emotes.ts";
 
@@ -54,4 +56,25 @@ test("a face stays on somebody of another build", () => {
   assert.deepEqual(headAt("sit", 0, 1, false, -5), [0, 3]);
   assert.deepEqual(headAt(null, 0, 1, true, -5), [-3, -5]);
   assert.deepEqual(headAt("sit", 0, 1, true, -5), [-3, -5]);
+});
+
+test("the address of their picture says how large somebody is", () => {
+  const large = "/avatars/char-1.png?r=a&build=0.0&size=120.150&head=90";
+  assert.deepEqual(sizeOf(large), { width: 1.2, height: 1.5 });
+  assert.deepEqual(sizeOf("/avatars/char-1.png?r=a&build=0.0"), { width: 1, height: 1 });
+  assert.deepEqual(sizeOf(null), { width: 1, height: 1 });
+});
+
+test("a name goes right over the head, however high that is", () => {
+  const of = (rest: string) => `/avatars/char-1.png?r=a${rest}`;
+  assert.equal(headOver(of("")), 0);
+  assert.equal(headOver(of(""), true), 0);
+  assert.equal(headOver(of("&build=4.4")), 8);
+  // Long legs make nobody higher on a chair, or in a wheelchair.
+  assert.equal(headOver(of("&build=4.4"), true), 4);
+  assert.equal(headOver(of("&wheels=1&build=4.4")), 4);
+  assert.equal(headOver(of("&build=0.0&head=75")), -5);
+  // 51 pixels to the top of the head, of which 18 are under the seat.
+  assert.equal(headOver(of("&build=0.0&size=100.200")), 51);
+  assert.equal(headOver(of("&build=0.0&size=100.200"), true), 33);
 });

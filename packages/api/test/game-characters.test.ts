@@ -146,6 +146,18 @@ describe("the list", () => {
     });
     expect(figureMarks({ layers: { build: { stem: "gone", color: "" } } })).toEqual({});
   });
+
+  it("tells the game how large somebody of a build is", () => {
+    const usual = { legs: 0, trunk: 0, arms: 0 };
+    const builds = {
+      mytown_giant: { ...usual, width: 130, height: 140, head: 85 },
+      mytown_wide: { ...usual, width: 110 },
+    };
+    useGameCharacters({ ...parts, builds });
+    const marks = (stem: string) => figureMarks({ layers: { build: { stem, color: "" } } });
+    expect(marks("mytown_giant")).toEqual({ build: "0.0", size: "130.140", head: "85" });
+    expect(marks("mytown_wide")).toEqual({ build: "0.0", size: "110.100" });
+  });
 });
 
 describe("what fits whom", () => {

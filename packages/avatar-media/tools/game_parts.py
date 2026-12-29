@@ -26,7 +26,13 @@ LIGHT_SHADES = ("#271920", "#99423c", "#cc8665", "#e4a47c", "#f9d5ba", "#faece7"
 # columns at the arms when they are seen from the front or the back.
 LEG_ROW, TRUNK_ROW, ARM_COLUMNS = 50, 41, (27, 36)
 BUILD_LIMITS = {"legs": (-7, 4), "trunk": (-4, 4), "arms": (0, 5)}
+# Percent. The width and height are for whoever shows the figure: a sheet has no room for somebody
+# larger. The head is drawn in its size here.
+SIZE_LIMITS = {"width": (60, 150), "height": (60, 150), "head": (75, 120)}
+USUAL_SIZE = 100
 FLOOR, HIPS, NECK = 62, 46, 34
+# Where the head meets the neck when they stand. It stays there whatever size the head has.
+CHIN = (32, 33)
 UP, DOWN = 0, 2
 
 # The library's kinds that sit on the head: they go up and down with it, and never get wider.
@@ -144,6 +150,19 @@ def build_of(app: dict) -> dict | None:
     return None
 
 
+def size_of(app: dict) -> tuple[float, float]:
+    """How wide and how tall they are shown: 1 is as they are drawn."""
+    build = build_of(app) or {}
+    return build.get("width", USUAL_SIZE) / 100, build.get("height", USUAL_SIZE) / 100
+
+
+def largest() -> float:
+    """How much wider or taller than anybody somebody of the game's can be, at most."""
+    builds = catalog()["builds"].values()
+    sizes = [build.get(way, USUAL_SIZE) for build in builds for way in ("width", "height")]
+    return max([USUAL_SIZE, *sizes]) / 100
+
+
 def _toward_zero(value: float) -> int:
     return -round(-value) if value < 0 else round(value)
 
@@ -172,11 +191,24 @@ def _from_lines(frame: Image.Image, lines: list[int], is_rows: bool) -> Image.Im
     return out
 
 
+def _head_in_size(frame: Image.Image, percent: int, right: int, down: int) -> Image.Image:
+    """What is on the head, larger or smaller. `right` and `down` are where the head is."""
+    side = round(FRAME * percent / 100)
+    chin = (CHIN[0] + right, CHIN[1] + down)
+    out = Image.new("RGBA", frame.size, (0, 0, 0, 0))
+    out.paste(
+        frame.resize((side, side), Image.NEAREST),
+        tuple(round(at - at * side / FRAME) for at in chin),
+    )
+    return out
+
+
 def _shaped(
-    frame: Image.Image, build: dict, row: int, drop: int, sits: bool, is_on_head: bool
+    frame: Image.Image, build: dict, row: int, shift: tuple[int, int], sits: bool, is_on_head: bool
 ) -> Image.Image:
-    """One frame. `drop` is how much lower the head is than when they stand: somebody who falls or
-    bends has less of a trunk and legs to change."""
+    """One frame. `shift` is how far the head is from where it is when they stand: somebody who falls
+    or bends has less of a trunk and legs to change."""
+    right, drop = shift
     lower = max(0, drop)
     # On a chair or on the ground their legs reach the same place, however long they are.
     legs = 0 if sits else _toward_zero(build["legs"] * max(0, FLOOR - HIPS - lower) / (FLOOR - HIPS))
@@ -184,6 +216,9 @@ def _shaped(
     if not sits:
         trunk = _toward_zero(trunk * max(0, FLOOR - NECK - lower) / (FLOOR - NECK))
     if is_on_head:
+        percent = build.get("head", USUAL_SIZE)
+        if percent != USUAL_SIZE:
+            frame = _head_in_size(frame, percent, right, drop)
         out = Image.new("RGBA", frame.size, (0, 0, 0, 0))
         out.paste(frame, (0, -legs - trunk))
         return out
@@ -230,9 +265,9 @@ def shaped(
             left, top = column * FRAME, row * FRAME
             frame = sheet.crop((left, top, left + FRAME, top + FRAME))
             # A step is too small a move to cut elsewhere for.
-            drop = 0 if animation == "walk" else shifts[row][column][1]
+            shift = (0, 0) if animation == "walk" else shifts[row][column]
             out.paste(
-                _shaped(frame, build, faces, drop, animation == "sit", is_on_head), (left, top)
+                _shaped(frame, build, faces, shift, animation == "sit", is_on_head), (left, top)
             )
     return out
 

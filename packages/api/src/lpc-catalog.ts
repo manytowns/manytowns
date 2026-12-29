@@ -66,6 +66,10 @@ export interface CharacterBuild {
   legs: number;
   trunk: number;
   arms: number;
+  /** Percent of what anybody has. Missing: 100. */
+  width?: number;
+  height?: number;
+  head?: number;
 }
 
 const library: Catalog = JSON.parse(
