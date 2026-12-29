@@ -6950,6 +6950,310 @@
       "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
       "updatedAt": "2026-12-29T02:58:55+00:00"
     },
+    "AUTHORED_FARMS_GOAT_R00C00_001": {
+      "source": "authored-farms-goat",
+      "sourceSha256": "84430c95f6c66af88bd98ac7b65c62fdfd8472f5e6b274f38fb02ce3f43bb95f",
+      "candidateSha256": "c3290360a19fda65ef344e99ffdb703cb56334855663c15427fd51e64222570e",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "GOAT_BACK",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "settlement-decor"
+      ],
+      "zoneTags": [
+        "exterior",
+        "settlement"
+      ],
+      "terrainTags": [
+        "floor",
+        "soil"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 1,
+        "rows": 1
+      },
+      "selectionSha256": "d7aae1e953e01a528593550c2661850af19b8521b55950e50a631d71d5b597d0",
+      "approvalConfigSha256": "2e4714e9161cdc45fac7e197edcb7e5a96f97da4355ade69b50899f68a1bec8a",
+      "approvalReference": "farms-goats-2026-12-29",
+      "approvalReviewedAt": "2026-12-29T15:18:30+00:00",
+      "updatedAt": "2026-12-29T15:18:30+00:00"
+    },
+    "AUTHORED_FARMS_GOAT_R00C01_002": {
+      "source": "authored-farms-goat",
+      "sourceSha256": "84430c95f6c66af88bd98ac7b65c62fdfd8472f5e6b274f38fb02ce3f43bb95f",
+      "candidateSha256": "0f2a097839d94e9532f8613814782336a2b5c6a00ddf5ed1cf0af7283894f094",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "GOAT_FRONT",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "settlement-decor"
+      ],
+      "zoneTags": [
+        "exterior",
+        "settlement"
+      ],
+      "terrainTags": [
+        "floor",
+        "soil"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 1,
+        "rows": 1
+      },
+      "selectionSha256": "4fe1726696578e91e8049c7dff526a491ac59a2402b5f7a09b81b016b0659487",
+      "approvalConfigSha256": "40e863276d2a5abb8ccca5cee4006c40afc19f9fdf512697d6b52afbe8a596cd",
+      "approvalReference": "farms-goats-2026-12-29",
+      "approvalReviewedAt": "2026-12-29T15:18:30+00:00",
+      "updatedAt": "2026-12-29T15:18:30+00:00"
+    },
+    "AUTHORED_FARMS_GOAT_R00C02_003": {
+      "source": "authored-farms-goat",
+      "sourceSha256": "84430c95f6c66af88bd98ac7b65c62fdfd8472f5e6b274f38fb02ce3f43bb95f",
+      "candidateSha256": "a96d508667609f748831402b0baf0ecc475d6d18cc49aacfa59b30be80345085",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "GOAT_GRAZING_LEFT_A",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "settlement-decor"
+      ],
+      "zoneTags": [
+        "exterior",
+        "settlement"
+      ],
+      "terrainTags": [
+        "floor",
+        "soil"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 2,
+        "rows": 1
+      },
+      "selectionSha256": "e677175a330d389830c174cb74196d7e5c2d57d6b219020399c7894a23a39bb6",
+      "approvalConfigSha256": "314f63c0abf2a32fa4ba3311f16bc3a971a3bad9d0b689c9497ed00ce8195ee1",
+      "approvalReference": "farms-goats-2026-12-29",
+      "approvalReviewedAt": "2026-12-29T15:18:30+00:00",
+      "updatedAt": "2026-12-29T15:18:30+00:00"
+    },
+    "AUTHORED_FARMS_GOAT_R00C04_004": {
+      "source": "authored-farms-goat",
+      "sourceSha256": "84430c95f6c66af88bd98ac7b65c62fdfd8472f5e6b274f38fb02ce3f43bb95f",
+      "candidateSha256": "a80b3e118e77febfb66166b118c87208456ebe1200f2496041e2c372e922d179",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "GOAT_GRAZING_LEFT_B",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "settlement-decor"
+      ],
+      "zoneTags": [
+        "exterior",
+        "settlement"
+      ],
+      "terrainTags": [
+        "floor",
+        "soil"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 2,
+        "rows": 1
+      },
+      "selectionSha256": "1c3a012466ea04797021fb74fb8cc11c8482b0508785591730e028aba109356b",
+      "approvalConfigSha256": "2d466ae4ee898314b338523b4b436490ee3af5033c57061c25066de77c0bd8bc",
+      "approvalReference": "farms-goats-2026-12-29",
+      "approvalReviewedAt": "2026-12-29T15:18:30+00:00",
+      "updatedAt": "2026-12-29T15:18:30+00:00"
+    },
+    "AUTHORED_FARMS_GOAT_R00C06_005": {
+      "source": "authored-farms-goat",
+      "sourceSha256": "84430c95f6c66af88bd98ac7b65c62fdfd8472f5e6b274f38fb02ce3f43bb95f",
+      "candidateSha256": "abbf00d28aecf04a660f616608f7585f313c61cf4ef103c876372a6b0189594f",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "GOAT_GRAZING_RIGHT_A",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "settlement-decor"
+      ],
+      "zoneTags": [
+        "exterior",
+        "settlement"
+      ],
+      "terrainTags": [
+        "floor",
+        "soil"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 2,
+        "rows": 1
+      },
+      "selectionSha256": "2f8660f445f4845bee5588445e59a09e5c94f9c92507594ae6fb817e7ce69b5f",
+      "approvalConfigSha256": "2d0f58701f2e965d75c3d6a2dacd04e42d2b651dd8fef84f213a3bc7379c9202",
+      "approvalReference": "farms-goats-2026-12-29",
+      "approvalReviewedAt": "2026-12-29T15:18:30+00:00",
+      "updatedAt": "2026-12-29T15:18:30+00:00"
+    },
+    "AUTHORED_FARMS_GOAT_R00C08_006": {
+      "source": "authored-farms-goat",
+      "sourceSha256": "84430c95f6c66af88bd98ac7b65c62fdfd8472f5e6b274f38fb02ce3f43bb95f",
+      "candidateSha256": "9fd5d86286ccccba418c5b38ed48acba18f41bc94f6d4a17f385c0d82ece7562",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "GOAT_GRAZING_RIGHT_B",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "settlement-decor"
+      ],
+      "zoneTags": [
+        "exterior",
+        "settlement"
+      ],
+      "terrainTags": [
+        "floor",
+        "soil"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 2,
+        "rows": 1
+      },
+      "selectionSha256": "49cc12ce9b37f708aa448f989fa8981be5e00794ad24f48121b4e0a55888e916",
+      "approvalConfigSha256": "0cc956f2455c85bb9b2e537b81d70438882b9c4c8ba557c88498c17e7368f92d",
+      "approvalReference": "farms-goats-2026-12-29",
+      "approvalReviewedAt": "2026-12-29T15:18:30+00:00",
+      "updatedAt": "2026-12-29T15:18:30+00:00"
+    },
+    "AUTHORED_FARMS_GOAT_R00C10_007": {
+      "source": "authored-farms-goat",
+      "sourceSha256": "84430c95f6c66af88bd98ac7b65c62fdfd8472f5e6b274f38fb02ce3f43bb95f",
+      "candidateSha256": "ddb46cb1b71ce965dc9b17c3532af2b028668f40895f251ba5e3fa536358b7b6",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "GOAT_LEFT",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "settlement-decor"
+      ],
+      "zoneTags": [
+        "exterior",
+        "settlement"
+      ],
+      "terrainTags": [
+        "floor",
+        "soil"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 2,
+        "rows": 1
+      },
+      "selectionSha256": "fcb75ae3f55b7b679ed94dcde2c63f81a875e8eb901458dcfce1255273a75a5a",
+      "approvalConfigSha256": "39436be5a7b9b73895bd5c3949d2774a024457d965266c6d3d7c386934d7de0f",
+      "approvalReference": "farms-goats-2026-12-29",
+      "approvalReviewedAt": "2026-12-29T15:18:30+00:00",
+      "updatedAt": "2026-12-29T15:18:30+00:00"
+    },
+    "AUTHORED_FARMS_GOAT_R00C12_008": {
+      "source": "authored-farms-goat",
+      "sourceSha256": "84430c95f6c66af88bd98ac7b65c62fdfd8472f5e6b274f38fb02ce3f43bb95f",
+      "candidateSha256": "eefc823b8bbd4e022ffdfc5135bf3e957146cdd0116759871e753e36819ec474",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "GOAT_RIGHT",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "settlement-decor"
+      ],
+      "zoneTags": [
+        "exterior",
+        "settlement"
+      ],
+      "terrainTags": [
+        "floor",
+        "soil"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 2,
+        "rows": 1
+      },
+      "selectionSha256": "5025e248da8532ab773d3eb88a60536bb92f7e7448252e5864972f950f63ebad",
+      "approvalConfigSha256": "b65eac131c5cdec5480c7023d120a38f86e3566caebc53de3ea44ea228f103a0",
+      "approvalReference": "farms-goats-2026-12-29",
+      "approvalReviewedAt": "2026-12-29T15:18:30+00:00",
+      "updatedAt": "2026-12-29T15:18:30+00:00"
+    },
     "AUTHORED_FARMS_ORCHARD_R00C00_001": {
       "source": "authored-farms-orchard",
       "sourceSha256": "e3ce962d7d9022d7a46ea5760bb7782e71d5ee056276029ef9008f1de2940628",

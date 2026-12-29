@@ -194,6 +194,33 @@
       "creditsFile": "CREDITS.txt"
     },
     {
+      "folder": "lpc-goat",
+      "title": "[LPC] Goat",
+      "vendor": "bluecarrot16",
+      "originUrls": [
+        "https://opengameart.org/content/lpc-goat"
+      ],
+      "license": [
+        "CC-BY-3.0"
+      ],
+      "electedLicense": "CC-BY-3.0",
+      "licenseEvidence": "CREDITS.txt",
+      "shippable": true,
+      "committable": true,
+      "camera": "lpc",
+      "categories": [
+        "props"
+      ],
+      "wang": "none",
+      "status": "active-lpc",
+      "utilized": true,
+      "authors": [
+        "bluecarrot16",
+        "Daniel Eddeland (daneeklu)"
+      ],
+      "creditsFile": "CREDITS.txt"
+    },
+    {
       "folder": "lpc-ram",
       "title": "LPC style ram (male sheep)",
       "vendor": "Evert",

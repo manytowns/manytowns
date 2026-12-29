@@ -2,8 +2,8 @@
   "schemaVersion": "asset-manifest@1",
   "assetType": "world_prop",
   "collectionName": "World Props",
-  "itemCount": 228,
-  "sourceDigest": "8ca3f006ebcc6e68ad728339bbfb105bbdd23dcda164805431977895b2536630",
+  "itemCount": 236,
+  "sourceDigest": "7f34ee4dc21576ebf1206cd3d772da149b4b1a47e6dd5eb376c33240128fcc57",
   "items": [
     {
       "manifestKey": "mt:authored-farms-crops:ACORN_SQUASH_CROP",
@@ -8311,6 +8311,354 @@
       "electedLicense": "CC-BY-SA-3.0",
       "licenseShareAlike": true,
       "sourceDigest": "d99100e0821be889b9ba75b29da9abdbc91e27a2c2c3ce55bdfcdc23b2a11f36"
+    },
+    {
+      "manifestKey": "mt:authored-farms-goat:GOAT_BACK",
+      "prefabName": "GOAT_BACK",
+      "namespace": "authored-farms-goat",
+      "displayName": "Goat Back",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-farms-goat/GOAT_BACK.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/farms/assets/lpc-goat/prefabs-authored-farms-goat.png",
+        "packName": "props-authored-farms-goat",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 2
+      },
+      "geometry": {
+        "x": 12,
+        "y": 0,
+        "width": 1,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "CC-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "a04e353a4b64fa177a1ab989c848fb9559591899beba9326763f60023c69c82b"
+    },
+    {
+      "manifestKey": "mt:authored-farms-goat:GOAT_FRONT",
+      "prefabName": "GOAT_FRONT",
+      "namespace": "authored-farms-goat",
+      "displayName": "Goat Front",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-farms-goat/GOAT_FRONT.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/farms/assets/lpc-goat/prefabs-authored-farms-goat.png",
+        "packName": "props-authored-farms-goat",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 2
+      },
+      "geometry": {
+        "x": 13,
+        "y": 0,
+        "width": 1,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "CC-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "4ed065ab129ccfc0a3f06f07fa339a9b6883939765cb9f375a12a2773b26baf5"
+    },
+    {
+      "manifestKey": "mt:authored-farms-goat:GOAT_GRAZING_LEFT_A",
+      "prefabName": "GOAT_GRAZING_LEFT_A",
+      "namespace": "authored-farms-goat",
+      "displayName": "Goat Grazing Left A",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-farms-goat/GOAT_GRAZING_LEFT_A.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/farms/assets/lpc-goat/prefabs-authored-farms-goat.png",
+        "packName": "props-authored-farms-goat",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 2
+      },
+      "geometry": {
+        "x": 0,
+        "y": 0,
+        "width": 2,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 2
+        }
+      },
+      "collisionGrid": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "electedLicense": "CC-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "10c52381a9daebf67b49f9173001eefee7d32c1edfb48a4c16185c9a67ac9b7b"
+    },
+    {
+      "manifestKey": "mt:authored-farms-goat:GOAT_GRAZING_LEFT_B",
+      "prefabName": "GOAT_GRAZING_LEFT_B",
+      "namespace": "authored-farms-goat",
+      "displayName": "Goat Grazing Left B",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-farms-goat/GOAT_GRAZING_LEFT_B.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/farms/assets/lpc-goat/prefabs-authored-farms-goat.png",
+        "packName": "props-authored-farms-goat",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 2
+      },
+      "geometry": {
+        "x": 2,
+        "y": 0,
+        "width": 2,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 2
+        }
+      },
+      "collisionGrid": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "electedLicense": "CC-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "fcaf8a1971434f6040b45eba15037d2d5e2c05035a674c7b366cab6ae78c40bd"
+    },
+    {
+      "manifestKey": "mt:authored-farms-goat:GOAT_GRAZING_RIGHT_A",
+      "prefabName": "GOAT_GRAZING_RIGHT_A",
+      "namespace": "authored-farms-goat",
+      "displayName": "Goat Grazing Right A",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-farms-goat/GOAT_GRAZING_RIGHT_A.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/farms/assets/lpc-goat/prefabs-authored-farms-goat.png",
+        "packName": "props-authored-farms-goat",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 2
+      },
+      "geometry": {
+        "x": 4,
+        "y": 0,
+        "width": 2,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 2
+        }
+      },
+      "collisionGrid": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "electedLicense": "CC-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "b12eed493744ea5d6e49994768ea9aef25bcc7bb83c2cb0848c491388d53462b"
+    },
+    {
+      "manifestKey": "mt:authored-farms-goat:GOAT_GRAZING_RIGHT_B",
+      "prefabName": "GOAT_GRAZING_RIGHT_B",
+      "namespace": "authored-farms-goat",
+      "displayName": "Goat Grazing Right B",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-farms-goat/GOAT_GRAZING_RIGHT_B.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/farms/assets/lpc-goat/prefabs-authored-farms-goat.png",
+        "packName": "props-authored-farms-goat",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 2
+      },
+      "geometry": {
+        "x": 6,
+        "y": 0,
+        "width": 2,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 2
+        }
+      },
+      "collisionGrid": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "electedLicense": "CC-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "c62c89b459c4d4fc14d5fdbfbf0237edcea7d098fc7dc83dd885cd6eb3e471f4"
+    },
+    {
+      "manifestKey": "mt:authored-farms-goat:GOAT_LEFT",
+      "prefabName": "GOAT_LEFT",
+      "namespace": "authored-farms-goat",
+      "displayName": "Goat Left",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-farms-goat/GOAT_LEFT.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/farms/assets/lpc-goat/prefabs-authored-farms-goat.png",
+        "packName": "props-authored-farms-goat",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 2
+      },
+      "geometry": {
+        "x": 8,
+        "y": 0,
+        "width": 2,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 2
+        }
+      },
+      "collisionGrid": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "electedLicense": "CC-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "c87f03f043d8c1e6bf103b3bc85c4d7bc0db8e72f91b1f0be1c316c6f44eff0b"
+    },
+    {
+      "manifestKey": "mt:authored-farms-goat:GOAT_RIGHT",
+      "prefabName": "GOAT_RIGHT",
+      "namespace": "authored-farms-goat",
+      "displayName": "Goat Right",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-farms-goat/GOAT_RIGHT.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/farms/assets/lpc-goat/prefabs-authored-farms-goat.png",
+        "packName": "props-authored-farms-goat",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 2
+      },
+      "geometry": {
+        "x": 10,
+        "y": 0,
+        "width": 2,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 2
+        }
+      },
+      "collisionGrid": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "electedLicense": "CC-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "577004dca9e542f64ab954ba7032ca697ebcae331c9e9eabb8b9aaa89dbc180d"
     },
     {
       "manifestKey": "mt:authored-farms-orchard:APRICOT_TREE",

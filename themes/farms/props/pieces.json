@@ -81,6 +81,20 @@
     },
     {
       "frames": [
+        "GOAT_GRAZING_LEFT_A",
+        "GOAT_GRAZING_LEFT_B"
+      ],
+      "duration": 600
+    },
+    {
+      "frames": [
+        "GOAT_GRAZING_RIGHT_A",
+        "GOAT_GRAZING_RIGHT_B"
+      ],
+      "duration": 600
+    },
+    {
+      "frames": [
         "PIG_GRAZING_LEFT_A",
         "PIG_GRAZING_LEFT_B"
       ],

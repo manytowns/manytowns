@@ -14,7 +14,7 @@
     {
       "id": "mt-animals",
       "label": "Farm Animals",
-      "description": "Cows, sheep, a ram, llamas, pigs, chickens and wild boar, standing or with their heads down."
+      "description": "Cows, sheep, a ram, goats, llamas, pigs, chickens and wild boar, standing or with their heads down."
     }
   ],
   "sources": [
@@ -6790,6 +6790,276 @@
             0,
             64,
             32
+          ],
+          "class": "prop",
+          "category": "mt-animals",
+          "tags": [
+            "farms"
+          ],
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 2,
+            "rows": 1
+          }
+        }
+      }
+    },
+    {
+      "key": "authored-farms-goat",
+      "title": "[LPC] Goat",
+      "path": "themes/farms/assets/lpc-goat/pieces.png",
+      "keepFrame": true,
+      "promotion": {
+        "folder": "lpc-goat",
+        "packName": "props-authored-farms-goat",
+        "retone": "oklab",
+        "copyright": "[LPC] Goat - bluecarrot16 et al. (CC-BY-3.0; CREDITS.txt ships)"
+      },
+      "prefabs": {
+        "GOAT_BACK": {
+          "rect": [
+            0,
+            0,
+            32,
+            64
+          ],
+          "class": "prop",
+          "category": "mt-animals",
+          "tags": [
+            "farms"
+          ],
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          }
+        },
+        "GOAT_FRONT": {
+          "rect": [
+            32,
+            0,
+            32,
+            64
+          ],
+          "class": "prop",
+          "category": "mt-animals",
+          "tags": [
+            "farms"
+          ],
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          }
+        },
+        "GOAT_GRAZING_LEFT_A": {
+          "rect": [
+            64,
+            0,
+            64,
+            64
+          ],
+          "class": "prop",
+          "category": "mt-animals",
+          "tags": [
+            "farms"
+          ],
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 2,
+            "rows": 1
+          }
+        },
+        "GOAT_GRAZING_LEFT_B": {
+          "rect": [
+            128,
+            0,
+            64,
+            64
+          ],
+          "class": "prop",
+          "category": "mt-animals",
+          "tags": [
+            "farms"
+          ],
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 2,
+            "rows": 1
+          }
+        },
+        "GOAT_GRAZING_RIGHT_A": {
+          "rect": [
+            192,
+            0,
+            64,
+            64
+          ],
+          "class": "prop",
+          "category": "mt-animals",
+          "tags": [
+            "farms"
+          ],
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 2,
+            "rows": 1
+          }
+        },
+        "GOAT_GRAZING_RIGHT_B": {
+          "rect": [
+            256,
+            0,
+            64,
+            64
+          ],
+          "class": "prop",
+          "category": "mt-animals",
+          "tags": [
+            "farms"
+          ],
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 2,
+            "rows": 1
+          }
+        },
+        "GOAT_LEFT": {
+          "rect": [
+            320,
+            0,
+            64,
+            64
+          ],
+          "class": "prop",
+          "category": "mt-animals",
+          "tags": [
+            "farms"
+          ],
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 2,
+            "rows": 1
+          }
+        },
+        "GOAT_RIGHT": {
+          "rect": [
+            384,
+            0,
+            64,
+            64
           ],
           "class": "prop",
           "category": "mt-animals",

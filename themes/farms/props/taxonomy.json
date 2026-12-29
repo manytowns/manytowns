@@ -1,9 +1,9 @@
 {
   "schemaVersion": "prop-presentation-taxonomy@1",
   "taxonomyRevision": 3,
-  "manifestSourceDigest": "8ca3f006ebcc6e68ad728339bbfb105bbdd23dcda164805431977895b2536630",
-  "classificationInputDigest": "9c864dfe1346a03dcfc57e7521f10a14971b4e0c93f4337275831a4632c9b353",
-  "itemCount": 228,
+  "manifestSourceDigest": "7f34ee4dc21576ebf1206cd3d772da149b4b1a47e6dd5eb376c33240128fcc57",
+  "classificationInputDigest": "269d9613893356ed36a801ef2b626e29ce3a64ffd941989c5fc67b1cf5fac18f",
+  "itemCount": 236,
   "categories": [
     {
       "id": "mt-building",
@@ -117,7 +117,7 @@
       "id": "mt-animals",
       "label": "Farm Animals",
       "order": 19,
-      "description": "Cows, sheep, a ram, llamas, pigs, chickens and wild boar, standing or with their heads down."
+      "description": "Cows, sheep, a ram, goats, llamas, pigs, chickens and wild boar, standing or with their heads down."
     }
   ],
   "items": [
@@ -2042,6 +2042,86 @@
       "ruleId": "game"
     },
     {
+      "manifestKey": "mt:authored-farms-goat:GOAT_BACK",
+      "sourceDigest": "a04e353a4b64fa177a1ab989c848fb9559591899beba9326763f60023c69c82b",
+      "semanticInputDigest": "112cbb572eaea5a0d352c77d776cf088014025925dca57f7105e662c74b2f97d",
+      "presentationCategory": "mt-animals",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-goat:GOAT_FRONT",
+      "sourceDigest": "4ed065ab129ccfc0a3f06f07fa339a9b6883939765cb9f375a12a2773b26baf5",
+      "semanticInputDigest": "10c6f537d6a88f3ed6d9aefc37b56af72777003446decd1365a3c05170cdc479",
+      "presentationCategory": "mt-animals",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-goat:GOAT_GRAZING_LEFT_A",
+      "sourceDigest": "10c52381a9daebf67b49f9173001eefee7d32c1edfb48a4c16185c9a67ac9b7b",
+      "semanticInputDigest": "e57e9aa0779f8fec40a069bd1cdf4bda6a52afcf23c86730e393552573ae1678",
+      "presentationCategory": "mt-animals",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-goat:GOAT_GRAZING_LEFT_B",
+      "sourceDigest": "fcaf8a1971434f6040b45eba15037d2d5e2c05035a674c7b366cab6ae78c40bd",
+      "semanticInputDigest": "63b9cf152bc9e12606003c8e29ab7cbb7509d2d5552dc5db5039ceefb2d80a54",
+      "presentationCategory": "mt-animals",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-goat:GOAT_GRAZING_RIGHT_A",
+      "sourceDigest": "b12eed493744ea5d6e49994768ea9aef25bcc7bb83c2cb0848c491388d53462b",
+      "semanticInputDigest": "53d4de036ac2e9ebd869fccfa8e1af5eb7fb8a52a9450175f17f2a8acc52b7e8",
+      "presentationCategory": "mt-animals",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-goat:GOAT_GRAZING_RIGHT_B",
+      "sourceDigest": "c62c89b459c4d4fc14d5fdbfbf0237edcea7d098fc7dc83dd885cd6eb3e471f4",
+      "semanticInputDigest": "f543669189b24a7b9db6877184fbc3bb3ddac1e1aa51be2f34314caaeeaae9b5",
+      "presentationCategory": "mt-animals",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-goat:GOAT_LEFT",
+      "sourceDigest": "c87f03f043d8c1e6bf103b3bc85c4d7bc0db8e72f91b1f0be1c316c6f44eff0b",
+      "semanticInputDigest": "94f0e82752e1f0d1fa33c0177fdb471a9d7357befbbe033960eb55ca7ae96077",
+      "presentationCategory": "mt-animals",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-farms-goat:GOAT_RIGHT",
+      "sourceDigest": "577004dca9e542f64ab954ba7032ca697ebcae331c9e9eabb8b9aaa89dbc180d",
+      "semanticInputDigest": "a0145f995a62e6879219655866f642cacb68c75a7b01ad44f4ad694a2ea8fba5",
+      "presentationCategory": "mt-animals",
+      "tags": [
+        "farms"
+      ],
+      "ruleId": "game"
+    },
+    {
       "manifestKey": "mt:authored-farms-orchard:APRICOT_TREE",
       "sourceDigest": "85ac27eea1caea66f910d26b0b4681514a416c550f8ba5c2562c563579bb537d",
       "semanticInputDigest": "55451bccf64dd5bc7ed54c286bf8bc004fc8a06a860ff3e893986913b2f16344",
@@ -2402,5 +2482,5 @@
       "ruleId": "game"
     }
   ],
-  "assignmentDigest": "6919ceb593fb5d5773e900a951f70684b063917b1b0f1b39dd14edaff4c585f8"
+  "assignmentDigest": "026489c91d1d4ea49e62dde1f599de646c101b534eeaac23a0a2989b15ab86f0"
 }
