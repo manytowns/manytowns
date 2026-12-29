@@ -205,7 +205,7 @@ def guess(image: Image.Image, path: Path, said: dict[str, Any]) -> dict[str, Any
                         .getchannel("A")
                         .getbbox()
                     ):
-                        faces.append({"at": list(face)})
+                        faces.append({"face": [x, face[1]]})
     else:
         for tiles in cut.joining_on(image, tile):
             by_corners: dict[str, list[list[int]]] = {}
@@ -213,7 +213,7 @@ def guess(image: Image.Image, path: Path, said: dict[str, Any]) -> dict[str, Any
                 by_corners.setdefault(corners, []).append([x, y])
                 taken.append((x, y, tile, tile))
             joining.append({"tiles": by_corners})
-    things, grounds = [], faces
+    things, grounds = [], []
     parts = [0]
     for box in cut.things_on(image, tile, taken):
         x, y, w, h = box
@@ -237,7 +237,7 @@ def guess(image: Image.Image, path: Path, said: dict[str, Any]) -> dict[str, Any
             }
         )
 
-    return {"tile": tile, "things": things, "grounds": grounds, "joining": joining}
+    return {"tile": tile, "things": things, "grounds": grounds, "joining": joining + faces}
 
 
 def named(found: dict[str, Any], sheet: str, title: str) -> dict[str, Any]:
@@ -340,8 +340,13 @@ def check(sheet: Any, where: str, size: tuple[int, int]) -> None:
             if kind == "grounds" and one["at"][2] > COLUMNS * tile:
                 fail(f"{name}: it is wider than {COLUMNS} tiles. Cut it in two.")
             if kind == "joining":
-                block, tiles = one.get("block"), one.get("tiles")
-                if block is not None:
+                block, face, tiles = one.get("block"), one.get("face"), one.get("tiles")
+                if face is not None:
+                    if not is_box(
+                        [*face, 2 * tile, 2 * tile] if isinstance(face, list) else None, size
+                    ):
+                        fail(f'{name}: "face" is [left, top] of two by two tiles.')
+                elif block is not None:
                     if not is_box(
                         [*block, 2 * tile, 3 * tile] if isinstance(block, list) else None, size
                     ):
@@ -564,7 +569,11 @@ KINDS = {
 }
 
 
-def joined_tiles(sheet: Sheet, joining: dict[str, Any]) -> list[tuple[str, Image.Image]]:
+def joined_tiles(
+    sheet: Sheet, joining: dict[str, Any]
+) -> tuple[str, list[tuple[str, Image.Image]]]:
+    """The tiles of ground that joins up, and what they are told apart by: what is `around` a tile
+    where it fills whole ones, as in RPG Maker, and else its `corners`."""
     tile = sheet.said["tile"]
 
     def at(x: int, y: int, w: int = tile, h: int = tile) -> Image.Image:
@@ -572,13 +581,13 @@ def joined_tiles(sheet: Sheet, joining: dict[str, Any]) -> list[tuple[str, Image
 
     if "block" in joining:
         made = cut.from_rpg_maker(at(*joining["block"], 2 * tile, 3 * tile), tile)
-        out = list(made.items())
-    else:
-        out = [
-            (corners, at(*place))
-            for corners, places in joining["tiles"].items()
-            for place in places
-        ]
+        return "around", [(name, resized(one, (TILE, TILE))) for name, one in made.items()]
+    if "face" in joining:
+        made = cut.wall_from_rpg_maker(at(*joining["face"], 2 * tile, 2 * tile), tile)
+        return "around", [(name, resized(one, (TILE, TILE))) for name, one in made.items()]
+    out = [
+        (corners, at(*place)) for corners, places in joining["tiles"].items() for place in places
+    ]
     first = {}
     for corners, picture in out:
         first.setdefault(corners, picture)
@@ -595,7 +604,7 @@ def joined_tiles(sheet: Sheet, joining: dict[str, Any]) -> list[tuple[str, Image
             box = (*place, place[0] + half, place[1] + half)
             picture.paste(first[name].crop(box), place)
         out.append((corners, picture))
-    return sorted(
+    return "corners", sorted(
         ((name, resized(one, (TILE, TILE))) for name, one in out if name != "0000"),
         key=lambda one: one[0],
     )
@@ -815,7 +824,7 @@ def ground_sheets(
         placed, row, listed = [], 0, {"ground": {}, "joining": {}}
 
     for kind, one, picture in blocks:
-        rows = picture.height // TILE if kind == "ground" else -(-len(picture) // COLUMNS)
+        rows = picture.height // TILE if kind == "ground" else -(-len(picture[1]) // COLUMNS)
         if row + rows > MOST_ROWS:
             finish()
         label = one.get("name") or words(one["id"].lower())
@@ -825,10 +834,11 @@ def ground_sheets(
             listed[kind][f"OWN_{one['id']}"] = {**place, "label": label}
         else:
             tiles = []
-            for number, (corners, small) in enumerate(picture):
+            by, pictures = picture
+            for number, (which, small) in enumerate(pictures):
                 x, y = number % COLUMNS, row + number // COLUMNS
                 placed.append((small, x, y))
-                tiles.append({"x": x, "y": y, "corners": corners})
+                tiles.append({"x": x, "y": y, by: which})
             listed[kind][f"OWN_{one['id']}"] = {"label": label, "tiles": tiles}
         row += rows
     finish()

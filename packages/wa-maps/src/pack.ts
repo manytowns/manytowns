@@ -18,14 +18,15 @@ export interface WangTileAnnotation {
   /**
    * 8 entries, Tiled order: [top, top-right, right, bottom-right, bottom,
    * bottom-left, left, top-left]. Values are 1-based color indices, 0 = none.
-   * Corner sets use odd positions only; edge sets even positions only.
+   * Corner sets use odd positions only; edge sets even positions only; mixed sets both.
    */
   wangId: number[];
 }
 
 export interface WangSetDef {
   name: string;
-  type: "corner" | "edge";
+  /** "mixed" is for ground that fills whole tiles: each says which of its eight neighbors have it. */
+  type: "corner" | "edge" | "mixed";
   /** 1-based color names (index 1 = colors[0]). */
   colors: string[];
   tiles: WangTileAnnotation[];

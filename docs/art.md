@@ -389,10 +389,15 @@ you like. To have a picture looked at afresh, delete its file: things then may g
 | `joining` | Ground that joins up at its edges, under Ground, "Your own".                                                      |
 
 **Ground that joins up** is found by itself in two forms. One is the ground (`A2`) and wall (`A4`) sheets of RPG Maker, by
-their names and shapes: `block` is the top left of the two by three tiles that belong together. The other is the way
-Liberated Pixel Cup and most other sheets lay out a full set. Any other can be written by hand, with `tiles` instead of `block`. It says for each
-set of corners which tiles have the ground there, clockwise from the top left: `{ "0010": [[64, 0]], "0011": [[96, 0]] }`.
-`1111` is the middle. All but `0000`, `0101` and `1010` are needed.
+their names and shapes: `block` is the top left of the two by three tiles that belong together. On a sheet of walls,
+`face` is the top left of the two by two tiles of a wall seen from the front, which can be as wide and as high as you lay
+it. All these fill just the tiles you lay them on, and two kinds can lie side by side.
+
+The other is the way Liberated Pixel Cup and most other sheets lay out a full set. Any other can be written by hand, with
+`tiles` instead of `block`. It says for each set of corners which tiles have the ground there, clockwise from the top left:
+`{ "0010": [[64, 0]], "0011": [[96, 0]] }`. `1111` is the middle. All but `0000`, `0101` and `1010` are needed. Such ground
+ends in the middle of a tile, so it reaches half a tile further than you drag, and two kinds have bare ground between
+them.
 
 **Who made it** goes in an `about.json` in the folder, for everything in it. All of it may be left out:
 

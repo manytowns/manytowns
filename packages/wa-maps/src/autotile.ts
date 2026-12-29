@@ -158,6 +158,43 @@ export function resolveEdgePaths(
   return out;
 }
 
+/**
+ * Ground that fills whole tiles: each of them looks at its eight neighbors. A diagonal one counts
+ * only where the two between are there too, which leaves 47 tiles to draw. Ground at the border of
+ * the map goes on beyond it. Returns local tile ids, and -1 where there is none.
+ */
+export function resolveWholeTiles(
+  presence: readonly (readonly boolean[])[],
+  set: WangSetDef,
+  width: number,
+  height: number,
+): number[] {
+  if (set.type !== "mixed") throw new Error(`Wang set "${set.name}" is not a mixed set`);
+  const lookup = new WangLookup(set);
+  const within = (at: number, size: number) => Math.max(0, Math.min(size - 1, at));
+  const out = new Array<number>(width * height).fill(-1);
+  for (let y = 0; y < height; y++) {
+    for (let x = 0; x < width; x++) {
+      const has = (dx: number, dy: number) =>
+        presence[within(y + dy, height)]![within(x + dx, width)]!;
+      if (!has(0, 0)) continue;
+      const [top, right, bottom, left] = [has(0, -1), has(1, 0), has(0, 1), has(-1, 0)];
+      const around = [
+        top,
+        top && right && has(1, -1),
+        right,
+        right && bottom && has(1, 1),
+        bottom,
+        bottom && left && has(-1, 1),
+        left,
+        left && top && has(-1, -1),
+      ];
+      out[y * width + x] = lookup.resolve(around.map(Number), x, y);
+    }
+  }
+  return out;
+}
+
 /** Deterministic per-cell hash so variant picks are stable across builds. */
 export function cellHash(x: number, y: number): number {
   let h = (x * 0x1f1f1f1f) ^ (y + 0x9e3779b9);

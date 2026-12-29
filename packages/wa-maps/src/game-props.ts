@@ -55,11 +55,28 @@ export interface GroundPicture {
  * Ground that joins up at its edges by itself. Each tile says which of its `corners` have the
  * ground, clockwise from the top left: "0010" has it in the bottom right only. There is a tile for
  * all fifteen but "0000", and of several for one, a map takes turns.
+ *
+ * Ground that fills whole tiles, up to the last pixel, has `around` instead: which of a tile's
+ * eight neighbors have it too, clockwise from the top left. A neighbor at a corner counts only
+ * where the two between are there, so "11100000" is written "01000000". That makes 47 tiles.
  */
 export interface JoiningGround {
   label?: string;
-  tiles: readonly { x: number; y: number; corners: string }[];
+  tiles:
+    | readonly { x: number; y: number; corners: string }[]
+    | readonly { x: number; y: number; around: string }[];
 }
+
+type GroundTile = { x: number; y: number; corners?: string; around?: string };
+
+/** What the tiles of such ground can have around them. */
+export const ALL_AROUND: readonly string[] = Array.from({ length: 256 }, (_, i) =>
+  i.toString(2).padStart(8, "0"),
+).filter((around) =>
+  [0, 2, 4, 6].every(
+    (at) => around[at] === "0" || (around[(at + 7) % 8] === "1" && around[at + 1] === "1"),
+  ),
+);
 
 /** One sheet of ground pictures. `image` is a path in the game's own `assets` folder. */
 export interface GroundSheet extends Omit<PropSheet, "prefabs"> {
@@ -158,14 +175,18 @@ export const gameFolder = (game: string): string => {
   return `games/${game}`;
 };
 
-/** The way Tiled has it: the corners clockwise from the top right, between the edges. */
+const isWhole = (tiles: readonly GroundTile[]): boolean => tiles.some(({ around }) => around);
+
+/** The way Tiled has it: clockwise from the top, and the corners alone where only they count. */
 const wangSet = (name: string, { tiles }: JoiningGround, columns: number): WangSetDef => ({
   name,
-  type: "corner",
+  type: isWhole(tiles) ? "mixed" : "corner",
   colors: [name],
-  tiles: tiles.map(({ x, y, corners }) => {
+  tiles: tiles.map(({ x, y, corners = "", around }: GroundTile) => {
+    const tileId = y * columns + x;
+    if (around) return { tileId, wangId: [...around.slice(1), around[0]].map(Number) };
     const [nw, ne, se, sw] = [...corners].map(Number) as [number, number, number, number];
-    return { tileId: y * columns + x, wangId: [0, ne, 0, se, 0, sw, 0, nw] };
+    return { tileId, wangId: [0, ne, 0, se, 0, sw, 0, nw] };
   }),
 });
 
@@ -264,14 +285,27 @@ function assertJoins(
   { tiles }: JoiningGround,
   sheet: Pick<PropSheet, "columns" | "rows">,
 ): void {
-  for (const { x, y, corners } of tiles) {
-    assertOnSheet(name, { x, y, w: 1, h: 1 }, sheet);
+  for (const { x, y } of tiles) assertOnSheet(name, { x, y, w: 1, h: 1 }, sheet);
+  if (isWhole(tiles)) {
+    const has = new Set(tiles.map(({ around }: GroundTile) => around));
+    for (const around of has) {
+      if (around === undefined || !ALL_AROUND.includes(around)) {
+        throw new Error(`${name} has a tile with "${around}" around it, which no tile can have.`);
+      }
+    }
+    const missing = ALL_AROUND.filter((around) => !has.has(around));
+    if (missing.length > 0) {
+      throw new Error(`${name} has no tile with ${missing.join(", ")} around it.`);
+    }
+    return;
+  }
+  for (const { corners = "" } of tiles as readonly GroundTile[]) {
     if (!/^(?!0000)[01]{4}$/u.test(corners)) {
       throw new Error(`${name} has a tile with corners "${corners}", and not four of 0 and 1.`);
     }
   }
   const missing = Array.from({ length: 15 }, (_, i) => (i + 1).toString(2).padStart(4, "0")).filter(
-    (corners) => !tiles.some((tile) => tile.corners === corners),
+    (corners) => !tiles.some((tile: GroundTile) => tile.corners === corners),
   );
   if (missing.length > 0) {
     throw new Error(`${name} has no tile for the corners ${missing.join(", ")}.`);

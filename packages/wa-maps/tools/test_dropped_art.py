@@ -181,19 +181,48 @@ class DroppedArt(unittest.TestCase):
         [ground] = self.made("grounds.json")["sheets"]
         self.assertEqual(ground["shelf"], "Out")
         [tiles] = [one["tiles"] for one in ground["joining"].values()]
-        self.assertEqual(
-            sorted(one["corners"] for one in tiles), sorted(set(cut.CORNERS) - {"0000"})
-        )
+        self.assertEqual(sorted(one["around"] for one in tiles), sorted(cut.AROUND))
+
+    def test_ground_of_rpg_maker_fills_whole_tiles(self) -> None:
+        made = cut.from_rpg_maker(block(), 48)
+        self.assertEqual(len(made), 47)
+        for picture in made.values():
+            self.assertEqual(picture.getchannel("A").getextrema(), (255, 255))
+        alone, middle = made["00000000"], made["11111111"]
+        for x, y in ((0, 24), (47, 24), (24, 0), (24, 47)):
+            self.assertEqual(alone.getpixel((x, y)), BLACK)
+            self.assertEqual(middle.getpixel((x, y)), GREEN)
+        # On along the row: an edge above and below, and none at its sides.
+        along = made["00010001"]
+        self.assertEqual(along.getpixel((24, 0)), BLACK)
+
+    def test_the_face_of_a_wall_is_as_high_as_it_is_laid(self) -> None:
+        sheet = Image.new("RGBA", (48 * 16, 48 * 15))
+        sheet.paste(block(), (0, 0))
+        face = Image.new("RGBA", (96, 96), GREEN)
+        ImageDraw.Draw(face).rectangle((0, 0, 95, 5), RED)
+        ImageDraw.Draw(face).rectangle((0, 90, 95, 95), BLUE)
+        sheet.paste(face, (0, 144))
+        self.put("Out/Yard_A4.png", sheet)
+        self.run_it()
+        [ground] = self.made("grounds.json")["sheets"]
+        self.assertEqual(ground["grounds"], {})
+        self.assertEqual([len(one["tiles"]) for one in ground["joining"].values()], [47, 47])
+        made = cut.wall_from_rpg_maker(face, 48)
+        for around, colors in (
+            ("00011100", (RED, GREEN)),
+            ("11111111", (GREEN, GREEN)),
+            ("11000001", (GREEN, BLUE)),
+        ):
+            picture = made[around]
+            self.assertEqual((picture.getpixel((9, 0)), picture.getpixel((9, 47))), colors)
 
     def test_an_inner_corner_has_only_the_turn_of_the_edge(self) -> None:
-        inner = cut.from_rpg_maker(block(), 48)["1110"]
-        # The ground is missing at the bottom left, so its edge comes from the left and goes down.
-        self.assertEqual(inner.getpixel((10, 22)), BLACK)
-        self.assertEqual(inner.getpixel((26, 40)), BLACK)
-        self.assertEqual(inner.getpixel((25, 22)), BLACK)
-        self.assertEqual(inner.getpixel((40, 22)), GREEN)
-        self.assertEqual(inner.getpixel((26, 8)), GREEN)
-        self.assertEqual(inner.getpixel((10, 40))[3], 0)
+        inner = cut.from_rpg_maker(block(), 48)["11111101"]
+        # The ground is missing at the bottom left only.
+        self.assertEqual(inner.getpixel((1, 46)), BLACK)
+        for x, y in ((1, 30), (20, 46), (10, 40), (46, 46)):
+            self.assertEqual(inner.getpixel((x, y)), GREEN)
 
     def test_a_folder_says_who_made_it(self) -> None:
         self.put("Mill/Yard.png", things())

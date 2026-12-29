@@ -149,6 +149,7 @@ import { gameOffset, npcConcerns, onPlan, type MapNpc, type MapNpcs } from "../s
 import {
   FENCES,
   MARKINGS,
+  fillsTiles,
   overlayArt,
   laidNames,
   OVERLAYS,
@@ -936,7 +937,8 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
       const { w, h } = gameGrounds()[brush.picture]!;
       box({ ...hover, w, h }, "#ffffff", undefined, true);
     } else if (tool === "ground" && brush.shape === "brush" && !isLaidOut()) {
-      round(brush.size, corner(hoverAt).x, corner(hoverAt).y, "#ffffff");
+      const at = onTiles() ? { x: hover.x + 0.5, y: hover.y + 0.5 } : corner(hoverAt);
+      round(brush.size, at.x, at.y, "#ffffff");
     } else if (tool === "trees") {
       round(brush.treeSize, hoverAt.x, hoverAt.y, brush.clear ? "#e4572e" : "#9be08a");
     } else if (tool === "things" && things.prefab) {
@@ -1073,8 +1075,8 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
       case "ground":
         if (brush.shape === "rect" || isLaidOut()) drag = { kind: "rect", from: tile, to: tile };
         else {
-          drag = { kind: "stroke", before: plan, last: corner(exact), seed };
-          stroke(corner(exact));
+          drag = { kind: "stroke", before: plan, last: exact, seed };
+          stroke(exact);
         }
         return;
       case "trees":
@@ -1143,12 +1145,16 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
   /** Markings and pictures are dragged out, never brushed on. */
   const isLaidOut = (): boolean => brush.layer === "markings" || brush.layer === "picture";
 
-  function painted(corners: readonly PlanPoint[]): MapPlan {
+  /** The brush lays ground that fills whole tiles. */
+  const onTiles = (): boolean =>
+    brush.layer === "joining" && !brush.lift && fillsTiles(brush.joining);
+
+  function painted(corners: readonly PlanPoint[], tiles?: readonly PlanPoint[]): MapPlan {
     const { layer } = brush;
     if (layer === "picture" || layer === "markings") return plan;
     return layer === "ground"
       ? paintGround(plan, corners, brush.ground)
-      : layOverlay(plan, layer, corners, brush.lift ? "" : brush[layer]);
+      : layOverlay(plan, layer, corners, brush.lift ? "" : brush[layer], tiles);
   }
 
   function stroke(to: PlanPoint): void {
@@ -1156,8 +1162,13 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
     const from = drag.last;
     drag.last = to;
     let next: MapPlan;
-    if (tool === "ground") next = painted(brushCorners(from, to, brush.size));
-    else if (brush.clear) next = clearTrees(plan, from, to, brush.treeSize);
+    if (tool === "ground") {
+      const tile = ({ x, y }: PlanPoint) => ({ x: Math.floor(x), y: Math.floor(y) });
+      next = painted(
+        brushCorners(corner(from), corner(to), brush.size),
+        brushCorners(tile(from), tile(to), brush.size),
+      );
+    } else if (brush.clear) next = clearTrees(plan, from, to, brush.treeSize);
     else {
       next = plantTrees(
         plan,
@@ -2095,14 +2106,17 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
     };
   }
   /** One tile of ground with its edge all round: many a wall's top is as black as the next. */
-  function patchArt(pack: TilesetPack, set: string): SwatchArt[] {
+  function patchArt(pack: TilesetPack, set: string): { art: SwatchArt; patch?: SwatchArt[] } {
     const { tiles } = pack.wangSets.find((candidate) => candidate.name === set)!;
-    return [3, 5, 1, 7].map((only) => {
-      const { tileId } = tiles.find(({ wangId }) =>
-        [1, 3, 5, 7].every((corner) => (wangId[corner] === 1) === (corner === only)),
-      )!;
+    const at = (isIt: (wangId: number[]) => boolean): SwatchArt => {
+      const { tileId } = tiles.find(({ wangId }) => isIt(wangId))!;
       return { sheet: pack.name, x: tileId % pack.columns, y: Math.floor(tileId / pack.columns) };
-    });
+    };
+    if (fillsTiles(set)) return { art: at((wangId) => !wangId.includes(1)) };
+    const patch = [3, 5, 1, 7].map((only) =>
+      at((wangId) => [1, 3, 5, 7].every((corner) => (wangId[corner] === 1) === (corner === only))),
+    );
+    return { art: patch[0]!, patch };
   }
   const floorArt = (name: string): SwatchArt => {
     if (name === BOARDS) return { sheet: PACK_LPCT_FLOORS.pack.name, x: 6, y: 38 };
@@ -2227,8 +2241,9 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
                 return {
                   value: name,
                   name: plain(name),
-                  art: wangArt(pack, set, color),
-                  ...(layer === "joining" ? { patch: patchArt(pack, set) } : {}),
+                  ...(layer === "joining"
+                    ? patchArt(pack, set)
+                    : { art: wangArt(pack, set, color) }),
                 };
               }),
               brush[layer],
@@ -2240,7 +2255,7 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
             ...(layer === "joining"
               ? [
                   hint(
-                    "From your own sheets. It joins up at its edges, and lies under roads and paving. No two kinds touch.",
+                    "From your own sheets. It joins up at its edges, and lies under roads and paving.",
                   ),
                 ]
               : []),

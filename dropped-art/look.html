@@ -539,6 +539,7 @@
         const { tile } = open.sheet;
         if (one.at) return [one.at];
         if (one.block) return [[...one.block, 2 * tile, 3 * tile]];
+        if (one.face) return [[...one.face, 2 * tile, 2 * tile]];
         return Object.values(one.tiles ?? {})
           .flat()
           .map((at) => [...at, tile, tile]);
