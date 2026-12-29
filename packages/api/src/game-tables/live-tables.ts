@@ -29,6 +29,7 @@ import {
   type GameId,
   type Setup,
 } from "../chat/rp-table-games.ts";
+import { inDeck } from "../chat/rp-table-look.ts";
 import type { WhisperEscrowService } from "../chat/whisper-escrow.ts";
 import type { ApiConfig } from "../config.ts";
 import type { GameParts } from "../game/game.ts";
@@ -316,7 +317,8 @@ export function createLiveTables(
     const state = structuredClone({ ...(row.state as object), setup: setupOf(row) });
     const before = game.turn(state);
     const endedBefore = game.ended(state)?.round;
-    work(game, state);
+    // What is said at the table calls the cards by what they are called in its deck.
+    inDeck(setupOf(row).deck, () => work(game, state));
     const at = now();
     if (by && game.isQuiet?.(row.state) && game.isQuiet(state) && !COMES_AND_GOES.has(action.do)) {
       // Kept, but not counted: a number that went up would tell the others.
@@ -577,6 +579,7 @@ export function createLiveTables(
           : null,
         game: table.game,
         rules: setup.rules,
+        deck: setup.deck,
         view: game.view(table.state, me),
         slip: slipOf(table, seats, paysItself),
         watching: watchersOf(table.id),

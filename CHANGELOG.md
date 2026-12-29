@@ -78,6 +78,9 @@ What changed for people who play or run a game, newest first.
   `tables` already has to do nothing for it. In liar's dice it changes one of your own dice on your turn, once a round,
   and the others see that you did it but not what came up. In crown and anchor the bets are paid up to 15 seconds later,
   only when somebody who bet can still use it. See "A skill that changes a card or a die" in `docs/a-game.md`.
+- **A game can bring several decks of cards**, each with its own faces, back and names for the suits. Whoever starts a game
+  of cards picks one, with the plain deck still there. Each deck is a folder in `decks/` in the game's look. A game with
+  cards in `table/` has nothing to do and looks as before. See "Decks to pick from" in `packages/theme/README.md`.
 
 ### Changed
 

@@ -5,7 +5,7 @@
  */
 
 import { money } from "./rp-money.ts";
-import { named } from "./rp-table-look.ts";
+import { hasDeck, named } from "./rp-table-look.ts";
 import { MAX_PLAYERS, MIN_PLAYERS } from "./rp-werewolf-words.ts";
 
 export type GameId =
@@ -40,6 +40,8 @@ export interface Setup {
   hard: boolean;
   /** Local currency every loser pays the winner, in a game without chips; else 0. */
   each: number;
+  /** Which of the game's decks is on the table; without one, its usual cards. */
+  deck?: string;
   /** What the house rules of the place add: the name of whoever deals for the house. */
   dealer?: string;
   /** The most one bet can be there, in chips. */
@@ -102,6 +104,8 @@ export interface GameKind {
   isAgainstHouse?: true;
   /** Not for tournaments: it doesn't end with one of them ahead. */
   noTournament?: true;
+  /** Played with a deck of cards, so it can be any deck the game has. */
+  usesCards?: true;
   /** Nobody can play it well or badly. */
   isLuck?: true;
   /** A game has to ask for it before anybody can play it. */
@@ -145,6 +149,7 @@ export const GAMES: readonly GameKind[] = [
     id: "draw-poker",
     group: "Cards",
     title: "Five-card draw",
+    usesCards: true,
     about: "2-5 players",
     chips: true,
     forCurrency: true,
@@ -155,6 +160,7 @@ export const GAMES: readonly GameKind[] = [
     id: "holdem",
     group: "Cards",
     title: "Texas hold'em",
+    usesCards: true,
     about: "2-5 players",
     chips: true,
     forCurrency: true,
@@ -165,6 +171,7 @@ export const GAMES: readonly GameKind[] = [
     id: "twenty-one",
     group: "Cards",
     title: "Twenty-one",
+    usesCards: true,
     about: "1-5 players",
     chips: true,
     forCurrency: true,
@@ -206,6 +213,7 @@ export const GAMES: readonly GameKind[] = [
     id: "hearts-game",
     group: "Cards",
     title: "Hearts",
+    usesCards: true,
     about: "3-5 players",
     chips: false,
     forCurrency: true,
@@ -684,7 +692,11 @@ export function readSetup(
   const pays = stakes === "currency" && !kind.chips;
   const each = pays ? sent.each : 0;
   if (!isWhole(each, EACH_MAX) || (pays && each === 0)) return null;
-  return { rules, computers, hard: sent.hard === true, each };
+  const { deck } = sent;
+  if (deck !== undefined && !(kind.usesCards && typeof deck === "string" && hasDeck(deck))) {
+    return null;
+  }
+  return { rules, computers, hard: sent.hard === true, each, ...(deck ? { deck } : {}) };
 }
 
 /** The house rules in one line: what is always worth knowing, and what isn't usual. */

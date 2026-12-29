@@ -60,7 +60,7 @@ import {
   titleOf,
   whenMoved,
 } from "./rp-table-games.ts";
-import { PLAIN_LOOK, setTableLook, type TableLook } from "./rp-table-look.ts";
+import { PLAIN_LOOK, setTableLook, useDeck, type TableLook } from "./rp-table-look.ts";
 import { drawHouse } from "./rp-table-house.ts";
 import { drawStart, keepToHouse, whatToSend, type Chosen } from "./rp-table-start.ts";
 import {
@@ -171,6 +171,8 @@ export interface GameTableView {
     title: string;
     /** The house rules. */
     rules: Rules;
+    /** Which of the game's decks is played with, unless it is the usual one. */
+    deck?: string | undefined;
     /** Pictures for the computer players. */
     faces: string[];
     move: number;
@@ -1035,6 +1037,7 @@ function aboutLine({ match, stakes, game }: Table): string {
 }
 
 function render(): void {
+  useDeck(view?.table?.deck);
   document.body.dataset.felt = page === "house" ? felt : (view?.house.felt ?? "plain");
   if (page) {
     byId("title").textContent = area ? (view?.table?.title ?? "Game table") : "Game tables";
