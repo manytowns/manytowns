@@ -59,7 +59,7 @@ import {
   SIDEWALK,
 } from "./overlays.ts";
 import { pavingWithPads } from "./pads.ts";
-import { PIECES, mapOnlyPacksOf } from "./pieces.ts";
+import { artOf, mapOnlyPacksOf } from "./pieces.ts";
 import { asphaltCorners, markingTiles } from "./streets.ts";
 import { builtAreas } from "./zones.ts";
 
@@ -376,7 +376,7 @@ function buildPorch(room: RoomBuilder, gate: NonNullable<WallPlan["sideGates"]>[
 }
 
 function standPiece(room: RoomBuilder, piece: PlanPiece): void {
-  const prefab = PIECES[piece.prefab];
+  const prefab = artOf(piece);
   if (!prefab) throw new Error(`unknown piece ${JSON.stringify(piece.prefab)}`);
   if (piece.anchor !== undefined) {
     if (piece.on) {

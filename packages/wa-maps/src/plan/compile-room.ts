@@ -24,6 +24,7 @@ import { LPC_WALL_MATERIALS, lpcWallMaterialById } from "../interiors/lpc-wall-m
 import { stampLpcFloorPlan } from "../interiors/lpc-wall-paint.ts";
 import { cellKey } from "../interiors/lpc-wall-plan.ts";
 import type { RoomBuilder } from "../builder.ts";
+import { stretched } from "../stretch.ts";
 import type { TmjMap } from "../tmj.ts";
 import { areaProps, type WamEntityCollection, type WamFile } from "../wam.ts";
 import { hasHiddenWay, shownName } from "./doors.ts";
@@ -146,7 +147,7 @@ export function compileRoomPlan(
   paintRugs(room, [...plan.rugs, ...(door.stairs ? [] : [doormatRect(door.x, door.w, H)])]);
   if (door.stairs) room.stampPrefab(PROPS["STONE_STEPS"]!, door.x, H - 1);
 
-  const stamp = ({ prefab, x, y }: PlanPiece): Stamp => [prefab, x, y];
+  const stamp = ({ prefab, x, y, w, h }: PlanPiece): Stamp => [prefab, x, y, { w, h }];
   const inWays = doorsInWays(plan);
   const pieces = plan.pieces.map((piece) =>
     inWays.some(({ door }) => door === piece) ? { ...piece, standing: false } : piece,
@@ -158,7 +159,8 @@ export function compileRoomPlan(
     const prefab = PROPS[piece.prefab];
     if (!prefab) throw new Error(`unknown piece ${JSON.stringify(piece.prefab)}`);
     if (piece.on || (!piece.walk && !piece.standing)) continue;
-    room.stampPrefab(piece.standing ? { ...prefab, class: "prop" } : prefab, piece.x, piece.y, {
+    const art = stretched(prefab, piece);
+    room.stampPrefab(piece.standing ? { ...art, class: "prop" } : art, piece.x, piece.y, {
       collide: !piece.walk,
     });
   }

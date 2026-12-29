@@ -49,6 +49,10 @@
             "x": 0,
             "width": 3,
             "rows": 2
+          },
+          "stretch": {
+            "across": {},
+            "down": {}
           }
         },
         "BANQUET_TABLE_WITH_CLOTH": {
@@ -80,6 +84,10 @@
             "x": 0,
             "width": 3,
             "rows": 2
+          },
+          "stretch": {
+            "across": {},
+            "down": {}
           }
         },
         "BRONZE_PILLAR": {
@@ -1025,7 +1033,11 @@
           "placementAnchors": [
             "decal"
           ],
-          "collision": "none"
+          "collision": "none",
+          "stretch": {
+            "across": {},
+            "down": {}
+          }
         },
         "GOLDEN_FOUNTAIN": {
           "rect": [
