@@ -1,7 +1,12 @@
 /** The lists of the props of a setting and a game (their `props` folders), put together with the
  * engine's. */
 import { REPO_ROOT } from "@manytowns/wa-maps/src/env.ts";
-import { propLayers, readyProps, type GameProps } from "@manytowns/wa-maps/src/game-props.ts";
+import {
+  gameFolder,
+  propLayers,
+  readyProps,
+  type GameProps,
+} from "@manytowns/wa-maps/src/game-props.ts";
 import { gamePropFile } from "@manytowns/wa-maps/src/read-game-props.ts";
 import { join } from "node:path";
 import {
@@ -38,7 +43,7 @@ function withLayer(engine: PropLists, props: GameProps): PropLists {
   const apart = [...drawn].filter((name) => !listed.has(name));
   if (apart.length > 0 || drawn.size !== listed.size) {
     throw new WorldPropManifestError([
-      `the lists in games/${props.game}/props are of different props: make them again with game:props`,
+      `the lists in ${gameFolder(props.game)}/props are of different props: make them again with game:props`,
     ]);
   }
   const manifest = withMoreWorldProps(engine.manifest, own);

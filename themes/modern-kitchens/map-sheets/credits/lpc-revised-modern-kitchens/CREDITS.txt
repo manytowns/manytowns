@@ -1,0 +1,49 @@
+The pictures here hold pieces of LPC Revised, collected by Eliza Wyatt, from https://github.com/ElizaWy/LPC.
+They were cut out and put on sheets of their own. Some were joined from several: counters with their doors
+and sinks, screens with what is on them, and shelves and vending machines with what is sold in them.
+
+LICENSE: OGA-BY 3.0 (https://static.opengameart.org/OGA-BY-3.0.txt). LPC Revised is also offered under
+CC-BY 3.0.
+
+What follows is LPC Revised's own credit for each picture that something was cut from.
+
+Objects/Furniture/Cabinet.png
+-------------------
+  ARTIST(S): Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling)
+  SOURCE: https://opengameart.org/content/lpc-modified-base-tiles
+  LICENSE: OGA-BY 3.0
+  DETAILS: Original by Lanea Zimmerman. Recolors by Eliza Wyatt.
+
+Objects/Furniture/Countertop.png
+-------------------
+  ARTIST(S): Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling)
+  SOURCE: https://opengameart.org/content/lpc-modified-base-tiles
+  LICENSE: OGA-BY 3.0
+  DETAILS: Original by Lanea Zimmerman. Adjustments and recolors by Eliza Wyatt.
+
+Objects/Furniture/Fridge.png
+-------------------
+  ARTIST(S): Eliza Wyatt (DeathsDarling)
+  LICENSE: OGA-BY 3.0
+  DETAILS: Original by Eliza Wyatt.
+
+Objects/Furniture/Oven, Modern.png
+-------------------
+  ARTIST(S): Eliza Wyatt (DeathsDarling)
+  LICENSE: OGA-BY 3.0
+  DETAILS: Original by Eliza Wyatt.
+
+Objects/Furniture/Sink, Countertop.png
+-------------------
+  ARTIST(S): Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling)
+  SOURCE: https://opengameart.org/content/lpc-modified-base-tiles
+  LICENSE: OGA-BY 3.0
+  DETAILS: 
+	Top Row: Original by Lanea Zimmerman. Adjustments and recolors by Eliza Wyatt.
+	Row 2: Made by Eliza Wyatt, using elements of Lanea Zimmerman's sink.
+
+Objects/Small Items/Coffee Maker.png
+-------------------
+  ARTIST(S): Eliza Wyatt (DeathsDarling)
+  LICENSE: OGA-BY 3.0
+  DETAILS: Original by Eliza Wyatt.

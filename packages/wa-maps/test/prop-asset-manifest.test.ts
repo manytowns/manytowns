@@ -1,3 +1,4 @@
+import { PROP_DISPLAY_NAMES } from "../packs/prop-display-names.ts";
 import { createHash } from "node:crypto";
 import { existsSync, lstatSync, readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -17,7 +18,7 @@ import {
 
 // The 48 cars were redrawn under their own names on 2026-12-27, so their grids are new.
 const BASELINE_COLLECTION_PROJECTION_SHA256 =
-  "d3cddbf759d816aa342b26fa5bf39734be85794f290a474dc07c2e2f3323534c";
+  "e34fe25f9c8cf6ed04f3f5121ba961c20650d72be663b3ff7e0664567a057718";
 const BASELINE_ITEM_COUNT = 1_339;
 const HOME_FURNISHING_ITEM_COUNT = 68;
 // The second cut of LPC Revised (2026-12-23) is one source of its own. Most of
@@ -40,13 +41,21 @@ const HOME_STATES_ITEM_COUNT = 133;
 // The bunker and the workshop, in three states as well (2026-12-27).
 const SHELTER_NAMESPACE = "authored-drawn-shelter";
 const SHELTER_ITEM_COUNT = 84;
+// Food, beds and everyday things out of LPC Revised (2026-12-28), on three sheets.
+const EVERYDAY = "authored-everyday-";
+const EVERYDAY_ITEM_COUNT = 147;
+// Market stalls with cloth roofs (2026-12-28).
+const MARKET_STALLS = "authored-market-stalls";
+const MARKET_STALL_COUNT = 6;
 const COUNTED_ITEM_COUNT =
   BASELINE_ITEM_COUNT +
   HOME_FURNISHING_ITEM_COUNT +
   SECOND_CUT_OUTDOOR_ITEM_COUNT +
   THIRD_CUT_ITEM_COUNT +
   HOME_STATES_ITEM_COUNT +
-  SHELTER_ITEM_COUNT;
+  SHELTER_ITEM_COUNT +
+  EVERYDAY_ITEM_COUNT +
+  MARKET_STALL_COUNT;
 const HOME_FURNISHING_TAG = "mt-home-furnishing";
 const EXPECTED_HOME_FURNISHING_PREFABS = [
   "BED_SINGLE_BROWN_HORIZONTAL",
@@ -201,7 +210,12 @@ function isHomeState(item: WorldPropAssetManifestItemV1): boolean {
 
 /** One of the home pieces the game had before they came in three states. */
 function isHomeFurnishing(item: WorldPropAssetManifestItemV1): boolean {
-  return !isHomeState(item) && item.tags.length === 1 && item.tags[0] === HOME_FURNISHING_TAG;
+  return (
+    !isHomeState(item) &&
+    !item.namespace.startsWith(EVERYDAY) &&
+    item.tags.length === 1 &&
+    item.tags[0] === HOME_FURNISHING_TAG
+  );
 }
 
 /** One of the props the editor's collection held before any set was added. */
@@ -211,7 +225,9 @@ function isOriginal(item: WorldPropAssetManifestItemV1): boolean {
     !isHomeState(item) &&
     item.namespace !== SECOND_CUT_NAMESPACE &&
     item.namespace !== THIRD_CUT_NAMESPACE &&
-    !item.namespace.startsWith(DRAWN)
+    !item.namespace.startsWith(DRAWN) &&
+    !item.namespace.startsWith(EVERYDAY) &&
+    item.namespace !== MARKET_STALLS
   );
 }
 
@@ -272,8 +288,8 @@ describe("world prop asset manifest", () => {
     });
     expect(new Set(ids).size).toBe(manifest.itemCount);
     const packs = new Set(manifest.items.map((item) => item.sourceAtlas.packName));
-    expect([...packs].filter((name) => !name.startsWith(`props-${DRAWN}`))).toHaveLength(28);
-    expect(new Set(manifest.items.map((item) => item.presentationCategory)).size).toBe(57);
+    expect([...packs].filter((name) => !name.startsWith(`props-${DRAWN}`))).toHaveLength(32);
+    expect(new Set(manifest.items.map((item) => item.presentationCategory)).size).toBe(58);
     expect(homeFurnishings).toHaveLength(HOME_FURNISHING_ITEM_COUNT);
     expect(originalItems).toHaveLength(BASELINE_ITEM_COUNT);
     expect(secondCut).toHaveLength(SECOND_CUT_ITEM_COUNT);
@@ -296,6 +312,16 @@ describe("world prop asset manifest", () => {
     );
     expect(drawn.some(isHomeFurnishing)).toBe(false);
     expect(drawn.filter((item) => !setsBefore.has(item.presentationCategory))).toEqual([]);
+    // The everyday set adds one set to the editor: food.
+    const everyday = manifest.items.filter((item) => item.namespace.startsWith(EVERYDAY));
+    expect(everyday).toHaveLength(EVERYDAY_ITEM_COUNT);
+    expect(new Set(everyday.map((item) => item.presentationCategory))).toEqual(
+      new Set([HOME_FURNISHING_TAG, "mt-food"]),
+    );
+    // The stalls are filed with the market's other pieces.
+    const stalls = manifest.items.filter((item) => item.namespace === MARKET_STALLS);
+    expect(stalls).toHaveLength(MARKET_STALL_COUNT);
+    expect(stalls.filter((item) => !setsBefore.has(item.presentationCategory))).toEqual([]);
     const homeStates = manifest.items.filter(isHomeState);
     expect(homeStates).toHaveLength(HOME_STATES_ITEM_COUNT);
     expect(homeStates.filter((item) => !setsBefore.has(item.presentationCategory))).toEqual([]);
@@ -419,6 +445,21 @@ describe("world prop asset manifest", () => {
       const image = join(HYDRATED_COLLECTION_ROOT, ...item.imagePath.split("/"));
       expect(existsSync(image) && lstatSync(image).isFile(), item.imagePath).toBe(true);
     }
+  });
+
+  it("names props in words, each its own, never by a letter or a place on a sheet", () => {
+    const { items } = buildWorldPropAssetManifest();
+    const own = new Set(items.map(({ prefabName }) => prefabName));
+    expect(Object.keys(PROP_DISPLAY_NAMES).filter((name) => !own.has(name))).toEqual([]);
+    const names = Object.values(PROP_DISPLAY_NAMES);
+    const others = items.filter(({ prefabName }) => !PROP_DISPLAY_NAMES[prefabName]);
+    const all = [...names, ...others.map(({ displayName }) => displayName)];
+    expect(all.filter((name, at) => all.indexOf(name) !== at)).toEqual([]);
+    // N, E, S and W say which way a prop faces.
+    const code = / (?:R\d+C\d+(?: \d+)?|(?![NESW]$)[A-Z]\d*|\d+)$/u;
+    expect(others.map(({ displayName }) => displayName).filter((name) => code.test(name))).toEqual(
+      [],
+    );
   });
 
   it("preserves stable legacy and promoted identity, geometry, taxonomy, and license facts", () => {

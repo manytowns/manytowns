@@ -22,7 +22,7 @@ import type { GameParts } from "../src/game/game.ts";
 import { shelvesOf } from "../src/routes/manager/map-plans-routes.ts";
 import { config } from "./support/api-harness.ts";
 
-const SEATS = 71;
+const SEATS = 79;
 const mill = new PropGame("test-mill-server");
 const barn = new PropGame("test-barn-server", "barn");
 let props: GameProps;
@@ -155,6 +155,16 @@ describe("a server whose game brings props", () => {
     );
     expect(seats).toEqual(["mt:authored-barn:BARN_LAMP", "mt:authored-mill:MILL_LAMP"]);
     expect(creditsHtml([])).toContain("Things of the barn</a>");
+  });
+
+  it("has the engine's packs it turned on, and their chairs to sit on", () => {
+    const both = readGameProps(mill.game, { themes: ["offices"] });
+    const shelves = shelvesOf(open({}, both)).map(({ name }) => name);
+    expect(shelves).toEqual(expect.arrayContaining(["Office", "The mill"]));
+    expect(shelves).not.toContain("Modern Kitchen");
+    const seats = Object.keys(seatList(withPropsOf(both, engine).manifest, both).props);
+    expect(seats.filter((id) => id.includes("OFFICE_CHAIR"))).toHaveLength(4);
+    expect(creditsHtml([])).toContain("LPC Revised, offices</a>");
   });
 
   it("does not start when the game still has what its setting brings, and says what", () => {

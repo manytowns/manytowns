@@ -724,6 +724,63 @@
       "byteLength": 5680
     },
     {
+      "packName": "props-authored-everyday-bright",
+      "productionSourcePath": "assets/lpc-composed/prefabs-reviewed-authored-everyday-bright.png",
+      "fixtureSubstitute": {
+        "kind": "project-owned-deterministic-synthetic-png",
+        "generatorId": "two-module-project-owned-sparse-atlas-v1",
+        "geometry": {
+          "tileSize": 32,
+          "columns": 16,
+          "rows": 9,
+          "margin": 0,
+          "spacing": 0,
+          "width": 512,
+          "height": 288
+        }
+      },
+      "sha256": "85fc546915771f85f7ff669a2523b5fbf383a7f66e2dbb75c314514b2a310eec",
+      "byteLength": 2909
+    },
+    {
+      "packName": "props-authored-everyday-food",
+      "productionSourcePath": "assets/lpc-composed/prefabs-reviewed-authored-everyday-food.png",
+      "fixtureSubstitute": {
+        "kind": "project-owned-deterministic-synthetic-png",
+        "generatorId": "two-module-project-owned-sparse-atlas-v1",
+        "geometry": {
+          "tileSize": 32,
+          "columns": 16,
+          "rows": 2,
+          "margin": 0,
+          "spacing": 0,
+          "width": 512,
+          "height": 64
+        }
+      },
+      "sha256": "3a1e16dcdf031601dbb273f6d08d4a7a5092cb4ef358ac403b946fa7ea60215a",
+      "byteLength": 746
+    },
+    {
+      "packName": "props-authored-everyday-home",
+      "productionSourcePath": "assets/lpc-composed/prefabs-reviewed-authored-everyday-home.png",
+      "fixtureSubstitute": {
+        "kind": "project-owned-deterministic-synthetic-png",
+        "generatorId": "two-module-project-owned-sparse-atlas-v1",
+        "geometry": {
+          "tileSize": 32,
+          "columns": 16,
+          "rows": 14,
+          "margin": 0,
+          "spacing": 0,
+          "width": 512,
+          "height": 448
+        }
+      },
+      "sha256": "156219bb0ee77d0b8326013b316388cabe39c68aaa695f1cc40d0b25b837b20a",
+      "byteLength": 4449
+    },
+    {
       "packName": "props-authored-lpcu-domestic",
       "productionSourcePath": "assets/lpc-composed/prefabs-reviewed-authored-lpcu-domestic.png",
       "fixtureSubstitute": {
@@ -741,6 +798,25 @@
       },
       "sha256": "f7e5d6522cbf9db38c93812bd34f98f6773791ea5f633128eaabb0520beee468",
       "byteLength": 427
+    },
+    {
+      "packName": "props-authored-market-stalls",
+      "productionSourcePath": "assets/lpc-composed/prefabs-reviewed-authored-market-stalls.png",
+      "fixtureSubstitute": {
+        "kind": "project-owned-deterministic-synthetic-png",
+        "generatorId": "two-module-project-owned-sparse-atlas-v1",
+        "geometry": {
+          "tileSize": 32,
+          "columns": 16,
+          "rows": 4,
+          "margin": 0,
+          "spacing": 0,
+          "width": 512,
+          "height": 128
+        }
+      },
+      "sha256": "8e5dbe1af83aeb17c97063628f116472b148bf07b6841e48b3f4f8f3e5e687e4",
+      "byteLength": 1359
     },
     {
       "packName": "props-authored-revised-seats-lights",
@@ -2426,6 +2502,55 @@
       "byteLength": 927
     },
     {
+      "folder": "lpc-market-stalls",
+      "productionSourcePath": "assets/lpc-market-stalls/CREDITS.txt",
+      "targetPath": "credits/lpc-market-stalls/CREDITS.txt",
+      "fixtureSubstitute": {
+        "kind": "catalog-metadata-credit-proxy",
+        "generatorId": "two-module-catalog-credit-proxy-v1",
+        "catalogMetadata": {
+          "title": "Market stalls with cloth roofs",
+          "vendor": "project derivative of bluecarrot16's and Eliza Wyatt's sheets",
+          "originUrls": [
+            "https://opengameart.org/content/lpc-medieval-village-decorations",
+            "https://github.com/ElizaWy/LPC"
+          ],
+          "licenses": ["CC-BY-SA-4.0"],
+          "electedLicense": "CC-BY-SA-4.0",
+          "licenseEvidence": "CREDITS.txt (the credits of both packs it is made from)",
+          "authors": [
+            "bluecarrot16",
+            "Tuomo Untinen (Reemax)",
+            "Lanea Zimmerman (Sharm)",
+            "Xenodora",
+            "Johann C",
+            "Johannes Sjölund (wulax)",
+            "Hyptosis",
+            "Daniel Armstrong (HughSpectrum)",
+            "Stephen Challener (Redshrike)",
+            "William Thompson",
+            "Casper Nilsson",
+            "Daniel Cook",
+            "Rayane Félix (RayaneFLX)",
+            "Wolthera van Hövell tot Westerflier (TheraHedwig)",
+            "mold",
+            "Zachariah Husiar (Zabin)",
+            "Clint Bellanger",
+            "Richard Kettering (Jetrel)",
+            "Guido Bos",
+            "Nemisys",
+            "Curt",
+            "Daniel Eddeland (daneeklu)",
+            "Bertram",
+            "Eliza Wyatt (DeathsDarling)"
+          ]
+        },
+        "catalogMetadataSha256": "c6c20c63cc594071dd1cb61aeedb6c57748244cee762d3420028d2c16b0b3a28"
+      },
+      "sha256": "4d9be601e137b4a3c986bb168b03341b237e71653a918530253e83cb15a5b328",
+      "byteLength": 1238
+    },
+    {
       "folder": "lpc-medieval-village-decorations",
       "productionSourcePath": "assets/lpc-medieval-village-decorations/decoration_medieval/CREDITS-decorations-medieval.txt",
       "targetPath": "credits/lpc-medieval-village-decorations/decoration_medieval/CREDITS-decorations-medieval.txt",
@@ -2511,6 +2636,34 @@
       },
       "sha256": "ef264d5c9dfee276b474e56a62c1b260c5aeafde218c34fd3c9d186ca2d96f0c",
       "byteLength": 1097
+    },
+    {
+      "folder": "lpc-revised-everyday",
+      "productionSourcePath": "assets/lpc-revised-everyday/CREDITS.txt",
+      "targetPath": "credits/lpc-revised-everyday/CREDITS.txt",
+      "fixtureSubstitute": {
+        "kind": "catalog-metadata-credit-proxy",
+        "generatorId": "two-module-catalog-credit-proxy-v1",
+        "catalogMetadata": {
+          "title": "LPC Revised, food, beds and everyday things",
+          "vendor": "Eliza Wyatt (DeathsDarling)",
+          "originUrls": ["https://github.com/ElizaWy/LPC"],
+          "licenses": ["OGA-BY-3.0"],
+          "electedLicense": "OGA-BY-3.0",
+          "licenseEvidence": "CREDITS.txt (LPC Revised's own credit for each picture that something was cut from)",
+          "authors": [
+            "Eliza Wyatt (DeathsDarling)",
+            "Lanea Zimmerman (Sharm)",
+            "bluecarrot16",
+            "Richard Kettering (Jetrel)",
+            "Thekingphoenix",
+            "Hyptosis"
+          ]
+        },
+        "catalogMetadataSha256": "4288631fb87810234e1f9df596887ac6fcbbfe3085f81e318f0c3b3ce28360c7"
+      },
+      "sha256": "b8e73c3db568a1e0f279c4d91cd3e8f61f01ba4a2dd82c76ae1e5228023d80c1",
+      "byteLength": 808
     },
     {
       "folder": "lpc-revised-upstream",

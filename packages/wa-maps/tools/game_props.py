@@ -9,7 +9,8 @@
 checks it against games/<game>/props/approvals.json, and writes the finished sheets with
 sheets.json and decisions.json. `categories` files the props of manifest.json. `pending`
 prints the approval each new or changed prop needs, for a person who has looked at it to
-put in approvals.json. No tool here writes that file.
+put in approvals.json. No tool here writes that file. For one of the engine's own packs, <game>
+is its folder: themes/<pack>.
 """
 
 from __future__ import annotations
@@ -27,7 +28,7 @@ import promote_prop_candidates as promote
 import prop_repairs
 import render_prop_candidates as review
 
-GAME_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+GAME_RE = re.compile(r"^(?:themes/)?[a-z0-9]+(?:-[a-z0-9]+)*$")
 FOLDER_RE = re.compile(r"^[A-Za-z0-9]+(?:[-_.][A-Za-z0-9]+)*$")
 SHEETS_SCHEMA = "game-prop-sheets@1"
 DEFINITION = classify.DEFAULT_DEFINITION
@@ -43,7 +44,8 @@ class Files:
         if not GAME_RE.fullmatch(game):
             raise GamePropsError(f"{game!r} cannot be the folder of a game")
         self.game, self.repo = game, repo
-        self.folder = repo / "games" / game
+        # "themes/<pack>" is one of the engine's own packs, and lies beside "games".
+        self.folder = repo / game if "/" in game else repo / "games" / game
         self.props = self.folder / "props"
         self.assets = self.folder / "assets"
         if not (self.props / "regions.json").is_file():

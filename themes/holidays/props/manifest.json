@@ -1,0 +1,2490 @@
+{
+  "schemaVersion": "asset-manifest@1",
+  "assetType": "world_prop",
+  "collectionName": "World Props",
+  "itemCount": 68,
+  "sourceDigest": "2b23b7ef002f422a27af8abdda126d0bd1a36ee7e08fa8eb31f3cffd2ff69e7e",
+  "items": [
+    {
+      "manifestKey": "mt:authored-holidays-bright:ASEXUAL_PRIDE_FLAG",
+      "prefabName": "ASEXUAL_PRIDE_FLAG",
+      "namespace": "authored-holidays-bright",
+      "displayName": "Asexual Pride Flag",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-holidays-bright/ASEXUAL_PRIDE_FLAG.png",
+      "class": "wall-mount",
+      "sourceAtlas": {
+        "path": "themes/holidays/assets/lpc-revised-holidays/prefabs-authored-holidays-bright.png",
+        "packName": "props-authored-holidays-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 7
+      },
+      "geometry": {
+        "x": 12,
+        "y": 0,
+        "width": 2,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 2
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "db40213983d429c3a8cec194f78533efad45e3f2514c92c6d235958cdc752b2c"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-bright:BISEXUAL_PRIDE_FLAG",
+      "prefabName": "BISEXUAL_PRIDE_FLAG",
+      "namespace": "authored-holidays-bright",
+      "displayName": "Bisexual Pride Flag",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-holidays-bright/BISEXUAL_PRIDE_FLAG.png",
+      "class": "wall-mount",
+      "sourceAtlas": {
+        "path": "themes/holidays/assets/lpc-revised-holidays/prefabs-authored-holidays-bright.png",
+        "packName": "props-authored-holidays-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 7
+      },
+      "geometry": {
+        "x": 14,
+        "y": 0,
+        "width": 2,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 2
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "f4bf7968330f1626f1543f61d30ac67281cbdb54426ea1ce983824a2ddb12ca8"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-bright:BLACK_GIFT_BAG",
+      "prefabName": "BLACK_GIFT_BAG",
+      "namespace": "authored-holidays-bright",
+      "displayName": "Black Gift Bag",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-holidays-bright/BLACK_GIFT_BAG.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/holidays/assets/lpc-revised-holidays/prefabs-authored-holidays-bright.png",
+        "packName": "props-authored-holidays-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 7
+      },
+      "geometry": {
+        "x": 12,
+        "y": 4,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "85dc95ba9b6305cfb0ee2ca9fa9c9d2d512bb4e44fd5947b4e3c3b685f860104"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-bright:BLACK_PRESENT",
+      "prefabName": "BLACK_PRESENT",
+      "namespace": "authored-holidays-bright",
+      "displayName": "Black Present",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-holidays-bright/BLACK_PRESENT.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/holidays/assets/lpc-revised-holidays/prefabs-authored-holidays-bright.png",
+        "packName": "props-authored-holidays-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 7
+      },
+      "geometry": {
+        "x": 13,
+        "y": 4,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "ba7dbe024cfba34128e697df05cde533998bc8ccb40fa6749c27c1018a2da844"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-bright:BLUE_GIFT_BAG",
+      "prefabName": "BLUE_GIFT_BAG",
+      "namespace": "authored-holidays-bright",
+      "displayName": "Blue Gift Bag",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-holidays-bright/BLUE_GIFT_BAG.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/holidays/assets/lpc-revised-holidays/prefabs-authored-holidays-bright.png",
+        "packName": "props-authored-holidays-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 7
+      },
+      "geometry": {
+        "x": 14,
+        "y": 4,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "be6063aa1d39ffa90964cdadbac69d75904dae31038d3e033952e050907cf22f"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-bright:BLUE_PRESENT",
+      "prefabName": "BLUE_PRESENT",
+      "namespace": "authored-holidays-bright",
+      "displayName": "Blue Present",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-holidays-bright/BLUE_PRESENT.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/holidays/assets/lpc-revised-holidays/prefabs-authored-holidays-bright.png",
+        "packName": "props-authored-holidays-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 7
+      },
+      "geometry": {
+        "x": 15,
+        "y": 4,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "7064f4a20610ee3937f53ccb51f36730066d56fdcfe3f9081d70af14260a9655"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-bright:CHRISTMAS_TREE_LIT_A",
+      "prefabName": "CHRISTMAS_TREE_LIT_A",
+      "namespace": "authored-holidays-bright",
+      "displayName": "Christmas Tree Lit A",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-holidays-bright/CHRISTMAS_TREE_LIT_A.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/holidays/assets/lpc-revised-holidays/prefabs-authored-holidays-bright.png",
+        "packName": "props-authored-holidays-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 7
+      },
+      "geometry": {
+        "x": 0,
+        "y": 0,
+        "width": 3,
+        "height": 4,
+        "footprintRows": 1,
+        "overheadRows": 3,
+        "footprint": {
+          "x": 0,
+          "width": 3
+        }
+      },
+      "collisionGrid": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "c4af96c24aac0eced7b63e52e4b9f911df9d9810d77185f67542e190e876056c"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-bright:CHRISTMAS_TREE_LIT_B",
+      "prefabName": "CHRISTMAS_TREE_LIT_B",
+      "namespace": "authored-holidays-bright",
+      "displayName": "Christmas Tree Lit B",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-holidays-bright/CHRISTMAS_TREE_LIT_B.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/holidays/assets/lpc-revised-holidays/prefabs-authored-holidays-bright.png",
+        "packName": "props-authored-holidays-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 7
+      },
+      "geometry": {
+        "x": 3,
+        "y": 0,
+        "width": 3,
+        "height": 4,
+        "footprintRows": 1,
+        "overheadRows": 3,
+        "footprint": {
+          "x": 0,
+          "width": 3
+        }
+      },
+      "collisionGrid": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "a5286b3f8b9af30003fa74615ae95781d25ed5edf66cfb0f91818214b15ae7ea"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-bright:GARLAND_LIT_A",
+      "prefabName": "GARLAND_LIT_A",
+      "namespace": "authored-holidays-bright",
+      "displayName": "Garland Lit A",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-holidays-bright/GARLAND_LIT_A.png",
+      "class": "wall-mount",
+      "sourceAtlas": {
+        "path": "themes/holidays/assets/lpc-revised-holidays/prefabs-authored-holidays-bright.png",
+        "packName": "props-authored-holidays-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 7
+      },
+      "geometry": {
+        "x": 0,
+        "y": 5,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "e5cb0c27af2d456872e3653e41bfdc709684dbfcc258efb662a922257741437e"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-bright:GARLAND_LIT_B",
+      "prefabName": "GARLAND_LIT_B",
+      "namespace": "authored-holidays-bright",
+      "displayName": "Garland Lit B",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-holidays-bright/GARLAND_LIT_B.png",
+      "class": "wall-mount",
+      "sourceAtlas": {
+        "path": "themes/holidays/assets/lpc-revised-holidays/prefabs-authored-holidays-bright.png",
+        "packName": "props-authored-holidays-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 7
+      },
+      "geometry": {
+        "x": 1,
+        "y": 5,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "05c5c6dc5a204b000dffec3b0c396282ffd8fb925ba2a23fbe5090bbcb26d021"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-bright:GARLAND_WITH_GOLD_BOW_LIT_A",
+      "prefabName": "GARLAND_WITH_GOLD_BOW_LIT_A",
+      "namespace": "authored-holidays-bright",
+      "displayName": "Garland With Gold Bow Lit A",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-holidays-bright/GARLAND_WITH_GOLD_BOW_LIT_A.png",
+      "class": "wall-mount",
+      "sourceAtlas": {
+        "path": "themes/holidays/assets/lpc-revised-holidays/prefabs-authored-holidays-bright.png",
+        "packName": "props-authored-holidays-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 7
+      },
+      "geometry": {
+        "x": 2,
+        "y": 5,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "fb2512df1ed0a1f42dda2198aabc969bac6840835b4313d78fc3f74344a4a480"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-bright:GARLAND_WITH_GOLD_BOW_LIT_B",
+      "prefabName": "GARLAND_WITH_GOLD_BOW_LIT_B",
+      "namespace": "authored-holidays-bright",
+      "displayName": "Garland With Gold Bow Lit B",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-holidays-bright/GARLAND_WITH_GOLD_BOW_LIT_B.png",
+      "class": "wall-mount",
+      "sourceAtlas": {
+        "path": "themes/holidays/assets/lpc-revised-holidays/prefabs-authored-holidays-bright.png",
+        "packName": "props-authored-holidays-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 7
+      },
+      "geometry": {
+        "x": 3,
+        "y": 5,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "586d3a1d44dd2106ea437c3c5d67ef21cb129ac5285638c7aee4293f1ef659f3"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-bright:GOLD_BOW",
+      "prefabName": "GOLD_BOW",
+      "namespace": "authored-holidays-bright",
+      "displayName": "Gold Bow",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-holidays-bright/GOLD_BOW.png",
+      "class": "wall-mount",
+      "sourceAtlas": {
+        "path": "themes/holidays/assets/lpc-revised-holidays/prefabs-authored-holidays-bright.png",
+        "packName": "props-authored-holidays-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 7
+      },
+      "geometry": {
+        "x": 4,
+        "y": 5,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "7c3d2267e5ec46bc56792997a2685bee6ab92a85954a567eb5536b8bc6f93400"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-bright:GREEN_BOW",
+      "prefabName": "GREEN_BOW",
+      "namespace": "authored-holidays-bright",
+      "displayName": "Green Bow",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-holidays-bright/GREEN_BOW.png",
+      "class": "wall-mount",
+      "sourceAtlas": {
+        "path": "themes/holidays/assets/lpc-revised-holidays/prefabs-authored-holidays-bright.png",
+        "packName": "props-authored-holidays-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 7
+      },
+      "geometry": {
+        "x": 5,
+        "y": 5,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "36ad147ccc479b488c469be6e44917acfd410ef07e015b56679c19b8784582e0"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-bright:GREEN_PRESENT",
+      "prefabName": "GREEN_PRESENT",
+      "namespace": "authored-holidays-bright",
+      "displayName": "Green Present",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-holidays-bright/GREEN_PRESENT.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/holidays/assets/lpc-revised-holidays/prefabs-authored-holidays-bright.png",
+        "packName": "props-authored-holidays-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 7
+      },
+      "geometry": {
+        "x": 6,
+        "y": 5,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "8890e11e72031e762ffc820876ba64e2300d21a2759a43efc50740cdb8b3a8e3"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-bright:LARGE_GREEN_PRESENT",
+      "prefabName": "LARGE_GREEN_PRESENT",
+      "namespace": "authored-holidays-bright",
+      "displayName": "Large Green Present",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-holidays-bright/LARGE_GREEN_PRESENT.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/holidays/assets/lpc-revised-holidays/prefabs-authored-holidays-bright.png",
+        "packName": "props-authored-holidays-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 7
+      },
+      "geometry": {
+        "x": 7,
+        "y": 5,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "4301150fff0b6b89cdd7f1ed7d716be498627ba1ed7ec45366d8f5d3361d8c1e"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-bright:LARGE_RED_PRESENT",
+      "prefabName": "LARGE_RED_PRESENT",
+      "namespace": "authored-holidays-bright",
+      "displayName": "Large Red Present",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-holidays-bright/LARGE_RED_PRESENT.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/holidays/assets/lpc-revised-holidays/prefabs-authored-holidays-bright.png",
+        "packName": "props-authored-holidays-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 7
+      },
+      "geometry": {
+        "x": 8,
+        "y": 5,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "034e395cc6c3a1cfd6f4b5fe11953c309d3aa2cef86330885af62a9f6a2beab8"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-bright:MANTEL_GARLAND_LIT_A",
+      "prefabName": "MANTEL_GARLAND_LIT_A",
+      "namespace": "authored-holidays-bright",
+      "displayName": "Mantel Garland Lit A",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-holidays-bright/MANTEL_GARLAND_LIT_A.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/holidays/assets/lpc-revised-holidays/prefabs-authored-holidays-bright.png",
+        "packName": "props-authored-holidays-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 7
+      },
+      "geometry": {
+        "x": 6,
+        "y": 0,
+        "width": 3,
+        "height": 4,
+        "footprintRows": 0,
+        "overheadRows": 4,
+        "footprint": {
+          "x": 0,
+          "width": 3
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "ae6917f61630b6651fb6b162d524e5158763dd6a419e6821d50874dfa3f61783"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-bright:MANTEL_GARLAND_LIT_B",
+      "prefabName": "MANTEL_GARLAND_LIT_B",
+      "namespace": "authored-holidays-bright",
+      "displayName": "Mantel Garland Lit B",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-holidays-bright/MANTEL_GARLAND_LIT_B.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/holidays/assets/lpc-revised-holidays/prefabs-authored-holidays-bright.png",
+        "packName": "props-authored-holidays-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 7
+      },
+      "geometry": {
+        "x": 9,
+        "y": 0,
+        "width": 3,
+        "height": 4,
+        "footprintRows": 0,
+        "overheadRows": 4,
+        "footprint": {
+          "x": 0,
+          "width": 3
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "161554b37cd97fe2f24b16199b00ff4b72de94c003b6aae9ef5efd1675817a79"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-bright:NONBINARY_PRIDE_FLAG",
+      "prefabName": "NONBINARY_PRIDE_FLAG",
+      "namespace": "authored-holidays-bright",
+      "displayName": "Nonbinary Pride Flag",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-holidays-bright/NONBINARY_PRIDE_FLAG.png",
+      "class": "wall-mount",
+      "sourceAtlas": {
+        "path": "themes/holidays/assets/lpc-revised-holidays/prefabs-authored-holidays-bright.png",
+        "packName": "props-authored-holidays-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 7
+      },
+      "geometry": {
+        "x": 0,
+        "y": 4,
+        "width": 2,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 2
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "c4d152dac7d74525996e05f84e3731fe5da852460e262136f559ac9d60e39848"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-bright:PROGRESS_PRIDE_FLAG",
+      "prefabName": "PROGRESS_PRIDE_FLAG",
+      "namespace": "authored-holidays-bright",
+      "displayName": "Progress Pride Flag",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-holidays-bright/PROGRESS_PRIDE_FLAG.png",
+      "class": "wall-mount",
+      "sourceAtlas": {
+        "path": "themes/holidays/assets/lpc-revised-holidays/prefabs-authored-holidays-bright.png",
+        "packName": "props-authored-holidays-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 7
+      },
+      "geometry": {
+        "x": 2,
+        "y": 4,
+        "width": 2,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 2
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "fb0fe9e9d6d4faf8078b9e68154ae4b33cc538cd5a71491f2e334ed44199cffb"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-bright:PURPLE_PRESENT",
+      "prefabName": "PURPLE_PRESENT",
+      "namespace": "authored-holidays-bright",
+      "displayName": "Purple Present",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-holidays-bright/PURPLE_PRESENT.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/holidays/assets/lpc-revised-holidays/prefabs-authored-holidays-bright.png",
+        "packName": "props-authored-holidays-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 7
+      },
+      "geometry": {
+        "x": 9,
+        "y": 5,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "fa57df6a93a40d67ccba3f82db5810f3c5368b75beb500ddadb5f913ce308cce"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-bright:RAINBOW_FLAG",
+      "prefabName": "RAINBOW_FLAG",
+      "namespace": "authored-holidays-bright",
+      "displayName": "Rainbow Flag",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-holidays-bright/RAINBOW_FLAG.png",
+      "class": "wall-mount",
+      "sourceAtlas": {
+        "path": "themes/holidays/assets/lpc-revised-holidays/prefabs-authored-holidays-bright.png",
+        "packName": "props-authored-holidays-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 7
+      },
+      "geometry": {
+        "x": 4,
+        "y": 4,
+        "width": 2,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 2
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "9b3ac2ccabff5f9d7882bf739340689e56606b912316e229d8ea3f60721f7f2a"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-bright:RED_BOW",
+      "prefabName": "RED_BOW",
+      "namespace": "authored-holidays-bright",
+      "displayName": "Red Bow",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-holidays-bright/RED_BOW.png",
+      "class": "wall-mount",
+      "sourceAtlas": {
+        "path": "themes/holidays/assets/lpc-revised-holidays/prefabs-authored-holidays-bright.png",
+        "packName": "props-authored-holidays-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 7
+      },
+      "geometry": {
+        "x": 10,
+        "y": 5,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "4be1a0214f0dd2544835c2aff0a23759add3cffd8525d897e92c2092c5685f8b"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-bright:SMALL_GOLD_PRESENT",
+      "prefabName": "SMALL_GOLD_PRESENT",
+      "namespace": "authored-holidays-bright",
+      "displayName": "Small Gold Present",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-holidays-bright/SMALL_GOLD_PRESENT.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/holidays/assets/lpc-revised-holidays/prefabs-authored-holidays-bright.png",
+        "packName": "props-authored-holidays-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 7
+      },
+      "geometry": {
+        "x": 11,
+        "y": 5,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "9c5525584fa37651407a6b61e8975799fc3d0563eaa961e12c74f382c8197377"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-bright:SMALL_GRAY_PRESENT",
+      "prefabName": "SMALL_GRAY_PRESENT",
+      "namespace": "authored-holidays-bright",
+      "displayName": "Small Gray Present",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-holidays-bright/SMALL_GRAY_PRESENT.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/holidays/assets/lpc-revised-holidays/prefabs-authored-holidays-bright.png",
+        "packName": "props-authored-holidays-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 7
+      },
+      "geometry": {
+        "x": 12,
+        "y": 5,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "c104269e47861ca5bd03e1446d7a83fd7b89637710d8c02fe61846fa6b40b8c9"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-bright:STRING_LIGHTS_LIT_A",
+      "prefabName": "STRING_LIGHTS_LIT_A",
+      "namespace": "authored-holidays-bright",
+      "displayName": "String Lights Lit A",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-holidays-bright/STRING_LIGHTS_LIT_A.png",
+      "class": "wall-mount",
+      "sourceAtlas": {
+        "path": "themes/holidays/assets/lpc-revised-holidays/prefabs-authored-holidays-bright.png",
+        "packName": "props-authored-holidays-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 7
+      },
+      "geometry": {
+        "x": 6,
+        "y": 4,
+        "width": 2,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 2
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "ce26395d04394d81790804275f7ae48b438a09cb5a9c565244932f8951ae1a6e"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-bright:STRING_LIGHTS_LIT_B",
+      "prefabName": "STRING_LIGHTS_LIT_B",
+      "namespace": "authored-holidays-bright",
+      "displayName": "String Lights Lit B",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-holidays-bright/STRING_LIGHTS_LIT_B.png",
+      "class": "wall-mount",
+      "sourceAtlas": {
+        "path": "themes/holidays/assets/lpc-revised-holidays/prefabs-authored-holidays-bright.png",
+        "packName": "props-authored-holidays-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 7
+      },
+      "geometry": {
+        "x": 8,
+        "y": 4,
+        "width": 2,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 2
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "9f12f0582a62f09d1e6942d7f184fda7f6f1449a4790675a45bed7def0902a59"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-bright:TRANSGENDER_PRIDE_FLAG",
+      "prefabName": "TRANSGENDER_PRIDE_FLAG",
+      "namespace": "authored-holidays-bright",
+      "displayName": "Transgender Pride Flag",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-holidays-bright/TRANSGENDER_PRIDE_FLAG.png",
+      "class": "wall-mount",
+      "sourceAtlas": {
+        "path": "themes/holidays/assets/lpc-revised-holidays/prefabs-authored-holidays-bright.png",
+        "packName": "props-authored-holidays-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 7
+      },
+      "geometry": {
+        "x": 10,
+        "y": 4,
+        "width": 2,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 2
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "d715a3db3b203f00ec371ae5f72a339ec302e42b296510196154a282dd67d42f"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-bright:WHITE_BOW",
+      "prefabName": "WHITE_BOW",
+      "namespace": "authored-holidays-bright",
+      "displayName": "White Bow",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-holidays-bright/WHITE_BOW.png",
+      "class": "wall-mount",
+      "sourceAtlas": {
+        "path": "themes/holidays/assets/lpc-revised-holidays/prefabs-authored-holidays-bright.png",
+        "packName": "props-authored-holidays-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 7
+      },
+      "geometry": {
+        "x": 13,
+        "y": 5,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "ed5f9776ae604afb75390fe1f4483edf75f9d635128ed5dd12895b8a65a23200"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-bright:WHITE_PRESENT",
+      "prefabName": "WHITE_PRESENT",
+      "namespace": "authored-holidays-bright",
+      "displayName": "White Present",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-holidays-bright/WHITE_PRESENT.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/holidays/assets/lpc-revised-holidays/prefabs-authored-holidays-bright.png",
+        "packName": "props-authored-holidays-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 7
+      },
+      "geometry": {
+        "x": 14,
+        "y": 5,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "ca7e3050b984da39eb63873ba425a37a61fdf280a88826761315d747c81a1092"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-bright:WREATH_LIT_A",
+      "prefabName": "WREATH_LIT_A",
+      "namespace": "authored-holidays-bright",
+      "displayName": "Wreath Lit A",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-holidays-bright/WREATH_LIT_A.png",
+      "class": "wall-mount",
+      "sourceAtlas": {
+        "path": "themes/holidays/assets/lpc-revised-holidays/prefabs-authored-holidays-bright.png",
+        "packName": "props-authored-holidays-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 7
+      },
+      "geometry": {
+        "x": 15,
+        "y": 5,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "41fc226bf48d2e802e510603cd841775515e5f671416a149c3c65a051844ebb4"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-bright:WREATH_LIT_B",
+      "prefabName": "WREATH_LIT_B",
+      "namespace": "authored-holidays-bright",
+      "displayName": "Wreath Lit B",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-holidays-bright/WREATH_LIT_B.png",
+      "class": "wall-mount",
+      "sourceAtlas": {
+        "path": "themes/holidays/assets/lpc-revised-holidays/prefabs-authored-holidays-bright.png",
+        "packName": "props-authored-holidays-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 7
+      },
+      "geometry": {
+        "x": 0,
+        "y": 6,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "ecef4a3a3d0c4ca74bbc15f13a11bc769ac246d7e72e3bd0de3d52cc10937632"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-bright:YELLOW_PRESENT",
+      "prefabName": "YELLOW_PRESENT",
+      "namespace": "authored-holidays-bright",
+      "displayName": "Yellow Present",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-holidays-bright/YELLOW_PRESENT.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/holidays/assets/lpc-revised-holidays/prefabs-authored-holidays-bright.png",
+        "packName": "props-authored-holidays-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 7
+      },
+      "geometry": {
+        "x": 1,
+        "y": 6,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "31aa2efe8f3def8debce87f2be63a7e63d39c0690b4cba732c3b126a350be6e8"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-drawn:BAT_GARLAND",
+      "prefabName": "BAT_GARLAND",
+      "namespace": "authored-holidays-drawn",
+      "displayName": "Bat Garland",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-holidays-drawn/BAT_GARLAND.png",
+      "class": "wall-mount",
+      "sourceAtlas": {
+        "path": "themes/holidays/assets/drawn-holidays/prefabs-authored-holidays-drawn.png",
+        "packName": "props-authored-holidays-drawn",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 4
+      },
+      "geometry": {
+        "x": 6,
+        "y": 0,
+        "width": 2,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 2
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "project-owned",
+      "licenseShareAlike": false,
+      "sourceDigest": "c878991ecf994f5288f605c1f40e407bc9643b35284595ff91f7f88c09df7728"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-drawn:BIRTHDAY_CAKE_LIT_A",
+      "prefabName": "BIRTHDAY_CAKE_LIT_A",
+      "namespace": "authored-holidays-drawn",
+      "displayName": "Birthday Cake Lit A",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-holidays-drawn/BIRTHDAY_CAKE_LIT_A.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/holidays/assets/drawn-holidays/prefabs-authored-holidays-drawn.png",
+        "packName": "props-authored-holidays-drawn",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 4
+      },
+      "geometry": {
+        "x": 0,
+        "y": 2,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "project-owned",
+      "licenseShareAlike": false,
+      "sourceDigest": "a801ce090ea38ce3c9980e6d2cfcc5f9789e8fcaef45693694fd850fb2137ecd"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-drawn:BIRTHDAY_CAKE_LIT_B",
+      "prefabName": "BIRTHDAY_CAKE_LIT_B",
+      "namespace": "authored-holidays-drawn",
+      "displayName": "Birthday Cake Lit B",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-holidays-drawn/BIRTHDAY_CAKE_LIT_B.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/holidays/assets/drawn-holidays/prefabs-authored-holidays-drawn.png",
+        "packName": "props-authored-holidays-drawn",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 4
+      },
+      "geometry": {
+        "x": 1,
+        "y": 2,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "project-owned",
+      "licenseShareAlike": false,
+      "sourceDigest": "1c320f2e1c07550bc34a6a57cb9adac97ce8c5e4444bbb9e0251f598d4480411"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-drawn:BIRTHDAY_CAKE_UNLIT",
+      "prefabName": "BIRTHDAY_CAKE_UNLIT",
+      "namespace": "authored-holidays-drawn",
+      "displayName": "Birthday Cake Unlit",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-holidays-drawn/BIRTHDAY_CAKE_UNLIT.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/holidays/assets/drawn-holidays/prefabs-authored-holidays-drawn.png",
+        "packName": "props-authored-holidays-drawn",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 4
+      },
+      "geometry": {
+        "x": 2,
+        "y": 2,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "project-owned",
+      "licenseShareAlike": false,
+      "sourceDigest": "9812470694586f17fe10dd4618dc71789321753937c19ead304400536b93ac74"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-drawn:BLUE_AND_WHITE_BALLOONS",
+      "prefabName": "BLUE_AND_WHITE_BALLOONS",
+      "namespace": "authored-holidays-drawn",
+      "displayName": "Blue And White Balloons",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-holidays-drawn/BLUE_AND_WHITE_BALLOONS.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/holidays/assets/drawn-holidays/prefabs-authored-holidays-drawn.png",
+        "packName": "props-authored-holidays-drawn",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 4
+      },
+      "geometry": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "project-owned",
+      "licenseShareAlike": false,
+      "sourceDigest": "c9a80e1344c0362518b4d1268341878b4ebd25013f6244dae69177bcb1d45b7a"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-drawn:BOWL_OF_CANDY",
+      "prefabName": "BOWL_OF_CANDY",
+      "namespace": "authored-holidays-drawn",
+      "displayName": "Bowl Of Candy",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-holidays-drawn/BOWL_OF_CANDY.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/holidays/assets/drawn-holidays/prefabs-authored-holidays-drawn.png",
+        "packName": "props-authored-holidays-drawn",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 4
+      },
+      "geometry": {
+        "x": 3,
+        "y": 2,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "project-owned",
+      "licenseShareAlike": false,
+      "sourceDigest": "50d2b9f705290c38bf25544cacac843856fc5e5b13f8eb0367189ddadf2fd1ec"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-drawn:BRIGHT_BALLOONS",
+      "prefabName": "BRIGHT_BALLOONS",
+      "namespace": "authored-holidays-drawn",
+      "displayName": "Bright Balloons",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-holidays-drawn/BRIGHT_BALLOONS.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/holidays/assets/drawn-holidays/prefabs-authored-holidays-drawn.png",
+        "packName": "props-authored-holidays-drawn",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 4
+      },
+      "geometry": {
+        "x": 1,
+        "y": 0,
+        "width": 1,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "project-owned",
+      "licenseShareAlike": false,
+      "sourceDigest": "493d3a6b89548c58c5aea4f1bd109d613913d0045c5f907c3bc7eea52e2b2af8"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-drawn:BRIGHT_BUNTING",
+      "prefabName": "BRIGHT_BUNTING",
+      "namespace": "authored-holidays-drawn",
+      "displayName": "Bright Bunting",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-holidays-drawn/BRIGHT_BUNTING.png",
+      "class": "wall-mount",
+      "sourceAtlas": {
+        "path": "themes/holidays/assets/drawn-holidays/prefabs-authored-holidays-drawn.png",
+        "packName": "props-authored-holidays-drawn",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 4
+      },
+      "geometry": {
+        "x": 8,
+        "y": 0,
+        "width": 2,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 2
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "project-owned",
+      "licenseShareAlike": false,
+      "sourceDigest": "9456f5cf8747061839ee7aacadf48c8e953770d8e4d8bee6f4fb7c565b90b1d8"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-drawn:CARVED_PUMPKIN_LIT_A",
+      "prefabName": "CARVED_PUMPKIN_LIT_A",
+      "namespace": "authored-holidays-drawn",
+      "displayName": "Carved Pumpkin Lit A",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-holidays-drawn/CARVED_PUMPKIN_LIT_A.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/holidays/assets/drawn-holidays/prefabs-authored-holidays-drawn.png",
+        "packName": "props-authored-holidays-drawn",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 4
+      },
+      "geometry": {
+        "x": 4,
+        "y": 2,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 1,
+        "overheadRows": 0,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          1
+        ]
+      ],
+      "electedLicense": "project-owned",
+      "licenseShareAlike": false,
+      "sourceDigest": "1c43b49eba0863c81e5d77683f37f3a9db990bf10e1e3e0af68cfe834fb38122"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-drawn:CARVED_PUMPKIN_LIT_B",
+      "prefabName": "CARVED_PUMPKIN_LIT_B",
+      "namespace": "authored-holidays-drawn",
+      "displayName": "Carved Pumpkin Lit B",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-holidays-drawn/CARVED_PUMPKIN_LIT_B.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/holidays/assets/drawn-holidays/prefabs-authored-holidays-drawn.png",
+        "packName": "props-authored-holidays-drawn",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 4
+      },
+      "geometry": {
+        "x": 5,
+        "y": 2,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 1,
+        "overheadRows": 0,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          1
+        ]
+      ],
+      "electedLicense": "project-owned",
+      "licenseShareAlike": false,
+      "sourceDigest": "ff3201e32f9c300b9cac3e9679e9cad8805c71423f2a733bf11f44360a03df7e"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-drawn:CARVED_PUMPKIN_UNLIT",
+      "prefabName": "CARVED_PUMPKIN_UNLIT",
+      "namespace": "authored-holidays-drawn",
+      "displayName": "Carved Pumpkin Unlit",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-holidays-drawn/CARVED_PUMPKIN_UNLIT.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/holidays/assets/drawn-holidays/prefabs-authored-holidays-drawn.png",
+        "packName": "props-authored-holidays-drawn",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 4
+      },
+      "geometry": {
+        "x": 6,
+        "y": 2,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 1,
+        "overheadRows": 0,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          1
+        ]
+      ],
+      "electedLicense": "project-owned",
+      "licenseShareAlike": false,
+      "sourceDigest": "6b69fab0a347c575a939a62f26c06497a7febeb8ed053362127ca65dbb83bcd3"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-drawn:GINGERBREAD_HOUSE",
+      "prefabName": "GINGERBREAD_HOUSE",
+      "namespace": "authored-holidays-drawn",
+      "displayName": "Gingerbread House",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-holidays-drawn/GINGERBREAD_HOUSE.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/holidays/assets/drawn-holidays/prefabs-authored-holidays-drawn.png",
+        "packName": "props-authored-holidays-drawn",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 4
+      },
+      "geometry": {
+        "x": 7,
+        "y": 2,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "project-owned",
+      "licenseShareAlike": false,
+      "sourceDigest": "6ac2f731f70d1bc09f9fec20ca247442c52bdba5921c680c9dff31ec81d1832c"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-drawn:GRAVESTONE",
+      "prefabName": "GRAVESTONE",
+      "namespace": "authored-holidays-drawn",
+      "displayName": "Gravestone",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-holidays-drawn/GRAVESTONE.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/holidays/assets/drawn-holidays/prefabs-authored-holidays-drawn.png",
+        "packName": "props-authored-holidays-drawn",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 4
+      },
+      "geometry": {
+        "x": 8,
+        "y": 2,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 1,
+        "overheadRows": 0,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          1
+        ]
+      ],
+      "electedLicense": "project-owned",
+      "licenseShareAlike": false,
+      "sourceDigest": "65de15bb2da1b78a331af4c1873643b306078d0201654129502c80b911b02762"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-drawn:GREEN_STOCKING",
+      "prefabName": "GREEN_STOCKING",
+      "namespace": "authored-holidays-drawn",
+      "displayName": "Green Stocking",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-holidays-drawn/GREEN_STOCKING.png",
+      "class": "wall-mount",
+      "sourceAtlas": {
+        "path": "themes/holidays/assets/drawn-holidays/prefabs-authored-holidays-drawn.png",
+        "packName": "props-authored-holidays-drawn",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 4
+      },
+      "geometry": {
+        "x": 9,
+        "y": 2,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "project-owned",
+      "licenseShareAlike": false,
+      "sourceDigest": "a81d4415bad87a006bf965c850a1f901d364a0a9f6b589a5e67c625d0a94de23"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-drawn:HANGING_GHOST",
+      "prefabName": "HANGING_GHOST",
+      "namespace": "authored-holidays-drawn",
+      "displayName": "Hanging Ghost",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-holidays-drawn/HANGING_GHOST.png",
+      "class": "wall-mount",
+      "sourceAtlas": {
+        "path": "themes/holidays/assets/drawn-holidays/prefabs-authored-holidays-drawn.png",
+        "packName": "props-authored-holidays-drawn",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 4
+      },
+      "geometry": {
+        "x": 2,
+        "y": 0,
+        "width": 1,
+        "height": 2,
+        "footprintRows": 0,
+        "overheadRows": 2,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "project-owned",
+      "licenseShareAlike": false,
+      "sourceDigest": "a77235dde3f23e13df386b9b53aa7b1ee12d60fe86c62ac69c67993cc6a2dcfc"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-drawn:KINARA_LIT_A",
+      "prefabName": "KINARA_LIT_A",
+      "namespace": "authored-holidays-drawn",
+      "displayName": "Kinara Lit A",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-holidays-drawn/KINARA_LIT_A.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/holidays/assets/drawn-holidays/prefabs-authored-holidays-drawn.png",
+        "packName": "props-authored-holidays-drawn",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 4
+      },
+      "geometry": {
+        "x": 10,
+        "y": 2,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "project-owned",
+      "licenseShareAlike": false,
+      "sourceDigest": "fbcb6bab9f44ef3f3c4dd35d7896ce1f69081bd94d7faf44ac5eb706f574f547"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-drawn:KINARA_LIT_B",
+      "prefabName": "KINARA_LIT_B",
+      "namespace": "authored-holidays-drawn",
+      "displayName": "Kinara Lit B",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-holidays-drawn/KINARA_LIT_B.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/holidays/assets/drawn-holidays/prefabs-authored-holidays-drawn.png",
+        "packName": "props-authored-holidays-drawn",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 4
+      },
+      "geometry": {
+        "x": 11,
+        "y": 2,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "project-owned",
+      "licenseShareAlike": false,
+      "sourceDigest": "6944ac0fc9fddac4b2353b448ad8d005b4e41b66bcf804507dd99af7ea7a5d7f"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-drawn:KINARA_UNLIT",
+      "prefabName": "KINARA_UNLIT",
+      "namespace": "authored-holidays-drawn",
+      "displayName": "Kinara Unlit",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-holidays-drawn/KINARA_UNLIT.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/holidays/assets/drawn-holidays/prefabs-authored-holidays-drawn.png",
+        "packName": "props-authored-holidays-drawn",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 4
+      },
+      "geometry": {
+        "x": 12,
+        "y": 2,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "project-owned",
+      "licenseShareAlike": false,
+      "sourceDigest": "0d54cbab5027368d5db2ffbb7a94073a515cdc69181f08b883259f44ee3cb00d"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-drawn:MENORAH_LIT_A",
+      "prefabName": "MENORAH_LIT_A",
+      "namespace": "authored-holidays-drawn",
+      "displayName": "Menorah Lit A",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-holidays-drawn/MENORAH_LIT_A.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/holidays/assets/drawn-holidays/prefabs-authored-holidays-drawn.png",
+        "packName": "props-authored-holidays-drawn",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 4
+      },
+      "geometry": {
+        "x": 13,
+        "y": 2,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "project-owned",
+      "licenseShareAlike": false,
+      "sourceDigest": "e6727aac936e47cb449a8706063872bd858e92c63c3a2ff7d61b9eca98d86e12"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-drawn:MENORAH_LIT_B",
+      "prefabName": "MENORAH_LIT_B",
+      "namespace": "authored-holidays-drawn",
+      "displayName": "Menorah Lit B",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-holidays-drawn/MENORAH_LIT_B.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/holidays/assets/drawn-holidays/prefabs-authored-holidays-drawn.png",
+        "packName": "props-authored-holidays-drawn",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 4
+      },
+      "geometry": {
+        "x": 14,
+        "y": 2,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "project-owned",
+      "licenseShareAlike": false,
+      "sourceDigest": "a90057a9362b4581eea5f4a958272021499bd379ced5a1f6c266b471ce09b1d7"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-drawn:MENORAH_UNLIT",
+      "prefabName": "MENORAH_UNLIT",
+      "namespace": "authored-holidays-drawn",
+      "displayName": "Menorah Unlit",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-holidays-drawn/MENORAH_UNLIT.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/holidays/assets/drawn-holidays/prefabs-authored-holidays-drawn.png",
+        "packName": "props-authored-holidays-drawn",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 4
+      },
+      "geometry": {
+        "x": 15,
+        "y": 2,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "project-owned",
+      "licenseShareAlike": false,
+      "sourceDigest": "938184597a36c4284fd323b2c12f7082a440735310d1b7566dae046bbb196678"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-drawn:ORANGE_AND_BLACK_BUNTING",
+      "prefabName": "ORANGE_AND_BLACK_BUNTING",
+      "namespace": "authored-holidays-drawn",
+      "displayName": "Orange And Black Bunting",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-holidays-drawn/ORANGE_AND_BLACK_BUNTING.png",
+      "class": "wall-mount",
+      "sourceAtlas": {
+        "path": "themes/holidays/assets/drawn-holidays/prefabs-authored-holidays-drawn.png",
+        "packName": "props-authored-holidays-drawn",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 4
+      },
+      "geometry": {
+        "x": 10,
+        "y": 0,
+        "width": 2,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 2
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "project-owned",
+      "licenseShareAlike": false,
+      "sourceDigest": "0825befa0e90ca7c9ac43fbea1bf5e5e8f59f2e66c02d050717d167bc9bb0910"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-drawn:PAPER_STREAMERS",
+      "prefabName": "PAPER_STREAMERS",
+      "namespace": "authored-holidays-drawn",
+      "displayName": "Paper Streamers",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-holidays-drawn/PAPER_STREAMERS.png",
+      "class": "wall-mount",
+      "sourceAtlas": {
+        "path": "themes/holidays/assets/drawn-holidays/prefabs-authored-holidays-drawn.png",
+        "packName": "props-authored-holidays-drawn",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 4
+      },
+      "geometry": {
+        "x": 12,
+        "y": 0,
+        "width": 2,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 2
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "project-owned",
+      "licenseShareAlike": false,
+      "sourceDigest": "f62d964cf307612eea5d418ef8eda75b9a523b566beb6129abdd165a88b5cc9f"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-drawn:PARTY_HATS",
+      "prefabName": "PARTY_HATS",
+      "namespace": "authored-holidays-drawn",
+      "displayName": "Party Hats",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-holidays-drawn/PARTY_HATS.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/holidays/assets/drawn-holidays/prefabs-authored-holidays-drawn.png",
+        "packName": "props-authored-holidays-drawn",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 4
+      },
+      "geometry": {
+        "x": 0,
+        "y": 3,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "project-owned",
+      "licenseShareAlike": false,
+      "sourceDigest": "bc56ecb44f9f5a578ce4c8c1d0163e18417edd961338dd969f14041a49d7594b"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-drawn:PUMPKIN",
+      "prefabName": "PUMPKIN",
+      "namespace": "authored-holidays-drawn",
+      "displayName": "Pumpkin",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-holidays-drawn/PUMPKIN.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/holidays/assets/drawn-holidays/prefabs-authored-holidays-drawn.png",
+        "packName": "props-authored-holidays-drawn",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 4
+      },
+      "geometry": {
+        "x": 1,
+        "y": 3,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 1,
+        "overheadRows": 0,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          1
+        ]
+      ],
+      "electedLicense": "project-owned",
+      "licenseShareAlike": false,
+      "sourceDigest": "f3aebf73404c8703b02b8db4b4b01f8d513c0fe2024e0cfe38778f4844a55921"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-drawn:PUNCH_BOWL",
+      "prefabName": "PUNCH_BOWL",
+      "namespace": "authored-holidays-drawn",
+      "displayName": "Punch Bowl",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-holidays-drawn/PUNCH_BOWL.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/holidays/assets/drawn-holidays/prefabs-authored-holidays-drawn.png",
+        "packName": "props-authored-holidays-drawn",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 4
+      },
+      "geometry": {
+        "x": 2,
+        "y": 3,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "project-owned",
+      "licenseShareAlike": false,
+      "sourceDigest": "414f1b54f290f86d83e3ed49a77b1387932b0ecc8fc6e3622acb87f6f1dd95b5"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-drawn:PURPLE_AND_ORANGE_BALLOONS",
+      "prefabName": "PURPLE_AND_ORANGE_BALLOONS",
+      "namespace": "authored-holidays-drawn",
+      "displayName": "Purple And Orange Balloons",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-holidays-drawn/PURPLE_AND_ORANGE_BALLOONS.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/holidays/assets/drawn-holidays/prefabs-authored-holidays-drawn.png",
+        "packName": "props-authored-holidays-drawn",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 4
+      },
+      "geometry": {
+        "x": 3,
+        "y": 0,
+        "width": 1,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "project-owned",
+      "licenseShareAlike": false,
+      "sourceDigest": "c02a156d5f3feb5d3889cc6b58dffc6ef9bdfe7bc65bdb01fc24b997350dc020"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-drawn:RED_AND_WHITE_BALLOONS",
+      "prefabName": "RED_AND_WHITE_BALLOONS",
+      "namespace": "authored-holidays-drawn",
+      "displayName": "Red And White Balloons",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-holidays-drawn/RED_AND_WHITE_BALLOONS.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/holidays/assets/drawn-holidays/prefabs-authored-holidays-drawn.png",
+        "packName": "props-authored-holidays-drawn",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 4
+      },
+      "geometry": {
+        "x": 4,
+        "y": 0,
+        "width": 1,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "project-owned",
+      "licenseShareAlike": false,
+      "sourceDigest": "33a9ac839bac21177e0042c24afa6ae5a8144dbb358a6872c121ad27cc37fce2"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-drawn:RED_STOCKING",
+      "prefabName": "RED_STOCKING",
+      "namespace": "authored-holidays-drawn",
+      "displayName": "Red Stocking",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-holidays-drawn/RED_STOCKING.png",
+      "class": "wall-mount",
+      "sourceAtlas": {
+        "path": "themes/holidays/assets/drawn-holidays/prefabs-authored-holidays-drawn.png",
+        "packName": "props-authored-holidays-drawn",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 4
+      },
+      "geometry": {
+        "x": 3,
+        "y": 3,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "project-owned",
+      "licenseShareAlike": false,
+      "sourceDigest": "02529c40d3d7583507c5aaf0946f20da1d4ccfbe47a5c375330a92f0435340a5"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-drawn:SMALL_PUMPKINS",
+      "prefabName": "SMALL_PUMPKINS",
+      "namespace": "authored-holidays-drawn",
+      "displayName": "Small Pumpkins",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-holidays-drawn/SMALL_PUMPKINS.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/holidays/assets/drawn-holidays/prefabs-authored-holidays-drawn.png",
+        "packName": "props-authored-holidays-drawn",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 4
+      },
+      "geometry": {
+        "x": 4,
+        "y": 3,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "project-owned",
+      "licenseShareAlike": false,
+      "sourceDigest": "00e1877a00cab47f61c144b853bffeeb0a487f91833aee90e9bf33ccffaf18ba"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-drawn:SNOWMAN",
+      "prefabName": "SNOWMAN",
+      "namespace": "authored-holidays-drawn",
+      "displayName": "Snowman",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-holidays-drawn/SNOWMAN.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/holidays/assets/drawn-holidays/prefabs-authored-holidays-drawn.png",
+        "packName": "props-authored-holidays-drawn",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 4
+      },
+      "geometry": {
+        "x": 5,
+        "y": 0,
+        "width": 1,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "project-owned",
+      "licenseShareAlike": false,
+      "sourceDigest": "0c7d897ff5bc70436296f8f9cac273c6edec94956c06b417ef430ea590c531f8"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-drawn:WHITE_AND_GOLD_BUNTING",
+      "prefabName": "WHITE_AND_GOLD_BUNTING",
+      "namespace": "authored-holidays-drawn",
+      "displayName": "White And Gold Bunting",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-holidays-drawn/WHITE_AND_GOLD_BUNTING.png",
+      "class": "wall-mount",
+      "sourceAtlas": {
+        "path": "themes/holidays/assets/drawn-holidays/prefabs-authored-holidays-drawn.png",
+        "packName": "props-authored-holidays-drawn",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 4
+      },
+      "geometry": {
+        "x": 14,
+        "y": 0,
+        "width": 2,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 2
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "project-owned",
+      "licenseShareAlike": false,
+      "sourceDigest": "eae234215a913d0b9d4b81e42a0036146c1647af9c0c3667115d1b1355cc5aff"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-drawn:WHITE_PUMPKIN",
+      "prefabName": "WHITE_PUMPKIN",
+      "namespace": "authored-holidays-drawn",
+      "displayName": "White Pumpkin",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-holidays-drawn/WHITE_PUMPKIN.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/holidays/assets/drawn-holidays/prefabs-authored-holidays-drawn.png",
+        "packName": "props-authored-holidays-drawn",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 4
+      },
+      "geometry": {
+        "x": 5,
+        "y": 3,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 1,
+        "overheadRows": 0,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          1
+        ]
+      ],
+      "electedLicense": "project-owned",
+      "licenseShareAlike": false,
+      "sourceDigest": "b30412fbc8680fcf62f2cc5f14786f0f42520f3cb2f92c2cf90e308305a7de3a"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-drawn:WITCH_HAT",
+      "prefabName": "WITCH_HAT",
+      "namespace": "authored-holidays-drawn",
+      "displayName": "Witch Hat",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-holidays-drawn/WITCH_HAT.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/holidays/assets/drawn-holidays/prefabs-authored-holidays-drawn.png",
+        "packName": "props-authored-holidays-drawn",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 4
+      },
+      "geometry": {
+        "x": 6,
+        "y": 3,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "project-owned",
+      "licenseShareAlike": false,
+      "sourceDigest": "5620e5e7256d65ff1a7e6991086893f6db929008b6ac86bb7634f90ac8219da5"
+    }
+  ]
+}

@@ -56,7 +56,10 @@ export function withPrefabs<TBase extends Ctor<RoomBuilderCore>>(Base: TBase) {
       if (options.drapeDetail === true && kind !== "drape") {
         throw new Error("stampPrefab drapeDetail is valid only for drape-class prefabs");
       }
-      const anchorRow = options.anchorRow ?? yBase;
+      const yTop = yBase - prefab.h + 1;
+      // What lies flat goes in with its top row, so that it is under all that stands on it: a
+      // throne on its dais, a chair on the back of a rug.
+      const anchorRow = options.anchorRow ?? (kind === "ground-decal" ? yTop : yBase);
       // Route BY CLASS to the taxonomy layers: a tree's base lands on `flora`,
       // its canopy on `flora-above`, an object on `props`/`props-above`, etc. — so
       // they compose instead of overwriting on a shared layer.
@@ -76,7 +79,6 @@ export function withPrefabs<TBase extends Ctor<RoomBuilderCore>>(Base: TBase) {
             ? 0
             : (prefab.overheadRows ??
               Math.max(0, prefab.h - prefab.footprintRows));
-      const yTop = yBase - prefab.h + 1;
       const aboveLayer =
         overhead > 0
           ? this.layer(
@@ -107,7 +109,11 @@ export function withPrefabs<TBase extends Ctor<RoomBuilderCore>>(Base: TBase) {
             if (standsAt(prefab, fx - x, fy - (yBase - prefab.footprintRows + 1)))
               footprint.push({ x: fx, y: fy });
       }
-      this.placeExtent({ label, anchorRow, extent, footprint, exempt });
+      // Nothing that overlaps it can be anchored further north than its top row, so it is always
+      // underneath and has nothing to claim.
+      if (kind !== "ground-decal") {
+        this.placeExtent({ label, anchorRow, extent, footprint, exempt });
+      }
       for (let row = 0; row < prefab.h; row++) {
         const target = row < overhead ? aboveLayer! : lower;
         for (let col = 0; col < prefab.w; col++) {

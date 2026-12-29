@@ -1,0 +1,775 @@
+{
+  "schemaVersion": "authored-prop-approvals@1",
+  "reviews": {
+    "coast-2026-12-28": {
+      "reviewedAt": "2026-12-29T02:44:50+00:00"
+    }
+  },
+  "approvals": {
+    "BANANA_PLANT": {
+      "source": "authored-coast-fruit-trees",
+      "candidateId": "AUTHORED_COAST_FRUIT_TREES_R00C00_001",
+      "sourceSha256": "5560409dae025c38df745e91b5c2a33ae6a1cdbcecbb44548d0bae9c033b389c",
+      "candidateSha256": "77789e7f30982cc6116d759471b442947f0e14b5e3b5a92d53e72988d83b8e35",
+      "selectionSha256": "4514d80fc43f04a0b7522877481e8a0de99a5204904e20f115d6e2686beb7700",
+      "configSha256": "cb1e6873758178bf61a1218572525a8d27962686ee5ef9e207ac5368197d7f92",
+      "reviewReference": "coast-2026-12-28"
+    },
+    "BEACH_BALL": {
+      "source": "authored-coast-drawn",
+      "candidateId": "AUTHORED_COAST_DRAWN_R11C05_024",
+      "sourceSha256": "023743bc5e7d019b5a5f508e092d5a33f37aed149d8a89a1e5e4c9a18d59b442",
+      "candidateSha256": "7a272d7290e37b7b6bc3b9201da1f476a3901133955f88da9ef8b78e49870b6c",
+      "selectionSha256": "3eb004961036084e4b98454c5e522188c1073111c49a0837fd7d843607f985f0",
+      "configSha256": "8a7bc1464df8511d35dfb53eff58b22c81ff1903db1e35fc88ac2f8559b6b47e",
+      "reviewReference": "coast-2026-12-28"
+    },
+    "BLUE_BEACH_TOWEL": {
+      "source": "authored-coast-drawn",
+      "candidateId": "AUTHORED_COAST_DRAWN_R08C02_008",
+      "sourceSha256": "023743bc5e7d019b5a5f508e092d5a33f37aed149d8a89a1e5e4c9a18d59b442",
+      "candidateSha256": "c811f56e3cd240bc191f6281a1f41af85135360e5da4a9f8f8bc596485f122e0",
+      "selectionSha256": "27e9e62923bd745ea59cbb0347ec3975f1e13e6a246cfed7b43db28ff064f2c1",
+      "configSha256": "c57882af8394cd5e47a015447c6a57a4197737e4f8fb6f7c2f660cb51d6301a1",
+      "reviewReference": "coast-2026-12-28"
+    },
+    "BLUE_BEACH_UMBRELLA": {
+      "source": "authored-coast-drawn",
+      "candidateId": "AUTHORED_COAST_DRAWN_R00C09_004",
+      "sourceSha256": "023743bc5e7d019b5a5f508e092d5a33f37aed149d8a89a1e5e4c9a18d59b442",
+      "candidateSha256": "e09a976403917aba6d85a96d69acd5cce9a7dbda31b129bea495b3604e4d42af",
+      "selectionSha256": "fb0f71c78701a2da7b121e95c79153617817440138562835c568ed5240a56f00",
+      "configSha256": "1b95702dd57043b2e20c97e4f69cabe6b9adf232df9394f7ed082523571de9e5",
+      "reviewReference": "coast-2026-12-28"
+    },
+    "BLUE_DECK_CHAIR": {
+      "source": "authored-coast-drawn",
+      "candidateId": "AUTHORED_COAST_DRAWN_R08C03_009",
+      "sourceSha256": "023743bc5e7d019b5a5f508e092d5a33f37aed149d8a89a1e5e4c9a18d59b442",
+      "candidateSha256": "588f786a3248f5272bab901a790242ced5f87d8c3f349b7078971b7012ca3484",
+      "selectionSha256": "1b8329124ff0090b0974b40aa4ad2c3c67a3fa0e055782ceefa87a9e0b742ac0",
+      "configSha256": "174d8dc6cbd1d5ce5656fa75817df3a9751f92b549c69eb393d463a80f9f8eee",
+      "reviewReference": "coast-2026-12-28"
+    },
+    "BLUE_SURFBOARD": {
+      "source": "authored-coast-drawn",
+      "candidateId": "AUTHORED_COAST_DRAWN_R08C04_010",
+      "sourceSha256": "023743bc5e7d019b5a5f508e092d5a33f37aed149d8a89a1e5e4c9a18d59b442",
+      "candidateSha256": "621051ab7e87cf523c84fde946ee605741c7526437f406fb8bd52832fd4e9f44",
+      "selectionSha256": "24549b2f3cd9e78b719f1cbbec337d995a8aea43519b8eaa2c99a1ecea68058a",
+      "configSha256": "a6dd0a07f43bcd6ecbc72ae5b612b2b95a2475d575650c44ba5c9216f39f4af0",
+      "reviewReference": "coast-2026-12-28"
+    },
+    "BUCKET_AND_SPADE": {
+      "source": "authored-coast-drawn",
+      "candidateId": "AUTHORED_COAST_DRAWN_R11C06_025",
+      "sourceSha256": "023743bc5e7d019b5a5f508e092d5a33f37aed149d8a89a1e5e4c9a18d59b442",
+      "candidateSha256": "1757e6d202824299e5891362fec726f70378ae965586c7e72368eee97e3bafe1",
+      "selectionSha256": "931d98588a9fe8aae29ca95fc9ce125f82dd5e77d6fb867b67de6ac66414d4c8",
+      "configSha256": "7952e620799dfe307435ab158143ba99c571d66cb159e696c60d472ac84bde60",
+      "reviewReference": "coast-2026-12-28"
+    },
+    "COCONUT_PALM": {
+      "source": "authored-coast-fruit-trees",
+      "candidateId": "AUTHORED_COAST_FRUIT_TREES_R00C03_002",
+      "sourceSha256": "5560409dae025c38df745e91b5c2a33ae6a1cdbcecbb44548d0bae9c033b389c",
+      "candidateSha256": "346b9539d221ce6ec86443d4dc83e11eb004011779c9a2bbe331124a4973dd75",
+      "selectionSha256": "c1d0d028d13f45796ca6b541739a026ec89bf25a92237bae42441db0d0bcad79",
+      "configSha256": "bf212efd86b04ec9b099681c4015d1f4bb3e72aa2e1598b4a70f616c1ae96d9a",
+      "reviewReference": "coast-2026-12-28"
+    },
+    "COIL_OF_ROPE": {
+      "source": "authored-coast-drawn",
+      "candidateId": "AUTHORED_COAST_DRAWN_R11C07_026",
+      "sourceSha256": "023743bc5e7d019b5a5f508e092d5a33f37aed149d8a89a1e5e4c9a18d59b442",
+      "candidateSha256": "cfda05de6a73c4c5bcb6e3583f9671f9d9fea213eb7b87661dd2155c3e6eb85f",
+      "selectionSha256": "6e24f033517e8f89252a1c49f85fa493032a0b0a2919bb5f1cdef9961dc48432",
+      "configSha256": "4dcedae0144d35346a0a6e504581be283244c80f0889b5a175a8c44ee8d81752",
+      "reviewReference": "coast-2026-12-28"
+    },
+    "CROSSED_OARS": {
+      "source": "authored-coast-drawn",
+      "candidateId": "AUTHORED_COAST_DRAWN_R11C08_027",
+      "sourceSha256": "023743bc5e7d019b5a5f508e092d5a33f37aed149d8a89a1e5e4c9a18d59b442",
+      "candidateSha256": "26945db8c0bf24aaecda7136aaf7fc9da4e511968305d7c9576a15b91986b7e2",
+      "selectionSha256": "830a45b7c2fff6be336da142dacaa2cdf25d559edbeea79261c14dacaedd1050",
+      "configSha256": "9f4b8f5ac32732c42cda08fd1719a1705ad5cd70923dafd822e9200931166ed3",
+      "reviewReference": "coast-2026-12-28"
+    },
+    "DRIFTWOOD": {
+      "source": "authored-coast-drawn",
+      "candidateId": "AUTHORED_COAST_DRAWN_R11C10_028",
+      "sourceSha256": "023743bc5e7d019b5a5f508e092d5a33f37aed149d8a89a1e5e4c9a18d59b442",
+      "candidateSha256": "707b534ada5b27fcc0707fbb7adbefddbf397b9b6fe97ed06319dc1fb75cac3d",
+      "selectionSha256": "570a14e70be7876d65a8a53ffee26d8f983e888e59b7409e4337127e5e1b6309",
+      "configSha256": "64e2e93a9e09bbeb11746410850aeb71ced52289f54e31c1b8dc25a121a1a87a",
+      "reviewReference": "coast-2026-12-28"
+    },
+    "FISHING_NET_ON_RACK": {
+      "source": "authored-coast-drawn",
+      "candidateId": "AUTHORED_COAST_DRAWN_R08C05_011",
+      "sourceSha256": "023743bc5e7d019b5a5f508e092d5a33f37aed149d8a89a1e5e4c9a18d59b442",
+      "candidateSha256": "32bcb73f4225a5941db2e34f8007bf9b338bbe3de11de3a53a9c7dcf86205269",
+      "selectionSha256": "a5cfa36801c4de79b5e5a0e626b5439772acd5a19b213c4aaffa437eb19e79f9",
+      "configSha256": "14366cb36e489f9a74475930277cd795afd397bf449f20e0293949c68a621b4a",
+      "reviewReference": "coast-2026-12-28"
+    },
+    "FRESH_ANCHOVY": {
+      "source": "authored-coast-food",
+      "candidateId": "AUTHORED_COAST_FOOD_R00C00_001",
+      "sourceSha256": "673cc43239304105e08385f5c06b6fc23b11b7626435db05ff4a08133af2e7f5",
+      "candidateSha256": "6ce0b15df0d3e0a8c8f0f4dcc831a91225f023eecf82d1fc0f25a553892da28d",
+      "selectionSha256": "51b6133d0071a9cafae66143e66b2a55533226b6f1deb0e5ef575c85d694147c",
+      "configSha256": "5a2c77a12c75048ff3bd063d7b82e9606622ad8b4fc197af8d62314ca86ecdad",
+      "reviewReference": "coast-2026-12-28"
+    },
+    "FRESH_CARP": {
+      "source": "authored-coast-food",
+      "candidateId": "AUTHORED_COAST_FOOD_R00C01_002",
+      "sourceSha256": "673cc43239304105e08385f5c06b6fc23b11b7626435db05ff4a08133af2e7f5",
+      "candidateSha256": "e5ff958553e7c977b833dadab86ad78564193a40e77310038d23defa6e9531b0",
+      "selectionSha256": "cc72d124507ce19b79c5db79dce6bcda3828b0da37164e4a2b53986999783d6c",
+      "configSha256": "4d502314add33a9f35061e66d8ca0e3d1066a782b86fa2fc212c89c5a71dd973",
+      "reviewReference": "coast-2026-12-28"
+    },
+    "FRESH_CATFISH": {
+      "source": "authored-coast-food",
+      "candidateId": "AUTHORED_COAST_FOOD_R00C02_003",
+      "sourceSha256": "673cc43239304105e08385f5c06b6fc23b11b7626435db05ff4a08133af2e7f5",
+      "candidateSha256": "181b68f2753e8e77a58219a1113ac712e861f9a44041b1bea132a436e72f2dfc",
+      "selectionSha256": "9a1ed24c6da119423de46743753811230b394d94616e07a3ad30727b3fdd1d09",
+      "configSha256": "5f72a550604e0d83d9a9a070a242eecc05250248cf5721e6cfe96baaa032d176",
+      "reviewReference": "coast-2026-12-28"
+    },
+    "FRESH_COD": {
+      "source": "authored-coast-food",
+      "candidateId": "AUTHORED_COAST_FOOD_R00C03_004",
+      "sourceSha256": "673cc43239304105e08385f5c06b6fc23b11b7626435db05ff4a08133af2e7f5",
+      "candidateSha256": "08536218410368d18e13c5d2ad498fdc7a7069822247a10291f055f99742562e",
+      "selectionSha256": "03dc6ad2ca35a6014a814a6684406b3ffe5783bd09a002794cced77c48e41531",
+      "configSha256": "638c07b6bd6c6659a6fafd1161032d56eecd9aef52817faf77cbeb0aee7cf806",
+      "reviewReference": "coast-2026-12-28"
+    },
+    "FRESH_FLOUNDER": {
+      "source": "authored-coast-food",
+      "candidateId": "AUTHORED_COAST_FOOD_R00C04_005",
+      "sourceSha256": "673cc43239304105e08385f5c06b6fc23b11b7626435db05ff4a08133af2e7f5",
+      "candidateSha256": "3d66bb8c085cef8d6934469f495bb3d199ca410ce89e97b2eff7eaaaebb7ea48",
+      "selectionSha256": "77c61ce8000eee62566fca3eb63740906a33529ff01a690c255ee4dda13a56e5",
+      "configSha256": "c0f7455094eaca281a3fc5933e772ef4f9a0c96b1917b2d97326b604df00f233",
+      "reviewReference": "coast-2026-12-28"
+    },
+    "FRESH_HADDOCK": {
+      "source": "authored-coast-food",
+      "candidateId": "AUTHORED_COAST_FOOD_R00C05_006",
+      "sourceSha256": "673cc43239304105e08385f5c06b6fc23b11b7626435db05ff4a08133af2e7f5",
+      "candidateSha256": "948f9deba3371ad813fe02859f8dce6496d7e76e6d033f09ef89fe043ed659d0",
+      "selectionSha256": "d28347b7ff0d3dfc89871ae5ce64aa1ac0c43ebf9090af24919c440b3af7e065",
+      "configSha256": "682fa2f678518274bdd6f35ec90fc014a06a02637beb7c49397c33d6632774fa",
+      "reviewReference": "coast-2026-12-28"
+    },
+    "FRESH_MUSSELS": {
+      "source": "authored-coast-food",
+      "candidateId": "AUTHORED_COAST_FOOD_R00C06_007",
+      "sourceSha256": "673cc43239304105e08385f5c06b6fc23b11b7626435db05ff4a08133af2e7f5",
+      "candidateSha256": "bdd9cf82063e8d600d52cfe6fe714ff552bc074fd6a2961cce6c3e8b905c01cf",
+      "selectionSha256": "2851d4208b063149bf471b9ff718b03994874b8acc0b884c7a537550d27bdc27",
+      "configSha256": "939a147264184d3d6d73b7d80e431e64922920df32d4d85890977e7b59a706ae",
+      "reviewReference": "coast-2026-12-28"
+    },
+    "FRESH_OYSTERS": {
+      "source": "authored-coast-food",
+      "candidateId": "AUTHORED_COAST_FOOD_R00C07_008",
+      "sourceSha256": "673cc43239304105e08385f5c06b6fc23b11b7626435db05ff4a08133af2e7f5",
+      "candidateSha256": "f49cdd4a2a3256243b282c9e58e438bf8c0c2ae74593e4c8980e1ae4856620c5",
+      "selectionSha256": "f1faeaf9736f96187ce49669d00f505dade28f9a3fac40dd18c73a7abdf4708c",
+      "configSha256": "6f1c7d7db07fb77685402c52377ed02d73f0b1279187d76a71390861b9d3eff5",
+      "reviewReference": "coast-2026-12-28"
+    },
+    "FRESH_PERCH": {
+      "source": "authored-coast-food",
+      "candidateId": "AUTHORED_COAST_FOOD_R00C08_009",
+      "sourceSha256": "673cc43239304105e08385f5c06b6fc23b11b7626435db05ff4a08133af2e7f5",
+      "candidateSha256": "0c1ba87130a2288f319ea75b2eaa412f94a9339608701912fa84bfb6b3616bb7",
+      "selectionSha256": "5393d308c07609c0c1299f99bb3452a8f5cd1050403386854c8984020ae0ad3f",
+      "configSha256": "0359da8a88698a8b17750943f91e54ecedf709757d635ec4b758ff746b5d401f",
+      "reviewReference": "coast-2026-12-28"
+    },
+    "FRESH_SALMON": {
+      "source": "authored-coast-food",
+      "candidateId": "AUTHORED_COAST_FOOD_R00C09_010",
+      "sourceSha256": "673cc43239304105e08385f5c06b6fc23b11b7626435db05ff4a08133af2e7f5",
+      "candidateSha256": "789f98166144dba9f069f6d2961f174d8147befa5be1ff7d5fc42e7ba1ae6d98",
+      "selectionSha256": "03f39b1c05bf19df64d300358e12fb84527f66d2c5f254582dba943112555960",
+      "configSha256": "a16ebcb1e59ae6257f3aaa931d10b2e96f5f941f75efea93c60ad806c8760c69",
+      "reviewReference": "coast-2026-12-28"
+    },
+    "FRESH_SCALLOPS": {
+      "source": "authored-coast-food",
+      "candidateId": "AUTHORED_COAST_FOOD_R00C10_011",
+      "sourceSha256": "673cc43239304105e08385f5c06b6fc23b11b7626435db05ff4a08133af2e7f5",
+      "candidateSha256": "877870a3a414631b4427814ea6c2819fc25ffc201b9519eec65993f75359a442",
+      "selectionSha256": "f6cc1f1782ade8f0d65e86a635c50156bdd756e13f0b91b43f8445cc67ac8bfb",
+      "configSha256": "b39dbd3f938ef7b2d9817e6410c966860775d7d52f51f907004651e16ebf6257",
+      "reviewReference": "coast-2026-12-28"
+    },
+    "FRESH_SQUID": {
+      "source": "authored-coast-food",
+      "candidateId": "AUTHORED_COAST_FOOD_R00C11_012",
+      "sourceSha256": "673cc43239304105e08385f5c06b6fc23b11b7626435db05ff4a08133af2e7f5",
+      "candidateSha256": "110bb5662ab7f9855d3131aed914537013d532623a602ac3f7359a5f3c57bf5b",
+      "selectionSha256": "02a568d7b2a2e6093a8f8f7525f9f02b0e20ed271d034a91216b5c6f5a61a4d9",
+      "configSha256": "85f7a2fa4597d339babdbdaaf39a117c0e1a59a89dbf625790bbb841c753a30b",
+      "reviewReference": "coast-2026-12-28"
+    },
+    "FRESH_TILAPIA": {
+      "source": "authored-coast-food",
+      "candidateId": "AUTHORED_COAST_FOOD_R00C12_013",
+      "sourceSha256": "673cc43239304105e08385f5c06b6fc23b11b7626435db05ff4a08133af2e7f5",
+      "candidateSha256": "59ab19e79c521e48b990578bf69e6b79907702f2b5770d203fe1d1e053584e26",
+      "selectionSha256": "e4974d4ce971f404de663fde0e9b19e39d795db74e30a377299d5399e2ceedb7",
+      "configSha256": "c7bbe99ce97c0fad3fbcc941809d2df5b974105f6744cbd9111d2024749d3b10",
+      "reviewReference": "coast-2026-12-28"
+    },
+    "FRESH_TROUT": {
+      "source": "authored-coast-food",
+      "candidateId": "AUTHORED_COAST_FOOD_R00C13_014",
+      "sourceSha256": "673cc43239304105e08385f5c06b6fc23b11b7626435db05ff4a08133af2e7f5",
+      "candidateSha256": "f21016217e79fb7bf7d84c8dac79601bdac3c35323f022468c24a620150efd53",
+      "selectionSha256": "d749124082bae56f60431de053d59caafc5cc1d788b106839c7b518be074184c",
+      "configSha256": "26388696aae63705c0de154f1788376f9e7f70bf4f3e0c0c73eecbdf3f6630a6",
+      "reviewReference": "coast-2026-12-28"
+    },
+    "FRESH_WALLEYE": {
+      "source": "authored-coast-food",
+      "candidateId": "AUTHORED_COAST_FOOD_R00C14_015",
+      "sourceSha256": "673cc43239304105e08385f5c06b6fc23b11b7626435db05ff4a08133af2e7f5",
+      "candidateSha256": "da415e347ae5bc888353837a6002566e716c8ee46fae908a970447d24f399d1a",
+      "selectionSha256": "5b1b8374f307e1d968462034009a2dbe3775506630940c6b523b37d3c3b8dd8c",
+      "configSha256": "be069b4fe229ec8721e8ee415a750147ce1fd7c5aa106ec668ec0a96396171ce",
+      "reviewReference": "coast-2026-12-28"
+    },
+    "GREEN_BUOY": {
+      "source": "authored-coast-drawn",
+      "candidateId": "AUTHORED_COAST_DRAWN_R08C08_012",
+      "sourceSha256": "023743bc5e7d019b5a5f508e092d5a33f37aed149d8a89a1e5e4c9a18d59b442",
+      "candidateSha256": "f76a0444e12c2d3c5a4b2b3e525db83b2b75ab9ed8cbce73d51e698dadceba6b",
+      "selectionSha256": "acb79b073f6ec2ed2e2382fbe0ca08dbcda814d5083a918781a34fc2e42e105c",
+      "configSha256": "ef806459762209d72812aa5d285f30abe0b571741e11c4fe92e44eba85af0b1a",
+      "reviewReference": "coast-2026-12-28"
+    },
+    "HEAP_OF_FISHING_NET": {
+      "source": "authored-coast-drawn",
+      "candidateId": "AUTHORED_COAST_DRAWN_R11C12_029",
+      "sourceSha256": "023743bc5e7d019b5a5f508e092d5a33f37aed149d8a89a1e5e4c9a18d59b442",
+      "candidateSha256": "7fbd58574823a75f03e62922ea898c58bc813ff3d4f56a0636c61d331aa7717c",
+      "selectionSha256": "528074d0890619f554e64cb2da12317b736ea3c158c845ebd190aadaecb5e8ae",
+      "configSha256": "c648f2d5619076a3b23463be09d7b94cea3d3321b1e9b8aa7b83381990e37de5",
+      "reviewReference": "coast-2026-12-28"
+    },
+    "LARGE_GROUPER": {
+      "source": "authored-coast-food",
+      "candidateId": "AUTHORED_COAST_FOOD_R01C00_016",
+      "sourceSha256": "673cc43239304105e08385f5c06b6fc23b11b7626435db05ff4a08133af2e7f5",
+      "candidateSha256": "45e44e24998acd6be3d187807dec0cfac581da8ac27d988966c027f87d8da28c",
+      "selectionSha256": "2ebe7f522b648fe457837ff2facbc1abf19eb8f306b4c92222e0eda157b946a9",
+      "configSha256": "915922846412094ba2f395facde8fdd3c12f52d1b7cac0ae40674aaae6639971",
+      "reviewReference": "coast-2026-12-28"
+    },
+    "LARGE_HALIBUT": {
+      "source": "authored-coast-food",
+      "candidateId": "AUTHORED_COAST_FOOD_R01C02_017",
+      "sourceSha256": "673cc43239304105e08385f5c06b6fc23b11b7626435db05ff4a08133af2e7f5",
+      "candidateSha256": "88e4e0f305930160745639f2ce168cc26281dc814a1be4ebfd90d6c604e10913",
+      "selectionSha256": "62e51de4c789332b378b42e11a9c06a9d41c3d012a4bd6967478b02b0bd2d30e",
+      "configSha256": "98cd5e74682e3e78fa418cb02c930d69f797d59f23473511c9dec4f18f091eb2",
+      "reviewReference": "coast-2026-12-28"
+    },
+    "LARGE_PIKE": {
+      "source": "authored-coast-food",
+      "candidateId": "AUTHORED_COAST_FOOD_R01C04_018",
+      "sourceSha256": "673cc43239304105e08385f5c06b6fc23b11b7626435db05ff4a08133af2e7f5",
+      "candidateSha256": "89ead36b80c1381d33085cf890fd110ca4213c040b7f4f83f9d3dc362d7e3bb2",
+      "selectionSha256": "26b2251ce92780643407039d15bd8c072ef8841510f3bd12312b5fa950e6f8c1",
+      "configSha256": "fc4392f62089aeba83906b03c3372ef6f760c9592c014a9682bbed3ec9c21f42",
+      "reviewReference": "coast-2026-12-28"
+    },
+    "LARGE_SWORDFISH": {
+      "source": "authored-coast-food",
+      "candidateId": "AUTHORED_COAST_FOOD_R01C06_019",
+      "sourceSha256": "673cc43239304105e08385f5c06b6fc23b11b7626435db05ff4a08133af2e7f5",
+      "candidateSha256": "dc2ed88123232824791e45633cf367bcce010307f0b35a6f9203c7e9a47f83b1",
+      "selectionSha256": "b4cc8aa06df95755159eb8b0fa16dfb6d14859a3763d4d98644f0f2ad124d337",
+      "configSha256": "4b0ad4f8ab505ae2c57d45771bc80c664378b77b708edc5fd176abd0c0b5b199",
+      "reviewReference": "coast-2026-12-28"
+    },
+    "LARGE_TUNA": {
+      "source": "authored-coast-food",
+      "candidateId": "AUTHORED_COAST_FOOD_R01C08_020",
+      "sourceSha256": "673cc43239304105e08385f5c06b6fc23b11b7626435db05ff4a08133af2e7f5",
+      "candidateSha256": "e62e3ac0560e8ed13da1bbfa3155322a7804af9d3a11da390ead7e46bfe72f6e",
+      "selectionSha256": "34eafe35d337768d554e8de478bd90b95cf75be79bf05dcc3b89fbc86a9234a1",
+      "configSha256": "b9336ede940ba9e132814b55aa89bd7d57528978cb04e05009a23fc880e8eb81",
+      "reviewReference": "coast-2026-12-28"
+    },
+    "LIFEGUARD_CHAIR": {
+      "source": "authored-coast-drawn",
+      "candidateId": "AUTHORED_COAST_DRAWN_R00C11_005",
+      "sourceSha256": "023743bc5e7d019b5a5f508e092d5a33f37aed149d8a89a1e5e4c9a18d59b442",
+      "candidateSha256": "ef917b1effa97660c3086b8d201eb22fb364dc75c0e8c568bbce6f3bcd970245",
+      "selectionSha256": "3271587d5dd48aa955c38ffdd44bf97461a8cb7cfa4e194b7de3b442b8cbf69b",
+      "configSha256": "537ab3e42b2ffaea8a5b52974dfe6e5aef806350c13f93aa9b50b89e6e7f6577",
+      "reviewReference": "coast-2026-12-28"
+    },
+    "LIFE_RING": {
+      "source": "authored-coast-drawn",
+      "candidateId": "AUTHORED_COAST_DRAWN_R11C13_030",
+      "sourceSha256": "023743bc5e7d019b5a5f508e092d5a33f37aed149d8a89a1e5e4c9a18d59b442",
+      "candidateSha256": "2cbfd7d6005db74e9b5510182285d651b6bbc317ac865d0f6677643e89e78fe7",
+      "selectionSha256": "c93017a4c14cdb895320236413ad2c146d5ea8a9192ffd555ece8fd6e4d6fae8",
+      "configSha256": "d1e07512fe2199ac3486779ad2a61c79df9a937669287aa413c08708fcab413b",
+      "reviewReference": "coast-2026-12-28"
+    },
+    "LIFE_RING_ON_POST": {
+      "source": "authored-coast-drawn",
+      "candidateId": "AUTHORED_COAST_DRAWN_R08C09_013",
+      "sourceSha256": "023743bc5e7d019b5a5f508e092d5a33f37aed149d8a89a1e5e4c9a18d59b442",
+      "candidateSha256": "43875ec9e5340952277d240d14a0e13af1ba42fd2ce122ff2fdc6a386140f762",
+      "selectionSha256": "100905600416ec0d9da3f82c343da38e57f38f9866db363837976ace9af9f3b0",
+      "configSha256": "72352f4edd7b7551d769b72ac190fcce38b75aa3fddbca5ff547562d4590403a",
+      "reviewReference": "coast-2026-12-28"
+    },
+    "LIGHTHOUSE_LIT_A": {
+      "source": "authored-coast-drawn",
+      "candidateId": "AUTHORED_COAST_DRAWN_R00C00_001",
+      "sourceSha256": "023743bc5e7d019b5a5f508e092d5a33f37aed149d8a89a1e5e4c9a18d59b442",
+      "candidateSha256": "78858756bc88708ade4c6a3ba1feaa2bd0e9abaf6fff4afac43f2b5fabb476fa",
+      "selectionSha256": "54818e16f817f785e88ce5c02f2b53cfea099cd0f1e8a8dc9783abb1617c29b3",
+      "configSha256": "daefb23ab031f252b246b4a0c1af6b39b95652070bc91d655ab765d3b27e4ca3",
+      "reviewReference": "coast-2026-12-28"
+    },
+    "LIGHTHOUSE_LIT_B": {
+      "source": "authored-coast-drawn",
+      "candidateId": "AUTHORED_COAST_DRAWN_R00C03_002",
+      "sourceSha256": "023743bc5e7d019b5a5f508e092d5a33f37aed149d8a89a1e5e4c9a18d59b442",
+      "candidateSha256": "0a59537cb93796fc3046cda4e9e09fce1333cf65d5d11afa40c3b71d80ce15fa",
+      "selectionSha256": "dc5b4fa008ba1d159a2ba8a793a9e16c28c7d54727fef26aa2077fb3346e48dd",
+      "configSha256": "9c60b29c67fe9e1a7c4a9a65baac17e4d50139329d256f8ae860c05106165424",
+      "reviewReference": "coast-2026-12-28"
+    },
+    "LIGHTHOUSE_UNLIT": {
+      "source": "authored-coast-drawn",
+      "candidateId": "AUTHORED_COAST_DRAWN_R00C06_003",
+      "sourceSha256": "023743bc5e7d019b5a5f508e092d5a33f37aed149d8a89a1e5e4c9a18d59b442",
+      "candidateSha256": "27402ddf8dcbc13a166681dc868a1aaabaaf105fed6281a877cb99251bf04c4e",
+      "selectionSha256": "efa46dba822f52e8eb33f7269b2ca3463b8eaa195d7272a60ec0e00f91840901",
+      "configSha256": "2bc8881858f0efa57e39a1758e601aa6107a2161d528ddb09e223055d1a653ad",
+      "reviewReference": "coast-2026-12-28"
+    },
+    "LOBSTER_TRAP": {
+      "source": "authored-coast-drawn",
+      "candidateId": "AUTHORED_COAST_DRAWN_R11C14_031",
+      "sourceSha256": "023743bc5e7d019b5a5f508e092d5a33f37aed149d8a89a1e5e4c9a18d59b442",
+      "candidateSha256": "cda08ae7e8a0e2f40086bb588fe317b28afb636b42d0d57dffb506b716404f99",
+      "selectionSha256": "47f29b0a3972bc35dfa1985fcde1779dd9c28b20c1691a59d6457c3d929c913b",
+      "configSha256": "c80360a42978046b8abfe4ef7053270f696cffe0b87080c4200ac6e6968084c4",
+      "reviewReference": "coast-2026-12-28"
+    },
+    "MOORING_POST": {
+      "source": "authored-coast-drawn",
+      "candidateId": "AUTHORED_COAST_DRAWN_R08C10_014",
+      "sourceSha256": "023743bc5e7d019b5a5f508e092d5a33f37aed149d8a89a1e5e4c9a18d59b442",
+      "candidateSha256": "9da9decd41d33a69b82ce99b530caf6baba7191fae03c1716b800a4585c2ff67",
+      "selectionSha256": "be749ac03a51cd199828d1440e48b7c6e4c439ae7c78804e00a93229e4293c1b",
+      "configSha256": "6ee46275eb46561dc4a1c1204311263879b3140b3ea36c745ace9ab9e04a9a6b",
+      "reviewReference": "coast-2026-12-28"
+    },
+    "PAIR_OF_OARS": {
+      "source": "authored-coast-drawn",
+      "candidateId": "AUTHORED_COAST_DRAWN_R08C11_015",
+      "sourceSha256": "023743bc5e7d019b5a5f508e092d5a33f37aed149d8a89a1e5e4c9a18d59b442",
+      "candidateSha256": "1721033600f489306c379328ea2d0fb1bac7c45c34bb43bef72a3d8e77fa0222",
+      "selectionSha256": "d1d5db2a8e6d3c6238b527d2cfcdad3a27dab4cd7998b2282a2c5e697ca95982",
+      "configSha256": "311d69249bee9c19f1825dfc78528edfe4c0d442571b042fa6c115e6e93b4214",
+      "reviewReference": "coast-2026-12-28"
+    },
+    "PILE_OF_ANCHOVY": {
+      "source": "authored-coast-food",
+      "candidateId": "AUTHORED_COAST_FOOD_R01C10_021",
+      "sourceSha256": "673cc43239304105e08385f5c06b6fc23b11b7626435db05ff4a08133af2e7f5",
+      "candidateSha256": "e7d4cf6fdc69b47a57923015fc5bef8a70a396956eb35ce294060b7a489f7dd4",
+      "selectionSha256": "ed8dcc58eed8352f871948c3367eeb094094d71d77a25aeea4cac4489e8f4c1a",
+      "configSha256": "701d7c463f970513520fe6b2e40e3a3e96b58337aad24a3029848ef7e852b7de",
+      "reviewReference": "coast-2026-12-28"
+    },
+    "PILE_OF_BASS": {
+      "source": "authored-coast-food",
+      "candidateId": "AUTHORED_COAST_FOOD_R01C11_022",
+      "sourceSha256": "673cc43239304105e08385f5c06b6fc23b11b7626435db05ff4a08133af2e7f5",
+      "candidateSha256": "6ab43fe85d229378e5e2f814c9f53b16e34b7606f630a28a2b743b0386d1f944",
+      "selectionSha256": "a27bd8b0df3a1ebbfcf62aa65adaacd823e4ba4211ba7e40f2ad01e66eac18f1",
+      "configSha256": "f37a8662951d216d1df8a13a7cb1b85c44503bd79b06cf3943e048ac23d8b8eb",
+      "reviewReference": "coast-2026-12-28"
+    },
+    "PILE_OF_CARP": {
+      "source": "authored-coast-food",
+      "candidateId": "AUTHORED_COAST_FOOD_R01C12_023",
+      "sourceSha256": "673cc43239304105e08385f5c06b6fc23b11b7626435db05ff4a08133af2e7f5",
+      "candidateSha256": "939dbc674013b83b0c3b31e0e052926cd51c2fbb5c3c183f03f2d9b2d294007d",
+      "selectionSha256": "167131006dd16649d2b04707331ced35fdc98dafcde974478945628d7a535735",
+      "configSha256": "f11a0d75827bae0b18f41b1f3beb3196be7bf08ff83942ff56e7ed34f4a8841e",
+      "reviewReference": "coast-2026-12-28"
+    },
+    "PILE_OF_CATFISH": {
+      "source": "authored-coast-food",
+      "candidateId": "AUTHORED_COAST_FOOD_R01C13_024",
+      "sourceSha256": "673cc43239304105e08385f5c06b6fc23b11b7626435db05ff4a08133af2e7f5",
+      "candidateSha256": "5e08429ad786bbddf76d3e5d1c06fd92d9c61571a959244a570c9a24b4d952d5",
+      "selectionSha256": "4efa07ee35aad2ca00c46775e312d530f77332479f47755f4e541294b98a6d7d",
+      "configSha256": "46c156566eae91caa7d47590187f8f77b56bb154c020e2d593ea8c2b4f540f27",
+      "reviewReference": "coast-2026-12-28"
+    },
+    "PILE_OF_COD": {
+      "source": "authored-coast-food",
+      "candidateId": "AUTHORED_COAST_FOOD_R01C14_025",
+      "sourceSha256": "673cc43239304105e08385f5c06b6fc23b11b7626435db05ff4a08133af2e7f5",
+      "candidateSha256": "4cc8fe49afe4a3e32e202d0db8c0cf64c9a0b124a28f46b0ba95f99f1e5edb65",
+      "selectionSha256": "09f921c520143d64d4ec3a76e75a6879f5820c46e1d7466b50fda47c24c5c62e",
+      "configSha256": "999400513ae1211ff3c754dcea1dccb88d817612a888d13c520487e3fa29cec2",
+      "reviewReference": "coast-2026-12-28"
+    },
+    "PILE_OF_CRABS": {
+      "source": "authored-coast-food",
+      "candidateId": "AUTHORED_COAST_FOOD_R01C15_026",
+      "sourceSha256": "673cc43239304105e08385f5c06b6fc23b11b7626435db05ff4a08133af2e7f5",
+      "candidateSha256": "dd8eef0ffb87f98bd11182bc1afab5377a76eb50434866b27f4d85212b7416a7",
+      "selectionSha256": "c2f26ac1dfc5f8d41015f3223c48deeab233785024a56cf5109f499b6bc85bcb",
+      "configSha256": "67ebad2edb92816b5f91542bbce91612f05529134dbe0449e3c520df07b8fe21",
+      "reviewReference": "coast-2026-12-28"
+    },
+    "PILE_OF_FLOUNDER": {
+      "source": "authored-coast-food",
+      "candidateId": "AUTHORED_COAST_FOOD_R02C00_027",
+      "sourceSha256": "673cc43239304105e08385f5c06b6fc23b11b7626435db05ff4a08133af2e7f5",
+      "candidateSha256": "0fa0bac14f13e1093b8b46ceb65e39b5c56e6c4773c3ca8d89cf945a9730b113",
+      "selectionSha256": "2f8828f3163e6ed7a224ec830b9a0acdf45e4488ccf31869c9d30186ff81db7e",
+      "configSha256": "1ddf54d92511fdb3778f57b9324d956580a3a5b287f43420c3879945d01a67b4",
+      "reviewReference": "coast-2026-12-28"
+    },
+    "PILE_OF_HADDOCK": {
+      "source": "authored-coast-food",
+      "candidateId": "AUTHORED_COAST_FOOD_R02C01_028",
+      "sourceSha256": "673cc43239304105e08385f5c06b6fc23b11b7626435db05ff4a08133af2e7f5",
+      "candidateSha256": "7c667e57b429edbe1e416cb5cc3844f47390b7cb16a4eab44ac95ceac44ad439",
+      "selectionSha256": "20c767785bc4fb04b324b296625978ce2e5fd8848618a7a825104b9d31518b41",
+      "configSha256": "7c30dad875aa119db54722ef4cc68870cd33844b14093b01dd351f44bffda708",
+      "reviewReference": "coast-2026-12-28"
+    },
+    "PILE_OF_LOBSTER": {
+      "source": "authored-coast-food",
+      "candidateId": "AUTHORED_COAST_FOOD_R02C02_029",
+      "sourceSha256": "673cc43239304105e08385f5c06b6fc23b11b7626435db05ff4a08133af2e7f5",
+      "candidateSha256": "6513282d0ba44f3ac54e96ab4aae5e483188658a32087098b7a0b70cd9a1f400",
+      "selectionSha256": "550a241159df739d9dfbcede651e5267b6fd2999c2c6f8e1e9554c677b11a63d",
+      "configSha256": "baacf4bf33cc6253e7158443a282d543cc0a247984df40e606e6522bcac3884e",
+      "reviewReference": "coast-2026-12-28"
+    },
+    "PILE_OF_MUSSELS": {
+      "source": "authored-coast-food",
+      "candidateId": "AUTHORED_COAST_FOOD_R02C03_030",
+      "sourceSha256": "673cc43239304105e08385f5c06b6fc23b11b7626435db05ff4a08133af2e7f5",
+      "candidateSha256": "44bb28e255554b0e644ecb6d8a97894fd5cd559df2e5015b52888c6f49996574",
+      "selectionSha256": "bfcfa563d75f53df462795ebf52abc4a4fe2456037e9f815cbf874cdb1aec555",
+      "configSha256": "69b646340ec2a601cefcde93fb8720cd80e2962b11eb179ae19ea2adfff9cef6",
+      "reviewReference": "coast-2026-12-28"
+    },
+    "PILE_OF_OYSTERS": {
+      "source": "authored-coast-food",
+      "candidateId": "AUTHORED_COAST_FOOD_R02C04_031",
+      "sourceSha256": "673cc43239304105e08385f5c06b6fc23b11b7626435db05ff4a08133af2e7f5",
+      "candidateSha256": "dbef8b54e30aaf7228be05e2901fc4af4b1670fdb4d19486d973cfaa2e779f41",
+      "selectionSha256": "8b487678cb2297e4c05bf9eb9592d9dd1ef80d7ac37d0c680b91b1988b4ade0d",
+      "configSha256": "e3ee6ad3dd13dadecea936d01667027440abc01ca24026f935a8aad6491d17e0",
+      "reviewReference": "coast-2026-12-28"
+    },
+    "PILE_OF_PERCH": {
+      "source": "authored-coast-food",
+      "candidateId": "AUTHORED_COAST_FOOD_R02C05_032",
+      "sourceSha256": "673cc43239304105e08385f5c06b6fc23b11b7626435db05ff4a08133af2e7f5",
+      "candidateSha256": "babef28e1d53e5e9b8fe22ce2632fb62b526a532631edbb7a7f5f3986b5cc585",
+      "selectionSha256": "dd4cf0341ff1a7e22cb6822ccc594a06407cbe77c41e2d7a07cac2c0081f54c2",
+      "configSha256": "ced532c826b99211a5e0debca1a43225c41a6c84395f479475d1bb5b424f981d",
+      "reviewReference": "coast-2026-12-28"
+    },
+    "PILE_OF_SALMON": {
+      "source": "authored-coast-food",
+      "candidateId": "AUTHORED_COAST_FOOD_R02C06_033",
+      "sourceSha256": "673cc43239304105e08385f5c06b6fc23b11b7626435db05ff4a08133af2e7f5",
+      "candidateSha256": "61a2eb00fd896b2a56bed769bd933da3039476a6ea640c7a5b01a3c4dff7ea13",
+      "selectionSha256": "ca806e01ee6980f7854cbd2a76057df4c65617ab044ee991ed70e5f33cc60a7a",
+      "configSha256": "df7280591af475e472e4ec1fb614822e8beadf2fcc382f94f26246f40871e5b8",
+      "reviewReference": "coast-2026-12-28"
+    },
+    "PILE_OF_SCALLOPS": {
+      "source": "authored-coast-food",
+      "candidateId": "AUTHORED_COAST_FOOD_R02C07_034",
+      "sourceSha256": "673cc43239304105e08385f5c06b6fc23b11b7626435db05ff4a08133af2e7f5",
+      "candidateSha256": "65dbc9e7bc39244740df72508929b6b6a039cd48880c510ea0e4fb83ffefeddd",
+      "selectionSha256": "1ed5ec95f0e89cb71596c5e4876257d8f451a556e639743ded0588ee993dbc5e",
+      "configSha256": "1c5fd61f2d65d4ae8aeb6461141525d24c96cc4045a32ef96eb475370d6e1651",
+      "reviewReference": "coast-2026-12-28"
+    },
+    "PILE_OF_SQUID": {
+      "source": "authored-coast-food",
+      "candidateId": "AUTHORED_COAST_FOOD_R02C08_035",
+      "sourceSha256": "673cc43239304105e08385f5c06b6fc23b11b7626435db05ff4a08133af2e7f5",
+      "candidateSha256": "890afce00dabe6152c15f929b00af43eeb843f2d724daf388bc8dcce23026153",
+      "selectionSha256": "6c66a5fd18893371830171facd72166e94bb5a504fc19ec923b6243203815226",
+      "configSha256": "6eacd158135a19c38a72eb1d396f7cfc6c9b7c7f578cf3301fb44462dda2651a",
+      "reviewReference": "coast-2026-12-28"
+    },
+    "PILE_OF_TILAPIA": {
+      "source": "authored-coast-food",
+      "candidateId": "AUTHORED_COAST_FOOD_R02C09_036",
+      "sourceSha256": "673cc43239304105e08385f5c06b6fc23b11b7626435db05ff4a08133af2e7f5",
+      "candidateSha256": "fc9d0791d63530a04e78e494b42a3f363eee95c8cb37ba543eca9fa61533a2ad",
+      "selectionSha256": "5c7313857b4ab5f29f965d6a41b4022ba0b81e6735d4d8a9ba3b37dfedd4efd8",
+      "configSha256": "e462d48ac85acf567f3d51f7aa3d136343a10a98882df6ae045b119f846ae83b",
+      "reviewReference": "coast-2026-12-28"
+    },
+    "PILE_OF_TROUT": {
+      "source": "authored-coast-food",
+      "candidateId": "AUTHORED_COAST_FOOD_R02C10_037",
+      "sourceSha256": "673cc43239304105e08385f5c06b6fc23b11b7626435db05ff4a08133af2e7f5",
+      "candidateSha256": "8c13b1367b8c3461137af515f2f73749322572c5ebac30b0e0be8cd256d4d6b2",
+      "selectionSha256": "375a9db511e1d2acc1a85453f035deecd23d538ec1b240f94ad9e0796bcbc433",
+      "configSha256": "56434416958e9932ad62858dfe8e3dccc13953eeb83eabef265935f350351992",
+      "reviewReference": "coast-2026-12-28"
+    },
+    "PILE_OF_WALLEYE": {
+      "source": "authored-coast-food",
+      "candidateId": "AUTHORED_COAST_FOOD_R02C11_038",
+      "sourceSha256": "673cc43239304105e08385f5c06b6fc23b11b7626435db05ff4a08133af2e7f5",
+      "candidateSha256": "12a60922389eb48f57f25d95d0de0796391aedf50b7680302d7eb6118dde90ac",
+      "selectionSha256": "0d384e99394b08585703117e926b1e4361d7e047761a15b8a8442c8bf47b3f0c",
+      "configSha256": "5af142eef5ac0f4c7bcfc680969447bf5659f4bd0f921367cbae68635ac6ec8b",
+      "reviewReference": "coast-2026-12-28"
+    },
+    "RED_BEACH_TOWEL": {
+      "source": "authored-coast-drawn",
+      "candidateId": "AUTHORED_COAST_DRAWN_R08C12_016",
+      "sourceSha256": "023743bc5e7d019b5a5f508e092d5a33f37aed149d8a89a1e5e4c9a18d59b442",
+      "candidateSha256": "d80e4ab0b95a07773245b9028cad87351253ddac6c2f9e0318f8117316f2c3b5",
+      "selectionSha256": "b552909a39afaa0c2e2aa8ebc6467a4590feb5c1a3c04ebf07231097f68fc361",
+      "configSha256": "ef08021528371eba1bb7d2955df351cf4625604d64c83bb75b6344ea542b7528",
+      "reviewReference": "coast-2026-12-28"
+    },
+    "RED_BEACH_UMBRELLA": {
+      "source": "authored-coast-drawn",
+      "candidateId": "AUTHORED_COAST_DRAWN_R00C13_006",
+      "sourceSha256": "023743bc5e7d019b5a5f508e092d5a33f37aed149d8a89a1e5e4c9a18d59b442",
+      "candidateSha256": "a9acd6b9a37f12eb7553708e0e5ee15e357c1452043171ce9c7b09a1f6834e0a",
+      "selectionSha256": "f4c323c64b9822fad555e72b8e6240f0b0ab87a3e6565ae20131a856fcd38355",
+      "configSha256": "caaef40a9d09d322e9e38a14285278ce459d5f88fcb25013e02361537d76c2eb",
+      "reviewReference": "coast-2026-12-28"
+    },
+    "RED_BUOY": {
+      "source": "authored-coast-drawn",
+      "candidateId": "AUTHORED_COAST_DRAWN_R08C13_017",
+      "sourceSha256": "023743bc5e7d019b5a5f508e092d5a33f37aed149d8a89a1e5e4c9a18d59b442",
+      "candidateSha256": "dd2700c837eb10267199d322e91f30a295a7ab179e15252178a153edd228a712",
+      "selectionSha256": "16c3c8b4325b73bbd0f98bdcaef6b775c91a19fc147486585875c8482aae7212",
+      "configSha256": "93d2d90de38f926f5d01d030f072301786654b7851a9b9e9dbfabdce1d008e4a",
+      "reviewReference": "coast-2026-12-28"
+    },
+    "RED_DECK_CHAIR": {
+      "source": "authored-coast-drawn",
+      "candidateId": "AUTHORED_COAST_DRAWN_R08C14_018",
+      "sourceSha256": "023743bc5e7d019b5a5f508e092d5a33f37aed149d8a89a1e5e4c9a18d59b442",
+      "candidateSha256": "de648a49ee23744b9cbd57c321a59081d2fedc05a71a7c70cc61a57fe4705f5e",
+      "selectionSha256": "3ee1a1db30fd2cafcf7f164be4f91cefd25acbab672a427fb4892a4e3c1fbc7d",
+      "configSha256": "b9684fa19c6c04cccf1e3cd94639364f47a2801ade95f70c8f14af2390cea6ca",
+      "reviewReference": "coast-2026-12-28"
+    },
+    "ROWING_BOAT_LEFT": {
+      "source": "authored-coast-farming",
+      "candidateId": "AUTHORED_COAST_FARMING_R00C00_001",
+      "sourceSha256": "7c3c77698927fb933f0eaba370aefdc6a3a7e5a56a7a480ff6b7273422631b28",
+      "candidateSha256": "3c4aa3f67174eaa8814406a4ab175574e9283bbc8f295e7f17d53012b3e070d7",
+      "selectionSha256": "cb20d1c4baadeeb37ea3872783917633d6008f034beb1fde9a172cdbc3507a9d",
+      "configSha256": "44de19d30dc40fd7b36e16b83477d594f4e9d3a510c9a3883ed4f48eb30fccf1",
+      "reviewReference": "coast-2026-12-28"
+    },
+    "ROWING_BOAT_ON_WATER_LEFT": {
+      "source": "authored-coast-farming",
+      "candidateId": "AUTHORED_COAST_FARMING_R00C04_002",
+      "sourceSha256": "7c3c77698927fb933f0eaba370aefdc6a3a7e5a56a7a480ff6b7273422631b28",
+      "candidateSha256": "df5398a1c82fbe8c7d1d02dfdbfc43a464e2193f6ed1b0476b5c84052059d854",
+      "selectionSha256": "fd4b936a22037d72eff7927cc97add205cddbdf166e8781e57cd4461264c30c6",
+      "configSha256": "f4c8621795944ea837a84efe79793b2591abcc4200edf776f089a527cb2e20ed",
+      "reviewReference": "coast-2026-12-28"
+    },
+    "ROWING_BOAT_ON_WATER_RIGHT": {
+      "source": "authored-coast-farming",
+      "candidateId": "AUTHORED_COAST_FARMING_R00C08_003",
+      "sourceSha256": "7c3c77698927fb933f0eaba370aefdc6a3a7e5a56a7a480ff6b7273422631b28",
+      "candidateSha256": "0fead07b69e4f0bec14034cd06bf556082e35331df155773d39ab93d3a23e1b8",
+      "selectionSha256": "cf3255400af06f48ecff0dbd8ab0bb9f7f08342bc4cefb8f46f9ed433bdaccef",
+      "configSha256": "6df8c62df6a98888ec82b69d801834b3191c9cca4c2e8fb6e351bfd25e7f2202",
+      "reviewReference": "coast-2026-12-28"
+    },
+    "ROWING_BOAT_RIGHT": {
+      "source": "authored-coast-farming",
+      "candidateId": "AUTHORED_COAST_FARMING_R00C12_004",
+      "sourceSha256": "7c3c77698927fb933f0eaba370aefdc6a3a7e5a56a7a480ff6b7273422631b28",
+      "candidateSha256": "e89a78306ba057b2d9df23173914d4b7884ee5e185ad6f321e44b1688943d1b6",
+      "selectionSha256": "77ac88242991ef1b780e1302b742c6feed33294c66a3a4deed548e56147c9a1b",
+      "configSha256": "b32235476354b3343cee23ffa57f1b1183f51173e8effd6ac8b8807cd276f0f8",
+      "reviewReference": "coast-2026-12-28"
+    },
+    "SANDCASTLE": {
+      "source": "authored-coast-drawn",
+      "candidateId": "AUTHORED_COAST_DRAWN_R11C15_032",
+      "sourceSha256": "023743bc5e7d019b5a5f508e092d5a33f37aed149d8a89a1e5e4c9a18d59b442",
+      "candidateSha256": "6d9f3f9ebf4b4740b0a4c22384193ade83d01c115b445b76ae19205a8cd0a59c",
+      "selectionSha256": "ea89b7f7dcee3c9c593ca75b26c8def69b3f0c1daed91ccb24ab5b555f4fc915",
+      "configSha256": "8d765879f8622b613b614c0745f61adc8b6340012e145c7c1906ecca0fc9cf9f",
+      "reviewReference": "coast-2026-12-28"
+    },
+    "SCALLOP_SHELL": {
+      "source": "authored-coast-drawn",
+      "candidateId": "AUTHORED_COAST_DRAWN_R13C00_033",
+      "sourceSha256": "023743bc5e7d019b5a5f508e092d5a33f37aed149d8a89a1e5e4c9a18d59b442",
+      "candidateSha256": "cb0fde074e5b79e22a79bdd911ad3b33761f1702512604c0d06ef5185eb1ee13",
+      "selectionSha256": "3061b2fac9e85e8f399eaf6ade0e8f08d1ce3c4f46b4b8895b318694c255eb00",
+      "configSha256": "860d7c2333b613a9e0fbf79f05e1ac4c407954985fded5386c48c4d2d73df892",
+      "reviewReference": "coast-2026-12-28"
+    },
+    "SEAGULL_LEFT": {
+      "source": "authored-coast-drawn",
+      "candidateId": "AUTHORED_COAST_DRAWN_R13C01_034",
+      "sourceSha256": "023743bc5e7d019b5a5f508e092d5a33f37aed149d8a89a1e5e4c9a18d59b442",
+      "candidateSha256": "623b9eeb16f3e6cb8efd19e227a5a61940cc6dfad32eb6e43d2c8e4fcae202f8",
+      "selectionSha256": "8b83b853fac2603f5819fccde9411afa970fb6803f1f7e9bf14fb5dedcecfed2",
+      "configSha256": "00543d25fde6b8bfe554cd3dd7b58024abbf911ab9558f1ee84a7f2d65f5ab6a",
+      "reviewReference": "coast-2026-12-28"
+    },
+    "SEAGULL_ON_POST": {
+      "source": "authored-coast-drawn",
+      "candidateId": "AUTHORED_COAST_DRAWN_R08C15_019",
+      "sourceSha256": "023743bc5e7d019b5a5f508e092d5a33f37aed149d8a89a1e5e4c9a18d59b442",
+      "candidateSha256": "e0d31b2662786fd164caa108ab0cc7b5c8121618e163894d03244ef06e1cec95",
+      "selectionSha256": "0f034e3670bd8dbd6a90e5e04951d02227f5984cbc4765e6ff3178027c54b37a",
+      "configSha256": "3eaf600cf1c8be62c3c094afb363fb17a7e3f9bd0cad0a56b70cd619e7a56065",
+      "reviewReference": "coast-2026-12-28"
+    },
+    "SEAGULL_RIGHT": {
+      "source": "authored-coast-drawn",
+      "candidateId": "AUTHORED_COAST_DRAWN_R13C02_035",
+      "sourceSha256": "023743bc5e7d019b5a5f508e092d5a33f37aed149d8a89a1e5e4c9a18d59b442",
+      "candidateSha256": "b64206e27ec166fc7c0916a3bab49698f616dc3234436c9fce827032104a32e1",
+      "selectionSha256": "98f44570b6bb363b8c9e6c355abb14ab6ebe507c334f3cbfc0eb6ea79608f493",
+      "configSha256": "e540bd4d37a419ab49fb285e677176dc18cfef6db9615bdd1ceb03b7078e97cf",
+      "reviewReference": "coast-2026-12-28"
+    },
+    "SEASHELLS": {
+      "source": "authored-coast-drawn",
+      "candidateId": "AUTHORED_COAST_DRAWN_R13C03_036",
+      "sourceSha256": "023743bc5e7d019b5a5f508e092d5a33f37aed149d8a89a1e5e4c9a18d59b442",
+      "candidateSha256": "92c81cedc440b20264e56e6faf34c4c072bbcce57fe0f272ced14761810d7a72",
+      "selectionSha256": "802114696d6e15cb55f37faa55fb7771bac8d2603084241776a95150a89bd70e",
+      "configSha256": "1ae009f575d6e064584f95a44e7476432551fdcb09cc2cdfc68d00a5ebecd85e",
+      "reviewReference": "coast-2026-12-28"
+    },
+    "SEAWEED": {
+      "source": "authored-coast-drawn",
+      "candidateId": "AUTHORED_COAST_DRAWN_R13C04_037",
+      "sourceSha256": "023743bc5e7d019b5a5f508e092d5a33f37aed149d8a89a1e5e4c9a18d59b442",
+      "candidateSha256": "396188cf92ccaf17539d1fb3fbfc602671e03801f438bcd2ea8b152ad5af18b6",
+      "selectionSha256": "a7843c41b8976fef5918a1166ec7bb578c73a54f524983bfeac09a7aec7158bb",
+      "configSha256": "9e54254281d0caf8a2d360ac045ee5cde2ffc1023ef0db509c427524d7981d98",
+      "reviewReference": "coast-2026-12-28"
+    },
+    "SHIPS_ANCHOR": {
+      "source": "authored-coast-drawn",
+      "candidateId": "AUTHORED_COAST_DRAWN_R11C00_020",
+      "sourceSha256": "023743bc5e7d019b5a5f508e092d5a33f37aed149d8a89a1e5e4c9a18d59b442",
+      "candidateSha256": "d4c598b63bbcd44635387de7abd7cb983a0370ce752e4c9488d24740dd7afd0c",
+      "selectionSha256": "20ee91ee379523dc60c16d7a6fe2734e334219ced610abc0a6a12c50e207e407",
+      "configSha256": "b91e8a54a8100b0d403e00cc4bb73baf8f3f7faedc10cdb6b96c4c82fa132278",
+      "reviewReference": "coast-2026-12-28"
+    },
+    "SHIPS_WHEEL": {
+      "source": "authored-coast-drawn",
+      "candidateId": "AUTHORED_COAST_DRAWN_R13C05_038",
+      "sourceSha256": "023743bc5e7d019b5a5f508e092d5a33f37aed149d8a89a1e5e4c9a18d59b442",
+      "candidateSha256": "b0741b14b58e9e87a1e90f6b80d4cf9ea717973b53a21954b1703cf87a9de436",
+      "selectionSha256": "259c1dcbcf9692b6662ff590de096d2bd43cf52e3ffcf992f577cad91fb73a8d",
+      "configSha256": "f6510944dcfa0c088fab6f41b6f32f7003408d48b73ff4bc5387412fdaa02ff8",
+      "reviewReference": "coast-2026-12-28"
+    },
+    "SMALL_BANANA_PLANT": {
+      "source": "authored-coast-fruit-trees",
+      "candidateId": "AUTHORED_COAST_FRUIT_TREES_R00C06_003",
+      "sourceSha256": "5560409dae025c38df745e91b5c2a33ae6a1cdbcecbb44548d0bae9c033b389c",
+      "candidateSha256": "08da85518bbfc7683ac77d612e2586c8924eeea50130a14b588822621a44e32c",
+      "selectionSha256": "27ad868ffbd93a3d473cb1eadc147db98ff866c3938378f45d6feee2c9a941ec",
+      "configSha256": "c169a58da39b97a2c6f1ce98db1e26de406cf479286451f1c5a34a5e37f89831",
+      "reviewReference": "coast-2026-12-28"
+    },
+    "SMALL_COCONUT_PALM": {
+      "source": "authored-coast-fruit-trees",
+      "candidateId": "AUTHORED_COAST_FRUIT_TREES_R00C09_004",
+      "sourceSha256": "5560409dae025c38df745e91b5c2a33ae6a1cdbcecbb44548d0bae9c033b389c",
+      "candidateSha256": "01af22d2fc2e513575773e94c8e2e9290f47f6a8d805cdf661ed8306c85b6dab",
+      "selectionSha256": "6807fd902acc2373b832c709dbc4df85e69cc9cefd066c193c2a1f423b8a2993",
+      "configSha256": "c57d6a3cc8237580a9c8e55a4936bf9310dbea972f1c8c2c59375dfbc2576802",
+      "reviewReference": "coast-2026-12-28"
+    },
+    "STACK_OF_LOBSTER_TRAPS": {
+      "source": "authored-coast-drawn",
+      "candidateId": "AUTHORED_COAST_DRAWN_R11C01_021",
+      "sourceSha256": "023743bc5e7d019b5a5f508e092d5a33f37aed149d8a89a1e5e4c9a18d59b442",
+      "candidateSha256": "ec2f0cf8d9ff9c1d6d8d2ae31c7b355a06fbc0a8d1639a958523939e2b8a5c4d",
+      "selectionSha256": "9e0f376491ce575581b18e396dfdd08c0fa59d92cae2b57f23ae796e98547b40",
+      "configSha256": "9fb1b2b77fe6854fdee3711cacabb0f23da241af607dff52e194652bb1381d71",
+      "reviewReference": "coast-2026-12-28"
+    },
+    "STARFISH": {
+      "source": "authored-coast-drawn",
+      "candidateId": "AUTHORED_COAST_DRAWN_R13C06_039",
+      "sourceSha256": "023743bc5e7d019b5a5f508e092d5a33f37aed149d8a89a1e5e4c9a18d59b442",
+      "candidateSha256": "497f44deab8bb96e3397e9550429a9ebcddfdcf639cfa8c18e04e211b43991b0",
+      "selectionSha256": "70735314625f2092c059a11a7b7c06b883fabf30d22dd5e8b122e5a66415f5a2",
+      "configSha256": "ae8fc5799415a224f5d7e1fc211b46b9b06bd94d05db672de73bfcbfc4b1804c",
+      "reviewReference": "coast-2026-12-28"
+    },
+    "YELLOW_BEACH_TOWEL": {
+      "source": "authored-coast-drawn",
+      "candidateId": "AUTHORED_COAST_DRAWN_R11C03_022",
+      "sourceSha256": "023743bc5e7d019b5a5f508e092d5a33f37aed149d8a89a1e5e4c9a18d59b442",
+      "candidateSha256": "9677fd743827d74c39ae98a7e31d24c699db93aff4c4d08188aba8888388cdf9",
+      "selectionSha256": "76990461663a8f372719ba82bb08ae7faa1cb8d0c8b56359bd7b2e43a1cecf07",
+      "configSha256": "4dbe56ee722c606e8cd7a36b2f1de7157199ef1ecf885f52d53e048c2ba7bb54",
+      "reviewReference": "coast-2026-12-28"
+    },
+    "YELLOW_BEACH_UMBRELLA": {
+      "source": "authored-coast-drawn",
+      "candidateId": "AUTHORED_COAST_DRAWN_R08C00_007",
+      "sourceSha256": "023743bc5e7d019b5a5f508e092d5a33f37aed149d8a89a1e5e4c9a18d59b442",
+      "candidateSha256": "63350838aa05b8380ec166c4291b8653304ec3d5d6fa209a723da52e0e69eee2",
+      "selectionSha256": "1a8b9f27d8375ccca05d60ff2cef96ae54ae435186daaaff1822672f611db3de",
+      "configSha256": "992129455d8cb73104f30b2cac13ef81a032d9ebaae8d03e868e1b792c31b72d",
+      "reviewReference": "coast-2026-12-28"
+    },
+    "YELLOW_SURFBOARD": {
+      "source": "authored-coast-drawn",
+      "candidateId": "AUTHORED_COAST_DRAWN_R11C04_023",
+      "sourceSha256": "023743bc5e7d019b5a5f508e092d5a33f37aed149d8a89a1e5e4c9a18d59b442",
+      "candidateSha256": "1bd993024f907fca05d6be9a0e79c63298021f70753e57cccbabd230752aaefa",
+      "selectionSha256": "43ee6bd849059ec46c34ca0a895442badeb047bb3010521edcfff577806fc9b8",
+      "configSha256": "511cb38fb8e0a1b67588c80c57a9078335504cd1e966bcdc881a0f57b4518654",
+      "reviewReference": "coast-2026-12-28"
+    }
+  }
+}

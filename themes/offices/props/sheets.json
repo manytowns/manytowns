@@ -1,0 +1,1393 @@
+{
+  "schemaVersion": "game-prop-sheets@1",
+  "sheets": [
+    {
+      "image": "lpc-revised-offices/prefabs-authored-offices-bright.png",
+      "packName": "props-authored-offices-bright",
+      "retone": "lut",
+      "copyright": "LPC Revised - Eliza Wyatt, Lanea Zimmerman et al. (OGA-BY-3.0; CREDITS.txt ships)",
+      "columns": 16,
+      "rows": 4,
+      "prefabs": {
+        "BLACK_LAPTOP_N": {
+          "x": 13,
+          "y": 0,
+          "w": 1,
+          "h": 1,
+          "footprintRows": 0,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_OFFICES_BRIGHT_R00C15_011",
+            "sourceSha256": "98bad65a5d294bd4e4dec37134680247f0cf881be7eb0f130e201562fb19ab3a",
+            "candidateSha256": "4cc584a964a2012caeb5430f7e6cc9b87f97d0e95e005a181155fc6eda70ec26",
+            "selectionSha256": "7a5a63454ece8c695ed60d7289f074b044b11802c17627e748b8f7496fdd53ee"
+          }
+        },
+        "BLACK_LAPTOP_S": {
+          "x": 14,
+          "y": 0,
+          "w": 1,
+          "h": 1,
+          "footprintRows": 0,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_OFFICES_BRIGHT_R02C00_012",
+            "sourceSha256": "98bad65a5d294bd4e4dec37134680247f0cf881be7eb0f130e201562fb19ab3a",
+            "candidateSha256": "35a45ae9f5bfb992b137e2dcaf44ae0fa9f61dddc55aa274ad6e59d30aba7f73",
+            "selectionSha256": "e2205146d113cdbebe220f4d008c509b0bb5f91c99cfba5db17118c0e7c7934d"
+          }
+        },
+        "BLACK_WASTE_BIN": {
+          "x": 15,
+          "y": 0,
+          "w": 1,
+          "h": 1,
+          "footprintRows": 1,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_OFFICES_BRIGHT_R02C15_027",
+            "sourceSha256": "98bad65a5d294bd4e4dec37134680247f0cf881be7eb0f130e201562fb19ab3a",
+            "candidateSha256": "1761d413205454d6b5a7bb81192943c57641652099475b664fef3b80acdc4061",
+            "selectionSha256": "8d7a899b3ffe5cb5eb6309212999d3a0741e749af931df385a0bd1a4fea3f209"
+          }
+        },
+        "BLUE_PHONE": {
+          "x": 0,
+          "y": 2,
+          "w": 1,
+          "h": 1,
+          "footprintRows": 0,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_OFFICES_BRIGHT_R02C08_020",
+            "sourceSha256": "98bad65a5d294bd4e4dec37134680247f0cf881be7eb0f130e201562fb19ab3a",
+            "candidateSha256": "e5c371ae12d9d1f062579a0fcbaa3b253bf256bb8d36ac6afd614ecb8ca740b6",
+            "selectionSha256": "97518334d274e320aefc40297e2e026eff48af06cc7825632d640d5a8fb85658"
+          }
+        },
+        "BLUE_RECYCLING_BIN": {
+          "x": 1,
+          "y": 2,
+          "w": 1,
+          "h": 1,
+          "footprintRows": 1,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_OFFICES_BRIGHT_R02C12_024",
+            "sourceSha256": "98bad65a5d294bd4e4dec37134680247f0cf881be7eb0f130e201562fb19ab3a",
+            "candidateSha256": "b5c4c1919bd977a3bf3dc124ffeb51afa87df60f354898afab8ea88919de5f1d",
+            "selectionSha256": "779c23d989325425175beaf021df2f5ab8fc615e567651d5bbb483cbecc37c07"
+          }
+        },
+        "BLUE_WASTE_BIN": {
+          "x": 2,
+          "y": 2,
+          "w": 1,
+          "h": 1,
+          "footprintRows": 1,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_OFFICES_BRIGHT_R03C00_028",
+            "sourceSha256": "98bad65a5d294bd4e4dec37134680247f0cf881be7eb0f130e201562fb19ab3a",
+            "candidateSha256": "09728321ed1e3cd49fb55d1e24ec0b9f8e8bd9bc3fe8362fe486b28a822c7886",
+            "selectionSha256": "cb43b2b5875d4702053ffe058276e0240de3688c5aad0b558f4ba7966432e4a6"
+          }
+        },
+        "COPY_MACHINE": {
+          "x": 0,
+          "y": 0,
+          "w": 2,
+          "h": 2,
+          "footprintRows": 1,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_OFFICES_BRIGHT_R00C00_001",
+            "sourceSha256": "98bad65a5d294bd4e4dec37134680247f0cf881be7eb0f130e201562fb19ab3a",
+            "candidateSha256": "05fb421a67581412fba004ca331fe054bc6d86317610878814351f4fa6d66696",
+            "selectionSha256": "e841e0c297e1066b5160189c7b7a823e0c4331df3ccaf69df8a4436dc5fdf410"
+          }
+        },
+        "CREAM_WASTE_BIN": {
+          "x": 3,
+          "y": 2,
+          "w": 1,
+          "h": 1,
+          "footprintRows": 1,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_OFFICES_BRIGHT_R03C01_029",
+            "sourceSha256": "98bad65a5d294bd4e4dec37134680247f0cf881be7eb0f130e201562fb19ab3a",
+            "candidateSha256": "29c2e2facb2076e87467777d7f086428271765b6e3ef0e44bf8719ef0311fb97",
+            "selectionSha256": "d8110837833e0bf8450eb40ec1fdbd262c3b801821a366255bcc758926663d9a"
+          }
+        },
+        "DESK_PHOTO": {
+          "x": 4,
+          "y": 2,
+          "w": 1,
+          "h": 1,
+          "footprintRows": 0,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_OFFICES_BRIGHT_R00C14_010",
+            "sourceSha256": "98bad65a5d294bd4e4dec37134680247f0cf881be7eb0f130e201562fb19ab3a",
+            "candidateSha256": "c4bac2654ea7b1a4c186104cfb628661b712c15b927292f3792504844b288276",
+            "selectionSha256": "eb5e664d8410738cb310e13e8c7dc59c791f40dd7bd080fe07de11e2d2380383"
+          }
+        },
+        "GRAY_RECYCLING_BIN": {
+          "x": 5,
+          "y": 2,
+          "w": 1,
+          "h": 1,
+          "footprintRows": 1,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_OFFICES_BRIGHT_R02C13_025",
+            "sourceSha256": "98bad65a5d294bd4e4dec37134680247f0cf881be7eb0f130e201562fb19ab3a",
+            "candidateSha256": "8afc008f91b7c5377c7ea523afbdfbc69ff9f03289f614495b8cbea305db8f14",
+            "selectionSha256": "8a74997293e0bd6509106cf07dbdd14f0e711494c9b9ab9de61b275d604d292f"
+          }
+        },
+        "GREEN_PHONE": {
+          "x": 6,
+          "y": 2,
+          "w": 1,
+          "h": 1,
+          "footprintRows": 0,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_OFFICES_BRIGHT_R02C09_021",
+            "sourceSha256": "98bad65a5d294bd4e4dec37134680247f0cf881be7eb0f130e201562fb19ab3a",
+            "candidateSha256": "9e604ed1eefdafcbb4ca4ec6edcda2fbaa605f29c9a4267a915a9ac83d534b77",
+            "selectionSha256": "427e0b6b36316857c2b36f00c7cc32b9441bff500bfd15a8c05b036c150b4e72"
+          }
+        },
+        "GREEN_RECYCLING_BIN": {
+          "x": 7,
+          "y": 2,
+          "w": 1,
+          "h": 1,
+          "footprintRows": 1,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_OFFICES_BRIGHT_R02C14_026",
+            "sourceSha256": "98bad65a5d294bd4e4dec37134680247f0cf881be7eb0f130e201562fb19ab3a",
+            "candidateSha256": "9eb5fd95733f2eb7497c1ba84401403f4e8bdac38d8d385ca96bd531df6d8015",
+            "selectionSha256": "aaf0b4569e777264249f94e3929480d8b06675dd4e98302e4763948e6a5c5690"
+          }
+        },
+        "MESSY_PILE_OF_PAPER": {
+          "x": 8,
+          "y": 2,
+          "w": 1,
+          "h": 1,
+          "footprintRows": 0,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_OFFICES_BRIGHT_R02C05_017",
+            "sourceSha256": "98bad65a5d294bd4e4dec37134680247f0cf881be7eb0f130e201562fb19ab3a",
+            "candidateSha256": "09164f88b7bc49e54010e9388a6d7b083b96df8c919f89dbffc156c575380b44",
+            "selectionSha256": "0c4b324b4e958bd17aacb80f42c427647fff4ab0e9f01d34819dbfc563fa2244"
+          }
+        },
+        "METAL_DESK_LAMP": {
+          "x": 9,
+          "y": 2,
+          "w": 1,
+          "h": 1,
+          "footprintRows": 0,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_OFFICES_BRIGHT_R00C13_009",
+            "sourceSha256": "98bad65a5d294bd4e4dec37134680247f0cf881be7eb0f130e201562fb19ab3a",
+            "candidateSha256": "cce3d18d806d57872d6bfa0c74d811331dbb0781e90897b3d4f921605e447251",
+            "selectionSha256": "cb02f49e1bd87fd8db3ea34f6d2398c744a26bdff29dbc01e78ce90358a83745"
+          }
+        },
+        "RED_PHONE": {
+          "x": 10,
+          "y": 2,
+          "w": 1,
+          "h": 1,
+          "footprintRows": 0,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_OFFICES_BRIGHT_R02C10_022",
+            "sourceSha256": "98bad65a5d294bd4e4dec37134680247f0cf881be7eb0f130e201562fb19ab3a",
+            "candidateSha256": "fb6b78e38b5c45a2fb63524a862206f7f791402dca5b102517a30e12feeb17ec",
+            "selectionSha256": "6305e19f123d0a39c989993e25f311895db35aecc5c363eeeb17419979fe5aff"
+          }
+        },
+        "SHEETS_OF_PAPER": {
+          "x": 11,
+          "y": 2,
+          "w": 1,
+          "h": 1,
+          "footprintRows": 0,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_OFFICES_BRIGHT_R02C07_019",
+            "sourceSha256": "98bad65a5d294bd4e4dec37134680247f0cf881be7eb0f130e201562fb19ab3a",
+            "candidateSha256": "43e042d5068336a73054580b6c0b0b4948caefbe1d1ac0181f18376572ee0c1a",
+            "selectionSha256": "251e10dd0c83177ab26d662e9b4e7045f6ff6eedf40d3aff1ab7f7f28b47c50c"
+          }
+        },
+        "TALL_PILE_OF_PAPER": {
+          "x": 12,
+          "y": 2,
+          "w": 1,
+          "h": 1,
+          "footprintRows": 0,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_OFFICES_BRIGHT_R02C06_018",
+            "sourceSha256": "98bad65a5d294bd4e4dec37134680247f0cf881be7eb0f130e201562fb19ab3a",
+            "candidateSha256": "1fed6067b3698d8785dfa625712f1ca20409ae1cd28e069e404cc7361a4c96d6",
+            "selectionSha256": "43b9d25a23a6330e4a6fa0633526e316d5e27762b20a829b661e486e0ccf6bae"
+          }
+        },
+        "TELEVISION_OFF": {
+          "x": 2,
+          "y": 0,
+          "w": 2,
+          "h": 2,
+          "footprintRows": 0,
+          "class": "wall-mount",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "wall"
+          ],
+          "placementAnchors": [
+            "structure"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_OFFICES_BRIGHT_R00C04_003",
+            "sourceSha256": "98bad65a5d294bd4e4dec37134680247f0cf881be7eb0f130e201562fb19ab3a",
+            "candidateSha256": "0712ca9aa0dddbb12579038e8c6ae9250ab9e55d9b732e795e51b273f4ef4115",
+            "selectionSha256": "58fadc82c751001198dbe4482bee2e8cf6e03aea3151609111af8dd06a38cc71"
+          }
+        },
+        "TELEVISION_STATIC": {
+          "x": 4,
+          "y": 0,
+          "w": 2,
+          "h": 2,
+          "footprintRows": 0,
+          "class": "wall-mount",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "wall"
+          ],
+          "placementAnchors": [
+            "structure"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_OFFICES_BRIGHT_R00C06_004",
+            "sourceSha256": "98bad65a5d294bd4e4dec37134680247f0cf881be7eb0f130e201562fb19ab3a",
+            "candidateSha256": "7d77fe599b9d26e1515a97c704d2106e781bed74ee835bffe1db5b02f3fa37ef",
+            "selectionSha256": "c45b85efa7ef512c8f82a61a92dc10eaaf1da97a74d18225825de129239df34d"
+          }
+        },
+        "TELEVISION_TEST_CARD": {
+          "x": 6,
+          "y": 0,
+          "w": 2,
+          "h": 2,
+          "footprintRows": 0,
+          "class": "wall-mount",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "wall"
+          ],
+          "placementAnchors": [
+            "structure"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_OFFICES_BRIGHT_R00C08_005",
+            "sourceSha256": "98bad65a5d294bd4e4dec37134680247f0cf881be7eb0f130e201562fb19ab3a",
+            "candidateSha256": "3b0c3e84eecac29102309c59e234a396f7ac2a39a7f45e841e4fd8db0bf66f1d",
+            "selectionSha256": "42ba7a635645133844964db1b7bd8b7b74295837575c3bf997c8fe98dd7eeaee"
+          }
+        },
+        "WATER_COOLER_E": {
+          "x": 10,
+          "y": 0,
+          "w": 1,
+          "h": 2,
+          "footprintRows": 1,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_OFFICES_BRIGHT_R00C10_006",
+            "sourceSha256": "98bad65a5d294bd4e4dec37134680247f0cf881be7eb0f130e201562fb19ab3a",
+            "candidateSha256": "baad7309d5646d066931995ac5a7966110d83d8a780c2c87ab5c74d49af7a5a3",
+            "selectionSha256": "5f51e44042f823786cb0be653c187319b98e123bad2bb28dd4c095a821ab0068"
+          }
+        },
+        "WATER_COOLER_S": {
+          "x": 11,
+          "y": 0,
+          "w": 1,
+          "h": 2,
+          "footprintRows": 1,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_OFFICES_BRIGHT_R00C11_007",
+            "sourceSha256": "98bad65a5d294bd4e4dec37134680247f0cf881be7eb0f130e201562fb19ab3a",
+            "candidateSha256": "bf0455d568ad8801cdc14684bea4e8f82da875255ed1c9c6a814d8c0c32763d1",
+            "selectionSha256": "6cf59a127d2efb3bec6007ee52fbe0b4b91b79dbf5d923f070eb6f05f1861d1f"
+          }
+        },
+        "WATER_COOLER_W": {
+          "x": 12,
+          "y": 0,
+          "w": 1,
+          "h": 2,
+          "footprintRows": 1,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_OFFICES_BRIGHT_R00C12_008",
+            "sourceSha256": "98bad65a5d294bd4e4dec37134680247f0cf881be7eb0f130e201562fb19ab3a",
+            "candidateSha256": "00e83f7d0280c168e5f8a4f17d8b0a0140292364878d65fee4679d12634f00ac",
+            "selectionSha256": "dd15948f18b07b6c849c2457b62c47b0396f727e350d36027565162d2e66fa36"
+          }
+        },
+        "WHITE_LAPTOP_E": {
+          "x": 13,
+          "y": 2,
+          "w": 1,
+          "h": 1,
+          "footprintRows": 0,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_OFFICES_BRIGHT_R02C01_013",
+            "sourceSha256": "98bad65a5d294bd4e4dec37134680247f0cf881be7eb0f130e201562fb19ab3a",
+            "candidateSha256": "ccaf6da536e5697c788b17b8ed7c392a58cb673cdb080a80f7500c8fc10c0aba",
+            "selectionSha256": "f376c8e45d6c74943c1b49fd8f4a51b8d2aa1e9519543eecb89934e46dab6a63"
+          }
+        },
+        "WHITE_LAPTOP_N": {
+          "x": 14,
+          "y": 2,
+          "w": 1,
+          "h": 1,
+          "footprintRows": 0,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_OFFICES_BRIGHT_R02C02_014",
+            "sourceSha256": "98bad65a5d294bd4e4dec37134680247f0cf881be7eb0f130e201562fb19ab3a",
+            "candidateSha256": "0f0f57215cf46395ba007a3ffc6a06a81ae845cc9f76d4c7f2b141bb5a6cb542",
+            "selectionSha256": "5fee3173c990d9f0d6d56b447a26fe2b11ad39d88659154ba57fc693d3decb40"
+          }
+        },
+        "WHITE_LAPTOP_S": {
+          "x": 15,
+          "y": 2,
+          "w": 1,
+          "h": 1,
+          "footprintRows": 0,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_OFFICES_BRIGHT_R02C03_015",
+            "sourceSha256": "98bad65a5d294bd4e4dec37134680247f0cf881be7eb0f130e201562fb19ab3a",
+            "candidateSha256": "a2cf966f1cabded1c89e9cab4236a4c8b057e1ef521327bd960585a68b08ae87",
+            "selectionSha256": "cfc5d61258a66a5b7677b85f230fcef80dcdf2c23501186ebc2a3f2d18e2c3a5"
+          }
+        },
+        "WHITE_LAPTOP_W": {
+          "x": 0,
+          "y": 3,
+          "w": 1,
+          "h": 1,
+          "footprintRows": 0,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_OFFICES_BRIGHT_R02C04_016",
+            "sourceSha256": "98bad65a5d294bd4e4dec37134680247f0cf881be7eb0f130e201562fb19ab3a",
+            "candidateSha256": "ee2bfa930d307bf7d18c811114f04c5f8b3fdb13a38cfee7f4d5827ac21b90a3",
+            "selectionSha256": "64a80a415c3e446ec7e2743559e5960f81363d9df0f29170af1594188cbeca36"
+          }
+        },
+        "WHITE_OFFICE_DESK": {
+          "x": 8,
+          "y": 0,
+          "w": 2,
+          "h": 2,
+          "footprintRows": 1,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_OFFICES_BRIGHT_R00C02_002",
+            "sourceSha256": "98bad65a5d294bd4e4dec37134680247f0cf881be7eb0f130e201562fb19ab3a",
+            "candidateSha256": "21c0a58de25233d84b0051614815d82b2b66a6a0e3c09e16ca562746c4243408",
+            "selectionSha256": "e50f640975ddbc709eb20b178188516cbf4232af7235134a928ec87cac37a5eb"
+          }
+        },
+        "WHITE_PHONE": {
+          "x": 1,
+          "y": 3,
+          "w": 1,
+          "h": 1,
+          "footprintRows": 0,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_OFFICES_BRIGHT_R02C11_023",
+            "sourceSha256": "98bad65a5d294bd4e4dec37134680247f0cf881be7eb0f130e201562fb19ab3a",
+            "candidateSha256": "85b4499f88ee2a39c8da238df4c958f778904bf692eb6840c177407cd04d4d1f",
+            "selectionSha256": "6203b60cffc4a3112b7429d9a4471bad58445ef913400b98278797267ccb863b"
+          }
+        }
+      }
+    },
+    {
+      "image": "drawn-offices/prefabs-authored-offices-drawn.png",
+      "packName": "props-authored-offices-drawn",
+      "retone": "lut",
+      "copyright": "Offices, drawn for Manytowns",
+      "columns": 16,
+      "rows": 2,
+      "prefabs": {
+        "BLACK_COMPUTER": {
+          "x": 5,
+          "y": 0,
+          "w": 1,
+          "h": 1,
+          "footprintRows": 0,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_OFFICES_DRAWN_R00C05_005",
+            "sourceSha256": "a24e6631bdf508d61906fc88f8dff86e130182c3d61311cbb3d40cca49fa2ebc",
+            "candidateSha256": "b8b2f515c070ee28abf8ec23076cb12d5605b4e88b0fe24dc9995b908d2777ab",
+            "selectionSha256": "d6ce877b1b0a659fa00f2bad2d3f40726564499ae0c452ed65f5d2a52e7da262"
+          }
+        },
+        "CREAM_COMPUTER": {
+          "x": 6,
+          "y": 0,
+          "w": 1,
+          "h": 1,
+          "footprintRows": 0,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_OFFICES_DRAWN_R00C06_006",
+            "sourceSha256": "a24e6631bdf508d61906fc88f8dff86e130182c3d61311cbb3d40cca49fa2ebc",
+            "candidateSha256": "fbc9ab3789a4acf6c79be8e390d57f9c0f30bb642cec440a0a59c1b889476bf7",
+            "selectionSha256": "74ff465e4c4c7f0da938d75c9160c3e0e199029e2fd3fd44f46562ed4ae5f28c"
+          }
+        },
+        "CREAM_FILING_CABINET": {
+          "x": 2,
+          "y": 0,
+          "w": 1,
+          "h": 2,
+          "footprintRows": 1,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_OFFICES_DRAWN_R00C00_001",
+            "sourceSha256": "a24e6631bdf508d61906fc88f8dff86e130182c3d61311cbb3d40cca49fa2ebc",
+            "candidateSha256": "bf27e8d8ceb6551b472ad943bf383323255dee41b1cb7229f3d9073759d0adb0",
+            "selectionSha256": "a7eb7a6ed68f4667f19d4f46609d1b19a85a97995968c1ae81e7578408734ffb"
+          }
+        },
+        "GRAY_FILING_CABINET": {
+          "x": 3,
+          "y": 0,
+          "w": 1,
+          "h": 2,
+          "footprintRows": 1,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_OFFICES_DRAWN_R00C01_002",
+            "sourceSha256": "a24e6631bdf508d61906fc88f8dff86e130182c3d61311cbb3d40cca49fa2ebc",
+            "candidateSha256": "164f1ab89e156c479f60f4728a24c93962c2113fb1b6209f452e0bba59e67981",
+            "selectionSha256": "848ba99368c96a93db2fe3b6795c1df9bd47d9dc463804a7236b3e0fba96cac4"
+          }
+        },
+        "GREEN_FILING_CABINET": {
+          "x": 4,
+          "y": 0,
+          "w": 1,
+          "h": 2,
+          "footprintRows": 1,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_OFFICES_DRAWN_R00C02_003",
+            "sourceSha256": "a24e6631bdf508d61906fc88f8dff86e130182c3d61311cbb3d40cca49fa2ebc",
+            "candidateSha256": "90f172cad5535881d7b5f247944601e2f827f28537a28fc682aab96614ee0e27",
+            "selectionSha256": "a65b414afc259770ca1d891d5f766b598a2936d4ad3b1164745780fda42cdad8"
+          }
+        },
+        "WHITEBOARD": {
+          "x": 0,
+          "y": 0,
+          "w": 2,
+          "h": 2,
+          "footprintRows": 0,
+          "class": "wall-mount",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "wall"
+          ],
+          "placementAnchors": [
+            "structure"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_OFFICES_DRAWN_R00C03_004",
+            "sourceSha256": "a24e6631bdf508d61906fc88f8dff86e130182c3d61311cbb3d40cca49fa2ebc",
+            "candidateSha256": "ac0c3dd884fd707da6fff27722ca6fdf786338415cd095699974e9690d7a24d3",
+            "selectionSha256": "6d3da466fe275997650bd8ca346dfeb52a0f818a056fa5bd84b52320e8a6b205"
+          }
+        }
+      }
+    },
+    {
+      "image": "lpc-revised-offices/prefabs-authored-offices-wood.png",
+      "packName": "props-authored-offices-wood",
+      "retone": "oklab",
+      "toneRange": [
+        0.181837724948108,
+        0.7596435981022153
+      ],
+      "copyright": "LPC Revised - Eliza Wyatt, Lanea Zimmerman et al. (OGA-BY-3.0; CREDITS.txt ships)",
+      "columns": 16,
+      "rows": 5,
+      "prefabs": {
+        "BLACK_OFFICE_DESK": {
+          "x": 11,
+          "y": 0,
+          "w": 2,
+          "h": 2,
+          "footprintRows": 1,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_OFFICES_WOOD_R00C07_008",
+            "sourceSha256": "bdc896d789c200f0455a13b3a7c6ff22d17548915ba33b815b45be7b907feb57",
+            "candidateSha256": "c3d0300b75105390d594a47c234a6e5be5896c87f3f16b6c869c8dee157a23ff",
+            "selectionSha256": "159b38cd7c6817640e44d1f6e81cfe397fd8e60274c69fd6e190f77d512c11fa"
+          }
+        },
+        "BROWN_OFFICE_DESK": {
+          "x": 13,
+          "y": 0,
+          "w": 2,
+          "h": 2,
+          "footprintRows": 1,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_OFFICES_WOOD_R00C09_009",
+            "sourceSha256": "bdc896d789c200f0455a13b3a7c6ff22d17548915ba33b815b45be7b907feb57",
+            "candidateSha256": "ae404a1445e9a466460aac0fea759c4e7fcac0fc3855fc960cfe01b176653c2a",
+            "selectionSha256": "3abae54d1b2d024d64ba6f6ea4918938ad13f3fd700b31814af208b3062831f2"
+          }
+        },
+        "GRAY_OFFICE_DESK": {
+          "x": 0,
+          "y": 3,
+          "w": 2,
+          "h": 2,
+          "footprintRows": 1,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_OFFICES_WOOD_R00C11_010",
+            "sourceSha256": "bdc896d789c200f0455a13b3a7c6ff22d17548915ba33b815b45be7b907feb57",
+            "candidateSha256": "38b2c2b647a5266d9683b71d463c0d6abb229542ea289c259e7fd6cdb982c6d9",
+            "selectionSha256": "ae2e2d0adfc7bce4ca8a8366898298438224c719c84f68c580658f004886df97"
+          }
+        },
+        "LOW_BOOKCASE": {
+          "x": 15,
+          "y": 0,
+          "w": 1,
+          "h": 2,
+          "footprintRows": 1,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_OFFICES_WOOD_R00C05_006",
+            "sourceSha256": "bdc896d789c200f0455a13b3a7c6ff22d17548915ba33b815b45be7b907feb57",
+            "candidateSha256": "204c335d81e029bc3804f7f72502aea040f96523ca03dbf6041991a98eddd1e7",
+            "selectionSha256": "c7263db72860b757096503beb7add381d31f1f5df3da7438ee4cd4c35d7f3cc6"
+          }
+        },
+        "OFFICE_CHAIR_E": {
+          "x": 3,
+          "y": 3,
+          "w": 1,
+          "h": 1,
+          "footprintRows": 1,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_OFFICES_WOOD_R03C03_013",
+            "sourceSha256": "bdc896d789c200f0455a13b3a7c6ff22d17548915ba33b815b45be7b907feb57",
+            "candidateSha256": "74ba66d42f8bfc5fb367591e71fd341732d59437c3c070487fec9fc797d7de33",
+            "selectionSha256": "8c83b5f224be4c328b8852ab802de53418bbcda49762727a25a4be6a0440786d"
+          },
+          "seat": "right"
+        },
+        "OFFICE_CHAIR_N": {
+          "x": 4,
+          "y": 3,
+          "w": 1,
+          "h": 1,
+          "footprintRows": 1,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_OFFICES_WOOD_R03C04_014",
+            "sourceSha256": "bdc896d789c200f0455a13b3a7c6ff22d17548915ba33b815b45be7b907feb57",
+            "candidateSha256": "c7762d14ee1833b25a7054758c2f79dc0244ea2bf2409b9f8f5a08c5910f99c5",
+            "selectionSha256": "917c05ffc0637b252d90dfe98534b397214850bdd7a448389e5e555a5018c854"
+          },
+          "seat": "up"
+        },
+        "OFFICE_CHAIR_S": {
+          "x": 2,
+          "y": 3,
+          "w": 1,
+          "h": 2,
+          "footprintRows": 1,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_OFFICES_WOOD_R00C06_007",
+            "sourceSha256": "bdc896d789c200f0455a13b3a7c6ff22d17548915ba33b815b45be7b907feb57",
+            "candidateSha256": "c6dd6e013ef4db13175bbc3ea35e529707dd3d5bbb06ec6c39ccca6a940e1304",
+            "selectionSha256": "3c00316fd81a6ee7cca3e7ad5b171a305015feb8f36c4541db7736629d211cf2"
+          },
+          "seat": "down"
+        },
+        "OFFICE_CHAIR_W": {
+          "x": 5,
+          "y": 3,
+          "w": 1,
+          "h": 1,
+          "footprintRows": 1,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_OFFICES_WOOD_R03C05_015",
+            "sourceSha256": "bdc896d789c200f0455a13b3a7c6ff22d17548915ba33b815b45be7b907feb57",
+            "candidateSha256": "eb1ee2d0052fcec64a54ce88048c47969e75d421dc2e0ee8b2f5a821b13e300a",
+            "selectionSha256": "37b46908ed33d8859a99db9d8866ef82c4e85e789206352708c4637d75d7b647"
+          },
+          "seat": "left"
+        },
+        "RECEPTION_DESK_N": {
+          "x": 5,
+          "y": 0,
+          "w": 3,
+          "h": 2,
+          "footprintRows": 1,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_OFFICES_WOOD_R03C00_012",
+            "sourceSha256": "bdc896d789c200f0455a13b3a7c6ff22d17548915ba33b815b45be7b907feb57",
+            "candidateSha256": "75e1391c1dc9e69eb0c35fdead86b68a8b28dfb3a7c755e05377b2421039d8d2",
+            "selectionSha256": "965e94eeb39e2ed0d165762d8de7576cabc9bac911380545ce72436fa4854198"
+          }
+        },
+        "RECEPTION_DESK_S": {
+          "x": 8,
+          "y": 0,
+          "w": 3,
+          "h": 2,
+          "footprintRows": 1,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_OFFICES_WOOD_R00C13_011",
+            "sourceSha256": "bdc896d789c200f0455a13b3a7c6ff22d17548915ba33b815b45be7b907feb57",
+            "candidateSha256": "f78584b719551fbc24d591bc164f1a40e316ef9614e630542fd8e13e2dc030fb",
+            "selectionSha256": "c867662cbe324e66b4476fe8391b7a2cb7b232c242cd411615baa01bfb56c5e5"
+          }
+        },
+        "RECEPTION_DESK_SIDE": {
+          "x": 0,
+          "y": 0,
+          "w": 1,
+          "h": 3,
+          "footprintRows": 2,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_OFFICES_WOOD_R00C04_005",
+            "sourceSha256": "bdc896d789c200f0455a13b3a7c6ff22d17548915ba33b815b45be7b907feb57",
+            "candidateSha256": "e69b42f0b54eb3ddfbc7bf44b2ffa5f8616e82d618cc2c01a348df86f1e423a0",
+            "selectionSha256": "07a20aa3b217c48921c185ae541354d9e9f0eb18e4d71f0057df0e94bfe43225"
+          }
+        },
+        "TALL_BOOKCASE": {
+          "x": 1,
+          "y": 0,
+          "w": 1,
+          "h": 3,
+          "footprintRows": 1,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_OFFICES_WOOD_R00C00_001",
+            "sourceSha256": "bdc896d789c200f0455a13b3a7c6ff22d17548915ba33b815b45be7b907feb57",
+            "candidateSha256": "1ced0d3bd23ee1e9909d0dc3b3cb29db61a9ede9182d4091d06f1de110f43e1a",
+            "selectionSha256": "4fd722087463bc9bfb25419c491386c478bcba9e5bee8107f7f00ce6ffeb83b4"
+          }
+        },
+        "TALL_BOOKCASE_HALF_EMPTY": {
+          "x": 2,
+          "y": 0,
+          "w": 1,
+          "h": 3,
+          "footprintRows": 1,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_OFFICES_WOOD_R00C01_002",
+            "sourceSha256": "bdc896d789c200f0455a13b3a7c6ff22d17548915ba33b815b45be7b907feb57",
+            "candidateSha256": "aad5e2b489def43794004d283ab05bb4be2c5a4e613f4a6e86a617c05af5c9b9",
+            "selectionSha256": "6f0bd9376a0a1e7fbbd27c109949e73d1552e100af525cecea9503b59b4aff7d"
+          }
+        },
+        "TALL_CABINET_WITH_DOORS": {
+          "x": 3,
+          "y": 0,
+          "w": 1,
+          "h": 3,
+          "footprintRows": 1,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_OFFICES_WOOD_R00C02_003",
+            "sourceSha256": "bdc896d789c200f0455a13b3a7c6ff22d17548915ba33b815b45be7b907feb57",
+            "candidateSha256": "9ca7f78af61851bfedb19d097da68d3c63340b605026db82f73b4fb6ca64b89a",
+            "selectionSha256": "6b68d5c43aff2f455ad4d96c2e95c5d3f178be154d3b8ded564d1837c7640aa9"
+          }
+        },
+        "TALL_CABINET_WITH_DRAWERS": {
+          "x": 4,
+          "y": 0,
+          "w": 1,
+          "h": 3,
+          "footprintRows": 1,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_OFFICES_WOOD_R00C03_004",
+            "sourceSha256": "bdc896d789c200f0455a13b3a7c6ff22d17548915ba33b815b45be7b907feb57",
+            "candidateSha256": "4e465528ec6b7c18a3095faa2590b1d76642193728df02b1c5611b95388ded29",
+            "selectionSha256": "30b246688ca843adf15181d7bbb32ef91e6364821a342c716d8a0130b4d73fd1"
+          }
+        }
+      }
+    }
+  ]
+}

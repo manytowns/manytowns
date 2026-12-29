@@ -1,0 +1,125 @@
+{
+  "schemaVersion": "game-prop-pieces@1",
+  "flicker": [
+    {
+      "frames": [
+        "WINDMILL_A",
+        "WINDMILL_B",
+        "WINDMILL_C",
+        "WINDMILL_D",
+        "WINDMILL_E",
+        "WINDMILL_F",
+        "WINDMILL_G",
+        "WINDMILL_H"
+      ],
+      "duration": 140
+    },
+    {
+      "frames": [
+        "WATER_WHEEL_A",
+        "WATER_WHEEL_B",
+        "WATER_WHEEL_C",
+        "WATER_WHEEL_D"
+      ],
+      "duration": 160
+    },
+    {
+      "frames": [
+        "COW_GRAZING_LEFT_A",
+        "COW_GRAZING_LEFT_B"
+      ],
+      "duration": 600
+    },
+    {
+      "frames": [
+        "COW_GRAZING_RIGHT_A",
+        "COW_GRAZING_RIGHT_B"
+      ],
+      "duration": 600
+    },
+    {
+      "frames": [
+        "LLAMA_GRAZING_LEFT_A",
+        "LLAMA_GRAZING_LEFT_B"
+      ],
+      "duration": 600
+    },
+    {
+      "frames": [
+        "LLAMA_GRAZING_RIGHT_A",
+        "LLAMA_GRAZING_RIGHT_B"
+      ],
+      "duration": 600
+    },
+    {
+      "frames": [
+        "SHEEP_GRAZING_LEFT_A",
+        "SHEEP_GRAZING_LEFT_B"
+      ],
+      "duration": 600
+    },
+    {
+      "frames": [
+        "SHEEP_GRAZING_RIGHT_A",
+        "SHEEP_GRAZING_RIGHT_B"
+      ],
+      "duration": 600
+    },
+    {
+      "frames": [
+        "RAM_GRAZING_LEFT_A",
+        "RAM_GRAZING_LEFT_B"
+      ],
+      "duration": 600
+    },
+    {
+      "frames": [
+        "RAM_GRAZING_RIGHT_A",
+        "RAM_GRAZING_RIGHT_B"
+      ],
+      "duration": 600
+    },
+    {
+      "frames": [
+        "GOAT_GRAZING_LEFT_A",
+        "GOAT_GRAZING_LEFT_B"
+      ],
+      "duration": 600
+    },
+    {
+      "frames": [
+        "GOAT_GRAZING_RIGHT_A",
+        "GOAT_GRAZING_RIGHT_B"
+      ],
+      "duration": 600
+    },
+    {
+      "frames": [
+        "PIG_GRAZING_LEFT_A",
+        "PIG_GRAZING_LEFT_B"
+      ],
+      "duration": 600
+    },
+    {
+      "frames": [
+        "PIG_GRAZING_RIGHT_A",
+        "PIG_GRAZING_RIGHT_B"
+      ],
+      "duration": 600
+    },
+    {
+      "frames": [
+        "CHICKEN_PECKING_LEFT_A",
+        "CHICKEN_PECKING_LEFT_B"
+      ],
+      "duration": 600
+    },
+    {
+      "frames": [
+        "CHICKEN_PECKING_RIGHT_A",
+        "CHICKEN_PECKING_RIGHT_B"
+      ],
+      "duration": 600
+    }
+  ]
+}

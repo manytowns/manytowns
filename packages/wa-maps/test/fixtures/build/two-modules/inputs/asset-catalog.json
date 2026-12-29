@@ -328,6 +328,7 @@
         "Krusmira",
         "Jannax",
         "Faufilage",
+        "Thekingphoenix",
         "project (composition and drawings)"
       ],
       "creditFiles": [
@@ -349,6 +350,8 @@
           "folder": "lpc-medieval-village-decorations",
           "path": "decoration_medieval/CREDITS-decorations-medieval.txt"
         },
+        { "folder": "lpc-market-stalls", "path": "CREDITS.txt" },
+        { "folder": "lpc-revised-everyday", "path": "CREDITS.txt" },
         { "folder": "lpc-revised-upstream", "path": "Credits.txt" },
         { "folder": "lpc-revised-upstream", "path": "Objects/Furniture/Credits.txt" },
         { "folder": "lpc-revised-upstream", "path": "Objects/Furniture/Beds/Credits.txt" },
@@ -389,6 +392,7 @@
         "prefabs-reviewed-authored-drawn-home.png: 89 project-owned drawings for homes (assets/generated/drawn/README.md): bathroom, kitchen and table, ruined, patched and whole",
         "prefabs-reviewed-authored-drawn-home-worn.png: 44 pieces for homes (assets/generated/drawn/README.md): ruined and patched states painted over LPC-Revised seats, bed, lamp and rug (exact root and item-scoped credit notices ship) and over Home Objects by Jannax (CC0-1.0), with project-owned cobwebs and litter",
         "prefabs-reviewed-authored-drawn-shelter.png: 84 project-owned drawings for bunkers and workshops (assets/generated/drawn/README.md), the furniture ruined, patched and whole",
+        "prefabs-reviewed-authored-everyday-food.png, -home.png and -bright.png: 147 LPC-Revised pieces (assets/lpc-revised-everyday/README.md); their credit notice ships",
         "lpcr-mansard.png: deck+fascia straddle cells for the lpcr-mansard band recipe — the upstream assembly renders the fascia strip at dy=-8, which tile layers cannot express; composed by tools/compose-lpcr-mansard.py from assets/lpcr-roofing (OGA-BY sources)"
       ]
     },
@@ -595,6 +599,53 @@
       ]
     },
     {
+      "folder": "lpc-market-stalls",
+      "title": "Market stalls with cloth roofs",
+      "vendor": "project derivative of bluecarrot16's and Eliza Wyatt's sheets",
+      "originUrls": [
+        "https://opengameart.org/content/lpc-medieval-village-decorations",
+        "https://github.com/ElizaWy/LPC"
+      ],
+      "license": ["CC-BY-SA-4.0"],
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseEvidence": "CREDITS.txt (the credits of both packs it is made from)",
+      "shippable": true,
+      "committable": true,
+      "camera": "lpc",
+      "categories": ["props"],
+      "wang": "none",
+      "status": "active-lpc",
+      "utilized": true,
+      "creditsFile": "CREDITS.txt",
+      "authors": [
+        "bluecarrot16",
+        "Tuomo Untinen (Reemax)",
+        "Lanea Zimmerman (Sharm)",
+        "Xenodora",
+        "Johann C",
+        "Johannes Sjölund (wulax)",
+        "Hyptosis",
+        "Daniel Armstrong (HughSpectrum)",
+        "Stephen Challener (Redshrike)",
+        "William Thompson",
+        "Casper Nilsson",
+        "Daniel Cook",
+        "Rayane Félix (RayaneFLX)",
+        "Wolthera van Hövell tot Westerflier (TheraHedwig)",
+        "mold",
+        "Zachariah Husiar (Zabin)",
+        "Clint Bellanger",
+        "Richard Kettering (Jetrel)",
+        "Guido Bos",
+        "Nemisys",
+        "Curt",
+        "Daniel Eddeland (daneeklu)",
+        "Bertram",
+        "Eliza Wyatt (DeathsDarling)"
+      ],
+      "notes": ["six stalls; the finished sheet is props-authored-market-stalls"]
+    },
+    {
       "folder": "lpc-medieval-village-decorations",
       "title": "[LPC] Medieval Village Decorations",
       "vendor": "bluecarrot16",
@@ -701,6 +752,34 @@
       "notes": [
         "in use as pack lpct-mountains (packs/lpc-imported.ts) — annotations via the terraintypes converter",
         "annotations are legacy terraintypes + 19 Tiled AUTOMAPPING rule maps (a 3rd annotation form) — importer needs a terraintypes converter"
+      ]
+    },
+    {
+      "folder": "lpc-revised-everyday",
+      "title": "LPC Revised, food, beds and everyday things",
+      "vendor": "Eliza Wyatt (DeathsDarling)",
+      "originUrls": ["https://github.com/ElizaWy/LPC"],
+      "license": ["OGA-BY-3.0"],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseEvidence": "CREDITS.txt (LPC Revised's own credit for each picture that something was cut from)",
+      "shippable": true,
+      "committable": true,
+      "camera": "lpc",
+      "categories": ["props"],
+      "wang": "none",
+      "status": "active-lpc",
+      "utilized": true,
+      "creditsFile": "CREDITS.txt",
+      "authors": [
+        "Eliza Wyatt (DeathsDarling)",
+        "Lanea Zimmerman (Sharm)",
+        "bluecarrot16",
+        "Richard Kettering (Jetrel)",
+        "Thekingphoenix",
+        "Hyptosis"
+      ],
+      "notes": [
+        "147 pieces cut from 32 pictures of lpc-revised-upstream; the finished sheets are props-authored-everyday-food, -home and -bright"
       ]
     },
     {

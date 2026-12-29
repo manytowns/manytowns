@@ -1,0 +1,252 @@
+{
+  "schemaVersion": "game-prop-catalog@1",
+  "entries": [
+    {
+      "folder": "lpc-farm",
+      "title": "[LPC] Farm",
+      "vendor": "bluecarrot16",
+      "originUrls": [
+        "https://opengameart.org/content/lpc-farm"
+      ],
+      "license": [
+        "CC-BY-4.0"
+      ],
+      "electedLicense": "CC-BY-4.0",
+      "licenseEvidence": "CREDITS.txt",
+      "shippable": true,
+      "committable": true,
+      "camera": "lpc",
+      "categories": [
+        "props"
+      ],
+      "wang": "none",
+      "status": "active-lpc",
+      "utilized": true,
+      "authors": [
+        "bluecarrot16",
+        "Wolthera van Hövell tot Westerflier (TheraHedwig)",
+        "Ivan Voirol"
+      ],
+      "creditsFile": "CREDITS.txt"
+    },
+    {
+      "folder": "lpc-crops",
+      "title": "[LPC] Crops",
+      "vendor": "bluecarrot16",
+      "originUrls": [
+        "https://opengameart.org/content/lpc-crops"
+      ],
+      "license": [
+        "CC-BY-SA-3.0"
+      ],
+      "electedLicense": "CC-BY-SA-3.0",
+      "licenseEvidence": "CREDITS.txt",
+      "shippable": true,
+      "committable": true,
+      "camera": "lpc",
+      "categories": [
+        "props"
+      ],
+      "wang": "none",
+      "status": "active-lpc",
+      "utilized": true,
+      "authors": [
+        "bluecarrot16",
+        "Daniel Eddeland (daneeklu)",
+        "Joshua Taylor",
+        "Richard Kettering (Jetrel)"
+      ],
+      "creditsFile": "CREDITS.txt"
+    },
+    {
+      "folder": "lpc-orchard",
+      "title": "[LPC] Fruit Trees",
+      "vendor": "bluecarrot16",
+      "originUrls": [
+        "https://opengameart.org/content/lpc-fruit-trees"
+      ],
+      "license": [
+        "CC-BY-SA-3.0"
+      ],
+      "electedLicense": "CC-BY-SA-3.0",
+      "licenseEvidence": "CREDITS.txt",
+      "shippable": true,
+      "committable": true,
+      "camera": "lpc",
+      "categories": [
+        "props"
+      ],
+      "wang": "none",
+      "status": "active-lpc",
+      "utilized": true,
+      "authors": [
+        "bluecarrot16",
+        "Joshua Taylor",
+        "cynicmusic"
+      ],
+      "creditsFile": "CREDITS.txt"
+    },
+    {
+      "folder": "lpc-fields",
+      "title": "[LPC] Farming tilesets, magic animations and UI elements",
+      "vendor": "Daniel Eddeland (daneeklu)",
+      "originUrls": [
+        "https://opengameart.org/content/lpc-farming-tilesets-magic-animations-and-ui-elements"
+      ],
+      "license": [
+        "CC-BY-SA-3.0"
+      ],
+      "electedLicense": "CC-BY-SA-3.0",
+      "licenseEvidence": "CREDITS.txt",
+      "shippable": true,
+      "committable": true,
+      "camera": "lpc",
+      "categories": [
+        "props"
+      ],
+      "wang": "none",
+      "status": "active-lpc",
+      "utilized": true,
+      "authors": [
+        "Daniel Eddeland (daneeklu)"
+      ],
+      "creditsFile": "CREDITS.txt"
+    },
+    {
+      "folder": "lpc-farm-animals",
+      "title": "[LPC] Style farm animals",
+      "vendor": "Daniel Eddeland (daneeklu)",
+      "originUrls": [
+        "https://opengameart.org/content/lpc-style-farm-animals"
+      ],
+      "license": [
+        "CC-BY-3.0"
+      ],
+      "electedLicense": "CC-BY-3.0",
+      "licenseEvidence": "CREDITS.txt",
+      "shippable": true,
+      "committable": true,
+      "camera": "lpc",
+      "categories": [
+        "props"
+      ],
+      "wang": "none",
+      "status": "active-lpc",
+      "utilized": true,
+      "authors": [
+        "Daniel Eddeland (daneeklu)"
+      ],
+      "creditsFile": "CREDITS.txt"
+    },
+    {
+      "folder": "lpc-piglet",
+      "title": "Pigs Rework",
+      "vendor": "Daniel Eddeland (daneeklu)",
+      "originUrls": [
+        "https://opengameart.org/node/83210"
+      ],
+      "license": [
+        "CC-BY-3.0"
+      ],
+      "electedLicense": "CC-BY-3.0",
+      "licenseEvidence": "CREDITS.txt",
+      "shippable": true,
+      "committable": true,
+      "camera": "lpc",
+      "categories": [
+        "props"
+      ],
+      "wang": "none",
+      "status": "active-lpc",
+      "utilized": true,
+      "authors": [
+        "Daniel Eddeland (daneeklu)",
+        "Jordan Irwin (AntumDeluge)"
+      ],
+      "creditsFile": "CREDITS.txt"
+    },
+    {
+      "folder": "lpc-wild-boar",
+      "title": "[LPC] Wild Boar",
+      "vendor": "Benjamin K. Smith (BenCreating)",
+      "originUrls": [
+        "https://opengameart.org/content/lpc-wild-boar"
+      ],
+      "license": [
+        "CC-BY-SA-3.0"
+      ],
+      "electedLicense": "CC-BY-SA-3.0",
+      "licenseEvidence": "CREDITS.txt",
+      "shippable": true,
+      "committable": true,
+      "camera": "lpc",
+      "categories": [
+        "props"
+      ],
+      "wang": "none",
+      "status": "active-lpc",
+      "utilized": true,
+      "authors": [
+        "Benjamin K. Smith (BenCreating)",
+        "Daniel Eddeland (daneeklu)",
+        "Lanea Zimmerman (Sharm)"
+      ],
+      "creditsFile": "CREDITS.txt"
+    },
+    {
+      "folder": "lpc-goat",
+      "title": "[LPC] Goat",
+      "vendor": "bluecarrot16",
+      "originUrls": [
+        "https://opengameart.org/content/lpc-goat"
+      ],
+      "license": [
+        "CC-BY-3.0"
+      ],
+      "electedLicense": "CC-BY-3.0",
+      "licenseEvidence": "CREDITS.txt",
+      "shippable": true,
+      "committable": true,
+      "camera": "lpc",
+      "categories": [
+        "props"
+      ],
+      "wang": "none",
+      "status": "active-lpc",
+      "utilized": true,
+      "authors": [
+        "bluecarrot16",
+        "Daniel Eddeland (daneeklu)"
+      ],
+      "creditsFile": "CREDITS.txt"
+    },
+    {
+      "folder": "lpc-ram",
+      "title": "LPC style ram (male sheep)",
+      "vendor": "Evert",
+      "originUrls": [
+        "https://opengameart.org/content/lpc-style-ram-male-sheep"
+      ],
+      "license": [
+        "CC-BY-SA-3.0"
+      ],
+      "electedLicense": "CC-BY-SA-3.0",
+      "licenseEvidence": "CREDITS.txt",
+      "shippable": true,
+      "committable": true,
+      "camera": "lpc",
+      "categories": [
+        "props"
+      ],
+      "wang": "none",
+      "status": "active-lpc",
+      "utilized": true,
+      "authors": [
+        "Evert",
+        "Daniel Eddeland (daneeklu)",
+        "Nila122"
+      ],
+      "creditsFile": "CREDITS.txt"
+    }
+  ]
+}

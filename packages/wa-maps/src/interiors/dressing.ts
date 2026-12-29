@@ -23,7 +23,15 @@ import { padRoomToScreen } from "./pad-room.ts";
  * back out to the town. A town's own file, in its game, holds the layouts.
  */
 
-export type Rug = { color: number; x: number; y: number; w: number; h: number };
+export type Rug = {
+  color: number;
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  /** The prop it is drawn from instead (GamePieces.platforms). */
+  look?: string;
+};
 /** [prefab key, x, base row]: the stampPrefab convention. */
 export type Stamp = readonly [string, number, number];
 
@@ -34,6 +42,8 @@ export interface TableRect {
   w: number;
   h: number;
   cloth?: boolean;
+  /** The prop it is drawn from (GamePieces.tables), or the plain table without one. */
+  look?: string;
   /** [prefab key, x, y]: one-tile wares on the top. */
   wares?: readonly (readonly [string, number, number])[];
 }
@@ -171,8 +181,10 @@ export function paintPlankFloor(
 }
 
 /** Rugs and mats on the `decals` layer (below props, above the floor). */
-export function paintRugs(room: RoomBuilder, rugs: readonly Rug[]): void {
-  if (rugs.length === 0) return;
+export function paintRugs(room: RoomBuilder, laid: readonly Rug[]): void {
+  if (laid.length === 0) return;
+  const rugs = laid.filter(({ look }) => look === undefined);
+  const platforms = laid.flatMap(({ look, ...rect }) => (look ? [{ look, ...rect }] : []));
   const grid = Array.from({ length: room.height + 1 }, () =>
     new Array<number>(room.width + 1).fill(0),
   );
@@ -180,6 +192,35 @@ export function paintRugs(room: RoomBuilder, rugs: readonly Rug[]): void {
     for (let vy = rug.y; vy <= rug.y + rug.h; vy++)
       for (let vx = rug.x; vx <= rug.x + rug.w; vx++) grid[vy]![vx] = rug.color;
   room.paintCornerTerrain(room.addTileLayer("decals"), PACK_LPCT_FLOORS.pack.name, "Rugs", grid);
+  if (platforms.length > 0) paintStretched(room, "platforms", platforms);
+}
+
+/** Which tile of a picture `size` long is at `at` of `length`: its ends at the ends, and what is
+ * between them over and over. */
+const stretched = (at: number, length: number, size: number): number =>
+  at === 0 ? 0 : at === length - 1 ? size - 1 : 1 + ((at - 1) % (size - 2));
+
+/** Props drawn out to a size of their own, on a layer together. */
+function paintStretched(
+  room: RoomBuilder,
+  layerName: string,
+  things: readonly { look: string; x: number; y: number; w: number; h: number }[],
+): void {
+  const layer = room.layer(layerName);
+  for (const { look, x, y, w, h } of things) {
+    const prefab = PROPS[look];
+    if (!prefab) throw new Error(`interior: unknown prefab "${look}"`);
+    if (prefab.w < 3 || prefab.h < 3) {
+      throw new Error(`interior: "${look}" has to be at least three tiles each way to stretch`);
+    }
+    if (w < 2 || h < 2) throw new Error(`interior: "${look}" is at least two tiles each way`);
+    for (let dy = 0; dy < h; dy++)
+      for (let dx = 0; dx < w; dx++) {
+        const row = prefab.y + stretched(dy, h, prefab.h);
+        const col = prefab.x + stretched(dx, w, prefab.w);
+        layer.set(x + dx, y + dy, room.tileAt(prefab.pack, row, col));
+      }
+  }
 }
 
 const COLLIDING_CLASSES = new Set(["prop", "structure", "canopy", "vehicle"]);
@@ -252,7 +293,17 @@ export function paintTables(room: RoomBuilder, tables: readonly TableRect[]): vo
   const grid = Array.from({ length: room.height + 1 }, () =>
     new Array<number>(room.width + 1).fill(0),
   );
+  const taken = new Map<string, string | undefined>();
   for (const table of tables) {
+    for (let y = table.y; y < table.y + table.h; y++)
+      for (let x = table.x; x < table.x + table.w; x++) {
+        const cell = cellKey(x, y);
+        if (taken.has(cell) && (table.look || taken.get(cell))) {
+          throw new Error("interior: two tables overlap");
+        }
+        taken.set(cell, table.look);
+      }
+    if (table.look) continue;
     const color = colors[table.cloth ? "Table Covered" : "Table"]!;
     // The terrain draws a tile for every corner it touches, so a table of
     // w by h tiles is the corners strictly inside it.
@@ -268,6 +319,9 @@ export function paintTables(room: RoomBuilder, tables: readonly TableRect[]): vo
     "Terrains (legacy)",
     grid,
   );
+  const own = tables.flatMap(({ look, ...rect }) => (look ? [{ look, ...rect }] : []));
+  // Each by its last row, so that a chair drawn up from the south is over it.
+  for (const table of own) paintStretched(room, `own-tables@${table.y + table.h - 1}`, [table]);
   for (const table of tables) {
     for (let dy = 0; dy < table.h; dy++)
       for (let dx = 0; dx < table.w; dx++) room.collide(table.x + dx, table.y + dy);

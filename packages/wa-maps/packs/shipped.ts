@@ -21,7 +21,7 @@ import { PACK_LPCR_PANELED_HOUSE } from "./lpcr-paneled-house.ts";
 import { LPCR_ROOFING_PACKS } from "./lpcr-roofing.ts";
 import { PACK_LPC_FENCE } from "./lpc-streets.ts";
 import { PACK_LPC_ROAD_MARKINGS, PACK_LPC_SIDEWALK, PACK_LPC_STREET_LIGHT } from "./lpc-roads.ts";
-import { PROP_PACKS } from "./prop-prefabs.ts";
+import { ON_DEMAND_PROP_PACKS, PROP_PACKS } from "./prop-prefabs.ts";
 import { PACK_RUINED_SHOPS } from "./ruined-shops.ts";
 import { gamePropPacks } from "../src/game-props.ts";
 import type { ProcessedPack } from "./types.ts";
@@ -61,6 +61,7 @@ export const SHIPPED_PACKS: ProcessedPack[] = [
   PACK_CITY_STREETS,
   PACK_CITY_FRONTS,
   PACK_CLEAN_CARS,
+  ...ON_DEMAND_PROP_PACKS,
 ];
 
 /** The engine's sheets and then the game's: what a build ships for this game. */
@@ -87,6 +88,10 @@ export function assertGamePropsFit(): void {
 export const MARKUP_SOURCE_FOLDERS = [
   // `compose-props.py` builds lpc-composed/props.png from this Objects tree.
   "lpc-revised-upstream",
+  // The everyday set, cut from it (markup/authored-prop-regions.json).
+  "lpc-revised-everyday",
+  // Market stalls put together from other packs' pieces (markup/authored-prop-regions.json).
+  "lpc-market-stalls",
   // Interactive candidate review and mask-preserving runtime promotion sources.
   "home-objects",
   "lpc-city-inside",

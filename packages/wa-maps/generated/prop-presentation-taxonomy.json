@@ -1,10 +1,10 @@
 {
   "schemaVersion": "prop-presentation-taxonomy@1",
-  "taxonomyRevision": 2,
-  "manifestSourceDigest": "14c8fd8fea6016c6382d445f9aaa63ade10fecb9e0ca297391c0bc9757a1e1c2",
-  "classificationInputDigest": "a6ef217cdfefeb772ee0593018906a973f7c43e2f1902907125900befb6e81fd",
-  "assignmentDigest": "c82d77c0ffb869aff1efa0f3f21c34c9ccff54a60137cf97b5fb973bf292f0ca",
-  "itemCount": 1769,
+  "taxonomyRevision": 3,
+  "manifestSourceDigest": "8b5cc380f7265ccfe3d4ff4db85a365bc55e0c47f9f4d9670aea84fd1bdd9cfd",
+  "classificationInputDigest": "0fc664530be15bb2237cdc5851b2a88b87278310f83ad99de014560f615af3c4",
+  "assignmentDigest": "495a55f8ed17dc6e54bc6c18b6512c3aae7969941ddc4daac5cac1db2889eb4c",
+  "itemCount": 1922,
   "categories": [
     {
       "id": "mt-building",
@@ -95,6 +95,12 @@
       "label": "Ruins & Scrap",
       "order": 15,
       "description": "Rubble, broken floors, ruined structures, debris, and salvage."
+    },
+    {
+      "id": "mt-food",
+      "label": "Food & Meals",
+      "order": 16,
+      "description": "Bread, cakes, fruit, vegetables, meat, fish, wine, and meals in a bowl or on a plate."
     }
   ],
   "items": [
@@ -4701,6 +4707,1790 @@
       "ruleId": "exact:welding-bottles"
     },
     {
+      "manifestKey": "mt:authored-everyday-bright:BANANAS_GREEN",
+      "sourceDigest": "999bc222e789b5318297062711f756be0c78b668e7a9259c914dd3d1c03b3c2f",
+      "semanticInputDigest": "11666694f3bbb51fa408735b1c8f1aebb2d833d29ce534c81585a76c3148a226",
+      "presentationCategory": "mt-food",
+      "tags": [
+        "food",
+        "green"
+      ],
+      "ruleId": "role:food"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:BAR_STOOL_RUST",
+      "sourceDigest": "e564d1dd82a56d19761732c84ffb61b6ee65f09cbbaef86647bb7d4aade9843f",
+      "semanticInputDigest": "84b6a701740fbd32f6e9c03b962969469c3124730cd352bdc269bc80a6ee839d",
+      "presentationCategory": "mt-furniture",
+      "tags": [
+        "decor",
+        "furniture",
+        "home"
+      ],
+      "ruleId": "role:home-furnishing"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:BED_DOUBLE_RUST_E",
+      "sourceDigest": "4da59b8270c667dab50ca215a71772c9606f8405320cbb747cac39376de16b9a",
+      "semanticInputDigest": "8def571b200bd1485cd2d3b29bfaa0a703cb33d9d05e0145328869906c758b4a",
+      "presentationCategory": "mt-furniture",
+      "tags": [
+        "bed",
+        "decor",
+        "furniture",
+        "home"
+      ],
+      "ruleId": "name:furniture-decor"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:BED_DOUBLE_RUST_S",
+      "sourceDigest": "337dfb1813a1d946facf52bc05a0b0bb8f7f7bfe91f7ea4d0f28214b02675411",
+      "semanticInputDigest": "9e27c2f429628945840b3a006b6ca62c0f1e06001f5e3e2ec5192f44d9c15277",
+      "presentationCategory": "mt-furniture",
+      "tags": [
+        "bed",
+        "decor",
+        "furniture",
+        "home"
+      ],
+      "ruleId": "name:furniture-decor"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:BED_DOUBLE_RUST_W",
+      "sourceDigest": "74d5f24f3d860772d6dd3cacbd570c7ac95b522deb7c610c64c5fac1cfd58adb",
+      "semanticInputDigest": "4de56507f02e21c9bd733c29d6f38b257f788e109c1b1ad0c217efcc786116e4",
+      "presentationCategory": "mt-furniture",
+      "tags": [
+        "bed",
+        "decor",
+        "furniture",
+        "home"
+      ],
+      "ruleId": "name:furniture-decor"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:BED_IRON_RUST_E",
+      "sourceDigest": "7e9d8a033896730799c9a06b027be2d65c73bddd5308333b8417541307c5136d",
+      "semanticInputDigest": "fc4cae7ed07961c54aef0247e4e01beba14c5ee0fdbd6a4986f8ffa89058c426",
+      "presentationCategory": "mt-furniture",
+      "tags": [
+        "bed",
+        "decor",
+        "furniture",
+        "home",
+        "iron"
+      ],
+      "ruleId": "name:furniture-decor"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:BED_IRON_RUST_N",
+      "sourceDigest": "0781f9e60274f94b0b2854c3f25d26529c26c498abfa527cba36e6cb39f6b9ab",
+      "semanticInputDigest": "fddd729c9388efbb527e2d867ff45297a0c6e635b8a3dd19c2a6844e5ac7776b",
+      "presentationCategory": "mt-furniture",
+      "tags": [
+        "bed",
+        "decor",
+        "furniture",
+        "home",
+        "iron"
+      ],
+      "ruleId": "name:furniture-decor"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:BED_IRON_RUST_S",
+      "sourceDigest": "0a27920c1c315b02ffd2c47ce0af6aeeb1fedd4e1c4e98013ba55a55b5ca2199",
+      "semanticInputDigest": "0d6d8dc7051b389fd95341884a091922fa6d60e744e995a7cba94af7e8436eeb",
+      "presentationCategory": "mt-furniture",
+      "tags": [
+        "bed",
+        "decor",
+        "furniture",
+        "home",
+        "iron"
+      ],
+      "ruleId": "name:furniture-decor"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:BED_IRON_RUST_W",
+      "sourceDigest": "cdbb2f5162b09dd43ff71cdc16b56210e9487f62e4f15c366724c6778fde60dd",
+      "semanticInputDigest": "38c87a028963cf75bc2fbe0070a73c93a536fc92e59baaf472be73e63fe0f52e",
+      "presentationCategory": "mt-furniture",
+      "tags": [
+        "bed",
+        "decor",
+        "furniture",
+        "home",
+        "iron"
+      ],
+      "ruleId": "name:furniture-decor"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:BOUQUET_PINK",
+      "sourceDigest": "139653cb442b28277da23e54bd8673c38080bee4c04f7a2c359196311bf8fbe8",
+      "semanticInputDigest": "a742824d06bd45e417152334df8c9ba84b67b6169233ca9b005e25b00593cc43",
+      "presentationCategory": "mt-plants",
+      "tags": [
+        "bouquet",
+        "flower",
+        "ground-cover",
+        "plant"
+      ],
+      "ruleId": "exact:bouquet-pink"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:BOUQUET_RED",
+      "sourceDigest": "9439b7c5d2b321f18ff8f28286b62f8627868466514122f1e7279d482a815820",
+      "semanticInputDigest": "96cb813957033474e1722abafd7cf8d13be3a3eb54798517844c13812e9d0eab",
+      "presentationCategory": "mt-plants",
+      "tags": [
+        "bouquet",
+        "flower",
+        "ground-cover",
+        "plant",
+        "red"
+      ],
+      "ruleId": "exact:bouquet-red"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:BROCCOLI",
+      "sourceDigest": "db9f53b423d605285bda983ccb5d9b43986c2307d48990f1f3560ad845335fbe",
+      "semanticInputDigest": "5426fbaafbe5a96937b4c3223cda4c638d4173a82eafdd9be0df24ac83c06853",
+      "presentationCategory": "mt-food",
+      "tags": [
+        "food"
+      ],
+      "ruleId": "role:food"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:BUTTER",
+      "sourceDigest": "e1b5a5118f4b33d97c21c6fe4a6f1c9e296870cce74f2accbeee23c1f921cf44",
+      "semanticInputDigest": "9c0ae3b4437b2e16d1c99ad85987cee9dfd18f6f4b786a41b6eeff44c6934c93",
+      "presentationCategory": "mt-food",
+      "tags": [
+        "food"
+      ],
+      "ruleId": "role:food"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:CABBAGES_GREEN",
+      "sourceDigest": "550ed9db64fbd2b41900645200810a21ae60b19743fdd192f8e62ade09ab6445",
+      "semanticInputDigest": "859d350cbce1a33330aae6ac865dab48b52d0d23a63d8f853ec0945061ac4bef",
+      "presentationCategory": "mt-food",
+      "tags": [
+        "food",
+        "green"
+      ],
+      "ruleId": "role:food"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:CHEESE_WEDGE",
+      "sourceDigest": "f27be1a76bd12ea947cdff04ca2b4733e69f5a6e2b986e64e2966cf5bec47ebc",
+      "semanticInputDigest": "253985509cf876f194e3625d4aece41bf40d1a8f13f20a59d7768fc3a8992eba",
+      "presentationCategory": "mt-food",
+      "tags": [
+        "food"
+      ],
+      "ruleId": "role:food"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:CHEESE_WHEEL_RED",
+      "sourceDigest": "dd10778588f76c37b955173877ea0aef7aa3aa1a35d29f19c06ec6c89e6568a2",
+      "semanticInputDigest": "3b1c4a835e31012fd9647cdb66a75e08985d26d7478b87a8882900b5260b1234",
+      "presentationCategory": "mt-food",
+      "tags": [
+        "food",
+        "red",
+        "wheel"
+      ],
+      "ruleId": "role:food"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:CHEESE_WHEEL_WHITE",
+      "sourceDigest": "3469865020608d083b7ea998eb664db902ef9f4677b085892a712af19f271f55",
+      "semanticInputDigest": "34264eb0f3857adf0696ad65811926aa8eb9aaf0ffdaccd9d4e772d3dfc88daf",
+      "presentationCategory": "mt-food",
+      "tags": [
+        "food",
+        "wheel",
+        "white"
+      ],
+      "ruleId": "role:food"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:CHEESE_WHEEL_YELLOW_CUT",
+      "sourceDigest": "d6784ffe82dad703b62688e2228075e78b402d3a6e9adea75e8963a21c7348e6",
+      "semanticInputDigest": "15471f11f2fb86f3adf2cae676d533acba02bcc704378325925ab884f8f22411",
+      "presentationCategory": "mt-food",
+      "tags": [
+        "food",
+        "wheel",
+        "yellow"
+      ],
+      "ruleId": "role:food"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:CRAB",
+      "sourceDigest": "528f1050ed146f457375a22123225df608119d1cbf378a587b479f50ba875500",
+      "semanticInputDigest": "d387a082ecb75550cb13440f0672c77cd5bcbbd3e2dc6cde3d675ae7ba29a974",
+      "presentationCategory": "mt-food",
+      "tags": [
+        "food"
+      ],
+      "ruleId": "role:food"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:DONUT_PINK",
+      "sourceDigest": "edfcf5a8d6d9b31ffb117f5a23dc6be39b0f0f6ae6fe2bd94958778c1d684db6",
+      "semanticInputDigest": "16585833086fb9de8c177a1c52312594d06ac181a9177d7b21067cc881faf849",
+      "presentationCategory": "mt-food",
+      "tags": [
+        "food"
+      ],
+      "ruleId": "role:food"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:DRUMSTICKS",
+      "sourceDigest": "a03fcbfb8f9b7cbb95a7272dc58a9bb77f9c953c6baf1ed66143933ac3a632b5",
+      "semanticInputDigest": "d19ac7d77baab4af51a66a25b30c7408865093b3961b9f78646acaccae15f3df",
+      "presentationCategory": "mt-food",
+      "tags": [
+        "food"
+      ],
+      "ruleId": "role:food"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:EGGS_FRIED",
+      "sourceDigest": "2d4ef5848f18f1a89f12166c1c21167f6eb3e04aab60ddac7220c0a378c91244",
+      "semanticInputDigest": "3d7af77ecd7dc5790c4b3f805308920dfb61b61fb541737be8707ff5110087e0",
+      "presentationCategory": "mt-food",
+      "tags": [
+        "food"
+      ],
+      "ruleId": "role:food"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:EGGS_WHITE",
+      "sourceDigest": "b2c4e31698322ac2771aa7d99497c80fe497187b267070e00ac2cb999774a4cd",
+      "semanticInputDigest": "afcf35afabe99e452bf3a6ddc9f4cf19bd38422c1f0143d3ee9ef7d0dc5bf014",
+      "presentationCategory": "mt-food",
+      "tags": [
+        "food",
+        "white"
+      ],
+      "ruleId": "role:food"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:FISH_BASS",
+      "sourceDigest": "a411bcba210b55bae74bcde92b43358098563074b74932f8e263a694fa65d72b",
+      "semanticInputDigest": "ece387a567d78f8bb97a3c82224af408c3b849f2d5ec71ad40ce8aa201584cf7",
+      "presentationCategory": "mt-food",
+      "tags": [
+        "food"
+      ],
+      "ruleId": "role:food"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:FISH_HERRING",
+      "sourceDigest": "9228f9764fb80dddab42e6914e1723fa1ff71a71cd245a92e7c3442e1e7ec320",
+      "semanticInputDigest": "4e77f99ec38e7806eb191c79947ed9e496f4d7ffb728db8180380f5c241ec198",
+      "presentationCategory": "mt-food",
+      "tags": [
+        "food"
+      ],
+      "ruleId": "role:food"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:FISH_HERRING_PILE",
+      "sourceDigest": "888b71ec962b385e01e8e20c040686ae523b23e30b37aabca6000432d81244e7",
+      "semanticInputDigest": "3e2f4b1d65a78ce2008a70463279eb6ff01886f10b1b7a29f7af1ca3d95e1e32",
+      "presentationCategory": "mt-food",
+      "tags": [
+        "food"
+      ],
+      "ruleId": "role:food"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:GOURDS",
+      "sourceDigest": "a10f2e5ed88ec256f0ee72a843d32fbfb6e11eade3b7f30732bfa579fe99cced",
+      "semanticInputDigest": "2fe63df9187dac621e44064cd4c9f1ee6ec36822eea426e5c9ca8005521bc278",
+      "presentationCategory": "mt-food",
+      "tags": [
+        "food"
+      ],
+      "ruleId": "role:food"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:GRAPES_GREEN",
+      "sourceDigest": "4a762fe07d87563f774a19daa615c897ca0e07f4681425e30be9da9f572ccdb8",
+      "semanticInputDigest": "ce78ceaa6f76d1d46d9b9120665db14d57b629d18ee2a88c5265b2b0803ab6cd",
+      "presentationCategory": "mt-food",
+      "tags": [
+        "food",
+        "green"
+      ],
+      "ruleId": "role:food"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:GRAPES_RED",
+      "sourceDigest": "993908bece578c4ac3f9a550cb538b41fe5158243015ee9b8a22a11a05c76081",
+      "semanticInputDigest": "7b1bfad17776c8e1735a0388119832decb4c92e0d67e39a73d5429a6437cb033",
+      "presentationCategory": "mt-food",
+      "tags": [
+        "food",
+        "red"
+      ],
+      "ruleId": "role:food"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:HAMBURGER",
+      "sourceDigest": "1719750bb6f815d468fdc2392343b75ac8d71375a4bc4921beb4dcd3e088c4e4",
+      "semanticInputDigest": "39f139c0e79e494a03f1511cbf638a7dff2e26dfacfd86b85b448c38f7ed88b1",
+      "presentationCategory": "mt-food",
+      "tags": [
+        "food"
+      ],
+      "ruleId": "role:food"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:HAMS",
+      "sourceDigest": "3cc9d77c645eac55a0e75fca801ceb04dcabca5c9267b9abcaad2a493e050a72",
+      "semanticInputDigest": "660a4023f45001430a4a04f8579243305d127543d786d0124640951281da9f83",
+      "presentationCategory": "mt-food",
+      "tags": [
+        "food"
+      ],
+      "ruleId": "role:food"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:LEEKS",
+      "sourceDigest": "33a1de9d385be3d16c963939375d3a118d562f3d254c8e2b2c0a65386c3e3438",
+      "semanticInputDigest": "5204176feed4f255937c7759b17a39b6beda803a146f8d0ecc7e532fc345aea5",
+      "presentationCategory": "mt-food",
+      "tags": [
+        "food"
+      ],
+      "ruleId": "role:food"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:LOBSTER",
+      "sourceDigest": "6f53efe6595832cc06c178f66620f010b8dbc6ba09417d34163f6915b6372c56",
+      "semanticInputDigest": "0b58fb17000021d7ed929337094d0ac865a8d9e99b6bb956940cbcceda1d52fb",
+      "presentationCategory": "mt-food",
+      "tags": [
+        "food"
+      ],
+      "ruleId": "role:food"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:MELONS",
+      "sourceDigest": "af9810c52ee1e3077d5a7abac8ec03015702aff5b93260d06156cc6ce25d2aed",
+      "semanticInputDigest": "1981b4f2ae483f923a9b02a1e70e7ca8b2437f997a2fffc7d5b714d58a94c3e2",
+      "presentationCategory": "mt-food",
+      "tags": [
+        "food"
+      ],
+      "ruleId": "role:food"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:PAINTING_POPPIES",
+      "sourceDigest": "96924f2ec25d9dae04d8a7aae926fd12f14848d736133b44929f4af6a4b23c5e",
+      "semanticInputDigest": "77686126b54a80e55fc080cf57c6d7154bdcfec3818cd6824a42e8edb95c0a89",
+      "presentationCategory": "mt-furniture",
+      "tags": [
+        "decor",
+        "furniture",
+        "home",
+        "painting"
+      ],
+      "ruleId": "name:artwork"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:PEACHES",
+      "sourceDigest": "cb7da50bbe1593208121e59af98b24a238559666468a826c252bc560d639080d",
+      "semanticInputDigest": "8df563bbe7e3a8da70c74474cf99c0696159cc0385fbe41b3be4e6d8f482eb11",
+      "presentationCategory": "mt-food",
+      "tags": [
+        "food"
+      ],
+      "ruleId": "role:food"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:PEPPERS_HOT",
+      "sourceDigest": "19df82dea79cf8487b03e02e04cf8f67ac75615b194c4cd6b5660b79641d1d94",
+      "semanticInputDigest": "42718f38518ddec2a70a8d2cdf31f626178c79f639d2748267deb721c4c39014",
+      "presentationCategory": "mt-food",
+      "tags": [
+        "food"
+      ],
+      "ruleId": "role:food"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:PRODUCE_CRATE_BANANAS_GREEN",
+      "sourceDigest": "18d7786946917b1e5df86e704e584d99e92bae391b259e8927fbd339fac3ace7",
+      "semanticInputDigest": "26777baf04dd96ebc2ff946534baf5bd110f980b0a9277e56f10630a94b6cee6",
+      "presentationCategory": "mt-storage",
+      "tags": [
+        "cargo",
+        "crate",
+        "green",
+        "storage"
+      ],
+      "ruleId": "name:storage"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:PRODUCE_CRATE_BEANS",
+      "sourceDigest": "f763683a6ebc4bd7628fa394c4380e4119e2404bfc288b1fa75dc06bae575cc8",
+      "semanticInputDigest": "5b837b347a190923add2b05e9710bddd95be25d3a3794e6e4fdca04351c29c8e",
+      "presentationCategory": "mt-storage",
+      "tags": [
+        "cargo",
+        "crate",
+        "storage"
+      ],
+      "ruleId": "name:storage"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:PRODUCE_CRATE_BLUEBERRIES",
+      "sourceDigest": "4b9cf2bd4e46470ffcc5301233e0cb16eec26eec147de684f5cde5a81ce04808",
+      "semanticInputDigest": "83a7a5dd703132e97b100f9d528e4a9982f00c5543ef71f6e17e50f52cce3515",
+      "presentationCategory": "mt-storage",
+      "tags": [
+        "cargo",
+        "crate",
+        "storage"
+      ],
+      "ruleId": "name:storage"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:PRODUCE_CRATE_BROCCOLI",
+      "sourceDigest": "c8add651ef96e7b432a667c97be0c516b676e0f245d549e734fe0c4234d072f1",
+      "semanticInputDigest": "9f0716fc313db6daca947d433475ac2a142ce4e2d26cd8346e6c8d9f1573f849",
+      "presentationCategory": "mt-storage",
+      "tags": [
+        "cargo",
+        "crate",
+        "storage"
+      ],
+      "ruleId": "name:storage"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:PRODUCE_CRATE_CABBAGES_GREEN",
+      "sourceDigest": "874f607d89745584b67a3a3ff5ed96b2dafae9f80b0344b90937fbae8180ef76",
+      "semanticInputDigest": "3b412fda1a8501183dfa81295e0a5db9ecf0c8feda91263e67990b9e6dbffacf",
+      "presentationCategory": "mt-storage",
+      "tags": [
+        "cargo",
+        "crate",
+        "green",
+        "storage"
+      ],
+      "ruleId": "name:storage"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:PRODUCE_CRATE_CABBAGES_RED",
+      "sourceDigest": "36e45c539070386523a51384c56f2f7654615f12727efbb3f3e0c0feac86bb11",
+      "semanticInputDigest": "a8b724a61acc10f64f77360da74661bf61b3f705d79e42bd6d9b4c1a49cea8a2",
+      "presentationCategory": "mt-storage",
+      "tags": [
+        "cargo",
+        "crate",
+        "red",
+        "storage"
+      ],
+      "ruleId": "name:storage"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:PRODUCE_CRATE_CUCUMBERS",
+      "sourceDigest": "c4e5401db8164001ef6df125c1d34cdffcac35629c9e2a408f8f7e3c8ea1fcd2",
+      "semanticInputDigest": "2130ab529c22534baa3c635ec3fed486c4ce8a396c35576b6809b96bdc823e65",
+      "presentationCategory": "mt-storage",
+      "tags": [
+        "cargo",
+        "crate",
+        "storage"
+      ],
+      "ruleId": "name:storage"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:PRODUCE_CRATE_GOURDS",
+      "sourceDigest": "6d1e17362cf49943740e191007af4935a282771779fed24a5b017af20a5afed1",
+      "semanticInputDigest": "a79d453237c4888cd14c14814539cbaa6ab7784fea3a74665907216da1405ad4",
+      "presentationCategory": "mt-storage",
+      "tags": [
+        "cargo",
+        "crate",
+        "storage"
+      ],
+      "ruleId": "name:storage"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:PRODUCE_CRATE_GRAPES_GREEN",
+      "sourceDigest": "8bb08afbdb2b0e57e292329fe3bb1c4b61a92b252d1bf2e65d89f131b1a0f563",
+      "semanticInputDigest": "7cf6d9e3a4f2944079a9eb5e0e1487c39c5b5c8d0c826914f29e3892c327f46d",
+      "presentationCategory": "mt-storage",
+      "tags": [
+        "cargo",
+        "crate",
+        "green",
+        "storage"
+      ],
+      "ruleId": "name:storage"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:PRODUCE_CRATE_GRAPES_RED",
+      "sourceDigest": "81c16024bc30ee04fd17cb614a4f145f2e69ce13cc7dbe2da939175fbd4b8577",
+      "semanticInputDigest": "5747f123babb215fb7c2d8e4d4c974a2eb458d61ea966766369ed3e05872e9db",
+      "presentationCategory": "mt-storage",
+      "tags": [
+        "cargo",
+        "crate",
+        "red",
+        "storage"
+      ],
+      "ruleId": "name:storage"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:PRODUCE_CRATE_LEEKS",
+      "sourceDigest": "5d50284aa1575189b549c2673e276fb8c06413e8cdd1531926d3dbf9b44641c4",
+      "semanticInputDigest": "91631679b2cec7d336517057325fbfc55a6536f7028517c5502ba4147925b9d0",
+      "presentationCategory": "mt-storage",
+      "tags": [
+        "cargo",
+        "crate",
+        "storage"
+      ],
+      "ruleId": "name:storage"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:PRODUCE_CRATE_MANGOES",
+      "sourceDigest": "186076cd6f7195ae0924b83f1df7c6e55850a1ba9afe800ffcdcf13328d8b6f9",
+      "semanticInputDigest": "c6ef94fa909f160b127544bcca9eb88e55d30061e31ee73ff5ff87797aa1e69d",
+      "presentationCategory": "mt-storage",
+      "tags": [
+        "cargo",
+        "crate",
+        "storage"
+      ],
+      "ruleId": "name:storage"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:PRODUCE_CRATE_MELONS",
+      "sourceDigest": "99456ef3ff31365bccd986bf4f745ae626285dbbc6c7cf3eec4c2f0d6f3554a2",
+      "semanticInputDigest": "8b0924cc43c1788fec8f9947f435842037b39e88276a1d1c9a7113c3d079046c",
+      "presentationCategory": "mt-storage",
+      "tags": [
+        "cargo",
+        "crate",
+        "storage"
+      ],
+      "ruleId": "name:storage"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:PRODUCE_CRATE_PEACHES",
+      "sourceDigest": "183c7fd71941d2d646265a1806fc052863ae48b9c0cbd20238478e7665e30457",
+      "semanticInputDigest": "12caa4259acdf27debef2c4c0ced4fee802af566bf24a16ec0e48045a3af3ab8",
+      "presentationCategory": "mt-storage",
+      "tags": [
+        "cargo",
+        "crate",
+        "storage"
+      ],
+      "ruleId": "name:storage"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:PRODUCE_CRATE_PEPPERS_HOT",
+      "sourceDigest": "b96ba7ee2b89badf30c30c9446c9e38c6932002899802b9f1a499f0a0ed7f92d",
+      "semanticInputDigest": "03477eedd95b8ef968fa86560a9620d2135656d6c6d5d3ad017d1666e7effcbb",
+      "presentationCategory": "mt-storage",
+      "tags": [
+        "cargo",
+        "crate",
+        "storage"
+      ],
+      "ruleId": "name:storage"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:PRODUCE_CRATE_PLUMS",
+      "sourceDigest": "fd82375e8b0ea42e0be7f915106deb0e2022cdfcd96abc5ef9cfea78219cb6b9",
+      "semanticInputDigest": "45ae2479a8774543f1baa2a106f4ad1ff88d64a30a6216d480299a78e7a22441",
+      "presentationCategory": "mt-storage",
+      "tags": [
+        "cargo",
+        "crate",
+        "storage"
+      ],
+      "ruleId": "name:storage"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:PRODUCE_CRATE_RADISHES",
+      "sourceDigest": "fe726b8ee2e064f8d4427c598953817e2cf00bbed49c79077ab4e3c81ed560f7",
+      "semanticInputDigest": "10a44a0799d40c6d684c19a6c4ba225033aec1580f981ab25c7e38930b67fe97",
+      "presentationCategory": "mt-storage",
+      "tags": [
+        "cargo",
+        "crate",
+        "storage"
+      ],
+      "ruleId": "name:storage"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:PRODUCE_CRATE_SQUASH",
+      "sourceDigest": "a05e3f2e80c727673ec9447ee2c76c2019ba64695278e3f0ee84bc00cd58af03",
+      "semanticInputDigest": "be0092be05f7c4f9fdf8d38c55c2a2ccd1fe7ded29c6700f78550c073ac83c81",
+      "presentationCategory": "mt-storage",
+      "tags": [
+        "cargo",
+        "crate",
+        "storage"
+      ],
+      "ruleId": "name:storage"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:PRODUCE_CRATE_STRAWBERRIES",
+      "sourceDigest": "7eeed75ba1fba345b864b956cfef91e694794dfb48105ec9fbe9109520871b2c",
+      "semanticInputDigest": "26713c43e9cde3dfd3174ed96369d0faa98c07e24e7767173f6c4d557c8793eb",
+      "presentationCategory": "mt-storage",
+      "tags": [
+        "cargo",
+        "crate",
+        "storage"
+      ],
+      "ruleId": "name:storage"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:PRODUCE_CRATE_TOMATOES",
+      "sourceDigest": "b27d0f01cdd1f23415619a6cd82303b68cbe3ecf5ac6fde680b4f31e1367de3a",
+      "semanticInputDigest": "5490575ed872e095518e8a771f71fb3e622cda9456c6cf6a04a40966bef2e5a4",
+      "presentationCategory": "mt-storage",
+      "tags": [
+        "cargo",
+        "crate",
+        "storage"
+      ],
+      "ruleId": "name:storage"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:RADISHES",
+      "sourceDigest": "8bc5e02ad8ef448008e5c5750f18e93ec13f7ea83e9bd36b466a2630f9a8407e",
+      "semanticInputDigest": "511ce2a7d4495e36612bf8d6365f3968afb15cae562354de870348d5a10e5c39",
+      "presentationCategory": "mt-food",
+      "tags": [
+        "food"
+      ],
+      "ruleId": "role:food"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:RICE_BOWL",
+      "sourceDigest": "45991d1e806781887d2cb7b0b3fcaedeb8e8bd92a99cb41a5f325dea3cea271d",
+      "semanticInputDigest": "242fab6aa46702b55c6fb688e1c2124ce5b6276a4e789c92b64ebc9e39352878",
+      "presentationCategory": "mt-food",
+      "tags": [
+        "bowl",
+        "food"
+      ],
+      "ruleId": "role:food"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:SALAD_BOWL",
+      "sourceDigest": "bba7f80664284f8875ed6e09a0d1c68bed3867d0f36c37af46d85946f3bf7cae",
+      "semanticInputDigest": "75a333066c72e820f88aa615110dcbc6f8fe4eee658adb7b21892c07774e5fd6",
+      "presentationCategory": "mt-food",
+      "tags": [
+        "bowl",
+        "food"
+      ],
+      "ruleId": "role:food"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:SAUSAGES",
+      "sourceDigest": "987cec47ed402c22c65260bc69ed46d57a205ca6b650788487fc5f33fc78d20c",
+      "semanticInputDigest": "bfc414242f382bfd772018ac093ab947141de09fdd8bbf06060e443319302f88",
+      "presentationCategory": "mt-food",
+      "tags": [
+        "food"
+      ],
+      "ruleId": "role:food"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:SOUP_GREEN",
+      "sourceDigest": "473f51219d9520131d8725f033e696d1246066a36c30354fa972fa3752d76838",
+      "semanticInputDigest": "7433252a1d6868c22076a1ffa950fd219e21fcd17297785aa226d678273040e7",
+      "presentationCategory": "mt-food",
+      "tags": [
+        "food",
+        "green"
+      ],
+      "ruleId": "role:food"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:SOUP_TOMATO",
+      "sourceDigest": "a8df8a3a0dc07163469addb0cffb937467cecacf5e83b8d57bd75b7ab7a553eb",
+      "semanticInputDigest": "3fad7b70bca5287093232ebe01f9f0da2ffb5be55010c1c34919b9e429e59083",
+      "presentationCategory": "mt-food",
+      "tags": [
+        "food"
+      ],
+      "ruleId": "role:food"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:STEAK_RAW",
+      "sourceDigest": "a60a494fd1546afc85a595d7e4770f831a63223dc2214ee428d2fca154c47d10",
+      "semanticInputDigest": "52263d6c4c51d78f4da8885af573dc9612168e384b655276b086d62c2dc6ff45",
+      "presentationCategory": "mt-food",
+      "tags": [
+        "food"
+      ],
+      "ruleId": "role:food"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:STRAWBERRIES",
+      "sourceDigest": "c6ff2e13b8fdf8f3eb95ae07d9662b1ab390fa2db2a5a5d25b15130b630021b9",
+      "semanticInputDigest": "3f6fb389ecc69910e777da9d76f3333f863931c86d4fede7c5a2b6e2e171f7a1",
+      "presentationCategory": "mt-food",
+      "tags": [
+        "food"
+      ],
+      "ruleId": "role:food"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-bright:TOMATOES",
+      "sourceDigest": "0a2f56ad0086753eac9e18ad48be67a2514247ed73933425e556e364d74c2de0",
+      "semanticInputDigest": "9d9867fd59317c8d6bf7300572958367c64e7ca381474a00461517c0a98e5db4",
+      "presentationCategory": "mt-food",
+      "tags": [
+        "food"
+      ],
+      "ruleId": "role:food"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-food:BAGUETTES",
+      "sourceDigest": "45ba7d2cb656da73841f8926ad478a344c21cba5cf6d84b33f8f5a782b217300",
+      "semanticInputDigest": "f7104a48ccc391f6bf858a8b74acbafc8380eeaa4ec442f56b9a82d0243bbd35",
+      "presentationCategory": "mt-food",
+      "tags": [
+        "food"
+      ],
+      "ruleId": "role:food"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-food:BREAD_BASKET",
+      "sourceDigest": "b226d38493fb6659a06c8c574b23cea9e9f33fe3e2d887cd935e0a3abdfe87f9",
+      "semanticInputDigest": "b8c2a824db5e10939f5546373d265d8bd4aa15edd4a419b54bcf0f6976e5c207",
+      "presentationCategory": "mt-food",
+      "tags": [
+        "basket",
+        "food"
+      ],
+      "ruleId": "role:food"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-food:BREAD_BRAIDED",
+      "sourceDigest": "72a6df0197a2312addc77a03357d033ea3273de5c8bcfdd3b48d1bc00e862efd",
+      "semanticInputDigest": "1d35cc448697c790c1c90899031175bb9755906c0dd8b6cb607d5cf0ad29d833",
+      "presentationCategory": "mt-food",
+      "tags": [
+        "food"
+      ],
+      "ruleId": "role:food"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-food:BREAD_LOAF",
+      "sourceDigest": "cd1a6a6a056cb9ca24bd2b9f8515882fe3f5856872cf8029a2617da437109b50",
+      "semanticInputDigest": "55cbf68f2c428d556a5b993d18653a1dd24b97e74a135b3267fba70f03edabf0",
+      "presentationCategory": "mt-food",
+      "tags": [
+        "food"
+      ],
+      "ruleId": "role:food"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-food:BREAD_LOAF_CUT",
+      "sourceDigest": "6e7f21d89d04dcf5fe0d56457da0b1c93006f1d773ee73d5b7dc9a2d66d21be1",
+      "semanticInputDigest": "c7921c76d828b69e4194de79954f22a6747e90419e273009132b0bf02e19f860",
+      "presentationCategory": "mt-food",
+      "tags": [
+        "food"
+      ],
+      "ruleId": "role:food"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-food:BREAD_ROLLS",
+      "sourceDigest": "7985532ec200e4fc769b83b7a7bb24303a1b5d406819ecd1e8e0a517f28f5466",
+      "semanticInputDigest": "c517dc942bc247db64e4495625cb7919e1c0f6272d04fea20d49d93f4b44e5d9",
+      "presentationCategory": "mt-food",
+      "tags": [
+        "food"
+      ],
+      "ruleId": "role:food"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-food:BREAD_ROUND",
+      "sourceDigest": "0a06b976e82d69ad0eea11443320d34f5188a198ae3457e698425d94be422baa",
+      "semanticInputDigest": "c70eb9b5e2f02a2393c1165dbefa99bec39e69a78f332d6dcde5df9d17b45303",
+      "presentationCategory": "mt-food",
+      "tags": [
+        "food"
+      ],
+      "ruleId": "role:food"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-food:BREAD_ROUND_STACK",
+      "sourceDigest": "7015862fc79f1ef1b924bdfe760fb1a41e987c6b6e0242157c91ae0843985135",
+      "semanticInputDigest": "5106a550c4c45fbcf82aed33f51b394160db8e14ba893baf39e322ee0c7ffc47",
+      "presentationCategory": "mt-food",
+      "tags": [
+        "food"
+      ],
+      "ruleId": "role:food"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-food:BROWNIE_ON_PLATE",
+      "sourceDigest": "9d341cbe258ed3194fd7baba9f6ef45b2eeadd44ba212a8fbfb4759ee5a24090",
+      "semanticInputDigest": "4a5d8c7f899e9c4672075debacd5badaef37321cf534733dbf422aa5cb70df3b",
+      "presentationCategory": "mt-food",
+      "tags": [
+        "food",
+        "plate"
+      ],
+      "ruleId": "role:food"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-food:CHOCOLATE_CAKE",
+      "sourceDigest": "9fd177b9b30441ffc8a76a0b8c026445986eb6306eb725048b358160f470bece",
+      "semanticInputDigest": "30b98bd5d8011f353ba92cf2677c9a66ae4b850849770ff0711ed8ddc1ffaace",
+      "presentationCategory": "mt-food",
+      "tags": [
+        "food"
+      ],
+      "ruleId": "role:food"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-food:CROISSANTS",
+      "sourceDigest": "55eedf5895842402afee8f484f9fb6d0194d4d04d0312c573c86aef3385e6a60",
+      "semanticInputDigest": "368db1d0077b63e37f63862d674ef397657736e98685829a4233704be57d2c7e",
+      "presentationCategory": "mt-food",
+      "tags": [
+        "food"
+      ],
+      "ruleId": "role:food"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-food:DONUT_CHOCOLATE",
+      "sourceDigest": "f58273a73b187fac027f89e64fff213420d056c5afae9a51b305779bf45f4849",
+      "semanticInputDigest": "02d54d762095d70c094784711a31333112e162dc6399a88ebcd059b6f98e2c2e",
+      "presentationCategory": "mt-food",
+      "tags": [
+        "food"
+      ],
+      "ruleId": "role:food"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-food:EGGS_BROWN",
+      "sourceDigest": "871b60574abcb4679ed0f27191cb9de7caa5331832a744d2b9987d3529b1c72d",
+      "semanticInputDigest": "8be72cfcb86dfd180e46ec99cda8032bd25e97afce395bf0c061cf4b8783fdeb",
+      "presentationCategory": "mt-food",
+      "tags": [
+        "brown",
+        "food"
+      ],
+      "ruleId": "role:food"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-food:PANCAKES",
+      "sourceDigest": "4edc70c150539e33d071148664932c41ef893d3bcabd5898823578c1118eaafd",
+      "semanticInputDigest": "1ba3a3253ec4cf1008009f4b8700781b9ba5b9ec87f7bef603d1b1c5fc26e6f3",
+      "presentationCategory": "mt-food",
+      "tags": [
+        "food"
+      ],
+      "ruleId": "role:food"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-food:PIE",
+      "sourceDigest": "f039b7be9f3fc4ce93bbb02909f0322f06ee2cf3a7a4f2d9fe9df7d61f01fb81",
+      "semanticInputDigest": "9ec31246f061b2003426c04307950153f12e07f30475ce7ff3870f08c53c12e7",
+      "presentationCategory": "mt-food",
+      "tags": [
+        "food"
+      ],
+      "ruleId": "role:food"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-food:PIE_LATTICE",
+      "sourceDigest": "daf7a46ce0c7e5fb1bf9be569d041f3b10b5017e495b30e62a065a192b4cd61b",
+      "semanticInputDigest": "db6f66013b05630cccd8f1367cfda3f89075dfedbb5f89cbd5c9b4ee916ea761",
+      "presentationCategory": "mt-food",
+      "tags": [
+        "food"
+      ],
+      "ruleId": "role:food"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-food:PINEAPPLE",
+      "sourceDigest": "6862cb40ed9e83e4265158d76f60d25d57b2456154af293b5008e4893476ba53",
+      "semanticInputDigest": "8ae84c84512bc0b7093881d6d88e2b1385a9a1b1f10314f33179096d4feb17c5",
+      "presentationCategory": "mt-food",
+      "tags": [
+        "food"
+      ],
+      "ruleId": "role:food"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-food:PIZZA",
+      "sourceDigest": "bb10914c0bb9628942df0c155703a59aea0a038b98e250876cd825c3f6a88ab9",
+      "semanticInputDigest": "1708385ceb42399d72e40e3f63e30c0b030f58928dd82a8584a22f370fa47ca6",
+      "presentationCategory": "mt-food",
+      "tags": [
+        "food"
+      ],
+      "ruleId": "role:food"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-food:PRETZELS",
+      "sourceDigest": "c2dd41324e8e1e43a04628be355b3a63dd45a4e5699899c171b373a78da2aa70",
+      "semanticInputDigest": "be38efbdd1bdf3a2bbc4f69b7df719391203932cb359377a352acf4820b08dc7",
+      "presentationCategory": "mt-food",
+      "tags": [
+        "food"
+      ],
+      "ruleId": "role:food"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-food:ROAST_CHICKEN",
+      "sourceDigest": "0e1e9b0577a37b1b0016aeb1b268e8831543ab1a0c82394a6c26c9f91b1cc549",
+      "semanticInputDigest": "9eb05505d70af258ba223a29a3439a829a4af38d6a5623c5d0c6c7b5b02c6af4",
+      "presentationCategory": "mt-food",
+      "tags": [
+        "food"
+      ],
+      "ruleId": "role:food"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-food:STEW_BOWL",
+      "sourceDigest": "b7c7f0a8f57851b456105ed60ad4c08f5c8af1845ad05f9040de75d8afd9dca8",
+      "semanticInputDigest": "430aba4a0534791eb0d003d5549c3f868860cf0f885ca06967249bda94b87fa1",
+      "presentationCategory": "mt-food",
+      "tags": [
+        "bowl",
+        "food"
+      ],
+      "ruleId": "role:food"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-food:WAFFLES",
+      "sourceDigest": "f50c835579cd642cd52372b566ceee667f4df58e1441a544a536c6dd1c4bf292",
+      "semanticInputDigest": "c9b4b5e5440ce066fbbbb0499b1f4e014ca7be74da9c609e803c11f68196da03",
+      "presentationCategory": "mt-food",
+      "tags": [
+        "food"
+      ],
+      "ruleId": "role:food"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-home:BAR_STOOL_BLACK",
+      "sourceDigest": "de432573f052533754e796e85f777fdd4c785c4a91d333a392f35bdc4201241d",
+      "semanticInputDigest": "634c3163a95464fb9fa6f03a72e1cab62dd08f2cfaad16a61a9bab8c45371a2c",
+      "presentationCategory": "mt-furniture",
+      "tags": [
+        "black",
+        "decor",
+        "furniture",
+        "home"
+      ],
+      "ruleId": "role:home-furnishing"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-home:BAR_STOOL_BLUE",
+      "sourceDigest": "b7de9e387b1e793d956090e023b21d0325bd8b88df8f17fa17e2d863abf5368c",
+      "semanticInputDigest": "162242170eb05edb3d4807c5c444a242cc58e3a38e610d2305c28fcf6a485c54",
+      "presentationCategory": "mt-furniture",
+      "tags": [
+        "blue",
+        "decor",
+        "furniture",
+        "home"
+      ],
+      "ruleId": "role:home-furnishing"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-home:BAR_STOOL_BROWN",
+      "sourceDigest": "4ad27f33be9488df303f25f80625b235c14c1bfe350ac43115cd17f2dea0911e",
+      "semanticInputDigest": "5604f99165ba97df78a9a971b01763d404c48fdf19b45edede266b4effc719dc",
+      "presentationCategory": "mt-furniture",
+      "tags": [
+        "brown",
+        "decor",
+        "furniture",
+        "home"
+      ],
+      "ruleId": "role:home-furnishing"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-home:BAR_STOOL_GRAY",
+      "sourceDigest": "a3ba55fb8b00f58b8b4e916dba23aa91fa78b95afc6825949c81b73d96edac83",
+      "semanticInputDigest": "b32dac6460e786902dce134926b7943066c67b11d57a7d86e18cdc8e77b32dcd",
+      "presentationCategory": "mt-furniture",
+      "tags": [
+        "decor",
+        "furniture",
+        "grey",
+        "home"
+      ],
+      "ruleId": "role:home-furnishing"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-home:BAR_STOOL_GREEN",
+      "sourceDigest": "346b872e5e4d37302b8519a5aa3946935106f26977967841331322bb09fc862d",
+      "semanticInputDigest": "9d8dc56c740ff44f0d660ac47f90dd8eddd892902399ea4ff54474848e07f44b",
+      "presentationCategory": "mt-furniture",
+      "tags": [
+        "decor",
+        "furniture",
+        "green",
+        "home"
+      ],
+      "ruleId": "role:home-furnishing"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-home:BAR_STOOL_WHITE",
+      "sourceDigest": "32d3fbfa5188e7ae4958e526af2c2bb7a8d15b322250ddbb8268d6db67126b4f",
+      "semanticInputDigest": "0bed7b6ee8a447fe921d251456ee9f3191b633af191cb00d757121a68721d399",
+      "presentationCategory": "mt-furniture",
+      "tags": [
+        "decor",
+        "furniture",
+        "home",
+        "white"
+      ],
+      "ruleId": "role:home-furnishing"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-home:BAR_STOOL_YELLOW",
+      "sourceDigest": "1b8b5208c0afb4103694896d53be62e67176510f235457c8caaa65472454e8f0",
+      "semanticInputDigest": "49b7c25cfab1e97fa7a4864073e8774a3a60eb2fce0a77fa79e8dc19769d5363",
+      "presentationCategory": "mt-furniture",
+      "tags": [
+        "decor",
+        "furniture",
+        "home",
+        "yellow"
+      ],
+      "ruleId": "role:home-furnishing"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-home:BASKET_LAUNDRY",
+      "sourceDigest": "b7c035c2e907a2a7a4335ca9293c117642b82855044d1d9d1e86ad11e11407ff",
+      "semanticInputDigest": "ce9b8edc5acb589d6ecce835982fffd701bf9cd5d477a7b8bb7d5855ac565c7c",
+      "presentationCategory": "mt-storage",
+      "tags": [
+        "basket",
+        "cargo",
+        "laundry",
+        "storage"
+      ],
+      "ruleId": "exact:basket-laundry"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-home:BASKET_SHOPPING",
+      "sourceDigest": "25258edbd742bee8121e65929eba99602dbe70ec2a9ea74e46a843eacd003a47",
+      "semanticInputDigest": "c941f77bebbd47dcb72dd6e1aaa3c08dbaaf59f442c198b509478c0e8773c9d6",
+      "presentationCategory": "mt-storage",
+      "tags": [
+        "basket",
+        "cargo",
+        "storage"
+      ],
+      "ruleId": "name:storage"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-home:BED_DOUBLE_BLUE_E",
+      "sourceDigest": "44f50a1047967dbfd75fd08cb44fdf7108ce751b56829b42e4254db8c14cfc85",
+      "semanticInputDigest": "acd5307a89cf552f63eb82d71a8b081a35f43097a4548eb8fd39e169293c2422",
+      "presentationCategory": "mt-furniture",
+      "tags": [
+        "bed",
+        "blue",
+        "decor",
+        "furniture",
+        "home"
+      ],
+      "ruleId": "name:furniture-decor"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-home:BED_DOUBLE_BLUE_S",
+      "sourceDigest": "22387a3b4fb1e972e1d2d44e3143f0d9ad4bf4da777ff653129f721ea6ba2d44",
+      "semanticInputDigest": "a9807808aa2317513a2df48d392637f89c5a908a55fcfc52e0cba4fe9a376498",
+      "presentationCategory": "mt-furniture",
+      "tags": [
+        "bed",
+        "blue",
+        "decor",
+        "furniture",
+        "home"
+      ],
+      "ruleId": "name:furniture-decor"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-home:BED_DOUBLE_BLUE_W",
+      "sourceDigest": "6ab4b2e1a3bf36023e17c069aa61320b80eba9277320ab018c1fe2ba2654ffbb",
+      "semanticInputDigest": "51eb16daae4281b87960f9ca174dcaf792240a22d06827514a232d114276a577",
+      "presentationCategory": "mt-furniture",
+      "tags": [
+        "bed",
+        "blue",
+        "decor",
+        "furniture",
+        "home"
+      ],
+      "ruleId": "name:furniture-decor"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-home:BED_DOUBLE_GREEN_E",
+      "sourceDigest": "249321a6ff4f7d9ed0e17a3ef1414039e73529d4bd690b4c0d7f2c49097ca8a0",
+      "semanticInputDigest": "db99f466a9e685f352137737021a3ec7e97ce8a6dea3885ccc70f05cb519087f",
+      "presentationCategory": "mt-furniture",
+      "tags": [
+        "bed",
+        "decor",
+        "furniture",
+        "green",
+        "home"
+      ],
+      "ruleId": "name:furniture-decor"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-home:BED_DOUBLE_GREEN_S",
+      "sourceDigest": "667226417d268dffcf5f1c4b190cebe5783ad50b5e08829c793bef5003743412",
+      "semanticInputDigest": "426374ecc568072dc647d27fada10a0f1626e3e65d8a3e9eba058c84e76933e5",
+      "presentationCategory": "mt-furniture",
+      "tags": [
+        "bed",
+        "decor",
+        "furniture",
+        "green",
+        "home"
+      ],
+      "ruleId": "name:furniture-decor"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-home:BED_DOUBLE_GREEN_W",
+      "sourceDigest": "7f2a777224b5815ca78e74769dc365848ab601051558780f7b3d282050411c36",
+      "semanticInputDigest": "8a7576b6ade2fcfb5350a2591ba5d35a954d26e4390db9c29c545c8f3f6f2a53",
+      "presentationCategory": "mt-furniture",
+      "tags": [
+        "bed",
+        "decor",
+        "furniture",
+        "green",
+        "home"
+      ],
+      "ruleId": "name:furniture-decor"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-home:BED_IRON_BLUE_E",
+      "sourceDigest": "26cd87a87248725ffbb72e34e2e42bcb4f06aaaac53e99a72794a6857c79e007",
+      "semanticInputDigest": "01ac1a4ef5fba79a1358c479bf7eb5f935bd4c1b2d2260fcd8081a675a302309",
+      "presentationCategory": "mt-furniture",
+      "tags": [
+        "bed",
+        "blue",
+        "decor",
+        "furniture",
+        "home",
+        "iron"
+      ],
+      "ruleId": "name:furniture-decor"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-home:BED_IRON_BLUE_N",
+      "sourceDigest": "58ff00c6f23a191fc520dee2be212cb0d13bf80b1d8e18fefa445eda821cb44a",
+      "semanticInputDigest": "f08dae3817da277cc225ee7d9a4e0a2191d6ef822493ec76885983407a05ed64",
+      "presentationCategory": "mt-furniture",
+      "tags": [
+        "bed",
+        "blue",
+        "decor",
+        "furniture",
+        "home",
+        "iron"
+      ],
+      "ruleId": "name:furniture-decor"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-home:BED_IRON_BLUE_S",
+      "sourceDigest": "0349ce57e256bb5e1471335c355e3bc79fcf538ac6c8508bd36b85d9e043136e",
+      "semanticInputDigest": "92629508ab5679457f65fc3d67ae992b57553880094155df8e71220ee272bfb5",
+      "presentationCategory": "mt-furniture",
+      "tags": [
+        "bed",
+        "blue",
+        "decor",
+        "furniture",
+        "home",
+        "iron"
+      ],
+      "ruleId": "name:furniture-decor"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-home:BED_IRON_BLUE_W",
+      "sourceDigest": "8445911bdde4b662ce8042171a6ca890a93e854a440858d3da190cb3def12dc8",
+      "semanticInputDigest": "cc1f12db5bb28080499ef0f881adde0b76ee87f273472a50f46fa36c689a7ca9",
+      "presentationCategory": "mt-furniture",
+      "tags": [
+        "bed",
+        "blue",
+        "decor",
+        "furniture",
+        "home",
+        "iron"
+      ],
+      "ruleId": "name:furniture-decor"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-home:BED_IRON_CREAM_E",
+      "sourceDigest": "dc0a80431db31de51aa27523e7b30d642d7bb0e326c61168a860b936cd24c0e0",
+      "semanticInputDigest": "0ae6c2a4d95e21d5ba6c4ee60a1d260409d1210fb18b68cb5ea08ee6f11b0319",
+      "presentationCategory": "mt-furniture",
+      "tags": [
+        "bed",
+        "decor",
+        "furniture",
+        "home",
+        "iron"
+      ],
+      "ruleId": "name:furniture-decor"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-home:BED_IRON_CREAM_N",
+      "sourceDigest": "3fea9d5ba52096e3e2a89cad265fc13c3900c48652955f9b9818008a9f5ace2f",
+      "semanticInputDigest": "c42d068f325ea59872c40721a3e9a6262ca70a055bf6458c9d2742d1def366f2",
+      "presentationCategory": "mt-furniture",
+      "tags": [
+        "bed",
+        "decor",
+        "furniture",
+        "home",
+        "iron"
+      ],
+      "ruleId": "name:furniture-decor"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-home:BED_IRON_CREAM_S",
+      "sourceDigest": "e886ee0a55da75424359b76cf62c4e0dced657f73311d44b403a0af3832eb887",
+      "semanticInputDigest": "a212cd078d197d5f5f5e0915b0bae6f36392bb818e60a8baf5fa6761a2b7b36d",
+      "presentationCategory": "mt-furniture",
+      "tags": [
+        "bed",
+        "decor",
+        "furniture",
+        "home",
+        "iron"
+      ],
+      "ruleId": "name:furniture-decor"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-home:BED_IRON_CREAM_W",
+      "sourceDigest": "afb62a99ce553caad9eae3e6b100fbfcfd813fbc588adccbbbe56a9742af4ab0",
+      "semanticInputDigest": "da2789b6f5ec19216a7317d01b4353e6f2cbfeaf25f8fd41b73f5b7cceef2f2d",
+      "presentationCategory": "mt-furniture",
+      "tags": [
+        "bed",
+        "decor",
+        "furniture",
+        "home",
+        "iron"
+      ],
+      "ruleId": "name:furniture-decor"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-home:BED_IRON_GREEN_E",
+      "sourceDigest": "50738c24719e5c1f1624a2fa93f512c81249941db3c28366897062a4b2a45b16",
+      "semanticInputDigest": "36a6f8f0facf648e25e5e917beabb77108345e8cfae557b9d60d721af00148f5",
+      "presentationCategory": "mt-furniture",
+      "tags": [
+        "bed",
+        "decor",
+        "furniture",
+        "green",
+        "home",
+        "iron"
+      ],
+      "ruleId": "name:furniture-decor"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-home:BED_IRON_GREEN_N",
+      "sourceDigest": "2edb08bab1cba58cc182de96f9a2f0c6d62bfba47246fe46c5b3b192c954dd52",
+      "semanticInputDigest": "f6c19536aa2cdb7bfda96e832a4b55b60297310891bc6cd50cef6326950afae3",
+      "presentationCategory": "mt-furniture",
+      "tags": [
+        "bed",
+        "decor",
+        "furniture",
+        "green",
+        "home",
+        "iron"
+      ],
+      "ruleId": "name:furniture-decor"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-home:BED_IRON_GREEN_S",
+      "sourceDigest": "761fe03a3a10bb4c58ccc67e702baf83ba362d81dd0d51a6d740eb265cf3f2b5",
+      "semanticInputDigest": "23c57a58e459fadc77bbbb36d445708860ab07ae2168243be4bab0084ae412ed",
+      "presentationCategory": "mt-furniture",
+      "tags": [
+        "bed",
+        "decor",
+        "furniture",
+        "green",
+        "home",
+        "iron"
+      ],
+      "ruleId": "name:furniture-decor"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-home:BED_IRON_GREEN_W",
+      "sourceDigest": "d8280201d4430be86bad315d4950b9aad20c84735d7bdb304c737d8023b29c0f",
+      "semanticInputDigest": "03156d4323b09b38ba4f80c157e7aed6e97a48d207029f9915c9a1bfb7340942",
+      "presentationCategory": "mt-furniture",
+      "tags": [
+        "bed",
+        "decor",
+        "furniture",
+        "green",
+        "home",
+        "iron"
+      ],
+      "ruleId": "name:furniture-decor"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-home:BOOK",
+      "sourceDigest": "a0ccc62c4f2a924bbb2b49b1d6b8eba38396a3142cfc76b4dc14cf5b27be38e2",
+      "semanticInputDigest": "64c22a30a21388e1a91261b1a7b64d396983d2c41f356cba738dc8d1e5032d74",
+      "presentationCategory": "mt-furniture",
+      "tags": [
+        "decor",
+        "furniture",
+        "home"
+      ],
+      "ruleId": "role:home-furnishing"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-home:BOUQUET_BLUE",
+      "sourceDigest": "460ef0a69d4f7c34be15d1943c3af66dc26bc3a74a1591df0adeb0527f0da62f",
+      "semanticInputDigest": "9c74f59f476b3033cdf4f8bf1a79ef814a1287bfd86860c19103818f7061126f",
+      "presentationCategory": "mt-plants",
+      "tags": [
+        "blue",
+        "bouquet",
+        "flower",
+        "ground-cover",
+        "plant"
+      ],
+      "ruleId": "exact:bouquet-blue"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-home:BOUQUET_ORANGE",
+      "sourceDigest": "36696aeaa2db6992c687ef59af61b994ba96f3b263e2abb2459cadc39a38da6a",
+      "semanticInputDigest": "594d7f281cea54498f6738297bec1942bfe6f7ab6cae7cf35b3cc6531d525de8",
+      "presentationCategory": "mt-plants",
+      "tags": [
+        "bouquet",
+        "flower",
+        "ground-cover",
+        "orange",
+        "plant"
+      ],
+      "ruleId": "exact:bouquet-orange"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-home:BOWL_WHITE",
+      "sourceDigest": "acab48da81f4b0e5c3902450e9bed6ede51401050309e0f4635404c801af0cda",
+      "semanticInputDigest": "2ad5e1e66a70ddc6d1f94686365083e07cf4916d4eeed7e4d8afe1b84e4da03f",
+      "presentationCategory": "mt-containers",
+      "tags": [
+        "bowl",
+        "container",
+        "vessel",
+        "white"
+      ],
+      "ruleId": "name:container-vessel"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-home:BOX_CARDBOARD_OPEN",
+      "sourceDigest": "15d963fa60326f5a5fd02154df1d756beca0a3e3a3b69dd6f342bb474c57976b",
+      "semanticInputDigest": "80414f6d7468fee22cc30d7c33a44d2f1a220561b58b70f0e873e9ab93d12791",
+      "presentationCategory": "mt-storage",
+      "tags": [
+        "box",
+        "cardboard",
+        "cargo",
+        "open",
+        "storage"
+      ],
+      "ruleId": "exact:box-cardboard-open"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-home:CUTTING_BOARD",
+      "sourceDigest": "017c70be7e439367bc32be4c043518d99f138c79e4d8880e7a13cdfcfca723e2",
+      "semanticInputDigest": "3a840d0c2e1f554a40c83c9e1bbe22a4e4f481430a655edc04a71aef9785351b",
+      "presentationCategory": "mt-furniture",
+      "tags": [
+        "decor",
+        "furniture",
+        "home"
+      ],
+      "ruleId": "role:home-furnishing"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-home:CUTTING_BOARD_HERBS",
+      "sourceDigest": "d52aad31c127b9763c927028f2ecd2a0b22d0954ec9748b6b3c68fb0d415709a",
+      "semanticInputDigest": "a0250a0a665d2e00113f8a625bdbe9a252b5f1ef3decaf740bf6a3a2ed93c2d0",
+      "presentationCategory": "mt-furniture",
+      "tags": [
+        "decor",
+        "furniture",
+        "home"
+      ],
+      "ruleId": "role:home-furnishing"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-home:GRANDFATHER_CLOCK",
+      "sourceDigest": "f329493133bde786f737a10eccc714fca982b0786130d2bd7b469f8efbff739a",
+      "semanticInputDigest": "88308118d0d3b5bb59720a651c479ff2f828695f5d13c972e0c10ef3e2bf292f",
+      "presentationCategory": "mt-furniture",
+      "tags": [
+        "decor",
+        "furniture",
+        "home"
+      ],
+      "ruleId": "role:home-furnishing"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-home:HANGING_PANS",
+      "sourceDigest": "d07993ae342c0b64d05d9f980bf6b20e13ea9f0795550fe3af59a386fea7c7ae",
+      "semanticInputDigest": "a51929cfb0dbf4ce5a2eea6db3b1170015c00cb19459a160ae2901070ebcd8b7",
+      "presentationCategory": "mt-containers",
+      "tags": [
+        "container",
+        "hanging",
+        "kitchen",
+        "pan",
+        "vessel"
+      ],
+      "ruleId": "exact:hanging-pans"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-home:JARS_COLORED",
+      "sourceDigest": "384807a16b2023e5edbb3a7404822d7df842f75f7ddb413a80ad6f18c48b4620",
+      "semanticInputDigest": "67c73bc072bd56da9505914583c8f49cc7db468bf10f51a417ddc6d055dacd87",
+      "presentationCategory": "mt-containers",
+      "tags": [
+        "container",
+        "jar",
+        "kitchen",
+        "vessel"
+      ],
+      "ruleId": "exact:jars-colored"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-home:PAINTING_BLOSSOMS",
+      "sourceDigest": "9cfcd97fc6eb6d9a2ec8bfd20421944da414b22c5d3efffe898789ceabbb8ab1",
+      "semanticInputDigest": "3c49f960f510562230b91ba242210532a60c052117829e747984bc1e84fa23c5",
+      "presentationCategory": "mt-furniture",
+      "tags": [
+        "decor",
+        "furniture",
+        "home",
+        "painting"
+      ],
+      "ruleId": "name:artwork"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-home:PAINTING_DESERT",
+      "sourceDigest": "2c38b21ea06048b5d69ad259e55c9a58efe8f13cb6fa0244f68c7932c63027bb",
+      "semanticInputDigest": "1c98f09b7b9ffc7dfd1cbff9d8ad6d55dac0c6e4de3db954d76ad86fe6656db3",
+      "presentationCategory": "mt-furniture",
+      "tags": [
+        "decor",
+        "desert",
+        "furniture",
+        "home",
+        "painting"
+      ],
+      "ruleId": "name:artwork"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-home:PAINTING_HARBOR",
+      "sourceDigest": "c66bd02981f70c563c8cea8171a6a993758443fcf59f7dc7b98b1c2c092213b8",
+      "semanticInputDigest": "aa9cd7bd5fe32dc76be6ef690aa2cab9234501bb0d0685b485814c707408b865",
+      "presentationCategory": "mt-furniture",
+      "tags": [
+        "decor",
+        "furniture",
+        "home",
+        "painting"
+      ],
+      "ruleId": "name:artwork"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-home:PAINTING_MOUNTAINS",
+      "sourceDigest": "2a25d0a2e056b6c7c7a514afafcb70b6e50320fc1e5e17b4e92c6c7f1aeaee7b",
+      "semanticInputDigest": "910161ad060ad8b95a918432d9fff23da99873e2d3f35aff1e2c412f1bd5e37c",
+      "presentationCategory": "mt-furniture",
+      "tags": [
+        "decor",
+        "furniture",
+        "home",
+        "painting"
+      ],
+      "ruleId": "name:artwork"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-home:PAINTING_WATERFALL",
+      "sourceDigest": "27ad9690763ce6e98cbae45f68fb7e4fe03f8bfa1906e4bd9579893cc926e31b",
+      "semanticInputDigest": "86e56918ce57df4474434fb08ec143a7d0af0c4aac11038df68ab47d115b3f04",
+      "presentationCategory": "mt-furniture",
+      "tags": [
+        "decor",
+        "furniture",
+        "home",
+        "painting"
+      ],
+      "ruleId": "name:artwork"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-home:PLACE_SETTING_N",
+      "sourceDigest": "cdf33caef0c2eb6c99ca08f831731440cc6a03c0a16e1cb431a0d47b330bd3c1",
+      "semanticInputDigest": "c790aef9c3ee3d6806fd0fab469b8cfede743a4e98a79de5eb5362c412d50384",
+      "presentationCategory": "mt-furniture",
+      "tags": [
+        "decor",
+        "furniture",
+        "home"
+      ],
+      "ruleId": "role:home-furnishing"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-home:PLACE_SETTING_S",
+      "sourceDigest": "468ae2f93c8fd7fdd8f2d8394da3c2b1c8ce6a536a4e017d993e34a0745762ac",
+      "semanticInputDigest": "58c2b6d5a9987c95d09764a9ca2d2d34605b51ca86045a2260296405d1e786c1",
+      "presentationCategory": "mt-furniture",
+      "tags": [
+        "decor",
+        "furniture",
+        "home"
+      ],
+      "ruleId": "role:home-furnishing"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-home:PLANTER_FERN",
+      "sourceDigest": "48b74f329bc31527b33d59d8b2274a59f84a2ca469c2039d122721e73dc66463",
+      "semanticInputDigest": "fa7a1e4e658dc99f2e17906159db446e04c464dd49c63abddbc47d592780a14a",
+      "presentationCategory": "mt-plants",
+      "tags": [
+        "fern",
+        "ground-cover",
+        "plant",
+        "planter",
+        "potted"
+      ],
+      "ruleId": "exact:planter-fern"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-home:PLANTER_TREE",
+      "sourceDigest": "bdb0b2e85aee59b3d43098c5c589342b88361153b6027e121d76f3447d94ffaf",
+      "semanticInputDigest": "a045031775fa47177275697845780dfdf3b70cd25549fb468482a5278f4b5d90",
+      "presentationCategory": "mt-plants",
+      "tags": [
+        "ground-cover",
+        "plant",
+        "planter",
+        "potted",
+        "tree"
+      ],
+      "ruleId": "exact:planter-tree"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-home:PLANT_POT_BLUE",
+      "sourceDigest": "da998a922ed9dbd142f30a2809a73099685d2ad1d78cd425a14620bd781e4573",
+      "semanticInputDigest": "39b4590d90a08bbf339e9a429ea21bef4723b193bb52ef12d7917c0c1b51f3ca",
+      "presentationCategory": "mt-plants",
+      "tags": [
+        "blue",
+        "ground-cover",
+        "plant",
+        "pot",
+        "potted"
+      ],
+      "ruleId": "exact:plant-pot-blue"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-home:PLATE_WHITE",
+      "sourceDigest": "c6fd9d1c41808b31b68bc0ed5eed31683788b1df53b53f250d4e195ddf309688",
+      "semanticInputDigest": "bd4dab84bd9a3fd672d6a5b2a4576c87e796b6aa8473f67c28db95d3fc940438",
+      "presentationCategory": "mt-containers",
+      "tags": [
+        "container",
+        "plate",
+        "vessel",
+        "white"
+      ],
+      "ruleId": "name:container-vessel"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-home:POT_BLUE_WHITE_EMPTY",
+      "sourceDigest": "2aed0b96b694b8e41fd30b3a4cd9bb600277907c5583de80c3254a2acf52646f",
+      "semanticInputDigest": "680b7ad82c2862d60be8345fb321ac79ff0418c4f19a994efe525767097a3d09",
+      "presentationCategory": "mt-containers",
+      "tags": [
+        "blue",
+        "container",
+        "empty",
+        "pot",
+        "vessel",
+        "white"
+      ],
+      "ruleId": "name:container-vessel"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-home:POT_FERN_BLUE_WHITE",
+      "sourceDigest": "179f9f2d554a3ca363a39b7940953c6e1c23ca7333898996716a483843d4df93",
+      "semanticInputDigest": "78f6c6727e2f3605b050e99d013a439a52861dc5d5d807cdf5cd70945b3465c5",
+      "presentationCategory": "mt-plants",
+      "tags": [
+        "blue",
+        "fern",
+        "ground-cover",
+        "plant",
+        "pot",
+        "potted",
+        "white"
+      ],
+      "ruleId": "exact:pot-fern-blue-white"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-home:POT_TREE_BLUE_WHITE",
+      "sourceDigest": "0f7b08e2ad8583b3a248f6316acdb65232c0c51fb3c2a3d16842788d21ca35c1",
+      "semanticInputDigest": "50119176ffcfbff78fde9149bbd10ebfbc28dd4c7f173cceac233c275e9e76b3",
+      "presentationCategory": "mt-plants",
+      "tags": [
+        "blue",
+        "ground-cover",
+        "plant",
+        "pot",
+        "potted",
+        "tree",
+        "white"
+      ],
+      "ruleId": "exact:pot-tree-blue-white"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-home:SOUP_TUREEN",
+      "sourceDigest": "d118f24e15de636505fd2b6001f9fd23de9a6ac5e6b0f4365ac9ca58490fdfcf",
+      "semanticInputDigest": "c7f0fbe1d0960a753ecb4275f08cb5fc8cb885524e9c269068c2a24a377b8928",
+      "presentationCategory": "mt-containers",
+      "tags": [
+        "container",
+        "dish",
+        "tureen",
+        "vessel"
+      ],
+      "ruleId": "exact:soup-tureen"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-home:TABLE_LONG_BROWN",
+      "sourceDigest": "548691d3adea85a77261078ebdbc07b6fe787446d03d5d7393a112546d21f319",
+      "semanticInputDigest": "62a4c9166a13d0a74d68c25173332d8b919bbd85c4e12c76f191dfa5bbd74867",
+      "presentationCategory": "mt-furniture",
+      "tags": [
+        "brown",
+        "decor",
+        "furniture",
+        "home",
+        "table"
+      ],
+      "ruleId": "name:furniture-decor"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-home:TABLE_LONG_DARK",
+      "sourceDigest": "d5b76fa757196741f2208d6dd2999eabf12fafc743fa62693a85d2f6f78d7457",
+      "semanticInputDigest": "b0d98ea7ede5cae145e4660f35bf6b9ce3ad89da36b872179cf355d8ef76752e",
+      "presentationCategory": "mt-furniture",
+      "tags": [
+        "dark",
+        "decor",
+        "furniture",
+        "home",
+        "table"
+      ],
+      "ruleId": "name:furniture-decor"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-home:TABLE_LONG_LIGHT",
+      "sourceDigest": "01ba63ea70a28406ff1b0c8c014847c1556f7009199a85c46d39b7343b65c99e",
+      "semanticInputDigest": "f7dc398434b8d962ded6add9d8ab332adc90be4969b538304b88243dd84ef668",
+      "presentationCategory": "mt-furniture",
+      "tags": [
+        "decor",
+        "furniture",
+        "home",
+        "table"
+      ],
+      "ruleId": "name:furniture-decor"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-home:VANITY_DESK",
+      "sourceDigest": "ccd379d47124ba6819c355517fd683e9c919e8182a91adf74602055fcc6d3fb3",
+      "semanticInputDigest": "05f1c399caed767004c193788c47e81885867f6fa229df945858ac56434dc8b5",
+      "presentationCategory": "mt-furniture",
+      "tags": [
+        "decor",
+        "desk",
+        "furniture",
+        "home"
+      ],
+      "ruleId": "name:furniture-decor"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-home:WALL_MIRROR_WIDE",
+      "sourceDigest": "e271d6beb9ebdfa766b0c8040f61c0e91d7ffa6f6d3ece96a7f67770fee7ba22",
+      "semanticInputDigest": "4c6122d57ac3b2d407a6966e13b4eaeebab8d99836586ffc1562514d22374163",
+      "presentationCategory": "mt-furniture",
+      "tags": [
+        "decor",
+        "furniture",
+        "mirror",
+        "wall"
+      ],
+      "ruleId": "exact:wall-mirror-wide"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-home:WINE_BOTTLE",
+      "sourceDigest": "e3320ed5aba51b7d7fa8855d7e21578c8415a401f4daeda3de0473931756bb51",
+      "semanticInputDigest": "3f63c33372a075dcc738571eadc7cc16f0f73cf999de148f1aa63f6324406031",
+      "presentationCategory": "mt-food",
+      "tags": [
+        "bottle",
+        "drink",
+        "food",
+        "wine"
+      ],
+      "ruleId": "exact:wine-bottle"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-home:WINE_GLASS",
+      "sourceDigest": "8ddc890566b7b54dea2f4cb85527f120aacf00724317e97916789fbbf39c3177",
+      "semanticInputDigest": "da78adcf3c04614c0e1fdd14c4962ea7747e61386c6c174b62283e6ec4341af1",
+      "presentationCategory": "mt-food",
+      "tags": [
+        "drink",
+        "food",
+        "glass",
+        "wine"
+      ],
+      "ruleId": "exact:wine-glass"
+    },
+    {
       "manifestKey": "mt:authored-lpcu-domestic:CHAIR_N",
       "sourceDigest": "507732366e93978f124c79a171523e55a9843e3421e8ab3caec1d90f5e148a30",
       "semanticInputDigest": "10d61b179a947919b80247332faee25f7f272a828e5d8771fd9b9004b21a626d",
@@ -4741,6 +6531,93 @@
         "table"
       ],
       "ruleId": "name:furniture-decor"
+    },
+    {
+      "manifestKey": "mt:authored-market-stalls:MARKET_STALL_BLUE",
+      "sourceDigest": "fb817bdaaf50dca89dd94d37bd679b737b78ca325d1836a6ac1df4b1f1532193",
+      "semanticInputDigest": "2850fd7036847da406d02fbdd76d9e490cd279105bf52980e2dea663abbdc24a",
+      "presentationCategory": "mt-structures",
+      "tags": [
+        "blue",
+        "market",
+        "market-stall",
+        "shelter",
+        "stall",
+        "structure"
+      ],
+      "ruleId": "name:structure"
+    },
+    {
+      "manifestKey": "mt:authored-market-stalls:MARKET_STALL_BREAD",
+      "sourceDigest": "30a1003fcbff32c29ffd2500024f6d230d616b74acca2f016162c8e802fa77e5",
+      "semanticInputDigest": "3dbcf9ff572cd1451fe29fa7b5a655681cae8b9231145fe811f75f5941969a1a",
+      "presentationCategory": "mt-structures",
+      "tags": [
+        "market",
+        "market-stall",
+        "shelter",
+        "stall",
+        "structure"
+      ],
+      "ruleId": "name:structure"
+    },
+    {
+      "manifestKey": "mt:authored-market-stalls:MARKET_STALL_CHEESE",
+      "sourceDigest": "c921f86d718ea6bb3f00b046678706b9c90198ad600571d78e2864d6d1fbca4e",
+      "semanticInputDigest": "814e55b064f6ca00d36a67dd823f3f5aa9767a16b3487113401e25e64df3cec3",
+      "presentationCategory": "mt-structures",
+      "tags": [
+        "market",
+        "market-stall",
+        "shelter",
+        "stall",
+        "structure"
+      ],
+      "ruleId": "name:structure"
+    },
+    {
+      "manifestKey": "mt:authored-market-stalls:MARKET_STALL_GREEN",
+      "sourceDigest": "a26ebcd2d7d4db519642b36ff160001e9b7bfefed8d2067ba00fae1da5ca9b95",
+      "semanticInputDigest": "4e7e2598fef7ec5c928d1cb1a9af89403adfcf1477b2328e5b8a36921366c0ba",
+      "presentationCategory": "mt-structures",
+      "tags": [
+        "green",
+        "market",
+        "market-stall",
+        "shelter",
+        "stall",
+        "structure"
+      ],
+      "ruleId": "name:structure"
+    },
+    {
+      "manifestKey": "mt:authored-market-stalls:MARKET_STALL_PRODUCE",
+      "sourceDigest": "8252435ef92f6fcfbc35fcaad01c18219d97fcc8eafae57735b2ac2d65db178b",
+      "semanticInputDigest": "702fd604ae5a2227cd6cc031d6b0de4461c99911cc2a6c23190358959e57bbf6",
+      "presentationCategory": "mt-structures",
+      "tags": [
+        "market",
+        "market-stall",
+        "shelter",
+        "stall",
+        "structure"
+      ],
+      "ruleId": "name:structure"
+    },
+    {
+      "manifestKey": "mt:authored-market-stalls:MARKET_STALL_RED",
+      "sourceDigest": "20eeb27acbe402cbcb7c18d390c672ddcc6162ed3785f5d54d73e8e7bbe58fc2",
+      "semanticInputDigest": "8a6f73bca1115ed2a3c8ec54f2eb29b493170ee8ef6119f5671fad3922784c61",
+      "presentationCategory": "mt-structures",
+      "tags": [
+        "market",
+        "market-stall",
+        "red",
+        "shelter",
+        "stall",
+        "structure"
+      ],
+      "ruleId": "name:structure"
     },
     {
       "manifestKey": "mt:authored-revised-seats-lights:ARMCHAIR_BROWN_E",

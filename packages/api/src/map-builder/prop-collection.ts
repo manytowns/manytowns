@@ -7,7 +7,7 @@ import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { REPO_ROOT } from "@manytowns/wa-maps/src/env.ts";
-import { gameFolder, type GameProps } from "@manytowns/wa-maps/src/game-props.ts";
+import type { GameProps } from "@manytowns/wa-maps/src/game-props.ts";
 import { EXTRUSION } from "@manytowns/wa-maps/src/process-assets.ts";
 import sharp from "sharp";
 import { withPropsOf } from "../asset-registry/game-props.ts";
@@ -74,8 +74,8 @@ export async function propCollection(
   const bySheet = new Map<string, WorldPropManifestItem[]>();
   for (const item of manifest.items) {
     const { path, packName } = item.sourceAtlas;
-    const game = /^games\/([^/]+)\//u.exec(path)?.[1];
-    const folder = game ? join(REPO_ROOT, gameFolder(game), "map-sheets") : engineSheets;
+    const brought = /^(?:games|themes)\/[^/]+(?=\/)/u.exec(path)?.[0];
+    const folder = brought ? join(REPO_ROOT, brought, "map-sheets") : engineSheets;
     if (!folders.has(folder)) folders.set(folder, await sheetsIn(folder));
     const { version, names } = folders.get(folder)!;
     if (!names.has(packName)) continue;

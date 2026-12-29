@@ -1706,7 +1706,10 @@ def load_authored_sources(
         raise ValueError(f"{path}: sources must be a list")
     root = repo.resolve()
     assets_root = root / "assets"
-    game_assets = ("games", game, "assets") if game else None
+    game_assets = None
+    if game:
+        # One of the engine's own packs says so in its name: "themes/offices".
+        game_assets = (*(game.split("/") if "/" in game else ("games", game)), "assets")
     result: list[AuthoredSourceSpec] = []
     seen: set[str] = set()
     for index, record in enumerate(records):
@@ -1818,7 +1821,7 @@ def load_authored_sources(
                 or not relative_source.parts
                 or (
                     relative_source.parts[0] != "assets"
-                    and (game_assets is None or relative_source.parts[:3] != game_assets)
+                    and (game_assets is None or relative_source.parts[: len(game_assets)] != game_assets)
                 )
                 or relative_source.suffix.lower() != ".png"
             ):

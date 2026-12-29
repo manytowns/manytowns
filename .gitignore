@@ -55,6 +55,10 @@ assets/*
 # A modern street's ground and fronts, made from CC-BY-SA packs (their own READMEs).
 !assets/lpc-city-streets/
 !assets/lpc-city-fronts/
+# Food, beds and everyday things cut from an OGA-BY pack (its own README).
+!assets/lpc-revised-everyday/
+# Market stalls put together from CC BY-SA and OGA-BY art (its own README).
+!assets/lpc-market-stalls/
 
 # OS / editor noise
 .DS_Store

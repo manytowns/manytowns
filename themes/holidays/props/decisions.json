@@ -1,0 +1,2337 @@
+{
+  "schemaVersion": "prop-candidate-decisions@1",
+  "decisions": {
+    "AUTHORED_HOLIDAYS_BRIGHT_R00C00_001": {
+      "source": "authored-holidays-bright",
+      "sourceSha256": "5ddf84af9b0e481f87c9dfe67066ea940a02e7732fca3aaf84c4828a5c94df8b",
+      "candidateSha256": "66606c28dbd35c40b21beafadf24303e902320df8c00d6b25a7b06b1c80f7525",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "CHRISTMAS_TREE_LIT_A",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 3,
+        "rows": 1
+      },
+      "selectionSha256": "727e4e25751d6d45ec7be04be2909957b0607b744e06c85d20eaac0edee0e50f",
+      "approvalConfigSha256": "b92c0d1c1b6c304060ddb69e9f09409db0f45e4e03a3b31b944bbe461ed12bc0",
+      "approvalReference": "holidays-2026-12-28",
+      "approvalReviewedAt": "2026-12-29T00:39:49+00:00",
+      "updatedAt": "2026-12-29T00:39:49+00:00"
+    },
+    "AUTHORED_HOLIDAYS_BRIGHT_R00C03_002": {
+      "source": "authored-holidays-bright",
+      "sourceSha256": "5ddf84af9b0e481f87c9dfe67066ea940a02e7732fca3aaf84c4828a5c94df8b",
+      "candidateSha256": "dd16f48dc4d19a3ed3f80090d11a7d7621a6539181f415a080114917f721f607",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "CHRISTMAS_TREE_LIT_B",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 3,
+        "rows": 1
+      },
+      "selectionSha256": "1e985550df8a820d34d7d3352b83a165009d5cb04bb1c9390556bc4684289e7d",
+      "approvalConfigSha256": "858d54340e1b0546668f3d6734d394e2256256fc617abae9846209a6c0d6dbd3",
+      "approvalReference": "holidays-2026-12-28",
+      "approvalReviewedAt": "2026-12-29T00:39:49+00:00",
+      "updatedAt": "2026-12-29T00:39:49+00:00"
+    },
+    "AUTHORED_HOLIDAYS_BRIGHT_R00C06_003": {
+      "source": "authored-holidays-bright",
+      "sourceSha256": "5ddf84af9b0e481f87c9dfe67066ea940a02e7732fca3aaf84c4828a5c94df8b",
+      "candidateSha256": "66a56fa63dc348c5185e748a4090d97e33d9d2828832570564b316235e761202",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "MANTEL_GARLAND_LIT_A",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "41f163d93e639dc4bef245b4e0ab344987b5bd97e8fbc160cc05f5f16e70b0df",
+      "approvalConfigSha256": "7a0e32a2b564bb90e38ce0441f494a100b3c522657344cc5ce08d72ef6bfb3ae",
+      "approvalReference": "holidays-2026-12-28",
+      "approvalReviewedAt": "2026-12-29T00:39:49+00:00",
+      "updatedAt": "2026-12-29T00:39:49+00:00"
+    },
+    "AUTHORED_HOLIDAYS_BRIGHT_R00C09_004": {
+      "source": "authored-holidays-bright",
+      "sourceSha256": "5ddf84af9b0e481f87c9dfe67066ea940a02e7732fca3aaf84c4828a5c94df8b",
+      "candidateSha256": "eaa7a29a473f9fed8807e7454ca4f6de2f002555858e5ca978caa94f18e55851",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "MANTEL_GARLAND_LIT_B",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "13248531a95d018aa7d4db0cafbe705e14990cf0dec5a118ddd004553ef90ca7",
+      "approvalConfigSha256": "f9b7c920956349c38d13ecc68ae5d2247e84a4cb52a98839ccd85addb2ecc7b6",
+      "approvalReference": "holidays-2026-12-28",
+      "approvalReviewedAt": "2026-12-29T00:39:49+00:00",
+      "updatedAt": "2026-12-29T00:39:49+00:00"
+    },
+    "AUTHORED_HOLIDAYS_BRIGHT_R00C12_005": {
+      "source": "authored-holidays-bright",
+      "sourceSha256": "5ddf84af9b0e481f87c9dfe67066ea940a02e7732fca3aaf84c4828a5c94df8b",
+      "candidateSha256": "68cd5dffa35de444719f202278892675d365a596cbd21a89f2c062c4a6ef8707",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "ASEXUAL_PRIDE_FLAG",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "wall-mount",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "wall"
+      ],
+      "placementAnchors": [
+        "structure"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "f5c7c686c287865819071633cb9894be383cf1814a47f75fee61f9fb186daab9",
+      "approvalConfigSha256": "f9dbd53a245bc3fdb3aec55ca29e73b823ffe6774d1582a16e84417902dd88b1",
+      "approvalReference": "holidays-2026-12-28",
+      "approvalReviewedAt": "2026-12-29T00:39:49+00:00",
+      "updatedAt": "2026-12-29T00:39:49+00:00"
+    },
+    "AUTHORED_HOLIDAYS_BRIGHT_R00C14_006": {
+      "source": "authored-holidays-bright",
+      "sourceSha256": "5ddf84af9b0e481f87c9dfe67066ea940a02e7732fca3aaf84c4828a5c94df8b",
+      "candidateSha256": "033e33ec0cc289fc50414f9f9b1f031cc87dc448d949bf688d8689f4a3eecb1d",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "BISEXUAL_PRIDE_FLAG",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "wall-mount",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "wall"
+      ],
+      "placementAnchors": [
+        "structure"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "cc4d5645dbf38d8e42ac1d7ab72b317a1b9f4f6ef16bb989e856bd208e267512",
+      "approvalConfigSha256": "6a7d6ed8d284eb64d6c2dfab74995293d17a2bdf5798bca9eb07d34568c34d74",
+      "approvalReference": "holidays-2026-12-28",
+      "approvalReviewedAt": "2026-12-29T00:39:49+00:00",
+      "updatedAt": "2026-12-29T00:39:49+00:00"
+    },
+    "AUTHORED_HOLIDAYS_BRIGHT_R04C00_007": {
+      "source": "authored-holidays-bright",
+      "sourceSha256": "5ddf84af9b0e481f87c9dfe67066ea940a02e7732fca3aaf84c4828a5c94df8b",
+      "candidateSha256": "85a009d455b6becab4a88edf886a058520fe1ddc1bc47ee84276a36aac0cf7d1",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "BLACK_GIFT_BAG",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "55a8d6d12dac618d7ceaf4bb1189135c79454a58aa1a432a95968d90ff91e1b5",
+      "approvalConfigSha256": "687b0a883cfcf0803cec235c3a6c9186e5908ff2f5e8982a47155470e8b96bb9",
+      "approvalReference": "holidays-2026-12-28",
+      "approvalReviewedAt": "2026-12-29T00:39:49+00:00",
+      "updatedAt": "2026-12-29T00:39:49+00:00"
+    },
+    "AUTHORED_HOLIDAYS_BRIGHT_R04C01_008": {
+      "source": "authored-holidays-bright",
+      "sourceSha256": "5ddf84af9b0e481f87c9dfe67066ea940a02e7732fca3aaf84c4828a5c94df8b",
+      "candidateSha256": "a990e3a2ebb62a33aa2c2d8eed85acb5b61de72c5c3958c623077de35d772701",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "BLACK_PRESENT",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "bef613edfefaba778909fbad95d55aa838dcdab3ba216b7ef69ee2cf88f34e75",
+      "approvalConfigSha256": "e8f82f9f0a08d7e41f53b6cc08e2485d4909ed0eb676379c32be728d68bb6780",
+      "approvalReference": "holidays-2026-12-28",
+      "approvalReviewedAt": "2026-12-29T00:39:49+00:00",
+      "updatedAt": "2026-12-29T00:39:49+00:00"
+    },
+    "AUTHORED_HOLIDAYS_BRIGHT_R04C02_009": {
+      "source": "authored-holidays-bright",
+      "sourceSha256": "5ddf84af9b0e481f87c9dfe67066ea940a02e7732fca3aaf84c4828a5c94df8b",
+      "candidateSha256": "cb07093504bef7fc996a40726b44253acd344f1496297e9d7a6c6910232097ff",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "BLUE_GIFT_BAG",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "5627ee59db38324c7a7c8e7dec3c5f0244737cad88c2bce56b04f6daaccd1e00",
+      "approvalConfigSha256": "e608efb07629498ff21b9085ac385c59d1f2cd808ebcf9f1dba5d297571c1e76",
+      "approvalReference": "holidays-2026-12-28",
+      "approvalReviewedAt": "2026-12-29T00:39:49+00:00",
+      "updatedAt": "2026-12-29T00:39:49+00:00"
+    },
+    "AUTHORED_HOLIDAYS_BRIGHT_R04C03_010": {
+      "source": "authored-holidays-bright",
+      "sourceSha256": "5ddf84af9b0e481f87c9dfe67066ea940a02e7732fca3aaf84c4828a5c94df8b",
+      "candidateSha256": "965a0a96164fa7034049ad1baf5c111316ba61c43f0c5445482959bbe7f7a55c",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "BLUE_PRESENT",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "ec95868a528f0dc775f811ff3c3e940a7c9093b330d804aa88b0fa804caf52aa",
+      "approvalConfigSha256": "9cc87f29865129967185f32e0711e585a33d7bda1ea4f369fbcdf006740b2645",
+      "approvalReference": "holidays-2026-12-28",
+      "approvalReviewedAt": "2026-12-29T00:39:49+00:00",
+      "updatedAt": "2026-12-29T00:39:49+00:00"
+    },
+    "AUTHORED_HOLIDAYS_BRIGHT_R04C04_011": {
+      "source": "authored-holidays-bright",
+      "sourceSha256": "5ddf84af9b0e481f87c9dfe67066ea940a02e7732fca3aaf84c4828a5c94df8b",
+      "candidateSha256": "47449ebd69a0caf32f23e9249be4ce124b3848ca9b2a9150d8a8710f13407808",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "GARLAND_LIT_A",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "wall-mount",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "wall"
+      ],
+      "placementAnchors": [
+        "structure"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "369178d144e6574dd302eeba39684391b9ad8e3dbd857e4cce3e1079f6918462",
+      "approvalConfigSha256": "d380871c4b04e19271cc08d8c93d20581e6abc328915b101bbe22ae12d9871ab",
+      "approvalReference": "holidays-2026-12-28",
+      "approvalReviewedAt": "2026-12-29T00:39:49+00:00",
+      "updatedAt": "2026-12-29T00:39:49+00:00"
+    },
+    "AUTHORED_HOLIDAYS_BRIGHT_R04C05_012": {
+      "source": "authored-holidays-bright",
+      "sourceSha256": "5ddf84af9b0e481f87c9dfe67066ea940a02e7732fca3aaf84c4828a5c94df8b",
+      "candidateSha256": "dc524243010aa846742aebd81701b939e68e1a702a1fb14c04b7664d466b6eb6",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "GARLAND_LIT_B",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "wall-mount",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "wall"
+      ],
+      "placementAnchors": [
+        "structure"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "7d035cac23a310c524bd2612b92935adb74daeb5a01cb591af6b90ef6af5f990",
+      "approvalConfigSha256": "dab104d9c7b3049871e7954fa814f695e4c5a2eef37078effc2c82a3f17382c0",
+      "approvalReference": "holidays-2026-12-28",
+      "approvalReviewedAt": "2026-12-29T00:39:49+00:00",
+      "updatedAt": "2026-12-29T00:39:49+00:00"
+    },
+    "AUTHORED_HOLIDAYS_BRIGHT_R04C06_013": {
+      "source": "authored-holidays-bright",
+      "sourceSha256": "5ddf84af9b0e481f87c9dfe67066ea940a02e7732fca3aaf84c4828a5c94df8b",
+      "candidateSha256": "18763599da58040365d9f3b27ee164ace891cf24a019ce7ceb8e2d165e749607",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "GARLAND_WITH_GOLD_BOW_LIT_A",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "wall-mount",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "wall"
+      ],
+      "placementAnchors": [
+        "structure"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "f5d123cbfe5bb6ce5e6f101380721ace5c42eb7583bd09a7d52ad72fd0f19a67",
+      "approvalConfigSha256": "680d9c067e8173d0913f9d65e4f74b67d4253e3eb50ff878a5a2169da8c4f1a4",
+      "approvalReference": "holidays-2026-12-28",
+      "approvalReviewedAt": "2026-12-29T00:39:49+00:00",
+      "updatedAt": "2026-12-29T00:39:49+00:00"
+    },
+    "AUTHORED_HOLIDAYS_BRIGHT_R04C07_014": {
+      "source": "authored-holidays-bright",
+      "sourceSha256": "5ddf84af9b0e481f87c9dfe67066ea940a02e7732fca3aaf84c4828a5c94df8b",
+      "candidateSha256": "3e735a3e2bee9a01e238d7612282a43cf3932517d118a5297d812bf43c7c3fdf",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "GARLAND_WITH_GOLD_BOW_LIT_B",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "wall-mount",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "wall"
+      ],
+      "placementAnchors": [
+        "structure"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "6ecedcabc13485af0d676041f1f2da4eaccec6b2f650c6424894b33a7b76470f",
+      "approvalConfigSha256": "e0434f994a24faafe353726b1d4c2a877e179d2b40b772ebcaeac378d7e60b58",
+      "approvalReference": "holidays-2026-12-28",
+      "approvalReviewedAt": "2026-12-29T00:39:49+00:00",
+      "updatedAt": "2026-12-29T00:39:49+00:00"
+    },
+    "AUTHORED_HOLIDAYS_BRIGHT_R04C08_015": {
+      "source": "authored-holidays-bright",
+      "sourceSha256": "5ddf84af9b0e481f87c9dfe67066ea940a02e7732fca3aaf84c4828a5c94df8b",
+      "candidateSha256": "5e75f8019b0c1159e94bad6c42274794d60b53e59d2daca5752c9501ece769d9",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "GOLD_BOW",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "wall-mount",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "wall"
+      ],
+      "placementAnchors": [
+        "structure"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "0dcc5ef6f7f8aa56915ff6b2d10e44f8bc25a59739231f5dbde89310039ece84",
+      "approvalConfigSha256": "f72c31035e4fda20ac98e9e085841de902ed48662d949aa1381d686f23c78e75",
+      "approvalReference": "holidays-2026-12-28",
+      "approvalReviewedAt": "2026-12-29T00:39:49+00:00",
+      "updatedAt": "2026-12-29T00:39:49+00:00"
+    },
+    "AUTHORED_HOLIDAYS_BRIGHT_R04C09_016": {
+      "source": "authored-holidays-bright",
+      "sourceSha256": "5ddf84af9b0e481f87c9dfe67066ea940a02e7732fca3aaf84c4828a5c94df8b",
+      "candidateSha256": "bada15cf66d3918fb9dc163b352e9e5ab379af82d3d702511aa6e11eee031df1",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "GREEN_BOW",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "wall-mount",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "wall"
+      ],
+      "placementAnchors": [
+        "structure"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "cfc7d71652e359f983d19f13ea31640daba97827184c3c2145d1d78bbf55d64d",
+      "approvalConfigSha256": "354a8d339357eef14a2d25b93ca6566d8e2da6b18665e653e0de571b83ecf68f",
+      "approvalReference": "holidays-2026-12-28",
+      "approvalReviewedAt": "2026-12-29T00:39:49+00:00",
+      "updatedAt": "2026-12-29T00:39:49+00:00"
+    },
+    "AUTHORED_HOLIDAYS_BRIGHT_R04C10_017": {
+      "source": "authored-holidays-bright",
+      "sourceSha256": "5ddf84af9b0e481f87c9dfe67066ea940a02e7732fca3aaf84c4828a5c94df8b",
+      "candidateSha256": "3cbccf01c67a195883fb853fa55da1052ac896b3d4f2dca7baa264c033839465",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "GREEN_PRESENT",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "5b1b3c38c09d79c6ecdc3e58eeaa6073d44b56b10540284cd15ed18f18d29845",
+      "approvalConfigSha256": "df90ae8682ce629447487a88a6aff10545fb5c6dcc832019cfa3403d252f6d04",
+      "approvalReference": "holidays-2026-12-28",
+      "approvalReviewedAt": "2026-12-29T00:39:49+00:00",
+      "updatedAt": "2026-12-29T00:39:49+00:00"
+    },
+    "AUTHORED_HOLIDAYS_BRIGHT_R04C11_018": {
+      "source": "authored-holidays-bright",
+      "sourceSha256": "5ddf84af9b0e481f87c9dfe67066ea940a02e7732fca3aaf84c4828a5c94df8b",
+      "candidateSha256": "86f83d4558cd66afdc06fdc04ce3c4d96f57a0bc8d711c4f46bf97885ad16fbe",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "LARGE_GREEN_PRESENT",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "4ae2ac2f4192a855d135c7a6207f970ae683ccecb39ecaefe85bc97a04e7bbe1",
+      "approvalConfigSha256": "cce01ca575cea1fd7089de2dec5170e0485e2dd246681c3256d7d4021e5a7535",
+      "approvalReference": "holidays-2026-12-28",
+      "approvalReviewedAt": "2026-12-29T00:39:49+00:00",
+      "updatedAt": "2026-12-29T00:39:49+00:00"
+    },
+    "AUTHORED_HOLIDAYS_BRIGHT_R04C12_019": {
+      "source": "authored-holidays-bright",
+      "sourceSha256": "5ddf84af9b0e481f87c9dfe67066ea940a02e7732fca3aaf84c4828a5c94df8b",
+      "candidateSha256": "c03e0aa568b29e2e143ac0498f22eae72f23b597e943e3751ec1b43ebb4eebf2",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "LARGE_RED_PRESENT",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "7f4e95e75d25dad61d23e40ace5d82e69a430a6d35ef9db4073dfb557a94dc98",
+      "approvalConfigSha256": "e108313bfe8e2df84d9e2dc707ff94c0d1389c7e334e323d37b3c7567d29b55a",
+      "approvalReference": "holidays-2026-12-28",
+      "approvalReviewedAt": "2026-12-29T00:39:49+00:00",
+      "updatedAt": "2026-12-29T00:39:49+00:00"
+    },
+    "AUTHORED_HOLIDAYS_BRIGHT_R04C13_020": {
+      "source": "authored-holidays-bright",
+      "sourceSha256": "5ddf84af9b0e481f87c9dfe67066ea940a02e7732fca3aaf84c4828a5c94df8b",
+      "candidateSha256": "66638c85116ac8e647d1fccc7ac7754574f89c4b2dfa1bda90acad3415770a37",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "NONBINARY_PRIDE_FLAG",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "wall-mount",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "wall"
+      ],
+      "placementAnchors": [
+        "structure"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "e83059f4ed7e7643dc2981a1337184703d5c32f94eeca3babe2f95232972f38a",
+      "approvalConfigSha256": "d2e47f8d286e9883ee6f0caedd6f275e020f3a5c0e426dbe7277d5d3e7445e58",
+      "approvalReference": "holidays-2026-12-28",
+      "approvalReviewedAt": "2026-12-29T00:39:49+00:00",
+      "updatedAt": "2026-12-29T00:39:49+00:00"
+    },
+    "AUTHORED_HOLIDAYS_BRIGHT_R05C00_021": {
+      "source": "authored-holidays-bright",
+      "sourceSha256": "5ddf84af9b0e481f87c9dfe67066ea940a02e7732fca3aaf84c4828a5c94df8b",
+      "candidateSha256": "ecc4c134f07002caf5319604ec50e81b61f9f530910fe1ed600ff5a05640964b",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "PROGRESS_PRIDE_FLAG",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "wall-mount",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "wall"
+      ],
+      "placementAnchors": [
+        "structure"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "7da2330d05c713027d80f47669cf9eb7a303356fc4a98f9421dfc907f8535347",
+      "approvalConfigSha256": "9c2bfbf8aaf060bd7d52618ff4134d0bfff71255a386e28c936472fb72ee46b8",
+      "approvalReference": "holidays-2026-12-28",
+      "approvalReviewedAt": "2026-12-29T00:39:49+00:00",
+      "updatedAt": "2026-12-29T00:39:49+00:00"
+    },
+    "AUTHORED_HOLIDAYS_BRIGHT_R05C02_022": {
+      "source": "authored-holidays-bright",
+      "sourceSha256": "5ddf84af9b0e481f87c9dfe67066ea940a02e7732fca3aaf84c4828a5c94df8b",
+      "candidateSha256": "6915d2c68e9a30b22d78e66116dd766ed2c09ae208a5d5bce3791c6bec8a8683",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "PURPLE_PRESENT",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "65be9e603e3ccad2e5e105a9f5527d811253992d3cfb074e2a8ec88008000edb",
+      "approvalConfigSha256": "df50e3bbb0e63eb25b2cae42ef16f75780a28cc1afae7b12626b1f671236d947",
+      "approvalReference": "holidays-2026-12-28",
+      "approvalReviewedAt": "2026-12-29T00:39:49+00:00",
+      "updatedAt": "2026-12-29T00:39:49+00:00"
+    },
+    "AUTHORED_HOLIDAYS_BRIGHT_R05C03_023": {
+      "source": "authored-holidays-bright",
+      "sourceSha256": "5ddf84af9b0e481f87c9dfe67066ea940a02e7732fca3aaf84c4828a5c94df8b",
+      "candidateSha256": "e6c8de0631f41291d655f4a70523ecfcab4065e4c7519b9ebcd18da1fd74048d",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "RAINBOW_FLAG",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "wall-mount",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "wall"
+      ],
+      "placementAnchors": [
+        "structure"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "861ae65bc76687ac88a65c81a62893c64611f023a99133cfd2c405c739905c2c",
+      "approvalConfigSha256": "0cfd5990bd17f6a3aae1438a0b7cdb04c2ff4f4e961ce514951196816665093c",
+      "approvalReference": "holidays-2026-12-28",
+      "approvalReviewedAt": "2026-12-29T00:39:49+00:00",
+      "updatedAt": "2026-12-29T00:39:49+00:00"
+    },
+    "AUTHORED_HOLIDAYS_BRIGHT_R05C05_024": {
+      "source": "authored-holidays-bright",
+      "sourceSha256": "5ddf84af9b0e481f87c9dfe67066ea940a02e7732fca3aaf84c4828a5c94df8b",
+      "candidateSha256": "f2076981ae84408398459ec90dd04d1390e1b824cc3d39d8ed2f55deb35d4e21",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "RED_BOW",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "wall-mount",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "wall"
+      ],
+      "placementAnchors": [
+        "structure"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "ffa204f9f404472581f297ae6978195c05151b825fec9bdf1433d99509ea2f17",
+      "approvalConfigSha256": "8a83f88cfe09feaeb2fcd1379dd9b7738e5eacb137344ff1f07de7d6cc1eb677",
+      "approvalReference": "holidays-2026-12-28",
+      "approvalReviewedAt": "2026-12-29T00:39:49+00:00",
+      "updatedAt": "2026-12-29T00:39:49+00:00"
+    },
+    "AUTHORED_HOLIDAYS_BRIGHT_R05C06_025": {
+      "source": "authored-holidays-bright",
+      "sourceSha256": "5ddf84af9b0e481f87c9dfe67066ea940a02e7732fca3aaf84c4828a5c94df8b",
+      "candidateSha256": "d6c7074b02d7ee93fa9e226304e5fdc9e2e1f01379de6a732f023026dc51610c",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "SMALL_GOLD_PRESENT",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "e708e46a455f50fe423567c3096764bdf6269bec2ceb9e2d3a1e5a1482474da1",
+      "approvalConfigSha256": "48528a26787b8f823ad52426c254266a0ea4eda52811ea0313b597c43002ee1f",
+      "approvalReference": "holidays-2026-12-28",
+      "approvalReviewedAt": "2026-12-29T00:39:49+00:00",
+      "updatedAt": "2026-12-29T00:39:49+00:00"
+    },
+    "AUTHORED_HOLIDAYS_BRIGHT_R05C07_026": {
+      "source": "authored-holidays-bright",
+      "sourceSha256": "5ddf84af9b0e481f87c9dfe67066ea940a02e7732fca3aaf84c4828a5c94df8b",
+      "candidateSha256": "1e8ff89b5e1dedf0675ba5749b6e0dac1b64d216aaa8af6759cd737dcf6135ce",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "SMALL_GRAY_PRESENT",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "bdc8ebc5ca3e3deddc04b42680fcd7ab8ffedbe32f622469e93403ea64bbcc65",
+      "approvalConfigSha256": "8f4f8b1d14589d64c0ec5d2958b119478840664189cb9ca664d57789cdf69bc6",
+      "approvalReference": "holidays-2026-12-28",
+      "approvalReviewedAt": "2026-12-29T00:39:49+00:00",
+      "updatedAt": "2026-12-29T00:39:49+00:00"
+    },
+    "AUTHORED_HOLIDAYS_BRIGHT_R05C08_027": {
+      "source": "authored-holidays-bright",
+      "sourceSha256": "5ddf84af9b0e481f87c9dfe67066ea940a02e7732fca3aaf84c4828a5c94df8b",
+      "candidateSha256": "c49ddbb87be3b39258b3229ccfea9f06d2705a84bdbba3f115dec880602ca086",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "STRING_LIGHTS_LIT_A",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "wall-mount",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "wall"
+      ],
+      "placementAnchors": [
+        "structure"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "546bee9bd6635245e10bf6980af386c9a1b5f1593681c513847e89b4a69b4277",
+      "approvalConfigSha256": "575701097751d50bd57934c8ffe8a7fbd81a5a3248e0d3d8d796f0f39ba77374",
+      "approvalReference": "holidays-2026-12-28",
+      "approvalReviewedAt": "2026-12-29T00:39:49+00:00",
+      "updatedAt": "2026-12-29T00:39:49+00:00"
+    },
+    "AUTHORED_HOLIDAYS_BRIGHT_R05C10_028": {
+      "source": "authored-holidays-bright",
+      "sourceSha256": "5ddf84af9b0e481f87c9dfe67066ea940a02e7732fca3aaf84c4828a5c94df8b",
+      "candidateSha256": "7b12e89b9468f4a37a8ac7378a00aeb4423e879c3b9419d54a7806f4c133d459",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "STRING_LIGHTS_LIT_B",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "wall-mount",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "wall"
+      ],
+      "placementAnchors": [
+        "structure"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "80ae406556623e398483c5147efbe5fe70db7c2b207ccdfbe3069ff17a135170",
+      "approvalConfigSha256": "e2fb4c80d5fb4ba57df41527303d6f31fceebc45cbdb99d6c61c89f6143b7821",
+      "approvalReference": "holidays-2026-12-28",
+      "approvalReviewedAt": "2026-12-29T00:39:49+00:00",
+      "updatedAt": "2026-12-29T00:39:49+00:00"
+    },
+    "AUTHORED_HOLIDAYS_BRIGHT_R05C12_029": {
+      "source": "authored-holidays-bright",
+      "sourceSha256": "5ddf84af9b0e481f87c9dfe67066ea940a02e7732fca3aaf84c4828a5c94df8b",
+      "candidateSha256": "8f03e2e5d6cc9ea9f133bf4ca8422c184f957fce2482b7641cd33f6b93e596b6",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "TRANSGENDER_PRIDE_FLAG",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "wall-mount",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "wall"
+      ],
+      "placementAnchors": [
+        "structure"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "3897614701fb398ae7334a11f177f9c700fd65a10e9b40e86f74e12681133e56",
+      "approvalConfigSha256": "aea541dd34100eb291e168318a159febc5b72ed4b0a33c39600f09a3afddf87e",
+      "approvalReference": "holidays-2026-12-28",
+      "approvalReviewedAt": "2026-12-29T00:39:49+00:00",
+      "updatedAt": "2026-12-29T00:39:49+00:00"
+    },
+    "AUTHORED_HOLIDAYS_BRIGHT_R05C14_030": {
+      "source": "authored-holidays-bright",
+      "sourceSha256": "5ddf84af9b0e481f87c9dfe67066ea940a02e7732fca3aaf84c4828a5c94df8b",
+      "candidateSha256": "4f9e69ae4911e680a8b09d14cd2363f6601e7e957bbdf35e0cf99ac79299c9be",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "WHITE_BOW",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "wall-mount",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "wall"
+      ],
+      "placementAnchors": [
+        "structure"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "a752eedbf8e73d074011290bc47fb64d837582131f33d8e992848d55940df897",
+      "approvalConfigSha256": "9793ef2047b003cc3b4f6b14c4a51fd9ba05fadc30cf448b5db8f36fa8b6f602",
+      "approvalReference": "holidays-2026-12-28",
+      "approvalReviewedAt": "2026-12-29T00:39:49+00:00",
+      "updatedAt": "2026-12-29T00:39:49+00:00"
+    },
+    "AUTHORED_HOLIDAYS_BRIGHT_R05C15_031": {
+      "source": "authored-holidays-bright",
+      "sourceSha256": "5ddf84af9b0e481f87c9dfe67066ea940a02e7732fca3aaf84c4828a5c94df8b",
+      "candidateSha256": "d65da74f9b761d00cbd908a3f6bd02b16a4ed92b0d2b853bdb60f6c43d2c00f1",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "WHITE_PRESENT",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "dc3f369792767d454c2720b804f63a6507be476cb92bdba9d20f45b4a837e9ec",
+      "approvalConfigSha256": "5a27de70665866d0f14f15a6336f4e09a141549bbb40c0c0e2c4308610dd9e37",
+      "approvalReference": "holidays-2026-12-28",
+      "approvalReviewedAt": "2026-12-29T00:39:49+00:00",
+      "updatedAt": "2026-12-29T00:39:49+00:00"
+    },
+    "AUTHORED_HOLIDAYS_BRIGHT_R06C00_032": {
+      "source": "authored-holidays-bright",
+      "sourceSha256": "5ddf84af9b0e481f87c9dfe67066ea940a02e7732fca3aaf84c4828a5c94df8b",
+      "candidateSha256": "310095e425f92f45725186338fc2af77ea2cde010f8138c62f89582024673e35",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "WREATH_LIT_A",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "wall-mount",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "wall"
+      ],
+      "placementAnchors": [
+        "structure"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "0497e5a7323b541f5725397f935f853ae8134751333f62dcf68cd708f6896d5d",
+      "approvalConfigSha256": "8ee9ceb1c81b9a8794209d147c0fa29390b2739b51be9d235e60dd90b5f29bf6",
+      "approvalReference": "holidays-2026-12-28",
+      "approvalReviewedAt": "2026-12-29T00:39:49+00:00",
+      "updatedAt": "2026-12-29T00:39:49+00:00"
+    },
+    "AUTHORED_HOLIDAYS_BRIGHT_R06C01_033": {
+      "source": "authored-holidays-bright",
+      "sourceSha256": "5ddf84af9b0e481f87c9dfe67066ea940a02e7732fca3aaf84c4828a5c94df8b",
+      "candidateSha256": "f6538dc4885fd03785729b60b5e763b8c552ea9239e74c11903bf80a2523db30",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "WREATH_LIT_B",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "wall-mount",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "wall"
+      ],
+      "placementAnchors": [
+        "structure"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "30257729b4435ae9a6332da789ae4975282997e408918324b809dd0d2b928605",
+      "approvalConfigSha256": "b9155e8fbf6d5296693c54e7992987fd0108cd2a9a7ba3fe1c70669f4bdc14e2",
+      "approvalReference": "holidays-2026-12-28",
+      "approvalReviewedAt": "2026-12-29T00:39:49+00:00",
+      "updatedAt": "2026-12-29T00:39:49+00:00"
+    },
+    "AUTHORED_HOLIDAYS_BRIGHT_R06C02_034": {
+      "source": "authored-holidays-bright",
+      "sourceSha256": "5ddf84af9b0e481f87c9dfe67066ea940a02e7732fca3aaf84c4828a5c94df8b",
+      "candidateSha256": "44425ce2375603fb19d9825b38ec7d006d4736ac91d401d8232963a0436e9365",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "YELLOW_PRESENT",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "41854f79bac655a2b3548754a91875ddc74a6a04e52bcf5b9626762c60d1c347",
+      "approvalConfigSha256": "6ff7b129b42675f6ee0e4584baa32daa5857afce4444634638343bd6dc2cad61",
+      "approvalReference": "holidays-2026-12-28",
+      "approvalReviewedAt": "2026-12-29T00:39:49+00:00",
+      "updatedAt": "2026-12-29T00:39:49+00:00"
+    },
+    "AUTHORED_HOLIDAYS_DRAWN_R00C00_001": {
+      "source": "authored-holidays-drawn",
+      "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
+      "candidateSha256": "e49fa32b46227c2637c05754793d4a550a62b17a04f429837370226296a95895",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "BLUE_AND_WHITE_BALLOONS",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "exterior",
+        "interior",
+        "residential",
+        "settlement"
+      ],
+      "terrainTags": [
+        "floor",
+        "soil"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 1,
+        "rows": 1
+      },
+      "selectionSha256": "ca06aebc9a89667a7e2ebf2db609c6f630222c89612618be05510300d68e9b96",
+      "approvalConfigSha256": "3ae0206147624785a58fc83afb3c8ea6ad91ef7c2e915ab3e28383c904769536",
+      "approvalReference": "holidays-shadows-2026-12-28",
+      "approvalReviewedAt": "2026-12-29T02:44:50+00:00",
+      "updatedAt": "2026-12-29T02:44:50+00:00"
+    },
+    "AUTHORED_HOLIDAYS_DRAWN_R00C01_002": {
+      "source": "authored-holidays-drawn",
+      "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
+      "candidateSha256": "48170b72c174a294eafcf358c3a9ed2d1d26e4bf6c60e007d2b47e8b13957c12",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "BRIGHT_BALLOONS",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "exterior",
+        "interior",
+        "residential",
+        "settlement"
+      ],
+      "terrainTags": [
+        "floor",
+        "soil"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 1,
+        "rows": 1
+      },
+      "selectionSha256": "db3482cc4da684cd22a9c45a3bd3d106f7d99a6030f7b08a1afaac5af4bd204a",
+      "approvalConfigSha256": "13361bf3cd37820008f3666db28ae8432d7df6916cf8916b7a81014786d1aed3",
+      "approvalReference": "holidays-shadows-2026-12-28",
+      "approvalReviewedAt": "2026-12-29T02:44:50+00:00",
+      "updatedAt": "2026-12-29T02:44:50+00:00"
+    },
+    "AUTHORED_HOLIDAYS_DRAWN_R00C02_003": {
+      "source": "authored-holidays-drawn",
+      "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
+      "candidateSha256": "916c1af438657cf977c71bc48945004f647996f78f4b7bd722cffb9e4cb70762",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "HANGING_GHOST",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "wall-mount",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "wall"
+      ],
+      "placementAnchors": [
+        "structure"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "58e81ae969af0fafd629eccacd5dc965fe0a2feedb0abeed91de1fd7d136ac2c",
+      "approvalConfigSha256": "59cd46a27733abfab6ba7d4e209d19bfaec76b213e45499e21b2bd11c60d1ed8",
+      "approvalReference": "holidays-2026-12-28",
+      "approvalReviewedAt": "2026-12-29T00:39:49+00:00",
+      "updatedAt": "2026-12-29T00:39:49+00:00"
+    },
+    "AUTHORED_HOLIDAYS_DRAWN_R00C03_004": {
+      "source": "authored-holidays-drawn",
+      "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
+      "candidateSha256": "477af66cd1efc27ec8f064255fc3256e927d14c982942210256a934507a38d6c",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "PURPLE_AND_ORANGE_BALLOONS",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "exterior",
+        "interior",
+        "residential",
+        "settlement"
+      ],
+      "terrainTags": [
+        "floor",
+        "soil"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 1,
+        "rows": 1
+      },
+      "selectionSha256": "c6de51935d7baef5b8969ea912b5467bfaea34d9888266831ae4aea445537e4f",
+      "approvalConfigSha256": "2151fb01829a6aea476ee36b0157dd52edb8fb0a472ab26abf8b4ca3b4f08ea6",
+      "approvalReference": "holidays-shadows-2026-12-28",
+      "approvalReviewedAt": "2026-12-29T02:44:50+00:00",
+      "updatedAt": "2026-12-29T02:44:50+00:00"
+    },
+    "AUTHORED_HOLIDAYS_DRAWN_R00C04_005": {
+      "source": "authored-holidays-drawn",
+      "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
+      "candidateSha256": "2986bac9af6b8a87062db6dc1bea041131002b54561d0b51082d327c924433de",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "RED_AND_WHITE_BALLOONS",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "exterior",
+        "interior",
+        "residential",
+        "settlement"
+      ],
+      "terrainTags": [
+        "floor",
+        "soil"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 1,
+        "rows": 1
+      },
+      "selectionSha256": "ef3253d495370bf81b7758e28fcce715d3834b46fdc51f763118dc835333383a",
+      "approvalConfigSha256": "ce46fada2ae036b80f42aac362d8dcb8e66cca7e38509dc9023bfc4db843235d",
+      "approvalReference": "holidays-shadows-2026-12-28",
+      "approvalReviewedAt": "2026-12-29T02:44:50+00:00",
+      "updatedAt": "2026-12-29T02:44:50+00:00"
+    },
+    "AUTHORED_HOLIDAYS_DRAWN_R00C05_006": {
+      "source": "authored-holidays-drawn",
+      "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
+      "candidateSha256": "f9da317ca4b48a659ef1f2de75cff463d4d6abebeeda99af0226dafbe49e0b77",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "SNOWMAN",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "exterior",
+        "interior",
+        "residential",
+        "settlement"
+      ],
+      "terrainTags": [
+        "floor",
+        "soil"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 1,
+        "rows": 1
+      },
+      "selectionSha256": "4df3cde51b33ba0b873593c469b0fdd08e435a413cdcededad480d57aa990465",
+      "approvalConfigSha256": "92fb23f2172f10a6fc4c33b2f55d3c2ede984118f4b5cda853bd867b5c408ecc",
+      "approvalReference": "holidays-shadows-2026-12-28",
+      "approvalReviewedAt": "2026-12-29T02:44:50+00:00",
+      "updatedAt": "2026-12-29T02:44:50+00:00"
+    },
+    "AUTHORED_HOLIDAYS_DRAWN_R00C06_007": {
+      "source": "authored-holidays-drawn",
+      "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
+      "candidateSha256": "0dfa4c8f999f452f7051a77eb4268d543567ac57aa693075ca715b1030379f22",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "BAT_GARLAND",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "wall-mount",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "wall"
+      ],
+      "placementAnchors": [
+        "structure"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "4175a47e533843fd6299c0bedc63c766972d05530332f1a498e43858c5090fcf",
+      "approvalConfigSha256": "b91947168990837ccec160f94f918fde6a923df23c4b949faeefa9cd5ad72ef0",
+      "approvalReference": "holidays-2026-12-28",
+      "approvalReviewedAt": "2026-12-29T00:39:49+00:00",
+      "updatedAt": "2026-12-29T00:39:49+00:00"
+    },
+    "AUTHORED_HOLIDAYS_DRAWN_R00C08_008": {
+      "source": "authored-holidays-drawn",
+      "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
+      "candidateSha256": "242f675216c7c055836f496b5f96000be690deee99a56120c05cd51ac604c739",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "BIRTHDAY_CAKE_LIT_A",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "74a17186fdbcc34e35ea90aba6fb37e2329f90febf8d2470bf3d34769d5360ee",
+      "approvalConfigSha256": "ccc2d2b961ae743d539666e709c9b25bd5dfe64eb297ce6ef470590b1baed57e",
+      "approvalReference": "holidays-shadows-2026-12-28",
+      "approvalReviewedAt": "2026-12-29T02:44:50+00:00",
+      "updatedAt": "2026-12-29T02:44:50+00:00"
+    },
+    "AUTHORED_HOLIDAYS_DRAWN_R00C09_009": {
+      "source": "authored-holidays-drawn",
+      "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
+      "candidateSha256": "f05ed16421f6d8b40732e7cf6fe5dd6056956ae5701efa37248554b00b230e08",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "BIRTHDAY_CAKE_LIT_B",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "00c36655378ac05b7c5a029ef3af7df8d006df7f45882230f6f559d7176f400a",
+      "approvalConfigSha256": "2dff2ecd18e511b2ad7f0923b488cef6251729041c4dbd63c36de116934b2882",
+      "approvalReference": "holidays-shadows-2026-12-28",
+      "approvalReviewedAt": "2026-12-29T02:44:50+00:00",
+      "updatedAt": "2026-12-29T02:44:50+00:00"
+    },
+    "AUTHORED_HOLIDAYS_DRAWN_R00C10_010": {
+      "source": "authored-holidays-drawn",
+      "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
+      "candidateSha256": "b6c8822e135d3cc405fe4b01daa7187e81769fe74ac601a1c67b4adcdbd8b8cb",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "BIRTHDAY_CAKE_UNLIT",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "51c8f1f6f22ca7dd3ecbe8a155e7bfa1bcf0492cc5ddf19440fe8fa48f572966",
+      "approvalConfigSha256": "0c85a480086c8840300b55accc580638400f1d946b17c384eaf35c5e468eef6b",
+      "approvalReference": "holidays-shadows-2026-12-28",
+      "approvalReviewedAt": "2026-12-29T02:44:50+00:00",
+      "updatedAt": "2026-12-29T02:44:50+00:00"
+    },
+    "AUTHORED_HOLIDAYS_DRAWN_R00C11_011": {
+      "source": "authored-holidays-drawn",
+      "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
+      "candidateSha256": "2e7198a24e409f69dc46dfec1252af22680aa777409da4c02a480e6ba499b646",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "BOWL_OF_CANDY",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "aea9bebaefabf740d1a8652859edf2eaf6f4a1e4ef0d2226a28a8c8d2e8df22f",
+      "approvalConfigSha256": "1d7710cf603e2b5e1c47bef1956ccfddd37828faa4064a48b6f72235c4ac94d9",
+      "approvalReference": "holidays-shadows-2026-12-28",
+      "approvalReviewedAt": "2026-12-29T02:44:50+00:00",
+      "updatedAt": "2026-12-29T02:44:50+00:00"
+    },
+    "AUTHORED_HOLIDAYS_DRAWN_R00C12_012": {
+      "source": "authored-holidays-drawn",
+      "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
+      "candidateSha256": "7c6af48258f2d03af7589801d14df6c79116236d2cc91060ddb2ae6924cd2110",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "BRIGHT_BUNTING",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "wall-mount",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "wall"
+      ],
+      "placementAnchors": [
+        "structure"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "e052c40eb007f9609d41093b92f2fcc264749ee2ec3f090335507a987ee4bce5",
+      "approvalConfigSha256": "c3d2753ef9708616e196c4f5b3ccea3282ddce168e37f656772dfed163a1ce8d",
+      "approvalReference": "holidays-2026-12-28",
+      "approvalReviewedAt": "2026-12-29T00:39:49+00:00",
+      "updatedAt": "2026-12-29T00:39:49+00:00"
+    },
+    "AUTHORED_HOLIDAYS_DRAWN_R00C14_013": {
+      "source": "authored-holidays-drawn",
+      "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
+      "candidateSha256": "d7049721c7a3f57dc93dd9a10f88fa42095a2383c82c7fbf44c712fa469ced84",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "CARVED_PUMPKIN_LIT_A",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "exterior",
+        "interior",
+        "residential",
+        "settlement"
+      ],
+      "terrainTags": [
+        "floor",
+        "soil"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 1,
+        "rows": 1
+      },
+      "selectionSha256": "5b25abc942e56ff0868038a5268a0ee7d379fc14fb51e86a962cc434b0b5ae1e",
+      "approvalConfigSha256": "3371e8525e38b1e1a50fb7d2811f801654085808d2a3bec0fe8619149b42f1ad",
+      "approvalReference": "holidays-shadows-2026-12-28",
+      "approvalReviewedAt": "2026-12-29T02:44:50+00:00",
+      "updatedAt": "2026-12-29T02:44:50+00:00"
+    },
+    "AUTHORED_HOLIDAYS_DRAWN_R00C15_014": {
+      "source": "authored-holidays-drawn",
+      "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
+      "candidateSha256": "68cd26af064cdb1fd1bcfb53db818dfbff468112d3b02b03e395421e18813236",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "CARVED_PUMPKIN_LIT_B",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "exterior",
+        "interior",
+        "residential",
+        "settlement"
+      ],
+      "terrainTags": [
+        "floor",
+        "soil"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 1,
+        "rows": 1
+      },
+      "selectionSha256": "7c811784b8cb44135d164b51866fa331e25e85555e45abd9285095e984762e4f",
+      "approvalConfigSha256": "972e83698bc281c1dcb620c2ce02f5affcbcd6f7cd917b83dbeb6d655b6b8d1b",
+      "approvalReference": "holidays-shadows-2026-12-28",
+      "approvalReviewedAt": "2026-12-29T02:44:50+00:00",
+      "updatedAt": "2026-12-29T02:44:50+00:00"
+    },
+    "AUTHORED_HOLIDAYS_DRAWN_R02C00_015": {
+      "source": "authored-holidays-drawn",
+      "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
+      "candidateSha256": "9b50fa3aef31aa08bfdb4be56ab71057c358b7a8850af088b54454dd38291e9e",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "CARVED_PUMPKIN_UNLIT",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "exterior",
+        "interior",
+        "residential",
+        "settlement"
+      ],
+      "terrainTags": [
+        "floor",
+        "soil"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 1,
+        "rows": 1
+      },
+      "selectionSha256": "d5f3e786220e742b6f491d7ef8f5543160980ee91553de25ef3737e491c968dd",
+      "approvalConfigSha256": "a28025e63ce0000d5004f727ea22dba19244ba0e38391a844f900d918387e874",
+      "approvalReference": "holidays-shadows-2026-12-28",
+      "approvalReviewedAt": "2026-12-29T02:44:50+00:00",
+      "updatedAt": "2026-12-29T02:44:50+00:00"
+    },
+    "AUTHORED_HOLIDAYS_DRAWN_R02C01_016": {
+      "source": "authored-holidays-drawn",
+      "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
+      "candidateSha256": "8bd49301b9347b4f799c1aa5bcef1b5a390149f97a5ccb188078a10461e47c00",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "GINGERBREAD_HOUSE",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "70aae49d3156b85ecae51449cf81c8161dd0a4b6eb55e0c93015da8bd882912c",
+      "approvalConfigSha256": "063bfc0c0198fbb525b79ef8836a3af98a72e7f2aa2fa99a2da2b2f70bfaa1bb",
+      "approvalReference": "holidays-shadows-2026-12-28",
+      "approvalReviewedAt": "2026-12-29T02:44:50+00:00",
+      "updatedAt": "2026-12-29T02:44:50+00:00"
+    },
+    "AUTHORED_HOLIDAYS_DRAWN_R02C02_017": {
+      "source": "authored-holidays-drawn",
+      "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
+      "candidateSha256": "02f6c8c05b9eb5df613811dd89d9fdb8f0a8cf70ed626e96ad6ea9ee2fcd0fa9",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "GRAVESTONE",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "exterior",
+        "interior",
+        "residential",
+        "settlement"
+      ],
+      "terrainTags": [
+        "floor",
+        "soil"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 1,
+        "rows": 1
+      },
+      "selectionSha256": "fb8b569e7379b7486552594900141216371fb9a4ecb40d075effc4aab4e60780",
+      "approvalConfigSha256": "23d729df2e2ad2c603df1994116db16216e4a03b41d4bf0a6dfd229d386da739",
+      "approvalReference": "holidays-shadows-2026-12-28",
+      "approvalReviewedAt": "2026-12-29T02:44:50+00:00",
+      "updatedAt": "2026-12-29T02:44:50+00:00"
+    },
+    "AUTHORED_HOLIDAYS_DRAWN_R02C03_018": {
+      "source": "authored-holidays-drawn",
+      "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
+      "candidateSha256": "b1a8cac37a10253e483727d317c8d82366647ae106a0e8f52692d17e0f1f9e09",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "GREEN_STOCKING",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "wall-mount",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "wall"
+      ],
+      "placementAnchors": [
+        "structure"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "98167c465ebc663702052eee1149fb538f8fbf8654e3b16601a9b58047c6ee0e",
+      "approvalConfigSha256": "33e5a9128af17f7224574ed82c6a4aee153bc59a0d86df3178c04188da5ae829",
+      "approvalReference": "holidays-2026-12-28",
+      "approvalReviewedAt": "2026-12-29T00:39:49+00:00",
+      "updatedAt": "2026-12-29T00:39:49+00:00"
+    },
+    "AUTHORED_HOLIDAYS_DRAWN_R02C04_019": {
+      "source": "authored-holidays-drawn",
+      "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
+      "candidateSha256": "beceacbaf13880c40d00ca41c277c407c9d71cda34bfef5214f8ae93e5385af3",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "KINARA_LIT_A",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "fd8c107e44d03c7003d8d9613c2b2dc9b85c34e87b9af85d295b89ec337b18a8",
+      "approvalConfigSha256": "18717b2761fa9d3d01006cada57b4aaef35248d82be930c2cea7e58273d2702e",
+      "approvalReference": "holidays-shadows-2026-12-28",
+      "approvalReviewedAt": "2026-12-29T02:44:50+00:00",
+      "updatedAt": "2026-12-29T02:44:50+00:00"
+    },
+    "AUTHORED_HOLIDAYS_DRAWN_R02C05_020": {
+      "source": "authored-holidays-drawn",
+      "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
+      "candidateSha256": "74ea27004cc348f91816f13b2aaa1094ea714eda888166096481df22dcdf053f",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "KINARA_LIT_B",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "e2086478a3e1b319b1943152ac1e9c543af9c9ffeddc841bf8085d2df768351a",
+      "approvalConfigSha256": "31e99de5dd987246818029d689d51b0dbdd3461092e9f661a9c9ce92b2756915",
+      "approvalReference": "holidays-shadows-2026-12-28",
+      "approvalReviewedAt": "2026-12-29T02:44:50+00:00",
+      "updatedAt": "2026-12-29T02:44:50+00:00"
+    },
+    "AUTHORED_HOLIDAYS_DRAWN_R02C06_021": {
+      "source": "authored-holidays-drawn",
+      "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
+      "candidateSha256": "95bdc3ca14c696df3ae1d9a528a0ee4525d1f987217d14c5304cea1c33ff42f1",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "KINARA_UNLIT",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "771c6e0d17e57468c26583197ab42c92e7471896e416421bb965d6ddda7bffc4",
+      "approvalConfigSha256": "f461aec01ae144908fd238012c502134f04feeec249223d48ffae2f442cd3fea",
+      "approvalReference": "holidays-shadows-2026-12-28",
+      "approvalReviewedAt": "2026-12-29T02:44:50+00:00",
+      "updatedAt": "2026-12-29T02:44:50+00:00"
+    },
+    "AUTHORED_HOLIDAYS_DRAWN_R02C07_022": {
+      "source": "authored-holidays-drawn",
+      "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
+      "candidateSha256": "f399a55646eb0ec66d2b827b6116bc47448304caf88d4a2705856bb45d5570ef",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "MENORAH_LIT_A",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "8548db3e21ab2db416f629da7d0be8bc7e347be1df15b5d7f0c0a160f8a67606",
+      "approvalConfigSha256": "aa631fffab38be4f37d9096b3069380745c447ba256352a18d1870353d497e76",
+      "approvalReference": "holidays-shadows-2026-12-28",
+      "approvalReviewedAt": "2026-12-29T02:44:50+00:00",
+      "updatedAt": "2026-12-29T02:44:50+00:00"
+    },
+    "AUTHORED_HOLIDAYS_DRAWN_R02C08_023": {
+      "source": "authored-holidays-drawn",
+      "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
+      "candidateSha256": "1a21442705c6cb958df0c94319aed617cc944c3e4696e4fdbce6015b735c0926",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "MENORAH_LIT_B",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "d1a2a01eddd1efefd1b8d1f5d0f277fe6024627d8896d5843b1df9fc9a74f06e",
+      "approvalConfigSha256": "1a92089e818fe3545cf86ad887b673b792a3c8b2a8b433c5cb11d99e6f18f5c0",
+      "approvalReference": "holidays-shadows-2026-12-28",
+      "approvalReviewedAt": "2026-12-29T02:44:50+00:00",
+      "updatedAt": "2026-12-29T02:44:50+00:00"
+    },
+    "AUTHORED_HOLIDAYS_DRAWN_R02C09_024": {
+      "source": "authored-holidays-drawn",
+      "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
+      "candidateSha256": "b6d62d71b8eccaf05d8cd70ca0ff157e18a32b4b70a57c6bc7045fdedc7876df",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "MENORAH_UNLIT",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "7e1558570c6e45b3d464684bb0dcceca9277478f6fc65a048f1af6c950751567",
+      "approvalConfigSha256": "5b5fef6d8428a96bce06039ce0352e48acb6c2c2a3fb22876dbc3f26607bfdf6",
+      "approvalReference": "holidays-shadows-2026-12-28",
+      "approvalReviewedAt": "2026-12-29T02:44:50+00:00",
+      "updatedAt": "2026-12-29T02:44:50+00:00"
+    },
+    "AUTHORED_HOLIDAYS_DRAWN_R02C10_025": {
+      "source": "authored-holidays-drawn",
+      "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
+      "candidateSha256": "bcba90c75f277d4a7a1bb8d5d8c85eed438bfbc19c3d3ae4ae4876a217385a58",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "ORANGE_AND_BLACK_BUNTING",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "wall-mount",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "wall"
+      ],
+      "placementAnchors": [
+        "structure"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "271948d10601de0141692b03ca5ffd058cbf6309f539371dd9f31d73573aebf5",
+      "approvalConfigSha256": "8e2cd7fee7d8e0382f57422650e8d12e24f65b870713261453cb38b2dc92985a",
+      "approvalReference": "holidays-2026-12-28",
+      "approvalReviewedAt": "2026-12-29T00:39:49+00:00",
+      "updatedAt": "2026-12-29T00:39:49+00:00"
+    },
+    "AUTHORED_HOLIDAYS_DRAWN_R02C12_026": {
+      "source": "authored-holidays-drawn",
+      "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
+      "candidateSha256": "1003f7e5eab6618754dd74d98d70bc6953cc8280250d54d11543edb01899389e",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "PAPER_STREAMERS",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "wall-mount",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "wall"
+      ],
+      "placementAnchors": [
+        "structure"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "87e0b876d71d53ed5c74e09cf97b92233bf2040c5a4dece0150d5a986f28bf85",
+      "approvalConfigSha256": "657dd96af4a0f8b18742055e279a28fccc8cccdd9f929cbd9a2ba0c1c5fdeda3",
+      "approvalReference": "holidays-2026-12-28",
+      "approvalReviewedAt": "2026-12-29T00:39:49+00:00",
+      "updatedAt": "2026-12-29T00:39:49+00:00"
+    },
+    "AUTHORED_HOLIDAYS_DRAWN_R02C14_027": {
+      "source": "authored-holidays-drawn",
+      "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
+      "candidateSha256": "b6df2fd91fbeaf346f430a0ad2e6000790a8c45e93d16b7b93716a8f477bdda5",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "PARTY_HATS",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "a68ad7a51ecadc5ae96c3230e8d5ae307de5534ca0e59bb008d40256728df0f9",
+      "approvalConfigSha256": "500e58e0de9f7e4ec250e4339d3563cd75124a49c29c0bd9a40d9f70d3056e7c",
+      "approvalReference": "holidays-shadows-2026-12-28",
+      "approvalReviewedAt": "2026-12-29T02:44:50+00:00",
+      "updatedAt": "2026-12-29T02:44:50+00:00"
+    },
+    "AUTHORED_HOLIDAYS_DRAWN_R02C15_028": {
+      "source": "authored-holidays-drawn",
+      "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
+      "candidateSha256": "1f5864d10d0bd24480668eebb11dbe77b41bce7c542aac775246bec8b437bfd2",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "PUMPKIN",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "exterior",
+        "interior",
+        "residential",
+        "settlement"
+      ],
+      "terrainTags": [
+        "floor",
+        "soil"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 1,
+        "rows": 1
+      },
+      "selectionSha256": "a6e4ddfc8537d5f3304a267637cb3ca9a642e2d88f214d9fcfb3a080a78b5d10",
+      "approvalConfigSha256": "1cf8631548414aa4a15869b16cd1eedafdc1dc43536f3304f72eb1c4819aac99",
+      "approvalReference": "holidays-shadows-2026-12-28",
+      "approvalReviewedAt": "2026-12-29T02:44:50+00:00",
+      "updatedAt": "2026-12-29T02:44:50+00:00"
+    },
+    "AUTHORED_HOLIDAYS_DRAWN_R03C00_029": {
+      "source": "authored-holidays-drawn",
+      "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
+      "candidateSha256": "ee3d6da035567d3fd1effb8cb6a32ee4e847c6839820c0e8f52a450f4153c9f2",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "PUNCH_BOWL",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "515669c7b3a735d181606200d6b99bd76e38a7236a2d508f9a74322dc18c9ff1",
+      "approvalConfigSha256": "b76e5ca81cd22f349ea480d05012c7a9330f6e29e933e78b23fda4511fc47509",
+      "approvalReference": "holidays-shadows-2026-12-28",
+      "approvalReviewedAt": "2026-12-29T02:44:50+00:00",
+      "updatedAt": "2026-12-29T02:44:50+00:00"
+    },
+    "AUTHORED_HOLIDAYS_DRAWN_R03C01_030": {
+      "source": "authored-holidays-drawn",
+      "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
+      "candidateSha256": "06491e7309cccd3b32384d6b019ebae81a5b2e7a36a22cd984088435aa5a2a3d",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "RED_STOCKING",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "wall-mount",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "wall"
+      ],
+      "placementAnchors": [
+        "structure"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "e8165bd0739a9297f8c06c08d1beeb6c8d987f22f0632b132360fdf0faa2bd32",
+      "approvalConfigSha256": "98c06cec3a91d14e30a85d5c6521679176930333e59b5ad5294887a49736f555",
+      "approvalReference": "holidays-2026-12-28",
+      "approvalReviewedAt": "2026-12-29T00:39:49+00:00",
+      "updatedAt": "2026-12-29T00:39:49+00:00"
+    },
+    "AUTHORED_HOLIDAYS_DRAWN_R03C02_031": {
+      "source": "authored-holidays-drawn",
+      "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
+      "candidateSha256": "34a52005debf37e8acbd22ff5f522c61801503da9fda0d167c6e26d484e101fb",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "SMALL_PUMPKINS",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "exterior",
+        "interior",
+        "residential",
+        "settlement"
+      ],
+      "terrainTags": [
+        "floor",
+        "soil"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "29a4f371e0fee12a50fdbb22430e7318c2f00d46955137afe4c4e63c447398a1",
+      "approvalConfigSha256": "ac40d3f7c58c5bd984de8f7a41866f64fbb11cc103afd01c253f4fec7a7e5cec",
+      "approvalReference": "holidays-shadows-2026-12-28",
+      "approvalReviewedAt": "2026-12-29T02:44:50+00:00",
+      "updatedAt": "2026-12-29T02:44:50+00:00"
+    },
+    "AUTHORED_HOLIDAYS_DRAWN_R03C03_032": {
+      "source": "authored-holidays-drawn",
+      "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
+      "candidateSha256": "2bf1600bbdb479b81e156ad64205f5dc34fb24e0bc7a7502399329e76c3f8950",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "WHITE_AND_GOLD_BUNTING",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "wall-mount",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "wall"
+      ],
+      "placementAnchors": [
+        "structure"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "6659bfe05f6c08700b229810c13ca2c665e1afd4c428ea048d18da002a6f38d8",
+      "approvalConfigSha256": "ff8919d609d3000d39c73353a9ff23b68375f6b0fdf760ee4e1fb58071ba6c5e",
+      "approvalReference": "holidays-2026-12-28",
+      "approvalReviewedAt": "2026-12-29T00:39:49+00:00",
+      "updatedAt": "2026-12-29T00:39:49+00:00"
+    },
+    "AUTHORED_HOLIDAYS_DRAWN_R03C05_033": {
+      "source": "authored-holidays-drawn",
+      "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
+      "candidateSha256": "2cd419f84d1a9c643161364ea8d4c449e93ead17a424e207d78eab8a6cc0eae1",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "WHITE_PUMPKIN",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "exterior",
+        "interior",
+        "residential",
+        "settlement"
+      ],
+      "terrainTags": [
+        "floor",
+        "soil"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 1,
+        "rows": 1
+      },
+      "selectionSha256": "d0944ccbf972a9bc5988e8b8930a8c9551e88de9687d0269d6cd9e7f71b6ce68",
+      "approvalConfigSha256": "0b7845c7791eada98f3b8409260609936c4e4e7009c30c285c07381cbb543bad",
+      "approvalReference": "holidays-shadows-2026-12-28",
+      "approvalReviewedAt": "2026-12-29T02:44:50+00:00",
+      "updatedAt": "2026-12-29T02:44:50+00:00"
+    },
+    "AUTHORED_HOLIDAYS_DRAWN_R03C06_034": {
+      "source": "authored-holidays-drawn",
+      "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
+      "candidateSha256": "3218117d02b0e2b61a9df048255531c4a2e6253cae15dd73b61bd05d4810404f",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "WITCH_HAT",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "9613c41bfef7da7543c6ab64406d3ca29180387fe11584a7b116d973e4882e00",
+      "approvalConfigSha256": "f1ba7fd8f69d3ce5e905dedab78ce8aa11554398b5ac6a3ea204455ec02ca24c",
+      "approvalReference": "holidays-shadows-2026-12-28",
+      "approvalReviewedAt": "2026-12-29T02:44:50+00:00",
+      "updatedAt": "2026-12-29T02:44:50+00:00"
+    }
+  }
+}

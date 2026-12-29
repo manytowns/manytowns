@@ -1,0 +1,970 @@
+{
+  "schemaVersion": "prop-presentation-taxonomy@1",
+  "taxonomyRevision": 3,
+  "manifestSourceDigest": "126c266ac96613bff49fd131ab92f737fe8048638dcd5978bc68b0539f8e1997",
+  "classificationInputDigest": "4fa5d0b39c70c2edd68ee0c41eb95c96c6306d0e2e3fea7fb531ef1eb59fdd6b",
+  "itemCount": 85,
+  "categories": [
+    {
+      "id": "mt-building",
+      "label": "Building Pieces",
+      "order": 1,
+      "description": "Doors, windows, floors, columns, pillars, canopies, bridges, and structural sections."
+    },
+    {
+      "id": "mt-structures",
+      "label": "Structures & Shelters",
+      "order": 2,
+      "description": "Tents, market stalls, sheds, outhouses, stages, roof sections, and other complete placeable structures."
+    },
+    {
+      "id": "mt-furniture",
+      "label": "Furniture & Decor",
+      "order": 3,
+      "description": "Beds, seating, tables, counters, shelving, cabinets, curtains, paintings, statuary, and room decor."
+    },
+    {
+      "id": "mt-storage",
+      "label": "Crates, Barrels & Sacks",
+      "order": 4,
+      "description": "Crates, barrels, chests, sacks, baskets, hay, firewood, and stored cargo."
+    },
+    {
+      "id": "mt-containers",
+      "label": "Bottles, Pots & Buckets",
+      "order": 5,
+      "description": "Bottles, pots, buckets, cauldrons, bowls, plates, and other portable vessels."
+    },
+    {
+      "id": "mt-workshop",
+      "label": "Workshop & Tools",
+      "order": 6,
+      "description": "Anvils, blacksmithing equipment, farm and hand tools, workbenches, and craft gear."
+    },
+    {
+      "id": "mt-weapons",
+      "label": "Weapons & Training",
+      "order": 7,
+      "description": "Bows, crossbows, arrows, spears, axes, weapon racks, armor, and targets."
+    },
+    {
+      "id": "mt-fire-light",
+      "label": "Fire & Light",
+      "order": 8,
+      "description": "Torches, lanterns, braziers, fires, hearths, stoves, ovens, and heaters."
+    },
+    {
+      "id": "mt-signs",
+      "label": "Signs & Markers",
+      "order": 9,
+      "description": "Wayfinding and shop signs, banners, flags, grave markers, and monuments."
+    },
+    {
+      "id": "mt-town-fixtures",
+      "label": "Street & Town Fixtures",
+      "order": 10,
+      "description": "Bins, traffic control, fountains, wells, clotheslines, civic apparatus, and street fixtures."
+    },
+    {
+      "id": "mt-vehicles",
+      "label": "Vehicles & Carts",
+      "order": 11,
+      "description": "Cars, carts, wagons, wheels, tires, and vehicle parts."
+    },
+    {
+      "id": "mt-trees",
+      "label": "Trees & Bushes",
+      "order": 12,
+      "description": "Trees, conifers, bushes, shrubs, stumps, and woody deadfall."
+    },
+    {
+      "id": "mt-plants",
+      "label": "Plants & Ground Cover",
+      "order": 13,
+      "description": "Flowers, grasses, reeds, vines, fungi, cacti, and low vegetation."
+    },
+    {
+      "id": "mt-terrain",
+      "label": "Rocks & Ground Details",
+      "order": 14,
+      "description": "Rocks, sand features, puddles, bones, and natural ground dressing."
+    },
+    {
+      "id": "mt-ruins",
+      "label": "Ruins & Scrap",
+      "order": 15,
+      "description": "Rubble, broken floors, ruined structures, debris, and salvage."
+    },
+    {
+      "id": "mt-food",
+      "label": "Food & Meals",
+      "order": 16,
+      "description": "Bread, cakes, fruit, vegetables, meat, fish, wine, and meals in a bowl or on a plate."
+    },
+    {
+      "id": "mt-coast",
+      "label": "Coast & Harbor",
+      "order": 17,
+      "description": "Boats, a lighthouse, buoys, nets, traps, palms, and all that belongs on a beach."
+    },
+    {
+      "id": "mt-catch",
+      "label": "Fish & Shellfish",
+      "order": 18,
+      "description": "Fresh fish and shellfish, one by one or in piles."
+    }
+  ],
+  "items": [
+    {
+      "manifestKey": "mt:authored-coast-drawn:BEACH_BALL",
+      "sourceDigest": "8db7d2fd22821219925f83c7e59e11acb618dcd8a81f942100291fc61a0bd643",
+      "semanticInputDigest": "39448c82866fb7810c8c079d78438608c0bd28c1c5cba747777108b4ece4dc5d",
+      "presentationCategory": "mt-coast",
+      "tags": [
+        "coast"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-coast-drawn:BLUE_BEACH_TOWEL",
+      "sourceDigest": "e3df40650685ed30f81b3bc92b5fa1144d1d7fae858bd9cc94cddc2b0beda36e",
+      "semanticInputDigest": "00aac52158ed65a99854827beff16d65d3fb45c00c7c1df1725d29fb579d1ad9",
+      "presentationCategory": "mt-coast",
+      "tags": [
+        "coast"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-coast-drawn:BLUE_BEACH_UMBRELLA",
+      "sourceDigest": "c6747a7989a3d3fc1d253d49077fba3e95e3f385b7a59961a76c29038103b607",
+      "semanticInputDigest": "430281a2636e78386bd92775741759ee2ad285dd64f182c1354ad6623264560f",
+      "presentationCategory": "mt-coast",
+      "tags": [
+        "coast"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-coast-drawn:BLUE_DECK_CHAIR",
+      "sourceDigest": "954d4cf8f25aa8893afbf34b2708addc67725054684b1f564635143f3ea5c224",
+      "semanticInputDigest": "2ab5c73a899b67ec72deff2439ec2c7a75d284a1904586427604e23fc469433e",
+      "presentationCategory": "mt-coast",
+      "tags": [
+        "coast"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-coast-drawn:BLUE_SURFBOARD",
+      "sourceDigest": "ae50d2dbf08d83740407017e6a1bfaeaaba79debc9a1e85d4a5996bc9790464d",
+      "semanticInputDigest": "8a9d496d80ceed9acdb321c0eec7ffaca664ab6a939f00ed69b58aa4eb286e48",
+      "presentationCategory": "mt-coast",
+      "tags": [
+        "coast"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-coast-drawn:BUCKET_AND_SPADE",
+      "sourceDigest": "3aed7064e7d25db9f349bf823be39d40503db970559b104597b67e541f16a9a8",
+      "semanticInputDigest": "2e0f1f7f811bc2397705c666f2d38c9d4b453ce17cea2632fa4c96ab5d9f859a",
+      "presentationCategory": "mt-coast",
+      "tags": [
+        "coast"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-coast-drawn:COIL_OF_ROPE",
+      "sourceDigest": "2355d1cf933da2729359896d9105c985a85ec624a97683320f54028d52ee7e0e",
+      "semanticInputDigest": "399b8a7844a0c0ee50a16bf057d7e73836418676781581c2fde9bb2ca1be88f7",
+      "presentationCategory": "mt-coast",
+      "tags": [
+        "coast"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-coast-drawn:CROSSED_OARS",
+      "sourceDigest": "7d54570f473b12467b9d3833e2e87df66993f0dad810ead7a0baae3cb69909f1",
+      "semanticInputDigest": "71461958f28828434caea702349fc8f5aa684b24e56957b7d6cf257a4017e749",
+      "presentationCategory": "mt-coast",
+      "tags": [
+        "coast"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-coast-drawn:DRIFTWOOD",
+      "sourceDigest": "15cca48ad8f46fabe1464760899ff7a9d308209fd478039f824902a803cc1f23",
+      "semanticInputDigest": "f6ffb5d2672cf8364508e2eec9f9790469d9224fbf7156311712cfd7e03cf7e7",
+      "presentationCategory": "mt-coast",
+      "tags": [
+        "coast"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-coast-drawn:FISHING_NET_ON_RACK",
+      "sourceDigest": "5347d9aadc86fd3a079109de297e3dc45fb2f95a06e555c386a1d1b2cf144a4f",
+      "semanticInputDigest": "29dfecdf1176dbe46013221090538aa9e7fd25cb3e42a9d0996739a0545c36d9",
+      "presentationCategory": "mt-coast",
+      "tags": [
+        "coast"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-coast-drawn:GREEN_BUOY",
+      "sourceDigest": "7ecf1dbaac91d8c7ecea14b778cabf6747d0c160ef8c8a53700af3c43fb52985",
+      "semanticInputDigest": "022b4a10194398cbb1759023a26989b89ee807e4162a6e3afba8dc8460742b2c",
+      "presentationCategory": "mt-coast",
+      "tags": [
+        "coast"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-coast-drawn:HEAP_OF_FISHING_NET",
+      "sourceDigest": "4d8e86825bbfb053cc86575a942c04b5ac9e4fd7d92e4313904c32461e3e3c3b",
+      "semanticInputDigest": "01334125a8e9e92cfe005518811f0e930bdc369e20073b3fcea7cc9f76193478",
+      "presentationCategory": "mt-coast",
+      "tags": [
+        "coast"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-coast-drawn:LIFEGUARD_CHAIR",
+      "sourceDigest": "2dbd8d41b89d332aae4d5537aaadc3cf26ee88c8dabdf089e2ba814885b4b9c3",
+      "semanticInputDigest": "560a87526bcfaa2a90d42294e12d93d568e4079df1eae9353bf0c9eb49592cbc",
+      "presentationCategory": "mt-coast",
+      "tags": [
+        "coast"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-coast-drawn:LIFE_RING",
+      "sourceDigest": "8817bec0a7cfcbc85d542a94e9db1db41afaec2c32730a52d9f1eeeb7a88bf75",
+      "semanticInputDigest": "128d560b567e1b02b0f4060ae04adde6dd89fabb26077d3143b63390a78164f6",
+      "presentationCategory": "mt-coast",
+      "tags": [
+        "coast"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-coast-drawn:LIFE_RING_ON_POST",
+      "sourceDigest": "a143ec80563f3a212550a5650eab9e130218c05fb0c9d950ed795402fc5a887c",
+      "semanticInputDigest": "0af772586d226d8ef27609386781d6557b93e90e79aea49421efb67fd2bc6cc4",
+      "presentationCategory": "mt-coast",
+      "tags": [
+        "coast"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-coast-drawn:LIGHTHOUSE_LIT_A",
+      "sourceDigest": "6fd32aecc233a5302efd4b3eaea75222c41f94d0e4d2ca53488deb890a3e7583",
+      "semanticInputDigest": "e9f3fb04304ce3c7e75221e1a0a98403bb8cb04cba0dc0ad7de4f0394b23f8fe",
+      "presentationCategory": "mt-coast",
+      "tags": [
+        "coast"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-coast-drawn:LIGHTHOUSE_LIT_B",
+      "sourceDigest": "11e05b10b45646ad8c1150cce7a38ddb9d8840f0f5bc33854a7c8a6446d4e114",
+      "semanticInputDigest": "459fc518cf9c402f8eb9d3ce87fac8a5819217e0e35470417c9df5c6b2c44a8e",
+      "presentationCategory": "mt-coast",
+      "tags": [
+        "coast"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-coast-drawn:LIGHTHOUSE_UNLIT",
+      "sourceDigest": "de1d66c950772ce5ad7e5da9cc1e6c1f0d1c609a1277043b95a9536c63bb091c",
+      "semanticInputDigest": "035bb8bc4211ffd2251ab89a3c0411da9d24262e1359226e427a8dcb6b4fd100",
+      "presentationCategory": "mt-coast",
+      "tags": [
+        "coast"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-coast-drawn:LOBSTER_TRAP",
+      "sourceDigest": "3c525777fcd72615ccb3d87750c81d316e758c07c94ad5a2ffdf4c1a4641b0cb",
+      "semanticInputDigest": "0f31c7155092b1d356cd69d16910676172821a0b00b764f8f900f6c3b06e39f7",
+      "presentationCategory": "mt-coast",
+      "tags": [
+        "coast"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-coast-drawn:MOORING_POST",
+      "sourceDigest": "3f0aa26538d9d206269cebfc1121a8d1e2274e307702aee2de5c5550a6ef0462",
+      "semanticInputDigest": "1f4af0861e5234904f1ad8e54b08980c43bc04569051a7bba8bb21f75f8c8a4a",
+      "presentationCategory": "mt-coast",
+      "tags": [
+        "coast"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-coast-drawn:PAIR_OF_OARS",
+      "sourceDigest": "e61e9d05752e9c396b2a0f5541f4eb0fc89dce27c260f079e964bae4c59a8447",
+      "semanticInputDigest": "5f2253d40f25ac6e204f7c232fb88c4d01365239fb2c38232e71612d96cb8610",
+      "presentationCategory": "mt-coast",
+      "tags": [
+        "coast"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-coast-drawn:RED_BEACH_TOWEL",
+      "sourceDigest": "419dc75fabfdafd268d8884b3a668129348e6247da54cd266c2eb891fc902854",
+      "semanticInputDigest": "c3425add41b7c0854ef5b38accb81fb54a4407d70e8942e69663d3f70595b51a",
+      "presentationCategory": "mt-coast",
+      "tags": [
+        "coast"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-coast-drawn:RED_BEACH_UMBRELLA",
+      "sourceDigest": "d178db00af6eab84f1ffb5f87c6ea28dd82726548f8993fb368f8886de0692b1",
+      "semanticInputDigest": "db483c1717477797d0aef5a4e90aa232b1d745d67a9e755d23abc556c839410e",
+      "presentationCategory": "mt-coast",
+      "tags": [
+        "coast"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-coast-drawn:RED_BUOY",
+      "sourceDigest": "f17713c94e8f204510b4dbbd17cd5d37681f06cbbb666c1e758d841067e3725b",
+      "semanticInputDigest": "1bb4cf41ff17f1c6bfefb79fc6caadd1436996b0b12fca6505c9383b832844b6",
+      "presentationCategory": "mt-coast",
+      "tags": [
+        "coast"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-coast-drawn:RED_DECK_CHAIR",
+      "sourceDigest": "8eb2a8ac7bac0ad7fc12ba293976aae6563f0652cc236bfc91638ae09f7890f6",
+      "semanticInputDigest": "39c370ec5c843384b17d66fe90216fb0f012d2c844a31aa7374c0b66ab176d1f",
+      "presentationCategory": "mt-coast",
+      "tags": [
+        "coast"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-coast-drawn:SANDCASTLE",
+      "sourceDigest": "9ca8f92e35a2e734e88bbac5558b6b1dbe8e8a0d11698a100e2198b9737a5e43",
+      "semanticInputDigest": "b810832aa0120d7e480cab0db6d0ba89ffee66d534384f476acd4c9ee3a899fe",
+      "presentationCategory": "mt-coast",
+      "tags": [
+        "coast"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-coast-drawn:SCALLOP_SHELL",
+      "sourceDigest": "6ed43f2145998f8ded6e62889779686a15a8aa8b750eed4842250c55cf7b56e4",
+      "semanticInputDigest": "0577481f666f4055a1b248748e0046206b6bb22e3ce784f1ac95cf3ba51719ca",
+      "presentationCategory": "mt-coast",
+      "tags": [
+        "coast"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-coast-drawn:SEAGULL_LEFT",
+      "sourceDigest": "68e34450fc64a0603788af3c7e5ab934ccfac316869a44e936b81a991572f06f",
+      "semanticInputDigest": "2cee0f1f41f79dd67196c2fa6c5e430b49d6a037fb6e322df89d8b2c0a4b420a",
+      "presentationCategory": "mt-coast",
+      "tags": [
+        "coast"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-coast-drawn:SEAGULL_ON_POST",
+      "sourceDigest": "312d324c40786dc45be0b33f804680d18584b3b3bef18b82fc539acaac9d00e1",
+      "semanticInputDigest": "00e734539b1c4e4a1c50bd77cd770700bd740d7128b909eff9e0861c0b69726f",
+      "presentationCategory": "mt-coast",
+      "tags": [
+        "coast"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-coast-drawn:SEAGULL_RIGHT",
+      "sourceDigest": "f6358c758d35b69756deecfad0489194e8cc84c842b3b55996148063641a18d0",
+      "semanticInputDigest": "715acf0c338dfa04a79e69fca6d2e865c32d9c53213c178aa0d470880b550099",
+      "presentationCategory": "mt-coast",
+      "tags": [
+        "coast"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-coast-drawn:SEASHELLS",
+      "sourceDigest": "43b44d225e3873f724b42ee3fad5ba86ba45ef23e249dd7cacf6becc348fdff6",
+      "semanticInputDigest": "249695624edfee3f66de5a5d07945de255335529cbb143199f72f496b6c31220",
+      "presentationCategory": "mt-coast",
+      "tags": [
+        "coast"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-coast-drawn:SEAWEED",
+      "sourceDigest": "6bc76c5310c7fc9ecb57d99739e8231a9f7f1d74e09e1325823fb523abc575b6",
+      "semanticInputDigest": "cbacf772b72595fbc2779d9fa538583ca32ed2ede5992ff12691d36531e98e55",
+      "presentationCategory": "mt-coast",
+      "tags": [
+        "coast"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-coast-drawn:SHIPS_ANCHOR",
+      "sourceDigest": "c229f8f5c3c0a68b38d5d487419aa44e9aa37c647624ce00e898695343a775ff",
+      "semanticInputDigest": "b6026933683b45394e433df256f45f8556818408fdcc73309459c176e07ff14f",
+      "presentationCategory": "mt-coast",
+      "tags": [
+        "coast"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-coast-drawn:SHIPS_WHEEL",
+      "sourceDigest": "9696ee75d8d74180b0ef7ad836378d3a9fc86516fe225d79cb55ce1b03009e7c",
+      "semanticInputDigest": "1edb5311341b32344ce2cdbf8d8b7816b4a44988e05520b22df0c2aaee89d3f1",
+      "presentationCategory": "mt-coast",
+      "tags": [
+        "coast"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-coast-drawn:STACK_OF_LOBSTER_TRAPS",
+      "sourceDigest": "1809d68e5422eb7a66f9adbe7e4e215773c868d94aed88a28498c8afbe7c1284",
+      "semanticInputDigest": "0fa731971d434f21a89515a2ef13265a97eb77bf9ddf3f1ce77c6daf9222744b",
+      "presentationCategory": "mt-coast",
+      "tags": [
+        "coast"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-coast-drawn:STARFISH",
+      "sourceDigest": "51058ad82ec092550758e2b4a2408d1734b652de12c46d588e7d9836641f7dbd",
+      "semanticInputDigest": "49d8cc930d34025770a5da87bf3e8a66fb8b51699746b4f55981044bd9b085d1",
+      "presentationCategory": "mt-coast",
+      "tags": [
+        "coast"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-coast-drawn:YELLOW_BEACH_TOWEL",
+      "sourceDigest": "180198bb3222b9308c8d00016f4f8f7b5531ed1953ae6c8c1e8a9ebe1631f388",
+      "semanticInputDigest": "60ce58d54b7fa4e5a036f7325f13ae579ddfb47b93423b297744bc53574822ef",
+      "presentationCategory": "mt-coast",
+      "tags": [
+        "coast"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-coast-drawn:YELLOW_BEACH_UMBRELLA",
+      "sourceDigest": "95c9772d5c852e82aba3cc0ae5af9776ca65a7fb09428e72ac0207239c509ddc",
+      "semanticInputDigest": "725126001a22f1b2d1d72ea57b967ad620eb30d336dd0ab9f5d7d2bdcd7be997",
+      "presentationCategory": "mt-coast",
+      "tags": [
+        "coast"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-coast-drawn:YELLOW_SURFBOARD",
+      "sourceDigest": "31d31c76eb4af32779cd89d7e1c2704acd3cb16dd4586ae57c5a386a1ca450a6",
+      "semanticInputDigest": "9158edbedc0e2e1b890d8efbde6932672734f014612c4649375785b835dc50c3",
+      "presentationCategory": "mt-coast",
+      "tags": [
+        "coast"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-coast-farming:ROWING_BOAT_LEFT",
+      "sourceDigest": "077141f69302be36946d48b421619233b627a3a55ea6d35aa6214b30fc847f2f",
+      "semanticInputDigest": "510a56b36f815c377fddbaa6960b7b59777ac731f11c464f513bb16c8261e92d",
+      "presentationCategory": "mt-coast",
+      "tags": [
+        "coast"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-coast-farming:ROWING_BOAT_ON_WATER_LEFT",
+      "sourceDigest": "392a7950d36f957c3e2c5ea17bd570e35e35d10beb05619596f23de177e415f7",
+      "semanticInputDigest": "9c309d42021114aa2d7a9fc465cf1bf4f13bf6116db40789e4ab51f3704903ea",
+      "presentationCategory": "mt-coast",
+      "tags": [
+        "coast"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-coast-farming:ROWING_BOAT_ON_WATER_RIGHT",
+      "sourceDigest": "3b0b8dcaefbebf727df6560fa462f23916320d5719f8359d57b169e421ad8e6e",
+      "semanticInputDigest": "516e53398b189a32e651c213e3cc8b7dd38bd38789ba451ed528d273a921f3c1",
+      "presentationCategory": "mt-coast",
+      "tags": [
+        "coast"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-coast-farming:ROWING_BOAT_RIGHT",
+      "sourceDigest": "73f07a1818dc45025d9b1c139e366af02219eb3e8ea6a27ea26dce11118f9867",
+      "semanticInputDigest": "9f8cf0eaa802cfb004fd6ffed212bb139e7d23a7f860829241d99f27bcc6c5d4",
+      "presentationCategory": "mt-coast",
+      "tags": [
+        "coast"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-coast-food:FRESH_ANCHOVY",
+      "sourceDigest": "7ec0b88cd6b2ab56113c380979e07e0cbdc0766a3e1cc77f0dc9ab8e8fd9a60b",
+      "semanticInputDigest": "12417269283399d9297dc3ea31265aeed43013fa5cf2059a98058d0b3db5559f",
+      "presentationCategory": "mt-catch",
+      "tags": [
+        "coast"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-coast-food:FRESH_CARP",
+      "sourceDigest": "2b9e19037cb0fd497f03c8184dd982c45d85d4f96cddce2f7c77b2a4c9db1f66",
+      "semanticInputDigest": "2a131c45df5887eb924c9c67018ed1da4b1b08266f60379d9b3b6629d38aa67c",
+      "presentationCategory": "mt-catch",
+      "tags": [
+        "coast"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-coast-food:FRESH_CATFISH",
+      "sourceDigest": "6c2a15ccd06852f03d7a176ad186c67c3b9d9ee83b0994798c4a51c6184219e0",
+      "semanticInputDigest": "3fe9109aa1c6b2293c5e4cd0bf3f13667b2619cbc102c4baa6898dba36fbed5f",
+      "presentationCategory": "mt-catch",
+      "tags": [
+        "coast"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-coast-food:FRESH_COD",
+      "sourceDigest": "11e8c53fdf5e44a865aae3e6e135759dc2a3ba6b43b73144a8acbcdf8a9587c1",
+      "semanticInputDigest": "322912affd6ac02338856a65c7396de4a8dde7e0262aa541a5cbf9fc4f81e472",
+      "presentationCategory": "mt-catch",
+      "tags": [
+        "coast"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-coast-food:FRESH_FLOUNDER",
+      "sourceDigest": "1675933229f0ffe07b2292d496f918507f9476473c7a9125d6e16257237bea9e",
+      "semanticInputDigest": "d5ca1d63eb6d6ae3b857c367555be0a78d8c4677bf6bd85f4d817d9809ea76aa",
+      "presentationCategory": "mt-catch",
+      "tags": [
+        "coast"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-coast-food:FRESH_HADDOCK",
+      "sourceDigest": "a73434ba4a058594fc92ce5b0173af7f29e6858a7d95773a03a1cf8d2531b724",
+      "semanticInputDigest": "3a4258b71846d155a0541e994477efbd8cfeb4114ba393d5585e918f9fbcde44",
+      "presentationCategory": "mt-catch",
+      "tags": [
+        "coast"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-coast-food:FRESH_MUSSELS",
+      "sourceDigest": "806d56d855be417f0a598f70574df7e9c57ff8b30cf7b8b369116306340e654a",
+      "semanticInputDigest": "9f13fce51ccf71006a12403001f9e95d25765e07745b5954eb2e45f214e36fa1",
+      "presentationCategory": "mt-catch",
+      "tags": [
+        "coast"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-coast-food:FRESH_OYSTERS",
+      "sourceDigest": "2bca9b77534e17bffe190df1ea0cb1047aee30c8077032cfb8c73d1933d0b729",
+      "semanticInputDigest": "1c09245245e3e755f73ed2876a38b11b170a92a8f97f390c57d0356521afdba6",
+      "presentationCategory": "mt-catch",
+      "tags": [
+        "coast"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-coast-food:FRESH_PERCH",
+      "sourceDigest": "91500ecf14fb55a4ac0e6bc4c98856982f59368376efaed0734d6c6f3633eb7e",
+      "semanticInputDigest": "4c067a158d2e3b41315d5570201c70e40ffdcb0f2b5553b5e7cdcff28ab62b60",
+      "presentationCategory": "mt-catch",
+      "tags": [
+        "coast"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-coast-food:FRESH_SALMON",
+      "sourceDigest": "9e61d870418de9919ddd75739c4df7add1dcf8041b85e00732ed4cd491a9f0cf",
+      "semanticInputDigest": "c60181743345bddd709399a6768b97385d1a9f614876383db45d8367c6d8d97a",
+      "presentationCategory": "mt-catch",
+      "tags": [
+        "coast"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-coast-food:FRESH_SCALLOPS",
+      "sourceDigest": "f7344e363395d2453e8a86d5e9ff97fc82fd845ce065db7527650c39a2497144",
+      "semanticInputDigest": "92ad6376036f6502af6341f4c709354f7b8b732653d5aa25d868084234e549c9",
+      "presentationCategory": "mt-catch",
+      "tags": [
+        "coast"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-coast-food:FRESH_SQUID",
+      "sourceDigest": "4b44eb5c682c38eef47ad1a6fb32c49791dcfeaac9f690a87529cd4ad3f6a869",
+      "semanticInputDigest": "d1d1eaa098fea04680c6810e846af76ce1f6ca8568018d61a10d277e877c72ac",
+      "presentationCategory": "mt-catch",
+      "tags": [
+        "coast"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-coast-food:FRESH_TILAPIA",
+      "sourceDigest": "d3e5ec945634da73f10c54847ac7a2f877151d976eb61e4165b4975d700f5542",
+      "semanticInputDigest": "cf0421618deea0271a670f08e16e337b77c24daafba9690111fc8292a48ce5bc",
+      "presentationCategory": "mt-catch",
+      "tags": [
+        "coast"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-coast-food:FRESH_TROUT",
+      "sourceDigest": "a3285d3f3097b2b28412ed10fdb3285d87ac9de583315738ce3123b219d66104",
+      "semanticInputDigest": "074346cd0ded5f60b739a84809c3c05efc6f6a567c3e7413ffc6964e3e64acc9",
+      "presentationCategory": "mt-catch",
+      "tags": [
+        "coast"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-coast-food:FRESH_WALLEYE",
+      "sourceDigest": "1d5cda230dea275acac7c9622a9d130848213670f8ef658bbeed15ba474f1f01",
+      "semanticInputDigest": "205113fc4e2303554eb25d183f725c33ffbac691733ae2459c788e3169ed1e5f",
+      "presentationCategory": "mt-catch",
+      "tags": [
+        "coast"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-coast-food:LARGE_GROUPER",
+      "sourceDigest": "2444dc710d80afdd124a68a4db55d3a5884cf2b672838f9bbb94c5918bdc5ca5",
+      "semanticInputDigest": "dc3eefd64bc2d2cdecb8a943f8d55b4da0d591090702c81f7d18819c9eeb8a37",
+      "presentationCategory": "mt-catch",
+      "tags": [
+        "coast"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-coast-food:LARGE_HALIBUT",
+      "sourceDigest": "2383039e3c719b05c7e836d48f4b5bd904792e4c0a0f5bc39dc1732215454efc",
+      "semanticInputDigest": "7db88bbf40dac3eb11e17b206bad13898cf210b04993e2defbe1e1a2edaf290d",
+      "presentationCategory": "mt-catch",
+      "tags": [
+        "coast"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-coast-food:LARGE_PIKE",
+      "sourceDigest": "dfd24f6cb377f69951d836898c1d155588b7812b67df338505b6c665589c7405",
+      "semanticInputDigest": "f5c41dfd0caf90d89e6c8687aa2fc17ffb5c918b0c21f5ed0d2a5de0db7a287f",
+      "presentationCategory": "mt-catch",
+      "tags": [
+        "coast"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-coast-food:LARGE_SWORDFISH",
+      "sourceDigest": "170febd7c852c5b078923a9061a4bf188d0c9ab906dde33f969492b9ded73dc5",
+      "semanticInputDigest": "53d7328415fef70c9fcccf813b7779f74369719419aae502b2e3f56b84d8da49",
+      "presentationCategory": "mt-catch",
+      "tags": [
+        "coast"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-coast-food:LARGE_TUNA",
+      "sourceDigest": "0fb07652f33c1ad5af36cd15c73843b1becc80d342e8c8cdfef352118030d556",
+      "semanticInputDigest": "b19a23ceb610b4b47d5d0029f5af1c3373c93fc8c2781a4688014bb9bcaf942b",
+      "presentationCategory": "mt-catch",
+      "tags": [
+        "coast"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-coast-food:PILE_OF_ANCHOVY",
+      "sourceDigest": "d6d0735ca0d718dfa19e6a29fe84645cf5c74e8010b1e61c4454882ed147a71e",
+      "semanticInputDigest": "182fe1448215580ed97e45e6b4fb5255eb63a5a66a8641693af24281069cd52c",
+      "presentationCategory": "mt-catch",
+      "tags": [
+        "coast"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-coast-food:PILE_OF_BASS",
+      "sourceDigest": "03b5358d8b138854066c125d1473e9faac74df73774c534b41cef9d98974d113",
+      "semanticInputDigest": "3221d251b6c91ea9f305db54287dde0c0c0e14d3279d285f360b22c07e519c91",
+      "presentationCategory": "mt-catch",
+      "tags": [
+        "coast"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-coast-food:PILE_OF_CARP",
+      "sourceDigest": "0540cd3aba1281deba4a2810852e238b48d8783adc9c52b1e3a0011c7fbdd285",
+      "semanticInputDigest": "521785b8ca53cdd2190e3a02baa1e8df5b4a836f1aea5995af03f07cb467dce1",
+      "presentationCategory": "mt-catch",
+      "tags": [
+        "coast"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-coast-food:PILE_OF_CATFISH",
+      "sourceDigest": "f1f06ae08ad54060af16cf10eb625e5a9511882836fe98660df0c23e706b8c1a",
+      "semanticInputDigest": "57cebf5e607c0300b6c58b01edcca2f054588d94c0d6cf6104db5c9ba2af07db",
+      "presentationCategory": "mt-catch",
+      "tags": [
+        "coast"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-coast-food:PILE_OF_COD",
+      "sourceDigest": "732c40b1299308e4818b6328625a91439365e885ec03e85cb75c2df639c4c6d2",
+      "semanticInputDigest": "c0eef8b8ac33ebdd2a4aa5b7e629b917d103d18fe7d80bc416ccb961f641ddbe",
+      "presentationCategory": "mt-catch",
+      "tags": [
+        "coast"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-coast-food:PILE_OF_CRABS",
+      "sourceDigest": "950f3f77f552486b4a196f5eccfd7833d83cb680d8cc2bdbec20f0b98ae601fa",
+      "semanticInputDigest": "c50dbb0a08785cb2b093da90f1c74aec47125d563c58ac8d100d8a209932a289",
+      "presentationCategory": "mt-catch",
+      "tags": [
+        "coast"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-coast-food:PILE_OF_FLOUNDER",
+      "sourceDigest": "6ba4ac5f1a37aac5257aea1e28e679d3502ffef13100ae3efb6f5502c959b5fa",
+      "semanticInputDigest": "b899d933cca97db1259264380123dcbed97faf8d9c8d09d6d1998513c83c6964",
+      "presentationCategory": "mt-catch",
+      "tags": [
+        "coast"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-coast-food:PILE_OF_HADDOCK",
+      "sourceDigest": "1d302bd20a4d8558525831daf89fcc935fd23ae2e363c0434720dd6e78c5371d",
+      "semanticInputDigest": "55f172fc34dca0017d21094305f9761401809811c8504062ecb778e143e1d2a0",
+      "presentationCategory": "mt-catch",
+      "tags": [
+        "coast"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-coast-food:PILE_OF_LOBSTER",
+      "sourceDigest": "9e85c586fd333f0c3030937795dfc8d65abc255638381c49ad369cf36e523186",
+      "semanticInputDigest": "266346a2e6bb41cddd202aa04c21e31a297d2ef19f1e08a93d0f415b9d50df8f",
+      "presentationCategory": "mt-catch",
+      "tags": [
+        "coast"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-coast-food:PILE_OF_MUSSELS",
+      "sourceDigest": "0337a43802aedba9ecbd802113292948e0c0955860133016481996b6781cea65",
+      "semanticInputDigest": "9cc04a037d3aaef24280927211ccd3b15a532446dc967efe6f9f48d7a2116fe1",
+      "presentationCategory": "mt-catch",
+      "tags": [
+        "coast"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-coast-food:PILE_OF_OYSTERS",
+      "sourceDigest": "21e77650e5d758be89524a1a50720ef4c2cb8bf1643a22da985684c12dc2bff9",
+      "semanticInputDigest": "0da492083be014d2d37c6e677eb3b215984e1f8500e686c31bd617a1a22c5244",
+      "presentationCategory": "mt-catch",
+      "tags": [
+        "coast"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-coast-food:PILE_OF_PERCH",
+      "sourceDigest": "14363ba408954975da4cc63ba272d6071857f333e658c71fb1b78b26515c3068",
+      "semanticInputDigest": "33cb6e86e981271d719a6f7081cd6cbdfbceb933e55a00a4f59041e2fb93b0ae",
+      "presentationCategory": "mt-catch",
+      "tags": [
+        "coast"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-coast-food:PILE_OF_SALMON",
+      "sourceDigest": "dbc63c9423648a0676ce098b527e0b328c91903c3af1489c475161c2f2c4d838",
+      "semanticInputDigest": "c413610daa5a018075d2baa5df38c10fdb216fe108b180e18a264496367684b9",
+      "presentationCategory": "mt-catch",
+      "tags": [
+        "coast"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-coast-food:PILE_OF_SCALLOPS",
+      "sourceDigest": "b0fabcab1f80f99b6ce9a2e56d455c0cfff4212848b02fb2b6110bef1c3843b1",
+      "semanticInputDigest": "6a2bc8cb6774f6490a37e2a6b1ff4f02c4625f915df59abf64ac1acb021c1e92",
+      "presentationCategory": "mt-catch",
+      "tags": [
+        "coast"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-coast-food:PILE_OF_SQUID",
+      "sourceDigest": "18e9eea905bd67a75671f1e6d9e3874bb07f6c3266a2d03a98a1a7a93b1c3072",
+      "semanticInputDigest": "7a4c4ba7335b6f58be7b2629ea0c75f43964fd027ec91ddbb4aa61779f75220f",
+      "presentationCategory": "mt-catch",
+      "tags": [
+        "coast"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-coast-food:PILE_OF_TILAPIA",
+      "sourceDigest": "5d1063a0a11c33fd818f7fec302db22907c1632361695330b210abe1ef2941cc",
+      "semanticInputDigest": "f3165e51782c2421c4379655f2dc384e965b1d203ffca0029e913bf78605edf8",
+      "presentationCategory": "mt-catch",
+      "tags": [
+        "coast"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-coast-food:PILE_OF_TROUT",
+      "sourceDigest": "560bf0a85419c2657aaadfd86394499c820e87582e8e1dc3bfea3c80cc3960fa",
+      "semanticInputDigest": "2160c7db9ce004ff1e6f836453fb12ae8da2887a0971ed49f81d876954c14a28",
+      "presentationCategory": "mt-catch",
+      "tags": [
+        "coast"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-coast-food:PILE_OF_WALLEYE",
+      "sourceDigest": "c0643092c5eb4a4dfe464bb0a5cd4dce49c89ae9e79a7106be9c301671bf1ec1",
+      "semanticInputDigest": "0bb03655739cd792f28462f740809dbc21a0ed3e178e1b144cd00a9b6ce6e678",
+      "presentationCategory": "mt-catch",
+      "tags": [
+        "coast"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-coast-fruit-trees:BANANA_PLANT",
+      "sourceDigest": "bf7ffe4d508665d88dc2727eb4ecae05092a389a2d14dee547fde28d75d599a4",
+      "semanticInputDigest": "64fa7160cf63e95462c13f1f3e37dedff71ed732c61bc7ca13da08a0706b9949",
+      "presentationCategory": "mt-coast",
+      "tags": [
+        "coast"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-coast-fruit-trees:COCONUT_PALM",
+      "sourceDigest": "f9070f207d2c80516bf744d48b3b8211edeeee88b12958328f12a655ce782d6d",
+      "semanticInputDigest": "ab7acec953267976d535a19efee28e8c9fb93a47af9af7bd644bef2c5555c885",
+      "presentationCategory": "mt-coast",
+      "tags": [
+        "coast"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-coast-fruit-trees:SMALL_BANANA_PLANT",
+      "sourceDigest": "258a3cc942bd9329da2b1b1a8593023210de9a4659ac45054341e7e151518065",
+      "semanticInputDigest": "5259a34d81474b7f0037dcb29ce058f30f975961bae11b7eba14b2e92cca752f",
+      "presentationCategory": "mt-coast",
+      "tags": [
+        "coast"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-coast-fruit-trees:SMALL_COCONUT_PALM",
+      "sourceDigest": "d766421941ee655354040eb248414d346f64ad07c93d675ab6b6bb2b6d35575f",
+      "semanticInputDigest": "cfb9490de26c9c50f99cb7850c68e8c04f7a01455ddc3185ab09a9e201a08219",
+      "presentationCategory": "mt-coast",
+      "tags": [
+        "coast"
+      ],
+      "ruleId": "game"
+    }
+  ],
+  "assignmentDigest": "55d9e048eddf36559ed411a77a3d7f5d315ef1a83e1b80cbc6eb693a0d73e919"
+}

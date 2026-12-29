@@ -89,6 +89,7 @@ CATEGORY_BASE_TAGS: dict[str, tuple[str, ...]] = {
     "mt-plants": ("ground cover", "plant"),
     "mt-terrain": ("ground detail", "terrain"),
     "mt-ruins": ("debris", "ruin", "scrap"),
+    "mt-food": ("food",),
 }
 
 
@@ -470,6 +471,23 @@ NAME_RULES: tuple[NameRule, ...] = (
 
 
 EXACT_NAME_CATEGORIES: dict[str, tuple[str, tuple[str, ...]]] = {
+    "BASKET_LAUNDRY": ("mt-storage", ("basket", "laundry")),
+    "BOX_CARDBOARD_OPEN": ("mt-storage", ("box", "cardboard", "open")),
+    "HANGING_PANS": ("mt-containers", ("hanging", "kitchen", "pan")),
+    "JARS_COLORED": ("mt-containers", ("jar", "kitchen")),
+    "PLANTER_TREE": ("mt-plants", ("planter", "potted", "tree")),
+    "PLANTER_FERN": ("mt-plants", ("fern", "planter", "potted")),
+    "PLANT_POT_BLUE": ("mt-plants", ("potted",)),
+    "POT_FERN_BLUE_WHITE": ("mt-plants", ("fern", "potted")),
+    "POT_TREE_BLUE_WHITE": ("mt-plants", ("potted", "tree")),
+    "BOUQUET_BLUE": ("mt-plants", ("bouquet", "flower")),
+    "BOUQUET_ORANGE": ("mt-plants", ("bouquet", "flower")),
+    "BOUQUET_PINK": ("mt-plants", ("bouquet", "flower")),
+    "BOUQUET_RED": ("mt-plants", ("bouquet", "flower")),
+    "SOUP_TUREEN": ("mt-containers", ("dish", "tureen")),
+    "WALL_MIRROR_WIDE": ("mt-furniture", ("mirror", "wall")),
+    "WINE_BOTTLE": ("mt-food", ("bottle", "drink", "wine")),
+    "WINE_GLASS": ("mt-food", ("drink", "glass", "wine")),
     "BRASS_SCONCE_LIT": ("mt-fire-light", ("brass", "lit", "sconce", "wall")),
     "BRASS_SCONCE_UNLIT": ("mt-fire-light", ("brass", "sconce", "unlit", "wall")),
     "CANDLESTICK_LIT": ("mt-fire-light", ("candlestick", "lit")),
@@ -611,6 +629,8 @@ ROLE_CATEGORIES: dict[str, tuple[str, int]] = {
     "debris": ("mt-ruins", 260),
     "ruin": ("mt-ruins", 260),
     "salvage": ("mt-ruins", 250),
+    # A bowl of soup is food first, whatever its name has in it.
+    "food": ("mt-food", 320),
 }
 
 
@@ -641,6 +661,7 @@ ROLE_TAGS: dict[str, tuple[str, ...]] = {
     "farm-storage": ("farm", "storage"),
     "firewood": ("firewood",),
     "flower": ("flower",),
+    "food": ("food",),
     "fountain": ("fountain",),
     "fungus-or-vine": ("fungus", "vine"),
     "furnishing": ("furniture",),
@@ -664,6 +685,7 @@ ROLE_TAGS: dict[str, tuple[str, ...]] = {
     "monument": ("monument",),
     "natural-prop": ("natural",),
     "post": ("post",),
+    "produce": ("food", "produce"),
     "road-safety": ("road", "safety"),
     "roof-section": ("roof",),
     "ruin": ("ruins",),
@@ -879,8 +901,8 @@ def validate_categories(document: Any, path: Path) -> tuple[int, list[dict[str, 
     if not isinstance(revision, int) or isinstance(revision, bool) or revision < 1:
         raise TaxonomyError(f"{path}: taxonomyRevision must be a positive integer")
     raw_categories = root.get("categories")
-    if not isinstance(raw_categories, list) or len(raw_categories) != 15:
-        raise TaxonomyError(f"{path}: exactly 15 categories are required")
+    if not isinstance(raw_categories, list) or len(raw_categories) != 16:
+        raise TaxonomyError(f"{path}: exactly 16 categories are required")
     categories: list[dict[str, Any]] = []
     seen: set[str] = set()
     for index, raw in enumerate(raw_categories):

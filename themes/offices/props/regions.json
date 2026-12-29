@@ -1,0 +1,1528 @@
+{
+  "schemaVersion": "authored-prop-regions@1",
+  "categories": [
+    {
+      "id": "mt-office",
+      "label": "Office",
+      "description": "Desks, office chairs, machines, computers and paper."
+    }
+  ],
+  "sources": [
+    {
+      "key": "authored-offices-wood",
+      "title": "Offices: wood and dark things",
+      "path": "themes/offices/assets/lpc-revised-offices/wood.png",
+      "keepFrame": true,
+      "promotion": {
+        "folder": "lpc-revised-offices",
+        "packName": "props-authored-offices-wood",
+        "retone": "oklab",
+        "copyright": "LPC Revised - Eliza Wyatt, Lanea Zimmerman et al. (OGA-BY-3.0; CREDITS.txt ships)",
+        "toneRange": [
+          0.181837724948108,
+          0.7596435981022153
+        ]
+      },
+      "prefabs": {
+        "TALL_BOOKCASE": {
+          "rect": [
+            0,
+            0,
+            32,
+            96
+          ],
+          "class": "prop",
+          "category": "mt-office",
+          "tags": [
+            "offices"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          }
+        },
+        "TALL_BOOKCASE_HALF_EMPTY": {
+          "rect": [
+            32,
+            0,
+            32,
+            96
+          ],
+          "class": "prop",
+          "category": "mt-office",
+          "tags": [
+            "offices"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          }
+        },
+        "TALL_CABINET_WITH_DOORS": {
+          "rect": [
+            64,
+            0,
+            32,
+            96
+          ],
+          "class": "prop",
+          "category": "mt-office",
+          "tags": [
+            "offices"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          }
+        },
+        "TALL_CABINET_WITH_DRAWERS": {
+          "rect": [
+            96,
+            0,
+            32,
+            96
+          ],
+          "class": "prop",
+          "category": "mt-office",
+          "tags": [
+            "offices"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          }
+        },
+        "RECEPTION_DESK_SIDE": {
+          "rect": [
+            128,
+            0,
+            32,
+            96
+          ],
+          "class": "prop",
+          "category": "mt-office",
+          "tags": [
+            "offices"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 2
+          }
+        },
+        "LOW_BOOKCASE": {
+          "rect": [
+            160,
+            0,
+            32,
+            64
+          ],
+          "class": "prop",
+          "category": "mt-office",
+          "tags": [
+            "offices"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          }
+        },
+        "OFFICE_CHAIR_S": {
+          "rect": [
+            192,
+            0,
+            32,
+            64
+          ],
+          "class": "prop",
+          "category": "mt-office",
+          "tags": [
+            "offices"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          },
+          "seat": "down"
+        },
+        "BLACK_OFFICE_DESK": {
+          "rect": [
+            224,
+            0,
+            64,
+            64
+          ],
+          "class": "prop",
+          "category": "mt-office",
+          "tags": [
+            "offices"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 2,
+            "rows": 1
+          }
+        },
+        "BROWN_OFFICE_DESK": {
+          "rect": [
+            288,
+            0,
+            64,
+            64
+          ],
+          "class": "prop",
+          "category": "mt-office",
+          "tags": [
+            "offices"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 2,
+            "rows": 1
+          }
+        },
+        "GRAY_OFFICE_DESK": {
+          "rect": [
+            352,
+            0,
+            64,
+            64
+          ],
+          "class": "prop",
+          "category": "mt-office",
+          "tags": [
+            "offices"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 2,
+            "rows": 1
+          }
+        },
+        "RECEPTION_DESK_S": {
+          "rect": [
+            416,
+            0,
+            96,
+            64
+          ],
+          "class": "prop",
+          "category": "mt-office",
+          "tags": [
+            "offices"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 3,
+            "rows": 1
+          }
+        },
+        "RECEPTION_DESK_N": {
+          "rect": [
+            0,
+            96,
+            96,
+            64
+          ],
+          "class": "prop",
+          "category": "mt-office",
+          "tags": [
+            "offices"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 3,
+            "rows": 1
+          }
+        },
+        "OFFICE_CHAIR_E": {
+          "rect": [
+            96,
+            96,
+            32,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-office",
+          "tags": [
+            "offices"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          },
+          "seat": "right"
+        },
+        "OFFICE_CHAIR_N": {
+          "rect": [
+            128,
+            96,
+            32,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-office",
+          "tags": [
+            "offices"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          },
+          "seat": "up"
+        },
+        "OFFICE_CHAIR_W": {
+          "rect": [
+            160,
+            96,
+            32,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-office",
+          "tags": [
+            "offices"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          },
+          "seat": "left"
+        }
+      }
+    },
+    {
+      "key": "authored-offices-bright",
+      "title": "Offices: other things",
+      "path": "themes/offices/assets/lpc-revised-offices/bright.png",
+      "keepFrame": true,
+      "promotion": {
+        "folder": "lpc-revised-offices",
+        "packName": "props-authored-offices-bright",
+        "retone": "lut",
+        "copyright": "LPC Revised - Eliza Wyatt, Lanea Zimmerman et al. (OGA-BY-3.0; CREDITS.txt ships)"
+      },
+      "prefabs": {
+        "COPY_MACHINE": {
+          "rect": [
+            0,
+            0,
+            64,
+            64
+          ],
+          "class": "prop",
+          "category": "mt-office",
+          "tags": [
+            "offices"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 2,
+            "rows": 1
+          }
+        },
+        "WHITE_OFFICE_DESK": {
+          "rect": [
+            64,
+            0,
+            64,
+            64
+          ],
+          "class": "prop",
+          "category": "mt-office",
+          "tags": [
+            "offices"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 2,
+            "rows": 1
+          }
+        },
+        "TELEVISION_OFF": {
+          "rect": [
+            128,
+            0,
+            64,
+            64
+          ],
+          "class": "wall-mount",
+          "category": "mt-office",
+          "tags": [
+            "offices"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "wall"
+          ],
+          "placementAnchors": [
+            "structure"
+          ],
+          "collision": "none"
+        },
+        "TELEVISION_STATIC": {
+          "rect": [
+            192,
+            0,
+            64,
+            64
+          ],
+          "class": "wall-mount",
+          "category": "mt-office",
+          "tags": [
+            "offices"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "wall"
+          ],
+          "placementAnchors": [
+            "structure"
+          ],
+          "collision": "none"
+        },
+        "TELEVISION_TEST_CARD": {
+          "rect": [
+            256,
+            0,
+            64,
+            64
+          ],
+          "class": "wall-mount",
+          "category": "mt-office",
+          "tags": [
+            "offices"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "wall"
+          ],
+          "placementAnchors": [
+            "structure"
+          ],
+          "collision": "none"
+        },
+        "WATER_COOLER_E": {
+          "rect": [
+            320,
+            0,
+            32,
+            64
+          ],
+          "class": "prop",
+          "category": "mt-office",
+          "tags": [
+            "offices"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          }
+        },
+        "WATER_COOLER_S": {
+          "rect": [
+            352,
+            0,
+            32,
+            64
+          ],
+          "class": "prop",
+          "category": "mt-office",
+          "tags": [
+            "offices"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          }
+        },
+        "WATER_COOLER_W": {
+          "rect": [
+            384,
+            0,
+            32,
+            64
+          ],
+          "class": "prop",
+          "category": "mt-office",
+          "tags": [
+            "offices"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          }
+        },
+        "METAL_DESK_LAMP": {
+          "rect": [
+            416,
+            0,
+            32,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-office",
+          "tags": [
+            "offices"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none"
+        },
+        "DESK_PHOTO": {
+          "rect": [
+            448,
+            0,
+            32,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-office",
+          "tags": [
+            "offices"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none"
+        },
+        "BLACK_LAPTOP_N": {
+          "rect": [
+            480,
+            0,
+            32,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-office",
+          "tags": [
+            "offices"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none"
+        },
+        "BLACK_LAPTOP_S": {
+          "rect": [
+            0,
+            64,
+            32,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-office",
+          "tags": [
+            "offices"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none"
+        },
+        "WHITE_LAPTOP_E": {
+          "rect": [
+            32,
+            64,
+            32,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-office",
+          "tags": [
+            "offices"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none"
+        },
+        "WHITE_LAPTOP_N": {
+          "rect": [
+            64,
+            64,
+            32,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-office",
+          "tags": [
+            "offices"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none"
+        },
+        "WHITE_LAPTOP_S": {
+          "rect": [
+            96,
+            64,
+            32,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-office",
+          "tags": [
+            "offices"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none"
+        },
+        "WHITE_LAPTOP_W": {
+          "rect": [
+            128,
+            64,
+            32,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-office",
+          "tags": [
+            "offices"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none"
+        },
+        "MESSY_PILE_OF_PAPER": {
+          "rect": [
+            160,
+            64,
+            32,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-office",
+          "tags": [
+            "offices"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none"
+        },
+        "TALL_PILE_OF_PAPER": {
+          "rect": [
+            192,
+            64,
+            32,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-office",
+          "tags": [
+            "offices"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none"
+        },
+        "SHEETS_OF_PAPER": {
+          "rect": [
+            224,
+            64,
+            32,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-office",
+          "tags": [
+            "offices"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none"
+        },
+        "BLUE_PHONE": {
+          "rect": [
+            256,
+            64,
+            32,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-office",
+          "tags": [
+            "offices"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none"
+        },
+        "GREEN_PHONE": {
+          "rect": [
+            288,
+            64,
+            32,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-office",
+          "tags": [
+            "offices"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none"
+        },
+        "RED_PHONE": {
+          "rect": [
+            320,
+            64,
+            32,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-office",
+          "tags": [
+            "offices"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none"
+        },
+        "WHITE_PHONE": {
+          "rect": [
+            352,
+            64,
+            32,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-office",
+          "tags": [
+            "offices"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none"
+        },
+        "BLUE_RECYCLING_BIN": {
+          "rect": [
+            384,
+            64,
+            32,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-office",
+          "tags": [
+            "offices"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          }
+        },
+        "GRAY_RECYCLING_BIN": {
+          "rect": [
+            416,
+            64,
+            32,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-office",
+          "tags": [
+            "offices"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          }
+        },
+        "GREEN_RECYCLING_BIN": {
+          "rect": [
+            448,
+            64,
+            32,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-office",
+          "tags": [
+            "offices"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          }
+        },
+        "BLACK_WASTE_BIN": {
+          "rect": [
+            480,
+            64,
+            32,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-office",
+          "tags": [
+            "offices"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          }
+        },
+        "BLUE_WASTE_BIN": {
+          "rect": [
+            0,
+            96,
+            32,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-office",
+          "tags": [
+            "offices"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          }
+        },
+        "CREAM_WASTE_BIN": {
+          "rect": [
+            32,
+            96,
+            32,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-office",
+          "tags": [
+            "offices"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          }
+        }
+      }
+    },
+    {
+      "key": "authored-offices-drawn",
+      "title": "Offices: drawn for Manytowns",
+      "path": "themes/offices/assets/drawn-offices/drawn.png",
+      "keepFrame": true,
+      "promotion": {
+        "folder": "drawn-offices",
+        "packName": "props-authored-offices-drawn",
+        "retone": "lut",
+        "copyright": "Offices, drawn for Manytowns"
+      },
+      "prefabs": {
+        "CREAM_FILING_CABINET": {
+          "rect": [
+            0,
+            0,
+            32,
+            64
+          ],
+          "class": "prop",
+          "category": "mt-office",
+          "tags": [
+            "offices"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          }
+        },
+        "GRAY_FILING_CABINET": {
+          "rect": [
+            32,
+            0,
+            32,
+            64
+          ],
+          "class": "prop",
+          "category": "mt-office",
+          "tags": [
+            "offices"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          }
+        },
+        "GREEN_FILING_CABINET": {
+          "rect": [
+            64,
+            0,
+            32,
+            64
+          ],
+          "class": "prop",
+          "category": "mt-office",
+          "tags": [
+            "offices"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          }
+        },
+        "WHITEBOARD": {
+          "rect": [
+            96,
+            0,
+            64,
+            64
+          ],
+          "class": "wall-mount",
+          "category": "mt-office",
+          "tags": [
+            "offices"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "wall"
+          ],
+          "placementAnchors": [
+            "structure"
+          ],
+          "collision": "none"
+        },
+        "BLACK_COMPUTER": {
+          "rect": [
+            160,
+            0,
+            32,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-office",
+          "tags": [
+            "offices"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none"
+        },
+        "CREAM_COMPUTER": {
+          "rect": [
+            192,
+            0,
+            32,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-office",
+          "tags": [
+            "offices"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none"
+        }
+      }
+    }
+  ]
+}

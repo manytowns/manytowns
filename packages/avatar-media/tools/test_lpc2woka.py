@@ -8,6 +8,7 @@ Run from the repository root:
 import importlib.util
 import hashlib
 import json
+import re
 import sys
 import tempfile
 import unittest
@@ -199,6 +200,15 @@ class HeldWeaponTest(unittest.TestCase):
             self.assertIsNotNone(sheet.getbbox())
             self.assertEqual(len(provenance["sources"]), 2)
             self.assertNotEqual(provenance["electedLicenses"], [])
+
+    def test_the_game_knows_the_same_weapons_and_the_size_of_their_frames(self) -> None:
+        source = (REPO_ROOT / "packages/api/src/chat/rp-moves.ts").read_text()
+        listed = re.search(r"export const HELD = \{(.*?)\}", source, re.S)[1]
+        known = {name: int(size) for name, size in re.findall(r"(\w+): (\d+)", listed)}
+        built = {
+            name: lpc2woka.build_held_with_provenance(name)[0].height // 8 for name in lpc2woka.HELD
+        }
+        self.assertEqual(known, built)
 
 
 class WokaProvenanceTest(unittest.TestCase):

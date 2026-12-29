@@ -1,0 +1,1338 @@
+{
+  "schemaVersion": "asset-manifest@1",
+  "assetType": "world_prop",
+  "collectionName": "World Props",
+  "itemCount": 32,
+  "sourceDigest": "585dcf0f8482e9fdf8bc3a969bb4fa41cdecfd2b7fbede04bd7f377e86e58d10",
+  "items": [
+    {
+      "manifestKey": "mt:authored-shops-bright:BLACK_DRESS_FORM",
+      "prefabName": "BLACK_DRESS_FORM",
+      "namespace": "authored-shops-bright",
+      "displayName": "Black Dress Form",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-shops-bright/BLACK_DRESS_FORM.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/shops/assets/lpc-revised-shops/prefabs-authored-shops-bright.png",
+        "packName": "props-authored-shops-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 3
+      },
+      "geometry": {
+        "x": 0,
+        "y": 2,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 1,
+        "overheadRows": 0,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "aec2748cee68aff9a3a82722b7b28a36dd146e00298ec250e9e7c6f0c6777368"
+    },
+    {
+      "manifestKey": "mt:authored-shops-bright:BLACK_SUIT_FORM",
+      "prefabName": "BLACK_SUIT_FORM",
+      "namespace": "authored-shops-bright",
+      "displayName": "Black Suit Form",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-shops-bright/BLACK_SUIT_FORM.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/shops/assets/lpc-revised-shops/prefabs-authored-shops-bright.png",
+        "packName": "props-authored-shops-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 3
+      },
+      "geometry": {
+        "x": 1,
+        "y": 2,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 1,
+        "overheadRows": 0,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "13b4a12f7c4702bc93f791d126eefb7634dec7a5134392ea1c44ae9c7bea8d13"
+    },
+    {
+      "manifestKey": "mt:authored-shops-bright:BLUE_FABRIC_RACK",
+      "prefabName": "BLUE_FABRIC_RACK",
+      "namespace": "authored-shops-bright",
+      "displayName": "Blue Fabric Rack",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-shops-bright/BLUE_FABRIC_RACK.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/shops/assets/lpc-revised-shops/prefabs-authored-shops-bright.png",
+        "packName": "props-authored-shops-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 3
+      },
+      "geometry": {
+        "x": 0,
+        "y": 0,
+        "width": 2,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 2
+        }
+      },
+      "collisionGrid": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "e3e8e13adba4de95f0444333871820e57f80ee70d9f950d12e82c797bc2c5ae2"
+    },
+    {
+      "manifestKey": "mt:authored-shops-bright:BLUE_VENDING_MACHINE",
+      "prefabName": "BLUE_VENDING_MACHINE",
+      "namespace": "authored-shops-bright",
+      "displayName": "Blue Vending Machine",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-shops-bright/BLUE_VENDING_MACHINE.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/shops/assets/lpc-revised-shops/prefabs-authored-shops-bright.png",
+        "packName": "props-authored-shops-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 3
+      },
+      "geometry": {
+        "x": 12,
+        "y": 0,
+        "width": 1,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "0e1bcd69d1dcf65f75755fe2dce7727476e167f2b7eebc784a7934332e87c6ea"
+    },
+    {
+      "manifestKey": "mt:authored-shops-bright:BRIGHT_FABRIC_ROLLS",
+      "prefabName": "BRIGHT_FABRIC_ROLLS",
+      "namespace": "authored-shops-bright",
+      "displayName": "Bright Fabric Rolls",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-shops-bright/BRIGHT_FABRIC_ROLLS.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/shops/assets/lpc-revised-shops/prefabs-authored-shops-bright.png",
+        "packName": "props-authored-shops-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 3
+      },
+      "geometry": {
+        "x": 2,
+        "y": 2,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 1,
+        "overheadRows": 0,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "e4d61b08347055ebf58ff64001bd85b2e9f9b413eb29f29a6dae097d4fee9d48"
+    },
+    {
+      "manifestKey": "mt:authored-shops-bright:BROWN_VENDING_MACHINE",
+      "prefabName": "BROWN_VENDING_MACHINE",
+      "namespace": "authored-shops-bright",
+      "displayName": "Brown Vending Machine",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-shops-bright/BROWN_VENDING_MACHINE.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/shops/assets/lpc-revised-shops/prefabs-authored-shops-bright.png",
+        "packName": "props-authored-shops-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 3
+      },
+      "geometry": {
+        "x": 13,
+        "y": 0,
+        "width": 1,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "0b08fb44f0531f90766b9a99876405a29db909642c6d4812a83ad8420366e55e"
+    },
+    {
+      "manifestKey": "mt:authored-shops-bright:CREAM_DRESS_FORM",
+      "prefabName": "CREAM_DRESS_FORM",
+      "namespace": "authored-shops-bright",
+      "displayName": "Cream Dress Form",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-shops-bright/CREAM_DRESS_FORM.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/shops/assets/lpc-revised-shops/prefabs-authored-shops-bright.png",
+        "packName": "props-authored-shops-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 3
+      },
+      "geometry": {
+        "x": 3,
+        "y": 2,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 1,
+        "overheadRows": 0,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "a4689cdc1e70dc6f6c75f73ede343bb00df65718bd7874ee826d6056b1bd8561"
+    },
+    {
+      "manifestKey": "mt:authored-shops-bright:CREAM_SUIT_FORM",
+      "prefabName": "CREAM_SUIT_FORM",
+      "namespace": "authored-shops-bright",
+      "displayName": "Cream Suit Form",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-shops-bright/CREAM_SUIT_FORM.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/shops/assets/lpc-revised-shops/prefabs-authored-shops-bright.png",
+        "packName": "props-authored-shops-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 3
+      },
+      "geometry": {
+        "x": 4,
+        "y": 2,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 1,
+        "overheadRows": 0,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "0950939c920496c5ce4d4bc083be84a9f6f673dc0ae358a745cc131dede20bfd"
+    },
+    {
+      "manifestKey": "mt:authored-shops-bright:DARK_FABRIC_ROLLS",
+      "prefabName": "DARK_FABRIC_ROLLS",
+      "namespace": "authored-shops-bright",
+      "displayName": "Dark Fabric Rolls",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-shops-bright/DARK_FABRIC_ROLLS.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/shops/assets/lpc-revised-shops/prefabs-authored-shops-bright.png",
+        "packName": "props-authored-shops-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 3
+      },
+      "geometry": {
+        "x": 5,
+        "y": 2,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 1,
+        "overheadRows": 0,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "aad6ec727348ae3d5eebdd0487f655accaea8ce0a4ddebe23a5e03457c8e827f"
+    },
+    {
+      "manifestKey": "mt:authored-shops-bright:GREEN_FABRIC_RACK",
+      "prefabName": "GREEN_FABRIC_RACK",
+      "namespace": "authored-shops-bright",
+      "displayName": "Green Fabric Rack",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-shops-bright/GREEN_FABRIC_RACK.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/shops/assets/lpc-revised-shops/prefabs-authored-shops-bright.png",
+        "packName": "props-authored-shops-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 3
+      },
+      "geometry": {
+        "x": 2,
+        "y": 0,
+        "width": 2,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 2
+        }
+      },
+      "collisionGrid": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "3d4b7e960a2d04d31e3a337df90e387a8dbab194eea5f6d66560274c9959796d"
+    },
+    {
+      "manifestKey": "mt:authored-shops-bright:ORANGE_FABRIC_RACK",
+      "prefabName": "ORANGE_FABRIC_RACK",
+      "namespace": "authored-shops-bright",
+      "displayName": "Orange Fabric Rack",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-shops-bright/ORANGE_FABRIC_RACK.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/shops/assets/lpc-revised-shops/prefabs-authored-shops-bright.png",
+        "packName": "props-authored-shops-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 3
+      },
+      "geometry": {
+        "x": 4,
+        "y": 0,
+        "width": 2,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 2
+        }
+      },
+      "collisionGrid": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "f093b7dc3376b646d70d1ef2558a91256362e2f550c35eef4c84d83df20452e5"
+    },
+    {
+      "manifestKey": "mt:authored-shops-bright:ROUND_FABRIC_BASKET",
+      "prefabName": "ROUND_FABRIC_BASKET",
+      "namespace": "authored-shops-bright",
+      "displayName": "Round Fabric Basket",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-shops-bright/ROUND_FABRIC_BASKET.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/shops/assets/lpc-revised-shops/prefabs-authored-shops-bright.png",
+        "packName": "props-authored-shops-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 3
+      },
+      "geometry": {
+        "x": 14,
+        "y": 0,
+        "width": 1,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "4c91acdd6b4a78d8e3a3b7b01339dca4baa56489e0bf82c8fc3ace8d4e6d69b3"
+    },
+    {
+      "manifestKey": "mt:authored-shops-bright:SEWING_BASKET",
+      "prefabName": "SEWING_BASKET",
+      "namespace": "authored-shops-bright",
+      "displayName": "Sewing Basket",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-shops-bright/SEWING_BASKET.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/shops/assets/lpc-revised-shops/prefabs-authored-shops-bright.png",
+        "packName": "props-authored-shops-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 3
+      },
+      "geometry": {
+        "x": 6,
+        "y": 2,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "17329226c4decce6cec61aeff7b42c979e8514160fc68eea1b64f2d0ae9f21e4"
+    },
+    {
+      "manifestKey": "mt:authored-shops-bright:SHOPPING_CART_E",
+      "prefabName": "SHOPPING_CART_E",
+      "namespace": "authored-shops-bright",
+      "displayName": "Shopping Cart E",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-shops-bright/SHOPPING_CART_E.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/shops/assets/lpc-revised-shops/prefabs-authored-shops-bright.png",
+        "packName": "props-authored-shops-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 3
+      },
+      "geometry": {
+        "x": 7,
+        "y": 2,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 1,
+        "overheadRows": 0,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "5bc8b65e9eea18d8c0962d6ef38920f4887ee875303f71c92e6439d7e85aa84f"
+    },
+    {
+      "manifestKey": "mt:authored-shops-bright:SHOPPING_CART_W",
+      "prefabName": "SHOPPING_CART_W",
+      "namespace": "authored-shops-bright",
+      "displayName": "Shopping Cart W",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-shops-bright/SHOPPING_CART_W.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/shops/assets/lpc-revised-shops/prefabs-authored-shops-bright.png",
+        "packName": "props-authored-shops-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 3
+      },
+      "geometry": {
+        "x": 8,
+        "y": 2,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 1,
+        "overheadRows": 0,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "c767dbeba969de9aff9e32c2dc99e384f0710b9d553cbfb446529b86463d1beb"
+    },
+    {
+      "manifestKey": "mt:authored-shops-bright:SQUARE_FABRIC_BASKET",
+      "prefabName": "SQUARE_FABRIC_BASKET",
+      "namespace": "authored-shops-bright",
+      "displayName": "Square Fabric Basket",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-shops-bright/SQUARE_FABRIC_BASKET.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/shops/assets/lpc-revised-shops/prefabs-authored-shops-bright.png",
+        "packName": "props-authored-shops-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 3
+      },
+      "geometry": {
+        "x": 15,
+        "y": 0,
+        "width": 1,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "101740f2d7f935e4d0d56908f7279e872368d1436a21db06df1ea76cbd592794"
+    },
+    {
+      "manifestKey": "mt:authored-shops-bright:THREAD_RACK",
+      "prefabName": "THREAD_RACK",
+      "namespace": "authored-shops-bright",
+      "displayName": "Thread Rack",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-shops-bright/THREAD_RACK.png",
+      "class": "wall-mount",
+      "sourceAtlas": {
+        "path": "themes/shops/assets/lpc-revised-shops/prefabs-authored-shops-bright.png",
+        "packName": "props-authored-shops-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 3
+      },
+      "geometry": {
+        "x": 9,
+        "y": 2,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "3249b5ccaf0ba9336ab4e9923740a42076e18f359ebad3f8610f6a5e57bf65c7"
+    },
+    {
+      "manifestKey": "mt:authored-shops-bright:WIDE_BLUE_VENDING_MACHINE",
+      "prefabName": "WIDE_BLUE_VENDING_MACHINE",
+      "namespace": "authored-shops-bright",
+      "displayName": "Wide Blue Vending Machine",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-shops-bright/WIDE_BLUE_VENDING_MACHINE.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/shops/assets/lpc-revised-shops/prefabs-authored-shops-bright.png",
+        "packName": "props-authored-shops-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 3
+      },
+      "geometry": {
+        "x": 6,
+        "y": 0,
+        "width": 2,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 2
+        }
+      },
+      "collisionGrid": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "d8ec5f40c6ae922119fbe94394c669d9cb1ae911c5bb55f8d16e673ab222fc85"
+    },
+    {
+      "manifestKey": "mt:authored-shops-bright:WIDE_BROWN_VENDING_MACHINE",
+      "prefabName": "WIDE_BROWN_VENDING_MACHINE",
+      "namespace": "authored-shops-bright",
+      "displayName": "Wide Brown Vending Machine",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-shops-bright/WIDE_BROWN_VENDING_MACHINE.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/shops/assets/lpc-revised-shops/prefabs-authored-shops-bright.png",
+        "packName": "props-authored-shops-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 3
+      },
+      "geometry": {
+        "x": 8,
+        "y": 0,
+        "width": 2,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 2
+        }
+      },
+      "collisionGrid": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "83106a56318075011261059fe39801fbf05cd8ff3023d73bfdcc50fe80b72a42"
+    },
+    {
+      "manifestKey": "mt:authored-shops-bright:YELLOW_FABRIC_RACK",
+      "prefabName": "YELLOW_FABRIC_RACK",
+      "namespace": "authored-shops-bright",
+      "displayName": "Yellow Fabric Rack",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-shops-bright/YELLOW_FABRIC_RACK.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/shops/assets/lpc-revised-shops/prefabs-authored-shops-bright.png",
+        "packName": "props-authored-shops-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 3
+      },
+      "geometry": {
+        "x": 10,
+        "y": 0,
+        "width": 2,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 2
+        }
+      },
+      "collisionGrid": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "9f615801c532c0e4e0060c4c65d1f99c6494ce0088c7d6078a19f13ef8e98b3c"
+    },
+    {
+      "manifestKey": "mt:authored-shops-drawn:CASH_REGISTER",
+      "prefabName": "CASH_REGISTER",
+      "namespace": "authored-shops-drawn",
+      "displayName": "Cash Register",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-shops-drawn/CASH_REGISTER.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/shops/assets/drawn-shops/prefabs-authored-shops-drawn.png",
+        "packName": "props-authored-shops-drawn",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 1
+      },
+      "geometry": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "project-owned",
+      "licenseShareAlike": false,
+      "sourceDigest": "4f521dfbd92d7a88f6f522010c7b46cc812a3d77100029812618adf25a4b8382"
+    },
+    {
+      "manifestKey": "mt:authored-shops-wood:CLOTH_CUTTING_TABLE",
+      "prefabName": "CLOTH_CUTTING_TABLE",
+      "namespace": "authored-shops-wood",
+      "displayName": "Cloth Cutting Table",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-shops-wood/CLOTH_CUTTING_TABLE.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/shops/assets/lpc-revised-shops/prefabs-authored-shops-wood.png",
+        "packName": "props-authored-shops-wood",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 3
+      },
+      "geometry": {
+        "x": 4,
+        "y": 0,
+        "width": 2,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 2
+        }
+      },
+      "collisionGrid": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "15d2de4b37f0b05518206a9edb927cc059e4f0f9806c951098512cfd1926ef93"
+    },
+    {
+      "manifestKey": "mt:authored-shops-wood:EMPTY_SHOP_SHELF",
+      "prefabName": "EMPTY_SHOP_SHELF",
+      "namespace": "authored-shops-wood",
+      "displayName": "Empty Shop Shelf",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-shops-wood/EMPTY_SHOP_SHELF.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/shops/assets/lpc-revised-shops/prefabs-authored-shops-wood.png",
+        "packName": "props-authored-shops-wood",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 3
+      },
+      "geometry": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 3,
+        "footprintRows": 1,
+        "overheadRows": 2,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "6529144064e66aeb48a3168c46a5766a1d82d3050c8e0185702c99e11bbe81ef"
+    },
+    {
+      "manifestKey": "mt:authored-shops-wood:FABRIC_SHELF",
+      "prefabName": "FABRIC_SHELF",
+      "namespace": "authored-shops-wood",
+      "displayName": "Fabric Shelf",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-shops-wood/FABRIC_SHELF.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/shops/assets/lpc-revised-shops/prefabs-authored-shops-wood.png",
+        "packName": "props-authored-shops-wood",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 3
+      },
+      "geometry": {
+        "x": 14,
+        "y": 0,
+        "width": 2,
+        "height": 1,
+        "footprintRows": 1,
+        "overheadRows": 0,
+        "footprint": {
+          "x": 0,
+          "width": 2
+        }
+      },
+      "collisionGrid": [
+        [
+          1,
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "f498dd9d0da4e2df27c762621399c82ef7384a0051d87f0e2da21680ae212311"
+    },
+    {
+      "manifestKey": "mt:authored-shops-wood:LOW_SHOP_SHELF_A",
+      "prefabName": "LOW_SHOP_SHELF_A",
+      "namespace": "authored-shops-wood",
+      "displayName": "Low Shop Shelf A",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-shops-wood/LOW_SHOP_SHELF_A.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/shops/assets/lpc-revised-shops/prefabs-authored-shops-wood.png",
+        "packName": "props-authored-shops-wood",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 3
+      },
+      "geometry": {
+        "x": 12,
+        "y": 0,
+        "width": 1,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "916ce3233b984b519818b6c5fa044472bba344fd336e23df6303d2a9dc5b6247"
+    },
+    {
+      "manifestKey": "mt:authored-shops-wood:LOW_SHOP_SHELF_B",
+      "prefabName": "LOW_SHOP_SHELF_B",
+      "namespace": "authored-shops-wood",
+      "displayName": "Low Shop Shelf B",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-shops-wood/LOW_SHOP_SHELF_B.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/shops/assets/lpc-revised-shops/prefabs-authored-shops-wood.png",
+        "packName": "props-authored-shops-wood",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 3
+      },
+      "geometry": {
+        "x": 13,
+        "y": 0,
+        "width": 1,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "d68067a3dfb57a888de852df76147f55f04d7feecf00ad9b08f0d2d41715ae33"
+    },
+    {
+      "manifestKey": "mt:authored-shops-wood:SEWING_MACHINE_TABLE",
+      "prefabName": "SEWING_MACHINE_TABLE",
+      "namespace": "authored-shops-wood",
+      "displayName": "Sewing Machine Table",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-shops-wood/SEWING_MACHINE_TABLE.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/shops/assets/lpc-revised-shops/prefabs-authored-shops-wood.png",
+        "packName": "props-authored-shops-wood",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 3
+      },
+      "geometry": {
+        "x": 6,
+        "y": 0,
+        "width": 2,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 2
+        }
+      },
+      "collisionGrid": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "eb9eef083a234a6d9c1a0d850f2a1406faa0de701b8440a7458e27214211b62f"
+    },
+    {
+      "manifestKey": "mt:authored-shops-wood:STANDING_MIRROR_E",
+      "prefabName": "STANDING_MIRROR_E",
+      "namespace": "authored-shops-wood",
+      "displayName": "Standing Mirror E",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-shops-wood/STANDING_MIRROR_E.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/shops/assets/lpc-revised-shops/prefabs-authored-shops-wood.png",
+        "packName": "props-authored-shops-wood",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 3
+      },
+      "geometry": {
+        "x": 8,
+        "y": 0,
+        "width": 2,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 2
+        }
+      },
+      "collisionGrid": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "3c9b31bd0db7d1bbc9a67f4403ce9badf22b19974aa38f10b325b9631623f606"
+    },
+    {
+      "manifestKey": "mt:authored-shops-wood:STANDING_MIRROR_W",
+      "prefabName": "STANDING_MIRROR_W",
+      "namespace": "authored-shops-wood",
+      "displayName": "Standing Mirror W",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-shops-wood/STANDING_MIRROR_W.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/shops/assets/lpc-revised-shops/prefabs-authored-shops-wood.png",
+        "packName": "props-authored-shops-wood",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 3
+      },
+      "geometry": {
+        "x": 10,
+        "y": 0,
+        "width": 2,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 2
+        }
+      },
+      "collisionGrid": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "f6cd151c9c88724d02706ac52b6e0f883675d39813c2d23619163d3b1c36ce1a"
+    },
+    {
+      "manifestKey": "mt:authored-shops-wood:TALL_SHOP_SHELF_A",
+      "prefabName": "TALL_SHOP_SHELF_A",
+      "namespace": "authored-shops-wood",
+      "displayName": "Tall Shop Shelf A",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-shops-wood/TALL_SHOP_SHELF_A.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/shops/assets/lpc-revised-shops/prefabs-authored-shops-wood.png",
+        "packName": "props-authored-shops-wood",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 3
+      },
+      "geometry": {
+        "x": 1,
+        "y": 0,
+        "width": 1,
+        "height": 3,
+        "footprintRows": 1,
+        "overheadRows": 2,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "25e158d8f1b7730c090d04dff041e95d501fa15248b175ed9b15cdc764f0c883"
+    },
+    {
+      "manifestKey": "mt:authored-shops-wood:TALL_SHOP_SHELF_B",
+      "prefabName": "TALL_SHOP_SHELF_B",
+      "namespace": "authored-shops-wood",
+      "displayName": "Tall Shop Shelf B",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-shops-wood/TALL_SHOP_SHELF_B.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/shops/assets/lpc-revised-shops/prefabs-authored-shops-wood.png",
+        "packName": "props-authored-shops-wood",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 3
+      },
+      "geometry": {
+        "x": 2,
+        "y": 0,
+        "width": 1,
+        "height": 3,
+        "footprintRows": 1,
+        "overheadRows": 2,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "1c3d76019eaa76713287371cd86d39d0ad2f102d48a57cc32b050fe3908d34d3"
+    },
+    {
+      "manifestKey": "mt:authored-shops-wood:TALL_SHOP_SHELF_C",
+      "prefabName": "TALL_SHOP_SHELF_C",
+      "namespace": "authored-shops-wood",
+      "displayName": "Tall Shop Shelf C",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-shops-wood/TALL_SHOP_SHELF_C.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/shops/assets/lpc-revised-shops/prefabs-authored-shops-wood.png",
+        "packName": "props-authored-shops-wood",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 3
+      },
+      "geometry": {
+        "x": 3,
+        "y": 0,
+        "width": 1,
+        "height": 3,
+        "footprintRows": 1,
+        "overheadRows": 2,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "33b942d066cb56ada8923756e059108bd841d4cabc90b6a7141992233768bcdc"
+    }
+  ]
+}

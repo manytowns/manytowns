@@ -19,7 +19,7 @@ describe("prop presentation taxonomy consumer", () => {
 
     expect(taxonomy).toMatchObject({
       schemaVersion: "prop-presentation-taxonomy@1",
-      taxonomyRevision: 2,
+      taxonomyRevision: 3,
       manifestSourceDigest: manifest.sourceDigest,
       itemCount: manifest.itemCount,
     });

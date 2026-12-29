@@ -1,0 +1,187 @@
+{
+  "schemaVersion": "game-prop-pieces@1",
+  "lights": {
+    "CHRISTMAS_TREE_LIT_A": {
+      "radius": 3.5,
+      "drop": 0,
+      "kind": "lamp"
+    },
+    "CHRISTMAS_TREE_LIT_B": {
+      "radius": 3.5,
+      "drop": 0,
+      "kind": "lamp"
+    },
+    "MANTEL_GARLAND_LIT_A": {
+      "radius": 2,
+      "drop": 0,
+      "kind": "lamp"
+    },
+    "MANTEL_GARLAND_LIT_B": {
+      "radius": 2,
+      "drop": 0,
+      "kind": "lamp"
+    },
+    "GARLAND_LIT_A": {
+      "radius": 2,
+      "drop": 0,
+      "kind": "lamp"
+    },
+    "GARLAND_LIT_B": {
+      "radius": 2,
+      "drop": 0,
+      "kind": "lamp"
+    },
+    "GARLAND_WITH_GOLD_BOW_LIT_A": {
+      "radius": 2,
+      "drop": 0,
+      "kind": "lamp"
+    },
+    "GARLAND_WITH_GOLD_BOW_LIT_B": {
+      "radius": 2,
+      "drop": 0,
+      "kind": "lamp"
+    },
+    "STRING_LIGHTS_LIT_A": {
+      "radius": 2,
+      "drop": 0,
+      "kind": "lamp"
+    },
+    "STRING_LIGHTS_LIT_B": {
+      "radius": 2,
+      "drop": 0,
+      "kind": "lamp"
+    },
+    "WREATH_LIT_A": {
+      "radius": 2,
+      "drop": 0,
+      "kind": "lamp"
+    },
+    "WREATH_LIT_B": {
+      "radius": 2,
+      "drop": 0,
+      "kind": "lamp"
+    },
+    "BIRTHDAY_CAKE_LIT_A": {
+      "radius": 2.5,
+      "drop": 0,
+      "kind": "fire"
+    },
+    "BIRTHDAY_CAKE_LIT_B": {
+      "radius": 2.5,
+      "drop": 0,
+      "kind": "fire"
+    },
+    "CARVED_PUMPKIN_LIT_A": {
+      "radius": 2.5,
+      "drop": 0,
+      "kind": "fire"
+    },
+    "CARVED_PUMPKIN_LIT_B": {
+      "radius": 2.5,
+      "drop": 0,
+      "kind": "fire"
+    },
+    "KINARA_LIT_A": {
+      "radius": 2.5,
+      "drop": 0,
+      "kind": "fire"
+    },
+    "KINARA_LIT_B": {
+      "radius": 2.5,
+      "drop": 0,
+      "kind": "fire"
+    },
+    "MENORAH_LIT_A": {
+      "radius": 2.5,
+      "drop": 0,
+      "kind": "fire"
+    },
+    "MENORAH_LIT_B": {
+      "radius": 2.5,
+      "drop": 0,
+      "kind": "fire"
+    }
+  },
+  "unlit": {
+    "BIRTHDAY_CAKE_LIT_A": "BIRTHDAY_CAKE_UNLIT",
+    "BIRTHDAY_CAKE_LIT_B": "BIRTHDAY_CAKE_UNLIT",
+    "CARVED_PUMPKIN_LIT_A": "CARVED_PUMPKIN_UNLIT",
+    "CARVED_PUMPKIN_LIT_B": "CARVED_PUMPKIN_UNLIT",
+    "KINARA_LIT_A": "KINARA_UNLIT",
+    "KINARA_LIT_B": "KINARA_UNLIT",
+    "MENORAH_LIT_A": "MENORAH_UNLIT",
+    "MENORAH_LIT_B": "MENORAH_UNLIT"
+  },
+  "flicker": [
+    {
+      "frames": [
+        "CHRISTMAS_TREE_LIT_A",
+        "CHRISTMAS_TREE_LIT_B"
+      ],
+      "duration": 700
+    },
+    {
+      "frames": [
+        "MANTEL_GARLAND_LIT_A",
+        "MANTEL_GARLAND_LIT_B"
+      ],
+      "duration": 700
+    },
+    {
+      "frames": [
+        "GARLAND_LIT_A",
+        "GARLAND_LIT_B"
+      ],
+      "duration": 700
+    },
+    {
+      "frames": [
+        "GARLAND_WITH_GOLD_BOW_LIT_A",
+        "GARLAND_WITH_GOLD_BOW_LIT_B"
+      ],
+      "duration": 700
+    },
+    {
+      "frames": [
+        "STRING_LIGHTS_LIT_A",
+        "STRING_LIGHTS_LIT_B"
+      ],
+      "duration": 700
+    },
+    {
+      "frames": [
+        "WREATH_LIT_A",
+        "WREATH_LIT_B"
+      ],
+      "duration": 700
+    },
+    {
+      "frames": [
+        "BIRTHDAY_CAKE_LIT_A",
+        "BIRTHDAY_CAKE_LIT_B"
+      ],
+      "duration": 220
+    },
+    {
+      "frames": [
+        "CARVED_PUMPKIN_LIT_A",
+        "CARVED_PUMPKIN_LIT_B"
+      ],
+      "duration": 220
+    },
+    {
+      "frames": [
+        "KINARA_LIT_A",
+        "KINARA_LIT_B"
+      ],
+      "duration": 220
+    },
+    {
+      "frames": [
+        "MENORAH_LIT_A",
+        "MENORAH_LIT_B"
+      ],
+      "duration": 220
+    }
+  ]
+}
