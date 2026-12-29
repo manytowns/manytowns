@@ -18,6 +18,7 @@ import { REPO_ROOT } from "@manytowns/wa-maps/src/env.ts";
 import { gameFolder, type GameProps } from "@manytowns/wa-maps/src/game-props.ts";
 import { uploadToMapStorage, type BuildTarget } from "./build-map.ts";
 import {
+  DROPPED_SHEETS_FOLDER,
   ENGINE_SHEETS_FOLDER,
   GAME_SHEETS_FOLDER,
   readSheetsList,
@@ -89,8 +90,9 @@ export async function collectSharedSheets(
 }
 
 /**
- * Puts the finished sheets of a game's props, of its setting's and of the engine's packs it turned on
- * in its site's map storage, from the folders that `game:props` made. Says whether they had to be.
+ * Puts the finished sheets of a game's props, of its setting's, of its host's dropped-art and of the
+ * engine's packs it turned on in its site's map storage, from the folders that `game:props` made.
+ * Says whether they had to be.
  */
 export async function installGameSheets(
   target: BuildTarget,
@@ -98,8 +100,9 @@ export async function installGameSheets(
     game,
     setting,
     themes = [],
+    dropped,
     ...own
-  }: Pick<GameProps, "game" | "setting" | "themes"> &
+  }: Pick<GameProps, "game" | "setting" | "themes" | "dropped"> &
     Partial<Pick<GameProps, "sheets" | "grounds">>,
   fetchImpl: typeof fetch = fetch,
 ): Promise<boolean> {
@@ -111,8 +114,12 @@ export async function installGameSheets(
   const under = setting
     ? await installSheetsOf(target, setting.game, SETTING_SHEETS_FOLDER, fetchImpl)
     : false;
-  // With only the engine's packs, it has no sheets of its own.
-  const isBare = themes.length > 0 && own.sheets?.length === 0 && !own.grounds;
+  if (dropped) {
+    isNew =
+      (await installSheetsOf(target, dropped.game, DROPPED_SHEETS_FOLDER, fetchImpl)) || isNew;
+  }
+  // With only the engine's packs or its host's pictures, it has no sheets of its own.
+  const isBare = own.sheets?.length === 0 && !own.grounds;
   if (isBare) return isNew || under;
   return (await installSheetsOf(target, game, GAME_SHEETS_FOLDER, fetchImpl)) || isNew || under;
 }

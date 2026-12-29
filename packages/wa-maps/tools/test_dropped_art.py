@@ -1,0 +1,184 @@
+#!/usr/bin/env python3
+"""What is made of the pictures in dropped-art. Every picture here is drawn by the test."""
+
+from __future__ import annotations
+
+import json
+import tempfile
+import unittest
+import zipfile
+from pathlib import Path
+
+from PIL import Image, ImageDraw
+
+import cut_sheet as cut
+import dropped_art as dropped
+
+RED, BLUE, GREEN, BLACK = (
+    (190, 60, 50, 255),
+    (60, 80, 190, 255),
+    (70, 150, 70, 255),
+    (20, 20, 20, 255),
+)
+
+
+def things(tile: int = 48) -> Image.Image:
+    """A tall one, a wide one and a coin."""
+    image = Image.new("RGBA", (tile * 8, tile * 4))
+    draw = ImageDraw.Draw(image)
+    draw.rectangle((6, 10, tile - 6, tile * 2 - 1), RED, BLACK)
+    draw.rectangle((tile * 2 + 4, tile, tile * 4 - 4, tile * 2 - 2), BLUE, BLACK)
+    draw.ellipse((tile * 5 + 12, tile + 20, tile * 5 + 30, tile + 38), GREEN, BLACK)
+    return image
+
+
+def block(tile: int = 48) -> Image.Image:
+    """A block of RPG Maker's ground, whose inner corners have whole lines, as some artists draw."""
+    image = Image.new("RGBA", (tile * 2, tile * 3), GREEN)
+    draw = ImageDraw.Draw(image)
+    draw.rectangle((0, tile, tile * 2 - 1, tile * 3 - 1), GREEN, BLACK, 4)
+    draw.rectangle((tile, 0, tile * 2 - 1, tile - 1), GREEN, BLACK, 4)
+    return image
+
+
+class DroppedArt(unittest.TestCase):
+    def setUp(self) -> None:
+        self._temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self._temp.cleanup)
+        self.repo = Path(self._temp.name)
+        self.root = self.repo / "dropped-art"
+        self.root.mkdir()
+
+    def put(self, name: str, image: Image.Image) -> Path:
+        path = self.root / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        image.save(path)
+        return path
+
+    def run_it(self) -> list[str]:
+        say: list[str] = []
+        dropped.unpack(self.root, say)
+        sheets = dropped.read_sheets(self.root, self.repo / "known", say)
+        dropped.make(sheets, self.root, self.repo)
+        return say
+
+    def made(self, name: str) -> dict:
+        return json.loads((self.repo / "games/dropped-art/props" / name).read_text())
+
+    def test_finds_each_thing_and_files_it_under_its_folder(self) -> None:
+        path = self.put("The Mill/Yard 48x48.png", things())
+        self.run_it()
+        sheet = json.loads(path.with_suffix(".json").read_text())
+        self.assertEqual(sheet["tile"], 48)
+        self.assertEqual(
+            [(one["id"], one["at"], one["stands"]) for one in sheet["things"]],
+            [
+                ("YARD_1", [6, 10, 37, 86], "floor"),
+                ("YARD_2", [100, 48, 89, 47], "floor"),
+                ("YARD_3", [252, 68, 19, 19], "small"),
+            ],
+        )
+        regions = self.made("regions.json")
+        self.assertEqual([one["label"] for one in regions["categories"]], ["The Mill"])
+        [source] = regions["sources"]
+        self.assertEqual(list(source["prefabs"]), ["OWN_YARD_1", "OWN_YARD_2", "OWN_YARD_3"])
+        tall, wide, coin = source["prefabs"].values()
+        self.assertEqual(
+            [one["rect"][2:] for one in (tall, wide, coin)], [[32, 64], [64, 32], [32, 32]]
+        )
+        self.assertEqual(wide["collision"], {"x": 0, "width": 2, "rows": 1})
+        self.assertEqual(coin["collision"], "none")
+
+    def test_keeps_what_its_owner_wrote_also_when_the_picture_moves(self) -> None:
+        path = self.put("Mill/Yard.png", things())
+        self.run_it()
+        beside = path.with_suffix(".json")
+        sheet = json.loads(beside.read_text())
+        sheet["things"][0]["name"] = "Millstone"
+        sheet["things"][2]["skip"] = True
+        dropped.write_sheet(beside, sheet)
+        (self.root / "Farm").mkdir()
+        path.rename(self.root / "Farm/Old yard.png")
+        self.assertIn("it was moved, and keeps its names", " ".join(self.run_it()))
+        [source] = self.made("regions.json")["sources"]
+        self.assertEqual(
+            {name: one["label"] for name, one in source["prefabs"].items()},
+            {"OWN_YARD_1": "Millstone", "OWN_YARD_2": "Yard 2"},
+        )
+        self.assertEqual(source["prefabs"]["OWN_YARD_1"]["category"], "mt-own-farm")
+
+    def test_uses_a_picture_once_at_the_size_nearest_a_map(self) -> None:
+        self.put("A/Yard.png", things())
+        self.put("A/Yard large.png", things().resize((1536, 768), Image.Resampling.NEAREST))
+        self.put("B/Copy.png", things())
+        say = " ".join(self.run_it())
+        self.assertIn("at another size", say)
+        self.assertIn("the same picture", say)
+        self.assertEqual(len(self.made("regions.json")["sources"]), 1)
+
+    def test_says_in_words_what_is_wrong(self) -> None:
+        path = self.put("Yard.png", things())
+        self.run_it()
+        beside = path.with_suffix(".json")
+        sheet = json.loads(beside.read_text())
+        for change, why in (
+            ({"at": [0, 0, 9999, 10]}, "on the picture"),
+            ({"stands": "ceiling"}, '"stands" is one of'),
+            ({"id": "YARD_2"}, "YARD_2 is not one"),
+        ):
+            broken = {**sheet, "things": [{**sheet["things"][0], **change}, *sheet["things"][1:]]}
+            dropped.write_sheet(beside, broken)
+            with self.assertRaisesRegex(dropped.DroppedArtError, why):
+                self.run_it()
+
+    def test_unpacks_a_zip_and_takes_nothing_out_of_its_folder(self) -> None:
+        self.put("yard.png", things())
+        with zipfile.ZipFile(self.root / "Pack.zip", "w") as archive:
+            archive.write(self.root / "yard.png", "../escaped.png")
+            archive.write(self.root / "yard.png", "Pack/yard.png")
+            archive.writestr("Pack/run.sh", "echo")
+        (self.root / "yard.png").unlink()
+        self.run_it()
+        self.assertFalse((self.repo / "escaped.png").exists())
+        self.assertFalse((self.root / "escaped.png").exists())
+        self.assertFalse(list(self.root.rglob("*.sh")))
+        self.assertTrue(list((self.root / "Pack").rglob("yard.png")))
+
+    def test_ground_joins_up(self) -> None:
+        sheet = Image.new("RGBA", (48 * 16, 48 * 12))
+        sheet.paste(block(), (96, 0))
+        self.put("Out/Yard_A2.png", sheet)
+        self.run_it()
+        [ground] = self.made("grounds.json")["sheets"]
+        self.assertEqual(ground["shelf"], "Out")
+        [tiles] = [one["tiles"] for one in ground["joining"].values()]
+        self.assertEqual(
+            sorted(one["corners"] for one in tiles), sorted(set(cut.CORNERS) - {"0000"})
+        )
+
+    def test_an_inner_corner_has_only_the_turn_of_the_edge(self) -> None:
+        inner = cut.from_rpg_maker(block(), 48)["1110"]
+        # The ground is missing at the bottom left, so its edge comes from the left and goes down.
+        self.assertEqual(inner.getpixel((10, 22)), BLACK)
+        self.assertEqual(inner.getpixel((26, 40)), BLACK)
+        self.assertEqual(inner.getpixel((25, 22)), BLACK)
+        self.assertEqual(inner.getpixel((40, 22)), GREEN)
+        self.assertEqual(inner.getpixel((26, 8)), GREEN)
+        self.assertEqual(inner.getpixel((10, 40))[3], 0)
+
+    def test_a_folder_says_who_made_it(self) -> None:
+        self.put("Mill/Yard.png", things())
+        about = self.root / "Mill/about.json"
+        about.write_text(json.dumps({"label": "Old mill", "by": "Ada", "license": "CC-BY-4.0"}))
+        self.run_it()
+        [entry] = self.made("catalog.json")["entries"]
+        self.assertEqual((entry["vendor"], entry["electedLicense"]), ("Ada", "CC-BY-4.0"))
+        self.assertFalse(entry["committable"])
+        self.assertEqual(self.made("regions.json")["categories"][0]["label"], "Old mill")
+        about.write_text(json.dumps({"artist": "Ada"}))
+        with self.assertRaisesRegex(dropped.DroppedArtError, "artist"):
+            self.run_it()
+
+
+if __name__ == "__main__":
+    unittest.main()

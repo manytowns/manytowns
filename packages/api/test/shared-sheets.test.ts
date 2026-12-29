@@ -212,6 +212,25 @@ describe("the map pictures every site may have", () => {
     expect((await ask(art("props-authored-offices-wood"))).status).toBe(200);
   });
 
+  it("are joined by those made of the pictures a host dropped in, and need nothing of the game's", async () => {
+    await write(
+      new Map([
+        [
+          "pictures/map-sheets/sheets.json",
+          bytes({ version: "0123456789abcdef", sheets: ["lpcr-terrain"] }),
+        ],
+      ]),
+      join(folder, "maps"),
+    );
+    // One of the engine's packs stands in for it.
+    const dropped = { game: "themes/offices", sheets: [], catalog: [] };
+    const bare = { game: "test-no-props-of-its-own", sheets: [] };
+    expect(await installGameSheets(site, bare, ask)).toBe(false);
+    expect(await installGameSheets(site, { ...bare, dropped }, ask)).toBe(true);
+    const { pathname } = (await releasedArt(site, ask))("props-authored-offices-wood");
+    expect(pathname).toMatch(/^\/pictures\/dropped-sheets-[a-f0-9]{16}\/tilesets\//u);
+  });
+
   it("come to a site that has them again when an update brings others, and those before stay", async () => {
     const from = join(folder, "sheets");
     const bring = async (version: string, sheets: string[]) => {

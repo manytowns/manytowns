@@ -10,6 +10,7 @@
     "intake:lpcr-paneled-house": "tsx tools/extract-lpcr-paneled-house.ts",
     "check:lpcr-paneled-house": "tsx tools/extract-lpcr-paneled-house.ts --check",
     "game:props": "tsx tools/game-props.ts",
+    "dropped-art": "tsx tools/dropped-art.ts",
     "gen:prop-manifest": "tsx tools/generate-prop-asset-manifest.ts",
     "check:prop-manifest": "tsx tools/generate-prop-asset-manifest.ts --check",
     "evidence:v5b-h": "tsx tools/v5b-h-evidence.ts",

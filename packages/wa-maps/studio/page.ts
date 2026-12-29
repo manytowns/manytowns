@@ -116,7 +116,13 @@ import {
   walkConcerns,
 } from "../src/plan/edit.ts";
 import { allPieces, gamePieces, setGamePieces, type GamePieces } from "../src/game-pieces.ts";
-import { gameGrounds, setGameProps, type GameProps } from "../src/game-props.ts";
+import {
+  gameGrounds,
+  gameLabel,
+  groundShelf,
+  setGameProps,
+  type GameProps,
+} from "../src/game-props.ts";
 import { PROP_DISPLAY_NAMES } from "../packs/prop-display-names.ts";
 import { placePiece, standWith } from "../src/plan/fronts.ts";
 import {
@@ -142,9 +148,10 @@ import {
   FENCES,
   MARKINGS,
   overlayArt,
+  laidNames,
   OVERLAYS,
   SIDEWALK,
-  type Overlay,
+  type Laid,
 } from "../src/plan/overlays.ts";
 import { PIECES } from "../src/plan/pieces.ts";
 import { readMapPlan } from "../src/plan/read-plan.ts";
@@ -400,6 +407,8 @@ const spelled = (name: string): string => {
 };
 /** What a thing is called: a name of its own, where the one its maps go by says little. */
 const plain = (name: string): string => {
+  const said = gameLabel(name);
+  if (said) return said;
   const own = PROP_DISPLAY_NAMES[name];
   return own ? own[0]! + own.slice(1).toLowerCase() : spelled(name);
 };
@@ -444,7 +453,7 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
   const camera = { x: 0, y: 0, zoom: 1 };
   const brush = {
     /** What is painted: the ground itself, or what lies over it. */
-    layer: (trial ? "paving" : "ground") as "ground" | "markings" | "picture" | Overlay,
+    layer: (trial ? "paving" : "ground") as "ground" | "markings" | "picture" | Laid,
     ground: "Dirt" as Ground,
     tracks: "Gravel_1",
     paving: "Cobble_1_Grey",
@@ -452,6 +461,9 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
     marking: "dashes-yellow",
     /** One of the game's own pictures of ground. */
     picture: Object.keys(gameGrounds())[0] ?? "",
+    joining: laidNames("joining")[0] ?? "",
+    /** Which of its shelves of ground is open. */
+    shelf: "",
     /** Take the path or the paving up again. */
     lift: false,
     size: 3,
@@ -1640,7 +1652,7 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
   function drawSteps({ start, hasWalked }: Trial): void {
     const stands = ({ x, y }: BuildingRecord) =>
       plan.buildings.some((other) => other.x === x && other.y === y);
-    const isPainted = (["ground", "tracks", "paving"] as const).some(
+    const isPainted = (["ground", "joining", "tracks", "paving"] as const).some(
       (layer) => JSON.stringify(plan[layer]) !== JSON.stringify(start[layer]),
     );
     const step = (text: string, isDone: boolean, go: () => void) => {
@@ -1672,6 +1684,9 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
               { value: "tracks", name: "Road or path" },
               { value: "paving", name: "Paving" },
               { value: "markings", name: "Markings" },
+              ...(laidNames("joining").length && !trial
+                ? [{ value: "joining" as const, name: "Your own" }]
+                : []),
               ...(Object.keys(gameGrounds()).length && !trial
                 ? [{ value: "picture" as const, name: "Picture" }]
                 : []),
@@ -2055,6 +2070,16 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
       y: Math.floor(tile.tileId / pack.columns),
     };
   }
+  /** One tile of ground with its edge all round: many a wall's top is as black as the next. */
+  function patchArt(pack: TilesetPack, set: string): SwatchArt[] {
+    const { tiles } = pack.wangSets.find((candidate) => candidate.name === set)!;
+    return [3, 5, 1, 7].map((only) => {
+      const { tileId } = tiles.find(({ wangId }) =>
+        [1, 3, 5, 7].every((corner) => (wangId[corner] === 1) === (corner === only)),
+      )!;
+      return { sheet: pack.name, x: tileId % pack.columns, y: Math.floor(tileId / pack.columns) };
+    });
+  }
   const floorArt = (name: string): SwatchArt => {
     if (name === BOARDS) return { sheet: PACK_LPCT_FLOORS.pack.name, x: 6, y: 38 };
     const { wangSet, color } = floorMaterial(name);
@@ -2063,7 +2088,14 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
 
   /** A grid of pictures to pick one from. */
   function swatches<T extends string | number>(
-    options: readonly { value: T; name: string; art: SwatchArt; under?: SwatchArt }[],
+    options: readonly {
+      value: T;
+      name: string;
+      art: SwatchArt;
+      under?: SwatchArt;
+      /** Instead of `art`: four tiles, of which the middle shows. */
+      patch?: readonly SwatchArt[];
+    }[],
     value: T,
     change: (value: T) => void,
   ): HTMLElement {
@@ -2073,14 +2105,21 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
       el.setAttribute("aria-label", option.name);
       el.setAttribute("aria-pressed", String(option.value === value));
       const tile = h("canvas", { width: TILE, height: TILE });
-      const layers = [...(option.under ? [option.under] : []), option.art];
+      const { patch } = option;
+      const layers = patch ?? [...(option.under ? [option.under] : []), option.art];
       void Promise.all(layers.map(({ sheet }) => view.sheet(sheet))).then((sheets) => {
         const pitch = TILE + 2 * (config.gutter ?? 0);
         const from = (at: number) => at * pitch + (config.gutter ?? 0);
         const c = tile.getContext("2d")!;
-        layers.forEach(({ x, y }, i) =>
-          c.drawImage(sheets[i]!, from(x), from(y), TILE, TILE, 0, 0, TILE, TILE),
-        );
+        c.imageSmoothingEnabled = false;
+        layers.forEach(({ x, y }, i) => {
+          const at = (step: number) => (patch ? step * TILE - TILE / 2 : 0);
+          if (patch) c.setTransform(0.8, 0, 0, 0.8, TILE * 0.1, TILE * 0.1);
+          c.drawImage(
+            ...([sheets[i]!, from(x), from(y), TILE, TILE] as const),
+            ...([at(i % 2), at(i >> 1), TILE, TILE] as const),
+          );
+        });
       });
       el.append(tile);
       el.addEventListener("click", () => {
@@ -2095,10 +2134,30 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
     return grid;
   }
 
+  /** The game's own ground on one shelf, and the list of shelves when there are several. */
+  function onShelf(names: readonly string[]): { names: readonly string[]; pick: HTMLElement[] } {
+    const shelfOf = (name: string) => groundShelf(name) ?? "This game";
+    const shelves = [...new Set(names.map(shelfOf))];
+    if (shelves.length < 2) return { names, pick: [] };
+    if (!shelves.includes(brush.shelf)) brush.shelf = shelves[0]!;
+    const pick = select(
+      shelves.map((name) => ({ value: name, name })),
+      brush.shelf,
+      (value) => {
+        brush.shelf = value;
+        drawPanel();
+      },
+    );
+    pick.setAttribute("aria-label", "Shelf");
+    return { names: names.filter((name) => shelfOf(name) === brush.shelf), pick: [pick] };
+  }
+
   /** The game's own pictures of ground, to pick one from. */
   function groundPictures(): HTMLElement[] {
     const grid = h("div", { className: "ms-shelf" });
-    for (const [name, art] of Object.entries(gameGrounds())) {
+    const { names, pick } = onShelf(Object.keys(gameGrounds()));
+    for (const name of names) {
+      const art = gameGrounds()[name]!;
       const el = h("button", { type: "button", title: plain(name) }, artCanvas(art, 60));
       el.setAttribute("aria-label", plain(name));
       el.setAttribute("aria-pressed", String(name === brush.picture));
@@ -2110,6 +2169,7 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
     }
     return [
       hint("Click to put it down, or drag to fill an area with it."),
+      ...pick,
       grid,
       hint(
         "It only shows. The ground painted under it says where the water is, and Closed ground where nobody walks.",
@@ -2118,7 +2178,9 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
   }
 
   /** The path or the paving to lay over the ground, or to take up. */
-  function overlayFields(layer: Overlay): HTMLElement[] {
+  function overlayFields(layer: Laid): HTMLElement[] {
+    const { names, pick } =
+      layer === "joining" ? onShelf(laidNames(layer)) : { names: laidNames(layer), pick: [] };
     return [
       choices(
         [
@@ -2134,16 +2196,29 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
       ...(brush.lift
         ? []
         : [
+            ...pick,
             swatches(
-              OVERLAYS[layer].names.map((name) => {
+              names.map((name) => {
                 const { pack, set, color } = overlayArt(layer, name);
-                return { value: name, name: plain(name), art: wangArt(pack, set, color) };
+                return {
+                  value: name,
+                  name: plain(name),
+                  art: wangArt(pack, set, color),
+                  ...(layer === "joining" ? { patch: patchArt(pack, set) } : {}),
+                };
               }),
               brush[layer],
               (name) => (brush[layer] = name),
             ),
             ...(layer === "paving"
               ? [hint("A sidewalk laid against asphalt gets its curb by itself.")]
+              : []),
+            ...(layer === "joining"
+              ? [
+                  hint(
+                    "From your own sheets. It joins up at its edges, and lies under roads and paving. No two kinds touch.",
+                  ),
+                ]
               : []),
           ]),
     ];

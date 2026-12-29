@@ -6,7 +6,7 @@ import type { ProcessedPack } from "../../packs/types.ts";
 import type { LicenseId } from "../../packs/catalog/schema.ts";
 import type { Prefab } from "../builder.ts";
 import { REPO_ROOT } from "../env.ts";
-import { gamePrefabs, gamePropPacks, gameProps } from "../game-props.ts";
+import { gameLabel, gamePrefabs, gamePropPacks, gameProps } from "../game-props.ts";
 import { canonicalJsonSha256, canonicalJsonString } from "../spec/canonical-json.ts";
 
 export const WORLD_PROP_MANIFEST_SCHEMA = "asset-manifest@1" as const;
@@ -603,7 +603,10 @@ function manifestOf(
       manifestKey: `mt:${pack.namespace}:${prefabName}`,
       prefabName,
       namespace: pack.namespace,
-      displayName: PROP_DISPLAY_NAMES[prefabName] ?? humanizePrefabName(prefabName),
+      displayName:
+        gameLabel(prefabName) ??
+        PROP_DISPLAY_NAMES[prefabName] ??
+        humanizePrefabName(prefabName),
       presentationCategory: category,
       tags: [category],
       imagePath: `props/${pack.namespace}/${prefabName}.png`,

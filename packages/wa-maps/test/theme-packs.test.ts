@@ -6,7 +6,7 @@ import { ENGINE_PROPS, PROPS } from "../packs/prop-prefabs.ts";
 import { SHIPPED_PACKS, shippedPacks } from "../packs/shipped.ts";
 import { renderShippedAttribution, shippedCreditFiles } from "../src/attribution.ts";
 import { REPO_ROOT } from "../src/env.ts";
-import { gamePropLayers, type GameProps, THEMES } from "../src/game-props.ts";
+import { gamePropLayers, type GameProps, setGameProps, THEMES } from "../src/game-props.ts";
 import { NO_GAME_ROOMS, useGameRooms } from "../src/game-rooms.ts";
 import { readGameProps } from "../src/read-game-props.ts";
 import { makeGameProps } from "../tools/game-props.ts";
@@ -80,6 +80,20 @@ describe("the engine's packs of props", () => {
       farm.game,
     ]);
     expect(sheets().slice(-2)).toEqual(["props-authored-kiln", "props-authored-barn"]);
+  });
+
+  it("come before what was made of the host's own sheets, which comes before the game's own", () => {
+    const { catalog, sheets: made } = readGameProps(setting.game);
+    const dropped = { game: "dropped-art", catalog, sheets: made };
+    setGameProps({ ...readGameProps(farm.game, { themes: ["offices"] }), dropped });
+    expect(gamePropLayers().map(({ game }) => game)).toEqual([
+      "themes/offices",
+      "dropped-art",
+      farm.game,
+    ]);
+    expect(() => setGameProps({ ...readGameProps(setting.game), dropped })).toThrow(
+      /Rename the one made from dropped-art/u,
+    );
   });
 
   it("go with a setting alone", () => {

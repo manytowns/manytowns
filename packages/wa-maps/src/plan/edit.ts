@@ -23,7 +23,7 @@ import {
   type PlanPoint,
   type PlanRect,
 } from "./map-plan.ts";
-import { BARE, canTouch, MARKINGS, type Overlay } from "./overlays.ts";
+import { BARE, canTouch, MARKINGS, type Laid } from "./overlays.ts";
 import { PIECES } from "./pieces.ts";
 
 export const MAP_SIZE = { min: 20, max: 200 } as const;
@@ -32,6 +32,7 @@ export const MAP_SIZE = { min: 20, max: 200 } as const;
 export const GROUNDS = ["Grass", "Dirt", "Sand", "Shallow Water", "Deep Water"] as const;
 export type Ground = (typeof GROUNDS)[number];
 
+const SPARE_LETTERS = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
 const LETTERS: Readonly<Record<string, string>> = {
   Grass: "g",
   Dirt: "d",
@@ -85,7 +86,7 @@ function rowsOf(names: readonly (readonly string[])[], legend: GroundPlan["legen
     const known = letterOf.get(name);
     if (known) return known;
     const taken = new Set(letterOf.values());
-    const free = [LETTERS[name] ?? "", ..."abcdefghijklmnopqrstuvwxyz"].find(
+    const free = [LETTERS[name] ?? "", ...SPARE_LETTERS].find(
       (l) => l && !taken.has(l),
     )!;
     letterOf.set(name, free);
@@ -194,7 +195,7 @@ function cheapestJoin(
  */
 export function layOverlay(
   plan: MapPlan,
-  kind: Overlay,
+  kind: Laid,
   corners: readonly PlanPoint[],
   name: string,
 ): MapPlan {

@@ -166,6 +166,7 @@ function paintGround(room: RoomBuilder, plan: MapPlan): void {
     corners,
   );
   for (const tile of waterTiles(plan.ground)) room.sealRect(tile.x, tile.y, 1, 1);
+  layJoining(room, plan);
   const paving = pavingWithPads(plan);
   for (const kind of ["tracks", "paving"] as const) {
     const names = kind === "paving" ? paving : plan.tracks && groundNames(plan.tracks);
@@ -183,6 +184,18 @@ function paintGround(room: RoomBuilder, plan: MapPlan): void {
     );
   }
   paintStreet(room, plan, paving);
+}
+
+/** The game's own ground that joins up. No two kinds touch, so one layer is enough for all. */
+function layJoining(room: RoomBuilder, plan: MapPlan): void {
+  const names = plan.joining && groundNames(plan.joining);
+  if (!names) return;
+  for (const name of new Set(names.flat().filter(Boolean))) {
+    const { pack, set } = overlayArt("joining", name);
+    room.useGamePack(pack.name);
+    const corners = names.map((row) => row.map((one) => (one === name ? 1 : 0)));
+    room.paintCornerTerrain(room.layer("joining"), pack.name, set, corners);
+  }
 }
 
 /** Asphalt, sidewalks and what is painted on them. */

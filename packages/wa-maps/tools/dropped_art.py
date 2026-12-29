@@ -1,0 +1,867 @@
+#!/usr/bin/env python3
+"""Turns the pictures in dropped-art/ into props and ground, in games/dropped-art/.
+
+    python3 tools/dropped_art.py
+
+Beside each picture it writes a file with where everything on it is. It writes that file once: from
+then on the file says what is what, and whoever owns the picture may change it. docs/art.md says how
+("Your own sheets"). It is run by tools/dropped-art.ts, which makes the rest.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import io
+import json
+import re
+import shutil
+import sys
+import zipfile
+from concurrent.futures import ProcessPoolExecutor
+from pathlib import Path
+from typing import Any, Callable
+
+from PIL import Image
+
+import author_prop_decisions as author
+import cut_sheet as cut
+import game_props
+
+PKG = Path(__file__).resolve().parents[1]
+GAME = "dropped-art"
+TILE = 32
+COLUMNS = 16
+#: What a sheet of props can hold and stay well under the most a phone shows (MOST_SHEET_TILES).
+MOST_IN_PART = COLUMNS * 60
+MOST_ROWS = 100
+SHEET_SCHEMA = "art-sheet@1"
+STANDS = ("floor", "small", "flat", "wall")
+COLORS = {"fit": "oklab", "lpc": "lut", "keep": "none"}
+MOST_PIXELS = 8192 * 8192
+MOST_UNZIPPED = 1024**3
+KEPT_FROM_ZIP = {".png", ".txt", ".md", ".json"}
+OTHER_PICTURES = {".gif", ".jpg", ".jpeg", ".webp", ".bmp", ".psd", ".aseprite", ".ase"}
+OTHER_ARCHIVES = {".rar", ".7z", ".tar", ".gz"}
+LICENSES = {
+    "CC0-1.0", "CC-BY-3.0", "CC-BY-4.0", "OGA-BY-3.0", "OGA-BY-4.0", "CC-BY-SA-3.0",
+    "CC-BY-SA-4.0", "GPL-2.0", "GPL-3.0", "LGPL-3.0", "project-owned",
+}  # fmt: skip
+ABOUT_FIELDS = {"label", "by", "from", "license", "mayPassOn", "tile", "colors"}
+
+
+class DroppedArtError(ValueError):
+    """Something in dropped-art/ that its owner has to change."""
+
+
+def words(name: str) -> str:
+    """How people would write it: "Old_shelves-48x48" is "Old shelves"."""
+    name = re.sub(r"(?<!\d)(16|24|32|48|64)(?:x\1|px)?(?!\d)", " ", name)
+    name = re.sub(r"[^0-9A-Za-z]+", " ", name).strip()
+    return name[:1].upper() + name[1:] if name else "Art"
+
+
+def slug(name: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-") or "art"
+
+
+def sheet_id(name: str) -> str:
+    parts = re.sub(r"[^A-Z0-9]+", "_", words(name).upper()).strip("_")[:60].strip("_").split("_")
+    # "S1" and "R1C2" are what the engine calls things nobody has named.
+    return "_".join(re.sub(r"^(S\d+|R\d+C\d+)$", r"SET\1", part) for part in parts)
+
+
+# ---- what is in the folder ----
+
+
+def unpack(folder: Path, say: list[str]) -> None:
+    """Every zip into a folder of its own name, once."""
+    for path in sorted(folder.rglob("*")):
+        if path.suffix.lower() in OTHER_ARCHIVES:
+            say.append(f"{path.relative_to(folder)}: unpack it first. Only .zip is unpacked here.")
+        if path.suffix.lower() != ".zip" or path.with_suffix("").exists():
+            continue
+        try:
+            with zipfile.ZipFile(path) as archive:
+                inside = [
+                    item
+                    for item in archive.infolist()
+                    if not item.is_dir()
+                    and Path(item.filename).suffix.lower() in KEPT_FROM_ZIP
+                    and not item.filename.startswith(("__MACOSX/", "/"))
+                    and not any(part.startswith(".") for part in Path(item.filename).parts)
+                    and "\\" not in item.filename
+                ]
+                if sum(item.file_size for item in inside) > MOST_UNZIPPED:
+                    say.append(f"{path.relative_to(folder)}: it is too large to unpack here.")
+                    continue
+                tops = {
+                    Path(item.filename).parts[0]
+                    for item in inside
+                    if len(Path(item.filename).parts) > 1
+                }
+                alone = len(tops) == 1 and all(
+                    len(Path(item.filename).parts) > 1 for item in inside
+                )
+                fresh = path.with_name(f".{path.stem}.unpacking")
+                shutil.rmtree(fresh, ignore_errors=True)
+                for item in inside:
+                    parts = Path(item.filename).parts[1 if alone else 0 :]
+                    target = fresh.joinpath(*parts)
+                    target.parent.mkdir(parents=True, exist_ok=True)
+                    target.write_bytes(archive.read(item))
+                if fresh.exists():
+                    fresh.rename(path.with_suffix(""))
+        except (zipfile.BadZipFile, RuntimeError, NotImplementedError) as error:
+            say.append(f"{path.relative_to(folder)}: it could not be unpacked ({error}).")
+
+
+def read_json(path: Path, root: Path) -> Any:
+    try:
+        return json.loads(path.read_text(encoding="utf-8-sig"))
+    except (json.JSONDecodeError, UnicodeDecodeError) as error:
+        raise DroppedArtError(f"{path.relative_to(root)} could not be read: {error}") from error
+
+
+def about(folder: Path, root: Path) -> dict[str, Any]:
+    """What the about.json of this folder and those above it say, the nearest first."""
+    said: dict[str, Any] = {}
+    while True:
+        path = folder / "about.json"
+        if path.is_file():
+            own = read_json(path, root)
+            where = path.relative_to(root)
+            if not isinstance(own, dict):
+                raise DroppedArtError(f"{where} has to be a list of names with what they are.")
+            unknown = set(own) - ABOUT_FIELDS
+            if unknown:
+                raise DroppedArtError(
+                    f"{where} has {', '.join(sorted(unknown))}, and only "
+                    f"{', '.join(sorted(ABOUT_FIELDS))} can be there."
+                )
+            if folder != root and "label" in own and folder.parent != root:
+                own = {name: value for name, value in own.items() if name != "label"}
+            said = {**own, **said}
+        if folder == root:
+            break
+        folder = folder.parent
+    if said.get("tile") is not None and said["tile"] not in cut.SIZES:
+        raise DroppedArtError(f'"tile" in an about.json is one of {cut.SIZES}, not {said["tile"]}.')
+    if said.get("colors", "fit") not in COLORS:
+        raise DroppedArtError(f'"colors" in an about.json is one of {", ".join(COLORS)}.')
+    return said
+
+
+# ---- the file beside a picture ----
+
+
+def write_sheet(path: Path, sheet: dict[str, Any]) -> None:
+    """One line for each thing, so that a person can find it."""
+    lines = []
+    for name, value in sheet.items():
+        if isinstance(value, list) and value:
+            rows = ",\n".join("    " + json.dumps(row, ensure_ascii=False) for row in value)
+            lines.append(f"  {json.dumps(name)}: [\n{rows}\n  ]")
+        else:
+            lines.append(f"  {json.dumps(name)}: {json.dumps(value, ensure_ascii=False)}")
+    path.write_text("{\n" + ",\n".join(lines) + "\n}\n", encoding="utf-8")
+
+
+def in_tiles(box: cut.Box, tile: int) -> tuple[int, int]:
+    """How many tiles of a map it takes. Up to two pixels too many are squeezed in."""
+    return tuple(max(1, -(-(size * TILE / tile - 2) // TILE).__trunc__()) for size in box[2:])
+
+
+def guess(image: Image.Image, path: Path, said: dict[str, Any]) -> dict[str, Any]:
+    """What seems to be on it."""
+    rpg_maker = cut.rpg_maker_kind(image, path)
+    tile = said.get("tile") or (
+        cut.rpg_maker_tile(image) if rpg_maker else cut.tile_size(image, path.stem)
+    )
+    if tile not in cut.SIZES:
+        rpg_maker, tile = None, cut.tile_size(image, path.stem)
+    joining: list[dict[str, Any]] = []
+    taken: list[cut.Box] = []
+    faces: list[dict[str, Any]] = []
+    if rpg_maker:
+        # A sheet of walls has under each block, which is the top of a wall, two rows of its face.
+        step = 5 if rpg_maker == "walls" else 3
+        for y in range(0, image.height, step * tile):
+            for x in range(0, image.width, 2 * tile):
+                block = image.crop((x, y, x + 2 * tile, y + 3 * tile))
+                taken.append((x, y, 2 * tile, 3 * tile))
+                if block.getchannel("A").getbbox():
+                    joining.append({"block": [x, y]})
+                face = (x, y + 3 * tile, 2 * tile, 2 * tile)
+                if step == 5:
+                    taken.append(face)
+                    if (
+                        image.crop((x, face[1], x + face[2], face[1] + face[3]))
+                        .getchannel("A")
+                        .getbbox()
+                    ):
+                        faces.append({"at": list(face)})
+    else:
+        for tiles in cut.joining_on(image, tile):
+            by_corners: dict[str, list[list[int]]] = {}
+            for (x, y), corners in sorted(tiles.items(), key=lambda at: (at[1], at[0])):
+                by_corners.setdefault(corners, []).append([x, y])
+                taken.append((x, y, tile, tile))
+            joining.append({"tiles": by_corners})
+    things, grounds = [], faces
+    parts = [0]
+    for box in cut.things_on(image, tile, taken):
+        x, y, w, h = box
+        whole = not any(size % tile for size in box)
+        if whole and image.crop((x, y, x + w, y + h)).getchannel("A").getextrema()[0] == 255:
+            grounds.append({"at": list(box)})
+            continue
+        across, down = in_tiles(box, tile)
+        if across > COLUMNS or down > MOST_ROWS:
+            continue
+        if parts[-1] + across * down > MOST_IN_PART:
+            parts.append(0)
+        parts[-1] += across * down
+        scale = TILE / tile
+        small = max(w, h) * scale < 20
+        things.append(
+            {
+                "at": list(box),
+                "stands": "small" if small else "floor",
+                **({"part": len(parts)} if len(parts) > 1 else {}),
+            }
+        )
+
+    return {"tile": tile, "things": things, "grounds": grounds, "joining": joining}
+
+
+def named(found: dict[str, Any], sheet: str, title: str) -> dict[str, Any]:
+    """Each with an id of its own, which maps keep, and a name for people."""
+    alone = sum(len(found[kind]) for kind in ("things", "grounds", "joining")) == 1
+
+    def each(kind: str, word: str, called: str) -> list[dict[str, Any]]:
+        return [
+            {
+                "id": f"{sheet}{word}_{number}",
+                "name": title if alone else f"{title}{called} {number}",
+                **one,
+            }
+            for number, one in enumerate(found[kind], 1)
+        ]
+
+    return {
+        "tile": found["tile"],
+        "things": each("things", "", ""),
+        "grounds": each("grounds", "_GROUND", " ground"),
+        "joining": each("joining", "_JOINING", " joining"),
+    }
+
+
+def is_box(value: Any, size: tuple[int, int]) -> bool:
+    return (
+        isinstance(value, list)
+        and len(value) == 4
+        and all(type(one) is int and one >= 0 for one in value)
+        and min(value[2:]) > 0
+        and value[0] + value[2] <= size[0]
+        and value[1] + value[3] <= size[1]
+    )
+
+
+def check_stretch(
+    name: str, thing: dict[str, Any], tile: int, size: tuple[int, int], fail: Callable[[str], None]
+) -> None:
+    """How far a map maker can drag it out (docs/art.md)."""
+    if any(value % tile for value in thing["at"][2:]):
+        fail(
+            f'{name}: with "stretch" its "at" has to be whole tiles of {tile} pixels, clear edges too.'
+        )
+    ways = thing["stretch"]
+    if not isinstance(ways, dict) or not ways or not set(ways) <= {"across", "down"}:
+        fail(f'{name}: "stretch" has "across", "down" or both.')
+    for way, long in zip(("across", "down"), size):
+        said = ways.get(way)
+        if said is None:
+            continue
+        ends = said.get("ends", [1, 1]) if isinstance(said, dict) else None
+        numbers = [said[limit] for limit in ("min", "max") if limit in said] if ends else []
+        if (
+            not isinstance(ends, list)
+            or len(ends) != 2
+            or not set(said) <= {"ends", "min", "max"}
+            or not all(type(one) is int and one >= 0 for one in [*ends, *numbers])
+            or sum(ends) >= long
+        ):
+            fail(
+                f'{name}: "{way}" has "ends", which are two numbers of tiles with some left between '
+                'them, and maybe "min" and "max".'
+            )
+
+
+def check(sheet: Any, where: str, size: tuple[int, int]) -> None:
+    """Says in words what is wrong with a file somebody changed."""
+
+    def fail(why: str) -> None:
+        raise DroppedArtError(f"{where}: {why}")
+
+    if not isinstance(sheet, dict) or sheet.get("schemaVersion") != SHEET_SCHEMA:
+        fail(f'it has no "schemaVersion": "{SHEET_SCHEMA}". Delete it to have it written again.')
+    if not re.fullmatch(r"[A-Z0-9]+(?:_[A-Z0-9]+)*", str(sheet.get("id"))):
+        fail('"id" is made of capital letters, numbers and "_".')
+    if sheet.get("tile") not in cut.SIZES:
+        fail(f'"tile" is one of {", ".join(map(str, cut.SIZES))}.')
+    if "colors" in sheet and sheet["colors"] not in COLORS:
+        fail(f'"colors" is one of {", ".join(COLORS)}.')
+    tile = sheet["tile"]
+    seen = set()
+    for kind in ("things", "grounds", "joining"):
+        listed = sheet.get(kind, [])
+        if not isinstance(listed, list) or not all(isinstance(one, dict) for one in listed):
+            fail(f'"{kind}" has to be a list.')
+        for one in listed:
+            name = str(one.get("id"))
+            if not re.fullmatch(r"[A-Z0-9]+(?:_[A-Z0-9]+)*", name) or name in seen:
+                fail(f'each has an "id" of its own in capital letters, and {name} is not one.')
+            if game_props.review.SEMANTIC_PLACEHOLDER_RE.search(name):
+                fail(f'{name} can\'t be an "id": "S1" and "R1C1" are taken. Write another.')
+            seen.add(name)
+            if not isinstance(one.get("name", ""), str):
+                fail(f'{name}: its "name" has to be words.')
+            if kind != "joining" and not is_box(one.get("at"), size):
+                fail(f'{name}: "at" is [left, top, width, height] in pixels, on the picture.')
+            if kind == "things":
+                if one.get("stands", "floor") not in STANDS:
+                    fail(f'{name}: "stands" is one of {", ".join(STANDS)}.')
+                across, down = in_tiles(one["at"], tile)
+                if across > COLUMNS or down > MOST_ROWS:
+                    fail(f"{name}: it is wider than {COLUMNS} tiles. Cut it in two.")
+                solid = one.get("solid")
+                if solid is not None and not (
+                    isinstance(solid, list)
+                    and 1 <= len(solid) <= down
+                    and all(
+                        isinstance(row, str) and re.fullmatch(rf"[#.]{{{across}}}", row)
+                        for row in solid
+                    )
+                ):
+                    fail(f'{name}: "solid" is 1 to {down} rows of {across} "#" or ".".')
+                if one.get("stretch") is not None:
+                    check_stretch(name, one, tile, (across, down), fail)
+                if type(one.get("part", 1)) is not int or one.get("part", 1) < 1:
+                    fail(f'{name}: "part" is a number, and nothing you need to change.')
+            if kind == "grounds" and any(value % tile for value in one["at"][2:]):
+                fail(f"{name}: ground is whole tiles of {tile} pixels.")
+            if kind == "grounds" and one["at"][2] > COLUMNS * tile:
+                fail(f"{name}: it is wider than {COLUMNS} tiles. Cut it in two.")
+            if kind == "joining":
+                block, tiles = one.get("block"), one.get("tiles")
+                if block is not None:
+                    if not is_box(
+                        [*block, 2 * tile, 3 * tile] if isinstance(block, list) else None, size
+                    ):
+                        fail(f'{name}: "block" is [left, top] of two by three tiles.')
+                elif not isinstance(tiles, dict) or not cut.NEEDED <= set(tiles) <= set(
+                    cut.CORNERS
+                ):
+                    fail(
+                        f'{name}: "tiles" says for each of {", ".join(sorted(cut.NEEDED))} where it is.'
+                    )
+                elif not all(
+                    isinstance(places, list)
+                    and places
+                    and all(
+                        is_box([*at, tile, tile] if isinstance(at, list) else None, size)
+                        for at in places
+                    )
+                    for places in tiles.values()
+                ):
+                    fail(f'{name}: in "tiles", each place is [left, top] of a tile on the picture.')
+
+
+class Sheet:
+    def __init__(self, path: Path, root: Path, content: bytes):
+        self.path, self.root = path, root
+        self.where = path.relative_to(root)
+        self.beside = path.with_suffix(".json")
+        self.hash = hashlib.sha256(content).hexdigest()
+        with Image.open(io.BytesIO(content)) as image:
+            if image.format != "PNG":
+                raise DroppedArtError(f"{self.where} is called .png, but is no PNG picture.")
+            if image.width * image.height > MOST_PIXELS:
+                raise DroppedArtError(
+                    f"{self.where} is too large: {image.width} by {image.height}."
+                )
+            self.image = cut.clear_background(image)
+        self.small = cut.in_small(self.image)
+        self.about = about(path.parent, root)
+        self.said: dict[str, Any] = {}
+
+    def is_copy_of(self, other: Sheet) -> bool:
+        (w, h), (across, down) = self.image.size, other.image.size
+        return w * down == across * h and cut.same_picture(self.small, other.small)
+
+
+def read_sheets(root: Path, known: Path, say: list[str]) -> list[Sheet]:
+    sheets: list[Sheet] = []
+    first: dict[str, Sheet] = {}
+    for path in sorted(root.rglob("*")):
+        hidden = any(part.startswith((".", "__MACOSX")) for part in path.relative_to(root).parts)
+        if hidden or not path.is_file():
+            continue
+        if path.suffix.lower() in OTHER_PICTURES:
+            say.append(f"{path.relative_to(root)}: save it as .png to use it.")
+        if path.suffix.lower() != ".png":
+            continue
+        try:
+            sheet = Sheet(path, root, path.read_bytes())
+        except (OSError, SyntaxError, Image.DecompressionBombError) as error:
+            raise DroppedArtError(
+                f"{path.relative_to(root)} could not be opened: {error}"
+            ) from error
+        if sheet.hash in first:
+            say.append(
+                f"{sheet.where}: the same picture as {first[sheet.hash].where}, so it is left out."
+            )
+            continue
+        twin = next((one for one in sheets if sheet.is_copy_of(one)), None)
+        if twin and not (sheet.beside.exists() and twin.beside.exists()):
+            # One with a file beside it stays. Of two new ones, the smaller is nearer to the size a
+            # map draws it at.
+            stays, goes = sorted(
+                (sheet, twin), key=lambda one: (not one.beside.exists(), one.image.width)
+            )
+            say.append(f"{goes.where}: {stays.where} at another size, so it is left out.")
+            if goes is sheet:
+                continue
+            sheets.remove(twin)
+        first[sheet.hash] = sheet
+        sheets.append(sheet)
+
+    # A file that was left behind when its picture was moved goes after it.
+    lost: dict[str, Path] = {}
+    pictures = {sheet.beside for sheet in sheets}
+    for path in sorted(root.rglob("*.json")):
+        if path.name == "about.json" or path in pictures:
+            continue
+        found = read_json(path, root)
+        if isinstance(found, dict) and found.get("schemaVersion") == SHEET_SCHEMA:
+            lost[str(found.get("picture"))] = path
+    fresh = []
+    for sheet in sheets:
+        if not sheet.beside.exists() and sheet.hash in lost:
+            lost.pop(sheet.hash).rename(sheet.beside)
+            say.append(f"{sheet.where}: it was moved, and keeps its names.")
+        if sheet.beside.exists():
+            sheet.said = read_json(sheet.beside, root)
+            check(sheet.said, str(sheet.beside.relative_to(root)), sheet.image.size)
+            if sheet.said.get("picture") != sheet.hash:
+                say.append(
+                    f"{sheet.where}: the picture has changed. What was on it keeps its place; delete "
+                    f"{sheet.beside.name} to have it looked at afresh."
+                )
+                sheet.said["picture"] = sheet.hash
+                write_sheet(sheet.beside, sheet.said)
+        else:
+            fresh.append(sheet)
+    for path in lost.values():
+        say.append(f"{path.relative_to(root)}: its picture is gone, and so are its props.")
+
+    ids = {sheet.said["id"]: sheet for sheet in sheets if sheet.said}
+    if len(ids) < sum(bool(sheet.said) for sheet in sheets):
+        raise DroppedArtError('Two files beside pictures have the same "id". Delete the newer one.')
+    # Looking at a picture takes a few seconds, so several are looked at together.
+    asked = [sheet for sheet in fresh if not (known / f"{sheet.hash}.json").is_file()]
+    guesses: dict[Path, dict[str, Any]] = {}
+    if asked:
+        with ProcessPoolExecutor() as pool:
+            found_on = pool.map(guess, *zip(*((one.image, one.path, one.about) for one in asked)))
+            guesses = {one.path: found for one, found in zip(asked, found_on)}
+    for sheet in fresh:
+        described = known / f"{sheet.hash}.json"
+        own = sheet_id(sheet.path.stem)
+        name, more = own, 1
+        if name in ids and sheet.path.parent != root:
+            name = f"{sheet_id(sheet.path.parent.name)}_{own}"
+        while name in ids:
+            more += 1
+            name = f"{own}_{more}X"
+        if described.is_file():
+            found = read_json(described, known)
+            check(found, described.name, sheet.image.size)
+            if found["id"] in ids:
+                raise DroppedArtError(
+                    f'{sheet.where}: the "id" {found["id"]} is taken by another sheet.'
+                )
+            sheet.said = {**found, "picture": sheet.hash}
+        else:
+            sheet.said = {
+                "schemaVersion": SHEET_SCHEMA,
+                "id": name,
+                "picture": sheet.hash,
+                **named(guesses[sheet.path], name, words(sheet.path.stem)),
+            }
+        ids[sheet.said["id"]] = sheet
+        write_sheet(sheet.beside, sheet.said)
+        counts = [
+            (len(sheet.said.get(kind, [])), kind) for kind in ("things", "grounds", "joining")
+        ]
+        parts = {
+            "things": "{} things",
+            "grounds": "{} pieces of ground",
+            "joining": "{} grounds that join up at their edges",
+        }
+        found = ", ".join(parts[kind].format(count) for count, kind in counts if count)
+        say.append(f"{sheet.where}: new, with {found or 'nothing found on it'}.")
+    return sheets
+
+
+# ---- what the engine takes ----
+
+
+def resized(picture: Image.Image, size: tuple[int, int]) -> Image.Image:
+    """Whole pixels, either there or not, as the rest of a map is drawn."""
+    if picture.size == size:
+        return picture
+    if size[0] % picture.width == 0 and size[1] % picture.height == 0:
+        return picture.resize(size, Image.Resampling.NEAREST)
+    small = picture.convert("RGBa").resize(size, Image.Resampling.BOX).convert("RGBA")
+    # What was only half clear before, such as a shadow, stays so.
+    alpha = small.getchannel("A")
+    if set(picture.getchannel("A").getdata()) <= {0, 255}:
+        small.putalpha(alpha.point(lambda value: 255 if value >= 128 else 0))
+    return small
+
+
+def on_tiles(sheet: Sheet, thing: dict[str, Any]) -> Image.Image:
+    """The thing as it stands on whole tiles of a map: in the middle, with its foot at the bottom."""
+    x, y, w, h = thing["at"]
+    tile = sheet.said["tile"]
+    across, down = in_tiles(thing["at"], tile)
+    picture = sheet.image.crop((x, y, x + w, y + h))
+    size = (
+        max(1, min(across * TILE, round(w * TILE / tile))),
+        max(1, min(down * TILE, round(h * TILE / tile))),
+    )
+    picture = resized(picture, size)
+    out = Image.new("RGBA", (across * TILE, down * TILE))
+    top = out.height - size[1]
+    if thing.get("stands") in ("flat", "wall"):
+        top //= 2
+    out.paste(picture, ((out.width - size[0]) // 2, top))
+    return out
+
+
+def standing(thing: dict[str, Any], picture: Image.Image) -> dict[str, Any]:
+    """What of it people bump into."""
+    stands = thing.get("stands", "floor")
+    if thing.get("solid"):
+        return {"solid": thing["solid"]}
+    if stands != "floor":
+        return {"collision": "none"}
+    foot = picture.crop((0, picture.height - TILE // 2, picture.width, picture.height))
+    mask = cut.solid_mask(foot)
+    under = [
+        column
+        for column in range(picture.width // TILE)
+        if sum(mask.crop((column * TILE, 0, (column + 1) * TILE, mask.height)).histogram()[1:]) > 60
+    ]
+    if not under:
+        return {"collision": {"x": 0, "width": picture.width // TILE, "rows": 1}}
+    return {"collision": {"x": under[0], "width": under[-1] - under[0] + 1, "rows": 1}}
+
+
+KINDS = {
+    "floor": ("prop", ["floor", "soil"], ["freestanding"]),
+    "small": ("prop", ["floor", "soil"], ["freestanding"]),
+    "flat": ("ground-decal", ["floor", "soil"], ["decal"]),
+    "wall": ("wall-mount", ["wall"], ["structure"]),
+}
+
+
+def joined_tiles(sheet: Sheet, joining: dict[str, Any]) -> list[tuple[str, Image.Image]]:
+    tile = sheet.said["tile"]
+
+    def at(x: int, y: int, w: int = tile, h: int = tile) -> Image.Image:
+        return sheet.image.crop((x, y, x + w, y + h))
+
+    if "block" in joining:
+        made = cut.from_rpg_maker(at(*joining["block"], 2 * tile, 3 * tile), tile)
+        out = list(made.items())
+    else:
+        out = [
+            (corners, at(*place))
+            for corners, places in joining["tiles"].items()
+            for place in places
+        ]
+    first = {}
+    for corners, picture in out:
+        first.setdefault(corners, picture)
+    # Few artists draw the two where the ground meets at a point: a quarter each of four others.
+    half = tile // 2
+    for corners, of in (
+        ("0101", ("0100", "0100", "0001", "0001")),
+        ("1010", ("1000", "1000", "0010", "0010")),
+    ):
+        if corners in first:
+            continue
+        picture = Image.new("RGBA", (tile, tile))
+        for name, place in zip(of, ((0, 0), (half, 0), (0, half), (half, half))):
+            box = (*place, place[0] + half, place[1] + half)
+            picture.paste(first[name].crop(box), place)
+        out.append((corners, picture))
+    return sorted(
+        ((name, resized(one, (TILE, TILE))) for name, one in out if name != "0000"),
+        key=lambda one: one[0],
+    )
+
+
+def categories(sheets: list[Sheet], root: Path) -> tuple[dict[str, str], list[dict[str, str]]]:
+    """The shelf of the map maker that each top folder is, and those the engine doesn't have."""
+    engine = author.load_json(game_props.DEFINITION)["categories"]
+    known = {
+        slug(name): one["id"]
+        for one in engine
+        for name in (one["label"], one["id"].removeprefix("mt-"))
+    }
+    shelves, own = {}, {}
+    for sheet in sheets:
+        top = sheet.where.parts[0] if len(sheet.where.parts) > 1 else ""
+        if top in shelves:
+            continue
+        if slug(top) in known and top:
+            shelves[top] = known[slug(top)]
+            continue
+        label = about(root / top, root).get("label") if top else None
+        shelf = f"mt-own-{slug(top) if top else 'dropped-art'}"
+        shelves[top] = shelf
+        own[shelf] = {
+            "id": shelf,
+            "label": str(label or (words(top) if top else "Dropped art")),
+            "description": "From the dropped-art folder.",
+        }
+    return shelves, list(own.values())
+
+
+def make(sheets: list[Sheet], root: Path, repo: Path) -> None:
+    target = repo / "games" / GAME
+    props, assets = target / "props", target / "assets"
+    shutil.rmtree(assets, ignore_errors=True)
+    shutil.rmtree(props, ignore_errors=True)
+    props.mkdir(parents=True)
+    if not sheets:
+        return
+    shelves, own = categories(sheets, root)
+    engine = author.load_json(game_props.DEFINITION)["categories"]
+    shelf_names = {one["id"]: one["label"] for one in [*engine, *own]}
+    sources, grounds, entries = [], [], {}
+    for sheet in sheets:
+        said = sheet.said
+        if said.get("skip"):
+            continue
+        folder = (
+            f"own-{slug('-'.join(sheet.where.parts[:-1]))}"
+            if len(sheet.where.parts) > 1
+            else "own-art"
+        )
+        name = said["id"].lower().replace("_", "-")
+        shelf = shelves[sheet.where.parts[0] if len(sheet.where.parts) > 1 else ""]
+        by = str(sheet.about.get("by") or "Unknown")
+        origin = sheet.about.get("from")
+        license_name = str(sheet.about.get("license") or "")
+        elected = license_name if license_name in LICENSES else "custom-no-redistribution"
+        (assets / folder).mkdir(parents=True, exist_ok=True)
+        (assets / folder / "CREDITS.txt").write_text(
+            f"Made by: {by}\nFrom: {origin or 'not said'}\nLicense: {license_name or 'not said'}\n",
+            encoding="utf-8",
+        )
+        entries[folder] = {
+            "folder": folder,
+            "title": words(folder.removeprefix("own-")),
+            "vendor": by,
+            "originUrls": [str(origin or "Not said")],
+            "license": [elected],
+            "electedLicense": elected,
+            "licenseEvidence": "CREDITS.txt",
+            "shippable": True,
+            "committable": False,
+            "camera": "lpc",
+            "categories": ["props"],
+            "wang": "none",
+            "status": "active-lpc",
+            "utilized": True,
+            "authors": [by],
+            "creditsFile": "CREDITS.txt",
+        }
+        colors = COLORS[said.get("colors") or sheet.about.get("colors") or "fit"]
+        rights = f"{by} ({license_name or 'license not said'})"
+        tags = sorted({slug(part) for part in sheet.where.parts[1:-1]})
+        parts: dict[int, list[dict[str, Any]]] = {}
+        for thing in said.get("things", []):
+            if not thing.get("skip"):
+                parts.setdefault(thing.get("part", 1), []).append(thing)
+        for part, things in sorted(parts.items()):
+            key = f"authored-own-{name}" + (f"-part{part}" if part > 1 else "")
+            pictures = {thing["id"]: on_tiles(sheet, thing) for thing in things}
+            pictures = {one: picture for one, picture in pictures.items() if picture.getbbox()}
+            raw = (
+                Image.new(
+                    "RGBA",
+                    (
+                        max(one.width for one in pictures.values()),
+                        sum(one.height for one in pictures.values()),
+                    ),
+                )
+                if pictures
+                else None
+            )
+            if raw is None:
+                continue
+            prefabs, y = {}, 0
+            for thing in things:
+                picture = pictures.get(thing["id"])
+                if picture is None:
+                    continue
+                raw.paste(picture, (0, y))
+                kind, terrain, anchors = KINDS[thing.get("stands", "floor")]
+                prefabs[f"OWN_{thing['id']}"] = {
+                    "rect": [0, y, *picture.size],
+                    "label": thing.get("name") or words(thing["id"].lower()),
+                    "class": kind,
+                    "category": shelf,
+                    "tags": tags,
+                    "semanticRoles": ["settlement-decor"],
+                    "zoneTags": ["exterior", "interior"],
+                    "terrainTags": terrain,
+                    "placementAnchors": anchors,
+                    **standing(thing, picture),
+                    **({"stretch": thing["stretch"]} if thing.get("stretch") else {}),
+                }
+                y += picture.height
+            path = assets / folder / f"{key}.png"
+            raw.save(path)
+            sources.append(
+                {
+                    "key": key,
+                    "title": words(sheet.path.stem),
+                    "path": path.relative_to(repo).as_posix(),
+                    "keepFrame": True,
+                    "promotion": {
+                        "folder": folder,
+                        "packName": f"props-{key}",
+                        "retone": colors,
+                        "copyright": rights,
+                    },
+                    "prefabs": prefabs,
+                }
+            )
+        grounds += ground_sheets(sheet, folder, name, colors, rights, assets, shelf_names[shelf])
+    write = lambda file, content: (props / file).write_bytes(game_props.rendered(content))
+    used = {record["promotion"]["folder"] for record in sources} | {
+        one["image"].split("/")[0] for one in grounds
+    }
+    write("catalog.json", {
+        "schemaVersion": "game-prop-catalog@1",
+        "entries": [entry for folder, entry in sorted(entries.items()) if folder in used],
+    })  # fmt: skip
+    if grounds:
+        write("grounds.json", {"schemaVersion": "game-ground-sheets@1", "sheets": grounds})
+    if not sources:
+        return
+    used_shelves = {one["category"] for record in sources for one in record["prefabs"].values()}
+    write("regions.json", {
+        "schemaVersion": "authored-prop-regions@1",
+        "categories": [one for one in own if one["id"] in used_shelves],
+        "sources": sources,
+    })  # fmt: skip
+    # Whoever put them in the folder has looked at them. Staff still let them in one by one.
+    approvals = game_props.pending(game_props.Files(GAME, repo))
+    write("approvals.json", {
+        "schemaVersion": author.APPROVALS_SCHEMA,
+        "reviews": {GAME: {"reviewedAt": "2000-01-01T00:00:00+00:00"}},
+        "approvals": {name: {**one, "reviewReference": GAME} for name, one in approvals.items()},
+    })  # fmt: skip
+
+
+def ground_sheets(
+    sheet: Sheet, folder: str, name: str, colors: str, rights: str, assets: Path, shelf: str
+) -> list[dict[str, Any]]:
+    """The ground on a picture, on as many sheets as it takes."""
+    tile = sheet.said["tile"]
+    blocks: list[tuple[str, dict[str, Any], Any]] = []
+    for one in sheet.said.get("grounds", []):
+        if not one.get("skip"):
+            x, y, w, h = one["at"]
+            size = (w * TILE // tile, h * TILE // tile)
+            blocks.append(("ground", one, resized(sheet.image.crop((x, y, x + w, y + h)), size)))
+    for one in sheet.said.get("joining", []):
+        if not one.get("skip"):
+            blocks.append(("joining", one, joined_tiles(sheet, one)))
+    out: list[dict[str, Any]] = []
+    placed: list[tuple[Image.Image, int, int]] = []
+    row = 0
+    listed: dict[str, dict[str, Any]] = {"ground": {}, "joining": {}}
+
+    def finish() -> None:
+        nonlocal placed, row, listed
+        if not placed:
+            return
+        number = len(out) + 1
+        key = f"props-ground-own-{name}" + (f"-part{number}" if number > 1 else "")
+        picture = Image.new("RGBA", (COLUMNS * TILE, row * TILE))
+        for one, x, y in placed:
+            picture.paste(one, (x * TILE, y * TILE))
+        picture.save(assets / folder / f"{key}.png")
+        out.append(
+            {
+                "image": f"{folder}/{key}.png",
+                "packName": key,
+                "shelf": shelf,
+                "retone": colors,
+                "copyright": rights,
+                "columns": COLUMNS,
+                "rows": row,
+                "grounds": listed["ground"],
+                **({"joining": listed["joining"]} if listed["joining"] else {}),
+            }
+        )
+        placed, row, listed = [], 0, {"ground": {}, "joining": {}}
+
+    for kind, one, picture in blocks:
+        rows = picture.height // TILE if kind == "ground" else -(-len(picture) // COLUMNS)
+        if row + rows > MOST_ROWS:
+            finish()
+        label = one.get("name") or words(one["id"].lower())
+        if kind == "ground":
+            placed.append((picture, 0, row))
+            place = {"x": 0, "y": row, "w": picture.width // TILE, "h": rows}
+            listed[kind][f"OWN_{one['id']}"] = {**place, "label": label}
+        else:
+            tiles = []
+            for number, (corners, small) in enumerate(picture):
+                x, y = number % COLUMNS, row + number // COLUMNS
+                placed.append((small, x, y))
+                tiles.append({"x": x, "y": y, "corners": corners})
+            listed[kind][f"OWN_{one['id']}"] = {"label": label, "tiles": tiles}
+        row += rows
+    finish()
+    return out
+
+
+def main() -> int:
+    repo = game_props.review.REPO
+    root = repo / GAME
+    say: list[str] = []
+    try:
+        if not root.is_dir():
+            raise DroppedArtError(f"There is no {GAME} folder.")
+        unpack(root, say)
+        sheets = read_sheets(root, PKG / "known-sheets", say)
+        make(sheets, root, repo)
+    except (DroppedArtError, OSError, ValueError) as error:
+        print("\n".join([*say, str(error)]), file=sys.stderr)
+        return 1
+    print("\n".join(say))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

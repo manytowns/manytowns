@@ -1,3 +1,8 @@
+# What people drop in there may not be passed on (dropped-art/README.md).
+/dropped-art/*
+!/dropped-art/README.md
+!/dropped-art/look.html
+
 # Secrets — never commit
 .env
 .env.*

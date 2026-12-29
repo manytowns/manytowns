@@ -3,7 +3,9 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import type { PackCatalogEntry } from "../packs/catalog/schema.ts";
 import { collidesAt } from "../src/gallery/util.ts";
 import {
+  gameLabel,
   gamePropPacks,
+  groundShelf,
   MOST_SHEET_TILES,
   setGameProps,
   type GameProp,
@@ -13,6 +15,7 @@ import { compileMapPlan } from "../src/plan/compile.ts";
 import {
   blankPlan,
   boxOf,
+  layOverlay,
   movePicked,
   paintGround,
   pickAt,
@@ -39,6 +42,7 @@ const wall = (x: number, solid: string[], over: Partial<GameProp> = {}): GamePro
 });
 
 const sheet = { retone: "none", copyright: "Drawn for this test", columns: 16, rows: 8 } as const;
+const ALL_CORNERS = Array.from({ length: 15 }, (_, i) => (i + 1).toString(2).padStart(4, "0"));
 const PROPS: GameProps = {
   game: "mill",
   catalog: [] as PackCatalogEntry[],
@@ -64,6 +68,12 @@ const PROPS: GameProps = {
       grounds: {
         YARD: { x: 0, y: 0, w: 4, h: 3 },
         POND: { x: 8, y: 2, w: 2, h: 2 },
+      },
+      shelf: "The mill's yard",
+      joining: {
+        // A tile for each set of corners in the fifth row, by its number.
+        MUD: { label: "Wet mud", tiles: ALL_CORNERS.map((corners, x) => ({ x, y: 4, corners })) },
+        CLAY: { tiles: ALL_CORNERS.map((corners, x) => ({ x, y: 5, corners })) },
       },
     },
   ],
@@ -150,6 +160,72 @@ describe("a game's pictures of ground", () => {
     expect(readMapPlan(lost)).toEqual({
       error: "The map uses a picture of ground this page does not have.",
     });
+  });
+});
+
+describe("a game's ground that joins up", () => {
+  const laid = (plan: MapPlan) => {
+    const tmj = build(plan);
+    const layer = tmj.layers.find((one) => one.name === "joining");
+    const set = tmj.tilesets.find((one) => one.name === "props-mill-ground")!;
+    return (x: number, y: number) => {
+      const tile = layer && "data" in layer ? layer.data[y * plan.width + x]! : 0;
+      if (!tile) return null;
+      const at = tile - set.firstgid;
+      return [Math.floor(at / 16), ALL_CORNERS[at % 16]];
+    };
+  };
+  const mud = layOverlay(field(), "joining", rectCorners({ x: 5, y: 6, w: 3, h: 2 }), "MUD");
+
+  it("has an edge all round, and an inner corner where it turns", () => {
+    const at = laid(mud);
+    expect([at(4, 5), at(5, 5), at(8, 5)]).toEqual([
+      [4, "0010"],
+      [4, "0011"],
+      [4, "0001"],
+    ]);
+    expect([at(4, 6), at(5, 6), at(8, 8)]).toEqual([
+      [4, "0110"],
+      [4, "1111"],
+      [4, "1000"],
+    ]);
+    expect(at(3, 6)).toBeNull();
+    const turned = layOverlay(mud, "joining", rectCorners({ x: 7, y: 8, w: 1, h: 3 }), "MUD");
+    expect(laid(turned)(6, 8)).toEqual([4, "1110"]);
+  });
+
+  it("lies between the painted ground and the roads, each kind by itself", () => {
+    const both = layOverlay(mud, "joining", rectCorners({ x: 15, y: 6, w: 3, h: 2 }), "CLAY");
+    expect(laid(both)(15, 6)).toEqual([5, "1111"]);
+    expect(laid(both)(5, 6)).toEqual([4, "1111"]);
+    const track = layOverlay(both, "tracks", rectCorners({ x: 5, y: 6, w: 3, h: 2 }), "Gravel_1");
+    const names = build(track).layers.map(({ name }) => name);
+    expect(names.indexOf("ground")).toBeLessThan(names.indexOf("joining"));
+    expect(names.indexOf("joining")).toBeLessThan(names.indexOf("paths"));
+  });
+
+  it("is saved, and refused where the game doesn't have it", () => {
+    expect(readMapPlan(JSON.parse(JSON.stringify(mud)))).toEqual({ plan: mud });
+    const lost = { ...mud, joining: { ...mud.joining!, legend: { ...mud.joining!.legend } } };
+    for (const letter of Object.keys(lost.joining.legend)) {
+      if (lost.joining.legend[letter] === "MUD") lost.joining.legend[letter] = "constructor";
+    }
+    expect(readMapPlan(lost)).toHaveProperty("error");
+  });
+
+  it("has the name and the shelf its maker gave it", () => {
+    expect(gameLabel("MUD")).toBe("Wet mud");
+    expect(gameLabel("CLAY")).toBeUndefined();
+    expect(groundShelf("MUD")).toBe("The mill's yard");
+    expect(groundShelf("YARD")).toBe("The mill's yard");
+  });
+
+  it("is refused without a tile for every corner", () => {
+    const [ground] = PROPS.grounds!;
+    const joining = { MUD: { tiles: ground!.joining!.MUD!.tiles.slice(1) } };
+    expect(() => setGameProps({ ...PROPS, grounds: [{ ...ground!, joining }] })).toThrow(
+      "MUD has no tile for the corners 0001.",
+    );
   });
 });
 

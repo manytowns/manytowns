@@ -144,6 +144,9 @@ def make_sheets(files: Files) -> dict[Path, bytes]:
             seat = seat_of(name, record["prefabs"][name])
             if seat is not None:
                 prefab = {**prefab, "seat": seat}
+            for field in ("label", "stretch"):
+                if field in record["prefabs"][name]:
+                    prefab = {**prefab, field: record["prefabs"][name][field]}
             prefabs[name] = prefab
         tone = record["promotion"].get("toneRange")
         listed.append(

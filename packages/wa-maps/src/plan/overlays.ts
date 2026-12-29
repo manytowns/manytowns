@@ -6,11 +6,14 @@ import {
   PACK_LPCT_TERRAINS,
 } from "../../packs/lpc-imported.ts";
 import { PACK_CITY_STREETS } from "../../packs/city-streets.ts";
+import { gameJoining } from "../game-props.ts";
 import type { TilesetPack } from "../pack.ts";
 
 /** Both sheets draw each of these with an edge of its own, over any ground. */
 export const OVERLAY_SET = "Terrains (legacy)";
 export type Overlay = "tracks" | "paving";
+/** What lies on the ground by its corners: those two, and the game's own ground that joins up. */
+export type Laid = Overlay | "joining";
 
 /** An overlay's letter where there is none of it. */
 export const BARE = ".";
@@ -55,11 +58,20 @@ export const OVERLAYS: Readonly<
 
 export const isOfStreet = (name: string): boolean => name === SIDEWALK || ASPHALTS.includes(name);
 
+/** What there is of it to lay. */
+export const laidNames = (kind: Laid): readonly string[] =>
+  kind === "joining" ? Object.keys(gameJoining()) : OVERLAYS[kind].names;
+
 /** Where an overlay's name is drawn: a sheet, a set on it and the set's own colour for the name. */
 export function overlayArt(
-  overlay: Overlay,
+  overlay: Laid,
   name: string,
 ): { pack: TilesetPack; set: string; color: number } {
+  if (overlay === "joining") {
+    const pack = gameJoining()[name];
+    if (!pack) throw new Error(`unknown ground ${JSON.stringify(name)}`);
+    return { pack, set: name, color: 1 };
+  }
   const { pack, names } = OVERLAYS[overlay];
   if (!names.includes(name)) throw new Error(`unknown ${overlay} ${JSON.stringify(name)}`);
   if (isOfStreet(name)) return { pack: PACK_CITY_STREETS.pack, set: name, color: 1 };

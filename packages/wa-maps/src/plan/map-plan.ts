@@ -19,6 +19,9 @@ export interface MapPlan {
   width: number;
   height: number;
   ground: GroundPlan;
+  /** Ground of the game's own that joins up at its edges, over the painted ground and the pictures
+   * of ground, and under the two after this. A corner without it is a ".". */
+  joining?: GroundPlan;
   /** Trodden earth over the ground, and paving over that (overlays.ts). A corner
    * with neither is a ".". */
   tracks?: GroundPlan;

@@ -19,7 +19,7 @@ import {
   type PlanWay,
   type RoomPlan,
 } from "./map-plan.ts";
-import { BARE, FENCES, MARKINGS, OVERLAYS, type Overlay } from "./overlays.ts";
+import { BARE, FENCES, laidNames, MARKINGS, OVERLAYS, type Laid } from "./overlays.ts";
 import { PIECES } from "./pieces.ts";
 import { AREA_SOUNDS, withZoneNames } from "./zones.ts";
 
@@ -324,8 +324,8 @@ function read(from: Json, withRooms: (plan: Omit<MapPlan, "rooms">) => MapPlan):
     if (rows.length !== height + 1) fail("The ground does not fit the map.");
     return { legend, rows };
   };
-  const overlay = (kind: Overlay) =>
-    from[kind] === undefined ? {} : { [kind]: corners(from[kind], OVERLAYS[kind].names, BARE) };
+  const overlay = (kind: Laid) =>
+    from[kind] === undefined ? {} : { [kind]: corners(from[kind], laidNames(kind), BARE) };
 
   const wall = object(from["wall"], "The wall could not be read.");
   const plan = {
@@ -338,6 +338,7 @@ function read(from: Json, withRooms: (plan: Omit<MapPlan, "rooms">) => MapPlan):
     width,
     height,
     ground: corners(from["ground"], GROUNDS),
+    ...overlay("joining"),
     ...overlay("tracks"),
     ...overlay("paving"),
     ...(from["markings"] === undefined

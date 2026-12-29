@@ -47,6 +47,7 @@ export const groundPictureLayer = (height: number): string => `${GROUND_PICTURES
 const BELOW_ORDER = [
   "ground",
   GROUND_PICTURES,
+  "joining", // the game's own ground that joins up at its edges
   "water", // water bodies sit above base terrain, below paths (bridges cross over)
   "roads", // light asphalt, under the dark one on "paths"
   "paths",
@@ -150,6 +151,11 @@ export class RoomBuilderCore {
     if (!own) throw new Error(`Pack "${packName}" is not registered`);
     this.registerPack(own.pack);
     return find()!;
+  }
+
+  /** Puts a sheet the game brings on this map, for drawing from it by its sets. */
+  useGamePack(packName: string): void {
+    this.packEntry(packName);
   }
 
   /** Global GID for a pack-local tile id. */
