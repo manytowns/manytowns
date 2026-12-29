@@ -425,10 +425,8 @@
         );
       /** Never one that was used before: maps would show the new thing where the old one was. */
       const freshId = () => `${open.sheet.id}_${lastNumber() + 1}`;
-      const tilesOf = ({ at }) =>
-        at
-          .slice(2)
-          .reduce((n, size) => n * Math.max(1, Math.ceil((size * 32) / open.sheet.tile / 32)), 1);
+      const tilesOf = ({ at, tile = open.sheet.tile }) =>
+        at.slice(2).reduce((n, size) => n * Math.max(1, Math.ceil(size / tile)), 1);
       /** Things come on sheets of at most 960 tiles, and one stays on the sheet it is on. */
       function partFor(thing) {
         const { things } = open.sheet;
@@ -764,6 +762,36 @@
         kind.onchange = () => kind.value && setKind(ids, kind.value);
         kind.style.width = "100%";
         parts.push(make("label", {}, "What it is", kind));
+        if (chosen.every((one) => open.sheet.things.includes(one))) {
+          const own = open.sheet.tile;
+          const size = make("select", {});
+          const sizes = new Set(chosen.map((one) => one.tile ?? own));
+          if (sizes.size > 1)
+            size.append(make("option", { value: "", textContent: "Different ones" }));
+          size.append(
+            ...[64, 48, 32, 24, 16].map((tile) =>
+              make("option", {
+                value: tile,
+                textContent:
+                  tile === own ? "As the others" : `${Number((own / tile).toFixed(2))} times that`,
+              }),
+            ),
+          );
+          size.value = sizes.size > 1 ? "" : [...sizes][0];
+          size.onchange = () =>
+            size.value &&
+            change(() => {
+              for (const id of ids) {
+                const one = find(id);
+                if (Number(size.value) === own) delete one.tile;
+                else one.tile = Number(size.value);
+                // Its rows of solid tiles were for the size it had.
+                delete one.solid;
+              }
+            });
+          size.style.width = "100%";
+          parts.push(make("label", {}, "How large", size));
+        }
         if (chosen.length > 1 && !joins) {
           parts.push(
             make("button", { textContent: "Make one thing of these", onclick: () => makeOne(ids) }),
