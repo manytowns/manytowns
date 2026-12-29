@@ -57,6 +57,10 @@ export function mindBusy(everyMs = EVERY_MS) {
       const here = rooms.get(map);
       if (here) void look(map, here);
     },
+    /** Once more, for a browser that didn't know of all of them. */
+    tell(map: Room, player: { emit(what: string, value: unknown): void }): void {
+      player.emit("busy", rooms.get(map)?.busy ?? {});
+    },
     join(
       map: Room,
       address: string,

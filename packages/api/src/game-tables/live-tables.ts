@@ -34,7 +34,9 @@ import type { WhisperEscrowService } from "../chat/whisper-escrow.ts";
 import type { ApiConfig } from "../config.ts";
 import type { GameParts } from "../game/game.ts";
 import { getCatalog } from "../lpc-catalog.ts";
+import { unseenBy } from "../unseen-people.ts";
 import { characterAvatarUrl, readyMadeFaces } from "../woka.ts";
+import { mapStorageRoomUrl } from "../world-registry.ts";
 import { armWrestling } from "./arm-wrestling.ts";
 import { backgammon } from "./backgammon.ts";
 import { boardGame } from "./board-game.ts";
@@ -508,12 +510,18 @@ export function createLiveTables(
     watching.set(tableId, there);
   }
 
-  function watchersOf(tableId: string): string[] {
+  /** Without whoever the game hides from the one who asks. */
+  async function watchersOf(tableId: string, playerId: string, roomPath: string) {
     const there = watching.get(tableId);
     if (!there) return [];
     for (const [id, { at }] of there) if (now().getTime() - at > WATCHES_MS) there.delete(id);
     if (there.size === 0) watching.delete(tableId);
-    return [...there.values()].map(({ name }) => name);
+    if (![...there.keys()].some((id) => id !== playerId)) {
+      return [...there.values()].map(({ name }) => name);
+    }
+    const roomUrl = new URL(mapStorageRoomUrl(roomPath), config.playUrl).href;
+    const hidden = await unseenBy(roomUrl, playerId);
+    return [...there].flatMap(([id, { name }]) => (hidden.has(id) ? [] : [name]));
   }
 
   const hasChips = (game: string): boolean => TABLE_GAMES[game]?.chips ?? false;
@@ -582,7 +590,7 @@ export function createLiveTables(
         deck: setup.deck,
         view: game.view(table.state, me),
         slip: slipOf(table, seats, paysItself),
-        watching: watchersOf(table.id),
+        watching: await watchersOf(table.id, player.id, place.roomPath),
         secret: await readPair(table, player, me),
         match: decided
           ? { ...decided, wins: 1, people: [], canSit: true }

@@ -108,6 +108,14 @@ What changed for people who play or run a game, newest first.
   back wall is in sight. Drag the thing and it moves as far as your thumb, or move it a little with four arrows. Drag
   the map to look around. The view goes back with "Done", or when you walk. The stick and a game's small pages step aside
   meanwhile. On a computer, the arrow keys and Enter work too, and the mouse drags the map. A game has to do nothing.
+- **A game's server can see where people stand**: everybody in a room, their place and which way they face, and whether
+  two of them could see each other. See "Where people stand" in `docs/a-game.md`.
+- **A game's server can turn, seat and hold a player**, and no page or reload gets round a hold. The player can always
+  break free, and it ends by itself. A game that holds people with `WA.controls.disablePlayerControls()` can keep that or
+  use `figures.hold`.
+- **A game's server can hide a player from others.** Whoever can't see them is sent nothing about them and can't hear
+  them. They see themself half through, with "Unseen" over their name. Staff always see everybody, and somebody hidden
+  can still be reported and muted. It ends by itself. See "Hiding somebody" in `docs/a-game.md`.
 
 ### Changed
 

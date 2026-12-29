@@ -425,8 +425,8 @@ hold.remove();
 ```
 
 Until then only that page's own messages show, and Space does nothing else, whatever their `turn` is. It also ends
-when the page closes or the player leaves the room. Nobody else can end it. A player somebody is dragging can still get
-loose.
+when the page closes or the player leaves the room. Nobody else can end it. A player somebody is dragging, or your
+game holds, can still get loose.
 
 ### Looking around
 
@@ -455,6 +455,78 @@ behind the page and hide the map.
 
 Whoever comes in through `POST /walk-ons` can be pressed, and has the rows your pages add, but not Report, Follow
 and Block voice. Your pages get the `uuid` your server sent.
+
+### Where people stand
+
+Your server can ask who is in a room, and where. `engine.figures`, which `open` gets, has the answers from the
+game server at that moment, so ask when you need them and keep nothing:
+
+```ts
+open({ figures, sessionOf, app }) {
+  app.get("/chat/bell", async (request, reply) => {
+    const session = await sessionOf(request);
+    if (!session) return reply.code(401).send();
+    const people = await figures.in(session.roomUrl);
+    const me = people.find(({ playerId }) => playerId === session.player.id);
+    // ...
+  });
+}
+```
+
+- `figures.in(roomUrl)` lists everybody, NPCs too: `playerId`, `characterId`, `name`, `x` and `y`, which way each
+  one `faces`, `isSitting`, `heldUntil` and `isUnseen`. A place is the middle of a figure, as
+  `WA.player.getPosition()` counts it. Somebody on a chair faces the way the chair does.
+- `figures.canSee(roomUrl, one, other)` says whether two people standing there could see each other: no wall and no
+  shut door between them, with the room as it is now. Tables, fences and trees don't count. How far it is, how dark,
+  and who looks which way is up to your game.
+
+All of these throw when the game server doesn't answer.
+
+### Turning, seating and holding somebody
+
+```ts
+await figures.turn(roomUrl, playerId, "left");
+await figures.sit(roomUrl, playerId); // and stand
+await figures.hold(roomUrl, playerId, { forMs: 10_000, says: "The rope holds you." }); // and letGo
+```
+
+Each answers `false` when that player isn't in the room, or can't: somebody on a chair can't be turned, and a figure
+without a picture of it can't sit. `sit` takes the nearest free chair within reach, or else the ground.
+
+A player can always undo it. They turn and get up by walking. While you hold them, a button says "Press SPACE or touch
+here to break free" under your words, and after they do, `hold` answers `false` for five seconds. To see whether they
+are still held, look at `heldUntil`. A hold lasts a minute at most and ends by itself, or when they leave by a door.
+Until then no step, no script and no fresh page moves them, though they can look around with the arrow keys. Only
+somebody who drags them, once they are down, does.
+
+`WA.controls.disablePlayerControls()` is still there for a page that needs the keys. It asks the browser, so don't
+rely on it for what your rules decide.
+
+### Hiding somebody
+
+```ts
+await figures.hide(roomUrl, playerId, { from: [another], forMs: 60_000 });
+await figures.hide(roomUrl, playerId, { seenBy: friends, forMs: 60_000 }); // from everybody else
+await figures.show(roomUrl, playerId);
+```
+
+Whoever can't see them isn't sent anything about them: no figure, no footsteps, no name, no word that they came or
+left. They are left out of the lists of who is here, and can't be whispered to or handed anything. With `seenBy`,
+that goes for people who come in later too. NPCs don't notice somebody hidden from anyone.
+
+- The hidden player sees themself half through, with "Unseen" over their name, and is told that not everybody sees
+  them. So do the people who may still see them.
+- **Staff always see everybody**, and somebody hidden can be reported and muted by name.
+- **Their voice is hidden with them.** Whoever can't see them can't hear them, because a voice comes from a place and has
+  a name on it. Without a voice server, a call goes both ways, so the hidden player doesn't hear those people either.
+- What they write in the chat has their name on it. End the hiding there if your rules say so.
+- It lasts an hour at most, and ends when they leave the room by a door. After a lost connection they have 15 seconds
+  to come back unseen.
+- It is kept in the game server's memory: a restart ends it, and so does it end a hold.
+
+Things that are not hidden: a chair they sit on is taken, a door they open opens, and whatever your own pages and
+events say about them. With a voice server, a browser somebody has tampered with could still listen to everybody who
+is connected to the room's voice, as before, without a name or a place.
 
 ## Services, settings and sign-in of its own
 

@@ -12,6 +12,7 @@ import { settleWithHouse } from "../src/game-tables/settling.ts";
 import { drawTables, matchWinner } from "../src/game-tables/tournaments.ts";
 import { signRoomToken } from "../src/room-token.ts";
 import { moderationRoomUrl } from "../src/routes/chat.ts";
+import { setUnseenBy } from "../src/unseen-people.ts";
 import { createReadyCharacter } from "./support/api-fixtures.ts";
 import {
   app,
@@ -324,6 +325,17 @@ describe("round a game at a table", () => {
     await move(bo, { do: "sit" });
     await look(cy);
     expect((await look(ada)).table!.watching).toEqual(["Cy"]);
+    // A game hides Cy from Ada, not from Bo.
+    setUnseenBy(
+      async (_room, playerId) => new Set(playerId === ada.id ? [cy.id] : []),
+      () => {},
+    );
+    expect((await look(ada)).table!.watching).toEqual([]);
+    expect((await look(bo)).table!.watching).toEqual(["Cy"]);
+    setUnseenBy(
+      async () => new Set(),
+      () => {},
+    );
     const peek = async (who: Person) =>
       (await ask<{ says: string }>(who, `/peek.json?area=${AREA}`)).body.says;
     expect(await peek(cy)).toBe("watch Ada and Bo at Four in a row");

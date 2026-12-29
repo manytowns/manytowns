@@ -196,7 +196,10 @@ function partNames(): void {
   const names = new Map(
     [...tags].flatMap(([id, { box, name, spot }]) => {
       const width = box.hidden || Number.isNaN(spot.x) ? 0 : name.offsetWidth;
-      return width > 0 ? [[id, { ...spot, width }] as const] : [];
+      if (width === 0) return [];
+      const over = box.querySelector("small");
+      const lines = over ? 2 : 1;
+      return [[id, { ...spot, width: Math.max(width, over?.offsetWidth ?? 0), lines }] as const];
     }),
   );
   const up = lifts(names);
@@ -313,6 +316,14 @@ export function showPerson(id: string, isShown: boolean): void {
   tag.box.hidden = !isShown;
   const whole = wholeOf(tag);
   if (whole) whole.visible = isShown;
+}
+
+/** How much of somebody shows whom others don't see. */
+export const THIN = 0.5;
+export function showThin(id: string, isThin: boolean): void {
+  const tag = tags.get(id);
+  const whole = tag && !tag.at.destroyed ? wholeOf(tag) : undefined;
+  if (whole) whole.alpha = isThin ? THIN : 1;
 }
 
 /** Which other figure is at this spot of the screen, if any. The one in front wins. */

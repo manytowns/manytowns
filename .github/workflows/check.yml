@@ -1,8 +1,10 @@
 name: Check
 
-# Pull requests only: what reaches main has been through here already.
+# Pull requests, and a weekly version just before it is published. What else reaches main has been
+# through here already.
 on:
   pull_request:
+  workflow_call:
 
 permissions:
   contents: read
@@ -75,6 +77,10 @@ jobs:
 
       - name: Check types, and that the engine names no game
         run: pnpm lint
+
+      # Not in package.json, which the recorded maps depend on.
+      - name: Test what publishes a version
+        run: node --test tools/versions/check.test.mjs tools/versions/due.test.mjs
 
       - name: Test
         run: pnpm test
