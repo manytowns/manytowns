@@ -419,22 +419,6 @@ A game that makes its own world releases can't have these in them yet.
 **Read what the artist allows.** Most people who sell art let you use it in a game, and don't let you pass the files on.
 Then keep the pictures out of any repository that others can read, and out of a setting's shared props.
 
-## The engine's art as a library
-
-Everything the engine and its packs draw maps with can be written out as plain sheets, each with a file beside it that
-says what is on it, in the form above:
-
-```bash
-pnpm --filter @manytowns/wa-maps art-library ../art            # write it
-pnpm --filter @manytowns/wa-maps art-library ../art --check    # does it still have what the engine has?
-```
-
-- `everyday` has the props of every town, `building` the ground, walls and roofs, and `packs` a folder for each pack.
-  Each sheet has an `about.json` with its makers and its license, and `credits` has their own words.
-- The sheets have their final colors and are never fitted again. `sheet` is what maps call one, and `library.json` has
-  them in the order that gives a map its tile numbers. So a map from the library is the same map, to the pixel.
-- For now the engine is still changed in its own folders, as described above, and the library is written from it.
-
 ## Character parts of a game's own
 
 A game can bring heads, crests, tails, clothes and anything else people wear, with skin colors and builds of
