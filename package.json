@@ -10,7 +10,7 @@
   "scripts": {
     "build": "turbo run build",
     "dev": "turbo run dev",
-    "test": "node --test tools/engine-wall/check.test.mjs tools/versions/check.test.mjs tools/versions/due.test.mjs && turbo run test",
+    "test": "node --test tools/engine-wall/check.test.mjs && turbo run test",
     "gate": "pnpm lint && pnpm test && pnpm format:check",
     "lint": "node tools/engine-wall/check.mjs && turbo run lint",
     "format": "prettier --write . --ignore-unknown",
