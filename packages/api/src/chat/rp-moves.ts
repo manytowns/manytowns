@@ -104,7 +104,20 @@ export function buildOf(look: string | null): { legs: number; trunk: number } {
 export const FALLEN = MOVES.fall.frames - 1;
 
 /** What they hold, on a sheet of its own: four rows in front of them, four behind. */
-export const HELD = { dagger: 64, club: 192, axe: 192, bow: 64 } as const;
+export const HELD = {
+  dagger: 64,
+  club: 192,
+  axe: 192,
+  longsword: 192,
+  rapier: 192,
+  saber: 192,
+  glowsword: 192,
+  mace: 192,
+  flail: 192,
+  halberd: 192,
+  scythe: 192,
+  bow: 64,
+} as const;
 export type HeldName = keyof typeof HELD;
 export const heldSheet = (look: string, held: HeldName): string =>
   look.replace(/[^/]*$/u, `held-${held}.png`);
@@ -141,6 +154,8 @@ export const ATTACKS = {
   teeth: null,
 } as const satisfies Record<string, Attack | null>;
 export type How = keyof typeof ATTACKS;
+/** An attack with one weapon in particular, for a game that names them. */
+export const swingOf = (held: Exclude<HeldName, "bow" | "club">): Attack => ({ ...SWING, held });
 
 export const FRAME_MS = 70;
 

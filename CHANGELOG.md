@@ -75,7 +75,11 @@ What changed for people who play or run a game, newest first.
   birthdays and Pride), `offices` (50), `modern-kitchens` (20) and `shops` (32). They are off until a game names them:
   `readGameProps("mytown", { themes: ["offices"] })`. See "Packs of props a game can turn on" in `docs/art.md`.
 - **Who made the packs' art**: Eliza Wyatt and others, out of LPC Revised, and for farms and fish bluecarrot16, Daniel
-  Eddeland and others. 85 pieces are drawn for Manytowns. Every name is in `ART-CREDITS.md`.
+  Eddeland and others. 85 pieces were made for Manytowns with AI tools. Every name is in `ART-CREDITS.md`.
+- **Eight more weapons to swing**, for games with fights: longsword, rapier, saber, glow sword, mace, flail, halberd and
+  scythe. `swingOf("longsword")` in `packages/api/src/chat/rp-moves.ts` is such an attack. They are drawn by Johannes
+  Sjölund, Benjamin K. Smith, bluecarrot16, Daniel Eddeland and others. A site that is already running gets them by
+  running `scripts/get-character-parts.sh` again; without them the arm swings and nothing is seen in it.
 - **Tables and platforms of any size.** A game or a pack can name tables that are dragged out in a room with the Tables
   tool, and platforms with steps that are with the rugs. `castles` has a banquet table, with and without a cloth, and
   the steps for a throne. See `tables` and `platforms` in `docs/art.md`.

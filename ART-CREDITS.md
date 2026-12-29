@@ -32,7 +32,7 @@ shared under CC BY-SA 4.0.
 - **[House interior and decorations](https://opengameart.org/content/lpc-house-interior-and-decorations)**, CC BY-SA 3.0. Tuomo Untinen (Reemax), Lanea Zimmerman (Sharm), Daniel Eddeland (daneeklu), Hyptosis, Manuel Riecke (MrBeast), William Thompson, caeles, Matthew Krohn, Johannes Sjölund.
 - **[LPC Revised](https://github.com/ElizaWy/LPC)**, OGA-BY 3.0. Eliza Wyatt (DeathsDarling), Lanea Zimmerman (Sharm), Stephen Challener (Redshrike), Johannes Sjölund (wulax), bluecarrot16, BenCreating, Durrani, YuriNikolai, Craftpix.net 2D Game Assets.
 - **[LPC Revised](https://github.com/ElizaWy/LPC)**, food, beds and everyday things, OGA-BY 3.0. Eliza Wyatt (DeathsDarling), Lanea Zimmerman (Sharm), bluecarrot16, Richard Kettering (Jetrel), Thekingphoenix, Hyptosis.
-- **[LPC Revised](https://github.com/ElizaWy/LPC)**, castles, holidays, offices, modern kitchens and shops (`themes`), OGA-BY 3.0. Eliza Wyatt (DeathsDarling), Lanea Zimmerman (Sharm), bluecarrot16. Three filing cabinets, two computers, a whiteboard, a microwave, a toaster, a cash register, four banners, a suit of armor, two shields, a tapestry, and the pumpkins, balloons, cakes, candles, bunting and other Halloween, party and winter things in `themes/holidays` there are drawn for Manytowns by a program that Claude wrote. So are the boats, buoys, nets, traps, beach things, gulls, shells and the lighthouse in `themes/coast`.
+- **[LPC Revised](https://github.com/ElizaWy/LPC)**, castles, holidays, offices, modern kitchens and shops (`themes`), OGA-BY 3.0. Eliza Wyatt (DeathsDarling), Lanea Zimmerman (Sharm), bluecarrot16. Three filing cabinets, two computers, a whiteboard, a microwave, a toaster, a cash register, four banners, a suit of armor, two shields, a tapestry, and the pumpkins, balloons, cakes, candles, bunting and other Halloween, party and winter things in `themes/holidays` there were made for Manytowns with AI tools: a program that Claude wrote draws them. So were the boats, buoys, nets, traps, beach things, gulls, shells and the lighthouse in `themes/coast`.
 - **Market stalls** (`assets/lpc-market-stalls`), CC BY-SA 4.0, put together from [\[LPC\] Medieval Village Decorations](https://opengameart.org/content/lpc-medieval-village-decorations) by bluecarrot16 and others, with food from LPC Revised by Eliza Wyatt and others. Everybody is in its `CREDITS.txt`.
 - **[LPC Revised Paneled House A](https://github.com/ElizaWy/LPC)**, OGA-BY 3.0. Lanea Zimmerman, Eliza Wyatt (DeathsDarling).
 - **[LPC Revised roofing kits](https://github.com/ElizaWy/LPC)**, OGA-BY 3.0. Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling).
@@ -77,6 +77,10 @@ The furniture, signs, stretchers, crates and marks of ruin in `assets/generated/
 project with AI tools. The marks of ruin are shared under CC BY-SA 3.0 and the rest under CC BY-SA 4.0. Some
 are painted over pieces of Desert Ruins, LPC Revised and Home Objects, whose artists are named above:
 `assets/generated/drawn/README.md` says which.
+
+The 85 pieces in the `drawn-` folders of `themes` were made with AI tools too: eight in castles, 38 in coast, 30 in
+holidays, two in modern kitchens, six in offices and one in shops. A program that Claude wrote draws them, and nothing
+in them is taken from another picture. They are shared under CC BY-SA 4.0.
 
 Art made with AI, here and further down, is offered under the license named beside it as far as we hold rights
 in it.
