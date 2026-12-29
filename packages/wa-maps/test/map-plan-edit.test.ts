@@ -21,6 +21,7 @@ import {
 } from "../src/plan/edit.ts";
 import { groundNames, type MapPlan } from "../src/plan/map-plan.ts";
 import { clearPlants } from "../studio/clear-plants.ts";
+import { shutTiles } from "../studio/shut-tiles.ts";
 
 const build = (plan: MapPlan) => compileMapPlan(plan, { slug: "test", entityCollections: [] });
 
@@ -138,6 +139,30 @@ describe("the wall", () => {
       sides: [],
       gates: [],
     });
+  });
+});
+
+describe("walls that meet", () => {
+  const top = raiseWall(blankPlan("Fort", 40, 40), { x: 5, y: 10 }, { x: 15, y: 10 });
+
+  it("stand in a box drawn from corner to corner", () => {
+    let box = raiseWall(top, { x: 5, y: 20 }, { x: 15, y: 20 });
+    box = raiseWall(box, { x: 5, y: 10 }, { x: 5, y: 20 });
+    box = raiseWall(box, { x: 15, y: 20 }, { x: 15, y: 10 });
+    expect(box.wall.sides).toHaveLength(2);
+    const shut = shutTiles(build(box).tmj);
+    for (let i = 10; i <= 20; i++) expect(shut(5, i) && shut(15, i)).toBe(true);
+    expect(shut(10, 15)).toBe(false);
+  });
+
+  it("stand where one crosses the other, or ends in it", () => {
+    for (const [from, to] of [
+      [5, 15],
+      [2, 10],
+      [10, 20],
+    ] as const) {
+      expect(() => build(raiseWall(top, { x: 10, y: from }, { x: 10, y: to }))).not.toThrow();
+    }
   });
 });
 

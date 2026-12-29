@@ -120,7 +120,7 @@ export function renderMaterialsPage(
   }
   const enabledCount = families.filter((family) => family.enabled).length;
   return `${MATERIAL_SWATCH_STYLE}${errNote(options.error)}${noticeNote(options.notice ?? {})}
-  <div class="section-head"><h2>Building materials</h2><p>Toggle building-material SETS on or off per world. The catalog is compiler data; a family with no override row is enabled, so new families are available everywhere by default.</p></div>
+  <div class="section-head"><h2>Building materials</h2><p>What is off here is not offered in the map maker. Buildings that have it already stay as they are. New materials are on.</p></div>
   ${worldSelector(worlds, selectedWorldId)}
   <p class="dim"><b>${enabledCount}</b> of <b>${families.length}</b> families enabled in this world.</p>
   ${bulkForm(selectedWorldId)}

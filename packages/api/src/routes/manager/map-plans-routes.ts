@@ -20,14 +20,17 @@ import {
 import { pageFiles } from "../../map-builder/page-files.ts";
 import { createSheetReader } from "../../map-builder/released-art.ts";
 import { buildMapInWorker } from "../../map-builder/run-build.ts";
+import { starterStreetPlan, withWayOut } from "../../map-templates/starter-street.ts";
 import { STARTER_TOWN_SLUG, starterTownPlan } from "../../map-templates/starter-town.ts";
 import { withReleaseStaffMutation } from "../../release-freeze.ts";
 import {
   renderMapBuilder,
   renderMapsPage,
+  startOf,
   type MapsPageOptions,
   type NewMapPrefill,
 } from "./map-plans-page.ts";
+import type { MapMakerChoices } from "./map-maker-choices.ts";
 import { loadMapPlan, type MapPlansService, type StoredMapPlan } from "./map-plans.ts";
 import { MapAccessError, openingAsks } from "./map-rooms.ts";
 import { managerLayout, managerPageMessage } from "./pages.ts";
@@ -40,13 +43,15 @@ const STARTER_TOWN: OurMap = {
   label: "Open the starter town as a map",
   plan: starterTownPlan,
 };
+/** Where the starter town's road meets the edge, for a copy that joins another map. */
+const STARTER_TOWN_EXIT = { x: 1, y: 17, w: 1, h: 2 };
 const MAX_PLAN_BYTES = 4 * 1024 * 1024;
 const NOTICES: Record<string, string> = {
   deleted: "The map was thrown away.",
   back: "The map is back to what is in the game.",
   previous:
     "The version before is back on the page. Open the map to look it over, then put it in the game.",
-  opened: "Players can go there now.",
+  opened: "Players can go there now. It is on their Travel list.",
   shut: "It is shut to players.",
 };
 
@@ -56,18 +61,28 @@ function staffActorId(request: FastifyRequest): string {
   return id;
 }
 
+const prefabOf = (manifestKey: string): string => manifestKey.split(":").at(-1)!;
+
 /** Everything the game can place, by the shelf the map editor shows it on, and the
- * wrecks, ruined shops, clean cars and city pieces, which only a whole map can have. */
+ * wrecks, ruined shops, clean cars and city pieces, which only a whole map can have.
+ * What staff turned off on the Props page is left out, and what they moved is where they put it. */
 export function shelvesOf(
   taxonomy: PropPresentationTaxonomy,
+  choices: MapMakerChoices["props"] = [],
 ): { name: string; pieces: string[] }[] {
+  const chosen = new Map(choices.map((choice) => [choice.manifestKey, choice]));
+  const known = new Set(taxonomy.categories.map(({ id }) => id));
+  const shelfOf = ({ manifestKey, presentationCategory }: (typeof taxonomy.items)[number]) => {
+    const category = chosen.get(manifestKey)?.category;
+    return category !== undefined && known.has(category) ? category : presentationCategory;
+  };
   const shelves = [...taxonomy.categories]
     .sort((a, b) => a.order - b.order)
     .map(({ id, label }) => ({
       name: label,
       pieces: taxonomy.items
-        .filter((item) => item.presentationCategory === id)
-        .map((item) => item.manifestKey.split(":").at(-1)!)
+        .filter((item) => shelfOf(item) === id && !chosen.get(item.manifestKey)?.isOff)
+        .map((item) => prefabOf(item.manifestKey))
         .filter((prefab) => Object.hasOwn(PROPS, prefab)),
     }))
     .filter(({ pieces }) => pieces.length > 0);
@@ -90,14 +105,15 @@ export function registerMapPlansRoutes(
   { offered, inEveryRoom, placedProps, withRooms, town }: MapAnswers,
   /** Doors may lead to these too. */
   otherWorlds: () => Promise<readonly { address: string; name: string }[]> = async () => [],
+  /** What staff turned off, renamed or moved on the pages for props and materials. */
+  loadChoices: () => Promise<MapMakerChoices> = async () => ({ props: [], offMaterials: [] }),
   build: (job: BuildMapJob) => Promise<BuiltMap> = buildMapInWorker,
 ): void {
   /** Each is offered until it has been opened once. */
   const ours: readonly OurMap[] = [...offered, STARTER_TOWN];
-  const shelves = shelvesOf(taxonomy);
   const readSheet = createSheetReader(config);
   const building = new Set<string>();
-  const target: BuildTarget = {
+  const buildTarget: BuildTarget = {
     internalMapStorageUrl: config.internalMapStorageUrl,
     mapStorageAuthenticationToken: config.mapStorageAuthenticationToken,
     publicMapStorageUrl: config.publicMapStorageUrl,
@@ -135,6 +151,8 @@ export function registerMapPlansRoutes(
     let plan: MapPlan;
     let slug: string;
     let prefill: NewMapPrefill = {};
+    // Where a new way is wanted, once the map it starts from is open.
+    const leadTo = formValue(body["leadTo"]);
     const picked = ours.find((map) => map.slug === formValue(body["start"]));
     if (picked) {
       plan = await picked.plan({
@@ -145,7 +163,8 @@ export function registerMapPlansRoutes(
     } else {
       const name = (formValue(body["name"]) ?? "").trim();
       const [width, height] = [formValue(body["width"]) ?? "", formValue(body["height"]) ?? ""];
-      prefill = { name, width, height };
+      const start = startOf(formValue(body["base"]));
+      prefill = { name, width, height, start };
       const fits = (value: string) => {
         const tiles = Number(value);
         return Number.isInteger(tiles) && tiles >= MAP_SIZE.min && tiles <= MAP_SIZE.max;
@@ -153,13 +172,20 @@ export function registerMapPlansRoutes(
       if (!name || name.length > 60) {
         return sendList(reply.code(400), { prefill, error: "Give the map a name." });
       }
-      if (!fits(width) || !fits(height)) {
+      if (start === "empty" && (!fits(width) || !fits(height))) {
         return sendList(reply.code(400), {
           prefill,
           error: `A map is ${MAP_SIZE.min} to ${MAP_SIZE.max} tiles each way.`,
         });
       }
-      plan = blankPlan(name, Number(width), Number(height));
+      const hasTown = (await service.rooms()).some(({ path }) => path === town);
+      const road = hasTown ? wayOutTo(town) : undefined;
+      plan =
+        start === "street"
+          ? starterStreetPlan(name, road)
+          : start === "town"
+            ? { ...withWayOut(starterTownPlan(), road, STARTER_TOWN_EXIT), name }
+            : withWayOut(blankPlan(name, Number(width), Number(height)), road);
       slug = slugFor(name);
       if (slug === townSlug()) {
         return sendList(reply.code(409), {
@@ -170,7 +196,9 @@ export function registerMapPlansRoutes(
     }
     try {
       const id = await service.create(slug, plan, staffActorId(request));
-      return reply.redirect(`/manager/maps/${id}`);
+      return reply.redirect(
+        `/manager/maps/${id}${leadTo ? `?leadTo=${encodeURIComponent(leadTo)}` : ""}`,
+      );
     } catch (error) {
       if (!isUniqueViolation(error)) throw error;
       return sendList(reply.code(409), {
@@ -207,7 +235,27 @@ export function registerMapPlansRoutes(
     }
   });
 
-  app.get<{ Params: { id: string } }>("/maps/:id", async (request, reply) => {
+  /** The way to this map from the town: whether there is one, and where staff would draw it. */
+  const fromTown = async ({ id, slug }: StoredMapPlan) => {
+    const path = builtMapPath(slug);
+    if (path === town) return undefined;
+    const row = (await service.list()).find((map) => builtMapPath(map.slug) === town);
+    if (row) {
+      const map = await load(row.id);
+      const places = map ? [map.plan, ...map.plan.rooms] : [];
+      const leads = places.some(({ areas }) =>
+        areas.some(({ exit }) => exit?.url === wayOutTo(path)),
+      );
+      return { name: row.name, leads, open: `/manager/maps/${row.id}?leadTo=${id}` };
+    }
+    const offers = ours.find((map) => builtMapPath(map.slug) === town);
+    return offers && { name: "the town", leads: false, start: offers.slug, leadTo: id };
+  };
+
+  app.get<{
+    Params: { id: string };
+    Querystring: { leadTo?: string };
+  }>("/maps/:id", async (request, reply) => {
     const map = await load(request.params.id);
     if (!map) {
       return reply
@@ -222,6 +270,11 @@ export function registerMapPlansRoutes(
     }
     const rooms = (await service.rooms()).filter(({ path }) => !isBuiltRoomOf(map.slug, path));
     const { scriptMark, styleMark } = await pageFiles();
+    const choices = await loadChoices();
+    const asked = formValue(request.query.leadTo);
+    const target = asked && asked !== map.id ? await load(asked) : undefined;
+    const isTown = builtMapPath(map.slug) === town;
+    const way = await fromTown(map);
     return reply.type("text/html").send(
       renderMapBuilder(
         config,
@@ -240,7 +293,20 @@ export function registerMapPlansRoutes(
               name: `${name} (another world)`,
             })),
           ],
-          shelves,
+          shelves: shelvesOf(taxonomy, choices.props),
+          names: Object.fromEntries(
+            choices.props.flatMap(({ manifestKey, name }) =>
+              name ? [[prefabOf(manifestKey), name]] : [],
+            ),
+          ),
+          offMaterials: choices.offMaterials,
+          ...(isTown ? {} : { firstSteps: `map-steps-${map.id}` }),
+          wasBuilt: map.builtVersion !== null,
+          walk: `${config.playUrl.replace(/\/+$/u, "")}/~/${builtMapPath(map.slug)}`,
+          ...(way ? { fromTown: way } : {}),
+          ...(target
+            ? { leadTo: { url: wayOutTo(builtMapPath(target.slug)), name: target.name } }
+            : {}),
           openers: await service.openers(),
           zones: inEveryRoom.zones,
           pieces: inEveryRoom.pieces,
@@ -306,7 +372,7 @@ export function registerMapPlansRoutes(
       try {
         await withReleaseStaffMutation(config.releaseFreeze, async () => {
           const built = await build({
-            ...target,
+            ...buildTarget,
             slug: map.slug,
             plan: map.plan,
             placedProps,

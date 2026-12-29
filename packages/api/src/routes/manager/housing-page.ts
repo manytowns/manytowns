@@ -183,6 +183,11 @@ export function renderHousingPage(
   if (!view) {
     return `<div class="err-note" role="alert" data-state="housing_unavailable"><b>Property view incomplete.</b><br>The served property maps could not all be read, so no occupancy or history is shown, and authoring controls are unavailable. Reload after map-storage is healthy.</div>`;
   }
+  if (!view.housing.plotRooms.length) {
+    return `${options.error ? `<p class="err-note" role="alert">${esc(options.error)}</p>` : ""}<p class="notes">No plots here. This page is for plots in rooms that a game builds from its own files. Homes and shops drawn on <a href="/manager/maps">Maps</a> need nothing here: players claim them at the spot. To take one away from somebody, open that player on <a href="/manager/players">Players</a>.</p>
+  <div class="section-head"><h2>Who has had what</h2></div>
+  <section class="panel panel-main">${historyTable(view.housing.history)}</section>`;
+  }
   const preferred = options.selectedRoomPath;
   const selected =
     view.rooms.find((room) => room.roomPath === preferred) ??

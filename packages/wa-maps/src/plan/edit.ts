@@ -87,9 +87,7 @@ function rowsOf(names: readonly (readonly string[])[], legend: GroundPlan["legen
     const known = letterOf.get(name);
     if (known) return known;
     const taken = new Set(letterOf.values());
-    const free = [LETTERS[name] ?? "", ...SPARE_LETTERS].find(
-      (l) => l && !taken.has(l),
-    )!;
+    const free = [LETTERS[name] ?? "", ...SPARE_LETTERS].find((l) => l && !taken.has(l))!;
     letterOf.set(name, free);
     return free;
   };
@@ -1098,6 +1096,8 @@ export interface Concern {
   at?: PlanPoint;
   /** The room it is in, by its key; the outdoors when absent. */
   room?: string;
+  /** What puts it right, when that is not at one spot: a tool, or the map's name. */
+  fix?: "way-out" | "arrival" | "name";
 }
 
 /**
@@ -1107,13 +1107,15 @@ export interface Concern {
  */
 export function planConcerns(plan: MapPlan, shut: (x: number, y: number) => boolean): Concern[] {
   const concerns: Concern[] = [];
-  if (!plan.name.trim()) concerns.push({ text: "The map has no name." });
-  if (!plan.spawn.length) concerns.push({ text: "There is nowhere for players to arrive." });
+  if (!plan.name.trim()) concerns.push({ text: "The map has no name.", fix: "name" });
+  if (!plan.spawn.length)
+    concerns.push({ text: "There is nowhere for players to arrive.", fix: "arrival" });
   for (const spot of plan.spawn) {
     if (shut(spot.x, spot.y))
       concerns.push({ text: "Players would arrive inside something.", at: spot });
   }
-  if (!plan.areas.some((area) => area.exit)) concerns.push({ text: "There is no way out yet." });
+  if (!plan.areas.some((area) => area.exit))
+    concerns.push({ text: "There is no way out yet.", fix: "way-out" });
   return [...concerns, ...walkConcerns(plan, plan.spawn, shut)];
 }
 

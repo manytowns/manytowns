@@ -226,6 +226,8 @@ export interface BuildingsPageOptions {
   editing?: { id: string; record: BuildingRecord };
 }
 
+const MAKER_NOTE = `<p class="notes">To put up a building, open its map on <a href="/manager/maps">Maps</a> and pick Buildings there. This page works only for rooms that a game builds from its own files.</p>`;
+
 export function renderBuildingsPage(
   rooms: readonly BuildingRoom[],
   selected: BuildingRoom | undefined,
@@ -234,7 +236,7 @@ export function renderBuildingsPage(
   options: BuildingsPageOptions = {},
 ): string {
   if (!rooms.length) {
-    return `${errNote(options.error)}<div class="section-head"><h2>Placement overview</h2></div>
+    return `${MAKER_NOTE}${errNote(options.error)}<div class="section-head"><h2>Placement overview</h2></div>
     <p class="notes">No rooms are registered yet — seed the room registry first.</p>`;
   }
   const notice = options.saved
@@ -257,7 +259,7 @@ export function renderBuildingsPage(
         options.editing?.id,
       )
     : "";
-  return `${errNote(options.error)}${notice}
+  return `${MAKER_NOTE}${errNote(options.error)}${notice}
   <div class="section-head"><h2>Building studio</h2><p>Preview the structure and drop it on the room map — the placement only becomes world geometry on the next map deploy. The in-game constructor is the primary path; this surface previews, places, reviews, and removes.</p></div>
   ${roomSelector(rooms, selected?.id ?? "")}
   ${studio}
