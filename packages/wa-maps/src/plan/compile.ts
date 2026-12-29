@@ -35,7 +35,7 @@ import type { TmjMap } from "../tmj.ts";
 import { areaProps, buildWam, type WamEntityCollection, type WamFile } from "../wam.ts";
 import { hasHiddenWay, shownName } from "./doors.ts";
 import { overlap } from "./edit.ts";
-import { raiseFront } from "./fronts.ts";
+import { raiseFront, doorsInWays } from "./fronts.ts";
 import {
   groundNames,
   rectTiles,
@@ -111,7 +111,14 @@ export function compileMapPlan(
     room.paintEdgeFeature(FENCE_PACK.name, kind, tiles, { color: 1 });
   }
   for (const { x, y, w, h } of plan.closed ?? []) room.sealRect(x, y, w, h);
-  for (const piece of plan.pieces) standPiece(room, piece);
+  const inWays = doorsInWays(plan);
+  for (const piece of plan.pieces) {
+    standPiece(
+      room,
+      inWays.some(({ door }) => door === piece) ? { ...piece, standing: false } : piece,
+    );
+  }
+  for (const { x, y, shut } of inWays) if (shut) room.collide(x, y);
   room.enableLight("sun", { anybodySwitches: hasHiddenWay(plan) });
   room.enableStage();
 

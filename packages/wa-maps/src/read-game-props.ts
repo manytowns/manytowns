@@ -44,7 +44,7 @@ function read(path: string, schema: string): Record<string, unknown> {
 const isThere = (path: string): boolean => existsSync(join(REPO_ROOT, path));
 
 const NAMED: readonly string[] = ["lights", "unlit", "fronts", "railings"];
-const LISTED: readonly string[] = ["flicker", "doors", "frames"];
+const LISTED: readonly string[] = ["flicker", "doors", "frames", "tables", "platforms"];
 
 /** Only the names of its parts are checked here. What they say of each prop is up to its maker. */
 function readPieces(path: string): Partial<GamePieces> {
@@ -56,7 +56,9 @@ function readPieces(path: string): Partial<GamePieces> {
       throw new Error(`${path} has "${part}", and only ${parts} can be there.`);
     }
     if (typeof value !== "object" || value === null || Array.isArray(value) !== isList) {
-      throw new Error(`${path}: "${part}" has to be ${isList ? "a list" : "by the names of props"}.`);
+      throw new Error(
+        `${path}: "${part}" has to be ${isList ? "a list" : "by the names of props"}.`,
+      );
     }
   }
   return pieces;

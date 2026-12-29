@@ -1,0 +1,119 @@
+{
+  "schemaVersion": "game-prop-pieces@1",
+  "lights": {
+    "GRAND_FIREPLACE_BURNING_A": {
+      "radius": 4.5,
+      "drop": 2,
+      "across": 1,
+      "kind": "fire"
+    },
+    "GRAND_FIREPLACE_BURNING_B": {
+      "radius": 4.5,
+      "drop": 2,
+      "across": 1,
+      "kind": "fire"
+    },
+    "GRAND_FIREPLACE_BURNING_C": {
+      "radius": 4.5,
+      "drop": 2,
+      "across": 1,
+      "kind": "fire"
+    },
+    "OAK_FIREPLACE_BURNING_A": {
+      "radius": 4.5,
+      "drop": 2,
+      "across": 1,
+      "kind": "fire"
+    },
+    "OAK_FIREPLACE_BURNING_B": {
+      "radius": 4.5,
+      "drop": 2,
+      "across": 1,
+      "kind": "fire"
+    },
+    "OAK_FIREPLACE_BURNING_C": {
+      "radius": 4.5,
+      "drop": 2,
+      "across": 1,
+      "kind": "fire"
+    },
+    "CANDELABRA_LIT_A": {
+      "radius": 3,
+      "drop": 0,
+      "kind": "lamp"
+    },
+    "CANDELABRA_LIT_B": {
+      "radius": 3,
+      "drop": 0,
+      "kind": "lamp"
+    },
+    "WALL_TORCH_LIT_A": {
+      "radius": 3.5,
+      "drop": 0,
+      "kind": "fire"
+    },
+    "WALL_TORCH_LIT_B": {
+      "radius": 3.5,
+      "drop": 0,
+      "kind": "fire"
+    },
+    "WALL_TORCH_LIT_C": {
+      "radius": 3.5,
+      "drop": 0,
+      "kind": "fire"
+    }
+  },
+  "tables": [
+    "BANQUET_TABLE",
+    "BANQUET_TABLE_WITH_CLOTH"
+  ],
+  "platforms": [
+    "DAIS_WITH_STEPS"
+  ],
+  "unlit": {
+    "GRAND_FIREPLACE_BURNING_A": "GRAND_FIREPLACE_OUT",
+    "GRAND_FIREPLACE_BURNING_B": "GRAND_FIREPLACE_OUT",
+    "GRAND_FIREPLACE_BURNING_C": "GRAND_FIREPLACE_OUT",
+    "OAK_FIREPLACE_BURNING_A": "OAK_FIREPLACE_OUT",
+    "OAK_FIREPLACE_BURNING_B": "OAK_FIREPLACE_OUT",
+    "OAK_FIREPLACE_BURNING_C": "OAK_FIREPLACE_OUT",
+    "CANDELABRA_LIT_A": "CANDELABRA_UNLIT",
+    "CANDELABRA_LIT_B": "CANDELABRA_UNLIT",
+    "WALL_TORCH_LIT_A": "WALL_TORCH_UNLIT",
+    "WALL_TORCH_LIT_B": "WALL_TORCH_UNLIT",
+    "WALL_TORCH_LIT_C": "WALL_TORCH_UNLIT"
+  },
+  "flicker": [
+    {
+      "frames": [
+        "GRAND_FIREPLACE_BURNING_A",
+        "GRAND_FIREPLACE_BURNING_B",
+        "GRAND_FIREPLACE_BURNING_C"
+      ],
+      "duration": 180
+    },
+    {
+      "frames": [
+        "OAK_FIREPLACE_BURNING_A",
+        "OAK_FIREPLACE_BURNING_B",
+        "OAK_FIREPLACE_BURNING_C"
+      ],
+      "duration": 180
+    },
+    {
+      "frames": [
+        "CANDELABRA_LIT_A",
+        "CANDELABRA_LIT_B"
+      ],
+      "duration": 300
+    },
+    {
+      "frames": [
+        "WALL_TORCH_LIT_A",
+        "WALL_TORCH_LIT_B",
+        "WALL_TORCH_LIT_C"
+      ],
+      "duration": 180
+    }
+  ]
+}

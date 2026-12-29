@@ -53,6 +53,7 @@ const BELOW_ORDER = [
   "sidewalks",
   "markings", // painted on a road
   "decals",
+  "platforms", // walked on, with rugs running up to them
   "structures",
   // banded-building overlay strips (quoins/string/cornice) stack over the
   // brick field at the same anchor row — same-row tie broken by base index.
@@ -143,7 +144,9 @@ export class RoomBuilderCore {
     const find = () => this.packs.find((p) => p.pack.name === packName);
     const entry = find();
     if (entry) return entry;
-    const own = [...ON_DEMAND_PROP_PACKS, ...gamePropPacks()].find(({ pack }) => pack.name === packName);
+    const own = [...ON_DEMAND_PROP_PACKS, ...gamePropPacks()].find(
+      ({ pack }) => pack.name === packName,
+    );
     if (!own) throw new Error(`Pack "${packName}" is not registered`);
     this.registerPack(own.pack);
     return find()!;

@@ -1,0 +1,3531 @@
+{
+  "schemaVersion": "authored-prop-regions@1",
+  "categories": [
+    {
+      "id": "mt-castle",
+      "label": "Castle & Hall",
+      "description": "Thrones, pillars, banners, banquet tables, fireplaces, drapes and a dungeon."
+    }
+  ],
+  "sources": [
+    {
+      "key": "authored-castles-wood",
+      "title": "Castles: wood",
+      "path": "themes/castles/assets/lpc-revised-castles/wood.png",
+      "keepFrame": true,
+      "promotion": {
+        "folder": "lpc-revised-castles",
+        "packName": "props-authored-castles-wood",
+        "retone": "oklab",
+        "copyright": "LPC Revised - Eliza Wyatt, Lanea Zimmerman et al. (OGA-BY-3.0; CREDITS.txt ships)"
+      },
+      "prefabs": {
+        "BANQUET_TABLE": {
+          "rect": [
+            0,
+            0,
+            96,
+            96
+          ],
+          "class": "prop",
+          "category": "mt-castle",
+          "tags": [
+            "castles"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 3,
+            "rows": 2
+          }
+        },
+        "BANQUET_TABLE_WITH_CLOTH": {
+          "rect": [
+            96,
+            0,
+            96,
+            96
+          ],
+          "class": "prop",
+          "category": "mt-castle",
+          "tags": [
+            "castles"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 3,
+            "rows": 2
+          }
+        },
+        "BRONZE_PILLAR": {
+          "rect": [
+            192,
+            0,
+            32,
+            96
+          ],
+          "class": "prop",
+          "category": "mt-castle",
+          "tags": [
+            "castles"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          }
+        },
+        "OAK_FIREPLACE_BURNING_A": {
+          "rect": [
+            224,
+            0,
+            96,
+            96
+          ],
+          "class": "prop",
+          "category": "mt-castle",
+          "tags": [
+            "castles"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 3,
+            "rows": 1
+          }
+        },
+        "OAK_FIREPLACE_BURNING_B": {
+          "rect": [
+            320,
+            0,
+            96,
+            96
+          ],
+          "class": "prop",
+          "category": "mt-castle",
+          "tags": [
+            "castles"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 3,
+            "rows": 1
+          }
+        },
+        "OAK_FIREPLACE_BURNING_C": {
+          "rect": [
+            416,
+            0,
+            96,
+            96
+          ],
+          "class": "prop",
+          "category": "mt-castle",
+          "tags": [
+            "castles"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 3,
+            "rows": 1
+          }
+        },
+        "OAK_FIREPLACE_OUT": {
+          "rect": [
+            0,
+            96,
+            96,
+            96
+          ],
+          "class": "prop",
+          "category": "mt-castle",
+          "tags": [
+            "castles"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 3,
+            "rows": 1
+          }
+        },
+        "RED_STONE_PILLAR": {
+          "rect": [
+            96,
+            96,
+            32,
+            96
+          ],
+          "class": "prop",
+          "category": "mt-castle",
+          "tags": [
+            "castles"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          }
+        },
+        "ARCHED_DOORS_BROWN": {
+          "rect": [
+            128,
+            96,
+            64,
+            64
+          ],
+          "class": "wall-mount",
+          "category": "mt-castle",
+          "tags": [
+            "castles"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "wall"
+          ],
+          "placementAnchors": [
+            "structure"
+          ],
+          "collision": "none"
+        },
+        "ARCHED_DOORS_DARK": {
+          "rect": [
+            192,
+            96,
+            64,
+            64
+          ],
+          "class": "wall-mount",
+          "category": "mt-castle",
+          "tags": [
+            "castles"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "wall"
+          ],
+          "placementAnchors": [
+            "structure"
+          ],
+          "collision": "none"
+        },
+        "DARK_DRAWBRIDGE": {
+          "rect": [
+            256,
+            96,
+            96,
+            64
+          ],
+          "class": "ground-decal",
+          "category": "mt-castle",
+          "tags": [
+            "castles"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "decal"
+          ],
+          "collision": "none"
+        },
+        "LIGHT_DRAWBRIDGE": {
+          "rect": [
+            352,
+            96,
+            96,
+            64
+          ],
+          "class": "ground-decal",
+          "category": "mt-castle",
+          "tags": [
+            "castles"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "decal"
+          ],
+          "collision": "none"
+        },
+        "LOOM_EMPTY": {
+          "rect": [
+            448,
+            96,
+            64,
+            64
+          ],
+          "class": "prop",
+          "category": "mt-castle",
+          "tags": [
+            "castles"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 2,
+            "rows": 1
+          }
+        },
+        "LOOM_WITH_BLUE_CLOTH": {
+          "rect": [
+            0,
+            192,
+            64,
+            64
+          ],
+          "class": "prop",
+          "category": "mt-castle",
+          "tags": [
+            "castles"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 2,
+            "rows": 1
+          }
+        },
+        "LOOM_WITH_GREEN_CLOTH": {
+          "rect": [
+            64,
+            192,
+            64,
+            64
+          ],
+          "class": "prop",
+          "category": "mt-castle",
+          "tags": [
+            "castles"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 2,
+            "rows": 1
+          }
+        },
+        "ORNATE_NARROW_TABLE": {
+          "rect": [
+            128,
+            192,
+            32,
+            64
+          ],
+          "class": "prop",
+          "category": "mt-castle",
+          "tags": [
+            "castles"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          }
+        },
+        "SPINNING_WHEEL": {
+          "rect": [
+            160,
+            192,
+            64,
+            64
+          ],
+          "class": "prop",
+          "category": "mt-castle",
+          "tags": [
+            "castles"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 2,
+            "rows": 1
+          }
+        },
+        "ORNATE_LOW_TABLE": {
+          "rect": [
+            224,
+            192,
+            64,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-castle",
+          "tags": [
+            "castles"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 2,
+            "rows": 1
+          }
+        },
+        "ORNATE_ROUND_TABLE": {
+          "rect": [
+            288,
+            192,
+            32,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-castle",
+          "tags": [
+            "castles"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          }
+        },
+        "ORNATE_SIDE_TABLE": {
+          "rect": [
+            320,
+            192,
+            32,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-castle",
+          "tags": [
+            "castles"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          }
+        }
+      }
+    },
+    {
+      "key": "authored-castles-bright",
+      "title": "Castles: other things",
+      "path": "themes/castles/assets/lpc-revised-castles/bright.png",
+      "keepFrame": true,
+      "promotion": {
+        "folder": "lpc-revised-castles",
+        "packName": "props-authored-castles-bright",
+        "retone": "lut",
+        "copyright": "LPC Revised - Eliza Wyatt, Lanea Zimmerman et al. (OGA-BY-3.0; CREDITS.txt ships)"
+      },
+      "prefabs": {
+        "BLUE_VINE_PILLAR": {
+          "rect": [
+            0,
+            0,
+            32,
+            128
+          ],
+          "class": "prop",
+          "category": "mt-castle",
+          "tags": [
+            "castles"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          }
+        },
+        "GOLD_VINE_PILLAR": {
+          "rect": [
+            32,
+            0,
+            32,
+            128
+          ],
+          "class": "prop",
+          "category": "mt-castle",
+          "tags": [
+            "castles"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          }
+        },
+        "GREEN_VINE_PILLAR": {
+          "rect": [
+            64,
+            0,
+            32,
+            128
+          ],
+          "class": "prop",
+          "category": "mt-castle",
+          "tags": [
+            "castles"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          }
+        },
+        "PURPLE_VINE_PILLAR": {
+          "rect": [
+            96,
+            0,
+            32,
+            128
+          ],
+          "class": "prop",
+          "category": "mt-castle",
+          "tags": [
+            "castles"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          }
+        },
+        "RED_VINE_PILLAR": {
+          "rect": [
+            128,
+            0,
+            32,
+            128
+          ],
+          "class": "prop",
+          "category": "mt-castle",
+          "tags": [
+            "castles"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          }
+        },
+        "WHITE_VINE_PILLAR": {
+          "rect": [
+            160,
+            0,
+            32,
+            128
+          ],
+          "class": "prop",
+          "category": "mt-castle",
+          "tags": [
+            "castles"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          }
+        },
+        "BLACK_DRAPES_OPEN": {
+          "rect": [
+            192,
+            0,
+            64,
+            96
+          ],
+          "class": "wall-mount",
+          "category": "mt-castle",
+          "tags": [
+            "castles"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "wall"
+          ],
+          "placementAnchors": [
+            "structure"
+          ],
+          "collision": "none"
+        },
+        "BLACK_PILLAR": {
+          "rect": [
+            256,
+            0,
+            32,
+            96
+          ],
+          "class": "prop",
+          "category": "mt-castle",
+          "tags": [
+            "castles"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          }
+        },
+        "BLUE_DRAPES_CLOSED": {
+          "rect": [
+            288,
+            0,
+            32,
+            96
+          ],
+          "class": "wall-mount",
+          "category": "mt-castle",
+          "tags": [
+            "castles"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "wall"
+          ],
+          "placementAnchors": [
+            "structure"
+          ],
+          "collision": "none"
+        },
+        "BLUE_DRAPES_OPEN": {
+          "rect": [
+            320,
+            0,
+            64,
+            96
+          ],
+          "class": "wall-mount",
+          "category": "mt-castle",
+          "tags": [
+            "castles"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "wall"
+          ],
+          "placementAnchors": [
+            "structure"
+          ],
+          "collision": "none"
+        },
+        "BLUE_THRONE_E": {
+          "rect": [
+            384,
+            0,
+            32,
+            96
+          ],
+          "class": "prop",
+          "category": "mt-castle",
+          "tags": [
+            "castles"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          },
+          "seat": "right"
+        },
+        "BLUE_THRONE_W": {
+          "rect": [
+            416,
+            0,
+            32,
+            96
+          ],
+          "class": "prop",
+          "category": "mt-castle",
+          "tags": [
+            "castles"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          },
+          "seat": "left"
+        },
+        "DAIS_WITH_STEPS": {
+          "rect": [
+            0,
+            128,
+            96,
+            96
+          ],
+          "class": "ground-decal",
+          "category": "mt-castle",
+          "tags": [
+            "castles"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "decal"
+          ],
+          "collision": "none"
+        },
+        "GOLDEN_FOUNTAIN": {
+          "rect": [
+            96,
+            128,
+            64,
+            96
+          ],
+          "class": "prop",
+          "category": "mt-castle",
+          "tags": [
+            "castles"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 2,
+            "rows": 1
+          }
+        },
+        "GOLD_DRAPES_CLOSED": {
+          "rect": [
+            160,
+            128,
+            32,
+            96
+          ],
+          "class": "wall-mount",
+          "category": "mt-castle",
+          "tags": [
+            "castles"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "wall"
+          ],
+          "placementAnchors": [
+            "structure"
+          ],
+          "collision": "none"
+        },
+        "GOLD_DRAPES_OPEN": {
+          "rect": [
+            192,
+            128,
+            64,
+            96
+          ],
+          "class": "wall-mount",
+          "category": "mt-castle",
+          "tags": [
+            "castles"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "wall"
+          ],
+          "placementAnchors": [
+            "structure"
+          ],
+          "collision": "none"
+        },
+        "GOLD_THRONE_E": {
+          "rect": [
+            256,
+            128,
+            32,
+            96
+          ],
+          "class": "prop",
+          "category": "mt-castle",
+          "tags": [
+            "castles"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          },
+          "seat": "right"
+        },
+        "GOLD_THRONE_W": {
+          "rect": [
+            288,
+            128,
+            32,
+            96
+          ],
+          "class": "prop",
+          "category": "mt-castle",
+          "tags": [
+            "castles"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          },
+          "seat": "left"
+        },
+        "GRAND_FIREPLACE_BURNING_A": {
+          "rect": [
+            320,
+            128,
+            96,
+            96
+          ],
+          "class": "prop",
+          "category": "mt-castle",
+          "tags": [
+            "castles"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 3,
+            "rows": 1
+          }
+        },
+        "GRAND_FIREPLACE_BURNING_B": {
+          "rect": [
+            416,
+            128,
+            96,
+            96
+          ],
+          "class": "prop",
+          "category": "mt-castle",
+          "tags": [
+            "castles"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 3,
+            "rows": 1
+          }
+        },
+        "GRAND_FIREPLACE_BURNING_C": {
+          "rect": [
+            0,
+            224,
+            96,
+            96
+          ],
+          "class": "prop",
+          "category": "mt-castle",
+          "tags": [
+            "castles"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 3,
+            "rows": 1
+          }
+        },
+        "GRAND_FIREPLACE_OUT": {
+          "rect": [
+            96,
+            224,
+            96,
+            96
+          ],
+          "class": "prop",
+          "category": "mt-castle",
+          "tags": [
+            "castles"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 3,
+            "rows": 1
+          }
+        },
+        "GRAND_STAIRCASE": {
+          "rect": [
+            192,
+            224,
+            128,
+            96
+          ],
+          "class": "prop",
+          "category": "mt-castle",
+          "tags": [
+            "castles"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 4,
+            "rows": 1
+          }
+        },
+        "GRAY_PILLAR": {
+          "rect": [
+            320,
+            224,
+            32,
+            96
+          ],
+          "class": "prop",
+          "category": "mt-castle",
+          "tags": [
+            "castles"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          }
+        },
+        "GREEN_DRAPES_CLOSED": {
+          "rect": [
+            352,
+            224,
+            32,
+            96
+          ],
+          "class": "wall-mount",
+          "category": "mt-castle",
+          "tags": [
+            "castles"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "wall"
+          ],
+          "placementAnchors": [
+            "structure"
+          ],
+          "collision": "none"
+        },
+        "GREEN_DRAPES_OPEN": {
+          "rect": [
+            384,
+            224,
+            64,
+            96
+          ],
+          "class": "wall-mount",
+          "category": "mt-castle",
+          "tags": [
+            "castles"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "wall"
+          ],
+          "placementAnchors": [
+            "structure"
+          ],
+          "collision": "none"
+        },
+        "IVORY_PILLAR": {
+          "rect": [
+            448,
+            224,
+            32,
+            96
+          ],
+          "class": "prop",
+          "category": "mt-castle",
+          "tags": [
+            "castles"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          }
+        },
+        "JAIL_SIDE_BARS_LEFT": {
+          "rect": [
+            480,
+            224,
+            32,
+            96
+          ],
+          "class": "prop",
+          "category": "mt-castle",
+          "tags": [
+            "castles"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          }
+        },
+        "JAIL_SIDE_BARS_RIGHT": {
+          "rect": [
+            0,
+            320,
+            32,
+            96
+          ],
+          "class": "prop",
+          "category": "mt-castle",
+          "tags": [
+            "castles"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          }
+        },
+        "PURPLE_THRONE_E": {
+          "rect": [
+            32,
+            320,
+            32,
+            96
+          ],
+          "class": "prop",
+          "category": "mt-castle",
+          "tags": [
+            "castles"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          },
+          "seat": "right"
+        },
+        "PURPLE_THRONE_W": {
+          "rect": [
+            64,
+            320,
+            32,
+            96
+          ],
+          "class": "prop",
+          "category": "mt-castle",
+          "tags": [
+            "castles"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          },
+          "seat": "left"
+        },
+        "RED_DRAPES_CLOSED": {
+          "rect": [
+            96,
+            320,
+            32,
+            96
+          ],
+          "class": "wall-mount",
+          "category": "mt-castle",
+          "tags": [
+            "castles"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "wall"
+          ],
+          "placementAnchors": [
+            "structure"
+          ],
+          "collision": "none"
+        },
+        "RED_DRAPES_OPEN": {
+          "rect": [
+            128,
+            320,
+            64,
+            96
+          ],
+          "class": "wall-mount",
+          "category": "mt-castle",
+          "tags": [
+            "castles"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "wall"
+          ],
+          "placementAnchors": [
+            "structure"
+          ],
+          "collision": "none"
+        },
+        "RED_THRONE_E": {
+          "rect": [
+            192,
+            320,
+            32,
+            96
+          ],
+          "class": "prop",
+          "category": "mt-castle",
+          "tags": [
+            "castles"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          },
+          "seat": "right"
+        },
+        "RED_THRONE_W": {
+          "rect": [
+            224,
+            320,
+            32,
+            96
+          ],
+          "class": "prop",
+          "category": "mt-castle",
+          "tags": [
+            "castles"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          },
+          "seat": "left"
+        },
+        "SANDSTONE_PILLAR": {
+          "rect": [
+            256,
+            320,
+            32,
+            96
+          ],
+          "class": "prop",
+          "category": "mt-castle",
+          "tags": [
+            "castles"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          }
+        },
+        "SILVER_PILLAR": {
+          "rect": [
+            288,
+            320,
+            32,
+            96
+          ],
+          "class": "prop",
+          "category": "mt-castle",
+          "tags": [
+            "castles"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          }
+        },
+        "SLIM_BLACK_PILLAR": {
+          "rect": [
+            320,
+            320,
+            32,
+            96
+          ],
+          "class": "prop",
+          "category": "mt-castle",
+          "tags": [
+            "castles"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          }
+        },
+        "SLIM_GRAY_PILLAR": {
+          "rect": [
+            352,
+            320,
+            32,
+            96
+          ],
+          "class": "prop",
+          "category": "mt-castle",
+          "tags": [
+            "castles"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          }
+        },
+        "SLIM_IVORY_PILLAR": {
+          "rect": [
+            384,
+            320,
+            32,
+            96
+          ],
+          "class": "prop",
+          "category": "mt-castle",
+          "tags": [
+            "castles"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          }
+        },
+        "WHITE_DRAPES_OPEN": {
+          "rect": [
+            416,
+            320,
+            64,
+            96
+          ],
+          "class": "wall-mount",
+          "category": "mt-castle",
+          "tags": [
+            "castles"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "wall"
+          ],
+          "placementAnchors": [
+            "structure"
+          ],
+          "collision": "none"
+        },
+        "WHITE_THRONE_E": {
+          "rect": [
+            480,
+            320,
+            32,
+            96
+          ],
+          "class": "prop",
+          "category": "mt-castle",
+          "tags": [
+            "castles"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          },
+          "seat": "right"
+        },
+        "WHITE_THRONE_W": {
+          "rect": [
+            0,
+            416,
+            32,
+            96
+          ],
+          "class": "prop",
+          "category": "mt-castle",
+          "tags": [
+            "castles"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          },
+          "seat": "left"
+        },
+        "BLACK_STONE_WOLF": {
+          "rect": [
+            32,
+            416,
+            64,
+            64
+          ],
+          "class": "prop",
+          "category": "mt-castle",
+          "tags": [
+            "castles"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 2,
+            "rows": 1
+          }
+        },
+        "BLUE_FOLDING_SCREEN": {
+          "rect": [
+            96,
+            416,
+            32,
+            64
+          ],
+          "class": "prop",
+          "category": "mt-castle",
+          "tags": [
+            "castles"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          }
+        },
+        "BLUE_SWAG": {
+          "rect": [
+            128,
+            416,
+            96,
+            64
+          ],
+          "class": "wall-mount",
+          "category": "mt-castle",
+          "tags": [
+            "castles"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "wall"
+          ],
+          "placementAnchors": [
+            "structure"
+          ],
+          "collision": "none"
+        },
+        "BLUE_THRONE_S": {
+          "rect": [
+            224,
+            416,
+            32,
+            64
+          ],
+          "class": "prop",
+          "category": "mt-castle",
+          "tags": [
+            "castles"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          },
+          "seat": "down"
+        },
+        "CANDELABRA_LIT_A": {
+          "rect": [
+            256,
+            416,
+            32,
+            64
+          ],
+          "class": "prop",
+          "category": "mt-castle",
+          "tags": [
+            "castles"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          }
+        },
+        "CANDELABRA_LIT_B": {
+          "rect": [
+            288,
+            416,
+            32,
+            64
+          ],
+          "class": "prop",
+          "category": "mt-castle",
+          "tags": [
+            "castles"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          }
+        },
+        "CANDELABRA_UNLIT": {
+          "rect": [
+            320,
+            416,
+            32,
+            64
+          ],
+          "class": "prop",
+          "category": "mt-castle",
+          "tags": [
+            "castles"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          }
+        },
+        "GOLD_FOLDING_SCREEN": {
+          "rect": [
+            352,
+            416,
+            32,
+            64
+          ],
+          "class": "prop",
+          "category": "mt-castle",
+          "tags": [
+            "castles"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          }
+        },
+        "GOLD_SWAG": {
+          "rect": [
+            384,
+            416,
+            96,
+            64
+          ],
+          "class": "wall-mount",
+          "category": "mt-castle",
+          "tags": [
+            "castles"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "wall"
+          ],
+          "placementAnchors": [
+            "structure"
+          ],
+          "collision": "none"
+        },
+        "GOLD_THRONE_S": {
+          "rect": [
+            480,
+            416,
+            32,
+            64
+          ],
+          "class": "prop",
+          "category": "mt-castle",
+          "tags": [
+            "castles"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          },
+          "seat": "down"
+        },
+        "GRAY_STONE_WOLF": {
+          "rect": [
+            0,
+            512,
+            64,
+            64
+          ],
+          "class": "prop",
+          "category": "mt-castle",
+          "tags": [
+            "castles"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 2,
+            "rows": 1
+          }
+        },
+        "GREEN_SWAG": {
+          "rect": [
+            64,
+            512,
+            96,
+            64
+          ],
+          "class": "wall-mount",
+          "category": "mt-castle",
+          "tags": [
+            "castles"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "wall"
+          ],
+          "placementAnchors": [
+            "structure"
+          ],
+          "collision": "none"
+        },
+        "JAIL_BARS": {
+          "rect": [
+            160,
+            512,
+            64,
+            64
+          ],
+          "class": "prop",
+          "category": "mt-castle",
+          "tags": [
+            "castles"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 2,
+            "rows": 1
+          }
+        },
+        "JAIL_DOOR": {
+          "rect": [
+            224,
+            512,
+            32,
+            64
+          ],
+          "class": "wall-mount",
+          "category": "mt-castle",
+          "tags": [
+            "castles"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "wall"
+          ],
+          "placementAnchors": [
+            "structure"
+          ],
+          "collision": "none"
+        },
+        "JAIL_DOORWAY": {
+          "rect": [
+            256,
+            512,
+            96,
+            64
+          ],
+          "class": "structure",
+          "category": "mt-castle",
+          "tags": [
+            "castles"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "solid": [
+            "#.#"
+          ]
+        },
+        "LOOM_WITH_RED_CLOTH": {
+          "rect": [
+            352,
+            512,
+            64,
+            64
+          ],
+          "class": "prop",
+          "category": "mt-castle",
+          "tags": [
+            "castles"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 2,
+            "rows": 1
+          }
+        },
+        "PORTRAIT_OF_A_KING_IN_BLUE": {
+          "rect": [
+            416,
+            512,
+            32,
+            64
+          ],
+          "class": "wall-mount",
+          "category": "mt-castle",
+          "tags": [
+            "castles"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "wall"
+          ],
+          "placementAnchors": [
+            "structure"
+          ],
+          "collision": "none"
+        },
+        "PORTRAIT_OF_A_KING_IN_PURPLE": {
+          "rect": [
+            448,
+            512,
+            32,
+            64
+          ],
+          "class": "wall-mount",
+          "category": "mt-castle",
+          "tags": [
+            "castles"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "wall"
+          ],
+          "placementAnchors": [
+            "structure"
+          ],
+          "collision": "none"
+        },
+        "PORTRAIT_OF_A_KNIGHT_WITH_GREEN_PLUME": {
+          "rect": [
+            480,
+            512,
+            32,
+            64
+          ],
+          "class": "wall-mount",
+          "category": "mt-castle",
+          "tags": [
+            "castles"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "wall"
+          ],
+          "placementAnchors": [
+            "structure"
+          ],
+          "collision": "none"
+        },
+        "PORTRAIT_OF_A_KNIGHT_WITH_RED_PLUME": {
+          "rect": [
+            0,
+            576,
+            32,
+            64
+          ],
+          "class": "wall-mount",
+          "category": "mt-castle",
+          "tags": [
+            "castles"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "wall"
+          ],
+          "placementAnchors": [
+            "structure"
+          ],
+          "collision": "none"
+        },
+        "PORTRAIT_OF_A_QUEEN_IN_GOLD": {
+          "rect": [
+            32,
+            576,
+            32,
+            64
+          ],
+          "class": "wall-mount",
+          "category": "mt-castle",
+          "tags": [
+            "castles"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "wall"
+          ],
+          "placementAnchors": [
+            "structure"
+          ],
+          "collision": "none"
+        },
+        "PORTRAIT_OF_A_QUEEN_IN_PINK": {
+          "rect": [
+            64,
+            576,
+            32,
+            64
+          ],
+          "class": "wall-mount",
+          "category": "mt-castle",
+          "tags": [
+            "castles"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "wall"
+          ],
+          "placementAnchors": [
+            "structure"
+          ],
+          "collision": "none"
+        },
+        "PURPLE_THRONE_S": {
+          "rect": [
+            96,
+            576,
+            32,
+            64
+          ],
+          "class": "prop",
+          "category": "mt-castle",
+          "tags": [
+            "castles"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          },
+          "seat": "down"
+        },
+        "RED_FOLDING_SCREEN": {
+          "rect": [
+            128,
+            576,
+            32,
+            64
+          ],
+          "class": "prop",
+          "category": "mt-castle",
+          "tags": [
+            "castles"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          }
+        },
+        "RED_SWAG": {
+          "rect": [
+            160,
+            576,
+            96,
+            64
+          ],
+          "class": "wall-mount",
+          "category": "mt-castle",
+          "tags": [
+            "castles"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "wall"
+          ],
+          "placementAnchors": [
+            "structure"
+          ],
+          "collision": "none"
+        },
+        "RED_THRONE_S": {
+          "rect": [
+            256,
+            576,
+            32,
+            64
+          ],
+          "class": "prop",
+          "category": "mt-castle",
+          "tags": [
+            "castles"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          },
+          "seat": "down"
+        },
+        "SANDSTONE_WOLF": {
+          "rect": [
+            288,
+            576,
+            64,
+            64
+          ],
+          "class": "prop",
+          "category": "mt-castle",
+          "tags": [
+            "castles"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 2,
+            "rows": 1
+          }
+        },
+        "SKELETON_IN_CHAINS": {
+          "rect": [
+            352,
+            576,
+            32,
+            64
+          ],
+          "class": "wall-mount",
+          "category": "mt-castle",
+          "tags": [
+            "castles"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "wall"
+          ],
+          "placementAnchors": [
+            "structure"
+          ],
+          "collision": "none"
+        },
+        "SQUARE_STONE_SLAB": {
+          "rect": [
+            384,
+            576,
+            32,
+            64
+          ],
+          "class": "prop",
+          "category": "mt-castle",
+          "tags": [
+            "castles"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          }
+        },
+        "STAIRCASE_RISING_E": {
+          "rect": [
+            416,
+            576,
+            64,
+            64
+          ],
+          "class": "prop",
+          "category": "mt-castle",
+          "tags": [
+            "castles"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 2,
+            "rows": 1
+          }
+        },
+        "STAIRCASE_RISING_W": {
+          "rect": [
+            0,
+            640,
+            64,
+            64
+          ],
+          "class": "prop",
+          "category": "mt-castle",
+          "tags": [
+            "castles"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 2,
+            "rows": 1
+          }
+        },
+        "THRONE_N": {
+          "rect": [
+            64,
+            640,
+            32,
+            64
+          ],
+          "class": "prop",
+          "category": "mt-castle",
+          "tags": [
+            "castles"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          },
+          "seat": "up"
+        },
+        "WALL_TORCH_LIT_A": {
+          "rect": [
+            96,
+            640,
+            32,
+            64
+          ],
+          "class": "wall-mount",
+          "category": "mt-castle",
+          "tags": [
+            "castles"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "wall"
+          ],
+          "placementAnchors": [
+            "structure"
+          ],
+          "collision": "none"
+        },
+        "WALL_TORCH_LIT_B": {
+          "rect": [
+            128,
+            640,
+            32,
+            64
+          ],
+          "class": "wall-mount",
+          "category": "mt-castle",
+          "tags": [
+            "castles"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "wall"
+          ],
+          "placementAnchors": [
+            "structure"
+          ],
+          "collision": "none"
+        },
+        "WALL_TORCH_LIT_C": {
+          "rect": [
+            160,
+            640,
+            32,
+            64
+          ],
+          "class": "wall-mount",
+          "category": "mt-castle",
+          "tags": [
+            "castles"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "wall"
+          ],
+          "placementAnchors": [
+            "structure"
+          ],
+          "collision": "none"
+        },
+        "WALL_TORCH_UNLIT": {
+          "rect": [
+            192,
+            640,
+            32,
+            64
+          ],
+          "class": "wall-mount",
+          "category": "mt-castle",
+          "tags": [
+            "castles"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "wall"
+          ],
+          "placementAnchors": [
+            "structure"
+          ],
+          "collision": "none"
+        },
+        "WHITE_FOLDING_SCREEN": {
+          "rect": [
+            224,
+            640,
+            32,
+            64
+          ],
+          "class": "prop",
+          "category": "mt-castle",
+          "tags": [
+            "castles"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          }
+        },
+        "WHITE_STONE_WOLF": {
+          "rect": [
+            256,
+            640,
+            64,
+            64
+          ],
+          "class": "prop",
+          "category": "mt-castle",
+          "tags": [
+            "castles"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 2,
+            "rows": 1
+          }
+        },
+        "WHITE_THRONE_S": {
+          "rect": [
+            320,
+            640,
+            32,
+            64
+          ],
+          "class": "prop",
+          "category": "mt-castle",
+          "tags": [
+            "castles"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          },
+          "seat": "down"
+        },
+        "PILE_OF_BONES": {
+          "rect": [
+            352,
+            640,
+            32,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-castle",
+          "tags": [
+            "castles"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          }
+        },
+        "PILE_OF_SKULLS": {
+          "rect": [
+            384,
+            640,
+            32,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-castle",
+          "tags": [
+            "castles"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          }
+        },
+        "ROUND_STONE_SLAB": {
+          "rect": [
+            416,
+            640,
+            32,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-castle",
+          "tags": [
+            "castles"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          }
+        },
+        "STONE_ALTAR": {
+          "rect": [
+            448,
+            640,
+            64,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-castle",
+          "tags": [
+            "castles"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 2,
+            "rows": 1
+          }
+        },
+        "WALL_CHAINS": {
+          "rect": [
+            0,
+            704,
+            32,
+            32
+          ],
+          "class": "wall-mount",
+          "category": "mt-castle",
+          "tags": [
+            "castles"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "wall"
+          ],
+          "placementAnchors": [
+            "structure"
+          ],
+          "collision": "none"
+        },
+        "WALL_CRACK": {
+          "rect": [
+            32,
+            704,
+            32,
+            32
+          ],
+          "class": "wall-mount",
+          "category": "mt-castle",
+          "tags": [
+            "castles"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "wall"
+          ],
+          "placementAnchors": [
+            "structure"
+          ],
+          "collision": "none"
+        },
+        "WALL_MOSS": {
+          "rect": [
+            64,
+            704,
+            32,
+            32
+          ],
+          "class": "wall-mount",
+          "category": "mt-castle",
+          "tags": [
+            "castles"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "wall"
+          ],
+          "placementAnchors": [
+            "structure"
+          ],
+          "collision": "none"
+        }
+      }
+    },
+    {
+      "key": "authored-castles-drawn",
+      "title": "Castles: drawn for Manytowns",
+      "path": "themes/castles/assets/drawn-castles/drawn.png",
+      "keepFrame": true,
+      "promotion": {
+        "folder": "drawn-castles",
+        "packName": "props-authored-castles-drawn",
+        "retone": "lut",
+        "copyright": "Castles, drawn for Manytowns"
+      },
+      "prefabs": {
+        "BLUE_BANNER_WITH_TOWER": {
+          "rect": [
+            0,
+            0,
+            32,
+            64
+          ],
+          "class": "wall-mount",
+          "category": "mt-castle",
+          "tags": [
+            "castles"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "wall"
+          ],
+          "placementAnchors": [
+            "structure"
+          ],
+          "collision": "none"
+        },
+        "GREEN_BANNER_WITH_TREE": {
+          "rect": [
+            32,
+            0,
+            32,
+            64
+          ],
+          "class": "wall-mount",
+          "category": "mt-castle",
+          "tags": [
+            "castles"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "wall"
+          ],
+          "placementAnchors": [
+            "structure"
+          ],
+          "collision": "none"
+        },
+        "PURPLE_BANNER_WITH_STAR": {
+          "rect": [
+            64,
+            0,
+            32,
+            64
+          ],
+          "class": "wall-mount",
+          "category": "mt-castle",
+          "tags": [
+            "castles"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "wall"
+          ],
+          "placementAnchors": [
+            "structure"
+          ],
+          "collision": "none"
+        },
+        "RED_BANNER_WITH_CROWN": {
+          "rect": [
+            96,
+            0,
+            32,
+            64
+          ],
+          "class": "wall-mount",
+          "category": "mt-castle",
+          "tags": [
+            "castles"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "wall"
+          ],
+          "placementAnchors": [
+            "structure"
+          ],
+          "collision": "none"
+        },
+        "SUIT_OF_ARMOR": {
+          "rect": [
+            128,
+            0,
+            32,
+            64
+          ],
+          "class": "prop",
+          "category": "mt-castle",
+          "tags": [
+            "castles"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          }
+        },
+        "TAPESTRY_OF_A_CASTLE": {
+          "rect": [
+            160,
+            0,
+            96,
+            64
+          ],
+          "class": "wall-mount",
+          "category": "mt-castle",
+          "tags": [
+            "castles"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "wall"
+          ],
+          "placementAnchors": [
+            "structure"
+          ],
+          "collision": "none"
+        },
+        "BLUE_SHIELD_AND_SWORDS": {
+          "rect": [
+            256,
+            0,
+            32,
+            32
+          ],
+          "class": "wall-mount",
+          "category": "mt-castle",
+          "tags": [
+            "castles"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "wall"
+          ],
+          "placementAnchors": [
+            "structure"
+          ],
+          "collision": "none"
+        },
+        "RED_SHIELD_AND_SWORDS": {
+          "rect": [
+            288,
+            0,
+            32,
+            32
+          ],
+          "class": "wall-mount",
+          "category": "mt-castle",
+          "tags": [
+            "castles"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "wall"
+          ],
+          "placementAnchors": [
+            "structure"
+          ],
+          "collision": "none"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,1284 @@
+{
+  "schemaVersion": "prop-presentation-taxonomy@1",
+  "taxonomyRevision": 3,
+  "manifestSourceDigest": "7b37df5a6721a58b57b3848050b6b9a0a82396c0301c650d52581bb45b784ebc",
+  "classificationInputDigest": "373e88eec2283856de35b1c96dde14bed15da5de6c847f9e24ff36f3a3df5586",
+  "itemCount": 117,
+  "categories": [
+    {
+      "id": "mt-building",
+      "label": "Building Pieces",
+      "order": 1,
+      "description": "Doors, windows, floors, columns, pillars, canopies, bridges, and structural sections."
+    },
+    {
+      "id": "mt-structures",
+      "label": "Structures & Shelters",
+      "order": 2,
+      "description": "Tents, market stalls, sheds, outhouses, stages, roof sections, and other complete placeable structures."
+    },
+    {
+      "id": "mt-furniture",
+      "label": "Furniture & Decor",
+      "order": 3,
+      "description": "Beds, seating, tables, counters, shelving, cabinets, curtains, paintings, statuary, and room decor."
+    },
+    {
+      "id": "mt-storage",
+      "label": "Crates, Barrels & Sacks",
+      "order": 4,
+      "description": "Crates, barrels, chests, sacks, baskets, hay, firewood, and stored cargo."
+    },
+    {
+      "id": "mt-containers",
+      "label": "Bottles, Pots & Buckets",
+      "order": 5,
+      "description": "Bottles, pots, buckets, cauldrons, bowls, plates, and other portable vessels."
+    },
+    {
+      "id": "mt-workshop",
+      "label": "Workshop & Tools",
+      "order": 6,
+      "description": "Anvils, blacksmithing equipment, farm and hand tools, workbenches, and craft gear."
+    },
+    {
+      "id": "mt-weapons",
+      "label": "Weapons & Training",
+      "order": 7,
+      "description": "Bows, crossbows, arrows, spears, axes, weapon racks, armor, and targets."
+    },
+    {
+      "id": "mt-fire-light",
+      "label": "Fire & Light",
+      "order": 8,
+      "description": "Torches, lanterns, braziers, fires, hearths, stoves, ovens, and heaters."
+    },
+    {
+      "id": "mt-signs",
+      "label": "Signs & Markers",
+      "order": 9,
+      "description": "Wayfinding and shop signs, banners, flags, grave markers, and monuments."
+    },
+    {
+      "id": "mt-town-fixtures",
+      "label": "Street & Town Fixtures",
+      "order": 10,
+      "description": "Bins, traffic control, fountains, wells, clotheslines, civic apparatus, and street fixtures."
+    },
+    {
+      "id": "mt-vehicles",
+      "label": "Vehicles & Carts",
+      "order": 11,
+      "description": "Cars, carts, wagons, wheels, tires, and vehicle parts."
+    },
+    {
+      "id": "mt-trees",
+      "label": "Trees & Bushes",
+      "order": 12,
+      "description": "Trees, conifers, bushes, shrubs, stumps, and woody deadfall."
+    },
+    {
+      "id": "mt-plants",
+      "label": "Plants & Ground Cover",
+      "order": 13,
+      "description": "Flowers, grasses, reeds, vines, fungi, cacti, and low vegetation."
+    },
+    {
+      "id": "mt-terrain",
+      "label": "Rocks & Ground Details",
+      "order": 14,
+      "description": "Rocks, sand features, puddles, bones, and natural ground dressing."
+    },
+    {
+      "id": "mt-ruins",
+      "label": "Ruins & Scrap",
+      "order": 15,
+      "description": "Rubble, broken floors, ruined structures, debris, and salvage."
+    },
+    {
+      "id": "mt-food",
+      "label": "Food & Meals",
+      "order": 16,
+      "description": "Bread, cakes, fruit, vegetables, meat, fish, wine, and meals in a bowl or on a plate."
+    },
+    {
+      "id": "mt-castle",
+      "label": "Castle & Hall",
+      "order": 17,
+      "description": "Thrones, pillars, banners, banquet tables, fireplaces, drapes and a dungeon."
+    }
+  ],
+  "items": [
+    {
+      "manifestKey": "mt:authored-castles-bright:BLACK_DRAPES_OPEN",
+      "sourceDigest": "8ab16f72f30b4bbfb4e6d185a8094c49cc1ab98a8775136c93a73867d5ebb2e4",
+      "semanticInputDigest": "617f51567120415cf5e3bc9dece6c648156954330a5ad4d5fc02ec0d91d443a1",
+      "presentationCategory": "mt-castle",
+      "tags": [
+        "castles"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:BLACK_PILLAR",
+      "sourceDigest": "9dcb7dbb8c8407d84da19aa4751a124cc4f9334611dfcaf701f0b72ae07b0994",
+      "semanticInputDigest": "9b0f77ae7275d6ad81d913da804bd5e6313f40dc7f21a3a7672fbff2d71daff9",
+      "presentationCategory": "mt-castle",
+      "tags": [
+        "castles"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:BLACK_STONE_WOLF",
+      "sourceDigest": "e5f04053c3804eb6a08bf8be7745b24e1cf9f62391efbf639d865d43fa55d2cc",
+      "semanticInputDigest": "07eaf71b47605fa5d97abdc9cccfe103e44c2aef6046cdf1d1b07c7b2364fc06",
+      "presentationCategory": "mt-castle",
+      "tags": [
+        "castles"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:BLUE_DRAPES_CLOSED",
+      "sourceDigest": "5ff9b8c5f120d673db5d51601eed04733465b5082f07c8f64a4895046b12e3db",
+      "semanticInputDigest": "77ac6e8083eddaf072390ec2d2b39f21f7cd45e77afadee33df82f270297d568",
+      "presentationCategory": "mt-castle",
+      "tags": [
+        "castles"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:BLUE_DRAPES_OPEN",
+      "sourceDigest": "2788957d2f8199f6da55c5ec4df22c508a3eed0c8cc40fa52d068cb98b9ed108",
+      "semanticInputDigest": "fdac3b4f6c3b8e5692d1d2b4e121920d1f5c4c2b27ec74ed1c5d86584c413269",
+      "presentationCategory": "mt-castle",
+      "tags": [
+        "castles"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:BLUE_FOLDING_SCREEN",
+      "sourceDigest": "c00114524b02ef3a582ddf6a3eea79f3e8037f1bce9f8a16b39cd4ee5a94763a",
+      "semanticInputDigest": "a8cbdae0a999a0d9d891c2a74a82e3167325bed0613da1b73db91c0ef4da4891",
+      "presentationCategory": "mt-castle",
+      "tags": [
+        "castles"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:BLUE_SWAG",
+      "sourceDigest": "d578c1289a2eafb6c0e7fcec0cf81633d8b8ce9084da44062b522eccfad379d9",
+      "semanticInputDigest": "b1f3e6ce5e0fcd4747bd3e8a1bbed8ae73ce731ecf69bce6f3d7f7f6822c4066",
+      "presentationCategory": "mt-castle",
+      "tags": [
+        "castles"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:BLUE_THRONE_E",
+      "sourceDigest": "e960ba137450b49be4ac155ccfa08eff4abc4f6d29d38749598d9f7b2e300de2",
+      "semanticInputDigest": "e46d537c985bfcea3bce8bd3deeac0984d78f589229b83710af62fda83b8958c",
+      "presentationCategory": "mt-castle",
+      "tags": [
+        "castles"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:BLUE_THRONE_S",
+      "sourceDigest": "0a558bb7708d8d65ec8c4e48aaef944bc9fdb8645073cd8f4db044d74c392b31",
+      "semanticInputDigest": "a86f52d142bca9795c416f9e246f9c815963d3ccf18409d0a4fbff391a229395",
+      "presentationCategory": "mt-castle",
+      "tags": [
+        "castles"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:BLUE_THRONE_W",
+      "sourceDigest": "bb0b8054c657077b292743a5aed13da4cb5ccfe1b36363016e61fa8e08a74f03",
+      "semanticInputDigest": "adbc2d951b461b890b8092a50238255e39c2a29d194a5ac52b9f9a082e541e9e",
+      "presentationCategory": "mt-castle",
+      "tags": [
+        "castles"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:BLUE_VINE_PILLAR",
+      "sourceDigest": "3cdcdc3b8179b4024517059f6da71f5aa34b63f81c317d8624d473a6bccf717d",
+      "semanticInputDigest": "c1f869ed7d11d9122f6f1d1e336d921c446e4b2a3eabf77470663eca20106c9a",
+      "presentationCategory": "mt-castle",
+      "tags": [
+        "castles"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:CANDELABRA_LIT_A",
+      "sourceDigest": "87b20615f99caa106261828e3f524bb64d94150eb1fe83bb5ed31c15daa65e23",
+      "semanticInputDigest": "f19f5239716af4dd6fdf9a8e3df587c9e25a3c61291602d341b77db721ca6a03",
+      "presentationCategory": "mt-castle",
+      "tags": [
+        "castles"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:CANDELABRA_LIT_B",
+      "sourceDigest": "575c85ff1899fd1d6d6e06ce3f2347253f0d1cdd3a046c4ce0f1371ab1a2fa07",
+      "semanticInputDigest": "5285977ad7581ca6578f84eae020086a34a7e087fa709e8f7d579a5087c7e82c",
+      "presentationCategory": "mt-castle",
+      "tags": [
+        "castles"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:CANDELABRA_UNLIT",
+      "sourceDigest": "627d355bb0ac3ca0a901b84e06bcc5cfffc47a1b5193f61a278c44cc63825134",
+      "semanticInputDigest": "ce6013d63b4e2a20ea5830dbc94b053047418be717be621ae0ad024859fde306",
+      "presentationCategory": "mt-castle",
+      "tags": [
+        "castles"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:DAIS_WITH_STEPS",
+      "sourceDigest": "f3e6dd232f084ed59a778d0971b5eb3adfb80b561d42ba3f1d38c032b68d6207",
+      "semanticInputDigest": "11e3ddde34ca9ee52aa642e54c5aca8a98a48b10121e7799b86359ad006c4e07",
+      "presentationCategory": "mt-castle",
+      "tags": [
+        "castles"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:GOLDEN_FOUNTAIN",
+      "sourceDigest": "1d45d7a1983e37097329ec548fb9493bb2aaff5bca554459894d394cde727a95",
+      "semanticInputDigest": "c990d838da3b19f4b812e84867bafe95b24dc34db9830ac0c6b8abc79cc89d5f",
+      "presentationCategory": "mt-castle",
+      "tags": [
+        "castles"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:GOLD_DRAPES_CLOSED",
+      "sourceDigest": "73622dcf24ceaf98064b74ad6d088cea659b80ca87e20fe594210e65bd5f0ea3",
+      "semanticInputDigest": "05337f84cdfa70a6073a71056237d84dd6b204b396d29f9dc26159fd08e28a57",
+      "presentationCategory": "mt-castle",
+      "tags": [
+        "castles"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:GOLD_DRAPES_OPEN",
+      "sourceDigest": "542fce05a7c2707bf2dd677db5664968e601d8bb2aeb493f6788f710acbff9c2",
+      "semanticInputDigest": "64570907507ccdc9c8ec1273ba7af118f75e7d4369bc7e192fd5a0e98ec2cd8c",
+      "presentationCategory": "mt-castle",
+      "tags": [
+        "castles"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:GOLD_FOLDING_SCREEN",
+      "sourceDigest": "4921bc7b7855e46705852b2d1daf59ebd861429ce59489f20949e3ce6d81325a",
+      "semanticInputDigest": "f4a794420cf6a2df4d580c1ee7b6bcfce4d5e43bb7073d31cd6ca148ed192fb4",
+      "presentationCategory": "mt-castle",
+      "tags": [
+        "castles"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:GOLD_SWAG",
+      "sourceDigest": "ba7c34e7000166cb4d6bf913d5e08f5bec3bb9cc4addc07c5e225291d48c509b",
+      "semanticInputDigest": "074273a5ee762ceb8bc2a33e176dab16ced592333134724afd16c09428c612fe",
+      "presentationCategory": "mt-castle",
+      "tags": [
+        "castles"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:GOLD_THRONE_E",
+      "sourceDigest": "9683b9174e68626095074f5b93899b116512f1963175c4d4a901e167b583cb5f",
+      "semanticInputDigest": "3368fb32fed4d586d03a50cfb8980cd9abd2e4a553d83b30a20c907a0469f442",
+      "presentationCategory": "mt-castle",
+      "tags": [
+        "castles"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:GOLD_THRONE_S",
+      "sourceDigest": "f1ac656c9ca10f9ef300d9aa2855493a881eb884888543a18edaaf24158b6721",
+      "semanticInputDigest": "0a2824f6d5e9bee952ac560e1530ea3cdf15bbdc585019fb2635250139d09ee9",
+      "presentationCategory": "mt-castle",
+      "tags": [
+        "castles"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:GOLD_THRONE_W",
+      "sourceDigest": "5d1d2c61e465e94be045051914bcc8af1c4b99e58a484f0ccdbb4bf096479fbb",
+      "semanticInputDigest": "a8dc89b1e5c257f5f9114b5808ae45cdddac5ea83b06c9f3eb31efafc574a374",
+      "presentationCategory": "mt-castle",
+      "tags": [
+        "castles"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:GOLD_VINE_PILLAR",
+      "sourceDigest": "79e731ececd53c3b78b3c72a11f338e7aed2fcc2c1591c902a596205742a68b8",
+      "semanticInputDigest": "1eec71878ef6b004a001c1a773cf8cfa080962014637dee1ba448eefa1950073",
+      "presentationCategory": "mt-castle",
+      "tags": [
+        "castles"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:GRAND_FIREPLACE_BURNING_A",
+      "sourceDigest": "7600cd8c21d157bf9bcdace68fc2c14deabbde37e8aa75f8a1f43601bb15f7eb",
+      "semanticInputDigest": "94c8947165651919d2934c9bab1cd7f9bcad0e8136a7fe7407d5c3f6bb51a55f",
+      "presentationCategory": "mt-castle",
+      "tags": [
+        "castles"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:GRAND_FIREPLACE_BURNING_B",
+      "sourceDigest": "375ac0254d45ff62576f9be11fd2faefaa441590447d1df25c4bf747d8516610",
+      "semanticInputDigest": "53af16e4ef7b3edce9b7a0ce5c18ffa2d9ded48ef993cf00dfd1f0b0590fa5e8",
+      "presentationCategory": "mt-castle",
+      "tags": [
+        "castles"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:GRAND_FIREPLACE_BURNING_C",
+      "sourceDigest": "f11093f7456d18cc3a028bbc2ff09f88a471955a83d45633a6656eda43e0a85c",
+      "semanticInputDigest": "e5db0421950b5ed53907df43529da30f7065fbbae8c5028ecf66ec66a0448b17",
+      "presentationCategory": "mt-castle",
+      "tags": [
+        "castles"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:GRAND_FIREPLACE_OUT",
+      "sourceDigest": "28578d2ffac4c4f62bb5c9e9bf98d3c14b30cfe6ddc47d61edaffdac0b61e60c",
+      "semanticInputDigest": "9b2de5f0dd3a69c17f3cede052a4848b2809f6bee58dbde0a5838623ffd75342",
+      "presentationCategory": "mt-castle",
+      "tags": [
+        "castles"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:GRAND_STAIRCASE",
+      "sourceDigest": "21249392828dee7cb8b24cf5f4506e4a03865c70dd76c1b0c786f3058a0b954f",
+      "semanticInputDigest": "940674052ce594cec92df5cc9d34ae3882b7fad67e50e04d314ab929f3cb4ad0",
+      "presentationCategory": "mt-castle",
+      "tags": [
+        "castles"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:GRAY_PILLAR",
+      "sourceDigest": "271da9100dfa615fcd0919055c05e56fa1d20a4aeba156d0ef24f2d9262de884",
+      "semanticInputDigest": "1169bf253f851040ab6c356e3a7aa930ad49d0245b54e6621b4f68d1d50f03ee",
+      "presentationCategory": "mt-castle",
+      "tags": [
+        "castles"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:GRAY_STONE_WOLF",
+      "sourceDigest": "3787f2af559f93061ac74c04dbd26db032719739f8b73231acb1bd30e2c1df51",
+      "semanticInputDigest": "6485db66b98c632bd236aa342e836e3661905e177aca91658111a74f6cefce77",
+      "presentationCategory": "mt-castle",
+      "tags": [
+        "castles"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:GREEN_DRAPES_CLOSED",
+      "sourceDigest": "8c777a7234d2f0002012b84a3322e3c8b4dde74c8d754a00e0f751fcf9602191",
+      "semanticInputDigest": "e38456fe09da322e6713d4e6ddb24200ce603103e6dcdb96b42f8f727e2fdbca",
+      "presentationCategory": "mt-castle",
+      "tags": [
+        "castles"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:GREEN_DRAPES_OPEN",
+      "sourceDigest": "5134bf5582f4e25e2801fa15b02dedde5d5e8302c8940714b1105abac19e6e44",
+      "semanticInputDigest": "d82a45015633f38e3fb3c548cfdc5e0d5ee58ae8d3ace0f4326a46d61f993f64",
+      "presentationCategory": "mt-castle",
+      "tags": [
+        "castles"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:GREEN_SWAG",
+      "sourceDigest": "61e7e1f9f840649185e986a10801791bf213f6ce59142a1dbb0831a4535b81ce",
+      "semanticInputDigest": "324453370747ab470f86eec55e56b3b4dda773a6becd576eaa18dac93701723a",
+      "presentationCategory": "mt-castle",
+      "tags": [
+        "castles"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:GREEN_VINE_PILLAR",
+      "sourceDigest": "baed80f325109b95c1f73d3ca78e7e8544f25e9a9332478393b2e9bca989a8ba",
+      "semanticInputDigest": "36436e43aabd34a84ff8cbbfc70c1b5cfae7c7da5f42cf3501a1c874ae7c437d",
+      "presentationCategory": "mt-castle",
+      "tags": [
+        "castles"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:IVORY_PILLAR",
+      "sourceDigest": "040c77644ae5cd6659ec20adfff0c4bc85dd887062c00b48afb0d8bf528a4b49",
+      "semanticInputDigest": "322e00c4bea5b35cda13afe2aae3ecfe6d16db43fd4dc83a7435a167b7feac3d",
+      "presentationCategory": "mt-castle",
+      "tags": [
+        "castles"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:JAIL_BARS",
+      "sourceDigest": "ec5875782c1fb79e77029ec0fce6773173480e18cddb45faa05686f805f69597",
+      "semanticInputDigest": "9bf9bc1dc79822df2114a68777d7c5563bc5069b274330b268a9be4c3360ed69",
+      "presentationCategory": "mt-castle",
+      "tags": [
+        "castles"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:JAIL_DOOR",
+      "sourceDigest": "40f78d951fb9a2bf12fc3d5d673a5c10eff9201ed8dc7a8645fad3c8e3c70cc4",
+      "semanticInputDigest": "83af0e88f7560d001c8bee6a217261adfacb25b8ca875a67b46b73d8570a263f",
+      "presentationCategory": "mt-castle",
+      "tags": [
+        "castles"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:JAIL_DOORWAY",
+      "sourceDigest": "9246f6cd67a1c4e7cce5c377e3c5b7ea75de3246465bbe8a3e3747972a87d42a",
+      "semanticInputDigest": "23d204fdae33cd245d46130bbc79342f983dd196c5871b8daf065fb525eabf28",
+      "presentationCategory": "mt-castle",
+      "tags": [
+        "castles"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:JAIL_SIDE_BARS_LEFT",
+      "sourceDigest": "b3283047321e072dec78fa88c55878c7a3235df37e1c1b4db13a05ac4897680a",
+      "semanticInputDigest": "6e35bef32f7342392c477dcc7c4591c8ae5e1e81553abcd31a2b90bc437a62b7",
+      "presentationCategory": "mt-castle",
+      "tags": [
+        "castles"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:JAIL_SIDE_BARS_RIGHT",
+      "sourceDigest": "8814b2cb44e988089c0dfd36dc7c967c60ef08f09b94954d592adb673f52c2ed",
+      "semanticInputDigest": "f76682347d4690e11e52148093decb9308f97a19b3e5d83f7d8bf37ca76751a7",
+      "presentationCategory": "mt-castle",
+      "tags": [
+        "castles"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:LOOM_WITH_RED_CLOTH",
+      "sourceDigest": "89fceeebc37a1df900eb3381415fa5ebf7e7ba97fcb6b3f2235d2428f42c292a",
+      "semanticInputDigest": "9ed069ded2cb0b5c57ea893438b67047272a0ed2a5e42310b0c28566d6096090",
+      "presentationCategory": "mt-castle",
+      "tags": [
+        "castles"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:PILE_OF_BONES",
+      "sourceDigest": "f41c3de0db1d1f7c15e7f722ea1f42bce2f937083e18a9dbf21d4807719b5174",
+      "semanticInputDigest": "9540b6ef6df77de396cebb1b908c34b4f99572072a9d3019cd70eb5c7a78bad0",
+      "presentationCategory": "mt-castle",
+      "tags": [
+        "castles"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:PILE_OF_SKULLS",
+      "sourceDigest": "d521c56ef8bda33b527d3b2ef3c7e9f94f91e8e051ec82ac147b0e9a4d5560ed",
+      "semanticInputDigest": "202bbfd9913d94c1ab9758a82e1ccfd0df38ac47b505d1f821e4a232124f2900",
+      "presentationCategory": "mt-castle",
+      "tags": [
+        "castles"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:PORTRAIT_OF_A_KING_IN_BLUE",
+      "sourceDigest": "ea5f273182054ccdea1b8a74a7d068cd8592a68c605de49f38decafc3c11b3f4",
+      "semanticInputDigest": "ce05b12bb66cef1e18b04adfed7e22b505ae9d91cd6c10f0ea1b4b437ff31418",
+      "presentationCategory": "mt-castle",
+      "tags": [
+        "castles"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:PORTRAIT_OF_A_KING_IN_PURPLE",
+      "sourceDigest": "ffdad5881e4ba893c46f299d71d9e6a11441ea041842123eb1a8f42fb3401265",
+      "semanticInputDigest": "a7c1b5f817b53e4b5dba56bfbf6c7193a1e592ec76d0e51c74b3c364ec88f738",
+      "presentationCategory": "mt-castle",
+      "tags": [
+        "castles"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:PORTRAIT_OF_A_KNIGHT_WITH_GREEN_PLUME",
+      "sourceDigest": "7349ae3367430ea60116280f42b2fe9f9475e4d38deff145abc98955d266f4b1",
+      "semanticInputDigest": "356d27bf9161f9923061b8a4e64a889073d6abaf8a309c011496928fcf105bd9",
+      "presentationCategory": "mt-castle",
+      "tags": [
+        "castles"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:PORTRAIT_OF_A_KNIGHT_WITH_RED_PLUME",
+      "sourceDigest": "13f49704438603b478e8b2a6fdc9c99177b95d8a71186daf733fc42ad4e1866c",
+      "semanticInputDigest": "c9ff8a5e876310ee5a76be48e9c137ff9d83c079877a3cb6d1a9f12318b28429",
+      "presentationCategory": "mt-castle",
+      "tags": [
+        "castles"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:PORTRAIT_OF_A_QUEEN_IN_GOLD",
+      "sourceDigest": "754032c0796bbb5a34d0a7f066f5c8e4f69dcc26a4a3a84d901de3208d2069c6",
+      "semanticInputDigest": "3d81b57cec5793f60229a0f37f4abe4901808ca705465ed6bc5eac86ea911d13",
+      "presentationCategory": "mt-castle",
+      "tags": [
+        "castles"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:PORTRAIT_OF_A_QUEEN_IN_PINK",
+      "sourceDigest": "535050e871df17dcae315ab50a8eebe50e116314168e202f27ecf71a43034e92",
+      "semanticInputDigest": "9d669be5d161659fd05ef9c191c699ee20b6a0386781f4120b4272c327520fec",
+      "presentationCategory": "mt-castle",
+      "tags": [
+        "castles"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:PURPLE_THRONE_E",
+      "sourceDigest": "8a67f14e5955a53f99c5ce196a652077ad571fef9b816fc15a62b055e7f28b74",
+      "semanticInputDigest": "ba54a2f253e6c6ef615d24105305d64ccb79e33d989b40f649d991c806c254f3",
+      "presentationCategory": "mt-castle",
+      "tags": [
+        "castles"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:PURPLE_THRONE_S",
+      "sourceDigest": "a1d6ee45f2285ee24728260b0500161654464c799ff10cee2b2e34cb6ed1c5ad",
+      "semanticInputDigest": "8f7eec5618eb5317a7154f6e5e3f66f26a79ee7b6db7c963971236789653938a",
+      "presentationCategory": "mt-castle",
+      "tags": [
+        "castles"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:PURPLE_THRONE_W",
+      "sourceDigest": "2c7483d0a95313bbd93a1b144c4b76474396822deb8a2b1d3e1f2f4ee1dba219",
+      "semanticInputDigest": "96ba210a064f26d7c71d5056e651e5fa9f004fe49bdcee32c9ceb3fe4048b269",
+      "presentationCategory": "mt-castle",
+      "tags": [
+        "castles"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:PURPLE_VINE_PILLAR",
+      "sourceDigest": "db1a77897af2dbffdd3b97d115ab1abb5f5247a6944edddb9319dc802678a7d8",
+      "semanticInputDigest": "bbfb09ca2a749891ce9baed294933f0cd95e162738a59f96b57b44774587f3a1",
+      "presentationCategory": "mt-castle",
+      "tags": [
+        "castles"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:RED_DRAPES_CLOSED",
+      "sourceDigest": "44308d5b75760c944391e12c4c56d357ecabc9fc1d7243d543592d3a69b7f194",
+      "semanticInputDigest": "d01f112ef810412908e31e2e29dea4a017b1219f3db44624b6009d600454bfdc",
+      "presentationCategory": "mt-castle",
+      "tags": [
+        "castles"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:RED_DRAPES_OPEN",
+      "sourceDigest": "0f5348f59311eec3d0fc4af8fe32c9b862e36565dbf23aaa92b2dad8c870069c",
+      "semanticInputDigest": "cb2f577dc3e1c8cd5d56f4fe853c93bd95eb7d3ec90581a0c35d219cbea1681e",
+      "presentationCategory": "mt-castle",
+      "tags": [
+        "castles"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:RED_FOLDING_SCREEN",
+      "sourceDigest": "e9572d021f81a298bcf4b5a759c580cfa56b632d505471efe6fd288c0bbdee66",
+      "semanticInputDigest": "118b743eca2cb3e84cd0fb35b356dce50a21a4a051c4981233e6298c1608c779",
+      "presentationCategory": "mt-castle",
+      "tags": [
+        "castles"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:RED_SWAG",
+      "sourceDigest": "95b9866d049f53225eac99e847bc1724a7f8bb66d42d274b53813170ce6fa94d",
+      "semanticInputDigest": "2c5621e17451ca7ae7730b228822d0aeab2c35da8155006e34cee664e9419620",
+      "presentationCategory": "mt-castle",
+      "tags": [
+        "castles"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:RED_THRONE_E",
+      "sourceDigest": "afef230f09754355d95982eb9ddb3a3f84f0ffb42ff1fe72a271f30d1e4d3394",
+      "semanticInputDigest": "d373f746b2a052433c587a50abb93b4f4a98c6c6c77e19e895ccc64c36cf0f44",
+      "presentationCategory": "mt-castle",
+      "tags": [
+        "castles"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:RED_THRONE_S",
+      "sourceDigest": "c21e876f9d69ac44608a7216b2dc960b3b7b33bfc6470976264a4cc3a9f008c6",
+      "semanticInputDigest": "efe4eb90d3ec2448a8de3bc046aad6f141a4a37dedc8949ca6f241afd93b55e8",
+      "presentationCategory": "mt-castle",
+      "tags": [
+        "castles"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:RED_THRONE_W",
+      "sourceDigest": "2cde8cdb7e399a19772e3bffb88a4b89090efb88eceb03f13a28da84ad4db22b",
+      "semanticInputDigest": "72ce5228836adce40d84a7e8550e649b6252b15935ec5a054f3ec8ae8b10988c",
+      "presentationCategory": "mt-castle",
+      "tags": [
+        "castles"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:RED_VINE_PILLAR",
+      "sourceDigest": "e17d02186059a28f68ed33bc8fdf73de1816e754d72ce3a0cf3ee1032af589e6",
+      "semanticInputDigest": "63795672b78db72f648477a2cc63603a139c4e2fab0357ef13d61ebd8ea1c677",
+      "presentationCategory": "mt-castle",
+      "tags": [
+        "castles"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:ROUND_STONE_SLAB",
+      "sourceDigest": "9fea3416ac20732feeeafc13f8126afe8138c2aa16af5ff743ecd1c431964a82",
+      "semanticInputDigest": "ed2d2556003a9724a83debd2772dbefd4fe599cd5c5d0b92aa794be0c1db36e0",
+      "presentationCategory": "mt-castle",
+      "tags": [
+        "castles"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:SANDSTONE_PILLAR",
+      "sourceDigest": "381f60237064e6a55e83688b7fbf30be80a6bbdb2512a76491d1bb52c3ec967a",
+      "semanticInputDigest": "b42001a8ded35b561fa54ce5598f6c6a7b93407c43afe46a17afb33302eb94db",
+      "presentationCategory": "mt-castle",
+      "tags": [
+        "castles"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:SANDSTONE_WOLF",
+      "sourceDigest": "c3a80a64759d88e680be866f9da3f9326c8cec9a4039cc9655ec0c5345f4825e",
+      "semanticInputDigest": "d51e1d403175d6f5b9d35dbccafaa34d00528cf2b430679155690db001d425da",
+      "presentationCategory": "mt-castle",
+      "tags": [
+        "castles"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:SILVER_PILLAR",
+      "sourceDigest": "f3dd98eedf005e23d8f924cabddf8c2d0073a988c9c5a75cfebcffce37e24308",
+      "semanticInputDigest": "5f8e1f9d84f6cd2e6812588ba2ec63f8ceb04d123bfcfc5eb32aebb22bd7614a",
+      "presentationCategory": "mt-castle",
+      "tags": [
+        "castles"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:SKELETON_IN_CHAINS",
+      "sourceDigest": "0172aaa4e12a79e365a71a5fbfafee0389950e47e606cc56dab0183d5c8d7efd",
+      "semanticInputDigest": "522d2323433fcecfea3933d564ee307d9fed82087aeb317f7cf56339bad30de1",
+      "presentationCategory": "mt-castle",
+      "tags": [
+        "castles"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:SLIM_BLACK_PILLAR",
+      "sourceDigest": "5e15b3cc19f8618689d725549495aaa294a987290200a2006cfd4e990b4f6120",
+      "semanticInputDigest": "0ffc1ee068587dd15546050e92a856bb32e70c223ab9726d623e0a104e42fa57",
+      "presentationCategory": "mt-castle",
+      "tags": [
+        "castles"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:SLIM_GRAY_PILLAR",
+      "sourceDigest": "a5b0b7208d52e1f3c757d5e15edb4cd7d503de5792d7597c7ca6475a6d7d52de",
+      "semanticInputDigest": "77eb846e52bd9cb1989ca0960eab76d4c38418ef1518a17e0dfcf989b88d8ade",
+      "presentationCategory": "mt-castle",
+      "tags": [
+        "castles"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:SLIM_IVORY_PILLAR",
+      "sourceDigest": "d549bb5ee2b4211089e570de6a467595927de790426abf7bff00376e861ec959",
+      "semanticInputDigest": "253262e71382e6203aa1dd0b2d9c65b75e62ca51d5b925ecc9941ee48ce97f5b",
+      "presentationCategory": "mt-castle",
+      "tags": [
+        "castles"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:SQUARE_STONE_SLAB",
+      "sourceDigest": "c41d55a27cf2e5383ffd4c5993fc66050deb621ee1574d6a3e825d650bd7d63b",
+      "semanticInputDigest": "5a6949ccdb7f4b61ae7af08589e5275dcb611cb6763cd94c18eaa8557edddf51",
+      "presentationCategory": "mt-castle",
+      "tags": [
+        "castles"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:STAIRCASE_RISING_E",
+      "sourceDigest": "8809d54c6ba33cd71beefb42c170a5015af1ea17e7bc745a8685ee946b98fd26",
+      "semanticInputDigest": "c1e211e166a0935098d1565b7f77584ab7fe8d7d111d5b398f767a646d33e070",
+      "presentationCategory": "mt-castle",
+      "tags": [
+        "castles"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:STAIRCASE_RISING_W",
+      "sourceDigest": "8d9037a98d058009b1fa6396e5f1faf7a7c73e0728f3d88c4d5c5ba0027c0b0a",
+      "semanticInputDigest": "cdb68e745bb5958e5fd70f71f6a76fe8cada59801ec77b3785e79ed2d6c511bf",
+      "presentationCategory": "mt-castle",
+      "tags": [
+        "castles"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:STONE_ALTAR",
+      "sourceDigest": "46f9a3554308149796033260187c7a6285a5226682b0f828ae41e8486aa72f6f",
+      "semanticInputDigest": "a6acc2a0aa5cd29ca99f422a42d92c92c205e4c433c8fe3b474928f5ed95ce3d",
+      "presentationCategory": "mt-castle",
+      "tags": [
+        "castles"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:THRONE_N",
+      "sourceDigest": "03a5b425bb3b05f9624e7556e704e03964300bb1b39ab3c3a30a08a1f5588de5",
+      "semanticInputDigest": "eeef6d23cbe1b609414b1b6dad423fd031d81d307a1d78d05c0cdb0cce1e241b",
+      "presentationCategory": "mt-castle",
+      "tags": [
+        "castles"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:WALL_CHAINS",
+      "sourceDigest": "4e70b731bdbdd3784bb224f9e3dae8083010daa9d5d7f8b231eec8da56d22551",
+      "semanticInputDigest": "fb08511a286e93d2da465ffc728a36d0c35723a9b7f35b1d92597dcb0a4a984c",
+      "presentationCategory": "mt-castle",
+      "tags": [
+        "castles"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:WALL_CRACK",
+      "sourceDigest": "80a8295bc4a93d13b141f062e1a059f68a512626b346c709414f2fce15905a4b",
+      "semanticInputDigest": "d37842779bbf40a4666e78ba0aa7d9f6ba95b2fbd081c6f7edaf1809f2791283",
+      "presentationCategory": "mt-castle",
+      "tags": [
+        "castles"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:WALL_MOSS",
+      "sourceDigest": "0d7dc2896ebe4e612c888e9d9a0122626b738cbe3ba2dc7fd28864d668441e91",
+      "semanticInputDigest": "1c23423524a3ccf71cffe6dbf119efad0f4d6dac13e793464afa775e7b6252cb",
+      "presentationCategory": "mt-castle",
+      "tags": [
+        "castles"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:WALL_TORCH_LIT_A",
+      "sourceDigest": "0868be0719b479314c839fb8738812c27903f54ff8c89b22e820bbeb69b335e5",
+      "semanticInputDigest": "4c1f8b55bada702a9b6fa134ec2a35f7c20328f8d2b78fe9ccac157ddcaf23fc",
+      "presentationCategory": "mt-castle",
+      "tags": [
+        "castles"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:WALL_TORCH_LIT_B",
+      "sourceDigest": "3ae0325e177c047dcc63f350c21c2810b70f6b6a30636cbf26a5dafd239ae0ca",
+      "semanticInputDigest": "b888820cb1a4de08de70028516496b4ebac6197de43c0a2e819926640d50912d",
+      "presentationCategory": "mt-castle",
+      "tags": [
+        "castles"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:WALL_TORCH_LIT_C",
+      "sourceDigest": "808ebc59dbb09313397e67cd41f07eb7a72e8a29b0a3b487060465da2f832e69",
+      "semanticInputDigest": "e89b64e9227ff4cb877b1c2af8de10d18a5cebc090cf2047fdc63d2f4cdfd8c1",
+      "presentationCategory": "mt-castle",
+      "tags": [
+        "castles"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:WALL_TORCH_UNLIT",
+      "sourceDigest": "a413138a52f452aaa0a463c55f5dc291fdfde9b72c60e697e0c8ec39697f9ec5",
+      "semanticInputDigest": "81b533c0d3ac0c41e275834fc4a7721c675ff856642a5f4ba9f28bbd3b845ce4",
+      "presentationCategory": "mt-castle",
+      "tags": [
+        "castles"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:WHITE_DRAPES_OPEN",
+      "sourceDigest": "c78071d0151a046bd64c4f0b62fbb7ee18267b2b5c6c276406eb49f9d6705ca2",
+      "semanticInputDigest": "00ff66b35624bb69ac713c11ba0784aefaeaab3fa7f3e8858c25bb79ce337786",
+      "presentationCategory": "mt-castle",
+      "tags": [
+        "castles"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:WHITE_FOLDING_SCREEN",
+      "sourceDigest": "74d8dfdd718be6cdec21c9d6a32dd48e56c7397428791b3e2e2d1f29751068c0",
+      "semanticInputDigest": "c5d6cd41561eb173b5c55f0597a0a948e4cf533d74c1751c67aab730871b0dab",
+      "presentationCategory": "mt-castle",
+      "tags": [
+        "castles"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:WHITE_STONE_WOLF",
+      "sourceDigest": "7c5bca3db8b5669cc18ce8ed296516d11d4284cb0c4d9f07bc088f543295f1a4",
+      "semanticInputDigest": "7a48b42744c7ca5ca04759876125a012b5c3759d1ed43e3649c04caa0d2ced60",
+      "presentationCategory": "mt-castle",
+      "tags": [
+        "castles"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:WHITE_THRONE_E",
+      "sourceDigest": "b0f3126293213c7af6254dda059135e2cafe730a53ce1bf89c901902a42910c8",
+      "semanticInputDigest": "9a4b2b4e6b4205db5e81d1c80afb811f70504f1a3b562efe8b8da7ec9c6fa832",
+      "presentationCategory": "mt-castle",
+      "tags": [
+        "castles"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:WHITE_THRONE_S",
+      "sourceDigest": "845f16ab13cead7d56fbfaaf6bd2c5d032d88dcdf4f61d11d58b7578215a93e0",
+      "semanticInputDigest": "c55c64285679fa11a854fd1258e7901ee4d4e8b877484a0b5ba2966acaadbcf6",
+      "presentationCategory": "mt-castle",
+      "tags": [
+        "castles"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:WHITE_THRONE_W",
+      "sourceDigest": "7e4b0462ae2b49be1575d1a2026eb221e942223c6a2b3a5bf66a93ddbe822bbd",
+      "semanticInputDigest": "01d8c2660627a80fbd811a650dfb496791e90d2f64c32fb06a9374bec068f588",
+      "presentationCategory": "mt-castle",
+      "tags": [
+        "castles"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:WHITE_VINE_PILLAR",
+      "sourceDigest": "d383618d19429de860446ac5a8486f32bcd703a999aca5b6f8bba5a2aa9c025e",
+      "semanticInputDigest": "9e33c0c970d67116b5ce13d141964dd390e11780dd2b9db257bd63665bf10584",
+      "presentationCategory": "mt-castle",
+      "tags": [
+        "castles"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-castles-drawn:BLUE_BANNER_WITH_TOWER",
+      "sourceDigest": "68965168dedb9091e90bb4bcb35720c10f84c119c0aa27cf7bd69478c87f33d9",
+      "semanticInputDigest": "dae155156e88346107db89243b9b93b677f238d46c0da00508f387339c4f8228",
+      "presentationCategory": "mt-castle",
+      "tags": [
+        "castles"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-castles-drawn:BLUE_SHIELD_AND_SWORDS",
+      "sourceDigest": "c89f3c403448d47de40d6f07dfb0ef551f6d46852fe5159a50fab04083acc232",
+      "semanticInputDigest": "dd39251910f01cb7dee12671d808dd63bb07c9b70fa32f99f432b394beae92c2",
+      "presentationCategory": "mt-castle",
+      "tags": [
+        "castles"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-castles-drawn:GREEN_BANNER_WITH_TREE",
+      "sourceDigest": "2f4ec87b7238bf295ccddc0dcb368eabda3c8660795f70be7ae80bc24ab4c57f",
+      "semanticInputDigest": "3cdae33d4675abe0d30aa8b6dd4ab3c5c6a74f2cffd63f5606463e186b563d98",
+      "presentationCategory": "mt-castle",
+      "tags": [
+        "castles"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-castles-drawn:PURPLE_BANNER_WITH_STAR",
+      "sourceDigest": "5d44b48576f09dd8b93e0d9f2675e90cb48cdc8293ad409625151cef696d45fa",
+      "semanticInputDigest": "4835fb35a8cb0477ee401c8130a97ce7762af21d830b6842b0d25be694fb3ccc",
+      "presentationCategory": "mt-castle",
+      "tags": [
+        "castles"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-castles-drawn:RED_BANNER_WITH_CROWN",
+      "sourceDigest": "20a64c9411edb505b3a0e975b2d13c46023a21054a667c45a8582e8d91287d17",
+      "semanticInputDigest": "3e77b920a1e4334001107bbb886bf93b3dd6b1088b93cfaeeeaa691fa155f1ab",
+      "presentationCategory": "mt-castle",
+      "tags": [
+        "castles"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-castles-drawn:RED_SHIELD_AND_SWORDS",
+      "sourceDigest": "88f9e04a74942c0339fb6a54b673c5918e5894a1587cb977afe3c4ec24216aaf",
+      "semanticInputDigest": "c8001d5d85619754ac6a36745f59740ddfd58a72ca55c66b704da7107fea7c2d",
+      "presentationCategory": "mt-castle",
+      "tags": [
+        "castles"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-castles-drawn:SUIT_OF_ARMOR",
+      "sourceDigest": "1e62aef89bc3a748f006a6f7e8b70cb3170d3804a957783b7b265fda6066a0af",
+      "semanticInputDigest": "3208db98996d4bcb587bbabbfb3362bd045947e7592d6001943dd787ecb01bfa",
+      "presentationCategory": "mt-castle",
+      "tags": [
+        "castles"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-castles-drawn:TAPESTRY_OF_A_CASTLE",
+      "sourceDigest": "b55ee685951d3ea18a8b39bd5fc8e1243ca39f4a8aad77f401755209698d2fbd",
+      "semanticInputDigest": "cab0466276c6879adb7968dfd375a24b1b833ded2c0e898269964724ef8fda2e",
+      "presentationCategory": "mt-castle",
+      "tags": [
+        "castles"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-castles-wood:ARCHED_DOORS_BROWN",
+      "sourceDigest": "c1af8b5b8dd5f3e4ee19c00efe12c28e9771a9aa10c53cac55a4978b6d75c7ac",
+      "semanticInputDigest": "a9d3cb512ca45c30ca85e7517d8028b1f0fe823d59e096610a146f8b28842b11",
+      "presentationCategory": "mt-castle",
+      "tags": [
+        "castles"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-castles-wood:ARCHED_DOORS_DARK",
+      "sourceDigest": "6e906a94fbf19d48bd7e944a34b6d764e12d0d2823f2a647d3b7ced30d6b0753",
+      "semanticInputDigest": "04d4a1e5d1751404c270ef967fc9d671ffbba884591cc5c62023042c71226b02",
+      "presentationCategory": "mt-castle",
+      "tags": [
+        "castles"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-castles-wood:BANQUET_TABLE",
+      "sourceDigest": "98d2041f8b436bce47297c71a48af6c2fbccf345beb17920517a6a7cf788be2e",
+      "semanticInputDigest": "85ec3bc434ba4f5e423bb8326e594c84df8fd7c0f08e14625ce7c2a6089de94a",
+      "presentationCategory": "mt-castle",
+      "tags": [
+        "castles"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-castles-wood:BANQUET_TABLE_WITH_CLOTH",
+      "sourceDigest": "b465fe20b71d457ab39a6ca1a0870e98f23ca1deb102b168789f4c85117b7799",
+      "semanticInputDigest": "1f0b73bd3f474f4570ba2311dc1e6dbc704bdf5f90ab7b1eb86f3f18a7fe81d0",
+      "presentationCategory": "mt-castle",
+      "tags": [
+        "castles"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-castles-wood:BRONZE_PILLAR",
+      "sourceDigest": "1d164a19e09e04323120460a3d42d05869f26747097dd17e5917933cc687b9eb",
+      "semanticInputDigest": "fe3d87b920f07f1f5035f14a2b2e1f9bd304006042035f422f6bacd183068c7c",
+      "presentationCategory": "mt-castle",
+      "tags": [
+        "castles"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-castles-wood:DARK_DRAWBRIDGE",
+      "sourceDigest": "67307bc09de29dcb55c171a6c8e68c50f3c357d7b950bef78ea6a1370c85592c",
+      "semanticInputDigest": "c0a300f8295844565da811bbd7c67002cb6fce983420e9e0a4731e2117cfa226",
+      "presentationCategory": "mt-castle",
+      "tags": [
+        "castles"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-castles-wood:LIGHT_DRAWBRIDGE",
+      "sourceDigest": "26884949dbb4ed01c612c9fa100e368b9a36cc2e246bdab0c128dbcad7250bfe",
+      "semanticInputDigest": "085f1ce89bdd41c1ddeee2a1bb06296c960f81316510e26d3b811d29b044e4ba",
+      "presentationCategory": "mt-castle",
+      "tags": [
+        "castles"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-castles-wood:LOOM_EMPTY",
+      "sourceDigest": "e07fe127eb09adf9bee08462b471a5160e1e13fb1b2999d013ef3db03c3461a8",
+      "semanticInputDigest": "50af6d6507dbd188256226be79fc6e46981b1a668350901a5787e53772c8b6c2",
+      "presentationCategory": "mt-castle",
+      "tags": [
+        "castles"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-castles-wood:LOOM_WITH_BLUE_CLOTH",
+      "sourceDigest": "ca8f0abb3b138ecaf312fd005135ab645b13136f9c80b2654d705ae2360d42c2",
+      "semanticInputDigest": "0a97e2c6b0c8c70eef7d09c34d0ecd7035a28ba05109a300e2ebcd72296ca13e",
+      "presentationCategory": "mt-castle",
+      "tags": [
+        "castles"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-castles-wood:LOOM_WITH_GREEN_CLOTH",
+      "sourceDigest": "dcbde4da1118cbe306262931b437953c8e105ff9976d4d4a4deb223332210cb1",
+      "semanticInputDigest": "c00a27600e5044bf738a06da9378f350901c1105a4ebe09042be4e574e763281",
+      "presentationCategory": "mt-castle",
+      "tags": [
+        "castles"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-castles-wood:OAK_FIREPLACE_BURNING_A",
+      "sourceDigest": "849c058398a0e74e3dadb95f97c631daa51eb1b1df7df948d12362efcff88a80",
+      "semanticInputDigest": "b21a52525c0aee13be690943443519f32ae904dc73e2aa16ca414ab5352b3ba8",
+      "presentationCategory": "mt-castle",
+      "tags": [
+        "castles"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-castles-wood:OAK_FIREPLACE_BURNING_B",
+      "sourceDigest": "cb09e31c21bac7f515e4e8e680eae6497d9ce1543dd0a92862e7a7c58d5f62e1",
+      "semanticInputDigest": "62db6af1db1810196a283a3f704bcffb862cf88ab0ef2ff282c690098276c0a4",
+      "presentationCategory": "mt-castle",
+      "tags": [
+        "castles"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-castles-wood:OAK_FIREPLACE_BURNING_C",
+      "sourceDigest": "6903794092641cbc8dc3f60231bebb448a44490dea2f0fd3586f8edbce0f341a",
+      "semanticInputDigest": "b132c3e5e25b22ebaf9c11da31f356e01585848b6c7b0623eff9fa4d730a38ae",
+      "presentationCategory": "mt-castle",
+      "tags": [
+        "castles"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-castles-wood:OAK_FIREPLACE_OUT",
+      "sourceDigest": "249b0532da66ab6d64cd62c92c31d498fd6566e4c6b4ab296d0b6f6b6621f9d9",
+      "semanticInputDigest": "445b092eeb38e1bfb21d0f8b0ac926e7a5a8a999ed8028a3c797ce5201418ce1",
+      "presentationCategory": "mt-castle",
+      "tags": [
+        "castles"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-castles-wood:ORNATE_LOW_TABLE",
+      "sourceDigest": "3d6c45e439f2f930d4661beedf3436bb70df10444a7cca2e1037a93c5376f0be",
+      "semanticInputDigest": "489ae35e405c4ffa14965f8c8ba38d1625986e41595853ac83225b67e12c9183",
+      "presentationCategory": "mt-castle",
+      "tags": [
+        "castles"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-castles-wood:ORNATE_NARROW_TABLE",
+      "sourceDigest": "ba3ff7b8a6d6582f9a69a105fa8f0e88a9a5a9d9cd54cdf0c0f4d8030cfbdedd",
+      "semanticInputDigest": "68b8774c95979c62c1bbea79bf7b11bfba0ed38a228bc16281ec1e092043e560",
+      "presentationCategory": "mt-castle",
+      "tags": [
+        "castles"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-castles-wood:ORNATE_ROUND_TABLE",
+      "sourceDigest": "1c7b209a561a5fda5a888b21cbdce21146e4cec16339b0b4b4cb1068460a56a0",
+      "semanticInputDigest": "8fdd36e6b47ff1b7e1e1f9967267e436896f1830e155c97add75a03c52fd7df7",
+      "presentationCategory": "mt-castle",
+      "tags": [
+        "castles"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-castles-wood:ORNATE_SIDE_TABLE",
+      "sourceDigest": "18ee5c57212df1f68e0cd20975942ca90931141f44ab9c42c2c57e27c9532a05",
+      "semanticInputDigest": "07bd8d8acf4b0b426aea01fe9c587a369b02cb1b3a53964299656013b6ca7f11",
+      "presentationCategory": "mt-castle",
+      "tags": [
+        "castles"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-castles-wood:RED_STONE_PILLAR",
+      "sourceDigest": "9075adfb6d22f8a536d4b1586556d2e66fce2558cac05dc89ba23430e5b28967",
+      "semanticInputDigest": "c3e59f2097c8d2b76c09a5d4c508a08f60aa190ddb2c96f0b28249088f927d41",
+      "presentationCategory": "mt-castle",
+      "tags": [
+        "castles"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-castles-wood:SPINNING_WHEEL",
+      "sourceDigest": "b1881b97005bfe092be2912cce679ba31fc64cd2eca4b520276ff5eb6be0a2dc",
+      "semanticInputDigest": "54cf8bebb6894c8c0a1bef6b15b06f848ac89bbd4863081982bb201e13aefb14",
+      "presentationCategory": "mt-castle",
+      "tags": [
+        "castles"
+      ],
+      "ruleId": "game"
+    }
+  ],
+  "assignmentDigest": "1729e7bb26a6f4446ccff1174f4649e78204100005771ce3fbf7ca115e09b401"
+}

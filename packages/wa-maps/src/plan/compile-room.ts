@@ -27,6 +27,7 @@ import type { RoomBuilder } from "../builder.ts";
 import type { TmjMap } from "../tmj.ts";
 import { areaProps, type WamEntityCollection, type WamFile } from "../wam.ts";
 import { hasHiddenWay, shownName } from "./doors.ts";
+import { doorsInWays } from "./fronts.ts";
 import {
   OUTDOORS,
   placeUrl,
@@ -146,10 +147,14 @@ export function compileRoomPlan(
   if (door.stairs) room.stampPrefab(PROPS["STONE_STEPS"]!, door.x, H - 1);
 
   const stamp = ({ prefab, x, y }: PlanPiece): Stamp => [prefab, x, y];
-  const plain = plan.pieces.filter((p) => !p.on && !p.walk && !p.standing).map(stamp);
+  const inWays = doorsInWays(plan);
+  const pieces = plan.pieces.map((piece) =>
+    inWays.some(({ door }) => door === piece) ? { ...piece, standing: false } : piece,
+  );
+  const plain = pieces.filter((p) => !p.on && !p.walk && !p.standing).map(stamp);
   stampAll(room, plain);
   lightStoves(room, plain);
-  for (const piece of plan.pieces) {
+  for (const piece of pieces) {
     const prefab = PROPS[piece.prefab];
     if (!prefab) throw new Error(`unknown piece ${JSON.stringify(piece.prefab)}`);
     if (piece.on || (!piece.walk && !piece.standing)) continue;
@@ -157,6 +162,7 @@ export function compileRoomPlan(
       collide: !piece.walk,
     });
   }
+  for (const { x, y, shut } of inWays) if (shut) room.collide(x, y);
   const small = plan.pieces.filter((piece) => piece.on);
   paintTables(
     room,

@@ -31,9 +31,24 @@ export interface GamePieces {
    * is another of three tiles, one high: the rail along both ends, with nothing in the middle.
    */
   railings?: Readonly<Record<string, { sides?: string }>>;
+  /**
+   * Tables that can be dragged out to any size in a room, from two tiles each way. The picture's
+   * outer tiles are the table's edges and what is between them repeats, so it is at least three
+   * tiles each way.
+   */
+  tables?: readonly string[];
+  /** The same for what people walk on, such as a platform with steps round it. */
+  platforms?: readonly string[];
 }
 
-export const NO_PIECES: GamePieces = { lights: {}, unlit: {}, flicker: [], doors: [], fronts: {}, frames: [] };
+export const NO_PIECES: GamePieces = {
+  lights: {},
+  unlit: {},
+  flicker: [],
+  doors: [],
+  fronts: {},
+  frames: [],
+};
 
 /** What the props of a setting and a game do, by their own lists, and what the game says beside. */
 export function allPieces(props?: GameProps, beside: GamePieces = NO_PIECES): GamePieces {
@@ -48,6 +63,8 @@ export function allPieces(props?: GameProps, beside: GamePieces = NO_PIECES): Ga
       fronts: { ...all.fronts, ...more.fronts },
       frames: [...all.frames, ...(more.frames ?? [])],
       railings: { ...all.railings, ...more.railings },
+      tables: [...(all.tables ?? []), ...(more.tables ?? [])],
+      platforms: [...(all.platforms ?? []), ...(more.platforms ?? [])],
     }),
     under,
   );

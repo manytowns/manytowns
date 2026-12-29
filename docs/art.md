@@ -167,6 +167,19 @@ export const game: Game = {
   const pieces = { ...NO_PIECES, railings: { MILL_RAIL: { sides: "MILL_RAIL_SIDES" } } };
   ```
 
+- A table can be dragged out to any size in a room, from two tiles each way. Draw it three tiles each way or more:
+  the outer tiles are its edges and what is between them repeats. Name it in `tables`, and it is with the Tables tool
+  on the Maps page. `platforms` does the same for what people walk on, such as a floor with steps round it, which is
+  with the rugs. Both can be put down as they were drawn too.
+
+  ```ts
+  const pieces = { ...NO_PIECES, tables: ["MILL_BENCH"], platforms: ["MILL_STAGE"] };
+  ```
+
+- A door stands apart from the way it goes in, such as an opening in a cell's bars. Give the bars `"solid": ["#.#"]`,
+  so that people walk through the middle, and draw the door with nothing round it, a `wall-mount` two tiles tall. On a
+  map, a door put in that opening shuts it. Draw a way there, with a lock or without, and the way says who gets through.
+
 - Hand `inEveryRoom` to `firstStart` too. It puts the pictures where the maps are. Run `first-start` again
   after you change a thing.
 - The credits page names the art. It says of bought art that it isn't free to copy, and that pictures of the
@@ -186,6 +199,7 @@ repository, and a game has only those it asks for:
 
 | Pack              | What is in it                                                                                       |
 | ----------------- | --------------------------------------------------------------------------------------------------- |
+| `castles`         | Thrones, pillars, banners, a suit of armor, banquet tables, fireplaces, stairs, a dungeon and looms |
 | `modern-kitchens` | Counters with doors, drawers, dishes or a sink, an island, wall cabinets, a fridge and a stove      |
 | `offices`         | Desks, office chairs, a reception desk, bookcases, filing cabinets, computers, phones and paper     |
 | `shops`           | Shelves with goods, vending machines, a cash register, shopping carts, and what a tailor works with |
