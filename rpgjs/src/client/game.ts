@@ -39,6 +39,7 @@ import {
   type LurkNews,
 } from "../../../packages/api/src/chat/rp-lurk-view";
 import { parseNoise } from "../shared/sounds";
+import { roundCorner } from "../world/corners";
 import { type Doorway, inPixels } from "../world/doors";
 import { type Facing, facingOf } from "../world/facing";
 import { quicken, WALK } from "../world/pace";
@@ -132,6 +133,13 @@ const KEYS = {
   right: ["right", "d"],
   // Shift runs, and there is no dashing here.
   dash: [],
+};
+/** A single key, as a step to that side. */
+const WAYS: Record<string, Point> = {
+  [Direction.Up]: { x: 0, y: -1 },
+  [Direction.Down]: { x: 0, y: 1 },
+  [Direction.Left]: { x: -1, y: 0 },
+  [Direction.Right]: { x: 1, y: 0 },
 };
 /** Anything longer or further than this was no tap. */
 const TAP_MS = 250;
@@ -292,24 +300,24 @@ async function prepare(entrance: Entrance, { moved, remembered }: Told) {
     ...[...allLayers(map.layers)].flatMap(([, { objects }]) => objects ?? []),
   ] as NamedBox[];
   const weather = roomWeather(map, drawn, remembered, named);
+  const isIn = (shut: Box[], column: number, row: number) =>
+    shut.some(
+      ({ x, y, width, height }) =>
+        x < (column + 1) * TILE &&
+        x + width > column * TILE &&
+        y < (row + 1) * TILE &&
+        y + height > row * TILE,
+    );
   return {
     entrance,
     /** What stops people, with these doors shut. */
     gridWith: (shut: Box[]) =>
       grid.map((line, row) =>
-        line.map((solid, column) =>
-          solid ||
-          shut.some(
-            ({ x, y, width, height }) =>
-              x < (column + 1) * TILE &&
-              x + width > column * TILE &&
-              y < (row + 1) * TILE &&
-              y + height > row * TILE,
-          )
-            ? 1
-            : 0,
-        ),
+        line.map((solid, column) => (solid || isIn(shut, column, row) ? 1 : 0)),
       ),
+    /** The same for one square. Off the map nobody can stand. */
+    isSolid: (shut: Box[], column: number, row: number): boolean =>
+      grid[row]?.[column] !== 0 || isIn(shut, column, row),
     wam,
     map,
     mapUrl,
@@ -806,7 +814,15 @@ export async function play(
     here.light.look();
   };
   // Their own keys and stick come first: they end a walk of the figure's own.
-  const process = engine.processInput.bind(engine);
+  const walk = engine.processInput.bind(engine);
+  /** Our server is sent the step as it was turned, so it walks them the same way as we do. */
+  const process = (input: any) => {
+    const at = isInside && feet();
+    const { direction = input?.input, vector = WAYS[direction] } = Object(input?.input);
+    const turned =
+      at && vector && roundCorner(at, vector, (...square) => here.isSolid(shutDoors, ...square));
+    return walk(turned ? { input: { type: "move", direction, vector: turned } } : input);
+  };
   engine.processInput = (input: unknown) => {
     if (!engine.stopProcessingInput) legs.stop();
     return process(input);

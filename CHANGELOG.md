@@ -127,6 +127,9 @@ What changed for people who play or run a game, newest first.
   now, instead of one under the other, and cover only the top 30% of the card at every size.
 - **Townsfolk move their legs when they walk.** Whoever comes and goes by a schedule, or walks up for a short scene, slid
   along standing still for everybody who watched.
+- **Narrow doorways no longer catch people.** Whoever walks at an opening and is held by its corner is eased up to 12
+  pixels to the side and goes through, with the keys, a controller, the stick on a phone or a walk of the figure's own.
+  Shut doors and walls stop people as before.
 
 ## [0.1.14] - 2026-12-28
 
