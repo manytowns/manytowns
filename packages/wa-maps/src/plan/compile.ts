@@ -299,10 +299,14 @@ function buildWall(room: RoomBuilder, wall: WallPlan): void {
       ? { x, from: y - 1, to: y + SIDE_GATE_HEIGHT }
       : { x, from: y, to: y + SIDE_GATE_HEIGHT - 1 };
   const gaps = sideGates.map(gap);
+  // Where a side meets a run or crosses it, the tile is the run's.
+  const inRun = (x: number, y: number) =>
+    wall.runs.some((run) => run.y === y && x >= run.x && x < run.x + run.w);
   room.paintLinearFeature(
     PALISADE_SIDE,
     wall.sides
       .flatMap((side) => Array.from({ length: side.h }, (_, i) => ({ x: side.x, y: side.y + i })))
+      .filter(({ x, y }) => !inRun(x, y))
       .filter(({ x, y }) => !gaps.some((g) => g.x === x && y >= g.from && y <= g.to)),
   );
   const logs = (y: number, from: number, to: number) =>
@@ -324,9 +328,10 @@ function buildWall(room: RoomBuilder, wall: WallPlan): void {
     room.paintLinearFeature(eastEnd(run, wall.sides), logs(run.y, from, run.x + run.w));
   }
   for (const side of wall.sides) {
-    const foot = side.y + side.h;
-    if (wall.runs.some((run) => run.y === foot && side.x >= run.x && side.x < run.x + run.w)) {
-      room.stampPrefab(PALISADE_SIDE_UNDER, side.x, foot - 1);
+    for (let y = side.y + 1; y <= side.y + side.h; y++) {
+      if (inRun(side.x, y) && !inRun(side.x, y - 1)) {
+        room.stampPrefab(PALISADE_SIDE_UNDER, side.x, y - 1);
+      }
     }
   }
   for (const gate of wall.gates) {

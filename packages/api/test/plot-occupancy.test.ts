@@ -220,6 +220,15 @@ describe("served housing occupancy", () => {
     );
   });
 
+  it("has no plots of its own where no release has listed any, and still fails on a bad answer", async () => {
+    const listing = (status: number) =>
+      createPlotOccupancyService(administrationDb([], []), config, {
+        fetchImpl: async (input) => response(String(input), "none", status),
+      }).listHousingAdministration("90000000-0000-4000-8000-000000000009");
+    await expect(listing(404)).resolves.toMatchObject({ plotRooms: [], units: [] });
+    await expect(listing(503)).rejects.toThrow(/HTTP 503/u);
+  });
+
   it("includes a classified home room with zero plots in the staff projection", async () => {
     const harness = occupancyHarness(
       new Map([

@@ -130,7 +130,11 @@ export async function fetchBoundedMapStorageBytes(
   if (response.redirected || (response.url !== "" && response.url !== url.href)) {
     throw new Error(`${label} redirected`);
   }
-  if (!response.ok) throw new Error(`${label} returned HTTP ${response.status}`);
+  if (!response.ok) {
+    throw Object.assign(new Error(`${label} returned HTTP ${response.status}`), {
+      httpStatus: response.status,
+    });
+  }
   return boundedResponseBytes(response, label, maxBytes, options);
 }
 

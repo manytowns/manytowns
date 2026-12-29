@@ -134,6 +134,7 @@ import { placePiece, standWith } from "../src/plan/fronts.ts";
 import {
   isElsewhere,
   OUTDOORS,
+  groundNames,
   placeOf,
   placeUrl,
   rectTiles,
@@ -183,6 +184,7 @@ import type { TmjMap } from "../src/tmj.ts";
 import { STAGE_AREA, STAGE_CROWD_AREA } from "../src/stage.ts";
 import { clearPlants } from "./clear-plants.ts";
 import { MapView, TILE } from "./map-view.ts";
+import { findThings } from "../src/plan/find-things.ts";
 import { shutTiles } from "./shut-tiles.ts";
 
 export interface StudioConfig {
@@ -224,7 +226,27 @@ export interface StudioConfig {
   back?: { url: string; name: string };
   /** Somebody only trying it out, on a copy of their own. */
   trial?: Trial;
+  /** What staff call some of the things, by the name maps give them. */
+  names?: Readonly<Record<string, string>>;
+  /** Roofs, walls and shop fronts not to offer: "roof:slate-mauve". */
+  offMaterials?: readonly string[];
+  /** Shows the first steps of a new map. This browser remembers under this name what was done. */
+  firstSteps?: string;
+  /** Whether any plan of this map is in the game already. */
+  wasBuilt?: boolean;
+  /** Where to walk around in it once it is in the game. */
+  walk?: string;
+  /** The way to this map from the town. */
+  fromTown?: WayFromTown;
+  /** Another map, which the next way out drawn here is to lead to. */
+  leadTo?: { url: string; name: string };
 }
+
+/** Whether the town leads to this map, and how to get to where that is drawn: a page to open, or
+ * a map of the game's that nobody has opened yet. */
+export type WayFromTown = { name: string; leads: boolean } & (
+  { open: string } | { start: string; leadTo: string }
+);
 
 /** A few tools, nothing to save or name, and a walk through the map at the end. */
 export interface Trial {
@@ -415,9 +437,10 @@ const spelled = (name: string): string => {
   const words = name.toLowerCase().replaceAll("_", " ");
   return words.charAt(0).toUpperCase() + words.slice(1);
 };
+let given: Readonly<Record<string, string>> = {};
 /** What a thing is called: a name of its own, where the one its maps go by says little. */
 const plain = (name: string): string => {
-  const said = gameLabel(name);
+  const said = Object.hasOwn(given, name) ? given[name] : gameLabel(name);
   if (said) return said;
   const own = PROP_DISPLAY_NAMES[name];
   return own ? own[0]! + own.slice(1).toLowerCase() : spelled(name);
@@ -427,6 +450,7 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
   setGameZones(config.zones ?? []);
   setGamePieces(allPieces(config.props, config.pieces));
   setGameProps(config.props);
+  given = config.names ?? {};
   const view = new MapView(
     (name) => config.sheets.replace("{name}", encodeURIComponent(name)),
     config.gutter,
@@ -438,6 +462,8 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
   let saved = config.plan;
   let shown = config.inGame ? plan : null;
   let busy = false;
+  let wasBuilt = config.wasBuilt ?? false;
+  let leadTo = config.leadTo;
   /** What opening the map to players asks, while there is something of it to open. */
   let toOpen = config.toOpen ?? null;
   const past: MapPlan[] = [];
@@ -461,6 +487,17 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
   let hover: PlanPoint | null = null;
   let drag: Drag | null = null;
   let message: { text: string; bad: boolean } | null = null;
+
+  const off = new Set(config.offMaterials);
+  type Material = "roof" | "wall" | "storefront";
+  /** Those staff left on, and the one in use. A building needs a roof and walls, so when they
+   * turned off every one that fits, all are there. */
+  const offered = <T extends { id: string }>(kind: Material, list: readonly T[], used?: string) => {
+    const isOn = ({ id }: T) => !off.has(`${kind}:${id}`);
+    if (kind !== "storefront" && !list.some(isOn)) return list;
+    return list.filter((one) => isOn(one) || one.id === used);
+  };
+  const first = (kind: Material, list: readonly { id: string }[]) => offered(kind, list)[0]!.id;
 
   const camera = { x: 0, y: 0, zoom: 1 };
   const brush = {
@@ -503,8 +540,8 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
     width: 6,
     depth: 1,
     roofRecipe: "steep-porch",
-    roofFamily: TIMBER_ROOF_FAMILIES[0]!.id,
-    floors: [{ family: TIMBER_WALL_FAMILIES[0]!.id }],
+    roofFamily: first("roof", TIMBER_ROOF_FAMILIES),
+    floors: [{ family: first("wall", TIMBER_WALL_FAMILIES) }],
     door: { prefab: "DOOR_BOARD_BROWN", col: 2 },
     windows: { prefab: "WINDOW_LIT_A" },
   };
@@ -1335,10 +1372,13 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
       const area = {
         ...offTheEdge(rect),
         name: freeAreaName(plan, "way-out"),
-        exit: { url: "" },
+        exit: { url: leadTo?.url ?? "" },
       };
       if (edit({ ...plan, areas: [...plan.areas, area] })) {
         picked = { kind: "area", index: plan.areas.length - 1 };
+        if (leadTo)
+          say(`It leads to ${leadTo.name}. Put this map in the game again for players to use it.`);
+        leadTo = undefined;
         drawPanel();
       }
     }
@@ -1669,6 +1709,11 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
 
   const hint = (text: string): HTMLElement => h("p", { className: "ms-hint" }, text);
 
+  /** What it says of the map in the game has changed. Leaves anything being worked on alone. */
+  function drawIdlePanel(): void {
+    if (tool === "pick" && !picked) drawPanel();
+  }
+
   function drawPanel(): void {
     if (!picked) showingWall = false;
     const active = toolsHere().find((t) => t.id === tool)!;
@@ -1680,27 +1725,124 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
       );
       return;
     }
+    const isIdle = tool === "pick" && !picked && !inside;
+    if (isIdle) drawFirstSteps();
     panel.replaceChildren(
-      ...(trial ? [steps] : []),
+      ...(trial || (isIdle && isGuided()) ? [steps] : []),
+      ...(!isIdle && isGuided() ? [button("Back to the first steps", backToSteps, "ms-link")] : []),
       h("h2", {}, active.name),
       h("p", { className: "ms-hint" }, active.hint),
       ...toolPanel(),
     );
   }
 
-  /** What a visitor can try, each with a tick once it is done. */
   const steps = h("section", { className: "ms-steps" });
+  const step = (text: string, isDone: boolean, go: () => void): HTMLElement => {
+    const line = button(text, go, isDone ? "ms-done" : "");
+    if (isDone) line.setAttribute("aria-label", `${text} (done)`);
+    return h("li", {}, line);
+  };
+
+  // A browser can refuse to remember anything. Then the steps are there again next time.
+  const recall = (what: string): boolean => {
+    try {
+      return localStorage.getItem(`${config.firstSteps}-${what}`) !== null;
+    } catch {
+      return false;
+    }
+  };
+  const remember = (what: string): void => {
+    try {
+      localStorage.setItem(`${config.firstSteps}-${what}`, "1");
+    } catch {
+      // As above.
+    }
+  };
+  const isOpen = (): boolean => wasBuilt && toOpen === null;
+  let isUnguided = !config.firstSteps || isOpen() || recall("hidden");
+  let hasWalked = recall("walked");
+  const isGuided = (): boolean => !isUnguided;
+
+  function backToSteps(): void {
+    picked = null;
+    goTo(OUTDOORS);
+    setTool("pick");
+  }
+
+  function walkAround(): void {
+    if (!wasBuilt) return say("Put it in the game first. Then you can walk around in it.");
+    window.open(config.walk, "_blank", "noopener");
+    if (config.firstSteps) remember("walked");
+    hasWalked = true;
+    drawPanel();
+    say(
+      plan === shown
+        ? "It opens in a new tab. Without a character yet, you make one there first."
+        : "It opens in a new tab, as it was last put in the game.",
+    );
+  }
+
+  function leadFromTown(way: WayFromTown): void {
+    if ("open" in way) return void window.location.assign(way.open);
+    const form = h(
+      "form",
+      { method: "post", action: "/manager/maps", hidden: true },
+      h("input", { name: "start", value: way.start }),
+      h("input", { name: "leadTo", value: way.leadTo }),
+    );
+    document.body.append(form);
+    form.submit();
+    // They may stay, to save first.
+    form.remove();
+  }
+
+  /** From an empty map to one players walk into. A tick says the map has it, whoever did it. */
+  function drawFirstSteps(): void {
+    if (!isGuided()) return;
+    const { fromTown } = config;
+    const isPainted =
+      Boolean(plan.joining || plan.tracks || plan.paving) ||
+      groundNames(plan.ground).some((row) => row.some((name) => name !== "Grass"));
+    const leads = plan.areas.some(({ exit }) => exit?.url && placeOf(exit.url) === undefined);
+    const hide = button(
+      "Hide these steps",
+      () => {
+        remember("hidden");
+        isUnguided = true;
+        drawPanel();
+      },
+      "ms-hide",
+    );
+    steps.replaceChildren(
+      h("h2", {}, "First steps"),
+      h(
+        "ol",
+        {},
+        step("Paint ground or a road", isPainted, () => setTool("ground")),
+        step("Put up a building", plan.buildings.length > 0, () => setTool("building")),
+        step("Draw a way out, and pick where it leads", leads, () => setTool("ways")),
+        step("Put it in the game. Only staff can go in", wasBuilt, () => void toGame()),
+        step("Walk around in it", hasWalked, walkAround),
+        step("Open it to players", isOpen(), openUp),
+        ...(fromTown
+          ? [
+              step(`Draw a way there from ${fromTown.name}`, fromTown.leads, () =>
+                isOpen() ? leadFromTown(fromTown) : say("Open it to players first."),
+              ),
+            ]
+          : []),
+      ),
+      hide,
+    );
+  }
+
+  /** What a visitor can try, each with a tick once it is done. */
   function drawSteps({ start, hasWalked }: Trial): void {
     const stands = ({ x, y }: BuildingRecord) =>
       plan.buildings.some((other) => other.x === x && other.y === y);
     const isPainted = (["ground", "joining", "tracks", "paving"] as const).some(
       (layer) => JSON.stringify(plan[layer]) !== JSON.stringify(start[layer]),
     );
-    const step = (text: string, isDone: boolean, go: () => void) => {
-      const line = button(text, go, isDone ? "ms-done" : "");
-      if (isDone) line.setAttribute("aria-label", `${text} (done)`);
-      return h("li", {}, line);
-    };
     steps.replaceChildren(
       h("h2", {}, "Try this"),
       h(
@@ -2072,11 +2214,28 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
 
   /** Nothing selected: the map itself. */
   function overview(): HTMLElement[] {
-    const name = h("input", { type: "text", value: plan.name, maxLength: 60 });
+    const name = h("input", {
+      type: "text",
+      name: "map-name",
+      value: plan.name,
+      maxLength: 60,
+    });
     name.addEventListener("change", () => edit({ ...plan, name: name.value.trim() }));
     const about = h("textarea", { value: plan.description, rows: 4, maxLength: 400 });
     about.addEventListener("change", () => edit({ ...plan, description: about.value.trim() }));
     return [
+      ...(wasBuilt && !isGuided()
+        ? [
+            ...(config.walk ? [button("Walk around in it", walkAround)] : []),
+            ...(config.fromTown && !config.fromTown.leads
+              ? [
+                  button(`Draw a way there from ${config.fromTown.name}`, () =>
+                    leadFromTown(config.fromTown!),
+                  ),
+                ]
+              : []),
+          ]
+        : []),
       field("Name", name),
       field("What players are told about it", about),
       h("p", { className: "ms-facts" }, `${plan.width} by ${plan.height} tiles`),
@@ -3382,8 +3541,8 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
         width: 6,
         depth: 1,
         roofRecipe: "steep-porch",
-        roofFamily: TIMBER_ROOF_FAMILIES[0]!.id,
-        floors: [{ family: TIMBER_WALL_FAMILIES[0]!.id }],
+        roofFamily: first("roof", TIMBER_ROOF_FAMILIES),
+        floors: [{ family: first("wall", TIMBER_WALL_FAMILIES) }],
         door: { prefab: "DOOR_BOARD_BROWN", col: 2 },
         windows: { prefab: "WINDOW_LIT_A" },
       }),
@@ -3393,8 +3552,8 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
         width: 7,
         depth: 2,
         roofRecipe: "long-ridge",
-        roofFamily: ROOF_FAMILIES[0]!.id,
-        floors: [{ family: WALL_VICTORIAN.families[0]!.id }],
+        roofFamily: first("roof", ROOF_FAMILIES),
+        floors: [{ family: first("wall", WALL_VICTORIAN.families) }],
         door: { prefab: "DOOR_BOARD_BROWN", col: 3 },
         windows: { prefab: "WINDOW_LIT_A" },
         pad: SIDEWALK,
@@ -3404,8 +3563,8 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
         kind: "mansard",
         width: 8,
         depth: 2,
-        roofFamily: MANSARD_FAMILIES[0]!.id,
-        floors: [{ family: WALL_VICTORIAN.families[0]!.id }],
+        roofFamily: first("roof", MANSARD_FAMILIES),
+        floors: [{ family: first("wall", WALL_VICTORIAN.families) }],
         door: { prefab: "DOOR_BOARD_BROWN", col: 3 },
         windows: { prefab: "WINDOW_LIT_A" },
         pad: SIDEWALK,
@@ -3442,13 +3601,17 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
       record.kind === "timber"
         ? named(Object.values(TIMBER_RECIPES))
         : named(roofRecipes().filter((r) => !r.experimental));
-    const roofs =
+    const roofs = offered(
+      "roof",
       record.kind === "timber"
         ? TIMBER_ROOF_FAMILIES
         : record.kind === "mansard"
           ? MANSARD_FAMILIES
-          : roofFamiliesOf(record.roofRecipe ?? "");
-    const walls = record.kind === "timber" ? TIMBER_WALL_FAMILIES : wallFamilies();
+          : roofFamiliesOf(record.roofRecipe ?? ""),
+      record.roofFamily,
+    );
+    const allWalls: readonly { id: string; name: string }[] =
+      record.kind === "timber" ? TIMBER_WALL_FAMILIES : wallFamilies();
     const hasOwnWalls = Object.keys(gameWalls()).length > 0;
     return [
       choices(
@@ -3471,7 +3634,7 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
                 const covers = roofFamiliesOf(roofRecipe);
                 // A flat roof is covered with other things than a pitched one.
                 if (record.kind === "banded" && !covers.some(({ id }) => id === next.roofFamily)) {
-                  next.roofFamily = covers[0]!.id;
+                  next.roofFamily = first("roof", covers);
                 }
                 if (validateBuildingRecord(next)) next.width += 1;
                 if (validateBuildingRecord(next)) {
@@ -3503,7 +3666,10 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
         const build = (family: string) =>
           change({ ...record, floors: record.floors.map((f, j) => (j === i ? { family } : f)) });
         const label = record.floors.length === 1 ? "Walls" : `Floor ${i + 1}`;
-        const list = field(label, select(named(walls), floor.family, build));
+        const list = field(
+          label,
+          select(named(offered("wall", allWalls, floor.family)), floor.family, build),
+        );
         if (record.kind === "timber" || !hasOwnWalls) return [list];
         const pictures = h("details", {}, h("summary", {}, "Your own walls"));
         // There can be a hundred of them, so they are drawn once somebody looks.
@@ -3537,7 +3703,10 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
             field(
               "Shop front",
               select(
-                [{ value: "", name: "None" }, ...named(STOREFRONT_FAMILIES)],
+                [
+                  { value: "", name: "None" },
+                  ...named(offered("storefront", STOREFRONT_FAMILIES, record.storefront)),
+                ],
                 record.storefront ?? "",
                 (storefront) => {
                   const { storefront: was, shopLit, ...rest } = record;
@@ -3689,17 +3858,41 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
     const count = h("p", { className: "ms-hint" });
     const find = h("input", { type: "search", placeholder: "Find a thing", value: things.find });
     find.setAttribute("aria-label", "Find a thing");
+    const EVERY_SHELF = "every";
+    const shelves = select(
+      [
+        { value: EVERY_SHELF, name: "Every shelf" },
+        ...config.shelves.map((s, i) => ({ value: String(i), name: s.name })),
+      ],
+      String(things.shelf),
+      (value) => {
+        if (value === EVERY_SHELF) {
+          // That is what a search looks through.
+          fill();
+          find.focus();
+          return;
+        }
+        things.shelf = Number(value);
+        things.find = find.value = "";
+        fill();
+      },
+    );
+    shelves.setAttribute("aria-label", "Shelf");
     const fill = () => {
-      const words = things.find.toLowerCase().split(/\s+/u).filter(Boolean);
-      const from = words.length
+      const isSearch = things.find.trim() !== "";
+      shelves.value = isSearch ? EVERY_SHELF : String(things.shelf);
+      const from = isSearch
         ? config.shelves.flatMap((s) => s.pieces)
         : (config.shelves[things.shelf]?.pieces ?? []);
-      const found = from.filter((name) => {
+      const found = findThings(
+        from.filter((name) => !missing.has(PIECES[name]!.pack)),
+        things.find,
         // Also by the name its maps go by, for whoever knows that one.
-        const text = `${plain(name)} ${spelled(name)}`.toLowerCase();
-        return !missing.has(PIECES[name]!.pack) && words.every((word) => text.includes(word));
-      });
-      const say = (left: number) => (count.textContent = `${left} to pick from`);
+        (name) => [plain(name), spelled(name)],
+      );
+      const say = (left: number) =>
+        (count.textContent =
+          left || !isSearch ? `${left} to pick from` : "Nothing is called that. Try another word.");
       say(found.length);
       list.replaceChildren();
       // Pictures are drawn as they scroll into sight.
@@ -3767,24 +3960,7 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
       void view.sheet(pack).then((sheet) => thumbs.set(pack, sheet));
     }
     fill();
-    return h(
-      "div",
-      { className: "ms-things" },
-      find,
-      select(
-        config.shelves.map((s, i) => ({ value: String(i), name: s.name })),
-        String(things.shelf),
-        (value) => {
-          things.shelf = Number(value);
-          things.find = find.value = "";
-          fill();
-        },
-      ),
-      chosen,
-      how,
-      count,
-      list,
-    );
+    return h("div", { className: "ms-things" }, find, shelves, chosen, how, count, list);
   }
 
   // ---- the bar, the tools and the line at the foot ----
@@ -3838,11 +4014,13 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
         {},
         ...(concerns.length + notes.length
           ? [...concerns, ...notes].map((concern) => {
-              const { at, room = OUTDOORS } = concern;
+              const { at, fix, room = OUTDOORS } = concern;
               return h(
                 "li",
                 {},
-                at || room ? button(concern.text, () => goTo(room, at), "ms-link") : concern.text,
+                at || room || fix
+                  ? button(concern.text, () => lookAt(concern), "ms-link")
+                  : concern.text,
               );
             })
           : [h("li", {}, "Players can arrive, and walk to every way out.")]),
@@ -3852,24 +4030,17 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
     save.disabled = busy || plan === saved;
     const publish = config.publish;
     // One button for the next step: into the game, and then open to players.
-    const { open } = config;
-    const opens = plan === shown && open && toOpen ? toOpen : null;
+    const opens = canOpen();
     const put = button(
       opens ? "Open to players" : plan === shown ? "Build it again" : "Put it in the game",
-      () => {
-        if (opens) {
-          if (window.confirm(opens)) void letPlayersIn(open!);
-        } else if (publish) void putInGame(publish);
-      },
+      () => (opens ? openUp() : void toGame()),
       plan === shown && !opens ? "ms-button" : "ms-button ms-main",
     );
-    put.disabled = busy || (!opens && concerns.length > 0);
+    put.disabled = busy;
     put.title =
-      !opens && concerns.length
-        ? "First see what there is to look at."
-        : !opens && plan === shown
-          ? "It is in the game. Build it again after an update, to give it what is new."
-          : "";
+      !opens && plan === shown
+        ? "It is in the game. Build it again after an update, to give it what is new."
+        : "";
     if (!publish) save.classList.add("ms-main");
     bar.replaceChildren(
       ...(config.back
@@ -3888,6 +4059,50 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
       save,
       ...(publish ? [put] : []),
     );
+  }
+
+  const canOpen = (): boolean => plan === shown && Boolean(config.open && toOpen);
+
+  /** Into the game, or to the first thing that is in the way of it. */
+  async function toGame(): Promise<void> {
+    if (busy || !config.publish) return;
+    if (!concerns.length) return putInGame(config.publish);
+    bar.querySelector("details")!.open = true;
+    say(`Not yet: ${concerns[0]!.text} Click it in the list to go there.`, true);
+  }
+
+  function openUp(): void {
+    if (busy) return;
+    if (isOpen()) say("Players can go there already.");
+    else if (!canOpen()) say("Put it in the game first, as it is now.");
+    else if (window.confirm(toOpen!)) void letPlayersIn(config.open!);
+  }
+
+  /** Go to what a line in the list is about, with what mends it at hand. */
+  function lookAt({ at, fix, room = OUTDOORS }: Concern): void {
+    goTo(room, at);
+    if (fix === "name") {
+      picked = null;
+      setTool("pick");
+      panel.querySelector<HTMLInputElement>("[name=map-name]")?.focus();
+      say("Give the map a name here on the right.");
+    } else if (fix === "arrival") {
+      setTool("start");
+      say("Click the ground where players should arrive.");
+    } else if (fix === "way-out") {
+      setTool("ways");
+      say("Drag over the tiles that lead away from here, such as the end of a road.");
+    } else if (at) {
+      const index = here().areas.findIndex(
+        ({ x, y, exit }) => exit && !exit.url.trim() && x === at.x && y === at.y,
+      );
+      if (index < 0) return;
+      setTool("ways");
+      picked = { kind: "area", index };
+      drawPanel();
+      paint();
+      say("Pick where it leads, on the right.");
+    }
   }
 
   function placePicker(): HTMLElement {
@@ -3968,6 +4183,7 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
     try {
       const answer = await publish();
       shown = going;
+      wasBuilt = true;
       toOpen = answer.toOpen;
       say(answer.message);
       void meet();
@@ -3979,6 +4195,7 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
     } finally {
       busy = false;
       drawBar();
+      drawIdlePanel();
     }
   }
 
@@ -3986,13 +4203,15 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
     busy = true;
     drawBar();
     try {
-      say(await open());
+      const answer = await open();
       toOpen = null;
+      say(answer);
     } catch (error) {
       say(`It is not open. ${error instanceof Error ? error.message : String(error)}`, true);
     } finally {
       busy = false;
       drawBar();
+      drawIdlePanel();
     }
   }
 
@@ -4155,9 +4374,9 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
   drawBar();
   say("Getting the pictures.");
   const getting = message;
-  const first = compile(plan);
-  await view.loadSheets(first);
-  view.draw(first);
+  const drawn = compile(plan);
+  await view.loadSheets(drawn);
+  view.draw(drawn);
   // Whatever somebody pressed in the meantime keeps its own words.
   if (message === getting) message = null;
   if (lost > 0) {
@@ -4170,6 +4389,10 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
   drawPanel();
   drawStatus();
   fit();
+  if (leadTo) {
+    setTool("ways");
+    say(`Drag over the tiles that should lead to ${leadTo.name}.`);
+  }
   await meet();
   // Somebody was added or changed in another tab.
   window.addEventListener("focus", () => void meet());

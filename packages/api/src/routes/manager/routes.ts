@@ -37,6 +37,7 @@ import { registerDoorAdminRoutes } from "./doors-routes.ts";
 import { createMapPlansService } from "./map-plans.ts";
 import { registerMapNpcsRoutes } from "./map-npcs-routes.ts";
 import { registerMapPicturesRoutes } from "./map-pictures.ts";
+import { loadMapMakerChoices } from "./map-maker-choices.ts";
 import { registerMapPlansRoutes } from "./map-plans-routes.ts";
 import { registerRadioAdminRoutes } from "./radio-routes.ts";
 import { registerTablesRoutes } from "./tables-routes.ts";
@@ -210,8 +211,14 @@ export function registerManagerFeatureRoutes(
   registerMaterialsRoutes(app, config, createMaterialsAdminService(db));
   registerBuildingsRoutes(app, config, createBuildingsAdminService(db));
   const mapPlansService = createMapPlansService(db, config.startRoomUrl, game);
-  registerMapPlansRoutes(app, config, mapPlansService, worldPropTaxonomy, maps, () =>
-    listOtherWorlds(db),
+  registerMapPlansRoutes(
+    app,
+    config,
+    mapPlansService,
+    worldPropTaxonomy,
+    maps,
+    () => listOtherWorlds(db),
+    () => loadMapMakerChoices(db, worldPropManifest),
   );
   registerOtherWorldsRoutes(app, config, db);
   const worldList = listKeptBy(db, config);

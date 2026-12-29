@@ -539,7 +539,7 @@ describe("map manager routes", () => {
     expect(response.statusCode).toBe(200);
   });
 
-  it("renders the Manage landing page with the eighteen governed surfaces", async () => {
+  it("renders the Manage landing page with the seventeen governed surfaces", async () => {
     const res = await app.inject({ method: "GET", url: "/manager/", headers: staffHeaders });
     expect(res.statusCode).toBe(200);
     expect(res.headers["cache-control"]).toBe("no-store");
@@ -550,7 +550,7 @@ describe("map manager routes", () => {
     // The home tiles ARE the section navigation — the strip would list the same
     // destinations twice, so home suppresses it. Inner pages keep it.
     expect(res.body).not.toContain('aria-label="Manage sections"');
-    expect(res.body.match(/class="card card-main"/gu)).toHaveLength(18);
+    expect(res.body.match(/class="card card-main"/gu)).toHaveLength(17);
     expect(res.body).toContain('href="/manager/tables"');
     expect(res.body).toContain('href="/manager/radio"');
     expect(res.body).toContain('href="/manager/town-rules"');
@@ -571,8 +571,8 @@ describe("map manager routes", () => {
     expect(res.body).toContain('<span class="name">Conduct</span>');
     expect(res.body).toContain('href="/manager/materials"');
     expect(res.body).toContain('<span class="name">Materials</span>');
-    expect(res.body).toContain('href="/manager/buildings"');
-    expect(res.body).toContain('<span class="name">Buildings</span>');
+    // Buildings are put up in the map maker. The page is still there for whoever has its address.
+    expect(res.body).not.toContain('href="/manager/buildings"');
     expect(res.body).toContain('href="/manager/housing"');
     expect(res.body).toContain('<span class="name">Properties</span>');
     expect(res.body).toContain('href="/manager/releases"');

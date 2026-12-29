@@ -129,9 +129,22 @@ What changed for people who play or run a game, newest first.
 - **A game's server can hide a player from others.** Whoever can't see them is sent nothing about them and can't hear
   them. They see themself half through, with "Unseen" over their name. Staff always see everybody, and somebody hidden
   can still be reported and muted. It ends by itself. See "Hiding somebody" in `docs/a-game.md`.
+- **A new map can start as a small street**, with a road, three houses and trees, or as a copy of the starter town. Empty
+  ground is still there. All three have a way out to the town.
+- **First steps in the map maker.** A new map shows what is left to do, up to opening it to players and drawing a way
+  there from the town. Each step goes to where it is done, and they can be hidden.
+- **"Walk around in it"** in the map maker opens the map in the game, once it is there.
 
 ### Changed
 
+- **Buildings are put up in the map maker**, so the Buildings page is no longer in the Manage menu. It is still at
+  `/manager/buildings`, for a game that builds rooms from its own files.
+- **What staff turn off on Props and Materials is no longer offered in the map maker either.** Props have the names and
+  shelves there that staff gave them. Things on a map already stay as they are.
+- **Finding a thing in the map maker** goes by whole words and by everyday ones, on every shelf: "couch" finds the sofas,
+  and "table" no longer finds vegetables.
+- **What is still wrong with a map can be clicked**, and leads to the tool that mends it. "Put it in the game" says what
+  is in the way, instead of being grey.
 - **Every map looks a little softer, to match the figures in it.** The ground, buildings and props are smoothed when they
   are enlarged, as figures always were. Before, figures looked blurry beside them. It goes for a game's own props too.
   Nothing has another size or place, and no map needs building again. A game with map sheets of its own that have no
@@ -175,6 +188,9 @@ What changed for people who play or run a game, newest first.
 
 ### Fixed
 
+- **Walls join up where they meet.** Corners and closed boxes had gaps or pieces of the wrong wall. A map gets it once it
+  is built again.
+- **The Properties page opens in a town whose maps were all drawn by staff.** It failed there.
 - **Props in a claimed home are no longer an empty list in a game copied from Anytown.** Starting the game puts the list
   and its pictures in place, the engine's, a setting's and the game's own, and again when they change. A game that sends
   requests for `/maps/collections/props/` somewhere else itself can go on doing so, or take that out.

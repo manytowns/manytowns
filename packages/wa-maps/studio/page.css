@@ -434,3 +434,10 @@ a.ms-button {
   color: #1a1208;
   font-weight: 700;
 }
+.ms-steps .ms-hide {
+  color: var(--dim);
+  text-decoration: underline;
+}
+.ms-steps .ms-hide::before {
+  content: none;
+}

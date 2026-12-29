@@ -47,7 +47,6 @@ export function renderManagerNav(current?: ManagerSection): string {
     ["other-worlds", "/manager/other-worlds", "Other worlds"],
     ["npc-runtimes", "/manager/npc-runtimes", "NPCs"],
     ["housing", "/manager/housing", "Properties"],
-    ["buildings", "/manager/buildings", "Buildings"],
     ["map-pictures", "/manager/map-pictures", "Map pictures"],
     ["materials", "/manager/materials", "Materials"],
     ["props", "/manager/assets/props", "Props"],
@@ -102,7 +101,7 @@ export function renderStaffToolsHome(): string {
   return `<p class="dim">Manage playable spaces, asset libraries, and player reports from one staff workspace.</p>
   <nav class="cards home-grid" aria-label="Manage">
     <a class="card card-main" href="/manager/maps">
-      <span class="card-copy"><span class="name">Maps</span><span class="dim">Draw a whole map, put it in the game, and open it to players.</span></span>
+      <span class="card-copy"><span class="name">Maps</span><span class="dim">Draw a place: ground, buildings, rooms and doors. Then open it to players.</span></span>
     </a>
     <a class="card card-main" href="/manager/rooms">
       <span class="card-copy"><span class="name">Rooms</span><span class="dim">See every room and hub, who can get in, and what needs fixing.</span></span>
@@ -119,14 +118,11 @@ export function renderStaffToolsHome(): string {
     <a class="card card-main" href="/manager/housing">
       <span class="card-copy"><span class="name">Properties</span><span class="dim">Author stable home and commercial plots, review occupancy and tenure history, and use reconciled release controls.</span></span>
     </a>
-    <a class="card card-main" href="/manager/buildings">
-      <span class="card-copy"><span class="name">Buildings</span><span class="dim">Review and place constructed buildings per room.</span></span>
-    </a>
     <a class="card card-main" href="/manager/map-pictures">
       <span class="card-copy"><span class="name">Map pictures</span><span class="dim">Turn a room into a picture for your tabletop.</span></span>
     </a>
     <a class="card card-main" href="/manager/materials">
-      <span class="card-copy"><span class="name">Materials</span><span class="dim">Toggle building-material sets per world for constructed structures.</span></span>
+      <span class="card-copy"><span class="name">Materials</span><span class="dim">Choose which roofs, walls and shop fronts the map maker offers.</span></span>
     </a>
     <a class="card card-main" href="/manager/assets/props">
       <span class="card-copy"><span class="name">Props</span><span class="dim">Manage what appears in the map editor and control new placement.</span></span>
@@ -223,6 +219,7 @@ export function renderNewRoomPage(
     .join("");
   const hubOpts = hubOptgroups(worlds, hubs, prefill.hubId ?? null);
   return `${errNote(options.error)}<p><a class="mini-link" href="/manager/rooms">← Rooms</a></p>
+  <p class="notes">To draw a room, use <a href="/manager/maps">Maps</a>. This page is for a room whose file is in the game already.</p>
   <div class="section-head"><h2>New room</h2><p>Register a room without a recompile. Path is the <code>maps/*.wam</code> or <code>built/*.wam</code> key map-storage serves.</p></div>
   <form method="post" action="/manager/rooms" class="fields local-character-form">
     <label class="field"><span class="flabel">World</span><select name="worldId" required>${worldOpts}</select></label>

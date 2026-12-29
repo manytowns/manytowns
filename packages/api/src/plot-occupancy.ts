@@ -240,6 +240,8 @@ async function readAuthoritativeHousing(
   const classificationUrl = new URL(`maps/${PLOT_CLASSIFICATION_MANIFEST_ARCHIVE_PATH}`, root);
   try {
     const readOptions = { signal: controller.signal, accountBytes };
+    // Only a world release has the list. A town whose maps were all drawn by staff has none, and
+    // no plots of this kind.
     const classificationBytes = await fetchBoundedMapStorageBytes(
       fetchImpl,
       classificationUrl,
@@ -247,7 +249,11 @@ async function readAuthoritativeHousing(
       "served plot-classification manifest",
       MAX_CLASSIFICATION_BYTES,
       readOptions,
-    );
+    ).catch((error: unknown) => {
+      if ((error as { httpStatus?: number }).httpStatus === 404) return null;
+      throw error;
+    });
+    if (!classificationBytes) return { plotRooms: [], units: [] };
     const manifest = parsePlotClassificationManifestBytes(classificationBytes);
     if (manifest.rooms.length > MAX_PLOT_ROOM_COUNT) {
       throw new Error("served plot-classification manifest contains too many plot rooms");
