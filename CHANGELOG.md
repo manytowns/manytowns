@@ -152,6 +152,9 @@ What changed for people who play or run a game, newest first.
 
 ### Fixed
 
+- **Figures are as sharp as the town around them.** They were smoothed when they were enlarged and the scenery was not,
+  so they looked blurry beside it. Phones and other fine screens now show both with crisp pixels too, where the whole
+  picture was drawn small and stretched. Nothing has another size or place, and no map needs building again.
 - **Props in a claimed home are no longer an empty list in a game copied from Anytown.** Starting the game puts the list
   and its pictures in place, the engine's, a setting's and the game's own, and again when they change. A game that sends
   requests for `/maps/collections/props/` somewhere else itself can go on doing so, or take that out.

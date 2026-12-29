@@ -46,7 +46,7 @@ import { quicken, WALK } from "../world/pace";
 import { leaveTicket, loadAgain, placeBefore, rememberSpot } from "./again";
 import { backButton, type Layer } from "./back";
 import Anchor from "./anchor.ce";
-import { drawRoom, readRoom } from "./draw";
+import { drawRoom, readRoom, picture as sharpPicture } from "./draw";
 import { hearingIn } from "./hearing";
 import { EMOTES } from "../world/emotes";
 import { propEditor } from "./editor";
@@ -96,6 +96,7 @@ import {
 import { seatsHere } from "./seats";
 import { forGuest, forVisitor, settingsScreen, withoutVoice } from "./settings";
 import { settle } from "./settle";
+import { sharpCanvas, staySharp } from "./sharp";
 import { type NamedBox, roomSounds } from "./sounds";
 import { stageVoice } from "./stage";
 import { walkSteadily } from "./steady";
@@ -224,13 +225,16 @@ const spritesheetResolver = (pagesUrl: () => string) => async (id: string) => {
   if (!id.startsWith(PERSON)) return undefined;
   const picture = id.slice(PERSON.length);
   const isWide = isCreature(picture);
+  const image = isWide ? `${pagesUrl()}${picture}` : picture;
   if (!isWide) await drawn(picture);
+  // RPG-JS finds it loaded already, with pixels as sharp as those of the scenery.
+  await sharpPicture(image);
   const [rows, standing, stride, step] = isWide
     ? ([CREATURE_ROWS, 0, CREATURE_STRIDE, STEP / 2] as const)
     : ([ROWS, STANDING, STRIDE, STEP] as const);
   return {
     id,
-    image: isWide ? `${pagesUrl()}${picture}` : picture,
+    image,
     width: isWide ? 576 : 192,
     height: 256,
     framesWidth: isWide ? 9 : 3,
@@ -411,6 +415,7 @@ export async function play(
         };
       }),
       provideClientGlobalConfig({
+        bootstrapCanvasOptions: sharpCanvas(),
         keyboardControls: KEYS,
         diagonalMovement: true,
         prediction: { correctionThreshold: CORRECTED_PX },
@@ -444,6 +449,7 @@ export async function play(
   });
   const engine: any = inject(RpgClientEngine);
   walkSteadily(engine);
+  staySharp(engine);
   const screens: RpgGui = inject(RpgGui);
   const socket: any = inject(WebSocketToken);
   /** Players, and the NPCs among them. */

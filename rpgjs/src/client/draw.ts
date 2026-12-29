@@ -202,7 +202,7 @@ function drawingsOf(prefab: string, map: TiledMap) {
   };
 }
 
-async function picture(url: string): Promise<Texture | undefined> {
+export async function picture(url: string): Promise<Texture | undefined> {
   try {
     const texture = await Assets.load<Texture>(url);
     texture.source.scaleMode = "nearest";
