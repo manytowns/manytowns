@@ -612,7 +612,6 @@ button:active:not(:disabled) {
 }
 #prop-ghost {
   max-width: none;
-  image-rendering: pixelated;
   opacity: 0.75;
   outline: 2px dashed var(--accent);
 }

@@ -59,7 +59,7 @@ async function spriteOf(
   const sheet = await Assets.load<Texture>(
     isPerson ? { src: picture, parser: "texture" } : pictureOf(look),
   );
-  sheet.source.scaleMode = "nearest";
+  sheet.source.scaleMode = "linear";
   const sprite = new Sprite(
     isPerson ? new Texture({ source: sheet.source, frame: FACING_US }) : sheet,
   );
