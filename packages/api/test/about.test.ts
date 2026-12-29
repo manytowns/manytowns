@@ -61,6 +61,7 @@ describe("/about", () => {
   it("says which art is made with AI, and where an artist can write", async () => {
     const { body } = await read();
     expect(body).toContain("made with AI tools");
+    expect(body).toMatch(/AI art ourselves as a placeholder/u);
     // Between the marks that keep Cloudflare from hiding it.
     expect(body).toMatch(
       /<!--email_off-->[\s\S]*href="mailto:art@manytowns\.com"[\s\S]*<!--\/email_off-->/u,
