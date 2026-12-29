@@ -135,12 +135,14 @@ test("a look can bring pictures and names for the game tables", () => {
     names: { spades: "swords" },
     lines: { night: "The {wolves} wake." },
     isPixelArt: true,
+    decks: {},
   });
   assert.deepEqual(readTheme(MANYTOWNS).table, {
     pictures: {},
     names: {},
     lines: {},
     isPixelArt: false,
+    decks: {},
   });
   writeFileSync(join(game, "table", "card-qeen.png"), "x");
   assert.throws(() => readTheme(MANYTOWNS, game), /card-qeen/u);
@@ -154,6 +156,61 @@ test("a look can bring pictures and names for the game tables", () => {
     [[], /table/u],
   ] as const) {
     assert.throws(() => readTheme(MANYTOWNS, pack({ table: wrong })), about);
+  }
+});
+
+const withDecks = (table: object, files: readonly string[]): string => {
+  const game = pack({ table });
+  for (const file of files) {
+    mkdirSync(join(game, file, ".."), { recursive: true });
+    writeFileSync(join(game, file), "x");
+  }
+  return game;
+};
+
+test("a look can bring decks of cards to pick from", () => {
+  const files = [
+    "decks/old-ship/card-back.webp",
+    "decks/roses/card-king.png",
+    "decks/gone/notes.txt",
+  ];
+  const roses = { title: "The rose deck", names: { hearts: "roses" }, isPixelArt: true };
+  const decks = {
+    roses: { ...roses, pictures: { "card-king": "decks/roses/card-king.png" } },
+    "old-ship": {
+      title: "Old ship",
+      pictures: { "card-back": "decks/old-ship/card-back.webp" },
+      names: {},
+      isPixelArt: false,
+    },
+  };
+  const theme = readTheme(MANYTOWNS, withDecks({ decks: { roses } }, files));
+  assert.deepEqual(theme.table.decks, decks);
+  assert.deepEqual(Object.keys(theme.table.decks), ["roses", "old-ship"]);
+  assert.ok(theme.file("decks/roses/card-king.png"));
+
+  // With other cards on every table, the engine's own are one more deck.
+  const plain = { title: "Bare", pictures: {}, names: {}, isPixelArt: false };
+  const own = withDecks({ decks: { roses }, names: { "plain-deck": "Bare" } }, [
+    ...files,
+    "table/card-back.png",
+  ]);
+  assert.deepEqual(readTheme(MANYTOWNS, own).table.decks, { ...decks, plain });
+
+  for (const [table, extra, about] of [
+    [{ decks: { rosse: {} } }, [], /rosse/u],
+    [{ decks: { roses: { names: { roses: "hearts" } } } }, [], /no suit "roses"/u],
+    [{ decks: { roses: { names: { hearts: "" } } } }, [], /hearts/u],
+    [{ decks: { roses: { title: " " } } }, [], /title/u],
+    [{ decks: { roses: { pictures: {} } } }, [], /pictures/u],
+    [{ decks: { roses: [] } }, [], /roses/u],
+    [{ decks: [] }, [], /decks/u],
+    [{}, ["decks/roses/die-1.png"], /die-1/u],
+    [{}, ["decks/plain/card-back.png"], /plain/u],
+    [{}, ["decks/Old Ship/card-back.png"], /Old Ship/u],
+    [{ decks: { empty: {} } }, ["decks/empty/notes.txt"], /empty/u],
+  ] as const) {
+    assert.throws(() => readTheme(MANYTOWNS, withDecks(table, [...files, ...extra])), about);
   }
 });
 

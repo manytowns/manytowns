@@ -1,11 +1,21 @@
 import { existsSync, readdirSync, readFileSync, realpathSync } from "node:fs";
 import { basename, extname, join, resolve, sep } from "node:path";
-import { TABLE_PICTURES, wrongTable, type TableLook } from "./table.ts";
+import {
+  DECK_ID,
+  DECK_PICTURES,
+  hasOwnCards,
+  PLAIN_DECK,
+  TABLE_PICTURES,
+  wrongTable,
+  type CardDeck,
+  type DeckPack,
+  type TableLook,
+} from "./table.ts";
 import { LETTER_PICTURES, wrongLetters, type LettersLook, type LettersPack } from "./letters.ts";
 import { readTarot, tarotDeck, type TarotDeck, type TarotPack } from "./tarot.ts";
 
 export type { LettersLook } from "./letters.ts";
-export type { TableLook } from "./table.ts";
+export type { CardDeck, TableLook } from "./table.ts";
 export type { TarotCard, TarotDeck, TarotPlace, TarotSpread } from "./tarot.ts";
 
 /**
@@ -43,10 +53,12 @@ interface Values {
 }
 type Pack = Partial<Values> &
   Partial<Record<Place, Partial<Values>>> & {
-    table?: Partial<Omit<TableLook, "pictures">>;
+    table?: Partial<Omit<TableLook, "pictures" | "decks">> & { decks?: Record<string, DeckPack> };
     letters?: LettersPack;
     /** From the `table/` folder. */
     pictures: Record<string, string>;
+    /** From the `decks/` folder. */
+    decks: Record<string, CardDeck>;
     /** From the `letters/` folder. */
     letterPictures: Record<string, string>;
     /** From the `tarot/` folder. */
@@ -101,7 +113,7 @@ function readPack(folder: string): Pack {
   const path = join(folder, "theme.json");
   const pack = JSON.parse(readFileSync(path, "utf8")) as Omit<
     Pack,
-    "pictures" | "letterPictures" | "tarot"
+    "pictures" | "decks" | "letterPictures" | "tarot"
   >;
   const wrong = (what: string): never => {
     throw new Error(`${path}: ${what}`);
@@ -141,10 +153,11 @@ function readPack(folder: string): Pack {
       ? null
       : wrongLetters(pack.letters, (name) => fileIn(folder, name) !== undefined);
   if (wrongInLetters) wrong(wrongInLetters);
-  const letterPictures = readPictures(folder, "letters", LETTER_PICTURES);
+  const letterPictures = readPictures(folder, "letters", LETTER_PICTURES, "in letters");
   return {
     ...pack,
-    pictures: readPictures(folder, "table", TABLE_PICTURES),
+    pictures: readPictures(folder, "table", TABLE_PICTURES, "at the tables"),
+    decks: readDecks(folder, pack.table?.decks ?? {}, wrong),
     letterPictures: Object.fromEntries(
       Object.entries(letterPictures).map(([name, file]) => [LETTER_PICTURES.get(name)!, file]),
     ),
@@ -154,11 +167,12 @@ function readPack(folder: string): Pack {
 
 const isPicture = (file: string) => TYPES[extname(file)]?.startsWith("image/") === true;
 
-/** The pictures in `table/` or `letters/`. One with a name nothing looks for is a slip of the pen. */
+/** The pictures in a folder such as `table/`. One with a name nothing looks for is a slip of the pen. */
 function readPictures(
   folder: string,
-  part: "table" | "letters",
+  part: string,
   names: { has(name: string): boolean },
+  where: string,
 ): Record<string, string> {
   const pictures: Record<string, string> = {};
   const inside = join(folder, part);
@@ -167,13 +181,54 @@ function readPictures(
     if (!isPicture(file)) continue;
     const name = basename(file, extname(file));
     if (!names.has(name)) {
-      const where = part === "table" ? "at the tables" : "in letters";
       throw new Error(`${join(inside, file)}: nothing ${where} has a picture of that name`);
     }
     if (pictures[name]) throw new Error(`${inside}: there are two pictures called ${name}`);
     pictures[name] = `${part}/${file}`;
   }
   return pictures;
+}
+
+/** Every folder in `decks/` with pictures is a deck, with what theme.json says about it. */
+function readDecks(
+  folder: string,
+  said: Record<string, DeckPack>,
+  wrong: (what: string) => never,
+): Record<string, CardDeck> {
+  const inside = join(folder, "decks");
+  const folders = existsSync(inside) ? readdirSync(inside, { withFileTypes: true }) : [];
+  const found = new Map(
+    folders
+      .filter((one) => one.isDirectory())
+      .map(({ name }) => name)
+      .toSorted()
+      .map((id) => [id, readPictures(folder, `decks/${id}`, DECK_PICTURES, "in a deck")] as const)
+      // An empty folder is what stays behind when a deck is taken away.
+      .filter(([, pictures]) => Object.keys(pictures).length > 0),
+  );
+  for (const id of Object.keys(said)) {
+    if (!found.has(id)) wrong(`there are no pictures in decks/${id}`);
+  }
+  // The order in theme.json is the order to pick from.
+  const inOrder = [...new Set([...Object.keys(said), ...found.keys()])];
+  return Object.fromEntries(
+    inOrder.map((id) => {
+      if (!DECK_ID.test(id) || id === PLAIN_DECK) wrong(`a deck can't be called "${id}"`);
+      const { title = titled(id), names = {}, isPixelArt = false } = said[id] ?? {};
+      return [id, { title, pictures: found.get(id)!, names, isPixelArt }];
+    }),
+  );
+}
+
+/** `old-ship` as a title: "Old ship". */
+const titled = (id: string): string => `${id[0]!.toUpperCase()}${id.slice(1)}`.replaceAll("-", " ");
+
+/** With other decks to pick from, the engine's own cards can still be picked too. */
+function withPlain(look: TableLook): TableLook {
+  if (Object.keys(look.decks).length === 0 || !hasOwnCards(look)) return look;
+  const title = look.names["plain-deck"] ?? "Plain";
+  const plain = { title, pictures: {}, names: {}, isPixelArt: false };
+  return { ...look, decks: { ...look.decks, [PLAIN_DECK]: plain } };
 }
 
 /** Only what is really in the folder, whatever the name asks for. */
@@ -290,13 +345,14 @@ export function readTheme(base: string, game?: string): Theme {
   return {
     values,
     faces,
-    table: {
+    table: withPlain({
       pictures: Object.assign({}, ...packs.toReversed().map(({ pictures }) => pictures)),
       names: Object.assign({}, ...packs.toReversed().map(({ table }) => table?.names)),
       lines: Object.assign({}, ...packs.toReversed().map(({ table }) => table?.lines)),
       isPixelArt:
         packs.find(({ table }) => table?.isPixelArt !== undefined)?.table?.isPixelArt ?? false,
-    },
+      decks: Object.assign({}, ...packs.toReversed().map(({ decks }) => decks)),
+    }),
     letters: {
       pictures: Object.assign({}, ...packs.toReversed().map((pack) => pack.letterPictures)),
       names: Object.assign({}, ...packs.toReversed().map(({ letters }) => letters?.names)),

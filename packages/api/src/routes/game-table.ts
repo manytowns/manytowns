@@ -446,6 +446,11 @@ const TABLE_CSS = `  body{display:flex;flex-direction:column}
   .opts{display:flex;gap:4px}
   .opts label{background:var(--bg);border:1px solid var(--line-2);border-radius:4px;padding:4px 12px;cursor:pointer;color:var(--dim)}
   .opts label:has(:checked){color:var(--amber);border-color:var(--amber)}
+  .opts.decks{flex-wrap:wrap;gap:8px}
+  .decks label{display:grid;justify-items:center;gap:6px;min-width:88px;padding:8px}
+  .sample{display:flex}
+  .sample .card{width:40px;height:56px;padding:0;font-size:14px}
+  .sample .card+.card{margin-left:-14px}
   .end{position:sticky;bottom:0;display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:8px 14px;background:var(--panel);border-top:1px solid var(--line);padding:10px 0 14px}
   .end p{flex:1 1 260px}
   .farkle #others{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);flex-wrap:nowrap}

@@ -96,6 +96,42 @@ The rank and the suit stay in the top left corner of every card, side by side, s
 top 30% of a card's face quiet. The two sides of a board game have to be told apart without their color.
 The backgammon board is turned a quarter on a phone held upright, so writing on it would lie on its side.
 
+### Decks to pick from
+
+What is in `table/` is on every table. A game can also bring decks to pick from, each in a folder of its own in
+`decks/`. Whoever starts a game of cards then picks one, and everybody at that table plays with it.
+
+```
+decks/
+  old-ship/
+    card-back.webp
+    card-king-hearts.webp
+    suit-hearts.webp
+  roses/
+    card-back.webp
+```
+
+The pictures have the same names as above: `card-...`, `card-back` and `suit-...`. The folder's name is letters without
+capitals, numbers and `-`. It gives the deck its title, "Old ship", unless `theme.json` has another:
+
+```json
+{
+  "table": {
+    "decks": {
+      "roses": { "title": "The rose deck", "names": { "hearts": "roses" }, "isPixelArt": true },
+      "old-ship": {}
+    }
+  }
+}
+```
+
+- Decks come in the order they have there, and those it doesn't name after them.
+- A deck takes nothing from `table/`, neither pictures nor names. What it leaves out is as the engine has it.
+- The usual cards come first, and are what a table has when nobody picks. With cards or suits of your own in `table/`,
+  "Plain", the engine's cards, can be picked too. `usual-deck` and `plain-deck` in `names` call those two something else.
+- Matches in a tournament are played with the usual cards.
+- Take a deck away, and tables that still have it go on with the usual cards.
+
 On a dartboard 242 wide, the rings end 5.5, 13, 54, 64, 90 and 100 from the middle, and the numbers go around them.
 
 `theme.json` can give the suits, the symbols and the games other names, and say that the pictures are pixel art:
