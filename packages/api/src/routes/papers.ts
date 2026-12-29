@@ -166,7 +166,7 @@ export function registerPaperRoutes(
       answer(request, reply, (session) => papers.act(session, { ...request.body, do: "handout" })),
   );
 
-  answerPreflight(app, ["/chat/papers/act"]);
+  answerPreflight(app, ["/chat/papers.json", "/chat/papers/act"]);
   app.post<{ Body: Record<string, unknown> | null }>(
     "/chat/papers/act",
     { bodyLimit: 32 * 1024 },

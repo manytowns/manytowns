@@ -1,4 +1,5 @@
 import type { Container, Sprite } from "pixi.js";
+import { headOver, sizeOf } from "../../../packages/api/src/chat/rp-moves";
 import { lifts } from "./crowd";
 import { type Box, framed, isInside, movedBy } from "./framing";
 
@@ -42,6 +43,8 @@ interface Tag {
   spot: { x: number; y: number };
   lift: number;
   body?: Sprite;
+  /** The address of their picture, which says how large they are. */
+  picture: string;
   /** The foot of their picture on a seat, away from where RPG-JS has them. */
   seat?: { x: number; y: number };
 }
@@ -157,7 +160,7 @@ export function follow(idOf: unknown, nameOf: unknown, at: Container): () => voi
   box.append(bubble, name);
   layer().append(box);
   parting ??= setInterval(partNames, CROWD_MS);
-  const tag: Tag = { at, box, name, bubble, spot: { x: NaN, y: NaN }, lift: 0 };
+  const tag: Tag = { at, box, name, bubble, spot: { x: NaN, y: NaN }, lift: 0, picture: "" };
   // While a room loads, figures can be made again and again, and not each of them says goodbye.
   tags.get(id)?.box.remove();
   tags.set(id, tag);
@@ -177,8 +180,8 @@ export function follow(idOf: unknown, nameOf: unknown, at: Container): () => voi
     const { seat } = tag;
     const { x, y } =
       seat && world && !world.destroyed
-        ? world.toGlobal({ x: seat.x, y: seat.y - ON_SEAT_PX })
-        : at.toGlobal({ x: 10, y: -40 });
+        ? world.toGlobal({ x: seat.x, y: seat.y - ON_SEAT_PX - headOver(tag.picture, true) })
+        : at.toGlobal({ x: 10, y: -40 - headOver(tag.picture) });
     tag.spot = { x, y };
     lifted += (tag.lift - lifted) * LIFT_EASE;
     const up = Math.round(y - lifted);
@@ -303,6 +306,12 @@ export function bodyOf(id: string): Sprite | undefined {
   return tag.body;
 }
 
+/** Their name goes right over their head, however high that is. */
+export function sizeTag(id: string, picture: string): void {
+  const tag = tags.get(id);
+  if (tag) tag.picture = picture;
+}
+
 /** Their name and bubble go where they sit, or back over their figure. */
 export function seatTag(id: string, seat?: { x: number; y: number }): void {
   const tag = tags.get(id);
@@ -328,18 +337,32 @@ export function showThin(id: string, isThin: boolean): void {
 
 /** Which other figure is at this spot of the screen, if any. The one in front wins. */
 export function whoIsAt(x: number, y: number, me: string): string | undefined {
-  let found: { id: string; feet: number } | undefined;
-  for (const [id, { at, box, seat }] of tags) {
+  let found: { id: string; feet: number; isNear: boolean } | undefined;
+  for (const [id, { at, box, seat, picture }] of tags) {
     if (id === me || at.destroyed || box.hidden) continue;
     const isInSeat = seat && world && !world.destroyed;
-    const [top, feet] = isInSeat
-      ? [
-          world!.toGlobal({ x: seat.x - 20, y: seat.y - ON_SEAT_PX }),
-          world!.toGlobal({ x: seat.x + 20, y: seat.y }),
-        ]
-      : [at.toGlobal({ x: -14, y: -44 }), at.toGlobal({ x: 34, y: 16 })];
-    if (x < top.x || x > feet.x || y < top.y || y > feet.y) continue;
-    if (!found || feet.y > found.feet) found = { id, feet: feet.y };
+    const within = (wide: number, over: number) => {
+      const [top, feet] = isInSeat
+        ? [
+            world!.toGlobal({ x: seat.x - 20 * wide, y: seat.y - ON_SEAT_PX - over }),
+            world!.toGlobal({ x: seat.x + 20 * wide, y: seat.y }),
+          ]
+        : [
+            at.toGlobal({ x: 10 - 24 * wide, y: -44 - over }),
+            at.toGlobal({ x: 10 + 24 * wide, y: 16 }),
+          ];
+      return x >= top.x && x <= feet.x && y >= top.y && y <= feet.y ? feet.y : undefined;
+    };
+    const { width } = sizeOf(picture);
+    const over = headOver(picture, !!isInSeat);
+    const on = within(width, over);
+    // Somebody small is no harder to press, but not in the way of whoever is behind them.
+    const feet = on ?? within(Math.max(1, width), Math.max(0, over));
+    if (feet === undefined) continue;
+    const isNear = on === undefined;
+    if (!found || (isNear === found.isNear ? feet > found.feet : found.isNear)) {
+      found = { id, feet, isNear };
+    }
   }
   return found?.id;
 }

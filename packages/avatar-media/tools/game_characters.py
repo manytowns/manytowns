@@ -188,12 +188,13 @@ class Game:
 
     def builds(self) -> dict[str, dict]:
         found = {}
+        limits = {**game_parts.BUILD_LIMITS, **game_parts.SIZE_LIMITS}
         for name, record in self.section("builds").items():
             self.own_name(name)
-            only(record, name, {"name"}, {*game_parts.BUILD_LIMITS, "onlyIfFits"})
+            only(record, name, {"name"}, {*limits, "onlyIfFits"})
             text(record["name"], f"{name}.name")
-            for limb, (least, most) in game_parts.BUILD_LIMITS.items():
-                value = record.get(limb, 0)
+            for limb, (least, most) in limits.items():
+                value = record.get(limb, least)
                 need(
                     type(value) is int and least <= value <= most,
                     f"{name}.{limb}: is a whole number from {least} to {most}",
@@ -359,7 +360,11 @@ class Game:
             digests[name] = game_parts.digest(rendered(skin["shades"]))
         for name, build in builds.items():
             numbers = {limb: build.get(limb, 0) for limb in game_parts.BUILD_LIMITS}
-            builds[name] = {**build, **numbers}
+            # Only what isn't as usual, so that approvals from before there were sizes still hold.
+            for size in game_parts.SIZE_LIMITS:
+                if build.get(size, game_parts.USUAL_SIZE) != game_parts.USUAL_SIZE:
+                    numbers[size] = build[size]
+            builds[name] = {**build, "numbers": numbers}
             digests[name] = game_parts.digest(rendered(numbers))
         pending = {}
         if approved is not None:
@@ -411,10 +416,7 @@ class Game:
                 name: look["swatches"] for name, look in looks.items() if look["swatches"]
             },
             "skins": skins,
-            "builds": {
-                name: {limb: build[limb] for limb in game_parts.BUILD_LIMITS}
-                for name, build in builds.items()
-            },
+            "builds": {name: build["numbers"] for name, build in builds.items()},
             "definitions": {
                 name: look["definition"] for name, look in looks.items() if name in items
             },
@@ -478,7 +480,8 @@ def _picture(catalog: dict) -> Image.Image:
             app = {"body_type": body, "skin": skin, "layers": layers}
             drawn.append((f"{name} {color}".strip(), app))
     side, columns, line = 128, 3, 14
-    width, height = 3 * side + 12, side + line + 6
+    tallest = max(game_parts.size_of(app)[1] for _, app in drawn) if drawn else 1
+    width, height = 3 * side + 12, round(side * max(1, tallest)) + line + 6
     sheet = Image.new(
         "RGB", (columns * width, max(1, -(-len(drawn) // columns)) * height), "#8a9a86"
     )
@@ -486,13 +489,15 @@ def _picture(catalog: dict) -> Image.Image:
     for index, (label, app) in enumerate(drawn):
         left, top = index % columns * width, index // columns * height
         pen.text((left + 4, top + 2), label, fill="#10160f")
+        wide, high = game_parts.size_of(app)
         figure, _, problems = lpc2woka.build_sheet_with_provenance(app)
         need(figure is not None, f"{label}: {'; '.join(problems)}")
         for place, row in enumerate((0, 1, 3)):
             frame = figure.crop((64, row * 64, 128, (row + 1) * 64)).resize(
-                (side, side), Image.NEAREST
+                (round(side * wide), round(side * high)), Image.NEAREST
             )
-            sheet.paste(frame, (left + place * side, top + line), frame)
+            middle = left + round((place + 0.5) * side)
+            sheet.paste(frame, (middle - frame.width // 2, top + height - 6 - frame.height), frame)
     return sheet
 
 

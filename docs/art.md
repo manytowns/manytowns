@@ -516,6 +516,8 @@ its own. They stand in the look editor beside the library's. Everything is in th
 - **`z`** is the order: what has more is drawn over what has less. A part in front of the body and behind it has two layers.
 - **A build** makes everybody taller or shorter: `legs` from -7 to 4 rows of pixels, `trunk` from -4 to 4, and
   `arms` from 0 to 5 columns broader, seen from the front and the back. Clothes are fitted to it by themselves.
+- **A build has a size too**, in percent of anybody's: `width` and `height` from 60 to 150, and `head` from 75 to 120.
+  They go with `legs`, `trunk` and `arms`. See "People of other sizes" below.
 - **`needs`** names a tag that another part they wear has to have.
 - **`onlyIfFits`** keeps a part, or a build, from everybody the game doesn't name it for.
 - **Licenses** are the ones in the table at the top. GPL alone isn't enough. A figure with both CC BY-SA 3.0
@@ -568,6 +570,26 @@ export const game: Game = {
 - In another world that somebody walks to, parts that world doesn't have are left out, and so are those with
   `onlyIfFits`. A skin it doesn't have becomes an ordinary one.
 - A head of a game's own has no faces for emotes.
+
+### People of other sizes
+
+```json
+"builds": {
+  "mytown_little": { "name": "Little", "width": 80, "height": 80, "head": 110, "legs": -2 },
+  "mytown_stocky": { "name": "Stocky", "legs": -4, "trunk": -1, "arms": 3 },
+  "mytown_giant": { "name": "Giant", "width": 130, "height": 130, "head": 90, "trunk": 2, "arms": 5 }
+}
+```
+
+- **Keep `width` and `height` within about 15 of each other**, or faces look squashed. Change `legs`, `trunk` and
+  `arms` for another figure: they leave the face as it is.
+- From about 75 to 130, people look as if they belong. Larger ones have pixels that are plainly larger than the room's.
+- **Doors** are two tiles high, which is the height of somebody of 130. Everybody takes as much room on the ground,
+  whatever their size, so nobody gets stuck. Somebody wide lies over the edges of a narrow way.
+- Names, speech bubbles, faces and seats go by the size. On a chair, people grow from the seat.
+- **A page of the game's own that draws figures**, such as a fight, asks `sizeOf(picture)` in
+  `packages/api/src/chat/rp-moves.ts`, and draws the figure and what it holds that much wider and taller, from the feet.
+- Changing the numbers of a build changes everybody who has it. It has to be approved again then.
 
 `docker-compose.blank.yml` hands the folder to the drawing service. A game with a compose file of its own
 instead adds this to `avatar`: the setting `GAME_CHARACTERS_ROOT: /game/characters`, and the game's folder at `/game`,

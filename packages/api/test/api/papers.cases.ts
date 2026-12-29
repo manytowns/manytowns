@@ -134,6 +134,14 @@ export function registerPaperCases() {
       }
     });
 
+    it("lets the room's script look in the bag before it offers to give a paper", async () => {
+      const asked = await app.inject({
+        ...{ method: "OPTIONS", url: "/chat/papers.json?where=bag", headers: { origin: "null" } },
+      });
+      expect(asked.statusCode).toBe(204);
+      expect(asked.headers["access-control-allow-origin"]).toBe("null");
+    });
+
     it("writes a sealed letter that anybody holding it can open, and shows it was", async () => {
       const made = await act(dell, LETTER);
       expect(made.paper).toMatchObject({

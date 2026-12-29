@@ -191,6 +191,7 @@ export function projectServedAvatarCatalog(
       Object.entries(catalog.swatches).map(([stem, colors]) => [stem, { ...colors }]),
     ),
     ...(catalog.skins ? { skins: { ...catalog.skins } } : {}),
+    ...(catalog.builds ? { builds: { ...catalog.builds } } : {}),
   };
 }
 

@@ -142,17 +142,20 @@ function publicAvatarCacheKey(
 /** The layer of somebody in a wheelchair. */
 const WHEELCHAIR = "wheelchair";
 /** What the game has to know about a figure, in the address of its picture (chat/rp-moves.ts). */
-export type FigureMarks = Readonly<{ wheels?: "1"; build?: string }>;
+export type FigureMarks = Readonly<{ wheels?: "1"; build?: string; size?: string; head?: string }>;
 /**
  * In a wheelchair they draw the lines of wheels behind them, not footprints, and sit. And with a
- * build of the game's own, their head is higher or lower.
+ * build of the game's own, their head is higher or lower, and they are larger or smaller.
  */
 export function figureMarks(appearance: { layers: unknown }): FigureMarks {
   const layers = appearance.layers as Record<string, { stem?: string } | null> | null;
   const build = getCatalog().builds?.[layers?.[BUILD]?.stem ?? ""];
+  const { width = 100, height = 100, head = 100 } = build ?? {};
   return {
     ...(layers?.[WHEELCHAIR] ? { wheels: "1" } : {}),
     ...(build ? { build: `${build.legs}.${build.trunk}` } : {}),
+    ...(width !== 100 || height !== 100 ? { size: `${width}.${height}` } : {}),
+    ...(head !== 100 ? { head: String(head) } : {}),
   };
 }
 

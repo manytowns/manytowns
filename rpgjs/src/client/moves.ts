@@ -19,12 +19,14 @@ import {
   type MoveName,
   MOVES,
   movesOf,
+  SEAT_OVER_FOOT,
+  sizeOf,
   sheetHere,
 } from "../../../packages/api/src/chat/rp-moves";
 import type { Point } from "../world/room";
 import { figureAt, type Seated } from "../world/seats";
 import { isRunning, shiftedStride, stride, type Stride } from "../world/stride";
-import { bodyOf, seatTag, THIN } from "./screen";
+import { bodyOf, seatTag, sizeTag, THIN } from "./screen";
 
 /** On the ground, legs crossed. The one between them kneels. */
 const SEATED = 0;
@@ -144,6 +146,7 @@ export function townMoves({
       const before = places.get(id);
       const isMoving = before !== undefined && (before.x !== at.x || before.y !== at.y);
       places.set(id, at);
+      sizeTag(id, picture);
       const [pace] = stride(strides.get(id), at, time);
       strides.set(id, pace);
       if (isMoving) played.delete(id);
@@ -176,7 +179,7 @@ export function townMoves({
         body: doing && frameAt(doing.move, way, doing.frame),
         face: face ? faceOn(face, doing, way, body, picture) : null,
       };
-      draw(id, body, now, chair);
+      draw(id, body, picture, now, chair);
       body.renderable = !now?.body && !fighting.has(id);
       const own = seen.get(id);
       if (!own) continue;
@@ -205,9 +208,9 @@ export function townMoves({
     return cell && { ...cell, right, down };
   }
 
-  function draw(id: string, figure: Sprite, now?: Drawing, seat?: Seated): void {
+  function draw(id: string, figure: Sprite, picture: string, now?: Drawing, seat?: Seated): void {
     let one = seen.get(id);
-    const on = seat ? `${seat.column},${seat.row},${seat.faces}` : "";
+    const on = seat ? `${seat.column},${seat.row},${seat.faces},${picture}` : "";
     const isElsewhere = (it: Seen) =>
       it.on !== on || it.layer.destroyed || (!seat && it.layer.parent !== figure.parent);
     if (one && (!now || isElsewhere(one))) {
@@ -222,14 +225,17 @@ export function townMoves({
       if (seat) {
         const { x, y, depth } = figureAt(seat);
         body.anchor.set(0.5, 1);
-        body.position.set(x, y);
+        const { width, height } = sizeOf(picture);
+        // From the seat, or small people would sink into it.
+        body.position.set(x, y + SEAT_OVER_FOOT * (height - 1));
+        for (const part of [body, face]) part.scale.set(width, height);
         layer.zIndex = depth;
         // A chair that was put down as a prop sorts itself in front of them.
         if (seat.isBehind) for (const part of around().backOf(seat)) layer.addChild(part);
         around().stand(layer);
         seatTag(id, { x, y });
       } else {
-        // Where the picture of them standing is.
+        // Where the picture of them standing is, in the size that has.
         body.anchor.copyFrom(figure.anchor);
         figure.parent!.addChild(layer);
       }
@@ -243,7 +249,10 @@ export function townMoves({
     show(one.face, now.sheet, now.face);
     const { sprite } = one.body;
     const { right = 0, down = 0 } = now.face ?? {};
-    one.face.sprite.position.set(sprite.x + right, sprite.y + down);
+    one.face.sprite.position.set(
+      sprite.x + right * sprite.scale.x,
+      sprite.y + down * sprite.scale.y,
+    );
   }
 
   function show(part: Part, sheet: Texture, cell: Cell | null): void {

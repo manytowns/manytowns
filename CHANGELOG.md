@@ -135,6 +135,11 @@ What changed for people who play or run a game, newest first.
   there from the town. Each step goes to where it is done, and they can be hidden.
 - **"Walk around in it"** in the map maker opens the map in the game, once it is there.
 
+- **People of other sizes.** A build in a game's `characters/parts.json` can have a `width` and a `height` from 60 to 150
+  percent, and a `head` from 75 to 120: little folk, giants and all between, in the clothes there are. Names, speech
+  bubbles, faces, seats and the look editor go by it. Everybody still fits through the same doors. See "People of other
+  sizes" in `docs/art.md`. A game that draws figures on a page of its own has to ask `sizeOf` there.
+
 ### Changed
 
 - **Buildings are put up in the map maker**, so the Buildings page is no longer in the Manage menu. It is still at
@@ -191,6 +196,8 @@ What changed for people who play or run a game, newest first.
 - **Walls join up where they meet.** Corners and closed boxes had gaps or pieces of the wrong wall. A map gets it once it
   is built again.
 - **The Properties page opens in a town whose maps were all drawn by staff.** It failed there.
+- "Give a paper" shows when you press somebody while you carry one..
+- Names are right over the head of somebody taller or shorter than most. They lay on the heads of tall people.
 - **Props in a claimed home are no longer an empty list in a game copied from Anytown.** Starting the game puts the list
   and its pictures in place, the engine's, a setting's and the game's own, and again when they change. A game that sends
   requests for `/maps/collections/props/` somewhere else itself can go on doing so, or take that out.
