@@ -2,6 +2,17 @@
 
 What changed for people who play or run a game, newest first.
 
+## [0.1.15] - 2026-12-29
+
+### Changed
+
+- **To update:** a game has to change nothing. The database stays as it is, and no map has to be built again.
+
+### Fixed
+
+- **A game can bring thousands of new props at once.** With more than about 3,000 new ones, the server stopped as it
+  started, with the database error `08P01`. The same goes for a game's own character parts.
+
 ## [0.1.14] - 2026-12-28
 
 ### Changed

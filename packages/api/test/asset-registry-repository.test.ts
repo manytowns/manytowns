@@ -844,6 +844,18 @@ describe("a game's own character parts", () => {
     expect((await activate({})).healthStatus).toBe("orphaned");
     expect((await activate({ mytown_tall: item("Tall", ["light"]) })).healthStatus).toBe("healthy");
   });
+
+  it("can be thousands at once", async () => {
+    const items = Object.fromEntries(
+      Array.from({ length: 3_500 }, (_, i) => [`many_${i}`, item(`Many ${i}`, ["light"])]),
+    );
+    await activate({ mytown_tall: item("Tall", ["light"]), ...items });
+    const made = (await loadAvatarRegistryRecords(db)).filter(({ manifestKey }) =>
+      manifestKey.startsWith("many_"),
+    );
+    expect(made).toHaveLength(3_500);
+    expect(new Set(made.map(({ healthStatus }) => healthStatus))).toEqual(new Set(["healthy"]));
+  }, 60_000);
 });
 
 describe("world-prop asset registry repository", () => {
@@ -1196,4 +1208,31 @@ describe("world-prop asset registry repository", () => {
       tags: ["staff-curated"],
     });
   });
+
+  it("takes in thousands of new props at once, each with its line in the history", async () => {
+    const source = productionWorldPropManifest();
+    const model = source.items[0]!;
+    const many = Array.from({ length: 7_000 }, (_, i) => ({
+      ...model,
+      manifestKey: `many:${i}`,
+      displayName: `Many ${i}`,
+    }));
+    const items = [...source.items, ...many];
+    const manifest = { ...source, itemCount: items.length, items };
+    expect(await activateWorldPropManifest(manifest, db)).toMatchObject({
+      mode: "incremental",
+      createdCount: 7_000,
+      matchedCount: source.items.length,
+    });
+    const made = (await loadWorldPropRegistryRows(db)).filter(({ manifestKey }) =>
+      manifestKey.startsWith("many:"),
+    );
+    expect(new Set(made.map(({ manifestKey }) => manifestKey)).size).toBe(7_000);
+    const { rows } = await pool.query(
+      `SELECT count(*)::int AS lines, count(DISTINCT asset_id)::int AS props FROM asset_registry_audit
+       WHERE action = 'manifest_discovered' AND to_state->>'manifestKey' LIKE 'many:%'`,
+    );
+    expect(rows).toEqual([{ lines: 7_000, props: 7_000 }]);
+    expect(await activateWorldPropManifest(manifest, db)).toMatchObject({ createdCount: 0 });
+  }, 60_000);
 });
