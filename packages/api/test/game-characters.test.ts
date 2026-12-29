@@ -255,11 +255,13 @@ describe("what fits whom", () => {
     expect(offered.regions.hair).not.toContain("hair");
     expect(offered.needed).toEqual(["head", "mytown_crest"]);
     expect(offered.skins).toEqual({ mytown_moss: "Moss" });
+    expect(offered.builds).toEqual(parts.builds);
     const others = offeredCatalog(served);
     expect(others.items).not.toHaveProperty("mytown_head");
     expect(others.categories).not.toHaveProperty("mytown_crest");
     expect(others.items).toHaveProperty("mytown_cap");
     expect(others.needed).toEqual([]);
+    expect(others.builds).toEqual({});
     const own = Object.values(others.items).find(({ isOwn }) => isOwn)!;
     expect(own.supportedBodyTypes).toEqual(ADULTS);
   });

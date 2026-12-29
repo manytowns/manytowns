@@ -180,6 +180,7 @@ What changed for people who play or run a game, newest first.
 
 ### Fixed
 
+- "Give a paper" shows when you press somebody while you carry one..
 - Names are right over the head of somebody taller or shorter than most. They lay on the heads of tall people.
 - **Props in a claimed home are no longer an empty list in a game copied from Anytown.** Starting the game puts the list
   and its pictures in place, the engine's, a setting's and the game's own, and again when they change. A game that sends
