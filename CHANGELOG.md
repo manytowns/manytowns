@@ -195,6 +195,8 @@ What changed for people who play or run a game, newest first.
 - **Narrow doorways no longer catch people.** Whoever walks at an opening and is held by its corner is eased up to 12
   pixels to the side and goes through, with the keys, a controller, the stick on a phone or a walk of the figure's own.
   Shut doors and walls stop people as before.
+- **In a small room, people behind a desk, a counter or a shelf are drawn behind it.** In a room less than 25 tiles high
+  they were drawn on top. Maps show it once they are built again.
 
 ## [0.1.15] - 2026-12-29
 
