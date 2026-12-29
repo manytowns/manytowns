@@ -36,6 +36,9 @@ export function seating() {
       rooms.set(room, inside.set(who.id, { seated, at: who.at }));
       return seated;
     },
+    seatOf: (room: string, id: string): Seated | undefined => rooms.get(room)?.get(id)?.seated,
+    isTaken: (room: string, seat: Pick<Seat, "column" | "row">): boolean =>
+      [...(rooms.get(room)?.values() ?? [])].some(({ seated }) => isSameSeat(seated, seat)),
     /** Whether they had one. */
     leave(room: string, id: string): boolean {
       const inside = rooms.get(room);

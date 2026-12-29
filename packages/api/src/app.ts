@@ -68,6 +68,8 @@ import {
   type PlotClaimLifecycleService,
 } from "./plot-claim-lifecycle.ts";
 import { setOutsideIdentity } from "./outside-identity.ts";
+import { createFigures } from "./figures.ts";
+import { setUnseenBy } from "./unseen-people.ts";
 import { setWornLooks } from "./worn-looks.ts";
 import { createPlotOccupancyService, type PlotOccupancyService } from "./plot-occupancy.ts";
 import { createPlotAuthoringService, type PlotAuthoringService } from "./plot-authoring.ts";
@@ -206,12 +208,15 @@ export function buildApp(deps: AppDeps) {
   }
 
   const warn: Engine["warn"] = (err, message) => app.log.warn({ err }, message);
+  const { unseenBy, ...figures } = createFigures(config, db);
+  setUnseenBy(unseenBy, warn);
   const opened = game.open({
     app,
     config,
     db,
     sessionOf: (request) => chatRoomTokenSession(request, db, config),
     playerOf: (request) => chatPlayer(request, db, config),
+    figures,
     propTaxonomy: worldPropTaxonomy,
     warn,
   });

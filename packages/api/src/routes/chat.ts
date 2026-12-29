@@ -1291,7 +1291,14 @@ export function registerChatRoutes(
       }
       const targetName = typeof request.body?.target === "string" ? request.body.target.trim() : "";
       if (!targetName || targetName.length > 80) return noStore(400, { error: "invalid_target" });
-      const seen = await findCharacterInRoom(db, session.roomUrl, targetName, session.player.id);
+      const seen = await findCharacterInRoom(
+        db,
+        session.roomUrl,
+        targetName,
+        session.player.id,
+        null,
+        true,
+      );
       let subjectPlayerId = "error" in seen || seen.isNpc ? null : seen.playerId;
       if (!subjectPlayerId && !("error" in seen && seen.error === "ambiguous_target")) {
         // Stepping out of an NPC doesn't put what was done in it out of reach.
@@ -1340,7 +1347,14 @@ export function registerChatRoutes(
         await unmute(db, session.player.id, asked);
         return reply.send({});
       }
-      const found = await findCharacterInRoom(db, session.roomUrl, asked, session.player.id);
+      const found = await findCharacterInRoom(
+        db,
+        session.roomUrl,
+        asked,
+        session.player.id,
+        null,
+        true,
+      );
       if ("error" in found) return reply.code(409).send({ error: found.error });
       await mute(db, session.player.id, found);
       return reply.send({});

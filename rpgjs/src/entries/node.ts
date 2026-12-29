@@ -13,7 +13,9 @@ import { doors } from "../server/doors";
 import game, {
   busy,
   castAgain,
+  everybodyIn,
   fallen,
+  figures,
   forgetRooms,
   isInUse,
   keep,
@@ -35,6 +37,7 @@ import game, {
 import { addCrossing } from "../server/crossing";
 import { addHostLogin } from "../server/host-login";
 import { addLogin } from "../server/login";
+import { answerFigures } from "../server/figures";
 import { forgetWhenAsked } from "../server/forget-rooms";
 import { playerLines } from "../server/lines";
 import { lookWhenAsked } from "../server/look-again";
@@ -148,8 +151,9 @@ forgetWhenAsked(app, settings, (isGone) => {
 });
 answerReach(app, settings, (address) => {
   const walls = wallsNow(idOf(address));
-  return walls && { walls, people: stageOf(idOf(address), address).people() };
+  return walls && { walls, people: everybodyIn(idOf(address)) };
 });
+answerFigures(app, settings, idOf, figures);
 const cookies = sealedCookies(settings.sessionSecret, settings.playUrl.startsWith("https:"));
 const signIn = express.Router();
 const login = settings.login
