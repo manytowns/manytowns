@@ -151,6 +151,13 @@ export function offeredCatalog(
     items,
     categories,
     regions,
+    ...(served.builds
+      ? {
+          builds: Object.fromEntries(
+            Object.entries(served.builds).filter(([build]) => items[build]),
+          ),
+        }
+      : {}),
     needed: Object.entries(guide?.fits ?? {})
       .filter(([kind, { isNeeded }]) => isNeeded && categories[kind])
       .map(([kind]) => kind),

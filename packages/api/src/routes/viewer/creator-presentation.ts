@@ -308,12 +308,16 @@ function creatorScript(cid: string, staffEdit: boolean, returnHref: string): str
   function doPreview(refocus,tries){var my=++seq;tries=tries||0;
     fetch('/characters/'+CID+'/preview',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(previewBody())})
       .then(function(r){if(!r.ok)throw 0;return r.blob();})
-      .then(function(bl){if(my!==seq||saving)return;var o=URL.createObjectURL(bl);var w=$('pv');w.style.backgroundImage="url('"+o+"')";if(lastBlob)URL.revokeObjectURL(lastBlob);lastBlob=o;setStatus('● live · unsaved','live');})
+      .then(function(bl){if(my!==seq||saving)return;var o=URL.createObjectURL(bl);var w=$('pv');w.style.backgroundImage="url('"+o+"')";applyWoka();if(lastBlob)URL.revokeObjectURL(lastBlob);lastBlob=o;setStatus('● live · unsaved','live');})
       .catch(function(){if(my!==seq||saving)return;if(tries>=RETRIES)return previewStalled(!!refocus);
         setTimeout(function(){if(my===seq&&!saving)doPreview(refocus,tries+1);},(tries+1)*1500);});}
   function applyWoka(){var w=$('pv');if(!w||!state)return;var px=FRAME*state.zoom;
-    w.style.width=px+'px';w.style.height=px+'px';w.style.backgroundSize=(3*px)+'px '+(4*px)+'px';
-    w.style.backgroundPosition=(-(ANIM[state.animI]*px))+'px '+(-(ROWS[state.facing]*px))+'px';}
+    // As large as they are in the town, or as the pane has room for.
+    var worn=state.layers.build,own=(worn&&catalog.builds&&catalog.builds[worn.stem])||{};
+    var wide=px*(own.width||100)/100,high=px*(own.height||100)/100,room=w.parentNode.clientWidth-24;
+    if(room>0&&wide>room){high*=room/wide;wide=room;}
+    w.style.width=wide+'px';w.style.height=high+'px';w.style.backgroundSize=(3*wide)+'px '+(4*high)+'px';
+    w.style.backgroundPosition=(-(ANIM[state.animI]*wide))+'px '+(-(ROWS[state.facing]*high))+'px';}
   function tick(){if(!state||!state.walk||RM)return;state.animI=(state.animI+1)%ANIM.length;applyWoka();}
   // ---- edits (with undo history over layers + identity) ----
   function snap(){return {layers:clone(state.layers),bodyType:state.bodyType,skinTint:state.skinTint,showMarkers:state.showMarkers};}

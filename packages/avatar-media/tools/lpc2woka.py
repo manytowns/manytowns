@@ -1716,12 +1716,20 @@ def lineage_document(artifact_name: str, artifact_bytes: bytes, sheet_provenance
 def _build_thumb(stem: str, body: str, skin: str, size: int) -> Image.Image | None:
     """Somebody of a build, all at the same scale, or the builds would look alike."""
     layers = {"build": {"stem": stem, "color": ""}}
-    sheet, _, _ = build_sheet_with_provenance({"body_type": body, "skin": skin, "layers": layers})
+    app = {"body_type": body, "skin": skin, "layers": layers}
+    sheet, _, _ = build_sheet_with_provenance(app)
     if sheet is None:
         return None
     side = FRAME - 8
     figure = crop_woka_down_frame(sheet).crop((4, 8, 4 + side, FRAME))
-    return figure.resize((size, size), Image.NEAREST if size >= side else Image.BOX)
+    room = game_parts.largest()
+    if room == 1:
+        return figure.resize((size, size), Image.NEAREST if size >= side else Image.BOX)
+    wide, high = (max(1, round(size * part / room)) for part in game_parts.size_of(app))
+    out = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    # On the same ground, all of them.
+    out.paste(figure.resize((wide, high), Image.BOX), ((size - wide) // 2, size - high))
+    return out
 
 
 def build_item_thumb(

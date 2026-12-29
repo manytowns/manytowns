@@ -387,6 +387,52 @@ class DrawingTest(TownTest):
         small = self.draw(moves=True, build=("mytown_small", ""))[0].crop(chair).getbbox()
         self.assertEqual(small[1], plain[1] + 2)
 
+    def test_a_head_has_its_size_and_stays_on_the_neck(self) -> None:
+        self.town.parts["builds"]["mytown_big_head"] = {"name": "Big head", "head": 120}
+        self.town.publish()
+        head = {"head": ("mytown_head", "light")}
+        was = self.standing(self.draw(**head)[0]).getbbox()
+        now = self.standing(self.draw(**head, build=("mytown_big_head", ""))[0]).getbbox()
+        self.assertEqual((was[1], now[1]), (14, 10))
+        self.assertEqual(now[3], was[3])
+        # Wherever it goes when they sit.
+        top = sum(4 if turns else 1 for name, _, turns in lpc2woka.MOVES[:5])
+        moves, _ = self.draw(moves=True, **head, build=("mytown_big_head", ""))
+        for column, (_, down) in enumerate(SIT):
+            frame = moves.crop((column * 64, top * 64, column * 64 + 64, top * 64 + 64))
+            self.assertEqual(frame.getbbox()[1], 10 + down)
+
+    def test_a_size_is_said_and_not_drawn(self) -> None:
+        self.town.parts["builds"]["mytown_giant"] = {"name": "Giant", "width": 120, "height": 150}
+        self.town.publish()
+        self.assertEqual(
+            game_parts.catalog()["builds"]["mytown_giant"],
+            {"legs": 0, "trunk": 0, "arms": 0, "width": 120, "height": 150},
+        )
+        giant, _ = self.draw(build=("mytown_giant", ""))
+        self.assertEqual(giant.tobytes(), self.draw()[0].tobytes())
+
+    def test_a_size_of_a_hundred_needs_no_new_approval(self) -> None:
+        before, _ = self.town.game().make(None)
+        self.town.parts["builds"]["mytown_small"].update({"width": 100, "height": 100, "head": 100})
+        after, _ = self.town.game().make(None)
+        self.assertEqual(after["digests"], before["digests"])
+
+    def test_a_size_beyond_reason_is_refused(self) -> None:
+        for way, percent in (("width", 151), ("height", 59), ("head", 121), ("head", 90.5)):
+            self.town.parts["builds"]["mytown_small"] = {"name": "Small", way: percent}
+            with self.assertRaisesRegex(game_characters.PartsError, f"mytown_small.{way}"):
+                self.town.publish()
+
+    def test_pictures_of_builds_are_as_large_as_they_are_to_each_other(self) -> None:
+        self.town.parts["builds"]["mytown_giant"] = {"name": "Giant", "width": 150, "height": 150}
+        self.town.publish()
+        high = {}
+        for name in ("mytown_small", "mytown_giant"):
+            box = lpc2woka.build_item_thumb(name, "male", "light", 56).getbbox()
+            high[name] = box[3] - box[1]
+        self.assertGreater(high["mytown_giant"], 1.4 * high["mytown_small"])
+
     def test_a_picture_of_a_build_shows_somebody(self) -> None:
         small = lpc2woka.build_item_thumb("mytown_small", "male", "mytown_moss")
         self.assertIsNotNone(small.getbbox())

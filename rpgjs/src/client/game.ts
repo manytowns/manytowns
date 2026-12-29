@@ -69,7 +69,7 @@ import { skyOutside } from "../shared/outside";
 import { spotsIn } from "../shared/room-light";
 import { isWet } from "../shared/weather";
 import { townMoves } from "./moves";
-import { hasWheels } from "../../../packages/api/src/chat/rp-moves";
+import { hasWheels, sizeOf } from "../../../packages/api/src/chat/rp-moves";
 import { type Person, startScripts } from "./scripts";
 import { cameraSwitch } from "./camera";
 import { roomCurtain, whenDrawn } from "./curtain";
@@ -228,8 +228,11 @@ const spritesheetResolver = (pagesUrl: () => string) => async (id: string) => {
   const [rows, standing, stride, step] = isWide
     ? ([CREATURE_ROWS, 0, CREATURE_STRIDE, STEP / 2] as const)
     : ([ROWS, STANDING, STRIDE, STEP] as const);
+  const { width, height } = sizeOf(picture);
   return {
     id,
+    // From the feet, which stay as they are for everybody: so does where they fit through.
+    displayScale: [width, height],
     image: isWide ? `${pagesUrl()}${picture}` : picture,
     width: isWide ? 576 : 192,
     height: 256,

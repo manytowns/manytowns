@@ -100,6 +100,31 @@ export function buildOf(look: string | null): { legs: number; trunk: number } {
   return { legs: Number(legs), trunk: Number(trunk) };
 }
 
+/**
+ * How large they are shown, where 1 is as they are drawn. Whoever draws a figure or what it holds
+ * draws both in this size, from the feet. The head has its size in the drawing already.
+ */
+export function sizeOf(look: string | null): { width: number; height: number } {
+  const [, width = 100, height = 100] = /[?&]size=(\d+)\.(\d+)(?:&|$)/u.exec(look ?? "") ?? [];
+  return { width: Number(width) / 100, height: Number(height) / 100 };
+}
+
+/** From the foot of the picture of somebody on a chair to what they sit on. */
+export const SEAT_OVER_FOOT = 18;
+/** From there to the top of the head, standing or on a chair, and from the chin to it. */
+const HEAD_OVER_FOOT = 51;
+const HEAD_HIGH = 20;
+/** How much higher or lower the top of their head is than anybody's, in pixels of the map. */
+export function headOver(look: string | null, isSeated = false): number {
+  const { legs, trunk } = buildOf(look);
+  const [, head = 100] = /[?&]head=(\d+)(?:&|$)/u.exec(look ?? "") ?? [];
+  const drawn =
+    trunk + (isSeated || hasWheels(look) ? 0 : legs) + HEAD_HIGH * (Number(head) / 100 - 1);
+  // On a chair they grow and shrink from the seat.
+  const usual = HEAD_OVER_FOOT - (isSeated ? SEAT_OVER_FOOT : 0);
+  return (usual + drawn) * sizeOf(look).height - usual;
+}
+
 /** Lying there. */
 export const FALLEN = MOVES.fall.frames - 1;
 
