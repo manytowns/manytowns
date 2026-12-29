@@ -27,6 +27,23 @@ export function spotFor(
   return { x: snap(over.x - size.width / 2), y: snap(over.y - size.height / 2) };
 }
 
+/** The nearest spot whose squares are all inside this home. One too big for it stays at its start. */
+export function inHome(home: Box, box: Box, isSolid: boolean): Point {
+  const step = isSolid ? TILE : FINE_PX;
+  const along = (at: number, size: number, from: number, room: number) =>
+    from + Math.max(0, Math.min(at - from, Math.floor((room - size) / step) * step));
+  return {
+    x: along(box.x, box.width, home.x, home.width),
+    y: along(box.y, box.height, home.y, home.height),
+  };
+}
+
+/** One press of an arrow. Small things go where the squares wouldn't have them: off a table, too. */
+export const nudged = ({ x, y }: Point, way: Point, isSolid: boolean): Point => {
+  const step = isSolid ? TILE : FINE_PX;
+  return { x: x + way.x * step, y: y + way.y * step };
+};
+
 /** The table, crate or barrel a small thing stands on: the front one it is over. */
 export function topUnder<T extends Box & { prefab: string }>(
   { x, y, width, height }: Box,
