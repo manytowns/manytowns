@@ -269,8 +269,11 @@ are added.
 the engine's `games` and run `game:props old-mill`. Commit everything it writes, and give each version a git
 tag. That is all a world needs to fetch it.
 
-- **Only art that may be passed on.** Every world gets a copy. A world won't start with a setting that has a
-  folder with `"committable": false` in its catalog. Bought art stays in the game that bought it.
+- **Only art that may be passed on**, when others can get it. A world won't start with a setting that has a
+  folder with `"committable": false` in its catalog.
+- **For towns of your own** you can keep bought art in the setting's repository too, if its artist lets you use it in
+  each of them. Then the repository has to be private, and each of those towns says so in its code:
+  `readGameProps("mytown", { setting: "old-mill", boughtArt: true })`. Other people's worlds can't have that repository.
 - What gives light, moves or is a door is said in `props/pieces.json`, since a setting has no code. It has the
   parts that `GamePieces` has (`packages/wa-maps/src/game-pieces.ts`), and you leave out those you don't need:
 
@@ -415,6 +418,22 @@ A game that makes its own world releases can't have these in them yet.
 
 **Read what the artist allows.** Most people who sell art let you use it in a game, and don't let you pass the files on.
 Then keep the pictures out of any repository that others can read, and out of a setting's shared props.
+
+## The engine's art as a library
+
+Everything the engine and its packs draw maps with can be written out as plain sheets, each with a file beside it that
+says what is on it, in the form above:
+
+```bash
+pnpm --filter @manytowns/wa-maps art-library ../art            # write it
+pnpm --filter @manytowns/wa-maps art-library ../art --check    # does it still have what the engine has?
+```
+
+- `everyday` has the props of every town, `building` the ground, walls and roofs, and `packs` a folder for each pack.
+  Each sheet has an `about.json` with its makers and its license, and `credits` has their own words.
+- The sheets have their final colors and are never fitted again. `sheet` is what maps call one, and `library.json` has
+  them in the order that gives a map its tile numbers. So a map from the library is the same map, to the pixel.
+- For now the engine is still changed in its own folders, as described above, and the library is written from it.
 
 ## Character parts of a game's own
 

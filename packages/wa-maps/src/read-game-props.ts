@@ -69,6 +69,9 @@ function readPieces(path: string): Partial<GamePieces> {
 export interface MoreProps {
   /** The folder in `games` with the props of its setting. */
   setting?: string | undefined;
+  /** Whether that folder may have art that can't be passed on. Only for whoever may use that art: the
+   * people who run the setting, in towns of their own. */
+  boughtArt?: boolean | undefined;
   /** The engine's packs it turns on, such as "offices". docs/art.md lists them. */
   themes?: readonly string[] | undefined;
   /** Whether what was made of the engine's dropped-art folder comes along, when there is any. */
@@ -94,12 +97,12 @@ function readThemes(names: readonly string[]): GameProps[] {
  * them, and with `themes` those of the engine's packs. Then the game needs none of its own.
  */
 export function readGameProps(game: string, more: string | MoreProps = {}): GameProps {
-  const { setting, themes = [], droppedArt } = typeof more === "string" ? { setting: more } : more;
+  const { setting, boughtArt, themes = [], droppedArt } = typeof more === "string" ? { setting: more } : more;
   const catalog = gamePropFile(game, "catalog.json");
   if (droppedArt) {
     const hasOthers = setting !== undefined || themes.length > 0 || isThere(catalog);
     const rest = hasOthers
-      ? readGameProps(game, { setting, themes })
+      ? readGameProps(game, { setting, boughtArt, themes })
       : { game, sheets: [], catalog: [] };
     return isThere(gamePropFile(DROPPED_ART, "catalog.json"))
       ? { ...rest, dropped: readGameProps(DROPPED_ART) }
@@ -108,7 +111,7 @@ export function readGameProps(game: string, more: string | MoreProps = {}): Game
   if (themes.length > 0) {
     const isBare = setting === undefined && !isThere(catalog);
     if (isBare && !isThere(gameFolder(game))) throw new Error(`There is no ${gameFolder(game)}.`);
-    const own = isBare ? { game, sheets: [], catalog: [] } : readGameProps(game, { setting });
+    const own = isBare ? { game, sheets: [], catalog: [] } : readGameProps(game, { setting, boughtArt });
     return { ...own, themes: readThemes(themes) };
   }
   if (setting !== undefined) {
@@ -116,10 +119,10 @@ export function readGameProps(game: string, more: string | MoreProps = {}): Game
     if (!isThere(gameFolder(game))) throw new Error(`There is no games/${game}.`);
     const under = readGameProps(setting);
     const kept = under.catalog.filter(({ committable }) => !committable);
-    if (kept.length > 0) {
+    if (kept.length > 0 && !boughtArt) {
       const folders = kept.map(({ folder }) => folder).join(", ");
       throw new Error(
-        `The setting in games/${setting} has art that may not be passed on: ${folders}. Only a game can have that, for itself.`,
+        `The setting in games/${setting} has art that may not be passed on: ${folders}. Only towns of whoever may use it can have that: docs/art.md, "Props that a whole setting shares".`,
       );
     }
     return isThere(catalog) ? { ...readGameProps(game), setting: under } : under;

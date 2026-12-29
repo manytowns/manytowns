@@ -96,7 +96,7 @@ describe("a setting's props", () => {
     expect(sheets()).toEqual(["props-authored-barn"]);
   });
 
-  it("have no art that was bought, which every world of the setting would get", () => {
+  it("have art that was bought only in towns of whoever may use it", () => {
     const catalog = setting.read<{ entries: object[] }>("props/catalog.json");
     setting.json("props/catalog.json", {
       ...catalog,
@@ -104,6 +104,11 @@ describe("a setting's props", () => {
     });
     try {
       expect(() => readGameProps(farm.game, setting.game)).toThrow("not be passed on: kiln-art");
+      const ours = { setting: setting.game, boughtArt: true };
+      expect(readGameProps(farm.game, ours).setting?.game).toBe(setting.game);
+      expect(readGameProps(farm.game, { ...ours, themes: ["offices"] }).setting?.game).toBe(
+        setting.game,
+      );
     } finally {
       setting.json("props/catalog.json", catalog);
     }

@@ -73,7 +73,9 @@ function splitGame(args: readonly string[]): { own: readonly string[]; whose: Wh
 /** Puts in the props the release will have, as the game's own release script does. */
 function useProps({ game, setting, themes }: WhoseProps): void {
   setGameProps(
-    game === undefined ? undefined : readGameProps(game, { setting, themes: themes?.split(",") }),
+    game === undefined
+      ? undefined // Whether the game may have its setting's bought art is said, and checked, where the game starts.
+      : readGameProps(game, { setting, boughtArt: true, themes: themes?.split(",") }),
   );
   assertGamePropsFit();
 }

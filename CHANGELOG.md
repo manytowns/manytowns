@@ -124,6 +124,10 @@ What changed for people who play or run a game, newest first.
 - **A game's server can hide a player from others.** Whoever can't see them is sent nothing about them and can't hear
   them. They see themself half through, with "Unseen" over their name. Staff always see everybody, and somebody hidden
   can still be reported and muted. It ends by itself. See "Hiding somebody" in `docs/a-game.md`.
+- **Several towns of one owner can share bought art** through their setting's props. `boughtArt: true` in `readGameProps`
+  lets a town have it. Without it, a setting with art that may not be passed on is refused as before. See "Props that a
+  whole setting shares" in `docs/art.md`.
+- `art-library` writes all of the engine's map art out as plain sheets, each with a file that says what is on it.
 
 ### Changed
 
