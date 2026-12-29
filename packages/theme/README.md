@@ -92,8 +92,8 @@ enough to begin with.
 | `stone`                                             | A stone in mancala.                                                                               |
 | `role-wolf` and so on                               | What somebody is in werewolf, 5 wide by 7 high: `wolf`, `seer`, `healer`, `villager`.             |
 
-The rank and the suit stay in the corner of every card, so that any deck can be read. Leave the top left of a
-card's face quiet. The two sides of a board game have to be told apart without their color.
+The rank and the suit stay in the top left corner of every card, side by side, so that any deck can be read. Leave the
+top 30% of a card's face quiet. The two sides of a board game have to be told apart without their color.
 The backgammon board is turned a quarter on a phone held upright, so writing on it would lie on its side.
 
 On a dartboard 242 wide, the rings end 5.5, 13, 54, 64, 90 and 100 from the middle, and the numbers go around them.
