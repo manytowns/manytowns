@@ -34,6 +34,7 @@ COLUMNS = 16
 #: What a sheet of props can hold and stay well under the most a phone shows (MOST_SHEET_TILES).
 MOST_IN_PART = COLUMNS * 60
 MOST_ROWS = 100
+MOST_ROOF_ROWS = 6
 SHEET_SCHEMA = "art-sheet@1"
 #: The end of the name of the file beside a picture. Many packs have a .json of their own there.
 BESIDE = ".sheet.json"
@@ -297,7 +298,7 @@ def check(sheet: Any, where: str, size: tuple[int, int]) -> None:
         fail(f'"colors" is one of {", ".join(COLORS)}.')
     tile = sheet["tile"]
     seen = set()
-    for kind in ("things", "grounds", "joining"):
+    for kind in ("things", "grounds", "joining", "roofs"):
         listed = sheet.get(kind, [])
         if not isinstance(listed, list) or not all(isinstance(one, dict) for one in listed):
             fail(f'"{kind}" has to be a list.')
@@ -312,12 +313,27 @@ def check(sheet: Any, where: str, size: tuple[int, int]) -> None:
                 fail(f'{name}: its "name" has to be words.')
             if kind != "joining" and not is_box(one.get("at"), size):
                 fail(f'{name}: "at" is [left, top, width, height] in pixels, on the picture.')
+            own = one.get("tile", tile)
+            if own not in cut.SIZES:
+                fail(f'{name}: "tile" is one of {", ".join(map(str, cut.SIZES))}.')
+            if kind == "roofs":
+                x, _, w, h = one["at"]
+                if w < 3 * own or not own <= h <= MOST_ROOF_ROWS * own:
+                    fail(
+                        f"{name}: a roof is at least 3 tiles wide, and 1 to {MOST_ROOF_ROWS} high."
+                    )
+                middle = one.get("middle", [x + own])
+                if (
+                    not isinstance(middle, list)
+                    or not 1 <= len(middle) <= COLUMNS - 2
+                    or not all(type(at) is int and x <= at <= x + w - own for at in middle)
+                ):
+                    fail(
+                        f'{name}: "middle" is where on the picture each of its middle tiles starts.'
+                    )
             if kind == "things":
                 if one.get("stands", "floor") not in STANDS:
                     fail(f'{name}: "stands" is one of {", ".join(STANDS)}.')
-                own = one.get("tile", tile)
-                if own not in cut.SIZES:
-                    fail(f'{name}: "tile" is one of {", ".join(map(str, cut.SIZES))}.')
                 across, down = in_tiles(one["at"], own)
                 if across > COLUMNS or down > MOST_ROWS:
                     fail(f"{name}: it is wider than {COLUMNS} tiles. Cut it in two.")
@@ -349,6 +365,10 @@ def check(sheet: Any, where: str, size: tuple[int, int]) -> None:
                         [*face, 2 * tile, 2 * tile] if isinstance(face, list) else None, size
                     ):
                         fail(f'{name}: "face" is [left, top] of two by two tiles.')
+                    if one.get("repeat", "upper") not in ("upper", "lower"):
+                        fail(f'{name}: "repeat" is upper or lower.')
+                    if type(one.get("builds", True)) is not bool:
+                        fail(f'{name}: "builds" is true or false.')
                 elif block is not None:
                     if not is_box(
                         [*block, 2 * tile, 3 * tile] if isinstance(block, list) else None, size
@@ -620,7 +640,9 @@ def joined_tiles(
         made = cut.from_rpg_maker(at(*joining["block"], 2 * tile, 3 * tile), tile)
         return "around", [(name, resized(one, (TILE, TILE))) for name, one in made.items()]
     if "face" in joining:
-        made = cut.wall_from_rpg_maker(at(*joining["face"], 2 * tile, 2 * tile), tile)
+        made = cut.wall_from_rpg_maker(
+            at(*joining["face"], 2 * tile, 2 * tile), tile, joining.get("repeat")
+        )
         return "around", [(name, resized(one, (TILE, TILE))) for name, one in made.items()]
     out = [
         (corners, at(*place)) for corners, places in joining["tiles"].items() for place in places
@@ -645,6 +667,25 @@ def joined_tiles(
         ((name, resized(one, (TILE, TILE))) for name, one in out if name != "0000"),
         key=lambda one: one[0],
     )
+
+
+def roof_tiles(sheet: Sheet, roof: dict[str, Any]) -> Image.Image:
+    """The front slope of a roof: its left end, the tiles of its middle, and its right end. Its
+    lowest row goes over the top of the wall, and has only the few pixels that hang there."""
+    x, y, w, h = roof["at"]
+    tile = roof.get("tile", sheet.said["tile"])
+    middle = roof.get("middle") or range(x + tile, x + w - 2 * tile + 1, tile)
+    starts = [x, *list(middle)[: COLUMNS - 2], x + w - tile]
+    hangs = h % tile if 0 < h % tile <= tile // 2 else tile // 4
+    rows = -(-(h - hangs) // tile)
+    out = Image.new("RGBA", (len(starts) * tile, (rows + 1) * tile))
+    for column, left in enumerate(starts):
+        strip = sheet.image.crop((left, y, left + tile, y + h))
+        out.paste(strip, (column * tile, rows * tile + hangs - h))
+    size = (len(starts) * TILE, (rows + 1) * TILE)
+    while "tile" in roof and out.width < size[0]:
+        out = doubled(out)
+    return resized(out, size)
 
 
 def categories(sheets: list[Sheet], root: Path) -> tuple[dict[str, str], list[dict[str, str]]]:
@@ -830,10 +871,13 @@ def ground_sheets(
     for one in sheet.said.get("joining", []):
         if not one.get("skip"):
             blocks.append(("joining", one, joined_tiles(sheet, one)))
+    for one in sheet.said.get("roofs", []):
+        if not one.get("skip"):
+            blocks.append(("roofs", one, roof_tiles(sheet, one)))
     out: list[dict[str, Any]] = []
     placed: list[tuple[Image.Image, int, int]] = []
     row = 0
-    listed: dict[str, dict[str, Any]] = {"ground": {}, "joining": {}}
+    listed: dict[str, dict[str, Any]] = {"ground": {}, "joining": {}, "roofs": {}}
 
     def finish() -> None:
         nonlocal placed, row, listed
@@ -855,17 +899,17 @@ def ground_sheets(
                 "columns": COLUMNS,
                 "rows": row,
                 "grounds": listed["ground"],
-                **({"joining": listed["joining"]} if listed["joining"] else {}),
+                **{kind: listed[kind] for kind in ("joining", "roofs") if listed[kind]},
             }
         )
-        placed, row, listed = [], 0, {"ground": {}, "joining": {}}
+        placed, row, listed = [], 0, {"ground": {}, "joining": {}, "roofs": {}}
 
     for kind, one, picture in blocks:
-        rows = picture.height // TILE if kind == "ground" else -(-len(picture[1]) // COLUMNS)
+        rows = -(-len(picture[1]) // COLUMNS) if kind == "joining" else picture.height // TILE
         if row + rows > MOST_ROWS:
             finish()
         label = one.get("name") or words(one["id"].lower())
-        if kind == "ground":
+        if kind != "joining":
             placed.append((picture, 0, row))
             place = {"x": 0, "y": row, "w": picture.width // TILE, "h": rows}
             listed[kind][f"OWN_{one['id']}"] = {**place, "label": label}
@@ -876,7 +920,11 @@ def ground_sheets(
                 x, y = number % COLUMNS, row + number // COLUMNS
                 placed.append((small, x, y))
                 tiles.append({"x": x, "y": y, by: which})
-            listed[kind][f"OWN_{one['id']}"] = {"label": label, "tiles": tiles}
+            listed[kind][f"OWN_{one['id']}"] = {
+                "label": label,
+                **({"builds": True} if "face" in one and one.get("builds", True) else {}),
+                "tiles": tiles,
+            }
         row += rows
     finish()
     return out

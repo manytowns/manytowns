@@ -10,12 +10,14 @@ import {
   MANSARD_FAMILIES,
   minBuildingWidth,
   ROOF_FAMILIES,
-  ROOF_RECIPES,
+  roofRecipes,
   roofFamiliesOf,
   STOREFRONT_FAMILIES,
   upperFloors,
   validateBuildingRecord,
   WALL_VICTORIAN,
+  wallFamilies,
+  ROOF_OWN,
   type BuildingRecord,
 } from "../packs/building-bands.ts";
 import { MARKING_TILES, markingLineTile, PACK_CITY_STREETS } from "../packs/city-streets.ts";
@@ -120,6 +122,8 @@ import {
 import { allPieces, gamePieces, setGamePieces, type GamePieces } from "../src/game-pieces.ts";
 import {
   gameGrounds,
+  gameRoofs,
+  gameWalls,
   gameLabel,
   groundShelf,
   setGameProps,
@@ -3338,6 +3342,32 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
     ];
   }
 
+  /** Each wall the game brings, three tiles wide and high: its edges and its middle. */
+  const wallPictures = (): Record<string, Art> =>
+    Object.fromEntries(
+      Object.entries(gameWalls()).map(([name, { pack, tiles }]) => {
+        const parts = tiles.flat().map(([x, y]) => ({ x, y }));
+        return [name, { pack, x: 0, y: 0, w: 3, h: 3, parts }];
+      }),
+    );
+
+  /** Walls or roofs the game brings, to pick one by its picture. */
+  function ownPieces(
+    all: Readonly<Record<string, Art>>,
+    value: string,
+    change: (name: string) => void,
+  ): HTMLElement {
+    const grid = h("div", { className: "ms-shelf" });
+    for (const [name, art] of Object.entries(all)) {
+      const el = h("button", { type: "button", title: plain(name) }, artCanvas(art, 60));
+      el.setAttribute("aria-label", plain(name));
+      el.setAttribute("aria-pressed", String(name === value));
+      el.addEventListener("click", () => change(name));
+      grid.append(el);
+    }
+    return grid;
+  }
+
   function buildingForm(
     record: BuildingRecord,
     apply: (next: BuildingRecord) => void,
@@ -3411,19 +3441,20 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
     const recipeOptions =
       record.kind === "timber"
         ? named(Object.values(TIMBER_RECIPES))
-        : named(ROOF_RECIPES.filter((r) => !r.experimental));
+        : named(roofRecipes().filter((r) => !r.experimental));
     const roofs =
       record.kind === "timber"
         ? TIMBER_ROOF_FAMILIES
         : record.kind === "mansard"
           ? MANSARD_FAMILIES
           : roofFamiliesOf(record.roofRecipe ?? "");
-    const walls = record.kind === "timber" ? TIMBER_WALL_FAMILIES : WALL_VICTORIAN.families;
+    const walls = record.kind === "timber" ? TIMBER_WALL_FAMILIES : wallFamilies();
+    const hasOwnWalls = Object.keys(gameWalls()).length > 0;
     return [
       choices(
         [
           { value: "timber", name: "Cabin or hall" },
-          { value: "banded", name: "Brick" },
+          { value: "banded", name: hasOwnWalls ? "Brick or your own" : "Brick" },
           { value: "mansard", name: "Mansard" },
         ],
         record.kind,
@@ -3461,14 +3492,33 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
         "Roof",
         select(named(roofs), record.roofFamily, (roofFamily) => change({ ...record, roofFamily })),
       ),
-      ...record.floors.map((floor, i) =>
-        field(
-          record.floors.length === 1 ? "Walls" : `Floor ${i + 1}`,
-          select(named(walls), floor.family, (family) =>
-            change({ ...record, floors: record.floors.map((f, j) => (j === i ? { family } : f)) }),
-          ),
-        ),
-      ),
+      ...(record.roofRecipe === ROOF_OWN.id && record.kind === "banded"
+        ? [
+            ownPieces(gameRoofs(), record.roofFamily, (roofFamily) =>
+              change({ ...record, roofFamily }),
+            ),
+          ]
+        : []),
+      ...record.floors.flatMap((floor, i) => {
+        const build = (family: string) =>
+          change({ ...record, floors: record.floors.map((f, j) => (j === i ? { family } : f)) });
+        const label = record.floors.length === 1 ? "Walls" : `Floor ${i + 1}`;
+        const list = field(label, select(named(walls), floor.family, build));
+        if (record.kind === "timber" || !hasOwnWalls) return [list];
+        const pictures = h("details", {}, h("summary", {}, "Your own walls"));
+        // There can be a hundred of them, so they are drawn once somebody looks.
+        pictures.addEventListener("toggle", () => {
+          if (pictures.childElementCount === 1) {
+            const grid = ownPieces(wallPictures(), floor.family, build);
+            pictures.append(grid);
+            // The panel is drawn again after each pick, and shows the one picked.
+            const picked = grid.querySelector<HTMLElement>("[aria-pressed=true]");
+            if (picked) grid.scrollTop = picked.offsetTop;
+          }
+        });
+        pictures.open = Object.hasOwn(gameWalls(), floor.family);
+        return [list, pictures];
+      }),
       ...(record.kind === "timber"
         ? []
         : [
@@ -3595,7 +3645,7 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
   const thumbs = new Map<string, HTMLImageElement>();
   /** Sheets this game doesn't have yet: what is on them can't be placed. */
   const missing = new Set<string>();
-  type Art = PlanRect & Pick<Prefab, "pack" | "drawnFrom">;
+  type Art = PlanRect & Pick<Prefab, "pack" | "drawnFrom"> & { parts?: readonly PlanPoint[] };
   /** Draws a thing from its sheet, whose tiles each have a border when the game serves it. */
   function drawArt(
     c: CanvasRenderingContext2D,
@@ -3624,7 +3674,12 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
     );
     void view.sheet(art.pack).then((sheet) => {
       thumbs.set(art.pack, sheet);
-      drawArt(el.getContext("2d")!, sheet, art, { x: 0, y: 0 }, TILE);
+      const c = el.getContext("2d")!;
+      if (!art.parts) return drawArt(c, sheet, art, { x: 0, y: 0 }, TILE);
+      art.parts.forEach(({ x, y }, i) => {
+        const at = { x: (i % art.w) * TILE, y: Math.floor(i / art.w) * TILE };
+        drawArt(c, sheet, { pack: art.pack, x, y, w: 1, h: 1 }, at, TILE);
+      });
     });
     return el;
   }

@@ -219,6 +219,53 @@ class DroppedArt(unittest.TestCase):
         along = made["00010001"]
         self.assertEqual(along.getpixel((24, 0)), BLACK)
 
+    def test_walls_and_roofs_for_buildings(self) -> None:
+        # A wall with a line across its middle, which is there once however high the wall is.
+        face = Image.new("RGBA", (96, 96), GREEN)
+        ImageDraw.Draw(face).rectangle((0, 48, 95, 52), RED)
+        tall = {
+            name: one.getpixel((24, 2)) for name, one in cut.wall_from_rpg_maker(face, 48).items()
+        }
+        self.assertEqual((tall["11111111"], tall["11110001"]), (RED, RED))
+        for repeat, middle, upper in (("upper", GREEN, GREEN), ("lower", RED, RED)):
+            made = cut.wall_from_rpg_maker(face, 48, repeat)
+            self.assertEqual(made["11111111"].getpixel((24, 2)), middle)
+            self.assertEqual(made["11111111"].getpixel((24, 26)), upper)
+            self.assertEqual(made["11110001"].getpixel((24, 2)), RED)
+            self.assertEqual(made["00011111"].getpixel((24, 26)), GREEN)
+
+        # A house whose roof is 62 pixels wide and 20 high, at 16 pixels to a tile.
+        yard = Image.new("RGBA", (96, 96))
+        draw = ImageDraw.Draw(yard)
+        draw.rectangle((10, 10, 71, 29), BLUE)
+        draw.rectangle((10, 10, 25, 29), RED)
+        draw.rectangle((40, 10, 71, 29), BLACK)
+        path = self.put("Camp/Houses.png", yard)
+        self.run_it()
+        beside = path.with_suffix(".sheet.json")
+        sheet = json.loads(beside.read_text())
+        roof = {"id": "HOUSES_ROOF", "name": "Tin roof", "at": [10, 10, 62, 20], "tile": 16}
+        sheet["roofs"] = [roof]
+        dropped.write_sheet(beside, sheet)
+        self.run_it()
+        [ground] = self.made("grounds.json")["sheets"]
+        self.assertEqual(
+            ground["roofs"],
+            {"OWN_HOUSES_ROOF": {"x": 0, "y": 0, "w": 3, "h": 2, "label": "Tin roof"}},
+        )
+        image = Image.open(self.repo / "games/dropped-art/assets" / ground["image"])
+        self.assertEqual([image.getpixel((x, 31)) for x in (4, 90)], [RED, BLACK])
+        # A row above the wall, and the four pixels that are left hang over it.
+        self.assertEqual([image.getpixel((4, y))[3] for y in (0, 39, 40)], [255, 255, 0])
+        for change, why in (
+            ({"at": [10, 10, 40, 20]}, "at least 3 tiles wide"),
+            ({"middle": [90]}, '"middle" is where'),
+        ):
+            sheet["roofs"] = [{**roof, **change}]
+            dropped.write_sheet(beside, sheet)
+            with self.assertRaisesRegex(dropped.DroppedArtError, why):
+                self.run_it()
+
     def test_the_face_of_a_wall_is_as_high_as_it_is_laid(self) -> None:
         sheet = Image.new("RGBA", (48 * 16, 48 * 15))
         sheet.paste(block(), (0, 0))

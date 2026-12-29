@@ -114,6 +114,10 @@ What changed for people who play or run a game, newest first.
   computer and out of git. See "Your own sheets" in `docs/art.md`.
 - A page, `dropped-art/look.html`, shows what was found on each sheet. Name things there, and put right what was cut wrong,
   or is too small or too large beside people.
+- **Buildings of your own walls and roofs.** The walls on RPG Maker's `A4` sheets in `dropped-art` can be picked for each
+  floor of a building in the map maker, under any roof. A roof can be cut from a picture of a house and is then as long
+  as the building. See "Your own sheets" in `docs/art.md`. Other sheets of ground can say the same, with `builds` and
+  `roofs`.
 - A game takes in what was made of `dropped-art` with `droppedArt: true` in `readGameProps`. Anytown does that.
 - Props and ground of a game's own can have a `label`, which is what people read, and a sheet of ground a `shelf`. A
   sheet of ground can hold grounds that join up (`joining`).

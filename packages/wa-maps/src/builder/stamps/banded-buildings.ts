@@ -8,7 +8,7 @@ import {
   MANSARD_SCAFFOLD,
   FLAT_ROOF_FAMILIES,
   ROOF_FAMILIES,
-  ROOF_RECIPES,
+  ROOF_OWN,
   SHOP_WINDOW,
   STOREFRONT_FAMILIES,
   STOREFRONT_PANEL,
@@ -16,8 +16,10 @@ import {
   STOREFRONT_ROWS,
   WALL_VICTORIAN,
   chimneySpot,
+  recipeOf,
   roofBodyRows,
   shopWindows,
+  wallFamilies,
   type BandRef,
   type BandRow,
   type BuildingRecord,
@@ -26,6 +28,7 @@ import {
   type StorefrontFamily,
   type WallFamily,
 } from "../../../packs/building-bands.ts";
+import type { GameWall } from "../../game-props.ts";
 import {
   BRICK_FRONTS,
   brickFinish,
@@ -70,8 +73,22 @@ export interface BrickWindow {
   head?: FinishWindow["head"];
 }
 
+/** A tile of a wall. `pack` is its sheet, where that is not the bricks'. */
+interface WallCell {
+  ref: BandRef;
+  flip: boolean;
+  pack?: string;
+}
+
+/** One tile of a wall of the game's own, `row` rows down a floor that is `rows` high. */
+const ownCell = ({ pack, tiles }: GameWall, edge: -1 | 0 | 1, row: number, rows: number) => ({
+  pack,
+  ref: tiles[row === 0 ? 0 : row === rows - 1 ? 2 : 1]![edge + 1]!,
+  flip: false,
+});
+
 /** One tile of a family's plain wall. */
-function brick(fam: WallFamily, edge: -1 | 0 | 1, row: number): { ref: BandRef; flip: boolean } {
+function brick(fam: WallFamily, edge: -1 | 0 | 1, row: number): WallCell {
   if (fam.baked !== undefined) {
     // The first and last of its three rows are edged; the middle one repeats.
     return { ref: [fam.baked + edge + 1, PLAIN_ROW], flip: false };
@@ -107,6 +124,7 @@ function finishArgs(options: {
         }
       : {}),
     ...(at ? { door: at } : {}),
+    ...(floors[0]!.own ? { bareFoot: true } : {}),
     windows: windows.map((window) => ({
       col: window.col,
       rowsUp: window.rowsUp ?? 0,
@@ -152,13 +170,15 @@ function stampBrickFloors(
     layer: "field" | "detail",
     cx: number,
     y: number,
-    cell: { ref: BandRef; flip: boolean },
+    cell: WallCell,
     rowOffset: number,
   ) => void,
   options: {
     w: number;
     /** The map row of the top floor's first row. */
     top: number;
+    /** The caller draws a row of that floor above these. */
+    crowned?: boolean;
     /** Bottom-first. */
     floors: readonly WallFamily[];
     storefront?: StorefrontFamily;
@@ -167,7 +187,7 @@ function stampBrickFloors(
     door?: BrickDoor;
   },
 ): void {
-  const { w, floors, storefront, shopLit, door } = options;
+  const { w, floors, crowned = false, storefront, shopLit, door } = options;
   const wall = WALL_VICTORIAN;
   let y = options.top;
   const cornerStones = (rowOffset: number) => {
@@ -176,12 +196,17 @@ function stampBrickFloors(
   };
   for (let fi = floors.length - 1; fi >= 0; fi--) {
     const fam = floors[fi]!;
+    // A floor of the game's own wall takes in the row above it, where the string course would be.
+    const above = fi < floors.length - 1 || crowned ? 1 : 0;
     for (let dr = 0; dr < wall.rowsPerFloor; dr++, y++) {
       const row = Math.max(dr, PLAIN_ROW);
       for (let cx = 0; cx < w; cx++) {
-        put("field", cx, y, brick(fam, edgeOf(cx, w), row), fam.rowOffset);
+        const cell = fam.own
+          ? ownCell(fam.own, edgeOf(cx, w), above + dr, above + wall.rowsPerFloor)
+          : brick(fam, edgeOf(cx, w), row);
+        put("field", cx, y, cell, fam.rowOffset);
       }
-      if (fam.baked === undefined) cornerStones(fam.rowOffset + row);
+      if (fam.baked === undefined && !fam.own) cornerStones(fam.rowOffset + row);
     }
     if (fi > 0) {
       // The string course belongs to the floor below it, and runs from corner
@@ -189,13 +214,14 @@ function stampBrickFloors(
       const below = floors[fi - 1]!;
       for (let cx = 0; cx < w; cx++) {
         const edge = edgeOf(cx, w);
-        const cell =
-          below.baked === undefined
+        const cell = below.own
+          ? ownCell(below.own, edge, 0, 1 + wall.rowsPerFloor)
+          : below.baked === undefined
             ? { ref: edge ? wall.stringLeft : wall.stringMid, flip: edge === 1 }
             : brick(below, edge, PLAIN_ROW);
         put("field", cx, y, cell, below.rowOffset);
       }
-      if (below.baked === undefined) cornerStones(below.rowOffset + PLAIN_ROW);
+      if (below.baked === undefined && !below.own) cornerStones(below.rowOffset + PLAIN_ROW);
       y++;
     }
   }
@@ -346,23 +372,25 @@ export function withBandedBuildings<TBase extends Ctor<RoomBuilderCore & WithPre
         windows?: BrickWindow[];
       },
     ): void {
-      const recipe = ROOF_RECIPES.find((r) => r.id === options.roofRecipe);
+      const recipe = recipeOf(options.roofRecipe, options.roofFamily);
       if (!recipe)
         throw new Error(`stampBandedBuilding: unknown roof recipe "${options.roofRecipe}"`);
       const flatFamily = recipe.flat
         ? FLAT_ROOF_FAMILIES.find((f) => f.id === options.roofFamily)
         : undefined;
-      const roofFamily = recipe.flat
-        ? undefined
-        : ROOF_FAMILIES.find((f) => f.id === options.roofFamily);
-      if (!roofFamily && !flatFamily)
+      const isOwnRoof = recipe.id === ROOF_OWN.id;
+      const roofFamily =
+        recipe.flat || isOwnRoof
+          ? undefined
+          : ROOF_FAMILIES.find((f) => f.id === options.roofFamily);
+      if (!roofFamily && !flatFamily && !isOwnRoof)
         throw new Error(`stampBandedBuilding: unknown roof family "${options.roofFamily}"`);
       if (options.floors.length < 1) {
         throw new Error("stampBandedBuilding: at least one wall floor is required");
       }
       const wall = WALL_VICTORIAN;
       const floorFams = options.floors.map((f) => {
-        const fam = wall.families.find((wf) => wf.id === f.family);
+        const fam = wallFamilies().find((wf) => wf.id === f.family);
         if (!fam) throw new Error(`stampBandedBuilding: unknown wall family "${f.family}"`);
         return fam;
       });
@@ -419,9 +447,10 @@ export function withBandedBuildings<TBase extends Ctor<RoomBuilderCore & WithPre
         }
         const a = Math.floor(mid / 2);
         const cells: (BandRef | null)[] = [...row.left];
-        for (let i = 0; i < a; i++) cells.push(row.rep!);
+        const { turns = [row.rep!] } = row;
+        for (let i = 0; i < a; i++) cells.push(turns[i % turns.length]!);
         if (centerUsed) cells.push(row.center!);
-        for (let i = 0; i < mid - a; i++) cells.push(row.rep!);
+        for (let i = a; i < mid; i++) cells.push(turns[i % turns.length]!);
         cells.push(...row.right);
         return cells;
       };
@@ -455,7 +484,9 @@ export function withBandedBuildings<TBase extends Ctor<RoomBuilderCore & WithPre
 
       const roofScaffold = this.layer(`above-props@${yBase}`);
       const roofDetail =
-        flatFamily || roofFamily!.colOffset > 0 ? this.layer(`above-props-detail@${yBase}`) : undefined;
+        flatFamily || (roofFamily?.colOffset ?? 0) > 0
+          ? this.layer(`above-props-detail@${yBase}`)
+          : undefined;
       const field = this.layer(`structures@${yBase}`);
       const detail = this.layer(`structures-detail@${yBase}`);
 
@@ -469,7 +500,7 @@ export function withBandedBuildings<TBase extends Ctor<RoomBuilderCore & WithPre
           const { w: kinds } = cityPiece(flatFamily!.piece);
           const kind = (cx * 7 + y * 3) % kinds;
           this.stampCityTile(`above-props@${yBase}`, x + cx, y, flatFamily!.piece, kind);
-          const edge = parapetOf(topFam.id);
+          const edge = parapetOf(topFam.own ? "brick-slate" : topFam.id);
           this.stampCityTile(`above-props-detail@${yBase}`, x + cx, y, edge, ref![0], ref![1]);
         });
       };
@@ -501,6 +532,11 @@ export function withBandedBuildings<TBase extends Ctor<RoomBuilderCore & WithPre
       // strip already takes the one overlay layer there.
       for (let cx = 0; cx < w; cx++) {
         const edge = edgeOf(cx, w);
+        if (topFam.own) {
+          const { pack, ref } = ownCell(topFam.own, edge, 0, 1 + wall.rowsPerFloor);
+          this.stampInto(field, x + cx, wallTop, gidOf(packEntry(pack), ref), true);
+          continue;
+        }
         const cell = topFam.baked === undefined ? undefined : brick(topFam, edge, PLAIN_ROW);
         const back = cell
           ? gidOf(wallEntry, cell.ref, 0, topFam.rowOffset)
@@ -516,14 +552,15 @@ export function withBandedBuildings<TBase extends Ctor<RoomBuilderCore & WithPre
         this.stampInto(detail, x + cx, wallTop, gidOf(wallEntry, [strip[0], row]), false);
       }
       stampBrickFloors(
-        (layer, cx, y, { ref, flip }, rowOffset) => {
-          const gid = gidOf(wallEntry, ref, 0, rowOffset);
+        (layer, cx, y, { ref, flip, pack }, rowOffset) => {
+          const gid = gidOf(pack ? packEntry(pack) : wallEntry, ref, 0, rowOffset);
           const under = layer === "field";
           this.stampInto(under ? field : detail, x + cx, y, flip ? flipH(gid) : gid, under);
         },
         {
           w,
           top: wallTop + 1,
+          crowned: true,
           floors: floorFams,
           storefront,
           shopLit: options.shopLit,
@@ -619,7 +656,7 @@ export function withBandedBuildings<TBase extends Ctor<RoomBuilderCore & WithPre
       }
       const wall = WALL_VICTORIAN;
       const floorFams = options.floors.map((f) => {
-        const fam = wall.families.find((wf) => wf.id === f.family);
+        const fam = wallFamilies().find((wf) => wf.id === f.family);
         if (!fam) throw new Error(`stampMansardBuilding: unknown wall family "${f.family}"`);
         return fam;
       });
@@ -755,8 +792,8 @@ export function withBandedBuildings<TBase extends Ctor<RoomBuilderCore & WithPre
 
       // Wall stack (no cornice; the fascia is the crown).
       stampBrickFloors(
-        (layer, cx, y, { ref, flip }, rowOffset) => {
-          const gid = wallGid(ref, rowOffset);
+        (layer, cx, y, { ref, flip, pack }, rowOffset) => {
+          const gid = pack ? this.tileAt(pack, ref[1], ref[0]) : wallGid(ref, rowOffset);
           const under = layer === "field";
           this.stampInto(under ? field : detail, x + cx, y, flip ? flipH(gid) : gid, under);
         },
