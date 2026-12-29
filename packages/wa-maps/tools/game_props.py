@@ -159,6 +159,8 @@ def make_sheets(files: Files) -> dict[Path, bytes]:
             seat = seat_of(name, record["prefabs"][name])
             if seat is not None:
                 prefab = {**prefab, "seat": seat}
+            if "label" in record["prefabs"][name]:
+                prefab = {**prefab, "label": record["prefabs"][name]["label"]}
             stretch = stretch_of(name, record)
             if stretch is not None:
                 prefab = {**prefab, "stretch": stretch}

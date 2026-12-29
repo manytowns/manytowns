@@ -108,6 +108,14 @@ What changed for people who play or run a game, newest first.
   back wall is in sight. Drag the thing and it moves as far as your thumb, or move it a little with four arrows. Drag
   the map to look around. The view goes back with "Done", or when you walk. The stick and a game's small pages step aside
   meanwhile. On a computer, the arrow keys and Enter work too, and the mouse drags the map. A game has to do nothing.
+- **Your own art sheets become props by themselves.** Put art you bought or downloaded in the `dropped-art` folder, and
+  every thing on every sheet is in the map maker, with a shelf for each folder. Ground tiles join up at their edges, with
+  a brush under Ground, "Your own". The pictures stay on your computer and out of git. See "Your own sheets" in
+  `docs/art.md`.
+- A page, `dropped-art/look.html`, shows what was found on each sheet. Name things there, and put right what was cut wrong.
+- A game takes in what was made of `dropped-art` with `droppedArt: true` in `readGameProps`. Anytown does that.
+- Props and ground of a game's own can have a `label`, which is what people read, and a sheet of ground a `shelf`. A
+  sheet of ground can hold grounds that join up (`joining`).
 - **A game's server can see where people stand**: everybody in a room, their place and which way they face, and whether
   two of them could see each other. See "Where people stand" in `docs/a-game.md`.
 - **A game's server can turn, seat and hold a player**, and no page or reload gets round a hold. The player can always

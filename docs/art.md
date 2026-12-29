@@ -338,6 +338,84 @@ credits page shows that. After any change, run `pnpm --filter @manytowns/wa-maps
 - In a plan, `pictures` lays one down: `{ "picture": "YARD", "x": 8, "y": 8, "w": 20, "h": 12 }`. It
   repeats until that is full. On the Maps page it is under Ground, Picture.
 
+## Your own sheets
+
+Most art is sold and shared as sheets: one picture with many things on it, or the tiles of a ground that joins up at its
+edges. Put such pictures in `dropped-art`, and props and ground are made of them.
+
+- **In a copy of Anytown**, that is the folder `dropped-art` of your game. `start.sh` does the rest and needs only Docker.
+- **In this repository**, it is `dropped-art` at the top. Run this after a change, with Python and Pillow:
+
+  ```bash
+  pnpm --filter @manytowns/wa-maps dropped-art
+  ```
+
+  The result is in `games/dropped-art`. A game takes it in with
+  `readGameProps("mytown", { droppedArt: true })`, beside its `setting` and `themes`.
+
+**Folders are shelves.** What is in `dropped-art/Bunker` is on the shelf "Bunker" of the map maker. A folder called as one
+of the engine's shelves, such as "Fire & Light", adds to that one. Folders further in are only for order. The same picture
+twice, also at another size, is used once.
+
+**Beside each picture a file is written** with what was found on it, `Shelves.sheet.json` for `Shelves.png`. That happens once.
+After that the file decides, and you can change it: open `dropped-art/look.html` in Chrome or Edge, or edit it by hand.
+Maps know each thing by its `id`, so keep these files, and never change an `id`. Names, places and folders can change as
+you like. To have a picture looked at afresh, delete its file: things then may get other ids, and maps may lose them.
+
+```json
+{
+  "schemaVersion": "art-sheet@1",
+  "id": "SHELVES",
+  "picture": "...",
+  "tile": 48,
+  "things": [
+    { "id": "SHELVES_1", "name": "Empty shelf", "at": [0, 0, 96, 94], "stands": "floor" },
+    { "id": "SHELVES_2", "name": "Crack", "at": [96, 0, 48, 48], "stands": "flat" }
+  ],
+  "grounds": [{ "id": "SHELVES_GROUND_1", "name": "Planks", "at": [0, 96, 96, 96] }],
+  "joining": [{ "id": "SHELVES_JOINING_1", "name": "Mud", "block": [192, 0] }]
+}
+```
+
+| Field     | What it is                                                                                                        |
+| --------- | ----------------------------------------------------------------------------------------------------------------- |
+| `tile`    | How many pixels of the picture one tile of a map is: 16, 24, 32, 48 or 64. Everything is made to fit 32.          |
+| `at`      | Left, top, width and height on the picture, in pixels.                                                            |
+| `stands`  | `floor`: people walk round its foot. `small`: they walk over it. `flat`: it lies on the ground. `wall`: it hangs. |
+| `solid`   | May be left out. Which tiles are solid, as in "Props of a game's own".                                            |
+| `stretch` | May be left out. Which ways it is [dragged to size](#things-that-are-dragged-to-size). `at` is whole tiles then.  |
+| `skip`    | `true` leaves one thing out, or the whole sheet when it is at the top.                                            |
+| `grounds` | Pictures of ground, whole tiles each. The map maker has them under Ground, "Picture".                             |
+| `joining` | Ground that joins up at its edges, under Ground, "Your own".                                                      |
+
+**Ground that joins up** is found by itself in two forms. One is the ground (`A2`) and wall (`A4`) sheets of RPG Maker, by
+their names and shapes: `block` is the top left of the two by three tiles that belong together. The other is the way
+Liberated Pixel Cup and most other sheets lay out a full set. Any other can be written by hand, with `tiles` instead of `block`. It says for each
+set of corners which tiles have the ground there, clockwise from the top left: `{ "0010": [[64, 0]], "0011": [[96, 0]] }`.
+`1111` is the middle. All but `0000`, `0101` and `1010` are needed.
+
+**Who made it** goes in an `about.json` in the folder, for everything in it. All of it may be left out:
+
+```json
+{
+  "label": "Bunker",
+  "by": "The artist's name",
+  "from": "https://example.com/the-pack",
+  "license": "CC-BY-4.0",
+  "tile": 48,
+  "colors": "fit"
+}
+```
+
+`label` is what the shelf is called. The credits page of your site shows the maker and the license. `colors` says how the
+colors are fitted to a town's: `fit` moves them a little, `keep` leaves them, and `lpc` is for art in the style of the
+engine's own. `mayPassOn`, `true` or `false`, is a note for yourself.
+
+A game that makes its own world releases can't have these in them yet.
+
+**Read what the artist allows.** Most people who sell art let you use it in a game, and don't let you pass the files on.
+Then keep the pictures out of any repository that others can read, and out of a setting's shared props.
+
 ## Character parts of a game's own
 
 A game can bring heads, crests, tails, clothes and anything else people wear, with skin colors and builds of

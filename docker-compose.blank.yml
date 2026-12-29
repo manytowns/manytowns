@@ -22,6 +22,17 @@ x-build: &build
       THEME: games/${GAME:?run setup.sh in the game's folder}/theme
 
 services:
+  # Not one that stays up: a game's start.sh runs it for the pictures in dropped-art (docs/art.md).
+  dropped-art:
+    profiles: [dropped-art]
+    build:
+      context: .
+      dockerfile: packages/wa-maps/tools/dropped-art.Dockerfile
+    network_mode: none
+    volumes:
+      - ${DROPPED_ART:-./dropped-art}:/app/dropped-art
+      - ./games/dropped-art:/app/games/dropped-art
+
   game:
     <<: *build
     environment:
