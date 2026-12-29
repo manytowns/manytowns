@@ -337,24 +337,32 @@ export function showThin(id: string, isThin: boolean): void {
 
 /** Which other figure is at this spot of the screen, if any. The one in front wins. */
 export function whoIsAt(x: number, y: number, me: string): string | undefined {
-  let found: { id: string; feet: number } | undefined;
+  let found: { id: string; feet: number; isNear: boolean } | undefined;
   for (const [id, { at, box, seat, picture }] of tags) {
     if (id === me || at.destroyed || box.hidden) continue;
     const isInSeat = seat && world && !world.destroyed;
-    // Somebody small is no harder to press.
-    const wide = Math.max(1, sizeOf(picture).width);
-    const over = Math.max(0, headOver(picture, !!isInSeat));
-    const [top, feet] = isInSeat
-      ? [
-          world!.toGlobal({ x: seat.x - 20 * wide, y: seat.y - ON_SEAT_PX - over }),
-          world!.toGlobal({ x: seat.x + 20 * wide, y: seat.y }),
-        ]
-      : [
-          at.toGlobal({ x: 10 - 24 * wide, y: -44 - over }),
-          at.toGlobal({ x: 10 + 24 * wide, y: 16 }),
-        ];
-    if (x < top.x || x > feet.x || y < top.y || y > feet.y) continue;
-    if (!found || feet.y > found.feet) found = { id, feet: feet.y };
+    const within = (wide: number, over: number) => {
+      const [top, feet] = isInSeat
+        ? [
+            world!.toGlobal({ x: seat.x - 20 * wide, y: seat.y - ON_SEAT_PX - over }),
+            world!.toGlobal({ x: seat.x + 20 * wide, y: seat.y }),
+          ]
+        : [
+            at.toGlobal({ x: 10 - 24 * wide, y: -44 - over }),
+            at.toGlobal({ x: 10 + 24 * wide, y: 16 }),
+          ];
+      return x >= top.x && x <= feet.x && y >= top.y && y <= feet.y ? feet.y : undefined;
+    };
+    const { width } = sizeOf(picture);
+    const over = headOver(picture, !!isInSeat);
+    const on = within(width, over);
+    // Somebody small is no harder to press, but not in the way of whoever is behind them.
+    const feet = on ?? within(Math.max(1, width), Math.max(0, over));
+    if (feet === undefined) continue;
+    const isNear = on === undefined;
+    if (!found || (isNear === found.isNear ? feet > found.feet : found.isNear)) {
+      found = { id, feet, isNear };
+    }
   }
   return found?.id;
 }
