@@ -1045,10 +1045,30 @@ export function buildingWindowLayout(args: {
   }).flat();
 }
 
+/** Window columns of a block beside its door: each side by itself, evenly, since the door of a
+ * bunker is often two tiles wide and seldom in the middle. */
+function blockColumnsByDoor(
+  width: number,
+  windowWidth: number,
+  door: { col: number; w: number },
+): number[] {
+  /** Counted from the end of the front, to the door. */
+  const side = (room: number): number[] => {
+    if (room < windowWidth) return [];
+    const count = Math.max(1, Math.floor((room - 1) / (windowWidth + 1)));
+    const gap = (room - count * windowWidth) / (count + 1);
+    const least = Math.min(1, room - windowWidth);
+    return Array.from({ length: count }, (_, i) =>
+      Math.max(least, Math.floor(gap + i * (windowWidth + gap))),
+    );
+  };
+  const right = side(width - door.col - door.w).map((col) => width - windowWidth - col);
+  return [...side(door.col), ...right.reverse()];
+}
+
 /**
  * Where the windows of a flat block go: one row of them in the middle of a low wall, as the slits
- * of a bunker are, and one more for each four rows it is higher. Beside the door they keep clear
- * of it as on a brick front.
+ * of a bunker are, and one more for each four rows it is higher.
  */
 export function blockWindowLayout(args: {
   width: number;
@@ -1063,7 +1083,7 @@ export function blockWindowLayout(args: {
     const rows = foot(band + 1) - foot(band);
     const cols =
       door && foot(band) < door.h
-        ? windowColumnsByDoor(width, win.w, door)
+        ? blockColumnsByDoor(width, win.w, door)
         : windowColumns(width, win.w);
     const rowsUp = foot(band) + Math.max(0, Math.ceil((rows - win.h) / 2));
     return cols.map((col) => ({ col, rowsUp }));

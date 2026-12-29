@@ -6,7 +6,7 @@ import { PROPS } from "../packs/prop-prefabs.ts";
 import { SHIPPED_PACKS, shippedPacks } from "../packs/shipped.ts";
 import { renderShippedAttribution, shippedCreditFiles } from "../src/attribution.ts";
 import { buildWorldPropAssetManifest } from "../src/asset-library/prop-asset-manifest.ts";
-import { gameProps } from "../src/game-props.ts";
+import { gameGroup, gameProps } from "../src/game-props.ts";
 import { NO_GAME_ROOMS, useGameRooms, type GameRooms } from "../src/game-rooms.ts";
 import { bundleMapPlan } from "../src/plan/bundle.ts";
 import { blankPlan } from "../src/plan/edit.ts";
@@ -118,6 +118,11 @@ describe("with the game's props in", () => {
 
   it("builds a map with none of them on it just as before", async () => {
     expect(await built(field, game)).toBe(without);
+  });
+
+  it("knows which are looks of one thing", () => {
+    expect(gameGroup("MILL_FENCE_SLANTED")).toEqual({ name: "Fence", look: "Slanted" });
+    expect(gameGroup("MILL_LAMP")).toBeUndefined();
   });
 
   it("draws them from the game's sheet, after the engine's, solid only where they stand", async () => {

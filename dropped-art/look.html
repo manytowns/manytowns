@@ -239,6 +239,8 @@
         ["small", "Small, to walk over"],
         ["flat", "Lies flat, like a rug"],
         ["wall", "Hangs on a wall"],
+        ["door", "A door, also for buildings"],
+        ["window", "A window, also for buildings"],
         ["ground", "A picture of ground"],
         ["skip", "Leave it out"],
       ];
@@ -416,7 +418,7 @@
             ? "joining"
             : open.sheet.grounds.includes(one)
               ? "ground"
-              : (one.stands ?? "floor");
+              : (one.hangs ?? one.stands ?? "floor");
 
       const lastNumber = () =>
         Math.max(
@@ -456,6 +458,10 @@
         ];
       };
 
+      /** A door and a window hang on a wall, and the map maker offers them for buildings. */
+      const standing = (kind) =>
+        kind === "door" || kind === "window" ? { stands: "wall", hangs: kind } : { stands: kind };
+
       function setKind(ids, kind) {
         change((sheet) => {
           for (const id of ids) {
@@ -473,8 +479,11 @@
               sheet.grounds.push({ id: same, name, at: wholeTiles(at) });
             } else if (kind !== "ground" && isGround) {
               sheet.grounds = sheet.grounds.filter((other) => other !== one);
-              addThing(sheet, { id: one.id, name: one.name, at: one.at, stands: kind });
-            } else if (kind !== "ground") one.stands = kind;
+              addThing(sheet, { id: one.id, name: one.name, at: one.at, ...standing(kind) });
+            } else if (kind !== "ground") {
+              delete one.hangs;
+              Object.assign(one, standing(kind));
+            }
           }
         });
       }

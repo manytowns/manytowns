@@ -115,6 +115,8 @@ A thing in `regions.json`:
   `"right"`, or `"any"` for a stool, where they look the way they came. Every tile of it that nobody
   can walk on seats one person. The engine's own chairs, sofas, benches and stools have it already.
 - `stretch` is for a thing that is [dragged to size](#things-that-are-dragged-to-size) on a map, such as a rug or a counter.
+- `group` is for a thing that comes in several [looks or facings](#looks-and-facings), so that the map maker shows them as
+  one: `{ "name": "Sack", "kind": "Storage/Sack", "look": "Torn", "facing": "left" }`.
 - `packages/wa-maps/test/support/prop-game.ts` is a whole example, `catalog.json` included.
 
 Then, in the engine's folder:
@@ -385,6 +387,8 @@ you like. To have a picture looked at afresh, delete its file: things then may g
 | `solid`   | May be left out. Which tiles are solid, as in "Props of a game's own".                                            |
 | `tile`    | May be left out. The same for one thing, from 8 to 256: at 16 on a sheet of 48 it is three times as large.        |
 | `stretch` | May be left out. Which ways it is [dragged to size](#things-that-are-dragged-to-size). `at` is whole tiles then.  |
+| `group`   | May be left out. What the thing is, where there are several [looks or facings](#looks-and-facings) of it.         |
+| `hangs`   | May be left out. `door` or `window`, for a thing that hangs: [buildings can have it](#your-own-sheets) then.      |
 | `skip`    | `true` leaves one thing out, or the whole sheet when it is at the top.                                            |
 | `grounds` | Pictures of ground, whole tiles each. The map maker has them under Ground, "Picture".                             |
 | `joining` | Ground that joins up at its edges, under Ground, "Your own".                                                      |
@@ -405,6 +409,15 @@ them.
 each floor, under any roof and with any door and windows. `"builds": false` leaves one out. Its picture is two tiles high,
 and a floor is four, so what is in the middle repeats. Where that is a line that should be there once, write
 `"repeat": "upper"`, which repeats only what is above the line, or `"lower"`.
+
+**Doors and windows for buildings.** Write `"stands": "wall", "hangs": "door"`, or `"window"`, or say so in `look.html`. The
+map maker then has it for every building it fits on, under "Your own doors" and "Your own windows". A door's picture goes
+down to the ground, so leave out what is under it.
+
+**Bunkers and other flat blocks.** Under Building, "Bunker or flat block" is a plain box: one wall, 2 to 12 tiles high, and
+over it all of its flat roof, as deep as the building is. Take slits for its windows and they are in one row, and with a
+higher wall there are more rows. Its roof can be any ground with a `block` that has nothing clear in it, such as planks,
+concrete slabs or the top of a wall.
 
 **Roofs for buildings** are cut from a picture of a house whose ridge runs along the front:
 
@@ -437,6 +450,23 @@ A game that makes its own world releases can't have these in them yet.
 
 **Read what the artist allows.** Most people who sell art let you use it in a game, and don't let you pass the files on.
 Then keep the pictures out of any repository that others can read, and out of a setting's shared props.
+
+### Looks and facings
+
+A mill has torn sacks, tied sacks and sacks seen from the side. On a map each is a prop of its own, but whoever looks for a
+sack wants to find one. Give them the same `group`, and the map maker lists them once and then asks for the look and the
+facing. A sack that is on the map already can change both. In a sheet file these stand beside `name`:
+
+| Field    | What it is                                                                                                                |
+| -------- | ------------------------------------------------------------------------------------------------------------------------- |
+| `group`  | What people call it: `"Sack"`. The map maker shows this in place of `name`.                                               |
+| `kind`   | Its shelf in the map maker, and a heading there: `"Storage/Sack"`. Without it, it stays on the shelf of its folder.       |
+| `look`   | What tells it from the others: `"Torn"`. The plain one has none.                                                          |
+| `facing` | `front`, `back`, `left`, `right`, `front-left`, `front-right`, `back-left`, `back-right`, `angle`, `turned` or `upright`. |
+| `like`   | The `id` of a thing that looks the same. The list leaves this one out, and maps that have it keep it.                     |
+| `mirror` | `true` makes the other side too, for a thing that faces to one. Not for one with letters on it.                           |
+
+For [props of a game's own](#props-of-a-games-own) the first five go in `group`, with `name` for what it is called.
 
 ## Character parts of a game's own
 

@@ -15,6 +15,7 @@ import type { Prefab } from "./builder.ts";
 import { REPO_ROOT } from "./env.ts";
 import type { GamePieces } from "./game-pieces.ts";
 import type { TilesetPack, WangSetDef } from "./pack.ts";
+import { groupFault, type PropGroup } from "./prop-groups.ts";
 import { type Stretch, stretchFault } from "./stretch.ts";
 
 /** One prop on a sheet, in tiles of 32 pixels from the sheet's top left corner. */
@@ -26,6 +27,8 @@ export interface GameProp extends PromotedPrefab {
   solid?: readonly string[];
   /** Which ways it can be dragged out to a size. */
   stretch?: Stretch;
+  /** The thing it is one look or one facing of. */
+  group?: PropGroup;
 }
 
 /** One sheet of props. `image` is a path in the game's own `assets` folder. */
@@ -165,6 +168,7 @@ let walls: Readonly<Record<string, GameWall>> = {};
 let tops: Readonly<Record<string, GameWall>> = {};
 let roofs: Readonly<Record<string, RoofPicture & { pack: string }>> = {};
 let labels: Readonly<Record<string, string>> = {};
+let groups: Readonly<Record<string, PropGroup>> = {};
 let groundShelves: Readonly<Record<string, string>> = {};
 /** The records that hold a game's props beside others. */
 const joined: { own: ReadonlySet<string>; all: Record<string, Prefab> }[] = [];
@@ -194,6 +198,10 @@ export const gameRoofs = (): typeof roofs => roofs;
 /** What people call one of the game's props or grounds, when its maker said. */
 export const gameLabel = (name: string): string | undefined =>
   Object.hasOwn(labels, name) ? labels[name] : undefined;
+
+/** The thing one of the game's props is a look or a facing of, when its maker said. */
+export const gameGroup = (name: string): PropGroup | undefined =>
+  Object.hasOwn(groups, name) ? groups[name] : undefined;
 
 /** What the map maker lists this ground under, when its maker said. */
 export const groundShelf = (name: string): string | undefined =>
@@ -410,6 +418,7 @@ export function readyProps(next?: GameProps): {
   tops: Record<string, GameWall>;
   roofs: Record<string, RoofPicture & { pack: string }>;
   labels: Record<string, string>;
+  groups: Record<string, PropGroup>;
   groundShelves: Record<string, string>;
 } {
   const packs: ProcessedPack[] = [];
@@ -420,6 +429,7 @@ export function readyProps(next?: GameProps): {
   const tops: Record<string, GameWall> = {};
   const roofs: Record<string, RoofPicture & { pack: string }> = {};
   const labels: Record<string, string> = {};
+  const groups: Record<string, PropGroup> = {};
   const groundShelves: Record<string, string> = {};
   const call = (name: string, { label }: { label?: string }) => {
     if (label) labels[name] = label;
@@ -442,9 +452,10 @@ export function readyProps(next?: GameProps): {
         newProp(name, layer);
         assertDrawn(name, prefab, sheet);
         const ready = propPrefab(sheet, prefab);
-        const fault = stretchFault(ready);
+        const fault = stretchFault(ready) ?? groupFault(prefab.group);
         if (fault) throw new Error(`${name}: ${fault}`);
         prefabs[name] = ready;
+        if (prefab.group) groups[name] = prefab.group;
         call(name, prefab);
       }
     }
@@ -489,7 +500,7 @@ export function readyProps(next?: GameProps): {
       }
     }
   }
-  return { packs, prefabs, grounds, joining, walls, tops, roofs, labels, groundShelves };
+  return { packs, prefabs, grounds, joining, walls, tops, roofs, labels, groups, groundShelves };
 }
 
 /** Puts a game's props in, instead of those of the game before. */
@@ -503,5 +514,5 @@ export function setGameProps(next?: GameProps): void {
     Object.assign(all, ready.prefabs);
   }
   current = next;
-  ({ packs, prefabs, grounds, joining, walls, tops, roofs, labels, groundShelves } = ready);
+  ({ packs, prefabs, grounds, joining, walls, tops, roofs, labels, groups, groundShelves } = ready);
 }

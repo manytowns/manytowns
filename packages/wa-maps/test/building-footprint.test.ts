@@ -5,6 +5,7 @@ import {
   ROOF_RECIPES,
   STOREFRONT_FAMILIES,
   WALL_VICTORIAN,
+  blockWindowLayout,
   validateBuildingRecord,
   type BuildingRecord,
 } from "../packs/building-bands.ts";
@@ -61,6 +62,17 @@ const brick = (x: number, y: number, over: Partial<BuildingRecord> = {}): Buildi
   floors: [{ family: WALL_VICTORIAN.families[0]!.id }],
   ...over,
 });
+const block = (x: number, y: number, over: Partial<BuildingRecord> = {}): BuildingRecord => ({
+  kind: "block",
+  x,
+  y,
+  width: 4,
+  depth: 3,
+  wallRows: 5,
+  roofFamily: "flat-tar",
+  floors: [{ family: WALL_VICTORIAN.families[0]!.id }],
+  ...over,
+});
 const timber = (
   x: number,
   y: number,
@@ -100,6 +112,8 @@ const SHAPES: readonly ((x: number, y: number) => BuildingRecord)[] = [
     const { roofRecipe: _none, ...rest } = brick(x, y);
     return { ...rest, kind: "mansard", width: 8, roofFamily: MANSARD_FAMILIES[0]!.id };
   },
+  (x, y) => block(x, y),
+  (x, y) => block(x, y, { width: 9, depth: 6, wallRows: 2, roofFamily: "flat-gravel" }),
   (x, y) => timber(x, y, "steep-gable", 6),
   (x, y) => timber(x, y, "low-gable", 8),
   (x, y) => timber(x, y, "steep-porch", 6),
@@ -197,6 +211,54 @@ describe("building footprint", () => {
   });
 });
 
+describe("flat blocks", () => {
+  it("have the slits of a bunker in one row, and a row more for each four", () => {
+    const window = { w: 2, h: 1 };
+    const bunker = { width: 9, wallRows: 3, window, door: { col: 3, w: 2, h: 2 } };
+    expect(blockWindowLayout(bunker)).toEqual([
+      { col: 1, rowsUp: 1 },
+      { col: 6, rowsUp: 1 },
+    ]);
+    const { door: _door, ...shut } = bunker;
+    const rows = blockWindowLayout({ ...shut, wallRows: 12 }).map(({ rowsUp }) => rowsUp);
+    expect([...new Set(rows)]).toEqual([2, 6, 10]);
+  });
+
+  it("keep every window on the wall and off the door", () => {
+    for (let width = 3; width <= 14; width++) {
+      for (let col = 0; col + 2 <= width; col++) {
+        for (const w of [1, 2, 3]) {
+          const door = { col, w: 2, h: 2 };
+          const at = blockWindowLayout({ width, wallRows: 3, window: { w, h: 1 }, door });
+          const taken = [door, ...at.map((one) => ({ ...one, w }))].flatMap((one) =>
+            Array.from({ length: one.w }, (_, i) => one.col + i),
+          );
+          expect(new Set(taken).size, `${width} ${col} ${w}`).toBe(taken.length);
+          expect(Math.min(...taken)).toBeGreaterThanOrEqual(0);
+          expect(Math.max(...taken)).toBeLessThan(width);
+        }
+      }
+    }
+  });
+
+  it("say what they can't be", () => {
+    const cases: [Partial<BuildingRecord>, string][] = [
+      [{ wallRows: 1 }, "2 to 12 rows"],
+      [{ depth: 1 }, "2 to 16 tiles deep"],
+      [{ roofFamily: "slate-mauve" }, "unknown flat roof"],
+      [{ storefront: STOREFRONT_FAMILIES[0]!.id }, "no storefront"],
+      [{ fireEscape: { col: 0 } }, "go on brick"],
+    ];
+    for (const [over, why] of cases) {
+      expect(validateBuildingRecord(block(0, 0, over))).toContain(why);
+    }
+    expect(validateBuildingRecord(brick(0, 0, { wallRows: 3 }))).toContain("only a block");
+    const low = block(0, 0, { wallRows: 2, door: { prefab: "X", col: 0 }, windows: { prefab: "X" } });
+    expect(facadeFitError(low, { w: 1, h: 3 })).toContain("the wall is 2");
+    expect(facadeFitError(low, undefined, { w: 1, h: 3 })).toContain("the wall is 2");
+  });
+});
+
 describe("buildingDoorways", () => {
   const doorPrefab = "DOOR_BOARD_BROWN";
   const w = PROPS[doorPrefab]!.w;
@@ -213,7 +275,10 @@ describe("buildingDoorways", () => {
       floors: [{ family: TIMBER_WALL_FAMILIES[0]!.id }],
       door: { prefab: doorPrefab, col: 0 },
     }));
-  const houses = [brick(20, 40, { door: { prefab: doorPrefab, col: 1 } })];
+  const houses = [
+    brick(20, 40, { door: { prefab: doorPrefab, col: 1 } }),
+    block(20, 40, { roofRecipe: "bunker", door: { prefab: doorPrefab, col: 1 } }),
+  ];
 
   it.each([...cabins, ...houses].map((record) => [record.roofRecipe, record] as const))(
     "finds the open tiles in the front of a %s",
