@@ -113,7 +113,7 @@ What changed for people who play or run a game, newest first.
   a brush under Ground, "Your own", and walls can be as wide and as high as you lay them. The pictures stay on your
   computer and out of git. See "Your own sheets" in `docs/art.md`.
 - A page, `dropped-art/look.html`, shows what was found on each sheet. Name things there, and put right what was cut wrong,
-  or is too small or too large beside people.
+  or is too small or too large beside people. In the file beside a sheet, `tile` gives one thing any size.
 - **Buildings of your own walls and roofs.** The walls on RPG Maker's `A4` sheets in `dropped-art` can be picked for each
   floor of a building in the map maker, under any roof. A roof can be cut from a picture of a house and is then as long
   as the building. See "Your own sheets" in `docs/art.md`. Other sheets of ground can say the same, with `builds` and

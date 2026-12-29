@@ -184,9 +184,15 @@ class DroppedArt(unittest.TestCase):
         [source] = self.made("regions.json")["sources"]
         tall, wide, _coin = source["prefabs"].values()
         self.assertEqual((tall["rect"][2:], wide["rect"][2:]), ([96, 192], [64, 32]))
-        dropped.write_sheet(beside, {**sheet, "things": [{**sheet["things"][0], "tile": 20}]})
-        with self.assertRaisesRegex(dropped.DroppedArtError, '"tile" is one of'):
-            self.run_it()
+        fine = {**sheet["things"][0], "tile": 20, "solid": ["##"]}
+        dropped.write_sheet(beside, {**sheet, "things": [fine]})
+        self.run_it()
+        [source] = self.made("regions.json")["sources"]
+        self.assertEqual([one["rect"][2:] for one in source["prefabs"].values()], [[64, 160]])
+        for wrong in (0, 7, 257, 20.5, True):
+            dropped.write_sheet(beside, {**sheet, "things": [{**fine, "tile": wrong}]})
+            with self.assertRaisesRegex(dropped.DroppedArtError, "a whole number from 8 to 256"):
+                self.run_it()
 
     def test_what_is_too_much_for_one_sheet_goes_on_more(self) -> None:
         large = Image.new("RGBA", (512, 32 * 40))
