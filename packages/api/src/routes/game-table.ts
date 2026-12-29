@@ -860,10 +860,18 @@ const TABLE_CSS = `  body{display:flex;flex-direction:column}
     #games label{gap:7px;padding:4px 6px;font-size:13px}
     #games svg{width:24px;height:24px}
   }
+  /* A narrow phone: a long name of a game would push "Leave" to a line of its own. */
+  @media(max-width:480px){
+    #title{flex-basis:100%}
+    #stakes{flex-basis:0}
+    #leave{order:1}
+  }
   @media(max-width:760px) and (max-height:720px){
     :is(.holdem,.anchor) .face{display:none}
-    .anchor .square{min-height:84px;padding:4px 4px 2px}
-    .anchor .square .symbol{width:32px;height:32px}
+    .anchor .deal{gap:6px;padding-block:6px}
+    .anchor .square{min-height:74px;padding:3px 4px 1px;gap:0}
+    .anchor .square .symbol{width:28px;height:28px}
+    .anchor #me{padding-block:6px 8px}
     .anchor .deal>#thrown{--d:52px;min-height:62px}
   }
   /* A phone while somebody picks what to say: everybody's name stays in sight. */

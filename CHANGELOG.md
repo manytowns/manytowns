@@ -149,6 +149,8 @@ What changed for people who play or run a game, newest first.
   and ones wild. Now it listens to what the others bid, and wins about 8 games in 10 against an easy one, or 7 with three
   dice. It still knows only its own dice.
 - The shared cards in Texas hold'em stay in sight on a small phone while you bet.
+- On a phone, a game table opens at its top, also after scrolling down to choose computer players. The names of the others
+  were out of sight before. "Leave" no longer takes a line of its own there, so the buttons at crown and anchor fit too.
 - Two people who use a skill at the same moment at a table each pay for their own.
 
 ## [0.1.14] - 2026-12-28
