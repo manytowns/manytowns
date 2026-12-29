@@ -119,11 +119,20 @@ import {
   type Wood,
   walkConcerns,
 } from "../src/plan/edit.ts";
+import {
+  FACINGS,
+  facingLike,
+  type Look,
+  looksOf,
+  oneOfEach,
+  shelvesByKind,
+} from "../src/prop-groups.ts";
 import { allPieces, gamePieces, setGamePieces, type GamePieces } from "../src/game-pieces.ts";
 import {
   gameGrounds,
   gameRoofs,
   gameWalls,
+  gameGroup,
   gameLabel,
   groundShelf,
   setGameProps,
@@ -528,6 +537,15 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
   };
   const slab = { kind: "deck" as "deck" | "rock" | "closed" };
   const things = { shelf: 0, prefab: "", find: "" };
+  const { shelves: otherShelves, kinds } = shelvesByKind(config.shelves, gameGroup);
+  const thingShelves = [...otherShelves, ...kinds];
+  /** What is on the shelves of each thing that has looks or facings. */
+  const ofThing = new Map<string, string[]>();
+  for (const prop of thingShelves.flatMap(({ pieces }) => pieces)) {
+    const name = gameGroup(prop)?.name;
+    if (name !== undefined) ofThing.set(name, [...(ofThing.get(name) ?? []), prop]);
+  }
+  const sameThing = (prop: string): string[] => ofThing.get(gameGroup(prop)?.name ?? "") ?? [];
   const floor = { lay: true, name: "" };
   const rug = { color: 1 };
   const table = { cloth: false };
@@ -2485,12 +2503,15 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
 
   /** Things that are dragged out too. They are with the other things. */
   function others(name: string, isKind: (art: Prefab) => boolean): HTMLElement[] {
-    const names = config.shelves
-      .flatMap(({ pieces }) => pieces)
-      .filter((one) => {
-        const art = PIECES[one]!;
-        return art.stretch && isKind(art) && !missing.has(art.pack);
-      });
+    const names = oneOfEach(
+      thingShelves
+        .flatMap(({ pieces }) => pieces)
+        .filter((one) => {
+          const art = PIECES[one]!;
+          return art.stretch && isKind(art) && !missing.has(art.pack);
+        }),
+      gameGroup,
+    );
     if (!names.length) return [];
     const list = h("div", { className: "ms-shelf" });
     for (const one of names) {
@@ -2777,9 +2798,83 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
     return [...long("Across", "across", w, width - x), ...long("Down", "down", tall, height - y)];
   }
 
+  /** The same thing in another look, or facing another way, where it stands. */
+  function turnedInto(piece: PlanPiece, prefab: string): PlanPiece {
+    const { w, h: tall, ...rest } = piece;
+    const { class: kind, stretch } = PIECES[prefab]!;
+    const size = {
+      ...(w !== undefined && stretch?.across ? { w } : {}),
+      ...(tall !== undefined && stretch?.down ? { h: tall } : {}),
+    };
+    if (kind !== PIECES[piece.prefab]!.class) {
+      return newPiece({ prefab, x: piece.x, y: piece.y, ...size });
+    }
+    return { ...rest, prefab, ...size };
+  }
+
+  const lookName = ({ name }: Look): string => name || "Plain";
+
+  /** The other looks of a thing, and the ways this look faces. */
+  function variants(prefab: string, change: (prefab: string) => void): HTMLElement[] {
+    const looks = looksOf(prefab, sameThing(prefab), gameGroup).flatMap((look) => {
+      const props = look.props.filter(({ prop }) => !missing.has(PIECES[prop]!.pack));
+      return props.length ? [{ ...look, props }] : [];
+    });
+    const now = looks.find(({ props }) => props.some(({ prop }) => prop === prefab));
+    if (!now) return [];
+    const { facing } = now.props.find(({ prop }) => prop === prefab)!;
+    const list = h("div", { className: "ms-shelf ms-looks", role: "group" });
+    list.setAttribute("aria-label", "Looks");
+    for (const look of looks) {
+      const prop = facingLike(look, facing);
+      const name = lookName(look);
+      const el = h("button", { type: "button", title: name }, picture(prop, 46));
+      el.setAttribute("aria-label", name);
+      el.setAttribute("aria-pressed", String(look === now));
+      el.addEventListener("click", () => change(prop));
+      list.append(el);
+    }
+    requestAnimationFrame(() => {
+      const el = list.querySelector<HTMLElement>("[aria-pressed=true]");
+      if (!el || !list.isConnected) return;
+      const end = el.offsetTop + el.offsetHeight;
+      if (end > list.scrollTop + list.clientHeight) list.scrollTop = end - list.clientHeight;
+    });
+    return [
+      ...(looks.length > 1
+        ? [h("p", { className: "ms-facts" }, `Look: ${lookName(now)}`), list]
+        : []),
+      ...(now.props.length > 1
+        ? [
+            h("p", { className: "ms-facts" }, "Facing"),
+            choices(
+              now.props.map((one) => ({ value: one.prop, name: FACINGS[one.facing] })),
+              prefab,
+              change,
+            ),
+          ]
+        : []),
+    ];
+  }
+
+  /** Draws these again after a choice, with the keyboard and the list where they were. */
+  function keepingPlace(place: HTMLElement, draw: () => void): void {
+    const at = [...place.querySelectorAll("button")].indexOf(
+      document.activeElement as HTMLButtonElement,
+    );
+    const down = place.querySelector(".ms-looks")?.scrollTop ?? 0;
+    draw();
+    const list = place.querySelector(".ms-looks");
+    if (list) list.scrollTop = down;
+    if (at >= 0) place.querySelectorAll("button")[at]?.focus({ preventScroll: true });
+  }
+
   const piecePanel = (piece: PlanPiece): HTMLElement[] => [
     h("div", { className: "ms-picture" }, artCanvas(artOf(piece)!, 96)),
-    h("p", {}, plain(piece.prefab)),
+    h("p", {}, called(piece.prefab)),
+    ...variants(piece.prefab, (prefab) =>
+      keepingPlace(panel, () => changePiece(piece, turnedInto(piece, prefab))),
+    ),
     ...sizing(piece),
     ...standingOf(piece),
     ...passable(piece),
@@ -3853,6 +3948,11 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
     return el;
   }
 
+  /** A thing without its look, which is picked after it. */
+  const called = (name: string): string => gameGroup(name)?.name ?? plain(name);
+  const isChosen = (name: string): boolean =>
+    name === things.prefab || sameThing(name).includes(things.prefab);
+
   function shelf(): HTMLElement {
     const list = h("div", { className: "ms-shelf" });
     const count = h("p", { className: "ms-hint" });
@@ -3862,7 +3962,7 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
     const shelves = select(
       [
         { value: EVERY_SHELF, name: "Every shelf" },
-        ...config.shelves.map((s, i) => ({ value: String(i), name: s.name })),
+        ...otherShelves.map((s, i) => ({ value: String(i), name: s.name })),
       ],
       String(things.shelf),
       (value) => {
@@ -3877,23 +3977,40 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
         fill();
       },
     );
+    if (kinds.length) {
+      const own = kinds.map(({ name }, i) => {
+        const value = String(otherShelves.length + i);
+        return h("option", { value, selected: value === String(things.shelf) }, name);
+      });
+      shelves.append(h("optgroup", { label: "This game's own" }, ...own));
+    }
     shelves.setAttribute("aria-label", "Shelf");
     const fill = () => {
       const isSearch = things.find.trim() !== "";
       shelves.value = isSearch ? EVERY_SHELF : String(things.shelf);
-      const from = isSearch
-        ? config.shelves.flatMap((s) => s.pieces)
-        : (config.shelves[things.shelf]?.pieces ?? []);
-      const found = findThings(
-        from.filter((name) => !missing.has(PIECES[name]!.pack)),
-        things.find,
-        // Also by the name its maps go by, for whoever knows that one.
-        (name) => [plain(name), spelled(name)],
-      );
+      const shelf = thingShelves[things.shelf];
+      const pick = (from: readonly string[]) =>
+        oneOfEach(
+          findThings(
+            from.filter((name) => !missing.has(PIECES[name]!.pack)),
+            things.find,
+            // Also by its look and kind, and by the name its maps go by, for whoever knows that.
+            (name) => {
+              const { look = "", kind = "" } = gameGroup(name) ?? {};
+              return [called(name), look, kind, plain(name), spelled(name)];
+            },
+          ),
+          gameGroup,
+        );
+      const parts = isSearch
+        ? [{ name: "", pieces: pick(thingShelves.flatMap((s) => s.pieces)) }]
+        : (shelf?.parts ?? [{ name: "", pieces: shelf?.pieces ?? [] }])
+            .map((part) => ({ name: part.name, pieces: pick(part.pieces) }))
+            .filter(({ pieces }) => pieces.length);
       const say = (left: number) =>
         (count.textContent =
           left || !isSearch ? `${left} to pick from` : "Nothing is called that. Try another word.");
-      say(found.length);
+      say(parts.reduce((sum, { pieces }) => sum + pieces.length, 0));
       list.replaceChildren();
       // Pictures are drawn as they scroll into sight.
       const seen = new IntersectionObserver((entries) => {
@@ -3908,19 +4025,25 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
             for (const el of list.querySelectorAll<HTMLElement>("[data-piece]")) {
               if (PIECES[el.dataset.piece!]!.pack === pack) el.remove();
             }
-            say(list.childElementCount);
+            say(list.querySelectorAll("[data-piece]").length);
+            drawChosen();
           });
         }
       });
-      for (const name of found) {
-        const el = h("button", { type: "button", title: plain(name) });
-        el.dataset.piece = name;
-        el.setAttribute("aria-label", plain(name));
-        el.setAttribute("aria-pressed", String(name === things.prefab));
+      const put = (name: string) => {
+        const looks = looksOf(name, sameThing(name), gameGroup).length;
         const { stretch } = PIECES[name]!;
+        const title = [
+          called(name),
+          ...(looks > 1 ? [`${looks} looks`] : []),
+          ...(stretch ? ["can be dragged to size"] : []),
+        ].join(", ");
+        const el = h("button", { type: "button", title });
+        el.dataset.piece = name;
+        el.setAttribute("aria-label", title);
+        el.setAttribute("aria-pressed", String(isChosen(name)));
+        if (looks > 1) el.dataset.looks = String(looks);
         if (stretch) {
-          el.title = `${plain(name)}, can be dragged to size`;
-          el.setAttribute("aria-label", el.title);
           el.dataset.stretch = !stretch.down ? "\u2194" : !stretch.across ? "\u2195" : "\u2921";
         }
         el.addEventListener("click", () => {
@@ -3929,36 +4052,44 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
             .querySelectorAll("[aria-pressed=true]")
             .forEach((b) => b.setAttribute("aria-pressed", "false"));
           el.setAttribute("aria-pressed", "true");
-          chosen.textContent = plain(name);
-          drawHow();
-          void view
-            .sheet(PIECES[name]!.pack)
-            .then((sheet) => thumbs.set(PIECES[name]!.pack, sheet));
+          drawChosen();
         });
         seen.observe(el);
         list.append(el);
+      };
+      for (const { name, pieces } of parts) {
+        if (name) list.append(h("h3", {}, name));
+        pieces.forEach(put);
       }
     };
     find.addEventListener("input", () => {
       things.find = find.value;
       fill();
     });
-    const chosen = h(
-      "p",
-      { className: "ms-chosen" },
-      things.prefab ? plain(things.prefab) : "Nothing picked",
-    );
+    const chosen = h("div", { className: "ms-chosen" });
     const how = h(
       "p",
       { className: "ms-hint" },
       "Drag it out to the size you want, or click to put it down as it is here.",
     );
-    const drawHow = () => (how.hidden = !PIECES[things.prefab]?.stretch);
-    drawHow();
-    if (things.prefab) {
-      const { pack } = PIECES[things.prefab]!;
+    /** The one that is picked, with its other looks and facings. */
+    const drawChosen = () => {
+      const { prefab } = things;
+      how.hidden = !PIECES[prefab]?.stretch;
+      chosen.replaceChildren(
+        h("p", {}, prefab ? called(prefab) : "Nothing picked"),
+        ...(prefab
+          ? variants(prefab, (next) => {
+              things.prefab = next;
+              keepingPlace(chosen, drawChosen);
+            })
+          : []),
+      );
+      if (!prefab) return;
+      const { pack } = PIECES[prefab]!;
       void view.sheet(pack).then((sheet) => thumbs.set(pack, sheet));
-    }
+    };
+    drawChosen();
     fill();
     return h("div", { className: "ms-things" }, find, shelves, chosen, how, count, list);
   }

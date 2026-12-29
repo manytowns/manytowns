@@ -125,6 +125,9 @@ class DroppedArt(unittest.TestCase):
             ({"at": [0, 0, 9999, 10]}, "on the picture"),
             ({"stands": "ceiling"}, '"stands" is one of'),
             ({"id": "YARD_2"}, "YARD_2 is not one"),
+            ({"group": 3}, '"group" has to be words'),
+            ({"facing": "north"}, '"facing" is one of front'),
+            ({"facing": "upright", "mirror": True}, "only a thing that faces to a side"),
         ):
             broken = {**sheet, "things": [{**sheet["things"][0], **change}, *sheet["things"][1:]]}
             dropped.write_sheet(beside, broken)
@@ -193,6 +196,41 @@ class DroppedArt(unittest.TestCase):
             dropped.write_sheet(beside, {**sheet, "things": [{**fine, "tile": wrong}]})
             with self.assertRaisesRegex(dropped.DroppedArtError, "a whole number from 8 to 256"):
                 self.run_it()
+
+    def test_says_which_thing_each_is_a_look_of_and_mirrors_it(self) -> None:
+        self.put("Mill/Yard.png", things())
+        self.run_it()
+        beside = self.root / "Mill/Yard.sheet.json"
+        sheet = json.loads(beside.read_text())
+        sack = {"kind": "Storage/Sack", "group": "Sack"}
+        sheet["things"][0] |= {"group": "Sack", "like": "GONE"}
+        sheet["things"][1] |= {**sack, "look": "Torn", "facing": "front-left", "mirror": True}
+        sheet["things"][1] |= {"name": "Torn sack", "solid": ["#."]}
+        sheet["things"][2] |= {**sack, "like": "YARD_2"}
+        dropped.write_sheet(beside, sheet)
+        self.run_it()
+        [source] = self.made("regions.json")["sources"]
+        made = source["prefabs"]
+        torn = {"name": "Sack", "kind": "Storage/Sack", "look": "Torn"}
+        self.assertEqual(
+            {name: one["group"] for name, one in made.items()},
+            {
+                "OWN_YARD_1": {"name": "Sack"},
+                "OWN_YARD_2": {**torn, "facing": "front-left"},
+                "OWN_YARD_2_MIRRORED": {**torn, "facing": "front-right"},
+                "OWN_YARD_3": {"name": "Sack", "kind": "Storage/Sack", "like": "OWN_YARD_2"},
+            },
+        )
+        other = made["OWN_YARD_2_MIRRORED"]
+        self.assertEqual((other["label"], other["solid"]), ("Torn sack, mirrored", [".#"]))
+        picture = Image.open(self.repo / source["path"])
+        one, flipped = (
+            picture.crop((x, y, x + w, y + h))
+            for x, y, w, h in (made["OWN_YARD_2"]["rect"], other["rect"])
+        )
+        self.assertEqual(
+            one.transpose(Image.Transpose.FLIP_LEFT_RIGHT).tobytes(), flipped.tobytes()
+        )
 
     def test_what_is_too_much_for_one_sheet_goes_on_more(self) -> None:
         large = Image.new("RGBA", (512, 32 * 40))

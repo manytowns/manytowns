@@ -247,7 +247,46 @@ a.ms-button {
   min-height: 0;
 }
 .ms-chosen {
+  position: sticky;
+  top: -12px;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 0;
+  background: var(--raised);
+}
+.ms-chosen > p:first-child {
   font-weight: 600;
+}
+.ms-shelf h3 {
+  grid-column: 1 / -1;
+  margin: 8px 0 2px;
+  font-size: 14px;
+}
+.ms-shelf.ms-looks {
+  grid-template-columns: repeat(auto-fill, minmax(56px, 1fr));
+  position: relative;
+  max-height: 156px;
+  overflow-y: auto;
+}
+.ms-shelf.ms-looks button {
+  height: 60px;
+}
+.ms-shelf button[data-looks] {
+  position: relative;
+}
+.ms-shelf button[data-looks]::before {
+  content: attr(data-looks) / "";
+  position: absolute;
+  right: 3px;
+  top: 1px;
+  padding: 0 4px;
+  border-radius: 4px;
+  background: #1d1d15;
+  color: #fff;
+  font-size: 12px;
+  line-height: 1.4;
 }
 .ms-shelf {
   display: grid;

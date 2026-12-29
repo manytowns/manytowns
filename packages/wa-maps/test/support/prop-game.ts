@@ -49,6 +49,7 @@ export const MILL_PROPS = {
     rect: [96, 0, 96, 96],
     category: "mt-millworks",
     solid: ["..#", ".#."],
+    group: { name: "Fence", look: "Slanted" },
   },
 } satisfies Record<string, Region>;
 
