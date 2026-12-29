@@ -2,7 +2,7 @@
 
 What changed for people who play or run a game, newest first.
 
-## [Unreleased] (follows 0.1.14)
+## [Unreleased] (follows 0.1.15)
 
 ### Added
 
@@ -136,6 +136,17 @@ What changed for people who play or run a game, newest first.
 - **Narrow doorways no longer catch people.** Whoever walks at an opening and is held by its corner is eased up to 12
   pixels to the side and goes through, with the keys, a controller, the stick on a phone or a walk of the figure's own.
   Shut doors and walls stop people as before.
+
+## [0.1.15] - 2026-12-29
+
+### Changed
+
+- **To update:** a game has to change nothing. The database stays as it is, and no map has to be built again.
+
+### Fixed
+
+- **A game can bring thousands of new props at once.** With more than about 3,000 new ones, the server stopped as it
+  started, with the database error `08P01`. The same goes for a game's own character parts.
 
 ## [0.1.14] - 2026-12-28
 
