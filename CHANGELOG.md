@@ -80,7 +80,7 @@ What changed for people who play or run a game, newest first.
 - **To update:** a game with its own copy of `infra/authentik/blueprints/app-forward-auth.yaml` adds
   `whisper` and `stack` to the line for `/chat/game-table`. Without them two wolves can't write to each other, and staff
   can't set the tarot cards.
-  The database changes by itself (migration 0010). Build the maps again: open each one on the Maps page and press
+- **To update, build the maps again.** The database changes by itself (migration 0010), the maps don't: open each one on the Maps page and press
   "Build it again". Older maps still work, but don't say who plays at a table, offer a closed table again only to
   whoever steps away first, and keep our amber on banners and "Go to your room".
 - Nothing else has to change. A game without a list of games gets tarot at every table. Without
