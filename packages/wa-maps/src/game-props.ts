@@ -14,10 +14,13 @@ import type { ProcessedPack } from "../packs/types.ts";
 import type { Prefab } from "./builder.ts";
 import { REPO_ROOT } from "./env.ts";
 import type { GamePieces } from "./game-pieces.ts";
+import type { TilesetPack, WangSetDef } from "./pack.ts";
 import { type Stretch, stretchFault } from "./stretch.ts";
 
 /** One prop on a sheet, in tiles of 32 pixels from the sheet's top left corner. */
 export interface GameProp extends PromotedPrefab {
+  /** What people call it. Without it, its name is spelled out. */
+  label?: string;
   /** The rows it stands on, from the top one down, each as wide as its picture: "#" where it stands
    * and "." where people can walk. Without it, all of `footprint` is solid. */
   solid?: readonly string[];
@@ -40,16 +43,32 @@ export type Retone = PromotedPrefabSheet["retone"] | "none";
 
 /** A picture of ground, in tiles of 32 pixels from its sheet's top left corner. */
 export interface GroundPicture {
+  /** What people call it. Without it, its name is spelled out. */
+  label?: string;
   x: number;
   y: number;
   w: number;
   h: number;
 }
 
+/**
+ * Ground that joins up at its edges by itself. Each tile says which of its `corners` have the
+ * ground, clockwise from the top left: "0010" has it in the bottom right only. There is a tile for
+ * all fifteen but "0000", and of several for one, a map takes turns.
+ */
+export interface JoiningGround {
+  label?: string;
+  tiles: readonly { x: number; y: number; corners: string }[];
+}
+
 /** One sheet of ground pictures. `image` is a path in the game's own `assets` folder. */
 export interface GroundSheet extends Omit<PropSheet, "prefabs"> {
+  /** What the map maker lists its ground under. */
+  shelf?: string;
   /** By the names plans have for them. */
   grounds: Readonly<Record<string, GroundPicture>>;
+  /** Ground that joins up, by the names plans have for it. */
+  joining?: Readonly<Record<string, JoiningGround>>;
 }
 
 /** The largest a sheet can be, in tiles each way: phones show no picture over 4096 pixels, and each
@@ -68,6 +87,8 @@ export interface GameProps {
   game: string;
   /** The engine's packs that the game has turned on, which come before everything else here. */
   themes?: readonly GameProps[];
+  /** Those made of the pictures its host dropped in the engine's dropped-art folder. */
+  dropped?: GameProps;
   /** Those of the setting it is played in, which come before its own. */
   setting?: GameProps;
   sheets: readonly PropSheet[];
@@ -79,9 +100,19 @@ export interface GameProps {
   pieces?: Partial<GamePieces>;
 }
 
-/** Each set by itself: the engine's packs, the setting's and then the game's. */
+/** Each set by itself: the engine's packs, the setting's, the host's and then the game's. */
 export const propLayers = (props?: GameProps): readonly GameProps[] =>
-  props ? [...(props.themes ?? []), ...propLayers(props.setting), props] : [];
+  props
+    ? [
+        ...(props.themes ?? []),
+        ...propLayers(props.setting),
+        ...(props.dropped ? [props.dropped] : []),
+        props,
+      ]
+    : [];
+
+/** The folder in `games` with what was made of dropped-art. */
+export const DROPPED_ART = "dropped-art";
 
 const THEME = /^themes\/[a-z0-9]+(?:-[a-z0-9]+)*$/u;
 const GAME = /^[a-z0-9]+(?:-[a-z0-9]+)*$/u;
@@ -90,6 +121,9 @@ let current: GameProps | undefined;
 let packs: ProcessedPack[] = [];
 let prefabs: Readonly<Record<string, Prefab>> = {};
 let grounds: Readonly<Record<string, GroundPicture & { pack: string }>> = {};
+let joining: Readonly<Record<string, TilesetPack>> = {};
+let labels: Readonly<Record<string, string>> = {};
+let groundShelves: Readonly<Record<string, string>> = {};
 /** The records that hold a game's props beside others. */
 const joined: { own: ReadonlySet<string>; all: Record<string, Prefab> }[] = [];
 
@@ -106,6 +140,17 @@ export const gamePrefabs = (): Readonly<Record<string, Prefab>> => prefabs;
 /** The game's pictures of ground, by name. The engine has none. */
 export const gameGrounds = (): typeof grounds => grounds;
 
+/** The sheet each ground that joins up is on. Its set there has the same name. */
+export const gameJoining = (): typeof joining => joining;
+
+/** What people call one of the game's props or grounds, when its maker said. */
+export const gameLabel = (name: string): string | undefined =>
+  Object.hasOwn(labels, name) ? labels[name] : undefined;
+
+/** What the map maker lists this ground under, when its maker said. */
+export const groundShelf = (name: string): string | undefined =>
+  Object.hasOwn(groundShelves, name) ? groundShelves[name] : undefined;
+
 /** Where a game, its setting or one of the engine's packs keeps things, from the top of the repository. */
 export const gameFolder = (game: string): string => {
   if (THEME.test(game)) return game;
@@ -113,7 +158,21 @@ export const gameFolder = (game: string): string => {
   return `games/${game}`;
 };
 
-export function propSheetPack(sheet: Omit<PropSheet, "prefabs">, assets = "assets"): ProcessedPack {
+/** The way Tiled has it: the corners clockwise from the top right, between the edges. */
+const wangSet = (name: string, { tiles }: JoiningGround, columns: number): WangSetDef => ({
+  name,
+  type: "corner",
+  colors: [name],
+  tiles: tiles.map(({ x, y, corners }) => {
+    const [nw, ne, se, sw] = [...corners].map(Number) as [number, number, number, number];
+    return { tileId: y * columns + x, wangId: [0, ne, 0, se, 0, sw, 0, nw] };
+  }),
+});
+
+export function propSheetPack(
+  sheet: Omit<PropSheet, "prefabs"> & Pick<GroundSheet, "joining">,
+  assets = "assets",
+): ProcessedPack {
   return {
     ...(sheet.toneRange ? { toneRange: sheet.toneRange } : {}),
     ...(sheet.retone === "lut" ? { retoneLut: true } : {}),
@@ -138,7 +197,9 @@ export function propSheetPack(sheet: Omit<PropSheet, "prefabs">, assets = "asset
       margin: 0,
       spacing: 0,
       collides: [],
-      wangSets: [],
+      wangSets: Object.entries(sheet.joining ?? {}).map(([name, ground]) =>
+        wangSet(name, ground, sheet.columns),
+      ),
       copyright: sheet.copyright,
     },
   };
@@ -198,6 +259,25 @@ function assertOnSheet(
   if (x + w > columns || y + h > rows) throw new Error(`${name} is not all on its sheet.`);
 }
 
+function assertJoins(
+  name: string,
+  { tiles }: JoiningGround,
+  sheet: Pick<PropSheet, "columns" | "rows">,
+): void {
+  for (const { x, y, corners } of tiles) {
+    assertOnSheet(name, { x, y, w: 1, h: 1 }, sheet);
+    if (!/^(?!0000)[01]{4}$/u.test(corners)) {
+      throw new Error(`${name} has a tile with corners "${corners}", and not four of 0 and 1.`);
+    }
+  }
+  const missing = Array.from({ length: 15 }, (_, i) => (i + 1).toString(2).padStart(4, "0")).filter(
+    (corners) => !tiles.some((tile) => tile.corners === corners),
+  );
+  if (missing.length > 0) {
+    throw new Error(`${name} has no tile for the corners ${missing.join(", ")}.`);
+  }
+}
+
 function assertSheetSize({ packName, columns, rows }: Omit<PropSheet, "prefabs">): void {
   if (Math.max(columns, rows) <= MOST_SHEET_TILES) return;
   throw new Error(
@@ -223,6 +303,11 @@ function onlyOnce(what: string): (name: string, layer: GameProps) => void {
     if (other === layer) {
       throw new Error(`${gameFolder(layer.game)} has two ${what} called ${name}.`);
     }
+    if (other?.game === DROPPED_ART || (other && layer.game === DROPPED_ART)) {
+      throw new Error(
+        `${gameFolder(other.game)} and ${gameFolder(layer.game)} both have ${what} called ${name}. Rename the one made from dropped-art.`,
+      );
+    }
     if (other && THEME.test(other.game)) {
       throw new Error(
         `The engine's pack in ${other.game} and ${gameFolder(layer.game)} both have ${what} called ${name}. Rename the second, or turn the pack off.`,
@@ -242,19 +327,30 @@ export function readyProps(next?: GameProps): {
   packs: ProcessedPack[];
   prefabs: Record<string, Prefab>;
   grounds: Record<string, GroundPicture & { pack: string }>;
+  joining: Record<string, TilesetPack>;
+  labels: Record<string, string>;
+  groundShelves: Record<string, string>;
 } {
   const packs: ProcessedPack[] = [];
   const prefabs: Record<string, Prefab> = {};
   const grounds: Record<string, GroundPicture & { pack: string }> = {};
+  const joining: Record<string, TilesetPack> = {};
+  const labels: Record<string, string> = {};
+  const groundShelves: Record<string, string> = {};
+  const call = (name: string, { label }: { label?: string }) => {
+    if (label) labels[name] = label;
+  };
   const newSheet = onlyOnce("sheets");
   const newProp = onlyOnce("props");
   const newGround = onlyOnce("pictures of ground");
   for (const layer of propLayers(next)) {
     const assets = `${gameFolder(layer.game)}/assets`;
-    const addSheet = (sheet: Omit<PropSheet, "prefabs">) => {
+    const addSheet = (sheet: Omit<PropSheet, "prefabs">): TilesetPack => {
       newSheet(sheet.packName, layer);
       assertSheetSize(sheet);
-      packs.push(propSheetPack(sheet, assets));
+      const processed = propSheetPack(sheet, assets);
+      packs.push(processed);
+      return processed.pack;
     };
     for (const sheet of layer.sheets) {
       addSheet(sheet);
@@ -265,18 +361,32 @@ export function readyProps(next?: GameProps): {
         const fault = stretchFault(ready);
         if (fault) throw new Error(`${name}: ${fault}`);
         prefabs[name] = ready;
+        call(name, prefab);
       }
     }
     for (const sheet of layer.grounds ?? []) {
-      addSheet(sheet);
-      for (const [name, { x, y, w, h }] of Object.entries(sheet.grounds)) {
+      const pack = addSheet(sheet);
+      if (sheet.shelf) {
+        for (const name of Object.keys({ ...sheet.grounds, ...sheet.joining })) {
+          groundShelves[name] = sheet.shelf;
+        }
+      }
+      for (const [name, ground] of Object.entries(sheet.grounds)) {
+        const { x, y, w, h } = ground;
         newGround(name, layer);
         assertOnSheet(name, { x, y, w, h }, sheet);
         grounds[name] = { pack: sheet.packName, x, y, w, h };
+        call(name, ground);
+      }
+      for (const [name, ground] of Object.entries(sheet.joining ?? {})) {
+        newGround(name, layer);
+        assertJoins(name, ground, sheet);
+        joining[name] = pack;
+        call(name, ground);
       }
     }
   }
-  return { packs, prefabs, grounds };
+  return { packs, prefabs, grounds, joining, labels, groundShelves };
 }
 
 /** Puts a game's props in, instead of those of the game before. */
@@ -289,5 +399,6 @@ export function setGameProps(next?: GameProps): void {
     for (const name of Object.keys(prefabs)) delete all[name];
     Object.assign(all, ready.prefabs);
   }
-  [current, packs, prefabs, grounds] = [next, ready.packs, ready.prefabs, ready.grounds];
+  current = next;
+  ({ packs, prefabs, grounds, joining, labels, groundShelves } = ready);
 }

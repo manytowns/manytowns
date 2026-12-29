@@ -5,6 +5,7 @@ import type { PackCatalogEntry } from "../packs/catalog/schema.ts";
 import { REPO_ROOT } from "./env.ts";
 import type { GamePieces } from "./game-pieces.ts";
 import {
+  DROPPED_ART,
   gameFolder,
   type GameProps,
   type GroundSheet,
@@ -70,6 +71,8 @@ export interface MoreProps {
   setting?: string | undefined;
   /** The engine's packs it turns on, such as "offices". docs/art.md lists them. */
   themes?: readonly string[] | undefined;
+  /** Whether what was made of the engine's dropped-art folder comes along, when there is any. */
+  droppedArt?: boolean | undefined;
 }
 
 /** The engine's packs of these names, always in the same order. */
@@ -91,8 +94,17 @@ function readThemes(names: readonly string[]): GameProps[] {
  * them, and with `themes` those of the engine's packs. Then the game needs none of its own.
  */
 export function readGameProps(game: string, more: string | MoreProps = {}): GameProps {
-  const { setting, themes = [] } = typeof more === "string" ? { setting: more } : more;
+  const { setting, themes = [], droppedArt } = typeof more === "string" ? { setting: more } : more;
   const catalog = gamePropFile(game, "catalog.json");
+  if (droppedArt) {
+    const hasOthers = setting !== undefined || themes.length > 0 || isThere(catalog);
+    const rest = hasOthers
+      ? readGameProps(game, { setting, themes })
+      : { game, sheets: [], catalog: [] };
+    return isThere(gamePropFile(DROPPED_ART, "catalog.json"))
+      ? { ...rest, dropped: readGameProps(DROPPED_ART) }
+      : rest;
+  }
   if (themes.length > 0) {
     const isBare = setting === undefined && !isThere(catalog);
     if (isBare && !isThere(gameFolder(game))) throw new Error(`There is no ${gameFolder(game)}.`);

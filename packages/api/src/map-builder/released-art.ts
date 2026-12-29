@@ -15,6 +15,8 @@ export const ENGINE_SHEETS_FOLDER = "pictures/engine-sheets";
  * because a map goes on showing those it was built with. */
 export const GAME_SHEETS_FOLDER = "pictures/game-sheets";
 export const SETTING_SHEETS_FOLDER = "pictures/setting-sheets";
+/** The same of the sheets made from the pictures its host dropped in dropped-art. */
+export const DROPPED_SHEETS_FOLDER = "pictures/dropped-sheets";
 /** Where it keeps the list of the sheets of one of the engine's packs, "themes/offices". */
 export const themeSheetsFolder = (theme: string): string =>
   `pictures/${theme.replace("themes/", "theme-")}-sheets`;
@@ -54,7 +56,10 @@ async function sharedArt(
   fetchImpl: typeof fetch,
 ): Promise<(tileset: string) => URL> {
   const folders = [
-    ...[ENGINE_SHEETS_FOLDER, GAME_SHEETS_FOLDER, SETTING_SHEETS_FOLDER],
+    ENGINE_SHEETS_FOLDER,
+    GAME_SHEETS_FOLDER,
+    SETTING_SHEETS_FOLDER,
+    DROPPED_SHEETS_FOLDER,
     ...THEMES.map((theme) => themeSheetsFolder(`themes/${theme}`)),
   ];
   // Most games bring no props. The game's own list is always the newest, so it goes first.

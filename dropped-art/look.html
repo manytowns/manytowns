@@ -1,0 +1,786 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Look over your art sheets</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --line: #4b3f33;
+        --gold: #dc9a3c;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        height: 100vh;
+        display: grid;
+        grid-template: auto 1fr / 240px 1fr 290px;
+        background: #15120e;
+        color: #f3e9dc;
+        font:
+          15px/1.45 system-ui,
+          sans-serif;
+      }
+      header {
+        grid-column: 1 / -1;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+        padding: 8px 12px;
+        border-bottom: 1px solid var(--line);
+        background: #241c15;
+      }
+      h1 {
+        font-size: 16px;
+        margin: 0 8px 0 0;
+      }
+      h2 {
+        font-size: 15px;
+        margin: 0;
+      }
+      #said {
+        color: #cbbba8;
+        flex: 1;
+      }
+      button,
+      input,
+      select {
+        font: inherit;
+        color: inherit;
+        background: #17120d;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 6px 10px;
+        min-height: 36px;
+      }
+      button {
+        cursor: pointer;
+      }
+      button:disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
+      button.main:not(:disabled) {
+        background: var(--gold);
+        border-color: var(--gold);
+        color: #1c140b;
+        font-weight: 600;
+      }
+      :focus-visible {
+        outline: 2px solid #fff;
+        outline-offset: 1px;
+      }
+      nav,
+      aside {
+        overflow: auto;
+        padding: 10px;
+        background: #1e1812;
+      }
+      nav {
+        border-right: 1px solid var(--line);
+      }
+      aside {
+        border-left: 1px solid var(--line);
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      nav h2 {
+        margin: 12px 0 4px;
+        color: #cbbba8;
+        font-size: 13px;
+      }
+      nav button {
+        display: block;
+        width: 100%;
+        text-align: left;
+        border-color: transparent;
+        background: none;
+        overflow-wrap: anywhere;
+      }
+      nav button[aria-current="true"] {
+        background: #3a2c1d;
+        border-color: var(--gold);
+      }
+      main {
+        overflow: auto;
+        padding: 16px;
+        position: relative;
+      }
+      #start {
+        max-width: 34em;
+      }
+      #sheet {
+        position: relative;
+        width: max-content;
+        touch-action: none;
+        cursor: crosshair;
+        user-select: none;
+        background: repeating-conic-gradient(#39342e 0 25%, #2d2924 0 50%) 0 0 / 24px 24px;
+      }
+      #sheet img {
+        display: block;
+        image-rendering: pixelated;
+        pointer-events: none;
+      }
+      .box {
+        position: absolute;
+        border: 1px solid #ffd27a;
+        cursor: pointer;
+      }
+      .box.small {
+        border-color: #8fe3a4;
+      }
+      .box.flat {
+        border-color: #7fc4ff;
+      }
+      .box.wall {
+        border-color: #f0a0e0;
+      }
+      .box.ground {
+        border-color: #ff8a5c;
+      }
+      .box.joining {
+        border: 1px dashed #ff8a5c;
+      }
+      .box.skip {
+        opacity: 0.35;
+        border-style: dotted;
+      }
+      .box.picked {
+        outline: 2px solid #fff;
+        background: #ffffff22;
+        z-index: 2;
+      }
+      .grip {
+        position: absolute;
+        width: 14px;
+        height: 14px;
+        background: #fff;
+        border: 1px solid #000;
+        border-radius: 3px;
+        transform: translate(-50%, -50%);
+        z-index: 3;
+      }
+      label {
+        display: grid;
+        gap: 4px;
+      }
+      .key {
+        display: grid;
+        grid-template-columns: 16px 1fr;
+        gap: 4px 8px;
+        align-items: center;
+        font-size: 13px;
+        color: #cbbba8;
+      }
+      .key .box {
+        position: static;
+        width: 14px;
+        height: 14px;
+      }
+      p {
+        margin: 0;
+      }
+      .hint {
+        color: #cbbba8;
+        font-size: 13px;
+      }
+      #thumb {
+        max-width: 100%;
+        max-height: 160px;
+        image-rendering: pixelated;
+        align-self: center;
+      }
+      @media (max-width: 800px) {
+        body {
+          grid-template: auto auto 1fr auto / 1fr;
+          height: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Your art sheets</h1>
+      <button id="open" class="main">Open a dropped-art folder</button>
+      <input id="files" type="file" webkitdirectory hidden />
+      <button id="undo" disabled>Undo</button>
+      <button id="smaller" aria-label="Smaller">−</button>
+      <button id="larger" aria-label="Larger">+</button>
+      <span id="said" role="status"></span>
+      <button id="save" class="main" disabled>Save</button>
+    </header>
+    <nav id="list" aria-label="Sheets"></nav>
+    <main>
+      <div id="start">
+        <p>
+          Here you see what was found on each picture, and can put it right: give things names, say
+          how they stand, draw a box round what was missed, or make one thing of two.
+        </p>
+        <br />
+        <p>
+          Put your pictures in the folder and start your town once first. That writes a file beside
+          each, which this page changes. Nothing leaves your computer.
+        </p>
+      </div>
+      <div id="sheet" hidden></div>
+    </main>
+    <aside id="side"></aside>
+    <script>
+      "use strict";
+      const SCHEMA = "art-sheet@1";
+      const KINDS = [
+        ["floor", "Stands on the floor"],
+        ["small", "Small, to walk over"],
+        ["flat", "Lies flat, like a rug"],
+        ["wall", "Hangs on a wall"],
+        ["ground", "A picture of ground"],
+        ["skip", "Leave it out"],
+      ];
+      const $ = (id) => document.getElementById(id);
+      const make = (tag, props = {}, ...inside) => {
+        const el = Object.assign(document.createElement(tag), props);
+        el.append(...inside);
+        return el;
+      };
+      const say = (text) => ($("said").textContent = text);
+
+      /** {path, name, picture: File, handle?, file, sheet, saved, before: []} */
+      let sheets = [];
+      let folder = null; // Where the browser lets this page write.
+      let open = null;
+      let picked = new Set();
+      let zoom = 2;
+
+      // ---- opening ----
+      async function readHandle(dir, path = "") {
+        const out = [];
+        for await (const [name, handle] of dir.entries()) {
+          if (name.startsWith(".")) continue;
+          if (handle.kind === "directory") {
+            out.push(...(await readHandle(handle, `${path}${name}/`)));
+          } else if (/\.(png|json)$/i.test(name)) {
+            out.push({ path: path + name, handle, dir, get: () => handle.getFile() });
+          }
+        }
+        return out;
+      }
+
+      async function take(files) {
+        const by = new Map(files.map((file) => [file.path, file]));
+        const found = [];
+        let without = 0;
+        let broken = 0;
+        for (const file of files) {
+          if (!/\.png$/i.test(file.path)) continue;
+          const beside = by.get(file.path.replace(/\.png$/i, ".sheet.json"));
+          if (!beside) {
+            without += 1;
+            continue;
+          }
+          try {
+            const sheet = JSON.parse(await (await beside.get()).text());
+            if (sheet.schemaVersion !== SCHEMA) continue;
+            for (const kind of ["things", "grounds", "joining"]) sheet[kind] ??= [];
+            found.push({
+              path: file.path,
+              picture: file,
+              beside,
+              sheet,
+              saved: write(sheet),
+              before: [],
+            });
+          } catch {
+            broken += 1;
+          }
+        }
+        found.sort((a, b) => a.path.localeCompare(b.path, undefined, { numeric: true }));
+        sheets = found;
+        open = null;
+        picked.clear();
+        say(
+          [
+            `${found.length} ${found.length === 1 ? "sheet" : "sheets"}.`,
+            without ? `${without} left out: copies, or new since your town was last started.` : "",
+            broken ? `${broken} could not be read.` : "",
+          ].join(" "),
+        );
+        drawList();
+        if (found[0]) await show(found[0]);
+        else {
+          $("sheet").hidden = true;
+          $("start").hidden = false;
+          drawSide();
+        }
+      }
+
+      $("open").onclick = async () => {
+        if (sheets.some(isChanged) && !confirm("Open another folder without saving?")) return;
+        if (!window.showDirectoryPicker) return $("files").click();
+        let dir;
+        try {
+          dir = await window.showDirectoryPicker({ mode: "readwrite" });
+        } catch {
+          return;
+        }
+        folder = dir;
+        say("Reading…");
+        await take(await readHandle(dir));
+      };
+      $("files").onchange = async () => {
+        folder = null;
+        await take(
+          [...$("files").files]
+            .filter(({ name }) => /\.(png|json)$/i.test(name))
+            .map((file) => ({
+              path: file.webkitRelativePath.split("/").slice(1).join("/") || file.name,
+              get: async () => file,
+            })),
+        );
+        $("files").value = "";
+      };
+
+      // ---- the file ----
+      /** As tools/dropped_art.py writes it: a line for each thing. */
+      function write(sheet) {
+        const one = (value) =>
+          JSON.stringify(value, null, 1)
+            .replace(/\n\s*/g, " ")
+            .replace(/([[{]) /g, "$1")
+            .replace(/ ([\]}])/g, "$1");
+        const lines = Object.entries(sheet).map(([name, value]) =>
+          Array.isArray(value) && value.length
+            ? `  "${name}": [\n${value.map((row) => `    ${one(row)}`).join(",\n")}\n  ]`
+            : `  "${name}": ${one(value)}`,
+        );
+        return `{\n${lines.join(",\n")}\n}\n`;
+      }
+      const isChanged = (one) => write(one.sheet) !== one.saved;
+
+      $("save").onclick = async () => {
+        const changed = sheets.filter(isChanged);
+        try {
+          for (const one of changed) {
+            const text = write(one.sheet);
+            if (folder) {
+              const out = await one.beside.handle.createWritable();
+              await out.write(text);
+              await out.close();
+            } else {
+              const url = URL.createObjectURL(new Blob([text], { type: "application/json" }));
+              make("a", { href: url, download: one.beside.path.split("/").pop() }).click();
+              setTimeout(() => URL.revokeObjectURL(url), 10000);
+            }
+            one.saved = text;
+          }
+          say(
+            folder
+              ? "Saved. Start your town again to see it there."
+              : "This browser can't write in the folder, so the changed files are with your downloads. Put each beside its picture.",
+          );
+        } catch (error) {
+          say(`It could not be saved: ${error.message}`);
+        }
+        drawList();
+      };
+      addEventListener("beforeunload", (event) => {
+        if (sheets.some(isChanged)) event.preventDefault();
+      });
+
+      // ---- changing ----
+      function change(act) {
+        open.before.push(JSON.stringify(open.sheet));
+        if (open.before.length > 200) open.before.shift();
+        act(open.sheet);
+        draw();
+      }
+      function undo() {
+        if (!open?.before.length) return;
+        open.sheet = JSON.parse(open.before.pop());
+        picked = new Set([...picked].filter((id) => find(id)));
+        draw();
+      }
+      $("undo").onclick = undo;
+
+      const all = () => [...open.sheet.things, ...open.sheet.grounds, ...open.sheet.joining];
+      const find = (id) => all().find((one) => one.id === id);
+      const kindOf = (one) =>
+        one.skip
+          ? "skip"
+          : open.sheet.joining.includes(one)
+            ? "joining"
+            : open.sheet.grounds.includes(one)
+              ? "ground"
+              : (one.stands ?? "floor");
+
+      const lastNumber = () =>
+        Math.max(
+          open.sheet.last ?? 0,
+          ...all().map(({ id }) => Number(/_(\d+)$/.exec(id)?.[1] ?? 0)),
+        );
+      /** Never one that was used before: maps would show the new thing where the old one was. */
+      const freshId = () => `${open.sheet.id}_${lastNumber() + 1}`;
+      const tilesOf = ({ at }) =>
+        at
+          .slice(2)
+          .reduce((n, size) => n * Math.max(1, Math.ceil((size * 32) / open.sheet.tile / 32)), 1);
+      /** Things come on sheets of at most 960 tiles, and one stays on the sheet it is on. */
+      function partFor(thing) {
+        const { things } = open.sheet;
+        const last = Math.max(1, ...things.map(({ part }) => part ?? 1));
+        const held = things
+          .filter(({ part }) => (part ?? 1) === last)
+          .reduce((n, one) => n + tilesOf(one), 0);
+        return held + tilesOf(thing) > 960 ? last + 1 : last;
+      }
+      function addThing(sheet, thing) {
+        const part = partFor(thing);
+        sheet.things.push({ ...thing, ...(part > 1 ? { part } : {}) });
+      }
+
+      const wholeTiles = ([x, y, w, h]) => {
+        const { tile } = open.sheet;
+        const { naturalWidth: wide, naturalHeight: high } = open.image;
+        const left = Math.floor(x / tile) * tile;
+        const top = Math.floor(y / tile) * tile;
+        const end = (at, most) =>
+          Math.min(Math.ceil(at / tile) * tile, Math.floor(most / tile) * tile);
+        return [
+          left,
+          top,
+          Math.max(tile, end(x + w, wide) - left),
+          Math.max(tile, end(y + h, high) - top),
+        ];
+      };
+
+      function setKind(ids, kind) {
+        change((sheet) => {
+          for (const id of ids) {
+            const one = find(id);
+            if (kind === "skip") {
+              one.skip = true;
+              continue;
+            }
+            delete one.skip;
+            if (sheet.joining.includes(one)) continue;
+            const isGround = sheet.grounds.includes(one);
+            if (kind === "ground" && !isGround) {
+              sheet.things = sheet.things.filter((other) => other !== one);
+              const { id: same, name, at } = one;
+              sheet.grounds.push({ id: same, name, at: wholeTiles(at) });
+            } else if (kind !== "ground" && isGround) {
+              sheet.grounds = sheet.grounds.filter((other) => other !== one);
+              addThing(sheet, { id: one.id, name: one.name, at: one.at, stands: kind });
+            } else if (kind !== "ground") one.stands = kind;
+          }
+        });
+      }
+
+      function remove(ids) {
+        change((sheet) => {
+          sheet.last = lastNumber();
+          for (const kind of ["things", "grounds", "joining"]) {
+            sheet[kind] = sheet[kind].filter(({ id }) => !ids.includes(id));
+          }
+        });
+        picked.clear();
+        draw();
+      }
+
+      function makeOne(ids) {
+        const [first, ...rest] = ids.map(find);
+        change((sheet) => {
+          sheet.last = lastNumber();
+          const boxes = [first, ...rest].map(({ at }) => at);
+          const x = Math.min(...boxes.map((at) => at[0]));
+          const y = Math.min(...boxes.map((at) => at[1]));
+          first.at = [
+            x,
+            y,
+            Math.max(...boxes.map((at) => at[0] + at[2])) - x,
+            Math.max(...boxes.map((at) => at[1] + at[3])) - y,
+          ];
+          delete first.solid;
+          delete first.stretch;
+          for (const kind of ["things", "grounds"]) {
+            sheet[kind] = sheet[kind].filter((one) => !rest.includes(one));
+          }
+        });
+        picked = new Set([first.id]);
+        draw();
+      }
+
+      // ---- the picture ----
+      async function show(one) {
+        open = one;
+        picked.clear();
+        const image = new Image();
+        image.src = URL.createObjectURL(await one.picture.get());
+        try {
+          await image.decode();
+        } catch {
+          return say(`${one.path} could not be opened.`);
+        }
+        if (open !== one) return;
+        one.image = image;
+        image.alt = "";
+        $("start").hidden = true;
+        $("sheet").hidden = false;
+        zoom = Math.max(1, Math.min(4, Math.round(1000 / image.naturalWidth)));
+        draw();
+      }
+
+      const boxesOf = (one) => {
+        const { tile } = open.sheet;
+        if (one.at) return [one.at];
+        if (one.block) return [[...one.block, 2 * tile, 3 * tile]];
+        return Object.values(one.tiles ?? {})
+          .flat()
+          .map((at) => [...at, tile, tile]);
+      };
+
+      function draw() {
+        drawList();
+        const area = $("sheet");
+        const { image } = open;
+        image.width = image.naturalWidth * zoom;
+        image.height = image.naturalHeight * zoom;
+        const boxes = all().flatMap((one) =>
+          boxesOf(one).map(([x, y, w, h]) => {
+            const el = make("div", {
+              className: `box ${kindOf(one)}${picked.has(one.id) ? " picked" : ""}`,
+              title: one.name ?? one.id,
+            });
+            el.dataset.id = one.id;
+            Object.assign(el.style, {
+              left: `${x * zoom}px`,
+              top: `${y * zoom}px`,
+              width: `${w * zoom}px`,
+              height: `${h * zoom}px`,
+            });
+            return el;
+          }),
+        );
+        area.replaceChildren(image, ...boxes);
+        const only = picked.size === 1 ? find([...picked][0]) : null;
+        if (only?.at) {
+          const [x, y, w, h] = only.at;
+          for (const [right, low] of [
+            [0, 0],
+            [1, 0],
+            [0, 1],
+            [1, 1],
+          ]) {
+            const grip = make("div", { className: "grip" });
+            grip.dataset.grip = `${right}${low}`;
+            grip.style.left = `${(x + right * w) * zoom}px`;
+            grip.style.top = `${(y + low * h) * zoom}px`;
+            grip.style.cursor = right === low ? "nwse-resize" : "nesw-resize";
+            area.append(grip);
+          }
+        }
+        $("undo").disabled = !open.before.length;
+        drawSide();
+      }
+
+      const spot = (event) => {
+        const { left, top } = $("sheet").getBoundingClientRect();
+        const { naturalWidth: w, naturalHeight: h } = open.image;
+        return [
+          Math.max(0, Math.min(w, Math.round((event.clientX - left) / zoom))),
+          Math.max(0, Math.min(h, Math.round((event.clientY - top) / zoom))),
+        ];
+      };
+      const between = ([a, b], [c, d]) => [
+        Math.min(a, c),
+        Math.min(b, d),
+        Math.abs(a - c),
+        Math.abs(b - d),
+      ];
+
+      $("sheet").onpointerdown = (event) => {
+        if (event.button !== 0 || !open) return;
+        const { grip } = event.target.dataset;
+        const id = event.target.dataset.id;
+        if (id && !event.altKey) {
+          if (event.shiftKey || event.ctrlKey || event.metaKey) {
+            picked.has(id) ? picked.delete(id) : picked.add(id);
+          } else picked = new Set([id]);
+          return draw();
+        }
+        event.preventDefault();
+        const one = grip ? find([...picked][0]) : null;
+        const from = one
+          ? [
+              one.at[0] + (grip[0] === "1" ? 0 : one.at[2]),
+              one.at[1] + (grip[1] === "1" ? 0 : one.at[3]),
+            ]
+          : spot(event);
+        const shown = make("div", { className: "box picked" });
+        $("sheet").append(shown);
+        let box = null;
+        const move = (moved) => {
+          box = between(from, spot(moved));
+          Object.assign(shown.style, {
+            left: `${box[0] * zoom}px`,
+            top: `${box[1] * zoom}px`,
+            width: `${box[2] * zoom}px`,
+            height: `${box[3] * zoom}px`,
+          });
+        };
+        const stop = () => {
+          removeEventListener("pointermove", move);
+          removeEventListener("pointerup", stop);
+          removeEventListener("pointercancel", stop);
+          if (!box || box[2] < 4 || box[3] < 4) {
+            if (!one) picked.clear();
+            return draw();
+          }
+          change((sheet) => {
+            if (one) {
+              one.at = sheet.grounds.includes(one) ? wholeTiles(box) : box;
+              delete one.solid;
+              delete one.stretch;
+              return;
+            }
+            const fresh = freshId();
+            addThing(sheet, { id: fresh, name: "New thing", at: box, stands: "floor" });
+            picked = new Set([fresh]);
+          });
+          if (!one) $("name")?.select();
+        };
+        addEventListener("pointermove", move);
+        addEventListener("pointerup", stop);
+        addEventListener("pointercancel", stop);
+      };
+      $("larger").onclick = () => open && ((zoom = Math.min(8, zoom + 1)), draw());
+      $("smaller").onclick = () => open && ((zoom = Math.max(1, zoom - 1)), draw());
+
+      addEventListener("keydown", (event) => {
+        if (!open || /^(INPUT|SELECT)$/.test(event.target.tagName)) return;
+        if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "z") {
+          event.preventDefault();
+          undo();
+        } else if ((event.key === "Delete" || event.key === "Backspace") && picked.size) {
+          event.preventDefault();
+          remove([...picked]);
+        } else if (event.key === "Escape") {
+          picked.clear();
+          draw();
+        }
+      });
+
+      // ---- the lists at the sides ----
+      function drawList() {
+        const at = $("list").scrollTop;
+        let last = null;
+        $("list").replaceChildren(
+          ...sheets.flatMap((one) => {
+            const parts = one.path.split("/");
+            const name = parts.pop();
+            const where = parts.join(", ");
+            const el = make("button", {
+              textContent: `${isChanged(one) ? "• " : ""}${name.replace(/\.png$/i, "")}`,
+              onclick: () => show(one),
+            });
+            el.setAttribute("aria-current", String(one === open));
+            const head = where !== last && where ? [make("h2", { textContent: where })] : [];
+            last = where;
+            return [...head, el];
+          }),
+        );
+        $("list").scrollTop = at;
+        const changed = sheets.filter(isChanged).length;
+        $("save").disabled = !changed;
+        $("save").textContent = changed > 1 ? `Save ${changed} sheets` : "Save";
+      }
+
+      function drawSide() {
+        const side = $("side");
+        if (!open) return side.replaceChildren();
+        const ids = [...picked];
+        const chosen = ids.map(find).filter(Boolean);
+        if (!chosen.length) {
+          const row = (kind, text) => [
+            make("span", { className: `box ${kind}` }),
+            make("span", { textContent: text }),
+          ];
+          return side.replaceChildren(
+            make("h2", {
+              textContent: `${open.sheet.things.filter((one) => !one.skip).length} things on it`,
+            }),
+            make("p", {
+              textContent:
+                "Click one to change it. Drag where nothing is to draw a new box, or with Alt held anywhere.",
+            }),
+            make("p", { textContent: "Hold Shift and click for several at once." }),
+            make(
+              "div",
+              { className: "key" },
+              ...row("floor", "Stands on the floor"),
+              ...row("small", "Small"),
+              ...row("flat", "Lies flat"),
+              ...row("wall", "On a wall"),
+              ...row("ground", "A picture of ground"),
+              ...row("joining", "Ground that joins up at its edges"),
+              ...row("skip", "Left out"),
+            ),
+          );
+        }
+        const one = chosen.length === 1 ? chosen[0] : null;
+        const parts = [];
+        if (one) {
+          const [x, y, w, h] = boxesOf(one)[0];
+          const thumb = make("canvas", { id: "thumb", width: w, height: h });
+          thumb.getContext("2d").drawImage(open.image, x, y, w, h, 0, 0, w, h);
+          thumb.style.width = `${Math.min(240, w * 3, (160 * w) / h)}px`;
+          const name = make("input", { id: "name", value: one.name ?? "", maxLength: 80 });
+          name.onchange = () => change(() => (one.name = name.value.trim() || one.id));
+          name.onkeydown = (event) => event.key === "Enter" && name.blur();
+          parts.push(thumb, make("label", {}, "Name", name));
+        } else parts.push(make("h2", { textContent: `${chosen.length} picked` }));
+
+        const joins = chosen.some((other) => open.sheet.joining.includes(other));
+        const kinds = new Set(chosen.map(kindOf));
+        const kind = make("select", {});
+        if (kinds.size > 1)
+          kind.append(make("option", { value: "", textContent: "Different ones" }));
+        const options = joins
+          ? [
+              ["joining", "Ground that joins up at its edges"],
+              ["skip", "Leave it out"],
+            ]
+          : KINDS;
+        kind.append(
+          ...options.map(([value, textContent]) => make("option", { value, textContent })),
+        );
+        kind.value = kinds.size > 1 ? "" : [...kinds][0];
+        kind.onchange = () => kind.value && setKind(ids, kind.value);
+        kind.style.width = "100%";
+        parts.push(make("label", {}, "What it is", kind));
+        if (chosen.length > 1 && !joins) {
+          parts.push(
+            make("button", { textContent: "Make one thing of these", onclick: () => makeOne(ids) }),
+          );
+        }
+        parts.push(
+          make("button", {
+            textContent: chosen.length > 1 ? "Take these boxes away" : "Take this box away",
+            onclick: () => remove(ids),
+          }),
+          make("p", {
+            className: "hint",
+            textContent:
+              "A new name or place changes nothing on your maps. Something you take away or leave out is gone from maps that have it.",
+          }),
+        );
+        side.replaceChildren(...parts);
+      }
+    </script>
+  </body>
+</html>
