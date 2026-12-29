@@ -80,7 +80,9 @@ export function padRoomToScreen(
         data[(y + pad.top) * pad.width + x + pad.left] = layer.data[y * W + x] ?? 0;
       }
     }
-    return { ...layer, width: pad.width, height: pad.height, data };
+    // The game draws people behind or in front of a layer by the row in its name ("above-props@6").
+    const name = layer.name.replace(/@(\d+)$/u, (_, row: string) => `@${Number(row) + pad.top}`);
+    return { ...layer, name, width: pad.width, height: pad.height, data };
   };
   const padObjects = (layer: TmjObjectLayer): TmjObjectLayer => ({
     ...layer,
