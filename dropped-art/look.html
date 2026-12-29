@@ -278,7 +278,7 @@
         let broken = 0;
         for (const file of files) {
           if (!/\.png$/i.test(file.path)) continue;
-          const beside = by.get(file.path.replace(/\.png$/i, ".json"));
+          const beside = by.get(file.path.replace(/\.png$/i, ".sheet.json"));
           if (!beside) {
             without += 1;
             continue;

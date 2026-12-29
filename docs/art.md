@@ -323,7 +323,7 @@ edges. Put such pictures in `dropped-art`, and props and ground are made of them
 of the engine's shelves, such as "Fire & Light", adds to that one. Folders further in are only for order. The same picture
 twice, also at another size, is used once.
 
-**Beside each picture a file is written** with what was found on it, `Shelves.json` for `Shelves.png`. That happens once.
+**Beside each picture a file is written** with what was found on it, `Shelves.sheet.json` for `Shelves.png`. That happens once.
 After that the file decides, and you can change it: open `dropped-art/look.html` in Chrome or Edge, or edit it by hand.
 Maps know each thing by its `id`, so keep these files, and never change an `id`. Names, places and folders can change as
 you like. To have a picture looked at afresh, delete its file: things then may get other ids, and maps may lose them.

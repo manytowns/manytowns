@@ -21,7 +21,7 @@ from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 from typing import Any, Callable
 
-from PIL import Image
+from PIL import Image, UnidentifiedImageError
 
 import author_prop_decisions as author
 import cut_sheet as cut
@@ -35,6 +35,8 @@ COLUMNS = 16
 MOST_IN_PART = COLUMNS * 60
 MOST_ROWS = 100
 SHEET_SCHEMA = "art-sheet@1"
+#: The end of the name of the file beside a picture. Many packs have a .json of their own there.
+BESIDE = ".sheet.json"
 STANDS = ("floor", "small", "flat", "wall")
 COLORS = {"fit": "oklab", "lpc": "lut", "keep": "none"}
 MOST_PIXELS = 8192 * 8192
@@ -381,15 +383,11 @@ class Sheet:
     def __init__(self, path: Path, root: Path, content: bytes):
         self.path, self.root = path, root
         self.where = path.relative_to(root)
-        self.beside = path.with_suffix(".json")
+        self.beside = path.with_name(f"{path.stem}{BESIDE}")
         self.hash = hashlib.sha256(content).hexdigest()
         with Image.open(io.BytesIO(content)) as image:
-            if image.format != "PNG":
-                raise DroppedArtError(f"{self.where} is called .png, but is no PNG picture.")
             if image.width * image.height > MOST_PIXELS:
-                raise DroppedArtError(
-                    f"{self.where} is too large: {image.width} by {image.height}."
-                )
+                raise OSError(f"it is too large, with {image.width} by {image.height} pixels")
             self.image = cut.clear_background(image)
         self.small = cut.in_small(self.image)
         self.about = about(path.parent, root)
@@ -414,9 +412,13 @@ def read_sheets(root: Path, known: Path, say: list[str]) -> list[Sheet]:
         try:
             sheet = Sheet(path, root, path.read_bytes())
         except (OSError, SyntaxError, Image.DecompressionBombError) as error:
-            raise DroppedArtError(
-                f"{path.relative_to(root)} could not be opened: {error}"
-            ) from error
+            why = "it is no picture" if isinstance(error, UnidentifiedImageError) else error
+            why = f"{path.relative_to(root)} could not be opened: {why}."
+            # Without one that was used before, maps would lose what is on it.
+            if path.with_name(f"{path.stem}{BESIDE}").exists():
+                raise DroppedArtError(why) from error
+            say.append(why)
+            continue
         if sheet.hash in first:
             say.append(
                 f"{sheet.where}: the same picture as {first[sheet.hash].where}, so it is left out."
@@ -439,8 +441,8 @@ def read_sheets(root: Path, known: Path, say: list[str]) -> list[Sheet]:
     # A file that was left behind when its picture was moved goes after it.
     lost: dict[str, Path] = {}
     pictures = {sheet.beside for sheet in sheets}
-    for path in sorted(root.rglob("*.json")):
-        if path.name == "about.json" or path in pictures:
+    for path in sorted(root.rglob(f"*{BESIDE}")):
+        if path in pictures:
             continue
         found = read_json(path, root)
         if isinstance(found, dict) and found.get("schemaVersion") == SHEET_SCHEMA:

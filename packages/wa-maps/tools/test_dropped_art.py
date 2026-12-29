@@ -68,7 +68,7 @@ class DroppedArt(unittest.TestCase):
     def test_finds_each_thing_and_files_it_under_its_folder(self) -> None:
         path = self.put("The Mill/Yard 48x48.png", things())
         self.run_it()
-        sheet = json.loads(path.with_suffix(".json").read_text())
+        sheet = json.loads(path.with_suffix(".sheet.json").read_text())
         self.assertEqual(sheet["tile"], 48)
         self.assertEqual(
             [(one["id"], one["at"], one["stands"]) for one in sheet["things"]],
@@ -92,7 +92,7 @@ class DroppedArt(unittest.TestCase):
     def test_keeps_what_its_owner_wrote_also_when_the_picture_moves(self) -> None:
         path = self.put("Mill/Yard.png", things())
         self.run_it()
-        beside = path.with_suffix(".json")
+        beside = path.with_suffix(".sheet.json")
         sheet = json.loads(beside.read_text())
         sheet["things"][0]["name"] = "Millstone"
         sheet["things"][2]["skip"] = True
@@ -119,7 +119,7 @@ class DroppedArt(unittest.TestCase):
     def test_says_in_words_what_is_wrong(self) -> None:
         path = self.put("Yard.png", things())
         self.run_it()
-        beside = path.with_suffix(".json")
+        beside = path.with_suffix(".sheet.json")
         sheet = json.loads(beside.read_text())
         for change, why in (
             ({"at": [0, 0, 9999, 10]}, "on the picture"),
@@ -130,6 +130,18 @@ class DroppedArt(unittest.TestCase):
             dropped.write_sheet(beside, broken)
             with self.assertRaisesRegex(dropped.DroppedArtError, why):
                 self.run_it()
+
+    def test_leaves_out_what_is_no_picture_and_other_files_of_a_pack(self) -> None:
+        self.put("Yard.png", things())
+        (self.root / "Yard.json").write_text('{"frames": []}')
+        broken = self.root / "Broken.png"
+        broken.write_bytes(b"not a picture")
+        self.assertIn("Broken.png could not be opened: it is no picture.", self.run_it())
+        self.assertEqual(len(self.made("regions.json")["sources"]), 1)
+        self.assertEqual((self.root / "Yard.json").read_text(), '{"frames": []}')
+        (self.root / "Broken.sheet.json").write_text("{}")
+        with self.assertRaisesRegex(dropped.DroppedArtError, "Broken.png"):
+            self.run_it()
 
     def test_unpacks_a_zip_and_takes_nothing_out_of_its_folder(self) -> None:
         self.put("yard.png", things())
