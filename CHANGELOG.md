@@ -125,6 +125,8 @@ What changed for people who play or run a game, newest first.
 - Two people who use a skill at the same moment at a table each pay for their own.
 - A game's own picture on a card is no longer half hidden by the rank and the suit. They stand side by side in the corner
   now, instead of one under the other, and cover only the top 30% of the card at every size.
+- **Townsfolk move their legs when they walk.** Whoever comes and goes by a schedule, or walks up for a short scene, slid
+  along standing still for everybody who watched.
 
 ## [0.1.14] - 2026-12-28
 
