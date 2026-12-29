@@ -22,6 +22,7 @@ import {
   rectCorners,
   removePicked,
 } from "../src/plan/edit.ts";
+import { withoutLostArt } from "../src/plan/lost-art.ts";
 import type { MapPlan, PlanPiece, PlanPoint } from "../src/plan/map-plan.ts";
 import { readMapPlan } from "../src/plan/read-plan.ts";
 
@@ -211,6 +212,33 @@ describe("a game's ground that joins up", () => {
       if (lost.joining.legend[letter] === "MUD") lost.joining.legend[letter] = "constructor";
     }
     expect(readMapPlan(lost)).toHaveProperty("error");
+  });
+
+  it("goes off a map when its art was taken away, with the other art that was", () => {
+    const both = layOverlay(mud, "joining", rectCorners({ x: 15, y: 6, w: 3, h: 2 }), "CLAY");
+    const plan = {
+      ...both,
+      pictures: [{ picture: "YARD", x: 5, y: 16, w: 4, h: 3 }],
+      pieces: [{ prefab: "MILL_WALL_STEEP", x: 30, y: 6 }],
+    };
+    expect(withoutLostArt(plan)).toEqual({ plan, lost: 0 });
+    const [ground] = PROPS.grounds!;
+    const { CLAY } = ground!.joining!;
+    setGameProps({
+      ...PROPS,
+      sheets: [],
+      grounds: [{ ...ground!, grounds: {}, joining: { CLAY: CLAY! } }],
+    });
+    try {
+      const left = withoutLostArt(plan);
+      expect(left.lost).toBe(3);
+      expect(readMapPlan(JSON.parse(JSON.stringify(left.plan)))).toEqual({ plan: left.plan });
+      expect(withoutLostArt(mud).plan).not.toHaveProperty("joining");
+      setGameProps();
+      expect(withoutLostArt(plan)).toMatchObject({ plan: { pieces: [], pictures: [] }, lost: 4 });
+    } finally {
+      setGameProps(PROPS);
+    }
   });
 
   it("has the name and the shelf its maker gave it", () => {

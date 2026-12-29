@@ -153,6 +153,7 @@ import {
   SIDEWALK,
   type Laid,
 } from "../src/plan/overlays.ts";
+import { withoutLostArt } from "../src/plan/lost-art.ts";
 import { PIECES } from "../src/plan/pieces.ts";
 import { readMapPlan } from "../src/plan/read-plan.ts";
 import {
@@ -422,8 +423,10 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
     config.gutter,
   );
   const { trial } = config;
-  let plan = config.plan;
-  let saved = plan;
+  // Art its host took away since is off the map, or it could never be saved again.
+  const { plan: opened, lost } = withoutLostArt(config.plan);
+  let plan = opened;
+  let saved = config.plan;
   let shown = config.inGame ? plan : null;
   let busy = false;
   /** What opening the map to players asks, while there is something of it to open. */
@@ -4025,6 +4028,12 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
   view.draw(first);
   // Whatever somebody pressed in the meantime keeps its own words.
   if (message === getting) message = null;
+  if (lost > 0) {
+    say(
+      `${lost === 1 ? "Something on this map is" : `${lost} things on this map are`} gone, because the art was taken away.`,
+      true,
+    );
+  }
   settle();
   drawPanel();
   drawStatus();
