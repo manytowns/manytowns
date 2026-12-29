@@ -315,6 +315,14 @@ export function showPerson(id: string, isShown: boolean): void {
   if (whole) whole.visible = isShown;
 }
 
+/** How much of somebody shows whom others don't see. */
+export const THIN = 0.5;
+export function showThin(id: string, isThin: boolean): void {
+  const tag = tags.get(id);
+  const whole = tag && !tag.at.destroyed ? wholeOf(tag) : undefined;
+  if (whole) whole.alpha = isThin ? THIN : 1;
+}
+
 /** Which other figure is at this spot of the screen, if any. The one in front wins. */
 export function whoIsAt(x: number, y: number, me: string): string | undefined {
   let found: { id: string; feet: number } | undefined;

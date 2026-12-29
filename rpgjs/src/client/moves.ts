@@ -24,7 +24,7 @@ import {
 import type { Point } from "../world/room";
 import { figureAt, type Seated } from "../world/seats";
 import { isRunning, shiftedStride, stride, type Stride } from "../world/stride";
-import { bodyOf, seatTag } from "./screen";
+import { bodyOf, seatTag, THIN } from "./screen";
 
 /** On the ground, legs crossed. The one between them kneels. */
 const SEATED = 0;
@@ -49,6 +49,8 @@ export interface Figure {
   isSeen: boolean;
   /** Bleeding out or dead. */
   isDown: boolean;
+  /** Others in the room don't see them. */
+  isThin: boolean;
 }
 interface Played {
   move: MoveName;
@@ -138,7 +140,7 @@ export function townMoves({
       faces.delete(id);
       clear(id);
     }
-    for (const { id, picture, facing, at, sits, seat, isSeen, isDown } of figures) {
+    for (const { id, picture, facing, at, sits, seat, isSeen, isDown, isThin } of figures) {
       const before = places.get(id);
       const isMoving = before !== undefined && (before.x !== at.x || before.y !== at.y);
       places.set(id, at);
@@ -181,6 +183,7 @@ export function townMoves({
       own.layer.renderable = !fighting.has(id);
       // On a seat they are no part of their figure, which hides by itself.
       own.layer.visible = !chair || isSeen;
+      own.layer.alpha = chair && isThin ? THIN : 1;
     }
   }
 

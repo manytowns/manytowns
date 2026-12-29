@@ -9,16 +9,30 @@ export const REACH_PX = 120;
 
 export type Reached = "ok" | "far" | "wall";
 
+const feetUnder = ({ x, y }: Point): Point => ({ x, y: y + MIDDLE_ABOVE_FEET });
+/** The number of the square this is on, or -1 off the map. */
+function cellAt({ width, height }: SoundMap, { x, y }: Point): number {
+  const [column, row] = [Math.floor(x / TILE), Math.floor(y / TILE)];
+  const isOn = column >= 0 && row >= 0 && column < width && row < height;
+  return isOn ? row * width + column : -1;
+}
+
+/**
+ * Whether two people standing there could see each other: no wall and no shut door between their
+ * feet. Tables, fences and trees are no walls. Both are the middle of a figure.
+ */
+export function canSee(walls: SoundMap, one: Point, other: Point): boolean {
+  const cells = [one, other].map((at) => cellAt(walls, feetUnder(at)));
+  // Always asked in the same order, or a line that just grazes a corner would work one way only.
+  const [from, to] = cells.sort((a, b) => a - b) as [number, number];
+  return from !== -1 && isInSight(walls, from, to);
+}
+
 /** What keeps a voice out keeps a hand out too, but nobody reaches through a shut door. */
 export function reached(walls: SoundMap, middle: Point, at: Point): Reached {
-  const feet = { x: middle.x, y: middle.y + MIDDLE_ABOVE_FEET };
+  const feet = feetUnder(middle);
   if (Math.hypot(at.x - feet.x, at.y - feet.y) > REACH_PX) return "far";
-  const cellOf = ({ x, y }: Point) => {
-    const [column, row] = [Math.floor(x / TILE), Math.floor(y / TILE)];
-    const isOn = column >= 0 && row >= 0 && column < walls.width && row < walls.height;
-    return isOn ? row * walls.width + column : -1;
-  };
-  const [from, to] = [cellOf(feet), cellOf(at)];
+  const [from, to] = [cellAt(walls, feet), cellAt(walls, at)];
   if (from === -1 || to === -1 || walls.walls[to] || walls.doors[to] !== NO_DOOR) return "wall";
   return isInSight(walls, from, to) ? "ok" : "wall";
 }

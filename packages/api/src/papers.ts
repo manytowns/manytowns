@@ -53,7 +53,7 @@ import { hideWords, readWords, type Words } from "./paper-words.ts";
 import type { Reach } from "./paper-reach.ts";
 import type { ConductReportService } from "./reports/conduct-service.ts";
 import { roomNameByPath } from "./registry/db-registry.ts";
-import { findCharacterInRoom, peopleInRoom } from "./room-characters.ts";
+import { findCharacterInRoom, peopleSeenBy } from "./room-characters.ts";
 import type { MapAt } from "./served-wam.ts";
 
 const { characters, paperMoves, paperOffers, paperReaders, paperRefusals, papers, players } =
@@ -431,13 +431,13 @@ export function createPapers(
   /** The one of them it is for. */
   async function addressee(
     name: string,
-    roomUrl: string,
+    { roomUrl, player }: PaperSession,
   ): Promise<{ id: string; playerId: string }> {
     const rows = await goBy(name);
     if (rows.length === 1) return rows[0]!;
     // Several of that name: the one who stands here is who they mean.
     const here = rows.length
-      ? new Set((await peopleInRoom(db, roomUrl)).map(({ playerId }) => playerId))
+      ? new Set((await peopleSeenBy(db, roomUrl, player.id)).map(({ playerId }) => playerId))
       : new Set();
     const [near, another] = rows.filter(({ playerId }) => here.has(playerId));
     if (near && !another) return near;
@@ -460,7 +460,7 @@ export function createPapers(
   /** Names this character may know: whoever is here, the NPCs, and who signed what they read. */
   async function namesFor(session: PaperSession, me: Me): Promise<string[]> {
     const [here, npcs, signed] = await Promise.all([
-      peopleInRoom(db, session.roomUrl),
+      peopleSeenBy(db, session.roomUrl, session.player.id),
       db
         .selectDistinct({ name: characters.name })
         .from(characters)
@@ -776,7 +776,7 @@ export function createPapers(
       let to: string[];
       let name = "";
       if (isToRead) {
-        const here = await peopleInRoom(db, session.roomUrl);
+        const here = await peopleSeenBy(db, session.roomUrl, session.player.id);
         to = here.flatMap((one) =>
           one.isNpc || one.playerId === session.player.id ? [] : one.playerId,
         );
@@ -913,7 +913,7 @@ export function createPapers(
       await mustBeAtPost(session);
       const name = line(asked.to, 80);
       if (!name) throw new PaperError("Say who it goes to.");
-      const to = await addressee(name, session.roomUrl);
+      const to = await addressee(name, session);
       if (to.id === me.id) throw new PaperError("That is you.");
       const letter = await rowOf(asked.paper);
       if (!letter) throw new PaperError("Pick a paper to send.");

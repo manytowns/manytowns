@@ -4,6 +4,7 @@ import {
   allLayers,
   FEET,
   feetOf,
+  type Point,
   property,
   type PropChange,
   soundMapOf,
@@ -23,14 +24,18 @@ import { EMOTES } from "../world/emotes";
 import { paceOf, quicken, WALK } from "../world/pace";
 import { mindBusy } from "./busy";
 import { type Cast, castOf, type Npc } from "./cast";
+import { Direction } from "@rpgjs/common";
 import { feetAreIn } from "../world/doors";
 import type { Facing } from "../world/facing";
-import { withShut } from "../world/reach";
-import { SEATED } from "../world/seats";
+import { canSee, withShut } from "../world/reach";
+import { SEATED, seatNear, SITS } from "../world/seats";
+import { hasWheels, movesOf } from "../../../packages/api/src/chat/rp-moves";
 import type { SoundMap } from "../shared/sound-paths";
 import { doors } from "./doors";
 import { isCopy } from "./forget-rooms";
 import { mindFallen } from "./fallen";
+import type { Figure, Figures } from "./figures";
+import { holding, type HoldNote } from "./holds";
 import type { Stage } from "./npc-line";
 import type { Room } from "./rooms";
 import { propsSince } from "./rooms";
@@ -39,6 +44,7 @@ import { keepUp } from "./keep-up";
 import { keepLobbyQuiet, leaveLobby } from "./lobby";
 import { presence } from "./presence";
 import { seating } from "./seats";
+import { asSeenBy, hidings, UNSEEN } from "./unseen";
 import {
   cameIn,
   forgetTickets,
@@ -101,6 +107,7 @@ function mayDo(player: RpgPlayer, what: keyof typeof MOST): boolean {
   return recent.length < MOST[what] && !!recent.push(now);
 }
 const isPlayer = (one: RpgPlayer) => visitOf.has(one);
+const nameOf = (map: any) => String(map.id).replace(/^map-/u, "");
 const fits = (note: unknown) => JSON.stringify(note ?? null).length <= LONGEST_NOTE;
 
 function variablesOf(map: TiledMap): Map<string, TiledObject> {
@@ -140,12 +147,21 @@ export function layProps(room: Room, change?: PropChange): void {
   map?.broadcast(SEATS, room.seats);
 }
 
+const holds = holding();
+const holdOn = (player: RpgPlayer) => {
+  const visit = visitOf.get(player);
+  return visit && holds.of(visit.room, visit.uuid);
+};
+
 /** Who lies where, and who drags them. A place is as RPG-JS counts it. */
-export const fallen = mindFallen((map, at) => {
-  const { x, y } = feetOf(at);
-  const isWall = rooms.get(nameOf(map))?.grid[Math.floor(y / TILE)]?.[Math.floor(x / TILE)];
-  return !!isWall || doors.shut(map).some((door) => feetAreIn(at, door));
-});
+export const fallen = mindFallen(
+  (map, at) => {
+    const { x, y } = feetOf(at);
+    const isWall = rooms.get(nameOf(map))?.grid[Math.floor(y / TILE)]?.[Math.floor(x / TILE)];
+    return !!isWall || doors.shut(map).some((door) => feetAreIn(at, door));
+  },
+  (player) => !!holdOn(player),
+);
 
 /** Who is in the middle of something the game settles. */
 export const busy = mindBusy();
@@ -158,6 +174,77 @@ function standUp(map: any, id: string): void {
 function showOf(map: any, id: string, name: string, value: unknown): void {
   shown.set(id, { ...shown.get(id), [name]: value });
   map.broadcast("shows", { id, name, value });
+}
+
+const placeOf = (player: RpgPlayer) => ({ x: player.x(), y: player.y() });
+/** Everybody this one is in the room as: one for each window they have open. */
+const playersOf = (map: any, uuid: string): RpgPlayer[] =>
+  map.getPlayers().filter((one: RpgPlayer) => visitOf.get(one)?.uuid === uuid);
+
+/** They stay where they are, or no longer, and their browser hears of it. */
+function minds(map: any, player: RpgPlayer): void {
+  const hold = holdOn(player);
+  if (hold) map.stopMovement(player);
+  player.canMove = !hold && !fallen.isDragged(player.id);
+  const note: HoldNote = { at: placeOf(player), ...(hold && { says: hold.says }) };
+  player.emit("held", note);
+}
+
+const unseen = hidings();
+/** Who each browser was told is in the room with it. */
+const knows = new WeakMap<RpgPlayer, Set<string>>();
+const NOBODY: ReadonlySet<string> = new Set();
+function hiddenFrom(map: any, player: RpgPlayer) {
+  const room = nameOf(map);
+  if (!unseen.isIn(room)) return { hidden: NOBODY, hiddenUuids: NOBODY };
+  const visit = visitOf.get(player);
+  const viewer = visit && { uuid: visit.uuid, isStaff: visit.tags.includes("admin") };
+  const [hidden, hiddenUuids] = [new Set<string>(), new Set<string>()];
+  for (const [id, one] of Object.entries<RpgPlayer>(map.players())) {
+    if (id === player.id) continue;
+    const them = visitOf.get(one);
+    // Nobody is shown before we know who they are.
+    if (them && !unseen.isFrom(room, viewer, them.uuid)) continue;
+    hidden.add(id);
+    if (them) hiddenUuids.add(them.uuid);
+  }
+  return { hidden, hiddenUuids };
+}
+/** Everything a room says goes through here, once for each browser. */
+function keepUnseen(map: any): void {
+  const send = map.interceptorPacket.bind(map);
+  map.interceptorPacket = (player: RpgPlayer | undefined, packet: any, conn: unknown) => {
+    if (!player) return send(player, packet, conn);
+    const seen = asSeenBy({ ...hiddenFrom(map, player), knows: knows.get(player) }, packet);
+    if (seen?.type === "room")
+      knows.set(player, new Set(seen.value.people.map(({ id }: { id: string }) => id)));
+    return seen && send(player, seen, conn);
+  };
+}
+/** Who was hidden just now goes from the screens of the others, and who no longer is comes back. */
+function lookWhoIsSeen(map: any): void {
+  const inside = map.getPlayers().filter((one: RpgPlayer) => isPlayer(one) && knows.has(one));
+  for (const one of inside) {
+    const { id } = one;
+    const isHidden = unseen.isHidden(nameOf(map), visitOf.get(one)!.uuid);
+    if (!!shown.get(id)?.[UNSEEN] !== isHidden) showOf(map, id, UNSEEN, isHidden || null);
+  }
+  for (const viewer of inside) {
+    const { hidden } = hiddenFrom(map, viewer);
+    let isChanged = false;
+    for (const one of inside) {
+      const [isKnown, isHidden] = [knows.get(viewer)!.has(one.id), hidden.has(one.id)];
+      if (isKnown !== isHidden || viewer === one) continue;
+      isChanged = true;
+      const figure = { [one.id]: isHidden ? "$delete" : {} };
+      map.$send((viewer as any).conn, { type: "sync", value: { players: figure } });
+      if (isHidden) viewer.emit("left", { id: one.id });
+      else viewer.emit("came", aboutPlayer(one));
+    }
+    if (!isChanged) continue;
+    fallen.tell(map, viewer);
+    busy.tell(map, viewer);
+  }
 }
 
 /** A room as it is now. What it remembers stays, apart from what the map no longer has. */
@@ -250,21 +337,26 @@ function liftDarkLater(room: string): void {
   emptied.set(room, setTimeout(lift, EMPTY_MS).unref());
 }
 
+/** Everybody in the room, and where the middle of their figure is. */
+export function everybodyIn(room: string): { id: string; uuid: string; name: string; at: Point }[] {
+  const { map, cast } = open.get(room)!;
+  const players: RpgPlayer[] = map.getPlayers().filter(isPlayer);
+  return [
+    ...players.map((one) => {
+      const { id, uuid, name } = visitOf.get(one)!;
+      return { id, uuid, name, at: toMiddle(placeOf(one)) };
+    }),
+    ...cast.list(),
+  ];
+}
+
 /** A room as the NPCs' program sees it. */
 export function stageOf(room: string, address: string): Stage {
   const { map, cast } = open.get(room)!;
   return {
     remembered: () => [...(remembered.get(room) ?? [])],
-    people: () => [
-      ...map
-        .getPlayers()
-        .filter(isPlayer)
-        .map((one: RpgPlayer) => {
-          const { id, uuid, name } = visitOf.get(one)!;
-          return { id, uuid, name, at: toMiddle({ x: one.x(), y: one.y() }) };
-        }),
-      ...cast.list(),
-    ],
+    // An NPC that turned to somebody hidden, or greeted them, would give them away.
+    people: () => everybodyIn(room).filter(({ uuid }) => !unseen.isHidden(room, uuid)),
     onRemember(heard) {
       const all = hearers.get(room) ?? new Set();
       hearers.set(room, all.add(heard));
@@ -298,6 +390,119 @@ export function wallsNow(room: string): SoundMap | undefined {
   const [there, map] = [rooms.get(room), open.get(room)?.map];
   return there && map && withShut(soundMapOf(there.map, there.wam, there.props), doors.shut(map));
 }
+
+const LOOKS = {
+  [Direction.Up]: "up",
+  [Direction.Down]: "down",
+  [Direction.Left]: "left",
+  [Direction.Right]: "right",
+} as const;
+const DIRECTIONS = {
+  up: Direction.Up,
+  down: Direction.Down,
+  left: Direction.Left,
+  right: Direction.Right,
+};
+
+function figureOf(room: string, player: RpgPlayer): Figure {
+  const { uuid, name, picture } = visitOf.get(player)!;
+  const seat = sitters.seatOf(room, player.id);
+  return {
+    ...{ uuid, name, isNpc: false },
+    at: toMiddle(placeOf(player)),
+    faces: seat?.faces ?? LOOKS[player.direction() as keyof typeof LOOKS] ?? "down",
+    isSitting: !!seat || shown.get(player.id)?.[SITS] === true || hasWheels(picture),
+    heldUntil: holds.of(room, uuid)?.until ?? null,
+    isUnseen: unseen.isHidden(room, uuid),
+  };
+}
+function turn(player: RpgPlayer, to: Facing): void {
+  player.changeDirection(DIRECTIONS[to]);
+  // RPG-JS tells their own browser which way they looked at their last step.
+  const told = (player as any)._lastFramePositions?.position;
+  if (told) told.direction = DIRECTIONS[to];
+  player.emit("posed", { at: placeOf(player), faces: to });
+}
+function sitDown(map: any, room: string, player: RpgPlayer): boolean {
+  const { picture } = visitOf.get(player)!;
+  if (sitters.seatOf(room, player.id) || shown.get(player.id)?.[SITS] === true) return true;
+  // Creatures and other figures drawn whole can't: there is no picture of it.
+  if (fallen.isDown(map, player.id) || !movesOf(picture)) return false;
+  const at = placeOf(player);
+  const seats = rooms.get(room)?.seats ?? [];
+  const free = seatNear(
+    at,
+    seats.filter((seat) => !sitters.isTaken(room, seat)),
+  );
+  map.stopMovement(player);
+  if (free) {
+    player.emit("posed", { at });
+    showOf(map, player.id, SEATED, sitters.take(room, seats, { id: player.id, at }, free));
+  } else if (!hasWheels(picture)) {
+    showOf(map, player.id, SITS, true);
+    player.emit("posed", { at, sits: true });
+  }
+  return true;
+}
+function getUp(map: any, player: RpgPlayer): void {
+  standUp(map, player.id);
+  if (shown.get(player.id)?.[SITS] === true) showOf(map, player.id, SITS, false);
+  player.emit("posed", { sits: false });
+}
+
+/** What a game's own server knows of the figures in a room, and may do with them. */
+export const figures: Figures = {
+  who(room) {
+    const there = open.get(room);
+    if (!there) return [];
+    const players: RpgPlayer[] = there.map.getPlayers().filter(isPlayer);
+    return [
+      ...players.map((one) => figureOf(room, one)),
+      ...there.cast.list().map(({ uuid, name, at, facing, picture }) => ({
+        ...{ uuid, name, isNpc: true, at },
+        faces: facing.toLowerCase() as Facing,
+        isSitting: hasWheels(picture),
+        ...{ heldUntil: null, isUnseen: false },
+      })),
+    ];
+  },
+  canSee(room, from, to) {
+    const walls = wallsNow(room);
+    return !!walls && canSee(walls, from, to);
+  },
+  unseen: unseen.from,
+  does(room, who, deed) {
+    const map = open.get(room)?.map;
+    const players = map ? playersOf(map, who) : [];
+    if (!players.length) return false;
+    const all = (act: (player: RpgPlayer) => boolean) => players.map(act).some(Boolean);
+    switch (deed.do) {
+      case "turn":
+        return all((one) => !sitters.seatOf(room, one.id) && (turn(one, deed.to), true));
+      case "sit":
+        return all((one) => sitDown(map, room, one));
+      case "stand":
+        players.forEach((one) => getUp(map, one));
+        return true;
+      case "hold": {
+        const { forMs, says } = deed;
+        if (!holds.hold(room, who, { at: placeOf(players[0]!), forMs, says })) return false;
+        players.forEach((one) => minds(map, one));
+        return true;
+      }
+      case "let go":
+        if (holds.end(room, who)) players.forEach((one) => minds(map, one));
+        return true;
+      case "hide":
+        unseen.hide(room, who, deed);
+        lookWhoIsSeen(map);
+        return true;
+      case "show":
+        if (unseen.end(room, who)) lookWhoIsSeen(map);
+        return true;
+    }
+  },
+};
 export const isInUse = (room: string) => !!open.get(room)?.map.getPlayers().some(isPlayer);
 /** Whether a program of ours or of the game's has somebody standing there. */
 const hasCast = (room: string) => !!open.get(room)?.cast.list().length;
@@ -366,8 +571,6 @@ const player = {
   onLeaveRoom: leaveLobby,
 };
 
-const nameOf = (map: any) => String(map.id).replace(/^map-/u, "");
-
 /** Where people are goes out this often: 30 times a second. RPG-JS does it 20 times. */
 const TELL_MS = 33;
 
@@ -378,16 +581,19 @@ const map = {
   onStart(map: any) {
     // RPG-JS writes its own number over ours right after this, and reads it later.
     Object.defineProperty(map, "throttleSync", { get: () => TELL_MS, set() {} });
+    keepUnseen(map);
   },
   onTick(map: any) {
     open.get(nameOf(map))?.cast.tick();
     fallen.tick(map);
     const room = nameOf(map);
-    const placeOf = (id: string) => {
+    const placeIfUp = (id: string) => {
       const one = visitOf.has(map.players()[id]) && !fallen.isDown(map, id) && map.players()[id];
-      return one ? { x: one.x(), y: one.y() } : undefined;
+      return one ? placeOf(one) : undefined;
     };
-    for (const id of sitters.gone(room, rooms.get(room)?.seats ?? [], placeOf)) standUp(map, id);
+    for (const id of sitters.gone(room, rooms.get(room)?.seats ?? [], placeIfUp)) standUp(map, id);
+    for (const uuid of holds.over(room)) for (const one of playersOf(map, uuid)) minds(map, one);
+    if (unseen.over(room).length) lookWhoIsSeen(map);
     // RPG-JS keeps telling a browser where its player stood at their last step. They glide on a
     // little after it, and may be put elsewhere, and the browser would pull them back there.
     for (const player of map.getPlayers()) {
@@ -404,11 +610,17 @@ const map = {
     }
   },
   async onJoin(player: RpgPlayer, map: any) {
-    const { room, address, account, name, token, propsVersion, at } = visitOf.get(player)!;
+    const { room, address, account, uuid, name, token, propsVersion, ...visit } =
+      visitOf.get(player)!;
+    // Whoever is held here doesn't get away by coming in again.
+    const at = holds.of(room, uuid)?.at ?? visit.at;
     // Whoever took too long to load the room was forgotten on the way (see onLoad), and comes in as
     // somebody new, in the corner of the map.
     if (player.x() !== at.x || player.y() !== at.y) await player.teleport(at);
     cameIn(player.id, room);
+    unseen.came(room, uuid);
+    if (unseen.isHidden(room, uuid))
+      shown.set(player.id, { ...shown.get(player.id), [UNSEEN]: true });
     map.broadcast("came", aboutPlayer(player));
     player.emit("room", {
       people: [
@@ -421,6 +633,7 @@ const map = {
     // Moved between reading the map and getting here.
     const now = rooms.get(room)!;
     if (now.propsVersion !== propsVersion) player.emit(PROPS, propsSince(now));
+    if (holds.of(room, uuid)) minds(map, player);
     doors.join(room, map, player, token);
     fallen.join(map, address, player, account);
     busy.join(map, address, player);
@@ -436,8 +649,10 @@ const map = {
       },
     });
   },
-  onLeave({ id }: RpgPlayer, map: any) {
-    wentOut(id, nameOf(map));
+  onLeave(player: RpgPlayer, map: any) {
+    const { id } = player;
+    const room = nameOf(map);
+    wentOut(id, room);
     standUp(map, id);
     liftDarkLater(nameOf(map));
     doors.leave(map, id);
@@ -445,9 +660,16 @@ const map = {
     busy.leave(map, id);
     people.left(addresses.get(map.id) ?? "", id);
     map.broadcast("left", { id });
+    const uuid = visitOf.get(player)?.uuid ?? "";
+    if (!fallen.isDragged(id)) holds.moved(room, uuid, placeOf(player));
+    if (shown.get(id)?.[UNSEEN]) shown.set(id, { ...shown.get(id), [UNSEEN]: null });
     // RPG-JS keeps a place for five minutes for whoever may come back. Ours come back with a new
     // ticket (see lines.ts), so the old figure must not stand about.
-    setTimeout(() => delete map.players()[id]);
+    setTimeout(() => {
+      delete map.players()[id];
+      // Not before their figure is gone, or it would show for a moment.
+      if (!playersOf(map, uuid).length) unseen.left(room, uuid);
+    });
   },
   /** Each time RPG-JS loads a room's walls it forgets everything else that is solid there. */
   onPhysicsInit(map: any) {
@@ -516,7 +738,8 @@ const map = {
     /** Take hold of somebody who lies there. */
     hear("drag", async (from: RpgPlayer, whom: unknown) => {
       if (!mayDo(from, "drag")) return;
-      const why = await fallen.start(map, from.id, String(whom));
+      const isHidden = hiddenFrom(map, from).hidden.has(String(whom));
+      const why = await fallen.start(map, from.id, isHidden ? "" : String(whom));
       if (why) from.emit("drag", { by: from.id, whom: String(whom), isOver: true, why });
     });
     hear("let go", (from: RpgPlayer, couldNotCome: unknown) =>
@@ -531,7 +754,7 @@ const map = {
     hear("show", (from: RpgPlayer, note: any) => {
       if (typeof note?.name !== "string" || !fits(note) || !mayDo(from, "remember")) return;
       // Who has which seat is ours to say.
-      if (note.name === SEATED) return;
+      if (note.name === SEATED || note.name === UNSEEN) return;
       if (!fits({ ...shown.get(from.id), [note.name]: note.value })) return;
       showOf(map, from.id, note.name, note.value);
     });
@@ -571,13 +794,23 @@ const map = {
       const { width, height } = rooms.get(nameOf(map))!.shape;
       // Far outside the room, looking for what stands there never ends.
       if (!(to?.x >= 0 && to?.x <= width && to?.y >= 0 && to?.y <= height)) return;
+      if (holdOn(from)) return minds(map, from);
       map.stopMovement(from);
       return from.teleport({ x: Number(to.x), y: Number(to.y) });
+    });
+    /** Out of what the game holds them with. */
+    hear("break free", (from: RpgPlayer) => {
+      const { room, uuid } = visitOf.get(from)!;
+      if (holds.breakFree(room, uuid)) for (const one of playersOf(map, uuid)) minds(map, one);
     });
     /** Through a door: the new ticket was given after our server let them in. */
     hear("go", async (from: RpgPlayer, ticket: unknown) => {
       const visit = useTicket(ticket);
       if (!visit || visit.id !== from.id) return;
+      const before = visitOf.get(from)!;
+      holds.end(before.room, before.uuid);
+      unseen.goesThroughDoor(before.room, before.uuid);
+      from.canMove = !fallen.isDragged(from.id);
       visitOf.set(from, visit);
       fallen.goThrough(from.id, visit.address);
       await from.changeMap(visit.room, visit.at);

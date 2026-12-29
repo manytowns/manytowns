@@ -20,6 +20,8 @@ export interface Seated {
 
 /** What people show the room while they have a seat. Only our server says so. */
 export const SEATED = "seated";
+/** What they show while they sit on the ground. Their own browser says so. */
+export const SITS = "sits";
 
 type Square = Pick<Seat, "column" | "row">;
 
@@ -79,6 +81,13 @@ export function wayTo(at: Point, seat: Square): Facing {
   const [x, y] = [middle.x - feet.x, middle.y - feet.y];
   if (Math.abs(x) > Math.abs(y)) return x < 0 ? "left" : "right";
   return y < 0 ? "up" : "down";
+}
+
+/** The nearest of these within reach, whichever way they look. */
+export function seatNear<T extends Square>(at: Point, seats: readonly T[]): T | undefined {
+  const feet = feetOf(at);
+  const far = (seat: T) => Math.hypot(middleOfSeat(seat).x - feet.x, middleOfSeat(seat).y - feet.y);
+  return seats.filter((seat) => isNear(at, seat)).sort((a, b) => far(a) - far(b))[0];
 }
 
 const WAYS: Record<Facing, Point> = {

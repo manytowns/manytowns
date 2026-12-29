@@ -112,7 +112,8 @@ export function seatsHere(game: {
       if (!seated) sitters.delete(id);
       else sitters.set(id, seated);
       if (!isMe) return;
-      if (!seated) from = undefined;
+      // The game may have sat them down, not they themselves.
+      from = seated ? (from ?? game.feet()) : undefined;
       game.changed(!!seated);
     },
     seatOf: (id: string): Seated | undefined => sitters.get(id),

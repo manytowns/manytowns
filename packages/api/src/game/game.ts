@@ -25,6 +25,7 @@ import type { Papers } from "../papers.ts";
 import type { GameCharacterParts } from "../lpc-catalog.ts";
 import type { PlotCards } from "../plot-cards.ts";
 import type { EventRules } from "./events.ts";
+import type { Figures } from "./figures.ts";
 import type { MapRules } from "./maps.ts";
 import type { PeopleRules } from "./people.ts";
 import type { RoomRules } from "./rooms.ts";
@@ -49,6 +50,8 @@ export interface Engine<Config extends ApiConfig = ApiConfig> {
   sessionOf(request: FastifyRequest): Promise<Session | null>;
   /** Who asks, from any page of the site. */
   playerOf(request: FastifyRequest): Promise<Session["player"] | null>;
+  /** Where people stand in a room, and having them turn, sit, stay put or go unseen. */
+  figures: Figures;
   /** What the kinds of things in the prop list are called. */
   propTaxonomy: PropPresentationTaxonomy;
   /** For what failed and can wait. */
