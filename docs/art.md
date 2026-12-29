@@ -388,6 +388,7 @@ you like. To have a picture looked at afresh, delete its file: things then may g
 | `skip`    | `true` leaves one thing out, or the whole sheet when it is at the top.                                            |
 | `grounds` | Pictures of ground, whole tiles each. The map maker has them under Ground, "Picture".                             |
 | `joining` | Ground that joins up at its edges, under Ground, "Your own".                                                      |
+| `roofs`   | Roofs for buildings. Nothing is found by itself here: you write them.                                             |
 
 **Ground that joins up** is found by itself in two forms. One is the ground (`A2`) and wall (`A4`) sheets of RPG Maker, by
 their names and shapes: `block` is the top left of the two by three tiles that belong together. On a sheet of walls,
@@ -399,6 +400,21 @@ The other is the way Liberated Pixel Cup and most other sheets lay out a full se
 `{ "0010": [[64, 0]], "0011": [[96, 0]] }`. `1111` is the middle. All but `0000`, `0101` and `1010` are needed. Such ground
 ends in the middle of a tile, so it reaches half a tile further than you drag, and two kinds have bare ground between
 them.
+
+**Walls for buildings.** Every wall with a `face` is also in the map maker under Building, "Brick or your own": pick it for
+each floor, under any roof and with any door and windows. `"builds": false` leaves one out. Its picture is two tiles high,
+and a floor is four, so what is in the middle repeats. Where that is a line that should be there once, write
+`"repeat": "upper"`, which repeats only what is above the line, or `"lower"`.
+
+**Roofs for buildings** are cut from a picture of a house whose ridge runs along the front:
+
+```json
+"roofs": [{ "id": "CAMP_ROOF_1", "name": "Iron roof", "at": [578, 105, 92, 53], "tile": 16, "middle": [611, 627] }]
+```
+
+`at` is the roof without the wall under it. Its first tile is the left end, its last tile the right end, and those between
+repeat for as long as the building is. `middle` may be left out: it says where on the picture each of the middle tiles
+starts, to keep a hole or a chimney from coming again and again. They are under "Shape", "Your own roof".
 
 **Who made it** goes in an `about.json` in the folder, for everything in it. All of it may be left out:
 

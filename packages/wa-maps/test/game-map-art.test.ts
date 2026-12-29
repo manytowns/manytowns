@@ -1,5 +1,12 @@
 /** Ground, walls and other art a game brings, on a map built from a plan. */
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import {
+  ROOF_OWN,
+  roofRecipes,
+  wallFamilies,
+  type BuildingRecord,
+} from "../packs/building-bands.ts";
+import { buildingParts } from "../packs/building-footprint.ts";
 import type { PackCatalogEntry } from "../packs/catalog/schema.ts";
 import { collidesAt } from "../src/gallery/util.ts";
 import {
@@ -81,8 +88,9 @@ const PROPS: GameProps = {
         MUD: { label: "Wet mud", tiles: ALL_CORNERS.map((corners, x) => ({ x, y: 4, corners })) },
         CLAY: { tiles: ALL_CORNERS.map((corners, x) => ({ x, y: 5, corners })) },
         PLANKS: { tiles: whole(6) },
-        SLABS: { tiles: whole(9) },
+        SLABS: { label: "Stone slabs", builds: true, tiles: whole(9) },
       },
+      roofs: { BARN: { x: 11, y: 0, w: 5, h: 3 } },
     },
   ],
 };
@@ -391,5 +399,113 @@ describe("a game's sheet", () => {
     );
     // What was there before stays.
     expect(gamePropPacks()).toHaveLength(2);
+  });
+});
+
+describe("buildings of a game's own walls and roofs", () => {
+  const house = (over: Partial<BuildingRecord> = {}): BuildingRecord => ({
+    kind: "banded",
+    x: 10,
+    y: 19,
+    width: 6,
+    depth: 2,
+    roofRecipe: ROOF_OWN.id,
+    roofFamily: "BARN",
+    floors: [{ family: "SLABS" }],
+    ...over,
+  });
+  const town = (building: BuildingRecord) => ({ ...field(), buildings: [building] });
+  /** Which tile of the game's ground sheet is in a row of the building, from its left end. */
+  const row = (building: BuildingRecord, layer: string, y: number) => {
+    const plan = town(building);
+    const tmj = build(plan);
+    const layers = tmj.layers.flatMap((one) => ("layers" in one ? one.layers : [one]));
+    const found = layers.find(({ name }) => name === `${layer}@20`)!;
+    const { firstgid } = tmj.tilesets.find(({ name }) => name === "props-mill-ground")!;
+    const data = "data" in found ? found.data : [];
+    return Array.from({ length: building.width }, (_, x) => {
+      const tile = data[y * plan.width + building.x + x]! - firstgid;
+      return tile >= 0 && tile < 16 * 12 ? tile : null;
+    });
+  };
+  const slab = (around: string) => 9 * 16 + ALL_AROUND.indexOf(around);
+  const ends = ([left, middle, right]: string[]) => [
+    slab(left!),
+    ...Array.from({ length: 4 }, () => slab(middle!)),
+    slab(right!),
+  ];
+  const [TOP, MIDDLE, FOOT] = [
+    ends(["00011100", "00011111", "00000111"]),
+    ends(["01111100", "11111111", "11000111"]),
+    ends(["01110000", "11110001", "11000001"]),
+  ];
+
+  it("have edges round each floor, and the roof's last row over the wall", () => {
+    const one = house();
+    expect([17, 18, 19, 20].map((y) => row(one, "structures", y))).toEqual([
+      TOP,
+      MIDDLE,
+      MIDDLE,
+      FOOT,
+    ]);
+    // Three tiles of its middle in turn.
+    expect(row(one, "above-props", 15)).toEqual([11, 12, 13, 14, 12, 15]);
+    expect(row(one, "above-props", 17)).toEqual([43, 44, 45, 46, 44, 47]);
+    const two = house({ floors: [{ family: "SLABS" }, { family: "SLABS" }] });
+    expect(row(two, "structures", 13)).toEqual(TOP);
+    expect(row(two, "structures", 16)).toEqual(FOOT);
+    expect(row(two, "structures", 17)).toEqual(TOP);
+  });
+
+  it("stand under the engine's roofs and on its bricks too", () => {
+    const mixed = house({
+      roofRecipe: "side-gable",
+      roofFamily: "cobalt",
+      floors: [{ family: "brick-red" }, { family: "SLABS" }],
+    });
+    expect(row(mixed, "structures", 13)).toEqual(TOP);
+    expect(row(mixed, "structures", 16)).toEqual(FOOT);
+    expect(row(mixed, "structures", 18)).toEqual(Array.from({ length: 6 }, () => null));
+    const mansard = house({ kind: "mansard", width: 8, roofFamily: "shingle-bluegrey" });
+    delete mansard.roofRecipe;
+    expect(row(mansard, "structures", 18)[0]).toBe(slab("00011100"));
+    const flat = house({ roofRecipe: "flat", roofFamily: "flat-tar" });
+    expect(row(flat, "structures", 17)).toEqual(TOP);
+  });
+
+  it("take up the ground that the map maker says they do", () => {
+    const one = house();
+    const [part] = buildingParts(one);
+    expect(Math.min(...part!.above.map(({ y }) => y))).toBe(15);
+    expect(Math.max(...part!.above.map(({ y }) => y))).toBe(17);
+    const tmj = build(town(one));
+    expect(part!.solid.every(({ x, y }) => collidesAt(tmj, x, y))).toBe(true);
+  });
+
+  it("are listed only where a game has them", () => {
+    expect(wallFamilies().at(-1)).toMatchObject({ id: "SLABS", name: "Stone slabs" });
+    expect(roofRecipes()).toContain(ROOF_OWN);
+    setGameProps();
+    try {
+      expect(wallFamilies()).toHaveLength(10);
+      expect(roofRecipes()).not.toContain(ROOF_OWN);
+      expect(readMapPlan(JSON.parse(JSON.stringify(town(house()))))).toHaveProperty("error");
+      const { plan, lost } = withoutLostArt(town(house()));
+      expect(lost).toBe(2);
+      expect(readMapPlan(JSON.parse(JSON.stringify(plan)))).toEqual({ plan });
+    } finally {
+      setGameProps(PROPS);
+    }
+    const plan = town(house());
+    expect(readMapPlan(JSON.parse(JSON.stringify(plan)))).toEqual({ plan });
+  });
+
+  it("are refused when their tiles can't make a wall or a roof", () => {
+    const [ground] = PROPS.grounds!;
+    const { MUD } = ground!.joining!;
+    const bring = (over: object) => () =>
+      setGameProps({ ...PROPS, grounds: [{ ...ground!, ...over }] });
+    expect(bring({ joining: { MUD: { ...MUD!, builds: true } } })).toThrow("MUD can't be the wall");
+    expect(bring({ roofs: { BARN: { x: 0, y: 0, w: 2, h: 3 } } })).toThrow("BARN needs two ends");
   });
 });

@@ -2,16 +2,16 @@
   "schemaVersion": "build-manifest@1",
   "fixtureProfile": "hermetic-substitute",
   "publishable": false,
-  "contentHash": "08be1c44a7b0a2e970211c127f3b6068619a9c1a4a0c69d5bcd56bfdf51373d2",
+  "contentHash": "30774d754d5d67e4fc6a60adadb978f299371b6405dc5c9f840aadf64d748460",
   "inputSnapshotHash": "5bce6348a8a890b0e9e2daf9288bcc85bb83eb0e3b49128288cce66d0ad9e0d7",
   "generator": {
     "schemaVersion": "compiler-fingerprint@1",
     "packageVersion": "0.0.1",
-    "gitCommitSha": "e0531d41a5496fa2b4ff6d5cdac37bddbf963387",
+    "gitCommitSha": "8c5251284ee44bbee58d0d90b2da9bea3adc666b",
     "gitState": "clean",
-    "sourceTreeSha256": "d0a75b24efd8cd20de999378b4fedb89323d3ad9314f159a7d56dae432b33280",
+    "sourceTreeSha256": "472c48da391eb7b65739b52446ceeba7ee5418ab7db4b5ac7161238bb777bb55",
     "dirtySourceManifestSha256": null,
-    "generatorVersion": "0.0.1+git.e0531d41a549",
+    "generatorVersion": "0.0.1+git.8c5251284ee4",
     "mapSchemaVersion": "map-ir@1",
     "worldSchemaVersion": "world-spec@1",
     "roomSchemaVersion": "room-spec@1",
@@ -27,13 +27,13 @@
   "buildInputs": {
     "path": "build-inputs.json",
     "role": "input-snapshot",
-    "sha256": "64b3ae2a0ccde7ec89e45b77e105d7165c799611ea1cc84ef4c6835256e6a965",
+    "sha256": "373637a65d89d10550849b7a127172fb6e934df5816d10dfbbc196267306e719",
     "byteLength": 15004
   },
   "validationReport": {
     "path": "validation-report.json",
     "role": "validation-report",
-    "sha256": "c2a58aadfa606122cecebeafa31a83c2351b3eb0c8f5f1762e2bc708ab572652",
+    "sha256": "152324bbb4fb304a33f346fde2507a44d7add1feb738e03afad1ee651f3a7319",
     "byteLength": 452883
   },
   "compatibilityProfile": {
@@ -1869,13 +1869,13 @@
     {
       "path": "artifact-digests.json",
       "role": "metadata",
-      "sha256": "8d3f91235891af9ec78b50f7bbe341074bf3560475ed3d1ade0c0e840472954f",
+      "sha256": "8d446ec2cb3e6b78568492175b787eee4da600f8e06c2583dc8ca73b9b21d2c3",
       "byteLength": 62665
     },
     {
       "path": "build-inputs.json",
       "role": "input-snapshot",
-      "sha256": "64b3ae2a0ccde7ec89e45b77e105d7165c799611ea1cc84ef4c6835256e6a965",
+      "sha256": "373637a65d89d10550849b7a127172fb6e934df5816d10dfbbc196267306e719",
       "byteLength": 15004
     },
     {
@@ -1995,7 +1995,7 @@
     {
       "path": "validation-report.json",
       "role": "validation-report",
-      "sha256": "c2a58aadfa606122cecebeafa31a83c2351b3eb0c8f5f1762e2bc708ab572652",
+      "sha256": "152324bbb4fb304a33f346fde2507a44d7add1feb738e03afad1ee651f3a7319",
       "byteLength": 452883
     }
   ],

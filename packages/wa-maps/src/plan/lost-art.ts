@@ -1,5 +1,12 @@
 /** A map that uses art which was taken away since, such as a sheet out of dropped-art. */
-import { gameGrounds, gameJoining } from "../game-props.ts";
+import {
+  ROOF_FAMILIES,
+  ROOF_OWN,
+  ROOF_SIDE_GABLE,
+  WALL_VICTORIAN,
+  type BuildingRecord,
+} from "../../packs/building-bands.ts";
+import { gameGrounds, gameJoining, gameRoofs, gameWalls } from "../game-props.ts";
 import type { GroundPlan, MapPlan, PlanPiece } from "./map-plan.ts";
 import { BARE } from "./overlays.ts";
 import { PIECES } from "./pieces.ts";
@@ -28,10 +35,33 @@ export function withoutLostArt(plan: MapPlan): { plan: MapPlan; lost: number } {
       },
     };
   };
+  // A building stays, in the engine's bricks and under one of its roofs.
+  const standing = (one: BuildingRecord): BuildingRecord => {
+    // The engine's own have small letters.
+    const isLost = ({ family }: { family: string }) =>
+      /^[A-Z]/u.test(family) && !Object.hasOwn(gameWalls(), family);
+    const roofLost =
+      one.roofRecipe === ROOF_OWN.id && !Object.hasOwn(gameRoofs(), one.roofFamily);
+    if (!roofLost && !one.floors.some(isLost)) return one;
+    lost += one.floors.filter(isLost).length + Number(roofLost);
+    return {
+      ...one,
+      floors: one.floors.map((floor) =>
+        isLost(floor) ? { family: WALL_VICTORIAN.families[0]!.id } : floor,
+      ),
+      ...(roofLost
+        ? {
+            roofRecipe: ROOF_SIDE_GABLE.id,
+            roofFamily: ROOF_FAMILIES[0]!.id,
+          }
+        : {}),
+    };
+  };
   const { joining: laid, ...rest } = plan;
   const next: MapPlan = {
     ...rest,
     pieces: pieces(plan.pieces),
+    buildings: plan.buildings.map(standing),
     rooms: plan.rooms.map((room) => ({ ...room, pieces: pieces(room.pieces) })),
     ...(plan.pictures
       ? { pictures: kept(plan.pictures, ({ picture }) => Object.hasOwn(gameGrounds(), picture)) }

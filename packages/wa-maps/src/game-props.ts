@@ -62,9 +62,26 @@ export interface GroundPicture {
  */
 export interface JoiningGround {
   label?: string;
+  /** It is a wall seen from the front, and buildings can be made of it. Only for ground that has
+   * `around`. */
+  builds?: boolean;
   tiles:
     | readonly { x: number; y: number; corners: string }[]
     | readonly { x: number; y: number; around: string }[];
+}
+
+/**
+ * The front slope of a roof whose ridge runs along the front, for buildings: its left end, the
+ * tiles of its middle, which take turns, and its right end, each a tile wide. Its lowest row goes
+ * over the top of the wall, for what hangs there.
+ */
+export type RoofPicture = GroundPicture;
+
+/** What a building's walls are made of. Tiles are [column, row] on the sheet `pack`: rows from the
+ * top one down, and in each the left end, the middle and the right end. */
+export interface GameWall {
+  pack: string;
+  tiles: readonly (readonly (readonly [number, number])[])[];
 }
 
 type GroundTile = { x: number; y: number; corners?: string; around?: string };
@@ -86,6 +103,8 @@ export interface GroundSheet extends Omit<PropSheet, "prefabs"> {
   grounds: Readonly<Record<string, GroundPicture>>;
   /** Ground that joins up, by the names plans have for it. */
   joining?: Readonly<Record<string, JoiningGround>>;
+  /** Roofs for buildings, by the names plans have for them. */
+  roofs?: Readonly<Record<string, RoofPicture>>;
 }
 
 /** The largest a sheet can be, in tiles each way: phones show no picture over 4096 pixels, and each
@@ -139,6 +158,8 @@ let packs: ProcessedPack[] = [];
 let prefabs: Readonly<Record<string, Prefab>> = {};
 let grounds: Readonly<Record<string, GroundPicture & { pack: string }>> = {};
 let joining: Readonly<Record<string, TilesetPack>> = {};
+let walls: Readonly<Record<string, GameWall>> = {};
+let roofs: Readonly<Record<string, RoofPicture & { pack: string }>> = {};
 let labels: Readonly<Record<string, string>> = {};
 let groundShelves: Readonly<Record<string, string>> = {};
 /** The records that hold a game's props beside others. */
@@ -160,6 +181,10 @@ export const gameGrounds = (): typeof grounds => grounds;
 /** The sheet each ground that joins up is on. Its set there has the same name. */
 export const gameJoining = (): typeof joining => joining;
 
+/** The walls and the roofs a game has for buildings, by name. */
+export const gameWalls = (): typeof walls => walls;
+export const gameRoofs = (): typeof roofs => roofs;
+
 /** What people call one of the game's props or grounds, when its maker said. */
 export const gameLabel = (name: string): string | undefined =>
   Object.hasOwn(labels, name) ? labels[name] : undefined;
@@ -176,6 +201,19 @@ export const gameFolder = (game: string): string => {
 };
 
 const isWhole = (tiles: readonly GroundTile[]): boolean => tiles.some(({ around }) => around);
+
+/** The nine tiles that a wall of any size is made of. */
+const wallTiles = ({ tiles }: JoiningGround): GameWall["tiles"] => {
+  const at = (around: string): readonly [number, number] => {
+    const { x, y } = tiles.find((tile: GroundTile) => tile.around === around)!;
+    return [x, y];
+  };
+  return [
+    ["00011100", "00011111", "00000111"],
+    ["01111100", "11111111", "11000111"],
+    ["01110000", "11110001", "11000001"],
+  ].map((row) => row.map(at));
+};
 
 /** The way Tiled has it: clockwise from the top, and the corners alone where only they count. */
 const wangSet = (name: string, { tiles }: JoiningGround, columns: number): WangSetDef => ({
@@ -362,6 +400,8 @@ export function readyProps(next?: GameProps): {
   prefabs: Record<string, Prefab>;
   grounds: Record<string, GroundPicture & { pack: string }>;
   joining: Record<string, TilesetPack>;
+  walls: Record<string, GameWall>;
+  roofs: Record<string, RoofPicture & { pack: string }>;
   labels: Record<string, string>;
   groundShelves: Record<string, string>;
 } {
@@ -369,6 +409,8 @@ export function readyProps(next?: GameProps): {
   const prefabs: Record<string, Prefab> = {};
   const grounds: Record<string, GroundPicture & { pack: string }> = {};
   const joining: Record<string, TilesetPack> = {};
+  const walls: Record<string, GameWall> = {};
+  const roofs: Record<string, RoofPicture & { pack: string }> = {};
   const labels: Record<string, string> = {};
   const groundShelves: Record<string, string> = {};
   const call = (name: string, { label }: { label?: string }) => {
@@ -401,7 +443,7 @@ export function readyProps(next?: GameProps): {
     for (const sheet of layer.grounds ?? []) {
       const pack = addSheet(sheet);
       if (sheet.shelf) {
-        for (const name of Object.keys({ ...sheet.grounds, ...sheet.joining })) {
+        for (const name of Object.keys({ ...sheet.grounds, ...sheet.joining, ...sheet.roofs })) {
           groundShelves[name] = sheet.shelf;
         }
       }
@@ -417,10 +459,25 @@ export function readyProps(next?: GameProps): {
         assertJoins(name, ground, sheet);
         joining[name] = pack;
         call(name, ground);
+        if (!ground.builds) continue;
+        if (!isWhole(ground.tiles)) {
+          throw new Error(`${name} can't be the wall of a building: its tiles have no "around".`);
+        }
+        walls[name] = { pack: sheet.packName, tiles: wallTiles(ground) };
+      }
+      for (const [name, roof] of Object.entries(sheet.roofs ?? {})) {
+        const { x, y, w, h } = roof;
+        newGround(name, layer);
+        assertOnSheet(name, { x, y, w, h }, sheet);
+        if (w < 3 || h < 2) {
+          throw new Error(`${name} needs two ends and a middle, and a row above the wall.`);
+        }
+        roofs[name] = { pack: sheet.packName, x, y, w, h };
+        call(name, roof);
       }
     }
   }
-  return { packs, prefabs, grounds, joining, labels, groundShelves };
+  return { packs, prefabs, grounds, joining, walls, roofs, labels, groundShelves };
 }
 
 /** Puts a game's props in, instead of those of the game before. */
@@ -434,5 +491,5 @@ export function setGameProps(next?: GameProps): void {
     Object.assign(all, ready.prefabs);
   }
   current = next;
-  ({ packs, prefabs, grounds, joining, labels, groundShelves } = ready);
+  ({ packs, prefabs, grounds, joining, walls, roofs, labels, groundShelves } = ready);
 }

@@ -2,6 +2,9 @@ import type { BuildingRecord } from "../../packs/building-bands.ts";
 import {
   buildingWindowLayout,
   ROOF_FLAT,
+  ROOF_OWN,
+  STOREFRONT_ROWS,
+  WALL_VICTORIAN,
   validateBuildingRecord,
 } from "../../packs/building-bands.ts";
 import { FRONT_PREFABS, PACK_BRICK_FRONTS, windowHead } from "../../packs/brick-fronts.ts";
@@ -23,7 +26,7 @@ import {
 } from "../../packs/lpc-imported.ts";
 import { PACK_LPCR_BUILDINGS, PACK_LPCR_TERRAIN } from "../../packs/lpc-revised.ts";
 import { LPCR_ROOFING_PACKS } from "../../packs/lpcr-roofing.ts";
-import { gamePropPacks } from "../game-props.ts";
+import { gamePropPacks, gameRoofs, gameWalls } from "../game-props.ts";
 import { ENGINE_PROP_PACKS, facadePrefab, PROPS } from "../../packs/prop-prefabs.ts";
 import type { ProcessedPack } from "../../packs/types.ts";
 import type { Prefab } from "./kits.ts";
@@ -101,7 +104,9 @@ function applyTimberRecord(
 function brickDoor(record: BuildingRecord, door: { prefab: Prefab; col: number }): BrickDoor {
   const { prefab: name, sign } = record.door!;
   // The doors drawn for these fronts already stand a step up.
-  const raised = STEP_DOORS[name] ?? (name in FRONT_PREFABS ? door.prefab : undefined);
+  const isPlain = !record.storefront && isOwnWall(record.floors[0]!.family);
+  const raised =
+    (isPlain ? undefined : STEP_DOORS[name]) ?? (name in FRONT_PREFABS ? door.prefab : undefined);
   const board = sign === undefined ? undefined : PROPS[sign];
   if (sign !== undefined && board?.class !== "wall-mount") {
     throw new Error(`applyBuildingRecord: unknown sign "${sign}"`);
@@ -164,8 +169,15 @@ function resolveWindows(
     storefront: Boolean(record.storefront),
     window: { w: prefab.w, h: prefab.h },
     ...(door ? { door: { col: door.col, w: door.prefab.w } } : {}),
-  }).map((p) => ({ prefab, ...p, ...(head === undefined ? {} : { head }) }));
+  }).map((p) => {
+    const up = p.rowsUp - (record.storefront ? STOREFRONT_ROWS : 0);
+    const { family } = record.floors[Math.floor(up / (WALL_VICTORIAN.rowsPerFloor + 1))]!;
+    return { prefab, ...p, ...(head === undefined || isOwnWall(family) ? {} : { head }) };
+  });
 }
+
+/** Whether it is a wall of the game's own, which takes no cut stone. */
+const isOwnWall = (family: string): boolean => Object.hasOwn(gameWalls(), family);
 
 /** The art sheets a record is drawn from. */
 function buildingPacks(record: BuildingRecord): ProcessedPack[] {
@@ -200,6 +212,11 @@ function buildingPacks(record: BuildingRecord): ProcessedPack[] {
       name && [...ENGINE_PROP_PACKS, ...gamePropPacks()].find((p) => p.pack.name === PROPS[name]?.pack);
     if (pack) packs.push(pack);
   }
+  const own = [
+    ...record.floors.map(({ family }) => (isOwnWall(family) ? gameWalls()[family] : undefined)),
+    record.roofRecipe === ROOF_OWN.id ? gameRoofs()[record.roofFamily] : undefined,
+  ];
+  packs.push(...gamePropPacks().filter(({ pack }) => own.some((art) => art?.pack === pack.name)));
   if (isOfCity(record)) packs.push(PACK_CITY_FRONTS);
   return packs;
 }

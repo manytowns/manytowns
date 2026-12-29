@@ -282,6 +282,11 @@ a.ms-button {
 .ms-shelf button[aria-pressed="true"] {
   border-color: var(--accent);
 }
+.ms-panel details .ms-shelf {
+  position: relative;
+  max-height: 250px;
+  overflow-y: auto;
+}
 .ms-swatches {
   grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
 }

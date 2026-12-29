@@ -8,7 +8,7 @@
 import { buildingIronwork, type Ironwork } from "./balconies.ts";
 import {
   MANSARD_SCAFFOLD,
-  ROOF_RECIPES,
+  recipeOf,
   STOREFRONT_ROWS,
   WALL_VICTORIAN,
   roofBodyRows,
@@ -82,7 +82,7 @@ function brickPart(record: BuildingRecord, row: number): BuildingPart {
     });
     return { row, below: walls, above, solid: walls };
   }
-  const recipe = ROOF_RECIPES.find((r) => r.id === record.roofRecipe);
+  const recipe = recipeOf(record.roofRecipe, record.roofFamily);
   const roofRows = recipe ? roofBodyRows(recipe, width).length : 0;
   const lip = recipe?.rows.some((r) => r.role === "lip") ? 1 : 0;
   const above = block(x, wallTop - roofRows, width, roofRows + lip);

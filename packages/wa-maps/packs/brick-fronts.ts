@@ -130,6 +130,8 @@ export interface FinishArgs {
   /** `raised`: the door's picture stands on a step. */
   door?: { col: number; w: number; raised: boolean };
   windows: readonly FinishWindow[];
+  /** Its ground floor is a wall that takes no stone at its foot. */
+  bareFoot?: boolean;
   /** Rows that get a pale line across the brick. */
   bands?: readonly number[];
   chimney?: { color: "RED" | "DARK" | "SOOT"; col: number; peak: boolean; up: number };
@@ -142,7 +144,7 @@ export function brickFinish(args: FinishArgs): FinishCell[] {
   const out: FinishCell[] = [];
   const atDoor = (col: number) => door !== undefined && col >= door.col && col < door.col + door.w;
 
-  if (!shop) {
+  if (!shop && !args.bareFoot) {
     for (let col = 0; col < width; col++) {
       if (atDoor(col)) continue;
       // The corner stones already lie where the footing goes.

@@ -460,9 +460,13 @@ def _of_quarters(tile: int, quarter: Callable[..., Image.Image]) -> dict[str, Im
     return out
 
 
-def wall_from_rpg_maker(face: Image.Image, tile: int) -> dict[str, Image.Image]:
+def wall_from_rpg_maker(
+    face: Image.Image, tile: int, repeat: str | None = None
+) -> dict[str, Image.Image]:
     """The same for the face of a wall on an A4 sheet, two tiles across and two down. It is as
-    wide and as high as you like: what is at its edges stays there, and its middle repeats."""
+    wide and as high as you like: what is at its edges stays there, and its middle repeats. A
+    line in the lower half of that middle would come again and again on a high wall. With "upper"
+    only the upper half repeats, and with "lower" only the lower."""
     half = tile // 2
     face = face.convert("RGBA")
 
@@ -471,7 +475,14 @@ def wall_from_rpg_maker(face: Image.Image, tile: int) -> dict[str, Image.Image]:
         y = (1 if above else 3) if low else (2 if above else 0)
         return face.crop((x * half, y * half, (x + 1) * half, (y + 1) * half))
 
-    return _of_quarters(tile, quarter)
+    out = _of_quarters(tile, quarter)
+    if repeat:
+        # A tile with more wall above and below has the lower part of the middle in its upper half.
+        keep, over = (half, 0) if repeat == "upper" else (0, half)
+        for around, picture in out.items():
+            if around[1] == around[5] == "1":
+                picture.paste(picture.crop((0, keep, tile, keep + half)), (0, over))
+    return out
 
 
 def from_rpg_maker(block: Image.Image, tile: int) -> dict[str, Image.Image]:

@@ -19,6 +19,7 @@
  * the detail layer, never as standalone rows (the v5 verify-panel blocker).
  */
 
+import { gameLabel, gameRoofs, gameWalls, type GameWall } from "../src/game-props.ts";
 import { FRONT_PREFABS } from "./brick-fronts.ts";
 import {
   TIMBER_ROOF_FAMILIES,
@@ -43,6 +44,8 @@ export interface BandRow {
   role: "cap" | "finial" | "ridge" | "plateau" | "course" | "eave" | "lip";
   left: readonly BandRef[];
   rep?: BandRef;
+  /** Instead of `rep` everywhere: these in turn, from the left. */
+  turns?: readonly BandRef[];
   /** Cells a "cap" row leaves empty at each end. */
   inset?: number;
   center?: BandRef;
@@ -232,6 +235,9 @@ export interface WallFamily {
   /** Sheet row of its cornice, where that is not the wall system's. */
   cornice?: number;
   chimney: "RED" | "DARK" | "SOOT";
+  /** A wall of the game's own, on a sheet of its own. Each floor of it has its own edges all
+   * round, so it takes no corner stones, cornice or string course, and no stone at its foot. */
+  own?: GameWall;
 }
 export interface WallSystem {
   id: string;
@@ -303,6 +309,19 @@ export const WALL_VICTORIAN: WallSystem = {
   corniceMid: [30, 61],
   corniceRight: [31, 61],
 };
+
+/** What the walls of brick and mansard buildings can be: the engine's bricks, and then the walls a
+ * game brings (JoiningGround.builds). */
+export const wallFamilies = (): readonly WallFamily[] => [
+  ...WALL_VICTORIAN.families,
+  ...Object.entries(gameWalls()).map(([id, own]): WallFamily => ({
+    id,
+    name: gameLabel(id) ?? id,
+    rowOffset: 0,
+    chimney: "DARK",
+    own,
+  })),
+];
 
 /**
  * Storefront ground-floor band: pilaster | panel... | mirrored pilaster,
@@ -483,9 +502,24 @@ export const FLAT_ROOF_FAMILIES = [
   { id: "flat-clay", name: "Clay Tiles", piece: "DECK_CLAY" },
 ] as const;
 
+/** A roof the game brings: only its front slope shows, as with a side gable. How many rows it has
+ * depends on its picture, so `recipeOf` fills them in. */
+export const ROOF_OWN: RoofRecipe = {
+  id: "own",
+  name: "Your own roof",
+  pack: "",
+  minWidth: 4,
+  chimney: null,
+  rows: [],
+};
+
 /** The roofs a recipe can have. */
 export const roofFamiliesOf = (recipeId: string): readonly { id: string; name: string }[] =>
-  recipeId === ROOF_FLAT.id ? FLAT_ROOF_FAMILIES : ROOF_FAMILIES;
+  recipeId === ROOF_FLAT.id
+    ? FLAT_ROOF_FAMILIES
+    : recipeId === ROOF_OWN.id
+      ? Object.keys(gameRoofs()).map((id) => ({ id, name: gameLabel(id) ?? id }))
+      : ROOF_FAMILIES;
 
 export const ROOF_RECIPES: readonly RoofRecipe[] = [
   ROOF_PYRAMID_HIP,
@@ -497,6 +531,30 @@ export const ROOF_RECIPES: readonly RoofRecipe[] = [
   ROOF_FLAT_TOP_HIP,
   ROOF_FLAT,
 ];
+
+/** The shapes people can pick: that for a game's own roofs only where it has some. */
+export const roofRecipes = (): readonly RoofRecipe[] =>
+  Object.keys(gameRoofs()).length > 0 ? [...ROOF_RECIPES, ROOF_OWN] : ROOF_RECIPES;
+
+/** The recipe of this name, with the rows of this roof where the roof decides them. */
+export function recipeOf(id: string | undefined, roofFamily: string): RoofRecipe | undefined {
+  if (id !== ROOF_OWN.id) return ROOF_RECIPES.find((recipe) => recipe.id === id);
+  const roof = Object.hasOwn(gameRoofs(), roofFamily) ? gameRoofs()[roofFamily] : undefined;
+  if (!roof) return undefined;
+  const { pack, x, y, w, h } = roof;
+  const middle = Array.from({ length: w - 2 }, (_, i) => x + 1 + i);
+  return {
+    ...ROOF_OWN,
+    pack,
+    rows: Array.from({ length: h }, (_, row): BandRow => ({
+      role: row === h - 1 ? "lip" : "course",
+      left: [[x, y + row]],
+      rep: [x + 1, y + row],
+      turns: middle.map((column): BandRef => [column, y + row]),
+      right: [[x + w - 1, y + row]],
+    })),
+  };
+}
 
 /**
  * The material-set catalog for the building-materials manager:
@@ -696,7 +754,7 @@ export interface BuildingRecord {
 export function minBuildingWidth(kind: BuildingRecord["kind"], roofRecipe?: string): number {
   if (kind === "mansard") return 7;
   if (kind === "timber") return timberRecipe(roofRecipe)?.minWidth ?? 4;
-  const recipe = ROOF_RECIPES.find((r) => r.id === roofRecipe);
+  const recipe = [...ROOF_RECIPES, ROOF_OWN].find((r) => r.id === roofRecipe);
   return recipe?.minWidth ?? 4;
 }
 
@@ -793,8 +851,12 @@ export function validateBuildingRecord(
     const reason = validateTimber(record);
     if (reason) return reason;
   } else if (record.kind === "banded") {
-    const recipe = ROOF_RECIPES.find((r) => r.id === record.roofRecipe);
-    if (!recipe) return `unknown roof recipe "${record.roofRecipe}"`;
+    const recipe = recipeOf(record.roofRecipe, record.roofFamily);
+    if (!recipe) {
+      return record.roofRecipe === ROOF_OWN.id
+        ? `unknown roof family "${record.roofFamily}"`
+        : `unknown roof recipe "${record.roofRecipe}"`;
+    }
     if (recipe.maxWidth != null && record.width > recipe.maxWidth) {
       return `recipe "${recipe.id}" supports width ${recipe.minWidth}-${recipe.maxWidth}`;
     }
@@ -806,7 +868,7 @@ export function validateBuildingRecord(
     return `unknown mansard family "${record.roofFamily}"`;
   }
   if (!record.floors.length) return "at least one floor is required";
-  const walls = record.kind === "timber" ? TIMBER_WALL_FAMILIES : WALL_VICTORIAN.families;
+  const walls = record.kind === "timber" ? TIMBER_WALL_FAMILIES : wallFamilies();
   for (const floor of record.floors) {
     if (!walls.some((f) => f.id === floor.family)) {
       return `unknown wall family "${floor.family}"`;
