@@ -36,8 +36,8 @@ export function drawCard(card: string | null, big = false, press?: () => void): 
     paint(back, "card-back");
     return back;
   }
-  const red = "hd".includes(card[1]!) ? " red" : "";
-  const node = el(press ? "button" : "div", `card${red}`, ...cardFace(card, big));
+  const cls = `card${big ? " large" : ""}${"hd".includes(card[1]!) ? " red" : ""}`;
+  const node = el(press ? "button" : "div", cls, ...cardFace(card, big));
   // Too little of a small card is seen for a picture on it.
   if (big) paint(node, `card-${rankOf(card)}-${suitOf(card)}`, `card-${rankOf(card)}`);
   if (node instanceof HTMLButtonElement) node.type = "button";

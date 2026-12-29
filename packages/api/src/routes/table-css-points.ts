@@ -17,8 +17,6 @@ export const POINTS_CSS = `
   .trick>div{flex:0 1 76px;display:grid;justify-items:center;gap:6px;text-align:center}
   .trick .card,.trick .gap{width:100%;height:auto;aspect-ratio:5/7;padding:0;font-size:22px}
   .trick .gap{border:2px dashed color-mix(in srgb,var(--ink) 22%,transparent);border-radius:5px}
-  .trick .card>span{position:absolute;left:8%;top:8%;text-align:center}
-  .trick .card em{position:absolute;right:9%;bottom:4%;font-size:1.4em}
   .trick .takes{outline:4px solid var(--table-picked);outline-offset:1px}
   .trick small{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .hearts #mine{gap:6px}

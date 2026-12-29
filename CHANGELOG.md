@@ -120,6 +120,8 @@ What changed for people who play or run a game, newest first.
 - On a phone, a game table opens at its top, also after scrolling down to choose computer players. The names of the others
   were out of sight before. "Leave" no longer takes a line of its own there, so the buttons at crown and anchor fit too.
 - Two people who use a skill at the same moment at a table each pay for their own.
+- A game's own picture on a card is no longer half hidden by the rank and the suit. They stand side by side in the corner
+  now, instead of one under the other, and cover only the top 30% of the card at every size.
 
 ## [0.1.14] - 2026-12-28
 
