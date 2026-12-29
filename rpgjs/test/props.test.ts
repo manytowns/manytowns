@@ -3,6 +3,8 @@ import { test } from "node:test";
 import {
   fitsIn,
   homesOf,
+  inHome,
+  nudged,
   pressedProp,
   onTop,
   spotFor,
@@ -14,6 +16,22 @@ test("solid props fill whole squares, others stand a quarter of one apart", () =
   const size = { width: 64, height: 32 };
   assert.deepEqual(spotFor({ x: 100, y: 90 }, size, true), { x: 64, y: 64 });
   assert.deepEqual(spotFor({ x: 100, y: 90 }, size, false), { x: 72, y: 72 });
+});
+
+test("what would start outside a home starts inside it, on its squares", () => {
+  const home = { x: 64, y: 64, width: 96, height: 128 };
+  assert.deepEqual(inHome(home, { x: 150, y: 170, width: 32, height: 48 }, false), {
+    x: 128,
+    y: 144,
+  });
+  assert.deepEqual(inHome(home, { x: 0, y: 300, width: 64, height: 40 }, true), { x: 64, y: 128 });
+  assert.deepEqual(inHome(home, { x: 70, y: 70, width: 200, height: 40 }, true), { x: 64, y: 70 });
+});
+
+test("an arrow moves a solid thing by a square, and others by a quarter of one", () => {
+  const at = { x: 64, y: 70 };
+  assert.deepEqual(nudged(at, { x: 1, y: 0 }, true), { x: 96, y: 70 });
+  assert.deepEqual(nudged(at, { x: 0, y: -1 }, false), { x: 64, y: 62 });
 });
 
 test("a press takes what is in front, and pressed again what is behind it", () => {

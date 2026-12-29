@@ -1,6 +1,6 @@
 /** The NPCs standing in the rooms. Another program of ours moves them (npc-line.ts). */
-import { Direction } from "@rpgjs/common";
-import { FEET, fromMiddle, type Point, toMiddle } from "../world/room";
+import { Animation, Direction } from "@rpgjs/common";
+import { FEET, fromMiddle, type Point } from "../world/room.ts";
 
 export type Facing = "UP" | "RIGHT" | "DOWN" | "LEFT";
 const TURNED = {
@@ -11,6 +11,8 @@ const TURNED = {
 };
 /** The program tells where they are five times a second. They walk there in this time. */
 const STEP_MS = 220;
+/** They walk on this much longer when the next word is late, or their legs would stop at every step. */
+const LATE_MS = 100;
 
 export interface Npc {
   id: string;
@@ -36,6 +38,8 @@ export function castOf(map: any) {
     const way = Math.min(1, (Date.now() - since) / STEP_MS);
     return { x: from.x + (at.x - from.x) * way, y: from.y + (at.y - from.y) * way };
   }
+  const isWalking = ({ from, since, at }: Standing): boolean =>
+    (from.x !== at.x || from.y !== at.y) && Date.now() - since < STEP_MS + LATE_MS;
   const draw = ({ id, name, picture, facing, at }: Standing) =>
     map.createDynamicEvent({
       id,
@@ -78,6 +82,10 @@ export function castOf(map: any) {
         const now = map.getBodyPosition(one.id, "top-left");
         if (now && Math.hypot(now.x - x, now.y - y) > 0.1)
           map.setBodyPosition(one.id, x, y, "top-left");
+        // RPG-JS moves the legs of those it walks itself. We put them where they are, so it wouldn't.
+        const figure = map.getEvent(one.id);
+        const does = isWalking(one) ? Animation.Walk : Animation.Stand;
+        if (figure && figure.animationName() !== does) figure.setGraphicAnimation(does);
       }
     },
   };

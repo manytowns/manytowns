@@ -91,6 +91,7 @@ function service(overrides: Partial<PropAssetAdminService> = {}): PropAssetAdmin
     addPropLicense: async () => ({ ok: true }),
     transitionProp: async () => ({ ok: true }),
     reviewPropSpine: async () => ({ ok: true }),
+    publishNewProps: async () => ({ ok: true, published: 0 }),
     ...overrides,
   };
 }
@@ -642,6 +643,16 @@ describe("world-prop manager routes", () => {
     expect(refreshed.body).toContain(
       '<p class="ok-note" role="status"><b>1</b> prop published. 2 skipped: 1 already published; 1 no longer in the catalog.</p>',
     );
+  });
+
+  it("publishes everything new at once, and says how many", async () => {
+    const publishNewProps = vi.fn(async () => ({ ok: true as const, published: 12 }));
+    const app = await managerApp(service({ publishNewProps }));
+    const answer = await app.inject({ method: "POST", url: "/assets/props/publish-new" });
+    expect(answer.statusCode).toBe(303);
+    expect(publishNewProps).toHaveBeenCalledWith({ actorPlayerId: "staff-player" });
+    const url = answer.headers.location!.replace(/^\/manager/u, "");
+    expect((await app.inject({ method: "GET", url })).body).toContain("<b>12</b> props published.");
   });
 
   it("applies a browser-urlencoded bulk POST to EVERY checked id (repeated-key regression)", async () => {

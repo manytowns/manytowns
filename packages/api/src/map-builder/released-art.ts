@@ -14,6 +14,8 @@ export const ENGINE_SHEETS_FOLDER = "pictures/engine-sheets";
  * because a map goes on showing those it was built with. */
 export const GAME_SHEETS_FOLDER = "pictures/game-sheets";
 export const SETTING_SHEETS_FOLDER = "pictures/setting-sheets";
+/** Where it keeps the list of the props people can place, and their pictures (prop-collection.ts). */
+export const PROP_COLLECTION_FOLDER = "pictures/prop-collection";
 export const sheetsFolderOf = (list: string, version: string): string => `${list}-${version}`;
 
 export type MapStorageConfig = Pick<

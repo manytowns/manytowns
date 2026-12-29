@@ -159,6 +159,11 @@ export async function emptyCharacters(tx: Tx, playerId: string): Promise<string[
   await tx
     .delete(schema.characterAppearance)
     .where(inArray(schema.characterAppearance.characterId, ids));
+  // Whoever is in a tournament stays in its list, so that the others keep their places.
+  await tx
+    .update(schema.tournamentPeople)
+    .set({ name: "Somebody" })
+    .where(eq(schema.tournamentPeople.playerId, playerId));
   // Names are only unique for each player, and the id keeps them so.
   await tx
     .update(schema.characters)

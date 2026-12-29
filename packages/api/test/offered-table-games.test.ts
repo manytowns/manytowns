@@ -12,8 +12,15 @@ const ROOM = "maps/mill.wam";
 const AREA = "game-table";
 
 describe("the list of games", () => {
-  it("is all of them when a game says nothing", () => {
-    expect(gamesOf({})).toEqual(GAMES.map(({ id }) => id));
+  it("is all of them but the ones to ask for when a game says nothing", () => {
+    const games = GAMES.map(({ id }) => id);
+    expect(gamesOf({})).toEqual(games.filter((id) => id !== "roulette" && id !== "slots"));
+  });
+
+  it("has each group in one piece, because its name stands over it once", () => {
+    const groups = GAMES.map(({ group }) => group);
+    const headings = groups.filter((group, i) => group !== groups[i - 1]);
+    expect(headings).toEqual([...new Set(groups)]);
   });
 
   it("is only what a game lists", () => {

@@ -1,5 +1,5 @@
 import { gameBar } from "./bar";
-import { freeOf } from "./framing";
+import { freeOf, rightOf } from "./framing";
 import { isHeldBack, type Offer, offerNow, ownerOf, type Turn } from "./offers";
 import { hasVoice, LOUDNESS_BUTTON } from "./settings";
 import { onScreen } from "./screen";
@@ -208,6 +208,7 @@ export function gameScreen(
       .filter((right) => stage.offsetWidth - right >= LEAST_LEFT_PX);
     stage.style.setProperty("--taken", `${Math.max(0, ...taken)}px`);
     cover();
+    stepAside();
     partSmall();
     bar.arrange();
   }
@@ -264,6 +265,15 @@ export function gameScreen(
       .map(({ bottom }) => bottom + GAP_PX - $("stage").getBoundingClientRect().top);
     if (under.length > 0) lantern.style.top = `${Math.max(...under)}px`;
     clearPrompt();
+  }
+  /** While a home is furnished on a small screen, the small pages would lie over it. */
+  let isFurnishing = false;
+  const isNarrow = matchMedia("(max-width: 800px), (max-height: 500px)");
+  function stepAside() {
+    const isAside = isFurnishing && isNarrow.matches;
+    $("stage").classList.toggle("furnishing", isAside);
+    for (const { box, frame } of sites.values())
+      box.classList.toggle("aside", isAside && frame.offsetHeight <= box.offsetHeight / 2);
   }
   /** A page that grew, such as a picked lock's, would hide what can be done next. */
   function clearPrompt() {
@@ -651,17 +661,23 @@ export function gameScreen(
     /** The part of the game that no page or button lies across. */
     free() {
       const stage = $("stage").getBoundingClientRect();
+      const boxOf = (one: HTMLElement) => {
+        const { x, y, width, height } = one.getBoundingClientRect();
+        return { x: x - stage.x, y: y - stage.y, width, height };
+      };
       const over = [
         $("bar"),
-        ...[...sites.values()].filter(({ box }) => !box.hidden).map(({ frame }) => frame),
+        $("props"),
+        ...[...sites.values()]
+          .filter(({ box }) => !box.hidden && !box.classList.contains("aside"))
+          .map(({ frame }) => frame),
       ];
-      return freeOf(
-        stage,
-        over.map((one) => {
-          const { x, y, width, height } = one.getBoundingClientRect();
-          return { x: x - stage.x, y: y - stage.y, width, height };
-        }),
-      );
+      return rightOf(boxOf($("props")), freeOf(stage, over.map(boxOf)));
+    },
+    /** For as long as somebody furnishes a home. */
+    furnishing(on: boolean) {
+      isFurnishing = on;
+      makeRoom();
     },
     websites: () => [...sites].map(([id, { options }]) => ({ ...options, id })),
 

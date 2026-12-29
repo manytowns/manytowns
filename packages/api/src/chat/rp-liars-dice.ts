@@ -2,11 +2,12 @@
  * In-game table browser module: liar's dice, drawn at the game table (rp-game-table.ts). The
  * server throws the dice and only sends the reader their own, until the cups come up.
  */
-import { drawDie } from "./rp-dice.ts";
+import { money } from "./rp-money.ts";
+import { drawDie, markDie } from "./rp-dice.ts";
 import type { Stakes, TableButton, TableLine, TableMode } from "./rp-game-table.ts";
 import { bidName, countsFor, leastOf, type Bid } from "./rp-liars-dice-rules.ts";
 import { el } from "./rp-screen.ts";
-import { ruleOf, type Rules } from "./rp-table-games.ts";
+import { ruleOf, type Bend, type BendWords, type Rules, whenMoved } from "./rp-table-games.ts";
 
 export interface LiarsSeatView {
   id: string;
@@ -32,7 +33,15 @@ export interface LiarsView {
   step: number;
   seats: LiarsSeatView[];
   /** `owes`: leaving now still counts as losing. */
-  me: { id: string; in: boolean; away: boolean; isPlaying: boolean; owes: boolean } | null;
+  /** `bent`: they threw a die again this round already. */
+  me: {
+    id: string;
+    in: boolean;
+    away: boolean;
+    isPlaying: boolean;
+    owes: boolean;
+    bent: boolean;
+  } | null;
   turn: string | null;
   /** Everybody in the game is away from the screen, so it waits. */
   isPaused: boolean;
@@ -52,6 +61,8 @@ export interface LiarsReader {
   /** The bid the reader is making: how many, and of what. */
   picked: readonly number[];
   mode: TableMode;
+  /** To throw a die again with, or null when they can't. */
+  bend?: Bend | null;
   stakes: Stakes;
   rules: Rules;
 }
@@ -82,7 +93,7 @@ export function bidReady({ bid, dice }: LiarsView, [count, face]: readonly numbe
 }
 
 /** Who pays what now that the game is over; nothing after a game for fun. */
-export function liarsDues(view: LiarsView, { kind, text, each = 0 }: Stakes): string {
+export function liarsDues(view: LiarsView, { kind, text, each = 0, paid }: Stakes): string {
   const { winner, me } = view;
   if (kind === "fun" || !winner) return "";
   const isMine = winner === me?.id;
@@ -93,13 +104,13 @@ export function liarsDues(view: LiarsView, { kind, text, each = 0 }: Stakes): st
   const who = isMe ? "You owe" : isAll ? "Everybody else owes" : `${others[0]?.name ?? ""} owes`;
   const to = isMine ? "you" : nameOf(view, winner);
   if (kind === "own") return `${who} ${to}: ${text}`;
-  return `${who} ${to} ${each} local currency${isAll ? " each" : ""}. Staff can move it after the game.`;
+  return `${who} ${to} ${money(each)}${isAll ? " each" : ""}.${whenMoved(paid)}`;
 }
 
 /** What the reader can do now, and the line above the buttons. */
 export function liarsChoices(
   view: LiarsView,
-  { picked, mode, stakes }: LiarsReader,
+  { picked, mode, bend, stakes }: LiarsReader,
 ): { say: string; buttons: TableButton[] } {
   const { me, step, bid } = view;
   if (!me) {
@@ -138,6 +149,11 @@ export function liarsChoices(
     return { say: "You're out of dice. You can watch who wins.", buttons: [] };
   }
   if (view.turn !== me.id) return { say: "", buttons: [] };
+  if (mode && bend) return changingADie(view, mode, bend);
+  const swap: TableButton[] =
+    !me.bent && (bend?.left ?? 0) > 0
+      ? [{ id: "bend", label: `${bend!.skill} (${bend!.cost})`, mode: { spot: null } }]
+      : [];
   const ready = bidReady(view, picked);
   const lie: TableButton[] = bid
     ? [
@@ -152,7 +168,7 @@ export function liarsChoices(
   if (!ready) {
     return {
       say: "Nobody can bid higher than that. Call it.",
-      buttons: [{ ...lie[0]!, main: true }],
+      buttons: [{ ...lie[0]!, main: true }, ...swap],
     };
   }
   return {
@@ -167,6 +183,31 @@ export function liarsChoices(
         move: { do: "bid", step, ...ready },
       },
       ...lie,
+      ...swap,
+    ],
+  };
+}
+
+/** One of the reader's own dice, thrown again before they bid or call. */
+function changingADie(
+  view: LiarsView,
+  { spot: die }: { spot: number | null },
+  { cost }: BendWords,
+): { say: string; buttons: TableButton[] } {
+  const back: TableButton = { id: "back-out", label: "Back", mode: null };
+  if (die === null) return { say: "Tap one of your dice.", buttons: [back] };
+  const { dice } = seatOf(view, view.me!.id)!;
+  return {
+    say: `Change the ${Array.isArray(dice) ? dice[die] : "die"}. The new throw stays.`,
+    buttons: [
+      {
+        id: "bend-it",
+        label: `Throw it again (${cost})`,
+        main: true,
+        path: "bend",
+        move: { do: "bend", step: view.step, die },
+      },
+      back,
     ],
   };
 }
@@ -252,7 +293,7 @@ export function drawLiars(
   pot.id = "pot";
   const table = el("div", "", pot);
   table.id = "dice";
-  if (isMyBid(view) && reader.mode !== "leave") table.append(drawBidding(view, reader, page));
+  if (isMyBid(view) && !reader.mode) table.append(drawBidding(view, reader, page));
 
   const { say, buttons } = liarsChoices(view, reader);
   const line = el("p", note ? "note" : "", note || say);
@@ -260,7 +301,7 @@ export function drawLiars(
   const foot = el(
     "div",
     "",
-    ...(mine ? [drawMe(view, mine, isWild)] : []),
+    ...(mine ? [drawMe(view, mine, isWild, reader, page)] : []),
     line,
     el(
       "div",
@@ -270,7 +311,9 @@ export function drawLiars(
         node.type = "button";
         node.id = one.id;
         if (one.spoken) node.setAttribute("aria-label", one.spoken);
-        node.addEventListener("click", () => (one.move ? page.press(one) : page.mode(null)));
+        node.addEventListener("click", () =>
+          one.move ? page.press(one) : page.mode(one.mode ?? null),
+        );
         return node;
       }),
     ),
@@ -385,12 +428,35 @@ function drawSeat(view: LiarsView, seat: LiarsSeatView, isWild: boolean): HTMLEl
   );
 }
 
-function drawMe(view: LiarsView, seat: LiarsSeatView, isWild: boolean): HTMLElement {
-  const dice = Array.isArray(seat.dice) ? seat.dice.toSorted((a, b) => a - b) : [];
+function drawMe(
+  view: LiarsView,
+  seat: LiarsSeatView,
+  isWild: boolean,
+  { mode, bend }: LiarsReader,
+  page: LiarsPage,
+): HTMLElement {
+  const lying = Array.isArray(seat.dice) ? seat.dice.map((die, place) => ({ die, place })) : [];
+  const sorted = lying.toSorted((a, b) => a.die - b.die);
+  const dice = sorted.map(({ die }) => die);
   const thrown = `${view.games} ${dice.join("")} ${view.bid ? "" : view.step}`;
   const isNew = view.phase === "bidding" && !view.bid && drawnThrow !== thrown;
   if (isNew) drawnThrow = thrown;
-  const row = el("div", isNew ? "fresh" : "", ...drawRow(view, dice, isWild));
+  const spot = isMyBid(view) && bend && typeof mode === "object" && mode;
+  const row = el(
+    "div",
+    isNew ? "fresh" : "",
+    ...(spot
+      ? sorted.map(({ die, place }) => {
+          const node = markDie(el("button", "die"), die);
+          node.type = "button";
+          node.id = `die-${place}`;
+          node.setAttribute("aria-label", `${die}, change this one`);
+          node.setAttribute("aria-pressed", String(spot.spot === place));
+          node.addEventListener("click", () => page.mode({ spot: place }));
+          return node;
+        })
+      : drawRow(view, dice, isWild)),
+  );
   row.id = "thrown";
   const clock = el("span");
   clock.id = "clock";
@@ -404,6 +470,7 @@ function drawMe(view: LiarsView, seat: LiarsSeatView, isWild: boolean): HTMLElem
       ...(view.phase === "bidding" && seat.bid
         ? [el("span", "", `You bid ${bidName(seat.bid)}`)]
         : []),
+      ...(isMyBid(view) && bend ? [el("span", "", `${bend.left} ${bend.of}`)] : []),
       ...(isMyBid(view) ? [clock] : []),
     ),
     ...(dice.length > 0 ? [row] : []),
@@ -418,7 +485,7 @@ export const liarsClock = (view: LiarsView, seconds: number): void => {
 };
 
 /** The rules in short, with the house rules of this table. */
-export function liarsHow(rules: Rules, stakes: Stakes): string[] {
+export function liarsHow(rules: Rules, stakes: Stakes, bend: BendWords | null = null): string[] {
   const isWild = ruleOf("liars-dice", { rules }, "wild") === true;
   return [
     "Everybody throws their dice under a cup, and only sees their own.",
@@ -426,6 +493,11 @@ export function liarsHow(rules: Rules, stakes: Stakes): string[] {
     "Each bid has to be higher: more dice, or as many of a higher number.",
     ...(isWild ? ["Ones count as every number. A bid on ones only counts ones."] : []),
     'If you don\'t believe a bid, say "Liar!". The cups come up. If there are at least that many, you lose a die. If not, whoever bid loses one.',
+    ...(bend
+      ? [
+          `${bend.skill} throws one of your own dice again on your turn, before you bid or call, once a round. The others see that you did it, but not what came up.`,
+        ]
+      : []),
     "Whoever lost a die starts the next round. The last one with dice wins.",
     "You have a minute for each turn. After that the game calls the last bid for you, until you're back.",
     "Up to five can play. If you come late, you play from the next game.",

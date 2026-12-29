@@ -9,7 +9,7 @@ import { cardName } from "../chat/rp-playing-cards.ts";
 import { PLAIN_SETUP, ruleOf, type Setup } from "../chat/rp-table-games.ts";
 import { isNatural, total } from "../chat/rp-twenty-one-rules.ts";
 import type { HandView, TwentyOneSeatView, TwentyOneView } from "../chat/rp-twenty-one.ts";
-import { COMPUTER_MS, computersFor, isComputer } from "./computers.ts";
+import { COMPUTER_MS, computersFor, houseName, isComputer } from "./computers.ts";
 import { MAX_SEATS, shuffledDeck } from "./draw-poker.ts";
 import {
   calling,
@@ -26,7 +26,6 @@ import { chooseBet, chooseMove } from "./twenty-one-computer.ts";
 
 /** The dealer when nobody at the table deals: the computer, who can always pay. */
 const HOUSE = "computer-dealer";
-const HOUSE_NAME = "The computer";
 export const MOST_BET = 5;
 const MOVED_ON = "The table has moved on. Look again.";
 
@@ -77,7 +76,7 @@ const people = (t: TwentyOneState): Seat[] =>
 
 const dealerSeat = (t: TwentyOneState): Seat | undefined =>
   t.seats.find(({ id }) => id === t.dealer);
-const dealerName = (t: TwentyOneState): string => dealerSeat(t)?.name ?? HOUSE_NAME;
+const dealerName = (t: TwentyOneState): string => dealerSeat(t)?.name ?? houseName(t.setup);
 const dealerChips = (t: TwentyOneState): number => dealerSeat(t)?.chips ?? Infinity;
 /** Everybody who plays against the dealer this round, starting left of the dealer. */
 function playersOf(t: TwentyOneState): Seat[] {
@@ -90,7 +89,11 @@ function playersOf(t: TwentyOneState): Seat[] {
 /** The most each of so many players can bet, so that the dealer can pay them all double. */
 function mostBet(t: TwentyOneState, chips: number, players: number): number {
   const times = rule(t, "natural") || rule(t, "double") ? 2 : 1;
-  return Math.min(MOST_BET, Math.floor(chips / (Math.max(1, players) * times)));
+  return Math.min(
+    t.setup.most ?? MOST_BET,
+    MOST_BET,
+    Math.floor(chips / (Math.max(1, players) * times)),
+  );
 }
 
 /** Chips to start the next round with; a computer player always gets more. */
@@ -257,7 +260,7 @@ function stopIfDone(t: TwentyOneState): void {
 function finishHand(t: TwentyOneState): void {
   const cards = cardsOnTurn(t);
   const { points } = total(cards);
-  const name = seatOnTurn(t)?.name ?? HOUSE_NAME;
+  const name = seatOnTurn(t)?.name ?? houseName(t.setup);
   say(t, name, points > 21 ? `goes over with ${points}.` : `stops at ${points}.`);
   if (t.phase === "dealer") return settle(t);
   const hand = handOnTurn(t);
@@ -303,7 +306,7 @@ function canSplit(t: TwentyOneState): boolean {
 
 function play(t: TwentyOneState, what: unknown): void {
   const seat = seatOnTurn(t);
-  const name = seat?.name ?? HOUSE_NAME;
+  const name = seat?.name ?? houseName(t.setup);
   if (what === "stand") {
     if (t.phase === "dealer" && rule(t, "stop17") && !isDone(t)) {
       throw new TableError("The dealer has to take a card up to 16.");
@@ -397,7 +400,7 @@ function seatOf(t: TwentyOneState, id: string): Seat {
 
 function chipsFor(t: TwentyOneState, spare: number): number {
   if (spare < 1) {
-    throw new TableError("Every local currency in your bag is already in play at a table.");
+    throw new TableError("All you have in your bag is already in play at a table.");
   }
   return Math.min(buyIn(t), spare);
 }
@@ -553,6 +556,16 @@ export const twentyOne: TableGame<TwentyOneState> = {
     const waiting = waitingOn(t);
     const isAuto = waiting.length > 0 && waiting.every(isComputer);
     return { waitingOn: waiting, number: t.step, ...(isAuto ? { ms: COMPUTER_MS } : {}) };
+  },
+
+  ended({ phase, rounds, seats }) {
+    if (phase !== "between" || rounds === 0) return null;
+    const played = seats.filter(({ won }) => won !== null);
+    return {
+      round: rounds,
+      players: played.map(({ id }) => id),
+      winners: played.filter(({ won }) => won! > 0).map(({ id }) => id),
+    };
   },
 
   totals: (t): SeatTotals[] =>

@@ -506,6 +506,17 @@ export function registerPropAssetAdminRoutes(
     },
   );
 
+  app.post(`${PROP_ASSET_ADMIN_BASE_PATH}/publish-new`, async (request, reply) => {
+    const result = await service.publishNewProps({ actorPlayerId: actorPlayerId(request) });
+    if (!result.ok) return listFailureRedirect(reply, {}, "failed");
+    const notice = new URLSearchParams({
+      bulkAction: "publish",
+      bulkUpdated: String(result.published),
+      bulkSkipped: "0",
+    });
+    return noStore(reply).code(303).redirect(`/manager${PROP_ASSET_ADMIN_BASE_PATH}?${notice}`);
+  });
+
   app.post<{
     Params: { id: string };
     Body: PropAssetMetadataBody;

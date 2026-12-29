@@ -9,18 +9,35 @@ import {
   has,
   homesOf,
   isRug,
+  inHome,
   isSolid,
+  nudged,
   onTop,
   pressedProp,
   spotFor,
   standsIn,
 } from "../world/props";
 import type { Placed, PropBook } from "./draw";
+import { outBy } from "./framing";
 import { onMap, onScreen } from "./screen";
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 /** A press this near the one before means the same spot, and asks for what is beneath. */
 const SAME_SPOT_PX = 12;
+/** A finger that goes further than this drags. */
+const DRAG_PX = 10;
+/** As large as a finger needs it, however small the thing is. */
+const FINGER_PX = 48;
+/** What was just moved with the arrows isn't left right at the edge. */
+const EDGE_PX = 12;
+/** The second press of two quick ones was meant for the list, which was there until the first. */
+const TWICE_MS = 400;
+const WAYS: Record<string, Point> = {
+  ArrowLeft: { x: -1, y: 0 },
+  ArrowUp: { x: 0, y: -1 },
+  ArrowDown: { x: 0, y: 1 },
+  ArrowRight: { x: 1, y: 0 },
+};
 
 export interface EditedRoom {
   wam: Wam;
@@ -74,6 +91,17 @@ export function propEditor(game: {
   me(): Point | undefined;
   /** Our own server changed the room. */
   changed(): void;
+  /** Whatever else lies over the map goes, or comes back. */
+  stepAside(on: boolean): void;
+  /** The view goes this far over the map, and in the end back to the player. */
+  look: {
+    by(distance: Point): void;
+    back(): void;
+    /** It is no longer on the player. */
+    isAway(): boolean;
+    /** What no page lies over. */
+    free(): Box;
+  };
 }) {
   const [button, panel, list, ghost, frame] = [
     $("props-open"),
@@ -96,6 +124,7 @@ export function propEditor(game: {
   let held: Held | undefined;
   let picked: string | undefined;
   let pressedAt: Point | undefined;
+  let heldSince = 0;
   let saving = Promise.resolve();
 
   const isOpen = () => !panel.hidden;
@@ -128,16 +157,18 @@ export function propEditor(game: {
       ? isJustPlaced(held)
         ? `Done. ${isTouched ? "Touch" : "Click"} where another one goes.`
         : isTouched
-          ? "Touch where it goes, then press Put it here."
-          : "Click where it goes. Esc puts it away."
+          ? "Drag it, or touch where it goes."
+          : "Click where it goes, or use the arrow keys and Enter. Esc puts it away."
       : one
         ? ""
         : `Pick something to place, or ${press} something ${homes ? "in your home" : "in the room"} to move or remove it.`;
     $("props-problem").textContent = problem;
     put.hidden = !held || isJustPlaced(held);
-    $("props-away").textContent = held && !held.moves ? "Put it away" : "Never mind";
+    $("props-away").textContent =
+      !held || held.moves ? "Never mind" : isJustPlaced(held) ? "Back to the list" : "Put it away";
     $("props-move").hidden = $("props-remove").hidden = !one || !!held;
     $("props-away").hidden = !held && !one;
+    $("props-nudge").hidden = !held;
     // On a phone the list makes way for the room.
     panel.classList.toggle("busy", !!held || !!one);
   }
@@ -150,11 +181,18 @@ export function propEditor(game: {
     const over = game.me() ?? { x: 0, y: 0 };
     const mine: Held = (held = { ...next, at: at ?? over });
     ghost.src = prop.imagePath;
-    // Beside them, so that it is on the screen from the start.
+    heldSince = performance.now();
     void ghost.decode().then(
       () => {
-        if (held !== mine || at) return;
-        mine.at = spotOf(next.prefab, { x: over.x, y: over.y + TILE * 2 });
+        if (held !== mine) return;
+        // Beside them, or in the middle of what they are looking at.
+        if (!at) {
+          mine.at = spotOf(next.prefab, seen() ?? { x: over.x, y: over.y + TILE * 2 });
+          const home = nearest();
+          if (home && !fits(mine))
+            mine.at = inHome(home, { ...mine.at, ...sizeOfGhost() }, isSolid(prop));
+        }
+        if (isTouched) reveal();
       },
       () => {
         if (held !== mine) return;
@@ -163,6 +201,37 @@ export function propEditor(game: {
       },
     );
     show();
+  }
+  function seen(): Point | undefined {
+    if (!game.look.isAway()) return undefined;
+    const { x, y, width, height } = game.look.free();
+    return onMap(x + width / 2, y + height / 2);
+  }
+  /** Brings what they hold out from under the pages, or back onto the screen. */
+  function reveal(): void {
+    const at = held && onScreen(held.at);
+    if (!at) return;
+    const { width, height } = sizeOfGhost();
+    const { x, y } = outBy(
+      {
+        x: at.x - EDGE_PX,
+        y: at.y - EDGE_PX,
+        width: width * at.scale + EDGE_PX * 2,
+        height: height * at.scale + EDGE_PX * 2,
+      },
+      game.look.free(),
+    );
+    if (x || y) game.look.by({ x: x / at.scale, y: y / at.scale });
+  }
+  function nudge(way: Point): void {
+    if (!held || !room) return;
+    const at = nudged(held.at, way, isSolid(propOf(held.prefab)));
+    const { width, height } = sizeOfGhost();
+    const middle = { x: at.x + width / 2, y: at.y + height / 2 };
+    if (!has({ x: 0, y: 0, width: room.width, height: room.height }, middle)) return;
+    held.at = at;
+    show();
+    reveal();
   }
   function letGo(): void {
     held = undefined;
@@ -244,6 +313,7 @@ export function propEditor(game: {
           if (detail) one.blur();
           else put.classList.add("by-key");
           hold({ prefab, name });
+          if (!detail) put.focus();
         };
         return one;
       }),
@@ -306,13 +376,18 @@ export function propEditor(game: {
 
   function close(): void {
     letGo();
+    if (!isOpen()) return;
     panel.hidden = true;
+    drag = undefined;
+    game.stepAside(false);
+    game.look.back();
     button.setAttribute("aria-expanded", "false");
   }
   function open(): void {
     const now = room;
     if (!now) return;
     panel.hidden = false;
+    game.stepAside(true);
     button.setAttribute("aria-expanded", "true");
     show();
     if (choices.length) return;
@@ -334,7 +409,9 @@ export function propEditor(game: {
   $("props-done").onclick = close;
   $("props-away").onclick = letGo;
   undo.onclick = () => save({ do: "undo" });
-  put.onclick = putDown;
+  put.onclick = () => performance.now() - heldSince > TWICE_MS && putDown();
+  for (const one of $("props-nudge").querySelectorAll("button"))
+    one.onclick = () => nudge(WAYS[one.dataset.way!]!);
   $("props-move").onclick = () => {
     const one = standing(picked);
     if (one) hold({ prefab: one.prefab, name: nameOf(one.prefab), moves: one.id }, one);
@@ -350,6 +427,24 @@ export function propEditor(game: {
     if (key === "Escape") letGo();
     if (key === "Delete" && document.activeElement !== search) remove();
   });
+  // Before the figure walks by it.
+  addEventListener(
+    "keydown",
+    (event) => {
+      const { key, ctrlKey, altKey, metaKey } = event;
+      if (!held || !isOpen() || ctrlKey || altKey || metaKey) return;
+      if (document.querySelector("dialog[open]")) return;
+      const on = event.target as Element;
+      if (on.closest?.("input, textarea, select, [contenteditable]")) return;
+      const way = WAYS[key];
+      if (way) nudge(way);
+      else if (key === "Enter" && !on.closest?.("button, a")) putDown();
+      else return;
+      event.preventDefault();
+      event.stopPropagation();
+    },
+    true,
+  );
   // Writing in the search must not walk the figure.
   for (const type of ["keydown", "keyup"] as const) {
     panel.addEventListener(type, (event) => {
@@ -359,9 +454,66 @@ export function propEditor(game: {
   $("rpg").addEventListener("pointermove", ({ pointerType, clientX, clientY }) => {
     if (held && pointerType === "mouse") carry(clientX, clientY);
   });
+
+  /**
+   * A finger, or the mouse while it carries nothing. On what is held it moves that by as much as the
+   * finger goes, which so needn't cover it. Anywhere else it moves the view.
+   */
+  let drag: { id: number; from: Point; last: Point; thing?: Point; isFar: boolean } | undefined;
+  /** The browser tells of a press at the end of some drags too. */
+  let wasDrag = false;
+  /** The middle of what is held, if it is under this finger. */
+  function thingUnder({ x, y }: Point): Point | undefined {
+    if (!held || isJustPlaced(held)) return undefined;
+    const { width, height } = sizeOfGhost();
+    const middle = { x: held.at.x + width / 2, y: held.at.y + height / 2 };
+    const at = onScreen(middle);
+    if (!at) return undefined;
+    const isNear = (far: number, size: number) =>
+      Math.abs(far) <= Math.max(size * at.scale, FINGER_PX) / 2;
+    return isNear(x - at.x, width) && isNear(y - at.y, height) ? middle : undefined;
+  }
+  $("rpg").addEventListener(
+    "pointerdown",
+    ({ pointerId, pointerType, button, clientX, clientY }) => {
+      if (drag) return;
+      wasDrag = false;
+      const isMouse = pointerType === "mouse";
+      if (!isOpen() || button !== 0 || (isMouse && held)) return;
+      const from = { x: clientX, y: clientY };
+      drag = { id: pointerId, from, last: from, thing: thingUnder(from), isFar: false };
+    },
+  );
+  addEventListener("pointermove", ({ pointerId, clientX, clientY }) => {
+    if (drag?.id !== pointerId) return;
+    const { from, last, thing } = drag;
+    drag.isFar ||= Math.hypot(clientX - from.x, clientY - from.y) > DRAG_PX;
+    const scale = onScreen(from)?.scale;
+    if (!drag.isFar || !scale) return;
+    wasDrag = true;
+    drag.last = { x: clientX, y: clientY };
+    if (!thing) game.look.by({ x: (last.x - clientX) / scale, y: (last.y - clientY) / scale });
+    else if (held)
+      hover({
+        x: thing.x + (clientX - from.x) / scale,
+        y: thing.y + (clientY - from.y) / scale,
+      });
+  });
+  for (const type of ["pointerup", "pointercancel"] as const) {
+    addEventListener(type, ({ pointerId }) => {
+      if (drag?.id !== pointerId) return;
+      const { thing, isFar } = drag;
+      drag = undefined;
+      if (thing && isFar) reveal();
+    });
+  }
+
   function carry(x: number, y: number): void {
     const over = onMap(x, y);
-    if (!held || !over) return;
+    if (over) hover(over);
+  }
+  function hover(over: Point): void {
+    if (!held) return;
     const wasPlaced = isJustPlaced(held);
     held.at = spotOf(held.prefab, over);
     if (wasPlaced !== isJustPlaced(held)) show();
@@ -394,6 +546,7 @@ export function propEditor(game: {
   lay();
 
   return {
+    isOpen,
     /** Which places are theirs, as our own server has it now. */
     mayFurnish(now: Box[]): void {
       if (!homes) return;
@@ -428,7 +581,9 @@ export function propEditor(game: {
     press(x: number, y: number, isTouch: boolean): boolean {
       const at = isOpen() && room ? onMap(x, y) : undefined;
       if (!at) return false;
+      if (wasDrag) return true;
       if (held) {
+        if (isTouch && performance.now() - heldSince < TWICE_MS) return true;
         carry(x, y);
         if (!isTouch) putDown();
         else show();

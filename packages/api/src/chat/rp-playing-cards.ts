@@ -1,4 +1,5 @@
 /** Playing cards, for every card game at a table (rp-game-table.ts). */
+import { money } from "./rp-money.ts";
 import type { Stakes } from "./rp-game-table.ts";
 import { el } from "./rp-screen.ts";
 import { drawPicture, named, paint } from "./rp-table-look.ts";
@@ -18,7 +19,7 @@ export const cardName = (card: string): string => `${rankOf(card)} of ${named(su
 
 /** Chips, or the currency they stand for. */
 export const amount = (chips: number, { kind }: Stakes): string =>
-  `${chips} ${kind === "currency" ? "local currency" : chips === 1 ? "chip" : "chips"}`;
+  kind === "currency" ? money(chips) : `${chips} ${chips === 1 ? "chip" : "chips"}`;
 
 /** The rank and the suit stay in the corner of a picture too, so that every deck can be read. */
 function cardFace(card: string, big: boolean): Node[] {
@@ -35,8 +36,8 @@ export function drawCard(card: string | null, big = false, press?: () => void): 
     paint(back, "card-back");
     return back;
   }
-  const red = "hd".includes(card[1]!) ? " red" : "";
-  const node = el(press ? "button" : "div", `card${red}`, ...cardFace(card, big));
+  const cls = `card${big ? " large" : ""}${"hd".includes(card[1]!) ? " red" : ""}`;
+  const node = el(press ? "button" : "div", cls, ...cardFace(card, big));
   // Too little of a small card is seen for a picture on it.
   if (big) paint(node, `card-${rankOf(card)}-${suitOf(card)}`, `card-${rankOf(card)}`);
   if (node instanceof HTMLButtonElement) node.type = "button";

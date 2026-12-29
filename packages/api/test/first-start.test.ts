@@ -4,6 +4,7 @@ import { afterAll, beforeAll, expect, it, vi } from "vitest";
 import { schema } from "@manytowns/db";
 import { REPO_ROOT } from "@manytowns/wa-maps/src/env.ts";
 import { firstStart, type FirstStart } from "../src/first-start/first-start.ts";
+import { unzipFiles } from "../src/map-store/unzip.ts";
 import { STARTER_TOWN_SLUG, starterTownPlan } from "../src/map-templates/starter-town.ts";
 import type { NpcRuntimeIdentityAdmin } from "../src/routes/manager/npc-runtimes.ts";
 import { config, db, startApiHarness, stopApiHarness } from "./support/api-harness.ts";
@@ -32,10 +33,23 @@ const authentik = {
 const pictures = join(REPO_ROOT, "assets/map-sheets");
 const list = readFileSync(join(pictures, "sheets.json"), "utf8");
 /** A map store that has the shared pictures and no release. */
-const fetchImpl = (async (url: URL | string) =>
-  String(url).endsWith("/sheets.json")
+const uploads: unknown[] = [];
+let props: Map<string, Buffer> | undefined;
+const fetchImpl = (async (url: URL | string, init?: RequestInit) => {
+  if (init?.method === "POST") {
+    const form = init.body as FormData;
+    uploads.push(form.get("directory"));
+    const zip = Buffer.from(await (form.get("file") as File).arrayBuffer());
+    props = unzipFiles(zip, 1024 * 1024);
+    return new Response("");
+  }
+  if (props && String(url).endsWith("/version.json")) {
+    return new Response(new Uint8Array(props.get("version.json")!));
+  }
+  return String(url).endsWith("/sheets.json")
     ? new Response(list)
-    : new Response(null, { status: 404 })) as typeof fetch;
+    : new Response(null, { status: 404 });
+}) as typeof fetch;
 
 it("makes the town and somebody in it, and only once", async () => {
   const said: string[] = [];
@@ -60,6 +74,7 @@ it("makes the town and somebody in it, and only once", async () => {
   expect(robin).toMatchObject({ displayName: "Robin", enabled: true });
 
   await firstStart(start);
+  expect(uploads).toEqual(["pictures/prop-collection"]);
   expect(build).toHaveBeenCalledTimes(1);
   expect(createNpcIdentity).toHaveBeenCalledTimes(1);
   expect(await db.select().from(schema.npcRuntimes)).toHaveLength(1);

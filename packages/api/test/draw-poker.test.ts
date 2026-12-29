@@ -9,7 +9,7 @@ import {
   shuffledDeck,
   type PokerState,
 } from "../src/game-tables/draw-poker.ts";
-import { settleUp } from "../src/game-tables/live-tables.ts";
+import { settleUp } from "../src/game-tables/settling.ts";
 import { TableError } from "../src/game-tables/table-game.ts";
 
 const hand = (cards: string): string[] => cards.split(" ");

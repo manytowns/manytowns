@@ -61,7 +61,10 @@ describe("/about", () => {
   it("says which art is made with AI, and where an artist can write", async () => {
     const { body } = await read();
     expect(body).toContain("made with AI tools");
-    expect(body).toContain(`href="mailto:art@manytowns.com"`);
+    // Between the marks that keep Cloudflare from hiding it.
+    expect(body).toMatch(
+      /<!--email_off-->[\s\S]*href="mailto:art@manytowns\.com"[\s\S]*<!--\/email_off-->/u,
+    );
     expect(body).toContain(`href="https://app.mill.example/chat/credits">Credits page<`);
   });
 

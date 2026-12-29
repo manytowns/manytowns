@@ -251,6 +251,9 @@ describe("chat panel opener fragment", () => {
     press();
     expect(openModal).toHaveBeenCalledOnce();
     expect(openModal.mock.calls[0]![0].src).toContain("/chat/game-table");
+    // Whoever closes the table still stands at it, and can go back.
+    await says("Press SPACE or touch here to sit at the game table");
+    seen["map leave game-table"]!({ reason: "move" });
 
     await says("Press SPACE or touch here to smith");
     press();
@@ -266,6 +269,54 @@ describe("chat panel opener fragment", () => {
     await says("Press SPACE or touch here to smith");
     seen["editor leave Forge 2"]!({ reason: "move" });
     await says();
+  });
+
+  it("says who plays at a table to whoever comes to it", async () => {
+    const seen: Record<string, (event?: { reason: string }) => void> = {};
+    const area = {
+      onEnter: (name: string) => ({
+        subscribe: (run: () => void) => (seen[`enter ${name}`] = run),
+      }),
+      onLeave: (name: string) => ({
+        subscribe: (run: () => void) => (seen[`leave ${name}`] = run),
+      }),
+    };
+    const shown: string[] = [];
+    const displayActionMessage = ({ message }: { message: string }) => {
+      shown.push(message);
+      return { remove: async () => void shown.splice(shown.indexOf(message), 1) };
+    };
+    const openCoWebSite = vi.fn(async () => undefined);
+    const fetch = vi.fn(async (_address: string) => ({
+      ok: true,
+      json: async () => ({ says: "watch Ada and Bo at Chess" }),
+    }));
+    new Function("WA", "fetch", script)(
+      {
+        onInit: async () => undefined,
+        nav: { openCoWebSite },
+        player: { userRoomToken: "token" },
+        room: { area },
+        mapEditor: { area },
+        ui: { actionBar: { addButton: vi.fn() }, displayActionMessage, modal: {} },
+      },
+      fetch,
+    );
+    await vi.waitFor(() => expect(openCoWebSite).toHaveBeenCalledOnce());
+    await vi.waitFor(() => expect(seen["enter game-table"]).toBeDefined());
+    seen["enter game-table"]!();
+    await vi.waitFor(() =>
+      expect(shown).toEqual(["Press SPACE or touch here to watch Ada and Bo at Chess"]),
+    );
+    const asked = () => fetch.mock.calls.filter(([url]) => url.includes("/game-table/peek.json"));
+    expect(asked()[0]![0]).toContain("?area=game-table");
+    // Whoever walked on before the answer came isn't offered anything.
+    seen["leave game-table"]!({ reason: "move" });
+    seen["enter game-table"]!();
+    seen["leave game-table"]!({ reason: "move" });
+    await vi.waitFor(() => expect(asked()).toHaveLength(2));
+    await new Promise((done) => setTimeout(done, 20));
+    expect(shown).toEqual([]);
   });
 
   it("opens the table somebody stands at, drawn in the map or in the map editor", async () => {
@@ -303,6 +354,7 @@ describe("chat panel opener fragment", () => {
         src: "http://app.manytowns.localhost/chat/game-table?area=game-table-2",
         allowApi: true,
       }),
+      expect.any(Function),
     );
   });
 

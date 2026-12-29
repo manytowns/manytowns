@@ -99,6 +99,11 @@ In `packages/theme/manytowns/art`, shared under [CC BY-SA 3.0](https://creativec
   by Michele "Buch" Bucelli, CC BY-SA 3.0.
 - The rest was drawn for Manytowns: the satchel by us, the others with ChatGPT.
 
+The tarot cards in `packages/theme/manytowns/tarot` were drawn by Pamela Colman Smith in 1909. The scans are from
+[Wikimedia Commons](<https://commons.wikimedia.org/wiki/Category:Rider-Waite-Smith_tarot_deck_(Geldard)>), which lists
+them as public domain. They are **not** under the license above. Spain may protect them until the end of 2031. The card
+back is ours.
+
 The logo, the icon and the sign-in picture were made for Manytowns with AI tools. They are ours and are **not** shared under that license.
 
 ## The small pictures on the screens

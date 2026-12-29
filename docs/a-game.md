@@ -54,22 +54,92 @@ Give the engine the words, not only the facts: it doesn't know what your things 
 has contests, for example, `contests` in `town.ts` tells the engine who is in one, and `says` is what
 others in the room read over their names. How a contest goes is up to your game.
 
+### Playing at the tables for something of your game's own
+
+The engine keeps the cards and works out who owes what. It never touches a coin or an item itself: it asks your
+game. All of it is pretend, never for real money. In `tables` you can answer:
+
+```ts
+tables: {
+  purse: {
+    name: async () => "Mill pennies",
+    of: async (playerId) => pennies.of(playerId),
+    // After each round. All of it or nothing, and only once for each key.
+    pay: async ({ key, from, to, amount, title }) => pennies.move({ key, from, to, amount, title }),
+    // The most the house can lose now. Leave it out, and games against the house are only for fun.
+    house: async () => pennies.inTheTill(),
+  },
+  // Who won a round, whatever it was for. Hand over an item here, or count wins.
+  over: async (result) => { ... },
+  // The same for a whole tournament.
+  tournament: async (result) => { ... },
+},
+```
+
+- `from` or `to` is `null` when it is the house that pays or is paid.
+- The engine asks again with the same `key` when it couldn't tell whether something worked, for up to three days. Keep the
+  keys, and do nothing the second time.
+- Throw `Refusal` when somebody can't pay. They get up from the table, and the debt stays on its slip for staff.
+- Without `pay`, nothing moves by itself. The slip says who owes what, and staff move it.
+
+Staff set the rules of each table from the table itself: its name, the games, what can be played for, the highest bet, who
+deals for the house and the color. Your game has to do nothing for that, nor for tournaments and for watching.
+
 Towns start at the real time of day. `startHour: "22:00"` has them all start at that hour and stay there,
 until staff pick another hour or the real time on the lights page. What they picked is kept, and a map that names an
 hour of its own keeps that.
 
-### Which games are at the tables
+### A skill that changes a card or a die
 
-People can start any of the engine's games at a table. To offer only some, list them by id in `town.ts`:
+A character of your game may have a skill that swaps a card or throws a die again, for a price. Answer `bend` in
+`tables`, and people who have it get a button for it:
 
 ```ts
-tables: { games: ["mancala", "liars-dice", "farkle"] },
+tables: {
+  bend: {
+    skill: "Quick Fingers", cost: "1 Luck", of: "Luck",
+    // Called out at the table each time, so nobody is cheated in secret.
+    call: "Quick Fingers",
+    // What they have left to pay with. Null for somebody who doesn't have the skill.
+    left: async (playerId) => luck.of(playerId),
+    // Take the price, once for each key. Throw `Refusal` when they can't pay.
+    spend: async (playerId, { key, title }) => ({ left: await luck.take(playerId, key), undo: ... }),
+  },
+},
 ```
 
-The ids are `draw-poker`, `holdem`, `twenty-one`, `farkle`, `liars-dice`, `crown-and-anchor`, `chess`, `checkers`,
-`four-in-a-row` and `mancala`. With a list, games that come with a later version stay off until you add them. A
-game that is being played when you take it off the list can be finished. The server doesn't start with an id it
-doesn't know, or with an empty list.
+One answer is enough for every game that has a use for it:
+
+- **Draw poker**: swaps a card after the draw. **Twenty-one**: swaps a card.
+- **Farkle**: throws one die again after a throw.
+- **Liar's dice**: throws one of their own dice again on their turn, before they bid or call, once a round. The others see
+  that it was done, but not what came up.
+- **Crown and anchor**: throws one of the three dice again before the bets are paid. The table waits up to 15 seconds for
+  it, but only when somebody with chips on the cloth has the skill and something left to pay with. One die for each
+  throw, whoever is first.
+
+### Which games are at the tables
+
+People can start any of the engine's games at a table, except roulette and the slot machines. To choose which, list
+them by id in `town.ts`:
+
+```ts
+tables: { games: ["mancala", "liars-dice", "raffle"] },
+```
+
+The ids are `draw-poker`, `holdem`, `twenty-one`, `hearts-game`, `farkle`, `liars-dice`, `crown-and-anchor`,
+`roulette`, `slots`, `raffle`, `chess`, `checkers`, `four-in-a-row`, `mancala`, `backgammon`, `dominoes`, `darts`, `arm-wrestling`, `werewolf` and `tarot`. With a list, games that come with a later version stay
+off until you add them. A game that is being played when you take it off the list can be finished. The server doesn't
+start with an id it doesn't know, or with an empty list.
+
+Everything at the tables is pretend. Never sell chips, tickets or the currency they stand for, and never let
+anybody turn a win into money or something worth money. With real money on either side it can be gambling by
+law. Also without any money, a game where people can play at roulette or a slot machine is rated for adults in some
+countries, such as Australia, and app stores ask about it. If children play your game, keep
+these two off the list.
+
+The odds are part of the house rules, and everybody reads them before they sit down: how many zeros the wheel
+has, and how much a slot machine pays back in the long run.
 
 ## Characters
 
@@ -357,6 +427,29 @@ hold.remove();
 Until then only that page's own messages show, and Space does nothing else, whatever their `turn` is. It also ends
 when the page closes or the player leaves the room. Nobody else can end it. A player somebody is dragging can still get
 loose.
+
+### Looking around
+
+A script decides what the view shows, and players can look further by themselves:
+
+- `WA.camera.set(x, y, width, height, lock, smooth)` shows that part of the map whole. It glides there, unless
+  `smooth` is `false`. Without a size it goes to the spot at once, unless `smooth` is `true` or a part was shown before.
+- `WA.camera.panBy(dx, dy)` moves the view at once by that many pixels of the map, as near as it is. To keep the map
+  under a finger, divide how far the finger went by how large the map is drawn, and turn the sign around. It stops
+  where the map's edge comes out from under the pages that lie over the game.
+- `WA.camera.followPlayer(smooth)` goes back to the player.
+
+What `panBy` shows stays until one of the other two is called.
+
+While `WA.controls.disablePlayerControls()` holds a player still, the arrow keys and WASD move the view the same way.
+If the view was following the player, it goes back to them when they may walk again. These keys reach the game only when
+no page of yours has the keyboard.
+
+While somebody has Props open on a small screen, the small pages you opened with `WA.ui.website.open` are out of sight
+until they are done. One that is more than half as high as the screen stays, so a page that can't wait can grow.
+
+A page that lies over the whole map needs `:root { color-scheme: dark }` in its styles. Without it, browsers put white
+behind the page and hide the map.
 
 ### People your server sends in
 

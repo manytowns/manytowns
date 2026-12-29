@@ -39,6 +39,7 @@ import {
   type LurkNews,
 } from "../../../packages/api/src/chat/rp-lurk-view";
 import { parseNoise } from "../shared/sounds";
+import { roundCorner } from "../world/corners";
 import { type Doorway, inPixels } from "../world/doors";
 import { type Facing, facingOf } from "../world/facing";
 import { quicken, WALK } from "../world/pace";
@@ -59,6 +60,7 @@ import { OVER_DARK, roomDark } from "./dark";
 import { leading } from "./leading";
 import { lanternButton } from "./lantern";
 import { look } from "./look";
+import { lookingKeys } from "./looking";
 import { roomTracks } from "./tracks";
 import { controller } from "./controller";
 import { LANTERN, PITCH_DARK_VARIABLE } from "../shared/dark";
@@ -77,6 +79,7 @@ import {
   LOOK_MS,
   lookAsUsual,
   lookAt,
+  moveView,
   onMap,
   showBubble,
   showBusy,
@@ -130,6 +133,13 @@ const KEYS = {
   right: ["right", "d"],
   // Shift runs, and there is no dashing here.
   dash: [],
+};
+/** A single key, as a step to that side. */
+const WAYS: Record<string, Point> = {
+  [Direction.Up]: { x: 0, y: -1 },
+  [Direction.Down]: { x: 0, y: 1 },
+  [Direction.Left]: { x: -1, y: 0 },
+  [Direction.Right]: { x: 1, y: 0 },
 };
 /** Anything longer or further than this was no tap. */
 const TAP_MS = 250;
@@ -290,24 +300,24 @@ async function prepare(entrance: Entrance, { moved, remembered }: Told) {
     ...[...allLayers(map.layers)].flatMap(([, { objects }]) => objects ?? []),
   ] as NamedBox[];
   const weather = roomWeather(map, drawn, remembered, named);
+  const isIn = (shut: Box[], column: number, row: number) =>
+    shut.some(
+      ({ x, y, width, height }) =>
+        x < (column + 1) * TILE &&
+        x + width > column * TILE &&
+        y < (row + 1) * TILE &&
+        y + height > row * TILE,
+    );
   return {
     entrance,
     /** What stops people, with these doors shut. */
     gridWith: (shut: Box[]) =>
       grid.map((line, row) =>
-        line.map((solid, column) =>
-          solid ||
-          shut.some(
-            ({ x, y, width, height }) =>
-              x < (column + 1) * TILE &&
-              x + width > column * TILE &&
-              y < (row + 1) * TILE &&
-              y + height > row * TILE,
-          )
-            ? 1
-            : 0,
-        ),
+        line.map((solid, column) => (solid || isIn(shut, column, row) ? 1 : 0)),
       ),
+    /** The same for one square. Off the map nobody can stand. */
+    isSolid: (shut: Box[], column: number, row: number): boolean =>
+      grid[row]?.[column] !== 0 || isIn(shut, column, row),
     wam,
     map,
     mapUrl,
@@ -511,18 +521,26 @@ export async function play(
     leadsTo: () => lead.now(),
     follow: (id) => void (held.byDragger || legs.follow(id)),
     look(at, isSmooth) {
-      engine.setCameraFollow(at ? NOBODY : null, isSmooth && { time: LOOK_MS });
+      isLookingAround = false;
+      engine.setCameraFollow(at ? NOBODY : null, isSmooth ? { time: LOOK_MS } : false);
       const { width, height } = at ?? {};
       if (!at) lookAsUsual();
       else if (!width || !height) lookAt(at, isSmooth, scripts.screen.free);
       else {
         const [x, y] = [at.x - width / 2, at.y - height / 2];
-        showWhole({ x, y, width, height }, scripts.screen.free());
+        showWhole({ x, y, width, height }, scripts.screen.free(), isSmooth);
       }
+    },
+    moveView(by) {
+      isLookingAround = false;
+      lookFurther(by);
     },
     pagesMoved,
     pressToWalk: (on) => (mayPress = on),
-    holdStill: (on) => holdStill({ byScript: on }),
+    holdStill(on) {
+      holdStill({ byScript: on });
+      if (!on) lookBack();
+    },
     noise(value) {
       const asked = parseNoise(value);
       const area = asked && here.named.find(({ name }) => name === asked.area);
@@ -542,6 +560,28 @@ export async function play(
     Object.assign(held, change);
     engine.stopProcessingInput = Object.values(held).some(Boolean);
   }
+  /** They took the view off their own figure. It goes back there once they may walk again, or do. */
+  let isLookingAround = false;
+  const isFollowing = () => engine.cameraFollowTargetId() !== NOBODY;
+  function lookFurther(by: Point): void {
+    if (isFollowing()) engine.setCameraFollow(NOBODY, false);
+    moveView(by, scripts.screen.free());
+  }
+  function lookAroundBy(by: Point): void {
+    if (isFollowing()) isLookingAround = true;
+    lookFurther(by);
+  }
+  function lookBack(): void {
+    if (!isLookingAround) return;
+    isLookingAround = false;
+    engine.setCameraFollow(null, { time: LOOK_MS });
+    lookAsUsual();
+  }
+  lookingKeys(KEYS, {
+    mayLook: () =>
+      isInside && held.byScript && !held.byDoor && !document.querySelector("dialog[open]"),
+    move: lookAroundBy,
+  });
   const places = placing({
     me: () => middle(),
     reached: (at) => {
@@ -778,9 +818,20 @@ export async function play(
     here.light.look();
   };
   // Their own keys and stick come first: they end a walk of the figure's own.
-  const process = engine.processInput.bind(engine);
+  const walk = engine.processInput.bind(engine);
+  /** Our server is sent the step as it was turned, so it walks them the same way as we do. */
+  const process = (input: any) => {
+    const at = isInside && feet();
+    const { direction = input?.input, vector = WAYS[direction] } = Object(input?.input);
+    const turned =
+      at && vector && roundCorner(at, vector, (...square) => here.isSolid(shutDoors, ...square));
+    return walk(turned ? { input: { type: "move", direction, vector: turned } } : input);
+  };
   engine.processInput = (input: unknown) => {
-    if (!engine.stopProcessingInput) legs.stop();
+    if (!engine.stopProcessingInput) {
+      legs.stop();
+      lookBack();
+    }
     return process(input);
   };
   let faces: Facing | undefined;
@@ -820,6 +871,7 @@ export async function play(
     step(way) {
       // A script walks people who may not walk themselves.
       const isHeld = engine.stopProcessingInput;
+      if (!isHeld) lookBack();
       engine.stopProcessingInput = false;
       moveLegs();
       void process(towards(way));
@@ -863,7 +915,17 @@ export async function play(
   if (first.isGuest) forGuest();
   if (first.isVisitor) forVisitor();
   if (!first.directCalls && !first.voicePass) withoutVoice();
-  const editor = propEditor({ me: middle, changed: () => socket.emit("props") });
+  const editor = propEditor({
+    me: middle,
+    changed: () => socket.emit("props"),
+    stepAside: scripts.screen.furnishing,
+    look: {
+      by: lookAroundBy,
+      back: lookBack,
+      isAway: () => isLookingAround,
+      free: scripts.screen.free,
+    },
+  });
   const homes = homesHere({
     feet: () => (isInside ? feet() : undefined),
     screen: scripts.screen,
@@ -1109,7 +1171,7 @@ export async function play(
       })),
     );
     document.body.classList.toggle("fighting", moves.isFight());
-    showStick(!moves.isBoarded(mine));
+    showStick(!moves.isBoarded(mine) && !editor.isOpen());
     const faces = engine.sceneMap.players()[mine]?.direction();
     const door =
       here.exits.find((exit) => standsIn(at, exit) && (!exit.isFront || faces === Direction.Up))
