@@ -388,7 +388,7 @@ you like. To have a picture looked at afresh, delete its file: things then may g
 | `tile`    | May be left out. The same for one thing, from 8 to 256: at 16 on a sheet of 48 it is three times as large.        |
 | `stretch` | May be left out. Which ways it is [dragged to size](#things-that-are-dragged-to-size). `at` is whole tiles then.  |
 | `group`   | May be left out. What the thing is, where there are several [looks or facings](#looks-and-facings) of it.         |
-| `hangs`   | May be left out. `door` or `window`, for a thing that hangs: [buildings can have it](#your-own-sheets) then.      |
+| `hangs`   | May be left out. `door` or `window`, for a thing with `"stands": "wall"`: buildings can have it then.             |
 | `skip`    | `true` leaves one thing out, or the whole sheet when it is at the top.                                            |
 | `grounds` | Pictures of ground, whole tiles each. The map maker has them under Ground, "Picture".                             |
 | `joining` | Ground that joins up at its edges, under Ground, "Your own".                                                      |

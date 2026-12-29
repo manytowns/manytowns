@@ -253,7 +253,11 @@ describe("flat blocks", () => {
       expect(validateBuildingRecord(block(0, 0, over))).toContain(why);
     }
     expect(validateBuildingRecord(brick(0, 0, { wallRows: 3 }))).toContain("only a block");
-    const low = block(0, 0, { wallRows: 2, door: { prefab: "X", col: 0 }, windows: { prefab: "X" } });
+    const low = block(0, 0, {
+      wallRows: 2,
+      door: { prefab: "X", col: 0 },
+      windows: { prefab: "X" },
+    });
     expect(facadeFitError(low, { w: 1, h: 3 })).toContain("the wall is 2");
     expect(facadeFitError(low, undefined, { w: 1, h: 3 })).toContain("the wall is 2");
   });
