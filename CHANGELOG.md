@@ -193,6 +193,8 @@ What changed for people who play or run a game, newest first.
 - The pictures on the page about Manytowns show the new market.
 - A game that has its own `card` colors sees them on the paper slips and tickets at the tables as well. A cloth, or
   `tableShade`, the band behind a player's own cards, that the text can't be read on is made lighter or darker.
+- The page about Manytowns says that art we make with AI tools ourselves is a placeholder, for when no suitable art
+  can be found.
 
 ### Fixed
 
