@@ -451,6 +451,8 @@ const bendOf = (left: number | null): Bend | null => {
 };
 /** The keyboard was on a button of the game, so it comes back to one with the next turn. */
 let held = false;
+/** What #game shows: the start of a game, a table with or without a seat at it, or how it went. */
+let onShow = "";
 /** Local currency in the bag, once asked for, or the line that says why not. */
 let purse: number | string | undefined;
 
@@ -1070,6 +1072,10 @@ function render(): void {
     talk && talk.scrollHeight - talk.scrollTop - talk.clientHeight > 30 ? talk.scrollTop : null;
   const feltTop = document.getElementById("felt")?.scrollTop ?? 0;
   byId("game").replaceChildren(slip ? drawSettled(slip) : table ? drawTable(table) : drawNew());
+  // A phone was scrolled down to pick a game or to take a seat: the table starts at its top.
+  const shows = slip ? "slip" : table ? `${table.id} ${Boolean(table.view.me)}` : "new";
+  if (shows !== onShow) byId("game").scrollTop = 0;
+  onShow = shows;
   // A match is only for those who are in it.
   if (table?.match && !table.match.canSit) document.getElementById("sit")?.remove();
   document.body.dataset.state = "ok";
