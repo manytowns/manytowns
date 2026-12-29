@@ -14,7 +14,7 @@ its own. Read `README.md` for what is where. Some folders have an `AGENTS.md` of
 - **No keys, addresses or names of real people** in the repository. Use `example.com`.
 - **Never change a database migration that has been released.** Add another.
 - **A change that needs a migration, a new setting or maps built again never goes into a revision**, such as 0.2.1.
-  `docs/versions.md` says what goes into which version.
+  `docs/versions.md` says what goes into which version. A fix goes to the branch `fixes`, everything else to `main`.
 - **The server decides.** A browser is asked, never trusted: what is behind a lock, or who may read a
   paper, isn't sent to somebody who may not have it.
 - Words on screen are plain and short. Text can be read on what it is on (4.5 to 1), and everything

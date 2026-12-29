@@ -1,0 +1,7 @@
+{
+  "fixes": {
+    "daysBetween": 1,
+    "longestWaitInDays": 3,
+    "enoughToGo": 3
+  }
+}
