@@ -49,6 +49,8 @@ LICENSES = {
     "CC0-1.0", "CC-BY-3.0", "CC-BY-4.0", "OGA-BY-3.0", "OGA-BY-4.0", "CC-BY-SA-3.0",
     "CC-BY-SA-4.0", "GPL-2.0", "GPL-3.0", "LGPL-3.0", "project-owned",
 }  # fmt: skip
+#: How many pixels one thing can have to a tile. A whole sheet has one of cut.SIZES.
+SMALLEST_TILE, LARGEST_TILE = 8, 256
 ABOUT_FIELDS = {"label", "by", "from", "license", "mayPassOn", "tile", "colors"}
 
 
@@ -314,8 +316,10 @@ def check(sheet: Any, where: str, size: tuple[int, int]) -> None:
             if kind != "joining" and not is_box(one.get("at"), size):
                 fail(f'{name}: "at" is [left, top, width, height] in pixels, on the picture.')
             own = one.get("tile", tile)
-            if own not in cut.SIZES:
-                fail(f'{name}: "tile" is one of {", ".join(map(str, cut.SIZES))}.')
+            if type(own) is not int or not SMALLEST_TILE <= own <= LARGEST_TILE:
+                fail(
+                    f'{name}: its "tile" is a whole number from {SMALLEST_TILE} to {LARGEST_TILE}.'
+                )
             if kind == "roofs":
                 x, _, w, h = one["at"]
                 if w < 3 * own or not own <= h <= MOST_ROOF_ROWS * own:
