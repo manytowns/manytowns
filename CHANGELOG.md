@@ -81,6 +81,10 @@ What changed for people who play or run a game, newest first.
 - **A game can bring several decks of cards**, each with its own faces, back and names for the suits. Whoever starts a game
   of cards picks one, with the plain deck still there. Each deck is a folder in `decks/` in the game's look. A game with
   cards in `table/` has nothing to do and looks as before. See "Decks to pick from" in `packages/theme/README.md`.
+- **Furnishing a home is easier on a phone.** While something is picked, Props is a slim bar at the bottom, and the
+  back wall is in sight. Drag the thing and it moves as far as your thumb, or move it a little with four arrows. Drag
+  the map to look around. The view goes back with "Done", or when you walk. The stick and a game's small pages step aside
+  meanwhile. On a computer, the arrow keys and Enter work too, and the mouse drags the map. A game has to do nothing.
 
 ### Changed
 
@@ -111,6 +115,8 @@ What changed for people who play or run a game, newest first.
 - **Mail addresses can be read on the public pages of a town behind Cloudflare.** People saw "[email protected]" in their
   place, because Cloudflare hides them and the script that shows them again may not run there.
 - Whoever closes a game table can open it again from where they stand.
+- On a phone held sideways, the list of props had no room to show. It stands beside the map now.
+- A prop that is picked near the edge of a home starts inside it, not in red outside.
 - A game table says so when the connection is lost, instead of standing still.
 - The game tables call local currency by the name your game gives it, also in the lines about stakes.
 - Computer players at the tables show as the dim shape of somebody instead of an empty space.

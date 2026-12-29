@@ -445,6 +445,9 @@ While `WA.controls.disablePlayerControls()` holds a player still, the arrow keys
 If the view was following the player, it goes back to them when they may walk again. These keys reach the game only when
 no page of yours has the keyboard.
 
+While somebody has Props open on a small screen, the small pages you opened with `WA.ui.website.open` are out of sight
+until they are done. One that is more than half as high as the screen stays, so a page that can't wait can grow.
+
 A page that lies over the whole map needs `:root { color-scheme: dark }` in its styles. Without it, browsers put white
 behind the page and hide the map.
 

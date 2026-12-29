@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { framed, freeOf, isInside, movedBy } from "../src/client/framing.ts";
+import { framed, freeOf, isInside, movedBy, outBy, rightOf } from "../src/client/framing.ts";
 
 const phone = { width: 390, height: 664 };
 const bar = { x: 20, y: 4, width: 350, height: 50 };
@@ -79,4 +79,23 @@ test("a view that is further out already doesn't jump, and a small map stays put
   const small = { width: 200, height: 200 };
   const middle = framed({ x: 100, y: 100, width: 0, height: 0 }, free, phone, 1, small).middle;
   assert.deepEqual(movedBy(middle, { x: 90, y: -90 }, free, phone, 1, small), middle);
+});
+
+test("a page along the left takes its part of what is free, and one across the screen doesn't", () => {
+  const screen = { x: 0, y: 60, width: 1280, height: 660 };
+  const panel = { x: 8, y: 72, width: 320, height: 640 };
+  assert.deepEqual(rightOf(panel, screen), { x: 328, y: 60, width: 952, height: 660 });
+  assert.deepEqual(rightOf({ x: 0, y: 500, width: 1280, height: 220 }, screen), screen);
+  assert.deepEqual(rightOf({ x: 0, y: 0, width: 0, height: 0 }, screen), screen);
+});
+
+test("what lies under a page comes out from under it, by no more than that", () => {
+  const free = freeOf(phone, [bar, card]);
+  const thing = { width: 48, height: 96 };
+  assert.deepEqual(outBy({ x: 100, y: 200, ...thing }, free), { x: 0, y: 0 });
+  assert.deepEqual(outBy({ x: 100, y: 400, ...thing }, free), { x: 0, y: 40 });
+  assert.deepEqual(outBy({ x: -10, y: 20, ...thing }, free), { x: -10, y: -34 });
+  assert.deepEqual(outBy({ x: 380, y: 200, ...thing }, free), { x: 38, y: 0 });
+  // Too big for it: from its beginning on.
+  assert.deepEqual(outBy({ x: 40, y: 100, width: 900, height: 96 }, free), { x: 40, y: 0 });
 });

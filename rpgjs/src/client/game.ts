@@ -531,10 +531,7 @@ export async function play(
     pressToWalk: (on) => (mayPress = on),
     holdStill(on) {
       holdStill({ byScript: on });
-      if (on || !isLookingAround) return;
-      isLookingAround = false;
-      engine.setCameraFollow(null, { time: LOOK_MS });
-      lookAsUsual();
+      if (!on) lookBack();
     },
     noise(value) {
       const asked = parseNoise(value);
@@ -555,20 +552,27 @@ export async function play(
     Object.assign(held, change);
     engine.stopProcessingInput = Object.values(held).some(Boolean);
   }
-  /** Their keys took the view off their own figure. It goes back there once they may walk again. */
+  /** They took the view off their own figure. It goes back there once they may walk again, or do. */
   let isLookingAround = false;
   const isFollowing = () => engine.cameraFollowTargetId() !== NOBODY;
   function lookFurther(by: Point): void {
     if (isFollowing()) engine.setCameraFollow(NOBODY, false);
     moveView(by, scripts.screen.free());
   }
+  function lookAroundBy(by: Point): void {
+    if (isFollowing()) isLookingAround = true;
+    lookFurther(by);
+  }
+  function lookBack(): void {
+    if (!isLookingAround) return;
+    isLookingAround = false;
+    engine.setCameraFollow(null, { time: LOOK_MS });
+    lookAsUsual();
+  }
   lookingKeys(KEYS, {
     mayLook: () =>
       isInside && held.byScript && !held.byDoor && !document.querySelector("dialog[open]"),
-    move(by) {
-      if (isFollowing()) isLookingAround = true;
-      lookFurther(by);
-    },
+    move: lookAroundBy,
   });
   const places = placing({
     me: () => middle(),
@@ -808,7 +812,10 @@ export async function play(
   // Their own keys and stick come first: they end a walk of the figure's own.
   const process = engine.processInput.bind(engine);
   engine.processInput = (input: unknown) => {
-    if (!engine.stopProcessingInput) legs.stop();
+    if (!engine.stopProcessingInput) {
+      legs.stop();
+      lookBack();
+    }
     return process(input);
   };
   let faces: Facing | undefined;
@@ -848,6 +855,7 @@ export async function play(
     step(way) {
       // A script walks people who may not walk themselves.
       const isHeld = engine.stopProcessingInput;
+      if (!isHeld) lookBack();
       engine.stopProcessingInput = false;
       moveLegs();
       void process(towards(way));
@@ -891,7 +899,17 @@ export async function play(
   if (first.isGuest) forGuest();
   if (first.isVisitor) forVisitor();
   if (!first.directCalls && !first.voicePass) withoutVoice();
-  const editor = propEditor({ me: middle, changed: () => socket.emit("props") });
+  const editor = propEditor({
+    me: middle,
+    changed: () => socket.emit("props"),
+    stepAside: scripts.screen.furnishing,
+    look: {
+      by: lookAroundBy,
+      back: lookBack,
+      isAway: () => isLookingAround,
+      free: scripts.screen.free,
+    },
+  });
   const homes = homesHere({
     feet: () => (isInside ? feet() : undefined),
     screen: scripts.screen,
@@ -1137,7 +1155,7 @@ export async function play(
       })),
     );
     document.body.classList.toggle("fighting", moves.isFight());
-    showStick(!moves.isBoarded(mine));
+    showStick(!moves.isBoarded(mine) && !editor.isOpen());
     const faces = engine.sceneMap.players()[mine]?.direction();
     const door =
       here.exits.find((exit) => standsIn(at, exit) && (!exit.isFront || faces === Direction.Up))
