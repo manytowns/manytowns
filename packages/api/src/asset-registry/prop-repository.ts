@@ -9,6 +9,7 @@ import type {
   PropAssetMutationResult,
   PropAssetServedCatalogStatus,
 } from "../routes/manager/prop-assets.ts";
+import { batchesOf } from "./batches.ts";
 import type { WorldPropManifest, WorldPropManifestItem } from "./prop-manifest.ts";
 import type { WorldPropRegistryPolicyRecord } from "./prop-policy.ts";
 import type { PropPresentationTaxonomy } from "./prop-taxonomy.ts";
@@ -312,12 +313,12 @@ export async function activateWorldPropManifest(
     const missing = manifest.items.filter(
       (item) => !beforeRows.some((row) => row.manifestKey === item.manifestKey),
     );
-    let inserted: AssetRow[] = [];
-    if (missing.length > 0) {
-      inserted = await tx
+    const inserted: AssetRow[] = [];
+    for (const batch of batchesOf(missing)) {
+      const added = await tx
         .insert(schema.assetRegistry)
         .values(
-          missing.map((item) => {
+          batch.map((item) => {
             const presentation = taxonomyItems?.get(item.manifestKey);
             invariant(
               !taxonomyItems || presentation,
@@ -353,9 +354,10 @@ export async function activateWorldPropManifest(
           target: [schema.assetRegistry.assetType, schema.assetRegistry.manifestKey],
         })
         .returning();
-      if (inserted.length > 0) {
+      inserted.push(...added);
+      if (added.length > 0) {
         await tx.insert(schema.assetRegistryAudit).values(
-          inserted.map((row) => ({
+          added.map((row) => ({
             assetId: row.id,
             actorKind: "system" as const,
             action: mode === "baseline" ? "manifest_baseline" : "manifest_discovered",

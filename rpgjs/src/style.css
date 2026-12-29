@@ -471,6 +471,15 @@ button:active:not(:disabled) {
 .covered .corner:not(.covers) iframe {
   pointer-events: none;
 }
+/* Somebody furnishes a home, on a small screen. */
+.furnishing > :is(#prompt, #lantern),
+.furnishing #plaques,
+.corner.aside {
+  visibility: hidden;
+}
+.corner.aside iframe {
+  pointer-events: none;
+}
 #props-open[aria-expanded="true"] {
   background: var(--picked);
   color: var(--on-picked);
@@ -534,9 +543,28 @@ button:active:not(:disabled) {
   color: var(--on-action);
   box-shadow: var(--action-lip);
 }
+#props-nudge {
+  display: flex;
+  gap: 4px;
+}
+#props-nudge button {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  padding: 0;
+  touch-action: manipulation;
+}
+#props-nudge svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 @media (hover: hover) {
-  /* A click on the map does it. */
-  #props-put:not(.by-key) {
+  /* A click on the map does it, and the arrow keys. */
+  #props-put:not(.by-key),
+  #props-nudge {
     display: none;
   }
 }
@@ -847,22 +875,90 @@ button:active:not(:disabled) {
     height: 45%;
     border-radius: 8px 8px 0 0;
   }
-  /* The room and the stick are wanted now, not the list. */
-  #props.busy {
-    top: 72px;
-    bottom: auto;
-    height: auto;
-  }
   #props-now {
     min-height: 0;
-  }
-  #props.busy > :is(#props-find, #props-list, #props-none, a) {
-    display: none;
   }
   .beside #side {
     position: fixed;
     inset: 0;
     z-index: 1;
+  }
+}
+/* On its side it has no room for a list under the map, only beside it. */
+@media (max-height: 500px) {
+  #props:not(.busy) {
+    top: 60px;
+    left: 0;
+    bottom: 0;
+    width: 300px;
+    height: auto;
+    border-radius: 0 8px 0 0;
+  }
+  #props:not(.busy) #props-now {
+    display: none;
+  }
+  #props:not(.busy):has(#props-problem:not(:empty)) #props-now {
+    display: grid;
+  }
+}
+@media (max-width: 800px), (max-height: 500px) {
+  /* The room is wanted now, not the list: two short lines, and what can be done in one row. */
+  #props.busy {
+    top: auto;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    max-width: none;
+    height: auto;
+    border-radius: 8px 8px 0 0;
+    display: grid;
+    grid-template: "name undo done" "says undo done" "actions actions actions" / 1fr;
+    gap: 0 4px;
+    padding-bottom: calc(8px + env(safe-area-inset-bottom));
+  }
+  #props.busy > :is(header, #props-now) {
+    display: contents;
+  }
+  #props.busy h2 {
+    grid-area: name;
+    overflow: hidden;
+    font-size: 16px;
+    line-height: 22px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  #props.busy p {
+    grid-area: says;
+    font-size: 14px;
+    line-height: 20px;
+  }
+  #props.busy:has(#props-problem:not(:empty)) #props-help {
+    display: none;
+  }
+  #props-undo {
+    grid-area: undo;
+  }
+  #props-done {
+    grid-area: done;
+  }
+  #props.busy #props-actions {
+    grid-area: actions;
+    margin-top: 8px;
+  }
+  #props-actions > button {
+    flex: 1;
+    padding: 0 4px;
+  }
+  #props.busy > :is(#props-find, #props-list, #props-none, a) {
+    display: none;
+  }
+}
+@media (max-width: 380px) {
+  #props.busy #props-actions {
+    font-size: 14px;
+  }
+  #props-nudge button {
+    min-width: 40px;
   }
 }
 /* A phone on its side has room between them instead. */

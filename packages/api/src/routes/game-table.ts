@@ -323,6 +323,8 @@ const TABLE_CSS = `  body{display:flex;flex-direction:column}
   .card i,.card em{font-style:normal}
   .seat .card{letter-spacing:-1.5px}
   .card i{display:block;font-size:.94em}
+  .card.large>span{position:absolute;left:8%;top:8%;text-align:center}
+  .card.large em{position:absolute;right:9%;bottom:4%;font-size:1.4em}
   #pot{flex:1;display:grid;place-content:center;justify-items:center;gap:4px;padding:10px 16px;text-align:center}
   #pot strong{font:400 28px/1.1 var(--heading);color:var(--amber-hover)}
   #me{padding:10px 12px 14px;background:color-mix(in srgb,var(--table-shade) 55%,transparent);border-top:1px solid rgba(0,0,0,.4)}
@@ -331,8 +333,6 @@ const TABLE_CSS = `  body{display:flex;flex-direction:column}
   #mine{gap:8px}
   #mine.folded{opacity:.4}
   #mine .card{width:min(84px,calc((100% - 32px)/5));height:auto;aspect-ratio:5/7;padding:0;font-size:clamp(20px,4vw,30px)}
-  #mine .card>span{position:absolute;left:8%;top:9%;text-align:center}
-  #mine .card em{position:absolute;right:9%;bottom:4%;font-size:1.5em}
   #mine .old{opacity:.45}
   #mine button.card:hover{transform:translateY(-4px)}
   #mine .card[aria-pressed=true]{transform:translateY(-12px);outline:3px solid var(--amber)}
@@ -366,7 +366,9 @@ const TABLE_CSS = `  body{display:flex;flex-direction:column}
   .painted{background:center/contain no-repeat}
   .pixels{image-rendering:pixelated}
   .card.painted,.die.painted,#board.painted{background-size:100% 100%}
-  .card.painted>span{padding:1px 3px;border-radius:3px;background:var(--card)}
+  /* On one line, and never lower than 30% of the card: a game draws its faces below that. */
+  .card.painted{container-type:inline-size}
+  .card.painted>span{display:flex;align-items:center;left:4%;top:3%;padding:0 3px;border-radius:3px;background:var(--card);font-size:min(1em,34cqw)}
   .card.painted em{display:none}
   .suit{display:inline-block;width:1em;height:1em;vertical-align:-.1em}
   #board.painted .sq{background:none}
@@ -444,6 +446,11 @@ const TABLE_CSS = `  body{display:flex;flex-direction:column}
   .opts{display:flex;gap:4px}
   .opts label{background:var(--bg);border:1px solid var(--line-2);border-radius:4px;padding:4px 12px;cursor:pointer;color:var(--dim)}
   .opts label:has(:checked){color:var(--amber);border-color:var(--amber)}
+  .opts.decks{flex-wrap:wrap;gap:8px}
+  .decks label{display:grid;justify-items:center;gap:6px;min-width:88px;padding:8px}
+  .sample{display:flex}
+  .sample .card{width:40px;height:56px;padding:0;font-size:14px}
+  .sample .card+.card{margin-left:-14px}
   .end{position:sticky;bottom:0;display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:8px 14px;background:var(--panel);border-top:1px solid var(--line);padding:10px 0 14px}
   .end p{flex:1 1 260px}
   .farkle #others{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);flex-wrap:nowrap}
@@ -496,8 +503,6 @@ const TABLE_CSS = `  body{display:flex;flex-direction:column}
   .big{--w:56px;--g:8px;display:flex;justify-content:center;gap:var(--g);width:100%;max-width:440px}
   #hands .big{--w:68px}
   .big .card{width:min(var(--w),calc((100% - (var(--n) - 1)*var(--g))/var(--n)));height:auto;aspect-ratio:5/7;padding:0;font-size:clamp(17px,calc(var(--w)*.36),28px);touch-action:manipulation}
-  .big .card>span{position:absolute;left:8%;top:8%;text-align:center}
-  .big .card em{position:absolute;right:9%;bottom:4%;font-size:1.4em}
   .big button.card:hover{transform:translateY(-4px)}
   .big .card[aria-pressed=true]{transform:translateY(-8px);outline:4px solid var(--table-picked);outline-offset:1px}
   .sum{color:var(--dim)}
@@ -517,8 +522,6 @@ const TABLE_CSS = `  body{display:flex;flex-direction:column}
   #shared{display:flex;justify-content:center;gap:8px;width:min(400px,100%);margin-bottom:6px}
   #shared>*{flex:0 1 64px;width:auto;height:auto;aspect-ratio:5/7;padding:0;font-size:20px}
   #shared .gap{border:2px dashed color-mix(in srgb,var(--ink) 22%,transparent);border-radius:5px}
-  #shared .card>span{position:absolute;left:8%;top:8%;text-align:center}
-  #shared .card em{position:absolute;right:9%;bottom:4%;font-size:1.4em}
   .holdem #pot{padding:6px 12px;grid-template-columns:minmax(0,1fr)}
   .holdem .face{width:64px;height:60px;background-size:288px 384px;background-position:-112px -14px}
   .holdem #me .who{margin-bottom:8px}

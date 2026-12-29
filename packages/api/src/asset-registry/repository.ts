@@ -16,6 +16,7 @@ import {
   type AvatarAssetTransitionMutation,
   type AvatarPresentationCategory,
 } from "../routes/manager/avatar-assets.ts";
+import { batchesOf } from "./batches.ts";
 import {
   avatarManifestFromCatalog,
   avatarManifestIdentityFromCatalogItem,
@@ -224,12 +225,12 @@ export async function activateAvatarManifest(
     const plan = planAvatarManifestActivation(manifest, before, mode);
     const now = new Date();
 
-    let inserted: AssetRow[] = [];
-    if (plan.toCreate.length > 0) {
-      inserted = await tx
+    const inserted: AssetRow[] = [];
+    for (const batch of batchesOf(plan.toCreate)) {
+      const added = await tx
         .insert(schema.assetRegistry)
         .values(
-          plan.toCreate.map((record) => ({
+          batch.map((record) => ({
             assetType: "avatar_layer" as const,
             manifestKey: record.manifestKey,
             source: "compiler" as const,
@@ -261,7 +262,8 @@ export async function activateAvatarManifest(
           target: [schema.assetRegistry.assetType, schema.assetRegistry.manifestKey],
         })
         .returning();
-      for (const row of inserted) {
+      inserted.push(...added);
+      for (const row of added) {
         await appendAudit(tx, {
           assetId: row.id,
           actorKind: "system",

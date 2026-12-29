@@ -3,6 +3,7 @@
  * side; what goes with the picked one is on the other.
  */
 import { STAKES_TEXT_MAX, type Stakes } from "./rp-game-table.ts";
+import { drawCard } from "./rp-playing-cards.ts";
 import { el } from "./rp-screen.ts";
 import {
   EACH_MAX,
@@ -15,6 +16,7 @@ import {
   type Setup,
   type TableHouse,
 } from "./rp-table-games.ts";
+import { decksToPick, inDeck } from "./rp-table-look.ts";
 
 /** Line drawings, each the inside of a 32 by 32 picture. */
 const ICONS: Record<GameId, string> = {
@@ -65,6 +67,8 @@ export interface Chosen {
   worth: Stakes["kind"];
   /** What was picked for each game, so that looking at another one loses nothing. */
   setups: Partial<Record<GameId, Setup>>;
+  /** The deck for any game with cards; without one, the usual cards. */
+  deck?: string | undefined;
   /** Nobody else is near, so a game starts with a computer player. */
   isAlone?: boolean;
   /** The house has local currency to play against. */
@@ -121,6 +125,7 @@ export function whatToSend(
       ),
       computers: worth === "fun" ? setup.computers : 0,
       each: isPaying ? Number(each) : 0,
+      ...(kind.usesCards && chosen.deck !== undefined ? { deck: chosen.deck } : {}),
     },
   };
 }
@@ -357,6 +362,18 @@ export function drawStart(page: StartPage): HTMLElement {
     return el("label", "", box, el("span", "", label, ...(about ? [el("small", "", about)] : [])));
   });
 
+  const decks = (kind.usesCards ? decksToPick() : []).map(({ id, title }) => {
+    const sample = inDeck(id, () => el("span", "sample", drawCard(null), drawCard("Ks", true)));
+    sample.setAttribute("aria-hidden", "true");
+    return el(
+      "label",
+      "",
+      radio("deck", `deck-${id ?? "usual"}`, chosen.deck === id, () => (chosen.deck = id)),
+      sample,
+      el("span", "", title),
+    );
+  });
+
   const start = el("button", "main", kind.hasNoWinner ? "Sit down" : "Start the game");
   start.type = "button";
   start.id = "start";
@@ -379,6 +396,9 @@ export function drawStart(page: StartPage): HTMLElement {
       el(
         "div",
         "",
+        ...(decks.length > 0
+          ? [el("fieldset", "", el("legend", "", "Cards"), el("div", "opts decks", ...decks))]
+          : []),
         ...(kind.hasNoWinner ? [] : [stakes]),
         ...(kind.mostComputers > 0 ? [computers] : []),
         el("fieldset", "", el("legend", "", "House rules"), ...rules),

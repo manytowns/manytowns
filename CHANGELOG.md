@@ -2,7 +2,7 @@
 
 What changed for people who play or run a game, newest first.
 
-## [Unreleased] (follows 0.1.14)
+## [Unreleased] (follows 0.1.15)
 
 ### Added
 
@@ -99,6 +99,13 @@ What changed for people who play or run a game, newest first.
   `tables` already has to do nothing for it. In liar's dice it changes one of your own dice on your turn, once a round,
   and the others see that you did it but not what came up. In crown and anchor the bets are paid up to 15 seconds later,
   only when somebody who bet can still use it. See "A skill that changes a card or a die" in `docs/a-game.md`.
+- **A game can bring several decks of cards**, each with its own faces, back and names for the suits. Whoever starts a game
+  of cards picks one, with the plain deck still there. Each deck is a folder in `decks/` in the game's look. A game with
+  cards in `table/` has nothing to do and looks as before. See "Decks to pick from" in `packages/theme/README.md`.
+- **Furnishing a home is easier on a phone.** While something is picked, Props is a slim bar at the bottom, and the
+  back wall is in sight. Drag the thing and it moves as far as your thumb, or move it a little with four arrows. Drag
+  the map to look around. The view goes back with "Done", or when you walk. The stick and a game's small pages step aside
+  meanwhile. On a computer, the arrow keys and Enter work too, and the mouse drags the map. A game has to do nothing.
 
 ### Changed
 
@@ -108,6 +115,9 @@ What changed for people who play or run a game, newest first.
 - **To update, build the maps again.** The database changes by itself (migration 0010), the maps don't: open each one on the Maps page and press
   "Build it again". Older maps still work, but don't say who plays at a table, offer a closed table again only to
   whoever steps away first, and keep our amber on banners and "Go to your room".
+- **To update a game with props of its own:** a prop can't have the name of one of the engine's, and there are 153 new ones, such as
+  `PIE`, `BOOK` and `PIZZA`. The build says which name is taken; give yours another. The same goes for a category called
+  `mt-food`.
 - Nothing else has to change. A game without a list of games gets tarot at every table. Without
   `purse.pay`, currency is moved by staff as before.
 - **For a game that keeps its own list of migrations:** 0010 adds `counted` and `moved` to `live_table_seats`, and the
@@ -122,9 +132,6 @@ What changed for people who play or run a game, newest first.
   "Pale boulder with pebbles", and "Fungus or vine A" is "Water lilies pink". The map maker, the list of props and homes
   find them by these words, and the map maker and the list also by the old ones. Maps stay as they are. A name that staff
   gave a prop stays.
-- **For a game with props of its own:** a prop can't have the name of one of the engine's, and there are 153 new ones, such as
-  `PIE`, `BOOK` and `PIZZA`. The build says which name is taken; give yours another. The same goes for a category called
-  `mt-food`.
 - The new props are drafts in the list of props of a town that runs already, until staff publish them, which one
   button does. The map maker has them at once.
 - **The market in the starter town has stalls with cloth roofs and goods on them**, where an empty stall and one on wheels
@@ -143,6 +150,8 @@ What changed for people who play or run a game, newest first.
 - **Mail addresses can be read on the public pages of a town behind Cloudflare.** People saw "[email protected]" in their
   place, because Cloudflare hides them and the script that shows them again may not run there.
 - Whoever closes a game table can open it again from where they stand.
+- On a phone held sideways, the list of props had no room to show. It stands beside the map now.
+- A prop that is picked near the edge of a home starts inside it, not in red outside.
 - A game table says so when the connection is lost, instead of standing still.
 - The game tables call local currency by the name your game gives it, also in the lines about stakes.
 - Computer players at the tables show as the dim shape of somebody instead of an empty space.
@@ -157,6 +166,24 @@ What changed for people who play or run a game, newest first.
 - On a phone, a game table opens at its top, also after scrolling down to choose computer players. The names of the others
   were out of sight before. "Leave" no longer takes a line of its own there, so the buttons at crown and anchor fit too.
 - Two people who use a skill at the same moment at a table each pay for their own.
+- A game's own picture on a card is no longer half hidden by the rank and the suit. They stand side by side in the corner
+  now, instead of one under the other, and cover only the top 30% of the card at every size.
+- **Townsfolk move their legs when they walk.** Whoever comes and goes by a schedule, or walks up for a short scene, slid
+  along standing still for everybody who watched.
+- **Narrow doorways no longer catch people.** Whoever walks at an opening and is held by its corner is eased up to 12
+  pixels to the side and goes through, with the keys, a controller, the stick on a phone or a walk of the figure's own.
+  Shut doors and walls stop people as before.
+
+## [0.1.15] - 2026-12-29
+
+### Changed
+
+- **To update:** a game has to change nothing. The database stays as it is, and no map has to be built again.
+
+### Fixed
+
+- **A game can bring thousands of new props at once.** With more than about 3,000 new ones, the server stopped as it
+  started, with the database error `08P01`. The same goes for a game's own character parts.
 
 ## [0.1.14] - 2026-12-28
 

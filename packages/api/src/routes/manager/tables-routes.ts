@@ -6,6 +6,7 @@ import type { FastifyInstance } from "fastify";
 import { asc, desc, eq, inArray, schema, type Db } from "@manytowns/db";
 import { gameKind, houseLine } from "../../chat/rp-table-games.ts";
 import { cardName } from "../../chat/rp-playing-cards.ts";
+import { inDeck } from "../../chat/rp-table-look.ts";
 import { debtLine, stakesLine, type Slip } from "../../chat/rp-game-table.ts";
 import type { ApiConfig } from "../../config.ts";
 import type { Round } from "../../game-tables/table-game.ts";
@@ -107,7 +108,7 @@ function renderTable(
   }
   <h3>${chips ? "Every hand" : hasWinner ? "Every game" : "Every reading"}</h3>
   ${table.closedAt || !chips ? "" : '<p class="dim">A hand shows here once it is over.</p>'}
-  ${rounds.map(renderRound).join("")}`;
+  ${inDeck(setup.deck, () => rounds.map(renderRound)).join("")}`;
 }
 
 /** Register only inside the authenticated, origin-checked manager scope. */

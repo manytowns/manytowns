@@ -97,6 +97,24 @@ export function freeOf(screen: { width: number; height: number }, pages: readonl
   return { x: 0, y: top, width, height: bottom - top };
 }
 
+/** What is left of that beside a page that stands along the left. One across it changes nothing here. */
+export function rightOf(page: Box, free: Box): Box {
+  const by = page.x + page.width - free.x;
+  if (page.height < 8 || by <= 0 || by > free.width / 2) return free;
+  return { ...free, x: free.x + by, width: free.width - by };
+}
+
+/** How far the view has to go for all of `area` to be in the free part, both on the screen. */
+export function outBy(area: Box, free: Box): { x: number; y: number } {
+  const along = (start: "x" | "y", size: "width" | "height") => {
+    const before = area[start] - free[start];
+    const after = before + area[size] - free[size];
+    // One too big for it shows its beginning.
+    return before < 0 || area[size] > free[size] ? before : Math.max(0, after);
+  };
+  return { x: along("x", "width"), y: along("y", "height") };
+}
+
 /** Whether all of `area` is in the free part of the screen, give or take a few pixels. */
 export const isInside = (area: Box, free: Box, slack = 4): boolean =>
   area.x >= free.x - slack &&
