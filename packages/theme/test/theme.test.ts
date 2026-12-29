@@ -13,6 +13,7 @@ import { fileURLToPath } from "node:url";
 import { test } from "node:test";
 import { runInNewContext } from "node:vm";
 import { readTheme, type Place, type Theme } from "../src/index.ts";
+import { contrast } from "../src/readable.ts";
 
 const at = (path: string) => fileURLToPath(new URL(`../../../${path}`, import.meta.url));
 const MANYTOWNS = at("packages/theme/manytowns");
@@ -206,17 +207,11 @@ test("a game that only gives the desk a color has no wood on it", () => {
   assert.equal(readTheme(MANYTOWNS, game).letters.isPlainDesk, false);
 });
 
-function light(hex: string): number {
-  const [r, g, b] = [1, 3, 5].map((start) => {
-    const part = parseInt(hex.slice(start, start + 2), 16) / 255;
-    return part <= 0.04045 ? part / 12.92 : ((part + 0.055) / 1.055) ** 2.4;
-  });
-  return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!;
-}
-function contrast(one: string, other: string): number {
-  const [low, high] = [light(one), light(other)].sort((a, b) => a - b);
-  return (high! + 0.05) / (low! + 0.05);
-}
+test("a game that only gives the tarot backs a color doesn't get our picture on them", () => {
+  const back = (theme: unknown) => readTheme(MANYTOWNS, pack(theme)).tarot.back;
+  assert.ok(back({ colors: { ink: "#ffffff" } }));
+  assert.equal(back({ screens: { colors: { tarotBack: "#7a2f4d" } } }), undefined);
+});
 
 /** What has to be read on what (4.5 to 1), and the edges that have to be seen (3 to 1). */
 const READ: [string, string[]][] = [

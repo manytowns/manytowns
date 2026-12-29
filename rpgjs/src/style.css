@@ -939,6 +939,8 @@ dialog::backdrop {
 #modal-page {
   flex: 1;
   min-height: 0;
+  overflow: hidden;
+  border-radius: inherit;
 }
 iframe.unreached {
   visibility: hidden;

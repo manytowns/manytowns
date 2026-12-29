@@ -139,7 +139,8 @@ said uses the new names by itself, by computer players too. `lines` puts it in o
 `dawn-out` and `vote-out` need `{name}`. In every line `{wolf}`, `{wolves}`, `{seer}`, `{healer}`, `{villager}` and
 `{village}` stand for what those are called.
 
-The colors of the tables belong to `screens`:
+The colors of the tables belong to `screens`. A cloth, night or band that `ink`, `quiet` or `accent` can't be read on is
+made lighter or darker until they can. So a light look gets light cloths, also where staff choose the color.
 
 | Color                                          | For                                                                        |
 | ---------------------------------------------- | -------------------------------------------------------------------------- |
@@ -216,7 +217,8 @@ The pictures go in `letters/`, a `.png` or `.webp` each. Whatever is missing sta
 ## A tarot deck
 
 At a table one player can read tarot for another. The deck is in `tarot/`: `deck.json`, and a `.png` or `.webp` for
-each card, 7 wide by 12 high, named for the card's id. `card-back` is the back of all of them. Everything is optional.
+each card, 7 wide by 12 high, named for the card's id. `card-back` is the back of all of them. With the color `tarotBack`
+and no `card-back`, the backs are plain in that color. Everything is optional.
 
 To keep our 78 cards and call some of them something else, write `changes`:
 
