@@ -1,0 +1,579 @@
+{
+  "schemaVersion": "game-prop-sheets@1",
+  "sheets": [
+    {
+      "image": "lpc-revised-modern-kitchens/prefabs-authored-modern-kitchens-bright.png",
+      "packName": "props-authored-modern-kitchens-bright",
+      "retone": "lut",
+      "copyright": "LPC Revised - Eliza Wyatt, Lanea Zimmerman et al. (OGA-BY-3.0; CREDITS.txt ships)",
+      "columns": 16,
+      "rows": 2,
+      "prefabs": {
+        "COFFEE_CUP": {
+          "x": 4,
+          "y": 0,
+          "w": 1,
+          "h": 1,
+          "footprintRows": 0,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_MODERN_KITCHENS_BRIGHT_R00C04_005",
+            "sourceSha256": "d67afe170307e8a2e94390b328c261819cf7a4855595b989e6988b5968d85e45",
+            "candidateSha256": "22fe2a970c9adcd8ea1518a1fc1c6035d87f6c86de328771cda44825d18736b5",
+            "selectionSha256": "e96fb6a22bf94fd9aa2ebf8fdcb0298d33173aa7c9ffddbf1815ef3947080d09"
+          }
+        },
+        "COFFEE_MAKER": {
+          "x": 5,
+          "y": 0,
+          "w": 1,
+          "h": 1,
+          "footprintRows": 0,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_MODERN_KITCHENS_BRIGHT_R00C05_006",
+            "sourceSha256": "d67afe170307e8a2e94390b328c261819cf7a4855595b989e6988b5968d85e45",
+            "candidateSha256": "5643e196eea94323a07d980e13d08e4f9a8faf3b0bed0dd948fbcf596b5b6231",
+            "selectionSha256": "6a83867d06f429a6818100bc78b71e9128b9fd7136d8f1f1734b7965c62ac455"
+          }
+        },
+        "FRIDGE_E": {
+          "x": 0,
+          "y": 0,
+          "w": 1,
+          "h": 2,
+          "footprintRows": 1,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_MODERN_KITCHENS_BRIGHT_R00C00_001",
+            "sourceSha256": "d67afe170307e8a2e94390b328c261819cf7a4855595b989e6988b5968d85e45",
+            "candidateSha256": "29071c3b18f8599ae76d145fe1b38ab31f6c6a98562289c83aea3d859b841d4d",
+            "selectionSha256": "38db8cc3dec2ebd50deb539b2f19ea72e85185307d264067442f60fc9ae0fda2"
+          }
+        },
+        "FRIDGE_S": {
+          "x": 1,
+          "y": 0,
+          "w": 1,
+          "h": 2,
+          "footprintRows": 1,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_MODERN_KITCHENS_BRIGHT_R00C01_002",
+            "sourceSha256": "d67afe170307e8a2e94390b328c261819cf7a4855595b989e6988b5968d85e45",
+            "candidateSha256": "b7f49406a03639cdc912a05e2104a6402f46b535dd035bc6c841d1b899a7ae1d",
+            "selectionSha256": "9d1c16e61f81d452d510560d7ba53cc3075c54cc23542b416b68f40f8b5dd27e"
+          }
+        },
+        "FRIDGE_W": {
+          "x": 2,
+          "y": 0,
+          "w": 1,
+          "h": 2,
+          "footprintRows": 1,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_MODERN_KITCHENS_BRIGHT_R00C02_003",
+            "sourceSha256": "d67afe170307e8a2e94390b328c261819cf7a4855595b989e6988b5968d85e45",
+            "candidateSha256": "f8daaf70115d1bc90b76c138908ecff96e3c7238785f14d97c88795b119fcdf4",
+            "selectionSha256": "ca7ab1e4cf138f6d064dac356e5353dc161e95387fb8adda55bfee06ef634764"
+          }
+        },
+        "WHITE_STOVE": {
+          "x": 3,
+          "y": 0,
+          "w": 1,
+          "h": 2,
+          "footprintRows": 1,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_MODERN_KITCHENS_BRIGHT_R00C03_004",
+            "sourceSha256": "d67afe170307e8a2e94390b328c261819cf7a4855595b989e6988b5968d85e45",
+            "candidateSha256": "09a882d786b0233685db07a90150504f7afd1eaffa29e54d4ce097a9af9d4f3f",
+            "selectionSha256": "429150143191f85a7152894f8ef77957f98e905bfb3263eb5d9de38218613900"
+          }
+        }
+      }
+    },
+    {
+      "image": "drawn-modern-kitchens/prefabs-authored-modern-kitchens-drawn.png",
+      "packName": "props-authored-modern-kitchens-drawn",
+      "retone": "lut",
+      "copyright": "Modern Kitchens, drawn for Manytowns",
+      "columns": 16,
+      "rows": 1,
+      "prefabs": {
+        "MICROWAVE": {
+          "x": 0,
+          "y": 0,
+          "w": 1,
+          "h": 1,
+          "footprintRows": 0,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_MODERN_KITCHENS_DRAWN_R00C00_001",
+            "sourceSha256": "4750bb2c1d32eb0f94f0ca89791e81ada7e6d6fcadbf2580889a66b52166c680",
+            "candidateSha256": "c481287ff00b6d574776024c9b64cda871efca11f2766a2589334e6700686891",
+            "selectionSha256": "98745dba2d2591df7365434227ed596af527f7eb2bd71b3879228613ea22feca"
+          }
+        },
+        "TOASTER": {
+          "x": 1,
+          "y": 0,
+          "w": 1,
+          "h": 1,
+          "footprintRows": 0,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_MODERN_KITCHENS_DRAWN_R00C01_002",
+            "sourceSha256": "4750bb2c1d32eb0f94f0ca89791e81ada7e6d6fcadbf2580889a66b52166c680",
+            "candidateSha256": "e0db431bf66037e663f362263757f9b114443e091b9119bc90d0c34025521a18",
+            "selectionSha256": "4401b97fd2e470be073e541fd105342c3eb0be40c7d787d0f3ca60c79bbf821a"
+          }
+        }
+      }
+    },
+    {
+      "image": "lpc-revised-modern-kitchens/prefabs-authored-modern-kitchens-wood.png",
+      "packName": "props-authored-modern-kitchens-wood",
+      "retone": "oklab",
+      "toneRange": [
+        0.181837724948108,
+        0.7596435981022153
+      ],
+      "copyright": "LPC Revised - Eliza Wyatt, Lanea Zimmerman et al. (OGA-BY-3.0; CREDITS.txt ships)",
+      "columns": 16,
+      "rows": 3,
+      "prefabs": {
+        "KITCHEN_ISLAND": {
+          "x": 2,
+          "y": 0,
+          "w": 3,
+          "h": 2,
+          "footprintRows": 1,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_MODERN_KITCHENS_WOOD_R00C07_008",
+            "sourceSha256": "6b08fd5060f4407053170ce3787c1e0b074fa7f3d57d4090a2899c3f1d116139",
+            "candidateSha256": "b0daa7cafc43fa73bebfd28726252fde3aae8e69aa9c29597e23cd335a81aca5",
+            "selectionSha256": "12326d62320870eda989786f4a0aeb82a87a1cf9e1838a6cdc15b6cff909ebbd"
+          }
+        },
+        "MODERN_COUNTER_WITH_DISHES": {
+          "x": 5,
+          "y": 0,
+          "w": 1,
+          "h": 2,
+          "footprintRows": 1,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_MODERN_KITCHENS_WOOD_R00C02_003",
+            "sourceSha256": "6b08fd5060f4407053170ce3787c1e0b074fa7f3d57d4090a2899c3f1d116139",
+            "candidateSha256": "b603a81da6c1a1dc3b0975b6cf48bf7858bb8b3ca1bc6a9ee309b3458b9bffcb",
+            "selectionSha256": "c266f31aef1f671caea6451fa949d5e1757ee18deae4fc07323e1a6e283cb3a6"
+          }
+        },
+        "MODERN_COUNTER_WITH_DOORS": {
+          "x": 6,
+          "y": 0,
+          "w": 1,
+          "h": 2,
+          "footprintRows": 1,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_MODERN_KITCHENS_WOOD_R00C03_004",
+            "sourceSha256": "6b08fd5060f4407053170ce3787c1e0b074fa7f3d57d4090a2899c3f1d116139",
+            "candidateSha256": "e55101def25290bbb1bf61cd671e7a39f82ad720d9faf4fc91bfd3458f8e76a7",
+            "selectionSha256": "f9aab16eb1e03a6c4bbcbb26014aa9bab49b6f086a3695cc88c16c7bede108ec"
+          }
+        },
+        "MODERN_COUNTER_WITH_DRAWERS": {
+          "x": 7,
+          "y": 0,
+          "w": 1,
+          "h": 2,
+          "footprintRows": 1,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_MODERN_KITCHENS_WOOD_R00C04_005",
+            "sourceSha256": "6b08fd5060f4407053170ce3787c1e0b074fa7f3d57d4090a2899c3f1d116139",
+            "candidateSha256": "722f98c87fe01cfd4dd0925332a97bb14f4d11ee688cc71d5f6ac5ca78e46236",
+            "selectionSha256": "57d339e35cd837ca27c6b0fa0354da43e92891becf802693708d82f79a3a8329"
+          }
+        },
+        "MODERN_COUNTER_WITH_POTS": {
+          "x": 8,
+          "y": 0,
+          "w": 1,
+          "h": 2,
+          "footprintRows": 1,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_MODERN_KITCHENS_WOOD_R00C05_006",
+            "sourceSha256": "6b08fd5060f4407053170ce3787c1e0b074fa7f3d57d4090a2899c3f1d116139",
+            "candidateSha256": "0eaffd5260653667fd71ec4ba34980dbf28d6c65e8754c535afd243760e977b8",
+            "selectionSha256": "b8d4d22509e8c4a911cf3c8dda2f12c1f73c50ce061bf11735bf2df0d75a711c"
+          }
+        },
+        "MODERN_COUNTER_WITH_SINK": {
+          "x": 9,
+          "y": 0,
+          "w": 1,
+          "h": 2,
+          "footprintRows": 1,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_MODERN_KITCHENS_WOOD_R00C06_007",
+            "sourceSha256": "6b08fd5060f4407053170ce3787c1e0b074fa7f3d57d4090a2899c3f1d116139",
+            "candidateSha256": "91efd978cf703ad76d4be4b5929bd4e75c5723c20257a46fec6a6d5c3e0fe109",
+            "selectionSha256": "176b8a99a21d94b9a60f341f1c5f923185692f1fc7198c3a43f594e775a25c22"
+          }
+        },
+        "TALL_CABINET_WITH_DISHES": {
+          "x": 0,
+          "y": 0,
+          "w": 1,
+          "h": 3,
+          "footprintRows": 1,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_MODERN_KITCHENS_WOOD_R00C00_001",
+            "sourceSha256": "6b08fd5060f4407053170ce3787c1e0b074fa7f3d57d4090a2899c3f1d116139",
+            "candidateSha256": "4268695f4a601aff61df818856b8fdfb903582c63c7cb8da944eb12b913d950a",
+            "selectionSha256": "4fd722087463bc9bfb25419c491386c478bcba9e5bee8107f7f00ce6ffeb83b4"
+          }
+        },
+        "TALL_PANTRY": {
+          "x": 1,
+          "y": 0,
+          "w": 1,
+          "h": 3,
+          "footprintRows": 1,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_MODERN_KITCHENS_WOOD_R00C01_002",
+            "sourceSha256": "6b08fd5060f4407053170ce3787c1e0b074fa7f3d57d4090a2899c3f1d116139",
+            "candidateSha256": "aad5e2b489def43794004d283ab05bb4be2c5a4e613f4a6e86a617c05af5c9b9",
+            "selectionSha256": "6f0bd9376a0a1e7fbbd27c109949e73d1552e100af525cecea9503b59b4aff7d"
+          }
+        },
+        "WALL_CABINET_WITH_COOKBOOKS": {
+          "x": 10,
+          "y": 0,
+          "w": 1,
+          "h": 1,
+          "footprintRows": 0,
+          "class": "wall-mount",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "wall"
+          ],
+          "placementAnchors": [
+            "structure"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_MODERN_KITCHENS_WOOD_R00C10_009",
+            "sourceSha256": "6b08fd5060f4407053170ce3787c1e0b074fa7f3d57d4090a2899c3f1d116139",
+            "candidateSha256": "bfcad973b0390da46c4d5fa39c75c10331650344c78cb70429c69803943504cc",
+            "selectionSha256": "68cc677cf962658c3e69f1cde535b8d721fc17bcc84a20ef824bc315aa48a8f9"
+          }
+        },
+        "WALL_CABINET_WITH_DISHES": {
+          "x": 11,
+          "y": 0,
+          "w": 1,
+          "h": 1,
+          "footprintRows": 0,
+          "class": "wall-mount",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "wall"
+          ],
+          "placementAnchors": [
+            "structure"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_MODERN_KITCHENS_WOOD_R00C11_010",
+            "sourceSha256": "6b08fd5060f4407053170ce3787c1e0b074fa7f3d57d4090a2899c3f1d116139",
+            "candidateSha256": "6f9cbc9d21c490681fb0461f21033ae50fc2fe20ad1c323d056ba96ea64a636a",
+            "selectionSha256": "63f74649817740f3d4630be7ced559cdb35bfbc92e86f679e75b34a8e75eb32a"
+          }
+        },
+        "WALL_CABINET_WITH_DOORS": {
+          "x": 12,
+          "y": 0,
+          "w": 1,
+          "h": 1,
+          "footprintRows": 0,
+          "class": "wall-mount",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "wall"
+          ],
+          "placementAnchors": [
+            "structure"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_MODERN_KITCHENS_WOOD_R00C12_011",
+            "sourceSha256": "6b08fd5060f4407053170ce3787c1e0b074fa7f3d57d4090a2899c3f1d116139",
+            "candidateSha256": "66af8e6848c656be8ab5ddb1f2d2082982c1cbcb873ea2e21542c4d543041d5e",
+            "selectionSha256": "5c63ffb7b5a83a9c10d2a8596d6167944007f9e280ee919142db4bf432e28584"
+          }
+        },
+        "WALL_CABINET_WITH_POTS": {
+          "x": 13,
+          "y": 0,
+          "w": 1,
+          "h": 1,
+          "footprintRows": 0,
+          "class": "wall-mount",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "wall"
+          ],
+          "placementAnchors": [
+            "structure"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_MODERN_KITCHENS_WOOD_R00C13_012",
+            "sourceSha256": "6b08fd5060f4407053170ce3787c1e0b074fa7f3d57d4090a2899c3f1d116139",
+            "candidateSha256": "fa21e68aeee14a5041785b0840553016af5e2bd7fbbca0de8f57eaceebb678b8",
+            "selectionSha256": "2e57bae423bb5c6d2021ea3cba7223984929482f3774929a06bffcb46923d4b8"
+          }
+        }
+      }
+    }
+  ]
+}

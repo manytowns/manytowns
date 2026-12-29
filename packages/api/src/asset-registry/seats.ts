@@ -28,9 +28,13 @@ const OTHERS: Readonly<Record<string, Faces>> = {
   STOOL_RED_BROWN: "any",
 };
 
+/** Round ones, that people sit on from every side. */
+const ROUND = /^BAR_STOOL_/u;
+
 /** The way somebody looks who sits on this prop of the engine's, or nothing if nobody can. */
 export function facesOf(name: string): Faces | undefined {
   if (Object.hasOwn(OTHERS, name)) return OTHERS[name];
+  if (ROUND.test(name)) return "any";
   const [, chair, sofa] = TURNED.exec(name) ?? [];
   return WAYS[(chair ?? sofa) as keyof typeof WAYS];
 }

@@ -12,7 +12,8 @@ Run from the repository root:
   python3 packages/wa-maps/tools/emit-entity-collection.py [OUT_DIR] [--game GAME [--setting SETTING]]
 
 With --game, the collection also has the props of ``games/GAME/props/manifest.json``, and with
---setting those of the setting it is played in, in ``games/SETTING``.
+--setting those of the setting it is played in, in ``games/SETTING``. --themes adds those of the
+engine's packs that the game turns on, by their folders in ``themes``: ``--themes offices,shops``.
 
 Output (default ``assets/lpc-composed/props/``): ``PropCollection.json`` plus
 ``props/<namespace>/<PREFAB_NAME>.png``.
@@ -44,7 +45,7 @@ COLLECTION_NAME = "World Props"
 SHA256 = re.compile(r"^[0-9a-f]{64}$")
 PREFAB_NAME = re.compile(r"^[A-Z0-9]+(?:_[A-Z0-9]+)*$")
 NAMESPACE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
-GAME_ASSETS = re.compile(r"^games/[a-z0-9]+(?:-[a-z0-9]+)*/assets/")
+GAME_ASSETS = re.compile(r"^(?:games|themes)/[a-z0-9]+(?:-[a-z0-9]+)*/assets/")
 PRESENTATION_CATEGORY = re.compile(r"^mt-[a-z0-9]+(?:-[a-z0-9]+)*$")
 
 
@@ -196,11 +197,11 @@ def load_manifest(path: str | os.PathLike[str] = DEFAULT_MANIFEST) -> dict[str, 
     return manifest
 
 
-def with_game(manifest: dict[str, Any], game: str) -> dict[str, Any]:
-    """The props so far and then those in ``games/<game>``."""
+def with_game(manifest: dict[str, Any], game: str, root: str = "games") -> dict[str, Any]:
+    """The props so far and then those in ``games/<game>``, or in ``themes/<pack>``."""
     if not NAMESPACE.fullmatch(game):
         raise ValueError(f"{game!r} cannot be the folder of a game")
-    more = load_manifest(REPO / "games" / game / "props" / "manifest.json")["items"]
+    more = load_manifest(REPO / root / game / "props" / "manifest.json")["items"]
     known = {item["prefabName"] for item in manifest["items"]}
     twice = sorted(item["prefabName"] for item in more if item["prefabName"] in known)
     if twice:
@@ -743,11 +744,14 @@ def main() -> None:
     parser.add_argument("out_dir", nargs="?", type=Path, default=DEFAULT_OUTPUT)
     parser.add_argument("--game", help="also the props of games/GAME")
     parser.add_argument("--setting", help="also the props of the game's setting, in games/SETTING")
+    parser.add_argument("--themes", default="", help="also the props of these packs, with commas")
     args = parser.parse_args(sys.argv[1:])
     if args.setting and not args.game:
         parser.error("--setting needs --game")
     out_dir = args.out_dir
     manifest = load_manifest()
+    for theme in sorted(set(filter(None, args.themes.split(",")))):
+        manifest = with_game(manifest, theme, "themes")
     for folder in filter(None, (args.setting, args.game)):
         props = REPO / "games" / folder / "props"
         # One that brings only ground has no list of props, and a game with a setting may bring none.

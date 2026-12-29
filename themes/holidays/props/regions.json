@@ -1,0 +1,1964 @@
+{
+  "schemaVersion": "authored-prop-regions@1",
+  "categories": [
+    {
+      "id": "mt-holiday",
+      "label": "Holidays & Parties",
+      "description": "A lit tree, garlands, presents, pumpkins, balloons, cakes, bunting and Pride flags."
+    }
+  ],
+  "sources": [
+    {
+      "key": "authored-holidays-bright",
+      "title": "Holidays: from LPC Revised",
+      "path": "themes/holidays/assets/lpc-revised-holidays/bright.png",
+      "keepFrame": true,
+      "promotion": {
+        "folder": "lpc-revised-holidays",
+        "packName": "props-authored-holidays-bright",
+        "retone": "lut",
+        "copyright": "LPC Revised - Eliza Wyatt, Lanea Zimmerman et al. (OGA-BY-3.0; CREDITS.txt ships)"
+      },
+      "prefabs": {
+        "CHRISTMAS_TREE_LIT_A": {
+          "rect": [
+            0,
+            0,
+            96,
+            128
+          ],
+          "class": "prop",
+          "category": "mt-holiday",
+          "tags": [
+            "holidays"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 3,
+            "rows": 1
+          }
+        },
+        "CHRISTMAS_TREE_LIT_B": {
+          "rect": [
+            96,
+            0,
+            96,
+            128
+          ],
+          "class": "prop",
+          "category": "mt-holiday",
+          "tags": [
+            "holidays"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 3,
+            "rows": 1
+          }
+        },
+        "MANTEL_GARLAND_LIT_A": {
+          "rect": [
+            192,
+            0,
+            96,
+            128
+          ],
+          "class": "prop",
+          "category": "mt-holiday",
+          "tags": [
+            "holidays"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none"
+        },
+        "MANTEL_GARLAND_LIT_B": {
+          "rect": [
+            288,
+            0,
+            96,
+            128
+          ],
+          "class": "prop",
+          "category": "mt-holiday",
+          "tags": [
+            "holidays"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none"
+        },
+        "ASEXUAL_PRIDE_FLAG": {
+          "rect": [
+            384,
+            0,
+            64,
+            32
+          ],
+          "class": "wall-mount",
+          "category": "mt-holiday",
+          "tags": [
+            "holidays"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "wall"
+          ],
+          "placementAnchors": [
+            "structure"
+          ],
+          "collision": "none"
+        },
+        "BISEXUAL_PRIDE_FLAG": {
+          "rect": [
+            448,
+            0,
+            64,
+            32
+          ],
+          "class": "wall-mount",
+          "category": "mt-holiday",
+          "tags": [
+            "holidays"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "wall"
+          ],
+          "placementAnchors": [
+            "structure"
+          ],
+          "collision": "none"
+        },
+        "BLACK_GIFT_BAG": {
+          "rect": [
+            0,
+            128,
+            32,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-holiday",
+          "tags": [
+            "holidays"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none"
+        },
+        "BLACK_PRESENT": {
+          "rect": [
+            32,
+            128,
+            32,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-holiday",
+          "tags": [
+            "holidays"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none"
+        },
+        "BLUE_GIFT_BAG": {
+          "rect": [
+            64,
+            128,
+            32,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-holiday",
+          "tags": [
+            "holidays"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none"
+        },
+        "BLUE_PRESENT": {
+          "rect": [
+            96,
+            128,
+            32,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-holiday",
+          "tags": [
+            "holidays"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none"
+        },
+        "GARLAND_LIT_A": {
+          "rect": [
+            128,
+            128,
+            32,
+            32
+          ],
+          "class": "wall-mount",
+          "category": "mt-holiday",
+          "tags": [
+            "holidays"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "wall"
+          ],
+          "placementAnchors": [
+            "structure"
+          ],
+          "collision": "none"
+        },
+        "GARLAND_LIT_B": {
+          "rect": [
+            160,
+            128,
+            32,
+            32
+          ],
+          "class": "wall-mount",
+          "category": "mt-holiday",
+          "tags": [
+            "holidays"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "wall"
+          ],
+          "placementAnchors": [
+            "structure"
+          ],
+          "collision": "none"
+        },
+        "GARLAND_WITH_GOLD_BOW_LIT_A": {
+          "rect": [
+            192,
+            128,
+            32,
+            32
+          ],
+          "class": "wall-mount",
+          "category": "mt-holiday",
+          "tags": [
+            "holidays"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "wall"
+          ],
+          "placementAnchors": [
+            "structure"
+          ],
+          "collision": "none"
+        },
+        "GARLAND_WITH_GOLD_BOW_LIT_B": {
+          "rect": [
+            224,
+            128,
+            32,
+            32
+          ],
+          "class": "wall-mount",
+          "category": "mt-holiday",
+          "tags": [
+            "holidays"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "wall"
+          ],
+          "placementAnchors": [
+            "structure"
+          ],
+          "collision": "none"
+        },
+        "GOLD_BOW": {
+          "rect": [
+            256,
+            128,
+            32,
+            32
+          ],
+          "class": "wall-mount",
+          "category": "mt-holiday",
+          "tags": [
+            "holidays"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "wall"
+          ],
+          "placementAnchors": [
+            "structure"
+          ],
+          "collision": "none"
+        },
+        "GREEN_BOW": {
+          "rect": [
+            288,
+            128,
+            32,
+            32
+          ],
+          "class": "wall-mount",
+          "category": "mt-holiday",
+          "tags": [
+            "holidays"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "wall"
+          ],
+          "placementAnchors": [
+            "structure"
+          ],
+          "collision": "none"
+        },
+        "GREEN_PRESENT": {
+          "rect": [
+            320,
+            128,
+            32,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-holiday",
+          "tags": [
+            "holidays"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none"
+        },
+        "LARGE_GREEN_PRESENT": {
+          "rect": [
+            352,
+            128,
+            32,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-holiday",
+          "tags": [
+            "holidays"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none"
+        },
+        "LARGE_RED_PRESENT": {
+          "rect": [
+            384,
+            128,
+            32,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-holiday",
+          "tags": [
+            "holidays"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none"
+        },
+        "NONBINARY_PRIDE_FLAG": {
+          "rect": [
+            416,
+            128,
+            64,
+            32
+          ],
+          "class": "wall-mount",
+          "category": "mt-holiday",
+          "tags": [
+            "holidays"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "wall"
+          ],
+          "placementAnchors": [
+            "structure"
+          ],
+          "collision": "none"
+        },
+        "PROGRESS_PRIDE_FLAG": {
+          "rect": [
+            0,
+            160,
+            64,
+            32
+          ],
+          "class": "wall-mount",
+          "category": "mt-holiday",
+          "tags": [
+            "holidays"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "wall"
+          ],
+          "placementAnchors": [
+            "structure"
+          ],
+          "collision": "none"
+        },
+        "PURPLE_PRESENT": {
+          "rect": [
+            64,
+            160,
+            32,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-holiday",
+          "tags": [
+            "holidays"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none"
+        },
+        "RAINBOW_FLAG": {
+          "rect": [
+            96,
+            160,
+            64,
+            32
+          ],
+          "class": "wall-mount",
+          "category": "mt-holiday",
+          "tags": [
+            "holidays"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "wall"
+          ],
+          "placementAnchors": [
+            "structure"
+          ],
+          "collision": "none"
+        },
+        "RED_BOW": {
+          "rect": [
+            160,
+            160,
+            32,
+            32
+          ],
+          "class": "wall-mount",
+          "category": "mt-holiday",
+          "tags": [
+            "holidays"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "wall"
+          ],
+          "placementAnchors": [
+            "structure"
+          ],
+          "collision": "none"
+        },
+        "SMALL_GOLD_PRESENT": {
+          "rect": [
+            192,
+            160,
+            32,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-holiday",
+          "tags": [
+            "holidays"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none"
+        },
+        "SMALL_GRAY_PRESENT": {
+          "rect": [
+            224,
+            160,
+            32,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-holiday",
+          "tags": [
+            "holidays"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none"
+        },
+        "STRING_LIGHTS_LIT_A": {
+          "rect": [
+            256,
+            160,
+            64,
+            32
+          ],
+          "class": "wall-mount",
+          "category": "mt-holiday",
+          "tags": [
+            "holidays"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "wall"
+          ],
+          "placementAnchors": [
+            "structure"
+          ],
+          "collision": "none"
+        },
+        "STRING_LIGHTS_LIT_B": {
+          "rect": [
+            320,
+            160,
+            64,
+            32
+          ],
+          "class": "wall-mount",
+          "category": "mt-holiday",
+          "tags": [
+            "holidays"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "wall"
+          ],
+          "placementAnchors": [
+            "structure"
+          ],
+          "collision": "none"
+        },
+        "TRANSGENDER_PRIDE_FLAG": {
+          "rect": [
+            384,
+            160,
+            64,
+            32
+          ],
+          "class": "wall-mount",
+          "category": "mt-holiday",
+          "tags": [
+            "holidays"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "wall"
+          ],
+          "placementAnchors": [
+            "structure"
+          ],
+          "collision": "none"
+        },
+        "WHITE_BOW": {
+          "rect": [
+            448,
+            160,
+            32,
+            32
+          ],
+          "class": "wall-mount",
+          "category": "mt-holiday",
+          "tags": [
+            "holidays"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "wall"
+          ],
+          "placementAnchors": [
+            "structure"
+          ],
+          "collision": "none"
+        },
+        "WHITE_PRESENT": {
+          "rect": [
+            480,
+            160,
+            32,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-holiday",
+          "tags": [
+            "holidays"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none"
+        },
+        "WREATH_LIT_A": {
+          "rect": [
+            0,
+            192,
+            32,
+            32
+          ],
+          "class": "wall-mount",
+          "category": "mt-holiday",
+          "tags": [
+            "holidays"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "wall"
+          ],
+          "placementAnchors": [
+            "structure"
+          ],
+          "collision": "none"
+        },
+        "WREATH_LIT_B": {
+          "rect": [
+            32,
+            192,
+            32,
+            32
+          ],
+          "class": "wall-mount",
+          "category": "mt-holiday",
+          "tags": [
+            "holidays"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "wall"
+          ],
+          "placementAnchors": [
+            "structure"
+          ],
+          "collision": "none"
+        },
+        "YELLOW_PRESENT": {
+          "rect": [
+            64,
+            192,
+            32,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-holiday",
+          "tags": [
+            "holidays"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none"
+        }
+      }
+    },
+    {
+      "key": "authored-holidays-drawn",
+      "title": "Holidays: drawn for Manytowns",
+      "path": "themes/holidays/assets/drawn-holidays/drawn.png",
+      "keepFrame": true,
+      "promotion": {
+        "folder": "drawn-holidays",
+        "packName": "props-authored-holidays-drawn",
+        "retone": "lut",
+        "copyright": "Holidays, drawn for Manytowns"
+      },
+      "prefabs": {
+        "BLUE_AND_WHITE_BALLOONS": {
+          "rect": [
+            0,
+            0,
+            32,
+            64
+          ],
+          "class": "prop",
+          "category": "mt-holiday",
+          "tags": [
+            "holidays"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "exterior",
+            "interior",
+            "residential",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          }
+        },
+        "BRIGHT_BALLOONS": {
+          "rect": [
+            32,
+            0,
+            32,
+            64
+          ],
+          "class": "prop",
+          "category": "mt-holiday",
+          "tags": [
+            "holidays"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "exterior",
+            "interior",
+            "residential",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          }
+        },
+        "HANGING_GHOST": {
+          "rect": [
+            64,
+            0,
+            32,
+            64
+          ],
+          "class": "wall-mount",
+          "category": "mt-holiday",
+          "tags": [
+            "holidays"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "wall"
+          ],
+          "placementAnchors": [
+            "structure"
+          ],
+          "collision": "none"
+        },
+        "PURPLE_AND_ORANGE_BALLOONS": {
+          "rect": [
+            96,
+            0,
+            32,
+            64
+          ],
+          "class": "prop",
+          "category": "mt-holiday",
+          "tags": [
+            "holidays"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "exterior",
+            "interior",
+            "residential",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          }
+        },
+        "RED_AND_WHITE_BALLOONS": {
+          "rect": [
+            128,
+            0,
+            32,
+            64
+          ],
+          "class": "prop",
+          "category": "mt-holiday",
+          "tags": [
+            "holidays"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "exterior",
+            "interior",
+            "residential",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          }
+        },
+        "SNOWMAN": {
+          "rect": [
+            160,
+            0,
+            32,
+            64
+          ],
+          "class": "prop",
+          "category": "mt-holiday",
+          "tags": [
+            "holidays"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "exterior",
+            "interior",
+            "residential",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          }
+        },
+        "BAT_GARLAND": {
+          "rect": [
+            192,
+            0,
+            64,
+            32
+          ],
+          "class": "wall-mount",
+          "category": "mt-holiday",
+          "tags": [
+            "holidays"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "wall"
+          ],
+          "placementAnchors": [
+            "structure"
+          ],
+          "collision": "none"
+        },
+        "BIRTHDAY_CAKE_LIT_A": {
+          "rect": [
+            256,
+            0,
+            32,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-holiday",
+          "tags": [
+            "holidays"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none"
+        },
+        "BIRTHDAY_CAKE_LIT_B": {
+          "rect": [
+            288,
+            0,
+            32,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-holiday",
+          "tags": [
+            "holidays"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none"
+        },
+        "BIRTHDAY_CAKE_UNLIT": {
+          "rect": [
+            320,
+            0,
+            32,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-holiday",
+          "tags": [
+            "holidays"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none"
+        },
+        "BOWL_OF_CANDY": {
+          "rect": [
+            352,
+            0,
+            32,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-holiday",
+          "tags": [
+            "holidays"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none"
+        },
+        "BRIGHT_BUNTING": {
+          "rect": [
+            384,
+            0,
+            64,
+            32
+          ],
+          "class": "wall-mount",
+          "category": "mt-holiday",
+          "tags": [
+            "holidays"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "wall"
+          ],
+          "placementAnchors": [
+            "structure"
+          ],
+          "collision": "none"
+        },
+        "CARVED_PUMPKIN_LIT_A": {
+          "rect": [
+            448,
+            0,
+            32,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-holiday",
+          "tags": [
+            "holidays"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "exterior",
+            "interior",
+            "residential",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          }
+        },
+        "CARVED_PUMPKIN_LIT_B": {
+          "rect": [
+            480,
+            0,
+            32,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-holiday",
+          "tags": [
+            "holidays"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "exterior",
+            "interior",
+            "residential",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          }
+        },
+        "CARVED_PUMPKIN_UNLIT": {
+          "rect": [
+            0,
+            64,
+            32,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-holiday",
+          "tags": [
+            "holidays"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "exterior",
+            "interior",
+            "residential",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          }
+        },
+        "GINGERBREAD_HOUSE": {
+          "rect": [
+            32,
+            64,
+            32,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-holiday",
+          "tags": [
+            "holidays"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none"
+        },
+        "GRAVESTONE": {
+          "rect": [
+            64,
+            64,
+            32,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-holiday",
+          "tags": [
+            "holidays"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "exterior",
+            "interior",
+            "residential",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          }
+        },
+        "GREEN_STOCKING": {
+          "rect": [
+            96,
+            64,
+            32,
+            32
+          ],
+          "class": "wall-mount",
+          "category": "mt-holiday",
+          "tags": [
+            "holidays"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "wall"
+          ],
+          "placementAnchors": [
+            "structure"
+          ],
+          "collision": "none"
+        },
+        "KINARA_LIT_A": {
+          "rect": [
+            128,
+            64,
+            32,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-holiday",
+          "tags": [
+            "holidays"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none"
+        },
+        "KINARA_LIT_B": {
+          "rect": [
+            160,
+            64,
+            32,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-holiday",
+          "tags": [
+            "holidays"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none"
+        },
+        "KINARA_UNLIT": {
+          "rect": [
+            192,
+            64,
+            32,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-holiday",
+          "tags": [
+            "holidays"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none"
+        },
+        "MENORAH_LIT_A": {
+          "rect": [
+            224,
+            64,
+            32,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-holiday",
+          "tags": [
+            "holidays"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none"
+        },
+        "MENORAH_LIT_B": {
+          "rect": [
+            256,
+            64,
+            32,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-holiday",
+          "tags": [
+            "holidays"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none"
+        },
+        "MENORAH_UNLIT": {
+          "rect": [
+            288,
+            64,
+            32,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-holiday",
+          "tags": [
+            "holidays"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none"
+        },
+        "ORANGE_AND_BLACK_BUNTING": {
+          "rect": [
+            320,
+            64,
+            64,
+            32
+          ],
+          "class": "wall-mount",
+          "category": "mt-holiday",
+          "tags": [
+            "holidays"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "wall"
+          ],
+          "placementAnchors": [
+            "structure"
+          ],
+          "collision": "none"
+        },
+        "PAPER_STREAMERS": {
+          "rect": [
+            384,
+            64,
+            64,
+            32
+          ],
+          "class": "wall-mount",
+          "category": "mt-holiday",
+          "tags": [
+            "holidays"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "wall"
+          ],
+          "placementAnchors": [
+            "structure"
+          ],
+          "collision": "none"
+        },
+        "PARTY_HATS": {
+          "rect": [
+            448,
+            64,
+            32,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-holiday",
+          "tags": [
+            "holidays"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none"
+        },
+        "PUMPKIN": {
+          "rect": [
+            480,
+            64,
+            32,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-holiday",
+          "tags": [
+            "holidays"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "exterior",
+            "interior",
+            "residential",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          }
+        },
+        "PUNCH_BOWL": {
+          "rect": [
+            0,
+            96,
+            32,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-holiday",
+          "tags": [
+            "holidays"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none"
+        },
+        "RED_STOCKING": {
+          "rect": [
+            32,
+            96,
+            32,
+            32
+          ],
+          "class": "wall-mount",
+          "category": "mt-holiday",
+          "tags": [
+            "holidays"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "wall"
+          ],
+          "placementAnchors": [
+            "structure"
+          ],
+          "collision": "none"
+        },
+        "SMALL_PUMPKINS": {
+          "rect": [
+            64,
+            96,
+            32,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-holiday",
+          "tags": [
+            "holidays"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "exterior",
+            "interior",
+            "residential",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none"
+        },
+        "WHITE_AND_GOLD_BUNTING": {
+          "rect": [
+            96,
+            96,
+            64,
+            32
+          ],
+          "class": "wall-mount",
+          "category": "mt-holiday",
+          "tags": [
+            "holidays"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "wall"
+          ],
+          "placementAnchors": [
+            "structure"
+          ],
+          "collision": "none"
+        },
+        "WHITE_PUMPKIN": {
+          "rect": [
+            160,
+            96,
+            32,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-holiday",
+          "tags": [
+            "holidays"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "exterior",
+            "interior",
+            "residential",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          }
+        },
+        "WITCH_HAT": {
+          "rect": [
+            192,
+            96,
+            32,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-holiday",
+          "tags": [
+            "holidays"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none"
+        }
+      }
+    }
+  ]
+}

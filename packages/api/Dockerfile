@@ -37,6 +37,8 @@ COPY games/${GAME} games/${GAME}
 # The props of the setting it is played in, by their folder. Most games have none.
 ARG SETTING_PROPS
 COPY games/${SETTING_PROPS:-$GAME} games/${SETTING_PROPS:-$GAME}
+# The engine's packs of props, which a game turns on in its code.
+COPY themes themes
 COPY packages/avatar-media/generated/lpc-catalog.json packages/avatar-media/generated/lpc-catalog.json
 COPY packages/avatar-media/generated/lpc-swatches.json packages/avatar-media/generated/lpc-swatches.json
 # The api imports the map compiler through the workspace symlink; every VALUE

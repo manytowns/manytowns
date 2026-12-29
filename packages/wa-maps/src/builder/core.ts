@@ -7,6 +7,7 @@ import {
   TOWN_CLOCK_VARIABLE,
 } from "../light/room-light.ts";
 import { STAGE_LIVE_VARIABLE, STAGE_RULES_VARIABLE } from "../stage.ts";
+import { ON_DEMAND_PROP_PACKS } from "../../packs/prop-prefabs.ts";
 import { gamePropPacks } from "../game-props.ts";
 import { flickerAnimations } from "../light/flicker.ts";
 import { toTmjTileset } from "../pack.ts";
@@ -52,6 +53,7 @@ const BELOW_ORDER = [
   "sidewalks",
   "markings", // painted on a road
   "decals",
+  "platforms", // walked on, with rugs running up to them
   "structures",
   // banded-building overlay strips (quoins/string/cornice) stack over the
   // brick field at the same anchor row — same-row tie broken by base index.
@@ -136,12 +138,15 @@ export class RoomBuilderCore {
     return this.packs.some((p) => p.pack.name === packName);
   }
 
-  /** A sheet of this map's. One the game brings is added when something is first drawn from it. */
+  /** A sheet of this map's. One the game brings, or one of the engine's that not every map has, is
+   * added when something is first drawn from it. */
   protected packEntry(packName: string): { pack: TilesetPack; firstgid: number } {
     const find = () => this.packs.find((p) => p.pack.name === packName);
     const entry = find();
     if (entry) return entry;
-    const own = gamePropPacks().find(({ pack }) => pack.name === packName);
+    const own = [...ON_DEMAND_PROP_PACKS, ...gamePropPacks()].find(
+      ({ pack }) => pack.name === packName,
+    );
     if (!own) throw new Error(`Pack "${packName}" is not registered`);
     this.registerPack(own.pack);
     return find()!;

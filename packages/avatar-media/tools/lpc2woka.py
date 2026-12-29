@@ -220,6 +220,46 @@ HELD = {
         "weapon/blunt/waraxe/attack_slash/waraxe.png",
         "weapon/blunt/waraxe/attack_slash/behind/waraxe.png",
     ),
+    "longsword": (
+        "weapon_sword_longsword",
+        "weapon/sword/longsword/attack_slash/longsword.png",
+        "weapon/sword/longsword/attack_slash/behind/longsword.png",
+    ),
+    "rapier": (
+        "weapon_sword_rapier",
+        "weapon/sword/rapier/attack_slash/rapier.png",
+        "weapon/sword/rapier/attack_slash/behind/rapier.png",
+    ),
+    "saber": (
+        "weapon_sword_saber",
+        "weapon/sword/saber/attack_slash/saber.png",
+        "weapon/sword/saber/attack_slash/behind/saber.png",
+    ),
+    "glowsword": (
+        "weapon_sword_glowsword",
+        "weapon/sword/glowsword/attack_slash/blue.png",
+        "weapon/sword/glowsword/attack_slash/behind/blue.png",
+    ),
+    "mace": (
+        "weapon_blunt_mace",
+        "weapon/blunt/mace/attack_slash/mace.png",
+        "weapon/blunt/mace/attack_slash/behind/mace.png",
+    ),
+    "flail": (
+        "weapon_blunt_flail",
+        "weapon/blunt/flail/attack_slash/flail.png",
+        "weapon/blunt/flail/attack_slash/behind/flail.png",
+    ),
+    "halberd": (
+        "weapon_polearm_halberd",
+        "weapon/polearm/halberd/attack_slash/halberd.png",
+        "weapon/polearm/halberd/attack_slash/behind/halberd.png",
+    ),
+    "scythe": (
+        "weapon_polearm_scythe",
+        "weapon/polearm/scythe/attack_slash/scythe.png",
+        "weapon/polearm/scythe/attack_slash/behind/scythe.png",
+    ),
     "bow": (
         "weapon_ranged_bow_normal",
         "weapon/ranged/bow/normal/universal/foreground/shoot/dark.png",

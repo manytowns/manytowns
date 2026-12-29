@@ -18,15 +18,34 @@ ART=assets/universal-lpc-generator
 work="$(mktemp -d "$PWD/assets/.character-parts.XXXXXX")"
 trap 'rm -rf "$work"' EXIT
 
+# Puts what the patterns name in $work/art.
+fetch_art() {
+  git init -q "$work/art"
+  git -C "$work/art" remote add origin "$SOURCE"
+  git -C "$work/art" sparse-checkout set --no-cone "$@"
+  git -C "$work/art" fetch -q --depth 1 --filter=blob:none origin "$VERSION"
+  git -C "$work/art" checkout -q FETCH_HEAD
+  rm -rf "$work/art/.git"
+}
+# Weapons as they are swung, with frames larger than the figures.
+swings=(/spritesheets/weapon/{sword,blunt,polearm}/*/attack_slash/)
+
 if compgen -G "$ART/sheet_definitions/*.json" >/dev/null && [[ -d "$ART/spritesheets" ]]; then
   echo "Using the art already in $ART."
+  # Art fetched for an earlier version of the engine has only the axe.
+  if [[ ! -d "$ART/spritesheets/weapon/sword/longsword/attack_slash" ]]; then
+    echo "Fetching the weapons it doesn't have yet..."
+    fetch_art "${swings[@]}"
+    for folder in "$work"/art/spritesheets/weapon/*/*/attack_slash; do
+      to="$ART/${folder#"$work/art/"}"
+      [[ -e "$to" ]] || { mkdir -p "$(dirname "$to")" && mv "$folder" "$to"; }
+    done
+  fi
 elif [[ -e "$ART" ]]; then
   echo "ERROR: $ART is incomplete or a later version. Move it away, then run this again." >&2
   exit 1
 else
   echo "Fetching the art (about 390 MB of pictures, which take about 920 MB of disk)..."
-  git init -q "$work/art"
-  git -C "$work/art" remote add origin "$SOURCE"
   wanted=(/CREDITS.csv /LICENSE /sheet_definitions/)
   for move in walk run slash thrust shoot spellcast hurt sit emote; do
     wanted+=("/spritesheets/**/$move/" "/spritesheets/**/$move.png")
@@ -35,14 +54,11 @@ else
   wanted+=(
     /spritesheets/weapon/blunt/club/club.png
     /spritesheets/weapon/blunt/club/background/club.png
-    /spritesheets/weapon/blunt/waraxe/attack_slash/
+    "${swings[@]}"
     # It has an animation of its own.
     /spritesheets/body/wheelchair/
   )
-  git -C "$work/art" sparse-checkout set --no-cone "${wanted[@]}"
-  git -C "$work/art" fetch -q --depth 1 --filter=blob:none origin "$VERSION"
-  git -C "$work/art" checkout -q FETCH_HEAD
-  rm -rf "$work/art/.git"
+  fetch_art "${wanted[@]}"
   mv "$work/art" "$ART"
 fi
 

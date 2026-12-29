@@ -1,0 +1,2680 @@
+{
+  "schemaVersion": "authored-prop-regions@1",
+  "categories": [
+    {
+      "id": "mt-coast",
+      "label": "Coast & Harbor",
+      "description": "Boats, a lighthouse, buoys, nets, traps, palms, and all that belongs on a beach."
+    },
+    {
+      "id": "mt-catch",
+      "label": "Fish & Shellfish",
+      "description": "Fresh fish and shellfish, one by one or in piles."
+    }
+  ],
+  "sources": [
+    {
+      "key": "authored-coast-fruit-trees",
+      "title": "[LPC] Fruit Trees",
+      "path": "themes/coast/assets/lpc-fruit-trees/pieces.png",
+      "keepFrame": true,
+      "promotion": {
+        "folder": "lpc-fruit-trees",
+        "packName": "props-authored-coast-fruit-trees",
+        "retone": "oklab",
+        "copyright": "[LPC] Fruit Trees - bluecarrot16 et al. (CC-BY-SA-3.0; CREDITS.txt ships)"
+      },
+      "prefabs": {
+        "BANANA_PLANT": {
+          "rect": [
+            0,
+            0,
+            96,
+            128
+          ],
+          "class": "prop",
+          "category": "mt-coast",
+          "tags": [
+            "coast"
+          ],
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 1,
+            "width": 1,
+            "rows": 1
+          }
+        },
+        "COCONUT_PALM": {
+          "rect": [
+            96,
+            0,
+            96,
+            128
+          ],
+          "class": "prop",
+          "category": "mt-coast",
+          "tags": [
+            "coast"
+          ],
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 1,
+            "width": 1,
+            "rows": 1
+          }
+        },
+        "SMALL_BANANA_PLANT": {
+          "rect": [
+            192,
+            0,
+            96,
+            96
+          ],
+          "class": "prop",
+          "category": "mt-coast",
+          "tags": [
+            "coast"
+          ],
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 1,
+            "width": 1,
+            "rows": 1
+          }
+        },
+        "SMALL_COCONUT_PALM": {
+          "rect": [
+            288,
+            0,
+            96,
+            96
+          ],
+          "class": "prop",
+          "category": "mt-coast",
+          "tags": [
+            "coast"
+          ],
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 1,
+            "width": 1,
+            "rows": 1
+          }
+        }
+      }
+    },
+    {
+      "key": "authored-coast-food",
+      "title": "[LPC] Food",
+      "path": "themes/coast/assets/lpc-food/pieces.png",
+      "keepFrame": true,
+      "promotion": {
+        "folder": "lpc-food",
+        "packName": "props-authored-coast-food",
+        "retone": "lut",
+        "copyright": "[LPC] Food - bluecarrot16 et al. (CC-BY-SA-3.0; CREDITS.txt ships)"
+      },
+      "prefabs": {
+        "FRESH_ANCHOVY": {
+          "rect": [
+            0,
+            0,
+            32,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-catch",
+          "tags": [
+            "coast"
+          ],
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "interior",
+            "residential",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none"
+        },
+        "FRESH_CARP": {
+          "rect": [
+            32,
+            0,
+            32,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-catch",
+          "tags": [
+            "coast"
+          ],
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "interior",
+            "residential",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none"
+        },
+        "FRESH_CATFISH": {
+          "rect": [
+            64,
+            0,
+            32,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-catch",
+          "tags": [
+            "coast"
+          ],
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "interior",
+            "residential",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none"
+        },
+        "FRESH_COD": {
+          "rect": [
+            96,
+            0,
+            32,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-catch",
+          "tags": [
+            "coast"
+          ],
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "interior",
+            "residential",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none"
+        },
+        "FRESH_FLOUNDER": {
+          "rect": [
+            128,
+            0,
+            32,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-catch",
+          "tags": [
+            "coast"
+          ],
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "interior",
+            "residential",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none"
+        },
+        "FRESH_HADDOCK": {
+          "rect": [
+            160,
+            0,
+            32,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-catch",
+          "tags": [
+            "coast"
+          ],
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "interior",
+            "residential",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none"
+        },
+        "FRESH_MUSSELS": {
+          "rect": [
+            192,
+            0,
+            32,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-catch",
+          "tags": [
+            "coast"
+          ],
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "interior",
+            "residential",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none"
+        },
+        "FRESH_OYSTERS": {
+          "rect": [
+            224,
+            0,
+            32,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-catch",
+          "tags": [
+            "coast"
+          ],
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "interior",
+            "residential",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none"
+        },
+        "FRESH_PERCH": {
+          "rect": [
+            256,
+            0,
+            32,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-catch",
+          "tags": [
+            "coast"
+          ],
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "interior",
+            "residential",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none"
+        },
+        "FRESH_SALMON": {
+          "rect": [
+            288,
+            0,
+            32,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-catch",
+          "tags": [
+            "coast"
+          ],
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "interior",
+            "residential",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none"
+        },
+        "FRESH_SCALLOPS": {
+          "rect": [
+            320,
+            0,
+            32,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-catch",
+          "tags": [
+            "coast"
+          ],
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "interior",
+            "residential",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none"
+        },
+        "FRESH_SQUID": {
+          "rect": [
+            352,
+            0,
+            32,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-catch",
+          "tags": [
+            "coast"
+          ],
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "interior",
+            "residential",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none"
+        },
+        "FRESH_TILAPIA": {
+          "rect": [
+            384,
+            0,
+            32,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-catch",
+          "tags": [
+            "coast"
+          ],
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "interior",
+            "residential",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none"
+        },
+        "FRESH_TROUT": {
+          "rect": [
+            416,
+            0,
+            32,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-catch",
+          "tags": [
+            "coast"
+          ],
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "interior",
+            "residential",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none"
+        },
+        "FRESH_WALLEYE": {
+          "rect": [
+            448,
+            0,
+            32,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-catch",
+          "tags": [
+            "coast"
+          ],
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "interior",
+            "residential",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none"
+        },
+        "LARGE_GROUPER": {
+          "rect": [
+            0,
+            32,
+            64,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-catch",
+          "tags": [
+            "coast"
+          ],
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 2,
+            "rows": 1
+          }
+        },
+        "LARGE_HALIBUT": {
+          "rect": [
+            64,
+            32,
+            64,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-catch",
+          "tags": [
+            "coast"
+          ],
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 2,
+            "rows": 1
+          }
+        },
+        "LARGE_PIKE": {
+          "rect": [
+            128,
+            32,
+            64,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-catch",
+          "tags": [
+            "coast"
+          ],
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 2,
+            "rows": 1
+          }
+        },
+        "LARGE_SWORDFISH": {
+          "rect": [
+            192,
+            32,
+            64,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-catch",
+          "tags": [
+            "coast"
+          ],
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 2,
+            "rows": 1
+          }
+        },
+        "LARGE_TUNA": {
+          "rect": [
+            256,
+            32,
+            64,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-catch",
+          "tags": [
+            "coast"
+          ],
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 2,
+            "rows": 1
+          }
+        },
+        "PILE_OF_ANCHOVY": {
+          "rect": [
+            320,
+            32,
+            32,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-catch",
+          "tags": [
+            "coast"
+          ],
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "interior",
+            "residential",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none"
+        },
+        "PILE_OF_BASS": {
+          "rect": [
+            352,
+            32,
+            32,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-catch",
+          "tags": [
+            "coast"
+          ],
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "interior",
+            "residential",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none"
+        },
+        "PILE_OF_CARP": {
+          "rect": [
+            384,
+            32,
+            32,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-catch",
+          "tags": [
+            "coast"
+          ],
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "interior",
+            "residential",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none"
+        },
+        "PILE_OF_CATFISH": {
+          "rect": [
+            416,
+            32,
+            32,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-catch",
+          "tags": [
+            "coast"
+          ],
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "interior",
+            "residential",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none"
+        },
+        "PILE_OF_COD": {
+          "rect": [
+            448,
+            32,
+            32,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-catch",
+          "tags": [
+            "coast"
+          ],
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "interior",
+            "residential",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none"
+        },
+        "PILE_OF_CRABS": {
+          "rect": [
+            480,
+            32,
+            32,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-catch",
+          "tags": [
+            "coast"
+          ],
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "interior",
+            "residential",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none"
+        },
+        "PILE_OF_FLOUNDER": {
+          "rect": [
+            0,
+            64,
+            32,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-catch",
+          "tags": [
+            "coast"
+          ],
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "interior",
+            "residential",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none"
+        },
+        "PILE_OF_HADDOCK": {
+          "rect": [
+            32,
+            64,
+            32,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-catch",
+          "tags": [
+            "coast"
+          ],
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "interior",
+            "residential",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none"
+        },
+        "PILE_OF_LOBSTER": {
+          "rect": [
+            64,
+            64,
+            32,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-catch",
+          "tags": [
+            "coast"
+          ],
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "interior",
+            "residential",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none"
+        },
+        "PILE_OF_MUSSELS": {
+          "rect": [
+            96,
+            64,
+            32,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-catch",
+          "tags": [
+            "coast"
+          ],
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "interior",
+            "residential",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none"
+        },
+        "PILE_OF_OYSTERS": {
+          "rect": [
+            128,
+            64,
+            32,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-catch",
+          "tags": [
+            "coast"
+          ],
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "interior",
+            "residential",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none"
+        },
+        "PILE_OF_PERCH": {
+          "rect": [
+            160,
+            64,
+            32,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-catch",
+          "tags": [
+            "coast"
+          ],
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "interior",
+            "residential",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none"
+        },
+        "PILE_OF_SALMON": {
+          "rect": [
+            192,
+            64,
+            32,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-catch",
+          "tags": [
+            "coast"
+          ],
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "interior",
+            "residential",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none"
+        },
+        "PILE_OF_SCALLOPS": {
+          "rect": [
+            224,
+            64,
+            32,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-catch",
+          "tags": [
+            "coast"
+          ],
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "interior",
+            "residential",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none"
+        },
+        "PILE_OF_SQUID": {
+          "rect": [
+            256,
+            64,
+            32,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-catch",
+          "tags": [
+            "coast"
+          ],
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "interior",
+            "residential",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none"
+        },
+        "PILE_OF_TILAPIA": {
+          "rect": [
+            288,
+            64,
+            32,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-catch",
+          "tags": [
+            "coast"
+          ],
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "interior",
+            "residential",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none"
+        },
+        "PILE_OF_TROUT": {
+          "rect": [
+            320,
+            64,
+            32,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-catch",
+          "tags": [
+            "coast"
+          ],
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "interior",
+            "residential",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none"
+        },
+        "PILE_OF_WALLEYE": {
+          "rect": [
+            352,
+            64,
+            32,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-catch",
+          "tags": [
+            "coast"
+          ],
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "interior",
+            "residential",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none"
+        }
+      }
+    },
+    {
+      "key": "authored-coast-farming",
+      "title": "[LPC] Farming tilesets, magic animations and UI elements",
+      "path": "themes/coast/assets/lpc-farming/pieces.png",
+      "keepFrame": true,
+      "promotion": {
+        "folder": "lpc-farming",
+        "packName": "props-authored-coast-farming",
+        "retone": "oklab",
+        "copyright": "[LPC] Farming tilesets, magic animations and UI elements - Daniel Eddeland (daneeklu) et al. (CC-BY-SA-3.0; CREDITS.txt ships)"
+      },
+      "prefabs": {
+        "ROWING_BOAT_LEFT": {
+          "rect": [
+            0,
+            0,
+            128,
+            64
+          ],
+          "class": "prop",
+          "category": "mt-coast",
+          "tags": [
+            "coast"
+          ],
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 4,
+            "rows": 1
+          }
+        },
+        "ROWING_BOAT_ON_WATER_LEFT": {
+          "rect": [
+            128,
+            0,
+            128,
+            64
+          ],
+          "class": "prop",
+          "category": "mt-coast",
+          "tags": [
+            "coast"
+          ],
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 4,
+            "rows": 1
+          }
+        },
+        "ROWING_BOAT_ON_WATER_RIGHT": {
+          "rect": [
+            256,
+            0,
+            128,
+            64
+          ],
+          "class": "prop",
+          "category": "mt-coast",
+          "tags": [
+            "coast"
+          ],
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 4,
+            "rows": 1
+          }
+        },
+        "ROWING_BOAT_RIGHT": {
+          "rect": [
+            384,
+            0,
+            128,
+            64
+          ],
+          "class": "prop",
+          "category": "mt-coast",
+          "tags": [
+            "coast"
+          ],
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 4,
+            "rows": 1
+          }
+        }
+      }
+    },
+    {
+      "key": "authored-coast-drawn",
+      "title": "Coast, drawn for Manytowns",
+      "path": "themes/coast/assets/drawn-coast/pieces.png",
+      "keepFrame": true,
+      "promotion": {
+        "folder": "drawn-coast",
+        "packName": "props-authored-coast-drawn",
+        "retone": "lut",
+        "copyright": "Coast, drawn for Manytowns"
+      },
+      "prefabs": {
+        "LIGHTHOUSE_LIT_A": {
+          "rect": [
+            0,
+            0,
+            96,
+            256
+          ],
+          "class": "structure",
+          "category": "mt-coast",
+          "tags": [
+            "coast"
+          ],
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 3,
+            "rows": 2
+          }
+        },
+        "LIGHTHOUSE_LIT_B": {
+          "rect": [
+            96,
+            0,
+            96,
+            256
+          ],
+          "class": "structure",
+          "category": "mt-coast",
+          "tags": [
+            "coast"
+          ],
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 3,
+            "rows": 2
+          }
+        },
+        "LIGHTHOUSE_UNLIT": {
+          "rect": [
+            192,
+            0,
+            96,
+            256
+          ],
+          "class": "structure",
+          "category": "mt-coast",
+          "tags": [
+            "coast"
+          ],
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 3,
+            "rows": 2
+          }
+        },
+        "BLUE_BEACH_UMBRELLA": {
+          "rect": [
+            288,
+            0,
+            64,
+            96
+          ],
+          "class": "prop",
+          "category": "mt-coast",
+          "tags": [
+            "coast"
+          ],
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 2,
+            "rows": 1
+          }
+        },
+        "LIFEGUARD_CHAIR": {
+          "rect": [
+            352,
+            0,
+            64,
+            96
+          ],
+          "class": "prop",
+          "category": "mt-coast",
+          "tags": [
+            "coast"
+          ],
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 2,
+            "rows": 1
+          }
+        },
+        "RED_BEACH_UMBRELLA": {
+          "rect": [
+            416,
+            0,
+            64,
+            96
+          ],
+          "class": "prop",
+          "category": "mt-coast",
+          "tags": [
+            "coast"
+          ],
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 2,
+            "rows": 1
+          }
+        },
+        "YELLOW_BEACH_UMBRELLA": {
+          "rect": [
+            0,
+            256,
+            64,
+            96
+          ],
+          "class": "prop",
+          "category": "mt-coast",
+          "tags": [
+            "coast"
+          ],
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 2,
+            "rows": 1
+          }
+        },
+        "BLUE_BEACH_TOWEL": {
+          "rect": [
+            64,
+            256,
+            32,
+            64
+          ],
+          "class": "ground-decal",
+          "category": "mt-coast",
+          "tags": [
+            "coast"
+          ],
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "decal"
+          ],
+          "collision": "none"
+        },
+        "BLUE_DECK_CHAIR": {
+          "rect": [
+            96,
+            256,
+            32,
+            64
+          ],
+          "class": "prop",
+          "category": "mt-coast",
+          "tags": [
+            "coast"
+          ],
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          }
+        },
+        "BLUE_SURFBOARD": {
+          "rect": [
+            128,
+            256,
+            32,
+            64
+          ],
+          "class": "prop",
+          "category": "mt-coast",
+          "tags": [
+            "coast"
+          ],
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          }
+        },
+        "FISHING_NET_ON_RACK": {
+          "rect": [
+            160,
+            256,
+            96,
+            64
+          ],
+          "class": "prop",
+          "category": "mt-coast",
+          "tags": [
+            "coast"
+          ],
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 3,
+            "rows": 1
+          }
+        },
+        "GREEN_BUOY": {
+          "rect": [
+            256,
+            256,
+            32,
+            64
+          ],
+          "class": "prop",
+          "category": "mt-coast",
+          "tags": [
+            "coast"
+          ],
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          }
+        },
+        "LIFE_RING_ON_POST": {
+          "rect": [
+            288,
+            256,
+            32,
+            64
+          ],
+          "class": "prop",
+          "category": "mt-coast",
+          "tags": [
+            "coast"
+          ],
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          }
+        },
+        "MOORING_POST": {
+          "rect": [
+            320,
+            256,
+            32,
+            64
+          ],
+          "class": "prop",
+          "category": "mt-coast",
+          "tags": [
+            "coast"
+          ],
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          }
+        },
+        "PAIR_OF_OARS": {
+          "rect": [
+            352,
+            256,
+            32,
+            64
+          ],
+          "class": "prop",
+          "category": "mt-coast",
+          "tags": [
+            "coast"
+          ],
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          }
+        },
+        "RED_BEACH_TOWEL": {
+          "rect": [
+            384,
+            256,
+            32,
+            64
+          ],
+          "class": "ground-decal",
+          "category": "mt-coast",
+          "tags": [
+            "coast"
+          ],
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "decal"
+          ],
+          "collision": "none"
+        },
+        "RED_BUOY": {
+          "rect": [
+            416,
+            256,
+            32,
+            64
+          ],
+          "class": "prop",
+          "category": "mt-coast",
+          "tags": [
+            "coast"
+          ],
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          }
+        },
+        "RED_DECK_CHAIR": {
+          "rect": [
+            448,
+            256,
+            32,
+            64
+          ],
+          "class": "prop",
+          "category": "mt-coast",
+          "tags": [
+            "coast"
+          ],
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          }
+        },
+        "SEAGULL_ON_POST": {
+          "rect": [
+            480,
+            256,
+            32,
+            64
+          ],
+          "class": "prop",
+          "category": "mt-coast",
+          "tags": [
+            "coast"
+          ],
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          }
+        },
+        "SHIPS_ANCHOR": {
+          "rect": [
+            0,
+            352,
+            32,
+            64
+          ],
+          "class": "prop",
+          "category": "mt-coast",
+          "tags": [
+            "coast"
+          ],
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          }
+        },
+        "STACK_OF_LOBSTER_TRAPS": {
+          "rect": [
+            32,
+            352,
+            64,
+            64
+          ],
+          "class": "prop",
+          "category": "mt-coast",
+          "tags": [
+            "coast"
+          ],
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 2,
+            "rows": 1
+          }
+        },
+        "YELLOW_BEACH_TOWEL": {
+          "rect": [
+            96,
+            352,
+            32,
+            64
+          ],
+          "class": "ground-decal",
+          "category": "mt-coast",
+          "tags": [
+            "coast"
+          ],
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "decal"
+          ],
+          "collision": "none"
+        },
+        "YELLOW_SURFBOARD": {
+          "rect": [
+            128,
+            352,
+            32,
+            64
+          ],
+          "class": "prop",
+          "category": "mt-coast",
+          "tags": [
+            "coast"
+          ],
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          }
+        },
+        "BEACH_BALL": {
+          "rect": [
+            160,
+            352,
+            32,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-coast",
+          "tags": [
+            "coast"
+          ],
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "interior",
+            "residential",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none"
+        },
+        "BUCKET_AND_SPADE": {
+          "rect": [
+            192,
+            352,
+            32,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-coast",
+          "tags": [
+            "coast"
+          ],
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "interior",
+            "residential",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none"
+        },
+        "COIL_OF_ROPE": {
+          "rect": [
+            224,
+            352,
+            32,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-coast",
+          "tags": [
+            "coast"
+          ],
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "interior",
+            "residential",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none"
+        },
+        "CROSSED_OARS": {
+          "rect": [
+            256,
+            352,
+            64,
+            32
+          ],
+          "class": "wall-mount",
+          "category": "mt-coast",
+          "tags": [
+            "coast"
+          ],
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "interior",
+            "residential",
+            "settlement"
+          ],
+          "terrainTags": [
+            "wall"
+          ],
+          "placementAnchors": [
+            "structure"
+          ],
+          "collision": "none"
+        },
+        "DRIFTWOOD": {
+          "rect": [
+            320,
+            352,
+            64,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-coast",
+          "tags": [
+            "coast"
+          ],
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 2,
+            "rows": 1
+          }
+        },
+        "HEAP_OF_FISHING_NET": {
+          "rect": [
+            384,
+            352,
+            32,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-coast",
+          "tags": [
+            "coast"
+          ],
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "interior",
+            "residential",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none"
+        },
+        "LIFE_RING": {
+          "rect": [
+            416,
+            352,
+            32,
+            32
+          ],
+          "class": "wall-mount",
+          "category": "mt-coast",
+          "tags": [
+            "coast"
+          ],
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "interior",
+            "residential",
+            "settlement"
+          ],
+          "terrainTags": [
+            "wall"
+          ],
+          "placementAnchors": [
+            "structure"
+          ],
+          "collision": "none"
+        },
+        "LOBSTER_TRAP": {
+          "rect": [
+            448,
+            352,
+            32,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-coast",
+          "tags": [
+            "coast"
+          ],
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          }
+        },
+        "SANDCASTLE": {
+          "rect": [
+            480,
+            352,
+            32,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-coast",
+          "tags": [
+            "coast"
+          ],
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "interior",
+            "residential",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none"
+        },
+        "SCALLOP_SHELL": {
+          "rect": [
+            0,
+            416,
+            32,
+            32
+          ],
+          "class": "ground-decal",
+          "category": "mt-coast",
+          "tags": [
+            "coast"
+          ],
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "decal"
+          ],
+          "collision": "none"
+        },
+        "SEAGULL_LEFT": {
+          "rect": [
+            32,
+            416,
+            32,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-coast",
+          "tags": [
+            "coast"
+          ],
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          }
+        },
+        "SEAGULL_RIGHT": {
+          "rect": [
+            64,
+            416,
+            32,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-coast",
+          "tags": [
+            "coast"
+          ],
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          }
+        },
+        "SEASHELLS": {
+          "rect": [
+            96,
+            416,
+            32,
+            32
+          ],
+          "class": "ground-decal",
+          "category": "mt-coast",
+          "tags": [
+            "coast"
+          ],
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "decal"
+          ],
+          "collision": "none"
+        },
+        "SEAWEED": {
+          "rect": [
+            128,
+            416,
+            32,
+            32
+          ],
+          "class": "ground-decal",
+          "category": "mt-coast",
+          "tags": [
+            "coast"
+          ],
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "decal"
+          ],
+          "collision": "none"
+        },
+        "SHIPS_WHEEL": {
+          "rect": [
+            160,
+            416,
+            32,
+            32
+          ],
+          "class": "wall-mount",
+          "category": "mt-coast",
+          "tags": [
+            "coast"
+          ],
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "interior",
+            "residential",
+            "settlement"
+          ],
+          "terrainTags": [
+            "wall"
+          ],
+          "placementAnchors": [
+            "structure"
+          ],
+          "collision": "none"
+        },
+        "STARFISH": {
+          "rect": [
+            192,
+            416,
+            32,
+            32
+          ],
+          "class": "ground-decal",
+          "category": "mt-coast",
+          "tags": [
+            "coast"
+          ],
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "decal"
+          ],
+          "collision": "none"
+        }
+      }
+    }
+  ]
+}

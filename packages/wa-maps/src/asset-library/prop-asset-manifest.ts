@@ -1,6 +1,7 @@
 import { relative, sep } from "node:path";
 import { catalogEntry, folderForSourcePath } from "../../packs/catalog.ts";
-import { ENGINE_PROPS, PROP_PACKS, PROP_SEMANTICS } from "../../packs/prop-prefabs.ts";
+import { PROP_DISPLAY_NAMES } from "../../packs/prop-display-names.ts";
+import { ENGINE_PROP_PACKS, ENGINE_PROPS, PROP_SEMANTICS } from "../../packs/prop-prefabs.ts";
 import type { ProcessedPack } from "../../packs/types.ts";
 import type { LicenseId } from "../../packs/catalog/schema.ts";
 import type { Prefab } from "../builder.ts";
@@ -18,7 +19,7 @@ const PREFAB_NAME = /^[A-Z0-9]+(?:_[A-Z0-9]+)*$/;
 const NAMESPACE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const PRESENTATION_CATEGORY = /^mt-[a-z0-9]+(?:-[a-z0-9]+)*$/;
 /** Under `assets`, the engine's or a game's. */
-const ATLAS_PATH = /^(?:games\/[a-z0-9]+(?:-[a-z0-9]+)*\/)?assets\//;
+const ATLAS_PATH = /^(?:(?:games|themes)\/[a-z0-9]+(?:-[a-z0-9]+)*\/)?assets\//;
 const SHA256 = /^[0-9a-f]{64}$/;
 const SEMANTIC_ROLE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
@@ -557,7 +558,7 @@ export function assertWorldPropManifestHealthy(
 
 /** The engine's complete manifest, whatever game is in. Reads no licensed image bytes. */
 export const buildWorldPropAssetManifest = (): WorldPropAssetManifestV1 =>
-  manifestOf(ENGINE_PROPS, PROP_PACKS, PROP_SEMANTICS);
+  manifestOf(ENGINE_PROPS, ENGINE_PROP_PACKS, PROP_SEMANTICS);
 
 /** The manifest of the game's own props, or of its setting's, once they are put in (setGameProps). */
 export function buildGamePropAssetManifest(layer = gameProps()): WorldPropAssetManifestV1 {
@@ -602,7 +603,7 @@ function manifestOf(
       manifestKey: `mt:${pack.namespace}:${prefabName}`,
       prefabName,
       namespace: pack.namespace,
-      displayName: humanizePrefabName(prefabName),
+      displayName: PROP_DISPLAY_NAMES[prefabName] ?? humanizePrefabName(prefabName),
       presentationCategory: category,
       tags: [category],
       imagePath: `props/${pack.namespace}/${prefabName}.png`,

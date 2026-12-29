@@ -1,0 +1,1897 @@
+{
+  "schemaVersion": "game-prop-sheets@1",
+  "sheets": [
+    {
+      "image": "lpc-revised-holidays/prefabs-authored-holidays-bright.png",
+      "packName": "props-authored-holidays-bright",
+      "retone": "lut",
+      "copyright": "LPC Revised - Eliza Wyatt, Lanea Zimmerman et al. (OGA-BY-3.0; CREDITS.txt ships)",
+      "columns": 16,
+      "rows": 7,
+      "prefabs": {
+        "ASEXUAL_PRIDE_FLAG": {
+          "x": 12,
+          "y": 0,
+          "w": 2,
+          "h": 1,
+          "footprintRows": 0,
+          "class": "wall-mount",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "wall"
+          ],
+          "placementAnchors": [
+            "structure"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_HOLIDAYS_BRIGHT_R00C12_005",
+            "sourceSha256": "5ddf84af9b0e481f87c9dfe67066ea940a02e7732fca3aaf84c4828a5c94df8b",
+            "candidateSha256": "68cd5dffa35de444719f202278892675d365a596cbd21a89f2c062c4a6ef8707",
+            "selectionSha256": "f5c7c686c287865819071633cb9894be383cf1814a47f75fee61f9fb186daab9"
+          }
+        },
+        "BISEXUAL_PRIDE_FLAG": {
+          "x": 14,
+          "y": 0,
+          "w": 2,
+          "h": 1,
+          "footprintRows": 0,
+          "class": "wall-mount",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "wall"
+          ],
+          "placementAnchors": [
+            "structure"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_HOLIDAYS_BRIGHT_R00C14_006",
+            "sourceSha256": "5ddf84af9b0e481f87c9dfe67066ea940a02e7732fca3aaf84c4828a5c94df8b",
+            "candidateSha256": "033e33ec0cc289fc50414f9f9b1f031cc87dc448d949bf688d8689f4a3eecb1d",
+            "selectionSha256": "cc4d5645dbf38d8e42ac1d7ab72b317a1b9f4f6ef16bb989e856bd208e267512"
+          }
+        },
+        "BLACK_GIFT_BAG": {
+          "x": 12,
+          "y": 4,
+          "w": 1,
+          "h": 1,
+          "footprintRows": 0,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_HOLIDAYS_BRIGHT_R04C00_007",
+            "sourceSha256": "5ddf84af9b0e481f87c9dfe67066ea940a02e7732fca3aaf84c4828a5c94df8b",
+            "candidateSha256": "85a009d455b6becab4a88edf886a058520fe1ddc1bc47ee84276a36aac0cf7d1",
+            "selectionSha256": "55a8d6d12dac618d7ceaf4bb1189135c79454a58aa1a432a95968d90ff91e1b5"
+          }
+        },
+        "BLACK_PRESENT": {
+          "x": 13,
+          "y": 4,
+          "w": 1,
+          "h": 1,
+          "footprintRows": 0,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_HOLIDAYS_BRIGHT_R04C01_008",
+            "sourceSha256": "5ddf84af9b0e481f87c9dfe67066ea940a02e7732fca3aaf84c4828a5c94df8b",
+            "candidateSha256": "a990e3a2ebb62a33aa2c2d8eed85acb5b61de72c5c3958c623077de35d772701",
+            "selectionSha256": "bef613edfefaba778909fbad95d55aa838dcdab3ba216b7ef69ee2cf88f34e75"
+          }
+        },
+        "BLUE_GIFT_BAG": {
+          "x": 14,
+          "y": 4,
+          "w": 1,
+          "h": 1,
+          "footprintRows": 0,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_HOLIDAYS_BRIGHT_R04C02_009",
+            "sourceSha256": "5ddf84af9b0e481f87c9dfe67066ea940a02e7732fca3aaf84c4828a5c94df8b",
+            "candidateSha256": "cb07093504bef7fc996a40726b44253acd344f1496297e9d7a6c6910232097ff",
+            "selectionSha256": "5627ee59db38324c7a7c8e7dec3c5f0244737cad88c2bce56b04f6daaccd1e00"
+          }
+        },
+        "BLUE_PRESENT": {
+          "x": 15,
+          "y": 4,
+          "w": 1,
+          "h": 1,
+          "footprintRows": 0,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_HOLIDAYS_BRIGHT_R04C03_010",
+            "sourceSha256": "5ddf84af9b0e481f87c9dfe67066ea940a02e7732fca3aaf84c4828a5c94df8b",
+            "candidateSha256": "965a0a96164fa7034049ad1baf5c111316ba61c43f0c5445482959bbe7f7a55c",
+            "selectionSha256": "ec95868a528f0dc775f811ff3c3e940a7c9093b330d804aa88b0fa804caf52aa"
+          }
+        },
+        "CHRISTMAS_TREE_LIT_A": {
+          "x": 0,
+          "y": 0,
+          "w": 3,
+          "h": 4,
+          "footprintRows": 1,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_HOLIDAYS_BRIGHT_R00C00_001",
+            "sourceSha256": "5ddf84af9b0e481f87c9dfe67066ea940a02e7732fca3aaf84c4828a5c94df8b",
+            "candidateSha256": "66606c28dbd35c40b21beafadf24303e902320df8c00d6b25a7b06b1c80f7525",
+            "selectionSha256": "727e4e25751d6d45ec7be04be2909957b0607b744e06c85d20eaac0edee0e50f"
+          }
+        },
+        "CHRISTMAS_TREE_LIT_B": {
+          "x": 3,
+          "y": 0,
+          "w": 3,
+          "h": 4,
+          "footprintRows": 1,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_HOLIDAYS_BRIGHT_R00C03_002",
+            "sourceSha256": "5ddf84af9b0e481f87c9dfe67066ea940a02e7732fca3aaf84c4828a5c94df8b",
+            "candidateSha256": "dd16f48dc4d19a3ed3f80090d11a7d7621a6539181f415a080114917f721f607",
+            "selectionSha256": "1e985550df8a820d34d7d3352b83a165009d5cb04bb1c9390556bc4684289e7d"
+          }
+        },
+        "GARLAND_LIT_A": {
+          "x": 0,
+          "y": 5,
+          "w": 1,
+          "h": 1,
+          "footprintRows": 0,
+          "class": "wall-mount",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "wall"
+          ],
+          "placementAnchors": [
+            "structure"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_HOLIDAYS_BRIGHT_R04C04_011",
+            "sourceSha256": "5ddf84af9b0e481f87c9dfe67066ea940a02e7732fca3aaf84c4828a5c94df8b",
+            "candidateSha256": "47449ebd69a0caf32f23e9249be4ce124b3848ca9b2a9150d8a8710f13407808",
+            "selectionSha256": "369178d144e6574dd302eeba39684391b9ad8e3dbd857e4cce3e1079f6918462"
+          }
+        },
+        "GARLAND_LIT_B": {
+          "x": 1,
+          "y": 5,
+          "w": 1,
+          "h": 1,
+          "footprintRows": 0,
+          "class": "wall-mount",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "wall"
+          ],
+          "placementAnchors": [
+            "structure"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_HOLIDAYS_BRIGHT_R04C05_012",
+            "sourceSha256": "5ddf84af9b0e481f87c9dfe67066ea940a02e7732fca3aaf84c4828a5c94df8b",
+            "candidateSha256": "dc524243010aa846742aebd81701b939e68e1a702a1fb14c04b7664d466b6eb6",
+            "selectionSha256": "7d035cac23a310c524bd2612b92935adb74daeb5a01cb591af6b90ef6af5f990"
+          }
+        },
+        "GARLAND_WITH_GOLD_BOW_LIT_A": {
+          "x": 2,
+          "y": 5,
+          "w": 1,
+          "h": 1,
+          "footprintRows": 0,
+          "class": "wall-mount",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "wall"
+          ],
+          "placementAnchors": [
+            "structure"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_HOLIDAYS_BRIGHT_R04C06_013",
+            "sourceSha256": "5ddf84af9b0e481f87c9dfe67066ea940a02e7732fca3aaf84c4828a5c94df8b",
+            "candidateSha256": "18763599da58040365d9f3b27ee164ace891cf24a019ce7ceb8e2d165e749607",
+            "selectionSha256": "f5d123cbfe5bb6ce5e6f101380721ace5c42eb7583bd09a7d52ad72fd0f19a67"
+          }
+        },
+        "GARLAND_WITH_GOLD_BOW_LIT_B": {
+          "x": 3,
+          "y": 5,
+          "w": 1,
+          "h": 1,
+          "footprintRows": 0,
+          "class": "wall-mount",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "wall"
+          ],
+          "placementAnchors": [
+            "structure"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_HOLIDAYS_BRIGHT_R04C07_014",
+            "sourceSha256": "5ddf84af9b0e481f87c9dfe67066ea940a02e7732fca3aaf84c4828a5c94df8b",
+            "candidateSha256": "3e735a3e2bee9a01e238d7612282a43cf3932517d118a5297d812bf43c7c3fdf",
+            "selectionSha256": "6ecedcabc13485af0d676041f1f2da4eaccec6b2f650c6424894b33a7b76470f"
+          }
+        },
+        "GOLD_BOW": {
+          "x": 4,
+          "y": 5,
+          "w": 1,
+          "h": 1,
+          "footprintRows": 0,
+          "class": "wall-mount",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "wall"
+          ],
+          "placementAnchors": [
+            "structure"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_HOLIDAYS_BRIGHT_R04C08_015",
+            "sourceSha256": "5ddf84af9b0e481f87c9dfe67066ea940a02e7732fca3aaf84c4828a5c94df8b",
+            "candidateSha256": "5e75f8019b0c1159e94bad6c42274794d60b53e59d2daca5752c9501ece769d9",
+            "selectionSha256": "0dcc5ef6f7f8aa56915ff6b2d10e44f8bc25a59739231f5dbde89310039ece84"
+          }
+        },
+        "GREEN_BOW": {
+          "x": 5,
+          "y": 5,
+          "w": 1,
+          "h": 1,
+          "footprintRows": 0,
+          "class": "wall-mount",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "wall"
+          ],
+          "placementAnchors": [
+            "structure"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_HOLIDAYS_BRIGHT_R04C09_016",
+            "sourceSha256": "5ddf84af9b0e481f87c9dfe67066ea940a02e7732fca3aaf84c4828a5c94df8b",
+            "candidateSha256": "bada15cf66d3918fb9dc163b352e9e5ab379af82d3d702511aa6e11eee031df1",
+            "selectionSha256": "cfc7d71652e359f983d19f13ea31640daba97827184c3c2145d1d78bbf55d64d"
+          }
+        },
+        "GREEN_PRESENT": {
+          "x": 6,
+          "y": 5,
+          "w": 1,
+          "h": 1,
+          "footprintRows": 0,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_HOLIDAYS_BRIGHT_R04C10_017",
+            "sourceSha256": "5ddf84af9b0e481f87c9dfe67066ea940a02e7732fca3aaf84c4828a5c94df8b",
+            "candidateSha256": "3cbccf01c67a195883fb853fa55da1052ac896b3d4f2dca7baa264c033839465",
+            "selectionSha256": "5b1b3c38c09d79c6ecdc3e58eeaa6073d44b56b10540284cd15ed18f18d29845"
+          }
+        },
+        "LARGE_GREEN_PRESENT": {
+          "x": 7,
+          "y": 5,
+          "w": 1,
+          "h": 1,
+          "footprintRows": 0,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_HOLIDAYS_BRIGHT_R04C11_018",
+            "sourceSha256": "5ddf84af9b0e481f87c9dfe67066ea940a02e7732fca3aaf84c4828a5c94df8b",
+            "candidateSha256": "86f83d4558cd66afdc06fdc04ce3c4d96f57a0bc8d711c4f46bf97885ad16fbe",
+            "selectionSha256": "4ae2ac2f4192a855d135c7a6207f970ae683ccecb39ecaefe85bc97a04e7bbe1"
+          }
+        },
+        "LARGE_RED_PRESENT": {
+          "x": 8,
+          "y": 5,
+          "w": 1,
+          "h": 1,
+          "footprintRows": 0,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_HOLIDAYS_BRIGHT_R04C12_019",
+            "sourceSha256": "5ddf84af9b0e481f87c9dfe67066ea940a02e7732fca3aaf84c4828a5c94df8b",
+            "candidateSha256": "c03e0aa568b29e2e143ac0498f22eae72f23b597e943e3751ec1b43ebb4eebf2",
+            "selectionSha256": "7f4e95e75d25dad61d23e40ace5d82e69a430a6d35ef9db4073dfb557a94dc98"
+          }
+        },
+        "MANTEL_GARLAND_LIT_A": {
+          "x": 6,
+          "y": 0,
+          "w": 3,
+          "h": 4,
+          "footprintRows": 0,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_HOLIDAYS_BRIGHT_R00C06_003",
+            "sourceSha256": "5ddf84af9b0e481f87c9dfe67066ea940a02e7732fca3aaf84c4828a5c94df8b",
+            "candidateSha256": "66a56fa63dc348c5185e748a4090d97e33d9d2828832570564b316235e761202",
+            "selectionSha256": "41f163d93e639dc4bef245b4e0ab344987b5bd97e8fbc160cc05f5f16e70b0df"
+          }
+        },
+        "MANTEL_GARLAND_LIT_B": {
+          "x": 9,
+          "y": 0,
+          "w": 3,
+          "h": 4,
+          "footprintRows": 0,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_HOLIDAYS_BRIGHT_R00C09_004",
+            "sourceSha256": "5ddf84af9b0e481f87c9dfe67066ea940a02e7732fca3aaf84c4828a5c94df8b",
+            "candidateSha256": "eaa7a29a473f9fed8807e7454ca4f6de2f002555858e5ca978caa94f18e55851",
+            "selectionSha256": "13248531a95d018aa7d4db0cafbe705e14990cf0dec5a118ddd004553ef90ca7"
+          }
+        },
+        "NONBINARY_PRIDE_FLAG": {
+          "x": 0,
+          "y": 4,
+          "w": 2,
+          "h": 1,
+          "footprintRows": 0,
+          "class": "wall-mount",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "wall"
+          ],
+          "placementAnchors": [
+            "structure"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_HOLIDAYS_BRIGHT_R04C13_020",
+            "sourceSha256": "5ddf84af9b0e481f87c9dfe67066ea940a02e7732fca3aaf84c4828a5c94df8b",
+            "candidateSha256": "66638c85116ac8e647d1fccc7ac7754574f89c4b2dfa1bda90acad3415770a37",
+            "selectionSha256": "e83059f4ed7e7643dc2981a1337184703d5c32f94eeca3babe2f95232972f38a"
+          }
+        },
+        "PROGRESS_PRIDE_FLAG": {
+          "x": 2,
+          "y": 4,
+          "w": 2,
+          "h": 1,
+          "footprintRows": 0,
+          "class": "wall-mount",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "wall"
+          ],
+          "placementAnchors": [
+            "structure"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_HOLIDAYS_BRIGHT_R05C00_021",
+            "sourceSha256": "5ddf84af9b0e481f87c9dfe67066ea940a02e7732fca3aaf84c4828a5c94df8b",
+            "candidateSha256": "ecc4c134f07002caf5319604ec50e81b61f9f530910fe1ed600ff5a05640964b",
+            "selectionSha256": "7da2330d05c713027d80f47669cf9eb7a303356fc4a98f9421dfc907f8535347"
+          }
+        },
+        "PURPLE_PRESENT": {
+          "x": 9,
+          "y": 5,
+          "w": 1,
+          "h": 1,
+          "footprintRows": 0,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_HOLIDAYS_BRIGHT_R05C02_022",
+            "sourceSha256": "5ddf84af9b0e481f87c9dfe67066ea940a02e7732fca3aaf84c4828a5c94df8b",
+            "candidateSha256": "6915d2c68e9a30b22d78e66116dd766ed2c09ae208a5d5bce3791c6bec8a8683",
+            "selectionSha256": "65be9e603e3ccad2e5e105a9f5527d811253992d3cfb074e2a8ec88008000edb"
+          }
+        },
+        "RAINBOW_FLAG": {
+          "x": 4,
+          "y": 4,
+          "w": 2,
+          "h": 1,
+          "footprintRows": 0,
+          "class": "wall-mount",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "wall"
+          ],
+          "placementAnchors": [
+            "structure"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_HOLIDAYS_BRIGHT_R05C03_023",
+            "sourceSha256": "5ddf84af9b0e481f87c9dfe67066ea940a02e7732fca3aaf84c4828a5c94df8b",
+            "candidateSha256": "e6c8de0631f41291d655f4a70523ecfcab4065e4c7519b9ebcd18da1fd74048d",
+            "selectionSha256": "861ae65bc76687ac88a65c81a62893c64611f023a99133cfd2c405c739905c2c"
+          }
+        },
+        "RED_BOW": {
+          "x": 10,
+          "y": 5,
+          "w": 1,
+          "h": 1,
+          "footprintRows": 0,
+          "class": "wall-mount",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "wall"
+          ],
+          "placementAnchors": [
+            "structure"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_HOLIDAYS_BRIGHT_R05C05_024",
+            "sourceSha256": "5ddf84af9b0e481f87c9dfe67066ea940a02e7732fca3aaf84c4828a5c94df8b",
+            "candidateSha256": "f2076981ae84408398459ec90dd04d1390e1b824cc3d39d8ed2f55deb35d4e21",
+            "selectionSha256": "ffa204f9f404472581f297ae6978195c05151b825fec9bdf1433d99509ea2f17"
+          }
+        },
+        "SMALL_GOLD_PRESENT": {
+          "x": 11,
+          "y": 5,
+          "w": 1,
+          "h": 1,
+          "footprintRows": 0,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_HOLIDAYS_BRIGHT_R05C06_025",
+            "sourceSha256": "5ddf84af9b0e481f87c9dfe67066ea940a02e7732fca3aaf84c4828a5c94df8b",
+            "candidateSha256": "d6c7074b02d7ee93fa9e226304e5fdc9e2e1f01379de6a732f023026dc51610c",
+            "selectionSha256": "e708e46a455f50fe423567c3096764bdf6269bec2ceb9e2d3a1e5a1482474da1"
+          }
+        },
+        "SMALL_GRAY_PRESENT": {
+          "x": 12,
+          "y": 5,
+          "w": 1,
+          "h": 1,
+          "footprintRows": 0,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_HOLIDAYS_BRIGHT_R05C07_026",
+            "sourceSha256": "5ddf84af9b0e481f87c9dfe67066ea940a02e7732fca3aaf84c4828a5c94df8b",
+            "candidateSha256": "1e8ff89b5e1dedf0675ba5749b6e0dac1b64d216aaa8af6759cd737dcf6135ce",
+            "selectionSha256": "bdc8ebc5ca3e3deddc04b42680fcd7ab8ffedbe32f622469e93403ea64bbcc65"
+          }
+        },
+        "STRING_LIGHTS_LIT_A": {
+          "x": 6,
+          "y": 4,
+          "w": 2,
+          "h": 1,
+          "footprintRows": 0,
+          "class": "wall-mount",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "wall"
+          ],
+          "placementAnchors": [
+            "structure"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_HOLIDAYS_BRIGHT_R05C08_027",
+            "sourceSha256": "5ddf84af9b0e481f87c9dfe67066ea940a02e7732fca3aaf84c4828a5c94df8b",
+            "candidateSha256": "c49ddbb87be3b39258b3229ccfea9f06d2705a84bdbba3f115dec880602ca086",
+            "selectionSha256": "546bee9bd6635245e10bf6980af386c9a1b5f1593681c513847e89b4a69b4277"
+          }
+        },
+        "STRING_LIGHTS_LIT_B": {
+          "x": 8,
+          "y": 4,
+          "w": 2,
+          "h": 1,
+          "footprintRows": 0,
+          "class": "wall-mount",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "wall"
+          ],
+          "placementAnchors": [
+            "structure"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_HOLIDAYS_BRIGHT_R05C10_028",
+            "sourceSha256": "5ddf84af9b0e481f87c9dfe67066ea940a02e7732fca3aaf84c4828a5c94df8b",
+            "candidateSha256": "7b12e89b9468f4a37a8ac7378a00aeb4423e879c3b9419d54a7806f4c133d459",
+            "selectionSha256": "80ae406556623e398483c5147efbe5fe70db7c2b207ccdfbe3069ff17a135170"
+          }
+        },
+        "TRANSGENDER_PRIDE_FLAG": {
+          "x": 10,
+          "y": 4,
+          "w": 2,
+          "h": 1,
+          "footprintRows": 0,
+          "class": "wall-mount",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "wall"
+          ],
+          "placementAnchors": [
+            "structure"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_HOLIDAYS_BRIGHT_R05C12_029",
+            "sourceSha256": "5ddf84af9b0e481f87c9dfe67066ea940a02e7732fca3aaf84c4828a5c94df8b",
+            "candidateSha256": "8f03e2e5d6cc9ea9f133bf4ca8422c184f957fce2482b7641cd33f6b93e596b6",
+            "selectionSha256": "3897614701fb398ae7334a11f177f9c700fd65a10e9b40e86f74e12681133e56"
+          }
+        },
+        "WHITE_BOW": {
+          "x": 13,
+          "y": 5,
+          "w": 1,
+          "h": 1,
+          "footprintRows": 0,
+          "class": "wall-mount",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "wall"
+          ],
+          "placementAnchors": [
+            "structure"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_HOLIDAYS_BRIGHT_R05C14_030",
+            "sourceSha256": "5ddf84af9b0e481f87c9dfe67066ea940a02e7732fca3aaf84c4828a5c94df8b",
+            "candidateSha256": "4f9e69ae4911e680a8b09d14cd2363f6601e7e957bbdf35e0cf99ac79299c9be",
+            "selectionSha256": "a752eedbf8e73d074011290bc47fb64d837582131f33d8e992848d55940df897"
+          }
+        },
+        "WHITE_PRESENT": {
+          "x": 14,
+          "y": 5,
+          "w": 1,
+          "h": 1,
+          "footprintRows": 0,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_HOLIDAYS_BRIGHT_R05C15_031",
+            "sourceSha256": "5ddf84af9b0e481f87c9dfe67066ea940a02e7732fca3aaf84c4828a5c94df8b",
+            "candidateSha256": "d65da74f9b761d00cbd908a3f6bd02b16a4ed92b0d2b853bdb60f6c43d2c00f1",
+            "selectionSha256": "dc3f369792767d454c2720b804f63a6507be476cb92bdba9d20f45b4a837e9ec"
+          }
+        },
+        "WREATH_LIT_A": {
+          "x": 15,
+          "y": 5,
+          "w": 1,
+          "h": 1,
+          "footprintRows": 0,
+          "class": "wall-mount",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "wall"
+          ],
+          "placementAnchors": [
+            "structure"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_HOLIDAYS_BRIGHT_R06C00_032",
+            "sourceSha256": "5ddf84af9b0e481f87c9dfe67066ea940a02e7732fca3aaf84c4828a5c94df8b",
+            "candidateSha256": "310095e425f92f45725186338fc2af77ea2cde010f8138c62f89582024673e35",
+            "selectionSha256": "0497e5a7323b541f5725397f935f853ae8134751333f62dcf68cd708f6896d5d"
+          }
+        },
+        "WREATH_LIT_B": {
+          "x": 0,
+          "y": 6,
+          "w": 1,
+          "h": 1,
+          "footprintRows": 0,
+          "class": "wall-mount",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "wall"
+          ],
+          "placementAnchors": [
+            "structure"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_HOLIDAYS_BRIGHT_R06C01_033",
+            "sourceSha256": "5ddf84af9b0e481f87c9dfe67066ea940a02e7732fca3aaf84c4828a5c94df8b",
+            "candidateSha256": "f6538dc4885fd03785729b60b5e763b8c552ea9239e74c11903bf80a2523db30",
+            "selectionSha256": "30257729b4435ae9a6332da789ae4975282997e408918324b809dd0d2b928605"
+          }
+        },
+        "YELLOW_PRESENT": {
+          "x": 1,
+          "y": 6,
+          "w": 1,
+          "h": 1,
+          "footprintRows": 0,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_HOLIDAYS_BRIGHT_R06C02_034",
+            "sourceSha256": "5ddf84af9b0e481f87c9dfe67066ea940a02e7732fca3aaf84c4828a5c94df8b",
+            "candidateSha256": "44425ce2375603fb19d9825b38ec7d006d4736ac91d401d8232963a0436e9365",
+            "selectionSha256": "41854f79bac655a2b3548754a91875ddc74a6a04e52bcf5b9626762c60d1c347"
+          }
+        }
+      }
+    },
+    {
+      "image": "drawn-holidays/prefabs-authored-holidays-drawn.png",
+      "packName": "props-authored-holidays-drawn",
+      "retone": "lut",
+      "copyright": "Holidays, drawn for Manytowns",
+      "columns": 16,
+      "rows": 4,
+      "prefabs": {
+        "BAT_GARLAND": {
+          "x": 6,
+          "y": 0,
+          "w": 2,
+          "h": 1,
+          "footprintRows": 0,
+          "class": "wall-mount",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "wall"
+          ],
+          "placementAnchors": [
+            "structure"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_HOLIDAYS_DRAWN_R00C06_007",
+            "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
+            "candidateSha256": "0dfa4c8f999f452f7051a77eb4268d543567ac57aa693075ca715b1030379f22",
+            "selectionSha256": "4175a47e533843fd6299c0bedc63c766972d05530332f1a498e43858c5090fcf"
+          }
+        },
+        "BIRTHDAY_CAKE_LIT_A": {
+          "x": 0,
+          "y": 2,
+          "w": 1,
+          "h": 1,
+          "footprintRows": 0,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_HOLIDAYS_DRAWN_R00C08_008",
+            "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
+            "candidateSha256": "242f675216c7c055836f496b5f96000be690deee99a56120c05cd51ac604c739",
+            "selectionSha256": "74a17186fdbcc34e35ea90aba6fb37e2329f90febf8d2470bf3d34769d5360ee"
+          }
+        },
+        "BIRTHDAY_CAKE_LIT_B": {
+          "x": 1,
+          "y": 2,
+          "w": 1,
+          "h": 1,
+          "footprintRows": 0,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_HOLIDAYS_DRAWN_R00C09_009",
+            "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
+            "candidateSha256": "f05ed16421f6d8b40732e7cf6fe5dd6056956ae5701efa37248554b00b230e08",
+            "selectionSha256": "00c36655378ac05b7c5a029ef3af7df8d006df7f45882230f6f559d7176f400a"
+          }
+        },
+        "BIRTHDAY_CAKE_UNLIT": {
+          "x": 2,
+          "y": 2,
+          "w": 1,
+          "h": 1,
+          "footprintRows": 0,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_HOLIDAYS_DRAWN_R00C10_010",
+            "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
+            "candidateSha256": "b6c8822e135d3cc405fe4b01daa7187e81769fe74ac601a1c67b4adcdbd8b8cb",
+            "selectionSha256": "51c8f1f6f22ca7dd3ecbe8a155e7bfa1bcf0492cc5ddf19440fe8fa48f572966"
+          }
+        },
+        "BLUE_AND_WHITE_BALLOONS": {
+          "x": 0,
+          "y": 0,
+          "w": 1,
+          "h": 2,
+          "footprintRows": 1,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "exterior",
+            "interior",
+            "residential",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_HOLIDAYS_DRAWN_R00C00_001",
+            "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
+            "candidateSha256": "e49fa32b46227c2637c05754793d4a550a62b17a04f429837370226296a95895",
+            "selectionSha256": "ca06aebc9a89667a7e2ebf2db609c6f630222c89612618be05510300d68e9b96"
+          }
+        },
+        "BOWL_OF_CANDY": {
+          "x": 3,
+          "y": 2,
+          "w": 1,
+          "h": 1,
+          "footprintRows": 0,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_HOLIDAYS_DRAWN_R00C11_011",
+            "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
+            "candidateSha256": "2e7198a24e409f69dc46dfec1252af22680aa777409da4c02a480e6ba499b646",
+            "selectionSha256": "aea9bebaefabf740d1a8652859edf2eaf6f4a1e4ef0d2226a28a8c8d2e8df22f"
+          }
+        },
+        "BRIGHT_BALLOONS": {
+          "x": 1,
+          "y": 0,
+          "w": 1,
+          "h": 2,
+          "footprintRows": 1,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "exterior",
+            "interior",
+            "residential",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_HOLIDAYS_DRAWN_R00C01_002",
+            "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
+            "candidateSha256": "48170b72c174a294eafcf358c3a9ed2d1d26e4bf6c60e007d2b47e8b13957c12",
+            "selectionSha256": "db3482cc4da684cd22a9c45a3bd3d106f7d99a6030f7b08a1afaac5af4bd204a"
+          }
+        },
+        "BRIGHT_BUNTING": {
+          "x": 8,
+          "y": 0,
+          "w": 2,
+          "h": 1,
+          "footprintRows": 0,
+          "class": "wall-mount",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "wall"
+          ],
+          "placementAnchors": [
+            "structure"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_HOLIDAYS_DRAWN_R00C12_012",
+            "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
+            "candidateSha256": "7c6af48258f2d03af7589801d14df6c79116236d2cc91060ddb2ae6924cd2110",
+            "selectionSha256": "e052c40eb007f9609d41093b92f2fcc264749ee2ec3f090335507a987ee4bce5"
+          }
+        },
+        "CARVED_PUMPKIN_LIT_A": {
+          "x": 4,
+          "y": 2,
+          "w": 1,
+          "h": 1,
+          "footprintRows": 1,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "exterior",
+            "interior",
+            "residential",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_HOLIDAYS_DRAWN_R00C14_013",
+            "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
+            "candidateSha256": "d7049721c7a3f57dc93dd9a10f88fa42095a2383c82c7fbf44c712fa469ced84",
+            "selectionSha256": "5b25abc942e56ff0868038a5268a0ee7d379fc14fb51e86a962cc434b0b5ae1e"
+          }
+        },
+        "CARVED_PUMPKIN_LIT_B": {
+          "x": 5,
+          "y": 2,
+          "w": 1,
+          "h": 1,
+          "footprintRows": 1,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "exterior",
+            "interior",
+            "residential",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_HOLIDAYS_DRAWN_R00C15_014",
+            "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
+            "candidateSha256": "68cd26af064cdb1fd1bcfb53db818dfbff468112d3b02b03e395421e18813236",
+            "selectionSha256": "7c811784b8cb44135d164b51866fa331e25e85555e45abd9285095e984762e4f"
+          }
+        },
+        "CARVED_PUMPKIN_UNLIT": {
+          "x": 6,
+          "y": 2,
+          "w": 1,
+          "h": 1,
+          "footprintRows": 1,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "exterior",
+            "interior",
+            "residential",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_HOLIDAYS_DRAWN_R02C00_015",
+            "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
+            "candidateSha256": "9b50fa3aef31aa08bfdb4be56ab71057c358b7a8850af088b54454dd38291e9e",
+            "selectionSha256": "d5f3e786220e742b6f491d7ef8f5543160980ee91553de25ef3737e491c968dd"
+          }
+        },
+        "GINGERBREAD_HOUSE": {
+          "x": 7,
+          "y": 2,
+          "w": 1,
+          "h": 1,
+          "footprintRows": 0,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_HOLIDAYS_DRAWN_R02C01_016",
+            "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
+            "candidateSha256": "8bd49301b9347b4f799c1aa5bcef1b5a390149f97a5ccb188078a10461e47c00",
+            "selectionSha256": "70aae49d3156b85ecae51449cf81c8161dd0a4b6eb55e0c93015da8bd882912c"
+          }
+        },
+        "GRAVESTONE": {
+          "x": 8,
+          "y": 2,
+          "w": 1,
+          "h": 1,
+          "footprintRows": 1,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "exterior",
+            "interior",
+            "residential",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_HOLIDAYS_DRAWN_R02C02_017",
+            "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
+            "candidateSha256": "02f6c8c05b9eb5df613811dd89d9fdb8f0a8cf70ed626e96ad6ea9ee2fcd0fa9",
+            "selectionSha256": "fb8b569e7379b7486552594900141216371fb9a4ecb40d075effc4aab4e60780"
+          }
+        },
+        "GREEN_STOCKING": {
+          "x": 9,
+          "y": 2,
+          "w": 1,
+          "h": 1,
+          "footprintRows": 0,
+          "class": "wall-mount",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "wall"
+          ],
+          "placementAnchors": [
+            "structure"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_HOLIDAYS_DRAWN_R02C03_018",
+            "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
+            "candidateSha256": "b1a8cac37a10253e483727d317c8d82366647ae106a0e8f52692d17e0f1f9e09",
+            "selectionSha256": "98167c465ebc663702052eee1149fb538f8fbf8654e3b16601a9b58047c6ee0e"
+          }
+        },
+        "HANGING_GHOST": {
+          "x": 2,
+          "y": 0,
+          "w": 1,
+          "h": 2,
+          "footprintRows": 0,
+          "class": "wall-mount",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "wall"
+          ],
+          "placementAnchors": [
+            "structure"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_HOLIDAYS_DRAWN_R00C02_003",
+            "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
+            "candidateSha256": "916c1af438657cf977c71bc48945004f647996f78f4b7bd722cffb9e4cb70762",
+            "selectionSha256": "58e81ae969af0fafd629eccacd5dc965fe0a2feedb0abeed91de1fd7d136ac2c"
+          }
+        },
+        "KINARA_LIT_A": {
+          "x": 10,
+          "y": 2,
+          "w": 1,
+          "h": 1,
+          "footprintRows": 0,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_HOLIDAYS_DRAWN_R02C04_019",
+            "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
+            "candidateSha256": "beceacbaf13880c40d00ca41c277c407c9d71cda34bfef5214f8ae93e5385af3",
+            "selectionSha256": "fd8c107e44d03c7003d8d9613c2b2dc9b85c34e87b9af85d295b89ec337b18a8"
+          }
+        },
+        "KINARA_LIT_B": {
+          "x": 11,
+          "y": 2,
+          "w": 1,
+          "h": 1,
+          "footprintRows": 0,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_HOLIDAYS_DRAWN_R02C05_020",
+            "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
+            "candidateSha256": "74ea27004cc348f91816f13b2aaa1094ea714eda888166096481df22dcdf053f",
+            "selectionSha256": "e2086478a3e1b319b1943152ac1e9c543af9c9ffeddc841bf8085d2df768351a"
+          }
+        },
+        "KINARA_UNLIT": {
+          "x": 12,
+          "y": 2,
+          "w": 1,
+          "h": 1,
+          "footprintRows": 0,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_HOLIDAYS_DRAWN_R02C06_021",
+            "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
+            "candidateSha256": "95bdc3ca14c696df3ae1d9a528a0ee4525d1f987217d14c5304cea1c33ff42f1",
+            "selectionSha256": "771c6e0d17e57468c26583197ab42c92e7471896e416421bb965d6ddda7bffc4"
+          }
+        },
+        "MENORAH_LIT_A": {
+          "x": 13,
+          "y": 2,
+          "w": 1,
+          "h": 1,
+          "footprintRows": 0,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_HOLIDAYS_DRAWN_R02C07_022",
+            "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
+            "candidateSha256": "f399a55646eb0ec66d2b827b6116bc47448304caf88d4a2705856bb45d5570ef",
+            "selectionSha256": "8548db3e21ab2db416f629da7d0be8bc7e347be1df15b5d7f0c0a160f8a67606"
+          }
+        },
+        "MENORAH_LIT_B": {
+          "x": 14,
+          "y": 2,
+          "w": 1,
+          "h": 1,
+          "footprintRows": 0,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_HOLIDAYS_DRAWN_R02C08_023",
+            "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
+            "candidateSha256": "1a21442705c6cb958df0c94319aed617cc944c3e4696e4fdbce6015b735c0926",
+            "selectionSha256": "d1a2a01eddd1efefd1b8d1f5d0f277fe6024627d8896d5843b1df9fc9a74f06e"
+          }
+        },
+        "MENORAH_UNLIT": {
+          "x": 15,
+          "y": 2,
+          "w": 1,
+          "h": 1,
+          "footprintRows": 0,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_HOLIDAYS_DRAWN_R02C09_024",
+            "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
+            "candidateSha256": "b6d62d71b8eccaf05d8cd70ca0ff157e18a32b4b70a57c6bc7045fdedc7876df",
+            "selectionSha256": "7e1558570c6e45b3d464684bb0dcceca9277478f6fc65a048f1af6c950751567"
+          }
+        },
+        "ORANGE_AND_BLACK_BUNTING": {
+          "x": 10,
+          "y": 0,
+          "w": 2,
+          "h": 1,
+          "footprintRows": 0,
+          "class": "wall-mount",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "wall"
+          ],
+          "placementAnchors": [
+            "structure"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_HOLIDAYS_DRAWN_R02C10_025",
+            "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
+            "candidateSha256": "bcba90c75f277d4a7a1bb8d5d8c85eed438bfbc19c3d3ae4ae4876a217385a58",
+            "selectionSha256": "271948d10601de0141692b03ca5ffd058cbf6309f539371dd9f31d73573aebf5"
+          }
+        },
+        "PAPER_STREAMERS": {
+          "x": 12,
+          "y": 0,
+          "w": 2,
+          "h": 1,
+          "footprintRows": 0,
+          "class": "wall-mount",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "wall"
+          ],
+          "placementAnchors": [
+            "structure"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_HOLIDAYS_DRAWN_R02C12_026",
+            "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
+            "candidateSha256": "1003f7e5eab6618754dd74d98d70bc6953cc8280250d54d11543edb01899389e",
+            "selectionSha256": "87e0b876d71d53ed5c74e09cf97b92233bf2040c5a4dece0150d5a986f28bf85"
+          }
+        },
+        "PARTY_HATS": {
+          "x": 0,
+          "y": 3,
+          "w": 1,
+          "h": 1,
+          "footprintRows": 0,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_HOLIDAYS_DRAWN_R02C14_027",
+            "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
+            "candidateSha256": "b6df2fd91fbeaf346f430a0ad2e6000790a8c45e93d16b7b93716a8f477bdda5",
+            "selectionSha256": "a68ad7a51ecadc5ae96c3230e8d5ae307de5534ca0e59bb008d40256728df0f9"
+          }
+        },
+        "PUMPKIN": {
+          "x": 1,
+          "y": 3,
+          "w": 1,
+          "h": 1,
+          "footprintRows": 1,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "exterior",
+            "interior",
+            "residential",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_HOLIDAYS_DRAWN_R02C15_028",
+            "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
+            "candidateSha256": "1f5864d10d0bd24480668eebb11dbe77b41bce7c542aac775246bec8b437bfd2",
+            "selectionSha256": "a6e4ddfc8537d5f3304a267637cb3ca9a642e2d88f214d9fcfb3a080a78b5d10"
+          }
+        },
+        "PUNCH_BOWL": {
+          "x": 2,
+          "y": 3,
+          "w": 1,
+          "h": 1,
+          "footprintRows": 0,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_HOLIDAYS_DRAWN_R03C00_029",
+            "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
+            "candidateSha256": "ee3d6da035567d3fd1effb8cb6a32ee4e847c6839820c0e8f52a450f4153c9f2",
+            "selectionSha256": "515669c7b3a735d181606200d6b99bd76e38a7236a2d508f9a74322dc18c9ff1"
+          }
+        },
+        "PURPLE_AND_ORANGE_BALLOONS": {
+          "x": 3,
+          "y": 0,
+          "w": 1,
+          "h": 2,
+          "footprintRows": 1,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "exterior",
+            "interior",
+            "residential",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_HOLIDAYS_DRAWN_R00C03_004",
+            "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
+            "candidateSha256": "477af66cd1efc27ec8f064255fc3256e927d14c982942210256a934507a38d6c",
+            "selectionSha256": "c6de51935d7baef5b8969ea912b5467bfaea34d9888266831ae4aea445537e4f"
+          }
+        },
+        "RED_AND_WHITE_BALLOONS": {
+          "x": 4,
+          "y": 0,
+          "w": 1,
+          "h": 2,
+          "footprintRows": 1,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "exterior",
+            "interior",
+            "residential",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_HOLIDAYS_DRAWN_R00C04_005",
+            "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
+            "candidateSha256": "2986bac9af6b8a87062db6dc1bea041131002b54561d0b51082d327c924433de",
+            "selectionSha256": "ef3253d495370bf81b7758e28fcce715d3834b46fdc51f763118dc835333383a"
+          }
+        },
+        "RED_STOCKING": {
+          "x": 3,
+          "y": 3,
+          "w": 1,
+          "h": 1,
+          "footprintRows": 0,
+          "class": "wall-mount",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "wall"
+          ],
+          "placementAnchors": [
+            "structure"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_HOLIDAYS_DRAWN_R03C01_030",
+            "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
+            "candidateSha256": "06491e7309cccd3b32384d6b019ebae81a5b2e7a36a22cd984088435aa5a2a3d",
+            "selectionSha256": "e8165bd0739a9297f8c06c08d1beeb6c8d987f22f0632b132360fdf0faa2bd32"
+          }
+        },
+        "SMALL_PUMPKINS": {
+          "x": 4,
+          "y": 3,
+          "w": 1,
+          "h": 1,
+          "footprintRows": 0,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "exterior",
+            "interior",
+            "residential",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_HOLIDAYS_DRAWN_R03C02_031",
+            "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
+            "candidateSha256": "34a52005debf37e8acbd22ff5f522c61801503da9fda0d167c6e26d484e101fb",
+            "selectionSha256": "29a4f371e0fee12a50fdbb22430e7318c2f00d46955137afe4c4e63c447398a1"
+          }
+        },
+        "SNOWMAN": {
+          "x": 5,
+          "y": 0,
+          "w": 1,
+          "h": 2,
+          "footprintRows": 1,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "exterior",
+            "interior",
+            "residential",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_HOLIDAYS_DRAWN_R00C05_006",
+            "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
+            "candidateSha256": "f9da317ca4b48a659ef1f2de75cff463d4d6abebeeda99af0226dafbe49e0b77",
+            "selectionSha256": "4df3cde51b33ba0b873593c469b0fdd08e435a413cdcededad480d57aa990465"
+          }
+        },
+        "WHITE_AND_GOLD_BUNTING": {
+          "x": 14,
+          "y": 0,
+          "w": 2,
+          "h": 1,
+          "footprintRows": 0,
+          "class": "wall-mount",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "wall"
+          ],
+          "placementAnchors": [
+            "structure"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_HOLIDAYS_DRAWN_R03C03_032",
+            "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
+            "candidateSha256": "2bf1600bbdb479b81e156ad64205f5dc34fb24e0bc7a7502399329e76c3f8950",
+            "selectionSha256": "6659bfe05f6c08700b229810c13ca2c665e1afd4c428ea048d18da002a6f38d8"
+          }
+        },
+        "WHITE_PUMPKIN": {
+          "x": 5,
+          "y": 3,
+          "w": 1,
+          "h": 1,
+          "footprintRows": 1,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "exterior",
+            "interior",
+            "residential",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_HOLIDAYS_DRAWN_R03C05_033",
+            "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
+            "candidateSha256": "2cd419f84d1a9c643161364ea8d4c449e93ead17a424e207d78eab8a6cc0eae1",
+            "selectionSha256": "d0944ccbf972a9bc5988e8b8930a8c9551e88de9687d0269d6cd9e7f71b6ce68"
+          }
+        },
+        "WITCH_HAT": {
+          "x": 6,
+          "y": 3,
+          "w": 1,
+          "h": 1,
+          "footprintRows": 0,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_HOLIDAYS_DRAWN_R03C06_034",
+            "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
+            "candidateSha256": "3218117d02b0e2b61a9df048255531c4a2e6253cae15dd73b61bd05d4810404f",
+            "selectionSha256": "9613c41bfef7da7543c6ab64406d3ca29180387fe11584a7b116d973e4882e00"
+          }
+        }
+      }
+    }
+  ]
+}

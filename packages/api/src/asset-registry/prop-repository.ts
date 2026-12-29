@@ -249,6 +249,45 @@ export interface WorldPropManifestActivationResult {
   pendingReviewCount: number;
 }
 
+/** What a prop is called until somebody names it: "ROCK_R00C00" as "Rock R00C00". */
+const spelledOut = (prefabName: string): string =>
+  prefabName
+    .replace(/_/gu, " ")
+    .replace(/[A-Z]+/gu, (word) => word[0]! + word.slice(1).toLowerCase());
+
+/** Gives a prop the name it has since been given, unless staff chose one. The old one still finds it. */
+async function withOwnName(
+  tx: AssetTransaction,
+  before: AssetRow,
+  item: WorldPropManifestItem,
+): Promise<AssetRow> {
+  const { displayName, aliases } = before;
+  if (displayName === item.displayName || displayName !== spelledOut(item.prefabName))
+    return before;
+  const [after] = await tx
+    .update(schema.assetRegistry)
+    .set({
+      displayName: item.displayName,
+      aliases: [...aliases.filter((name) => name !== displayName), displayName].slice(-32),
+      updatedBy: null,
+      updatedAt: nextMutationTime(before),
+    })
+    .where(eq(schema.assetRegistry.id, before.id))
+    .returning();
+  invariant(after, `activation lost ${before.manifestKey}`);
+  await appendAudit(tx, {
+    assetId: after.id,
+    actorKind: "system",
+    action: "manifest_renamed",
+    fromState: auditSnapshot(before),
+    toState: auditSnapshot(after),
+    field: "displayName",
+    oldValue: displayName,
+    newValue: after.displayName,
+  });
+  return after;
+}
+
 /** Reconcile compiler identities without overwriting any staff-owned policy metadata. */
 export async function activateWorldPropManifest(
   manifest: WorldPropManifest,
@@ -328,8 +367,9 @@ export async function activateWorldPropManifest(
       }
     }
 
-    for (const before of beforeRows) {
-      const item = manifestItems.get(before.manifestKey);
+    for (const row of beforeRows) {
+      const item = manifestItems.get(row.manifestKey);
+      const before = item ? await withOwnName(tx, row, item) : row;
       let healthStatus = before.healthStatus;
       let healthReasons = [...before.healthReasons];
       let currentSourceSpineSha256 = before.currentSourceSpineSha256;

@@ -25,6 +25,7 @@ import {
   SETTING_SHEETS_FOLDER,
   SHARED_SHEETS_LIST,
   sheetsFolderOf,
+  themeSheetsFolder,
 } from "./released-art.ts";
 import { zipFiles } from "./zip.ts";
 
@@ -88,18 +89,32 @@ export async function collectSharedSheets(
 }
 
 /**
- * Puts the finished sheets of a game's props and of its setting's in its site's map storage, from
- * the folders that `game:props` made. Says whether they had to be.
+ * Puts the finished sheets of a game's props, of its setting's and of the engine's packs it turned on
+ * in its site's map storage, from the folders that `game:props` made. Says whether they had to be.
  */
 export async function installGameSheets(
   target: BuildTarget,
-  { game, setting }: Pick<GameProps, "game" | "setting">,
+  {
+    game,
+    setting,
+    themes = [],
+    ...own
+  }: Pick<GameProps, "game" | "setting" | "themes"> &
+    Partial<Pick<GameProps, "sheets" | "grounds">>,
   fetchImpl: typeof fetch = fetch,
 ): Promise<boolean> {
+  let isNew = false;
+  for (const theme of themes) {
+    const into = themeSheetsFolder(theme.game);
+    isNew = (await installSheetsOf(target, theme.game, into, fetchImpl)) || isNew;
+  }
   const under = setting
     ? await installSheetsOf(target, setting.game, SETTING_SHEETS_FOLDER, fetchImpl)
     : false;
-  return (await installSheetsOf(target, game, GAME_SHEETS_FOLDER, fetchImpl)) || under;
+  // With only the engine's packs, it has no sheets of its own.
+  const isBare = themes.length > 0 && own.sheets?.length === 0 && !own.grounds;
+  if (isBare) return isNew || under;
+  return (await installSheetsOf(target, game, GAME_SHEETS_FOLDER, fetchImpl)) || isNew || under;
 }
 
 const installSheetsOf = (

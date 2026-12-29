@@ -1,0 +1,1177 @@
+{
+  "schemaVersion": "prop-candidate-decisions@1",
+  "decisions": {
+    "AUTHORED_SHOPS_BRIGHT_R00C00_001": {
+      "source": "authored-shops-bright",
+      "sourceSha256": "af43d05746b357d852bb02e56643f65fa03ab6b233d079908bb030537549f223",
+      "candidateSha256": "48f4f79ce4595daa3af67bb1a4cb1f5dba8a9fcd73c00ab4e49071b486fe3277",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "ROUND_FABRIC_BASKET",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 1,
+        "rows": 1
+      },
+      "selectionSha256": "6e596f4fe108c77e01074f128f76037e9911bd5e636fc27b7d77e5c88a018659",
+      "approvalConfigSha256": "3cef59cac8ea52619bca0d987053de99533b4ea6171e55ae2025ba86dad8a707",
+      "approvalReference": "shops-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T23:46:00+00:00",
+      "updatedAt": "2026-12-28T23:46:00+00:00"
+    },
+    "AUTHORED_SHOPS_BRIGHT_R00C01_002": {
+      "source": "authored-shops-bright",
+      "sourceSha256": "af43d05746b357d852bb02e56643f65fa03ab6b233d079908bb030537549f223",
+      "candidateSha256": "795f619a605c4cc943b3a6b29c44502dca445a9dc57593904815b43b1319656c",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "SQUARE_FABRIC_BASKET",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 1,
+        "rows": 1
+      },
+      "selectionSha256": "9ff1326ec81942d5d1ca293485c401385ab795bd25a14a71a6c2120483620be1",
+      "approvalConfigSha256": "ffa16a58c99e8190866cc9892472893a3df3267e987359cd2dc6eb6620723900",
+      "approvalReference": "shops-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T23:46:00+00:00",
+      "updatedAt": "2026-12-28T23:46:00+00:00"
+    },
+    "AUTHORED_SHOPS_BRIGHT_R00C02_003": {
+      "source": "authored-shops-bright",
+      "sourceSha256": "af43d05746b357d852bb02e56643f65fa03ab6b233d079908bb030537549f223",
+      "candidateSha256": "8cd6e118adb9e0f18b661ca93116c0da7a4ad2f175a4376dfc5180582324fe7e",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "BLUE_FABRIC_RACK",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 2,
+        "rows": 1
+      },
+      "selectionSha256": "0668254a1655382dc1888f79c52d004f936696b90e046f9adbbcddf2b5bcb1a2",
+      "approvalConfigSha256": "b41c16f7b81dd730afa8e62cb2691c30c0f7b03b21aca33f0bd5faffa5d9565a",
+      "approvalReference": "shops-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T23:46:00+00:00",
+      "updatedAt": "2026-12-28T23:46:00+00:00"
+    },
+    "AUTHORED_SHOPS_BRIGHT_R00C04_004": {
+      "source": "authored-shops-bright",
+      "sourceSha256": "af43d05746b357d852bb02e56643f65fa03ab6b233d079908bb030537549f223",
+      "candidateSha256": "cac821f897966462a73af841bac9dc0e37ce8ae60246c0d42977a638be5ad378",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "GREEN_FABRIC_RACK",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 2,
+        "rows": 1
+      },
+      "selectionSha256": "6d2401754971b6cda5f2be3945aa14649c38a56d7e2f8dd7eb5b3b5887e5a898",
+      "approvalConfigSha256": "8350d8e92a609d87d53bf744b0f0c1d6e5fe8123444febd46ab8848706748005",
+      "approvalReference": "shops-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T23:46:00+00:00",
+      "updatedAt": "2026-12-28T23:46:00+00:00"
+    },
+    "AUTHORED_SHOPS_BRIGHT_R00C06_005": {
+      "source": "authored-shops-bright",
+      "sourceSha256": "af43d05746b357d852bb02e56643f65fa03ab6b233d079908bb030537549f223",
+      "candidateSha256": "733fb409cd6ffc561d792f7f5d1bab5d9182b94a1950d951b5aa97c11dc06770",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "ORANGE_FABRIC_RACK",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 2,
+        "rows": 1
+      },
+      "selectionSha256": "6f319b3f24c77692192683b516a82d494c269ef6fa92490e1369a855ddc8ad2c",
+      "approvalConfigSha256": "06822dcb5b4312a4b6e6952f2fdb43dd78845028ea361959d892b7847ddcee3e",
+      "approvalReference": "shops-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T23:46:00+00:00",
+      "updatedAt": "2026-12-28T23:46:00+00:00"
+    },
+    "AUTHORED_SHOPS_BRIGHT_R00C08_006": {
+      "source": "authored-shops-bright",
+      "sourceSha256": "af43d05746b357d852bb02e56643f65fa03ab6b233d079908bb030537549f223",
+      "candidateSha256": "730f716731f85961703515c64b07667cefd7d736ccd407c165c4e4f09a3b1233",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "YELLOW_FABRIC_RACK",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 2,
+        "rows": 1
+      },
+      "selectionSha256": "f04bcd9a656aebc55ffb029887c1495240cddb2f6f214c3cdd35710e6a3355d4",
+      "approvalConfigSha256": "6ee8b13325f57e863be1ed33a25956d3f0e92a7a6381d24846f2337bc22e4429",
+      "approvalReference": "shops-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T23:46:00+00:00",
+      "updatedAt": "2026-12-28T23:46:00+00:00"
+    },
+    "AUTHORED_SHOPS_BRIGHT_R00C10_007": {
+      "source": "authored-shops-bright",
+      "sourceSha256": "af43d05746b357d852bb02e56643f65fa03ab6b233d079908bb030537549f223",
+      "candidateSha256": "bdfdd50ae3c2632335f5cafcbe9cf985d2f35e789a89546bb2fbadd7c09b7b5f",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "BLUE_VENDING_MACHINE",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 1,
+        "rows": 1
+      },
+      "selectionSha256": "3718658ba97907cd33c542ab57965c99c3f28324912f5022057e40146cc6c24a",
+      "approvalConfigSha256": "b8c52efa8b0600b566381e422ffa5fa63cc5f9b9ea84af48676529b3ed19d6e2",
+      "approvalReference": "shops-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T23:46:00+00:00",
+      "updatedAt": "2026-12-28T23:46:00+00:00"
+    },
+    "AUTHORED_SHOPS_BRIGHT_R00C11_008": {
+      "source": "authored-shops-bright",
+      "sourceSha256": "af43d05746b357d852bb02e56643f65fa03ab6b233d079908bb030537549f223",
+      "candidateSha256": "99d1f8541079c633333388b07ba980cc18060578745094919fba3962638fee31",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "BROWN_VENDING_MACHINE",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 1,
+        "rows": 1
+      },
+      "selectionSha256": "8a3a69cbfbaa1ca68206d666f75757d975f33a751d2ddaeaad4314f9062bbfee",
+      "approvalConfigSha256": "2fb18cdf6409ef1ab5e1e2557428ea2108babdc8e364908028366c126fde02c8",
+      "approvalReference": "shops-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T23:46:00+00:00",
+      "updatedAt": "2026-12-28T23:46:00+00:00"
+    },
+    "AUTHORED_SHOPS_BRIGHT_R00C12_009": {
+      "source": "authored-shops-bright",
+      "sourceSha256": "af43d05746b357d852bb02e56643f65fa03ab6b233d079908bb030537549f223",
+      "candidateSha256": "a6011b1e1b34bb4bede138f29954a5bf5ea4e028be8ad862f1a3aacb882950da",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "WIDE_BLUE_VENDING_MACHINE",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 2,
+        "rows": 1
+      },
+      "selectionSha256": "b082a2cfcd037051441ef07c02e315d82d7d3c5a4936398b06a8dede8c365aaf",
+      "approvalConfigSha256": "c0269ff3a97153bc53a10976e1b188d94a354795184545cac720115998d16769",
+      "approvalReference": "shops-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T23:46:00+00:00",
+      "updatedAt": "2026-12-28T23:46:00+00:00"
+    },
+    "AUTHORED_SHOPS_BRIGHT_R00C14_010": {
+      "source": "authored-shops-bright",
+      "sourceSha256": "af43d05746b357d852bb02e56643f65fa03ab6b233d079908bb030537549f223",
+      "candidateSha256": "44ac196fe513c5504bb9921d74c7e587eca41391d23c59f8daea341afb479288",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "WIDE_BROWN_VENDING_MACHINE",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 2,
+        "rows": 1
+      },
+      "selectionSha256": "d28963a09f1ba2b6ce7fd9c82e7190b94f91bb5c2d29900b084cf348d9210084",
+      "approvalConfigSha256": "5841b70f2716595cc739900beb445c5fe296f984fa8b965d32c0f89a6459fbcd",
+      "approvalReference": "shops-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T23:46:00+00:00",
+      "updatedAt": "2026-12-28T23:46:00+00:00"
+    },
+    "AUTHORED_SHOPS_BRIGHT_R02C00_011": {
+      "source": "authored-shops-bright",
+      "sourceSha256": "af43d05746b357d852bb02e56643f65fa03ab6b233d079908bb030537549f223",
+      "candidateSha256": "336e77fdd713060544283d22466b31535e02263aeeae3265522f765202a91110",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "BLACK_DRESS_FORM",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 1,
+        "rows": 1
+      },
+      "selectionSha256": "25c0e617a5143e8ccb23d1cd5c626a90970556b4415733fdc3a96332963e60de",
+      "approvalConfigSha256": "26243f6053a7d0712b48b0ece1e53e462fbe0bfbd4744ace6ee56d241c1c9baa",
+      "approvalReference": "shops-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T23:46:00+00:00",
+      "updatedAt": "2026-12-28T23:46:00+00:00"
+    },
+    "AUTHORED_SHOPS_BRIGHT_R02C01_012": {
+      "source": "authored-shops-bright",
+      "sourceSha256": "af43d05746b357d852bb02e56643f65fa03ab6b233d079908bb030537549f223",
+      "candidateSha256": "e7175161a247146a831abc88c3f7a4cdab49f1c43704db235cfb4a33f8dca225",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "CREAM_DRESS_FORM",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 1,
+        "rows": 1
+      },
+      "selectionSha256": "ed2c11755c4d4a30a0fabbce9c8028bb1cb0451bdecd796744f72c2d53197d7d",
+      "approvalConfigSha256": "bcfe034d486dc38a705357a2c5e00986630c7ef530511d7a651ef07078887328",
+      "approvalReference": "shops-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T23:46:00+00:00",
+      "updatedAt": "2026-12-28T23:46:00+00:00"
+    },
+    "AUTHORED_SHOPS_BRIGHT_R02C02_013": {
+      "source": "authored-shops-bright",
+      "sourceSha256": "af43d05746b357d852bb02e56643f65fa03ab6b233d079908bb030537549f223",
+      "candidateSha256": "81adb01d8b1d5bf2fd8c817867ca0d775fa92bf4ce718d95b01591042fcd7a6d",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "BRIGHT_FABRIC_ROLLS",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 1,
+        "rows": 1
+      },
+      "selectionSha256": "ef89cb9df6cbf152d6143c66e638e3528b0860e7c8b32b73dc914e90d20678ec",
+      "approvalConfigSha256": "2f3d54c9d277ddfd74f9ee1a9df0f79af40d91b46cf87add897186d75a4f7361",
+      "approvalReference": "shops-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T23:46:00+00:00",
+      "updatedAt": "2026-12-28T23:46:00+00:00"
+    },
+    "AUTHORED_SHOPS_BRIGHT_R02C03_014": {
+      "source": "authored-shops-bright",
+      "sourceSha256": "af43d05746b357d852bb02e56643f65fa03ab6b233d079908bb030537549f223",
+      "candidateSha256": "93217e7fbb5a4ae3f1c651a792a7e23c759d40a9e87a8f4dd3ffbd31b2a905be",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "DARK_FABRIC_ROLLS",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 1,
+        "rows": 1
+      },
+      "selectionSha256": "9fc30049813d66e7c0ed4730fda3a377a8d94afef999fc79866ee4688c80526b",
+      "approvalConfigSha256": "ef4a7a8d5fe2d1a6cbaf65b4560658f2ef2565e5d75314bbcc62b45ccbac6bb9",
+      "approvalReference": "shops-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T23:46:00+00:00",
+      "updatedAt": "2026-12-28T23:46:00+00:00"
+    },
+    "AUTHORED_SHOPS_BRIGHT_R02C04_015": {
+      "source": "authored-shops-bright",
+      "sourceSha256": "af43d05746b357d852bb02e56643f65fa03ab6b233d079908bb030537549f223",
+      "candidateSha256": "c8df5d48b033031aa2652b9705be5798d6be43d106996eb339835dcbe2cb8a6a",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "SEWING_BASKET",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "e858621d9ac3b0e35d0df7e21079c07372b602ae441c2191c6ec522c42b3d4c4",
+      "approvalConfigSha256": "81778f89bde9b56ba1cde3208a0785f52ae0321030a66244d8ae6bdd2659a40c",
+      "approvalReference": "shops-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T23:46:00+00:00",
+      "updatedAt": "2026-12-28T23:46:00+00:00"
+    },
+    "AUTHORED_SHOPS_BRIGHT_R02C05_016": {
+      "source": "authored-shops-bright",
+      "sourceSha256": "af43d05746b357d852bb02e56643f65fa03ab6b233d079908bb030537549f223",
+      "candidateSha256": "f113d048a6bd65551745e7017ca9673c471403bb34161904073b46c0abd78d4d",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "SHOPPING_CART_E",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 1,
+        "rows": 1
+      },
+      "selectionSha256": "247fd2dc41543eaf71a11c2a5ed8f0db1f66dc3f6dc76f28803bba682cd984fe",
+      "approvalConfigSha256": "664b872eb439127bf15de9a7b0b8f059980a350e34189f4fb0d4dc5b9429e989",
+      "approvalReference": "shops-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T23:46:00+00:00",
+      "updatedAt": "2026-12-28T23:46:00+00:00"
+    },
+    "AUTHORED_SHOPS_BRIGHT_R02C06_017": {
+      "source": "authored-shops-bright",
+      "sourceSha256": "af43d05746b357d852bb02e56643f65fa03ab6b233d079908bb030537549f223",
+      "candidateSha256": "cb427fe26c14c13c4bf9a4ea82f4501271210f5c48418e3a41d620730e5a4a7c",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "SHOPPING_CART_W",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 1,
+        "rows": 1
+      },
+      "selectionSha256": "69a7fb684ea583a8a7e5c6ed24b2110dcbcf5a208afa4cb0ef0102c69dd73f11",
+      "approvalConfigSha256": "36a367a0c91d37be10b3c9b586d21697ae51ff0047cdf9a1a7fb7cae1e21425a",
+      "approvalReference": "shops-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T23:46:00+00:00",
+      "updatedAt": "2026-12-28T23:46:00+00:00"
+    },
+    "AUTHORED_SHOPS_BRIGHT_R02C07_018": {
+      "source": "authored-shops-bright",
+      "sourceSha256": "af43d05746b357d852bb02e56643f65fa03ab6b233d079908bb030537549f223",
+      "candidateSha256": "09e7d4adcb0a400715882234e59f2f9687c42d57f00dd64ce198b0986004632b",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "BLACK_SUIT_FORM",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 1,
+        "rows": 1
+      },
+      "selectionSha256": "1a2c0c1cb31078394fbcd2f9f0016e7e52ead79beb94aef0218cefbf65cbef7f",
+      "approvalConfigSha256": "d6c15955e96fc792bf29cf577fe5ab6b2479f7fc46bba5509a4fa2b54ed9035c",
+      "approvalReference": "shops-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T23:46:00+00:00",
+      "updatedAt": "2026-12-28T23:46:00+00:00"
+    },
+    "AUTHORED_SHOPS_BRIGHT_R02C08_019": {
+      "source": "authored-shops-bright",
+      "sourceSha256": "af43d05746b357d852bb02e56643f65fa03ab6b233d079908bb030537549f223",
+      "candidateSha256": "8494f9556949219fa6b598c070da133264cc2e317a0028585075828742845178",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "CREAM_SUIT_FORM",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 1,
+        "rows": 1
+      },
+      "selectionSha256": "205dbda6890fdfbdb5f960e516421399fc2847ec133bdd9face48283179b694f",
+      "approvalConfigSha256": "57acc4c4dab627c46f7256ab52ede1b8439c0781496170a87b25e524a797751a",
+      "approvalReference": "shops-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T23:46:00+00:00",
+      "updatedAt": "2026-12-28T23:46:00+00:00"
+    },
+    "AUTHORED_SHOPS_BRIGHT_R02C09_020": {
+      "source": "authored-shops-bright",
+      "sourceSha256": "af43d05746b357d852bb02e56643f65fa03ab6b233d079908bb030537549f223",
+      "candidateSha256": "0fa590e13be606400caaa5cc5dce0bd2dff21eae8da8218e724194cec2cb23f1",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "THREAD_RACK",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "wall-mount",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "wall"
+      ],
+      "placementAnchors": [
+        "structure"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "2b94c3b5db2dfc116df7510ae8dfd422f509dfe090cb2a6433812cfd8bd383a6",
+      "approvalConfigSha256": "a522e7e3ad8bd46c0f94f5f49969736ba4a6b6d92dcad1778521b7cfc0941145",
+      "approvalReference": "shops-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T23:46:00+00:00",
+      "updatedAt": "2026-12-28T23:46:00+00:00"
+    },
+    "AUTHORED_SHOPS_DRAWN_R00C00_001": {
+      "source": "authored-shops-drawn",
+      "sourceSha256": "054d8f2adb2966bc27313b882bd0b2157a61dedf023a7f1f5602ebc096b11e71",
+      "candidateSha256": "4613cc403eb2f581514c62319fccd7dc1671a577c89168f48add27e17bf91438",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "CASH_REGISTER",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "2d615814ce8fb47c20ea1822be4f5c846ca44450db00d28ce1e9ff2fa8cb29e5",
+      "approvalConfigSha256": "27c306abf6d705ad4779fb48259b0aab55da2fd246fbf84cbbd09373bafb8ec3",
+      "approvalReference": "shops-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T23:46:00+00:00",
+      "updatedAt": "2026-12-28T23:46:00+00:00"
+    },
+    "AUTHORED_SHOPS_WOOD_R00C00_001": {
+      "source": "authored-shops-wood",
+      "sourceSha256": "6cf57ac0d7706bec6de493991eddf9256a10c24e8fa4e933e44c23d983f3cbf7",
+      "candidateSha256": "1ced0d3bd23ee1e9909d0dc3b3cb29db61a9ede9182d4091d06f1de110f43e1a",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "EMPTY_SHOP_SHELF",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 1,
+        "rows": 1
+      },
+      "selectionSha256": "4fd722087463bc9bfb25419c491386c478bcba9e5bee8107f7f00ce6ffeb83b4",
+      "approvalConfigSha256": "7505e87c772ca4fe033fb1b06efd26f02439053f5f0ed279a34a61df4dd08500",
+      "approvalReference": "shops-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T23:46:00+00:00",
+      "updatedAt": "2026-12-28T23:46:00+00:00"
+    },
+    "AUTHORED_SHOPS_WOOD_R00C01_002": {
+      "source": "authored-shops-wood",
+      "sourceSha256": "6cf57ac0d7706bec6de493991eddf9256a10c24e8fa4e933e44c23d983f3cbf7",
+      "candidateSha256": "aad5e2b489def43794004d283ab05bb4be2c5a4e613f4a6e86a617c05af5c9b9",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "TALL_SHOP_SHELF_A",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 1,
+        "rows": 1
+      },
+      "selectionSha256": "6f0bd9376a0a1e7fbbd27c109949e73d1552e100af525cecea9503b59b4aff7d",
+      "approvalConfigSha256": "ac1186f3f632a3b9e8a93197d418fc73c9b51e929761c9f2eed488b7e3c4b144",
+      "approvalReference": "shops-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T23:46:00+00:00",
+      "updatedAt": "2026-12-28T23:46:00+00:00"
+    },
+    "AUTHORED_SHOPS_WOOD_R00C02_003": {
+      "source": "authored-shops-wood",
+      "sourceSha256": "6cf57ac0d7706bec6de493991eddf9256a10c24e8fa4e933e44c23d983f3cbf7",
+      "candidateSha256": "9ca7f78af61851bfedb19d097da68d3c63340b605026db82f73b4fb6ca64b89a",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "TALL_SHOP_SHELF_B",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 1,
+        "rows": 1
+      },
+      "selectionSha256": "6b68d5c43aff2f455ad4d96c2e95c5d3f178be154d3b8ded564d1837c7640aa9",
+      "approvalConfigSha256": "a503bc520dbdf65f73db8affb5734b8dc82a53b565bd1b624d6eccbe261de405",
+      "approvalReference": "shops-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T23:46:00+00:00",
+      "updatedAt": "2026-12-28T23:46:00+00:00"
+    },
+    "AUTHORED_SHOPS_WOOD_R00C03_004": {
+      "source": "authored-shops-wood",
+      "sourceSha256": "6cf57ac0d7706bec6de493991eddf9256a10c24e8fa4e933e44c23d983f3cbf7",
+      "candidateSha256": "4e465528ec6b7c18a3095faa2590b1d76642193728df02b1c5611b95388ded29",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "TALL_SHOP_SHELF_C",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 1,
+        "rows": 1
+      },
+      "selectionSha256": "30b246688ca843adf15181d7bbb32ef91e6364821a342c716d8a0130b4d73fd1",
+      "approvalConfigSha256": "60af3004c951bfe19a4b21ae29b6781ad2b34cd53f4efd42b68705436083b1c5",
+      "approvalReference": "shops-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T23:46:00+00:00",
+      "updatedAt": "2026-12-28T23:46:00+00:00"
+    },
+    "AUTHORED_SHOPS_WOOD_R00C04_005": {
+      "source": "authored-shops-wood",
+      "sourceSha256": "6cf57ac0d7706bec6de493991eddf9256a10c24e8fa4e933e44c23d983f3cbf7",
+      "candidateSha256": "a9a67ef0b97277997d06ce8dddbd6f0fc8081c0c8e67041e112525d34f41d26d",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "CLOTH_CUTTING_TABLE",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 2,
+        "rows": 1
+      },
+      "selectionSha256": "15fce93dc9a9486e98e12df40c0905db5898a09721371c920ac30331c05c7149",
+      "approvalConfigSha256": "9e5f00d15ca39216d399a0d2a54ad6621d9099feca6c52906607715dfe55b979",
+      "approvalReference": "shops-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T23:46:00+00:00",
+      "updatedAt": "2026-12-28T23:46:00+00:00"
+    },
+    "AUTHORED_SHOPS_WOOD_R00C06_006": {
+      "source": "authored-shops-wood",
+      "sourceSha256": "6cf57ac0d7706bec6de493991eddf9256a10c24e8fa4e933e44c23d983f3cbf7",
+      "candidateSha256": "bc1995c20f620422ef8b434079347b5adcc59d97c226c59f4779b3ab16212ddd",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "SEWING_MACHINE_TABLE",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 2,
+        "rows": 1
+      },
+      "selectionSha256": "0266423ae8ec85aba2510007a78a468de26fed015b359c7d39d23466188a2ecf",
+      "approvalConfigSha256": "507d39da91171293bb136108094e2352e91802e6ddf29c88bf25b244a03a1ace",
+      "approvalReference": "shops-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T23:46:00+00:00",
+      "updatedAt": "2026-12-28T23:46:00+00:00"
+    },
+    "AUTHORED_SHOPS_WOOD_R00C08_007": {
+      "source": "authored-shops-wood",
+      "sourceSha256": "6cf57ac0d7706bec6de493991eddf9256a10c24e8fa4e933e44c23d983f3cbf7",
+      "candidateSha256": "825c3ed92bd70f1e4208efa602f84cf769e15853636b1f2b4a295d88f08c195b",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "LOW_SHOP_SHELF_A",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 1,
+        "rows": 1
+      },
+      "selectionSha256": "ff0912437aa4860b2d09036ad1725867d09dc361e7147c74f08ca3dab93dfe5e",
+      "approvalConfigSha256": "440aeeb505bcab5b6df3e720c9ad87e7f48090dd0d509d4225076ea282c46ca6",
+      "approvalReference": "shops-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T23:46:00+00:00",
+      "updatedAt": "2026-12-28T23:46:00+00:00"
+    },
+    "AUTHORED_SHOPS_WOOD_R00C09_008": {
+      "source": "authored-shops-wood",
+      "sourceSha256": "6cf57ac0d7706bec6de493991eddf9256a10c24e8fa4e933e44c23d983f3cbf7",
+      "candidateSha256": "3bc13b4af97717a42116de186aee5abca0c165b9157584eb7b4c301b62c911dc",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "LOW_SHOP_SHELF_B",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 1,
+        "rows": 1
+      },
+      "selectionSha256": "c7d11f36311b036f4208f850cc7f42a93e9ab04c494c2895a626704b9f7ebe24",
+      "approvalConfigSha256": "bf2e314489230ec3f07632cedc61fe23f5baeabda4a56c70730a871ac394ffd1",
+      "approvalReference": "shops-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T23:46:00+00:00",
+      "updatedAt": "2026-12-28T23:46:00+00:00"
+    },
+    "AUTHORED_SHOPS_WOOD_R00C10_009": {
+      "source": "authored-shops-wood",
+      "sourceSha256": "6cf57ac0d7706bec6de493991eddf9256a10c24e8fa4e933e44c23d983f3cbf7",
+      "candidateSha256": "7476d37926207a71e3f84d1ff0373e711cd6a9c081367e727f1443233ebca0fc",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "STANDING_MIRROR_E",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 2,
+        "rows": 1
+      },
+      "selectionSha256": "7f4fe035b9f4f987cff679a659075b24251a089f662e40a79459e64f06f10d49",
+      "approvalConfigSha256": "193400a1328c2672ad5ffb9e3d23d129cd72379eaff704f56c0c949db22e3cc2",
+      "approvalReference": "shops-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T23:46:00+00:00",
+      "updatedAt": "2026-12-28T23:46:00+00:00"
+    },
+    "AUTHORED_SHOPS_WOOD_R00C12_010": {
+      "source": "authored-shops-wood",
+      "sourceSha256": "6cf57ac0d7706bec6de493991eddf9256a10c24e8fa4e933e44c23d983f3cbf7",
+      "candidateSha256": "b4a18f825ffbe8df7dc73130d8d6e510daed1736e0f96cacd9223072bcfca4cb",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "STANDING_MIRROR_W",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 2,
+        "rows": 1
+      },
+      "selectionSha256": "3d88fe0ee3801f1a1075d3c706f8d08d65b2bbdc3ef34ae236a0963a93327895",
+      "approvalConfigSha256": "1fc7b4743273c21214b09bd88789f014f9696c00582461b5accb4e5943318863",
+      "approvalReference": "shops-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T23:46:00+00:00",
+      "updatedAt": "2026-12-28T23:46:00+00:00"
+    },
+    "AUTHORED_SHOPS_WOOD_R00C14_011": {
+      "source": "authored-shops-wood",
+      "sourceSha256": "6cf57ac0d7706bec6de493991eddf9256a10c24e8fa4e933e44c23d983f3cbf7",
+      "candidateSha256": "fff750037edeeec5156faa2514c7e36a706e96d4dbe7d7037aa1bd8af624c15d",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "FABRIC_SHELF",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 2,
+        "rows": 1
+      },
+      "selectionSha256": "a50aa836930ba0cadc839cce29b2e3d2aa96ba422410ceeb7ce984e83afb1ea3",
+      "approvalConfigSha256": "331175d770b0e22ca3c82255ffcc9adfb709444ebdf3a9a13d86bbf17d01bc93",
+      "approvalReference": "shops-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T23:46:00+00:00",
+      "updatedAt": "2026-12-28T23:46:00+00:00"
+    }
+  }
+}

@@ -143,6 +143,9 @@ function ground(plan: MapPlan): MapPlan {
     ...road({ x: 0, y: 18 }, { x: WIDTH, y: 18 }, 3),
     ...road({ x: SQUARE.x, y: 18 }, { x: SQUARE.x, y: HEIGHT }, 3),
     ...oval(SQUARE, 8, 5),
+    // The market's ground, in front of the stalls and behind them.
+    ...[20, 21, 22, 23, 24].flatMap((y) => road({ x: 12, y }, { x: 23, y }, 1)),
+    ...road({ x: 13, y: 25 }, { x: 22, y: 25 }, 1),
     // A path to every door.
     ...Object.values(HOUSES).flatMap((house) => {
       const x = house.x + house.door.col + 0.5;
@@ -187,11 +190,15 @@ const PIECES: readonly Stamp[] = [
   ["IRON_STREET_LAMP_LIT", 40, 23],
   ["SIGNPOST_A", 25, 27],
   // The market, across the road from the Post Office.
-  ["MARKET_STALL_D", 14, 23],
-  ["MARKET_STALL_OR_WAGON_B", 18, 23],
-  ["BARREL_DARKOAK_B", 39, 14],
-  ["CRATE_DARKOAK_H", 16, 26],
+  ["BARREL_DARKOAK_B", 12, 22],
+  ["MARKET_STALL_BREAD", 13, 23],
+  ["PRODUCE_CRATE_PEACHES", 15, 22],
+  ["MARKET_STALL_PRODUCE", 16, 23],
+  ["PRODUCE_CRATE_GRAPES_RED", 18, 22],
+  ["MARKET_STALL_CHEESE", 19, 23],
+  ["SACK_OAK_WIDE_A", 21, 23],
   // Round the houses.
+  ["BARREL_DARKOAK_B", 39, 14],
   ["WOODEN_HANDCART_B", 3, 16],
   ["HAY_BALE_A", 14, 28],
   ["STACKED_FIREWOOD_B", 13, 14],
@@ -227,7 +234,6 @@ const PIECES: readonly Stamp[] = [
       ["H", 40, 33],
       ["A", 41, 33],
       ["F", 46, 33],
-      ["C", 12, 21],
       ["A", 13, 26],
       ["E", 16, 29],
       ["H", 21, 29],

@@ -1,0 +1,1968 @@
+{
+  "schemaVersion": "asset-manifest@1",
+  "assetType": "world_prop",
+  "collectionName": "World Props",
+  "itemCount": 50,
+  "sourceDigest": "4a403066c958dc4761d2ab9014fc22c69ec06796e8518a68351bd96734704207",
+  "items": [
+    {
+      "manifestKey": "mt:authored-offices-bright:BLACK_LAPTOP_N",
+      "prefabName": "BLACK_LAPTOP_N",
+      "namespace": "authored-offices-bright",
+      "displayName": "Black Laptop N",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-offices-bright/BLACK_LAPTOP_N.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/offices/assets/lpc-revised-offices/prefabs-authored-offices-bright.png",
+        "packName": "props-authored-offices-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 4
+      },
+      "geometry": {
+        "x": 13,
+        "y": 0,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "970c038f43df276f987b70a4a26553ad4e45d615c039ef949c31b337c106cdb5"
+    },
+    {
+      "manifestKey": "mt:authored-offices-bright:BLACK_LAPTOP_S",
+      "prefabName": "BLACK_LAPTOP_S",
+      "namespace": "authored-offices-bright",
+      "displayName": "Black Laptop S",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-offices-bright/BLACK_LAPTOP_S.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/offices/assets/lpc-revised-offices/prefabs-authored-offices-bright.png",
+        "packName": "props-authored-offices-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 4
+      },
+      "geometry": {
+        "x": 14,
+        "y": 0,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "2f91859a83ddb5a22d35f85adb5f061c9e2859b1a66a5d67de184469695cfd4b"
+    },
+    {
+      "manifestKey": "mt:authored-offices-bright:BLACK_WASTE_BIN",
+      "prefabName": "BLACK_WASTE_BIN",
+      "namespace": "authored-offices-bright",
+      "displayName": "Black Waste Bin",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-offices-bright/BLACK_WASTE_BIN.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/offices/assets/lpc-revised-offices/prefabs-authored-offices-bright.png",
+        "packName": "props-authored-offices-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 4
+      },
+      "geometry": {
+        "x": 15,
+        "y": 0,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 1,
+        "overheadRows": 0,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "681558bcba438bca79c8ebeca41a9e6f66fa24ed3a53e79eb49ff8e30367d0eb"
+    },
+    {
+      "manifestKey": "mt:authored-offices-bright:BLUE_PHONE",
+      "prefabName": "BLUE_PHONE",
+      "namespace": "authored-offices-bright",
+      "displayName": "Blue Phone",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-offices-bright/BLUE_PHONE.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/offices/assets/lpc-revised-offices/prefabs-authored-offices-bright.png",
+        "packName": "props-authored-offices-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 4
+      },
+      "geometry": {
+        "x": 0,
+        "y": 2,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "1b69f8b19a04bb768b881db424f4878fa49142616e3fd9e82e69016c480060be"
+    },
+    {
+      "manifestKey": "mt:authored-offices-bright:BLUE_RECYCLING_BIN",
+      "prefabName": "BLUE_RECYCLING_BIN",
+      "namespace": "authored-offices-bright",
+      "displayName": "Blue Recycling Bin",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-offices-bright/BLUE_RECYCLING_BIN.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/offices/assets/lpc-revised-offices/prefabs-authored-offices-bright.png",
+        "packName": "props-authored-offices-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 4
+      },
+      "geometry": {
+        "x": 1,
+        "y": 2,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 1,
+        "overheadRows": 0,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "1038ad0a8027bc74052d2b022ba8fc44bce5c584f2e6fe92d1de906e541a2f2b"
+    },
+    {
+      "manifestKey": "mt:authored-offices-bright:BLUE_WASTE_BIN",
+      "prefabName": "BLUE_WASTE_BIN",
+      "namespace": "authored-offices-bright",
+      "displayName": "Blue Waste Bin",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-offices-bright/BLUE_WASTE_BIN.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/offices/assets/lpc-revised-offices/prefabs-authored-offices-bright.png",
+        "packName": "props-authored-offices-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 4
+      },
+      "geometry": {
+        "x": 2,
+        "y": 2,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 1,
+        "overheadRows": 0,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "dd088e230c24722eaeccbdbf61e67c85e695ec291e06ac6aaccf9f602c7d1399"
+    },
+    {
+      "manifestKey": "mt:authored-offices-bright:COPY_MACHINE",
+      "prefabName": "COPY_MACHINE",
+      "namespace": "authored-offices-bright",
+      "displayName": "Copy Machine",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-offices-bright/COPY_MACHINE.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/offices/assets/lpc-revised-offices/prefabs-authored-offices-bright.png",
+        "packName": "props-authored-offices-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 4
+      },
+      "geometry": {
+        "x": 0,
+        "y": 0,
+        "width": 2,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 2
+        }
+      },
+      "collisionGrid": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "d97ed269cc2131f034e07cca99735105067ea20a51444ab4c7e7cf76995dfebc"
+    },
+    {
+      "manifestKey": "mt:authored-offices-bright:CREAM_WASTE_BIN",
+      "prefabName": "CREAM_WASTE_BIN",
+      "namespace": "authored-offices-bright",
+      "displayName": "Cream Waste Bin",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-offices-bright/CREAM_WASTE_BIN.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/offices/assets/lpc-revised-offices/prefabs-authored-offices-bright.png",
+        "packName": "props-authored-offices-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 4
+      },
+      "geometry": {
+        "x": 3,
+        "y": 2,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 1,
+        "overheadRows": 0,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "7472399a79c61f98ef9631e66675dc61cb215e5e4b80391a357f3db66430a4a7"
+    },
+    {
+      "manifestKey": "mt:authored-offices-bright:DESK_PHOTO",
+      "prefabName": "DESK_PHOTO",
+      "namespace": "authored-offices-bright",
+      "displayName": "Desk Photo",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-offices-bright/DESK_PHOTO.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/offices/assets/lpc-revised-offices/prefabs-authored-offices-bright.png",
+        "packName": "props-authored-offices-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 4
+      },
+      "geometry": {
+        "x": 4,
+        "y": 2,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "5b95185b82733c21f60e7ba1590301e04691251e3ab0494003f7730bc62fa976"
+    },
+    {
+      "manifestKey": "mt:authored-offices-bright:GRAY_RECYCLING_BIN",
+      "prefabName": "GRAY_RECYCLING_BIN",
+      "namespace": "authored-offices-bright",
+      "displayName": "Gray Recycling Bin",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-offices-bright/GRAY_RECYCLING_BIN.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/offices/assets/lpc-revised-offices/prefabs-authored-offices-bright.png",
+        "packName": "props-authored-offices-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 4
+      },
+      "geometry": {
+        "x": 5,
+        "y": 2,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 1,
+        "overheadRows": 0,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "160a9b6862276d5bd8864d4101a4f7066cc62b78cd061de8c7167fdf07d9fce4"
+    },
+    {
+      "manifestKey": "mt:authored-offices-bright:GREEN_PHONE",
+      "prefabName": "GREEN_PHONE",
+      "namespace": "authored-offices-bright",
+      "displayName": "Green Phone",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-offices-bright/GREEN_PHONE.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/offices/assets/lpc-revised-offices/prefabs-authored-offices-bright.png",
+        "packName": "props-authored-offices-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 4
+      },
+      "geometry": {
+        "x": 6,
+        "y": 2,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "66baef8582c15c49215edd0873ba0849e770e1a1f6fa62d6df84f8ad9af62468"
+    },
+    {
+      "manifestKey": "mt:authored-offices-bright:GREEN_RECYCLING_BIN",
+      "prefabName": "GREEN_RECYCLING_BIN",
+      "namespace": "authored-offices-bright",
+      "displayName": "Green Recycling Bin",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-offices-bright/GREEN_RECYCLING_BIN.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/offices/assets/lpc-revised-offices/prefabs-authored-offices-bright.png",
+        "packName": "props-authored-offices-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 4
+      },
+      "geometry": {
+        "x": 7,
+        "y": 2,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 1,
+        "overheadRows": 0,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "0641c23fe3e071ea294112e1014e9955163723bf428e14a85bd1ca1d058d01ac"
+    },
+    {
+      "manifestKey": "mt:authored-offices-bright:MESSY_PILE_OF_PAPER",
+      "prefabName": "MESSY_PILE_OF_PAPER",
+      "namespace": "authored-offices-bright",
+      "displayName": "Messy Pile Of Paper",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-offices-bright/MESSY_PILE_OF_PAPER.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/offices/assets/lpc-revised-offices/prefabs-authored-offices-bright.png",
+        "packName": "props-authored-offices-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 4
+      },
+      "geometry": {
+        "x": 8,
+        "y": 2,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "dcd627e55c9d6a80312485048691b16ae41947b6abc43f65d11ee06d84b7f309"
+    },
+    {
+      "manifestKey": "mt:authored-offices-bright:METAL_DESK_LAMP",
+      "prefabName": "METAL_DESK_LAMP",
+      "namespace": "authored-offices-bright",
+      "displayName": "Metal Desk Lamp",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-offices-bright/METAL_DESK_LAMP.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/offices/assets/lpc-revised-offices/prefabs-authored-offices-bright.png",
+        "packName": "props-authored-offices-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 4
+      },
+      "geometry": {
+        "x": 9,
+        "y": 2,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "af74acee78534ff7c30da33094e7c2eb975d44f8c11104ff5ebdf647949fa3f6"
+    },
+    {
+      "manifestKey": "mt:authored-offices-bright:RED_PHONE",
+      "prefabName": "RED_PHONE",
+      "namespace": "authored-offices-bright",
+      "displayName": "Red Phone",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-offices-bright/RED_PHONE.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/offices/assets/lpc-revised-offices/prefabs-authored-offices-bright.png",
+        "packName": "props-authored-offices-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 4
+      },
+      "geometry": {
+        "x": 10,
+        "y": 2,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "412a4298aed4623dd96ae9ffc5b15441f78e57b7afaf7cbfadf3a3038ab4096e"
+    },
+    {
+      "manifestKey": "mt:authored-offices-bright:SHEETS_OF_PAPER",
+      "prefabName": "SHEETS_OF_PAPER",
+      "namespace": "authored-offices-bright",
+      "displayName": "Sheets Of Paper",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-offices-bright/SHEETS_OF_PAPER.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/offices/assets/lpc-revised-offices/prefabs-authored-offices-bright.png",
+        "packName": "props-authored-offices-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 4
+      },
+      "geometry": {
+        "x": 11,
+        "y": 2,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "8295bf589a7e05d7d47b08406eaf79e6f1fb39dedaa56c5ecd28a0c6b025aed5"
+    },
+    {
+      "manifestKey": "mt:authored-offices-bright:TALL_PILE_OF_PAPER",
+      "prefabName": "TALL_PILE_OF_PAPER",
+      "namespace": "authored-offices-bright",
+      "displayName": "Tall Pile Of Paper",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-offices-bright/TALL_PILE_OF_PAPER.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/offices/assets/lpc-revised-offices/prefabs-authored-offices-bright.png",
+        "packName": "props-authored-offices-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 4
+      },
+      "geometry": {
+        "x": 12,
+        "y": 2,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "5061a4d125247589e3af8d54a31a8db6a1f5753e6e96c36a85e7e49baa602539"
+    },
+    {
+      "manifestKey": "mt:authored-offices-bright:TELEVISION_OFF",
+      "prefabName": "TELEVISION_OFF",
+      "namespace": "authored-offices-bright",
+      "displayName": "Television Off",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-offices-bright/TELEVISION_OFF.png",
+      "class": "wall-mount",
+      "sourceAtlas": {
+        "path": "themes/offices/assets/lpc-revised-offices/prefabs-authored-offices-bright.png",
+        "packName": "props-authored-offices-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 4
+      },
+      "geometry": {
+        "x": 2,
+        "y": 0,
+        "width": 2,
+        "height": 2,
+        "footprintRows": 0,
+        "overheadRows": 2,
+        "footprint": {
+          "x": 0,
+          "width": 2
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "f47cfcd33286469904ad5045901509621894ff8da93dbd0667875b8615550311"
+    },
+    {
+      "manifestKey": "mt:authored-offices-bright:TELEVISION_STATIC",
+      "prefabName": "TELEVISION_STATIC",
+      "namespace": "authored-offices-bright",
+      "displayName": "Television Static",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-offices-bright/TELEVISION_STATIC.png",
+      "class": "wall-mount",
+      "sourceAtlas": {
+        "path": "themes/offices/assets/lpc-revised-offices/prefabs-authored-offices-bright.png",
+        "packName": "props-authored-offices-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 4
+      },
+      "geometry": {
+        "x": 4,
+        "y": 0,
+        "width": 2,
+        "height": 2,
+        "footprintRows": 0,
+        "overheadRows": 2,
+        "footprint": {
+          "x": 0,
+          "width": 2
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "680300731f19d31ecac1f7b91cbeeca5fb28544d465a09fccd4aae00e9141869"
+    },
+    {
+      "manifestKey": "mt:authored-offices-bright:TELEVISION_TEST_CARD",
+      "prefabName": "TELEVISION_TEST_CARD",
+      "namespace": "authored-offices-bright",
+      "displayName": "Television Test Card",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-offices-bright/TELEVISION_TEST_CARD.png",
+      "class": "wall-mount",
+      "sourceAtlas": {
+        "path": "themes/offices/assets/lpc-revised-offices/prefabs-authored-offices-bright.png",
+        "packName": "props-authored-offices-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 4
+      },
+      "geometry": {
+        "x": 6,
+        "y": 0,
+        "width": 2,
+        "height": 2,
+        "footprintRows": 0,
+        "overheadRows": 2,
+        "footprint": {
+          "x": 0,
+          "width": 2
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "0f2459c05b740625d04df18cda80eb25f78c0ca245874a6e26336e8e21faf0d2"
+    },
+    {
+      "manifestKey": "mt:authored-offices-bright:WATER_COOLER_E",
+      "prefabName": "WATER_COOLER_E",
+      "namespace": "authored-offices-bright",
+      "displayName": "Water Cooler E",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-offices-bright/WATER_COOLER_E.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/offices/assets/lpc-revised-offices/prefabs-authored-offices-bright.png",
+        "packName": "props-authored-offices-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 4
+      },
+      "geometry": {
+        "x": 10,
+        "y": 0,
+        "width": 1,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "a3496dd9fa7dfc41fe811569c683933d0504500a886c87a572563788cf81afaf"
+    },
+    {
+      "manifestKey": "mt:authored-offices-bright:WATER_COOLER_S",
+      "prefabName": "WATER_COOLER_S",
+      "namespace": "authored-offices-bright",
+      "displayName": "Water Cooler S",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-offices-bright/WATER_COOLER_S.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/offices/assets/lpc-revised-offices/prefabs-authored-offices-bright.png",
+        "packName": "props-authored-offices-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 4
+      },
+      "geometry": {
+        "x": 11,
+        "y": 0,
+        "width": 1,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "594c7755eb3ee03b3f038877fd6e095e8fa5d922fb8379ce885cad676915c9bc"
+    },
+    {
+      "manifestKey": "mt:authored-offices-bright:WATER_COOLER_W",
+      "prefabName": "WATER_COOLER_W",
+      "namespace": "authored-offices-bright",
+      "displayName": "Water Cooler W",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-offices-bright/WATER_COOLER_W.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/offices/assets/lpc-revised-offices/prefabs-authored-offices-bright.png",
+        "packName": "props-authored-offices-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 4
+      },
+      "geometry": {
+        "x": 12,
+        "y": 0,
+        "width": 1,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "a53169a7da7871ce1cd4a964b525fef0ff8f4c49ee985ac44db9155d8191b14d"
+    },
+    {
+      "manifestKey": "mt:authored-offices-bright:WHITE_LAPTOP_E",
+      "prefabName": "WHITE_LAPTOP_E",
+      "namespace": "authored-offices-bright",
+      "displayName": "White Laptop E",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-offices-bright/WHITE_LAPTOP_E.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/offices/assets/lpc-revised-offices/prefabs-authored-offices-bright.png",
+        "packName": "props-authored-offices-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 4
+      },
+      "geometry": {
+        "x": 13,
+        "y": 2,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "07da6b8cf906faaec058ac66e49777d2a897a7591a88d3718e24f83377f6633d"
+    },
+    {
+      "manifestKey": "mt:authored-offices-bright:WHITE_LAPTOP_N",
+      "prefabName": "WHITE_LAPTOP_N",
+      "namespace": "authored-offices-bright",
+      "displayName": "White Laptop N",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-offices-bright/WHITE_LAPTOP_N.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/offices/assets/lpc-revised-offices/prefabs-authored-offices-bright.png",
+        "packName": "props-authored-offices-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 4
+      },
+      "geometry": {
+        "x": 14,
+        "y": 2,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "73f56d84625e7c5ff0d3567d8a91b7cdd0f71b93bba87c05c3c4a5a3d7810143"
+    },
+    {
+      "manifestKey": "mt:authored-offices-bright:WHITE_LAPTOP_S",
+      "prefabName": "WHITE_LAPTOP_S",
+      "namespace": "authored-offices-bright",
+      "displayName": "White Laptop S",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-offices-bright/WHITE_LAPTOP_S.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/offices/assets/lpc-revised-offices/prefabs-authored-offices-bright.png",
+        "packName": "props-authored-offices-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 4
+      },
+      "geometry": {
+        "x": 15,
+        "y": 2,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "cf5313d77648fb330182082e4e2375457aaf5b78d0f2611e82dfe7a41fc57a94"
+    },
+    {
+      "manifestKey": "mt:authored-offices-bright:WHITE_LAPTOP_W",
+      "prefabName": "WHITE_LAPTOP_W",
+      "namespace": "authored-offices-bright",
+      "displayName": "White Laptop W",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-offices-bright/WHITE_LAPTOP_W.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/offices/assets/lpc-revised-offices/prefabs-authored-offices-bright.png",
+        "packName": "props-authored-offices-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 4
+      },
+      "geometry": {
+        "x": 0,
+        "y": 3,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "d09a103b65ecca42b917f801d97cbaf5055b70dc226d534c9a381b5357d53d89"
+    },
+    {
+      "manifestKey": "mt:authored-offices-bright:WHITE_OFFICE_DESK",
+      "prefabName": "WHITE_OFFICE_DESK",
+      "namespace": "authored-offices-bright",
+      "displayName": "White Office Desk",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-offices-bright/WHITE_OFFICE_DESK.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/offices/assets/lpc-revised-offices/prefabs-authored-offices-bright.png",
+        "packName": "props-authored-offices-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 4
+      },
+      "geometry": {
+        "x": 8,
+        "y": 0,
+        "width": 2,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 2
+        }
+      },
+      "collisionGrid": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "ecbd9abd5c1ce0b9f90ba3db87ce3c7dbcff8d7873ad9f79277f734b5e84e771"
+    },
+    {
+      "manifestKey": "mt:authored-offices-bright:WHITE_PHONE",
+      "prefabName": "WHITE_PHONE",
+      "namespace": "authored-offices-bright",
+      "displayName": "White Phone",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-offices-bright/WHITE_PHONE.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/offices/assets/lpc-revised-offices/prefabs-authored-offices-bright.png",
+        "packName": "props-authored-offices-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 4
+      },
+      "geometry": {
+        "x": 1,
+        "y": 3,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "5bbb0b38c475b9992a0fd991df3dd422d6e1743c4bd6111fe1bd37f6977620eb"
+    },
+    {
+      "manifestKey": "mt:authored-offices-drawn:BLACK_COMPUTER",
+      "prefabName": "BLACK_COMPUTER",
+      "namespace": "authored-offices-drawn",
+      "displayName": "Black Computer",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-offices-drawn/BLACK_COMPUTER.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/offices/assets/drawn-offices/prefabs-authored-offices-drawn.png",
+        "packName": "props-authored-offices-drawn",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 2
+      },
+      "geometry": {
+        "x": 5,
+        "y": 0,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "project-owned",
+      "licenseShareAlike": false,
+      "sourceDigest": "8f3fb5bdcf1b38da8d600f5799521f13db15a9a269b02347ec57f74951e732ae"
+    },
+    {
+      "manifestKey": "mt:authored-offices-drawn:CREAM_COMPUTER",
+      "prefabName": "CREAM_COMPUTER",
+      "namespace": "authored-offices-drawn",
+      "displayName": "Cream Computer",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-offices-drawn/CREAM_COMPUTER.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/offices/assets/drawn-offices/prefabs-authored-offices-drawn.png",
+        "packName": "props-authored-offices-drawn",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 2
+      },
+      "geometry": {
+        "x": 6,
+        "y": 0,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "project-owned",
+      "licenseShareAlike": false,
+      "sourceDigest": "6fe21c892b3f9201f066113245803a72016fd2e1165f150ca610bef1cb717079"
+    },
+    {
+      "manifestKey": "mt:authored-offices-drawn:CREAM_FILING_CABINET",
+      "prefabName": "CREAM_FILING_CABINET",
+      "namespace": "authored-offices-drawn",
+      "displayName": "Cream Filing Cabinet",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-offices-drawn/CREAM_FILING_CABINET.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/offices/assets/drawn-offices/prefabs-authored-offices-drawn.png",
+        "packName": "props-authored-offices-drawn",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 2
+      },
+      "geometry": {
+        "x": 2,
+        "y": 0,
+        "width": 1,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "project-owned",
+      "licenseShareAlike": false,
+      "sourceDigest": "4856d5e0bf1cc30904cdf024438418b31514a5b04f96d5352158dc1e7be9658a"
+    },
+    {
+      "manifestKey": "mt:authored-offices-drawn:GRAY_FILING_CABINET",
+      "prefabName": "GRAY_FILING_CABINET",
+      "namespace": "authored-offices-drawn",
+      "displayName": "Gray Filing Cabinet",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-offices-drawn/GRAY_FILING_CABINET.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/offices/assets/drawn-offices/prefabs-authored-offices-drawn.png",
+        "packName": "props-authored-offices-drawn",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 2
+      },
+      "geometry": {
+        "x": 3,
+        "y": 0,
+        "width": 1,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "project-owned",
+      "licenseShareAlike": false,
+      "sourceDigest": "a70edd06818a0cad7d1891665fc1e7fa99dc6d1478b5486906136b8a35dfb051"
+    },
+    {
+      "manifestKey": "mt:authored-offices-drawn:GREEN_FILING_CABINET",
+      "prefabName": "GREEN_FILING_CABINET",
+      "namespace": "authored-offices-drawn",
+      "displayName": "Green Filing Cabinet",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-offices-drawn/GREEN_FILING_CABINET.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/offices/assets/drawn-offices/prefabs-authored-offices-drawn.png",
+        "packName": "props-authored-offices-drawn",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 2
+      },
+      "geometry": {
+        "x": 4,
+        "y": 0,
+        "width": 1,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "project-owned",
+      "licenseShareAlike": false,
+      "sourceDigest": "d98bf3777df171c55efb53821913f71f6dc660822de9816ce53d7cfc79614dbf"
+    },
+    {
+      "manifestKey": "mt:authored-offices-drawn:WHITEBOARD",
+      "prefabName": "WHITEBOARD",
+      "namespace": "authored-offices-drawn",
+      "displayName": "Whiteboard",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-offices-drawn/WHITEBOARD.png",
+      "class": "wall-mount",
+      "sourceAtlas": {
+        "path": "themes/offices/assets/drawn-offices/prefabs-authored-offices-drawn.png",
+        "packName": "props-authored-offices-drawn",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 2
+      },
+      "geometry": {
+        "x": 0,
+        "y": 0,
+        "width": 2,
+        "height": 2,
+        "footprintRows": 0,
+        "overheadRows": 2,
+        "footprint": {
+          "x": 0,
+          "width": 2
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "project-owned",
+      "licenseShareAlike": false,
+      "sourceDigest": "50e6d5d6410773f637eaaf9197d5175f26966c49bd7f5318b82eca2f0b1bfd1f"
+    },
+    {
+      "manifestKey": "mt:authored-offices-wood:BLACK_OFFICE_DESK",
+      "prefabName": "BLACK_OFFICE_DESK",
+      "namespace": "authored-offices-wood",
+      "displayName": "Black Office Desk",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-offices-wood/BLACK_OFFICE_DESK.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/offices/assets/lpc-revised-offices/prefabs-authored-offices-wood.png",
+        "packName": "props-authored-offices-wood",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 5
+      },
+      "geometry": {
+        "x": 11,
+        "y": 0,
+        "width": 2,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 2
+        }
+      },
+      "collisionGrid": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "61c5ae718f02696869614859e48f0bac60a0658077cab13039c946511fb07c4a"
+    },
+    {
+      "manifestKey": "mt:authored-offices-wood:BROWN_OFFICE_DESK",
+      "prefabName": "BROWN_OFFICE_DESK",
+      "namespace": "authored-offices-wood",
+      "displayName": "Brown Office Desk",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-offices-wood/BROWN_OFFICE_DESK.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/offices/assets/lpc-revised-offices/prefabs-authored-offices-wood.png",
+        "packName": "props-authored-offices-wood",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 5
+      },
+      "geometry": {
+        "x": 13,
+        "y": 0,
+        "width": 2,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 2
+        }
+      },
+      "collisionGrid": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "e1fb1d2542f650b432187e5c00e8d6299d2da7e9135f08302ddaa40e615cd5e4"
+    },
+    {
+      "manifestKey": "mt:authored-offices-wood:GRAY_OFFICE_DESK",
+      "prefabName": "GRAY_OFFICE_DESK",
+      "namespace": "authored-offices-wood",
+      "displayName": "Gray Office Desk",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-offices-wood/GRAY_OFFICE_DESK.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/offices/assets/lpc-revised-offices/prefabs-authored-offices-wood.png",
+        "packName": "props-authored-offices-wood",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 5
+      },
+      "geometry": {
+        "x": 0,
+        "y": 3,
+        "width": 2,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 2
+        }
+      },
+      "collisionGrid": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "e984977530456b8fd13544c909f51d0e0e53caa472306805bc4b1d74610210cb"
+    },
+    {
+      "manifestKey": "mt:authored-offices-wood:LOW_BOOKCASE",
+      "prefabName": "LOW_BOOKCASE",
+      "namespace": "authored-offices-wood",
+      "displayName": "Low Bookcase",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-offices-wood/LOW_BOOKCASE.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/offices/assets/lpc-revised-offices/prefabs-authored-offices-wood.png",
+        "packName": "props-authored-offices-wood",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 5
+      },
+      "geometry": {
+        "x": 15,
+        "y": 0,
+        "width": 1,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "a5db0e8fed42240355619416ed1e25500d08f06d50eef18e596b2c65a37c16dd"
+    },
+    {
+      "manifestKey": "mt:authored-offices-wood:OFFICE_CHAIR_E",
+      "prefabName": "OFFICE_CHAIR_E",
+      "namespace": "authored-offices-wood",
+      "displayName": "Office Chair E",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-offices-wood/OFFICE_CHAIR_E.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/offices/assets/lpc-revised-offices/prefabs-authored-offices-wood.png",
+        "packName": "props-authored-offices-wood",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 5
+      },
+      "geometry": {
+        "x": 3,
+        "y": 3,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 1,
+        "overheadRows": 0,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "d7c8b27c1363fa35ed76f02702989d55c04ca0d5b14f49d052d9c5832ecfeb17"
+    },
+    {
+      "manifestKey": "mt:authored-offices-wood:OFFICE_CHAIR_N",
+      "prefabName": "OFFICE_CHAIR_N",
+      "namespace": "authored-offices-wood",
+      "displayName": "Office Chair N",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-offices-wood/OFFICE_CHAIR_N.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/offices/assets/lpc-revised-offices/prefabs-authored-offices-wood.png",
+        "packName": "props-authored-offices-wood",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 5
+      },
+      "geometry": {
+        "x": 4,
+        "y": 3,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 1,
+        "overheadRows": 0,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "fc0b211b73fa7511eab8dfb3ed05db13c82a58620ada4fbd09a91f1223a23af4"
+    },
+    {
+      "manifestKey": "mt:authored-offices-wood:OFFICE_CHAIR_S",
+      "prefabName": "OFFICE_CHAIR_S",
+      "namespace": "authored-offices-wood",
+      "displayName": "Office Chair S",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-offices-wood/OFFICE_CHAIR_S.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/offices/assets/lpc-revised-offices/prefabs-authored-offices-wood.png",
+        "packName": "props-authored-offices-wood",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 5
+      },
+      "geometry": {
+        "x": 2,
+        "y": 3,
+        "width": 1,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "ee98174a26d4b519a39b939d5561256d7c87beec62c6df5fa22fa9ae4988f4da"
+    },
+    {
+      "manifestKey": "mt:authored-offices-wood:OFFICE_CHAIR_W",
+      "prefabName": "OFFICE_CHAIR_W",
+      "namespace": "authored-offices-wood",
+      "displayName": "Office Chair W",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-offices-wood/OFFICE_CHAIR_W.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/offices/assets/lpc-revised-offices/prefabs-authored-offices-wood.png",
+        "packName": "props-authored-offices-wood",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 5
+      },
+      "geometry": {
+        "x": 5,
+        "y": 3,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 1,
+        "overheadRows": 0,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "d7942dd2d26488c5bf3411df20fffa88fa5531338fbbff6b4fd5fe68ebbc0e9a"
+    },
+    {
+      "manifestKey": "mt:authored-offices-wood:RECEPTION_DESK_N",
+      "prefabName": "RECEPTION_DESK_N",
+      "namespace": "authored-offices-wood",
+      "displayName": "Reception Desk N",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-offices-wood/RECEPTION_DESK_N.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/offices/assets/lpc-revised-offices/prefabs-authored-offices-wood.png",
+        "packName": "props-authored-offices-wood",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 5
+      },
+      "geometry": {
+        "x": 5,
+        "y": 0,
+        "width": 3,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 3
+        }
+      },
+      "collisionGrid": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "71fa195bf139c4c89b3217f82937d210047f3fbc93277ffc575b5236b8e1ab06"
+    },
+    {
+      "manifestKey": "mt:authored-offices-wood:RECEPTION_DESK_S",
+      "prefabName": "RECEPTION_DESK_S",
+      "namespace": "authored-offices-wood",
+      "displayName": "Reception Desk S",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-offices-wood/RECEPTION_DESK_S.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/offices/assets/lpc-revised-offices/prefabs-authored-offices-wood.png",
+        "packName": "props-authored-offices-wood",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 5
+      },
+      "geometry": {
+        "x": 8,
+        "y": 0,
+        "width": 3,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 3
+        }
+      },
+      "collisionGrid": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "80eee176f2572a4c4783788a80481ba858684d31319a2d507a4584eb00e75138"
+    },
+    {
+      "manifestKey": "mt:authored-offices-wood:RECEPTION_DESK_SIDE",
+      "prefabName": "RECEPTION_DESK_SIDE",
+      "namespace": "authored-offices-wood",
+      "displayName": "Reception Desk Side",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-offices-wood/RECEPTION_DESK_SIDE.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/offices/assets/lpc-revised-offices/prefabs-authored-offices-wood.png",
+        "packName": "props-authored-offices-wood",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 5
+      },
+      "geometry": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 3,
+        "footprintRows": 2,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "51fb40f90c7effc947721d5b2ab01195feb1ec168163cba99149513554bbb2b3"
+    },
+    {
+      "manifestKey": "mt:authored-offices-wood:TALL_BOOKCASE",
+      "prefabName": "TALL_BOOKCASE",
+      "namespace": "authored-offices-wood",
+      "displayName": "Tall Bookcase",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-offices-wood/TALL_BOOKCASE.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/offices/assets/lpc-revised-offices/prefabs-authored-offices-wood.png",
+        "packName": "props-authored-offices-wood",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 5
+      },
+      "geometry": {
+        "x": 1,
+        "y": 0,
+        "width": 1,
+        "height": 3,
+        "footprintRows": 1,
+        "overheadRows": 2,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "0421cbab6704ac3e750a73d2ea282f1d7d2a7998451c55b338bd4d816d319dda"
+    },
+    {
+      "manifestKey": "mt:authored-offices-wood:TALL_BOOKCASE_HALF_EMPTY",
+      "prefabName": "TALL_BOOKCASE_HALF_EMPTY",
+      "namespace": "authored-offices-wood",
+      "displayName": "Tall Bookcase Half Empty",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-offices-wood/TALL_BOOKCASE_HALF_EMPTY.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/offices/assets/lpc-revised-offices/prefabs-authored-offices-wood.png",
+        "packName": "props-authored-offices-wood",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 5
+      },
+      "geometry": {
+        "x": 2,
+        "y": 0,
+        "width": 1,
+        "height": 3,
+        "footprintRows": 1,
+        "overheadRows": 2,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "1cefaf5d94c8b8466a76ed09c4b8ce3ce3d1e923481d6fbbd4afc3ad6d1f6f98"
+    },
+    {
+      "manifestKey": "mt:authored-offices-wood:TALL_CABINET_WITH_DOORS",
+      "prefabName": "TALL_CABINET_WITH_DOORS",
+      "namespace": "authored-offices-wood",
+      "displayName": "Tall Cabinet With Doors",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-offices-wood/TALL_CABINET_WITH_DOORS.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/offices/assets/lpc-revised-offices/prefabs-authored-offices-wood.png",
+        "packName": "props-authored-offices-wood",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 5
+      },
+      "geometry": {
+        "x": 3,
+        "y": 0,
+        "width": 1,
+        "height": 3,
+        "footprintRows": 1,
+        "overheadRows": 2,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "81ca7a32f71bf86b9e93aa702c5e893dcc6a2e251562ebd94111da4c23325f49"
+    },
+    {
+      "manifestKey": "mt:authored-offices-wood:TALL_CABINET_WITH_DRAWERS",
+      "prefabName": "TALL_CABINET_WITH_DRAWERS",
+      "namespace": "authored-offices-wood",
+      "displayName": "Tall Cabinet With Drawers",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-offices-wood/TALL_CABINET_WITH_DRAWERS.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/offices/assets/lpc-revised-offices/prefabs-authored-offices-wood.png",
+        "packName": "props-authored-offices-wood",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 5
+      },
+      "geometry": {
+        "x": 4,
+        "y": 0,
+        "width": 1,
+        "height": 3,
+        "footprintRows": 1,
+        "overheadRows": 2,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "37ef035a985277b084be38b027ebebb3c407a28f11781e26a045c5026b096ea7"
+    }
+  ]
+}

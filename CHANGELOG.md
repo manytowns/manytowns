@@ -64,6 +64,27 @@ What changed for people who play or run a game, newest first.
 - `WA.camera.panBy(dx, dy)` moves the view at once by a distance on the map, so a page can let people drag it. See
   "Looking around" in `docs/a-game.md`.
 
+- **Food, beds and everyday things in every town**, 147 pieces: bread, pies, warm meals, fruit and vegetables loose and in
+  crates, meat, fish and cheese; double and single beds, bar stools, a grandfather clock, planters, bouquets, pictures,
+  mirrors and what lies on a table. They are out of LPC Revised by Eliza Wyatt and others. Food has a shelf of its own,
+  "Food & Meals".
+- **Market stalls with cloth roofs**, six of them: bread, fruit and vegetables, cheese, and empty ones in red, green and
+  blue to set your own goods out on.
+- **Packs of props that a game can turn on**: `castles` (117 pieces), `coast` (84, with a lighthouse that shines), `farms`
+  (212, with barns, crops, a windmill that turns and animals that graze), `holidays` (58, for winter, Halloween,
+  birthdays and Pride), `offices` (50), `modern-kitchens` (20) and `shops` (32). They are off until a game names them:
+  `readGameProps("mytown", { themes: ["offices"] })`. See "Packs of props a game can turn on" in `docs/art.md`.
+- **Who made the packs' art**: Eliza Wyatt and others, out of LPC Revised, and for farms and fish bluecarrot16, Daniel
+  Eddeland and others. 85 pieces were made for Manytowns with AI tools. Every name is in `ART-CREDITS.md`.
+- **Eight more weapons to swing**, for games with fights: longsword, rapier, saber, glow sword, mace, flail, halberd and
+  scythe. `swingOf("longsword")` in `packages/api/src/chat/rp-moves.ts` is such an attack. They are drawn by Johannes
+  Sjölund, Benjamin K. Smith, bluecarrot16, Daniel Eddeland and others. A site that is already running gets them by
+  running `scripts/get-character-parts.sh` again; without them the arm swings and nothing is seen in it.
+- **Tables and platforms of any size.** A game or a pack can name tables that are dragged out in a room with the Tables
+  tool, and platforms with steps that are with the rugs. `castles` has a banquet table, with and without a cloth, and
+  the steps for a throne. See `tables` and `platforms` in `docs/art.md`.
+- **A door can be put in an opening**, such as the one in a cell's bars, and shuts it. A way drawn there says who gets
+  through.
 - **A game can give letters, papers and keys its own look.** Its `theme.json` sets the desk's picture and size, the
   colors of buttons, tabs, headings and ink, and the fonts. A `letters` folder in its theme can bring its own papers,
   envelope, seal, marks and icons, and it can swap or rename the handwritings. What it leaves out stays as it was. See
@@ -94,6 +115,9 @@ What changed for people who play or run a game, newest first.
 - **To update, build the maps again.** The database changes by itself (migration 0010), the maps don't: open each one on the Maps page and press
   "Build it again". Older maps still work, but don't say who plays at a table, offer a closed table again only to
   whoever steps away first, and keep our amber on banners and "Go to your room".
+- **To update a game with props of its own:** a prop can't have the name of one of the engine's, and there are 153 new ones, such as
+  `PIE`, `BOOK` and `PIZZA`. The build says which name is taken; give yours another. The same goes for a category called
+  `mt-food`.
 - Nothing else has to change. A game without a list of games gets tarot at every table. Without
   `purse.pay`, currency is moved by staff as before.
 - **For a game that keeps its own list of migrations:** 0010 adds `counted` and `moved` to `live_table_seats`, and the
@@ -104,6 +128,17 @@ What changed for people who play or run a game, newest first.
 - The page about Manytowns shows game night and tarot readings, with new pictures.
 - `WA.camera.set` with a part of the map goes there at once when `smooth` is `false`. It glided whatever a script said.
   A script that says nothing about it still gets the glide.
+- **Props have names that say what they are.** About 900 went by a letter or a place on a sheet: "Rock R00C00" is now
+  "Pale boulder with pebbles", and "Fungus or vine A" is "Water lilies pink". The map maker, the list of props and homes
+  find them by these words, and the map maker and the list also by the old ones. Maps stay as they are. A name that staff
+  gave a prop stays.
+- The new props are drafts in the list of props of a town that runs already, until staff publish them, which one
+  button does. The map maker has them at once.
+- **The market in the starter town has stalls with cloth roofs and goods on them**, where an empty stall and one on wheels
+  stood. A town that runs already keeps its map as staff left it. To have the new market there, open the town on the
+  Maps page, take the two old stalls and the shelf away, put the new pieces in their place, and press "Put it in the
+  game".
+- The pictures on the page about Manytowns show the new market.
 - A game that has its own `card` colors sees them on the paper slips and tickets at the tables as well. A cloth, or
   `tableShade`, the band behind a player's own cards, that the text can't be read on is made lighter or darker.
 
@@ -122,6 +157,8 @@ What changed for people who play or run a game, newest first.
 - Computer players at the tables show as the dim shape of somebody instead of an empty space.
 - A page that opens over the game no longer has square corners in its round frame.
 - On a low screen, picking a game far down the list no longer moves the whole page out of sight.
+- A rug or a platform lies under all that stands on it, also what stands on its back row. Maps show it once they are built
+  again.
 - **The hard computer player is better than the easy one at liar's dice.** It lost more often than it won with five dice
   and ones wild. Now it listens to what the others bid, and wins about 8 games in 10 against an easy one, or 7 with three
   dice. It still knows only its own dice.

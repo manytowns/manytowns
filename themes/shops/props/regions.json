@@ -1,0 +1,1038 @@
+{
+  "schemaVersion": "authored-prop-regions@1",
+  "categories": [
+    {
+      "id": "mt-shop",
+      "label": "Shop & Tailor",
+      "description": "Filled shelves, vending machines, carts, and what a tailor needs."
+    }
+  ],
+  "sources": [
+    {
+      "key": "authored-shops-wood",
+      "title": "Shops: wood and dark things",
+      "path": "themes/shops/assets/lpc-revised-shops/wood.png",
+      "keepFrame": true,
+      "promotion": {
+        "folder": "lpc-revised-shops",
+        "packName": "props-authored-shops-wood",
+        "retone": "oklab",
+        "copyright": "LPC Revised - Eliza Wyatt, Lanea Zimmerman et al. (OGA-BY-3.0; CREDITS.txt ships)",
+        "toneRange": [
+          0.181837724948108,
+          0.7596435981022153
+        ]
+      },
+      "prefabs": {
+        "EMPTY_SHOP_SHELF": {
+          "rect": [
+            0,
+            0,
+            32,
+            96
+          ],
+          "class": "prop",
+          "category": "mt-shop",
+          "tags": [
+            "shops"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          }
+        },
+        "TALL_SHOP_SHELF_A": {
+          "rect": [
+            32,
+            0,
+            32,
+            96
+          ],
+          "class": "prop",
+          "category": "mt-shop",
+          "tags": [
+            "shops"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          }
+        },
+        "TALL_SHOP_SHELF_B": {
+          "rect": [
+            64,
+            0,
+            32,
+            96
+          ],
+          "class": "prop",
+          "category": "mt-shop",
+          "tags": [
+            "shops"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          }
+        },
+        "TALL_SHOP_SHELF_C": {
+          "rect": [
+            96,
+            0,
+            32,
+            96
+          ],
+          "class": "prop",
+          "category": "mt-shop",
+          "tags": [
+            "shops"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          }
+        },
+        "CLOTH_CUTTING_TABLE": {
+          "rect": [
+            128,
+            0,
+            64,
+            64
+          ],
+          "class": "prop",
+          "category": "mt-shop",
+          "tags": [
+            "shops"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 2,
+            "rows": 1
+          }
+        },
+        "SEWING_MACHINE_TABLE": {
+          "rect": [
+            192,
+            0,
+            64,
+            64
+          ],
+          "class": "prop",
+          "category": "mt-shop",
+          "tags": [
+            "shops"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 2,
+            "rows": 1
+          }
+        },
+        "LOW_SHOP_SHELF_A": {
+          "rect": [
+            256,
+            0,
+            32,
+            64
+          ],
+          "class": "prop",
+          "category": "mt-shop",
+          "tags": [
+            "shops"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          }
+        },
+        "LOW_SHOP_SHELF_B": {
+          "rect": [
+            288,
+            0,
+            32,
+            64
+          ],
+          "class": "prop",
+          "category": "mt-shop",
+          "tags": [
+            "shops"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          }
+        },
+        "STANDING_MIRROR_E": {
+          "rect": [
+            320,
+            0,
+            64,
+            64
+          ],
+          "class": "prop",
+          "category": "mt-shop",
+          "tags": [
+            "shops"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 2,
+            "rows": 1
+          }
+        },
+        "STANDING_MIRROR_W": {
+          "rect": [
+            384,
+            0,
+            64,
+            64
+          ],
+          "class": "prop",
+          "category": "mt-shop",
+          "tags": [
+            "shops"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 2,
+            "rows": 1
+          }
+        },
+        "FABRIC_SHELF": {
+          "rect": [
+            448,
+            0,
+            64,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-shop",
+          "tags": [
+            "shops"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 2,
+            "rows": 1
+          }
+        }
+      }
+    },
+    {
+      "key": "authored-shops-bright",
+      "title": "Shops: other things",
+      "path": "themes/shops/assets/lpc-revised-shops/bright.png",
+      "keepFrame": true,
+      "promotion": {
+        "folder": "lpc-revised-shops",
+        "packName": "props-authored-shops-bright",
+        "retone": "lut",
+        "copyright": "LPC Revised - Eliza Wyatt, Lanea Zimmerman et al. (OGA-BY-3.0; CREDITS.txt ships)"
+      },
+      "prefabs": {
+        "ROUND_FABRIC_BASKET": {
+          "rect": [
+            0,
+            0,
+            32,
+            64
+          ],
+          "class": "prop",
+          "category": "mt-shop",
+          "tags": [
+            "shops"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          }
+        },
+        "SQUARE_FABRIC_BASKET": {
+          "rect": [
+            32,
+            0,
+            32,
+            64
+          ],
+          "class": "prop",
+          "category": "mt-shop",
+          "tags": [
+            "shops"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          }
+        },
+        "BLUE_FABRIC_RACK": {
+          "rect": [
+            64,
+            0,
+            64,
+            64
+          ],
+          "class": "prop",
+          "category": "mt-shop",
+          "tags": [
+            "shops"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 2,
+            "rows": 1
+          }
+        },
+        "GREEN_FABRIC_RACK": {
+          "rect": [
+            128,
+            0,
+            64,
+            64
+          ],
+          "class": "prop",
+          "category": "mt-shop",
+          "tags": [
+            "shops"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 2,
+            "rows": 1
+          }
+        },
+        "ORANGE_FABRIC_RACK": {
+          "rect": [
+            192,
+            0,
+            64,
+            64
+          ],
+          "class": "prop",
+          "category": "mt-shop",
+          "tags": [
+            "shops"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 2,
+            "rows": 1
+          }
+        },
+        "YELLOW_FABRIC_RACK": {
+          "rect": [
+            256,
+            0,
+            64,
+            64
+          ],
+          "class": "prop",
+          "category": "mt-shop",
+          "tags": [
+            "shops"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 2,
+            "rows": 1
+          }
+        },
+        "BLUE_VENDING_MACHINE": {
+          "rect": [
+            320,
+            0,
+            32,
+            64
+          ],
+          "class": "prop",
+          "category": "mt-shop",
+          "tags": [
+            "shops"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          }
+        },
+        "BROWN_VENDING_MACHINE": {
+          "rect": [
+            352,
+            0,
+            32,
+            64
+          ],
+          "class": "prop",
+          "category": "mt-shop",
+          "tags": [
+            "shops"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          }
+        },
+        "WIDE_BLUE_VENDING_MACHINE": {
+          "rect": [
+            384,
+            0,
+            64,
+            64
+          ],
+          "class": "prop",
+          "category": "mt-shop",
+          "tags": [
+            "shops"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 2,
+            "rows": 1
+          }
+        },
+        "WIDE_BROWN_VENDING_MACHINE": {
+          "rect": [
+            448,
+            0,
+            64,
+            64
+          ],
+          "class": "prop",
+          "category": "mt-shop",
+          "tags": [
+            "shops"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 2,
+            "rows": 1
+          }
+        },
+        "BLACK_DRESS_FORM": {
+          "rect": [
+            0,
+            64,
+            32,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-shop",
+          "tags": [
+            "shops"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          }
+        },
+        "CREAM_DRESS_FORM": {
+          "rect": [
+            32,
+            64,
+            32,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-shop",
+          "tags": [
+            "shops"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          }
+        },
+        "BRIGHT_FABRIC_ROLLS": {
+          "rect": [
+            64,
+            64,
+            32,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-shop",
+          "tags": [
+            "shops"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          }
+        },
+        "DARK_FABRIC_ROLLS": {
+          "rect": [
+            96,
+            64,
+            32,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-shop",
+          "tags": [
+            "shops"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          }
+        },
+        "SEWING_BASKET": {
+          "rect": [
+            128,
+            64,
+            32,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-shop",
+          "tags": [
+            "shops"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none"
+        },
+        "SHOPPING_CART_E": {
+          "rect": [
+            160,
+            64,
+            32,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-shop",
+          "tags": [
+            "shops"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          }
+        },
+        "SHOPPING_CART_W": {
+          "rect": [
+            192,
+            64,
+            32,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-shop",
+          "tags": [
+            "shops"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          }
+        },
+        "BLACK_SUIT_FORM": {
+          "rect": [
+            224,
+            64,
+            32,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-shop",
+          "tags": [
+            "shops"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          }
+        },
+        "CREAM_SUIT_FORM": {
+          "rect": [
+            256,
+            64,
+            32,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-shop",
+          "tags": [
+            "shops"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          }
+        },
+        "THREAD_RACK": {
+          "rect": [
+            288,
+            64,
+            32,
+            32
+          ],
+          "class": "wall-mount",
+          "category": "mt-shop",
+          "tags": [
+            "shops"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "wall"
+          ],
+          "placementAnchors": [
+            "structure"
+          ],
+          "collision": "none"
+        }
+      }
+    },
+    {
+      "key": "authored-shops-drawn",
+      "title": "Shops: drawn for Manytowns",
+      "path": "themes/shops/assets/drawn-shops/drawn.png",
+      "keepFrame": true,
+      "promotion": {
+        "folder": "drawn-shops",
+        "packName": "props-authored-shops-drawn",
+        "retone": "lut",
+        "copyright": "Shops, drawn for Manytowns"
+      },
+      "prefabs": {
+        "CASH_REGISTER": {
+          "rect": [
+            0,
+            0,
+            32,
+            32
+          ],
+          "class": "prop",
+          "category": "mt-shop",
+          "tags": [
+            "shops"
+          ],
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none"
+        }
+      }
+    }
+  ]
+}

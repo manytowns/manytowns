@@ -53,10 +53,18 @@ export interface GroundSheet extends Omit<PropSheet, "prefabs"> {
  * tile gets a border of a pixel all round. */
 export const MOST_SHEET_TILES = 120;
 
+/** The engine's packs of props that a game may turn on, each in a folder of its own in `themes`. */
+export const THEMES = ["castles", "coast", "farms", "holidays", "modern-kitchens", "offices", "shops"] as const;
+export type Theme = (typeof THEMES)[number];
+export const isTheme = (name: string): name is Theme => (THEMES as readonly string[]).includes(name);
+
 /** Plain data: the server hands it to the thread that builds a map, and to the Maps page. */
 export interface GameProps {
-  /** The folder in `games` that these are in: the game's, or its setting's. */
+  /** The folder in `games` that these are in: the game's, or its setting's. For one of the engine's
+   * packs it is that pack's folder, such as "themes/offices". */
   game: string;
+  /** The engine's packs that the game has turned on, which come before everything else here. */
+  themes?: readonly GameProps[];
   /** Those of the setting it is played in, which come before its own. */
   setting?: GameProps;
   sheets: readonly PropSheet[];
@@ -68,10 +76,11 @@ export interface GameProps {
   pieces?: Partial<GamePieces>;
 }
 
-/** Each set by itself: the setting's and then the game's. */
+/** Each set by itself: the engine's packs, the setting's and then the game's. */
 export const propLayers = (props?: GameProps): readonly GameProps[] =>
-  props ? [...propLayers(props.setting), props] : [];
+  props ? [...(props.themes ?? []), ...propLayers(props.setting), props] : [];
 
+const THEME = /^themes\/[a-z0-9]+(?:-[a-z0-9]+)*$/u;
 const GAME = /^[a-z0-9]+(?:-[a-z0-9]+)*$/u;
 
 let current: GameProps | undefined;
@@ -83,7 +92,7 @@ const joined: { own: ReadonlySet<string>; all: Record<string, Prefab> }[] = [];
 
 export const gameProps = (): GameProps | undefined => current;
 
-/** The sets that are in: the setting's and then the game's. */
+/** The sets that are in: the engine's packs, the setting's and then the game's. */
 export const gamePropLayers = (): readonly GameProps[] => propLayers(current);
 
 /** The game's sheets, as the build takes them. */
@@ -94,8 +103,9 @@ export const gamePrefabs = (): Readonly<Record<string, Prefab>> => prefabs;
 /** The game's pictures of ground, by name. The engine has none. */
 export const gameGrounds = (): typeof grounds => grounds;
 
-/** Where a game keeps something, from the top of the repository. */
+/** Where a game, its setting or one of the engine's packs keeps things, from the top of the repository. */
 export const gameFolder = (game: string): string => {
+  if (THEME.test(game)) return game;
   if (!GAME.test(game)) throw new Error(`"${game}" cannot be the folder of a game.`);
   return `games/${game}`;
 };
@@ -206,7 +216,14 @@ function onlyOnce(what: string): (name: string, layer: GameProps) => void {
   const taken = new Map<string, GameProps>();
   return (name, layer) => {
     const other = taken.get(name);
-    if (other === layer) throw new Error(`games/${layer.game} has two ${what} called ${name}.`);
+    if (other === layer) {
+      throw new Error(`${gameFolder(layer.game)} has two ${what} called ${name}.`);
+    }
+    if (other && THEME.test(other.game)) {
+      throw new Error(
+        `The engine's pack in ${other.game} and ${gameFolder(layer.game)} both have ${what} called ${name}. Rename the second, or turn the pack off.`,
+      );
+    }
     if (other) {
       throw new Error(
         `The setting (games/${other.game}) and the game (games/${layer.game}) both have ${what} called ${name}. Rename the game's, or take it out if it is the same.`,

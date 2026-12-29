@@ -122,16 +122,34 @@ const PROMOTED_SHEETS = Object.entries(PROMOTED_PROP_PREFAB_SHEETS)
   .sort((a, b) => (a.place < b.place ? -1 : 1))
   .map(({ sheet }) => sheet);
 
-/** The engine's sheets of props. A game's are gamePropPacks(). */
+/** Sheets that a map gets only when something on it is drawn from them, after all the others, as with
+ * a game's: a new sheet among the rest would change the tile numbers of every map. */
+const ON_DEMAND: ReadonlySet<string> = new Set([
+  "props-authored-everyday-bright",
+  "props-authored-everyday-food",
+  "props-authored-everyday-home",
+  "props-authored-market-stalls",
+]);
+
+const promotedPack = (sheet: (typeof PROMOTED_SHEETS)[number]): ProcessedPack =>
+  propSheetPack({ ...sheet, toneRange: TONE_RANGES[sheet.packName] });
+
+/** The engine's sheets that are listed in every map. A game's are gamePropPacks(). */
 export const PROP_PACKS: ProcessedPack[] = [
   // The cars keep the old car sheet's place, so the maps' sheets keep their order.
   ...Object.entries(PROP_PREFAB_SHEETS).flatMap(([key, sheet]) =>
     key === "containers" ? [legacySheetPack(key, sheet), PACK_CARS] : [legacySheetPack(key, sheet)],
   ),
-  ...PROMOTED_SHEETS.map((sheet) =>
-    propSheetPack({ ...sheet, toneRange: TONE_RANGES[sheet.packName] }),
-  ),
+  ...PROMOTED_SHEETS.filter(({ packName }) => !ON_DEMAND.has(packName)).map(promotedPack),
 ];
+
+/** The engine's other sheets of props. */
+export const ON_DEMAND_PROP_PACKS: ProcessedPack[] = PROMOTED_SHEETS.filter(({ packName }) =>
+  ON_DEMAND.has(packName),
+).map(promotedPack);
+
+/** All of the engine's sheets of props. */
+export const ENGINE_PROP_PACKS: ProcessedPack[] = [...PROP_PACKS, ...ON_DEMAND_PROP_PACKS];
 
 function semanticClass(name: string, fallback: Prefab["class"]): Prefab["class"] {
   if (name === "SAND_CRATER" || name === "PUDDLE_SMALL") return "ground-decal";

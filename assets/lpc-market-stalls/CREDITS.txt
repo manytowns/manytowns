@@ -1,0 +1,183 @@
+stalls.png holds six market stalls. Their cloth, posts and counters are pieces of "[LPC] Medieval Village
+Decorations", collected by bluecarrot16, in the colors of a town's maps. They were put together, and the counter
+was moved up. The food on three of them is out of LPC Revised, collected by Eliza Wyatt.
+
+LICENSE: CC-BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). The food by itself is OGA-BY 3.0.
+
+
+FOOD: LPC Revised's own credit for the pictures it was cut from (https://github.com/ElizaWy/LPC)
+
+Objects/Small Items/Food/Bread A.png
+-------------------
+  ARTIST(S): Richard Kettering (Jetrel), BlueCarrot16, Eliza Wyatt (DeathsDarling)
+  SOURCE: https://opengameart.org/content/rpg-item-set
+  SOURCE: https://opengameart.org/content/lpc-meals
+  SOURCE: https://opengameart.org/content/lpc-food
+  LICENSE: OGA-BY 3.0 (Original art CC0)
+  DETAILS: Original by Richard Kettering (Jetrel). Recolored by BlueCarrot16 and Eliza Wyatt.
+
+Objects/Small Items/Food/Bread B.png
+-------------------
+  ARTIST(S): BlueCarrot16, Eliza Wyatt (DeathsDarling)
+  SOURCE: https://opengameart.org/content/lpc-food
+  LICENSE: OGA-BY 3.0 (Original art CC0)
+  DETAILS: Original by BlueCarrot16. Edited and recolored by Eliza Wyatt.
+
+Objects/Small Items/Food/Bread C.png
+-------------------
+  ARTIST(S): BlueCarrot16, Eliza Wyatt (DeathsDarling)
+  SOURCE: https://opengameart.org/content/lpc-food
+  LICENSE: OGA-BY 3.0 (Original art CC0)
+  DETAILS: Original by BlueCarrot16. Edited and recolored by Eliza Wyatt.
+
+Objects/Small Items/Food/Cheese A.png
+-------------------
+  ARTIST(S): Thekingphoenix, BlueCarrot16, Eliza Wyatt (DeathsDarling)
+  SOURCE: http://opengameart.org/content/icons-food
+  SOURCE: https://opengameart.org/content/lpc-food
+  LICENSE: OGA-BY 3.0 (Original art CC0)
+  DETAILS: Original by thekingphoenix. Recolored by BlueCarrot16 and Eliza Wyatt.
+
+Objects/Small Items/Food/Fruit A.png
+-------------------
+  ARTIST(S): BlueCarrot16, Eliza Wyatt (DeathsDarling)
+  SOURCE: https://opengameart.org/content/lpc-meals
+  LICENSE: OGA-BY 3.0 (Original art CC0)
+  DETAILS: Orange by Eliza Wyatt, other fruit and slices by BlueCarrot16. Recolored by Eliza Wyatt.
+
+Objects/Small Items/Food/Fruit B.png
+-------------------
+  ARTIST(S): BlueCarrot16, Eliza Wyatt (DeathsDarling)
+  SOURCE: https://opengameart.org/content/lpc-food
+  LICENSE: OGA-BY 3.0 (Original art CC0)
+  DETAILS: Original by BlueCarrot16. Recolored by Eliza Wyatt.
+  NOTES:
+    1st Row: apricots, peaches, plums, tangerines, yuzu, pomegranate, olives, starfruit, cherimoya, soursop, figs, jackfruit, breadfruit, papaya, dragonfruit
+    2nd Row: rambutan, lychee, plantain, coconut, date, acai berries, juniper berries, avocado, persimmon, durian, guava, mango, mango, tamarind, kiwi
+    3rd Row: honeydew, cantalope, blackberries, raspberries, blueberries, elderberies, cranberries, mulberries, goosberries, red grapes, black grapes, purple grapes, green grapes, pineapple
+
+Objects/Small Items/Food/Vegetables B.png
+-------------------
+  ARTIST(S): Richard Kettering (Jetrel), BlueCarrot16, Eliza Wyatt (DeathsDarling)
+  SOURCE: https://opengameart.org/content/rpg-item-set
+  SOURCE: https://opengameart.org/content/lpc-food
+  SOURCE: https://opengameart.org/content/lpc-meals
+  LICENSE: OGA-BY 3.0 (Original art CC0)
+  DETAILS: Original by Richard Kettering (Jetrel). Recolored by BlueCarrot16 and Eliza Wyatt.
+
+Objects/Small Items/Food/Vegetables C.png
+-------------------
+  ARTIST(S): BlueCarrot16, Eliza Wyatt (DeathsDarling)
+  SOURCE: https://opengameart.org/content/lpc-food
+  LICENSE: OGA-BY 3.0 (Original art CC0)
+  DETAILS: Original by BlueCarrot16. Recolored by Eliza Wyatt.
+  NOTES:
+    1st Row: golden berry, naranjilla, mixed chili peppers, kiwano melon, delicata squash, acorn squash, butternut squash, ornamental gourds, ornamental gourds, romain lettuce, radicchio, cardoon, lacinato kale, kale, red cabbage, green cabbage, bok choy, brussels sprouts
+    2nd Row: broccoli rabe, kohrabi, romanesco broccoli, chayote, pepino dulce, green beans, soybeans, black beans, chickpeas, kidney beans, black-eyed peas, pinto beans, navy beans, black lentils, green lentils, red lentils, yellow lentils, peanuts
+    3rd Row: lotus root, asperagus, agave, nori, fiddlehead, prickly pear cactus, spinach, leeks, rhubarb, okra, celery, heart of palm
+
+
+STALLS: the credits that come with "[LPC] Medieval Village Decorations"
+(https://opengameart.org/content/lpc-medieval-village-decorations)
+
+## Medieval
+
+[LPC] Hanging signs
+Reemax
+CC-BY-SA 3.0 / GPL 3.0
+https://opengameart.org/content/lpc-hanging-signs
+
+Liberated Pixel Cup (LPC) Base Assets
+Lanea Zimmerman (Sharm)
+CC-BY-SA 3.0 / GPL 3.0
+https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles
+
+[LPC] City outside
+Reemax (Tuomo Untinen), Xenodora, Sharm, Johann C, Johannes Sjölund
+CC-BY-SA 3.0 / GPL 3.0 / GPL 2.0
+https://opengameart.org/content/lpc-city-outside
+
+[LPC] Cavern and ruin tiles
+CC-BY-SA 3.0 / GPL 3.0 / GPL 2.0
+Reemax, Sharm, Hyptosis, Johann C, HughSpectrum, Redshrike, William.Thompsonj, wulax, 
+https://opengameart.org/node/33913
+
+Statues & Fountains Collection
+Casper Nilsson, Daniel Cook, Rayane Félix (RayaneFLX), Wolthera van Hövell tot Westerflier (TheraHedwig), Hyptosis, mold, Zachariah Husiar (Zabin), & Clint Bellanger
+CC-BY-SA 3.0
+https://opengameart.org/content/statues-fountains-collection
+
+LPC C.Nilsson
+Casper Nilsson
+CC-BY-SA 3.0 / GPL 3.0
+https://opengameart.org/content/lpc-cnilsson
+
+LPC Style Well
+CC-BY 3.0 / GPL 3.0
+Xenodora, Sharm
+https://opengameart.org/content/lpc-style-well
+
+RPG item set
+Jetrel
+CC0
+https://opengameart.org/content/rpg-item-set
+
+[LPC] Guido Bos entries cut up
+Guido Bos
+CC-BY-SA 3.0 / GPL 3.0
+https://opengameart.org/content/lpc-guido-bos-entries-cut-up
+
+LPC Sign Post
+Nemisys
+CC-BY 3.0 / CC-BY-SA 3.0 / GPL 3.0 / OGA-BY 3.0
+https://opengameart.org/content/lpc-sign-post
+
+[LPC] Signposts, graves, line cloths and scare crow
+Reemax
+CC-BY-SA 3.0 / GPL 3.0
+https://opengameart.org/content/lpc-signposts-graves-line-cloths-and-scare-crow
+
+[LPC] Hanging signs
+Reemax
+CC-BY-SA 3.0 / GPL 3.0
+https://opengameart.org/content/lpc-hanging-signs
+
+Hyptosis
+Mage City Arcanos
+CC0
+https://opengameart.org/content/mage-city-arcanos
+
+[LPC] Street Lamp
+Curt
+CC-BY 3.0
+https://opengameart.org/content/lpc-street-lamp
+
+[LPC] Misc
+Lanea Zimmerman (Sharm), William.Thompsonj
+CC-BY 3.0 / GPL 3.0 / GPL 2.0 / OGA-BY 3.0
+https://opengameart.org/content/lpc-misc
+
+RPG Tiles: Cobble stone paths & town objects
+https://opengameart.org/content/rpg-tiles-cobble-stone-paths-town-objects
+Zabin, Daneeklu, Jetrel, Hyptosis, Redshrike, Bertram. 
+CC-BY-SA 3.0
+
+[LPC] Farming tilesets, magic animations and UI elements
+https://opengameart.org/content/lpc-farming-tilesets-magic-animations-and-ui-elements
+Daniel Eddeland (daneeklu)
+CC-BY-SA 3.0 / GPL 3.0
+
+RPG item set
+Jetrel
+CC0
+https://opengameart.org/content/rpg-item-set
+
+RPG Indoor Tileset: Expansion 1
+Redshrike
+CC-BY 3.0 / GPL 3.0 / GPL 2.0 / OGA-BY 3.0
+https://opengameart.org/content/rpg-indoor-tileset-expansion-1
+
+[LPC] Dungeon Elements
+Lanea Zimmerman (Sharm), William.Thompsonj
+CC-BY 3.0 / GPL 3.0 / GPL 2.0 / OGA-BY 3.0
+https://opengameart.org/content/lpc-dungeon-elements

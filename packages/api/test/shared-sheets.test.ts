@@ -189,6 +189,29 @@ describe("the map pictures every site may have", () => {
     }
   });
 
+  it("are joined by those of the engine's packs that a game turns on", async () => {
+    await write(
+      new Map([
+        [
+          "pictures/map-sheets/sheets.json",
+          bytes({ version: "0123456789abcdef", sheets: ["lpcr-terrain"] }),
+        ],
+      ]),
+      join(folder, "maps"),
+    );
+    const bare = {
+      game: "test-no-props-of-its-own",
+      sheets: [],
+      themes: [{ game: "themes/offices", sheets: [], catalog: [] }],
+    };
+    expect(await installGameSheets(site, bare, ask)).toBe(true);
+    expect(await installGameSheets(site, bare, ask)).toBe(false);
+    const art = await releasedArt(site, ask);
+    const { pathname } = art("props-authored-offices-wood");
+    expect(pathname).toMatch(/^\/pictures\/theme-offices-sheets-[a-f0-9]{16}\/tilesets\//u);
+    expect((await ask(art("props-authored-offices-wood"))).status).toBe(200);
+  });
+
   it("come to a site that has them again when an update brings others, and those before stay", async () => {
     const from = join(folder, "sheets");
     const bring = async (version: string, sheets: string[]) => {

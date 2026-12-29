@@ -167,6 +167,19 @@ export const game: Game = {
   const pieces = { ...NO_PIECES, railings: { MILL_RAIL: { sides: "MILL_RAIL_SIDES" } } };
   ```
 
+- A table can be dragged out to any size in a room, from two tiles each way. Draw it three tiles each way or more:
+  the outer tiles are its edges and what is between them repeats. Name it in `tables`, and it is with the Tables tool
+  on the Maps page. `platforms` does the same for what people walk on, such as a floor with steps round it, which is
+  with the rugs. Both can be put down as they were drawn too.
+
+  ```ts
+  const pieces = { ...NO_PIECES, tables: ["MILL_BENCH"], platforms: ["MILL_STAGE"] };
+  ```
+
+- A door stands apart from the way it goes in, such as an opening in a cell's bars. Give the bars `"solid": ["#.#"]`,
+  so that people walk through the middle, and draw the door with nothing round it, a `wall-mount` two tiles tall. On a
+  map, a door put in that opening shuts it. Draw a way there, with a lock or without, and the way says who gets through.
+
 - Hand `inEveryRoom` to `firstStart` too. It puts the pictures where the maps are. Run `first-start` again
   after you change a thing.
 - The credits page names the art. It says of bought art that it isn't free to copy, and that pictures of the
@@ -177,7 +190,39 @@ export const game: Game = {
 - On a site that is running, new props wait on the staff page for props until somebody lets them in. One button there
   publishes all the new ones at once. Those that staff took back stay as they are.
 - The list that people choose from in their homes, and its pictures, are put in place each time the game starts, from
-  the finished `map-sheets`. That covers the engine's props, a setting's and the game's own.
+  the finished `map-sheets`. That covers the engine's props and its packs, a setting's and the game's own.
+
+## Packs of props a game can turn on
+
+Every town gets the engine's everyday things. Things for one kind of place are in packs, in `themes` at the top of the
+repository, and a game has only those it asks for:
+
+| Pack              | What is in it                                                                                         |
+| ----------------- | ----------------------------------------------------------------------------------------------------- |
+| `castles`         | Thrones, pillars, banners, a suit of armor, banquet tables, fireplaces, stairs, a dungeon and looms   |
+| `coast`           | Rowing boats, nets, lobster traps, piles of fish, palms, beach things, gulls and a lighthouse         |
+| `farms`           | Barns, silos, a windmill, coops, beehives, fences, crops, an orchard, and animals that stand or graze |
+| `holidays`        | A lit tree, garlands, presents, pumpkins, balloons, cakes, bunting, a menorah and Pride flags         |
+| `modern-kitchens` | Counters with doors, drawers, dishes or a sink, an island, wall cabinets, a fridge and a stove        |
+| `offices`         | Desks, office chairs, a reception desk, bookcases, filing cabinets, computers, phones and paper       |
+| `shops`           | Shelves with goods, vending machines, a cash register, shopping carts, and what a tailor works with   |
+
+Name them where the game reads its props. It needs none of its own for that, and it can have a setting's too:
+
+```ts
+const props = readGameProps("mytown", { themes: ["offices", "shops"] });
+const all = readGameProps("mytown", { setting: "old-mill", themes: ["offices"] });
+```
+
+- Each pack has a shelf in the map maker. On a site that is running, its props wait on the staff page for props like
+  other new ones. Run `first-start` again after you turn on a pack, so that its pictures are where the maps are.
+- Leave a pack on once something from it stands on a map. A map can't be built again without it.
+- A game or a setting can't use the names of a pack it turned on. The build says which name it is.
+- For a world release, `emit-entity-collection.py` and `evidence:v5b-h` take `--themes offices,shops` after
+  `--game mytown`.
+
+**To change a pack or add one**, work in `themes/<name>` as in a game's folder and run `game:props themes/<name>`. A new
+one goes into `THEMES` in `packages/wa-maps/src/game-props.ts` too. Only art that may be passed on can be in it.
 
 ## Props that a whole setting shares
 

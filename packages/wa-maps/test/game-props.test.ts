@@ -63,7 +63,7 @@ describe("the tool", () => {
       categories: { id: string; order: number }[];
       items: { manifestKey: string; presentationCategory: string; tags: string[] }[];
     }>("props/taxonomy.json");
-    expect(categories.at(-1)).toMatchObject({ id: "mt-millworks", order: 16 });
+    expect(categories.at(-1)).toMatchObject({ id: "mt-millworks", order: 17 });
     expect(
       items.map((item) => [item.manifestKey.split(":").at(-1), item.presentationCategory]),
     ).toEqual([

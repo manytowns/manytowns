@@ -47,8 +47,8 @@
     "assetCatalog": {
       "path": "inputs/asset-catalog.json",
       "mediaType": "application/json",
-      "sha256": "8618a974606f6a1b2c27ac9bdbc390c096b50d35af4d1a2624341e94612a6cd6",
-      "byteLength": 46098,
+      "sha256": "442cce95362e24f610c38571e3d65c04ae147d7444e9efe5d4ae465a63357978",
+      "byteLength": 48957,
       "catalogId": "asset-catalog",
       "schemaVersion": "asset-catalog@1",
       "catalogVersion": "live-workspace-fixture-v1",
@@ -68,9 +68,11 @@
         "lpc-floors",
         "lpc-flowers-plants-fungi-wood",
         "lpc-house-interior-and-decorations",
+        "lpc-market-stalls",
         "lpc-medieval-village-decorations",
         "lpc-modern-streets",
         "lpc-mountains",
+        "lpc-revised-everyday",
         "lpc-revised-exterior-tilesets",
         "lpc-revised-upstream",
         "lpc-rocks",
@@ -125,7 +127,7 @@
     "structuralPrefabs": {
       "path": "inputs/structural-prefabs.json",
       "mediaType": "application/json",
-      "sha256": "050df316dab5701a686838d8bd79d2c1811eebe8b3563e9644a5af6187c75dc4",
+      "sha256": "2cc2b8ab3ca6eb51d888d3899ad0ff3c80f470c18e1c629c33f36db1dd9dd17c",
       "byteLength": 4796,
       "catalogId": "structural-prefabs",
       "schemaVersion": "structural-prefabs@1",
@@ -212,10 +214,10 @@
       },
       "id": "two-module-compatibility-harness-v1",
       "runtimeSourceManifest": {
-        "byteLength": 118412,
+        "byteLength": 124051,
         "mediaType": "application/json",
         "path": "inputs/runtime-source-manifest.json",
-        "sha256": "13224a076eab51ae936d1660c3d06823245d2a3409163682de0e778f8bca2039"
+        "sha256": "27d5dce9dacd27c908e066e3feff1d19f30b141fb6ac89af00e88d46ead3885e"
       },
       "runtimeToolchain": {
         "architecture": "x64",
@@ -412,11 +414,11 @@
   "compiler": {
     "schemaVersion": "compiler-fingerprint@1",
     "packageVersion": "0.0.1",
-    "gitCommitSha": "31783c56b71ec24c24a8036029d3bfc12aafa32b",
+    "gitCommitSha": "102fd57b4dacea1808842935228024954216b997",
     "gitState": "clean",
-    "sourceTreeSha256": "d6d5c8c779228f2434410fd36de0c8acd4051f3cb1a58af51a090ed4dec8840c",
+    "sourceTreeSha256": "28a534367633703c8d6fa879906a17ec422867dfe4f78d4efb8fcfbd22fb674f",
     "dirtySourceManifestSha256": null,
-    "generatorVersion": "0.0.1+git.31783c56b71e",
+    "generatorVersion": "0.0.1+git.102fd57b4dac",
     "mapSchemaVersion": "map-ir@1",
     "worldSchemaVersion": "world-spec@1",
     "roomSchemaVersion": "room-spec@1",

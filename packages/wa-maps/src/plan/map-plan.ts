@@ -86,10 +86,14 @@ export interface RoomPlan {
 export interface RugPlan extends PlanRect {
   /** Which rug, by its place on the floors sheet's list. */
   color: number;
+  /** One of the game's platforms instead (GamePieces.platforms), whatever the color. */
+  look?: string;
 }
 
 export interface TablePlan extends PlanRect {
   cloth?: boolean;
+  /** One of the game's tables (GamePieces.tables) instead of the plain one. */
+  look?: string;
 }
 
 export interface PlanPoint {

@@ -1,0 +1,803 @@
+{
+  "schemaVersion": "asset-manifest@1",
+  "assetType": "world_prop",
+  "collectionName": "World Props",
+  "itemCount": 20,
+  "sourceDigest": "32910fd444691967de8a6a6effff0584cbb258efc8cf7da17621c29714dfd574",
+  "items": [
+    {
+      "manifestKey": "mt:authored-modern-kitchens-bright:COFFEE_CUP",
+      "prefabName": "COFFEE_CUP",
+      "namespace": "authored-modern-kitchens-bright",
+      "displayName": "Coffee Cup",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-modern-kitchens-bright/COFFEE_CUP.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/modern-kitchens/assets/lpc-revised-modern-kitchens/prefabs-authored-modern-kitchens-bright.png",
+        "packName": "props-authored-modern-kitchens-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 2
+      },
+      "geometry": {
+        "x": 4,
+        "y": 0,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "06f1d5a8bbabd8b65e936feeae1245c420b3ba629839af9461c9bbb79003f87a"
+    },
+    {
+      "manifestKey": "mt:authored-modern-kitchens-bright:COFFEE_MAKER",
+      "prefabName": "COFFEE_MAKER",
+      "namespace": "authored-modern-kitchens-bright",
+      "displayName": "Coffee Maker",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-modern-kitchens-bright/COFFEE_MAKER.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/modern-kitchens/assets/lpc-revised-modern-kitchens/prefabs-authored-modern-kitchens-bright.png",
+        "packName": "props-authored-modern-kitchens-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 2
+      },
+      "geometry": {
+        "x": 5,
+        "y": 0,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "fb2afa99f6eae7f7e2f9ac96c77673ca805f2aba94757ac289916db9792de878"
+    },
+    {
+      "manifestKey": "mt:authored-modern-kitchens-bright:FRIDGE_E",
+      "prefabName": "FRIDGE_E",
+      "namespace": "authored-modern-kitchens-bright",
+      "displayName": "Fridge E",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-modern-kitchens-bright/FRIDGE_E.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/modern-kitchens/assets/lpc-revised-modern-kitchens/prefabs-authored-modern-kitchens-bright.png",
+        "packName": "props-authored-modern-kitchens-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 2
+      },
+      "geometry": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "b1ca7a1bcebf992634d8a6e9eff8f05debf26fcc30b1101881731f15c9ce2a1b"
+    },
+    {
+      "manifestKey": "mt:authored-modern-kitchens-bright:FRIDGE_S",
+      "prefabName": "FRIDGE_S",
+      "namespace": "authored-modern-kitchens-bright",
+      "displayName": "Fridge S",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-modern-kitchens-bright/FRIDGE_S.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/modern-kitchens/assets/lpc-revised-modern-kitchens/prefabs-authored-modern-kitchens-bright.png",
+        "packName": "props-authored-modern-kitchens-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 2
+      },
+      "geometry": {
+        "x": 1,
+        "y": 0,
+        "width": 1,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "206a18acdd6bbd0f118d3d8b63079772812fc9190ce38a317a25b81df9db3471"
+    },
+    {
+      "manifestKey": "mt:authored-modern-kitchens-bright:FRIDGE_W",
+      "prefabName": "FRIDGE_W",
+      "namespace": "authored-modern-kitchens-bright",
+      "displayName": "Fridge W",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-modern-kitchens-bright/FRIDGE_W.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/modern-kitchens/assets/lpc-revised-modern-kitchens/prefabs-authored-modern-kitchens-bright.png",
+        "packName": "props-authored-modern-kitchens-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 2
+      },
+      "geometry": {
+        "x": 2,
+        "y": 0,
+        "width": 1,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "8d26204e4af0ea9c359618364aae3823e71993303fb31e7e4084ec6f6e7a97c2"
+    },
+    {
+      "manifestKey": "mt:authored-modern-kitchens-bright:WHITE_STOVE",
+      "prefabName": "WHITE_STOVE",
+      "namespace": "authored-modern-kitchens-bright",
+      "displayName": "White Stove",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-modern-kitchens-bright/WHITE_STOVE.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/modern-kitchens/assets/lpc-revised-modern-kitchens/prefabs-authored-modern-kitchens-bright.png",
+        "packName": "props-authored-modern-kitchens-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 2
+      },
+      "geometry": {
+        "x": 3,
+        "y": 0,
+        "width": 1,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "e6f18340541332ebb40d9dd1c7aa28b0fae3b59be9dea9a016f64939c1149fe4"
+    },
+    {
+      "manifestKey": "mt:authored-modern-kitchens-drawn:MICROWAVE",
+      "prefabName": "MICROWAVE",
+      "namespace": "authored-modern-kitchens-drawn",
+      "displayName": "Microwave",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-modern-kitchens-drawn/MICROWAVE.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/modern-kitchens/assets/drawn-modern-kitchens/prefabs-authored-modern-kitchens-drawn.png",
+        "packName": "props-authored-modern-kitchens-drawn",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 1
+      },
+      "geometry": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "project-owned",
+      "licenseShareAlike": false,
+      "sourceDigest": "56f891259738c4c40fdd1e8554190df99e9fd16f4b7c2d3291c9934dbdf1a8b9"
+    },
+    {
+      "manifestKey": "mt:authored-modern-kitchens-drawn:TOASTER",
+      "prefabName": "TOASTER",
+      "namespace": "authored-modern-kitchens-drawn",
+      "displayName": "Toaster",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-modern-kitchens-drawn/TOASTER.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/modern-kitchens/assets/drawn-modern-kitchens/prefabs-authored-modern-kitchens-drawn.png",
+        "packName": "props-authored-modern-kitchens-drawn",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 1
+      },
+      "geometry": {
+        "x": 1,
+        "y": 0,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "project-owned",
+      "licenseShareAlike": false,
+      "sourceDigest": "8b9740b1dd2031cbd9915868f58bc6d3d8c4dae3ca5aab76fe5c5ce2f0515879"
+    },
+    {
+      "manifestKey": "mt:authored-modern-kitchens-wood:KITCHEN_ISLAND",
+      "prefabName": "KITCHEN_ISLAND",
+      "namespace": "authored-modern-kitchens-wood",
+      "displayName": "Kitchen Island",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-modern-kitchens-wood/KITCHEN_ISLAND.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/modern-kitchens/assets/lpc-revised-modern-kitchens/prefabs-authored-modern-kitchens-wood.png",
+        "packName": "props-authored-modern-kitchens-wood",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 3
+      },
+      "geometry": {
+        "x": 2,
+        "y": 0,
+        "width": 3,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 3
+        }
+      },
+      "collisionGrid": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "b263b3ff47347bbbf411e5226391e1f4b0546457a2ff12c823c270e3620841a1"
+    },
+    {
+      "manifestKey": "mt:authored-modern-kitchens-wood:MODERN_COUNTER_WITH_DISHES",
+      "prefabName": "MODERN_COUNTER_WITH_DISHES",
+      "namespace": "authored-modern-kitchens-wood",
+      "displayName": "Modern Counter With Dishes",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-modern-kitchens-wood/MODERN_COUNTER_WITH_DISHES.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/modern-kitchens/assets/lpc-revised-modern-kitchens/prefabs-authored-modern-kitchens-wood.png",
+        "packName": "props-authored-modern-kitchens-wood",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 3
+      },
+      "geometry": {
+        "x": 5,
+        "y": 0,
+        "width": 1,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "a878a55f8d97f09713dc18c969ddd1926379db399dafed3d2b4d14015e361813"
+    },
+    {
+      "manifestKey": "mt:authored-modern-kitchens-wood:MODERN_COUNTER_WITH_DOORS",
+      "prefabName": "MODERN_COUNTER_WITH_DOORS",
+      "namespace": "authored-modern-kitchens-wood",
+      "displayName": "Modern Counter With Doors",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-modern-kitchens-wood/MODERN_COUNTER_WITH_DOORS.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/modern-kitchens/assets/lpc-revised-modern-kitchens/prefabs-authored-modern-kitchens-wood.png",
+        "packName": "props-authored-modern-kitchens-wood",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 3
+      },
+      "geometry": {
+        "x": 6,
+        "y": 0,
+        "width": 1,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "8291f433d11137690930244239d18f0f668ddefbb3a668bd5528b742c1e0c03f"
+    },
+    {
+      "manifestKey": "mt:authored-modern-kitchens-wood:MODERN_COUNTER_WITH_DRAWERS",
+      "prefabName": "MODERN_COUNTER_WITH_DRAWERS",
+      "namespace": "authored-modern-kitchens-wood",
+      "displayName": "Modern Counter With Drawers",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-modern-kitchens-wood/MODERN_COUNTER_WITH_DRAWERS.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/modern-kitchens/assets/lpc-revised-modern-kitchens/prefabs-authored-modern-kitchens-wood.png",
+        "packName": "props-authored-modern-kitchens-wood",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 3
+      },
+      "geometry": {
+        "x": 7,
+        "y": 0,
+        "width": 1,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "ddeaf97f46c805f650eb46be6f8a6fa0be6695ed6b144b7d2cf19b73f5b1dfc1"
+    },
+    {
+      "manifestKey": "mt:authored-modern-kitchens-wood:MODERN_COUNTER_WITH_POTS",
+      "prefabName": "MODERN_COUNTER_WITH_POTS",
+      "namespace": "authored-modern-kitchens-wood",
+      "displayName": "Modern Counter With Pots",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-modern-kitchens-wood/MODERN_COUNTER_WITH_POTS.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/modern-kitchens/assets/lpc-revised-modern-kitchens/prefabs-authored-modern-kitchens-wood.png",
+        "packName": "props-authored-modern-kitchens-wood",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 3
+      },
+      "geometry": {
+        "x": 8,
+        "y": 0,
+        "width": 1,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "4d232490f854872fcf373b2bd8fc2bf15b185d5d9b11ce44ca92f97568832814"
+    },
+    {
+      "manifestKey": "mt:authored-modern-kitchens-wood:MODERN_COUNTER_WITH_SINK",
+      "prefabName": "MODERN_COUNTER_WITH_SINK",
+      "namespace": "authored-modern-kitchens-wood",
+      "displayName": "Modern Counter With Sink",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-modern-kitchens-wood/MODERN_COUNTER_WITH_SINK.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/modern-kitchens/assets/lpc-revised-modern-kitchens/prefabs-authored-modern-kitchens-wood.png",
+        "packName": "props-authored-modern-kitchens-wood",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 3
+      },
+      "geometry": {
+        "x": 9,
+        "y": 0,
+        "width": 1,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "99278ce814d1c4e874177f4e05177d59ffe65cc66dbe18c2c14e5e981105d856"
+    },
+    {
+      "manifestKey": "mt:authored-modern-kitchens-wood:TALL_CABINET_WITH_DISHES",
+      "prefabName": "TALL_CABINET_WITH_DISHES",
+      "namespace": "authored-modern-kitchens-wood",
+      "displayName": "Tall Cabinet With Dishes",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-modern-kitchens-wood/TALL_CABINET_WITH_DISHES.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/modern-kitchens/assets/lpc-revised-modern-kitchens/prefabs-authored-modern-kitchens-wood.png",
+        "packName": "props-authored-modern-kitchens-wood",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 3
+      },
+      "geometry": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 3,
+        "footprintRows": 1,
+        "overheadRows": 2,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "36a15477075a00c1b2458f24809dc9cab1bedcdfe521a0bef20b73321d80ca7e"
+    },
+    {
+      "manifestKey": "mt:authored-modern-kitchens-wood:TALL_PANTRY",
+      "prefabName": "TALL_PANTRY",
+      "namespace": "authored-modern-kitchens-wood",
+      "displayName": "Tall Pantry",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-modern-kitchens-wood/TALL_PANTRY.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/modern-kitchens/assets/lpc-revised-modern-kitchens/prefabs-authored-modern-kitchens-wood.png",
+        "packName": "props-authored-modern-kitchens-wood",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 3
+      },
+      "geometry": {
+        "x": 1,
+        "y": 0,
+        "width": 1,
+        "height": 3,
+        "footprintRows": 1,
+        "overheadRows": 2,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "86aa8cac750b54a9b7d56d158c7ffe0efe75360a9b8d04e6da8053ae8ebc4421"
+    },
+    {
+      "manifestKey": "mt:authored-modern-kitchens-wood:WALL_CABINET_WITH_COOKBOOKS",
+      "prefabName": "WALL_CABINET_WITH_COOKBOOKS",
+      "namespace": "authored-modern-kitchens-wood",
+      "displayName": "Wall Cabinet With Cookbooks",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-modern-kitchens-wood/WALL_CABINET_WITH_COOKBOOKS.png",
+      "class": "wall-mount",
+      "sourceAtlas": {
+        "path": "themes/modern-kitchens/assets/lpc-revised-modern-kitchens/prefabs-authored-modern-kitchens-wood.png",
+        "packName": "props-authored-modern-kitchens-wood",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 3
+      },
+      "geometry": {
+        "x": 10,
+        "y": 0,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "3dc796f376ea3d1a48d5aaf01c78709e12aa9e6d4866ca8b58b8aed115008d7a"
+    },
+    {
+      "manifestKey": "mt:authored-modern-kitchens-wood:WALL_CABINET_WITH_DISHES",
+      "prefabName": "WALL_CABINET_WITH_DISHES",
+      "namespace": "authored-modern-kitchens-wood",
+      "displayName": "Wall Cabinet With Dishes",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-modern-kitchens-wood/WALL_CABINET_WITH_DISHES.png",
+      "class": "wall-mount",
+      "sourceAtlas": {
+        "path": "themes/modern-kitchens/assets/lpc-revised-modern-kitchens/prefabs-authored-modern-kitchens-wood.png",
+        "packName": "props-authored-modern-kitchens-wood",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 3
+      },
+      "geometry": {
+        "x": 11,
+        "y": 0,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "d456b7e90a7e3a1af060dba7b3d491c906d392345cbcd39a2950ba7782d54401"
+    },
+    {
+      "manifestKey": "mt:authored-modern-kitchens-wood:WALL_CABINET_WITH_DOORS",
+      "prefabName": "WALL_CABINET_WITH_DOORS",
+      "namespace": "authored-modern-kitchens-wood",
+      "displayName": "Wall Cabinet With Doors",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-modern-kitchens-wood/WALL_CABINET_WITH_DOORS.png",
+      "class": "wall-mount",
+      "sourceAtlas": {
+        "path": "themes/modern-kitchens/assets/lpc-revised-modern-kitchens/prefabs-authored-modern-kitchens-wood.png",
+        "packName": "props-authored-modern-kitchens-wood",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 3
+      },
+      "geometry": {
+        "x": 12,
+        "y": 0,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "fdfc6f25e03f782a74e2bcf30ee980ceb64bcb89fc93e7a3f6fbc36c31caa3b3"
+    },
+    {
+      "manifestKey": "mt:authored-modern-kitchens-wood:WALL_CABINET_WITH_POTS",
+      "prefabName": "WALL_CABINET_WITH_POTS",
+      "namespace": "authored-modern-kitchens-wood",
+      "displayName": "Wall Cabinet With Pots",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-modern-kitchens-wood/WALL_CABINET_WITH_POTS.png",
+      "class": "wall-mount",
+      "sourceAtlas": {
+        "path": "themes/modern-kitchens/assets/lpc-revised-modern-kitchens/prefabs-authored-modern-kitchens-wood.png",
+        "packName": "props-authored-modern-kitchens-wood",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 3
+      },
+      "geometry": {
+        "x": 13,
+        "y": 0,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "2d342a874078ca89431aabe391ebeeba02531d25c1fab8246f753ee53455837a"
+    }
+  ]
+}

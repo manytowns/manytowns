@@ -1,0 +1,82 @@
+The pictures here hold pieces of LPC Revised, collected by Eliza Wyatt, from https://github.com/ElizaWy/LPC.
+They were cut out and put on sheets of their own. Some were joined from several: counters with their doors
+and sinks, screens with what is on them, and shelves and vending machines with what is sold in them.
+
+LICENSE: OGA-BY 3.0 (https://static.opengameart.org/OGA-BY-3.0.txt). LPC Revised is also offered under
+CC-BY 3.0.
+
+What follows is LPC Revised's own credit for each picture that something was cut from.
+
+Objects/Furniture/Cabinet.png
+-------------------
+  ARTIST(S): Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling)
+  SOURCE: https://opengameart.org/content/lpc-modified-base-tiles
+  LICENSE: OGA-BY 3.0
+  DETAILS: Original by Lanea Zimmerman. Recolors by Eliza Wyatt.
+
+Objects/Furniture/Mirror, Standing.png
+-------------------
+  ARTIST(S): Eliza Wyatt (DeathsDarling)
+  LICENSE: OGA-BY 3.0
+  DETAILS: Original by Eliza Wyatt.
+
+Objects/Furniture/Sewing & Weaving/Dress Form.png
+-------------------
+  ARTIST(S): BlueCarrot16, Eliza Wyatt (DeathsDarling)
+  SOURCE: https://opengameart.org/content/lpc-tailor
+  LICENSE: OGA-BY 3.0
+  DETAILS: Original by BlueCarrot16. Edited and recolored by Eliza Wyatt.
+
+Objects/Furniture/Sewing & Weaving/Workbench, Sewing.png
+-------------------
+  ARTIST(S): BlueCarrot16, Eliza Wyatt (DeathsDarling)
+  SOURCE: https://opengameart.org/content/lpc-tailor
+  LICENSE: OGA-BY 3.0
+  DETAILS: Original by BlueCarrot16. Recolored by Eliza Wyatt.
+
+Objects/Furniture/Sewing & Weaving/Workbench, Sewing Machine.png
+-------------------
+  ARTIST(S): BlueCarrot16, Eliza Wyatt (DeathsDarling)
+  SOURCE: https://opengameart.org/content/lpc-tailor
+  LICENSE: OGA-BY 3.0
+  DETAILS: Original by BlueCarrot16. Recolored by Eliza Wyatt.
+
+Objects/Furniture/Vending Machine.png
+-------------------
+  ARTIST(S): Eliza Wyatt (DeathsDarling)
+  LICENSE: OGA-BY 3.0
+  DETAILS: Original by Eliza Wyatt.
+
+Objects/Moveable/Shopping Cart.png
+-------------------
+  ARTIST(S): Eliza Wyatt (DeathsDarling)
+  LICENSE: OGA-BY 3.0
+  DETAILS: Original by Eliza Wyatt.
+
+Objects/Small Items/Fabric/Fabric Baskets.png
+-------------------
+  ARTIST(S): BlueCarrot16, Eliza Wyatt (DeathsDarling)
+  SOURCE: https://opengameart.org/content/lpc-tailor
+  LICENSE: OGA-BY 3.0
+  DETAILS: Original by BlueCarrot16. Edited and recolored by Eliza Wyatt.
+
+Objects/Small Items/Fabric/Fabric Rolls, Groups.png
+-------------------
+  ARTIST(S): BlueCarrot16, Eliza Wyatt (DeathsDarling)
+  SOURCE: https://opengameart.org/content/lpc-tailor
+  LICENSE: OGA-BY 3.0
+  DETAILS: Original by BlueCarrot16. Edited and recolored by Eliza Wyatt.
+
+Objects/Small Items/Fabric/Fabril Rolls, Mounted.png
+-------------------
+  ARTIST(S): BlueCarrot16, Eliza Wyatt (DeathsDarling)
+  SOURCE: https://opengameart.org/content/lpc-tailor
+  LICENSE: OGA-BY 3.0
+  DETAILS: Original by BlueCarrot16. Edited, cloth texture replaced, and recolored by Eliza Wyatt.
+
+Objects/Small Items/Tools, Sewing.png
+-------------------
+  ARTIST(S): BlueCarrot16, Eliza Wyatt (DeathsDarling)
+  SOURCE: https://opengameart.org/content/lpc-tailor
+  LICENSE: OGA-BY 3.0
+  DETAILS: Original by BlueCarrot16. Recolored by Eliza Wyatt.

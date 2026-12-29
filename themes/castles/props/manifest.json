@@ -1,0 +1,4858 @@
+{
+  "schemaVersion": "asset-manifest@1",
+  "assetType": "world_prop",
+  "collectionName": "World Props",
+  "itemCount": 117,
+  "sourceDigest": "7b37df5a6721a58b57b3848050b6b9a0a82396c0301c650d52581bb45b784ebc",
+  "items": [
+    {
+      "manifestKey": "mt:authored-castles-bright:BLACK_DRAPES_OPEN",
+      "prefabName": "BLACK_DRAPES_OPEN",
+      "namespace": "authored-castles-bright",
+      "displayName": "Black Drapes Open",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-castles-bright/BLACK_DRAPES_OPEN.png",
+      "class": "wall-mount",
+      "sourceAtlas": {
+        "path": "themes/castles/assets/lpc-revised-castles/prefabs-authored-castles-bright.png",
+        "packName": "props-authored-castles-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 21
+      },
+      "geometry": {
+        "x": 9,
+        "y": 4,
+        "width": 2,
+        "height": 3,
+        "footprintRows": 0,
+        "overheadRows": 3,
+        "footprint": {
+          "x": 0,
+          "width": 2
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "8ab16f72f30b4bbfb4e6d185a8094c49cc1ab98a8775136c93a73867d5ebb2e4"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:BLACK_PILLAR",
+      "prefabName": "BLACK_PILLAR",
+      "namespace": "authored-castles-bright",
+      "displayName": "Black Pillar",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-castles-bright/BLACK_PILLAR.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/castles/assets/lpc-revised-castles/prefabs-authored-castles-bright.png",
+        "packName": "props-authored-castles-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 21
+      },
+      "geometry": {
+        "x": 15,
+        "y": 4,
+        "width": 1,
+        "height": 3,
+        "footprintRows": 1,
+        "overheadRows": 2,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "9dcb7dbb8c8407d84da19aa4751a124cc4f9334611dfcaf701f0b72ae07b0994"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:BLACK_STONE_WOLF",
+      "prefabName": "BLACK_STONE_WOLF",
+      "namespace": "authored-castles-bright",
+      "displayName": "Black Stone Wolf",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-castles-bright/BLACK_STONE_WOLF.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/castles/assets/lpc-revised-castles/prefabs-authored-castles-bright.png",
+        "packName": "props-authored-castles-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 21
+      },
+      "geometry": {
+        "x": 0,
+        "y": 15,
+        "width": 2,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 2
+        }
+      },
+      "collisionGrid": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "e5f04053c3804eb6a08bf8be7745b24e1cf9f62391efbf639d865d43fa55d2cc"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:BLUE_DRAPES_CLOSED",
+      "prefabName": "BLUE_DRAPES_CLOSED",
+      "namespace": "authored-castles-bright",
+      "displayName": "Blue Drapes Closed",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-castles-bright/BLUE_DRAPES_CLOSED.png",
+      "class": "wall-mount",
+      "sourceAtlas": {
+        "path": "themes/castles/assets/lpc-revised-castles/prefabs-authored-castles-bright.png",
+        "packName": "props-authored-castles-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 21
+      },
+      "geometry": {
+        "x": 8,
+        "y": 7,
+        "width": 1,
+        "height": 3,
+        "footprintRows": 0,
+        "overheadRows": 3,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "5ff9b8c5f120d673db5d51601eed04733465b5082f07c8f64a4895046b12e3db"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:BLUE_DRAPES_OPEN",
+      "prefabName": "BLUE_DRAPES_OPEN",
+      "namespace": "authored-castles-bright",
+      "displayName": "Blue Drapes Open",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-castles-bright/BLUE_DRAPES_OPEN.png",
+      "class": "wall-mount",
+      "sourceAtlas": {
+        "path": "themes/castles/assets/lpc-revised-castles/prefabs-authored-castles-bright.png",
+        "packName": "props-authored-castles-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 21
+      },
+      "geometry": {
+        "x": 11,
+        "y": 4,
+        "width": 2,
+        "height": 3,
+        "footprintRows": 0,
+        "overheadRows": 3,
+        "footprint": {
+          "x": 0,
+          "width": 2
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "2788957d2f8199f6da55c5ec4df22c508a3eed0c8cc40fa52d068cb98b9ed108"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:BLUE_FOLDING_SCREEN",
+      "prefabName": "BLUE_FOLDING_SCREEN",
+      "namespace": "authored-castles-bright",
+      "displayName": "Blue Folding Screen",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-castles-bright/BLUE_FOLDING_SCREEN.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/castles/assets/lpc-revised-castles/prefabs-authored-castles-bright.png",
+        "packName": "props-authored-castles-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 21
+      },
+      "geometry": {
+        "x": 15,
+        "y": 10,
+        "width": 1,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "c00114524b02ef3a582ddf6a3eea79f3e8037f1bce9f8a16b39cd4ee5a94763a"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:BLUE_SWAG",
+      "prefabName": "BLUE_SWAG",
+      "namespace": "authored-castles-bright",
+      "displayName": "Blue Swag",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-castles-bright/BLUE_SWAG.png",
+      "class": "wall-mount",
+      "sourceAtlas": {
+        "path": "themes/castles/assets/lpc-revised-castles/prefabs-authored-castles-bright.png",
+        "packName": "props-authored-castles-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 21
+      },
+      "geometry": {
+        "x": 0,
+        "y": 13,
+        "width": 3,
+        "height": 2,
+        "footprintRows": 0,
+        "overheadRows": 2,
+        "footprint": {
+          "x": 0,
+          "width": 3
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "d578c1289a2eafb6c0e7fcec0cf81633d8b8ce9084da44062b522eccfad379d9"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:BLUE_THRONE_E",
+      "prefabName": "BLUE_THRONE_E",
+      "namespace": "authored-castles-bright",
+      "displayName": "Blue Throne E",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-castles-bright/BLUE_THRONE_E.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/castles/assets/lpc-revised-castles/prefabs-authored-castles-bright.png",
+        "packName": "props-authored-castles-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 21
+      },
+      "geometry": {
+        "x": 9,
+        "y": 7,
+        "width": 1,
+        "height": 3,
+        "footprintRows": 1,
+        "overheadRows": 2,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "e960ba137450b49be4ac155ccfa08eff4abc4f6d29d38749598d9f7b2e300de2"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:BLUE_THRONE_S",
+      "prefabName": "BLUE_THRONE_S",
+      "namespace": "authored-castles-bright",
+      "displayName": "Blue Throne S",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-castles-bright/BLUE_THRONE_S.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/castles/assets/lpc-revised-castles/prefabs-authored-castles-bright.png",
+        "packName": "props-authored-castles-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 21
+      },
+      "geometry": {
+        "x": 15,
+        "y": 13,
+        "width": 1,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "0a558bb7708d8d65ec8c4e48aaef944bc9fdb8645073cd8f4db044d74c392b31"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:BLUE_THRONE_W",
+      "prefabName": "BLUE_THRONE_W",
+      "namespace": "authored-castles-bright",
+      "displayName": "Blue Throne W",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-castles-bright/BLUE_THRONE_W.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/castles/assets/lpc-revised-castles/prefabs-authored-castles-bright.png",
+        "packName": "props-authored-castles-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 21
+      },
+      "geometry": {
+        "x": 10,
+        "y": 7,
+        "width": 1,
+        "height": 3,
+        "footprintRows": 1,
+        "overheadRows": 2,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "bb0b8054c657077b292743a5aed13da4cb5ccfe1b36363016e61fa8e08a74f03"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:BLUE_VINE_PILLAR",
+      "prefabName": "BLUE_VINE_PILLAR",
+      "namespace": "authored-castles-bright",
+      "displayName": "Blue Vine Pillar",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-castles-bright/BLUE_VINE_PILLAR.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/castles/assets/lpc-revised-castles/prefabs-authored-castles-bright.png",
+        "packName": "props-authored-castles-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 21
+      },
+      "geometry": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 4,
+        "footprintRows": 1,
+        "overheadRows": 3,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "3cdcdc3b8179b4024517059f6da71f5aa34b63f81c317d8624d473a6bccf717d"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:CANDELABRA_LIT_A",
+      "prefabName": "CANDELABRA_LIT_A",
+      "namespace": "authored-castles-bright",
+      "displayName": "Candelabra Lit A",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-castles-bright/CANDELABRA_LIT_A.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/castles/assets/lpc-revised-castles/prefabs-authored-castles-bright.png",
+        "packName": "props-authored-castles-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 21
+      },
+      "geometry": {
+        "x": 0,
+        "y": 17,
+        "width": 1,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "87b20615f99caa106261828e3f524bb64d94150eb1fe83bb5ed31c15daa65e23"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:CANDELABRA_LIT_B",
+      "prefabName": "CANDELABRA_LIT_B",
+      "namespace": "authored-castles-bright",
+      "displayName": "Candelabra Lit B",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-castles-bright/CANDELABRA_LIT_B.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/castles/assets/lpc-revised-castles/prefabs-authored-castles-bright.png",
+        "packName": "props-authored-castles-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 21
+      },
+      "geometry": {
+        "x": 1,
+        "y": 17,
+        "width": 1,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "575c85ff1899fd1d6d6e06ce3f2347253f0d1cdd3a046c4ce0f1371ab1a2fa07"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:CANDELABRA_UNLIT",
+      "prefabName": "CANDELABRA_UNLIT",
+      "namespace": "authored-castles-bright",
+      "displayName": "Candelabra Unlit",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-castles-bright/CANDELABRA_UNLIT.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/castles/assets/lpc-revised-castles/prefabs-authored-castles-bright.png",
+        "packName": "props-authored-castles-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 21
+      },
+      "geometry": {
+        "x": 2,
+        "y": 17,
+        "width": 1,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "627d355bb0ac3ca0a901b84e06bcc5cfffc47a1b5193f61a278c44cc63825134"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:DAIS_WITH_STEPS",
+      "prefabName": "DAIS_WITH_STEPS",
+      "namespace": "authored-castles-bright",
+      "displayName": "Dais With Steps",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-castles-bright/DAIS_WITH_STEPS.png",
+      "class": "ground-decal",
+      "sourceAtlas": {
+        "path": "themes/castles/assets/lpc-revised-castles/prefabs-authored-castles-bright.png",
+        "packName": "props-authored-castles-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 21
+      },
+      "geometry": {
+        "x": 10,
+        "y": 0,
+        "width": 3,
+        "height": 3,
+        "footprintRows": 0,
+        "overheadRows": 3,
+        "footprint": {
+          "x": 0,
+          "width": 3
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "f3e6dd232f084ed59a778d0971b5eb3adfb80b561d42ba3f1d38c032b68d6207"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:GOLDEN_FOUNTAIN",
+      "prefabName": "GOLDEN_FOUNTAIN",
+      "namespace": "authored-castles-bright",
+      "displayName": "Golden Fountain",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-castles-bright/GOLDEN_FOUNTAIN.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/castles/assets/lpc-revised-castles/prefabs-authored-castles-bright.png",
+        "packName": "props-authored-castles-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 21
+      },
+      "geometry": {
+        "x": 13,
+        "y": 4,
+        "width": 2,
+        "height": 3,
+        "footprintRows": 1,
+        "overheadRows": 2,
+        "footprint": {
+          "x": 0,
+          "width": 2
+        }
+      },
+      "collisionGrid": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "1d45d7a1983e37097329ec548fb9493bb2aaff5bca554459894d394cde727a95"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:GOLD_DRAPES_CLOSED",
+      "prefabName": "GOLD_DRAPES_CLOSED",
+      "namespace": "authored-castles-bright",
+      "displayName": "Gold Drapes Closed",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-castles-bright/GOLD_DRAPES_CLOSED.png",
+      "class": "wall-mount",
+      "sourceAtlas": {
+        "path": "themes/castles/assets/lpc-revised-castles/prefabs-authored-castles-bright.png",
+        "packName": "props-authored-castles-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 21
+      },
+      "geometry": {
+        "x": 11,
+        "y": 7,
+        "width": 1,
+        "height": 3,
+        "footprintRows": 0,
+        "overheadRows": 3,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "73622dcf24ceaf98064b74ad6d088cea659b80ca87e20fe594210e65bd5f0ea3"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:GOLD_DRAPES_OPEN",
+      "prefabName": "GOLD_DRAPES_OPEN",
+      "namespace": "authored-castles-bright",
+      "displayName": "Gold Drapes Open",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-castles-bright/GOLD_DRAPES_OPEN.png",
+      "class": "wall-mount",
+      "sourceAtlas": {
+        "path": "themes/castles/assets/lpc-revised-castles/prefabs-authored-castles-bright.png",
+        "packName": "props-authored-castles-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 21
+      },
+      "geometry": {
+        "x": 0,
+        "y": 7,
+        "width": 2,
+        "height": 3,
+        "footprintRows": 0,
+        "overheadRows": 3,
+        "footprint": {
+          "x": 0,
+          "width": 2
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "542fce05a7c2707bf2dd677db5664968e601d8bb2aeb493f6788f710acbff9c2"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:GOLD_FOLDING_SCREEN",
+      "prefabName": "GOLD_FOLDING_SCREEN",
+      "namespace": "authored-castles-bright",
+      "displayName": "Gold Folding Screen",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-castles-bright/GOLD_FOLDING_SCREEN.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/castles/assets/lpc-revised-castles/prefabs-authored-castles-bright.png",
+        "packName": "props-authored-castles-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 21
+      },
+      "geometry": {
+        "x": 3,
+        "y": 17,
+        "width": 1,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "4921bc7b7855e46705852b2d1daf59ebd861429ce59489f20949e3ce6d81325a"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:GOLD_SWAG",
+      "prefabName": "GOLD_SWAG",
+      "namespace": "authored-castles-bright",
+      "displayName": "Gold Swag",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-castles-bright/GOLD_SWAG.png",
+      "class": "wall-mount",
+      "sourceAtlas": {
+        "path": "themes/castles/assets/lpc-revised-castles/prefabs-authored-castles-bright.png",
+        "packName": "props-authored-castles-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 21
+      },
+      "geometry": {
+        "x": 3,
+        "y": 13,
+        "width": 3,
+        "height": 2,
+        "footprintRows": 0,
+        "overheadRows": 2,
+        "footprint": {
+          "x": 0,
+          "width": 3
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "ba7c34e7000166cb4d6bf913d5e08f5bec3bb9cc4addc07c5e225291d48c509b"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:GOLD_THRONE_E",
+      "prefabName": "GOLD_THRONE_E",
+      "namespace": "authored-castles-bright",
+      "displayName": "Gold Throne E",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-castles-bright/GOLD_THRONE_E.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/castles/assets/lpc-revised-castles/prefabs-authored-castles-bright.png",
+        "packName": "props-authored-castles-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 21
+      },
+      "geometry": {
+        "x": 12,
+        "y": 7,
+        "width": 1,
+        "height": 3,
+        "footprintRows": 1,
+        "overheadRows": 2,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "9683b9174e68626095074f5b93899b116512f1963175c4d4a901e167b583cb5f"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:GOLD_THRONE_S",
+      "prefabName": "GOLD_THRONE_S",
+      "namespace": "authored-castles-bright",
+      "displayName": "Gold Throne S",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-castles-bright/GOLD_THRONE_S.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/castles/assets/lpc-revised-castles/prefabs-authored-castles-bright.png",
+        "packName": "props-authored-castles-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 21
+      },
+      "geometry": {
+        "x": 4,
+        "y": 17,
+        "width": 1,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "f1ac656c9ca10f9ef300d9aa2855493a881eb884888543a18edaaf24158b6721"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:GOLD_THRONE_W",
+      "prefabName": "GOLD_THRONE_W",
+      "namespace": "authored-castles-bright",
+      "displayName": "Gold Throne W",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-castles-bright/GOLD_THRONE_W.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/castles/assets/lpc-revised-castles/prefabs-authored-castles-bright.png",
+        "packName": "props-authored-castles-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 21
+      },
+      "geometry": {
+        "x": 13,
+        "y": 7,
+        "width": 1,
+        "height": 3,
+        "footprintRows": 1,
+        "overheadRows": 2,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "5d1d2c61e465e94be045051914bcc8af1c4b99e58a484f0ccdbb4bf096479fbb"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:GOLD_VINE_PILLAR",
+      "prefabName": "GOLD_VINE_PILLAR",
+      "namespace": "authored-castles-bright",
+      "displayName": "Gold Vine Pillar",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-castles-bright/GOLD_VINE_PILLAR.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/castles/assets/lpc-revised-castles/prefabs-authored-castles-bright.png",
+        "packName": "props-authored-castles-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 21
+      },
+      "geometry": {
+        "x": 1,
+        "y": 0,
+        "width": 1,
+        "height": 4,
+        "footprintRows": 1,
+        "overheadRows": 3,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "79e731ececd53c3b78b3c72a11f338e7aed2fcc2c1591c902a596205742a68b8"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:GRAND_FIREPLACE_BURNING_A",
+      "prefabName": "GRAND_FIREPLACE_BURNING_A",
+      "namespace": "authored-castles-bright",
+      "displayName": "Grand Fireplace Burning A",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-castles-bright/GRAND_FIREPLACE_BURNING_A.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/castles/assets/lpc-revised-castles/prefabs-authored-castles-bright.png",
+        "packName": "props-authored-castles-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 21
+      },
+      "geometry": {
+        "x": 13,
+        "y": 0,
+        "width": 3,
+        "height": 3,
+        "footprintRows": 1,
+        "overheadRows": 2,
+        "footprint": {
+          "x": 0,
+          "width": 3
+        }
+      },
+      "collisionGrid": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "7600cd8c21d157bf9bcdace68fc2c14deabbde37e8aa75f8a1f43601bb15f7eb"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:GRAND_FIREPLACE_BURNING_B",
+      "prefabName": "GRAND_FIREPLACE_BURNING_B",
+      "namespace": "authored-castles-bright",
+      "displayName": "Grand Fireplace Burning B",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-castles-bright/GRAND_FIREPLACE_BURNING_B.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/castles/assets/lpc-revised-castles/prefabs-authored-castles-bright.png",
+        "packName": "props-authored-castles-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 21
+      },
+      "geometry": {
+        "x": 0,
+        "y": 4,
+        "width": 3,
+        "height": 3,
+        "footprintRows": 1,
+        "overheadRows": 2,
+        "footprint": {
+          "x": 0,
+          "width": 3
+        }
+      },
+      "collisionGrid": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "375ac0254d45ff62576f9be11fd2faefaa441590447d1df25c4bf747d8516610"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:GRAND_FIREPLACE_BURNING_C",
+      "prefabName": "GRAND_FIREPLACE_BURNING_C",
+      "namespace": "authored-castles-bright",
+      "displayName": "Grand Fireplace Burning C",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-castles-bright/GRAND_FIREPLACE_BURNING_C.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/castles/assets/lpc-revised-castles/prefabs-authored-castles-bright.png",
+        "packName": "props-authored-castles-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 21
+      },
+      "geometry": {
+        "x": 3,
+        "y": 4,
+        "width": 3,
+        "height": 3,
+        "footprintRows": 1,
+        "overheadRows": 2,
+        "footprint": {
+          "x": 0,
+          "width": 3
+        }
+      },
+      "collisionGrid": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "f11093f7456d18cc3a028bbc2ff09f88a471955a83d45633a6656eda43e0a85c"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:GRAND_FIREPLACE_OUT",
+      "prefabName": "GRAND_FIREPLACE_OUT",
+      "namespace": "authored-castles-bright",
+      "displayName": "Grand Fireplace Out",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-castles-bright/GRAND_FIREPLACE_OUT.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/castles/assets/lpc-revised-castles/prefabs-authored-castles-bright.png",
+        "packName": "props-authored-castles-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 21
+      },
+      "geometry": {
+        "x": 6,
+        "y": 4,
+        "width": 3,
+        "height": 3,
+        "footprintRows": 1,
+        "overheadRows": 2,
+        "footprint": {
+          "x": 0,
+          "width": 3
+        }
+      },
+      "collisionGrid": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "28578d2ffac4c4f62bb5c9e9bf98d3c14b30cfe6ddc47d61edaffdac0b61e60c"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:GRAND_STAIRCASE",
+      "prefabName": "GRAND_STAIRCASE",
+      "namespace": "authored-castles-bright",
+      "displayName": "Grand Staircase",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-castles-bright/GRAND_STAIRCASE.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/castles/assets/lpc-revised-castles/prefabs-authored-castles-bright.png",
+        "packName": "props-authored-castles-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 21
+      },
+      "geometry": {
+        "x": 6,
+        "y": 0,
+        "width": 4,
+        "height": 3,
+        "footprintRows": 1,
+        "overheadRows": 2,
+        "footprint": {
+          "x": 0,
+          "width": 4
+        }
+      },
+      "collisionGrid": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "21249392828dee7cb8b24cf5f4506e4a03865c70dd76c1b0c786f3058a0b954f"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:GRAY_PILLAR",
+      "prefabName": "GRAY_PILLAR",
+      "namespace": "authored-castles-bright",
+      "displayName": "Gray Pillar",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-castles-bright/GRAY_PILLAR.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/castles/assets/lpc-revised-castles/prefabs-authored-castles-bright.png",
+        "packName": "props-authored-castles-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 21
+      },
+      "geometry": {
+        "x": 14,
+        "y": 7,
+        "width": 1,
+        "height": 3,
+        "footprintRows": 1,
+        "overheadRows": 2,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "271da9100dfa615fcd0919055c05e56fa1d20a4aeba156d0ef24f2d9262de884"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:GRAY_STONE_WOLF",
+      "prefabName": "GRAY_STONE_WOLF",
+      "namespace": "authored-castles-bright",
+      "displayName": "Gray Stone Wolf",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-castles-bright/GRAY_STONE_WOLF.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/castles/assets/lpc-revised-castles/prefabs-authored-castles-bright.png",
+        "packName": "props-authored-castles-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 21
+      },
+      "geometry": {
+        "x": 2,
+        "y": 15,
+        "width": 2,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 2
+        }
+      },
+      "collisionGrid": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "3787f2af559f93061ac74c04dbd26db032719739f8b73231acb1bd30e2c1df51"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:GREEN_DRAPES_CLOSED",
+      "prefabName": "GREEN_DRAPES_CLOSED",
+      "namespace": "authored-castles-bright",
+      "displayName": "Green Drapes Closed",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-castles-bright/GREEN_DRAPES_CLOSED.png",
+      "class": "wall-mount",
+      "sourceAtlas": {
+        "path": "themes/castles/assets/lpc-revised-castles/prefabs-authored-castles-bright.png",
+        "packName": "props-authored-castles-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 21
+      },
+      "geometry": {
+        "x": 15,
+        "y": 7,
+        "width": 1,
+        "height": 3,
+        "footprintRows": 0,
+        "overheadRows": 3,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "8c777a7234d2f0002012b84a3322e3c8b4dde74c8d754a00e0f751fcf9602191"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:GREEN_DRAPES_OPEN",
+      "prefabName": "GREEN_DRAPES_OPEN",
+      "namespace": "authored-castles-bright",
+      "displayName": "Green Drapes Open",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-castles-bright/GREEN_DRAPES_OPEN.png",
+      "class": "wall-mount",
+      "sourceAtlas": {
+        "path": "themes/castles/assets/lpc-revised-castles/prefabs-authored-castles-bright.png",
+        "packName": "props-authored-castles-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 21
+      },
+      "geometry": {
+        "x": 2,
+        "y": 7,
+        "width": 2,
+        "height": 3,
+        "footprintRows": 0,
+        "overheadRows": 3,
+        "footprint": {
+          "x": 0,
+          "width": 2
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "5134bf5582f4e25e2801fa15b02dedde5d5e8302c8940714b1105abac19e6e44"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:GREEN_SWAG",
+      "prefabName": "GREEN_SWAG",
+      "namespace": "authored-castles-bright",
+      "displayName": "Green Swag",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-castles-bright/GREEN_SWAG.png",
+      "class": "wall-mount",
+      "sourceAtlas": {
+        "path": "themes/castles/assets/lpc-revised-castles/prefabs-authored-castles-bright.png",
+        "packName": "props-authored-castles-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 21
+      },
+      "geometry": {
+        "x": 6,
+        "y": 13,
+        "width": 3,
+        "height": 2,
+        "footprintRows": 0,
+        "overheadRows": 2,
+        "footprint": {
+          "x": 0,
+          "width": 3
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "61e7e1f9f840649185e986a10801791bf213f6ce59142a1dbb0831a4535b81ce"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:GREEN_VINE_PILLAR",
+      "prefabName": "GREEN_VINE_PILLAR",
+      "namespace": "authored-castles-bright",
+      "displayName": "Green Vine Pillar",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-castles-bright/GREEN_VINE_PILLAR.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/castles/assets/lpc-revised-castles/prefabs-authored-castles-bright.png",
+        "packName": "props-authored-castles-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 21
+      },
+      "geometry": {
+        "x": 2,
+        "y": 0,
+        "width": 1,
+        "height": 4,
+        "footprintRows": 1,
+        "overheadRows": 3,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "baed80f325109b95c1f73d3ca78e7e8544f25e9a9332478393b2e9bca989a8ba"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:IVORY_PILLAR",
+      "prefabName": "IVORY_PILLAR",
+      "namespace": "authored-castles-bright",
+      "displayName": "Ivory Pillar",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-castles-bright/IVORY_PILLAR.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/castles/assets/lpc-revised-castles/prefabs-authored-castles-bright.png",
+        "packName": "props-authored-castles-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 21
+      },
+      "geometry": {
+        "x": 0,
+        "y": 10,
+        "width": 1,
+        "height": 3,
+        "footprintRows": 1,
+        "overheadRows": 2,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "040c77644ae5cd6659ec20adfff0c4bc85dd887062c00b48afb0d8bf528a4b49"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:JAIL_BARS",
+      "prefabName": "JAIL_BARS",
+      "namespace": "authored-castles-bright",
+      "displayName": "Jail Bars",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-castles-bright/JAIL_BARS.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/castles/assets/lpc-revised-castles/prefabs-authored-castles-bright.png",
+        "packName": "props-authored-castles-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 21
+      },
+      "geometry": {
+        "x": 4,
+        "y": 15,
+        "width": 2,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 2
+        }
+      },
+      "collisionGrid": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "ec5875782c1fb79e77029ec0fce6773173480e18cddb45faa05686f805f69597"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:JAIL_DOOR",
+      "prefabName": "JAIL_DOOR",
+      "namespace": "authored-castles-bright",
+      "displayName": "Jail Door",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-castles-bright/JAIL_DOOR.png",
+      "class": "wall-mount",
+      "sourceAtlas": {
+        "path": "themes/castles/assets/lpc-revised-castles/prefabs-authored-castles-bright.png",
+        "packName": "props-authored-castles-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 21
+      },
+      "geometry": {
+        "x": 5,
+        "y": 17,
+        "width": 1,
+        "height": 2,
+        "footprintRows": 0,
+        "overheadRows": 2,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "40f78d951fb9a2bf12fc3d5d673a5c10eff9201ed8dc7a8645fad3c8e3c70cc4"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:JAIL_DOORWAY",
+      "prefabName": "JAIL_DOORWAY",
+      "namespace": "authored-castles-bright",
+      "displayName": "Jail Doorway",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-castles-bright/JAIL_DOORWAY.png",
+      "class": "structure",
+      "sourceAtlas": {
+        "path": "themes/castles/assets/lpc-revised-castles/prefabs-authored-castles-bright.png",
+        "packName": "props-authored-castles-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 21
+      },
+      "geometry": {
+        "x": 9,
+        "y": 13,
+        "width": 3,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 3
+        },
+        "solid": [
+          "#.#"
+        ]
+      },
+      "collisionGrid": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "9246f6cd67a1c4e7cce5c377e3c5b7ea75de3246465bbe8a3e3747972a87d42a"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:JAIL_SIDE_BARS_LEFT",
+      "prefabName": "JAIL_SIDE_BARS_LEFT",
+      "namespace": "authored-castles-bright",
+      "displayName": "Jail Side Bars Left",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-castles-bright/JAIL_SIDE_BARS_LEFT.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/castles/assets/lpc-revised-castles/prefabs-authored-castles-bright.png",
+        "packName": "props-authored-castles-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 21
+      },
+      "geometry": {
+        "x": 1,
+        "y": 10,
+        "width": 1,
+        "height": 3,
+        "footprintRows": 1,
+        "overheadRows": 2,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "b3283047321e072dec78fa88c55878c7a3235df37e1c1b4db13a05ac4897680a"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:JAIL_SIDE_BARS_RIGHT",
+      "prefabName": "JAIL_SIDE_BARS_RIGHT",
+      "namespace": "authored-castles-bright",
+      "displayName": "Jail Side Bars Right",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-castles-bright/JAIL_SIDE_BARS_RIGHT.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/castles/assets/lpc-revised-castles/prefabs-authored-castles-bright.png",
+        "packName": "props-authored-castles-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 21
+      },
+      "geometry": {
+        "x": 2,
+        "y": 10,
+        "width": 1,
+        "height": 3,
+        "footprintRows": 1,
+        "overheadRows": 2,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "8814b2cb44e988089c0dfd36dc7c967c60ef08f09b94954d592adb673f52c2ed"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:LOOM_WITH_RED_CLOTH",
+      "prefabName": "LOOM_WITH_RED_CLOTH",
+      "namespace": "authored-castles-bright",
+      "displayName": "Loom With Red Cloth",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-castles-bright/LOOM_WITH_RED_CLOTH.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/castles/assets/lpc-revised-castles/prefabs-authored-castles-bright.png",
+        "packName": "props-authored-castles-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 21
+      },
+      "geometry": {
+        "x": 6,
+        "y": 15,
+        "width": 2,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 2
+        }
+      },
+      "collisionGrid": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "89fceeebc37a1df900eb3381415fa5ebf7e7ba97fcb6b3f2235d2428f42c292a"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:PILE_OF_BONES",
+      "prefabName": "PILE_OF_BONES",
+      "namespace": "authored-castles-bright",
+      "displayName": "Pile Of Bones",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-castles-bright/PILE_OF_BONES.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/castles/assets/lpc-revised-castles/prefabs-authored-castles-bright.png",
+        "packName": "props-authored-castles-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 21
+      },
+      "geometry": {
+        "x": 10,
+        "y": 19,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 1,
+        "overheadRows": 0,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "f41c3de0db1d1f7c15e7f722ea1f42bce2f937083e18a9dbf21d4807719b5174"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:PILE_OF_SKULLS",
+      "prefabName": "PILE_OF_SKULLS",
+      "namespace": "authored-castles-bright",
+      "displayName": "Pile Of Skulls",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-castles-bright/PILE_OF_SKULLS.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/castles/assets/lpc-revised-castles/prefabs-authored-castles-bright.png",
+        "packName": "props-authored-castles-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 21
+      },
+      "geometry": {
+        "x": 11,
+        "y": 19,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 1,
+        "overheadRows": 0,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "d521c56ef8bda33b527d3b2ef3c7e9f94f91e8e051ec82ac147b0e9a4d5560ed"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:PORTRAIT_OF_A_KING_IN_BLUE",
+      "prefabName": "PORTRAIT_OF_A_KING_IN_BLUE",
+      "namespace": "authored-castles-bright",
+      "displayName": "Portrait Of A King In Blue",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-castles-bright/PORTRAIT_OF_A_KING_IN_BLUE.png",
+      "class": "wall-mount",
+      "sourceAtlas": {
+        "path": "themes/castles/assets/lpc-revised-castles/prefabs-authored-castles-bright.png",
+        "packName": "props-authored-castles-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 21
+      },
+      "geometry": {
+        "x": 6,
+        "y": 17,
+        "width": 1,
+        "height": 2,
+        "footprintRows": 0,
+        "overheadRows": 2,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "ea5f273182054ccdea1b8a74a7d068cd8592a68c605de49f38decafc3c11b3f4"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:PORTRAIT_OF_A_KING_IN_PURPLE",
+      "prefabName": "PORTRAIT_OF_A_KING_IN_PURPLE",
+      "namespace": "authored-castles-bright",
+      "displayName": "Portrait Of A King In Purple",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-castles-bright/PORTRAIT_OF_A_KING_IN_PURPLE.png",
+      "class": "wall-mount",
+      "sourceAtlas": {
+        "path": "themes/castles/assets/lpc-revised-castles/prefabs-authored-castles-bright.png",
+        "packName": "props-authored-castles-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 21
+      },
+      "geometry": {
+        "x": 7,
+        "y": 17,
+        "width": 1,
+        "height": 2,
+        "footprintRows": 0,
+        "overheadRows": 2,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "ffdad5881e4ba893c46f299d71d9e6a11441ea041842123eb1a8f42fb3401265"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:PORTRAIT_OF_A_KNIGHT_WITH_GREEN_PLUME",
+      "prefabName": "PORTRAIT_OF_A_KNIGHT_WITH_GREEN_PLUME",
+      "namespace": "authored-castles-bright",
+      "displayName": "Portrait Of A Knight With Green Plume",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-castles-bright/PORTRAIT_OF_A_KNIGHT_WITH_GREEN_PLUME.png",
+      "class": "wall-mount",
+      "sourceAtlas": {
+        "path": "themes/castles/assets/lpc-revised-castles/prefabs-authored-castles-bright.png",
+        "packName": "props-authored-castles-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 21
+      },
+      "geometry": {
+        "x": 8,
+        "y": 17,
+        "width": 1,
+        "height": 2,
+        "footprintRows": 0,
+        "overheadRows": 2,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "7349ae3367430ea60116280f42b2fe9f9475e4d38deff145abc98955d266f4b1"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:PORTRAIT_OF_A_KNIGHT_WITH_RED_PLUME",
+      "prefabName": "PORTRAIT_OF_A_KNIGHT_WITH_RED_PLUME",
+      "namespace": "authored-castles-bright",
+      "displayName": "Portrait Of A Knight With Red Plume",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-castles-bright/PORTRAIT_OF_A_KNIGHT_WITH_RED_PLUME.png",
+      "class": "wall-mount",
+      "sourceAtlas": {
+        "path": "themes/castles/assets/lpc-revised-castles/prefabs-authored-castles-bright.png",
+        "packName": "props-authored-castles-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 21
+      },
+      "geometry": {
+        "x": 9,
+        "y": 17,
+        "width": 1,
+        "height": 2,
+        "footprintRows": 0,
+        "overheadRows": 2,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "13f49704438603b478e8b2a6fdc9c99177b95d8a71186daf733fc42ad4e1866c"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:PORTRAIT_OF_A_QUEEN_IN_GOLD",
+      "prefabName": "PORTRAIT_OF_A_QUEEN_IN_GOLD",
+      "namespace": "authored-castles-bright",
+      "displayName": "Portrait Of A Queen In Gold",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-castles-bright/PORTRAIT_OF_A_QUEEN_IN_GOLD.png",
+      "class": "wall-mount",
+      "sourceAtlas": {
+        "path": "themes/castles/assets/lpc-revised-castles/prefabs-authored-castles-bright.png",
+        "packName": "props-authored-castles-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 21
+      },
+      "geometry": {
+        "x": 10,
+        "y": 17,
+        "width": 1,
+        "height": 2,
+        "footprintRows": 0,
+        "overheadRows": 2,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "754032c0796bbb5a34d0a7f066f5c8e4f69dcc26a4a3a84d901de3208d2069c6"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:PORTRAIT_OF_A_QUEEN_IN_PINK",
+      "prefabName": "PORTRAIT_OF_A_QUEEN_IN_PINK",
+      "namespace": "authored-castles-bright",
+      "displayName": "Portrait Of A Queen In Pink",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-castles-bright/PORTRAIT_OF_A_QUEEN_IN_PINK.png",
+      "class": "wall-mount",
+      "sourceAtlas": {
+        "path": "themes/castles/assets/lpc-revised-castles/prefabs-authored-castles-bright.png",
+        "packName": "props-authored-castles-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 21
+      },
+      "geometry": {
+        "x": 11,
+        "y": 17,
+        "width": 1,
+        "height": 2,
+        "footprintRows": 0,
+        "overheadRows": 2,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "535050e871df17dcae315ab50a8eebe50e116314168e202f27ecf71a43034e92"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:PURPLE_THRONE_E",
+      "prefabName": "PURPLE_THRONE_E",
+      "namespace": "authored-castles-bright",
+      "displayName": "Purple Throne E",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-castles-bright/PURPLE_THRONE_E.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/castles/assets/lpc-revised-castles/prefabs-authored-castles-bright.png",
+        "packName": "props-authored-castles-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 21
+      },
+      "geometry": {
+        "x": 3,
+        "y": 10,
+        "width": 1,
+        "height": 3,
+        "footprintRows": 1,
+        "overheadRows": 2,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "8a67f14e5955a53f99c5ce196a652077ad571fef9b816fc15a62b055e7f28b74"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:PURPLE_THRONE_S",
+      "prefabName": "PURPLE_THRONE_S",
+      "namespace": "authored-castles-bright",
+      "displayName": "Purple Throne S",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-castles-bright/PURPLE_THRONE_S.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/castles/assets/lpc-revised-castles/prefabs-authored-castles-bright.png",
+        "packName": "props-authored-castles-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 21
+      },
+      "geometry": {
+        "x": 12,
+        "y": 17,
+        "width": 1,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "a1d6ee45f2285ee24728260b0500161654464c799ff10cee2b2e34cb6ed1c5ad"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:PURPLE_THRONE_W",
+      "prefabName": "PURPLE_THRONE_W",
+      "namespace": "authored-castles-bright",
+      "displayName": "Purple Throne W",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-castles-bright/PURPLE_THRONE_W.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/castles/assets/lpc-revised-castles/prefabs-authored-castles-bright.png",
+        "packName": "props-authored-castles-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 21
+      },
+      "geometry": {
+        "x": 4,
+        "y": 10,
+        "width": 1,
+        "height": 3,
+        "footprintRows": 1,
+        "overheadRows": 2,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "2c7483d0a95313bbd93a1b144c4b76474396822deb8a2b1d3e1f2f4ee1dba219"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:PURPLE_VINE_PILLAR",
+      "prefabName": "PURPLE_VINE_PILLAR",
+      "namespace": "authored-castles-bright",
+      "displayName": "Purple Vine Pillar",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-castles-bright/PURPLE_VINE_PILLAR.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/castles/assets/lpc-revised-castles/prefabs-authored-castles-bright.png",
+        "packName": "props-authored-castles-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 21
+      },
+      "geometry": {
+        "x": 3,
+        "y": 0,
+        "width": 1,
+        "height": 4,
+        "footprintRows": 1,
+        "overheadRows": 3,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "db1a77897af2dbffdd3b97d115ab1abb5f5247a6944edddb9319dc802678a7d8"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:RED_DRAPES_CLOSED",
+      "prefabName": "RED_DRAPES_CLOSED",
+      "namespace": "authored-castles-bright",
+      "displayName": "Red Drapes Closed",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-castles-bright/RED_DRAPES_CLOSED.png",
+      "class": "wall-mount",
+      "sourceAtlas": {
+        "path": "themes/castles/assets/lpc-revised-castles/prefabs-authored-castles-bright.png",
+        "packName": "props-authored-castles-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 21
+      },
+      "geometry": {
+        "x": 5,
+        "y": 10,
+        "width": 1,
+        "height": 3,
+        "footprintRows": 0,
+        "overheadRows": 3,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "44308d5b75760c944391e12c4c56d357ecabc9fc1d7243d543592d3a69b7f194"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:RED_DRAPES_OPEN",
+      "prefabName": "RED_DRAPES_OPEN",
+      "namespace": "authored-castles-bright",
+      "displayName": "Red Drapes Open",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-castles-bright/RED_DRAPES_OPEN.png",
+      "class": "wall-mount",
+      "sourceAtlas": {
+        "path": "themes/castles/assets/lpc-revised-castles/prefabs-authored-castles-bright.png",
+        "packName": "props-authored-castles-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 21
+      },
+      "geometry": {
+        "x": 4,
+        "y": 7,
+        "width": 2,
+        "height": 3,
+        "footprintRows": 0,
+        "overheadRows": 3,
+        "footprint": {
+          "x": 0,
+          "width": 2
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "0f5348f59311eec3d0fc4af8fe32c9b862e36565dbf23aaa92b2dad8c870069c"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:RED_FOLDING_SCREEN",
+      "prefabName": "RED_FOLDING_SCREEN",
+      "namespace": "authored-castles-bright",
+      "displayName": "Red Folding Screen",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-castles-bright/RED_FOLDING_SCREEN.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/castles/assets/lpc-revised-castles/prefabs-authored-castles-bright.png",
+        "packName": "props-authored-castles-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 21
+      },
+      "geometry": {
+        "x": 13,
+        "y": 17,
+        "width": 1,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "e9572d021f81a298bcf4b5a759c580cfa56b632d505471efe6fd288c0bbdee66"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:RED_SWAG",
+      "prefabName": "RED_SWAG",
+      "namespace": "authored-castles-bright",
+      "displayName": "Red Swag",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-castles-bright/RED_SWAG.png",
+      "class": "wall-mount",
+      "sourceAtlas": {
+        "path": "themes/castles/assets/lpc-revised-castles/prefabs-authored-castles-bright.png",
+        "packName": "props-authored-castles-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 21
+      },
+      "geometry": {
+        "x": 12,
+        "y": 13,
+        "width": 3,
+        "height": 2,
+        "footprintRows": 0,
+        "overheadRows": 2,
+        "footprint": {
+          "x": 0,
+          "width": 3
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "95b9866d049f53225eac99e847bc1724a7f8bb66d42d274b53813170ce6fa94d"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:RED_THRONE_E",
+      "prefabName": "RED_THRONE_E",
+      "namespace": "authored-castles-bright",
+      "displayName": "Red Throne E",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-castles-bright/RED_THRONE_E.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/castles/assets/lpc-revised-castles/prefabs-authored-castles-bright.png",
+        "packName": "props-authored-castles-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 21
+      },
+      "geometry": {
+        "x": 6,
+        "y": 10,
+        "width": 1,
+        "height": 3,
+        "footprintRows": 1,
+        "overheadRows": 2,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "afef230f09754355d95982eb9ddb3a3f84f0ffb42ff1fe72a271f30d1e4d3394"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:RED_THRONE_S",
+      "prefabName": "RED_THRONE_S",
+      "namespace": "authored-castles-bright",
+      "displayName": "Red Throne S",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-castles-bright/RED_THRONE_S.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/castles/assets/lpc-revised-castles/prefabs-authored-castles-bright.png",
+        "packName": "props-authored-castles-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 21
+      },
+      "geometry": {
+        "x": 14,
+        "y": 17,
+        "width": 1,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "c21e876f9d69ac44608a7216b2dc960b3b7b33bfc6470976264a4cc3a9f008c6"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:RED_THRONE_W",
+      "prefabName": "RED_THRONE_W",
+      "namespace": "authored-castles-bright",
+      "displayName": "Red Throne W",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-castles-bright/RED_THRONE_W.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/castles/assets/lpc-revised-castles/prefabs-authored-castles-bright.png",
+        "packName": "props-authored-castles-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 21
+      },
+      "geometry": {
+        "x": 7,
+        "y": 10,
+        "width": 1,
+        "height": 3,
+        "footprintRows": 1,
+        "overheadRows": 2,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "2cde8cdb7e399a19772e3bffb88a4b89090efb88eceb03f13a28da84ad4db22b"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:RED_VINE_PILLAR",
+      "prefabName": "RED_VINE_PILLAR",
+      "namespace": "authored-castles-bright",
+      "displayName": "Red Vine Pillar",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-castles-bright/RED_VINE_PILLAR.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/castles/assets/lpc-revised-castles/prefabs-authored-castles-bright.png",
+        "packName": "props-authored-castles-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 21
+      },
+      "geometry": {
+        "x": 4,
+        "y": 0,
+        "width": 1,
+        "height": 4,
+        "footprintRows": 1,
+        "overheadRows": 3,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "e17d02186059a28f68ed33bc8fdf73de1816e754d72ce3a0cf3ee1032af589e6"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:ROUND_STONE_SLAB",
+      "prefabName": "ROUND_STONE_SLAB",
+      "namespace": "authored-castles-bright",
+      "displayName": "Round Stone Slab",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-castles-bright/ROUND_STONE_SLAB.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/castles/assets/lpc-revised-castles/prefabs-authored-castles-bright.png",
+        "packName": "props-authored-castles-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 21
+      },
+      "geometry": {
+        "x": 12,
+        "y": 19,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 1,
+        "overheadRows": 0,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "9fea3416ac20732feeeafc13f8126afe8138c2aa16af5ff743ecd1c431964a82"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:SANDSTONE_PILLAR",
+      "prefabName": "SANDSTONE_PILLAR",
+      "namespace": "authored-castles-bright",
+      "displayName": "Sandstone Pillar",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-castles-bright/SANDSTONE_PILLAR.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/castles/assets/lpc-revised-castles/prefabs-authored-castles-bright.png",
+        "packName": "props-authored-castles-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 21
+      },
+      "geometry": {
+        "x": 8,
+        "y": 10,
+        "width": 1,
+        "height": 3,
+        "footprintRows": 1,
+        "overheadRows": 2,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "381f60237064e6a55e83688b7fbf30be80a6bbdb2512a76491d1bb52c3ec967a"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:SANDSTONE_WOLF",
+      "prefabName": "SANDSTONE_WOLF",
+      "namespace": "authored-castles-bright",
+      "displayName": "Sandstone Wolf",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-castles-bright/SANDSTONE_WOLF.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/castles/assets/lpc-revised-castles/prefabs-authored-castles-bright.png",
+        "packName": "props-authored-castles-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 21
+      },
+      "geometry": {
+        "x": 8,
+        "y": 15,
+        "width": 2,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 2
+        }
+      },
+      "collisionGrid": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "c3a80a64759d88e680be866f9da3f9326c8cec9a4039cc9655ec0c5345f4825e"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:SILVER_PILLAR",
+      "prefabName": "SILVER_PILLAR",
+      "namespace": "authored-castles-bright",
+      "displayName": "Silver Pillar",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-castles-bright/SILVER_PILLAR.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/castles/assets/lpc-revised-castles/prefabs-authored-castles-bright.png",
+        "packName": "props-authored-castles-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 21
+      },
+      "geometry": {
+        "x": 9,
+        "y": 10,
+        "width": 1,
+        "height": 3,
+        "footprintRows": 1,
+        "overheadRows": 2,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "f3dd98eedf005e23d8f924cabddf8c2d0073a988c9c5a75cfebcffce37e24308"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:SKELETON_IN_CHAINS",
+      "prefabName": "SKELETON_IN_CHAINS",
+      "namespace": "authored-castles-bright",
+      "displayName": "Skeleton In Chains",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-castles-bright/SKELETON_IN_CHAINS.png",
+      "class": "wall-mount",
+      "sourceAtlas": {
+        "path": "themes/castles/assets/lpc-revised-castles/prefabs-authored-castles-bright.png",
+        "packName": "props-authored-castles-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 21
+      },
+      "geometry": {
+        "x": 15,
+        "y": 17,
+        "width": 1,
+        "height": 2,
+        "footprintRows": 0,
+        "overheadRows": 2,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "0172aaa4e12a79e365a71a5fbfafee0389950e47e606cc56dab0183d5c8d7efd"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:SLIM_BLACK_PILLAR",
+      "prefabName": "SLIM_BLACK_PILLAR",
+      "namespace": "authored-castles-bright",
+      "displayName": "Slim Black Pillar",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-castles-bright/SLIM_BLACK_PILLAR.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/castles/assets/lpc-revised-castles/prefabs-authored-castles-bright.png",
+        "packName": "props-authored-castles-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 21
+      },
+      "geometry": {
+        "x": 10,
+        "y": 10,
+        "width": 1,
+        "height": 3,
+        "footprintRows": 1,
+        "overheadRows": 2,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "5e15b3cc19f8618689d725549495aaa294a987290200a2006cfd4e990b4f6120"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:SLIM_GRAY_PILLAR",
+      "prefabName": "SLIM_GRAY_PILLAR",
+      "namespace": "authored-castles-bright",
+      "displayName": "Slim Gray Pillar",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-castles-bright/SLIM_GRAY_PILLAR.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/castles/assets/lpc-revised-castles/prefabs-authored-castles-bright.png",
+        "packName": "props-authored-castles-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 21
+      },
+      "geometry": {
+        "x": 11,
+        "y": 10,
+        "width": 1,
+        "height": 3,
+        "footprintRows": 1,
+        "overheadRows": 2,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "a5b0b7208d52e1f3c757d5e15edb4cd7d503de5792d7597c7ca6475a6d7d52de"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:SLIM_IVORY_PILLAR",
+      "prefabName": "SLIM_IVORY_PILLAR",
+      "namespace": "authored-castles-bright",
+      "displayName": "Slim Ivory Pillar",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-castles-bright/SLIM_IVORY_PILLAR.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/castles/assets/lpc-revised-castles/prefabs-authored-castles-bright.png",
+        "packName": "props-authored-castles-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 21
+      },
+      "geometry": {
+        "x": 12,
+        "y": 10,
+        "width": 1,
+        "height": 3,
+        "footprintRows": 1,
+        "overheadRows": 2,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "d549bb5ee2b4211089e570de6a467595927de790426abf7bff00376e861ec959"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:SQUARE_STONE_SLAB",
+      "prefabName": "SQUARE_STONE_SLAB",
+      "namespace": "authored-castles-bright",
+      "displayName": "Square Stone Slab",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-castles-bright/SQUARE_STONE_SLAB.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/castles/assets/lpc-revised-castles/prefabs-authored-castles-bright.png",
+        "packName": "props-authored-castles-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 21
+      },
+      "geometry": {
+        "x": 0,
+        "y": 19,
+        "width": 1,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "c41d55a27cf2e5383ffd4c5993fc66050deb621ee1574d6a3e825d650bd7d63b"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:STAIRCASE_RISING_E",
+      "prefabName": "STAIRCASE_RISING_E",
+      "namespace": "authored-castles-bright",
+      "displayName": "Staircase Rising E",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-castles-bright/STAIRCASE_RISING_E.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/castles/assets/lpc-revised-castles/prefabs-authored-castles-bright.png",
+        "packName": "props-authored-castles-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 21
+      },
+      "geometry": {
+        "x": 10,
+        "y": 15,
+        "width": 2,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 2
+        }
+      },
+      "collisionGrid": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "8809d54c6ba33cd71beefb42c170a5015af1ea17e7bc745a8685ee946b98fd26"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:STAIRCASE_RISING_W",
+      "prefabName": "STAIRCASE_RISING_W",
+      "namespace": "authored-castles-bright",
+      "displayName": "Staircase Rising W",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-castles-bright/STAIRCASE_RISING_W.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/castles/assets/lpc-revised-castles/prefabs-authored-castles-bright.png",
+        "packName": "props-authored-castles-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 21
+      },
+      "geometry": {
+        "x": 12,
+        "y": 15,
+        "width": 2,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 2
+        }
+      },
+      "collisionGrid": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "8d9037a98d058009b1fa6396e5f1faf7a7c73e0728f3d88c4d5c5ba0027c0b0a"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:STONE_ALTAR",
+      "prefabName": "STONE_ALTAR",
+      "namespace": "authored-castles-bright",
+      "displayName": "Stone Altar",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-castles-bright/STONE_ALTAR.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/castles/assets/lpc-revised-castles/prefabs-authored-castles-bright.png",
+        "packName": "props-authored-castles-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 21
+      },
+      "geometry": {
+        "x": 8,
+        "y": 19,
+        "width": 2,
+        "height": 1,
+        "footprintRows": 1,
+        "overheadRows": 0,
+        "footprint": {
+          "x": 0,
+          "width": 2
+        }
+      },
+      "collisionGrid": [
+        [
+          1,
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "46f9a3554308149796033260187c7a6285a5226682b0f828ae41e8486aa72f6f"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:THRONE_N",
+      "prefabName": "THRONE_N",
+      "namespace": "authored-castles-bright",
+      "displayName": "Throne N",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-castles-bright/THRONE_N.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/castles/assets/lpc-revised-castles/prefabs-authored-castles-bright.png",
+        "packName": "props-authored-castles-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 21
+      },
+      "geometry": {
+        "x": 1,
+        "y": 19,
+        "width": 1,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "03a5b425bb3b05f9624e7556e704e03964300bb1b39ab3c3a30a08a1f5588de5"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:WALL_CHAINS",
+      "prefabName": "WALL_CHAINS",
+      "namespace": "authored-castles-bright",
+      "displayName": "Wall Chains",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-castles-bright/WALL_CHAINS.png",
+      "class": "wall-mount",
+      "sourceAtlas": {
+        "path": "themes/castles/assets/lpc-revised-castles/prefabs-authored-castles-bright.png",
+        "packName": "props-authored-castles-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 21
+      },
+      "geometry": {
+        "x": 13,
+        "y": 19,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "4e70b731bdbdd3784bb224f9e3dae8083010daa9d5d7f8b231eec8da56d22551"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:WALL_CRACK",
+      "prefabName": "WALL_CRACK",
+      "namespace": "authored-castles-bright",
+      "displayName": "Wall Crack",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-castles-bright/WALL_CRACK.png",
+      "class": "wall-mount",
+      "sourceAtlas": {
+        "path": "themes/castles/assets/lpc-revised-castles/prefabs-authored-castles-bright.png",
+        "packName": "props-authored-castles-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 21
+      },
+      "geometry": {
+        "x": 14,
+        "y": 19,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "80a8295bc4a93d13b141f062e1a059f68a512626b346c709414f2fce15905a4b"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:WALL_MOSS",
+      "prefabName": "WALL_MOSS",
+      "namespace": "authored-castles-bright",
+      "displayName": "Wall Moss",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-castles-bright/WALL_MOSS.png",
+      "class": "wall-mount",
+      "sourceAtlas": {
+        "path": "themes/castles/assets/lpc-revised-castles/prefabs-authored-castles-bright.png",
+        "packName": "props-authored-castles-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 21
+      },
+      "geometry": {
+        "x": 15,
+        "y": 19,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "0d7dc2896ebe4e612c888e9d9a0122626b738cbe3ba2dc7fd28864d668441e91"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:WALL_TORCH_LIT_A",
+      "prefabName": "WALL_TORCH_LIT_A",
+      "namespace": "authored-castles-bright",
+      "displayName": "Wall Torch Lit A",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-castles-bright/WALL_TORCH_LIT_A.png",
+      "class": "wall-mount",
+      "sourceAtlas": {
+        "path": "themes/castles/assets/lpc-revised-castles/prefabs-authored-castles-bright.png",
+        "packName": "props-authored-castles-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 21
+      },
+      "geometry": {
+        "x": 2,
+        "y": 19,
+        "width": 1,
+        "height": 2,
+        "footprintRows": 0,
+        "overheadRows": 2,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "0868be0719b479314c839fb8738812c27903f54ff8c89b22e820bbeb69b335e5"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:WALL_TORCH_LIT_B",
+      "prefabName": "WALL_TORCH_LIT_B",
+      "namespace": "authored-castles-bright",
+      "displayName": "Wall Torch Lit B",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-castles-bright/WALL_TORCH_LIT_B.png",
+      "class": "wall-mount",
+      "sourceAtlas": {
+        "path": "themes/castles/assets/lpc-revised-castles/prefabs-authored-castles-bright.png",
+        "packName": "props-authored-castles-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 21
+      },
+      "geometry": {
+        "x": 3,
+        "y": 19,
+        "width": 1,
+        "height": 2,
+        "footprintRows": 0,
+        "overheadRows": 2,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "3ae0325e177c047dcc63f350c21c2810b70f6b6a30636cbf26a5dafd239ae0ca"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:WALL_TORCH_LIT_C",
+      "prefabName": "WALL_TORCH_LIT_C",
+      "namespace": "authored-castles-bright",
+      "displayName": "Wall Torch Lit C",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-castles-bright/WALL_TORCH_LIT_C.png",
+      "class": "wall-mount",
+      "sourceAtlas": {
+        "path": "themes/castles/assets/lpc-revised-castles/prefabs-authored-castles-bright.png",
+        "packName": "props-authored-castles-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 21
+      },
+      "geometry": {
+        "x": 4,
+        "y": 19,
+        "width": 1,
+        "height": 2,
+        "footprintRows": 0,
+        "overheadRows": 2,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "808ebc59dbb09313397e67cd41f07eb7a72e8a29b0a3b487060465da2f832e69"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:WALL_TORCH_UNLIT",
+      "prefabName": "WALL_TORCH_UNLIT",
+      "namespace": "authored-castles-bright",
+      "displayName": "Wall Torch Unlit",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-castles-bright/WALL_TORCH_UNLIT.png",
+      "class": "wall-mount",
+      "sourceAtlas": {
+        "path": "themes/castles/assets/lpc-revised-castles/prefabs-authored-castles-bright.png",
+        "packName": "props-authored-castles-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 21
+      },
+      "geometry": {
+        "x": 5,
+        "y": 19,
+        "width": 1,
+        "height": 2,
+        "footprintRows": 0,
+        "overheadRows": 2,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "a413138a52f452aaa0a463c55f5dc291fdfde9b72c60e697e0c8ec39697f9ec5"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:WHITE_DRAPES_OPEN",
+      "prefabName": "WHITE_DRAPES_OPEN",
+      "namespace": "authored-castles-bright",
+      "displayName": "White Drapes Open",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-castles-bright/WHITE_DRAPES_OPEN.png",
+      "class": "wall-mount",
+      "sourceAtlas": {
+        "path": "themes/castles/assets/lpc-revised-castles/prefabs-authored-castles-bright.png",
+        "packName": "props-authored-castles-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 21
+      },
+      "geometry": {
+        "x": 6,
+        "y": 7,
+        "width": 2,
+        "height": 3,
+        "footprintRows": 0,
+        "overheadRows": 3,
+        "footprint": {
+          "x": 0,
+          "width": 2
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "c78071d0151a046bd64c4f0b62fbb7ee18267b2b5c6c276406eb49f9d6705ca2"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:WHITE_FOLDING_SCREEN",
+      "prefabName": "WHITE_FOLDING_SCREEN",
+      "namespace": "authored-castles-bright",
+      "displayName": "White Folding Screen",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-castles-bright/WHITE_FOLDING_SCREEN.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/castles/assets/lpc-revised-castles/prefabs-authored-castles-bright.png",
+        "packName": "props-authored-castles-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 21
+      },
+      "geometry": {
+        "x": 6,
+        "y": 19,
+        "width": 1,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "74d8dfdd718be6cdec21c9d6a32dd48e56c7397428791b3e2e2d1f29751068c0"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:WHITE_STONE_WOLF",
+      "prefabName": "WHITE_STONE_WOLF",
+      "namespace": "authored-castles-bright",
+      "displayName": "White Stone Wolf",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-castles-bright/WHITE_STONE_WOLF.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/castles/assets/lpc-revised-castles/prefabs-authored-castles-bright.png",
+        "packName": "props-authored-castles-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 21
+      },
+      "geometry": {
+        "x": 14,
+        "y": 15,
+        "width": 2,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 2
+        }
+      },
+      "collisionGrid": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "7c5bca3db8b5669cc18ce8ed296516d11d4284cb0c4d9f07bc088f543295f1a4"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:WHITE_THRONE_E",
+      "prefabName": "WHITE_THRONE_E",
+      "namespace": "authored-castles-bright",
+      "displayName": "White Throne E",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-castles-bright/WHITE_THRONE_E.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/castles/assets/lpc-revised-castles/prefabs-authored-castles-bright.png",
+        "packName": "props-authored-castles-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 21
+      },
+      "geometry": {
+        "x": 13,
+        "y": 10,
+        "width": 1,
+        "height": 3,
+        "footprintRows": 1,
+        "overheadRows": 2,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "b0f3126293213c7af6254dda059135e2cafe730a53ce1bf89c901902a42910c8"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:WHITE_THRONE_S",
+      "prefabName": "WHITE_THRONE_S",
+      "namespace": "authored-castles-bright",
+      "displayName": "White Throne S",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-castles-bright/WHITE_THRONE_S.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/castles/assets/lpc-revised-castles/prefabs-authored-castles-bright.png",
+        "packName": "props-authored-castles-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 21
+      },
+      "geometry": {
+        "x": 7,
+        "y": 19,
+        "width": 1,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "845f16ab13cead7d56fbfaaf6bd2c5d032d88dcdf4f61d11d58b7578215a93e0"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:WHITE_THRONE_W",
+      "prefabName": "WHITE_THRONE_W",
+      "namespace": "authored-castles-bright",
+      "displayName": "White Throne W",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-castles-bright/WHITE_THRONE_W.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/castles/assets/lpc-revised-castles/prefabs-authored-castles-bright.png",
+        "packName": "props-authored-castles-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 21
+      },
+      "geometry": {
+        "x": 14,
+        "y": 10,
+        "width": 1,
+        "height": 3,
+        "footprintRows": 1,
+        "overheadRows": 2,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "7e4b0462ae2b49be1575d1a2026eb221e942223c6a2b3a5bf66a93ddbe822bbd"
+    },
+    {
+      "manifestKey": "mt:authored-castles-bright:WHITE_VINE_PILLAR",
+      "prefabName": "WHITE_VINE_PILLAR",
+      "namespace": "authored-castles-bright",
+      "displayName": "White Vine Pillar",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-castles-bright/WHITE_VINE_PILLAR.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/castles/assets/lpc-revised-castles/prefabs-authored-castles-bright.png",
+        "packName": "props-authored-castles-bright",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 21
+      },
+      "geometry": {
+        "x": 5,
+        "y": 0,
+        "width": 1,
+        "height": 4,
+        "footprintRows": 1,
+        "overheadRows": 3,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "d383618d19429de860446ac5a8486f32bcd703a999aca5b6f8bba5a2aa9c025e"
+    },
+    {
+      "manifestKey": "mt:authored-castles-drawn:BLUE_BANNER_WITH_TOWER",
+      "prefabName": "BLUE_BANNER_WITH_TOWER",
+      "namespace": "authored-castles-drawn",
+      "displayName": "Blue Banner With Tower",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-castles-drawn/BLUE_BANNER_WITH_TOWER.png",
+      "class": "wall-mount",
+      "sourceAtlas": {
+        "path": "themes/castles/assets/drawn-castles/prefabs-authored-castles-drawn.png",
+        "packName": "props-authored-castles-drawn",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 2
+      },
+      "geometry": {
+        "x": 3,
+        "y": 0,
+        "width": 1,
+        "height": 2,
+        "footprintRows": 0,
+        "overheadRows": 2,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "project-owned",
+      "licenseShareAlike": false,
+      "sourceDigest": "68965168dedb9091e90bb4bcb35720c10f84c119c0aa27cf7bd69478c87f33d9"
+    },
+    {
+      "manifestKey": "mt:authored-castles-drawn:BLUE_SHIELD_AND_SWORDS",
+      "prefabName": "BLUE_SHIELD_AND_SWORDS",
+      "namespace": "authored-castles-drawn",
+      "displayName": "Blue Shield And Swords",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-castles-drawn/BLUE_SHIELD_AND_SWORDS.png",
+      "class": "wall-mount",
+      "sourceAtlas": {
+        "path": "themes/castles/assets/drawn-castles/prefabs-authored-castles-drawn.png",
+        "packName": "props-authored-castles-drawn",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 2
+      },
+      "geometry": {
+        "x": 8,
+        "y": 0,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "project-owned",
+      "licenseShareAlike": false,
+      "sourceDigest": "c89f3c403448d47de40d6f07dfb0ef551f6d46852fe5159a50fab04083acc232"
+    },
+    {
+      "manifestKey": "mt:authored-castles-drawn:GREEN_BANNER_WITH_TREE",
+      "prefabName": "GREEN_BANNER_WITH_TREE",
+      "namespace": "authored-castles-drawn",
+      "displayName": "Green Banner With Tree",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-castles-drawn/GREEN_BANNER_WITH_TREE.png",
+      "class": "wall-mount",
+      "sourceAtlas": {
+        "path": "themes/castles/assets/drawn-castles/prefabs-authored-castles-drawn.png",
+        "packName": "props-authored-castles-drawn",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 2
+      },
+      "geometry": {
+        "x": 4,
+        "y": 0,
+        "width": 1,
+        "height": 2,
+        "footprintRows": 0,
+        "overheadRows": 2,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "project-owned",
+      "licenseShareAlike": false,
+      "sourceDigest": "2f4ec87b7238bf295ccddc0dcb368eabda3c8660795f70be7ae80bc24ab4c57f"
+    },
+    {
+      "manifestKey": "mt:authored-castles-drawn:PURPLE_BANNER_WITH_STAR",
+      "prefabName": "PURPLE_BANNER_WITH_STAR",
+      "namespace": "authored-castles-drawn",
+      "displayName": "Purple Banner With Star",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-castles-drawn/PURPLE_BANNER_WITH_STAR.png",
+      "class": "wall-mount",
+      "sourceAtlas": {
+        "path": "themes/castles/assets/drawn-castles/prefabs-authored-castles-drawn.png",
+        "packName": "props-authored-castles-drawn",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 2
+      },
+      "geometry": {
+        "x": 5,
+        "y": 0,
+        "width": 1,
+        "height": 2,
+        "footprintRows": 0,
+        "overheadRows": 2,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "project-owned",
+      "licenseShareAlike": false,
+      "sourceDigest": "5d44b48576f09dd8b93e0d9f2675e90cb48cdc8293ad409625151cef696d45fa"
+    },
+    {
+      "manifestKey": "mt:authored-castles-drawn:RED_BANNER_WITH_CROWN",
+      "prefabName": "RED_BANNER_WITH_CROWN",
+      "namespace": "authored-castles-drawn",
+      "displayName": "Red Banner With Crown",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-castles-drawn/RED_BANNER_WITH_CROWN.png",
+      "class": "wall-mount",
+      "sourceAtlas": {
+        "path": "themes/castles/assets/drawn-castles/prefabs-authored-castles-drawn.png",
+        "packName": "props-authored-castles-drawn",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 2
+      },
+      "geometry": {
+        "x": 6,
+        "y": 0,
+        "width": 1,
+        "height": 2,
+        "footprintRows": 0,
+        "overheadRows": 2,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "project-owned",
+      "licenseShareAlike": false,
+      "sourceDigest": "20a64c9411edb505b3a0e975b2d13c46023a21054a667c45a8582e8d91287d17"
+    },
+    {
+      "manifestKey": "mt:authored-castles-drawn:RED_SHIELD_AND_SWORDS",
+      "prefabName": "RED_SHIELD_AND_SWORDS",
+      "namespace": "authored-castles-drawn",
+      "displayName": "Red Shield And Swords",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-castles-drawn/RED_SHIELD_AND_SWORDS.png",
+      "class": "wall-mount",
+      "sourceAtlas": {
+        "path": "themes/castles/assets/drawn-castles/prefabs-authored-castles-drawn.png",
+        "packName": "props-authored-castles-drawn",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 2
+      },
+      "geometry": {
+        "x": 9,
+        "y": 0,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "project-owned",
+      "licenseShareAlike": false,
+      "sourceDigest": "88f9e04a74942c0339fb6a54b673c5918e5894a1587cb977afe3c4ec24216aaf"
+    },
+    {
+      "manifestKey": "mt:authored-castles-drawn:SUIT_OF_ARMOR",
+      "prefabName": "SUIT_OF_ARMOR",
+      "namespace": "authored-castles-drawn",
+      "displayName": "Suit Of Armor",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-castles-drawn/SUIT_OF_ARMOR.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/castles/assets/drawn-castles/prefabs-authored-castles-drawn.png",
+        "packName": "props-authored-castles-drawn",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 2
+      },
+      "geometry": {
+        "x": 7,
+        "y": 0,
+        "width": 1,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "project-owned",
+      "licenseShareAlike": false,
+      "sourceDigest": "1e62aef89bc3a748f006a6f7e8b70cb3170d3804a957783b7b265fda6066a0af"
+    },
+    {
+      "manifestKey": "mt:authored-castles-drawn:TAPESTRY_OF_A_CASTLE",
+      "prefabName": "TAPESTRY_OF_A_CASTLE",
+      "namespace": "authored-castles-drawn",
+      "displayName": "Tapestry Of A Castle",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-castles-drawn/TAPESTRY_OF_A_CASTLE.png",
+      "class": "wall-mount",
+      "sourceAtlas": {
+        "path": "themes/castles/assets/drawn-castles/prefabs-authored-castles-drawn.png",
+        "packName": "props-authored-castles-drawn",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 2
+      },
+      "geometry": {
+        "x": 0,
+        "y": 0,
+        "width": 3,
+        "height": 2,
+        "footprintRows": 0,
+        "overheadRows": 2,
+        "footprint": {
+          "x": 0,
+          "width": 3
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "project-owned",
+      "licenseShareAlike": false,
+      "sourceDigest": "b55ee685951d3ea18a8b39bd5fc8e1243ca39f4a8aad77f401755209698d2fbd"
+    },
+    {
+      "manifestKey": "mt:authored-castles-wood:ARCHED_DOORS_BROWN",
+      "prefabName": "ARCHED_DOORS_BROWN",
+      "namespace": "authored-castles-wood",
+      "displayName": "Arched Doors Brown",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-castles-wood/ARCHED_DOORS_BROWN.png",
+      "class": "wall-mount",
+      "sourceAtlas": {
+        "path": "themes/castles/assets/lpc-revised-castles/prefabs-authored-castles-wood.png",
+        "packName": "props-authored-castles-wood",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 8
+      },
+      "geometry": {
+        "x": 10,
+        "y": 3,
+        "width": 2,
+        "height": 2,
+        "footprintRows": 0,
+        "overheadRows": 2,
+        "footprint": {
+          "x": 0,
+          "width": 2
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "c1af8b5b8dd5f3e4ee19c00efe12c28e9771a9aa10c53cac55a4978b6d75c7ac"
+    },
+    {
+      "manifestKey": "mt:authored-castles-wood:ARCHED_DOORS_DARK",
+      "prefabName": "ARCHED_DOORS_DARK",
+      "namespace": "authored-castles-wood",
+      "displayName": "Arched Doors Dark",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-castles-wood/ARCHED_DOORS_DARK.png",
+      "class": "wall-mount",
+      "sourceAtlas": {
+        "path": "themes/castles/assets/lpc-revised-castles/prefabs-authored-castles-wood.png",
+        "packName": "props-authored-castles-wood",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 8
+      },
+      "geometry": {
+        "x": 12,
+        "y": 3,
+        "width": 2,
+        "height": 2,
+        "footprintRows": 0,
+        "overheadRows": 2,
+        "footprint": {
+          "x": 0,
+          "width": 2
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "6e906a94fbf19d48bd7e944a34b6d764e12d0d2823f2a647d3b7ced30d6b0753"
+    },
+    {
+      "manifestKey": "mt:authored-castles-wood:BANQUET_TABLE",
+      "prefabName": "BANQUET_TABLE",
+      "namespace": "authored-castles-wood",
+      "displayName": "Banquet Table",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-castles-wood/BANQUET_TABLE.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/castles/assets/lpc-revised-castles/prefabs-authored-castles-wood.png",
+        "packName": "props-authored-castles-wood",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 8
+      },
+      "geometry": {
+        "x": 0,
+        "y": 0,
+        "width": 3,
+        "height": 3,
+        "footprintRows": 2,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 3
+        }
+      },
+      "collisionGrid": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "98d2041f8b436bce47297c71a48af6c2fbccf345beb17920517a6a7cf788be2e"
+    },
+    {
+      "manifestKey": "mt:authored-castles-wood:BANQUET_TABLE_WITH_CLOTH",
+      "prefabName": "BANQUET_TABLE_WITH_CLOTH",
+      "namespace": "authored-castles-wood",
+      "displayName": "Banquet Table With Cloth",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-castles-wood/BANQUET_TABLE_WITH_CLOTH.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/castles/assets/lpc-revised-castles/prefabs-authored-castles-wood.png",
+        "packName": "props-authored-castles-wood",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 8
+      },
+      "geometry": {
+        "x": 3,
+        "y": 0,
+        "width": 3,
+        "height": 3,
+        "footprintRows": 2,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 3
+        }
+      },
+      "collisionGrid": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "b465fe20b71d457ab39a6ca1a0870e98f23ca1deb102b168789f4c85117b7799"
+    },
+    {
+      "manifestKey": "mt:authored-castles-wood:BRONZE_PILLAR",
+      "prefabName": "BRONZE_PILLAR",
+      "namespace": "authored-castles-wood",
+      "displayName": "Bronze Pillar",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-castles-wood/BRONZE_PILLAR.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/castles/assets/lpc-revised-castles/prefabs-authored-castles-wood.png",
+        "packName": "props-authored-castles-wood",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 8
+      },
+      "geometry": {
+        "x": 15,
+        "y": 0,
+        "width": 1,
+        "height": 3,
+        "footprintRows": 1,
+        "overheadRows": 2,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "1d164a19e09e04323120460a3d42d05869f26747097dd17e5917933cc687b9eb"
+    },
+    {
+      "manifestKey": "mt:authored-castles-wood:DARK_DRAWBRIDGE",
+      "prefabName": "DARK_DRAWBRIDGE",
+      "namespace": "authored-castles-wood",
+      "displayName": "Dark Drawbridge",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-castles-wood/DARK_DRAWBRIDGE.png",
+      "class": "ground-decal",
+      "sourceAtlas": {
+        "path": "themes/castles/assets/lpc-revised-castles/prefabs-authored-castles-wood.png",
+        "packName": "props-authored-castles-wood",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 8
+      },
+      "geometry": {
+        "x": 4,
+        "y": 3,
+        "width": 3,
+        "height": 2,
+        "footprintRows": 0,
+        "overheadRows": 2,
+        "footprint": {
+          "x": 0,
+          "width": 3
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "67307bc09de29dcb55c171a6c8e68c50f3c357d7b950bef78ea6a1370c85592c"
+    },
+    {
+      "manifestKey": "mt:authored-castles-wood:LIGHT_DRAWBRIDGE",
+      "prefabName": "LIGHT_DRAWBRIDGE",
+      "namespace": "authored-castles-wood",
+      "displayName": "Light Drawbridge",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-castles-wood/LIGHT_DRAWBRIDGE.png",
+      "class": "ground-decal",
+      "sourceAtlas": {
+        "path": "themes/castles/assets/lpc-revised-castles/prefabs-authored-castles-wood.png",
+        "packName": "props-authored-castles-wood",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 8
+      },
+      "geometry": {
+        "x": 7,
+        "y": 3,
+        "width": 3,
+        "height": 2,
+        "footprintRows": 0,
+        "overheadRows": 2,
+        "footprint": {
+          "x": 0,
+          "width": 3
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "26884949dbb4ed01c612c9fa100e368b9a36cc2e246bdab0c128dbcad7250bfe"
+    },
+    {
+      "manifestKey": "mt:authored-castles-wood:LOOM_EMPTY",
+      "prefabName": "LOOM_EMPTY",
+      "namespace": "authored-castles-wood",
+      "displayName": "Loom Empty",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-castles-wood/LOOM_EMPTY.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/castles/assets/lpc-revised-castles/prefabs-authored-castles-wood.png",
+        "packName": "props-authored-castles-wood",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 8
+      },
+      "geometry": {
+        "x": 14,
+        "y": 3,
+        "width": 2,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 2
+        }
+      },
+      "collisionGrid": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "e07fe127eb09adf9bee08462b471a5160e1e13fb1b2999d013ef3db03c3461a8"
+    },
+    {
+      "manifestKey": "mt:authored-castles-wood:LOOM_WITH_BLUE_CLOTH",
+      "prefabName": "LOOM_WITH_BLUE_CLOTH",
+      "namespace": "authored-castles-wood",
+      "displayName": "Loom With Blue Cloth",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-castles-wood/LOOM_WITH_BLUE_CLOTH.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/castles/assets/lpc-revised-castles/prefabs-authored-castles-wood.png",
+        "packName": "props-authored-castles-wood",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 8
+      },
+      "geometry": {
+        "x": 0,
+        "y": 6,
+        "width": 2,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 2
+        }
+      },
+      "collisionGrid": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "ca8f0abb3b138ecaf312fd005135ab645b13136f9c80b2654d705ae2360d42c2"
+    },
+    {
+      "manifestKey": "mt:authored-castles-wood:LOOM_WITH_GREEN_CLOTH",
+      "prefabName": "LOOM_WITH_GREEN_CLOTH",
+      "namespace": "authored-castles-wood",
+      "displayName": "Loom With Green Cloth",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-castles-wood/LOOM_WITH_GREEN_CLOTH.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/castles/assets/lpc-revised-castles/prefabs-authored-castles-wood.png",
+        "packName": "props-authored-castles-wood",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 8
+      },
+      "geometry": {
+        "x": 2,
+        "y": 6,
+        "width": 2,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 2
+        }
+      },
+      "collisionGrid": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "dcbde4da1118cbe306262931b437953c8e105ff9976d4d4a4deb223332210cb1"
+    },
+    {
+      "manifestKey": "mt:authored-castles-wood:OAK_FIREPLACE_BURNING_A",
+      "prefabName": "OAK_FIREPLACE_BURNING_A",
+      "namespace": "authored-castles-wood",
+      "displayName": "Oak Fireplace Burning A",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-castles-wood/OAK_FIREPLACE_BURNING_A.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/castles/assets/lpc-revised-castles/prefabs-authored-castles-wood.png",
+        "packName": "props-authored-castles-wood",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 8
+      },
+      "geometry": {
+        "x": 6,
+        "y": 0,
+        "width": 3,
+        "height": 3,
+        "footprintRows": 1,
+        "overheadRows": 2,
+        "footprint": {
+          "x": 0,
+          "width": 3
+        }
+      },
+      "collisionGrid": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "849c058398a0e74e3dadb95f97c631daa51eb1b1df7df948d12362efcff88a80"
+    },
+    {
+      "manifestKey": "mt:authored-castles-wood:OAK_FIREPLACE_BURNING_B",
+      "prefabName": "OAK_FIREPLACE_BURNING_B",
+      "namespace": "authored-castles-wood",
+      "displayName": "Oak Fireplace Burning B",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-castles-wood/OAK_FIREPLACE_BURNING_B.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/castles/assets/lpc-revised-castles/prefabs-authored-castles-wood.png",
+        "packName": "props-authored-castles-wood",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 8
+      },
+      "geometry": {
+        "x": 9,
+        "y": 0,
+        "width": 3,
+        "height": 3,
+        "footprintRows": 1,
+        "overheadRows": 2,
+        "footprint": {
+          "x": 0,
+          "width": 3
+        }
+      },
+      "collisionGrid": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "cb09e31c21bac7f515e4e8e680eae6497d9ce1543dd0a92862e7a7c58d5f62e1"
+    },
+    {
+      "manifestKey": "mt:authored-castles-wood:OAK_FIREPLACE_BURNING_C",
+      "prefabName": "OAK_FIREPLACE_BURNING_C",
+      "namespace": "authored-castles-wood",
+      "displayName": "Oak Fireplace Burning C",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-castles-wood/OAK_FIREPLACE_BURNING_C.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/castles/assets/lpc-revised-castles/prefabs-authored-castles-wood.png",
+        "packName": "props-authored-castles-wood",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 8
+      },
+      "geometry": {
+        "x": 12,
+        "y": 0,
+        "width": 3,
+        "height": 3,
+        "footprintRows": 1,
+        "overheadRows": 2,
+        "footprint": {
+          "x": 0,
+          "width": 3
+        }
+      },
+      "collisionGrid": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "6903794092641cbc8dc3f60231bebb448a44490dea2f0fd3586f8edbce0f341a"
+    },
+    {
+      "manifestKey": "mt:authored-castles-wood:OAK_FIREPLACE_OUT",
+      "prefabName": "OAK_FIREPLACE_OUT",
+      "namespace": "authored-castles-wood",
+      "displayName": "Oak Fireplace Out",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-castles-wood/OAK_FIREPLACE_OUT.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/castles/assets/lpc-revised-castles/prefabs-authored-castles-wood.png",
+        "packName": "props-authored-castles-wood",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 8
+      },
+      "geometry": {
+        "x": 0,
+        "y": 3,
+        "width": 3,
+        "height": 3,
+        "footprintRows": 1,
+        "overheadRows": 2,
+        "footprint": {
+          "x": 0,
+          "width": 3
+        }
+      },
+      "collisionGrid": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "249b0532da66ab6d64cd62c92c31d498fd6566e4c6b4ab296d0b6f6b6621f9d9"
+    },
+    {
+      "manifestKey": "mt:authored-castles-wood:ORNATE_LOW_TABLE",
+      "prefabName": "ORNATE_LOW_TABLE",
+      "namespace": "authored-castles-wood",
+      "displayName": "Ornate Low Table",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-castles-wood/ORNATE_LOW_TABLE.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/castles/assets/lpc-revised-castles/prefabs-authored-castles-wood.png",
+        "packName": "props-authored-castles-wood",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 8
+      },
+      "geometry": {
+        "x": 7,
+        "y": 6,
+        "width": 2,
+        "height": 1,
+        "footprintRows": 1,
+        "overheadRows": 0,
+        "footprint": {
+          "x": 0,
+          "width": 2
+        }
+      },
+      "collisionGrid": [
+        [
+          1,
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "3d6c45e439f2f930d4661beedf3436bb70df10444a7cca2e1037a93c5376f0be"
+    },
+    {
+      "manifestKey": "mt:authored-castles-wood:ORNATE_NARROW_TABLE",
+      "prefabName": "ORNATE_NARROW_TABLE",
+      "namespace": "authored-castles-wood",
+      "displayName": "Ornate Narrow Table",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-castles-wood/ORNATE_NARROW_TABLE.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/castles/assets/lpc-revised-castles/prefabs-authored-castles-wood.png",
+        "packName": "props-authored-castles-wood",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 8
+      },
+      "geometry": {
+        "x": 6,
+        "y": 6,
+        "width": 1,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "ba3ff7b8a6d6582f9a69a105fa8f0e88a9a5a9d9cd54cdf0c0f4d8030cfbdedd"
+    },
+    {
+      "manifestKey": "mt:authored-castles-wood:ORNATE_ROUND_TABLE",
+      "prefabName": "ORNATE_ROUND_TABLE",
+      "namespace": "authored-castles-wood",
+      "displayName": "Ornate Round Table",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-castles-wood/ORNATE_ROUND_TABLE.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/castles/assets/lpc-revised-castles/prefabs-authored-castles-wood.png",
+        "packName": "props-authored-castles-wood",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 8
+      },
+      "geometry": {
+        "x": 9,
+        "y": 6,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 1,
+        "overheadRows": 0,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "1c7b209a561a5fda5a888b21cbdce21146e4cec16339b0b4b4cb1068460a56a0"
+    },
+    {
+      "manifestKey": "mt:authored-castles-wood:ORNATE_SIDE_TABLE",
+      "prefabName": "ORNATE_SIDE_TABLE",
+      "namespace": "authored-castles-wood",
+      "displayName": "Ornate Side Table",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-castles-wood/ORNATE_SIDE_TABLE.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/castles/assets/lpc-revised-castles/prefabs-authored-castles-wood.png",
+        "packName": "props-authored-castles-wood",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 8
+      },
+      "geometry": {
+        "x": 10,
+        "y": 6,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 1,
+        "overheadRows": 0,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "18ee5c57212df1f68e0cd20975942ca90931141f44ab9c42c2c57e27c9532a05"
+    },
+    {
+      "manifestKey": "mt:authored-castles-wood:RED_STONE_PILLAR",
+      "prefabName": "RED_STONE_PILLAR",
+      "namespace": "authored-castles-wood",
+      "displayName": "Red Stone Pillar",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-castles-wood/RED_STONE_PILLAR.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/castles/assets/lpc-revised-castles/prefabs-authored-castles-wood.png",
+        "packName": "props-authored-castles-wood",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 8
+      },
+      "geometry": {
+        "x": 3,
+        "y": 3,
+        "width": 1,
+        "height": 3,
+        "footprintRows": 1,
+        "overheadRows": 2,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "9075adfb6d22f8a536d4b1586556d2e66fce2558cac05dc89ba23430e5b28967"
+    },
+    {
+      "manifestKey": "mt:authored-castles-wood:SPINNING_WHEEL",
+      "prefabName": "SPINNING_WHEEL",
+      "namespace": "authored-castles-wood",
+      "displayName": "Spinning Wheel",
+      "presentationCategory": "mt-home-furnishing",
+      "tags": [
+        "mt-home-furnishing"
+      ],
+      "imagePath": "props/authored-castles-wood/SPINNING_WHEEL.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/castles/assets/lpc-revised-castles/prefabs-authored-castles-wood.png",
+        "packName": "props-authored-castles-wood",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 8
+      },
+      "geometry": {
+        "x": 4,
+        "y": 6,
+        "width": 2,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 2
+        }
+      },
+      "collisionGrid": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "electedLicense": "OGA-BY-3.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "b1881b97005bfe092be2912cce679ba31fc64cd2eca4b520276ff5eb6be0a2dc"
+    }
+  ]
+}

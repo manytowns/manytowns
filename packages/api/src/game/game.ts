@@ -118,7 +118,7 @@ export interface Game<Config extends ApiConfig = ApiConfig> {
     /** How it finds other worlds and is found. Default: it reports in, and can be found. */
     worldLists?: WorldLists;
   };
-  /** Props of its own and of its setting, as readGameProps (packages/wa-maps/src/read-game-props.ts) reads them. */
+  /** Props of its own, of its setting and of the engine's packs, as readGameProps (packages/wa-maps/src/read-game-props.ts) reads them. */
   props?: GameProps;
   /** Character parts, skins and builds of its own, as readGameCharacterParts (characters.ts) reads them. */
   characterParts?: GameCharacterParts;

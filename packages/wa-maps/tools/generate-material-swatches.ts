@@ -53,7 +53,7 @@ import {
   type TimberWallFamily,
 } from "../packs/timber-buildings.ts";
 import {
-  PROP_PACKS,
+  ENGINE_PROP_PACKS,
   buildingDoorPrefabs,
   buildingWindowPrefabs,
   facadePrefab,
@@ -264,7 +264,7 @@ function timberCell(wallFamily: TimberWallFamily, roofFamily: TimberRoofFamily):
 const propSheetCache = new Map<string, PNG>();
 function prefabCell(name: string): PNG {
   const prefab = facadePrefab(name)!;
-  const pack = [...PROP_PACKS, PACK_BRICK_FRONTS].find((p) => p.pack.name === prefab.pack);
+  const pack = [...ENGINE_PROP_PACKS, PACK_BRICK_FRONTS].find((p) => p.pack.name === prefab.pack);
   if (!pack) throw new Error(`prefabCell: no prop pack "${prefab.pack}" for ${name}`);
   let sheet = propSheetCache.get(pack.source.image);
   if (!sheet) {

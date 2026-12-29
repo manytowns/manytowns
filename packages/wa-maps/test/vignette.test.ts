@@ -131,6 +131,23 @@ describe("stampVignette", () => {
     expect(cell(props, 5, 5)).not.toBe(0);
   });
 
+  it("a rug lies under what stands on its back row", () => {
+    const room = makeRoom();
+    room.stampPrefab(RUG, 5, 6);
+    room.stampPrefab(BARREL, 5, 5);
+    const names: string[] = [];
+    const walk = (layers: TmjMap["layers"]) => {
+      for (const layer of layers) {
+        if (layer.type === "group") walk(layer.layers);
+        else names.push(layer.name);
+      }
+    };
+    walk(room.build().layers);
+    const rug = names.findIndex((name) => name.startsWith("decals@"));
+    expect(rug).toBeGreaterThanOrEqual(0);
+    expect(rug).toBeLessThan(names.indexOf("props@5"));
+  });
+
   it("colliding items still collide; decals never do", () => {
     const room = makeRoom();
     const v: Vignette = {

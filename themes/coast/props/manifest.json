@@ -1,0 +1,3424 @@
+{
+  "schemaVersion": "asset-manifest@1",
+  "assetType": "world_prop",
+  "collectionName": "World Props",
+  "itemCount": 85,
+  "sourceDigest": "126c266ac96613bff49fd131ab92f737fe8048638dcd5978bc68b0539f8e1997",
+  "items": [
+    {
+      "manifestKey": "mt:authored-coast-drawn:BEACH_BALL",
+      "prefabName": "BEACH_BALL",
+      "namespace": "authored-coast-drawn",
+      "displayName": "Beach Ball",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-coast-drawn/BEACH_BALL.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/coast/assets/drawn-coast/prefabs-authored-coast-drawn.png",
+        "packName": "props-authored-coast-drawn",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 14
+      },
+      "geometry": {
+        "x": 8,
+        "y": 11,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "project-owned",
+      "licenseShareAlike": false,
+      "sourceDigest": "8db7d2fd22821219925f83c7e59e11acb618dcd8a81f942100291fc61a0bd643"
+    },
+    {
+      "manifestKey": "mt:authored-coast-drawn:BLUE_BEACH_TOWEL",
+      "prefabName": "BLUE_BEACH_TOWEL",
+      "namespace": "authored-coast-drawn",
+      "displayName": "Blue Beach Towel",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-coast-drawn/BLUE_BEACH_TOWEL.png",
+      "class": "ground-decal",
+      "sourceAtlas": {
+        "path": "themes/coast/assets/drawn-coast/prefabs-authored-coast-drawn.png",
+        "packName": "props-authored-coast-drawn",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 14
+      },
+      "geometry": {
+        "x": 15,
+        "y": 0,
+        "width": 1,
+        "height": 2,
+        "footprintRows": 0,
+        "overheadRows": 2,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "project-owned",
+      "licenseShareAlike": false,
+      "sourceDigest": "e3df40650685ed30f81b3bc92b5fa1144d1d7fae858bd9cc94cddc2b0beda36e"
+    },
+    {
+      "manifestKey": "mt:authored-coast-drawn:BLUE_BEACH_UMBRELLA",
+      "prefabName": "BLUE_BEACH_UMBRELLA",
+      "namespace": "authored-coast-drawn",
+      "displayName": "Blue Beach Umbrella",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-coast-drawn/BLUE_BEACH_UMBRELLA.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/coast/assets/drawn-coast/prefabs-authored-coast-drawn.png",
+        "packName": "props-authored-coast-drawn",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 14
+      },
+      "geometry": {
+        "x": 9,
+        "y": 0,
+        "width": 2,
+        "height": 3,
+        "footprintRows": 1,
+        "overheadRows": 2,
+        "footprint": {
+          "x": 0,
+          "width": 2
+        }
+      },
+      "collisionGrid": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "electedLicense": "project-owned",
+      "licenseShareAlike": false,
+      "sourceDigest": "c6747a7989a3d3fc1d253d49077fba3e95e3f385b7a59961a76c29038103b607"
+    },
+    {
+      "manifestKey": "mt:authored-coast-drawn:BLUE_DECK_CHAIR",
+      "prefabName": "BLUE_DECK_CHAIR",
+      "namespace": "authored-coast-drawn",
+      "displayName": "Blue Deck Chair",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-coast-drawn/BLUE_DECK_CHAIR.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/coast/assets/drawn-coast/prefabs-authored-coast-drawn.png",
+        "packName": "props-authored-coast-drawn",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 14
+      },
+      "geometry": {
+        "x": 7,
+        "y": 8,
+        "width": 1,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "project-owned",
+      "licenseShareAlike": false,
+      "sourceDigest": "954d4cf8f25aa8893afbf34b2708addc67725054684b1f564635143f3ea5c224"
+    },
+    {
+      "manifestKey": "mt:authored-coast-drawn:BLUE_SURFBOARD",
+      "prefabName": "BLUE_SURFBOARD",
+      "namespace": "authored-coast-drawn",
+      "displayName": "Blue Surfboard",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-coast-drawn/BLUE_SURFBOARD.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/coast/assets/drawn-coast/prefabs-authored-coast-drawn.png",
+        "packName": "props-authored-coast-drawn",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 14
+      },
+      "geometry": {
+        "x": 8,
+        "y": 8,
+        "width": 1,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "project-owned",
+      "licenseShareAlike": false,
+      "sourceDigest": "ae50d2dbf08d83740407017e6a1bfaeaaba79debc9a1e85d4a5996bc9790464d"
+    },
+    {
+      "manifestKey": "mt:authored-coast-drawn:BUCKET_AND_SPADE",
+      "prefabName": "BUCKET_AND_SPADE",
+      "namespace": "authored-coast-drawn",
+      "displayName": "Bucket And Spade",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-coast-drawn/BUCKET_AND_SPADE.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/coast/assets/drawn-coast/prefabs-authored-coast-drawn.png",
+        "packName": "props-authored-coast-drawn",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 14
+      },
+      "geometry": {
+        "x": 9,
+        "y": 11,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "project-owned",
+      "licenseShareAlike": false,
+      "sourceDigest": "3aed7064e7d25db9f349bf823be39d40503db970559b104597b67e541f16a9a8"
+    },
+    {
+      "manifestKey": "mt:authored-coast-drawn:COIL_OF_ROPE",
+      "prefabName": "COIL_OF_ROPE",
+      "namespace": "authored-coast-drawn",
+      "displayName": "Coil Of Rope",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-coast-drawn/COIL_OF_ROPE.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/coast/assets/drawn-coast/prefabs-authored-coast-drawn.png",
+        "packName": "props-authored-coast-drawn",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 14
+      },
+      "geometry": {
+        "x": 10,
+        "y": 11,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "project-owned",
+      "licenseShareAlike": false,
+      "sourceDigest": "2355d1cf933da2729359896d9105c985a85ec624a97683320f54028d52ee7e0e"
+    },
+    {
+      "manifestKey": "mt:authored-coast-drawn:CROSSED_OARS",
+      "prefabName": "CROSSED_OARS",
+      "namespace": "authored-coast-drawn",
+      "displayName": "Crossed Oars",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-coast-drawn/CROSSED_OARS.png",
+      "class": "wall-mount",
+      "sourceAtlas": {
+        "path": "themes/coast/assets/drawn-coast/prefabs-authored-coast-drawn.png",
+        "packName": "props-authored-coast-drawn",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 14
+      },
+      "geometry": {
+        "x": 4,
+        "y": 11,
+        "width": 2,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 2
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "project-owned",
+      "licenseShareAlike": false,
+      "sourceDigest": "7d54570f473b12467b9d3833e2e87df66993f0dad810ead7a0baae3cb69909f1"
+    },
+    {
+      "manifestKey": "mt:authored-coast-drawn:DRIFTWOOD",
+      "prefabName": "DRIFTWOOD",
+      "namespace": "authored-coast-drawn",
+      "displayName": "Driftwood",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-coast-drawn/DRIFTWOOD.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/coast/assets/drawn-coast/prefabs-authored-coast-drawn.png",
+        "packName": "props-authored-coast-drawn",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 14
+      },
+      "geometry": {
+        "x": 6,
+        "y": 11,
+        "width": 2,
+        "height": 1,
+        "footprintRows": 1,
+        "overheadRows": 0,
+        "footprint": {
+          "x": 0,
+          "width": 2
+        }
+      },
+      "collisionGrid": [
+        [
+          1,
+          1
+        ]
+      ],
+      "electedLicense": "project-owned",
+      "licenseShareAlike": false,
+      "sourceDigest": "15cca48ad8f46fabe1464760899ff7a9d308209fd478039f824902a803cc1f23"
+    },
+    {
+      "manifestKey": "mt:authored-coast-drawn:FISHING_NET_ON_RACK",
+      "prefabName": "FISHING_NET_ON_RACK",
+      "namespace": "authored-coast-drawn",
+      "displayName": "Fishing Net On Rack",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-coast-drawn/FISHING_NET_ON_RACK.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/coast/assets/drawn-coast/prefabs-authored-coast-drawn.png",
+        "packName": "props-authored-coast-drawn",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 14
+      },
+      "geometry": {
+        "x": 2,
+        "y": 8,
+        "width": 3,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 3
+        }
+      },
+      "collisionGrid": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "electedLicense": "project-owned",
+      "licenseShareAlike": false,
+      "sourceDigest": "5347d9aadc86fd3a079109de297e3dc45fb2f95a06e555c386a1d1b2cf144a4f"
+    },
+    {
+      "manifestKey": "mt:authored-coast-drawn:GREEN_BUOY",
+      "prefabName": "GREEN_BUOY",
+      "namespace": "authored-coast-drawn",
+      "displayName": "Green Buoy",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-coast-drawn/GREEN_BUOY.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/coast/assets/drawn-coast/prefabs-authored-coast-drawn.png",
+        "packName": "props-authored-coast-drawn",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 14
+      },
+      "geometry": {
+        "x": 9,
+        "y": 8,
+        "width": 1,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "project-owned",
+      "licenseShareAlike": false,
+      "sourceDigest": "7ecf1dbaac91d8c7ecea14b778cabf6747d0c160ef8c8a53700af3c43fb52985"
+    },
+    {
+      "manifestKey": "mt:authored-coast-drawn:HEAP_OF_FISHING_NET",
+      "prefabName": "HEAP_OF_FISHING_NET",
+      "namespace": "authored-coast-drawn",
+      "displayName": "Heap Of Fishing Net",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-coast-drawn/HEAP_OF_FISHING_NET.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/coast/assets/drawn-coast/prefabs-authored-coast-drawn.png",
+        "packName": "props-authored-coast-drawn",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 14
+      },
+      "geometry": {
+        "x": 11,
+        "y": 11,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "project-owned",
+      "licenseShareAlike": false,
+      "sourceDigest": "4d8e86825bbfb053cc86575a942c04b5ac9e4fd7d92e4313904c32461e3e3c3b"
+    },
+    {
+      "manifestKey": "mt:authored-coast-drawn:LIFEGUARD_CHAIR",
+      "prefabName": "LIFEGUARD_CHAIR",
+      "namespace": "authored-coast-drawn",
+      "displayName": "Lifeguard Chair",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-coast-drawn/LIFEGUARD_CHAIR.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/coast/assets/drawn-coast/prefabs-authored-coast-drawn.png",
+        "packName": "props-authored-coast-drawn",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 14
+      },
+      "geometry": {
+        "x": 11,
+        "y": 0,
+        "width": 2,
+        "height": 3,
+        "footprintRows": 1,
+        "overheadRows": 2,
+        "footprint": {
+          "x": 0,
+          "width": 2
+        }
+      },
+      "collisionGrid": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "electedLicense": "project-owned",
+      "licenseShareAlike": false,
+      "sourceDigest": "2dbd8d41b89d332aae4d5537aaadc3cf26ee88c8dabdf089e2ba814885b4b9c3"
+    },
+    {
+      "manifestKey": "mt:authored-coast-drawn:LIFE_RING",
+      "prefabName": "LIFE_RING",
+      "namespace": "authored-coast-drawn",
+      "displayName": "Life Ring",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-coast-drawn/LIFE_RING.png",
+      "class": "wall-mount",
+      "sourceAtlas": {
+        "path": "themes/coast/assets/drawn-coast/prefabs-authored-coast-drawn.png",
+        "packName": "props-authored-coast-drawn",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 14
+      },
+      "geometry": {
+        "x": 12,
+        "y": 11,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "project-owned",
+      "licenseShareAlike": false,
+      "sourceDigest": "8817bec0a7cfcbc85d542a94e9db1db41afaec2c32730a52d9f1eeeb7a88bf75"
+    },
+    {
+      "manifestKey": "mt:authored-coast-drawn:LIFE_RING_ON_POST",
+      "prefabName": "LIFE_RING_ON_POST",
+      "namespace": "authored-coast-drawn",
+      "displayName": "Life Ring On Post",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-coast-drawn/LIFE_RING_ON_POST.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/coast/assets/drawn-coast/prefabs-authored-coast-drawn.png",
+        "packName": "props-authored-coast-drawn",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 14
+      },
+      "geometry": {
+        "x": 10,
+        "y": 8,
+        "width": 1,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "project-owned",
+      "licenseShareAlike": false,
+      "sourceDigest": "a143ec80563f3a212550a5650eab9e130218c05fb0c9d950ed795402fc5a887c"
+    },
+    {
+      "manifestKey": "mt:authored-coast-drawn:LIGHTHOUSE_LIT_A",
+      "prefabName": "LIGHTHOUSE_LIT_A",
+      "namespace": "authored-coast-drawn",
+      "displayName": "Lighthouse Lit A",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-coast-drawn/LIGHTHOUSE_LIT_A.png",
+      "class": "structure",
+      "sourceAtlas": {
+        "path": "themes/coast/assets/drawn-coast/prefabs-authored-coast-drawn.png",
+        "packName": "props-authored-coast-drawn",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 14
+      },
+      "geometry": {
+        "x": 0,
+        "y": 0,
+        "width": 3,
+        "height": 8,
+        "footprintRows": 2,
+        "overheadRows": 6,
+        "footprint": {
+          "x": 0,
+          "width": 3
+        }
+      },
+      "collisionGrid": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "electedLicense": "project-owned",
+      "licenseShareAlike": false,
+      "sourceDigest": "6fd32aecc233a5302efd4b3eaea75222c41f94d0e4d2ca53488deb890a3e7583"
+    },
+    {
+      "manifestKey": "mt:authored-coast-drawn:LIGHTHOUSE_LIT_B",
+      "prefabName": "LIGHTHOUSE_LIT_B",
+      "namespace": "authored-coast-drawn",
+      "displayName": "Lighthouse Lit B",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-coast-drawn/LIGHTHOUSE_LIT_B.png",
+      "class": "structure",
+      "sourceAtlas": {
+        "path": "themes/coast/assets/drawn-coast/prefabs-authored-coast-drawn.png",
+        "packName": "props-authored-coast-drawn",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 14
+      },
+      "geometry": {
+        "x": 3,
+        "y": 0,
+        "width": 3,
+        "height": 8,
+        "footprintRows": 2,
+        "overheadRows": 6,
+        "footprint": {
+          "x": 0,
+          "width": 3
+        }
+      },
+      "collisionGrid": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "electedLicense": "project-owned",
+      "licenseShareAlike": false,
+      "sourceDigest": "11e05b10b45646ad8c1150cce7a38ddb9d8840f0f5bc33854a7c8a6446d4e114"
+    },
+    {
+      "manifestKey": "mt:authored-coast-drawn:LIGHTHOUSE_UNLIT",
+      "prefabName": "LIGHTHOUSE_UNLIT",
+      "namespace": "authored-coast-drawn",
+      "displayName": "Lighthouse Unlit",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-coast-drawn/LIGHTHOUSE_UNLIT.png",
+      "class": "structure",
+      "sourceAtlas": {
+        "path": "themes/coast/assets/drawn-coast/prefabs-authored-coast-drawn.png",
+        "packName": "props-authored-coast-drawn",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 14
+      },
+      "geometry": {
+        "x": 6,
+        "y": 0,
+        "width": 3,
+        "height": 8,
+        "footprintRows": 2,
+        "overheadRows": 6,
+        "footprint": {
+          "x": 0,
+          "width": 3
+        }
+      },
+      "collisionGrid": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "electedLicense": "project-owned",
+      "licenseShareAlike": false,
+      "sourceDigest": "de1d66c950772ce5ad7e5da9cc1e6c1f0d1c609a1277043b95a9536c63bb091c"
+    },
+    {
+      "manifestKey": "mt:authored-coast-drawn:LOBSTER_TRAP",
+      "prefabName": "LOBSTER_TRAP",
+      "namespace": "authored-coast-drawn",
+      "displayName": "Lobster Trap",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-coast-drawn/LOBSTER_TRAP.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/coast/assets/drawn-coast/prefabs-authored-coast-drawn.png",
+        "packName": "props-authored-coast-drawn",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 14
+      },
+      "geometry": {
+        "x": 13,
+        "y": 11,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 1,
+        "overheadRows": 0,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          1
+        ]
+      ],
+      "electedLicense": "project-owned",
+      "licenseShareAlike": false,
+      "sourceDigest": "3c525777fcd72615ccb3d87750c81d316e758c07c94ad5a2ffdf4c1a4641b0cb"
+    },
+    {
+      "manifestKey": "mt:authored-coast-drawn:MOORING_POST",
+      "prefabName": "MOORING_POST",
+      "namespace": "authored-coast-drawn",
+      "displayName": "Mooring Post",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-coast-drawn/MOORING_POST.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/coast/assets/drawn-coast/prefabs-authored-coast-drawn.png",
+        "packName": "props-authored-coast-drawn",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 14
+      },
+      "geometry": {
+        "x": 11,
+        "y": 8,
+        "width": 1,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "project-owned",
+      "licenseShareAlike": false,
+      "sourceDigest": "3f0aa26538d9d206269cebfc1121a8d1e2274e307702aee2de5c5550a6ef0462"
+    },
+    {
+      "manifestKey": "mt:authored-coast-drawn:PAIR_OF_OARS",
+      "prefabName": "PAIR_OF_OARS",
+      "namespace": "authored-coast-drawn",
+      "displayName": "Pair Of Oars",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-coast-drawn/PAIR_OF_OARS.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/coast/assets/drawn-coast/prefabs-authored-coast-drawn.png",
+        "packName": "props-authored-coast-drawn",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 14
+      },
+      "geometry": {
+        "x": 12,
+        "y": 8,
+        "width": 1,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "project-owned",
+      "licenseShareAlike": false,
+      "sourceDigest": "e61e9d05752e9c396b2a0f5541f4eb0fc89dce27c260f079e964bae4c59a8447"
+    },
+    {
+      "manifestKey": "mt:authored-coast-drawn:RED_BEACH_TOWEL",
+      "prefabName": "RED_BEACH_TOWEL",
+      "namespace": "authored-coast-drawn",
+      "displayName": "Red Beach Towel",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-coast-drawn/RED_BEACH_TOWEL.png",
+      "class": "ground-decal",
+      "sourceAtlas": {
+        "path": "themes/coast/assets/drawn-coast/prefabs-authored-coast-drawn.png",
+        "packName": "props-authored-coast-drawn",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 14
+      },
+      "geometry": {
+        "x": 13,
+        "y": 8,
+        "width": 1,
+        "height": 2,
+        "footprintRows": 0,
+        "overheadRows": 2,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "project-owned",
+      "licenseShareAlike": false,
+      "sourceDigest": "419dc75fabfdafd268d8884b3a668129348e6247da54cd266c2eb891fc902854"
+    },
+    {
+      "manifestKey": "mt:authored-coast-drawn:RED_BEACH_UMBRELLA",
+      "prefabName": "RED_BEACH_UMBRELLA",
+      "namespace": "authored-coast-drawn",
+      "displayName": "Red Beach Umbrella",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-coast-drawn/RED_BEACH_UMBRELLA.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/coast/assets/drawn-coast/prefabs-authored-coast-drawn.png",
+        "packName": "props-authored-coast-drawn",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 14
+      },
+      "geometry": {
+        "x": 13,
+        "y": 0,
+        "width": 2,
+        "height": 3,
+        "footprintRows": 1,
+        "overheadRows": 2,
+        "footprint": {
+          "x": 0,
+          "width": 2
+        }
+      },
+      "collisionGrid": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "electedLicense": "project-owned",
+      "licenseShareAlike": false,
+      "sourceDigest": "d178db00af6eab84f1ffb5f87c6ea28dd82726548f8993fb368f8886de0692b1"
+    },
+    {
+      "manifestKey": "mt:authored-coast-drawn:RED_BUOY",
+      "prefabName": "RED_BUOY",
+      "namespace": "authored-coast-drawn",
+      "displayName": "Red Buoy",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-coast-drawn/RED_BUOY.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/coast/assets/drawn-coast/prefabs-authored-coast-drawn.png",
+        "packName": "props-authored-coast-drawn",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 14
+      },
+      "geometry": {
+        "x": 14,
+        "y": 8,
+        "width": 1,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "project-owned",
+      "licenseShareAlike": false,
+      "sourceDigest": "f17713c94e8f204510b4dbbd17cd5d37681f06cbbb666c1e758d841067e3725b"
+    },
+    {
+      "manifestKey": "mt:authored-coast-drawn:RED_DECK_CHAIR",
+      "prefabName": "RED_DECK_CHAIR",
+      "namespace": "authored-coast-drawn",
+      "displayName": "Red Deck Chair",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-coast-drawn/RED_DECK_CHAIR.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/coast/assets/drawn-coast/prefabs-authored-coast-drawn.png",
+        "packName": "props-authored-coast-drawn",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 14
+      },
+      "geometry": {
+        "x": 15,
+        "y": 8,
+        "width": 1,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "project-owned",
+      "licenseShareAlike": false,
+      "sourceDigest": "8eb2a8ac7bac0ad7fc12ba293976aae6563f0652cc236bfc91638ae09f7890f6"
+    },
+    {
+      "manifestKey": "mt:authored-coast-drawn:SANDCASTLE",
+      "prefabName": "SANDCASTLE",
+      "namespace": "authored-coast-drawn",
+      "displayName": "Sandcastle",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-coast-drawn/SANDCASTLE.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/coast/assets/drawn-coast/prefabs-authored-coast-drawn.png",
+        "packName": "props-authored-coast-drawn",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 14
+      },
+      "geometry": {
+        "x": 14,
+        "y": 11,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "project-owned",
+      "licenseShareAlike": false,
+      "sourceDigest": "9ca8f92e35a2e734e88bbac5558b6b1dbe8e8a0d11698a100e2198b9737a5e43"
+    },
+    {
+      "manifestKey": "mt:authored-coast-drawn:SCALLOP_SHELL",
+      "prefabName": "SCALLOP_SHELL",
+      "namespace": "authored-coast-drawn",
+      "displayName": "Scallop Shell",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-coast-drawn/SCALLOP_SHELL.png",
+      "class": "ground-decal",
+      "sourceAtlas": {
+        "path": "themes/coast/assets/drawn-coast/prefabs-authored-coast-drawn.png",
+        "packName": "props-authored-coast-drawn",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 14
+      },
+      "geometry": {
+        "x": 15,
+        "y": 11,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "project-owned",
+      "licenseShareAlike": false,
+      "sourceDigest": "6ed43f2145998f8ded6e62889779686a15a8aa8b750eed4842250c55cf7b56e4"
+    },
+    {
+      "manifestKey": "mt:authored-coast-drawn:SEAGULL_LEFT",
+      "prefabName": "SEAGULL_LEFT",
+      "namespace": "authored-coast-drawn",
+      "displayName": "Seagull Left",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-coast-drawn/SEAGULL_LEFT.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/coast/assets/drawn-coast/prefabs-authored-coast-drawn.png",
+        "packName": "props-authored-coast-drawn",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 14
+      },
+      "geometry": {
+        "x": 0,
+        "y": 13,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 1,
+        "overheadRows": 0,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          1
+        ]
+      ],
+      "electedLicense": "project-owned",
+      "licenseShareAlike": false,
+      "sourceDigest": "68e34450fc64a0603788af3c7e5ab934ccfac316869a44e936b81a991572f06f"
+    },
+    {
+      "manifestKey": "mt:authored-coast-drawn:SEAGULL_ON_POST",
+      "prefabName": "SEAGULL_ON_POST",
+      "namespace": "authored-coast-drawn",
+      "displayName": "Seagull On Post",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-coast-drawn/SEAGULL_ON_POST.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/coast/assets/drawn-coast/prefabs-authored-coast-drawn.png",
+        "packName": "props-authored-coast-drawn",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 14
+      },
+      "geometry": {
+        "x": 0,
+        "y": 11,
+        "width": 1,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "project-owned",
+      "licenseShareAlike": false,
+      "sourceDigest": "312d324c40786dc45be0b33f804680d18584b3b3bef18b82fc539acaac9d00e1"
+    },
+    {
+      "manifestKey": "mt:authored-coast-drawn:SEAGULL_RIGHT",
+      "prefabName": "SEAGULL_RIGHT",
+      "namespace": "authored-coast-drawn",
+      "displayName": "Seagull Right",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-coast-drawn/SEAGULL_RIGHT.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/coast/assets/drawn-coast/prefabs-authored-coast-drawn.png",
+        "packName": "props-authored-coast-drawn",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 14
+      },
+      "geometry": {
+        "x": 1,
+        "y": 13,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 1,
+        "overheadRows": 0,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          1
+        ]
+      ],
+      "electedLicense": "project-owned",
+      "licenseShareAlike": false,
+      "sourceDigest": "f6358c758d35b69756deecfad0489194e8cc84c842b3b55996148063641a18d0"
+    },
+    {
+      "manifestKey": "mt:authored-coast-drawn:SEASHELLS",
+      "prefabName": "SEASHELLS",
+      "namespace": "authored-coast-drawn",
+      "displayName": "Seashells",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-coast-drawn/SEASHELLS.png",
+      "class": "ground-decal",
+      "sourceAtlas": {
+        "path": "themes/coast/assets/drawn-coast/prefabs-authored-coast-drawn.png",
+        "packName": "props-authored-coast-drawn",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 14
+      },
+      "geometry": {
+        "x": 2,
+        "y": 13,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "project-owned",
+      "licenseShareAlike": false,
+      "sourceDigest": "43b44d225e3873f724b42ee3fad5ba86ba45ef23e249dd7cacf6becc348fdff6"
+    },
+    {
+      "manifestKey": "mt:authored-coast-drawn:SEAWEED",
+      "prefabName": "SEAWEED",
+      "namespace": "authored-coast-drawn",
+      "displayName": "Seaweed",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-coast-drawn/SEAWEED.png",
+      "class": "ground-decal",
+      "sourceAtlas": {
+        "path": "themes/coast/assets/drawn-coast/prefabs-authored-coast-drawn.png",
+        "packName": "props-authored-coast-drawn",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 14
+      },
+      "geometry": {
+        "x": 3,
+        "y": 13,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "project-owned",
+      "licenseShareAlike": false,
+      "sourceDigest": "6bc76c5310c7fc9ecb57d99739e8231a9f7f1d74e09e1325823fb523abc575b6"
+    },
+    {
+      "manifestKey": "mt:authored-coast-drawn:SHIPS_ANCHOR",
+      "prefabName": "SHIPS_ANCHOR",
+      "namespace": "authored-coast-drawn",
+      "displayName": "Ships Anchor",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-coast-drawn/SHIPS_ANCHOR.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/coast/assets/drawn-coast/prefabs-authored-coast-drawn.png",
+        "packName": "props-authored-coast-drawn",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 14
+      },
+      "geometry": {
+        "x": 1,
+        "y": 11,
+        "width": 1,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "project-owned",
+      "licenseShareAlike": false,
+      "sourceDigest": "c229f8f5c3c0a68b38d5d487419aa44e9aa37c647624ce00e898695343a775ff"
+    },
+    {
+      "manifestKey": "mt:authored-coast-drawn:SHIPS_WHEEL",
+      "prefabName": "SHIPS_WHEEL",
+      "namespace": "authored-coast-drawn",
+      "displayName": "Ships Wheel",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-coast-drawn/SHIPS_WHEEL.png",
+      "class": "wall-mount",
+      "sourceAtlas": {
+        "path": "themes/coast/assets/drawn-coast/prefabs-authored-coast-drawn.png",
+        "packName": "props-authored-coast-drawn",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 14
+      },
+      "geometry": {
+        "x": 4,
+        "y": 13,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "project-owned",
+      "licenseShareAlike": false,
+      "sourceDigest": "9696ee75d8d74180b0ef7ad836378d3a9fc86516fe225d79cb55ce1b03009e7c"
+    },
+    {
+      "manifestKey": "mt:authored-coast-drawn:STACK_OF_LOBSTER_TRAPS",
+      "prefabName": "STACK_OF_LOBSTER_TRAPS",
+      "namespace": "authored-coast-drawn",
+      "displayName": "Stack Of Lobster Traps",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-coast-drawn/STACK_OF_LOBSTER_TRAPS.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/coast/assets/drawn-coast/prefabs-authored-coast-drawn.png",
+        "packName": "props-authored-coast-drawn",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 14
+      },
+      "geometry": {
+        "x": 5,
+        "y": 8,
+        "width": 2,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 2
+        }
+      },
+      "collisionGrid": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "electedLicense": "project-owned",
+      "licenseShareAlike": false,
+      "sourceDigest": "1809d68e5422eb7a66f9adbe7e4e215773c868d94aed88a28498c8afbe7c1284"
+    },
+    {
+      "manifestKey": "mt:authored-coast-drawn:STARFISH",
+      "prefabName": "STARFISH",
+      "namespace": "authored-coast-drawn",
+      "displayName": "Starfish",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-coast-drawn/STARFISH.png",
+      "class": "ground-decal",
+      "sourceAtlas": {
+        "path": "themes/coast/assets/drawn-coast/prefabs-authored-coast-drawn.png",
+        "packName": "props-authored-coast-drawn",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 14
+      },
+      "geometry": {
+        "x": 5,
+        "y": 13,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "project-owned",
+      "licenseShareAlike": false,
+      "sourceDigest": "51058ad82ec092550758e2b4a2408d1734b652de12c46d588e7d9836641f7dbd"
+    },
+    {
+      "manifestKey": "mt:authored-coast-drawn:YELLOW_BEACH_TOWEL",
+      "prefabName": "YELLOW_BEACH_TOWEL",
+      "namespace": "authored-coast-drawn",
+      "displayName": "Yellow Beach Towel",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-coast-drawn/YELLOW_BEACH_TOWEL.png",
+      "class": "ground-decal",
+      "sourceAtlas": {
+        "path": "themes/coast/assets/drawn-coast/prefabs-authored-coast-drawn.png",
+        "packName": "props-authored-coast-drawn",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 14
+      },
+      "geometry": {
+        "x": 2,
+        "y": 11,
+        "width": 1,
+        "height": 2,
+        "footprintRows": 0,
+        "overheadRows": 2,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "project-owned",
+      "licenseShareAlike": false,
+      "sourceDigest": "180198bb3222b9308c8d00016f4f8f7b5531ed1953ae6c8c1e8a9ebe1631f388"
+    },
+    {
+      "manifestKey": "mt:authored-coast-drawn:YELLOW_BEACH_UMBRELLA",
+      "prefabName": "YELLOW_BEACH_UMBRELLA",
+      "namespace": "authored-coast-drawn",
+      "displayName": "Yellow Beach Umbrella",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-coast-drawn/YELLOW_BEACH_UMBRELLA.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/coast/assets/drawn-coast/prefabs-authored-coast-drawn.png",
+        "packName": "props-authored-coast-drawn",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 14
+      },
+      "geometry": {
+        "x": 0,
+        "y": 8,
+        "width": 2,
+        "height": 3,
+        "footprintRows": 1,
+        "overheadRows": 2,
+        "footprint": {
+          "x": 0,
+          "width": 2
+        }
+      },
+      "collisionGrid": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "electedLicense": "project-owned",
+      "licenseShareAlike": false,
+      "sourceDigest": "95c9772d5c852e82aba3cc0ae5af9776ca65a7fb09428e72ac0207239c509ddc"
+    },
+    {
+      "manifestKey": "mt:authored-coast-drawn:YELLOW_SURFBOARD",
+      "prefabName": "YELLOW_SURFBOARD",
+      "namespace": "authored-coast-drawn",
+      "displayName": "Yellow Surfboard",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-coast-drawn/YELLOW_SURFBOARD.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/coast/assets/drawn-coast/prefabs-authored-coast-drawn.png",
+        "packName": "props-authored-coast-drawn",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 14
+      },
+      "geometry": {
+        "x": 3,
+        "y": 11,
+        "width": 1,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "project-owned",
+      "licenseShareAlike": false,
+      "sourceDigest": "31d31c76eb4af32779cd89d7e1c2704acd3cb16dd4586ae57c5a386a1ca450a6"
+    },
+    {
+      "manifestKey": "mt:authored-coast-farming:ROWING_BOAT_LEFT",
+      "prefabName": "ROWING_BOAT_LEFT",
+      "namespace": "authored-coast-farming",
+      "displayName": "Rowing Boat Left",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-coast-farming/ROWING_BOAT_LEFT.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/coast/assets/lpc-farming/prefabs-authored-coast-farming.png",
+        "packName": "props-authored-coast-farming",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 2
+      },
+      "geometry": {
+        "x": 0,
+        "y": 0,
+        "width": 4,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 4
+        }
+      },
+      "collisionGrid": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "electedLicense": "CC-BY-SA-3.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "077141f69302be36946d48b421619233b627a3a55ea6d35aa6214b30fc847f2f"
+    },
+    {
+      "manifestKey": "mt:authored-coast-farming:ROWING_BOAT_ON_WATER_LEFT",
+      "prefabName": "ROWING_BOAT_ON_WATER_LEFT",
+      "namespace": "authored-coast-farming",
+      "displayName": "Rowing Boat On Water Left",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-coast-farming/ROWING_BOAT_ON_WATER_LEFT.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/coast/assets/lpc-farming/prefabs-authored-coast-farming.png",
+        "packName": "props-authored-coast-farming",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 2
+      },
+      "geometry": {
+        "x": 4,
+        "y": 0,
+        "width": 4,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 4
+        }
+      },
+      "collisionGrid": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "electedLicense": "CC-BY-SA-3.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "392a7950d36f957c3e2c5ea17bd570e35e35d10beb05619596f23de177e415f7"
+    },
+    {
+      "manifestKey": "mt:authored-coast-farming:ROWING_BOAT_ON_WATER_RIGHT",
+      "prefabName": "ROWING_BOAT_ON_WATER_RIGHT",
+      "namespace": "authored-coast-farming",
+      "displayName": "Rowing Boat On Water Right",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-coast-farming/ROWING_BOAT_ON_WATER_RIGHT.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/coast/assets/lpc-farming/prefabs-authored-coast-farming.png",
+        "packName": "props-authored-coast-farming",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 2
+      },
+      "geometry": {
+        "x": 8,
+        "y": 0,
+        "width": 4,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 4
+        }
+      },
+      "collisionGrid": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "electedLicense": "CC-BY-SA-3.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "3b0b8dcaefbebf727df6560fa462f23916320d5719f8359d57b169e421ad8e6e"
+    },
+    {
+      "manifestKey": "mt:authored-coast-farming:ROWING_BOAT_RIGHT",
+      "prefabName": "ROWING_BOAT_RIGHT",
+      "namespace": "authored-coast-farming",
+      "displayName": "Rowing Boat Right",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-coast-farming/ROWING_BOAT_RIGHT.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/coast/assets/lpc-farming/prefabs-authored-coast-farming.png",
+        "packName": "props-authored-coast-farming",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 2
+      },
+      "geometry": {
+        "x": 12,
+        "y": 0,
+        "width": 4,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 4
+        }
+      },
+      "collisionGrid": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "electedLicense": "CC-BY-SA-3.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "73f07a1818dc45025d9b1c139e366af02219eb3e8ea6a27ea26dce11118f9867"
+    },
+    {
+      "manifestKey": "mt:authored-coast-food:FRESH_ANCHOVY",
+      "prefabName": "FRESH_ANCHOVY",
+      "namespace": "authored-coast-food",
+      "displayName": "Fresh Anchovy",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-coast-food/FRESH_ANCHOVY.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/coast/assets/lpc-food/prefabs-authored-coast-food.png",
+        "packName": "props-authored-coast-food",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 3
+      },
+      "geometry": {
+        "x": 10,
+        "y": 0,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-3.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "7ec0b88cd6b2ab56113c380979e07e0cbdc0766a3e1cc77f0dc9ab8e8fd9a60b"
+    },
+    {
+      "manifestKey": "mt:authored-coast-food:FRESH_CARP",
+      "prefabName": "FRESH_CARP",
+      "namespace": "authored-coast-food",
+      "displayName": "Fresh Carp",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-coast-food/FRESH_CARP.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/coast/assets/lpc-food/prefabs-authored-coast-food.png",
+        "packName": "props-authored-coast-food",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 3
+      },
+      "geometry": {
+        "x": 11,
+        "y": 0,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-3.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "2b9e19037cb0fd497f03c8184dd982c45d85d4f96cddce2f7c77b2a4c9db1f66"
+    },
+    {
+      "manifestKey": "mt:authored-coast-food:FRESH_CATFISH",
+      "prefabName": "FRESH_CATFISH",
+      "namespace": "authored-coast-food",
+      "displayName": "Fresh Catfish",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-coast-food/FRESH_CATFISH.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/coast/assets/lpc-food/prefabs-authored-coast-food.png",
+        "packName": "props-authored-coast-food",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 3
+      },
+      "geometry": {
+        "x": 12,
+        "y": 0,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-3.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "6c2a15ccd06852f03d7a176ad186c67c3b9d9ee83b0994798c4a51c6184219e0"
+    },
+    {
+      "manifestKey": "mt:authored-coast-food:FRESH_COD",
+      "prefabName": "FRESH_COD",
+      "namespace": "authored-coast-food",
+      "displayName": "Fresh Cod",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-coast-food/FRESH_COD.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/coast/assets/lpc-food/prefabs-authored-coast-food.png",
+        "packName": "props-authored-coast-food",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 3
+      },
+      "geometry": {
+        "x": 13,
+        "y": 0,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-3.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "11e8c53fdf5e44a865aae3e6e135759dc2a3ba6b43b73144a8acbcdf8a9587c1"
+    },
+    {
+      "manifestKey": "mt:authored-coast-food:FRESH_FLOUNDER",
+      "prefabName": "FRESH_FLOUNDER",
+      "namespace": "authored-coast-food",
+      "displayName": "Fresh Flounder",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-coast-food/FRESH_FLOUNDER.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/coast/assets/lpc-food/prefabs-authored-coast-food.png",
+        "packName": "props-authored-coast-food",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 3
+      },
+      "geometry": {
+        "x": 14,
+        "y": 0,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-3.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "1675933229f0ffe07b2292d496f918507f9476473c7a9125d6e16257237bea9e"
+    },
+    {
+      "manifestKey": "mt:authored-coast-food:FRESH_HADDOCK",
+      "prefabName": "FRESH_HADDOCK",
+      "namespace": "authored-coast-food",
+      "displayName": "Fresh Haddock",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-coast-food/FRESH_HADDOCK.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/coast/assets/lpc-food/prefabs-authored-coast-food.png",
+        "packName": "props-authored-coast-food",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 3
+      },
+      "geometry": {
+        "x": 15,
+        "y": 0,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-3.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "a73434ba4a058594fc92ce5b0173af7f29e6858a7d95773a03a1cf8d2531b724"
+    },
+    {
+      "manifestKey": "mt:authored-coast-food:FRESH_MUSSELS",
+      "prefabName": "FRESH_MUSSELS",
+      "namespace": "authored-coast-food",
+      "displayName": "Fresh Mussels",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-coast-food/FRESH_MUSSELS.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/coast/assets/lpc-food/prefabs-authored-coast-food.png",
+        "packName": "props-authored-coast-food",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 3
+      },
+      "geometry": {
+        "x": 0,
+        "y": 1,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-3.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "806d56d855be417f0a598f70574df7e9c57ff8b30cf7b8b369116306340e654a"
+    },
+    {
+      "manifestKey": "mt:authored-coast-food:FRESH_OYSTERS",
+      "prefabName": "FRESH_OYSTERS",
+      "namespace": "authored-coast-food",
+      "displayName": "Fresh Oysters",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-coast-food/FRESH_OYSTERS.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/coast/assets/lpc-food/prefabs-authored-coast-food.png",
+        "packName": "props-authored-coast-food",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 3
+      },
+      "geometry": {
+        "x": 1,
+        "y": 1,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-3.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "2bca9b77534e17bffe190df1ea0cb1047aee30c8077032cfb8c73d1933d0b729"
+    },
+    {
+      "manifestKey": "mt:authored-coast-food:FRESH_PERCH",
+      "prefabName": "FRESH_PERCH",
+      "namespace": "authored-coast-food",
+      "displayName": "Fresh Perch",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-coast-food/FRESH_PERCH.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/coast/assets/lpc-food/prefabs-authored-coast-food.png",
+        "packName": "props-authored-coast-food",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 3
+      },
+      "geometry": {
+        "x": 2,
+        "y": 1,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-3.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "91500ecf14fb55a4ac0e6bc4c98856982f59368376efaed0734d6c6f3633eb7e"
+    },
+    {
+      "manifestKey": "mt:authored-coast-food:FRESH_SALMON",
+      "prefabName": "FRESH_SALMON",
+      "namespace": "authored-coast-food",
+      "displayName": "Fresh Salmon",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-coast-food/FRESH_SALMON.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/coast/assets/lpc-food/prefabs-authored-coast-food.png",
+        "packName": "props-authored-coast-food",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 3
+      },
+      "geometry": {
+        "x": 3,
+        "y": 1,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-3.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "9e61d870418de9919ddd75739c4df7add1dcf8041b85e00732ed4cd491a9f0cf"
+    },
+    {
+      "manifestKey": "mt:authored-coast-food:FRESH_SCALLOPS",
+      "prefabName": "FRESH_SCALLOPS",
+      "namespace": "authored-coast-food",
+      "displayName": "Fresh Scallops",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-coast-food/FRESH_SCALLOPS.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/coast/assets/lpc-food/prefabs-authored-coast-food.png",
+        "packName": "props-authored-coast-food",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 3
+      },
+      "geometry": {
+        "x": 4,
+        "y": 1,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-3.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "f7344e363395d2453e8a86d5e9ff97fc82fd845ce065db7527650c39a2497144"
+    },
+    {
+      "manifestKey": "mt:authored-coast-food:FRESH_SQUID",
+      "prefabName": "FRESH_SQUID",
+      "namespace": "authored-coast-food",
+      "displayName": "Fresh Squid",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-coast-food/FRESH_SQUID.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/coast/assets/lpc-food/prefabs-authored-coast-food.png",
+        "packName": "props-authored-coast-food",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 3
+      },
+      "geometry": {
+        "x": 5,
+        "y": 1,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-3.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "4b44eb5c682c38eef47ad1a6fb32c49791dcfeaac9f690a87529cd4ad3f6a869"
+    },
+    {
+      "manifestKey": "mt:authored-coast-food:FRESH_TILAPIA",
+      "prefabName": "FRESH_TILAPIA",
+      "namespace": "authored-coast-food",
+      "displayName": "Fresh Tilapia",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-coast-food/FRESH_TILAPIA.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/coast/assets/lpc-food/prefabs-authored-coast-food.png",
+        "packName": "props-authored-coast-food",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 3
+      },
+      "geometry": {
+        "x": 6,
+        "y": 1,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-3.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "d3e5ec945634da73f10c54847ac7a2f877151d976eb61e4165b4975d700f5542"
+    },
+    {
+      "manifestKey": "mt:authored-coast-food:FRESH_TROUT",
+      "prefabName": "FRESH_TROUT",
+      "namespace": "authored-coast-food",
+      "displayName": "Fresh Trout",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-coast-food/FRESH_TROUT.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/coast/assets/lpc-food/prefabs-authored-coast-food.png",
+        "packName": "props-authored-coast-food",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 3
+      },
+      "geometry": {
+        "x": 7,
+        "y": 1,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-3.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "a3285d3f3097b2b28412ed10fdb3285d87ac9de583315738ce3123b219d66104"
+    },
+    {
+      "manifestKey": "mt:authored-coast-food:FRESH_WALLEYE",
+      "prefabName": "FRESH_WALLEYE",
+      "namespace": "authored-coast-food",
+      "displayName": "Fresh Walleye",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-coast-food/FRESH_WALLEYE.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/coast/assets/lpc-food/prefabs-authored-coast-food.png",
+        "packName": "props-authored-coast-food",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 3
+      },
+      "geometry": {
+        "x": 8,
+        "y": 1,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-3.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "1d5cda230dea275acac7c9622a9d130848213670f8ef658bbeed15ba474f1f01"
+    },
+    {
+      "manifestKey": "mt:authored-coast-food:LARGE_GROUPER",
+      "prefabName": "LARGE_GROUPER",
+      "namespace": "authored-coast-food",
+      "displayName": "Large Grouper",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-coast-food/LARGE_GROUPER.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/coast/assets/lpc-food/prefabs-authored-coast-food.png",
+        "packName": "props-authored-coast-food",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 3
+      },
+      "geometry": {
+        "x": 0,
+        "y": 0,
+        "width": 2,
+        "height": 1,
+        "footprintRows": 1,
+        "overheadRows": 0,
+        "footprint": {
+          "x": 0,
+          "width": 2
+        }
+      },
+      "collisionGrid": [
+        [
+          1,
+          1
+        ]
+      ],
+      "electedLicense": "CC-BY-SA-3.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "2444dc710d80afdd124a68a4db55d3a5884cf2b672838f9bbb94c5918bdc5ca5"
+    },
+    {
+      "manifestKey": "mt:authored-coast-food:LARGE_HALIBUT",
+      "prefabName": "LARGE_HALIBUT",
+      "namespace": "authored-coast-food",
+      "displayName": "Large Halibut",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-coast-food/LARGE_HALIBUT.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/coast/assets/lpc-food/prefabs-authored-coast-food.png",
+        "packName": "props-authored-coast-food",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 3
+      },
+      "geometry": {
+        "x": 2,
+        "y": 0,
+        "width": 2,
+        "height": 1,
+        "footprintRows": 1,
+        "overheadRows": 0,
+        "footprint": {
+          "x": 0,
+          "width": 2
+        }
+      },
+      "collisionGrid": [
+        [
+          1,
+          1
+        ]
+      ],
+      "electedLicense": "CC-BY-SA-3.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "2383039e3c719b05c7e836d48f4b5bd904792e4c0a0f5bc39dc1732215454efc"
+    },
+    {
+      "manifestKey": "mt:authored-coast-food:LARGE_PIKE",
+      "prefabName": "LARGE_PIKE",
+      "namespace": "authored-coast-food",
+      "displayName": "Large Pike",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-coast-food/LARGE_PIKE.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/coast/assets/lpc-food/prefabs-authored-coast-food.png",
+        "packName": "props-authored-coast-food",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 3
+      },
+      "geometry": {
+        "x": 4,
+        "y": 0,
+        "width": 2,
+        "height": 1,
+        "footprintRows": 1,
+        "overheadRows": 0,
+        "footprint": {
+          "x": 0,
+          "width": 2
+        }
+      },
+      "collisionGrid": [
+        [
+          1,
+          1
+        ]
+      ],
+      "electedLicense": "CC-BY-SA-3.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "dfd24f6cb377f69951d836898c1d155588b7812b67df338505b6c665589c7405"
+    },
+    {
+      "manifestKey": "mt:authored-coast-food:LARGE_SWORDFISH",
+      "prefabName": "LARGE_SWORDFISH",
+      "namespace": "authored-coast-food",
+      "displayName": "Large Swordfish",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-coast-food/LARGE_SWORDFISH.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/coast/assets/lpc-food/prefabs-authored-coast-food.png",
+        "packName": "props-authored-coast-food",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 3
+      },
+      "geometry": {
+        "x": 6,
+        "y": 0,
+        "width": 2,
+        "height": 1,
+        "footprintRows": 1,
+        "overheadRows": 0,
+        "footprint": {
+          "x": 0,
+          "width": 2
+        }
+      },
+      "collisionGrid": [
+        [
+          1,
+          1
+        ]
+      ],
+      "electedLicense": "CC-BY-SA-3.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "170febd7c852c5b078923a9061a4bf188d0c9ab906dde33f969492b9ded73dc5"
+    },
+    {
+      "manifestKey": "mt:authored-coast-food:LARGE_TUNA",
+      "prefabName": "LARGE_TUNA",
+      "namespace": "authored-coast-food",
+      "displayName": "Large Tuna",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-coast-food/LARGE_TUNA.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/coast/assets/lpc-food/prefabs-authored-coast-food.png",
+        "packName": "props-authored-coast-food",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 3
+      },
+      "geometry": {
+        "x": 8,
+        "y": 0,
+        "width": 2,
+        "height": 1,
+        "footprintRows": 1,
+        "overheadRows": 0,
+        "footprint": {
+          "x": 0,
+          "width": 2
+        }
+      },
+      "collisionGrid": [
+        [
+          1,
+          1
+        ]
+      ],
+      "electedLicense": "CC-BY-SA-3.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "0fb07652f33c1ad5af36cd15c73843b1becc80d342e8c8cdfef352118030d556"
+    },
+    {
+      "manifestKey": "mt:authored-coast-food:PILE_OF_ANCHOVY",
+      "prefabName": "PILE_OF_ANCHOVY",
+      "namespace": "authored-coast-food",
+      "displayName": "Pile Of Anchovy",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-coast-food/PILE_OF_ANCHOVY.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/coast/assets/lpc-food/prefabs-authored-coast-food.png",
+        "packName": "props-authored-coast-food",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 3
+      },
+      "geometry": {
+        "x": 9,
+        "y": 1,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-3.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "d6d0735ca0d718dfa19e6a29fe84645cf5c74e8010b1e61c4454882ed147a71e"
+    },
+    {
+      "manifestKey": "mt:authored-coast-food:PILE_OF_BASS",
+      "prefabName": "PILE_OF_BASS",
+      "namespace": "authored-coast-food",
+      "displayName": "Pile Of Bass",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-coast-food/PILE_OF_BASS.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/coast/assets/lpc-food/prefabs-authored-coast-food.png",
+        "packName": "props-authored-coast-food",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 3
+      },
+      "geometry": {
+        "x": 10,
+        "y": 1,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-3.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "03b5358d8b138854066c125d1473e9faac74df73774c534b41cef9d98974d113"
+    },
+    {
+      "manifestKey": "mt:authored-coast-food:PILE_OF_CARP",
+      "prefabName": "PILE_OF_CARP",
+      "namespace": "authored-coast-food",
+      "displayName": "Pile Of Carp",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-coast-food/PILE_OF_CARP.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/coast/assets/lpc-food/prefabs-authored-coast-food.png",
+        "packName": "props-authored-coast-food",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 3
+      },
+      "geometry": {
+        "x": 11,
+        "y": 1,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-3.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "0540cd3aba1281deba4a2810852e238b48d8783adc9c52b1e3a0011c7fbdd285"
+    },
+    {
+      "manifestKey": "mt:authored-coast-food:PILE_OF_CATFISH",
+      "prefabName": "PILE_OF_CATFISH",
+      "namespace": "authored-coast-food",
+      "displayName": "Pile Of Catfish",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-coast-food/PILE_OF_CATFISH.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/coast/assets/lpc-food/prefabs-authored-coast-food.png",
+        "packName": "props-authored-coast-food",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 3
+      },
+      "geometry": {
+        "x": 12,
+        "y": 1,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-3.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "f1f06ae08ad54060af16cf10eb625e5a9511882836fe98660df0c23e706b8c1a"
+    },
+    {
+      "manifestKey": "mt:authored-coast-food:PILE_OF_COD",
+      "prefabName": "PILE_OF_COD",
+      "namespace": "authored-coast-food",
+      "displayName": "Pile Of Cod",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-coast-food/PILE_OF_COD.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/coast/assets/lpc-food/prefabs-authored-coast-food.png",
+        "packName": "props-authored-coast-food",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 3
+      },
+      "geometry": {
+        "x": 13,
+        "y": 1,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-3.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "732c40b1299308e4818b6328625a91439365e885ec03e85cb75c2df639c4c6d2"
+    },
+    {
+      "manifestKey": "mt:authored-coast-food:PILE_OF_CRABS",
+      "prefabName": "PILE_OF_CRABS",
+      "namespace": "authored-coast-food",
+      "displayName": "Pile Of Crabs",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-coast-food/PILE_OF_CRABS.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/coast/assets/lpc-food/prefabs-authored-coast-food.png",
+        "packName": "props-authored-coast-food",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 3
+      },
+      "geometry": {
+        "x": 14,
+        "y": 1,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-3.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "950f3f77f552486b4a196f5eccfd7833d83cb680d8cc2bdbec20f0b98ae601fa"
+    },
+    {
+      "manifestKey": "mt:authored-coast-food:PILE_OF_FLOUNDER",
+      "prefabName": "PILE_OF_FLOUNDER",
+      "namespace": "authored-coast-food",
+      "displayName": "Pile Of Flounder",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-coast-food/PILE_OF_FLOUNDER.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/coast/assets/lpc-food/prefabs-authored-coast-food.png",
+        "packName": "props-authored-coast-food",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 3
+      },
+      "geometry": {
+        "x": 15,
+        "y": 1,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-3.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "6ba4ac5f1a37aac5257aea1e28e679d3502ffef13100ae3efb6f5502c959b5fa"
+    },
+    {
+      "manifestKey": "mt:authored-coast-food:PILE_OF_HADDOCK",
+      "prefabName": "PILE_OF_HADDOCK",
+      "namespace": "authored-coast-food",
+      "displayName": "Pile Of Haddock",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-coast-food/PILE_OF_HADDOCK.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/coast/assets/lpc-food/prefabs-authored-coast-food.png",
+        "packName": "props-authored-coast-food",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 3
+      },
+      "geometry": {
+        "x": 0,
+        "y": 2,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-3.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "1d302bd20a4d8558525831daf89fcc935fd23ae2e363c0434720dd6e78c5371d"
+    },
+    {
+      "manifestKey": "mt:authored-coast-food:PILE_OF_LOBSTER",
+      "prefabName": "PILE_OF_LOBSTER",
+      "namespace": "authored-coast-food",
+      "displayName": "Pile Of Lobster",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-coast-food/PILE_OF_LOBSTER.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/coast/assets/lpc-food/prefabs-authored-coast-food.png",
+        "packName": "props-authored-coast-food",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 3
+      },
+      "geometry": {
+        "x": 1,
+        "y": 2,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-3.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "9e85c586fd333f0c3030937795dfc8d65abc255638381c49ad369cf36e523186"
+    },
+    {
+      "manifestKey": "mt:authored-coast-food:PILE_OF_MUSSELS",
+      "prefabName": "PILE_OF_MUSSELS",
+      "namespace": "authored-coast-food",
+      "displayName": "Pile Of Mussels",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-coast-food/PILE_OF_MUSSELS.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/coast/assets/lpc-food/prefabs-authored-coast-food.png",
+        "packName": "props-authored-coast-food",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 3
+      },
+      "geometry": {
+        "x": 2,
+        "y": 2,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-3.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "0337a43802aedba9ecbd802113292948e0c0955860133016481996b6781cea65"
+    },
+    {
+      "manifestKey": "mt:authored-coast-food:PILE_OF_OYSTERS",
+      "prefabName": "PILE_OF_OYSTERS",
+      "namespace": "authored-coast-food",
+      "displayName": "Pile Of Oysters",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-coast-food/PILE_OF_OYSTERS.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/coast/assets/lpc-food/prefabs-authored-coast-food.png",
+        "packName": "props-authored-coast-food",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 3
+      },
+      "geometry": {
+        "x": 3,
+        "y": 2,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-3.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "21e77650e5d758be89524a1a50720ef4c2cb8bf1643a22da985684c12dc2bff9"
+    },
+    {
+      "manifestKey": "mt:authored-coast-food:PILE_OF_PERCH",
+      "prefabName": "PILE_OF_PERCH",
+      "namespace": "authored-coast-food",
+      "displayName": "Pile Of Perch",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-coast-food/PILE_OF_PERCH.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/coast/assets/lpc-food/prefabs-authored-coast-food.png",
+        "packName": "props-authored-coast-food",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 3
+      },
+      "geometry": {
+        "x": 4,
+        "y": 2,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-3.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "14363ba408954975da4cc63ba272d6071857f333e658c71fb1b78b26515c3068"
+    },
+    {
+      "manifestKey": "mt:authored-coast-food:PILE_OF_SALMON",
+      "prefabName": "PILE_OF_SALMON",
+      "namespace": "authored-coast-food",
+      "displayName": "Pile Of Salmon",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-coast-food/PILE_OF_SALMON.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/coast/assets/lpc-food/prefabs-authored-coast-food.png",
+        "packName": "props-authored-coast-food",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 3
+      },
+      "geometry": {
+        "x": 5,
+        "y": 2,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-3.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "dbc63c9423648a0676ce098b527e0b328c91903c3af1489c475161c2f2c4d838"
+    },
+    {
+      "manifestKey": "mt:authored-coast-food:PILE_OF_SCALLOPS",
+      "prefabName": "PILE_OF_SCALLOPS",
+      "namespace": "authored-coast-food",
+      "displayName": "Pile Of Scallops",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-coast-food/PILE_OF_SCALLOPS.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/coast/assets/lpc-food/prefabs-authored-coast-food.png",
+        "packName": "props-authored-coast-food",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 3
+      },
+      "geometry": {
+        "x": 6,
+        "y": 2,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-3.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "b0fabcab1f80f99b6ce9a2e56d455c0cfff4212848b02fb2b6110bef1c3843b1"
+    },
+    {
+      "manifestKey": "mt:authored-coast-food:PILE_OF_SQUID",
+      "prefabName": "PILE_OF_SQUID",
+      "namespace": "authored-coast-food",
+      "displayName": "Pile Of Squid",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-coast-food/PILE_OF_SQUID.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/coast/assets/lpc-food/prefabs-authored-coast-food.png",
+        "packName": "props-authored-coast-food",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 3
+      },
+      "geometry": {
+        "x": 7,
+        "y": 2,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-3.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "18e9eea905bd67a75671f1e6d9e3874bb07f6c3266a2d03a98a1a7a93b1c3072"
+    },
+    {
+      "manifestKey": "mt:authored-coast-food:PILE_OF_TILAPIA",
+      "prefabName": "PILE_OF_TILAPIA",
+      "namespace": "authored-coast-food",
+      "displayName": "Pile Of Tilapia",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-coast-food/PILE_OF_TILAPIA.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/coast/assets/lpc-food/prefabs-authored-coast-food.png",
+        "packName": "props-authored-coast-food",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 3
+      },
+      "geometry": {
+        "x": 8,
+        "y": 2,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-3.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "5d1063a0a11c33fd818f7fec302db22907c1632361695330b210abe1ef2941cc"
+    },
+    {
+      "manifestKey": "mt:authored-coast-food:PILE_OF_TROUT",
+      "prefabName": "PILE_OF_TROUT",
+      "namespace": "authored-coast-food",
+      "displayName": "Pile Of Trout",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-coast-food/PILE_OF_TROUT.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/coast/assets/lpc-food/prefabs-authored-coast-food.png",
+        "packName": "props-authored-coast-food",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 3
+      },
+      "geometry": {
+        "x": 9,
+        "y": 2,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-3.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "560bf0a85419c2657aaadfd86394499c820e87582e8e1dc3bfea3c80cc3960fa"
+    },
+    {
+      "manifestKey": "mt:authored-coast-food:PILE_OF_WALLEYE",
+      "prefabName": "PILE_OF_WALLEYE",
+      "namespace": "authored-coast-food",
+      "displayName": "Pile Of Walleye",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-coast-food/PILE_OF_WALLEYE.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/coast/assets/lpc-food/prefabs-authored-coast-food.png",
+        "packName": "props-authored-coast-food",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 3
+      },
+      "geometry": {
+        "x": 10,
+        "y": 2,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-3.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "c0643092c5eb4a4dfe464bb0a5cd4dce49c89ae9e79a7106be9c301671bf1ec1"
+    },
+    {
+      "manifestKey": "mt:authored-coast-fruit-trees:BANANA_PLANT",
+      "prefabName": "BANANA_PLANT",
+      "namespace": "authored-coast-fruit-trees",
+      "displayName": "Banana Plant",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-coast-fruit-trees/BANANA_PLANT.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/coast/assets/lpc-fruit-trees/prefabs-authored-coast-fruit-trees.png",
+        "packName": "props-authored-coast-fruit-trees",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 4
+      },
+      "geometry": {
+        "x": 0,
+        "y": 0,
+        "width": 3,
+        "height": 4,
+        "footprintRows": 1,
+        "overheadRows": 3,
+        "footprint": {
+          "x": 1,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ]
+      ],
+      "electedLicense": "CC-BY-SA-3.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "bf7ffe4d508665d88dc2727eb4ecae05092a389a2d14dee547fde28d75d599a4"
+    },
+    {
+      "manifestKey": "mt:authored-coast-fruit-trees:COCONUT_PALM",
+      "prefabName": "COCONUT_PALM",
+      "namespace": "authored-coast-fruit-trees",
+      "displayName": "Coconut Palm",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-coast-fruit-trees/COCONUT_PALM.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/coast/assets/lpc-fruit-trees/prefabs-authored-coast-fruit-trees.png",
+        "packName": "props-authored-coast-fruit-trees",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 4
+      },
+      "geometry": {
+        "x": 3,
+        "y": 0,
+        "width": 3,
+        "height": 4,
+        "footprintRows": 1,
+        "overheadRows": 3,
+        "footprint": {
+          "x": 1,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ]
+      ],
+      "electedLicense": "CC-BY-SA-3.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "f9070f207d2c80516bf744d48b3b8211edeeee88b12958328f12a655ce782d6d"
+    },
+    {
+      "manifestKey": "mt:authored-coast-fruit-trees:SMALL_BANANA_PLANT",
+      "prefabName": "SMALL_BANANA_PLANT",
+      "namespace": "authored-coast-fruit-trees",
+      "displayName": "Small Banana Plant",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-coast-fruit-trees/SMALL_BANANA_PLANT.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/coast/assets/lpc-fruit-trees/prefabs-authored-coast-fruit-trees.png",
+        "packName": "props-authored-coast-fruit-trees",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 4
+      },
+      "geometry": {
+        "x": 6,
+        "y": 0,
+        "width": 3,
+        "height": 3,
+        "footprintRows": 1,
+        "overheadRows": 2,
+        "footprint": {
+          "x": 1,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ]
+      ],
+      "electedLicense": "CC-BY-SA-3.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "258a3cc942bd9329da2b1b1a8593023210de9a4659ac45054341e7e151518065"
+    },
+    {
+      "manifestKey": "mt:authored-coast-fruit-trees:SMALL_COCONUT_PALM",
+      "prefabName": "SMALL_COCONUT_PALM",
+      "namespace": "authored-coast-fruit-trees",
+      "displayName": "Small Coconut Palm",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-coast-fruit-trees/SMALL_COCONUT_PALM.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/coast/assets/lpc-fruit-trees/prefabs-authored-coast-fruit-trees.png",
+        "packName": "props-authored-coast-fruit-trees",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 4
+      },
+      "geometry": {
+        "x": 9,
+        "y": 0,
+        "width": 3,
+        "height": 3,
+        "footprintRows": 1,
+        "overheadRows": 2,
+        "footprint": {
+          "x": 1,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ]
+      ],
+      "electedLicense": "CC-BY-SA-3.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "d766421941ee655354040eb248414d346f64ad07c93d675ab6b6bb2b6d35575f"
+    }
+  ]
+}

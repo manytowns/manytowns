@@ -1,0 +1,903 @@
+{
+  "schemaVersion": "game-prop-sheets@1",
+  "sheets": [
+    {
+      "image": "lpc-revised-shops/prefabs-authored-shops-bright.png",
+      "packName": "props-authored-shops-bright",
+      "retone": "lut",
+      "copyright": "LPC Revised - Eliza Wyatt, Lanea Zimmerman et al. (OGA-BY-3.0; CREDITS.txt ships)",
+      "columns": 16,
+      "rows": 3,
+      "prefabs": {
+        "BLACK_DRESS_FORM": {
+          "x": 0,
+          "y": 2,
+          "w": 1,
+          "h": 1,
+          "footprintRows": 1,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_SHOPS_BRIGHT_R02C00_011",
+            "sourceSha256": "af43d05746b357d852bb02e56643f65fa03ab6b233d079908bb030537549f223",
+            "candidateSha256": "336e77fdd713060544283d22466b31535e02263aeeae3265522f765202a91110",
+            "selectionSha256": "25c0e617a5143e8ccb23d1cd5c626a90970556b4415733fdc3a96332963e60de"
+          }
+        },
+        "BLACK_SUIT_FORM": {
+          "x": 1,
+          "y": 2,
+          "w": 1,
+          "h": 1,
+          "footprintRows": 1,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_SHOPS_BRIGHT_R02C07_018",
+            "sourceSha256": "af43d05746b357d852bb02e56643f65fa03ab6b233d079908bb030537549f223",
+            "candidateSha256": "09e7d4adcb0a400715882234e59f2f9687c42d57f00dd64ce198b0986004632b",
+            "selectionSha256": "1a2c0c1cb31078394fbcd2f9f0016e7e52ead79beb94aef0218cefbf65cbef7f"
+          }
+        },
+        "BLUE_FABRIC_RACK": {
+          "x": 0,
+          "y": 0,
+          "w": 2,
+          "h": 2,
+          "footprintRows": 1,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_SHOPS_BRIGHT_R00C02_003",
+            "sourceSha256": "af43d05746b357d852bb02e56643f65fa03ab6b233d079908bb030537549f223",
+            "candidateSha256": "8cd6e118adb9e0f18b661ca93116c0da7a4ad2f175a4376dfc5180582324fe7e",
+            "selectionSha256": "0668254a1655382dc1888f79c52d004f936696b90e046f9adbbcddf2b5bcb1a2"
+          }
+        },
+        "BLUE_VENDING_MACHINE": {
+          "x": 12,
+          "y": 0,
+          "w": 1,
+          "h": 2,
+          "footprintRows": 1,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_SHOPS_BRIGHT_R00C10_007",
+            "sourceSha256": "af43d05746b357d852bb02e56643f65fa03ab6b233d079908bb030537549f223",
+            "candidateSha256": "bdfdd50ae3c2632335f5cafcbe9cf985d2f35e789a89546bb2fbadd7c09b7b5f",
+            "selectionSha256": "3718658ba97907cd33c542ab57965c99c3f28324912f5022057e40146cc6c24a"
+          }
+        },
+        "BRIGHT_FABRIC_ROLLS": {
+          "x": 2,
+          "y": 2,
+          "w": 1,
+          "h": 1,
+          "footprintRows": 1,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_SHOPS_BRIGHT_R02C02_013",
+            "sourceSha256": "af43d05746b357d852bb02e56643f65fa03ab6b233d079908bb030537549f223",
+            "candidateSha256": "81adb01d8b1d5bf2fd8c817867ca0d775fa92bf4ce718d95b01591042fcd7a6d",
+            "selectionSha256": "ef89cb9df6cbf152d6143c66e638e3528b0860e7c8b32b73dc914e90d20678ec"
+          }
+        },
+        "BROWN_VENDING_MACHINE": {
+          "x": 13,
+          "y": 0,
+          "w": 1,
+          "h": 2,
+          "footprintRows": 1,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_SHOPS_BRIGHT_R00C11_008",
+            "sourceSha256": "af43d05746b357d852bb02e56643f65fa03ab6b233d079908bb030537549f223",
+            "candidateSha256": "99d1f8541079c633333388b07ba980cc18060578745094919fba3962638fee31",
+            "selectionSha256": "8a3a69cbfbaa1ca68206d666f75757d975f33a751d2ddaeaad4314f9062bbfee"
+          }
+        },
+        "CREAM_DRESS_FORM": {
+          "x": 3,
+          "y": 2,
+          "w": 1,
+          "h": 1,
+          "footprintRows": 1,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_SHOPS_BRIGHT_R02C01_012",
+            "sourceSha256": "af43d05746b357d852bb02e56643f65fa03ab6b233d079908bb030537549f223",
+            "candidateSha256": "e7175161a247146a831abc88c3f7a4cdab49f1c43704db235cfb4a33f8dca225",
+            "selectionSha256": "ed2c11755c4d4a30a0fabbce9c8028bb1cb0451bdecd796744f72c2d53197d7d"
+          }
+        },
+        "CREAM_SUIT_FORM": {
+          "x": 4,
+          "y": 2,
+          "w": 1,
+          "h": 1,
+          "footprintRows": 1,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_SHOPS_BRIGHT_R02C08_019",
+            "sourceSha256": "af43d05746b357d852bb02e56643f65fa03ab6b233d079908bb030537549f223",
+            "candidateSha256": "8494f9556949219fa6b598c070da133264cc2e317a0028585075828742845178",
+            "selectionSha256": "205dbda6890fdfbdb5f960e516421399fc2847ec133bdd9face48283179b694f"
+          }
+        },
+        "DARK_FABRIC_ROLLS": {
+          "x": 5,
+          "y": 2,
+          "w": 1,
+          "h": 1,
+          "footprintRows": 1,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_SHOPS_BRIGHT_R02C03_014",
+            "sourceSha256": "af43d05746b357d852bb02e56643f65fa03ab6b233d079908bb030537549f223",
+            "candidateSha256": "93217e7fbb5a4ae3f1c651a792a7e23c759d40a9e87a8f4dd3ffbd31b2a905be",
+            "selectionSha256": "9fc30049813d66e7c0ed4730fda3a377a8d94afef999fc79866ee4688c80526b"
+          }
+        },
+        "GREEN_FABRIC_RACK": {
+          "x": 2,
+          "y": 0,
+          "w": 2,
+          "h": 2,
+          "footprintRows": 1,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_SHOPS_BRIGHT_R00C04_004",
+            "sourceSha256": "af43d05746b357d852bb02e56643f65fa03ab6b233d079908bb030537549f223",
+            "candidateSha256": "cac821f897966462a73af841bac9dc0e37ce8ae60246c0d42977a638be5ad378",
+            "selectionSha256": "6d2401754971b6cda5f2be3945aa14649c38a56d7e2f8dd7eb5b3b5887e5a898"
+          }
+        },
+        "ORANGE_FABRIC_RACK": {
+          "x": 4,
+          "y": 0,
+          "w": 2,
+          "h": 2,
+          "footprintRows": 1,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_SHOPS_BRIGHT_R00C06_005",
+            "sourceSha256": "af43d05746b357d852bb02e56643f65fa03ab6b233d079908bb030537549f223",
+            "candidateSha256": "733fb409cd6ffc561d792f7f5d1bab5d9182b94a1950d951b5aa97c11dc06770",
+            "selectionSha256": "6f319b3f24c77692192683b516a82d494c269ef6fa92490e1369a855ddc8ad2c"
+          }
+        },
+        "ROUND_FABRIC_BASKET": {
+          "x": 14,
+          "y": 0,
+          "w": 1,
+          "h": 2,
+          "footprintRows": 1,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_SHOPS_BRIGHT_R00C00_001",
+            "sourceSha256": "af43d05746b357d852bb02e56643f65fa03ab6b233d079908bb030537549f223",
+            "candidateSha256": "48f4f79ce4595daa3af67bb1a4cb1f5dba8a9fcd73c00ab4e49071b486fe3277",
+            "selectionSha256": "6e596f4fe108c77e01074f128f76037e9911bd5e636fc27b7d77e5c88a018659"
+          }
+        },
+        "SEWING_BASKET": {
+          "x": 6,
+          "y": 2,
+          "w": 1,
+          "h": 1,
+          "footprintRows": 0,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_SHOPS_BRIGHT_R02C04_015",
+            "sourceSha256": "af43d05746b357d852bb02e56643f65fa03ab6b233d079908bb030537549f223",
+            "candidateSha256": "c8df5d48b033031aa2652b9705be5798d6be43d106996eb339835dcbe2cb8a6a",
+            "selectionSha256": "e858621d9ac3b0e35d0df7e21079c07372b602ae441c2191c6ec522c42b3d4c4"
+          }
+        },
+        "SHOPPING_CART_E": {
+          "x": 7,
+          "y": 2,
+          "w": 1,
+          "h": 1,
+          "footprintRows": 1,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_SHOPS_BRIGHT_R02C05_016",
+            "sourceSha256": "af43d05746b357d852bb02e56643f65fa03ab6b233d079908bb030537549f223",
+            "candidateSha256": "f113d048a6bd65551745e7017ca9673c471403bb34161904073b46c0abd78d4d",
+            "selectionSha256": "247fd2dc41543eaf71a11c2a5ed8f0db1f66dc3f6dc76f28803bba682cd984fe"
+          }
+        },
+        "SHOPPING_CART_W": {
+          "x": 8,
+          "y": 2,
+          "w": 1,
+          "h": 1,
+          "footprintRows": 1,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_SHOPS_BRIGHT_R02C06_017",
+            "sourceSha256": "af43d05746b357d852bb02e56643f65fa03ab6b233d079908bb030537549f223",
+            "candidateSha256": "cb427fe26c14c13c4bf9a4ea82f4501271210f5c48418e3a41d620730e5a4a7c",
+            "selectionSha256": "69a7fb684ea583a8a7e5c6ed24b2110dcbcf5a208afa4cb0ef0102c69dd73f11"
+          }
+        },
+        "SQUARE_FABRIC_BASKET": {
+          "x": 15,
+          "y": 0,
+          "w": 1,
+          "h": 2,
+          "footprintRows": 1,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_SHOPS_BRIGHT_R00C01_002",
+            "sourceSha256": "af43d05746b357d852bb02e56643f65fa03ab6b233d079908bb030537549f223",
+            "candidateSha256": "795f619a605c4cc943b3a6b29c44502dca445a9dc57593904815b43b1319656c",
+            "selectionSha256": "9ff1326ec81942d5d1ca293485c401385ab795bd25a14a71a6c2120483620be1"
+          }
+        },
+        "THREAD_RACK": {
+          "x": 9,
+          "y": 2,
+          "w": 1,
+          "h": 1,
+          "footprintRows": 0,
+          "class": "wall-mount",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "wall"
+          ],
+          "placementAnchors": [
+            "structure"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_SHOPS_BRIGHT_R02C09_020",
+            "sourceSha256": "af43d05746b357d852bb02e56643f65fa03ab6b233d079908bb030537549f223",
+            "candidateSha256": "0fa590e13be606400caaa5cc5dce0bd2dff21eae8da8218e724194cec2cb23f1",
+            "selectionSha256": "2b94c3b5db2dfc116df7510ae8dfd422f509dfe090cb2a6433812cfd8bd383a6"
+          }
+        },
+        "WIDE_BLUE_VENDING_MACHINE": {
+          "x": 6,
+          "y": 0,
+          "w": 2,
+          "h": 2,
+          "footprintRows": 1,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_SHOPS_BRIGHT_R00C12_009",
+            "sourceSha256": "af43d05746b357d852bb02e56643f65fa03ab6b233d079908bb030537549f223",
+            "candidateSha256": "a6011b1e1b34bb4bede138f29954a5bf5ea4e028be8ad862f1a3aacb882950da",
+            "selectionSha256": "b082a2cfcd037051441ef07c02e315d82d7d3c5a4936398b06a8dede8c365aaf"
+          }
+        },
+        "WIDE_BROWN_VENDING_MACHINE": {
+          "x": 8,
+          "y": 0,
+          "w": 2,
+          "h": 2,
+          "footprintRows": 1,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_SHOPS_BRIGHT_R00C14_010",
+            "sourceSha256": "af43d05746b357d852bb02e56643f65fa03ab6b233d079908bb030537549f223",
+            "candidateSha256": "44ac196fe513c5504bb9921d74c7e587eca41391d23c59f8daea341afb479288",
+            "selectionSha256": "d28963a09f1ba2b6ce7fd9c82e7190b94f91bb5c2d29900b084cf348d9210084"
+          }
+        },
+        "YELLOW_FABRIC_RACK": {
+          "x": 10,
+          "y": 0,
+          "w": 2,
+          "h": 2,
+          "footprintRows": 1,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_SHOPS_BRIGHT_R00C08_006",
+            "sourceSha256": "af43d05746b357d852bb02e56643f65fa03ab6b233d079908bb030537549f223",
+            "candidateSha256": "730f716731f85961703515c64b07667cefd7d736ccd407c165c4e4f09a3b1233",
+            "selectionSha256": "f04bcd9a656aebc55ffb029887c1495240cddb2f6f214c3cdd35710e6a3355d4"
+          }
+        }
+      }
+    },
+    {
+      "image": "drawn-shops/prefabs-authored-shops-drawn.png",
+      "packName": "props-authored-shops-drawn",
+      "retone": "lut",
+      "copyright": "Shops, drawn for Manytowns",
+      "columns": 16,
+      "rows": 1,
+      "prefabs": {
+        "CASH_REGISTER": {
+          "x": 0,
+          "y": 0,
+          "w": 1,
+          "h": 1,
+          "footprintRows": 0,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_SHOPS_DRAWN_R00C00_001",
+            "sourceSha256": "054d8f2adb2966bc27313b882bd0b2157a61dedf023a7f1f5602ebc096b11e71",
+            "candidateSha256": "4613cc403eb2f581514c62319fccd7dc1671a577c89168f48add27e17bf91438",
+            "selectionSha256": "2d615814ce8fb47c20ea1822be4f5c846ca44450db00d28ce1e9ff2fa8cb29e5"
+          }
+        }
+      }
+    },
+    {
+      "image": "lpc-revised-shops/prefabs-authored-shops-wood.png",
+      "packName": "props-authored-shops-wood",
+      "retone": "oklab",
+      "toneRange": [
+        0.181837724948108,
+        0.7596435981022153
+      ],
+      "copyright": "LPC Revised - Eliza Wyatt, Lanea Zimmerman et al. (OGA-BY-3.0; CREDITS.txt ships)",
+      "columns": 16,
+      "rows": 3,
+      "prefabs": {
+        "CLOTH_CUTTING_TABLE": {
+          "x": 4,
+          "y": 0,
+          "w": 2,
+          "h": 2,
+          "footprintRows": 1,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_SHOPS_WOOD_R00C04_005",
+            "sourceSha256": "6cf57ac0d7706bec6de493991eddf9256a10c24e8fa4e933e44c23d983f3cbf7",
+            "candidateSha256": "a9a67ef0b97277997d06ce8dddbd6f0fc8081c0c8e67041e112525d34f41d26d",
+            "selectionSha256": "15fce93dc9a9486e98e12df40c0905db5898a09721371c920ac30331c05c7149"
+          }
+        },
+        "EMPTY_SHOP_SHELF": {
+          "x": 0,
+          "y": 0,
+          "w": 1,
+          "h": 3,
+          "footprintRows": 1,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_SHOPS_WOOD_R00C00_001",
+            "sourceSha256": "6cf57ac0d7706bec6de493991eddf9256a10c24e8fa4e933e44c23d983f3cbf7",
+            "candidateSha256": "1ced0d3bd23ee1e9909d0dc3b3cb29db61a9ede9182d4091d06f1de110f43e1a",
+            "selectionSha256": "4fd722087463bc9bfb25419c491386c478bcba9e5bee8107f7f00ce6ffeb83b4"
+          }
+        },
+        "FABRIC_SHELF": {
+          "x": 14,
+          "y": 0,
+          "w": 2,
+          "h": 1,
+          "footprintRows": 1,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_SHOPS_WOOD_R00C14_011",
+            "sourceSha256": "6cf57ac0d7706bec6de493991eddf9256a10c24e8fa4e933e44c23d983f3cbf7",
+            "candidateSha256": "fff750037edeeec5156faa2514c7e36a706e96d4dbe7d7037aa1bd8af624c15d",
+            "selectionSha256": "a50aa836930ba0cadc839cce29b2e3d2aa96ba422410ceeb7ce984e83afb1ea3"
+          }
+        },
+        "LOW_SHOP_SHELF_A": {
+          "x": 12,
+          "y": 0,
+          "w": 1,
+          "h": 2,
+          "footprintRows": 1,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_SHOPS_WOOD_R00C08_007",
+            "sourceSha256": "6cf57ac0d7706bec6de493991eddf9256a10c24e8fa4e933e44c23d983f3cbf7",
+            "candidateSha256": "825c3ed92bd70f1e4208efa602f84cf769e15853636b1f2b4a295d88f08c195b",
+            "selectionSha256": "ff0912437aa4860b2d09036ad1725867d09dc361e7147c74f08ca3dab93dfe5e"
+          }
+        },
+        "LOW_SHOP_SHELF_B": {
+          "x": 13,
+          "y": 0,
+          "w": 1,
+          "h": 2,
+          "footprintRows": 1,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_SHOPS_WOOD_R00C09_008",
+            "sourceSha256": "6cf57ac0d7706bec6de493991eddf9256a10c24e8fa4e933e44c23d983f3cbf7",
+            "candidateSha256": "3bc13b4af97717a42116de186aee5abca0c165b9157584eb7b4c301b62c911dc",
+            "selectionSha256": "c7d11f36311b036f4208f850cc7f42a93e9ab04c494c2895a626704b9f7ebe24"
+          }
+        },
+        "SEWING_MACHINE_TABLE": {
+          "x": 6,
+          "y": 0,
+          "w": 2,
+          "h": 2,
+          "footprintRows": 1,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_SHOPS_WOOD_R00C06_006",
+            "sourceSha256": "6cf57ac0d7706bec6de493991eddf9256a10c24e8fa4e933e44c23d983f3cbf7",
+            "candidateSha256": "bc1995c20f620422ef8b434079347b5adcc59d97c226c59f4779b3ab16212ddd",
+            "selectionSha256": "0266423ae8ec85aba2510007a78a468de26fed015b359c7d39d23466188a2ecf"
+          }
+        },
+        "STANDING_MIRROR_E": {
+          "x": 8,
+          "y": 0,
+          "w": 2,
+          "h": 2,
+          "footprintRows": 1,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_SHOPS_WOOD_R00C10_009",
+            "sourceSha256": "6cf57ac0d7706bec6de493991eddf9256a10c24e8fa4e933e44c23d983f3cbf7",
+            "candidateSha256": "7476d37926207a71e3f84d1ff0373e711cd6a9c081367e727f1443233ebca0fc",
+            "selectionSha256": "7f4fe035b9f4f987cff679a659075b24251a089f662e40a79459e64f06f10d49"
+          }
+        },
+        "STANDING_MIRROR_W": {
+          "x": 10,
+          "y": 0,
+          "w": 2,
+          "h": 2,
+          "footprintRows": 1,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_SHOPS_WOOD_R00C12_010",
+            "sourceSha256": "6cf57ac0d7706bec6de493991eddf9256a10c24e8fa4e933e44c23d983f3cbf7",
+            "candidateSha256": "b4a18f825ffbe8df7dc73130d8d6e510daed1736e0f96cacd9223072bcfca4cb",
+            "selectionSha256": "3d88fe0ee3801f1a1075d3c706f8d08d65b2bbdc3ef34ae236a0963a93327895"
+          }
+        },
+        "TALL_SHOP_SHELF_A": {
+          "x": 1,
+          "y": 0,
+          "w": 1,
+          "h": 3,
+          "footprintRows": 1,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_SHOPS_WOOD_R00C01_002",
+            "sourceSha256": "6cf57ac0d7706bec6de493991eddf9256a10c24e8fa4e933e44c23d983f3cbf7",
+            "candidateSha256": "aad5e2b489def43794004d283ab05bb4be2c5a4e613f4a6e86a617c05af5c9b9",
+            "selectionSha256": "6f0bd9376a0a1e7fbbd27c109949e73d1552e100af525cecea9503b59b4aff7d"
+          }
+        },
+        "TALL_SHOP_SHELF_B": {
+          "x": 2,
+          "y": 0,
+          "w": 1,
+          "h": 3,
+          "footprintRows": 1,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_SHOPS_WOOD_R00C02_003",
+            "sourceSha256": "6cf57ac0d7706bec6de493991eddf9256a10c24e8fa4e933e44c23d983f3cbf7",
+            "candidateSha256": "9ca7f78af61851bfedb19d097da68d3c63340b605026db82f73b4fb6ca64b89a",
+            "selectionSha256": "6b68d5c43aff2f455ad4d96c2e95c5d3f178be154d3b8ded564d1837c7640aa9"
+          }
+        },
+        "TALL_SHOP_SHELF_C": {
+          "x": 3,
+          "y": 0,
+          "w": 1,
+          "h": 3,
+          "footprintRows": 1,
+          "class": "prop",
+          "semanticRoles": [
+            "home-furnishing"
+          ],
+          "zoneTags": [
+            "interior",
+            "residential"
+          ],
+          "terrainTags": [
+            "floor"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_SHOPS_WOOD_R00C03_004",
+            "sourceSha256": "6cf57ac0d7706bec6de493991eddf9256a10c24e8fa4e933e44c23d983f3cbf7",
+            "candidateSha256": "4e465528ec6b7c18a3095faa2590b1d76642193728df02b1c5611b95388ded29",
+            "selectionSha256": "30b246688ca843adf15181d7bbb32ef91e6364821a342c716d8a0130b4d73fd1"
+          }
+        }
+      }
+    }
+  ]
+}

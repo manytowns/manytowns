@@ -9,7 +9,7 @@ import { PNG } from "pngjs";
 import { PACK_BRICK_FRONTS } from "../packs/brick-fronts.ts";
 import { PACK_STEP_DOORS } from "../packs/cabin-fronts.ts";
 import { PROMOTED_PROP_PREFAB_SHEETS } from "../packs/prop-prefabs.promoted.generated.ts";
-import { PROP_PACKS } from "../packs/prop-prefabs.ts";
+import { ENGINE_PROP_PACKS } from "../packs/prop-prefabs.ts";
 import { PACK_RUINED_SHOPS } from "../packs/ruined-shops.ts";
 import { PACK_CARS, WRECK_PACKS } from "../packs/wrecks.ts";
 import { extrudeAtlas } from "./process-assets.ts";
@@ -18,7 +18,12 @@ import { REPO_ROOT } from "./env.ts";
 import { rewritePackGeometry } from "./pack-geometry.ts";
 import { AUTHOR_TILE_PX, WORLD_TILE_PX } from "./tile-size.ts";
 
-const DRAWN = "assets/generated/drawn/";
+/** The folders of the repository that whole tilesets are made from. */
+const OWN = [
+  "assets/generated/drawn/",
+  "assets/lpc-revised-everyday/",
+  "assets/lpc-market-stalls/",
+];
 /** A finished tile has a rim of one pixel. */
 const CELL = WORLD_TILE_PX + 2;
 
@@ -61,13 +66,13 @@ const json = async <T>(path: string): Promise<T> =>
 export async function drawnSheets(): Promise<Map<string, Buffer>> {
   const { sources } = await json<{ sources: Source[] }>("../markup/authored-prop-regions.json");
   const own = sources.filter(({ prefabs }) =>
-    Object.values(prefabs).every(({ sourceImage }) => sourceImage?.startsWith(DRAWN)),
+    Object.values(prefabs).every(({ sourceImage }) => OWN.some((own) => sourceImage?.startsWith(own))),
   );
   const packs = [];
   const bytes = new Map<string, Uint8Array>();
   for (const { key, keepFrame, prefabs } of own) {
     const sheet = PROMOTED_PROP_PREFAB_SHEETS[key];
-    const pack = PROP_PACKS.find((one) => one.pack.name === sheet?.packName);
+    const pack = ENGINE_PROP_PACKS.find((one) => one.pack.name === sheet?.packName);
     if (!sheet || !pack) continue;
     const whole = new PNG({ width: sheet.columns * AUTHOR_TILE_PX, height: sheet.rows * AUTHOR_TILE_PX });
     for (const [name, at] of Object.entries(sheet.prefabs)) {

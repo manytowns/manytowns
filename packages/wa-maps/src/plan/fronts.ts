@@ -88,6 +88,33 @@ const boxOfPiece = ({ prefab, x, y }: PlanPiece): PlanRect => {
 const meets = (a: PlanRect, b: PlanRect): boolean =>
   a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
 
+/**
+ * Doors put in a way through something, such as a cell's bars, by the tile of the way. A door
+ * hangs there though there is no wall, and shuts the way, unless a spot is on it: that says for
+ * itself who gets through.
+ */
+export function doorsInWays({
+  pieces,
+  areas,
+}: Pick<MapPlan, "pieces" | "areas">): (PlanPoint & { door: PlanPiece; shut: boolean })[] {
+  const doors = pieces.filter(({ prefab }) => {
+    const art = PIECES[prefab];
+    return art?.class === "wall-mount" && art.h > 1;
+  });
+  if (!doors.length) return [];
+  return pieces.flatMap(({ prefab, x: left, y }) =>
+    [...(PIECES[prefab]?.solid?.at(-1) ?? "")].flatMap((tile, dx, row) => {
+      const isWay = tile === "." && row.lastIndexOf("#") > dx && row.indexOf("#") < dx;
+      const at = { x: left + dx, y, w: 1, h: 1 };
+      const door =
+        tile === "." ? doors.find((one) => one.y === y && meets(boxOfPiece(one), at)) : undefined;
+      if (!door) return [];
+      const shut = !door.walk && !areas.some((area) => meets(area, at));
+      return [{ x: at.x, y, door, shut }];
+    }),
+  );
+}
+
 /** Stamp a front or a gate frame. False for any other piece. */
 export function raiseFront(room: RoomBuilder, { prefab, x, y }: PlanPiece): boolean {
   const art = PIECES[prefab]!;

@@ -117,6 +117,7 @@ import {
 } from "../src/plan/edit.ts";
 import { allPieces, gamePieces, setGamePieces, type GamePieces } from "../src/game-pieces.ts";
 import { gameGrounds, setGameProps, type GameProps } from "../src/game-props.ts";
+import { PROP_DISPLAY_NAMES } from "../packs/prop-display-names.ts";
 import { placePiece, standWith } from "../src/plan/fronts.ts";
 import {
   isElsewhere,
@@ -393,9 +394,14 @@ const randomName = (): string =>
   ).join("");
 
 /** "DOOR_BOARD_BROWN" as "Door board brown". */
-const plain = (name: string): string => {
+const spelled = (name: string): string => {
   const words = name.toLowerCase().replaceAll("_", " ");
   return words.charAt(0).toUpperCase() + words.slice(1);
+};
+/** What a thing is called: a name of its own, where the one its maps go by says little. */
+const plain = (name: string): string => {
+  const own = PROP_DISPLAY_NAMES[name];
+  return own ? own[0]! + own.slice(1).toLowerCase() : spelled(name);
 };
 
 export async function startStudio(root: HTMLElement, config: StudioConfig): Promise<void> {
@@ -462,8 +468,8 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
   const slab = { kind: "deck" as "deck" | "rock" | "closed" };
   const things = { shelf: 0, prefab: "", find: "" };
   const floor = { lay: true, name: "" };
-  const rug = { color: 1 };
-  const table = { cloth: false };
+  const rug = { color: 1, look: "" };
+  const table = { cloth: false, look: "" };
   /** The next drag shows which wall opens for the hidden door that is picked. */
   let showingWall = false;
   let draft: BuildingRecord = {
@@ -1246,11 +1252,19 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
       edit(inRoom((room) => layFloor(room, rect, floor.lay, floor.name || room.floor)));
       drawPanel();
     } else if (tool === "rugs") {
-      edit(inRoom((room) => ({ ...room, rugs: [...room.rugs, { color: rug.color, ...rect }] })));
+      if (rug.look && (rect.w < 2 || rect.h < 2)) {
+        say("A platform is at least two tiles each way.", true);
+      } else {
+        const laid = { color: rug.color, ...rect, ...(rug.look ? { look: rug.look } : {}) };
+        edit(inRoom((room) => ({ ...room, rugs: [...room.rugs, laid] })));
+      }
     } else if (tool === "tables") {
       if (rect.w < 2 || rect.h < 2) say("A table is at least two tiles each way.", true);
       else {
-        const top = { ...rect, ...(table.cloth ? { cloth: true } : {}) };
+        const top = {
+          ...rect,
+          ...(table.look ? { look: table.look } : table.cloth ? { cloth: true } : {}),
+        };
         edit(inRoom((room) => ({ ...room, tables: [...room.tables, top] })));
       }
     } else if (tool === "zones") {
@@ -1867,17 +1881,23 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
         ];
       }
       case "rugs":
-        return [rugSwatches(rug.color, (color) => (rug.color = color))];
+        return rugChoices(rug, ({ color, look }) => {
+          rug.color = color;
+          rug.look = look ?? "";
+          drawPanel();
+        });
       case "tables":
         return [
           choices(
             [
               { value: "bare", name: "Bare wood" },
               { value: "cloth", name: "Tablecloth" },
+              ...(gamePieces().tables ?? []).map((name) => ({ value: name, name: plain(name) })),
             ],
-            table.cloth ? "cloth" : "bare",
+            table.look || (table.cloth ? "cloth" : "bare"),
             (kind) => {
               table.cloth = kind === "cloth";
+              table.look = kind === "cloth" || kind === "bare" ? "" : kind;
               drawPanel();
             },
           ),
@@ -2186,6 +2206,25 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
       change,
     );
 
+  /** The rugs, and the platforms that the game has. */
+  function rugChoices(
+    { color, look = "" }: { color: number; look?: string },
+    change: (next: { color: number; look?: string }) => void,
+  ): HTMLElement[] {
+    const rugs = rugSwatches(look ? 0 : color, (next) => change({ color: next }));
+    const platforms = gamePieces().platforms ?? [];
+    if (!platforms.length) return [rugs];
+    const shelf = h("div", { className: "ms-shelf" });
+    for (const name of platforms) {
+      const el = h("button", { type: "button", title: plain(name) }, artCanvas(PIECES[name]!, 60));
+      el.setAttribute("aria-label", plain(name));
+      el.setAttribute("aria-pressed", String(name === look));
+      el.addEventListener("click", () => change({ color, look: name }));
+      shelf.append(el);
+    }
+    return [rugs, h("p", { className: "ms-facts" }, "Platforms"), shelf];
+  }
+
   /** What a room's walls and floor are made of. */
   function finishes(room: RoomPlan): HTMLElement[] {
     return [
@@ -2285,14 +2324,24 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
         return [...areaForm(what.index), remove];
       case "rug":
         return [
-          rugSwatches(room.rugs[what.index]!.color, (color) =>
+          ...rugChoices(room.rugs[what.index]!, ({ color, look }) => {
+            const { w, h: deep } = room.rugs[what.index]!;
+            if (look && (w < 2 || deep < 2)) {
+              say("A platform is at least two tiles each way.", true);
+              return;
+            }
             edit(
               inRoom((now) => ({
                 ...now,
-                rugs: now.rugs.map((one, i) => (i === what.index ? { ...one, color } : one)),
+                rugs: now.rugs.map((one, i) => {
+                  if (i !== what.index) return one;
+                  const { look: _, ...plainRug } = one;
+                  return { ...plainRug, color, ...(look ? { look } : {}) };
+                }),
               })),
-            ),
-          ),
+            );
+            drawPanel();
+          }),
           remove,
         ];
       case "table":
@@ -3452,7 +3501,8 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
         ? config.shelves.flatMap((s) => s.pieces)
         : (config.shelves[things.shelf]?.pieces ?? []);
       const found = from.filter((name) => {
-        const text = plain(name).toLowerCase();
+        // Also by the name its maps go by, for whoever knows that one.
+        const text = `${plain(name)} ${spelled(name)}`.toLowerCase();
         return !missing.has(PIECES[name]!.pack) && words.every((word) => text.includes(word));
       });
       const say = (left: number) => (count.textContent = `${left} to pick from`);

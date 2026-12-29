@@ -56,6 +56,10 @@ packages/wa-maps/test/fixtures/shelter/current/golden.json
 packages/wa-maps/curation/interior-curation.md
 
 games/*/api/src/data/*.json
+# Byte-exact: game:props writes these for the engine's packs of props.
+themes/*/props/
+themes/*/map-sheets/
+themes/*/assets/
 # Byte-exact avatar catalog generator output; regeneration parity owns formatting.
 packages/avatar-media/generated/*.json
 # Byte-exact compiler handoff; its generator owns stable key and item ordering.

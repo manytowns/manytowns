@@ -52,6 +52,7 @@ const expectedCategories = [
   ["mt-plants", "Plants & Ground Cover"],
   ["mt-terrain", "Rocks & Ground Details"],
   ["mt-ruins", "Ruins & Scrap"],
+  ["mt-food", "Food & Meals"],
 ] as const;
 
 const assignmentByKey = new Map(taxonomy.items.map((item) => [item.manifestKey, item]));
@@ -80,7 +81,7 @@ describe("generated prop presentation taxonomy", () => {
 
     expect(taxonomy).toMatchObject({
       schemaVersion: "prop-presentation-taxonomy@1",
-      taxonomyRevision: 2,
+      taxonomyRevision: 3,
       manifestSourceDigest: manifest.sourceDigest,
       itemCount: manifest.itemCount,
     });
@@ -124,10 +125,10 @@ describe("generated prop presentation taxonomy", () => {
 
     expect(counts).toEqual({
       "mt-building": 137,
-      "mt-structures": 49,
-      "mt-furniture": 118,
-      "mt-storage": 169,
-      "mt-containers": 207,
+      "mt-structures": 55,
+      "mt-furniture": 168,
+      "mt-storage": 192,
+      "mt-containers": 213,
       "mt-workshop": 51,
       "mt-weapons": 27,
       "mt-fire-light": 100,
@@ -135,9 +136,10 @@ describe("generated prop presentation taxonomy", () => {
       "mt-town-fixtures": 52,
       "mt-vehicles": 82,
       "mt-trees": 138,
-      "mt-plants": 102,
+      "mt-plants": 111,
       "mt-terrain": 117,
       "mt-ruins": 29,
+      "mt-food": 59,
     });
   });
 

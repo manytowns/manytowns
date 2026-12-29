@@ -26,7 +26,7 @@ SPEC.loader.exec_module(exporter)
 # image paths, and collision grids must not drift while authority moves to TS.
 # The 48 cars were redrawn under their own names on 2026-12-27, so their grids are new.
 BASELINE_COLLECTION_PROJECTION_SHA256 = (
-    "d3cddbf759d816aa342b26fa5bf39734be85794f290a474dc07c2e2f3323534c"
+    "e34fe25f9c8cf6ed04f3f5121ba961c20650d72be663b3ff7e0664567a057718"
 )
 BASELINE_ITEM_COUNT = 1_339
 HOME_FURNISHING_ITEM_COUNT = 68
@@ -50,6 +50,12 @@ HOME_STATES_ITEM_COUNT = 133
 # The bunker and the workshop, in three states as well (2026-12-27).
 SHELTER_NAMESPACE = "authored-drawn-shelter"
 SHELTER_ITEM_COUNT = 84
+# Food, beds and everyday things out of LPC Revised (2026-12-28), on three sheets.
+EVERYDAY = "authored-everyday-"
+EVERYDAY_ITEM_COUNT = 147
+# Market stalls with cloth roofs (2026-12-28).
+MARKET_STALLS = "authored-market-stalls"
+MARKET_STALL_COUNT = 6
 COUNTED_ITEM_COUNT = (
     BASELINE_ITEM_COUNT
     + HOME_FURNISHING_ITEM_COUNT
@@ -57,6 +63,8 @@ COUNTED_ITEM_COUNT = (
     + THIRD_CUT_ITEM_COUNT
     + HOME_STATES_ITEM_COUNT
     + SHELTER_ITEM_COUNT
+    + EVERYDAY_ITEM_COUNT
+    + MARKET_STALL_COUNT
 )
 HOME_FURNISHING_TAG = "mt-home-furnishing"
 EXPECTED_HOME_FURNISHING_PREFABS = {
@@ -211,7 +219,12 @@ def is_home_state(value: dict) -> bool:
 
 def is_home_furnishing(value: dict) -> bool:
     """One of the home pieces the game had before they came in three states."""
-    return not is_home_state(value) and value.get("tags") == [HOME_FURNISHING_TAG]
+    key = value.get("manifestKey") or value.get("id") or ""
+    return (
+        not is_home_state(value)
+        and not key.startswith(f"mt:{EVERYDAY}")
+        and value.get("tags") == [HOME_FURNISHING_TAG]
+    )
 
 
 def is_original(value: dict) -> bool:
@@ -223,7 +236,7 @@ def is_original(value: dict) -> bool:
     return namespace not in (
         SECOND_CUT_NAMESPACE,
         THIRD_CUT_NAMESPACE,
-    ) and not namespace.startswith(DRAWN)
+    ) and not namespace.startswith((DRAWN, EVERYDAY, MARKET_STALLS))
 
 
 def synthetic_manifest(atlas_path: str) -> dict:
@@ -388,8 +401,10 @@ class EntityCollectionExporterTests(unittest.TestCase):
                     if not item["namespace"].startswith(DRAWN)
                 }
             ),
-            28,
+            32,
         )
+        everyday = [item for item in manifest["items"] if item["namespace"].startswith(EVERYDAY)]
+        self.assertEqual(len(everyday), EVERYDAY_ITEM_COUNT)
         home_states = [item for item in manifest["items"] if is_home_state(item)]
         self.assertEqual(len(home_states), HOME_STATES_ITEM_COUNT)
         self.assertLessEqual({item["presentationCategory"] for item in home_states}, sets_before)
@@ -399,7 +414,7 @@ class EntityCollectionExporterTests(unittest.TestCase):
         self.assertLessEqual({item["presentationCategory"] for item in shelter}, sets_before)
         self.assertEqual(
             len({item["presentationCategory"] for item in manifest["items"]}),
-            57,
+            58,
         )
         self.assertTrue(
             all(item["presentationCategory"] == HOME_FURNISHING_TAG for item in home_items)

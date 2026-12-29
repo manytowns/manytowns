@@ -1,0 +1,314 @@
+{
+  "schemaVersion": "prop-presentation-taxonomy@1",
+  "taxonomyRevision": 3,
+  "manifestSourceDigest": "32910fd444691967de8a6a6effff0584cbb258efc8cf7da17621c29714dfd574",
+  "classificationInputDigest": "76ded4854ecb937779148e4a313c663366acec77fae8e4bac53b70d00d611b34",
+  "itemCount": 20,
+  "categories": [
+    {
+      "id": "mt-building",
+      "label": "Building Pieces",
+      "order": 1,
+      "description": "Doors, windows, floors, columns, pillars, canopies, bridges, and structural sections."
+    },
+    {
+      "id": "mt-structures",
+      "label": "Structures & Shelters",
+      "order": 2,
+      "description": "Tents, market stalls, sheds, outhouses, stages, roof sections, and other complete placeable structures."
+    },
+    {
+      "id": "mt-furniture",
+      "label": "Furniture & Decor",
+      "order": 3,
+      "description": "Beds, seating, tables, counters, shelving, cabinets, curtains, paintings, statuary, and room decor."
+    },
+    {
+      "id": "mt-storage",
+      "label": "Crates, Barrels & Sacks",
+      "order": 4,
+      "description": "Crates, barrels, chests, sacks, baskets, hay, firewood, and stored cargo."
+    },
+    {
+      "id": "mt-containers",
+      "label": "Bottles, Pots & Buckets",
+      "order": 5,
+      "description": "Bottles, pots, buckets, cauldrons, bowls, plates, and other portable vessels."
+    },
+    {
+      "id": "mt-workshop",
+      "label": "Workshop & Tools",
+      "order": 6,
+      "description": "Anvils, blacksmithing equipment, farm and hand tools, workbenches, and craft gear."
+    },
+    {
+      "id": "mt-weapons",
+      "label": "Weapons & Training",
+      "order": 7,
+      "description": "Bows, crossbows, arrows, spears, axes, weapon racks, armor, and targets."
+    },
+    {
+      "id": "mt-fire-light",
+      "label": "Fire & Light",
+      "order": 8,
+      "description": "Torches, lanterns, braziers, fires, hearths, stoves, ovens, and heaters."
+    },
+    {
+      "id": "mt-signs",
+      "label": "Signs & Markers",
+      "order": 9,
+      "description": "Wayfinding and shop signs, banners, flags, grave markers, and monuments."
+    },
+    {
+      "id": "mt-town-fixtures",
+      "label": "Street & Town Fixtures",
+      "order": 10,
+      "description": "Bins, traffic control, fountains, wells, clotheslines, civic apparatus, and street fixtures."
+    },
+    {
+      "id": "mt-vehicles",
+      "label": "Vehicles & Carts",
+      "order": 11,
+      "description": "Cars, carts, wagons, wheels, tires, and vehicle parts."
+    },
+    {
+      "id": "mt-trees",
+      "label": "Trees & Bushes",
+      "order": 12,
+      "description": "Trees, conifers, bushes, shrubs, stumps, and woody deadfall."
+    },
+    {
+      "id": "mt-plants",
+      "label": "Plants & Ground Cover",
+      "order": 13,
+      "description": "Flowers, grasses, reeds, vines, fungi, cacti, and low vegetation."
+    },
+    {
+      "id": "mt-terrain",
+      "label": "Rocks & Ground Details",
+      "order": 14,
+      "description": "Rocks, sand features, puddles, bones, and natural ground dressing."
+    },
+    {
+      "id": "mt-ruins",
+      "label": "Ruins & Scrap",
+      "order": 15,
+      "description": "Rubble, broken floors, ruined structures, debris, and salvage."
+    },
+    {
+      "id": "mt-food",
+      "label": "Food & Meals",
+      "order": 16,
+      "description": "Bread, cakes, fruit, vegetables, meat, fish, wine, and meals in a bowl or on a plate."
+    },
+    {
+      "id": "mt-kitchen",
+      "label": "Modern Kitchen",
+      "order": 17,
+      "description": "Counters, cabinets, a fridge, a stove and small machines."
+    }
+  ],
+  "items": [
+    {
+      "manifestKey": "mt:authored-modern-kitchens-bright:COFFEE_CUP",
+      "sourceDigest": "06f1d5a8bbabd8b65e936feeae1245c420b3ba629839af9461c9bbb79003f87a",
+      "semanticInputDigest": "70b952f3b46385cddc3a5e8ed399744833c71d8b3d2463321a04e0da0d20e7f5",
+      "presentationCategory": "mt-kitchen",
+      "tags": [
+        "modern-kitchens"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-modern-kitchens-bright:COFFEE_MAKER",
+      "sourceDigest": "fb2afa99f6eae7f7e2f9ac96c77673ca805f2aba94757ac289916db9792de878",
+      "semanticInputDigest": "3aa7374de640448d44927d0a5dde7b134efdb5ea4c788e41fa53d0801192456d",
+      "presentationCategory": "mt-kitchen",
+      "tags": [
+        "modern-kitchens"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-modern-kitchens-bright:FRIDGE_E",
+      "sourceDigest": "b1ca7a1bcebf992634d8a6e9eff8f05debf26fcc30b1101881731f15c9ce2a1b",
+      "semanticInputDigest": "ead24abad624a3b633f2aca558bf620c2cc0b9c40c5c87c159c2d7751ebead4c",
+      "presentationCategory": "mt-kitchen",
+      "tags": [
+        "modern-kitchens"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-modern-kitchens-bright:FRIDGE_S",
+      "sourceDigest": "206a18acdd6bbd0f118d3d8b63079772812fc9190ce38a317a25b81df9db3471",
+      "semanticInputDigest": "20ce59e02cf3b4f851c75ca2db137005a9a43336953f08f754885eae63668aef",
+      "presentationCategory": "mt-kitchen",
+      "tags": [
+        "modern-kitchens"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-modern-kitchens-bright:FRIDGE_W",
+      "sourceDigest": "8d26204e4af0ea9c359618364aae3823e71993303fb31e7e4084ec6f6e7a97c2",
+      "semanticInputDigest": "c6d44e9378c2d57041e369da83c8a2f8dcd1e114b240de59536751009ec8970f",
+      "presentationCategory": "mt-kitchen",
+      "tags": [
+        "modern-kitchens"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-modern-kitchens-bright:WHITE_STOVE",
+      "sourceDigest": "e6f18340541332ebb40d9dd1c7aa28b0fae3b59be9dea9a016f64939c1149fe4",
+      "semanticInputDigest": "fc9545fcd01eda77582b1f1163e2b1ce1b6b11a1e24d315edc2187818e129c14",
+      "presentationCategory": "mt-kitchen",
+      "tags": [
+        "modern-kitchens"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-modern-kitchens-drawn:MICROWAVE",
+      "sourceDigest": "56f891259738c4c40fdd1e8554190df99e9fd16f4b7c2d3291c9934dbdf1a8b9",
+      "semanticInputDigest": "43b3c4e781edc03bf0d8967ef626c677eaa0aac131452ebd8ac21c89f868272a",
+      "presentationCategory": "mt-kitchen",
+      "tags": [
+        "modern-kitchens"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-modern-kitchens-drawn:TOASTER",
+      "sourceDigest": "8b9740b1dd2031cbd9915868f58bc6d3d8c4dae3ca5aab76fe5c5ce2f0515879",
+      "semanticInputDigest": "4af9c75a782b68d04052b872bb14b766a2116888e42034f1c799c3148780d86b",
+      "presentationCategory": "mt-kitchen",
+      "tags": [
+        "modern-kitchens"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-modern-kitchens-wood:KITCHEN_ISLAND",
+      "sourceDigest": "b263b3ff47347bbbf411e5226391e1f4b0546457a2ff12c823c270e3620841a1",
+      "semanticInputDigest": "4190e5c372633ce1e8d824bd8b3a541a5d045ceb93d79c434ae16c34551ccbb0",
+      "presentationCategory": "mt-kitchen",
+      "tags": [
+        "modern-kitchens"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-modern-kitchens-wood:MODERN_COUNTER_WITH_DISHES",
+      "sourceDigest": "a878a55f8d97f09713dc18c969ddd1926379db399dafed3d2b4d14015e361813",
+      "semanticInputDigest": "93412b05a6abdf48bd1bc577cb13f8fe4b39f37b960ee594b8f64724b6b8422a",
+      "presentationCategory": "mt-kitchen",
+      "tags": [
+        "modern-kitchens"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-modern-kitchens-wood:MODERN_COUNTER_WITH_DOORS",
+      "sourceDigest": "8291f433d11137690930244239d18f0f668ddefbb3a668bd5528b742c1e0c03f",
+      "semanticInputDigest": "142c2cc6a05ef4644fe0bd96afcd9060420a773ad7611e895fa73b197d3e0e0d",
+      "presentationCategory": "mt-kitchen",
+      "tags": [
+        "modern-kitchens"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-modern-kitchens-wood:MODERN_COUNTER_WITH_DRAWERS",
+      "sourceDigest": "ddeaf97f46c805f650eb46be6f8a6fa0be6695ed6b144b7d2cf19b73f5b1dfc1",
+      "semanticInputDigest": "30cdb338c0c812929ee7f9c95977bfd0a1c52ae66b5ac10581a6a1442ed75011",
+      "presentationCategory": "mt-kitchen",
+      "tags": [
+        "modern-kitchens"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-modern-kitchens-wood:MODERN_COUNTER_WITH_POTS",
+      "sourceDigest": "4d232490f854872fcf373b2bd8fc2bf15b185d5d9b11ce44ca92f97568832814",
+      "semanticInputDigest": "eb8c55b2766e0346fc733d0d2289ec9bc3b41f5dc7396ebd8e02d0e3dc1196ad",
+      "presentationCategory": "mt-kitchen",
+      "tags": [
+        "modern-kitchens"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-modern-kitchens-wood:MODERN_COUNTER_WITH_SINK",
+      "sourceDigest": "99278ce814d1c4e874177f4e05177d59ffe65cc66dbe18c2c14e5e981105d856",
+      "semanticInputDigest": "e2ab2fc9a44e79b80e81ae0cf06bfa13db03e73161ae8ddf30429034496feab7",
+      "presentationCategory": "mt-kitchen",
+      "tags": [
+        "modern-kitchens"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-modern-kitchens-wood:TALL_CABINET_WITH_DISHES",
+      "sourceDigest": "36a15477075a00c1b2458f24809dc9cab1bedcdfe521a0bef20b73321d80ca7e",
+      "semanticInputDigest": "e381c06677eca51481192007c8bd5dcc0760c99e167232802e774a8cde66b31b",
+      "presentationCategory": "mt-kitchen",
+      "tags": [
+        "modern-kitchens"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-modern-kitchens-wood:TALL_PANTRY",
+      "sourceDigest": "86aa8cac750b54a9b7d56d158c7ffe0efe75360a9b8d04e6da8053ae8ebc4421",
+      "semanticInputDigest": "e8cec4f1cbc3e3d92ff85841e16aabb82e8a9cbe5ad1955f2f7fbfb792ad37a9",
+      "presentationCategory": "mt-kitchen",
+      "tags": [
+        "modern-kitchens"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-modern-kitchens-wood:WALL_CABINET_WITH_COOKBOOKS",
+      "sourceDigest": "3dc796f376ea3d1a48d5aaf01c78709e12aa9e6d4866ca8b58b8aed115008d7a",
+      "semanticInputDigest": "4146e30c918cc8ae14b1e6807cbd334cf39aab5813c5edd0b4b54b75bbbf1d92",
+      "presentationCategory": "mt-kitchen",
+      "tags": [
+        "modern-kitchens"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-modern-kitchens-wood:WALL_CABINET_WITH_DISHES",
+      "sourceDigest": "d456b7e90a7e3a1af060dba7b3d491c906d392345cbcd39a2950ba7782d54401",
+      "semanticInputDigest": "416d22fb84812e06edcb5ace2356771b35897145e88420a97554900b050e2736",
+      "presentationCategory": "mt-kitchen",
+      "tags": [
+        "modern-kitchens"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-modern-kitchens-wood:WALL_CABINET_WITH_DOORS",
+      "sourceDigest": "fdfc6f25e03f782a74e2bcf30ee980ceb64bcb89fc93e7a3f6fbc36c31caa3b3",
+      "semanticInputDigest": "3464ce73b7b951e4df044c91996ce234d927fc3798e9f5bd49584b11db228b9d",
+      "presentationCategory": "mt-kitchen",
+      "tags": [
+        "modern-kitchens"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-modern-kitchens-wood:WALL_CABINET_WITH_POTS",
+      "sourceDigest": "2d342a874078ca89431aabe391ebeeba02531d25c1fab8246f753ee53455837a",
+      "semanticInputDigest": "1d3b3a02d6141ff44a4ac2e9ae930c19464a1ea3754be7920981133a5d0fb440",
+      "presentationCategory": "mt-kitchen",
+      "tags": [
+        "modern-kitchens"
+      ],
+      "ruleId": "game"
+    }
+  ],
+  "assignmentDigest": "6573a6a441b2f1217b2615ed47e7032d15ab2553c04a3af1ce2f6a8093ceec79"
+}

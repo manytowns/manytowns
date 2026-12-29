@@ -1,0 +1,713 @@
+{
+  "schemaVersion": "prop-candidate-decisions@1",
+  "decisions": {
+    "AUTHORED_MODERN_KITCHENS_BRIGHT_R00C00_001": {
+      "source": "authored-modern-kitchens-bright",
+      "sourceSha256": "d67afe170307e8a2e94390b328c261819cf7a4855595b989e6988b5968d85e45",
+      "candidateSha256": "29071c3b18f8599ae76d145fe1b38ab31f6c6a98562289c83aea3d859b841d4d",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "FRIDGE_E",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 1,
+        "rows": 1
+      },
+      "selectionSha256": "38db8cc3dec2ebd50deb539b2f19ea72e85185307d264067442f60fc9ae0fda2",
+      "approvalConfigSha256": "b9400bf4d55683a97dbb014bf030a525f7d333d94fa9edf2dbfc3a9e8d62af72",
+      "approvalReference": "modern-kitchens-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T23:46:00+00:00",
+      "updatedAt": "2026-12-28T23:46:00+00:00"
+    },
+    "AUTHORED_MODERN_KITCHENS_BRIGHT_R00C01_002": {
+      "source": "authored-modern-kitchens-bright",
+      "sourceSha256": "d67afe170307e8a2e94390b328c261819cf7a4855595b989e6988b5968d85e45",
+      "candidateSha256": "b7f49406a03639cdc912a05e2104a6402f46b535dd035bc6c841d1b899a7ae1d",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "FRIDGE_S",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 1,
+        "rows": 1
+      },
+      "selectionSha256": "9d1c16e61f81d452d510560d7ba53cc3075c54cc23542b416b68f40f8b5dd27e",
+      "approvalConfigSha256": "6f3e725bd3cae25efbb1d244dafb909c539440d27407b1d808a8322e35cf2e79",
+      "approvalReference": "modern-kitchens-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T23:46:00+00:00",
+      "updatedAt": "2026-12-28T23:46:00+00:00"
+    },
+    "AUTHORED_MODERN_KITCHENS_BRIGHT_R00C02_003": {
+      "source": "authored-modern-kitchens-bright",
+      "sourceSha256": "d67afe170307e8a2e94390b328c261819cf7a4855595b989e6988b5968d85e45",
+      "candidateSha256": "f8daaf70115d1bc90b76c138908ecff96e3c7238785f14d97c88795b119fcdf4",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "FRIDGE_W",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 1,
+        "rows": 1
+      },
+      "selectionSha256": "ca7ab1e4cf138f6d064dac356e5353dc161e95387fb8adda55bfee06ef634764",
+      "approvalConfigSha256": "444570b78e9714c56bd5db148402821bb52bce1ea44c797cae45944e0b3a23d4",
+      "approvalReference": "modern-kitchens-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T23:46:00+00:00",
+      "updatedAt": "2026-12-28T23:46:00+00:00"
+    },
+    "AUTHORED_MODERN_KITCHENS_BRIGHT_R00C03_004": {
+      "source": "authored-modern-kitchens-bright",
+      "sourceSha256": "d67afe170307e8a2e94390b328c261819cf7a4855595b989e6988b5968d85e45",
+      "candidateSha256": "09a882d786b0233685db07a90150504f7afd1eaffa29e54d4ce097a9af9d4f3f",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "WHITE_STOVE",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 1,
+        "rows": 1
+      },
+      "selectionSha256": "429150143191f85a7152894f8ef77957f98e905bfb3263eb5d9de38218613900",
+      "approvalConfigSha256": "23052e0535052bbaaeadf70683ca4177274114813e5b90dffc074afac718cf62",
+      "approvalReference": "modern-kitchens-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T23:46:00+00:00",
+      "updatedAt": "2026-12-28T23:46:00+00:00"
+    },
+    "AUTHORED_MODERN_KITCHENS_BRIGHT_R00C04_005": {
+      "source": "authored-modern-kitchens-bright",
+      "sourceSha256": "d67afe170307e8a2e94390b328c261819cf7a4855595b989e6988b5968d85e45",
+      "candidateSha256": "22fe2a970c9adcd8ea1518a1fc1c6035d87f6c86de328771cda44825d18736b5",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "COFFEE_CUP",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "e96fb6a22bf94fd9aa2ebf8fdcb0298d33173aa7c9ffddbf1815ef3947080d09",
+      "approvalConfigSha256": "ae15f95b1ab74baea31d3ced259abde1d1f93904c9f0444864a041514ee0d716",
+      "approvalReference": "modern-kitchens-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T23:46:00+00:00",
+      "updatedAt": "2026-12-28T23:46:00+00:00"
+    },
+    "AUTHORED_MODERN_KITCHENS_BRIGHT_R00C05_006": {
+      "source": "authored-modern-kitchens-bright",
+      "sourceSha256": "d67afe170307e8a2e94390b328c261819cf7a4855595b989e6988b5968d85e45",
+      "candidateSha256": "5643e196eea94323a07d980e13d08e4f9a8faf3b0bed0dd948fbcf596b5b6231",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "COFFEE_MAKER",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "6a83867d06f429a6818100bc78b71e9128b9fd7136d8f1f1734b7965c62ac455",
+      "approvalConfigSha256": "d75c4bad86a71246668f0157aac98ca63d05acf467aa13c6ac50951a037e905e",
+      "approvalReference": "modern-kitchens-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T23:46:00+00:00",
+      "updatedAt": "2026-12-28T23:46:00+00:00"
+    },
+    "AUTHORED_MODERN_KITCHENS_DRAWN_R00C00_001": {
+      "source": "authored-modern-kitchens-drawn",
+      "sourceSha256": "4750bb2c1d32eb0f94f0ca89791e81ada7e6d6fcadbf2580889a66b52166c680",
+      "candidateSha256": "c481287ff00b6d574776024c9b64cda871efca11f2766a2589334e6700686891",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "MICROWAVE",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "98745dba2d2591df7365434227ed596af527f7eb2bd71b3879228613ea22feca",
+      "approvalConfigSha256": "407085f150f51e2b7b174a2924e6c6d212cb1ba2aa9275939b803c09e0e9aefd",
+      "approvalReference": "modern-kitchens-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T23:46:00+00:00",
+      "updatedAt": "2026-12-28T23:46:00+00:00"
+    },
+    "AUTHORED_MODERN_KITCHENS_DRAWN_R00C01_002": {
+      "source": "authored-modern-kitchens-drawn",
+      "sourceSha256": "4750bb2c1d32eb0f94f0ca89791e81ada7e6d6fcadbf2580889a66b52166c680",
+      "candidateSha256": "e0db431bf66037e663f362263757f9b114443e091b9119bc90d0c34025521a18",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "TOASTER",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "4401b97fd2e470be073e541fd105342c3eb0be40c7d787d0f3ca60c79bbf821a",
+      "approvalConfigSha256": "c8285955ed873d3a0d469da117337f3450fa87401eae03f5f1a329a30a4e0322",
+      "approvalReference": "modern-kitchens-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T23:46:00+00:00",
+      "updatedAt": "2026-12-28T23:46:00+00:00"
+    },
+    "AUTHORED_MODERN_KITCHENS_WOOD_R00C00_001": {
+      "source": "authored-modern-kitchens-wood",
+      "sourceSha256": "6b08fd5060f4407053170ce3787c1e0b074fa7f3d57d4090a2899c3f1d116139",
+      "candidateSha256": "4268695f4a601aff61df818856b8fdfb903582c63c7cb8da944eb12b913d950a",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "TALL_CABINET_WITH_DISHES",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 1,
+        "rows": 1
+      },
+      "selectionSha256": "4fd722087463bc9bfb25419c491386c478bcba9e5bee8107f7f00ce6ffeb83b4",
+      "approvalConfigSha256": "2d4f9d680003d75efd8c69b8527f2107f247033d2440235028e793580ec6a846",
+      "approvalReference": "modern-kitchens-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T23:46:00+00:00",
+      "updatedAt": "2026-12-28T23:46:00+00:00"
+    },
+    "AUTHORED_MODERN_KITCHENS_WOOD_R00C01_002": {
+      "source": "authored-modern-kitchens-wood",
+      "sourceSha256": "6b08fd5060f4407053170ce3787c1e0b074fa7f3d57d4090a2899c3f1d116139",
+      "candidateSha256": "aad5e2b489def43794004d283ab05bb4be2c5a4e613f4a6e86a617c05af5c9b9",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "TALL_PANTRY",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 1,
+        "rows": 1
+      },
+      "selectionSha256": "6f0bd9376a0a1e7fbbd27c109949e73d1552e100af525cecea9503b59b4aff7d",
+      "approvalConfigSha256": "14f76b44af02c896b706678a879ad26bd120fb9effc5447c4e379f9568e45613",
+      "approvalReference": "modern-kitchens-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T23:46:00+00:00",
+      "updatedAt": "2026-12-28T23:46:00+00:00"
+    },
+    "AUTHORED_MODERN_KITCHENS_WOOD_R00C02_003": {
+      "source": "authored-modern-kitchens-wood",
+      "sourceSha256": "6b08fd5060f4407053170ce3787c1e0b074fa7f3d57d4090a2899c3f1d116139",
+      "candidateSha256": "b603a81da6c1a1dc3b0975b6cf48bf7858bb8b3ca1bc6a9ee309b3458b9bffcb",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "MODERN_COUNTER_WITH_DISHES",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 1,
+        "rows": 1
+      },
+      "selectionSha256": "c266f31aef1f671caea6451fa949d5e1757ee18deae4fc07323e1a6e283cb3a6",
+      "approvalConfigSha256": "d3b4d8d36f67c914e80f87cc5cd1ebf89ac7590ef7e79944e58cbfd4f542a40e",
+      "approvalReference": "modern-kitchens-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T23:46:00+00:00",
+      "updatedAt": "2026-12-28T23:46:00+00:00"
+    },
+    "AUTHORED_MODERN_KITCHENS_WOOD_R00C03_004": {
+      "source": "authored-modern-kitchens-wood",
+      "sourceSha256": "6b08fd5060f4407053170ce3787c1e0b074fa7f3d57d4090a2899c3f1d116139",
+      "candidateSha256": "e55101def25290bbb1bf61cd671e7a39f82ad720d9faf4fc91bfd3458f8e76a7",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "MODERN_COUNTER_WITH_DOORS",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 1,
+        "rows": 1
+      },
+      "selectionSha256": "f9aab16eb1e03a6c4bbcbb26014aa9bab49b6f086a3695cc88c16c7bede108ec",
+      "approvalConfigSha256": "67f700c9fa044a9531e8fca7826841c2c53526b53483832c8e9ba1f18a703a74",
+      "approvalReference": "modern-kitchens-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T23:46:00+00:00",
+      "updatedAt": "2026-12-28T23:46:00+00:00"
+    },
+    "AUTHORED_MODERN_KITCHENS_WOOD_R00C04_005": {
+      "source": "authored-modern-kitchens-wood",
+      "sourceSha256": "6b08fd5060f4407053170ce3787c1e0b074fa7f3d57d4090a2899c3f1d116139",
+      "candidateSha256": "722f98c87fe01cfd4dd0925332a97bb14f4d11ee688cc71d5f6ac5ca78e46236",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "MODERN_COUNTER_WITH_DRAWERS",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 1,
+        "rows": 1
+      },
+      "selectionSha256": "57d339e35cd837ca27c6b0fa0354da43e92891becf802693708d82f79a3a8329",
+      "approvalConfigSha256": "dca9dea67ef54992024954a4d8f91815998b4493a6daeb2374e99359c560ee71",
+      "approvalReference": "modern-kitchens-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T23:46:00+00:00",
+      "updatedAt": "2026-12-28T23:46:00+00:00"
+    },
+    "AUTHORED_MODERN_KITCHENS_WOOD_R00C05_006": {
+      "source": "authored-modern-kitchens-wood",
+      "sourceSha256": "6b08fd5060f4407053170ce3787c1e0b074fa7f3d57d4090a2899c3f1d116139",
+      "candidateSha256": "0eaffd5260653667fd71ec4ba34980dbf28d6c65e8754c535afd243760e977b8",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "MODERN_COUNTER_WITH_POTS",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 1,
+        "rows": 1
+      },
+      "selectionSha256": "b8d4d22509e8c4a911cf3c8dda2f12c1f73c50ce061bf11735bf2df0d75a711c",
+      "approvalConfigSha256": "4773cdeae912301b0e7870c57e8802e6c86a28e8bd1e1c17d06c5c3f9a07df58",
+      "approvalReference": "modern-kitchens-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T23:46:00+00:00",
+      "updatedAt": "2026-12-28T23:46:00+00:00"
+    },
+    "AUTHORED_MODERN_KITCHENS_WOOD_R00C06_007": {
+      "source": "authored-modern-kitchens-wood",
+      "sourceSha256": "6b08fd5060f4407053170ce3787c1e0b074fa7f3d57d4090a2899c3f1d116139",
+      "candidateSha256": "91efd978cf703ad76d4be4b5929bd4e75c5723c20257a46fec6a6d5c3e0fe109",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "MODERN_COUNTER_WITH_SINK",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 1,
+        "rows": 1
+      },
+      "selectionSha256": "176b8a99a21d94b9a60f341f1c5f923185692f1fc7198c3a43f594e775a25c22",
+      "approvalConfigSha256": "82d2b4d4b49e20d65e6d4a4fc60f41607e2db55d8775c855cee148e57763173d",
+      "approvalReference": "modern-kitchens-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T23:46:00+00:00",
+      "updatedAt": "2026-12-28T23:46:00+00:00"
+    },
+    "AUTHORED_MODERN_KITCHENS_WOOD_R00C07_008": {
+      "source": "authored-modern-kitchens-wood",
+      "sourceSha256": "6b08fd5060f4407053170ce3787c1e0b074fa7f3d57d4090a2899c3f1d116139",
+      "candidateSha256": "b0daa7cafc43fa73bebfd28726252fde3aae8e69aa9c29597e23cd335a81aca5",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "KITCHEN_ISLAND",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "floor"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 3,
+        "rows": 1
+      },
+      "selectionSha256": "12326d62320870eda989786f4a0aeb82a87a1cf9e1838a6cdc15b6cff909ebbd",
+      "approvalConfigSha256": "6abd555a81f7a8659985a30c9765c4508ffc9c7a263caf044dfd8a1864216cc4",
+      "approvalReference": "modern-kitchens-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T23:46:00+00:00",
+      "updatedAt": "2026-12-28T23:46:00+00:00"
+    },
+    "AUTHORED_MODERN_KITCHENS_WOOD_R00C10_009": {
+      "source": "authored-modern-kitchens-wood",
+      "sourceSha256": "6b08fd5060f4407053170ce3787c1e0b074fa7f3d57d4090a2899c3f1d116139",
+      "candidateSha256": "bfcad973b0390da46c4d5fa39c75c10331650344c78cb70429c69803943504cc",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "WALL_CABINET_WITH_COOKBOOKS",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "wall-mount",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "wall"
+      ],
+      "placementAnchors": [
+        "structure"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "68cc677cf962658c3e69f1cde535b8d721fc17bcc84a20ef824bc315aa48a8f9",
+      "approvalConfigSha256": "0a1a372292aeec25191789fe3cfb00252e0fc0d62f2077ae2415c8cd3fbf4a0a",
+      "approvalReference": "modern-kitchens-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T23:46:00+00:00",
+      "updatedAt": "2026-12-28T23:46:00+00:00"
+    },
+    "AUTHORED_MODERN_KITCHENS_WOOD_R00C11_010": {
+      "source": "authored-modern-kitchens-wood",
+      "sourceSha256": "6b08fd5060f4407053170ce3787c1e0b074fa7f3d57d4090a2899c3f1d116139",
+      "candidateSha256": "6f9cbc9d21c490681fb0461f21033ae50fc2fe20ad1c323d056ba96ea64a636a",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "WALL_CABINET_WITH_DISHES",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "wall-mount",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "wall"
+      ],
+      "placementAnchors": [
+        "structure"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "63f74649817740f3d4630be7ced559cdb35bfbc92e86f679e75b34a8e75eb32a",
+      "approvalConfigSha256": "46977ba023e17cc750d5c59d292b1ce2b139b708af0090d294776cff30bc16b5",
+      "approvalReference": "modern-kitchens-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T23:46:00+00:00",
+      "updatedAt": "2026-12-28T23:46:00+00:00"
+    },
+    "AUTHORED_MODERN_KITCHENS_WOOD_R00C12_011": {
+      "source": "authored-modern-kitchens-wood",
+      "sourceSha256": "6b08fd5060f4407053170ce3787c1e0b074fa7f3d57d4090a2899c3f1d116139",
+      "candidateSha256": "66af8e6848c656be8ab5ddb1f2d2082982c1cbcb873ea2e21542c4d543041d5e",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "WALL_CABINET_WITH_DOORS",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "wall-mount",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "wall"
+      ],
+      "placementAnchors": [
+        "structure"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "5c63ffb7b5a83a9c10d2a8596d6167944007f9e280ee919142db4bf432e28584",
+      "approvalConfigSha256": "7097e9cee354b752e0f9faf26efeae7b56f524fd466ea02a8312e8a26d8224e1",
+      "approvalReference": "modern-kitchens-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T23:46:00+00:00",
+      "updatedAt": "2026-12-28T23:46:00+00:00"
+    },
+    "AUTHORED_MODERN_KITCHENS_WOOD_R00C13_012": {
+      "source": "authored-modern-kitchens-wood",
+      "sourceSha256": "6b08fd5060f4407053170ce3787c1e0b074fa7f3d57d4090a2899c3f1d116139",
+      "candidateSha256": "fa21e68aeee14a5041785b0840553016af5e2bd7fbbca0de8f57eaceebb678b8",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "WALL_CABINET_WITH_POTS",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "wall-mount",
+      "semanticRoles": [
+        "home-furnishing"
+      ],
+      "zoneTags": [
+        "interior",
+        "residential"
+      ],
+      "terrainTags": [
+        "wall"
+      ],
+      "placementAnchors": [
+        "structure"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "2e57bae423bb5c6d2021ea3cba7223984929482f3774929a06bffcb46923d4b8",
+      "approvalConfigSha256": "68d9aa1c9a1f8e0ce9fd9b149f883646af75ae4d2f507e87574a6e0b1dea87c2",
+      "approvalReference": "modern-kitchens-2026-12-28",
+      "approvalReviewedAt": "2026-12-28T23:46:00+00:00",
+      "updatedAt": "2026-12-28T23:46:00+00:00"
+    }
+  }
+}
