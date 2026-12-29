@@ -24,7 +24,8 @@ import {
   type PlanRect,
 } from "./map-plan.ts";
 import { BARE, canTouch, MARKINGS, type Laid } from "./overlays.ts";
-import { PIECES } from "./pieces.ts";
+import { artOf, pieceBox, PIECES } from "./pieces.ts";
+import { type Size, sizeWithin } from "../stretch.ts";
 
 export const MAP_SIZE = { min: 20, max: 200 } as const;
 
@@ -257,16 +258,11 @@ function distanceToLine(p: PlanPoint, a: PlanPoint, b: PlanPoint): number {
 
 // ---- things ----
 
-/** The tiles a thing's picture covers. */
-export function pieceBox(piece: Pick<PlanPiece, "prefab" | "x" | "y">): PlanRect {
-  const prefab = PIECES[piece.prefab];
-  const [w, h] = [prefab?.w ?? 1, prefab?.h ?? 1];
-  return { x: piece.x, y: piece.y - h + 1, w, h };
-}
+export { pieceBox };
 
 /** The tiles a thing stands on. */
 export function pieceFoot(piece: PlanPiece): PlanRect {
-  const prefab = PIECES[piece.prefab];
+  const prefab = artOf(piece);
   const rows = Math.max(1, prefab?.footprintRows ?? 1);
   return {
     x: piece.x + (prefab?.footprint?.x ?? 0),
@@ -274,6 +270,69 @@ export function pieceFoot(piece: PlanPiece): PlanRect {
     w: prefab?.footprint?.w ?? prefab?.w ?? 1,
     h: rows,
   };
+}
+
+/**
+ * A thing that stretches, dragged out from one tile to another: the largest it can be in between,
+ * from where the drag began. On one tile it is as it was drawn, standing there.
+ */
+export function dragOut(
+  prefab: string,
+  from: PlanPoint,
+  to: PlanPoint,
+  place: { width: number; height: number },
+): PlanPiece {
+  const art = PIECES[prefab]!;
+  if (from.x === to.x && from.y === to.y) return { prefab, ...from };
+  const w = sizeWithin(art, "across", Math.abs(to.x - from.x) + 1);
+  const h = sizeWithin(art, "down", Math.abs(to.y - from.y) + 1);
+  const isLeftward = art.stretch?.across && to.x < from.x;
+  const isDownward = art.stretch?.down && to.y > from.y;
+  const x = isLeftward ? from.x - w + 1 : from.x;
+  const y = isDownward ? from.y + h - 1 : from.y;
+  return {
+    prefab,
+    // Its smallest can be more than there is room for between here and the edge.
+    x: Math.max(0, Math.min(x, place.width - w)),
+    y: Math.min(place.height - 1, Math.max(y, h - 1)),
+    ...(art.stretch?.across ? { w } : {}),
+    ...(art.stretch?.down ? { h } : {}),
+  };
+}
+
+/**
+ * Another size for a thing that stretches. Its top left corner stays where it is, and so does what
+ * stands on it. Null when that would be left standing on nothing.
+ */
+export function resizePiece(
+  pieces: readonly PlanPiece[],
+  piece: PlanPiece,
+  size: Size,
+): PlanPiece[] | null {
+  const box = pieceBox(piece);
+  const art = PIECES[piece.prefab]!;
+  const grown: PlanPiece = {
+    ...piece,
+    ...(size.w === undefined ? {} : { w: sizeWithin(art, "across", size.w) }),
+    ...(size.h === undefined ? {} : { h: sizeWithin(art, "down", size.h) }),
+  };
+  const down = pieceBox(grown).h - box.h;
+  const next: PlanPiece = { ...grown, y: piece.y + down };
+  const onIt = new Set(
+    piece.on
+      ? []
+      : pieces.filter(
+          (one) =>
+            one.on &&
+            (one.anchor === undefined || one.anchor === piece.y) &&
+            overlap(pieceBox(one), box),
+        ),
+  );
+  if ([...onIt].some((one) => !overlap(pieceBox(one), pieceBox(next)))) return null;
+  return pieces.map((one) => {
+    if (one === piece) return next;
+    return onIt.has(one) && one.anchor !== undefined ? { ...one, anchor: next.y } : one;
+  });
 }
 
 export function overlap(a: PlanRect, b: PlanRect): boolean {

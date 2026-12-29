@@ -15,6 +15,7 @@ import type { Prefab } from "./builder.ts";
 import { REPO_ROOT } from "./env.ts";
 import type { GamePieces } from "./game-pieces.ts";
 import type { TilesetPack, WangSetDef } from "./pack.ts";
+import { type Stretch, stretchFault } from "./stretch.ts";
 
 /** One prop on a sheet, in tiles of 32 pixels from the sheet's top left corner. */
 export interface GameProp extends PromotedPrefab {
@@ -23,6 +24,8 @@ export interface GameProp extends PromotedPrefab {
   /** The rows it stands on, from the top one down, each as wide as its picture: "#" where it stands
    * and "." where people can walk. Without it, all of `footprint` is solid. */
   solid?: readonly string[];
+  /** Which ways it can be dragged out to a size. */
+  stretch?: Stretch;
 }
 
 /** One sheet of props. `image` is a path in the game's own `assets` folder. */
@@ -212,6 +215,7 @@ export function propPrefab(sheet: Pick<PropSheet, "packName">, prefab: GameProp)
     footprintRows: prefab.footprintRows,
     ...(prefab.footprint ? { footprint: prefab.footprint } : {}),
     ...(prefab.solid ? { solid: prefab.solid } : {}),
+    ...(prefab.stretch ? { stretch: prefab.stretch } : {}),
     class: prefab.class,
   };
 }
@@ -353,7 +357,10 @@ export function readyProps(next?: GameProps): {
       for (const [name, prefab] of Object.entries(sheet.prefabs)) {
         newProp(name, layer);
         assertDrawn(name, prefab, sheet);
-        prefabs[name] = propPrefab(sheet, prefab);
+        const ready = propPrefab(sheet, prefab);
+        const fault = stretchFault(ready);
+        if (fault) throw new Error(`${name}: ${fault}`);
+        prefabs[name] = ready;
         call(name, prefab);
       }
     }

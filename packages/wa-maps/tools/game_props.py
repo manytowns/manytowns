@@ -106,6 +106,21 @@ def seat_of(name: str, region: dict[str, Any]) -> str | None:
     return seat
 
 
+def stretch_of(name: str, source: dict[str, Any]) -> dict[str, Any] | None:
+    """The ways it can be dragged to size. src/stretch.ts checks what is in there."""
+    region = source["prefabs"][name]
+    stretch = region.get("stretch")
+    if stretch is None:
+        return None
+    _, _, width, height = region["rect"]
+    if source.get("keepFrame") is not True or width % review.TILE or height % review.TILE:
+        raise GamePropsError(
+            f'{name}: "stretch" needs a "rect" of whole tiles of {review.TILE} and '
+            '"keepFrame": true on its picture, or what repeats doesn\'t join up'
+        )
+    return stretch
+
+
 def make_sheets(files: Files) -> dict[Path, bytes]:
     """Every file `sheets` writes, by where it goes."""
     config, sources = load_sources(files)
@@ -144,9 +159,11 @@ def make_sheets(files: Files) -> dict[Path, bytes]:
             seat = seat_of(name, record["prefabs"][name])
             if seat is not None:
                 prefab = {**prefab, "seat": seat}
-            for field in ("label", "stretch"):
-                if field in record["prefabs"][name]:
-                    prefab = {**prefab, field: record["prefabs"][name][field]}
+            if "label" in record["prefabs"][name]:
+                prefab = {**prefab, "label": record["prefabs"][name]["label"]}
+            stretch = stretch_of(name, record)
+            if stretch is not None:
+                prefab = {**prefab, "stretch": stretch}
             prefabs[name] = prefab
         tone = record["promotion"].get("toneRange")
         listed.append(

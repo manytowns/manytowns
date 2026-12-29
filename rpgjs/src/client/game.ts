@@ -53,6 +53,7 @@ import { propEditor } from "./editor";
 import { emoteRow } from "./emotes";
 import { HOMES_CHANGED, homesHere } from "./homes";
 import { fallenHere } from "./fallen";
+import { heldHere } from "./held";
 import { indoorDoors } from "./indoor-doors";
 import Room from "./room.ce";
 import { roomLight } from "./room-light";
@@ -86,6 +87,7 @@ import {
   showEmote,
   showPerson,
   showStill,
+  showThin,
   showWhole,
   showCamera,
   showTalking,
@@ -100,11 +102,12 @@ import { walkSteadily } from "./steady";
 import { touchStick } from "./stick";
 import type { Busy } from "../server/busy";
 import type { DragNote } from "../server/fallen";
+import { UNSEEN } from "../server/unseen";
 import type { VoicePass } from "../server/voice-server";
 import { NORMAL, voices } from "./voice";
 import { placing } from "./placing";
 import { reached } from "../world/reach";
-import { SEATED, type Seat, type Seated } from "../world/seats";
+import { SEATED, type Seat, type Seated, SITS } from "../world/seats";
 import { walking } from "./walk";
 import { watchedGround } from "./watched";
 import { roomWeather } from "./weather";
@@ -113,8 +116,6 @@ import { weatherSound } from "./weather-sound";
 /** As the server wrote it into the page. */
 const SITE_NAME = document.title;
 const PERSON = "person:";
-/** What somebody shows the others while they sit. */
-const SITS = "sits";
 /** The figures our server draws: a row for each way they face, a step to each side of standing. */
 const ROWS: Record<string, number> = {
   [Direction.Down]: 0,
@@ -163,6 +164,10 @@ const CORRECTED_PX = 30;
 const STANDS_MS = 160;
 /** Longer than being put back takes. */
 const BACK_MS = 3000;
+/** The game hides them from others in the room. */
+const HIDDEN =
+  "Not everybody here can see you now. Whoever can't see you can't hear your voice either.";
+const HIDDEN_MS = 8000;
 /** An id nobody has, so that the view follows nobody. */
 const NOBODY = "-";
 
@@ -467,11 +472,15 @@ export async function play(
   });
   socket.on("stands", settling.stands);
 
-  /** Puts their feet there, whatever steps were still on the way. */
-  const put = (spot: Point) => {
+  /** Where the server says their feet are, whatever steps were still on the way. */
+  const putHere = (spot: Point) => {
     settling.forget();
     engine.interruptCurrentPlayerMovement();
     engine.applyAuthoritativeState(spot);
+  };
+  /** Puts their feet there, and has the server do the same. */
+  const put = (spot: Point) => {
+    putHere(spot);
     socket.emit("teleport", spot);
   };
   const moves = townMoves({
@@ -519,7 +528,7 @@ export async function play(
       if (to) scripts.screen.showMap();
     },
     leadsTo: () => lead.now(),
-    follow: (id) => void (held.byDragger || legs.follow(id)),
+    follow: (id) => void (held.byDragger || held.byGame || legs.follow(id)),
     look(at, isSmooth) {
       isLookingAround = false;
       engine.setCameraFollow(at ? NOBODY : null, isSmooth ? { time: LOOK_MS } : false);
@@ -555,11 +564,17 @@ export async function play(
     offerFor: (id) => fallen.offerFor(id),
     choose: (look) => places.choose(look),
   });
-  const held = { byScript: false, byDragger: false, byPlacing: false, byDoor: false };
+  const held = {
+    ...{ byScript: false, byDragger: false, byPlacing: false, byDoor: false },
+    /** The game's own server keeps them there. */
+    byGame: false,
+  };
   function holdStill(change: Partial<typeof held>): void {
     Object.assign(held, change);
     engine.stopProcessingInput = Object.values(held).some(Boolean);
   }
+  /** The game hides them from somebody here. */
+  let amUnseen = false;
   /** They took the view off their own figure. It goes back there once they may walk again, or do. */
   let isLookingAround = false;
   const isFollowing = () => engine.cameraFollowTargetId() !== NOBODY;
@@ -579,7 +594,10 @@ export async function play(
   }
   lookingKeys(KEYS, {
     mayLook: () =>
-      isInside && held.byScript && !held.byDoor && !document.querySelector("dialog[open]"),
+      isInside &&
+      (held.byScript || held.byGame) &&
+      !held.byDoor &&
+      !document.querySelector("dialog[open]"),
     move: lookAroundBy,
   });
   const places = placing({
@@ -609,6 +627,34 @@ export async function play(
       return isMoving;
     },
   });
+  const kept = heldHere({
+    feet,
+    put: putHere,
+    held(on) {
+      if (on === held.byGame) return;
+      if (on) legs.stop();
+      holdStill({ byGame: on });
+      if (!on) lookBack();
+    },
+    screen: scripts.screen,
+    send: (message) => socket.emit(message),
+  });
+  socket.on("held", kept.told);
+  /** The game's own server turned them, or had them sit down or stand up. */
+  socket.on(
+    "posed",
+    async ({ at, faces, sits }: { at?: Point; faces?: Facing; sits?: boolean }) => {
+      if (sits === false) return moves.sit(false);
+      legs.stop();
+      if (at) putHere(at);
+      if (faces) engine.sceneMap.getCurrentPlayer()?.changeDirection(faces);
+      if (!sits) return;
+      // Once they are drawn there: a step would have them stand up again.
+      for (let picture = 0; picture < 2; picture++)
+        await new Promise((go) => requestAnimationFrame(go));
+      moves.sit(true);
+    },
+  );
   socket.on("fallen", fallen.lie);
   let busy: Busy = {};
   socket.on("busy", (now: Busy) => (busy = now));
@@ -654,7 +700,9 @@ export async function play(
       moves.leave();
       seats.leave();
       fallen.leave();
+      kept.leave();
       busy = {};
+      amUnseen = false;
       lantern.leave();
       editor.leave();
       places.leave();
@@ -778,6 +826,9 @@ export async function play(
         people,
         remembered,
       });
+      amUnseen = people.some(
+        ({ id, state }) => id === String(engine.playerIdSignal()) && state[UNSEEN] === true,
+      );
       seats.enter(free, people);
       editor.enter({
         wam,
@@ -1080,13 +1131,22 @@ export async function play(
     isLed: () => way.isGoalShown() || watched.isGoalShown(),
     changed: scripts.leadChanged,
   });
-  socket.on("came", scripts.came);
+  socket.on("came", (person: Person) => {
+    // Somebody who was hidden so far may sit there already.
+    if (person.state[SEATED]) seats.told(person.id, person.state[SEATED] as Seated);
+    scripts.came(person);
+  });
   socket.on("left", ({ id }: { id: string }) => {
     seats.left(id);
     scripts.left(id);
   });
   socket.on("shows", (note: Parameters<typeof scripts.shows>[0]) => {
     if (note.name === SEATED) seats.told(note.id, note.value as Seated | null);
+    if (note.name === UNSEEN && note.id === String(engine.playerIdSignal())) {
+      amUnseen = !!note.value;
+      const text = amUnseen ? HIDDEN : "Everybody here can see you again.";
+      scripts.screen.openBanner({ text, timeToClose: HIDDEN_MS });
+    }
     scripts.shows(note);
   });
   socket.on("remembers", scripts.remembers);
@@ -1148,7 +1208,10 @@ export async function play(
       const isSeen = id === mine || (!here.doors.hides(spot) && !here.dark.hides(spot));
       if (id !== mine) showPerson(id, isSeen);
       if (isSeen) inSight.add(id);
-      showBusy(id, busy[accountOf(id === mine ? here.entrance.uuid : (uuids.get(id) ?? ""))]);
+      const isUnseen = id === mine ? amUnseen : states.get(id)?.[UNSEEN] === true;
+      showThin(id, isUnseen);
+      const does = busy[accountOf(id === mine ? here.entrance.uuid : (uuids.get(id) ?? ""))];
+      showBusy(id, [isUnseen && "Unseen", does].filter(Boolean).join(", "));
       // Whoever hides, or fights on the board, must not be given away by their feet.
       if (isSeen && !fallen.isDown(id) && !moves.isBoarded(id))
         walkers.set(id, { x: spot.x, y: spot.y + MIDDLE_ABOVE_FEET });
@@ -1168,6 +1231,7 @@ export async function play(
         seat: seats.seatOf(id),
         isSeen: inSight.has(id),
         isDown: fallen.isDown(id),
+        isThin: id === mine ? amUnseen : states.get(id)?.[UNSEEN] === true,
       })),
     );
     document.body.classList.toggle("fighting", moves.isFight());

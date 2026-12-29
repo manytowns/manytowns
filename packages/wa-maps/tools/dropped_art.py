@@ -19,7 +19,7 @@ import sys
 import zipfile
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
-from typing import Any, Callable
+from typing import Any
 
 from PIL import Image, UnidentifiedImageError
 
@@ -269,36 +269,6 @@ def is_box(value: Any, size: tuple[int, int]) -> bool:
     )
 
 
-def check_stretch(
-    name: str, thing: dict[str, Any], tile: int, size: tuple[int, int], fail: Callable[[str], None]
-) -> None:
-    """How far a map maker can drag it out (docs/art.md)."""
-    if any(value % tile for value in thing["at"][2:]):
-        fail(
-            f'{name}: with "stretch" its "at" has to be whole tiles of {tile} pixels, clear edges too.'
-        )
-    ways = thing["stretch"]
-    if not isinstance(ways, dict) or not ways or not set(ways) <= {"across", "down"}:
-        fail(f'{name}: "stretch" has "across", "down" or both.')
-    for way, long in zip(("across", "down"), size):
-        said = ways.get(way)
-        if said is None:
-            continue
-        ends = said.get("ends", [1, 1]) if isinstance(said, dict) else None
-        numbers = [said[limit] for limit in ("min", "max") if limit in said] if ends else []
-        if (
-            not isinstance(ends, list)
-            or len(ends) != 2
-            or not set(said) <= {"ends", "min", "max"}
-            or not all(type(one) is int and one >= 0 for one in [*ends, *numbers])
-            or sum(ends) >= long
-        ):
-            fail(
-                f'{name}: "{way}" has "ends", which are two numbers of tiles with some left between '
-                'them, and maybe "min" and "max".'
-            )
-
-
 def check(sheet: Any, where: str, size: tuple[int, int]) -> None:
     """Says in words what is wrong with a file somebody changed."""
 
@@ -346,8 +316,11 @@ def check(sheet: Any, where: str, size: tuple[int, int]) -> None:
                     )
                 ):
                     fail(f'{name}: "solid" is 1 to {down} rows of {across} "#" or ".".')
-                if one.get("stretch") is not None:
-                    check_stretch(name, one, tile, (across, down), fail)
+                if one.get("stretch") and any(value % tile for value in one["at"][2:]):
+                    fail(
+                        f'{name}: with "stretch" its "at" has to be whole tiles of {tile} pixels, '
+                        "clear edges too."
+                    )
                 if type(one.get("part", 1)) is not int or one.get("part", 1) < 1:
                     fail(f'{name}: "part" is a number, and nothing you need to change.')
             if kind == "grounds" and any(value % tile for value in one["at"][2:]):
@@ -507,11 +480,11 @@ def read_sheets(root: Path, known: Path, say: list[str]) -> list[Sheet]:
             (len(sheet.said.get(kind, [])), kind) for kind in ("things", "grounds", "joining")
         ]
         parts = {
-            "things": "{} things",
-            "grounds": "{} pieces of ground",
-            "joining": "{} grounds that join up at their edges",
+            "things": ("thing", "things"),
+            "grounds": ("piece of ground", "pieces of ground"),
+            "joining": ("ground that joins up", "grounds that join up"),
         }
-        found = ", ".join(parts[kind].format(count) for count, kind in counts if count)
+        found = ", ".join(f"{count} {parts[kind][count > 1]}" for count, kind in counts if count)
         say.append(f"{sheet.where}: new, with {found or 'nothing found on it'}.")
     return sheets
 

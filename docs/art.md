@@ -114,6 +114,7 @@ A thing in `regions.json`:
 - `seat` is for a thing people can sit on, and says which way they look: `"up"`, `"down"`, `"left"`,
   `"right"`, or `"any"` for a stool, where they look the way they came. Every tile of it that nobody
   can walk on seats one person. The engine's own chairs, sofas, benches and stools have it already.
+- `stretch` is for a thing that is [dragged to size](#things-that-are-dragged-to-size) on a map, such as a rug or a counter.
 - `packages/wa-maps/test/support/prop-game.ts` is a whole example, `catalog.json` included.
 
 Then, in the engine's folder:
@@ -167,15 +168,6 @@ export const game: Game = {
   const pieces = { ...NO_PIECES, railings: { MILL_RAIL: { sides: "MILL_RAIL_SIDES" } } };
   ```
 
-- A table can be dragged out to any size in a room, from two tiles each way. Draw it three tiles each way or more:
-  the outer tiles are its edges and what is between them repeats. Name it in `tables`, and it is with the Tables tool
-  on the Maps page. `platforms` does the same for what people walk on, such as a floor with steps round it, which is
-  with the rugs. Both can be put down as they were drawn too.
-
-  ```ts
-  const pieces = { ...NO_PIECES, tables: ["MILL_BENCH"], platforms: ["MILL_STAGE"] };
-  ```
-
 - A door stands apart from the way it goes in, such as an opening in a cell's bars. Give the bars `"solid": ["#.#"]`,
   so that people walk through the middle, and draw the door with nothing round it, a `wall-mount` two tiles tall. On a
   map, a door put in that opening shuts it. Draw a way there, with a lock or without, and the way says who gets through.
@@ -191,6 +183,48 @@ export const game: Game = {
   publishes all the new ones at once. Those that staff took back stay as they are.
 - The list that people choose from in their homes, and its pictures, are put in place each time the game starts, from
   the finished `map-sheets`. That covers the engine's props and its packs, a setting's and the game's own.
+
+## Things that are dragged to size
+
+A rug, a couch, a pew or a counter can be one thing that map makers drag out as long as they need it. Draw it once, with
+its two ends and one piece of what is between them, and say in `regions.json` which ways it stretches:
+
+```json
+"MILL_COUCH": {
+  "rect": [0, 0, 96, 64],
+  "class": "prop",
+  "collision": { "x": 0, "width": 3, "rows": 1 },
+  "seat": "down",
+  "stretch": { "across": { "ends": [1, 1], "min": 2, "max": 8 } }
+},
+"MILL_CARPET": {
+  "rect": [0, 64, 96, 96],
+  "class": "ground-decal",
+  "collision": "none",
+  "stretch": { "across": {}, "down": {} }
+}
+```
+
+The other fields are the same as for any thing, and are left out here.
+
+- `across` and `down` say which ways it stretches. Leave one out, and it keeps its size that way.
+- `ends` is how many tiles stay as they are at the left and the right, or at the top and the bottom: `[1, 1]` if you
+  don't say. **All that is between them repeats**, always whole. With a cushion two tiles wide, a couch grows by two
+  tiles at a time.
+- `min` and `max` are the smallest and the largest size in tiles, with the ends. The size you drew is between them.
+  Without them it goes from its ends alone to 60.
+- Its `rect` is whole tiles, and its picture has `"keepFrame": true`. Else its clear edges are cut off, and what repeats
+  doesn't join up.
+- What it stands on and its seats are said for the picture as you drew it, and repeat with it. So a longer couch is in the
+  way all along, and has a seat on every cushion. A `ground-decal` lies flat under everything, and people walk on it.
+- The rows that repeat are either all rows it stands on, or none of them. The same goes for the columns.
+
+On the Maps page such a thing has a small arrow in the list. Dragging puts it down at a size, and a click as it was
+drawn. Once it is picked, sliders change its size. It works outdoors and in rooms. In their homes, players put it down
+as it was drawn.
+
+You can add `stretch` to a thing that has been approved: nobody has to look at it again, and maps that have it stay as they
+are. If you change it later, a thing on a map gets the nearest size it can have when somebody builds that map again.
 
 ## Packs of props a game can turn on
 
@@ -349,6 +383,7 @@ you like. To have a picture looked at afresh, delete its file: things then may g
 | `at`      | Left, top, width and height on the picture, in pixels.                                                            |
 | `stands`  | `floor`: people walk round its foot. `small`: they walk over it. `flat`: it lies on the ground. `wall`: it hangs. |
 | `solid`   | May be left out. Which tiles are solid, as in "Props of a game's own".                                            |
+| `stretch` | May be left out. Which ways it is [dragged to size](#things-that-are-dragged-to-size). `at` is whole tiles then.  |
 | `skip`    | `true` leaves one thing out, or the whole sheet when it is at the top.                                            |
 | `grounds` | Pictures of ground, whole tiles each. The map maker has them under Ground, "Picture".                             |
 | `joining` | Ground that joins up at its edges, under Ground, "Your own".                                                      |

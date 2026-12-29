@@ -78,7 +78,11 @@ export function trailing(trail: Point[], behind: number): Point[] {
  * Who lies in the rooms, and who drags whom. Our own server says who is down and who may drag
  * them. The moving is done here, so nobody's browser can carry somebody off.
  */
-export function mindFallen(isSolid: (map: any, at: Point) => boolean) {
+export function mindFallen(
+  isSolid: (map: any, at: Point) => boolean,
+  /** Something else keeps them where they are, also once nobody drags them any more. */
+  isHeld: (player: RpgPlayer) => boolean = () => false,
+) {
   const rooms = new Map<any, Here>();
   const everybody = new Map<string, Person>();
   const drags = new Set<Drag>();
@@ -98,7 +102,7 @@ export function mindFallen(isSolid: (map: any, at: Point) => boolean) {
     const back = everybody.get(drag.whom);
     if (back) {
       pull(drag);
-      back.player.canMove = true;
+      back.player.canMove = !isHeld(back.player);
     }
     tell(drag, { isOver: true, why });
   }
@@ -220,6 +224,11 @@ export function mindFallen(isSolid: (map: any, at: Point) => boolean) {
       release(drag, "They don't want you to drag them.");
     },
     isDown: (map: any, id: string): boolean => !!rooms.get(map)?.down[id],
+    isDragged: (id: string): boolean => [...drags].some(({ whom }) => whom === id),
+    /** Who is down, once more, for a browser that didn't know of all of them. */
+    tell(map: any, player: RpgPlayer): void {
+      player.emit("fallen", rooms.get(map)?.down ?? {});
+    },
     isDragging: (id: string): boolean => [...drags].some(({ by }) => by === id),
     look(map: any): void {
       const here = rooms.get(map);

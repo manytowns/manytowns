@@ -1,3 +1,4 @@
+import type { Stretch } from "../stretch.ts";
 import type { TmjTileLayer } from "../tmj.ts";
 
 /**
@@ -85,6 +86,11 @@ export interface Prefab {
   /** The footprint rows top to bottom, "#" where the thing stands and "." where its box is clear:
    * for one that lies at a slant. All of the footprint without it. */
   solid?: readonly string[];
+  /** Which ways it can be dragged out to a size (stretch.ts). */
+  stretch?: Stretch;
+  /** For one at a size of its own: the column and the row of the drawing that each of its own shows.
+   * Its other numbers are for that size. */
+  drawnFrom?: { columns: readonly number[]; rows: readonly number[] };
   /** Overlays must sit on a host (drape/wall-mount) — linted at stamp time. */
   class?:
     | "prop"

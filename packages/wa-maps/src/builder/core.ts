@@ -54,7 +54,6 @@ const BELOW_ORDER = [
   "sidewalks",
   "markings", // painted on a road
   "decals",
-  "platforms", // walked on, with rugs running up to them
   "structures",
   // banded-building overlay strips (quoins/string/cornice) stack over the
   // brick field at the same anchor row — same-row tie broken by base index.

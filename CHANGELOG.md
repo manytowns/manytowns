@@ -80,9 +80,11 @@ What changed for people who play or run a game, newest first.
   scythe. `swingOf("longsword")` in `packages/api/src/chat/rp-moves.ts` is such an attack. They are drawn by Johannes
   Sjölund, Benjamin K. Smith, bluecarrot16, Daniel Eddeland and others. A site that is already running gets them by
   running `scripts/get-character-parts.sh` again; without them the arm swings and nothing is seen in it.
-- **Tables and platforms of any size.** A game or a pack can name tables that are dragged out in a room with the Tables
-  tool, and platforms with steps that are with the rugs. `castles` has a banquet table, with and without a cloth, and
-  the steps for a throne. See `tables` and `platforms` in `docs/art.md`.
+- **A game's own things can be dragged to size on a map**, such as its rugs, couches, pews and counters. `stretch` in its
+  `regions.json` says which ways one stretches, how many tiles at each end stay as they are, and how small and large it
+  can be. What is between the ends repeats, and so do its seats. See "Things that are dragged to size" in `docs/art.md`.
+- The size of such a thing can be changed after it is put down. In `castles`, two banquet tables and the steps for a
+  throne are dragged out this way. Other props and saved maps stay as they are.
 - **A door can be put in an opening**, such as the one in a cell's bars, and shuts it. A way drawn there says who gets
   through.
 - **A game can give letters, papers and keys its own look.** Its `theme.json` sets the desk's picture and size, the
@@ -113,6 +115,14 @@ What changed for people who play or run a game, newest first.
   `docs/art.md`. A game takes them in with `droppedArt: true` in `readGameProps`; Anytown does that already.
 - Props and ground of a game's own can have a `label`, which is what people read, and a sheet of ground a `shelf`. A
   sheet of ground can hold grounds that join up (`joining`).
+- **A game's server can see where people stand**: everybody in a room, their place and which way they face, and whether
+  two of them could see each other. See "Where people stand" in `docs/a-game.md`.
+- **A game's server can turn, seat and hold a player**, and no page or reload gets round a hold. The player can always
+  break free, and it ends by itself. A game that holds people with `WA.controls.disablePlayerControls()` can keep that or
+  use `figures.hold`.
+- **A game's server can hide a player from others.** Whoever can't see them is sent nothing about them and can't hear
+  them. They see themself half through, with "Unseen" over their name. Staff always see everybody, and somebody hidden
+  can still be reported and muted. It ends by itself. See "Hiding somebody" in `docs/a-game.md`.
 
 ### Changed
 

@@ -63,13 +63,6 @@
       "kind": "fire"
     }
   },
-  "tables": [
-    "BANQUET_TABLE",
-    "BANQUET_TABLE_WITH_CLOTH"
-  ],
-  "platforms": [
-    "DAIS_WITH_STEPS"
-  ],
   "unlit": {
     "GRAND_FIREPLACE_BURNING_A": "GRAND_FIREPLACE_OUT",
     "GRAND_FIREPLACE_BURNING_B": "GRAND_FIREPLACE_OUT",

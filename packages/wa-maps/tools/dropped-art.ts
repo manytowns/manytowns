@@ -51,6 +51,8 @@ const madeOf = (): unknown => {
 /** Says what happened, or nothing when all of it was made before. */
 export function makeDroppedArt(): string {
   if (existsSync(MADE) && madeOf() === digest()) return "";
+  // One that stops halfway starts again, also after somebody took back what stopped it.
+  rmSync(MADE, { force: true });
   const { status, stdout, stderr } = spawnSync(
     "python3",
     ["-W", "ignore", join(TOOLS, "dropped_art.py")],
@@ -63,10 +65,9 @@ export function makeDroppedArt(): string {
     rmSync(join(INTO, "map-sheets"), { recursive: true, force: true });
   }
   mkdirSync(INTO, { recursive: true });
-  // Last, so that one that stopped halfway starts again. The files beside the pictures count too,
-  // and some of them are new.
+  // Counted again, since some of the files beside the pictures are new.
   writeFileSync(MADE, `${JSON.stringify({ from: digest() })}\n`);
-  return stdout.trim();
+  return stdout.trim() || "Made it again.";
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {

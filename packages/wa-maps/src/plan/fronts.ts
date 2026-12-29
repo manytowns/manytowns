@@ -7,8 +7,9 @@ import { buildingShape } from "../../packs/building-footprint.ts";
 import { RUINED_SHOP_FRONTS } from "../../packs/ruined-shops.ts";
 import type { RoomBuilder } from "../builder.ts";
 import { gamePieces, type Front } from "../game-pieces.ts";
+import type { Size } from "../stretch.ts";
 import type { MapPlan, PlanPiece, PlanPoint, PlanRect } from "./map-plan.ts";
-import { PIECES } from "./pieces.ts";
+import { artOf, pieceBox, PIECES } from "./pieces.ts";
 
 const frontOf = (prefab: string): Front | undefined => {
   const fronts = { ...RUINED_SHOP_FRONTS, ...gamePieces().fronts };
@@ -30,9 +31,14 @@ export function frontDoor({ prefab, x, y }: PlanPiece): PlanRect | undefined {
  * ground where there is nothing to hold it. A small thing put on a table or a stall
  * stands on it.
  */
-export function placePiece(plan: MapPlan, prefab: string, at: PlanPoint): PlanPiece {
-  const piece: PlanPiece = { prefab, x: at.x, y: at.y };
-  const { class: kind, w, h } = PIECES[prefab]!;
+export function placePiece(
+  plan: MapPlan,
+  prefab: string,
+  at: PlanPoint,
+  size: Size = {},
+): PlanPiece {
+  const piece: PlanPiece = { prefab, x: at.x, y: at.y, ...size };
+  const { class: kind, w, h } = artOf(piece)!;
   const under = w === 1 && h === 1 ? plan.pieces.find((one) => canCarry(one, at)) : undefined;
   if (under) return { ...piece, anchor: under.y, on: true };
   if ((kind !== "wall-mount" && kind !== "drape") || isFrame(prefab)) return piece;
@@ -58,12 +64,14 @@ export function placePiece(plan: MapPlan, prefab: string, at: PlanPoint): PlanPi
   return { ...piece, anchor: Math.max(...rows), ...(mark ? { over: true } : {}) };
 }
 
-/** Low enough to put something down on, with this tile of its picture above its foot. */
+/** Low enough to put something down on, with this tile of its picture above its foot. One that is
+ * dragged out deeper is a table or a counter, with a longer top. */
 function canCarry(piece: PlanPiece, at: PlanPoint): boolean {
-  const { class: kind, w, h } = PIECES[piece.prefab]!;
+  const { class: kind, w, h, footprintRows, stretch } = artOf(piece)!;
   const across = at.x >= piece.x && at.x < piece.x + w;
   const table = kind === "prop" || (kind === "structure" && !piece.prefab.startsWith("ROOF_"));
-  return table && !piece.on && h === 2 && across && at.y === piece.y - 1;
+  const isLow = h === 2 || (stretch?.down !== undefined && footprintRows >= h - 1);
+  return table && !piece.on && isLow && across && at.y < piece.y && at.y > piece.y - h;
 }
 
 /**
@@ -73,18 +81,14 @@ function canCarry(piece: PlanPiece, at: PlanPoint): boolean {
 export function standWith(plan: MapPlan, piece: PlanPiece): PlanPiece | null {
   const { anchor, on, over: _over, standing: _standing, ...bare } = piece;
   if (on && anchor !== undefined) return bare;
-  const box = boxOfPiece(piece);
+  const box = pieceBox(piece);
   const rows = plan.pieces
     .filter((other) => other !== piece && !other.on && PIECES[other.prefab]!.class !== "flora")
-    .filter((other) => meets(boxOfPiece(other), box))
+    .filter((other) => meets(pieceBox(other), box))
     .map(({ y }) => y);
   return rows.length ? { ...bare, anchor: Math.max(piece.y, ...rows), on: true } : null;
 }
 
-const boxOfPiece = ({ prefab, x, y }: PlanPiece): PlanRect => {
-  const { w, h } = PIECES[prefab]!;
-  return { x, y: y - h + 1, w, h };
-};
 const meets = (a: PlanRect, b: PlanRect): boolean =>
   a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
 
@@ -102,12 +106,13 @@ export function doorsInWays({
     return art?.class === "wall-mount" && art.h > 1;
   });
   if (!doors.length) return [];
-  return pieces.flatMap(({ prefab, x: left, y }) =>
-    [...(PIECES[prefab]?.solid?.at(-1) ?? "")].flatMap((tile, dx, row) => {
+  return pieces.flatMap((piece) =>
+    [...(artOf(piece)?.solid?.at(-1) ?? "")].flatMap((tile, dx, row) => {
       const isWay = tile === "." && row.lastIndexOf("#") > dx && row.indexOf("#") < dx;
+      const { x: left, y } = piece;
       const at = { x: left + dx, y, w: 1, h: 1 };
       const door =
-        tile === "." ? doors.find((one) => one.y === y && meets(boxOfPiece(one), at)) : undefined;
+        tile === "." ? doors.find((one) => one.y === y && meets(pieceBox(one), at)) : undefined;
       if (!door) return [];
       const shut = !door.walk && !areas.some((area) => meets(area, at));
       return [{ x: at.x, y, door, shut }];
@@ -116,8 +121,9 @@ export function doorsInWays({
 }
 
 /** Stamp a front or a gate frame. False for any other piece. */
-export function raiseFront(room: RoomBuilder, { prefab, x, y }: PlanPiece): boolean {
-  const art = PIECES[prefab]!;
+export function raiseFront(room: RoomBuilder, piece: PlanPiece): boolean {
+  const { prefab, x, y } = piece;
+  const art = artOf(piece)!;
   if (isFrame(prefab)) {
     room.stampPrefab(art, x, y);
     for (const post of [x, x + art.w - 1]) room.sealRect(post, y, 1, 1);

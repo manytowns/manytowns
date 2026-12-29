@@ -1,5 +1,6 @@
 import { schema, sql, type Db } from "@manytowns/db";
 import { playedCharacters } from "./npc-plays.ts";
+import { unseenBy } from "./unseen-people.ts";
 import { wornCharacters } from "./worn-looks.ts";
 
 export type RoomCharacter =
@@ -24,6 +25,8 @@ export async function findCharacterInRoom(
   askingPlayerId: string,
   /** The one whose figure was pressed, as the game knows them, when several have that name. */
   uuid?: string | null,
+  /** Also somebody the game hides from them: for a report, or to stop hearing them. */
+  isForSafety = false,
 ): Promise<RoomCharacter> {
   const { rows } = await db.execute<{ playerId: string; name: string; isNpc: boolean }>(sql`
     WITH played AS ${playedCharacters}, worn AS ${wornCharacters()}
@@ -40,8 +43,9 @@ export async function findCharacterInRoom(
       AND person.id <> ${askingPlayerId}
       ${uuid ? sql`AND ${uuid} IN (person.id::text, person.game_user_uuid::text)` : sql``}
       AND NOT (person.is_npc AND seen.id IN (SELECT character_id FROM played))
-    LIMIT 2`);
-  const [found, another] = rows;
+    LIMIT 20`);
+  const hidden = isForSafety || rows.length === 0 ? null : await unseenBy(roomUrl, askingPlayerId);
+  const [found, another] = rows.filter(({ playerId }) => !hidden?.has(playerId));
   if (!found) return { error: "unknown_target" };
   return another ? { error: "ambiguous_target" } : found;
 }
@@ -57,8 +61,23 @@ export interface PersonInRoom {
 
 /** The names of the others in this room, for handing something to one of them. */
 export async function othersInRoom(db: Db, roomUrl: string, playerId: string): Promise<string[]> {
-  const others = (await peopleInRoom(db, roomUrl)).filter((one) => one.playerId !== playerId);
+  const others = (await peopleSeenBy(db, roomUrl, playerId)).filter(
+    (one) => one.playerId !== playerId,
+  );
   return [...new Set(others.map(({ name }) => name))].sort((a, b) => a.localeCompare(b));
+}
+
+/** The same without whoever the game hides from this player. */
+export async function peopleSeenBy(
+  db: Db,
+  roomUrl: string,
+  playerId: string,
+): Promise<PersonInRoom[]> {
+  const [people, hidden] = await Promise.all([
+    peopleInRoom(db, roomUrl),
+    unseenBy(roomUrl, playerId),
+  ]);
+  return people.filter((one) => !hidden.has(one.playerId));
 }
 
 /** Everybody last seen in this room. The game itself knows who is still there. */
