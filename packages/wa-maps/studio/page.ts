@@ -88,6 +88,7 @@ import {
   changeBuilding,
   clearTrees,
   doorsOfBuilding,
+  dragOut,
   freeAreaName,
   GROUNDS,
   hangGate,
@@ -106,6 +107,7 @@ import {
   raiseWall,
   rectCorners,
   removePicked,
+  resizePiece,
   turnSideGate,
   WOODS,
   type Concern,
@@ -146,7 +148,9 @@ import {
   SIDEWALK,
   type Overlay,
 } from "../src/plan/overlays.ts";
-import { PIECES } from "../src/plan/pieces.ts";
+import { artOf, PIECES } from "../src/plan/pieces.ts";
+import type { Prefab } from "../src/builder.ts";
+import { stretchSizes } from "../src/stretch.ts";
 import { readMapPlan } from "../src/plan/read-plan.ts";
 import {
   areaTitle,
@@ -468,8 +472,8 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
   const slab = { kind: "deck" as "deck" | "rock" | "closed" };
   const things = { shelf: 0, prefab: "", find: "" };
   const floor = { lay: true, name: "" };
-  const rug = { color: 1, look: "" };
-  const table = { cloth: false, look: "" };
+  const rug = { color: 1 };
+  const table = { cloth: false };
   /** The next drag shows which wall opens for the hidden door that is picked. */
   let showingWall = false;
   let draft: BuildingRecord = {
@@ -872,11 +876,31 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
     return standing(0) ?? standing(1);
   };
 
+  /** The thing that would be put down, as it would stand there. */
+  function ghost(
+    c: CanvasRenderingContext2D,
+    piece: PlanPiece,
+    box: (r: PlanRect, color: string, fill?: string, dash?: boolean) => void,
+  ): void {
+    const at = pieceBox(piece);
+    box(at, "#ffffff", undefined, true);
+    const art = artOf(piece)!;
+    const sheet = thumbs.get(art.pack);
+    if (!sheet) return;
+    c.globalAlpha = 0.75;
+    drawArt(c, sheet, art, at, 1);
+    c.globalAlpha = 1;
+  }
+
   function paintCursor(
     c: CanvasRenderingContext2D,
     line: number,
     box: (r: PlanRect, color: string, fill?: string, dash?: boolean) => void,
   ): void {
+    if (drag?.kind === "rect" && tool === "things") {
+      ghost(c, dragOut(things.prefab, drag.from, drag.to, here()), box);
+      return;
+    }
     if (drag?.kind === "rect") {
       box(
         tool === "ground" && brush.layer === "markings" ? markedRect(drag) : dragRect(drag),
@@ -901,16 +925,7 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
     } else if (tool === "trees") {
       round(brush.treeSize, hoverAt.x, hoverAt.y, brush.clear ? "#e4572e" : "#9be08a");
     } else if (tool === "things" && things.prefab) {
-      const piece = { prefab: things.prefab, ...hover };
-      box(pieceBox(piece), "#ffffff", undefined, true);
-      const art = PIECES[things.prefab]!;
-      const sheet = thumbs.get(art.pack);
-      if (sheet) {
-        const b = pieceBox(piece);
-        c.globalAlpha = 0.75;
-        drawArt(c, sheet, art, b, 1);
-        c.globalAlpha = 1;
-      }
+      ghost(c, { prefab: things.prefab, ...hover }, box);
     } else if (tool === "building") {
       const at = placeDraft(hover);
       const reason = buildingRefusal(at);
@@ -1077,7 +1092,8 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
         return;
       case "things":
         if (!things.prefab) say("Pick something from the list first.", true);
-        else edit(amend({ pieces: [...here().pieces, newPiece(tile)] }));
+        else if (PIECES[things.prefab]!.stretch) drag = { kind: "rect", from: tile, to: tile };
+        else putDown({ prefab: things.prefab, ...tile });
         return;
       case "start": {
         const there = plan.spawn.findIndex((s) => s.x === tile.x && s.y === tile.y);
@@ -1090,9 +1106,14 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
   }
   let behind: Picked | RoomPicked | null = null;
 
-  function newPiece(tile: PlanPoint): PlanPiece {
-    const piece: PlanPiece = { prefab: things.prefab, ...tile };
-    const { class: kind, w, h: tall } = PIECES[things.prefab]!;
+  const putDown = (piece: PlanPiece): boolean =>
+    edit(amend({ pieces: [...here().pieces, newPiece(piece)] }));
+
+  /** This thing with what it stands on or hangs from, where it is put down. */
+  function newPiece(piece: PlanPiece): PlanPiece {
+    const { prefab, x, y, ...size } = piece;
+    const tile = { x, y };
+    const { class: kind, w, h: tall } = artOf(piece)!;
     const room = roomIn(plan);
     if (room) {
       const wall = room.tiles[tile.y]?.[tile.x] === "#";
@@ -1101,7 +1122,7 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
       }
       return w === 1 && tall === 1 && canStandOn(room, tile) ? { ...piece, on: true } : piece;
     }
-    return placePiece(plan, things.prefab, tile);
+    return placePiece(plan, prefab, tile, size);
   }
 
   /** Markings and pictures are dragged out, never brushed on. */
@@ -1217,6 +1238,8 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
     const rect = dragRect(done);
     if (showingWall) {
       openWall(rect);
+    } else if (tool === "things") {
+      putDown(dragOut(things.prefab, done.from, done.to, here()));
     } else if (tool === "ground" && brush.layer === "picture") {
       const { w, h } = gameGrounds()[brush.picture]!;
       // A click puts it down as it is, as far as the map goes.
@@ -1252,19 +1275,11 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
       edit(inRoom((room) => layFloor(room, rect, floor.lay, floor.name || room.floor)));
       drawPanel();
     } else if (tool === "rugs") {
-      if (rug.look && (rect.w < 2 || rect.h < 2)) {
-        say("A platform is at least two tiles each way.", true);
-      } else {
-        const laid = { color: rug.color, ...rect, ...(rug.look ? { look: rug.look } : {}) };
-        edit(inRoom((room) => ({ ...room, rugs: [...room.rugs, laid] })));
-      }
+      edit(inRoom((room) => ({ ...room, rugs: [...room.rugs, { color: rug.color, ...rect }] })));
     } else if (tool === "tables") {
       if (rect.w < 2 || rect.h < 2) say("A table is at least two tiles each way.", true);
       else {
-        const top = {
-          ...rect,
-          ...(table.look ? { look: table.look } : table.cloth ? { cloth: true } : {}),
-        };
+        const top = { ...rect, ...(table.cloth ? { cloth: true } : {}) };
         edit(inRoom((room) => ({ ...room, tables: [...room.tables, top] })));
       }
     } else if (tool === "zones") {
@@ -1588,6 +1603,7 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
   ): HTMLElement {
     const input = h("input", {
       type: "range",
+      name,
       min: String(range.min),
       max: String(range.max),
       step: String(range.step ?? 1),
@@ -1598,7 +1614,14 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
       out.textContent = words(Number(input.value));
       change(Number(input.value));
     });
-    input.addEventListener("change", () => done(Number(input.value)));
+    input.addEventListener("change", () => {
+      const focused = document.activeElement === input;
+      done(Number(input.value));
+      // The panel may have been drawn again. The arrow keys go on where they were.
+      if (focused && !input.isConnected) {
+        panel.querySelector<HTMLInputElement>(`input[name="${CSS.escape(name)}"]`)?.focus();
+      }
+    });
     return h("label", { className: "ms-field-row" }, h("span", {}, name, " ", out), input);
   }
 
@@ -1881,27 +1904,25 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
         ];
       }
       case "rugs":
-        return rugChoices(rug, ({ color, look }) => {
-          rug.color = color;
-          rug.look = look ?? "";
-          drawPanel();
-        });
+        return [
+          rugSwatches(rug.color, (color) => (rug.color = color)),
+          ...others("More to drag out", ({ class: kind }) => kind === "ground-decal"),
+        ];
       case "tables":
         return [
           choices(
             [
               { value: "bare", name: "Bare wood" },
               { value: "cloth", name: "Tablecloth" },
-              ...(gamePieces().tables ?? []).map((name) => ({ value: name, name: plain(name) })),
             ],
-            table.look || (table.cloth ? "cloth" : "bare"),
+            table.cloth ? "cloth" : "bare",
             (kind) => {
               table.cloth = kind === "cloth";
-              table.look = kind === "cloth" || kind === "bare" ? "" : kind;
               drawPanel();
             },
           ),
           h("p", { className: "ms-hint" }, "Put things on it with Things: they stand on its top."),
+          ...others("More to drag out", ({ class: kind }) => kind === "prop"),
         ];
       case "start":
         return [
@@ -2206,23 +2227,26 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
       change,
     );
 
-  /** The rugs, and the platforms that the game has. */
-  function rugChoices(
-    { color, look = "" }: { color: number; look?: string },
-    change: (next: { color: number; look?: string }) => void,
-  ): HTMLElement[] {
-    const rugs = rugSwatches(look ? 0 : color, (next) => change({ color: next }));
-    const platforms = gamePieces().platforms ?? [];
-    if (!platforms.length) return [rugs];
-    const shelf = h("div", { className: "ms-shelf" });
-    for (const name of platforms) {
-      const el = h("button", { type: "button", title: plain(name) }, artCanvas(PIECES[name]!, 60));
-      el.setAttribute("aria-label", plain(name));
-      el.setAttribute("aria-pressed", String(name === look));
-      el.addEventListener("click", () => change({ color, look: name }));
-      shelf.append(el);
+  /** Things that are dragged out too. They are with the other things. */
+  function others(name: string, isKind: (art: Prefab) => boolean): HTMLElement[] {
+    const names = config.shelves
+      .flatMap(({ pieces }) => pieces)
+      .filter((one) => {
+        const art = PIECES[one]!;
+        return art.stretch && isKind(art) && !missing.has(art.pack);
+      });
+    if (!names.length) return [];
+    const list = h("div", { className: "ms-shelf" });
+    for (const one of names) {
+      const el = h("button", { type: "button", title: plain(one) }, picture(one, 60));
+      el.setAttribute("aria-label", plain(one));
+      el.addEventListener("click", () => {
+        things.prefab = one;
+        setTool("things");
+      });
+      list.append(el);
     }
-    return [rugs, h("p", { className: "ms-facts" }, "Platforms"), shelf];
+    return [h("p", { className: "ms-facts" }, name), list];
   }
 
   /** What a room's walls and floor are made of. */
@@ -2324,24 +2348,14 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
         return [...areaForm(what.index), remove];
       case "rug":
         return [
-          ...rugChoices(room.rugs[what.index]!, ({ color, look }) => {
-            const { w, h: deep } = room.rugs[what.index]!;
-            if (look && (w < 2 || deep < 2)) {
-              say("A platform is at least two tiles each way.", true);
-              return;
-            }
+          rugSwatches(room.rugs[what.index]!.color, (color) =>
             edit(
               inRoom((now) => ({
                 ...now,
-                rugs: now.rugs.map((one, i) => {
-                  if (i !== what.index) return one;
-                  const { look: _, ...plainRug } = one;
-                  return { ...plainRug, color, ...(look ? { look } : {}) };
-                }),
+                rugs: now.rugs.map((one, i) => (i === what.index ? { ...one, color } : one)),
               })),
-            );
-            drawPanel();
-          }),
+            ),
+          ),
           remove,
         ];
       case "table":
@@ -2478,9 +2492,39 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
     ];
   }
 
+  /** How large it is, for one that stretches: as far as there is room for on the map. */
+  function sizing(piece: PlanPiece): HTMLElement[] {
+    const { x, y, w, h: tall } = pieceBox(piece);
+    const { width, height } = here();
+    const { index } = picked!;
+    const long = (name: string, way: "across" | "down", now: number, room: number) => {
+      const sizes = stretchSizes(PIECES[piece.prefab]!, way).filter((size) => size <= room);
+      if (sizes.length < 2) return [];
+      const [min, next] = sizes as [number, number];
+      const range = { min, max: sizes.at(-1)!, step: next - min, value: now };
+      let from: MapPlan | undefined;
+      const change = (size: number) => {
+        // Every step of the slider makes another of it, and one undo takes back the whole drag.
+        const { pieces } = here();
+        const to = way === "across" ? { w: size } : { h: size };
+        const resized = resizePiece(pieces, pieces[index]!, to);
+        if (resized) {
+          if (from && past.at(-1) === from) past.pop();
+          from ??= plan;
+          message = null;
+          edit(amend({ pieces: resized }), from);
+          drawStatus();
+        } else say("Something stands on the part that would go. Move it first.", true);
+      };
+      return [slider(name, range, change, tiles, drawPanel)];
+    };
+    return [...long("Across", "across", w, width - x), ...long("Down", "down", tall, height - y)];
+  }
+
   const piecePanel = (piece: PlanPiece): HTMLElement[] => [
-    h("div", { className: "ms-picture" }, picture(piece.prefab, 96)),
+    h("div", { className: "ms-picture" }, artCanvas(artOf(piece)!, 96)),
     h("p", {}, plain(piece.prefab)),
+    ...sizing(piece),
     ...standingOf(piece),
     ...passable(piece),
     button("Place another like it", () => {
@@ -3458,25 +3502,27 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
   const thumbs = new Map<string, HTMLImageElement>();
   /** Sheets this game doesn't have yet: what is on them can't be placed. */
   const missing = new Set<string>();
+  type Art = PlanRect & Pick<Prefab, "pack" | "drawnFrom">;
   /** Draws a thing from its sheet, whose tiles each have a border when the game serves it. */
   function drawArt(
     c: CanvasRenderingContext2D,
     sheet: HTMLImageElement,
-    art: PlanRect,
+    art: Art,
     at: PlanPoint,
     size: number,
   ): void {
     const gutter = config.gutter ?? 0;
     const from = (tile: number) => tile * (TILE + 2 * gutter) + gutter;
     for (const { x, y } of rectTiles({ x: 0, y: 0, w: art.w, h: art.h })) {
-      const [sx, sy] = [from(art.x + x), from(art.y + y)];
+      const { columns, rows } = art.drawnFrom ?? {};
+      const [sx, sy] = [from(art.x + (columns?.[x] ?? x)), from(art.y + (rows?.[y] ?? y))];
       c.drawImage(sheet, sx, sy, TILE, TILE, at.x + x * size, at.y + y * size, size, size);
     }
   }
 
   const picture = (name: string, size: number): HTMLElement => artCanvas(PIECES[name]!, size);
 
-  function artCanvas(art: PlanRect & { pack: string }, size: number): HTMLElement {
+  function artCanvas(art: Art, size: number): HTMLElement {
     const el = h("canvas", { width: art.w * TILE, height: art.h * TILE });
     const scale = Math.min(size / (art.w * TILE), size / (art.h * TILE), 2);
     el.setAttribute(
@@ -3530,6 +3576,12 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
         el.dataset.piece = name;
         el.setAttribute("aria-label", plain(name));
         el.setAttribute("aria-pressed", String(name === things.prefab));
+        const { stretch } = PIECES[name]!;
+        if (stretch) {
+          el.title = `${plain(name)}, can be dragged to size`;
+          el.setAttribute("aria-label", el.title);
+          el.dataset.stretch = !stretch.down ? "\u2194" : !stretch.across ? "\u2195" : "\u2921";
+        }
         el.addEventListener("click", () => {
           things.prefab = name;
           list
@@ -3537,6 +3589,7 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
             .forEach((b) => b.setAttribute("aria-pressed", "false"));
           el.setAttribute("aria-pressed", "true");
           chosen.textContent = plain(name);
+          drawHow();
           void view
             .sheet(PIECES[name]!.pack)
             .then((sheet) => thumbs.set(PIECES[name]!.pack, sheet));
@@ -3554,6 +3607,13 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
       { className: "ms-chosen" },
       things.prefab ? plain(things.prefab) : "Nothing picked",
     );
+    const how = h(
+      "p",
+      { className: "ms-hint" },
+      "Drag it out to the size you want, or click to put it down as it is here.",
+    );
+    const drawHow = () => (how.hidden = !PIECES[things.prefab]?.stretch);
+    drawHow();
     if (things.prefab) {
       const { pack } = PIECES[things.prefab]!;
       void view.sheet(pack).then((sheet) => thumbs.set(pack, sheet));
@@ -3573,6 +3633,7 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
         },
       ),
       chosen,
+      how,
       count,
       list,
     );
@@ -3901,7 +3962,8 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
 
   window.addEventListener("keydown", (event) => {
     const typing =
-      event.target instanceof Element && event.target.closest("input,textarea,select,dialog");
+      event.target instanceof Element &&
+      event.target.closest('input:not([type="range"]),textarea,select,dialog');
     if (typing) return;
     const command = event.ctrlKey || event.metaKey;
     const key = event.key.toLowerCase();

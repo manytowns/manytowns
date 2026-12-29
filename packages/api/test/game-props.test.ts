@@ -3,6 +3,8 @@ import { shippedPacks } from "@manytowns/wa-maps/packs/shipped.ts";
 import { NO_GAME_ROOMS, useGameRooms } from "@manytowns/wa-maps/src/game-rooms.ts";
 import { ENGINE_PROPS } from "@manytowns/wa-maps/packs/prop-prefabs.ts";
 import type { GameProps } from "@manytowns/wa-maps/src/game-props.ts";
+import { compileMapPlan } from "@manytowns/wa-maps/src/plan/compile.ts";
+import { blankPlan } from "@manytowns/wa-maps/src/plan/edit.ts";
 import { readGameProps } from "@manytowns/wa-maps/src/read-game-props.ts";
 import { makeGameProps } from "@manytowns/wa-maps/tools/game-props.ts";
 import type { Db } from "@manytowns/db";
@@ -85,6 +87,36 @@ describe("what people can sit on", () => {
     const lamp = both.items.find(({ prefabName }) => prefabName === "MILL_LAMP")!;
     expect(seats.props[lamp.manifestKey]).toEqual({ faces: "left", places: [[0, 1]] });
     expect(Object.keys(seats.props)).toHaveLength(SEATS + 1);
+  });
+
+  it("is every cushion of one that was dragged longer", () => {
+    // The lamp, as if it were a couch: its one seat is the tile that repeats.
+    const [sheet, ...others] = props.sheets;
+    const lamp = {
+      ...sheet!.prefabs["MILL_LAMP"]!,
+      stretch: { across: { ends: [0, 0] as const } },
+    };
+    const longer = {
+      ...props,
+      sheets: [{ ...sheet!, prefabs: { ...sheet!.prefabs, MILL_LAMP: lamp } }, ...others],
+    };
+    useGameRooms({ ...NO_GAME_ROOMS, props: longer });
+    const field = {
+      ...blankPlan("Field", 40, 30),
+      pieces: [{ prefab: "MILL_LAMP", x: 5, y: 9, w: 4 }],
+    };
+    const { tmj } = compileMapPlan(field, { slug: "test", entityCollections: [] });
+    const list = seatList(withPropsOf(longer, engine).manifest, longer);
+    const { firstgid } = tmj.tilesets.find(({ name }) => name === sheet!.packName)!;
+    const seats = tmj.layers.flatMap((layer) =>
+      "data" in layer
+        ? layer.data.flatMap((tile, at) => {
+            const faces = list.tiles[sheet!.packName]![tile - firstgid];
+            return faces ? [[at % tmj.width, Math.floor(at / tmj.width), faces]] : [];
+          })
+        : [],
+    );
+    expect(seats).toEqual([5, 6, 7, 8].map((column) => [column, 9, "left"]));
   });
 });
 

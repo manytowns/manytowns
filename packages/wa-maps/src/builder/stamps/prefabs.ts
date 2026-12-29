@@ -114,13 +114,14 @@ export function withPrefabs<TBase extends Ctor<RoomBuilderCore>>(Base: TBase) {
       if (kind !== "ground-decal") {
         this.placeExtent({ label, anchorRow, extent, footprint, exempt });
       }
+      const { drawnFrom } = prefab;
       for (let row = 0; row < prefab.h; row++) {
         const target = row < overhead ? aboveLayer! : lower;
         for (let col = 0; col < prefab.w; col++) {
           const gid =
             entry.firstgid +
-            (prefab.y + row) * entry.pack.columns +
-            (prefab.x + col);
+            (prefab.y + (drawnFrom?.rows[row] ?? row)) * entry.pack.columns +
+            (prefab.x + (drawnFrom?.columns[col] ?? col));
           // drapes intentionally overlay their host (tarp over logs) — don't
           // track/flag them as overwrites (L14 false-positive otherwise).
           this.stampInto(target, x + col, yTop + row, gid, kind !== "drape");

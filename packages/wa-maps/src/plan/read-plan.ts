@@ -103,16 +103,6 @@ function way(value: unknown, label: string): PlanWay {
   };
 }
 
-/** What a table or a rug is drawn from, if it is not one of the engine's own. */
-const look = (from: Json, known: readonly string[] = []): { look?: string } => {
-  const name = from["look"];
-  if (name === undefined) return {};
-  if (typeof name !== "string" || !known.includes(name)) {
-    fail(`The map uses something this page does not have: ${String(name).slice(0, 60)}.`);
-  }
-  return { look: name };
-};
-
 /** Readers for what stands on a map, or in a room, of this size. */
 function within(width: number, height: number) {
   const spot = (at: Json, what: string) => ({
@@ -133,9 +123,15 @@ function within(width: number, height: number) {
     if (typeof prefab !== "string" || !Object.hasOwn(PIECES, prefab)) {
       fail(`The map uses something this page does not have: ${String(prefab).slice(0, 60)}.`);
     }
+    const long = (way: "w" | "h", most: number) =>
+      piece[way] === undefined
+        ? {}
+        : { [way]: whole(piece[way], 1, most, "A thing on the map has a size it cannot have.") };
     return {
       prefab,
       ...spot(piece, "A thing on the map"),
+      ...long("w", width),
+      ...long("h", height),
       ...(piece["walk"] === true ? { walk: true } : {}),
       ...(piece["anchor"] === undefined
         ? {}
@@ -278,12 +274,10 @@ function readRoom(from: Json): RoomPlan {
     rugs: each(from["rugs"], "A rug", (rug) => ({
       color: whole(rug["color"], 1, ROOM_RUGS, "The map uses a rug this page does not have."),
       ...box(rug, "A rug"),
-      ...look(rug, gamePieces().platforms),
     })),
     tables: each(from["tables"], "A table", (table) => ({
       ...box(table, "A table"),
       ...(table["cloth"] === true ? { cloth: true } : {}),
-      ...look(table, gamePieces().tables),
     })),
     pieces: each(from["pieces"], "A thing in a room", piece),
     areas: withZoneNames(each(from["areas"], "A way out", area)),
