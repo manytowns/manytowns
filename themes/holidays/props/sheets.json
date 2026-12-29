@@ -959,7 +959,7 @@
           ],
           "source": {
             "candidateId": "AUTHORED_HOLIDAYS_DRAWN_R00C06_007",
-            "sourceSha256": "2e2efb1c164ec2e1776b75d9d3b4cd28d4fb1e0a68ffb895b5fb99c478fa86da",
+            "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
             "candidateSha256": "0dfa4c8f999f452f7051a77eb4268d543567ac57aa693075ca715b1030379f22",
             "selectionSha256": "4175a47e533843fd6299c0bedc63c766972d05530332f1a498e43858c5090fcf"
           }
@@ -986,9 +986,9 @@
           ],
           "source": {
             "candidateId": "AUTHORED_HOLIDAYS_DRAWN_R00C08_008",
-            "sourceSha256": "2e2efb1c164ec2e1776b75d9d3b4cd28d4fb1e0a68ffb895b5fb99c478fa86da",
-            "candidateSha256": "9826401c507197e2f55213743f2a37adc18db3cb7967676eb2b4ad999b69443d",
-            "selectionSha256": "2263f5c1e11272a25e8aa3a53342a8d27e578b63072d8e61d58e123bb3953b41"
+            "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
+            "candidateSha256": "242f675216c7c055836f496b5f96000be690deee99a56120c05cd51ac604c739",
+            "selectionSha256": "74a17186fdbcc34e35ea90aba6fb37e2329f90febf8d2470bf3d34769d5360ee"
           }
         },
         "BIRTHDAY_CAKE_LIT_B": {
@@ -1013,9 +1013,9 @@
           ],
           "source": {
             "candidateId": "AUTHORED_HOLIDAYS_DRAWN_R00C09_009",
-            "sourceSha256": "2e2efb1c164ec2e1776b75d9d3b4cd28d4fb1e0a68ffb895b5fb99c478fa86da",
-            "candidateSha256": "c97a964592b5829b0f6fd1e16f6a1aba83d84768b69e2b0b1438b31012cb73c0",
-            "selectionSha256": "421240b22bb75db05768faaaa179a99e740d6f843a55a3d21c9876b24b84094a"
+            "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
+            "candidateSha256": "f05ed16421f6d8b40732e7cf6fe5dd6056956ae5701efa37248554b00b230e08",
+            "selectionSha256": "00c36655378ac05b7c5a029ef3af7df8d006df7f45882230f6f559d7176f400a"
           }
         },
         "BIRTHDAY_CAKE_UNLIT": {
@@ -1040,9 +1040,9 @@
           ],
           "source": {
             "candidateId": "AUTHORED_HOLIDAYS_DRAWN_R00C10_010",
-            "sourceSha256": "2e2efb1c164ec2e1776b75d9d3b4cd28d4fb1e0a68ffb895b5fb99c478fa86da",
-            "candidateSha256": "520d5d0427fcb6835574a6a976eeea25fcf2916a3326d336f0f50e1d7010d570",
-            "selectionSha256": "f81d529d48a8a15a8c27d6861e8ed500f5f444940061a4693234c922e8b2d158"
+            "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
+            "candidateSha256": "b6c8822e135d3cc405fe4b01daa7187e81769fe74ac601a1c67b4adcdbd8b8cb",
+            "selectionSha256": "51c8f1f6f22ca7dd3ecbe8a155e7bfa1bcf0492cc5ddf19440fe8fa48f572966"
           }
         },
         "BLUE_AND_WHITE_BALLOONS": {
@@ -1070,9 +1070,9 @@
           ],
           "source": {
             "candidateId": "AUTHORED_HOLIDAYS_DRAWN_R00C00_001",
-            "sourceSha256": "2e2efb1c164ec2e1776b75d9d3b4cd28d4fb1e0a68ffb895b5fb99c478fa86da",
-            "candidateSha256": "3f4edf7ea15b9a812ff340fec4e1d5c0466fac88f2aa8ab06a5c84b5d524f243",
-            "selectionSha256": "8d95c815a84fb81bdbf605104248d4c7443d8ece8447dbebf7cf435c73848f83"
+            "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
+            "candidateSha256": "e49fa32b46227c2637c05754793d4a550a62b17a04f429837370226296a95895",
+            "selectionSha256": "ca06aebc9a89667a7e2ebf2db609c6f630222c89612618be05510300d68e9b96"
           }
         },
         "BOWL_OF_CANDY": {
@@ -1097,9 +1097,9 @@
           ],
           "source": {
             "candidateId": "AUTHORED_HOLIDAYS_DRAWN_R00C11_011",
-            "sourceSha256": "2e2efb1c164ec2e1776b75d9d3b4cd28d4fb1e0a68ffb895b5fb99c478fa86da",
-            "candidateSha256": "f486f9756c0a0ad28de9a46cef8d886c79c33414017bc963d373d5d24eb984c2",
-            "selectionSha256": "3a37f4090df0600ad6c051145e2862b933b4df477c49a30e34f1cc2a6ed4aa22"
+            "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
+            "candidateSha256": "2e7198a24e409f69dc46dfec1252af22680aa777409da4c02a480e6ba499b646",
+            "selectionSha256": "aea9bebaefabf740d1a8652859edf2eaf6f4a1e4ef0d2226a28a8c8d2e8df22f"
           }
         },
         "BRIGHT_BALLOONS": {
@@ -1127,9 +1127,9 @@
           ],
           "source": {
             "candidateId": "AUTHORED_HOLIDAYS_DRAWN_R00C01_002",
-            "sourceSha256": "2e2efb1c164ec2e1776b75d9d3b4cd28d4fb1e0a68ffb895b5fb99c478fa86da",
-            "candidateSha256": "c3a880a146c44d2b7e141454114517b78fbecd6d76633477173849f85bf7b69d",
-            "selectionSha256": "9869aeae80d59f584c223c253dc61c3933882ef0ff9a15486beb5e3fab891146"
+            "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
+            "candidateSha256": "48170b72c174a294eafcf358c3a9ed2d1d26e4bf6c60e007d2b47e8b13957c12",
+            "selectionSha256": "db3482cc4da684cd22a9c45a3bd3d106f7d99a6030f7b08a1afaac5af4bd204a"
           }
         },
         "BRIGHT_BUNTING": {
@@ -1154,7 +1154,7 @@
           ],
           "source": {
             "candidateId": "AUTHORED_HOLIDAYS_DRAWN_R00C12_012",
-            "sourceSha256": "2e2efb1c164ec2e1776b75d9d3b4cd28d4fb1e0a68ffb895b5fb99c478fa86da",
+            "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
             "candidateSha256": "7c6af48258f2d03af7589801d14df6c79116236d2cc91060ddb2ae6924cd2110",
             "selectionSha256": "e052c40eb007f9609d41093b92f2fcc264749ee2ec3f090335507a987ee4bce5"
           }
@@ -1184,9 +1184,9 @@
           ],
           "source": {
             "candidateId": "AUTHORED_HOLIDAYS_DRAWN_R00C14_013",
-            "sourceSha256": "2e2efb1c164ec2e1776b75d9d3b4cd28d4fb1e0a68ffb895b5fb99c478fa86da",
-            "candidateSha256": "555f8f329467069e884cd1d2e1882733d49319ed384774bf9800228477a912e4",
-            "selectionSha256": "c8b4c6c3b000a73c09d14df90d94b64e4540499ccfba3d09b8047dacd8beb30a"
+            "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
+            "candidateSha256": "d7049721c7a3f57dc93dd9a10f88fa42095a2383c82c7fbf44c712fa469ced84",
+            "selectionSha256": "5b25abc942e56ff0868038a5268a0ee7d379fc14fb51e86a962cc434b0b5ae1e"
           }
         },
         "CARVED_PUMPKIN_LIT_B": {
@@ -1214,9 +1214,9 @@
           ],
           "source": {
             "candidateId": "AUTHORED_HOLIDAYS_DRAWN_R00C15_014",
-            "sourceSha256": "2e2efb1c164ec2e1776b75d9d3b4cd28d4fb1e0a68ffb895b5fb99c478fa86da",
-            "candidateSha256": "bfa72267a559e911fbb6e4e2ff4cb8c1cbae6d203b7ed442fb8857e627d5ba36",
-            "selectionSha256": "3006f51a1b152beb85ca6be7803bcb774d1b3c250cc76d5def5ae61bd9e98ef2"
+            "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
+            "candidateSha256": "68cd26af064cdb1fd1bcfb53db818dfbff468112d3b02b03e395421e18813236",
+            "selectionSha256": "7c811784b8cb44135d164b51866fa331e25e85555e45abd9285095e984762e4f"
           }
         },
         "CARVED_PUMPKIN_UNLIT": {
@@ -1244,9 +1244,9 @@
           ],
           "source": {
             "candidateId": "AUTHORED_HOLIDAYS_DRAWN_R02C00_015",
-            "sourceSha256": "2e2efb1c164ec2e1776b75d9d3b4cd28d4fb1e0a68ffb895b5fb99c478fa86da",
-            "candidateSha256": "d548b19fbb76e6460c35bfeeabea4bead4636b9432e21e54f85e7bcbc57a147f",
-            "selectionSha256": "3a2ce5ce2f38886ec5c1da2338c7a1ed054c7936b8997ed420f71d352c607dea"
+            "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
+            "candidateSha256": "9b50fa3aef31aa08bfdb4be56ab71057c358b7a8850af088b54454dd38291e9e",
+            "selectionSha256": "d5f3e786220e742b6f491d7ef8f5543160980ee91553de25ef3737e491c968dd"
           }
         },
         "GINGERBREAD_HOUSE": {
@@ -1271,9 +1271,9 @@
           ],
           "source": {
             "candidateId": "AUTHORED_HOLIDAYS_DRAWN_R02C01_016",
-            "sourceSha256": "2e2efb1c164ec2e1776b75d9d3b4cd28d4fb1e0a68ffb895b5fb99c478fa86da",
-            "candidateSha256": "0f0eaf1698fa5bd28034650f6673b0ca42f50bcfa85e11fbc56bb0aef5ba7e95",
-            "selectionSha256": "fb9961153b8fda5f9a0dab4884df3ea74c2253420d0d1cfb350106443536ea67"
+            "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
+            "candidateSha256": "8bd49301b9347b4f799c1aa5bcef1b5a390149f97a5ccb188078a10461e47c00",
+            "selectionSha256": "70aae49d3156b85ecae51449cf81c8161dd0a4b6eb55e0c93015da8bd882912c"
           }
         },
         "GRAVESTONE": {
@@ -1301,9 +1301,9 @@
           ],
           "source": {
             "candidateId": "AUTHORED_HOLIDAYS_DRAWN_R02C02_017",
-            "sourceSha256": "2e2efb1c164ec2e1776b75d9d3b4cd28d4fb1e0a68ffb895b5fb99c478fa86da",
-            "candidateSha256": "2f3964b8cd182bb5cc9ac5d31fc08d0e61fb6c962aceaa75963f5f9ba19d5eab",
-            "selectionSha256": "078323b0b76407d3bb5176c42673f8f7f4cf73da1d4b308cc76e4f94355b2631"
+            "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
+            "candidateSha256": "02f6c8c05b9eb5df613811dd89d9fdb8f0a8cf70ed626e96ad6ea9ee2fcd0fa9",
+            "selectionSha256": "fb8b569e7379b7486552594900141216371fb9a4ecb40d075effc4aab4e60780"
           }
         },
         "GREEN_STOCKING": {
@@ -1328,7 +1328,7 @@
           ],
           "source": {
             "candidateId": "AUTHORED_HOLIDAYS_DRAWN_R02C03_018",
-            "sourceSha256": "2e2efb1c164ec2e1776b75d9d3b4cd28d4fb1e0a68ffb895b5fb99c478fa86da",
+            "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
             "candidateSha256": "b1a8cac37a10253e483727d317c8d82366647ae106a0e8f52692d17e0f1f9e09",
             "selectionSha256": "98167c465ebc663702052eee1149fb538f8fbf8654e3b16601a9b58047c6ee0e"
           }
@@ -1355,7 +1355,7 @@
           ],
           "source": {
             "candidateId": "AUTHORED_HOLIDAYS_DRAWN_R00C02_003",
-            "sourceSha256": "2e2efb1c164ec2e1776b75d9d3b4cd28d4fb1e0a68ffb895b5fb99c478fa86da",
+            "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
             "candidateSha256": "916c1af438657cf977c71bc48945004f647996f78f4b7bd722cffb9e4cb70762",
             "selectionSha256": "58e81ae969af0fafd629eccacd5dc965fe0a2feedb0abeed91de1fd7d136ac2c"
           }
@@ -1382,9 +1382,9 @@
           ],
           "source": {
             "candidateId": "AUTHORED_HOLIDAYS_DRAWN_R02C04_019",
-            "sourceSha256": "2e2efb1c164ec2e1776b75d9d3b4cd28d4fb1e0a68ffb895b5fb99c478fa86da",
-            "candidateSha256": "af5d41932cdd099010e3bf0f334c3f7010f5e8554673c2d9226375801d503a85",
-            "selectionSha256": "db09e67a3e8330ba31d87dbb14143046aa60a160d0625fc9d1317dd40bb768bb"
+            "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
+            "candidateSha256": "beceacbaf13880c40d00ca41c277c407c9d71cda34bfef5214f8ae93e5385af3",
+            "selectionSha256": "fd8c107e44d03c7003d8d9613c2b2dc9b85c34e87b9af85d295b89ec337b18a8"
           }
         },
         "KINARA_LIT_B": {
@@ -1409,9 +1409,9 @@
           ],
           "source": {
             "candidateId": "AUTHORED_HOLIDAYS_DRAWN_R02C05_020",
-            "sourceSha256": "2e2efb1c164ec2e1776b75d9d3b4cd28d4fb1e0a68ffb895b5fb99c478fa86da",
-            "candidateSha256": "d49bfd52ae768c87ef24a3ce11d401f3c8ec4fab6e380f58b6c0ac0071e6989b",
-            "selectionSha256": "f87820d29edb605d49b3278b7568cbc9f238e8fa6f0a8230cf946e7edf66c143"
+            "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
+            "candidateSha256": "74ea27004cc348f91816f13b2aaa1094ea714eda888166096481df22dcdf053f",
+            "selectionSha256": "e2086478a3e1b319b1943152ac1e9c543af9c9ffeddc841bf8085d2df768351a"
           }
         },
         "KINARA_UNLIT": {
@@ -1436,9 +1436,9 @@
           ],
           "source": {
             "candidateId": "AUTHORED_HOLIDAYS_DRAWN_R02C06_021",
-            "sourceSha256": "2e2efb1c164ec2e1776b75d9d3b4cd28d4fb1e0a68ffb895b5fb99c478fa86da",
-            "candidateSha256": "2c71df0b4a098a660e0a7401a35ba8ee9571b5068bfa8b766c5f148222ec1d05",
-            "selectionSha256": "83a39991115fe5fb4b773462449bc4937d3ba7bcde4e1783e354cef74b9a3d49"
+            "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
+            "candidateSha256": "95bdc3ca14c696df3ae1d9a528a0ee4525d1f987217d14c5304cea1c33ff42f1",
+            "selectionSha256": "771c6e0d17e57468c26583197ab42c92e7471896e416421bb965d6ddda7bffc4"
           }
         },
         "MENORAH_LIT_A": {
@@ -1463,9 +1463,9 @@
           ],
           "source": {
             "candidateId": "AUTHORED_HOLIDAYS_DRAWN_R02C07_022",
-            "sourceSha256": "2e2efb1c164ec2e1776b75d9d3b4cd28d4fb1e0a68ffb895b5fb99c478fa86da",
-            "candidateSha256": "002562bbe37fcad762f0fc92af0544178078e22dcdfb08b686b31796756aea43",
-            "selectionSha256": "9cc8cc89eea53d9ced4a5fa48e45f63726d529c4e8289a58e31797474ec57f79"
+            "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
+            "candidateSha256": "f399a55646eb0ec66d2b827b6116bc47448304caf88d4a2705856bb45d5570ef",
+            "selectionSha256": "8548db3e21ab2db416f629da7d0be8bc7e347be1df15b5d7f0c0a160f8a67606"
           }
         },
         "MENORAH_LIT_B": {
@@ -1490,9 +1490,9 @@
           ],
           "source": {
             "candidateId": "AUTHORED_HOLIDAYS_DRAWN_R02C08_023",
-            "sourceSha256": "2e2efb1c164ec2e1776b75d9d3b4cd28d4fb1e0a68ffb895b5fb99c478fa86da",
-            "candidateSha256": "d4e414aa3f19759bb8f5a723a633366f1c0f69da682579548684878f4c9ec35b",
-            "selectionSha256": "2e07636d4dd5229d37593bc11151bc94a88e4cb01d0ec240f01dddb4e991f3cf"
+            "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
+            "candidateSha256": "1a21442705c6cb958df0c94319aed617cc944c3e4696e4fdbce6015b735c0926",
+            "selectionSha256": "d1a2a01eddd1efefd1b8d1f5d0f277fe6024627d8896d5843b1df9fc9a74f06e"
           }
         },
         "MENORAH_UNLIT": {
@@ -1517,9 +1517,9 @@
           ],
           "source": {
             "candidateId": "AUTHORED_HOLIDAYS_DRAWN_R02C09_024",
-            "sourceSha256": "2e2efb1c164ec2e1776b75d9d3b4cd28d4fb1e0a68ffb895b5fb99c478fa86da",
-            "candidateSha256": "4e95dfbe4cc990ceac140cfdca0457a0e78417df88e48ff71ecfa3bebb52bfb1",
-            "selectionSha256": "d190647d36a004afe0c1d7106a79d7f4f3dff6b2e862c0f3c77a3aa60b15c1d0"
+            "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
+            "candidateSha256": "b6d62d71b8eccaf05d8cd70ca0ff157e18a32b4b70a57c6bc7045fdedc7876df",
+            "selectionSha256": "7e1558570c6e45b3d464684bb0dcceca9277478f6fc65a048f1af6c950751567"
           }
         },
         "ORANGE_AND_BLACK_BUNTING": {
@@ -1544,7 +1544,7 @@
           ],
           "source": {
             "candidateId": "AUTHORED_HOLIDAYS_DRAWN_R02C10_025",
-            "sourceSha256": "2e2efb1c164ec2e1776b75d9d3b4cd28d4fb1e0a68ffb895b5fb99c478fa86da",
+            "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
             "candidateSha256": "bcba90c75f277d4a7a1bb8d5d8c85eed438bfbc19c3d3ae4ae4876a217385a58",
             "selectionSha256": "271948d10601de0141692b03ca5ffd058cbf6309f539371dd9f31d73573aebf5"
           }
@@ -1571,7 +1571,7 @@
           ],
           "source": {
             "candidateId": "AUTHORED_HOLIDAYS_DRAWN_R02C12_026",
-            "sourceSha256": "2e2efb1c164ec2e1776b75d9d3b4cd28d4fb1e0a68ffb895b5fb99c478fa86da",
+            "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
             "candidateSha256": "1003f7e5eab6618754dd74d98d70bc6953cc8280250d54d11543edb01899389e",
             "selectionSha256": "87e0b876d71d53ed5c74e09cf97b92233bf2040c5a4dece0150d5a986f28bf85"
           }
@@ -1598,9 +1598,9 @@
           ],
           "source": {
             "candidateId": "AUTHORED_HOLIDAYS_DRAWN_R02C14_027",
-            "sourceSha256": "2e2efb1c164ec2e1776b75d9d3b4cd28d4fb1e0a68ffb895b5fb99c478fa86da",
-            "candidateSha256": "20a4e8ad010287e111f02f6725f08f8d4276b14fda4207afd90732a100c3ca16",
-            "selectionSha256": "9750abec40e14dc3c57d53a3a4a250e18f3b2633721232c2f589bed59ec789ae"
+            "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
+            "candidateSha256": "b6df2fd91fbeaf346f430a0ad2e6000790a8c45e93d16b7b93716a8f477bdda5",
+            "selectionSha256": "a68ad7a51ecadc5ae96c3230e8d5ae307de5534ca0e59bb008d40256728df0f9"
           }
         },
         "PUMPKIN": {
@@ -1628,9 +1628,9 @@
           ],
           "source": {
             "candidateId": "AUTHORED_HOLIDAYS_DRAWN_R02C15_028",
-            "sourceSha256": "2e2efb1c164ec2e1776b75d9d3b4cd28d4fb1e0a68ffb895b5fb99c478fa86da",
-            "candidateSha256": "95e414ea46a782d3fd97dbaa69adbf5b9b9a39304da18f1f2884543444ee522d",
-            "selectionSha256": "27ca8beb56525a1e5539f8c28367b4346054b6232ed7f5965cae8d55d8d10209"
+            "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
+            "candidateSha256": "1f5864d10d0bd24480668eebb11dbe77b41bce7c542aac775246bec8b437bfd2",
+            "selectionSha256": "a6e4ddfc8537d5f3304a267637cb3ca9a642e2d88f214d9fcfb3a080a78b5d10"
           }
         },
         "PUNCH_BOWL": {
@@ -1655,9 +1655,9 @@
           ],
           "source": {
             "candidateId": "AUTHORED_HOLIDAYS_DRAWN_R03C00_029",
-            "sourceSha256": "2e2efb1c164ec2e1776b75d9d3b4cd28d4fb1e0a68ffb895b5fb99c478fa86da",
-            "candidateSha256": "634b9e75ec4af538a369ff9b3a2b42bb7079734f948af0033594f1196a01b299",
-            "selectionSha256": "9c007a1f9258ae10260ad452f94c8c4e6fca4145218a7607fbe6133484ffbf3a"
+            "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
+            "candidateSha256": "ee3d6da035567d3fd1effb8cb6a32ee4e847c6839820c0e8f52a450f4153c9f2",
+            "selectionSha256": "515669c7b3a735d181606200d6b99bd76e38a7236a2d508f9a74322dc18c9ff1"
           }
         },
         "PURPLE_AND_ORANGE_BALLOONS": {
@@ -1685,9 +1685,9 @@
           ],
           "source": {
             "candidateId": "AUTHORED_HOLIDAYS_DRAWN_R00C03_004",
-            "sourceSha256": "2e2efb1c164ec2e1776b75d9d3b4cd28d4fb1e0a68ffb895b5fb99c478fa86da",
-            "candidateSha256": "b8f305ce39cb5dcffb638a7c95b06a14ca3afa81cb035c29234eb4f62bd84ede",
-            "selectionSha256": "77838abca35f24313afde2b1c8d5cf5656160f21d28153f39c8e5a2717d36420"
+            "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
+            "candidateSha256": "477af66cd1efc27ec8f064255fc3256e927d14c982942210256a934507a38d6c",
+            "selectionSha256": "c6de51935d7baef5b8969ea912b5467bfaea34d9888266831ae4aea445537e4f"
           }
         },
         "RED_AND_WHITE_BALLOONS": {
@@ -1715,9 +1715,9 @@
           ],
           "source": {
             "candidateId": "AUTHORED_HOLIDAYS_DRAWN_R00C04_005",
-            "sourceSha256": "2e2efb1c164ec2e1776b75d9d3b4cd28d4fb1e0a68ffb895b5fb99c478fa86da",
-            "candidateSha256": "76158b45243da0530c21b415e0a02c28c43ddd682746e2d179c59c3de6c51f26",
-            "selectionSha256": "3c363f7f51a10835e02ae98a726dd1cc1ca8b1a38251d43fee5dc41bde468278"
+            "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
+            "candidateSha256": "2986bac9af6b8a87062db6dc1bea041131002b54561d0b51082d327c924433de",
+            "selectionSha256": "ef3253d495370bf81b7758e28fcce715d3834b46fdc51f763118dc835333383a"
           }
         },
         "RED_STOCKING": {
@@ -1742,7 +1742,7 @@
           ],
           "source": {
             "candidateId": "AUTHORED_HOLIDAYS_DRAWN_R03C01_030",
-            "sourceSha256": "2e2efb1c164ec2e1776b75d9d3b4cd28d4fb1e0a68ffb895b5fb99c478fa86da",
+            "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
             "candidateSha256": "06491e7309cccd3b32384d6b019ebae81a5b2e7a36a22cd984088435aa5a2a3d",
             "selectionSha256": "e8165bd0739a9297f8c06c08d1beeb6c8d987f22f0632b132360fdf0faa2bd32"
           }
@@ -1772,9 +1772,9 @@
           ],
           "source": {
             "candidateId": "AUTHORED_HOLIDAYS_DRAWN_R03C02_031",
-            "sourceSha256": "2e2efb1c164ec2e1776b75d9d3b4cd28d4fb1e0a68ffb895b5fb99c478fa86da",
-            "candidateSha256": "360f6f507594c151bfdbf4cb5fc0be419d3d855fd7e4bcbc4b7fb9225467a0ea",
-            "selectionSha256": "17ff57fa3e27c88a57a3331b90204c378da4246b2fe0a9f4cd75b52af4abb283"
+            "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
+            "candidateSha256": "34a52005debf37e8acbd22ff5f522c61801503da9fda0d167c6e26d484e101fb",
+            "selectionSha256": "29a4f371e0fee12a50fdbb22430e7318c2f00d46955137afe4c4e63c447398a1"
           }
         },
         "SNOWMAN": {
@@ -1802,9 +1802,9 @@
           ],
           "source": {
             "candidateId": "AUTHORED_HOLIDAYS_DRAWN_R00C05_006",
-            "sourceSha256": "2e2efb1c164ec2e1776b75d9d3b4cd28d4fb1e0a68ffb895b5fb99c478fa86da",
-            "candidateSha256": "fa90872a48ebd9418484e45fdbc7147830c5d27017817d16999211b8a6efba4d",
-            "selectionSha256": "45a777e1ad0aa1076d9987595f7dfb622c3bc13e8c4d652847d4e09e5d0d7b1d"
+            "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
+            "candidateSha256": "f9da317ca4b48a659ef1f2de75cff463d4d6abebeeda99af0226dafbe49e0b77",
+            "selectionSha256": "4df3cde51b33ba0b873593c469b0fdd08e435a413cdcededad480d57aa990465"
           }
         },
         "WHITE_AND_GOLD_BUNTING": {
@@ -1829,7 +1829,7 @@
           ],
           "source": {
             "candidateId": "AUTHORED_HOLIDAYS_DRAWN_R03C03_032",
-            "sourceSha256": "2e2efb1c164ec2e1776b75d9d3b4cd28d4fb1e0a68ffb895b5fb99c478fa86da",
+            "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
             "candidateSha256": "2bf1600bbdb479b81e156ad64205f5dc34fb24e0bc7a7502399329e76c3f8950",
             "selectionSha256": "6659bfe05f6c08700b229810c13ca2c665e1afd4c428ea048d18da002a6f38d8"
           }
@@ -1859,9 +1859,9 @@
           ],
           "source": {
             "candidateId": "AUTHORED_HOLIDAYS_DRAWN_R03C05_033",
-            "sourceSha256": "2e2efb1c164ec2e1776b75d9d3b4cd28d4fb1e0a68ffb895b5fb99c478fa86da",
-            "candidateSha256": "e83de361cfad0ed98cf741b335677b2d6f783a27de71a1ece2d3a8241476f691",
-            "selectionSha256": "ffe45bc10c6a3dc76d56824848b94936e99fd5444d59cf71a7b2cb534bebd59d"
+            "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
+            "candidateSha256": "2cd419f84d1a9c643161364ea8d4c449e93ead17a424e207d78eab8a6cc0eae1",
+            "selectionSha256": "d0944ccbf972a9bc5988e8b8930a8c9551e88de9687d0269d6cd9e7f71b6ce68"
           }
         },
         "WITCH_HAT": {
@@ -1886,9 +1886,9 @@
           ],
           "source": {
             "candidateId": "AUTHORED_HOLIDAYS_DRAWN_R03C06_034",
-            "sourceSha256": "2e2efb1c164ec2e1776b75d9d3b4cd28d4fb1e0a68ffb895b5fb99c478fa86da",
-            "candidateSha256": "7ccf1293a4d5f96f3fab6fb3ce740711dabac8a1170b930eb23e0c943e74c04c",
-            "selectionSha256": "170f771fc75fed3bc56a46586a737a4fb376fe227e524a34445a7d9b84738624"
+            "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
+            "candidateSha256": "3218117d02b0e2b61a9df048255531c4a2e6253cae15dd73b61bd05d4810404f",
+            "selectionSha256": "9613c41bfef7da7543c6ab64406d3ca29180387fe11584a7b116d973e4882e00"
           }
         }
       }

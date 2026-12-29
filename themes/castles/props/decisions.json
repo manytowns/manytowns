@@ -3171,7 +3171,7 @@
     },
     "AUTHORED_CASTLES_DRAWN_R00C00_001": {
       "source": "authored-castles-drawn",
-      "sourceSha256": "f3e9d6458561a73dbd9c97fb4409e84ee9470feeaf016695b7064162891682cc",
+      "sourceSha256": "0fa9a1a5ef64acf69aeeb8d4ea623b2347d229184f49d904965c5aa14f195940",
       "candidateSha256": "22d76bff741f1625b64c46e8eef29da3efc5e0cbf1bcf2397a01dee0d9d1d843",
       "decision": "approved",
       "collisionDecision": "none",
@@ -3204,7 +3204,7 @@
     },
     "AUTHORED_CASTLES_DRAWN_R00C01_002": {
       "source": "authored-castles-drawn",
-      "sourceSha256": "f3e9d6458561a73dbd9c97fb4409e84ee9470feeaf016695b7064162891682cc",
+      "sourceSha256": "0fa9a1a5ef64acf69aeeb8d4ea623b2347d229184f49d904965c5aa14f195940",
       "candidateSha256": "ade3b1384bf3b9778eb49766c07f055b0efacfc77a6d02510294c03ffb0d33dd",
       "decision": "approved",
       "collisionDecision": "none",
@@ -3237,7 +3237,7 @@
     },
     "AUTHORED_CASTLES_DRAWN_R00C02_003": {
       "source": "authored-castles-drawn",
-      "sourceSha256": "f3e9d6458561a73dbd9c97fb4409e84ee9470feeaf016695b7064162891682cc",
+      "sourceSha256": "0fa9a1a5ef64acf69aeeb8d4ea623b2347d229184f49d904965c5aa14f195940",
       "candidateSha256": "3667366c0337af5f163f07f35e916c0502285d63384eeb4108cbce8a5907b10e",
       "decision": "approved",
       "collisionDecision": "none",
@@ -3270,7 +3270,7 @@
     },
     "AUTHORED_CASTLES_DRAWN_R00C03_004": {
       "source": "authored-castles-drawn",
-      "sourceSha256": "f3e9d6458561a73dbd9c97fb4409e84ee9470feeaf016695b7064162891682cc",
+      "sourceSha256": "0fa9a1a5ef64acf69aeeb8d4ea623b2347d229184f49d904965c5aa14f195940",
       "candidateSha256": "27ac6a7abe1d182a2a079da4aa8336f15d7aa5ca4e39c77c56adf1cedb8c0d74",
       "decision": "approved",
       "collisionDecision": "none",
@@ -3303,8 +3303,8 @@
     },
     "AUTHORED_CASTLES_DRAWN_R00C04_005": {
       "source": "authored-castles-drawn",
-      "sourceSha256": "f3e9d6458561a73dbd9c97fb4409e84ee9470feeaf016695b7064162891682cc",
-      "candidateSha256": "d31ee6cd17a6c4edde94366959f165d86024decbf0efa4d5f297282c1e3018ac",
+      "sourceSha256": "0fa9a1a5ef64acf69aeeb8d4ea623b2347d229184f49d904965c5aa14f195940",
+      "candidateSha256": "e964c970f7bb1930b6efd195f3197ed483265398a5792f116436597f83a4eafc",
       "decision": "approved",
       "collisionDecision": "correct",
       "collisionNote": "",
@@ -3332,15 +3332,15 @@
         "width": 1,
         "rows": 1
       },
-      "selectionSha256": "8978dae203766355783b25653ee8db5519763eda3ead3138e631bb532f4646f3",
+      "selectionSha256": "2b3ae9e757f5811ea7fab41d012d471447e3711821aa7e656f4193f0dd0a2be9",
       "approvalConfigSha256": "f2826903b44504c214c7f5aa0a5c83a596149fca2a53e6ff27b4b7f6cc011d0b",
-      "approvalReference": "castles-2026-12-28",
-      "approvalReviewedAt": "2026-12-29T00:10:08+00:00",
-      "updatedAt": "2026-12-29T00:10:08+00:00"
+      "approvalReference": "castles-shadows-2026-12-28",
+      "approvalReviewedAt": "2026-12-29T02:44:50+00:00",
+      "updatedAt": "2026-12-29T02:44:50+00:00"
     },
     "AUTHORED_CASTLES_DRAWN_R00C05_006": {
       "source": "authored-castles-drawn",
-      "sourceSha256": "f3e9d6458561a73dbd9c97fb4409e84ee9470feeaf016695b7064162891682cc",
+      "sourceSha256": "0fa9a1a5ef64acf69aeeb8d4ea623b2347d229184f49d904965c5aa14f195940",
       "candidateSha256": "d982a007088f2cb5e0883de619e123da1ac6e2edeae2f8b7e9220009deabd932",
       "decision": "approved",
       "collisionDecision": "none",
@@ -3373,7 +3373,7 @@
     },
     "AUTHORED_CASTLES_DRAWN_R00C08_007": {
       "source": "authored-castles-drawn",
-      "sourceSha256": "f3e9d6458561a73dbd9c97fb4409e84ee9470feeaf016695b7064162891682cc",
+      "sourceSha256": "0fa9a1a5ef64acf69aeeb8d4ea623b2347d229184f49d904965c5aa14f195940",
       "candidateSha256": "d4787ac14bdc4c6488101ddd49a1f567959beef12ac353f4aa27cc1f5ec23261",
       "decision": "approved",
       "collisionDecision": "none",
@@ -3406,7 +3406,7 @@
     },
     "AUTHORED_CASTLES_DRAWN_R00C09_008": {
       "source": "authored-castles-drawn",
-      "sourceSha256": "f3e9d6458561a73dbd9c97fb4409e84ee9470feeaf016695b7064162891682cc",
+      "sourceSha256": "0fa9a1a5ef64acf69aeeb8d4ea623b2347d229184f49d904965c5aa14f195940",
       "candidateSha256": "a4f9287ce76b9b1d24e7c13cea75739a198d8789dce6c6626e7c34287df94d45",
       "decision": "approved",
       "collisionDecision": "none",

@@ -2,7 +2,7 @@
   "schemaVersion": "prop-presentation-taxonomy@1",
   "taxonomyRevision": 3,
   "manifestSourceDigest": "7b37df5a6721a58b57b3848050b6b9a0a82396c0301c650d52581bb45b784ebc",
-  "classificationInputDigest": "373e88eec2283856de35b1c96dde14bed15da5de6c847f9e24ff36f3a3df5586",
+  "classificationInputDigest": "73843bd3b80234a377adaa9e68e445d29889e1249c95d835412baf0fdef6f45a",
   "itemCount": 117,
   "categories": [
     {
@@ -1002,7 +1002,7 @@
     {
       "manifestKey": "mt:authored-castles-drawn:BLUE_BANNER_WITH_TOWER",
       "sourceDigest": "68965168dedb9091e90bb4bcb35720c10f84c119c0aa27cf7bd69478c87f33d9",
-      "semanticInputDigest": "dae155156e88346107db89243b9b93b677f238d46c0da00508f387339c4f8228",
+      "semanticInputDigest": "83a56cfbdd97e0072dfc966d68b83b9e3356b14c6edc5c51820424bd7b32e0e3",
       "presentationCategory": "mt-castle",
       "tags": [
         "castles"
@@ -1012,7 +1012,7 @@
     {
       "manifestKey": "mt:authored-castles-drawn:BLUE_SHIELD_AND_SWORDS",
       "sourceDigest": "c89f3c403448d47de40d6f07dfb0ef551f6d46852fe5159a50fab04083acc232",
-      "semanticInputDigest": "dd39251910f01cb7dee12671d808dd63bb07c9b70fa32f99f432b394beae92c2",
+      "semanticInputDigest": "e9b0c5bf5934e71d957194851a70858ab585c86bccbd6b9a45b8ef0d91637b68",
       "presentationCategory": "mt-castle",
       "tags": [
         "castles"
@@ -1022,7 +1022,7 @@
     {
       "manifestKey": "mt:authored-castles-drawn:GREEN_BANNER_WITH_TREE",
       "sourceDigest": "2f4ec87b7238bf295ccddc0dcb368eabda3c8660795f70be7ae80bc24ab4c57f",
-      "semanticInputDigest": "3cdae33d4675abe0d30aa8b6dd4ab3c5c6a74f2cffd63f5606463e186b563d98",
+      "semanticInputDigest": "4538322cedf2a57139dff5100b8a527f0043d75fc53ab30c99775849c34bdb2c",
       "presentationCategory": "mt-castle",
       "tags": [
         "castles"
@@ -1032,7 +1032,7 @@
     {
       "manifestKey": "mt:authored-castles-drawn:PURPLE_BANNER_WITH_STAR",
       "sourceDigest": "5d44b48576f09dd8b93e0d9f2675e90cb48cdc8293ad409625151cef696d45fa",
-      "semanticInputDigest": "4835fb35a8cb0477ee401c8130a97ce7762af21d830b6842b0d25be694fb3ccc",
+      "semanticInputDigest": "26f13fd39d25cace405b1fb5a2ae0c7b7e1253eb2fcf920f75b807deffba5cc3",
       "presentationCategory": "mt-castle",
       "tags": [
         "castles"
@@ -1042,7 +1042,7 @@
     {
       "manifestKey": "mt:authored-castles-drawn:RED_BANNER_WITH_CROWN",
       "sourceDigest": "20a64c9411edb505b3a0e975b2d13c46023a21054a667c45a8582e8d91287d17",
-      "semanticInputDigest": "3e77b920a1e4334001107bbb886bf93b3dd6b1088b93cfaeeeaa691fa155f1ab",
+      "semanticInputDigest": "4529f5688233fef3680b6dd2e2d9f73cafadb65638944cf1dca1c9d35698acd6",
       "presentationCategory": "mt-castle",
       "tags": [
         "castles"
@@ -1052,7 +1052,7 @@
     {
       "manifestKey": "mt:authored-castles-drawn:RED_SHIELD_AND_SWORDS",
       "sourceDigest": "88f9e04a74942c0339fb6a54b673c5918e5894a1587cb977afe3c4ec24216aaf",
-      "semanticInputDigest": "c8001d5d85619754ac6a36745f59740ddfd58a72ca55c66b704da7107fea7c2d",
+      "semanticInputDigest": "b44a4218efaad101312dfc8e5329fd1aaeeb874639de9e68a7ae8f7b9b917f50",
       "presentationCategory": "mt-castle",
       "tags": [
         "castles"
@@ -1062,7 +1062,7 @@
     {
       "manifestKey": "mt:authored-castles-drawn:SUIT_OF_ARMOR",
       "sourceDigest": "1e62aef89bc3a748f006a6f7e8b70cb3170d3804a957783b7b265fda6066a0af",
-      "semanticInputDigest": "3208db98996d4bcb587bbabbfb3362bd045947e7592d6001943dd787ecb01bfa",
+      "semanticInputDigest": "156971e2d0e0900d185596155165f0b22e3061f81f41f41cf4ecd93e1bf2f616",
       "presentationCategory": "mt-castle",
       "tags": [
         "castles"
@@ -1072,7 +1072,7 @@
     {
       "manifestKey": "mt:authored-castles-drawn:TAPESTRY_OF_A_CASTLE",
       "sourceDigest": "b55ee685951d3ea18a8b39bd5fc8e1243ca39f4a8aad77f401755209698d2fbd",
-      "semanticInputDigest": "cab0466276c6879adb7968dfd375a24b1b833ded2c0e898269964724ef8fda2e",
+      "semanticInputDigest": "16f25b9680366b6558f6ef0760586b54be5f2b6e871aa20916154479afa97143",
       "presentationCategory": "mt-castle",
       "tags": [
         "castles"
@@ -1280,5 +1280,5 @@
       "ruleId": "game"
     }
   ],
-  "assignmentDigest": "1729e7bb26a6f4446ccff1174f4649e78204100005771ce3fbf7ca115e09b401"
+  "assignmentDigest": "593b05fe67cea67888630ae653a74193cbee8656fa7a72af6e2d11d8568cbe61"
 }

@@ -6,6 +6,9 @@
     },
     "castles-cell-door-2026-12-28": {
       "reviewedAt": "2026-12-29T00:20:32+00:00"
+    },
+    "castles-shadows-2026-12-28": {
+      "reviewedAt": "2026-12-29T02:44:50+00:00"
     }
   },
   "approvals": {
@@ -75,7 +78,7 @@
     "BLUE_BANNER_WITH_TOWER": {
       "source": "authored-castles-drawn",
       "candidateId": "AUTHORED_CASTLES_DRAWN_R00C00_001",
-      "sourceSha256": "f3e9d6458561a73dbd9c97fb4409e84ee9470feeaf016695b7064162891682cc",
+      "sourceSha256": "0fa9a1a5ef64acf69aeeb8d4ea623b2347d229184f49d904965c5aa14f195940",
       "candidateSha256": "22d76bff741f1625b64c46e8eef29da3efc5e0cbf1bcf2397a01dee0d9d1d843",
       "selectionSha256": "52f833eb1000f50eef1e10adaa7c7ebb407dda83ec8e86e832cf133a661c33fc",
       "configSha256": "786b1c20af5052a01ec7dc71bffa68a933b426e2cdf7df88ccb95e933b4c78da",
@@ -111,7 +114,7 @@
     "BLUE_SHIELD_AND_SWORDS": {
       "source": "authored-castles-drawn",
       "candidateId": "AUTHORED_CASTLES_DRAWN_R00C08_007",
-      "sourceSha256": "f3e9d6458561a73dbd9c97fb4409e84ee9470feeaf016695b7064162891682cc",
+      "sourceSha256": "0fa9a1a5ef64acf69aeeb8d4ea623b2347d229184f49d904965c5aa14f195940",
       "candidateSha256": "d4787ac14bdc4c6488101ddd49a1f567959beef12ac353f4aa27cc1f5ec23261",
       "selectionSha256": "cfe12621587d296f2c3572e1832231b06efde1f6838f1a96a30218b550d26d54",
       "configSha256": "f17595c8c7ce71e3a4382be0c36ff19ced191107c395cb91311a136fd8c250b5",
@@ -363,7 +366,7 @@
     "GREEN_BANNER_WITH_TREE": {
       "source": "authored-castles-drawn",
       "candidateId": "AUTHORED_CASTLES_DRAWN_R00C01_002",
-      "sourceSha256": "f3e9d6458561a73dbd9c97fb4409e84ee9470feeaf016695b7064162891682cc",
+      "sourceSha256": "0fa9a1a5ef64acf69aeeb8d4ea623b2347d229184f49d904965c5aa14f195940",
       "candidateSha256": "ade3b1384bf3b9778eb49766c07f055b0efacfc77a6d02510294c03ffb0d33dd",
       "selectionSha256": "17403b94998d41a51bf296f39b217a7cb8ee67ae60b0672d1c4e846227177d38",
       "configSha256": "011808dc167f5b7648ffacb0f514a12bd07df06c7243389cda4b554df720e85a",
@@ -651,7 +654,7 @@
     "PURPLE_BANNER_WITH_STAR": {
       "source": "authored-castles-drawn",
       "candidateId": "AUTHORED_CASTLES_DRAWN_R00C02_003",
-      "sourceSha256": "f3e9d6458561a73dbd9c97fb4409e84ee9470feeaf016695b7064162891682cc",
+      "sourceSha256": "0fa9a1a5ef64acf69aeeb8d4ea623b2347d229184f49d904965c5aa14f195940",
       "candidateSha256": "3667366c0337af5f163f07f35e916c0502285d63384eeb4108cbce8a5907b10e",
       "selectionSha256": "a9166e3ed11a5061725d0144d3a0e361fd4837b32ee99a23a0003c58c92d66f1",
       "configSha256": "abe885dd9a49e882f821876004be2bd70221a5a7d96ec6607d38ad96521f4f82",
@@ -696,7 +699,7 @@
     "RED_BANNER_WITH_CROWN": {
       "source": "authored-castles-drawn",
       "candidateId": "AUTHORED_CASTLES_DRAWN_R00C03_004",
-      "sourceSha256": "f3e9d6458561a73dbd9c97fb4409e84ee9470feeaf016695b7064162891682cc",
+      "sourceSha256": "0fa9a1a5ef64acf69aeeb8d4ea623b2347d229184f49d904965c5aa14f195940",
       "candidateSha256": "27ac6a7abe1d182a2a079da4aa8336f15d7aa5ca4e39c77c56adf1cedb8c0d74",
       "selectionSha256": "cf7f205efb945b0d09a652a34895e02e9c868ccd475ca4be589254a3ea3e35f0",
       "configSha256": "709d5d26c4c69bc1afdb22d1bd7011e1a1464c1718db548c8eb11ac5c8bdffe0",
@@ -732,7 +735,7 @@
     "RED_SHIELD_AND_SWORDS": {
       "source": "authored-castles-drawn",
       "candidateId": "AUTHORED_CASTLES_DRAWN_R00C09_008",
-      "sourceSha256": "f3e9d6458561a73dbd9c97fb4409e84ee9470feeaf016695b7064162891682cc",
+      "sourceSha256": "0fa9a1a5ef64acf69aeeb8d4ea623b2347d229184f49d904965c5aa14f195940",
       "candidateSha256": "a4f9287ce76b9b1d24e7c13cea75739a198d8789dce6c6626e7c34287df94d45",
       "selectionSha256": "9c48d75e61a2c8cb4da91c5a11ebfcfb7b6f230922e218bd0942081345b71b89",
       "configSha256": "1a32e75c0e00e92363878f19611a1d88a1901a576b4a45f135daba8a5b4114ba",
@@ -912,16 +915,16 @@
     "SUIT_OF_ARMOR": {
       "source": "authored-castles-drawn",
       "candidateId": "AUTHORED_CASTLES_DRAWN_R00C04_005",
-      "sourceSha256": "f3e9d6458561a73dbd9c97fb4409e84ee9470feeaf016695b7064162891682cc",
-      "candidateSha256": "d31ee6cd17a6c4edde94366959f165d86024decbf0efa4d5f297282c1e3018ac",
-      "selectionSha256": "8978dae203766355783b25653ee8db5519763eda3ead3138e631bb532f4646f3",
+      "sourceSha256": "0fa9a1a5ef64acf69aeeb8d4ea623b2347d229184f49d904965c5aa14f195940",
+      "candidateSha256": "e964c970f7bb1930b6efd195f3197ed483265398a5792f116436597f83a4eafc",
+      "selectionSha256": "2b3ae9e757f5811ea7fab41d012d471447e3711821aa7e656f4193f0dd0a2be9",
       "configSha256": "f2826903b44504c214c7f5aa0a5c83a596149fca2a53e6ff27b4b7f6cc011d0b",
-      "reviewReference": "castles-2026-12-28"
+      "reviewReference": "castles-shadows-2026-12-28"
     },
     "TAPESTRY_OF_A_CASTLE": {
       "source": "authored-castles-drawn",
       "candidateId": "AUTHORED_CASTLES_DRAWN_R00C05_006",
-      "sourceSha256": "f3e9d6458561a73dbd9c97fb4409e84ee9470feeaf016695b7064162891682cc",
+      "sourceSha256": "0fa9a1a5ef64acf69aeeb8d4ea623b2347d229184f49d904965c5aa14f195940",
       "candidateSha256": "d982a007088f2cb5e0883de619e123da1ac6e2edeae2f8b7e9220009deabd932",
       "selectionSha256": "2528c7b833f94551b6ea86f3d067b17e21b561a8dfa6c1547a03f97cb4125385",
       "configSha256": "002edc0fa9a2269f26189dcb95949a793e038eebe259465886a17459aec4705c",

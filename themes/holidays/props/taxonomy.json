@@ -2,7 +2,7 @@
   "schemaVersion": "prop-presentation-taxonomy@1",
   "taxonomyRevision": 3,
   "manifestSourceDigest": "2b23b7ef002f422a27af8abdda126d0bd1a36ee7e08fa8eb31f3cffd2ff69e7e",
-  "classificationInputDigest": "0af5f652a31dde8f9aa5814178f92b321bbd13fdde9624c8459b59754a68e7a8",
+  "classificationInputDigest": "6ce3493caf0e6e47905887b4bef10535d337deb6392a7e0fcbe37f52e8b1b188",
   "itemCount": 68,
   "categories": [
     {
@@ -452,7 +452,7 @@
     {
       "manifestKey": "mt:authored-holidays-drawn:BAT_GARLAND",
       "sourceDigest": "c878991ecf994f5288f605c1f40e407bc9643b35284595ff91f7f88c09df7728",
-      "semanticInputDigest": "e016315b8d815d3404979b6bffafcd1a4ba51e29b6dd249b58a5177b9c9a1000",
+      "semanticInputDigest": "42329083e9bb2629318021c694ec9708a7a9e08a746f0f969b2d1366e45df2b4",
       "presentationCategory": "mt-holiday",
       "tags": [
         "holidays"
@@ -462,7 +462,7 @@
     {
       "manifestKey": "mt:authored-holidays-drawn:BIRTHDAY_CAKE_LIT_A",
       "sourceDigest": "a801ce090ea38ce3c9980e6d2cfcc5f9789e8fcaef45693694fd850fb2137ecd",
-      "semanticInputDigest": "989d8b29abf1d7f20ae5b52353a3b880de1952910ae3102dbad9362d0bb21f06",
+      "semanticInputDigest": "655a54e8c52fcaa500d7a7eed368800b30004fb3572e2f2718fa5424325ac0cc",
       "presentationCategory": "mt-holiday",
       "tags": [
         "holidays"
@@ -472,7 +472,7 @@
     {
       "manifestKey": "mt:authored-holidays-drawn:BIRTHDAY_CAKE_LIT_B",
       "sourceDigest": "1c320f2e1c07550bc34a6a57cb9adac97ce8c5e4444bbb9e0251f598d4480411",
-      "semanticInputDigest": "b0b553c472bb48b0e7d80aed858ade9f0ddbc72b6c5db1c31b45881b6c1eddc9",
+      "semanticInputDigest": "27c3d9e0793ffc79abaced42637727d167934b8426c839740f4b105dba242a0d",
       "presentationCategory": "mt-holiday",
       "tags": [
         "holidays"
@@ -482,7 +482,7 @@
     {
       "manifestKey": "mt:authored-holidays-drawn:BIRTHDAY_CAKE_UNLIT",
       "sourceDigest": "9812470694586f17fe10dd4618dc71789321753937c19ead304400536b93ac74",
-      "semanticInputDigest": "4ff681325595a62b049afb402f931b1e5d71d398d3b683737540605abfa2136f",
+      "semanticInputDigest": "98feacf33d1ff82569c4628bb3a9203ae3429f1f4c288e2838cae56a4107e045",
       "presentationCategory": "mt-holiday",
       "tags": [
         "holidays"
@@ -492,7 +492,7 @@
     {
       "manifestKey": "mt:authored-holidays-drawn:BLUE_AND_WHITE_BALLOONS",
       "sourceDigest": "c9a80e1344c0362518b4d1268341878b4ebd25013f6244dae69177bcb1d45b7a",
-      "semanticInputDigest": "cc25c27d0ce6f4b748341f28659cc03d7bc6ea45d6b1fd6adc660339e18b79c8",
+      "semanticInputDigest": "d240fd063b54cb329ad3d5f99e3378e117d18103764fadfea8a0fea3ac1215e9",
       "presentationCategory": "mt-holiday",
       "tags": [
         "holidays"
@@ -502,7 +502,7 @@
     {
       "manifestKey": "mt:authored-holidays-drawn:BOWL_OF_CANDY",
       "sourceDigest": "50d2b9f705290c38bf25544cacac843856fc5e5b13f8eb0367189ddadf2fd1ec",
-      "semanticInputDigest": "1e31b8ac450eacd16e15d25d80eca37ce9d846979b08fdefa4b1f4053fa0c184",
+      "semanticInputDigest": "5ad7ac7ea82d0f788cee02bd54a76fd8165d2ae73918be090430dd61cded77a7",
       "presentationCategory": "mt-holiday",
       "tags": [
         "holidays"
@@ -512,7 +512,7 @@
     {
       "manifestKey": "mt:authored-holidays-drawn:BRIGHT_BALLOONS",
       "sourceDigest": "493d3a6b89548c58c5aea4f1bd109d613913d0045c5f907c3bc7eea52e2b2af8",
-      "semanticInputDigest": "aedae235976c301135d3ef1b6738ad4ce103efd537e21cccba8dd55a971ff0a6",
+      "semanticInputDigest": "84bf606cee5822a1bffc01238e2923385ca8ca846ee04f8ec151551de13e936c",
       "presentationCategory": "mt-holiday",
       "tags": [
         "holidays"
@@ -522,7 +522,7 @@
     {
       "manifestKey": "mt:authored-holidays-drawn:BRIGHT_BUNTING",
       "sourceDigest": "9456f5cf8747061839ee7aacadf48c8e953770d8e4d8bee6f4fb7c565b90b1d8",
-      "semanticInputDigest": "bbcc76eb36bec7696acfbbb03c3b520c37f8bc8714b634a2bc8083a357963c32",
+      "semanticInputDigest": "6b1aba3977fd3fbf7d0b565b6954242c967920ac0da896870bc9a7742efe7e2e",
       "presentationCategory": "mt-holiday",
       "tags": [
         "holidays"
@@ -532,7 +532,7 @@
     {
       "manifestKey": "mt:authored-holidays-drawn:CARVED_PUMPKIN_LIT_A",
       "sourceDigest": "1c43b49eba0863c81e5d77683f37f3a9db990bf10e1e3e0af68cfe834fb38122",
-      "semanticInputDigest": "6ebf5f72da3887d8c6bb38efa122d0d50a878ba1c6afe24181ac8932a9524271",
+      "semanticInputDigest": "d78b5c16677c6e0d148e406d1e8b700f7466853e7cd7ab710499bd31ba9373c7",
       "presentationCategory": "mt-holiday",
       "tags": [
         "holidays"
@@ -542,7 +542,7 @@
     {
       "manifestKey": "mt:authored-holidays-drawn:CARVED_PUMPKIN_LIT_B",
       "sourceDigest": "ff3201e32f9c300b9cac3e9679e9cad8805c71423f2a733bf11f44360a03df7e",
-      "semanticInputDigest": "b3ca5d53e10ccb8becb4a13225dc3cd9c6ffb48379057413fb165a32140e6e61",
+      "semanticInputDigest": "43d7ee95e87b66681f9beca6408524f56676e661e92bf5ba7f80ff0d37baf9e4",
       "presentationCategory": "mt-holiday",
       "tags": [
         "holidays"
@@ -552,7 +552,7 @@
     {
       "manifestKey": "mt:authored-holidays-drawn:CARVED_PUMPKIN_UNLIT",
       "sourceDigest": "6b69fab0a347c575a939a62f26c06497a7febeb8ed053362127ca65dbb83bcd3",
-      "semanticInputDigest": "0d2acd6dbe0176e32575d7f62f768d03347a271e282319bef7ac8b94771dfe3a",
+      "semanticInputDigest": "5aa078268d05cf5c5424fe5d9cfd44095241b05ad681ef12b3f28254c3f959cc",
       "presentationCategory": "mt-holiday",
       "tags": [
         "holidays"
@@ -562,7 +562,7 @@
     {
       "manifestKey": "mt:authored-holidays-drawn:GINGERBREAD_HOUSE",
       "sourceDigest": "6ac2f731f70d1bc09f9fec20ca247442c52bdba5921c680c9dff31ec81d1832c",
-      "semanticInputDigest": "9f8e88bd06fe6bff527dd0bc9a3204db9171b63efbd7dc9f8354fc01b5a0b936",
+      "semanticInputDigest": "08c5baacf69e311dbc0762344d14262d639fab771b9a1b1260392285bfaf7db1",
       "presentationCategory": "mt-holiday",
       "tags": [
         "holidays"
@@ -572,7 +572,7 @@
     {
       "manifestKey": "mt:authored-holidays-drawn:GRAVESTONE",
       "sourceDigest": "65de15bb2da1b78a331af4c1873643b306078d0201654129502c80b911b02762",
-      "semanticInputDigest": "6f141e63064907b718c65113213f0d3783a523578cf2e5437ab1bdb3c74d3b38",
+      "semanticInputDigest": "ea36a6f1f2ff440752a83cde1458d7c27c09e225e641f15a0261d89c0dc76337",
       "presentationCategory": "mt-holiday",
       "tags": [
         "holidays"
@@ -582,7 +582,7 @@
     {
       "manifestKey": "mt:authored-holidays-drawn:GREEN_STOCKING",
       "sourceDigest": "a81d4415bad87a006bf965c850a1f901d364a0a9f6b589a5e67c625d0a94de23",
-      "semanticInputDigest": "ffaa843647c476919326575015357275fb2a79170aaf2c3187afe09ec0e42102",
+      "semanticInputDigest": "46836c506a2be6fa410e919c95802c32b2f66e8c22269b063464fe018dbe3904",
       "presentationCategory": "mt-holiday",
       "tags": [
         "holidays"
@@ -592,7 +592,7 @@
     {
       "manifestKey": "mt:authored-holidays-drawn:HANGING_GHOST",
       "sourceDigest": "a77235dde3f23e13df386b9b53aa7b1ee12d60fe86c62ac69c67993cc6a2dcfc",
-      "semanticInputDigest": "4c1a4fdbca4e2e10cd7cf25413d9ecf0eb9068a2955990ff62dcf25c50f04f16",
+      "semanticInputDigest": "19a36f513b63fc6948feb98b5d135c3de4e96f01cd6cb298ecf954b58d05ffaf",
       "presentationCategory": "mt-holiday",
       "tags": [
         "holidays"
@@ -602,7 +602,7 @@
     {
       "manifestKey": "mt:authored-holidays-drawn:KINARA_LIT_A",
       "sourceDigest": "fbcb6bab9f44ef3f3c4dd35d7896ce1f69081bd94d7faf44ac5eb706f574f547",
-      "semanticInputDigest": "02454ac9c706c7acc65d492eb4f2c6e37be43382d527d23710733e854766280f",
+      "semanticInputDigest": "d89e0a559dcbfc84f84570aa38d34efe88aa3b20da2f0f68d37d734e5451901f",
       "presentationCategory": "mt-holiday",
       "tags": [
         "holidays"
@@ -612,7 +612,7 @@
     {
       "manifestKey": "mt:authored-holidays-drawn:KINARA_LIT_B",
       "sourceDigest": "6944ac0fc9fddac4b2353b448ad8d005b4e41b66bcf804507dd99af7ea7a5d7f",
-      "semanticInputDigest": "beafad469082259c4bf65cbdc8b25b7886958683c004bd4af224a02f7ed1d932",
+      "semanticInputDigest": "0b5c94b214f9a1263ee71885b49ed347a0dc8cf88aa1b7ea6b9bf48c9d48626c",
       "presentationCategory": "mt-holiday",
       "tags": [
         "holidays"
@@ -622,7 +622,7 @@
     {
       "manifestKey": "mt:authored-holidays-drawn:KINARA_UNLIT",
       "sourceDigest": "0d54cbab5027368d5db2ffbb7a94073a515cdc69181f08b883259f44ee3cb00d",
-      "semanticInputDigest": "a78419caaebc8ff89bee94ea17ebe11dcd672c4f339d2cd64c4304ad84288460",
+      "semanticInputDigest": "d31d8f4a091cfaf46ffa9283a3bad8914a2f80c0f22ad2ac5419bff835d4f579",
       "presentationCategory": "mt-holiday",
       "tags": [
         "holidays"
@@ -632,7 +632,7 @@
     {
       "manifestKey": "mt:authored-holidays-drawn:MENORAH_LIT_A",
       "sourceDigest": "e6727aac936e47cb449a8706063872bd858e92c63c3a2ff7d61b9eca98d86e12",
-      "semanticInputDigest": "ce224f5af7cfa93d0463848a46da5d03aaf11fc271964a5b556341e7a06426fe",
+      "semanticInputDigest": "4a4d1e5fa2705b4bf14f982c37b983e1af6ee2748e3a1b8042edc1aa27b124c7",
       "presentationCategory": "mt-holiday",
       "tags": [
         "holidays"
@@ -642,7 +642,7 @@
     {
       "manifestKey": "mt:authored-holidays-drawn:MENORAH_LIT_B",
       "sourceDigest": "a90057a9362b4581eea5f4a958272021499bd379ced5a1f6c266b471ce09b1d7",
-      "semanticInputDigest": "cc8317ba501ca422eade6691af7f5a46328ebcc9bb679fba14d24759bb830265",
+      "semanticInputDigest": "e891c22b2d2694d7ef1b79d16b38844573cd8494868fe465e9dbb2cc472d72f1",
       "presentationCategory": "mt-holiday",
       "tags": [
         "holidays"
@@ -652,7 +652,7 @@
     {
       "manifestKey": "mt:authored-holidays-drawn:MENORAH_UNLIT",
       "sourceDigest": "938184597a36c4284fd323b2c12f7082a440735310d1b7566dae046bbb196678",
-      "semanticInputDigest": "22ea79d84bde54fb07567a9c1d2c434f161c0f35fc2951d7d1c9a9fe92bf25eb",
+      "semanticInputDigest": "028ba01a2c10c4c39253dadb2c840836c07db5a0d38eb80bf719645fa68b6fcf",
       "presentationCategory": "mt-holiday",
       "tags": [
         "holidays"
@@ -662,7 +662,7 @@
     {
       "manifestKey": "mt:authored-holidays-drawn:ORANGE_AND_BLACK_BUNTING",
       "sourceDigest": "0825befa0e90ca7c9ac43fbea1bf5e5e8f59f2e66c02d050717d167bc9bb0910",
-      "semanticInputDigest": "b66ad2d3b504859cb2f43b26e8772646a1c7ea9d2dec9af4c37be832d2105382",
+      "semanticInputDigest": "af9089546780b4834da2080e4d34b2cae8bfc63cb3ddebea147d59f9b5655b4f",
       "presentationCategory": "mt-holiday",
       "tags": [
         "holidays"
@@ -672,7 +672,7 @@
     {
       "manifestKey": "mt:authored-holidays-drawn:PAPER_STREAMERS",
       "sourceDigest": "f62d964cf307612eea5d418ef8eda75b9a523b566beb6129abdd165a88b5cc9f",
-      "semanticInputDigest": "4dd5ca4c80a78bf63d77f23e3921658078aaff20c43d7f49231b4644f0859cb4",
+      "semanticInputDigest": "732b46e37b45d1f431b5e64dba8321bdda1602ac770f04cad577eeb9a1410ffa",
       "presentationCategory": "mt-holiday",
       "tags": [
         "holidays"
@@ -682,7 +682,7 @@
     {
       "manifestKey": "mt:authored-holidays-drawn:PARTY_HATS",
       "sourceDigest": "bc56ecb44f9f5a578ce4c8c1d0163e18417edd961338dd969f14041a49d7594b",
-      "semanticInputDigest": "66eb0d50742ec9fd72ffc87cacb7d35812135ce1eeae91aed8a2e469fba577bd",
+      "semanticInputDigest": "900cb159ba41252d155dca2b5f574d2c28130e14119b1e9586a16510c5590865",
       "presentationCategory": "mt-holiday",
       "tags": [
         "holidays"
@@ -692,7 +692,7 @@
     {
       "manifestKey": "mt:authored-holidays-drawn:PUMPKIN",
       "sourceDigest": "f3aebf73404c8703b02b8db4b4b01f8d513c0fe2024e0cfe38778f4844a55921",
-      "semanticInputDigest": "0a40cacfcd145c1b1f13cd3bc25629fa330d21764f78db4348bc6921e164fd85",
+      "semanticInputDigest": "06e78b527e37c081c86fe6eefe8f2aaadd2a9b89fd4a8cc933149a649e33f515",
       "presentationCategory": "mt-holiday",
       "tags": [
         "holidays"
@@ -702,7 +702,7 @@
     {
       "manifestKey": "mt:authored-holidays-drawn:PUNCH_BOWL",
       "sourceDigest": "414f1b54f290f86d83e3ed49a77b1387932b0ecc8fc6e3622acb87f6f1dd95b5",
-      "semanticInputDigest": "6bbd7014d3ad4e212dd3d3afd969c22a1f119d5fcfb17ac7a34f6018e0151478",
+      "semanticInputDigest": "a96f897af740a17958bafac6a46bfdc30d6cc64cd7cecad3095097687f50ca4b",
       "presentationCategory": "mt-holiday",
       "tags": [
         "holidays"
@@ -712,7 +712,7 @@
     {
       "manifestKey": "mt:authored-holidays-drawn:PURPLE_AND_ORANGE_BALLOONS",
       "sourceDigest": "c02a156d5f3feb5d3889cc6b58dffc6ef9bdfe7bc65bdb01fc24b997350dc020",
-      "semanticInputDigest": "cedd97ab5d9491eefa71586aea93802e83bfecb26cf50fe9516293e749cf6080",
+      "semanticInputDigest": "509183fe95bba0524a4cb72a53c081e373b8825b7185fc9d8e8699d8036aecf6",
       "presentationCategory": "mt-holiday",
       "tags": [
         "holidays"
@@ -722,7 +722,7 @@
     {
       "manifestKey": "mt:authored-holidays-drawn:RED_AND_WHITE_BALLOONS",
       "sourceDigest": "33a9ac839bac21177e0042c24afa6ae5a8144dbb358a6872c121ad27cc37fce2",
-      "semanticInputDigest": "8940e400396f46b1416b305890bfa8e0f9cfffc75be8078c234defc15f4ea5e5",
+      "semanticInputDigest": "131981c611db069ff266f0335d542a3996274272108b9f8aa52b9df8fae22ec9",
       "presentationCategory": "mt-holiday",
       "tags": [
         "holidays"
@@ -732,7 +732,7 @@
     {
       "manifestKey": "mt:authored-holidays-drawn:RED_STOCKING",
       "sourceDigest": "02529c40d3d7583507c5aaf0946f20da1d4ccfbe47a5c375330a92f0435340a5",
-      "semanticInputDigest": "6419eae420a681f86e2c5bb22efa4aab82e2253b5be779540f6ee36ae3041503",
+      "semanticInputDigest": "e01a2847088c56145ac094f7c11dd005b05d81ca27c83941532085bd07afd156",
       "presentationCategory": "mt-holiday",
       "tags": [
         "holidays"
@@ -742,7 +742,7 @@
     {
       "manifestKey": "mt:authored-holidays-drawn:SMALL_PUMPKINS",
       "sourceDigest": "00e1877a00cab47f61c144b853bffeeb0a487f91833aee90e9bf33ccffaf18ba",
-      "semanticInputDigest": "f385f5b92afe650f0684ea1a6ee51d98e50538e07c697db82ba5111c56e9d2f2",
+      "semanticInputDigest": "a4258c009bbd5f742c945f2757f9b2d6816ec4211ef315cfc97e0a95ccdab087",
       "presentationCategory": "mt-holiday",
       "tags": [
         "holidays"
@@ -752,7 +752,7 @@
     {
       "manifestKey": "mt:authored-holidays-drawn:SNOWMAN",
       "sourceDigest": "0c7d897ff5bc70436296f8f9cac273c6edec94956c06b417ef430ea590c531f8",
-      "semanticInputDigest": "84d87230fef9361d6b510cf7d0e18d70ff83e02dd8af74e3ab1dc02cbeaee3f2",
+      "semanticInputDigest": "ca8fd141758b8aade10a4eb10c807876a76ed759fbe46c768d6196b28c2f18ca",
       "presentationCategory": "mt-holiday",
       "tags": [
         "holidays"
@@ -762,7 +762,7 @@
     {
       "manifestKey": "mt:authored-holidays-drawn:WHITE_AND_GOLD_BUNTING",
       "sourceDigest": "eae234215a913d0b9d4b81e42a0036146c1647af9c0c3667115d1b1355cc5aff",
-      "semanticInputDigest": "0d0ea489a8ff27b838c623b93e301a2c141da09de25390c0de84f963056d7b11",
+      "semanticInputDigest": "32201c463d03fa1c7ff81824a375712be01eefd41bf03d16e682c66cf8b13eeb",
       "presentationCategory": "mt-holiday",
       "tags": [
         "holidays"
@@ -772,7 +772,7 @@
     {
       "manifestKey": "mt:authored-holidays-drawn:WHITE_PUMPKIN",
       "sourceDigest": "b30412fbc8680fcf62f2cc5f14786f0f42520f3cb2f92c2cf90e308305a7de3a",
-      "semanticInputDigest": "3a32ebf35611d007e42b87af6ee88a7148b42a21c0fdd6addf34668c7ac35f8b",
+      "semanticInputDigest": "a22544dc4d1be57bb14be0af6c76bb5fb43f392e1620ebbbd0bb62d20b86299c",
       "presentationCategory": "mt-holiday",
       "tags": [
         "holidays"
@@ -782,7 +782,7 @@
     {
       "manifestKey": "mt:authored-holidays-drawn:WITCH_HAT",
       "sourceDigest": "5620e5e7256d65ff1a7e6991086893f6db929008b6ac86bb7634f90ac8219da5",
-      "semanticInputDigest": "a6def7e19e2d3206764f6c90f9bdf07d7ad2458295bfdc9b3fdc49fc8e48ab84",
+      "semanticInputDigest": "831238d59d10ae55d2aea557a6273268a76a75baf6d89eb0c263903ff14786bb",
       "presentationCategory": "mt-holiday",
       "tags": [
         "holidays"
@@ -790,5 +790,5 @@
       "ruleId": "game"
     }
   ],
-  "assignmentDigest": "b559455548ed35f635a95f80221184dce2bc55bd102e56728301b2eba689859d"
+  "assignmentDigest": "f042f089fc287b02f1e9e80ff99314296af403d67807d95f2adb69e9303cf457"
 }

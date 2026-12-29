@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "game-prop-pieces@1",
+  "lights": {
+    "LIGHTHOUSE_LIT_A": {
+      "radius": 6,
+      "drop": 1,
+      "across": 1,
+      "kind": "lamp"
+    },
+    "LIGHTHOUSE_LIT_B": {
+      "radius": 6,
+      "drop": 1,
+      "across": 1,
+      "kind": "lamp"
+    }
+  },
+  "unlit": {
+    "LIGHTHOUSE_LIT_A": "LIGHTHOUSE_UNLIT",
+    "LIGHTHOUSE_LIT_B": "LIGHTHOUSE_UNLIT"
+  },
+  "flicker": [
+    {
+      "frames": [
+        "LIGHTHOUSE_LIT_A",
+        "LIGHTHOUSE_LIT_B"
+      ],
+      "duration": 1200
+    }
+  ]
+}

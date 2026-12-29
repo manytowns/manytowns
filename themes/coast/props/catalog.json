@@ -1,0 +1,112 @@
+{
+  "schemaVersion": "game-prop-catalog@1",
+  "entries": [
+    {
+      "folder": "lpc-fruit-trees",
+      "title": "[LPC] Fruit Trees",
+      "vendor": "bluecarrot16",
+      "originUrls": [
+        "https://opengameart.org/content/lpc-fruit-trees"
+      ],
+      "license": [
+        "CC-BY-SA-3.0"
+      ],
+      "electedLicense": "CC-BY-SA-3.0",
+      "licenseEvidence": "CREDITS.txt",
+      "shippable": true,
+      "committable": true,
+      "camera": "lpc",
+      "categories": [
+        "props"
+      ],
+      "wang": "none",
+      "status": "active-lpc",
+      "utilized": true,
+      "authors": [
+        "bluecarrot16",
+        "Joshua Taylor",
+        "cynicmusic"
+      ],
+      "creditsFile": "CREDITS.txt"
+    },
+    {
+      "folder": "lpc-food",
+      "title": "[LPC] Food",
+      "vendor": "bluecarrot16",
+      "originUrls": [
+        "https://opengameart.org/content/lpc-food"
+      ],
+      "license": [
+        "CC-BY-SA-3.0"
+      ],
+      "electedLicense": "CC-BY-SA-3.0",
+      "licenseEvidence": "CREDITS.txt",
+      "shippable": true,
+      "committable": true,
+      "camera": "lpc",
+      "categories": [
+        "props"
+      ],
+      "wang": "none",
+      "status": "active-lpc",
+      "utilized": true,
+      "authors": [
+        "bluecarrot16",
+        "Daniel Eddeland (daneeklu)",
+        "Joshua Taylor",
+        "Richard Kettering (Jetrel)"
+      ],
+      "creditsFile": "CREDITS.txt"
+    },
+    {
+      "folder": "lpc-farming",
+      "title": "[LPC] Farming tilesets, magic animations and UI elements",
+      "vendor": "Daniel Eddeland (daneeklu)",
+      "originUrls": [
+        "https://opengameart.org/content/lpc-farming-tilesets-magic-animations-and-ui-elements"
+      ],
+      "license": [
+        "CC-BY-SA-3.0"
+      ],
+      "electedLicense": "CC-BY-SA-3.0",
+      "licenseEvidence": "CREDITS.txt",
+      "shippable": true,
+      "committable": true,
+      "camera": "lpc",
+      "categories": [
+        "props"
+      ],
+      "wang": "none",
+      "status": "active-lpc",
+      "utilized": true,
+      "authors": [
+        "Daniel Eddeland (daneeklu)"
+      ],
+      "creditsFile": "CREDITS.txt"
+    },
+    {
+      "folder": "drawn-coast",
+      "title": "Coast, drawn for Manytowns",
+      "vendor": "Manytowns, with AI tools",
+      "originUrls": [],
+      "license": [
+        "project-owned"
+      ],
+      "electedLicense": "project-owned",
+      "licenseEvidence": "CREDITS.txt",
+      "shippable": true,
+      "committable": true,
+      "camera": "lpc",
+      "categories": [
+        "props"
+      ],
+      "wang": "none",
+      "status": "active-lpc",
+      "utilized": true,
+      "authors": [
+        "project-owned"
+      ],
+      "creditsFile": "CREDITS.txt"
+    }
+  ]
+}
