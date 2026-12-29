@@ -161,10 +161,10 @@ export function stakesOf(
 /** Whoever runs scenes can say which cards come up. */
 const canStack = ({ isStaff, isGm }: TablePlayer): boolean => isStaff || isGm;
 
-/** The uuid of the one change that can be made at this step of a table. */
-function bendKey(tableId: string, step: unknown): string {
+/** The uuid of the one change that somebody can make at this step of a table. */
+function bendKey(tableId: string, step: unknown, playerId: string): string {
   const hash = createHash("sha256")
-    .update(`${tableId} ${String(step)}`)
+    .update(`${tableId} ${String(step)} ${playerId}`)
     .digest("hex");
   return hash.replace(/^(.{8})(.{4})(.{4})(.{4})(.{12}).*$/u, "$1-$2-$3-$4-$5");
 }
@@ -222,6 +222,16 @@ export function createLiveTables(
   }
 
   const hasHouse = Boolean(rules.purse?.pay && rules.purse.house);
+
+  /** Whether they could pay for the skill now. A bet doesn't fail because the game can't say. */
+  async function hasBend(playerId: string): Promise<boolean> {
+    try {
+      return ((await rules.bend?.left(playerId)) ?? 0) > 0;
+    } catch (error) {
+      warn(error, "The game could not say who can throw a die again");
+      return false;
+    }
+  }
 
   /** The most the house can lose at a table now. */
   async function houseFor(stakes: Row["stakes"]): Promise<number> {
@@ -756,6 +766,8 @@ export function createLiveTables(
       const pays = action.do === "sit" || TABLE_GAMES[table.game]!.pays.includes(action.do);
       const purse = pays && table.stakes === "currency" ? await readPurse(player.id) : Infinity;
       const house = TABLE_GAMES[table.game]!.house ? await houseFor(table.stakes) : 0;
+      const waits = action.do === "bet" && TABLE_GAMES[table.game]!.waitsForBend;
+      const canBend = waits ? await hasBend(player.id) : false;
       await db.transaction(async (tx) => {
         const row = (await lockTable(tx, tableId))!;
         await catchUp(tx, row);
@@ -767,7 +779,7 @@ export function createLiveTables(
         await change(tx, row, action, by, (game, state) =>
           action.do === "leave"
             ? game.leave(state, person.id)
-            : game.act(state, person.id, action, spare, house),
+            : game.act(state, person.id, action, spare, house, canBend),
         );
       });
       await settle(tableId);
@@ -827,7 +839,7 @@ export function createLiveTables(
       const { call } = rules.bend;
       const spent = await rules.bend.spend(player.id, {
         title: titleOf(table.game),
-        key: bendKey(tableId, action.step),
+        key: bendKey(tableId, action.step, player.id),
       });
       try {
         await db.transaction(async (tx) => {
@@ -846,6 +858,7 @@ export function createLiveTables(
           .where(
             and(
               eq(liveTableMoves.tableId, tableId),
+              eq(liveTableMoves.playerId, player.id),
               eq(sql`${liveTableMoves.action}->>'do'`, "bend"),
               eq(sql`${liveTableMoves.action}->>'step'`, String(action.step)),
             ),

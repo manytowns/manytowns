@@ -6,6 +6,7 @@ import {
   chipsDown,
   chipsLine,
   drawBank,
+  isLooking,
   oneMore,
   othersOn,
   seatOf,
@@ -16,7 +17,7 @@ import {
   type BankWords,
 } from "./rp-bank-game.ts";
 import { el } from "./rp-screen.ts";
-import { ruleOf, type Rules } from "./rp-table-games.ts";
+import { ruleOf, type BendWords, type Rules } from "./rp-table-games.ts";
 import { drawPicture, drawSvg, named } from "./rp-table-look.ts";
 
 /** The six sides of each die. A game can give them other names and pictures. */
@@ -37,6 +38,7 @@ export const WORDS: BankWords = {
   ask: (most) => `Tap a symbol to put a chip on it. You can bet up to ${most}.`,
   isDown: "The dice are down",
   risk: anchorRisk,
+  die: symbolName,
 };
 
 const HEART = "M30 50C8 34 8 14 20 14c6 0 9 4 10 8 1-4 4-8 10-8 12 0 12 20-10 36z";
@@ -64,14 +66,24 @@ export function drawAnchor(
   note: string,
   page: BankPage,
 ): HTMLElement {
-  const thrown = `${view.games} ${view.step}`;
+  const thrown = `${view.games} ${view.dice.join("")}`;
+  const canChange = isLooking(view, reader.bend);
+  const spot = typeof reader.mode === "object" ? reader.mode?.spot : null;
   const dice = el(
     "div",
     view.dice.length > 0 && drawnThrow !== thrown ? "fresh" : "",
-    ...view.dice.map((die) => {
-      const node = el("div", "die", drawSymbol(die));
-      node.setAttribute("role", "img");
-      node.setAttribute("aria-label", symbolName(die));
+    ...view.dice.map((die, place) => {
+      const node = el(canChange ? "button" : "div", "die", drawSymbol(die));
+      if (node instanceof HTMLButtonElement) {
+        node.type = "button";
+        node.id = `die-${place}`;
+        node.setAttribute("aria-label", `${symbolName(die)}, throw this one again`);
+        node.setAttribute("aria-pressed", String(spot === place));
+        node.addEventListener("click", () => page.mode({ spot: place }));
+      } else {
+        node.setAttribute("role", "img");
+        node.setAttribute("aria-label", symbolName(die));
+      }
       return node;
     }),
   );
@@ -95,7 +107,7 @@ function drawSquare(
   const mine = seatOf(view, view.me?.id);
   const own = picked ? (picked[place] ?? 0) : (mine?.bets?.[place] ?? 0);
   const others = othersOn(view, place);
-  const hits = view.phase === "between" ? view.dice.filter((die) => die === place).length : 0;
+  const hits = view.phase !== "bet" ? view.dice.filter((die) => die === place).length : 0;
   const name = symbolName(place);
   const node = el(
     picked ? "button" : "div",
@@ -126,7 +138,7 @@ function drawSquare(
 }
 
 /** The rules in short, with the house rules of this table. */
-export function anchorHow(rules: Rules): string[] {
+export function anchorHow(rules: Rules, bend: BendWords | null = null): string[] {
   const isTurns = ruleOf("crown-and-anchor", { rules }, "turns") === true;
   return [
     "Put chips on the symbols you like. Then three dice are thrown, with one symbol on each side.",
@@ -136,6 +148,11 @@ export function anchorHow(rules: Rules): string[] {
       ? "The bank goes round the table. It pays the winners and takes from the losers, so bets only go up to what it can pay. In the long run the bank does a little better."
       : "The computer holds the bank. In the long run it does a little better than you.",
     "You have a minute to bet. After that you sit out until you're back.",
+    ...(bend
+      ? [
+          `${bend.skill} throws one die again after the throw, for somebody with chips on the cloth. Only one die, whoever is first. Then the bets are paid.`,
+        ]
+      : []),
     "If you leave before the dice are thrown, you keep your chips.",
     "The game throws the dice, and staff can look back at every throw.",
   ];

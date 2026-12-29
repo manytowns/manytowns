@@ -46,13 +46,26 @@ export interface TableGame<State = unknown> {
   /** `spare` is how many more chips the person can pay for. */
   sit(state: State, person: TablePerson, spare: number): void;
   leave(state: State, id: string): void;
-  act(state: State, id: string, action: TableAction, spare: number, house?: number): void;
+  /** `canBend` is only asked for with `waitsForBend`. */
+  act(
+    state: State,
+    id: string,
+    action: TableAction,
+    spare: number,
+    house?: number,
+    canBend?: boolean,
+  ): void;
   /**
    * A skill of the game's that swaps a card or throws a die again, right after the draw or the
    * throw. Throws when it can't be used now; the caller takes its price in between. `call` is
    * what they call out.
    */
   bend?(state: State, id: string, action: TableAction, call?: string): void;
+  /**
+   * The throw settles everything, so it has to wait for whoever could still change it. `act` is then
+   * told with each bet whether the person has something left to pay for the skill with.
+   */
+  waitsForBend?: true;
   /**
    * Staff say which cards come up next, for a scene. `name` is who did, for the lines that only
    * staff see. Throws when it can't be done now.

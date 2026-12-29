@@ -89,6 +89,10 @@ What changed for people who play or run a game, newest first.
   from are light too. See "The game tables" in `packages/theme/README.md`.
 - **Staff can publish all new props at once**, with one button on the staff page for props. Those that staff took back
   stay as they are.
+- **A skill that throws a die again works in liar's dice and in crown and anchor.** A game that answers `bend` in its
+  `tables` already has to do nothing for it. In liar's dice it changes one of your own dice on your turn, once a round,
+  and the others see that you did it but not what came up. In crown and anchor the bets are paid up to 15 seconds later,
+  only when somebody who bet can still use it. See "A skill that changes a card or a die" in `docs/a-game.md`.
 
 ### Changed
 
@@ -140,6 +144,11 @@ What changed for people who play or run a game, newest first.
 - On a low screen, picking a game far down the list no longer moves the whole page out of sight.
 - A rug or a platform lies under all that stands on it, also what stands on its back row. Maps show it once they are built
   again.
+- **The hard computer player is better than the easy one at liar's dice.** It lost more often than it won with five dice
+  and ones wild. Now it listens to what the others bid, and wins about 8 games in 10 against an easy one, or 7 with three
+  dice. It still knows only its own dice.
+- The shared cards in Texas hold'em stay in sight on a small phone while you bet.
+- Two people who use a skill at the same moment at a table each pay for their own.
 
 ## [0.1.14] - 2026-12-28
 
