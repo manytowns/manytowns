@@ -1,0 +1,2 @@
+Drawn for Manytowns by a program that Claude wrote, with the drawing kit in
+packages/wa-maps/tools/drawn_art_kit.py. Nothing in it is taken from another picture.

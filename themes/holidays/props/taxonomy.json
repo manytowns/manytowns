@@ -1,0 +1,794 @@
+{
+  "schemaVersion": "prop-presentation-taxonomy@1",
+  "taxonomyRevision": 3,
+  "manifestSourceDigest": "2b23b7ef002f422a27af8abdda126d0bd1a36ee7e08fa8eb31f3cffd2ff69e7e",
+  "classificationInputDigest": "0af5f652a31dde8f9aa5814178f92b321bbd13fdde9624c8459b59754a68e7a8",
+  "itemCount": 68,
+  "categories": [
+    {
+      "id": "mt-building",
+      "label": "Building Pieces",
+      "order": 1,
+      "description": "Doors, windows, floors, columns, pillars, canopies, bridges, and structural sections."
+    },
+    {
+      "id": "mt-structures",
+      "label": "Structures & Shelters",
+      "order": 2,
+      "description": "Tents, market stalls, sheds, outhouses, stages, roof sections, and other complete placeable structures."
+    },
+    {
+      "id": "mt-furniture",
+      "label": "Furniture & Decor",
+      "order": 3,
+      "description": "Beds, seating, tables, counters, shelving, cabinets, curtains, paintings, statuary, and room decor."
+    },
+    {
+      "id": "mt-storage",
+      "label": "Crates, Barrels & Sacks",
+      "order": 4,
+      "description": "Crates, barrels, chests, sacks, baskets, hay, firewood, and stored cargo."
+    },
+    {
+      "id": "mt-containers",
+      "label": "Bottles, Pots & Buckets",
+      "order": 5,
+      "description": "Bottles, pots, buckets, cauldrons, bowls, plates, and other portable vessels."
+    },
+    {
+      "id": "mt-workshop",
+      "label": "Workshop & Tools",
+      "order": 6,
+      "description": "Anvils, blacksmithing equipment, farm and hand tools, workbenches, and craft gear."
+    },
+    {
+      "id": "mt-weapons",
+      "label": "Weapons & Training",
+      "order": 7,
+      "description": "Bows, crossbows, arrows, spears, axes, weapon racks, armor, and targets."
+    },
+    {
+      "id": "mt-fire-light",
+      "label": "Fire & Light",
+      "order": 8,
+      "description": "Torches, lanterns, braziers, fires, hearths, stoves, ovens, and heaters."
+    },
+    {
+      "id": "mt-signs",
+      "label": "Signs & Markers",
+      "order": 9,
+      "description": "Wayfinding and shop signs, banners, flags, grave markers, and monuments."
+    },
+    {
+      "id": "mt-town-fixtures",
+      "label": "Street & Town Fixtures",
+      "order": 10,
+      "description": "Bins, traffic control, fountains, wells, clotheslines, civic apparatus, and street fixtures."
+    },
+    {
+      "id": "mt-vehicles",
+      "label": "Vehicles & Carts",
+      "order": 11,
+      "description": "Cars, carts, wagons, wheels, tires, and vehicle parts."
+    },
+    {
+      "id": "mt-trees",
+      "label": "Trees & Bushes",
+      "order": 12,
+      "description": "Trees, conifers, bushes, shrubs, stumps, and woody deadfall."
+    },
+    {
+      "id": "mt-plants",
+      "label": "Plants & Ground Cover",
+      "order": 13,
+      "description": "Flowers, grasses, reeds, vines, fungi, cacti, and low vegetation."
+    },
+    {
+      "id": "mt-terrain",
+      "label": "Rocks & Ground Details",
+      "order": 14,
+      "description": "Rocks, sand features, puddles, bones, and natural ground dressing."
+    },
+    {
+      "id": "mt-ruins",
+      "label": "Ruins & Scrap",
+      "order": 15,
+      "description": "Rubble, broken floors, ruined structures, debris, and salvage."
+    },
+    {
+      "id": "mt-food",
+      "label": "Food & Meals",
+      "order": 16,
+      "description": "Bread, cakes, fruit, vegetables, meat, fish, wine, and meals in a bowl or on a plate."
+    },
+    {
+      "id": "mt-holiday",
+      "label": "Holidays & Parties",
+      "order": 17,
+      "description": "A lit tree, garlands, presents, pumpkins, balloons, cakes, bunting and Pride flags."
+    }
+  ],
+  "items": [
+    {
+      "manifestKey": "mt:authored-holidays-bright:ASEXUAL_PRIDE_FLAG",
+      "sourceDigest": "db40213983d429c3a8cec194f78533efad45e3f2514c92c6d235958cdc752b2c",
+      "semanticInputDigest": "bcff8cd5a18fb1c35bfedb9ba184cee9a5bd235e57eecf78a38c337dfc3228e5",
+      "presentationCategory": "mt-holiday",
+      "tags": [
+        "holidays"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-bright:BISEXUAL_PRIDE_FLAG",
+      "sourceDigest": "f4bf7968330f1626f1543f61d30ac67281cbdb54426ea1ce983824a2ddb12ca8",
+      "semanticInputDigest": "1f47b5f4a98593765f69f716ec362b48cd46e89e5b5d162eaec48d3369faa2ac",
+      "presentationCategory": "mt-holiday",
+      "tags": [
+        "holidays"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-bright:BLACK_GIFT_BAG",
+      "sourceDigest": "85dc95ba9b6305cfb0ee2ca9fa9c9d2d512bb4e44fd5947b4e3c3b685f860104",
+      "semanticInputDigest": "62b247dfa17fe590cecfb22352d403b0a4c1783c57f4eae4178bf5ae30b32816",
+      "presentationCategory": "mt-holiday",
+      "tags": [
+        "holidays"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-bright:BLACK_PRESENT",
+      "sourceDigest": "ba7dbe024cfba34128e697df05cde533998bc8ccb40fa6749c27c1018a2da844",
+      "semanticInputDigest": "efaf74652874cea9666eb0d0f544c77999fc29cfbc436c40b055893209956171",
+      "presentationCategory": "mt-holiday",
+      "tags": [
+        "holidays"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-bright:BLUE_GIFT_BAG",
+      "sourceDigest": "be6063aa1d39ffa90964cdadbac69d75904dae31038d3e033952e050907cf22f",
+      "semanticInputDigest": "58381a62243a4fcdb96af215629b8788843688bbc3eb334b71c890f435f4e8f9",
+      "presentationCategory": "mt-holiday",
+      "tags": [
+        "holidays"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-bright:BLUE_PRESENT",
+      "sourceDigest": "7064f4a20610ee3937f53ccb51f36730066d56fdcfe3f9081d70af14260a9655",
+      "semanticInputDigest": "7369f624d8f41f3488e37925604797dedca86a5891623d23280ed7101332f4a3",
+      "presentationCategory": "mt-holiday",
+      "tags": [
+        "holidays"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-bright:CHRISTMAS_TREE_LIT_A",
+      "sourceDigest": "c4af96c24aac0eced7b63e52e4b9f911df9d9810d77185f67542e190e876056c",
+      "semanticInputDigest": "1cc52d7728cbdb52e4dcca7c0b840160a78fd57d8a535ef692b0a08bf9503899",
+      "presentationCategory": "mt-holiday",
+      "tags": [
+        "holidays"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-bright:CHRISTMAS_TREE_LIT_B",
+      "sourceDigest": "a5286b3f8b9af30003fa74615ae95781d25ed5edf66cfb0f91818214b15ae7ea",
+      "semanticInputDigest": "9840f02bf0749fe62c6924fb96580a957bf35b55edfbf6302e6f52222a9f66c6",
+      "presentationCategory": "mt-holiday",
+      "tags": [
+        "holidays"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-bright:GARLAND_LIT_A",
+      "sourceDigest": "e5cb0c27af2d456872e3653e41bfdc709684dbfcc258efb662a922257741437e",
+      "semanticInputDigest": "0ace2e194fb71688b8846fb2bc21e310ea6e27e29540bcc17fca77c038913577",
+      "presentationCategory": "mt-holiday",
+      "tags": [
+        "holidays"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-bright:GARLAND_LIT_B",
+      "sourceDigest": "05c5c6dc5a204b000dffec3b0c396282ffd8fb925ba2a23fbe5090bbcb26d021",
+      "semanticInputDigest": "e1bcd7ef6c3e18d099a78766594b65754374e21d273f275dea7eb27e1bf30d1c",
+      "presentationCategory": "mt-holiday",
+      "tags": [
+        "holidays"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-bright:GARLAND_WITH_GOLD_BOW_LIT_A",
+      "sourceDigest": "fb2512df1ed0a1f42dda2198aabc969bac6840835b4313d78fc3f74344a4a480",
+      "semanticInputDigest": "243b16eb1c123580cb4e5175d3f0e53da5ed03c8530960709b0872e6a5c0a4a2",
+      "presentationCategory": "mt-holiday",
+      "tags": [
+        "holidays"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-bright:GARLAND_WITH_GOLD_BOW_LIT_B",
+      "sourceDigest": "586d3a1d44dd2106ea437c3c5d67ef21cb129ac5285638c7aee4293f1ef659f3",
+      "semanticInputDigest": "817ce519bfc60db0cf4cf51e4fe2bdb4e6ae8827fa9ce76ac51d8317b620440e",
+      "presentationCategory": "mt-holiday",
+      "tags": [
+        "holidays"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-bright:GOLD_BOW",
+      "sourceDigest": "7c3d2267e5ec46bc56792997a2685bee6ab92a85954a567eb5536b8bc6f93400",
+      "semanticInputDigest": "60c598b9f8f656b927e966a3a5c604042a1254fe10213e00c63b439573ae7d2b",
+      "presentationCategory": "mt-holiday",
+      "tags": [
+        "holidays"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-bright:GREEN_BOW",
+      "sourceDigest": "36ad147ccc479b488c469be6e44917acfd410ef07e015b56679c19b8784582e0",
+      "semanticInputDigest": "ab3fa3187190709c42a2c09051f9cbf7f28b4ea35f9e61c4d59f6207642b8900",
+      "presentationCategory": "mt-holiday",
+      "tags": [
+        "holidays"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-bright:GREEN_PRESENT",
+      "sourceDigest": "8890e11e72031e762ffc820876ba64e2300d21a2759a43efc50740cdb8b3a8e3",
+      "semanticInputDigest": "5ad66e473526765f90d228c66241f3bdc0f2479688d6c78c28d586c222d8e485",
+      "presentationCategory": "mt-holiday",
+      "tags": [
+        "holidays"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-bright:LARGE_GREEN_PRESENT",
+      "sourceDigest": "4301150fff0b6b89cdd7f1ed7d716be498627ba1ed7ec45366d8f5d3361d8c1e",
+      "semanticInputDigest": "5447cd416735aac75afa648dce21d2f09ab4efd0171886aaf6c9ff6b6e4f0c42",
+      "presentationCategory": "mt-holiday",
+      "tags": [
+        "holidays"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-bright:LARGE_RED_PRESENT",
+      "sourceDigest": "034e395cc6c3a1cfd6f4b5fe11953c309d3aa2cef86330885af62a9f6a2beab8",
+      "semanticInputDigest": "43709b4aad0eb9c59c4e3a128d85850b1ccace9713fc52abfd449b3d4e941643",
+      "presentationCategory": "mt-holiday",
+      "tags": [
+        "holidays"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-bright:MANTEL_GARLAND_LIT_A",
+      "sourceDigest": "ae6917f61630b6651fb6b162d524e5158763dd6a419e6821d50874dfa3f61783",
+      "semanticInputDigest": "862198695998c5b76d2ee7b381e5ab45d624e8f5791a89a801feeb620b7fe99e",
+      "presentationCategory": "mt-holiday",
+      "tags": [
+        "holidays"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-bright:MANTEL_GARLAND_LIT_B",
+      "sourceDigest": "161554b37cd97fe2f24b16199b00ff4b72de94c003b6aae9ef5efd1675817a79",
+      "semanticInputDigest": "af9163eeca8ba94e1632121c07f2b7202e9e61c4fe7aeaa57711b18ca813d0ae",
+      "presentationCategory": "mt-holiday",
+      "tags": [
+        "holidays"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-bright:NONBINARY_PRIDE_FLAG",
+      "sourceDigest": "c4d152dac7d74525996e05f84e3731fe5da852460e262136f559ac9d60e39848",
+      "semanticInputDigest": "e87cc4342cec7eff3fe885002f7048e9f0bfa807c77fda74ef42d4a1b3676489",
+      "presentationCategory": "mt-holiday",
+      "tags": [
+        "holidays"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-bright:PROGRESS_PRIDE_FLAG",
+      "sourceDigest": "fb0fe9e9d6d4faf8078b9e68154ae4b33cc538cd5a71491f2e334ed44199cffb",
+      "semanticInputDigest": "29ae97ce884d21de0b00bf4fc478573d986c4d133190a63b152f7e123a2fa098",
+      "presentationCategory": "mt-holiday",
+      "tags": [
+        "holidays"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-bright:PURPLE_PRESENT",
+      "sourceDigest": "fa57df6a93a40d67ccba3f82db5810f3c5368b75beb500ddadb5f913ce308cce",
+      "semanticInputDigest": "dafe26ab72d5df2458520ce7c633a4b38184c2c68d438c0c7a7c28c38c36a596",
+      "presentationCategory": "mt-holiday",
+      "tags": [
+        "holidays"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-bright:RAINBOW_FLAG",
+      "sourceDigest": "9b3ac2ccabff5f9d7882bf739340689e56606b912316e229d8ea3f60721f7f2a",
+      "semanticInputDigest": "1f863f5227f4436f6314784a4057d83a6a1d9f77bdfe99798db9182079cd6374",
+      "presentationCategory": "mt-holiday",
+      "tags": [
+        "holidays"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-bright:RED_BOW",
+      "sourceDigest": "4be1a0214f0dd2544835c2aff0a23759add3cffd8525d897e92c2092c5685f8b",
+      "semanticInputDigest": "ab483144e857876ea58db7f43d1739e0f8ed77ea18375cbf00fb9ae9d61aa01a",
+      "presentationCategory": "mt-holiday",
+      "tags": [
+        "holidays"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-bright:SMALL_GOLD_PRESENT",
+      "sourceDigest": "9c5525584fa37651407a6b61e8975799fc3d0563eaa961e12c74f382c8197377",
+      "semanticInputDigest": "a6677d8ce0e6a8e6012994ca614bf845c319f1d73679394be35691ccb5e89dfb",
+      "presentationCategory": "mt-holiday",
+      "tags": [
+        "holidays"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-bright:SMALL_GRAY_PRESENT",
+      "sourceDigest": "c104269e47861ca5bd03e1446d7a83fd7b89637710d8c02fe61846fa6b40b8c9",
+      "semanticInputDigest": "f504b45218a2bd5100843e98bf9cf69642cfaa98e4a1e5b5f3467b6b6ea98cb4",
+      "presentationCategory": "mt-holiday",
+      "tags": [
+        "holidays"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-bright:STRING_LIGHTS_LIT_A",
+      "sourceDigest": "ce26395d04394d81790804275f7ae48b438a09cb5a9c565244932f8951ae1a6e",
+      "semanticInputDigest": "bab55b8ee512423514c14233eb82de449e0a3568a4ea61a1fdb2ee7eecfc1ed4",
+      "presentationCategory": "mt-holiday",
+      "tags": [
+        "holidays"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-bright:STRING_LIGHTS_LIT_B",
+      "sourceDigest": "9f12f0582a62f09d1e6942d7f184fda7f6f1449a4790675a45bed7def0902a59",
+      "semanticInputDigest": "e6b67cf53ae7799123a613025247b4a010bd99a263440bf4b4e293a760b3412f",
+      "presentationCategory": "mt-holiday",
+      "tags": [
+        "holidays"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-bright:TRANSGENDER_PRIDE_FLAG",
+      "sourceDigest": "d715a3db3b203f00ec371ae5f72a339ec302e42b296510196154a282dd67d42f",
+      "semanticInputDigest": "921b90c76d30f7807b868edc6843755dc062d6ff96ee7da5e310adcc6cf1e803",
+      "presentationCategory": "mt-holiday",
+      "tags": [
+        "holidays"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-bright:WHITE_BOW",
+      "sourceDigest": "ed5f9776ae604afb75390fe1f4483edf75f9d635128ed5dd12895b8a65a23200",
+      "semanticInputDigest": "3a455bd05fc595bd130cea3a263fec1e393a5d28e2231da9883446e5f921daa2",
+      "presentationCategory": "mt-holiday",
+      "tags": [
+        "holidays"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-bright:WHITE_PRESENT",
+      "sourceDigest": "ca7e3050b984da39eb63873ba425a37a61fdf280a88826761315d747c81a1092",
+      "semanticInputDigest": "68b7c18f411bdb5f0f2112a437748dc2189038bfce216778fb2e9aebfe424668",
+      "presentationCategory": "mt-holiday",
+      "tags": [
+        "holidays"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-bright:WREATH_LIT_A",
+      "sourceDigest": "41fc226bf48d2e802e510603cd841775515e5f671416a149c3c65a051844ebb4",
+      "semanticInputDigest": "813152eb1dd58257974823a6d8e57833877b76f1901f8d7660619a32204892b5",
+      "presentationCategory": "mt-holiday",
+      "tags": [
+        "holidays"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-bright:WREATH_LIT_B",
+      "sourceDigest": "ecef4a3a3d0c4ca74bbc15f13a11bc769ac246d7e72e3bd0de3d52cc10937632",
+      "semanticInputDigest": "e82406641f8d313a8d1e0ad3216b64eca414ac4936cb262230495e099bf82a7e",
+      "presentationCategory": "mt-holiday",
+      "tags": [
+        "holidays"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-bright:YELLOW_PRESENT",
+      "sourceDigest": "31aa2efe8f3def8debce87f2be63a7e63d39c0690b4cba732c3b126a350be6e8",
+      "semanticInputDigest": "e8c3045076874f599f38a941564d65d586ffdf48836a7c8d3eddc78174f820d0",
+      "presentationCategory": "mt-holiday",
+      "tags": [
+        "holidays"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-drawn:BAT_GARLAND",
+      "sourceDigest": "c878991ecf994f5288f605c1f40e407bc9643b35284595ff91f7f88c09df7728",
+      "semanticInputDigest": "e016315b8d815d3404979b6bffafcd1a4ba51e29b6dd249b58a5177b9c9a1000",
+      "presentationCategory": "mt-holiday",
+      "tags": [
+        "holidays"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-drawn:BIRTHDAY_CAKE_LIT_A",
+      "sourceDigest": "a801ce090ea38ce3c9980e6d2cfcc5f9789e8fcaef45693694fd850fb2137ecd",
+      "semanticInputDigest": "989d8b29abf1d7f20ae5b52353a3b880de1952910ae3102dbad9362d0bb21f06",
+      "presentationCategory": "mt-holiday",
+      "tags": [
+        "holidays"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-drawn:BIRTHDAY_CAKE_LIT_B",
+      "sourceDigest": "1c320f2e1c07550bc34a6a57cb9adac97ce8c5e4444bbb9e0251f598d4480411",
+      "semanticInputDigest": "b0b553c472bb48b0e7d80aed858ade9f0ddbc72b6c5db1c31b45881b6c1eddc9",
+      "presentationCategory": "mt-holiday",
+      "tags": [
+        "holidays"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-drawn:BIRTHDAY_CAKE_UNLIT",
+      "sourceDigest": "9812470694586f17fe10dd4618dc71789321753937c19ead304400536b93ac74",
+      "semanticInputDigest": "4ff681325595a62b049afb402f931b1e5d71d398d3b683737540605abfa2136f",
+      "presentationCategory": "mt-holiday",
+      "tags": [
+        "holidays"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-drawn:BLUE_AND_WHITE_BALLOONS",
+      "sourceDigest": "c9a80e1344c0362518b4d1268341878b4ebd25013f6244dae69177bcb1d45b7a",
+      "semanticInputDigest": "cc25c27d0ce6f4b748341f28659cc03d7bc6ea45d6b1fd6adc660339e18b79c8",
+      "presentationCategory": "mt-holiday",
+      "tags": [
+        "holidays"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-drawn:BOWL_OF_CANDY",
+      "sourceDigest": "50d2b9f705290c38bf25544cacac843856fc5e5b13f8eb0367189ddadf2fd1ec",
+      "semanticInputDigest": "1e31b8ac450eacd16e15d25d80eca37ce9d846979b08fdefa4b1f4053fa0c184",
+      "presentationCategory": "mt-holiday",
+      "tags": [
+        "holidays"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-drawn:BRIGHT_BALLOONS",
+      "sourceDigest": "493d3a6b89548c58c5aea4f1bd109d613913d0045c5f907c3bc7eea52e2b2af8",
+      "semanticInputDigest": "aedae235976c301135d3ef1b6738ad4ce103efd537e21cccba8dd55a971ff0a6",
+      "presentationCategory": "mt-holiday",
+      "tags": [
+        "holidays"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-drawn:BRIGHT_BUNTING",
+      "sourceDigest": "9456f5cf8747061839ee7aacadf48c8e953770d8e4d8bee6f4fb7c565b90b1d8",
+      "semanticInputDigest": "bbcc76eb36bec7696acfbbb03c3b520c37f8bc8714b634a2bc8083a357963c32",
+      "presentationCategory": "mt-holiday",
+      "tags": [
+        "holidays"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-drawn:CARVED_PUMPKIN_LIT_A",
+      "sourceDigest": "1c43b49eba0863c81e5d77683f37f3a9db990bf10e1e3e0af68cfe834fb38122",
+      "semanticInputDigest": "6ebf5f72da3887d8c6bb38efa122d0d50a878ba1c6afe24181ac8932a9524271",
+      "presentationCategory": "mt-holiday",
+      "tags": [
+        "holidays"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-drawn:CARVED_PUMPKIN_LIT_B",
+      "sourceDigest": "ff3201e32f9c300b9cac3e9679e9cad8805c71423f2a733bf11f44360a03df7e",
+      "semanticInputDigest": "b3ca5d53e10ccb8becb4a13225dc3cd9c6ffb48379057413fb165a32140e6e61",
+      "presentationCategory": "mt-holiday",
+      "tags": [
+        "holidays"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-drawn:CARVED_PUMPKIN_UNLIT",
+      "sourceDigest": "6b69fab0a347c575a939a62f26c06497a7febeb8ed053362127ca65dbb83bcd3",
+      "semanticInputDigest": "0d2acd6dbe0176e32575d7f62f768d03347a271e282319bef7ac8b94771dfe3a",
+      "presentationCategory": "mt-holiday",
+      "tags": [
+        "holidays"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-drawn:GINGERBREAD_HOUSE",
+      "sourceDigest": "6ac2f731f70d1bc09f9fec20ca247442c52bdba5921c680c9dff31ec81d1832c",
+      "semanticInputDigest": "9f8e88bd06fe6bff527dd0bc9a3204db9171b63efbd7dc9f8354fc01b5a0b936",
+      "presentationCategory": "mt-holiday",
+      "tags": [
+        "holidays"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-drawn:GRAVESTONE",
+      "sourceDigest": "65de15bb2da1b78a331af4c1873643b306078d0201654129502c80b911b02762",
+      "semanticInputDigest": "6f141e63064907b718c65113213f0d3783a523578cf2e5437ab1bdb3c74d3b38",
+      "presentationCategory": "mt-holiday",
+      "tags": [
+        "holidays"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-drawn:GREEN_STOCKING",
+      "sourceDigest": "a81d4415bad87a006bf965c850a1f901d364a0a9f6b589a5e67c625d0a94de23",
+      "semanticInputDigest": "ffaa843647c476919326575015357275fb2a79170aaf2c3187afe09ec0e42102",
+      "presentationCategory": "mt-holiday",
+      "tags": [
+        "holidays"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-drawn:HANGING_GHOST",
+      "sourceDigest": "a77235dde3f23e13df386b9b53aa7b1ee12d60fe86c62ac69c67993cc6a2dcfc",
+      "semanticInputDigest": "4c1a4fdbca4e2e10cd7cf25413d9ecf0eb9068a2955990ff62dcf25c50f04f16",
+      "presentationCategory": "mt-holiday",
+      "tags": [
+        "holidays"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-drawn:KINARA_LIT_A",
+      "sourceDigest": "fbcb6bab9f44ef3f3c4dd35d7896ce1f69081bd94d7faf44ac5eb706f574f547",
+      "semanticInputDigest": "02454ac9c706c7acc65d492eb4f2c6e37be43382d527d23710733e854766280f",
+      "presentationCategory": "mt-holiday",
+      "tags": [
+        "holidays"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-drawn:KINARA_LIT_B",
+      "sourceDigest": "6944ac0fc9fddac4b2353b448ad8d005b4e41b66bcf804507dd99af7ea7a5d7f",
+      "semanticInputDigest": "beafad469082259c4bf65cbdc8b25b7886958683c004bd4af224a02f7ed1d932",
+      "presentationCategory": "mt-holiday",
+      "tags": [
+        "holidays"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-drawn:KINARA_UNLIT",
+      "sourceDigest": "0d54cbab5027368d5db2ffbb7a94073a515cdc69181f08b883259f44ee3cb00d",
+      "semanticInputDigest": "a78419caaebc8ff89bee94ea17ebe11dcd672c4f339d2cd64c4304ad84288460",
+      "presentationCategory": "mt-holiday",
+      "tags": [
+        "holidays"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-drawn:MENORAH_LIT_A",
+      "sourceDigest": "e6727aac936e47cb449a8706063872bd858e92c63c3a2ff7d61b9eca98d86e12",
+      "semanticInputDigest": "ce224f5af7cfa93d0463848a46da5d03aaf11fc271964a5b556341e7a06426fe",
+      "presentationCategory": "mt-holiday",
+      "tags": [
+        "holidays"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-drawn:MENORAH_LIT_B",
+      "sourceDigest": "a90057a9362b4581eea5f4a958272021499bd379ced5a1f6c266b471ce09b1d7",
+      "semanticInputDigest": "cc8317ba501ca422eade6691af7f5a46328ebcc9bb679fba14d24759bb830265",
+      "presentationCategory": "mt-holiday",
+      "tags": [
+        "holidays"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-drawn:MENORAH_UNLIT",
+      "sourceDigest": "938184597a36c4284fd323b2c12f7082a440735310d1b7566dae046bbb196678",
+      "semanticInputDigest": "22ea79d84bde54fb07567a9c1d2c434f161c0f35fc2951d7d1c9a9fe92bf25eb",
+      "presentationCategory": "mt-holiday",
+      "tags": [
+        "holidays"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-drawn:ORANGE_AND_BLACK_BUNTING",
+      "sourceDigest": "0825befa0e90ca7c9ac43fbea1bf5e5e8f59f2e66c02d050717d167bc9bb0910",
+      "semanticInputDigest": "b66ad2d3b504859cb2f43b26e8772646a1c7ea9d2dec9af4c37be832d2105382",
+      "presentationCategory": "mt-holiday",
+      "tags": [
+        "holidays"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-drawn:PAPER_STREAMERS",
+      "sourceDigest": "f62d964cf307612eea5d418ef8eda75b9a523b566beb6129abdd165a88b5cc9f",
+      "semanticInputDigest": "4dd5ca4c80a78bf63d77f23e3921658078aaff20c43d7f49231b4644f0859cb4",
+      "presentationCategory": "mt-holiday",
+      "tags": [
+        "holidays"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-drawn:PARTY_HATS",
+      "sourceDigest": "bc56ecb44f9f5a578ce4c8c1d0163e18417edd961338dd969f14041a49d7594b",
+      "semanticInputDigest": "66eb0d50742ec9fd72ffc87cacb7d35812135ce1eeae91aed8a2e469fba577bd",
+      "presentationCategory": "mt-holiday",
+      "tags": [
+        "holidays"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-drawn:PUMPKIN",
+      "sourceDigest": "f3aebf73404c8703b02b8db4b4b01f8d513c0fe2024e0cfe38778f4844a55921",
+      "semanticInputDigest": "0a40cacfcd145c1b1f13cd3bc25629fa330d21764f78db4348bc6921e164fd85",
+      "presentationCategory": "mt-holiday",
+      "tags": [
+        "holidays"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-drawn:PUNCH_BOWL",
+      "sourceDigest": "414f1b54f290f86d83e3ed49a77b1387932b0ecc8fc6e3622acb87f6f1dd95b5",
+      "semanticInputDigest": "6bbd7014d3ad4e212dd3d3afd969c22a1f119d5fcfb17ac7a34f6018e0151478",
+      "presentationCategory": "mt-holiday",
+      "tags": [
+        "holidays"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-drawn:PURPLE_AND_ORANGE_BALLOONS",
+      "sourceDigest": "c02a156d5f3feb5d3889cc6b58dffc6ef9bdfe7bc65bdb01fc24b997350dc020",
+      "semanticInputDigest": "cedd97ab5d9491eefa71586aea93802e83bfecb26cf50fe9516293e749cf6080",
+      "presentationCategory": "mt-holiday",
+      "tags": [
+        "holidays"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-drawn:RED_AND_WHITE_BALLOONS",
+      "sourceDigest": "33a9ac839bac21177e0042c24afa6ae5a8144dbb358a6872c121ad27cc37fce2",
+      "semanticInputDigest": "8940e400396f46b1416b305890bfa8e0f9cfffc75be8078c234defc15f4ea5e5",
+      "presentationCategory": "mt-holiday",
+      "tags": [
+        "holidays"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-drawn:RED_STOCKING",
+      "sourceDigest": "02529c40d3d7583507c5aaf0946f20da1d4ccfbe47a5c375330a92f0435340a5",
+      "semanticInputDigest": "6419eae420a681f86e2c5bb22efa4aab82e2253b5be779540f6ee36ae3041503",
+      "presentationCategory": "mt-holiday",
+      "tags": [
+        "holidays"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-drawn:SMALL_PUMPKINS",
+      "sourceDigest": "00e1877a00cab47f61c144b853bffeeb0a487f91833aee90e9bf33ccffaf18ba",
+      "semanticInputDigest": "f385f5b92afe650f0684ea1a6ee51d98e50538e07c697db82ba5111c56e9d2f2",
+      "presentationCategory": "mt-holiday",
+      "tags": [
+        "holidays"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-drawn:SNOWMAN",
+      "sourceDigest": "0c7d897ff5bc70436296f8f9cac273c6edec94956c06b417ef430ea590c531f8",
+      "semanticInputDigest": "84d87230fef9361d6b510cf7d0e18d70ff83e02dd8af74e3ab1dc02cbeaee3f2",
+      "presentationCategory": "mt-holiday",
+      "tags": [
+        "holidays"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-drawn:WHITE_AND_GOLD_BUNTING",
+      "sourceDigest": "eae234215a913d0b9d4b81e42a0036146c1647af9c0c3667115d1b1355cc5aff",
+      "semanticInputDigest": "0d0ea489a8ff27b838c623b93e301a2c141da09de25390c0de84f963056d7b11",
+      "presentationCategory": "mt-holiday",
+      "tags": [
+        "holidays"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-drawn:WHITE_PUMPKIN",
+      "sourceDigest": "b30412fbc8680fcf62f2cc5f14786f0f42520f3cb2f92c2cf90e308305a7de3a",
+      "semanticInputDigest": "3a32ebf35611d007e42b87af6ee88a7148b42a21c0fdd6addf34668c7ac35f8b",
+      "presentationCategory": "mt-holiday",
+      "tags": [
+        "holidays"
+      ],
+      "ruleId": "game"
+    },
+    {
+      "manifestKey": "mt:authored-holidays-drawn:WITCH_HAT",
+      "sourceDigest": "5620e5e7256d65ff1a7e6991086893f6db929008b6ac86bb7634f90ac8219da5",
+      "semanticInputDigest": "a6def7e19e2d3206764f6c90f9bdf07d7ad2458295bfdc9b3fdc49fc8e48ab84",
+      "presentationCategory": "mt-holiday",
+      "tags": [
+        "holidays"
+      ],
+      "ruleId": "game"
+    }
+  ],
+  "assignmentDigest": "b559455548ed35f635a95f80221184dce2bc55bd102e56728301b2eba689859d"
+}

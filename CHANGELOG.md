@@ -70,10 +70,11 @@ What changed for people who play or run a game, newest first.
   "Food & Meals".
 - **Market stalls with cloth roofs**, six of them: bread, fruit and vegetables, cheese, and empty ones in red, green and
   blue to set your own goods out on.
-- **Packs of props that a game can turn on**: `castles` (117 pieces, with great halls and dungeons), `offices` (50),
-  `modern-kitchens` (20) and `shops` (32, with what a tailor needs). They are off until a game names them: `readGameProps("mytown", { themes: ["offices"] })`. They are out of
-  LPC Revised by Eliza Wyatt and others, and 17 pieces are drawn for Manytowns. See "Packs of props a game can turn on"
-  in `docs/art.md`.
+- **Packs of props that a game can turn on**: `castles` (117 pieces, with great halls and dungeons), `holidays` (58, for
+  winter, Halloween, birthdays and Pride), `offices` (50), `modern-kitchens` (20) and `shops` (32, with what a tailor
+  needs). They are off until a game names them: `readGameProps("mytown", { themes: ["offices"] })`. They are out of LPC
+  Revised by Eliza Wyatt and others, and 47 pieces are drawn for Manytowns. See "Packs of props a game can turn on" in
+  `docs/art.md`.
 - **Tables and platforms of any size.** A game or a pack can name tables that are dragged out in a room with the Tables
   tool, and platforms with steps that are with the rugs. `castles` has a banquet table, with and without a cloth, and
   the steps for a throne. See `tables` and `platforms` in `docs/art.md`.
