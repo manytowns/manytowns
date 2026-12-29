@@ -58,18 +58,22 @@ class DroppedArtError(ValueError):
 def words(name: str) -> str:
     """How people would write it: "Old_shelves-48x48" is "Old shelves"."""
     name = re.sub(r"(?<!\d)(16|24|32|48|64)(?:x\1|px)?(?!\d)", " ", name)
-    name = re.sub(r"[^0-9A-Za-z]+", " ", name).strip()
+    name = re.sub(r"[\W_]+", " ", name).strip()
     return name[:1].upper() + name[1:] if name else "Art"
 
 
 def slug(name: str) -> str:
-    return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-") or "art"
+    plain = re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
+    if name.isascii():
+        return plain or "art"
+    # Two names in other letters would be the same without them.
+    return f"{plain or 'art'}-{hashlib.sha256(name.encode()).hexdigest()[:6]}"
 
 
 def sheet_id(name: str) -> str:
-    parts = re.sub(r"[^A-Z0-9]+", "_", words(name).upper()).strip("_")[:60].strip("_").split("_")
+    parts = re.sub(r"[^A-Z0-9]+", "_", words(name).upper()).strip("_")[:60].strip("_") or "ART"
     # "S1" and "R1C2" are what the engine calls things nobody has named.
-    return "_".join(re.sub(r"^(S\d+|R\d+C\d+)$", r"SET\1", part) for part in parts)
+    return "_".join(re.sub(r"^(S\d+|R\d+C\d+)$", r"SET\1", part) for part in parts.split("_"))
 
 
 # ---- what is in the folder ----
@@ -256,6 +260,14 @@ def named(found: dict[str, Any], sheet: str, title: str) -> dict[str, Any]:
         "grounds": each("grounds", "_GROUND", " ground"),
         "joining": each("joining", "_JOINING", " joining"),
     }
+
+
+def title(sheet: Sheet) -> str:
+    """What its things are called until somebody names them."""
+    own = words(sheet.path.stem)
+    if re.search(r"[^\W\d_]", own) or len(sheet.where.parts) == 1:
+        return own
+    return f"{words(sheet.path.parent.name)} {own}"
 
 
 def is_box(value: Any, size: tuple[int, int]) -> bool:
@@ -472,7 +484,7 @@ def read_sheets(root: Path, known: Path, say: list[str]) -> list[Sheet]:
                 "schemaVersion": SHEET_SCHEMA,
                 "id": name,
                 "picture": sheet.hash,
-                **named(guesses[sheet.path], name, words(sheet.path.stem)),
+                **named(guesses[sheet.path], name, title(sheet)),
             }
         ids[sheet.said["id"]] = sheet
         write_sheet(sheet.beside, sheet.said)
@@ -628,18 +640,20 @@ def make(sheets: list[Sheet], root: Path, repo: Path) -> None:
     engine = author.load_json(game_props.DEFINITION)["categories"]
     shelf_names = {one["id"]: one["label"] for one in [*engine, *own]}
     sources, grounds, entries = [], [], {}
+    folders: dict[tuple[str, ...], str] = {}
     for sheet in sheets:
         said = sheet.said
         if said.get("skip"):
             continue
-        folder = (
-            f"own-{slug('-'.join(sheet.where.parts[:-1]))}"
-            if len(sheet.where.parts) > 1
-            else "own-art"
-        )
+        inside = sheet.where.parts[:-1]
+        if inside not in folders:
+            folder = f"own-{slug('-'.join(inside))}" if inside else "own-art"
+            taken = folder in folders.values()
+            folders[inside] = f"{folder}-{len(folders)}x" if taken else folder
+        folder = folders[inside]
         name = said["id"].lower().replace("_", "-")
-        shelf = shelves[sheet.where.parts[0] if len(sheet.where.parts) > 1 else ""]
-        by = str(sheet.about.get("by") or "Unknown")
+        shelf = shelves[inside[0] if inside else ""]
+        by = str(sheet.about.get("by") or "an artist who isn't named here")
         origin = sheet.about.get("from")
         license_name = str(sheet.about.get("license") or "")
         elected = license_name if license_name in LICENSES else "custom-no-redistribution"
@@ -650,7 +664,7 @@ def make(sheets: list[Sheet], root: Path, repo: Path) -> None:
         )
         entries[folder] = {
             "folder": folder,
-            "title": words(folder.removeprefix("own-")),
+            "title": ", ".join([shelf_names[shelf], *map(words, inside[1:])]),
             "vendor": by,
             "originUrls": [str(origin or "Not said")],
             "license": [elected],
@@ -668,7 +682,7 @@ def make(sheets: list[Sheet], root: Path, repo: Path) -> None:
         }
         colors = COLORS[said.get("colors") or sheet.about.get("colors") or "fit"]
         rights = f"{by} ({license_name or 'license not said'})"
-        tags = sorted({slug(part) for part in sheet.where.parts[1:-1]})
+        tags = sorted({slug(part) for part in inside[1:]})
         parts: dict[int, list[dict[str, Any]]] = {}
         for thing in said.get("things", []):
             if not thing.get("skip"):

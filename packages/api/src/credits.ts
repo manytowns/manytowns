@@ -59,7 +59,8 @@ function mapLine(entry: PackCatalogEntry): string {
   const title = plain?.title ?? entry.title.replace(/^\[LPC\] /u, "");
   const by = plain?.by ?? authors.join(", ").replace(/, et al\..*$/u, " and others");
   const may = terms ? link(terms[1], terms[0]) : "not free to copy";
-  return `<li>${link(page, title)} by ${escape(by)} (${may})</li>`;
+  const name = /^https?:\/\//u.test(page) ? link(page, title) : escape(title);
+  return `<li>${name} by ${escape(by)} (${may})</li>`;
 }
 
 /** Read from what the maps are built with, so a new set can't be left out. */

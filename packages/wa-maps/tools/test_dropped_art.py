@@ -143,6 +143,23 @@ class DroppedArt(unittest.TestCase):
         with self.assertRaisesRegex(dropped.DroppedArtError, "Broken.png"):
             self.run_it()
 
+    def test_keeps_apart_what_is_named_alike(self) -> None:
+        self.put("木/1.png", things())
+        self.put("石/1.png", things().rotate(180))
+        self.put("A B/1.png", things().rotate(90))
+        self.put("A-B/1.png", things().transpose(Image.Transpose.FLIP_LEFT_RIGHT))
+        self.run_it()
+        titles = [entry["title"] for entry in self.made("catalog.json")["entries"]]
+        self.assertEqual(sorted(titles), ["A B", "A B", "木", "石"])
+        shelves = [one["label"] for one in self.made("regions.json")["categories"]]
+        self.assertEqual(sorted(shelves), ["A B", "木", "石"])
+        labels = {
+            one["label"]
+            for source in self.made("regions.json")["sources"]
+            for one in source["prefabs"].values()
+        }
+        self.assertIn("木 1 1", labels)
+
     def test_unpacks_a_zip_and_takes_nothing_out_of_its_folder(self) -> None:
         self.put("yard.png", things())
         with zipfile.ZipFile(self.root / "Pack.zip", "w") as archive:
