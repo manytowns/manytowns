@@ -1,11 +1,11 @@
 {
   "schemaVersion": "compiler-fingerprint@1",
   "packageVersion": "0.0.1",
-  "gitCommitSha": "3b84f41e115eda9514c74850386c81d49cb70ae8",
+  "gitCommitSha": "69a6ba49fd9a0129d2d67912b720c87697310ac6",
   "gitState": "clean",
   "sourceTreeSha256": "28a534367633703c8d6fa879906a17ec422867dfe4f78d4efb8fcfbd22fb674f",
   "dirtySourceManifestSha256": null,
-  "generatorVersion": "0.0.1+git.3b84f41e115e",
+  "generatorVersion": "0.0.1+git.69a6ba49fd9a",
   "mapSchemaVersion": "map-ir@1",
   "worldSchemaVersion": "world-spec@1",
   "roomSchemaVersion": "room-spec@1",
