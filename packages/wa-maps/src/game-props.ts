@@ -65,6 +65,9 @@ export interface JoiningGround {
   /** It is a wall seen from the front, and buildings can be made of it. Only for ground that has
    * `around`. */
   builds?: boolean;
+  /** It is a floor or the top of a wall with nothing clear in it, and flat blocks can have it for a
+   * roof. Only for ground that has `around`. */
+  covers?: boolean;
   tiles:
     | readonly { x: number; y: number; corners: string }[]
     | readonly { x: number; y: number; around: string }[];
@@ -159,6 +162,7 @@ let prefabs: Readonly<Record<string, Prefab>> = {};
 let grounds: Readonly<Record<string, GroundPicture & { pack: string }>> = {};
 let joining: Readonly<Record<string, TilesetPack>> = {};
 let walls: Readonly<Record<string, GameWall>> = {};
+let tops: Readonly<Record<string, GameWall>> = {};
 let roofs: Readonly<Record<string, RoofPicture & { pack: string }>> = {};
 let labels: Readonly<Record<string, string>> = {};
 let groundShelves: Readonly<Record<string, string>> = {};
@@ -183,6 +187,8 @@ export const gameJoining = (): typeof joining => joining;
 
 /** The walls and the roofs a game has for buildings, by name. */
 export const gameWalls = (): typeof walls => walls;
+/** What the flat roof of a block can be laid with, beside the engine's own. */
+export const gameTops = (): typeof tops => tops;
 export const gameRoofs = (): typeof roofs => roofs;
 
 /** What people call one of the game's props or grounds, when its maker said. */
@@ -202,7 +208,7 @@ export const gameFolder = (game: string): string => {
 
 const isWhole = (tiles: readonly GroundTile[]): boolean => tiles.some(({ around }) => around);
 
-/** The nine tiles that a wall of any size is made of. */
+/** The nine tiles that a wall or a flat roof of any size is made of. */
 const wallTiles = ({ tiles }: JoiningGround): GameWall["tiles"] => {
   const at = (around: string): readonly [number, number] => {
     const { x, y } = tiles.find((tile: GroundTile) => tile.around === around)!;
@@ -401,6 +407,7 @@ export function readyProps(next?: GameProps): {
   grounds: Record<string, GroundPicture & { pack: string }>;
   joining: Record<string, TilesetPack>;
   walls: Record<string, GameWall>;
+  tops: Record<string, GameWall>;
   roofs: Record<string, RoofPicture & { pack: string }>;
   labels: Record<string, string>;
   groundShelves: Record<string, string>;
@@ -410,6 +417,7 @@ export function readyProps(next?: GameProps): {
   const grounds: Record<string, GroundPicture & { pack: string }> = {};
   const joining: Record<string, TilesetPack> = {};
   const walls: Record<string, GameWall> = {};
+  const tops: Record<string, GameWall> = {};
   const roofs: Record<string, RoofPicture & { pack: string }> = {};
   const labels: Record<string, string> = {};
   const groundShelves: Record<string, string> = {};
@@ -459,11 +467,15 @@ export function readyProps(next?: GameProps): {
         assertJoins(name, ground, sheet);
         joining[name] = pack;
         call(name, ground);
-        if (!ground.builds) continue;
+        if (!ground.builds && !ground.covers) continue;
         if (!isWhole(ground.tiles)) {
-          throw new Error(`${name} can't be the wall of a building: its tiles have no "around".`);
+          throw new Error(
+            `${name} can't be the wall or the roof of a building: its tiles have no "around".`,
+          );
         }
-        walls[name] = { pack: sheet.packName, tiles: wallTiles(ground) };
+        const nine = { pack: sheet.packName, tiles: wallTiles(ground) };
+        if (ground.builds) walls[name] = nine;
+        if (ground.covers) tops[name] = nine;
       }
       for (const [name, roof] of Object.entries(sheet.roofs ?? {})) {
         const { x, y, w, h } = roof;
@@ -477,7 +489,7 @@ export function readyProps(next?: GameProps): {
       }
     }
   }
-  return { packs, prefabs, grounds, joining, walls, roofs, labels, groundShelves };
+  return { packs, prefabs, grounds, joining, walls, tops, roofs, labels, groundShelves };
 }
 
 /** Puts a game's props in, instead of those of the game before. */
@@ -491,5 +503,5 @@ export function setGameProps(next?: GameProps): void {
     Object.assign(all, ready.prefabs);
   }
   current = next;
-  ({ packs, prefabs, grounds, joining, walls, roofs, labels, groundShelves } = ready);
+  ({ packs, prefabs, grounds, joining, walls, tops, roofs, labels, groundShelves } = ready);
 }

@@ -1,5 +1,7 @@
 import type { BuildingRecord } from "../../packs/building-bands.ts";
 import {
+  blockWallRows,
+  blockWindowLayout,
   buildingWindowLayout,
   ROOF_FLAT,
   ROOF_OWN,
@@ -26,7 +28,7 @@ import {
 } from "../../packs/lpc-imported.ts";
 import { PACK_LPCR_BUILDINGS, PACK_LPCR_TERRAIN } from "../../packs/lpc-revised.ts";
 import { LPCR_ROOFING_PACKS } from "../../packs/lpcr-roofing.ts";
-import { gamePropPacks, gameRoofs, gameWalls } from "../game-props.ts";
+import { gamePropPacks, gameRoofs, gameTops, gameWalls } from "../game-props.ts";
 import { ENGINE_PROP_PACKS, facadePrefab, PROPS } from "../../packs/prop-prefabs.ts";
 import type { ProcessedPack } from "../../packs/types.ts";
 import type { Prefab } from "./kits.ts";
@@ -52,6 +54,10 @@ export function applyBuildingRecord(room: RoomBuilder, record: BuildingRecord): 
   const door = resolveDoor(record);
   if (record.kind === "timber") {
     applyTimberRecord(room, record, yBase, door);
+    return;
+  }
+  if (record.kind === "block") {
+    room.stampFlatBlock(record, { ...(door ? { door } : {}), windows: blockWindows(record, door) });
     return;
   }
   const windows = resolveWindows(record, door);
@@ -176,6 +182,21 @@ function resolveWindows(
   });
 }
 
+/** The same for a flat block. */
+function blockWindows(
+  record: BuildingRecord,
+  door: { prefab: Prefab; col: number } | undefined,
+): BrickWindow[] {
+  const prefab = resolveWindowStyle(record);
+  if (!prefab) return [];
+  return blockWindowLayout({
+    width: record.width,
+    wallRows: blockWallRows(record),
+    window: { w: prefab.w, h: prefab.h },
+    ...(door ? { door: { col: door.col, w: door.prefab.w, h: door.prefab.h } } : {}),
+  }).map((at) => ({ prefab, ...at }));
+}
+
 /** Whether it is a wall of the game's own, which takes no cut stone. */
 const isOwnWall = (family: string): boolean => Object.hasOwn(gameWalls(), family);
 
@@ -215,6 +236,7 @@ function buildingPacks(record: BuildingRecord): ProcessedPack[] {
   const own = [
     ...record.floors.map(({ family }) => (isOwnWall(family) ? gameWalls()[family] : undefined)),
     record.roofRecipe === ROOF_OWN.id ? gameRoofs()[record.roofFamily] : undefined,
+    record.kind === "block" ? gameTops()[record.roofFamily] : undefined,
   ];
   packs.push(...gamePropPacks().filter(({ pack }) => own.some((art) => art?.pack === pack.name)));
   if (isOfCity(record)) packs.push(PACK_CITY_FRONTS);
@@ -224,6 +246,7 @@ function buildingPacks(record: BuildingRecord): ProcessedPack[] {
 /** Whether any of it is drawn from the modern street's sheet. */
 const isOfCity = (record: BuildingRecord): boolean =>
   record.roofRecipe === ROOF_FLAT.id ||
+  (record.kind === "block" && !Object.hasOwn(gameTops(), record.roofFamily)) ||
   Boolean((record.storefront && record.shopLit) || record.balconies?.length || record.fireEscape);
 
 /**

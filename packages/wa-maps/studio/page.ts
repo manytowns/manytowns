@@ -6,6 +6,10 @@
  * src/plan/edit.ts.
  */
 import {
+  BLOCK_DEPTH,
+  BLOCK_WALL_ROWS,
+  blockRoofFamilies,
+  blockWallRows,
   FIRE_ESCAPE_WIDTH,
   MANSARD_FAMILIES,
   minBuildingWidth,
@@ -122,7 +126,9 @@ import {
 import { allPieces, gamePieces, setGamePieces, type GamePieces } from "../src/game-pieces.ts";
 import {
   gameGrounds,
+  gamePrefabs,
   gameRoofs,
+  gameTops,
   gameWalls,
   gameLabel,
   groundShelf,
@@ -3501,10 +3507,10 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
     ];
   }
 
-  /** Each wall the game brings, three tiles wide and high: its edges and its middle. */
-  const wallPictures = (): Record<string, Art> =>
+  /** Each wall or flat roof the game brings, three tiles wide and high: its edges and its middle. */
+  const wallPictures = (all: ReturnType<typeof gameWalls>): Record<string, Art> =>
     Object.fromEntries(
-      Object.entries(gameWalls()).map(([name, { pack, tiles }]) => {
+      Object.entries(all).map(([name, { pack, tiles }]) => {
         const parts = tiles.flat().map(([x, y]) => ({ x, y }));
         return [name, { pack, x: 0, y: 0, w: 3, h: 3, parts }];
       }),
@@ -3525,6 +3531,27 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
       grid.append(el);
     }
     return grid;
+  }
+
+  /** The same behind a line to open. There can be hundreds, so they are drawn once somebody looks. */
+  function foldedPieces(
+    title: string,
+    all: () => Readonly<Record<string, Art>>,
+    value: string,
+    change: (name: string) => void,
+    isOpen: boolean,
+  ): HTMLElement {
+    const pictures = h("details", {}, h("summary", {}, title));
+    pictures.addEventListener("toggle", () => {
+      if (pictures.childElementCount > 1) return;
+      const grid = ownPieces(all(), value, change);
+      pictures.append(grid);
+      // The panel is drawn again after each pick, and shows the one picked.
+      const picked = grid.querySelector<HTMLElement>("[aria-pressed=true]");
+      if (picked) grid.scrollTop = picked.offsetTop;
+    });
+    pictures.open = isOpen;
+    return pictures;
   }
 
   function buildingForm(
@@ -3569,6 +3596,16 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
         windows: { prefab: "WINDOW_LIT_A" },
         pad: SIDEWALK,
       }),
+      block: () => ({
+        ...bare,
+        kind: "block",
+        width: 7,
+        depth: 4,
+        wallRows: BLOCK_WALL_ROWS.usual,
+        roofFamily: first("roof", blockRoofFamilies()),
+        floors: [{ family: first("wall", wallFamilies()) }],
+        door: { prefab: "DOOR_BOARD_BROWN", col: 3 },
+      }),
     };
     const bare = { x: record.x, y: record.y };
     const doors = buildingDoorPrefabs();
@@ -3584,6 +3621,25 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
             hung === "windows" ? { w: item.w, h: item.h } : undefined,
           ),
       );
+    /** Those the game brings, by their pictures. None when it brings none. */
+    const ownOf = (
+      list: FacadePiece[],
+      title: string,
+      value: string,
+      pick: (name: string) => void,
+    ): HTMLElement[] => {
+      const own = list.filter(({ name }) => Object.hasOwn(gamePrefabs(), name));
+      if (!own.length) return [];
+      return [
+        foldedPieces(
+          title,
+          () => Object.fromEntries(own.map(({ name }) => [name, PIECES[name]!])),
+          value,
+          pick,
+          own.some(({ name }) => name === value),
+        ),
+      ];
+    };
     const least = minBuildingWidth(record.kind, record.roofRecipe);
     const width = (value: number): BuildingRecord => {
       const next = { ...record, width: value };
@@ -3607,23 +3663,40 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
         ? TIMBER_ROOF_FAMILIES
         : record.kind === "mansard"
           ? MANSARD_FAMILIES
-          : roofFamiliesOf(record.roofRecipe ?? ""),
+          : record.kind === "block"
+            ? blockRoofFamilies()
+            : roofFamiliesOf(record.roofRecipe ?? ""),
       record.roofFamily,
     );
     const allWalls: readonly { id: string; name: string }[] =
       record.kind === "timber" ? TIMBER_WALL_FAMILIES : wallFamilies();
     const hasOwnWalls = Object.keys(gameWalls()).length > 0;
+    const hang = (prefab: string) => {
+      const { door: _was, ...rest } = record;
+      const doorWidth = PIECES[prefab]?.w ?? 1;
+      const centre = Math.floor((record.width - doorWidth) / 2);
+      // A wider one than before may not fit where that was.
+      const col = Math.min(record.door?.col ?? centre, record.width - doorWidth);
+      const sign = record.door?.sign;
+      const kept = sign && doorWidth === 1 ? { sign } : {};
+      change(prefab ? { ...rest, door: { prefab, col, ...kept } } : rest);
+    };
+    const glaze = (prefab: string) => {
+      const { windows: _was, ...rest } = record;
+      change(prefab ? { ...rest, windows: { prefab } } : rest);
+    };
     return [
       choices(
         [
           { value: "timber", name: "Cabin or hall" },
           { value: "banded", name: hasOwnWalls ? "Brick or your own" : "Brick" },
           { value: "mansard", name: "Mansard" },
+          { value: "block", name: "Bunker or flat block" },
         ],
         record.kind,
         (kind) => kind !== record.kind && change(kinds[kind]()),
       ),
-      ...(record.kind === "mansard"
+      ...(record.kind === "mansard" || record.kind === "block"
         ? []
         : [
             field(
@@ -3651,6 +3724,32 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
         (v) => change(width(v)),
         tiles,
       ),
+      ...(record.kind === "block"
+        ? [
+            slider(
+              "Depth",
+              { ...BLOCK_DEPTH, value: record.depth },
+              // Its front stays where it is.
+              (depth) => change({ ...record, depth, y: record.y + record.depth - depth }),
+              tiles,
+            ),
+            slider(
+              "Height",
+              {
+                min: Math.max(
+                  BLOCK_WALL_ROWS.min,
+                  ...[record.door, record.windows].map(
+                    (one) => (one && PIECES[one.prefab]?.h) ?? 0,
+                  ),
+                ),
+                max: BLOCK_WALL_ROWS.max,
+                value: blockWallRows(record),
+              },
+              (wallRows) => change({ ...record, wallRows }),
+              tiles,
+            ),
+          ]
+        : []),
       field(
         "Roof",
         select(named(roofs), record.roofFamily, (roofFamily) => change({ ...record, roofFamily })),
@@ -3659,6 +3758,17 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
         ? [
             ownPieces(gameRoofs(), record.roofFamily, (roofFamily) =>
               change({ ...record, roofFamily }),
+            ),
+          ]
+        : []),
+      ...(record.kind === "block" && Object.keys(gameTops()).length > 0
+        ? [
+            foldedPieces(
+              "Your own roofs",
+              () => wallPictures(gameTops()),
+              record.roofFamily,
+              (roofFamily) => change({ ...record, roofFamily }),
+              Object.hasOwn(gameTops(), record.roofFamily),
             ),
           ]
         : []),
@@ -3671,21 +3781,16 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
           select(named(offered("wall", allWalls, floor.family)), floor.family, build),
         );
         if (record.kind === "timber" || !hasOwnWalls) return [list];
-        const pictures = h("details", {}, h("summary", {}, "Your own walls"));
-        // There can be a hundred of them, so they are drawn once somebody looks.
-        pictures.addEventListener("toggle", () => {
-          if (pictures.childElementCount === 1) {
-            const grid = ownPieces(wallPictures(), floor.family, build);
-            pictures.append(grid);
-            // The panel is drawn again after each pick, and shows the one picked.
-            const picked = grid.querySelector<HTMLElement>("[aria-pressed=true]");
-            if (picked) grid.scrollTop = picked.offsetTop;
-          }
-        });
-        pictures.open = Object.hasOwn(gameWalls(), floor.family);
+        const pictures = foldedPieces(
+          "Your own walls",
+          () => wallPictures(gameWalls()),
+          floor.family,
+          build,
+          Object.hasOwn(gameWalls(), floor.family),
+        );
         return [list, pictures];
       }),
-      ...(record.kind === "timber"
+      ...(record.kind === "timber" || record.kind === "block"
         ? []
         : [
             h(
@@ -3736,16 +3841,10 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
             ...fits(doors, "door").map((d) => ({ value: d.name, name: plain(d.name) })),
           ],
           record.door?.prefab ?? "",
-          (prefab) => {
-            const { door: _was, ...rest } = record;
-            const doorWidth = PIECES[prefab]?.w ?? 1;
-            const centre = Math.floor((record.width - doorWidth) / 2);
-            const { col = centre, sign } = record.door ?? {};
-            const kept = sign && doorWidth === 1 ? { sign } : {};
-            change(prefab ? { ...rest, door: { prefab, col, ...kept } } : rest);
-          },
+          hang,
         ),
       ),
+      ...ownOf(fits(doors, "door"), "Your own doors", record.door?.prefab ?? "", hang),
       ...(record.door
         ? [
             slider(
@@ -3760,7 +3859,10 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
             ),
           ]
         : []),
-      ...(record.door && record.kind !== "timber" && (PIECES[record.door.prefab]?.w ?? 1) === 1
+      ...(record.door &&
+      record.kind !== "timber" &&
+      record.kind !== "block" &&
+      (PIECES[record.door.prefab]?.w ?? 1) === 1
         ? [
             field(
               "Sign",
@@ -3786,12 +3888,10 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
             ...fits(panes, "windows").map((w) => ({ value: w.name, name: plain(w.name) })),
           ],
           record.windows?.prefab ?? "",
-          (prefab) => {
-            const { windows: _was, ...rest } = record;
-            change(prefab ? { ...rest, windows: { prefab } } : rest);
-          },
+          glaze,
         ),
       ),
+      ...ownOf(fits(panes, "windows"), "Your own windows", record.windows?.prefab ?? "", glaze),
       field(
         "Paved base",
         select(
@@ -3806,7 +3906,7 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
           },
         ),
       ),
-      ...(record.kind === "timber" ? [] : ironFields(record, change)),
+      ...(record.kind === "timber" || record.kind === "block" ? [] : ironFields(record, change)),
     ];
   }
 

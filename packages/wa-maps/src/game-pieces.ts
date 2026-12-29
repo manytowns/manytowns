@@ -22,6 +22,8 @@ export interface GamePieces {
   flicker: readonly FlickerSet[];
   /** Doors whose names don't start with DOOR_. */
   doors: readonly string[];
+  /** Windows for buildings, whose names don't start with WINDOW_. */
+  windows?: readonly string[];
   fronts: Readonly<Record<string, Front>>;
   /** Gates to walk under, with a post in each end tile. */
   frames: readonly string[];
@@ -46,12 +48,13 @@ export const NO_PIECES: GamePieces = {
 export function allPieces(props?: GameProps, beside: GamePieces = NO_PIECES): GamePieces {
   const under = props?.setting ? allPieces(props.setting) : NO_PIECES;
   const packs = (props?.themes ?? []).map((theme) => theme.pieces ?? {});
-  return [...packs, props?.pieces ?? {}, beside].reduce<GamePieces>(
+  return [...packs, props?.dropped?.pieces ?? {}, props?.pieces ?? {}, beside].reduce<GamePieces>(
     (all, more) => ({
       lights: { ...all.lights, ...more.lights },
       unlit: { ...all.unlit, ...more.unlit },
       flicker: [...all.flicker, ...(more.flicker ?? [])],
       doors: [...all.doors, ...(more.doors ?? [])],
+      windows: [...(all.windows ?? []), ...(more.windows ?? [])],
       fronts: { ...all.fronts, ...more.fronts },
       frames: [...all.frames, ...(more.frames ?? [])],
       railings: { ...all.railings, ...more.railings },

@@ -466,7 +466,7 @@ function balcony(from: Json): Balcony {
 function building(from: Json, height: number): BuildingRecord {
   const bad = "A building could not be read.";
   const kind = from["kind"];
-  if (kind !== "banded" && kind !== "mansard" && kind !== "timber") fail(bad);
+  if (kind !== "banded" && kind !== "mansard" && kind !== "timber" && kind !== "block") fail(bad);
   const at = (key: string) => whole(from[key], 0, MAP_SIZE.max, bad);
   const optional = (key: string) =>
     from[key] === undefined ? {} : { [key]: text(from[key], NAME_LENGTH, bad) };
@@ -483,6 +483,7 @@ function building(from: Json, height: number): BuildingRecord {
     floors: list(from["floors"], bad).map((floor) => ({
       family: text(object(floor, bad)["family"], NAME_LENGTH, bad),
     })),
+    ...(from["wallRows"] === undefined ? {} : { wallRows: at("wallRows") }),
     ...optional("storefront"),
     ...(door
       ? {

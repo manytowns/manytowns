@@ -362,7 +362,7 @@ export interface StudioConfigPayload {
   roomId: string;
   roomPath: string;
   placements: {
-    kind: "banded" | "mansard" | "timber";
+    kind: StoredBuilding["kind"];
     x: number;
     y: number;
     width: number;
