@@ -23,8 +23,8 @@
       }
     ]
   },
-  "inputSnapshotHash": "666703d4912a35c4b87274a462853c4dbb03ec5b5217c50e69cbedb63c4898be",
-  "contentHash": "9107e047747df343a3eb6cf48a76631e5f297139d43e7f1d1c46604ea7282572",
+  "inputSnapshotHash": "5bce6348a8a890b0e9e2daf9288bcc85bb83eb0e3b49128288cce66d0ad9e0d7",
+  "contentHash": "ae0d4a68eb4d26de68d7d69679b801af417edc152adbd3dbefc1ccb3a42ba908",
   "runtimeArtifacts": [
     {
       "path": "ATTRIBUTION.md",
@@ -1681,7 +1681,7 @@
     {
       "path": "build-inputs.json",
       "role": "input-snapshot",
-      "sha256": "dcb1b2e0300b4899c6af109b1174d723b6ec64ee82a1ce2686795ca72d52924f",
+      "sha256": "21c76c599d62adfe8d2d6f05d3df1770acc68862734ba625b6c2086a657708d3",
       "byteLength": 15004
     },
     {
@@ -1795,7 +1795,7 @@
     {
       "path": "inputs/structural-prefabs.json",
       "role": "input-snapshot",
-      "sha256": "2cc2b8ab3ca6eb51d888d3899ad0ff3c80f470c18e1c629c33f36db1dd9dd17c",
+      "sha256": "f255d6094c4fea228aa324e74bfb5e5f05a57e74cc277533c20ef12b7c69d3c1",
       "byteLength": 4796
     }
   ],

@@ -80,9 +80,11 @@ What changed for people who play or run a game, newest first.
   scythe. `swingOf("longsword")` in `packages/api/src/chat/rp-moves.ts` is such an attack. They are drawn by Johannes
   Sjölund, Benjamin K. Smith, bluecarrot16, Daniel Eddeland and others. A site that is already running gets them by
   running `scripts/get-character-parts.sh` again; without them the arm swings and nothing is seen in it.
-- **Tables and platforms of any size.** A game or a pack can name tables that are dragged out in a room with the Tables
-  tool, and platforms with steps that are with the rugs. `castles` has a banquet table, with and without a cloth, and
-  the steps for a throne. See `tables` and `platforms` in `docs/art.md`.
+- **A game's own things can be dragged to size on a map**, such as its rugs, couches, pews and counters. `stretch` in its
+  `regions.json` says which ways one stretches, how many tiles at each end stay as they are, and how small and large it
+  can be. What is between the ends repeats, and so do its seats. See "Things that are dragged to size" in `docs/art.md`.
+- The size of such a thing can be changed after it is put down. In `castles`, two banquet tables and the steps for a
+  throne are dragged out this way. Other props and saved maps stay as they are.
 - **A door can be put in an opening**, such as the one in a cell's bars, and shuts it. A way drawn there says who gets
   through.
 - **A game can give letters, papers and keys its own look.** Its `theme.json` sets the desk's picture and size, the

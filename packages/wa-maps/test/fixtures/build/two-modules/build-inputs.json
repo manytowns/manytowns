@@ -127,7 +127,7 @@
     "structuralPrefabs": {
       "path": "inputs/structural-prefabs.json",
       "mediaType": "application/json",
-      "sha256": "2cc2b8ab3ca6eb51d888d3899ad0ff3c80f470c18e1c629c33f36db1dd9dd17c",
+      "sha256": "f255d6094c4fea228aa324e74bfb5e5f05a57e74cc277533c20ef12b7c69d3c1",
       "byteLength": 4796,
       "catalogId": "structural-prefabs",
       "schemaVersion": "structural-prefabs@1",
@@ -414,11 +414,11 @@
   "compiler": {
     "schemaVersion": "compiler-fingerprint@1",
     "packageVersion": "0.0.1",
-    "gitCommitSha": "102fd57b4dacea1808842935228024954216b997",
+    "gitCommitSha": "4aa55866c0be119d7d43713ae89da4d65f626846",
     "gitState": "clean",
-    "sourceTreeSha256": "28a534367633703c8d6fa879906a17ec422867dfe4f78d4efb8fcfbd22fb674f",
+    "sourceTreeSha256": "f809563f54e337c47603b2385899161acddcaeea1ef75795f048183c471b1361",
     "dirtySourceManifestSha256": null,
-    "generatorVersion": "0.0.1+git.102fd57b4dac",
+    "generatorVersion": "0.0.1+git.4aa55866c0be",
     "mapSchemaVersion": "map-ir@1",
     "worldSchemaVersion": "world-spec@1",
     "roomSchemaVersion": "room-spec@1",

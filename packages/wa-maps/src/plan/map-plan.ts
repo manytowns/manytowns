@@ -86,14 +86,10 @@ export interface RoomPlan {
 export interface RugPlan extends PlanRect {
   /** Which rug, by its place on the floors sheet's list. */
   color: number;
-  /** One of the game's platforms instead (GamePieces.platforms), whatever the color. */
-  look?: string;
 }
 
 export interface TablePlan extends PlanRect {
   cloth?: boolean;
-  /** One of the game's tables (GamePieces.tables) instead of the plain one. */
-  look?: string;
 }
 
 export interface PlanPoint {
@@ -162,6 +158,10 @@ export interface MarkingPlan extends PlanRect {
 
 export interface PlanPiece extends PlanPoint {
   prefab: string;
+  /** How large it was dragged out, in tiles, for one that stretches (stretch.ts). Without them it
+   * is as it was drawn. */
+  w?: number;
+  h?: number;
   /** Walked through, not round. */
   walk?: boolean;
   /** Hung on a building's wall: the wall's base row. */

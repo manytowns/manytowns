@@ -415,6 +415,10 @@
             "sourceSha256": "8dbf1cbcac187b2771fc025547756f8f72b4fa9d9aa2db3b7376747d15a27aac",
             "candidateSha256": "d8f51149da71466eebd7fe4e2c23ee01ce8d01c9b00c476f9f566bb9c016e3bb",
             "selectionSha256": "73fb6d5c1467c4e936e482dfacc398b45b299c6ac02dd815f28a69e6e2ce6a0a"
+          },
+          "stretch": {
+            "across": {},
+            "down": {}
           }
         },
         "GOLDEN_FOUNTAIN": {
@@ -2746,6 +2750,10 @@
             "sourceSha256": "60508c767f2f604c1e212d47a6e5c760e6a97f25aa5cd83f3107b4290fca3ddc",
             "candidateSha256": "942ef4d97aae054ea50e9f8814164ae84162c584def3745627cc63ba578f2cf5",
             "selectionSha256": "9fec5c990bd3af01efa025c6b71655114b2f809a3d15d1ffa4a5acb2976e4dc1"
+          },
+          "stretch": {
+            "across": {},
+            "down": {}
           }
         },
         "BANQUET_TABLE_WITH_CLOTH": {
@@ -2773,6 +2781,10 @@
             "sourceSha256": "60508c767f2f604c1e212d47a6e5c760e6a97f25aa5cd83f3107b4290fca3ddc",
             "candidateSha256": "817d6c1b38c6e9beac9391cd6e3f07441f345f93848d2af5e8265d50e06b38dd",
             "selectionSha256": "d693bce961d6ff9e19a803268410b390e4b6326b7b04e1acc031eb9ff6f04378"
+          },
+          "stretch": {
+            "across": {},
+            "down": {}
           }
         },
         "BRONZE_PILLAR": {
