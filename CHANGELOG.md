@@ -145,6 +145,10 @@ What changed for people who play or run a game, newest first.
 - **For a game that keeps its own list of migrations:** 0010 adds `counted` and `moved` to `live_table_seats`, and the
   tables `live_table_results`, `live_table_payments`, `live_table_places`, `tournaments`, `tournament_people` and
   `tournament_matches`.
+- **The Lounge is laid out again.** Seats stand round the stove, straight ahead of the door. The game table is on the right
+  as before, and on the left there is a nook for a quiet talk. Its address, its size, the area `game-table` and the wall
+  between the stove and the bookshelves are the same. A game that puts something in the left corner by position looks
+  whether it still fits. It shows once a game's maps are made and put in place again.
 - A map that is in the game already can be built again without changing it first.
 - `/api/busy` answers with a list in every game now, never with `null`.
 - The page about Manytowns shows game night and tarot readings, with new pictures.
