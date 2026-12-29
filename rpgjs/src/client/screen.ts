@@ -196,7 +196,10 @@ function partNames(): void {
   const names = new Map(
     [...tags].flatMap(([id, { box, name, spot }]) => {
       const width = box.hidden || Number.isNaN(spot.x) ? 0 : name.offsetWidth;
-      return width > 0 ? [[id, { ...spot, width }] as const] : [];
+      if (width === 0) return [];
+      const over = box.querySelector("small");
+      const lines = over ? 2 : 1;
+      return [[id, { ...spot, width: Math.max(width, over?.offsetWidth ?? 0), lines }] as const];
     }),
   );
   const up = lifts(names);
