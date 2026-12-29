@@ -8,7 +8,13 @@ import {
   type LiarsReader,
   type LiarsView,
 } from "../src/chat/rp-liars-dice.ts";
-import { bidName, isHigher, leastOf } from "../src/chat/rp-liars-dice-rules.ts";
+import {
+  bidName,
+  countsFor,
+  isHigher,
+  leastOf,
+  type Bid,
+} from "../src/chat/rp-liars-dice-rules.ts";
 import { PLAIN_SETUP, type Setup } from "../src/chat/rp-table-games.ts";
 import { isComputer } from "../src/game-tables/computers.ts";
 import { chanceOf, chooseBid } from "../src/game-tables/liars-dice-computer.ts";
@@ -186,7 +192,8 @@ describe("the computer at liar's dice", () => {
 
   it("calls what can't be true, and never what it holds itself", () => {
     for (const hard of [true, false]) {
-      const base = { dice: [2, 2, 2], others: 2, isWild: false, hard };
+      const rivals = [{ dice: 2, bid: null }];
+      const base = { dice: [2, 2, 2], rivals, isWild: false, hard };
       for (let i = 0; i < 50; i += 1) {
         expect(chooseBid({ ...base, bid: { count: 5, face: 6 } })).toBeNull();
         expect(chooseBid({ ...base, bid: { count: 2, face: 2 } })).not.toBeNull();
@@ -249,4 +256,98 @@ describe("the liar's dice screen", () => {
     });
     expect(liarsHeadline(view(t, "b")).line).toContain("A loses a die");
   });
+});
+
+describe("a skill that throws a die again at liar's dice", () => {
+  const bend = (t: LiarsState, id: string, die: unknown, step = t.step) =>
+    liarsDice.bend!(t, id, { do: "bend", step, die }, "Quick Fingers");
+
+  it("changes one of their own, on their turn and once a round", () => {
+    const t = playing({ a: [2, 2, 3], b: [4, 4, 5] });
+    const { step } = t;
+    expect(() => bend(t, "b", 0)).toThrow("moved on");
+    for (const die of [3, -1, 0.5, undefined])
+      expect(() => bend(t, "a", die)).toThrow("Pick a die");
+    bend(t, "a", 1);
+    expect(t.step).toBe(step + 1);
+    expect([t.players[0]!.dice[0], t.players[0]!.dice[2], turn(t)]).toEqual([2, 3, "a"]);
+    expect(t.players[1]!.dice).toEqual([4, 4, 5]);
+    expect(() => bend(t, "a", 0)).toThrow("once each round");
+    bid(t, 1, 2);
+    bend(t, "b", 0);
+    act(t, "b", { do: "call" });
+    expect(() => bend(t, "b", 1)).toThrow("moved on");
+    act(t, "a", { do: "next" });
+    expect(() => bend(t, turn(t), 0)).not.toThrow();
+  });
+
+  it("tells the others that it was done, and only staff what came up", () => {
+    const t = playing({ a: [2, 2, 3], b: [4, 4, 5] });
+    bend(t, "a", 1);
+    const lines = view(t, "b").log.map(({ text }) => text);
+    expect(lines.at(-1)).toBe('calls "Quick Fingers" and throws one die again under the cup.');
+    expect(t.log.at(-1)).toMatchObject({ staffOnly: true });
+    expect(t.log.at(-1)!.text).toMatch(/^threw the 2 again. It came up [1-6].$/);
+    expect(view(t, "b").seats.find(({ id }) => id === "a")!.dice).toBe(3);
+  });
+
+  it("is offered beside the bid, until it is used", () => {
+    const t = playing({ a: [2, 2, 3], b: [4, 4, 5] });
+    const skill = { skill: "Quick Fingers", cost: "1 Luck", of: "Luck", left: 1 };
+    const ids = (more: Partial<LiarsReader>) =>
+      liarsChoices(view(t, "a"), { ...reader, ...more }).buttons.map(({ id }) => id);
+    expect(ids({})).toEqual(["bid"]);
+    expect(ids({ bend: { ...skill, left: 0 } })).toEqual(["bid"]);
+    expect(ids({ bend: skill })).toEqual(["bid", "bend"]);
+    expect(ids({ bend: skill, mode: { spot: null } })).toEqual(["back-out"]);
+    expect(
+      liarsChoices(view(t, "a"), { ...reader, bend: skill, mode: { spot: 2 } }).buttons[0],
+    ).toMatchObject({ path: "bend", move: { do: "bend", die: 2, step: t.step } });
+    bend(t, "a", 2);
+    expect(ids({ bend: skill })).toEqual(["bid"]);
+  });
+});
+
+describe("the hard computer at liar's dice", () => {
+  /** Who wins a whole game: hard sits at 0, easy at 1. */
+  function winner(each: number, isWild: boolean): number {
+    const left = [each, each];
+    let at = randomInt(2);
+    while (left[0]! > 0 && left[1]! > 0) {
+      const hands = left.map((dice) => Array.from({ length: dice }, () => randomInt(1, 7)));
+      const said: Array<Bid | null> = [null, null];
+      for (;;) {
+        const other = 1 - at;
+        const last = said[other]!;
+        const rivals = [{ dice: left[other]!, bid: last }];
+        const next = chooseBid({ dice: hands[at]!, rivals, bid: last, isWild, hard: at === 0 });
+        if (!next) {
+          const count = hands.flat().filter((die) => countsFor(die, last!.face, isWild)).length;
+          at = count >= last!.count ? at : other;
+          left[at]! -= 1;
+          break;
+        }
+        expect(isHigher(next, last)).toBe(true);
+        said[at] = next;
+        at = other;
+      }
+    }
+    return left[0]! > 0 ? 0 : 1;
+  }
+
+  // In bulk it wins 82, 71 and 87 of 100. Far from that by chance is less than one in a million.
+  it.each([
+    [5, true, 0.7],
+    [3, true, 0.59],
+    [5, false, 0.76],
+  ])(
+    "beats the easy one with %i dice (ones wild: %s)",
+    (each, isWild, least) => {
+      const games = 600;
+      let won = 0;
+      for (let i = 0; i < games; i += 1) won += Number(winner(each, isWild) === 0);
+      expect(won / games).toBeGreaterThan(least);
+    },
+    30_000,
+  );
 });

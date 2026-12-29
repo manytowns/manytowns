@@ -89,6 +89,35 @@ Towns start at the real time of day. `startHour: "22:00"` has them all start at 
 until staff pick another hour or the real time on the lights page. What they picked is kept, and a map that names an
 hour of its own keeps that.
 
+### A skill that changes a card or a die
+
+A character of your game may have a skill that swaps a card or throws a die again, for a price. Answer `bend` in
+`tables`, and people who have it get a button for it:
+
+```ts
+tables: {
+  bend: {
+    skill: "Quick Fingers", cost: "1 Luck", of: "Luck",
+    // Called out at the table each time, so nobody is cheated in secret.
+    call: "Quick Fingers",
+    // What they have left to pay with. Null for somebody who doesn't have the skill.
+    left: async (playerId) => luck.of(playerId),
+    // Take the price, once for each key. Throw `Refusal` when they can't pay.
+    spend: async (playerId, { key, title }) => ({ left: await luck.take(playerId, key), undo: ... }),
+  },
+},
+```
+
+One answer is enough for every game that has a use for it:
+
+- **Draw poker**: swaps a card after the draw. **Twenty-one**: swaps a card.
+- **Farkle**: throws one die again after a throw.
+- **Liar's dice**: throws one of their own dice again on their turn, before they bid or call, once a round. The others see
+  that it was done, but not what came up.
+- **Crown and anchor**: throws one of the three dice again before the bets are paid. The table waits up to 15 seconds for
+  it, but only when somebody with chips on the cloth has the skill and something left to pay with. One die for each
+  throw, whoever is first.
+
 ### Which games are at the tables
 
 People can start any of the engine's games at a table, except roulette and the slot machines. To choose which, list

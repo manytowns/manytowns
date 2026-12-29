@@ -820,6 +820,19 @@ const TABLE_CSS = `  body{display:flex;flex-direction:column}
     .roulette .deal>#cloth{max-width:440px;grid-template-columns:1.3fr 1.3fr repeat(6,minmax(0,.7fr));grid-template-rows:repeat(14,44px)}
     .spot{grid-area:var(--tall)}
     .liars .cup{--d:17px;gap:4px 3px}
+    .holdem .face{width:56px;height:46px;background-size:240px 320px;background-position:-92px -12px}
+    .holdem #others:has(.seat:nth-child(4)) .face{display:none}
+    .holdem #others{padding:4px 6px 0}
+    .holdem .seat .card{width:24px;height:34px;font-size:12px;padding:3px 0 0 2px}
+    .holdem .hand{min-height:34px}
+    #shared{gap:6px;margin-bottom:2px}
+    #shared>*{flex-basis:50px}
+    .holdem #pot{padding:4px 8px}
+    .holdem #pot strong{font-size:18px}
+    .holdem #me{padding:6px 8px 8px}
+    .holdem #me .who{margin-bottom:4px}
+    .holdem #mine .card{width:48px;height:67px;font-size:18px}
+    .holdem .acts button{padding:8px 12px;font-size:13px}
     .liars #dice{gap:12px;min-height:180px}
     .big{--w:52px}
   }
@@ -839,6 +852,12 @@ const TABLE_CSS = `  body{display:flex;flex-direction:column}
     #games{border:0;padding:0;margin-bottom:14px}
     #games label{gap:7px;padding:4px 6px;font-size:13px}
     #games svg{width:24px;height:24px}
+  }
+  @media(max-width:760px) and (max-height:720px){
+    :is(.holdem,.anchor) .face{display:none}
+    .anchor .square{min-height:84px;padding:4px 4px 2px}
+    .anchor .square .symbol{width:32px;height:32px}
+    .anchor .deal>#thrown{--d:52px;min-height:62px}
   }
   /* A phone while somebody picks what to say: everybody's name stays in sight. */
   @media(max-width:760px) and (max-height:780px){

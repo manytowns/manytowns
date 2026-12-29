@@ -12,6 +12,7 @@ import { PLAIN_SETUP, ruleOf, type GameId, type Setup } from "../chat/rp-table-g
 import { COMPUTER_MS, computersFor, houseName, isComputer } from "./computers.ts";
 import { MAX_SEATS } from "./draw-poker.ts";
 import {
+  calling,
   linesByRound,
   TableError,
   writeLine,
@@ -24,6 +25,8 @@ import {
 
 /** The bank when nobody at the table holds it: the computer, who can always pay. */
 const HOUSE = "computer-bank";
+/** How long the dice lie there while somebody can still throw one again. */
+const LOOK_MS = 15_000;
 const MOVED_ON = "The table has moved on. Look again.";
 
 interface Seat extends TablePerson {
@@ -34,6 +37,8 @@ interface Seat extends TablePerson {
   /** Chips on each place; null until they bet, and all zero to sit the round out. */
   bets: number[] | null;
   won: number | null;
+  /** Has the skill to throw a die again after this throw, and hasn't said yet whether they do. */
+  canBend?: boolean;
   /** Missed a round, and isn't asked again until they're back. */
   away: boolean;
   left: boolean;
@@ -41,7 +46,8 @@ interface Seat extends TablePerson {
 
 export interface BankState extends TableLog {
   setup: Setup;
-  phase: "between" | "bet";
+  /** `thrown`: the dice lie there, but nothing is paid until nobody can change them any more. */
+  phase: "between" | "bet" | "thrown";
   rounds: number;
   /** Counts rounds and throws. A bet doesn't, since everybody bets at the same time. */
   step: number;
@@ -76,6 +82,8 @@ export interface BankRules {
   settle(bets: readonly number[], dice: readonly number[]): number;
   /** The most the bank could have to pay for these bets. */
   risk(bets: readonly number[]): number;
+  /** Where one die can be thrown again by a skill: how many sides it has, and what each is called. */
+  die?: { sides: number; name(side: number): string };
 }
 
 export function bankGame<View extends BankView & GameView>(
@@ -192,7 +200,7 @@ export function bankGame<View extends BankView & GameView>(
         seat.chips += buyIn(t);
         say(t, seat.name, `gets ${buyIn(t)} more chips.`);
       }
-      Object.assign(seat, { in: isReady(t, seat), bets: null, won: null });
+      Object.assign(seat, { in: isReady(t, seat), bets: null, won: null, canBend: false });
     }
     Object.assign(t, { phase: "bet", bank, dice: [] });
     if (Number.isFinite(house)) t.house = house;
@@ -217,24 +225,33 @@ export function bankGame<View extends BankView & GameView>(
 
   /** The dice are thrown when the last bet is in. */
   function throwWhenReady(t: BankState): void {
-    if (playersOf(t).some(({ bets }) => bets === null)) return;
+    if (t.phase !== "bet" || playersOf(t).some(({ bets }) => bets === null)) return;
     t.step += 1;
     t.phase = "between";
     if (playersOf(t).every(({ bets }) => totalOf(bets) === 0)) return;
     t.dice = game.fall(t.setup);
     say(t, "", game.said(t.dice));
-    let taken = 0;
-    for (const seat of playersOf(t)) {
-      if (totalOf(seat.bets) === 0) continue;
-      seat.won = game.settle(seat.bets!, t.dice);
-      seat.chips += seat.won;
-      taken -= seat.won;
+    t.phase = "thrown";
+    payWhenReady(t);
+  }
+
+  /** What a seat wins or loses as the dice lie now; null when it has no part in it. */
+  function wonBy(t: BankState, seat: Seat): number | null {
+    if (seat.in && seat.id === t.bank) {
+      return playersOf(t).reduce((taken, one) => taken - (wonBy(t, one) ?? 0), 0);
     }
-    const bank = bankSeat(t);
-    if (bank) {
-      bank.won = taken;
-      bank.chips += taken;
-    }
+    return seat.in && totalOf(seat.bets) > 0 ? game.settle(seat.bets!, t.dice) : null;
+  }
+
+  /** The bets are settled once nobody can throw a die again. */
+  function payWhenReady(t: BankState): void {
+    if (t.seats.some(({ canBend }) => canBend)) return;
+    t.phase = "between";
+    const won = t.seats.map((seat) => wonBy(t, seat));
+    t.seats.forEach((seat, i) => {
+      seat.won = won[i]!;
+      seat.chips += won[i] ?? 0;
+    });
     for (const { name, won } of t.seats) {
       if (won === null) continue;
       say(t, name, won ? `${won > 0 ? "wins" : "loses"} ${Math.abs(won)}.` : "comes out even.");
@@ -256,13 +273,13 @@ export function bankGame<View extends BankView & GameView>(
 
   /** Ids of everybody the table waits for. All bets are made at the same time. */
   const waitingOn = (t: BankState): string[] =>
-    t.phase === "between"
-      ? []
+    t.phase !== "bet"
+      ? t.seats.filter(({ canBend }) => t.phase === "thrown" && canBend).map(({ id }) => id)
       : playersOf(t)
           .filter(({ bets }) => bets === null)
           .map(({ id }) => id);
 
-  function takeBet(t: BankState, seat: Seat, action: TableAction): void {
+  function takeBet(t: BankState, seat: Seat, action: TableAction, canBend: boolean): void {
     if (t.phase !== "bet" || action.game !== t.rounds || !waitingOn(t).includes(seat.id)) {
       throw new TableError(MOVED_ON);
     }
@@ -280,7 +297,35 @@ export function bankGame<View extends BankView & GameView>(
       throw new TableError("The bank couldn't pay that if you won. Put down fewer chips.");
     }
     placeBet(t, seat, valid);
+    seat.canBend = canBend && totalOf(valid) > 0;
     throwWhenReady(t);
+  }
+
+  /** Somebody who can still throw a die again, at this throw. */
+  function lookingSeat(t: BankState, id: string, { step }: TableAction): Seat {
+    const seat = t.seats.find((one) => one.id === id && !one.left);
+    if (t.phase !== "thrown" || !seat?.canBend || step !== t.step) throw new TableError(MOVED_ON);
+    return seat;
+  }
+
+  function throwAgain(t: BankState, id: string, action: TableAction, call?: string): void {
+    const seat = lookingSeat(t, id, action);
+    const { sides, name } = game.die!;
+    const place = Number(action.die);
+    const was = t.dice[place];
+    if (!Number.isInteger(place) || was === undefined) throw new TableError("Pick a die.");
+    const now = randomInt(sides);
+    t.dice[place] = now;
+    t.step += 1;
+    const again = now === was ? " again" : "";
+    say(
+      t,
+      seat.name,
+      `${calling(call)}throws the ${name(was)} again. It comes up ${name(now)}${again}.`,
+    );
+    // One die for each throw, whoever is first.
+    for (const one of t.seats) one.canBend = false;
+    payWhenReady(t);
   }
 
   return {
@@ -289,6 +334,7 @@ export function bankGame<View extends BankView & GameView>(
     chips: true,
     house: true,
     pays: ["buy"],
+    ...(game.die ? { waitsForBend: true as const, bend: throwAgain } : {}),
 
     create: (setup = PLAIN_SETUP) => ({
       setup,
@@ -321,6 +367,9 @@ export function bankGame<View extends BankView & GameView>(
       const seat = seatOf(t, id);
       seat.left = true;
       say(t, seat.name, "leaves the table.");
+      seat.canBend = false;
+      // Once the dice are down, their bet stays.
+      if (t.phase === "thrown") return payWhenReady(t);
       if (t.phase !== "bet" || !seat.in) return;
       // Nothing was thrown yet, so whoever leaves takes their chips along.
       seat.in = false;
@@ -332,7 +381,7 @@ export function bankGame<View extends BankView & GameView>(
       say(t, "", "Without a bank, nobody's bet counts.");
     },
 
-    act(t, id, action, spare, house = Infinity) {
+    act(t, id, action, spare, house = Infinity, canBend = false) {
       const seat = seatOf(t, id);
       seat.away = false;
       if (action.do === "back") return;
@@ -350,13 +399,21 @@ export function bankGame<View extends BankView & GameView>(
         seat.bought += chips;
         return say(t, seat.name, `gets ${chips} more chips.`);
       }
+      if (action.do === "stand") {
+        lookingSeat(t, id, action).canBend = false;
+        return payWhenReady(t);
+      }
       if (action.do !== "bet") throw new TableError(MOVED_ON);
-      takeBet(t, seat, action);
+      takeBet(t, seat, action, canBend);
     },
 
     timeOut(t, id) {
       if (!waitingOn(t).includes(id)) return;
       const seat = t.seats.find((one) => one.id === id)!;
+      if (t.phase === "thrown") {
+        seat.canBend = false;
+        return payWhenReady(t);
+      }
       seat.away = true;
       say(t, seat.name, "runs out of time.");
       placeBet(t, seat, Array<number>(game.spots).fill(0));
@@ -366,7 +423,8 @@ export function bankGame<View extends BankView & GameView>(
     turn(t) {
       const waiting = waitingOn(t);
       const isAuto = waiting.length > 0 && waiting.every(isComputer);
-      return { waitingOn: waiting, number: t.step, ...(isAuto ? { ms: COMPUTER_MS } : {}) };
+      const ms = t.phase === "thrown" ? LOOK_MS : isAuto ? COMPUTER_MS : null;
+      return { waitingOn: waiting, number: t.step, ...(ms ? { ms } : {}) };
     },
 
     ended({ phase, rounds, seats }) {
@@ -382,7 +440,12 @@ export function bankGame<View extends BankView & GameView>(
     totals: (t): SeatTotals[] =>
       t.seats
         .filter(({ id }) => !isComputer(id))
-        .map(({ id, bought, chips, left }) => ({ id, bought, balance: chips - bought, left })),
+        .map((seat) => {
+          const { id, bought, chips, left } = seat;
+          // Whoever left can't stake elsewhere what they are about to lose here.
+          const due = left && t.phase === "thrown" ? (wonBy(t, seat) ?? 0) : 0;
+          return { id, bought, balance: chips + due - bought, left };
+        }),
 
     view(t, id) {
       const mine = t.seats.find((seat) => seat.id === id && !seat.left);
@@ -393,14 +456,20 @@ export function bankGame<View extends BankView & GameView>(
         step: t.step,
         seats: t.seats
           .filter((seat) => !seat.left || seat.in)
-          .map(({ bought: _bought, ...seat }) => ({ ...seat, computer: isComputer(seat.id) })),
+          .map(({ bought: _bought, canBend, ...seat }) => ({
+            ...seat,
+            computer: isComputer(seat.id),
+            // Nobody hears before the throw who has the skill.
+            looks: t.phase === "thrown" && Boolean(canBend),
+          })),
         bank: t.bank === null ? null : { id: t.bank, name: bankName(t) },
         dice: t.dice,
         me: mine
           ? {
               id: mine.id,
-              most: waitingOn(t).includes(mine.id) ? mostFor(t, mine) : 0,
+              most: t.phase === "bet" && waitingOn(t).includes(mine.id) ? mostFor(t, mine) : 0,
               cover: cover(t),
+              stands: t.phase === "thrown" ? wonBy(t, mine) : null,
             }
           : null,
         canDeal: t.phase === "between" && nextBank(t) !== null,

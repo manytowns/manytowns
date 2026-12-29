@@ -47,7 +47,26 @@ async function pay(payment: TablePayment): Promise<void> {
   paid.push(payment);
 }
 
+/** Who has the skill, and what they have left. */
+const luck = new Map<string, number>();
+const keys: string[] = [];
+let isLate = false;
+
 const withPurse = {
+  bend: {
+    ...{ skill: "Quick Fingers", cost: "1 Luck", of: "Luck", call: "Quick Fingers" },
+    left: async (id: string) => {
+      if (isLate) throw new Error("the game is down");
+      return luck.get(id) ?? null;
+    },
+    spend: async (id: string, { key }: { key: string }) => {
+      const has = luck.get(id) ?? 0;
+      if (has < 1) throw new Refusal("You have no Luck left.");
+      if (!keys.includes(key)) luck.set(id, has - 1);
+      keys.push(key);
+      return { left: luck.get(id)!, undo: async () => void luck.set(id, has) };
+    },
+  },
   purse: {
     name: async () => "Mill pennies",
     of: async (id: string) => bags.get(id) ?? 0,
@@ -127,6 +146,51 @@ describe("round a game at a table", () => {
     expect(done.status).toBe(200);
     return people.find((one) => one !== folder)!;
   }
+
+  it("waits after the throw for somebody who can throw a die again, and then pays", async () => {
+    houseHas = 1000;
+    const ann = await person("Ann");
+    const bob = await person("Bob");
+    luck.set(ann.id, 1);
+    const setup = { rules: { turns: false } };
+    await start(ann, "crown-and-anchor", COINS, setup);
+    await move(bob, { do: "sit" });
+    const on = async (who: Person) =>
+      (await look(who)).table!.view as Extract<
+        NonNullable<GameTableView["table"]>["view"],
+        { kind: "crown-and-anchor" }
+      >;
+    const round = async (game: number) => {
+      await move(ann, { do: "deal", game });
+      for (const who of [ann, bob]) {
+        const bet = await move(who, { do: "bet", game: game + 1, bets: [2, 0, 0, 0, 0, 0] });
+        expect(bet.status).toBe(200);
+      }
+    };
+    await round(0);
+    const { phase, step, seats } = await on(bob);
+    expect([phase, seats.filter(({ looks }) => looks).length]).toEqual(["thrown", 1]);
+    expect(paid).toHaveLength(0);
+    const { table } = await look(ann);
+    const bend = (who: Person) =>
+      ask<{ mind: number }>(who, "/bend", { table: table!.id, move: { step, die: 0 } });
+    // Without the skill it is refused before anything is paid for it.
+    expect((await bend(bob)).status).toBe(409);
+    const done = await bend(ann);
+    expect([done.status, done.body.mind, luck.get(ann.id)]).toEqual([200, 0, 0]);
+    expect((await on(ann)).phase).toBe("between");
+    expect(told).toHaveLength(1);
+    const chips = (await on(ann)).seats.map((seat) => seat.won!);
+    expect([bags.get(ann.id), bags.get(bob.id)]).toEqual([100 + chips[0]!, 100 + chips[1]!]);
+    // Nothing left to pay with, or a game that can't say: the round is over with the throw.
+    await round(1);
+    expect((await on(ann)).phase).toBe("between");
+    luck.set(ann.id, 5);
+    isLate = true;
+    await round(2);
+    isLate = false;
+    expect((await on(ann)).phase).toBe("between");
+  });
 
   it("moves what a round came to at once, and tells the game who won", async () => {
     const people = [await person("Ada"), await person("Bo")];
