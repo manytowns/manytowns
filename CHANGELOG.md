@@ -131,6 +131,8 @@ What changed for people who play or run a game, newest first.
 - The game tables call local currency by the name your game gives it, also in the lines about stakes.
 - Computer players at the tables show as the dim shape of somebody instead of an empty space.
 - On a low screen, picking a game far down the list no longer moves the whole page out of sight.
+- A rug or a platform lies under all that stands on it, also what stands on its back row. Maps show it once they are built
+  again.
 
 ## [0.1.14] - 2026-12-28
 
