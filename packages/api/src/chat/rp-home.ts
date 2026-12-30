@@ -4,6 +4,7 @@ import {
   closeOnEscape,
   el,
   postScreen,
+  redraw,
   roomTokenHeader,
   showScreenMessage,
   wa,
@@ -43,17 +44,39 @@ const WHO = [
   ["owner", "Only you", "Everybody has to knock, also people with a key."],
 ] as const;
 
+const TEXT_FIELDS = ["name", "offers"] as const;
+type TextField = (typeof TEXT_FIELDS)[number];
+type TextChanges = Partial<Record<TextField, string>>;
+
 function start(): void {
   const query = `?place=${encodeURIComponent(new URLSearchParams(location.search).get("place") ?? "")}`;
   const say = $("say");
   let place: HomePanel;
+  let refreshFields: Array<() => void> = [];
+  const pendingText: Partial<Record<TextField, number>> = {};
+  let pendingDrafts: TextChanges = {};
+  const fieldId = (name: keyof TextChanges) => `home-${place.id}-${name}`;
 
   const tell = () => void wa()?.event?.broadcast?.(CHANGED, {});
 
-  async function send(path: string, body: object): Promise<boolean> {
+  async function send(path: string, body: object, text: TextChanges = {}): Promise<boolean> {
+    for (const name of TEXT_FIELDS) {
+      if (text[name] !== undefined) pendingText[name] = (pendingText[name] ?? 0) + 1;
+    }
     const answer = await postScreen<Partial<HomePanel> & { ended?: true }>(path, body);
+    for (const name of TEXT_FIELDS) {
+      if (text[name] !== undefined) pendingText[name]! -= 1;
+    }
     say.textContent = answer.ok ? "" : answer.message;
     if (!answer.ok) return false;
+    for (const name of TEXT_FIELDS) {
+      const sent = text[name];
+      const input = document.getElementById(fieldId(name)) as HTMLInputElement | null;
+      if (sent !== undefined && input) {
+        // Later typing is still a draft, even if it returns to the old saved value.
+        input.defaultValue = input.value.trim() === sent ? input.value : sent;
+      }
+    }
     tell();
     if (answer.body.ended && !place.isStaff) {
       wa()?.ui?.modal?.closeModal?.();
@@ -65,7 +88,8 @@ function start(): void {
     } else await load();
     return true;
   }
-  const save = (changes: object) => send(`/chat/home/save${query}`, changes);
+  const save = (changes: TextChanges & { isOpen?: boolean; letsIn?: HomePanel["letsIn"] }) =>
+    send(`/chat/home/save${query}`, changes, changes);
 
   const button = (label: string, act: () => void) => {
     const node = el("button", "", label);
@@ -89,6 +113,7 @@ function start(): void {
 
   /** One line of text, whose button shows once there is something to save. */
   function field(
+    name: keyof TextChanges,
     label: string,
     was: string,
     most: number,
@@ -96,13 +121,17 @@ function start(): void {
     keep: (v: string) => void,
   ) {
     const input = el("input");
-    input.value = was;
+    input.id = fieldId(name);
+    input.value = pendingDrafts[name] ?? was;
+    input.defaultValue = was;
     input.maxLength = most;
     input.placeholder = hint;
     input.setAttribute("aria-label", label);
     const done = el("button", "", "Save");
-    done.hidden = true;
-    input.addEventListener("input", () => (done.hidden = input.value.trim() === was));
+    const refresh = () => (done.hidden = input.value.trim() === was);
+    refreshFields.push(refresh);
+    refresh();
+    input.addEventListener("input", refresh);
     const form = el("form", "row", input, done);
     form.addEventListener("submit", (event) => {
       event.preventDefault();
@@ -166,7 +195,14 @@ function start(): void {
         "section",
         "",
         el("h2", "", "Name on the door"),
-        field("Name", name ?? "", most.name, "A name", (value) => void save({ name: value })),
+        field(
+          "name",
+          "Name",
+          name ?? "",
+          most.name,
+          "A name",
+          (value) => void save({ name: value }),
+        ),
       ),
       ...(sign
         ? [
@@ -179,6 +215,7 @@ function start(): void {
                 ["Closed", !sign.isOpen, () => void save({ isOpen: false })],
               ]),
               field(
+                "offers",
                 "What you offer",
                 sign.offers,
                 most.offers,
@@ -256,12 +293,23 @@ function start(): void {
   }
 
   function draw(): void {
-    $("title").textContent = place.name ?? `Empty ${CALLED[place.kind]}`;
-    $("place").replaceChildren(
-      ...(place.isMine ? mine() : []),
-      ...(place.isStaff ? [staff()] : []),
-    );
-    document.body.dataset.state = "ok";
+    pendingDrafts = {};
+    for (const name of TEXT_FIELDS) {
+      const input = document.getElementById(fieldId(name)) as HTMLInputElement | null;
+      if (pendingText[name] && input) pendingDrafts[name] = input.value;
+    }
+    redraw(() => {
+      refreshFields = [];
+      $("title").textContent = place.name ?? `Empty ${CALLED[place.kind]}`;
+      $("place").replaceChildren(
+        ...(place.isMine ? mine() : []),
+        ...(place.isStaff ? [staff()] : []),
+      );
+      document.body.dataset.state = "ok";
+    });
+    pendingDrafts = {};
+    // Restoring a draft does not fire an input event.
+    for (const refresh of refreshFields) refresh();
   }
 
   async function load(): Promise<void> {
