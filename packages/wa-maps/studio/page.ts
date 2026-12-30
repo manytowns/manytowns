@@ -11,6 +11,7 @@ import {
   blockRoofFamilies,
   blockWallRows,
   FIRE_ESCAPE_WIDTH,
+  ironColumns,
   MANSARD_FAMILIES,
   MOST_PARTS,
   minBuildingWidth,
@@ -53,6 +54,7 @@ import {
   assemblyFault,
   buildingClash,
   buildingShape,
+  unseenIronwork,
   facadeFitError,
   openParts,
   seenOfPart,
@@ -141,12 +143,14 @@ import {
   layOverlay,
   MAP_SIZE,
   movePicked,
+  movePiece,
   openFence,
   overlap,
   paintGround,
   paintMarking,
   pickAt,
   pieceBox,
+  placeAgain,
   planConcerns,
   shutToStand,
   plantTrees,
@@ -808,7 +812,9 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
     const house = what.kind === "building" && isPartDragged && from.buildings[what.index];
     const next = house
       ? changeBuilding(from, what.index, movePart(house, partOf(house), dx, dy))
-      : movePicked(from, what as Picked, dx, dy);
+      : what.kind === "piece"
+        ? movePiece(from, what.index, dx, dy)
+        : movePicked(from, what as Picked, dx, dy);
     return what.kind === "building" ? clearPlants(next, what.index) : next;
   };
   /** The plan with these as the things of the place on screen. */
@@ -1993,7 +1999,7 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
         refused = refusal(error);
         continue;
       }
-      picked = next.picked;
+      if (!edit(next.plan)) return;
       part = 0;
       message = null;
       picked = next.picked;
@@ -2068,7 +2074,7 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
     const at = pieces.findIndex(
       (one, i) => i >= first && one.prefab === prefab && one.x === x + dx && one.y === y + dy,
     );
-    return { plan: next, picked: { kind, index: at } };
+    return { plan: inside ? next : placeAgain(next, at, 0, 0), picked: { kind, index: at } };
   }
 
   function isInView({ x, y, w, h }: PlanRect): boolean {
@@ -3251,9 +3257,15 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
     drawPanel();
   }
 
+  /** What holds up a thing that is on a building. */
+  function holderOf({ over, on, anchor }: PlanPiece): HTMLElement[] {
+    if (inside || anchor === undefined || (on && !over)) return [];
+    return [hint("It is on a building and moves with it.")];
+  }
+
   /** Outdoors a thing can stand on, under or against another. */
   function standingOf(piece: PlanPiece): HTMLElement[] {
-    if (inside || (piece.anchor !== undefined && !piece.on)) return [];
+    if (inside || piece.over || (piece.anchor !== undefined && !piece.on)) return [];
     if (!piece.on && !standWith(plan, piece)) return [];
     return [
       tick("Stands on or under what is here", Boolean(piece.on), () =>
@@ -3266,7 +3278,7 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
   function passable(piece: PlanPiece): HTMLElement[] {
     const { class: kind, h: tall } = PIECES[piece.prefab]!;
     const flat = kind === "ground-decal" || (piece.on ? inside || tall === 1 : false);
-    if (flat || (piece.anchor !== undefined && !piece.on)) return [];
+    if (flat || piece.over || (piece.anchor !== undefined && !piece.on)) return [];
     const { walk, ...solid } = piece;
     return [
       tick("People can walk through it", Boolean(walk), (on) =>
@@ -3421,6 +3433,7 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
       keepingPlace(panel, () => changePiece(piece, turnedInto(piece, prefab))),
     ),
     ...sizing(piece),
+    ...holderOf(piece),
     ...standingOf(piece),
     ...passable(piece),
     button("Place another like it", () => {
@@ -4018,26 +4031,38 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
   function withRoomForIron(record: BuildingRecord): BuildingRecord {
     const { balconies = [], fireEscape, ...rest } = record;
     const floors = record.kind === "timber" ? 0 : upperFloors(record);
+    const { from, to } = ironColumns(record);
     const kept = balconies
-      .map((one) => ({ ...one, w: Math.min(one.w, record.width - one.col) }))
+      .map((one) => {
+        const col = Math.max(from, one.col);
+        return { ...one, col, w: Math.min(one.w, to - col) };
+      })
       .filter(({ floor, w }) => floor <= floors && w >= 2);
-    const hasRoom = floors > 0 && record.width >= FIRE_ESCAPE_WIDTH;
+    const hasRoom = floors > 0 && to - from >= FIRE_ESCAPE_WIDTH;
+    const within = (col: number) => Math.max(from, Math.min(col, to - FIRE_ESCAPE_WIDTH));
     return {
       ...rest,
       ...(kept.length ? { balconies: kept } : {}),
-      ...(fireEscape && hasRoom
-        ? { fireEscape: { col: Math.min(fireEscape.col, record.width - FIRE_ESCAPE_WIDTH) } }
-        : {}),
+      ...(fireEscape && hasRoom ? { fireEscape: { col: within(fireEscape.col) } } : {}),
     };
   }
 
-  /** The balconies and the fire escape of a brick building with a floor over the street. */
+  /** The balconies and the fire escape of a building with a floor over the street. `unseen` counts
+   * those of this part that another one hides, once it is built like that. */
   function ironFields(
     record: BuildingRecord,
+    unseen: (next: BuildingRecord) => number,
     change: (next: BuildingRecord) => void,
   ): HTMLElement[] {
     const floors = upperFloors(record);
-    if (floors < 1) return [];
+    if (floors < 1) {
+      return record.kind === "block"
+        ? [hint("Walls 8 tiles high or more can have balconies and a fire escape.")]
+        : [];
+    }
+    const { from, to } = ironColumns(record);
+    const hidden = unseen(record);
+    const fits = (next: BuildingRecord) => !validateBuildingRecord(next) && unseen(next) <= hidden;
     const { balconies = [], fireEscape, ...rest } = record;
     type Balcony = (typeof balconies)[number];
     const build = (next: readonly Balcony[], escape = fireEscape) =>
@@ -4050,22 +4075,20 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
     const numberOf = (floor: number) => String(floor + (record.storefront ? 0 : 1));
     /** The widest stretch of front that is free, on the lowest floor that has one. */
     const free = (): Balcony | undefined => {
-      const { width } = record;
       for (let floor = 1; floor <= floors; floor++) {
-        for (let w = width; w >= 2; w--) {
-          for (let col = 0; col + w <= width; col++) {
+        for (let w = to - from; w >= 2; w--) {
+          for (let col = from; col + w <= to; col++) {
             const one = { floor, col, w };
-            const next = { ...record, balconies: [...balconies, one] };
-            if (!validateBuildingRecord(next)) return one;
+            if (fits({ ...record, balconies: [...balconies, one] })) return one;
           }
         }
       }
       return undefined;
     };
     const freeForEscape = Array.from(
-      { length: Math.max(0, record.width - FIRE_ESCAPE_WIDTH + 1) },
-      (_, col) => col,
-    ).find((col) => !validateBuildingRecord({ ...record, fireEscape: { col } }));
+      { length: fireEscape ? 0 : Math.max(0, to - from - FIRE_ESCAPE_WIDTH + 1) },
+      (_, i) => from + i,
+    ).find((col) => fits({ ...record, fireEscape: { col } }));
     const railings = Object.keys(gamePieces().railings ?? {});
     const fromLeft = (col: number) => `${tiles(col)} from the left`;
     const { door } = record;
@@ -4074,6 +4097,9 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
       balconies.some(({ floor, col, w }) => floor === 1 && col <= door.col && door.col < col + w);
     return [
       h("h3", {}, "Ironwork"),
+      ...(hidden
+        ? [hint("Another part hides the wall behind some of this, so it is left out.")]
+        : []),
       ...(hidesSign ? [hint("The balcony over the door hides its sign.")] : []),
       ...balconies.flatMap((one, i) => {
         const set = (next: Balcony) => build(balconies.map((was, j) => (j === i ? next : was)));
@@ -4102,13 +4128,13 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
             ),
           slider(
             "Starts",
-            { min: 0, max: record.width - 2, value: one.col },
-            (col) => set({ ...one, col, w: Math.min(one.w, record.width - col) }),
+            { min: from, max: to - 2, value: one.col },
+            (col) => set({ ...one, col, w: Math.min(one.w, to - col) }),
             fromLeft,
           ),
           slider(
             "Length",
-            { min: 2, max: record.width - one.col, value: one.w },
+            { min: 2, max: to - one.col, value: one.w },
             (w) => set({ ...one, w }),
             tiles,
           ),
@@ -4147,7 +4173,7 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
         ? [
             slider(
               "Fire escape",
-              { min: 0, max: record.width - FIRE_ESCAPE_WIDTH, value: fireEscape.col },
+              { min: from, max: to - FIRE_ESCAPE_WIDTH, value: fireEscape.col },
               (col) => build(balconies, { col }),
               fromLeft,
             ),
@@ -4387,6 +4413,9 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
     };
     const doorsOf = (parts: BuildingRecord[]) => parts.filter(({ door }) => door).length;
     const isDoorHidden = doorsOf(openParts(record, (door) => PIECES[door])) < doorsOf(all);
+    // Other floors in one part can leave less room for the iron of another, too.
+    const roomForIron = (all: BuildingRecord) => assembled(assembly(all).map(withRoomForIron));
+    const withPart = (next: BuildingRecord) => roomForIron(changePart(record, at, next));
     const alike = withLookOf(record, at);
     const floorOnTop = chosen.kind === "block" && withFloorOnTop(record, at);
     return [
@@ -4421,8 +4450,14 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
       ...(at > 0 ? placeFields(record, at, apply) : []),
       ...(JSON.stringify(alike) === JSON.stringify(assembled(all))
         ? []
-        : [button("Same walls and roof on every part", () => apply(alike))]),
-      ...partForm(chosen, at > 0, aroundOf(all, at), (next) => apply(changePart(record, at, next))),
+        : [button("Same walls and roof on every part", () => apply(roomForIron(alike)))]),
+      ...partForm(
+        chosen,
+        at > 0,
+        aroundOf(all, at),
+        (next) => unseenIronwork(withPart(next)),
+        (next) => apply(withPart(next)),
+      ),
     ];
   }
 
@@ -4577,9 +4612,15 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
     record: BuildingRecord,
     isAdded: boolean,
     around: Around,
+    unseen: (next: BuildingRecord) => number,
     apply: (next: BuildingRecord) => void,
   ): HTMLElement[] {
-    const change = (next: BuildingRecord) => apply(withRoomForIron(next));
+    const change = (next: BuildingRecord) => {
+      const roomy = withRoomForIron(next);
+      const ladder = roomy.terrace?.ladder;
+      if (ladder === undefined) return apply(roomy);
+      apply({ ...roomy, terrace: { ladder: ladderPlace(roomy, ladder) } });
+    };
     const named = (list: readonly { id: string; name: string }[]) =>
       list.map((item) => ({ value: item.id, name: item.name }));
     const kinds: Record<BuildingRecord["kind"], () => BuildingRecord> = {
@@ -4693,13 +4734,18 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
       const aside = corners ? cornerColumns(corners) : 0;
       return { min: aside, max: w - aside - 1 };
     };
-    /** The nearest place to this one that isn't over the door, and where the front still stands. */
+    /** The nearest place to this one that isn't over the door, and where the front still stands
+     * and has no iron on it. */
     const ladderPlace = (next: BuildingRecord, near: number) => {
       const { min, max } = ladderRange(next);
       const { door } = next;
       const isFree = (col: number) =>
         (!door || col < door.col || col >= door.col + (PIECES[door.prefab]?.w ?? 1)) &&
-        standsAt(next, col, 1, blockWallRows(next));
+        standsAt(next, col, 1, blockWallRows(next)) &&
+        ![
+          ...(next.balconies ?? []),
+          ...(next.fireEscape ? [{ ...next.fireEscape, w: FIRE_ESCAPE_WIDTH }] : []),
+        ].some((iron) => col >= iron.col && col < iron.col + iron.w);
       const free = Array.from({ length: max - min + 1 }, (_, i) => min + i).filter(isFree);
       const far = (col: number) => Math.abs(col - near);
       return free.sort((a, b) => far(a) - far(b))[0] ?? min;
@@ -5134,7 +5180,7 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
               ),
             ),
           ]),
-      ...(record.kind === "timber" || record.kind === "block" ? [] : ironFields(record, change)),
+      ...(record.kind === "timber" ? [] : ironFields(record, unseen, change)),
     ];
   }
 

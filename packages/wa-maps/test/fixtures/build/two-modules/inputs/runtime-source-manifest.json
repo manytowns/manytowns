@@ -21,6 +21,25 @@
       "byteLength": 7985
     },
     {
+      "packName": "building-fittings",
+      "productionSourcePath": "assets/building-fittings/building-fittings.png",
+      "fixtureSubstitute": {
+        "kind": "project-owned-deterministic-synthetic-png",
+        "generatorId": "two-module-project-owned-sparse-atlas-v1",
+        "geometry": {
+          "tileSize": 32,
+          "columns": 16,
+          "rows": 8,
+          "margin": 0,
+          "spacing": 0,
+          "width": 512,
+          "height": 256
+        }
+      },
+      "sha256": "07f2392ac4e6052302a87cd7b60402376775b5b7053d3b47dddcdb5534561e06",
+      "byteLength": 2599
+    },
+    {
       "packName": "city-corners-brown",
       "productionSourcePath": "assets/lpc-city-fronts/city-corners-brown.png",
       "fixtureSubstitute": {
@@ -2264,6 +2283,27 @@
     }
   ],
   "creditSources": [
+    {
+      "folder": "building-fittings",
+      "productionSourcePath": "assets/building-fittings/CREDITS.txt",
+      "targetPath": "credits/building-fittings/CREDITS.txt",
+      "fixtureSubstitute": {
+        "kind": "catalog-metadata-credit-proxy",
+        "generatorId": "two-module-catalog-credit-proxy-v1",
+        "catalogMetadata": {
+          "title": "What hangs on walls and stands on flat roofs",
+          "vendor": "Manytowns, with AI tools",
+          "originUrls": ["https://github.com/manytowns/manytowns"],
+          "licenses": ["CC-BY-SA-4.0"],
+          "electedLicense": "CC-BY-SA-4.0",
+          "licenseEvidence": "CREDITS.txt",
+          "authors": ["Manytowns, with AI tools"]
+        },
+        "catalogMetadataSha256": "aa811a2fa6ebc2e1d012f442aa5373a2bff43125a8d1059918be394249908b19"
+      },
+      "sha256": "b273f0d85f7e5be0a9cd00c77b5c1e115f20887c28196bf08465470ba12db0ab",
+      "byteLength": 636
+    },
     {
       "folder": "lpc-beach-desert",
       "productionSourcePath": "assets/lpc-beach-desert/lpc-beach-desert/CREDITS-beach-desert.txt",

@@ -3,13 +3,13 @@
  * front drawn as one picture, a gate to walk under, and the marks and rooftop pieces
  * that go over a building (test/map-plan-fronts.test.ts).
  */
-import { partShapes } from "../../packs/building-footprint.ts";
 import { RUINED_SHOP_FRONTS } from "../../packs/ruined-shops.ts";
 import type { RoomBuilder } from "../builder.ts";
 import { gamePieces, type Front } from "../game-pieces.ts";
 import type { Size } from "../stretch.ts";
 import type { MapPlan, PlanPiece, PlanPoint, PlanRect } from "./map-plan.ts";
-import { artOf, pieceBox, PIECES } from "./pieces.ts";
+import { heldBy, holdsOf, nearestHeld, type Hold } from "./on-buildings.ts";
+import { artOf, pieceBox, pieceFoot, PIECES } from "./pieces.ts";
 
 const frontOf = (prefab: string): Front | undefined => {
   const fronts = { ...RUINED_SHOP_FRONTS, ...gamePieces().fronts };
@@ -17,7 +17,8 @@ const frontOf = (prefab: string): Front | undefined => {
 };
 /** Drawn over whoever walks under it, with a post in each end tile. */
 const isFrame = (prefab: string): boolean => gamePieces().frames.includes(prefab);
-const MARK = /^(?:ROOFTOP_|ROOF_(?:HOLE|PATCH)|IVY_WALL|WALL_(?:BREACH|CRACK)|WINDOW_BOARDED)/u;
+export const MARK =
+  /^(?:ROOFTOP_|ROOF_(?:HOLE|PATCH)|IVY_WALL|WALL_(?:BREACH|CRACK)|WINDOW_BOARDED)/u;
 
 /** The tiles of a front's door, or undefined for any other piece. */
 export function frontDoor({ prefab, x, y }: PlanPiece): PlanRect | undefined {
@@ -27,9 +28,10 @@ export function frontDoor({ prefab, x, y }: PlanPiece): PlanRect | undefined {
 
 /**
  * Where a new piece goes outdoors. A mark lies over the building or the front it was
- * put on, a lamp or a sign hangs on the wall behind it, and either one stands on the
- * ground where there is nothing to hold it. A small thing put on a table or a stall
- * stands on it.
+ * put on, a lamp or a sign hangs on the wall behind it, anything small enough stands on a flat
+ * roof, and all of them stand on the ground where there is nothing to hold them. One that is only
+ * partly on a wall or a roof goes the tile or two aside that puts all of it there. A small thing
+ * put on a table or a stall stands on it.
  */
 export function placePiece(
   plan: MapPlan,
@@ -40,15 +42,34 @@ export function placePiece(
   const piece: PlanPiece = { prefab, x: at.x, y: at.y, ...size };
   const { class: kind, w, h } = artOf(piece)!;
   const under = w === 1 && h === 1 ? plan.pieces.find((one) => canCarry(one, at)) : undefined;
-  if (under) return { ...piece, anchor: under.y, on: true };
-  if ((kind !== "wall-mount" && kind !== "drape") || isFrame(prefab)) return piece;
+  if (under) {
+    return under.over
+      ? { ...piece, anchor: under.anchor!, over: true, on: true }
+      : { ...piece, anchor: under.y, on: true };
+  }
   const mark = MARK.test(prefab);
-  const holds = (cells: readonly (readonly [number, number])[]) =>
-    cells.some(([x, y]) => x === at.x && y === at.y);
-  const rows = plan.buildings
-    .flatMap(partShapes)
-    .filter(({ walls, roof }) => holds(walls) || (mark && holds(roof)))
-    .map(({ row }) => row);
+  const hangs = (kind === "wall-mount" || kind === "drape") && !isFrame(prefab);
+  const by: Hold[] = [
+    ...(hangs ? (["wall", "raised"] as const) : []),
+    ...(standsOnRoofs(prefab) ? (["flat"] as const) : []),
+    ...(mark ? (["slope"] as const) : []),
+  ];
+  if (!by.length) return piece;
+  const foot = pieceFoot(piece);
+  const holds = holdsOf(plan.buildings);
+  const tiles = Array.from({ length: foot.w * foot.h }, (_, i) => ({
+    x: foot.x + (i % foot.w),
+    y: foot.y + Math.floor(i / foot.w),
+    w: 1,
+    h: 1,
+  }));
+  const isThere = tiles.some((tile) => heldBy(holds, tile, by));
+  const near =
+    (isThere && nearestHeld(holds, foot, by, { across: foot.w - 1, down: foot.h - 1 })) ||
+    undefined;
+  // Too large for what is there, it lies out over the edge.
+  const held = near ?? heldBy(holds, { ...at, w: 1, h: 1 }, by);
+  const rows = held ? [held.row] : [];
   if (mark) {
     for (const front of plan.pieces) {
       if (!frontDoor(front)) continue;
@@ -58,9 +79,29 @@ export function placePiece(
       }
     }
   }
-  if (!rows.length) return { ...piece, standing: true };
-  return { ...piece, anchor: Math.max(...rows), ...(mark ? { over: true } : {}) };
+  if (!rows.length) return hangs ? { ...piece, standing: true } : piece;
+  return {
+    ...piece,
+    x: at.x + (near?.dx ?? 0),
+    y: at.y + (near?.dy ?? 0),
+    anchor: Math.max(...rows),
+    ...(mark || held?.hold !== "wall" ? { over: true } : {}),
+  };
 }
+
+/** Whether a thing can be put on a flat roof: not a tree, a car or a whole house front. */
+function standsOnRoofs(prefab: string): boolean {
+  const { class: kind = "prop", h } = PIECES[prefab]!;
+  if (frontOf(prefab) || isFrame(prefab) || kind === "vehicle") return false;
+  return kind !== "flora" || h <= 2;
+}
+
+/** Whether what stands `on` something stands with this. On a roof, both go by the row of the
+ * building under them. */
+export const isOnThis = (piece: PlanPiece, carrier: PlanPiece): boolean =>
+  piece.over
+    ? carrier.over === true && !carrier.on && carrier.anchor === piece.anchor
+    : !carrier.over && piece.anchor === carrier.y;
 
 /** Low enough to put something down on, with this tile of its picture above its foot. One that is
  * dragged out deeper is a table or a counter, with a longer top. */
@@ -81,7 +122,10 @@ export function standWith(plan: MapPlan, piece: PlanPiece): PlanPiece | null {
   if (on && anchor !== undefined) return bare;
   const box = pieceBox(piece);
   const rows = plan.pieces
-    .filter((other) => other !== piece && !other.on && PIECES[other.prefab]!.class !== "flora")
+    .filter(
+      (other) =>
+        other !== piece && !other.on && !other.over && PIECES[other.prefab]!.class !== "flora",
+    )
     .filter((other) => meets(pieceBox(other), box))
     .map(({ y }) => y);
   return rows.length ? { ...bare, anchor: Math.max(piece.y, ...rows), on: true } : null;

@@ -458,7 +458,8 @@ yet. In a map file it is `"roofRecipe": "gabled"` or `"hipped"`, with one of the
 **Damaged buildings.** "Fallen down" brings down a corner of a flat block, both, or the middle of its front, and says how
 wide, how far back and how far down. The torn wall, the rubble and the dark rooms behind it are made of your own wall when
 the sheet is. "Holes in the roof" and "Cracks in the walls" go with any. The ground stays closed to people. Where another
-part stands on what should come down, or right before it, it holds. In a map file:
+part stands on what should come down, or right before it, it holds, and so does one that stands on a sloped roof. A block
+with a sloped roof can only have cracks. In a map file:
 
 ```json
 "damage": {

@@ -85,6 +85,10 @@ The 85 pieces in the `drawn-` folders of `themes` were made with AI tools too: e
 holidays, two in modern kitchens, six in offices and one in shops. A program that Claude wrote draws them, and nothing
 in them is taken from another picture. They are shared under CC BY-SA 4.0.
 
+The awnings, sign boards, pipes, vents, ladders and rooftop pieces in `assets/building-fittings/building-fittings.png` were made
+the same way: a program that Claude wrote draws them (`packages/wa-maps/tools/build_fittings_art.py`), and nothing in
+them is taken from another picture. They are shared under CC BY-SA 4.0.
+
 Art made with AI, here and further down, is offered under the license named beside it as far as we hold rights
 in it.
 

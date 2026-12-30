@@ -3,9 +3,8 @@
  * above, so the roof over a tile of ground is drawn as many rows further up as its wall is high. A
  * place in the picture and a height together say where somebody is.
  */
-import { blockFronts, blockGroup, type BlockGroup } from "./building-assembly.ts";
+import { blockFronts, blockGroup, brokenFloor, type BlockGroup } from "./building-assembly.ts";
 import { blockWallRows, type BuildingRecord } from "./building-bands.ts";
-import { brokenRoof } from "./broken-walls.ts";
 
 export interface Spot {
   x: number;
@@ -61,11 +60,7 @@ export function roofFloors(
   return blocks.map((block, of) => {
     if (!block.terrace) return [];
     const height = blockWallRows(block);
-    // Where it has come down or has a hole. What another part holds up is still there.
-    const broken = new Set(brokenRoof(block).map(({ x, y }) => key(x, y - height)));
-    for (const cell of cells) {
-      if (cell.of === of && cell.kind === "roof" && !cell.broken) broken.delete(key(cell.x, cell.y));
-    }
+    const broken = brokenFloor(block, of, cells);
     return ground[of]!.map(({ x, y }) => ({ x, y: y - height }))
       .filter(({ x, y }) => !bent.has(key(x, y)) && !broken.has(key(x, y)))
       .map((cell) => (walls.has(key(cell.x, cell.y - 1)) ? { ...cell, wall: true as const } : cell));

@@ -61,6 +61,8 @@ assets/*
 !assets/lpc-city-streets/
 !assets/lpc-city-fronts/
 !assets/lpc-sloped-roofs/
+# Awnings, signs, pipes and tanks, drawn by a program of ours (its own README).
+!assets/building-fittings/
 # Food, beds and everyday things cut from an OGA-BY pack (its own README).
 !assets/lpc-revised-everyday/
 # Market stalls put together from CC BY-SA and OGA-BY art (its own README).

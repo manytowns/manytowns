@@ -2,16 +2,16 @@
   "schemaVersion": "build-manifest@1",
   "fixtureProfile": "hermetic-substitute",
   "publishable": false,
-  "contentHash": "c4e34978447079c2057b68abbd9fe63a9e812f9cfa3c18ecd1e77375c284fe03",
-  "inputSnapshotHash": "be5cc8333bf5ba63832b59e02eb9af5f13ebdf947841b3f0b452f09e1b2ee6bd",
+  "contentHash": "2bfc72e171d194eec28aeb46954c32813e1bfa592b92517d62823f4edcb656c8",
+  "inputSnapshotHash": "0438e535ea751dedb6e6b23bacc6f99a179e858758499f1fc960a94e35e9de36",
   "generator": {
     "schemaVersion": "compiler-fingerprint@1",
     "packageVersion": "0.0.1",
-    "gitCommitSha": "d956d48559dab9bad98f4bb80e84da17bc1259ae",
+    "gitCommitSha": "dceae4429015dc3b95238ff7e00c8c78c5986bc7",
     "gitState": "clean",
-    "sourceTreeSha256": "34ad962a579cde6aaf50733940622b586fc7b4a9aa1da1e3b9ff764e6cf3869d",
+    "sourceTreeSha256": "e1a3cf44476d8f12138e14d42d2fb75a976c6d19f33bc0fb6931071ad068d2ed",
     "dirtySourceManifestSha256": null,
-    "generatorVersion": "0.0.1+git.d956d48559da",
+    "generatorVersion": "0.0.1+git.dceae4429015",
     "mapSchemaVersion": "map-ir@1",
     "worldSchemaVersion": "world-spec@1",
     "roomSchemaVersion": "room-spec@1",
@@ -27,14 +27,14 @@
   "buildInputs": {
     "path": "build-inputs.json",
     "role": "input-snapshot",
-    "sha256": "078ef2e02d2efafd22eaa1cf97af3a0a9742c52aab47da428893a7305c83c754",
-    "byteLength": 15035
+    "sha256": "337de317e4733115eeddb9540193171f264ca11c6a1bb0c15ec644badba8f557",
+    "byteLength": 15064
   },
   "validationReport": {
     "path": "validation-report.json",
     "role": "validation-report",
-    "sha256": "9d9c12afcea40b17dac038259034528c4b726c4817961b5922cdad9ab7599642",
-    "byteLength": 485951
+    "sha256": "d4cfe3d122bbff86d2a4a3fe16aab33a651fd5818b024675a90aa1aabcd654ca",
+    "byteLength": 488783
   },
   "compatibilityProfile": {
     "oracleSha256": "c928bfd948d98f0549dbd3aa2bbafb92f5b500dc273644f59745a262f227a073",
@@ -217,8 +217,14 @@
     {
       "path": "ATTRIBUTION.md",
       "role": "attribution",
-      "sha256": "c7862c2364fb5178c68679f69e1399565bc1d9aa1f12a9bdecea066df61eab36",
-      "byteLength": 18879
+      "sha256": "62a6dcb106725e69a2e8a8f6387ff0381214a02343a895675433ed0e31268769",
+      "byteLength": 19117
+    },
+    {
+      "path": "credits/building-fittings/CREDITS.txt",
+      "role": "attribution",
+      "sha256": "b273f0d85f7e5be0a9cd00c77b5c1e115f20887c28196bf08465470ba12db0ab",
+      "byteLength": 636
     },
     {
       "path": "credits/lpc-beach-desert/lpc-beach-desert/CREDITS-beach-desert.txt",
@@ -513,6 +519,12 @@
       "role": "tileset",
       "sha256": "ac4e3c777f70b41a6920a52de6a29efccb32ad5c0039320976a278cc5d38bafa",
       "byteLength": 12516
+    },
+    {
+      "path": "lobby/tilesets/building-fittings.png",
+      "role": "tileset",
+      "sha256": "82deaf99303bf6ac0fa20278b7684f0cb3891e8f7d94cf84c850c323a935f117",
+      "byteLength": 4054
     },
     {
       "path": "lobby/tilesets/city-corners-brown.png",
@@ -1239,6 +1251,12 @@
       "role": "tileset",
       "sha256": "ac4e3c777f70b41a6920a52de6a29efccb32ad5c0039320976a278cc5d38bafa",
       "byteLength": 12516
+    },
+    {
+      "path": "modules/tilesets/building-fittings.png",
+      "role": "tileset",
+      "sha256": "82deaf99303bf6ac0fa20278b7684f0cb3891e8f7d94cf84c850c323a935f117",
+      "byteLength": 4054
     },
     {
       "path": "modules/tilesets/city-corners-brown.png",
@@ -2007,20 +2025,20 @@
     {
       "path": "artifact-digests.json",
       "role": "metadata",
-      "sha256": "1801b4af88dc79f2d46ee5446e54d6e5e3821da0a8d3e7c2135f5e10c7e40e91",
-      "byteLength": 67387
+      "sha256": "3c4f17a1ec607c1b31a9f56b7e101842643598063aaada92a1c3b6a7549e5924",
+      "byteLength": 67996
     },
     {
       "path": "build-inputs.json",
       "role": "input-snapshot",
-      "sha256": "078ef2e02d2efafd22eaa1cf97af3a0a9742c52aab47da428893a7305c83c754",
-      "byteLength": 15035
+      "sha256": "337de317e4733115eeddb9540193171f264ca11c6a1bb0c15ec644badba8f557",
+      "byteLength": 15064
     },
     {
       "path": "inputs/asset-catalog.json",
       "role": "input-snapshot",
-      "sha256": "2d14918529a21847ee125b5a8820e812f5e7345b1f9c6b3c10e0e4c7b369f28b",
-      "byteLength": 50316
+      "sha256": "6d11a98ac87285593136293e8268634b7688388472b93fc9319a35cab428d2cc",
+      "byteLength": 51082
     },
     {
       "path": "inputs/compatibility/api-world-registry-oracle.json",
@@ -2115,8 +2133,8 @@
     {
       "path": "inputs/runtime-source-manifest.json",
       "role": "input-snapshot",
-      "sha256": "a1e3cf05aa00716b4cf570ae880e9956fa32995e5dc79db5d4cdc4be000091bc",
-      "byteLength": 132389
+      "sha256": "6c305ff4c8231452b27a3f5a75df67a14345256047a5c4c2f0832917074d6ada",
+      "byteLength": 133933
     },
     {
       "path": "inputs/sprite-prefabs.json",
@@ -2133,8 +2151,8 @@
     {
       "path": "validation-report.json",
       "role": "validation-report",
-      "sha256": "9d9c12afcea40b17dac038259034528c4b726c4817961b5922cdad9ab7599642",
-      "byteLength": 485951
+      "sha256": "d4cfe3d122bbff86d2a4a3fe16aab33a651fd5818b024675a90aa1aabcd654ca",
+      "byteLength": 488783
     }
   ],
   "dependencies": [
@@ -2170,6 +2188,36 @@
           ],
           "creditsFile": "CREDITS.txt",
           "creditFiles": [{ "folder": "lpc-building-fronts", "path": "CREDITS.txt" }],
+          "sourceMode": "catalog-proxy"
+        }
+      ]
+    },
+    {
+      "id": "pack.building-fittings",
+      "kind": "asset-pack",
+      "version": "compatibility-fixture-pack-v1",
+      "contentSha256": "0870d9faf799523357f8cb0f4d24ead73ff55db8a2982d3e4c5892b4d62e5f48",
+      "catalogEntryIds": ["building-fittings"],
+      "sourceInputKind": "deterministic-fixture-atlas",
+      "sourceInputSha256": ["07f2392ac4e6052302a87cd7b60402376775b5b7053d3b47dddcdb5534561e06"],
+      "emittedArtifactPaths": [
+        "lobby/tilesets/building-fittings.png",
+        "modules/tilesets/building-fittings.png"
+      ],
+      "electedLicenseIds": ["CC-BY-SA-4.0"],
+      "attributionPaths": ["ATTRIBUTION.md", "credits/building-fittings/CREDITS.txt"],
+      "registeredPackName": "building-fittings",
+      "catalogRecords": [
+        {
+          "folder": "building-fittings",
+          "title": "What hangs on walls and stands on flat roofs",
+          "vendor": "Manytowns, with AI tools",
+          "originUrls": ["https://github.com/manytowns/manytowns"],
+          "electedLicense": "CC-BY-SA-4.0",
+          "licenseEvidence": "CREDITS.txt",
+          "authors": ["Manytowns, with AI tools"],
+          "creditsFile": "CREDITS.txt",
+          "creditFiles": [{ "folder": "building-fittings", "path": "CREDITS.txt" }],
           "sourceMode": "catalog-proxy"
         }
       ]
@@ -38847,10 +38895,16 @@
     "mainPath": "ATTRIBUTION.md",
     "capturedCatalogPath": "inputs/asset-catalog.json",
     "mainSourceMode": "captured-catalog-render",
-    "mainSha256": "c7862c2364fb5178c68679f69e1399565bc1d9aa1f12a9bdecea066df61eab36",
+    "mainSha256": "62a6dcb106725e69a2e8a8f6387ff0381214a02343a895675433ed0e31268769",
     "creditSourceMode": "catalog-proxy",
     "literalElectedCreditFileByteParity": "open",
     "proxyCreditFiles": [
+      {
+        "path": "credits/building-fittings/CREDITS.txt",
+        "role": "attribution",
+        "sha256": "b273f0d85f7e5be0a9cd00c77b5c1e115f20887c28196bf08465470ba12db0ab",
+        "byteLength": 636
+      },
       {
         "path": "credits/lpc-beach-desert/lpc-beach-desert/CREDITS-beach-desert.txt",
         "role": "attribution",
@@ -39269,6 +39323,7 @@
       ],
       "physicallyEmittedTilesetArtifacts": [
         "lobby/tilesets/brick-fronts.png",
+        "lobby/tilesets/building-fittings.png",
         "lobby/tilesets/city-corners-brown.png",
         "lobby/tilesets/city-corners-cream.png",
         "lobby/tilesets/city-corners-maroon.png",
@@ -39392,6 +39447,7 @@
       ],
       "mainAttributionArtifact": "ATTRIBUTION.md",
       "emittedProxyCreditArtifacts": [
+        "credits/building-fittings/CREDITS.txt",
         "credits/lpc-beach-desert/lpc-beach-desert/CREDITS-beach-desert.txt",
         "credits/lpc-brick-edging/SOURCE.txt",
         "credits/lpc-bricks/lpc-bricks-v6/CREDITS-bricks.txt",

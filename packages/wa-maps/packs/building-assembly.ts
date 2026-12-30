@@ -12,6 +12,7 @@ import {
   brickDamage,
   brokenFront,
   brokenInside,
+  brokenRoof,
   crackAt,
   fittedDamage,
   holePiece,
@@ -153,7 +154,7 @@ const CORNERS: readonly CornerPlace[] = [
   ["south", "east"],
 ];
 
-const covers = (block: BuildingRecord, x: number, y: number): boolean =>
+export const covers = (block: BuildingRecord, x: number, y: number): boolean =>
   x >= block.x && y >= block.y && x < block.x + block.width && y < block.y + block.depth;
 
 /** Blocks with the same one share a roof where they are as high as each other. */
@@ -560,6 +561,21 @@ function damageRoofsAndWalls(
       if (crack) cell.crack = crack;
     }
   });
+}
+
+/** The tiles of the picture where a block has no roof any more: that has come down or has a hole. What
+ * another part holds up is still there. */
+export function brokenFloor(
+  block: BuildingRecord,
+  of: number,
+  cells: readonly BlockCell[],
+): ReadonlySet<string> {
+  const height = blockWallRows(block);
+  const broken = new Set(brokenRoof(block).map(({ x, y }) => `${x},${y - height}`));
+  for (const cell of broken.size ? cells : []) {
+    if (cell.of === of && cell.kind === "roof" && !cell.broken) broken.delete(`${cell.x},${cell.y}`);
+  }
+  return broken;
 }
 
 /** The row its wall or its roof is drawn at. Whoever walks on a roof is seen in front of all of it,

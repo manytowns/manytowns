@@ -6,6 +6,7 @@ import { PACK_CABIN_PORCH } from "./cabin-porch.ts";
 import { PACK_CITY_DAMAGE } from "./broken-walls.ts";
 import { PACK_CITY_FRONTS } from "./city-fronts.ts";
 import { PACK_CITY_STREETS } from "./city-streets.ts";
+import { PACK_FITTINGS } from "./fittings.ts";
 import { assertGameCatalog, folderForSourcePath } from "./catalog.ts";
 import {
   LPC_IMPORTED_PACKS,
@@ -63,6 +64,7 @@ export const SHIPPED_PACKS: ProcessedPack[] = [
   PACK_BRICK_FRONTS,
   PACK_CITY_STREETS,
   PACK_CITY_FRONTS,
+  PACK_FITTINGS,
   ...CITY_CORNER_PACKS,
   ...SLOPED_ROOF_PACKS,
   PACK_CITY_DAMAGE,

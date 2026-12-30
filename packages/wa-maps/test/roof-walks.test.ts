@@ -123,7 +123,10 @@ describe("roofs people walk on", () => {
     expect(readRoofs(compiled(planOf([broken])))).toBeTruthy();
 
     // What another part holds up is still there.
-    const propped = { ...broken, parts: [{ ...upper, dx: 6, dy: 0, width: 4, depth: 2, door: undefined }] };
+    const propped = {
+      ...broken,
+      parts: [{ ...upper, dx: 6, dy: 0, width: 4, depth: 2, door: undefined }],
+    };
     expect(heightAt(buildingWalks(propped as BuildingRecord), 15, 15)).toBe(4);
   });
 

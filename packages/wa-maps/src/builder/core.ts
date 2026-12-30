@@ -592,6 +592,22 @@ export class RoomBuilderCore {
 
   // ── Stamping ───────────────────────────────────────────────────────────────
 
+  /** The layer for something that lies over all that is drawn on these tiles with this row
+   * already, `from` being the lowest it can be on. */
+  protected layerOver(
+    from: "above-props" | "above-props-detail",
+    row: number,
+    tiles: readonly { x: number; y: number }[],
+  ): TileLayerHandle {
+    const all = ABOVE_ORDER.filter((name) => name.startsWith("above-props"));
+    const least = all.indexOf(from);
+    const top = all.findLastIndex((name) => {
+      const data = this.namedLayers.get(`${name}@${row}`)?.layer.data;
+      return data && tiles.some(({ x, y }) => data[y * this.width + x]);
+    });
+    return this.layer(`${all[Math.min(all.length - 1, Math.max(least, top + 1))]}@${row}`);
+  }
+
   /**
    * Write one STAMP tile, flagging a same-layer overwrite (L14): if a prior
    * stamp already claimed this cell on this layer, the write silently erases it

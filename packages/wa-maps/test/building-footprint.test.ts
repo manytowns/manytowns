@@ -247,7 +247,7 @@ describe("flat blocks", () => {
       [{ depth: 1 }, "2 to 16 tiles deep"],
       [{ roofFamily: "slate-mauve" }, "unknown flat roof"],
       [{ storefront: STOREFRONT_FAMILIES[0]!.id }, "no storefront"],
-      [{ fireEscape: { col: 0 } }, "go on brick"],
+      [{ wallRows: 4, fireEscape: { col: 0 } }, "a floor above the street"],
     ];
     for (const [over, why] of cases) {
       expect(validateBuildingRecord(block(0, 0, over))).toContain(why);

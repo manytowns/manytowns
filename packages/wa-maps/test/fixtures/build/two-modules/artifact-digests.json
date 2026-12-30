@@ -23,14 +23,20 @@
       }
     ]
   },
-  "inputSnapshotHash": "be5cc8333bf5ba63832b59e02eb9af5f13ebdf947841b3f0b452f09e1b2ee6bd",
-  "contentHash": "c4e34978447079c2057b68abbd9fe63a9e812f9cfa3c18ecd1e77375c284fe03",
+  "inputSnapshotHash": "0438e535ea751dedb6e6b23bacc6f99a179e858758499f1fc960a94e35e9de36",
+  "contentHash": "2bfc72e171d194eec28aeb46954c32813e1bfa592b92517d62823f4edcb656c8",
   "runtimeArtifacts": [
     {
       "path": "ATTRIBUTION.md",
       "role": "attribution",
-      "sha256": "c7862c2364fb5178c68679f69e1399565bc1d9aa1f12a9bdecea066df61eab36",
-      "byteLength": 18879
+      "sha256": "62a6dcb106725e69a2e8a8f6387ff0381214a02343a895675433ed0e31268769",
+      "byteLength": 19117
+    },
+    {
+      "path": "credits/building-fittings/CREDITS.txt",
+      "role": "attribution",
+      "sha256": "b273f0d85f7e5be0a9cd00c77b5c1e115f20887c28196bf08465470ba12db0ab",
+      "byteLength": 636
     },
     {
       "path": "credits/lpc-beach-desert/lpc-beach-desert/CREDITS-beach-desert.txt",
@@ -325,6 +331,12 @@
       "role": "tileset",
       "sha256": "ac4e3c777f70b41a6920a52de6a29efccb32ad5c0039320976a278cc5d38bafa",
       "byteLength": 12516
+    },
+    {
+      "path": "lobby/tilesets/building-fittings.png",
+      "role": "tileset",
+      "sha256": "82deaf99303bf6ac0fa20278b7684f0cb3891e8f7d94cf84c850c323a935f117",
+      "byteLength": 4054
     },
     {
       "path": "lobby/tilesets/city-corners-brown.png",
@@ -1051,6 +1063,12 @@
       "role": "tileset",
       "sha256": "ac4e3c777f70b41a6920a52de6a29efccb32ad5c0039320976a278cc5d38bafa",
       "byteLength": 12516
+    },
+    {
+      "path": "modules/tilesets/building-fittings.png",
+      "role": "tileset",
+      "sha256": "82deaf99303bf6ac0fa20278b7684f0cb3891e8f7d94cf84c850c323a935f117",
+      "byteLength": 4054
     },
     {
       "path": "modules/tilesets/city-corners-brown.png",
@@ -1819,14 +1837,14 @@
     {
       "path": "build-inputs.json",
       "role": "input-snapshot",
-      "sha256": "078ef2e02d2efafd22eaa1cf97af3a0a9742c52aab47da428893a7305c83c754",
-      "byteLength": 15035
+      "sha256": "337de317e4733115eeddb9540193171f264ca11c6a1bb0c15ec644badba8f557",
+      "byteLength": 15064
     },
     {
       "path": "inputs/asset-catalog.json",
       "role": "input-snapshot",
-      "sha256": "2d14918529a21847ee125b5a8820e812f5e7345b1f9c6b3c10e0e4c7b369f28b",
-      "byteLength": 50316
+      "sha256": "6d11a98ac87285593136293e8268634b7688388472b93fc9319a35cab428d2cc",
+      "byteLength": 51082
     },
     {
       "path": "inputs/compatibility/api-world-registry-oracle.json",
@@ -1921,8 +1939,8 @@
     {
       "path": "inputs/runtime-source-manifest.json",
       "role": "input-snapshot",
-      "sha256": "a1e3cf05aa00716b4cf570ae880e9956fa32995e5dc79db5d4cdc4be000091bc",
-      "byteLength": 132389
+      "sha256": "6c305ff4c8231452b27a3f5a75df67a14345256047a5c4c2f0832917074d6ada",
+      "byteLength": 133933
     },
     {
       "path": "inputs/sprite-prefabs.json",

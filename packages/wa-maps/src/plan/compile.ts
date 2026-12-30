@@ -39,7 +39,7 @@ import type { TmjMap } from "../tmj.ts";
 import { areaProps, buildWam, type WamEntityCollection, type WamFile } from "../wam.ts";
 import { hasHiddenWay, shownName } from "./doors.ts";
 import { overlap } from "./edit.ts";
-import { raiseFront, doorsInWays } from "./fronts.ts";
+import { raiseFront, doorsInWays, isOnThis } from "./fronts.ts";
 import {
   groundNames,
   rectTiles,
@@ -64,7 +64,8 @@ import {
   SIDEWALK,
 } from "./overlays.ts";
 import { pavingWithPads } from "./pads.ts";
-import { artOf, mapOnlyPacksOf } from "./pieces.ts";
+import { heldBy, holdsOf, type Held, type Holds } from "./on-buildings.ts";
+import { artOf, mapOnlyPacksOf, pieceBox, pieceFoot } from "./pieces.ts";
 import { asphaltCorners, markingTiles } from "./streets.ts";
 import { builtAreas } from "./zones.ts";
 
@@ -118,16 +119,21 @@ export function compileMapPlan(
   for (const { x, y, w, h } of plan.closed ?? []) room.sealRect(x, y, w, h);
   const inWays = doorsInWays(plan);
   const walks = joinWalks(plan.buildings.map(buildingWalks));
+  const holds = walks.roofs.length ? holdsOf(plan.buildings) : undefined;
   const onRoofs: Spot[] = [];
   for (const piece of plan.pieces) {
-    const height = isHung(piece) ? 0 : pieceHeight(walks, piece);
+    const wall = holds && wallBehind(holds, piece);
+    const row = rowOnRoof(plan, piece);
+    const height = wall || isHung(piece) ? 0 : pieceHeight(walks, piece, row);
     if (height) {
-      onRoofs.push(...standOnRoof(room, piece, height));
+      onRoofs.push(...standOnRoof(room, piece, row, height));
       continue;
     }
     standPiece(
       room,
       inWays.some(({ door }) => door === piece) ? { ...piece, standing: false } : piece,
+      // Who walks on the roof below such a wall is seen before it, like people in the street.
+      wall?.hold === "raised" ? 0 : 1,
     );
   }
   if (walks.roofs.length)
@@ -422,19 +428,33 @@ function buildPorch(room: RoomBuilder, gate: NonNullable<WallPlan["sideGates"]>[
 /** On a wall, whatever is seen behind it. */
 const isHung = ({ anchor, over, on }: PlanPiece): boolean => anchor !== undefined && !over && !on;
 
-function pieceHeight(walks: RoofWalks, piece: PlanPiece): number {
-  // What stands on a table is drawn over the table's top, and that can be over the roof's edge.
-  const y = piece.on ? piece.anchor! : piece.y;
+/** The wall it hangs on, also one that stands on a lower roof. */
+const wallBehind = (holds: Holds, piece: PlanPiece): Held | undefined => {
+  if (piece.anchor === undefined || piece.on) return undefined;
+  const held = heldBy(holds, { ...pieceFoot(piece), w: 1, h: 1 }, ["wall", "raised"]);
+  return held?.row === piece.anchor ? held : undefined;
+};
+
+/** The row it stands on. What stands on a table is drawn over the table's top, and that can be over
+ * the roof's edge, so it goes by the table. */
+function rowOnRoof({ pieces }: MapPlan, piece: PlanPiece): number {
+  if (!piece.on) return piece.y;
+  if (!piece.over) return piece.anchor!;
+  const [box, under] = [pieceBox(piece), pieces.filter((one) => isOnThis(piece, one))];
+  return under.find((one) => one !== piece && overlap(pieceBox(one), box))?.y ?? piece.y;
+}
+
+function pieceHeight(walks: RoofWalks, piece: PlanPiece, y: number): number {
   const { w } = artOf(piece) ?? { w: 1 };
   return Math.max(...Array.from({ length: w }, (_, i) => heightAt(walks, piece.x + i, y)));
 }
 
 /** Stand a piece on a roof people walk on. Gives the tiles it keeps them off. */
-function standOnRoof(room: RoomBuilder, piece: PlanPiece, height: number): Spot[] {
+function standOnRoof(room: RoomBuilder, piece: PlanPiece, row: number, height: number): Spot[] {
   const art = artOf(piece);
   if (!art) throw new Error(`unknown piece ${JSON.stringify(piece.prefab)}`);
   if (piece.on) {
-    room.stampOnRoof(art, piece.x, piece.y, height + piece.anchor! - piece.y, true);
+    room.stampOnRoof(art, piece.x, piece.y, height + row - piece.y, true);
     return [];
   }
   room.stampOnRoof(art, piece.x, piece.y, height);
@@ -442,29 +462,35 @@ function standOnRoof(room: RoomBuilder, piece: PlanPiece, height: number): Spot[
   return piece.walk || isFlat ? [] : footprintOf(art, piece.x, piece.y);
 }
 
-function standPiece(room: RoomBuilder, piece: PlanPiece): void {
+/** `over` is how many rows before its wall or its roof something over it is drawn. */
+function standPiece(room: RoomBuilder, piece: PlanPiece, over = 1): void {
   const prefab = artOf(piece);
   if (!prefab) throw new Error(`unknown piece ${JSON.stringify(piece.prefab)}`);
   if (piece.anchor !== undefined) {
     if (piece.on) {
       room.stampPrefab({ ...prefab, class: "drape" }, piece.x, piece.y, {
-        anchorRow: piece.anchor,
+        anchorRow: piece.anchor + (piece.over ? over : 0),
         drapeDetail: true,
-        collide: prefab.h > 1 && !piece.walk,
+        onTop: true,
+        collide: prefab.h > 1 && !piece.walk && !piece.over,
       });
       return;
     }
     if (piece.over) {
       // One band in front of its building: a roof has tiles of its own on the detail layer.
       room.stampPrefab({ ...prefab, class: "drape" }, piece.x, piece.y, {
-        anchorRow: piece.anchor + 1,
+        anchorRow: piece.anchor + over,
         drapeDetail: true,
+        onTop: true,
       });
       return;
     }
     // Hung on a wall: laid over it in the wall's band, on a layer of its own,
     // so a window it crosses keeps its top.
-    room.stampPrefab({ ...prefab, class: "drape" }, piece.x, piece.y, { anchorRow: piece.anchor });
+    room.stampPrefab({ ...prefab, class: "drape" }, piece.x, piece.y, {
+      anchorRow: piece.anchor,
+      onTop: true,
+    });
     return;
   }
   if (raiseFront(room, piece)) return;
