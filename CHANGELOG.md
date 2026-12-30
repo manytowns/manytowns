@@ -2,11 +2,15 @@
 
 What changed for people who play or run a game, newest first.
 
-## [Unreleased] (follows 0.2.1)
+## [0.2.2] - 2026-12-30
 
 ### Changed
 
 - **To update:** a game has to change nothing.
+- **The Manytowns home page shows what setting authors can build.** Switch between the same square in play and in
+  the builder, try a short campfire scene, and see how a setting's rules fit its world. Authors, groups choosing a
+  setting and players have separate paths. Published settings keep their own pictures and notices. The page still
+  opens when the directory is slow, and Help links open the first steps for players.
 - **Better-looking townspeople.** A new NPC, a visitor or a new character in the look editor gets a look by chance. They
   are now dressed with a plan: NPCs like a farmer, a smith, a cook, a clerk or a neighbor, players in everyday clothes in
   calm colors. There are all skins, women and men, teens and old people. Nobody gets hooves or armor any more.
