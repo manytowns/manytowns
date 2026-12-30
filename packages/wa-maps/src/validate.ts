@@ -3,6 +3,7 @@ import { posix as posixPath } from "node:path";
 import { Ajv } from "ajv";
 import type { TmjLayer, TmjMap, TmjTileLayer } from "./tmj.ts";
 import { GID_MASK, INTENTIONAL_COLLISION } from "./tmj.ts";
+import { levelsOf } from "./roofs.ts";
 import { WORLD_TILE_PX } from "./tile-size.ts";
 import type { WamArea, WamFile } from "./wam.ts";
 
@@ -226,6 +227,9 @@ const REACH_TARGET_TYPES = new Set([
  * one WAM start area seeds all of its covered cells. Keeping those floods
  * separate proves every spawn can reach every target; merging them would let a
  * reachable spawn hide another spawn trapped in a disconnected region.
+ *
+ * A roof people walk on is a floor of its own over the ground, joined to it by ladders. Through a door
+ * people get up there from another map, so with one, who can leave the map can come back on any roof.
  */
 export function reachabilityErrors(map: TmjMap, wam: WamFile): string[] {
   const { width: W, height: H } = map;
@@ -238,26 +242,31 @@ export function reachabilityErrors(map: TmjMap, wam: WamFile): string[] {
   const startLayer = flat.find((l) => l.name === "start");
   const T = WORLD_TILE_PX;
 
-  const walkable = (x: number, y: number): boolean => {
+  const { levels, ladders, standingAt } = levelsOf(map);
+  type Cell = [x: number, y: number, level: number];
+  const walkable = ([x, y, level]: Cell): boolean => {
     if (x < 0 || y < 0 || x >= W || y >= H) return false;
+    const roof = levels.get(level);
+    if (roof) return roof.floor.has(`${x},${y}`) && !roof.solid.has(`${x},${y}`);
     if (!collisions) return true; // no collider layer => open map
     return (collisions.data[y * W + x]! & GID_MASK) === 0;
   };
+  const keyOf = ([x, y, level]: Cell): number => (level * H + y) * W + x;
   // Integer tile cells a pixel-space area rect covers (areas are tile-aligned).
-  const areaCells = (a: WamArea): [number, number][] => {
-    const cells: [number, number][] = [];
+  const areaCells = (a: WamArea): Cell[] => {
+    const cells: Cell[] = [];
     const x1 = Math.ceil((a.x + a.width) / T);
     const y1 = Math.ceil((a.y + a.height) / T);
     for (let y = Math.floor(a.y / T); y < y1; y++)
       for (let x = Math.floor(a.x / T); x < x1; x++)
-        if (x >= 0 && y >= 0 && x < W && y < H) cells.push([x, y]);
+        if (x >= 0 && y >= 0 && x < W && y < H) cells.push(standingAt(x, y));
     return cells;
   };
 
   // Logical spawns: every start-layer marker (marker + south foot cell) and
   // every WAM start area. lintTmj already fails a room with no start at all, so
   // an empty list here simply leaves that diagnostic to lintTmj.
-  const starts: { label: string; cells: [number, number][] }[] = [];
+  const starts: { label: string; cells: Cell[] }[] = [];
   if (startLayer)
     for (let i = 0; i < startLayer.data.length; i++) {
       if (!(startLayer.data[i]! & GID_MASK)) continue;
@@ -265,10 +274,7 @@ export function reachabilityErrors(map: TmjMap, wam: WamFile): string[] {
       const y = Math.floor(i / W);
       starts.push({
         label: `start marker (${x},${y})`,
-        cells: [
-          [x, y],
-          [x, y + 1],
-        ],
+        cells: [standingAt(x, y), standingAt(x, y + 1)],
       });
     }
   for (const a of wam.areas)
@@ -279,7 +285,7 @@ export function reachabilityErrors(map: TmjMap, wam: WamFile): string[] {
   const viableStarts = starts
     .map((start) => ({
       label: start.label,
-      cells: start.cells.filter(([x, y]) => walkable(x, y)),
+      cells: start.cells.filter(walkable),
     }))
     .filter((start) => start.cells.length > 0);
   if (!viableStarts.length)
@@ -289,40 +295,43 @@ export function reachabilityErrors(map: TmjMap, wam: WamFile): string[] {
   // or a WAM start area's cells, stay grouped as alternative cells for that
   // single spawn; distinct markers/areas must independently reach each target.
   const traversals = viableStarts.map((start) => {
-    const reached = new Uint8Array(W * H);
-    const queue: number[] = [];
-    for (const [x, y] of start.cells) {
-      const k = y * W + x;
-      if (!reached[k]) {
-        reached[k] = 1;
-        queue.push(k);
+    const reached = new Set<number>();
+    const queue: Cell[] = [];
+    const step = (cell: Cell) => {
+      const k = keyOf(cell);
+      if (reached.has(k) || !walkable(cell)) return;
+      reached.add(k);
+      queue.push(cell);
+    };
+    start.cells.forEach(step);
+    // It grows as it is walked.
+    for (const [x, y, level] of queue) {
+      for (const { x: at, foot, low, top, height } of ladders) {
+        if (at !== x) continue;
+        if (y === foot && level === low) step([x, top, height]);
+        if (y === top && level === height) step([x, foot, low]);
       }
-    }
-    for (let qi = 0; qi < queue.length; qi++) {
-      const k = queue[qi]!;
-      const x = k % W;
-      const y = Math.floor(k / W);
       for (const [dx, dy] of [
         [0, -1],
         [1, 0],
         [0, 1],
         [-1, 0],
       ] as const) {
-        const nx = x + dx;
-        const ny = y + dy;
-        if (!walkable(nx, ny)) continue;
-        const nk = ny * W + nx;
-        if (!reached[nk]) {
-          reached[nk] = 1;
-          queue.push(nk);
-        }
+        step([x + dx, y + dy, level]);
       }
     }
-    return { label: start.label, reached };
+    return { label: start.label, reached, isUp: start.cells.some(([, , level]) => level > 0) };
   });
+  const exits = wam.areas
+    .filter((a) => a.properties.some((p) => p.type === "exit"))
+    .flatMap((a) => areaCells(a).map(keyOf));
+  /** From where people come back once they have left the map through a door. */
+  const around = traversals.some(({ isUp }) => isUp)
+    ? traversals.filter(({ isUp, reached }) => isUp || exits.some((k) => reached.has(k)))
+    : [];
 
   const errors = starts
-    .filter((start) => !start.cells.some(([x, y]) => walkable(x, y)))
+    .filter((start) => !start.cells.some(walkable))
     .map(
       (start) =>
         `${start.label} sits entirely inside collision — a player using it ` +
@@ -331,7 +340,7 @@ export function reachabilityErrors(map: TmjMap, wam: WamFile): string[] {
   for (const a of wam.areas) {
     if (!a.properties.some((p) => REACH_TARGET_TYPES.has(p.type))) continue;
     const kind = a.properties.some((p) => p.type === "exit") ? "exit" : "interactive";
-    const walkableCells = areaCells(a).filter(([x, y]) => walkable(x, y));
+    const walkableCells = areaCells(a).filter(walkable).map(keyOf);
     if (!walkableCells.length) {
       errors.push(
         `${kind} area "${a.name}" sits entirely on collision — the player ` +
@@ -340,7 +349,12 @@ export function reachabilityErrors(map: TmjMap, wam: WamFile): string[] {
       continue;
     }
     const unreachableStarts = traversals
-      .filter(({ reached }) => !walkableCells.some(([x, y]) => reached[y * W + x]))
+      .filter((one) => {
+        const canLeave = exits.some((k) => one.reached.has(k));
+        return ![one, ...(canLeave ? around : [])].some(({ reached }) =>
+          walkableCells.some((k) => reached.has(k)),
+        );
+      })
       .map(({ label }) => label);
     if (unreachableStarts.length)
       errors.push(

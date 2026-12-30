@@ -3,7 +3,7 @@
  * a new one back, so undo is keeping the old one, and none of it needs a
  * screen (test/map-plan-edit.test.ts).
  */
-import { NO_ROOFS, type WrittenRoofs } from "../roofs.ts";
+import { floorsOf, NO_ROOFS, type WrittenRoofs } from "../roofs.ts";
 import { areaTitle, isHeardOnly, spotRow } from "./zones.ts";
 import { assembly } from "../../packs/building-assembly.ts";
 import {
@@ -1232,15 +1232,6 @@ export function planConcerns(
     concerns.push({ text: "There is no way out yet.", fix: "way-out" });
   return [...concerns, ...walkConcerns(plan, plan.spawn, shut, up)];
 }
-
-/** The tiles of each roof people walk on, by how high it is. */
-const floorsOf = ({ roofs }: WrittenRoofs) => {
-  const tiles = (runs: WrittenRoofs["roofs"][number]["floor"]) =>
-    new Set(runs.flatMap(([x, y, w]) => Array.from({ length: w }, (_, i) => `${x + i},${y}`)));
-  return new Map(
-    roofs.map(({ height, floor, solid }) => [height, { floor: tiles(floor), solid: tiles(solid) }]),
-  );
-};
 
 /** Which tiles nobody can stand on, also counting the roofs: whoever is put down where one is seen
  * stands on that. */

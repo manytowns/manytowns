@@ -57,6 +57,29 @@ export function writeRoofs(
   return JSON.stringify(written);
 }
 
+/** The tiles of each roof people walk on, by how high it is. */
+export const floorsOf = ({ roofs }: WrittenRoofs) => {
+  const tiles = (runs: Run[]) =>
+    new Set(runs.flatMap(([x, y, w]) => Array.from({ length: w }, (_, i) => `${x + i},${y}`)));
+  return new Map(
+    roofs.map(({ height, floor, solid }) => [height, { floor: tiles(floor), solid: tiles(solid) }]),
+  );
+};
+
+/** The floors over the ground of a built map, and where somebody stands who is put down on a tile:
+ * on the highest roof seen there, or before a door that is up on a wall. */
+export function levelsOf(map: Pick<TmjMap, "properties">) {
+  const { roofs, ladders, doors } = readRoofs(map);
+  const levels = floorsOf({ roofs, ladders, doors });
+  const heights = [...levels.keys()].sort((a, b) => b - a);
+  const standingAt = (x: number, y: number): [x: number, y: number, level: number] => {
+    const door = doors.find((one) => one.y === y && x >= one.x && x < one.x + one.w);
+    if (door) return [x, y + 1, door.height];
+    return [x, y, heights.find((height) => levels.get(height)!.floor.has(`${x},${y}`)) ?? 0];
+  };
+  return { levels, ladders, standingAt };
+}
+
 export function readRoofs({ properties = [] }: Pick<TmjMap, "properties">): WrittenRoofs {
   const text = properties.find(({ name }) => name === ROOFS_PROPERTY)?.value;
   return typeof text === "string" ? JSON.parse(text) : NO_ROOFS;

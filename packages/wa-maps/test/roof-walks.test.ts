@@ -10,6 +10,7 @@ import type { MapPlan } from "../src/plan/map-plan.ts";
 import { readMapPlan } from "../src/plan/read-plan.ts";
 import { readRoofs } from "../src/roofs.ts";
 import type { TmjMap } from "../src/tmj.ts";
+import { reachabilityErrors } from "../src/validate.ts";
 import { shutTiles, type Layer } from "../studio/shut-tiles.ts";
 
 const flat = {
@@ -128,6 +129,30 @@ describe("roofs people walk on", () => {
       parts: [{ ...upper, dx: 6, dy: 0, width: 4, depth: 2, door: undefined }],
     };
     expect(heightAt(buildingWalks(propped as BuildingRecord), 15, 15)).toBe(4);
+  });
+
+  it("can be where people arrive and leave", () => {
+    const areas = (y: number) => [
+      { name: "out", x: 12, y, w: 2, h: 1, exit: { url: "./lobby/module-lobby.wam" } },
+    ];
+    const errorsOf = (building: BuildingRecord, spot: { x: number; y: number }, y: number) => {
+      const plan = planOf([building], { spawn: [spot], areas: areas(y) } as Partial<MapPlan>);
+      const { tmj, wam } = compileMapPlan(plan, { slug: "roofs", entityCollections: [] });
+      return reachabilityErrors(tmj, wam);
+    };
+    const [street, roof] = [
+      { x: 12, y: 25 },
+      { x: 12, y: 13 },
+    ];
+    expect(errorsOf(low, roof, 25)).toEqual([]);
+    expect(errorsOf(low, street, 11)).toEqual([]);
+    // Without a ladder nobody gets from one to the other.
+    const bare = { ...low, terrace: {} };
+    expect(errorsOf(bare, roof, 25).join()).toContain("unreachable");
+    expect(errorsOf(bare, street, 11).join()).toContain("unreachable");
+    // Where it has come down there is nothing to stand on.
+    const damage = { falls: [{ col: 0, w: 4, depth: 3, rows: 0 }] };
+    expect(errorsOf({ ...low, damage }, { x: 12, y: 14 }, 25).join()).toContain("trapped");
   });
 
   it("are never sloped", () => {
