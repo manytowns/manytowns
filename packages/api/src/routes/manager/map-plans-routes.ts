@@ -106,7 +106,11 @@ export function registerMapPlansRoutes(
   /** Doors may lead to these too. */
   otherWorlds: () => Promise<readonly { address: string; name: string }[]> = async () => [],
   /** What staff turned off, renamed or moved on the pages for props and materials. */
-  loadChoices: () => Promise<MapMakerChoices> = async () => ({ props: [], offMaterials: [] }),
+  loadChoices: () => Promise<MapMakerChoices> = async () => ({
+    props: [],
+    offMaterials: [],
+    shapes: [],
+  }),
   build: (job: BuildMapJob) => Promise<BuiltMap> = buildMapInWorker,
 ): void {
   /** Each is offered until it has been opened once. */
@@ -302,6 +306,7 @@ export function registerMapPlansRoutes(
             ),
           ),
           offMaterials: choices.offMaterials,
+          shapes: choices.shapes,
           ...(isTown ? {} : { firstSteps: `map-steps-${map.id}` }),
           wasBuilt: map.builtVersion !== null,
           walk: `${config.playUrl.replace(/\/+$/u, "")}/~/${builtMapPath(map.slug)}`,

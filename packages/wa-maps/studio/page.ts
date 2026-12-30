@@ -37,11 +37,13 @@ import { MARKING_TILES, markingLineTile, PACK_CITY_STREETS } from "../packs/city
 import { PACK_LPCT_BRICKS, PACK_LPCT_FLOORS, PACK_LPCT_WALLS } from "../packs/lpc-imported.ts";
 import type { TilesetPack } from "../src/pack.ts";
 import {
+  assembled,
   assembly,
   canBend,
   changePart,
   movePart,
   removePart,
+  withLookOf,
   withFloorOnTop,
   withPartBeside,
 } from "../packs/building-assembly.ts";
@@ -74,6 +76,15 @@ import {
   ROOM_WALLS,
 } from "../src/plan/compile-room.ts";
 import { compileMapPlan } from "../src/plan/compile.ts";
+import {
+  planOfShape,
+  SHAPE_NAME_LENGTH,
+  shapeAt,
+  shapeOf,
+  type BuildingShape,
+  type SavedShape,
+} from "../src/plan/building-shapes.ts";
+import { READY_SHAPES, readyBuilding, type BuildingLook } from "../src/plan/ready-shapes.ts";
 import {
   doorFaults,
   hasHiddenWay,
@@ -287,6 +298,11 @@ export interface StudioConfig {
   names?: Readonly<Record<string, string>>;
   /** Roofs, walls and shop fronts not to offer: "roof:slate-mauve". */
   offMaterials?: readonly string[];
+  /** Buildings that staff kept, for every map. */
+  shapes?: readonly SavedShape[];
+  /** Keeps another. Rejects with the reason when it can't. */
+  saveShape?: (name: string, shape: BuildingShape) => Promise<SavedShape>;
+  removeShape?: (id: string) => Promise<unknown>;
   /** Shows the first steps of a new map. This browser remembers under this name what was done. */
   firstSteps?: string;
   /** Whether any plan of this map is in the game already. */
@@ -687,6 +703,14 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
     door: { prefab: "DOOR_BOARD_BROWN", col: 2 },
     windows: { prefab: "WINDOW_LIT_A" },
   };
+
+  /** What hangs on its walls and stands on its roof, where the draft is. */
+  let draftHas: readonly PlanPiece[] = [];
+  function setDraft({ building, pieces }: BuildingShape): void {
+    draft = building;
+    draftHas = pieces;
+    part = 0;
+  }
 
   type Drag =
     | { kind: "pan"; x: number; y: number; cameraX: number; cameraY: number }
@@ -1840,7 +1864,8 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
     };
   }
 
-  function buildingRefusal(record: BuildingRecord, except = -1): string | null {
+  /** Why it can't stand anywhere. */
+  function buildingFault(record: BuildingRecord): string | null {
     const reason = validateBuildingRecord(record);
     if (reason) return reason;
     for (const { door, windows, ...one } of assembly(record)) {
@@ -1848,7 +1873,11 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
       const fitError = facadeFitError({ ...one, door, windows }, ...sizes);
       if (fitError) return fitError;
     }
-    const fault = assemblyFault(record);
+    return assemblyFault(record);
+  }
+
+  function buildingRefusal(record: BuildingRecord, except = -1): string | null {
+    const fault = buildingFault(record);
     if (fault) return fault;
     const shape = buildingShape(record);
     if (
@@ -1886,7 +1915,9 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
         PIECES[piece.prefab]?.class !== "flora" ||
         !walls.some(([x, y]) => overlap({ x, y, w: 1, h: 1 }, pieceBox(piece))),
     );
-    if (!edit({ ...plan, pieces, buildings: [...plan.buildings, record] })) return;
+    const its = shapeAt({ building: draft, pieces: draftHas }, record.x, record.y).pieces;
+    const buildings = [...plan.buildings, record];
+    if (!edit({ ...plan, pieces: [...pieces, ...its], buildings })) return;
     picked = { kind: "building", index: plan.buildings.length - 1 };
     paint();
   }
@@ -2386,15 +2417,30 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
           hint("To remove a way, a door or a zone, select it and press Delete."),
         ];
       case "building":
-        return buildingForm(
-          draft,
-          (next) => {
-            draft = next;
-            drawPanel();
-            paint();
-          },
-          (next) => validateBuildingRecord(next) ?? assemblyFault(next),
-        );
+        return [
+          shapeShelf(),
+          ...(draftHas.length
+            ? [
+                hint(`Comes with ${thingsOn(draftHas)} on it.`),
+                button("Leave them out", () => {
+                  draftHas = [];
+                  drawPanel();
+                }),
+              ]
+            : []),
+          ...buildingForm(
+            draft,
+            (next) => {
+              const alone = { ...plan, buildings: [draft], pieces: draftHas };
+              // On another kind of building there is no telling where they go.
+              draftHas = next.kind === draft.kind ? changeBuilding(alone, 0, next).pieces : [];
+              draft = next;
+              drawPanel();
+              paint();
+            },
+            (next) => validateBuildingRecord(next) ?? assemblyFault(next),
+          ),
+        ];
       case "things":
         return [shelf()];
       case "wall":
@@ -3395,9 +3441,12 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
             (next) => buildingRefusal(next, what.index),
           ),
           button("Place another like it", () => {
-            draft = now;
+            setDraft(shapeOf(plan, what.index));
             setTool("building");
           }),
+          ...(config.saveShape
+            ? [button("Save as a shape", () => askShape(shapeOf(plan, what.index)))]
+            : []),
           remove,
         ];
       }
@@ -4130,6 +4179,167 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
     return pictures;
   }
 
+  // ---- shapes ----
+  const thingsOn = ({ length }: readonly PlanPiece[]) =>
+    `${length} thing${length === 1 ? "" : "s"}`;
+  /** Without the art that its host took away since. */
+  const savedShapes: SavedShape[] = (config.shapes ?? []).map(({ id, name, ...shape }) => ({
+    id,
+    name,
+    ...shapeOf(withoutLostArt(planOfShape(shape)).plan, 0),
+  }));
+  let areShapesOpen = true;
+  let shapesScrolled = 0;
+  /** The one picked last, by its id or the name of a ready one. */
+  let shapePicked = "";
+
+  /** The look of the draft, or the usual one when that isn't a flat block. */
+  function lookOfDraft(): BuildingLook {
+    const walls = offered("wall", wallFamilies());
+    const isBlock = draft.kind === "block";
+    const wall = isBlock ? draft.floors.at(-1)!.family : walls[0]!.id;
+    const others = walls.filter(({ id }) => id !== wall);
+    const usual = others.find(({ id }) => id === "brick-slate") ?? others[0];
+    const windows = isBlock ? draft.windows : { prefab: "WINDOW_LIT_A" };
+    const door = isBlock ? draft.door?.prefab : "DOOR_BOARD_BROWN";
+    return {
+      wall,
+      base: isBlock && draft.floors.length > 1 ? draft.floors[0]!.family : (usual?.id ?? wall),
+      roofFamily: isBlock ? draft.roofFamily : first("roof", blockRoofFamilies()),
+      ...(windows ? { windows } : {}),
+      ...(door ? { door } : {}),
+    };
+  }
+
+  /** The ready ones in that look, or without the windows or the door that don't fit them. */
+  function readyShapes(): { name: string; shape: BuildingShape }[] {
+    const { door, ...open } = lookOfDraft();
+    const { windows: _none, ...bare } = open;
+    const looks = [{ ...open, ...(door ? { door } : {}) }, open, bare];
+    return READY_SHAPES.flatMap((ready) => {
+      const building = looks
+        .map((look) => readyBuilding(ready, look))
+        .find((made) => !buildingFault(made));
+      return building ? [{ name: ready.name, shape: { building, pieces: [] } }] : [];
+    });
+  }
+
+  const shooter = new MapView(
+    (name) => config.sheets.replace("{name}", encodeURIComponent(name)),
+    config.gutter,
+  );
+  const shots = new Map<string, Promise<HTMLCanvasElement | null>>();
+  let shooting: Promise<unknown> = Promise.resolve();
+
+  /** A picture of it as the game would show it, one after the other. */
+  function shotOf(shape: BuildingShape): Promise<HTMLCanvasElement | null> {
+    const key = JSON.stringify(shape);
+    const known = shots.get(key);
+    if (known) return known;
+    if (shots.size > 200) shots.clear();
+    const shot = shooting.then(async () => {
+      try {
+        const alone = planOfShape(shape);
+        const { tmj } = compileMapPlan(alone, FOR);
+        await shooter.loadSheets(tmj);
+        shooter.draw(tmj);
+        const { x, y, w, h: high } = boxOf(alone, { kind: "building", index: 0 })!;
+        const made = h("canvas", { width: w * TILE, height: high * TILE });
+        made.getContext("2d")!.drawImage(shooter.canvas, -x * TILE, -y * TILE);
+        return made;
+      } catch {
+        return null;
+      }
+    });
+    shots.set(key, shot);
+    shooting = shot;
+    return shot;
+  }
+
+  function shapeButton(id: string, name: string, shape: BuildingShape): HTMLElement {
+    const shown = h("span", { className: "ms-shot" });
+    const tile = h("button", { type: "button", title: name }, shown, h("span", {}, name));
+    tile.setAttribute("aria-pressed", String(id === shapePicked));
+    tile.addEventListener("click", () => {
+      shapePicked = id;
+      setDraft(shape);
+      drawPanel();
+      paint();
+    });
+    void shotOf(shape).then((made) => {
+      if (!made) return;
+      const copy = h("canvas", { width: made.width, height: made.height });
+      copy.getContext("2d")!.drawImage(made, 0, 0);
+      shown.append(copy);
+    });
+    return tile;
+  }
+
+  /** Whole buildings to start from: ready ones in the look of the draft, and the town's own. */
+  function shapeShelf(): HTMLElement {
+    const chosen = savedShapes.find(({ id }) => id === shapePicked);
+    const { removeShape } = config;
+    const shelf = h(
+      "details",
+      { open: areShapesOpen },
+      h("summary", {}, "Shapes to start from"),
+      h(
+        "div",
+        { className: "ms-shelf ms-shapes" },
+        ...(savedShapes.length
+          ? [
+              h("h3", {}, "Saved here"),
+              ...savedShapes.map(({ id, name, ...shape }) => shapeButton(id, name, shape)),
+              h("h3", {}, "Ready-made"),
+            ]
+          : []),
+        ...readyShapes().map(({ name, shape }) => shapeButton(name, name, shape)),
+      ),
+      ...(chosen && removeShape
+        ? [button(`Remove "${chosen.name}" from the shapes`, () => void dropShape(chosen))]
+        : []),
+    );
+    shelf.addEventListener("toggle", () => (areShapesOpen = shelf.open));
+    const list = shelf.querySelector(".ms-shapes")!;
+    // Once it is on the page: the panel is drawn again after each pick.
+    const back = shapesScrolled;
+    requestAnimationFrame(() => (list.scrollTop = back));
+    list.addEventListener("scroll", () => {
+      if (list.isConnected) shapesScrolled = list.scrollTop;
+    });
+    return shelf;
+
+    async function dropShape({ id, name }: SavedShape): Promise<void> {
+      if (!window.confirm(`Remove "${name}" from the shapes? Buildings on maps stay.`)) return;
+      try {
+        await removeShape!(id);
+        savedShapes.splice(0, Infinity, ...savedShapes.filter((one) => one.id !== id));
+        say(`"${name}" is gone from the shapes.`);
+        drawPanel();
+      } catch (error) {
+        say(`It is still there. ${error instanceof Error ? error.message : String(error)}`, true);
+      }
+    }
+  }
+
+  function askShape(shape: BuildingShape): void {
+    const name = h("input", { type: "text", maxLength: SHAPE_NAME_LENGTH, required: true });
+    const about = `It is kept for every map, under Buildings${
+      shape.pieces.length ? `, with ${thingsOn(shape.pieces)} on it` : ""
+    }.`;
+    const save = async () => {
+      try {
+        const saved = await config.saveShape!(name.value.trim(), shape);
+        savedShapes.push(saved);
+        savedShapes.sort((a, b) => a.name.localeCompare(b.name));
+        say(`"${saved.name}" is with the shapes now.`);
+      } catch (error) {
+        say(`It is not saved. ${error instanceof Error ? error.message : String(error)}`, true);
+      }
+    };
+    ask("Save as a shape", [field("Name", name), hint(about)], () => void save(), "Save");
+  }
+
   /** The fields of a building: which of its parts they are about, and that part. */
   function buildingForm(
     record: BuildingRecord,
@@ -4153,6 +4363,7 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
     };
     const doorsOf = (parts: BuildingRecord[]) => parts.filter(({ door }) => door).length;
     const isDoorHidden = doorsOf(openParts(record, (door) => PIECES[door])) < doorsOf(all);
+    const alike = withLookOf(record, at);
     const floorOnTop = chosen.kind === "block" && withFloorOnTop(record, at);
     return [
       ...(all.length > 1
@@ -4184,6 +4395,9 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
           ]
         : []),
       ...(at > 0 ? placeFields(record, at, apply) : []),
+      ...(JSON.stringify(alike) === JSON.stringify(assembled(all))
+        ? []
+        : [button("Same walls and roof on every part", () => apply(alike))]),
       ...partForm(chosen, at > 0, (next) => apply(changePart(record, at, next))),
     ];
   }
@@ -5261,7 +5475,12 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
   }
 
   /** A small form over the page. `done` runs when it is sent. */
-  function ask(title: string, fields: readonly HTMLElement[], done: () => void): void {
+  function ask(
+    title: string,
+    fields: readonly HTMLElement[],
+    done: () => void,
+    go = "Start",
+  ): void {
     const form = h(
       "form",
       { method: "dialog" },
@@ -5271,7 +5490,7 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
         "div",
         { className: "ms-pair" },
         button("Cancel", () => dialog.close()),
-        h("button", { type: "submit", className: "ms-button ms-main" }, "Start"),
+        h("button", { type: "submit", className: "ms-button ms-main" }, go),
       ),
     );
     const dialog = h("dialog", { className: "ms-dialog" }, form);

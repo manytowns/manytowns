@@ -17,6 +17,7 @@ export * from "./homes.ts";
 export * from "./inbox.ts";
 export * from "./live-tables.ts";
 export * from "./map-plans.ts";
+export * from "./building-shapes.ts";
 export * from "./materials.ts";
 export * from "./moderation-audit.ts";
 export * from "./npc-parts.ts";
