@@ -53,6 +53,29 @@ for source in sorted(folders - set(databases)):
   ((${#databases[@]})) || fail "this town has no database"
 }
 
+# Which engine what is saved is from: the one that last ran, which isn't always the one in this folder.
+# After a restore nothing has run yet, so restore.sh writes it down, with the image that was there then.
+restored=runtime-data/restored
+image_of_api() {
+  local image
+  # It prints an empty line when there is none.
+  image="$(docker image inspect --format '{{.Id}}' "$project-api" 2>/dev/null)" || image=none
+  printf '%s\n' "$image"
+}
+made_on() {
+  local container
+  container="$(docker compose ps --all --quiet api | head -n 1)"
+  if [[ -n "$container" ]]; then
+    docker cp "$container:/app/packages/api/package.json" - | tar -xOf - | version_in
+  elif [[ -f "$restored" && "$(value image "$restored")" == "$(image_of_api)" ]]; then
+    value engine "$restored"
+  elif [[ "$(image_of_api)" != none ]]; then
+    docker run --rm --network none --entrypoint cat "$project-api" /app/packages/api/package.json | version_in
+  else
+    version_in <packages/api/package.json
+  fi
+}
+
 has_volume() { docker volume inspect "${volume[$1]}" >/dev/null 2>&1; }
 
 # Runs a command in a small container that has one volume at /files, and nothing else.

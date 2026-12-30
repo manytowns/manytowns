@@ -154,6 +154,8 @@ for name in "${databases[@]}"; do
     <"$parts/$name.dump"
   docker compose stop "$name" >/dev/null 2>&1
 done
+mkdir -p "$(dirname "$restored")"
+printf 'engine=%s\nimage=%s\n' "$was" "$(image_of_api)" >"$restored"
 begun=""
 
 printf '\nThe town is as it was. Accounts deleted since the backup are back: delete them again.\n'

@@ -3,19 +3,24 @@
 # go on playing. A town that is stopped works too, and stays stopped.
 #
 #   scripts/backup.sh [--keep-days 7] [folder]
+#   scripts/backup.sh --before-update [folder]
+#
+# The second is for a game's start.sh. It makes one only when the engine in this folder has another
+# version than the town was last on, and there is something to save.
 #
 # The folder is ~/town-backups unless you name another. With --keep-days, this town's backups that are
-# older go once the new one is done. Whoever has the file has the accounts and the keys: keep it safe.
+# older go once the new one is done. BACKUP_FOLDER in .env names another folder for good. Whoever has the file has the accounts and the keys: keep it safe.
 # restore.sh puts it back. See "Looking after it" in docs/running.md.
 set -euo pipefail
 umask 077
 
 usage() {
-  echo "usage: backup.sh [--keep-days 7] [folder]" >&2
+  echo "usage: backup.sh [--keep-days 7] [--before-update] [folder]" >&2
   exit 1
 }
 to=""
 keep_days=""
+updating=""
 from="$PWD"
 while (($#)); do
   case "$1" in
@@ -24,6 +29,7 @@ while (($#)); do
       [[ "$keep_days" =~ ^[1-9][0-9]{0,3}$ ]] || usage
       shift
       ;;
+    --before-update) updating=true ;;
     -*) usage ;;
     *)
       [[ -z "$to" && -n "$1" ]] || usage
@@ -32,15 +38,25 @@ while (($#)); do
   esac
   shift
 done
-[[ -n "$to" ]] || to="${HOME:?name a folder for the backup}/town-backups"
-[[ "$to" == /* ]] || to="$from/$to"
+[[ -z "$to" || "$to" == /* ]] || to="$from/$to"
 
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 # shellcheck source=scripts/saved.sh
 source scripts/saved.sh
 [[ -f .env ]] || fail "there is no .env here: run setup.sh first"
 read_town
+engine="$(made_on)"
+[[ -n "$engine" ]] || fail "can't tell which engine version this town is on"
+if [[ -n "$updating" ]]; then
+  next="$(version_in <packages/api/package.json)"
+  [[ "$engine" != "$next" ]] || exit 0
+  for name in "${databases[@]}"; do has_volume "$name" || exit 0; done
+  printf 'The town goes from engine %s to %s, so here is a backup first.\n' "$engine" "$next"
+fi
 
+[[ -n "$to" ]] || to="$(value BACKUP_FOLDER .env)"
+[[ -n "$to" ]] || to="${HOME:?name a folder for the backup}/town-backups"
+[[ "$to" == /* ]] || fail "BACKUP_FOLDER in .env has to start with a /"
 # Not in the game's folder or the engine's, which are copied, built and committed.
 to="$(realpath -m "$to")"
 for ours in "$(pwd -P)" "$(dirname "$(realpath .env)")"; do
@@ -64,19 +80,6 @@ finish() {
 trap finish EXIT
 trap 'exit 1' INT TERM HUP
 
-# Which engine the data is from: the one that last ran, which isn't always the one in this folder.
-made_on() {
-  local container
-  container="$(docker compose ps --all --quiet api | head -n 1)"
-  if [[ -n "$container" ]]; then
-    docker cp "$container:/app/packages/api/package.json" - | tar -xOf - | version_in
-  elif docker image inspect "$project-api" >/dev/null 2>&1; then
-    docker run --rm --network none --entrypoint cat "$project-api" /app/packages/api/package.json | version_in
-  else
-    version_in <packages/api/package.json
-  fi
-}
-
 # The databases go first. Files are added before a database names them, so all that it names is there.
 for name in "${databases[@]}"; do
   if [[ -z "$(docker compose ps --status running --quiet "$name")" ]]; then
@@ -96,8 +99,6 @@ for name in "${folders[@]}"; do
   with_files "$name" 'tar -C /files --numeric-owner -czf - .' </dev/null >"$parts/$name.tar.gz"
 done
 cp .env "$parts/env"
-engine="$(made_on)"
-[[ -n "$engine" ]] || fail "can't tell which engine version this town is on"
 printf 'format=1\ngame=%s\nengine=%s\nmade=%s\n' \
   "$(value GAME .env)" "$engine" "$(date '+%Y-%m-%d %H:%M %Z')" >"$parts/about"
 (cd "$parts" && sha256sum -- * >../sums)

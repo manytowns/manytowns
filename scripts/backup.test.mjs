@@ -203,6 +203,23 @@ test("old backups go when asked, and nothing else", () => {
   assert.deepEqual(files().sort(), [...others, fresh.slice(backups.length + 1)].sort());
 });
 
+test("before an update it makes one, and otherwise none", () => {
+  const before = (at) => run(at, "backup.sh", "--before-update");
+  const newer = town("update", "one", { version: "0.3.0" });
+  for (const at of [first, newer])
+    fs.appendFileSync(join(at, ".env"), `BACKUP_FOLDER=${backups}\n`);
+  assert.deepEqual(before(first), { ok: true, said: "" });
+  const made = saved(before(newer));
+  assert.ok(made.startsWith(backups));
+
+  // A restored town is on the backup's version until it starts.
+  assert.ok(run(newer, "restore.sh", "--yes", "--no-copy", made).ok);
+  assert.match(before(newer).said, /from engine 0\.2\.0 to 0\.3\.0/u);
+
+  docker(first, "down", "--volumes", "--timeout", "1");
+  assert.deepEqual(before(newer), { ok: true, said: "" });
+});
+
 test("a backup never goes in the town's own folder", () => {
   const { ok, said } = run(first, "backup.sh", join(first, "backups"));
   assert.equal(ok, false);

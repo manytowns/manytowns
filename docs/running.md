@@ -319,6 +319,17 @@ of Docker's. If one of them is a database other than Postgres, stop the town fir
 - **Your game's own folder isn't in it**, such as `settings.json` and `src/`. Keep that with git.
 - A backup still holds the accounts deleted after it was made. Throw old ones away: `--keep-days` does.
 
+**Before an update** `start.sh` makes one by itself, in a game copied from Anytown since 0.2.0. It does so when the version
+in `engine.sh` is another than the town was last on. In an older copy, add this line before `docker compose build`:
+
+```bash
+[[ ! -f scripts/backup.sh ]] || scripts/backup.sh --before-update
+```
+
+These are never thrown away by themselves, unless you use `--keep-days` for the same folder. To have them elsewhere than in
+`~/town-backups`, put `BACKUP_FOLDER=/mnt/other-disk/towns` in `.env`. Every backup without a folder of its own goes there
+then.
+
 For one every night at four, run `crontab -e` and add this line, with your own folders:
 
 ```
@@ -343,7 +354,7 @@ since the backup are back then, so delete them again. If the town as it is now i
 **Delete an account** when a player writes to ask for it: check that they wrote from the account's own
 address, then use Delete account on their page under Manage. Only a GM can.
 
-**Update** after a backup: read what the new version says about updating ([versions.md](versions.md)), change `ENGINE_VERSION` in
+**Update:** make a backup, unless your `start.sh` does. Read what the new version says about updating ([versions.md](versions.md)), change `ENGINE_VERSION` in
 your game's `engine.sh`, then run `setup.sh` and `start.sh`. Your keys stay.
 
 ## Working on the engine
