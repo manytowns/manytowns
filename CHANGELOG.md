@@ -124,6 +124,9 @@ What changed for people who play or run a game, newest first.
   floor of a building in the map maker, under any roof. A roof can be cut from a picture of a house and is then as long
   as the building. See "Your own sheets" in `docs/art.md`. Other sheets of ground can say the same, with `builds` and
   `roofs`.
+- **Your sheets say what could be made larger.** A table, pillar or fence whose middle repeats, or a picture that could be
+  ground, is found by itself. `dropped-art/look.html` shows it larger and asks. Nothing is done before you say yes. See
+  "Your own sheets" in `docs/art.md`, also for sheets that you put in before.
 - **Bunkers and other flat blocks.** A new shape in the map maker's Buildings: a plain box with one wall, 2 to 12 tiles
   high, and its whole flat roof over it. Slits and small windows are in rows. The roof is tar, gravel or clay, or ground of
   your own, such as concrete slabs or planks.
