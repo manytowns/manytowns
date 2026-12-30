@@ -2,16 +2,16 @@
   "schemaVersion": "build-manifest@1",
   "fixtureProfile": "hermetic-substitute",
   "publishable": false,
-  "contentHash": "6a14f602180ba63f22661c14e474076f4e55a9b724b1d3a4bdb1f791e9ee8ce2",
+  "contentHash": "217cadc3f370e4e32dadf419af6b0e761ec3efcbe73083c651a2fcd84f16cf89",
   "inputSnapshotHash": "be5cc8333bf5ba63832b59e02eb9af5f13ebdf947841b3f0b452f09e1b2ee6bd",
   "generator": {
     "schemaVersion": "compiler-fingerprint@1",
     "packageVersion": "0.0.1",
-    "gitCommitSha": "1d7d1f950d7083dc962ac0e0f9dab0321feb75d9",
+    "gitCommitSha": "6a227d0e71398019d6542813c371793740175053",
     "gitState": "clean",
-    "sourceTreeSha256": "18a80bbe75b3cc5527fa5db28549893c0e7bca163236e9e4425a5200372b4ccf",
+    "sourceTreeSha256": "a23acaa93e0fde6385b4e6b8662371b7c3b103f3cb13eee59a144d7abac94d55",
     "dirtySourceManifestSha256": null,
-    "generatorVersion": "0.0.1+git.1d7d1f950d70",
+    "generatorVersion": "0.0.1+git.6a227d0e7139",
     "mapSchemaVersion": "map-ir@1",
     "worldSchemaVersion": "world-spec@1",
     "roomSchemaVersion": "room-spec@1",
@@ -27,14 +27,14 @@
   "buildInputs": {
     "path": "build-inputs.json",
     "role": "input-snapshot",
-    "sha256": "4364b01d53bae22a12d1b6597e4102778e45893f0f9550de40698318706266e3",
+    "sha256": "f218529b7e21d170ebeea4cc844c10ae7c35442143bddd57df86e4dad5e9b17f",
     "byteLength": 15035
   },
   "validationReport": {
     "path": "validation-report.json",
     "role": "validation-report",
-    "sha256": "7669c878a270e432592115f26637c521ca269ac5135251d2c8d102cffb914953",
-    "byteLength": 485951
+    "sha256": "50c1974f815c83e07888e6cece3ade2d9f2b9c89d9693150d667760bcb0fe3ee",
+    "byteLength": 426733
   },
   "compatibilityProfile": {
     "oracleSha256": "c928bfd948d98f0549dbd3aa2bbafb92f5b500dc273644f59745a262f227a073",
@@ -1235,166 +1235,10 @@
       "byteLength": 6619
     },
     {
-      "path": "modules/tilesets/brick-fronts.png",
-      "role": "tileset",
-      "sha256": "ac4e3c777f70b41a6920a52de6a29efccb32ad5c0039320976a278cc5d38bafa",
-      "byteLength": 12516
-    },
-    {
-      "path": "modules/tilesets/city-corners-brown.png",
-      "role": "tileset",
-      "sha256": "5200605c0664405466f183e8a0be5e956d8f9caaaffe1937818ea24ec75d53f4",
-      "byteLength": 25027
-    },
-    {
-      "path": "modules/tilesets/city-corners-cream.png",
-      "role": "tileset",
-      "sha256": "8b2bad2498e0b8a40b34ce582440791a39e04061c4ad32b5b78eacb49186ff81",
-      "byteLength": 25100
-    },
-    {
-      "path": "modules/tilesets/city-corners-maroon.png",
-      "role": "tileset",
-      "sha256": "f5142fecb384238775fb681229c6ec14c1256ad61c778850fecb2833d1ecc0f7",
-      "byteLength": 25156
-    },
-    {
-      "path": "modules/tilesets/city-corners-orange.png",
-      "role": "tileset",
-      "sha256": "ba1bd00f7612e4cf0907a5874918d51fadd84c45487be05d83ffd1c715ba4736",
-      "byteLength": 24990
-    },
-    {
-      "path": "modules/tilesets/city-corners-pale-mortar.png",
-      "role": "tileset",
-      "sha256": "bbe6243158b94cd4b0c0d485c5488bb7e4d8fafb9d5a1b2f65054086f8b765d9",
-      "byteLength": 25134
-    },
-    {
-      "path": "modules/tilesets/city-corners-red.png",
-      "role": "tileset",
-      "sha256": "2461911c5dd56f2e08c51ef66b349b129aee298fc920cdfda31053312bd78470",
-      "byteLength": 24927
-    },
-    {
-      "path": "modules/tilesets/city-corners-rose.png",
-      "role": "tileset",
-      "sha256": "46d263197d1c73d09418ba7580f8ddacbfb1baece249436c54411300f5054c34",
-      "byteLength": 25057
-    },
-    {
-      "path": "modules/tilesets/city-corners-slate.png",
-      "role": "tileset",
-      "sha256": "79658ccc565823a661b37daa68793f168b39471dce751822bb86e171b3b93358",
-      "byteLength": 25068
-    },
-    {
-      "path": "modules/tilesets/city-corners-soot.png",
-      "role": "tileset",
-      "sha256": "ed621439595a7d8d6b5b0a4266aad108e97eb145795a4e8ccffec7bc702771c9",
-      "byteLength": 25062
-    },
-    {
-      "path": "modules/tilesets/city-corners-tan.png",
-      "role": "tileset",
-      "sha256": "52ae0fd71008672bb10450a1c0b09fc2b4d982dda0d5866e73e2c2388a30e2e7",
-      "byteLength": 25122
-    },
-    {
-      "path": "modules/tilesets/city-fronts.png",
-      "role": "tileset",
-      "sha256": "66cef9df11ff12e8f24f3b9f604f2c7958f1333da95c82f47959e811efba9d5b",
-      "byteLength": 19240
-    },
-    {
-      "path": "modules/tilesets/city-streets.png",
-      "role": "tileset",
-      "sha256": "d80ca49029955c7b0cc3bd9d53e4fe6192ff94aec4b547d0635c1548f0d0d755",
-      "byteLength": 4034
-    },
-    {
-      "path": "modules/tilesets/lpc-fence.png",
-      "role": "tileset",
-      "sha256": "49c2d2236ff9f0a6778f1d82dd23414134dbd76ba431fab73d00821d3e5911a1",
-      "byteLength": 1236
-    },
-    {
-      "path": "modules/tilesets/lpc-road-markings.png",
-      "role": "tileset",
-      "sha256": "c3995007af7a1f2e66b094339fa260febfa726639f4cba023da31ee4f38ca157",
-      "byteLength": 2250
-    },
-    {
-      "path": "modules/tilesets/lpc-sidewalk.png",
-      "role": "tileset",
-      "sha256": "5a188e4ecb992f864fcf58422e4331a4a26bb4551033cd926108671b0a091bb1",
-      "byteLength": 2272
-    },
-    {
-      "path": "modules/tilesets/lpc-street-light.png",
-      "role": "tileset",
-      "sha256": "9f6a1036eb2487456c8d6cb72f5871154ad42ba8a68fefd35da4cb550b39fb36",
-      "byteLength": 862
-    },
-    {
-      "path": "modules/tilesets/lpcr-brick-edging.png",
-      "role": "tileset",
-      "sha256": "913757c013b36b7dac7be288768fc4fcd3a7d9783ee5ff1e8728e29173e0b272",
-      "byteLength": 1761
-    },
-    {
-      "path": "modules/tilesets/lpcr-buildings.png",
-      "role": "tileset",
-      "sha256": "adc930f49d5fce151860cb8e4056c694a3f966b4658e52543fa14790895191ae",
-      "byteLength": 122623
-    },
-    {
-      "path": "modules/tilesets/lpcr-mansard-composed.png",
-      "role": "tileset",
-      "sha256": "1185944fafd6fb4f93d720fc9624c3958ae5d0a983ca1439d6ae8aa9e0e67b47",
-      "byteLength": 877
-    },
-    {
-      "path": "modules/tilesets/lpcr-paneled-house.png",
-      "role": "tileset",
-      "sha256": "96d7e9ccbe95a6f8128fdc2cf655d79912971b17327b310382b137f020091edb",
-      "byteLength": 905
-    },
-    {
-      "path": "modules/tilesets/lpcr-roofing-flat.png",
-      "role": "tileset",
-      "sha256": "2f172ddc085764792e8c80e20f919c17aae5ae9bc8bad50b22d3e284259c4106",
-      "byteLength": 8771
-    },
-    {
-      "path": "modules/tilesets/lpcr-roofing-gable.png",
-      "role": "tileset",
-      "sha256": "5ed98960d9f8cb3bd2f662b5e158f75f3f32a647463ab134dabc0a20aabb5206",
-      "byteLength": 10724
-    },
-    {
-      "path": "modules/tilesets/lpcr-roofing-trim.png",
-      "role": "tileset",
-      "sha256": "8bad17cb19a7a451112be8677058bd9210d4fc7bc864c1e0594ea8d1fd06dcaf",
-      "byteLength": 13036
-    },
-    {
-      "path": "modules/tilesets/lpcr-terrain.png",
-      "role": "tileset",
-      "sha256": "d4a985529640d8f7011b1297437266f5d784aa43413e8776f3f52fdbca166838",
-      "byteLength": 122543
-    },
-    {
       "path": "modules/tilesets/lpct-bricks.png",
       "role": "tileset",
       "sha256": "e7f042d069492e207bcce1d2862754f362c40237e095db3d01dc373a0f55ef8f",
       "byteLength": 62314
-    },
-    {
-      "path": "modules/tilesets/lpct-containers.png",
-      "role": "tileset",
-      "sha256": "28c2a1a9cefcf0307ad4aa90eb5f2ae8c85884671c5629b099b9c0a84bb9701b",
-      "byteLength": 31267
     },
     {
       "path": "modules/tilesets/lpct-deco-med.png",
@@ -1403,82 +1247,16 @@
       "byteLength": 31148
     },
     {
-      "path": "modules/tilesets/lpct-desert-ruins.png",
-      "role": "tileset",
-      "sha256": "7754cae91ab913ab24d32923ffe441070301203d9e3c45b751f38ba914014628",
-      "byteLength": 31154
-    },
-    {
-      "path": "modules/tilesets/lpct-fence-med.png",
-      "role": "tileset",
-      "sha256": "69287983f13d768834bc073f453e5da70b40e07da3dea74f121d31af8d779e8a",
-      "byteLength": 15703
-    },
-    {
       "path": "modules/tilesets/lpct-floors.png",
       "role": "tileset",
       "sha256": "f3c2b88a721dcdea60ba539928375b1c59a49032bb4c41fed899df4330c2c266",
       "byteLength": 62275
     },
     {
-      "path": "modules/tilesets/lpct-mountains.png",
-      "role": "tileset",
-      "sha256": "c12295afa620582612c304da3a2d3e30d24b630695eb5e81d6e53b715349332b",
-      "byteLength": 155170
-    },
-    {
-      "path": "modules/tilesets/lpct-roofs.png",
-      "role": "tileset",
-      "sha256": "e1fe1640777cc7c22d3662ef05b33b03c93a40fdf0975531ea7f34b8bcfb8690",
-      "byteLength": 123776
-    },
-    {
-      "path": "modules/tilesets/lpct-street.png",
-      "role": "tileset",
-      "sha256": "4b9548ca908ceb861da362bb9f21e34b3162e60963e057a8fd07d36388c2a22e",
-      "byteLength": 877
-    },
-    {
-      "path": "modules/tilesets/lpct-terrains.png",
-      "role": "tileset",
-      "sha256": "395676d062f6cbfc7c2326bcb1cf5faf508536b2cb160be4ecedd2c77bb3ad91",
-      "byteLength": 62128
-    },
-    {
-      "path": "modules/tilesets/lpct-trees.png",
-      "role": "tileset",
-      "sha256": "c7558d131e8a54294f12c3cff4e927bf320045d69e3d110a84e84c3b703e51b9",
-      "byteLength": 31149
-    },
-    {
-      "path": "modules/tilesets/lpct-victorian.png",
-      "role": "tileset",
-      "sha256": "3dfdfa9ec3de0180eaecd67b331ddffd606f84ecf755788e48490a30962629b0",
-      "byteLength": 93070
-    },
-    {
       "path": "modules/tilesets/lpct-walls.png",
       "role": "tileset",
       "sha256": "fb68fdba04ee7c7e2c15f9c5a3283d6f8001d95a93337585f90d328b9879e076",
       "byteLength": 187164
-    },
-    {
-      "path": "modules/tilesets/lpcu-props.png",
-      "role": "tileset",
-      "sha256": "95eeccc86c0e763012b31fd4cab75d548cd3065d5b6c6ff9fa5e9846a82f7c05",
-      "byteLength": 620
-    },
-    {
-      "path": "modules/tilesets/lpcw-doors.png",
-      "role": "tileset",
-      "sha256": "9d43f4ee5a078c9042277a9057270d297c7d8eb93d11bde8a25caa1ac5e6ae79",
-      "byteLength": 620
-    },
-    {
-      "path": "modules/tilesets/lpcw-windows.png",
-      "role": "tileset",
-      "sha256": "98a86f39ba4aacedf3ff95c1aa8b98f7eed177a7ac954cd1a0770242d7a89522",
-      "byteLength": 7849
     },
     {
       "path": "modules/tilesets/props-authored-colonial.png",
@@ -1523,40 +1301,10 @@
       "byteLength": 8893
     },
     {
-      "path": "modules/tilesets/props-authored-everyday-bright.png",
-      "role": "tileset",
-      "sha256": "be57b103d95fd1e8f4e415f7deb65dddd7eee20e8f4a07911928c1e16dfe843a",
-      "byteLength": 4478
-    },
-    {
-      "path": "modules/tilesets/props-authored-everyday-food.png",
-      "role": "tileset",
-      "sha256": "f9e93c1b131f1e9b5fffa3ce1728b7445b8f97a4fbb660ac97a5f4898e50a3fe",
-      "byteLength": 1115
-    },
-    {
-      "path": "modules/tilesets/props-authored-everyday-garden.png",
-      "role": "tileset",
-      "sha256": "b29692cee899ec2a929365caa7cfb7d62bb97098abb55862c561c93fe9158f25",
-      "byteLength": 3543
-    },
-    {
-      "path": "modules/tilesets/props-authored-everyday-home.png",
-      "role": "tileset",
-      "sha256": "d42718e78ca060b8bb3b9b515c7110c09eeb47d118f1228ae821029b2f260373",
-      "byteLength": 6960
-    },
-    {
       "path": "modules/tilesets/props-authored-lpcu-domestic.png",
       "role": "tileset",
       "sha256": "798b1c91763297a5a96761ff1b0efeeceb3ee1367627d74df4697522294cb049",
       "byteLength": 613
-    },
-    {
-      "path": "modules/tilesets/props-authored-market-stalls.png",
-      "role": "tileset",
-      "sha256": "f9ea4f21a4a4f8ef2f72670bb2de6bbdca0d74f019dc3cb8276fa90b447b8059",
-      "byteLength": 2072
     },
     {
       "path": "modules/tilesets/props-authored-revised-seats-lights.png",
@@ -1593,30 +1341,6 @@
       "role": "tileset",
       "sha256": "48fcc13a97966f3059c852a364b134c5256df4652efb7e5d2eb4c68850366095",
       "byteLength": 5504
-    },
-    {
-      "path": "modules/tilesets/props-cabin-doors.png",
-      "role": "tileset",
-      "sha256": "3f0dd78da9f1cd0eecff62e9b97ab0ed520e4c41fb96bec4d5075cf67efc59cf",
-      "byteLength": 1187
-    },
-    {
-      "path": "modules/tilesets/props-cabin-porch.png",
-      "role": "tileset",
-      "sha256": "a9c41ed52fa26c2a82f4bc991862d6608c67039d5b4ec4e0b30211519635908e",
-      "byteLength": 2511
-    },
-    {
-      "path": "modules/tilesets/props-cabin-windows.png",
-      "role": "tileset",
-      "sha256": "9b86b08bc5d7bc9caa0ae25de1406e3b7aa8ac2beefe096b8ee065b3122d6f85",
-      "byteLength": 2474
-    },
-    {
-      "path": "modules/tilesets/props-cars-clean.png",
-      "role": "tileset",
-      "sha256": "a42f5c5dcd7920e22a6369f3be15957539fdc7fda6fe3e4c4d1c3c4f1570dcc2",
-      "byteLength": 33036
     },
     {
       "path": "modules/tilesets/props-cars.png",
@@ -1721,12 +1445,6 @@
       "byteLength": 1107
     },
     {
-      "path": "modules/tilesets/props-step-doors.png",
-      "role": "tileset",
-      "sha256": "9e5bf8a825760528db19d6f2b6b5be2133a8421ba89bae697db52d53b3489b96",
-      "byteLength": 1364
-    },
-    {
       "path": "modules/tilesets/props-trees.png",
       "role": "tileset",
       "sha256": "bcde18b498188e26dc644a50d3113049d68773029cbf3e0be40459e2ac2bc7c5",
@@ -1737,216 +1455,6 @@
       "role": "tileset",
       "sha256": "99b59b08333cf15ef27343fbd3a4178a58633ec7ddba6fd6b8d7575a7859b54c",
       "byteLength": 5361
-    },
-    {
-      "path": "modules/tilesets/props-wreck-ambulance-burnt.png",
-      "role": "tileset",
-      "sha256": "f3a3f1143d206cf74f2adba14d23392328f2b5a7505a4250510d451aa5e552dd",
-      "byteLength": 9461
-    },
-    {
-      "path": "modules/tilesets/props-wreck-ambulance-rusted.png",
-      "role": "tileset",
-      "sha256": "cd9b263a61114fcf5b460fd8fe6e77efd48de70809c8277bc059e90848483386",
-      "byteLength": 8903
-    },
-    {
-      "path": "modules/tilesets/props-wreck-boxtruck-burnt.png",
-      "role": "tileset",
-      "sha256": "ab6d966dd2129ee8bc299855713eb36705c157af4b1ad420b8a8372babcb7d9e",
-      "byteLength": 8865
-    },
-    {
-      "path": "modules/tilesets/props-wreck-boxtruck-rusted.png",
-      "role": "tileset",
-      "sha256": "d26cdf965361ba361c7ea32e94512e7a7eab2a146b0f33e72dccdada4e040fe4",
-      "byteLength": 8940
-    },
-    {
-      "path": "modules/tilesets/props-wreck-bus-burnt.png",
-      "role": "tileset",
-      "sha256": "e2c0d9c2cba3baf1cf251a1863543560f6a144d99e1a381fd4e8c6b3317d1c9e",
-      "byteLength": 16612
-    },
-    {
-      "path": "modules/tilesets/props-wreck-bus-rusted.png",
-      "role": "tileset",
-      "sha256": "9d09916dc23460b5d32289db44b67180332db23b5ef574eb143b788a67c022ad",
-      "byteLength": 16680
-    },
-    {
-      "path": "modules/tilesets/props-wreck-camper-burnt.png",
-      "role": "tileset",
-      "sha256": "0b594dae4d5b8d10e7acf04741e4876c57a706b6cb7abd723ba2e48aef015317",
-      "byteLength": 9468
-    },
-    {
-      "path": "modules/tilesets/props-wreck-camper-rusted.png",
-      "role": "tileset",
-      "sha256": "b2296d91038d9ff913b210987ed2f22ab41316971f193c53ca7c1efc1c94d5a3",
-      "byteLength": 9477
-    },
-    {
-      "path": "modules/tilesets/props-wreck-cargo-truck-burnt.png",
-      "role": "tileset",
-      "sha256": "2990f79917382134ac69ed5dc1bf7c797530a880050e74b1ffaa75a5c92a73bf",
-      "byteLength": 9464
-    },
-    {
-      "path": "modules/tilesets/props-wreck-cargo-truck-rusted.png",
-      "role": "tileset",
-      "sha256": "b3c96f10fd30fb5d52dccdcea697700b3d23ad6afc7664b462011d4c1d34801f",
-      "byteLength": 9963
-    },
-    {
-      "path": "modules/tilesets/props-wreck-coupe-rusted.png",
-      "role": "tileset",
-      "sha256": "8d203fc7d5f27699a6718b5a18bb1f4c9e3001c30d0e945d5e0d34c58d8f9cc8",
-      "byteLength": 7270
-    },
-    {
-      "path": "modules/tilesets/props-wreck-hatchback-burnt.png",
-      "role": "tileset",
-      "sha256": "cc69b14c757fcc4db11dfb69a6737ef773810a97ab071480548011f2979c638d",
-      "byteLength": 6723
-    },
-    {
-      "path": "modules/tilesets/props-wreck-hatchback-rusted.png",
-      "role": "tileset",
-      "sha256": "7500f3766e1d0169b06f2b39b2644ec1982557081614a8012c495d7fae65eab3",
-      "byteLength": 6741
-    },
-    {
-      "path": "modules/tilesets/props-wreck-jeep-burnt.png",
-      "role": "tileset",
-      "sha256": "1ed7700e09880f9017aaed66f368f6aff0f2e271601d22126e1eb3baf5300588",
-      "byteLength": 4519
-    },
-    {
-      "path": "modules/tilesets/props-wreck-jeep-rusted.png",
-      "role": "tileset",
-      "sha256": "ce11362975e2cc52ec3db0f89e92712002ff85cc84945df6922d579656aadc94",
-      "byteLength": 4516
-    },
-    {
-      "path": "modules/tilesets/props-wreck-limo-rusted.png",
-      "role": "tileset",
-      "sha256": "c5b3f046ca56ec3defb8bf90a1fee23159e64e88580a4e2656d79e67142198af",
-      "byteLength": 12215
-    },
-    {
-      "path": "modules/tilesets/props-wreck-luxury-sedan-rusted.png",
-      "role": "tileset",
-      "sha256": "9ecb58759a5a9da4726475539211752ad9b0e3a9b63f39ec2ee69433fcee224f",
-      "byteLength": 7275
-    },
-    {
-      "path": "modules/tilesets/props-wreck-minivan-burnt.png",
-      "role": "tileset",
-      "sha256": "a2217f58a232501dccefe01ec1b89abee55e8ffc48c3a268f38aa284e9442c65",
-      "byteLength": 7272
-    },
-    {
-      "path": "modules/tilesets/props-wreck-minivan-rusted.png",
-      "role": "tileset",
-      "sha256": "8d1c52bafdc81967eeb99e4bdab03b5e343f7e833347ab5a00e85c4a53a4fc4d",
-      "byteLength": 7272
-    },
-    {
-      "path": "modules/tilesets/props-wreck-muscle-car-rusted.png",
-      "role": "tileset",
-      "sha256": "907598875b7ede74b66a323dc767b7457b9b3ae4ec917d1e2f465fb631b35706",
-      "byteLength": 7256
-    },
-    {
-      "path": "modules/tilesets/props-wreck-pickup-burnt.png",
-      "role": "tileset",
-      "sha256": "4056405ac661d7d6a50cf33b7125c0b2397e6027a2b70d60fd0488241a5a8c83",
-      "byteLength": 7279
-    },
-    {
-      "path": "modules/tilesets/props-wreck-pickup-rusted.png",
-      "role": "tileset",
-      "sha256": "804d893aef6f793ab55c0f66cf3a1b18e1f2051f1660dde0580c0128bf89ea7f",
-      "byteLength": 7258
-    },
-    {
-      "path": "modules/tilesets/props-wreck-police-rusted.png",
-      "role": "tileset",
-      "sha256": "65c76f06fb43b2f568732dabac3ea21e31359a42fad746f8b84c408223e3e821",
-      "byteLength": 7242
-    },
-    {
-      "path": "modules/tilesets/props-wreck-sedan-burnt.png",
-      "role": "tileset",
-      "sha256": "cef38df59c5715704c1ff122a7fafec05224f816fa872c9060e3248bbc0589bd",
-      "byteLength": 7253
-    },
-    {
-      "path": "modules/tilesets/props-wreck-sedan-rusted.png",
-      "role": "tileset",
-      "sha256": "6d46eb8d81479d5be2957d084117fc2e48aa1d5eb70f070cc0b0e9e99a92ac07",
-      "byteLength": 7241
-    },
-    {
-      "path": "modules/tilesets/props-wreck-small-hatch-rusted.png",
-      "role": "tileset",
-      "sha256": "bbd349e968c91e0f5710f4210c2bc8bf4ffc172ecf4e4f7fa4b07415f8626456",
-      "byteLength": 4512
-    },
-    {
-      "path": "modules/tilesets/props-wreck-sports-car-rusted.png",
-      "role": "tileset",
-      "sha256": "ccf6ac07f615d85a60a3ef49dbb154386caa2cc1bd0aeab21218a8ddaf0faf11",
-      "byteLength": 6721
-    },
-    {
-      "path": "modules/tilesets/props-wreck-suv-burnt.png",
-      "role": "tileset",
-      "sha256": "31982d53bd006b00aed37c2d48bcf8393f712821fa9ddea4c6b97f79a19cec1a",
-      "byteLength": 5619
-    },
-    {
-      "path": "modules/tilesets/props-wreck-suv-rusted.png",
-      "role": "tileset",
-      "sha256": "548905a108d4ba6e1ef6d0809e886773d9541227f0d49a72b803f71509f7e6b1",
-      "byteLength": 5618
-    },
-    {
-      "path": "modules/tilesets/props-wreck-taxi-rusted.png",
-      "role": "tileset",
-      "sha256": "df032ddda4a3ce81ce4d67c182fb434ff589303df165067817f0320a2d6121dc",
-      "byteLength": 7271
-    },
-    {
-      "path": "modules/tilesets/props-wreck-van-burnt.png",
-      "role": "tileset",
-      "sha256": "ee405350b926b66197607ffb39f6a126cacc4399f4a010d2d1269e99993c2a98",
-      "byteLength": 6686
-    },
-    {
-      "path": "modules/tilesets/props-wreck-van-rusted.png",
-      "role": "tileset",
-      "sha256": "ae6f5f5ef40ae1af63aa81e7744c219646464d31767b2dbc75149a7cffe01971",
-      "byteLength": 6724
-    },
-    {
-      "path": "modules/tilesets/props-wreck-wagon-burnt.png",
-      "role": "tileset",
-      "sha256": "b9f2d77821164cee367b75ded121b67a2ad99b9214827904e082c07770d0a910",
-      "byteLength": 7275
-    },
-    {
-      "path": "modules/tilesets/props-wreck-wagon-rusted.png",
-      "role": "tileset",
-      "sha256": "a8155004ed8bc9e39418a49a99a492fa153c6c0021088a972de197eb6a386fdf",
-      "byteLength": 7266
-    },
-    {
-      "path": "modules/tilesets/ruined-shops.png",
-      "role": "tileset",
-      "sha256": "a9f20f20d6bdb7c314308e06cd315c3bf7ccd41daa8faf3249508a408a81a85e",
-      "byteLength": 5978
     },
     {
       "path": "modules/tilesets/synthetic.png",
@@ -2007,13 +1515,13 @@
     {
       "path": "artifact-digests.json",
       "role": "metadata",
-      "sha256": "03583259531702f30411c1dd4610a4d41091d73e6989a27d2fe7a2623e354574",
-      "byteLength": 67387
+      "sha256": "b4f86ceed3e369b211546fe050574756162cfa4f44d052de20b73743412d767d",
+      "byteLength": 50460
     },
     {
       "path": "build-inputs.json",
       "role": "input-snapshot",
-      "sha256": "4364b01d53bae22a12d1b6597e4102778e45893f0f9550de40698318706266e3",
+      "sha256": "f218529b7e21d170ebeea4cc844c10ae7c35442143bddd57df86e4dad5e9b17f",
       "byteLength": 15035
     },
     {
@@ -2133,8 +1641,8 @@
     {
       "path": "validation-report.json",
       "role": "validation-report",
-      "sha256": "7669c878a270e432592115f26637c521ca269ac5135251d2c8d102cffb914953",
-      "byteLength": 485951
+      "sha256": "50c1974f815c83e07888e6cece3ade2d9f2b9c89d9693150d667760bcb0fe3ee",
+      "byteLength": 426733
     }
   ],
   "dependencies": [
@@ -2146,10 +1654,7 @@
       "catalogEntryIds": ["lpc-building-fronts"],
       "sourceInputKind": "deterministic-fixture-atlas",
       "sourceInputSha256": ["ac0789fa2bb58aa9a6b5a0af3fbf5f85af6190d5e46bb068ef929ab4a5361760"],
-      "emittedArtifactPaths": [
-        "lobby/tilesets/brick-fronts.png",
-        "modules/tilesets/brick-fronts.png"
-      ],
+      "emittedArtifactPaths": ["lobby/tilesets/brick-fronts.png"],
       "electedLicenseIds": ["CC-BY-SA-4.0"],
       "attributionPaths": ["ATTRIBUTION.md", "credits/lpc-building-fronts/CREDITS.txt"],
       "registeredPackName": "brick-fronts",
@@ -2182,10 +1687,7 @@
       "catalogEntryIds": ["lpc-city-fronts"],
       "sourceInputKind": "deterministic-fixture-atlas",
       "sourceInputSha256": ["a3470e0aba72d0985e19e35f0a3eb2d0a261663c5eb77f727f5d9634b3ae3ac6"],
-      "emittedArtifactPaths": [
-        "lobby/tilesets/city-corners-brown.png",
-        "modules/tilesets/city-corners-brown.png"
-      ],
+      "emittedArtifactPaths": ["lobby/tilesets/city-corners-brown.png"],
       "electedLicenseIds": ["CC-BY-SA-4.0"],
       "attributionPaths": ["ATTRIBUTION.md", "credits/lpc-city-fronts/CREDITS.txt"],
       "registeredPackName": "city-corners-brown",
@@ -2224,10 +1726,7 @@
       "catalogEntryIds": ["lpc-city-fronts"],
       "sourceInputKind": "deterministic-fixture-atlas",
       "sourceInputSha256": ["c6789317d8ad4e249e435a0d48b9b2f6a3aaf6aecce7e3082aee8dbd8ee6ca42"],
-      "emittedArtifactPaths": [
-        "lobby/tilesets/city-corners-cream.png",
-        "modules/tilesets/city-corners-cream.png"
-      ],
+      "emittedArtifactPaths": ["lobby/tilesets/city-corners-cream.png"],
       "electedLicenseIds": ["CC-BY-SA-4.0"],
       "attributionPaths": ["ATTRIBUTION.md", "credits/lpc-city-fronts/CREDITS.txt"],
       "registeredPackName": "city-corners-cream",
@@ -2266,10 +1765,7 @@
       "catalogEntryIds": ["lpc-city-fronts"],
       "sourceInputKind": "deterministic-fixture-atlas",
       "sourceInputSha256": ["21417e950e6790bf2bb37747509edc2d6ed16127f63d024f9a3f3af9606b8466"],
-      "emittedArtifactPaths": [
-        "lobby/tilesets/city-corners-maroon.png",
-        "modules/tilesets/city-corners-maroon.png"
-      ],
+      "emittedArtifactPaths": ["lobby/tilesets/city-corners-maroon.png"],
       "electedLicenseIds": ["CC-BY-SA-4.0"],
       "attributionPaths": ["ATTRIBUTION.md", "credits/lpc-city-fronts/CREDITS.txt"],
       "registeredPackName": "city-corners-maroon",
@@ -2308,10 +1804,7 @@
       "catalogEntryIds": ["lpc-city-fronts"],
       "sourceInputKind": "deterministic-fixture-atlas",
       "sourceInputSha256": ["e29ffa6e921fa5fd0955c7b0974a5b199a2fab25cf5d91e581b2a9ec10fad3c1"],
-      "emittedArtifactPaths": [
-        "lobby/tilesets/city-corners-orange.png",
-        "modules/tilesets/city-corners-orange.png"
-      ],
+      "emittedArtifactPaths": ["lobby/tilesets/city-corners-orange.png"],
       "electedLicenseIds": ["CC-BY-SA-4.0"],
       "attributionPaths": ["ATTRIBUTION.md", "credits/lpc-city-fronts/CREDITS.txt"],
       "registeredPackName": "city-corners-orange",
@@ -2350,10 +1843,7 @@
       "catalogEntryIds": ["lpc-city-fronts"],
       "sourceInputKind": "deterministic-fixture-atlas",
       "sourceInputSha256": ["4d213f9af011db41600cb2fd1a4225f90574f3a1dee2fa9c6c7f8937b3eb914f"],
-      "emittedArtifactPaths": [
-        "lobby/tilesets/city-corners-pale-mortar.png",
-        "modules/tilesets/city-corners-pale-mortar.png"
-      ],
+      "emittedArtifactPaths": ["lobby/tilesets/city-corners-pale-mortar.png"],
       "electedLicenseIds": ["CC-BY-SA-4.0"],
       "attributionPaths": ["ATTRIBUTION.md", "credits/lpc-city-fronts/CREDITS.txt"],
       "registeredPackName": "city-corners-pale-mortar",
@@ -2392,10 +1882,7 @@
       "catalogEntryIds": ["lpc-city-fronts"],
       "sourceInputKind": "deterministic-fixture-atlas",
       "sourceInputSha256": ["56bcf49013ac92adb59f3a44a82a4c7a4c9386bfeb8db1c6fb137536e4263161"],
-      "emittedArtifactPaths": [
-        "lobby/tilesets/city-corners-red.png",
-        "modules/tilesets/city-corners-red.png"
-      ],
+      "emittedArtifactPaths": ["lobby/tilesets/city-corners-red.png"],
       "electedLicenseIds": ["CC-BY-SA-4.0"],
       "attributionPaths": ["ATTRIBUTION.md", "credits/lpc-city-fronts/CREDITS.txt"],
       "registeredPackName": "city-corners-red",
@@ -2434,10 +1921,7 @@
       "catalogEntryIds": ["lpc-city-fronts"],
       "sourceInputKind": "deterministic-fixture-atlas",
       "sourceInputSha256": ["8d6dbaddcfede5d72b0893854a15d6563ab8f76890353d768f08bcd14d63d109"],
-      "emittedArtifactPaths": [
-        "lobby/tilesets/city-corners-rose.png",
-        "modules/tilesets/city-corners-rose.png"
-      ],
+      "emittedArtifactPaths": ["lobby/tilesets/city-corners-rose.png"],
       "electedLicenseIds": ["CC-BY-SA-4.0"],
       "attributionPaths": ["ATTRIBUTION.md", "credits/lpc-city-fronts/CREDITS.txt"],
       "registeredPackName": "city-corners-rose",
@@ -2476,10 +1960,7 @@
       "catalogEntryIds": ["lpc-city-fronts"],
       "sourceInputKind": "deterministic-fixture-atlas",
       "sourceInputSha256": ["25c3118956f338257be91efd077b459c0a5e8900435d5ae530cce3a630c70e5f"],
-      "emittedArtifactPaths": [
-        "lobby/tilesets/city-corners-slate.png",
-        "modules/tilesets/city-corners-slate.png"
-      ],
+      "emittedArtifactPaths": ["lobby/tilesets/city-corners-slate.png"],
       "electedLicenseIds": ["CC-BY-SA-4.0"],
       "attributionPaths": ["ATTRIBUTION.md", "credits/lpc-city-fronts/CREDITS.txt"],
       "registeredPackName": "city-corners-slate",
@@ -2518,10 +1999,7 @@
       "catalogEntryIds": ["lpc-city-fronts"],
       "sourceInputKind": "deterministic-fixture-atlas",
       "sourceInputSha256": ["370826d1931b200af330d484b74b37604680bc55a2a63c7b61457cd44f9303c6"],
-      "emittedArtifactPaths": [
-        "lobby/tilesets/city-corners-soot.png",
-        "modules/tilesets/city-corners-soot.png"
-      ],
+      "emittedArtifactPaths": ["lobby/tilesets/city-corners-soot.png"],
       "electedLicenseIds": ["CC-BY-SA-4.0"],
       "attributionPaths": ["ATTRIBUTION.md", "credits/lpc-city-fronts/CREDITS.txt"],
       "registeredPackName": "city-corners-soot",
@@ -2560,10 +2038,7 @@
       "catalogEntryIds": ["lpc-city-fronts"],
       "sourceInputKind": "deterministic-fixture-atlas",
       "sourceInputSha256": ["f3446623e6306c6296a041a3f7ae2137cc49927447fb69977681292101aeb3f4"],
-      "emittedArtifactPaths": [
-        "lobby/tilesets/city-corners-tan.png",
-        "modules/tilesets/city-corners-tan.png"
-      ],
+      "emittedArtifactPaths": ["lobby/tilesets/city-corners-tan.png"],
       "electedLicenseIds": ["CC-BY-SA-4.0"],
       "attributionPaths": ["ATTRIBUTION.md", "credits/lpc-city-fronts/CREDITS.txt"],
       "registeredPackName": "city-corners-tan",
@@ -2602,10 +2077,7 @@
       "catalogEntryIds": ["lpc-city-fronts"],
       "sourceInputKind": "deterministic-fixture-atlas",
       "sourceInputSha256": ["a022bf3834032708079d6f1225d5a970bea6b13624a8eee41e417169d6902c5f"],
-      "emittedArtifactPaths": [
-        "lobby/tilesets/city-fronts.png",
-        "modules/tilesets/city-fronts.png"
-      ],
+      "emittedArtifactPaths": ["lobby/tilesets/city-fronts.png"],
       "electedLicenseIds": ["CC-BY-SA-4.0"],
       "attributionPaths": ["ATTRIBUTION.md", "credits/lpc-city-fronts/CREDITS.txt"],
       "registeredPackName": "city-fronts",
@@ -2644,10 +2116,7 @@
       "catalogEntryIds": ["lpc-city-streets"],
       "sourceInputKind": "deterministic-fixture-atlas",
       "sourceInputSha256": ["4ab984a2265edccf643c511bcc1e0bd46acabaa3cd77059b116cc8bc1f943d02"],
-      "emittedArtifactPaths": [
-        "lobby/tilesets/city-streets.png",
-        "modules/tilesets/city-streets.png"
-      ],
+      "emittedArtifactPaths": ["lobby/tilesets/city-streets.png"],
       "electedLicenseIds": ["CC-BY-SA-3.0"],
       "attributionPaths": ["ATTRIBUTION.md", "credits/lpc-city-streets/CREDITS.txt"],
       "registeredPackName": "city-streets",
@@ -2677,7 +2146,7 @@
       "catalogEntryIds": ["lpc-modern-streets"],
       "sourceInputKind": "deterministic-fixture-atlas",
       "sourceInputSha256": ["f14f14a3fd66c10cac4d45178ebf325c2355e9a3cf817e8b93978bc7c3ce4e9b"],
-      "emittedArtifactPaths": ["lobby/tilesets/lpc-fence.png", "modules/tilesets/lpc-fence.png"],
+      "emittedArtifactPaths": ["lobby/tilesets/lpc-fence.png"],
       "electedLicenseIds": ["CC0-1.0"],
       "attributionPaths": ["ATTRIBUTION.md"],
       "registeredPackName": "lpc-fence",
@@ -2704,10 +2173,7 @@
       "catalogEntryIds": ["lpc-modern-streets"],
       "sourceInputKind": "deterministic-fixture-atlas",
       "sourceInputSha256": ["8df87be4c4495c32738be59c234eccbf8945a88180275ddd5bcc8102b5d62c4f"],
-      "emittedArtifactPaths": [
-        "lobby/tilesets/lpc-road-markings.png",
-        "modules/tilesets/lpc-road-markings.png"
-      ],
+      "emittedArtifactPaths": ["lobby/tilesets/lpc-road-markings.png"],
       "electedLicenseIds": ["CC0-1.0"],
       "attributionPaths": ["ATTRIBUTION.md"],
       "registeredPackName": "lpc-road-markings",
@@ -2734,10 +2200,7 @@
       "catalogEntryIds": ["lpc-modern-streets"],
       "sourceInputKind": "deterministic-fixture-atlas",
       "sourceInputSha256": ["e6b6ee839fcb6e5fd93d0820886b0898d633d0cb97d7e6609d013c9acbc9ab8b"],
-      "emittedArtifactPaths": [
-        "lobby/tilesets/lpc-sidewalk.png",
-        "modules/tilesets/lpc-sidewalk.png"
-      ],
+      "emittedArtifactPaths": ["lobby/tilesets/lpc-sidewalk.png"],
       "electedLicenseIds": ["CC0-1.0"],
       "attributionPaths": ["ATTRIBUTION.md"],
       "registeredPackName": "lpc-sidewalk",
@@ -2764,10 +2227,7 @@
       "catalogEntryIds": ["lpc-streets-bc16"],
       "sourceInputKind": "deterministic-fixture-atlas",
       "sourceInputSha256": ["4a6d9715894e85afbb969f9876a3d465a64604955caf48f6080a0dd56957b229"],
-      "emittedArtifactPaths": [
-        "lobby/tilesets/lpc-street-light.png",
-        "modules/tilesets/lpc-street-light.png"
-      ],
+      "emittedArtifactPaths": ["lobby/tilesets/lpc-street-light.png"],
       "electedLicenseIds": ["CC-BY-SA-3.0"],
       "attributionPaths": ["ATTRIBUTION.md", "credits/lpc-streets-bc16/SOURCE.txt"],
       "registeredPackName": "lpc-street-light",
@@ -2794,10 +2254,7 @@
       "catalogEntryIds": ["lpc-brick-edging"],
       "sourceInputKind": "deterministic-fixture-atlas",
       "sourceInputSha256": ["0f75070e77cfcddea82256c37de72b1db67d4d13f254267bb03c5d8c92fbf3f9"],
-      "emittedArtifactPaths": [
-        "lobby/tilesets/lpcr-brick-edging.png",
-        "modules/tilesets/lpcr-brick-edging.png"
-      ],
+      "emittedArtifactPaths": ["lobby/tilesets/lpcr-brick-edging.png"],
       "electedLicenseIds": ["OGA-BY-3.0"],
       "attributionPaths": ["ATTRIBUTION.md", "credits/lpc-brick-edging/SOURCE.txt"],
       "registeredPackName": "lpcr-brick-edging",
@@ -2826,10 +2283,7 @@
       "catalogEntryIds": ["lpc-revised-exterior-tilesets", "lpc-revised-upstream"],
       "sourceInputKind": "deterministic-fixture-atlas",
       "sourceInputSha256": ["26cc878d91e29b0811d320842aaff40c192bde8bf3a17d5c829e5f56ca46fb9b"],
-      "emittedArtifactPaths": [
-        "lobby/tilesets/lpcr-buildings.png",
-        "modules/tilesets/lpcr-buildings.png"
-      ],
+      "emittedArtifactPaths": ["lobby/tilesets/lpcr-buildings.png"],
       "electedLicenseIds": ["OGA-BY-3.0"],
       "attributionPaths": ["ATTRIBUTION.md", "credits/lpc-revised-upstream/Credits.txt"],
       "registeredPackName": "lpcr-buildings",
@@ -2914,10 +2368,7 @@
       ],
       "sourceInputKind": "deterministic-fixture-atlas",
       "sourceInputSha256": ["89c328f33c1f67f4d24f58eb932622786b88d2ef71d66366d3e916fc539d2b9d"],
-      "emittedArtifactPaths": [
-        "lobby/tilesets/lpcr-mansard-composed.png",
-        "modules/tilesets/lpcr-mansard-composed.png"
-      ],
+      "emittedArtifactPaths": ["lobby/tilesets/lpcr-mansard-composed.png"],
       "electedLicenseIds": ["CC-BY-SA-3.0", "CC-BY-SA-4.0", "OGA-BY-3.0"],
       "attributionPaths": [
         "ATTRIBUTION.md",
@@ -3678,10 +3129,7 @@
       "catalogEntryIds": ["lpcr-paneled-house"],
       "sourceInputKind": "deterministic-fixture-atlas",
       "sourceInputSha256": ["2d250e484754cd04d3ac6882325fa676add95ea2a5104904180913e8cc64f7df"],
-      "emittedArtifactPaths": [
-        "lobby/tilesets/lpcr-paneled-house.png",
-        "modules/tilesets/lpcr-paneled-house.png"
-      ],
+      "emittedArtifactPaths": ["lobby/tilesets/lpcr-paneled-house.png"],
       "electedLicenseIds": ["OGA-BY-3.0"],
       "attributionPaths": [
         "ATTRIBUTION.md",
@@ -3713,10 +3161,7 @@
       "catalogEntryIds": ["lpcr-roofing"],
       "sourceInputKind": "deterministic-fixture-atlas",
       "sourceInputSha256": ["4ebe5dddfacec264824562794861704c367b90d2b458a158d3e9ccfcaa09973b"],
-      "emittedArtifactPaths": [
-        "lobby/tilesets/lpcr-roofing-flat.png",
-        "modules/tilesets/lpcr-roofing-flat.png"
-      ],
+      "emittedArtifactPaths": ["lobby/tilesets/lpcr-roofing-flat.png"],
       "electedLicenseIds": ["OGA-BY-3.0"],
       "attributionPaths": ["ATTRIBUTION.md", "credits/lpcr-roofing/CREDITS-lpcr-roofing.txt"],
       "registeredPackName": "lpcr-roofing-flat",
@@ -3743,10 +3188,7 @@
       "catalogEntryIds": ["lpcr-roofing"],
       "sourceInputKind": "deterministic-fixture-atlas",
       "sourceInputSha256": ["672e27ae59a3a8b95a681ccb7b0251084df150ffec921a24a0adb0840edc29ef"],
-      "emittedArtifactPaths": [
-        "lobby/tilesets/lpcr-roofing-gable.png",
-        "modules/tilesets/lpcr-roofing-gable.png"
-      ],
+      "emittedArtifactPaths": ["lobby/tilesets/lpcr-roofing-gable.png"],
       "electedLicenseIds": ["OGA-BY-3.0"],
       "attributionPaths": ["ATTRIBUTION.md", "credits/lpcr-roofing/CREDITS-lpcr-roofing.txt"],
       "registeredPackName": "lpcr-roofing-gable",
@@ -3773,10 +3215,7 @@
       "catalogEntryIds": ["lpcr-roofing"],
       "sourceInputKind": "deterministic-fixture-atlas",
       "sourceInputSha256": ["dc1dc2de22cae7a0a1242be3bcf4bb4bfa7b5d11131993617169a22724ae27b5"],
-      "emittedArtifactPaths": [
-        "lobby/tilesets/lpcr-roofing-trim.png",
-        "modules/tilesets/lpcr-roofing-trim.png"
-      ],
+      "emittedArtifactPaths": ["lobby/tilesets/lpcr-roofing-trim.png"],
       "electedLicenseIds": ["OGA-BY-3.0"],
       "attributionPaths": ["ATTRIBUTION.md", "credits/lpcr-roofing/CREDITS-lpcr-roofing.txt"],
       "registeredPackName": "lpcr-roofing-trim",
@@ -3803,10 +3242,7 @@
       "catalogEntryIds": ["lpc-revised-exterior-tilesets", "lpc-revised-upstream"],
       "sourceInputKind": "deterministic-fixture-atlas",
       "sourceInputSha256": ["c1785f81d089641c664f3d9a2fe9277534f6a5db37b1108e1d550b22ed6b5f7f"],
-      "emittedArtifactPaths": [
-        "lobby/tilesets/lpcr-terrain.png",
-        "modules/tilesets/lpcr-terrain.png"
-      ],
+      "emittedArtifactPaths": ["lobby/tilesets/lpcr-terrain.png"],
       "electedLicenseIds": ["OGA-BY-3.0"],
       "attributionPaths": ["ATTRIBUTION.md", "credits/lpc-revised-upstream/Credits.txt"],
       "registeredPackName": "lpcr-terrain",
@@ -3908,10 +3344,7 @@
       "catalogEntryIds": ["lpc-containers"],
       "sourceInputKind": "deterministic-fixture-atlas",
       "sourceInputSha256": ["4b841214168b9b4e25936ff91f03ac0c405561f943c05a3f2ebd66dc5fb793ad"],
-      "emittedArtifactPaths": [
-        "lobby/tilesets/lpct-containers.png",
-        "modules/tilesets/lpct-containers.png"
-      ],
+      "emittedArtifactPaths": ["lobby/tilesets/lpct-containers.png"],
       "electedLicenseIds": ["CC-BY-SA-4.0"],
       "attributionPaths": [
         "ATTRIBUTION.md",
@@ -4023,10 +3456,7 @@
       "catalogEntryIds": ["lpc-desert-ruins"],
       "sourceInputKind": "deterministic-fixture-atlas",
       "sourceInputSha256": ["8fe81aa394763018ce255130c0414139bd081734db448030412fd54518472f48"],
-      "emittedArtifactPaths": [
-        "lobby/tilesets/lpct-desert-ruins.png",
-        "modules/tilesets/lpct-desert-ruins.png"
-      ],
+      "emittedArtifactPaths": ["lobby/tilesets/lpct-desert-ruins.png"],
       "electedLicenseIds": ["OGA-BY-3.0"],
       "attributionPaths": [
         "ATTRIBUTION.md",
@@ -4058,10 +3488,7 @@
       "catalogEntryIds": ["lpc-medieval-village-decorations"],
       "sourceInputKind": "deterministic-fixture-atlas",
       "sourceInputSha256": ["5a573d9810fd5d55d15687c17390aaab12667acc8b4eae404c5e9ad47ccaf940"],
-      "emittedArtifactPaths": [
-        "lobby/tilesets/lpct-fence-med.png",
-        "modules/tilesets/lpct-fence-med.png"
-      ],
+      "emittedArtifactPaths": ["lobby/tilesets/lpct-fence-med.png"],
       "electedLicenseIds": ["CC-BY-SA-4.0"],
       "attributionPaths": [
         "ATTRIBUTION.md",
@@ -4174,10 +3601,7 @@
       "catalogEntryIds": ["lpc-mountains"],
       "sourceInputKind": "deterministic-fixture-atlas",
       "sourceInputSha256": ["60b60bca43ee5bd8714723681a7b0d727ac78b75bf272bfeff11227961e1ba92"],
-      "emittedArtifactPaths": [
-        "lobby/tilesets/lpct-mountains.png",
-        "modules/tilesets/lpct-mountains.png"
-      ],
+      "emittedArtifactPaths": ["lobby/tilesets/lpct-mountains.png"],
       "electedLicenseIds": ["CC-BY-SA-4.0"],
       "attributionPaths": ["ATTRIBUTION.md", "credits/lpc-mountains/tiled/CREDITS-mountains.txt"],
       "registeredPackName": "lpct-mountains",
@@ -4225,7 +3649,7 @@
       "catalogEntryIds": ["lpc-roofs"],
       "sourceInputKind": "deterministic-fixture-atlas",
       "sourceInputSha256": ["8f0f942c144f62af886529a7c1a4a440cda4cdb5ece02c34866fb105772309a1"],
-      "emittedArtifactPaths": ["lobby/tilesets/lpct-roofs.png", "modules/tilesets/lpct-roofs.png"],
+      "emittedArtifactPaths": ["lobby/tilesets/lpct-roofs.png"],
       "electedLicenseIds": ["CC-BY-SA-3.0"],
       "attributionPaths": ["ATTRIBUTION.md", "credits/lpc-roofs/lpc-roofs-v2/CREDITS-roofs.txt"],
       "registeredPackName": "lpct-roofs",
@@ -4262,10 +3686,7 @@
       "catalogEntryIds": ["lpc-streets-bc16"],
       "sourceInputKind": "deterministic-fixture-atlas",
       "sourceInputSha256": ["c10135de0c1e2a6cebbbb2fbb3da812fac7a1bc9bb2017772ede56ddef49a9fc"],
-      "emittedArtifactPaths": [
-        "lobby/tilesets/lpct-street.png",
-        "modules/tilesets/lpct-street.png"
-      ],
+      "emittedArtifactPaths": ["lobby/tilesets/lpct-street.png"],
       "electedLicenseIds": ["CC-BY-SA-3.0"],
       "attributionPaths": ["ATTRIBUTION.md", "credits/lpc-streets-bc16/SOURCE.txt"],
       "registeredPackName": "lpct-street",
@@ -4292,10 +3713,7 @@
       "catalogEntryIds": ["lpc-terrains"],
       "sourceInputKind": "deterministic-fixture-atlas",
       "sourceInputSha256": ["99a63af931d9ee6004ef44272b84e5d42c5caf08d85084f3df3db06f59207866"],
-      "emittedArtifactPaths": [
-        "lobby/tilesets/lpct-terrains.png",
-        "modules/tilesets/lpct-terrains.png"
-      ],
+      "emittedArtifactPaths": ["lobby/tilesets/lpct-terrains.png"],
       "electedLicenseIds": ["CC-BY-SA-4.0"],
       "attributionPaths": [
         "ATTRIBUTION.md",
@@ -4343,7 +3761,7 @@
       "catalogEntryIds": ["lpc-trees"],
       "sourceInputKind": "deterministic-fixture-atlas",
       "sourceInputSha256": ["994747c329d9d2c32883c2b195a3d05e7a1b6e96acc38182a11466cbfff18c7c"],
-      "emittedArtifactPaths": ["lobby/tilesets/lpct-trees.png", "modules/tilesets/lpct-trees.png"],
+      "emittedArtifactPaths": ["lobby/tilesets/lpct-trees.png"],
       "electedLicenseIds": ["CC-BY-SA-3.0"],
       "attributionPaths": ["ATTRIBUTION.md", "credits/lpc-trees/lpc-trees/CREDITS-trees.txt"],
       "registeredPackName": "lpct-trees",
@@ -4396,10 +3814,7 @@
       "catalogEntryIds": ["lpc-victorian-buildings"],
       "sourceInputKind": "deterministic-fixture-atlas",
       "sourceInputSha256": ["e4893c35e1fb84eebae2c996659c84b7943072cefa2a86bbb3ad688f1cc1b662"],
-      "emittedArtifactPaths": [
-        "lobby/tilesets/lpct-victorian.png",
-        "modules/tilesets/lpct-victorian.png"
-      ],
+      "emittedArtifactPaths": ["lobby/tilesets/lpct-victorian.png"],
       "electedLicenseIds": ["CC-BY-SA-4.0"],
       "attributionPaths": [
         "ATTRIBUTION.md",
@@ -4511,7 +3926,7 @@
       ],
       "sourceInputKind": "deterministic-fixture-atlas",
       "sourceInputSha256": ["e64099f5640b467941c2a86615966e8747000e733586dbc414e555572ab0383d"],
-      "emittedArtifactPaths": ["lobby/tilesets/lpcu-props.png", "modules/tilesets/lpcu-props.png"],
+      "emittedArtifactPaths": ["lobby/tilesets/lpcu-props.png"],
       "electedLicenseIds": ["CC-BY-SA-3.0", "CC-BY-SA-4.0", "OGA-BY-3.0"],
       "attributionPaths": [
         "ATTRIBUTION.md",
@@ -5295,7 +4710,7 @@
       ],
       "sourceInputKind": "deterministic-fixture-atlas",
       "sourceInputSha256": ["83593c1d8d41aab5256dec0ef92a4529fe2ac6f2283af429db9a4772006b2cf4"],
-      "emittedArtifactPaths": ["lobby/tilesets/lpcw-doors.png", "modules/tilesets/lpcw-doors.png"],
+      "emittedArtifactPaths": ["lobby/tilesets/lpcw-doors.png"],
       "electedLicenseIds": ["CC-BY-SA-3.0", "CC-BY-SA-4.0", "OGA-BY-3.0"],
       "attributionPaths": [
         "ATTRIBUTION.md",
@@ -6056,10 +5471,7 @@
       "catalogEntryIds": ["lpc-windows-doors"],
       "sourceInputKind": "deterministic-fixture-atlas",
       "sourceInputSha256": ["c54cc5a34ebd879fea4ac3951a1ce7b0faf3e503f89374d4bec7d6ea02f2a44f"],
-      "emittedArtifactPaths": [
-        "lobby/tilesets/lpcw-windows.png",
-        "modules/tilesets/lpcw-windows.png"
-      ],
+      "emittedArtifactPaths": ["lobby/tilesets/lpcw-windows.png"],
       "electedLicenseIds": ["CC-BY-SA-3.0"],
       "attributionPaths": [
         "ATTRIBUTION.md",
@@ -11640,10 +11052,7 @@
       ],
       "sourceInputKind": "deterministic-fixture-atlas",
       "sourceInputSha256": ["85fc546915771f85f7ff669a2523b5fbf383a7f66e2dbb75c314514b2a310eec"],
-      "emittedArtifactPaths": [
-        "lobby/tilesets/props-authored-everyday-bright.png",
-        "modules/tilesets/props-authored-everyday-bright.png"
-      ],
+      "emittedArtifactPaths": ["lobby/tilesets/props-authored-everyday-bright.png"],
       "electedLicenseIds": ["CC-BY-SA-3.0", "CC-BY-SA-4.0", "OGA-BY-3.0"],
       "attributionPaths": [
         "ATTRIBUTION.md",
@@ -12427,10 +11836,7 @@
       ],
       "sourceInputKind": "deterministic-fixture-atlas",
       "sourceInputSha256": ["3a1e16dcdf031601dbb273f6d08d4a7a5092cb4ef358ac403b946fa7ea60215a"],
-      "emittedArtifactPaths": [
-        "lobby/tilesets/props-authored-everyday-food.png",
-        "modules/tilesets/props-authored-everyday-food.png"
-      ],
+      "emittedArtifactPaths": ["lobby/tilesets/props-authored-everyday-food.png"],
       "electedLicenseIds": ["CC-BY-SA-3.0", "CC-BY-SA-4.0", "OGA-BY-3.0"],
       "attributionPaths": [
         "ATTRIBUTION.md",
@@ -13214,10 +12620,7 @@
       ],
       "sourceInputKind": "deterministic-fixture-atlas",
       "sourceInputSha256": ["7e2775b02fdd0180ff0388747f79945e1196a529f52b6c1f49e76c7b38502361"],
-      "emittedArtifactPaths": [
-        "lobby/tilesets/props-authored-everyday-garden.png",
-        "modules/tilesets/props-authored-everyday-garden.png"
-      ],
+      "emittedArtifactPaths": ["lobby/tilesets/props-authored-everyday-garden.png"],
       "electedLicenseIds": ["CC-BY-SA-3.0", "CC-BY-SA-4.0", "OGA-BY-3.0"],
       "attributionPaths": [
         "ATTRIBUTION.md",
@@ -14001,10 +13404,7 @@
       ],
       "sourceInputKind": "deterministic-fixture-atlas",
       "sourceInputSha256": ["156219bb0ee77d0b8326013b316388cabe39c68aaa695f1cc40d0b25b837b20a"],
-      "emittedArtifactPaths": [
-        "lobby/tilesets/props-authored-everyday-home.png",
-        "modules/tilesets/props-authored-everyday-home.png"
-      ],
+      "emittedArtifactPaths": ["lobby/tilesets/props-authored-everyday-home.png"],
       "electedLicenseIds": ["CC-BY-SA-3.0", "CC-BY-SA-4.0", "OGA-BY-3.0"],
       "attributionPaths": [
         "ATTRIBUTION.md",
@@ -15575,10 +14975,7 @@
       ],
       "sourceInputKind": "deterministic-fixture-atlas",
       "sourceInputSha256": ["8e5dbe1af83aeb17c97063628f116472b148bf07b6841e48b3f4f8f3e5e687e4"],
-      "emittedArtifactPaths": [
-        "lobby/tilesets/props-authored-market-stalls.png",
-        "modules/tilesets/props-authored-market-stalls.png"
-      ],
+      "emittedArtifactPaths": ["lobby/tilesets/props-authored-market-stalls.png"],
       "electedLicenseIds": ["CC-BY-SA-3.0", "CC-BY-SA-4.0", "OGA-BY-3.0"],
       "attributionPaths": [
         "ATTRIBUTION.md",
@@ -21084,10 +20481,7 @@
       ],
       "sourceInputKind": "deterministic-fixture-atlas",
       "sourceInputSha256": ["ec3c0e56e05cc14c184b28ecdbb85497fae739915693819c593b7da7f268d480"],
-      "emittedArtifactPaths": [
-        "lobby/tilesets/props-cabin-doors.png",
-        "modules/tilesets/props-cabin-doors.png"
-      ],
+      "emittedArtifactPaths": ["lobby/tilesets/props-cabin-doors.png"],
       "electedLicenseIds": ["CC-BY-SA-3.0", "CC-BY-SA-4.0", "OGA-BY-3.0"],
       "attributionPaths": [
         "ATTRIBUTION.md",
@@ -21848,10 +21242,7 @@
       "catalogEntryIds": ["lpc-medieval-village-decorations"],
       "sourceInputKind": "deterministic-fixture-atlas",
       "sourceInputSha256": ["649fa96ebe063a66c40599c8e8e74d6fee4df05cf3033b38ca6a255c277f8cab"],
-      "emittedArtifactPaths": [
-        "lobby/tilesets/props-cabin-porch.png",
-        "modules/tilesets/props-cabin-porch.png"
-      ],
+      "emittedArtifactPaths": ["lobby/tilesets/props-cabin-porch.png"],
       "electedLicenseIds": ["CC-BY-SA-4.0"],
       "attributionPaths": [
         "ATTRIBUTION.md",
@@ -21933,10 +21324,7 @@
       ],
       "sourceInputKind": "deterministic-fixture-atlas",
       "sourceInputSha256": ["2c64258aa41b85724ad39bde6f3d48b4b2ddd03889f57e15e1454ed1574b70c6"],
-      "emittedArtifactPaths": [
-        "lobby/tilesets/props-cabin-windows.png",
-        "modules/tilesets/props-cabin-windows.png"
-      ],
+      "emittedArtifactPaths": ["lobby/tilesets/props-cabin-windows.png"],
       "electedLicenseIds": ["CC-BY-SA-3.0", "CC-BY-SA-4.0", "OGA-BY-3.0"],
       "attributionPaths": [
         "ATTRIBUTION.md",
@@ -22724,10 +22112,7 @@
       "catalogEntryIds": ["minzinn-vehicles"],
       "sourceInputKind": "deterministic-fixture-atlas",
       "sourceInputSha256": ["fe82c452e84919704da4ac6f8253926b1a9aa1e5b998024ab604754beac5ab08"],
-      "emittedArtifactPaths": [
-        "lobby/tilesets/props-cars-clean.png",
-        "modules/tilesets/props-cars-clean.png"
-      ],
+      "emittedArtifactPaths": ["lobby/tilesets/props-cars-clean.png"],
       "electedLicenseIds": ["CC-BY-4.0"],
       "attributionPaths": ["ATTRIBUTION.md", "credits/minzinn-vehicles/CREDITS.txt"],
       "registeredPackName": "props-cars-clean",
@@ -35369,10 +34754,7 @@
       ],
       "sourceInputKind": "deterministic-fixture-atlas",
       "sourceInputSha256": ["df51e84e342d237fec4b35c37ba9bfcd658791dae64958970eb6a06be35c1fc8"],
-      "emittedArtifactPaths": [
-        "lobby/tilesets/props-step-doors.png",
-        "modules/tilesets/props-step-doors.png"
-      ],
+      "emittedArtifactPaths": ["lobby/tilesets/props-step-doors.png"],
       "electedLicenseIds": ["CC-BY-SA-3.0", "CC-BY-SA-4.0", "OGA-BY-3.0"],
       "attributionPaths": [
         "ATTRIBUTION.md",
@@ -37707,10 +37089,7 @@
       "catalogEntryIds": ["minzinn-vehicles"],
       "sourceInputKind": "deterministic-fixture-atlas",
       "sourceInputSha256": ["bd9cd8ae981b0d32a76b8906db2caf533901d0daa8aaa477260b989327ba1d86"],
-      "emittedArtifactPaths": [
-        "lobby/tilesets/props-wreck-ambulance-burnt.png",
-        "modules/tilesets/props-wreck-ambulance-burnt.png"
-      ],
+      "emittedArtifactPaths": ["lobby/tilesets/props-wreck-ambulance-burnt.png"],
       "electedLicenseIds": ["CC-BY-4.0"],
       "attributionPaths": ["ATTRIBUTION.md", "credits/minzinn-vehicles/CREDITS.txt"],
       "registeredPackName": "props-wreck-ambulance-burnt",
@@ -37737,10 +37116,7 @@
       "catalogEntryIds": ["minzinn-vehicles"],
       "sourceInputKind": "deterministic-fixture-atlas",
       "sourceInputSha256": ["477e34dd4a527026fec012ed50a9a9b8250c579114e54cb06f8c6cc093ab2850"],
-      "emittedArtifactPaths": [
-        "lobby/tilesets/props-wreck-ambulance-rusted.png",
-        "modules/tilesets/props-wreck-ambulance-rusted.png"
-      ],
+      "emittedArtifactPaths": ["lobby/tilesets/props-wreck-ambulance-rusted.png"],
       "electedLicenseIds": ["CC-BY-4.0"],
       "attributionPaths": ["ATTRIBUTION.md", "credits/minzinn-vehicles/CREDITS.txt"],
       "registeredPackName": "props-wreck-ambulance-rusted",
@@ -37767,10 +37143,7 @@
       "catalogEntryIds": ["minzinn-vehicles"],
       "sourceInputKind": "deterministic-fixture-atlas",
       "sourceInputSha256": ["c58a91f2a99a87cd805b20c33453f667b7f9f51f566a2357da671c89e58bc18e"],
-      "emittedArtifactPaths": [
-        "lobby/tilesets/props-wreck-boxtruck-burnt.png",
-        "modules/tilesets/props-wreck-boxtruck-burnt.png"
-      ],
+      "emittedArtifactPaths": ["lobby/tilesets/props-wreck-boxtruck-burnt.png"],
       "electedLicenseIds": ["CC-BY-4.0"],
       "attributionPaths": ["ATTRIBUTION.md", "credits/minzinn-vehicles/CREDITS.txt"],
       "registeredPackName": "props-wreck-boxtruck-burnt",
@@ -37797,10 +37170,7 @@
       "catalogEntryIds": ["minzinn-vehicles"],
       "sourceInputKind": "deterministic-fixture-atlas",
       "sourceInputSha256": ["89aacb0053ffcf43cf6b5d609e254bb36d4d91c178f620d7ff866bd840805a6f"],
-      "emittedArtifactPaths": [
-        "lobby/tilesets/props-wreck-boxtruck-rusted.png",
-        "modules/tilesets/props-wreck-boxtruck-rusted.png"
-      ],
+      "emittedArtifactPaths": ["lobby/tilesets/props-wreck-boxtruck-rusted.png"],
       "electedLicenseIds": ["CC-BY-4.0"],
       "attributionPaths": ["ATTRIBUTION.md", "credits/minzinn-vehicles/CREDITS.txt"],
       "registeredPackName": "props-wreck-boxtruck-rusted",
@@ -37827,10 +37197,7 @@
       "catalogEntryIds": ["minzinn-vehicles"],
       "sourceInputKind": "deterministic-fixture-atlas",
       "sourceInputSha256": ["0eefff69354cc5ef6300ca4ac342011d697bb9756424c5607eff0687719c13d4"],
-      "emittedArtifactPaths": [
-        "lobby/tilesets/props-wreck-bus-burnt.png",
-        "modules/tilesets/props-wreck-bus-burnt.png"
-      ],
+      "emittedArtifactPaths": ["lobby/tilesets/props-wreck-bus-burnt.png"],
       "electedLicenseIds": ["CC-BY-4.0"],
       "attributionPaths": ["ATTRIBUTION.md", "credits/minzinn-vehicles/CREDITS.txt"],
       "registeredPackName": "props-wreck-bus-burnt",
@@ -37857,10 +37224,7 @@
       "catalogEntryIds": ["minzinn-vehicles"],
       "sourceInputKind": "deterministic-fixture-atlas",
       "sourceInputSha256": ["1ef022523d7f684e73f558f3ee134e0c1f752baad826fb6de9fe0dc67d062110"],
-      "emittedArtifactPaths": [
-        "lobby/tilesets/props-wreck-bus-rusted.png",
-        "modules/tilesets/props-wreck-bus-rusted.png"
-      ],
+      "emittedArtifactPaths": ["lobby/tilesets/props-wreck-bus-rusted.png"],
       "electedLicenseIds": ["CC-BY-4.0"],
       "attributionPaths": ["ATTRIBUTION.md", "credits/minzinn-vehicles/CREDITS.txt"],
       "registeredPackName": "props-wreck-bus-rusted",
@@ -37887,10 +37251,7 @@
       "catalogEntryIds": ["minzinn-vehicles"],
       "sourceInputKind": "deterministic-fixture-atlas",
       "sourceInputSha256": ["72c44282a4215811f401da729793c023ba691de853a44a13b4e03892af7bdf36"],
-      "emittedArtifactPaths": [
-        "lobby/tilesets/props-wreck-camper-burnt.png",
-        "modules/tilesets/props-wreck-camper-burnt.png"
-      ],
+      "emittedArtifactPaths": ["lobby/tilesets/props-wreck-camper-burnt.png"],
       "electedLicenseIds": ["CC-BY-4.0"],
       "attributionPaths": ["ATTRIBUTION.md", "credits/minzinn-vehicles/CREDITS.txt"],
       "registeredPackName": "props-wreck-camper-burnt",
@@ -37917,10 +37278,7 @@
       "catalogEntryIds": ["minzinn-vehicles"],
       "sourceInputKind": "deterministic-fixture-atlas",
       "sourceInputSha256": ["3776ee73db0179bc89024254fd2b573e839dd5c739fd61b516e1b0e52e51eff7"],
-      "emittedArtifactPaths": [
-        "lobby/tilesets/props-wreck-camper-rusted.png",
-        "modules/tilesets/props-wreck-camper-rusted.png"
-      ],
+      "emittedArtifactPaths": ["lobby/tilesets/props-wreck-camper-rusted.png"],
       "electedLicenseIds": ["CC-BY-4.0"],
       "attributionPaths": ["ATTRIBUTION.md", "credits/minzinn-vehicles/CREDITS.txt"],
       "registeredPackName": "props-wreck-camper-rusted",
@@ -37947,10 +37305,7 @@
       "catalogEntryIds": ["minzinn-vehicles"],
       "sourceInputKind": "deterministic-fixture-atlas",
       "sourceInputSha256": ["f6fec7eeebcba6d208eccd57d174b87eb0b7c036a445cc6b78357ca1626af409"],
-      "emittedArtifactPaths": [
-        "lobby/tilesets/props-wreck-cargo-truck-burnt.png",
-        "modules/tilesets/props-wreck-cargo-truck-burnt.png"
-      ],
+      "emittedArtifactPaths": ["lobby/tilesets/props-wreck-cargo-truck-burnt.png"],
       "electedLicenseIds": ["CC-BY-4.0"],
       "attributionPaths": ["ATTRIBUTION.md", "credits/minzinn-vehicles/CREDITS.txt"],
       "registeredPackName": "props-wreck-cargo-truck-burnt",
@@ -37977,10 +37332,7 @@
       "catalogEntryIds": ["minzinn-vehicles"],
       "sourceInputKind": "deterministic-fixture-atlas",
       "sourceInputSha256": ["76c08c73ae56523375eb3aff9e270854f3384f7c9edc6adbb5cefe52d730f4b5"],
-      "emittedArtifactPaths": [
-        "lobby/tilesets/props-wreck-cargo-truck-rusted.png",
-        "modules/tilesets/props-wreck-cargo-truck-rusted.png"
-      ],
+      "emittedArtifactPaths": ["lobby/tilesets/props-wreck-cargo-truck-rusted.png"],
       "electedLicenseIds": ["CC-BY-4.0"],
       "attributionPaths": ["ATTRIBUTION.md", "credits/minzinn-vehicles/CREDITS.txt"],
       "registeredPackName": "props-wreck-cargo-truck-rusted",
@@ -38007,10 +37359,7 @@
       "catalogEntryIds": ["minzinn-vehicles"],
       "sourceInputKind": "deterministic-fixture-atlas",
       "sourceInputSha256": ["5188293f36825b56e8121bb64bc04116ce16f34f8652da1bbdf831231662f32e"],
-      "emittedArtifactPaths": [
-        "lobby/tilesets/props-wreck-coupe-rusted.png",
-        "modules/tilesets/props-wreck-coupe-rusted.png"
-      ],
+      "emittedArtifactPaths": ["lobby/tilesets/props-wreck-coupe-rusted.png"],
       "electedLicenseIds": ["CC-BY-4.0"],
       "attributionPaths": ["ATTRIBUTION.md", "credits/minzinn-vehicles/CREDITS.txt"],
       "registeredPackName": "props-wreck-coupe-rusted",
@@ -38037,10 +37386,7 @@
       "catalogEntryIds": ["minzinn-vehicles"],
       "sourceInputKind": "deterministic-fixture-atlas",
       "sourceInputSha256": ["ed8266952167192120fc0a793dbcabedc2fe809ac03fc99e2d5e01445668b1ed"],
-      "emittedArtifactPaths": [
-        "lobby/tilesets/props-wreck-hatchback-burnt.png",
-        "modules/tilesets/props-wreck-hatchback-burnt.png"
-      ],
+      "emittedArtifactPaths": ["lobby/tilesets/props-wreck-hatchback-burnt.png"],
       "electedLicenseIds": ["CC-BY-4.0"],
       "attributionPaths": ["ATTRIBUTION.md", "credits/minzinn-vehicles/CREDITS.txt"],
       "registeredPackName": "props-wreck-hatchback-burnt",
@@ -38067,10 +37413,7 @@
       "catalogEntryIds": ["minzinn-vehicles"],
       "sourceInputKind": "deterministic-fixture-atlas",
       "sourceInputSha256": ["75c77c0d6fff1f167e6d4f11a16b596f8edeec6e163748dc99d773ec0d8b81b4"],
-      "emittedArtifactPaths": [
-        "lobby/tilesets/props-wreck-hatchback-rusted.png",
-        "modules/tilesets/props-wreck-hatchback-rusted.png"
-      ],
+      "emittedArtifactPaths": ["lobby/tilesets/props-wreck-hatchback-rusted.png"],
       "electedLicenseIds": ["CC-BY-4.0"],
       "attributionPaths": ["ATTRIBUTION.md", "credits/minzinn-vehicles/CREDITS.txt"],
       "registeredPackName": "props-wreck-hatchback-rusted",
@@ -38097,10 +37440,7 @@
       "catalogEntryIds": ["minzinn-vehicles"],
       "sourceInputKind": "deterministic-fixture-atlas",
       "sourceInputSha256": ["074a3f4060d3c8618f32a82b87e348cb4263bdda485f3096b1a01f8286c6ac11"],
-      "emittedArtifactPaths": [
-        "lobby/tilesets/props-wreck-jeep-burnt.png",
-        "modules/tilesets/props-wreck-jeep-burnt.png"
-      ],
+      "emittedArtifactPaths": ["lobby/tilesets/props-wreck-jeep-burnt.png"],
       "electedLicenseIds": ["CC-BY-4.0"],
       "attributionPaths": ["ATTRIBUTION.md", "credits/minzinn-vehicles/CREDITS.txt"],
       "registeredPackName": "props-wreck-jeep-burnt",
@@ -38127,10 +37467,7 @@
       "catalogEntryIds": ["minzinn-vehicles"],
       "sourceInputKind": "deterministic-fixture-atlas",
       "sourceInputSha256": ["03581efcbfe2e3b92c6872de247beedd4110967dfdd2958d5aed0b3c0cf8eb49"],
-      "emittedArtifactPaths": [
-        "lobby/tilesets/props-wreck-jeep-rusted.png",
-        "modules/tilesets/props-wreck-jeep-rusted.png"
-      ],
+      "emittedArtifactPaths": ["lobby/tilesets/props-wreck-jeep-rusted.png"],
       "electedLicenseIds": ["CC-BY-4.0"],
       "attributionPaths": ["ATTRIBUTION.md", "credits/minzinn-vehicles/CREDITS.txt"],
       "registeredPackName": "props-wreck-jeep-rusted",
@@ -38157,10 +37494,7 @@
       "catalogEntryIds": ["minzinn-vehicles"],
       "sourceInputKind": "deterministic-fixture-atlas",
       "sourceInputSha256": ["88ce9bf1d48e59b9cb5cdc4d55cb9df729f5afc62a0d9163ba09bad81461471c"],
-      "emittedArtifactPaths": [
-        "lobby/tilesets/props-wreck-limo-rusted.png",
-        "modules/tilesets/props-wreck-limo-rusted.png"
-      ],
+      "emittedArtifactPaths": ["lobby/tilesets/props-wreck-limo-rusted.png"],
       "electedLicenseIds": ["CC-BY-4.0"],
       "attributionPaths": ["ATTRIBUTION.md", "credits/minzinn-vehicles/CREDITS.txt"],
       "registeredPackName": "props-wreck-limo-rusted",
@@ -38187,10 +37521,7 @@
       "catalogEntryIds": ["minzinn-vehicles"],
       "sourceInputKind": "deterministic-fixture-atlas",
       "sourceInputSha256": ["341e1f18307b1af518807d5ec37c2fbe576f940b67f9614e2ff465deceafdff5"],
-      "emittedArtifactPaths": [
-        "lobby/tilesets/props-wreck-luxury-sedan-rusted.png",
-        "modules/tilesets/props-wreck-luxury-sedan-rusted.png"
-      ],
+      "emittedArtifactPaths": ["lobby/tilesets/props-wreck-luxury-sedan-rusted.png"],
       "electedLicenseIds": ["CC-BY-4.0"],
       "attributionPaths": ["ATTRIBUTION.md", "credits/minzinn-vehicles/CREDITS.txt"],
       "registeredPackName": "props-wreck-luxury-sedan-rusted",
@@ -38217,10 +37548,7 @@
       "catalogEntryIds": ["minzinn-vehicles"],
       "sourceInputKind": "deterministic-fixture-atlas",
       "sourceInputSha256": ["2a6adf67de291ac41ce0fd1bc3949eaa0091b58ce5e4de95304c94e52459f604"],
-      "emittedArtifactPaths": [
-        "lobby/tilesets/props-wreck-minivan-burnt.png",
-        "modules/tilesets/props-wreck-minivan-burnt.png"
-      ],
+      "emittedArtifactPaths": ["lobby/tilesets/props-wreck-minivan-burnt.png"],
       "electedLicenseIds": ["CC-BY-4.0"],
       "attributionPaths": ["ATTRIBUTION.md", "credits/minzinn-vehicles/CREDITS.txt"],
       "registeredPackName": "props-wreck-minivan-burnt",
@@ -38247,10 +37575,7 @@
       "catalogEntryIds": ["minzinn-vehicles"],
       "sourceInputKind": "deterministic-fixture-atlas",
       "sourceInputSha256": ["84a18d20336ddb3beabb8c0e0bc8f634891ae8d1f9482acf7d36fc42d50fb040"],
-      "emittedArtifactPaths": [
-        "lobby/tilesets/props-wreck-minivan-rusted.png",
-        "modules/tilesets/props-wreck-minivan-rusted.png"
-      ],
+      "emittedArtifactPaths": ["lobby/tilesets/props-wreck-minivan-rusted.png"],
       "electedLicenseIds": ["CC-BY-4.0"],
       "attributionPaths": ["ATTRIBUTION.md", "credits/minzinn-vehicles/CREDITS.txt"],
       "registeredPackName": "props-wreck-minivan-rusted",
@@ -38277,10 +37602,7 @@
       "catalogEntryIds": ["minzinn-vehicles"],
       "sourceInputKind": "deterministic-fixture-atlas",
       "sourceInputSha256": ["892c2ed9796d8e3ac47a152bb0aeb3dc8fc4ba0b8c059c8cfaed7618d71275c7"],
-      "emittedArtifactPaths": [
-        "lobby/tilesets/props-wreck-muscle-car-rusted.png",
-        "modules/tilesets/props-wreck-muscle-car-rusted.png"
-      ],
+      "emittedArtifactPaths": ["lobby/tilesets/props-wreck-muscle-car-rusted.png"],
       "electedLicenseIds": ["CC-BY-4.0"],
       "attributionPaths": ["ATTRIBUTION.md", "credits/minzinn-vehicles/CREDITS.txt"],
       "registeredPackName": "props-wreck-muscle-car-rusted",
@@ -38307,10 +37629,7 @@
       "catalogEntryIds": ["minzinn-vehicles"],
       "sourceInputKind": "deterministic-fixture-atlas",
       "sourceInputSha256": ["b5faa50f6d089899aa8baded26af95d7013113cf62a1e80ce0227b6f01b6e64d"],
-      "emittedArtifactPaths": [
-        "lobby/tilesets/props-wreck-pickup-burnt.png",
-        "modules/tilesets/props-wreck-pickup-burnt.png"
-      ],
+      "emittedArtifactPaths": ["lobby/tilesets/props-wreck-pickup-burnt.png"],
       "electedLicenseIds": ["CC-BY-4.0"],
       "attributionPaths": ["ATTRIBUTION.md", "credits/minzinn-vehicles/CREDITS.txt"],
       "registeredPackName": "props-wreck-pickup-burnt",
@@ -38337,10 +37656,7 @@
       "catalogEntryIds": ["minzinn-vehicles"],
       "sourceInputKind": "deterministic-fixture-atlas",
       "sourceInputSha256": ["e835d619d2fb3bdff60305a34ecfa95abca18da00cdbce4280883467c8a08951"],
-      "emittedArtifactPaths": [
-        "lobby/tilesets/props-wreck-pickup-rusted.png",
-        "modules/tilesets/props-wreck-pickup-rusted.png"
-      ],
+      "emittedArtifactPaths": ["lobby/tilesets/props-wreck-pickup-rusted.png"],
       "electedLicenseIds": ["CC-BY-4.0"],
       "attributionPaths": ["ATTRIBUTION.md", "credits/minzinn-vehicles/CREDITS.txt"],
       "registeredPackName": "props-wreck-pickup-rusted",
@@ -38367,10 +37683,7 @@
       "catalogEntryIds": ["minzinn-vehicles"],
       "sourceInputKind": "deterministic-fixture-atlas",
       "sourceInputSha256": ["df347d52eead1e63217f347f7b5a80455afcdc5ca8d133a81e823fce624154c2"],
-      "emittedArtifactPaths": [
-        "lobby/tilesets/props-wreck-police-rusted.png",
-        "modules/tilesets/props-wreck-police-rusted.png"
-      ],
+      "emittedArtifactPaths": ["lobby/tilesets/props-wreck-police-rusted.png"],
       "electedLicenseIds": ["CC-BY-4.0"],
       "attributionPaths": ["ATTRIBUTION.md", "credits/minzinn-vehicles/CREDITS.txt"],
       "registeredPackName": "props-wreck-police-rusted",
@@ -38397,10 +37710,7 @@
       "catalogEntryIds": ["minzinn-vehicles"],
       "sourceInputKind": "deterministic-fixture-atlas",
       "sourceInputSha256": ["3b0ec0f44144fbc9c4fb026a4c73c781767f165be310f68c617d77eb3ea5d248"],
-      "emittedArtifactPaths": [
-        "lobby/tilesets/props-wreck-sedan-burnt.png",
-        "modules/tilesets/props-wreck-sedan-burnt.png"
-      ],
+      "emittedArtifactPaths": ["lobby/tilesets/props-wreck-sedan-burnt.png"],
       "electedLicenseIds": ["CC-BY-4.0"],
       "attributionPaths": ["ATTRIBUTION.md", "credits/minzinn-vehicles/CREDITS.txt"],
       "registeredPackName": "props-wreck-sedan-burnt",
@@ -38427,10 +37737,7 @@
       "catalogEntryIds": ["minzinn-vehicles"],
       "sourceInputKind": "deterministic-fixture-atlas",
       "sourceInputSha256": ["b4259af0a07b8baaa356eb18adcddc8092e9d7701c1e1f5ccf59cf14e7304517"],
-      "emittedArtifactPaths": [
-        "lobby/tilesets/props-wreck-sedan-rusted.png",
-        "modules/tilesets/props-wreck-sedan-rusted.png"
-      ],
+      "emittedArtifactPaths": ["lobby/tilesets/props-wreck-sedan-rusted.png"],
       "electedLicenseIds": ["CC-BY-4.0"],
       "attributionPaths": ["ATTRIBUTION.md", "credits/minzinn-vehicles/CREDITS.txt"],
       "registeredPackName": "props-wreck-sedan-rusted",
@@ -38457,10 +37764,7 @@
       "catalogEntryIds": ["minzinn-vehicles"],
       "sourceInputKind": "deterministic-fixture-atlas",
       "sourceInputSha256": ["0a1e24c2b4f501dcf16191845b426dfc2aea9c394f4e11fb34e49c54defdbeeb"],
-      "emittedArtifactPaths": [
-        "lobby/tilesets/props-wreck-small-hatch-rusted.png",
-        "modules/tilesets/props-wreck-small-hatch-rusted.png"
-      ],
+      "emittedArtifactPaths": ["lobby/tilesets/props-wreck-small-hatch-rusted.png"],
       "electedLicenseIds": ["CC-BY-4.0"],
       "attributionPaths": ["ATTRIBUTION.md", "credits/minzinn-vehicles/CREDITS.txt"],
       "registeredPackName": "props-wreck-small-hatch-rusted",
@@ -38487,10 +37791,7 @@
       "catalogEntryIds": ["minzinn-vehicles"],
       "sourceInputKind": "deterministic-fixture-atlas",
       "sourceInputSha256": ["2c57c315b3d6b694caa78201eb73da0e8ec1459ffe7fae65ccd84fd2c11eacd8"],
-      "emittedArtifactPaths": [
-        "lobby/tilesets/props-wreck-sports-car-rusted.png",
-        "modules/tilesets/props-wreck-sports-car-rusted.png"
-      ],
+      "emittedArtifactPaths": ["lobby/tilesets/props-wreck-sports-car-rusted.png"],
       "electedLicenseIds": ["CC-BY-4.0"],
       "attributionPaths": ["ATTRIBUTION.md", "credits/minzinn-vehicles/CREDITS.txt"],
       "registeredPackName": "props-wreck-sports-car-rusted",
@@ -38517,10 +37818,7 @@
       "catalogEntryIds": ["minzinn-vehicles"],
       "sourceInputKind": "deterministic-fixture-atlas",
       "sourceInputSha256": ["f65bc365361edaa7f9aba0b27586338245a9fb0e642954e41c6086c7d6aa8a02"],
-      "emittedArtifactPaths": [
-        "lobby/tilesets/props-wreck-suv-burnt.png",
-        "modules/tilesets/props-wreck-suv-burnt.png"
-      ],
+      "emittedArtifactPaths": ["lobby/tilesets/props-wreck-suv-burnt.png"],
       "electedLicenseIds": ["CC-BY-4.0"],
       "attributionPaths": ["ATTRIBUTION.md", "credits/minzinn-vehicles/CREDITS.txt"],
       "registeredPackName": "props-wreck-suv-burnt",
@@ -38547,10 +37845,7 @@
       "catalogEntryIds": ["minzinn-vehicles"],
       "sourceInputKind": "deterministic-fixture-atlas",
       "sourceInputSha256": ["d416df7b4051972fe0578933180c91d05c78ad395e26380a9252dddaac80c9c8"],
-      "emittedArtifactPaths": [
-        "lobby/tilesets/props-wreck-suv-rusted.png",
-        "modules/tilesets/props-wreck-suv-rusted.png"
-      ],
+      "emittedArtifactPaths": ["lobby/tilesets/props-wreck-suv-rusted.png"],
       "electedLicenseIds": ["CC-BY-4.0"],
       "attributionPaths": ["ATTRIBUTION.md", "credits/minzinn-vehicles/CREDITS.txt"],
       "registeredPackName": "props-wreck-suv-rusted",
@@ -38577,10 +37872,7 @@
       "catalogEntryIds": ["minzinn-vehicles"],
       "sourceInputKind": "deterministic-fixture-atlas",
       "sourceInputSha256": ["d4a10cb3a7ac087305756e77e6eea62023767675bf301b2de2215367d7b0d57e"],
-      "emittedArtifactPaths": [
-        "lobby/tilesets/props-wreck-taxi-rusted.png",
-        "modules/tilesets/props-wreck-taxi-rusted.png"
-      ],
+      "emittedArtifactPaths": ["lobby/tilesets/props-wreck-taxi-rusted.png"],
       "electedLicenseIds": ["CC-BY-4.0"],
       "attributionPaths": ["ATTRIBUTION.md", "credits/minzinn-vehicles/CREDITS.txt"],
       "registeredPackName": "props-wreck-taxi-rusted",
@@ -38607,10 +37899,7 @@
       "catalogEntryIds": ["minzinn-vehicles"],
       "sourceInputKind": "deterministic-fixture-atlas",
       "sourceInputSha256": ["3ebd6c1b395177deec480476fbfaac6cb861d3ee11298f39365ab38bd88440d3"],
-      "emittedArtifactPaths": [
-        "lobby/tilesets/props-wreck-van-burnt.png",
-        "modules/tilesets/props-wreck-van-burnt.png"
-      ],
+      "emittedArtifactPaths": ["lobby/tilesets/props-wreck-van-burnt.png"],
       "electedLicenseIds": ["CC-BY-4.0"],
       "attributionPaths": ["ATTRIBUTION.md", "credits/minzinn-vehicles/CREDITS.txt"],
       "registeredPackName": "props-wreck-van-burnt",
@@ -38637,10 +37926,7 @@
       "catalogEntryIds": ["minzinn-vehicles"],
       "sourceInputKind": "deterministic-fixture-atlas",
       "sourceInputSha256": ["f4e2c0b7ed47e60fa849386066ee3cefd1e7fd3a598fe4e882c89f5fa89dde24"],
-      "emittedArtifactPaths": [
-        "lobby/tilesets/props-wreck-van-rusted.png",
-        "modules/tilesets/props-wreck-van-rusted.png"
-      ],
+      "emittedArtifactPaths": ["lobby/tilesets/props-wreck-van-rusted.png"],
       "electedLicenseIds": ["CC-BY-4.0"],
       "attributionPaths": ["ATTRIBUTION.md", "credits/minzinn-vehicles/CREDITS.txt"],
       "registeredPackName": "props-wreck-van-rusted",
@@ -38667,10 +37953,7 @@
       "catalogEntryIds": ["minzinn-vehicles"],
       "sourceInputKind": "deterministic-fixture-atlas",
       "sourceInputSha256": ["ec5003d8b8b7adc03d677c86402690942cddae8415f07c69c0b6e557b3719a0e"],
-      "emittedArtifactPaths": [
-        "lobby/tilesets/props-wreck-wagon-burnt.png",
-        "modules/tilesets/props-wreck-wagon-burnt.png"
-      ],
+      "emittedArtifactPaths": ["lobby/tilesets/props-wreck-wagon-burnt.png"],
       "electedLicenseIds": ["CC-BY-4.0"],
       "attributionPaths": ["ATTRIBUTION.md", "credits/minzinn-vehicles/CREDITS.txt"],
       "registeredPackName": "props-wreck-wagon-burnt",
@@ -38697,10 +37980,7 @@
       "catalogEntryIds": ["minzinn-vehicles"],
       "sourceInputKind": "deterministic-fixture-atlas",
       "sourceInputSha256": ["3b71da43a4bc47cf185e45cda457b2a643438f8d92287a3f4f42d106ea12cb18"],
-      "emittedArtifactPaths": [
-        "lobby/tilesets/props-wreck-wagon-rusted.png",
-        "modules/tilesets/props-wreck-wagon-rusted.png"
-      ],
+      "emittedArtifactPaths": ["lobby/tilesets/props-wreck-wagon-rusted.png"],
       "electedLicenseIds": ["CC-BY-4.0"],
       "attributionPaths": ["ATTRIBUTION.md", "credits/minzinn-vehicles/CREDITS.txt"],
       "registeredPackName": "props-wreck-wagon-rusted",
@@ -38727,10 +38007,7 @@
       "catalogEntryIds": ["ranitaya-city-shops"],
       "sourceInputKind": "deterministic-fixture-atlas",
       "sourceInputSha256": ["a28bdb655dfaa8d600e28fe6e4ba38459d765294671c44e6c2345cbc7a8f4755"],
-      "emittedArtifactPaths": [
-        "lobby/tilesets/ruined-shops.png",
-        "modules/tilesets/ruined-shops.png"
-      ],
+      "emittedArtifactPaths": ["lobby/tilesets/ruined-shops.png"],
       "electedLicenseIds": ["CC-BY-4.0"],
       "attributionPaths": ["ATTRIBUTION.md", "credits/ranitaya-city-shops/CREDITS.txt"],
       "registeredPackName": "ruined-shops",
