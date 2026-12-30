@@ -1,5 +1,5 @@
 {
-  "version": "fdc91035e8b64319",
+  "version": "b6847016f17fe6cd",
   "sheets": [
     "lpc-fence",
     "lpc-street-light",
@@ -79,6 +79,7 @@
     "city-corners-cream",
     "city-corners-slate",
     "city-corners-soot",
+    "city-damage",
     "props-cars-clean",
     "props-authored-everyday-bright",
     "props-authored-everyday-food",

@@ -214,10 +214,10 @@
       },
       "id": "two-module-compatibility-harness-v1",
       "runtimeSourceManifest": {
-        "byteLength": 130135,
+        "byteLength": 130145,
         "mediaType": "application/json",
         "path": "inputs/runtime-source-manifest.json",
-        "sha256": "5a9a6b117ef33bd2d2eff82dd0a041251db9af38a9b3fc958352a87fe13ea4d7"
+        "sha256": "73d658c3f338dc174925d36482f5717dd2ff635b44e390fc7aaae97d92a87c6e"
       },
       "runtimeToolchain": {
         "architecture": "x64",
@@ -414,11 +414,11 @@
   "compiler": {
     "schemaVersion": "compiler-fingerprint@1",
     "packageVersion": "0.0.1",
-    "gitCommitSha": "98179f0d6d3815c5d26632887e51327c8a43b8e2",
+    "gitCommitSha": "2f2f19e8b130f18666de5178347ffe0fe82278e0",
     "gitState": "clean",
-    "sourceTreeSha256": "d25c9eb73700f038e2422146cbd8b196aafc63e80c0b9d568e044d66bb731cd5",
+    "sourceTreeSha256": "c3c5ebb280550b8fd5c74b703d8eb3bad92d4aac81d0e6ca23500dcf4b17543f",
     "dirtySourceManifestSha256": null,
-    "generatorVersion": "0.0.1+git.98179f0d6d38",
+    "generatorVersion": "0.0.1+git.2f2f19e8b130",
     "mapSchemaVersion": "map-ir@1",
     "worldSchemaVersion": "world-spec@1",
     "roomSchemaVersion": "room-spec@1",

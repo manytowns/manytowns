@@ -9,6 +9,7 @@ import {
   WALL_VICTORIAN,
   validateBuildingRecord,
 } from "../../packs/building-bands.ts";
+import { blockFloors } from "../../packs/block-floors.ts";
 import { CITY_CORNER_PACKS } from "../../packs/bent-walls.ts";
 import { PACK_CITY_DAMAGE } from "../../packs/broken-walls.ts";
 import {
@@ -263,11 +264,15 @@ function blockWindows(
   if (!prefab) return [];
   return fronts.flatMap(({ col, w, low }) => {
     const wallRows = blockWallRows(record) - low;
+    const floors = blockFloors(record, blockWallRows(record))
+      .filter(({ to }) => to > low)
+      .map(({ from, to }) => ({ from: Math.max(0, from - low), to: to - low }));
     if (prefab.w > w || prefab.h > wallRows) return [];
     const isHere = door && low === 0 && door.col >= col && door.col < col + w;
     return blockWindowLayout({
       width: w,
       wallRows,
+      floors,
       window: { w: prefab.w, h: prefab.h },
       ...(isHere ? { door: { col: door.col - col, w: door.prefab.w, h: door.prefab.h } } : {}),
     }).map((at) => ({ prefab, col: col + at.col, rowsUp: low + at.rowsUp }));
@@ -317,14 +322,20 @@ function buildingPacks(record: BuildingRecord): ProcessedPack[] {
   ];
   packs.push(...gamePropPacks().filter(({ pack }) => own.some((art) => art?.pack === pack.name)));
   if (isOfCity(record)) packs.push(PACK_CITY_FRONTS);
+  const sheets = new Set<string>();
   if (record.kind === "block" && record.corners && canBend(record)) {
-    const { wall, top, edge } = cornerArt(record);
-    const sheets = new Set([wall, top, edge].map((art) => art?.pack));
+    const { walls, top, edge } = cornerArt(record);
+    for (const art of [...walls, top, edge]) if (art) sheets.add(art.pack);
+  }
+  if (record.ledges) {
+    for (const art of cornerArt(record).ledges.slice(0, -1)) sheets.add(art.pack);
+  }
+  if (sheets.size) {
     packs.push(...[...CITY_CORNER_PACKS, ...gamePropPacks()].filter(({ pack }) => sheets.has(pack.name)));
   }
   if (record.kind === "block" && record.damage) {
-    const { pack } = damageArt(record);
-    packs.push(PACK_CITY_DAMAGE, ...gamePropPacks().filter((one) => one.pack.name === pack));
+    const sheets = new Set(damageArt(record).map(({ pack }) => pack));
+    packs.push(PACK_CITY_DAMAGE, ...gamePropPacks().filter(({ pack }) => sheets.has(pack.name)));
   }
   return packs;
 }

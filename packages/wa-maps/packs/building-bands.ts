@@ -19,6 +19,7 @@
  * the detail layer, never as standalone rows (the v5 verify-panel blocker).
  */
 
+import { blockFloors, floorsFault } from "./block-floors.ts";
 import { MOST_CORNER, type BlockCorners } from "./bent-walls.ts";
 import { damageFault, type Damage } from "./broken-walls.ts";
 import { gameLabel, gameRoofs, gameTops, gameWalls, type GameWall } from "../src/game-props.ts";
@@ -727,8 +728,11 @@ export interface BuildingRecord {
   /** Roof family id ("slate-mauve" for banded, "shingle-*" for mansard). */
   roofFamily: string;
   /** Wall floors bottom-first; each names a wall family id. Timber buildings
-   * have exactly one, from TIMBER_WALL_FAMILIES. */
-  floors: { family: string }[];
+   * have exactly one, from TIMBER_WALL_FAMILIES. On a block, all but the topmost say how many
+   * `rows` high they are (packs/block-floors.ts). */
+  floors: { family: string; rows?: number }[];
+  /** A ledge of stone where one wall of a block ends and the next begins. */
+  ledges?: true;
   /** How high the walls of a block are, in rows. The other kinds count floors. */
   wallRows?: number;
   /** The corners of a block, when they aren't square. One where another part goes on stays square. */
@@ -891,9 +895,10 @@ function validateBlock(record: BuildingRecord): string | null {
       return "the corners of a block take at most half of each side";
     }
   }
+  const fault = floorsFault(record, rows);
+  if (fault) return fault;
   const damaged = damageFault(record, rows);
   if (damaged) return damaged;
-  if (floors.length > 1) return "a block has one kind of wall";
   if (record.storefront) return "a block has no storefront";
   if (record.door?.sign) return "signs hang on brick buildings only";
   return null;
@@ -941,6 +946,9 @@ export function validateBuildingRecord(
     return "only a flat block has corners that are cut off or round";
   }
   if (record.damage && record.kind !== "block") return "only a flat block can be damaged";
+  if (record.kind !== "block" && (record.ledges || record.floors.some(({ rows }) => rows))) {
+    return "only a flat block has walls that change at any height";
+  }
   if (record.wallRows !== undefined && record.kind !== "block") {
     return "only a block has walls of any height";
   }
@@ -1123,26 +1131,44 @@ function blockColumnsByDoor(
   return [...side(door.col), ...right.reverse()];
 }
 
+/** The storeys between these rows, each with room for one row of windows of this height. */
+function windowBands({ from, to }: { from: number; to: number }, high: number) {
+  const bands = Math.max(1, Math.floor((to - from) / Math.max(4, high + 1)));
+  const foot = (band: number) => from + Math.round((band * (to - from)) / bands);
+  return Array.from({ length: bands }, (_, band) => ({ from: foot(band), to: foot(band + 1) }));
+}
+
+/** How many rows over the ground each storey of a flat block begins, the lowest first. A new kind
+ * of wall begins a storey, and a high one has more than one. */
+export const blockStoreys = (record: BuildingRecord): number[] =>
+  blockFloors(record, blockWallRows(record))
+    .flatMap((floor) => windowBands(floor, WINDOW_ROWS))
+    .map(({ from }) => from);
+/** The height of most windows. */
+const WINDOW_ROWS = 2;
+
 /**
  * Where the windows of a flat block go: one row of them in the middle of a low wall, as the slits
- * of a bunker are, and one more for each four rows it is higher.
+ * of a bunker are, and one more for each four rows it is higher. Where the wall changes on the way
+ * up, each of its `floors` has its own rows of them.
  */
 export function blockWindowLayout(args: {
   width: number;
   wallRows: number;
   window: { w: number; h: number };
   door?: { col: number; w: number; h: number };
+  floors?: readonly { from: number; to: number }[];
 }): { col: number; rowsUp: number }[] {
-  const { width, wallRows, window: win, door } = args;
-  const bands = Math.max(1, Math.floor(wallRows / Math.max(4, win.h + 1)));
-  const foot = (band: number) => Math.round((band * wallRows) / bands);
-  return Array.from({ length: bands }, (_, band) => {
-    const rows = foot(band + 1) - foot(band);
+  const { width, wallRows, window: win, door, floors = [{ from: 0, to: wallRows }] } = args;
+  const feet = floors.flatMap((floor) => windowBands(floor, win.h));
+  return feet.map(({ from, to }) => {
+    const rows = to - from;
+    if (rows < win.h) return [];
     const cols =
-      door && foot(band) < door.h
+      door && from < door.h
         ? blockColumnsByDoor(width, win.w, door)
         : windowColumns(width, win.w);
-    const rowsUp = foot(band) + Math.max(0, Math.ceil((rows - win.h) / 2));
+    const rowsUp = from + Math.max(0, Math.ceil((rows - win.h) / 2));
     return cols.map((col) => ({ col, rowsUp }));
   }).flat();
 }

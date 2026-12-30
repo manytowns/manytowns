@@ -25,6 +25,8 @@ SIDES = ("west", "east")
 SHADE = {"west": 0.08, "east": 0.24}
 # The most a roof's edge takes of a tile, with what is seen of the wall round it.
 DEEPEST = 24
+# How many rows of pixels a ledge takes, with the shade under it.
+LEDGE = 9
 OUT_TS = Path(__file__).resolve().parents[1] / "packs/bent-walls.generated.ts"
 
 Art = Callable[[str, str | None], Image.Image]
@@ -84,6 +86,20 @@ def wall_places() -> dict[str, int]:
                         if set(kinds) != {"-"}:
                             names[f"{shape} {size} {side} {column} {kinds}"] = (*look, kinds)
     return numbered(list(names.items()))
+
+
+def ledge_places() -> dict[str, int]:
+    """The number of every piece of a ledge along the top of a wall: "cut 2 west 0 1" is in the outer
+    column, one row over the row it would be on if the wall were straight, which is number 0."""
+    names = {"straight": 0}
+    for shape, size in corners():
+        for side in SIDES:
+            for column in range(size):
+                feet = [T - LEDGE + lift(shape, size, column * T + x) for x in range(T)]
+                for up in range(size + 1):
+                    if any(up * T - LEDGE < foot < (up + 1) * T for foot in feet):
+                        names[f"{shape} {size} {side} {column} {up}"] = len(names)
+    return names
 
 
 def roof_places() -> dict[str, int]:
@@ -188,6 +204,26 @@ def bent_wall(art: Art) -> Image.Image:
     return out
 
 
+def bent_ledge(ledge: Image.Image) -> Image.Image:
+    """All pieces of one ledge, from the tile of a straight wall that has it at its top."""
+    pieces = [ledge]
+    for name in list(ledge_places())[1:]:
+        shape, size_, side, column, up = name.split(" ")
+        size = int(size_)
+        piece = Image.new("RGBA", (T, T))
+        for x in range(T):
+            along = int(column) * T + x
+            at = int(up) * T - lift(shape, size, along)
+            strip = ledge.crop((x, 0, x + 1, LEDGE))
+            by = 1 - SHADE[side] * turned(shape, size, along)
+            for y in range(LEDGE):
+                *color, alpha = strip.getpixel((0, y))
+                if 0 <= at + y < T:
+                    piece.putpixel((x, at + y), (*(round(one * by) for one in color), alpha))
+        pieces.append(piece if side == "west" else piece.transpose(Image.Transpose.FLIP_LEFT_RIGHT))
+    return shelved(pieces)
+
+
 def edge_depth(edge: Image.Image, middle: Image.Image, side: str) -> int:
     """How many pixels of a tile its edge takes on this side."""
     turn = {"north": 0, "west": 270, "south": 180, "east": 90}[side]
@@ -279,7 +315,7 @@ def mask_roof(flat: Image.Image) -> Image.Image:
 
 
 def main() -> None:
-    walls, roofs = wall_places(), roof_places()
+    walls, roofs, ledges = wall_places(), roof_places(), ledge_places()
 
     def table(places: dict[str, int]) -> list[str]:
         return [f'  "{name}": {number},' for name, number in places.items()]
@@ -296,6 +332,7 @@ def main() -> None:
                 f"export const BENT_COLUMNS = {COLUMNS};",
                 f"export const BENT_WALL_ROWS = {-(-(max(walls.values()) + 1) // COLUMNS)};",
                 f"export const BENT_ROOF_ROWS = {-(-(max(roofs.values()) + 1) // COLUMNS)};",
+                f"export const BENT_LEDGE_ROWS = {-(-len(ledges) // COLUMNS)};",
                 "/** What is on each tile of a bent wall: its own row, and those below it. */",
                 "export const BENT_REACH: Readonly<Record<string, readonly number[]>> = {",
                 *(f'  "{name}": {rows},' for name, rows in on.items()),
@@ -309,6 +346,9 @@ def main() -> None:
                 "};",
                 "export const BENT_ROOF_PIECES: Readonly<Record<string, number>> = {",
                 *table(roofs),
+                "};",
+                "export const BENT_LEDGE_PIECES: Readonly<Record<string, number>> = {",
+                *table(ledges),
                 "};",
             ]
         )

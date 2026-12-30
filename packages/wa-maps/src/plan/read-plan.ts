@@ -529,8 +529,12 @@ function building(from: Json, width: number, height: number): BuildingRecord {
     roofFamily: text(from["roofFamily"], NAME_LENGTH, bad),
     floors: list(from["floors"], bad).map((floor) => ({
       family: text(object(floor, bad)["family"], NAME_LENGTH, bad),
+      ...(object(floor, bad)["rows"] === undefined
+        ? {}
+        : { rows: whole(object(floor, bad)["rows"], 1, MAP_SIZE.max, bad) }),
     })),
     ...(from["wallRows"] === undefined ? {} : { wallRows: at("wallRows") }),
+    ...(from["ledges"] === true ? { ledges: true } : {}),
     ...(from["corners"] === undefined ? {} : { corners: corners(from["corners"], bad) }),
     ...(from["damage"] === undefined ? {} : { damage: damage(from["damage"], bad) }),
     ...optional("storefront"),

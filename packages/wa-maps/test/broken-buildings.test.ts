@@ -151,6 +151,23 @@ describe("damaged flat blocks", () => {
     expect(is.every(({ x, y }) => before.has(`${x},${y}`))).toBe(true);
   });
 
+  it("have the pieces of each wall, one over the other", () => {
+    const floors = [
+      { family: "brick-slate", rows: 2 },
+      { family: "brick-tan", rows: 3 },
+      { family: "brick-red" },
+    ];
+    for (const place of PLACES) {
+      const block = { ...flat, wallRows: 9, floors, ledges: true as const };
+      const record = withCracks(withFallen(block, place), true);
+      expect(validateBuildingRecord(record)).toBeNull();
+      expect(() => build(record)).not.toThrow();
+      const front = cellsOf(record).filter(({ kind, gone }) => kind === "wall" && gone);
+      expect(new Set(front.map(({ floor }) => floor))).toEqual(new Set([0, 1, 2]));
+      expect(cellsOf(record).some(({ ledge, crack }) => ledge && crack)).toBe(false);
+    }
+  });
+
   it("have holes only in a roof that is whole there", () => {
     for (const [w, d] of HOLES) {
       const cells = cellsOf({ ...flat, damage: { holes: [{ col: 1, row: 1, w, d }] } });

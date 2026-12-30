@@ -17,6 +17,7 @@ import {
   HOLES,
 } from "./broken-walls.generated.ts";
 import type { BentArt } from "./bent-walls.ts";
+import type { BlockFloor } from "./block-floors.ts";
 import type { ProcessedPack } from "./types.ts";
 
 export { HOLES };
@@ -158,8 +159,8 @@ const turnOf = (n: number, turns: readonly number[]): number =>
   turns[((n % turns.length) + turns.length) % turns.length]!;
 const alongRoom = (x: number): number => turnOf(x, [0, 1, 2, 0, 3, 1, 2, 1]);
 
-const kindOf = (row: number, wallRows: number): "f" | "m" | "t" =>
-  row === 0 ? "f" : row === wallRows - 1 ? "t" : "m";
+const kindOf = (row: number, floors: readonly BlockFloor[]): "f" | "m" | "t" =>
+  floors.some(({ from }) => row === from) ? "f" : floors.some(({ to }) => row === to - 1) ? "t" : "m";
 
 /** How many steps the wall comes down in beside each end of a fallen part. */
 function stepsOf({ w, rows }: Fall, side: FallSide, wallRows: number): number {
@@ -175,8 +176,9 @@ export function brokenFront(
   fall: Fall,
   column: number,
   width: number,
-  wallRows: number,
+  floors: readonly BlockFloor[],
 ): { row: number; piece: BrokenPiece | "all" }[] {
+  const wallRows = floors.at(-1)!.to;
   const side = sideOf(fall, width);
   const steps = stepsOf(fall, side, wallRows);
   const lost = wallRows - fall.rows;
@@ -187,7 +189,7 @@ export function brokenFront(
   const down = isEast ? "east" : "west";
   const edge = (row: number, name: string): BrokenPiece => [
     "wall",
-    `${name} ${kindOf(row, wallRows)} ${down} ${(column + row) % 2}`,
+    `${name} ${kindOf(row, floors)} ${down} ${(column + row) % 2}`,
   ];
   const out: { row: number; piece: BrokenPiece | "all" }[] = [];
   for (let up = 0; up < lost; up++) {
@@ -200,7 +202,7 @@ export function brokenFront(
       if (up < steps - at) out.push({ row, piece: "all" });
       else if (up === steps - at) out.push({ row, piece: edge(row, "slope") });
     } else if (up === 0) {
-      out.push({ row, piece: ["wall", `stub ${kindOf(row, wallRows)} ${(column * 7) % 3}`] });
+      out.push({ row, piece: ["wall", `stub ${kindOf(row, floors)} ${(column * 7) % 3}`] });
     }
   }
   return out;
@@ -233,8 +235,9 @@ export function brokenInside(
   fall: Fall,
   column: number,
   row: number,
-  { x, width, wallRows }: { x: number; width: number; wallRows: number },
+  { x, width, floors }: { x: number; width: number; floors: readonly BlockFloor[] },
 ): BrokenPiece[] {
+  const wallRows = floors.at(-1)!.to;
   const fromTop = wallRows - 1 - row;
   const name =
     fromTop === 0
@@ -249,7 +252,7 @@ export function brokenInside(
   return [
     ["any", `inside ${name} ${alongRoom(x)}`],
     ...(isEnd
-      ? [["wall", `end ${kindOf(row, wallRows)} ${side === "left" ? "west" : "east"} 0`] as const]
+      ? [["wall", `end ${kindOf(row, floors)} ${side === "left" ? "west" : "east"} 0`] as const]
       : []),
   ];
 }

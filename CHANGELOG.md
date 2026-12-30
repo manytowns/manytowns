@@ -139,6 +139,9 @@ What changed for people who play or run a game, newest first.
 - **Angled and round walls.** "Corners" in the map maker cuts off the corners of a flat block or makes them round, up to a
   whole round tower, in every brick and in your own walls and roofs. People can walk close past them. Run `dropped-art`
   again to have them for walls of your own.
+- **Another wall higher up.** A flat block can have up to three kinds of wall, one over the other, such as stone below and
+  brick above, each as high as you like, with a line of stone between them. It works with angled and round corners, on
+  floors on top and with your own walls. Windows get a row in each.
 - **Damaged and collapsed buildings.** In the map maker a flat block can have a corner or the middle of its front fallen
   down, with rubble and dark rooms behind it, and holes in its roof and cracks in its walls. It works with every brick, on
   floors on top, and with your own walls once you run `dropped-art` again. That also gives round and angled corners of your
