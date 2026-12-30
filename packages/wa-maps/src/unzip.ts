@@ -9,13 +9,20 @@ const DEFLATED = 8;
 const END_BYTES = 22;
 const LONGEST_COMMENT = 0xffff;
 
+/** The most that map storage unpacks from one upload. */
+export const MOST_UNPACKED_BYTES = 1024 * 1024 * 1024;
+
 export class BadZip extends Error {}
 
 /**
  * Every file in a zip, folders aside. Refuses whatever it can't read whole: a map with half its
- * pictures is worse than no map.
+ * pictures is worse than no map. With `wanted`, only the files it says yes to.
  */
-export function unzipFiles(zip: Buffer, mostBytes: number): Map<string, Buffer> {
+export function unzipFiles(
+  zip: Buffer,
+  mostBytes: number,
+  wanted: (name: string) => boolean = () => true,
+): Map<string, Buffer> {
   let end = zip.length - END_BYTES;
   const furthest = Math.max(0, end - LONGEST_COMMENT);
   while (end >= furthest && zip.readUInt32LE(end) !== END_OF_ARCHIVE) end -= 1;
@@ -39,7 +46,7 @@ export function unzipFiles(zip: Buffer, mostBytes: number): Map<string, Buffer> 
       const start = zip.readUInt32LE(at + 42);
       const name = zip.toString("utf8", at + 46, at + 46 + nameLength);
       at += 46 + nameLength + zip.readUInt16LE(at + 30) + zip.readUInt16LE(at + 32);
-      if (name.endsWith("/")) continue;
+      if (name.endsWith("/") || !wanted(name)) continue;
       if (flags & 1) throw new BadZip(`${name} is locked with a password.`);
       if (files.has(name)) throw new BadZip(`${name} is in that zip twice.`);
       left -= size;

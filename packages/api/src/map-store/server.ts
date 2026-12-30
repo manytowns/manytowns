@@ -19,7 +19,7 @@ import { matchesSecret } from "../secret-equality.ts";
 import { MapFiles, storePath } from "./files.ts";
 import { PatchRefused, applyPatch, isPatch } from "./json-patch.ts";
 import { Frozen, RoomsRefused, type Platform, type PlotClaimSummary } from "./platform.ts";
-import { BadZip, unzipFiles } from "./unzip.ts";
+import { BadZip, MOST_UNPACKED_BYTES, unzipFiles } from "@manytowns/wa-maps/src/unzip.ts";
 
 /** The released world. Only a whole release may replace it. */
 const WORLD = "maps";
@@ -33,7 +33,6 @@ const RELEASED_PROPS = `${WORLD}/collections/props/`;
 
 const MB = 1024 * 1024;
 const MOST_UPLOAD_BYTES = 512 * MB;
-const MOST_UNPACKED_BYTES = 1024 * MB;
 const MOST_WAM_BYTES = 16 * MB;
 const MOST_WORLD_WAM_BYTES = 256 * MB;
 const MOST_WAMS = 512;
