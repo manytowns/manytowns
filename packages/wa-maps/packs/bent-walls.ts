@@ -8,6 +8,8 @@ import { join } from "node:path";
 import { REPO_ROOT } from "../src/env.ts";
 import {
   BENT_COLUMNS,
+  BENT_LEDGE_PIECES,
+  BENT_LEDGE_ROWS,
   BENT_OPEN,
   BENT_REACH,
   BENT_ROOF_PIECES,
@@ -74,6 +76,20 @@ export function bentWall(
   }).filter((one): one is { up: number; piece: number } => one.piece !== undefined);
 }
 
+/** The pieces of a ledge along the top row of such a wall, by how many rows they are over that. */
+export function bentLedge(
+  { shape, size }: BlockCorners,
+  side: CornerPlace[1],
+  column: number,
+): { up: number; piece: number }[] {
+  return Array.from({ length: size + 1 }, (_, up) => ({
+    up,
+    piece: BENT_LEDGE_PIECES[`${shape} ${size} ${side} ${column} ${up}`],
+  })).filter((one): one is { up: number; piece: number } => one.piece !== undefined);
+}
+/** The one of a straight wall. */
+export const STRAIGHT_LEDGE = 0;
+
 /** How many columns at each end of a front turn too far aside for a door. */
 export const cornerColumns = ({ shape, size }: BlockCorners): number =>
   shape === "round" && size > 2 ? size - 1 : size;
@@ -92,7 +108,8 @@ const BRICKS = [
 ] as const;
 /** What lies on a flat roof, in the order it has on each of these sheets. */
 const LAID = ["DECK_TAR", "DECK_GRAVEL", "DECK_CLAY"];
-const ROWS = BENT_WALL_ROWS + (1 + LAID.length) * BENT_ROOF_ROWS;
+const ROOFS = BENT_WALL_ROWS + (1 + LAID.length) * BENT_ROOF_ROWS;
+const ROWS = ROOFS + BENT_LEDGE_ROWS;
 
 const sheetOf = (brick: string): string => `city-corners-${brick}`;
 
@@ -125,16 +142,19 @@ export const CITY_CORNER_PACKS: readonly ProcessedPack[] = BRICKS.map((brick) =>
   },
 }));
 
-/** The sheet of one of the engine's bricks: its walls, the edge of its roof, and what lies there. */
+/** The sheet of one of the engine's bricks: its walls, the edge of its roof, what lies there, and
+ * its ledges. */
 export function cityCorners(wall: string): {
   wall: BentArt;
   edge: BentArt;
+  ledge: BentArt;
   laid: (piece: string) => BentArt;
 } {
   const pack = sheetOf(wall.replace("brick-", ""));
   return {
     wall: { pack, row: 0 },
     edge: { pack, row: BENT_WALL_ROWS },
+    ledge: { pack, row: ROOFS },
     laid: (piece) => ({ pack, row: BENT_WALL_ROWS + (1 + LAID.indexOf(piece)) * BENT_ROOF_ROWS }),
   };
 }

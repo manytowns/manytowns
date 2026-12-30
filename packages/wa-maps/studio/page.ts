@@ -25,6 +25,13 @@ import {
   ROOF_OWN,
   type BuildingRecord,
 } from "../packs/building-bands.ts";
+import {
+  blockFloors,
+  fittedFloors,
+  LEAST_FLOOR_ROWS,
+  withoutWallAbove,
+  withWallAbove,
+} from "../packs/block-floors.ts";
 import { cornerColumns, MOST_CORNER, type BlockCorners } from "../packs/bent-walls.ts";
 import { MARKING_TILES, markingLineTile, PACK_CITY_STREETS } from "../packs/city-streets.ts";
 import { PACK_LPCT_BRICKS, PACK_LPCT_FLOORS, PACK_LPCT_WALLS } from "../packs/lpc-imported.ts";
@@ -4284,6 +4291,32 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
     );
     const allWalls: readonly { id: string; name: string }[] =
       record.kind === "timber" ? TIMBER_WALL_FAMILIES : wallFamilies();
+    const wallAbove =
+      record.kind === "block" &&
+      withWallAbove(record, {
+        wallRows: blockWallRows(record),
+        most: BLOCK_WALL_ROWS.max,
+        // Another one than below it, so that it shows.
+        family: offered("wall", allWalls).find(({ id }) => id !== record.floors.at(-1)!.family)!.id,
+      });
+    /** How high one of the lower walls of a block is. Those above it give way. */
+    const rowsOf = (i: number) => {
+      const { from, to } = blockFloors(record, blockWallRows(record))[i]!;
+      const above = record.floors.length - 1 - i;
+      return slider(
+        "How high",
+        {
+          min: LEAST_FLOOR_ROWS,
+          max: blockWallRows(record) - from - LEAST_FLOOR_ROWS * above,
+          value: to - from,
+        },
+        (rows) => {
+          const floors = record.floors.map((f, j) => (j === i ? { ...f, rows } : f));
+          change({ ...record, floors: fittedFloors({ floors }, blockWallRows(record)) });
+        },
+        tiles,
+      );
+    };
     const hasOwnWalls = Object.keys(gameWalls()).length > 0;
     const hang = (prefab: string) => {
       const { door: _was, ...rest } = record;
@@ -4356,7 +4389,7 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
               isAdded ? "Height from the ground" : "Height",
               {
                 min: Math.max(
-                  BLOCK_WALL_ROWS.min,
+                  LEAST_FLOOR_ROWS * record.floors.length,
                   ...[record.door, record.windows].map(
                     (one) => (one && PIECES[one.prefab]?.h) ?? 0,
                   ),
@@ -4364,7 +4397,7 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
                 max: BLOCK_WALL_ROWS.max,
                 value: blockWallRows(record),
               },
-              (wallRows) => change({ ...record, wallRows }),
+              (wallRows) => change({ ...record, wallRows, floors: fittedFloors(record, wallRows) }),
               tiles,
             ),
             ...(canBend(record)
@@ -4429,13 +4462,24 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
         : []),
       ...record.floors.flatMap((floor, i) => {
         const build = (family: string) =>
-          change({ ...record, floors: record.floors.map((f, j) => (j === i ? { family } : f)) });
-        const label = record.floors.length === 1 ? "Walls" : `Floor ${i + 1}`;
+          change({
+            ...record,
+            floors: record.floors.map((f, j) => (j === i ? { ...f, family } : f)),
+          });
+        const levels =
+          record.floors.length === 2 ? ["Lower", "Upper"] : ["Lower", "Middle", "Upper"];
+        const label =
+          record.floors.length === 1
+            ? "Walls"
+            : record.kind === "block"
+              ? `${levels[i]} walls`
+              : `Floor ${i + 1}`;
         const list = field(
           label,
           select(named(offered("wall", allWalls, floor.family)), floor.family, build),
         );
-        if (record.kind === "timber" || !hasOwnWalls) return [list];
+        const high = i < record.floors.length - 1 && record.kind === "block" ? [rowsOf(i)] : [];
+        if (record.kind === "timber" || !hasOwnWalls) return [list, ...high];
         const pictures = foldedPieces(
           "Your own walls",
           () => wallPictures(gameWalls()),
@@ -4443,8 +4487,27 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
           build,
           Object.hasOwn(gameWalls(), floor.family),
         );
-        return [list, pictures];
+        return [list, pictures, ...high];
       }),
+      ...(record.kind === "block"
+        ? [
+            h(
+              "div",
+              { className: "ms-pair" },
+              wallAbove && button("Another wall higher up", () => change(wallAbove)),
+              record.floors.length > 1 &&
+                button("Take the upper wall off", () => change(withoutWallAbove(record))),
+            ),
+            ...(record.floors.length > 1
+              ? [
+                  tick("A line of stone between them", Boolean(record.ledges), (on) => {
+                    const { ledges: _was, ...plainWalls } = record;
+                    change(on ? { ...plainWalls, ledges: true } : plainWalls);
+                  }),
+                ]
+              : []),
+          ]
+        : []),
       ...(record.kind === "timber" || record.kind === "block"
         ? []
         : [
