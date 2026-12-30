@@ -11,7 +11,7 @@ export interface WithPrefabs {
     prefab: Prefab,
     x: number,
     yBase: number,
-    options?: { collide?: boolean; anchorRow?: number; drapeDetail?: boolean },
+    options?: { collide?: boolean; anchorRow?: number; drapeDetail?: boolean; onTop?: boolean },
   ): void;
 }
 
@@ -38,6 +38,17 @@ const CLASS_LAYERS: Record<
 const standsAt = (prefab: Prefab, col: number, row: number): boolean =>
   !prefab.solid || prefab.solid[row]![col] === "#";
 
+/** The tiles a piece keeps people off, with its bottom left at (x, yBase). */
+export function footprintOf(prefab: Prefab, x: number, yBase: number): { x: number; y: number }[] {
+  const { footprintRows: rows, footprint = { x: 0, w: prefab.w } } = prefab;
+  return Array.from({ length: rows * footprint.w }, (_, i) => ({
+    col: footprint.x + (i % footprint.w),
+    row: Math.floor(i / footprint.w),
+  }))
+    .filter(({ col, row }) => standsAt(prefab, col, row))
+    .map(({ col, row }) => ({ x: x + col, y: yBase - rows + 1 + row }));
+}
+
 /**
  * withPrefabs: the placeable grammar — stampPrefab and its
  * two composition helpers (stampVignette, stampInteractive). Owns CLASS_LAYERS,
@@ -49,7 +60,7 @@ export function withPrefabs<TBase extends Ctor<RoomBuilderCore>>(Base: TBase) {
       prefab: Prefab,
       x: number,
       yBase: number,
-      options: { collide?: boolean; anchorRow?: number; drapeDetail?: boolean } = {},
+      options: { collide?: boolean; anchorRow?: number; drapeDetail?: boolean; onTop?: boolean } = {},
     ): void {
       const entry = this.packEntry(prefab.pack);
       const kind = prefab.class ?? "prop";
@@ -80,7 +91,7 @@ export function withPrefabs<TBase extends Ctor<RoomBuilderCore>>(Base: TBase) {
             : (prefab.overheadRows ??
               Math.max(0, prefab.h - prefab.footprintRows));
       const aboveLayer =
-        overhead > 0
+        overhead > 0 && !options.onTop
           ? this.layer(
               `${options.drapeDetail === true ? "above-props-detail" : above}@${anchorRow}`,
             )
@@ -100,15 +111,7 @@ export function withPrefabs<TBase extends Ctor<RoomBuilderCore>>(Base: TBase) {
             y: yTop + row,
             band: row < overhead ? "above" : "below",
           });
-      const footprint: { x: number; y: number }[] = [];
-      if (!exempt && prefab.footprintRows > 0) {
-        const fx0 = x + (prefab.footprint?.x ?? 0);
-        const fw = prefab.footprint?.w ?? prefab.w;
-        for (let fy = yBase - prefab.footprintRows + 1; fy <= yBase; fy++)
-          for (let fx = fx0; fx < fx0 + fw; fx++)
-            if (standsAt(prefab, fx - x, fy - (yBase - prefab.footprintRows + 1)))
-              footprint.push({ x: fx, y: fy });
-      }
+      const footprint = exempt ? [] : footprintOf(prefab, x, yBase);
       // Nothing that overlaps it can be anchored further north than its top row, so it is always
       // underneath and has nothing to claim.
       if (kind !== "ground-decal") {
@@ -120,8 +123,17 @@ export function withPrefabs<TBase extends Ctor<RoomBuilderCore>>(Base: TBase) {
         if (extent.some((cell) => drawn.has(`${cell.x},${cell.y}`))) return;
       }
       const { drawnFrom } = prefab;
+      // Once what is behind it is known: several things can hang over each other.
+      const over =
+        options.onTop && kind === "drape"
+          ? this.layerOver(
+              options.drapeDetail ? "above-props-detail" : "above-props",
+              anchorRow,
+              extent,
+            )
+          : aboveLayer;
       for (let row = 0; row < prefab.h; row++) {
-        const target = row < overhead ? aboveLayer! : lower;
+        const target = row < overhead ? over! : lower;
         for (let col = 0; col < prefab.w; col++) {
           const gid =
             entry.firstgid +
@@ -149,6 +161,24 @@ export function withPrefabs<TBase extends Ctor<RoomBuilderCore>>(Base: TBase) {
             prefab.footprintRows,
           );
         }
+      }
+    }
+
+    /** Put a piece on a roof that people walk on, this many rows over the ground. All of it is
+     * drawn at its own row there, so whoever stands before it is seen in front of it. */
+    stampOnRoof(prefab: Prefab, x: number, yBase: number, height: number, isOn = false): void {
+      const isFlat = prefab.class === "ground-decal";
+      const row = (isFlat ? yBase - prefab.h : yBase) + 1 + height;
+      const base = isFlat ? "above-flora" : isOn ? "above-standing-on" : "above-standing";
+      const layer = this.layer(`${base}@${row}`);
+      for (let i = 0; i < prefab.w * prefab.h; i++) {
+        const [col, down] = [i % prefab.w, Math.floor(i / prefab.w)];
+        const [left, top] = [
+          prefab.drawnFrom?.columns[col] ?? col,
+          prefab.drawnFrom?.rows[down] ?? down,
+        ];
+        const gid = this.tileAt(prefab.pack, prefab.y + top, prefab.x + left);
+        this.stampInto(layer, x + col, yBase - prefab.h + 1 + down, gid, !isFlat);
       }
     }
 

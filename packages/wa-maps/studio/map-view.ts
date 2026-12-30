@@ -4,6 +4,7 @@
  * them. After an edit only the tiles whose stack changed are drawn again.
  */
 import { FLIP_D, FLIP_H, FLIP_V, type TmjMap } from "../src/tmj.ts";
+import { NO_ROOFS, readRoofs } from "../src/roofs.ts";
 import { shutTiles, type Layer } from "./shut-tiles.ts";
 
 export const TILE = 32;
@@ -29,6 +30,8 @@ export class MapView {
   private order = "";
   /** Whether the map as drawn keeps walkers off this tile. */
   shut: (x: number, y: number) => boolean = () => false;
+  /** Where people walk on roofs. */
+  roofs = NO_ROOFS;
   private readonly arrived = new Map<string, HTMLImageElement>();
   /** Called when a sheet the map needed has come in, to draw it again. */
   onSheet: () => void = () => {};
@@ -101,6 +104,7 @@ export class MapView {
       this.stacks = [];
     }
     this.shut = shutTiles(tmj);
+    this.roofs = readRoofs(tmj);
     const stacks: number[][] = Array.from({ length: cells }, () => []);
     const walk = (layers: Layer[]) => {
       for (const layer of layers) {

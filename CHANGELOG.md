@@ -6,6 +6,29 @@ What changed for people who play or run a game, newest first.
 
 ### Added
 
+- **Sloped roofs that turn corners.** "Roof shape" makes the roof of a block slope, with gables or on every side, in ten
+  shingles. Set parts of one height against each other for an L, a T, a U or a house round a yard, and the roof joins by
+  itself. A higher part rises out of it as a tower.
+- **Damaged and collapsed buildings.** In the map maker a flat block can have a corner or the middle of its front fallen
+  down, with rubble and dark rooms behind it, and holes in its roof and cracks in its walls. It works with every brick, on
+  floors on top, and with your own walls once you run `dropped-art` again. That also gives round and angled corners of your
+  own walls the same color as the rest.
+- **Roofs people can walk on.** Tick "People can walk on the roof" at a flat block in the map maker, and it is a terrace, a
+  rooftop bar or a lookout. A ladder goes up its front, or a door of a floor on top leads out onto it. The edge keeps
+  people from falling. Chairs, props, ways out and arrivals can be up there. Whoever is on a roof and whoever is behind the
+  building aren't in each other's way.
+- People go up and down a ladder by walking against it, with SPACE, by touch, or by pressing the roof they want to be on.
+  Voices carry between a roof and the street. Nobody climbs in a wheelchair or while they drag somebody, so give a
+  roof that matters a door as well.
+- `figures.in` tells your game with `z` who is on a roof. Without such roofs nothing changes, and maps don't have to be
+  built again.
+- **Things hang on walls and stand on flat roofs in the map maker.** Put a sign on a wall or a tank on a roof, and it
+  goes where the building goes, up and down with it too. A wide one moves a tile aside to fit. Anything but trees, cars
+  and whole house fronts can stand on a flat roof. Up there nothing is in people's way, except on a roof they walk on.
+- **29 new things for walls and roofs**: awnings, sign boards to leave blank, downpipes, wall ladders, vents, a satellite
+  dish, solar panels, a billboard, a steel tank and more. Many of them can be dragged to size. The ladders are for show.
+- **Balconies and fire escapes on flat blocks**, with walls 8 tiles high or more. On a part that stands on another's roof,
+  they hang where its wall can be seen.
 - **A game can bring finished sheets**, its own or in place of the engine's, and the build leaves their colors as they are.
   `props/finished.json` in the game's folder names them. See "Finished sheets" in `docs/art.md`.
 

@@ -10,11 +10,25 @@ import {
   validateBuildingRecord,
 } from "../../packs/building-bands.ts";
 import { blockFloors } from "../../packs/block-floors.ts";
+import { blockIronwork, buildingIronwork } from "../../packs/balconies.ts";
 import { CITY_CORNER_PACKS } from "../../packs/bent-walls.ts";
-import { assembled, assembly, blockFronts, blockGroup, canBend, cornerArt, type BlockFront } from "../../packs/building-assembly.ts";
+import { isSlope, SLOPED_ROOF_PACKS } from "../../packs/sloped-roofs.ts";
+import { PACK_CITY_DAMAGE } from "../../packs/broken-walls.ts";
+import {
+  assembled,
+  assembly,
+  blockFronts,
+  blockGroup,
+  canBend,
+  cornerArt,
+  damageArt,
+  type BlockFront,
+} from "../../packs/building-assembly.ts";
 import {
   assemblyFault,
   buildingMembers,
+  buildingWalks,
+  doorRise,
   nearerParts,
   openParts,
   type BuildingMember,
@@ -28,6 +42,7 @@ import {
   RAISED_WINDOWS,
   STEP_DOORS,
 } from "../../packs/cabin-fronts.ts";
+import type { RoofWalks } from "../../packs/roof-walks.ts";
 import { PACK_CITY_FRONTS } from "../../packs/city-fronts.ts";
 import { PACK_CABIN_PORCH } from "../../packs/cabin-porch.ts";
 import {
@@ -66,13 +81,14 @@ export function applyBuildingRecord(room: RoomBuilder, record: BuildingRecord): 
   assembly(record).forEach(resolveDoor);
   const members = buildingMembers(assembled(openParts(record, facadePrefab)));
   const [only] = members;
+  const walks = buildingWalks(record);
   if (members.length === 1) {
-    applyMember(room, only!);
+    applyMember(room, only!, walks);
     return;
   }
   for (const member of members) {
     const nearer = nearerParts(members, member);
-    room.drawBehind(nearer, () => applyMember(room, member, (row) => nearer(row).drawn));
+    room.drawBehind(nearer, () => applyMember(room, member, walks, (row) => nearer(row).drawn));
   }
 }
 
@@ -81,18 +97,46 @@ export function applyBuildingRecord(room: RoomBuilder, record: BuildingRecord): 
 function applyMember(
   room: RoomBuilder,
   { records }: BuildingMember,
+  walks: RoofWalks,
   hidden: (row: number) => ReadonlySet<string> = () => new Set(),
 ): void {
   const [record] = records as [BuildingRecord];
   if (record.kind === "block") {
     const { cells } = blockGroup(records);
+    // Its windows are where they were before any of it came down.
+    const whole = blockGroup(records.map(({ damage: _damage, ...one }) => one)).cells;
+    const left = new Set(
+      cells
+        .filter(({ kind, bent, gone }) => kind === "wall" && bent === undefined && !gone)
+        .map(({ x, y, of }) => `${of},${x},${y}`),
+    );
+    const { ladders } = walks;
     room.stampFlatBlocks(
       records.map((one, of) => {
-        const door = resolveDoor(one);
-        const windows = blockWindows(one, blockFronts(one, of, cells), door);
-        return { record: one, windows, ...(door ? { door } : {}) };
+        const hung = resolveDoor(one);
+        const door = hung && { ...hung, rowsUp: doorRise(records, of, hung.prefab.w) ?? 0 };
+        const row = one.y + one.depth - 1;
+        const ladder = ladders.find(
+          ({ x, top }) =>
+            x === one.x + (one.terrace?.ladder ?? NaN) && top === row - blockWallRows(one),
+        );
+        const windows = blockWindows(one, blockFronts(one, of, whole), door).filter(
+          ({ prefab, col, rowsUp = 0 }) =>
+            (!ladder || one.x + col > ladder.x || one.x + col + prefab.w <= ladder.x) &&
+            Array.from({ length: prefab.w * prefab.h }, (_, i) => {
+              const up = rowsUp + Math.floor(i / prefab.w);
+              return `${of},${one.x + col + (i % prefab.w)},${row - up}`;
+            }).every((tile) => left.has(tile)),
+        );
+        return {
+          record: one,
+          windows,
+          ...(door ? { door } : {}),
+          ...(ladder ? { ladder } : {}),
+        };
       }),
     );
+    room.stampIronwork(blockIronwork(records).ironwork);
     return;
   }
   const yBase = record.y + record.depth - 1;
@@ -119,7 +163,7 @@ function applyMember(
       ...(front ? { door: front } : {}),
       ...(windows.length ? { windows } : {}),
     });
-    room.stampIronwork(record);
+    room.stampIronwork(buildingIronwork(record));
     return;
   }
   room.stampBandedBuilding(record.x, yBase, record.width, {
@@ -131,7 +175,7 @@ function applyMember(
     ...(front ? { door: front } : {}),
     ...(windows.length ? { windows } : {}),
   });
-  room.stampIronwork(record);
+  room.stampIronwork(buildingIronwork(record));
 }
 
 function applyTimberRecord(
@@ -234,7 +278,7 @@ function resolveWindows(
 function blockWindows(
   record: BuildingRecord,
   fronts: readonly BlockFront[],
-  door: { prefab: Prefab; col: number } | undefined,
+  door: { prefab: Prefab; col: number; rowsUp: number } | undefined,
 ): BrickWindow[] {
   const prefab = resolveWindowStyle(record);
   if (!prefab) return [];
@@ -244,7 +288,7 @@ function blockWindows(
       .filter(({ to }) => to > low)
       .map(({ from, to }) => ({ from: Math.max(0, from - low), to: to - low }));
     if (prefab.w > w || prefab.h > wallRows) return [];
-    const isHere = door && low === 0 && door.col >= col && door.col < col + w;
+    const isHere = door && low === door.rowsUp && door.col >= col && door.col < col + w;
     return blockWindowLayout({
       width: w,
       wallRows,
@@ -297,9 +341,11 @@ function buildingPacks(record: BuildingRecord): ProcessedPack[] {
     record.kind === "block" ? gameTops()[record.roofFamily] : undefined,
   ];
   packs.push(...gamePropPacks().filter(({ pack }) => own.some((art) => art?.pack === pack.name)));
-  if (isOfCity(record)) packs.push(PACK_CITY_FRONTS);
+  if (isOfCity(record) || record.terrace?.ladder !== undefined) packs.push(PACK_CITY_FRONTS);
   const sheets = new Set<string>();
-  if (record.kind === "block" && record.corners && canBend(record)) {
+  if (record.kind === "block" && isSlope(record.roofRecipe)) {
+    sheets.add(cornerArt(record).top.pack);
+  } else if (record.kind === "block" && record.corners && canBend(record)) {
     const { walls, top, edge } = cornerArt(record);
     for (const art of [...walls, top, edge]) if (art) sheets.add(art.pack);
   }
@@ -307,7 +353,12 @@ function buildingPacks(record: BuildingRecord): ProcessedPack[] {
     for (const art of cornerArt(record).ledges.slice(0, -1)) sheets.add(art.pack);
   }
   if (sheets.size) {
-    packs.push(...[...CITY_CORNER_PACKS, ...gamePropPacks()].filter(({ pack }) => sheets.has(pack.name)));
+    const all = [...CITY_CORNER_PACKS, ...SLOPED_ROOF_PACKS, ...gamePropPacks()];
+    packs.push(...all.filter(({ pack }) => sheets.has(pack.name)));
+  }
+  if (record.kind === "block" && record.damage) {
+    const sheets = new Set(damageArt(record).map(({ pack }) => pack));
+    packs.push(PACK_CITY_DAMAGE, ...gamePropPacks().filter(({ pack }) => sheets.has(pack.name)));
   }
   return packs;
 }
@@ -315,7 +366,9 @@ function buildingPacks(record: BuildingRecord): ProcessedPack[] {
 /** Whether any of it is drawn from the modern street's sheet. */
 const isOfCity = (record: BuildingRecord): boolean =>
   record.roofRecipe === ROOF_FLAT.id ||
-  (record.kind === "block" && !Object.hasOwn(gameTops(), record.roofFamily)) ||
+  (record.kind === "block" &&
+    !record.roofRecipe &&
+    !Object.hasOwn(gameTops(), record.roofFamily)) ||
   Boolean((record.storefront && record.shopLit) || record.balconies?.length || record.fireEscape);
 
 /**

@@ -247,7 +247,7 @@ describe("flat blocks", () => {
       [{ depth: 1 }, "2 to 16 tiles deep"],
       [{ roofFamily: "slate-mauve" }, "unknown flat roof"],
       [{ storefront: STOREFRONT_FAMILIES[0]!.id }, "no storefront"],
-      [{ fireEscape: { col: 0 } }, "go on brick"],
+      [{ wallRows: 4, fireEscape: { col: 0 } }, "a floor above the street"],
     ];
     for (const [over, why] of cases) {
       expect(validateBuildingRecord(block(0, 0, over))).toContain(why);
@@ -281,7 +281,11 @@ describe("buildingDoorways", () => {
     }));
   const houses = [
     brick(20, 40, { door: { prefab: doorPrefab, col: 1 } }),
-    block(20, 40, { roofRecipe: "bunker", door: { prefab: doorPrefab, col: 1 } }),
+    block(20, 40, {
+      roofRecipe: "hipped",
+      roofFamily: "cobalt",
+      door: { prefab: doorPrefab, col: 1 },
+    }),
   ];
 
   it.each([...cabins, ...houses].map((record) => [record.roofRecipe, record] as const))(

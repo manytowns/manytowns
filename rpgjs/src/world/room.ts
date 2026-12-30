@@ -4,6 +4,16 @@
  * have to agree on where the walls are.
  */
 import type { Cell } from "./paths.ts";
+import {
+  heightOf,
+  type HighBox,
+  levelOfArea,
+  onGroundOnly,
+  overGround,
+  roofEdges,
+  roofsOf,
+  zOf,
+} from "./roofs.ts";
 import { stageFloor } from "./stage.ts";
 
 export const TILE = 32;
@@ -17,6 +27,8 @@ export const GID = 0x0f_ff_ff_ff;
 export interface Point {
   x: number;
   y: number;
+  /** How high they are, as RPG-JS counts it: 0 on the ground (roofs.ts). */
+  z?: number;
 }
 export interface Box extends Point {
   width: number;
@@ -78,6 +90,8 @@ export interface Area extends Box {
   id: string;
   name: string;
   properties: AreaProperty[];
+  /** The only height it is for, in rows. Without one, it is for everybody over that ground. */
+  level?: number;
 }
 export type Entity = Point & { prefabRef: { collectionName: string; id: string } };
 export interface Wam {
@@ -107,10 +121,17 @@ export interface Exit extends Box {
   to: string;
   /** Whoever stands at it goes in only when they walk at it, not along the street past it. */
   isFront: boolean;
+  level?: number;
 }
 
 export const property = (from: { properties?: Property[] }, name: string): unknown =>
   from.properties?.find((one) => one.name === name)?.value;
+
+/** Marks the areas of a map with roofs with how high they are. */
+export function markLevels(map: TiledMap, wam: Wam): void {
+  if (!roofsOf(map).heights.length) return;
+  for (const area of wam.areas) area.level = levelOfArea(map, area);
+}
 
 /** Every layer that isn't a folder, with its folders' names in front: "above/roof". */
 export function* allLayers(
@@ -142,10 +163,12 @@ export const beside = (file: string, name: string): string => new URL(name, file
 export const feetOf = ({ x, y }: Point): Point => ({ x: x + FEET.w / 2, y: y + FEET.h / 2 });
 /** RPG-JS counts from the top left of the feet, the game's scripts from the figure's middle. */
 export const toMiddle = (at: Point): Point => ({
+  ...at,
   x: feetOf(at).x,
   y: feetOf(at).y - MIDDLE_ABOVE_FEET,
 });
-export const fromMiddle = ({ x, y }: Point): Point => ({
+export const fromMiddle = ({ x, y, ...high }: Point): Point => ({
+  ...high,
   x: x - FEET.w / 2,
   y: y + MIDDLE_ABOVE_FEET - FEET.h / 2,
 });
@@ -165,8 +188,12 @@ export const middleOf = ([column, row]: Cell): Point => ({
   x: (column + 0.5) * TILE,
   y: row * TILE,
 });
-export const standsIn = (at: Point, { x, y, width, height }: Box): boolean => {
-  const feet = feetOf(at);
+export const standsIn = (
+  at: Point,
+  { x, y, width, height, level }: Box & { level?: number },
+): boolean => {
+  if (level !== undefined && heightOf(at) !== level) return false;
+  const feet = feetOf(level === undefined ? overGround(at) : at);
   return feet.x >= x && feet.x < x + width && feet.y >= y && feet.y < y + height;
 };
 
@@ -198,9 +225,12 @@ const AT_DOOR_PX = 14;
  * The doors drawn in the front of a house, seen from the street. Nobody can stand in one: they stop
  * in front of it, and go in from there. A way out, at the foot of a room, is an open doorway.
  */
-export function frontDoors(map: TiledMap, wam: Wam, ground = solidGround(map)): Box[] {
+export function frontDoors(map: TiledMap, wam: Wam, ground = solidGround(map)): Area[] {
   const isWall = (column: number, row: number) => ground[row * map.width + column] !== false;
-  return wam.areas.filter(({ name, properties, x, y, width, height }) => {
+  const { doors } = roofsOf(map);
+  return wam.areas.filter(({ name, properties, x, y, width, height, level }) => {
+    if (level)
+      return doors.some((door) => door.y === Math.round(y / TILE) && door.height === level);
     if (!name.startsWith("door-") && !properties.some(({ type }) => type === "exit")) return false;
     const [left, top] = [Math.round(x / TILE), Math.round(y / TILE)];
     const [right, bottom] = [left + Math.round(width / TILE), top + Math.round(height / TILE)];
@@ -217,9 +247,10 @@ export function frontDoors(map: TiledMap, wam: Wam, ground = solidGround(map)): 
 export const reachOf = (area: Box, fronts: readonly Box[]): Box =>
   fronts.includes(area) ? { ...area, height: area.height + AT_DOOR_PX } : area;
 
-/** Which squares props and front doors stop people on. */
-function onGround(map: TiledMap, wam: Wam, props: Props): boolean[] {
+/** Which squares props and front doors stop people on, who are this high. */
+function standingOn(map: TiledMap, wam: Wam, props: Props, level = 0): boolean[] {
   const squares = new Array<boolean>(map.width * map.height).fill(false);
+  const roofs = roofsOf(map);
   const isFloor = stageFloor(map, wam);
   for (const { x, y, prefabRef } of Object.values(wam.entities ?? {})) {
     if (isFloor({ x, y }, props.get(prefabRef.id))) continue;
@@ -227,27 +258,36 @@ function onGround(map: TiledMap, wam: Wam, props: Props): boolean[] {
       line.forEach((blocked, along) => {
         const column = Math.floor(x / TILE) + along;
         const row = Math.floor(y / TILE) + down;
-        if (blocked && column >= 0 && column < map.width && row >= 0 && row < map.height) {
+        const isOnMap = column >= 0 && column < map.width && row >= 0 && row < map.height;
+        if (blocked && isOnMap && roofs.at(column, row) === level) {
           squares[row * map.width + column] = true;
         }
       }),
     );
   }
-  for (const { x, y, width } of frontDoors(map, wam)) {
+  // The edge of the roof is before a door up there.
+  for (const { x, y, width } of level ? [] : frontDoors(map, wam).filter((one) => !one.level)) {
     const from = Math.round(y / TILE) * map.width + Math.round(x / TILE);
     squares.fill(true, from, from + Math.round(width / TILE));
   }
   return squares;
 }
 
-function solidSquares(map: TiledMap, wam: Wam, props: Props): boolean[] {
-  const covered = onGround(map, wam, props);
-  return solidGround(map).map((isSolid, i) => isSolid || covered[i]!);
+function solidSquares(map: TiledMap, wam: Wam, props: Props, level = 0): boolean[] {
+  const covered = standingOn(map, wam, props, level);
+  const roofs = roofsOf(map);
+  const own = level
+    ? covered.map((_, i) => {
+        const [column, row] = [i % map.width, Math.floor(i / map.width)];
+        return !roofs.isFloor(level, column, row) || roofs.isTaken(level, column, row);
+      })
+    : solidGround(map);
+  return own.map((isSolid, i) => isSolid || covered[i]!);
 }
 
-/** The same, a line for each row: 1 where nobody can stand. */
-export function gridOf(map: TiledMap, wam: Wam, props: Props): number[][] {
-  const squares = solidSquares(map, wam, props);
+/** The same, a line for each row: 1 where nobody can stand, or nobody on a roof this high. */
+export function gridOf(map: TiledMap, wam: Wam, props: Props, level = 0): number[][] {
+  const squares = solidSquares(map, wam, props, level);
   return Array.from({ length: map.height }, (_, row) =>
     squares.slice(row * map.width, (row + 1) * map.width).map(Number),
   );
@@ -280,11 +320,26 @@ function boxes(squares: boolean[], columns: number, rows: number): Box[] {
   return done;
 }
 
-export const wallsOf = (map: TiledMap) =>
-  boxes(solidGround(map), map.width, map.height).map((box, i) => ({ id: `wall-${i}`, ...box }));
+export const wallsOf = (map: TiledMap): (HighBox & { id: string })[] =>
+  [
+    ...onGroundOnly(map, boxes(solidGround(map), map.width, map.height)),
+    ...roofEdges(map),
+    ...roofsOf(map).heights.flatMap((height) => {
+      const taken = Array.from({ length: map.width * map.height }, (_, i) =>
+        roofsOf(map).isTaken(height, i % map.width, Math.floor(i / map.width)),
+      );
+      return raised(boxes(taken, map.width, map.height), height);
+    }),
+  ].map((box, i) => ({ id: `wall-${i}`, ...box }));
+const raised = (all: Box[], height: number): HighBox[] =>
+  all.map((box) => ({ ...box, z: zOf(height), zHeight: 1 }));
 /** Apart from the walls, because staff move props while people are in the room. */
-export const propWallsOf = (map: TiledMap, wam: Wam, props: Props): Box[] =>
-  boxes(onGround(map, wam, props), map.width, map.height);
+export const propWallsOf = (map: TiledMap, wam: Wam, props: Props): HighBox[] => [
+  ...onGroundOnly(map, boxes(standingOn(map, wam, props), map.width, map.height)),
+  ...roofsOf(map).heights.flatMap((height) =>
+    raised(boxes(standingOn(map, wam, props, height), map.width, map.height), height),
+  ),
+];
 
 /**
  * Where whoever something solid was put down on goes: the nearest square they could have walked to
@@ -369,9 +424,18 @@ export function exitsOf(wam: Wam, room: string, fronts: readonly Box[] = []): Ex
         if (areaName) to.hash = areaName;
         const { x, y, width, height } = reachOf(area, fronts);
         const isFront = fronts.includes(area);
+        const high = area.level === undefined ? {} : { level: area.level };
         // Another world keeps its whole address: the server is asked whether that way is open.
         const isHere = to.origin === here.origin;
-        return { x, y, width, height, isFront, to: isHere ? to.pathname + to.hash : to.href };
+        return {
+          x,
+          y,
+          width,
+          height,
+          isFront,
+          ...high,
+          to: isHere ? to.pathname + to.hash : to.href,
+        };
       }),
   );
 }

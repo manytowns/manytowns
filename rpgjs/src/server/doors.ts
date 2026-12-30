@@ -1,6 +1,7 @@
 import type { RpgPlayer } from "@rpgjs/server";
 import type { IndoorDoor } from "../shared/indoor-doors";
 import { type Doorway, doorwaysOf, feetAreIn, inPixels } from "../world/doors.ts";
+import { onGroundOnly } from "../world/roofs.ts";
 import type { Box } from "../world/room";
 import type { Room } from "./rooms";
 
@@ -42,6 +43,11 @@ export function mindDoors() {
     if (room) one.doorways = doorwaysOf(one.doors, room);
   }
 
+  const solidIn = ({ room }: Minded, boxes: Box[]) => {
+    const map = rooms.get(room)?.map;
+    return map ? onGroundOnly(map, boxes) : boxes;
+  };
+
   /** A door can't shut on somebody: it stays passable until they are out of the way. */
   function swing(one: Minded): void {
     const feet = one.map
@@ -56,7 +62,7 @@ export function mindDoors() {
     const now = JSON.stringify(boxes);
     if (now === one.solid) return;
     one.solid = now;
-    one.map.replaceStreamedStaticHitboxes(HITBOXES, boxes);
+    one.map.replaceStreamedStaticHitboxes(HITBOXES, solidIn(one, boxes));
     one.map.broadcast("doors", boxes);
   }
   setInterval(() => {
@@ -137,7 +143,8 @@ export function mindDoors() {
     },
     /** RPG-JS started the room's walls over, without the doors. */
     layAgain(map: any): void {
-      map.replaceStreamedStaticHitboxes(HITBOXES, this.shut(map));
+      const one = minded.get(map);
+      map.replaceStreamedStaticHitboxes(HITBOXES, one ? solidIn(one, this.shut(map)) : []);
     },
     look: (map: any) => void look(map),
     /** What nobody gets through now. */

@@ -75,13 +75,15 @@ function readDeed(deed: any): Deed | null {
   }
 }
 
+/** `z`: how high they are, as we said it ourselves of somebody on a roof. */
+const placeIn = ({ x, y, z }: Point): Point => ({ x, y, ...(Number.isFinite(z) && { z }) });
 export function readAsked(body: any): Asked | null {
   const { room, ask, from, to, by, who } = body ?? {};
   if (typeof room !== "string" || !URL.canParse(room)) return null;
   if (ask === "who") return { room, ask };
   if (ask === "sight")
     return isPoint(from) && isPoint(to)
-      ? { room, ask, from: { x: from.x, y: from.y }, to: { x: to.x, y: to.y } }
+      ? { room, ask, from: placeIn(from), to: placeIn(to) }
       : null;
   if (ask === "unseen") return typeof by === "string" ? { room, ask, by } : null;
   const deed = ask === "do" && typeof who === "string" ? readDeed(body.deed) : null;
