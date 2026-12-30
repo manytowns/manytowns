@@ -499,6 +499,21 @@ describe("publishing the world", () => {
     expect(asked).toEqual([]);
   });
 
+  it("says so when a release is too big", async () => {
+    const response = await store.inject({
+      method: "POST",
+      url: "/upload",
+      headers: {
+        ...auth,
+        "content-type": "multipart/form-data; boundary=x",
+        "content-length": "536870913",
+      },
+      payload: "x",
+    });
+    expect(response.statusCode).toBe(413);
+    expect(response.json().message).toContain("over 512 MB");
+  });
+
   it("refuses the retired ceremony", async () => {
     const answer = await store.inject({
       method: "POST",

@@ -154,6 +154,11 @@ export function buildMapStore(options: MapStoreOptions): FastifyInstance {
     if (error instanceof Frozen) return reply.code(409).send({ error: "freeze_active" });
     if (error instanceof RoomsRefused)
       return reply.code(409).send({ error: "rooms_refused", message: error.message });
+    if (error.statusCode === 413) {
+      const most = (request.routeOptions.bodyLimit ?? MOST_WAM_BYTES) / MB;
+      const message = `That is over ${most} MB, the most that map storage takes here.`;
+      return reply.code(413).send({ error: "too_large", message });
+    }
     if (error.statusCode && error.statusCode < 500)
       return reply.code(error.statusCode).send({ error: "bad_request" });
     request.log.error({ err: error }, "map store");
