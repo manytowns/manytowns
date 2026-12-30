@@ -1,15 +1,19 @@
 import sharp from "sharp";
-import { eq, schema } from "@manytowns/db";
-import { afterEach, beforeAll, describe, expect, it } from "vitest";
+import Fastify, { type FastifyInstance } from "fastify";
+import { eq, schema, sql } from "@manytowns/db";
+import { afterAll, afterEach, beforeAll, describe, expect, it } from "vitest";
 import type { ArtResponse } from "../../src/chat/rp-art.ts";
 import { signRoomToken } from "../../src/room-token.ts";
 import { app, config, db } from "../support/api-harness.ts";
+import { registerManagerScopeGuards } from "../../src/routes/manager.ts";
+import { registerArtIntakeRoutes } from "../../src/routes/manager/art-intake-routes.ts";
 
 export function registerPlayerArtCases() {
   describe("player art", () => {
     let serial = 0;
     let sprite = "";
     let photo = "";
+    let intake: FastifyInstance;
 
     beforeAll(async () => {
       const image = (width: number, height: number) =>
@@ -19,7 +23,17 @@ export function registerPlayerArtCases() {
       const url = (bytes: Buffer) => `data:image/png;base64,${bytes.toString("base64")}`;
       sprite = url(await image(32, 64));
       photo = url(await image(300, 200));
+      intake = Fastify();
+      await intake.register(
+        async (scope) => {
+          registerManagerScopeGuards(scope, config, db);
+          registerArtIntakeRoutes(scope, config, db);
+        },
+        { prefix: "/manager" },
+      );
+      await intake.ready();
     });
+    afterAll(async () => intake?.close());
 
     async function seed(over: { isStaff?: boolean; isGm?: boolean; character?: string } = {}) {
       serial += 1;
@@ -69,6 +83,105 @@ export function registerPlayerArtCases() {
       sprite,
       picture: photo,
       ...over,
+    });
+
+    const staffCall = (
+      actor: Awaited<ReturnType<typeof seed>> | null,
+      url: string,
+      payload?: object,
+      origin = config.appExternalUrl,
+    ) =>
+      intake.inject({
+        method: payload ? "POST" : "GET",
+        url,
+        ...(payload ? { payload } : {}),
+        headers: actor
+          ? {
+              "x-manytowns-proxy-assertion": config.proxyAssertionToken,
+              "x-authentik-uid": actor.player.authentikSub,
+              "x-authentik-email": actor.email,
+              "x-authentik-username": actor.player.displayName,
+              origin,
+            }
+          : {},
+      });
+
+    it("staff intake keeps entry, files and mutations behind the manager gate", async () => {
+      const player = await seed();
+      const staff = await seed({ isStaff: true });
+      for (const url of [
+        "/manager/assets/add",
+        "/manager/assets/add/prop",
+        "/manager/assets/add/pack",
+        "/manager/assets/add/prop.json",
+      ]) {
+        expect((await staffCall(null, url)).statusCode).toBe(401);
+        expect((await staffCall(player, url)).statusCode).toBe(403);
+        const response = await staffCall(staff, url);
+        expect(response.statusCode, response.body).toBe(200);
+        expect(response.headers["x-frame-options"]).toBe("DENY");
+      }
+      expect(
+        (
+          await staffCall(
+            staff,
+            "/manager/assets/add/prop/send",
+            submission(),
+            "https://other.example.com",
+          )
+        ).statusCode,
+      ).toBe(403);
+      expect(await db.select().from(schema.playerArt)).toEqual([]);
+    });
+
+    it("staff intake retains upload ownership and Added art placement without making a registry prop", async () => {
+      const owner = await seed({ isStaff: true });
+      const other = await seed();
+      const gm = await seed({ isGm: true });
+      const count = async () =>
+        (await db.execute(sql`select count(*)::int as n from asset_registry`)).rows[0];
+      const before = await count();
+      const sent = await staffCall(
+        owner,
+        "/manager/assets/add/prop/send",
+        submission({ name: "Small shelf" }),
+      );
+      expect(sent.statusCode, sent.body).toBe(200);
+      const id = sent.json<ArtResponse>().added!;
+      const [row] = await db.select().from(schema.playerArt).where(eq(schema.playerArt.id, id));
+      expect(row).toMatchObject({
+        playerId: owner.player.id,
+        name: "Small shelf",
+        state: "approved",
+        reviewedByPlayerId: owner.player.id,
+      });
+      expect(await count()).toEqual(before);
+      expect((await place(owner.email, id)).statusCode).toBe(200);
+      expect((await place(gm.email, id)).statusCode).toBe(200);
+      expect((await place(other.email, id)).statusCode).toBe(403);
+      expect((await call(other.email, `/chat/art/picture/${id}`)).statusCode).toBe(404);
+      expect((await staffCall(gm, `/manager/assets/add/prop/picture/${id}`)).statusCode).toBe(200);
+    });
+
+    it("staff intake reviews the existing player submission without replacing its identity", async () => {
+      const player = await seed();
+      const staff = await seed({ isStaff: true });
+      const id = await send(player.email, { name: "Small table" });
+      expect((await seen(player.email, id))!.state).toBe("waiting");
+      const reviewed = await staffCall(staff, "/manager/assets/add/prop/review", {
+        id,
+        approve: true,
+      });
+      expect(reviewed.statusCode, reviewed.body).toBe(200);
+      const [row] = await db.select().from(schema.playerArt).where(eq(schema.playerArt.id, id));
+      expect(row).toMatchObject({
+        id,
+        playerId: player.player.id,
+        name: "Small table",
+        state: "approved",
+        reviewedByPlayerId: staff.player.id,
+      });
+      expect((await place(player.email, id)).statusCode).toBe(200);
     });
 
     async function send(email: string, over: object = {}): Promise<string> {
