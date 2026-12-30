@@ -23,8 +23,8 @@
       }
     ]
   },
-  "inputSnapshotHash": "5668a799a8075bb7cf3f2d08d559fdedb050ff5b86e4f9e74cda3ece4d05ad78",
-  "contentHash": "6adc45f9112f3947e4f487ec4247bffb8c390d5f7a5a2940ae2556bd525dd041",
+  "inputSnapshotHash": "24d033ccd4025753d4faedaca8513c29f973bb342af33acba4b64f3f7864031f",
+  "contentHash": "86cbd111250596b046778556a148abccc4db52b9da00271189bc115853293645",
   "runtimeArtifacts": [
     {
       "path": "ATTRIBUTION.md",
@@ -319,6 +319,66 @@
       "role": "tileset",
       "sha256": "ac4e3c777f70b41a6920a52de6a29efccb32ad5c0039320976a278cc5d38bafa",
       "byteLength": 12516
+    },
+    {
+      "path": "lobby/tilesets/city-corners-brown.png",
+      "role": "tileset",
+      "sha256": "e69ef12a554d2310df8b3a300d3e8f2e053d01c61b5fa8998812349bbdc4e484",
+      "byteLength": 22745
+    },
+    {
+      "path": "lobby/tilesets/city-corners-cream.png",
+      "role": "tileset",
+      "sha256": "6346dfb729ebbd2208be6cc4d13d0216b12da8f165a6d9e7f402de081290e4c2",
+      "byteLength": 22846
+    },
+    {
+      "path": "lobby/tilesets/city-corners-maroon.png",
+      "role": "tileset",
+      "sha256": "e8f795c88bbc97ac2e1116604ff240a8f4cf7f4200fc54740dc7388b586327bd",
+      "byteLength": 22813
+    },
+    {
+      "path": "lobby/tilesets/city-corners-orange.png",
+      "role": "tileset",
+      "sha256": "73abd3179f10cfd5689fe7fe752a6acea522920632ed3699fb726114732243a9",
+      "byteLength": 22808
+    },
+    {
+      "path": "lobby/tilesets/city-corners-pale-mortar.png",
+      "role": "tileset",
+      "sha256": "db4fb0eb6e6575ea03b2a52c03c218ccb8ec8399408c8c226a5da1a6b8c154fe",
+      "byteLength": 22820
+    },
+    {
+      "path": "lobby/tilesets/city-corners-red.png",
+      "role": "tileset",
+      "sha256": "0c2fa1baa1641e364eedeae5f30a769b1d2a63f53fb3d560981c4d8b5305afa3",
+      "byteLength": 22813
+    },
+    {
+      "path": "lobby/tilesets/city-corners-rose.png",
+      "role": "tileset",
+      "sha256": "d95e3530d74b1a70a2bed69acc5eca0921da45f8640c513537e3f8ac085ddbd2",
+      "byteLength": 22808
+    },
+    {
+      "path": "lobby/tilesets/city-corners-slate.png",
+      "role": "tileset",
+      "sha256": "3f6bf02a3aadd9e12a66ba9212a5cef4e982f12c053fe217ece4039e8876fbe7",
+      "byteLength": 22768
+    },
+    {
+      "path": "lobby/tilesets/city-corners-soot.png",
+      "role": "tileset",
+      "sha256": "181e770dd43a032033ccbf757456a826c38b42a323a283922c94bbc9d1c31a4f",
+      "byteLength": 22727
+    },
+    {
+      "path": "lobby/tilesets/city-corners-tan.png",
+      "role": "tileset",
+      "sha256": "56fde496961ecb86fe32a9ee2d1884edfadbaa45af8d0e1f54dfc703af7df6f0",
+      "byteLength": 22790
     },
     {
       "path": "lobby/tilesets/city-fronts.png",
@@ -979,6 +1039,66 @@
       "role": "tileset",
       "sha256": "ac4e3c777f70b41a6920a52de6a29efccb32ad5c0039320976a278cc5d38bafa",
       "byteLength": 12516
+    },
+    {
+      "path": "modules/tilesets/city-corners-brown.png",
+      "role": "tileset",
+      "sha256": "e69ef12a554d2310df8b3a300d3e8f2e053d01c61b5fa8998812349bbdc4e484",
+      "byteLength": 22745
+    },
+    {
+      "path": "modules/tilesets/city-corners-cream.png",
+      "role": "tileset",
+      "sha256": "6346dfb729ebbd2208be6cc4d13d0216b12da8f165a6d9e7f402de081290e4c2",
+      "byteLength": 22846
+    },
+    {
+      "path": "modules/tilesets/city-corners-maroon.png",
+      "role": "tileset",
+      "sha256": "e8f795c88bbc97ac2e1116604ff240a8f4cf7f4200fc54740dc7388b586327bd",
+      "byteLength": 22813
+    },
+    {
+      "path": "modules/tilesets/city-corners-orange.png",
+      "role": "tileset",
+      "sha256": "73abd3179f10cfd5689fe7fe752a6acea522920632ed3699fb726114732243a9",
+      "byteLength": 22808
+    },
+    {
+      "path": "modules/tilesets/city-corners-pale-mortar.png",
+      "role": "tileset",
+      "sha256": "db4fb0eb6e6575ea03b2a52c03c218ccb8ec8399408c8c226a5da1a6b8c154fe",
+      "byteLength": 22820
+    },
+    {
+      "path": "modules/tilesets/city-corners-red.png",
+      "role": "tileset",
+      "sha256": "0c2fa1baa1641e364eedeae5f30a769b1d2a63f53fb3d560981c4d8b5305afa3",
+      "byteLength": 22813
+    },
+    {
+      "path": "modules/tilesets/city-corners-rose.png",
+      "role": "tileset",
+      "sha256": "d95e3530d74b1a70a2bed69acc5eca0921da45f8640c513537e3f8ac085ddbd2",
+      "byteLength": 22808
+    },
+    {
+      "path": "modules/tilesets/city-corners-slate.png",
+      "role": "tileset",
+      "sha256": "3f6bf02a3aadd9e12a66ba9212a5cef4e982f12c053fe217ece4039e8876fbe7",
+      "byteLength": 22768
+    },
+    {
+      "path": "modules/tilesets/city-corners-soot.png",
+      "role": "tileset",
+      "sha256": "181e770dd43a032033ccbf757456a826c38b42a323a283922c94bbc9d1c31a4f",
+      "byteLength": 22727
+    },
+    {
+      "path": "modules/tilesets/city-corners-tan.png",
+      "role": "tileset",
+      "sha256": "56fde496961ecb86fe32a9ee2d1884edfadbaa45af8d0e1f54dfc703af7df6f0",
+      "byteLength": 22790
     },
     {
       "path": "modules/tilesets/city-fronts.png",
@@ -1681,8 +1801,8 @@
     {
       "path": "build-inputs.json",
       "role": "input-snapshot",
-      "sha256": "0879e5d4e1f5625c12be241d7298409a346c59b81cf16c300de002d7564e998c",
-      "byteLength": 15004
+      "sha256": "bef60d0f312b895b471b0944c0382b03283c2321556dbe975ed93fa859c0d577",
+      "byteLength": 15085
     },
     {
       "path": "inputs/asset-catalog.json",
@@ -1783,8 +1903,8 @@
     {
       "path": "inputs/runtime-source-manifest.json",
       "role": "input-snapshot",
-      "sha256": "16e4ec98e1421ddb2de0cf124150bbc8723ad956ba9d63a61ab8c998d639fde1",
-      "byteLength": 124051
+      "sha256": "5a9a6b117ef33bd2d2eff82dd0a041251db9af38a9b3fc958352a87fe13ea4d7",
+      "byteLength": 130135
     },
     {
       "path": "inputs/sprite-prefabs.json",

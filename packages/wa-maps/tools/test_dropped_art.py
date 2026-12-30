@@ -291,7 +291,7 @@ class DroppedArt(unittest.TestCase):
         sheet.paste(block(), (96, 0))
         self.put("Out/Yard_A2.png", sheet)
         self.run_it()
-        [ground] = self.made("grounds.json")["sheets"]
+        [ground, *_] = self.made("grounds.json")["sheets"]
         self.assertEqual(ground["shelf"], "Out")
         [tiles] = [one["tiles"] for one in ground["joining"].values()]
         self.assertEqual(sorted(one["around"] for one in tiles), sorted(cut.AROUND))
@@ -313,7 +313,7 @@ class DroppedArt(unittest.TestCase):
         ]
         dropped.write_sheet(beside, said)
         self.run_it()
-        [ground] = self.made("grounds.json")["sheets"]
+        [ground, *_] = self.made("grounds.json")["sheets"]
         self.assertEqual(
             [name for name, one in ground["joining"].items() if one.get("covers")], ["OWN_YARD_0"]
         )
@@ -390,7 +390,7 @@ class DroppedArt(unittest.TestCase):
         sheet["roofs"] = [roof]
         dropped.write_sheet(beside, sheet)
         self.run_it()
-        [ground] = self.made("grounds.json")["sheets"]
+        [ground, *_] = self.made("grounds.json")["sheets"]
         self.assertEqual(
             ground["roofs"],
             {"OWN_HOUSES_ROOF": {"x": 0, "y": 0, "w": 3, "h": 2, "label": "Tin roof"}},
@@ -417,7 +417,14 @@ class DroppedArt(unittest.TestCase):
         sheet.paste(face, (0, 144))
         self.put("Out/Yard_A4.png", sheet)
         self.run_it()
-        [ground] = self.made("grounds.json")["sheets"]
+        [ground, *corners] = self.made("grounds.json")["sheets"]
+        self.assertEqual([one["bent"] for one in corners], [
+            {kind: {name: 0}}
+            for name, one in ground["joining"].items()
+            for kind, needs in (("walls", "builds"), ("roofs", "covers"))
+            if one.get(needs)
+        ])  # fmt: skip
+        self.assertEqual([one["rows"] for one in corners], [5, 11])
         self.assertEqual(ground["grounds"], {})
         self.assertEqual([len(one["tiles"]) for one in ground["joining"].values()], [47, 47])
         made = cut.wall_from_rpg_maker(face, 48)

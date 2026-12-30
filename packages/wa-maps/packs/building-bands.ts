@@ -19,6 +19,7 @@
  * the detail layer, never as standalone rows (the v5 verify-panel blocker).
  */
 
+import { MOST_CORNER, type BlockCorners } from "./bent-walls.ts";
 import { gameLabel, gameRoofs, gameTops, gameWalls, type GameWall } from "../src/game-props.ts";
 import { FRONT_PREFABS } from "./brick-fronts.ts";
 import {
@@ -729,6 +730,8 @@ export interface BuildingRecord {
   floors: { family: string }[];
   /** How high the walls of a block are, in rows. The other kinds count floors. */
   wallRows?: number;
+  /** The corners of a block, when they aren't square. One where another part goes on stays square. */
+  corners?: BlockCorners;
   /** Optional ground-floor storefront family id. */
   storefront?: string;
   /**
@@ -875,6 +878,16 @@ function validateBlock(record: BuildingRecord): string | null {
   if (!blockRoofFamilies().some((f) => f.id === roofFamily)) {
     return `unknown flat roof "${roofFamily}"`;
   }
+  if (record.corners) {
+    const { shape, size } = record.corners;
+    const most = Object.hasOwn(MOST_CORNER, shape) ? MOST_CORNER[shape] : 0;
+    if (!Number.isInteger(size) || size < 1 || size > most) {
+      return `the corners of a block are cut off over 1 to ${MOST_CORNER.cut} tiles, or round over 1 to ${MOST_CORNER.round}`;
+    }
+    if (2 * size > Math.min(record.width, depth)) {
+      return "the corners of a block take at most half of each side";
+    }
+  }
   if (floors.length > 1) return "a block has one kind of wall";
   if (record.storefront) return "a block has no storefront";
   if (record.door?.sign) return "signs hang on brick buildings only";
@@ -919,6 +932,9 @@ export function validateBuildingRecord(
   const minW = minBuildingWidth(record.kind, record.roofRecipe);
   if (record.width < minW) return `${record.kind} needs width ≥ ${minW} (got ${record.width})`;
   if (record.depth < 1) return "depth must be ≥ 1";
+  if (record.corners && record.kind !== "block") {
+    return "only a flat block has corners that are cut off or round";
+  }
   if (record.wallRows !== undefined && record.kind !== "block") {
     return "only a block has walls of any height";
   }

@@ -21,6 +21,196 @@
       "byteLength": 7985
     },
     {
+      "packName": "city-corners-brown",
+      "productionSourcePath": "assets/lpc-city-fronts/city-corners-brown.png",
+      "fixtureSubstitute": {
+        "kind": "project-owned-deterministic-synthetic-png",
+        "generatorId": "two-module-project-owned-sparse-atlas-v1",
+        "geometry": {
+          "tileSize": 32,
+          "columns": 24,
+          "rows": 31,
+          "margin": 0,
+          "spacing": 0,
+          "width": 768,
+          "height": 992
+        }
+      },
+      "sha256": "7d79eb4abfa6874442e5f8af8d60aa8ab428c2f0ada618da40f57090b1af2cca",
+      "byteLength": 14508
+    },
+    {
+      "packName": "city-corners-cream",
+      "productionSourcePath": "assets/lpc-city-fronts/city-corners-cream.png",
+      "fixtureSubstitute": {
+        "kind": "project-owned-deterministic-synthetic-png",
+        "generatorId": "two-module-project-owned-sparse-atlas-v1",
+        "geometry": {
+          "tileSize": 32,
+          "columns": 24,
+          "rows": 31,
+          "margin": 0,
+          "spacing": 0,
+          "width": 768,
+          "height": 992
+        }
+      },
+      "sha256": "19c39797fb98dfd91a818b07440c62c586bf6ccedcbe5f7dfd99e942ca710e88",
+      "byteLength": 14529
+    },
+    {
+      "packName": "city-corners-maroon",
+      "productionSourcePath": "assets/lpc-city-fronts/city-corners-maroon.png",
+      "fixtureSubstitute": {
+        "kind": "project-owned-deterministic-synthetic-png",
+        "generatorId": "two-module-project-owned-sparse-atlas-v1",
+        "geometry": {
+          "tileSize": 32,
+          "columns": 24,
+          "rows": 31,
+          "margin": 0,
+          "spacing": 0,
+          "width": 768,
+          "height": 992
+        }
+      },
+      "sha256": "28fece28b7ea71a2dd287bb78162172b8d8947fcf7efb210962ab79a655b87bd",
+      "byteLength": 14535
+    },
+    {
+      "packName": "city-corners-orange",
+      "productionSourcePath": "assets/lpc-city-fronts/city-corners-orange.png",
+      "fixtureSubstitute": {
+        "kind": "project-owned-deterministic-synthetic-png",
+        "generatorId": "two-module-project-owned-sparse-atlas-v1",
+        "geometry": {
+          "tileSize": 32,
+          "columns": 24,
+          "rows": 31,
+          "margin": 0,
+          "spacing": 0,
+          "width": 768,
+          "height": 992
+        }
+      },
+      "sha256": "fd50cdfbc73ab0dff5936b3795d62a95a5a7cbeb7375e2d98151ac64477e2fed",
+      "byteLength": 14524
+    },
+    {
+      "packName": "city-corners-pale-mortar",
+      "productionSourcePath": "assets/lpc-city-fronts/city-corners-pale-mortar.png",
+      "fixtureSubstitute": {
+        "kind": "project-owned-deterministic-synthetic-png",
+        "generatorId": "two-module-project-owned-sparse-atlas-v1",
+        "geometry": {
+          "tileSize": 32,
+          "columns": 24,
+          "rows": 31,
+          "margin": 0,
+          "spacing": 0,
+          "width": 768,
+          "height": 992
+        }
+      },
+      "sha256": "4c7b793052d08ef3576a04bed6026c5216abf0c32fe7f661be34ecbfd3c24c4e",
+      "byteLength": 14498
+    },
+    {
+      "packName": "city-corners-red",
+      "productionSourcePath": "assets/lpc-city-fronts/city-corners-red.png",
+      "fixtureSubstitute": {
+        "kind": "project-owned-deterministic-synthetic-png",
+        "generatorId": "two-module-project-owned-sparse-atlas-v1",
+        "geometry": {
+          "tileSize": 32,
+          "columns": 24,
+          "rows": 31,
+          "margin": 0,
+          "spacing": 0,
+          "width": 768,
+          "height": 992
+        }
+      },
+      "sha256": "3555718af31185cefed8d92109821dac8272aa8d76cd619aac12517e106f0153",
+      "byteLength": 14543
+    },
+    {
+      "packName": "city-corners-rose",
+      "productionSourcePath": "assets/lpc-city-fronts/city-corners-rose.png",
+      "fixtureSubstitute": {
+        "kind": "project-owned-deterministic-synthetic-png",
+        "generatorId": "two-module-project-owned-sparse-atlas-v1",
+        "geometry": {
+          "tileSize": 32,
+          "columns": 24,
+          "rows": 31,
+          "margin": 0,
+          "spacing": 0,
+          "width": 768,
+          "height": 992
+        }
+      },
+      "sha256": "152eb64fa2260c86bdc3e86de3ef5daf42c97570f3241024d72b050f155a082d",
+      "byteLength": 14530
+    },
+    {
+      "packName": "city-corners-slate",
+      "productionSourcePath": "assets/lpc-city-fronts/city-corners-slate.png",
+      "fixtureSubstitute": {
+        "kind": "project-owned-deterministic-synthetic-png",
+        "generatorId": "two-module-project-owned-sparse-atlas-v1",
+        "geometry": {
+          "tileSize": 32,
+          "columns": 24,
+          "rows": 31,
+          "margin": 0,
+          "spacing": 0,
+          "width": 768,
+          "height": 992
+        }
+      },
+      "sha256": "776acca2caa8917eacd8ae05b6303798da67bb06865f6cbafab8682e075e657a",
+      "byteLength": 14533
+    },
+    {
+      "packName": "city-corners-soot",
+      "productionSourcePath": "assets/lpc-city-fronts/city-corners-soot.png",
+      "fixtureSubstitute": {
+        "kind": "project-owned-deterministic-synthetic-png",
+        "generatorId": "two-module-project-owned-sparse-atlas-v1",
+        "geometry": {
+          "tileSize": 32,
+          "columns": 24,
+          "rows": 31,
+          "margin": 0,
+          "spacing": 0,
+          "width": 768,
+          "height": 992
+        }
+      },
+      "sha256": "95221c67d9759078c2aaf6116fcab67590fd5c9c8eb2e4e6118fdaff86495f16",
+      "byteLength": 14518
+    },
+    {
+      "packName": "city-corners-tan",
+      "productionSourcePath": "assets/lpc-city-fronts/city-corners-tan.png",
+      "fixtureSubstitute": {
+        "kind": "project-owned-deterministic-synthetic-png",
+        "generatorId": "two-module-project-owned-sparse-atlas-v1",
+        "geometry": {
+          "tileSize": 32,
+          "columns": 24,
+          "rows": 31,
+          "margin": 0,
+          "spacing": 0,
+          "width": 768,
+          "height": 992
+        }
+      },
+      "sha256": "533c1f338adb4c6e82a3a1ba4afd5692fa6d4266be72192c928120a00d9e3b5d",
+      "byteLength": 14540
+    },
+    {
       "packName": "city-fronts",
       "productionSourcePath": "assets/lpc-city-fronts/city-fronts.png",
       "fixtureSubstitute": {

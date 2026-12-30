@@ -137,6 +137,9 @@ What changed for people who play or run a game, newest first.
   share one roof, so they make an L, a U or a ring round a yard. What is nearer covers what is behind it.
 - **Floors on top.** "Add a floor on top" puts a smaller, higher block on the roof of a flat one. It moves and rises with
   what it stands on.
+- **Angled and round walls.** "Corners" in the map maker cuts off the corners of a flat block or makes them round, up to a
+  whole round tower, in every brick and in your own walls and roofs. People can walk close past them. Run `dropped-art`
+  again to have them for walls of your own.
 - **Your own doors and windows for buildings.** Say in `dropped-art/look.html` that a thing is a door or a window, or write
   `hangs` in the file beside its sheet, and every building can have it. The map maker shows your own walls, roofs, doors
   and windows as pictures. A game or a setting can list windows as well as doors in `props/pieces.json`.

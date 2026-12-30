@@ -5,6 +5,7 @@
  * on it is drawn from that sheet, after the engine's: so no map of the engine's changes.
  */
 import { join } from "node:path";
+import type { BentArt } from "../packs/bent-walls.ts";
 import type { PackCatalogEntry } from "../packs/catalog/schema.ts";
 import type {
   PromotedPrefab,
@@ -90,6 +91,8 @@ export interface GameWall {
   tiles: readonly (readonly (readonly [number, number])[])[];
   /** Every tile by what is around it, as in ALL_AROUND. */
   around: Readonly<Record<string, readonly [number, number]>>;
+  /** Its pieces for corners that are cut off or round, when it has them. */
+  bent?: BentArt;
 }
 
 type GroundTile = { x: number; y: number; corners?: string; around?: string };
@@ -113,6 +116,9 @@ export interface GroundSheet extends Omit<PropSheet, "prefabs"> {
   joining?: Readonly<Record<string, JoiningGround>>;
   /** Roofs for buildings, by the names plans have for them. */
   roofs?: Readonly<Record<string, RoofPicture>>;
+  /** The pieces for corners that are cut off or round, for walls and roofs of flat blocks by their
+   * names: the row of this sheet they begin on (packs/bent-walls.ts). */
+  bent?: Readonly<Partial<Record<"walls" | "roofs", Readonly<Record<string, number>>>>>;
 }
 
 /** The largest a sheet can be, in tiles each way: phones show no picture over 4096 pixels, and each
@@ -496,7 +502,7 @@ export function readyProps(next?: GameProps): {
           ),
         };
         if (ground.builds) walls[name] = nine;
-        if (ground.covers) tops[name] = nine;
+        if (ground.covers) tops[name] = { ...nine };
       }
       for (const [name, roof] of Object.entries(sheet.roofs ?? {})) {
         const { x, y, w, h } = roof;
@@ -507,6 +513,17 @@ export function readyProps(next?: GameProps): {
         }
         roofs[name] = { pack: sheet.packName, x, y, w, h };
         call(name, roof);
+      }
+    }
+  }
+  // Their own sheets may come later.
+  for (const { grounds: sheets = [] } of propLayers(next)) {
+    for (const { packName: pack, bent = {} } of sheets) {
+      for (const [ready, rows] of [[walls, bent.walls], [tops, bent.roofs]] as const) {
+        for (const [name, row] of Object.entries(rows ?? {})) {
+          if (!ready[name]) throw new Error(`${pack} has corners for ${name}, which isn't there.`);
+          ready[name].bent = { pack, row };
+        }
       }
     }
   }

@@ -9,7 +9,8 @@ import {
   WALL_VICTORIAN,
   validateBuildingRecord,
 } from "../../packs/building-bands.ts";
-import { assembled, assembly, blockFronts, blockGroup, type BlockFront } from "../../packs/building-assembly.ts";
+import { CITY_CORNER_PACKS } from "../../packs/bent-walls.ts";
+import { assembled, assembly, blockFronts, blockGroup, canBend, cornerArt, type BlockFront } from "../../packs/building-assembly.ts";
 import {
   assemblyFault,
   buildingMembers,
@@ -292,6 +293,11 @@ function buildingPacks(record: BuildingRecord): ProcessedPack[] {
   ];
   packs.push(...gamePropPacks().filter(({ pack }) => own.some((art) => art?.pack === pack.name)));
   if (isOfCity(record)) packs.push(PACK_CITY_FRONTS);
+  if (record.kind === "block" && record.corners && canBend(record)) {
+    const { wall, top, edge } = cornerArt(record);
+    const sheets = new Set([wall, top, edge].map((art) => art?.pack));
+    packs.push(...[...CITY_CORNER_PACKS, ...gamePropPacks()].filter(({ pack }) => sheets.has(pack.name)));
+  }
   return packs;
 }
 

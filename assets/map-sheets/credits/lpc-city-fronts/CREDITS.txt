@@ -1,4 +1,4 @@
-city-fronts.png is made from "[LPC] Victorian Buildings" and "[LPC] Streets" by
+city-fronts.png and the city-corners sheets are made from "[LPC] Victorian Buildings" and "[LPC] Streets" by
 packages/wa-maps/tools/build_city_art.py. The shop windows, the brick and the posts were cut out of the
 first, lit, and joined into new pieces, and the tar of the flat roofs is the asphalt of the second. The
 railings, stairs, ladders and the things on the roofs were drawn for this project in the same colors. It
