@@ -9,6 +9,8 @@ import { cellOf, middleOf, type Point, TILE, type TiledMap, toMiddle } from "../
 const THERE_PX = 4;
 /** Somebody who gets no nearer for this long is held up. */
 const HELD_UP_MS = 700;
+/** And for this many steps: a slow computer takes few in that time. */
+const HELD_UP_STEPS = 8;
 /** Who follows somebody stays this far behind, and looks again this often. */
 const BEHIND_PX = 44;
 const LOOK_AGAIN_MS = 300;
@@ -34,6 +36,8 @@ interface Walk {
   points: Point[];
   nearest: number;
   since: number;
+  /** Steps since then. */
+  tried: number;
   /** The way of the step before, to see when they are past a point. */
   way?: Point;
   pace?: number;
@@ -74,7 +78,7 @@ export function walking(body: Body) {
   function setOut(points: Point[], pace?: number): Promise<boolean> {
     end(true);
     return new Promise((done) => {
-      walk = { points, nearest: Infinity, since: performance.now(), pace, done };
+      walk = { points, nearest: Infinity, since: performance.now(), tried: 0, pace, done };
       showPace();
     });
   }
@@ -139,8 +143,8 @@ export function walking(body: Body) {
     const way = { x: to.x - me.x, y: to.y - me.y };
     const left = Math.hypot(way.x, way.y);
     const now = performance.now();
-    if (left < walk.nearest - 0.5) Object.assign(walk, { nearest: left, since: now });
-    else if (now - walk.since > HELD_UP_MS) return end(true);
+    if (left < walk.nearest - 0.5) Object.assign(walk, { nearest: left, since: now, tried: 0 });
+    else if (++walk.tried > HELD_UP_STEPS && now - walk.since > HELD_UP_MS) return end(true);
     walk.way = way;
     body.step(way);
   }
