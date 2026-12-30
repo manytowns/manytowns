@@ -625,7 +625,7 @@ button:active:not(:disabled) {
 #prop-home {
   outline: 2px dashed var(--ink);
 }
-/* What is said under the bar, one below the other. */
+/* What is said under the bar, one below the other. ui.ts moves it clear of small pages and the lantern. */
 #notices {
   position: absolute;
   top: 72px;
@@ -636,12 +636,6 @@ button:active:not(:disabled) {
   align-items: center;
   gap: 10px;
   pointer-events: none;
-}
-/* Clear of the lantern, which stands in the corner. */
-@media (max-width: 800px) {
-  :has(> #lantern:not([hidden])) > #notices {
-    top: 126px;
-  }
 }
 #notices :is(p, button) {
   pointer-events: auto;

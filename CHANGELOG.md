@@ -232,6 +232,8 @@ What changed for people who play or run a game, newest first.
 
 ### Fixed
 
+- **A small page at the top no longer hides what is said there**: news from the inbox, a banner, or the way to a place
+  somebody picked. It now stands below the page, and below the lantern, and moves up again when the page closes.
 - **Walls join up where they meet.** Corners and closed boxes had gaps or pieces of the wrong wall. A map gets it once it
   is built again.
 - **The Properties page opens in a town whose maps were all drawn by staff.** It failed there.
