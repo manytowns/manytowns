@@ -176,6 +176,8 @@ export interface DeskLost extends PaperCard {
   isTorn: boolean;
 }
 export interface DeskView {
+  /** The signed-in author and character whose browser drafts may be opened. */
+  draftOwner: string;
   handouts: DeskHandout[];
   letters: (DeskLetter & { text: string })[];
   lost: DeskLost[];
