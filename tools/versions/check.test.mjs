@@ -22,7 +22,6 @@ const changelog = `# Changelog
 const tried = "a".repeat(40);
 const ready = {
   record: { version: "0.3.0", tried },
-  branch: "main",
   changedSinceBefore: null,
   triedVersion: "0.3.0",
   triedIsIncluded: true,
@@ -31,18 +30,19 @@ const ready = {
   changelog,
 };
 
-const fixes = {
+const revision = {
   ...ready,
   record: { version: "0.3.1", tried },
-  branch: "fixes",
   triedVersion: "0.3.1",
   changedSinceBefore: ["rpgjs/src/a.ts"],
   version: "0.3.1",
-  changelog: changelog.replace("0.3.0", "0.3.1"),
+  changelog: changelog
+    .replace("0.3.0", "0.3.1")
+    .replace("**To update:** nothing.", "**To update:** a game has to change nothing."),
 };
 
 test("lets a tried version go", () => assert.deepEqual(reasonsNotTo(ready), []));
-test("lets tried fixes go", () => assert.deepEqual(reasonsNotTo(fixes), []));
+test("lets a tried revision go", () => assert.deepEqual(reasonsNotTo(revision), []));
 test("knows what a revision follows", () => {
   assert.equal(before("0.3.0"), null);
   assert.equal(before("0.3.10"), "0.3.9");
@@ -67,7 +67,6 @@ const stopped = {
     /To update/u,
   ],
   "something that is no version": [{ record: { version: "soon", tried } }, /not a version/u],
-  "a weekly version from the fixes": [{ branch: "fixes" }, /goes out from main/u],
 };
 for (const [name, [change, reason]] of Object.entries(stopped))
   test(`stops ${name}`, () =>
@@ -81,14 +80,17 @@ test("takes only the newest part, without breaks inside a paragraph", () => {
   assert.equal(pageText("- One\n  - Two\n    more\n- Three"), "- One\n  - Two more\n- Three");
 });
 
-const stoppedFixes = {
-  "fixes from main": [{ branch: "main" }, /from the branch fixes/u],
-  "fixes to something else": [{ changedSinceBefore: null }, /doesn't come after v0\.3\.0/u],
-  "a fix that changes the database": [
+const stoppedRevisions = {
+  "a revision that asks something of a game": [
+    { changelog: changelog.replace("0.3.0", "0.3.1") },
+    /asks nothing of a game/u,
+  ],
+  "a revision of something else": [{ changedSinceBefore: null }, /doesn't come after v0\.3\.0/u],
+  "a revision that changes the database": [
     { changedSinceBefore: ["packages/db/migrations/engine/0099_x.sql"] },
     /changes the database/u,
   ],
 };
-for (const [name, [change, reason]] of Object.entries(stoppedFixes))
+for (const [name, [change, reason]] of Object.entries(stoppedRevisions))
   test(`stops ${name}`, () =>
-    assert.match(reasonsNotTo({ ...fixes, ...change }).join("\n"), reason));
+    assert.match(reasonsNotTo({ ...revision, ...change }).join("\n"), reason));
