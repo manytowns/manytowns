@@ -1,63 +1,66 @@
 # When there is a new version
 
-The number tells a game how much work an update is. A sub-version comes out once a week with everything that is
-finished, and only fixes go out in between. The ones that have proven themselves are marked stable.
+The number tells a game how much work an update is. What a game can take without doing anything comes out as soon
+as the next day. What asks something of a game is collected, and comes out once a week.
 
 ## What each number means
 
-| Part        | Example | What is in it                                                                                | What a game does                                               |
-| ----------- | ------- | -------------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
-| Version     | 1.0.0   | A promise about what stays the same                                                          | Reads how to update, and plans time for it                     |
-| Sub-version | 0.2.0   | New features, database changes, new settings, maps to build again, things renamed or removed | Reads how to update in the changelog, backs up, updates, tests |
-| Revision    | 0.2.1   | Fixes only                                                                                   | Changes the number, runs `setup.sh` and `start.sh`             |
+| Part        | Example       | What is in it                                                                 | What a game does                                               |
+| ----------- | ------------- | ----------------------------------------------------------------------------- | -------------------------------------------------------------- |
+| Version     | 1.0.0         | A promise about what stays the same                                           | Reads how to update, and plans time for it                     |
+| Sub-version | 0.3.0         | Something a game has to do, or a change to the database                       | Reads how to update in the changelog, backs up, updates, tests |
+| Revision    | 0.3.1         | Fixes and new features that ask nothing of a game                             | Changes the number, runs `setup.sh` and `start.sh`             |
+| Test build  | v0.3.1-dev.12 | One merge into `main`, not tried in a full town: here the twelfth after 0.3.0 | Nothing. It is for trying something early                      |
 
-A revision never has a database migration, a new setting that a game has to fill in, or maps to build again. A
-fix that needs one of those makes a sub-version, even when it is small.
+A game has to do something when a setting has to be filled in or changed, maps have to be built again, or something it
+uses is renamed, removed or works differently. The database changes by itself, but can't go back without a backup.
+So that makes a sub-version too, even when the change is small.
 
-These rules start after 0.1.12. Before that, every version counted up the last number, whatever was in it.
+Up to 0.2.0 this was different: every version up to 0.1.15 counted up the last number, whatever was in it.
 
 ## Stable, or the newest
 
-| Which      | What it is                                                                  | For                                        |
-| ---------- | --------------------------------------------------------------------------- | ------------------------------------------ |
-| Stable     | A sub-version that a game has run for a week without needing an urgent fix  | New towns, and games that want few changes |
-| The newest | This week's sub-version and its fixes. GitHub shows it as a **Pre-release** | Games that want what is new                |
+| Which      | What it is                                                             | For                                        |
+| ---------- | ---------------------------------------------------------------------- | ------------------------------------------ |
+| Stable     | A version that a game has run for a week without needing an urgent fix | New towns, and games that want few changes |
+| The newest | The last sub-version or revision. GitHub shows it as a **Pre-release** | Games that want what is new                |
 
 The stable one is what GitHub calls [**Latest**](https://github.com/manytowns/manytowns/releases/latest). Anytown
 names it in `engine.sh`, so a new town starts with it. A game takes either by writing its number there, and never
 changes version by itself. To go back to an older version, restore the backup from before the update
 ([running.md](running.md#looking-after-it)).
 
-An urgent fix starts the week again. The maintainer decides, and marks it on the version's page on GitHub: Edit,
-take the tick off "Set as a pre-release", and put one at "Set as the latest release". Then Anytown is moved to it.
+The maintainer decides, and marks it on the version's page on GitHub: Edit, take the tick off "Set as a pre-release",
+and put one at "Set as the latest release". Then Anytown is moved to it.
 
 ## When one goes out
 
-- **A sub-version:** on Mondays. What is finished and tested by Saturday night goes in, and is tried together on
-  Sunday. What isn't finished waits a week, and holds nothing up. When nothing is finished, none goes out.
-- **A revision:** in batches: at most one a day, and no fix waits longer than three days. Three fixes are enough to go
-  sooner. When nothing is fixed, none goes out. What still waits on Monday goes into the sub-version. These numbers are
-  in `tools/versions/timing.json`.
+- **A test build:** at every merge into `main`, by itself. It is a tag without a page, and is taken away again after the
+  next version.
+- **A revision:** at most one a day, with everything on `main`.
+- **A sub-version:** at most one a week, with everything on `next` and `main`.
 - **An urgent fix** goes out alone, at once. It is urgent when people can't get in, something is lost,
   somebody can see what they shouldn't, or a game can't be updated or released. If it needs a migration, it
   goes out as a sub-version with only that fix in it.
-- **None:** for changes to documents, tests or tools that no game uses.
+- **None:** for changes to documents, tests or tools that no game uses, or when nothing is finished.
 
-Fixes are for the newest sub-version. When the stable one is older and needs an urgent fix too, that is made from its
-own newest tag and published by hand.
+What isn't finished and tried waits for the next one, and holds nothing up. The number of days is in
+`tools/versions/timing.json`.
+
+Only the newest version gets fixes. When an older stable one needs an urgent fix too, that is made from its own tag and
+published by hand.
 
 ## How one is published
 
 GitHub publishes it, once it has been tried in a full town and every check has passed.
 
-1. New work goes to `main`. A fix goes to the branch `fixes`, which starts at the newest sub-version. That way it brings
-   no unfinished features along.
+1. What asks nothing of a game goes to `main`. What does, or changes the database, goes to the branch `next`. Merge `main`
+   into `next` now and then, and `next` into `main` when it is time for a sub-version.
 2. Raise `version` in `packages/api/package.json`, and close the newest part of `CHANGELOG.md` with the number and
    the date.
 3. Try exactly that commit in a full town: update a running one that has people and maps in it, build the images, and use
    what is new. The checks on GitHub build no images, so they can't stand in for this.
-4. Write the version and that commit in `.github/version.json`, and merge it into `main`, or into `fixes` for a
-   revision:
+4. Write the version and that commit in `.github/version.json`, and merge it into `main`:
 
    ```json
    { "version": "0.3.0", "tried": "the whole name of the commit, 40 letters and numbers" }
@@ -65,19 +68,20 @@ GitHub publishes it, once it has been tried in a full town and every check has p
 
 `.github/workflows/version.yml` then runs the checks again, makes the tag and writes the page from the changelog. It
 stops when anything but the changelog and these documents changed after the trial, or when a revision changes the
-database. After a revision, merge `fixes` into `main`.
+database or asks something of a game.
 
-For the timing of a revision, ask once a day:
+To hear what may go out today:
 
 ```bash
-git fetch --tags origin fixes && node tools/versions/due.mjs
+git fetch --tags origin main && git fetch origin next
+node tools/versions/due.mjs
 ```
 
 ## What the changelog says
 
 Each version has a "To update" in `CHANGELOG.md`, as the first line under "Changed". It says what a game has to
-change, whether the database changes, and whether maps have to be built again. When the answer is nothing, it
-says that. It isn't a heading of its own, because the tool that reads the changelog knows only the usual ones.
+change, whether the database changes, and whether maps have to be built again. A revision always begins it with
+"**To update:** a game has to change nothing.". It isn't a heading of its own, because the tool that reads the changelog knows only the usual ones.
 
 A game may skip versions. It then follows every "To update" in between, oldest first.
 

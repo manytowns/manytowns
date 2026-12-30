@@ -1,21 +1,18 @@
 name: Version
 
-# Publishes a version when .github/version.json reaches main, or the branch fixes. The file names the
-# version and the commit that was tried in a full town. A pull request only hears whether it would go.
+# Publishes a version when .github/version.json reaches main. The file names the version and the commit
+# that was tried in a full town. A pull request only hears whether it would go.
 # docs/versions.md says when to do this.
 on:
   push:
-    branches: [main, fixes]
+    branches: [main]
     paths: [.github/version.json]
   pull_request:
-    branches: [main, fixes]
+    branches: [main]
     paths: [.github/version.json]
 
 permissions:
   contents: read
-
-env:
-  BRANCH: ${{ github.base_ref || github.ref_name }}
 
 jobs:
   ready:
@@ -57,7 +54,7 @@ jobs:
         run: |
           node tools/versions/check.mjs "$RUNNER_TEMP/page.md"
           version="$(jq -r .version .github/version.json)"
-          # A new one is a pre-release until somebody marks it stable. Fixes to a stable one are stable.
+          # A new one is a pre-release until somebody marks it stable. A revision of a stable one is stable.
           pre=true
           if [[ "$version" != *.0 ]]; then
             pre="$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/v${version%.*}.$((${version##*.} - 1))" --jq .prerelease)"
@@ -65,13 +62,19 @@ jobs:
           gh release create "v$version" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
             --title "Manytowns $version" --notes-file "$RUNNER_TEMP/page.md" --prerelease="$pre"
 
-      # The next fixes are made from here. Fixes that main doesn't have yet are never thrown away.
-      - name: Start the branch fixes again from this version
-        if: env.BRANCH == 'main'
+      # Work that asks something of a game is collected on next. Work that waits there stays.
+      - name: Move the branch next up to this version
         run: |
-          if git rev-parse -q --verify origin/fixes >/dev/null; then
-            git merge-base --is-ancestor origin/fixes HEAD || { echo "main lacks some of the fixes"; exit 1; }
-            gh api -X PATCH "repos/$GITHUB_REPOSITORY/git/refs/heads/fixes" -f sha="$GITHUB_SHA"
-          else
-            gh api "repos/$GITHUB_REPOSITORY/git/refs" -f ref=refs/heads/fixes -f sha="$GITHUB_SHA"
+          if ! git rev-parse -q --verify origin/next >/dev/null; then
+            gh api "repos/$GITHUB_REPOSITORY/git/refs" -f ref=refs/heads/next -f sha="$GITHUB_SHA"
+          elif git merge-base --is-ancestor origin/next HEAD; then
+            gh api -X PATCH "repos/$GITHUB_REPOSITORY/git/refs/heads/next" -f sha="$GITHUB_SHA"
           fi
+
+      # Test builds from before the last version have served.
+      - name: Take old test builds away
+        run: |
+          version="$(jq -r .version .github/version.json)"
+          git tag --list 'v*-dev.*' | grep -v "^v$version-dev\." | while read -r tag; do
+            gh api -X DELETE "repos/$GITHUB_REPOSITORY/git/refs/tags/$tag"
+          done || true
