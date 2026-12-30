@@ -2,7 +2,7 @@
 
 What changed for people who play or run a game, newest first.
 
-## [Unreleased] (follows 0.2.0)
+## [0.2.1] - 2026-12-30
 
 ### Added
 
@@ -44,6 +44,11 @@ What changed for people who play or run a game, newest first.
 ### Changed
 
 - **To update:** a game has to change nothing. The database stays as it is, and no map has to be built again.
+- 29 more names of props are taken: `AWNING_PLAIN_` with `GREEN`, `SLATE`, `WINE`; `AWNING_STRIPED_` with `BLUE`, `GREEN`,
+  `MUSTARD`, `RED`; `SIGN_BOARD_` with `BLACK`, `CREAM`, `GREEN`, `RED`; `SIGN_BLADE_` with `BLUE`, `RED`; and those in the
+  next line. If a prop of your own has one of them, the start stops and says which: give yours another name.
+- `WALL_` with `AIR_CONDITIONER`, `DISH`, `DOWNPIPE_GREY`, `DOWNPIPE_RUST`, `LADDER_STEEL`, `LADDER_WOOD`, `METER_BOX`, `PIPES`,
+  `VENT_GRILLE`; `ROOFTOP_` with `ANTENNA`, `BILLBOARD`, `DISH`, `DUCT`, `FAN`, `SOLAR_PANELS`, `STEEL_TANK`.
 - **Visitors can say something at the fire on the page about Manytowns.** The box is now at the end of the page, takes real
   words, and somebody at the fire answers with a written line. It says that nobody reads it. The words stay in the
   browser. The page may run this one script and no other. The scene at the top ends on a button into the town.
