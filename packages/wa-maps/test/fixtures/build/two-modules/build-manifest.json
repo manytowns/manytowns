@@ -2,16 +2,16 @@
   "schemaVersion": "build-manifest@1",
   "fixtureProfile": "hermetic-substitute",
   "publishable": false,
-  "contentHash": "86cbd111250596b046778556a148abccc4db52b9da00271189bc115853293645",
+  "contentHash": "72ddc5175efb1cb44e2038d22af184b8cfae4e10a58c6a4e9c58fa6146c1d212",
   "inputSnapshotHash": "24d033ccd4025753d4faedaca8513c29f973bb342af33acba4b64f3f7864031f",
   "generator": {
     "schemaVersion": "compiler-fingerprint@1",
     "packageVersion": "0.0.1",
-    "gitCommitSha": "64c00cebd52f0478ffe2682f13e5db21a91e71f1",
-    "gitState": "dirty",
+    "gitCommitSha": "b5879db1711b8ccd237ee9205ef26629df3508ac",
+    "gitState": "clean",
     "sourceTreeSha256": "5f85d15c470128dc6e1ea1c7ceecd6bced3531fc86a95f9ae6dd5e93ac2cb2e4",
-    "dirtySourceManifestSha256": "5f85d15c470128dc6e1ea1c7ceecd6bced3531fc86a95f9ae6dd5e93ac2cb2e4",
-    "generatorVersion": "0.0.1+git.64c00cebd52f.dirty.5f85d15c4701",
+    "dirtySourceManifestSha256": null,
+    "generatorVersion": "0.0.1+git.b5879db1711b",
     "mapSchemaVersion": "map-ir@1",
     "worldSchemaVersion": "world-spec@1",
     "roomSchemaVersion": "room-spec@1",
@@ -27,14 +27,14 @@
   "buildInputs": {
     "path": "build-inputs.json",
     "role": "input-snapshot",
-    "sha256": "bef60d0f312b895b471b0944c0382b03283c2321556dbe975ed93fa859c0d577",
-    "byteLength": 15085
+    "sha256": "0a13b97f3a0af310fe51c2a4b86ed4cc648c432d6f0d4efb8a176cc7e4d55ed6",
+    "byteLength": 15004
   },
   "validationReport": {
     "path": "validation-report.json",
     "role": "validation-report",
-    "sha256": "3263ae78595b15095d6d4b83f58a1440864c45f27ca9b039837687cb3294d5d4",
-    "byteLength": 474814
+    "sha256": "5428f0b590b44c930a0788cdc8d2201c889559473418306f1356f60b5d6d2caf",
+    "byteLength": 474795
   },
   "compatibilityProfile": {
     "oracleSha256": "c928bfd948d98f0549dbd3aa2bbafb92f5b500dc273644f59745a262f227a073",
@@ -1989,14 +1989,14 @@
     {
       "path": "artifact-digests.json",
       "role": "metadata",
-      "sha256": "52e1eec2b3b9ed4a32884d9498f4c4156550119bfc1ab74fca427280bf0111c2",
+      "sha256": "891f8ddbc7627d5de410d9ca4da7aacdd3ac2689de2a4d62b46502572526ac1a",
       "byteLength": 66749
     },
     {
       "path": "build-inputs.json",
       "role": "input-snapshot",
-      "sha256": "bef60d0f312b895b471b0944c0382b03283c2321556dbe975ed93fa859c0d577",
-      "byteLength": 15085
+      "sha256": "0a13b97f3a0af310fe51c2a4b86ed4cc648c432d6f0d4efb8a176cc7e4d55ed6",
+      "byteLength": 15004
     },
     {
       "path": "inputs/asset-catalog.json",
@@ -2115,8 +2115,8 @@
     {
       "path": "validation-report.json",
       "role": "validation-report",
-      "sha256": "3263ae78595b15095d6d4b83f58a1440864c45f27ca9b039837687cb3294d5d4",
-      "byteLength": 474814
+      "sha256": "5428f0b590b44c930a0788cdc8d2201c889559473418306f1356f60b5d6d2caf",
+      "byteLength": 474795
     }
   ],
   "dependencies": [
