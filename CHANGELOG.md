@@ -55,6 +55,7 @@ What changed for people who play or run a game, newest first.
 ### Fixed
 
 - On a slow computer or phone, somebody who pressed where to go sometimes stopped on the way.
+- On a small tablet, the words on a setting's card no longer cover the middle of its picture.
 
 ## [0.2.0] - 2026-12-30
 

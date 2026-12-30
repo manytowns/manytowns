@@ -85,6 +85,10 @@ const SETTINGS_STYLE = `<style>
     background:var(--post) left/16px auto repeat-y,var(--post) right/16px auto repeat-y}
   .settings .notice{margin:.6rem 0 0;font-size:.85rem;color:var(--do-dim)}
   .fonts{margin-top:1.5rem;font-size:.85rem;color:var(--do-dim)}
+  /* The panel covers the middle here, so the picture moves over: its middle shows beside the panel. */
+  @container setting (min-width:640px) and (max-width:899px){
+    .setting:not(.plain){background-position:0 0,63% 50%,63% 50%}
+  }
   @container setting (max-width:639px){
     .setting{flex-direction:column;gap:0;min-height:0;padding:1rem 1rem 2.5rem;
       background:linear-gradient(180deg,var(--dark),transparent 9rem),linear-gradient(180deg,transparent 60cqw,var(--dark) 93cqw),
