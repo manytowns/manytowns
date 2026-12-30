@@ -55,7 +55,9 @@ export function fallenHere(world: World) {
       : `make ${world.nameOf(next.by)} let go of you`;
     // Who drags may want the door they stand at. Who is dragged can't use one.
     const turn = isFront ? "last" : "first";
-    world.screen.offer(KEY, `Press SPACE or touch to ${words}`, () => world.send("let go"), turn);
+    world.screen.offer(KEY, `Press SPACE or touch to ${words}`, () => world.send("let go"), turn, {
+      label: isFront ? "Let go" : "Break free",
+    });
   }
 
   return {

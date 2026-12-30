@@ -136,6 +136,21 @@ account](a-game.md#without-an-account) are only counted all together.
 Two games can run on one server. In the second one's `.env`, choose ports nobody else has: `HTTP_PORT`, such
 as `127.0.0.1:8081`, and `PLATFORM_DB_PORT`, such as `5434`. A game on 0.1.1 or older can be the first one.
 
+## Mobile controls
+
+The interaction prompt sits at the bottom on a phone. A game can suggest a thumb button opposite the
+movement stick instead. To choose a default for this world, put one of these in `.env` and start again:
+
+```bash
+MOBILE_INTERACTION_LAYOUT=bottom
+# Or: MOBILE_INTERACTION_LAYOUT=thumb
+```
+
+Leave it empty or unset to follow the game's choice. Without either, the bottom prompt is used.
+Players can override the default in Settings, or choose to follow it again. Their choice is kept in
+their browser for this world. The order is player choice, world default, game default, then the
+engine's bottom prompt. Computers keep their usual keyboard controls.
+
 ## Voice
 
 People near each other can talk, and see each other's camera. Without anything set up, their browsers call each
