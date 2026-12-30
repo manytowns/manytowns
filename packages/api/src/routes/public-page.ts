@@ -18,6 +18,8 @@ export interface PublicPage {
   lead: string;
   /** Under the lead, such as the main button. */
   actions?: string;
+  /** An optional demonstration beside the introduction. Other public pages keep their usual header. */
+  heroAside?: string;
   body: string;
   /** Other sites that pictures on this page come from. */
   picturesFrom?: readonly string[];
@@ -85,6 +87,7 @@ export function sendPublicPage(reply: FastifyReply, config: ApiConfig, page: Pub
     headline = title,
     lead,
     actions = "",
+    heroAside,
     body,
     picturesFrom = [],
     script,
@@ -127,9 +130,11 @@ export function sendPublicPage(reply: FastifyReply, config: ApiConfig, page: Pub
   const html = layout(
     config,
     title,
-    `${STYLE}<div class="top">${nav}
+    `${STYLE}<div class="top${heroAside ? " top-with-aside" : ""}">${nav}
+      ${heroAside ? '<div class="top-grid"><div class="top-copy">' : ""}
       <img class="login-logo" src="${THEME_URL}/logo.webp" alt="${esc(config.brandName)}" width="264">
-      <h1>${esc(headline)}</h1><p class="lead">${lead}</p>${actions}</div>
+      <h1>${esc(headline)}</h1><p class="lead">${lead}</p>${actions}
+      ${heroAside ? `</div><div class="top-aside">${heroAside}</div></div>` : ""}</div>
     <main class="town">${WITH_ADDRESSES[0]}${body}${WITH_ADDRESSES[1]}</main>
     <p class="foot"><a href="${esc(creditsUrl(config))}">Credits</a></p>`,
     { width: "sheet", showHeader: false, showTitle: false, head },

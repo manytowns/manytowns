@@ -1,20 +1,20 @@
 /**
- * The fire at the end of /about, where a visitor can type what they'd say. Somebody at the fire answers
+ * The fire on /about, where a visitor can type what they'd say. Somebody at the fire answers
  * with one of the lines below, picked by the words that were typed. Nobody reads it and nothing is sent:
  * the page's content-security-policy lets this one script run and lets it talk to nobody.
  *
  * Without scripts the box stays hidden, and the way in is still there.
  */
 import { createHash } from "node:crypto";
+import { THEME_URL } from "../theme.ts";
 
 type Speaker = "otis" | "robin" | "sami" | "marta";
 
-/** Where their words go in the scene, as in SCENE (about.ts). */
-export const SPEAKERS: Readonly<Record<Speaker, { name: string; side: "left" | "right" }>> = {
-  otis: { name: "Otis", side: "left" },
-  robin: { name: "Robin", side: "right" },
-  sami: { name: "Sami", side: "left" },
-  marta: { name: "Old Marta", side: "right" },
+const SPEAKERS: Readonly<Record<Speaker, string>> = {
+  otis: "Otis",
+  robin: "Robin",
+  sami: "Sami",
+  marta: "Old Marta",
 };
 
 /** What somebody answers to words like these. The first that fits is taken, and each only once. */
@@ -101,21 +101,17 @@ const pick = (typed, used) => {
 
 const SCRIPT = `{${PICK}
 const byId = (id) => document.getElementById(id);
-const form = byId("answer"), box = byId("words"), talk = byId("talk"), note = byId("answer-note");
+const form = byId("answer"), box = byId("words"), talk = byId("talk");
+const opening = Array.from(talk.children);
 const speakers = ${JSON.stringify(SPEAKERS)};
 const needs = new RegExp(${JSON.stringify(IN_NEED.source)}, "u");
-let used = new Set(), turns = 0, waiting = 0;
-const bubble = (at, side, who, words) => {
-  const p = document.createElement("p"), name = document.createElement("span");
-  p.className = "say " + at + " " + side;
+const used = new Set();
+let turns = 0, waiting = false;
+const line = (who, words) => {
+  const p = document.createElement("p"), name = document.createElement("b");
   name.textContent = who + ": ";
   p.append(name, words);
   talk.append(p);
-};
-const start = () => {
-  used = new Set(); turns = 0;
-  form.hidden = false; byId("over").hidden = true;
-  talk.replaceChildren(); bubble("marta", "right", "Old Marta", "Then somebody here has the key.");
 };
 form.addEventListener("submit", (event) => {
   event.preventDefault();
@@ -125,75 +121,123 @@ form.addEventListener("submit", (event) => {
   if (needs.test(typed.toLowerCase())) { byId("in-need").hidden = false; return; }
   box.value = "";
   talk.replaceChildren();
-  bubble("yours", "left", "You", typed || "\\u2026");
+  line("You", typed || "\u2026");
   if (matchMedia("(pointer:coarse)").matches) box.blur();
-  byId("fire").scrollIntoView({ block: "nearest" });
-  waiting = setTimeout(() => {
-    waiting = 0;
+  waiting = true;
+  setTimeout(() => {
+    waiting = false;
     const { who, says } = pick(typed, used);
-    bubble(who, speakers[who].side, speakers[who].name, says);
+    line(speakers[who], says);
     if (++turns < ${TURNS}) return;
-    const hadFocus = document.activeElement === box;
+    const hadFocus = form.contains(document.activeElement);
     form.hidden = true; byId("over").hidden = false;
     if (hadFocus) byId("again").focus({ preventScroll: true });
   }, 900);
 });
-byId("again").addEventListener("click", () => { start(); box.focus({ preventScroll: true }); });
-for (const one of document.querySelectorAll("[data-with-script]")) one.hidden = false;
-start();
+byId("again").addEventListener("click", () => {
+  used.clear(); turns = 0;
+  talk.replaceChildren(...opening);
+  byId("over").hidden = true;
+  form.hidden = false;
+  box.value = "";
+  box.focus({ preventScroll: true });
+});
+form.hidden = false;
+byId("answer-note").hidden = false;
 }`;
 
 /** The one script the page may run, by what is in it: pages are kept for a while, so a nonce wouldn't do. */
 export const FIRE_SCRIPT_SOURCE = `'sha256-${createHash("sha256").update(SCRIPT).digest("base64")}'`;
 
 export const FIRE_STYLE = `
-  .fire{margin:0 calc(50% - 50vw)!important;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:1.1rem;text-align:center;scroll-margin-top:1rem}
-  .fire>h2{font-size:2.6rem;margin:0;padding:0 1rem}
-  @media(min-width:801px){.fire .stage{width:min(100%,1180px)}}
-  @media(min-width:1181px){.fire .stage{mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}}
-  .fire .say{text-align:left;overflow-wrap:anywhere;text-wrap:balance;animation:said .25s both}
-  .fire .yours{left:48.6%;top:2%;background:var(--do-amber);color:var(--do-on-amber)}
-  .fire .say.yours{transform:translateX(-100%)}
-  .fire .say.yours::after{top:1.1rem}
-  .answer{display:flex;gap:.5rem;width:min(34rem,100% - 2rem);padding:.4rem;background:var(--do-panel);border:2px solid var(--do-amber);border-radius:8px}
-  .answer[hidden]{display:none}
-  .answer input{flex:1;min-width:0;min-height:44px;margin:0;padding:.5rem .8rem;border:0;border-radius:5px;background:none;color:var(--do-ink);font:inherit;font-size:1.1rem}
-  .answer input::placeholder{color:var(--do-dim-panel);opacity:1}
-  .answer .btn{min-height:44px;margin:0}
-  .fire .hint{padding:0 1rem;max-width:36rem;margin:0;color:var(--do-dim-strong);font-size:.95rem}
-  .fire .over{font-size:1.15rem;margin:0;padding:0 1rem}
-  .fire .actions{display:flex;flex-wrap:wrap;justify-content:center;gap:.75rem;padding:.5rem 1rem 3rem}
-  @keyframes said{from{opacity:0}}
-  @media(prefers-reduced-motion:reduce){.fire .say{animation:none}}
-  @media(max-width:1000px){.fire .yours{left:47.2%}.fire .otis{top:52%}}
-  /* On a phone the picture is wider than the screen. Words keep to the edge of the screen (--edge, from the
-     picture's own) and point at whoever says them. */
-  @media(max-width:800px){
-    .fire .stage{--w:1072px;--off:589px;--edge:calc(var(--off) - 50vw + 8px);justify-self:start;margin-top:5rem}
-    .fire .say.yours{left:51.35%;top:1.5%;max-width:min(20rem,100vw - 6.2rem);transform:translate(-50%,-100%)}
-    .fire .say.yours::after{top:auto}
-    .fire .say.otis,.fire .say.sami{left:var(--edge);width:max-content;max-width:12rem;transform:translate(0,-100%)}
-    .fire .say.robin,.fire .say.marta{left:auto;right:calc(var(--w) - var(--off) - 50vw + 8px);margin:0;max-width:12rem;transform:translate(0,-100%)}
-    .fire .say.robin{max-width:min(12rem,50vw - 10px)}
-    .fire .say.otis{top:47%;transform:none}
-    .fire .say.otis::after{inset:-7px auto auto calc(var(--w)*.437 - var(--edge));transform:translateX(-50%) rotate(-45deg)}
-    .fire .say.sami::after{left:calc(var(--w)*.446 - var(--edge))}
-    .fire .say.robin::after{left:auto;right:calc(var(--w)*.377 - (var(--w) - var(--off) - 50vw + 8px) - 7px)}
-    .fire .say.marta::after{left:auto;right:calc(var(--w)*.374 - (var(--w) - var(--off) - 50vw + 8px) - 7px)}
+  .top-aside{container:square/inline-size}
+  .fire{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));min-inline-size:0;margin:0;padding:0;
+    background:var(--do-panel);border:2px solid var(--do-line-2);box-shadow:0 0 0 4px var(--do-black),0 8px 0 4px #140f2080}
+  .fire label{display:flex;align-items:center;justify-content:center;gap:.55rem;min-height:46px;padding:.3rem .1rem;
+    cursor:pointer;background:var(--do-black);color:var(--do-ink);font-weight:700;text-align:center}
+  .fire label img{width:24px;image-rendering:pixelated}
+  .fire input:checked+label{background:var(--do-action);color:var(--do-on-action);box-shadow:var(--do-action-lip)}
+  .fire input:focus-visible+label{outline:3px dashed currentColor;outline-offset:-6px}
+  .fire label:hover{text-decoration:underline}
+  .fire .view{grid-column:1/-1;min-width:0}
+  #see-builder:checked~.at-fire,#see-fire:checked~.in-builder{display:none}
+  .fire .frame{position:relative;overflow:hidden}
+  .fire .frame img{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover}
+  /* The builder view starts at the well and benches in evening.webp, then pulls back to show the map. */
+  @media(prefers-reduced-motion:no-preference){
+    #see-builder:checked~.in-builder img{transform-origin:50.74% 59.04%;animation:map-reveal .5s ease-out}
   }
-  @media(max-width:389px){.fire .stage{--w:880px;--off:483px;margin-top:6rem}.fire .say.robin{top:19%}
-    .answer input{padding-inline:.5rem;font-size:1rem}.answer .btn{padding-inline:.7rem}}
-  @media(max-width:600px){.fire>h2{font-size:2.1rem}.fire .enter{width:100%;text-align:center}}`;
+  @keyframes map-reveal{from{transform:translate(-.74%,-9.04%) scale(3.413)}}
+  .top .fire p{max-width:none;line-height:1.35}
+  .fire .call{position:absolute;right:55%;top:40%;transform:translateY(-50%);width:40%;padding:.45rem .65rem;
+    border:2px solid #30232c;border-radius:6px;background:#ead4b0;color:#30232c;text-wrap:balance}
+  .fire .call::after{content:"";width:10px;height:10px;position:absolute;top:50%;right:-7px;
+    background:inherit;border:solid #30232c;border-width:2px 2px 0 0;transform:translateY(-50%) rotate(45deg)}
+  .fire .dialogue,.fire .map-note{padding:.8rem 1rem .9rem;overflow-wrap:anywhere}
+  .fire b{color:var(--do-amber)}
+  .fire p+p{margin-top:.25rem}
+  .fire .map-note a{display:inline-block;margin-top:.6rem;padding-block:.35rem}
+  .fire .map-note a,.fire .door-link{text-decoration:underline;text-underline-offset:3px}
+  .fire .hint{font-size:.8rem;color:var(--do-dim-panel);margin-top:.5rem}
+  .fire .over{margin-top:.6rem}
+  .answer:not([hidden]){display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.55rem}
+  .answer input{flex:1 1 7rem;min-width:0;min-height:44px;padding:.35rem .7rem;border:1px solid var(--do-line-2);
+    border-radius:4px;background:var(--do-black);color:var(--do-ink);font:inherit;font-size:1rem}
+  .answer input::placeholder{color:var(--do-dim-panel);opacity:1}
+  .fire .btn{min-height:44px}
+  @container square (max-width:420px){
+    .fire label{font-size:.81rem;gap:.25rem}
+    .fire label img{width:20px}
+    .fire .call{padding:.3rem .4rem;font-size:.8rem}
+    .fire .dialogue,.fire .map-note{padding:.65rem}
+    .answer input,.answer .btn{padding-inline:.5rem;font-size:max(16px,.85rem)}
+  }
+  /* At large text sizes put the opening line below the picture, too. */
+  @container square (max-width:14rem){
+    .fire .call{position:static;transform:none;margin:.65rem .65rem 0;width:auto}
+    .fire .call span{position:static;clip-path:none}
+    .fire .call::after,.fire label img{display:none}
+  }`;
 
-/** `enter`: the buttons that lead into the game. */
-export const fire = (enter: string): string => `
-    <section class="fire" id="fire"><h2>Back at the fire, they look at you.</h2>
-      <div class="stage"><div id="talk" role="log" aria-label="At the fire"></div><span class="you" aria-hidden="true">You</span></div>
-      <form class="answer" id="answer" hidden data-with-script autocomplete="off">
-        <input id="words" maxlength="120" aria-label="What do you say?" aria-describedby="answer-note" placeholder="What do you say?" enterkeyhint="send">
-        <button class="btn">Say it</button></form>
-      <p class="over" id="over" hidden>What happens next is up to you. <button class="btn second" id="again" type="button">Start over</button></p>
-      <p class="hint" id="in-need" role="alert" hidden>Nobody reads what is typed here. If you are thinking about hurting yourself, please talk to
-        somebody now. <a href="https://findahelpline.com/" rel="noreferrer">Find a helpline in your country</a>.</p>
-      <p class="hint" id="answer-note" hidden data-with-script>This is a short written scene, and what you type stays on this page. In a town, other players answer.</p>
-      ${enter}</section><script>${SCRIPT}</script>`;
+/** Both views work without scripts. Only the little exchange at the fire needs one. */
+export const fire = `
+  <p class="square-caption">One square, in play and in the builder.</p>
+  <fieldset class="fire" id="fire">
+    <legend class="sr-only">Two views of the same town square</legend>
+    <input class="sr-only" type="radio" name="square" id="see-fire" aria-controls="evening" checked>
+    <label for="see-fire"><img src="${THEME_URL}/art/icon-lantern.png" alt="" width="24">At the fire</label>
+    <input class="sr-only" type="radio" name="square" id="see-builder" aria-controls="builder">
+    <label for="see-builder"><img src="${THEME_URL}/art/icon-map.png" alt="" width="24">In the builder</label>
+    <div class="view at-fire" id="evening">
+      <div class="frame">
+        <img src="${THEME_URL}/about/evening.webp" alt="Friends gathered round the fire between the market stalls and the well" width="1120" height="460">
+        <p class="call"><span class="sr-only">Otis: </span>The mill light was on again.</p>
+      </div>
+      <div class="dialogue">
+        <div id="talk" role="log" aria-label="At the fire">
+          <p><b>Old Marta: </b>That door’s locked. Who has the key?</p>
+          <p>The key is in your pocket.</p>
+        </div>
+        <p class="hint" id="answer-note" hidden>Three scripted replies. What you type stays on this page. In a town, other players answer.</p>
+        <form class="answer" id="answer" hidden autocomplete="off">
+          <input id="words" maxlength="120" aria-label="What do you say?" aria-describedby="answer-note" placeholder="What do you say?" enterkeyhint="send">
+          <button class="btn">Say it</button>
+        </form>
+        <p class="over" id="over" hidden>What happens next is up to you.
+          <a class="door-link" href="#a-setting-adds">How the mill door works →</a>
+          <button class="btn" id="again" type="button">Start over</button></p>
+        <p class="hint" id="in-need" role="alert" hidden>Nobody reads what is typed here. If you are thinking about hurting yourself, please talk to
+          somebody now. <a href="https://findahelpline.com/" rel="noreferrer">Find a helpline in your country</a>.</p>
+      </div>
+    </div>
+    <div class="view in-builder" id="builder">
+      <div class="frame">
+        <img src="${THEME_URL}/about/builder.webp" alt="The same square in the map builder, with doors and places for townspeople marked" width="632" height="395">
+      </div>
+      <div class="map-note">
+        <p><b>Those five pink markers are townspeople.</b></p>
+        <p>Place them by the benches in the browser map builder. At the fire, staff can step in and speak for them.</p>
+        <a href="#create-a-setting">Start building your setting</a>
+      </div>
+    </div>
+  </fieldset><script>${SCRIPT}</script>`;
