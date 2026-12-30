@@ -51,6 +51,8 @@ What changed for people who play or run a game, newest first.
 ### Fixed
 
 - On a slow computer or phone, somebody who pressed where to go sometimes stopped on the way.
+- A game that prepares a map release from the full art can do so again. Since 0.2.0, `regen-assets.py` stopped with "pack
+  definitions changed", because two files disagreed about the sheet of garden pieces. No picture changed.
 
 ## [0.2.0] - 2026-12-30
 
