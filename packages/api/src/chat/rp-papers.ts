@@ -187,7 +187,8 @@ function start(): void {
     }
     const list = await fill();
     if (!list) return null;
-    return { list, nodes: list.all < SEARCH_FROM ? [holder] : [finder(() => void fill()), holder] };
+    const canFind = list.all >= SEARCH_FROM || looking.q !== "" || looking.show !== "all";
+    return { list, nodes: canFind ? [finder(() => void fill()), holder] : [holder] };
   }
 
   function finder(again: () => void): HTMLElement {

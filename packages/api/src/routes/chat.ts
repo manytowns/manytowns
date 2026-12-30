@@ -332,6 +332,7 @@ export const CHAT_MODULES: ReadonlyMap<string, URL> = new Map(
     "rp-paper-look",
     "rp-paper-pictures",
     "rp-paper-form",
+    "rp-paper-drafts",
     "rp-paper-types",
     "rp-npc",
     "rp-npcs",
