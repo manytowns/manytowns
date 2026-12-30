@@ -49,7 +49,7 @@ import { registerReleaseAuthorityRoutes } from "./routes/release-authority.ts";
 import { registerVersionRoute } from "./routes/version.ts";
 import { registerAboutRoute } from "./routes/about.ts";
 import { registerWorldRoute } from "./routes/world.ts";
-import { registerWorldListRoutes } from "./routes/world-lists.ts";
+import { listSettings, registerWorldListRoutes } from "./routes/world-lists.ts";
 import { registerPlayerArtEditorRoutes } from "./routes/player-art.ts";
 import { registerCreditsRoutes } from "./routes/credits.ts";
 import { registerRadioRoutes } from "./routes/radio.ts";
@@ -223,7 +223,10 @@ export function buildApp(deps: AppDeps) {
   const parts = withVisitorsCopies(withItsProps(game, opened));
   assertVisitors(parts);
   if (config.hasAboutPage) {
-    registerAboutRoute(app, config, { canTry: parts.visitors !== undefined });
+    registerAboutRoute(app, config, {
+      canTry: parts.visitors !== undefined,
+      settings: () => listSettings(db),
+    });
   }
   let isHere = (_playerId: string) => false;
   const visitors = createVisitors(db, config, parts, { warn, isHere: (id) => isHere(id) });

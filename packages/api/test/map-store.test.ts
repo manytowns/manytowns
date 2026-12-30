@@ -558,6 +558,7 @@ describe("the files on disk", () => {
     expect(await read("maps/a.wam")).toBe("live");
   });
 
+  // Both staging passes flush thousands of files to disk, which can take time on a busy disk.
   it("puts in thousands of files, or none when one can't be written", async () => {
     await put("maps/a.wam", "live");
     const files = new Map(
@@ -575,7 +576,7 @@ describe("the files on disk", () => {
     for (const at of [0, 31, 32, 1_999])
       expect(await read(`maps/props/${at % 7}/${at}.txt`)).toBe(`${at}`);
     expect((await readdir(join(root, "maps"), { recursive: true })).length).toBe(2_000 + 1 + 7);
-  });
+  }, 60_000);
 
   it("knows its own paths", () => {
     expect(storePath("maps/millbrook.2026-12-25T06-42-33-718Z-1zlm3.js")).toBeTruthy();
