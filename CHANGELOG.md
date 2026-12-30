@@ -142,6 +142,13 @@ What changed for people who play or run a game, newest first.
 - **Another wall higher up.** A flat block can have up to three kinds of wall, one over the other, such as stone below and
   brick above, each as high as you like, with a line of stone between them. It works with angled and round corners, on
   floors on top and with your own walls. Windows get a row in each.
+- **Shapes to start a building from.** Buildings in the map maker shows eight as pictures, in the walls and roof you have
+  chosen: a round tower, an L, a house round a yard, stepped floors, a bunker with a turret, a keep with four towers, an
+  eight-sided hall and a house with an annex. Change them as any other building. "Same walls and roof on every part" does
+  all parts at once.
+- **Keep your own buildings.** "Save as a shape" on a building keeps it for every map of the town, with what hangs on its
+  walls and stands on its roof. The database gets one new table by itself (migration 0011, `building_shapes`); a game that
+  keeps its own list of migrations adds it.
 - **Your own doors and windows for buildings.** Say in `dropped-art/look.html` that a thing is a door or a window, or write
   `hangs` in the file beside its sheet, and every building can have it. The map maker shows your own walls, roofs, doors
   and windows as pictures. A game or a setting can list windows as well as doors in `props/pieces.json`.

@@ -436,6 +436,9 @@ puts a higher block on a flat roof. Flat blocks of one height share a roof, also
 ground that joins up at its edges. In a map file these are the `parts` of a building: each is written like a building, but
 with `dx` and `dy` in place of `x` and `y`, how far its left end is east, and its front south, of the first part's.
 
+**Shapes to start from.** Buildings begins with pictures of whole buildings, such as a round tower or a keep with four
+towers, in the walls and roof that are chosen. "Save as a shape" on a building of your own puts it there too, for every map.
+
 **More than one wall.** "Another wall higher up" gives a flat block up to three kinds of wall, one over the other, such as
 stone below and brick above. Each has a height of its own, and a line of stone can go between them. Windows get a row in
 each. In a map file all but the topmost say how many rows they take, and `ledges` is the stone:
