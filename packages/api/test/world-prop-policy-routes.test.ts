@@ -177,7 +177,7 @@ describe("world-prop policy routes", () => {
     };
     const list = await app.inject({
       method: "GET",
-      url: "/manager/assets/props",
+      url: "/manager/assets/props?view=records",
       headers,
     });
     expect(list.statusCode).toBe(200);
@@ -214,6 +214,45 @@ describe("world-prop policy routes", () => {
     expect(detail.body).toContain(publicItem!.manifestKey);
     expect(detail.body).toContain(publicItem!.sourceAtlas.packName);
     expect(detail.body).toContain(publicItem!.sourceDigest);
+  });
+
+  it("keeps the integrated art intake behind the manager role and origin guards", async () => {
+    const staffHeaders = {
+      ...TEST_PROXY_ASSERTION_HEADERS,
+      "x-authentik-uid": players.staff.sub,
+      "x-authentik-email": "staff@prop-policy.example.test",
+      "x-authentik-username": "prop-policy-staff",
+    };
+    for (const path of ["/assets/add", "/assets/add/prop", "/assets/add/pack"]) {
+      const page = await app.inject({
+        method: "GET",
+        url: `/manager${path}`,
+        headers: staffHeaders,
+      });
+      expect(page.statusCode).toBe(200);
+      expect(page.headers["cache-control"]).toContain("no-store");
+      const anonymous = await app.inject({ method: "GET", url: `/manager${path}` });
+      expect(anonymous.statusCode).toBe(401);
+      const player = await app.inject({
+        method: "GET",
+        url: `/manager${path}`,
+        headers: {
+          ...TEST_PROXY_ASSERTION_HEADERS,
+          "x-authentik-uid": players.public.sub,
+          "x-authentik-email": "public@prop-policy.example.test",
+          "x-authentik-username": "prop-policy-public",
+        },
+      });
+      expect(player.statusCode).toBe(403);
+    }
+    const rejectedWrite = await app.inject({
+      method: "POST",
+      url: "/manager/assets/add/prop/send",
+      headers: { ...staffHeaders, origin: "https://other.example.com" },
+      payload: {},
+    });
+    expect(rejectedWrite.statusCode).toBe(403);
+    expect(rejectedWrite.body).toBe("Forbidden");
   });
 
   it("serves a private/no-store room-token policy from current player authority", async () => {
