@@ -22,7 +22,7 @@ An address that ends in `.localhost` works on your own computer only, and needs 
 ## The first time
 
 Copy Anytown and follow its README. You need Docker with Compose 2.24.4 or newer, git, Python 3 and
-`openssl`. Its two scripts do the work:
+`openssl`. Two of its scripts do the work:
 
 - `setup.sh` fetches the engine into `engine/`, inside your game's folder, and writes `.env`, beside your
   settings, with every key to your game. Never share that file, and keep a copy somewhere safe.
@@ -303,19 +303,42 @@ Say in your privacy notice that you use them, then run `start.sh`.
 
 ## Looking after it
 
-**Back up** the two databases, the maps and `.env` together, and try the copy once before you need it. In
-`engine/`:
+**Back up** with one command, in your game's folder. A game copied from Anytown since 0.2.0 has it as `./backup.sh` too.
 
 ```bash
-to=~/town-backup && mkdir -p "$to" && cp .env "$to"
-docker compose exec -T platform-db sh -c 'pg_dump -U "$POSTGRES_USER" "$POSTGRES_DB"' > "$to/game.sql"
-# A lighter world has no accounts, so leave this line out there.
-docker compose exec -T authentik-db sh -c 'pg_dump -U "$POSTGRES_USER" "$POSTGRES_DB"' > "$to/accounts.sql"
-docker compose cp map-storage:/maps "$to/maps"
+engine/scripts/backup.sh                                       # in ~/town-backups
+engine/scripts/backup.sh --keep-days 7 /mnt/other-disk/towns   # elsewhere, without those older than a week
 ```
 
-A backup still holds the accounts deleted after it was made. Throw old ones away, and if you ever restore
-one, delete those accounts again.
+People can go on playing. It makes one file of everything a town saves: accounts, characters, maps, pictures, what
+rooms remember, and the keys in `.env`. Containers of your game's own are in it too, when they keep things in volumes
+of Docker's. If one of them is a database other than Postgres, stop the town first: a stopped town can be backed up.
+
+- **Keep a copy on another computer.** One on the same disk is lost with it.
+- **Keep it as safe as `.env`.** Whoever has the file has your players' accounts and your keys.
+- **Your game's own folder isn't in it**, such as `settings.json` and `src/`. Keep that with git.
+- A backup still holds the accounts deleted after it was made. Throw old ones away: `--keep-days` does.
+
+For one every night at four, run `crontab -e` and add this line, with your own folders:
+
+```
+0 4 * * * /home/you/mytown/engine/scripts/backup.sh --keep-days 7 /mnt/other-disk/towns
+```
+
+**Restore** with one command too, or with `./restore.sh` where your game has it. Try it once before you need it:
+
+```bash
+engine/scripts/restore.sh ~/town-backups/mytown-2027-01-02-040000.tar
+```
+
+It checks the file, says what will happen and asks. Then it puts a copy of the town as it is now beside the backup,
+stops the town and puts everything back. Then run `start.sh`, which `./restore.sh` does by itself. Accounts deleted
+since the backup are back then, so delete them again. If the town as it is now is too broken to copy, add `--no-copy`.
+
+- **On another computer:** put your game's folder there under the same name, run `setup.sh`, then restore. The keys
+  come from the backup.
+- **To go back to an older version:** restore the backup from before the update first, and change the version after. It
+  leaves the town stopped and says which version to write in `engine.sh`. Then run `setup.sh` and `start.sh`.
 
 **Delete an account** when a player writes to ask for it: check that they wrote from the account's own
 address, then use Delete account on their page under Manage. Only a GM can.

@@ -6,6 +6,9 @@ What changed for people who play or run a game, newest first.
 
 ### Added
 
+- **One command backs up a town, and one puts it back.** `scripts/backup.sh` makes one file of everything a town saves,
+  while people play. `scripts/restore.sh` puts it back on the same computer or another, and first keeps a copy of the
+  town as it is. Both are in `docs/running.md`, under "Looking after it".
 - **Darts at the tables**, for two to five, from 101, 301 or 501. Point at the board, press and hold for power, and let go
   to throw. The aim loops around that point. On a phone, where and how long you press is the throw. "Just throw" needs no
   timing.
@@ -166,6 +169,8 @@ What changed for people who play or run a game, newest first.
 - **To update:** a game with its own copy of `infra/authentik/blueprints/app-forward-auth.yaml` adds
   `whisper` and `stack` to the line for `/chat/game-table`. Without them two wolves can't write to each other, and staff
   can't set the tarot cards.
+- **To update, make a backup first with the new command:** change the version in `engine.sh`, run `setup.sh`, then
+  `engine/scripts/backup.sh`, and only then `start.sh`. Until then the town still runs on the old version.
 - **To update, build the maps again.** The database changes by itself (migration 0010), the maps don't: open each one on the Maps page and press
   "Build it again". Older maps still work, but don't say who plays at a table, offer a closed table again only to
   whoever steps away first, and keep our amber on banners and "Go to your room".
@@ -204,6 +209,9 @@ What changed for people who play or run a game, newest first.
 
 ### Fixed
 
+- **A backup has everything in it.** The commands in the guide left out what rooms remember, the pictures players sent with
+  a report, and who may read the database, so a copy of a town couldn't be put on another computer as it was. Make a new
+  backup with `scripts/backup.sh`.
 - **Walls join up where they meet.** Corners and closed boxes had gaps or pieces of the wrong wall. A map gets it once it
   is built again.
 - **The Properties page opens in a town whose maps were all drawn by staff.** It failed there.
