@@ -10,10 +10,14 @@ export type Turn = (typeof TURNS)[number];
 
 export interface Offer {
   message: string;
+  /** A short button label; the full message is still shown beside a thumb button. */
+  label?: string;
   act: () => void;
   turn: Turn;
   /** Where it is, for one that is somewhere. */
   at?: () => Point | undefined;
+  /** A note tells something without taking the action's place. */
+  isNote?: boolean;
 }
 
 /**
@@ -33,6 +37,20 @@ export function offerNow<One extends Offer>(offers: One[], me: Point | undefined
     if (far < least) [best, least] = [offer, far];
   }
   return best;
+}
+
+/** Notes stay readable without replacing an action, including one that cannot wait. */
+export function actionAndNote<One extends Offer>(offers: One[], me: Point | undefined) {
+  return {
+    action: offerNow(
+      offers.filter((offer) => !offer.isNote),
+      me,
+    ),
+    note: offerNow(
+      offers.filter((offer) => offer.isNote),
+      me,
+    ),
+  };
 }
 
 /** Whose it is: a page's or script's own begin with its number and a colon, the game's own don't. */

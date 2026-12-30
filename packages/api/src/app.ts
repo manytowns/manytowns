@@ -26,6 +26,7 @@ import { setAccountLink, setFootNote } from "./routes/_layout.ts";
 import { NO_GAME, type Engine, type Game, type GameParts } from "./game/game.ts";
 import { mapAnswers } from "./game/maps.ts";
 import { assertStartHour } from "./game/town.ts";
+import { resolveInteractionPromptLayout } from "./interaction-prompt.ts";
 import { getCatalog, useGameCharacters } from "./lpc-catalog.ts";
 import { registerAdminApiRoutes } from "./routes/admin-api.ts";
 import { registerAvatarInternalRoutes } from "./routes/avatar-internal.ts";
@@ -228,6 +229,7 @@ export function buildApp(deps: AppDeps) {
   let isHere = (_playerId: string) => false;
   const visitors = createVisitors(db, config, parts, { warn, isHere: (id) => isHere(id) });
   assertStartHour(parts);
+  resolveInteractionPromptLayout(config, parts);
   useGameRooms(mapAnswers(parts.maps).inEveryRoom);
   const { emailAccounts } = config;
   if (emailAccounts) {

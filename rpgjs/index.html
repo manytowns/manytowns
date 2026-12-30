@@ -28,7 +28,11 @@
         <p><span id="placing-says" role="status"></span> <button id="keep-it">Keep it</button></p>
       </div>
       <div id="corners"></div>
-      <button id="prompt" hidden></button>
+      <div id="interaction-safe-area" aria-hidden="true"></div>
+      <div id="interactions" hidden>
+        <p id="prompt-detail" hidden></p>
+        <button id="prompt" hidden></button>
+      </div>
       <nav id="bar" aria-label="Your screens">
         <button id="to-demo" class="named" aria-label="Back to demo" hidden>
           <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
@@ -200,6 +204,7 @@
         <a id="props-art" target="_blank" rel="noopener">Add your own art</a>
       </section>
       <div id="notices">
+        <p id="prompt-note" role="status" hidden></p>
         <p id="banner" role="status" hidden>
           <span id="banner-text"></span>
           <button id="banner-close" aria-label="Close this message">×</button>
@@ -243,6 +248,15 @@
         <label><input id="hear-radio" type="checkbox" /> The radio</label>
         <p id="song" hidden></p>
         <label><input id="see-weather" type="checkbox" /> Rain, snow and fog on the screen</label>
+        <label class="setting-choice" for="interaction-layout">
+          Touch interaction
+          <select id="interaction-layout" aria-describedby="interaction-layout-help">
+            <option value="world">World default: Bottom</option>
+            <option value="bottom">Bottom prompt</option>
+            <option value="thumb">Thumb button</option>
+          </select>
+        </label>
+        <p id="interaction-layout-help">For touch screens. Kept in this browser.</p>
         <label><input id="camera-on" type="checkbox" /> Show my camera over my figure</label>
         <label hidden
           >Microphone

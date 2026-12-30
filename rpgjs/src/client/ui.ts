@@ -1,6 +1,13 @@
 import { gameBar } from "./bar";
 import { freeOf, rightOf } from "./framing";
-import { isHeldBack, type Offer, offerNow, ownerOf, type Turn } from "./offers";
+import { actionAndNote, isHeldBack, type Offer, ownerOf, type Turn } from "./offers";
+import { bottomBesideStick, offerPress, type Insets } from "./interaction-layout";
+import {
+  interactionLayout,
+  measureMobileControls,
+  mobileControls,
+  onInteractionLayoutChange,
+} from "./interaction";
 import { hasVoice, LOUDNESS_BUTTON } from "./settings";
 import { onScreen } from "./screen";
 import { untilReached } from "./unreached";
@@ -73,6 +80,7 @@ export function gameScreen(
   covered: () => void,
   me: () => Point,
 ) {
+  const touchInput = matchMedia("(pointer: coarse), (hover: none)");
   /** In place of a page that couldn't be fetched. The small ones in the corners just stay away. */
   function sayUnreached(frame: HTMLIFrameElement, isOut: boolean, again?: () => void) {
     frame.classList.toggle("unreached", isOut);
@@ -239,6 +247,7 @@ export function gameScreen(
   /** On a phone, small pages and buttons that would lie on each other step aside. */
   const GAP_PX = 8;
   const sideOpen = $("side-open");
+  const interactions = $("interactions");
   function partSmall() {
     const small = [...sites.values()]
       .filter(({ box, frame }) => !box.hidden && frame.offsetHeight <= box.offsetHeight / 2)
@@ -281,8 +290,41 @@ export function gameScreen(
   }
   /** A page that grew, such as a picked lock's, would hide what can be done next. */
   function liftPrompt() {
-    const line = $("prompt");
+    const line = interactions;
     line.style.bottom = "";
+    const stage = $("stage");
+    const touch = touchInput.matches;
+    const stageBox = stage.getBoundingClientRect();
+    stage.classList.toggle("touch-controls", touch);
+    stage.classList.toggle(
+      "interaction-beside",
+      bottomBesideStick(stageBox, touch, interactionLayout()),
+    );
+    line.dataset.layout = interactionLayout();
+    for (const { frame } of sites.values()) {
+      frame.style.removeProperty("--interaction-lift");
+      frame.style.removeProperty("--interaction-shift");
+      frame.style.maxHeight = "";
+      frame.style.maxWidth = "";
+    }
+    const safe = getComputedStyle($("interaction-safe-area"));
+    const pixels = (value: string) => parseFloat(value) || 0;
+    const insets = {
+      top: pixels(safe.paddingTop),
+      right: pixels(safe.paddingRight),
+      bottom: pixels(safe.paddingBottom),
+      left: pixels(safe.paddingLeft),
+    };
+    measureMobileControls({
+      stage: stageBox,
+      safe: insets,
+      touch,
+      layout: interactionLayout(),
+    });
+    if (touch) {
+      clearTouchControls(insets);
+      return;
+    }
     if (line.hidden) return;
     const { bottom } = $("stage").getBoundingClientRect();
     const pages = [...sites.values()]
@@ -295,11 +337,75 @@ export function gameScreen(
       line.style.bottom = `${bottom - page.top + GAP_PX}px`;
     }
   }
+  /** The action stays at the foot. Small game pages make room for it and the stick. */
+  function clearTouchControls(safe: Insets) {
+    const stage = $("stage").getBoundingClientRect();
+    const { center, radius } = mobileControls();
+    const protectedAreas = [
+      new DOMRect(center.x - radius, center.y - radius, radius * 2, radius * 2),
+      ...(!interactions.hidden ? [interactions.getBoundingClientRect()] : []),
+    ];
+    const top = Math.max(
+      stage.top + safe.top + GAP_PX,
+      $("bar").getBoundingClientRect().bottom + GAP_PX,
+    );
+    const pages = [...sites.values()]
+      .filter(
+        ({ box, frame }) =>
+          !box.hidden &&
+          !box.classList.contains("aside") &&
+          frame.offsetHeight >= BETWEEN_PX &&
+          frame.offsetHeight <= stage.height / 2,
+      )
+      .map(({ frame }) => frame)
+      .sort((a, b) => b.getBoundingClientRect().bottom - a.getBoundingClientRect().bottom);
+    for (const frame of pages) {
+      let own = frame.getBoundingClientRect();
+      let lift = 0;
+      let shift = 0;
+      for (const area of [...protectedAreas].sort((a, b) => b.bottom - a.bottom)) {
+        const moved = new DOMRect(own.x + shift, own.y - lift, own.width, own.height);
+        if (!meet(moved, area)) continue;
+        // In a very short window a page can stand beside a control instead of over the bar.
+        if (area.top - top - GAP_PX < 44) {
+          const slot = [
+            {
+              left: stage.left + safe.left + GAP_PX,
+              width: area.left - stage.left - safe.left - 2 * GAP_PX,
+            },
+            {
+              left: area.right + GAP_PX,
+              width: stage.right - safe.right - area.right - 2 * GAP_PX,
+            },
+          ]
+            .filter(({ width }) => width >= 44)
+            .sort((a, b) => b.width - a.width)[0];
+          if (slot) {
+            frame.style.maxWidth = `${slot.width}px`;
+            own = frame.getBoundingClientRect();
+            shift = slot.left - own.left;
+            continue;
+          }
+        }
+        const height = Math.max(44, area.top - top - GAP_PX);
+        if (own.height > height) {
+          frame.style.maxHeight = `${height}px`;
+          own = frame.getBoundingClientRect();
+        }
+        lift = Math.max(lift, own.bottom - area.top + GAP_PX);
+      }
+      if (lift > 0) frame.style.setProperty("--interaction-lift", `${lift}px`);
+      if (shift) frame.style.setProperty("--interaction-shift", `${shift}px`);
+      protectedAreas.push(new DOMRect(own.x + shift, own.y - lift, own.width, own.height));
+    }
+  }
   /** What is said under the bar goes below whatever small thing would hide it. */
   const notices = $("notices");
   function clearNotices() {
     notices.style.top = "";
-    const said = [banner, $("lead"), $("news")].filter((line) => line.offsetHeight > 0);
+    const said = [banner, $("lead"), $("news"), $("prompt-note")].filter(
+      (line) => line.offsetHeight > 0,
+    );
     if (said.length === 0) return;
     const lines = said.map((line) => line.getBoundingClientRect());
     const left = Math.min(...lines.map((line) => line.left));
@@ -310,7 +416,7 @@ export function gameScreen(
       .filter(({ box, frame }) => !box.hidden && frame.offsetHeight <= box.offsetHeight / 2)
       .filter(({ box, frame }) => !box.matches(".aside") && frame.offsetHeight >= BETWEEN_PX)
       .map(({ frame }) => frame.getBoundingClientRect())
-      .concat(["lantern", "prompt"].map((id) => $(id).getBoundingClientRect()))
+      .concat([$("lantern"), interactions].map((one) => one.getBoundingClientRect()))
       .sort((a, b) => a.top - b.top);
     let step = 0;
     for (const other of inTheWay) if (meet(down(step), other)) step = other.bottom + GAP_PX - top;
@@ -321,7 +427,7 @@ export function gameScreen(
   }
   // They come, go and grow without a page being moved.
   const noticed = new ResizeObserver(clearNotices);
-  for (const id of ["banner", "lead", "news", "lantern"]) noticed.observe($(id));
+  for (const id of ["banner", "lead", "news", "lantern", "prompt-note"]) noticed.observe($(id));
 
   const meet = (one: DOMRect, other: DOMRect) =>
     one.width > 0 &&
@@ -351,55 +457,84 @@ export function gameScreen(
   lay();
 
   // What can be done here: SPACE, or a tap
-  const hasNoKeys = matchMedia("(hover: none)").matches;
-  const hasMouse = !matchMedia("(any-pointer: coarse)").matches;
-  const prompts = new Map<string, Offer & { isNote?: boolean }>();
+  const noKeys = matchMedia("(hover: none)");
+  const coarsePointer = matchMedia("(any-pointer: coarse)");
+  const prompts = new Map<string, Offer>();
   const prompt = $("prompt") as HTMLButtonElement;
+  const detail = $("prompt-detail");
+  const note = $("prompt-note");
   /** The one they read is the one SPACE does. */
-  let offered: (Offer & { isNote?: boolean }) | undefined;
+  let offered: Offer | undefined;
+  let told: Offer | undefined;
   /** A door says one thing after another: what is offered everywhere doesn't show in between. */
   const SETTLES_MS = 300;
   let wentAt = -Infinity;
   /** Who asked for quiet, by the start of their prompts' names. */
   const holds = new Set<string>();
+  const wordsForInput = (message: string) =>
+    noKeys.matches
+      ? message.replace("Press SPACE or touch", "Touch")
+      : !coarsePointer.matches
+        ? message.replace("SPACE or touch", "SPACE or click")
+        : message;
+  const renderPrompt = () => {
+    const thumb = touchInput.matches && interactionLayout() === "thumb";
+    interactions.hidden = !offered;
+    prompt.hidden = !offered;
+    detail.hidden = !offered || !thumb;
+    note.hidden = !told;
+    const message = wordsForInput(offered?.message ?? "");
+    const label = offered?.label?.trim() || "Interact";
+    prompt.textContent = thumb ? label : message;
+    prompt.setAttribute("aria-label", thumb ? `${label}. ${message}` : message);
+    detail.textContent = message;
+    note.textContent = wordsForInput(told?.message ?? "");
+    clearPrompt();
+  };
   const showPrompt = () => {
     const isSettled = performance.now() - wentAt > SETTLES_MS;
-    const now = offerNow(
+    const now = actionAndNote(
       [...prompts]
         .filter(([id, offer]) => !isHeldBack(id, offer, holds))
         .map(([, offer]) => offer)
         .filter(({ turn }) => isSettled || turn !== "everywhere"),
       me(),
     );
-    if (now === offered) return;
-    offered = now;
-    prompt.hidden = !now;
-    prompt.classList.toggle("note", !!now?.isNote);
-    const message = now?.message ?? "";
-    // The room scripts name both. On a phone the key only makes it a line longer.
-    prompt.textContent = hasNoKeys
-      ? message.replace("Press SPACE or touch", "Touch")
-      : hasMouse
-        ? message.replace("SPACE or touch", "SPACE or click")
-        : message;
-    clearPrompt();
+    if (now.action === offered && now.note === told) return;
+    offered = now.action;
+    told = now.note;
+    renderPrompt();
   };
   // Which is the nearest changes as they walk.
   const NEAREST_MS = 100;
   setInterval(() => prompts.size > 0 && showPrompt(), NEAREST_MS);
   const act = () => {
-    if (!offered?.isNote) offered?.act();
+    offered?.act();
   };
-  prompt.onclick = () => {
+  const pressing = offerPress<Offer>();
+  prompt.onpointerdown = () => pressing.start(offered);
+  prompt.onpointercancel = () => pressing.cancel();
+  prompt.onclick = (event) => {
     prompt.blur();
-    act();
+    pressing.take(offered, event.detail > 0)?.act();
   };
   addEventListener("keydown", (event) => {
     if (event.code !== "Space" || event.repeat || modal.open || !prompts.size) return;
-    if ((event.target as Element).closest?.("input, textarea, button, [contenteditable]")) return;
+    if ((event.target as Element).closest?.("input, textarea, select, button, [contenteditable]"))
+      return;
     event.preventDefault();
     act();
   });
+  onInteractionLayoutChange(renderPrompt);
+  for (const query of [touchInput, noKeys, coarsePointer])
+    query.addEventListener("change", renderPrompt);
+  let arranging = 0;
+  const arrangeInteraction = new ResizeObserver(() => {
+    cancelAnimationFrame(arranging);
+    arranging = requestAnimationFrame(makeRoom);
+  });
+  arrangeInteraction.observe(interactions);
+  arrangeInteraction.observe($("stage"));
 
   // The page beside the map
   const side = $("side");
@@ -738,7 +873,7 @@ export function gameScreen(
       pressed: () => void,
       turn: Turn = "usual",
       /** Where it is. A note only tells them something: pressing it does nothing. */
-      more: { at?: () => Point | undefined; isNote?: boolean } = {},
+      more: { at?: () => Point | undefined; isNote?: boolean; label?: string } = {},
     ) {
       // Said again, it is the newest.
       prompts.delete(id);
@@ -816,6 +951,7 @@ export function gameScreen(
       self.closeSide();
     },
   };
+  renderPrompt();
   return self;
 }
 export type GameScreen = ReturnType<typeof gameScreen>;

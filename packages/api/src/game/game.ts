@@ -18,6 +18,7 @@ import type { GameProps } from "@manytowns/wa-maps/src/game-props.ts";
 import type { FastifyInstance, FastifyRequest } from "fastify";
 import type { PropPresentationTaxonomy } from "../asset-registry/prop-taxonomy.ts";
 import type { ApiConfig, WorldLists } from "../config.ts";
+import type { InteractionPromptLayout } from "../interaction-prompt.ts";
 import type { MeetingLists } from "../game-host.ts";
 import type { GameFeedbacks } from "../game-feedback.ts";
 import type { GuideCalls } from "../guide-calls.ts";
@@ -80,6 +81,13 @@ export interface GameScreen {
 
 export interface GameParts
   extends RoomRules, PeopleRules, TownRules, EventRules, MapRules, VisitorRules {
+  /** Defaults for the player's controls. The host and player may choose differently. */
+  ui?: {
+    interactionPrompt?: {
+      /** How touch screens offer an action. Default: a prompt at the bottom. */
+      touchLayout?: InteractionPromptLayout;
+    };
+  };
   /**
    * The game's own pages and answers, under /chat. Whatever needs a scope of its own, such as
    * what only another server asks, goes on `engine.app` in `open`.

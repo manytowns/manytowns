@@ -326,6 +326,8 @@ services:
       APP_EXTERNAL_URL: ${PROTOCOL:-http}://${APP_DOMAIN}
       START_ROOM_URL: ${START_ROOM_URL}
       BRAND_TAGLINE: ${BRAND_TAGLINE:-Character Hub}
+      # Empty inherits the game's choice; bottom or thumb sets this world's touch controls.
+      MOBILE_INTERACTION_LAYOUT: ${MOBILE_INTERACTION_LAYOUT:-}
       # "true" or empty: a small "Powered by Manytowns" under the game's own logo, where people log in.
       SHOW_POWERED_BY: ${SHOW_POWERED_BY:-}
       PLATFORM_ADMIN_EMAILS: ${PLATFORM_ADMIN_EMAILS:-}

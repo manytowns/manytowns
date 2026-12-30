@@ -1,6 +1,12 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { isHeldBack, type Offer, offerNow, type Turn } from "../src/client/offers.ts";
+import {
+  actionAndNote,
+  isHeldBack,
+  type Offer,
+  offerNow,
+  type Turn,
+} from "../src/client/offers.ts";
 
 const offer = (message: string, turn: Turn = "usual", x?: number): Offer => ({
   message,
@@ -48,4 +54,13 @@ test("while a page holds the others back only its own show, and what can't be pu
   assert.equal(isBack("seat", "last"), true);
   assert.equal(isBack("dragged", "first"), false);
   assert.equal(isHeldBack("1:7", offer(""), new Set()), false);
+});
+
+test("a note does not take the place of the nearest action or one that cannot wait", () => {
+  const paper = offer("Read the paper", "usual", 20);
+  const note = { ...offer("The paper was put down", "usual", 0), isNote: true };
+  assert.deepEqual(actionAndNote([paper, note], { x: 0, y: 0 }), { action: paper, note });
+  const urgent = offer("Break free", "first");
+  assert.deepEqual(actionAndNote([urgent, paper, note], { x: 0, y: 0 }), { action: urgent, note });
+  assert.deepEqual(actionAndNote([note], { x: 0, y: 0 }), { action: undefined, note });
 });

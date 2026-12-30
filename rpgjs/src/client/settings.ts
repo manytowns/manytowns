@@ -1,4 +1,10 @@
 import { deviceLists } from "./devices";
+import {
+  interactionPreference,
+  onInteractionLayoutChange,
+  setInteractionPreference,
+  worldInteractionLayout,
+} from "./interaction";
 
 /** What a player hears, and how much moves on their screen, is theirs to pick. Kept in the browser. */
 const kept = (key: string) => {
@@ -45,6 +51,14 @@ export function settingsScreen(
     box.checked = setting.get();
     box.onchange = () => setting.set(box.checked);
   }
+  const interaction = $<HTMLSelectElement>("interaction-layout");
+  const showInteraction = () => {
+    interaction.value = interactionPreference();
+    interaction.options[0]!.textContent = `World default: ${worldInteractionLayout() === "thumb" ? "Thumb" : "Bottom"}`;
+  };
+  interaction.onchange = () => setInteractionPreference(interaction.value);
+  onInteractionLayoutChange(showInteraction);
+  showInteraction();
 }
 
 /** Somebody from another world has no account here, only a way back. */
