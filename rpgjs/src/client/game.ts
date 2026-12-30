@@ -891,6 +891,12 @@ export async function play(
         remembered,
       });
       soundscapes.enter({ id: entrance.room, pagesUrl: entrance.pagesUrl, token });
+      scripts.screen.addButton({ id: "manytowns-map", label: "Map" }, () => {
+        scripts.screen.openModal(
+          { title: "Map", src: `${here.entrance.pagesUrl}/chat/map`, allowApi: true },
+          () => {},
+        );
+      });
       amUnseen = people.some(
         ({ id, state }) => id === String(engine.playerIdSignal()) && state[UNSEEN] === true,
       );

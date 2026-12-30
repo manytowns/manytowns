@@ -81,6 +81,7 @@ entries:
         ^/chat/soundscape\.json$
         ^/chat/audio/credits$
         ^/chat/audio/[a-z0-9][a-z0-9._-]*\.(?:mp3|ogg|wav)$
+        ^/chat/map(?:\.json)?$
         ^/chat/other-worlds\.json$
         ^/chat/inbox(?:\.json|/seen)$
         ^/chat/housing\.json$

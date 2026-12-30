@@ -1255,6 +1255,7 @@ export function createPapers(
     const wordsOf = (paper: Paper) =>
       readWords(keyring, paper) ?? { text: "This can't be read any more." };
     return {
+      draftOwner: `${session.player.id}:${me.id}`,
       handouts: handouts.map((paper) => {
         const { text, extra = "" } = wordsOf(paper);
         const readers = reads.filter(({ paperId }) => paperId === paper.id);
