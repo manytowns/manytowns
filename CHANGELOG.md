@@ -247,6 +247,11 @@ What changed for people who play or run a game, newest first.
   `tableShade`, the band behind a player's own cards, that the text can't be read on is made lighter or darker.
 - The page about Manytowns says that art we make with AI tools ourselves is a placeholder, for when no suitable art
   can be found.
+- **Checking and uploading a map release is much quicker** for a game with thousands of pictures. The check opens the
+  release once instead of once for every file, and map storage writes many files at a time. The upload waits 15 minutes
+  for map storage instead of 3. On a very slow disk, set `WORLD_RELEASE_UPLOAD_MINUTES` to a number from 1 to 120 where
+  the release is uploaded.
+- A release over the 512 MB that map storage takes is refused when it is made, and the message says why.
 
 ### Fixed
 

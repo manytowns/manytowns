@@ -95,13 +95,9 @@ export class MapFiles {
   async replaceFolder(folder: string, files: ReadonlyMap<string, Uint8Array>): Promise<void> {
     const job = await this.stage();
     try {
-      const made = new Set<string>();
-      for (const [path, bytes] of files) {
-        const file = join(job, "new", path);
-        if (!made.has(dirname(file))) await mkdir(dirname(file), { recursive: true });
-        made.add(dirname(file));
-        await writeToDisk(file, bytes);
-      }
+      const folders = new Set([...files.keys()].map((path) => dirname(join(job, "new", path))));
+      for (const inside of folders) await mkdir(inside, { recursive: true });
+      await writeAllToDisk([...files].map(([path, bytes]) => [join(job, "new", path), bytes]));
       await writeToDisk(join(job, "target"), Buffer.from(folder));
       const target = this.at(folder);
       await mkdir(dirname(target), { recursive: true });
@@ -134,6 +130,27 @@ export class MapFiles {
     await mkdir(job, { recursive: true });
     return job;
   }
+}
+
+/** A disk is waited for once for many files, instead of once for each. */
+const WRITES_AT_ONCE = 32;
+
+/** Stops at the first that fails, once those under way are done, so that nothing is written later. */
+async function writeAllToDisk(files: readonly (readonly [string, Uint8Array])[]): Promise<void> {
+  const left = files.values();
+  let failed = false;
+  const writer = async () => {
+    for (const [file, bytes] of left) {
+      if (failed) return;
+      await writeToDisk(file, bytes).catch((error: unknown) => {
+        failed = true;
+        throw error;
+      });
+    }
+  };
+  const done = await Promise.allSettled(Array.from({ length: WRITES_AT_ONCE }, writer));
+  const broken = done.find((one) => one.status === "rejected");
+  if (broken) throw broken.reason;
 }
 
 async function writeToDisk(file: string, bytes: Uint8Array): Promise<void> {
