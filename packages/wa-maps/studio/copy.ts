@@ -1,4 +1,4 @@
-import { movePicked, type Picked } from "../src/plan/edit.ts";
+import { freeCrossingId, movePicked, type Picked } from "../src/plan/edit.ts";
 import { moveInRoom, type RoomPicked } from "../src/plan/edit-room.ts";
 import type { MapPlan, PlanPoint, PlanRect, RoomPlan } from "../src/plan/map-plan.ts";
 
@@ -63,8 +63,12 @@ export function pasteOutdoors(
   const pictures = more(plan.pictures ?? [], was.pictures, its.pictures);
   const fences = more(plan.fences ?? [], was.fences, its.fences);
   const markings = more(plan.markings ?? [], was.markings, its.markings);
+  const crossings = [...(plan.crossings ?? [])];
+  for (const one of madeNew(was.crossings, its.crossings))
+    crossings.push({ ...one, id: freeCrossingId(crossings, one.kind) });
   return {
     ...next,
+    ...(crossings.length ? { crossings } : {}),
     ...(sideGates.length ? { wall: { ...next.wall, sideGates } } : {}),
     ...(closed.length ? { closed } : {}),
     ...(pictures.length ? { pictures } : {}),

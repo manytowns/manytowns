@@ -531,7 +531,7 @@ export async function drawRoom(map: TiledMap, mapUrl: string, wam: Wam, book: Pr
       drawn.get(name)?.fade(strength);
     },
     /** Puts something among the people, sorted with them by its zIndex. */
-    stand: (one: Container): void => void among.parent?.addChild(one),
+    stand,
     /** The picture of a tileset, also of one that no tile of the map uses. */
     async sheetCalled(name: string): Promise<Texture | undefined> {
       const set = map.tilesets.find((one) => one.name === name);

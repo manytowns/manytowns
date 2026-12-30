@@ -31,6 +31,7 @@ import { facadePrefab, PROP_PACKS, PROPS } from "../../packs/prop-prefabs.ts";
 import { groundPictureLayer } from "../builder/core.ts";
 import { footprintOf } from "../builder/stamps/prefabs.ts";
 import { RoomBuilder } from "../builder.ts";
+import { CROSSINGS_PROPERTY, tilesBetween, writeCrossings } from "../crossings.ts";
 import { ROOFS_PROPERTY, writeRoofs } from "../roofs.ts";
 import { gameGrounds } from "../game-props.ts";
 import { applyBuildingRecords } from "../builder/apply-building-record.ts";
@@ -48,6 +49,7 @@ import {
   wayAddress,
   type MapPlan,
   type PicturePlan,
+  type PlanCrossing,
   type PlanPiece,
   type PlanRect,
   type RockPlan,
@@ -145,6 +147,9 @@ export function compileMapPlan(
         plan.buildings.flatMap((building) => roofDoors(building, facadePrefab)),
       ),
     );
+  for (const crossing of plan.crossings ?? []) buildCrossing(room, walks, crossing);
+  if (plan.crossings?.length)
+    room.setMapProperty(CROSSINGS_PROPERTY, writeCrossings(plan.crossings));
   for (const { x, y, shut } of inWays) if (shut) room.collide(x, y);
   room.enableLight("sun", { anybodySwitches: hasHiddenWay(plan) });
   room.enableStage();
@@ -275,6 +280,19 @@ function layPictures(room: RoomBuilder, pictures: readonly PicturePlan[]): void 
       layer.set(x, y, room.tileAt(art.pack, art.y + row, art.x + col));
     }
   });
+}
+
+/** What a crossing puts on the map. The game draws ropes itself: they hang at any angle. */
+function buildCrossing(room: RoomBuilder, walks: RoofWalks, crossing: PlanCrossing): void {
+  const { kind, from, to } = crossing;
+  const [high, low] = [from, to].sort((a, b) => a.y - b.y) as [Spot, Spot];
+  const heights = [high, low].map(({ x, y }) => heightAt(walks, x, y)) as [number, number];
+  if (kind === "ladder") room.stampLooseLadder(low.x, high.y, low.y, ...heights);
+  if (kind !== "rubble" || heights.some(Boolean)) return;
+  for (const { x, y } of tilesBetween(crossing)) {
+    // Something else may be in the way there already.
+    if (!room.isShut(x, y)) standPiece(room, { prefab: "FALLEN_STONE_SMALL", x, y });
+  }
 }
 
 function layDeck(room: RoomBuilder, deck: PlanRect): void {

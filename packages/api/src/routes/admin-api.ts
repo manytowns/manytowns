@@ -21,6 +21,7 @@ import { askModuleDoor, type DoorAnswer } from "../game-host.ts";
 import {
   findOrCreatePlayer,
   findOrCreatePlayerByIdentifier,
+  findPlayerByIdentifier,
   idForOthers,
   IdentityReconciliationError,
   homeOf,
@@ -77,7 +78,15 @@ export function registerAdminApiRoutes(
   prepareWorldPlotClaims: PrepareWorldPlotClaimRelease,
   game: Pick<
     GameParts,
-    "places" | "rooms" | "fallen" | "openSite" | "openers" | "doorWork" | "contests" | "startHour"
+    | "places"
+    | "rooms"
+    | "fallen"
+    | "crossings"
+    | "openSite"
+    | "openers"
+    | "doorWork"
+    | "contests"
+    | "startHour"
   > = {},
   visitors?: Visitors,
 ) {
@@ -482,6 +491,26 @@ export function registerAdminApiRoutes(
         return { whyNot: (await game.fallen?.whyNotDrag({ roomUrl, who, whom })) ?? null };
       },
     );
+
+    // Whether somebody may go over a ladder or a rope, and that they did. For the game server too.
+    authed.post<{
+      Body: { playUri?: unknown; who?: unknown; crossing?: any; isOver?: unknown } | null;
+    }>("/api/map-crossing", async (request, reply) => {
+      const { playUri, who, crossing: over, isOver } = request.body ?? {};
+      const roomUrl = roomOf(playUri);
+      if (!roomUrl || typeof who !== "string" || typeof over?.id !== "string") {
+        return reply.code(400).send({ error: "Who, over what and where?" });
+      }
+      const { whyNotCross, crossed } = game.crossings ?? {};
+      if (isOver ? !crossed : !whyNotCross) return { whyNot: null };
+      const player = await findPlayerByIdentifier(db, who);
+      if (!player) return { whyNot: null };
+      const crosser = { playerId: player.id, roomUrl };
+      const { id, kind, name } = over;
+      if (!isOver) return { whyNot: await whyNotCross!(crosser, { id, kind, name }) };
+      await crossed!(crosser, { id, kind, name });
+      return { whyNot: null };
+    });
 
     // What stands over people's heads in a room: something the game settles, or a win at a table.
     authed.get<{ Querystring: { playUri?: string } }>("/api/busy", async (request, reply) => {

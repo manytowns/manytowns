@@ -4,6 +4,7 @@
  */
 import type { Express } from "express";
 import express from "express";
+import type { Crossing } from "../world/crossings.ts";
 import type { Facing } from "../world/facing.ts";
 import type { Point } from "../world/room.ts";
 import type { Settings } from "./settings";
@@ -25,14 +26,21 @@ export interface Figure {
   isUnseen: boolean;
 }
 
+/** Its ends are squares of the map, with the height of the roof they are on. */
+export interface CrossingThere extends Pick<Crossing, "id" | "kind" | "name" | "oneWay"> {
+  from: Point & { height: number };
+  to: Point & { height: number };
+}
+
 export type Deed =
   | { do: "turn"; to: Facing }
   | { do: "sit" | "stand" | "let go" | "show" }
   | { do: "hold"; forMs: number; says: string }
+  | { do: "cross"; crossing: string }
   | ({ do: "hide" } & Hiding);
 /** The room's address, as its visitors have it, and what is asked about it. */
 export type Asked = { room: string } & (
-  | { ask: "who" }
+  | { ask: "who" | "crossings" }
   | { ask: "sight"; from: Point; to: Point }
   | { ask: "unseen"; by: string }
   | { ask: "do"; who: string; deed: Deed }
@@ -58,6 +66,8 @@ function readDeed(deed: any): Deed | null {
     case "let go":
     case "show":
       return { do: deed.do };
+    case "cross":
+      return typeof deed.crossing === "string" ? { do: "cross", crossing: deed.crossing } : null;
     case "hold": {
       const { forMs, says } = deed;
       const isWhole =
@@ -80,7 +90,7 @@ const placeIn = ({ x, y, z }: Point): Point => ({ x, y, ...(Number.isFinite(z) &
 export function readAsked(body: any): Asked | null {
   const { room, ask, from, to, by, who } = body ?? {};
   if (typeof room !== "string" || !URL.canParse(room)) return null;
-  if (ask === "who") return { room, ask };
+  if (ask === "who" || ask === "crossings") return { room, ask };
   if (ask === "sight")
     return isPoint(from) && isPoint(to)
       ? { room, ask, from: placeIn(from), to: placeIn(to) }
@@ -95,6 +105,8 @@ export interface Figures {
   canSee(room: string, from: Point, to: Point): boolean;
   /** The uuids of everybody this one doesn't see there. */
   unseen(room: string, by: string): string[];
+  /** What takes people from one square to another there. None while nobody has opened the room. */
+  crossings(room: string): CrossingThere[];
   /** Whether it was done. */
   does(room: string, who: string, deed: Deed): boolean;
 }
@@ -111,6 +123,8 @@ export function answerFigures(
     switch (asked.ask) {
       case "who":
         return figures.who(room);
+      case "crossings":
+        return figures.crossings(room);
       case "sight":
         return figures.canSee(room, asked.from, asked.to);
       case "unseen":

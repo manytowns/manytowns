@@ -22,6 +22,7 @@ import game, {
   keep,
   keptIn,
   layProps,
+  askCrossingsWith,
   people,
   putAway,
   readPropsWith,
@@ -104,6 +105,7 @@ setInterval(() => void rooms.lookAgain(isInUse), LOOK_AGAIN_MS);
 const platform = askPlatform(settings);
 doors.askWith(platform.doors);
 fallen.askWith(platform);
+askCrossingsWith(platform);
 busy.askWith(platform.busy);
 
 const weather = townWeather(platform.weather, {

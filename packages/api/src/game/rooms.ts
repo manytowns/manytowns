@@ -1,4 +1,5 @@
 /** Join part 1. Where a game's rooms are, who gets into them, and who may speak. */
+import type { CrossingInfo } from "./figures.ts";
 import type { Session } from "./game.ts";
 
 /** Where a town's real weather comes from. */
@@ -30,6 +31,11 @@ export type Entry =
   /** To another room instead, by its path. */
   | { state: "elsewhere"; path: string }
   | { state: "refused"; code: string; title: string; subtitle: string; details: string };
+
+export interface Crosser {
+  playerId: string;
+  roomUrl: string;
+}
 
 export interface RoomRules {
   places?: Places;
@@ -66,6 +72,17 @@ export interface RoomRules {
     in(roomUrl: string): Promise<readonly object[]>;
     /** Null when `who` may drag `whom`. */
     whyNotDrag(ask: { roomUrl: string; who: string; whom: string }): Promise<string | null>;
+  };
+  /**
+   * Ladders, ziplines, ropes and rubble people cross by themselves. Whoever is sent over one with
+   * `engine.figures.cross` is neither asked about here nor told of. Default: everybody may.
+   */
+  crossings?: {
+    /** Why this player can't go over it now, in words for them. Null when they can. Asked each time
+     * somebody sets out, so it has to be quick. */
+    whyNotCross?(who: Crosser, crossing: CrossingInfo): Promise<string | null>;
+    /** They came out at its other end. */
+    crossed?(who: Crosser, crossing: CrossingInfo): Promise<void> | void;
   };
   /**
    * An open site, where anybody with the link comes in for a while. The game itself signs visitors

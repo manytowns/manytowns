@@ -46,6 +46,34 @@ test("routes go round walls and props without cutting their corners", () => {
   ]);
 });
 
+test("where nobody can walk, a rope or a ladder on the ground is a way", () => {
+  const [wam, tiled, collections] = drawnRoom(["S.#..", "..#..", "..#.."]);
+  const withRopes = (...crossings: object[]) =>
+    buildRoomMap(
+      wam,
+      {
+        ...tiled,
+        properties: [
+          { name: "crossings", value: JSON.stringify(crossings) },
+          { name: "roofs", value: JSON.stringify({ roofs: [{ floor: [[4, 0, 1]] }] }) },
+        ],
+      },
+      collections,
+    );
+  const rope = { from: [1, 1], to: [3, 1] };
+  const from = standing(0, 1);
+  assert.equal(findRoute(withRopes(), from, tile(4, 1)), null);
+  assert.deepEqual(findRoute(withRopes(rope), from, tile(4, 1)), [
+    standing(1, 1),
+    standing(3, 1),
+    standing(4, 1),
+  ]);
+  const back = { ...rope, oneWay: true };
+  assert.equal(findRoute(withRopes(back), standing(4, 1), tile(0, 1)), null);
+  // Up to a roof, where NPCs don't go.
+  assert.equal(findRoute(withRopes({ from: [1, 0], to: [4, 0] }), from, tile(4, 1)), null);
+});
+
 test("an area that leads to another room counts as a way out", () => {
   const [wam, tiled, collections] = drawnRoom(["S..", "..."]);
   wam.areas = [

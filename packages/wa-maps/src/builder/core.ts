@@ -271,6 +271,10 @@ export class RoomBuilderCore {
     return this.collisions;
   }
 
+  isShut(x: number, y: number): boolean {
+    return !!this.collisions?.layer.data[y * this.width + x];
+  }
+
   collide(x: number, y: number): void {
     this.collisionsLayer().set(x, y, this.colliderGid!);
   }

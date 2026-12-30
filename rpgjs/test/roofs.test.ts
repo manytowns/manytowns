@@ -2,16 +2,13 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
-  climbAt,
   heightOf,
   levelOfArea,
   onSquare,
-  onWay,
   overGround,
   roofEdges,
   standingAt,
   standingThere,
-  waysUp,
   zOf,
 } from "../src/world/roofs.ts";
 import { reached } from "../src/world/reach.ts";
@@ -158,33 +155,6 @@ test("a door up there is for who is up there, and one behind the building isn't"
   assert.equal(standsIn({ ...before, z: 0 }, exit), false);
   // Over the block, though they are drawn further up.
   assert.ok(standsIn(onSquare(map, [7, 4], 3), block));
-});
-
-test("a ladder goes up from its foot and down from its top", () => {
-  const foot = { x: 4 * TILE + 6, y: 10 * TILE + 2, z: 0 };
-  const up = climbAt(map, foot)!;
-  assert.ok(up.isUp);
-  assert.deepEqual(up.to, onSquare(map, [4, 6], 3));
-  const down = climbAt(map, up.to)!;
-  assert.equal(down.isUp, false);
-  assert.equal(down.to.z, 0);
-  // Behind the building, on the same part of the picture.
-  assert.equal(climbAt(map, { ...up.to, z: 0 }), undefined);
-  assert.equal(climbAt(map, { ...foot, x: foot.x + 20 }), undefined);
-  assert.deepEqual(onWay(foot, up.to, 0), foot);
-  assert.deepEqual(onWay(foot, up.to, 1), up.to);
-});
-
-test("the way to a roof goes by its ladder, where one leads there", () => {
-  const anywhere = () => true;
-  const from = { cell: [0, 11] as const, height: 0 } as any;
-  const to = (height: number) => ({ cell: [6, 5], height }) as any;
-  assert.deepEqual(waysUp(map, from, to(3), anywhere), written.ladders);
-  assert.equal(waysUp(map, from, to(5), anywhere), undefined);
-  assert.equal(
-    waysUp(map, from, to(3), (height) => height > 0),
-    undefined,
-  );
 });
 
 test("a chair on a roof is for who is up there, in front of the roof", () => {

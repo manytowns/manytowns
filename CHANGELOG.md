@@ -29,12 +29,28 @@ What changed for people who play or run a game, newest first.
   dish, solar panels, a billboard, a steel tank and more. Many of them can be dragged to size. The ladders are for show.
 - **Balconies and fire escapes on flat blocks**, with walls 8 tiles high or more. On a part that stands on another's roof,
   they hang where its wall can be seen.
+- **Ladders, ziplines, ropes and rubble people can cross.** "Ladders and ropes" in the map maker (L): drag from where it
+  starts to where it ends. A ladder goes up a cliff, a rope or zipline over water or from a roof to the street, and in one
+  column a rope hangs straight down. Rubble is climbed over. One can be for one way only.
+- Press the mark at an end, or SPACE beside it, and your figure goes there and over, for everybody to see. Pressing a spot
+  on the other side works too. NPCs take crossings on the ground when that is shorter. Nobody crosses in a wheelchair or
+  while they drag somebody.
+- A game can say why somebody can't cross and hear when they did (`rooms.crossings`), and list the crossings in a room or
+  send somebody over one (`figures.crossings`, `figures.cross`). See "Ladders, ropes and other crossings" in
+  `docs/a-game.md`. A game that wants none of it does nothing.
 - **A game can bring finished sheets**, its own or in place of the engine's, and the build leaves their colors as they are.
   `props/finished.json` in the game's folder names them. See "Finished sheets" in `docs/art.md`.
 
 ### Changed
 
 - **To update:** a game has to change nothing. The database stays as it is, and no map has to be built again.
+- **Visitors can say something at the fire on the page about Manytowns.** The box is now at the end of the page, takes real
+  words, and somebody at the fire answers with a written line. It says that nobody reads it. The words stay in the
+  browser. The page may run this one script and no other. The scene at the top ends on a button into the town.
+
+### Fixed
+
+- On a slow computer or phone, somebody who pressed where to go sometimes stopped on the way.
 
 ## [0.2.0] - 2026-12-30
 

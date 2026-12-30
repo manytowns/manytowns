@@ -21,6 +21,8 @@ export interface PublicPage {
   body: string;
   /** Other sites that pictures on this page come from. */
   picturesFrom?: readonly string[];
+  /** The one script in the body, as the content-security-policy names it. Without it none may run. */
+  script?: string;
   /** What other sites show with a link to it: a picture of 1200 by 630, in the look's folder. */
   linkPicture?: { file: string; alt: string };
   cache: string;
@@ -68,8 +70,8 @@ const STYLE = `<style>
 </style>`;
 
 /**
- * Cloudflare, where a town is behind it, takes mail addresses off a page and has a script put them back. No
- * script may run here, so nobody would see them. These tell it to leave what is between them alone.
+ * Cloudflare, where a town is behind it, takes mail addresses off a page and has a script put them back. That
+ * script may not run here, so nobody would see them. These tell it to leave what is between them alone.
  */
 const WITH_ADDRESSES = ["<!--email_off-->", "<!--/email_off-->"] as const;
 
@@ -85,6 +87,7 @@ export function sendPublicPage(reply: FastifyReply, config: ApiConfig, page: Pub
     actions = "",
     body,
     picturesFrom = [],
+    script,
     linkPicture,
     cache,
   } = page;
@@ -136,7 +139,7 @@ export function sendPublicPage(reply: FastifyReply, config: ApiConfig, page: Pub
       .header("cache-control", cache)
       .header(
         "content-security-policy",
-        `default-src 'none'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src ${["'self'", ...picturesFrom].join(" ")}; base-uri 'none'; form-action 'none'; frame-ancestors 'none'`,
+        `default-src 'none';${script ? ` script-src ${script};` : ""} style-src 'self' 'unsafe-inline'; font-src 'self'; img-src ${["'self'", ...picturesFrom].join(" ")}; base-uri 'none'; form-action 'none'; frame-ancestors 'none'`,
       )
       .header("referrer-policy", "no-referrer")
       .type("text/html")

@@ -24,7 +24,7 @@
     ]
   },
   "inputSnapshotHash": "fbc1cb49f18eb5d07e5f2a61764294bb6c2e37d48a4b8f492de2bb2a54bb06e2",
-  "contentHash": "98f8df467b433f32e8900608b9f26719e86ff1087186316efa63fccb8198f217",
+  "contentHash": "b7a2a6cfb3f2ab7e73b2c5fccad2821860bd5dae80a6e3b1b486249f5ea4fb4e",
   "runtimeArtifacts": [
     {
       "path": "ATTRIBUTION.md",
@@ -1411,7 +1411,7 @@
     {
       "path": "build-inputs.json",
       "role": "input-snapshot",
-      "sha256": "e07f2c2555bba4ad316322a762b5ce6d44f1086ce00ac19c8e331abfd0b5c5c7",
+      "sha256": "8856c53d9019898c49845b952e5fc7a3ea08cb2beae27e75359a44a4646b0bfd",
       "byteLength": 15092
     },
     {
