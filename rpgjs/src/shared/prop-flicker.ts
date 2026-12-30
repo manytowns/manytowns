@@ -1,5 +1,5 @@
 /**
- * Flames that move on placed props.
+ * Flames, and a few animals, that move on placed props.
  *
  * Several of our fire and lamp props come as a set of drawings of the same object with the
  * flame in a different shape, and every drawing is a prop of its own. Going round their
@@ -83,6 +83,16 @@ export const PROP_FLICKER_SETS: readonly PropFlickerSet[] = [
     namespace: "authored-revised-seats-lights",
     frames: ["CAST_IRON_STOVE_FIRE_A", "CAST_IRON_STOVE_FIRE_B", "CAST_IRON_STOVE_FIRE_C"],
     duration: 300,
+  },
+  {
+    namespace: "authored-everyday-garden",
+    frames: ["CHICKEN_PECKING_LEFT_A", "CHICKEN_PECKING_LEFT_B"],
+    duration: 600,
+  },
+  {
+    namespace: "authored-everyday-garden",
+    frames: ["CHICKEN_PECKING_RIGHT_A", "CHICKEN_PECKING_RIGHT_B"],
+    duration: 600,
   },
 ];
 

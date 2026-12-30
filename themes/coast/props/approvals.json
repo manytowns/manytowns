@@ -600,27 +600,9 @@
       "configSha256": "44de19d30dc40fd7b36e16b83477d594f4e9d3a510c9a3883ed4f48eb30fccf1",
       "reviewReference": "coast-2026-12-28"
     },
-    "ROWING_BOAT_ON_WATER_LEFT": {
-      "source": "authored-coast-farming",
-      "candidateId": "AUTHORED_COAST_FARMING_R00C04_002",
-      "sourceSha256": "7c3c77698927fb933f0eaba370aefdc6a3a7e5a56a7a480ff6b7273422631b28",
-      "candidateSha256": "df5398a1c82fbe8c7d1d02dfdbfc43a464e2193f6ed1b0476b5c84052059d854",
-      "selectionSha256": "fd4b936a22037d72eff7927cc97add205cddbdf166e8781e57cd4461264c30c6",
-      "configSha256": "f4c8621795944ea837a84efe79793b2591abcc4200edf776f089a527cb2e20ed",
-      "reviewReference": "coast-2026-12-28"
-    },
-    "ROWING_BOAT_ON_WATER_RIGHT": {
-      "source": "authored-coast-farming",
-      "candidateId": "AUTHORED_COAST_FARMING_R00C08_003",
-      "sourceSha256": "7c3c77698927fb933f0eaba370aefdc6a3a7e5a56a7a480ff6b7273422631b28",
-      "candidateSha256": "0fead07b69e4f0bec14034cd06bf556082e35331df155773d39ab93d3a23e1b8",
-      "selectionSha256": "cf3255400af06f48ecff0dbd8ab0bb9f7f08342bc4cefb8f46f9ed433bdaccef",
-      "configSha256": "6df8c62df6a98888ec82b69d801834b3191c9cca4c2e8fb6e351bfd25e7f2202",
-      "reviewReference": "coast-2026-12-28"
-    },
     "ROWING_BOAT_RIGHT": {
       "source": "authored-coast-farming",
-      "candidateId": "AUTHORED_COAST_FARMING_R00C12_004",
+      "candidateId": "AUTHORED_COAST_FARMING_R00C12_002",
       "sourceSha256": "7c3c77698927fb933f0eaba370aefdc6a3a7e5a56a7a480ff6b7273422631b28",
       "candidateSha256": "e89a78306ba057b2d9df23173914d4b7884ee5e185ad6f321e44b1688943d1b6",
       "selectionSha256": "77ac88242991ef1b780e1302b742c6feed33294c66a3a4deed548e56147c9a1b",

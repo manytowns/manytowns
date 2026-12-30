@@ -230,14 +230,15 @@ are. If you change it later, a thing on a map gets the nearest size it can have 
 
 ## Packs of props a game can turn on
 
-Every town gets the engine's everyday things. Things for one kind of place are in packs, in `themes` at the top of the
-repository, and a game has only those it asks for:
+Every town gets the engine's everyday things, with a few fruit trees, garden crops, chickens and a rowing boat among
+them. Things for one kind of place are in packs, in `themes` at the top of the repository, and a game has only those it
+asks for:
 
 | Pack              | What is in it                                                                                         |
 | ----------------- | ----------------------------------------------------------------------------------------------------- |
 | `castles`         | Thrones, pillars, banners, a suit of armor, banquet tables, fireplaces, stairs, a dungeon and looms   |
-| `coast`           | Rowing boats, nets, lobster traps, piles of fish, palms, beach things, gulls and a lighthouse         |
-| `farms`           | Barns, silos, a windmill, coops, beehives, fences, crops, an orchard, and animals that stand or graze |
+| `coast`           | Rowing boats on land, nets, lobster traps, piles of fish, palms, beach things, gulls and a lighthouse |
+| `farms`           | Barns, silos, a windmill, coops, beehives, fences, more crops and fruit trees, and animals that graze |
 | `holidays`        | A lit tree, garlands, presents, pumpkins, balloons, cakes, bunting, a menorah and Pride flags         |
 | `modern-kitchens` | Counters with doors, drawers, dishes or a sink, an island, wall cabinets, a fridge and a stove        |
 | `offices`         | Desks, office chairs, a reception desk, bookcases, filing cabinets, computers, phones and paper       |

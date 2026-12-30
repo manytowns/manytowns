@@ -2,7 +2,7 @@
   "schemaVersion": "prop-presentation-taxonomy@1",
   "taxonomyRevision": 3,
   "manifestSourceDigest": "585dcf0f8482e9fdf8bc3a969bb4fa41cdecfd2b7fbede04bd7f377e86e58d10",
-  "classificationInputDigest": "f276555615e35ce540eb5123634033808a4a7e55305330faba47004e8f34a908",
+  "classificationInputDigest": "3ae22d3ae998cfcdf1bf7b9e8b68cf41010b38460d8fb5adf06b9f8d08f752d2",
   "itemCount": 32,
   "categories": [
     {
@@ -430,5 +430,5 @@
       "ruleId": "game"
     }
   ],
-  "assignmentDigest": "63632c5b7a848cbdcc80b32378cacd17e6af4060f4c6d4fb80b8eca420128890"
+  "assignmentDigest": "6a52010f7d9a6474af168fd593d238d86dfc6d4146e329c179e807e7013673c7"
 }

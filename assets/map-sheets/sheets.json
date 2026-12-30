@@ -1,5 +1,5 @@
 {
-  "version": "5daafae026c65ffa",
+  "version": "b870c1bc02586c9b",
   "sheets": [
     "lpc-fence",
     "lpc-street-light",
@@ -72,6 +72,7 @@
     "props-cars-clean",
     "props-authored-everyday-bright",
     "props-authored-everyday-food",
+    "props-authored-everyday-garden",
     "props-authored-everyday-home",
     "props-authored-market-stalls"
   ]

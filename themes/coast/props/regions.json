@@ -1328,76 +1328,16 @@
         "folder": "lpc-farming",
         "packName": "props-authored-coast-farming",
         "retone": "oklab",
-        "copyright": "[LPC] Farming tilesets, magic animations and UI elements - Daniel Eddeland (daneeklu) et al. (CC-BY-SA-3.0; CREDITS.txt ships)"
+        "copyright": "[LPC] Farming tilesets, magic animations and UI elements - Daniel Eddeland (daneeklu) et al. (CC-BY-SA-3.0; CREDITS.txt ships)",
+        "toneRange": [
+          0.2457822934324,
+          0.5805049353003569
+        ]
       },
       "prefabs": {
         "ROWING_BOAT_LEFT": {
           "rect": [
             0,
-            0,
-            128,
-            64
-          ],
-          "class": "prop",
-          "category": "mt-coast",
-          "tags": [
-            "coast"
-          ],
-          "semanticRoles": [
-            "settlement-decor"
-          ],
-          "zoneTags": [
-            "exterior",
-            "settlement"
-          ],
-          "terrainTags": [
-            "floor",
-            "soil"
-          ],
-          "placementAnchors": [
-            "freestanding"
-          ],
-          "collision": {
-            "x": 0,
-            "width": 4,
-            "rows": 1
-          }
-        },
-        "ROWING_BOAT_ON_WATER_LEFT": {
-          "rect": [
-            128,
-            0,
-            128,
-            64
-          ],
-          "class": "prop",
-          "category": "mt-coast",
-          "tags": [
-            "coast"
-          ],
-          "semanticRoles": [
-            "settlement-decor"
-          ],
-          "zoneTags": [
-            "exterior",
-            "settlement"
-          ],
-          "terrainTags": [
-            "floor",
-            "soil"
-          ],
-          "placementAnchors": [
-            "freestanding"
-          ],
-          "collision": {
-            "x": 0,
-            "width": 4,
-            "rows": 1
-          }
-        },
-        "ROWING_BOAT_ON_WATER_RIGHT": {
-          "rect": [
-            256,
             0,
             128,
             64

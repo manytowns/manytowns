@@ -50,9 +50,10 @@ HOME_STATES_ITEM_COUNT = 133
 # The bunker and the workshop, in three states as well (2026-12-27).
 SHELTER_NAMESPACE = "authored-drawn-shelter"
 SHELTER_ITEM_COUNT = 84
-# Food, beds and everyday things out of LPC Revised (2026-12-28), on three sheets.
+# Food, beds and everyday things out of LPC Revised (2026-12-28), on three sheets, and
+# what grows, pecks and floats in the starter town (2026-12-30), on a fourth.
 EVERYDAY = "authored-everyday-"
-EVERYDAY_ITEM_COUNT = 147
+EVERYDAY_ITEM_COUNT = 167
 # Market stalls with cloth roofs (2026-12-28).
 MARKET_STALLS = "authored-market-stalls"
 MARKET_STALL_COUNT = 6
@@ -401,7 +402,7 @@ class EntityCollectionExporterTests(unittest.TestCase):
                     if not item["namespace"].startswith(DRAWN)
                 }
             ),
-            32,
+            33,
         )
         everyday = [item for item in manifest["items"] if item["namespace"].startswith(EVERYDAY)]
         self.assertEqual(len(everyday), EVERYDAY_ITEM_COUNT)
@@ -414,7 +415,7 @@ class EntityCollectionExporterTests(unittest.TestCase):
         self.assertLessEqual({item["presentationCategory"] for item in shelter}, sets_before)
         self.assertEqual(
             len({item["presentationCategory"] for item in manifest["items"]}),
-            58,
+            59,
         )
         self.assertTrue(
             all(item["presentationCategory"] == HOME_FURNISHING_TAG for item in home_items)
