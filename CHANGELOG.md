@@ -19,6 +19,8 @@ What changed for people who play or run a game, newest first.
 
 ### Fixed
 
+- In Props, "In the room" lets keyboard users pick existing furniture, move or remove it, cancel, and undo.
+
 - A look guide with a `defaultTint` and no `allowedTints` starts people with that skin. They got "amber".
 
 - In a fresh copy, `regen-assets.py` stopped halfway for a missing file. It now stops at once and names the command to run

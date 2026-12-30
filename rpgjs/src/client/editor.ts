@@ -115,6 +115,7 @@ export function propEditor(game: {
     $<HTMLSelectElement>("props-category"),
   ];
   const [undo, put] = [$<HTMLButtonElement>("props-undo"), $("props-put")];
+  const placed = $<HTMLSelectElement>("props-placed");
   const isTouched = matchMedia("(hover: none)").matches;
   let room: EditedRoom | undefined;
   /** Where they may, unless that is everywhere. */
@@ -151,7 +152,6 @@ export function propEditor(game: {
   function show(problem = ""): void {
     const one = standing(picked);
     if (!one) picked = undefined;
-    const press = isTouched ? "touch" : "click";
     $("props-name").textContent = held?.name ?? (one ? nameOf(one.prefab) : "Props");
     $("props-help").textContent = held
       ? isJustPlaced(held)
@@ -161,7 +161,7 @@ export function propEditor(game: {
           : "Click where it goes, or use the arrow keys and Enter. Esc puts it away."
       : one
         ? ""
-        : `Pick something to place, or ${press} something ${homes ? "in your home" : "in the room"} to move or remove it.`;
+        : "Pick a new prop, or choose one in the room to move or remove it.";
     $("props-problem").textContent = problem;
     put.hidden = !held || isJustPlaced(held);
     $("props-away").textContent =
@@ -171,8 +171,32 @@ export function propEditor(game: {
     $("props-nudge").hidden = !held;
     // On a phone the list makes way for the room.
     panel.classList.toggle("busy", !!held || !!one);
+    placed.value = held?.moves ?? picked ?? "";
   }
   const nameOf = (prefab: string) => names.get(prefab) ?? "This prop";
+  const focusList = () => (placed.disabled ? search : placed).focus();
+  const keysOnActions = () =>
+    $("props-actions").contains(document.activeElement) &&
+    !!document.activeElement?.matches(":focus-visible");
+
+  /** The same things a press on the map may pick, including ones behind other furniture. */
+  function drawPlaced(): void {
+    const wasPicking = document.activeElement === placed;
+    const here = room?.placed.filter(mayTouch) ?? [];
+    placed.replaceChildren(
+      new Option(here.length ? "Pick a prop" : "No props here", ""),
+      ...here.map(
+        (one, index) =>
+          new Option(
+            `${index + 1}. ${nameOf(one.prefab)} (column ${Math.floor(one.x / TILE) + 1}, row ${Math.floor(one.y / TILE) + 1})`,
+            one.id,
+          ),
+      ),
+    );
+    placed.disabled = !here.length;
+    placed.value = held?.moves ?? picked ?? "";
+    if (wasPicking && placed.disabled) focusList();
+  }
 
   function hold(next: Omit<Held, "at">, at?: Point): void {
     const prop = propOf(next.prefab);
@@ -208,10 +232,10 @@ export function propEditor(game: {
     return onMap(x + width / 2, y + height / 2);
   }
   /** Brings what they hold out from under the pages, or back onto the screen. */
-  function reveal(): void {
-    const at = held && onScreen(held.at);
+  function reveal(box = held && { ...held.at, ...sizeOfGhost() }): void {
+    const at = box && onScreen(box);
     if (!at) return;
-    const { width, height } = sizeOfGhost();
+    const { width, height } = box!;
     const { x, y } = outBy(
       {
         x: at.x - EDGE_PX,
@@ -234,9 +258,11 @@ export function propEditor(game: {
     reveal();
   }
   function letGo(): void {
+    const wasActing = keysOnActions();
     held = undefined;
     picked = undefined;
     show();
+    if (wasActing && isOpen()) focusList();
   }
 
   function save(
@@ -285,8 +311,10 @@ export function propEditor(game: {
         () => (mine.placedAt = undefined),
       );
     }
+    const wasActing = keysOnActions();
     held = undefined;
     show();
+    if (wasActing) focusList();
     save({ do: "move", id: moves, ...at });
   }
 
@@ -372,9 +400,10 @@ export function propEditor(game: {
       ? `Add your own art (${added.toReview} waiting for staff)`
       : "Add your own art";
     drawList();
+    drawPlaced();
   }
 
-  function close(): void {
+  function close(backToMenu = false): void {
     letGo();
     if (!isOpen()) return;
     panel.hidden = true;
@@ -382,6 +411,7 @@ export function propEditor(game: {
     game.stepAside(false);
     game.look.back();
     button.setAttribute("aria-expanded", "false");
+    if (backToMenu) $("menu-open").focus();
   }
   function open(): void {
     const now = room;
@@ -389,6 +419,7 @@ export function propEditor(game: {
     panel.hidden = false;
     game.stepAside(true);
     button.setAttribute("aria-expanded", "true");
+    drawPlaced();
     show();
     if (choices.length) return;
     $("props-problem").textContent = "Fetching the props...";
@@ -401,20 +432,36 @@ export function propEditor(game: {
     );
   }
 
-  button.onclick = () => {
+  button.onclick = ({ detail }) => {
     button.blur();
-    if (isOpen()) close();
-    else open();
+    if (isOpen()) close(!detail);
+    else {
+      open();
+      if (!detail) focusList();
+    }
   };
-  $("props-done").onclick = close;
+  $("props-done").onclick = ({ detail }) => close(!detail);
   $("props-away").onclick = letGo;
   undo.onclick = () => save({ do: "undo" });
-  put.onclick = () => performance.now() - heldSince > TWICE_MS && putDown();
+  put.onclick = ({ detail }) => (!detail || performance.now() - heldSince > TWICE_MS) && putDown();
   for (const one of $("props-nudge").querySelectorAll("button"))
     one.onclick = () => nudge(WAYS[one.dataset.way!]!);
-  $("props-move").onclick = () => {
+  placed.onchange = () => {
+    const one = standing(placed.value);
+    if (!one || !mayTouch(one)) return letGo();
+    held = undefined;
+    picked = one.id;
+    show();
+    reveal(one);
+    $("props-move").focus();
+  };
+  $("props-move").onclick = ({ detail }) => {
     const one = standing(picked);
     if (one) hold({ prefab: one.prefab, name: nameOf(one.prefab), moves: one.id }, one);
+    if (one && !detail) {
+      put.classList.add("by-key");
+      put.focus();
+    }
   };
   const remove = () => {
     const id = picked;
@@ -553,6 +600,11 @@ export function propEditor(game: {
       homes = now;
       button.hidden = homes.length === 0;
       if (button.hidden && isOpen()) close();
+      else if (isOpen()) {
+        drawPlaced();
+        const one = standing(picked ?? held?.moves);
+        if (one && !mayTouch(one)) letGo();
+      }
     },
     /** Somebody has a new home: show them what to put in it. */
     furnish: () => !button.hidden && !isOpen() && open(),
@@ -572,11 +624,18 @@ export function propEditor(game: {
       room = undefined;
       button.hidden = true;
       list.replaceChildren();
+      placed.replaceChildren();
       search.value = "";
     },
     /** Somebody changed the room, perhaps what is picked. */
-    look: () =>
-      isOpen() && !held && picked && !standing(picked) && show("Somebody took that away."),
+    look(): void {
+      if (!isOpen()) return;
+      drawPlaced();
+      if (!held && picked && !standing(picked)) {
+        letGo();
+        show("Somebody took that away.");
+      }
+    },
     /** A press on the map. False when it is not for the editor. */
     press(x: number, y: number, isTouch: boolean): boolean {
       const at = isOpen() && room ? onMap(x, y) : undefined;

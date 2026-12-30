@@ -568,7 +568,13 @@ button:active:not(:disabled) {
     display: none;
   }
 }
-#props-find > * {
+#props-placed-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#props-find > *,
+#props-placed {
   flex: 1;
   min-width: 0;
   min-height: 44px;
@@ -895,6 +901,16 @@ button:active:not(:disabled) {
   }
 }
 @media (max-width: 800px), (max-height: 500px) {
+  /* Short screens can scroll to both the room picker and the catalogue. */
+  #props:not(.busy) {
+    overflow-y: auto;
+  }
+  #props:not(.busy) > * {
+    flex-shrink: 0;
+  }
+  #props-list {
+    min-height: 116px;
+  }
   /* The room is wanted now, not the list: two short lines, and what can be done in one row. */
   #props.busy {
     top: auto;
@@ -942,7 +958,7 @@ button:active:not(:disabled) {
     flex: 1;
     padding: 0 4px;
   }
-  #props.busy > :is(#props-find, #props-list, #props-none, a) {
+  #props.busy > :is(#props-placed-field, #props-find, #props-list, #props-none, a) {
     display: none;
   }
 }
