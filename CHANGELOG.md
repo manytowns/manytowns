@@ -2,6 +2,17 @@
 
 What changed for people who play or run a game, newest first.
 
+## [Unreleased] (follows 0.2.2)
+
+### Changed
+
+- **To update:** a game has to change nothing.
+
+### Fixed
+
+- Staff handouts and NPC replies keep their drafts in the browser when closed, until saved, mailed or discarded.
+- Paper search and type filters stay visible when fewer papers remain, so they can be cleared.
+
 ## [0.2.2] - 2026-12-30
 
 ### Changed

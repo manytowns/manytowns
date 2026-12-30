@@ -469,6 +469,17 @@ export function registerPaperCases() {
       expect(await rowOf(id)).toMatchObject({ place: "box", holderId: dell.characterId });
     });
 
+    it("scopes desk drafts to the authenticated author and their character", async () => {
+      const other = await seedPerson("Another Guide", { isStaff: true });
+      const own = await get(staff, "/papers/desk.json");
+      const theirs = await get(other, "/papers/desk.json");
+      expect(own.draftOwner).toBe(`${staff.playerId}:${staff.characterId}`);
+      expect(theirs.draftOwner).toBe(`${other.playerId}:${other.characterId}`);
+      expect(own.draftOwner).not.toBe(theirs.draftOwner);
+      const refused = await get(dell, "/papers/desk.json");
+      expect(refused).not.toHaveProperty("draftOwner");
+    });
+
     it("makes handouts that can be changed, copied and taken back", async () => {
       const made = await act(staff, {
         ...{ do: "handout", outside: "A ledger page", text: "14 across, 11 back." },
