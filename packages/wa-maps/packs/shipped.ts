@@ -3,6 +3,7 @@ import { CITY_CORNER_PACKS } from "./bent-walls.ts";
 import { SLOPED_ROOF_PACKS } from "./sloped-roofs.ts";
 import { PACK_CABIN_DOORS, PACK_CABIN_WINDOWS, PACK_STEP_DOORS } from "./cabin-fronts.ts";
 import { PACK_CABIN_PORCH } from "./cabin-porch.ts";
+import { PACK_CITY_DAMAGE } from "./broken-walls.ts";
 import { PACK_CITY_FRONTS } from "./city-fronts.ts";
 import { PACK_CITY_STREETS } from "./city-streets.ts";
 import { assertGameCatalog, folderForSourcePath } from "./catalog.ts";
@@ -64,6 +65,7 @@ export const SHIPPED_PACKS: ProcessedPack[] = [
   PACK_CITY_FRONTS,
   ...CITY_CORNER_PACKS,
   ...SLOPED_ROOF_PACKS,
+  PACK_CITY_DAMAGE,
   PACK_CLEAN_CARS,
   ...ON_DEMAND_PROP_PACKS,
 ];

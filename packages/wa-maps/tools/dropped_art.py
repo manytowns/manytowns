@@ -27,6 +27,7 @@ from PIL import Image, UnidentifiedImageError
 
 import author_prop_decisions as author
 import bent_walls
+import broken_walls
 import cut_sheet as cut
 import find_repeats
 import game_props
@@ -1072,13 +1073,19 @@ def ground_sheets(
         row += rows
     finish()
     bent = [
-        (thing, kind, joined[thing])
+        (thing, kind, joined[thing], made)
         for made in list(out)
         for thing, ground in made.get("joining", {}).items()
         for kind, needs in (("walls", "builds"), ("roofs", "covers"))
         if ground.get(needs)
     ]
-    for number, (thing, kind, (_, tiles)) in enumerate(bent, 1):
+    ranges = {
+        made["image"]: tone_range(Image.open(assets / made["image"]))
+        for made in ([whole for *_, whole in bent] if colors == "oklab" else [])
+    }
+    for number, (thing, kind, (_, tiles), whole) in enumerate(bent, 1):
+        # The same colors as the sheet it is a part of, which are fitted by its darkest and lightest.
+        same = {"toneRange": ranges[whole["image"]]} if ranges else {}
         key = f"props-corners-own-{name}-{number}"
         corners = corner_sheet(kind, dict(tiles))
         corners.save(assets / folder / f"{key}.png")
@@ -1087,11 +1094,30 @@ def ground_sheets(
                 "image": f"{folder}/{key}.png",
                 "packName": key,
                 "retone": colors,
+                **same,
                 "copyright": rights,
                 "columns": corners.width // TILE,
                 "rows": corners.height // TILE,
                 "grounds": {},
                 "bent": {kind: {thing: 0}},
+            }
+        )
+        if kind != "walls":
+            continue
+        key = f"props-damage-own-{name}-{number}"
+        damage = damage_sheet(dict(tiles))
+        damage.save(assets / folder / f"{key}.png")
+        out.append(
+            {
+                "image": f"{folder}/{key}.png",
+                "packName": key,
+                "retone": colors,
+                **same,
+                "copyright": rights,
+                "columns": damage.width // TILE,
+                "rows": damage.height // TILE,
+                "grounds": {},
+                "broken": {thing: 0},
             }
         )
     return out
@@ -1110,6 +1136,43 @@ def suggest(folder: Path) -> int:
             write_sheet(beside, said)
             print(f"{beside.relative_to(folder)}: {count} could be ground or dragged to size.")
     return 0
+
+
+def tone_range(picture: Image.Image) -> list[float]:
+    """How dark and how light a sheet is, as `toneRangeOf` in src/process-assets.ts measures it."""
+    colors = picture.convert("RGBA").getcolors(picture.width * picture.height) or []
+    seen: list[tuple[float, int]] = []
+    for count, (*color, alpha) in colors:
+        if alpha < 8:
+            continue
+        r, g, b = (
+            c / 255 / 12.92 if c / 255 <= 0.04045 else ((c / 255 + 0.055) / 1.055) ** 2.4
+            for c in color
+        )
+        light = (
+            0.2104542553 * (0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b) ** (1 / 3)
+            + 0.793617785 * (0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b) ** (1 / 3)
+            - 0.0040720468 * (0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b) ** (1 / 3)
+        )
+        seen.append((light, count))
+    seen.sort()
+    total = sum(count for _, count in seen)
+
+    def at(share: float) -> float:
+        left = int(share * (total - 1))
+        for light, count in seen:
+            if left < count:
+                return round(light, 5)
+            left -= count
+        return 0
+
+    return [at(0.02), at(0.98)]
+
+
+def damage_sheet(tiles: dict[str, Image.Image]) -> Image.Image:
+    """The pieces of a wall where it is damaged."""
+    around = {"f": "11110001", "t": "00011111", "m": "11111111"}
+    return broken_walls.own_sheet(lambda kind: tiles[around[kind]].convert("RGBA"))
 
 
 def corner_sheet(kind: str, tiles: dict[str, Image.Image]) -> Image.Image:

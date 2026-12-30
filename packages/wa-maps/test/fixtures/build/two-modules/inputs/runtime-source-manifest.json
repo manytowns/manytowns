@@ -211,6 +211,25 @@
       "byteLength": 15917
     },
     {
+      "packName": "city-damage",
+      "productionSourcePath": "assets/lpc-city-fronts/city-damage.png",
+      "fixtureSubstitute": {
+        "kind": "project-owned-deterministic-synthetic-png",
+        "generatorId": "two-module-project-owned-sparse-atlas-v1",
+        "geometry": {
+          "tileSize": 32,
+          "columns": 24,
+          "rows": 44,
+          "margin": 0,
+          "spacing": 0,
+          "width": 768,
+          "height": 1408
+        }
+      },
+      "sha256": "3377110c78f425d6628fcd8a5b6d9102badb475e259a0c47caf00f1a6e08a648",
+      "byteLength": 20553
+    },
+    {
       "packName": "city-fronts",
       "productionSourcePath": "assets/lpc-city-fronts/city-fronts.png",
       "fixtureSubstitute": {

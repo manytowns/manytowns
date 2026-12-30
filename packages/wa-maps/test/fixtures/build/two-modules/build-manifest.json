@@ -2,16 +2,16 @@
   "schemaVersion": "build-manifest@1",
   "fixtureProfile": "hermetic-substitute",
   "publishable": false,
-  "contentHash": "6a14f602180ba63f22661c14e474076f4e55a9b724b1d3a4bdb1f791e9ee8ce2",
-  "inputSnapshotHash": "be5cc8333bf5ba63832b59e02eb9af5f13ebdf947841b3f0b452f09e1b2ee6bd",
+  "contentHash": "de4e4201418bfd4b9d9537de7a43e01e31d1c8a0db56ba5c9298a0655f20e2f1",
+  "inputSnapshotHash": "4d1cbb92e17f6b615456bad4e2284541bfb2dee73dc0aae490466e23092c3710",
   "generator": {
     "schemaVersion": "compiler-fingerprint@1",
     "packageVersion": "0.0.1",
-    "gitCommitSha": "1d7d1f950d7083dc962ac0e0f9dab0321feb75d9",
+    "gitCommitSha": "238a0038536337354c13cdaebfd850f15bf4f99f",
     "gitState": "clean",
-    "sourceTreeSha256": "18a80bbe75b3cc5527fa5db28549893c0e7bca163236e9e4425a5200372b4ccf",
+    "sourceTreeSha256": "4491bd930f6c51e1505d1032d49664ba02481cae3ab410c9f3acf87e6424f93c",
     "dirtySourceManifestSha256": null,
-    "generatorVersion": "0.0.1+git.1d7d1f950d70",
+    "generatorVersion": "0.0.1+git.238a00385363",
     "mapSchemaVersion": "map-ir@1",
     "worldSchemaVersion": "world-spec@1",
     "roomSchemaVersion": "room-spec@1",
@@ -27,14 +27,14 @@
   "buildInputs": {
     "path": "build-inputs.json",
     "role": "input-snapshot",
-    "sha256": "4364b01d53bae22a12d1b6597e4102778e45893f0f9550de40698318706266e3",
+    "sha256": "af6250683e10ca66a9fc0f3c3d6b3bf241682417b9fbb149e29c0fbadb6714a4",
     "byteLength": 15035
   },
   "validationReport": {
     "path": "validation-report.json",
     "role": "validation-report",
-    "sha256": "7669c878a270e432592115f26637c521ca269ac5135251d2c8d102cffb914953",
-    "byteLength": 485951
+    "sha256": "de4ad03c1314d9293080d6320dd48bcd64f087029069270a8c2805cba6a90b5f",
+    "byteLength": 488099
   },
   "compatibilityProfile": {
     "oracleSha256": "c928bfd948d98f0549dbd3aa2bbafb92f5b500dc273644f59745a262f227a073",
@@ -573,6 +573,12 @@
       "role": "tileset",
       "sha256": "52ae0fd71008672bb10450a1c0b09fc2b4d982dda0d5866e73e2c2388a30e2e7",
       "byteLength": 25122
+    },
+    {
+      "path": "lobby/tilesets/city-damage.png",
+      "role": "tileset",
+      "sha256": "90ec59f5592290ec52b5238a04bb7984a1a7d6ee20501116ba6c3e2d44afc938",
+      "byteLength": 32445
     },
     {
       "path": "lobby/tilesets/city-fronts.png",
@@ -1301,6 +1307,12 @@
       "byteLength": 25122
     },
     {
+      "path": "modules/tilesets/city-damage.png",
+      "role": "tileset",
+      "sha256": "90ec59f5592290ec52b5238a04bb7984a1a7d6ee20501116ba6c3e2d44afc938",
+      "byteLength": 32445
+    },
+    {
       "path": "modules/tilesets/city-fronts.png",
       "role": "tileset",
       "sha256": "66cef9df11ff12e8f24f3b9f604f2c7958f1333da95c82f47959e811efba9d5b",
@@ -2007,13 +2019,13 @@
     {
       "path": "artifact-digests.json",
       "role": "metadata",
-      "sha256": "03583259531702f30411c1dd4610a4d41091d73e6989a27d2fe7a2623e354574",
-      "byteLength": 67387
+      "sha256": "72fd99f055924cf255be3664ceaf37c10ef8f4645b40a406ea47149b622341cc",
+      "byteLength": 67781
     },
     {
       "path": "build-inputs.json",
       "role": "input-snapshot",
-      "sha256": "4364b01d53bae22a12d1b6597e4102778e45893f0f9550de40698318706266e3",
+      "sha256": "af6250683e10ca66a9fc0f3c3d6b3bf241682417b9fbb149e29c0fbadb6714a4",
       "byteLength": 15035
     },
     {
@@ -2115,8 +2127,8 @@
     {
       "path": "inputs/runtime-source-manifest.json",
       "role": "input-snapshot",
-      "sha256": "a1e3cf05aa00716b4cf570ae880e9956fa32995e5dc79db5d4cdc4be000091bc",
-      "byteLength": 132389
+      "sha256": "afdd37b01dee64e2d60c3a49aa87520affac3f7ef31b608452714a3b16f107c4",
+      "byteLength": 132984
     },
     {
       "path": "inputs/sprite-prefabs.json",
@@ -2133,8 +2145,8 @@
     {
       "path": "validation-report.json",
       "role": "validation-report",
-      "sha256": "7669c878a270e432592115f26637c521ca269ac5135251d2c8d102cffb914953",
-      "byteLength": 485951
+      "sha256": "de4ad03c1314d9293080d6320dd48bcd64f087029069270a8c2805cba6a90b5f",
+      "byteLength": 488099
     }
   ],
   "dependencies": [
@@ -2567,6 +2579,48 @@
       "electedLicenseIds": ["CC-BY-SA-4.0"],
       "attributionPaths": ["ATTRIBUTION.md", "credits/lpc-city-fronts/CREDITS.txt"],
       "registeredPackName": "city-corners-tan",
+      "catalogRecords": [
+        {
+          "folder": "lpc-city-fronts",
+          "title": "[LPC] Victorian Buildings, fronts and roofs for a modern street",
+          "vendor": "bluecarrot16",
+          "originUrls": [
+            "https://opengameart.org/content/lpc-victorian-buildings",
+            "https://opengameart.org/content/lpc-streets"
+          ],
+          "electedLicense": "CC-BY-SA-4.0",
+          "licenseEvidence": "CREDITS.txt (both packs' own, with what was changed)",
+          "authors": [
+            "bluecarrot16",
+            "Lanea Zimmerman (Sharm)",
+            "Casper Nilsson",
+            "Lyndsay Takacs (cyanowl)",
+            "Stephen Challener (Redshrike)",
+            "Baŝto",
+            "Skorpio",
+            "project (composition and drawings)"
+          ],
+          "creditsFile": "CREDITS.txt",
+          "creditFiles": [{ "folder": "lpc-city-fronts", "path": "CREDITS.txt" }],
+          "sourceMode": "catalog-proxy"
+        }
+      ]
+    },
+    {
+      "id": "pack.city-damage",
+      "kind": "asset-pack",
+      "version": "compatibility-fixture-pack-v1",
+      "contentSha256": "9f0fa70d1f9fb7ff3d72f223c06d6d8e25fb92fd7b5f62cedd238f06d7d1fcab",
+      "catalogEntryIds": ["lpc-city-fronts"],
+      "sourceInputKind": "deterministic-fixture-atlas",
+      "sourceInputSha256": ["3377110c78f425d6628fcd8a5b6d9102badb475e259a0c47caf00f1a6e08a648"],
+      "emittedArtifactPaths": [
+        "lobby/tilesets/city-damage.png",
+        "modules/tilesets/city-damage.png"
+      ],
+      "electedLicenseIds": ["CC-BY-SA-4.0"],
+      "attributionPaths": ["ATTRIBUTION.md", "credits/lpc-city-fronts/CREDITS.txt"],
+      "registeredPackName": "city-damage",
       "catalogRecords": [
         {
           "folder": "lpc-city-fronts",
@@ -39279,6 +39333,7 @@
         "lobby/tilesets/city-corners-slate.png",
         "lobby/tilesets/city-corners-soot.png",
         "lobby/tilesets/city-corners-tan.png",
+        "lobby/tilesets/city-damage.png",
         "lobby/tilesets/city-fronts.png",
         "lobby/tilesets/city-streets.png",
         "lobby/tilesets/lpc-fence.png",

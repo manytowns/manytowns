@@ -12,7 +12,17 @@ import {
 import { blockFloors } from "../../packs/block-floors.ts";
 import { CITY_CORNER_PACKS } from "../../packs/bent-walls.ts";
 import { isSlope, SLOPED_ROOF_PACKS } from "../../packs/sloped-roofs.ts";
-import { assembled, assembly, blockFronts, blockGroup, canBend, cornerArt, type BlockFront } from "../../packs/building-assembly.ts";
+import { PACK_CITY_DAMAGE } from "../../packs/broken-walls.ts";
+import {
+  assembled,
+  assembly,
+  blockFronts,
+  blockGroup,
+  canBend,
+  cornerArt,
+  damageArt,
+  type BlockFront,
+} from "../../packs/building-assembly.ts";
 import {
   assemblyFault,
   buildingMembers,
@@ -87,10 +97,24 @@ function applyMember(
   const [record] = records as [BuildingRecord];
   if (record.kind === "block") {
     const { cells } = blockGroup(records);
+    // Its windows are where they were before any of it came down.
+    const whole = blockGroup(records.map(({ damage: _damage, ...one }) => one)).cells;
+    const left = new Set(
+      cells
+        .filter(({ kind, bent, gone }) => kind === "wall" && bent === undefined && !gone)
+        .map(({ x, y, of }) => `${of},${x},${y}`),
+    );
     room.stampFlatBlocks(
       records.map((one, of) => {
         const door = resolveDoor(one);
-        const windows = blockWindows(one, blockFronts(one, of, cells), door);
+        const row = one.y + one.depth - 1;
+        const windows = blockWindows(one, blockFronts(one, of, whole), door).filter(
+          ({ prefab, col, rowsUp = 0 }) =>
+            Array.from({ length: prefab.w * prefab.h }, (_, i) => {
+              const up = rowsUp + Math.floor(i / prefab.w);
+              return `${of},${one.x + col + (i % prefab.w)},${row - up}`;
+            }).every((tile) => left.has(tile)),
+        );
         return { record: one, windows, ...(door ? { door } : {}) };
       }),
     );
@@ -312,6 +336,10 @@ function buildingPacks(record: BuildingRecord): ProcessedPack[] {
   if (sheets.size) {
     const all = [...CITY_CORNER_PACKS, ...SLOPED_ROOF_PACKS, ...gamePropPacks()];
     packs.push(...all.filter(({ pack }) => sheets.has(pack.name)));
+  }
+  if (record.kind === "block" && record.damage) {
+    const sheets = new Set(damageArt(record).map(({ pack }) => pack));
+    packs.push(PACK_CITY_DAMAGE, ...gamePropPacks().filter(({ pack }) => sheets.has(pack.name)));
   }
   return packs;
 }

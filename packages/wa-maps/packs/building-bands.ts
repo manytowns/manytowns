@@ -22,6 +22,7 @@
 import { blockFloors, floorsFault } from "./block-floors.ts";
 import { MOST_CORNER, type BlockCorners } from "./bent-walls.ts";
 import { isSlope } from "./sloped-roofs.ts";
+import { damageFault, type Damage } from "./broken-walls.ts";
 import { gameLabel, gameRoofs, gameTops, gameWalls, type GameWall } from "../src/game-props.ts";
 import { FRONT_PREFABS } from "./brick-fronts.ts";
 import {
@@ -740,6 +741,8 @@ export interface BuildingRecord {
   wallRows?: number;
   /** The corners of a block, when they aren't square. One where another part goes on stays square. */
   corners?: BlockCorners;
+  /** What has come down of a block, holes in its roof, and cracks. */
+  damage?: Damage;
   /** Optional ground-floor storefront family id. */
   storefront?: string;
   /**
@@ -902,6 +905,8 @@ function validateBlock(record: BuildingRecord): string | null {
   }
   const fault = floorsFault(record, rows);
   if (fault) return fault;
+  const damaged = damageFault(record, rows);
+  if (damaged) return damaged;
   if (record.storefront) return "a block has no storefront";
   if (record.door?.sign) return "signs hang on brick buildings only";
   return null;
@@ -948,6 +953,7 @@ export function validateBuildingRecord(
   if (record.corners && record.kind !== "block") {
     return "only a flat block has corners that are cut off or round";
   }
+  if (record.damage && record.kind !== "block") return "only a flat block can be damaged";
   if (record.kind !== "block" && (record.ledges || record.floors.some(({ rows }) => rows))) {
     return "only a flat block has walls that change at any height";
   }

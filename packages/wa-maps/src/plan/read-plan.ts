@@ -8,6 +8,7 @@ import { doorSoundOf, ROOM_ADDRESS, SHUTS_AFTER, TOUCHES } from "./doors.ts";
 import { ROOM_FLOORS, ROOM_RUGS, ROOM_WALLS } from "./compile-room.ts";
 import { MAX_ROOMS, ROOM_SIZE } from "./edit-room.ts";
 import { MOST_CORNER } from "../../packs/bent-walls.ts";
+import type { Damage } from "../../packs/broken-walls.ts";
 import { assemblyFault, buildingParts } from "../../packs/building-footprint.ts";
 import { gamePieces } from "../game-pieces.ts";
 import { gameGrounds } from "../game-props.ts";
@@ -485,6 +486,30 @@ function corners(value: unknown, bad: string): BuildingRecord["corners"] {
   return { shape, size: whole(from["size"], 1, MOST_CORNER[shape], bad) };
 }
 
+function damage(value: unknown, bad: string): Damage {
+  const from = object(value, bad);
+  const at = (one: Json, key: string) => whole(one[key], 0, MAP_SIZE.max, bad);
+  const read = (key: string) =>
+    (from[key] === undefined ? [] : list(from[key], bad)).map((one) => object(one, bad));
+  const falls = read("falls").map((one) => ({
+    col: at(one, "col"),
+    w: at(one, "w"),
+    depth: at(one, "depth"),
+    rows: at(one, "rows"),
+  }));
+  const holes = read("holes").map((one) => ({
+    col: at(one, "col"),
+    row: at(one, "row"),
+    w: at(one, "w"),
+    d: at(one, "d"),
+  }));
+  return {
+    ...(falls.length ? { falls } : {}),
+    ...(holes.length ? { holes } : {}),
+    ...(from["cracked"] === true ? { cracked: true as const } : {}),
+  };
+}
+
 function building(from: Json, width: number, height: number): BuildingRecord {
   const bad = "A building could not be read.";
   const kind = from["kind"];
@@ -511,6 +536,7 @@ function building(from: Json, width: number, height: number): BuildingRecord {
     ...(from["wallRows"] === undefined ? {} : { wallRows: at("wallRows") }),
     ...(from["ledges"] === true ? { ledges: true } : {}),
     ...(from["corners"] === undefined ? {} : { corners: corners(from["corners"], bad) }),
+    ...(from["damage"] === undefined ? {} : { damage: damage(from["damage"], bad) }),
     ...optional("storefront"),
     ...(door
       ? {
