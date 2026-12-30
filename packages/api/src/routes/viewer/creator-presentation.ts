@@ -139,12 +139,12 @@ export function renderCreatorPage(config: ApiConfig, model: CreatorPageModel): s
             font-size:.68rem;font-style:italic}
         #cx .fine{font-size:.62rem;color:var(--do-dim);margin:.1rem 0 0}
         @media(max-width:820px){body.page-creator{max-width:none}
-          #cx{grid-template-columns:126px minmax(0,1fr)}
+          #cx{grid-template-columns:158px minmax(0,1fr)}
           #cx .prev{grid-column:1/3;flex-direction:row;flex-wrap:wrap;position:static;align-items:flex-start}
           #cx .prev .stage{flex:0 0 auto}}
         @media(max-width:560px){#cx{grid-template-columns:1fr}
           #cx .rail{flex-direction:row;flex-wrap:wrap}
-          #cx .rb{width:auto}#cx .rb .t,#cx .rb .n{display:none}
+          #cx .rb{width:auto;min-height:44px}#cx .rb .g,#cx .rb .n{display:none}
           #cx .prev{grid-column:1}}
       </style>
       <div id="cx" class="cx">
