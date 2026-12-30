@@ -72,10 +72,12 @@ What changed for people who play or run a game, newest first.
   crates, meat, fish and cheese; double and single beds, bar stools, a grandfather clock, planters, bouquets, pictures,
   mirrors and what lies on a table. They are out of LPC Revised by Eliza Wyatt and others. Food has a shelf of its own,
   "Food & Meals".
+- **Fruit trees, garden crops, chickens, a beehive and a rowing boat in every town**, 20 pieces. The chickens peck. They
+  are by bluecarrot16, Daniel Eddeland and others; `ART-CREDITS.md` has every name.
 - **Market stalls with cloth roofs**, six of them: bread, fruit and vegetables, cheese, and empty ones in red, green and
   blue to set your own goods out on.
-- **Packs of props that a game can turn on**: `castles` (117 pieces), `coast` (84, with a lighthouse that shines), `farms`
-  (212, with barns, crops, a windmill that turns and animals that graze), `holidays` (58, for winter, Halloween,
+- **Packs of props that a game can turn on**: `castles` (117 pieces), `coast` (82, with a lighthouse that shines), `farms`
+  (196, with barns, crops, a windmill that turns and animals that graze), `holidays` (58, for winter, Halloween,
   birthdays and Pride), `offices` (50), `modern-kitchens` (20) and `shops` (32). They are off until a game names them:
   `readGameProps("mytown", { themes: ["offices"] })`. See "Packs of props a game can turn on" in `docs/art.md`.
 - **Who made the packs' art**: Eliza Wyatt and others, out of LPC Revised, and for farms and fish bluecarrot16, Daniel
@@ -224,10 +226,11 @@ What changed for people who play or run a game, newest first.
   gave a prop stays.
 - The new props are drafts in the list of props of a town that runs already, until staff publish them, which one
   button does. The map maker has them at once.
-- **The market in the starter town has stalls with cloth roofs and goods on them**, where an empty stall and one on wheels
-  stood. A town that runs already keeps its map as staff left it. To have the new market there, open the town on the
-  Maps page, take the two old stalls and the shelf away, put the new pieces in their place, and press "Put it in the
-  game".
+- **The starter town is laid out again.** The post office, the inn and the shop make a street front on a cobbled square
+  with a market, and there are a kitchen garden, fruit trees and a pond with a jetty. The inn has a hearth and a bar in
+  recesses, and the post office and the cottage are L-shaped. Rooms, homes and named areas keep their names, and both
+  empty homes keep their size. Some doors stand elsewhere.
+- A town that runs already keeps its map as it is. A new map can start as a copy of the new starter town.
 - A game that has its own `card` colors sees them on the paper slips and tickets at the tables as well. A cloth, or
   `tableShade`, the band behind a player's own cards, that the text can't be read on is made lighter or darker.
 - The page about Manytowns says that art we make with AI tools ourselves is a placeholder, for when no suitable art

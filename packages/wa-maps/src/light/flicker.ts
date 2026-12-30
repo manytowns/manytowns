@@ -54,6 +54,9 @@ const FLICKER_SETS: readonly FlickerSet[] = [
     frames: ["CAST_IRON_STOVE_FIRE_A", "CAST_IRON_STOVE_FIRE_B", "CAST_IRON_STOVE_FIRE_C"],
     duration: 300,
   },
+  // Not flames, but they move the same way.
+  { frames: ["CHICKEN_PECKING_LEFT_A", "CHICKEN_PECKING_LEFT_B"], duration: 600 },
+  { frames: ["CHICKEN_PECKING_RIGHT_A", "CHICKEN_PECKING_RIGHT_B"], duration: 600 },
   // Not here: the three brass street lanterns differ in the shape of the
   // cap, not the flame, so they stay still.
 ];

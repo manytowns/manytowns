@@ -27,7 +27,11 @@
         "folder": "lpc-farm",
         "packName": "props-authored-farms-farm",
         "retone": "oklab",
-        "copyright": "[LPC] Farm - bluecarrot16 et al. (CC-BY-4.0; CREDITS.txt ships)"
+        "copyright": "[LPC] Farm - bluecarrot16 et al. (CC-BY-4.0; CREDITS.txt ships)",
+        "toneRange": [
+          0.2457822934324,
+          0.9143951035824962
+        ]
       },
       "prefabs": {
         "BROWN_BARN_SLATE_ROOF": {
@@ -1402,38 +1406,6 @@
             "rows": 1
           }
         },
-        "SKEP_BEEHIVE": {
-          "rect": [
-            480,
-            1536,
-            32,
-            64
-          ],
-          "class": "prop",
-          "category": "mt-farm",
-          "tags": [
-            "farms"
-          ],
-          "semanticRoles": [
-            "settlement-decor"
-          ],
-          "zoneTags": [
-            "exterior",
-            "settlement"
-          ],
-          "terrainTags": [
-            "floor",
-            "soil"
-          ],
-          "placementAnchors": [
-            "freestanding"
-          ],
-          "collision": {
-            "x": 0,
-            "width": 1,
-            "rows": 1
-          }
-        },
         "TALL_SKEP_BEEHIVE": {
           "rect": [
             0,
@@ -2115,7 +2087,11 @@
         "folder": "lpc-crops",
         "packName": "props-authored-farms-crops",
         "retone": "oklab",
-        "copyright": "[LPC] Crops - bluecarrot16 et al. (CC-BY-SA-3.0; CREDITS.txt ships)"
+        "copyright": "[LPC] Crops - bluecarrot16 et al. (CC-BY-SA-3.0; CREDITS.txt ships)",
+        "toneRange": [
+          0.20502249512607157,
+          0.8897868275749011
+        ]
       },
       "prefabs": {
         "ASPARAGUS_CROP": {
@@ -2622,34 +2598,6 @@
           ],
           "collision": "none"
         },
-        "TOMATO_CROP": {
-          "rect": [
-            64,
-            64,
-            32,
-            64
-          ],
-          "class": "prop",
-          "category": "mt-crops",
-          "tags": [
-            "farms"
-          ],
-          "semanticRoles": [
-            "settlement-decor"
-          ],
-          "zoneTags": [
-            "exterior",
-            "settlement"
-          ],
-          "terrainTags": [
-            "floor",
-            "soil"
-          ],
-          "placementAnchors": [
-            "freestanding"
-          ],
-          "collision": "none"
-        },
         "WHITE_ONION_CROP": {
           "rect": [
             96,
@@ -3070,34 +3018,6 @@
           ],
           "collision": "none"
         },
-        "CARROT_CROP": {
-          "rect": [
-            64,
-            128,
-            32,
-            32
-          ],
-          "class": "prop",
-          "category": "mt-crops",
-          "tags": [
-            "farms"
-          ],
-          "semanticRoles": [
-            "settlement-decor"
-          ],
-          "zoneTags": [
-            "exterior",
-            "settlement"
-          ],
-          "terrainTags": [
-            "floor",
-            "soil"
-          ],
-          "placementAnchors": [
-            "freestanding"
-          ],
-          "collision": "none"
-        },
         "CAULIFLOWER_CROP": {
           "rect": [
             96,
@@ -3269,62 +3189,6 @@
         "GOLD_POTATO_CROP": {
           "rect": [
             288,
-            128,
-            32,
-            32
-          ],
-          "class": "prop",
-          "category": "mt-crops",
-          "tags": [
-            "farms"
-          ],
-          "semanticRoles": [
-            "settlement-decor"
-          ],
-          "zoneTags": [
-            "exterior",
-            "settlement"
-          ],
-          "terrainTags": [
-            "floor",
-            "soil"
-          ],
-          "placementAnchors": [
-            "freestanding"
-          ],
-          "collision": "none"
-        },
-        "GREEN_BEAN_CROP": {
-          "rect": [
-            320,
-            128,
-            32,
-            32
-          ],
-          "class": "prop",
-          "category": "mt-crops",
-          "tags": [
-            "farms"
-          ],
-          "semanticRoles": [
-            "settlement-decor"
-          ],
-          "zoneTags": [
-            "exterior",
-            "settlement"
-          ],
-          "terrainTags": [
-            "floor",
-            "soil"
-          ],
-          "placementAnchors": [
-            "freestanding"
-          ],
-          "collision": "none"
-        },
-        "GREEN_CABBAGE_CROP": {
-          "rect": [
-            352,
             128,
             32,
             32
@@ -3605,34 +3469,6 @@
         "PEA_CROP": {
           "rect": [
             160,
-            160,
-            32,
-            32
-          ],
-          "class": "prop",
-          "category": "mt-crops",
-          "tags": [
-            "farms"
-          ],
-          "semanticRoles": [
-            "settlement-decor"
-          ],
-          "zoneTags": [
-            "exterior",
-            "settlement"
-          ],
-          "terrainTags": [
-            "floor",
-            "soil"
-          ],
-          "placementAnchors": [
-            "freestanding"
-          ],
-          "collision": "none"
-        },
-        "PUMPKIN_CROP": {
-          "rect": [
-            192,
             160,
             32,
             32
@@ -4285,7 +4121,11 @@
         "folder": "lpc-orchard",
         "packName": "props-authored-farms-orchard",
         "retone": "oklab",
-        "copyright": "[LPC] Fruit Trees - bluecarrot16 et al. (CC-BY-SA-3.0; CREDITS.txt ships)"
+        "copyright": "[LPC] Fruit Trees - bluecarrot16 et al. (CC-BY-SA-3.0; CREDITS.txt ships)",
+        "toneRange": [
+          0.20475238096503698,
+          0.7994940578304498
+        ]
       },
       "prefabs": {
         "APRICOT_TREE": {
@@ -4451,38 +4291,6 @@
         "GOLDEN_APPLE_TREE": {
           "rect": [
             0,
-            128,
-            96,
-            128
-          ],
-          "class": "prop",
-          "category": "mt-crops",
-          "tags": [
-            "farms"
-          ],
-          "semanticRoles": [
-            "settlement-decor"
-          ],
-          "zoneTags": [
-            "exterior",
-            "settlement"
-          ],
-          "terrainTags": [
-            "floor",
-            "soil"
-          ],
-          "placementAnchors": [
-            "freestanding"
-          ],
-          "collision": {
-            "x": 1,
-            "width": 1,
-            "rows": 1
-          }
-        },
-        "GREEN_APPLE_TREE": {
-          "rect": [
-            96,
             128,
             96,
             128
@@ -4736,38 +4544,6 @@
             "rows": 1
           }
         },
-        "RED_APPLE_TREE": {
-          "rect": [
-            384,
-            256,
-            96,
-            128
-          ],
-          "class": "prop",
-          "category": "mt-crops",
-          "tags": [
-            "farms"
-          ],
-          "semanticRoles": [
-            "settlement-decor"
-          ],
-          "zoneTags": [
-            "exterior",
-            "settlement"
-          ],
-          "terrainTags": [
-            "floor",
-            "soil"
-          ],
-          "placementAnchors": [
-            "freestanding"
-          ],
-          "collision": {
-            "x": 1,
-            "width": 1,
-            "rows": 1
-          }
-        },
         "TANGERINE_TREE": {
           "rect": [
             0,
@@ -4803,70 +4579,6 @@
         "WHITE_APPLE_TREE": {
           "rect": [
             96,
-            384,
-            96,
-            128
-          ],
-          "class": "prop",
-          "category": "mt-crops",
-          "tags": [
-            "farms"
-          ],
-          "semanticRoles": [
-            "settlement-decor"
-          ],
-          "zoneTags": [
-            "exterior",
-            "settlement"
-          ],
-          "terrainTags": [
-            "floor",
-            "soil"
-          ],
-          "placementAnchors": [
-            "freestanding"
-          ],
-          "collision": {
-            "x": 1,
-            "width": 1,
-            "rows": 1
-          }
-        },
-        "YELLOW_PEAR_TREE": {
-          "rect": [
-            192,
-            384,
-            96,
-            128
-          ],
-          "class": "prop",
-          "category": "mt-crops",
-          "tags": [
-            "farms"
-          ],
-          "semanticRoles": [
-            "settlement-decor"
-          ],
-          "zoneTags": [
-            "exterior",
-            "settlement"
-          ],
-          "terrainTags": [
-            "floor",
-            "soil"
-          ],
-          "placementAnchors": [
-            "freestanding"
-          ],
-          "collision": {
-            "x": 1,
-            "width": 1,
-            "rows": 1
-          }
-        },
-        "YOUNG_APPLE_TREE": {
-          "rect": [
-            288,
             384,
             96,
             128
@@ -5249,7 +4961,11 @@
         "folder": "lpc-farm-animals",
         "packName": "props-authored-farms-farm-animals",
         "retone": "oklab",
-        "copyright": "[LPC] Style farm animals - Daniel Eddeland (daneeklu) et al. (CC-BY-3.0; CREDITS.txt ships)"
+        "copyright": "[LPC] Style farm animals - Daniel Eddeland (daneeklu) et al. (CC-BY-3.0; CREDITS.txt ships)",
+        "toneRange": [
+          0.24884247240003393,
+          0.9381409519654069
+        ]
       },
       "prefabs": {
         "COW_BACK": {
@@ -6081,262 +5797,6 @@
           "collision": {
             "x": 0,
             "width": 2,
-            "rows": 1
-          }
-        },
-        "CHICKEN_BACK": {
-          "rect": [
-            128,
-            224,
-            32,
-            32
-          ],
-          "class": "prop",
-          "category": "mt-animals",
-          "tags": [
-            "farms"
-          ],
-          "semanticRoles": [
-            "settlement-decor"
-          ],
-          "zoneTags": [
-            "exterior",
-            "settlement"
-          ],
-          "terrainTags": [
-            "floor",
-            "soil"
-          ],
-          "placementAnchors": [
-            "freestanding"
-          ],
-          "collision": {
-            "x": 0,
-            "width": 1,
-            "rows": 1
-          }
-        },
-        "CHICKEN_FRONT": {
-          "rect": [
-            160,
-            224,
-            32,
-            32
-          ],
-          "class": "prop",
-          "category": "mt-animals",
-          "tags": [
-            "farms"
-          ],
-          "semanticRoles": [
-            "settlement-decor"
-          ],
-          "zoneTags": [
-            "exterior",
-            "settlement"
-          ],
-          "terrainTags": [
-            "floor",
-            "soil"
-          ],
-          "placementAnchors": [
-            "freestanding"
-          ],
-          "collision": {
-            "x": 0,
-            "width": 1,
-            "rows": 1
-          }
-        },
-        "CHICKEN_LEFT": {
-          "rect": [
-            192,
-            224,
-            32,
-            32
-          ],
-          "class": "prop",
-          "category": "mt-animals",
-          "tags": [
-            "farms"
-          ],
-          "semanticRoles": [
-            "settlement-decor"
-          ],
-          "zoneTags": [
-            "exterior",
-            "settlement"
-          ],
-          "terrainTags": [
-            "floor",
-            "soil"
-          ],
-          "placementAnchors": [
-            "freestanding"
-          ],
-          "collision": {
-            "x": 0,
-            "width": 1,
-            "rows": 1
-          }
-        },
-        "CHICKEN_PECKING_LEFT_A": {
-          "rect": [
-            224,
-            224,
-            32,
-            32
-          ],
-          "class": "prop",
-          "category": "mt-animals",
-          "tags": [
-            "farms"
-          ],
-          "semanticRoles": [
-            "settlement-decor"
-          ],
-          "zoneTags": [
-            "exterior",
-            "settlement"
-          ],
-          "terrainTags": [
-            "floor",
-            "soil"
-          ],
-          "placementAnchors": [
-            "freestanding"
-          ],
-          "collision": {
-            "x": 0,
-            "width": 1,
-            "rows": 1
-          }
-        },
-        "CHICKEN_PECKING_LEFT_B": {
-          "rect": [
-            256,
-            224,
-            32,
-            32
-          ],
-          "class": "prop",
-          "category": "mt-animals",
-          "tags": [
-            "farms"
-          ],
-          "semanticRoles": [
-            "settlement-decor"
-          ],
-          "zoneTags": [
-            "exterior",
-            "settlement"
-          ],
-          "terrainTags": [
-            "floor",
-            "soil"
-          ],
-          "placementAnchors": [
-            "freestanding"
-          ],
-          "collision": {
-            "x": 0,
-            "width": 1,
-            "rows": 1
-          }
-        },
-        "CHICKEN_PECKING_RIGHT_A": {
-          "rect": [
-            288,
-            224,
-            32,
-            32
-          ],
-          "class": "prop",
-          "category": "mt-animals",
-          "tags": [
-            "farms"
-          ],
-          "semanticRoles": [
-            "settlement-decor"
-          ],
-          "zoneTags": [
-            "exterior",
-            "settlement"
-          ],
-          "terrainTags": [
-            "floor",
-            "soil"
-          ],
-          "placementAnchors": [
-            "freestanding"
-          ],
-          "collision": {
-            "x": 0,
-            "width": 1,
-            "rows": 1
-          }
-        },
-        "CHICKEN_PECKING_RIGHT_B": {
-          "rect": [
-            320,
-            224,
-            32,
-            32
-          ],
-          "class": "prop",
-          "category": "mt-animals",
-          "tags": [
-            "farms"
-          ],
-          "semanticRoles": [
-            "settlement-decor"
-          ],
-          "zoneTags": [
-            "exterior",
-            "settlement"
-          ],
-          "terrainTags": [
-            "floor",
-            "soil"
-          ],
-          "placementAnchors": [
-            "freestanding"
-          ],
-          "collision": {
-            "x": 0,
-            "width": 1,
-            "rows": 1
-          }
-        },
-        "CHICKEN_RIGHT": {
-          "rect": [
-            352,
-            224,
-            32,
-            32
-          ],
-          "class": "prop",
-          "category": "mt-animals",
-          "tags": [
-            "farms"
-          ],
-          "semanticRoles": [
-            "settlement-decor"
-          ],
-          "zoneTags": [
-            "exterior",
-            "settlement"
-          ],
-          "terrainTags": [
-            "floor",
-            "soil"
-          ],
-          "placementAnchors": [
-            "freestanding"
-          ],
-          "collision": {
-            "x": 0,
-            "width": 1,
             "rows": 1
           }
         },

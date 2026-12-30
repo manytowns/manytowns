@@ -1,10 +1,10 @@
 {
   "schemaVersion": "prop-presentation-taxonomy@1",
   "taxonomyRevision": 3,
-  "manifestSourceDigest": "8b5cc380f7265ccfe3d4ff4db85a365bc55e0c47f9f4d9670aea84fd1bdd9cfd",
-  "classificationInputDigest": "0fc664530be15bb2237cdc5851b2a88b87278310f83ad99de014560f615af3c4",
-  "assignmentDigest": "495a55f8ed17dc6e54bc6c18b6512c3aae7969941ddc4daac5cac1db2889eb4c",
-  "itemCount": 1922,
+  "manifestSourceDigest": "b2c28900862f6a917f4adbe9fd7b294b35b43600f50efdc893b582644d973412",
+  "classificationInputDigest": "a619a4bd22650b143c3ecfb0124fc0c6d5aa9913c7c21bccc783ffc104c1fcc4",
+  "assignmentDigest": "daa594b7fd6e500357fe4b417c729873b24a7217e9ea5ce8d2a32bd320fd6cff",
+  "itemCount": 1942,
   "categories": [
     {
       "id": "mt-building",
@@ -5685,6 +5685,316 @@
         "food"
       ],
       "ruleId": "role:food"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-garden:CARROT_CROP",
+      "sourceDigest": "ae5fda35e6487d47a11f0a50f175aba777d2614d4aa8e4d8f42779b75959787a",
+      "semanticInputDigest": "2f3b0aab788ce816da55c89a4a4e48534fb3b46956a0f46e0c9408585a713ecb",
+      "presentationCategory": "mt-plants",
+      "tags": [
+        "carrot",
+        "crop",
+        "garden",
+        "ground-cover",
+        "plant",
+        "vegetable"
+      ],
+      "ruleId": "exact:carrot-crop"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-garden:CHICKEN_BACK",
+      "sourceDigest": "387d72f045c5861f8fb609adb718aa65fa75ecd2a88f4dbc58bd87fa52ba584b",
+      "semanticInputDigest": "ee16d6ce0d61fe6224fc4fd72a8127dd52b3f8af16ed8d550895f1e91a689ad2",
+      "presentationCategory": "mt-town-fixtures",
+      "tags": [
+        "animal",
+        "bird",
+        "chicken",
+        "civic",
+        "farm",
+        "street",
+        "town"
+      ],
+      "ruleId": "exact:chicken-back"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-garden:CHICKEN_FRONT",
+      "sourceDigest": "9ddffad5d480a0b3978da4347dcfe9a4e360a70fd89dc22a2fab75c0eb31ff67",
+      "semanticInputDigest": "c2568a4005ee799d1d12e752d5e46c02d743b006696f448989d33cf97e273602",
+      "presentationCategory": "mt-town-fixtures",
+      "tags": [
+        "animal",
+        "bird",
+        "chicken",
+        "civic",
+        "farm",
+        "street",
+        "town"
+      ],
+      "ruleId": "exact:chicken-front"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-garden:CHICKEN_LEFT",
+      "sourceDigest": "bb3c63075791f598bc8a673767555838ee2f1b1c4045aa54c2df8b27613cc162",
+      "semanticInputDigest": "34eb196161649bf99230c8d1a9f6e312c6a94095cd217c9af1e2e937fd5511c6",
+      "presentationCategory": "mt-town-fixtures",
+      "tags": [
+        "animal",
+        "bird",
+        "chicken",
+        "civic",
+        "farm",
+        "street",
+        "town"
+      ],
+      "ruleId": "exact:chicken-left"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-garden:CHICKEN_PECKING_LEFT_A",
+      "sourceDigest": "0cd0e02ca19a7c62c395354cbb5090d17f0bf3ead8b88e09530ba29aeda0193d",
+      "semanticInputDigest": "e140636d1d232571881be5f0e8bf61aafe84ad9b707d1166f5b83ae287d370ec",
+      "presentationCategory": "mt-town-fixtures",
+      "tags": [
+        "animal",
+        "bird",
+        "chicken",
+        "civic",
+        "farm",
+        "street",
+        "town"
+      ],
+      "ruleId": "exact:chicken-pecking-left-a"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-garden:CHICKEN_PECKING_LEFT_B",
+      "sourceDigest": "feb3eb2d6475a9c74a15a5cb4afc10232b3b5a33b74725eba65b905ef67f4a42",
+      "semanticInputDigest": "f4115adf5249896a0bddb6b2ece21ebe50fc276e0776d4aeb2e69bd852e95790",
+      "presentationCategory": "mt-town-fixtures",
+      "tags": [
+        "animal",
+        "bird",
+        "chicken",
+        "civic",
+        "farm",
+        "street",
+        "town"
+      ],
+      "ruleId": "exact:chicken-pecking-left-b"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-garden:CHICKEN_PECKING_RIGHT_A",
+      "sourceDigest": "fc2f1e0ece46b6c12dd6c7c5a6bfcaf9c506d7ab2e948d5c43719896505c3b9e",
+      "semanticInputDigest": "636a3ef22eea589ce2f90c791fcafa9437a8044a92f91f30304c33d772d4174c",
+      "presentationCategory": "mt-town-fixtures",
+      "tags": [
+        "animal",
+        "bird",
+        "chicken",
+        "civic",
+        "farm",
+        "street",
+        "town"
+      ],
+      "ruleId": "exact:chicken-pecking-right-a"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-garden:CHICKEN_PECKING_RIGHT_B",
+      "sourceDigest": "0f157c36a5393f6df013f3543654e991cd7a02d958d5b86bd741a12301420c71",
+      "semanticInputDigest": "5438938fdf8677a10ca40c8968b857b3e2902c7264a80ac1ddfe0451c9e73be8",
+      "presentationCategory": "mt-town-fixtures",
+      "tags": [
+        "animal",
+        "bird",
+        "chicken",
+        "civic",
+        "farm",
+        "street",
+        "town"
+      ],
+      "ruleId": "exact:chicken-pecking-right-b"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-garden:CHICKEN_RIGHT",
+      "sourceDigest": "38ad309edf23380359dfc4602e08bb481a1c15fa2b9f8105f4d3a6cf437e89bd",
+      "semanticInputDigest": "ab1e63c1cd268d7bf73c8dedc4afbe9e417d0fd9a03fd0cab96f46337f018d92",
+      "presentationCategory": "mt-town-fixtures",
+      "tags": [
+        "animal",
+        "bird",
+        "chicken",
+        "civic",
+        "farm",
+        "street",
+        "town"
+      ],
+      "ruleId": "exact:chicken-right"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-garden:GREEN_APPLE_TREE",
+      "sourceDigest": "05672f8225ea07e3383edcbb73fe26b039bb38a591a7548ab48f3c27354968a8",
+      "semanticInputDigest": "e1e5e4f384c9aa5490b6780f9639c5a5f6151893d5cea0722c1f1bf85b9d7940",
+      "presentationCategory": "mt-trees",
+      "tags": [
+        "apple",
+        "bush",
+        "fruit",
+        "green",
+        "orchard",
+        "shrub",
+        "tree"
+      ],
+      "ruleId": "exact:green-apple-tree"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-garden:GREEN_BEAN_CROP",
+      "sourceDigest": "9a8aad6075c0fbd0921d593913a7e1fd8a69befeee24267045b4acb731f45792",
+      "semanticInputDigest": "ac3736713daddee1e0d2ee95655afb89d3f8b7d9185d6007214a0d251fcb5e74",
+      "presentationCategory": "mt-plants",
+      "tags": [
+        "bean",
+        "crop",
+        "garden",
+        "green",
+        "ground-cover",
+        "plant",
+        "vegetable"
+      ],
+      "ruleId": "exact:green-bean-crop"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-garden:GREEN_CABBAGE_CROP",
+      "sourceDigest": "ae67d3557ad6dce87b8bf38e08f0dbf13857fcf31b108687a7c6229e20c1cb63",
+      "semanticInputDigest": "2b77bdf81efe6e759a06a3836b99d301545ec62641a44134a756d820d25fc473",
+      "presentationCategory": "mt-plants",
+      "tags": [
+        "cabbage",
+        "crop",
+        "garden",
+        "green",
+        "ground-cover",
+        "plant",
+        "vegetable"
+      ],
+      "ruleId": "exact:green-cabbage-crop"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-garden:PUMPKIN_CROP",
+      "sourceDigest": "e24499047c89d759f27eb39fcad016f026706b11719eb50561f14300f6432cc6",
+      "semanticInputDigest": "2e2de9fb94a6139b07314d129335d631a7992c42422049155a521c01415e686d",
+      "presentationCategory": "mt-plants",
+      "tags": [
+        "crop",
+        "garden",
+        "ground-cover",
+        "plant",
+        "pumpkin",
+        "vegetable"
+      ],
+      "ruleId": "exact:pumpkin-crop"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-garden:RED_APPLE_TREE",
+      "sourceDigest": "71b5ff65be7bf77b8f78ecc10447bfe7ca0ab00b7b02521c499eacc731f954f1",
+      "semanticInputDigest": "3b0fcab94eb7fca723dbb692b5bbebdd59264e9bd859a99496b88660f755c8de",
+      "presentationCategory": "mt-trees",
+      "tags": [
+        "apple",
+        "bush",
+        "fruit",
+        "orchard",
+        "red",
+        "shrub",
+        "tree"
+      ],
+      "ruleId": "exact:red-apple-tree"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-garden:ROWING_BOAT_ON_WATER_LEFT",
+      "sourceDigest": "10ac80f00932d1cef190a11cf5b029d148ed3eba837f9fd4a424dd276a608bdb",
+      "semanticInputDigest": "42133fe02f7046cedacdbd5280fd0e45d6a07ef44412532269bcd8f38fc3bcc4",
+      "presentationCategory": "mt-vehicles",
+      "tags": [
+        "boat",
+        "transport",
+        "vehicle",
+        "water"
+      ],
+      "ruleId": "exact:rowing-boat-on-water-left"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-garden:ROWING_BOAT_ON_WATER_RIGHT",
+      "sourceDigest": "466bb61cc83b21a99098bf8bf727340b2871b7cfee79f2a5c46bd81918daa446",
+      "semanticInputDigest": "b243ccfa5449a730b3e8e0169e211cf0324e1252be11ddc956a7504629a93c80",
+      "presentationCategory": "mt-vehicles",
+      "tags": [
+        "boat",
+        "transport",
+        "vehicle",
+        "water"
+      ],
+      "ruleId": "exact:rowing-boat-on-water-right"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-garden:SKEP_BEEHIVE",
+      "sourceDigest": "48de839d51bbe59e875647b01460b86445154d1821dae2eee158d8072bbcddb9",
+      "semanticInputDigest": "23b4fe4d86edb85265db8a40370259395611b439a74904e221f014d4bdf163c0",
+      "presentationCategory": "mt-town-fixtures",
+      "tags": [
+        "beehive",
+        "bees",
+        "civic",
+        "farm",
+        "garden",
+        "street",
+        "town"
+      ],
+      "ruleId": "exact:skep-beehive"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-garden:TOMATO_CROP",
+      "sourceDigest": "7080c43a7916335f1201790ab0a8aa2d1428cd5c84f08bfe9262b93405ac500e",
+      "semanticInputDigest": "41daf09be2b6cf0636c215f29546e3026ed0b84655584fea023defa5404ccd01",
+      "presentationCategory": "mt-plants",
+      "tags": [
+        "crop",
+        "garden",
+        "ground-cover",
+        "plant",
+        "tomato",
+        "vegetable"
+      ],
+      "ruleId": "exact:tomato-crop"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-garden:YELLOW_PEAR_TREE",
+      "sourceDigest": "70ccb50d4e819bcba12d2139053ff4241aac71cc9652e31d863071dd2fd643d3",
+      "semanticInputDigest": "8adf72425a377867666133c82c364ba1487af10b096cf7b8f89bd4610a22cb82",
+      "presentationCategory": "mt-trees",
+      "tags": [
+        "bush",
+        "fruit",
+        "orchard",
+        "pear",
+        "shrub",
+        "tree",
+        "yellow"
+      ],
+      "ruleId": "exact:yellow-pear-tree"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-garden:YOUNG_APPLE_TREE",
+      "sourceDigest": "f33ac33f1e305c472ee67838bf75c6b02930d7b2d0a586088b2fb589cc24eb6b",
+      "semanticInputDigest": "993bddef80df4fcd2ea8c6ea6edeffe7fa370877d66186577cba24bf0741275b",
+      "presentationCategory": "mt-trees",
+      "tags": [
+        "apple",
+        "bush",
+        "fruit",
+        "orchard",
+        "shrub",
+        "tree"
+      ],
+      "ruleId": "exact:young-apple-tree"
     },
     {
       "manifestKey": "mt:authored-everyday-home:BAR_STOOL_BLACK",

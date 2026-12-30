@@ -2,8 +2,8 @@
   "schemaVersion": "asset-manifest@1",
   "assetType": "world_prop",
   "collectionName": "World Props",
-  "itemCount": 1922,
-  "sourceDigest": "8b5cc380f7265ccfe3d4ff4db85a365bc55e0c47f9f4d9670aea84fd1bdd9cfd",
+  "itemCount": 1942,
+  "sourceDigest": "b2c28900862f6a917f4adbe9fd7b294b35b43600f50efdc893b582644d973412",
   "items": [
     {
       "manifestKey": "mt:authored-colonial:BELLTOWER_CUPOLA_CREAM",
@@ -18446,6 +18446,855 @@
       "electedLicense": "CC-BY-SA-4.0",
       "licenseShareAlike": true,
       "sourceDigest": "f50c835579cd642cd52372b566ceee667f4df58e1441a544a536c6dd1c4bf292"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-garden:CARROT_CROP",
+      "prefabName": "CARROT_CROP",
+      "namespace": "authored-everyday-garden",
+      "displayName": "Carrot Crop",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-everyday-garden/CARROT_CROP.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-garden.png",
+        "packName": "props-authored-everyday-garden",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 7
+      },
+      "geometry": {
+        "x": 6,
+        "y": 4,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "ae5fda35e6487d47a11f0a50f175aba777d2614d4aa8e4d8f42779b75959787a"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-garden:CHICKEN_BACK",
+      "prefabName": "CHICKEN_BACK",
+      "namespace": "authored-everyday-garden",
+      "displayName": "Chicken Back",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-everyday-garden/CHICKEN_BACK.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-garden.png",
+        "packName": "props-authored-everyday-garden",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 7
+      },
+      "geometry": {
+        "x": 7,
+        "y": 4,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 1,
+        "overheadRows": 0,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          1
+        ]
+      ],
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "387d72f045c5861f8fb609adb718aa65fa75ecd2a88f4dbc58bd87fa52ba584b"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-garden:CHICKEN_FRONT",
+      "prefabName": "CHICKEN_FRONT",
+      "namespace": "authored-everyday-garden",
+      "displayName": "Chicken Front",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-everyday-garden/CHICKEN_FRONT.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-garden.png",
+        "packName": "props-authored-everyday-garden",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 7
+      },
+      "geometry": {
+        "x": 8,
+        "y": 4,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 1,
+        "overheadRows": 0,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          1
+        ]
+      ],
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "9ddffad5d480a0b3978da4347dcfe9a4e360a70fd89dc22a2fab75c0eb31ff67"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-garden:CHICKEN_LEFT",
+      "prefabName": "CHICKEN_LEFT",
+      "namespace": "authored-everyday-garden",
+      "displayName": "Chicken Left",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-everyday-garden/CHICKEN_LEFT.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-garden.png",
+        "packName": "props-authored-everyday-garden",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 7
+      },
+      "geometry": {
+        "x": 9,
+        "y": 4,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 1,
+        "overheadRows": 0,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          1
+        ]
+      ],
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "bb3c63075791f598bc8a673767555838ee2f1b1c4045aa54c2df8b27613cc162"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-garden:CHICKEN_PECKING_LEFT_A",
+      "prefabName": "CHICKEN_PECKING_LEFT_A",
+      "namespace": "authored-everyday-garden",
+      "displayName": "Chicken Pecking Left",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-everyday-garden/CHICKEN_PECKING_LEFT_A.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-garden.png",
+        "packName": "props-authored-everyday-garden",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 7
+      },
+      "geometry": {
+        "x": 10,
+        "y": 4,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 1,
+        "overheadRows": 0,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          1
+        ]
+      ],
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "0cd0e02ca19a7c62c395354cbb5090d17f0bf3ead8b88e09530ba29aeda0193d"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-garden:CHICKEN_PECKING_LEFT_B",
+      "prefabName": "CHICKEN_PECKING_LEFT_B",
+      "namespace": "authored-everyday-garden",
+      "displayName": "Chicken Pecking Left Head Raised",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-everyday-garden/CHICKEN_PECKING_LEFT_B.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-garden.png",
+        "packName": "props-authored-everyday-garden",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 7
+      },
+      "geometry": {
+        "x": 11,
+        "y": 4,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 1,
+        "overheadRows": 0,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          1
+        ]
+      ],
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "feb3eb2d6475a9c74a15a5cb4afc10232b3b5a33b74725eba65b905ef67f4a42"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-garden:CHICKEN_PECKING_RIGHT_A",
+      "prefabName": "CHICKEN_PECKING_RIGHT_A",
+      "namespace": "authored-everyday-garden",
+      "displayName": "Chicken Pecking Right",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-everyday-garden/CHICKEN_PECKING_RIGHT_A.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-garden.png",
+        "packName": "props-authored-everyday-garden",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 7
+      },
+      "geometry": {
+        "x": 12,
+        "y": 4,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 1,
+        "overheadRows": 0,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          1
+        ]
+      ],
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "fc2f1e0ece46b6c12dd6c7c5a6bfcaf9c506d7ab2e948d5c43719896505c3b9e"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-garden:CHICKEN_PECKING_RIGHT_B",
+      "prefabName": "CHICKEN_PECKING_RIGHT_B",
+      "namespace": "authored-everyday-garden",
+      "displayName": "Chicken Pecking Right Head Raised",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-everyday-garden/CHICKEN_PECKING_RIGHT_B.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-garden.png",
+        "packName": "props-authored-everyday-garden",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 7
+      },
+      "geometry": {
+        "x": 13,
+        "y": 4,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 1,
+        "overheadRows": 0,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          1
+        ]
+      ],
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "0f157c36a5393f6df013f3543654e991cd7a02d958d5b86bd741a12301420c71"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-garden:CHICKEN_RIGHT",
+      "prefabName": "CHICKEN_RIGHT",
+      "namespace": "authored-everyday-garden",
+      "displayName": "Chicken Right",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-everyday-garden/CHICKEN_RIGHT.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-garden.png",
+        "packName": "props-authored-everyday-garden",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 7
+      },
+      "geometry": {
+        "x": 14,
+        "y": 4,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 1,
+        "overheadRows": 0,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          1
+        ]
+      ],
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "38ad309edf23380359dfc4602e08bb481a1c15fa2b9f8105f4d3a6cf437e89bd"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-garden:GREEN_APPLE_TREE",
+      "prefabName": "GREEN_APPLE_TREE",
+      "namespace": "authored-everyday-garden",
+      "displayName": "Green Apple Tree",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-everyday-garden/GREEN_APPLE_TREE.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-garden.png",
+        "packName": "props-authored-everyday-garden",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 7
+      },
+      "geometry": {
+        "x": 0,
+        "y": 0,
+        "width": 3,
+        "height": 4,
+        "footprintRows": 1,
+        "overheadRows": 3,
+        "footprint": {
+          "x": 1,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ]
+      ],
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "05672f8225ea07e3383edcbb73fe26b039bb38a591a7548ab48f3c27354968a8"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-garden:GREEN_BEAN_CROP",
+      "prefabName": "GREEN_BEAN_CROP",
+      "namespace": "authored-everyday-garden",
+      "displayName": "Green Bean Crop",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-everyday-garden/GREEN_BEAN_CROP.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-garden.png",
+        "packName": "props-authored-everyday-garden",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 7
+      },
+      "geometry": {
+        "x": 15,
+        "y": 4,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "9a8aad6075c0fbd0921d593913a7e1fd8a69befeee24267045b4acb731f45792"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-garden:GREEN_CABBAGE_CROP",
+      "prefabName": "GREEN_CABBAGE_CROP",
+      "namespace": "authored-everyday-garden",
+      "displayName": "Green Cabbage Crop",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-everyday-garden/GREEN_CABBAGE_CROP.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-garden.png",
+        "packName": "props-authored-everyday-garden",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 7
+      },
+      "geometry": {
+        "x": 0,
+        "y": 6,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "ae67d3557ad6dce87b8bf38e08f0dbf13857fcf31b108687a7c6229e20c1cb63"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-garden:PUMPKIN_CROP",
+      "prefabName": "PUMPKIN_CROP",
+      "namespace": "authored-everyday-garden",
+      "displayName": "Pumpkin Crop",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-everyday-garden/PUMPKIN_CROP.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-garden.png",
+        "packName": "props-authored-everyday-garden",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 7
+      },
+      "geometry": {
+        "x": 1,
+        "y": 6,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "e24499047c89d759f27eb39fcad016f026706b11719eb50561f14300f6432cc6"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-garden:RED_APPLE_TREE",
+      "prefabName": "RED_APPLE_TREE",
+      "namespace": "authored-everyday-garden",
+      "displayName": "Red Apple Tree",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-everyday-garden/RED_APPLE_TREE.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-garden.png",
+        "packName": "props-authored-everyday-garden",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 7
+      },
+      "geometry": {
+        "x": 3,
+        "y": 0,
+        "width": 3,
+        "height": 4,
+        "footprintRows": 1,
+        "overheadRows": 3,
+        "footprint": {
+          "x": 1,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ]
+      ],
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "71b5ff65be7bf77b8f78ecc10447bfe7ca0ab00b7b02521c499eacc731f954f1"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-garden:ROWING_BOAT_ON_WATER_LEFT",
+      "prefabName": "ROWING_BOAT_ON_WATER_LEFT",
+      "namespace": "authored-everyday-garden",
+      "displayName": "Rowing Boat On Water Left",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-everyday-garden/ROWING_BOAT_ON_WATER_LEFT.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-garden.png",
+        "packName": "props-authored-everyday-garden",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 7
+      },
+      "geometry": {
+        "x": 12,
+        "y": 0,
+        "width": 4,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 4
+        }
+      },
+      "collisionGrid": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "10ac80f00932d1cef190a11cf5b029d148ed3eba837f9fd4a424dd276a608bdb"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-garden:ROWING_BOAT_ON_WATER_RIGHT",
+      "prefabName": "ROWING_BOAT_ON_WATER_RIGHT",
+      "namespace": "authored-everyday-garden",
+      "displayName": "Rowing Boat On Water Right",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-everyday-garden/ROWING_BOAT_ON_WATER_RIGHT.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-garden.png",
+        "packName": "props-authored-everyday-garden",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 7
+      },
+      "geometry": {
+        "x": 0,
+        "y": 4,
+        "width": 4,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 4
+        }
+      },
+      "collisionGrid": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "466bb61cc83b21a99098bf8bf727340b2871b7cfee79f2a5c46bd81918daa446"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-garden:SKEP_BEEHIVE",
+      "prefabName": "SKEP_BEEHIVE",
+      "namespace": "authored-everyday-garden",
+      "displayName": "Skep Beehive",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-everyday-garden/SKEP_BEEHIVE.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-garden.png",
+        "packName": "props-authored-everyday-garden",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 7
+      },
+      "geometry": {
+        "x": 4,
+        "y": 4,
+        "width": 1,
+        "height": 2,
+        "footprintRows": 1,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "48de839d51bbe59e875647b01460b86445154d1821dae2eee158d8072bbcddb9"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-garden:TOMATO_CROP",
+      "prefabName": "TOMATO_CROP",
+      "namespace": "authored-everyday-garden",
+      "displayName": "Tomato Crop",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-everyday-garden/TOMATO_CROP.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-garden.png",
+        "packName": "props-authored-everyday-garden",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 7
+      },
+      "geometry": {
+        "x": 5,
+        "y": 4,
+        "width": 1,
+        "height": 2,
+        "footprintRows": 0,
+        "overheadRows": 2,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "7080c43a7916335f1201790ab0a8aa2d1428cd5c84f08bfe9262b93405ac500e"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-garden:YELLOW_PEAR_TREE",
+      "prefabName": "YELLOW_PEAR_TREE",
+      "namespace": "authored-everyday-garden",
+      "displayName": "Yellow Pear Tree",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-everyday-garden/YELLOW_PEAR_TREE.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-garden.png",
+        "packName": "props-authored-everyday-garden",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 7
+      },
+      "geometry": {
+        "x": 6,
+        "y": 0,
+        "width": 3,
+        "height": 4,
+        "footprintRows": 1,
+        "overheadRows": 3,
+        "footprint": {
+          "x": 1,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ]
+      ],
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "70ccb50d4e819bcba12d2139053ff4241aac71cc9652e31d863071dd2fd643d3"
+    },
+    {
+      "manifestKey": "mt:authored-everyday-garden:YOUNG_APPLE_TREE",
+      "prefabName": "YOUNG_APPLE_TREE",
+      "namespace": "authored-everyday-garden",
+      "displayName": "Young Apple Tree",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-everyday-garden/YOUNG_APPLE_TREE.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "assets/lpc-composed/prefabs-reviewed-authored-everyday-garden.png",
+        "packName": "props-authored-everyday-garden",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 7
+      },
+      "geometry": {
+        "x": 9,
+        "y": 0,
+        "width": 3,
+        "height": 4,
+        "footprintRows": 1,
+        "overheadRows": 3,
+        "footprint": {
+          "x": 1,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ]
+      ],
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "f33ac33f1e305c472ee67838bf75c6b02930d7b2d0a586088b2fb589cc24eb6b"
     },
     {
       "manifestKey": "mt:authored-everyday-home:BAR_STOOL_BLACK",

@@ -106,20 +106,6 @@
         "PIG_GRAZING_RIGHT_B"
       ],
       "duration": 600
-    },
-    {
-      "frames": [
-        "CHICKEN_PECKING_LEFT_A",
-        "CHICKEN_PECKING_LEFT_B"
-      ],
-      "duration": 600
-    },
-    {
-      "frames": [
-        "CHICKEN_PECKING_RIGHT_A",
-        "CHICKEN_PECKING_RIGHT_B"
-      ],
-      "duration": 600
     }
   ]
 }

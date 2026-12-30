@@ -64,6 +64,8 @@ assets/*
 !assets/lpc-revised-everyday/
 # Market stalls put together from CC BY-SA and OGA-BY art (its own README).
 !assets/lpc-market-stalls/
+# Fruit trees, vegetables, chickens and a boat cut from CC BY-SA and CC BY packs (its own README).
+!assets/lpc-everyday-garden/
 
 # OS / editor noise
 .DS_Store

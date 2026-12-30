@@ -94,6 +94,8 @@ export const MARKUP_SOURCE_FOLDERS = [
   "lpc-revised-everyday",
   // Market stalls put together from other packs' pieces (markup/authored-prop-regions.json).
   "lpc-market-stalls",
+  // A garden, an orchard and a boat, out of other packs (markup/authored-prop-regions.json).
+  "lpc-everyday-garden",
   // Interactive candidate review and mask-preserving runtime promotion sources.
   "home-objects",
   "lpc-city-inside",
