@@ -59,7 +59,12 @@ function start(): void {
 
   async function draw(isNew = true): Promise<void> {
     const turn = ++drawn;
-    const { title, nodes: parts } = await stack.at(-1)!();
+    const view = stack.at(-1)!();
+    if (view instanceof Promise) {
+      byId("back").hidden = stack.length < 2;
+      byId("paper-page").replaceChildren(dim("Opening..."));
+    }
+    const { title, nodes: parts } = await view;
     if (turn !== drawn) return;
     const nodes = [...parts];
     byId("title").textContent = title;
