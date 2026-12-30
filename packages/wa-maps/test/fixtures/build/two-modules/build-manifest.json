@@ -2,16 +2,16 @@
   "schemaVersion": "build-manifest@1",
   "fixtureProfile": "hermetic-substitute",
   "publishable": false,
-  "contentHash": "74860618efdfc20e1aa8ad7b0a28f5731abe964462c622035fe36bfe5144694f",
+  "contentHash": "a68b071d2056ba3214a1e810988718ca100bced70f30e099e78d620648e6b8a1",
   "inputSnapshotHash": "fbc1cb49f18eb5d07e5f2a61764294bb6c2e37d48a4b8f492de2bb2a54bb06e2",
   "generator": {
     "schemaVersion": "compiler-fingerprint@1",
     "packageVersion": "0.0.1",
-    "gitCommitSha": "ea6a1b106368b1dd8449316123d6d5f2ada54b37",
+    "gitCommitSha": "f7c3a435fc80fb58d1c99a66f2b3d948f82e9fbb",
     "gitState": "clean",
-    "sourceTreeSha256": "549d9c80d847d56596443a78c83215b381427ca26b79e2eb686a7cafe12abe3b",
+    "sourceTreeSha256": "0fe121bc9f22ec9783915d1f5936a9b00fa61f728914b6d508d4d4fd62ed38c1",
     "dirtySourceManifestSha256": null,
-    "generatorVersion": "0.0.1+git.ea6a1b106368",
+    "generatorVersion": "0.0.1+git.f7c3a435fc80",
     "mapSchemaVersion": "map-ir@1",
     "worldSchemaVersion": "world-spec@1",
     "roomSchemaVersion": "room-spec@1",
@@ -27,13 +27,13 @@
   "buildInputs": {
     "path": "build-inputs.json",
     "role": "input-snapshot",
-    "sha256": "d2bde616280d45a9af6d00ef8acd51e471c06741bc6a3753e0cb4715c1aa913f",
+    "sha256": "5070c6a9758b99cffd0278dd76ed8028cb1477c27ebb610f5ce654d538d8bc46",
     "byteLength": 15092
   },
   "validationReport": {
     "path": "validation-report.json",
     "role": "validation-report",
-    "sha256": "9c5382b374c4a82f5f002eae11cf45dc685ada3ac7dcc4c50d5b6bc05d09062a",
+    "sha256": "755380aabf677470c7d43a3a75600be94f012e3d4346aaff1c51a975a7144da6",
     "byteLength": 445619
   },
   "compatibilityProfile": {
@@ -841,8 +841,8 @@
     {
       "path": "lobby/tilesets/props-authored-everyday-garden.png",
       "role": "tileset",
-      "sha256": "b29692cee899ec2a929365caa7cfb7d62bb97098abb55862c561c93fe9158f25",
-      "byteLength": 3543
+      "sha256": "7ff1f3e2ea42e10185d8796c0a53ba6000029a216f1df5af3fd285a1f6214b58",
+      "byteLength": 3525
     },
     {
       "path": "lobby/tilesets/props-authored-everyday-home.png",
@@ -1599,13 +1599,13 @@
     {
       "path": "artifact-digests.json",
       "role": "metadata",
-      "sha256": "f65a740c1fec9ed63b017e8a92a144372d4db125aa89faeae6d4b76c013e1b04",
+      "sha256": "0fa16805fbe025a320f2c934278e6ad68d64dd326e97c68401aa52f0bc9b19aa",
       "byteLength": 53284
     },
     {
       "path": "build-inputs.json",
       "role": "input-snapshot",
-      "sha256": "d2bde616280d45a9af6d00ef8acd51e471c06741bc6a3753e0cb4715c1aa913f",
+      "sha256": "5070c6a9758b99cffd0278dd76ed8028cb1477c27ebb610f5ce654d538d8bc46",
       "byteLength": 15092
     },
     {
@@ -1725,7 +1725,7 @@
     {
       "path": "validation-report.json",
       "role": "validation-report",
-      "sha256": "9c5382b374c4a82f5f002eae11cf45dc685ada3ac7dcc4c50d5b6bc05d09062a",
+      "sha256": "755380aabf677470c7d43a3a75600be94f012e3d4346aaff1c51a975a7144da6",
       "byteLength": 445619
     }
   ],

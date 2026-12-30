@@ -1709,22 +1709,77 @@ class PropCandidatePromotionTests(unittest.TestCase):
             self.compose({"A": [2, 6]}, ["A"])
 
 
-class DrawnSheetsTests(unittest.TestCase):
-    """The sheets whose every picture is in the repository, so that they can be made anywhere."""
+def pictures(source: dict[str, object]) -> set[Path]:
+    if "path" in source:
+        return {promotion.REPO / source["path"]}
+    return {promotion.REPO / prefab["sourceImage"] for prefab in source["prefabs"].values()}
 
-    KEYS = (
-        "authored-drawn-home",
-        "authored-drawn-home-worn",
-        "authored-drawn-rooms",
-        "authored-drawn-ruins",
-        "authored-drawn-shelter",
-    )
 
-    def test_they_are_what_was_approved_and_what_the_catalog_says(self) -> None:
-        config = authored_decisions.load_json(authored_decisions.CONFIG)
-        config["sources"] = [entry for entry in config["sources"] if entry["key"] in self.KEYS]
-        self.assertEqual(len(config["sources"]), len(self.KEYS))
-        bundles = authored_decisions.discover_bundles(config)
+class CatalogTests(unittest.TestCase):
+    """The committed catalog says what the files in markup say. Where they differ, a release from the
+    full art stops."""
+
+    def setUp(self) -> None:
+        self.config = authored_decisions.load_json(authored_decisions.CONFIG)
+        self.catalog = promotion.DEFAULT_OUTPUT_TS.read_text(encoding="utf-8")
+        self.promoted = promotion.promoted_records(
+            {
+                **review.load_review_decisions(promotion.DEFAULT_DECISIONS),
+                **review.load_review_decisions(promotion.DEFAULT_AUTHORED_DECISIONS),
+            }
+        )
+
+    def test_every_sheet_is_described_alike(self) -> None:
+        # The tool leaves out a source whose picture isn't here, so those come from the file.
+        configs = dict(promotion.PROMOTION_SOURCES)
+        for entry in self.config["sources"]:
+            said = entry["promotion"]
+            configs[entry["key"]] = promotion.PromotionSourceConfig(
+                key=entry["key"],
+                pack_name=said["packName"],
+                retone=said["retone"],
+                copyright=said["copyright"],
+            )
+        for source in {str(record["source"]) for record in self.promoted.values()}:
+            config = configs[source]
+            key = config.atlas_key or config.key
+            head = (
+                f'  "{key}": {{\n'
+                f'    image: "lpc-composed/prefabs-reviewed-{key}.png",\n'
+                f"    packName: {json.dumps(config.pack_name)},\n"
+                f"    retone: {json.dumps(config.retone)},\n"
+                f"    copyright: {json.dumps(config.copyright)},\n"
+            )
+            self.assertTrue(head in self.catalog, f"{key} is described otherwise in the catalog")
+
+    def test_every_prop_is_described_alike(self) -> None:
+        for candidate, record in self.promoted.items():
+            said = (
+                f"        class: {json.dumps(record['prefabClass'])},\n"
+                f"        semanticRoles: {json.dumps(record['semanticRoles'])},\n"
+                f"        zoneTags: {json.dumps(record['zoneTags'])},\n"
+                f"        terrainTags: {json.dumps(record['terrainTags'])},\n"
+                f"        placementAnchors: {json.dumps(record['placementAnchors'])},\n"
+                "        source: {\n"
+                f"          candidateId: {json.dumps(candidate)},\n"
+                f"          sourceSha256: {json.dumps(record['sourceSha256'])},\n"
+                f"          candidateSha256: {json.dumps(record['candidateSha256'])},\n"
+            )
+            name = f"      {json.dumps(record['semanticName'])}: {{\n"
+            entry = self.catalog.partition(name)[2].partition("\n      },\n")[0]
+            self.assertTrue(said in entry, f"{record['semanticName']} is otherwise in the catalog")
+        self.assertEqual(self.catalog.count("          candidateId: "), len(self.promoted))
+
+    def test_sheets_that_can_be_made_here_are_what_was_approved(self) -> None:
+        # Most pictures of the other sheets aren't in the repository.
+        sources = [
+            source
+            for source in self.config["sources"]
+            if all(path.is_file() for path in pictures(source))
+        ]
+        keys = {source["key"] for source in sources}
+        self.assertLessEqual({"authored-drawn-home", "authored-everyday-garden"}, keys)
+        bundles = authored_decisions.discover_bundles({**self.config, "sources": sources})
         approvals = authored_decisions.load_approval_authority()
         authored_decisions.verify_approval_authority(
             bundles, {name: approvals[name] for name in bundles if name in approvals}
@@ -1735,12 +1790,12 @@ class DrawnSheetsTests(unittest.TestCase):
             list(review.SOURCES.values()),
             promotion.PROMOTION_SOURCES,
             retries_path=None,
-            decisions={key: value for key, value in ledger.items() if value["source"] in self.KEYS},
+            decisions={key: value for key, value in ledger.items() if value["source"] in keys},
         )
+        self.assertEqual(set(sheets), keys)
         made = promotion.render_typescript(sheets).split("PromotedPrefabSheet> = {\n")[1]
-        catalog = promotion.DEFAULT_OUTPUT_TS.read_text(encoding="utf-8")
         for sheet in made.removesuffix("};\n").split("\n  },\n")[:-1]:
-            self.assertTrue(f"{sheet}\n  }},\n" in catalog, sheet.split("\n")[0])
+            self.assertTrue(f"{sheet}\n  }},\n" in self.catalog, sheet.split("\n")[0])
 
 
 class PropSemanticSeedTests(unittest.TestCase):
