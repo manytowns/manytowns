@@ -8,7 +8,7 @@ What changed for people who play or run a game, newest first.
 
 - **Things hang on walls and stand on flat roofs in the map maker.** Put a sign on a wall or a tank on a roof, and it
   goes where the building goes, up and down with it too. A wide one moves a tile aside to fit. Anything but trees, cars
-  and whole house fronts can stand on a flat roof. On a wall or a roof, nothing is in people's way.
+  and whole house fronts can stand on a flat roof. Up there nothing is in people's way, except on a roof they walk on.
 - **29 new things for walls and roofs**: awnings, sign boards to leave blank, downpipes, wall ladders, vents, a satellite
   dish, solar panels, a billboard, a steel tank and more. Many of them can be dragged to size. The ladders are for show.
 - **Balconies and fire escapes on flat blocks**, with walls 8 tiles high or more. On a part that stands on another's roof,
@@ -159,6 +159,9 @@ What changed for people who play or run a game, newest first.
 - **Keep your own buildings.** "Save as a shape" on a building keeps it for every map of the town, with what hangs on its
   walls and stands on its roof. The database gets one new table by itself (migration 0011, `building_shapes`); a game that
   keeps its own list of migrations adds it.
+- **Sloped roofs that turn corners.** "Roof shape" makes the roof of a block slope, with gables or on every side, in ten
+  shingles. Set parts of one height against each other for an L, a T, a U or a house round a yard, and the roof joins by
+  itself. A higher part rises out of it as a tower.
 - **Damaged and collapsed buildings.** In the map maker a flat block can have a corner or the middle of its front fallen
   down, with rubble and dark rooms behind it, and holes in its roof and cracks in its walls. It works with every brick, on
   floors on top, and with your own walls once you run `dropped-art` again. That also gives round and angled corners of your
