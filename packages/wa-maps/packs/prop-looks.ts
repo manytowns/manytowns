@@ -7,7 +7,8 @@
 /**
  * What people call a thing, its looks, and the props that are drawn for each. The plain look is "".
  * A prop faces toward you unless a facing stands before it: "left:SIGN_B". CHAIR_{N,E,S,W} is
- * CHAIR_N, which has its back to you, CHAIR_E, which faces right, and so on.
+ * CHAIR_N, which has its back to you, CHAIR_E, which faces right, and so on. What faces nowhere, such
+ * as a fence, lies across, or up and down: "turned:FENCE_E".
  */
 export const PROP_LOOKS: Readonly<Record<string, Readonly<Record<string, string>>>> = {
   "Alchemy table": {
@@ -106,13 +107,13 @@ export const PROP_LOOKS: Readonly<Record<string, Readonly<Record<string, string>
     "Budding, wide": "TREE_BARE_BUDDING_WIDE",
     Crooked: "TREE_BARE_CROOKED",
     Flared: "TREE_BARE_FLARED",
-    "Pale": "TREE_BARE_GHOST",
+    Pale: "TREE_BARE_GHOST",
     "Gnarled 1": "TREE_BARE_GNARL_A",
     "Gnarled 2": "TREE_BARE_GNARL_B",
     "Gnarled, wide foot": "TREE_AUT_GNARLED",
     Poplar: "TREE_BARE_POPLAR",
     "Rust red": "TREE_BARE_RUST",
-    "Scraggly": "TREE_BARE_SCRAG",
+    Scraggly: "TREE_BARE_SCRAG",
     Spreading: "TREE_BARE_TWIN_B",
     Stout: "TREE_BARE_STOUT",
     Tall: "TREE_FIR_TALL",
@@ -151,7 +152,7 @@ export const PROP_LOOKS: Readonly<Record<string, Readonly<Record<string, string>
   },
   Bathtub: {
     "": "BATHTUB_{N,E,S,W}",
-    "Filthy": "BATHTUB_FOUL_{N,E,S,W}",
+    Filthy: "BATHTUB_FOUL_{N,E,S,W}",
     Patched: "BATHTUB_PATCHED_{N,E,S,W}",
     Ruined: "BATHTUB_RUINED_{N,E,S,W}",
   },
@@ -985,7 +986,8 @@ export const PROP_LOOKS: Readonly<Record<string, Readonly<Record<string, string>
     Blue: "BED_IRON_BLUE_{N,E,S,W}",
     Cream: "BED_IRON_CREAM_{N,E,S,W}",
     "Dark red": "BED_SINGLE_BROWN_VERTICAL left:BED_SINGLE_BROWN_HORIZONTAL",
-    "Dark red, patched": "BED_SINGLE_BROWN_VERTICAL_PATCHED left:BED_SINGLE_BROWN_HORIZONTAL_PATCHED",
+    "Dark red, patched":
+      "BED_SINGLE_BROWN_VERTICAL_PATCHED left:BED_SINGLE_BROWN_HORIZONTAL_PATCHED",
     "Dark red, ruined": "BED_SINGLE_BROWN_VERTICAL_RUINED left:BED_SINGLE_BROWN_HORIZONTAL_RUINED",
     Green: "BED_IRON_GREEN_{N,E,S,W}",
     "Rust red": "BED_IRON_RUST_{N,E,S,W}",
@@ -1255,10 +1257,10 @@ export const PROP_LOOKS: Readonly<Record<string, Readonly<Record<string, string>
     "": "PLACE_SETTING_{N,S}",
   },
   "Plank bridge": {
-    "1": "PLANK_BRIDGE_A",
-    "2": "PLANK_BRIDGE_B",
-    Broken: "PLANK_BRIDGE_C turned:PLANK_BRIDGE_E",
-    Long: "turned:PLANK_BRIDGE_LONG",
+    "1": "turned:PLANK_BRIDGE_A",
+    "2": "turned:PLANK_BRIDGE_B",
+    Broken: "PLANK_BRIDGE_E turned:PLANK_BRIDGE_C",
+    Long: "PLANK_BRIDGE_LONG",
   },
   "Plank chair": {
     "": "PLANK_CHAIR_{N,E,S,W}",
@@ -1409,7 +1411,7 @@ export const PROP_LOOKS: Readonly<Record<string, Readonly<Record<string, string>
     Cream: "ROOFTOP_CHIMNEY_CREAM",
     Dark: "ROOFTOP_CHIMNEY_DARK",
     Red: "ROOFTOP_CHIMNEY_RED",
-    "Sooty": "ROOFTOP_CHIMNEY_SOOT",
+    Sooty: "ROOFTOP_CHIMNEY_SOOT",
   },
   "Rough boulder": {
     "Small, brown": "ROCK_R13C20",
@@ -1661,7 +1663,7 @@ export const PROP_LOOKS: Readonly<Record<string, Readonly<Record<string, string>
     Pointed: "POINTED_BRASS_STREET_LANTERN",
   },
   Stretcher: {
-    "": "STRETCHER_EW turned:STRETCHER_NS",
+    "": "back:STRETCHER_NS left:STRETCHER_EW",
   },
   Suitcase: {
     Brown: "CHEST_DARKOAK_R",

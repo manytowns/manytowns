@@ -34,7 +34,8 @@ export interface PropGroup {
 }
 
 /** Tells one thing from all others. */
-export const thingKey = ({ name, engine }: PropGroup): string => (engine ? `engine: ${name}` : name);
+export const thingKey = ({ name, engine }: PropGroup): string =>
+  engine ? `engine: ${name}` : name;
 
 const isWords = (value: unknown): boolean => typeof value === "string" && value.trim() !== "";
 
@@ -101,6 +102,39 @@ export function facingLike({ props }: Look, facing: Facing | undefined): string 
   return (props.find((one) => one.facing === facing) ?? props[0]!).prop;
 }
 
+const LIES: readonly Facing[] = ["front", "turned"];
+
+/** True for a table or a fence: it lies across, or turned up and down, and faces neither way. */
+export const liesOnly = (looks: readonly Look[]): boolean => {
+  const all = looks.flatMap(({ props }) => props.map(({ facing }) => facing));
+  return all.includes("turned") && all.every((facing) => LIES.includes(facing));
+};
+
+/** What people read for a facing of a look, and the arrows for it: both ends of what only lies. */
+export function wayOf(
+  facing: Facing,
+  props: Look["props"],
+  lies: boolean,
+): { name: string; lies: boolean; arrows: Facing[] } {
+  const has = (one: Facing) => props.some((other) => other.facing === one);
+  if (lies || (facing === "turned" && !has("front") && !has("back"))) {
+    return facing === "turned"
+      ? { name: "Up and down", lies: true, arrows: ["back", "front"] }
+      : { name: "Across", lies: true, arrows: ["left", "right"] };
+  }
+  if (facing === "turned") {
+    // Its side looks the same from the left and the right, so it is used for both.
+    const arrows = (["left", "right"] as const).filter((way) => !has(way));
+    const name = arrows.length > 1 ? "Left or right" : FACINGS[arrows[0] ?? facing];
+    return { name, lies: false, arrows };
+  }
+  if (facing === "angle") {
+    const arrows = (["front-left", "front-right"] as const).filter((way) => !has(way));
+    return { name: FACINGS[facing], lies: false, arrows };
+  }
+  return { name: FACINGS[facing], lies: false, arrows: facing === "upright" ? [] : [facing] };
+}
+
 /** What a list shows: each prop alone, but one for a whole group and none that looks like another. */
 export function oneOfEach(props: readonly string[], groupOf: GroupOf): string[] {
   const shown = new Set<string>();
@@ -160,9 +194,7 @@ export function shelvesByKind(
         const parts = [...headings]
           .map(([heading, pieces]) => ({
             name: heading,
-            pieces: pieces.sort((a, b) =>
-              inOrder(groupOf(a)!, groupOf(b)!),
-            ),
+            pieces: pieces.sort((a, b) => inOrder(groupOf(a)!, groupOf(b)!)),
           }))
           .sort((a, b) => byName.compare(a.name, b.name));
         return { name, pieces: parts.flatMap(({ pieces }) => pieces), parts };

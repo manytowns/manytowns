@@ -237,10 +237,6 @@ a.ms-button {
   border-color: var(--accent);
   box-shadow: inset 0 0 0 1px var(--accent);
 }
-.ms-turns {
-  display: grid;
-  gap: 6px;
-}
 .ms-facings {
   display: grid;
   grid-template-columns: repeat(3, 36px);
@@ -260,6 +256,13 @@ a.ms-button {
 .ms-facings button[aria-pressed="true"] {
   border-color: var(--accent);
   box-shadow: inset 0 0 0 1px var(--accent);
+}
+.ms-facings button:disabled {
+  background: none;
+  cursor: default;
+}
+.ms-facings button:disabled svg {
+  opacity: 0.25;
 }
 .ms-facings svg {
   width: 20px;

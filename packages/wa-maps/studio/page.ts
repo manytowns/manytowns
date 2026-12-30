@@ -145,6 +145,8 @@ import {
   type Facing,
   FACINGS,
   facingLike,
+  liesOnly,
+  wayOf,
   type Look,
   looksOf,
   looksTogether,
@@ -3240,51 +3242,49 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
   const lookName = ({ name }: Look): string =>
     /^\d+$/u.test(name) ? `Number ${name}` : name || "Plain";
 
-  /** The ways a look faces, as arrows where they lie. A way that is no direction stays a word. */
+  /** All the ways round, gray where the look isn't drawn. One that lies across lights two of them. */
   function facings(
     { props }: Look,
+    lies: boolean,
     prefab: string,
     change: (prefab: string) => void,
   ): HTMLElement[] {
-    const rows = AROUND.map((row, y) =>
-      row.flatMap((facing, x) => {
-        const one = facing && props.find((other) => other.facing === facing);
-        return one ? [{ ...one, x, y }] : [];
-      }),
-    ).filter((row) => row.length);
-    const arrows = rows.flat();
-    const hasArrows = arrows.length > 1;
-    const words = hasArrows
-      ? props.filter((one) => !arrows.some((a) => a.prop === one.prop))
-      : props;
-    const grid = h("div", { className: "ms-facings" });
-    rows.forEach((row, at) => {
-      for (const { prop, facing, x, y } of row) {
+    const now = props.find(({ prop }) => prop === prefab)!;
+    const ways = props.map((one) => ({ ...one, ...wayOf(one.facing, props, lies) }));
+    const grid = h("div", { className: "ms-facings", role: "group" });
+    grid.setAttribute("aria-label", "Facing");
+    AROUND.forEach((row, y) => {
+      row.forEach((facing, x) => {
+        if (!facing) return;
+        const one = ways.find(({ arrows }) => arrows.includes(facing));
+        const name = one ? one.name : `${FACINGS[facing]}: not drawn`;
         const arrow = icon(ARROW_UP);
         arrow.style.transform = `rotate(${turnOf(x - 1, y - 1)}deg)`;
-        const name = FACINGS[facing];
-        const el = h("button", { type: "button", title: name }, arrow);
-        el.style.gridArea = `${at + 1} / ${x + 1}`;
+        const el = h("button", { type: "button", title: name, disabled: !one }, arrow);
+        el.style.gridArea = `${y + 1} / ${x + 1}`;
         el.setAttribute("aria-label", name);
-        el.setAttribute("aria-pressed", String(prop === prefab));
-        el.addEventListener("click", () => change(prop));
+        if (one) {
+          el.setAttribute("aria-pressed", String(one.prop === prefab));
+          el.addEventListener("click", () => change(one.prop));
+        }
         grid.append(el);
-      }
+      });
     });
-    const all = h(
-      "div",
-      { className: "ms-turns", role: "group" },
-      hasArrows && grid,
-      words.length > 0 &&
-        choices(
-          words.map((one) => ({ value: one.prop, name: FACINGS[one.facing] })),
-          prefab,
-          change,
-        ),
-    );
-    all.setAttribute("aria-label", "Facing");
-    const now = props.find(({ prop }) => prop === prefab)!;
-    return [h("p", { className: "ms-facts" }, `Facing: ${FACINGS[now.facing]}`), all];
+    const words = ways.filter(({ arrows }) => !arrows.length);
+    const said = ways.find(({ prop }) => prop === now.prop)!;
+    return [
+      h("p", { className: "ms-facts" }, `${said.lies ? "Lies" : "Facing"}: ${said.name}`),
+      grid,
+      ...(words.length
+        ? [
+            choices(
+              words.map(({ prop, name }) => ({ value: prop, name })),
+              prefab,
+              change,
+            ),
+          ]
+        : []),
+    ];
   }
 
   /** The other looks of a thing, and the ways this look faces. */
@@ -3317,7 +3317,9 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
       ...(looks.length > 1
         ? [h("p", { className: "ms-facts" }, `Look: ${lookName(now)}`), list]
         : []),
-      ...(now.props.length > 1 ? facings(now, prefab, change) : []),
+      ...(looks.some(({ props }) => props.length > 1)
+        ? facings(now, liesOnly(looks), prefab, change)
+        : []),
     ];
   }
 

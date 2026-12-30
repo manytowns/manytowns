@@ -2,11 +2,14 @@ import { describe, expect, it } from "vitest";
 import {
   facingLike,
   groupFault,
+  liesOnly,
   looksOf,
   looksTogether,
   oneOfEach,
+  type Facing,
   type PropGroup,
   shelvesByKind,
+  wayOf,
 } from "../src/prop-groups.ts";
 
 const SACK = { name: "Sack", kind: "Storage/Sack" };
@@ -54,6 +57,27 @@ describe("things in several looks", () => {
     expect(facingLike(torn!, "left")).toBe("SACK_TORN_LEFT");
     expect(facingLike(torn!, "back")).toBe("SACK_TORN");
     expect(facingLike(plain!, "left")).toBe("SACK");
+  });
+
+  it("lights both ends of what lies, and one arrow for what faces somewhere", () => {
+    const look = (...facings: Facing[]) => ({
+      name: "",
+      props: facings.map((facing) => ({ prop: facing.toUpperCase(), facing })),
+    });
+    const arrows = (facing: Facing, ...facings: Facing[]) => {
+      const one = look(...facings);
+      return wayOf(facing, one.props, liesOnly([one])).arrows;
+    };
+    expect(arrows("front", "front", "turned")).toEqual(["left", "right"]);
+    expect(arrows("turned", "front", "turned")).toEqual(["back", "front"]);
+    expect(arrows("turned", "turned")).toEqual(["back", "front"]);
+    expect(arrows("front", "front", "back")).toEqual(["front"]);
+    expect(arrows("turned", "front", "back", "turned")).toEqual(["left", "right"]);
+    expect(arrows("turned", "front", "left", "turned")).toEqual(["right"]);
+    expect(arrows("angle", "front", "angle")).toEqual(["front-left", "front-right"]);
+    expect(arrows("upright", "front", "upright")).toEqual([]);
+    expect(liesOnly([look("front"), look("turned")])).toBe(true);
+    expect(liesOnly([look("front"), look("back")])).toBe(false);
   });
 
   it("lists a thing once, and nothing that looks like another", () => {

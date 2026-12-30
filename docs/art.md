@@ -483,6 +483,10 @@ facing. A sack that is on the map already can change both. In a sheet file these
 | `like`   | The `id` of a thing that looks the same. The list leaves this one out, and maps that have it keep it.                     |
 | `mirror` | `true` makes the other side too, for a thing that faces to one. Not for one with letters on it.                           |
 
+The map maker shows the facings as arrows, gray where there is no picture. Say `turned` for the side view of a thing that
+looks the same from the left and the right. A desk with a front and a back then lights both of those arrows. A fence or a
+trough has only the plain one and `turned`: it lies across, or up and down.
+
 For [props of a game's own](#props-of-a-games-own) the first five go in `group`, with `name` for what it is called.
 
 The engine's own props are grouped too, in `packages/wa-maps/packs/prop-looks.ts`. A sack of yours is not mixed with the
