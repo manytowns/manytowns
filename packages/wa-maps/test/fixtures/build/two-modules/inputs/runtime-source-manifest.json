@@ -29,15 +29,15 @@
         "geometry": {
           "tileSize": 32,
           "columns": 24,
-          "rows": 31,
+          "rows": 34,
           "margin": 0,
           "spacing": 0,
           "width": 768,
-          "height": 992
+          "height": 1088
         }
       },
-      "sha256": "7d79eb4abfa6874442e5f8af8d60aa8ab428c2f0ada618da40f57090b1af2cca",
-      "byteLength": 14508
+      "sha256": "a3470e0aba72d0985e19e35f0a3eb2d0a261663c5eb77f727f5d9634b3ae3ac6",
+      "byteLength": 15909
     },
     {
       "packName": "city-corners-cream",
@@ -48,15 +48,15 @@
         "geometry": {
           "tileSize": 32,
           "columns": 24,
-          "rows": 31,
+          "rows": 34,
           "margin": 0,
           "spacing": 0,
           "width": 768,
-          "height": 992
+          "height": 1088
         }
       },
-      "sha256": "19c39797fb98dfd91a818b07440c62c586bf6ccedcbe5f7dfd99e942ca710e88",
-      "byteLength": 14529
+      "sha256": "c6789317d8ad4e249e435a0d48b9b2f6a3aaf6aecce7e3082aee8dbd8ee6ca42",
+      "byteLength": 15933
     },
     {
       "packName": "city-corners-maroon",
@@ -67,15 +67,15 @@
         "geometry": {
           "tileSize": 32,
           "columns": 24,
-          "rows": 31,
+          "rows": 34,
           "margin": 0,
           "spacing": 0,
           "width": 768,
-          "height": 992
+          "height": 1088
         }
       },
-      "sha256": "28fece28b7ea71a2dd287bb78162172b8d8947fcf7efb210962ab79a655b87bd",
-      "byteLength": 14535
+      "sha256": "21417e950e6790bf2bb37747509edc2d6ed16127f63d024f9a3f3af9606b8466",
+      "byteLength": 15911
     },
     {
       "packName": "city-corners-orange",
@@ -86,15 +86,15 @@
         "geometry": {
           "tileSize": 32,
           "columns": 24,
-          "rows": 31,
+          "rows": 34,
           "margin": 0,
           "spacing": 0,
           "width": 768,
-          "height": 992
+          "height": 1088
         }
       },
-      "sha256": "fd50cdfbc73ab0dff5936b3795d62a95a5a7cbeb7375e2d98151ac64477e2fed",
-      "byteLength": 14524
+      "sha256": "e29ffa6e921fa5fd0955c7b0974a5b199a2fab25cf5d91e581b2a9ec10fad3c1",
+      "byteLength": 15930
     },
     {
       "packName": "city-corners-pale-mortar",
@@ -105,15 +105,15 @@
         "geometry": {
           "tileSize": 32,
           "columns": 24,
-          "rows": 31,
+          "rows": 34,
           "margin": 0,
           "spacing": 0,
           "width": 768,
-          "height": 992
+          "height": 1088
         }
       },
-      "sha256": "4c7b793052d08ef3576a04bed6026c5216abf0c32fe7f661be34ecbfd3c24c4e",
-      "byteLength": 14498
+      "sha256": "4d213f9af011db41600cb2fd1a4225f90574f3a1dee2fa9c6c7f8937b3eb914f",
+      "byteLength": 15939
     },
     {
       "packName": "city-corners-red",
@@ -124,15 +124,15 @@
         "geometry": {
           "tileSize": 32,
           "columns": 24,
-          "rows": 31,
+          "rows": 34,
           "margin": 0,
           "spacing": 0,
           "width": 768,
-          "height": 992
+          "height": 1088
         }
       },
-      "sha256": "3555718af31185cefed8d92109821dac8272aa8d76cd619aac12517e106f0153",
-      "byteLength": 14543
+      "sha256": "56bcf49013ac92adb59f3a44a82a4c7a4c9386bfeb8db1c6fb137536e4263161",
+      "byteLength": 15932
     },
     {
       "packName": "city-corners-rose",
@@ -143,15 +143,15 @@
         "geometry": {
           "tileSize": 32,
           "columns": 24,
-          "rows": 31,
+          "rows": 34,
           "margin": 0,
           "spacing": 0,
           "width": 768,
-          "height": 992
+          "height": 1088
         }
       },
-      "sha256": "152eb64fa2260c86bdc3e86de3ef5daf42c97570f3241024d72b050f155a082d",
-      "byteLength": 14530
+      "sha256": "8d6dbaddcfede5d72b0893854a15d6563ab8f76890353d768f08bcd14d63d109",
+      "byteLength": 15922
     },
     {
       "packName": "city-corners-slate",
@@ -162,15 +162,15 @@
         "geometry": {
           "tileSize": 32,
           "columns": 24,
-          "rows": 31,
+          "rows": 34,
           "margin": 0,
           "spacing": 0,
           "width": 768,
-          "height": 992
+          "height": 1088
         }
       },
-      "sha256": "776acca2caa8917eacd8ae05b6303798da67bb06865f6cbafab8682e075e657a",
-      "byteLength": 14533
+      "sha256": "25c3118956f338257be91efd077b459c0a5e8900435d5ae530cce3a630c70e5f",
+      "byteLength": 15948
     },
     {
       "packName": "city-corners-soot",
@@ -181,15 +181,15 @@
         "geometry": {
           "tileSize": 32,
           "columns": 24,
-          "rows": 31,
+          "rows": 34,
           "margin": 0,
           "spacing": 0,
           "width": 768,
-          "height": 992
+          "height": 1088
         }
       },
-      "sha256": "95221c67d9759078c2aaf6116fcab67590fd5c9c8eb2e4e6118fdaff86495f16",
-      "byteLength": 14518
+      "sha256": "370826d1931b200af330d484b74b37604680bc55a2a63c7b61457cd44f9303c6",
+      "byteLength": 15938
     },
     {
       "packName": "city-corners-tan",
@@ -200,15 +200,15 @@
         "geometry": {
           "tileSize": 32,
           "columns": 24,
-          "rows": 31,
+          "rows": 34,
           "margin": 0,
           "spacing": 0,
           "width": 768,
-          "height": 992
+          "height": 1088
         }
       },
-      "sha256": "533c1f338adb4c6e82a3a1ba4afd5692fa6d4266be72192c928120a00d9e3b5d",
-      "byteLength": 14540
+      "sha256": "f3446623e6306c6296a041a3f7ae2137cc49927447fb69977681292101aeb3f4",
+      "byteLength": 15917
     },
     {
       "packName": "city-fronts",
@@ -950,6 +950,25 @@
       },
       "sha256": "3a1e16dcdf031601dbb273f6d08d4a7a5092cb4ef358ac403b946fa7ea60215a",
       "byteLength": 746
+    },
+    {
+      "packName": "props-authored-everyday-garden",
+      "productionSourcePath": "assets/lpc-composed/prefabs-reviewed-authored-everyday-garden.png",
+      "fixtureSubstitute": {
+        "kind": "project-owned-deterministic-synthetic-png",
+        "generatorId": "two-module-project-owned-sparse-atlas-v1",
+        "geometry": {
+          "tileSize": 32,
+          "columns": 16,
+          "rows": 7,
+          "margin": 0,
+          "spacing": 0,
+          "width": 512,
+          "height": 224
+        }
+      },
+      "sha256": "7e2775b02fdd0180ff0388747f79945e1196a529f52b6c1f49e76c7b38502361",
+      "byteLength": 2290
     },
     {
       "packName": "props-authored-everyday-home",
@@ -2242,196 +2261,6 @@
       },
       "sha256": "a28bdb655dfaa8d600e28fe6e4ba38459d765294671c44e6c2345cbc7a8f4755",
       "byteLength": 3831
-    },
-    {
-      "packName": "sloped-brown-shingle",
-      "productionSourcePath": "assets/lpc-sloped-roofs/sloped-brown-shingle.png",
-      "fixtureSubstitute": {
-        "kind": "project-owned-deterministic-synthetic-png",
-        "generatorId": "two-module-project-owned-sparse-atlas-v1",
-        "geometry": {
-          "tileSize": 32,
-          "columns": 24,
-          "rows": 21,
-          "margin": 0,
-          "spacing": 0,
-          "width": 768,
-          "height": 672
-        }
-      },
-      "sha256": "d8179b3dce6be924dc55ea9d37ca4f234ad27c47d08f8c94b93b361560484afd",
-      "byteLength": 9837
-    },
-    {
-      "packName": "sloped-cobalt",
-      "productionSourcePath": "assets/lpc-sloped-roofs/sloped-cobalt.png",
-      "fixtureSubstitute": {
-        "kind": "project-owned-deterministic-synthetic-png",
-        "generatorId": "two-module-project-owned-sparse-atlas-v1",
-        "geometry": {
-          "tileSize": 32,
-          "columns": 24,
-          "rows": 21,
-          "margin": 0,
-          "spacing": 0,
-          "width": 768,
-          "height": 672
-        }
-      },
-      "sha256": "b3e1c115277b3fb1497559a5378ec1694791c6b39ed1150045bd98deab8df340",
-      "byteLength": 9848
-    },
-    {
-      "packName": "sloped-dark-green",
-      "productionSourcePath": "assets/lpc-sloped-roofs/sloped-dark-green.png",
-      "fixtureSubstitute": {
-        "kind": "project-owned-deterministic-synthetic-png",
-        "generatorId": "two-module-project-owned-sparse-atlas-v1",
-        "geometry": {
-          "tileSize": 32,
-          "columns": 24,
-          "rows": 21,
-          "margin": 0,
-          "spacing": 0,
-          "width": 768,
-          "height": 672
-        }
-      },
-      "sha256": "95828a39772e99e6a955e3e08a108e36c05dec5b014ac7875b9891e2a09ca904",
-      "byteLength": 9837
-    },
-    {
-      "packName": "sloped-dark-slate",
-      "productionSourcePath": "assets/lpc-sloped-roofs/sloped-dark-slate.png",
-      "fixtureSubstitute": {
-        "kind": "project-owned-deterministic-synthetic-png",
-        "generatorId": "two-module-project-owned-sparse-atlas-v1",
-        "geometry": {
-          "tileSize": 32,
-          "columns": 24,
-          "rows": 21,
-          "margin": 0,
-          "spacing": 0,
-          "width": 768,
-          "height": 672
-        }
-      },
-      "sha256": "8aaa7d069598643e7ae5bd7602e99796523f6855ca6f8231bcd687ceba42b7fa",
-      "byteLength": 9839
-    },
-    {
-      "packName": "sloped-green-shingle",
-      "productionSourcePath": "assets/lpc-sloped-roofs/sloped-green-shingle.png",
-      "fixtureSubstitute": {
-        "kind": "project-owned-deterministic-synthetic-png",
-        "generatorId": "two-module-project-owned-sparse-atlas-v1",
-        "geometry": {
-          "tileSize": 32,
-          "columns": 24,
-          "rows": 21,
-          "margin": 0,
-          "spacing": 0,
-          "width": 768,
-          "height": 672
-        }
-      },
-      "sha256": "535309c2bb81962f3dc95201e2d3361c2991d1a89f5e7c9cb8f259a418dd9408",
-      "byteLength": 9844
-    },
-    {
-      "packName": "sloped-maroon",
-      "productionSourcePath": "assets/lpc-sloped-roofs/sloped-maroon.png",
-      "fixtureSubstitute": {
-        "kind": "project-owned-deterministic-synthetic-png",
-        "generatorId": "two-module-project-owned-sparse-atlas-v1",
-        "geometry": {
-          "tileSize": 32,
-          "columns": 24,
-          "rows": 21,
-          "margin": 0,
-          "spacing": 0,
-          "width": 768,
-          "height": 672
-        }
-      },
-      "sha256": "f876c6bf7cc65d508d4b2a3b3f6887b2b3a64af5edc306871af749fa4af93d5e",
-      "byteLength": 9829
-    },
-    {
-      "packName": "sloped-red-tile",
-      "productionSourcePath": "assets/lpc-sloped-roofs/sloped-red-tile.png",
-      "fixtureSubstitute": {
-        "kind": "project-owned-deterministic-synthetic-png",
-        "generatorId": "two-module-project-owned-sparse-atlas-v1",
-        "geometry": {
-          "tileSize": 32,
-          "columns": 24,
-          "rows": 21,
-          "margin": 0,
-          "spacing": 0,
-          "width": 768,
-          "height": 672
-        }
-      },
-      "sha256": "7969e6ae6251d1ffc62771f41e1ed9483ab4f77fa5f371dde901b6bd1cf1f199",
-      "byteLength": 9826
-    },
-    {
-      "packName": "sloped-slate-mauve",
-      "productionSourcePath": "assets/lpc-sloped-roofs/sloped-slate-mauve.png",
-      "fixtureSubstitute": {
-        "kind": "project-owned-deterministic-synthetic-png",
-        "generatorId": "two-module-project-owned-sparse-atlas-v1",
-        "geometry": {
-          "tileSize": 32,
-          "columns": 24,
-          "rows": 21,
-          "margin": 0,
-          "spacing": 0,
-          "width": 768,
-          "height": 672
-        }
-      },
-      "sha256": "0b63f6347eb5deaf53c2be277639f1374f77361cbefe02c80c93787fd51e095a",
-      "byteLength": 9836
-    },
-    {
-      "packName": "sloped-slate-pale",
-      "productionSourcePath": "assets/lpc-sloped-roofs/sloped-slate-pale.png",
-      "fixtureSubstitute": {
-        "kind": "project-owned-deterministic-synthetic-png",
-        "generatorId": "two-module-project-owned-sparse-atlas-v1",
-        "geometry": {
-          "tileSize": 32,
-          "columns": 24,
-          "rows": 21,
-          "margin": 0,
-          "spacing": 0,
-          "width": 768,
-          "height": 672
-        }
-      },
-      "sha256": "d2e532557587e914a508ed7c2c44adb30f53e89edeb061a829ec18372974285b",
-      "byteLength": 9820
-    },
-    {
-      "packName": "sloped-white-shake",
-      "productionSourcePath": "assets/lpc-sloped-roofs/sloped-white-shake.png",
-      "fixtureSubstitute": {
-        "kind": "project-owned-deterministic-synthetic-png",
-        "generatorId": "two-module-project-owned-sparse-atlas-v1",
-        "geometry": {
-          "tileSize": 32,
-          "columns": 24,
-          "rows": 21,
-          "margin": 0,
-          "spacing": 0,
-          "width": 768,
-          "height": 672
-        }
-      },
-      "sha256": "dd885d610726b4f75f5a1be79f9ad295391deb6cbbb63881533c2764cad4c649",
-      "byteLength": 9854
     }
   ],
   "creditSources": [
@@ -2762,6 +2591,41 @@
       },
       "sha256": "b7c88624031adf5fa50ce125e9917ff9f31fd1dad5b63b5abcac809bb997c4e8",
       "byteLength": 761
+    },
+    {
+      "folder": "lpc-everyday-garden",
+      "productionSourcePath": "assets/lpc-everyday-garden/CREDITS.txt",
+      "targetPath": "credits/lpc-everyday-garden/CREDITS.txt",
+      "fixtureSubstitute": {
+        "kind": "catalog-metadata-credit-proxy",
+        "generatorId": "two-module-catalog-credit-proxy-v1",
+        "catalogMetadata": {
+          "title": "Fruit trees, vegetables, chickens, a beehive and a boat",
+          "vendor": "project derivative of bluecarrot16's and Daniel Eddeland's sheets",
+          "originUrls": [
+            "https://opengameart.org/content/lpc-fruit-trees",
+            "https://opengameart.org/content/lpc-crops",
+            "https://opengameart.org/content/lpc-farm",
+            "https://opengameart.org/content/lpc-style-farm-animals",
+            "https://opengameart.org/content/lpc-farming-tilesets-magic-animations-and-ui-elements"
+          ],
+          "licenses": ["CC-BY-SA-4.0"],
+          "electedLicense": "CC-BY-SA-4.0",
+          "licenseEvidence": "CREDITS.txt (the credits of the five packs it is made from)",
+          "authors": [
+            "bluecarrot16",
+            "Daniel Eddeland (daneeklu)",
+            "Joshua Taylor",
+            "Richard Kettering (Jetrel)",
+            "cynicmusic",
+            "Wolthera van Hövell tot Westerflier (TheraHedwig)",
+            "Ivan Voirol"
+          ]
+        },
+        "catalogMetadataSha256": "b218312e5221ab62ec5c5ee504af2e47354f65e314b6997827c2f32af54df3b6"
+      },
+      "sha256": "835bbc90cbf862fea68a42661bd821c8e924a2dcf9d37fa5cd9a0ab3193f7faa",
+      "byteLength": 1125
     },
     {
       "folder": "lpc-floors",
@@ -3449,37 +3313,6 @@
       },
       "sha256": "cc90afabfbbae977c6e818d2f4d6b89e51a45f98bdf2f4d14f723dee23d61b5b",
       "byteLength": 746
-    },
-    {
-      "folder": "lpc-sloped-roofs",
-      "productionSourcePath": "assets/lpc-sloped-roofs/CREDITS.txt",
-      "targetPath": "credits/lpc-sloped-roofs/CREDITS.txt",
-      "fixtureSubstitute": {
-        "kind": "catalog-metadata-credit-proxy",
-        "generatorId": "two-module-catalog-credit-proxy-v1",
-        "catalogMetadata": {
-          "title": "[LPC] Roofs, joined at corners",
-          "vendor": "bluecarrot16",
-          "originUrls": ["https://opengameart.org/content/lpc-roofs"],
-          "licenses": ["CC-BY-SA-3.0"],
-          "electedLicense": "CC-BY-SA-3.0",
-          "licenseEvidence": "CREDITS.txt (the pack's own, with what was changed)",
-          "authors": [
-            "bluecarrot16",
-            "Lanea Zimmerman (Sharm)",
-            "Michele Bucelli (Buch)",
-            "Casper Nilsson",
-            "Xenodora",
-            "Keith Karnage",
-            "NaRNeRZz",
-            "Talon (Talosaurus)",
-            "William Thompson"
-          ]
-        },
-        "catalogMetadataSha256": "aafc850f04823e3364a8b0d3a0f79b8ea17a293af19ec60d62d9831e06dc8277"
-      },
-      "sha256": "21292924a83136998ad89d9cb6a76675c46653b06deb916e8d1f75e18b729f2f",
-      "byteLength": 784
     },
     {
       "folder": "lpc-streets-bc16",

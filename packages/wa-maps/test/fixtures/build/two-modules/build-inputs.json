@@ -47,8 +47,8 @@
     "assetCatalog": {
       "path": "inputs/asset-catalog.json",
       "mediaType": "application/json",
-      "sha256": "f5514ec50f4212d94318d9410ff7fc29f46c673a08ca11773d80ae63494fa578",
-      "byteLength": 49920,
+      "sha256": "2d14918529a21847ee125b5a8820e812f5e7345b1f9c6b3c10e0e4c7b369f28b",
+      "byteLength": 50316,
       "catalogId": "asset-catalog",
       "schemaVersion": "asset-catalog@1",
       "catalogVersion": "live-workspace-fixture-v1",
@@ -65,6 +65,7 @@
         "lpc-conifers",
         "lpc-containers",
         "lpc-desert-ruins",
+        "lpc-everyday-garden",
         "lpc-floors",
         "lpc-flowers-plants-fungi-wood",
         "lpc-house-interior-and-decorations",
@@ -78,7 +79,6 @@
         "lpc-rocks",
         "lpc-roofs",
         "lpc-signposts-graves",
-        "lpc-sloped-roofs",
         "lpc-streets-bc16",
         "lpc-terrains",
         "lpc-trees",
@@ -215,10 +215,10 @@
       },
       "id": "two-module-compatibility-harness-v1",
       "runtimeSourceManifest": {
-        "byteLength": 137405,
+        "byteLength": 132389,
         "mediaType": "application/json",
         "path": "inputs/runtime-source-manifest.json",
-        "sha256": "d19c82eacba6f21cd2a647217c84bf2e0a28ac23b4e937ed5e9f86ea5cb62898"
+        "sha256": "a1e3cf05aa00716b4cf570ae880e9956fa32995e5dc79db5d4cdc4be000091bc"
       },
       "runtimeToolchain": {
         "architecture": "x64",
@@ -415,11 +415,11 @@
   "compiler": {
     "schemaVersion": "compiler-fingerprint@1",
     "packageVersion": "0.0.1",
-    "gitCommitSha": "84a378f914acb3cc682aa9f6842f910c90a490ba",
+    "gitCommitSha": "1d7d1f950d7083dc962ac0e0f9dab0321feb75d9",
     "gitState": "clean",
-    "sourceTreeSha256": "07f7be2d3cf66e03623da787e4103b5e50e19de53ecbac3412f32667968c4c11",
+    "sourceTreeSha256": "18a80bbe75b3cc5527fa5db28549893c0e7bca163236e9e4425a5200372b4ccf",
     "dirtySourceManifestSha256": null,
-    "generatorVersion": "0.0.1+git.84a378f914ac",
+    "generatorVersion": "0.0.1+git.1d7d1f950d70",
     "mapSchemaVersion": "map-ir@1",
     "worldSchemaVersion": "world-spec@1",
     "roomSchemaVersion": "room-spec@1",
