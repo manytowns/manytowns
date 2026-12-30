@@ -43,6 +43,8 @@ What changed for people who play or run a game, newest first.
 - **A setting's card can have a second picture in front of the first**, see-through and in the same shape, one for
   computers and one for phones. Each stays a file of its own, so people under one license can stand in a place under
   another. Staff of the world that keeps the directory add and remove it with the card's other pictures.
+- **Long credits under a setting's card fold up.** The first line of its notice shows, and "Full credits" opens the lines
+  after it. A notice of one line shows as before.
 
 ### Changed
 
@@ -55,6 +57,7 @@ What changed for people who play or run a game, newest first.
 ### Fixed
 
 - On a slow computer or phone, somebody who pressed where to go sometimes stopped on the way.
+- On a small tablet, the words on a setting's card no longer cover the middle of its picture.
 
 ## [0.2.0] - 2026-12-30
 
