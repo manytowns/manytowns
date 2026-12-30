@@ -26,12 +26,13 @@ export function seating() {
       const inside = rooms.get(room) ?? new Map<string, Sitter>();
       for (const [id, { seated }] of inside)
         if (id !== who.id && isSameSeat(seated, seat)) return undefined;
-      const { column, row, faces } = seat;
+      const { column, row, faces, level } = seat;
       const seated = {
         column,
         row,
         faces: faces === "any" ? wayTo(who.at, seat) : faces,
         isBehind: faces === "up",
+        ...(level && { level }),
       };
       rooms.set(room, inside.set(who.id, { seated, at: who.at }));
       return seated;

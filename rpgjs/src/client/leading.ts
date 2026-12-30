@@ -1,7 +1,8 @@
 /** The way to a place somebody picked on the Travel tab: the arrow, and the line that says so. */
 import { Container, Graphics } from "pixi.js";
 import { goalIn, isThere, type Lead, mapPathOf, nextCorner, readLead } from "../world/lead";
-import type { Exit, Point } from "../world/room";
+import { heightOf, zOf } from "../world/roofs";
+import { type Box, type Exit, type Point, TILE } from "../world/room";
 import { goalSquare, NEAR_PX, wayArrow } from "./watched";
 
 const LOOK_MS = 250;
@@ -13,6 +14,10 @@ interface Ground {
   wamUrl: string;
   exits: readonly Exit[];
   grid: number[][];
+  /** Among the people, for whoever is on a roof: the ground is under it. */
+  stand(one: Container): void;
+  /** Where to go first: the ladder on the way up or down to it, or it itself. */
+  first(goal: Box & { level?: number }, at: Point): Box;
 }
 
 export function leading(game: {
@@ -60,7 +65,7 @@ export function leading(game: {
   function look(): void {
     const at = game.me();
     if (!lead || !at) return wipe();
-    const { ground, wamUrl, exits, grid } = game.here();
+    const { ground, wamUrl, exits, grid, stand, first } = game.here();
     const room = mapPathOf(wamUrl);
     if (isThere(lead, room, at)) {
       say(`You're at ${lead.called}.`, false);
@@ -72,9 +77,9 @@ export function leading(game: {
     const goal = goalIn(lead, room, exits, at);
     // Somewhere that isn't on the way: the line stays, for when they are back.
     if (!goal || game.isLed()) return wipe();
-    const next = nextCorner(grid, at, goal);
+    const next = nextCorner(grid, at, first(goal, at));
     ({ corner, isLast } = next);
-    const key = `${room} ${next.cell.join()}`;
+    const key = `${room} ${next.cell.join()} ${heightOf(at)}`;
     if (key === drawnAt && shown?.parent && !shown.destroyed) return;
     wipe();
     ({ corner, isLast } = next);
@@ -88,7 +93,9 @@ export function leading(game: {
         (px) => !isLast || px > NEAR_PX,
       ),
     );
-    ground.addChild(shown);
+    if (!heightOf(at)) return void ground.addChild(shown);
+    shown.zIndex = next.cell[1] * TILE + zOf(heightOf(at));
+    stand(shown);
   }
   setInterval(look, LOOK_MS);
 

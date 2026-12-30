@@ -32,11 +32,11 @@ export function comeBack(room: string, at: Point): boolean {
   // RPG-JS tells it again each time its own tries fail.
   return (isTrying ??= startTrying(room, at));
 }
-function startTrying(room: string, { x, y }: Point): boolean {
+function startTrying(room: string, { x, y, z }: Point): boolean {
   const before = read();
   const now = Date.now();
   const tries = before && now - before.at < SAME_TROUBLE_MS ? before.tries + 1 : 1;
-  sessionStorage.setItem(KEY, JSON.stringify({ room, x, y, at: now, tries } satisfies Lost));
+  sessionStorage.setItem(KEY, JSON.stringify({ room, x, y, z, at: now, tries } satisfies Lost));
   if (tries > MOST_TRIES) return false;
   void (async () => {
     for (let go = 0; ; go++) {
@@ -52,14 +52,14 @@ function startTrying(room: string, { x, y }: Point): boolean {
 }
 
 /** The same room once more, from the start, at the same spot. */
-export function loadAgain(room: string, { x, y }: Point): void {
-  sessionStorage.setItem(KEY, JSON.stringify({ room, x, y, at: Date.now(), tries: 0 }));
+export function loadAgain(room: string, { x, y, z }: Point): void {
+  sessionStorage.setItem(KEY, JSON.stringify({ room, x, y, z, at: Date.now(), tries: 0 }));
   location.reload();
 }
 
 /** They leave for another world, and may come back to this room in the same tab. */
-export function rememberSpot(room: string, { x, y }: Point): void {
-  const note: Lost = { room, x, y, at: Date.now(), tries: 0, isAway: true };
+export function rememberSpot(room: string, { x, y, z }: Point): void {
+  const note: Lost = { room, x, y, z, at: Date.now(), tries: 0, isAway: true };
   sessionStorage.setItem(KEY, JSON.stringify(note));
 }
 
@@ -83,5 +83,5 @@ export function placeBefore(room: string): Point | undefined {
   if (!lost || lost.room !== room || Date.now() - lost.at > (lost.isAway ? AWAY_MS : REMEMBERED_MS))
     return undefined;
   sessionStorage.setItem(KEY, JSON.stringify({ ...lost, room: "" }));
-  return { x: lost.x, y: lost.y };
+  return { x: lost.x, y: lost.y, z: lost.z ?? 0 };
 }

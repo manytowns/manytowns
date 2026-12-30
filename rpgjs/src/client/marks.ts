@@ -52,7 +52,7 @@ const COMES_IN_MS = 900;
 /** The picture for a mark, and how it lies or stands. */
 async function spriteOf(
   { look, picture, x, y, isSecret }: Mark,
-  depthAt: Drawn["depthAt"],
+  { depthAt, liftAt }: Drawn,
 ): Promise<Container> {
   const isPerson = look === "person" && picture !== undefined;
   const [, turned] = (Object.hasOwn(LOOKS, look) && LOOKS[look]) || LOOKS.paper!;
@@ -64,14 +64,15 @@ async function spriteOf(
     isPerson ? new Texture({ source: sheet.source, frame: FACING_US }) : sheet,
   );
   sprite.position.set(x, y);
+  const lift = liftAt({ x, y });
   if (isPerson) {
     sprite.anchor.set(0.5, SOLES / FACING_US.height);
-    sprite.zIndex = y;
+    sprite.zIndex = y + lift;
   } else {
     sprite.anchor.set(0.5);
     sprite.angle = turned;
     // It lies on the ground: whoever walks over it is in front of it.
-    const lies = y - sprite.height / 2;
+    const lies = y - sprite.height / 2 + lift;
     sprite.zIndex = ON_TOP.includes(look) ? Math.max(lies, depthAt({ x, y }) + 0.5) : lies;
   }
   const full = isPerson && isSecret ? SEE_THROUGH : 1;
@@ -93,7 +94,7 @@ async function spriteOf(
   };
   const both = new Container({ children: [glow, sprite] });
   both.position.set(x, y);
-  both.zIndex = y + SOLES / 2;
+  both.zIndex = y + SOLES / 2 + lift;
   return both;
 }
 
@@ -141,7 +142,7 @@ export function marksOn() {
         one.label.textContent = mark.label;
         labels.append(one.label);
       }
-      const sprite = await spriteOf(mark, drawn.depthAt);
+      const sprite = await spriteOf(mark, drawn);
       // Taken away, or they left the room, while the picture was on its way.
       if (shown.get(mark.id) !== one) return sprite.destroy();
       one.sprite = sprite;

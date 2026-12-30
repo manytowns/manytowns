@@ -14,7 +14,11 @@ export interface Spot {
 /** The tiles of the picture that are floor at one height, counted in rows over the ground. */
 export interface RoofWalk {
   height: number;
-  cells: Spot[];
+  /** One with `wall` has a wall right behind it, and not the raised edge of the roof. */
+  cells: RoofSpot[];
+}
+export interface RoofSpot extends Spot {
+  wall?: true;
 }
 
 /** A ladder up a wall. Its rows are those of the picture. */
@@ -45,19 +49,20 @@ const key = (x: number, y: number) => `${x},${y}`;
 export function roofFloors(
   blocks: readonly BuildingRecord[],
   { ground, cells }: BlockGroup = blockGroup(blocks),
-): Spot[][] {
+): RoofSpot[][] {
   // The roof at a corner that is cut off doesn't fill its tile.
   const bent = new Set(
     cells.flatMap(({ x, y, kind, bent: piece }) =>
       kind === "roof" && piece !== undefined ? [key(x, y)] : [],
     ),
   );
+  const walls = new Set(cells.flatMap(({ x, y, kind }) => (kind === "wall" ? [key(x, y)] : [])));
   return blocks.map((block, of) => {
     if (!block.terrace) return [];
     const height = blockWallRows(block);
-    return ground[of]!.map(({ x, y }) => ({ x, y: y - height })).filter(
-      ({ x, y }) => !bent.has(key(x, y)),
-    );
+    return ground[of]!.map(({ x, y }) => ({ x, y: y - height }))
+      .filter(({ x, y }) => !bent.has(key(x, y)))
+      .map((cell) => (walls.has(key(cell.x, cell.y - 1)) ? { ...cell, wall: true as const } : cell));
   });
 }
 
@@ -111,9 +116,9 @@ export const ladderRows = ({ top, foot }: RoofLadder): number[] =>
 
 /** All of these together. Floors of one height that touch are one roof. */
 export function joinWalks(walks: readonly RoofWalks[]): RoofWalks {
-  const byHeight = new Map<number, Map<string, Spot>>();
+  const byHeight = new Map<number, Map<string, RoofSpot>>();
   for (const { height, cells } of walks.flatMap(({ roofs }) => roofs)) {
-    const all = byHeight.get(height) ?? new Map<string, Spot>();
+    const all = byHeight.get(height) ?? new Map<string, RoofSpot>();
     byHeight.set(height, all);
     for (const cell of cells) all.set(key(cell.x, cell.y), cell);
   }

@@ -2,10 +2,10 @@ import { createHash } from "node:crypto";
 import {
   arrivalsAt,
   beside,
-  type Box,
   type Entity,
   gridOf,
   isAddedArt,
+  markLevels,
   type Point,
   type Prop,
   type PropChange,
@@ -17,6 +17,7 @@ import {
   type Wam,
   wallsOf,
 } from "../world/room.ts";
+import { type HighBox, roofsOf, standingAt } from "../world/roofs.ts";
 import type { SeatList } from "../../../packages/api/src/seat-list.ts";
 import { NO_SEATS, type Seat, seatsOf } from "../world/seats.ts";
 
@@ -31,7 +32,9 @@ export interface Room {
   props: Props;
   /** What stops people: the map's own walls and what stands about. */
   grid: number[][];
-  propWalls: Box[];
+  /** The same on its roofs, by how high they are. */
+  roofGrids: Record<number, number[][]>;
+  propWalls: HighBox[];
   /** Where people can sit. */
   seats: Seat[];
   shape: {
@@ -42,6 +45,11 @@ export interface Room {
     hitboxes: ReturnType<typeof wallsOf>;
   };
 }
+
+const roofGridsOf = (map: TiledMap, wam: Wam, props: Props): Room["roofGrids"] =>
+  Object.fromEntries(
+    roofsOf(map).heights.map((height) => [height, gridOf(map, wam, props, height)]),
+  );
 
 export type Read = (url: string) => Promise<string>;
 
@@ -138,12 +146,14 @@ export function openRooms(
         return known;
       }
       const props = await readProps(read, wam, artUrl, known.props);
+      markLevels(known.map, wam);
       const change = propsSince({ id, wam }, known.wam.entities);
       Object.assign(known, {
         wam,
         props,
         propsVersion,
         grid: gridOf(known.map, wam, props),
+        roofGrids: roofGridsOf(known.map, wam, props),
         propWalls: propWallsOf(known.map, wam, props),
         seats: seatsOf(known.map, wam, await readSeats()),
       });
@@ -152,6 +162,7 @@ export function openRooms(
     }
     const map = JSON.parse(drawn) as TiledMap;
     const props = await readProps(read, wam, artUrl);
+    markLevels(map, wam);
     const room: Room = {
       id,
       wamUrl,
@@ -161,6 +172,7 @@ export function openRooms(
       wam,
       props,
       grid: gridOf(map, wam, props),
+      roofGrids: roofGridsOf(map, wam, props),
       propWalls: propWallsOf(map, wam, props),
       seats: seatsOf(map, wam, await readSeats()),
       shape: {
@@ -212,6 +224,7 @@ export function openRooms(
       rooms.delete(id);
       return true;
     },
-    arrive: ({ map, wam }: Room, at: string): Point => spotIn(arrivalsAt(map, wam, at)),
+    arrive: ({ map, wam }: Room, at: string): Point =>
+      standingAt(map, spotIn(arrivalsAt(map, wam, at))),
   };
 }

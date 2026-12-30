@@ -17,7 +17,7 @@ export const ROOFS_PROPERTY = "roofs";
 type Run = [x: number, y: number, w: number];
 
 export interface WrittenRoofs {
-  roofs: { height: number; floor: Run[]; solid: Run[] }[];
+  roofs: { height: number; floor: Run[]; walls: Run[]; solid: Run[] }[];
   ladders: RoofLadder[];
   doors: RoofDoor[];
 }
@@ -47,6 +47,8 @@ export function writeRoofs(
     roofs: roofs.map(({ height, cells }) => ({
       height,
       floor: runsOf(cells),
+      // Floor right before a wall, where people get up close.
+      walls: runsOf(cells.filter(({ wall }) => wall)),
       solid: runsOf(cells.filter(({ x, y }) => taken.get(`${x},${y}`) === height)),
     })),
     ladders,
