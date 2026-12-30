@@ -17,7 +17,7 @@ permissions:
 jobs:
   ready:
     name: Tried in a full town, and nothing changed since
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 5
     outputs:
       go: ${{ steps.ask.outputs.go }}
@@ -37,7 +37,7 @@ jobs:
     name: Publish
     if: github.event_name == 'push' && needs.ready.outputs.go == 'true'
     needs: [ready, check]
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 5
     # Only this part may write, and it installs nothing.
     permissions:
