@@ -76,13 +76,14 @@ const websiteOf = (typed: string): string | null => {
   const { protocol, username, password, href } = new URL(typed);
   return protocol === "https:" && !username && !password ? href : null;
 };
-const linesOf = (said: unknown): string =>
+const linesOf = (said: unknown, longest: number): string =>
   typeof said === "string"
     ? said
         .split(/\r?\n/u)
-        .map((line) => plainWords(line, LONGEST.about))
+        .map((line) => plainWords(line, longest))
         .filter(Boolean)
         .join("\n")
+        .slice(0, longest)
     : "";
 
 const settingRow = (one: Setting): string => {
@@ -189,7 +190,7 @@ const settingForm = (typed: Typed, has: ReadonlySet<Kind>): string => {
       <label><input type="checkbox" name="isFontForMark" value="yes"${look.isFontForMark ? " checked" : ""}> Use the font only for "Coming soon"</label>
       </div></details>
       <label class="field"><span class="flabel">Notice or credits</span><textarea name="notice" rows="3" maxlength="${LONGEST.notice}">${esc(typed.notice)}</textarea>
-        <span class="dim">Small print under it, such as who made the picture. An address that starts with https:// becomes a link.</span></label>
+        <span class="dim">Small print under it, such as who made the picture. An address that starts with https:// becomes a link. When it is long, make the first line a short one: the lines after it open with "Full credits".</span></label>
       <label><input type="checkbox" name="isShown" value="yes"${typed.isShown ? " checked" : ""}> Show it to everybody</label>
       <div class="actions"><button class="btn-primary" type="submit">Save</button>${typed.changes ? `<a class="mini-link" href="${BASE}">Cancel</a>` : ""}</div></form>`;
 };
@@ -326,10 +327,10 @@ export function registerWorldListManagerRoutes(
         name: plainWords(form.get("name"), LONGEST.name),
         setting: plainWords(form.get("setting")),
         home: plainWords(form.get("home"), 300),
-        about: linesOf(form.get("about")).slice(0, LONGEST.about),
+        about: linesOf(form.get("about"), LONGEST.about),
         site: plainWords(form.get("site"), 300),
         siteWords: plainWords(form.get("siteWords"), LONGEST.siteWords),
-        notice: plainWords(form.get("notice"), LONGEST.notice),
+        notice: linesOf(form.get("notice"), LONGEST.notice),
         isShown: form.has("isShown"),
         look: {
           ...Object.fromEntries(

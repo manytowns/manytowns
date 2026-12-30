@@ -260,6 +260,7 @@ export function registerWorldListCases() {
       expect(page).toContain("Mill &lt;b&gt;");
       expect(page).toContain("<p>A quiet valley.</p><p>Of millers.</p>");
       expect(page).toContain(`(<a href="https://mill.example/art" rel="noopener">`);
+      expect(page).not.toContain("<details>");
       expect(page).toContain(`--scene:url('${banner}?v=`);
       expect(page).not.toContain("See its towns");
       const shown = await pages.inject({ url: banner });
@@ -305,6 +306,14 @@ export function registerWorldListCases() {
       const without = { "drop-front": "yes", "drop-phone": "yes", "drop-phone-front": "yes" };
       expect((await save({ ...changes, ...without })).statusCode).toBe(303);
       expect(await read()).not.toContain("front:url(");
+
+      // Many makers fold up under a short line.
+      const many = "Art by millers.\n\nWheel by Ada (https://mill.example/a).\nSails by <Bo>.";
+      expect((await save({ ...changes, notice: many })).statusCode).toBe(303);
+      const folded = await read();
+      expect(folded).toContain(`<div class="notice"><p>Art by millers.</p><details>`);
+      expect(folded).toContain(`href="https://mill.example/a"`);
+      expect(folded).toContain("<p>Sails by &lt;Bo&gt;.</p></details>");
 
       // A website is named, so that it isn't taken for a way into the game.
       const site = "https://www.mill.example/event";

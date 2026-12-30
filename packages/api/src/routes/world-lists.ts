@@ -84,6 +84,9 @@ const SETTINGS_STYLE = `<style>
   .sign.posts::before{content:"";position:absolute;z-index:-1;inset:-.75rem 2.5rem -4rem;
     background:var(--post) left/16px auto repeat-y,var(--post) right/16px auto repeat-y}
   .settings .notice{margin:.6rem 0 0;font-size:.85rem;color:var(--do-dim)}
+  .settings .notice p{margin:0;overflow-wrap:anywhere}
+  .settings .notice summary{width:fit-content;padding:.35rem 0;color:var(--do-ink);text-decoration:underline;cursor:pointer}
+  .settings .notice p+p{margin-top:.5rem}
   .fonts{margin-top:1.5rem;font-size:.85rem;color:var(--do-dim)}
   /* The panel covers the middle here, so the picture moves over: its middle shows beside the panel. */
   @container setting (min-width:640px) and (max-width:899px){
@@ -148,7 +151,17 @@ const settingCard = (setting: Setting): string => {
       }</div>`;
   return `<li><section class="setting${scene ? "" : " plain"}" style="${style}">
     ${logo ? `<h3><img src="${esc(logo)}" alt="${esc(name)}" width="352"></h3>` : `<h3 class="words">${esc(name)}</h3>`}
-    ${sign}</section>${notice ? `<p class="notice">${withLinks(notice)}</p>` : ""}</li>`;
+    ${sign}</section>${notice ? smallPrint(notice, name) : ""}</li>`;
+};
+
+/** The first line, with the rest folded under it: some art has many makers, and all have to be named. */
+const smallPrint = (notice: string, name: string): string => {
+  const [first = "", ...rest] = notice.split("\n").map((line) => `<p>${withLinks(line)}</p>`);
+  return `<div class="notice">${first}${
+    rest.length
+      ? `<details><summary aria-label="Full credits of ${esc(name)}">Full credits</summary>${rest.join("")}</details>`
+      : ""
+  }</div>`;
 };
 
 /** A credit often has to name the page the art is from. */
