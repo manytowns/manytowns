@@ -28,6 +28,7 @@ import type { PlotCards } from "../plot-cards.ts";
 import type { EventRules } from "./events.ts";
 import type { Figures } from "./figures.ts";
 import type { MapRules } from "./maps.ts";
+import type { NavigationRules } from "./navigation.ts";
 import type { PeopleRules } from "./people.ts";
 import type { RoomRules } from "./rooms.ts";
 import type { TownRules } from "./town.ts";
@@ -80,7 +81,7 @@ export interface GameScreen {
 }
 
 export interface GameParts
-  extends RoomRules, PeopleRules, TownRules, EventRules, MapRules, VisitorRules {
+  extends RoomRules, PeopleRules, TownRules, EventRules, MapRules, VisitorRules, NavigationRules {
   /** Defaults for the player's controls. The host and player may choose differently. */
   ui?: {
     interactionPrompt?: {

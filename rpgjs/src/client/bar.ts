@@ -36,6 +36,7 @@ const ITEMS: Record<string, Item> = {
   // The demo's staff desk.
   "manytowns-desk": { word: "Run the game", icon: "M6 21V4h12l-3 4 3 4H6" },
   "home-open": { word: "This place", leaves: 5 },
+  "manytowns-map": { word: "Map", icon: "M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16M15 5v16" },
   "manytowns-loot": { word: "Loot" },
   "manytowns-inventory": { word: "Inventory", leaves: 4 },
   "manytowns-game-night": { word: "Game night", leaves: 3 },

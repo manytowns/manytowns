@@ -7,13 +7,21 @@ import { PICTURE_SIDE, PICTURES_MAX, type PaperPicture } from "./rp-paper-types.
 import { el, roomTokenHeader } from "./rp-screen.ts";
 
 /** By paper and page. A page never changes under a reader: the sheet asks again when it is drawn. */
-async function load(paper: string, page: number): Promise<string | null> {
+async function load(paper: string, page: number, asData = false): Promise<string | null> {
   try {
     const answer = await fetch(`/chat/papers/page?paper=${paper}&page=${page}`, {
       credentials: "include",
       headers: await roomTokenHeader(),
     });
-    return answer.ok ? URL.createObjectURL(await answer.blob()) : null;
+    if (!answer.ok) return null;
+    const blob = await answer.blob();
+    if (!asData) return URL.createObjectURL(blob);
+    return await new Promise<string>((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(String(reader.result));
+      reader.onerror = () => reject(reader.error);
+      reader.readAsDataURL(blob);
+    });
   } catch {
     return null;
   }
@@ -171,8 +179,18 @@ async function fromPdf(file: File, room: number): Promise<string[]> {
 export function pictureField(
   had: { id: string; pictures: PaperPicture[] } | undefined,
   complain: (message: string) => void,
+  draft?: (string | number)[],
+  changed: () => void = () => {},
 ) {
-  const picked: Picked[] = (had?.pictures ?? []).map((_, page) => ({ page, url: null }));
+  const picked: Picked[] = (draft ?? (had?.pictures ?? []).map((_, page) => page)).map((page) => ({
+    page,
+    url: typeof page === "string" ? page : null,
+  }));
+  let hasChanges = draft !== undefined;
+  const change = () => {
+    hasChanges = true;
+    changed();
+  };
   let isReading = false;
   const file = el("input");
   file.type = "file";
@@ -204,11 +222,13 @@ export function pictureField(
         };
         const earlier = turn("\u2190", "Move forward", () => {
           picked.splice(at - 1, 2, one, picked[at - 1]!);
+          change();
           draw(at - 1);
         });
         earlier.disabled = at === 0;
         const remove = turn("\u00d7", "Remove", () => {
           picked.splice(at, 1);
+          change();
           draw(Math.min(at, picked.length - 1));
         });
         return el("li", "", page, row(earlier, remove));
@@ -237,6 +257,7 @@ export function pictureField(
         const isPdf = one.type === "application/pdf" || /\.pdf$/iu.test(one.name);
         const pages = isPdf ? await fromPdf(one, room) : [await fromPicture(one)];
         picked.push(...pages.map((page) => ({ page, url: page })));
+        change();
       }
     } catch (error) {
       complain(error instanceof PictureError ? error.message : "That file can't be read.");
@@ -255,12 +276,23 @@ export function pictureField(
     event.preventDefault();
     void take([...(event.dataTransfer?.files ?? [])]);
   });
-  for (const one of picked) {
-    void load(had!.id, one.page as number).then((url) => {
-      one.url = url;
-      draw();
-    });
-  }
+  // A saved draft must keep the page itself: the server's page numbers may change later.
+  const ready = Promise.all(
+    picked.map(async (one) => {
+      if (typeof one.page !== "number") return;
+      const url = had ? await load(had.id, one.page, true) : null;
+      if (!url) throw new Error("A page could not be opened.");
+      one.page = one.url = url;
+    }),
+  ).then(() => {
+    draw();
+  });
   draw();
-  return { node, sent: () => (isReading ? null : picked.map(({ page }) => page)) };
+  return {
+    node,
+    ready,
+    pages: () => picked.map(({ page }) => page),
+    // Leave untouched server pages alone; sending their snapshots would encode them again.
+    sent: () => (isReading ? null : hasChanges ? picked.map(({ page }) => page) : undefined),
+  };
 }

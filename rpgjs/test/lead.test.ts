@@ -100,3 +100,46 @@ test("a map is the same one at every address", () => {
   assert.equal(mapPathOf("/~/maps/interiors/shop.wam#from-street"), SHOP);
   assert.equal(mapPathOf("/somewhere"), "");
 });
+
+test("built maps and visitor copies keep their canonical source for the arrow", () => {
+  const town = "built/town/town.wam";
+  const room = "built/town/interiors/mill.wam";
+  for (const source of [TOWN, SHOP, town, room, "built/maps/built/maps.wam"]) {
+    for (const address of [
+      source,
+      `/~/${source}`,
+      `https://maps.example/map-storage/${source}`,
+      `https://maps.example/${source}?v=2#door`,
+      `/~/maps/visits/one/${source}#door`,
+    ]) {
+      assert.equal(mapPathOf(address), source, address);
+    }
+  }
+  const mill: Lead = {
+    id: "mill",
+    called: "the mill",
+    room,
+    spots: [{ room: town, box: on(4, 1) }, { room }],
+  };
+  const out = { ...exit(5, 9, town), to: `/~/maps/visits/one/${town}#door` };
+  assert.equal(goalIn(mill, "built/town/interiors/shop.wam", [out], middleOf([5, 5])), out);
+  assert.equal(isThere(mill, mapPathOf(`/~/maps/visits/one/${room}`), middleOf([5, 5])), true);
+});
+
+test("an invalid room address does not become an arrow destination", () => {
+  for (const address of [
+    "maps/../maps/town.wam",
+    "/~/built/town/../town.wam",
+    "maps//town.wam",
+    "maps/%2ftown.wam",
+    "maps/%5ctown.wam",
+    "maps/%ZZ.wam",
+    "maps/.wam",
+    "maps/..wam",
+    "maps/...wam",
+    "maps/town.wam/extra",
+    "maps/visits/one/../maps/town.wam",
+  ]) {
+    assert.equal(mapPathOf(address), "", address);
+  }
+});

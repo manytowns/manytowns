@@ -14,6 +14,7 @@ What changed for people who play or run a game, newest first.
   another. Staff of the world that keeps the directory add and remove it with the card's other pictures.
 - **Long credits under a setting's card fold up.** The first line of its notice shows, and "Full credits" opens the lines
   after it. A notice of one line shows as before.
+- **A shared Map screen** shows the places a player can reach. A game can supply its own map and objectives.
 
 ### Changed
 
@@ -25,6 +26,9 @@ What changed for people who play or run a game, newest first.
 - On a phone held upright, the interaction prompt stays at the bottom instead of covering the character.
   The prompt, movement stick and small panels leave room for each other.
 - On a small tablet, the words on a setting's card no longer cover the middle of its picture.
+- Staff handouts and NPC replies keep their drafts in the browser when closed, until saved, mailed or discarded.
+- Paper search and type filters stay visible when fewer papers remain, so they can be cleared.
+- The Items tab loads an empty bag when a game has no inventory of its own.
 
 ## [0.2.2] - 2026-12-30
 
