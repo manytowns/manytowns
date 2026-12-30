@@ -294,6 +294,16 @@ export interface NpcRuntimeCreateInput extends NpcRuntimeCadenceInput {
   scenarioKey: string;
   /** Null means "stands whenever on duty"; there is no separate flag for that. */
   scheduleWindow: NpcScheduleWindow | null;
+  /** Missing: somebody from the wardrobe (appearance-wardrobe.ts). */
+  look?: NpcOwnLook;
+}
+
+/** How somebody looks who was planned rather than picked by chance. */
+export interface NpcOwnLook {
+  bodyType: string;
+  skinTint: string;
+  /** By the kind of part, such as `clothes`, as the look editor saves them. */
+  layers: Readonly<Record<string, { stem: string; color: string }>>;
 }
 
 export interface NpcRuntimeFormValues extends NpcScheduleFormValues, NpcRuntimeCadenceFormValues {
@@ -363,7 +373,6 @@ export interface NpcRuntimeAdminServiceDependencies {
   onAppearanceGenerationOmission?: (event: {
     characterId: string;
     policy: "npc";
-    bodyType: string;
     slot: GeneratedAppearanceSlot;
   }) => void;
 }
@@ -1251,12 +1260,12 @@ export function createNpcRuntimeAdminService(
         generatedAppearance = materializeGeneratedAppearance({
           seed: characterId,
           policy: "npc",
-          bodyType: "male",
+          ...input.look,
           registryRows: await loadAvatarRegistryRecords(db),
           // The managed account is deliberately nonstaff even though a GM creates it.
           authority: "public",
           onOmittedSlot: (slot) => {
-            const event = { characterId, policy: "npc" as const, bodyType: "male", slot };
+            const event = { characterId, policy: "npc" as const, slot };
             if (dependencies.onAppearanceGenerationOmission) {
               dependencies.onAppearanceGenerationOmission(event);
             } else {

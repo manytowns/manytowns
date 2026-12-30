@@ -731,6 +731,40 @@ export const game: Game = {
 instead adds this to `avatar`: the setting `GAME_CHARACTERS_ROOT: /game/characters`, and the game's folder at `/game`,
 to read only.
 
+### People without a look of their own
+
+New NPCs, visitors, and a new character in the look editor get a look by chance. It always comes out the same for the same
+person. `packages/api/src/appearance-wardrobe.ts` has what they are dressed from: who lives in a town, outfits, and which
+colors go together. An NPC is dressed for a trade, a player in everyday clothes.
+
+- **An outfit has one strong color**, on top or on the head. Trousers and skirts are quiet, and lighter or darker than
+  the top.
+- **To add an outfit**, add an entry to `OUTFITS`. `often` says how often it comes up beside the others. Draw a crowd
+  before and after, and look at it from a distance.
+- A game's own clothes, trousers, shoes and hair are as likely as those of the engine, unless they have `onlyIfFits`. Who
+  has a head of the game's own gets no beard, hat, glasses or other head.
+- The skin is the look guide's `defaultTint`, or else the first of `allowedTints`. Without either it is any people have.
+
+People will meet your greeter first, so plan them. `look` in `firstStart` takes what the look editor saves:
+
+```ts
+greeter: {
+  name: "Robin",
+  // ...where they stand and what they say
+  look: {
+    bodyType: "female",
+    skinTint: "bronze",
+    layers: {
+      hair: { stem: "hair_curly_short", color: "dark brown" },
+      clothes: { stem: "torso_clothes_longsleeve", color: "red" },
+      neck: { stem: "neck_scarf", color: "white" },
+      legs: { stem: "legs_pants", color: "gray" },
+      shoes: { stem: "feet_boots_basic", color: "charcoal" },
+    },
+  },
+},
+```
+
 ## Walls at an angle
 
 A wall that isn't square to the map is made of a game's own pieces, one for each step it takes up or

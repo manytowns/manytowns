@@ -51,6 +51,18 @@ const fetchImpl = (async (url: URL | string, init?: RequestInit) => {
     : new Response(null, { status: 404 });
 }) as typeof fetch;
 
+const ROBIN = {
+  bodyType: "female",
+  skinTint: "bronze",
+  layers: {
+    hair: { stem: "hair_curly_short", color: "dark brown" },
+    clothes: { stem: "torso_clothes_longsleeve", color: "red" },
+    neck: { stem: "neck_scarf", color: "white" },
+    legs: { stem: "legs_pants", color: "gray" },
+    shoes: { stem: "feet_boots_basic", color: "charcoal" },
+  },
+};
+
 it("makes the town and somebody in it, and only once", async () => {
   const said: string[] = [];
   const start: FirstStart = {
@@ -59,7 +71,7 @@ it("makes the town and somebody in it, and only once", async () => {
     town: {
       slug: STARTER_TOWN_SLUG,
       plan: starterTownPlan(),
-      greeter: { name: "Robin", x: 28, y: 19, lines: ["Hello.", "Welcome."] },
+      greeter: { name: "Robin", x: 28, y: 19, lines: ["Hello.", "Welcome."], look: ROBIN },
     },
     pictures,
     say: (line) => said.push(line),
@@ -72,6 +84,9 @@ it("makes the town and somebody in it, and only once", async () => {
   expect(rooms.find((room) => room.path === path)?.visibility).toBe("public");
   const [robin] = await db.select().from(schema.npcRuntimes);
   expect(robin).toMatchObject({ displayName: "Robin", enabled: true });
+  expect(await db.select().from(schema.characterAppearance)).toEqual([
+    expect.objectContaining({ characterId: robin!.characterId, ...ROBIN }),
+  ]);
 
   await firstStart(start);
   expect(uploads).toEqual(["pictures/prop-collection"]);

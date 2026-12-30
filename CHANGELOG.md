@@ -7,8 +7,21 @@ What changed for people who play or run a game, newest first.
 ### Changed
 
 - **To update:** a game has to change nothing.
+- **Better-looking townspeople.** Somebody who gets a look by chance, such as a new NPC, a visitor or a new character in
+  the look editor, is now dressed with a plan instead of from everything there is. NPCs look like a farmer, a smith, a
+  cook, a clerk or a neighbor. There are all skins, women and men, broad people, teens and old people, and each has one
+  strong color. Nobody gets hooves, armor or green hair with orange shoes any more. Players and visitors start in everyday
+  clothes in calm colors. People who have a look already keep it. A game's own clothes and hair, and what its look guide
+  says, count as before.
+- An NPC staff make starts with any body, not always a man's.
+
+### Added
+
+- The greeter of a first town can have a `look` of their own. See "People without a look of their own" in `docs/art.md`.
 
 ### Fixed
+
+- A look guide with a `defaultTint` and no `allowedTints` starts people with that skin. They got "amber".
 
 - In a fresh copy, `regen-assets.py` stopped halfway for a missing file. It now stops at once and names the command to run
   first.

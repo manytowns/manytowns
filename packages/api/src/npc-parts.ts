@@ -367,7 +367,7 @@ export interface Body {
   look: NpcLook | null;
 }
 
-const frameOf = (name: string) => PEOPLE.find(([person]) => person === name)?.[1] ?? "male";
+const frameOf = (name: string) => PEOPLE.find(([person]) => person === name)?.[1];
 
 /** One of a part's bodies, under the name it goes by. */
 const bodyOf = ({ npcs }: NpcGame, part: Pick<Part, "kind" | "kitNpc">, name: string): Body => ({
@@ -378,10 +378,11 @@ const bodyOf = ({ npcs }: NpcGame, part: Pick<Part, "kind" | "kitNpc">, name: st
 /** How a new body looks. The seed settles whatever its look leaves open. */
 function dress({ name, look }: Body, seed: string, registryRows: readonly AvatarRegistryRecord[]) {
   const { drawn, skin } = look ?? {};
+  const bodyType = drawn?.bodyType ?? frameOf(name);
   const rolled = materializeGeneratedAppearance({
     seed,
     policy: "npc",
-    bodyType: drawn?.bodyType ?? frameOf(name),
+    ...(bodyType && { bodyType }),
     registryRows,
     authority: "public",
     ...(skin && { lookGuide: { bodyBase: skin, defaultTint: skin, allowedTints: [skin] } }),
