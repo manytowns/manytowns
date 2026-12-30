@@ -39,7 +39,8 @@ import {
   type LurkNews,
 } from "../../../packages/api/src/chat/rp-lurk-view";
 import { parseNoise } from "../shared/sounds";
-import { findWay } from "../world/paths";
+import { waysThere } from "../world/crossings";
+import { reaching } from "../world/paths";
 import { roundCorner } from "../world/corners";
 import { type Doorway, inPixels } from "../world/doors";
 import { type Facing, facingOf } from "../world/facing";
@@ -60,7 +61,8 @@ import Room from "./room.ce";
 import { roomLight } from "./room-light";
 import { OVER_DARK, roomDark } from "./dark";
 import { leading } from "./leading";
-import { type ClimbNote, ladders } from "./ladders";
+import { type CrossNote, crossings } from "./crossings";
+import { crossingMarks, ropesOf } from "./crossing-marks";
 import { lanternButton } from "./lantern";
 import { look } from "./look";
 import { lookingKeys } from "./looking";
@@ -116,7 +118,6 @@ import {
   roofsOf,
   standingAt,
   standingThere,
-  waysUp,
   zOf,
 } from "../world/roofs";
 import { reached } from "../world/reach";
@@ -305,6 +306,7 @@ async function prepare(entrance: Entrance, { moved, remembered }: Told) {
   const { wam, map, mapUrl, book } = await readRoom(entrance.wamUrl);
   const { props } = book;
   const drawn = await drawRoom(map, mapUrl, wam, book);
+  for (const rope of ropesOf(map)) drawn.stand(rope);
   let grid = gridOf(map, wam, props);
   /** The same on the roofs, by how high they are. */
   const roofGrids = new Map<number, number[][]>();
@@ -597,7 +599,7 @@ export async function play(
     choose: (look) => places.choose(look),
   });
   const held = {
-    ...{ byScript: false, byDragger: false, byPlacing: false, byDoor: false, byLadder: false },
+    ...{ byScript: false, byDragger: false, byPlacing: false, byDoor: false, byCrossing: false },
     /** The game's own server keeps them there. */
     byGame: false,
   };
@@ -696,7 +698,7 @@ export async function play(
   socket.on("pulled", fallen.pulled);
   socket.on("drag", (note: DragNote) => void fallen.told(note));
 
-  const climbs = ladders({
+  const climbs = crossings({
     map: () => here.map,
     feet: () => (isInside && !isMoving ? feet() : undefined),
     isHeld: () =>
@@ -704,12 +706,17 @@ export async function play(
       moves.isFight() ||
       fallen.isDown(engine.playerIdSignal()) ||
       !!seats.seatOf(engine.playerIdSignal()),
-    held: (on) => holdStill({ byLadder: on }),
+    held: (on) => holdStill({ byCrossing: on }),
     put: putHere,
-    send: () => socket.emit("climb"),
+    send: (id) => socket.emit("climb", id),
     screen: scripts.screen,
   });
-  socket.on("climb", (note: ClimbNote) => climbs.told(note));
+  socket.on("climb", (note: CrossNote) => climbs.told(note));
+
+  const marks = crossingMarks({
+    here: () => (isInside ? { map: here.map, ...here.drawn } : undefined),
+    isHidden: () => moves.isFight() || held.byGame,
+  });
 
   let toldSitting = (_isSitting: boolean) => {};
   const seats = seatsHere({
@@ -975,7 +982,7 @@ export async function play(
     at: middle,
     map: () => here.map,
     grid: (height) => here.gridWith(shutDoors, height),
-    climb: climbs.climb,
+    cross: climbs.cross,
     placeOf: (id) => scripts.places()[id],
     put: (to) => put(fromMiddle(to)),
     setPace(pace) {
@@ -1178,6 +1185,8 @@ export async function play(
     if (isTouch && timeStamp - pressed.timeStamp > TAP_MS) return;
     const spot = mayPress && isInside && onMap(clientX, clientY);
     if (spot && seats.press(spot)) return;
+    const crossing = spot && !engine.stopProcessingInput && marks.at(spot);
+    if (crossing) return legs.over(crossing);
     if (isTouch) walkTo(clientX, clientY);
   });
   ground.addEventListener("contextmenu", (event) => {
@@ -1199,33 +1208,25 @@ export async function play(
   const watched = watchedGround(me, canSee);
   /** To what a page says is next. It says so for as long as it is. */
   const way = watchedGround(me, undefined, 30_000);
-  /** The ladder that takes them there, or the goal itself when they are as high as it is. */
-  const ladderBefore = (goal: Box & { level?: number }, at: Point): Box => {
-    const roofs = roofsOf(here.map);
+  /** The crossing on the way there, or the goal itself when they can walk to it. */
+  const crossingBefore = (goal: Box & { level?: number }, at: Point): Box => {
     const end = cellOf({
       x: goal.x + goal.width / 2,
       y: goal.y + goal.height / 2 - MIDDLE_ABOVE_FEET,
     });
-    const [from, to] = [heightOf(at), goal.level ?? roofs.at(...end)];
-    const grids = new Map<number, number[][]>();
-    const [ladder] =
-      from === to
-        ? []
-        : (waysUp(
-            here.map,
-            { cell: cellOf(at), height: from },
-            { cell: end, height: to },
-            (height, start, stop) => {
-              let grid = grids.get(height);
-              if (!grid) grids.set(height, (grid = here.gridWith(shutDoors, height)));
-              const [column, row] = findWay(grid, start, stop).at(-1) ?? start;
-              // A door is a square no way ends on.
-              return column === stop[0] && row - stop[1] >= 0 && row - stop[1] <= 1;
-            },
-          ) ?? []);
-    if (!ladder) return goal;
-    const row = from === ladder.low ? ladder.foot : ladder.top;
-    return { x: ladder.x * TILE, y: row * TILE, width: TILE, height: TILE };
+    const isReached = reaching((height) => here.gridWith(shutDoors, height));
+    const [way] =
+      waysThere(
+        here.map,
+        { cell: cellOf(at), height: heightOf(at) },
+        { cell: end, height: goal.level ?? roofsOf(here.map).at(...end) },
+        // A door is a square no way ends on.
+        (height, start, [column, row]) =>
+          isReached(height, start, [column, row]) || isReached(height, start, [column, row + 1]),
+      ) ?? [];
+    if (!way) return goal;
+    const [column, row] = way.near.cell;
+    return { x: column * TILE, y: row * TILE, width: TILE, height: TILE };
   };
   const lead = leading({
     me,
@@ -1235,7 +1236,7 @@ export async function play(
       exits: here.exits,
       grid: here.gridWith(shutDoors, heightOf(me() ?? { x: 0, y: 0 })),
       stand: here.drawn.stand,
-      first: ladderBefore,
+      first: crossingBefore,
     }),
     isLed: () => way.isGoalShown() || watched.isGoalShown(),
     changed: scripts.leadChanged,

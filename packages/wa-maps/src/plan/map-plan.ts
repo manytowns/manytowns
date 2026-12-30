@@ -1,4 +1,5 @@
 import type { BuildingRecord } from "../../packs/building-bands.ts";
+import type { CrossingKind } from "../crossings.ts";
 
 /**
  * A whole map as saved data, outdoors and in: what the map-building page edits and the
@@ -41,6 +42,8 @@ export interface MapPlan {
   wall: WallPlan;
   /** Low fences, a straight line each. Lines of one kind that meet join up. */
   fences?: readonly FencePlan[];
+  /** What takes people from one square to another, over whatever is between. */
+  crossings?: readonly PlanCrossing[];
   buildings: readonly BuildingRecord[];
   /** Drawn in this order, which only shows where two stand on one row. */
   pieces: readonly PlanPiece[];
@@ -113,6 +116,20 @@ export interface PlanRect extends PlanPoint {
 export interface GroundPlan {
   legend: Readonly<Record<string, string>>;
   rows: readonly string[];
+}
+
+/** A ladder, zipline, rope or heap of rubble. An end where a roof is seen that people walk on is up
+ * there (crossings.ts). */
+export interface PlanCrossing {
+  /** It never changes: a game may keep something under it. */
+  id: string;
+  kind: CrossingKind;
+  /** What players see it called. */
+  name: string;
+  from: PlanPoint;
+  to: PlanPoint;
+  /** Only from `from` to `to`. */
+  oneWay?: true;
 }
 
 export interface RockPlan extends PlanRect {

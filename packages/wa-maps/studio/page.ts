@@ -37,6 +37,7 @@ import { cornerColumns, MOST_CORNER, type BlockCorners } from "../packs/bent-wal
 import { MARKING_TILES, markingLineTile, PACK_CITY_STREETS } from "../packs/city-streets.ts";
 import { PACK_LPCT_BRICKS, PACK_LPCT_FLOORS, PACK_LPCT_WALLS } from "../packs/lpc-imported.ts";
 import type { TilesetPack } from "../src/pack.ts";
+import { CROSSING_KINDS, crossingFault, type CrossingKind } from "../src/crossings.ts";
 import {
   assembled,
   assembly,
@@ -133,6 +134,7 @@ import {
   boxOf,
   brushCorners,
   changeBuilding,
+  addCrossing,
   clearTrees,
   doorsOfBuilding,
   dragOut,
@@ -379,6 +381,7 @@ type ToolId =
   | "things"
   | "wall"
   | "deck"
+  | "cross"
   | "ways"
   | "zones"
   | "start"
@@ -438,6 +441,12 @@ const TOOLS: readonly Tool[] = [
     hint: "Drag a straight line of wall or fence. Click it for a gate or a gap.",
   },
   { id: "deck", name: "Decks and rocks", key: "d", hint: "Drag out a rectangle." },
+  {
+    id: "cross",
+    name: "Ladders and ropes",
+    key: "l",
+    hint: "Drag from one end to the other, or click both. Drag an end that is there to move it, or click it to change it.",
+  },
   {
     id: "ways",
     name: "Ways and doors",
@@ -508,6 +517,11 @@ const ROOM_TOOLS: readonly Tool[] = [
 ];
 
 const NPC_COLOR = "#f29ac0";
+const CROSSING_COLOR = "#8fd0ff";
+const CROSSING_CHOICES = Object.entries(CROSSING_KINDS).map(([value, name]) => ({
+  value: value as CrossingKind,
+  name,
+}));
 
 /** What the eraser takes. Spots, pictures of ground and closed ground can lie under half the map. */
 const ERASED: ReadonlySet<string> = new Set([
@@ -521,6 +535,7 @@ const ERASED: ReadonlySet<string> = new Set([
   "sideGate",
   "fence",
   "marking",
+  "crossing",
   "rug",
   "table",
 ]);
@@ -689,6 +704,13 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
     fence: FENCES[0]!.id,
   };
   const slab = { kind: "deck" as "deck" | "rock" | "closed" };
+  const crossing = {
+    kind: "ladder" as CrossingKind,
+    /** The end they clicked, while the other one is still to come. */
+    first: null as PlanPoint | null,
+    /** The one whose end they drag. */
+    moves: null as { index: number; end: "from" | "to" } | null,
+  };
   const things = { shelf: 0, prefab: "", find: "" };
   const { shelves: otherShelves, kinds } = shelvesByKind(config.shelves, groupOf);
   const thingShelves = [...otherShelves, ...kinds];
@@ -1097,6 +1119,7 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
     if (!inside && (tool === "deck" || tool === "pick")) {
       for (const rect of plan.closed ?? []) box(rect, "#d8b4a0", "rgba(120,60,40,.22)", true);
     }
+    if (!inside) paintCrossings(c, line, label);
     if (tool === "npcs" || tool === "pick") paintNpcs(c, line, box, label);
     if (picked) {
       const chosen = pickedPart();
@@ -1111,6 +1134,77 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
       c.fill();
     }
     paintCursor(c, line, box);
+  }
+
+  /** Ropes, as the game draws them (rpgjs/src/client/crossings.ts), and where each crossing goes. */
+  function paintCrossings(
+    c: CanvasRenderingContext2D,
+    line: number,
+    label: (text: string, x: number, y: number, color: string) => void,
+  ): void {
+    for (const { kind, name, from, to, oneWay } of plan.crossings ?? []) {
+      if (kind === "zipline" || kind === "rope") {
+        const [up, sag] = from.x === to.x ? [0.2, 0] : [1.7, kind === "rope" ? 0.08 : 0.04];
+        const [a, b] = [from, to].map(({ x, y }) => ({ x: x + 0.5, y: y + 0.8 - up })) as [
+          PlanPoint,
+          PlanPoint,
+        ];
+        if (up > 1) {
+          c.fillStyle = "#5b4630";
+          for (const { x, y } of [a, b]) c.fillRect(x - 0.08, y - 0.1, 0.16, up);
+        }
+        c.strokeStyle = kind === "rope" ? "#b08d57" : "#4a4e55";
+        c.lineWidth = kind === "rope" ? 0.12 : 0.07;
+        c.beginPath();
+        c.moveTo(a.x, a.y);
+        const low = 2 * sag * Math.hypot(b.x - a.x, b.y - a.y);
+        c.quadraticCurveTo((a.x + b.x) / 2, (a.y + b.y) / 2 + low, b.x, b.y);
+        c.stroke();
+      }
+      if (trial || (tool !== "cross" && tool !== "pick")) continue;
+      paintCrossingLine(c, line, from, to, Boolean(oneWay));
+      const top = from.y < to.y ? from : to;
+      if (camera.zoom > 0.45) label(name, top.x, top.y, CROSSING_COLOR);
+    }
+  }
+
+  function paintCrossingLine(
+    c: CanvasRenderingContext2D,
+    line: number,
+    from: PlanPoint,
+    to: PlanPoint,
+    oneWay: boolean,
+    color = CROSSING_COLOR,
+  ): void {
+    const [a, b] = [from, to].map(({ x, y }) => ({ x: x + 0.5, y: y + 0.5 })) as [
+      PlanPoint,
+      PlanPoint,
+    ];
+    c.strokeStyle = c.fillStyle = color;
+    c.lineWidth = 2 * line;
+    c.setLineDash([5 * line, 5 * line]);
+    c.beginPath();
+    c.moveTo(a.x, a.y);
+    c.lineTo(b.x, b.y);
+    c.stroke();
+    c.setLineDash([]);
+    const way = Math.atan2(b.y - a.y, b.x - a.x);
+    for (const [end, turned, isArrow] of [
+      [a, way + Math.PI, !oneWay],
+      [b, way, true],
+    ] as const) {
+      c.save();
+      c.translate(end.x, end.y);
+      c.rotate(turned);
+      c.beginPath();
+      if (isArrow) {
+        c.moveTo(0.4, 0);
+        c.lineTo(-0.25, 0.32);
+        c.lineTo(-0.25, -0.32);
+      } else c.arc(0, 0, 0.22, 0, 2 * Math.PI);
+      c.fill();
+      c.restore();
+    }
   }
 
   /** The NPCs of the place on screen, by the plan's own tiles. */
@@ -1198,6 +1292,16 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
   ): void {
     if (drag?.kind === "rect" && tool === "things") {
       ghost(c, dragOut(things.prefab, drag.from, drag.to, here()), box);
+      return;
+    }
+    const start = drag?.kind === "rect" ? drag.from : crossing.first;
+    if (tool === "cross" && start && (drag?.kind === "rect" || hover)) {
+      const end = drag?.kind === "rect" ? drag.to : hover!;
+      box({ ...start, w: 1, h: 1 }, "#ffffff", undefined, true);
+      box({ ...end, w: 1, h: 1 }, "#ffffff", undefined, true);
+      const cannot =
+        !crossing.moves && crossingFault({ kind: crossing.kind, from: start, to: end });
+      paintCrossingLine(c, line, start, end, true, cannot ? "#e4572e" : undefined);
       return;
     }
     if (drag?.kind === "rect") {
@@ -1405,6 +1509,17 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
           else say("Gates hang in a wall, with room for a few tiles of wall either side.", true);
         }
         return;
+      case "cross": {
+        const { crossings = [] } = plan;
+        const index = crossing.first
+          ? -1
+          : crossings.findLastIndex(({ from, to }) => isAt(from, tile) || isAt(to, tile));
+        const one = crossings[index];
+        const end = one && isAt(one.to, tile) ? "to" : "from";
+        crossing.moves = one ? { index, end } : null;
+        drag = { kind: "rect", from: one ? one[end === "to" ? "from" : "to"] : tile, to: tile };
+        return;
+      }
       case "deck":
       case "ways":
       case "zones":
@@ -1616,6 +1731,36 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
     { passive: false },
   );
 
+  function finishCrossing({ from, to }: { from: PlanPoint; to: PlanPoint }): void {
+    const { kind, first, moves } = crossing;
+    const { crossings = [] } = plan;
+    const change = (index: number) => {
+      picked = { kind: "crossing", index };
+      tool = "pick";
+      drawRail();
+      drawPanel();
+      drawStatus();
+    };
+    crossing.moves = crossing.first = null;
+    if (moves) {
+      const one = crossings[moves.index]!;
+      if (isAt(one[moves.end], to)) return change(moves.index);
+      const next = { ...one, [moves.end]: to };
+      const fault = crossingFault(next);
+      if (fault) return say(fault, true);
+      edit({ ...plan, crossings: crossings.map((was) => (was === one ? next : was)) });
+      return;
+    }
+    if (!first && isAt(from, to)) {
+      crossing.first = to;
+      return say("Now click where it ends.");
+    }
+    const start = first ?? from;
+    const fault = crossingFault({ kind, from: start, to });
+    if (fault) return say(fault, true);
+    edit(addCrossing(plan, kind, start, to));
+  }
+
   function finishRect(done: { from: PlanPoint; to: PlanPoint }): void {
     const rect = dragRect(done);
     if (showingWall) {
@@ -1644,6 +1789,8 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
     } else if (tool === "wall") {
       if (rect.w < 3 && rect.h < 3) say("Drag a longer line.", true);
       else edit(raiseWall(plan, done.from, done.to));
+    } else if (tool === "cross") {
+      finishCrossing(done);
     } else if (tool === "deck") {
       if (slab.kind === "deck") {
         if (rect.w < 2 || rect.h < 2) say("A deck is at least two tiles each way.", true);
@@ -2535,6 +2682,24 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
                 "Nobody can walk here, and the game shows nothing: for the ground behind a row of buildings.",
             }[slab.kind],
           ),
+        ];
+      case "cross":
+        return [
+          choices(CROSSING_CHOICES, crossing.kind, (kind) => {
+            Object.assign(crossing, { kind, first: null });
+            drawPanel();
+            paint();
+          }),
+          hint(
+            {
+              ladder: "It goes straight up a cliff or a wall, in one column of tiles.",
+              zipline: "A quick ride along a cable, over whatever is below.",
+              rope: "People go along it hand over hand. In one column of tiles it hangs straight down.",
+              rubble:
+                "Stones fill the tiles between, and people climb over them. From roof to roof they jump.",
+            }[crossing.kind],
+          ),
+          hint("An end on a roof people can walk on is up on that roof."),
         ];
       case "npcs":
         return npcPanel();
@@ -3580,6 +3745,42 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
           copyButton(what),
           remove,
         ].filter((part): part is HTMLElement => Boolean(part));
+      }
+      case "crossing": {
+        const { crossings = [] } = plan;
+        const one = crossings[what.index]!;
+        const change = (next: typeof one) => {
+          const fault = crossingFault(next);
+          if (fault) say(fault, true);
+          else edit({ ...plan, crossings: swapped(crossings, what, next) });
+          drawPanel();
+        };
+        const name = h("input", { type: "text", value: one.name, maxLength: 80 });
+        name.addEventListener("change", () => {
+          const next = name.value.trim();
+          if (next) change({ ...one, name: next });
+        });
+        return [
+          field("Name", name),
+          field(
+            "Kind",
+            select(CROSSING_CHOICES, one.kind, (value) => {
+              const kind = value as CrossingKind;
+              const isUnnamed = one.name === CROSSING_KINDS[one.kind];
+              change({ ...one, kind, ...(isUnnamed ? { name: CROSSING_KINDS[kind] } : {}) });
+            }),
+          ),
+          tick("Only one way", Boolean(one.oneWay), (on) => {
+            const { oneWay: _was, ...both } = one;
+            change(on ? { ...both, oneWay: true } : both);
+          }),
+          ...(one.oneWay
+            ? [button("Turn it round", () => change({ ...one, from: one.to, to: one.from }))]
+            : []),
+          hint("To move one end, drag it with Ladders and ropes."),
+          copyButton(what),
+          remove,
+        ];
       }
       case "rock": {
         const rock = plan.rocks[what.index]!;
@@ -5805,6 +6006,7 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
   }
 
   function setTool(next: ToolId): void {
+    crossing.first = null;
     tool = next;
     showingWall = false;
     redrawing = undefined;
@@ -5876,6 +6078,8 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
     } else if (event.key === "Escape") {
       if (drag) return;
       picked = null;
+      if (crossing.first) say("");
+      crossing.first = null;
       drawPicked();
       paint();
     } else {

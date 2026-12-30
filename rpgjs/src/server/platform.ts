@@ -1,4 +1,5 @@
 import { type IndoorDoor, parseIndoorDoors } from "../shared/indoor-doors.ts";
+import type { Crossing } from "../world/crossings";
 import type { Settings } from "./settings";
 import type { Point } from "../world/room";
 import type { TownSky } from "./weather";
@@ -61,6 +62,8 @@ export type Entrance =
       /** The hour the game's towns start at, until staff pick one. */
       startHour?: string;
     };
+
+type CrossingAsked = Pick<Crossing, "id" | "kind" | "name">;
 
 /** Our own server decides who gets in where. */
 export function askPlatform({ apiUrl, apiToken, playUrl }: Settings) {
@@ -138,6 +141,18 @@ export function askPlatform({ apiUrl, apiToken, playUrl }: Settings) {
     /** Why this one can't drag that one here, in words for them, or null. */
     async whyNotDrag(room: string, who: string, whom: string): Promise<string | null> {
       return (await tell("/api/drag", { playUri: room, who, whom })).whyNot;
+    },
+    /** Why they can't go over this crossing, in words for them, or null. */
+    async whyNotCross(room: string, who: string, crossing: CrossingAsked): Promise<string | null> {
+      const { id, kind, name } = crossing;
+      const asked = { playUri: room, who, crossing: { id, kind, name } };
+      return (await tell("/api/map-crossing", asked)).whyNot;
+    },
+    /** They came out at its other end. */
+    async crossed(room: string, who: string, crossing: CrossingAsked): Promise<void> {
+      const { id, kind, name } = crossing;
+      const over = { playUri: room, who, crossing: { id, kind, name }, isOver: true };
+      await tell("/api/map-crossing", over);
     },
     /** Where a room's map is, for whoever our own programs stand in it. */
     async mapOf(room: string): Promise<string> {

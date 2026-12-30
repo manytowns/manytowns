@@ -11,6 +11,7 @@ import { MOST_CORNER } from "../../packs/bent-walls.ts";
 import type { Damage } from "../../packs/broken-walls.ts";
 import { assemblyFault, buildingParts } from "../../packs/building-footprint.ts";
 import { gamePieces } from "../game-pieces.ts";
+import { CROSSING_KINDS, crossingFault, type CrossingKind } from "../crossings.ts";
 import { gameGrounds } from "../game-props.ts";
 import { GROUNDS, MAP_SIZE } from "./edit.ts";
 import {
@@ -433,11 +434,33 @@ function read(from: Json, withRooms: (plan: Omit<MapPlan, "rooms">) => MapPlan):
             return { ...at, kind: kind as string };
           }),
         }),
+    ...(from["crossings"] === undefined
+      ? {}
+      : {
+          crossings: each(from["crossings"], "A crossing", (one) => {
+            const bad = "A crossing could not be read.";
+            const [id, kind] = [text(one["id"], NAME_LENGTH, bad), String(one["kind"])];
+            const called = text(one["name"], NAME_LENGTH, bad).trim();
+            if (!MAP_SLUG.test(id) || !called || !Object.hasOwn(CROSSING_KINDS, kind)) fail(bad);
+            const crossing = {
+              ...{ id, kind: kind as CrossingKind, name: called },
+              from: spot(object(one["from"], bad), "A crossing"),
+              to: spot(object(one["to"], bad), "A crossing"),
+              ...(one["oneWay"] === true ? { oneWay: true as const } : {}),
+            };
+            const fault = crossingFault(crossing);
+            if (fault) fail(`"${called}" can't be built. ${fault}`);
+            return crossing;
+          }),
+        }),
     buildings: each(from["buildings"], "A building", (one) => building(one, width, height)),
     pieces: each(from["pieces"], "A thing on the map", piece),
     spawn: each(from["spawn"], "An arrival tile", (at) => spot(at, "An arrival tile")),
     areas: withZoneNames(each(from["areas"], "A way out", area)),
   };
+  const crossings = (plan.crossings ?? []).map(({ id }) => id);
+  if (new Set(crossings).size < crossings.length)
+    fail("Two crossings of the map are the same one.");
   // Maps from before a plan held its own rooms have none listed.
   if (from["rooms"] === undefined) return withRooms(plan);
   const rooms = each(from["rooms"], "A room", readRoom);
