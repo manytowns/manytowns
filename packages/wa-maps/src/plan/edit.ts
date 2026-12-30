@@ -10,11 +10,12 @@ import {
   buildingShape,
   openParts,
   partShapes,
+  seenOfPart,
 } from "../../packs/building-footprint.ts";
 import type { BuildingRecord } from "../../packs/building-bands.ts";
 import { CENTRED_DOORS } from "../../packs/cabin-fronts.ts";
 import { PACK_LPCR_TERRAIN } from "../../packs/lpc-revised.ts";
-import { frontDoor } from "./fronts.ts";
+import { frontDoor, isOnThis, MARK, placePiece } from "./fronts.ts";
 import {
   groundNames,
   placeOf,
@@ -29,8 +30,9 @@ import {
   type PlanPoint,
   type PlanRect,
 } from "./map-plan.ts";
+import { heldBy, holdsOf, nearestHeld, type Hold } from "./on-buildings.ts";
 import { BARE, canTouch, fillsTiles, MARKINGS, type Laid } from "./overlays.ts";
-import { artOf, pieceBox, PIECES } from "./pieces.ts";
+import { artOf, pieceBox, pieceFoot, PIECES } from "./pieces.ts";
 import { type Size, sizeWithin } from "../stretch.ts";
 
 export const MAP_SIZE = { min: 20, max: 200 } as const;
@@ -299,19 +301,7 @@ function distanceToLine(p: PlanPoint, a: PlanPoint, b: PlanPoint): number {
 
 // ---- things ----
 
-export { pieceBox };
-
-/** The tiles a thing stands on. */
-export function pieceFoot(piece: PlanPiece): PlanRect {
-  const prefab = artOf(piece);
-  const rows = Math.max(1, prefab?.footprintRows ?? 1);
-  return {
-    x: piece.x + (prefab?.footprint?.x ?? 0),
-    y: piece.y - rows + 1,
-    w: prefab?.footprint?.w ?? prefab?.w ?? 1,
-    h: rows,
-  };
-}
+export { pieceBox, pieceFoot };
 
 /**
  * A thing that stretches, dragged out from one tile to another: the largest it can be in between,
@@ -357,7 +347,9 @@ export function resizePiece(
     ...(size.w === undefined ? {} : { w: sizeWithin(art, "across", size.w) }),
     ...(size.h === undefined ? {} : { h: sizeWithin(art, "down", size.h) }),
   };
-  const down = pieceBox(grown).h - box.h;
+  // What is on a building keeps its foot, which may be all the way down the wall.
+  const isHung = piece.anchor !== undefined && !piece.on;
+  const down = isHung ? 0 : pieceBox(grown).h - box.h;
   const next: PlanPiece = { ...grown, y: piece.y + down };
   const onIt = new Set(
     piece.on
@@ -365,14 +357,17 @@ export function resizePiece(
       : pieces.filter(
           (one) =>
             one.on &&
-            (one.anchor === undefined || one.anchor === piece.y) &&
+            (one.anchor === undefined || isOnThis(one, piece)) &&
             overlap(pieceBox(one), box),
         ),
   );
   if ([...onIt].some((one) => !overlap(pieceBox(one), pieceBox(next)))) return null;
   return pieces.map((one) => {
     if (one === piece) return next;
-    return onIt.has(one) && one.anchor !== undefined ? { ...one, anchor: next.y } : one;
+    // On a roof it is the roof that says which row they are drawn with.
+    return onIt.has(one) && one.anchor !== undefined && !one.over
+      ? { ...one, anchor: next.y }
+      : one;
   });
 }
 
@@ -726,14 +721,17 @@ export function pickAt(plan: MapPlan, at: PlanPoint): Picked[] {
     hits.push({ picked: { kind, index } as Picked, row });
   plan.pieces.forEach((piece, i) => {
     if (!overlap(spot, pieceBox(piece))) return;
-    // What stands on something else is in front of it.
-    add("piece", i, piece.on ? piece.anchor! + 0.6 : piece.y + 0.5);
+    // What stands on something else is in front of it, and what hangs on a building before that.
+    if (piece.on) add("piece", i, piece.anchor! + 0.6);
+    else add("piece", i, Math.max(piece.y, piece.anchor ?? 0) + 0.5);
   });
   plan.buildings.forEach((building, i) => {
-    const shape = buildingShape(building);
-    if ([...shape.walls, ...shape.roof, ...shape.deck].some(([x, y]) => x === at.x && y === at.y)) {
-      add("building", i, building.y + building.depth - 1);
-    }
+    const rows = partShapes(building)
+      .filter(({ walls, roof, deck }) =>
+        [...walls, ...roof, ...deck].some(([x, y]) => x === at.x && y === at.y),
+      )
+      .map(({ row }) => row);
+    if (rows.length) add("building", i, Math.max(...rows));
   });
   plan.wall.gates.forEach((g, i) => {
     if (overlap(spot, { x: g.x, y: g.y - 1, w: g.w, h: 2 })) add("gate", i, g.y + 0.3);
@@ -880,39 +878,119 @@ function belongings(plan: MapPlan, house: House): ReadonlySet<PlanArea | PlanPie
   return new Set([...ways, ...spots, ...hung]);
 }
 
-/** Build a building another way. What stands on the roof of a part goes up or down with it, and
- * what hangs on one that is moved goes along. */
+/**
+ * Build a building another way. What stands on the roof of a part goes up or down with it, and
+ * what hangs on one that is moved goes along. Where there is no wall or no roof left behind it, it
+ * goes to the nearest there is. What was on a part that is taken away goes with it.
+ */
 export function changeBuilding(plan: MapPlan, index: number, next: BuildingRecord): MapPlan {
   const was = plan.buildings[index]!;
   const [before, after] = [assembly(was), assembly(next)];
-  const shapes = partShapes(was);
-  // Without one of its parts there is no telling which of the others is which.
-  const same = before.length === after.length;
+  // Parts come and go one at a time, and the rest stay as they are.
+  const alike = after.map((part) => JSON.stringify(part));
+  const nowOf = (i: number): BuildingRecord | undefined =>
+    before.length === after.length
+      ? after[i]
+      : (after[alike.indexOf(JSON.stringify(before[i]))] ?? (i === 0 ? after[0] : undefined));
+  const seen = before.map((_, i) => new Set(seenOfPart(was, i).map(({ x, y }) => `${x},${y}`)));
+  const [had, has] = [holdsOf([was]), holdsOf([next])];
   const top = (record: BuildingRecord) => Math.min(...buildingShape(record).roof.map(([, y]) => y));
-  const moved = (piece: PlanPiece): PlanPiece => {
-    const isOn = (cells: readonly (readonly [number, number])[]) =>
-      cells.some(([x, y]) => x === piece.x && y === piece.y);
-    if (!same || piece.anchor === undefined) return piece;
-    const at = before.findIndex((part, i) => {
-      const row = part.y + part.depth - 1;
-      if (row !== piece.anchor || piece.x < part.x || piece.x >= part.x + part.width) return false;
-      return i === 0 || shapes.some((one) => one.row === row && isOn([...one.walls, ...one.roof]));
-    });
+  const moved = (piece: PlanPiece): PlanPiece | null => {
+    if (piece.anchor === undefined || piece.on) return piece;
+    const isIts = (part: BuildingRecord) =>
+      part.y + part.depth - 1 === piece.anchor &&
+      piece.x >= part.x &&
+      piece.x < part.x + part.width;
+    const found = before.findIndex(
+      (part, i) => isIts(part) && seen[i]!.has(`${piece.x},${piece.y}`),
+    );
+    const at = found < 0 && isIts(before[0]!) ? 0 : found;
     if (at < 0) return piece;
-    const [from, to] = [before[at]!, after[at]!];
+    const [from, to] = [before[at]!, nowOf(at)];
+    if (!to) return null;
+    const foot = pieceFoot(piece);
+    const uses: readonly Hold[] = MARK.test(piece.prefab) ? ["flat", "slope"] : ["flat"];
+    const onRoof = piece.over && heldBy(had, { ...foot, w: 1, h: 1 }, ["flat", "slope"]);
     const down = to.y + to.depth - (from.y + from.depth);
-    const isOnRoof =
-      piece.over === true && shapes.some(({ row, roof }) => row === piece.anchor && isOn(roof));
     const across = down || to.width === from.width ? to.x - from.x : 0;
-    const dy = isOnRoof ? top(to) - top(from) : down;
-    if (!across && !dy && !down) return piece;
-    return { ...piece, x: piece.x + across, y: piece.y + dy, anchor: piece.anchor + down };
+    const dy = onRoof ? top(to) - top(from) : down;
+    const there =
+      across || dy || down
+        ? { ...piece, x: piece.x + across, y: piece.y + dy, anchor: piece.anchor + down }
+        : piece;
+    const by: readonly Hold[] = onRoof ? uses : ["wall", "raised"];
+    if (!heldBy(had, foot, by)) return there;
+    const box = buildingBox(next);
+    const near = nearestHeld(has, pieceFoot(there), by, { across: box.w, down: box.h });
+    if (!near) return there;
+    const { dx, dy: up, row, hold } = near;
+    const over = hold !== "wall" || MARK.test(piece.prefab);
+    if (!dx && !up && row === there.anchor && over === Boolean(there.over)) return there;
+    const { over: _over, ...bare } = there;
+    const spot = { x: there.x + dx, y: there.y + up, anchor: row };
+    return { ...bare, ...spot, ...(over ? { over } : {}) };
   };
+  const now = new Map(plan.pieces.map((piece) => [piece, moved(piece)]));
+  for (const [piece, to] of now) {
+    if (to !== piece)
+      for (const one of carriedBy(plan, piece)) now.set(one, to && along(one, piece, to));
+  }
   return {
     ...plan,
     buildings: swap(plan.buildings, index, () => next),
-    pieces: plan.pieces.map(moved),
+    pieces: plan.pieces.flatMap((piece) => now.get(piece) ?? []),
   };
+}
+
+/** A thing that stands on another, once that has gone from one place to the next. */
+function along(piece: PlanPiece, from: PlanPiece, to: PlanPiece): PlanPiece {
+  const { over: _over, ...bare } = piece;
+  return {
+    ...bare,
+    x: piece.x + to.x - from.x,
+    y: piece.y + to.y - from.y,
+    anchor: to.over ? to.anchor! : to.y,
+    ...(to.over ? { over: true } : {}),
+  };
+}
+
+/** Put a thing down again this far off, so that it hangs from or stands on what is there. What
+ * stands on it comes along. */
+export function placeAgain(plan: MapPlan, index: number, dx: number, dy: number): MapPlan {
+  const piece = plan.pieces[index]!;
+  const { prefab, x, y, w, h, walk } = piece;
+  const its = carriedBy(plan, piece);
+  const others = plan.pieces.filter((one) => one !== piece && !its.has(one));
+  const size = { ...(w === undefined ? {} : { w }), ...(h === undefined ? {} : { h }) };
+  const put: PlanPiece = {
+    ...placePiece({ ...plan, pieces: others }, prefab, { x: x + dx, y: y + dy }, size),
+    ...(walk ? { walk } : {}),
+  };
+  return {
+    ...plan,
+    pieces: plan.pieces.map((one) => {
+      if (one === piece) return put;
+      return its.has(one) ? along(one, piece, put) : one;
+    }),
+  };
+}
+
+/** Move a thing that was put down before. It keeps what it hangs from where nothing here can hold
+ * it: a map can come with things on what isn't a building. */
+export function movePiece(plan: MapPlan, index: number, dx: number, dy: number): MapPlan {
+  const piece = plan.pieces[index]!;
+  const shifted = () => movePicked(plan, { kind: "piece", index }, dx, dy);
+  if (frontDoor(piece) || (piece.on && !piece.over)) return shifted();
+  const next = placeAgain(plan, index, dx, dy);
+  if (piece.anchor === undefined || next.pieces[index]!.anchor !== undefined) return next;
+  const foot = pieceFoot(piece);
+  const isHeld = heldBy(holdsOf(plan.buildings), { ...foot, w: 1, h: 1 }, [
+    "wall",
+    "raised",
+    "flat",
+    "slope",
+  ]);
+  return isHeld || piece.over ? next : shifted();
 }
 
 /** What stands on a piece, or hangs from it, and goes where it goes. */
@@ -921,10 +999,7 @@ export function carriedBy(plan: MapPlan, carrier: PlanPiece): ReadonlySet<PlanPi
   return new Set(
     plan.pieces.filter(
       (piece) =>
-        piece !== carrier &&
-        piece.on &&
-        piece.anchor === carrier.y &&
-        overlap(pieceBox(piece), box),
+        piece !== carrier && piece.on && isOnThis(piece, carrier) && overlap(pieceBox(piece), box),
     ),
   );
 }

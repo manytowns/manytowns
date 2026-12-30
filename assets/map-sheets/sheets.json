@@ -1,5 +1,5 @@
 {
-  "version": "2bdb41d0093d7738",
+  "version": "46ab4439c4aff29b",
   "sheets": [
     "lpc-fence",
     "lpc-street-light",
@@ -69,6 +69,7 @@
     "brick-fronts",
     "city-streets",
     "city-fronts",
+    "building-fittings",
     "city-corners-red",
     "city-corners-rose",
     "city-corners-maroon",

@@ -11,7 +11,7 @@ export interface WithPrefabs {
     prefab: Prefab,
     x: number,
     yBase: number,
-    options?: { collide?: boolean; anchorRow?: number; drapeDetail?: boolean },
+    options?: { collide?: boolean; anchorRow?: number; drapeDetail?: boolean; onTop?: boolean },
   ): void;
 }
 
@@ -49,7 +49,7 @@ export function withPrefabs<TBase extends Ctor<RoomBuilderCore>>(Base: TBase) {
       prefab: Prefab,
       x: number,
       yBase: number,
-      options: { collide?: boolean; anchorRow?: number; drapeDetail?: boolean } = {},
+      options: { collide?: boolean; anchorRow?: number; drapeDetail?: boolean; onTop?: boolean } = {},
     ): void {
       const entry = this.packEntry(prefab.pack);
       const kind = prefab.class ?? "prop";
@@ -80,7 +80,7 @@ export function withPrefabs<TBase extends Ctor<RoomBuilderCore>>(Base: TBase) {
             : (prefab.overheadRows ??
               Math.max(0, prefab.h - prefab.footprintRows));
       const aboveLayer =
-        overhead > 0
+        overhead > 0 && !options.onTop
           ? this.layer(
               `${options.drapeDetail === true ? "above-props-detail" : above}@${anchorRow}`,
             )
@@ -120,8 +120,17 @@ export function withPrefabs<TBase extends Ctor<RoomBuilderCore>>(Base: TBase) {
         if (extent.some((cell) => drawn.has(`${cell.x},${cell.y}`))) return;
       }
       const { drawnFrom } = prefab;
+      // Once what is behind it is known: several things can hang over each other.
+      const over =
+        options.onTop && kind === "drape"
+          ? this.layerOver(
+              options.drapeDetail ? "above-props-detail" : "above-props",
+              anchorRow,
+              extent,
+            )
+          : aboveLayer;
       for (let row = 0; row < prefab.h; row++) {
-        const target = row < overhead ? aboveLayer! : lower;
+        const target = row < overhead ? over! : lower;
         for (let col = 0; col < prefab.w; col++) {
           const gid =
             entry.firstgid +

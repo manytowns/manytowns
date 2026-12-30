@@ -7,7 +7,7 @@
  */
 import { assembly, blockGroup } from "./building-assembly.ts";
 import { cornerColumns } from "./bent-walls.ts";
-import { buildingIronwork, type Ironwork } from "./balconies.ts";
+import { blockIronwork, buildingIronwork, type Ironwork } from "./balconies.ts";
 import {
   MANSARD_SCAFFOLD,
   recipeOf,
@@ -44,6 +44,10 @@ export interface BuildingPart {
   below: FootprintCell[];
   /** Cells drawn over a walker: the roof, and the posts of a porch. */
   above: FootprintCell[];
+  /** Those of them that are a wall, standing on a lower roof. */
+  raised?: FootprintCell[];
+  /** Its roof is flat: things can stand on it. */
+  flat?: true;
   /** Cells nobody can walk through. */
   solid: FootprintCell[];
   /** The rail and posts of a porch or an open pavilion, or ironwork on a brick front. */
@@ -84,6 +88,8 @@ export function blockParts(blocks: readonly BuildingRecord[]): BuildingPart[] {
       row: block.y + block.depth - 1,
       below,
       above: own.filter(({ foot }) => !foot).map(at),
+      raised: own.filter(({ kind, foot }) => kind === "wall" && !foot).map(at),
+      flat: true,
       // Whoever stood behind a wall higher than its block is deep would be drawn over it.
       solid: [
         ...ground[i]!,
@@ -124,7 +130,7 @@ function brickPart(record: BuildingRecord, row: number): BuildingPart {
   const roofRows = recipe ? roofBodyRows(recipe, width).length : 0;
   const lip = recipe?.rows.some((r) => r.role === "lip") ? 1 : 0;
   const above = block(x, wallTop - roofRows, width, roofRows + lip);
-  return { row, below: walls, above, solid: walls };
+  return { row, below: walls, above, solid: walls, ...(recipe?.flat ? { flat: true } : {}) };
 }
 
 function timberPart(
@@ -214,7 +220,14 @@ export function buildingMembers(record: BuildingRecord): BuildingMember[] {
   const all = assembly(record);
   const blocks = all.filter(({ kind }) => kind === "block");
   return [
-    ...(blocks.length ? [{ records: blocks, pieces: blockParts(blocks) }] : []),
+    ...(blocks.length
+      ? [
+          {
+            records: blocks,
+            pieces: [...blockParts(blocks), ...blockIronwork(blocks).ironwork.map(ironPart)],
+          },
+        ]
+      : []),
     ...all
       .filter(({ kind }) => kind !== "block")
       .map((one) => {
@@ -227,6 +240,11 @@ export function buildingMembers(record: BuildingRecord): BuildingMember[] {
       }),
   ];
 }
+
+/** How many balconies and fire escapes of its flat blocks are left out, because another part hides
+ * the wall they would hang on. */
+export const unseenIronwork = (record: BuildingRecord): number =>
+  blockIronwork(assembly(record).filter(({ kind }) => kind === "block")).unseen;
 
 /** What the other members have in front of a row of this one. */
 export function nearerParts(
@@ -269,6 +287,7 @@ function seenPieces(members: readonly BuildingMember[], member: BuildingMember):
       ...piece,
       below: without(piece.below, walls),
       above: without(piece.above, walls),
+      ...(piece.raised ? { raised: without(piece.raised, walls) } : {}),
       solid: without(piece.solid, solid),
     };
   });
@@ -336,16 +355,27 @@ export function openParts(
   });
 }
 
-/** What is seen of each part, and the row it is anchored on: things hang on that. */
-export function partShapes(record: BuildingRecord): (BuildingShape & { row: number })[] {
+/** What is seen of a part, and the row it is anchored on: things hang on that. */
+export interface PartShape extends BuildingShape {
+  row: number;
+  /** Those tiles of its `roof` that are a wall, standing on a lower roof. */
+  raised: [number, number][];
+  /** Its roof is flat: things can stand on it. */
+  flat: boolean;
+}
+
+export function partShapes(record: BuildingRecord): PartShape[] {
+  const pieces = buildingParts(record);
   if (!record.parts?.length) {
-    return [{ ...buildingShape(record), row: record.y + record.depth - 1 }];
+    const flat = pieces.some((piece) => piece.flat);
+    const row = record.y + record.depth - 1;
+    return [{ ...buildingShape(record), row, raised: [], flat }];
   }
-  return buildingParts(record).map(({ row, below, above, deck }) => {
+  return pieces.map(({ row, below, above, raised = [], flat = false, deck }) => {
     const xy = (cells: FootprintCell[]) => cells.map(({ x, y }): [number, number] => [x, y]);
     return deck
-      ? { row, walls: [], roof: [], deck: [...xy(below), ...xy(above)] }
-      : { row, walls: xy(below), roof: xy(above), deck: [] };
+      ? { row, walls: [], roof: [], deck: [...xy(below), ...xy(above)], raised: [], flat }
+      : { row, walls: xy(below), roof: xy(above), deck: [], raised: xy(raised), flat };
   });
 }
 

@@ -2,6 +2,8 @@
 
 /** Everyday words, and what the things are called here. */
 const ALSO: Readonly<Record<string, readonly string[]>> = {
+  aerial: ["antenna", "dish"],
+  ac: ["airconditioner", "conditioner"],
   automobile: ["car", "sedan", "coupe", "van"],
   bath: ["bathtub"],
   bin: ["trash"],
@@ -23,12 +25,14 @@ const ALSO: Readonly<Record<string, readonly string[]>> = {
   garbage: ["trash"],
   grave: ["gravestone", "headstone"],
   light: ["lamp", "lantern", "candle", "sconce", "torch"],
+  gutter: ["downpipe"],
   loo: ["toilet"],
   lorry: ["boxtruck"],
   oven: ["stove"],
   picture: ["painting"],
   rock: ["boulder"],
   rubbish: ["trash"],
+  satellite: ["dish"],
   settee: ["sofa"],
   shelf: ["shelves", "bookshelf", "bookcase"],
   stone: ["rock", "boulder"],

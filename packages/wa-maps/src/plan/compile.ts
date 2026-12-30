@@ -405,9 +405,10 @@ function standPiece(room: RoomBuilder, piece: PlanPiece): void {
   if (piece.anchor !== undefined) {
     if (piece.on) {
       room.stampPrefab({ ...prefab, class: "drape" }, piece.x, piece.y, {
-        anchorRow: piece.anchor,
+        anchorRow: piece.anchor + (piece.over ? 1 : 0),
         drapeDetail: true,
-        collide: prefab.h > 1 && !piece.walk,
+        onTop: true,
+        collide: prefab.h > 1 && !piece.walk && !piece.over,
       });
       return;
     }
@@ -416,12 +417,16 @@ function standPiece(room: RoomBuilder, piece: PlanPiece): void {
       room.stampPrefab({ ...prefab, class: "drape" }, piece.x, piece.y, {
         anchorRow: piece.anchor + 1,
         drapeDetail: true,
+        onTop: true,
       });
       return;
     }
     // Hung on a wall: laid over it in the wall's band, on a layer of its own,
     // so a window it crosses keeps its top.
-    room.stampPrefab({ ...prefab, class: "drape" }, piece.x, piece.y, { anchorRow: piece.anchor });
+    room.stampPrefab({ ...prefab, class: "drape" }, piece.x, piece.y, {
+      anchorRow: piece.anchor,
+      onTop: true,
+    });
     return;
   }
   if (raiseFront(room, piece)) return;

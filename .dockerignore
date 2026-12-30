@@ -185,6 +185,8 @@ packages/wa-maps/packs/*
 !packages/wa-maps/packs/city-fronts.ts
 !packages/wa-maps/packs/city-streets.ts
 !packages/wa-maps/packs/clean-cars.generated.ts
+!packages/wa-maps/packs/fittings-art.generated.ts
+!packages/wa-maps/packs/fittings.ts
 !packages/wa-maps/packs/interior-curation.ts
 !packages/wa-maps/packs/interior-curation.generated.ts
 !packages/wa-maps/packs/lit-shops.ts

@@ -10,6 +10,7 @@ import {
   validateBuildingRecord,
 } from "../../packs/building-bands.ts";
 import { blockFloors } from "../../packs/block-floors.ts";
+import { blockIronwork, buildingIronwork } from "../../packs/balconies.ts";
 import { CITY_CORNER_PACKS } from "../../packs/bent-walls.ts";
 import { assembled, assembly, blockFronts, blockGroup, canBend, cornerArt, type BlockFront } from "../../packs/building-assembly.ts";
 import {
@@ -93,6 +94,7 @@ function applyMember(
         return { record: one, windows, ...(door ? { door } : {}) };
       }),
     );
+    room.stampIronwork(blockIronwork(records).ironwork);
     return;
   }
   const yBase = record.y + record.depth - 1;
@@ -119,7 +121,7 @@ function applyMember(
       ...(front ? { door: front } : {}),
       ...(windows.length ? { windows } : {}),
     });
-    room.stampIronwork(record);
+    room.stampIronwork(buildingIronwork(record));
     return;
   }
   room.stampBandedBuilding(record.x, yBase, record.width, {
@@ -131,7 +133,7 @@ function applyMember(
     ...(front ? { door: front } : {}),
     ...(windows.length ? { windows } : {}),
   });
-  room.stampIronwork(record);
+  room.stampIronwork(buildingIronwork(record));
 }
 
 function applyTimberRecord(

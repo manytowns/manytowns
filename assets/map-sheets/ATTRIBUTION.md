@@ -13,6 +13,7 @@ Do not hand-edit this build artifact.
 
 | Asset folder | Title | Vendor | Elected license | Authors / credits | Source |
 | --- | --- | --- | --- | --- | --- |
+| `building-fittings` | What hangs on walls and stands on flat roofs | Manytowns, with AI tools | CC-BY-SA-4.0 | Manytowns, with AI tools; detailed credits: credits/building-fittings/CREDITS.txt | https://github.com/manytowns/manytowns |
 | `home-objects` | Home Objects | Jannax | CC0-1.0 | Jannax | https://opengameart.org/content/home-objects |
 | `lpc-beach-desert` | [LPC] Beach / Desert | bluecarrot16 | CC-BY-SA-3.0 | bluecarrot16, Guillaume Lecollinet, Johann Charlot, cynicmusic, Surt, vk, Yar, Michele Bucelli (Buch), Richard Kettering (Jetrel), Zachariah Husiar (Zabin), Hyptosis, Lanea Zimmerman (Sharm), Frode Lindeijer (Modanung), Leonard Pabin, Ali-G, William Thompson, Evol Online (Alige, Coolkid782, Hal9000, Len, Reid); detailed credits: credits/lpc-beach-desert/lpc-beach-desert/CREDITS-beach-desert.txt | https://opengameart.org/content/lpc-beach-desert |
 | `lpc-brick-edging` | [LPC] Brick Wall Block Edging | Sharm / Eliza Wyatt | OGA-BY-3.0 | Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling); detailed credits: credits/lpc-brick-edging/SOURCE.txt | https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles |

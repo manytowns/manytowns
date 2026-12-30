@@ -39,7 +39,7 @@ import {
   type FinishCell,
   type FinishWindow,
 } from "../../../packs/brick-fronts.ts";
-import { buildingIronwork, type IronCell } from "../../../packs/balconies.ts";
+import { type IronCell, type Ironwork } from "../../../packs/balconies.ts";
 import {
   CITY_FRONTS,
   cityPiece,
@@ -337,9 +337,9 @@ export function withBandedBuildings<TBase extends Ctor<RoomBuilderCore & WithPre
       }
     }
 
-    /** The balconies, galleries and fire escape of a brick building. */
-    stampIronwork(record: BuildingRecord): void {
-      for (const { row, cells } of buildingIronwork(record)) {
+    /** The balconies, galleries and fire escapes of a building. */
+    stampIronwork(ironwork: readonly Ironwork[]): void {
+      for (const { row, cells } of ironwork) {
         if (row >= this.height) {
           throw new Error(`stampIronwork: row ${row} under a balcony is off the map`);
         }
@@ -348,7 +348,7 @@ export function withBandedBuildings<TBase extends Ctor<RoomBuilderCore & WithPre
           cells.filter(({ layer }) => layer !== "foot").map(({ x, y }) => [`${x},${y}`, { x, y }]),
         );
         this.placeExtent({
-          label: `ironwork@(${record.x},${row})`,
+          label: `ironwork@(${cells[0]!.x},${row})`,
           anchorRow: row,
           extent: [
             ...[...above.values()].map((c) => ({ ...c, band: "above" as const })),

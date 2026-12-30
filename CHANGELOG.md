@@ -6,6 +6,13 @@ What changed for people who play or run a game, newest first.
 
 ### Added
 
+- **Things hang on walls and stand on flat roofs in the map maker.** Put a sign on a wall or a tank on a roof, and it
+  goes where the building goes, up and down with it too. A wide one moves a tile aside to fit. Anything but trees, cars
+  and whole house fronts can stand on a flat roof. On a wall or a roof, nothing is in people's way.
+- **29 new things for walls and roofs**: awnings, sign boards to leave blank, downpipes, wall ladders, vents, a satellite
+  dish, solar panels, a billboard, a steel tank and more. Many of them can be dragged to size. The ladders are for show.
+- **Balconies and fire escapes on flat blocks**, with walls 8 tiles high or more. On a part that stands on another's roof,
+  they hang where its wall can be seen.
 - **One command backs up a town, and one puts it back**, on the same computer or another: `scripts/backup.sh` and
   `scripts/restore.sh`. People can play while a backup is made. Copies made with the commands that were in the guide lack
   what rooms remember, the pictures sent with reports and who may read the database, so make a new one. See "Looking
