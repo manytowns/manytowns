@@ -116,15 +116,41 @@ function preparedCollection(
     "/manager/assets/add/prop",
     "/manager/assets/add/pack",
   ]);
+  const preparedPacks = value.preparedPacks
+    ? [
+        ...new Map(
+          value.preparedPacks
+            .filter(
+              (pack) =>
+                safeId(pack.id) &&
+                Number.isSafeInteger(pack.preparedCount) &&
+                pack.preparedCount >= 0,
+            )
+            .map((pack) => [
+              pack.id,
+              {
+                id: pack.id,
+                label: safeLabel(pack.label, "Prepared pack"),
+                preparedCount: pack.preparedCount,
+              },
+            ]),
+        ).values(),
+      ].sort((a, b) => lexical(a.label, b.label) || lexical(a.id, b.id))
+    : undefined;
   return {
     id: value.id,
     label: safeLabel(value.label, "Prepared collection"),
     origin: { id: value.origin.id, label: safeLabel(value.origin.label, "Prepared art") },
     recordCount: 0,
-    packCount: value.packCount,
-    ...(Number.isSafeInteger(value.preparedCount) && value.preparedCount! >= 0
-      ? { preparedCount: value.preparedCount }
-      : {}),
+    packCount: preparedPacks?.length ?? value.packCount,
+    ...(preparedPacks
+      ? {
+          preparedPacks,
+          preparedCount: preparedPacks.reduce((total, pack) => total + pack.preparedCount, 0),
+        }
+      : Number.isSafeInteger(value.preparedCount) && value.preparedCount! >= 0
+        ? { preparedCount: value.preparedCount }
+        : {}),
     ...(value.preparationHref && hrefs.has(value.preparationHref)
       ? { preparationHref: value.preparationHref }
       : {}),
@@ -177,19 +203,19 @@ function originOf(
   item: WorldPropManifestItem | undefined,
   layer: Layer | undefined,
 ): PropAssetOrigin {
-  let kind = layer?.kind ?? ("core" as PropAssetOriginKind);
-  let id = layer?.id ?? "core";
-  let label = layer?.label ?? "Engine core";
+  let kind = layer?.kind ?? ("unknown" as PropAssetOriginKind);
+  let id = layer?.id ?? "installed";
+  let label = layer?.label ?? "Installed props";
   if (!layer && item) {
     const theme = /^themes\/([a-z0-9-]+)\//u.exec(item.sourceAtlas.path)?.[1];
-    if (theme) {
+    if (theme && (THEMES as readonly string[]).includes(theme)) {
       kind = "theme";
       id = `theme:${theme}`;
       label = words(theme);
-    } else if (item.sourceAtlas.path.startsWith("games/")) {
-      kind = "unknown";
-      id = "installed";
-      label = "Installed props";
+    } else if (item.sourceAtlas.path.startsWith("assets/")) {
+      kind = "core";
+      id = "core";
+      label = "Engine core";
     }
   }
   if (!item) {
@@ -203,12 +229,19 @@ function originOf(
   const packKey = /^[a-z0-9][a-z0-9-]{0,63}$/iu.test(pack)
     ? pack
     : createHash("sha256").update(pack).digest("hex").slice(0, 16);
+  const packId = `${id}:${packKey}`;
   return {
     id: kind,
     kind,
     label: ORIGIN_LABELS[kind],
     collection: { id, label },
-    pack: { id: `${id}:${packKey}`, label: safeLabel(words(pack), "Source pack") },
+    pack: {
+      id:
+        packId.length <= 128
+          ? packId
+          : `${id}:${createHash("sha256").update(pack).digest("hex").slice(0, 16)}`,
+      label: safeLabel(words(pack), "Source pack"),
+    },
   };
 }
 
@@ -263,14 +296,19 @@ function preparedThemes(): readonly PropAssetCollectionSummary[] {
   if (themeCollections) return themeCollections;
   themeCollections = THEMES.map((name): PropAssetCollectionSummary => {
     let preparedCount = 0,
-      packCount = 0,
       valid = false;
+    const packs = new Map<string, { id: string; label: string; preparedCount: number }>();
     try {
       const manifest = loadWorldPropManifest(
         join(REPO_ROOT, "themes", name, "props/manifest.json"),
       );
       preparedCount = manifest.itemCount;
-      packCount = new Set(manifest.items.map((item) => item.sourceAtlas.packName)).size;
+      for (const item of manifest.items) {
+        const { pack } = originOf(item, { kind: "theme", id: `theme:${name}`, label: words(name) });
+        const current = packs.get(pack.id) ?? { ...pack, preparedCount: 0 };
+        current.preparedCount++;
+        packs.set(pack.id, current);
+      }
       valid = true;
     } catch {
       /* Missing prepared files are blocked, never treated as runtime inclusion. */
@@ -281,7 +319,8 @@ function preparedThemes(): readonly PropAssetCollectionSummary[] {
       origin: { id: "theme", label: "Theme" },
       recordCount: 0,
       preparedCount,
-      packCount,
+      packCount: packs.size,
+      preparedPacks: [...packs.values()],
       preparationHref: "/manager/assets/add",
       inclusion: {
         state: valid ? "available" : "blocked",
@@ -332,6 +371,8 @@ function matches(
     asset.group?.name,
     asset.group?.kind,
     asset.group?.look,
+    asset.group?.facing,
+    asset.group?.facing ? FACINGS[asset.group.facing] : undefined,
     asset.origin.label,
     asset.origin.collection.label,
     asset.origin.pack.label,
@@ -345,23 +386,32 @@ function matches(
     .every((word) => haystack.includes(word));
 }
 
-function availableMatches(
+function preparedMatches(
   collection: PropAssetCollectionSummary,
   filter: PropAssetListFilter,
-): boolean {
+): PropAssetCollectionSummary | undefined {
   // A preparation collection has no registry publication/audience/category facts to claim.
   if (filter.presentationCategory || filter.status || filter.tier || filter.health || filter.source)
-    return false;
-  if (filter.origin && filter.origin !== collection.origin.id) return false;
-  if (filter.collection && filter.collection !== collection.id) return false;
-  if (filter.pack) return false;
-  if (!inclusionMatches(collection.inclusion, filter.inclusion)) return false;
-  const label = `${collection.label} ${collection.origin.label}`.toLowerCase();
-  return filter.q
-    .toLowerCase()
-    .split(/\s+/u)
-    .filter(Boolean)
-    .every((word) => label.includes(word));
+    return undefined;
+  if (filter.origin && filter.origin !== collection.origin.id) return undefined;
+  if (filter.collection && filter.collection !== collection.id) return undefined;
+  if (!inclusionMatches(collection.inclusion, filter.inclusion)) return undefined;
+  const words = filter.q.toLowerCase().split(/\s+/u).filter(Boolean);
+  const matchesLabel = (packLabel = "") => {
+    const label = `${collection.label} ${collection.origin.label} ${packLabel}`.toLowerCase();
+    return words.every((word) => label.includes(word));
+  };
+  if (!collection.preparedPacks) return !filter.pack && matchesLabel() ? collection : undefined;
+  const preparedPacks = collection.preparedPacks.filter(
+    (pack) => (!filter.pack || filter.pack === pack.id) && matchesLabel(pack.label),
+  );
+  if (!preparedPacks.length && (filter.pack || !matchesLabel())) return undefined;
+  return {
+    ...collection,
+    preparedPacks,
+    packCount: preparedPacks.length,
+    preparedCount: preparedPacks.reduce((total, pack) => total + pack.preparedCount, 0),
+  };
 }
 
 function cardsOf(
@@ -379,13 +429,17 @@ function cardsOf(
   const cards: PropAssetBrowserCard[] = [];
   for (const [key, members] of groups) {
     const first = members[0]!;
-    const choices = new Map<string, PropAssetBrowserAsset>();
-    for (const asset of members) {
-      if (asset.group?.aliasOf && asset.id !== selectedId) continue;
-      const choice = `${asset.group?.look ?? ""}\0${asset.group?.facing ?? "front"}`;
-      if (!choices.has(choice) || asset.id === selectedId) choices.set(choice, asset);
+    // Equal labels/facings do not prove that drawings or stable ids are equivalent.
+    const choices = members.filter((asset) => !asset.group?.aliasOf);
+    const selectedAlias = members.find((asset) => asset.id === selectedId && asset.group?.aliasOf);
+    if (selectedAlias) {
+      const target = choices.findIndex(
+        (asset) => asset.manifestKey === selectedAlias.group!.aliasOf,
+      );
+      if (target >= 0) choices[target] = selectedAlias;
+      else choices.push(selectedAlias);
     }
-    const variants = [...choices.values()].sort(
+    const variants = choices.sort(
       (a, b) =>
         lexical(a.group?.look ?? "", b.group?.look ?? "") ||
         order.indexOf(a.group?.facing ?? "front") - order.indexOf(b.group?.facing ?? "front") ||
@@ -475,9 +529,13 @@ export function projectPropAssetBrowser(
     .filter(({ asset, aliases }) => matches(asset, aliases, filter))
     .map(({ asset }) => asset);
   const activeCollections = new Set(
-    enriched
-      .filter(({ asset }) => asset.inclusion.included)
-      .map(({ asset }) => asset.origin.collection.id),
+    manifest.items.map(
+      (item) =>
+        (
+          projectedOrigin(metadata.authorizedOrigins?.get(item.manifestKey)) ??
+          originOf(item, layers.get(item.prefabName))
+        ).collection.id,
+    ),
   );
   const available = (metadata.availableCollections ?? preparedThemes())
     .map(preparedCollection)
@@ -510,19 +568,22 @@ export function projectPropAssetBrowser(
         values.set("included", included);
       }
     }
-    if (dimension !== "pack")
-      for (const collection of available) {
-        const without = { ...filter, [dimension]: undefined };
-        if (!availableMatches(collection, without)) continue;
-        const value =
-          dimension === "origin"
-            ? collection.origin
-            : dimension === "collection"
-              ? collection
-              : { id: collection.inclusion.state, label: words(collection.inclusion.state) };
+    for (const collection of available) {
+      const without = { ...filter, [dimension]: undefined };
+      const matched = preparedMatches(collection, without);
+      if (!matched) continue;
+      const options =
+        dimension === "origin"
+          ? [matched.origin]
+          : dimension === "collection"
+            ? [matched]
+            : dimension === "pack"
+              ? (matched.preparedPacks ?? [])
+              : [{ id: matched.inclusion.state, label: words(matched.inclusion.state) }];
+      for (const value of options)
         if (!values.has(value.id))
           values.set(value.id, { id: value.id, label: value.label, count: 0 });
-      }
+    }
     return [...values.values()].sort((a, b) => lexical(a.label, b.label) || lexical(a.id, b.id));
   };
   const collections = new Map<string, PropAssetCollectionSummary>();
@@ -533,17 +594,33 @@ export function projectPropAssetBrowser(
     const packs = collectionPacks.get(collection.id) ?? new Set<string>();
     packs.add(asset.origin.pack.id);
     collectionPacks.set(collection.id, packs);
+    const counts = {
+      ...(previous?.inclusionCounts ?? { included: 0, awaitingReview: 0, blocked: 0 }),
+    };
+    if (asset.inclusion.included) counts.included++;
+    if (asset.inclusion.state === "awaiting-review") counts.awaitingReview++;
+    if (asset.inclusion.state === "blocked") counts.blocked++;
+    const state =
+      counts.blocked > 0 ? "blocked" : counts.awaitingReview > 0 ? "awaiting-review" : "included";
     collections.set(collection.id, {
       ...collection,
       origin: { id: asset.origin.id, label: asset.origin.label },
-      inclusion:
-        previous?.inclusion.state === "awaiting-review" ? previous.inclusion : asset.inclusion,
+      inclusion: {
+        state,
+        included: counts.included > 0,
+        preparation:
+          state === "included" ? "none" : counts.included > 0 ? "review" : "configure-build",
+        explanation: `${counts.included} included; ${counts.awaitingReview} awaiting review; ${counts.blocked} blocked. Publication and audience are separate checks.`,
+      },
+      inclusionCounts: counts,
       recordCount: (previous?.recordCount ?? 0) + 1,
       packCount: packs.size,
     });
   }
-  for (const collection of available)
-    if (availableMatches(collection, filter)) collections.set(collection.id, collection);
+  for (const collection of available) {
+    const matched = preparedMatches(collection, filter);
+    if (matched) collections.set(matched.id, matched);
+  }
   const allCards = cardsOf(filtered, filter.selectedId);
   const totalPages = Math.max(1, Math.ceil(allCards.length / filter.pageSize));
   const groupPage = Math.min(filter.page, totalPages);

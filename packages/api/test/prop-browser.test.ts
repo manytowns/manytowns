@@ -103,6 +103,79 @@ const project = (rows = records(), query = filter()) =>
   projectPropAssetBrowser(rows, manifest, query, { groupOf, availableCollections: [] });
 
 describe("deployment prop browser projection", () => {
+  it("preserves distinct non-alias ids when unrelated packs share look and facing labels", () => {
+    const other = item("FIXTURE_CHAIR_OTHER", "Other blue chair", {
+      manifestKey: "mt:other:FIXTURE_CHAIR_OTHER",
+      namespace: "other",
+      sourceAtlas: { ...blue.sourceAtlas, packName: "props-other-chairs" },
+    });
+    const source = { ...manifest, items: [...manifest.items, other], itemCount: 6 };
+    const rows = [...records(), record(other)];
+    const result = projectPropAssetBrowser(rows, source, filter(), {
+      groupOf,
+      availableCollections: [],
+    });
+    const chair = result.browser.cards.find((card) => card.name === "Chair")!;
+    expect(chair.variants.map((asset) => asset.id)).toContain(`registry-${blue.prefabName}`);
+    expect(chair.variants.map((asset) => asset.id)).toContain(`registry-${other.prefabName}`);
+    expect(chair.variantCount).toBe(4);
+    const selected = projectPropAssetBrowser(
+      rows,
+      source,
+      filter({ selectedId: `registry-${alias.prefabName}` }),
+      { groupOf, availableCollections: [] },
+    ).browser.cards.find((card) => card.name === "Chair")!;
+    expect(selected.variants.map((asset) => asset.id)).toContain(`registry-${alias.prefabName}`);
+    expect(selected.variants.map((asset) => asset.id)).toContain(`registry-${other.prefabName}`);
+    expect(selected.variants.map((asset) => asset.id)).not.toContain(`registry-${blue.prefabName}`);
+  });
+
+  it("summarizes mixed source states independently of display order", () => {
+    const mixed = [
+      record(blue, { healthStatus: "invalid" }),
+      record(blueBack, { healthStatus: "pending" }),
+      record(green),
+    ];
+    const first = project(mixed).browser.collections[0]!;
+    expect(first.inclusion).toMatchObject({
+      state: "blocked",
+      included: true,
+      preparation: "review",
+    });
+    expect(first.inclusionCounts).toEqual({ included: 3, awaitingReview: 1, blocked: 1 });
+    const changedOrder = mixed.map((entry, index) => ({
+      ...entry,
+      asset: { ...entry.asset, displayName: ["Z blocked", "A review", "B included"][index]! },
+    }));
+    const second = project(changedOrder).browser.collections[0]!;
+    expect(second.inclusion).toEqual(first.inclusion);
+    expect(second.inclusionCounts).toEqual(first.inclusionCounts);
+  });
+
+  it("searches visible facing labels as well as names", () => {
+    const result = project(records(), filter({ q: "Chair Away" }));
+    expect(result.items.map((asset) => asset.manifestKey)).toEqual([blueBack.manifestKey]);
+    expect(
+      project(records(), filter({ q: "Chair back" })).items.map((asset) => asset.manifestKey),
+    ).toEqual([blueBack.manifestKey]);
+  });
+
+  it("does not claim an unclassified included atlas comes from the engine", () => {
+    const unknown = item("FIXTURE_UNKNOWN", "Unclassified chair", {
+      sourceAtlas: { ...blue.sourceAtlas, path: "other/source.png" },
+    });
+    const source = { ...manifest, items: [blue, unknown], itemCount: 2 };
+    const result = projectPropAssetBrowser([record(blue), record(unknown)], source, filter(), {
+      availableCollections: [],
+    });
+    expect(
+      result.items.find((asset) => asset.manifestKey === unknown.manifestKey)!.origin,
+    ).toMatchObject({ id: "unknown", kind: "unknown", label: "Unknown origin" });
+    expect(result.items.find((asset) => asset.manifestKey === blue.manifestKey)!.origin.kind).toBe(
+      "core",
+    );
+  });
+
   it("pages whole groups separately from the retained record table", () => {
     const first = project(records(), filter({ pageSize: 1 }));
     expect(first.items).toHaveLength(1);
@@ -302,6 +375,67 @@ describe("deployment prop browser projection", () => {
     ).toEqual([]);
   });
 
+  it("combines authorized preparation origin, collection, pack and search filters", () => {
+    const available: PropAssetCollectionSummary = {
+      id: "theme:garden",
+      label: "Garden",
+      origin: { id: "theme", label: "Theme" },
+      recordCount: 0,
+      preparedCount: 14,
+      packCount: 2,
+      preparedPacks: [
+        { id: "theme:garden:seats", label: "Seats", preparedCount: 8 },
+        { id: "theme:garden:pots", label: "Pots", preparedCount: 6 },
+      ],
+      preparationHref: "/manager/assets/add",
+      inclusion: {
+        state: "available",
+        included: false,
+        preparation: "configure-build",
+        explanation: "Configure and build before use.",
+      },
+    };
+    const query = filter({
+      inclusion: "available",
+      origin: "theme",
+      collection: "theme:garden",
+      pack: "theme:garden:seats",
+      q: "garden seats",
+    });
+    const run = (patch: Partial<PropAssetListFilter> = {}) =>
+      projectPropAssetBrowser(
+        [],
+        manifest,
+        { ...query, ...patch },
+        {
+          availableCollections: [available],
+        },
+      );
+    const result = run();
+    expect(result.items).toEqual([]);
+    expect(result.browser.cards).toEqual([]);
+    expect(result.browser.recordCount).toBe(0);
+    expect(result.browser.collections).toEqual([
+      {
+        ...available,
+        packCount: 1,
+        preparedCount: 8,
+        preparedPacks: [available.preparedPacks![0]],
+      },
+    ]);
+    expect(result.browser.facets.packs).toEqual([
+      { id: "theme:garden:seats", label: "Seats", count: 0 },
+    ]);
+    expect(run({ q: "garden" }).browser.facets.packs).toEqual([
+      { id: "theme:garden:pots", label: "Pots", count: 0 },
+      { id: "theme:garden:seats", label: "Seats", count: 0 },
+    ]);
+    expect(run({ pack: "theme:garden:missing" }).browser.collections).toEqual([]);
+    expect(run({ q: "pots" }).browser.collections).toEqual([]);
+    expect(run({ origin: "core" }).browser.collections).toEqual([]);
+    expect(run({ collection: "theme:other" }).browser.collections).toEqual([]);
+  });
+
   it("uses only whitelisted origin labels for included manifest identities", () => {
     const approved: PropAssetOrigin & { privatePath?: string } = {
       id: "setting",
@@ -341,6 +475,15 @@ describe("deployment prop browser projection", () => {
       preparedCount: 14,
       packCount: 2,
       privatePath: "/private/source.png",
+      preparedPacks: [
+        {
+          id: "theme:garden:seats",
+          label: "Seats",
+          preparedCount: 8,
+          privatePath: "/private/pack.png",
+        },
+        { id: "/private/invalid", label: "Invalid", preparedCount: 6 },
+      ],
       preparationHref: "https://example.com/outside",
       inclusion: {
         state: "available" as const,
@@ -357,5 +500,11 @@ describe("deployment prop browser projection", () => {
     expect(result.browser.collections[0]!.inclusion).not.toHaveProperty("privateSheet");
     expect(result.browser.collections[0]).not.toHaveProperty("preparationHref");
     expect(result.browser.collections[0]!.recordCount).toBe(0);
+    expect(result.browser.collections[0]!.preparedPacks).toEqual([
+      { id: "theme:garden:seats", label: "Seats", preparedCount: 8 },
+    ]);
+    expect(result.browser.collections[0]!.packCount).toBe(1);
+    expect(result.browser.collections[0]!.preparedCount).toBe(8);
+    expect(JSON.stringify(result)).not.toContain("/private/");
   });
 });

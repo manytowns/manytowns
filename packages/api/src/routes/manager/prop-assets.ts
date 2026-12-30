@@ -147,7 +147,7 @@ export interface PropAssetBrowserCard {
   groupKind?: string;
   selectedId: string;
   variants: PropAssetBrowserAsset[];
-  /** Visible distinct look/facing choices, after equivalent aliases are suppressed. */
+  /** Visible stable prop choices, after explicit equivalent aliases are suppressed. */
   variantCount: number;
   /** Matching registry rows, including aliases retained by the administration table. */
   recordCount: number;
@@ -164,6 +164,10 @@ export interface PropAssetCollectionSummary extends PropAssetIdentityLabel {
   recordCount: number;
   /** Prepared source definitions, distinct from included registry records. */
   preparedCount?: number;
+  /** Authorized preparation metadata only; these are not registry row ids. */
+  preparedPacks?: Array<PropAssetIdentityLabel & { preparedCount: number }>;
+  /** Overlapping physical-inclusion and source-review facts for matching registry records. */
+  inclusionCounts?: { included: number; awaitingReview: number; blocked: number };
   packCount: number;
   /** A preparation entry point, never an activation or publication action. */
   preparationHref?: string;
