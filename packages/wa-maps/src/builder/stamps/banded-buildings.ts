@@ -29,6 +29,7 @@ import {
   type WallFamily,
 } from "../../../packs/building-bands.ts";
 import { bentTile } from "../../../packs/bent-walls.ts";
+import { isSlope } from "../../../packs/sloped-roofs.ts";
 import { blockGroup, canBend, cornerArt } from "../../../packs/building-assembly.ts";
 import { blockParts } from "../../../packs/building-footprint.ts";
 import { gameTops, type GameWall } from "../../game-props.ts";
@@ -641,7 +642,7 @@ export function withBandedBuildings<TBase extends Ctor<RoomBuilderCore & WithPre
 
     /**
      * Flat blocks that make up one building, or a single one (packs/building-assembly.ts): walls of
-     * any height, and the whole of each flat roof over them. What nobody can stand before is over
+     * any height, and the whole of each roof over them. What nobody can stand before is over
      * whoever walks by: the roofs, and a wall that stands on a lower roof.
      */
     stampFlatBlocks(
@@ -659,8 +660,10 @@ export function withBandedBuildings<TBase extends Ctor<RoomBuilderCore & WithPre
         if (!fam) throw new Error(`stampFlatBlocks: unknown wall family "${family}"`);
         const top = gameTops()[record.roofFamily];
         const flat = FLAT_ROOF_FAMILIES.find(({ id }) => id === record.roofFamily);
-        if (!top && !flat) throw new Error(`stampFlatBlocks: unknown roof "${record.roofFamily}"`);
-        const bent = record.corners && canBend(record) ? cornerArt(record) : undefined;
+        const isSloped = isSlope(record.roofRecipe);
+        if (!top && !flat && !isSloped) throw new Error(`stampFlatBlocks: unknown roof "${record.roofFamily}"`);
+        const bent =
+          isSloped || (record.corners && canBend(record)) ? cornerArt(record) : undefined;
         return { fam, top, flat, bent };
       });
       for (const { row, below, above, solid } of blockParts(records)) {

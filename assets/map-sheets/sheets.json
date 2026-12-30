@@ -1,5 +1,5 @@
 {
-  "version": "fdc91035e8b64319",
+  "version": "f563b595acf464c1",
   "sheets": [
     "lpc-fence",
     "lpc-street-light",
@@ -79,6 +79,16 @@
     "city-corners-cream",
     "city-corners-slate",
     "city-corners-soot",
+    "sloped-slate-mauve",
+    "sloped-slate-pale",
+    "sloped-cobalt",
+    "sloped-green-shingle",
+    "sloped-red-tile",
+    "sloped-brown-shingle",
+    "sloped-white-shake",
+    "sloped-dark-slate",
+    "sloped-maroon",
+    "sloped-dark-green",
     "props-cars-clean",
     "props-authored-everyday-bright",
     "props-authored-everyday-food",

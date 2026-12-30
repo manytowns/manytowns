@@ -6,6 +6,7 @@
  */
 import { gameTops, gameWalls } from "../src/game-props.ts";
 import { bentRoof, bentWall, cityCorners, isOpenCorner, type BentArt, type CornerPlace } from "./bent-walls.ts";
+import { gableRows, isSlope, roofEnds, slopedRoof, slopedSheet } from "./sloped-roofs.ts";
 import {
   BLOCK_DEPTH,
   BLOCK_WALL_ROWS,
@@ -41,8 +42,9 @@ export interface BlockCell {
   around: string;
   /** For a wall that stands on a lower roof: nobody can walk in front of it. */
   raised?: true;
-  /** At a corner that is cut off or round: which piece it is (packs/bent-walls.ts). It doesn't fill
-   * its tile, so what is behind it has a cell there too, earlier in the list. */
+  /** At a corner that is cut off or round, or on a sloped roof: which piece it is (packs/bent-walls.ts,
+   * packs/sloped-roofs.ts). Where it doesn't fill its tile, what is behind it has a cell there too,
+   * earlier in the list. */
   bent?: number;
   /** Something behind it is over whoever walks by, and is anchored on this row: it goes over that. */
   over?: number;
@@ -80,8 +82,8 @@ export function canBend(block: BuildingRecord): boolean {
 }
 
 /** What the corners of such a block are drawn from: its wall, its roof, and the edge that goes over
- * one of the engine's roofs. */
-export function cornerArt({ floors, roofFamily }: BuildingRecord): {
+ * one of the engine's roofs. All of a sloped roof is drawn so. */
+export function cornerArt({ floors, roofFamily, roofRecipe }: BuildingRecord): {
   wall: BentArt;
   top: BentArt;
   edge?: BentArt;
@@ -90,6 +92,9 @@ export function cornerArt({ floors, roofFamily }: BuildingRecord): {
   const wall = gameWalls()[family]?.bent;
   const top = gameTops()[roofFamily]?.bent;
   const city = cityCorners(wall ? "brick-slate" : family);
+  if (isSlope(roofRecipe)) {
+    return { wall: wall ?? city.wall, top: { pack: slopedSheet(roofFamily), row: 0 } };
+  }
   const flat = FLAT_ROOF_FAMILIES.find(({ id }) => id === roofFamily);
   return {
     wall: wall ?? city.wall,
@@ -103,6 +108,10 @@ const CORNERS: readonly CornerPlace[] = [
   ["south", "west"],
   ["south", "east"],
 ];
+
+/** Blocks with the same one share a roof where they are as high as each other. */
+const roofOf = ({ roofFamily, roofRecipe = "" }: BuildingRecord): string =>
+  `${roofRecipe} ${roofFamily}`;
 
 /** What is seen of these blocks, once each lies over what is behind it. */
 export function blockGroup(blocks: readonly BuildingRecord[]): BlockGroup {
@@ -120,7 +129,7 @@ export function blockGroup(blocks: readonly BuildingRecord[]): BlockGroup {
     const tile = {
       of,
       height: blockWallRows(block),
-      roof: block.roofFamily,
+      roof: roofOf(block),
       wall: block.floors[0]!.family,
     };
     for (let y = block.y; y < block.y + block.depth; y++) {
@@ -155,7 +164,7 @@ export function blockGroup(blocks: readonly BuildingRecord[]): BlockGroup {
       const highest = others.sort((a, b) => blockWallRows(b.other) - blockWallRows(a.other))[0];
       if (!highest) return undefined;
       const { other, i } = highest;
-      const [roof, wall] = [other.roofFamily, other.floors[0]!.family];
+      const [roof, wall] = [roofOf(other), other.floors[0]!.family];
       return { x, y, of: i, height: blockWallRows(other), roof, wall };
     };
     let isBent = false;
@@ -194,7 +203,9 @@ export function blockGroup(blocks: readonly BuildingRecord[]): BlockGroup {
   const lay = (cell: BlockCell) => {
     const behind = seen.get(key(cell.x, cell.y)) ?? [];
     const others = behind.filter(
-      (one) => (one.of !== cell.of || cell.raised) && (one.kind === "roof" || one.raised),
+      (one) =>
+        (one.of !== cell.of || cell.raised || (one.raised && one.bent === undefined)) &&
+        (one.kind === "roof" || one.raised),
     );
     const over = Math.max(rowOf(cell.of), ...others.map((one) => one.over ?? rowOf(one.of)));
     seen.set(key(cell.x, cell.y), [...behind, { ...cell, ...(others.length ? { over } : {}) }]);
@@ -207,8 +218,17 @@ export function blockGroup(blocks: readonly BuildingRecord[]): BlockGroup {
         ),
       ),
     );
+  const { slopes, gables } = slopedCells([...plan.values()], blocks);
   // From the back to the front.
-  for (const tile of [...plan.values()].sort((a, b) => a.y - b.y)) {
+  const tiles = [...plan.values()].sort((a, b) => a.y - b.y);
+  tiles.forEach((tile, i) => {
+    drawTile(tile);
+    // A sloped roof lies over the walls under it.
+    if (tiles[i + 1]?.y === tile.y) return;
+    for (const { cell, isFull } of slopes.get(tile.y) ?? []) (isFull ? fill : lay)(cell);
+  });
+
+  function drawTile(tile: Tile): void {
     const { x, y, of, height, wall } = tile;
     const lower = under.get(key(x, y));
     if (lower) {
@@ -219,13 +239,17 @@ export function blockGroup(blocks: readonly BuildingRecord[]): BlockGroup {
     const { corners } = blocks[of]!;
     const roofCell = { x, y: top, of, kind: "roof" as const, around: joinsOf(tile) };
     const piece = bend ? bentRoof(corners!, bend.place, bend.x, bend.y) : "all";
-    if (piece === "all") fill(roofCell);
+    if (isSlope(blocks[of]!.roofRecipe)) {
+      // Its pieces come after the walls.
+    } else if (piece === "all") fill(roofCell);
     else if (piece !== "none") lay({ ...roofCell, bent: piece });
     const low = heightAt(x, y + 1);
-    if (low >= height) continue;
+    if (low >= height) return;
     /** Whether the wall beside it runs on, this many rows from its top. */
     const runsOn = (beside: number, row: number) => {
       const other = at(beside, y);
+      // It goes on behind a wing that comes forward.
+      if (other && Math.min(other.height, heightAt(beside, y + 1)) >= height) return true;
       return (
         other?.height === height && other.wall === wall && height - heightAt(beside, y + 1) > row
       );
@@ -236,11 +260,16 @@ export function blockGroup(blocks: readonly BuildingRecord[]): BlockGroup {
         const cell = { x, y: y - low - up, of, kind: "wall" as const, around: "", bent: piece };
         lay(low > 0 ? { ...cell, raised: true } : cell);
       }
-      continue;
+      return;
     }
-    for (let row = 0; row < rows; row++) {
-      const [up, down] = [row > 0, row < rows - 1];
-      const [west, east] = [runsOn(x - 1, row), runsOn(x + 1, row)];
+    // Under a gable the wall goes on up to the roof.
+    const over = gables.get(key(x, y)) ?? 0;
+    for (let row = -over; row < rows; row++) {
+      const [up, down] = [row > 0 || over > 0, row < rows - 1];
+      const [west, east] = [x - 1, x + 1].map((beside) => row < 0 || runsOn(beside, row)) as [
+        boolean,
+        boolean,
+      ];
       const around = codeOf([west, up, east, east, east, down, west, west]);
       const cell = { x, y: top + 1 + row, of, kind: "wall" as const, around };
       fill(low > 0 ? { ...cell, raised: true } : cell);
@@ -257,6 +286,77 @@ export function blockGroup(blocks: readonly BuildingRecord[]): BlockGroup {
     else if (bend.place[0] === "south") open.push({ x, y });
   }
   return { cells: [...seen.values()].flat(), ground, open };
+}
+
+/** The pieces of the sloped roofs over this ground, by the row of it they are over, and how many rows
+ * of wall go up into a gable from each tile of it. */
+function slopedCells(
+  plan: readonly { x: number; y: number; of: number; height: number; roof: string }[],
+  blocks: readonly BuildingRecord[],
+): {
+  slopes: ReadonlyMap<number, { cell: BlockCell; isFull: boolean }[]>;
+  gables: ReadonlyMap<string, number>;
+} {
+  const slopes = new Map<number, { cell: BlockCell; isFull: boolean }[]>();
+  const gables = new Map<string, number>();
+  const key = (x: number, y: number) => `${x},${y}`;
+  const at = new Map(plan.map((tile) => [key(tile.x, tile.y), tile]));
+  /** Under a higher block that rises out of such a roof, the roof goes on. */
+  const isUnder = (x: number, y: number, { height, roof }: (typeof plan)[number]) =>
+    (at.get(key(x, y))?.height ?? 0) > height &&
+    blocks.some(
+      (block) =>
+        blockWallRows(block) === height &&
+        roofOf(block) === roof &&
+        x >= block.x &&
+        x < block.x + block.width &&
+        y >= block.y &&
+        y < block.y + block.depth,
+    );
+  const done = new Set<string>();
+  for (const start of plan) {
+    const slope = blocks[start.of]!.roofRecipe;
+    if (!isSlope(slope) || done.has(key(start.x, start.y))) continue;
+    const ground = [{ x: start.x, y: start.y }];
+    const own = new Set([key(start.x, start.y)]);
+    // It grows as it is walked.
+    for (const { x, y } of ground) {
+      for (const [nextX, nextY] of [[x - 1, y], [x + 1, y], [x, y - 1], [x, y + 1]] as const) {
+        const next = at.get(key(nextX, nextY));
+        const isLike = next?.height === start.height && next.roof === start.roof;
+        if (own.has(key(nextX, nextY)) || !(isLike || isUnder(nextX, nextY, start))) continue;
+        own.add(key(nextX, nextY));
+        ground.push({ x: nextX, y: nextY });
+      }
+    }
+    for (const tile of own) done.add(tile);
+    const open = roofEnds(ground).filter(({ side, wide, x, y }) => {
+      if (slope === "gabled") return true;
+      // A ridge that meets a higher wall runs into it.
+      const [dx, dy] = { south: [0, 1], north: [0, -1], west: [-1, 0], east: [1, 0] }[side] as [
+        number,
+        number,
+      ];
+      return Array.from({ length: wide }, (_, i) =>
+        at.get(dx ? key(x + dx, y + i) : key(x + i, y + dy)),
+      ).every((beyond) => beyond !== undefined && beyond.height > start.height);
+    });
+    for (const end of open) {
+      if (end.side !== "south") continue;
+      gableRows(end).forEach((rows, i) => {
+        const tile = key(end.x + i, end.y);
+        if (at.get(tile)?.height === start.height) gables.set(tile, rows);
+      });
+    }
+    for (const { x, y, piece, isFull, under } of slopedRoof(ground, start.height, open)) {
+      const { of, height } = at.get(key(x, under))!;
+      if (height > start.height) continue;
+      const row = slopes.get(under) ?? [];
+      row.push({ cell: { x, y, of, kind: "roof", around: "", bent: piece }, isFull });
+      slopes.set(under, row);
+    }
+  }
+  return { slopes, gables };
 }
 
 /** A stretch of a block's front without a step in what it stands on. */
@@ -323,7 +423,33 @@ export function assembled([first, ...others]: readonly BuildingRecord[]): Buildi
   return { ...first!, ...(parts.length ? { parts } : {}) };
 }
 
-/** One part built another way. What stands on its roof goes up and down with it. */
+/** Which other parts share a sloped roof with this one. */
+function roofedWith(all: readonly BuildingRecord[], at: number): ReadonlySet<number> {
+  const from = all[at]!;
+  const found = new Set<number>();
+  if (from.kind !== "block") return found;
+  const isLike = (one: BuildingRecord) =>
+    one.kind === "block" &&
+    blockWallRows(one) === blockWallRows(from) &&
+    roofOf(one) === roofOf(from);
+  const touch = (a: BuildingRecord, b: BuildingRecord) => {
+    const across = Math.min(a.x + a.width, b.x + b.width) - Math.max(a.x, b.x);
+    const along = Math.min(a.y + a.depth, b.y + b.depth) - Math.max(a.y, b.y);
+    return across >= 0 && along >= 0 && across + along > 0;
+  };
+  const walked = [from];
+  for (const one of walked) {
+    all.forEach((other, i) => {
+      if (i === at || found.has(i) || !isLike(other) || !touch(one, other)) return;
+      found.add(i);
+      walked.push(other);
+    });
+  }
+  return found;
+}
+
+/** One part built another way. What stands on its roof goes up and down with it, and those that
+ * share its roof keep sharing it when that becomes a sloped one or is one. */
 export function changePart(
   record: BuildingRecord,
   at: number,
@@ -332,9 +458,21 @@ export function changePart(
   const all = assembly(record);
   const rise = next.kind === "block" ? blockWallRows(next) - blockWallRows(all[at]!) : 0;
   const on = new Set(rise ? standingOn(all, at) : []);
+  const isRoofed = roofOf(next) !== roofOf(all[at]!) && next.kind === "block";
+  const isSloped = isSlope(next.roofRecipe) || isSlope(all[at]!.roofRecipe);
+  const under = isRoofed && isSloped ? roofedWith(all, at) : new Set<number>();
   return assembled(
     all.map((one, i) => {
       if (i === at) return next;
+      if (under.has(i)) {
+        const { roofRecipe: _was, corners, ...rest } = one;
+        const { roofFamily, roofRecipe } = next;
+        return {
+          ...rest,
+          roofFamily,
+          ...(roofRecipe ? { roofRecipe } : corners ? { corners } : {}),
+        };
+      }
       if (!on.has(i)) return one;
       const wallRows = Math.min(BLOCK_WALL_ROWS.max, blockWallRows(one) + rise);
       return { ...one, wallRows };
@@ -411,7 +549,9 @@ export function withFloorOnTop(record: BuildingRecord, at: number): BuildingReco
   const all = assembly(record);
   const from = all[at]!;
   const wallRows = blockWallRows(from) + FLOOR_ROWS;
-  if (from.kind !== "block" || wallRows > BLOCK_WALL_ROWS.max) return null;
+  if (from.kind !== "block" || isSlope(from.roofRecipe) || wallRows > BLOCK_WALL_ROWS.max) {
+    return null;
+  }
   const back = Math.min(WING_STEP, from.depth - BLOCK_DEPTH.min);
   const width = Math.max(minBuildingWidth("block"), from.width - 2);
   const x = from.x + Math.floor((from.width - width) / 2);

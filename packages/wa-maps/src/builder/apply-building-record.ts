@@ -10,6 +10,7 @@ import {
   validateBuildingRecord,
 } from "../../packs/building-bands.ts";
 import { CITY_CORNER_PACKS } from "../../packs/bent-walls.ts";
+import { isSlope, SLOPED_ROOF_PACKS } from "../../packs/sloped-roofs.ts";
 import { assembled, assembly, blockFronts, blockGroup, canBend, cornerArt, type BlockFront } from "../../packs/building-assembly.ts";
 import {
   assemblyFault,
@@ -293,10 +294,11 @@ function buildingPacks(record: BuildingRecord): ProcessedPack[] {
   ];
   packs.push(...gamePropPacks().filter(({ pack }) => own.some((art) => art?.pack === pack.name)));
   if (isOfCity(record)) packs.push(PACK_CITY_FRONTS);
-  if (record.kind === "block" && record.corners && canBend(record)) {
+  if (record.kind === "block" && (isSlope(record.roofRecipe) || (record.corners && canBend(record)))) {
     const { wall, top, edge } = cornerArt(record);
-    const sheets = new Set([wall, top, edge].map((art) => art?.pack));
-    packs.push(...[...CITY_CORNER_PACKS, ...gamePropPacks()].filter(({ pack }) => sheets.has(pack.name)));
+    const used = isSlope(record.roofRecipe) ? [top] : [wall, top, edge];
+    const sheets = new Set(used.map((art) => art?.pack));
+    packs.push(...[...CITY_CORNER_PACKS, ...SLOPED_ROOF_PACKS, ...gamePropPacks()].filter(({ pack }) => sheets.has(pack.name)));
   }
   return packs;
 }
@@ -304,7 +306,9 @@ function buildingPacks(record: BuildingRecord): ProcessedPack[] {
 /** Whether any of it is drawn from the modern street's sheet. */
 const isOfCity = (record: BuildingRecord): boolean =>
   record.roofRecipe === ROOF_FLAT.id ||
-  (record.kind === "block" && !Object.hasOwn(gameTops(), record.roofFamily)) ||
+  (record.kind === "block" &&
+    !record.roofRecipe &&
+    !Object.hasOwn(gameTops(), record.roofFamily)) ||
   Boolean((record.storefront && record.shopLit) || record.balconies?.length || record.fireEscape);
 
 /**

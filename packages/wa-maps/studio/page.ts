@@ -38,6 +38,7 @@ import {
   withFloorOnTop,
   withPartBeside,
 } from "../packs/building-assembly.ts";
+import { SLOPES } from "../packs/sloped-roofs.ts";
 import {
   assemblyFault,
   buildingClash,
@@ -4278,7 +4279,7 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
         : record.kind === "mansard"
           ? MANSARD_FAMILIES
           : record.kind === "block"
-            ? blockRoofFamilies()
+            ? blockRoofFamilies(record.roofRecipe)
             : roofFamiliesOf(record.roofRecipe ?? ""),
       record.roofFamily,
     );
@@ -4305,7 +4306,7 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
           { value: "timber", name: "Cabin or hall" },
           { value: "banded", name: hasOwnWalls ? "Brick or your own" : "Brick" },
           { value: "mansard", name: "Mansard" },
-          { value: "block", name: "Bunker or flat block" },
+          { value: "block", name: "Block or bunker" },
         ],
         record.kind,
         (kind) => {
@@ -4367,7 +4368,7 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
               (wallRows) => change({ ...record, wallRows }),
               tiles,
             ),
-            ...(canBend(record)
+            ...(canBend(record) && !record.roofRecipe
               ? [
                   field(
                     "Corners",
@@ -4405,6 +4406,31 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
               : []),
           ]
         : []),
+      ...(record.kind === "block"
+        ? [
+            field(
+              "Roof shape",
+              select(
+                [{ value: "", name: "Flat" }, ...named(SLOPES)],
+                record.roofRecipe ?? "",
+                (roofRecipe) => {
+                  // A sloped roof is covered with other things than a flat one, and has no corners
+                  // that are cut off or round.
+                  const { roofRecipe: was, corners, ...rest } = record;
+                  const roofFamily =
+                    Boolean(was) === Boolean(roofRecipe)
+                      ? record.roofFamily
+                      : first("roof", blockRoofFamilies(roofRecipe));
+                  change(
+                    roofRecipe
+                      ? { ...rest, roofRecipe, roofFamily }
+                      : { ...rest, roofFamily, ...(corners ? { corners } : {}) },
+                  );
+                },
+              ),
+            ),
+          ]
+        : []),
       field(
         "Roof",
         select(named(roofs), record.roofFamily, (roofFamily) => change({ ...record, roofFamily })),
@@ -4416,7 +4442,7 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
             ),
           ]
         : []),
-      ...(record.kind === "block" && Object.keys(gameTops()).length > 0
+      ...(record.kind === "block" && !record.roofRecipe && Object.keys(gameTops()).length > 0
         ? [
             foldedPieces(
               "Your own roofs",

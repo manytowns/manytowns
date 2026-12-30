@@ -426,8 +426,8 @@ and a floor is four, so what is in the middle repeats. Where that is a line that
 map maker then has it for every building it fits on, under "Your own doors" and "Your own windows". A door's picture goes
 down to the ground, so leave out what is under it.
 
-**Bunkers and other flat blocks.** Under Building, "Bunker or flat block" is a plain box: one wall, 2 to 12 tiles high, and
-over it all of its flat roof, as deep as the building is. Take slits for its windows and they are in one row, and with a
+**Blocks and bunkers.** Under Building, "Block or bunker" is a plain box: one wall, 2 to 12 tiles high, and
+over it all of its roof, as deep as the building is. The roof is flat unless you give it another shape, see below. Take slits for its windows and they are in one row, and with a
 higher wall there are more rows. Its roof can be any ground with a `block` that has nothing clear in it, such as planks,
 concrete slabs or the top of a wall.
 
@@ -439,6 +439,12 @@ with `dx` and `dy` in place of `x` and `y`, how far its left end is east, and it
 **Corners that aren't square.** "Corners" makes those of a flat block cut off or round, up to a round tower. The pieces are
 made of your own wall and roof when the sheet is, so there is nothing to draw. A corner where another part goes on stays
 square. In a map file it is `"corners": { "shape": "round", "size": 2 }`, with `cut` up to 3 tiles and `round` up to 4.
+
+**Sloped roofs that turn corners.** "Roof shape" makes the roof of a block slope, with gables or on every side. Blocks of
+one height that touch share it, so set parts against each other for an L, a T, a U or a house round a yard, and ridges,
+hips and valleys join by themselves. A higher block set into one rises out of it as a tower. Gables stand over the walls
+by half the width of their wing, so leave room behind. These roofs come in the engine's ten shingles, not in your own art
+yet. In a map file it is `"roofRecipe": "gabled"` or `"hipped"`, with one of the shingles as its `roofFamily`.
 
 **Roofs for buildings** are cut from a picture of a house whose ridge runs along the front:
 

@@ -203,6 +203,8 @@ packages/wa-maps/packs/*
 !packages/wa-maps/packs/prop-prefabs.promoted.generated.ts
 !packages/wa-maps/packs/ruined-shops.ts
 !packages/wa-maps/packs/shipped.ts
+!packages/wa-maps/packs/sloped-roofs.generated.ts
+!packages/wa-maps/packs/sloped-roofs.ts
 !packages/wa-maps/packs/timber-buildings.ts
 !packages/wa-maps/packs/types.ts
 !packages/wa-maps/packs/wrecks.ts

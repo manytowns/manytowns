@@ -20,6 +20,7 @@
  */
 
 import { MOST_CORNER, type BlockCorners } from "./bent-walls.ts";
+import { isSlope } from "./sloped-roofs.ts";
 import { gameLabel, gameRoofs, gameTops, gameWalls, type GameWall } from "../src/game-props.ts";
 import { FRONT_PREFABS } from "./brick-fronts.ts";
 import {
@@ -503,12 +504,15 @@ export const FLAT_ROOF_FAMILIES = [
   { id: "flat-clay", name: "Clay Tiles", piece: "DECK_CLAY" },
 ] as const;
 
-/** What the flat roof of a block can have: the engine's, and the floors and tops of walls a game
- * brings (JoiningGround.covers). */
-export const blockRoofFamilies = (): readonly { id: string; name: string }[] => [
-  ...FLAT_ROOF_FAMILIES,
-  ...Object.keys(gameTops()).map((id) => ({ id, name: gameLabel(id) ?? id })),
-];
+/** What the roof of a block can have. A flat one: the engine's, and the floors and tops of walls a
+ * game brings (JoiningGround.covers). A sloped one (SLOPES in packs/sloped-roofs.ts): shingles. */
+export const blockRoofFamilies = (slope?: string): readonly { id: string; name: string }[] =>
+  slope
+    ? ROOF_FAMILIES
+    : [
+        ...FLAT_ROOF_FAMILIES,
+        ...Object.keys(gameTops()).map((id) => ({ id, name: gameLabel(id) ?? id })),
+      ];
 
 /** How high the walls of a block can be, in rows. */
 export const BLOCK_WALL_ROWS = { min: 2, max: 12, usual: 3 };
@@ -720,8 +724,8 @@ export interface BuildingRecord {
   /** Footprint width (facade width) and depth (ground plan rows), in tiles. */
   width: number;
   depth: number;
-  /** Roof recipe id: ROOF_RECIPES for banded, TIMBER_RECIPES for timber
-   * (mansard has a single recipe). */
+  /** Roof recipe id: ROOF_RECIPES for banded, TIMBER_RECIPES for timber, SLOPES for a block whose
+   * roof isn't flat (mansard has a single recipe). */
   roofRecipe?: string;
   /** Roof family id ("slate-mauve" for banded, "shingle-*" for mansard). */
   roofFamily: string;
@@ -875,9 +879,13 @@ function validateBlock(record: BuildingRecord): string | null {
   if (depth < BLOCK_DEPTH.min || depth > BLOCK_DEPTH.max) {
     return `a block is ${BLOCK_DEPTH.min} to ${BLOCK_DEPTH.max} tiles deep`;
   }
-  if (!blockRoofFamilies().some((f) => f.id === roofFamily)) {
-    return `unknown flat roof "${roofFamily}"`;
+  if (record.roofRecipe !== undefined && !isSlope(record.roofRecipe)) {
+    return `unknown roof shape "${record.roofRecipe}" for a block`;
   }
+  if (!blockRoofFamilies(record.roofRecipe).some((f) => f.id === roofFamily)) {
+    return `unknown ${record.roofRecipe ? "sloped" : "flat"} roof "${roofFamily}"`;
+  }
+  if (record.roofRecipe && record.corners) return "a block with a sloped roof has square corners";
   if (record.corners) {
     const { shape, size } = record.corners;
     const most = Object.hasOwn(MOST_CORNER, shape) ? MOST_CORNER[shape] : 0;
