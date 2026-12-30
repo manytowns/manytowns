@@ -101,6 +101,7 @@ import { theme, THEME_URL } from "../theme.ts";
 import { registerHostedGameRoutes } from "./hosted-game.ts";
 import { registerWhosHereRoutes } from "./whos-here.ts";
 import { registerDoorRoutes } from "./doors.ts";
+import { registerBagRoutes } from "./bag.ts";
 import { registerHomeRoutes } from "./homes.ts";
 import { floorNow, registerGameFloorRoutes } from "./game-floor.ts";
 import { registerPaperRoutes } from "./papers.ts";
@@ -327,6 +328,7 @@ export const CHAT_MODULES: ReadonlyMap<string, URL> = new Map(
     "rp-cards",
     "rp-guide",
     "rp-help",
+    "rp-bag",
     "rp-papers",
     "rp-papers-desk",
     "rp-paper-look",
@@ -925,6 +927,7 @@ export function registerChatRoutes(
     game: (now) => loadHostedGame(db, now),
   });
   game.routes?.(app, { papers, plotCards, guideCalls, feedback, joinMeetings });
+  registerBagRoutes(app, config);
   registerPlayerArtRoutes(app, config, db, { resolveSession: sessionOf });
   registerGameFeedbackRoutes(app, config, {
     resolvePlayer: async (request) => (await staffSession(request))?.player ?? null,
