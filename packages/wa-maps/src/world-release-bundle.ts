@@ -41,6 +41,7 @@ import {
   type WorldReleaseOverlayPolicy,
   type WorldReleaseOverlaySnapshotV1,
 } from "./world-release-overlay.ts";
+import { MOST_UNPACKED_BYTES, MOST_UPLOAD_BYTES, unzipFiles } from "./unzip.ts";
 import {
   parseV5bHEvidenceBytes,
   verifyV5bHRuntimeInventory,
@@ -405,22 +406,37 @@ export function worldReleaseArchiveEntries(archivePath: string): string[] {
   return entries;
 }
 
-/** Bind record build/roster claims to files inside one private ZIP path. */
-function assertReleaseArchiveFile(
+/** Reads one file of an archive that was opened once. */
+type ArchiveReader = (entry: string) => Buffer;
+
+/**
+ * Opens an archive once, the way map storage does. A release of thousands of files took half an
+ * hour to check when each was looked up in the archive by itself.
+ */
+function releaseArchiveReader(
+  archiveBytes: Uint8Array,
+  wanted?: (entry: string) => boolean,
+): ArchiveReader {
+  const { buffer, byteOffset, byteLength } = archiveBytes;
+  const files = unzipFiles(Buffer.from(buffer, byteOffset, byteLength), MOST_UNPACKED_BYTES, wanted);
+  return (entry) => {
+    const bytes = files.get(entry);
+    if (!bytes) throw new Error(`prepared archive is missing ${entry}`);
+    return bytes;
+  };
+}
+
+/** Bind record build/roster claims to the files of one archive. */
+function assertReleaseArchiveFiles(
   record: WorldReleaseRecord,
-  archivePath: string,
+  entries: ReadonlySet<string>,
+  read: ArchiveReader,
   lpcManifestBytes: Uint8Array,
 ): string[] {
-  const entries = new Set(worldReleaseArchiveEntries(archivePath));
   if (!entries.has(V5B_H_EVIDENCE_ARCHIVE_PATH)) {
     throw new Error(`prepared archive has no ${V5B_H_EVIDENCE_ARCHIVE_PATH}`);
   }
-  const archivedEvidenceBytes = execFileSync(
-    "unzip",
-    ["-p", archivePath, V5B_H_EVIDENCE_ARCHIVE_PATH],
-    { maxBuffer: 64 * 1024 * 1024 },
-  );
-  const archivedEvidence = parseV5bHEvidenceBytes(archivedEvidenceBytes);
+  const archivedEvidence = parseV5bHEvidenceBytes(read(V5B_H_EVIDENCE_ARCHIVE_PATH));
   const archiveFileEntries = [...entries].filter((entry) => !entry.endsWith("/"));
   verifyV5bHRuntimeInventory({
     evidence: archivedEvidence,
@@ -428,17 +444,11 @@ function assertReleaseArchiveFile(
     expectedGitSha: record.gitSha,
     inventory: {
       filePaths: archiveFileEntries,
-      readFile(path) {
-        return execFileSync("unzip", ["-p", archivePath, path], {
-          maxBuffer: 64 * 1024 * 1024,
-        });
-      },
+      readFile: read,
     },
   });
   if (!entries.has("BUILD_ID")) throw new Error("prepared archive has no BUILD_ID");
-  const archivedBuildId = execFileSync("unzip", ["-p", archivePath, "BUILD_ID"], {
-    encoding: "utf8",
-  }).trim();
+  const archivedBuildId = read("BUILD_ID").toString("utf8").trim();
   if (archivedBuildId !== record.buildId) {
     throw new Error(
       `prepared archive BUILD_ID ${JSON.stringify(archivedBuildId)} does not match record ${record.buildId}`,
@@ -456,7 +466,7 @@ function assertReleaseArchiveFile(
     }
   }
   readReleaseArchivePlotClassificationFile(
-    archivePath,
+    read,
     [...entries],
     record.targetNamespace,
   );
@@ -465,9 +475,7 @@ function assertReleaseArchiveFile(
     if (!wamSet.has(`${tmj.slice(0, -4)}.wam`)) {
       throw new Error(`prepared archive TMJ has no matching WAM: ${tmj}`);
     }
-    const bytes = execFileSync("unzip", ["-p", archivePath, tmj], {
-      maxBuffer: 64 * 1024 * 1024,
-    });
+    const bytes = read(tmj);
     let parsed: { properties?: unknown };
     try {
       parsed = JSON.parse(bytes.toString("utf8")) as { properties?: unknown };
@@ -491,11 +499,7 @@ function assertReleaseArchiveFile(
   if (!entries.has("collections/props/PropCollection.json")) {
     throw new Error("prepared archive has no PropCollection.json");
   }
-  const archivedDrCollection = execFileSync(
-    "unzip",
-    ["-p", archivePath, "collections/props/PropCollection.json"],
-    { maxBuffer: 64 * 1024 * 1024 },
-  );
+  const archivedDrCollection = read("collections/props/PropCollection.json");
   if (archivedDrCollection.toString("utf8").trim().length === 0) {
     throw new Error("prepared archive has no non-empty PropCollection.json");
   }
@@ -511,9 +515,7 @@ function assertReleaseArchiveFile(
     if (!entries.has(archiveEntry)) {
       throw new Error(`prepared archive is missing LPC texture ${archiveEntry}`);
     }
-    const bytes = execFileSync("unzip", ["-p", archivePath, archiveEntry], {
-      maxBuffer: 64 * 1024 * 1024,
-    });
+    const bytes = read(archiveEntry);
     const expectedDigest = new URL(texture.url, "https://maps.invalid/").searchParams.get("v");
     if (sha256Hex(bytes) !== expectedDigest) {
       throw new Error(`prepared archive LPC texture digest does not match: ${archiveEntry}`);
@@ -539,8 +541,18 @@ export function assertReleaseArchive(
   archiveBytes: Uint8Array,
   lpcManifestBytes: Uint8Array,
 ): string[] {
-  return withPrivateReleaseArchive(archiveBytes, (privateArchive) =>
-    assertReleaseArchiveFile(record, privateArchive, lpcManifestBytes),
+  if (archiveBytes.byteLength > MOST_UPLOAD_BYTES) {
+    const megabytes = (bytes: number) => Math.ceil(bytes / 1024 / 1024);
+    throw new Error(
+      `prepared archive is ${megabytes(archiveBytes.byteLength)} MB; map storage takes ${megabytes(MOST_UPLOAD_BYTES)} MB at most`,
+    );
+  }
+  const entries = withPrivateReleaseArchive(archiveBytes, worldReleaseArchiveEntries);
+  return assertReleaseArchiveFiles(
+    record,
+    new Set(entries),
+    releaseArchiveReader(archiveBytes),
+    lpcManifestBytes,
   );
 }
 
@@ -559,7 +571,7 @@ function withPrivateReleaseArchive<T>(
 }
 
 function readReleaseArchivePlotClassificationFile(
-  archivePath: string,
+  read: ArchiveReader,
   archiveEntries: readonly string[],
   targetNamespace: string,
 ): PlotClassificationManifestV1 {
@@ -569,11 +581,7 @@ function readReleaseArchivePlotClassificationFile(
     );
   }
   const manifest = parsePlotClassificationManifestBytes(
-    execFileSync(
-      "unzip",
-      ["-p", archivePath, PLOT_CLASSIFICATION_MANIFEST_ARCHIVE_PATH],
-      { maxBuffer: 4 * 1024 * 1024 },
-    ),
+    read(PLOT_CLASSIFICATION_MANIFEST_ARCHIVE_PATH),
   );
   const wamEntries = archiveEntries.filter((entry) => entry.endsWith(".wam"));
   const pairs = wamEntries.map((entry, index) => {
@@ -582,10 +590,7 @@ function readReleaseArchivePlotClassificationFile(
       targetNamespace,
       `prepared archive plot classification WAM ${index}`,
     );
-    const bytes = execFileSync("unzip", ["-p", archivePath, entry], {
-      maxBuffer: 64 * 1024 * 1024,
-    });
-    return [path, bytes] as const;
+    return [path, read(entry)] as const;
   });
   assertPlotClassificationParity(manifest, {
     inventoryPaths: pairs.map(([path]) => path),
@@ -603,12 +608,13 @@ export function releaseArchivePlotClassificationManifest(
   archiveEntries: readonly string[],
   targetNamespace: string,
 ): PlotClassificationManifestV1 {
-  return withPrivateReleaseArchive(archiveBytes, (privateArchive) =>
-    readReleaseArchivePlotClassificationFile(
-      privateArchive,
-      archiveEntries,
-      targetNamespace,
+  return readReleaseArchivePlotClassificationFile(
+    releaseArchiveReader(
+      archiveBytes,
+      (entry) => entry.endsWith(".wam") || entry === PLOT_CLASSIFICATION_MANIFEST_ARCHIVE_PATH,
     ),
+    archiveEntries,
+    targetNamespace,
   );
 }
 
@@ -622,34 +628,31 @@ export function releaseArchiveWamSnapshot(
   archiveEntries: readonly string[],
   targetNamespace: string,
 ): { inventoryPaths: string[]; snapshotBytes: Map<string, Buffer> } {
-  return withPrivateReleaseArchive(archiveBytes, (privateArchive) => {
-    const entries = archiveEntries.filter((entry) => entry.endsWith(".wam"));
-    if (entries.length === 0 || new Set(entries).size !== entries.length) {
-      throw new Error("prepared archive requires a unique non-empty WAM set");
+  const read = releaseArchiveReader(archiveBytes, (entry) => entry.endsWith(".wam"));
+  const entries = archiveEntries.filter((entry) => entry.endsWith(".wam"));
+  if (entries.length === 0 || new Set(entries).size !== entries.length) {
+    throw new Error("prepared archive requires a unique non-empty WAM set");
+  }
+  const pairs = entries.map((entry, index) => {
+    const path = canonicalWorldReleaseRoomPath(
+      `${targetNamespace}/${entry}`,
+      targetNamespace,
+      `prepared archive WAM ${index}`,
+    );
+    const bytes = read(entry);
+    if (bytes.byteLength === 0) {
+      throw new Error(`prepared archive WAM is empty: ${entry}`);
     }
-    const pairs = entries.map((entry, index) => {
-      const path = canonicalWorldReleaseRoomPath(
-        `${targetNamespace}/${entry}`,
-        targetNamespace,
-        `prepared archive WAM ${index}`,
-      );
-      const bytes = execFileSync("unzip", ["-p", privateArchive, entry], {
-        maxBuffer: 64 * 1024 * 1024,
-      });
-      if (bytes.byteLength === 0) {
-        throw new Error(`prepared archive WAM is empty: ${entry}`);
-      }
-      return [path, bytes] as const;
-    });
-    pairs.sort(([left], [right]) => Buffer.compare(Buffer.from(left), Buffer.from(right)));
-    if (new Set(pairs.map(([path]) => path)).size !== pairs.length) {
-      throw new Error("prepared archive WAM registry paths are not unique");
-    }
-    return {
-      inventoryPaths: pairs.map(([path]) => path),
-      snapshotBytes: new Map(pairs),
-    };
+    return [path, bytes] as const;
   });
+  pairs.sort(([left], [right]) => Buffer.compare(Buffer.from(left), Buffer.from(right)));
+  if (new Set(pairs.map(([path]) => path)).size !== pairs.length) {
+    throw new Error("prepared archive WAM registry paths are not unique");
+  }
+  return {
+    inventoryPaths: pairs.map(([path]) => path),
+    snapshotBytes: new Map(pairs),
+  };
 }
 
 /** Reject a bundle compiled for different public origins before any upload POST. */
@@ -659,27 +662,24 @@ export function assertReleaseArchiveTarget(
   playBaseUrl: string,
   mapStorageUrl: string,
 ): void {
-  withPrivateReleaseArchive(archiveBytes, (privateArchive) => {
-    for (const entry of archiveEntries.filter((path) => path.endsWith(".wam"))) {
-      const bytes = execFileSync("unzip", ["-p", privateArchive, entry], {
-        maxBuffer: 64 * 1024 * 1024,
-      });
-      let wam: { entityCollections?: unknown };
-      try {
-        wam = JSON.parse(bytes.toString("utf8")) as { entityCollections?: unknown };
-      } catch (error) {
-        throw new Error(
-          `prepared archive WAM is invalid JSON (${entry}): ${(error as Error).message}`,
-        );
-      }
-      releaseEntityCollections(
-        wam.entityCollections,
-        playBaseUrl,
-        mapStorageUrl,
-        `prepared archive WAM ${entry}`,
+  const read = releaseArchiveReader(archiveBytes, (entry) => entry.endsWith(".wam"));
+  for (const entry of archiveEntries.filter((path) => path.endsWith(".wam"))) {
+    const bytes = read(entry);
+    let wam: { entityCollections?: unknown };
+    try {
+      wam = JSON.parse(bytes.toString("utf8")) as { entityCollections?: unknown };
+    } catch (error) {
+      throw new Error(
+        `prepared archive WAM is invalid JSON (${entry}): ${(error as Error).message}`,
       );
     }
-  });
+    releaseEntityCollections(
+      wam.entityCollections,
+      playBaseUrl,
+      mapStorageUrl,
+      `prepared archive WAM ${entry}`,
+    );
+  }
 }
 
 export function readPreparedWorldRelease(bundleDirValue: string): PreparedWorldRelease {

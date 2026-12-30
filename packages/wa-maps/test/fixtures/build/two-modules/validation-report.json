@@ -2,10 +2,10 @@
   "schemaVersion": "validation-report@1",
   "status": "pass",
   "inputSnapshotHash": "fbc1cb49f18eb5d07e5f2a61764294bb6c2e37d48a4b8f492de2bb2a54bb06e2",
-  "contentHash": "7e8d3c576ea87471132ad04424609b8e6423ef7922b09b5b28490fbda7c67a90",
-  "generatorVersion": "0.0.1+git.69e3d94654dd",
+  "contentHash": "76cbd8d835098ac089af6b557a2f4c8b7a641d6432312c30b2d112db07680603",
+  "generatorVersion": "0.0.1+git.5a04ec21a7a5",
   "workAdventureVersion": "1.32.5",
-  "summary": { "passed": 503, "failed": 0, "warnings": 0, "exemptedWarnings": 0 },
+  "summary": { "passed": 409, "failed": 0, "warnings": 0, "exemptedWarnings": 0 },
   "checks": [
     {
       "id": "validation.0001",
@@ -36,8 +36,8 @@
       "message": "Artifact length and SHA-256 were computed from exact bytes",
       "evidence": {
         "role": "metadata",
-        "sha256": "71a4d3f7693552bbf2e02268de3ea7d3f3634806b763581b65ddbb63f521d828",
-        "byteLength": 72650
+        "sha256": "4303a1bbec67b51f5814e341dffc37d8f8cc10ef4f722205d05450e15150cbb2",
+        "byteLength": 53284
       },
       "exemptionId": null
     },
@@ -53,7 +53,7 @@
       "message": "Artifact length and SHA-256 were computed from exact bytes",
       "evidence": {
         "role": "input-snapshot",
-        "sha256": "f5acf129bd9acf0debed97e978dd5c68d346ed93da4224f31302e8adf9b11922",
+        "sha256": "463715c29eeabf414520c7c0c08226d222f4671d8ce01f2a6eed524e118a2e4e",
         "byteLength": 15092
       },
       "exemptionId": null
@@ -4429,600 +4429,6 @@
         "roomId": null,
         "x": null,
         "y": null,
-        "path": "modules/tilesets/brick-fronts.png"
-      },
-      "message": "Artifact length and SHA-256 were computed from exact bytes",
-      "evidence": {
-        "role": "tileset",
-        "sha256": "ac4e3c777f70b41a6920a52de6a29efccb32ad5c0039320976a278cc5d38bafa",
-        "byteLength": 12516
-      },
-      "exemptionId": null
-    },
-    {
-      "id": "validation.0207",
-      "checkId": "artifact.digest",
-      "stage": "artifact",
-      "severity": "error",
-      "status": "pass",
-      "scopeId": "fixture.two-modules",
-      "entityId": null,
-      "location": {
-        "roomId": null,
-        "x": null,
-        "y": null,
-        "path": "modules/tilesets/building-fittings.png"
-      },
-      "message": "Artifact length and SHA-256 were computed from exact bytes",
-      "evidence": {
-        "role": "tileset",
-        "sha256": "82deaf99303bf6ac0fa20278b7684f0cb3891e8f7d94cf84c850c323a935f117",
-        "byteLength": 4054
-      },
-      "exemptionId": null
-    },
-    {
-      "id": "validation.0208",
-      "checkId": "artifact.digest",
-      "stage": "artifact",
-      "severity": "error",
-      "status": "pass",
-      "scopeId": "fixture.two-modules",
-      "entityId": null,
-      "location": {
-        "roomId": null,
-        "x": null,
-        "y": null,
-        "path": "modules/tilesets/city-corners-brown.png"
-      },
-      "message": "Artifact length and SHA-256 were computed from exact bytes",
-      "evidence": {
-        "role": "tileset",
-        "sha256": "5200605c0664405466f183e8a0be5e956d8f9caaaffe1937818ea24ec75d53f4",
-        "byteLength": 25027
-      },
-      "exemptionId": null
-    },
-    {
-      "id": "validation.0209",
-      "checkId": "artifact.digest",
-      "stage": "artifact",
-      "severity": "error",
-      "status": "pass",
-      "scopeId": "fixture.two-modules",
-      "entityId": null,
-      "location": {
-        "roomId": null,
-        "x": null,
-        "y": null,
-        "path": "modules/tilesets/city-corners-cream.png"
-      },
-      "message": "Artifact length and SHA-256 were computed from exact bytes",
-      "evidence": {
-        "role": "tileset",
-        "sha256": "8b2bad2498e0b8a40b34ce582440791a39e04061c4ad32b5b78eacb49186ff81",
-        "byteLength": 25100
-      },
-      "exemptionId": null
-    },
-    {
-      "id": "validation.0210",
-      "checkId": "artifact.digest",
-      "stage": "artifact",
-      "severity": "error",
-      "status": "pass",
-      "scopeId": "fixture.two-modules",
-      "entityId": null,
-      "location": {
-        "roomId": null,
-        "x": null,
-        "y": null,
-        "path": "modules/tilesets/city-corners-maroon.png"
-      },
-      "message": "Artifact length and SHA-256 were computed from exact bytes",
-      "evidence": {
-        "role": "tileset",
-        "sha256": "f5142fecb384238775fb681229c6ec14c1256ad61c778850fecb2833d1ecc0f7",
-        "byteLength": 25156
-      },
-      "exemptionId": null
-    },
-    {
-      "id": "validation.0211",
-      "checkId": "artifact.digest",
-      "stage": "artifact",
-      "severity": "error",
-      "status": "pass",
-      "scopeId": "fixture.two-modules",
-      "entityId": null,
-      "location": {
-        "roomId": null,
-        "x": null,
-        "y": null,
-        "path": "modules/tilesets/city-corners-orange.png"
-      },
-      "message": "Artifact length and SHA-256 were computed from exact bytes",
-      "evidence": {
-        "role": "tileset",
-        "sha256": "ba1bd00f7612e4cf0907a5874918d51fadd84c45487be05d83ffd1c715ba4736",
-        "byteLength": 24990
-      },
-      "exemptionId": null
-    },
-    {
-      "id": "validation.0212",
-      "checkId": "artifact.digest",
-      "stage": "artifact",
-      "severity": "error",
-      "status": "pass",
-      "scopeId": "fixture.two-modules",
-      "entityId": null,
-      "location": {
-        "roomId": null,
-        "x": null,
-        "y": null,
-        "path": "modules/tilesets/city-corners-pale-mortar.png"
-      },
-      "message": "Artifact length and SHA-256 were computed from exact bytes",
-      "evidence": {
-        "role": "tileset",
-        "sha256": "bbe6243158b94cd4b0c0d485c5488bb7e4d8fafb9d5a1b2f65054086f8b765d9",
-        "byteLength": 25134
-      },
-      "exemptionId": null
-    },
-    {
-      "id": "validation.0213",
-      "checkId": "artifact.digest",
-      "stage": "artifact",
-      "severity": "error",
-      "status": "pass",
-      "scopeId": "fixture.two-modules",
-      "entityId": null,
-      "location": {
-        "roomId": null,
-        "x": null,
-        "y": null,
-        "path": "modules/tilesets/city-corners-red.png"
-      },
-      "message": "Artifact length and SHA-256 were computed from exact bytes",
-      "evidence": {
-        "role": "tileset",
-        "sha256": "2461911c5dd56f2e08c51ef66b349b129aee298fc920cdfda31053312bd78470",
-        "byteLength": 24927
-      },
-      "exemptionId": null
-    },
-    {
-      "id": "validation.0214",
-      "checkId": "artifact.digest",
-      "stage": "artifact",
-      "severity": "error",
-      "status": "pass",
-      "scopeId": "fixture.two-modules",
-      "entityId": null,
-      "location": {
-        "roomId": null,
-        "x": null,
-        "y": null,
-        "path": "modules/tilesets/city-corners-rose.png"
-      },
-      "message": "Artifact length and SHA-256 were computed from exact bytes",
-      "evidence": {
-        "role": "tileset",
-        "sha256": "46d263197d1c73d09418ba7580f8ddacbfb1baece249436c54411300f5054c34",
-        "byteLength": 25057
-      },
-      "exemptionId": null
-    },
-    {
-      "id": "validation.0215",
-      "checkId": "artifact.digest",
-      "stage": "artifact",
-      "severity": "error",
-      "status": "pass",
-      "scopeId": "fixture.two-modules",
-      "entityId": null,
-      "location": {
-        "roomId": null,
-        "x": null,
-        "y": null,
-        "path": "modules/tilesets/city-corners-slate.png"
-      },
-      "message": "Artifact length and SHA-256 were computed from exact bytes",
-      "evidence": {
-        "role": "tileset",
-        "sha256": "79658ccc565823a661b37daa68793f168b39471dce751822bb86e171b3b93358",
-        "byteLength": 25068
-      },
-      "exemptionId": null
-    },
-    {
-      "id": "validation.0216",
-      "checkId": "artifact.digest",
-      "stage": "artifact",
-      "severity": "error",
-      "status": "pass",
-      "scopeId": "fixture.two-modules",
-      "entityId": null,
-      "location": {
-        "roomId": null,
-        "x": null,
-        "y": null,
-        "path": "modules/tilesets/city-corners-soot.png"
-      },
-      "message": "Artifact length and SHA-256 were computed from exact bytes",
-      "evidence": {
-        "role": "tileset",
-        "sha256": "ed621439595a7d8d6b5b0a4266aad108e97eb145795a4e8ccffec7bc702771c9",
-        "byteLength": 25062
-      },
-      "exemptionId": null
-    },
-    {
-      "id": "validation.0217",
-      "checkId": "artifact.digest",
-      "stage": "artifact",
-      "severity": "error",
-      "status": "pass",
-      "scopeId": "fixture.two-modules",
-      "entityId": null,
-      "location": {
-        "roomId": null,
-        "x": null,
-        "y": null,
-        "path": "modules/tilesets/city-corners-tan.png"
-      },
-      "message": "Artifact length and SHA-256 were computed from exact bytes",
-      "evidence": {
-        "role": "tileset",
-        "sha256": "52ae0fd71008672bb10450a1c0b09fc2b4d982dda0d5866e73e2c2388a30e2e7",
-        "byteLength": 25122
-      },
-      "exemptionId": null
-    },
-    {
-      "id": "validation.0218",
-      "checkId": "artifact.digest",
-      "stage": "artifact",
-      "severity": "error",
-      "status": "pass",
-      "scopeId": "fixture.two-modules",
-      "entityId": null,
-      "location": {
-        "roomId": null,
-        "x": null,
-        "y": null,
-        "path": "modules/tilesets/city-damage.png"
-      },
-      "message": "Artifact length and SHA-256 were computed from exact bytes",
-      "evidence": {
-        "role": "tileset",
-        "sha256": "90ec59f5592290ec52b5238a04bb7984a1a7d6ee20501116ba6c3e2d44afc938",
-        "byteLength": 32445
-      },
-      "exemptionId": null
-    },
-    {
-      "id": "validation.0219",
-      "checkId": "artifact.digest",
-      "stage": "artifact",
-      "severity": "error",
-      "status": "pass",
-      "scopeId": "fixture.two-modules",
-      "entityId": null,
-      "location": {
-        "roomId": null,
-        "x": null,
-        "y": null,
-        "path": "modules/tilesets/city-fronts.png"
-      },
-      "message": "Artifact length and SHA-256 were computed from exact bytes",
-      "evidence": {
-        "role": "tileset",
-        "sha256": "66cef9df11ff12e8f24f3b9f604f2c7958f1333da95c82f47959e811efba9d5b",
-        "byteLength": 19240
-      },
-      "exemptionId": null
-    },
-    {
-      "id": "validation.0220",
-      "checkId": "artifact.digest",
-      "stage": "artifact",
-      "severity": "error",
-      "status": "pass",
-      "scopeId": "fixture.two-modules",
-      "entityId": null,
-      "location": {
-        "roomId": null,
-        "x": null,
-        "y": null,
-        "path": "modules/tilesets/city-streets.png"
-      },
-      "message": "Artifact length and SHA-256 were computed from exact bytes",
-      "evidence": {
-        "role": "tileset",
-        "sha256": "d80ca49029955c7b0cc3bd9d53e4fe6192ff94aec4b547d0635c1548f0d0d755",
-        "byteLength": 4034
-      },
-      "exemptionId": null
-    },
-    {
-      "id": "validation.0221",
-      "checkId": "artifact.digest",
-      "stage": "artifact",
-      "severity": "error",
-      "status": "pass",
-      "scopeId": "fixture.two-modules",
-      "entityId": null,
-      "location": {
-        "roomId": null,
-        "x": null,
-        "y": null,
-        "path": "modules/tilesets/lpc-fence.png"
-      },
-      "message": "Artifact length and SHA-256 were computed from exact bytes",
-      "evidence": {
-        "role": "tileset",
-        "sha256": "49c2d2236ff9f0a6778f1d82dd23414134dbd76ba431fab73d00821d3e5911a1",
-        "byteLength": 1236
-      },
-      "exemptionId": null
-    },
-    {
-      "id": "validation.0222",
-      "checkId": "artifact.digest",
-      "stage": "artifact",
-      "severity": "error",
-      "status": "pass",
-      "scopeId": "fixture.two-modules",
-      "entityId": null,
-      "location": {
-        "roomId": null,
-        "x": null,
-        "y": null,
-        "path": "modules/tilesets/lpc-road-markings.png"
-      },
-      "message": "Artifact length and SHA-256 were computed from exact bytes",
-      "evidence": {
-        "role": "tileset",
-        "sha256": "c3995007af7a1f2e66b094339fa260febfa726639f4cba023da31ee4f38ca157",
-        "byteLength": 2250
-      },
-      "exemptionId": null
-    },
-    {
-      "id": "validation.0223",
-      "checkId": "artifact.digest",
-      "stage": "artifact",
-      "severity": "error",
-      "status": "pass",
-      "scopeId": "fixture.two-modules",
-      "entityId": null,
-      "location": {
-        "roomId": null,
-        "x": null,
-        "y": null,
-        "path": "modules/tilesets/lpc-sidewalk.png"
-      },
-      "message": "Artifact length and SHA-256 were computed from exact bytes",
-      "evidence": {
-        "role": "tileset",
-        "sha256": "5a188e4ecb992f864fcf58422e4331a4a26bb4551033cd926108671b0a091bb1",
-        "byteLength": 2272
-      },
-      "exemptionId": null
-    },
-    {
-      "id": "validation.0224",
-      "checkId": "artifact.digest",
-      "stage": "artifact",
-      "severity": "error",
-      "status": "pass",
-      "scopeId": "fixture.two-modules",
-      "entityId": null,
-      "location": {
-        "roomId": null,
-        "x": null,
-        "y": null,
-        "path": "modules/tilesets/lpc-street-light.png"
-      },
-      "message": "Artifact length and SHA-256 were computed from exact bytes",
-      "evidence": {
-        "role": "tileset",
-        "sha256": "9f6a1036eb2487456c8d6cb72f5871154ad42ba8a68fefd35da4cb550b39fb36",
-        "byteLength": 862
-      },
-      "exemptionId": null
-    },
-    {
-      "id": "validation.0225",
-      "checkId": "artifact.digest",
-      "stage": "artifact",
-      "severity": "error",
-      "status": "pass",
-      "scopeId": "fixture.two-modules",
-      "entityId": null,
-      "location": {
-        "roomId": null,
-        "x": null,
-        "y": null,
-        "path": "modules/tilesets/lpcr-brick-edging.png"
-      },
-      "message": "Artifact length and SHA-256 were computed from exact bytes",
-      "evidence": {
-        "role": "tileset",
-        "sha256": "913757c013b36b7dac7be288768fc4fcd3a7d9783ee5ff1e8728e29173e0b272",
-        "byteLength": 1761
-      },
-      "exemptionId": null
-    },
-    {
-      "id": "validation.0226",
-      "checkId": "artifact.digest",
-      "stage": "artifact",
-      "severity": "error",
-      "status": "pass",
-      "scopeId": "fixture.two-modules",
-      "entityId": null,
-      "location": {
-        "roomId": null,
-        "x": null,
-        "y": null,
-        "path": "modules/tilesets/lpcr-buildings.png"
-      },
-      "message": "Artifact length and SHA-256 were computed from exact bytes",
-      "evidence": {
-        "role": "tileset",
-        "sha256": "adc930f49d5fce151860cb8e4056c694a3f966b4658e52543fa14790895191ae",
-        "byteLength": 122623
-      },
-      "exemptionId": null
-    },
-    {
-      "id": "validation.0227",
-      "checkId": "artifact.digest",
-      "stage": "artifact",
-      "severity": "error",
-      "status": "pass",
-      "scopeId": "fixture.two-modules",
-      "entityId": null,
-      "location": {
-        "roomId": null,
-        "x": null,
-        "y": null,
-        "path": "modules/tilesets/lpcr-mansard-composed.png"
-      },
-      "message": "Artifact length and SHA-256 were computed from exact bytes",
-      "evidence": {
-        "role": "tileset",
-        "sha256": "1185944fafd6fb4f93d720fc9624c3958ae5d0a983ca1439d6ae8aa9e0e67b47",
-        "byteLength": 877
-      },
-      "exemptionId": null
-    },
-    {
-      "id": "validation.0228",
-      "checkId": "artifact.digest",
-      "stage": "artifact",
-      "severity": "error",
-      "status": "pass",
-      "scopeId": "fixture.two-modules",
-      "entityId": null,
-      "location": {
-        "roomId": null,
-        "x": null,
-        "y": null,
-        "path": "modules/tilesets/lpcr-paneled-house.png"
-      },
-      "message": "Artifact length and SHA-256 were computed from exact bytes",
-      "evidence": {
-        "role": "tileset",
-        "sha256": "96d7e9ccbe95a6f8128fdc2cf655d79912971b17327b310382b137f020091edb",
-        "byteLength": 905
-      },
-      "exemptionId": null
-    },
-    {
-      "id": "validation.0229",
-      "checkId": "artifact.digest",
-      "stage": "artifact",
-      "severity": "error",
-      "status": "pass",
-      "scopeId": "fixture.two-modules",
-      "entityId": null,
-      "location": {
-        "roomId": null,
-        "x": null,
-        "y": null,
-        "path": "modules/tilesets/lpcr-roofing-flat.png"
-      },
-      "message": "Artifact length and SHA-256 were computed from exact bytes",
-      "evidence": {
-        "role": "tileset",
-        "sha256": "2f172ddc085764792e8c80e20f919c17aae5ae9bc8bad50b22d3e284259c4106",
-        "byteLength": 8771
-      },
-      "exemptionId": null
-    },
-    {
-      "id": "validation.0230",
-      "checkId": "artifact.digest",
-      "stage": "artifact",
-      "severity": "error",
-      "status": "pass",
-      "scopeId": "fixture.two-modules",
-      "entityId": null,
-      "location": {
-        "roomId": null,
-        "x": null,
-        "y": null,
-        "path": "modules/tilesets/lpcr-roofing-gable.png"
-      },
-      "message": "Artifact length and SHA-256 were computed from exact bytes",
-      "evidence": {
-        "role": "tileset",
-        "sha256": "5ed98960d9f8cb3bd2f662b5e158f75f3f32a647463ab134dabc0a20aabb5206",
-        "byteLength": 10724
-      },
-      "exemptionId": null
-    },
-    {
-      "id": "validation.0231",
-      "checkId": "artifact.digest",
-      "stage": "artifact",
-      "severity": "error",
-      "status": "pass",
-      "scopeId": "fixture.two-modules",
-      "entityId": null,
-      "location": {
-        "roomId": null,
-        "x": null,
-        "y": null,
-        "path": "modules/tilesets/lpcr-roofing-trim.png"
-      },
-      "message": "Artifact length and SHA-256 were computed from exact bytes",
-      "evidence": {
-        "role": "tileset",
-        "sha256": "8bad17cb19a7a451112be8677058bd9210d4fc7bc864c1e0594ea8d1fd06dcaf",
-        "byteLength": 13036
-      },
-      "exemptionId": null
-    },
-    {
-      "id": "validation.0232",
-      "checkId": "artifact.digest",
-      "stage": "artifact",
-      "severity": "error",
-      "status": "pass",
-      "scopeId": "fixture.two-modules",
-      "entityId": null,
-      "location": {
-        "roomId": null,
-        "x": null,
-        "y": null,
-        "path": "modules/tilesets/lpcr-terrain.png"
-      },
-      "message": "Artifact length and SHA-256 were computed from exact bytes",
-      "evidence": {
-        "role": "tileset",
-        "sha256": "d4a985529640d8f7011b1297437266f5d784aa43413e8776f3f52fdbca166838",
-        "byteLength": 122543
-      },
-      "exemptionId": null
-    },
-    {
-      "id": "validation.0233",
-      "checkId": "artifact.digest",
-      "stage": "artifact",
-      "severity": "error",
-      "status": "pass",
-      "scopeId": "fixture.two-modules",
-      "entityId": null,
-      "location": {
-        "roomId": null,
-        "x": null,
-        "y": null,
         "path": "modules/tilesets/lpct-bricks.png"
       },
       "message": "Artifact length and SHA-256 were computed from exact bytes",
@@ -5034,29 +4440,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0234",
-      "checkId": "artifact.digest",
-      "stage": "artifact",
-      "severity": "error",
-      "status": "pass",
-      "scopeId": "fixture.two-modules",
-      "entityId": null,
-      "location": {
-        "roomId": null,
-        "x": null,
-        "y": null,
-        "path": "modules/tilesets/lpct-containers.png"
-      },
-      "message": "Artifact length and SHA-256 were computed from exact bytes",
-      "evidence": {
-        "role": "tileset",
-        "sha256": "28c2a1a9cefcf0307ad4aa90eb5f2ae8c85884671c5629b099b9c0a84bb9701b",
-        "byteLength": 31267
-      },
-      "exemptionId": null
-    },
-    {
-      "id": "validation.0235",
+      "id": "validation.0207",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -5078,51 +4462,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0236",
-      "checkId": "artifact.digest",
-      "stage": "artifact",
-      "severity": "error",
-      "status": "pass",
-      "scopeId": "fixture.two-modules",
-      "entityId": null,
-      "location": {
-        "roomId": null,
-        "x": null,
-        "y": null,
-        "path": "modules/tilesets/lpct-desert-ruins.png"
-      },
-      "message": "Artifact length and SHA-256 were computed from exact bytes",
-      "evidence": {
-        "role": "tileset",
-        "sha256": "7754cae91ab913ab24d32923ffe441070301203d9e3c45b751f38ba914014628",
-        "byteLength": 31154
-      },
-      "exemptionId": null
-    },
-    {
-      "id": "validation.0237",
-      "checkId": "artifact.digest",
-      "stage": "artifact",
-      "severity": "error",
-      "status": "pass",
-      "scopeId": "fixture.two-modules",
-      "entityId": null,
-      "location": {
-        "roomId": null,
-        "x": null,
-        "y": null,
-        "path": "modules/tilesets/lpct-fence-med.png"
-      },
-      "message": "Artifact length and SHA-256 were computed from exact bytes",
-      "evidence": {
-        "role": "tileset",
-        "sha256": "69287983f13d768834bc073f453e5da70b40e07da3dea74f121d31af8d779e8a",
-        "byteLength": 15703
-      },
-      "exemptionId": null
-    },
-    {
-      "id": "validation.0238",
+      "id": "validation.0208",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -5144,139 +4484,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0239",
-      "checkId": "artifact.digest",
-      "stage": "artifact",
-      "severity": "error",
-      "status": "pass",
-      "scopeId": "fixture.two-modules",
-      "entityId": null,
-      "location": {
-        "roomId": null,
-        "x": null,
-        "y": null,
-        "path": "modules/tilesets/lpct-mountains.png"
-      },
-      "message": "Artifact length and SHA-256 were computed from exact bytes",
-      "evidence": {
-        "role": "tileset",
-        "sha256": "c12295afa620582612c304da3a2d3e30d24b630695eb5e81d6e53b715349332b",
-        "byteLength": 155170
-      },
-      "exemptionId": null
-    },
-    {
-      "id": "validation.0240",
-      "checkId": "artifact.digest",
-      "stage": "artifact",
-      "severity": "error",
-      "status": "pass",
-      "scopeId": "fixture.two-modules",
-      "entityId": null,
-      "location": {
-        "roomId": null,
-        "x": null,
-        "y": null,
-        "path": "modules/tilesets/lpct-roofs.png"
-      },
-      "message": "Artifact length and SHA-256 were computed from exact bytes",
-      "evidence": {
-        "role": "tileset",
-        "sha256": "e1fe1640777cc7c22d3662ef05b33b03c93a40fdf0975531ea7f34b8bcfb8690",
-        "byteLength": 123776
-      },
-      "exemptionId": null
-    },
-    {
-      "id": "validation.0241",
-      "checkId": "artifact.digest",
-      "stage": "artifact",
-      "severity": "error",
-      "status": "pass",
-      "scopeId": "fixture.two-modules",
-      "entityId": null,
-      "location": {
-        "roomId": null,
-        "x": null,
-        "y": null,
-        "path": "modules/tilesets/lpct-street.png"
-      },
-      "message": "Artifact length and SHA-256 were computed from exact bytes",
-      "evidence": {
-        "role": "tileset",
-        "sha256": "4b9548ca908ceb861da362bb9f21e34b3162e60963e057a8fd07d36388c2a22e",
-        "byteLength": 877
-      },
-      "exemptionId": null
-    },
-    {
-      "id": "validation.0242",
-      "checkId": "artifact.digest",
-      "stage": "artifact",
-      "severity": "error",
-      "status": "pass",
-      "scopeId": "fixture.two-modules",
-      "entityId": null,
-      "location": {
-        "roomId": null,
-        "x": null,
-        "y": null,
-        "path": "modules/tilesets/lpct-terrains.png"
-      },
-      "message": "Artifact length and SHA-256 were computed from exact bytes",
-      "evidence": {
-        "role": "tileset",
-        "sha256": "395676d062f6cbfc7c2326bcb1cf5faf508536b2cb160be4ecedd2c77bb3ad91",
-        "byteLength": 62128
-      },
-      "exemptionId": null
-    },
-    {
-      "id": "validation.0243",
-      "checkId": "artifact.digest",
-      "stage": "artifact",
-      "severity": "error",
-      "status": "pass",
-      "scopeId": "fixture.two-modules",
-      "entityId": null,
-      "location": {
-        "roomId": null,
-        "x": null,
-        "y": null,
-        "path": "modules/tilesets/lpct-trees.png"
-      },
-      "message": "Artifact length and SHA-256 were computed from exact bytes",
-      "evidence": {
-        "role": "tileset",
-        "sha256": "c7558d131e8a54294f12c3cff4e927bf320045d69e3d110a84e84c3b703e51b9",
-        "byteLength": 31149
-      },
-      "exemptionId": null
-    },
-    {
-      "id": "validation.0244",
-      "checkId": "artifact.digest",
-      "stage": "artifact",
-      "severity": "error",
-      "status": "pass",
-      "scopeId": "fixture.two-modules",
-      "entityId": null,
-      "location": {
-        "roomId": null,
-        "x": null,
-        "y": null,
-        "path": "modules/tilesets/lpct-victorian.png"
-      },
-      "message": "Artifact length and SHA-256 were computed from exact bytes",
-      "evidence": {
-        "role": "tileset",
-        "sha256": "3dfdfa9ec3de0180eaecd67b331ddffd606f84ecf755788e48490a30962629b0",
-        "byteLength": 93070
-      },
-      "exemptionId": null
-    },
-    {
-      "id": "validation.0245",
+      "id": "validation.0209",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -5298,73 +4506,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0246",
-      "checkId": "artifact.digest",
-      "stage": "artifact",
-      "severity": "error",
-      "status": "pass",
-      "scopeId": "fixture.two-modules",
-      "entityId": null,
-      "location": {
-        "roomId": null,
-        "x": null,
-        "y": null,
-        "path": "modules/tilesets/lpcu-props.png"
-      },
-      "message": "Artifact length and SHA-256 were computed from exact bytes",
-      "evidence": {
-        "role": "tileset",
-        "sha256": "95eeccc86c0e763012b31fd4cab75d548cd3065d5b6c6ff9fa5e9846a82f7c05",
-        "byteLength": 620
-      },
-      "exemptionId": null
-    },
-    {
-      "id": "validation.0247",
-      "checkId": "artifact.digest",
-      "stage": "artifact",
-      "severity": "error",
-      "status": "pass",
-      "scopeId": "fixture.two-modules",
-      "entityId": null,
-      "location": {
-        "roomId": null,
-        "x": null,
-        "y": null,
-        "path": "modules/tilesets/lpcw-doors.png"
-      },
-      "message": "Artifact length and SHA-256 were computed from exact bytes",
-      "evidence": {
-        "role": "tileset",
-        "sha256": "9d43f4ee5a078c9042277a9057270d297c7d8eb93d11bde8a25caa1ac5e6ae79",
-        "byteLength": 620
-      },
-      "exemptionId": null
-    },
-    {
-      "id": "validation.0248",
-      "checkId": "artifact.digest",
-      "stage": "artifact",
-      "severity": "error",
-      "status": "pass",
-      "scopeId": "fixture.two-modules",
-      "entityId": null,
-      "location": {
-        "roomId": null,
-        "x": null,
-        "y": null,
-        "path": "modules/tilesets/lpcw-windows.png"
-      },
-      "message": "Artifact length and SHA-256 were computed from exact bytes",
-      "evidence": {
-        "role": "tileset",
-        "sha256": "98a86f39ba4aacedf3ff95c1aa8b98f7eed177a7ac954cd1a0770242d7a89522",
-        "byteLength": 7849
-      },
-      "exemptionId": null
-    },
-    {
-      "id": "validation.0249",
+      "id": "validation.0210",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -5386,7 +4528,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0250",
+      "id": "validation.0211",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -5408,7 +4550,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0251",
+      "id": "validation.0212",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -5430,7 +4572,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0252",
+      "id": "validation.0213",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -5452,7 +4594,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0253",
+      "id": "validation.0214",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -5474,7 +4616,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0254",
+      "id": "validation.0215",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -5496,7 +4638,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0255",
+      "id": "validation.0216",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -5518,95 +4660,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0256",
-      "checkId": "artifact.digest",
-      "stage": "artifact",
-      "severity": "error",
-      "status": "pass",
-      "scopeId": "fixture.two-modules",
-      "entityId": null,
-      "location": {
-        "roomId": null,
-        "x": null,
-        "y": null,
-        "path": "modules/tilesets/props-authored-everyday-bright.png"
-      },
-      "message": "Artifact length and SHA-256 were computed from exact bytes",
-      "evidence": {
-        "role": "tileset",
-        "sha256": "be57b103d95fd1e8f4e415f7deb65dddd7eee20e8f4a07911928c1e16dfe843a",
-        "byteLength": 4478
-      },
-      "exemptionId": null
-    },
-    {
-      "id": "validation.0257",
-      "checkId": "artifact.digest",
-      "stage": "artifact",
-      "severity": "error",
-      "status": "pass",
-      "scopeId": "fixture.two-modules",
-      "entityId": null,
-      "location": {
-        "roomId": null,
-        "x": null,
-        "y": null,
-        "path": "modules/tilesets/props-authored-everyday-food.png"
-      },
-      "message": "Artifact length and SHA-256 were computed from exact bytes",
-      "evidence": {
-        "role": "tileset",
-        "sha256": "f9e93c1b131f1e9b5fffa3ce1728b7445b8f97a4fbb660ac97a5f4898e50a3fe",
-        "byteLength": 1115
-      },
-      "exemptionId": null
-    },
-    {
-      "id": "validation.0258",
-      "checkId": "artifact.digest",
-      "stage": "artifact",
-      "severity": "error",
-      "status": "pass",
-      "scopeId": "fixture.two-modules",
-      "entityId": null,
-      "location": {
-        "roomId": null,
-        "x": null,
-        "y": null,
-        "path": "modules/tilesets/props-authored-everyday-garden.png"
-      },
-      "message": "Artifact length and SHA-256 were computed from exact bytes",
-      "evidence": {
-        "role": "tileset",
-        "sha256": "b29692cee899ec2a929365caa7cfb7d62bb97098abb55862c561c93fe9158f25",
-        "byteLength": 3543
-      },
-      "exemptionId": null
-    },
-    {
-      "id": "validation.0259",
-      "checkId": "artifact.digest",
-      "stage": "artifact",
-      "severity": "error",
-      "status": "pass",
-      "scopeId": "fixture.two-modules",
-      "entityId": null,
-      "location": {
-        "roomId": null,
-        "x": null,
-        "y": null,
-        "path": "modules/tilesets/props-authored-everyday-home.png"
-      },
-      "message": "Artifact length and SHA-256 were computed from exact bytes",
-      "evidence": {
-        "role": "tileset",
-        "sha256": "d42718e78ca060b8bb3b9b515c7110c09eeb47d118f1228ae821029b2f260373",
-        "byteLength": 6960
-      },
-      "exemptionId": null
-    },
-    {
-      "id": "validation.0260",
+      "id": "validation.0217",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -5628,29 +4682,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0261",
-      "checkId": "artifact.digest",
-      "stage": "artifact",
-      "severity": "error",
-      "status": "pass",
-      "scopeId": "fixture.two-modules",
-      "entityId": null,
-      "location": {
-        "roomId": null,
-        "x": null,
-        "y": null,
-        "path": "modules/tilesets/props-authored-market-stalls.png"
-      },
-      "message": "Artifact length and SHA-256 were computed from exact bytes",
-      "evidence": {
-        "role": "tileset",
-        "sha256": "f9ea4f21a4a4f8ef2f72670bb2de6bbdca0d74f019dc3cb8276fa90b447b8059",
-        "byteLength": 2072
-      },
-      "exemptionId": null
-    },
-    {
-      "id": "validation.0262",
+      "id": "validation.0218",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -5672,7 +4704,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0263",
+      "id": "validation.0219",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -5694,7 +4726,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0264",
+      "id": "validation.0220",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -5716,7 +4748,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0265",
+      "id": "validation.0221",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -5738,7 +4770,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0266",
+      "id": "validation.0222",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -5760,7 +4792,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0267",
+      "id": "validation.0223",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -5782,95 +4814,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0268",
-      "checkId": "artifact.digest",
-      "stage": "artifact",
-      "severity": "error",
-      "status": "pass",
-      "scopeId": "fixture.two-modules",
-      "entityId": null,
-      "location": {
-        "roomId": null,
-        "x": null,
-        "y": null,
-        "path": "modules/tilesets/props-cabin-doors.png"
-      },
-      "message": "Artifact length and SHA-256 were computed from exact bytes",
-      "evidence": {
-        "role": "tileset",
-        "sha256": "3f0dd78da9f1cd0eecff62e9b97ab0ed520e4c41fb96bec4d5075cf67efc59cf",
-        "byteLength": 1187
-      },
-      "exemptionId": null
-    },
-    {
-      "id": "validation.0269",
-      "checkId": "artifact.digest",
-      "stage": "artifact",
-      "severity": "error",
-      "status": "pass",
-      "scopeId": "fixture.two-modules",
-      "entityId": null,
-      "location": {
-        "roomId": null,
-        "x": null,
-        "y": null,
-        "path": "modules/tilesets/props-cabin-porch.png"
-      },
-      "message": "Artifact length and SHA-256 were computed from exact bytes",
-      "evidence": {
-        "role": "tileset",
-        "sha256": "a9c41ed52fa26c2a82f4bc991862d6608c67039d5b4ec4e0b30211519635908e",
-        "byteLength": 2511
-      },
-      "exemptionId": null
-    },
-    {
-      "id": "validation.0270",
-      "checkId": "artifact.digest",
-      "stage": "artifact",
-      "severity": "error",
-      "status": "pass",
-      "scopeId": "fixture.two-modules",
-      "entityId": null,
-      "location": {
-        "roomId": null,
-        "x": null,
-        "y": null,
-        "path": "modules/tilesets/props-cabin-windows.png"
-      },
-      "message": "Artifact length and SHA-256 were computed from exact bytes",
-      "evidence": {
-        "role": "tileset",
-        "sha256": "9b86b08bc5d7bc9caa0ae25de1406e3b7aa8ac2beefe096b8ee065b3122d6f85",
-        "byteLength": 2474
-      },
-      "exemptionId": null
-    },
-    {
-      "id": "validation.0271",
-      "checkId": "artifact.digest",
-      "stage": "artifact",
-      "severity": "error",
-      "status": "pass",
-      "scopeId": "fixture.two-modules",
-      "entityId": null,
-      "location": {
-        "roomId": null,
-        "x": null,
-        "y": null,
-        "path": "modules/tilesets/props-cars-clean.png"
-      },
-      "message": "Artifact length and SHA-256 were computed from exact bytes",
-      "evidence": {
-        "role": "tileset",
-        "sha256": "a42f5c5dcd7920e22a6369f3be15957539fdc7fda6fe3e4c4d1c3c4f1570dcc2",
-        "byteLength": 33036
-      },
-      "exemptionId": null
-    },
-    {
-      "id": "validation.0272",
+      "id": "validation.0224",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -5892,7 +4836,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0273",
+      "id": "validation.0225",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -5914,7 +4858,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0274",
+      "id": "validation.0226",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -5936,7 +4880,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0275",
+      "id": "validation.0227",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -5958,7 +4902,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0276",
+      "id": "validation.0228",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -5980,7 +4924,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0277",
+      "id": "validation.0229",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -6002,7 +4946,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0278",
+      "id": "validation.0230",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -6024,7 +4968,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0279",
+      "id": "validation.0231",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -6046,7 +4990,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0280",
+      "id": "validation.0232",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -6068,7 +5012,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0281",
+      "id": "validation.0233",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -6090,7 +5034,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0282",
+      "id": "validation.0234",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -6112,7 +5056,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0283",
+      "id": "validation.0235",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -6134,7 +5078,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0284",
+      "id": "validation.0236",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -6156,7 +5100,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0285",
+      "id": "validation.0237",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -6178,7 +5122,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0286",
+      "id": "validation.0238",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -6200,7 +5144,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0287",
+      "id": "validation.0239",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -6222,7 +5166,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0288",
+      "id": "validation.0240",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -6244,29 +5188,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0289",
-      "checkId": "artifact.digest",
-      "stage": "artifact",
-      "severity": "error",
-      "status": "pass",
-      "scopeId": "fixture.two-modules",
-      "entityId": null,
-      "location": {
-        "roomId": null,
-        "x": null,
-        "y": null,
-        "path": "modules/tilesets/props-step-doors.png"
-      },
-      "message": "Artifact length and SHA-256 were computed from exact bytes",
-      "evidence": {
-        "role": "tileset",
-        "sha256": "9e5bf8a825760528db19d6f2b6b5be2133a8421ba89bae697db52d53b3489b96",
-        "byteLength": 1364
-      },
-      "exemptionId": null
-    },
-    {
-      "id": "validation.0290",
+      "id": "validation.0241",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -6288,7 +5210,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0291",
+      "id": "validation.0242",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -6310,997 +5232,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0292",
-      "checkId": "artifact.digest",
-      "stage": "artifact",
-      "severity": "error",
-      "status": "pass",
-      "scopeId": "fixture.two-modules",
-      "entityId": null,
-      "location": {
-        "roomId": null,
-        "x": null,
-        "y": null,
-        "path": "modules/tilesets/props-wreck-ambulance-burnt.png"
-      },
-      "message": "Artifact length and SHA-256 were computed from exact bytes",
-      "evidence": {
-        "role": "tileset",
-        "sha256": "f3a3f1143d206cf74f2adba14d23392328f2b5a7505a4250510d451aa5e552dd",
-        "byteLength": 9461
-      },
-      "exemptionId": null
-    },
-    {
-      "id": "validation.0293",
-      "checkId": "artifact.digest",
-      "stage": "artifact",
-      "severity": "error",
-      "status": "pass",
-      "scopeId": "fixture.two-modules",
-      "entityId": null,
-      "location": {
-        "roomId": null,
-        "x": null,
-        "y": null,
-        "path": "modules/tilesets/props-wreck-ambulance-rusted.png"
-      },
-      "message": "Artifact length and SHA-256 were computed from exact bytes",
-      "evidence": {
-        "role": "tileset",
-        "sha256": "cd9b263a61114fcf5b460fd8fe6e77efd48de70809c8277bc059e90848483386",
-        "byteLength": 8903
-      },
-      "exemptionId": null
-    },
-    {
-      "id": "validation.0294",
-      "checkId": "artifact.digest",
-      "stage": "artifact",
-      "severity": "error",
-      "status": "pass",
-      "scopeId": "fixture.two-modules",
-      "entityId": null,
-      "location": {
-        "roomId": null,
-        "x": null,
-        "y": null,
-        "path": "modules/tilesets/props-wreck-boxtruck-burnt.png"
-      },
-      "message": "Artifact length and SHA-256 were computed from exact bytes",
-      "evidence": {
-        "role": "tileset",
-        "sha256": "ab6d966dd2129ee8bc299855713eb36705c157af4b1ad420b8a8372babcb7d9e",
-        "byteLength": 8865
-      },
-      "exemptionId": null
-    },
-    {
-      "id": "validation.0295",
-      "checkId": "artifact.digest",
-      "stage": "artifact",
-      "severity": "error",
-      "status": "pass",
-      "scopeId": "fixture.two-modules",
-      "entityId": null,
-      "location": {
-        "roomId": null,
-        "x": null,
-        "y": null,
-        "path": "modules/tilesets/props-wreck-boxtruck-rusted.png"
-      },
-      "message": "Artifact length and SHA-256 were computed from exact bytes",
-      "evidence": {
-        "role": "tileset",
-        "sha256": "d26cdf965361ba361c7ea32e94512e7a7eab2a146b0f33e72dccdada4e040fe4",
-        "byteLength": 8940
-      },
-      "exemptionId": null
-    },
-    {
-      "id": "validation.0296",
-      "checkId": "artifact.digest",
-      "stage": "artifact",
-      "severity": "error",
-      "status": "pass",
-      "scopeId": "fixture.two-modules",
-      "entityId": null,
-      "location": {
-        "roomId": null,
-        "x": null,
-        "y": null,
-        "path": "modules/tilesets/props-wreck-bus-burnt.png"
-      },
-      "message": "Artifact length and SHA-256 were computed from exact bytes",
-      "evidence": {
-        "role": "tileset",
-        "sha256": "e2c0d9c2cba3baf1cf251a1863543560f6a144d99e1a381fd4e8c6b3317d1c9e",
-        "byteLength": 16612
-      },
-      "exemptionId": null
-    },
-    {
-      "id": "validation.0297",
-      "checkId": "artifact.digest",
-      "stage": "artifact",
-      "severity": "error",
-      "status": "pass",
-      "scopeId": "fixture.two-modules",
-      "entityId": null,
-      "location": {
-        "roomId": null,
-        "x": null,
-        "y": null,
-        "path": "modules/tilesets/props-wreck-bus-rusted.png"
-      },
-      "message": "Artifact length and SHA-256 were computed from exact bytes",
-      "evidence": {
-        "role": "tileset",
-        "sha256": "9d09916dc23460b5d32289db44b67180332db23b5ef574eb143b788a67c022ad",
-        "byteLength": 16680
-      },
-      "exemptionId": null
-    },
-    {
-      "id": "validation.0298",
-      "checkId": "artifact.digest",
-      "stage": "artifact",
-      "severity": "error",
-      "status": "pass",
-      "scopeId": "fixture.two-modules",
-      "entityId": null,
-      "location": {
-        "roomId": null,
-        "x": null,
-        "y": null,
-        "path": "modules/tilesets/props-wreck-camper-burnt.png"
-      },
-      "message": "Artifact length and SHA-256 were computed from exact bytes",
-      "evidence": {
-        "role": "tileset",
-        "sha256": "0b594dae4d5b8d10e7acf04741e4876c57a706b6cb7abd723ba2e48aef015317",
-        "byteLength": 9468
-      },
-      "exemptionId": null
-    },
-    {
-      "id": "validation.0299",
-      "checkId": "artifact.digest",
-      "stage": "artifact",
-      "severity": "error",
-      "status": "pass",
-      "scopeId": "fixture.two-modules",
-      "entityId": null,
-      "location": {
-        "roomId": null,
-        "x": null,
-        "y": null,
-        "path": "modules/tilesets/props-wreck-camper-rusted.png"
-      },
-      "message": "Artifact length and SHA-256 were computed from exact bytes",
-      "evidence": {
-        "role": "tileset",
-        "sha256": "b2296d91038d9ff913b210987ed2f22ab41316971f193c53ca7c1efc1c94d5a3",
-        "byteLength": 9477
-      },
-      "exemptionId": null
-    },
-    {
-      "id": "validation.0300",
-      "checkId": "artifact.digest",
-      "stage": "artifact",
-      "severity": "error",
-      "status": "pass",
-      "scopeId": "fixture.two-modules",
-      "entityId": null,
-      "location": {
-        "roomId": null,
-        "x": null,
-        "y": null,
-        "path": "modules/tilesets/props-wreck-cargo-truck-burnt.png"
-      },
-      "message": "Artifact length and SHA-256 were computed from exact bytes",
-      "evidence": {
-        "role": "tileset",
-        "sha256": "2990f79917382134ac69ed5dc1bf7c797530a880050e74b1ffaa75a5c92a73bf",
-        "byteLength": 9464
-      },
-      "exemptionId": null
-    },
-    {
-      "id": "validation.0301",
-      "checkId": "artifact.digest",
-      "stage": "artifact",
-      "severity": "error",
-      "status": "pass",
-      "scopeId": "fixture.two-modules",
-      "entityId": null,
-      "location": {
-        "roomId": null,
-        "x": null,
-        "y": null,
-        "path": "modules/tilesets/props-wreck-cargo-truck-rusted.png"
-      },
-      "message": "Artifact length and SHA-256 were computed from exact bytes",
-      "evidence": {
-        "role": "tileset",
-        "sha256": "b3c96f10fd30fb5d52dccdcea697700b3d23ad6afc7664b462011d4c1d34801f",
-        "byteLength": 9963
-      },
-      "exemptionId": null
-    },
-    {
-      "id": "validation.0302",
-      "checkId": "artifact.digest",
-      "stage": "artifact",
-      "severity": "error",
-      "status": "pass",
-      "scopeId": "fixture.two-modules",
-      "entityId": null,
-      "location": {
-        "roomId": null,
-        "x": null,
-        "y": null,
-        "path": "modules/tilesets/props-wreck-coupe-rusted.png"
-      },
-      "message": "Artifact length and SHA-256 were computed from exact bytes",
-      "evidence": {
-        "role": "tileset",
-        "sha256": "8d203fc7d5f27699a6718b5a18bb1f4c9e3001c30d0e945d5e0d34c58d8f9cc8",
-        "byteLength": 7270
-      },
-      "exemptionId": null
-    },
-    {
-      "id": "validation.0303",
-      "checkId": "artifact.digest",
-      "stage": "artifact",
-      "severity": "error",
-      "status": "pass",
-      "scopeId": "fixture.two-modules",
-      "entityId": null,
-      "location": {
-        "roomId": null,
-        "x": null,
-        "y": null,
-        "path": "modules/tilesets/props-wreck-hatchback-burnt.png"
-      },
-      "message": "Artifact length and SHA-256 were computed from exact bytes",
-      "evidence": {
-        "role": "tileset",
-        "sha256": "cc69b14c757fcc4db11dfb69a6737ef773810a97ab071480548011f2979c638d",
-        "byteLength": 6723
-      },
-      "exemptionId": null
-    },
-    {
-      "id": "validation.0304",
-      "checkId": "artifact.digest",
-      "stage": "artifact",
-      "severity": "error",
-      "status": "pass",
-      "scopeId": "fixture.two-modules",
-      "entityId": null,
-      "location": {
-        "roomId": null,
-        "x": null,
-        "y": null,
-        "path": "modules/tilesets/props-wreck-hatchback-rusted.png"
-      },
-      "message": "Artifact length and SHA-256 were computed from exact bytes",
-      "evidence": {
-        "role": "tileset",
-        "sha256": "7500f3766e1d0169b06f2b39b2644ec1982557081614a8012c495d7fae65eab3",
-        "byteLength": 6741
-      },
-      "exemptionId": null
-    },
-    {
-      "id": "validation.0305",
-      "checkId": "artifact.digest",
-      "stage": "artifact",
-      "severity": "error",
-      "status": "pass",
-      "scopeId": "fixture.two-modules",
-      "entityId": null,
-      "location": {
-        "roomId": null,
-        "x": null,
-        "y": null,
-        "path": "modules/tilesets/props-wreck-jeep-burnt.png"
-      },
-      "message": "Artifact length and SHA-256 were computed from exact bytes",
-      "evidence": {
-        "role": "tileset",
-        "sha256": "1ed7700e09880f9017aaed66f368f6aff0f2e271601d22126e1eb3baf5300588",
-        "byteLength": 4519
-      },
-      "exemptionId": null
-    },
-    {
-      "id": "validation.0306",
-      "checkId": "artifact.digest",
-      "stage": "artifact",
-      "severity": "error",
-      "status": "pass",
-      "scopeId": "fixture.two-modules",
-      "entityId": null,
-      "location": {
-        "roomId": null,
-        "x": null,
-        "y": null,
-        "path": "modules/tilesets/props-wreck-jeep-rusted.png"
-      },
-      "message": "Artifact length and SHA-256 were computed from exact bytes",
-      "evidence": {
-        "role": "tileset",
-        "sha256": "ce11362975e2cc52ec3db0f89e92712002ff85cc84945df6922d579656aadc94",
-        "byteLength": 4516
-      },
-      "exemptionId": null
-    },
-    {
-      "id": "validation.0307",
-      "checkId": "artifact.digest",
-      "stage": "artifact",
-      "severity": "error",
-      "status": "pass",
-      "scopeId": "fixture.two-modules",
-      "entityId": null,
-      "location": {
-        "roomId": null,
-        "x": null,
-        "y": null,
-        "path": "modules/tilesets/props-wreck-limo-rusted.png"
-      },
-      "message": "Artifact length and SHA-256 were computed from exact bytes",
-      "evidence": {
-        "role": "tileset",
-        "sha256": "c5b3f046ca56ec3defb8bf90a1fee23159e64e88580a4e2656d79e67142198af",
-        "byteLength": 12215
-      },
-      "exemptionId": null
-    },
-    {
-      "id": "validation.0308",
-      "checkId": "artifact.digest",
-      "stage": "artifact",
-      "severity": "error",
-      "status": "pass",
-      "scopeId": "fixture.two-modules",
-      "entityId": null,
-      "location": {
-        "roomId": null,
-        "x": null,
-        "y": null,
-        "path": "modules/tilesets/props-wreck-luxury-sedan-rusted.png"
-      },
-      "message": "Artifact length and SHA-256 were computed from exact bytes",
-      "evidence": {
-        "role": "tileset",
-        "sha256": "9ecb58759a5a9da4726475539211752ad9b0e3a9b63f39ec2ee69433fcee224f",
-        "byteLength": 7275
-      },
-      "exemptionId": null
-    },
-    {
-      "id": "validation.0309",
-      "checkId": "artifact.digest",
-      "stage": "artifact",
-      "severity": "error",
-      "status": "pass",
-      "scopeId": "fixture.two-modules",
-      "entityId": null,
-      "location": {
-        "roomId": null,
-        "x": null,
-        "y": null,
-        "path": "modules/tilesets/props-wreck-minivan-burnt.png"
-      },
-      "message": "Artifact length and SHA-256 were computed from exact bytes",
-      "evidence": {
-        "role": "tileset",
-        "sha256": "a2217f58a232501dccefe01ec1b89abee55e8ffc48c3a268f38aa284e9442c65",
-        "byteLength": 7272
-      },
-      "exemptionId": null
-    },
-    {
-      "id": "validation.0310",
-      "checkId": "artifact.digest",
-      "stage": "artifact",
-      "severity": "error",
-      "status": "pass",
-      "scopeId": "fixture.two-modules",
-      "entityId": null,
-      "location": {
-        "roomId": null,
-        "x": null,
-        "y": null,
-        "path": "modules/tilesets/props-wreck-minivan-rusted.png"
-      },
-      "message": "Artifact length and SHA-256 were computed from exact bytes",
-      "evidence": {
-        "role": "tileset",
-        "sha256": "8d1c52bafdc81967eeb99e4bdab03b5e343f7e833347ab5a00e85c4a53a4fc4d",
-        "byteLength": 7272
-      },
-      "exemptionId": null
-    },
-    {
-      "id": "validation.0311",
-      "checkId": "artifact.digest",
-      "stage": "artifact",
-      "severity": "error",
-      "status": "pass",
-      "scopeId": "fixture.two-modules",
-      "entityId": null,
-      "location": {
-        "roomId": null,
-        "x": null,
-        "y": null,
-        "path": "modules/tilesets/props-wreck-muscle-car-rusted.png"
-      },
-      "message": "Artifact length and SHA-256 were computed from exact bytes",
-      "evidence": {
-        "role": "tileset",
-        "sha256": "907598875b7ede74b66a323dc767b7457b9b3ae4ec917d1e2f465fb631b35706",
-        "byteLength": 7256
-      },
-      "exemptionId": null
-    },
-    {
-      "id": "validation.0312",
-      "checkId": "artifact.digest",
-      "stage": "artifact",
-      "severity": "error",
-      "status": "pass",
-      "scopeId": "fixture.two-modules",
-      "entityId": null,
-      "location": {
-        "roomId": null,
-        "x": null,
-        "y": null,
-        "path": "modules/tilesets/props-wreck-pickup-burnt.png"
-      },
-      "message": "Artifact length and SHA-256 were computed from exact bytes",
-      "evidence": {
-        "role": "tileset",
-        "sha256": "4056405ac661d7d6a50cf33b7125c0b2397e6027a2b70d60fd0488241a5a8c83",
-        "byteLength": 7279
-      },
-      "exemptionId": null
-    },
-    {
-      "id": "validation.0313",
-      "checkId": "artifact.digest",
-      "stage": "artifact",
-      "severity": "error",
-      "status": "pass",
-      "scopeId": "fixture.two-modules",
-      "entityId": null,
-      "location": {
-        "roomId": null,
-        "x": null,
-        "y": null,
-        "path": "modules/tilesets/props-wreck-pickup-rusted.png"
-      },
-      "message": "Artifact length and SHA-256 were computed from exact bytes",
-      "evidence": {
-        "role": "tileset",
-        "sha256": "804d893aef6f793ab55c0f66cf3a1b18e1f2051f1660dde0580c0128bf89ea7f",
-        "byteLength": 7258
-      },
-      "exemptionId": null
-    },
-    {
-      "id": "validation.0314",
-      "checkId": "artifact.digest",
-      "stage": "artifact",
-      "severity": "error",
-      "status": "pass",
-      "scopeId": "fixture.two-modules",
-      "entityId": null,
-      "location": {
-        "roomId": null,
-        "x": null,
-        "y": null,
-        "path": "modules/tilesets/props-wreck-police-rusted.png"
-      },
-      "message": "Artifact length and SHA-256 were computed from exact bytes",
-      "evidence": {
-        "role": "tileset",
-        "sha256": "65c76f06fb43b2f568732dabac3ea21e31359a42fad746f8b84c408223e3e821",
-        "byteLength": 7242
-      },
-      "exemptionId": null
-    },
-    {
-      "id": "validation.0315",
-      "checkId": "artifact.digest",
-      "stage": "artifact",
-      "severity": "error",
-      "status": "pass",
-      "scopeId": "fixture.two-modules",
-      "entityId": null,
-      "location": {
-        "roomId": null,
-        "x": null,
-        "y": null,
-        "path": "modules/tilesets/props-wreck-sedan-burnt.png"
-      },
-      "message": "Artifact length and SHA-256 were computed from exact bytes",
-      "evidence": {
-        "role": "tileset",
-        "sha256": "cef38df59c5715704c1ff122a7fafec05224f816fa872c9060e3248bbc0589bd",
-        "byteLength": 7253
-      },
-      "exemptionId": null
-    },
-    {
-      "id": "validation.0316",
-      "checkId": "artifact.digest",
-      "stage": "artifact",
-      "severity": "error",
-      "status": "pass",
-      "scopeId": "fixture.two-modules",
-      "entityId": null,
-      "location": {
-        "roomId": null,
-        "x": null,
-        "y": null,
-        "path": "modules/tilesets/props-wreck-sedan-rusted.png"
-      },
-      "message": "Artifact length and SHA-256 were computed from exact bytes",
-      "evidence": {
-        "role": "tileset",
-        "sha256": "6d46eb8d81479d5be2957d084117fc2e48aa1d5eb70f070cc0b0e9e99a92ac07",
-        "byteLength": 7241
-      },
-      "exemptionId": null
-    },
-    {
-      "id": "validation.0317",
-      "checkId": "artifact.digest",
-      "stage": "artifact",
-      "severity": "error",
-      "status": "pass",
-      "scopeId": "fixture.two-modules",
-      "entityId": null,
-      "location": {
-        "roomId": null,
-        "x": null,
-        "y": null,
-        "path": "modules/tilesets/props-wreck-small-hatch-rusted.png"
-      },
-      "message": "Artifact length and SHA-256 were computed from exact bytes",
-      "evidence": {
-        "role": "tileset",
-        "sha256": "bbd349e968c91e0f5710f4210c2bc8bf4ffc172ecf4e4f7fa4b07415f8626456",
-        "byteLength": 4512
-      },
-      "exemptionId": null
-    },
-    {
-      "id": "validation.0318",
-      "checkId": "artifact.digest",
-      "stage": "artifact",
-      "severity": "error",
-      "status": "pass",
-      "scopeId": "fixture.two-modules",
-      "entityId": null,
-      "location": {
-        "roomId": null,
-        "x": null,
-        "y": null,
-        "path": "modules/tilesets/props-wreck-sports-car-rusted.png"
-      },
-      "message": "Artifact length and SHA-256 were computed from exact bytes",
-      "evidence": {
-        "role": "tileset",
-        "sha256": "ccf6ac07f615d85a60a3ef49dbb154386caa2cc1bd0aeab21218a8ddaf0faf11",
-        "byteLength": 6721
-      },
-      "exemptionId": null
-    },
-    {
-      "id": "validation.0319",
-      "checkId": "artifact.digest",
-      "stage": "artifact",
-      "severity": "error",
-      "status": "pass",
-      "scopeId": "fixture.two-modules",
-      "entityId": null,
-      "location": {
-        "roomId": null,
-        "x": null,
-        "y": null,
-        "path": "modules/tilesets/props-wreck-suv-burnt.png"
-      },
-      "message": "Artifact length and SHA-256 were computed from exact bytes",
-      "evidence": {
-        "role": "tileset",
-        "sha256": "31982d53bd006b00aed37c2d48bcf8393f712821fa9ddea4c6b97f79a19cec1a",
-        "byteLength": 5619
-      },
-      "exemptionId": null
-    },
-    {
-      "id": "validation.0320",
-      "checkId": "artifact.digest",
-      "stage": "artifact",
-      "severity": "error",
-      "status": "pass",
-      "scopeId": "fixture.two-modules",
-      "entityId": null,
-      "location": {
-        "roomId": null,
-        "x": null,
-        "y": null,
-        "path": "modules/tilesets/props-wreck-suv-rusted.png"
-      },
-      "message": "Artifact length and SHA-256 were computed from exact bytes",
-      "evidence": {
-        "role": "tileset",
-        "sha256": "548905a108d4ba6e1ef6d0809e886773d9541227f0d49a72b803f71509f7e6b1",
-        "byteLength": 5618
-      },
-      "exemptionId": null
-    },
-    {
-      "id": "validation.0321",
-      "checkId": "artifact.digest",
-      "stage": "artifact",
-      "severity": "error",
-      "status": "pass",
-      "scopeId": "fixture.two-modules",
-      "entityId": null,
-      "location": {
-        "roomId": null,
-        "x": null,
-        "y": null,
-        "path": "modules/tilesets/props-wreck-taxi-rusted.png"
-      },
-      "message": "Artifact length and SHA-256 were computed from exact bytes",
-      "evidence": {
-        "role": "tileset",
-        "sha256": "df032ddda4a3ce81ce4d67c182fb434ff589303df165067817f0320a2d6121dc",
-        "byteLength": 7271
-      },
-      "exemptionId": null
-    },
-    {
-      "id": "validation.0322",
-      "checkId": "artifact.digest",
-      "stage": "artifact",
-      "severity": "error",
-      "status": "pass",
-      "scopeId": "fixture.two-modules",
-      "entityId": null,
-      "location": {
-        "roomId": null,
-        "x": null,
-        "y": null,
-        "path": "modules/tilesets/props-wreck-van-burnt.png"
-      },
-      "message": "Artifact length and SHA-256 were computed from exact bytes",
-      "evidence": {
-        "role": "tileset",
-        "sha256": "ee405350b926b66197607ffb39f6a126cacc4399f4a010d2d1269e99993c2a98",
-        "byteLength": 6686
-      },
-      "exemptionId": null
-    },
-    {
-      "id": "validation.0323",
-      "checkId": "artifact.digest",
-      "stage": "artifact",
-      "severity": "error",
-      "status": "pass",
-      "scopeId": "fixture.two-modules",
-      "entityId": null,
-      "location": {
-        "roomId": null,
-        "x": null,
-        "y": null,
-        "path": "modules/tilesets/props-wreck-van-rusted.png"
-      },
-      "message": "Artifact length and SHA-256 were computed from exact bytes",
-      "evidence": {
-        "role": "tileset",
-        "sha256": "ae6f5f5ef40ae1af63aa81e7744c219646464d31767b2dbc75149a7cffe01971",
-        "byteLength": 6724
-      },
-      "exemptionId": null
-    },
-    {
-      "id": "validation.0324",
-      "checkId": "artifact.digest",
-      "stage": "artifact",
-      "severity": "error",
-      "status": "pass",
-      "scopeId": "fixture.two-modules",
-      "entityId": null,
-      "location": {
-        "roomId": null,
-        "x": null,
-        "y": null,
-        "path": "modules/tilesets/props-wreck-wagon-burnt.png"
-      },
-      "message": "Artifact length and SHA-256 were computed from exact bytes",
-      "evidence": {
-        "role": "tileset",
-        "sha256": "b9f2d77821164cee367b75ded121b67a2ad99b9214827904e082c07770d0a910",
-        "byteLength": 7275
-      },
-      "exemptionId": null
-    },
-    {
-      "id": "validation.0325",
-      "checkId": "artifact.digest",
-      "stage": "artifact",
-      "severity": "error",
-      "status": "pass",
-      "scopeId": "fixture.two-modules",
-      "entityId": null,
-      "location": {
-        "roomId": null,
-        "x": null,
-        "y": null,
-        "path": "modules/tilesets/props-wreck-wagon-rusted.png"
-      },
-      "message": "Artifact length and SHA-256 were computed from exact bytes",
-      "evidence": {
-        "role": "tileset",
-        "sha256": "a8155004ed8bc9e39418a49a99a492fa153c6c0021088a972de197eb6a386fdf",
-        "byteLength": 7266
-      },
-      "exemptionId": null
-    },
-    {
-      "id": "validation.0326",
-      "checkId": "artifact.digest",
-      "stage": "artifact",
-      "severity": "error",
-      "status": "pass",
-      "scopeId": "fixture.two-modules",
-      "entityId": null,
-      "location": {
-        "roomId": null,
-        "x": null,
-        "y": null,
-        "path": "modules/tilesets/ruined-shops.png"
-      },
-      "message": "Artifact length and SHA-256 were computed from exact bytes",
-      "evidence": {
-        "role": "tileset",
-        "sha256": "a9f20f20d6bdb7c314308e06cd315c3bf7ccd41daa8faf3249508a408a81a85e",
-        "byteLength": 5978
-      },
-      "exemptionId": null
-    },
-    {
-      "id": "validation.0327",
-      "checkId": "artifact.digest",
-      "stage": "artifact",
-      "severity": "error",
-      "status": "pass",
-      "scopeId": "fixture.two-modules",
-      "entityId": null,
-      "location": {
-        "roomId": null,
-        "x": null,
-        "y": null,
-        "path": "modules/tilesets/sloped-brown-shingle.png"
-      },
-      "message": "Artifact length and SHA-256 were computed from exact bytes",
-      "evidence": {
-        "role": "tileset",
-        "sha256": "31988c0cd07c54ac96163570b5e4cff9707eee444776a6c561f155da0e4e1b76",
-        "byteLength": 15525
-      },
-      "exemptionId": null
-    },
-    {
-      "id": "validation.0328",
-      "checkId": "artifact.digest",
-      "stage": "artifact",
-      "severity": "error",
-      "status": "pass",
-      "scopeId": "fixture.two-modules",
-      "entityId": null,
-      "location": {
-        "roomId": null,
-        "x": null,
-        "y": null,
-        "path": "modules/tilesets/sloped-cobalt.png"
-      },
-      "message": "Artifact length and SHA-256 were computed from exact bytes",
-      "evidence": {
-        "role": "tileset",
-        "sha256": "78da30bc847ab46ac41641cbc09a9152c0588a7dc4f4c6d341da872ae62585d3",
-        "byteLength": 15529
-      },
-      "exemptionId": null
-    },
-    {
-      "id": "validation.0329",
-      "checkId": "artifact.digest",
-      "stage": "artifact",
-      "severity": "error",
-      "status": "pass",
-      "scopeId": "fixture.two-modules",
-      "entityId": null,
-      "location": {
-        "roomId": null,
-        "x": null,
-        "y": null,
-        "path": "modules/tilesets/sloped-dark-green.png"
-      },
-      "message": "Artifact length and SHA-256 were computed from exact bytes",
-      "evidence": {
-        "role": "tileset",
-        "sha256": "3085b27cfca3abe0ebbdd16f95d87fbf112a7ad420ed1fd8fbe3ce078d7f75ee",
-        "byteLength": 15528
-      },
-      "exemptionId": null
-    },
-    {
-      "id": "validation.0330",
-      "checkId": "artifact.digest",
-      "stage": "artifact",
-      "severity": "error",
-      "status": "pass",
-      "scopeId": "fixture.two-modules",
-      "entityId": null,
-      "location": {
-        "roomId": null,
-        "x": null,
-        "y": null,
-        "path": "modules/tilesets/sloped-dark-slate.png"
-      },
-      "message": "Artifact length and SHA-256 were computed from exact bytes",
-      "evidence": {
-        "role": "tileset",
-        "sha256": "5de6911a109345a070bf9a78bf6749fa06b72f68278d8ec6b5711130241741ba",
-        "byteLength": 15592
-      },
-      "exemptionId": null
-    },
-    {
-      "id": "validation.0331",
-      "checkId": "artifact.digest",
-      "stage": "artifact",
-      "severity": "error",
-      "status": "pass",
-      "scopeId": "fixture.two-modules",
-      "entityId": null,
-      "location": {
-        "roomId": null,
-        "x": null,
-        "y": null,
-        "path": "modules/tilesets/sloped-green-shingle.png"
-      },
-      "message": "Artifact length and SHA-256 were computed from exact bytes",
-      "evidence": {
-        "role": "tileset",
-        "sha256": "453b50e69d87a4366a3d4a042b08caad1480ee87232aff0a2c5c0ae8ff53358d",
-        "byteLength": 15554
-      },
-      "exemptionId": null
-    },
-    {
-      "id": "validation.0332",
-      "checkId": "artifact.digest",
-      "stage": "artifact",
-      "severity": "error",
-      "status": "pass",
-      "scopeId": "fixture.two-modules",
-      "entityId": null,
-      "location": {
-        "roomId": null,
-        "x": null,
-        "y": null,
-        "path": "modules/tilesets/sloped-maroon.png"
-      },
-      "message": "Artifact length and SHA-256 were computed from exact bytes",
-      "evidence": {
-        "role": "tileset",
-        "sha256": "070f55e9a005da53ccf5628fcd81ba079c25391cc3153c3271b04157b68590b7",
-        "byteLength": 15522
-      },
-      "exemptionId": null
-    },
-    {
-      "id": "validation.0333",
-      "checkId": "artifact.digest",
-      "stage": "artifact",
-      "severity": "error",
-      "status": "pass",
-      "scopeId": "fixture.two-modules",
-      "entityId": null,
-      "location": {
-        "roomId": null,
-        "x": null,
-        "y": null,
-        "path": "modules/tilesets/sloped-red-tile.png"
-      },
-      "message": "Artifact length and SHA-256 were computed from exact bytes",
-      "evidence": {
-        "role": "tileset",
-        "sha256": "bcf6f4a56576620d34a19258ee1520c478b6eb4291d19a461e6430e8a05084df",
-        "byteLength": 15499
-      },
-      "exemptionId": null
-    },
-    {
-      "id": "validation.0334",
-      "checkId": "artifact.digest",
-      "stage": "artifact",
-      "severity": "error",
-      "status": "pass",
-      "scopeId": "fixture.two-modules",
-      "entityId": null,
-      "location": {
-        "roomId": null,
-        "x": null,
-        "y": null,
-        "path": "modules/tilesets/sloped-slate-mauve.png"
-      },
-      "message": "Artifact length and SHA-256 were computed from exact bytes",
-      "evidence": {
-        "role": "tileset",
-        "sha256": "e48aa4b141d31e49c469cd7d1ecc2d179b08ffe8a3765c4d511cdbaa6a13822d",
-        "byteLength": 15486
-      },
-      "exemptionId": null
-    },
-    {
-      "id": "validation.0335",
-      "checkId": "artifact.digest",
-      "stage": "artifact",
-      "severity": "error",
-      "status": "pass",
-      "scopeId": "fixture.two-modules",
-      "entityId": null,
-      "location": {
-        "roomId": null,
-        "x": null,
-        "y": null,
-        "path": "modules/tilesets/sloped-slate-pale.png"
-      },
-      "message": "Artifact length and SHA-256 were computed from exact bytes",
-      "evidence": {
-        "role": "tileset",
-        "sha256": "e610233321ed4aab701441450890c80388e9bfc71935bba20eb394fc698c21f1",
-        "byteLength": 15501
-      },
-      "exemptionId": null
-    },
-    {
-      "id": "validation.0336",
-      "checkId": "artifact.digest",
-      "stage": "artifact",
-      "severity": "error",
-      "status": "pass",
-      "scopeId": "fixture.two-modules",
-      "entityId": null,
-      "location": {
-        "roomId": null,
-        "x": null,
-        "y": null,
-        "path": "modules/tilesets/sloped-white-shake.png"
-      },
-      "message": "Artifact length and SHA-256 were computed from exact bytes",
-      "evidence": {
-        "role": "tileset",
-        "sha256": "b4ec5d64d75c81572566e68e6c66aa09f0d0474654b76dc1e5736c0056c28631",
-        "byteLength": 15492
-      },
-      "exemptionId": null
-    },
-    {
-      "id": "validation.0337",
+      "id": "validation.0243",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -7322,7 +5254,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0338",
+      "id": "validation.0244",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -7344,7 +5276,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0339",
+      "id": "validation.0245",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -7366,7 +5298,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0340",
+      "id": "validation.0246",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -7388,7 +5320,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0341",
+      "id": "validation.0247",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -7410,7 +5342,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0342",
+      "id": "validation.0248",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -7432,7 +5364,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0343",
+      "id": "validation.0249",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -7454,7 +5386,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0344",
+      "id": "validation.0250",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -7476,7 +5408,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0345",
+      "id": "validation.0251",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -7498,7 +5430,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0346",
+      "id": "validation.0252",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -7512,17 +5444,14 @@
         "catalogEntryIds": ["lpc-building-fronts"],
         "sourceModes": ["catalog-proxy"],
         "electedLicenseIds": ["CC-BY-SA-4.0"],
-        "emittedArtifactPaths": [
-          "lobby/tilesets/brick-fronts.png",
-          "modules/tilesets/brick-fronts.png"
-        ],
+        "emittedArtifactPaths": ["lobby/tilesets/brick-fronts.png"],
         "attributionPaths": ["ATTRIBUTION.md", "credits/lpc-building-fronts/CREDITS.txt"],
         "missing": []
       },
       "exemptionId": null
     },
     {
-      "id": "validation.0347",
+      "id": "validation.0253",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -7536,17 +5465,14 @@
         "catalogEntryIds": ["building-fittings"],
         "sourceModes": ["catalog-proxy"],
         "electedLicenseIds": ["CC-BY-SA-4.0"],
-        "emittedArtifactPaths": [
-          "lobby/tilesets/building-fittings.png",
-          "modules/tilesets/building-fittings.png"
-        ],
+        "emittedArtifactPaths": ["lobby/tilesets/building-fittings.png"],
         "attributionPaths": ["ATTRIBUTION.md", "credits/building-fittings/CREDITS.txt"],
         "missing": []
       },
       "exemptionId": null
     },
     {
-      "id": "validation.0348",
+      "id": "validation.0254",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -7560,17 +5486,14 @@
         "catalogEntryIds": ["lpc-city-fronts"],
         "sourceModes": ["catalog-proxy"],
         "electedLicenseIds": ["CC-BY-SA-4.0"],
-        "emittedArtifactPaths": [
-          "lobby/tilesets/city-corners-brown.png",
-          "modules/tilesets/city-corners-brown.png"
-        ],
+        "emittedArtifactPaths": ["lobby/tilesets/city-corners-brown.png"],
         "attributionPaths": ["ATTRIBUTION.md", "credits/lpc-city-fronts/CREDITS.txt"],
         "missing": []
       },
       "exemptionId": null
     },
     {
-      "id": "validation.0349",
+      "id": "validation.0255",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -7584,17 +5507,14 @@
         "catalogEntryIds": ["lpc-city-fronts"],
         "sourceModes": ["catalog-proxy"],
         "electedLicenseIds": ["CC-BY-SA-4.0"],
-        "emittedArtifactPaths": [
-          "lobby/tilesets/city-corners-cream.png",
-          "modules/tilesets/city-corners-cream.png"
-        ],
+        "emittedArtifactPaths": ["lobby/tilesets/city-corners-cream.png"],
         "attributionPaths": ["ATTRIBUTION.md", "credits/lpc-city-fronts/CREDITS.txt"],
         "missing": []
       },
       "exemptionId": null
     },
     {
-      "id": "validation.0350",
+      "id": "validation.0256",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -7608,17 +5528,14 @@
         "catalogEntryIds": ["lpc-city-fronts"],
         "sourceModes": ["catalog-proxy"],
         "electedLicenseIds": ["CC-BY-SA-4.0"],
-        "emittedArtifactPaths": [
-          "lobby/tilesets/city-corners-maroon.png",
-          "modules/tilesets/city-corners-maroon.png"
-        ],
+        "emittedArtifactPaths": ["lobby/tilesets/city-corners-maroon.png"],
         "attributionPaths": ["ATTRIBUTION.md", "credits/lpc-city-fronts/CREDITS.txt"],
         "missing": []
       },
       "exemptionId": null
     },
     {
-      "id": "validation.0351",
+      "id": "validation.0257",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -7632,17 +5549,14 @@
         "catalogEntryIds": ["lpc-city-fronts"],
         "sourceModes": ["catalog-proxy"],
         "electedLicenseIds": ["CC-BY-SA-4.0"],
-        "emittedArtifactPaths": [
-          "lobby/tilesets/city-corners-orange.png",
-          "modules/tilesets/city-corners-orange.png"
-        ],
+        "emittedArtifactPaths": ["lobby/tilesets/city-corners-orange.png"],
         "attributionPaths": ["ATTRIBUTION.md", "credits/lpc-city-fronts/CREDITS.txt"],
         "missing": []
       },
       "exemptionId": null
     },
     {
-      "id": "validation.0352",
+      "id": "validation.0258",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -7656,17 +5570,14 @@
         "catalogEntryIds": ["lpc-city-fronts"],
         "sourceModes": ["catalog-proxy"],
         "electedLicenseIds": ["CC-BY-SA-4.0"],
-        "emittedArtifactPaths": [
-          "lobby/tilesets/city-corners-pale-mortar.png",
-          "modules/tilesets/city-corners-pale-mortar.png"
-        ],
+        "emittedArtifactPaths": ["lobby/tilesets/city-corners-pale-mortar.png"],
         "attributionPaths": ["ATTRIBUTION.md", "credits/lpc-city-fronts/CREDITS.txt"],
         "missing": []
       },
       "exemptionId": null
     },
     {
-      "id": "validation.0353",
+      "id": "validation.0259",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -7680,17 +5591,14 @@
         "catalogEntryIds": ["lpc-city-fronts"],
         "sourceModes": ["catalog-proxy"],
         "electedLicenseIds": ["CC-BY-SA-4.0"],
-        "emittedArtifactPaths": [
-          "lobby/tilesets/city-corners-red.png",
-          "modules/tilesets/city-corners-red.png"
-        ],
+        "emittedArtifactPaths": ["lobby/tilesets/city-corners-red.png"],
         "attributionPaths": ["ATTRIBUTION.md", "credits/lpc-city-fronts/CREDITS.txt"],
         "missing": []
       },
       "exemptionId": null
     },
     {
-      "id": "validation.0354",
+      "id": "validation.0260",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -7704,17 +5612,14 @@
         "catalogEntryIds": ["lpc-city-fronts"],
         "sourceModes": ["catalog-proxy"],
         "electedLicenseIds": ["CC-BY-SA-4.0"],
-        "emittedArtifactPaths": [
-          "lobby/tilesets/city-corners-rose.png",
-          "modules/tilesets/city-corners-rose.png"
-        ],
+        "emittedArtifactPaths": ["lobby/tilesets/city-corners-rose.png"],
         "attributionPaths": ["ATTRIBUTION.md", "credits/lpc-city-fronts/CREDITS.txt"],
         "missing": []
       },
       "exemptionId": null
     },
     {
-      "id": "validation.0355",
+      "id": "validation.0261",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -7728,17 +5633,14 @@
         "catalogEntryIds": ["lpc-city-fronts"],
         "sourceModes": ["catalog-proxy"],
         "electedLicenseIds": ["CC-BY-SA-4.0"],
-        "emittedArtifactPaths": [
-          "lobby/tilesets/city-corners-slate.png",
-          "modules/tilesets/city-corners-slate.png"
-        ],
+        "emittedArtifactPaths": ["lobby/tilesets/city-corners-slate.png"],
         "attributionPaths": ["ATTRIBUTION.md", "credits/lpc-city-fronts/CREDITS.txt"],
         "missing": []
       },
       "exemptionId": null
     },
     {
-      "id": "validation.0356",
+      "id": "validation.0262",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -7752,17 +5654,14 @@
         "catalogEntryIds": ["lpc-city-fronts"],
         "sourceModes": ["catalog-proxy"],
         "electedLicenseIds": ["CC-BY-SA-4.0"],
-        "emittedArtifactPaths": [
-          "lobby/tilesets/city-corners-soot.png",
-          "modules/tilesets/city-corners-soot.png"
-        ],
+        "emittedArtifactPaths": ["lobby/tilesets/city-corners-soot.png"],
         "attributionPaths": ["ATTRIBUTION.md", "credits/lpc-city-fronts/CREDITS.txt"],
         "missing": []
       },
       "exemptionId": null
     },
     {
-      "id": "validation.0357",
+      "id": "validation.0263",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -7776,17 +5675,14 @@
         "catalogEntryIds": ["lpc-city-fronts"],
         "sourceModes": ["catalog-proxy"],
         "electedLicenseIds": ["CC-BY-SA-4.0"],
-        "emittedArtifactPaths": [
-          "lobby/tilesets/city-corners-tan.png",
-          "modules/tilesets/city-corners-tan.png"
-        ],
+        "emittedArtifactPaths": ["lobby/tilesets/city-corners-tan.png"],
         "attributionPaths": ["ATTRIBUTION.md", "credits/lpc-city-fronts/CREDITS.txt"],
         "missing": []
       },
       "exemptionId": null
     },
     {
-      "id": "validation.0358",
+      "id": "validation.0264",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -7800,17 +5696,14 @@
         "catalogEntryIds": ["lpc-city-fronts"],
         "sourceModes": ["catalog-proxy"],
         "electedLicenseIds": ["CC-BY-SA-4.0"],
-        "emittedArtifactPaths": [
-          "lobby/tilesets/city-damage.png",
-          "modules/tilesets/city-damage.png"
-        ],
+        "emittedArtifactPaths": ["lobby/tilesets/city-damage.png"],
         "attributionPaths": ["ATTRIBUTION.md", "credits/lpc-city-fronts/CREDITS.txt"],
         "missing": []
       },
       "exemptionId": null
     },
     {
-      "id": "validation.0359",
+      "id": "validation.0265",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -7824,17 +5717,14 @@
         "catalogEntryIds": ["lpc-city-fronts"],
         "sourceModes": ["catalog-proxy"],
         "electedLicenseIds": ["CC-BY-SA-4.0"],
-        "emittedArtifactPaths": [
-          "lobby/tilesets/city-fronts.png",
-          "modules/tilesets/city-fronts.png"
-        ],
+        "emittedArtifactPaths": ["lobby/tilesets/city-fronts.png"],
         "attributionPaths": ["ATTRIBUTION.md", "credits/lpc-city-fronts/CREDITS.txt"],
         "missing": []
       },
       "exemptionId": null
     },
     {
-      "id": "validation.0360",
+      "id": "validation.0266",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -7848,17 +5738,14 @@
         "catalogEntryIds": ["lpc-city-streets"],
         "sourceModes": ["catalog-proxy"],
         "electedLicenseIds": ["CC-BY-SA-3.0"],
-        "emittedArtifactPaths": [
-          "lobby/tilesets/city-streets.png",
-          "modules/tilesets/city-streets.png"
-        ],
+        "emittedArtifactPaths": ["lobby/tilesets/city-streets.png"],
         "attributionPaths": ["ATTRIBUTION.md", "credits/lpc-city-streets/CREDITS.txt"],
         "missing": []
       },
       "exemptionId": null
     },
     {
-      "id": "validation.0361",
+      "id": "validation.0267",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -7872,14 +5759,14 @@
         "catalogEntryIds": ["lpc-modern-streets"],
         "sourceModes": ["catalog-proxy"],
         "electedLicenseIds": ["CC0-1.0"],
-        "emittedArtifactPaths": ["lobby/tilesets/lpc-fence.png", "modules/tilesets/lpc-fence.png"],
+        "emittedArtifactPaths": ["lobby/tilesets/lpc-fence.png"],
         "attributionPaths": ["ATTRIBUTION.md"],
         "missing": []
       },
       "exemptionId": null
     },
     {
-      "id": "validation.0362",
+      "id": "validation.0268",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -7893,17 +5780,14 @@
         "catalogEntryIds": ["lpc-modern-streets"],
         "sourceModes": ["catalog-proxy"],
         "electedLicenseIds": ["CC0-1.0"],
-        "emittedArtifactPaths": [
-          "lobby/tilesets/lpc-road-markings.png",
-          "modules/tilesets/lpc-road-markings.png"
-        ],
+        "emittedArtifactPaths": ["lobby/tilesets/lpc-road-markings.png"],
         "attributionPaths": ["ATTRIBUTION.md"],
         "missing": []
       },
       "exemptionId": null
     },
     {
-      "id": "validation.0363",
+      "id": "validation.0269",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -7917,17 +5801,14 @@
         "catalogEntryIds": ["lpc-modern-streets"],
         "sourceModes": ["catalog-proxy"],
         "electedLicenseIds": ["CC0-1.0"],
-        "emittedArtifactPaths": [
-          "lobby/tilesets/lpc-sidewalk.png",
-          "modules/tilesets/lpc-sidewalk.png"
-        ],
+        "emittedArtifactPaths": ["lobby/tilesets/lpc-sidewalk.png"],
         "attributionPaths": ["ATTRIBUTION.md"],
         "missing": []
       },
       "exemptionId": null
     },
     {
-      "id": "validation.0364",
+      "id": "validation.0270",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -7941,17 +5822,14 @@
         "catalogEntryIds": ["lpc-streets-bc16"],
         "sourceModes": ["catalog-proxy"],
         "electedLicenseIds": ["CC-BY-SA-3.0"],
-        "emittedArtifactPaths": [
-          "lobby/tilesets/lpc-street-light.png",
-          "modules/tilesets/lpc-street-light.png"
-        ],
+        "emittedArtifactPaths": ["lobby/tilesets/lpc-street-light.png"],
         "attributionPaths": ["ATTRIBUTION.md", "credits/lpc-streets-bc16/SOURCE.txt"],
         "missing": []
       },
       "exemptionId": null
     },
     {
-      "id": "validation.0365",
+      "id": "validation.0271",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -7965,17 +5843,14 @@
         "catalogEntryIds": ["lpc-brick-edging"],
         "sourceModes": ["catalog-proxy"],
         "electedLicenseIds": ["OGA-BY-3.0"],
-        "emittedArtifactPaths": [
-          "lobby/tilesets/lpcr-brick-edging.png",
-          "modules/tilesets/lpcr-brick-edging.png"
-        ],
+        "emittedArtifactPaths": ["lobby/tilesets/lpcr-brick-edging.png"],
         "attributionPaths": ["ATTRIBUTION.md", "credits/lpc-brick-edging/SOURCE.txt"],
         "missing": []
       },
       "exemptionId": null
     },
     {
-      "id": "validation.0366",
+      "id": "validation.0272",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -7989,17 +5864,14 @@
         "catalogEntryIds": ["lpc-revised-exterior-tilesets", "lpc-revised-upstream"],
         "sourceModes": ["catalog-proxy", "catalog-proxy"],
         "electedLicenseIds": ["OGA-BY-3.0"],
-        "emittedArtifactPaths": [
-          "lobby/tilesets/lpcr-buildings.png",
-          "modules/tilesets/lpcr-buildings.png"
-        ],
+        "emittedArtifactPaths": ["lobby/tilesets/lpcr-buildings.png"],
         "attributionPaths": ["ATTRIBUTION.md", "credits/lpc-revised-upstream/Credits.txt"],
         "missing": []
       },
       "exemptionId": null
     },
     {
-      "id": "validation.0367",
+      "id": "validation.0273",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -8059,10 +5931,7 @@
           "catalog-proxy"
         ],
         "electedLicenseIds": ["CC-BY-SA-3.0", "CC-BY-SA-4.0", "OGA-BY-3.0"],
-        "emittedArtifactPaths": [
-          "lobby/tilesets/lpcr-mansard-composed.png",
-          "modules/tilesets/lpcr-mansard-composed.png"
-        ],
+        "emittedArtifactPaths": ["lobby/tilesets/lpcr-mansard-composed.png"],
         "attributionPaths": [
           "ATTRIBUTION.md",
           "credits/lpc-beach-desert/lpc-beach-desert/CREDITS-beach-desert.txt",
@@ -8102,7 +5971,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0368",
+      "id": "validation.0274",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -8116,10 +5985,7 @@
         "catalogEntryIds": ["lpcr-paneled-house"],
         "sourceModes": ["catalog-proxy"],
         "electedLicenseIds": ["OGA-BY-3.0"],
-        "emittedArtifactPaths": [
-          "lobby/tilesets/lpcr-paneled-house.png",
-          "modules/tilesets/lpcr-paneled-house.png"
-        ],
+        "emittedArtifactPaths": ["lobby/tilesets/lpcr-paneled-house.png"],
         "attributionPaths": [
           "ATTRIBUTION.md",
           "credits/lpcr-paneled-house/CREDITS-lpcr-paneled-house.txt"
@@ -8129,7 +5995,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0369",
+      "id": "validation.0275",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -8143,17 +6009,14 @@
         "catalogEntryIds": ["lpcr-roofing"],
         "sourceModes": ["catalog-proxy"],
         "electedLicenseIds": ["OGA-BY-3.0"],
-        "emittedArtifactPaths": [
-          "lobby/tilesets/lpcr-roofing-flat.png",
-          "modules/tilesets/lpcr-roofing-flat.png"
-        ],
+        "emittedArtifactPaths": ["lobby/tilesets/lpcr-roofing-flat.png"],
         "attributionPaths": ["ATTRIBUTION.md", "credits/lpcr-roofing/CREDITS-lpcr-roofing.txt"],
         "missing": []
       },
       "exemptionId": null
     },
     {
-      "id": "validation.0370",
+      "id": "validation.0276",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -8167,17 +6030,14 @@
         "catalogEntryIds": ["lpcr-roofing"],
         "sourceModes": ["catalog-proxy"],
         "electedLicenseIds": ["OGA-BY-3.0"],
-        "emittedArtifactPaths": [
-          "lobby/tilesets/lpcr-roofing-gable.png",
-          "modules/tilesets/lpcr-roofing-gable.png"
-        ],
+        "emittedArtifactPaths": ["lobby/tilesets/lpcr-roofing-gable.png"],
         "attributionPaths": ["ATTRIBUTION.md", "credits/lpcr-roofing/CREDITS-lpcr-roofing.txt"],
         "missing": []
       },
       "exemptionId": null
     },
     {
-      "id": "validation.0371",
+      "id": "validation.0277",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -8191,17 +6051,14 @@
         "catalogEntryIds": ["lpcr-roofing"],
         "sourceModes": ["catalog-proxy"],
         "electedLicenseIds": ["OGA-BY-3.0"],
-        "emittedArtifactPaths": [
-          "lobby/tilesets/lpcr-roofing-trim.png",
-          "modules/tilesets/lpcr-roofing-trim.png"
-        ],
+        "emittedArtifactPaths": ["lobby/tilesets/lpcr-roofing-trim.png"],
         "attributionPaths": ["ATTRIBUTION.md", "credits/lpcr-roofing/CREDITS-lpcr-roofing.txt"],
         "missing": []
       },
       "exemptionId": null
     },
     {
-      "id": "validation.0372",
+      "id": "validation.0278",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -8215,17 +6072,14 @@
         "catalogEntryIds": ["lpc-revised-exterior-tilesets", "lpc-revised-upstream"],
         "sourceModes": ["catalog-proxy", "catalog-proxy"],
         "electedLicenseIds": ["OGA-BY-3.0"],
-        "emittedArtifactPaths": [
-          "lobby/tilesets/lpcr-terrain.png",
-          "modules/tilesets/lpcr-terrain.png"
-        ],
+        "emittedArtifactPaths": ["lobby/tilesets/lpcr-terrain.png"],
         "attributionPaths": ["ATTRIBUTION.md", "credits/lpc-revised-upstream/Credits.txt"],
         "missing": []
       },
       "exemptionId": null
     },
     {
-      "id": "validation.0373",
+      "id": "validation.0279",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -8252,7 +6106,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0374",
+      "id": "validation.0280",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -8266,10 +6120,7 @@
         "catalogEntryIds": ["lpc-containers"],
         "sourceModes": ["catalog-proxy"],
         "electedLicenseIds": ["CC-BY-SA-4.0"],
-        "emittedArtifactPaths": [
-          "lobby/tilesets/lpct-containers.png",
-          "modules/tilesets/lpct-containers.png"
-        ],
+        "emittedArtifactPaths": ["lobby/tilesets/lpct-containers.png"],
         "attributionPaths": [
           "ATTRIBUTION.md",
           "credits/lpc-containers/container-v4_1/CREDITS-container.txt"
@@ -8279,7 +6130,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0375",
+      "id": "validation.0281",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -8306,7 +6157,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0376",
+      "id": "validation.0282",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -8320,10 +6171,7 @@
         "catalogEntryIds": ["lpc-desert-ruins"],
         "sourceModes": ["catalog-proxy"],
         "electedLicenseIds": ["OGA-BY-3.0"],
-        "emittedArtifactPaths": [
-          "lobby/tilesets/lpct-desert-ruins.png",
-          "modules/tilesets/lpct-desert-ruins.png"
-        ],
+        "emittedArtifactPaths": ["lobby/tilesets/lpct-desert-ruins.png"],
         "attributionPaths": [
           "ATTRIBUTION.md",
           "credits/lpc-desert-ruins/lpc-desert-ruins/CREDITS-desert-ruins.txt"
@@ -8333,7 +6181,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0377",
+      "id": "validation.0283",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -8347,10 +6195,7 @@
         "catalogEntryIds": ["lpc-medieval-village-decorations"],
         "sourceModes": ["catalog-proxy"],
         "electedLicenseIds": ["CC-BY-SA-4.0"],
-        "emittedArtifactPaths": [
-          "lobby/tilesets/lpct-fence-med.png",
-          "modules/tilesets/lpct-fence-med.png"
-        ],
+        "emittedArtifactPaths": ["lobby/tilesets/lpct-fence-med.png"],
         "attributionPaths": [
           "ATTRIBUTION.md",
           "credits/lpc-medieval-village-decorations/decoration_medieval/CREDITS-decorations-medieval.txt"
@@ -8360,7 +6205,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0378",
+      "id": "validation.0284",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -8384,7 +6229,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0379",
+      "id": "validation.0285",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -8398,17 +6243,14 @@
         "catalogEntryIds": ["lpc-mountains"],
         "sourceModes": ["catalog-proxy"],
         "electedLicenseIds": ["CC-BY-SA-4.0"],
-        "emittedArtifactPaths": [
-          "lobby/tilesets/lpct-mountains.png",
-          "modules/tilesets/lpct-mountains.png"
-        ],
+        "emittedArtifactPaths": ["lobby/tilesets/lpct-mountains.png"],
         "attributionPaths": ["ATTRIBUTION.md", "credits/lpc-mountains/tiled/CREDITS-mountains.txt"],
         "missing": []
       },
       "exemptionId": null
     },
     {
-      "id": "validation.0380",
+      "id": "validation.0286",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -8422,17 +6264,14 @@
         "catalogEntryIds": ["lpc-roofs"],
         "sourceModes": ["catalog-proxy"],
         "electedLicenseIds": ["CC-BY-SA-3.0"],
-        "emittedArtifactPaths": [
-          "lobby/tilesets/lpct-roofs.png",
-          "modules/tilesets/lpct-roofs.png"
-        ],
+        "emittedArtifactPaths": ["lobby/tilesets/lpct-roofs.png"],
         "attributionPaths": ["ATTRIBUTION.md", "credits/lpc-roofs/lpc-roofs-v2/CREDITS-roofs.txt"],
         "missing": []
       },
       "exemptionId": null
     },
     {
-      "id": "validation.0381",
+      "id": "validation.0287",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -8446,17 +6285,14 @@
         "catalogEntryIds": ["lpc-streets-bc16"],
         "sourceModes": ["catalog-proxy"],
         "electedLicenseIds": ["CC-BY-SA-3.0"],
-        "emittedArtifactPaths": [
-          "lobby/tilesets/lpct-street.png",
-          "modules/tilesets/lpct-street.png"
-        ],
+        "emittedArtifactPaths": ["lobby/tilesets/lpct-street.png"],
         "attributionPaths": ["ATTRIBUTION.md", "credits/lpc-streets-bc16/SOURCE.txt"],
         "missing": []
       },
       "exemptionId": null
     },
     {
-      "id": "validation.0382",
+      "id": "validation.0288",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -8470,10 +6306,7 @@
         "catalogEntryIds": ["lpc-terrains"],
         "sourceModes": ["catalog-proxy"],
         "electedLicenseIds": ["CC-BY-SA-4.0"],
-        "emittedArtifactPaths": [
-          "lobby/tilesets/lpct-terrains.png",
-          "modules/tilesets/lpct-terrains.png"
-        ],
+        "emittedArtifactPaths": ["lobby/tilesets/lpct-terrains.png"],
         "attributionPaths": [
           "ATTRIBUTION.md",
           "credits/lpc-terrains/lpc-terrains/CREDITS-terrain.txt"
@@ -8483,7 +6316,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0383",
+      "id": "validation.0289",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -8497,17 +6330,14 @@
         "catalogEntryIds": ["lpc-trees"],
         "sourceModes": ["catalog-proxy"],
         "electedLicenseIds": ["CC-BY-SA-3.0"],
-        "emittedArtifactPaths": [
-          "lobby/tilesets/lpct-trees.png",
-          "modules/tilesets/lpct-trees.png"
-        ],
+        "emittedArtifactPaths": ["lobby/tilesets/lpct-trees.png"],
         "attributionPaths": ["ATTRIBUTION.md", "credits/lpc-trees/lpc-trees/CREDITS-trees.txt"],
         "missing": []
       },
       "exemptionId": null
     },
     {
-      "id": "validation.0384",
+      "id": "validation.0290",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -8521,10 +6351,7 @@
         "catalogEntryIds": ["lpc-victorian-buildings"],
         "sourceModes": ["catalog-proxy"],
         "electedLicenseIds": ["CC-BY-SA-4.0"],
-        "emittedArtifactPaths": [
-          "lobby/tilesets/lpct-victorian.png",
-          "modules/tilesets/lpct-victorian.png"
-        ],
+        "emittedArtifactPaths": ["lobby/tilesets/lpct-victorian.png"],
         "attributionPaths": [
           "ATTRIBUTION.md",
           "credits/lpc-victorian-buildings/lpc-victorian-buildings/CREDITS-victorian.txt"
@@ -8534,7 +6361,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0385",
+      "id": "validation.0291",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -8558,7 +6385,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0386",
+      "id": "validation.0292",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -8618,10 +6445,7 @@
           "catalog-proxy"
         ],
         "electedLicenseIds": ["CC-BY-SA-3.0", "CC-BY-SA-4.0", "OGA-BY-3.0"],
-        "emittedArtifactPaths": [
-          "lobby/tilesets/lpcu-props.png",
-          "modules/tilesets/lpcu-props.png"
-        ],
+        "emittedArtifactPaths": ["lobby/tilesets/lpcu-props.png"],
         "attributionPaths": [
           "ATTRIBUTION.md",
           "credits/lpc-beach-desert/lpc-beach-desert/CREDITS-beach-desert.txt",
@@ -8661,7 +6485,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0387",
+      "id": "validation.0293",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -8721,10 +6545,7 @@
           "catalog-proxy"
         ],
         "electedLicenseIds": ["CC-BY-SA-3.0", "CC-BY-SA-4.0", "OGA-BY-3.0"],
-        "emittedArtifactPaths": [
-          "lobby/tilesets/lpcw-doors.png",
-          "modules/tilesets/lpcw-doors.png"
-        ],
+        "emittedArtifactPaths": ["lobby/tilesets/lpcw-doors.png"],
         "attributionPaths": [
           "ATTRIBUTION.md",
           "credits/lpc-beach-desert/lpc-beach-desert/CREDITS-beach-desert.txt",
@@ -8764,7 +6585,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0388",
+      "id": "validation.0294",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -8778,10 +6599,7 @@
         "catalogEntryIds": ["lpc-windows-doors"],
         "sourceModes": ["catalog-proxy"],
         "electedLicenseIds": ["CC-BY-SA-3.0"],
-        "emittedArtifactPaths": [
-          "lobby/tilesets/lpcw-windows.png",
-          "modules/tilesets/lpcw-windows.png"
-        ],
+        "emittedArtifactPaths": ["lobby/tilesets/lpcw-windows.png"],
         "attributionPaths": [
           "ATTRIBUTION.md",
           "credits/lpc-windows-doors/SOURCE.txt",
@@ -8792,7 +6610,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0389",
+      "id": "validation.0295",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -8895,7 +6713,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0390",
+      "id": "validation.0296",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -8998,7 +6816,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0391",
+      "id": "validation.0297",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -9101,7 +6919,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0392",
+      "id": "validation.0298",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -9204,7 +7022,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0393",
+      "id": "validation.0299",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -9307,7 +7125,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0394",
+      "id": "validation.0300",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -9410,7 +7228,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0395",
+      "id": "validation.0301",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -9513,7 +7331,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0396",
+      "id": "validation.0302",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -9573,10 +7391,7 @@
           "catalog-proxy"
         ],
         "electedLicenseIds": ["CC-BY-SA-3.0", "CC-BY-SA-4.0", "OGA-BY-3.0"],
-        "emittedArtifactPaths": [
-          "lobby/tilesets/props-authored-everyday-bright.png",
-          "modules/tilesets/props-authored-everyday-bright.png"
-        ],
+        "emittedArtifactPaths": ["lobby/tilesets/props-authored-everyday-bright.png"],
         "attributionPaths": [
           "ATTRIBUTION.md",
           "credits/lpc-beach-desert/lpc-beach-desert/CREDITS-beach-desert.txt",
@@ -9616,7 +7431,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0397",
+      "id": "validation.0303",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -9676,10 +7491,7 @@
           "catalog-proxy"
         ],
         "electedLicenseIds": ["CC-BY-SA-3.0", "CC-BY-SA-4.0", "OGA-BY-3.0"],
-        "emittedArtifactPaths": [
-          "lobby/tilesets/props-authored-everyday-food.png",
-          "modules/tilesets/props-authored-everyday-food.png"
-        ],
+        "emittedArtifactPaths": ["lobby/tilesets/props-authored-everyday-food.png"],
         "attributionPaths": [
           "ATTRIBUTION.md",
           "credits/lpc-beach-desert/lpc-beach-desert/CREDITS-beach-desert.txt",
@@ -9719,7 +7531,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0398",
+      "id": "validation.0304",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -9779,10 +7591,7 @@
           "catalog-proxy"
         ],
         "electedLicenseIds": ["CC-BY-SA-3.0", "CC-BY-SA-4.0", "OGA-BY-3.0"],
-        "emittedArtifactPaths": [
-          "lobby/tilesets/props-authored-everyday-garden.png",
-          "modules/tilesets/props-authored-everyday-garden.png"
-        ],
+        "emittedArtifactPaths": ["lobby/tilesets/props-authored-everyday-garden.png"],
         "attributionPaths": [
           "ATTRIBUTION.md",
           "credits/lpc-beach-desert/lpc-beach-desert/CREDITS-beach-desert.txt",
@@ -9822,7 +7631,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0399",
+      "id": "validation.0305",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -9882,10 +7691,7 @@
           "catalog-proxy"
         ],
         "electedLicenseIds": ["CC-BY-SA-3.0", "CC-BY-SA-4.0", "OGA-BY-3.0"],
-        "emittedArtifactPaths": [
-          "lobby/tilesets/props-authored-everyday-home.png",
-          "modules/tilesets/props-authored-everyday-home.png"
-        ],
+        "emittedArtifactPaths": ["lobby/tilesets/props-authored-everyday-home.png"],
         "attributionPaths": [
           "ATTRIBUTION.md",
           "credits/lpc-beach-desert/lpc-beach-desert/CREDITS-beach-desert.txt",
@@ -9925,7 +7731,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0400",
+      "id": "validation.0306",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -10028,7 +7834,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0401",
+      "id": "validation.0307",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -10088,10 +7894,7 @@
           "catalog-proxy"
         ],
         "electedLicenseIds": ["CC-BY-SA-3.0", "CC-BY-SA-4.0", "OGA-BY-3.0"],
-        "emittedArtifactPaths": [
-          "lobby/tilesets/props-authored-market-stalls.png",
-          "modules/tilesets/props-authored-market-stalls.png"
-        ],
+        "emittedArtifactPaths": ["lobby/tilesets/props-authored-market-stalls.png"],
         "attributionPaths": [
           "ATTRIBUTION.md",
           "credits/lpc-beach-desert/lpc-beach-desert/CREDITS-beach-desert.txt",
@@ -10131,7 +7934,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0402",
+      "id": "validation.0308",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -10234,7 +8037,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0403",
+      "id": "validation.0309",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -10337,7 +8140,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0404",
+      "id": "validation.0310",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -10440,7 +8243,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0405",
+      "id": "validation.0311",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -10543,7 +8346,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0406",
+      "id": "validation.0312",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -10646,7 +8449,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0407",
+      "id": "validation.0313",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -10749,7 +8552,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0408",
+      "id": "validation.0314",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -10809,10 +8612,7 @@
           "catalog-proxy"
         ],
         "electedLicenseIds": ["CC-BY-SA-3.0", "CC-BY-SA-4.0", "OGA-BY-3.0"],
-        "emittedArtifactPaths": [
-          "lobby/tilesets/props-cabin-doors.png",
-          "modules/tilesets/props-cabin-doors.png"
-        ],
+        "emittedArtifactPaths": ["lobby/tilesets/props-cabin-doors.png"],
         "attributionPaths": [
           "ATTRIBUTION.md",
           "credits/lpc-beach-desert/lpc-beach-desert/CREDITS-beach-desert.txt",
@@ -10852,7 +8652,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0409",
+      "id": "validation.0315",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -10866,10 +8666,7 @@
         "catalogEntryIds": ["lpc-medieval-village-decorations"],
         "sourceModes": ["catalog-proxy"],
         "electedLicenseIds": ["CC-BY-SA-4.0"],
-        "emittedArtifactPaths": [
-          "lobby/tilesets/props-cabin-porch.png",
-          "modules/tilesets/props-cabin-porch.png"
-        ],
+        "emittedArtifactPaths": ["lobby/tilesets/props-cabin-porch.png"],
         "attributionPaths": [
           "ATTRIBUTION.md",
           "credits/lpc-medieval-village-decorations/decoration_medieval/CREDITS-decorations-medieval.txt"
@@ -10879,7 +8676,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0410",
+      "id": "validation.0316",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -10939,10 +8736,7 @@
           "catalog-proxy"
         ],
         "electedLicenseIds": ["CC-BY-SA-3.0", "CC-BY-SA-4.0", "OGA-BY-3.0"],
-        "emittedArtifactPaths": [
-          "lobby/tilesets/props-cabin-windows.png",
-          "modules/tilesets/props-cabin-windows.png"
-        ],
+        "emittedArtifactPaths": ["lobby/tilesets/props-cabin-windows.png"],
         "attributionPaths": [
           "ATTRIBUTION.md",
           "credits/lpc-beach-desert/lpc-beach-desert/CREDITS-beach-desert.txt",
@@ -10982,7 +8776,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0411",
+      "id": "validation.0317",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -11006,7 +8800,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0412",
+      "id": "validation.0318",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -11020,17 +8814,14 @@
         "catalogEntryIds": ["minzinn-vehicles"],
         "sourceModes": ["catalog-proxy"],
         "electedLicenseIds": ["CC-BY-4.0"],
-        "emittedArtifactPaths": [
-          "lobby/tilesets/props-cars-clean.png",
-          "modules/tilesets/props-cars-clean.png"
-        ],
+        "emittedArtifactPaths": ["lobby/tilesets/props-cars-clean.png"],
         "attributionPaths": ["ATTRIBUTION.md", "credits/minzinn-vehicles/CREDITS.txt"],
         "missing": []
       },
       "exemptionId": null
     },
     {
-      "id": "validation.0413",
+      "id": "validation.0319",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -11133,7 +8924,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0414",
+      "id": "validation.0320",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -11236,7 +9027,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0415",
+      "id": "validation.0321",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -11339,7 +9130,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0416",
+      "id": "validation.0322",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -11442,7 +9233,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0417",
+      "id": "validation.0323",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -11545,7 +9336,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0418",
+      "id": "validation.0324",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -11648,7 +9439,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0419",
+      "id": "validation.0325",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -11751,7 +9542,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0420",
+      "id": "validation.0326",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -11854,7 +9645,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0421",
+      "id": "validation.0327",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -11957,7 +9748,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0422",
+      "id": "validation.0328",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -12060,7 +9851,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0423",
+      "id": "validation.0329",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -12163,7 +9954,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0424",
+      "id": "validation.0330",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -12266,7 +10057,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0425",
+      "id": "validation.0331",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -12369,7 +10160,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0426",
+      "id": "validation.0332",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -12472,7 +10263,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0427",
+      "id": "validation.0333",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -12575,7 +10366,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0428",
+      "id": "validation.0334",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -12678,7 +10469,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0429",
+      "id": "validation.0335",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -12738,10 +10529,7 @@
           "catalog-proxy"
         ],
         "electedLicenseIds": ["CC-BY-SA-3.0", "CC-BY-SA-4.0", "OGA-BY-3.0"],
-        "emittedArtifactPaths": [
-          "lobby/tilesets/props-step-doors.png",
-          "modules/tilesets/props-step-doors.png"
-        ],
+        "emittedArtifactPaths": ["lobby/tilesets/props-step-doors.png"],
         "attributionPaths": [
           "ATTRIBUTION.md",
           "credits/lpc-beach-desert/lpc-beach-desert/CREDITS-beach-desert.txt",
@@ -12781,7 +10569,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0430",
+      "id": "validation.0336",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -12884,7 +10672,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0431",
+      "id": "validation.0337",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -12987,7 +10775,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0432",
+      "id": "validation.0338",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -13001,17 +10789,14 @@
         "catalogEntryIds": ["minzinn-vehicles"],
         "sourceModes": ["catalog-proxy"],
         "electedLicenseIds": ["CC-BY-4.0"],
-        "emittedArtifactPaths": [
-          "lobby/tilesets/props-wreck-ambulance-burnt.png",
-          "modules/tilesets/props-wreck-ambulance-burnt.png"
-        ],
+        "emittedArtifactPaths": ["lobby/tilesets/props-wreck-ambulance-burnt.png"],
         "attributionPaths": ["ATTRIBUTION.md", "credits/minzinn-vehicles/CREDITS.txt"],
         "missing": []
       },
       "exemptionId": null
     },
     {
-      "id": "validation.0433",
+      "id": "validation.0339",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -13025,17 +10810,14 @@
         "catalogEntryIds": ["minzinn-vehicles"],
         "sourceModes": ["catalog-proxy"],
         "electedLicenseIds": ["CC-BY-4.0"],
-        "emittedArtifactPaths": [
-          "lobby/tilesets/props-wreck-ambulance-rusted.png",
-          "modules/tilesets/props-wreck-ambulance-rusted.png"
-        ],
+        "emittedArtifactPaths": ["lobby/tilesets/props-wreck-ambulance-rusted.png"],
         "attributionPaths": ["ATTRIBUTION.md", "credits/minzinn-vehicles/CREDITS.txt"],
         "missing": []
       },
       "exemptionId": null
     },
     {
-      "id": "validation.0434",
+      "id": "validation.0340",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -13049,17 +10831,14 @@
         "catalogEntryIds": ["minzinn-vehicles"],
         "sourceModes": ["catalog-proxy"],
         "electedLicenseIds": ["CC-BY-4.0"],
-        "emittedArtifactPaths": [
-          "lobby/tilesets/props-wreck-boxtruck-burnt.png",
-          "modules/tilesets/props-wreck-boxtruck-burnt.png"
-        ],
+        "emittedArtifactPaths": ["lobby/tilesets/props-wreck-boxtruck-burnt.png"],
         "attributionPaths": ["ATTRIBUTION.md", "credits/minzinn-vehicles/CREDITS.txt"],
         "missing": []
       },
       "exemptionId": null
     },
     {
-      "id": "validation.0435",
+      "id": "validation.0341",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -13073,17 +10852,14 @@
         "catalogEntryIds": ["minzinn-vehicles"],
         "sourceModes": ["catalog-proxy"],
         "electedLicenseIds": ["CC-BY-4.0"],
-        "emittedArtifactPaths": [
-          "lobby/tilesets/props-wreck-boxtruck-rusted.png",
-          "modules/tilesets/props-wreck-boxtruck-rusted.png"
-        ],
+        "emittedArtifactPaths": ["lobby/tilesets/props-wreck-boxtruck-rusted.png"],
         "attributionPaths": ["ATTRIBUTION.md", "credits/minzinn-vehicles/CREDITS.txt"],
         "missing": []
       },
       "exemptionId": null
     },
     {
-      "id": "validation.0436",
+      "id": "validation.0342",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -13097,17 +10873,14 @@
         "catalogEntryIds": ["minzinn-vehicles"],
         "sourceModes": ["catalog-proxy"],
         "electedLicenseIds": ["CC-BY-4.0"],
-        "emittedArtifactPaths": [
-          "lobby/tilesets/props-wreck-bus-burnt.png",
-          "modules/tilesets/props-wreck-bus-burnt.png"
-        ],
+        "emittedArtifactPaths": ["lobby/tilesets/props-wreck-bus-burnt.png"],
         "attributionPaths": ["ATTRIBUTION.md", "credits/minzinn-vehicles/CREDITS.txt"],
         "missing": []
       },
       "exemptionId": null
     },
     {
-      "id": "validation.0437",
+      "id": "validation.0343",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -13121,17 +10894,14 @@
         "catalogEntryIds": ["minzinn-vehicles"],
         "sourceModes": ["catalog-proxy"],
         "electedLicenseIds": ["CC-BY-4.0"],
-        "emittedArtifactPaths": [
-          "lobby/tilesets/props-wreck-bus-rusted.png",
-          "modules/tilesets/props-wreck-bus-rusted.png"
-        ],
+        "emittedArtifactPaths": ["lobby/tilesets/props-wreck-bus-rusted.png"],
         "attributionPaths": ["ATTRIBUTION.md", "credits/minzinn-vehicles/CREDITS.txt"],
         "missing": []
       },
       "exemptionId": null
     },
     {
-      "id": "validation.0438",
+      "id": "validation.0344",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -13145,17 +10915,14 @@
         "catalogEntryIds": ["minzinn-vehicles"],
         "sourceModes": ["catalog-proxy"],
         "electedLicenseIds": ["CC-BY-4.0"],
-        "emittedArtifactPaths": [
-          "lobby/tilesets/props-wreck-camper-burnt.png",
-          "modules/tilesets/props-wreck-camper-burnt.png"
-        ],
+        "emittedArtifactPaths": ["lobby/tilesets/props-wreck-camper-burnt.png"],
         "attributionPaths": ["ATTRIBUTION.md", "credits/minzinn-vehicles/CREDITS.txt"],
         "missing": []
       },
       "exemptionId": null
     },
     {
-      "id": "validation.0439",
+      "id": "validation.0345",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -13169,17 +10936,14 @@
         "catalogEntryIds": ["minzinn-vehicles"],
         "sourceModes": ["catalog-proxy"],
         "electedLicenseIds": ["CC-BY-4.0"],
-        "emittedArtifactPaths": [
-          "lobby/tilesets/props-wreck-camper-rusted.png",
-          "modules/tilesets/props-wreck-camper-rusted.png"
-        ],
+        "emittedArtifactPaths": ["lobby/tilesets/props-wreck-camper-rusted.png"],
         "attributionPaths": ["ATTRIBUTION.md", "credits/minzinn-vehicles/CREDITS.txt"],
         "missing": []
       },
       "exemptionId": null
     },
     {
-      "id": "validation.0440",
+      "id": "validation.0346",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -13193,17 +10957,14 @@
         "catalogEntryIds": ["minzinn-vehicles"],
         "sourceModes": ["catalog-proxy"],
         "electedLicenseIds": ["CC-BY-4.0"],
-        "emittedArtifactPaths": [
-          "lobby/tilesets/props-wreck-cargo-truck-burnt.png",
-          "modules/tilesets/props-wreck-cargo-truck-burnt.png"
-        ],
+        "emittedArtifactPaths": ["lobby/tilesets/props-wreck-cargo-truck-burnt.png"],
         "attributionPaths": ["ATTRIBUTION.md", "credits/minzinn-vehicles/CREDITS.txt"],
         "missing": []
       },
       "exemptionId": null
     },
     {
-      "id": "validation.0441",
+      "id": "validation.0347",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -13217,17 +10978,14 @@
         "catalogEntryIds": ["minzinn-vehicles"],
         "sourceModes": ["catalog-proxy"],
         "electedLicenseIds": ["CC-BY-4.0"],
-        "emittedArtifactPaths": [
-          "lobby/tilesets/props-wreck-cargo-truck-rusted.png",
-          "modules/tilesets/props-wreck-cargo-truck-rusted.png"
-        ],
+        "emittedArtifactPaths": ["lobby/tilesets/props-wreck-cargo-truck-rusted.png"],
         "attributionPaths": ["ATTRIBUTION.md", "credits/minzinn-vehicles/CREDITS.txt"],
         "missing": []
       },
       "exemptionId": null
     },
     {
-      "id": "validation.0442",
+      "id": "validation.0348",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -13241,17 +10999,14 @@
         "catalogEntryIds": ["minzinn-vehicles"],
         "sourceModes": ["catalog-proxy"],
         "electedLicenseIds": ["CC-BY-4.0"],
-        "emittedArtifactPaths": [
-          "lobby/tilesets/props-wreck-coupe-rusted.png",
-          "modules/tilesets/props-wreck-coupe-rusted.png"
-        ],
+        "emittedArtifactPaths": ["lobby/tilesets/props-wreck-coupe-rusted.png"],
         "attributionPaths": ["ATTRIBUTION.md", "credits/minzinn-vehicles/CREDITS.txt"],
         "missing": []
       },
       "exemptionId": null
     },
     {
-      "id": "validation.0443",
+      "id": "validation.0349",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -13265,17 +11020,14 @@
         "catalogEntryIds": ["minzinn-vehicles"],
         "sourceModes": ["catalog-proxy"],
         "electedLicenseIds": ["CC-BY-4.0"],
-        "emittedArtifactPaths": [
-          "lobby/tilesets/props-wreck-hatchback-burnt.png",
-          "modules/tilesets/props-wreck-hatchback-burnt.png"
-        ],
+        "emittedArtifactPaths": ["lobby/tilesets/props-wreck-hatchback-burnt.png"],
         "attributionPaths": ["ATTRIBUTION.md", "credits/minzinn-vehicles/CREDITS.txt"],
         "missing": []
       },
       "exemptionId": null
     },
     {
-      "id": "validation.0444",
+      "id": "validation.0350",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -13289,17 +11041,14 @@
         "catalogEntryIds": ["minzinn-vehicles"],
         "sourceModes": ["catalog-proxy"],
         "electedLicenseIds": ["CC-BY-4.0"],
-        "emittedArtifactPaths": [
-          "lobby/tilesets/props-wreck-hatchback-rusted.png",
-          "modules/tilesets/props-wreck-hatchback-rusted.png"
-        ],
+        "emittedArtifactPaths": ["lobby/tilesets/props-wreck-hatchback-rusted.png"],
         "attributionPaths": ["ATTRIBUTION.md", "credits/minzinn-vehicles/CREDITS.txt"],
         "missing": []
       },
       "exemptionId": null
     },
     {
-      "id": "validation.0445",
+      "id": "validation.0351",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -13313,17 +11062,14 @@
         "catalogEntryIds": ["minzinn-vehicles"],
         "sourceModes": ["catalog-proxy"],
         "electedLicenseIds": ["CC-BY-4.0"],
-        "emittedArtifactPaths": [
-          "lobby/tilesets/props-wreck-jeep-burnt.png",
-          "modules/tilesets/props-wreck-jeep-burnt.png"
-        ],
+        "emittedArtifactPaths": ["lobby/tilesets/props-wreck-jeep-burnt.png"],
         "attributionPaths": ["ATTRIBUTION.md", "credits/minzinn-vehicles/CREDITS.txt"],
         "missing": []
       },
       "exemptionId": null
     },
     {
-      "id": "validation.0446",
+      "id": "validation.0352",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -13337,17 +11083,14 @@
         "catalogEntryIds": ["minzinn-vehicles"],
         "sourceModes": ["catalog-proxy"],
         "electedLicenseIds": ["CC-BY-4.0"],
-        "emittedArtifactPaths": [
-          "lobby/tilesets/props-wreck-jeep-rusted.png",
-          "modules/tilesets/props-wreck-jeep-rusted.png"
-        ],
+        "emittedArtifactPaths": ["lobby/tilesets/props-wreck-jeep-rusted.png"],
         "attributionPaths": ["ATTRIBUTION.md", "credits/minzinn-vehicles/CREDITS.txt"],
         "missing": []
       },
       "exemptionId": null
     },
     {
-      "id": "validation.0447",
+      "id": "validation.0353",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -13361,17 +11104,14 @@
         "catalogEntryIds": ["minzinn-vehicles"],
         "sourceModes": ["catalog-proxy"],
         "electedLicenseIds": ["CC-BY-4.0"],
-        "emittedArtifactPaths": [
-          "lobby/tilesets/props-wreck-limo-rusted.png",
-          "modules/tilesets/props-wreck-limo-rusted.png"
-        ],
+        "emittedArtifactPaths": ["lobby/tilesets/props-wreck-limo-rusted.png"],
         "attributionPaths": ["ATTRIBUTION.md", "credits/minzinn-vehicles/CREDITS.txt"],
         "missing": []
       },
       "exemptionId": null
     },
     {
-      "id": "validation.0448",
+      "id": "validation.0354",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -13385,17 +11125,14 @@
         "catalogEntryIds": ["minzinn-vehicles"],
         "sourceModes": ["catalog-proxy"],
         "electedLicenseIds": ["CC-BY-4.0"],
-        "emittedArtifactPaths": [
-          "lobby/tilesets/props-wreck-luxury-sedan-rusted.png",
-          "modules/tilesets/props-wreck-luxury-sedan-rusted.png"
-        ],
+        "emittedArtifactPaths": ["lobby/tilesets/props-wreck-luxury-sedan-rusted.png"],
         "attributionPaths": ["ATTRIBUTION.md", "credits/minzinn-vehicles/CREDITS.txt"],
         "missing": []
       },
       "exemptionId": null
     },
     {
-      "id": "validation.0449",
+      "id": "validation.0355",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -13409,17 +11146,14 @@
         "catalogEntryIds": ["minzinn-vehicles"],
         "sourceModes": ["catalog-proxy"],
         "electedLicenseIds": ["CC-BY-4.0"],
-        "emittedArtifactPaths": [
-          "lobby/tilesets/props-wreck-minivan-burnt.png",
-          "modules/tilesets/props-wreck-minivan-burnt.png"
-        ],
+        "emittedArtifactPaths": ["lobby/tilesets/props-wreck-minivan-burnt.png"],
         "attributionPaths": ["ATTRIBUTION.md", "credits/minzinn-vehicles/CREDITS.txt"],
         "missing": []
       },
       "exemptionId": null
     },
     {
-      "id": "validation.0450",
+      "id": "validation.0356",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -13433,17 +11167,14 @@
         "catalogEntryIds": ["minzinn-vehicles"],
         "sourceModes": ["catalog-proxy"],
         "electedLicenseIds": ["CC-BY-4.0"],
-        "emittedArtifactPaths": [
-          "lobby/tilesets/props-wreck-minivan-rusted.png",
-          "modules/tilesets/props-wreck-minivan-rusted.png"
-        ],
+        "emittedArtifactPaths": ["lobby/tilesets/props-wreck-minivan-rusted.png"],
         "attributionPaths": ["ATTRIBUTION.md", "credits/minzinn-vehicles/CREDITS.txt"],
         "missing": []
       },
       "exemptionId": null
     },
     {
-      "id": "validation.0451",
+      "id": "validation.0357",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -13457,17 +11188,14 @@
         "catalogEntryIds": ["minzinn-vehicles"],
         "sourceModes": ["catalog-proxy"],
         "electedLicenseIds": ["CC-BY-4.0"],
-        "emittedArtifactPaths": [
-          "lobby/tilesets/props-wreck-muscle-car-rusted.png",
-          "modules/tilesets/props-wreck-muscle-car-rusted.png"
-        ],
+        "emittedArtifactPaths": ["lobby/tilesets/props-wreck-muscle-car-rusted.png"],
         "attributionPaths": ["ATTRIBUTION.md", "credits/minzinn-vehicles/CREDITS.txt"],
         "missing": []
       },
       "exemptionId": null
     },
     {
-      "id": "validation.0452",
+      "id": "validation.0358",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -13481,17 +11209,14 @@
         "catalogEntryIds": ["minzinn-vehicles"],
         "sourceModes": ["catalog-proxy"],
         "electedLicenseIds": ["CC-BY-4.0"],
-        "emittedArtifactPaths": [
-          "lobby/tilesets/props-wreck-pickup-burnt.png",
-          "modules/tilesets/props-wreck-pickup-burnt.png"
-        ],
+        "emittedArtifactPaths": ["lobby/tilesets/props-wreck-pickup-burnt.png"],
         "attributionPaths": ["ATTRIBUTION.md", "credits/minzinn-vehicles/CREDITS.txt"],
         "missing": []
       },
       "exemptionId": null
     },
     {
-      "id": "validation.0453",
+      "id": "validation.0359",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -13505,17 +11230,14 @@
         "catalogEntryIds": ["minzinn-vehicles"],
         "sourceModes": ["catalog-proxy"],
         "electedLicenseIds": ["CC-BY-4.0"],
-        "emittedArtifactPaths": [
-          "lobby/tilesets/props-wreck-pickup-rusted.png",
-          "modules/tilesets/props-wreck-pickup-rusted.png"
-        ],
+        "emittedArtifactPaths": ["lobby/tilesets/props-wreck-pickup-rusted.png"],
         "attributionPaths": ["ATTRIBUTION.md", "credits/minzinn-vehicles/CREDITS.txt"],
         "missing": []
       },
       "exemptionId": null
     },
     {
-      "id": "validation.0454",
+      "id": "validation.0360",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -13529,17 +11251,14 @@
         "catalogEntryIds": ["minzinn-vehicles"],
         "sourceModes": ["catalog-proxy"],
         "electedLicenseIds": ["CC-BY-4.0"],
-        "emittedArtifactPaths": [
-          "lobby/tilesets/props-wreck-police-rusted.png",
-          "modules/tilesets/props-wreck-police-rusted.png"
-        ],
+        "emittedArtifactPaths": ["lobby/tilesets/props-wreck-police-rusted.png"],
         "attributionPaths": ["ATTRIBUTION.md", "credits/minzinn-vehicles/CREDITS.txt"],
         "missing": []
       },
       "exemptionId": null
     },
     {
-      "id": "validation.0455",
+      "id": "validation.0361",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -13553,17 +11272,14 @@
         "catalogEntryIds": ["minzinn-vehicles"],
         "sourceModes": ["catalog-proxy"],
         "electedLicenseIds": ["CC-BY-4.0"],
-        "emittedArtifactPaths": [
-          "lobby/tilesets/props-wreck-sedan-burnt.png",
-          "modules/tilesets/props-wreck-sedan-burnt.png"
-        ],
+        "emittedArtifactPaths": ["lobby/tilesets/props-wreck-sedan-burnt.png"],
         "attributionPaths": ["ATTRIBUTION.md", "credits/minzinn-vehicles/CREDITS.txt"],
         "missing": []
       },
       "exemptionId": null
     },
     {
-      "id": "validation.0456",
+      "id": "validation.0362",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -13577,17 +11293,14 @@
         "catalogEntryIds": ["minzinn-vehicles"],
         "sourceModes": ["catalog-proxy"],
         "electedLicenseIds": ["CC-BY-4.0"],
-        "emittedArtifactPaths": [
-          "lobby/tilesets/props-wreck-sedan-rusted.png",
-          "modules/tilesets/props-wreck-sedan-rusted.png"
-        ],
+        "emittedArtifactPaths": ["lobby/tilesets/props-wreck-sedan-rusted.png"],
         "attributionPaths": ["ATTRIBUTION.md", "credits/minzinn-vehicles/CREDITS.txt"],
         "missing": []
       },
       "exemptionId": null
     },
     {
-      "id": "validation.0457",
+      "id": "validation.0363",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -13601,17 +11314,14 @@
         "catalogEntryIds": ["minzinn-vehicles"],
         "sourceModes": ["catalog-proxy"],
         "electedLicenseIds": ["CC-BY-4.0"],
-        "emittedArtifactPaths": [
-          "lobby/tilesets/props-wreck-small-hatch-rusted.png",
-          "modules/tilesets/props-wreck-small-hatch-rusted.png"
-        ],
+        "emittedArtifactPaths": ["lobby/tilesets/props-wreck-small-hatch-rusted.png"],
         "attributionPaths": ["ATTRIBUTION.md", "credits/minzinn-vehicles/CREDITS.txt"],
         "missing": []
       },
       "exemptionId": null
     },
     {
-      "id": "validation.0458",
+      "id": "validation.0364",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -13625,17 +11335,14 @@
         "catalogEntryIds": ["minzinn-vehicles"],
         "sourceModes": ["catalog-proxy"],
         "electedLicenseIds": ["CC-BY-4.0"],
-        "emittedArtifactPaths": [
-          "lobby/tilesets/props-wreck-sports-car-rusted.png",
-          "modules/tilesets/props-wreck-sports-car-rusted.png"
-        ],
+        "emittedArtifactPaths": ["lobby/tilesets/props-wreck-sports-car-rusted.png"],
         "attributionPaths": ["ATTRIBUTION.md", "credits/minzinn-vehicles/CREDITS.txt"],
         "missing": []
       },
       "exemptionId": null
     },
     {
-      "id": "validation.0459",
+      "id": "validation.0365",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -13649,17 +11356,14 @@
         "catalogEntryIds": ["minzinn-vehicles"],
         "sourceModes": ["catalog-proxy"],
         "electedLicenseIds": ["CC-BY-4.0"],
-        "emittedArtifactPaths": [
-          "lobby/tilesets/props-wreck-suv-burnt.png",
-          "modules/tilesets/props-wreck-suv-burnt.png"
-        ],
+        "emittedArtifactPaths": ["lobby/tilesets/props-wreck-suv-burnt.png"],
         "attributionPaths": ["ATTRIBUTION.md", "credits/minzinn-vehicles/CREDITS.txt"],
         "missing": []
       },
       "exemptionId": null
     },
     {
-      "id": "validation.0460",
+      "id": "validation.0366",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -13673,17 +11377,14 @@
         "catalogEntryIds": ["minzinn-vehicles"],
         "sourceModes": ["catalog-proxy"],
         "electedLicenseIds": ["CC-BY-4.0"],
-        "emittedArtifactPaths": [
-          "lobby/tilesets/props-wreck-suv-rusted.png",
-          "modules/tilesets/props-wreck-suv-rusted.png"
-        ],
+        "emittedArtifactPaths": ["lobby/tilesets/props-wreck-suv-rusted.png"],
         "attributionPaths": ["ATTRIBUTION.md", "credits/minzinn-vehicles/CREDITS.txt"],
         "missing": []
       },
       "exemptionId": null
     },
     {
-      "id": "validation.0461",
+      "id": "validation.0367",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -13697,17 +11398,14 @@
         "catalogEntryIds": ["minzinn-vehicles"],
         "sourceModes": ["catalog-proxy"],
         "electedLicenseIds": ["CC-BY-4.0"],
-        "emittedArtifactPaths": [
-          "lobby/tilesets/props-wreck-taxi-rusted.png",
-          "modules/tilesets/props-wreck-taxi-rusted.png"
-        ],
+        "emittedArtifactPaths": ["lobby/tilesets/props-wreck-taxi-rusted.png"],
         "attributionPaths": ["ATTRIBUTION.md", "credits/minzinn-vehicles/CREDITS.txt"],
         "missing": []
       },
       "exemptionId": null
     },
     {
-      "id": "validation.0462",
+      "id": "validation.0368",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -13721,17 +11419,14 @@
         "catalogEntryIds": ["minzinn-vehicles"],
         "sourceModes": ["catalog-proxy"],
         "electedLicenseIds": ["CC-BY-4.0"],
-        "emittedArtifactPaths": [
-          "lobby/tilesets/props-wreck-van-burnt.png",
-          "modules/tilesets/props-wreck-van-burnt.png"
-        ],
+        "emittedArtifactPaths": ["lobby/tilesets/props-wreck-van-burnt.png"],
         "attributionPaths": ["ATTRIBUTION.md", "credits/minzinn-vehicles/CREDITS.txt"],
         "missing": []
       },
       "exemptionId": null
     },
     {
-      "id": "validation.0463",
+      "id": "validation.0369",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -13745,17 +11440,14 @@
         "catalogEntryIds": ["minzinn-vehicles"],
         "sourceModes": ["catalog-proxy"],
         "electedLicenseIds": ["CC-BY-4.0"],
-        "emittedArtifactPaths": [
-          "lobby/tilesets/props-wreck-van-rusted.png",
-          "modules/tilesets/props-wreck-van-rusted.png"
-        ],
+        "emittedArtifactPaths": ["lobby/tilesets/props-wreck-van-rusted.png"],
         "attributionPaths": ["ATTRIBUTION.md", "credits/minzinn-vehicles/CREDITS.txt"],
         "missing": []
       },
       "exemptionId": null
     },
     {
-      "id": "validation.0464",
+      "id": "validation.0370",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -13769,17 +11461,14 @@
         "catalogEntryIds": ["minzinn-vehicles"],
         "sourceModes": ["catalog-proxy"],
         "electedLicenseIds": ["CC-BY-4.0"],
-        "emittedArtifactPaths": [
-          "lobby/tilesets/props-wreck-wagon-burnt.png",
-          "modules/tilesets/props-wreck-wagon-burnt.png"
-        ],
+        "emittedArtifactPaths": ["lobby/tilesets/props-wreck-wagon-burnt.png"],
         "attributionPaths": ["ATTRIBUTION.md", "credits/minzinn-vehicles/CREDITS.txt"],
         "missing": []
       },
       "exemptionId": null
     },
     {
-      "id": "validation.0465",
+      "id": "validation.0371",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -13793,17 +11482,14 @@
         "catalogEntryIds": ["minzinn-vehicles"],
         "sourceModes": ["catalog-proxy"],
         "electedLicenseIds": ["CC-BY-4.0"],
-        "emittedArtifactPaths": [
-          "lobby/tilesets/props-wreck-wagon-rusted.png",
-          "modules/tilesets/props-wreck-wagon-rusted.png"
-        ],
+        "emittedArtifactPaths": ["lobby/tilesets/props-wreck-wagon-rusted.png"],
         "attributionPaths": ["ATTRIBUTION.md", "credits/minzinn-vehicles/CREDITS.txt"],
         "missing": []
       },
       "exemptionId": null
     },
     {
-      "id": "validation.0466",
+      "id": "validation.0372",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -13817,17 +11503,14 @@
         "catalogEntryIds": ["ranitaya-city-shops"],
         "sourceModes": ["catalog-proxy"],
         "electedLicenseIds": ["CC-BY-4.0"],
-        "emittedArtifactPaths": [
-          "lobby/tilesets/ruined-shops.png",
-          "modules/tilesets/ruined-shops.png"
-        ],
+        "emittedArtifactPaths": ["lobby/tilesets/ruined-shops.png"],
         "attributionPaths": ["ATTRIBUTION.md", "credits/ranitaya-city-shops/CREDITS.txt"],
         "missing": []
       },
       "exemptionId": null
     },
     {
-      "id": "validation.0467",
+      "id": "validation.0373",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -13841,17 +11524,14 @@
         "catalogEntryIds": ["lpc-sloped-roofs"],
         "sourceModes": ["catalog-proxy"],
         "electedLicenseIds": ["CC-BY-SA-3.0"],
-        "emittedArtifactPaths": [
-          "lobby/tilesets/sloped-brown-shingle.png",
-          "modules/tilesets/sloped-brown-shingle.png"
-        ],
+        "emittedArtifactPaths": ["lobby/tilesets/sloped-brown-shingle.png"],
         "attributionPaths": ["ATTRIBUTION.md", "credits/lpc-sloped-roofs/CREDITS.txt"],
         "missing": []
       },
       "exemptionId": null
     },
     {
-      "id": "validation.0468",
+      "id": "validation.0374",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -13865,17 +11545,14 @@
         "catalogEntryIds": ["lpc-sloped-roofs"],
         "sourceModes": ["catalog-proxy"],
         "electedLicenseIds": ["CC-BY-SA-3.0"],
-        "emittedArtifactPaths": [
-          "lobby/tilesets/sloped-cobalt.png",
-          "modules/tilesets/sloped-cobalt.png"
-        ],
+        "emittedArtifactPaths": ["lobby/tilesets/sloped-cobalt.png"],
         "attributionPaths": ["ATTRIBUTION.md", "credits/lpc-sloped-roofs/CREDITS.txt"],
         "missing": []
       },
       "exemptionId": null
     },
     {
-      "id": "validation.0469",
+      "id": "validation.0375",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -13889,17 +11566,14 @@
         "catalogEntryIds": ["lpc-sloped-roofs"],
         "sourceModes": ["catalog-proxy"],
         "electedLicenseIds": ["CC-BY-SA-3.0"],
-        "emittedArtifactPaths": [
-          "lobby/tilesets/sloped-dark-green.png",
-          "modules/tilesets/sloped-dark-green.png"
-        ],
+        "emittedArtifactPaths": ["lobby/tilesets/sloped-dark-green.png"],
         "attributionPaths": ["ATTRIBUTION.md", "credits/lpc-sloped-roofs/CREDITS.txt"],
         "missing": []
       },
       "exemptionId": null
     },
     {
-      "id": "validation.0470",
+      "id": "validation.0376",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -13913,17 +11587,14 @@
         "catalogEntryIds": ["lpc-sloped-roofs"],
         "sourceModes": ["catalog-proxy"],
         "electedLicenseIds": ["CC-BY-SA-3.0"],
-        "emittedArtifactPaths": [
-          "lobby/tilesets/sloped-dark-slate.png",
-          "modules/tilesets/sloped-dark-slate.png"
-        ],
+        "emittedArtifactPaths": ["lobby/tilesets/sloped-dark-slate.png"],
         "attributionPaths": ["ATTRIBUTION.md", "credits/lpc-sloped-roofs/CREDITS.txt"],
         "missing": []
       },
       "exemptionId": null
     },
     {
-      "id": "validation.0471",
+      "id": "validation.0377",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -13937,17 +11608,14 @@
         "catalogEntryIds": ["lpc-sloped-roofs"],
         "sourceModes": ["catalog-proxy"],
         "electedLicenseIds": ["CC-BY-SA-3.0"],
-        "emittedArtifactPaths": [
-          "lobby/tilesets/sloped-green-shingle.png",
-          "modules/tilesets/sloped-green-shingle.png"
-        ],
+        "emittedArtifactPaths": ["lobby/tilesets/sloped-green-shingle.png"],
         "attributionPaths": ["ATTRIBUTION.md", "credits/lpc-sloped-roofs/CREDITS.txt"],
         "missing": []
       },
       "exemptionId": null
     },
     {
-      "id": "validation.0472",
+      "id": "validation.0378",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -13961,17 +11629,14 @@
         "catalogEntryIds": ["lpc-sloped-roofs"],
         "sourceModes": ["catalog-proxy"],
         "electedLicenseIds": ["CC-BY-SA-3.0"],
-        "emittedArtifactPaths": [
-          "lobby/tilesets/sloped-maroon.png",
-          "modules/tilesets/sloped-maroon.png"
-        ],
+        "emittedArtifactPaths": ["lobby/tilesets/sloped-maroon.png"],
         "attributionPaths": ["ATTRIBUTION.md", "credits/lpc-sloped-roofs/CREDITS.txt"],
         "missing": []
       },
       "exemptionId": null
     },
     {
-      "id": "validation.0473",
+      "id": "validation.0379",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -13985,17 +11650,14 @@
         "catalogEntryIds": ["lpc-sloped-roofs"],
         "sourceModes": ["catalog-proxy"],
         "electedLicenseIds": ["CC-BY-SA-3.0"],
-        "emittedArtifactPaths": [
-          "lobby/tilesets/sloped-red-tile.png",
-          "modules/tilesets/sloped-red-tile.png"
-        ],
+        "emittedArtifactPaths": ["lobby/tilesets/sloped-red-tile.png"],
         "attributionPaths": ["ATTRIBUTION.md", "credits/lpc-sloped-roofs/CREDITS.txt"],
         "missing": []
       },
       "exemptionId": null
     },
     {
-      "id": "validation.0474",
+      "id": "validation.0380",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -14009,17 +11671,14 @@
         "catalogEntryIds": ["lpc-sloped-roofs"],
         "sourceModes": ["catalog-proxy"],
         "electedLicenseIds": ["CC-BY-SA-3.0"],
-        "emittedArtifactPaths": [
-          "lobby/tilesets/sloped-slate-mauve.png",
-          "modules/tilesets/sloped-slate-mauve.png"
-        ],
+        "emittedArtifactPaths": ["lobby/tilesets/sloped-slate-mauve.png"],
         "attributionPaths": ["ATTRIBUTION.md", "credits/lpc-sloped-roofs/CREDITS.txt"],
         "missing": []
       },
       "exemptionId": null
     },
     {
-      "id": "validation.0475",
+      "id": "validation.0381",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -14033,17 +11692,14 @@
         "catalogEntryIds": ["lpc-sloped-roofs"],
         "sourceModes": ["catalog-proxy"],
         "electedLicenseIds": ["CC-BY-SA-3.0"],
-        "emittedArtifactPaths": [
-          "lobby/tilesets/sloped-slate-pale.png",
-          "modules/tilesets/sloped-slate-pale.png"
-        ],
+        "emittedArtifactPaths": ["lobby/tilesets/sloped-slate-pale.png"],
         "attributionPaths": ["ATTRIBUTION.md", "credits/lpc-sloped-roofs/CREDITS.txt"],
         "missing": []
       },
       "exemptionId": null
     },
     {
-      "id": "validation.0476",
+      "id": "validation.0382",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -14057,17 +11713,14 @@
         "catalogEntryIds": ["lpc-sloped-roofs"],
         "sourceModes": ["catalog-proxy"],
         "electedLicenseIds": ["CC-BY-SA-3.0"],
-        "emittedArtifactPaths": [
-          "lobby/tilesets/sloped-white-shake.png",
-          "modules/tilesets/sloped-white-shake.png"
-        ],
+        "emittedArtifactPaths": ["lobby/tilesets/sloped-white-shake.png"],
         "attributionPaths": ["ATTRIBUTION.md", "credits/lpc-sloped-roofs/CREDITS.txt"],
         "missing": []
       },
       "exemptionId": null
     },
     {
-      "id": "validation.0477",
+      "id": "validation.0383",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -14088,7 +11741,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0478",
+      "id": "validation.0384",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -14113,7 +11766,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0479",
+      "id": "validation.0385",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -14134,7 +11787,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0480",
+      "id": "validation.0386",
       "checkId": "room.script.safe-path",
       "stage": "artifact",
       "severity": "error",
@@ -14170,7 +11823,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0481",
+      "id": "validation.0387",
       "checkId": "room.collision.semantic-equal",
       "stage": "semantic",
       "severity": "error",
@@ -14195,7 +11848,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0482",
+      "id": "validation.0388",
       "checkId": "room.reachability",
       "stage": "semantic",
       "severity": "error",
@@ -14213,7 +11866,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0483",
+      "id": "validation.0389",
       "checkId": "room.reachability",
       "stage": "semantic",
       "severity": "error",
@@ -14231,7 +11884,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0484",
+      "id": "validation.0390",
       "checkId": "room.reachability",
       "stage": "semantic",
       "severity": "error",
@@ -14254,7 +11907,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0485",
+      "id": "validation.0391",
       "checkId": "room.reachability",
       "stage": "semantic",
       "severity": "error",
@@ -14277,7 +11930,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0486",
+      "id": "validation.0392",
       "checkId": "room.reachability",
       "stage": "semantic",
       "severity": "error",
@@ -14295,7 +11948,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0487",
+      "id": "validation.0393",
       "checkId": "room.reachability",
       "stage": "semantic",
       "severity": "error",
@@ -14313,7 +11966,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0488",
+      "id": "validation.0394",
       "checkId": "room.spawn-on-exit",
       "stage": "semantic",
       "severity": "error",
@@ -14332,7 +11985,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0489",
+      "id": "validation.0395",
       "checkId": "room.spawn-on-exit",
       "stage": "semantic",
       "severity": "error",
@@ -14351,7 +12004,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0490",
+      "id": "validation.0396",
       "checkId": "room.spawn-on-exit",
       "stage": "semantic",
       "severity": "error",
@@ -14375,7 +12028,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0491",
+      "id": "validation.0397",
       "checkId": "room.spawn-on-exit",
       "stage": "semantic",
       "severity": "error",
@@ -14399,7 +12052,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0492",
+      "id": "validation.0398",
       "checkId": "room.spawn-on-exit",
       "stage": "semantic",
       "severity": "error",
@@ -14418,7 +12071,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0493",
+      "id": "validation.0399",
       "checkId": "room.spawn-on-exit",
       "stage": "semantic",
       "severity": "error",
@@ -14437,7 +12090,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0494",
+      "id": "validation.0400",
       "checkId": "room.tmj.schema-and-gids",
       "stage": "tmj",
       "severity": "error",
@@ -14455,7 +12108,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0495",
+      "id": "validation.0401",
       "checkId": "room.tmj.schema-and-gids",
       "stage": "tmj",
       "severity": "error",
@@ -14473,7 +12126,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0496",
+      "id": "validation.0402",
       "checkId": "room.tmj.schema-and-gids",
       "stage": "tmj",
       "severity": "error",
@@ -14491,7 +12144,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0497",
+      "id": "validation.0403",
       "checkId": "room.entity-collections.parity",
       "stage": "wam",
       "severity": "error",
@@ -14538,7 +12191,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0498",
+      "id": "validation.0404",
       "checkId": "room.wam.ordering-profile",
       "stage": "wam",
       "severity": "error",
@@ -14607,7 +12260,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0499",
+      "id": "validation.0405",
       "checkId": "room.wam.schema",
       "stage": "wam",
       "severity": "error",
@@ -14625,7 +12278,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0500",
+      "id": "validation.0406",
       "checkId": "room.wam.schema",
       "stage": "wam",
       "severity": "error",
@@ -14643,7 +12296,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0501",
+      "id": "validation.0407",
       "checkId": "room.wam.schema",
       "stage": "wam",
       "severity": "error",
@@ -14661,7 +12314,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0502",
+      "id": "validation.0408",
       "checkId": "world.exit.resolve",
       "stage": "world",
       "severity": "error",
@@ -14674,7 +12327,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0503",
+      "id": "validation.0409",
       "checkId": "world.round-trip.current-root",
       "stage": "world",
       "severity": "error",

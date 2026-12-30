@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { resolve } from "node:path";
 import { readRootEnv } from "./env.ts";
+import { patientPost } from "./patient-post.ts";
 import {
   assertReleaseArchiveTarget,
   releaseArchiveWamSnapshot,
@@ -130,7 +131,9 @@ const PUBLISHED_PLOT_CLAIM_RECONCILIATION_SCHEMA =
 const WORLD_PUBLICATION_RECONCILIATION_SCHEMA =
   "world-publication-reconciliation@1" as const;
 const WORLD_PUBLICATION_RESULT_SCHEMA = "world-publication-result@1" as const;
-const WORLD_PUBLICATION_REQUEST_TIMEOUT_MS = 180_000;
+const UPLOAD_MINUTES = "WORLD_RELEASE_UPLOAD_MINUTES";
+const USUAL_UPLOAD_MINUTES = 15;
+const MOST_UPLOAD_MINUTES = 120;
 const MAX_WORLD_PUBLICATION_RESPONSE_BYTES = 32_768;
 const MAX_PUBLISHED_WAM_COUNT = 512;
 const MAX_PUBLISHED_WAM_BYTES = 16 * 1024 * 1024;
@@ -351,6 +354,16 @@ function rootHttpsOrigin(protocol: string, domain: string, name: string): string
   return value.origin;
 }
 
+/** How long map storage may take to put a release in place, before its outcome counts as unknown. */
+export function worldPublicationTimeoutMs(value = process.env[UPLOAD_MINUTES]): number {
+  if (!value?.trim()) return USUAL_UPLOAD_MINUTES * 60_000;
+  const minutes = Number(value);
+  if (!Number.isInteger(minutes) || minutes < 1 || minutes > MOST_UPLOAD_MINUTES) {
+    throw new Error(`${UPLOAD_MINUTES} must be a whole number from 1 to ${MOST_UPLOAD_MINUTES}`);
+  }
+  return minutes * 60_000;
+}
+
 /** Canonical preparation/publication may never inherit a developer-local target. */
 export function explicitWorldReleaseTarget(
   requireAuthentication: boolean,
@@ -512,6 +525,7 @@ export async function publishPreparedWorldRelease(
   if (process.env.PGOPTIONS?.trim()) {
     throw new Error("world release forbids ambient PGOPTIONS registry overrides");
   }
+  const timeoutMs = worldPublicationTimeoutMs();
   const selection = options.selection ?? explicitWorldReleaseTarget(true);
   const prepared = readPreparedWorldRelease(bundleDir);
   const target = selection.target;
@@ -587,12 +601,12 @@ export async function publishPreparedWorldRelease(
   const headers: Record<string, string> = { Authorization: `Bearer ${token}` };
   let response: Response;
   try {
-    response = await (options.fetchImpl ?? fetch)(`${target.mapStorageUrl}/upload`, {
+    response = await (options.fetchImpl ?? patientPost)(`${target.mapStorageUrl}/upload`, {
       method: "POST",
       headers,
       body: form,
       redirect: "error",
-      signal: AbortSignal.timeout(WORLD_PUBLICATION_REQUEST_TIMEOUT_MS),
+      signal: AbortSignal.timeout(timeoutMs),
     });
   } catch (error) {
     throw new WorldReleasePublicationOutcomeUnknownError(
@@ -676,6 +690,7 @@ export async function reconcilePublishedWorldReleasePlotClaims(
   if (process.env.PGOPTIONS?.trim()) {
     throw new Error("world release forbids ambient PGOPTIONS registry overrides");
   }
+  const timeoutMs = worldPublicationTimeoutMs();
   const selection = options.selection ?? explicitWorldReleaseTarget(true);
   const prepared = readPreparedWorldRelease(bundleDir);
   const target = selection.target;
@@ -713,7 +728,7 @@ export async function reconcilePublishedWorldReleasePlotClaims(
   assertRecoverableReconciliationRequest(request);
   let response: Response;
   try {
-    response = await (options.fetchImpl ?? fetch)(url, {
+    response = await (options.fetchImpl ?? patientPost)(url, {
       method: "POST",
       headers: {
         Authorization: `Bearer ${token}`,
@@ -721,7 +736,7 @@ export async function reconcilePublishedWorldReleasePlotClaims(
       },
       body: JSON.stringify(request),
       redirect: "error",
-      signal: AbortSignal.timeout(WORLD_PUBLICATION_REQUEST_TIMEOUT_MS),
+      signal: AbortSignal.timeout(timeoutMs),
     });
   } catch (error) {
     throw new WorldReleasePublishedButClaimsUnreconciledError(

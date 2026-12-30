@@ -16,7 +16,7 @@ A game has to do something when a setting has to be filled in or changed, maps h
 uses is renamed, removed or works differently. The database changes by itself, but can't go back without a backup.
 So that makes a sub-version too, even when the change is small.
 
-Up to 0.2.0 this was different: every version up to 0.1.15 counted up the last number, whatever was in it.
+Up to 0.2.0 this was different: every version up to 0.1.16 counted up the last number, whatever was in it.
 
 ## Stable, or the newest
 

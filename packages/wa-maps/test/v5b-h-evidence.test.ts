@@ -571,6 +571,28 @@ describe("V5b-H evidence", () => {
     ).toThrow(/canonical POSIX-relative path/u);
   });
 
+  it("wants the sheets a folder's maps use, and every sheet in the lobby", () => {
+    const { evidence, lpcManifestBytes, files } = fixture();
+    const sheet = "tilesets/fixture-pack.build-1.png";
+    const synthetic = "tilesets/synthetic.build-1.png";
+    const plain = tmj([{ ...canonicalTilesets()[1]!, firstgid: 1 }], []);
+    const withRoom = (folder: string, map: Buffer, picture?: Buffer) => () => {
+      const changed = new Map(files);
+      changed.set(`${folder}/room.tmj`, map);
+      changed.set(`${folder}/${synthetic}`, files.get(synthetic)!);
+      if (picture) changed.set(`${folder}/${sheet}`, picture);
+      verifyFixture(evidence, lpcManifestBytes, changed);
+    };
+    const reviewed = files.get(sheet)!;
+    expect(withRoom("mill", plain)).not.toThrow();
+    expect(withRoom("mill", tmj())).toThrow(/runtime inventory is missing/u);
+    expect(withRoom("lobby", plain)).toThrow(/runtime inventory is missing/u);
+    expect(withRoom("lobby", plain, reviewed)).not.toThrow();
+    // As in a release made with 0.1.15.
+    expect(withRoom("mill", plain, reviewed)).not.toThrow();
+    expect(withRoom("mill", plain, png(9, 68, 102))).toThrow(/bytes do not match evidence/u);
+  });
+
   it("closes TMJ consumers, the physical runtime art inventory, and neutral LPC manifest", () => {
     const { evidence, lpcManifestBytes, files } = fixture();
     expect(() => verifyFixture(evidence, lpcManifestBytes, files)).not.toThrow();
