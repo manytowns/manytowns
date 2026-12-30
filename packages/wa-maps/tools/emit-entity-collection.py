@@ -209,6 +209,22 @@ def with_game(manifest: dict[str, Any], game: str, root: str = "games") -> dict[
     return {**manifest, "items": [*manifest["items"], *more]}
 
 
+def with_finished(manifest: dict[str, Any], props: Path) -> dict[str, Any]:
+    """The same props, cut from the finished pictures that ``finished.json`` has for their sheets."""
+    if not (props / "finished.json").is_file():
+        return manifest
+    finished = json.loads((props / "finished.json").read_text("utf-8")).get("sheets", {})
+    assets = props.parent.relative_to(REPO) / "assets"
+
+    def cut(item: dict[str, Any]) -> dict[str, Any]:
+        image = finished.get(item["sourceAtlas"]["packName"])
+        if image is None:
+            return item
+        return {**item, "_crop": {**item["_crop"], "atlasPath": (assets / image).as_posix()}}
+
+    return {**manifest, "items": [cut(item) for item in manifest["items"]]}
+
+
 def build_collection(manifest: dict[str, Any]) -> dict[str, Any]:
     """Project manifest metadata to the exact collection shape."""
     collection: list[dict[str, Any]] = []
@@ -760,6 +776,8 @@ def main() -> None:
         if (has_ground_only or leans_on_setting) and not (props / "sheets.json").is_file():
             continue
         manifest = with_game(manifest, folder)
+    for folder in filter(None, (args.setting, args.game)):
+        manifest = with_finished(manifest, REPO / "games" / folder / "props")
     document = build_collection(manifest)
     materialize_entity_collection(manifest, document, out_dir)
 

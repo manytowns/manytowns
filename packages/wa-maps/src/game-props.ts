@@ -148,6 +148,9 @@ export interface GameProps {
   catalog: readonly PackCatalogEntry[];
   /** What some of them do. A game may also say it in GameRooms.pieces. */
   pieces?: Partial<GamePieces>;
+  /** Sheets, the engine's too, by name, and the finished picture each has instead of its own: a path
+   * in the game's `assets` folder. */
+  finished?: Readonly<Record<string, string>>;
 }
 
 /** Each set by itself: the engine's packs, the setting's, the host's and then the game's. */
@@ -190,6 +193,40 @@ export const gamePropLayers = (): readonly GameProps[] => propLayers(current);
 export const gamePropPacks = (): readonly ProcessedPack[] => packs;
 
 export const gamePrefabs = (): Readonly<Record<string, Prefab>> => prefabs;
+
+/**
+ * These sheets with the finished pictures that the game has for them, which stay as they are. A
+ * sheet that is only another one with its things moved is cut from that one's finished picture,
+ * unless it has its own.
+ */
+export function finishedPacks(packs: readonly ProcessedPack[]): ProcessedPack[] {
+  const all = [...packs];
+  const own = new Map(
+    gamePropLayers().flatMap(({ game, finished = {} }) =>
+      Object.entries(finished).map(([name, image]) => [
+        name,
+        join(REPO_ROOT, gameFolder(game), "assets", image),
+      ]),
+    ),
+  );
+  for (const [name, image] of own) {
+    const it = packs.find(({ pack }) => pack.name === name);
+    if (!it) continue;
+    for (const [at, { pack, source, postProcess }] of packs.entries()) {
+      const isMoved = pack.name !== name && postProcess && !it.postProcess && source.image === it.source.image;
+      const isIt = pack.name === name;
+      if (!isIt && (!isMoved || own.has(pack.name))) continue;
+      const { camera } = packs[at]!;
+      all[at] = {
+        pack,
+        source: { ...source, image },
+        ...(camera ? { camera } : {}),
+        ...(isMoved ? { postProcess } : {}),
+      };
+    }
+  }
+  return all;
+}
 
 /** The game's pictures of ground, by name. The engine has none. */
 export const gameGrounds = (): typeof grounds => grounds;

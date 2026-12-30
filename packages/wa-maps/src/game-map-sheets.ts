@@ -13,7 +13,7 @@ import {
   shippedCreditFiles,
 } from "./attribution.ts";
 import { REPO_ROOT } from "./env.ts";
-import { gamePropLayers, gamePropPacks } from "./game-props.ts";
+import { finishedPacks, gamePropLayers, gamePropPacks } from "./game-props.ts";
 import { rewritePackGeometry } from "./pack-geometry.ts";
 import { processAtlases } from "./process-atlases.ts";
 
@@ -24,7 +24,7 @@ const palette = <T>(file: string): T =>
 
 /** By path in that folder, for the game whose props are in. */
 export function gameMapSheets(): Map<string, Buffer> {
-  const packs = [...gamePropPacks()];
+  const packs = finishedPacks(gamePropPacks());
   rewritePackGeometry(packs);
   const pictures = processAtlases(packs, {
     masterPalette: palette<{ colors: Colors }>("master-palette.json").colors,

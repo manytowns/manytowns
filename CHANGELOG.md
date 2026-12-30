@@ -2,6 +2,17 @@
 
 What changed for people who play or run a game, newest first.
 
+## [Unreleased] (follows 0.2.0)
+
+### Added
+
+- **A game can bring finished sheets**, its own or in place of the engine's, and the build leaves their colors as they are.
+  `props/finished.json` in the game's folder names them. See "Finished sheets" in `docs/art.md`.
+
+### Changed
+
+- **To update:** a game has to change nothing. The database stays as it is, and no map has to be built again.
+
 ## [0.2.0] - 2026-12-30
 
 ### Added
