@@ -3,6 +3,7 @@ import {
   facingLike,
   groupFault,
   looksOf,
+  looksTogether,
   oneOfEach,
   type PropGroup,
   shelvesByKind,
@@ -64,6 +65,29 @@ describe("things in several looks", () => {
       "CART",
     ]);
     expect(oneOfEach(["SACK_AGAIN"], groupOf)).toEqual([]);
+  });
+
+  it("keeps the engine's own apart from a game's of the same name", () => {
+    const both: Record<string, PropGroup> = {
+      ...GROUPS,
+      OLD_SACK: { name: "Sack", engine: true },
+      OLD_SACK_TORN: { name: "Sack", look: "Torn", engine: true },
+    };
+    const props = Object.keys(both);
+    const of = (prop: string) => both[prop];
+    expect(looksOf("OLD_SACK", props, of).map(({ name }) => name)).toEqual(["", "Torn"]);
+    expect(looksOf("SACK", props, of)).toEqual(looksOf("SACK", PROPS, groupOf));
+    expect(oneOfEach(["SACK", "OLD_SACK", "OLD_SACK_TORN"], of)).toEqual(["SACK", "OLD_SACK"]);
+  });
+
+  it("puts the looks of a thing where its first one was, the plain one first", () => {
+    expect(looksTogether(["SACK_TORN", "WHEEL", "CART", "SACK_2", "SACK"], groupOf)).toEqual([
+      "SACK",
+      "SACK_2",
+      "SACK_TORN",
+      "WHEEL",
+      "CART",
+    ]);
   });
 
   it("makes shelves of kinds, and leaves the others where they are", () => {

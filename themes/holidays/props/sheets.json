@@ -34,6 +34,10 @@
             "sourceSha256": "5ddf84af9b0e481f87c9dfe67066ea940a02e7732fca3aaf84c4828a5c94df8b",
             "candidateSha256": "68cd5dffa35de444719f202278892675d365a596cbd21a89f2c062c4a6ef8707",
             "selectionSha256": "f5c7c686c287865819071633cb9894be383cf1814a47f75fee61f9fb186daab9"
+          },
+          "group": {
+            "name": "Pride flag",
+            "look": "Asexual"
           }
         },
         "BISEXUAL_PRIDE_FLAG": {
@@ -61,6 +65,10 @@
             "sourceSha256": "5ddf84af9b0e481f87c9dfe67066ea940a02e7732fca3aaf84c4828a5c94df8b",
             "candidateSha256": "033e33ec0cc289fc50414f9f9b1f031cc87dc448d949bf688d8689f4a3eecb1d",
             "selectionSha256": "cc4d5645dbf38d8e42ac1d7ab72b317a1b9f4f6ef16bb989e856bd208e267512"
+          },
+          "group": {
+            "name": "Pride flag",
+            "look": "Bisexual"
           }
         },
         "BLACK_GIFT_BAG": {
@@ -88,6 +96,10 @@
             "sourceSha256": "5ddf84af9b0e481f87c9dfe67066ea940a02e7732fca3aaf84c4828a5c94df8b",
             "candidateSha256": "85a009d455b6becab4a88edf886a058520fe1ddc1bc47ee84276a36aac0cf7d1",
             "selectionSha256": "55a8d6d12dac618d7ceaf4bb1189135c79454a58aa1a432a95968d90ff91e1b5"
+          },
+          "group": {
+            "name": "Gift bag",
+            "look": "Black"
           }
         },
         "BLACK_PRESENT": {
@@ -115,6 +127,10 @@
             "sourceSha256": "5ddf84af9b0e481f87c9dfe67066ea940a02e7732fca3aaf84c4828a5c94df8b",
             "candidateSha256": "a990e3a2ebb62a33aa2c2d8eed85acb5b61de72c5c3958c623077de35d772701",
             "selectionSha256": "bef613edfefaba778909fbad95d55aa838dcdab3ba216b7ef69ee2cf88f34e75"
+          },
+          "group": {
+            "name": "Present",
+            "look": "Black"
           }
         },
         "BLUE_GIFT_BAG": {
@@ -142,6 +158,10 @@
             "sourceSha256": "5ddf84af9b0e481f87c9dfe67066ea940a02e7732fca3aaf84c4828a5c94df8b",
             "candidateSha256": "cb07093504bef7fc996a40726b44253acd344f1496297e9d7a6c6910232097ff",
             "selectionSha256": "5627ee59db38324c7a7c8e7dec3c5f0244737cad88c2bce56b04f6daaccd1e00"
+          },
+          "group": {
+            "name": "Gift bag",
+            "look": "Blue"
           }
         },
         "BLUE_PRESENT": {
@@ -169,6 +189,10 @@
             "sourceSha256": "5ddf84af9b0e481f87c9dfe67066ea940a02e7732fca3aaf84c4828a5c94df8b",
             "candidateSha256": "965a0a96164fa7034049ad1baf5c111316ba61c43f0c5445482959bbe7f7a55c",
             "selectionSha256": "ec95868a528f0dc775f811ff3c3e940a7c9093b330d804aa88b0fa804caf52aa"
+          },
+          "group": {
+            "name": "Present",
+            "look": "Blue"
           }
         },
         "CHRISTMAS_TREE_LIT_A": {
@@ -196,6 +220,9 @@
             "sourceSha256": "5ddf84af9b0e481f87c9dfe67066ea940a02e7732fca3aaf84c4828a5c94df8b",
             "candidateSha256": "66606c28dbd35c40b21beafadf24303e902320df8c00d6b25a7b06b1c80f7525",
             "selectionSha256": "727e4e25751d6d45ec7be04be2909957b0607b744e06c85d20eaac0edee0e50f"
+          },
+          "group": {
+            "name": "Christmas tree"
           }
         },
         "CHRISTMAS_TREE_LIT_B": {
@@ -223,6 +250,10 @@
             "sourceSha256": "5ddf84af9b0e481f87c9dfe67066ea940a02e7732fca3aaf84c4828a5c94df8b",
             "candidateSha256": "dd16f48dc4d19a3ed3f80090d11a7d7621a6539181f415a080114917f721f607",
             "selectionSha256": "1e985550df8a820d34d7d3352b83a165009d5cb04bb1c9390556bc4684289e7d"
+          },
+          "group": {
+            "name": "Christmas tree",
+            "like": "CHRISTMAS_TREE_LIT_A"
           }
         },
         "GARLAND_LIT_A": {
@@ -250,6 +281,9 @@
             "sourceSha256": "5ddf84af9b0e481f87c9dfe67066ea940a02e7732fca3aaf84c4828a5c94df8b",
             "candidateSha256": "47449ebd69a0caf32f23e9249be4ce124b3848ca9b2a9150d8a8710f13407808",
             "selectionSha256": "369178d144e6574dd302eeba39684391b9ad8e3dbd857e4cce3e1079f6918462"
+          },
+          "group": {
+            "name": "Garland"
           }
         },
         "GARLAND_LIT_B": {
@@ -277,6 +311,10 @@
             "sourceSha256": "5ddf84af9b0e481f87c9dfe67066ea940a02e7732fca3aaf84c4828a5c94df8b",
             "candidateSha256": "dc524243010aa846742aebd81701b939e68e1a702a1fb14c04b7664d466b6eb6",
             "selectionSha256": "7d035cac23a310c524bd2612b92935adb74daeb5a01cb591af6b90ef6af5f990"
+          },
+          "group": {
+            "name": "Garland",
+            "like": "GARLAND_LIT_A"
           }
         },
         "GARLAND_WITH_GOLD_BOW_LIT_A": {
@@ -304,6 +342,10 @@
             "sourceSha256": "5ddf84af9b0e481f87c9dfe67066ea940a02e7732fca3aaf84c4828a5c94df8b",
             "candidateSha256": "18763599da58040365d9f3b27ee164ace891cf24a019ce7ceb8e2d165e749607",
             "selectionSha256": "f5d123cbfe5bb6ce5e6f101380721ace5c42eb7583bd09a7d52ad72fd0f19a67"
+          },
+          "group": {
+            "name": "Garland",
+            "look": "With a gold bow"
           }
         },
         "GARLAND_WITH_GOLD_BOW_LIT_B": {
@@ -331,6 +373,11 @@
             "sourceSha256": "5ddf84af9b0e481f87c9dfe67066ea940a02e7732fca3aaf84c4828a5c94df8b",
             "candidateSha256": "3e735a3e2bee9a01e238d7612282a43cf3932517d118a5297d812bf43c7c3fdf",
             "selectionSha256": "6ecedcabc13485af0d676041f1f2da4eaccec6b2f650c6424894b33a7b76470f"
+          },
+          "group": {
+            "name": "Garland",
+            "look": "With a gold bow",
+            "like": "GARLAND_WITH_GOLD_BOW_LIT_A"
           }
         },
         "GOLD_BOW": {
@@ -358,6 +405,10 @@
             "sourceSha256": "5ddf84af9b0e481f87c9dfe67066ea940a02e7732fca3aaf84c4828a5c94df8b",
             "candidateSha256": "5e75f8019b0c1159e94bad6c42274794d60b53e59d2daca5752c9501ece769d9",
             "selectionSha256": "0dcc5ef6f7f8aa56915ff6b2d10e44f8bc25a59739231f5dbde89310039ece84"
+          },
+          "group": {
+            "name": "Ribbon bow",
+            "look": "Gold"
           }
         },
         "GREEN_BOW": {
@@ -385,6 +436,10 @@
             "sourceSha256": "5ddf84af9b0e481f87c9dfe67066ea940a02e7732fca3aaf84c4828a5c94df8b",
             "candidateSha256": "bada15cf66d3918fb9dc163b352e9e5ab379af82d3d702511aa6e11eee031df1",
             "selectionSha256": "cfc7d71652e359f983d19f13ea31640daba97827184c3c2145d1d78bbf55d64d"
+          },
+          "group": {
+            "name": "Ribbon bow",
+            "look": "Green"
           }
         },
         "GREEN_PRESENT": {
@@ -412,6 +467,10 @@
             "sourceSha256": "5ddf84af9b0e481f87c9dfe67066ea940a02e7732fca3aaf84c4828a5c94df8b",
             "candidateSha256": "3cbccf01c67a195883fb853fa55da1052ac896b3d4f2dca7baa264c033839465",
             "selectionSha256": "5b1b3c38c09d79c6ecdc3e58eeaa6073d44b56b10540284cd15ed18f18d29845"
+          },
+          "group": {
+            "name": "Present",
+            "look": "Green"
           }
         },
         "LARGE_GREEN_PRESENT": {
@@ -439,6 +498,10 @@
             "sourceSha256": "5ddf84af9b0e481f87c9dfe67066ea940a02e7732fca3aaf84c4828a5c94df8b",
             "candidateSha256": "86f83d4558cd66afdc06fdc04ce3c4d96f57a0bc8d711c4f46bf97885ad16fbe",
             "selectionSha256": "4ae2ac2f4192a855d135c7a6207f970ae683ccecb39ecaefe85bc97a04e7bbe1"
+          },
+          "group": {
+            "name": "Present",
+            "look": "Large, green"
           }
         },
         "LARGE_RED_PRESENT": {
@@ -466,6 +529,10 @@
             "sourceSha256": "5ddf84af9b0e481f87c9dfe67066ea940a02e7732fca3aaf84c4828a5c94df8b",
             "candidateSha256": "c03e0aa568b29e2e143ac0498f22eae72f23b597e943e3751ec1b43ebb4eebf2",
             "selectionSha256": "7f4e95e75d25dad61d23e40ace5d82e69a430a6d35ef9db4073dfb557a94dc98"
+          },
+          "group": {
+            "name": "Present",
+            "look": "Large, red"
           }
         },
         "MANTEL_GARLAND_LIT_A": {
@@ -493,6 +560,9 @@
             "sourceSha256": "5ddf84af9b0e481f87c9dfe67066ea940a02e7732fca3aaf84c4828a5c94df8b",
             "candidateSha256": "66a56fa63dc348c5185e748a4090d97e33d9d2828832570564b316235e761202",
             "selectionSha256": "41f163d93e639dc4bef245b4e0ab344987b5bd97e8fbc160cc05f5f16e70b0df"
+          },
+          "group": {
+            "name": "Mantel garland"
           }
         },
         "MANTEL_GARLAND_LIT_B": {
@@ -520,6 +590,10 @@
             "sourceSha256": "5ddf84af9b0e481f87c9dfe67066ea940a02e7732fca3aaf84c4828a5c94df8b",
             "candidateSha256": "eaa7a29a473f9fed8807e7454ca4f6de2f002555858e5ca978caa94f18e55851",
             "selectionSha256": "13248531a95d018aa7d4db0cafbe705e14990cf0dec5a118ddd004553ef90ca7"
+          },
+          "group": {
+            "name": "Mantel garland",
+            "like": "MANTEL_GARLAND_LIT_A"
           }
         },
         "NONBINARY_PRIDE_FLAG": {
@@ -547,6 +621,10 @@
             "sourceSha256": "5ddf84af9b0e481f87c9dfe67066ea940a02e7732fca3aaf84c4828a5c94df8b",
             "candidateSha256": "66638c85116ac8e647d1fccc7ac7754574f89c4b2dfa1bda90acad3415770a37",
             "selectionSha256": "e83059f4ed7e7643dc2981a1337184703d5c32f94eeca3babe2f95232972f38a"
+          },
+          "group": {
+            "name": "Pride flag",
+            "look": "Nonbinary"
           }
         },
         "PROGRESS_PRIDE_FLAG": {
@@ -574,6 +652,10 @@
             "sourceSha256": "5ddf84af9b0e481f87c9dfe67066ea940a02e7732fca3aaf84c4828a5c94df8b",
             "candidateSha256": "ecc4c134f07002caf5319604ec50e81b61f9f530910fe1ed600ff5a05640964b",
             "selectionSha256": "7da2330d05c713027d80f47669cf9eb7a303356fc4a98f9421dfc907f8535347"
+          },
+          "group": {
+            "name": "Pride flag",
+            "look": "Progress"
           }
         },
         "PURPLE_PRESENT": {
@@ -601,6 +683,10 @@
             "sourceSha256": "5ddf84af9b0e481f87c9dfe67066ea940a02e7732fca3aaf84c4828a5c94df8b",
             "candidateSha256": "6915d2c68e9a30b22d78e66116dd766ed2c09ae208a5d5bce3791c6bec8a8683",
             "selectionSha256": "65be9e603e3ccad2e5e105a9f5527d811253992d3cfb074e2a8ec88008000edb"
+          },
+          "group": {
+            "name": "Present",
+            "look": "Purple"
           }
         },
         "RAINBOW_FLAG": {
@@ -628,6 +714,10 @@
             "sourceSha256": "5ddf84af9b0e481f87c9dfe67066ea940a02e7732fca3aaf84c4828a5c94df8b",
             "candidateSha256": "e6c8de0631f41291d655f4a70523ecfcab4065e4c7519b9ebcd18da1fd74048d",
             "selectionSha256": "861ae65bc76687ac88a65c81a62893c64611f023a99133cfd2c405c739905c2c"
+          },
+          "group": {
+            "name": "Pride flag",
+            "look": "Rainbow"
           }
         },
         "RED_BOW": {
@@ -655,6 +745,10 @@
             "sourceSha256": "5ddf84af9b0e481f87c9dfe67066ea940a02e7732fca3aaf84c4828a5c94df8b",
             "candidateSha256": "f2076981ae84408398459ec90dd04d1390e1b824cc3d39d8ed2f55deb35d4e21",
             "selectionSha256": "ffa204f9f404472581f297ae6978195c05151b825fec9bdf1433d99509ea2f17"
+          },
+          "group": {
+            "name": "Ribbon bow",
+            "look": "Red"
           }
         },
         "SMALL_GOLD_PRESENT": {
@@ -682,6 +776,10 @@
             "sourceSha256": "5ddf84af9b0e481f87c9dfe67066ea940a02e7732fca3aaf84c4828a5c94df8b",
             "candidateSha256": "d6c7074b02d7ee93fa9e226304e5fdc9e2e1f01379de6a732f023026dc51610c",
             "selectionSha256": "e708e46a455f50fe423567c3096764bdf6269bec2ceb9e2d3a1e5a1482474da1"
+          },
+          "group": {
+            "name": "Present",
+            "look": "Small, gold"
           }
         },
         "SMALL_GRAY_PRESENT": {
@@ -709,6 +807,10 @@
             "sourceSha256": "5ddf84af9b0e481f87c9dfe67066ea940a02e7732fca3aaf84c4828a5c94df8b",
             "candidateSha256": "1e8ff89b5e1dedf0675ba5749b6e0dac1b64d216aaa8af6759cd737dcf6135ce",
             "selectionSha256": "bdc8ebc5ca3e3deddc04b42680fcd7ab8ffedbe32f622469e93403ea64bbcc65"
+          },
+          "group": {
+            "name": "Present",
+            "look": "Small, gray"
           }
         },
         "STRING_LIGHTS_LIT_A": {
@@ -736,6 +838,9 @@
             "sourceSha256": "5ddf84af9b0e481f87c9dfe67066ea940a02e7732fca3aaf84c4828a5c94df8b",
             "candidateSha256": "c49ddbb87be3b39258b3229ccfea9f06d2705a84bdbba3f115dec880602ca086",
             "selectionSha256": "546bee9bd6635245e10bf6980af386c9a1b5f1593681c513847e89b4a69b4277"
+          },
+          "group": {
+            "name": "String lights"
           }
         },
         "STRING_LIGHTS_LIT_B": {
@@ -763,6 +868,10 @@
             "sourceSha256": "5ddf84af9b0e481f87c9dfe67066ea940a02e7732fca3aaf84c4828a5c94df8b",
             "candidateSha256": "7b12e89b9468f4a37a8ac7378a00aeb4423e879c3b9419d54a7806f4c133d459",
             "selectionSha256": "80ae406556623e398483c5147efbe5fe70db7c2b207ccdfbe3069ff17a135170"
+          },
+          "group": {
+            "name": "String lights",
+            "like": "STRING_LIGHTS_LIT_A"
           }
         },
         "TRANSGENDER_PRIDE_FLAG": {
@@ -790,6 +899,10 @@
             "sourceSha256": "5ddf84af9b0e481f87c9dfe67066ea940a02e7732fca3aaf84c4828a5c94df8b",
             "candidateSha256": "8f03e2e5d6cc9ea9f133bf4ca8422c184f957fce2482b7641cd33f6b93e596b6",
             "selectionSha256": "3897614701fb398ae7334a11f177f9c700fd65a10e9b40e86f74e12681133e56"
+          },
+          "group": {
+            "name": "Pride flag",
+            "look": "Transgender"
           }
         },
         "WHITE_BOW": {
@@ -817,6 +930,10 @@
             "sourceSha256": "5ddf84af9b0e481f87c9dfe67066ea940a02e7732fca3aaf84c4828a5c94df8b",
             "candidateSha256": "4f9e69ae4911e680a8b09d14cd2363f6601e7e957bbdf35e0cf99ac79299c9be",
             "selectionSha256": "a752eedbf8e73d074011290bc47fb64d837582131f33d8e992848d55940df897"
+          },
+          "group": {
+            "name": "Ribbon bow",
+            "look": "White"
           }
         },
         "WHITE_PRESENT": {
@@ -844,6 +961,10 @@
             "sourceSha256": "5ddf84af9b0e481f87c9dfe67066ea940a02e7732fca3aaf84c4828a5c94df8b",
             "candidateSha256": "d65da74f9b761d00cbd908a3f6bd02b16a4ed92b0d2b853bdb60f6c43d2c00f1",
             "selectionSha256": "dc3f369792767d454c2720b804f63a6507be476cb92bdba9d20f45b4a837e9ec"
+          },
+          "group": {
+            "name": "Present",
+            "look": "White"
           }
         },
         "WREATH_LIT_A": {
@@ -871,6 +992,9 @@
             "sourceSha256": "5ddf84af9b0e481f87c9dfe67066ea940a02e7732fca3aaf84c4828a5c94df8b",
             "candidateSha256": "310095e425f92f45725186338fc2af77ea2cde010f8138c62f89582024673e35",
             "selectionSha256": "0497e5a7323b541f5725397f935f853ae8134751333f62dcf68cd708f6896d5d"
+          },
+          "group": {
+            "name": "Wreath"
           }
         },
         "WREATH_LIT_B": {
@@ -898,6 +1022,10 @@
             "sourceSha256": "5ddf84af9b0e481f87c9dfe67066ea940a02e7732fca3aaf84c4828a5c94df8b",
             "candidateSha256": "f6538dc4885fd03785729b60b5e763b8c552ea9239e74c11903bf80a2523db30",
             "selectionSha256": "30257729b4435ae9a6332da789ae4975282997e408918324b809dd0d2b928605"
+          },
+          "group": {
+            "name": "Wreath",
+            "like": "WREATH_LIT_A"
           }
         },
         "YELLOW_PRESENT": {
@@ -925,6 +1053,10 @@
             "sourceSha256": "5ddf84af9b0e481f87c9dfe67066ea940a02e7732fca3aaf84c4828a5c94df8b",
             "candidateSha256": "44425ce2375603fb19d9825b38ec7d006d4736ac91d401d8232963a0436e9365",
             "selectionSha256": "41854f79bac655a2b3548754a91875ddc74a6a04e52bcf5b9626762c60d1c347"
+          },
+          "group": {
+            "name": "Present",
+            "look": "Yellow"
           }
         }
       }
@@ -989,6 +1121,10 @@
             "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
             "candidateSha256": "242f675216c7c055836f496b5f96000be690deee99a56120c05cd51ac604c739",
             "selectionSha256": "74a17186fdbcc34e35ea90aba6fb37e2329f90febf8d2470bf3d34769d5360ee"
+          },
+          "group": {
+            "name": "Birthday cake",
+            "look": "Lit"
           }
         },
         "BIRTHDAY_CAKE_LIT_B": {
@@ -1016,6 +1152,11 @@
             "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
             "candidateSha256": "f05ed16421f6d8b40732e7cf6fe5dd6056956ae5701efa37248554b00b230e08",
             "selectionSha256": "00c36655378ac05b7c5a029ef3af7df8d006df7f45882230f6f559d7176f400a"
+          },
+          "group": {
+            "name": "Birthday cake",
+            "look": "Lit",
+            "like": "BIRTHDAY_CAKE_LIT_A"
           }
         },
         "BIRTHDAY_CAKE_UNLIT": {
@@ -1043,6 +1184,10 @@
             "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
             "candidateSha256": "b6c8822e135d3cc405fe4b01daa7187e81769fe74ac601a1c67b4adcdbd8b8cb",
             "selectionSha256": "51c8f1f6f22ca7dd3ecbe8a155e7bfa1bcf0492cc5ddf19440fe8fa48f572966"
+          },
+          "group": {
+            "name": "Birthday cake",
+            "look": "Out"
           }
         },
         "BLUE_AND_WHITE_BALLOONS": {
@@ -1073,6 +1218,10 @@
             "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
             "candidateSha256": "e49fa32b46227c2637c05754793d4a550a62b17a04f429837370226296a95895",
             "selectionSha256": "ca06aebc9a89667a7e2ebf2db609c6f630222c89612618be05510300d68e9b96"
+          },
+          "group": {
+            "name": "Balloons",
+            "look": "Blue and white"
           }
         },
         "BOWL_OF_CANDY": {
@@ -1130,6 +1279,10 @@
             "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
             "candidateSha256": "48170b72c174a294eafcf358c3a9ed2d1d26e4bf6c60e007d2b47e8b13957c12",
             "selectionSha256": "db3482cc4da684cd22a9c45a3bd3d106f7d99a6030f7b08a1afaac5af4bd204a"
+          },
+          "group": {
+            "name": "Balloons",
+            "look": "Bright"
           }
         },
         "BRIGHT_BUNTING": {
@@ -1157,6 +1310,10 @@
             "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
             "candidateSha256": "7c6af48258f2d03af7589801d14df6c79116236d2cc91060ddb2ae6924cd2110",
             "selectionSha256": "e052c40eb007f9609d41093b92f2fcc264749ee2ec3f090335507a987ee4bce5"
+          },
+          "group": {
+            "name": "Bunting",
+            "look": "Bright"
           }
         },
         "CARVED_PUMPKIN_LIT_A": {
@@ -1187,6 +1344,10 @@
             "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
             "candidateSha256": "d7049721c7a3f57dc93dd9a10f88fa42095a2383c82c7fbf44c712fa469ced84",
             "selectionSha256": "5b25abc942e56ff0868038a5268a0ee7d379fc14fb51e86a962cc434b0b5ae1e"
+          },
+          "group": {
+            "name": "Carved pumpkin",
+            "look": "Lit"
           }
         },
         "CARVED_PUMPKIN_LIT_B": {
@@ -1217,6 +1378,11 @@
             "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
             "candidateSha256": "68cd26af064cdb1fd1bcfb53db818dfbff468112d3b02b03e395421e18813236",
             "selectionSha256": "7c811784b8cb44135d164b51866fa331e25e85555e45abd9285095e984762e4f"
+          },
+          "group": {
+            "name": "Carved pumpkin",
+            "look": "Lit",
+            "like": "CARVED_PUMPKIN_LIT_A"
           }
         },
         "CARVED_PUMPKIN_UNLIT": {
@@ -1247,6 +1413,10 @@
             "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
             "candidateSha256": "9b50fa3aef31aa08bfdb4be56ab71057c358b7a8850af088b54454dd38291e9e",
             "selectionSha256": "d5f3e786220e742b6f491d7ef8f5543160980ee91553de25ef3737e491c968dd"
+          },
+          "group": {
+            "name": "Carved pumpkin",
+            "look": "Out"
           }
         },
         "GINGERBREAD_HOUSE": {
@@ -1331,6 +1501,10 @@
             "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
             "candidateSha256": "b1a8cac37a10253e483727d317c8d82366647ae106a0e8f52692d17e0f1f9e09",
             "selectionSha256": "98167c465ebc663702052eee1149fb538f8fbf8654e3b16601a9b58047c6ee0e"
+          },
+          "group": {
+            "name": "Stocking",
+            "look": "Green"
           }
         },
         "HANGING_GHOST": {
@@ -1385,6 +1559,10 @@
             "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
             "candidateSha256": "beceacbaf13880c40d00ca41c277c407c9d71cda34bfef5214f8ae93e5385af3",
             "selectionSha256": "fd8c107e44d03c7003d8d9613c2b2dc9b85c34e87b9af85d295b89ec337b18a8"
+          },
+          "group": {
+            "name": "Kinara",
+            "look": "Lit"
           }
         },
         "KINARA_LIT_B": {
@@ -1412,6 +1590,11 @@
             "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
             "candidateSha256": "74ea27004cc348f91816f13b2aaa1094ea714eda888166096481df22dcdf053f",
             "selectionSha256": "e2086478a3e1b319b1943152ac1e9c543af9c9ffeddc841bf8085d2df768351a"
+          },
+          "group": {
+            "name": "Kinara",
+            "look": "Lit",
+            "like": "KINARA_LIT_A"
           }
         },
         "KINARA_UNLIT": {
@@ -1439,6 +1622,10 @@
             "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
             "candidateSha256": "95bdc3ca14c696df3ae1d9a528a0ee4525d1f987217d14c5304cea1c33ff42f1",
             "selectionSha256": "771c6e0d17e57468c26583197ab42c92e7471896e416421bb965d6ddda7bffc4"
+          },
+          "group": {
+            "name": "Kinara",
+            "look": "Out"
           }
         },
         "MENORAH_LIT_A": {
@@ -1466,6 +1653,10 @@
             "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
             "candidateSha256": "f399a55646eb0ec66d2b827b6116bc47448304caf88d4a2705856bb45d5570ef",
             "selectionSha256": "8548db3e21ab2db416f629da7d0be8bc7e347be1df15b5d7f0c0a160f8a67606"
+          },
+          "group": {
+            "name": "Menorah",
+            "look": "Lit"
           }
         },
         "MENORAH_LIT_B": {
@@ -1493,6 +1684,11 @@
             "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
             "candidateSha256": "1a21442705c6cb958df0c94319aed617cc944c3e4696e4fdbce6015b735c0926",
             "selectionSha256": "d1a2a01eddd1efefd1b8d1f5d0f277fe6024627d8896d5843b1df9fc9a74f06e"
+          },
+          "group": {
+            "name": "Menorah",
+            "look": "Lit",
+            "like": "MENORAH_LIT_A"
           }
         },
         "MENORAH_UNLIT": {
@@ -1520,6 +1716,10 @@
             "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
             "candidateSha256": "b6d62d71b8eccaf05d8cd70ca0ff157e18a32b4b70a57c6bc7045fdedc7876df",
             "selectionSha256": "7e1558570c6e45b3d464684bb0dcceca9277478f6fc65a048f1af6c950751567"
+          },
+          "group": {
+            "name": "Menorah",
+            "look": "Out"
           }
         },
         "ORANGE_AND_BLACK_BUNTING": {
@@ -1547,6 +1747,10 @@
             "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
             "candidateSha256": "bcba90c75f277d4a7a1bb8d5d8c85eed438bfbc19c3d3ae4ae4876a217385a58",
             "selectionSha256": "271948d10601de0141692b03ca5ffd058cbf6309f539371dd9f31d73573aebf5"
+          },
+          "group": {
+            "name": "Bunting",
+            "look": "Orange and black"
           }
         },
         "PAPER_STREAMERS": {
@@ -1631,6 +1835,9 @@
             "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
             "candidateSha256": "1f5864d10d0bd24480668eebb11dbe77b41bce7c542aac775246bec8b437bfd2",
             "selectionSha256": "a6e4ddfc8537d5f3304a267637cb3ca9a642e2d88f214d9fcfb3a080a78b5d10"
+          },
+          "group": {
+            "name": "Pumpkin"
           }
         },
         "PUNCH_BOWL": {
@@ -1688,6 +1895,10 @@
             "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
             "candidateSha256": "477af66cd1efc27ec8f064255fc3256e927d14c982942210256a934507a38d6c",
             "selectionSha256": "c6de51935d7baef5b8969ea912b5467bfaea34d9888266831ae4aea445537e4f"
+          },
+          "group": {
+            "name": "Balloons",
+            "look": "Purple and orange"
           }
         },
         "RED_AND_WHITE_BALLOONS": {
@@ -1718,6 +1929,10 @@
             "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
             "candidateSha256": "2986bac9af6b8a87062db6dc1bea041131002b54561d0b51082d327c924433de",
             "selectionSha256": "ef3253d495370bf81b7758e28fcce715d3834b46fdc51f763118dc835333383a"
+          },
+          "group": {
+            "name": "Balloons",
+            "look": "Red and white"
           }
         },
         "RED_STOCKING": {
@@ -1745,6 +1960,10 @@
             "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
             "candidateSha256": "06491e7309cccd3b32384d6b019ebae81a5b2e7a36a22cd984088435aa5a2a3d",
             "selectionSha256": "e8165bd0739a9297f8c06c08d1beeb6c8d987f22f0632b132360fdf0faa2bd32"
+          },
+          "group": {
+            "name": "Stocking",
+            "look": "Red"
           }
         },
         "SMALL_PUMPKINS": {
@@ -1775,6 +1994,10 @@
             "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
             "candidateSha256": "34a52005debf37e8acbd22ff5f522c61801503da9fda0d167c6e26d484e101fb",
             "selectionSha256": "29a4f371e0fee12a50fdbb22430e7318c2f00d46955137afe4c4e63c447398a1"
+          },
+          "group": {
+            "name": "Pumpkin",
+            "look": "Small, several"
           }
         },
         "SNOWMAN": {
@@ -1832,6 +2055,10 @@
             "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
             "candidateSha256": "2bf1600bbdb479b81e156ad64205f5dc34fb24e0bc7a7502399329e76c3f8950",
             "selectionSha256": "6659bfe05f6c08700b229810c13ca2c665e1afd4c428ea048d18da002a6f38d8"
+          },
+          "group": {
+            "name": "Bunting",
+            "look": "White and gold"
           }
         },
         "WHITE_PUMPKIN": {
@@ -1862,6 +2089,10 @@
             "sourceSha256": "d1898823d1e52fcaa4b1be19b67eaad2b71b4813501d86716b8482eccda5f12c",
             "candidateSha256": "2cd419f84d1a9c643161364ea8d4c449e93ead17a424e207d78eab8a6cc0eae1",
             "selectionSha256": "d0944ccbf972a9bc5988e8b8930a8c9551e88de9687d0269d6cd9e7f71b6ce68"
+          },
+          "group": {
+            "name": "Pumpkin",
+            "look": "White"
           }
         },
         "WITCH_HAT": {

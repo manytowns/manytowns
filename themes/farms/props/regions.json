@@ -60,6 +60,10 @@
             "x": 0,
             "width": 6,
             "rows": 4
+          },
+          "group": {
+            "name": "Barn",
+            "look": "Brown, slate roof"
           }
         },
         "BROWN_BARN_THATCHED_ROOF": {
@@ -92,6 +96,10 @@
             "x": 0,
             "width": 6,
             "rows": 4
+          },
+          "group": {
+            "name": "Barn",
+            "look": "Brown, thatched roof"
           }
         },
         "RED_BARN_SLATE_ROOF": {
@@ -124,6 +132,10 @@
             "x": 0,
             "width": 6,
             "rows": 4
+          },
+          "group": {
+            "name": "Barn",
+            "look": "Red, slate roof"
           }
         },
         "RED_BARN_THATCHED_ROOF": {
@@ -156,6 +168,10 @@
             "x": 0,
             "width": 6,
             "rows": 4
+          },
+          "group": {
+            "name": "Barn",
+            "look": "Red, thatched roof"
           }
         },
         "GRANARY_SLATE_ROOF": {
@@ -188,6 +204,10 @@
             "x": 0,
             "width": 4,
             "rows": 3
+          },
+          "group": {
+            "name": "Granary",
+            "look": "Slate roof"
           }
         },
         "GRANARY_THATCHED_ROOF": {
@@ -220,6 +240,10 @@
             "x": 0,
             "width": 4,
             "rows": 3
+          },
+          "group": {
+            "name": "Granary",
+            "look": "Thatched roof"
           }
         },
         "WINDMILL_A": {
@@ -252,6 +276,9 @@
             "x": 1,
             "width": 2,
             "rows": 2
+          },
+          "group": {
+            "name": "Windmill"
           }
         },
         "WINDMILL_B": {
@@ -284,6 +311,10 @@
             "x": 1,
             "width": 2,
             "rows": 2
+          },
+          "group": {
+            "name": "Windmill",
+            "like": "WINDMILL_A"
           }
         },
         "WINDMILL_C": {
@@ -316,6 +347,10 @@
             "x": 1,
             "width": 2,
             "rows": 2
+          },
+          "group": {
+            "name": "Windmill",
+            "like": "WINDMILL_A"
           }
         },
         "WINDMILL_D": {
@@ -348,6 +383,10 @@
             "x": 1,
             "width": 2,
             "rows": 2
+          },
+          "group": {
+            "name": "Windmill",
+            "like": "WINDMILL_A"
           }
         },
         "WINDMILL_E": {
@@ -380,6 +419,10 @@
             "x": 1,
             "width": 2,
             "rows": 2
+          },
+          "group": {
+            "name": "Windmill",
+            "like": "WINDMILL_A"
           }
         },
         "WINDMILL_F": {
@@ -412,6 +455,10 @@
             "x": 1,
             "width": 2,
             "rows": 2
+          },
+          "group": {
+            "name": "Windmill",
+            "like": "WINDMILL_A"
           }
         },
         "WINDMILL_G": {
@@ -444,6 +491,10 @@
             "x": 1,
             "width": 2,
             "rows": 2
+          },
+          "group": {
+            "name": "Windmill",
+            "like": "WINDMILL_A"
           }
         },
         "WINDMILL_H": {
@@ -476,6 +527,10 @@
             "x": 1,
             "width": 2,
             "rows": 2
+          },
+          "group": {
+            "name": "Windmill",
+            "like": "WINDMILL_A"
           }
         },
         "BROWN_WOODSHED": {
@@ -508,6 +563,10 @@
             "x": 0,
             "width": 4,
             "rows": 2
+          },
+          "group": {
+            "name": "Woodshed",
+            "look": "Brown"
           }
         },
         "RED_SILO_SLATE_ROOF": {
@@ -540,6 +599,10 @@
             "x": 0,
             "width": 2,
             "rows": 2
+          },
+          "group": {
+            "name": "Silo",
+            "look": "Red, slate roof"
           }
         },
         "RED_WOODSHED": {
@@ -572,6 +635,10 @@
             "x": 0,
             "width": 4,
             "rows": 2
+          },
+          "group": {
+            "name": "Woodshed",
+            "look": "Red"
           }
         },
         "STONE_SILO_SLATE_ROOF": {
@@ -604,6 +671,10 @@
             "x": 0,
             "width": 2,
             "rows": 2
+          },
+          "group": {
+            "name": "Silo",
+            "look": "Stone, slate roof"
           }
         },
         "STONE_SILO_THATCHED_ROOF": {
@@ -636,6 +707,10 @@
             "x": 0,
             "width": 2,
             "rows": 2
+          },
+          "group": {
+            "name": "Silo",
+            "look": "Stone, thatched roof"
           }
         },
         "TWO_STALL_STABLE_SLATE_ROOF": {
@@ -668,6 +743,10 @@
             "x": 0,
             "width": 4,
             "rows": 2
+          },
+          "group": {
+            "name": "Stable",
+            "look": "Two stalls, slate roof"
           }
         },
         "TWO_STALL_STABLE_THATCHED_ROOF": {
@@ -700,6 +779,10 @@
             "x": 0,
             "width": 4,
             "rows": 2
+          },
+          "group": {
+            "name": "Stable",
+            "look": "Two stalls, thatched roof"
           }
         },
         "WOOD_SILO_THATCHED_ROOF": {
@@ -732,6 +815,10 @@
             "x": 0,
             "width": 2,
             "rows": 2
+          },
+          "group": {
+            "name": "Silo",
+            "look": "Wood, thatched roof"
           }
         },
         "CHICKEN_COOP_SLATE_ROOF": {
@@ -764,6 +851,10 @@
             "x": 0,
             "width": 3,
             "rows": 2
+          },
+          "group": {
+            "name": "Chicken coop",
+            "look": "Slate roof"
           }
         },
         "CHICKEN_COOP_THATCHED_ROOF": {
@@ -796,6 +887,10 @@
             "x": 0,
             "width": 3,
             "rows": 2
+          },
+          "group": {
+            "name": "Chicken coop",
+            "look": "Thatched roof"
           }
         },
         "OPEN_STABLE_SLATE_ROOF": {
@@ -826,7 +921,11 @@
           ],
           "solid": [
             "#..#"
-          ]
+          ],
+          "group": {
+            "name": "Stable",
+            "look": "Open, slate roof"
+          }
         },
         "OPEN_STABLE_THATCHED_ROOF": {
           "rect": [
@@ -856,7 +955,11 @@
           ],
           "solid": [
             "#..#"
-          ]
+          ],
+          "group": {
+            "name": "Stable",
+            "look": "Open, thatched roof"
+          }
         },
         "WOOD_SHELTER_SLATE_ROOF": {
           "rect": [
@@ -888,6 +991,10 @@
             "x": 0,
             "width": 4,
             "rows": 2
+          },
+          "group": {
+            "name": "Wood shelter",
+            "look": "Slate roof"
           }
         },
         "WOOD_SHELTER_THATCHED_ROOF": {
@@ -920,6 +1027,10 @@
             "x": 0,
             "width": 4,
             "rows": 2
+          },
+          "group": {
+            "name": "Wood shelter",
+            "look": "Thatched roof"
           }
         },
         "BEEHIVE_SHELVES": {
@@ -952,6 +1063,10 @@
             "x": 0,
             "width": 4,
             "rows": 1
+          },
+          "group": {
+            "name": "Beehive",
+            "look": "Shelves"
           }
         },
         "OUTHOUSE": {
@@ -1080,6 +1195,9 @@
             "x": 0,
             "width": 2,
             "rows": 1
+          },
+          "group": {
+            "name": "Water wheel"
           }
         },
         "WATER_WHEEL_B": {
@@ -1112,6 +1230,10 @@
             "x": 0,
             "width": 2,
             "rows": 1
+          },
+          "group": {
+            "name": "Water wheel",
+            "like": "WATER_WHEEL_A"
           }
         },
         "WATER_WHEEL_C": {
@@ -1144,6 +1266,10 @@
             "x": 0,
             "width": 2,
             "rows": 1
+          },
+          "group": {
+            "name": "Water wheel",
+            "like": "WATER_WHEEL_A"
           }
         },
         "WATER_WHEEL_D": {
@@ -1176,6 +1302,10 @@
             "x": 0,
             "width": 2,
             "rows": 1
+          },
+          "group": {
+            "name": "Water wheel",
+            "like": "WATER_WHEEL_A"
           }
         },
         "CHEESE_PRESS": {
@@ -1272,6 +1402,10 @@
             "x": 0,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Beehive",
+            "look": "Log"
           }
         },
         "NARROW_EMPTY_TROUGH": {
@@ -1304,6 +1438,11 @@
             "x": 0,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Animal trough",
+            "look": "Long, empty",
+            "facing": "turned"
           }
         },
         "NARROW_WATER_TROUGH": {
@@ -1336,6 +1475,11 @@
             "x": 0,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Animal trough",
+            "look": "Long, water",
+            "facing": "turned"
           }
         },
         "NESTING_BOXES_SLATE_ROOF": {
@@ -1368,6 +1512,10 @@
             "x": 0,
             "width": 2,
             "rows": 1
+          },
+          "group": {
+            "name": "Nesting boxes",
+            "look": "Slate roof"
           }
         },
         "NESTING_BOXES_THATCHED_ROOF": {
@@ -1400,6 +1548,10 @@
             "x": 0,
             "width": 2,
             "rows": 1
+          },
+          "group": {
+            "name": "Nesting boxes",
+            "look": "Thatched roof"
           }
         },
         "SKEP_BEEHIVE": {
@@ -1432,6 +1584,10 @@
             "x": 0,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Beehive",
+            "look": "Straw"
           }
         },
         "TALL_SKEP_BEEHIVE": {
@@ -1464,6 +1620,10 @@
             "x": 0,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Beehive",
+            "look": "Straw, tall"
           }
         },
         "LONG_EMPTY_TROUGH": {
@@ -1496,6 +1656,10 @@
             "x": 0,
             "width": 2,
             "rows": 1
+          },
+          "group": {
+            "name": "Animal trough",
+            "look": "Long, empty"
           }
         },
         "LONG_WATER_TROUGH": {
@@ -1528,6 +1692,10 @@
             "x": 0,
             "width": 2,
             "rows": 1
+          },
+          "group": {
+            "name": "Animal trough",
+            "look": "Long, water"
           }
         },
         "RAIL_FENCE_CORNER_NE": {
@@ -1560,6 +1728,11 @@
             "x": 0,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Rail fence",
+            "look": "Corner",
+            "facing": "back-right"
           }
         },
         "RAIL_FENCE_CORNER_NW": {
@@ -1592,6 +1765,11 @@
             "x": 0,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Rail fence",
+            "look": "Corner",
+            "facing": "back-left"
           }
         },
         "RAIL_FENCE_CORNER_SE": {
@@ -1624,6 +1802,11 @@
             "x": 0,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Rail fence",
+            "look": "Corner",
+            "facing": "front-right"
           }
         },
         "RAIL_FENCE_CORNER_SW": {
@@ -1656,6 +1839,11 @@
             "x": 0,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Rail fence",
+            "look": "Corner",
+            "facing": "front-left"
           }
         },
         "RAIL_FENCE_LONG": {
@@ -1688,6 +1876,10 @@
             "x": 0,
             "width": 3,
             "rows": 1
+          },
+          "group": {
+            "name": "Rail fence",
+            "look": "Long"
           }
         },
         "RAIL_FENCE_MIDDLE": {
@@ -1720,6 +1912,9 @@
             "x": 0,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Rail fence"
           }
         },
         "RAIL_FENCE_POST": {
@@ -1752,6 +1947,10 @@
             "x": 0,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Rail fence",
+            "look": "Post"
           }
         },
         "RAIL_FENCE_SIDE": {
@@ -1784,6 +1983,10 @@
             "x": 0,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Rail fence",
+            "look": "Side"
           }
         },
         "SMALL_SKEP_BEEHIVE": {
@@ -1816,6 +2019,10 @@
             "x": 0,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Beehive",
+            "look": "Straw, small"
           }
         },
         "STUMP_STAND": {
@@ -1880,6 +2087,11 @@
             "x": 0,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Wattle fence",
+            "look": "Corner",
+            "facing": "back-right"
           }
         },
         "WATTLE_FENCE_CORNER_NW": {
@@ -1912,6 +2124,11 @@
             "x": 0,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Wattle fence",
+            "look": "Corner",
+            "facing": "back-left"
           }
         },
         "WATTLE_FENCE_CORNER_SE": {
@@ -1944,6 +2161,11 @@
             "x": 0,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Wattle fence",
+            "look": "Corner",
+            "facing": "front-right"
           }
         },
         "WATTLE_FENCE_CORNER_SW": {
@@ -1976,6 +2198,11 @@
             "x": 0,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Wattle fence",
+            "look": "Corner",
+            "facing": "front-left"
           }
         },
         "WATTLE_FENCE_GATE": {
@@ -2006,7 +2233,11 @@
           ],
           "solid": [
             "#.#"
-          ]
+          ],
+          "group": {
+            "name": "Wattle fence",
+            "look": "Gate"
+          }
         },
         "WATTLE_FENCE_LONG": {
           "rect": [
@@ -2038,6 +2269,10 @@
             "x": 0,
             "width": 3,
             "rows": 1
+          },
+          "group": {
+            "name": "Wattle fence",
+            "look": "Long"
           }
         },
         "WATTLE_FENCE_MIDDLE": {
@@ -2070,6 +2305,9 @@
             "x": 0,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Wattle fence"
           }
         },
         "WATTLE_FENCE_SIDE": {
@@ -2102,6 +2340,10 @@
             "x": 0,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Wattle fence",
+            "look": "Side"
           }
         }
       }
@@ -2228,7 +2470,11 @@
           "placementAnchors": [
             "freestanding"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Tomato crop",
+            "look": "Cherry"
+          }
         },
         "CHILI_PEPPER_CROP": {
           "rect": [
@@ -2256,7 +2502,11 @@
           "placementAnchors": [
             "freestanding"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Hot pepper crop",
+            "look": "Chili"
+          }
         },
         "COFFEE_CROP": {
           "rect": [
@@ -2312,7 +2562,10 @@
           "placementAnchors": [
             "freestanding"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Corn crop"
+          }
         },
         "FENNEL_CROP": {
           "rect": [
@@ -2396,7 +2649,11 @@
           "placementAnchors": [
             "freestanding"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Bell pepper crop",
+            "look": "Green"
+          }
         },
         "GREEN_ONION_CROP": {
           "rect": [
@@ -2424,7 +2681,11 @@
           "placementAnchors": [
             "freestanding"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Onion crop",
+            "look": "Green"
+          }
         },
         "HOT_PEPPER_CROP": {
           "rect": [
@@ -2452,7 +2713,11 @@
           "placementAnchors": [
             "freestanding"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Hot pepper crop",
+            "look": "Hot"
+          }
         },
         "LARGE_TOMATO_CROP": {
           "rect": [
@@ -2480,7 +2745,11 @@
           "placementAnchors": [
             "freestanding"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Tomato crop",
+            "look": "Large"
+          }
         },
         "ORANGE_BELL_PEPPER_CROP": {
           "rect": [
@@ -2508,7 +2777,11 @@
           "placementAnchors": [
             "freestanding"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Bell pepper crop",
+            "look": "Orange"
+          }
         },
         "PINEAPPLE_CROP": {
           "rect": [
@@ -2564,7 +2837,11 @@
           "placementAnchors": [
             "freestanding"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Bell pepper crop",
+            "look": "Red"
+          }
         },
         "RED_ONION_CROP": {
           "rect": [
@@ -2592,7 +2869,11 @@
           "placementAnchors": [
             "freestanding"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Onion crop",
+            "look": "Red"
+          }
         },
         "RIPE_CORN_CROP": {
           "rect": [
@@ -2620,7 +2901,11 @@
           "placementAnchors": [
             "freestanding"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Corn crop",
+            "look": "Ripe"
+          }
         },
         "TOMATO_CROP": {
           "rect": [
@@ -2648,7 +2933,10 @@
           "placementAnchors": [
             "freestanding"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Tomato crop"
+          }
         },
         "WHITE_ONION_CROP": {
           "rect": [
@@ -2676,7 +2964,11 @@
           "placementAnchors": [
             "freestanding"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Onion crop",
+            "look": "White"
+          }
         },
         "YELLOW_BELL_PEPPER_CROP": {
           "rect": [
@@ -2704,7 +2996,11 @@
           "placementAnchors": [
             "freestanding"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Bell pepper crop",
+            "look": "Yellow"
+          }
         },
         "YELLOW_ONION_CROP": {
           "rect": [
@@ -2732,7 +3028,11 @@
           "placementAnchors": [
             "freestanding"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Onion crop",
+            "look": "Yellow"
+          }
         },
         "YOUNG_CORN": {
           "rect": [
@@ -2760,7 +3060,11 @@
           "placementAnchors": [
             "freestanding"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Corn crop",
+            "look": "Young"
+          }
         },
         "YOUNG_TOMATO": {
           "rect": [
@@ -2788,7 +3092,11 @@
           "placementAnchors": [
             "freestanding"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Tomato crop",
+            "look": "Young"
+          }
         },
         "YUCA_CROP": {
           "rect": [
@@ -2844,7 +3152,11 @@
           "placementAnchors": [
             "freestanding"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Squash crop",
+            "look": "Acorn"
+          }
         },
         "ARTICHOKE_CROP": {
           "rect": [
@@ -2928,7 +3240,11 @@
           "placementAnchors": [
             "freestanding"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Berry crop",
+            "look": "Blackberry"
+          }
         },
         "BLUEBERRY_CROP": {
           "rect": [
@@ -2956,7 +3272,11 @@
           "placementAnchors": [
             "freestanding"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Berry crop",
+            "look": "Blueberry"
+          }
         },
         "BOK_CHOY_CROP": {
           "rect": [
@@ -3040,7 +3360,11 @@
           "placementAnchors": [
             "freestanding"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Squash crop",
+            "look": "Butternut"
+          }
         },
         "CANTALOUPE_CROP": {
           "rect": [
@@ -3068,7 +3392,11 @@
           "placementAnchors": [
             "freestanding"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Melon crop",
+            "look": "Cantaloupe"
+          }
         },
         "CARROT_CROP": {
           "rect": [
@@ -3152,7 +3480,11 @@
           "placementAnchors": [
             "freestanding"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Squash crop",
+            "look": "Crookneck"
+          }
         },
         "CUCUMBER_CROP": {
           "rect": [
@@ -3292,7 +3624,11 @@
           "placementAnchors": [
             "freestanding"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Potato crop",
+            "look": "Gold"
+          }
         },
         "GREEN_BEAN_CROP": {
           "rect": [
@@ -3348,7 +3684,11 @@
           "placementAnchors": [
             "freestanding"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Cabbage crop",
+            "look": "Green"
+          }
         },
         "GREEN_GRAPE_CROP": {
           "rect": [
@@ -3376,7 +3716,11 @@
           "placementAnchors": [
             "freestanding"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Grape crop",
+            "look": "Green"
+          }
         },
         "HONEYDEW_MELON_CROP": {
           "rect": [
@@ -3404,7 +3748,11 @@
           "placementAnchors": [
             "freestanding"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Melon crop",
+            "look": "Honeydew"
+          }
         },
         "HOP_CROP": {
           "rect": [
@@ -3460,7 +3808,11 @@
           "placementAnchors": [
             "freestanding"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Lettuce crop",
+            "look": "Iceberg"
+          }
         },
         "KALE_CROP": {
           "rect": [
@@ -3684,7 +4036,11 @@
           "placementAnchors": [
             "freestanding"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Potato crop",
+            "look": "Purple"
+          }
         },
         "RADISH_CROP": {
           "rect": [
@@ -3740,7 +4096,11 @@
           "placementAnchors": [
             "freestanding"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Berry crop",
+            "look": "Raspberry"
+          }
         },
         "RED_CABBAGE_CROP": {
           "rect": [
@@ -3768,7 +4128,11 @@
           "placementAnchors": [
             "freestanding"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Cabbage crop",
+            "look": "Red"
+          }
         },
         "RED_GRAPE_CROP": {
           "rect": [
@@ -3796,7 +4160,11 @@
           "placementAnchors": [
             "freestanding"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Grape crop",
+            "look": "Red"
+          }
         },
         "RHUBARB_CROP": {
           "rect": [
@@ -3852,7 +4220,11 @@
           "placementAnchors": [
             "freestanding"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Lettuce crop",
+            "look": "Romaine"
+          }
         },
         "RUSSET_POTATO_CROP": {
           "rect": [
@@ -3880,7 +4252,11 @@
           "placementAnchors": [
             "freestanding"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Potato crop",
+            "look": "Russet"
+          }
         },
         "RUTABAGA_CROP": {
           "rect": [
@@ -3936,7 +4312,11 @@
           "placementAnchors": [
             "freestanding"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Seedling",
+            "look": "Cabbage"
+          }
         },
         "SEEDLING_CORN": {
           "rect": [
@@ -3964,7 +4344,11 @@
           "placementAnchors": [
             "freestanding"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Seedling",
+            "look": "Corn"
+          }
         },
         "SEEDLING_PEPPER": {
           "rect": [
@@ -3992,7 +4376,11 @@
           "placementAnchors": [
             "freestanding"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Seedling",
+            "look": "Pepper"
+          }
         },
         "SEEDLING_TOMATO": {
           "rect": [
@@ -4020,7 +4408,11 @@
           "placementAnchors": [
             "freestanding"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Seedling",
+            "look": "Tomato"
+          }
         },
         "SPROUTS_LEAFY": {
           "rect": [
@@ -4048,7 +4440,11 @@
           "placementAnchors": [
             "freestanding"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Sprouts",
+            "look": "Leafy"
+          }
         },
         "SPROUTS_SMALL": {
           "rect": [
@@ -4076,7 +4472,11 @@
           "placementAnchors": [
             "freestanding"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Sprouts",
+            "look": "Small"
+          }
         },
         "STRAWBERRY_CROP": {
           "rect": [
@@ -4104,7 +4504,11 @@
           "placementAnchors": [
             "freestanding"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Berry crop",
+            "look": "Strawberry"
+          }
         },
         "SWEET_POTATO_CROP": {
           "rect": [
@@ -4132,7 +4536,11 @@
           "placementAnchors": [
             "freestanding"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Potato crop",
+            "look": "Sweet"
+          }
         },
         "TURNIP_CROP": {
           "rect": [
@@ -4188,7 +4596,11 @@
           "placementAnchors": [
             "freestanding"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Melon crop",
+            "look": "Watermelon"
+          }
         },
         "YELLOW_SQUASH_CROP": {
           "rect": [
@@ -4216,7 +4628,11 @@
           "placementAnchors": [
             "freestanding"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Squash crop",
+            "look": "Yellow"
+          }
         },
         "YOUNG_VINE": {
           "rect": [
@@ -4318,6 +4734,10 @@
             "x": 1,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Fruit tree",
+            "look": "Apricot"
           }
         },
         "AVOCADO_TREE": {
@@ -4350,6 +4770,10 @@
             "x": 1,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Fruit tree",
+            "look": "Avocado"
           }
         },
         "BRIGHT_RED_APPLE_TREE": {
@@ -4382,6 +4806,10 @@
             "x": 1,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Apple tree",
+            "look": "Bright red"
           }
         },
         "BROWN_PEAR_TREE": {
@@ -4414,6 +4842,10 @@
             "x": 1,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Pear tree",
+            "look": "Brown"
           }
         },
         "CHERRY_TREE": {
@@ -4446,6 +4878,10 @@
             "x": 1,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Fruit tree",
+            "look": "Cherry"
           }
         },
         "GOLDEN_APPLE_TREE": {
@@ -4478,6 +4914,10 @@
             "x": 1,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Apple tree",
+            "look": "Golden"
           }
         },
         "GREEN_APPLE_TREE": {
@@ -4510,6 +4950,10 @@
             "x": 1,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Apple tree",
+            "look": "Green"
           }
         },
         "GREEN_PEAR_TREE": {
@@ -4542,6 +4986,10 @@
             "x": 1,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Pear tree",
+            "look": "Green"
           }
         },
         "LEMON_TREE": {
@@ -4574,6 +5022,10 @@
             "x": 1,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Fruit tree",
+            "look": "Lemon"
           }
         },
         "LIME_TREE": {
@@ -4606,6 +5058,10 @@
             "x": 1,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Fruit tree",
+            "look": "Lime"
           }
         },
         "MANGO_TREE": {
@@ -4638,6 +5094,10 @@
             "x": 1,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Fruit tree",
+            "look": "Mango"
           }
         },
         "ORANGE_TREE": {
@@ -4670,6 +5130,10 @@
             "x": 1,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Fruit tree",
+            "look": "Orange"
           }
         },
         "PEACH_TREE": {
@@ -4702,6 +5166,10 @@
             "x": 1,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Fruit tree",
+            "look": "Peach"
           }
         },
         "PLUM_TREE": {
@@ -4734,6 +5202,10 @@
             "x": 1,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Fruit tree",
+            "look": "Plum"
           }
         },
         "RED_APPLE_TREE": {
@@ -4766,6 +5238,10 @@
             "x": 1,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Apple tree",
+            "look": "Red"
           }
         },
         "TANGERINE_TREE": {
@@ -4798,6 +5274,10 @@
             "x": 1,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Fruit tree",
+            "look": "Tangerine"
           }
         },
         "WHITE_APPLE_TREE": {
@@ -4830,6 +5310,10 @@
             "x": 1,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Apple tree",
+            "look": "White"
           }
         },
         "YELLOW_PEAR_TREE": {
@@ -4862,6 +5346,10 @@
             "x": 1,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Pear tree",
+            "look": "Yellow"
           }
         },
         "YOUNG_APPLE_TREE": {
@@ -4894,6 +5382,10 @@
             "x": 1,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Apple tree",
+            "look": "Young"
           }
         },
         "YOUNG_PEAR_TREE": {
@@ -4926,6 +5418,10 @@
             "x": 1,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Pear tree",
+            "look": "Young"
           }
         }
       }
@@ -4968,7 +5464,11 @@
           "placementAnchors": [
             "freestanding"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Wheat field",
+            "look": "Green, 6 by 4"
+          }
         },
         "PLOWED_SOIL_6_BY_4": {
           "rect": [
@@ -4996,7 +5496,11 @@
           "placementAnchors": [
             "decal"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Plowed soil",
+            "look": "6 by 4"
+          }
         },
         "WHEAT_FIELD_6_BY_4": {
           "rect": [
@@ -5024,7 +5528,11 @@
           "placementAnchors": [
             "freestanding"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Wheat field",
+            "look": "Ripe, 6 by 4"
+          }
         },
         "GREEN_WHEAT_FIELD_3_BY_3": {
           "rect": [
@@ -5052,7 +5560,11 @@
           "placementAnchors": [
             "freestanding"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Wheat field",
+            "look": "Green, 3 by 3"
+          }
         },
         "PLOWED_SOIL_3_BY_3": {
           "rect": [
@@ -5080,7 +5592,11 @@
           "placementAnchors": [
             "decal"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Plowed soil",
+            "look": "3 by 3"
+          }
         },
         "WHEAT_FIELD_3_BY_3": {
           "rect": [
@@ -5108,7 +5624,11 @@
           "placementAnchors": [
             "freestanding"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Wheat field",
+            "look": "Ripe, 3 by 3"
+          }
         },
         "GRAIN_SACKS_OPEN": {
           "rect": [
@@ -5140,6 +5660,10 @@
             "x": 0,
             "width": 2,
             "rows": 1
+          },
+          "group": {
+            "name": "Open sacks",
+            "look": "Grain, several"
           }
         },
         "PEA_SACKS_OPEN": {
@@ -5172,6 +5696,10 @@
             "x": 0,
             "width": 2,
             "rows": 1
+          },
+          "group": {
+            "name": "Open sacks",
+            "look": "Peas, several"
           }
         },
         "GRAIN_SACK_OPEN": {
@@ -5204,6 +5732,10 @@
             "x": 0,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Open sacks",
+            "look": "Grain"
           }
         },
         "PEA_SACK_OPEN": {
@@ -5236,6 +5768,10 @@
             "x": 0,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Open sacks",
+            "look": "Peas"
           }
         }
       }
@@ -5282,6 +5818,10 @@
             "x": 0,
             "width": 1,
             "rows": 2
+          },
+          "group": {
+            "name": "Cow",
+            "facing": "back"
           }
         },
         "LLAMA_BACK": {
@@ -5314,6 +5854,10 @@
             "x": 0,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Llama",
+            "facing": "back"
           }
         },
         "COW_FRONT": {
@@ -5346,6 +5890,10 @@
             "x": 0,
             "width": 1,
             "rows": 2
+          },
+          "group": {
+            "name": "Cow",
+            "facing": "front"
           }
         },
         "COW_GRAZING_LEFT_A": {
@@ -5378,6 +5926,11 @@
             "x": 0,
             "width": 3,
             "rows": 1
+          },
+          "group": {
+            "name": "Cow",
+            "look": "Grazing",
+            "facing": "left"
           }
         },
         "COW_GRAZING_LEFT_B": {
@@ -5410,6 +5963,12 @@
             "x": 0,
             "width": 3,
             "rows": 1
+          },
+          "group": {
+            "name": "Cow",
+            "look": "Grazing",
+            "facing": "left",
+            "like": "COW_GRAZING_LEFT_A"
           }
         },
         "COW_GRAZING_RIGHT_A": {
@@ -5442,6 +6001,11 @@
             "x": 0,
             "width": 3,
             "rows": 1
+          },
+          "group": {
+            "name": "Cow",
+            "look": "Grazing",
+            "facing": "right"
           }
         },
         "COW_GRAZING_RIGHT_B": {
@@ -5474,6 +6038,12 @@
             "x": 0,
             "width": 3,
             "rows": 1
+          },
+          "group": {
+            "name": "Cow",
+            "look": "Grazing",
+            "facing": "right",
+            "like": "COW_GRAZING_RIGHT_A"
           }
         },
         "COW_LEFT": {
@@ -5506,6 +6076,10 @@
             "x": 0,
             "width": 3,
             "rows": 1
+          },
+          "group": {
+            "name": "Cow",
+            "facing": "left"
           }
         },
         "COW_RIGHT": {
@@ -5538,6 +6112,10 @@
             "x": 0,
             "width": 3,
             "rows": 1
+          },
+          "group": {
+            "name": "Cow",
+            "facing": "right"
           }
         },
         "LLAMA_FRONT": {
@@ -5570,6 +6148,10 @@
             "x": 0,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Llama",
+            "facing": "front"
           }
         },
         "LLAMA_GRAZING_LEFT_A": {
@@ -5602,6 +6184,11 @@
             "x": 0,
             "width": 2,
             "rows": 1
+          },
+          "group": {
+            "name": "Llama",
+            "look": "Grazing",
+            "facing": "left"
           }
         },
         "LLAMA_GRAZING_LEFT_B": {
@@ -5634,6 +6221,12 @@
             "x": 0,
             "width": 2,
             "rows": 1
+          },
+          "group": {
+            "name": "Llama",
+            "look": "Grazing",
+            "facing": "left",
+            "like": "LLAMA_GRAZING_LEFT_A"
           }
         },
         "LLAMA_GRAZING_RIGHT_A": {
@@ -5666,6 +6259,11 @@
             "x": 0,
             "width": 2,
             "rows": 1
+          },
+          "group": {
+            "name": "Llama",
+            "look": "Grazing",
+            "facing": "right"
           }
         },
         "LLAMA_GRAZING_RIGHT_B": {
@@ -5698,6 +6296,12 @@
             "x": 0,
             "width": 2,
             "rows": 1
+          },
+          "group": {
+            "name": "Llama",
+            "look": "Grazing",
+            "facing": "right",
+            "like": "LLAMA_GRAZING_RIGHT_A"
           }
         },
         "LLAMA_LEFT": {
@@ -5730,6 +6334,10 @@
             "x": 0,
             "width": 2,
             "rows": 1
+          },
+          "group": {
+            "name": "Llama",
+            "facing": "left"
           }
         },
         "LLAMA_RIGHT": {
@@ -5762,6 +6370,10 @@
             "x": 0,
             "width": 2,
             "rows": 1
+          },
+          "group": {
+            "name": "Llama",
+            "facing": "right"
           }
         },
         "PIG_BACK": {
@@ -5794,6 +6406,10 @@
             "x": 0,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Pig",
+            "facing": "back"
           }
         },
         "PIG_FRONT": {
@@ -5826,6 +6442,10 @@
             "x": 0,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Pig",
+            "facing": "front"
           }
         },
         "SHEEP_BACK": {
@@ -5858,6 +6478,10 @@
             "x": 0,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Sheep",
+            "facing": "back"
           }
         },
         "SHEEP_FRONT": {
@@ -5890,6 +6514,10 @@
             "x": 0,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Sheep",
+            "facing": "front"
           }
         },
         "SHEEP_GRAZING_LEFT_A": {
@@ -5922,6 +6550,11 @@
             "x": 0,
             "width": 2,
             "rows": 1
+          },
+          "group": {
+            "name": "Sheep",
+            "look": "Grazing",
+            "facing": "left"
           }
         },
         "SHEEP_GRAZING_LEFT_B": {
@@ -5954,6 +6587,12 @@
             "x": 0,
             "width": 2,
             "rows": 1
+          },
+          "group": {
+            "name": "Sheep",
+            "look": "Grazing",
+            "facing": "left",
+            "like": "SHEEP_GRAZING_LEFT_A"
           }
         },
         "SHEEP_GRAZING_RIGHT_A": {
@@ -5986,6 +6625,11 @@
             "x": 0,
             "width": 2,
             "rows": 1
+          },
+          "group": {
+            "name": "Sheep",
+            "look": "Grazing",
+            "facing": "right"
           }
         },
         "SHEEP_GRAZING_RIGHT_B": {
@@ -6018,6 +6662,12 @@
             "x": 0,
             "width": 2,
             "rows": 1
+          },
+          "group": {
+            "name": "Sheep",
+            "look": "Grazing",
+            "facing": "right",
+            "like": "SHEEP_GRAZING_RIGHT_A"
           }
         },
         "SHEEP_LEFT": {
@@ -6050,6 +6700,10 @@
             "x": 0,
             "width": 2,
             "rows": 1
+          },
+          "group": {
+            "name": "Sheep",
+            "facing": "left"
           }
         },
         "SHEEP_RIGHT": {
@@ -6082,6 +6736,10 @@
             "x": 0,
             "width": 2,
             "rows": 1
+          },
+          "group": {
+            "name": "Sheep",
+            "facing": "right"
           }
         },
         "CHICKEN_BACK": {
@@ -6114,6 +6772,10 @@
             "x": 0,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Chicken",
+            "facing": "back"
           }
         },
         "CHICKEN_FRONT": {
@@ -6146,6 +6808,10 @@
             "x": 0,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Chicken",
+            "facing": "front"
           }
         },
         "CHICKEN_LEFT": {
@@ -6178,6 +6844,10 @@
             "x": 0,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Chicken",
+            "facing": "left"
           }
         },
         "CHICKEN_PECKING_LEFT_A": {
@@ -6210,6 +6880,11 @@
             "x": 0,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Chicken",
+            "look": "Pecking",
+            "facing": "left"
           }
         },
         "CHICKEN_PECKING_LEFT_B": {
@@ -6242,6 +6917,12 @@
             "x": 0,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Chicken",
+            "look": "Pecking",
+            "facing": "left",
+            "like": "CHICKEN_PECKING_LEFT_A"
           }
         },
         "CHICKEN_PECKING_RIGHT_A": {
@@ -6274,6 +6955,11 @@
             "x": 0,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Chicken",
+            "look": "Pecking",
+            "facing": "right"
           }
         },
         "CHICKEN_PECKING_RIGHT_B": {
@@ -6306,6 +6992,12 @@
             "x": 0,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Chicken",
+            "look": "Pecking",
+            "facing": "right",
+            "like": "CHICKEN_PECKING_RIGHT_A"
           }
         },
         "CHICKEN_RIGHT": {
@@ -6338,6 +7030,10 @@
             "x": 0,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Chicken",
+            "facing": "right"
           }
         },
         "PIG_GRAZING_LEFT_A": {
@@ -6370,6 +7066,11 @@
             "x": 0,
             "width": 2,
             "rows": 1
+          },
+          "group": {
+            "name": "Pig",
+            "look": "Grazing",
+            "facing": "left"
           }
         },
         "PIG_GRAZING_LEFT_B": {
@@ -6402,6 +7103,12 @@
             "x": 0,
             "width": 2,
             "rows": 1
+          },
+          "group": {
+            "name": "Pig",
+            "look": "Grazing",
+            "facing": "left",
+            "like": "PIG_GRAZING_LEFT_A"
           }
         },
         "PIG_GRAZING_RIGHT_A": {
@@ -6434,6 +7141,11 @@
             "x": 0,
             "width": 2,
             "rows": 1
+          },
+          "group": {
+            "name": "Pig",
+            "look": "Grazing",
+            "facing": "right"
           }
         },
         "PIG_GRAZING_RIGHT_B": {
@@ -6466,6 +7178,12 @@
             "x": 0,
             "width": 2,
             "rows": 1
+          },
+          "group": {
+            "name": "Pig",
+            "look": "Grazing",
+            "facing": "right",
+            "like": "PIG_GRAZING_RIGHT_A"
           }
         },
         "PIG_LEFT": {
@@ -6498,6 +7216,10 @@
             "x": 0,
             "width": 2,
             "rows": 1
+          },
+          "group": {
+            "name": "Pig",
+            "facing": "left"
           }
         },
         "PIG_RIGHT": {
@@ -6530,6 +7252,10 @@
             "x": 0,
             "width": 2,
             "rows": 1
+          },
+          "group": {
+            "name": "Pig",
+            "facing": "right"
           }
         }
       }
@@ -6576,6 +7302,10 @@
             "x": 0,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Piglet",
+            "facing": "back"
           }
         },
         "PIGLET_FRONT": {
@@ -6608,6 +7338,10 @@
             "x": 0,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Piglet",
+            "facing": "front"
           }
         },
         "PIGLET_LEFT": {
@@ -6640,6 +7374,10 @@
             "x": 0,
             "width": 2,
             "rows": 1
+          },
+          "group": {
+            "name": "Piglet",
+            "facing": "left"
           }
         },
         "PIGLET_RIGHT": {
@@ -6672,6 +7410,10 @@
             "x": 0,
             "width": 2,
             "rows": 1
+          },
+          "group": {
+            "name": "Piglet",
+            "facing": "right"
           }
         }
       }
@@ -6718,6 +7460,10 @@
             "x": 0,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Wild boar",
+            "facing": "back"
           }
         },
         "WILD_BOAR_FRONT": {
@@ -6750,6 +7496,10 @@
             "x": 0,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Wild boar",
+            "facing": "front"
           }
         },
         "WILD_BOAR_LEFT": {
@@ -6782,6 +7532,10 @@
             "x": 0,
             "width": 2,
             "rows": 1
+          },
+          "group": {
+            "name": "Wild boar",
+            "facing": "left"
           }
         },
         "WILD_BOAR_RIGHT": {
@@ -6814,6 +7568,10 @@
             "x": 0,
             "width": 2,
             "rows": 1
+          },
+          "group": {
+            "name": "Wild boar",
+            "facing": "right"
           }
         }
       }
@@ -6860,6 +7618,10 @@
             "x": 0,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Goat",
+            "facing": "back"
           }
         },
         "GOAT_FRONT": {
@@ -6892,6 +7654,10 @@
             "x": 0,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Goat",
+            "facing": "front"
           }
         },
         "GOAT_GRAZING_LEFT_A": {
@@ -6924,6 +7690,11 @@
             "x": 0,
             "width": 2,
             "rows": 1
+          },
+          "group": {
+            "name": "Goat",
+            "look": "Grazing",
+            "facing": "left"
           }
         },
         "GOAT_GRAZING_LEFT_B": {
@@ -6956,6 +7727,12 @@
             "x": 0,
             "width": 2,
             "rows": 1
+          },
+          "group": {
+            "name": "Goat",
+            "look": "Grazing",
+            "facing": "left",
+            "like": "GOAT_GRAZING_LEFT_A"
           }
         },
         "GOAT_GRAZING_RIGHT_A": {
@@ -6988,6 +7765,11 @@
             "x": 0,
             "width": 2,
             "rows": 1
+          },
+          "group": {
+            "name": "Goat",
+            "look": "Grazing",
+            "facing": "right"
           }
         },
         "GOAT_GRAZING_RIGHT_B": {
@@ -7020,6 +7802,12 @@
             "x": 0,
             "width": 2,
             "rows": 1
+          },
+          "group": {
+            "name": "Goat",
+            "look": "Grazing",
+            "facing": "right",
+            "like": "GOAT_GRAZING_RIGHT_A"
           }
         },
         "GOAT_LEFT": {
@@ -7052,6 +7840,10 @@
             "x": 0,
             "width": 2,
             "rows": 1
+          },
+          "group": {
+            "name": "Goat",
+            "facing": "left"
           }
         },
         "GOAT_RIGHT": {
@@ -7084,6 +7876,10 @@
             "x": 0,
             "width": 2,
             "rows": 1
+          },
+          "group": {
+            "name": "Goat",
+            "facing": "right"
           }
         }
       }
@@ -7130,6 +7926,10 @@
             "x": 0,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Ram",
+            "facing": "back"
           }
         },
         "RAM_FRONT": {
@@ -7162,6 +7962,10 @@
             "x": 0,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Ram",
+            "facing": "front"
           }
         },
         "RAM_GRAZING_LEFT_A": {
@@ -7194,6 +7998,11 @@
             "x": 0,
             "width": 2,
             "rows": 1
+          },
+          "group": {
+            "name": "Ram",
+            "look": "Grazing",
+            "facing": "left"
           }
         },
         "RAM_GRAZING_LEFT_B": {
@@ -7226,6 +8035,12 @@
             "x": 0,
             "width": 2,
             "rows": 1
+          },
+          "group": {
+            "name": "Ram",
+            "look": "Grazing",
+            "facing": "left",
+            "like": "RAM_GRAZING_LEFT_A"
           }
         },
         "RAM_GRAZING_RIGHT_A": {
@@ -7258,6 +8073,11 @@
             "x": 0,
             "width": 2,
             "rows": 1
+          },
+          "group": {
+            "name": "Ram",
+            "look": "Grazing",
+            "facing": "right"
           }
         },
         "RAM_GRAZING_RIGHT_B": {
@@ -7290,6 +8110,12 @@
             "x": 0,
             "width": 2,
             "rows": 1
+          },
+          "group": {
+            "name": "Ram",
+            "look": "Grazing",
+            "facing": "right",
+            "like": "RAM_GRAZING_RIGHT_A"
           }
         },
         "RAM_LEFT": {
@@ -7322,6 +8148,10 @@
             "x": 0,
             "width": 2,
             "rows": 1
+          },
+          "group": {
+            "name": "Ram",
+            "facing": "left"
           }
         },
         "RAM_RIGHT": {
@@ -7354,6 +8184,10 @@
             "x": 0,
             "width": 2,
             "rows": 1
+          },
+          "group": {
+            "name": "Ram",
+            "facing": "right"
           }
         }
       }

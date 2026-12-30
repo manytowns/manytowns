@@ -468,6 +468,9 @@ facing. A sack that is on the map already can change both. In a sheet file these
 
 For [props of a game's own](#props-of-a-games-own) the first five go in `group`, with `name` for what it is called.
 
+The engine's own props are grouped too, in `packages/wa-maps/packs/prop-looks.ts`. A sack of yours is not mixed with the
+engine's, also when both are called "Sack". A prop that staff rename on the Props page is listed by itself again.
+
 ## Character parts of a game's own
 
 A game can bring heads, crests, tails, clothes and anything else people wear, with skin colors and builds of

@@ -29,7 +29,12 @@ export interface PropGroup {
   facing?: Facing;
   /** The prop it looks the same as. A list leaves this one out. */
   like?: string;
+  /** Set for the engine's own. A game's sack is another thing than the engine's. */
+  engine?: true;
 }
+
+/** Tells one thing from all others. */
+export const thingKey = ({ name, engine }: PropGroup): string => (engine ? `engine: ${name}` : name);
 
 const isWords = (value: unknown): boolean => typeof value === "string" && value.trim() !== "";
 
@@ -75,7 +80,8 @@ export function looksOf(prop: string, props: readonly string[], groupOf: GroupOf
   const looks = new Map<string, Look>();
   for (const one of new Set([...props, prop])) {
     const group = groupOf(one);
-    if (group?.name !== own.name || (group.like !== undefined && one !== prop)) continue;
+    if (!group || thingKey(group) !== thingKey(own)) continue;
+    if (group.like !== undefined && one !== prop) continue;
     const { look: name = "", facing = "front" } = group;
     const look = looks.get(name) ?? { name, props: [] };
     looks.set(name, look);
@@ -101,10 +107,24 @@ export function oneOfEach(props: readonly string[], groupOf: GroupOf): string[] 
   return props.filter((prop) => {
     const group = groupOf(prop);
     if (!group) return true;
-    if (group.like !== undefined || shown.has(group.name)) return false;
-    shown.add(group.name);
+    const key = thingKey(group);
+    if (group.like !== undefined || shown.has(key)) return false;
+    shown.add(key);
     return true;
   });
+}
+
+/** The same props, with the looks of a thing together where its first one was, the plain one first. */
+export function looksTogether(props: readonly string[], groupOf: GroupOf): string[] {
+  const places = new Map<string, string[]>();
+  for (const prop of props) {
+    const group = groupOf(prop);
+    const key = group ? `thing ${thingKey(group)}` : `prop ${prop}`;
+    places.set(key, [...(places.get(key) ?? []), prop]);
+  }
+  return [...places.values()].flatMap((place) =>
+    place.length > 1 ? place.sort((a, b) => inOrder(groupOf(a)!, groupOf(b)!)) : place,
+  );
 }
 
 export interface Shelf {
@@ -131,7 +151,7 @@ export function shelvesByKind(
       parts.set(heading, [...(parts.get(heading) ?? []), prop]);
       return false;
     });
-    return pieces.length ? [{ ...shelf, pieces }] : [];
+    return pieces.length ? [{ ...shelf, pieces: looksTogether(pieces, groupOf) }] : [];
   });
   return {
     shelves: rest,

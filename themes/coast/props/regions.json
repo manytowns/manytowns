@@ -55,6 +55,9 @@
             "x": 1,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Banana plant"
           }
         },
         "COCONUT_PALM": {
@@ -87,6 +90,9 @@
             "x": 1,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Coconut palm"
           }
         },
         "SMALL_BANANA_PLANT": {
@@ -119,6 +125,10 @@
             "x": 1,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Banana plant",
+            "look": "Small"
           }
         },
         "SMALL_COCONUT_PALM": {
@@ -151,6 +161,10 @@
             "x": 1,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Coconut palm",
+            "look": "Small"
           }
         }
       }
@@ -195,7 +209,11 @@
           "placementAnchors": [
             "freestanding"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Fresh fish",
+            "look": "Anchovy"
+          }
         },
         "FRESH_CARP": {
           "rect": [
@@ -225,7 +243,11 @@
           "placementAnchors": [
             "freestanding"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Fresh fish",
+            "look": "Carp"
+          }
         },
         "FRESH_CATFISH": {
           "rect": [
@@ -255,7 +277,11 @@
           "placementAnchors": [
             "freestanding"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Fresh fish",
+            "look": "Catfish"
+          }
         },
         "FRESH_COD": {
           "rect": [
@@ -285,7 +311,11 @@
           "placementAnchors": [
             "freestanding"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Fresh fish",
+            "look": "Cod"
+          }
         },
         "FRESH_FLOUNDER": {
           "rect": [
@@ -315,7 +345,11 @@
           "placementAnchors": [
             "freestanding"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Fresh fish",
+            "look": "Flounder"
+          }
         },
         "FRESH_HADDOCK": {
           "rect": [
@@ -345,7 +379,11 @@
           "placementAnchors": [
             "freestanding"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Fresh fish",
+            "look": "Haddock"
+          }
         },
         "FRESH_MUSSELS": {
           "rect": [
@@ -375,7 +413,11 @@
           "placementAnchors": [
             "freestanding"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Fresh shellfish",
+            "look": "Mussels"
+          }
         },
         "FRESH_OYSTERS": {
           "rect": [
@@ -405,7 +447,11 @@
           "placementAnchors": [
             "freestanding"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Fresh shellfish",
+            "look": "Oysters"
+          }
         },
         "FRESH_PERCH": {
           "rect": [
@@ -435,7 +481,11 @@
           "placementAnchors": [
             "freestanding"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Fresh fish",
+            "look": "Perch"
+          }
         },
         "FRESH_SALMON": {
           "rect": [
@@ -465,7 +515,11 @@
           "placementAnchors": [
             "freestanding"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Fresh fish",
+            "look": "Salmon"
+          }
         },
         "FRESH_SCALLOPS": {
           "rect": [
@@ -495,7 +549,11 @@
           "placementAnchors": [
             "freestanding"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Fresh shellfish",
+            "look": "Scallops"
+          }
         },
         "FRESH_SQUID": {
           "rect": [
@@ -525,7 +583,11 @@
           "placementAnchors": [
             "freestanding"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Fresh shellfish",
+            "look": "Squid"
+          }
         },
         "FRESH_TILAPIA": {
           "rect": [
@@ -555,7 +617,11 @@
           "placementAnchors": [
             "freestanding"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Fresh fish",
+            "look": "Tilapia"
+          }
         },
         "FRESH_TROUT": {
           "rect": [
@@ -585,7 +651,11 @@
           "placementAnchors": [
             "freestanding"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Fresh fish",
+            "look": "Trout"
+          }
         },
         "FRESH_WALLEYE": {
           "rect": [
@@ -615,7 +685,11 @@
           "placementAnchors": [
             "freestanding"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Fresh fish",
+            "look": "Walleye"
+          }
         },
         "LARGE_GROUPER": {
           "rect": [
@@ -647,6 +721,10 @@
             "x": 0,
             "width": 2,
             "rows": 1
+          },
+          "group": {
+            "name": "Large fish",
+            "look": "Grouper"
           }
         },
         "LARGE_HALIBUT": {
@@ -679,6 +757,10 @@
             "x": 0,
             "width": 2,
             "rows": 1
+          },
+          "group": {
+            "name": "Large fish",
+            "look": "Halibut"
           }
         },
         "LARGE_PIKE": {
@@ -711,6 +793,10 @@
             "x": 0,
             "width": 2,
             "rows": 1
+          },
+          "group": {
+            "name": "Large fish",
+            "look": "Pike"
           }
         },
         "LARGE_SWORDFISH": {
@@ -743,6 +829,10 @@
             "x": 0,
             "width": 2,
             "rows": 1
+          },
+          "group": {
+            "name": "Large fish",
+            "look": "Swordfish"
           }
         },
         "LARGE_TUNA": {
@@ -775,6 +865,10 @@
             "x": 0,
             "width": 2,
             "rows": 1
+          },
+          "group": {
+            "name": "Large fish",
+            "look": "Tuna"
           }
         },
         "PILE_OF_ANCHOVY": {
@@ -805,7 +899,11 @@
           "placementAnchors": [
             "freestanding"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Pile of fish",
+            "look": "Anchovy"
+          }
         },
         "PILE_OF_BASS": {
           "rect": [
@@ -835,7 +933,11 @@
           "placementAnchors": [
             "freestanding"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Pile of fish",
+            "look": "Bass"
+          }
         },
         "PILE_OF_CARP": {
           "rect": [
@@ -865,7 +967,11 @@
           "placementAnchors": [
             "freestanding"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Pile of fish",
+            "look": "Carp"
+          }
         },
         "PILE_OF_CATFISH": {
           "rect": [
@@ -895,7 +1001,11 @@
           "placementAnchors": [
             "freestanding"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Pile of fish",
+            "look": "Catfish"
+          }
         },
         "PILE_OF_COD": {
           "rect": [
@@ -925,7 +1035,11 @@
           "placementAnchors": [
             "freestanding"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Pile of fish",
+            "look": "Cod"
+          }
         },
         "PILE_OF_CRABS": {
           "rect": [
@@ -955,7 +1069,11 @@
           "placementAnchors": [
             "freestanding"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Pile of shellfish",
+            "look": "Crabs"
+          }
         },
         "PILE_OF_FLOUNDER": {
           "rect": [
@@ -985,7 +1103,11 @@
           "placementAnchors": [
             "freestanding"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Pile of fish",
+            "look": "Flounder"
+          }
         },
         "PILE_OF_HADDOCK": {
           "rect": [
@@ -1015,7 +1137,11 @@
           "placementAnchors": [
             "freestanding"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Pile of fish",
+            "look": "Haddock"
+          }
         },
         "PILE_OF_LOBSTER": {
           "rect": [
@@ -1045,7 +1171,11 @@
           "placementAnchors": [
             "freestanding"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Pile of shellfish",
+            "look": "Lobster"
+          }
         },
         "PILE_OF_MUSSELS": {
           "rect": [
@@ -1075,7 +1205,11 @@
           "placementAnchors": [
             "freestanding"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Pile of shellfish",
+            "look": "Mussels"
+          }
         },
         "PILE_OF_OYSTERS": {
           "rect": [
@@ -1105,7 +1239,11 @@
           "placementAnchors": [
             "freestanding"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Pile of shellfish",
+            "look": "Oysters"
+          }
         },
         "PILE_OF_PERCH": {
           "rect": [
@@ -1135,7 +1273,11 @@
           "placementAnchors": [
             "freestanding"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Pile of fish",
+            "look": "Perch"
+          }
         },
         "PILE_OF_SALMON": {
           "rect": [
@@ -1165,7 +1307,11 @@
           "placementAnchors": [
             "freestanding"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Pile of fish",
+            "look": "Salmon"
+          }
         },
         "PILE_OF_SCALLOPS": {
           "rect": [
@@ -1195,7 +1341,11 @@
           "placementAnchors": [
             "freestanding"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Pile of shellfish",
+            "look": "Scallops"
+          }
         },
         "PILE_OF_SQUID": {
           "rect": [
@@ -1225,7 +1375,11 @@
           "placementAnchors": [
             "freestanding"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Pile of shellfish",
+            "look": "Squid"
+          }
         },
         "PILE_OF_TILAPIA": {
           "rect": [
@@ -1255,7 +1409,11 @@
           "placementAnchors": [
             "freestanding"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Pile of fish",
+            "look": "Tilapia"
+          }
         },
         "PILE_OF_TROUT": {
           "rect": [
@@ -1285,7 +1443,11 @@
           "placementAnchors": [
             "freestanding"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Pile of fish",
+            "look": "Trout"
+          }
         },
         "PILE_OF_WALLEYE": {
           "rect": [
@@ -1315,7 +1477,11 @@
           "placementAnchors": [
             "freestanding"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Pile of fish",
+            "look": "Walleye"
+          }
         }
       }
     },
@@ -1361,6 +1527,10 @@
             "x": 0,
             "width": 4,
             "rows": 1
+          },
+          "group": {
+            "name": "Rowing boat",
+            "facing": "left"
           }
         },
         "ROWING_BOAT_ON_WATER_LEFT": {
@@ -1393,6 +1563,11 @@
             "x": 0,
             "width": 4,
             "rows": 1
+          },
+          "group": {
+            "name": "Rowing boat",
+            "look": "On water",
+            "facing": "left"
           }
         },
         "ROWING_BOAT_ON_WATER_RIGHT": {
@@ -1425,6 +1600,11 @@
             "x": 0,
             "width": 4,
             "rows": 1
+          },
+          "group": {
+            "name": "Rowing boat",
+            "look": "On water",
+            "facing": "right"
           }
         },
         "ROWING_BOAT_RIGHT": {
@@ -1457,6 +1637,10 @@
             "x": 0,
             "width": 4,
             "rows": 1
+          },
+          "group": {
+            "name": "Rowing boat",
+            "facing": "right"
           }
         }
       }
@@ -1503,6 +1687,10 @@
             "x": 0,
             "width": 3,
             "rows": 2
+          },
+          "group": {
+            "name": "Lighthouse",
+            "look": "Lit"
           }
         },
         "LIGHTHOUSE_LIT_B": {
@@ -1535,6 +1723,11 @@
             "x": 0,
             "width": 3,
             "rows": 2
+          },
+          "group": {
+            "name": "Lighthouse",
+            "look": "Lit",
+            "like": "LIGHTHOUSE_LIT_A"
           }
         },
         "LIGHTHOUSE_UNLIT": {
@@ -1567,6 +1760,10 @@
             "x": 0,
             "width": 3,
             "rows": 2
+          },
+          "group": {
+            "name": "Lighthouse",
+            "look": "Out"
           }
         },
         "BLUE_BEACH_UMBRELLA": {
@@ -1599,6 +1796,10 @@
             "x": 0,
             "width": 2,
             "rows": 1
+          },
+          "group": {
+            "name": "Beach umbrella",
+            "look": "Blue"
           }
         },
         "LIFEGUARD_CHAIR": {
@@ -1663,6 +1864,10 @@
             "x": 0,
             "width": 2,
             "rows": 1
+          },
+          "group": {
+            "name": "Beach umbrella",
+            "look": "Red"
           }
         },
         "YELLOW_BEACH_UMBRELLA": {
@@ -1695,6 +1900,10 @@
             "x": 0,
             "width": 2,
             "rows": 1
+          },
+          "group": {
+            "name": "Beach umbrella",
+            "look": "Yellow"
           }
         },
         "BLUE_BEACH_TOWEL": {
@@ -1723,7 +1932,11 @@
           "placementAnchors": [
             "decal"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Beach towel",
+            "look": "Blue"
+          }
         },
         "BLUE_DECK_CHAIR": {
           "rect": [
@@ -1755,6 +1968,10 @@
             "x": 0,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Deck chair",
+            "look": "Blue"
           }
         },
         "BLUE_SURFBOARD": {
@@ -1787,6 +2004,10 @@
             "x": 0,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Surfboard",
+            "look": "Blue"
           }
         },
         "FISHING_NET_ON_RACK": {
@@ -1819,6 +2040,10 @@
             "x": 0,
             "width": 3,
             "rows": 1
+          },
+          "group": {
+            "name": "Fishing net",
+            "look": "On a rack"
           }
         },
         "GREEN_BUOY": {
@@ -1851,6 +2076,10 @@
             "x": 0,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Buoy",
+            "look": "Green"
           }
         },
         "LIFE_RING_ON_POST": {
@@ -1883,6 +2112,10 @@
             "x": 0,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Life ring",
+            "look": "On a post"
           }
         },
         "MOORING_POST": {
@@ -1947,6 +2180,10 @@
             "x": 0,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Oars",
+            "look": "A pair"
           }
         },
         "RED_BEACH_TOWEL": {
@@ -1975,7 +2212,11 @@
           "placementAnchors": [
             "decal"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Beach towel",
+            "look": "Red"
+          }
         },
         "RED_BUOY": {
           "rect": [
@@ -2007,6 +2248,10 @@
             "x": 0,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Buoy",
+            "look": "Red"
           }
         },
         "RED_DECK_CHAIR": {
@@ -2039,6 +2284,10 @@
             "x": 0,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Deck chair",
+            "look": "Red"
           }
         },
         "SEAGULL_ON_POST": {
@@ -2071,6 +2320,10 @@
             "x": 0,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Seagull",
+            "look": "On a post"
           }
         },
         "SHIPS_ANCHOR": {
@@ -2135,6 +2388,10 @@
             "x": 0,
             "width": 2,
             "rows": 1
+          },
+          "group": {
+            "name": "Lobster trap",
+            "look": "Stacked"
           }
         },
         "YELLOW_BEACH_TOWEL": {
@@ -2163,7 +2420,11 @@
           "placementAnchors": [
             "decal"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Beach towel",
+            "look": "Yellow"
+          }
         },
         "YELLOW_SURFBOARD": {
           "rect": [
@@ -2195,6 +2456,10 @@
             "x": 0,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Surfboard",
+            "look": "Yellow"
           }
         },
         "BEACH_BALL": {
@@ -2314,7 +2579,11 @@
           "placementAnchors": [
             "structure"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Oars",
+            "look": "Crossed"
+          }
         },
         "DRIFTWOOD": {
           "rect": [
@@ -2376,7 +2645,11 @@
           "placementAnchors": [
             "freestanding"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Fishing net",
+            "look": "In a heap"
+          }
         },
         "LIFE_RING": {
           "rect": [
@@ -2405,7 +2678,10 @@
           "placementAnchors": [
             "structure"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Life ring"
+          }
         },
         "LOBSTER_TRAP": {
           "rect": [
@@ -2437,6 +2713,9 @@
             "x": 0,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Lobster trap"
           }
         },
         "SANDCASTLE": {
@@ -2527,6 +2806,10 @@
             "x": 0,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Seagull",
+            "facing": "left"
           }
         },
         "SEAGULL_RIGHT": {
@@ -2559,6 +2842,10 @@
             "x": 0,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Seagull",
+            "facing": "right"
           }
         },
         "SEASHELLS": {
