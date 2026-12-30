@@ -1,16 +1,25 @@
 import { esc } from "../_layout.ts";
 import type { PropPresentationCategory } from "../../asset-registry/prop-taxonomy.ts";
 import { renderLicenseSurfacing } from "./license-block.ts";
+import { PROP_BROWSER_STYLE } from "./prop-assets-browser-style.ts";
+import {
+  PROP_BROWSER_SCRIPT,
+  renderPropBrowserCards,
+  renderPropBrowserCollections,
+  renderPropUseSummary,
+} from "./prop-assets-browser.ts";
 import {
   PROP_ASSET_ADMIN_BASE_PATH,
   normalizePropAssetListQuery,
   type PropAssetAuditEntry,
   type PropAssetBulkAction,
+  type PropAssetBrowserResult,
   type PropAssetDetail,
   type PropAssetDriftEntry,
   type PropAssetDriftSummary,
   type PropAssetListFilter,
   type PropAssetListResult,
+  type PropAssetFacet,
   type PropAssetSummary,
   type PropAssetTransition,
 } from "./prop-assets.ts";
@@ -79,7 +88,9 @@ function statusChips(asset: PropAssetSummary): string {
     draft: {
       cls: "status-triaged",
       label: "not published",
-      hint: "new; builders cannot use it until someone publishes it",
+      hint: asset.effectiveUse
+        ? "not published for placement during play; map authoring is a separate choice"
+        : "new; builders cannot use it until someone publishes it",
     },
     disabled: {
       cls: "status-inactive",
@@ -101,7 +112,10 @@ function statusChips(asset: PropAssetSummary): string {
   if (asset.healthStatus === "pending") {
     // A changed picture is the one blocked state staff can clear themselves, so
     // the chip names the next step instead of the bare consequence.
-    return `<span class="status status-warn" title="its picture changed; builders cannot place it until staff approve the change">awaiting review</span>${stateChip ? ` ${stateChip}` : ""}`;
+    const hint = asset.effectiveUse
+      ? "its picture changed; runtime placement is blocked until staff approve the change"
+      : "its picture changed; builders cannot place it until staff approve the change";
+    return `<span class="status status-warn" title="${hint}">awaiting review</span>${stateChip ? ` ${stateChip}` : ""}`;
   }
   if (asset.healthStatus !== "healthy") {
     return `<span class="status status-warn" title="${esc(`builders cannot place it while its art is ${asset.healthStatus}`)}">placement blocked</span>${stateChip ? ` ${stateChip}` : ""}`;
@@ -132,6 +146,12 @@ export function sanitizePropAssetListContext(value: unknown): string {
     tier: params.get("tier") ?? undefined,
     health: params.get("health") ?? undefined,
     source: params.get("source") ?? undefined,
+    origin: params.get("origin") ?? undefined,
+    collection: params.get("collection") ?? undefined,
+    pack: params.get("pack") ?? undefined,
+    inclusion: params.get("inclusion") ?? undefined,
+    view: params.get("view") ?? undefined,
+    selected: params.get("selected") ?? undefined,
     page: params.get("page") ?? undefined,
   });
   return propAssetListParams(filter, filter.page).toString();
@@ -315,6 +335,43 @@ function renderFilters(
       selectOption(category, filter.presentationCategory, categoryLabel(category, definitions)),
     )
     .join("");
+  if (result.browser) {
+    const browser = result.browser;
+    const facets = (
+      name: string,
+      label: string,
+      current: string | undefined,
+      choices: readonly PropAssetFacet[],
+    ) => {
+      const options = choices
+        .map((facet) => selectOption(facet.id, current, `${facet.label} (${facet.count})`))
+        .join("");
+      const absent =
+        current && !choices.some((facet) => facet.id === current)
+          ? selectOption(current, current, "Unavailable selection (0)")
+          : "";
+      return `<label class="field"><span class="flabel">${label}</span><select name="${name}"><option value="">all</option>${absent}${options}</select></label>`;
+    };
+    const more =
+      filter.presentationCategory || filter.status || filter.tier || filter.health || filter.source;
+    return `<form method="get" action="/manager${PROP_ASSET_ADMIN_BASE_PATH}" class="toolbar prop-browser-toolbar" data-prop-browser-filters aria-label="Filter props">
+      <label class="field prop-browser-search"><span class="flabel">Search</span><input name="q" value="${esc(filter.q)}" placeholder="name or search tag"></label>
+      ${facets("origin", "Origin", filter.origin, browser.facets.origins)}
+      ${facets("collection", "Collection", filter.collection, browser.facets.collections)}
+      ${facets("pack", "Pack", filter.pack, browser.facets.packs)}
+      ${facets("inclusion", "Inclusion", filter.inclusion, browser.facets.inclusion)}
+      <input type="hidden" name="view" value="${filter.view === "records" ? "records" : "groups"}">
+      <input type="hidden" name="selected" value="${esc(filter.selectedId ?? browser.selectedId ?? "")}">
+      <div class="actions"><button class="mini-btn mini-btn-primary" type="submit">Apply</button><a class="mini-link" href="${esc(propAssetListHref({ q: "", page: 1, pageSize: filter.pageSize, view: filter.view ?? "groups" }, 1))}">clear</a></div>
+      <details class="prop-browser-more"${more ? " open" : ""}><summary>More filters${more ? " (active)" : ""}</summary><div class="prop-browser-extra">
+        <label class="field"><span class="flabel">Category</span><select name="category"><option value="">all categories</option>${categories}</select></label>
+        <label class="field"><span class="flabel">Status</span><select name="status"><option value="">all statuses</option>${selectOption("live", filter.status)}${selectOption("draft", filter.status, "not published")}${selectOption("disabled", filter.status)}${selectOption("retired", filter.status)}</select></label>
+        <label class="field"><span class="flabel">Audience</span><select name="tier"><option value="">all audiences</option>${selectOption("public", filter.tier)}${selectOption("staff", filter.tier, "staff only")}${selectOption("gm", filter.tier, "GM only")}</select></label>
+        <label class="field"><span class="flabel">Health</span><select name="health"><option value="">all health states</option>${selectOption("healthy", filter.health)}${selectOption("pending", filter.health, "awaiting review")}${selectOption("invalid", filter.health, "invalid art")}${selectOption("orphaned", filter.health, "art file missing")}</select></label>
+        <label class="field"><span class="flabel">Record source</span><select name="source"><option value="">all sources</option>${selectOption("compiler", filter.source, "art build")}${selectOption("staff", filter.source, "staff")}</select></label>
+      </div></details>
+    </form>`;
+  }
   // No Source filter: every prop comes from the art build, so it never narrowed
   // anything. The query parameter still works for a link that carries it.
   const source = filter.source
@@ -338,6 +395,12 @@ function propAssetListParams(filter: PropAssetListFilter, page: number): URLSear
   if (filter.tier) query.set("tier", filter.tier);
   if (filter.health) query.set("health", filter.health);
   if (filter.source) query.set("source", filter.source);
+  if (filter.origin) query.set("origin", filter.origin);
+  if (filter.collection) query.set("collection", filter.collection);
+  if (filter.pack) query.set("pack", filter.pack);
+  if (filter.inclusion) query.set("inclusion", filter.inclusion);
+  if (filter.view) query.set("view", filter.view);
+  if (filter.selectedId) query.set("selected", filter.selectedId);
   if (page > 1) query.set("page", String(page));
   return query;
 }
@@ -549,14 +612,23 @@ function defaultBulkAction(filter: PropAssetListFilter): PropAssetBulkAction | u
 function renderBulkBar(
   filter: PropAssetListFilter,
   definitions: readonly PropPresentationCategory[],
+  explicitUse = false,
 ): string {
   const context = listContext(filter);
   const action = `/manager${PROP_ASSET_ADMIN_BASE_PATH}/bulk${context ? `?${context}` : ""}`;
   const preset = defaultBulkAction(filter);
-  const actionOptions = BULK_ACTION_COPY.map(
-    ({ value, label, confirm }) =>
-      `<option value="${value}" data-confirm-template="${esc(confirm)}"${value === preset ? " selected" : ""}>${label}</option>`,
-  ).join("");
+  const actionOptions = BULK_ACTION_COPY.map(({ value, label, confirm }) => {
+    const useCopy: Partial<Record<PropAssetBulkAction, string>> = {
+      publish:
+        "Publish {n}? Runtime placement will follow the audience and source checks. Map authoring is separate.",
+      enable: "Enable {n}? This removes the disabled state; the other use checks still apply.",
+      disable:
+        "Disable {n}? This stops new placement and map-builder use. Copies already on maps stay.",
+      "review-spine":
+        "Approve the changed picture of {n}? Runtime placement can use the reviewed source if the other checks allow it. Your note is kept on each one.",
+    };
+    return `<option value="${value}" data-confirm-template="${esc(explicitUse ? (useCopy[value] ?? confirm) : confirm)}"${value === preset ? " selected" : ""}>${label}</option>`;
+  }).join("");
   const categoryOptions = [...definitions]
     .sort((left, right) => left.order - right.order || left.id.localeCompare(right.id))
     .map(({ id, label }) => selectOption(id, undefined, label))
@@ -577,28 +649,37 @@ function countedProps(count: number): string {
 }
 
 /** What an update brought was looked at before it was sent out, so nobody has to tick it all. */
-function renderPublishNew(count: number): string {
+function renderPublishNew(count: number, explicitUse = false): string {
   if (count === 0) return "";
   const all = count === 1 ? "the new prop" : `all ${count.toLocaleString("en-US")} new props`;
   const them = count === 1 ? "it" : "them";
-  const confirm = `Publish ${all}? Players and builders can place ${them} right away. You can still disable any prop later.`;
+  const confirm = explicitUse
+    ? `Publish ${all}? Runtime placement will follow their audience and source checks. You can still disable any prop later.`
+    : `Publish ${all}? Players and builders can place ${them} right away. You can still disable any prop later.`;
   return `<form method="post" action="/manager${PROP_ASSET_ADMIN_BASE_PATH}/publish-new" data-confirm="${esc(confirm)}" class="publish-new"><button class="mini-btn mini-btn-primary" type="submit">Publish ${all}</button></form>`;
 }
 
 /** Says, above the table, what is waiting on staff and where to find it: the
  * filters alone hid both the counts and the next step. */
 function renderWaiting(result: PropAssetListResult, filter: PropAssetListFilter): string {
-  const base = { q: "", page: 1, pageSize: filter.pageSize };
+  const explicitUse = Boolean(result.browser);
+  const atTable = !explicitUse || filter.view === "records";
+  const base = {
+    q: "",
+    page: 1,
+    pageSize: filter.pageSize,
+    ...(explicitUse ? { view: "records" as const } : {}),
+  };
   const notes: string[] = [];
   const changed = result.drift.sourceSpine.length;
   if (changed) {
     const them = changed === 1 ? "it" : "them";
     const next =
-      filter.health === "pending"
+      filter.health === "pending" && atTable
         ? ` Look ${them} over below, tick the ones that are right (the box at the top of the table ticks the whole page) and approve them with the bar under the table.`
         : ` <a href="${esc(propAssetListHref({ ...base, health: "pending" }, 1))}">Show ${them}</a>`;
     notes.push(
-      `<p class="notes" role="status">${countedProps(changed)} ${changed === 1 ? "has" : "have"} a changed picture and ${changed === 1 ? "is" : "are"} awaiting review. Builders cannot place ${them} until someone approves the change.${next}</p>`,
+      `<p class="notes" role="status">${countedProps(changed)} ${changed === 1 ? "has" : "have"} a changed picture and ${changed === 1 ? "is" : "are"} awaiting review. ${explicitUse ? `Runtime placement of ${them} is blocked until someone approves the change.` : `Builders cannot place ${them} until someone approves the change.`}${next}</p>`,
     );
   }
   const unpublished = result.unpublishedCount ?? 0;
@@ -608,11 +689,11 @@ function renderWaiting(result: PropAssetListResult, filter: PropAssetListFilter)
     const isAllNew = newCount === unpublished;
     const them = unpublished === 1 ? "it" : "them";
     const next =
-      filter.status === "draft"
+      filter.status === "draft" && atTable
         ? ` Tick the ones to release and publish them with the bar under the table.`
         : ` <a href="${esc(propAssetListHref({ ...base, status: "draft" }, 1))}">Show ${them}</a>`;
     notes.push(
-      `<p class="notes" role="status">${countedProps(unpublished)} ${unpublished === 1 ? "is" : "are"} ${isAllNew ? "new and " : ""}not published yet, so builders cannot use ${them}.${next}</p>${renderPublishNew(newCount)}`,
+      `<p class="notes" role="status">${countedProps(unpublished)} ${unpublished === 1 ? "is" : "are"} ${isAllNew ? "new and " : ""}not published yet, so ${explicitUse ? `runtime placement of ${them} is blocked` : `builders cannot use ${them}`}.${next}</p>${renderPublishNew(newCount, explicitUse)}`,
     );
   }
   return notes.join("\n  ");
@@ -631,6 +712,48 @@ function renderBulkNotice(bulk: PropAssetBulkNotice | undefined): string {
   return `<p class="${ok ? "ok-note" : "err-note"}" role="${ok ? "status" : "alert"}">${changed}${skipped}</p>`;
 }
 
+function renderBrowserPagination(
+  browser: PropAssetBrowserResult,
+  filter: PropAssetListFilter,
+): string {
+  const totalPages = Math.max(1, browser.pagination.totalPages);
+  const page = Math.max(1, Math.min(browser.pagination.page, totalPages));
+  if (totalPages === 1) return "";
+  const href = (target: number) => esc(propAssetListHref({ ...filter, view: "groups" }, target));
+  const numbers = propAssetPageNumbers(page, totalPages)
+    .map((candidate) =>
+      candidate === null
+        ? '<span class="dim" aria-hidden="true">…</span>'
+        : candidate === page
+          ? `<b aria-current="page">${candidate}</b>`
+          : `<a class="mini-link" data-prop-browser-context href="${href(candidate)}" aria-label="Browse page ${candidate}">${candidate}</a>`,
+    )
+    .join(" ");
+  return `<nav class="actions prop-browser-pages" aria-label="Browse pages">${page > 1 ? `<a class="mini-btn" data-prop-browser-context rel="prev" href="${href(page - 1)}">← previous</a>` : ""}<span class="dim">page</span> ${numbers} <span class="dim">of ${totalPages} · groups and individual props</span>${page < totalPages ? `<a class="mini-btn" data-prop-browser-context rel="next" href="${href(page + 1)}">next →</a>` : ""}</nav>`;
+}
+
+function renderBrowserEmpty(
+  result: PropAssetListResult,
+  filter: PropAssetListFilter,
+  hasError: boolean,
+): string {
+  const table = propAssetListHref({ ...filter, view: "records" }, 1);
+  const clear = propAssetListHref({ q: "", page: 1, pageSize: filter.pageSize, view: "groups" }, 1);
+  if (hasError)
+    return `<div class="prop-browser-empty"><h3>No props to show for this request</h3><p>The message above explains the problem. Your filters are kept.</p><a class="mini-btn" href="${esc(propAssetListHref(filter, filter.page))}">Try again</a></div>`;
+  if (
+    (filter.view === "groups" && result.browser && result.browser.groupCount > 0) ||
+    (filter.view === "records" && result.total > 0)
+  )
+    return `<div class="prop-browser-empty"><h3>This page is empty</h3><p>The matching results are on other pages.</p><a class="mini-btn" href="${esc(propAssetListHref(filter, 1))}">Go to the first page</a></div>`;
+  if (result.browser && result.browser.recordCount > 0)
+    return `<div class="prop-browser-empty"><h3>Matching records are in the table</h3><p>Equivalent drawings are hidden in Browse. The administration table keeps every matching prop record.</p><a class="mini-btn" href="${esc(table)}">Open administration table</a></div>`;
+  const available = result.browser?.collections.some(
+    (collection) => !collection.inclusion.included,
+  );
+  return `<div class="prop-browser-empty"><h3>No deployed props match these filters</h3><p>${available ? "The collections below can be prepared for a later build or import. They do not add runtime props here yet." : "Try a broader search or clear a filter."}</p><a class="mini-btn" href="${esc(clear)}">Clear filters</a></div>`;
+}
+
 export function renderPropAssetList(
   result: PropAssetListResult,
   filter: PropAssetListFilter,
@@ -640,6 +763,35 @@ export function renderPropAssetList(
     ? `<p class="err-note" role="alert"><b>${esc(options.error.title)}</b> ${esc(options.error.message)}</p>`
     : "";
   const categories = options.categories ?? [];
+  const browser = result.browser;
+  if (browser) {
+    const view = filter.view ?? "groups";
+    const current = { ...filter, view };
+    const views = `<nav class="prop-browser-views" aria-label="Prop views"><a data-prop-browser-context href="${esc(propAssetListHref({ ...filter, view: "groups" }, 1))}"${view === "groups" ? ' aria-current="page"' : ""}>Browse</a><a data-prop-browser-context href="${esc(propAssetListHref({ ...filter, view: "records" }, 1))}"${view === "records" ? ' aria-current="page"' : ""}>Administration table</a></nav>`;
+    const summary =
+      view === "groups"
+        ? `<p><b>${browser.groupCount}</b> ${browser.groupCount === 1 ? "group or individual prop" : "groups and individual props"} <span class="dim">· ${browser.recordCount} matching prop ${browser.recordCount === 1 ? "record" : "records"}</span></p>`
+        : `<p>${countedProps(result.total)} <span class="dim">· individual records, including equivalent drawings</span></p>`;
+    let content: string;
+    if (view === "groups") {
+      content = browser.cards.length
+        ? renderPropBrowserCards(browser, {
+            detailHref: (id) => detailHref(id, listContext({ ...current, selectedId: id })),
+            categoryLabel: (id) => categoryLabel(id, categories),
+          })
+        : renderBrowserEmpty(result, current, Boolean(options.error));
+      content +=
+        renderBrowserPagination(browser, current) +
+        renderPropBrowserCollections(browser.collections);
+    } else {
+      const review = filter.health === "pending" ? " prop-assets-review" : "";
+      content = result.items.length
+        ? `<div class="table-wrap"><table class="prop-assets-table${review}"><thead><tr><th class="tick-cell"><label class="tick"><input type="checkbox" data-select-all="prop-bulk-form" aria-label="Tick all ${result.items.length} on this page" hidden><span class="sr-only">Select</span></label></th><th>Preview</th><th>Prop</th><th>Category</th><th>Size</th><th>Audience</th><th>Status</th><th><span class="sr-only">Actions</span></th></tr></thead><tbody>${result.items.map((asset) => renderPropAssetRow(asset, current, categories)).join("\n")}</tbody></table></div>${renderBulkBar(current, categories, true)}${renderPagination(result, current)}`
+        : renderBrowserEmpty(result, current, Boolean(options.error));
+      content += renderPropBrowserCollections(browser.collections);
+    }
+    return `${PROP_BROWSER_STYLE}<div class="prop-browser">${errorNotice}${renderBulkNotice(options.bulk)}<div class="section-head prop-browser-head"><div><h2>Prop catalog</h2><p>Find a family, choose its look and facing, or manage individual records in the table. Included art may still need publishing or review before placement during play.</p></div><a class="mini-btn" href="/manager/assets/add">Add art</a></div>${views}<div class="prop-browser-summary">${summary}<p class="dim">${esc(browser.scope.label)}</p></div>${renderWaiting(result, current)}${renderFilters(result, current, categories)}${content}<details><summary class="mini-link">About these choices</summary><p class="prop-browser-legend">${esc(browser.scope.explanation)} ${view === "groups" ? "Each card keeps the original prop IDs. Equivalent drawings are hidden here; staff-renamed props stay separate." : "Bulk actions apply only to the checked prop records and are checked again by the server."}</p></details>${renderDrift(result.drift, current, options.driftPage ?? 1)}</div>${PROP_BROWSER_SCRIPT}`;
+  }
   const totalPages = pageCount(result);
   const page = Math.max(1, Math.min(result.page, totalPages));
   const review = filter.health === "pending" ? " prop-assets-review" : "";
@@ -691,10 +843,18 @@ function detailNotice(asset: PropAssetDetail, query: PropAssetDetailNoticeQuery)
     return `<p class="ok-note" role="status">Credit line added. Earlier entries are unchanged.</p>`;
   if (query.spineReviewed)
     return `<p class="ok-note" role="status">Changed picture approved. ${
-      displayStatus(asset) === "live"
-        ? "Builders can place this prop again."
-        : "Builders can place this prop once it is published and enabled."
+      asset.effectiveUse
+        ? "The current runtime and map-authoring decisions are shown below."
+        : displayStatus(asset) === "live"
+          ? "Builders can place this prop again."
+          : "Builders can place this prop once it is published and enabled."
     }</p>`;
+  if (
+    asset.effectiveUse &&
+    query.transition &&
+    ["publish", "enable", "restore"].includes(query.transition)
+  )
+    return `<p class="ok-note" role="status">${query.transition === "publish" ? "Published." : query.transition === "enable" ? "Enabled." : "Restored."} The current runtime and map-authoring decisions are shown below.</p>`;
   const messages: Record<string, string> = {
     publish: "Published. Builders can now add this prop to maps.",
     enable: "Enabled. Builders can add this prop to maps again.",
@@ -746,9 +906,9 @@ function renderStateControls(
       : "";
   const healthBlock =
     asset.healthStatus === "pending"
-      ? `<p class="dim">Builders cannot place this prop until its changed picture is approved (top of this page). ${status === "disabled" ? "It is also disabled, and stays so after the approval until someone enables it." : "Copies already on maps stay."}</p>`
+      ? `<p class="dim">${asset.effectiveUse ? "Runtime placement is blocked until the changed picture is approved (top of this page)." : "Builders cannot place this prop until its changed picture is approved (top of this page)."} ${status === "disabled" ? "It is also disabled, and stays so after the approval until someone enables it." : "Copies already on maps stay."}</p>`
       : asset.healthStatus !== "healthy"
-        ? `<p class="dim">Builders cannot place this prop while its art is ${esc(asset.healthStatus)}; that needs an engineer. Copies already on maps stay.</p>`
+        ? `<p class="dim">${asset.effectiveUse ? "Runtime placement is blocked" : "Builders cannot place this prop"} while its art is ${esc(asset.healthStatus)}; that needs an engineer. Copies already on maps stay.</p>`
         : "";
   const restore =
     status === "retired"
@@ -759,7 +919,7 @@ function renderStateControls(
     submitted?.action === "revoke"
       ? `<form method="post" action="${esc(actionPath(asset, "/revoke", options.back))}" class="fields local-character-form">
           ${hiddenVersion(asset)}
-          <p class="dim">Unpublish: it becomes a draft again and has to be published before builders can use it.</p>
+          <p class="dim">${asset.effectiveUse ? "Unpublish: it becomes a draft again. Runtime placement is blocked until it is published." : "Unpublish: it becomes a draft again and has to be published before builders can use it."}</p>
           <label class="field field-stacked"><span class="flabel">Why unpublish it?</span><textarea name="reason" maxlength="1000" required>${esc(submittedReason("revoke"))}</textarea></label>
           <div class="actions"><button class="mini-btn mini-btn-danger" type="submit">Unpublish</button></div>
         </form>`
@@ -779,7 +939,7 @@ function renderStateControls(
     revoke || retire
       ? `<details${submitted?.action === "revoke" || submitted?.action === "retire" ? " open" : ""}><summary class="mini-btn">Take it out of use for longer</summary>${revoke}${retire}</details>`
       : "";
-  return `<div class="panel panel-main"><h2>In use</h2><p class="dim">These only decide whether builders can add new copies. Copies already on maps stay and can still be edited.</p>${healthBlock}<div class="actions">${publish}${toggle}${restore}</div>${rare}</div>`;
+  return `<div class="panel panel-main"><h2>${asset.effectiveUse ? "Runtime availability" : "In use"}</h2><p class="dim">${asset.effectiveUse ? "Publication controls placement during play. Disabled and retired props are also unavailable for map authoring. The current decisions are shown above." : "These only decide whether builders can add new copies."} Copies already on maps stay and can still be edited.</p>${healthBlock}<div class="actions">${publish}${toggle}${restore}</div>${rare}</div>`;
 }
 
 function renderLicenseBlock(asset: PropAssetDetail, options: PropAssetDetailRenderOptions): string {
@@ -866,7 +1026,7 @@ function spineChanged(asset: PropAssetDetail): boolean {
 function renderSpineReview(asset: PropAssetDetail, options: PropAssetDetailRenderOptions): string {
   const submitted = options.submitted?.form === "spine-review" ? options.submitted : undefined;
   if (!submitted && !spineChanged(asset)) return "";
-  return `<div class="panel panel-full" id="review"><h2>Changed picture, awaiting review</h2><p class="err-note" role="alert">This prop's picture, size or collision changed in the art build. Builders cannot place it until someone looks at it and approves it. The picture below is the new one; the old one is not kept.</p><form method="post" action="${esc(actionPath(asset, "/review-spine", options.back))}" class="fields local-character-form">${hiddenVersion(asset)}<label class="field field-stacked"><span class="flabel">Review note: what did you check?</span><textarea name="reason" maxlength="1000" required>${esc(submitted?.reason ?? "")}</textarea></label><div class="actions"><button class="mini-btn mini-btn-primary" type="submit">Approve the changed picture</button></div></form></div>`;
+  return `<div class="panel panel-full" id="review"><h2>Changed picture, awaiting review</h2><p class="err-note" role="alert">This prop's picture, size or collision changed in the art build. ${asset.effectiveUse ? "Runtime placement is blocked" : "Builders cannot place it"} until someone looks at it and approves it. The picture below is the new one; the old one is not kept.</p><form method="post" action="${esc(actionPath(asset, "/review-spine", options.back))}" class="fields local-character-form">${hiddenVersion(asset)}<label class="field field-stacked"><span class="flabel">Review note: what did you check?</span><textarea name="reason" maxlength="1000" required>${esc(submitted?.reason ?? "")}</textarea></label><div class="actions"><button class="mini-btn mini-btn-primary" type="submit">Approve the changed picture</button></div></form></div>`;
 }
 
 function renderHealthReasons(asset: PropAssetDetail): string {
@@ -930,11 +1090,12 @@ export function renderPropAssetDetail(
   const spineStatus = spineChanged(asset)
     ? `<p><span class="status status-warn">awaiting review</span> The art build's copy differs from the one last approved.</p>`
     : `<p><span class="status status-active">reviewed</span> The art build's copy matches the one last approved.</p>`;
-  return `${failureNotice(options)}${detailNotice(asset, query)}
+  return `${asset.effectiveUse ? PROP_BROWSER_STYLE : ""}${failureNotice(options)}${detailNotice(asset, query)}
   <p class="page-tools"><a class="mini-link" href="${esc(backHref)}">&larr; Props</a></p>
   <div class="section-head"><h2>${esc(asset.displayName)} ${statusChips(asset)}</h2><p>${esc(categoryLabel(asset.presentationCategory, options.categories ?? []))} &middot; ${kindAndSize(asset)} &middot; ${audienceChip(asset.tier)}</p></div>
   <div class="detail-grid">
     ${renderSpineReview(asset, options)}
+    ${renderPropUseSummary(asset)}
     <div class="panel panel-side"><h2>Preview</h2>${preview}</div>
     <div class="panel panel-main"><h2>In the map editor</h2><p class="dim">The category is the tab builders find it under. Search tags only help them find it by typing.</p><form method="post" action="${esc(actionPath(asset, "/metadata", options.back))}" class="fields local-character-form">${hiddenVersion(asset)}<label class="field"><span class="flabel">Name</span><input name="displayName" maxlength="200" value="${esc(metadata.displayName)}" required></label><label class="field"><span class="flabel">Category</span><select name="presentationCategory" required>${category.select}</select></label>${category.note}<label class="field field-stacked"><span class="flabel">Search tags (separate with commas)</span><textarea name="tags" maxlength="4096">${esc(metadata.tags)}</textarea></label><label class="field"><span class="flabel">Audience</span><select name="tier">${selectOption("public", metadata.tier)}${selectOption("staff", metadata.tier, "staff only")}${selectOption("gm", metadata.tier, "GM only")}</select></label><div class="actions"><button class="btn-primary" type="submit">Save</button></div></form>${renderAliasHistory(asset.aliases)}</div>
     ${renderStateControls(asset, options)}
