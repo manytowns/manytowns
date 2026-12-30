@@ -1898,7 +1898,7 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
         refused = refusal(error);
         continue;
       }
-      picked = next.picked;
+      if (!edit(next.plan)) return;
       part = 0;
       message = null;
       picked = next.picked;
