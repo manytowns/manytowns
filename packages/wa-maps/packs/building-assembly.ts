@@ -189,14 +189,14 @@ export function blockGroup(blocks: readonly BuildingRecord[]): BlockGroup {
 
   const seen = new Map<string, BlockCell[]>();
   const fill = (cell: BlockCell) => seen.set(key(cell.x, cell.y), [cell]);
-  const rowOf = (of: number) => blocks[of]!.y + blocks[of]!.depth - 1;
+  const rowOf = ({ of, kind }: Pick<BlockCell, "of" | "kind">) => anchorRow(blocks[of]!, kind);
   /** Put a piece that doesn't fill its tile over what is there. */
   const lay = (cell: BlockCell) => {
     const behind = seen.get(key(cell.x, cell.y)) ?? [];
     const others = behind.filter(
       (one) => (one.of !== cell.of || cell.raised) && (one.kind === "roof" || one.raised),
     );
-    const over = Math.max(rowOf(cell.of), ...others.map((one) => one.over ?? rowOf(one.of)));
+    const over = Math.max(rowOf(cell), ...others.map((one) => one.over ?? rowOf(one)));
     seen.set(key(cell.x, cell.y), [...behind, { ...cell, ...(others.length ? { over } : {}) }]);
   };
   const joinsOf = ({ x, y, height, roof }: Tile) =>
@@ -258,6 +258,13 @@ export function blockGroup(blocks: readonly BuildingRecord[]): BlockGroup {
   }
   return { cells: [...seen.values()].flat(), ground, open };
 }
+
+/** The row its wall or its roof is drawn at. Whoever walks on a roof is seen in front of all of it,
+ * and so in front of its back row. */
+export const anchorRow = (
+  { y, depth, terrace }: Pick<BuildingRecord, "y" | "depth" | "terrace">,
+  kind: BlockCell["kind"],
+): number => (kind === "roof" && terrace ? y : y + depth - 1);
 
 /** A stretch of a block's front without a step in what it stands on. */
 export interface BlockFront {

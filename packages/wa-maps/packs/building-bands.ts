@@ -19,7 +19,7 @@
  * the detail layer, never as standalone rows (the v5 verify-panel blocker).
  */
 
-import { MOST_CORNER, type BlockCorners } from "./bent-walls.ts";
+import { cornerColumns, MOST_CORNER, type BlockCorners } from "./bent-walls.ts";
 import { gameLabel, gameRoofs, gameTops, gameWalls, type GameWall } from "../src/game-props.ts";
 import { FRONT_PREFABS } from "./brick-fronts.ts";
 import {
@@ -732,6 +732,9 @@ export interface BuildingRecord {
   wallRows?: number;
   /** The corners of a block, when they aren't square. One where another part goes on stays square. */
   corners?: BlockCorners;
+  /** People can walk on the roof of this block. `ladder` is the column of its front that a ladder
+   * goes up at. Without one, a door has to lead there (packs/roof-walks.ts). */
+  terrace?: { ladder?: number };
   /** Optional ground-floor storefront family id. */
   storefront?: string;
   /**
@@ -888,6 +891,13 @@ function validateBlock(record: BuildingRecord): string | null {
       return "the corners of a block take at most half of each side";
     }
   }
+  const ladder = record.terrace?.ladder;
+  if (ladder !== undefined) {
+    const aside = record.corners ? cornerColumns(record.corners) : 0;
+    if (!Number.isInteger(ladder) || ladder < aside || ladder >= record.width - aside) {
+      return "a ladder goes up the straight part of the front";
+    }
+  }
   if (floors.length > 1) return "a block has one kind of wall";
   if (record.storefront) return "a block has no storefront";
   if (record.door?.sign) return "signs hang on brick buildings only";
@@ -935,6 +945,7 @@ export function validateBuildingRecord(
   if (record.corners && record.kind !== "block") {
     return "only a flat block has corners that are cut off or round";
   }
+  if (record.terrace && record.kind !== "block") return "people walk on flat blocks only";
   if (record.wallRows !== undefined && record.kind !== "block") {
     return "only a block has walls of any height";
   }

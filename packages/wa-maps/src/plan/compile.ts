@@ -25,9 +25,13 @@ import {
   PALISADE_SIDE_UNDER,
 } from "../../packs/lpc-palisade.ts";
 import { PACK_CITY_STREETS } from "../../packs/city-streets.ts";
-import { PROP_PACKS, PROPS } from "../../packs/prop-prefabs.ts";
+import { buildingWalks, roofDoors } from "../../packs/building-footprint.ts";
+import { heightAt, joinWalks, type RoofWalks, type Spot } from "../../packs/roof-walks.ts";
+import { facadePrefab, PROP_PACKS, PROPS } from "../../packs/prop-prefabs.ts";
 import { groundPictureLayer } from "../builder/core.ts";
+import { footprintOf } from "../builder/stamps/prefabs.ts";
 import { RoomBuilder } from "../builder.ts";
+import { ROOFS_PROPERTY, writeRoofs } from "../roofs.ts";
 import { gameGrounds } from "../game-props.ts";
 import { applyBuildingRecords } from "../builder/apply-building-record.ts";
 import { COLLIDER_TILE, MARKER_TILE, SYNTHETIC_PACK } from "../synthetic-pack.ts";
@@ -113,12 +117,28 @@ export function compileMapPlan(
   }
   for (const { x, y, w, h } of plan.closed ?? []) room.sealRect(x, y, w, h);
   const inWays = doorsInWays(plan);
+  const walks = joinWalks(plan.buildings.map(buildingWalks));
+  const onRoofs: Spot[] = [];
   for (const piece of plan.pieces) {
+    const height = isHung(piece) ? 0 : pieceHeight(walks, piece);
+    if (height) {
+      onRoofs.push(...standOnRoof(room, piece, height));
+      continue;
+    }
     standPiece(
       room,
       inWays.some(({ door }) => door === piece) ? { ...piece, standing: false } : piece,
     );
   }
+  if (walks.roofs.length)
+    room.setMapProperty(
+      ROOFS_PROPERTY,
+      writeRoofs(
+        walks,
+        onRoofs,
+        plan.buildings.flatMap((building) => roofDoors(building, facadePrefab)),
+      ),
+    );
   for (const { x, y, shut } of inWays) if (shut) room.collide(x, y);
   room.enableLight("sun", { anybodySwitches: hasHiddenWay(plan) });
   room.enableStage();
@@ -397,6 +417,29 @@ function buildPorch(room: RoomBuilder, gate: NonNullable<WallPlan["sideGates"]>[
   }
   // The logs' top row has clear pixels between the tips: carry the side into it.
   if (out > 0) room.stampPrefab(PALISADE_SIDE_UNDER, x, y - 2);
+}
+
+/** On a wall, whatever is seen behind it. */
+const isHung = ({ anchor, over, on }: PlanPiece): boolean => anchor !== undefined && !over && !on;
+
+function pieceHeight(walks: RoofWalks, piece: PlanPiece): number {
+  // What stands on a table is drawn over the table's top, and that can be over the roof's edge.
+  const y = piece.on ? piece.anchor! : piece.y;
+  const { w } = artOf(piece) ?? { w: 1 };
+  return Math.max(...Array.from({ length: w }, (_, i) => heightAt(walks, piece.x + i, y)));
+}
+
+/** Stand a piece on a roof people walk on. Gives the tiles it keeps them off. */
+function standOnRoof(room: RoomBuilder, piece: PlanPiece, height: number): Spot[] {
+  const art = artOf(piece);
+  if (!art) throw new Error(`unknown piece ${JSON.stringify(piece.prefab)}`);
+  if (piece.on) {
+    room.stampOnRoof(art, piece.x, piece.y, height + piece.anchor! - piece.y, true);
+    return [];
+  }
+  room.stampOnRoof(art, piece.x, piece.y, height);
+  const isFlat = art.class === "ground-decal" || /^ROOF_(?:HOLE|PATCH)/u.test(piece.prefab);
+  return piece.walk || isFlat ? [] : footprintOf(art, piece.x, piece.y);
 }
 
 function standPiece(room: RoomBuilder, piece: PlanPiece): void {

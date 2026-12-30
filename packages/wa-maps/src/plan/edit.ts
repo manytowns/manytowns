@@ -3,10 +3,12 @@
  * a new one back, so undo is keeping the old one, and none of it needs a
  * screen (test/map-plan-edit.test.ts).
  */
+import { NO_ROOFS, type WrittenRoofs } from "../roofs.ts";
 import { areaTitle, isHeardOnly, spotRow } from "./zones.ts";
 import { assembly } from "../../packs/building-assembly.ts";
 import {
   buildingDoorways,
+  doorRise,
   buildingShape,
   openParts,
   partShapes,
@@ -839,10 +841,13 @@ export function doorsOfBuilding(plan: MapPlan, house: House): { door: PlanRect; 
     const door = frontDoor(house);
     return door ? [withWay(door)] : [];
   }
-  return openParts(house, (door) => PIECES[door]).flatMap((part) => {
+  const parts = openParts(house, (door) => PIECES[door]);
+  const blocks = parts.filter(({ kind }) => kind === "block");
+  return parts.flatMap((part) => {
     const name = part.door?.prefab ?? "";
     const art = { w: PIECES[name]?.w ?? 1, centres: name in CENTRED_DOORS };
-    return buildingDoorways(part, art).map((tiles) => withWay({ ...tiles, h: 1 }));
+    const up = part.kind === "block" ? (doorRise(blocks, blocks.indexOf(part), art.w) ?? 0) : 0;
+    return buildingDoorways(part, art).map(({ x, y, w }) => withWay({ x, y: y - up, w, h: 1 }));
   });
 }
 
@@ -1132,20 +1137,47 @@ export interface Concern {
 /**
  * What a player would trip over outdoors: nowhere to arrive, a way out nobody
  * can walk to. `shut` says which tiles the built map keeps walkers off, row by
- * row. Rooms, and how they join up, are in edit-room.ts.
+ * row, and `up` the roofs people walk on. Rooms, and how they join up, are in edit-room.ts.
  */
-export function planConcerns(plan: MapPlan, shut: (x: number, y: number) => boolean): Concern[] {
+export function planConcerns(
+  plan: MapPlan,
+  shut: (x: number, y: number) => boolean,
+  up?: WrittenRoofs,
+): Concern[] {
   const concerns: Concern[] = [];
   if (!plan.name.trim()) concerns.push({ text: "The map has no name.", fix: "name" });
   if (!plan.spawn.length)
     concerns.push({ text: "There is nowhere for players to arrive.", fix: "arrival" });
+  const isShut = shutToStand(shut, up);
   for (const spot of plan.spawn) {
-    if (shut(spot.x, spot.y))
+    if (isShut(spot.x, spot.y))
       concerns.push({ text: "Players would arrive inside something.", at: spot });
   }
   if (!plan.areas.some((area) => area.exit))
     concerns.push({ text: "There is no way out yet.", fix: "way-out" });
-  return [...concerns, ...walkConcerns(plan, plan.spawn, shut)];
+  return [...concerns, ...walkConcerns(plan, plan.spawn, shut, up)];
+}
+
+/** The tiles of each roof people walk on, by how high it is. */
+const floorsOf = ({ roofs }: WrittenRoofs) => {
+  const tiles = (runs: WrittenRoofs["roofs"][number]["floor"]) =>
+    new Set(runs.flatMap(([x, y, w]) => Array.from({ length: w }, (_, i) => `${x + i},${y}`)));
+  return new Map(
+    roofs.map(({ height, floor, solid }) => [height, { floor: tiles(floor), solid: tiles(solid) }]),
+  );
+};
+
+/** Which tiles nobody can stand on, also counting the roofs: whoever is put down where one is seen
+ * stands on that. */
+export function shutToStand(
+  shut: (x: number, y: number) => boolean,
+  up: WrittenRoofs = NO_ROOFS,
+): (x: number, y: number) => boolean {
+  const roofs = [...floorsOf(up)].sort(([a], [b]) => b - a).map(([, roof]) => roof);
+  return (x, y) => {
+    const here = roofs.find(({ floor }) => floor.has(`${x},${y}`));
+    return here ? here.solid.has(`${x},${y}`) : shut(x, y);
+  };
 }
 
 /** Ways out that lead nowhere yet, and spots nobody can walk to from `starts`. */
@@ -1153,34 +1185,70 @@ export function walkConcerns(
   place: { width: number; height: number; areas: readonly PlanArea[] },
   starts: readonly PlanPoint[],
   shut: (x: number, y: number) => boolean,
+  up: WrittenRoofs = NO_ROOFS,
 ): Concern[] {
   const { width, height, areas } = place;
-  const reached = new Set<number>();
-  const queue: PlanPoint[] = [];
-  const step = (x: number, y: number) => {
-    const key = y * width + x;
-    if (x < 0 || y < 0 || x >= width || y >= height) return;
-    if (reached.has(key) || shut(x, y)) return;
-    reached.add(key);
-    queue.push({ x, y });
+  const floors = floorsOf(up);
+  const levels = [0, ...floors.keys()];
+  const levelAt = ({ x, y }: PlanPoint) =>
+    Math.max(0, ...levels.filter((level) => floors.get(level)?.floor.has(`${x},${y}`)));
+  const isShut = (x: number, y: number, level: number) => {
+    const roof = floors.get(level);
+    return roof ? !roof.floor.has(`${x},${y}`) || roof.solid.has(`${x},${y}`) : shut(x, y);
   };
-  for (const { x, y } of starts) step(x, y);
-  while (queue.length) {
-    const { x, y } = queue.pop()!;
-    step(x + 1, y);
-    step(x - 1, y);
-    step(x, y + 1);
-    step(x, y - 1);
+  const reached = new Set<number>();
+  const keyOf = (x: number, y: number, level: number) => (level * height + y) * width + x;
+  const queue: (PlanPoint & { level: number })[] = [];
+  const step = (x: number, y: number, level: number) => {
+    const key = keyOf(x, y, level);
+    if (x < 0 || y < 0 || x >= width || y >= height) return;
+    if (reached.has(key) || isShut(x, y, level)) return;
+    reached.add(key);
+    queue.push({ x, y, level });
+  };
+  for (const spot of starts) step(spot.x, spot.y, levelAt(spot));
+  const isEmpty = !reached.size;
+  // Whoever comes out of a door up there is on that roof.
+  for (const area of areas.filter(({ arrive }) => arrive)) {
+    for (const spot of rectTiles(area)) if (levelAt(spot)) step(spot.x, spot.y, levelAt(spot));
   }
+  while (queue.length) {
+    const { x, y, level } = queue.pop()!;
+    step(x + 1, y, level);
+    step(x - 1, y, level);
+    step(x, y + 1, level);
+    step(x, y - 1, level);
+    for (const { x: at, foot, low, top, height: high } of up.ladders) {
+      if (at !== x) continue;
+      if (y === foot && level === low) step(x, top, high);
+      if (y === top && level === high) step(x, foot, low);
+    }
+  }
+  /** Nobody stands in a door that is up on a wall. They stand before it. */
+  const isReached = ({ x, y }: PlanPoint) => {
+    const door = up.doors.find((one) => one.y === y && x >= one.x && x < one.x + one.w);
+    return reached.has(door ? keyOf(x, y + 1, door.height) : keyOf(x, y, levelAt({ x, y })));
+  };
   const concerns: Concern[] = [];
+  for (const [level, { floor, solid }] of isEmpty ? [] : floors) {
+    const cells = [...floor]
+      .filter((cell) => !solid.has(cell))
+      .map((cell) => cell.split(",").map(Number) as [number, number]);
+    if (!cells.length || cells.some(([x, y]) => reached.has(keyOf(x, y, level)))) continue;
+    const [x, y] = cells[Math.floor(cells.length / 2)]!;
+    concerns.push({
+      text: "Nobody can get up to this roof. Give it a ladder or a door.",
+      at: { x, y },
+    });
+  }
   for (const area of areas) {
     const at = { x: area.x, y: area.y };
     if (area.exit && !area.exit.url.trim()) {
       concerns.push({ text: `"${area.name}" does not lead anywhere yet.`, at });
     }
     // A sound can come from inside a forge.
-    if (!reached.size || isHeardOnly(area)) continue;
-    const walkable = rectTiles(area).some((t) => reached.has(t.y * width + t.x));
+    if (isEmpty || isHeardOnly(area)) continue;
+    const walkable = rectTiles(area).some(isReached);
     if (!walkable) concerns.push({ text: `Nobody can walk to "${areaTitle(area)}".`, at });
   }
   return [...concerns, ...doorwayConcerns(areas, shut)];
