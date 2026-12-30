@@ -5,7 +5,7 @@
 import type { Express } from "express";
 import express from "express";
 import { type Reached, reached } from "../world/reach.ts";
-import type { Point } from "../world/room.ts";
+import type { Point, TiledMap } from "../world/room.ts";
 import type { SoundMap } from "../shared/sound-paths.ts";
 import type { Settings } from "./settings";
 import { isSame } from "./staff-line.ts";
@@ -19,6 +19,7 @@ export interface Hand {
 }
 interface Inside {
   walls: SoundMap;
+  map?: TiledMap;
   /** Places are a figure's middle. */
   people: { uuid: string; at: Point }[];
 }
@@ -39,7 +40,7 @@ export function readHand(body: any): Hand | null {
 export function reachOf({ who, at }: Hand, inside: Inside | undefined): Reached {
   const all = (inside?.people ?? [])
     .filter(({ uuid }) => who.includes(uuid))
-    .map((one) => reached(inside!.walls, one.at, at));
+    .map((one) => reached(inside!.walls, one.at, at, inside!.map));
   return (["ok", "wall"] as const).find((one) => all.includes(one)) ?? "far";
 }
 

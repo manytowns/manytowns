@@ -472,6 +472,12 @@ part stands on what should come down, or right before it, it holds. In a map fil
 last row of the block at the back always does. `row` of a hole counts from the back, and holes are 2 by 1, 2 by 2, 3 by 2 or
 4 by 3 tiles.
 
+**Roofs people walk on.** "People can walk on the roof" makes a terrace, a rooftop bar or a lookout of a flat block's roof.
+"A ladder goes up to it" puts a ladder on the front, and a door of a floor on top leads out onto the roof below. The edge
+keeps people from falling. Whatever you place where the roof is drawn stands on the roof, also chairs to sit on, ways out
+and arrivals. "to look at" says when nobody can get up. In a map file it is `"terrace": {}`, or
+`"terrace": { "ladder": 4 }` for one 4 tiles from the left end.
+
 **Roofs for buildings** are cut from a picture of a house whose ridge runs along the front:
 
 ```json

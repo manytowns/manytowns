@@ -205,6 +205,7 @@ packages/wa-maps/packs/*
 !packages/wa-maps/packs/prop-prefabs.ts
 !packages/wa-maps/packs/prop-prefabs.generated.ts
 !packages/wa-maps/packs/prop-prefabs.promoted.generated.ts
+!packages/wa-maps/packs/roof-walks.ts
 !packages/wa-maps/packs/ruined-shops.ts
 !packages/wa-maps/packs/shipped.ts
 !packages/wa-maps/packs/sloped-roofs.generated.ts

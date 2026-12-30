@@ -510,6 +510,11 @@ function damage(value: unknown, bad: string): Damage {
   };
 }
 
+function terrace(value: unknown, bad: string): BuildingRecord["terrace"] {
+  const { ladder } = object(value, bad);
+  return ladder === undefined ? {} : { ladder: whole(ladder, 0, MAP_SIZE.max, bad) };
+}
+
 function building(from: Json, width: number, height: number): BuildingRecord {
   const bad = "A building could not be read.";
   const kind = from["kind"];
@@ -537,6 +542,7 @@ function building(from: Json, width: number, height: number): BuildingRecord {
     ...(from["ledges"] === true ? { ledges: true } : {}),
     ...(from["corners"] === undefined ? {} : { corners: corners(from["corners"], bad) }),
     ...(from["damage"] === undefined ? {} : { damage: damage(from["damage"], bad) }),
+    ...(from["terrace"] === undefined ? {} : { terrace: terrace(from["terrace"], bad) }),
     ...optional("storefront"),
     ...(door
       ? {

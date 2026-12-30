@@ -20,7 +20,7 @@
  */
 
 import { blockFloors, floorsFault } from "./block-floors.ts";
-import { MOST_CORNER, type BlockCorners } from "./bent-walls.ts";
+import { cornerColumns, MOST_CORNER, type BlockCorners } from "./bent-walls.ts";
 import { isSlope } from "./sloped-roofs.ts";
 import { damageFault, type Damage } from "./broken-walls.ts";
 import { gameLabel, gameRoofs, gameTops, gameWalls, type GameWall } from "../src/game-props.ts";
@@ -743,6 +743,9 @@ export interface BuildingRecord {
   corners?: BlockCorners;
   /** What has come down of a block, holes in its roof, and cracks. */
   damage?: Damage;
+  /** People can walk on the roof of this block. `ladder` is the column of its front that a ladder
+   * goes up at. Without one, a door has to lead there (packs/roof-walks.ts). */
+  terrace?: { ladder?: number };
   /** Optional ground-floor storefront family id. */
   storefront?: string;
   /**
@@ -892,6 +895,7 @@ function validateBlock(record: BuildingRecord): string | null {
   if (!blockRoofFamilies(record.roofRecipe).some((f) => f.id === roofFamily)) {
     return `unknown ${record.roofRecipe ? "sloped" : "flat"} roof "${roofFamily}"`;
   }
+  if (record.roofRecipe && record.terrace) return "people walk on flat roofs only";
   if (record.roofRecipe && record.corners) return "a block with a sloped roof has square corners";
   if (record.corners) {
     const { shape, size } = record.corners;
@@ -901,6 +905,13 @@ function validateBlock(record: BuildingRecord): string | null {
     }
     if (2 * size > Math.min(record.width, depth)) {
       return "the corners of a block take at most half of each side";
+    }
+  }
+  const ladder = record.terrace?.ladder;
+  if (ladder !== undefined) {
+    const aside = record.corners ? cornerColumns(record.corners) : 0;
+    if (!Number.isInteger(ladder) || ladder < aside || ladder >= record.width - aside) {
+      return "a ladder goes up the straight part of the front";
     }
   }
   const fault = floorsFault(record, rows);
@@ -954,6 +965,7 @@ export function validateBuildingRecord(
     return "only a flat block has corners that are cut off or round";
   }
   if (record.damage && record.kind !== "block") return "only a flat block can be damaged";
+  if (record.terrace && record.kind !== "block") return "people walk on flat blocks only";
   if (record.kind !== "block" && (record.ledges || record.floors.some(({ rows }) => rows))) {
     return "only a flat block has walls that change at any height";
   }

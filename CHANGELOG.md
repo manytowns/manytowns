@@ -156,6 +156,15 @@ What changed for people who play or run a game, newest first.
   down, with rubble and dark rooms behind it, and holes in its roof and cracks in its walls. It works with every brick, on
   floors on top, and with your own walls once you run `dropped-art` again. That also gives round and angled corners of your
   own walls the same color as the rest.
+- **Roofs people can walk on.** Tick "People can walk on the roof" at a flat block in the map maker, and it is a terrace, a
+  rooftop bar or a lookout. A ladder goes up its front, or a door of a floor on top leads out onto it. The edge keeps
+  people from falling. Chairs, props, ways out and arrivals can be up there. Whoever is on a roof and whoever is behind the
+  building aren't in each other's way.
+- People go up and down a ladder by walking against it, with SPACE, by touch, or by pressing the roof they want to be on.
+  Voices carry between a roof and the street. Nobody climbs in a wheelchair or while they drag somebody, so give a
+  roof that matters a door as well.
+- `figures.in` tells your game with `z` who is on a roof. Without such roofs nothing changes, and maps don't have to be
+  built again.
 - **Your own doors and windows for buildings.** Say in `dropped-art/look.html` that a thing is a door or a window, or write
   `hangs` in the file beside its sheet, and every building can have it. The map maker shows your own walls, roofs, doors
   and windows as pictures. A game or a setting can list windows as well as doors in `props/pieces.json`.

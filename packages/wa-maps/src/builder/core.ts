@@ -74,6 +74,9 @@ const BELOW_ORDER = [
   "deco",
 ];
 const ABOVE_ORDER = [
+  // What stands on a roof people walk on, and what stands on that.
+  "above-standing",
+  "above-standing-on",
   "above-props",
   "above-props-detail",
   "above-props-chimneys",

@@ -14,6 +14,7 @@ import game, {
   busy,
   castAgain,
   everybodyIn,
+  mapOf,
   fallen,
   figures,
   forgetRooms,
@@ -56,6 +57,7 @@ import { addTheme } from "../server/theme";
 import { townWeather } from "../server/weather";
 import { TOWN_CLOCK_VARIABLE } from "../shared/room-light";
 import { TOWN_WEATHER_VARIABLE } from "../shared/weather";
+import { standingAt } from "../world/roofs";
 import { fromMiddle } from "../world/room";
 
 const settings = readSettings();
@@ -150,8 +152,9 @@ forgetWhenAsked(app, settings, (isGone) => {
   for (const id of forgetRooms(isGone)) closeRoom(id);
 });
 answerReach(app, settings, (address) => {
-  const walls = wallsNow(idOf(address));
-  return walls && { walls, people: everybodyIn(idOf(address)) };
+  const id = idOf(address);
+  const walls = wallsNow(id);
+  return walls && { walls, map: mapOf(id), people: everybodyIn(id) };
 });
 answerFigures(app, settings, idOf, figures);
 const cookies = sealedCookies(settings.sessionSecret, settings.playUrl.startsWith("https:"));
@@ -232,7 +235,7 @@ app.post("/enter", express.json({ limit: "10kb" }), async (request, reply) => {
       address: settings.playUrl + asked.pathname,
       propsVersion: room.propsVersion,
       at: answer.arriveAt
-        ? fromMiddle(answer.arriveAt)
+        ? standingAt(room.map, fromMiddle(answer.arriveAt))
         : rooms.arrive(room, decodeURIComponent(asked.hash.slice(1))),
     },
     request.body?.ticket,

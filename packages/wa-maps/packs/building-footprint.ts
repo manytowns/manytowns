@@ -8,6 +8,15 @@
 import { assembly, blockGroup } from "./building-assembly.ts";
 import { cornerColumns } from "./bent-walls.ts";
 import { standsAt } from "./broken-walls.ts";
+import {
+  joinWalks,
+  ladderRows,
+  roofFloors,
+  roofLadder,
+  type RoofDoor,
+  standingBefore,
+  type RoofWalks,
+} from "./roof-walks.ts";
 import { buildingIronwork, type Ironwork } from "./balconies.ts";
 import {
   MANSARD_SCAFFOLD,
@@ -311,7 +320,8 @@ export function assemblyFault(record: BuildingRecord): string | null {
   return null;
 }
 
-/** The parts of a building, each without its door if a nearer part or its own roof hides it.
+/** The parts of a building, each without its door if a nearer part or its own roof hides it, or if
+ * it is up on a wall with no roof to walk on before it.
  * `sizeOf` knows how large the pictures of doors are. */
 export function openParts(
   record: BuildingRecord,
@@ -325,16 +335,77 @@ export function openParts(
       const { door, ...shut } = one;
       if (!door) return one;
       const { w, h } = sizeOf(door.prefab) ?? { w: 1, h: 2 };
+      const rise = doorRise(member.records, i, w);
+      if (rise === undefined) return shut;
       const { x, y: row } = buildingDoorways(one, { w })[0]!;
-      const tiles = block(x, row - h + 1, w, h);
+      const tiles = block(x, row - rise - h + 1, w, h);
       const { drawn } = nearer(row);
-      const wall = one.kind === "block" && new Set(member.pieces[i]!.below.map(cellKey));
+      const { below, above } = member.pieces[i]!;
+      const wall = one.kind === "block" && new Set((rise ? above : below).map(cellKey));
       const isSeen = tiles.every(
         (tile) => !drawn.has(cellKey(tile)) && (!wall || wall.has(cellKey(tile))),
       );
       return isSeen ? one : shut;
     });
   });
+}
+
+/** How many rows up a part's door is. Zero is the street, and undefined says that nobody can stand
+ * before it. `records` are drawn together. */
+export function doorRise(
+  records: readonly BuildingRecord[],
+  at: number,
+  w: number,
+): number | undefined {
+  const { kind, door } = records[at]!;
+  return kind === "block" && door ? standingBefore(records, at, { col: door.col, w }) : 0;
+}
+
+/** The doors that open onto a roof: their tiles, and how high whoever goes through them stands. */
+export function roofDoors(
+  record: BuildingRecord,
+  sizeOf: (door: string) => { w: number; h: number } | undefined,
+): RoofDoor[] {
+  const blocks = openParts(record, sizeOf).filter(({ kind }) => kind === "block");
+  return blocks.flatMap((block, i) => {
+    if (!block.door) return [];
+    const { w } = sizeOf(block.door.prefab) ?? { w: 1 };
+    const height = doorRise(blocks, i, w);
+    if (!height) return [];
+    return buildingDoorways(block, { w }).map(({ x, y }) => ({ x, y: y - height, w, height }));
+  });
+}
+
+/** Where people walk on a building's roofs, and the ladders up. */
+export function buildingWalks(record: BuildingRecord): RoofWalks {
+  const members = buildingMembers(record);
+  const member = members.find(({ records }) => records.some(({ terrace }) => terrace));
+  if (!member) return { roofs: [], ladders: [] };
+  const { records } = member;
+  const others = members.filter((other) => other !== member).flatMap(({ pieces }) => pieces);
+  const group = blockGroup(records);
+  const nearer = nearerParts(members, member);
+  return joinWalks(
+    roofFloors(records, group).map((floor, i) => {
+      const { y, depth } = records[i]!;
+      const front = y + depth - 1;
+      // A house that stands further back than the front of this roof stands in the way.
+      const taken = new Set(
+        others
+          .filter(({ row }) => row >= y && row < front)
+          .flatMap(({ below }) => below.map(cellKey)),
+      );
+      const cells = floor.filter((cell) => !taken.has(cellKey(cell)));
+      const ladder = roofLadder(records, i, group);
+      const { drawn } = nearer(front);
+      const isSeen =
+        ladder && ladderRows(ladder).every((row) => !drawn.has(cellKey({ x: ladder.x, y: row })));
+      return {
+        roofs: cells.length ? [{ height: blockWallRows(records[i]!), cells }] : [],
+        ladders: isSeen ? [ladder] : [],
+      };
+    }),
+  );
 }
 
 /** What is seen of each part, and the row it is anchored on: things hang on that. */

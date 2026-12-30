@@ -47,6 +47,7 @@ import {
   withFloorOnTop,
   withPartBeside,
 } from "../packs/building-assembly.ts";
+import { standsAt } from "../packs/broken-walls.ts";
 import { SLOPES } from "../packs/sloped-roofs.ts";
 import {
   assemblyFault,
@@ -147,6 +148,7 @@ import {
   pickAt,
   pieceBox,
   planConcerns,
+  shutToStand,
   plantTrees,
   raiseFence,
   raiseWall,
@@ -903,7 +905,7 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
 
   function shutIn(place: string): Shut {
     const room = plan.rooms.find(({ key }) => key === place);
-    return room ? check(room).shut : outdoorsShut;
+    return room ? check(room).shut : shutToStand(outdoorsShut, view.roofs);
   }
 
   let outdoors: Concern[] = [];
@@ -912,7 +914,7 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
     // Nothing done in a room changes what can be walked to outdoors.
     if (!inside) {
       outdoorsShut = view.shut;
-      outdoors = planConcerns(plan, outdoorsShut);
+      outdoors = planConcerns(plan, outdoorsShut, view.roofs);
     }
     concerns = [
       ...outdoors,
@@ -4412,7 +4414,7 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
             h(
               "p",
               { className: "ms-hint" },
-              "One part hides the door of another, so it is left out.",
+              "A door is left out. Another part hides it, or the roof before it isn't one people can walk on.",
             ),
           ]
         : []),
@@ -4677,10 +4679,62 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
       const made: BuildingRecord = most
         ? { ...next, corners: { ...corners, size: Math.min(corners.size, most) } }
         : next;
-      if (!made.door) return was.damage ? madeSafe(made, was) : made;
       const { min, max } = doorRange(made);
-      if (made.kind === "block" && was.damage) return madeSafe(made, was);
-      return { ...made, door: { ...made.door, col: Math.min(max, Math.max(min, made.door.col)) } };
+      const safe =
+        made.kind === "block" && was.damage
+          ? madeSafe(made, was)
+          : made.door
+            ? { ...made, door: { ...made.door, col: Math.min(max, Math.max(min, made.door.col)) } }
+            : made;
+      if (safe.terrace?.ladder === undefined) return safe;
+      return { ...safe, terrace: { ladder: ladderPlace(safe, safe.terrace.ladder) } };
+    };
+    const ladderRange = ({ width: w, corners }: BuildingRecord) => {
+      const aside = corners ? cornerColumns(corners) : 0;
+      return { min: aside, max: w - aside - 1 };
+    };
+    /** The nearest place to this one that isn't over the door, and where the front still stands. */
+    const ladderPlace = (next: BuildingRecord, near: number) => {
+      const { min, max } = ladderRange(next);
+      const { door } = next;
+      const isFree = (col: number) =>
+        (!door || col < door.col || col >= door.col + (PIECES[door.prefab]?.w ?? 1)) &&
+        standsAt(next, col, 1, blockWallRows(next));
+      const free = Array.from({ length: max - min + 1 }, (_, i) => min + i).filter(isFree);
+      const far = (col: number) => Math.abs(col - near);
+      return free.sort((a, b) => far(a) - far(b))[0] ?? min;
+    };
+    /** Walking on a flat roof, and the ladder up. */
+    const roofFields = () => {
+      const { terrace, ...plain } = record;
+      const last = ladderRange(record).max;
+      const withLadder = (col: number) =>
+        change({ ...record, terrace: { ladder: ladderPlace(record, col) } });
+      const isUp = terrace !== undefined;
+      return [
+        tick("People can walk on the roof", isUp, (on) => (on ? withLadder(last) : change(plain))),
+        ...(isUp
+          ? [
+              tick("A ladder goes up to it", terrace.ladder !== undefined, (on) =>
+                on ? withLadder(last) : change({ ...record, terrace: {} }),
+              ),
+              ...(terrace.ladder === undefined
+                ? [
+                    hint(
+                      "Give a floor on top of it a door, and people can step out onto this roof.",
+                    ),
+                  ]
+                : [
+                    slider(
+                      "Ladder position",
+                      { ...ladderRange(record), value: terrace.ladder },
+                      withLadder,
+                      (value) => `${value} from the left`,
+                    ),
+                  ]),
+            ]
+          : []),
+      ];
     };
     const madeSafe = (next: BuildingRecord, was: BuildingRecord) => {
       const hung = next.door && PIECES[next.door.prefab];
@@ -4869,15 +4923,21 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
                 record.roofRecipe ?? "",
                 (roofRecipe) => {
                   // A sloped roof is covered with other things than a flat one, and has no corners
-                  // that are cut off or round, no fallen parts and no holes.
-                  const { roofRecipe: was, corners, ...rest } = record;
+                  // that are cut off or round, no fallen parts and no
+                  // holes, and nobody walks on it.
+                  const { roofRecipe: was, corners, terrace, ...rest } = record;
                   const roofFamily =
                     Boolean(was) === Boolean(roofRecipe)
                       ? record.roofFamily
                       : first("roof", blockRoofFamilies(roofRecipe));
                   const next = roofRecipe
                     ? { ...rest, roofRecipe, roofFamily }
-                    : { ...rest, roofFamily, ...(corners ? { corners } : {}) };
+                    : {
+                        ...rest,
+                        roofFamily,
+                        ...(corners ? { corners } : {}),
+                        ...(terrace ? { terrace } : {}),
+                      };
                   change(fitted(next));
                 },
               ),
@@ -4906,6 +4966,7 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
             ),
           ]
         : []),
+      ...(record.kind === "block" && !record.roofRecipe ? roofFields() : []),
       ...record.floors.flatMap((floor, i) => {
         const build = (family: string) =>
           change({
@@ -5431,8 +5492,8 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
   /** In front of a building they moved or added, if there is room and a way on from there. */
   function besideTheirs({ start }: Trial): PlanPoint | undefined {
     const stood = new Set(start.buildings.map(({ x, y }) => `${x},${y}`));
-    const cutOff = (spot: PlanPoint) => walkConcerns(plan, [spot], outdoorsShut).length;
-    const usual = walkConcerns(plan, plan.spawn, outdoorsShut).length;
+    const cutOff = (spot: PlanPoint) => walkConcerns(plan, [spot], outdoorsShut, view.roofs).length;
+    const usual = walkConcerns(plan, plan.spawn, outdoorsShut, view.roofs).length;
     return plan.buildings
       .flatMap((building, index) => {
         const box = stood.has(`${building.x},${building.y}`)
@@ -5448,7 +5509,8 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
     if (busy) return;
     const beside = besideTheirs(trial);
     const going = beside ? { ...plan, spawn: [beside] } : plan;
-    const buried = going.spawn.find(({ x, y }) => outdoorsShut(x, y));
+    const isShut = shutToStand(outdoorsShut, view.roofs);
+    const buried = going.spawn.find(({ x, y }) => isShut(x, y));
     if (buried) {
       centreOn(buried);
       say("Something stands where you would arrive. Move it out of the way first.", true);

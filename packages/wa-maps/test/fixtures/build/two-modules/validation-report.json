@@ -1,11 +1,11 @@
 {
   "schemaVersion": "validation-report@1",
   "status": "pass",
-  "inputSnapshotHash": "4d1cbb92e17f6b615456bad4e2284541bfb2dee73dc0aae490466e23092c3710",
-  "contentHash": "de4e4201418bfd4b9d9537de7a43e01e31d1c8a0db56ba5c9298a0655f20e2f1",
-  "generatorVersion": "0.0.1+git.238a00385363",
+  "inputSnapshotHash": "be5cc8333bf5ba63832b59e02eb9af5f13ebdf947841b3f0b452f09e1b2ee6bd",
+  "contentHash": "c4e34978447079c2057b68abbd9fe63a9e812f9cfa3c18ecd1e77375c284fe03",
+  "generatorVersion": "0.0.1+git.d956d48559da",
   "workAdventureVersion": "1.32.5",
-  "summary": { "passed": 468, "failed": 0, "warnings": 0, "exemptedWarnings": 0 },
+  "summary": { "passed": 465, "failed": 0, "warnings": 0, "exemptedWarnings": 0 },
   "checks": [
     {
       "id": "validation.0001",
@@ -36,8 +36,8 @@
       "message": "Artifact length and SHA-256 were computed from exact bytes",
       "evidence": {
         "role": "metadata",
-        "sha256": "72fd99f055924cf255be3664ceaf37c10ef8f4645b40a406ea47149b622341cc",
-        "byteLength": 67781
+        "sha256": "1801b4af88dc79f2d46ee5446e54d6e5e3821da0a8d3e7c2135f5e10c7e40e91",
+        "byteLength": 67387
       },
       "exemptionId": null
     },
@@ -53,7 +53,7 @@
       "message": "Artifact length and SHA-256 were computed from exact bytes",
       "evidence": {
         "role": "input-snapshot",
-        "sha256": "af6250683e10ca66a9fc0f3c3d6b3bf241682417b9fbb149e29c0fbadb6714a4",
+        "sha256": "078ef2e02d2efafd22eaa1cf97af3a0a9742c52aab47da428893a7305c83c754",
         "byteLength": 15035
       },
       "exemptionId": null
@@ -1392,8 +1392,8 @@
       "message": "Artifact length and SHA-256 were computed from exact bytes",
       "evidence": {
         "role": "input-snapshot",
-        "sha256": "afdd37b01dee64e2d60c3a49aa87520affac3f7ef31b608452714a3b16f107c4",
-        "byteLength": 132984
+        "sha256": "a1e3cf05aa00716b4cf570ae880e9956fa32995e5dc79db5d4cdc4be000091bc",
+        "byteLength": 132389
       },
       "exemptionId": null
     },
@@ -1741,28 +1741,6 @@
         "roomId": null,
         "x": null,
         "y": null,
-        "path": "lobby/tilesets/city-damage.png"
-      },
-      "message": "Artifact length and SHA-256 were computed from exact bytes",
-      "evidence": {
-        "role": "tileset",
-        "sha256": "90ec59f5592290ec52b5238a04bb7984a1a7d6ee20501116ba6c3e2d44afc938",
-        "byteLength": 32445
-      },
-      "exemptionId": null
-    },
-    {
-      "id": "validation.0083",
-      "checkId": "artifact.digest",
-      "stage": "artifact",
-      "severity": "error",
-      "status": "pass",
-      "scopeId": "fixture.two-modules",
-      "entityId": null,
-      "location": {
-        "roomId": null,
-        "x": null,
-        "y": null,
         "path": "lobby/tilesets/city-fronts.png"
       },
       "message": "Artifact length and SHA-256 were computed from exact bytes",
@@ -1774,7 +1752,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0084",
+      "id": "validation.0083",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -1796,7 +1774,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0085",
+      "id": "validation.0084",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -1813,7 +1791,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0086",
+      "id": "validation.0085",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -1835,7 +1813,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0087",
+      "id": "validation.0086",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -1857,7 +1835,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0088",
+      "id": "validation.0087",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -1879,7 +1857,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0089",
+      "id": "validation.0088",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -1901,7 +1879,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0090",
+      "id": "validation.0089",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -1923,7 +1901,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0091",
+      "id": "validation.0090",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -1945,7 +1923,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0092",
+      "id": "validation.0091",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -1967,7 +1945,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0093",
+      "id": "validation.0092",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -1989,7 +1967,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0094",
+      "id": "validation.0093",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -2011,7 +1989,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0095",
+      "id": "validation.0094",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -2033,7 +2011,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0096",
+      "id": "validation.0095",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -2055,7 +2033,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0097",
+      "id": "validation.0096",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -2077,7 +2055,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0098",
+      "id": "validation.0097",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -2099,7 +2077,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0099",
+      "id": "validation.0098",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -2121,7 +2099,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0100",
+      "id": "validation.0099",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -2143,7 +2121,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0101",
+      "id": "validation.0100",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -2165,7 +2143,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0102",
+      "id": "validation.0101",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -2187,7 +2165,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0103",
+      "id": "validation.0102",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -2209,7 +2187,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0104",
+      "id": "validation.0103",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -2226,7 +2204,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0105",
+      "id": "validation.0104",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -2248,7 +2226,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0106",
+      "id": "validation.0105",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -2270,7 +2248,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0107",
+      "id": "validation.0106",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -2287,7 +2265,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0108",
+      "id": "validation.0107",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -2309,7 +2287,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0109",
+      "id": "validation.0108",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -2326,7 +2304,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0110",
+      "id": "validation.0109",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -2343,7 +2321,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0111",
+      "id": "validation.0110",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -2360,7 +2338,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0112",
+      "id": "validation.0111",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -2382,7 +2360,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0113",
+      "id": "validation.0112",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -2404,7 +2382,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0114",
+      "id": "validation.0113",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -2426,7 +2404,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0115",
+      "id": "validation.0114",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -2448,7 +2426,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0116",
+      "id": "validation.0115",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -2470,7 +2448,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0117",
+      "id": "validation.0116",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -2492,7 +2470,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0118",
+      "id": "validation.0117",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -2514,7 +2492,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0119",
+      "id": "validation.0118",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -2536,7 +2514,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0120",
+      "id": "validation.0119",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -2558,7 +2536,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0121",
+      "id": "validation.0120",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -2580,7 +2558,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0122",
+      "id": "validation.0121",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -2602,7 +2580,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0123",
+      "id": "validation.0122",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -2624,7 +2602,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0124",
+      "id": "validation.0123",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -2646,7 +2624,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0125",
+      "id": "validation.0124",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -2668,7 +2646,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0126",
+      "id": "validation.0125",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -2690,7 +2668,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0127",
+      "id": "validation.0126",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -2712,7 +2690,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0128",
+      "id": "validation.0127",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -2734,7 +2712,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0129",
+      "id": "validation.0128",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -2756,7 +2734,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0130",
+      "id": "validation.0129",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -2778,7 +2756,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0131",
+      "id": "validation.0130",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -2800,7 +2778,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0132",
+      "id": "validation.0131",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -2822,7 +2800,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0133",
+      "id": "validation.0132",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -2844,7 +2822,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0134",
+      "id": "validation.0133",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -2866,7 +2844,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0135",
+      "id": "validation.0134",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -2888,7 +2866,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0136",
+      "id": "validation.0135",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -2910,7 +2888,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0137",
+      "id": "validation.0136",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -2927,7 +2905,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0138",
+      "id": "validation.0137",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -2949,7 +2927,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0139",
+      "id": "validation.0138",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -2971,7 +2949,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0140",
+      "id": "validation.0139",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -2993,7 +2971,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0141",
+      "id": "validation.0140",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -3015,7 +2993,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0142",
+      "id": "validation.0141",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -3037,7 +3015,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0143",
+      "id": "validation.0142",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -3059,7 +3037,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0144",
+      "id": "validation.0143",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -3081,7 +3059,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0145",
+      "id": "validation.0144",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -3103,7 +3081,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0146",
+      "id": "validation.0145",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -3125,7 +3103,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0147",
+      "id": "validation.0146",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -3147,7 +3125,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0148",
+      "id": "validation.0147",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -3169,7 +3147,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0149",
+      "id": "validation.0148",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -3191,7 +3169,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0150",
+      "id": "validation.0149",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -3213,7 +3191,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0151",
+      "id": "validation.0150",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -3235,7 +3213,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0152",
+      "id": "validation.0151",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -3257,7 +3235,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0153",
+      "id": "validation.0152",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -3279,7 +3257,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0154",
+      "id": "validation.0153",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -3301,7 +3279,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0155",
+      "id": "validation.0154",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -3323,7 +3301,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0156",
+      "id": "validation.0155",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -3345,7 +3323,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0157",
+      "id": "validation.0156",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -3367,7 +3345,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0158",
+      "id": "validation.0157",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -3389,7 +3367,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0159",
+      "id": "validation.0158",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -3411,7 +3389,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0160",
+      "id": "validation.0159",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -3433,7 +3411,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0161",
+      "id": "validation.0160",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -3455,7 +3433,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0162",
+      "id": "validation.0161",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -3477,7 +3455,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0163",
+      "id": "validation.0162",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -3499,7 +3477,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0164",
+      "id": "validation.0163",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -3521,7 +3499,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0165",
+      "id": "validation.0164",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -3543,7 +3521,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0166",
+      "id": "validation.0165",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -3565,7 +3543,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0167",
+      "id": "validation.0166",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -3587,7 +3565,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0168",
+      "id": "validation.0167",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -3609,7 +3587,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0169",
+      "id": "validation.0168",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -3631,7 +3609,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0170",
+      "id": "validation.0169",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -3653,7 +3631,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0171",
+      "id": "validation.0170",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -3675,7 +3653,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0172",
+      "id": "validation.0171",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -3697,7 +3675,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0173",
+      "id": "validation.0172",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -3719,7 +3697,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0174",
+      "id": "validation.0173",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -3741,7 +3719,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0175",
+      "id": "validation.0174",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -3763,7 +3741,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0176",
+      "id": "validation.0175",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -3785,7 +3763,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0177",
+      "id": "validation.0176",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -3807,7 +3785,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0178",
+      "id": "validation.0177",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -3829,7 +3807,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0179",
+      "id": "validation.0178",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -3851,7 +3829,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0180",
+      "id": "validation.0179",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -3873,7 +3851,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0181",
+      "id": "validation.0180",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -3895,7 +3873,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0182",
+      "id": "validation.0181",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -3917,7 +3895,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0183",
+      "id": "validation.0182",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -3939,7 +3917,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0184",
+      "id": "validation.0183",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -3961,7 +3939,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0185",
+      "id": "validation.0184",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -3983,7 +3961,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0186",
+      "id": "validation.0185",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -4005,7 +3983,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0187",
+      "id": "validation.0186",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -4027,7 +4005,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0188",
+      "id": "validation.0187",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -4049,7 +4027,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0189",
+      "id": "validation.0188",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -4071,7 +4049,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0190",
+      "id": "validation.0189",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -4093,7 +4071,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0191",
+      "id": "validation.0190",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -4115,7 +4093,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0192",
+      "id": "validation.0191",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -4132,7 +4110,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0193",
+      "id": "validation.0192",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -4154,7 +4132,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0194",
+      "id": "validation.0193",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -4176,7 +4154,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0195",
+      "id": "validation.0194",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -4198,7 +4176,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0196",
+      "id": "validation.0195",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -4220,7 +4198,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0197",
+      "id": "validation.0196",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -4242,7 +4220,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0198",
+      "id": "validation.0197",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -4264,7 +4242,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0199",
+      "id": "validation.0198",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -4286,7 +4264,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0200",
+      "id": "validation.0199",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -4308,7 +4286,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0201",
+      "id": "validation.0200",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -4330,7 +4308,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0202",
+      "id": "validation.0201",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -4352,7 +4330,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0203",
+      "id": "validation.0202",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -4374,29 +4352,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0204",
-      "checkId": "artifact.digest",
-      "stage": "artifact",
-      "severity": "error",
-      "status": "pass",
-      "scopeId": "fixture.two-modules",
-      "entityId": null,
-      "location": {
-        "roomId": null,
-        "x": null,
-        "y": null,
-        "path": "modules/tilesets/city-damage.png"
-      },
-      "message": "Artifact length and SHA-256 were computed from exact bytes",
-      "evidence": {
-        "role": "tileset",
-        "sha256": "90ec59f5592290ec52b5238a04bb7984a1a7d6ee20501116ba6c3e2d44afc938",
-        "byteLength": 32445
-      },
-      "exemptionId": null
-    },
-    {
-      "id": "validation.0205",
+      "id": "validation.0203",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -4418,7 +4374,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0206",
+      "id": "validation.0204",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -4440,7 +4396,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0207",
+      "id": "validation.0205",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -4462,7 +4418,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0208",
+      "id": "validation.0206",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -4484,7 +4440,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0209",
+      "id": "validation.0207",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -4506,7 +4462,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0210",
+      "id": "validation.0208",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -4528,7 +4484,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0211",
+      "id": "validation.0209",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -4550,7 +4506,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0212",
+      "id": "validation.0210",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -4572,7 +4528,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0213",
+      "id": "validation.0211",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -4594,7 +4550,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0214",
+      "id": "validation.0212",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -4616,7 +4572,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0215",
+      "id": "validation.0213",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -4638,7 +4594,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0216",
+      "id": "validation.0214",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -4660,7 +4616,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0217",
+      "id": "validation.0215",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -4682,7 +4638,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0218",
+      "id": "validation.0216",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -4704,7 +4660,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0219",
+      "id": "validation.0217",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -4726,7 +4682,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0220",
+      "id": "validation.0218",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -4748,7 +4704,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0221",
+      "id": "validation.0219",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -4770,7 +4726,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0222",
+      "id": "validation.0220",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -4792,7 +4748,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0223",
+      "id": "validation.0221",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -4814,7 +4770,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0224",
+      "id": "validation.0222",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -4836,7 +4792,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0225",
+      "id": "validation.0223",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -4858,7 +4814,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0226",
+      "id": "validation.0224",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -4880,7 +4836,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0227",
+      "id": "validation.0225",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -4902,7 +4858,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0228",
+      "id": "validation.0226",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -4924,7 +4880,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0229",
+      "id": "validation.0227",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -4946,7 +4902,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0230",
+      "id": "validation.0228",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -4968,7 +4924,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0231",
+      "id": "validation.0229",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -4990,7 +4946,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0232",
+      "id": "validation.0230",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -5012,7 +4968,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0233",
+      "id": "validation.0231",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -5034,7 +4990,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0234",
+      "id": "validation.0232",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -5056,7 +5012,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0235",
+      "id": "validation.0233",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -5078,7 +5034,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0236",
+      "id": "validation.0234",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -5100,7 +5056,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0237",
+      "id": "validation.0235",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -5122,7 +5078,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0238",
+      "id": "validation.0236",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -5144,7 +5100,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0239",
+      "id": "validation.0237",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -5166,7 +5122,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0240",
+      "id": "validation.0238",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -5188,7 +5144,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0241",
+      "id": "validation.0239",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -5210,7 +5166,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0242",
+      "id": "validation.0240",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -5232,7 +5188,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0243",
+      "id": "validation.0241",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -5254,7 +5210,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0244",
+      "id": "validation.0242",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -5276,7 +5232,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0245",
+      "id": "validation.0243",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -5298,7 +5254,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0246",
+      "id": "validation.0244",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -5320,7 +5276,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0247",
+      "id": "validation.0245",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -5342,7 +5298,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0248",
+      "id": "validation.0246",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -5364,7 +5320,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0249",
+      "id": "validation.0247",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -5386,7 +5342,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0250",
+      "id": "validation.0248",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -5408,7 +5364,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0251",
+      "id": "validation.0249",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -5430,7 +5386,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0252",
+      "id": "validation.0250",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -5452,7 +5408,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0253",
+      "id": "validation.0251",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -5474,7 +5430,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0254",
+      "id": "validation.0252",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -5496,7 +5452,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0255",
+      "id": "validation.0253",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -5518,7 +5474,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0256",
+      "id": "validation.0254",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -5540,7 +5496,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0257",
+      "id": "validation.0255",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -5562,7 +5518,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0258",
+      "id": "validation.0256",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -5584,7 +5540,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0259",
+      "id": "validation.0257",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -5606,7 +5562,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0260",
+      "id": "validation.0258",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -5628,7 +5584,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0261",
+      "id": "validation.0259",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -5650,7 +5606,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0262",
+      "id": "validation.0260",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -5672,7 +5628,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0263",
+      "id": "validation.0261",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -5694,7 +5650,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0264",
+      "id": "validation.0262",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -5716,7 +5672,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0265",
+      "id": "validation.0263",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -5738,7 +5694,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0266",
+      "id": "validation.0264",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -5760,7 +5716,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0267",
+      "id": "validation.0265",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -5782,7 +5738,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0268",
+      "id": "validation.0266",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -5804,7 +5760,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0269",
+      "id": "validation.0267",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -5826,7 +5782,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0270",
+      "id": "validation.0268",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -5848,7 +5804,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0271",
+      "id": "validation.0269",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -5870,7 +5826,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0272",
+      "id": "validation.0270",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -5892,7 +5848,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0273",
+      "id": "validation.0271",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -5914,7 +5870,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0274",
+      "id": "validation.0272",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -5936,7 +5892,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0275",
+      "id": "validation.0273",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -5958,7 +5914,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0276",
+      "id": "validation.0274",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -5980,7 +5936,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0277",
+      "id": "validation.0275",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -6002,7 +5958,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0278",
+      "id": "validation.0276",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -6024,7 +5980,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0279",
+      "id": "validation.0277",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -6046,7 +6002,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0280",
+      "id": "validation.0278",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -6068,7 +6024,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0281",
+      "id": "validation.0279",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -6090,7 +6046,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0282",
+      "id": "validation.0280",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -6112,7 +6068,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0283",
+      "id": "validation.0281",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -6134,7 +6090,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0284",
+      "id": "validation.0282",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -6156,7 +6112,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0285",
+      "id": "validation.0283",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -6178,7 +6134,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0286",
+      "id": "validation.0284",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -6200,7 +6156,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0287",
+      "id": "validation.0285",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -6222,7 +6178,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0288",
+      "id": "validation.0286",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -6244,7 +6200,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0289",
+      "id": "validation.0287",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -6266,7 +6222,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0290",
+      "id": "validation.0288",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -6288,7 +6244,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0291",
+      "id": "validation.0289",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -6310,7 +6266,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0292",
+      "id": "validation.0290",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -6332,7 +6288,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0293",
+      "id": "validation.0291",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -6354,7 +6310,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0294",
+      "id": "validation.0292",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -6376,7 +6332,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0295",
+      "id": "validation.0293",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -6398,7 +6354,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0296",
+      "id": "validation.0294",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -6420,7 +6376,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0297",
+      "id": "validation.0295",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -6442,7 +6398,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0298",
+      "id": "validation.0296",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -6464,7 +6420,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0299",
+      "id": "validation.0297",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -6486,7 +6442,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0300",
+      "id": "validation.0298",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -6508,7 +6464,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0301",
+      "id": "validation.0299",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -6530,7 +6486,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0302",
+      "id": "validation.0300",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -6552,7 +6508,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0303",
+      "id": "validation.0301",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -6574,7 +6530,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0304",
+      "id": "validation.0302",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -6596,7 +6552,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0305",
+      "id": "validation.0303",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -6618,7 +6574,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0306",
+      "id": "validation.0304",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -6640,7 +6596,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0307",
+      "id": "validation.0305",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -6662,7 +6618,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0308",
+      "id": "validation.0306",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -6684,7 +6640,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0309",
+      "id": "validation.0307",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -6706,7 +6662,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0310",
+      "id": "validation.0308",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -6728,7 +6684,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0311",
+      "id": "validation.0309",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -6750,7 +6706,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0312",
+      "id": "validation.0310",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -6772,7 +6728,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0313",
+      "id": "validation.0311",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -6794,7 +6750,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0314",
+      "id": "validation.0312",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -6816,7 +6772,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0315",
+      "id": "validation.0313",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -6838,7 +6794,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0316",
+      "id": "validation.0314",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -6860,7 +6816,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0317",
+      "id": "validation.0315",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -6882,7 +6838,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0318",
+      "id": "validation.0316",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -6904,7 +6860,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0319",
+      "id": "validation.0317",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -6926,7 +6882,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0320",
+      "id": "validation.0318",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -6948,7 +6904,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0321",
+      "id": "validation.0319",
       "checkId": "artifact.digest",
       "stage": "artifact",
       "severity": "error",
@@ -6970,7 +6926,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0322",
+      "id": "validation.0320",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -6994,7 +6950,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0323",
+      "id": "validation.0321",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -7018,7 +6974,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0324",
+      "id": "validation.0322",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -7042,7 +6998,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0325",
+      "id": "validation.0323",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -7066,7 +7022,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0326",
+      "id": "validation.0324",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -7090,7 +7046,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0327",
+      "id": "validation.0325",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -7114,7 +7070,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0328",
+      "id": "validation.0326",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -7138,7 +7094,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0329",
+      "id": "validation.0327",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -7162,7 +7118,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0330",
+      "id": "validation.0328",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -7186,7 +7142,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0331",
+      "id": "validation.0329",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -7210,7 +7166,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0332",
+      "id": "validation.0330",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -7234,31 +7190,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0333",
-      "checkId": "attribution.proxy-target-closure",
-      "stage": "artifact",
-      "severity": "error",
-      "status": "pass",
-      "scopeId": "pack.city-damage",
-      "entityId": null,
-      "location": { "roomId": null, "x": null, "y": null, "path": null },
-      "message": "Dependency has exact runtime and catalog-proxy target closure",
-      "evidence": {
-        "registeredPackName": "city-damage",
-        "catalogEntryIds": ["lpc-city-fronts"],
-        "sourceModes": ["catalog-proxy"],
-        "electedLicenseIds": ["CC-BY-SA-4.0"],
-        "emittedArtifactPaths": [
-          "lobby/tilesets/city-damage.png",
-          "modules/tilesets/city-damage.png"
-        ],
-        "attributionPaths": ["ATTRIBUTION.md", "credits/lpc-city-fronts/CREDITS.txt"],
-        "missing": []
-      },
-      "exemptionId": null
-    },
-    {
-      "id": "validation.0334",
+      "id": "validation.0331",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -7282,7 +7214,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0335",
+      "id": "validation.0332",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -7306,7 +7238,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0336",
+      "id": "validation.0333",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -7327,7 +7259,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0337",
+      "id": "validation.0334",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -7351,7 +7283,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0338",
+      "id": "validation.0335",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -7375,7 +7307,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0339",
+      "id": "validation.0336",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -7399,7 +7331,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0340",
+      "id": "validation.0337",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -7423,7 +7355,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0341",
+      "id": "validation.0338",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -7447,7 +7379,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0342",
+      "id": "validation.0339",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -7550,7 +7482,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0343",
+      "id": "validation.0340",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -7577,7 +7509,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0344",
+      "id": "validation.0341",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -7601,7 +7533,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0345",
+      "id": "validation.0342",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -7625,7 +7557,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0346",
+      "id": "validation.0343",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -7649,7 +7581,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0347",
+      "id": "validation.0344",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -7673,7 +7605,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0348",
+      "id": "validation.0345",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -7700,7 +7632,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0349",
+      "id": "validation.0346",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -7727,7 +7659,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0350",
+      "id": "validation.0347",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -7754,7 +7686,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0351",
+      "id": "validation.0348",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -7781,7 +7713,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0352",
+      "id": "validation.0349",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -7808,7 +7740,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0353",
+      "id": "validation.0350",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -7832,7 +7764,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0354",
+      "id": "validation.0351",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -7856,7 +7788,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0355",
+      "id": "validation.0352",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -7880,7 +7812,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0356",
+      "id": "validation.0353",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -7904,7 +7836,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0357",
+      "id": "validation.0354",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -7931,7 +7863,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0358",
+      "id": "validation.0355",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -7955,7 +7887,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0359",
+      "id": "validation.0356",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -7982,7 +7914,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0360",
+      "id": "validation.0357",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -8006,7 +7938,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0361",
+      "id": "validation.0358",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -8109,7 +8041,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0362",
+      "id": "validation.0359",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -8212,7 +8144,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0363",
+      "id": "validation.0360",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -8240,7 +8172,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0364",
+      "id": "validation.0361",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -8343,7 +8275,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0365",
+      "id": "validation.0362",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -8446,7 +8378,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0366",
+      "id": "validation.0363",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -8549,7 +8481,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0367",
+      "id": "validation.0364",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -8652,7 +8584,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0368",
+      "id": "validation.0365",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -8755,7 +8687,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0369",
+      "id": "validation.0366",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -8858,7 +8790,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0370",
+      "id": "validation.0367",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -8961,7 +8893,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0371",
+      "id": "validation.0368",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -9064,7 +8996,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0372",
+      "id": "validation.0369",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -9167,7 +9099,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0373",
+      "id": "validation.0370",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -9270,7 +9202,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0374",
+      "id": "validation.0371",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -9373,7 +9305,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0375",
+      "id": "validation.0372",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -9476,7 +9408,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0376",
+      "id": "validation.0373",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -9579,7 +9511,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0377",
+      "id": "validation.0374",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -9682,7 +9614,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0378",
+      "id": "validation.0375",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -9785,7 +9717,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0379",
+      "id": "validation.0376",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -9888,7 +9820,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0380",
+      "id": "validation.0377",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -9991,7 +9923,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0381",
+      "id": "validation.0378",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -10094,7 +10026,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0382",
+      "id": "validation.0379",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -10197,7 +10129,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0383",
+      "id": "validation.0380",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -10300,7 +10232,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0384",
+      "id": "validation.0381",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -10327,7 +10259,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0385",
+      "id": "validation.0382",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -10430,7 +10362,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0386",
+      "id": "validation.0383",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -10454,7 +10386,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0387",
+      "id": "validation.0384",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -10478,7 +10410,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0388",
+      "id": "validation.0385",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -10581,7 +10513,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0389",
+      "id": "validation.0386",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -10684,7 +10616,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0390",
+      "id": "validation.0387",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -10787,7 +10719,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0391",
+      "id": "validation.0388",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -10890,7 +10822,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0392",
+      "id": "validation.0389",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -10993,7 +10925,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0393",
+      "id": "validation.0390",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -11096,7 +11028,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0394",
+      "id": "validation.0391",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -11199,7 +11131,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0395",
+      "id": "validation.0392",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -11302,7 +11234,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0396",
+      "id": "validation.0393",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -11405,7 +11337,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0397",
+      "id": "validation.0394",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -11508,7 +11440,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0398",
+      "id": "validation.0395",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -11611,7 +11543,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0399",
+      "id": "validation.0396",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -11714,7 +11646,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0400",
+      "id": "validation.0397",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -11817,7 +11749,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0401",
+      "id": "validation.0398",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -11920,7 +11852,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0402",
+      "id": "validation.0399",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -12023,7 +11955,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0403",
+      "id": "validation.0400",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -12126,7 +12058,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0404",
+      "id": "validation.0401",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -12229,7 +12161,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0405",
+      "id": "validation.0402",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -12332,7 +12264,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0406",
+      "id": "validation.0403",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -12435,7 +12367,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0407",
+      "id": "validation.0404",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -12459,7 +12391,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0408",
+      "id": "validation.0405",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -12483,7 +12415,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0409",
+      "id": "validation.0406",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -12507,7 +12439,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0410",
+      "id": "validation.0407",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -12531,7 +12463,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0411",
+      "id": "validation.0408",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -12555,7 +12487,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0412",
+      "id": "validation.0409",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -12579,7 +12511,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0413",
+      "id": "validation.0410",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -12603,7 +12535,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0414",
+      "id": "validation.0411",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -12627,7 +12559,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0415",
+      "id": "validation.0412",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -12651,7 +12583,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0416",
+      "id": "validation.0413",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -12675,7 +12607,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0417",
+      "id": "validation.0414",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -12699,7 +12631,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0418",
+      "id": "validation.0415",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -12723,7 +12655,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0419",
+      "id": "validation.0416",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -12747,7 +12679,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0420",
+      "id": "validation.0417",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -12771,7 +12703,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0421",
+      "id": "validation.0418",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -12795,7 +12727,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0422",
+      "id": "validation.0419",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -12819,7 +12751,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0423",
+      "id": "validation.0420",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -12843,7 +12775,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0424",
+      "id": "validation.0421",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -12867,7 +12799,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0425",
+      "id": "validation.0422",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -12891,7 +12823,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0426",
+      "id": "validation.0423",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -12915,7 +12847,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0427",
+      "id": "validation.0424",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -12939,7 +12871,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0428",
+      "id": "validation.0425",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -12963,7 +12895,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0429",
+      "id": "validation.0426",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -12987,7 +12919,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0430",
+      "id": "validation.0427",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -13011,7 +12943,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0431",
+      "id": "validation.0428",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -13035,7 +12967,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0432",
+      "id": "validation.0429",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -13059,7 +12991,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0433",
+      "id": "validation.0430",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -13083,7 +13015,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0434",
+      "id": "validation.0431",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -13107,7 +13039,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0435",
+      "id": "validation.0432",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -13131,7 +13063,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0436",
+      "id": "validation.0433",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -13155,7 +13087,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0437",
+      "id": "validation.0434",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -13179,7 +13111,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0438",
+      "id": "validation.0435",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -13203,7 +13135,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0439",
+      "id": "validation.0436",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -13227,7 +13159,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0440",
+      "id": "validation.0437",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -13251,7 +13183,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0441",
+      "id": "validation.0438",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -13275,7 +13207,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0442",
+      "id": "validation.0439",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -13296,7 +13228,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0443",
+      "id": "validation.0440",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -13321,7 +13253,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0444",
+      "id": "validation.0441",
       "checkId": "attribution.proxy-target-closure",
       "stage": "artifact",
       "severity": "error",
@@ -13342,7 +13274,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0445",
+      "id": "validation.0442",
       "checkId": "room.script.safe-path",
       "stage": "artifact",
       "severity": "error",
@@ -13378,7 +13310,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0446",
+      "id": "validation.0443",
       "checkId": "room.collision.semantic-equal",
       "stage": "semantic",
       "severity": "error",
@@ -13403,7 +13335,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0447",
+      "id": "validation.0444",
       "checkId": "room.reachability",
       "stage": "semantic",
       "severity": "error",
@@ -13421,7 +13353,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0448",
+      "id": "validation.0445",
       "checkId": "room.reachability",
       "stage": "semantic",
       "severity": "error",
@@ -13439,7 +13371,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0449",
+      "id": "validation.0446",
       "checkId": "room.reachability",
       "stage": "semantic",
       "severity": "error",
@@ -13462,7 +13394,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0450",
+      "id": "validation.0447",
       "checkId": "room.reachability",
       "stage": "semantic",
       "severity": "error",
@@ -13485,7 +13417,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0451",
+      "id": "validation.0448",
       "checkId": "room.reachability",
       "stage": "semantic",
       "severity": "error",
@@ -13503,7 +13435,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0452",
+      "id": "validation.0449",
       "checkId": "room.reachability",
       "stage": "semantic",
       "severity": "error",
@@ -13521,7 +13453,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0453",
+      "id": "validation.0450",
       "checkId": "room.spawn-on-exit",
       "stage": "semantic",
       "severity": "error",
@@ -13540,7 +13472,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0454",
+      "id": "validation.0451",
       "checkId": "room.spawn-on-exit",
       "stage": "semantic",
       "severity": "error",
@@ -13559,7 +13491,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0455",
+      "id": "validation.0452",
       "checkId": "room.spawn-on-exit",
       "stage": "semantic",
       "severity": "error",
@@ -13583,7 +13515,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0456",
+      "id": "validation.0453",
       "checkId": "room.spawn-on-exit",
       "stage": "semantic",
       "severity": "error",
@@ -13607,7 +13539,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0457",
+      "id": "validation.0454",
       "checkId": "room.spawn-on-exit",
       "stage": "semantic",
       "severity": "error",
@@ -13626,7 +13558,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0458",
+      "id": "validation.0455",
       "checkId": "room.spawn-on-exit",
       "stage": "semantic",
       "severity": "error",
@@ -13645,7 +13577,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0459",
+      "id": "validation.0456",
       "checkId": "room.tmj.schema-and-gids",
       "stage": "tmj",
       "severity": "error",
@@ -13663,7 +13595,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0460",
+      "id": "validation.0457",
       "checkId": "room.tmj.schema-and-gids",
       "stage": "tmj",
       "severity": "error",
@@ -13681,7 +13613,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0461",
+      "id": "validation.0458",
       "checkId": "room.tmj.schema-and-gids",
       "stage": "tmj",
       "severity": "error",
@@ -13699,7 +13631,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0462",
+      "id": "validation.0459",
       "checkId": "room.entity-collections.parity",
       "stage": "wam",
       "severity": "error",
@@ -13746,7 +13678,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0463",
+      "id": "validation.0460",
       "checkId": "room.wam.ordering-profile",
       "stage": "wam",
       "severity": "error",
@@ -13815,7 +13747,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0464",
+      "id": "validation.0461",
       "checkId": "room.wam.schema",
       "stage": "wam",
       "severity": "error",
@@ -13833,7 +13765,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0465",
+      "id": "validation.0462",
       "checkId": "room.wam.schema",
       "stage": "wam",
       "severity": "error",
@@ -13851,7 +13783,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0466",
+      "id": "validation.0463",
       "checkId": "room.wam.schema",
       "stage": "wam",
       "severity": "error",
@@ -13869,7 +13801,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0467",
+      "id": "validation.0464",
       "checkId": "world.exit.resolve",
       "stage": "world",
       "severity": "error",
@@ -13882,7 +13814,7 @@
       "exemptionId": null
     },
     {
-      "id": "validation.0468",
+      "id": "validation.0465",
       "checkId": "world.round-trip.current-root",
       "stage": "world",
       "severity": "error",
