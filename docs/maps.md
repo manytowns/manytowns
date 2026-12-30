@@ -19,6 +19,9 @@ Everything is in tiles, x to the right and y down.
 - A brick building can say `shopLit` for a shop with its lights on, `balconies` for iron balconies and galleries,
   and `fireEscape`. With the `roofRecipe` "flat" its roof is flat, and `flat-tar`, `flat-gravel` or `flat-clay`.
   People walk under a balcony. Only the posts of a gallery are in their way.
+  A flat block (`kind` "block") can have `balconies` and `fireEscape` too, with `wallRows` of 8 or more.
+- A piece on a building has `anchor`, the front row of the part of the building it is on, and it moves with that. With
+  `over` as well it is on the roof, or on a wall that stands on a lower roof. The map maker writes both.
 - Any building can say `pad`, a name that `paving` can have. It then stands on a base of that paving, which goes
   where the building goes.
 - `spawn` is where people arrive. `areas` are the places where something happens.

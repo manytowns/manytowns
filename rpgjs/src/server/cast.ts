@@ -50,6 +50,7 @@ export function castOf(map: any) {
           this.setGraphic(`person:${picture}`);
           this.setHitbox(FEET.w, FEET.h);
           this.through = true;
+          if (at.z) this.z.set(at.z);
           this.changeDirection(TURNED[facing]);
         },
       },
@@ -65,7 +66,7 @@ export function castOf(map: any) {
     move(id: string, at: Point, facing: Facing): void {
       const one = standing.get(id);
       if (!one) return;
-      Object.assign(one, { from: step(one), since: Date.now(), at });
+      Object.assign(one, { from: step(one), since: Date.now(), at: { ...at, z: one.at.z } });
       if (one.facing !== facing) map.getEvent(id)?.changeDirection(TURNED[facing]);
       one.facing = facing;
     },

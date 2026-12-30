@@ -47,12 +47,13 @@
     "assetCatalog": {
       "path": "inputs/asset-catalog.json",
       "mediaType": "application/json",
-      "sha256": "2d14918529a21847ee125b5a8820e812f5e7345b1f9c6b3c10e0e4c7b369f28b",
-      "byteLength": 50316,
+      "sha256": "eb93010dc09418d0a629e967d3a91e0453ccdb25880e0fecbceed9a1b79fac02",
+      "byteLength": 52045,
       "catalogId": "asset-catalog",
       "schemaVersion": "asset-catalog@1",
       "catalogVersion": "live-workspace-fixture-v1",
       "selectedEntryIds": [
+        "building-fittings",
         "lpc-beach-desert",
         "lpc-brick-edging",
         "lpc-bricks",
@@ -79,6 +80,7 @@
         "lpc-rocks",
         "lpc-roofs",
         "lpc-signposts-graves",
+        "lpc-sloped-roofs",
         "lpc-streets-bc16",
         "lpc-terrains",
         "lpc-trees",
@@ -215,10 +217,10 @@
       },
       "id": "two-module-compatibility-harness-v1",
       "runtimeSourceManifest": {
-        "byteLength": 132389,
+        "byteLength": 141798,
         "mediaType": "application/json",
         "path": "inputs/runtime-source-manifest.json",
-        "sha256": "a1e3cf05aa00716b4cf570ae880e9956fa32995e5dc79db5d4cdc4be000091bc"
+        "sha256": "8a9d2c97ff5cae6c98cd5c30e97070527f0fb408bc41368c6148480317671555"
       },
       "runtimeToolchain": {
         "architecture": "x64",
@@ -415,11 +417,11 @@
   "compiler": {
     "schemaVersion": "compiler-fingerprint@1",
     "packageVersion": "0.0.1",
-    "gitCommitSha": "40f44bd94d1cdaed849650ccdb728c286017bb93",
+    "gitCommitSha": "5a04ec21a7a5ca199fa112bf997ee3ff16c4eebc",
     "gitState": "clean",
-    "sourceTreeSha256": "a41271d9712f5e31b56415e6470abae98532f6dfbc2a3b513f6b93c8b731235a",
+    "sourceTreeSha256": "220df7847e8f2926faa9509b66c6a35ed0b4cca4aa15ed4e49958bbbaec92877",
     "dirtySourceManifestSha256": null,
-    "generatorVersion": "0.0.1+git.40f44bd94d1c",
+    "generatorVersion": "0.0.1+git.5a04ec21a7a5",
     "mapSchemaVersion": "map-ir@1",
     "worldSchemaVersion": "world-spec@1",
     "roomSchemaVersion": "room-spec@1",

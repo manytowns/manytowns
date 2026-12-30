@@ -56,7 +56,11 @@ interface Platform {
 }
 
 const between = (a: Point, b: Point) => Math.hypot(a.x - b.x, a.y - b.y);
-const placeOf = ({ player }: Person): Point => ({ x: player.x(), y: player.y() });
+const placeOf = ({ player }: Person): Point => ({
+  x: player.x(),
+  y: player.y(),
+  z: player.z(),
+});
 
 /** The spot on this way that is so far from its end, and the way from there on. */
 export function trailing(trail: Point[], behind: number): Point[] {
@@ -111,7 +115,7 @@ export function mindFallen(
   function pull({ whom }: Drag): void {
     const back = everybody.get(whom);
     const at = back?.here.map.getBodyPosition(whom, "top-left");
-    if (at) back!.player.emit("pulled", { x: at.x, y: at.y });
+    if (at) back!.player.emit("pulled", { x: at.x, y: at.y, z: back!.player.z() });
   }
 
   function hold(drag: Drag): void {
@@ -128,11 +132,16 @@ export function mindFallen(
   /** Nothing solid between them: nobody is pulled through a wall. */
   function isWithinReach(map: any, from: Point, to: Point): boolean {
     const far = between(from, to);
-    if (far > REACH) return false;
+    const { z } = from;
+    if (far > REACH || (z ?? 0) !== (to.z ?? 0)) return false;
     const steps = Math.ceil(far / STEP);
     return Array.from({ length: Math.max(0, steps - 1) }, (_, i) => (i + 1) / steps).every(
       (part) =>
-        !isSolid(map, { x: from.x + (to.x - from.x) * part, y: from.y + (to.y - from.y) * part }),
+        !isSolid(map, {
+          x: from.x + (to.x - from.x) * part,
+          y: from.y + (to.y - from.y) * part,
+          z,
+        }),
     );
   }
 
@@ -248,8 +257,9 @@ export function mindFallen(
       if (!drag?.door || front?.here !== here || back?.here !== here) return;
       clearTimeout(drag.door);
       Object.assign(drag, { door: undefined, here, trail: [placeOf(front)] });
-      const { x, y } = placeOf(front);
+      const { x, y, z = 0 } = placeOf(front);
       map.setBodyPosition(drag.whom, x, y, "top-left");
+      back.player.z.set(z);
       hold(drag);
     },
     /** Through a door, and whoever they drag comes along. */

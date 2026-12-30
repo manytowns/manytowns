@@ -417,7 +417,8 @@ class DroppedArt(unittest.TestCase):
         sheet.paste(face, (0, 144))
         self.put("Out/Yard_A4.png", sheet)
         self.run_it()
-        [ground, *corners] = self.made("grounds.json")["sheets"]
+        [ground, *more] = self.made("grounds.json")["sheets"]
+        corners = [one for one in more if "bent" in one]
         self.assertEqual([one["bent"] for one in corners], [
             {kind: {name: 0}}
             for name, one in ground["joining"].items()
@@ -425,6 +426,16 @@ class DroppedArt(unittest.TestCase):
             if one.get(needs)
         ])  # fmt: skip
         self.assertEqual([one["rows"] for one in corners], [5, 11])
+        # The wall also has the pieces for damage, and all are fitted to the same colors.
+        [wall] = [name for name, one in ground["joining"].items() if one.get("builds")]
+        [damage] = [one for one in more if "broken" in one]
+        self.assertEqual((damage["broken"], damage["rows"]), ({wall: 0}, 4))
+        picture = Image.open(self.repo / "games/dropped-art/assets" / damage["image"])
+        self.assertEqual(picture.size, (damage["columns"] * 32, damage["rows"] * 32))
+        whole = Image.open(self.repo / "games/dropped-art/assets" / ground["image"])
+        self.assertEqual(
+            {tuple(one["toneRange"]) for one in more}, {tuple(dropped.tone_range(whole))}
+        )
         self.assertEqual(ground["grounds"], {})
         self.assertEqual([len(one["tiles"]) for one in ground["joining"].values()], [47, 47])
         made = cut.wall_from_rpg_maker(face, 48)

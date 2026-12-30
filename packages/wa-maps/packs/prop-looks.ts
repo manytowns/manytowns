@@ -72,6 +72,15 @@ export const PROP_LOOKS: Readonly<Record<string, Readonly<Record<string, string>
     Sapling: "TREE_AUT_SAPLING",
     Shedding: "TREE_AUT_SHEDDING",
   },
+  Awning: {
+    Green: "AWNING_PLAIN_GREEN",
+    "Red wine": "AWNING_PLAIN_WINE",
+    Slate: "AWNING_PLAIN_SLATE",
+    "Striped, blue": "AWNING_STRIPED_BLUE",
+    "Striped, green": "AWNING_STRIPED_GREEN",
+    "Striped, mustard": "AWNING_STRIPED_MUSTARD",
+    "Striped, red": "AWNING_STRIPED_RED",
+  },
   Bale: {
     Checked: "SACK_OAK_F",
     "Checked, tied": "SACK_OAK_D",
@@ -687,6 +696,10 @@ export const PROP_LOOKS: Readonly<Record<string, Readonly<Record<string, string>
   "Double door": {
     "Arched, dark": "DOOR_DOUBLE_ARCHED_DARK",
     White: "DOOR_DOUBLE_GLAZED_WHITE",
+  },
+  Downpipe: {
+    Gray: "WALL_DOWNPIPE_GREY",
+    Rusty: "WALL_DOWNPIPE_RUST",
   },
   "Drill press": {
     "": "HAND_DRILL_PRESS",
@@ -1511,6 +1524,12 @@ export const PROP_LOOKS: Readonly<Record<string, Readonly<Record<string, string>
     "On the wall, out": "WALL_LAMP_GLASS_UNLIT",
     Out: "TABLE_LAMP_GLASS_UNLIT",
   },
+  "Sign board": {
+    Black: "SIGN_BOARD_BLACK",
+    Cream: "SIGN_BOARD_CREAM",
+    Green: "SIGN_BOARD_GREEN",
+    Red: "SIGN_BOARD_RED",
+  },
   "Sign bracket": {
     "": "left:HANGING_SHOP_SIGN_P right:HANGING_SHOP_SIGN_S",
   },
@@ -1842,6 +1861,10 @@ export const PROP_LOOKS: Readonly<Record<string, Readonly<Record<string, string>
     "Two 1": "UNFINISHED_BLADES_A",
     "Two 2": "UNFINISHED_BLADES_B",
   },
+  "Upright sign": {
+    Blue: "SIGN_BLADE_BLUE",
+    Red: "SIGN_BLADE_RED",
+  },
   Van: {
     Black: "CAR_VAN_BLACK_CLEAN_SIDE_{E,W} CAR_VAN_BLACK_CLEAN_TOP_{N,S}",
     "Black, rusty": "CAR_VAN_BLACK_TOP_{N,S}",
@@ -1894,6 +1917,10 @@ export const PROP_LOOKS: Readonly<Record<string, Readonly<Record<string, string>
     Open: "WALL_CUPBOARD_OPEN",
     Patched: "WALL_CUPBOARD_PATCHED",
     Ruined: "WALL_CUPBOARD_RUINED",
+  },
+  "Wall ladder": {
+    Steel: "WALL_LADDER_STEEL",
+    Wood: "WALL_LADDER_WOOD",
   },
   "Wall lantern": {
     "Gold 1": "HOUSEHOLD_OBJECT_AZ",

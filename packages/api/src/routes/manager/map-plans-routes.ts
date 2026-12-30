@@ -6,6 +6,7 @@ import { slugFor, townSlug, type MapPlan } from "@manytowns/wa-maps/src/plan/map
 import { readMapPlan } from "@manytowns/wa-maps/src/plan/read-plan.ts";
 import { PROPS } from "@manytowns/wa-maps/packs/prop-prefabs.ts";
 import { IRONWORK, ROOFTOP } from "@manytowns/wa-maps/packs/city-fronts.ts";
+import { ROOF_FITTINGS, WALL_FITTINGS } from "@manytowns/wa-maps/packs/fittings.ts";
 import { RUINED_SHOPS } from "@manytowns/wa-maps/packs/ruined-shops.ts";
 import { CLEAN_CARS, WRECKS } from "@manytowns/wa-maps/packs/wrecks.ts";
 import type { PropPresentationTaxonomy } from "../../asset-registry/prop-taxonomy.ts";
@@ -91,8 +92,9 @@ export function shelvesOf(
     { name: "Wrecks", pieces: Object.keys(WRECKS) },
     { name: "Ruined shops", pieces: Object.keys(RUINED_SHOPS) },
     { name: "Cars", pieces: Object.keys(CLEAN_CARS) },
+    { name: "On a wall", pieces: Object.keys(WALL_FITTINGS) },
     { name: "Ironwork", pieces: Object.keys(IRONWORK) },
-    { name: "On a flat roof", pieces: Object.keys(ROOFTOP) },
+    { name: "On a flat roof", pieces: [...Object.keys(ROOFTOP), ...Object.keys(ROOF_FITTINGS)] },
   ];
 }
 

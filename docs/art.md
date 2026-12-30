@@ -427,8 +427,8 @@ and a floor is four, so what is in the middle repeats. Where that is a line that
 map maker then has it for every building it fits on, under "Your own doors" and "Your own windows". A door's picture goes
 down to the ground, so leave out what is under it.
 
-**Bunkers and other flat blocks.** Under Building, "Bunker or flat block" is a plain box: one wall, 2 to 12 tiles high, and
-over it all of its flat roof, as deep as the building is. Take slits for its windows and they are in one row, and with a
+**Blocks and bunkers.** Under Building, "Block or bunker" is a plain box: one wall, 2 to 12 tiles high, and
+over it all of its roof, as deep as the building is. The roof is flat unless you give it another shape, see below. Take slits for its windows and they are in one row, and with a
 higher wall there are more rows. Its roof can be any ground with a `block` that has nothing clear in it, such as planks,
 concrete slabs or the top of a wall.
 
@@ -448,6 +448,36 @@ each. In a map file all but the topmost say how many rows they take, and `ledges
 **Corners that aren't square.** "Corners" makes those of a flat block cut off or round, up to a round tower. The pieces are
 made of your own wall and roof when the sheet is, so there is nothing to draw. A corner where another part goes on stays
 square. In a map file it is `"corners": { "shape": "round", "size": 2 }`, with `cut` up to 3 tiles and `round` up to 4.
+
+**Sloped roofs that turn corners.** "Roof shape" makes the roof of a block slope, with gables or on every side. Blocks of
+one height that touch share it, so set parts against each other for an L, a T, a U or a house round a yard, and ridges,
+hips and valleys join by themselves. A higher block set into one rises out of it as a tower. Gables stand over the walls
+by half the width of their wing, so leave room behind. These roofs come in the engine's ten shingles, not in your own art
+yet. In a map file it is `"roofRecipe": "gabled"` or `"hipped"`, with one of the shingles as its `roofFamily`.
+
+**Damaged buildings.** "Fallen down" brings down a corner of a flat block, both, or the middle of its front, and says how
+wide, how far back and how far down. The torn wall, the rubble and the dark rooms behind it are made of your own wall when
+the sheet is. "Holes in the roof" and "Cracks in the walls" go with any. The ground stays closed to people. Where another
+part stands on what should come down, or right before it, it holds, and so does one that stands on a sloped roof. A block
+with a sloped roof can only have cracks. In a map file:
+
+```json
+"damage": {
+  "falls": [{ "col": 5, "w": 3, "depth": 3, "rows": 0 }],
+  "holes": [{ "col": 1, "row": 1, "w": 2, "d": 2 }],
+  "cracked": true
+}
+```
+
+`col` counts from the left end. A fallen part goes `depth` tiles back from the front, and `rows` of its wall still stand. The
+last row of the block at the back always does. `row` of a hole counts from the back, and holes are 2 by 1, 2 by 2, 3 by 2 or
+4 by 3 tiles.
+
+**Roofs people walk on.** "People can walk on the roof" makes a terrace, a rooftop bar or a lookout of a flat block's roof.
+"A ladder goes up to it" puts a ladder on the front, and a door of a floor on top leads out onto the roof below. The edge
+keeps people from falling. Whatever you place where the roof is drawn stands on the roof, also chairs to sit on, ways out
+and arrivals. "to look at" says when nobody can get up. In a map file it is `"terrace": {}`, or
+`"terrace": { "ladder": 4 }` for one 4 tiles from the left end.
 
 **Roofs for buildings** are cut from a picture of a house whose ridge runs along the front:
 

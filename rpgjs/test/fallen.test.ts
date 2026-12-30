@@ -26,6 +26,7 @@ function town() {
     return {
       ...{ id, speed: WALK * 2.5, canMove: true },
       ...{ x: () => at.get(id)!.x, y: () => at.get(id)!.y },
+      z: Object.assign(() => 0, { set() {} }),
       emit: (what: string, note: unknown) => what === "drag" && notes.get(id)!.push(note),
     } as any;
   };

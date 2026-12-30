@@ -93,6 +93,8 @@ export interface GameWall {
   around: Readonly<Record<string, readonly [number, number]>>;
   /** Its pieces for corners that are cut off or round, when it has them. */
   bent?: BentArt;
+  /** Its pieces for where it is damaged (packs/broken-walls.ts), when it has them. */
+  broken?: BentArt;
 }
 
 type GroundTile = { x: number; y: number; corners?: string; around?: string };
@@ -119,6 +121,8 @@ export interface GroundSheet extends Omit<PropSheet, "prefabs"> {
   /** The pieces for corners that are cut off or round, for walls and roofs of flat blocks by their
    * names: the row of this sheet they begin on (packs/bent-walls.ts). */
   bent?: Readonly<Partial<Record<"walls" | "roofs", Readonly<Record<string, number>>>>>;
+  /** The pieces of damaged walls, by the walls' names: the row they begin on (packs/broken-walls.ts). */
+  broken?: Readonly<Record<string, number>>;
 }
 
 /** The largest a sheet can be, in tiles each way: phones show no picture over 4096 pixels, and each
@@ -518,7 +522,11 @@ export function readyProps(next?: GameProps): {
   }
   // Their own sheets may come later.
   for (const { grounds: sheets = [] } of propLayers(next)) {
-    for (const { packName: pack, bent = {} } of sheets) {
+    for (const { packName: pack, bent = {}, broken = {} } of sheets) {
+      for (const [name, row] of Object.entries(broken)) {
+        if (!walls[name]) throw new Error(`${pack} has damage for ${name}, which isn't there.`);
+        walls[name].broken = { pack, row };
+      }
       for (const [ready, rows] of [[walls, bent.walls], [tops, bent.roofs]] as const) {
         for (const [name, row] of Object.entries(rows ?? {})) {
           if (!ready[name]) throw new Error(`${pack} has corners for ${name}, which isn't there.`);
