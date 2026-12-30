@@ -2,10 +2,12 @@
 """Turns the pictures in dropped-art/ into props and ground, in games/dropped-art/.
 
     python3 tools/dropped_art.py
+    python3 tools/dropped_art.py --suggest FOLDER
 
 Beside each picture it writes a file with where everything on it is. It writes that file once: from
 then on the file says what is what, and whoever owns the picture may change it. docs/art.md says how
-("Your own sheets"). It is run by tools/dropped-art.ts, which makes the rest.
+("Your own sheets"). It is run by tools/dropped-art.ts, which makes the rest. The second form only
+adds suggestions to the files that a folder of sheets has already.
 """
 
 from __future__ import annotations
@@ -25,6 +27,7 @@ from PIL import Image, UnidentifiedImageError
 
 import author_prop_decisions as author
 import cut_sheet as cut
+import find_repeats
 import game_props
 
 PKG = Path(__file__).resolve().parents[1]
@@ -187,6 +190,50 @@ def in_tiles(box: cut.Box, tile: int) -> tuple[int, int]:
     return tuple(max(1, -(-(size * TILE / tile - 2) // TILE).__trunc__()) for size in box[2:])
 
 
+def suggestion(image: Image.Image, thing: dict[str, Any], tile: int) -> dict[str, Any] | None:
+    """What it could be besides, for a person to say yes or no to: ground, or a thing that is dragged
+    to size. Nothing is made of it before that."""
+    own = thing.get("tile", tile)
+    maybe = find_repeats.suggested(image, tuple(thing["at"]), own)
+    if not maybe or (maybe.get("ground") and own != tile):
+        return None
+    if stretch := maybe.get("stretch"):
+        x, y, w, h = maybe["at"]
+        size = (w * TILE // own, h * TILE // own)
+        picture = resized(image.crop((x, y, x + w, y + h)), size)
+        under = standing({"stands": thing.get("stands", "floor")}, picture)["collision"]
+        for way in [way for way in stretch if not repeats_whole(way, stretch[way], size, under)]:
+            del stretch[way]
+        if not stretch:
+            return None
+    return maybe
+
+
+def repeats_whole(way: str, how: dict[str, Any], size: tuple[int, int], under: Any) -> bool:
+    """Whether it stands on all that repeats or on none of it, as src/stretch.ts asks."""
+    if under == "none":
+        return True
+    first, last = how.get("ends", [1, 1])
+    long = size[way == "down"] // TILE
+    if way == "down":
+        foot = range(long - under["rows"], long)
+    else:
+        foot = range(under["x"], under["x"] + under["width"])
+    return len({at in foot for at in range(first, long - last)}) == 1
+
+
+def with_suggestions(image: Image.Image, said: dict[str, Any]) -> int:
+    """Adds them to each thing that nobody has answered for yet. How many there are."""
+    count = 0
+    for thing in said["things"]:
+        if thing.get("skip") or {"maybe", "stretch", "solid", "hangs"} & set(thing):
+            continue
+        if maybe := suggestion(image, thing, said["tile"]):
+            thing["maybe"] = maybe
+            count += 1
+    return count
+
+
 def guess(image: Image.Image, path: Path, said: dict[str, Any]) -> dict[str, Any]:
     """What seems to be on it."""
     rpg_maker = cut.rpg_maker_kind(image, path)
@@ -247,7 +294,9 @@ def guess(image: Image.Image, path: Path, said: dict[str, Any]) -> dict[str, Any
             }
         )
 
-    return {"tile": tile, "things": things, "grounds": grounds, "joining": joining + faces}
+    found = {"tile": tile, "things": things, "grounds": grounds, "joining": joining + faces}
+    with_suggestions(image, found)
+    return found
 
 
 def named(found: dict[str, Any], sheet: str, title: str) -> dict[str, Any]:
@@ -413,6 +462,10 @@ def check(sheet: Any, where: str, size: tuple[int, int]) -> None:
                     fail(f'{name}: "facing" is one of {", ".join(FACINGS)}.')
                 if one.get("mirror") and mirrored_facing(one) is None:
                     fail(f'{name}: only a thing that faces to a side can have a "mirror".')
+                if one.get("maybe") and not (
+                    isinstance(one["maybe"], dict) and is_box(one["maybe"].get("at"), size)
+                ):
+                    fail(f'{name}: its "maybe" is false, or what was suggested for it.')
                 if type(one.get("part", 1)) is not int or one.get("part", 1) < 1:
                     fail(f'{name}: "part" is a number, and nothing you need to change.')
             if kind == "grounds" and any(value % tile for value in one["at"][2:]):
@@ -589,6 +642,8 @@ def read_sheets(root: Path, known: Path, say: list[str]) -> list[Sheet]:
             "joining": ("ground that joins up", "grounds that join up"),
         }
         found = ", ".join(f"{count} {parts[kind][count > 1]}" for count, kind in counts if count)
+        if maybe := sum(bool(thing.get("maybe")) for thing in sheet.said.get("things", [])):
+            found += f". {maybe} could be ground or dragged to size: say so in look.html"
         say.append(f"{sheet.where}: new, with {found or 'nothing found on it'}.")
     return sheets
 
@@ -1017,7 +1072,24 @@ def ground_sheets(
     return out
 
 
+def suggest(folder: Path) -> int:
+    """Looks again at sheets that have a file already, for what could be ground or dragged to size."""
+    for beside in sorted(folder.rglob(f"*{BESIDE}")):
+        said = read_json(beside, folder)
+        picture = beside.with_name(beside.name.removesuffix(BESIDE) + ".png")
+        if said.get("skip") or not said.get("things") or not picture.is_file():
+            continue
+        with Image.open(picture) as image:
+            count = with_suggestions(cut.clear_background(image), said)
+        if count:
+            write_sheet(beside, said)
+            print(f"{beside.relative_to(folder)}: {count} could be ground or dragged to size.")
+    return 0
+
+
 def main() -> int:
+    if len(sys.argv) == 3 and sys.argv[1] == "--suggest":
+        return suggest(Path(sys.argv[2]))
     repo = game_props.review.REPO
     root = repo / GAME
     say: list[str] = []

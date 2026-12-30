@@ -3,6 +3,8 @@
 
 from __future__ import annotations
 
+import contextlib
+import io
 import json
 import tempfile
 import unittest
@@ -126,6 +128,7 @@ class DroppedArt(unittest.TestCase):
             ({"stands": "ceiling"}, '"stands" is one of'),
             ({"id": "YARD_2"}, "YARD_2 is not one"),
             ({"group": 3}, '"group" has to be words'),
+            ({"maybe": {"stretch": {}}}, '"maybe" is false, or'),
             ({"facing": "north"}, '"facing" is one of front'),
             ({"facing": "upright", "mirror": True}, "only a thing that faces to a side"),
         ):
@@ -231,6 +234,49 @@ class DroppedArt(unittest.TestCase):
         self.assertEqual(
             one.transpose(Image.Transpose.FLIP_LEFT_RIGHT).tobytes(), flipped.tobytes()
         )
+
+    def test_suggests_what_could_be_dragged_to_size_and_makes_nothing_of_it(self) -> None:
+        image = Image.new("RGBA", (48 * 8, 48 * 4))
+        draw = ImageDraw.Draw(image)
+        draw.rectangle((3, 60, 48 * 3 - 4, 92), RED, BLACK)
+        draw.rectangle((48 * 5, 48, 48 * 7 - 1, 48 * 3 - 1), GREEN)
+        draw.point((48 * 5 + 20, 70), BLACK)
+        path = self.put("Mill/Yard.png", image)
+        self.assertIn("1 could be ground or dragged to size", " ".join(self.run_it()))
+        beside = path.with_suffix(".sheet.json")
+        sheet = json.loads(beside.read_text())
+        [bench] = sheet["things"]
+        maybe = {"at": [0, 48, 144, 48], "stretch": {"across": {}}}
+        self.assertEqual(bench["maybe"], maybe)
+        self.assertEqual(len(sheet["grounds"]), 1)
+        [source] = self.made("regions.json")["sources"]
+        self.assertNotIn("stretch", source["prefabs"]["OWN_YARD_1"])
+        # Somebody says no: it isn't asked again.
+        bench["maybe"] = False
+        dropped.write_sheet(beside, sheet)
+        dropped.suggest(self.root)
+        self.assertIs(json.loads(beside.read_text())["things"][0]["maybe"], False)
+        # A file from before there were suggestions gets them when asked.
+        del bench["maybe"]
+        dropped.write_sheet(beside, sheet)
+        with contextlib.redirect_stdout(io.StringIO()):
+            dropped.suggest(self.root)
+        self.assertEqual(json.loads(beside.read_text())["things"][0]["maybe"], maybe)
+        # Somebody says yes, as look.html writes it.
+        dropped.write_sheet(beside, {**sheet, "things": [{**bench, **maybe}]})
+        self.run_it()
+        [source] = self.made("regions.json")["sources"]
+        self.assertEqual(source["prefabs"]["OWN_YARD_1"]["stretch"], {"across": {}})
+
+    def test_suggests_no_stretch_that_is_solid_in_stripes(self) -> None:
+        # As src/stretch.ts asks: it stands on all that repeats, or on none of it.
+        size, under = (96, 96), {"x": 0, "width": 2, "rows": 1}
+        self.assertTrue(dropped.repeats_whole("down", {}, size, under))
+        self.assertTrue(dropped.repeats_whole("down", {"ends": [2, 0]}, size, under))
+        self.assertFalse(dropped.repeats_whole("down", {"ends": [0, 0]}, size, under))
+        self.assertTrue(dropped.repeats_whole("down", {"ends": [0, 0]}, size, "none"))
+        self.assertTrue(dropped.repeats_whole("across", {"ends": [0, 0]}, size, under | {"width": 3}))
+        self.assertFalse(dropped.repeats_whole("across", {"ends": [0, 0]}, size, under))
 
     def test_what_is_too_much_for_one_sheet_goes_on_more(self) -> None:
         large = Image.new("RGBA", (512, 32 * 40))
