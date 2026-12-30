@@ -12,6 +12,7 @@ import type { FastifyInstance } from "fastify";
 import type { ApiConfig } from "../config.ts";
 import { THEME_URL } from "../theme.ts";
 import { esc } from "./_layout.ts";
+import { fire, FIRE_SCRIPT_SOURCE, FIRE_STYLE } from "./about-fire.ts";
 import { creditsUrl, hasSettingsPage, SEAM, sendPublicPage } from "./public-page.ts";
 
 interface Picture {
@@ -219,7 +220,8 @@ const STYLE = `<style>
   .sheet thead th:last-child{width:43%}
   .sheet tbody tr:last-child>*{border-bottom:0}
   .top{margin-bottom:0;min-height:min(33rem,74vh);padding-bottom:2.2rem}
-  .top .actions,.night .actions{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center}
+  .top .actions,.turn .actions{justify-content:center;display:flex;flex-wrap:wrap;gap:.75rem;align-items:center}
+  .top .actions{justify-content:flex-start}
   .second{padding:.7rem 1.3rem;font-size:1.05rem;color:var(--do-ink);background:color-mix(in srgb,var(--do-bg) 70%,transparent)}
   .top .facts{max-width:none;color:var(--do-dim-strong);font-size:.95rem}
   .scene{margin:0 calc(50% - 50vw) 4rem!important;overflow:hidden;view-timeline:--scene}
@@ -240,11 +242,7 @@ const STYLE = `<style>
   .you{position:absolute;left:51.35%;top:8.8%;transform:translate(-50%,-50%);padding:.12rem .7rem;border-radius:4px;background:var(--do-amber);color:var(--do-on-amber);font-weight:700}
   .turn{display:grid;justify-items:center;gap:1rem;padding:.5rem 1rem 0;text-align:center}
   .turn h2{font-size:2.6rem;margin:0}
-  .turn a{display:flex;align-items:center;gap:1rem;width:min(34rem,100%);padding:.5rem .5rem .5rem 1.1rem;background:var(--do-panel);
-    border:2px solid var(--do-amber);border-radius:8px;text-decoration:none;color:var(--do-dim-panel);font-size:1.1rem;text-align:left}
-  .turn a span{flex:1;padding-left:.4rem;border-left:2px solid var(--do-amber)}
-  .turn a b{padding:.55rem 1.2rem;border-radius:5px;background:var(--do-amber);color:var(--do-on-amber)}
-  .turn a:hover b{background:var(--do-amber-hover)}
+  .turn [hidden]{display:none}
   /* They speak one after another as the page is scrolled. Where a browser can't do that, all of it is there. */
   @supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){
     .say{animation:say linear both;animation-timeline:--scene;animation-range:entry 30% entry 36%}
@@ -255,11 +253,6 @@ const STYLE = `<style>
   @keyframes say{from{opacity:0}}
   .own{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:2.5rem;align-items:center}
   .own p{margin-bottom:1rem}
-  .night{position:relative;margin:4.5rem calc(50% - 50vw) 0!important;display:grid;justify-items:center;gap:1.25rem;text-align:center}
-  .night .actions{justify-content:center}
-  .night::after{content:"";width:100%;height:max(460px,41vw);background:linear-gradient(180deg,var(--do-bg),transparent 25%,transparent 75%,var(--do-bg)),
-    url("${THEME_URL}/sign-in.webp") 50% 100%/cover;image-rendering:pixelated}
-  .night h2{font-size:2.6rem;margin:0}
   @media(max-width:800px){
     .stage{left:50%;width:1072px;margin:0 0 0 -589px}
     .say{width:max-content;max-width:8.4rem;padding:.35rem .6rem;font-size:.92rem;line-height:1.25}
@@ -277,8 +270,6 @@ const STYLE = `<style>
     .otis{width:6.5rem}
     .robin,.marta{max-width:8.2rem}
     .robin{margin-left:.4rem}
-    .turn a{gap:.5rem;padding-left:.7rem;font-size:1rem}
-    .turn a b{padding-inline:.9rem}
     .you{padding:.1rem .4rem;font-size:.8rem}
   }
   @media(max-width:600px){
@@ -286,7 +277,7 @@ const STYLE = `<style>
     .top::before,.top::after{height:17rem}
     .top .login-logo{margin-top:7rem;width:200px}
     .top h1{font-size:2.6rem}
-    .top .btn{width:100%;text-align:center}
+    .top .btn,.turn .btn{width:100%;text-align:center}
     .turn h2{font-size:2.1rem}
     .steps{gap:3rem}
     .steps li,.steps li:nth-child(even){grid-template-columns:minmax(0,1fr);gap:1rem}
@@ -302,9 +293,7 @@ const STYLE = `<style>
     .sheet tbody th,.sheet td{display:block;padding:0;border:0}
     .sheet tbody th{margin-bottom:.3rem}
     .sheet td::before{content:attr(data-in) ": ";font-weight:700}
-    .night{margin-top:3rem!important}
-    .night::after{height:380px}
-  }
+  }${FIRE_STYLE}
 </style>`;
 
 const show = ({ file, alt, width, height }: Picture): string =>
@@ -337,17 +326,16 @@ export function registerAboutRoute(
 ): void {
   // Whoever is signed in already goes straight through the log-in into the town.
   const logIn = config.emailAccounts ? "Log in or sign up" : "Log in to play";
-  const enter = `<div class="actions">${
-    canTry
-      ? `<a class="btn btn-primary enter" href="/try">Try it without an account</a><a class="btn second" href="/login-screen">${logIn}</a>`
-      : `<a class="btn btn-primary enter" href="/login-screen">${logIn}</a>`
-  }</div>`;
+  const ways = canTry
+    ? `<a class="btn btn-primary enter" href="/try">Try it without an account</a><a class="btn second" href="/login-screen">${logIn}</a>`
+    : `<a class="btn btn-primary enter" href="/login-screen">${logIn}</a>`;
+  const enter = `<div class="actions">${ways}</div>`;
   const facts = `<p class="facts">${config.isFree ? "Free to play. " : ""}For adults, 18 and over. Nothing to install.</p>`;
   const body = `${STYLE}
     <section class="scene" aria-label="An evening at the fire">
       <div class="stage">${SCENE.map(says).join("")}<span class="you" aria-hidden="true">You</span></div>
       <div class="turn"><h2>The key is in your pocket.</h2>
-        <a href="${canTry ? "/try" : "/login-screen"}"><span>What do you say?</span><b>Walk in</b></a></div></section>
+        <div class="actions">${ways}<a class="btn second" href="#fire" hidden data-with-script>Answer them</a></div></div></section>
     <section id="comes-with-manytowns"><h2>What you can get up to</h2>
       <p>All of it works in every town.</p>
       <ul class="has">${MANYTOWNS_HAS.filter((one) => one.picture)
@@ -382,7 +370,7 @@ export function registerAboutRoute(
         to <a href="mailto:${ART_MAIL}">${ART_MAIL}</a> with the piece and your price, and we'll agree on both before you
         start. Your name goes in the credits, and the piece is shared under a free license, like the rest of our art.</p>
       <p>This is about Manytowns itself. Games made with it have art of their own.</p></section>
-    <section class="night"><h2>The fire is lit.</h2>${enter}</section>`;
+    ${fire(enter)}`;
 
   app.get("/about", async (_request, reply) =>
     sendPublicPage(reply, config, {
@@ -392,6 +380,7 @@ export function registerAboutRoute(
       lead: "Small pixel towns where people meet and play characters, right in your browser.",
       actions: enter + facts,
       body,
+      script: FIRE_SCRIPT_SOURCE,
       linkPicture: {
         file: "about/link.png",
         alt: "People talking round a campfire in a small pixel town",

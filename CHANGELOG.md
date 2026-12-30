@@ -187,6 +187,9 @@ What changed for people who play or run a game, newest first.
 
 ### Changed
 
+- **Visitors can say something at the fire on the page about Manytowns.** The box is now at the end of the page, takes real
+  words, and somebody at the fire answers with a written line. It says that nobody reads it. The words stay in the
+  browser. The page may run this one script and no other. The scene at the top ends on a button into the town.
 - **The Manage pages are in three groups**: Places, People and Running the game, on the first page and in the links above
   every other. The lines on the cards and at the top of the pages say in plain words what each is for. No page is gone,
   and every address is the same.
