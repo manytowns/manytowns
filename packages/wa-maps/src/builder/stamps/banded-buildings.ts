@@ -28,8 +28,8 @@ import {
   type StorefrontFamily,
   type WallFamily,
 } from "../../../packs/building-bands.ts";
-import { bentTile } from "../../../packs/bent-walls.ts";
-import { blockGroup, canBend, cornerArt } from "../../../packs/building-assembly.ts";
+import { bentTile, cityCorners, STRAIGHT_LEDGE } from "../../../packs/bent-walls.ts";
+import { blockGroup, canBend, cornerArt, stoneOf } from "../../../packs/building-assembly.ts";
 import { blockParts } from "../../../packs/building-footprint.ts";
 import { gameTops, type GameWall } from "../../game-props.ts";
 import {
@@ -166,7 +166,14 @@ const TURN_LAYERS = [
 ];
 
 /** The pieces of corners lie over each other on these, and over the two of a roof behind them. */
-const CORNER_LAYERS = ["above-props", "above-props-detail", ...TURN_LAYERS, "above-props-posts"];
+const CORNER_LAYERS = ["above-props", "above-props-detail", ...TURN_LAYERS, "above-props-posts", "above-flora"];
+const CORNER_WALL_LAYERS = [
+  "structures",
+  "structures-detail",
+  "structures-trim",
+  "flora",
+  "props",
+];
 
 const FINISH_LAYERS: Record<FinishCell["layer"], string> = {
   footing: "structures-detail",
@@ -654,14 +661,16 @@ export function withBandedBuildings<TBase extends Ctor<RoomBuilderCore & WithPre
       const records = blocks.map(({ record }) => record);
       const { cells } = blockGroup(records);
       const arts = blocks.map(({ record }) => {
-        const { family } = record.floors[0]!;
-        const fam = wallFamilies().find(({ id }) => id === family);
-        if (!fam) throw new Error(`stampFlatBlocks: unknown wall family "${family}"`);
+        const fams = record.floors.map(({ family }) => {
+          const fam = wallFamilies().find(({ id }) => id === family);
+          if (!fam) throw new Error(`stampFlatBlocks: unknown wall family "${family}"`);
+          return fam;
+        });
         const top = gameTops()[record.roofFamily];
         const flat = FLAT_ROOF_FAMILIES.find(({ id }) => id === record.roofFamily);
         if (!top && !flat) throw new Error(`stampFlatBlocks: unknown roof "${record.roofFamily}"`);
         const bent = record.corners && canBend(record) ? cornerArt(record) : undefined;
-        return { fam, top, flat, bent };
+        return { fams, top, flat, bent };
       });
       for (const { row, below, above, solid } of blockParts(records)) {
         this.placeExtent({
@@ -678,26 +687,24 @@ export function withBandedBuildings<TBase extends Ctor<RoomBuilderCore & WithPre
 
       // How many layers over whoever walks by each tile has, by the row they are anchored on.
       const layers = new Map<string, number>();
-      for (const { x, y, of, kind, around, raised, bent, over } of cells) {
-        const { fam, top, flat, bent: turned } = arts[of]!;
+      for (const { x, y, of, kind, around, raised, bent, over, floor = 0, ledge } of cells) {
+        const { fams, top, flat, bent: turned } = arts[of]!;
         const { y: back, depth } = blocks[of]!.record;
         const row = back + depth - 1;
         if (bent !== undefined) {
-          const { wall, top: roof, edge } = turned!;
+          const { walls, ledges, top: roof, edge } = turned!;
+          const wall = (ledge ? ledges : walls)[floor]!;
           const isAbove = kind === "roof" || raised || over !== undefined;
           for (const art of kind === "wall" ? [wall] : edge ? [roof, edge] : [roof]) {
             const [col, down] = bentTile(art, bent);
-            let layer = kind === "wall" ? `structures@${row}` : "";
-            if (isAbove) {
-              const depth = over ?? row;
-              const at = `${x},${y},${depth}`;
-              const used = layers.get(at) ?? (over === undefined ? 0 : 2);
-              layers.set(at, used + 1);
-              const name = CORNER_LAYERS[used];
-              if (!name) throw new Error(`stampFlatBlocks: too much lies at (${x},${y})`);
-              layer = `${name}@${depth}`;
-            }
-            this.stampInto(this.layer(layer), x, y, this.tileAt(art.pack, down, col), false);
+            const depth = over ?? row;
+            const at = `${isAbove ? "above" : "below"} ${x},${y},${depth}`;
+            const used = layers.get(at) ?? (over === undefined ? 0 : 2);
+            layers.set(at, used + 1);
+            const name = (isAbove ? CORNER_LAYERS : CORNER_WALL_LAYERS)[used];
+            if (!name) throw new Error(`stampFlatBlocks: too much lies at (${x},${y})`);
+            const layer = this.layer(`${name}@${depth}`);
+            this.stampInto(layer, x, y, this.tileAt(art.pack, down, col), false);
           }
           continue;
         }
@@ -712,7 +719,7 @@ export function withBandedBuildings<TBase extends Ctor<RoomBuilderCore & WithPre
           const { x: left } = blocks[of]!.record;
           const kinds = cityPiece(piece).w;
           this.stampCityTile(`above-props@${row}`, x, y, piece, ((x - left) * 7 + y * 3) % kinds);
-          const bricks = fam.own ? "brick-slate" : fam.id;
+          const bricks = stoneOf(fams.at(-1)!.id);
           const edge = parapetOf(bricks);
           const across = !west ? 0 : east ? 1 : 2;
           const down = !north ? 0 : south ? 1 : 2;
@@ -737,9 +744,16 @@ export function withBandedBuildings<TBase extends Ctor<RoomBuilderCore & WithPre
           });
           continue;
         }
-        const [field, detail] = raised
-          ? ["above-props", "above-props-detail"]
-          : ["structures", "structures-detail"];
+        const fam = fams[floor]!;
+        const [field, detail, trim] = raised
+          ? ["above-props", "above-props-detail", "above-props-chimneys"]
+          : ["structures", "structures-detail", "structures-trim"];
+        if (ledge) {
+          const art = cityCorners(stoneOf(fam.id)).ledge;
+          const [col, down] = bentTile(art, STRAIGHT_LEDGE);
+          const gid = this.tileAt(art.pack, down, col);
+          this.stampInto(this.layer(`${trim}@${row}`), x, y, gid, false);
+        }
         if (fam.own) {
           const [col, down] = fam.own.around[around]!;
           const gid = this.tileAt(fam.own.pack, down, col);

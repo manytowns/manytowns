@@ -53,6 +53,10 @@
             "x": 0,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Office bookcase",
+            "look": "Tall"
           }
         },
         "TALL_BOOKCASE_HALF_EMPTY": {
@@ -84,6 +88,10 @@
             "x": 0,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Office bookcase",
+            "look": "Tall, half empty"
           }
         },
         "TALL_CABINET_WITH_DOORS": {
@@ -115,6 +123,10 @@
             "x": 0,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Office cabinet",
+            "look": "With doors"
           }
         },
         "TALL_CABINET_WITH_DRAWERS": {
@@ -146,6 +158,10 @@
             "x": 0,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Office cabinet",
+            "look": "With drawers"
           }
         },
         "RECEPTION_DESK_SIDE": {
@@ -177,6 +193,10 @@
             "x": 0,
             "width": 1,
             "rows": 2
+          },
+          "group": {
+            "name": "Reception desk",
+            "facing": "turned"
           }
         },
         "LOW_BOOKCASE": {
@@ -208,6 +228,10 @@
             "x": 0,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Office bookcase",
+            "look": "Low"
           }
         },
         "OFFICE_CHAIR_S": {
@@ -240,7 +264,11 @@
             "width": 1,
             "rows": 1
           },
-          "seat": "down"
+          "seat": "down",
+          "group": {
+            "name": "Office chair",
+            "facing": "front"
+          }
         },
         "BLACK_OFFICE_DESK": {
           "rect": [
@@ -271,6 +299,10 @@
             "x": 0,
             "width": 2,
             "rows": 1
+          },
+          "group": {
+            "name": "Office desk",
+            "look": "Black"
           }
         },
         "BROWN_OFFICE_DESK": {
@@ -302,6 +334,10 @@
             "x": 0,
             "width": 2,
             "rows": 1
+          },
+          "group": {
+            "name": "Office desk",
+            "look": "Brown"
           }
         },
         "GRAY_OFFICE_DESK": {
@@ -333,6 +369,10 @@
             "x": 0,
             "width": 2,
             "rows": 1
+          },
+          "group": {
+            "name": "Office desk",
+            "look": "Gray"
           }
         },
         "RECEPTION_DESK_S": {
@@ -364,6 +404,10 @@
             "x": 0,
             "width": 3,
             "rows": 1
+          },
+          "group": {
+            "name": "Reception desk",
+            "facing": "front"
           }
         },
         "RECEPTION_DESK_N": {
@@ -395,6 +439,10 @@
             "x": 0,
             "width": 3,
             "rows": 1
+          },
+          "group": {
+            "name": "Reception desk",
+            "facing": "back"
           }
         },
         "OFFICE_CHAIR_E": {
@@ -427,7 +475,11 @@
             "width": 1,
             "rows": 1
           },
-          "seat": "right"
+          "seat": "right",
+          "group": {
+            "name": "Office chair",
+            "facing": "right"
+          }
         },
         "OFFICE_CHAIR_N": {
           "rect": [
@@ -459,7 +511,11 @@
             "width": 1,
             "rows": 1
           },
-          "seat": "up"
+          "seat": "up",
+          "group": {
+            "name": "Office chair",
+            "facing": "back"
+          }
         },
         "OFFICE_CHAIR_W": {
           "rect": [
@@ -491,7 +547,11 @@
             "width": 1,
             "rows": 1
           },
-          "seat": "left"
+          "seat": "left",
+          "group": {
+            "name": "Office chair",
+            "facing": "left"
+          }
         }
       }
     },
@@ -567,6 +627,10 @@
             "x": 0,
             "width": 2,
             "rows": 1
+          },
+          "group": {
+            "name": "Office desk",
+            "look": "White"
           }
         },
         "TELEVISION_OFF": {
@@ -594,7 +658,11 @@
           "placementAnchors": [
             "structure"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Television",
+            "look": "Off"
+          }
         },
         "TELEVISION_STATIC": {
           "rect": [
@@ -621,7 +689,11 @@
           "placementAnchors": [
             "structure"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Television",
+            "look": "Static"
+          }
         },
         "TELEVISION_TEST_CARD": {
           "rect": [
@@ -648,7 +720,11 @@
           "placementAnchors": [
             "structure"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Television",
+            "look": "Test card"
+          }
         },
         "WATER_COOLER_E": {
           "rect": [
@@ -679,6 +755,10 @@
             "x": 0,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Water cooler",
+            "facing": "right"
           }
         },
         "WATER_COOLER_S": {
@@ -710,6 +790,10 @@
             "x": 0,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Water cooler",
+            "facing": "front"
           }
         },
         "WATER_COOLER_W": {
@@ -741,6 +825,10 @@
             "x": 0,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Water cooler",
+            "facing": "left"
           }
         },
         "METAL_DESK_LAMP": {
@@ -822,7 +910,12 @@
           "placementAnchors": [
             "freestanding"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Laptop",
+            "look": "Black",
+            "facing": "back"
+          }
         },
         "BLACK_LAPTOP_S": {
           "rect": [
@@ -849,7 +942,12 @@
           "placementAnchors": [
             "freestanding"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Laptop",
+            "look": "Black",
+            "facing": "front"
+          }
         },
         "WHITE_LAPTOP_E": {
           "rect": [
@@ -876,7 +974,12 @@
           "placementAnchors": [
             "freestanding"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Laptop",
+            "look": "White",
+            "facing": "right"
+          }
         },
         "WHITE_LAPTOP_N": {
           "rect": [
@@ -903,7 +1006,12 @@
           "placementAnchors": [
             "freestanding"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Laptop",
+            "look": "White",
+            "facing": "back"
+          }
         },
         "WHITE_LAPTOP_S": {
           "rect": [
@@ -930,7 +1038,12 @@
           "placementAnchors": [
             "freestanding"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Laptop",
+            "look": "White",
+            "facing": "front"
+          }
         },
         "WHITE_LAPTOP_W": {
           "rect": [
@@ -957,7 +1070,12 @@
           "placementAnchors": [
             "freestanding"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Laptop",
+            "look": "White",
+            "facing": "left"
+          }
         },
         "MESSY_PILE_OF_PAPER": {
           "rect": [
@@ -984,7 +1102,11 @@
           "placementAnchors": [
             "freestanding"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Office papers",
+            "look": "Messy pile"
+          }
         },
         "TALL_PILE_OF_PAPER": {
           "rect": [
@@ -1011,7 +1133,11 @@
           "placementAnchors": [
             "freestanding"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Office papers",
+            "look": "Tall pile"
+          }
         },
         "SHEETS_OF_PAPER": {
           "rect": [
@@ -1038,7 +1164,11 @@
           "placementAnchors": [
             "freestanding"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Office papers",
+            "look": "Loose sheets"
+          }
         },
         "BLUE_PHONE": {
           "rect": [
@@ -1065,7 +1195,11 @@
           "placementAnchors": [
             "freestanding"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Phone",
+            "look": "Blue"
+          }
         },
         "GREEN_PHONE": {
           "rect": [
@@ -1092,7 +1226,11 @@
           "placementAnchors": [
             "freestanding"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Phone",
+            "look": "Green"
+          }
         },
         "RED_PHONE": {
           "rect": [
@@ -1119,7 +1257,11 @@
           "placementAnchors": [
             "freestanding"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Phone",
+            "look": "Red"
+          }
         },
         "WHITE_PHONE": {
           "rect": [
@@ -1146,7 +1288,11 @@
           "placementAnchors": [
             "freestanding"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Phone",
+            "look": "White"
+          }
         },
         "BLUE_RECYCLING_BIN": {
           "rect": [
@@ -1177,6 +1323,10 @@
             "x": 0,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Recycling bin",
+            "look": "Blue"
           }
         },
         "GRAY_RECYCLING_BIN": {
@@ -1208,6 +1358,10 @@
             "x": 0,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Recycling bin",
+            "look": "Gray"
           }
         },
         "GREEN_RECYCLING_BIN": {
@@ -1239,6 +1393,10 @@
             "x": 0,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Recycling bin",
+            "look": "Green"
           }
         },
         "BLACK_WASTE_BIN": {
@@ -1270,6 +1428,10 @@
             "x": 0,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Waste bin",
+            "look": "Black"
           }
         },
         "BLUE_WASTE_BIN": {
@@ -1301,6 +1463,10 @@
             "x": 0,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Waste bin",
+            "look": "Blue"
           }
         },
         "CREAM_WASTE_BIN": {
@@ -1332,6 +1498,10 @@
             "x": 0,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Waste bin",
+            "look": "Cream"
           }
         }
       }
@@ -1377,6 +1547,10 @@
             "x": 0,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Filing cabinet",
+            "look": "Cream"
           }
         },
         "GRAY_FILING_CABINET": {
@@ -1408,6 +1582,10 @@
             "x": 0,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Filing cabinet",
+            "look": "Gray"
           }
         },
         "GREEN_FILING_CABINET": {
@@ -1439,6 +1617,10 @@
             "x": 0,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Filing cabinet",
+            "look": "Green"
           }
         },
         "WHITEBOARD": {
@@ -1493,7 +1675,11 @@
           "placementAnchors": [
             "freestanding"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Computer",
+            "look": "Black"
+          }
         },
         "CREAM_COMPUTER": {
           "rect": [
@@ -1520,7 +1706,11 @@
           "placementAnchors": [
             "freestanding"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Computer",
+            "look": "Cream"
+          }
         }
       }
     }

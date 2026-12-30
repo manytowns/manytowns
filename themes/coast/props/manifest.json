@@ -2,8 +2,8 @@
   "schemaVersion": "asset-manifest@1",
   "assetType": "world_prop",
   "collectionName": "World Props",
-  "itemCount": 85,
-  "sourceDigest": "126c266ac96613bff49fd131ab92f737fe8048638dcd5978bc68b0539f8e1997",
+  "itemCount": 83,
+  "sourceDigest": "324716937226a88bb87102b4bdfebcd4eb04aa6da1bb4189288c855ed5c076d9",
   "items": [
     {
       "manifestKey": "mt:authored-coast-drawn:BEACH_BALL",
@@ -1708,15 +1708,15 @@
       "sourceDigest": "077141f69302be36946d48b421619233b627a3a55ea6d35aa6214b30fc847f2f"
     },
     {
-      "manifestKey": "mt:authored-coast-farming:ROWING_BOAT_ON_WATER_LEFT",
-      "prefabName": "ROWING_BOAT_ON_WATER_LEFT",
+      "manifestKey": "mt:authored-coast-farming:ROWING_BOAT_RIGHT",
+      "prefabName": "ROWING_BOAT_RIGHT",
       "namespace": "authored-coast-farming",
-      "displayName": "Rowing Boat On Water Left",
+      "displayName": "Rowing Boat Right",
       "presentationCategory": "mt-settlement-decor",
       "tags": [
         "mt-settlement-decor"
       ],
-      "imagePath": "props/authored-coast-farming/ROWING_BOAT_ON_WATER_LEFT.png",
+      "imagePath": "props/authored-coast-farming/ROWING_BOAT_RIGHT.png",
       "class": "prop",
       "sourceAtlas": {
         "path": "themes/coast/assets/lpc-farming/prefabs-authored-coast-farming.png",
@@ -1753,103 +1753,7 @@
       ],
       "electedLicense": "CC-BY-SA-3.0",
       "licenseShareAlike": true,
-      "sourceDigest": "392a7950d36f957c3e2c5ea17bd570e35e35d10beb05619596f23de177e415f7"
-    },
-    {
-      "manifestKey": "mt:authored-coast-farming:ROWING_BOAT_ON_WATER_RIGHT",
-      "prefabName": "ROWING_BOAT_ON_WATER_RIGHT",
-      "namespace": "authored-coast-farming",
-      "displayName": "Rowing Boat On Water Right",
-      "presentationCategory": "mt-settlement-decor",
-      "tags": [
-        "mt-settlement-decor"
-      ],
-      "imagePath": "props/authored-coast-farming/ROWING_BOAT_ON_WATER_RIGHT.png",
-      "class": "prop",
-      "sourceAtlas": {
-        "path": "themes/coast/assets/lpc-farming/prefabs-authored-coast-farming.png",
-        "packName": "props-authored-coast-farming",
-        "tileSize": 32,
-        "columns": 16,
-        "rows": 2
-      },
-      "geometry": {
-        "x": 8,
-        "y": 0,
-        "width": 4,
-        "height": 2,
-        "footprintRows": 1,
-        "overheadRows": 1,
-        "footprint": {
-          "x": 0,
-          "width": 4
-        }
-      },
-      "collisionGrid": [
-        [
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          1,
-          1,
-          1,
-          1
-        ]
-      ],
-      "electedLicense": "CC-BY-SA-3.0",
-      "licenseShareAlike": true,
-      "sourceDigest": "3b0b8dcaefbebf727df6560fa462f23916320d5719f8359d57b169e421ad8e6e"
-    },
-    {
-      "manifestKey": "mt:authored-coast-farming:ROWING_BOAT_RIGHT",
-      "prefabName": "ROWING_BOAT_RIGHT",
-      "namespace": "authored-coast-farming",
-      "displayName": "Rowing Boat Right",
-      "presentationCategory": "mt-settlement-decor",
-      "tags": [
-        "mt-settlement-decor"
-      ],
-      "imagePath": "props/authored-coast-farming/ROWING_BOAT_RIGHT.png",
-      "class": "prop",
-      "sourceAtlas": {
-        "path": "themes/coast/assets/lpc-farming/prefabs-authored-coast-farming.png",
-        "packName": "props-authored-coast-farming",
-        "tileSize": 32,
-        "columns": 16,
-        "rows": 2
-      },
-      "geometry": {
-        "x": 12,
-        "y": 0,
-        "width": 4,
-        "height": 2,
-        "footprintRows": 1,
-        "overheadRows": 1,
-        "footprint": {
-          "x": 0,
-          "width": 4
-        }
-      },
-      "collisionGrid": [
-        [
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          1,
-          1,
-          1,
-          1
-        ]
-      ],
-      "electedLicense": "CC-BY-SA-3.0",
-      "licenseShareAlike": true,
-      "sourceDigest": "73f07a1818dc45025d9b1c139e366af02219eb3e8ea6a27ea26dce11118f9867"
+      "sourceDigest": "bb1485b847d74e0c5014cdc9caee1b7385534c528c11163a45af01cd99b4b562"
     },
     {
       "manifestKey": "mt:authored-coast-food:FRESH_ANCHOVY",

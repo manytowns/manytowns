@@ -1,11 +1,15 @@
 import { eq, schema, type Db } from "@manytowns/db";
+import type { SavedShape } from "@manytowns/wa-maps/src/plan/building-shapes.ts";
 import type { WorldPropManifest } from "../../asset-registry/prop-manifest.ts";
+import { loadShapes } from "./building-shapes.ts";
 
-/** What staff changed on the Props and Materials pages, as far as the map maker goes by it. */
+/** What staff changed on the Props and Materials pages, as far as the map maker goes by it, and the
+ * buildings they kept in it. */
 export interface MapMakerChoices {
   props: readonly PropChoice[];
   /** Roofs, walls and shop fronts that are off, by their id on the Materials page. */
   offMaterials: readonly string[];
+  shapes: readonly SavedShape[];
 }
 
 export interface PropChoice {
@@ -26,7 +30,7 @@ export async function loadMapMakerChoices(
   manifest: WorldPropManifest,
 ): Promise<MapMakerChoices> {
   const { assetRegistry, worldMaterialFamilies, worlds } = schema;
-  const [rows, off] = await Promise.all([
+  const [rows, off, shapes] = await Promise.all([
     db
       .select({
         manifestKey: assetRegistry.manifestKey,
@@ -41,9 +45,11 @@ export async function loadMapMakerChoices(
       .from(worldMaterialFamilies)
       .innerJoin(worlds, eq(worlds.id, worldMaterialFamilies.worldId))
       .where(eq(worlds.isDefault, true)),
+    loadShapes(db),
   ]);
   const usual = new Map(manifest.items.map((item) => [item.manifestKey, item.displayName]));
   return {
+    shapes,
     props: rows.map(({ manifestKey, displayName, category, state }) => ({
       manifestKey,
       isOff: state === "disabled" || state === "retired",

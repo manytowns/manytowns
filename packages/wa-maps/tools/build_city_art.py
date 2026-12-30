@@ -651,7 +651,7 @@ def shelved(pieces: dict[str, Image.Image]) -> tuple[Image.Image, dict[str, dict
 def corner_sheet(victorian: Image.Image, wall: tuple, edge: Image.Image, laid: list) -> Image.Image:
     """What flat blocks of one brick need for corners that are cut off or round: its walls, the edge
     of its roof, and what is `laid` on that."""
-    left, middle, right, _ = wall
+    left, middle, right, dark = wall
 
     def art(_row: str, end: str | None) -> Image.Image:
         if end == "west":
@@ -665,7 +665,18 @@ def corner_sheet(victorian: Image.Image, wall: tuple, edge: Image.Image, laid: l
         bent_walls.bent_wall(art),
         bent_walls.bent_roof(lambda side: tile(edge, *places[side])),
         *(bent_walls.mask_roof(tile(deck, 0, 0)) for deck in laid),
+        bent_walls.bent_ledge(ledge(DARK_STONE if dark else STONE)),
     )
+
+
+def ledge(stone: dict) -> Image.Image:
+    """A line of cut stone along the top of a wall, with its shade on what is below it."""
+    out = blank(1, 1)
+    draw = ImageDraw.Draw(out)
+    for y, color in enumerate(("line", "light", "mid", "mid", "mid", "dark", "line")):
+        draw.line((0, y, T, y), fill=stone[color])
+    draw.rectangle((0, 7, T, bent_walls.LEDGE - 1), fill=(26, 21, 22, 90))
+    return out
 
 
 def main() -> None:

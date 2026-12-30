@@ -204,6 +204,8 @@ test("old backups go when asked, and nothing else", () => {
 });
 
 test("before an update it makes one, and otherwise none", () => {
+  // A backup is named after its second, and the last one was made just now.
+  Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 1000);
   const before = (at) => run(at, "backup.sh", "--before-update");
   const newer = town("update", "one", { version: "0.3.0" });
   for (const at of [first, newer])

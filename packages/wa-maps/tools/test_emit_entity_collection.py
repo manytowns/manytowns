@@ -26,7 +26,7 @@ SPEC.loader.exec_module(exporter)
 # image paths, and collision grids must not drift while authority moves to TS.
 # The 48 cars were redrawn under their own names on 2026-12-27, so their grids are new.
 BASELINE_COLLECTION_PROJECTION_SHA256 = (
-    "e34fe25f9c8cf6ed04f3f5121ba961c20650d72be663b3ff7e0664567a057718"
+    "f418f1fc0ad2a581459632ab9b9ea52a7cf061b75bd42deaab6c4704db1f86e3"
 )
 BASELINE_ITEM_COUNT = 1_339
 HOME_FURNISHING_ITEM_COUNT = 68
@@ -50,9 +50,10 @@ HOME_STATES_ITEM_COUNT = 133
 # The bunker and the workshop, in three states as well (2026-12-27).
 SHELTER_NAMESPACE = "authored-drawn-shelter"
 SHELTER_ITEM_COUNT = 84
-# Food, beds and everyday things out of LPC Revised (2026-12-28), on three sheets.
+# Food, beds and everyday things out of LPC Revised (2026-12-28), on three sheets, and
+# what grows, pecks and floats in the starter town (2026-12-30), on a fourth.
 EVERYDAY = "authored-everyday-"
-EVERYDAY_ITEM_COUNT = 147
+EVERYDAY_ITEM_COUNT = 167
 # Market stalls with cloth roofs (2026-12-28).
 MARKET_STALLS = "authored-market-stalls"
 MARKET_STALL_COUNT = 6
@@ -401,7 +402,7 @@ class EntityCollectionExporterTests(unittest.TestCase):
                     if not item["namespace"].startswith(DRAWN)
                 }
             ),
-            32,
+            33,
         )
         everyday = [item for item in manifest["items"] if item["namespace"].startswith(EVERYDAY)]
         self.assertEqual(len(everyday), EVERYDAY_ITEM_COUNT)
@@ -414,7 +415,7 @@ class EntityCollectionExporterTests(unittest.TestCase):
         self.assertLessEqual({item["presentationCategory"] for item in shelter}, sets_before)
         self.assertEqual(
             len({item["presentationCategory"] for item in manifest["items"]}),
-            58,
+            59,
         )
         self.assertTrue(
             all(item["presentationCategory"] == HOME_FURNISHING_TAG for item in home_items)

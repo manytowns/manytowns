@@ -115,7 +115,9 @@ describe("lights that are off", () => {
   const named = (name: string) => manifest.items.filter((item) => item.prefabName === name);
 
   it("every moving flame has an unlit drawing, the same one for the whole set", () => {
-    for (const { frames } of flickerSets()) {
+    // Chickens move as well, and give no light.
+    const flames = flickerSets().filter(({ frames }) => !frames[0]!.startsWith("CHICKEN_"));
+    for (const { frames } of flames) {
       expect(litProps().has(frames[0]!), frames.join()).toBe(true);
       expect(new Set(frames.map((frame) => unlitTwins()[frame])).size, frames.join()).toBe(1);
       expect(unlitTwins()[frames[0]!], frames.join()).toBeDefined();

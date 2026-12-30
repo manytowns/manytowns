@@ -1,9 +1,9 @@
 {
   "schemaVersion": "prop-presentation-taxonomy@1",
   "taxonomyRevision": 3,
-  "manifestSourceDigest": "126c266ac96613bff49fd131ab92f737fe8048638dcd5978bc68b0539f8e1997",
-  "classificationInputDigest": "4fa5d0b39c70c2edd68ee0c41eb95c96c6306d0e2e3fea7fb531ef1eb59fdd6b",
-  "itemCount": 85,
+  "manifestSourceDigest": "324716937226a88bb87102b4bdfebcd4eb04aa6da1bb4189288c855ed5c076d9",
+  "classificationInputDigest": "c2632e2113a97b44e21f7f7f5b3962a10ec5274158ed28df85eeff92da205cb0",
+  "itemCount": 83,
   "categories": [
     {
       "id": "mt-building",
@@ -516,29 +516,9 @@
       "ruleId": "game"
     },
     {
-      "manifestKey": "mt:authored-coast-farming:ROWING_BOAT_ON_WATER_LEFT",
-      "sourceDigest": "392a7950d36f957c3e2c5ea17bd570e35e35d10beb05619596f23de177e415f7",
-      "semanticInputDigest": "9c309d42021114aa2d7a9fc465cf1bf4f13bf6116db40789e4ab51f3704903ea",
-      "presentationCategory": "mt-coast",
-      "tags": [
-        "coast"
-      ],
-      "ruleId": "game"
-    },
-    {
-      "manifestKey": "mt:authored-coast-farming:ROWING_BOAT_ON_WATER_RIGHT",
-      "sourceDigest": "3b0b8dcaefbebf727df6560fa462f23916320d5719f8359d57b169e421ad8e6e",
-      "semanticInputDigest": "516e53398b189a32e651c213e3cc8b7dd38bd38789ba451ed528d273a921f3c1",
-      "presentationCategory": "mt-coast",
-      "tags": [
-        "coast"
-      ],
-      "ruleId": "game"
-    },
-    {
       "manifestKey": "mt:authored-coast-farming:ROWING_BOAT_RIGHT",
-      "sourceDigest": "73f07a1818dc45025d9b1c139e366af02219eb3e8ea6a27ea26dce11118f9867",
-      "semanticInputDigest": "9f8cf0eaa802cfb004fd6ffed212bb139e7d23a7f860829241d99f27bcc6c5d4",
+      "sourceDigest": "bb1485b847d74e0c5014cdc9caee1b7385534c528c11163a45af01cd99b4b562",
+      "semanticInputDigest": "a038f9a53b47d6f6d9eb9d49de956d47e04d71d61f5269fff3bcfee043ef2753",
       "presentationCategory": "mt-coast",
       "tags": [
         "coast"
@@ -966,5 +946,5 @@
       "ruleId": "game"
     }
   ],
-  "assignmentDigest": "55d9e048eddf36559ed411a77a3d7f5d315ef1a83e1b80cbc6eb693a0d73e919"
+  "assignmentDigest": "cdf79d9ff58ec17d8a61b778fec898d67eac88663c1ed4cc7574e3bb73bf40b6"
 }
