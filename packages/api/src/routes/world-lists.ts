@@ -65,7 +65,7 @@ const SETTINGS_STYLE = `<style>
   .settings .setting{margin:0}
   .setting{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:space-between;gap:1.5rem;min-height:18rem;padding:1.5rem;
     box-sizing:border-box;overflow:hidden;border-radius:8px;image-rendering:pixelated;
-    background:linear-gradient(90deg,var(--dark) 8%,transparent 50%),var(--scene) center/cover var(--dark)}
+    background:linear-gradient(90deg,var(--dark) 8%,transparent 50%),var(--front,none) center/cover,var(--scene) center/cover var(--dark)}
   .setting.plain{background:linear-gradient(90deg,var(--dark),var(--do-panel-2))}
   .setting h3{margin:0;flex:0 1 352px;min-width:0}
   .setting h3.words{flex:1 1 0;font:400 clamp(2rem,7cqw,3.4rem)/1 var(--font-display);color:var(--do-amber)}
@@ -88,7 +88,7 @@ const SETTINGS_STYLE = `<style>
   @container setting (max-width:639px){
     .setting{flex-direction:column;gap:0;min-height:0;padding:1rem 1rem 2.5rem;
       background:linear-gradient(180deg,var(--dark),transparent 9rem),linear-gradient(180deg,transparent 60cqw,var(--dark) 93cqw),
-        var(--phone,var(--scene)) top/auto 93.4cqw no-repeat var(--dark)}
+        var(--phone-front,none) top/auto 93.4cqw no-repeat,var(--phone,var(--scene)) top/auto 93.4cqw no-repeat var(--dark)}
     .setting.plain{padding-bottom:1rem}
     .setting h3{flex:none;width:220px;min-height:calc(65cqw - 1rem)}
     .setting h3 img{max-height:6.5rem;object-position:center}
@@ -109,7 +109,13 @@ const settingCard = (setting: Setting): string => {
   const scene = own("banner") ?? (itsHome && `${itsHome}/theme/sign-in.webp`);
   const logo = own("logo") ?? (itsHome && `${itsHome}/theme/logo.webp`);
   const panel = own("panel");
-  const pictures = { scene, phone: own("phone"), panel, post: own("post") };
+  const phone = own("phone");
+  const front = own("banner") && own("front");
+  const pictures = {
+    ...{ scene, front, phone, panel, post: own("post") },
+    // Without a picture for phones they see the wide one, and then what belongs in front of that.
+    "phone-front": phone ? own("phone-front") : front,
+  };
   const style = [
     `--dark:${look.dark ?? "var(--do-black)"}`,
     `--ink:${look.ink ?? "var(--do-ink)"}`,

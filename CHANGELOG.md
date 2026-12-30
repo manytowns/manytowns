@@ -40,10 +40,14 @@ What changed for people who play or run a game, newest first.
   `docs/a-game.md`. A game that wants none of it does nothing.
 - **A game can bring finished sheets**, its own or in place of the engine's, and the build leaves their colors as they are.
   `props/finished.json` in the game's folder names them. See "Finished sheets" in `docs/art.md`.
+- **A setting's card can have a second picture in front of the first**, see-through and in the same shape, one for
+  computers and one for phones. Each stays a file of its own, so people under one license can stand in a place under
+  another. Staff of the world that keeps the directory add and remove it with the card's other pictures.
 
 ### Changed
 
-- **To update:** a game has to change nothing. The database stays as it is, and no map has to be built again.
+- **To update:** a game has to change nothing, and no map has to be built again. The database changes by itself (0012 lets
+  `listed_setting_files` hold `front` and `phone-front`), so make a backup first.
 - **Visitors can say something at the fire on the page about Manytowns.** The box is now at the end of the page, takes real
   words, and somebody at the fire answers with a written line. It says that nobody reads it. The words stay in the
   browser. The page may run this one script and no other. The scene at the top ends on a button into the town.
