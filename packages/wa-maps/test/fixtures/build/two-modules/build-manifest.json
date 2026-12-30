@@ -2,16 +2,16 @@
   "schemaVersion": "build-manifest@1",
   "fixtureProfile": "hermetic-substitute",
   "publishable": false,
-  "contentHash": "6f2840e21da9ebac8b2abd3d2b7c27c91fd8c5b481bbee6b44a6ed07333b318e",
-  "inputSnapshotHash": "5bce6348a8a890b0e9e2daf9288bcc85bb83eb0e3b49128288cce66d0ad9e0d7",
+  "contentHash": "f9f77412e8a5d5de744c7e413eca1563b20c86e10afeb9989f86c6315babad93",
+  "inputSnapshotHash": "5668a799a8075bb7cf3f2d08d559fdedb050ff5b86e4f9e74cda3ece4d05ad78",
   "generator": {
     "schemaVersion": "compiler-fingerprint@1",
     "packageVersion": "0.0.1",
-    "gitCommitSha": "bb95cfce22cf47a12ebaf8a58ee2dbc2009ec03a",
-    "gitState": "clean",
-    "sourceTreeSha256": "7ca819005c8062e4fcd0673b482efb50a0335b1ece9ff8dd38f7bfe0f7a47c16",
-    "dirtySourceManifestSha256": null,
-    "generatorVersion": "0.0.1+git.bb95cfce22cf",
+    "gitCommitSha": "b0feecf4c72f541779b9374f1aa6f371edd6573d",
+    "gitState": "dirty",
+    "sourceTreeSha256": "36939231bf6327b9b857c2b3e349a567adf89b37fc8ec677d9b309f8627460f7",
+    "dirtySourceManifestSha256": "36939231bf6327b9b857c2b3e349a567adf89b37fc8ec677d9b309f8627460f7",
+    "generatorVersion": "0.0.1+git.b0feecf4c72f.dirty.36939231bf63",
     "mapSchemaVersion": "map-ir@1",
     "worldSchemaVersion": "world-spec@1",
     "roomSchemaVersion": "room-spec@1",
@@ -27,14 +27,14 @@
   "buildInputs": {
     "path": "build-inputs.json",
     "role": "input-snapshot",
-    "sha256": "adac9cf6b6a13542a0fde25402ac04a8648eb730cfc4c7ca401e49dbf1155302",
-    "byteLength": 15004
+    "sha256": "a91976617e785ac69c34312c158e6863a8911c67b2a79109f0358c17cc854f9f",
+    "byteLength": 15085
   },
   "validationReport": {
     "path": "validation-report.json",
     "role": "validation-report",
-    "sha256": "277fc87023df1122bee8c818e56f359769a6b5ccebaa36f28c84578f0242f90f",
-    "byteLength": 452883
+    "sha256": "db9a9d8e5c2868f721ff21c0820def5bebb8cacffcad73b3ea017b9974fa0fca",
+    "byteLength": 452902
   },
   "compatibilityProfile": {
     "oracleSha256": "c928bfd948d98f0549dbd3aa2bbafb92f5b500dc273644f59745a262f227a073",
@@ -511,8 +511,8 @@
     {
       "path": "lobby/tilesets/city-fronts.png",
       "role": "tileset",
-      "sha256": "42aefded6d688d88fe8aba3ea90b28631b8bcf48c110258f4adcf5e744a953c7",
-      "byteLength": 17761
+      "sha256": "66cef9df11ff12e8f24f3b9f604f2c7958f1333da95c82f47959e811efba9d5b",
+      "byteLength": 19240
     },
     {
       "path": "lobby/tilesets/city-streets.png",
@@ -1171,8 +1171,8 @@
     {
       "path": "modules/tilesets/city-fronts.png",
       "role": "tileset",
-      "sha256": "42aefded6d688d88fe8aba3ea90b28631b8bcf48c110258f4adcf5e744a953c7",
-      "byteLength": 17761
+      "sha256": "66cef9df11ff12e8f24f3b9f604f2c7958f1333da95c82f47959e811efba9d5b",
+      "byteLength": 19240
     },
     {
       "path": "modules/tilesets/city-streets.png",
@@ -1869,14 +1869,14 @@
     {
       "path": "artifact-digests.json",
       "role": "metadata",
-      "sha256": "1ed1d5c14e432aaccc5d4848795403a86049e8f77058a00d3577d6810ec769c3",
+      "sha256": "32843535a133b6a5a9fd8487d34b3d83b4b57f9fc391bac08d69af24bc6c9d97",
       "byteLength": 62665
     },
     {
       "path": "build-inputs.json",
       "role": "input-snapshot",
-      "sha256": "adac9cf6b6a13542a0fde25402ac04a8648eb730cfc4c7ca401e49dbf1155302",
-      "byteLength": 15004
+      "sha256": "a91976617e785ac69c34312c158e6863a8911c67b2a79109f0358c17cc854f9f",
+      "byteLength": 15085
     },
     {
       "path": "inputs/asset-catalog.json",
@@ -1977,7 +1977,7 @@
     {
       "path": "inputs/runtime-source-manifest.json",
       "role": "input-snapshot",
-      "sha256": "27d5dce9dacd27c908e066e3feff1d19f30b141fb6ac89af00e88d46ead3885e",
+      "sha256": "16e4ec98e1421ddb2de0cf124150bbc8723ad956ba9d63a61ab8c998d639fde1",
       "byteLength": 124051
     },
     {
@@ -1995,8 +1995,8 @@
     {
       "path": "validation-report.json",
       "role": "validation-report",
-      "sha256": "277fc87023df1122bee8c818e56f359769a6b5ccebaa36f28c84578f0242f90f",
-      "byteLength": 452883
+      "sha256": "db9a9d8e5c2868f721ff21c0820def5bebb8cacffcad73b3ea017b9974fa0fca",
+      "byteLength": 452902
     }
   ],
   "dependencies": [
@@ -2040,10 +2040,10 @@
       "id": "pack.city-fronts",
       "kind": "asset-pack",
       "version": "compatibility-fixture-pack-v1",
-      "contentSha256": "702bf5b73ad2c7151b4b63fa09231adb36153a0858107352455a4f5310e72102",
+      "contentSha256": "5604962745bb121f342ad4f92dbc35698604633fb6c41d06cd87fd0529051ba5",
       "catalogEntryIds": ["lpc-city-fronts"],
       "sourceInputKind": "deterministic-fixture-atlas",
-      "sourceInputSha256": ["3d0a8fc460bb647706e26ccc4fba652daac8b6883d6d96944e8eb80455c28eb9"],
+      "sourceInputSha256": ["a022bf3834032708079d6f1225d5a970bea6b13624a8eee41e417169d6902c5f"],
       "emittedArtifactPaths": [
         "lobby/tilesets/city-fronts.png",
         "modules/tilesets/city-fronts.png"

@@ -22,7 +22,7 @@ export const CHANGELOG_CATEGORIES = [
 ] as const;
 export type ChangelogCategory = (typeof CHANGELOG_CATEGORIES)[number];
 
-export const MAX_CHANGELOG_ENTRIES = 100;
+export const MAX_CHANGELOG_ENTRIES = 150;
 export const MAX_CHANGELOG_ENTRY_CHARS = 500;
 export const MAX_CHANGELOG_SOURCE_BYTES = 1024 * 1024;
 /**

@@ -172,6 +172,7 @@ packages/wa-maps/packs/*
 !packages/wa-maps/packs/balconies.ts
 !packages/wa-maps/packs/brick-fronts.ts
 !packages/wa-maps/packs/brick-fronts.generated.ts
+!packages/wa-maps/packs/building-assembly.ts
 !packages/wa-maps/packs/building-bands.ts
 !packages/wa-maps/packs/building-footprint.ts
 !packages/wa-maps/packs/cabin-fronts.ts

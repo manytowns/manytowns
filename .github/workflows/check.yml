@@ -82,6 +82,9 @@ jobs:
       - name: Test what publishes a version
         run: node --test tools/versions/check.test.mjs tools/versions/due.test.mjs
 
+      - name: Back up a small town, and restore it
+        run: node --test scripts/backup.test.mjs
+
       - name: Test
         run: pnpm test
 

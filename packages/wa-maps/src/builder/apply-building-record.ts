@@ -9,6 +9,14 @@ import {
   WALL_VICTORIAN,
   validateBuildingRecord,
 } from "../../packs/building-bands.ts";
+import { assembled, assembly, blockFronts, blockGroup, type BlockFront } from "../../packs/building-assembly.ts";
+import {
+  assemblyFault,
+  buildingMembers,
+  nearerParts,
+  openParts,
+  type BuildingMember,
+} from "../../packs/building-footprint.ts";
 import { FRONT_PREFABS, PACK_BRICK_FRONTS, windowHead } from "../../packs/brick-fronts.ts";
 import {
   CENTRED_DOORS,
@@ -50,24 +58,62 @@ import type { RoomBuilder } from "../builder.ts";
 export function applyBuildingRecord(room: RoomBuilder, record: BuildingRecord): void {
   const reason = validateBuildingRecord(record);
   if (reason) throw new Error(`applyBuildingRecord: invalid record — ${reason}`);
+  const fault = assemblyFault(record);
+  if (fault) throw new Error(`applyBuildingRecord: invalid record — ${fault}`);
+  // Every door is looked up, also one that another part hides.
+  assembly(record).forEach(resolveDoor);
+  const members = buildingMembers(assembled(openParts(record, facadePrefab)));
+  const [only] = members;
+  if (members.length === 1) {
+    applyMember(room, only!);
+    return;
+  }
+  for (const member of members) {
+    const nearer = nearerParts(members, member);
+    room.drawBehind(nearer, () => applyMember(room, member, (row) => nearer(row).drawn));
+  }
+}
+
+/** Draw what is drawn together of a building. `hidden` says what other parts have in front of what
+ * is anchored on a row. */
+function applyMember(
+  room: RoomBuilder,
+  { records }: BuildingMember,
+  hidden: (row: number) => ReadonlySet<string> = () => new Set(),
+): void {
+  const [record] = records as [BuildingRecord];
+  if (record.kind === "block") {
+    const { cells } = blockGroup(records);
+    room.stampFlatBlocks(
+      records.map((one, of) => {
+        const door = resolveDoor(one);
+        const windows = blockWindows(one, blockFronts(one, of, cells), door);
+        return { record: one, windows, ...(door ? { door } : {}) };
+      }),
+    );
+    return;
+  }
   const yBase = record.y + record.depth - 1;
   const door = resolveDoor(record);
   if (record.kind === "timber") {
     applyTimberRecord(room, record, yBase, door);
     return;
   }
-  if (record.kind === "block") {
-    room.stampFlatBlock(record, { ...(door ? { door } : {}), windows: blockWindows(record, door) });
-    return;
-  }
-  const windows = resolveWindows(record, door);
+  const unseen = hidden(yBase);
+  // The stone round a window goes with it.
+  const windows = resolveWindows(record, door).filter(({ prefab, col, rowsUp = 0 }) =>
+    Array.from({ length: prefab.w * prefab.h }, (_, i) => {
+      const [x, y] = [record.x + col + (i % prefab.w), yBase - rowsUp - Math.floor(i / prefab.w)];
+      return `${x},${y}`;
+    }).every((tile) => !unseen.has(tile)),
+  );
   const front = door && brickDoor(record, door);
   if (record.kind === "mansard") {
     room.stampMansardBuilding(record.x, yBase, record.width, {
       roofFamily: record.roofFamily,
       floors: record.floors,
       ...(record.storefront ? { storefront: record.storefront } : {}),
-    ...(record.shopLit ? { shopLit: true } : {}),
+      ...(record.shopLit ? { shopLit: true } : {}),
       ...(front ? { door: front } : {}),
       ...(windows.length ? { windows } : {}),
     });
@@ -182,19 +228,25 @@ function resolveWindows(
   });
 }
 
-/** The same for a flat block. */
+/** The same for a flat block, on each stretch of its front that is seen. */
 function blockWindows(
   record: BuildingRecord,
+  fronts: readonly BlockFront[],
   door: { prefab: Prefab; col: number } | undefined,
 ): BrickWindow[] {
   const prefab = resolveWindowStyle(record);
   if (!prefab) return [];
-  return blockWindowLayout({
-    width: record.width,
-    wallRows: blockWallRows(record),
-    window: { w: prefab.w, h: prefab.h },
-    ...(door ? { door: { col: door.col, w: door.prefab.w, h: door.prefab.h } } : {}),
-  }).map((at) => ({ prefab, ...at }));
+  return fronts.flatMap(({ col, w, low }) => {
+    const wallRows = blockWallRows(record) - low;
+    if (prefab.w > w || prefab.h > wallRows) return [];
+    const isHere = door && low === 0 && door.col >= col && door.col < col + w;
+    return blockWindowLayout({
+      width: w,
+      wallRows,
+      window: { w: prefab.w, h: prefab.h },
+      ...(isHere ? { door: { col: door.col - col, w: door.prefab.w, h: door.prefab.h } } : {}),
+    }).map((at) => ({ prefab, col: col + at.col, rowsUp: low + at.rowsUp }));
+  });
 }
 
 /** Whether it is a wall of the game's own, which takes no cut stone. */
@@ -255,7 +307,7 @@ const isOfCity = (record: BuildingRecord): boolean =>
  * any kind of building and a map without cabins does not load their art.
  */
 export function applyBuildingRecords(room: RoomBuilder, records: readonly BuildingRecord[]): void {
-  for (const { pack } of records.flatMap(buildingPacks)) {
+  for (const { pack } of records.flatMap(assembly).flatMap(buildingPacks)) {
     if (!room.hasPack(pack.name)) room.registerPack(pack);
   }
   for (const record of records) applyBuildingRecord(room, record);

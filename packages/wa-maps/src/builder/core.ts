@@ -23,6 +23,15 @@ import { INTENTIONAL_COLLISION, prop } from "../tmj.ts";
 import { WORLD_TILE_PX } from "../tile-size.ts";
 import type { TileLayerHandle } from "./kits.ts";
 
+/** Tiles in front of one part of a building, each as "x,y". */
+export interface NearerParts {
+  /** All that is drawn of them. */
+  drawn: ReadonlySet<string>;
+  walls: ReadonlySet<string>;
+  /** Where nobody can walk. */
+  solid: ReadonlySet<string>;
+}
+
 /** Mixin base constructor: the stamp/paint grammars are
  * TypeScript mixin factories over RoomBuilderCore; each takes a `Ctor<…>` base
  * so the extends-chain in builder.ts composes them into one RoomBuilder. The
@@ -271,7 +280,25 @@ export class RoomBuilderCore {
     this.collisionsLayer().outlineRect(x, y, w, h, this.colliderGid!);
   }
 
+  /**
+   * What nearer parts of the same building have in front of the one that is drawn now, by the row
+   * that one is anchored on: its roof stops at their walls, what hangs on it is left out where they
+   * hide it, and their ground is theirs (packs/building-footprint.ts).
+   */
+  protected behind: ((row: number) => NearerParts) | undefined;
+
+  /** Draw one part of a building behind the others. */
+  drawBehind(nearer: (row: number) => NearerParts, draw: () => void): void {
+    this.behind = nearer;
+    try {
+      draw();
+    } finally {
+      this.behind = undefined;
+    }
+  }
+
   clearCollision(x: number, y: number): void {
+    if (this.behind?.(y).solid.has(`${x},${y}`)) return;
     this.collisionsLayer().set(x, y, 0);
   }
 
@@ -443,7 +470,15 @@ export class RoomBuilderCore {
     feature?: { x: number; y: number }[];
     exempt?: boolean;
   }): void {
-    const { label, anchorRow, extent, footprint = [], feature = [] } = opts;
+    const { label, anchorRow, feature = [] } = opts;
+    let { extent, footprint = [] } = opts;
+    if (this.behind) {
+      const { walls, solid } = this.behind(anchorRow);
+      const isIn = (cells: ReadonlySet<string>, { x, y }: { x: number; y: number }) =>
+        cells.has(`${x},${y}`);
+      extent = extent.filter((cell) => cell.band === "below" || !isIn(walls, cell));
+      footprint = footprint.filter((cell) => !isIn(solid, cell));
+    }
     // Collision conflicts first — the most specific, actionable diagnostic
     // (a prop on a fence line / another footprint) before depth ambiguity.
     for (const cell of [...footprint, ...feature]) {
@@ -567,6 +602,10 @@ export class RoomBuilderCore {
     gid: number,
     track = true,
   ): void {
+    if (this.behind && handle.layer.name.startsWith("above-")) {
+      const row = Number(handle.layer.name.split("@")[1]);
+      if (this.behind(row).walls.has(`${x},${y}`)) return;
+    }
     if (gid !== 0 && track) {
       const idx = y * this.width + x;
       let claimed = this.stampedCells.get(handle);

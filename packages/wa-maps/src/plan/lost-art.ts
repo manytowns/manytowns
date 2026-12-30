@@ -5,6 +5,7 @@ import {
   ROOF_OWN,
   ROOF_SIDE_GABLE,
   WALL_VICTORIAN,
+  type BuildingAddition,
   type BuildingRecord,
 } from "../../packs/building-bands.ts";
 import { gameGrounds, gameJoining, gameRoofs, gameTops, gameWalls } from "../game-props.ts";
@@ -37,7 +38,13 @@ export function withoutLostArt(plan: MapPlan): { plan: MapPlan; lost: number } {
     };
   };
   // A building stays, in the engine's bricks and under one of its roofs.
-  const standing = (one: BuildingRecord): BuildingRecord => {
+  const standing = (whole: BuildingRecord): BuildingRecord => {
+    const { parts } = whole;
+    const next = parts?.map((part) => remade(part));
+    const kept = !parts || next!.every((part, i) => part === parts[i]);
+    return remade(kept ? whole : { ...whole, parts: next! });
+  };
+  const remade = <T extends BuildingRecord | BuildingAddition>(one: T): T => {
     // The engine's own have small letters.
     const isLost = ({ family }: { family: string }) =>
       /^[A-Z]/u.test(family) && !Object.hasOwn(gameWalls(), family);

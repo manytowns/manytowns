@@ -88,6 +88,8 @@ export type RoofPicture = GroundPicture;
 export interface GameWall {
   pack: string;
   tiles: readonly (readonly (readonly [number, number])[])[];
+  /** Every tile by what is around it, as in ALL_AROUND. */
+  around: Readonly<Record<string, readonly [number, number]>>;
 }
 
 type GroundTile = { x: number; y: number; corners?: string; around?: string };
@@ -486,7 +488,13 @@ export function readyProps(next?: GameProps): {
             `${name} can't be the wall or the roof of a building: its tiles have no "around".`,
           );
         }
-        const nine = { pack: sheet.packName, tiles: wallTiles(ground) };
+        const nine = {
+          pack: sheet.packName,
+          tiles: wallTiles(ground),
+          around: Object.fromEntries(
+            ground.tiles.map(({ x, y, around = "" }: GroundTile) => [around, [x, y] as const]),
+          ),
+        };
         if (ground.builds) walls[name] = nine;
         if (ground.covers) tops[name] = nine;
       }
