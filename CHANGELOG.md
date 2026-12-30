@@ -196,6 +196,10 @@ What changed for people who play or run a game, newest first.
   are enlarged, as figures always were. Before, figures looked blurry beside them. It goes for a game's own props too.
   Nothing has another size or place, and no map needs building again. A game with map sheets of its own that have no
   room between their tiles keeps those in hard pixels.
+- **People have a soft shadow at their feet, and slightly calmer colors**, so that they look as if they stand on the map
+  and not over it. Their clothes, hair and skin keep 80% of their color there. It goes for townsfolk and for figures that
+  a room's script puts down. Pages keep the full colors: the look editor, and a fight page of a game's own. A game does
+  nothing.
 - **To update:** a game with its own copy of `infra/authentik/blueprints/app-forward-auth.yaml` adds
   `whisper` and `stack` to the line for `/chat/game-table`. Without them two wolves can't write to each other, and staff
   can't set the tarot cards.
@@ -239,6 +243,8 @@ What changed for people who play or run a game, newest first.
 
 ### Fixed
 
+- **A small page at the top no longer hides what is said there**: news from the inbox, a banner, or the way to a place
+  somebody picked. It now stands below the page, and below the lantern, and moves up again when the page closes.
 - **Walls join up where they meet.** Corners and closed boxes had gaps or pieces of the wrong wall. A map gets it once it
   is built again.
 - **The Properties page opens in a town whose maps were all drawn by staff.** It failed there.

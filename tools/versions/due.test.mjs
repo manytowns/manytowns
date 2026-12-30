@@ -1,23 +1,41 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { due } from "./due.mjs";
+import { due, reachesATown } from "./due.mjs";
 
-const HOUR = 60 * 60 * 1000;
-const now = 1000 * HOUR;
-const timing = { daysBetween: 1, longestWaitInDays: 3, enoughToGo: 3 };
-const isDue = (hoursSinceVersion, ...hoursWaited) =>
-  due({
-    now,
-    lastVersion: now - hoursSinceVersion * HOUR,
-    waitingSince: hoursWaited.map((hours) => now - hours * HOUR),
-    timing,
-  }).due;
+const at = (day, hour) => Date.UTC(2030, 0, day, hour);
+const waiting = {
+  now: at(10, 14),
+  lastVersion: at(9, 20),
+  lastSubVersion: at(5, 14),
+  onMain: ["rpgjs/src/a.ts"],
+  onNext: [],
+  timing: { daysBetweenRevisions: 1, daysBetweenSubVersions: 7 },
+};
 
-test("nothing goes out when there is nothing to fix", () => assert.equal(isDue(500), false));
-test("one fix waits for more", () => assert.equal(isDue(100, 20), false));
-test("no fix waits longer than it may, asked once a day", () => {
-  assert.equal(isDue(100, 47), false);
-  assert.equal(isDue(100, 49), true);
+test("a revision goes the day after the last version, even a late one", () =>
+  assert.equal(due(waiting), "revision"));
+test("never two in a day", () =>
+  assert.equal(due({ ...waiting, lastVersion: at(10, 1) }), "nothing"));
+test("nothing goes when nothing reaches a town", () =>
+  assert.equal(due({ ...waiting, onMain: ["docs/art.md", "rpgjs/test/a.test.ts"] }), "nothing"));
+test("what asks something of a game waits for its week", () => {
+  const next = { ...waiting, onNext: ["packages/api/src/a.ts"] };
+  assert.equal(due(next), "revision");
+  assert.equal(due({ ...next, lastSubVersion: at(3, 23) }), "sub-version");
 });
-test("enough fixes go at once", () => assert.equal(isDue(100, 1, 2, 3), true));
-test("never two in a day", () => assert.equal(isDue(23, 1, 2, 3, 4), false));
+test("knows what a town gets", () => {
+  for (const file of [
+    "rpgjs/src/a.ts",
+    "assets/a.png",
+    "docker-compose.yml",
+    "infra/town/readme.txt",
+  ])
+    assert.equal(reachesATown(file), true, file);
+  for (const file of [
+    "CHANGELOG.md",
+    "packages/theme/README.md",
+    ".github/version.json",
+    "tools/a.mjs",
+  ])
+    assert.equal(reachesATown(file), false, file);
+});

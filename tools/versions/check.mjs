@@ -1,7 +1,7 @@
 // Says whether the version in .github/version.json may be published, and writes what its page
 // says. That file holds the version, and the commit that was tried in a full town. See docs/versions.md.
 //
-//   BRANCH=main node tools/versions/check.mjs [file for the page's text]
+//   node tools/versions/check.mjs [file for the page's text]
 
 import { execFileSync } from "node:child_process";
 import { appendFileSync, readFileSync, writeFileSync } from "node:fs";
@@ -12,6 +12,9 @@ const RECORD = ".github/version.json";
 // What may change after the trial: nothing that runs in a town.
 const maySkipTheTrial = (file) =>
   file === RECORD || file === "CHANGELOG.md" || (file.startsWith("docs/") && file.endsWith(".md"));
+
+// How the changelog says that a game can take a version without doing anything.
+const NOTHING_TO_DO = /^- \*\*To update:\*\* a game has to change nothing\./mu;
 
 /** The newest part of the changelog: its version, whether it has a date, and its text. */
 export function newestPart(changelog) {
@@ -31,7 +34,6 @@ export function before(version) {
 /** Every reason not to publish. None means it may go. */
 export function reasonsNotTo({
   record,
-  branch,
   triedVersion,
   triedIsIncluded,
   changedSince,
@@ -45,12 +47,14 @@ export function reasonsNotTo({
   if (!/^\d+\.\d+\.\d+$/u.test(record.version ?? ""))
     reasons.push(`${record.version} is not a version`);
   if (follows) {
-    if (branch !== "fixes")
-      reasons.push(`${record.version} has only fixes, so it goes out from the branch fixes`);
     if (!changedSinceBefore) reasons.push(`it doesn't come after v${follows}`);
     else if (changedSinceBefore.some((file) => file.startsWith("packages/db/migrations/")))
       reasons.push("it changes the database, which a revision never does");
-  } else if (branch !== "main") reasons.push(`${record.version} goes out from main`);
+    if (part.version === record.version && !NOTHING_TO_DO.test(part.text))
+      reasons.push(
+        'a revision asks nothing of a game: "**To update:** a game has to change nothing."',
+      );
+  }
   if (!/^[0-9a-f]{40}$/u.test(record.tried ?? ""))
     reasons.push("the commit that was tried in a full town is missing");
   else if (!triedIsIncluded) reasons.push(`${record.tried} was tried, but isn't part of this`);
@@ -90,7 +94,6 @@ function main(pageFile) {
     }
   };
   const record = JSON.parse(readFileSync(RECORD, "utf8"));
-  // So it is each time the fixes are merged into main.
   if (git("tag", "--list", `v${record.version}`))
     return say(false, `${record.version} is published already.`);
   const changelog = readFileSync("CHANGELOG.md", "utf8");
@@ -98,7 +101,6 @@ function main(pageFile) {
   const follows = before(record.version);
   const reasons = reasonsNotTo({
     record,
-    branch: process.env.BRANCH,
     triedVersion:
       triedIsIncluded &&
       JSON.parse(git("show", `${record.tried}:packages/api/package.json`)).version,
