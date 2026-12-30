@@ -2,6 +2,27 @@
   "schemaVersion": "asset-catalog-fixture@1",
   "records": [
     {
+      "folder": "building-fittings",
+      "title": "What hangs on walls and stands on flat roofs",
+      "vendor": "Manytowns, with AI tools",
+      "originUrls": ["https://github.com/manytowns/manytowns"],
+      "license": ["CC-BY-SA-4.0"],
+      "electedLicense": "CC-BY-SA-4.0",
+      "licenseEvidence": "CREDITS.txt",
+      "shippable": true,
+      "committable": true,
+      "camera": "lpc",
+      "categories": ["building-exterior", "props"],
+      "wang": "none",
+      "status": "active-lpc",
+      "utilized": true,
+      "creditsFile": "CREDITS.txt",
+      "authors": ["Manytowns, with AI tools"],
+      "notes": [
+        "awnings, sign boards, pipes, vents, ladders and tanks, drawn by packages/wa-maps/tools/build_fittings_art.py"
+      ]
+    },
+    {
       "folder": "lpc-beach-desert",
       "title": "[LPC] Beach / Desert",
       "vendor": "bluecarrot16",
@@ -983,6 +1004,37 @@
       "utilized": true,
       "creditsFile": "SOURCE.txt",
       "authors": ["Tuomo Untinen (Reemax)", "Nemisys", "Daniel Eddeland (daneeklu)"]
+    },
+    {
+      "folder": "lpc-sloped-roofs",
+      "title": "[LPC] Roofs, joined at corners",
+      "vendor": "bluecarrot16",
+      "originUrls": ["https://opengameart.org/content/lpc-roofs"],
+      "license": ["CC-BY-SA-3.0"],
+      "electedLicense": "CC-BY-SA-3.0",
+      "licenseEvidence": "CREDITS.txt (the pack's own, with what was changed)",
+      "shippable": true,
+      "committable": true,
+      "camera": "lpc",
+      "categories": ["roofs"],
+      "wang": "none",
+      "status": "active-lpc",
+      "utilized": true,
+      "creditsFile": "CREDITS.txt",
+      "authors": [
+        "bluecarrot16",
+        "Lanea Zimmerman (Sharm)",
+        "Michele Bucelli (Buch)",
+        "Casper Nilsson",
+        "Xenodora",
+        "Keith Karnage",
+        "NaRNeRZz",
+        "Talon (Talosaurus)",
+        "William Thompson"
+      ],
+      "notes": [
+        "made from the finished sheet of lpc-roofs (packages/wa-maps/tools/build_sloped_roofs.py)"
+      ]
     },
     {
       "folder": "lpc-streets-bc16",
