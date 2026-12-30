@@ -125,6 +125,7 @@ import {
   walkConcerns,
 } from "../src/plan/edit.ts";
 import {
+  type Facing,
   FACINGS,
   facingLike,
   type Look,
@@ -488,17 +489,29 @@ function h<K extends keyof HTMLElementTagNameMap>(
 }
 
 const NO_ZONE = "M5 9V5h4M15 5h4v4M19 15v4h-4M9 19H5v-4";
-function zoneIcon(zone: Zone | undefined): SVGSVGElement {
+function icon(d: string): SVGSVGElement {
   const make = <K extends "svg" | "path">(tag: K) =>
     document.createElementNS("http://www.w3.org/2000/svg", tag);
   const svg = make("svg");
   svg.setAttribute("viewBox", "0 0 24 24");
   svg.setAttribute("aria-hidden", "true");
   const path = make("path");
-  path.setAttribute("d", zone ? (zone.icon ?? "") : NO_ZONE);
+  path.setAttribute("d", d);
   svg.append(path);
   return svg;
 }
+const zoneIcon = (zone: Zone | undefined): SVGSVGElement =>
+  icon(zone ? (zone.icon ?? "") : NO_ZONE);
+
+/** The ways a thing can face on the map, as they lie around it: up is away from you. */
+const AROUND: readonly (readonly (Facing | undefined)[])[] = [
+  ["back-left", "back", "back-right"],
+  ["left", undefined, "right"],
+  ["front-left", "front", "front-right"],
+];
+const ARROW_UP = "M12 20V5M5.5 11.5 12 5l6.5 6.5";
+/** How far the arrow is turned, by its column and row from the middle. */
+const turnOf = (x: number, y: number): number => (Math.atan2(x, -y) * 180) / Math.PI;
 
 /** 32 letters and digits that nobody can guess. */
 const randomName = (): string =>
@@ -3181,6 +3194,53 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
   const lookName = ({ name }: Look): string =>
     /^\d+$/u.test(name) ? `Number ${name}` : name || "Plain";
 
+  /** The ways a look faces, as arrows where they lie. A way that is no direction stays a word. */
+  function facings(
+    { props }: Look,
+    prefab: string,
+    change: (prefab: string) => void,
+  ): HTMLElement[] {
+    const rows = AROUND.map((row, y) =>
+      row.flatMap((facing, x) => {
+        const one = facing && props.find((other) => other.facing === facing);
+        return one ? [{ ...one, x, y }] : [];
+      }),
+    ).filter((row) => row.length);
+    const arrows = rows.flat();
+    const hasArrows = arrows.length > 1;
+    const words = hasArrows
+      ? props.filter((one) => !arrows.some((a) => a.prop === one.prop))
+      : props;
+    const grid = h("div", { className: "ms-facings" });
+    rows.forEach((row, at) => {
+      for (const { prop, facing, x, y } of row) {
+        const arrow = icon(ARROW_UP);
+        arrow.style.transform = `rotate(${turnOf(x - 1, y - 1)}deg)`;
+        const name = FACINGS[facing];
+        const el = h("button", { type: "button", title: name }, arrow);
+        el.style.gridArea = `${at + 1} / ${x + 1}`;
+        el.setAttribute("aria-label", name);
+        el.setAttribute("aria-pressed", String(prop === prefab));
+        el.addEventListener("click", () => change(prop));
+        grid.append(el);
+      }
+    });
+    const all = h(
+      "div",
+      { className: "ms-turns", role: "group" },
+      hasArrows && grid,
+      words.length > 0 &&
+        choices(
+          words.map((one) => ({ value: one.prop, name: FACINGS[one.facing] })),
+          prefab,
+          change,
+        ),
+    );
+    all.setAttribute("aria-label", "Facing");
+    const now = props.find(({ prop }) => prop === prefab)!;
+    return [h("p", { className: "ms-facts" }, `Facing: ${FACINGS[now.facing]}`), all];
+  }
+
   /** The other looks of a thing, and the ways this look faces. */
   function variants(prefab: string, change: (prefab: string) => void): HTMLElement[] {
     const looks = looksOf(prefab, sameThing(prefab), groupOf).flatMap((look) => {
@@ -3201,13 +3261,6 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
       el.addEventListener("click", () => change(prop));
       list.append(el);
     }
-    const facings = choices(
-      now.props.map((one) => ({ value: one.prop, name: FACINGS[one.facing] })),
-      prefab,
-      change,
-    );
-    facings.setAttribute("role", "group");
-    facings.setAttribute("aria-label", "Facing");
     requestAnimationFrame(() => {
       const el = list.querySelector<HTMLElement>("[aria-pressed=true]");
       if (!el || !list.isConnected) return;
@@ -3218,7 +3271,7 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
       ...(looks.length > 1
         ? [h("p", { className: "ms-facts" }, `Look: ${lookName(now)}`), list]
         : []),
-      ...(now.props.length > 1 ? [h("p", { className: "ms-facts" }, "Facing"), facings] : []),
+      ...(now.props.length > 1 ? facings(now, prefab, change) : []),
     ];
   }
 
