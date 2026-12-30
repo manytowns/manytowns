@@ -26,6 +26,7 @@ import {
 import type { Point } from "../world/room";
 import { figureAt, type Seated } from "../world/seats";
 import { isRunning, shiftedStride, stride, type Stride } from "../world/stride";
+import { calm, roomShadows } from "./grounded";
 import { bodyOf, seatTag, sizeTag, THIN } from "./screen";
 
 /** On the ground, legs crossed. The one between them kneels. */
@@ -100,6 +101,7 @@ export function townMoves({
 }) {
   const sheets = new Map<string, Texture>();
   const seen = new Map<string, Seen>();
+  const shadows = roomShadows();
   const played = new Map<string, Played>();
   const places = new Map<string, Point>();
   const strides = new Map<string, Stride>();
@@ -116,6 +118,7 @@ export function townMoves({
     let texture = sheets.get(url);
     if (!texture) {
       texture = Texture.from(image);
+      calm(texture.source);
       sheets.set(url, texture);
     }
     return texture;
@@ -141,6 +144,7 @@ export function townMoves({
       strides.delete(id);
       faces.delete(id);
       clear(id);
+      shadows.clear(id);
     }
     for (const { id, picture, facing, at, sits, seat, isSeen, isDown, isThin } of figures) {
       const before = places.get(id);
@@ -154,8 +158,10 @@ export function townMoves({
       const body = bodyOf(id);
       if (!body) {
         clear(id);
+        shadows.clear(id);
         continue;
       }
+      if (body.texture.source.width > 1) calm(body.texture.source);
       const isSeated = id === me() ? sat !== undefined : sits;
       if (isSeated || seat) seated.add(id);
       else seated.delete(id);
@@ -181,6 +187,8 @@ export function townMoves({
       };
       draw(id, body, picture, now, chair);
       body.renderable = !now?.body && !fighting.has(id);
+      // On a seat the seat has one, and whoever lies there lies on theirs.
+      shadows.lay(id, body, picture, !chair && !isDown && !fighting.has(id));
       const own = seen.get(id);
       if (!own) continue;
       own.layer.renderable = !fighting.has(id);
@@ -320,6 +328,7 @@ export function townMoves({
     isBoarded: (id: string) => fighting.has(id),
     leave(): void {
       for (const id of [...seen.keys()]) clear(id);
+      shadows.leave();
       places.clear();
       played.clear();
       strides.clear();

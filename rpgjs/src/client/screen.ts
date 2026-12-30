@@ -2,6 +2,7 @@ import type { Container, Sprite } from "pixi.js";
 import { headOver, sizeOf } from "../../../packages/api/src/chat/rp-moves";
 import { lifts } from "./crowd";
 import { type Box, framed, isInside, movedBy } from "./framing";
+import { SHADOW_LABEL } from "./grounded";
 
 /** Tall enough to read a face, small enough to see who is coming. */
 const TILES_HIGH = 15;
@@ -295,6 +296,7 @@ export function bodyOf(id: string): Sprite | undefined {
   if (tag.body && !tag.body.destroyed && tag.body.parent) return tag.body;
   const find = (from: Container): Sprite | undefined => {
     for (const child of from.children) {
+      if (child.label === SHADOW_LABEL) continue;
       if (child !== tag.at && "texture" in child) return child as Sprite;
       const inside = find(child);
       if (inside) return inside;

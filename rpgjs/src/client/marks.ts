@@ -2,6 +2,7 @@ import { Assets, Container, Graphics, Rectangle, Sprite, Texture } from "pixi.js
 import { MIDDLE_ABOVE_FEET } from "../world/room";
 import type { RoomDark } from "./dark";
 import type { Drawn } from "./draw";
+import { calm, shadowUnder } from "./grounded";
 import { onScreen } from "./screen";
 
 /** Something a room's script puts on the map for this player only: nobody else's game is told. */
@@ -66,7 +67,6 @@ async function spriteOf(
   sprite.position.set(x, y);
   if (isPerson) {
     sprite.anchor.set(0.5, SOLES / FACING_US.height);
-    sprite.zIndex = y;
   } else {
     sprite.anchor.set(0.5);
     sprite.angle = turned;
@@ -74,15 +74,21 @@ async function spriteOf(
     const lies = y - sprite.height / 2;
     sprite.zIndex = ON_TOP.includes(look) ? Math.max(lies, depthAt({ x, y }) + 0.5) : lies;
   }
+  let whole: Container = sprite;
+  if (isPerson) {
+    calm(sheet.source);
+    whole = new Container({ children: [shadowUnder(sprite, picture), sprite] });
+    whole.zIndex = y;
+  }
   const full = isPerson && isSecret ? SEE_THROUGH : 1;
   const from = performance.now();
-  sprite.alpha = 0;
-  sprite.onRender = () => {
+  whole.alpha = 0;
+  whole.onRender = () => {
     const part = Math.min(1, (performance.now() - from) / COMES_IN_MS);
-    sprite.alpha = full * part;
-    if (part === 1) sprite.onRender = null;
+    whole.alpha = full * part;
+    if (part === 1) whole.onRender = null;
   };
-  if (!TO_TAKE.has(look)) return sprite;
+  if (!TO_TAKE.has(look)) return whole;
   sprite.position.set(0);
   const glow = new Graphics();
   for (const size of [30, 24, 18]) glow.circle(0, 0, size).fill({ color: GLOW, alpha: 0.22 });
