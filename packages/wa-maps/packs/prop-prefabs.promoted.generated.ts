@@ -6310,7 +6310,7 @@ export const PROMOTED_PROP_PREFAB_SHEETS: Record<string, PromotedPrefabSheet> = 
   "authored-everyday-garden": {
     image: "lpc-composed/prefabs-reviewed-authored-everyday-garden.png",
     packName: "props-authored-everyday-garden",
-    retone: "oklab",
+    retone: "lut",
     copyright: "[LPC] Fruit Trees, Crops, Farm, Farm Animals and Farming tilesets - bluecarrot16, Daniel Eddeland (daneeklu) et al. (CC-BY-SA-4.0; CREDITS.txt ships)",
     columns: 16,
     rows: 7,
