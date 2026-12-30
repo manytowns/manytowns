@@ -47,12 +47,13 @@
     "assetCatalog": {
       "path": "inputs/asset-catalog.json",
       "mediaType": "application/json",
-      "sha256": "2d14918529a21847ee125b5a8820e812f5e7345b1f9c6b3c10e0e4c7b369f28b",
-      "byteLength": 50316,
+      "sha256": "6d11a98ac87285593136293e8268634b7688388472b93fc9319a35cab428d2cc",
+      "byteLength": 51082,
       "catalogId": "asset-catalog",
       "schemaVersion": "asset-catalog@1",
       "catalogVersion": "live-workspace-fixture-v1",
       "selectedEntryIds": [
+        "building-fittings",
         "lpc-beach-desert",
         "lpc-brick-edging",
         "lpc-bricks",
@@ -215,10 +216,10 @@
       },
       "id": "two-module-compatibility-harness-v1",
       "runtimeSourceManifest": {
-        "byteLength": 132389,
+        "byteLength": 133933,
         "mediaType": "application/json",
         "path": "inputs/runtime-source-manifest.json",
-        "sha256": "a1e3cf05aa00716b4cf570ae880e9956fa32995e5dc79db5d4cdc4be000091bc"
+        "sha256": "6c305ff4c8231452b27a3f5a75df67a14345256047a5c4c2f0832917074d6ada"
       },
       "runtimeToolchain": {
         "architecture": "x64",
@@ -415,11 +416,11 @@
   "compiler": {
     "schemaVersion": "compiler-fingerprint@1",
     "packageVersion": "0.0.1",
-    "gitCommitSha": "1d7d1f950d7083dc962ac0e0f9dab0321feb75d9",
+    "gitCommitSha": "dceae4429015dc3b95238ff7e00c8c78c5986bc7",
     "gitState": "clean",
-    "sourceTreeSha256": "18a80bbe75b3cc5527fa5db28549893c0e7bca163236e9e4425a5200372b4ccf",
+    "sourceTreeSha256": "e1a3cf44476d8f12138e14d42d2fb75a976c6d19f33bc0fb6931071ad068d2ed",
     "dirtySourceManifestSha256": null,
-    "generatorVersion": "0.0.1+git.1d7d1f950d70",
+    "generatorVersion": "0.0.1+git.dceae4429015",
     "mapSchemaVersion": "map-ir@1",
     "worldSchemaVersion": "world-spec@1",
     "roomSchemaVersion": "room-spec@1",
