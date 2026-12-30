@@ -50,7 +50,7 @@ function expectReportManagerChrome(body: string) {
   expect(body).toContain('<body class="page-admin">');
   expect(body).toContain('href="/manager/" aria-current="page">Manage</a>');
   const managerNav = body.match(
-    /<nav class="account-strip" aria-label="Manage sections">[\s\S]*?<\/nav>/u,
+    /<nav class="account-strip manage-strip" aria-label="Manage sections">[\s\S]*?<\/nav>/u,
   )?.[0];
   expect(managerNav).toBeDefined();
   expect(managerNav).toContain('href="/manager/rooms">Rooms</a>');
@@ -340,7 +340,7 @@ describe("report admin routes", () => {
     });
     expect(staff.statusCode).toBe(200);
     expect(staff.headers["cache-control"]).toBe("no-store");
-    expect(staff.body).toContain("Player report inbox");
+    expect(staff.body).toContain("Bugs and ideas that players sent in.");
     expect(staff.body).toContain("<!doctype html>");
     expectReportManagerChrome(staff.body);
 

@@ -164,7 +164,7 @@ function historyOwner(row: StaffHousingHistoryView): string {
 }
 
 function historyTable(history: readonly StaffHousingHistoryView[]): string {
-  if (!history.length) return `<p class="dim">No property tenure has been recorded yet.</p>`;
+  if (!history.length) return `<p class="dim">Nobody has had a home or shop yet.</p>`;
   const rows = history
     .map(
       (row) =>
@@ -181,10 +181,10 @@ export function renderHousingPage(
   options: HousingPageOptions = {},
 ): string {
   if (!view) {
-    return `<div class="err-note" role="alert" data-state="housing_unavailable"><b>Property view incomplete.</b><br>The served property maps could not all be read, so no occupancy or history is shown, and authoring controls are unavailable. Reload after map-storage is healthy.</div>`;
+    return `<div class="err-note" role="alert" data-state="housing_unavailable"><b>This page can't be shown just now.</b><br>Some maps with homes or shops could not be read. Try again in a minute. If it stays like this, whoever runs the server should look at map-storage.</div>`;
   }
   if (!view.housing.plotRooms.length) {
-    return `${options.error ? `<p class="err-note" role="alert">${esc(options.error)}</p>` : ""}<p class="notes">No plots here. This page is for plots in rooms that a game builds from its own files. Homes and shops drawn on <a href="/manager/maps">Maps</a> need nothing here: players claim them at the spot. To take one away from somebody, open that player on <a href="/manager/players">Players</a>.</p>
+    return `${options.error ? `<p class="err-note" role="alert">${esc(options.error)}</p>` : ""}<p class="notes">Draw homes and shops on <a href="/manager/maps">Maps</a>, and players claim them at the spot. To take one away from somebody, open that player on <a href="/manager/players">Players</a>.</p>
   <div class="section-head"><h2>Who has had what</h2></div>
   <section class="panel panel-main">${historyTable(view.housing.history)}</section>`;
   }
@@ -203,12 +203,12 @@ export function renderHousingPage(
       ? `<p class="ok-note">Vacant live plot deleted.</p>`
       : "";
   return `${options.error ? `<p class="err-note" role="alert">${esc(options.error)}</p>` : ""}${notice}
-  <div class="section-head"><h2>Live plot studio</h2><p>Property type designation stays build-time; plot areas inside those reviewed rooms are authored live and survive releases through merge overlays.</p></div>
+  <div class="section-head"><h2>Plots</h2><p>The homes and shops in rooms this game builds from its own files. Pick a room to see what can be changed there.</p></div>
   ${view.rooms.length ? roomSelector(view.rooms, selectedPath) : ""}
   ${authoringPanel(selectedRoom, selectedPath)}
-  <div class="section-head"><h2>Property occupancy</h2><p>The served WAM is authoritative for occupancy. Claim records below are a reconciliation projection and retained tenure history.</p></div>
+  <div class="section-head"><h2>Who has what now</h2><p>The map itself decides whose a plot is. Our own record should say the same; if it doesn't, the plot is marked below.</p></div>
   <p class="statline"><b>${view.housing.units.length}</b> plot${view.housing.units.length === 1 ? "" : "s"} · <b>${vacant}</b> vacant · <b>${taken}</b> taken</p>
   ${roomSections(view)}
-  <div class="section-head"><h2>Property history</h2><p>Includes active and released home, shop, and market claims. Reassignment is intentionally unavailable; revoke through the audited player route, then let the player claim it again in the room.</p></div>
+  <div class="section-head"><h2>Who has had what</h2><p>Every home, shop and market stall, now and before. To give one to somebody else, take it away first. Then they claim it at the spot.</p></div>
   <section class="panel panel-main">${historyTable(view.housing.history)}</section>`;
 }

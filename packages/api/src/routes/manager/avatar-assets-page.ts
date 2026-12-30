@@ -430,7 +430,7 @@ export function renderAvatarAssetList(
     : `<p class="notes">No avatar assets match these filters.</p>`;
   return `${successNotice}${refreshNotice}${errorNotice}${bulkNotice}
   <p class="page-tools"><a class="mini-link" href="/manager/assets/registry-changes">Recent registry changes →</a></p>
-  <div class="section-head"><h2>Avatar catalog</h2><p>Runtime presentation and availability over the immutable LPC catalog. Slot, catalog tags, and source identity remain read-only.</p></div>
+  <div class="section-head"><h2>Avatar catalog</h2><p>The clothes, hair and other parts players make a character from. Here you can rename them, sort them, limit who can use them, and take them out of use. Their pictures can't be changed here.</p></div>
   <p class="statline"><b>${result.total}</b> matching avatar layer${result.total === 1 ? "" : "s"}</p>
   ${renderFilters(filter)}
   ${rows}
