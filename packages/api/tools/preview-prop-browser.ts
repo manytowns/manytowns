@@ -1,10 +1,11 @@
 /**
  * Read-only, loopback-only preview with explicit fixture registry rows. No database,
- * player identity, art preparation, synchronization or map build is performed.
+ * player identity, server upload, synchronization or map build is performed.
  *
- * pnpm --filter ./packages/api exec tsx tools/preview-prop-browser.ts [--port 4179] [--page-size 4]
+ * pnpm --filter ./packages/api exec tsx tools/preview-prop-browser.ts [--port 4180] [--page-size 4]
  */
 import Fastify from "fastify";
+import { build } from "esbuild";
 import { existsSync, readFileSync, readdirSync, realpathSync } from "node:fs";
 import { dirname, extname, join, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -21,6 +22,7 @@ import {
 } from "../src/asset-registry/prop-browser.ts";
 import type { WorldPropRegistryPolicyRecord } from "../src/asset-registry/prop-policy.ts";
 import { registerManagerScopeGuards } from "../src/routes/manager.ts";
+import { registerArtIntakeRoutes } from "../src/routes/manager/art-intake-routes.ts";
 import { managerLayout } from "../src/routes/manager/pages.ts";
 import {
   renderPropAssetDetail,
@@ -43,7 +45,7 @@ const flag = (name: string, fallback: number) => {
   if (!Number.isInteger(value) || value < 1) throw new Error(`Invalid ${name}`);
   return value;
 };
-const PORT = flag("--port", 4179);
+const PORT = flag("--port", 4180);
 const PAGE_SIZE = flag("--page-size", 4);
 if (PORT > 65535 || PAGE_SIZE > 60) throw new Error("Preview option is out of range");
 const ADDRESS = `http://127.0.0.1:${PORT}`;
@@ -198,6 +200,21 @@ const project = (query: PropAssetListQuery) => {
 };
 const NOTE = `<p class="notes prop-browser-fixture"><b>Read-only fixture preview.</b> These are invented registry records with existing, credited core and theme drawings. No live database, private source library or staff session is read. Lists use ${PAGE_SIZE} results per page to show the different pagination. Changes cannot be saved here.</p><p id="preview-message" role="status"></p>`;
 const INERT = `<script>document.addEventListener("submit",event=>{if(event.target.method.toLowerCase()!=="post")return;event.preventDefault();event.stopImmediatePropagation();document.getElementById("preview-message").textContent="Preview only: nothing was saved.";},true);</script>`;
+const INTAKE_NOTE = `<p role="note" style="margin:0;padding:10px 12px;border-left:3px solid #dc9a3c;flex-shrink:0"><b>Read-only intake preview.</b> No live account or database is used. Sending and review actions are disabled. Pack edits and exports stay on your computer.</p>`;
+
+const artModule = await build({
+  entryPoints: [fileURLToPath(new URL("../src/chat/rp-art.ts", import.meta.url))],
+  bundle: true,
+  format: "esm",
+  platform: "browser",
+  target: "es2022",
+  write: false,
+});
+// Ask only the real intake's three presentation routes. Its data and mutation
+// handlers are never exposed, and no session or database is supplied.
+const intake = Fastify();
+registerArtIntakeRoutes(intake, config, {} as never);
+await intake.ready();
 
 // Capture the actual scope's security headers without creating a player or a DB.
 const guardProbe = Fastify();
@@ -211,13 +228,23 @@ const frameOptions = String(gate.headers["x-frame-options"]);
 await guardProbe.close();
 
 const app = Fastify();
+app.addHook("onRequest", async (request, reply) => {
+  if (request.method !== "GET" && request.method !== "HEAD")
+    return reply
+      .code(405)
+      .type("text/plain")
+      .send(
+        "Read-only fixture preview: sending and review actions are disabled; nothing was saved.",
+      );
+});
 app.addHook("onSend", async (_request, reply, payload) => {
-  reply
-    .header("cache-control", "no-store")
-    .header("content-security-policy", csp)
-    .header("x-frame-options", frameOptions);
+  reply.header("cache-control", "no-store").header("x-frame-options", frameOptions);
+  // The pack editor has a hash-bound script and connect-src 'none'. Keep that
+  // stricter route policy instead of replacing it with the manager's default.
+  if (!reply.getHeader("content-security-policy")) reply.header("content-security-policy", csp);
   return payload;
 });
+app.addHook("onClose", async () => intake.close());
 app.get<{ Querystring: PropAssetListQuery }>("/manager/assets/props", async (request, reply) => {
   const { filter, result } = project(request.query);
   return reply
@@ -369,24 +396,34 @@ app.get<{ Params: { "*": string } }>("/assets/theme/*", async (request, reply) =
   };
   return reply.type(mime[extname(path)]!).send(readFileSync(path));
 });
-app.get("/manager/assets/add", async (_request, reply) =>
-  reply
-    .type("text/html")
-    .send(
-      managerLayout(
-        config,
-        "Add art",
-        NOTE +
-          '<h2>Add art</h2><p>The intake track provides this destination. Preparation is separate from runtime inclusion.</p><a href="/manager/assets/props">Back to props</a>',
-        { current: "props" },
-      ),
-    ),
+app.get("/chat/mod/rp-art.js", async (_request, reply) =>
+  reply.type("application/javascript").send(artModule.outputFiles[0]!.text),
 );
+app.get("/manager/assets/add/prop.json", async () => ({
+  // Existing response shape, invented presentation facts; never a staff identity.
+  staff: true,
+  you: "A maker",
+  figure: null,
+  art: [],
+}));
+for (const path of ["/assets/add", "/assets/add/prop", "/assets/add/pack"]) {
+  app.get(`/manager${path}`, async (_request, reply) => {
+    const response = await intake.inject({ method: "GET", url: path });
+    for (const header of ["content-type", "content-security-policy"])
+      if (response.headers[header]) reply.header(header, response.headers[header]);
+    const html = path.endsWith("/pack")
+      ? response.body.replace(
+          "<header>",
+          `<header>${INTAKE_NOTE.replace('style="', 'style="flex-basis:100%;')}`,
+        )
+      : path.endsWith("/prop")
+        ? response.body.replace('<nav id="tabs"', `${INTAKE_NOTE}<nav id="tabs"`)
+        : response.body.replace("</h1>", `</h1>${INTAKE_NOTE}`);
+    return reply.code(response.statusCode).send(html);
+  });
+}
 app.get("/chat/credits", async (_request, reply) =>
   reply.type("text/plain").send(readFileSync(join(ROOT, "ART-CREDITS.md"))),
-);
-app.post("/*", async (_request, reply) =>
-  reply.code(405).type("text/plain").send("Read-only fixture preview: nothing was saved."),
 );
 app.get("/", async (_request, reply) => reply.redirect("/manager/assets/props"));
 app.setErrorHandler((_error, _request, reply) =>
