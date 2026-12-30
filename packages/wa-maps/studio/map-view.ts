@@ -3,7 +3,7 @@
  * Draws a built map (its tmj) from the real tilesets, the way the game stacks
  * them. After an edit only the tiles whose stack changed are drawn again.
  */
-import type { TmjMap } from "../src/tmj.ts";
+import { FLIP_D, FLIP_H, FLIP_V, type TmjMap } from "../src/tmj.ts";
 import { shutTiles, type Layer } from "./shut-tiles.ts";
 
 export const TILE = 32;
@@ -18,7 +18,7 @@ interface Sheet {
 
 /** Layers the game uses to steer walkers, never to show anything. */
 const HIDDEN = new Set(["collisions", "start"]);
-const FLIPS = 0x1fffffff;
+const TILE_OF = ~(FLIP_H | FLIP_V | FLIP_D);
 const drawn = (tmj: TmjMap) => tmj.tilesets.filter((set) => !set.name.startsWith("synthetic"));
 
 export class MapView {
@@ -123,22 +123,28 @@ export class MapView {
       const [x, y] = [(i % tmj.width) * TILE, Math.floor(i / tmj.width) * TILE];
       context.clearRect(x, y, TILE, TILE);
       for (const raw of stack) {
-        const gid = raw & FLIPS;
+        const gid = raw & TILE_OF;
         const sheet = this.sheets.find((s) => gid >= s.first && gid <= s.last);
         if (!sheet?.image) continue;
         const id = gid - sheet.first;
+        // Turned about its middle: over its diagonal first, then left to right and top to bottom.
+        const [h, v] = [raw & FLIP_H ? -1 : 1, raw & FLIP_V ? -1 : 1];
+        const [middleX, middleY] = [x + TILE / 2, y + TILE / 2];
+        if (raw & FLIP_D) context.setTransform(0, v, h, 0, middleX, middleY);
+        else context.setTransform(h, 0, 0, v, middleX, middleY);
         context.drawImage(
           sheet.image,
           (id % sheet.columns) * pitch + this.gutter,
           Math.floor(id / sheet.columns) * pitch + this.gutter,
           TILE,
           TILE,
-          x,
-          y,
+          -TILE / 2,
+          -TILE / 2,
           TILE,
           TILE,
         );
       }
+      context.resetTransform();
     }
   }
 }

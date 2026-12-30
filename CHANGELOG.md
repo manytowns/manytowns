@@ -129,6 +129,11 @@ What changed for people who play or run a game, newest first.
 - **Bunkers and other flat blocks.** A new shape in the map maker's Buildings: a plain box with one wall, 2 to 12 tiles
   high, and its whole flat roof over it. Slits and small windows are in rows. The roof is tar, gravel or clay, or ground of
   your own, such as concrete slabs or planks.
+- **Buildings of several parts.** "Add a part" in the map maker sets a wing, an annex or a shed against a building, each
+  with its own size, walls, roof, door and windows. Drag one on the map to move only that part. Flat blocks of one height
+  share one roof, so they make an L, a U or a ring round a yard. What is nearer covers what is behind it.
+- **Floors on top.** "Add a floor on top" puts a smaller, higher block on the roof of a flat one. It moves and rises with
+  what it stands on.
 - **Your own doors and windows for buildings.** Say in `dropped-art/look.html` that a thing is a door or a window, or write
   `hangs` in the file beside its sheet, and every building can have it. The map maker shows your own walls, roofs, doors
   and windows as pictures. A game or a setting can list windows as well as doors in `props/pieces.json`.
@@ -224,6 +229,7 @@ What changed for people who play or run a game, newest first.
 - **Walls join up where they meet.** Corners and closed boxes had gaps or pieces of the wrong wall. A map gets it once it
   is built again.
 - **The Properties page opens in a town whose maps were all drawn by staff.** It failed there.
+- The map maker draws the right ends of brick walls and other mirrored pieces the right way round, as the game does.
 - "Give a paper" shows when you press somebody while you carry one..
 - Names are right over the head of somebody taller or shorter than most. They lay on the heads of tall people.
 - **Props in a claimed home are no longer an empty list in a game copied from Anytown.** Starting the game puts the list

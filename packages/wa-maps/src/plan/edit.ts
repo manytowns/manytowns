@@ -4,7 +4,13 @@
  * screen (test/map-plan-edit.test.ts).
  */
 import { areaTitle, isHeardOnly, spotRow } from "./zones.ts";
-import { buildingDoorways, buildingShape } from "../../packs/building-footprint.ts";
+import { assembly } from "../../packs/building-assembly.ts";
+import {
+  buildingDoorways,
+  buildingShape,
+  openParts,
+  partShapes,
+} from "../../packs/building-footprint.ts";
 import type { BuildingRecord } from "../../packs/building-bands.ts";
 import { CENTRED_DOORS } from "../../packs/cabin-fronts.ts";
 import { PACK_LPCR_TERRAIN } from "../../packs/lpc-revised.ts";
@@ -500,9 +506,13 @@ export function clearTrees(plan: MapPlan, from: PlanPoint, to: PlanPoint, size: 
 
 export function buildingBox(record: BuildingRecord): PlanRect {
   const shape = buildingShape(record);
-  const cells = [...shape.walls, ...shape.roof, ...shape.deck];
-  const xs = cells.map(([x]) => x);
-  const ys = cells.map(([, y]) => y);
+  return boxAround([...shape.walls, ...shape.roof, ...shape.deck].map(([x, y]) => ({ x, y })));
+}
+
+/** The smallest box with all of these tiles in it. */
+export function boxAround(tiles: readonly PlanPoint[]): PlanRect {
+  const xs = tiles.map(({ x }) => x);
+  const ys = tiles.map(({ y }) => y);
   const [x, y] = [Math.min(...xs), Math.min(...ys)];
   return { x, y, w: Math.max(...xs) - x + 1, h: Math.max(...ys) - y + 1 };
 }
@@ -829,9 +839,11 @@ export function doorsOfBuilding(plan: MapPlan, house: House): { door: PlanRect; 
     const door = frontDoor(house);
     return door ? [withWay(door)] : [];
   }
-  const name = house.door?.prefab ?? "";
-  const art = { w: PIECES[name]?.w ?? 1, centres: name in CENTRED_DOORS };
-  return buildingDoorways(house, art).map((tiles) => withWay({ ...tiles, h: 1 }));
+  return openParts(house, (door) => PIECES[door]).flatMap((part) => {
+    const name = part.door?.prefab ?? "";
+    const art = { w: PIECES[name]?.w ?? 1, centres: name in CENTRED_DOORS };
+    return buildingDoorways(part, art).map((tiles) => withWay({ ...tiles, h: 1 }));
+  });
 }
 
 /**
@@ -840,7 +852,7 @@ export function doorsOfBuilding(plan: MapPlan, house: House): { door: PlanRect; 
  */
 function belongings(plan: MapPlan, house: House): ReadonlySet<PlanArea | PlanPiece> {
   const box = isPiece(house) ? pieceBox(house) : buildingBox(house);
-  const base = isPiece(house) ? house.y : house.y + house.depth - 1;
+  const bases = isPiece(house) ? [house.y] : partShapes(house).map(({ row }) => row);
   const waysIn = (one: House) => doorsOfBuilding(plan, one).map(({ way }) => way);
   const own = waysIn(house);
   // A neighbour's front may stand within reach. The way in through it stays there.
@@ -863,26 +875,43 @@ function belongings(plan: MapPlan, house: House): ReadonlySet<PlanArea | PlanPie
       overlap(grow(box, 3), area),
   );
   const hung = plan.pieces.filter(
-    (piece) => piece.anchor === base && overlap(pieceBox(piece), box),
+    (piece) => bases.includes(piece.anchor!) && overlap(pieceBox(piece), box),
   );
   return new Set([...ways, ...spots, ...hung]);
 }
 
-/** Build a building another way. What stands on its roof goes up or down with it. */
+/** Build a building another way. What stands on the roof of a part goes up or down with it, and
+ * what hangs on one that is moved goes along. */
 export function changeBuilding(plan: MapPlan, index: number, next: BuildingRecord): MapPlan {
   const was = plan.buildings[index]!;
-  const { roof } = buildingShape(was);
+  const [before, after] = [assembly(was), assembly(next)];
+  const shapes = partShapes(was);
+  // Without one of its parts there is no telling which of the others is which.
+  const same = before.length === after.length;
   const top = (record: BuildingRecord) => Math.min(...buildingShape(record).roof.map(([, y]) => y));
-  const dy = top(next) - top(was);
-  const base = was.y + was.depth - 1;
-  const isOnRoof = ({ x, y, over, anchor }: PlanPiece) =>
-    over === true && anchor === base && roof.some(([col, row]) => col === x && row === y);
+  const moved = (piece: PlanPiece): PlanPiece => {
+    const isOn = (cells: readonly (readonly [number, number])[]) =>
+      cells.some(([x, y]) => x === piece.x && y === piece.y);
+    if (!same || piece.anchor === undefined) return piece;
+    const at = before.findIndex((part, i) => {
+      const row = part.y + part.depth - 1;
+      if (row !== piece.anchor || piece.x < part.x || piece.x >= part.x + part.width) return false;
+      return i === 0 || shapes.some((one) => one.row === row && isOn([...one.walls, ...one.roof]));
+    });
+    if (at < 0) return piece;
+    const [from, to] = [before[at]!, after[at]!];
+    const down = to.y + to.depth - (from.y + from.depth);
+    const isOnRoof =
+      piece.over === true && shapes.some(({ row, roof }) => row === piece.anchor && isOn(roof));
+    const across = down || to.width === from.width ? to.x - from.x : 0;
+    const dy = isOnRoof ? top(to) - top(from) : down;
+    if (!across && !dy && !down) return piece;
+    return { ...piece, x: piece.x + across, y: piece.y + dy, anchor: piece.anchor + down };
+  };
   return {
     ...plan,
     buildings: swap(plan.buildings, index, () => next),
-    pieces: dy
-      ? plan.pieces.map((one) => (isOnRoof(one) ? { ...one, y: one.y + dy } : one))
-      : plan.pieces,
+    pieces: plan.pieces.map(moved),
   };
 }
 

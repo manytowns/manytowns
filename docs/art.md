@@ -432,6 +432,11 @@ over it all of its flat roof, as deep as the building is. Take slits for its win
 higher wall there are more rows. Its roof can be any ground with a `block` that has nothing clear in it, such as planks,
 concrete slabs or the top of a wall.
 
+**Buildings of several parts.** "Add a part" sets one more part against a building, of any kind, and "Add a floor on top"
+puts a higher block on a flat roof. Flat blocks of one height share a roof, also around corners, so your own roof should be
+ground that joins up at its edges. In a map file these are the `parts` of a building: each is written like a building, but
+with `dx` and `dy` in place of `x` and `y`, how far its left end is east, and its front south, of the first part's.
+
 **Roofs for buildings** are cut from a picture of a house whose ridge runs along the front:
 
 ```json

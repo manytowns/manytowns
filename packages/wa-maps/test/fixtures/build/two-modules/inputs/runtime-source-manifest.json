@@ -29,15 +29,15 @@
         "geometry": {
           "tileSize": 32,
           "columns": 24,
-          "rows": 24,
+          "rows": 26,
           "margin": 0,
           "spacing": 0,
           "width": 768,
-          "height": 768
+          "height": 832
         }
       },
-      "sha256": "3d0a8fc460bb647706e26ccc4fba652daac8b6883d6d96944e8eb80455c28eb9",
-      "byteLength": 11298
+      "sha256": "a022bf3834032708079d6f1225d5a970bea6b13624a8eee41e417169d6902c5f",
+      "byteLength": 12227
     },
     {
       "packName": "city-streets",

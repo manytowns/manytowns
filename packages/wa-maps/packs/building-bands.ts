@@ -759,7 +759,21 @@ export interface BuildingRecord {
   fireEscape?: { col: number };
   /** The paving it stands on, by name, which shows round its foot. Only a map's plan lays it (plan/pads.ts). */
   pad?: string;
+  /** What else it is made of: wings, annexes, a raised middle (packs/building-assembly.ts). */
+  parts?: BuildingAddition[];
 }
+
+/** One more part of a building, set out from the left end of its first part's front. */
+export interface BuildingAddition extends Omit<BuildingRecord, "x" | "y" | "pad" | "parts"> {
+  /** How many tiles its left end is east of that. */
+  dx: number;
+  /** How many tiles its own front is south of that front. */
+  dy: number;
+}
+
+/** How many parts a building can have beside its first, and how far they can be from it. */
+export const MOST_PARTS = 12;
+export const PART_REACH = 40;
 
 /** Min footprint by kind — the stamp width floors (pyramid 4, mansard 7).
  * The mansard scaffold is authored in the ROOF frame (wall width + 2: the
@@ -867,6 +881,25 @@ function validateBlock(record: BuildingRecord): string | null {
   return null;
 }
 
+/** Each part by itself. How they stand together: assemblyFault in packs/building-footprint.ts. */
+function validateAdditions(
+  { parts }: BuildingRecord,
+  enabledFamilies?: ReadonlySet<string>,
+): string | null {
+  if (parts === undefined) return null;
+  if (!Array.isArray(parts)) return "parts must be a list";
+  if (parts.length > MOST_PARTS) return `a building has at most ${MOST_PARTS + 1} parts`;
+  for (const { dx, dy, ...part } of parts) {
+    if (![dx, dy].every((at) => Number.isInteger(at) && Math.abs(at) <= PART_REACH)) {
+      return `a part is within ${PART_REACH} tiles of the first, in whole tiles`;
+    }
+    if ("parts" in part || "pad" in part) return "a part has no parts and no base of its own";
+    const reason = validateBuildingRecord({ ...part, x: 0, y: 0 }, enabledFamilies);
+    if (reason) return reason;
+  }
+  return null;
+}
+
 /**
  * Validate a record against the code catalog + geometry. Returns null if
  * valid, else a human-readable reason (the API surfaces it as a form error).
@@ -921,6 +954,8 @@ export function validateBuildingRecord(
   }
   const iron = validateIronwork(record);
   if (iron) return iron;
+  const parted = validateAdditions(record, enabledFamilies);
+  if (parted) return parted;
   if (record.shopLit !== undefined && typeof record.shopLit !== "boolean") {
     return "shopLit is yes or no";
   }
