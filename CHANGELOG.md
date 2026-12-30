@@ -20,6 +20,7 @@ What changed for people who play or run a game, newest first.
 ### Fixed
 
 - Staff handouts and NPC replies keep their drafts in the browser when closed, until saved, mailed or discarded.
+- Paper search and type filters stay visible when fewer papers remain, so they can be cleared.
 - A look guide with a `defaultTint` and no `allowedTints` starts people with that skin. They got "amber".
 
 - In a fresh copy, `regen-assets.py` stopped halfway for a missing file. It now stops at once and names the command to run
