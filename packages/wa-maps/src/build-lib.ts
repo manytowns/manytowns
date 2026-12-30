@@ -305,6 +305,12 @@ export function buildAllRooms(opts: {
   return { rooms, lobby, galleryLegend };
 }
 
+/**
+ * The folder that has every finished sheet. Maps that staff build later show the pictures from
+ * here, and the map maker reads them here (packages/api/src/map-builder/released-art.ts).
+ */
+export const EVERY_SHEET_FOLDER = "lobby";
+
 export interface MapRuntimeArtifactWriteArgs {
   root: string;
   rooms: RoomOut[];
@@ -379,7 +385,7 @@ export function writeMapRuntimeArtifacts(args: MapRuntimeArtifactWriteArgs): voi
   }
 
   const atlases = new Map(processed.map(({ name, png }) => [name, png]));
-  const tilesetDirs = new Set<string>();
+  const sheetsUsedIn = new Map<string, Set<string>>();
   for (const room of rooms) {
     const base = join(root, room.path);
     mkdirSync(dirname(base), { recursive: true });
@@ -424,15 +430,19 @@ export function writeMapRuntimeArtifacts(args: MapRuntimeArtifactWriteArgs): voi
     }
     writeFileSync(`${base}.tmj`, JSON.stringify(room.tmj, null, 1));
     writeFileSync(`${base}.wam`, JSON.stringify(room.wam, null, 1));
-    tilesetDirs.add(dirname(base));
+    const used = sheetsUsedIn.get(dirname(base)) ?? new Set<string>();
+    sheetsUsedIn.set(dirname(base), used);
+    for (const { name } of (room.tmj as Partial<TmjMap>).tilesets ?? []) used.add(name);
     log(`built ${room.path} (.tmj + .wam)`);
   }
-  // Tileset images are map-relative: one copy per map directory.
-  for (const dir of tilesetDirs) {
+  // Tileset images are map-relative, so each map directory has a copy of those its own maps use.
+  for (const [dir, used] of sheetsUsedIn) {
     const syntheticName = buildId ? withBuildFilename("synthetic.png", buildId) : "synthetic.png";
     writeSyntheticPng(join(dir, "tilesets", syntheticName));
     if (dir.endsWith("/test")) continue; // test room stays synthetic-only
+    const all = dir === join(root, EVERY_SHEET_FOLDER);
     for (const { name, png } of processed) {
+      if (!all && !used.has(name)) continue;
       const baseName = `${name}.png`;
       const fileName = buildId ? withBuildFilename(baseName, buildId) : baseName;
       writePng(png, join(dir, "tilesets", fileName));
