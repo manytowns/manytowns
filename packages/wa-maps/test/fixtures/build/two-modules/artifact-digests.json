@@ -23,8 +23,8 @@
       }
     ]
   },
-  "inputSnapshotHash": "fe92399b72590d7cbceac736ff4e2ed9b95beb407c719598be6e8888b240d4f2",
-  "contentHash": "6fb9002721e2dadf8383264d8801c062adaab9e0ccc0a308f6d7a623f3155ef6",
+  "inputSnapshotHash": "23c87f54ab310ae1c5a4637d1e87f4321ab7ac99de20212ba07348ec38f65b32",
+  "contentHash": "e9946c9ae767f8553b75529f657686576e128e54eefb9c530aee5a51c816ad56",
   "runtimeArtifacts": [
     {
       "path": "ATTRIBUTION.md",
@@ -379,6 +379,12 @@
       "role": "tileset",
       "sha256": "52ae0fd71008672bb10450a1c0b09fc2b4d982dda0d5866e73e2c2388a30e2e7",
       "byteLength": 25122
+    },
+    {
+      "path": "lobby/tilesets/city-damage.png",
+      "role": "tileset",
+      "sha256": "90ec59f5592290ec52b5238a04bb7984a1a7d6ee20501116ba6c3e2d44afc938",
+      "byteLength": 32445
     },
     {
       "path": "lobby/tilesets/city-fronts.png",
@@ -1101,6 +1107,12 @@
       "byteLength": 25122
     },
     {
+      "path": "modules/tilesets/city-damage.png",
+      "role": "tileset",
+      "sha256": "90ec59f5592290ec52b5238a04bb7984a1a7d6ee20501116ba6c3e2d44afc938",
+      "byteLength": 32445
+    },
+    {
       "path": "modules/tilesets/city-fronts.png",
       "role": "tileset",
       "sha256": "66cef9df11ff12e8f24f3b9f604f2c7958f1333da95c82f47959e811efba9d5b",
@@ -1801,7 +1813,7 @@
     {
       "path": "build-inputs.json",
       "role": "input-snapshot",
-      "sha256": "868c74d7443975ce8eb3598e04f6290bf141ebb0f31e8750c16730a28ec977b6",
+      "sha256": "a911690d370fb944578623bd38b6f3ec3443c3da70fcedea46143dfdd8e676fd",
       "byteLength": 15004
     },
     {
@@ -1903,8 +1915,8 @@
     {
       "path": "inputs/runtime-source-manifest.json",
       "role": "input-snapshot",
-      "sha256": "73d658c3f338dc174925d36482f5717dd2ff635b44e390fc7aaae97d92a87c6e",
-      "byteLength": 130145
+      "sha256": "4d6081ce47e2f101c9fae90cd2c35ef95c9cbafd072f4fd07c8dd639af2eaac6",
+      "byteLength": 130740
     },
     {
       "path": "inputs/sprite-prefabs.json",
