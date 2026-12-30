@@ -182,6 +182,10 @@ export function layout(
 			     amber underline rail — shape + hue, and visible where aria-current alone was not. */
 			  .account-strip a[aria-current="page"], .primary-nav a[aria-current="page"] {
 			    color:var(--do-ink); border-bottom:2px solid var(--do-amber); padding-bottom:.05rem; }
+			  .manage-strip { flex-direction:column; justify-content:flex-start; }
+			  .manage-group { display:grid; grid-template-columns:8.5rem minmax(0,1fr); gap:.1rem .85rem; }
+			  .manage-group ul { display:flex; flex-wrap:wrap; gap:.3rem 1.1rem; margin:0; padding:0; list-style:none; }
+			  @media(max-width:760px){ .manage-group { grid-template-columns:1fr; } }
 			  .page-tools { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:.5rem; margin:0 0 .75rem; }
 			  /* A disclosure (e.g. the roster's create-identity form) can live inline in the
 			     action cluster as a compact button; when opened it breaks to its own full
@@ -422,7 +426,7 @@ export function layout(
 			  body.page-admin .corner-act-tl { right:auto; left:3px; }
 			  body.page-admin .corner-act-br { top:auto; bottom:3px; }
 			  body.page-admin .corner-act-bl { top:auto; right:auto; bottom:3px; left:3px; }
-			  /* Staff home: the four section tiles as a responsive grid instead of four full-width rows. */
+			  /* Staff home: each group's cards as a responsive grid. */
 			  body.page-admin .home-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:.6rem; }
 			  /* Detail grid: preview rail + form panels with EXPLICIT placement — form panels must
 			     never auto-place into the 260px rail (the sheet-grid misuse this replaces). */

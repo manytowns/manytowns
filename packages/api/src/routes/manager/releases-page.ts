@@ -46,7 +46,7 @@ function formatDate(value: Date | null): string {
  */
 function renderLive(live: LiveReleaseVersion | null): string {
   if (!live) {
-    return `<p class="dim">The live version could not be read from the release service just now. Writing and publishing notes still works; only this readout is affected.</p>`;
+    return `<p class="dim">Which version players are on can't be read here. You can still write and publish notes.</p>`;
   }
   // The resolver's reduced projection legitimately omits gitSha; render it
   // only when the full projection is available.

@@ -371,7 +371,7 @@ describe("manager releases page", () => {
 
   it("says the live version is unknown instead of leaving it blank", () => {
     const html = renderReleasesPage([], { live: null });
-    expect(html).toContain("could not be read from the release service");
+    expect(html).toContain("can't be read here");
     expect(html).toContain('name="releaseVersion" value=""');
   });
 
