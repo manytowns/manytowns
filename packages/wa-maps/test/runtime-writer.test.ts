@@ -1,6 +1,7 @@
-import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { PNG } from "pngjs";
 import { afterEach, describe, expect, it } from "vitest";
 import { shippedAttributionEntries, shippedCreditFiles } from "../src/attribution.ts";
 import { stampBuildId, writeMapRuntimeArtifacts } from "../src/build-lib.ts";
@@ -264,6 +265,53 @@ describe("side-effect-bounded map runtime writer", () => {
     const script = readFileSync(scriptPath, "utf8");
     expect(script).toContain(NPC_DRIVER_GLOBAL);
     expect(script).not.toContain(NPC_MOVEMENT_DRIVER_GLOBAL);
+  });
+
+  it("gives a folder the sheets its maps use, and the lobby every one", () => {
+    const root = mkdtempSync(join(tmpdir(), "manytowns-runtime-writer-sheets-"));
+    temporaryRoots.push(root);
+    const sheet = (name: string) => ({
+      name,
+      image: `tilesets/${name}.png`,
+      firstgid: 1,
+      tilecount: 1,
+    });
+    const room = (path: string, sheets: string[]) => ({
+      path,
+      tmj: blankMap({ tilesets: sheets.map(sheet) }),
+      wam: {},
+    });
+    const rooms = [
+      room("town", ["trees"]),
+      room("mill/ground", ["walls"]),
+      room("mill/loft", ["trees"]),
+      room("lobby/module-lobby", ["walls"]),
+      room("test/range", []),
+    ];
+    stampBuildId(rooms, "BID-4");
+
+    writeMapRuntimeArtifacts({
+      root,
+      rooms,
+      processed: ["trees", "walls", "unused"].map((name) => ({
+        name,
+        png: new PNG({ width: 2, height: 2 }),
+      })),
+      lobbyDoors: [],
+      buildId: "BID-4",
+      mainAttributionBytes: Buffer.from("captured\n"),
+      creditEntries: [],
+      log: () => {},
+    });
+
+    const sheetsIn = (folder: string) =>
+      readdirSync(join(root, folder, "tilesets"))
+        .map((file) => file.replace(".BID-4.png", ""))
+        .sort();
+    expect(sheetsIn(".")).toEqual(["synthetic", "trees"]);
+    expect(sheetsIn("mill")).toEqual(["synthetic", "trees", "walls"]);
+    expect(sheetsIn("lobby")).toEqual(["synthetic", "trees", "unused", "walls"]);
+    expect(sheetsIn("test")).toEqual(["synthetic"]);
   });
 
   it("fails closed when an injected credit authority omits a writer consumer", () => {
