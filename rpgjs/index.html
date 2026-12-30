@@ -185,11 +185,15 @@
               </button>
             </div>
             <button id="props-put">Put it here</button>
-            <button id="props-move">Move</button>
-            <button id="props-remove">Remove</button>
+            <button id="props-move" aria-describedby="props-name">Move</button>
+            <button id="props-remove" aria-describedby="props-name">Remove</button>
             <button id="props-away">Never mind</button>
           </div>
         </div>
+        <label id="props-placed-field">
+          In the room
+          <select id="props-placed"></select>
+        </label>
         <div id="props-find">
           <input
             id="props-search"
