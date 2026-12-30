@@ -12,6 +12,7 @@ What changed for people who play or run a game, newest first.
 
 - Staff handouts and NPC replies keep their drafts in the browser when closed, until saved, mailed or discarded.
 - Paper search and type filters stay visible when fewer papers remain, so they can be cleared.
+- In Props, "In the room" lets keyboard users pick existing furniture, move or remove it, cancel, and undo.
 
 ## [0.2.2] - 2026-12-30
 
