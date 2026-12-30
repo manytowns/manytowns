@@ -7,7 +7,7 @@ import { type Box, cellOf, type Exit, middleOf, type Point, TILE } from "./room.
 
 /** Where to go in one room. Without a box, being in that room is being there. */
 export interface Spot {
-  /** "maps/*.wam" */
+  /** A canonical room path under maps/ or built/. */
   room: string;
   box?: Box;
 }
@@ -23,8 +23,28 @@ export interface Lead {
 /** Standing this near the edge of it is being there. */
 const THERE_PX = TILE;
 
-/** "maps/*.wam", whatever address it is asked for at. */
-export const mapPathOf = (url: string): string => /maps\/[^?#]*\.wam/u.exec(url)?.[0] ?? "";
+/** The source room, including when its address belongs to a visitor's copy. */
+export function mapPathOf(url: string): string {
+  // Read the raw path so URL normalization cannot turn traversal into a different valid room.
+  let path = url.replace(/^[a-z][a-z\d+.-]*:\/\/[^/]+/iu, "").split(/[?#]/u)[0]!;
+  if (/%(?:2f|5c)/iu.test(path)) return "";
+  try {
+    path = decodeURIComponent(path);
+  } catch {
+    return "";
+  }
+  if (path.split("/").some((part) => part === "." || part === "..")) return "";
+  // Map storage may sit below an address prefix such as /map-storage/.
+  const stored = /(?:^|\/)((?:maps|built)\/.+\.wam)$/u.exec(path)?.[1];
+  if (!stored) return "";
+  path = stored;
+  path = path.replace(/^maps\/visits\/[^/]+\/(?=(?:maps|built)\/)/u, "");
+  if (!/^(?:maps|built)\/.+\.wam$/u.test(path) || /[\\%\u0000-\u001f\u007f]/u.test(path)) return "";
+  if (path.length > 512 || path !== path.trim()) return "";
+  if (path.split("/").some((part) => !part || part === "." || part === "..")) return "";
+  if ([".wam", "..wam", "...wam"].includes(path.split("/").at(-1)!)) return "";
+  return path;
+}
 
 const isBox = (one: any): one is Box =>
   ["x", "y", "width", "height"].every((side) => Number.isFinite(one?.[side]));

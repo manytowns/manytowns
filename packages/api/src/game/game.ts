@@ -27,6 +27,7 @@ import type { PlotCards } from "../plot-cards.ts";
 import type { EventRules } from "./events.ts";
 import type { Figures } from "./figures.ts";
 import type { MapRules } from "./maps.ts";
+import type { NavigationRules } from "./navigation.ts";
 import type { PeopleRules } from "./people.ts";
 import type { RoomRules } from "./rooms.ts";
 import type { TownRules } from "./town.ts";
@@ -79,7 +80,7 @@ export interface GameScreen {
 }
 
 export interface GameParts
-  extends RoomRules, PeopleRules, TownRules, EventRules, MapRules, VisitorRules {
+  extends RoomRules, PeopleRules, TownRules, EventRules, MapRules, VisitorRules, NavigationRules {
   /**
    * The game's own pages and answers, under /chat. Whatever needs a scope of its own, such as
    * what only another server asks, goes on `engine.app` in `open`.
