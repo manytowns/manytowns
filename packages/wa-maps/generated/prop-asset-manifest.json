@@ -372,7 +372,7 @@
       "manifestKey": "mt:authored-colonial:CLOCK_TOWER_RED",
       "prefabName": "CLOCK_TOWER_RED",
       "namespace": "authored-colonial",
-      "displayName": "Clock Tower Red",
+      "displayName": "Red Clock Tower",
       "presentationCategory": "mt-civic-fixture",
       "tags": [
         "mt-civic-fixture"
@@ -576,7 +576,7 @@
       "manifestKey": "mt:authored-colonial:OCTAGON_CAP",
       "prefabName": "OCTAGON_CAP",
       "namespace": "authored-colonial",
-      "displayName": "Octagon Cap",
+      "displayName": "Eight Sided Tower Top",
       "presentationCategory": "mt-roof-section",
       "tags": [
         "mt-roof-section"
@@ -10927,7 +10927,7 @@
       "manifestKey": "mt:authored-drawn-ruins:FLOOR_WEEDS",
       "prefabName": "FLOOR_WEEDS",
       "namespace": "authored-drawn-ruins",
-      "displayName": "Floor Weeds",
+      "displayName": "Weeds",
       "presentationCategory": "mt-ground-cover",
       "tags": [
         "mt-ground-cover"
@@ -11480,7 +11480,7 @@
       "manifestKey": "mt:authored-drawn-ruins:WINDOW_BOARDED",
       "prefabName": "WINDOW_BOARDED",
       "namespace": "authored-drawn-ruins",
-      "displayName": "Window Boarded",
+      "displayName": "Boarded Window",
       "presentationCategory": "mt-architectural-ornament",
       "tags": [
         "mt-architectural-ornament"
@@ -11522,7 +11522,7 @@
       "manifestKey": "mt:authored-drawn-ruins:WINDOW_SMASHED",
       "prefabName": "WINDOW_SMASHED",
       "namespace": "authored-drawn-ruins",
-      "displayName": "Window Smashed",
+      "displayName": "Smashed Window",
       "presentationCategory": "mt-architectural-ornament",
       "tags": [
         "mt-architectural-ornament"
@@ -23631,7 +23631,7 @@
       "manifestKey": "mt:authored-revised-seats-lights:MAILBOX_BANK",
       "prefabName": "MAILBOX_BANK",
       "namespace": "authored-revised-seats-lights",
-      "displayName": "Mailbox Bank",
+      "displayName": "Mailboxes",
       "presentationCategory": "mt-civic-fixture",
       "tags": [
         "mt-civic-fixture"
@@ -23666,7 +23666,7 @@
       "manifestKey": "mt:authored-revised-seats-lights:NOTICE_POSTER_RED",
       "prefabName": "NOTICE_POSTER_RED",
       "namespace": "authored-revised-seats-lights",
-      "displayName": "Notice Poster Red",
+      "displayName": "Poster With A Red Sun",
       "presentationCategory": "mt-banner-or-sign",
       "tags": [
         "mt-banner-or-sign"
@@ -27017,7 +27017,7 @@
       "manifestKey": "mt:authored-victorian-tenement:POST_IRON",
       "prefabName": "POST_IRON",
       "namespace": "authored-victorian-tenement",
-      "displayName": "Post Iron",
+      "displayName": "Iron Post Tall",
       "presentationCategory": "mt-civic-fixture",
       "tags": [
         "mt-civic-fixture"
@@ -27062,7 +27062,7 @@
       "manifestKey": "mt:authored-victorian-tenement:SMOKESTACK_BRICK",
       "prefabName": "SMOKESTACK_BRICK",
       "namespace": "authored-victorian-tenement",
-      "displayName": "Smokestack Brick",
+      "displayName": "Brick Smokestack",
       "presentationCategory": "mt-architectural-ornament",
       "tags": [
         "mt-architectural-ornament"
@@ -27447,7 +27447,7 @@
       "manifestKey": "mt:beach-desert:DEADTREE_BONSAI",
       "prefabName": "DEADTREE_BONSAI",
       "namespace": "beach-desert",
-      "displayName": "Deadtree Bonsai",
+      "displayName": "Bonsai",
       "presentationCategory": "mt-desert",
       "tags": [
         "mt-desert"
@@ -31449,7 +31449,7 @@
       "manifestKey": "mt:containers:ALEMBIC_ALCHEMY",
       "prefabName": "ALEMBIC_ALCHEMY",
       "namespace": "containers",
-      "displayName": "Alembic Alchemy",
+      "displayName": "Alchemy Bowl",
       "presentationCategory": "mt-containers",
       "tags": [
         "mt-containers"
@@ -36013,7 +36013,7 @@
       "manifestKey": "mt:containers:CAULDRON_MINI",
       "prefabName": "CAULDRON_MINI",
       "namespace": "containers",
-      "displayName": "Cauldron Mini",
+      "displayName": "Cauldron Stand",
       "presentationCategory": "mt-containers",
       "tags": [
         "mt-containers"
@@ -45585,7 +45585,7 @@
       "manifestKey": "mt:doors:DOOR_HATCH_HALF",
       "prefabName": "DOOR_HATCH_HALF",
       "namespace": "doors",
-      "displayName": "Door Hatch Half",
+      "displayName": "Split Door",
       "presentationCategory": "mt-doors",
       "tags": [
         "mt-doors"
@@ -47049,7 +47049,7 @@
       "manifestKey": "mt:reviewed-city-inside:DARK_GREY_STONE_PEDESTAL",
       "prefabName": "DARK_GREY_STONE_PEDESTAL",
       "namespace": "reviewed-city-inside",
-      "displayName": "Dark Grey Stone Pedestal",
+      "displayName": "Dark Gray Stone Pedestal",
       "presentationCategory": "mt-furnishing",
       "tags": [
         "mt-furnishing"
@@ -47565,7 +47565,7 @@
       "manifestKey": "mt:reviewed-city-inside:STONE_TABLET_ENGRAVED",
       "prefabName": "STONE_TABLET_ENGRAVED",
       "namespace": "reviewed-city-inside",
-      "displayName": "Stone Tablet Engraved",
+      "displayName": "Engraved Stone Tablet",
       "presentationCategory": "mt-furnishing",
       "tags": [
         "mt-furnishing"
@@ -47844,7 +47844,7 @@
       "manifestKey": "mt:reviewed-city-outside:GREY_STONE_PILLAR",
       "prefabName": "GREY_STONE_PILLAR",
       "namespace": "reviewed-city-outside",
-      "displayName": "Grey Stone Pillar",
+      "displayName": "Gray Stone Pillar",
       "presentationCategory": "mt-street-furnishing",
       "tags": [
         "mt-street-furnishing"
@@ -48255,7 +48255,7 @@
       "manifestKey": "mt:reviewed-city-outside:STONE_OBELISK_PILLAR",
       "prefabName": "STONE_OBELISK_PILLAR",
       "namespace": "reviewed-city-outside",
-      "displayName": "Stone Obelisk Pillar",
+      "displayName": "Stone Obelisk",
       "presentationCategory": "mt-banner",
       "tags": [
         "mt-banner"
@@ -48297,7 +48297,7 @@
       "manifestKey": "mt:reviewed-city-outside:STONE_SUNDIAL_PEDESTAL",
       "prefabName": "STONE_SUNDIAL_PEDESTAL",
       "namespace": "reviewed-city-outside",
-      "displayName": "Stone Sundial Pedestal",
+      "displayName": "Sundial",
       "presentationCategory": "mt-street-furnishing",
       "tags": [
         "mt-street-furnishing"
@@ -50622,7 +50622,7 @@
       "manifestKey": "mt:reviewed-home-objects:HOME_FURNISHING_WRITINGDESK",
       "prefabName": "HOME_FURNISHING_WRITINGDESK",
       "namespace": "reviewed-home-objects",
-      "displayName": "Home Furnishing Writingdesk",
+      "displayName": "Writing Desk",
       "presentationCategory": "mt-furnishing",
       "tags": [
         "mt-furnishing"
@@ -50745,7 +50745,7 @@
       "manifestKey": "mt:reviewed-interior:BAG_SHELF",
       "prefabName": "BAG_SHELF",
       "namespace": "reviewed-interior",
-      "displayName": "Bag Shelf",
+      "displayName": "Sacks On A Shelf",
       "presentationCategory": "mt-furnishing",
       "tags": [
         "mt-furnishing"
@@ -50784,7 +50784,7 @@
       "manifestKey": "mt:reviewed-interior:BOOK_COUNTERTOP",
       "prefabName": "BOOK_COUNTERTOP",
       "namespace": "reviewed-interior",
-      "displayName": "Book Countertop",
+      "displayName": "Books On A Counter",
       "presentationCategory": "mt-furnishing",
       "tags": [
         "mt-furnishing"
@@ -51480,7 +51480,7 @@
       "manifestKey": "mt:reviewed-interior:HEARTH_FIXTURE_EXTENTION",
       "prefabName": "HEARTH_FIXTURE_EXTENTION",
       "namespace": "reviewed-interior",
-      "displayName": "Hearth Fixture Extention",
+      "displayName": "Hearth Tiles",
       "presentationCategory": "mt-furnishing",
       "tags": [
         "mt-furnishing"
@@ -52759,7 +52759,7 @@
       "manifestKey": "mt:reviewed-interior:HOUSEHOLD_OBJECT_WALL_SHIELD",
       "prefabName": "HOUSEHOLD_OBJECT_WALL_SHIELD",
       "namespace": "reviewed-interior",
-      "displayName": "Household Object Wall Shield",
+      "displayName": "Shield On Wall",
       "presentationCategory": "mt-furnishing",
       "tags": [
         "mt-furnishing"
@@ -52837,7 +52837,7 @@
       "manifestKey": "mt:reviewed-interior:HOUSEHOLD_OBJECT_WATERBOX",
       "prefabName": "HOUSEHOLD_OBJECT_WATERBOX",
       "namespace": "reviewed-interior",
-      "displayName": "Household Object Waterbox",
+      "displayName": "Chest Of Water",
       "presentationCategory": "mt-furnishing",
       "tags": [
         "mt-furnishing"
@@ -57367,7 +57367,7 @@
       "manifestKey": "mt:reviewed-medieval:KNIVES_SMALL",
       "prefabName": "KNIVES_SMALL",
       "namespace": "reviewed-medieval",
-      "displayName": "Knives Small",
+      "displayName": "Small Knives",
       "presentationCategory": "mt-furnishing",
       "tags": [
         "mt-furnishing"
@@ -57671,7 +57671,7 @@
       "manifestKey": "mt:reviewed-medieval:MARKET_HANGING_SHEILD_TOWER",
       "prefabName": "MARKET_HANGING_SHEILD_TOWER",
       "namespace": "reviewed-medieval",
-      "displayName": "Market Hanging Sheild Tower",
+      "displayName": "Hanging Shield Sign",
       "presentationCategory": "mt-curtain",
       "tags": [
         "mt-curtain"
@@ -57713,7 +57713,7 @@
       "manifestKey": "mt:reviewed-medieval:MARKET_OVERHANG_GREEN_LEFT",
       "prefabName": "MARKET_OVERHANG_GREEN_LEFT",
       "namespace": "reviewed-medieval",
-      "displayName": "Market Overhang Green Left",
+      "displayName": "Striped Awning Green",
       "presentationCategory": "mt-agricultural",
       "tags": [
         "mt-agricultural"
@@ -57761,7 +57761,7 @@
       "manifestKey": "mt:reviewed-medieval:MARKET_POST_GREEN",
       "prefabName": "MARKET_POST_GREEN",
       "namespace": "reviewed-medieval",
-      "displayName": "Market Post Green",
+      "displayName": "Striped Booth Green",
       "presentationCategory": "mt-market",
       "tags": [
         "mt-market"
@@ -58759,7 +58759,7 @@
       "manifestKey": "mt:reviewed-medieval:STAGE_OR_GALLERY",
       "prefabName": "STAGE_OR_GALLERY",
       "namespace": "reviewed-medieval",
-      "displayName": "Stage Or Gallery",
+      "displayName": "Stage With Steps",
       "presentationCategory": "mt-market",
       "tags": [
         "mt-market"
@@ -61737,7 +61737,7 @@
       "manifestKey": "mt:reviewed-medieval:WOOD_OUTHOUSE",
       "prefabName": "WOOD_OUTHOUSE",
       "namespace": "reviewed-medieval",
-      "displayName": "Wood Outhouse",
+      "displayName": "Outhouse",
       "presentationCategory": "mt-civic-fixture",
       "tags": [
         "mt-civic-fixture"
@@ -70873,7 +70873,7 @@
       "manifestKey": "mt:reviewed-ruins:DESERT_RUIN_COLUMN_DECAL",
       "prefabName": "DESERT_RUIN_COLUMN_DECAL",
       "namespace": "reviewed-ruins",
-      "displayName": "Desert Ruin Column Decal",
+      "displayName": "Column Shadow",
       "presentationCategory": "mt-architecture",
       "tags": [
         "mt-architecture"
@@ -71645,7 +71645,7 @@
       "manifestKey": "mt:reviewed-ruins:DESERT_RUIN_STRUCTURE_SCRUBBUSH",
       "prefabName": "DESERT_RUIN_STRUCTURE_SCRUBBUSH",
       "namespace": "reviewed-ruins",
-      "displayName": "Desert Ruin Structure Scrubbush",
+      "displayName": "Dry Desert Bush",
       "presentationCategory": "mt-architecture",
       "tags": [
         "mt-architecture"

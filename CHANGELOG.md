@@ -120,9 +120,10 @@ What changed for people who play or run a game, newest first.
   computer and out of git. See "Your own sheets" in `docs/art.md`.
 - A page, `dropped-art/look.html`, shows what was found on each sheet. Name things there, and put right what was cut wrong,
   or is too small or too large beside people. In the file beside a sheet, `tile` gives one thing any size.
-- **Things that come in several looks and facings are one entry in the map maker.** Pick a chair, then its color and which
-  way it faces. A chair that is on the map can change both. This is for your own art, once `group`, `look` and `facing`
-  say what belongs together, and `kind` gives it a shelf. See "Looks and facings" in `docs/art.md`.
+- **Things that come in several looks and facings are one entry in the map maker**, the engine's own too: the furniture
+  shelf goes from 357 pictures to 68. Pick a chair, then its color and which way it faces, also when it is on the map
+  already. Props keep their names, so maps stay as they are. One that staff gave another name is listed by itself. For
+  your own art, say what belongs together with `group`, `look` and `facing`. See "Looks and facings" in `docs/art.md`.
 - **Buildings of your own walls and roofs.** The walls on RPG Maker's `A4` sheets in `dropped-art` can be picked for each
   floor of a building in the map maker, under any roof. A roof can be cut from a picture of a house and is then as long
   as the building. See "Your own sheets" in `docs/art.md`. Other sheets of ground can say the same, with `builds` and

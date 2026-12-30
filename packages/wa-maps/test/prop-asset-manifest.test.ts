@@ -18,7 +18,7 @@ import {
 
 // The 48 cars were redrawn under their own names on 2026-12-27, so their grids are new.
 const BASELINE_COLLECTION_PROJECTION_SHA256 =
-  "e34fe25f9c8cf6ed04f3f5121ba961c20650d72be663b3ff7e0664567a057718";
+  "9d986c59c2e80ea58fb73ca7b2a4b4f694783e3ecdd05c9be6929df410c9562d";
 const BASELINE_ITEM_COUNT = 1_339;
 const HOME_FURNISHING_ITEM_COUNT = 68;
 // The second cut of LPC Revised (2026-12-23) is one source of its own. Most of

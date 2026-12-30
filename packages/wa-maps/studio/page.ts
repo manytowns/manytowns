@@ -151,12 +151,18 @@ import {
   walkConcerns,
 } from "../src/plan/edit.ts";
 import {
+  type Facing,
   FACINGS,
   facingLike,
+  liesOnly,
+  wayOf,
   type Look,
   looksOf,
+  looksTogether,
   oneOfEach,
+  type PropGroup,
   shelvesByKind,
+  thingKey,
 } from "../src/prop-groups.ts";
 import { allPieces, gamePieces, setGamePieces, type GamePieces } from "../src/game-pieces.ts";
 import {
@@ -165,7 +171,6 @@ import {
   gameRoofs,
   gameTops,
   gameWalls,
-  gameGroup,
   gameLabel,
   groundShelf,
   setGameProps,
@@ -207,6 +212,7 @@ import { withoutLostArt } from "../src/plan/lost-art.ts";
 import { artOf, PIECES } from "../src/plan/pieces.ts";
 import type { Prefab } from "../src/builder.ts";
 import { stretchSizes } from "../src/stretch.ts";
+import { thingGroup } from "../src/plan/thing-group.ts";
 import { readMapPlan } from "../src/plan/read-plan.ts";
 import {
   areaTitle,
@@ -511,17 +517,29 @@ function h<K extends keyof HTMLElementTagNameMap>(
 }
 
 const NO_ZONE = "M5 9V5h4M15 5h4v4M19 15v4h-4M9 19H5v-4";
-function zoneIcon(zone: Zone | undefined): SVGSVGElement {
+function icon(d: string): SVGSVGElement {
   const make = <K extends "svg" | "path">(tag: K) =>
     document.createElementNS("http://www.w3.org/2000/svg", tag);
   const svg = make("svg");
   svg.setAttribute("viewBox", "0 0 24 24");
   svg.setAttribute("aria-hidden", "true");
   const path = make("path");
-  path.setAttribute("d", zone ? (zone.icon ?? "") : NO_ZONE);
+  path.setAttribute("d", d);
   svg.append(path);
   return svg;
 }
+const zoneIcon = (zone: Zone | undefined): SVGSVGElement =>
+  icon(zone ? (zone.icon ?? "") : NO_ZONE);
+
+/** The ways a thing can face on the map, as they lie around it: up is away from you. */
+const AROUND: readonly (readonly (Facing | undefined)[])[] = [
+  ["back-left", "back", "back-right"],
+  ["left", undefined, "right"],
+  ["front-left", "front", "front-right"],
+];
+const ARROW_UP = "M12 20V5M5.5 11.5 12 5l6.5 6.5";
+/** How far the arrow is turned, by its column and row from the middle. */
+const turnOf = (x: number, y: number): number => (Math.atan2(x, -y) * 180) / Math.PI;
 
 /** 32 letters and digits that nobody can guess. */
 const randomName = (): string =>
@@ -542,6 +560,9 @@ const plain = (name: string): string => {
   const own = PROP_DISPLAY_NAMES[name];
   return own ? own[0]! + own.slice(1).toLowerCase() : spelled(name);
 };
+/** The thing it is a look or a facing of. One that staff gave a name of its own stands alone. */
+const groupOf = (name: string): PropGroup | undefined =>
+  Object.hasOwn(given, name) ? undefined : thingGroup(name);
 
 export async function startStudio(root: HTMLElement, config: StudioConfig): Promise<void> {
   setGameZones(config.zones ?? []);
@@ -625,15 +646,27 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
   };
   const slab = { kind: "deck" as "deck" | "rock" | "closed" };
   const things = { shelf: 0, prefab: "", find: "" };
-  const { shelves: otherShelves, kinds } = shelvesByKind(config.shelves, gameGroup);
+  const { shelves: otherShelves, kinds } = shelvesByKind(config.shelves, groupOf);
   const thingShelves = [...otherShelves, ...kinds];
   /** What is on the shelves of each thing that has looks or facings. */
   const ofThing = new Map<string, string[]>();
   for (const prop of thingShelves.flatMap(({ pieces }) => pieces)) {
-    const name = gameGroup(prop)?.name;
-    if (name !== undefined) ofThing.set(name, [...(ofThing.get(name) ?? []), prop]);
+    const group = groupOf(prop);
+    if (!group) continue;
+    const key = thingKey(group);
+    ofThing.set(key, [...(ofThing.get(key) ?? []), prop]);
   }
-  const sameThing = (prop: string): string[] => ofThing.get(gameGroup(prop)?.name ?? "") ?? [];
+  const sameThing = (prop: string): string[] => {
+    const group = groupOf(prop);
+    return (group && ofThing.get(thingKey(group))) ?? [];
+  };
+  /** For a search, where a thing may stand on two shelves. */
+  const everything = looksTogether(
+    thingShelves.flatMap(({ pieces }) => pieces),
+    groupOf,
+  );
+  /** A thing without its look, which is picked after it. */
+  const called = (name: string): string => groupOf(name)?.name ?? plain(name);
   const floor = { lay: true, name: "" };
   const rug = { color: 1 };
   const table = { cloth: false };
@@ -2902,13 +2935,13 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
           const art = PIECES[one]!;
           return art.stretch && isKind(art) && !missing.has(art.pack);
         }),
-      gameGroup,
+      groupOf,
     );
     if (!names.length) return [];
     const list = h("div", { className: "ms-shelf" });
     for (const one of names) {
-      const el = h("button", { type: "button", title: plain(one) }, picture(one, 60));
-      el.setAttribute("aria-label", plain(one));
+      const el = h("button", { type: "button", title: called(one) }, picture(one, 60));
+      el.setAttribute("aria-label", called(one));
       el.addEventListener("click", () => {
         things.prefab = one;
         setTool("things");
@@ -3215,11 +3248,57 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
     return { ...rest, prefab, ...size };
   }
 
-  const lookName = ({ name }: Look): string => name || "Plain";
+  const lookName = ({ name }: Look): string =>
+    /^\d+$/u.test(name) ? `Number ${name}` : name || "Plain";
+
+  /** All the ways round, gray where the look isn't drawn. One that lies across lights two of them. */
+  function facings(
+    { props }: Look,
+    lies: boolean,
+    prefab: string,
+    change: (prefab: string) => void,
+  ): HTMLElement[] {
+    const now = props.find(({ prop }) => prop === prefab)!;
+    const ways = props.map((one) => ({ ...one, ...wayOf(one.facing, props, lies) }));
+    const grid = h("div", { className: "ms-facings", role: "group" });
+    grid.setAttribute("aria-label", "Facing");
+    AROUND.forEach((row, y) => {
+      row.forEach((facing, x) => {
+        if (!facing) return;
+        const one = ways.find(({ arrows }) => arrows.includes(facing));
+        const name = one ? one.name : `${FACINGS[facing]}: not drawn`;
+        const arrow = icon(ARROW_UP);
+        arrow.style.transform = `rotate(${turnOf(x - 1, y - 1)}deg)`;
+        const el = h("button", { type: "button", title: name, disabled: !one }, arrow);
+        el.style.gridArea = `${y + 1} / ${x + 1}`;
+        el.setAttribute("aria-label", name);
+        if (one) {
+          el.setAttribute("aria-pressed", String(one.prop === prefab));
+          el.addEventListener("click", () => change(one.prop));
+        }
+        grid.append(el);
+      });
+    });
+    const words = ways.filter(({ arrows }) => !arrows.length);
+    const said = ways.find(({ prop }) => prop === now.prop)!;
+    return [
+      h("p", { className: "ms-facts" }, `${said.lies ? "Lies" : "Facing"}: ${said.name}`),
+      grid,
+      ...(words.length
+        ? [
+            choices(
+              words.map(({ prop, name }) => ({ value: prop, name })),
+              prefab,
+              change,
+            ),
+          ]
+        : []),
+    ];
+  }
 
   /** The other looks of a thing, and the ways this look faces. */
   function variants(prefab: string, change: (prefab: string) => void): HTMLElement[] {
-    const looks = looksOf(prefab, sameThing(prefab), gameGroup).flatMap((look) => {
+    const looks = looksOf(prefab, sameThing(prefab), groupOf).flatMap((look) => {
       const props = look.props.filter(({ prop }) => !missing.has(PIECES[prop]!.pack));
       return props.length ? [{ ...look, props }] : [];
     });
@@ -3247,15 +3326,8 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
       ...(looks.length > 1
         ? [h("p", { className: "ms-facts" }, `Look: ${lookName(now)}`), list]
         : []),
-      ...(now.props.length > 1
-        ? [
-            h("p", { className: "ms-facts" }, "Facing"),
-            choices(
-              now.props.map((one) => ({ value: one.prop, name: FACINGS[one.facing] })),
-              prefab,
-              change,
-            ),
-          ]
+      ...(looks.some(({ props }) => props.length > 1)
+        ? facings(now, liesOnly(looks), prefab, change)
         : []),
     ];
   }
@@ -4674,8 +4746,6 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
     return el;
   }
 
-  /** A thing without its look, which is picked after it. */
-  const called = (name: string): string => gameGroup(name)?.name ?? plain(name);
   const isChosen = (name: string): boolean =>
     name === things.prefab || sameThing(name).includes(things.prefab);
 
@@ -4722,14 +4792,14 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
             things.find,
             // Also by its look and kind, and by the name its maps go by, for whoever knows that.
             (name) => {
-              const { look = "", kind = "" } = gameGroup(name) ?? {};
+              const { look = "", kind = "" } = groupOf(name) ?? {};
               return [called(name), look, kind, plain(name), spelled(name)];
             },
           ),
-          gameGroup,
+          groupOf,
         );
       const parts = isSearch
-        ? [{ name: "", pieces: pick(thingShelves.flatMap((s) => s.pieces)) }]
+        ? [{ name: "", pieces: pick(everything) }]
         : (shelf?.parts ?? [{ name: "", pieces: shelf?.pieces ?? [] }])
             .map((part) => ({ name: part.name, pieces: pick(part.pieces) }))
             .filter(({ pieces }) => pieces.length);
@@ -4757,7 +4827,7 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
         }
       });
       const put = (name: string) => {
-        const looks = looksOf(name, sameThing(name), gameGroup).length;
+        const looks = looksOf(name, sameThing(name), groupOf).length;
         const { stretch } = PIECES[name]!;
         const title = [
           called(name),

@@ -26,7 +26,7 @@ SPEC.loader.exec_module(exporter)
 # image paths, and collision grids must not drift while authority moves to TS.
 # The 48 cars were redrawn under their own names on 2026-12-27, so their grids are new.
 BASELINE_COLLECTION_PROJECTION_SHA256 = (
-    "e34fe25f9c8cf6ed04f3f5121ba961c20650d72be663b3ff7e0664567a057718"
+    "9d986c59c2e80ea58fb73ca7b2a4b4f694783e3ecdd05c9be6929df410c9562d"
 )
 BASELINE_ITEM_COUNT = 1_339
 HOME_FURNISHING_ITEM_COUNT = 68

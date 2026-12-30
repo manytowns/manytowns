@@ -49,6 +49,9 @@
             "x": 0,
             "width": 3,
             "rows": 1
+          },
+          "group": {
+            "name": "Christmas tree"
           }
         },
         "CHRISTMAS_TREE_LIT_B": {
@@ -80,6 +83,10 @@
             "x": 0,
             "width": 3,
             "rows": 1
+          },
+          "group": {
+            "name": "Christmas tree",
+            "like": "CHRISTMAS_TREE_LIT_A"
           }
         },
         "MANTEL_GARLAND_LIT_A": {
@@ -107,7 +114,10 @@
           "placementAnchors": [
             "freestanding"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Mantel garland"
+          }
         },
         "MANTEL_GARLAND_LIT_B": {
           "rect": [
@@ -134,7 +144,11 @@
           "placementAnchors": [
             "freestanding"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Mantel garland",
+            "like": "MANTEL_GARLAND_LIT_A"
+          }
         },
         "ASEXUAL_PRIDE_FLAG": {
           "rect": [
@@ -161,7 +175,11 @@
           "placementAnchors": [
             "structure"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Pride flag",
+            "look": "Asexual"
+          }
         },
         "BISEXUAL_PRIDE_FLAG": {
           "rect": [
@@ -188,7 +206,11 @@
           "placementAnchors": [
             "structure"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Pride flag",
+            "look": "Bisexual"
+          }
         },
         "BLACK_GIFT_BAG": {
           "rect": [
@@ -215,7 +237,11 @@
           "placementAnchors": [
             "freestanding"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Gift bag",
+            "look": "Black"
+          }
         },
         "BLACK_PRESENT": {
           "rect": [
@@ -242,7 +268,11 @@
           "placementAnchors": [
             "freestanding"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Present",
+            "look": "Black"
+          }
         },
         "BLUE_GIFT_BAG": {
           "rect": [
@@ -269,7 +299,11 @@
           "placementAnchors": [
             "freestanding"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Gift bag",
+            "look": "Blue"
+          }
         },
         "BLUE_PRESENT": {
           "rect": [
@@ -296,7 +330,11 @@
           "placementAnchors": [
             "freestanding"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Present",
+            "look": "Blue"
+          }
         },
         "GARLAND_LIT_A": {
           "rect": [
@@ -323,7 +361,10 @@
           "placementAnchors": [
             "structure"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Garland"
+          }
         },
         "GARLAND_LIT_B": {
           "rect": [
@@ -350,7 +391,11 @@
           "placementAnchors": [
             "structure"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Garland",
+            "like": "GARLAND_LIT_A"
+          }
         },
         "GARLAND_WITH_GOLD_BOW_LIT_A": {
           "rect": [
@@ -377,7 +422,11 @@
           "placementAnchors": [
             "structure"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Garland",
+            "look": "With a gold bow"
+          }
         },
         "GARLAND_WITH_GOLD_BOW_LIT_B": {
           "rect": [
@@ -404,7 +453,12 @@
           "placementAnchors": [
             "structure"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Garland",
+            "look": "With a gold bow",
+            "like": "GARLAND_WITH_GOLD_BOW_LIT_A"
+          }
         },
         "GOLD_BOW": {
           "rect": [
@@ -431,7 +485,11 @@
           "placementAnchors": [
             "structure"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Ribbon bow",
+            "look": "Gold"
+          }
         },
         "GREEN_BOW": {
           "rect": [
@@ -458,7 +516,11 @@
           "placementAnchors": [
             "structure"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Ribbon bow",
+            "look": "Green"
+          }
         },
         "GREEN_PRESENT": {
           "rect": [
@@ -485,7 +547,11 @@
           "placementAnchors": [
             "freestanding"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Present",
+            "look": "Green"
+          }
         },
         "LARGE_GREEN_PRESENT": {
           "rect": [
@@ -512,7 +578,11 @@
           "placementAnchors": [
             "freestanding"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Present",
+            "look": "Large, green"
+          }
         },
         "LARGE_RED_PRESENT": {
           "rect": [
@@ -539,7 +609,11 @@
           "placementAnchors": [
             "freestanding"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Present",
+            "look": "Large, red"
+          }
         },
         "NONBINARY_PRIDE_FLAG": {
           "rect": [
@@ -566,7 +640,11 @@
           "placementAnchors": [
             "structure"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Pride flag",
+            "look": "Nonbinary"
+          }
         },
         "PROGRESS_PRIDE_FLAG": {
           "rect": [
@@ -593,7 +671,11 @@
           "placementAnchors": [
             "structure"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Pride flag",
+            "look": "Progress"
+          }
         },
         "PURPLE_PRESENT": {
           "rect": [
@@ -620,7 +702,11 @@
           "placementAnchors": [
             "freestanding"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Present",
+            "look": "Purple"
+          }
         },
         "RAINBOW_FLAG": {
           "rect": [
@@ -647,7 +733,11 @@
           "placementAnchors": [
             "structure"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Pride flag",
+            "look": "Rainbow"
+          }
         },
         "RED_BOW": {
           "rect": [
@@ -674,7 +764,11 @@
           "placementAnchors": [
             "structure"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Ribbon bow",
+            "look": "Red"
+          }
         },
         "SMALL_GOLD_PRESENT": {
           "rect": [
@@ -701,7 +795,11 @@
           "placementAnchors": [
             "freestanding"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Present",
+            "look": "Small, gold"
+          }
         },
         "SMALL_GRAY_PRESENT": {
           "rect": [
@@ -728,7 +826,11 @@
           "placementAnchors": [
             "freestanding"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Present",
+            "look": "Small, gray"
+          }
         },
         "STRING_LIGHTS_LIT_A": {
           "rect": [
@@ -755,7 +857,10 @@
           "placementAnchors": [
             "structure"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "String lights"
+          }
         },
         "STRING_LIGHTS_LIT_B": {
           "rect": [
@@ -782,7 +887,11 @@
           "placementAnchors": [
             "structure"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "String lights",
+            "like": "STRING_LIGHTS_LIT_A"
+          }
         },
         "TRANSGENDER_PRIDE_FLAG": {
           "rect": [
@@ -809,7 +918,11 @@
           "placementAnchors": [
             "structure"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Pride flag",
+            "look": "Transgender"
+          }
         },
         "WHITE_BOW": {
           "rect": [
@@ -836,7 +949,11 @@
           "placementAnchors": [
             "structure"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Ribbon bow",
+            "look": "White"
+          }
         },
         "WHITE_PRESENT": {
           "rect": [
@@ -863,7 +980,11 @@
           "placementAnchors": [
             "freestanding"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Present",
+            "look": "White"
+          }
         },
         "WREATH_LIT_A": {
           "rect": [
@@ -890,7 +1011,10 @@
           "placementAnchors": [
             "structure"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Wreath"
+          }
         },
         "WREATH_LIT_B": {
           "rect": [
@@ -917,7 +1041,11 @@
           "placementAnchors": [
             "structure"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Wreath",
+            "like": "WREATH_LIT_A"
+          }
         },
         "YELLOW_PRESENT": {
           "rect": [
@@ -944,7 +1072,11 @@
           "placementAnchors": [
             "freestanding"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Present",
+            "look": "Yellow"
+          }
         }
       }
     },
@@ -992,6 +1124,10 @@
             "x": 0,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Balloons",
+            "look": "Blue and white"
           }
         },
         "BRIGHT_BALLOONS": {
@@ -1026,6 +1162,10 @@
             "x": 0,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Balloons",
+            "look": "Bright"
           }
         },
         "HANGING_GHOST": {
@@ -1087,6 +1227,10 @@
             "x": 0,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Balloons",
+            "look": "Purple and orange"
           }
         },
         "RED_AND_WHITE_BALLOONS": {
@@ -1121,6 +1265,10 @@
             "x": 0,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Balloons",
+            "look": "Red and white"
           }
         },
         "SNOWMAN": {
@@ -1209,7 +1357,11 @@
           "placementAnchors": [
             "freestanding"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Birthday cake",
+            "look": "Lit"
+          }
         },
         "BIRTHDAY_CAKE_LIT_B": {
           "rect": [
@@ -1236,7 +1388,12 @@
           "placementAnchors": [
             "freestanding"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Birthday cake",
+            "look": "Lit",
+            "like": "BIRTHDAY_CAKE_LIT_A"
+          }
         },
         "BIRTHDAY_CAKE_UNLIT": {
           "rect": [
@@ -1263,7 +1420,11 @@
           "placementAnchors": [
             "freestanding"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Birthday cake",
+            "look": "Out"
+          }
         },
         "BOWL_OF_CANDY": {
           "rect": [
@@ -1317,7 +1478,11 @@
           "placementAnchors": [
             "structure"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Bunting",
+            "look": "Bright"
+          }
         },
         "CARVED_PUMPKIN_LIT_A": {
           "rect": [
@@ -1351,6 +1516,10 @@
             "x": 0,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Carved pumpkin",
+            "look": "Lit"
           }
         },
         "CARVED_PUMPKIN_LIT_B": {
@@ -1385,6 +1554,11 @@
             "x": 0,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Carved pumpkin",
+            "look": "Lit",
+            "like": "CARVED_PUMPKIN_LIT_A"
           }
         },
         "CARVED_PUMPKIN_UNLIT": {
@@ -1419,6 +1593,10 @@
             "x": 0,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Carved pumpkin",
+            "look": "Out"
           }
         },
         "GINGERBREAD_HOUSE": {
@@ -1507,7 +1685,11 @@
           "placementAnchors": [
             "structure"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Stocking",
+            "look": "Green"
+          }
         },
         "KINARA_LIT_A": {
           "rect": [
@@ -1534,7 +1716,11 @@
           "placementAnchors": [
             "freestanding"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Kinara",
+            "look": "Lit"
+          }
         },
         "KINARA_LIT_B": {
           "rect": [
@@ -1561,7 +1747,12 @@
           "placementAnchors": [
             "freestanding"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Kinara",
+            "look": "Lit",
+            "like": "KINARA_LIT_A"
+          }
         },
         "KINARA_UNLIT": {
           "rect": [
@@ -1588,7 +1779,11 @@
           "placementAnchors": [
             "freestanding"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Kinara",
+            "look": "Out"
+          }
         },
         "MENORAH_LIT_A": {
           "rect": [
@@ -1615,7 +1810,11 @@
           "placementAnchors": [
             "freestanding"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Menorah",
+            "look": "Lit"
+          }
         },
         "MENORAH_LIT_B": {
           "rect": [
@@ -1642,7 +1841,12 @@
           "placementAnchors": [
             "freestanding"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Menorah",
+            "look": "Lit",
+            "like": "MENORAH_LIT_A"
+          }
         },
         "MENORAH_UNLIT": {
           "rect": [
@@ -1669,7 +1873,11 @@
           "placementAnchors": [
             "freestanding"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Menorah",
+            "look": "Out"
+          }
         },
         "ORANGE_AND_BLACK_BUNTING": {
           "rect": [
@@ -1696,7 +1904,11 @@
           "placementAnchors": [
             "structure"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Bunting",
+            "look": "Orange and black"
+          }
         },
         "PAPER_STREAMERS": {
           "rect": [
@@ -1784,6 +1996,9 @@
             "x": 0,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Pumpkin"
           }
         },
         "PUNCH_BOWL": {
@@ -1838,7 +2053,11 @@
           "placementAnchors": [
             "structure"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Stocking",
+            "look": "Red"
+          }
         },
         "SMALL_PUMPKINS": {
           "rect": [
@@ -1868,7 +2087,11 @@
           "placementAnchors": [
             "freestanding"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Pumpkin",
+            "look": "Small, several"
+          }
         },
         "WHITE_AND_GOLD_BUNTING": {
           "rect": [
@@ -1895,7 +2118,11 @@
           "placementAnchors": [
             "structure"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Bunting",
+            "look": "White and gold"
+          }
         },
         "WHITE_PUMPKIN": {
           "rect": [
@@ -1929,6 +2156,10 @@
             "x": 0,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Pumpkin",
+            "look": "White"
           }
         },
         "WITCH_HAT": {

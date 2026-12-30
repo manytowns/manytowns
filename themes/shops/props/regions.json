@@ -53,6 +53,10 @@
             "x": 0,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Shop shelf",
+            "look": "Empty"
           }
         },
         "TALL_SHOP_SHELF_A": {
@@ -84,6 +88,10 @@
             "x": 0,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Shop shelf",
+            "look": "Tall 1"
           }
         },
         "TALL_SHOP_SHELF_B": {
@@ -115,6 +123,10 @@
             "x": 0,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Shop shelf",
+            "look": "Tall 2"
           }
         },
         "TALL_SHOP_SHELF_C": {
@@ -146,6 +158,10 @@
             "x": 0,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Shop shelf",
+            "look": "Tall 3"
           }
         },
         "CLOTH_CUTTING_TABLE": {
@@ -239,6 +255,10 @@
             "x": 0,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Shop shelf",
+            "look": "Low 1"
           }
         },
         "LOW_SHOP_SHELF_B": {
@@ -270,6 +290,10 @@
             "x": 0,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Shop shelf",
+            "look": "Low 2"
           }
         },
         "STANDING_MIRROR_E": {
@@ -301,6 +325,10 @@
             "x": 0,
             "width": 2,
             "rows": 1
+          },
+          "group": {
+            "name": "Standing mirror",
+            "facing": "right"
           }
         },
         "STANDING_MIRROR_W": {
@@ -332,6 +360,10 @@
             "x": 0,
             "width": 2,
             "rows": 1
+          },
+          "group": {
+            "name": "Standing mirror",
+            "facing": "left"
           }
         },
         "FABRIC_SHELF": {
@@ -408,6 +440,10 @@
             "x": 0,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Fabric basket",
+            "look": "Round"
           }
         },
         "SQUARE_FABRIC_BASKET": {
@@ -439,6 +475,10 @@
             "x": 0,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Fabric basket",
+            "look": "Square"
           }
         },
         "BLUE_FABRIC_RACK": {
@@ -470,6 +510,10 @@
             "x": 0,
             "width": 2,
             "rows": 1
+          },
+          "group": {
+            "name": "Fabric rack",
+            "look": "Blue"
           }
         },
         "GREEN_FABRIC_RACK": {
@@ -501,6 +545,10 @@
             "x": 0,
             "width": 2,
             "rows": 1
+          },
+          "group": {
+            "name": "Fabric rack",
+            "look": "Green"
           }
         },
         "ORANGE_FABRIC_RACK": {
@@ -532,6 +580,10 @@
             "x": 0,
             "width": 2,
             "rows": 1
+          },
+          "group": {
+            "name": "Fabric rack",
+            "look": "Orange"
           }
         },
         "YELLOW_FABRIC_RACK": {
@@ -563,6 +615,10 @@
             "x": 0,
             "width": 2,
             "rows": 1
+          },
+          "group": {
+            "name": "Fabric rack",
+            "look": "Yellow"
           }
         },
         "BLUE_VENDING_MACHINE": {
@@ -594,6 +650,10 @@
             "x": 0,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Vending machine",
+            "look": "Blue"
           }
         },
         "BROWN_VENDING_MACHINE": {
@@ -625,6 +685,10 @@
             "x": 0,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Vending machine",
+            "look": "Brown"
           }
         },
         "WIDE_BLUE_VENDING_MACHINE": {
@@ -656,6 +720,10 @@
             "x": 0,
             "width": 2,
             "rows": 1
+          },
+          "group": {
+            "name": "Vending machine",
+            "look": "Wide, blue"
           }
         },
         "WIDE_BROWN_VENDING_MACHINE": {
@@ -687,6 +755,10 @@
             "x": 0,
             "width": 2,
             "rows": 1
+          },
+          "group": {
+            "name": "Vending machine",
+            "look": "Wide, brown"
           }
         },
         "BLACK_DRESS_FORM": {
@@ -718,6 +790,10 @@
             "x": 0,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Dress form",
+            "look": "Black"
           }
         },
         "CREAM_DRESS_FORM": {
@@ -749,6 +825,10 @@
             "x": 0,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Dress form",
+            "look": "Cream"
           }
         },
         "BRIGHT_FABRIC_ROLLS": {
@@ -780,6 +860,10 @@
             "x": 0,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Fabric rolls",
+            "look": "Bright"
           }
         },
         "DARK_FABRIC_ROLLS": {
@@ -811,6 +895,10 @@
             "x": 0,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Fabric rolls",
+            "look": "Dark"
           }
         },
         "SEWING_BASKET": {
@@ -869,6 +957,10 @@
             "x": 0,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Shopping cart",
+            "facing": "right"
           }
         },
         "SHOPPING_CART_W": {
@@ -900,6 +992,10 @@
             "x": 0,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Shopping cart",
+            "facing": "left"
           }
         },
         "BLACK_SUIT_FORM": {
@@ -931,6 +1027,10 @@
             "x": 0,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Dress form",
+            "look": "Suit, black"
           }
         },
         "CREAM_SUIT_FORM": {
@@ -962,6 +1062,10 @@
             "x": 0,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Dress form",
+            "look": "Suit, cream"
           }
         },
         "THREAD_RACK": {

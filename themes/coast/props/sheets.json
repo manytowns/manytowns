@@ -65,6 +65,10 @@
             "sourceSha256": "023743bc5e7d019b5a5f508e092d5a33f37aed149d8a89a1e5e4c9a18d59b442",
             "candidateSha256": "c811f56e3cd240bc191f6281a1f41af85135360e5da4a9f8f8bc596485f122e0",
             "selectionSha256": "27e9e62923bd745ea59cbb0347ec3975f1e13e6a246cfed7b43db28ff064f2c1"
+          },
+          "group": {
+            "name": "Beach towel",
+            "look": "Blue"
           }
         },
         "BLUE_BEACH_UMBRELLA": {
@@ -93,6 +97,10 @@
             "sourceSha256": "023743bc5e7d019b5a5f508e092d5a33f37aed149d8a89a1e5e4c9a18d59b442",
             "candidateSha256": "e09a976403917aba6d85a96d69acd5cce9a7dbda31b129bea495b3604e4d42af",
             "selectionSha256": "fb0f71c78701a2da7b121e95c79153617817440138562835c568ed5240a56f00"
+          },
+          "group": {
+            "name": "Beach umbrella",
+            "look": "Blue"
           }
         },
         "BLUE_DECK_CHAIR": {
@@ -121,6 +129,10 @@
             "sourceSha256": "023743bc5e7d019b5a5f508e092d5a33f37aed149d8a89a1e5e4c9a18d59b442",
             "candidateSha256": "588f786a3248f5272bab901a790242ced5f87d8c3f349b7078971b7012ca3484",
             "selectionSha256": "1b8329124ff0090b0974b40aa4ad2c3c67a3fa0e055782ceefa87a9e0b742ac0"
+          },
+          "group": {
+            "name": "Deck chair",
+            "look": "Blue"
           }
         },
         "BLUE_SURFBOARD": {
@@ -149,6 +161,10 @@
             "sourceSha256": "023743bc5e7d019b5a5f508e092d5a33f37aed149d8a89a1e5e4c9a18d59b442",
             "candidateSha256": "621051ab7e87cf523c84fde946ee605741c7526437f406fb8bd52832fd4e9f44",
             "selectionSha256": "24549b2f3cd9e78b719f1cbbec337d995a8aea43519b8eaa2c99a1ecea68058a"
+          },
+          "group": {
+            "name": "Surfboard",
+            "look": "Blue"
           }
         },
         "BUCKET_AND_SPADE": {
@@ -238,6 +254,10 @@
             "sourceSha256": "023743bc5e7d019b5a5f508e092d5a33f37aed149d8a89a1e5e4c9a18d59b442",
             "candidateSha256": "26945db8c0bf24aaecda7136aaf7fc9da4e511968305d7c9576a15b91986b7e2",
             "selectionSha256": "830a45b7c2fff6be336da142dacaa2cdf25d559edbeea79261c14dacaedd1050"
+          },
+          "group": {
+            "name": "Oars",
+            "look": "Crossed"
           }
         },
         "DRIFTWOOD": {
@@ -294,6 +314,10 @@
             "sourceSha256": "023743bc5e7d019b5a5f508e092d5a33f37aed149d8a89a1e5e4c9a18d59b442",
             "candidateSha256": "32bcb73f4225a5941db2e34f8007bf9b338bbe3de11de3a53a9c7dcf86205269",
             "selectionSha256": "a5cfa36801c4de79b5e5a0e626b5439772acd5a19b213c4aaffa437eb19e79f9"
+          },
+          "group": {
+            "name": "Fishing net",
+            "look": "On a rack"
           }
         },
         "GREEN_BUOY": {
@@ -322,6 +346,10 @@
             "sourceSha256": "023743bc5e7d019b5a5f508e092d5a33f37aed149d8a89a1e5e4c9a18d59b442",
             "candidateSha256": "f76a0444e12c2d3c5a4b2b3e525db83b2b75ab9ed8cbce73d51e698dadceba6b",
             "selectionSha256": "acb79b073f6ec2ed2e2382fbe0ca08dbcda814d5083a918781a34fc2e42e105c"
+          },
+          "group": {
+            "name": "Buoy",
+            "look": "Green"
           }
         },
         "HEAP_OF_FISHING_NET": {
@@ -352,6 +380,10 @@
             "sourceSha256": "023743bc5e7d019b5a5f508e092d5a33f37aed149d8a89a1e5e4c9a18d59b442",
             "candidateSha256": "7fbd58574823a75f03e62922ea898c58bc813ff3d4f56a0636c61d331aa7717c",
             "selectionSha256": "528074d0890619f554e64cb2da12317b736ea3c158c845ebd190aadaecb5e8ae"
+          },
+          "group": {
+            "name": "Fishing net",
+            "look": "In a heap"
           }
         },
         "LIFEGUARD_CHAIR": {
@@ -409,6 +441,9 @@
             "sourceSha256": "023743bc5e7d019b5a5f508e092d5a33f37aed149d8a89a1e5e4c9a18d59b442",
             "candidateSha256": "2cbfd7d6005db74e9b5510182285d651b6bbc317ac865d0f6677643e89e78fe7",
             "selectionSha256": "c93017a4c14cdb895320236413ad2c146d5ea8a9192ffd555ece8fd6e4d6fae8"
+          },
+          "group": {
+            "name": "Life ring"
           }
         },
         "LIFE_RING_ON_POST": {
@@ -437,6 +472,10 @@
             "sourceSha256": "023743bc5e7d019b5a5f508e092d5a33f37aed149d8a89a1e5e4c9a18d59b442",
             "candidateSha256": "43875ec9e5340952277d240d14a0e13af1ba42fd2ce122ff2fdc6a386140f762",
             "selectionSha256": "100905600416ec0d9da3f82c343da38e57f38f9866db363837976ace9af9f3b0"
+          },
+          "group": {
+            "name": "Life ring",
+            "look": "On a post"
           }
         },
         "LIGHTHOUSE_LIT_A": {
@@ -465,6 +504,10 @@
             "sourceSha256": "023743bc5e7d019b5a5f508e092d5a33f37aed149d8a89a1e5e4c9a18d59b442",
             "candidateSha256": "78858756bc88708ade4c6a3ba1feaa2bd0e9abaf6fff4afac43f2b5fabb476fa",
             "selectionSha256": "54818e16f817f785e88ce5c02f2b53cfea099cd0f1e8a8dc9783abb1617c29b3"
+          },
+          "group": {
+            "name": "Lighthouse",
+            "look": "Lit"
           }
         },
         "LIGHTHOUSE_LIT_B": {
@@ -493,6 +536,11 @@
             "sourceSha256": "023743bc5e7d019b5a5f508e092d5a33f37aed149d8a89a1e5e4c9a18d59b442",
             "candidateSha256": "0a59537cb93796fc3046cda4e9e09fce1333cf65d5d11afa40c3b71d80ce15fa",
             "selectionSha256": "dc5b4fa008ba1d159a2ba8a793a9e16c28c7d54727fef26aa2077fb3346e48dd"
+          },
+          "group": {
+            "name": "Lighthouse",
+            "look": "Lit",
+            "like": "LIGHTHOUSE_LIT_A"
           }
         },
         "LIGHTHOUSE_UNLIT": {
@@ -521,6 +569,10 @@
             "sourceSha256": "023743bc5e7d019b5a5f508e092d5a33f37aed149d8a89a1e5e4c9a18d59b442",
             "candidateSha256": "27402ddf8dcbc13a166681dc868a1aaabaaf105fed6281a877cb99251bf04c4e",
             "selectionSha256": "efa46dba822f52e8eb33f7269b2ca3463b8eaa195d7272a60ec0e00f91840901"
+          },
+          "group": {
+            "name": "Lighthouse",
+            "look": "Out"
           }
         },
         "LOBSTER_TRAP": {
@@ -549,6 +601,9 @@
             "sourceSha256": "023743bc5e7d019b5a5f508e092d5a33f37aed149d8a89a1e5e4c9a18d59b442",
             "candidateSha256": "cda08ae7e8a0e2f40086bb588fe317b28afb636b42d0d57dffb506b716404f99",
             "selectionSha256": "47f29b0a3972bc35dfa1985fcde1779dd9c28b20c1691a59d6457c3d929c913b"
+          },
+          "group": {
+            "name": "Lobster trap"
           }
         },
         "MOORING_POST": {
@@ -605,6 +660,10 @@
             "sourceSha256": "023743bc5e7d019b5a5f508e092d5a33f37aed149d8a89a1e5e4c9a18d59b442",
             "candidateSha256": "1721033600f489306c379328ea2d0fb1bac7c45c34bb43bef72a3d8e77fa0222",
             "selectionSha256": "d1d5db2a8e6d3c6238b527d2cfcdad3a27dab4cd7998b2282a2c5e697ca95982"
+          },
+          "group": {
+            "name": "Oars",
+            "look": "A pair"
           }
         },
         "RED_BEACH_TOWEL": {
@@ -633,6 +692,10 @@
             "sourceSha256": "023743bc5e7d019b5a5f508e092d5a33f37aed149d8a89a1e5e4c9a18d59b442",
             "candidateSha256": "d80e4ab0b95a07773245b9028cad87351253ddac6c2f9e0318f8117316f2c3b5",
             "selectionSha256": "b552909a39afaa0c2e2aa8ebc6467a4590feb5c1a3c04ebf07231097f68fc361"
+          },
+          "group": {
+            "name": "Beach towel",
+            "look": "Red"
           }
         },
         "RED_BEACH_UMBRELLA": {
@@ -661,6 +724,10 @@
             "sourceSha256": "023743bc5e7d019b5a5f508e092d5a33f37aed149d8a89a1e5e4c9a18d59b442",
             "candidateSha256": "a9acd6b9a37f12eb7553708e0e5ee15e357c1452043171ce9c7b09a1f6834e0a",
             "selectionSha256": "f4c323c64b9822fad555e72b8e6240f0b0ab87a3e6565ae20131a856fcd38355"
+          },
+          "group": {
+            "name": "Beach umbrella",
+            "look": "Red"
           }
         },
         "RED_BUOY": {
@@ -689,6 +756,10 @@
             "sourceSha256": "023743bc5e7d019b5a5f508e092d5a33f37aed149d8a89a1e5e4c9a18d59b442",
             "candidateSha256": "dd2700c837eb10267199d322e91f30a295a7ab179e15252178a153edd228a712",
             "selectionSha256": "16c3c8b4325b73bbd0f98bdcaef6b775c91a19fc147486585875c8482aae7212"
+          },
+          "group": {
+            "name": "Buoy",
+            "look": "Red"
           }
         },
         "RED_DECK_CHAIR": {
@@ -717,6 +788,10 @@
             "sourceSha256": "023743bc5e7d019b5a5f508e092d5a33f37aed149d8a89a1e5e4c9a18d59b442",
             "candidateSha256": "de648a49ee23744b9cbd57c321a59081d2fedc05a71a7c70cc61a57fe4705f5e",
             "selectionSha256": "3ee1a1db30fd2cafcf7f164be4f91cefd25acbab672a427fb4892a4e3c1fbc7d"
+          },
+          "group": {
+            "name": "Deck chair",
+            "look": "Red"
           }
         },
         "SANDCASTLE": {
@@ -803,6 +878,10 @@
             "sourceSha256": "023743bc5e7d019b5a5f508e092d5a33f37aed149d8a89a1e5e4c9a18d59b442",
             "candidateSha256": "623b9eeb16f3e6cb8efd19e227a5a61940cc6dfad32eb6e43d2c8e4fcae202f8",
             "selectionSha256": "8b83b853fac2603f5819fccde9411afa970fb6803f1f7e9bf14fb5dedcecfed2"
+          },
+          "group": {
+            "name": "Seagull",
+            "facing": "left"
           }
         },
         "SEAGULL_ON_POST": {
@@ -831,6 +910,10 @@
             "sourceSha256": "023743bc5e7d019b5a5f508e092d5a33f37aed149d8a89a1e5e4c9a18d59b442",
             "candidateSha256": "e0d31b2662786fd164caa108ab0cc7b5c8121618e163894d03244ef06e1cec95",
             "selectionSha256": "0f034e3670bd8dbd6a90e5e04951d02227f5984cbc4765e6ff3178027c54b37a"
+          },
+          "group": {
+            "name": "Seagull",
+            "look": "On a post"
           }
         },
         "SEAGULL_RIGHT": {
@@ -859,6 +942,10 @@
             "sourceSha256": "023743bc5e7d019b5a5f508e092d5a33f37aed149d8a89a1e5e4c9a18d59b442",
             "candidateSha256": "b64206e27ec166fc7c0916a3bab49698f616dc3234436c9fce827032104a32e1",
             "selectionSha256": "98f44570b6bb363b8c9e6c355abb14ab6ebe507c334f3cbfc0eb6ea79608f493"
+          },
+          "group": {
+            "name": "Seagull",
+            "facing": "right"
           }
         },
         "SEASHELLS": {
@@ -1000,6 +1087,10 @@
             "sourceSha256": "023743bc5e7d019b5a5f508e092d5a33f37aed149d8a89a1e5e4c9a18d59b442",
             "candidateSha256": "ec2f0cf8d9ff9c1d6d8d2ae31c7b355a06fbc0a8d1639a958523939e2b8a5c4d",
             "selectionSha256": "9e0f376491ce575581b18e396dfdd08c0fa59d92cae2b57f23ae796e98547b40"
+          },
+          "group": {
+            "name": "Lobster trap",
+            "look": "Stacked"
           }
         },
         "STARFISH": {
@@ -1056,6 +1147,10 @@
             "sourceSha256": "023743bc5e7d019b5a5f508e092d5a33f37aed149d8a89a1e5e4c9a18d59b442",
             "candidateSha256": "9677fd743827d74c39ae98a7e31d24c699db93aff4c4d08188aba8888388cdf9",
             "selectionSha256": "76990461663a8f372719ba82bb08ae7faa1cb8d0c8b56359bd7b2e43a1cecf07"
+          },
+          "group": {
+            "name": "Beach towel",
+            "look": "Yellow"
           }
         },
         "YELLOW_BEACH_UMBRELLA": {
@@ -1084,6 +1179,10 @@
             "sourceSha256": "023743bc5e7d019b5a5f508e092d5a33f37aed149d8a89a1e5e4c9a18d59b442",
             "candidateSha256": "63350838aa05b8380ec166c4291b8653304ec3d5d6fa209a723da52e0e69eee2",
             "selectionSha256": "1a8b9f27d8375ccca05d60ff2cef96ae54ae435186daaaff1822672f611db3de"
+          },
+          "group": {
+            "name": "Beach umbrella",
+            "look": "Yellow"
           }
         },
         "YELLOW_SURFBOARD": {
@@ -1112,6 +1211,10 @@
             "sourceSha256": "023743bc5e7d019b5a5f508e092d5a33f37aed149d8a89a1e5e4c9a18d59b442",
             "candidateSha256": "1bd993024f907fca05d6be9a0e79c63298021f70753e57cccbabd230752aaefa",
             "selectionSha256": "43ee6bd849059ec46c34ca0a895442badeb047bb3010521edcfff577806fc9b8"
+          },
+          "group": {
+            "name": "Surfboard",
+            "look": "Yellow"
           }
         }
       }
@@ -1154,6 +1257,10 @@
             "sourceSha256": "7c3c77698927fb933f0eaba370aefdc6a3a7e5a56a7a480ff6b7273422631b28",
             "candidateSha256": "3c4aa3f67174eaa8814406a4ab175574e9283bbc8f295e7f17d53012b3e070d7",
             "selectionSha256": "cb20d1c4baadeeb37ea3872783917633d6008f034beb1fde9a172cdbc3507a9d"
+          },
+          "group": {
+            "name": "Rowing boat",
+            "facing": "left"
           }
         },
         "ROWING_BOAT_RIGHT": {
@@ -1182,6 +1289,10 @@
             "sourceSha256": "7c3c77698927fb933f0eaba370aefdc6a3a7e5a56a7a480ff6b7273422631b28",
             "candidateSha256": "e89a78306ba057b2d9df23173914d4b7884ee5e185ad6f321e44b1688943d1b6",
             "selectionSha256": "77ac88242991ef1b780e1302b742c6feed33294c66a3a4deed548e56147c9a1b"
+          },
+          "group": {
+            "name": "Rowing boat",
+            "facing": "right"
           }
         }
       }
@@ -1222,6 +1333,10 @@
             "sourceSha256": "673cc43239304105e08385f5c06b6fc23b11b7626435db05ff4a08133af2e7f5",
             "candidateSha256": "6ce0b15df0d3e0a8c8f0f4dcc831a91225f023eecf82d1fc0f25a553892da28d",
             "selectionSha256": "51b6133d0071a9cafae66143e66b2a55533226b6f1deb0e5ef575c85d694147c"
+          },
+          "group": {
+            "name": "Fresh fish",
+            "look": "Anchovy"
           }
         },
         "FRESH_CARP": {
@@ -1252,6 +1367,10 @@
             "sourceSha256": "673cc43239304105e08385f5c06b6fc23b11b7626435db05ff4a08133af2e7f5",
             "candidateSha256": "e5ff958553e7c977b833dadab86ad78564193a40e77310038d23defa6e9531b0",
             "selectionSha256": "cc72d124507ce19b79c5db79dce6bcda3828b0da37164e4a2b53986999783d6c"
+          },
+          "group": {
+            "name": "Fresh fish",
+            "look": "Carp"
           }
         },
         "FRESH_CATFISH": {
@@ -1282,6 +1401,10 @@
             "sourceSha256": "673cc43239304105e08385f5c06b6fc23b11b7626435db05ff4a08133af2e7f5",
             "candidateSha256": "181b68f2753e8e77a58219a1113ac712e861f9a44041b1bea132a436e72f2dfc",
             "selectionSha256": "9a1ed24c6da119423de46743753811230b394d94616e07a3ad30727b3fdd1d09"
+          },
+          "group": {
+            "name": "Fresh fish",
+            "look": "Catfish"
           }
         },
         "FRESH_COD": {
@@ -1312,6 +1435,10 @@
             "sourceSha256": "673cc43239304105e08385f5c06b6fc23b11b7626435db05ff4a08133af2e7f5",
             "candidateSha256": "08536218410368d18e13c5d2ad498fdc7a7069822247a10291f055f99742562e",
             "selectionSha256": "03dc6ad2ca35a6014a814a6684406b3ffe5783bd09a002794cced77c48e41531"
+          },
+          "group": {
+            "name": "Fresh fish",
+            "look": "Cod"
           }
         },
         "FRESH_FLOUNDER": {
@@ -1342,6 +1469,10 @@
             "sourceSha256": "673cc43239304105e08385f5c06b6fc23b11b7626435db05ff4a08133af2e7f5",
             "candidateSha256": "3d66bb8c085cef8d6934469f495bb3d199ca410ce89e97b2eff7eaaaebb7ea48",
             "selectionSha256": "77c61ce8000eee62566fca3eb63740906a33529ff01a690c255ee4dda13a56e5"
+          },
+          "group": {
+            "name": "Fresh fish",
+            "look": "Flounder"
           }
         },
         "FRESH_HADDOCK": {
@@ -1372,6 +1503,10 @@
             "sourceSha256": "673cc43239304105e08385f5c06b6fc23b11b7626435db05ff4a08133af2e7f5",
             "candidateSha256": "948f9deba3371ad813fe02859f8dce6496d7e76e6d033f09ef89fe043ed659d0",
             "selectionSha256": "d28347b7ff0d3dfc89871ae5ce64aa1ac0c43ebf9090af24919c440b3af7e065"
+          },
+          "group": {
+            "name": "Fresh fish",
+            "look": "Haddock"
           }
         },
         "FRESH_MUSSELS": {
@@ -1402,6 +1537,10 @@
             "sourceSha256": "673cc43239304105e08385f5c06b6fc23b11b7626435db05ff4a08133af2e7f5",
             "candidateSha256": "bdd9cf82063e8d600d52cfe6fe714ff552bc074fd6a2961cce6c3e8b905c01cf",
             "selectionSha256": "2851d4208b063149bf471b9ff718b03994874b8acc0b884c7a537550d27bdc27"
+          },
+          "group": {
+            "name": "Fresh shellfish",
+            "look": "Mussels"
           }
         },
         "FRESH_OYSTERS": {
@@ -1432,6 +1571,10 @@
             "sourceSha256": "673cc43239304105e08385f5c06b6fc23b11b7626435db05ff4a08133af2e7f5",
             "candidateSha256": "f49cdd4a2a3256243b282c9e58e438bf8c0c2ae74593e4c8980e1ae4856620c5",
             "selectionSha256": "f1faeaf9736f96187ce49669d00f505dade28f9a3fac40dd18c73a7abdf4708c"
+          },
+          "group": {
+            "name": "Fresh shellfish",
+            "look": "Oysters"
           }
         },
         "FRESH_PERCH": {
@@ -1462,6 +1605,10 @@
             "sourceSha256": "673cc43239304105e08385f5c06b6fc23b11b7626435db05ff4a08133af2e7f5",
             "candidateSha256": "0c1ba87130a2288f319ea75b2eaa412f94a9339608701912fa84bfb6b3616bb7",
             "selectionSha256": "5393d308c07609c0c1299f99bb3452a8f5cd1050403386854c8984020ae0ad3f"
+          },
+          "group": {
+            "name": "Fresh fish",
+            "look": "Perch"
           }
         },
         "FRESH_SALMON": {
@@ -1492,6 +1639,10 @@
             "sourceSha256": "673cc43239304105e08385f5c06b6fc23b11b7626435db05ff4a08133af2e7f5",
             "candidateSha256": "789f98166144dba9f069f6d2961f174d8147befa5be1ff7d5fc42e7ba1ae6d98",
             "selectionSha256": "03f39b1c05bf19df64d300358e12fb84527f66d2c5f254582dba943112555960"
+          },
+          "group": {
+            "name": "Fresh fish",
+            "look": "Salmon"
           }
         },
         "FRESH_SCALLOPS": {
@@ -1522,6 +1673,10 @@
             "sourceSha256": "673cc43239304105e08385f5c06b6fc23b11b7626435db05ff4a08133af2e7f5",
             "candidateSha256": "877870a3a414631b4427814ea6c2819fc25ffc201b9519eec65993f75359a442",
             "selectionSha256": "f6cc1f1782ade8f0d65e86a635c50156bdd756e13f0b91b43f8445cc67ac8bfb"
+          },
+          "group": {
+            "name": "Fresh shellfish",
+            "look": "Scallops"
           }
         },
         "FRESH_SQUID": {
@@ -1552,6 +1707,10 @@
             "sourceSha256": "673cc43239304105e08385f5c06b6fc23b11b7626435db05ff4a08133af2e7f5",
             "candidateSha256": "110bb5662ab7f9855d3131aed914537013d532623a602ac3f7359a5f3c57bf5b",
             "selectionSha256": "02a568d7b2a2e6093a8f8f7525f9f02b0e20ed271d034a91216b5c6f5a61a4d9"
+          },
+          "group": {
+            "name": "Fresh shellfish",
+            "look": "Squid"
           }
         },
         "FRESH_TILAPIA": {
@@ -1582,6 +1741,10 @@
             "sourceSha256": "673cc43239304105e08385f5c06b6fc23b11b7626435db05ff4a08133af2e7f5",
             "candidateSha256": "59ab19e79c521e48b990578bf69e6b79907702f2b5770d203fe1d1e053584e26",
             "selectionSha256": "e4974d4ce971f404de663fde0e9b19e39d795db74e30a377299d5399e2ceedb7"
+          },
+          "group": {
+            "name": "Fresh fish",
+            "look": "Tilapia"
           }
         },
         "FRESH_TROUT": {
@@ -1612,6 +1775,10 @@
             "sourceSha256": "673cc43239304105e08385f5c06b6fc23b11b7626435db05ff4a08133af2e7f5",
             "candidateSha256": "f21016217e79fb7bf7d84c8dac79601bdac3c35323f022468c24a620150efd53",
             "selectionSha256": "d749124082bae56f60431de053d59caafc5cc1d788b106839c7b518be074184c"
+          },
+          "group": {
+            "name": "Fresh fish",
+            "look": "Trout"
           }
         },
         "FRESH_WALLEYE": {
@@ -1642,6 +1809,10 @@
             "sourceSha256": "673cc43239304105e08385f5c06b6fc23b11b7626435db05ff4a08133af2e7f5",
             "candidateSha256": "da415e347ae5bc888353837a6002566e716c8ee46fae908a970447d24f399d1a",
             "selectionSha256": "5b1b8374f307e1d968462034009a2dbe3775506630940c6b523b37d3c3b8dd8c"
+          },
+          "group": {
+            "name": "Fresh fish",
+            "look": "Walleye"
           }
         },
         "LARGE_GROUPER": {
@@ -1670,6 +1841,10 @@
             "sourceSha256": "673cc43239304105e08385f5c06b6fc23b11b7626435db05ff4a08133af2e7f5",
             "candidateSha256": "45e44e24998acd6be3d187807dec0cfac581da8ac27d988966c027f87d8da28c",
             "selectionSha256": "2ebe7f522b648fe457837ff2facbc1abf19eb8f306b4c92222e0eda157b946a9"
+          },
+          "group": {
+            "name": "Large fish",
+            "look": "Grouper"
           }
         },
         "LARGE_HALIBUT": {
@@ -1698,6 +1873,10 @@
             "sourceSha256": "673cc43239304105e08385f5c06b6fc23b11b7626435db05ff4a08133af2e7f5",
             "candidateSha256": "88e4e0f305930160745639f2ce168cc26281dc814a1be4ebfd90d6c604e10913",
             "selectionSha256": "62e51de4c789332b378b42e11a9c06a9d41c3d012a4bd6967478b02b0bd2d30e"
+          },
+          "group": {
+            "name": "Large fish",
+            "look": "Halibut"
           }
         },
         "LARGE_PIKE": {
@@ -1726,6 +1905,10 @@
             "sourceSha256": "673cc43239304105e08385f5c06b6fc23b11b7626435db05ff4a08133af2e7f5",
             "candidateSha256": "89ead36b80c1381d33085cf890fd110ca4213c040b7f4f83f9d3dc362d7e3bb2",
             "selectionSha256": "26b2251ce92780643407039d15bd8c072ef8841510f3bd12312b5fa950e6f8c1"
+          },
+          "group": {
+            "name": "Large fish",
+            "look": "Pike"
           }
         },
         "LARGE_SWORDFISH": {
@@ -1754,6 +1937,10 @@
             "sourceSha256": "673cc43239304105e08385f5c06b6fc23b11b7626435db05ff4a08133af2e7f5",
             "candidateSha256": "dc2ed88123232824791e45633cf367bcce010307f0b35a6f9203c7e9a47f83b1",
             "selectionSha256": "b4cc8aa06df95755159eb8b0fa16dfb6d14859a3763d4d98644f0f2ad124d337"
+          },
+          "group": {
+            "name": "Large fish",
+            "look": "Swordfish"
           }
         },
         "LARGE_TUNA": {
@@ -1782,6 +1969,10 @@
             "sourceSha256": "673cc43239304105e08385f5c06b6fc23b11b7626435db05ff4a08133af2e7f5",
             "candidateSha256": "e62e3ac0560e8ed13da1bbfa3155322a7804af9d3a11da390ead7e46bfe72f6e",
             "selectionSha256": "34eafe35d337768d554e8de478bd90b95cf75be79bf05dcc3b89fbc86a9234a1"
+          },
+          "group": {
+            "name": "Large fish",
+            "look": "Tuna"
           }
         },
         "PILE_OF_ANCHOVY": {
@@ -1812,6 +2003,10 @@
             "sourceSha256": "673cc43239304105e08385f5c06b6fc23b11b7626435db05ff4a08133af2e7f5",
             "candidateSha256": "e7d4cf6fdc69b47a57923015fc5bef8a70a396956eb35ce294060b7a489f7dd4",
             "selectionSha256": "ed8dcc58eed8352f871948c3367eeb094094d71d77a25aeea4cac4489e8f4c1a"
+          },
+          "group": {
+            "name": "Pile of fish",
+            "look": "Anchovy"
           }
         },
         "PILE_OF_BASS": {
@@ -1842,6 +2037,10 @@
             "sourceSha256": "673cc43239304105e08385f5c06b6fc23b11b7626435db05ff4a08133af2e7f5",
             "candidateSha256": "6ab43fe85d229378e5e2f814c9f53b16e34b7606f630a28a2b743b0386d1f944",
             "selectionSha256": "a27bd8b0df3a1ebbfcf62aa65adaacd823e4ba4211ba7e40f2ad01e66eac18f1"
+          },
+          "group": {
+            "name": "Pile of fish",
+            "look": "Bass"
           }
         },
         "PILE_OF_CARP": {
@@ -1872,6 +2071,10 @@
             "sourceSha256": "673cc43239304105e08385f5c06b6fc23b11b7626435db05ff4a08133af2e7f5",
             "candidateSha256": "939dbc674013b83b0c3b31e0e052926cd51c2fbb5c3c183f03f2d9b2d294007d",
             "selectionSha256": "167131006dd16649d2b04707331ced35fdc98dafcde974478945628d7a535735"
+          },
+          "group": {
+            "name": "Pile of fish",
+            "look": "Carp"
           }
         },
         "PILE_OF_CATFISH": {
@@ -1902,6 +2105,10 @@
             "sourceSha256": "673cc43239304105e08385f5c06b6fc23b11b7626435db05ff4a08133af2e7f5",
             "candidateSha256": "5e08429ad786bbddf76d3e5d1c06fd92d9c61571a959244a570c9a24b4d952d5",
             "selectionSha256": "4efa07ee35aad2ca00c46775e312d530f77332479f47755f4e541294b98a6d7d"
+          },
+          "group": {
+            "name": "Pile of fish",
+            "look": "Catfish"
           }
         },
         "PILE_OF_COD": {
@@ -1932,6 +2139,10 @@
             "sourceSha256": "673cc43239304105e08385f5c06b6fc23b11b7626435db05ff4a08133af2e7f5",
             "candidateSha256": "4cc8fe49afe4a3e32e202d0db8c0cf64c9a0b124a28f46b0ba95f99f1e5edb65",
             "selectionSha256": "09f921c520143d64d4ec3a76e75a6879f5820c46e1d7466b50fda47c24c5c62e"
+          },
+          "group": {
+            "name": "Pile of fish",
+            "look": "Cod"
           }
         },
         "PILE_OF_CRABS": {
@@ -1962,6 +2173,10 @@
             "sourceSha256": "673cc43239304105e08385f5c06b6fc23b11b7626435db05ff4a08133af2e7f5",
             "candidateSha256": "dd8eef0ffb87f98bd11182bc1afab5377a76eb50434866b27f4d85212b7416a7",
             "selectionSha256": "c2f26ac1dfc5f8d41015f3223c48deeab233785024a56cf5109f499b6bc85bcb"
+          },
+          "group": {
+            "name": "Pile of shellfish",
+            "look": "Crabs"
           }
         },
         "PILE_OF_FLOUNDER": {
@@ -1992,6 +2207,10 @@
             "sourceSha256": "673cc43239304105e08385f5c06b6fc23b11b7626435db05ff4a08133af2e7f5",
             "candidateSha256": "0fa0bac14f13e1093b8b46ceb65e39b5c56e6c4773c3ca8d89cf945a9730b113",
             "selectionSha256": "2f8828f3163e6ed7a224ec830b9a0acdf45e4488ccf31869c9d30186ff81db7e"
+          },
+          "group": {
+            "name": "Pile of fish",
+            "look": "Flounder"
           }
         },
         "PILE_OF_HADDOCK": {
@@ -2022,6 +2241,10 @@
             "sourceSha256": "673cc43239304105e08385f5c06b6fc23b11b7626435db05ff4a08133af2e7f5",
             "candidateSha256": "7c667e57b429edbe1e416cb5cc3844f47390b7cb16a4eab44ac95ceac44ad439",
             "selectionSha256": "20c767785bc4fb04b324b296625978ce2e5fd8848618a7a825104b9d31518b41"
+          },
+          "group": {
+            "name": "Pile of fish",
+            "look": "Haddock"
           }
         },
         "PILE_OF_LOBSTER": {
@@ -2052,6 +2275,10 @@
             "sourceSha256": "673cc43239304105e08385f5c06b6fc23b11b7626435db05ff4a08133af2e7f5",
             "candidateSha256": "6513282d0ba44f3ac54e96ab4aae5e483188658a32087098b7a0b70cd9a1f400",
             "selectionSha256": "550a241159df739d9dfbcede651e5267b6fd2999c2c6f8e1e9554c677b11a63d"
+          },
+          "group": {
+            "name": "Pile of shellfish",
+            "look": "Lobster"
           }
         },
         "PILE_OF_MUSSELS": {
@@ -2082,6 +2309,10 @@
             "sourceSha256": "673cc43239304105e08385f5c06b6fc23b11b7626435db05ff4a08133af2e7f5",
             "candidateSha256": "44bb28e255554b0e644ecb6d8a97894fd5cd559df2e5015b52888c6f49996574",
             "selectionSha256": "bfcfa563d75f53df462795ebf52abc4a4fe2456037e9f815cbf874cdb1aec555"
+          },
+          "group": {
+            "name": "Pile of shellfish",
+            "look": "Mussels"
           }
         },
         "PILE_OF_OYSTERS": {
@@ -2112,6 +2343,10 @@
             "sourceSha256": "673cc43239304105e08385f5c06b6fc23b11b7626435db05ff4a08133af2e7f5",
             "candidateSha256": "dbef8b54e30aaf7228be05e2901fc4af4b1670fdb4d19486d973cfaa2e779f41",
             "selectionSha256": "8b487678cb2297e4c05bf9eb9592d9dd1ef80d7ac37d0c680b91b1988b4ade0d"
+          },
+          "group": {
+            "name": "Pile of shellfish",
+            "look": "Oysters"
           }
         },
         "PILE_OF_PERCH": {
@@ -2142,6 +2377,10 @@
             "sourceSha256": "673cc43239304105e08385f5c06b6fc23b11b7626435db05ff4a08133af2e7f5",
             "candidateSha256": "babef28e1d53e5e9b8fe22ce2632fb62b526a532631edbb7a7f5f3986b5cc585",
             "selectionSha256": "dd4cf0341ff1a7e22cb6822ccc594a06407cbe77c41e2d7a07cac2c0081f54c2"
+          },
+          "group": {
+            "name": "Pile of fish",
+            "look": "Perch"
           }
         },
         "PILE_OF_SALMON": {
@@ -2172,6 +2411,10 @@
             "sourceSha256": "673cc43239304105e08385f5c06b6fc23b11b7626435db05ff4a08133af2e7f5",
             "candidateSha256": "61a2eb00fd896b2a56bed769bd933da3039476a6ea640c7a5b01a3c4dff7ea13",
             "selectionSha256": "ca806e01ee6980f7854cbd2a76057df4c65617ab044ee991ed70e5f33cc60a7a"
+          },
+          "group": {
+            "name": "Pile of fish",
+            "look": "Salmon"
           }
         },
         "PILE_OF_SCALLOPS": {
@@ -2202,6 +2445,10 @@
             "sourceSha256": "673cc43239304105e08385f5c06b6fc23b11b7626435db05ff4a08133af2e7f5",
             "candidateSha256": "65dbc9e7bc39244740df72508929b6b6a039cd48880c510ea0e4fb83ffefeddd",
             "selectionSha256": "1ed5ec95f0e89cb71596c5e4876257d8f451a556e639743ded0588ee993dbc5e"
+          },
+          "group": {
+            "name": "Pile of shellfish",
+            "look": "Scallops"
           }
         },
         "PILE_OF_SQUID": {
@@ -2232,6 +2479,10 @@
             "sourceSha256": "673cc43239304105e08385f5c06b6fc23b11b7626435db05ff4a08133af2e7f5",
             "candidateSha256": "890afce00dabe6152c15f929b00af43eeb843f2d724daf388bc8dcce23026153",
             "selectionSha256": "6c66a5fd18893371830171facd72166e94bb5a504fc19ec923b6243203815226"
+          },
+          "group": {
+            "name": "Pile of shellfish",
+            "look": "Squid"
           }
         },
         "PILE_OF_TILAPIA": {
@@ -2262,6 +2513,10 @@
             "sourceSha256": "673cc43239304105e08385f5c06b6fc23b11b7626435db05ff4a08133af2e7f5",
             "candidateSha256": "fc9d0791d63530a04e78e494b42a3f363eee95c8cb37ba543eca9fa61533a2ad",
             "selectionSha256": "5c7313857b4ab5f29f965d6a41b4022ba0b81e6735d4d8a9ba3b37dfedd4efd8"
+          },
+          "group": {
+            "name": "Pile of fish",
+            "look": "Tilapia"
           }
         },
         "PILE_OF_TROUT": {
@@ -2292,6 +2547,10 @@
             "sourceSha256": "673cc43239304105e08385f5c06b6fc23b11b7626435db05ff4a08133af2e7f5",
             "candidateSha256": "8c13b1367b8c3461137af515f2f73749322572c5ebac30b0e0be8cd256d4d6b2",
             "selectionSha256": "375a9db511e1d2acc1a85453f035deecd23d538ec1b240f94ad9e0796bcbc433"
+          },
+          "group": {
+            "name": "Pile of fish",
+            "look": "Trout"
           }
         },
         "PILE_OF_WALLEYE": {
@@ -2322,6 +2581,10 @@
             "sourceSha256": "673cc43239304105e08385f5c06b6fc23b11b7626435db05ff4a08133af2e7f5",
             "candidateSha256": "12a60922389eb48f57f25d95d0de0796391aedf50b7680302d7eb6118dde90ac",
             "selectionSha256": "0d384e99394b08585703117e926b1e4361d7e047761a15b8a8442c8bf47b3f0c"
+          },
+          "group": {
+            "name": "Pile of fish",
+            "look": "Walleye"
           }
         }
       }
@@ -2364,6 +2627,9 @@
           "footprint": {
             "x": 1,
             "w": 1
+          },
+          "group": {
+            "name": "Banana plant"
           }
         },
         "COCONUT_PALM": {
@@ -2396,6 +2662,9 @@
           "footprint": {
             "x": 1,
             "w": 1
+          },
+          "group": {
+            "name": "Coconut palm"
           }
         },
         "SMALL_BANANA_PLANT": {
@@ -2428,6 +2697,10 @@
           "footprint": {
             "x": 1,
             "w": 1
+          },
+          "group": {
+            "name": "Banana plant",
+            "look": "Small"
           }
         },
         "SMALL_COCONUT_PALM": {
@@ -2460,6 +2733,10 @@
           "footprint": {
             "x": 1,
             "w": 1
+          },
+          "group": {
+            "name": "Coconut palm",
+            "look": "Small"
           }
         }
       }
