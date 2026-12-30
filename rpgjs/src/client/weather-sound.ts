@@ -2,26 +2,11 @@
  * What the weather sounds like: rain, wind and thunder, made out of noise as they play. Behind a
  * town's doors, and under a roof, the same weather is heard through the walls.
  */
-import { lastStrike, type Showing, type Weather } from "../shared/weather";
+import { lastStrike, type Showing } from "../shared/weather";
 import { SILENCE } from "../shared/spatial-audio";
-import { worldSounds } from "./settings";
+import { ambienceVolume, worldSounds } from "./settings";
 import { sound, soundPlace } from "./sound";
-
-interface Heard {
-  /** How loud, from 0 to 1. */
-  readonly rain?: number;
-  readonly wind?: number;
-}
-const HEARD: Partial<Record<Weather, Heard>> = {
-  drizzle: { rain: 0.05 },
-  rain: { rain: 0.13 },
-  storm: { rain: 0.2, wind: 0.12 },
-  snow: { wind: 0.025 },
-  wind: { wind: 0.2 },
-  ash: { wind: 0.04 },
-  dust: { wind: 0.22 },
-  embers: { wind: 0.05 },
-};
+import { activeThunder, weatherSoundLevels } from "./weather-sound-levels";
 const OUTSIDE = { cutoff: 20_000, loudness: 1 };
 const THROUGH_WALLS = { cutoff: 420, loudness: 0.7 };
 const THUNDER = 0.55;
@@ -41,6 +26,7 @@ function noise(): AudioBuffer {
 export function weatherSound() {
   let made: ReturnType<typeof make> | undefined;
   let struck = 0;
+  const rolls = activeThunder();
 
   function make() {
     const buffer = noise();
@@ -90,30 +76,32 @@ export function weatherSound() {
     ] as const)
       roll.gain.linearRampToValueAtTime(level, now + at);
     source.connect(low).connect(roll).connect(place.input);
-    place.jumpTo({ gain: loudness, cutoff: 20_000, pan: 0 });
-    source.onended = () => place.remove();
+    const release = rolls.add(loudness, (gain) => {
+      place.set({ gain, cutoff: 20_000, pan: 0 }, 0.05);
+    });
+    source.onended = () => {
+      release();
+      place.remove();
+    };
     source.start(now, Math.random() * NOISE_S);
     source.stop(now + THUNDER_S);
   }
 
   return {
     /** Several times a second. */
-    look(showing: Showing, isInside: boolean): void {
+    look(showing: Showing, isInside: boolean, suppressRain = false): void {
       if (sound.state !== "running") return;
       const isOn = worldSounds.get();
-      const loud = { rain: 0, wind: 0 };
-      for (const [kind, strength] of isOn ? showing : []) {
-        loud.rain += (HEARD[kind]?.rain ?? 0) * strength;
-        loud.wind += (HEARD[kind]?.wind ?? 0) * strength;
-      }
+      rolls.look(isOn, ambienceVolume.get());
+      const loud = weatherSoundLevels(isOn ? showing : [], suppressRain);
       if (!made && !loud.rain && !loud.wind) return;
       made ??= make();
       const { cutoff, loudness } = isInside ? THROUGH_WALLS : OUTSIDE;
       for (const which of ["rain", "wind"] as const) {
-        const gain = loud[which] * loudness;
+        const gain = loud[which] * loudness * ambienceVolume.get();
         made[which].set(gain ? { gain, cutoff, pan: 0 } : SILENCE, FADE_S);
       }
-      const storm = isOn ? (showing.find(([kind]) => kind === "storm")?.[1] ?? 0) : 0;
+      const storm = loud.storm;
       const strike = storm ? lastStrike(Date.now()) : undefined;
       if (!strike || strike.at === struck) return;
       const late = Date.now() - strike.at - strike.thunder;

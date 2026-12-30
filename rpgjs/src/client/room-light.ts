@@ -44,8 +44,10 @@ const GLOW_STRENGTH = 0.8;
 
 /** Something that makes a sound while it is on. */
 export interface Burning {
+  readonly id: string;
   readonly x: number;
   readonly y: number;
+  readonly radius: number;
   readonly kind: "fire" | "generator" | "radio";
 }
 interface LightTile {
@@ -159,7 +161,7 @@ export function roomLight(
     for (const [x, y, radius, column, row, kind] of room.lights) {
       if (!lit(`${column},${row}`, kind)) continue;
       pools.push([x, y, radius]);
-      if (kind === "fire") burning.push({ x, y, kind });
+      if (kind === "fire") burning.push({ id: `tile:${column},${row}`, x, y, radius, kind });
     }
     for (const prop of drawn.placed) {
       const name = prop.prefab.slice(prop.prefab.lastIndexOf(":") + 1);
@@ -172,9 +174,10 @@ export function roomLight(
       const pool = placedPool(prop, radius, across);
       const [x, y] = pool;
       pools.push(pool);
-      if (kind === "fire") burning.push({ x, y, kind });
-      if (name.startsWith("GENERATOR_RUNNING")) burning.push({ x, y, kind: "generator" });
-      if (name === "RADIO_DESK_ON_AIR") burning.push({ x, y, kind: "radio" });
+      const source = { id: `prop:${prop.id}`, x, y, radius: pool[2] };
+      if (kind === "fire") burning.push({ ...source, kind });
+      if (name.startsWith("GENERATOR_RUNNING")) burning.push({ ...source, kind: "generator" });
+      if (name === "RADIO_DESK_ON_AIR") burning.push({ ...source, kind: "radio" });
     }
     return pools;
   }

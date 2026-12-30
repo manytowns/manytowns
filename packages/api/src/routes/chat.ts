@@ -113,6 +113,7 @@ import { registerOocChatRoutes } from "./ooc-chat.ts";
 import { registerLightRoutes } from "./light.ts";
 import { registerStageRoutes } from "./stage.ts";
 import { registerVoiceRoutes } from "./voice.ts";
+import { registerSoundscapeRoutes } from "./soundscape.ts";
 import { registerReportRoutes } from "./reports.ts";
 import { registerPlayerArtRoutes } from "./player-art.ts";
 import { registerNpcRoutes } from "./npc.ts";
@@ -864,6 +865,11 @@ export function registerChatRoutes(
     resolvePersona: (playerId) => resolvePersona(db, playerId),
   });
   const sessionOf = (request: FastifyRequest) => chatRoomTokenSession(request, db, config);
+  registerSoundscapeRoutes(app, {
+    sessionOf,
+    soundscape: game.soundscape,
+    playUrl: config.playUrl,
+  });
   /** Who is asking for a screen staff run a game from. */
   const staffSession = async (request: FastifyRequest) => {
     const session = await sessionOf(request);
