@@ -1,6 +1,39 @@
 import type { AvatarAssetOverlay } from "./asset-registry/types.ts";
-import type { AvatarLayerSelectionPolicy } from "./lpc-catalog.ts";
+import {
+  BALDING,
+  BEARDS,
+  CALM,
+  clothFor,
+  COSTUME,
+  DYED_HAIR,
+  eyesFor,
+  GLASSES,
+  GRAY_HAIR,
+  HAIR,
+  hairColorsFor,
+  hairSeenOn,
+  HEADS,
+  KINDS,
+  NATURAL_SKINS,
+  OLD_BEARDS,
+  OLD_HEADS,
+  OUTFITS,
+  quietBeside,
+  SHOE_PARTS,
+  shoesBelow,
+  STRONG,
+  UNDER_HATS,
+  type Frame,
+  type Kind,
+  type Outfit,
+  type Piece,
+} from "./appearance-wardrobe.ts";
+import { wearersOf, type AvatarLayerSelectionPolicy } from "./lpc-catalog.ts";
 
+/**
+ * "npc" is somebody of the town: they are dressed for what they do. "starter" is what a player begins
+ * with: everyday clothes in calm colors, since they choose the rest themselves.
+ */
 export type AppearancePolicy = "npc" | "starter";
 
 export const GENERATED_APPEARANCE_SLOTS = [
@@ -13,34 +46,6 @@ export const GENERATED_APPEARANCE_SLOTS = [
 
 export type GeneratedAppearanceSlot = (typeof GENERATED_APPEARANCE_SLOTS)[number];
 
-export const STARTER_DRAB_VARIANTS = [
-  "black",
-  "brown",
-  "charcoal",
-  "gray",
-  "leather",
-  "slate",
-  "tan",
-  "walnut",
-] as const;
-
-export const STARTER_NATURAL_HAIR_VARIANTS = [
-  "blonde",
-  "ash",
-  "sandy",
-  "chestnut",
-  "light brown",
-  "dark brown",
-  "black",
-  "raven",
-  "dark gray",
-  "gray",
-  "white",
-] as const;
-
-const STARTER_DRAB_SET = new Set<string>(STARTER_DRAB_VARIANTS);
-const STARTER_NATURAL_HAIR_SET = new Set<string>(STARTER_NATURAL_HAIR_VARIANTS);
-
 /**
  * The immutable catalog facts needed by generation. The stem is the enclosing
  * record key, matching `overlayAvatarCatalog`'s output.
@@ -50,6 +55,8 @@ export interface SelectableCatalogProjectionItem {
   variants: readonly string[];
   supportedBodyTypes: readonly string[];
   matchBodyColor: boolean;
+  /** The game brought it. It is as likely as what the engine would pick. */
+  isOwn?: true;
 }
 
 export type SelectableCatalogProjection = Readonly<Record<string, SelectableCatalogProjectionItem>>;
@@ -59,17 +66,22 @@ export interface GeneratedAppearanceLayer {
   color: string;
 }
 
+/** By the kind of part. Besides the five everybody has: an apron, a hat, a beard and so on. */
 export type GeneratedAppearanceLayers = Partial<
   Record<GeneratedAppearanceSlot, GeneratedAppearanceLayer>
->;
+> &
+  Record<string, GeneratedAppearanceLayer | undefined>;
 
 export type GeneratedAppearanceBodyBase = "human" | "zombie" | "skeleton";
 
 export interface GeneratedAppearanceLook {
   bodyBase: GeneratedAppearanceBodyBase;
-  skinTint: string;
+  /** Missing: any skin people have. */
+  skinTint?: string;
   paletteClass: string;
   markerBody: string | null;
+  /** The game gives them a head of its own, so no beard, glasses or other head goes on it. */
+  hasOwnHead?: boolean;
 }
 
 /** Structurally compatible with `CharacterAppearanceValues`. */
@@ -87,7 +99,8 @@ export interface GenerateAppearanceInput {
   /** Stable character identity. Never pass a wall-clock or request nonce. */
   seed: string;
   policy: AppearancePolicy;
-  bodyType: string;
+  /** Missing: anybody. */
+  bodyType?: string;
   look: GeneratedAppearanceLook;
   selectable: SelectableCatalogProjection;
 }
@@ -110,8 +123,9 @@ export function selectableCatalogProjection(
         {
           typeName: overlay.catalogItem.typeName,
           variants: [...overlay.catalogItem.variants],
-          supportedBodyTypes: [...overlay.catalogItem.supportedBodyTypes],
+          supportedBodyTypes: wearersOf(overlay.catalogItem),
           matchBodyColor: overlay.catalogItem.matchBodyColor,
+          ...(overlay.catalogItem.isOwn && { isOwn: true as const }),
         },
       ]),
   );
@@ -122,57 +136,12 @@ export function selectableCatalogProjection(
  * pool was empty. Callers own the logging surface; generation remains pure.
  */
 export function omittedRequiredAppearanceSlots(
-  layers: Readonly<GeneratedAppearanceLayers>,
+  layers: Readonly<Record<string, unknown>>,
 ): GeneratedAppearanceSlot[] {
   return GENERATED_APPEARANCE_SLOTS.filter((slot) => !layers[slot]);
 }
 
-interface Candidate {
-  stem: string;
-  item: SelectableCatalogProjectionItem;
-  variants: string[];
-}
-
 const lexical = (left: string, right: string): number => (left < right ? -1 : left > right ? 1 : 0);
-
-function sortedUniqueStrings(values: readonly string[]): string[] {
-  return [...new Set(values.filter((value) => value.length > 0))].sort(lexical);
-}
-
-function candidatesForSlot(
-  selectable: SelectableCatalogProjection,
-  slot: GeneratedAppearanceSlot,
-  bodyType: string,
-  skinTint: string,
-): Candidate[] {
-  const candidates: Candidate[] = [];
-  for (const [stem, item] of Object.entries(selectable)) {
-    if (!stem || item.typeName !== slot || !item.supportedBodyTypes.includes(bodyType)) continue;
-    const itemVariants = sortedUniqueStrings(item.variants);
-    const variants = item.matchBodyColor
-      ? itemVariants.includes(skinTint)
-        ? [skinTint]
-        : []
-      : itemVariants;
-    if (variants.length > 0) candidates.push({ stem, item, variants });
-  }
-  return candidates.sort((left, right) => lexical(left.stem, right.stem));
-}
-
-function policyVariants(
-  candidate: Candidate,
-  slot: GeneratedAppearanceSlot,
-  policy: AppearancePolicy,
-) {
-  if (candidate.item.matchBodyColor || policy === "npc" || slot === "eye_color") {
-    return candidate.variants;
-  }
-  const allowed = slot === "hair" ? STARTER_NATURAL_HAIR_SET : STARTER_DRAB_SET;
-  const restricted = candidate.variants.filter((variant) => allowed.has(variant));
-  // Fallback is deliberately per item: policy changes color vocabulary, not
-  // which catalog item a seed selects.
-  return restricted.length > 0 ? restricted : candidate.variants;
-}
 
 /** FNV-1a followed by an avalanche, all in defined 32-bit integer operations. */
 function hashSeed(value: string): number {
@@ -190,43 +159,191 @@ function hashSeed(value: string): number {
 }
 
 /** One deterministic Mulberry32 sample for an independent named stream. */
-function streamIndex(seed: string, slot: GeneratedAppearanceSlot, stream: string, size: number) {
-  let value = (hashSeed(`${seed}\u0000${slot}\u0000${stream}`) + 0x6d2b79f5) | 0;
+function streamIndex(seed: string, stream: string, size: number): number {
+  let value = (hashSeed(`${seed}\u0000${stream}`) + 0x6d2b79f5) | 0;
   value = Math.imul(value ^ (value >>> 15), value | 1);
   value ^= value + Math.imul(value ^ (value >>> 7), value | 61);
   const sample = ((value ^ (value >>> 14)) >>> 0) / 0x1_0000_0000;
   return Math.floor(sample * size);
 }
 
-/**
- * Generate the five stored default layers. Body pixels remain look-derived
- * compositor input and are intentionally not represented as a wardrobe layer.
- */
+/** Decides for one person, each question by itself: another answer to one changes no other. */
+class Chance {
+  constructor(private readonly seed: string) {}
+
+  pick<T>(question: string, from: readonly T[]): T | undefined {
+    return from[streamIndex(this.seed, question, from.length)];
+  }
+
+  outOfTen(question: string, often: number): boolean {
+    return streamIndex(this.seed, question, 10) < often;
+  }
+}
+
+/** The parts this person can put on. */
+class Wardrobe {
+  constructor(
+    private readonly selectable: SelectableCatalogProjection,
+    private readonly bodyType: string,
+    private readonly skin: string,
+    private readonly chance: Chance,
+  ) {}
+
+  private canWear(stem: string): boolean {
+    const item = this.selectable[stem];
+    return !!item?.supportedBodyTypes.includes(this.bodyType) && this.colorsOf(stem).length > 0;
+  }
+
+  private colorsOf(stem: string): string[] {
+    const { variants, matchBodyColor } = this.selectable[stem]!;
+    const colors = [...new Set(variants.filter(Boolean))].sort(lexical);
+    return matchBodyColor ? colors.filter((color) => color === this.skin) : colors;
+  }
+
+  comesIn(stem: string, colors: readonly string[]): boolean {
+    return this.canWear(stem) && this.colorsOf(stem).some((color) => colors.includes(color));
+  }
+
+  /** One of these parts, or nothing. A game's own of a kind everybody needs are always among them. */
+  part(
+    question: string,
+    wanted: readonly string[],
+    slot?: GeneratedAppearanceSlot,
+  ): string | undefined {
+    const known = wanted.filter((stem) => this.canWear(stem));
+    if (!slot) return this.chance.pick(question, known);
+    const all = Object.keys(this.selectable)
+      .filter((stem) => this.selectable[stem]!.typeName === slot && this.canWear(stem))
+      .sort(lexical);
+    const good = [
+      ...new Set([
+        ...known.filter((stem) => all.includes(stem)),
+        ...all.filter((stem) => this.selectable[stem]!.isOwn),
+      ]),
+    ];
+    const plain = all.filter((stem) => !COSTUME.test(stem));
+    const from = [good, plain, all].find((stems) => stems.length > 0);
+    return from && this.chance.pick(question, from);
+  }
+
+  /** The part in one of these colors, or in any it has where it has none of them. */
+  inColor(question: string, stem: string, wanted: readonly string[]): GeneratedAppearanceLayer {
+    const has = this.colorsOf(stem);
+    const good = wanted.filter((color) => has.includes(color));
+    return { stem, color: this.chance.pick(question, good.length > 0 ? good : has)! };
+  }
+
+  kindOf(stem: string): string {
+    return this.selectable[stem]!.typeName;
+  }
+}
+
+function kindFor(chance: Chance, bodyType: string | undefined): Kind {
+  const kinds = KINDS.filter(({ frame }) => !bodyType || frame === bodyType);
+  return chance.pick("kind", kinds) ?? { head: "woman", frame: (bodyType ?? "female") as Frame };
+}
+
+const WOMANS_HEAD = "heads_human_female";
+
+/** Somebody from the wardrobe, the same for the same seed as long as the catalog is the same. */
 export function generateAppearance(
   input: GenerateAppearanceInput,
 ): GeneratedCharacterAppearanceValues {
+  const { look, policy, selectable } = input;
+  const chance = new Chance(input.seed);
+  const { head, frame } = kindFor(chance, input.bodyType);
+  const skin = look.skinTint ?? chance.pick("skin", NATURAL_SKINS)!;
+  const isPlainPerson = look.bodyBase === "human" && !look.hasOwnHead;
+
+  const canPutOn = (stem: string) => !!selectable[stem];
+  const fits = ({ heads, isEveryday, isMensCut, top, below, over = [] }: Outfit): boolean =>
+    heads.includes(head) &&
+    (policy === "npc" || !!isEveryday) &&
+    // A woman gets the body it is drawn for only when nobody has said which body she has.
+    (!isMensCut || head === "man" || (!input.bodyType && isPlainPerson && canPutOn(WOMANS_HEAD))) &&
+    [top, below, ...over].every(({ parts }) => parts.some(canPutOn));
+  const outfits = OUTFITS.filter(fits).flatMap((one) => Array<Outfit>(one.often).fill(one));
+  const outfit = chance.pick("outfit", outfits) ?? OUTFITS.find(({ id }) => id === "neighbor")!;
+  const isBorrowed = !!outfit.isMensCut && head === "woman";
+  const bodyType = isBorrowed ? "male" : (input.bodyType ?? frame);
+
+  const wardrobe = new Wardrobe(selectable, bodyType, skin, chance);
   const layers: GeneratedAppearanceLayers = {};
-  for (const slot of GENERATED_APPEARANCE_SLOTS) {
-    const candidates = candidatesForSlot(
-      input.selectable,
-      slot,
-      input.bodyType,
-      input.look.skinTint,
-    );
-    if (candidates.length === 0) continue;
-    const candidate = candidates[streamIndex(input.seed, slot, "item", candidates.length)]!;
-    const variants = policyVariants(candidate, slot, input.policy);
-    const color = variants[streamIndex(input.seed, slot, "color", variants.length)]!;
-    layers[slot] = { stem: candidate.stem, color };
+  const strong = chance.pick("strong", clothFor(policy === "npc" ? STRONG : CALM, skin))!;
+  let shownOnTop: string | undefined;
+  const wear = (question: string, piece: Piece, slot?: GeneratedAppearanceSlot) => {
+    const colors =
+      piece.colors === "strong" || piece.colors === "same"
+        ? [strong]
+        : piece.colors === "quiet"
+          ? quietBeside(shownOnTop, skin)
+          : clothFor(piece.colors, skin);
+    // Not every part comes in every color.
+    const inThem = piece.parts.filter((part) => wardrobe.comesIn(part, colors));
+    const stem = wardrobe.part(question, inThem.length > 0 ? inThem : piece.parts, slot);
+    if (!stem) return;
+    const worn = wardrobe.inColor(`${question} color`, stem, colors);
+    layers[wardrobe.kindOf(stem)] = worn;
+    return worn;
+  };
+
+  const top = wear("clothes", outfit.top, "clothes");
+  shownOnTop = top?.color;
+  const below = wear("legs", outfit.below, "legs");
+  outfit.over?.forEach((piece, at) => wear(`over ${at}`, piece));
+  const shoes = wardrobe.part("shoes", SHOE_PARTS, "shoes");
+  // Boots go over a long skirt, and make trousers of it.
+  const isLongSkirt = !!below && /skirt/.test(below.stem);
+  const shoe =
+    shoes && isLongSkirt
+      ? (wardrobe.part("shoes", SHOE_PARTS.slice(0, 2), "shoes") ?? shoes)
+      : shoes;
+  // Overalls hide the trousers.
+  const legs = layers.overalls?.stem.endsWith("_overalls") ? layers.overalls : below;
+  if (shoe) layers.shoes = wardrobe.inColor("shoes color", shoe, shoesBelow(legs?.color, skin));
+
+  const hasHat =
+    isPlainPerson && !!outfit.hat && chance.outOfTen("hat", outfit.hatOften ?? 10)
+      ? !!wear("hat", outfit.hat)
+      : false;
+
+  const isOld = policy === "npc" && isPlainPerson && head !== "teen" && chance.outOfTen("old", 2);
+  const isDyed =
+    !isOld && policy === "npc" && chance.outOfTen("dyed", 1) && chance.outOfTen("very dyed", 4);
+  const styles = hairSeenOn(isOld && head === "man" ? [...HAIR.man, ...BALDING] : HAIR[head], skin);
+  const style = wardrobe.part(
+    "hair",
+    hasHat ? UNDER_HATS.filter((stem) => HAIR[head].includes(stem)) : styles,
+    "hair",
+  );
+  const hairColors = isOld ? GRAY_HAIR : isDyed ? DYED_HAIR : hairColorsFor(skin, style ?? "");
+  if (style) layers.hair = wardrobe.inColor("hair color", style, hairColors);
+
+  const eyes = wardrobe.part("eyes", ["eye_color"], "eye_color");
+  if (eyes) layers.eye_color = wardrobe.inColor("eyes color", eyes, eyesFor(skin));
+
+  if (isPlainPerson) {
+    const heads = (isOld ? OLD_HEADS : HEADS)[head];
+    const other = chance.pick("head", heads) || (isBorrowed ? WOMANS_HEAD : "");
+    const face = other && wardrobe.part("head", [other]);
+    if (face) layers.head = wardrobe.inColor("head", face, [skin]);
+    if (head === "man" && chance.outOfTen("beard", isOld ? 6 : 3)) {
+      const beard = wardrobe.part("beard", isOld ? OLD_BEARDS : BEARDS);
+      const color = layers.hair && !isDyed ? [layers.hair.color] : hairColorsFor(skin, "");
+      if (beard) layers[wardrobe.kindOf(beard)] = wardrobe.inColor("beard color", beard, color);
+    }
+    if (chance.outOfTen("glasses", isOld ? 4 : (outfit.glassesOften ?? 1))) {
+      wear("glasses", { parts: GLASSES, colors: ["black", "charcoal", "gold"] });
+    }
   }
 
   return {
-    bodyBase: input.look.bodyBase,
-    bodyType: input.bodyType,
-    skinTint: input.look.skinTint,
+    bodyBase: look.bodyBase,
+    bodyType,
+    skinTint: skin,
     layers,
-    paletteClass: input.look.paletteClass,
+    paletteClass: look.paletteClass,
     matchesPhysrep: false,
-    markerBody: input.look.markerBody,
+    markerBody: look.markerBody,
   };
 }

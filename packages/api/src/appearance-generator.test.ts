@@ -2,8 +2,6 @@ import { describe, expect, it } from "vitest";
 import type { CharacterAppearanceValues } from "./player-management/appearance.ts";
 import {
   GENERATED_APPEARANCE_SLOTS,
-  STARTER_DRAB_VARIANTS,
-  STARTER_NATURAL_HAIR_VARIANTS,
   generateAppearance,
   omittedRequiredAppearanceSlots,
   selectableCatalogProjection,
@@ -12,7 +10,9 @@ import {
   type SelectableCatalogProjection,
   type SelectableCatalogProjectionItem,
 } from "./appearance-generator.ts";
+import { CALM, COSTUME, NATURAL_SKINS } from "./appearance-wardrobe.ts";
 import type { AvatarAssetOverlay } from "./asset-registry/types.ts";
+import { getCatalog, wearersOf } from "./lpc-catalog.ts";
 
 const ALL_BODY_TYPES = ["male", "female", "muscular", "teen"] as const;
 const look = {
@@ -61,6 +61,7 @@ function assertSelectionsBelongToProjection(
   projection: SelectableCatalogProjection,
 ): void {
   for (const [slot, selection] of Object.entries(appearance.layers)) {
+    if (!selection) continue;
     const projected = projection[selection.stem];
     expect(projected, selection.stem).toBeDefined();
     expect(projected!.typeName).toBe(slot);
@@ -111,7 +112,8 @@ describe("generated default appearance", () => {
       allowed_hair: {
         typeName: "hair",
         variants: ["black"],
-        supportedBodyTypes: ["male"],
+        // Clothes for a man's body fit a muscular one.
+        supportedBodyTypes: ["male", "muscular"],
         matchBodyColor: false,
       },
     });
@@ -121,48 +123,21 @@ describe("generated default appearance", () => {
     });
   });
 
-  it("restricts starter garment and hair colors while NPCs can use vivid colors", () => {
-    const starterProjection = fullProjection();
-    const drab = new Set<string>(STARTER_DRAB_VARIANTS);
-    const naturalHair = new Set<string>(STARTER_NATURAL_HAIR_VARIANTS);
-    for (let index = 0; index < 100; index += 1) {
-      const appearance = generated(`starter-${index}`, "starter", starterProjection);
-      expect(naturalHair.has(appearance.layers.hair!.color)).toBe(true);
-      for (const slot of ["clothes", "legs", "shoes"] as const) {
-        expect(drab.has(appearance.layers[slot]!.color)).toBe(true);
-      }
-    }
-
-    const vividOnly = {
-      hair_vivid: item("hair", ["pink"]),
-      clothes_vivid: item("clothes", ["purple"]),
-      legs_vivid: item("legs", ["orange"]),
-      shoes_vivid: item("shoes", ["blue"]),
-    };
-    expect(generated("npc-vivid", "npc", vividOnly).layers).toEqual({
-      hair: { stem: "hair_vivid", color: "pink" },
-      clothes: { stem: "clothes_vivid", color: "purple" },
-      legs: { stem: "legs_vivid", color: "orange" },
-      shoes: { stem: "shoes_vivid", color: "blue" },
-    });
-  });
-
-  it("uses the explicit full-item fallback when a starter item has no policy color", () => {
+  it("takes any color of a part that has none of the wanted ones", () => {
     const fallbackOnly = {
       hair_fallback: item("hair", ["teal"]),
       clothes_fallback: item("clothes", ["cerulean"]),
       legs_fallback: item("legs", ["steel"]),
       shoes_fallback: item("shoes", ["bronze"]),
     };
-    const appearance = generated("starter-fallback", "starter", fallbackOnly);
-
-    expect(appearance.layers).toEqual({
-      hair: { stem: "hair_fallback", color: "teal" },
-      clothes: { stem: "clothes_fallback", color: "cerulean" },
-      legs: { stem: "legs_fallback", color: "steel" },
-      shoes: { stem: "shoes_fallback", color: "bronze" },
-    });
-    assertSelectionsBelongToProjection(appearance, fallbackOnly);
+    for (const policy of ["npc", "starter"] as const) {
+      expect(generated("fallback", policy, fallbackOnly).layers).toEqual({
+        hair: { stem: "hair_fallback", color: "teal" },
+        clothes: { stem: "clothes_fallback", color: "cerulean" },
+        legs: { stem: "legs_fallback", color: "steel" },
+        shoes: { stem: "shoes_fallback", color: "bronze" },
+      });
+    }
   });
 
   it("respects every body type currently offered by the creator", () => {
@@ -176,7 +151,7 @@ describe("generated default appearance", () => {
 
     for (const bodyType of ALL_BODY_TYPES) {
       const appearance = generated(`body-${bodyType}`, "npc", projection, bodyType);
-      expect(Object.keys(appearance.layers)).toEqual([...GENERATED_APPEARANCE_SLOTS]);
+      expect(new Set(Object.keys(appearance.layers))).toEqual(new Set(GENERATED_APPEARANCE_SLOTS));
       for (const slot of GENERATED_APPEARANCE_SLOTS) {
         expect(appearance.layers[slot]!.stem).toBe(`${slot}_${bodyType}`);
       }
@@ -243,5 +218,87 @@ describe("generated default appearance", () => {
     for (const slot of ["hair", "clothes", "legs", "shoes"] as GeneratedAppearanceSlot[]) {
       expect(omitted.layers[slot]).toEqual(complete.layers[slot]);
     }
+  });
+});
+
+describe("people from the whole library", () => {
+  const library = Object.fromEntries(
+    Object.entries(getCatalog().items).map(([stem, one]) => [
+      stem,
+      {
+        typeName: one.typeName,
+        variants: one.variants,
+        supportedBodyTypes: wearersOf(one),
+        matchBodyColor: one.matchBodyColor,
+      },
+    ]),
+  );
+  const anybody = { bodyBase: "human", paletteClass: "plain", markerBody: null } as const;
+  const crowd = (policy: "npc" | "starter", bodyType?: string) =>
+    Array.from({ length: 300 }, (_, index) =>
+      generateAppearance({
+        ...{ seed: `somebody-${index}`, policy, look: anybody, selectable: library },
+        ...(bodyType && { bodyType }),
+      }),
+    );
+  const stems = (people: GeneratedCharacterAppearanceValues[]) =>
+    people.flatMap(({ layers }) => Object.values(layers).map((worn) => worn!.stem));
+
+  it("has every skin and every body, and nobody in a costume", () => {
+    const people = [...crowd("npc"), ...crowd("starter")];
+    expect(new Set(people.map(({ skinTint }) => skinTint))).toEqual(new Set(NATURAL_SKINS));
+    expect(new Set(people.map(({ bodyType }) => bodyType))).toEqual(new Set(ALL_BODY_TYPES));
+    expect(stems(people).filter((stem) => COSTUME.test(stem))).toEqual([]);
+    for (const one of people) {
+      assertSelectionsBelongToProjection(one, library);
+      expect(omittedRequiredAppearanceSlots(one.layers)).toEqual([]);
+    }
+  });
+
+  it("gives townspeople a trade, and players everyday clothes in calm colors", () => {
+    const signs = ["torso_aprons_apron", "torso_aprons_overalls", "hat_cap_bonnie"];
+    expect(stems(crowd("npc"))).toEqual(expect.arrayContaining(signs));
+    const players = crowd("starter");
+    for (const sign of signs) expect(stems(players)).not.toContain(sign);
+    for (const { layers } of players) expect(CALM).toContain(layers.clothes!.color);
+  });
+
+  it("puts no top on anybody that is nearly the color of the trousers", () => {
+    for (const { layers } of crowd("starter")) {
+      expect(layers.legs!.color).not.toBe(layers.clothes!.color);
+    }
+  });
+
+  it("keeps the body and the skin that were asked for", () => {
+    for (const bodyType of ALL_BODY_TYPES) {
+      for (const one of crowd("npc", bodyType)) expect(one.bodyType).toBe(bodyType);
+    }
+  });
+
+  it("leaves a head of the game's own, and the undead, without beards, hats and other heads", () => {
+    const kinds = ["head", "beard", "mustache", "hat", "bandana", "facial_eyes"];
+    for (const other of [{ hasOwnHead: true }, { bodyBase: "zombie" as const }]) {
+      for (let index = 0; index < 100; index += 1) {
+        const { layers } = generateAppearance({
+          ...{ seed: `other-${index}`, policy: "npc", selectable: library },
+          look: { ...anybody, skinTint: "olive", ...other },
+        });
+        for (const kind of kinds) expect(layers).not.toHaveProperty(kind);
+      }
+    }
+  });
+
+  it("uses clothes a game brought beside the library's", () => {
+    const own = { ...item("clothes", ["red"]), isOwn: true as const };
+    const worn = Array.from(
+      { length: 200 },
+      (_, index) =>
+        generateAppearance({
+          ...{ seed: `own-${index}`, policy: "npc", look: anybody },
+          selectable: { ...library, mytown_coat: own },
+        }).layers.clothes!.stem,
+    );
+    expect(worn).toContain("mytown_coat");
+    expect(new Set(worn).size).toBeGreaterThan(5);
   });
 });

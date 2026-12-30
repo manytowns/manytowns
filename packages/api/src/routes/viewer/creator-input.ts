@@ -88,7 +88,10 @@ export function creatorSelectionPolicy(
 export interface MaterializeGeneratedAppearanceInput {
   seed: string;
   policy: AppearancePolicy;
-  bodyType: string;
+  /** Missing: anybody. */
+  bodyType?: string;
+  /** Missing: what the game's guide says, or any skin people have. */
+  skinTint?: string;
   lookGuide?: LookGuide;
   registryRows: readonly AvatarRegistryRecord[];
   authority: AvatarAssetTier;
@@ -97,13 +100,18 @@ export interface MaterializeGeneratedAppearanceInput {
   onOmittedSlot?: (slot: GeneratedAppearanceSlot) => void;
 }
 
-function generatedSkinTint(lookGuide?: LookGuide): string {
-  if (!lookGuide?.allowedTints) return "amber";
+/** The skin the game names for them, or nothing where any will do. */
+function generatedSkinTint(lookGuide?: LookGuide): string | undefined {
+  if (!lookGuide) return undefined;
+  const { allowedTints, defaultTint, bodyBase } = lookGuide;
   const offered = offeredTints(lookGuide);
-  const allowedTints = lookGuide.allowedTints.filter((tint) => offered.includes(tint));
-  const defaultTint = lookGuide.defaultTint ?? null;
-  if (defaultTint && allowedTints.includes(defaultTint)) return defaultTint;
-  if (allowedTints.length > 0) return allowedTints[0]!;
+  if (!allowedTints) {
+    if (defaultTint && offered.includes(defaultTint)) return defaultTint;
+    return (bodyBase ?? "human") === "human" ? undefined : tintInstead(lookGuide);
+  }
+  const allowed = allowedTints.filter((tint) => offered.includes(tint));
+  if (defaultTint && allowed.includes(defaultTint)) return defaultTint;
+  if (allowed.length > 0) return allowed[0]!;
   throw new AppearanceInputError("None of the skin that fits is in the catalog");
 }
 
@@ -117,13 +125,15 @@ export function materializeGeneratedAppearance(
   const catalog = getCatalog();
   const overlays = overlayAvatarCatalog(catalog, input.registryRows, input.authority);
   const selectionPolicy = creatorSelectionPolicy(overlays);
+  const skinTint = input.skinTint ?? generatedSkinTint(input.lookGuide);
   const generated = generateAppearance({
     seed: input.seed,
     policy: input.policy,
-    bodyType: input.bodyType,
+    ...(input.bodyType && { bodyType: input.bodyType }),
     look: {
       bodyBase: input.lookGuide?.bodyBase ?? "human",
-      skinTint: generatedSkinTint(input.lookGuide),
+      ...(skinTint && { skinTint }),
+      ...(input.lookGuide?.fits?.head && { hasOwnHead: true }),
       paletteClass: input.lookGuide?.paletteClass ?? "wasteland_grime",
       markerBody: input.lookGuide?.markerBody ?? null,
     },

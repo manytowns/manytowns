@@ -476,7 +476,6 @@ export function registerCharacterCreatorRoutes(
       materializeGeneratedAppearance({
         seed: character.id,
         policy: "starter",
-        bodyType: "male",
         ...(lookGuide ? { lookGuide } : {}),
         registryRows,
         authority: appearanceAuthority,
@@ -486,7 +485,6 @@ export function registerCharacterCreatorRoutes(
               event: "generated-appearance-slot-omitted",
               characterId: character.id,
               policy: "starter",
-              bodyType: "male",
               slot,
             },
             "Generated starter appearance omitted an empty slot.",

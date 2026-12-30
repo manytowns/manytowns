@@ -8,7 +8,7 @@ import {
   type AuthentikUser,
 } from "../../src/authentik/admin-client.ts";
 import { findOrCreatePlayerByIdentifier } from "../../src/identity.ts";
-import { getCatalog } from "../../src/lpc-catalog.ts";
+import { getCatalog, isWearableBy } from "../../src/lpc-catalog.ts";
 import { createPlayerManagementService } from "../../src/player-management/service.ts";
 import { renderPlayerRoster } from "../../src/routes/manager/players-page.ts";
 import {
@@ -476,18 +476,18 @@ export function registerNpcRuntimeCreationCases() {
       expect(appearance).toMatchObject({
         characterId: character!.id,
         bodyBase: "human",
-        bodyType: "male",
-        skinTint: "amber",
         paletteClass: "wasteland_grime",
         matchesPhysrep: false,
         markerBody: null,
       });
       const layers = appearance!.layers as Record<string, { stem: string; color: string }>;
-      expect(Object.keys(layers).sort()).toEqual(["clothes", "eye_color", "hair", "legs", "shoes"]);
+      expect(Object.keys(layers)).toEqual(
+        expect.arrayContaining(["clothes", "eye_color", "hair", "legs", "shoes"]),
+      );
       for (const [slot, selection] of Object.entries(layers)) {
         const item = getCatalog().items[selection.stem];
         expect(item).toMatchObject({ typeName: slot });
-        expect(item!.supportedBodyTypes).toContain("male");
+        expect(isWearableBy(item!, appearance!.bodyType)).toBe(true);
         expect(item!.variants).toContain(selection.color);
         await expect(
           db.query.assetRegistry.findFirst({

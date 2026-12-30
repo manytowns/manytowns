@@ -1,11 +1,8 @@
 import type { LookGuide } from "../../src/game/people.ts";
 import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { and, eq, schema, sql } from "@manytowns/db";
-import { getCatalog } from "../../src/lpc-catalog.ts";
-import {
-  STARTER_DRAB_VARIANTS,
-  STARTER_NATURAL_HAIR_VARIANTS,
-} from "../../src/appearance-generator.ts";
+import { getCatalog, isWearableBy } from "../../src/lpc-catalog.ts";
+import {} from "../../src/appearance-generator.ts";
 import {
   changeStaffCharacterAppearance,
   STAFF_APPEARANCE_AUDIT_ACTION,
@@ -146,28 +143,21 @@ export function registerAppearanceRouteCases() {
         appearanceUpdatedAt: string | null;
       };
       expect(starter).toMatchObject({
-        bodyType: "male",
         bodyBase: "human",
         skinTint: "olive",
         markerBody: "undead_ribs",
         appearanceUpdatedAt: null,
       });
-      expect(Object.keys(starter.layers).sort()).toEqual([
-        "clothes",
-        "eye_color",
-        "hair",
-        "legs",
-        "shoes",
-      ]);
+      expect(Object.keys(starter.layers)).toEqual(
+        expect.arrayContaining(["clothes", "eye_color", "hair", "legs", "shoes"]),
+      );
 
-      const naturalHair = new Set<string>(STARTER_NATURAL_HAIR_VARIANTS);
-      const drab = new Set<string>(STARTER_DRAB_VARIANTS);
       const registryRows = await db.query.assetRegistry.findMany();
       const registryByStem = new Map(registryRows.map((row) => [row.manifestKey, row]));
       for (const [slot, selection] of Object.entries(starter.layers)) {
         const item = getCatalog().items[selection.stem];
         expect(item).toMatchObject({ typeName: slot });
-        expect(item!.supportedBodyTypes).toContain("male");
+        expect(isWearableBy(item!, starter.bodyType)).toBe(true);
         expect(item!.variants).toContain(selection.color);
         expect(registryByStem.get(selection.stem)).toMatchObject({
           assetType: "avatar_layer",
@@ -176,11 +166,6 @@ export function registerAppearanceRouteCases() {
           healthStatus: "healthy",
           tier: "public",
         });
-        if (slot === "hair") expect(naturalHair.has(selection.color)).toBe(true);
-        if (slot === "clothes" || slot === "legs" || slot === "shoes") {
-          const hasDrabVariant = item!.variants.some((variant) => drab.has(variant));
-          if (hasDrabVariant) expect(drab.has(selection.color)).toBe(true);
-        }
       }
       await expect(
         db.query.characterAppearance.findFirst({
