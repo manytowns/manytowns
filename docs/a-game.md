@@ -475,7 +475,8 @@ open({ figures, sessionOf, app }) {
 
 - `figures.in(roomUrl)` lists everybody, NPCs too: `playerId`, `characterId`, `name`, `x` and `y`, which way each
   one `faces`, `isSitting`, `heldUntil` and `isUnseen`. A place is the middle of a figure, as
-  `WA.player.getPosition()` counts it. Somebody on a chair faces the way the chair does.
+  `WA.player.getPosition()` counts it. Somebody on a chair faces the way the chair does. Whoever is on a roof is where
+  they are drawn, and has a `z` above 0. Two people with a different `z` aren't next to each other.
 - `figures.canSee(roomUrl, one, other)` says whether two people standing there could see each other: no wall and no
   shut door between them, with the room as it is now. Tables, fences and trees don't count. How far it is, how dark,
   and who looks which way is up to your game.

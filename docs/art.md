@@ -440,6 +440,12 @@ with `dx` and `dy` in place of `x` and `y`, how far its left end is east, and it
 made of your own wall and roof when the sheet is, so there is nothing to draw. A corner where another part goes on stays
 square. In a map file it is `"corners": { "shape": "round", "size": 2 }`, with `cut` up to 3 tiles and `round` up to 4.
 
+**Roofs people walk on.** "People can walk on the roof" makes a terrace, a rooftop bar or a lookout of a flat block's roof.
+"A ladder goes up to it" puts a ladder on the front, and a door of a floor on top leads out onto the roof below. The edge
+keeps people from falling. Whatever you place where the roof is drawn stands on the roof, also chairs to sit on, ways out
+and arrivals. "to look at" says when nobody can get up. In a map file it is `"terrace": {}`, or
+`"terrace": { "ladder": 4 }` for one 4 tiles from the left end.
+
 **Roofs for buildings** are cut from a picture of a house whose ridge runs along the front:
 
 ```json
