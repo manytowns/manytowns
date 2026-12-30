@@ -147,6 +147,11 @@
       .box.joining {
         border: 1px dashed #ff8a5c;
       }
+      .box.maybe {
+        border-width: 2px;
+        border-style: double;
+        box-shadow: 0 0 0 1px #000;
+      }
       .box.skip {
         opacity: 0.35;
         border-style: dotted;
@@ -195,6 +200,24 @@
         max-height: 160px;
         image-rendering: pixelated;
         align-self: center;
+      }
+      .maybe-row {
+        display: grid;
+        gap: 8px;
+        padding: 10px;
+        border: 1px solid var(--gold);
+        border-radius: 6px;
+      }
+      .maybe-row canvas {
+        max-width: 100%;
+        max-height: 200px;
+        image-rendering: pixelated;
+        justify-self: center;
+      }
+      .maybe-row div {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
       }
       @media (max-width: 800px) {
         body {
@@ -488,6 +511,55 @@
         });
       }
 
+      const waiting = () => open.sheet.things.filter((one) => one.maybe && !one.skip);
+      /** What the suggestion says, or that it was wrong, so that nobody is asked again. */
+      function answer(one, yes) {
+        const { maybe } = one;
+        const next = waiting()[(waiting().indexOf(one) + 1) % waiting().length];
+        change((sheet) => {
+          if (!yes) {
+            one.maybe = false;
+          } else if (maybe.ground) {
+            sheet.things = sheet.things.filter((other) => other !== one);
+            sheet.grounds.push({ id: one.id, name: one.name, at: maybe.at });
+          } else {
+            Object.assign(one, maybe);
+            delete one.maybe;
+          }
+        });
+        picked = new Set(next && next !== one ? [next.id] : [one.id]);
+        draw();
+        document.querySelector(".maybe-row button")?.focus();
+      }
+
+      /** Three times what repeats, to see whether it looks right. */
+      function larger({ at: [x, y, w, h], ground, stretch }, tile) {
+        const cut = (way, long) => {
+          const how = ground ? { ends: [0, 0] } : stretch[way];
+          if (!how) return [[0, long]];
+          const [first, last] = (how.ends ?? [1, 1]).map((end) => end * tile);
+          const middle = [first, long - first - last];
+          return [[0, first], middle, middle, middle, [long - last, last]].filter(([, n]) => n);
+        };
+        const across = cut("across", w);
+        const down = cut("down", h);
+        const sum = (parts) => parts.reduce((n, [, long]) => n + long, 0);
+        const canvas = make("canvas", { width: sum(across), height: sum(down) });
+        const draw = canvas.getContext("2d");
+        let top = 0;
+        for (const [fromY, high] of down) {
+          let left = 0;
+          for (const [fromX, wide] of across) {
+            draw.drawImage(open.image, x + fromX, y + fromY, wide, high, left, top, wide, high);
+            left += wide;
+          }
+          top += high;
+        }
+        canvas.setAttribute("role", "img");
+        canvas.setAttribute("aria-label", "How it looks when it is larger");
+        return canvas;
+      }
+
       function remove(ids) {
         change((sheet) => {
           sheet.last = lastNumber();
@@ -514,6 +586,7 @@
           ];
           delete first.solid;
           delete first.stretch;
+          delete first.maybe;
           for (const kind of ["things", "grounds"]) {
             sheet[kind] = sheet[kind].filter((one) => !rest.includes(one));
           }
@@ -561,7 +634,7 @@
         const boxes = all().flatMap((one) =>
           boxesOf(one).map(([x, y, w, h]) => {
             const el = make("div", {
-              className: `box ${kindOf(one)}${picked.has(one.id) ? " picked" : ""}`,
+              className: `box ${kindOf(one)}${picked.has(one.id) ? " picked" : ""}${one.maybe && !one.skip ? " maybe" : ""}`,
               title: one.name ?? one.id,
             });
             el.dataset.id = one.id;
@@ -654,6 +727,7 @@
               one.at = sheet.grounds.includes(one) ? wholeTiles(box) : box;
               delete one.solid;
               delete one.stretch;
+              delete one.maybe;
               return;
             }
             const fresh = freshId();
@@ -727,6 +801,18 @@
                 "Click one to change it. Drag where nothing is to draw a new box, or with Alt held anywhere.",
             }),
             make("p", { textContent: "Hold Shift and click for several at once." }),
+            ...(waiting().length
+              ? [
+                  make("button", {
+                    textContent: `Look at what could repeat (${waiting().length})`,
+                    onclick: () => {
+                      picked = new Set([waiting()[0].id]);
+                      draw();
+                      document.querySelector(".box.picked")?.scrollIntoView({ block: "nearest" });
+                    },
+                  }),
+                ]
+              : []),
             make(
               "div",
               { className: "key" },
@@ -751,6 +837,26 @@
           name.onchange = () => change(() => (one.name = name.value.trim() || one.id));
           name.onkeydown = (event) => event.key === "Enter" && name.blur();
           parts.push(thumb, make("label", {}, "Name", name));
+          if (one.maybe && !one.skip) {
+            parts.push(
+              make(
+                "div",
+                { className: "maybe-row" },
+                make("p", {
+                  textContent: one.maybe.ground
+                    ? "Is this ground, to lay as wide as you like?"
+                    : "Could this be dragged to size, like this?",
+                }),
+                larger(one.maybe, one.tile ?? open.sheet.tile),
+                make(
+                  "div",
+                  {},
+                  make("button", { textContent: "Yes", onclick: () => answer(one, true) }),
+                  make("button", { textContent: "No", onclick: () => answer(one, false) }),
+                ),
+              ),
+            );
+          }
         } else parts.push(make("h2", { textContent: `${chosen.length} picked` }));
 
         const joins = chosen.some((other) => open.sheet.joining.includes(other));
@@ -799,8 +905,10 @@
                 const one = find(id);
                 if (Number(size.value) === own) delete one.tile;
                 else one.tile = Number(size.value);
-                // Its rows of solid tiles were for the size it had.
+                // Its rows of solid tiles were for the size it had, and so were the tiles that repeat.
                 delete one.solid;
+                delete one.stretch;
+                delete one.maybe;
               }
             });
           size.style.width = "100%";

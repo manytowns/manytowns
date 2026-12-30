@@ -387,12 +387,24 @@ you like. To have a picture looked at afresh, delete its file: things then may g
 | `solid`   | May be left out. Which tiles are solid, as in "Props of a game's own".                                            |
 | `tile`    | May be left out. The same for one thing, from 8 to 256: at 16 on a sheet of 48 it is three times as large.        |
 | `stretch` | May be left out. Which ways it is [dragged to size](#things-that-are-dragged-to-size). `at` is whole tiles then.  |
+| `maybe`   | What was suggested for it, until you say yes or no. `false`: you said no.                                         |
 | `group`   | May be left out. What the thing is, where there are several [looks or facings](#looks-and-facings) of it.         |
 | `hangs`   | May be left out. `door` or `window`, for a thing with `"stands": "wall"`: buildings can have it then.             |
 | `skip`    | `true` leaves one thing out, or the whole sheet when it is at the top.                                            |
 | `grounds` | Pictures of ground, whole tiles each. The map maker has them under Ground, "Picture".                             |
 | `joining` | Ground that joins up at its edges, under Ground, "Your own".                                                      |
 | `roofs`   | Roofs for buildings. Nothing is found by itself here: you write them.                                             |
+
+**What could be made larger** is found too. Where the middle of a table, a pillar or a fence comes again and again, its file
+gets a `maybe` with the [`stretch`](#things-that-are-dragged-to-size) it could have, and a picture that goes on past its own
+edges on all sides may be ground. These are only suggestions, and nothing uses them. `look.html` shows each one larger and
+asks: "Yes" makes it so, and "No" writes `"maybe": false`, so that it isn't asked again. Say no where it looks wrong, such
+as a car with three doors. A thing whose ends touch, with no middle between them, is not found. For sheets that have
+their files already, run this:
+
+```bash
+python3 packages/wa-maps/tools/dropped_art.py --suggest dropped-art
+```
 
 **Ground that joins up** is found by itself in two forms. One is the ground (`A2`) and wall (`A4`) sheets of RPG Maker, by
 their names and shapes: `block` is the top left of the two by three tiles that belong together. On a sheet of walls,
