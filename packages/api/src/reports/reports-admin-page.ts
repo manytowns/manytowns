@@ -362,7 +362,7 @@ export function renderReportInbox(
       ? `<a class="mini-btn" href="${esc(pageHref(listState, result.offset + result.limit))}">Next</a>`
       : "";
   return `${notice(query)}
-    <p class="dim">Player reports stay in this staff collection layer. GitHub is a linked work artifact, not the player record.</p>
+    <p class="dim">Bugs and ideas that players sent in. What players say about each other is under <a href="/manager/conduct">Conduct</a>.</p>
     <div class="toolbar">
       <nav class="actions" aria-label="Report status filters">
         <span class="flabel">Status</span>

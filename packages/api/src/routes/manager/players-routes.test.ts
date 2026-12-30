@@ -596,7 +596,7 @@ describe("player manager routes", () => {
     const response = await app.inject({ method: "GET", url: "/players" });
 
     expect(response.statusCode).toBe(200);
-    expect(response.body).toContain("Authentik administration is not configured");
+    expect(response.body).toContain("The sign-in server isn't connected to this page");
     expect(response.body).not.toContain("Create staff identity");
     expect(response.body).toContain('action="/manager/players/ak-17/permissions"');
   });

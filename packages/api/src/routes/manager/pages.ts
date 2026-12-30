@@ -36,32 +36,143 @@ export type ManagerLayoutOptions = Omit<
   sectionNav?: boolean;
 };
 
+interface SectionLink {
+  section: ManagerSection;
+  href: string;
+  name: string;
+  about: string;
+}
+
+/** Every staff page, for the home page's cards and for the links above each page. */
+const SECTION_GROUPS: ReadonlyArray<{ name: string; links: readonly SectionLink[] }> = [
+  {
+    name: "Places",
+    links: [
+      {
+        section: "maps",
+        href: "/manager/maps",
+        name: "Maps",
+        about: "Draw a place: ground, buildings, rooms and doors. Then open it to players.",
+      },
+      {
+        section: "rooms",
+        href: "/manager/rooms",
+        name: "Rooms",
+        about: "See every room, who can get in, and what needs fixing.",
+      },
+      {
+        section: "doors",
+        href: "/manager/doors",
+        name: "Doors",
+        about: "Lock a room, hand out its keys, and see who has tried the door.",
+      },
+      {
+        section: "housing",
+        href: "/manager/housing",
+        name: "Properties",
+        about: "See who has which home or shop, and who had it before.",
+      },
+      {
+        section: "props",
+        href: "/manager/assets/props",
+        name: "Props",
+        about: "Choose which furniture and other things the map maker offers.",
+      },
+      {
+        section: "materials",
+        href: "/manager/materials",
+        name: "Materials",
+        about: "Choose which roofs, walls and shop fronts the map maker offers.",
+      },
+      {
+        section: "map-pictures",
+        href: "/manager/map-pictures",
+        name: "Map pictures",
+        about: "Turn a room into a picture for your tabletop.",
+      },
+      {
+        section: "other-worlds",
+        href: "/manager/other-worlds",
+        name: "Other worlds",
+        about: "Open a way to a place that somebody else hosts, or let its players in here.",
+      },
+    ],
+  },
+  {
+    name: "People",
+    links: [
+      {
+        section: "players",
+        href: "/manager/players",
+        name: "Players",
+        about: "Find a player, choose who is staff, and remove somebody who causes trouble.",
+      },
+      {
+        section: "conduct",
+        href: "/manager/conduct",
+        name: "Conduct",
+        about: "Read what players report about each other, and act on it. Only staff see it.",
+      },
+      {
+        section: "npc-runtimes",
+        href: "/manager/npc-runtimes",
+        name: "NPCs",
+        about: "Add characters to a town, say what they do, and see who is about.",
+      },
+      {
+        section: "avatars",
+        href: "/manager/assets/avatars",
+        name: "Avatars",
+        about: "Choose which clothes, hair and other parts players can make a character from.",
+      },
+    ],
+  },
+  {
+    name: "Running the game",
+    links: [
+      {
+        section: "reports",
+        href: "/manager/reports",
+        name: "Reports",
+        about: "Read the bugs and ideas players send in, and say what comes of them.",
+      },
+      {
+        section: "releases",
+        href: "/manager/releases",
+        name: "Releases",
+        about: "Tell players what is new. It shows under News in the game.",
+      },
+      {
+        section: "tables",
+        href: "/manager/tables",
+        name: "Game tables",
+        about: "See who played for what, who owes whom, and every hand.",
+      },
+      {
+        section: "town-rules",
+        href: "/manager/town-rules",
+        name: "House rules",
+        about: "Choose what a town plays differently from the book.",
+      },
+      {
+        section: "radio",
+        href: "/manager/radio",
+        name: "Radio",
+        about: "Load what the radios play, and take them off the air.",
+      },
+    ],
+  },
+];
+
 export function renderManagerNav(current?: ManagerSection): string {
-  const link = (section: ManagerSection, href: string, label: string) =>
-    `<span><a href="${href}"${current === section ? ' aria-current="page"' : ""}>${label}</a></span>`;
-  const sections: ReadonlyArray<readonly [ManagerSection, string, string]> = [
-    // The world first, then the people, then the news.
-    ["maps", "/manager/maps", "Maps"],
-    ["rooms", "/manager/rooms", "Rooms"],
-    ["doors", "/manager/doors", "Doors"],
-    ["other-worlds", "/manager/other-worlds", "Other worlds"],
-    ["npc-runtimes", "/manager/npc-runtimes", "NPCs"],
-    ["housing", "/manager/housing", "Properties"],
-    ["map-pictures", "/manager/map-pictures", "Map pictures"],
-    ["materials", "/manager/materials", "Materials"],
-    ["props", "/manager/assets/props", "Props"],
-    ["avatars", "/manager/assets/avatars", "Avatars"],
-    ["players", "/manager/players", "Players"],
-    ["tables", "/manager/tables", "Game tables"],
-    ["radio", "/manager/radio", "Radio"],
-    ["town-rules", "/manager/town-rules", "House rules"],
-    ["reports", "/manager/reports", "Reports"],
-    ["conduct", "/manager/conduct", "Conduct"],
-    ["releases", "/manager/releases", "Releases"],
-  ];
-  return `<nav class="account-strip" aria-label="Manage sections">${sections
-    .map(([section, href, label]) => link(section, href, label))
-    .join("")}</nav>`;
+  const groups = SECTION_GROUPS.map(({ name, links }) => {
+    const items = links.map(
+      (link) =>
+        `<li><a href="${link.href}"${current === link.section ? ' aria-current="page"' : ""}>${link.name}</a></li>`,
+    );
+    return `<div class="manage-group"><b>${name}</b><ul aria-label="${name}">${items.join("")}</ul></div>`;
+  });
+  return `<nav class="account-strip manage-strip" aria-label="Manage sections">${groups.join("")}</nav>`;
 }
 
 /** A deploy freeze rejects every manager write with a 423 — surfaced here
@@ -98,64 +209,18 @@ export function managerLayout(
 }
 
 export function renderStaffToolsHome(): string {
-  return `<p class="dim">Manage playable spaces, asset libraries, and player reports from one staff workspace.</p>
-  <nav class="cards home-grid" aria-label="Manage">
-    <a class="card card-main" href="/manager/maps">
-      <span class="card-copy"><span class="name">Maps</span><span class="dim">Draw a place: ground, buildings, rooms and doors. Then open it to players.</span></span>
-    </a>
-    <a class="card card-main" href="/manager/rooms">
-      <span class="card-copy"><span class="name">Rooms</span><span class="dim">See every room and hub, who can get in, and what needs fixing.</span></span>
-    </a>
-    <a class="card card-main" href="/manager/doors">
-      <span class="card-copy"><span class="name">Doors</span><span class="dim">Lock a room, hand out its keys, and see who has tried the door.</span></span>
-    </a>
-    <a class="card card-main" href="/manager/other-worlds">
-      <span class="card-copy"><span class="name">Other worlds</span><span class="dim">Open a way to a place that somebody else hosts, or let its players in here.</span></span>
-    </a>
-    <a class="card card-main" href="/manager/npc-runtimes">
-      <span class="card-copy"><span class="name">NPCs</span><span class="dim">Add characters to a town, say what they do, and see who is about.</span></span>
-    </a>
-    <a class="card card-main" href="/manager/housing">
-      <span class="card-copy"><span class="name">Properties</span><span class="dim">Author stable home and commercial plots, review occupancy and tenure history, and use reconciled release controls.</span></span>
-    </a>
-    <a class="card card-main" href="/manager/map-pictures">
-      <span class="card-copy"><span class="name">Map pictures</span><span class="dim">Turn a room into a picture for your tabletop.</span></span>
-    </a>
-    <a class="card card-main" href="/manager/materials">
-      <span class="card-copy"><span class="name">Materials</span><span class="dim">Choose which roofs, walls and shop fronts the map maker offers.</span></span>
-    </a>
-    <a class="card card-main" href="/manager/assets/props">
-      <span class="card-copy"><span class="name">Props</span><span class="dim">Manage what appears in the map editor and control new placement.</span></span>
-    </a>
-    <a class="card card-main" href="/manager/assets/avatars">
-      <span class="card-copy"><span class="name">Avatars</span><span class="dim">Manage avatar layers and control how they appear in the character creator.</span></span>
-    </a>
-    <a class="card card-main" href="/manager/players">
-      <span class="card-copy"><span class="name">Players</span><span class="dim">Reconcile identity stores, manage access and moderation.</span></span>
-    </a>
-    <a class="card card-main" href="/manager/tables">
-      <span class="card-copy"><span class="name">Game tables</span><span class="dim">See who played for what, who owes whom, and every hand.</span></span>
-    </a>
-    <a class="card card-main" href="/manager/radio">
-      <span class="card-copy"><span class="name">Radio</span><span class="dim">Load what the radios play, and take them off the air.</span></span>
-    </a>
-    <a class="card card-main" href="/manager/town-rules">
-      <span class="card-copy"><span class="name">House rules</span><span class="dim">Choose what a town plays differently from the book.</span></span>
-    </a>
-    <a class="card card-main" href="/manager/reports">
-      <span class="card-copy"><span class="name">Reports</span>
-        <span class="dim">Triage bug, feature, and asset feedback for the public
-          product backlog.</span></span>
-    </a>
-    <a class="card card-main" href="/manager/conduct">
-      <span class="card-copy"><span class="name">Conduct</span>
-        <span class="dim">Privately triage harassment and other player-conduct
-          reports.</span></span>
-    </a>
-    <a class="card card-main" href="/manager/releases">
-      <span class="card-copy"><span class="name">Releases</span><span class="dim">Write what each release changed, in player words, and publish it to the News tab.</span></span>
-    </a>
+  const groups = SECTION_GROUPS.map(({ name, links }) => {
+    const cards = links.map(
+      (link) => `<a class="card card-main" href="${link.href}">
+      <span class="card-copy"><span class="name">${link.name}</span><span class="dim">${link.about}</span></span>
+    </a>`,
+    );
+    return `<h2>${name}</h2>
+  <nav class="cards home-grid" aria-label="${name}">
+    ${cards.join("\n    ")}
   </nav>`;
+  });
+  return groups.join("\n  ");
 }
 
 /** Validation-failure banner (B2): rendered at the top of a re-rendered form so

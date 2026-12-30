@@ -275,6 +275,8 @@ export function registerMapPlansRoutes(
     const target = asked && asked !== map.id ? await load(asked) : undefined;
     const isTown = builtMapPath(map.slug) === town;
     const way = await fromTown(map);
+    // Going back to it must not show the map as it was before the last saves.
+    reply.header("Cache-Control", "no-store");
     return reply.type("text/html").send(
       renderMapBuilder(
         config,
@@ -340,7 +342,7 @@ export function registerMapPlansRoutes(
       if (saved === null) {
         return reply.code(409).send({
           error:
-            "Someone else saved this map after you opened it. Save yours to a file, then open the page again.",
+            "This map was saved from somewhere else after you opened it here. Press Save a file to keep yours, then open the page again.",
         });
       }
       return reply.send({ version: saved });

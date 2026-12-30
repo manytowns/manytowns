@@ -335,7 +335,7 @@ export function registerPlayerManagementRoutes(
     return noStore(reply)
       .type("text/html")
       .send(
-        managerLayout(config, "Identity lint", renderPlayerLint(result), {
+        managerLayout(config, "Account problems", renderPlayerLint(result), {
           current: "players",
         }),
       );
