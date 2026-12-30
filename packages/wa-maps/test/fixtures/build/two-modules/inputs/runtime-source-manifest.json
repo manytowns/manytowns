@@ -762,6 +762,25 @@
       "byteLength": 746
     },
     {
+      "packName": "props-authored-everyday-garden",
+      "productionSourcePath": "assets/lpc-composed/prefabs-reviewed-authored-everyday-garden.png",
+      "fixtureSubstitute": {
+        "kind": "project-owned-deterministic-synthetic-png",
+        "generatorId": "two-module-project-owned-sparse-atlas-v1",
+        "geometry": {
+          "tileSize": 32,
+          "columns": 16,
+          "rows": 7,
+          "margin": 0,
+          "spacing": 0,
+          "width": 512,
+          "height": 224
+        }
+      },
+      "sha256": "7e2775b02fdd0180ff0388747f79945e1196a529f52b6c1f49e76c7b38502361",
+      "byteLength": 2290
+    },
+    {
       "packName": "props-authored-everyday-home",
       "productionSourcePath": "assets/lpc-composed/prefabs-reviewed-authored-everyday-home.png",
       "fixtureSubstitute": {
@@ -2382,6 +2401,41 @@
       },
       "sha256": "b7c88624031adf5fa50ce125e9917ff9f31fd1dad5b63b5abcac809bb997c4e8",
       "byteLength": 761
+    },
+    {
+      "folder": "lpc-everyday-garden",
+      "productionSourcePath": "assets/lpc-everyday-garden/CREDITS.txt",
+      "targetPath": "credits/lpc-everyday-garden/CREDITS.txt",
+      "fixtureSubstitute": {
+        "kind": "catalog-metadata-credit-proxy",
+        "generatorId": "two-module-catalog-credit-proxy-v1",
+        "catalogMetadata": {
+          "title": "Fruit trees, vegetables, chickens, a beehive and a boat",
+          "vendor": "project derivative of bluecarrot16's and Daniel Eddeland's sheets",
+          "originUrls": [
+            "https://opengameart.org/content/lpc-fruit-trees",
+            "https://opengameart.org/content/lpc-crops",
+            "https://opengameart.org/content/lpc-farm",
+            "https://opengameart.org/content/lpc-style-farm-animals",
+            "https://opengameart.org/content/lpc-farming-tilesets-magic-animations-and-ui-elements"
+          ],
+          "licenses": ["CC-BY-SA-4.0"],
+          "electedLicense": "CC-BY-SA-4.0",
+          "licenseEvidence": "CREDITS.txt (the credits of the five packs it is made from)",
+          "authors": [
+            "bluecarrot16",
+            "Daniel Eddeland (daneeklu)",
+            "Joshua Taylor",
+            "Richard Kettering (Jetrel)",
+            "cynicmusic",
+            "Wolthera van Hövell tot Westerflier (TheraHedwig)",
+            "Ivan Voirol"
+          ]
+        },
+        "catalogMetadataSha256": "b218312e5221ab62ec5c5ee504af2e47354f65e314b6997827c2f32af54df3b6"
+      },
+      "sha256": "835bbc90cbf862fea68a42661bd821c8e924a2dcf9d37fa5cd9a0ab3193f7faa",
+      "byteLength": 1125
     },
     {
       "folder": "lpc-floors",

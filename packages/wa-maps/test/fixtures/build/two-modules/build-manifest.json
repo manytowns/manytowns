@@ -2,16 +2,16 @@
   "schemaVersion": "build-manifest@1",
   "fixtureProfile": "hermetic-substitute",
   "publishable": false,
-  "contentHash": "048043498fc15a4ac35743613cba2e2ee73c3b08bd84005761d4feda67dea571",
-  "inputSnapshotHash": "5668a799a8075bb7cf3f2d08d559fdedb050ff5b86e4f9e74cda3ece4d05ad78",
+  "contentHash": "adc9e6b79ed45f4b243c5e1ee45eb3e588b43ff342f40c1ddc37cd422a8bcdf0",
+  "inputSnapshotHash": "33e08dc5c4a47872cf48bbdd9c3ff0a4bea964ced513f03e38ea2e19563e0d60",
   "generator": {
     "schemaVersion": "compiler-fingerprint@1",
     "packageVersion": "0.0.1",
-    "gitCommitSha": "defe4b7cf1f4a8334ed488cb6af5dfbd94451ac6",
+    "gitCommitSha": "57b628c7c1a7e195038263d3956069ef86e0ebc8",
     "gitState": "clean",
-    "sourceTreeSha256": "1facf9ae7b702f5a55cd273718b1f0a8cd5e0cdbc7be04e5c10577796c64a614",
+    "sourceTreeSha256": "69ccaf4a37cc666a978ff1b19387f934df85bb179d63736d2136cae26104360d",
     "dirtySourceManifestSha256": null,
-    "generatorVersion": "0.0.1+git.defe4b7cf1f4",
+    "generatorVersion": "0.0.1+git.57b628c7c1a7",
     "mapSchemaVersion": "map-ir@1",
     "worldSchemaVersion": "world-spec@1",
     "roomSchemaVersion": "room-spec@1",
@@ -27,14 +27,14 @@
   "buildInputs": {
     "path": "build-inputs.json",
     "role": "input-snapshot",
-    "sha256": "0ca5c1f2f8706707d15eb599a01a1acb15f16d74e2c7dcd79ad11e764a84a0ef",
-    "byteLength": 15004
+    "sha256": "c77b16e58fb4e4ca65343182ed254e339ef70aa79f9dd1fd9e01016f9bd7e1a6",
+    "byteLength": 15035
   },
   "validationReport": {
     "path": "validation-report.json",
     "role": "validation-report",
-    "sha256": "0f83803db9696dcb9652ed40042e4c5c224d14943621a0ad65f8fa2e12722277",
-    "byteLength": 452883
+    "sha256": "b83c83a41b3abe41ad31e3e333136304bba6dce1045b4943b92dc60784bed692",
+    "byteLength": 464039
   },
   "compatibilityProfile": {
     "oracleSha256": "c928bfd948d98f0549dbd3aa2bbafb92f5b500dc273644f59745a262f227a073",
@@ -217,8 +217,8 @@
     {
       "path": "ATTRIBUTION.md",
       "role": "attribution",
-      "sha256": "7809c5ca27b658542686ca5e5af3e15a415fdd732cf760c386140dac31829958",
-      "byteLength": 18399
+      "sha256": "c7862c2364fb5178c68679f69e1399565bc1d9aa1f12a9bdecea066df61eab36",
+      "byteLength": 18879
     },
     {
       "path": "credits/lpc-beach-desert/lpc-beach-desert/CREDITS-beach-desert.txt",
@@ -285,6 +285,12 @@
       "role": "attribution",
       "sha256": "b7c88624031adf5fa50ce125e9917ff9f31fd1dad5b63b5abcac809bb997c4e8",
       "byteLength": 761
+    },
+    {
+      "path": "credits/lpc-everyday-garden/CREDITS.txt",
+      "role": "attribution",
+      "sha256": "835bbc90cbf862fea68a42661bd821c8e924a2dcf9d37fa5cd9a0ab3193f7faa",
+      "byteLength": 1125
     },
     {
       "path": "credits/lpc-floors/lpc-floors/CREDITS-floors.txt",
@@ -747,6 +753,12 @@
       "role": "tileset",
       "sha256": "f9e93c1b131f1e9b5fffa3ce1728b7445b8f97a4fbb660ac97a5f4898e50a3fe",
       "byteLength": 1115
+    },
+    {
+      "path": "lobby/tilesets/props-authored-everyday-garden.png",
+      "role": "tileset",
+      "sha256": "b29692cee899ec2a929365caa7cfb7d62bb97098abb55862c561c93fe9158f25",
+      "byteLength": 3543
     },
     {
       "path": "lobby/tilesets/props-authored-everyday-home.png",
@@ -1403,6 +1415,12 @@
       "byteLength": 1115
     },
     {
+      "path": "modules/tilesets/props-authored-everyday-garden.png",
+      "role": "tileset",
+      "sha256": "b29692cee899ec2a929365caa7cfb7d62bb97098abb55862c561c93fe9158f25",
+      "byteLength": 3543
+    },
+    {
       "path": "modules/tilesets/props-authored-everyday-home.png",
       "role": "tileset",
       "sha256": "d42718e78ca060b8bb3b9b515c7110c09eeb47d118f1228ae821029b2f260373",
@@ -1869,20 +1887,20 @@
     {
       "path": "artifact-digests.json",
       "role": "metadata",
-      "sha256": "f6851729e1d5a5796065adb7bc436d713b73ba7f0738282b614a24ae9b248e70",
-      "byteLength": 62665
+      "sha256": "4bc46bb451305193d3d2fe1377847f42a588126fafb9d02325235ed2bd58b1e2",
+      "byteLength": 63303
     },
     {
       "path": "build-inputs.json",
       "role": "input-snapshot",
-      "sha256": "0ca5c1f2f8706707d15eb599a01a1acb15f16d74e2c7dcd79ad11e764a84a0ef",
-      "byteLength": 15004
+      "sha256": "c77b16e58fb4e4ca65343182ed254e339ef70aa79f9dd1fd9e01016f9bd7e1a6",
+      "byteLength": 15035
     },
     {
       "path": "inputs/asset-catalog.json",
       "role": "input-snapshot",
-      "sha256": "442cce95362e24f610c38571e3d65c04ae147d7444e9efe5d4ae465a63357978",
-      "byteLength": 48957
+      "sha256": "2d14918529a21847ee125b5a8820e812f5e7345b1f9c6b3c10e0e4c7b369f28b",
+      "byteLength": 50316
     },
     {
       "path": "inputs/compatibility/api-world-registry-oracle.json",
@@ -1977,8 +1995,8 @@
     {
       "path": "inputs/runtime-source-manifest.json",
       "role": "input-snapshot",
-      "sha256": "16e4ec98e1421ddb2de0cf124150bbc8723ad956ba9d63a61ab8c998d639fde1",
-      "byteLength": 124051
+      "sha256": "b80c5fa7dd88ef7c9666a02c58121b57b820a40fc7eed5d63c1b887721552009",
+      "byteLength": 126295
     },
     {
       "path": "inputs/sprite-prefabs.json",
@@ -1995,8 +2013,8 @@
     {
       "path": "validation-report.json",
       "role": "validation-report",
-      "sha256": "0f83803db9696dcb9652ed40042e4c5c224d14943621a0ad65f8fa2e12722277",
-      "byteLength": 452883
+      "sha256": "b83c83a41b3abe41ad31e3e333136304bba6dce1045b4943b92dc60784bed692",
+      "byteLength": 464039
     }
   ],
   "dependencies": [
@@ -2329,7 +2347,7 @@
       "id": "pack.lpcr-mansard-composed",
       "kind": "asset-pack",
       "version": "compatibility-fixture-pack-v1",
-      "contentSha256": "9731a82df045e8ecdbefadeab4a76b520bf337a06271da073cf2bfce5dd472cf",
+      "contentSha256": "9f904ae048a7b9a238a6d90010bba0544fab74bbba138de0b905d06d2a5a4758",
       "catalogEntryIds": [
         "lpc-beach-desert",
         "lpc-city-inside",
@@ -2338,6 +2356,7 @@
         "lpc-conifers",
         "lpc-containers",
         "lpc-desert-ruins",
+        "lpc-everyday-garden",
         "lpc-flowers-plants-fungi-wood",
         "lpc-house-interior-and-decorations",
         "lpc-market-stalls",
@@ -2368,6 +2387,7 @@
         "credits/lpc-conifers/lpc-conifers/CREDITS-conifers.txt",
         "credits/lpc-containers/container-v4_1/CREDITS-container.txt",
         "credits/lpc-desert-ruins/lpc-desert-ruins/CREDITS-desert-ruins.txt",
+        "credits/lpc-everyday-garden/CREDITS.txt",
         "credits/lpc-flowers-plants-fungi-wood/lpc-flowers-plants-fungi-wood/CREDITS-plants.txt",
         "credits/lpc-house-interior-and-decorations/LPC_house_interior/credits.txt",
         "credits/lpc-market-stalls/CREDITS.txt",
@@ -2583,6 +2603,7 @@
               "folder": "lpc-medieval-village-decorations",
               "path": "decoration_medieval/CREDITS-decorations-medieval.txt"
             },
+            { "folder": "lpc-everyday-garden", "path": "CREDITS.txt" },
             { "folder": "lpc-market-stalls", "path": "CREDITS.txt" },
             { "folder": "lpc-revised-everyday", "path": "CREDITS.txt" },
             { "folder": "lpc-revised-upstream", "path": "Credits.txt" },
@@ -2688,6 +2709,32 @@
           "creditFiles": [
             { "folder": "lpc-desert-ruins", "path": "lpc-desert-ruins/CREDITS-desert-ruins.txt" }
           ],
+          "sourceMode": "catalog-proxy"
+        },
+        {
+          "folder": "lpc-everyday-garden",
+          "title": "Fruit trees, vegetables, chickens, a beehive and a boat",
+          "vendor": "project derivative of bluecarrot16's and Daniel Eddeland's sheets",
+          "originUrls": [
+            "https://opengameart.org/content/lpc-fruit-trees",
+            "https://opengameart.org/content/lpc-crops",
+            "https://opengameart.org/content/lpc-farm",
+            "https://opengameart.org/content/lpc-style-farm-animals",
+            "https://opengameart.org/content/lpc-farming-tilesets-magic-animations-and-ui-elements"
+          ],
+          "electedLicense": "CC-BY-SA-4.0",
+          "licenseEvidence": "CREDITS.txt (the credits of the five packs it is made from)",
+          "authors": [
+            "bluecarrot16",
+            "Daniel Eddeland (daneeklu)",
+            "Joshua Taylor",
+            "Richard Kettering (Jetrel)",
+            "cynicmusic",
+            "Wolthera van Hövell tot Westerflier (TheraHedwig)",
+            "Ivan Voirol"
+          ],
+          "creditsFile": "CREDITS.txt",
+          "creditFiles": [{ "folder": "lpc-everyday-garden", "path": "CREDITS.txt" }],
           "sourceMode": "catalog-proxy"
         },
         {
@@ -3897,7 +3944,7 @@
       "id": "pack.lpcu-props",
       "kind": "asset-pack",
       "version": "compatibility-fixture-pack-v1",
-      "contentSha256": "f75c890ce8a1fc62f400dff57e3bea2f270f7d24bc734e67d2619e4db0299947",
+      "contentSha256": "9121b5c5764e87fada0c1698205b44a162351e6e3d21f07ca6d99887b3b1f3dd",
       "catalogEntryIds": [
         "lpc-beach-desert",
         "lpc-city-inside",
@@ -3906,6 +3953,7 @@
         "lpc-conifers",
         "lpc-containers",
         "lpc-desert-ruins",
+        "lpc-everyday-garden",
         "lpc-flowers-plants-fungi-wood",
         "lpc-house-interior-and-decorations",
         "lpc-market-stalls",
@@ -3933,6 +3981,7 @@
         "credits/lpc-conifers/lpc-conifers/CREDITS-conifers.txt",
         "credits/lpc-containers/container-v4_1/CREDITS-container.txt",
         "credits/lpc-desert-ruins/lpc-desert-ruins/CREDITS-desert-ruins.txt",
+        "credits/lpc-everyday-garden/CREDITS.txt",
         "credits/lpc-flowers-plants-fungi-wood/lpc-flowers-plants-fungi-wood/CREDITS-plants.txt",
         "credits/lpc-house-interior-and-decorations/LPC_house_interior/credits.txt",
         "credits/lpc-market-stalls/CREDITS.txt",
@@ -4148,6 +4197,7 @@
               "folder": "lpc-medieval-village-decorations",
               "path": "decoration_medieval/CREDITS-decorations-medieval.txt"
             },
+            { "folder": "lpc-everyday-garden", "path": "CREDITS.txt" },
             { "folder": "lpc-market-stalls", "path": "CREDITS.txt" },
             { "folder": "lpc-revised-everyday", "path": "CREDITS.txt" },
             { "folder": "lpc-revised-upstream", "path": "Credits.txt" },
@@ -4253,6 +4303,32 @@
           "creditFiles": [
             { "folder": "lpc-desert-ruins", "path": "lpc-desert-ruins/CREDITS-desert-ruins.txt" }
           ],
+          "sourceMode": "catalog-proxy"
+        },
+        {
+          "folder": "lpc-everyday-garden",
+          "title": "Fruit trees, vegetables, chickens, a beehive and a boat",
+          "vendor": "project derivative of bluecarrot16's and Daniel Eddeland's sheets",
+          "originUrls": [
+            "https://opengameart.org/content/lpc-fruit-trees",
+            "https://opengameart.org/content/lpc-crops",
+            "https://opengameart.org/content/lpc-farm",
+            "https://opengameart.org/content/lpc-style-farm-animals",
+            "https://opengameart.org/content/lpc-farming-tilesets-magic-animations-and-ui-elements"
+          ],
+          "electedLicense": "CC-BY-SA-4.0",
+          "licenseEvidence": "CREDITS.txt (the credits of the five packs it is made from)",
+          "authors": [
+            "bluecarrot16",
+            "Daniel Eddeland (daneeklu)",
+            "Joshua Taylor",
+            "Richard Kettering (Jetrel)",
+            "cynicmusic",
+            "Wolthera van Hövell tot Westerflier (TheraHedwig)",
+            "Ivan Voirol"
+          ],
+          "creditsFile": "CREDITS.txt",
+          "creditFiles": [{ "folder": "lpc-everyday-garden", "path": "CREDITS.txt" }],
           "sourceMode": "catalog-proxy"
         },
         {
@@ -4652,7 +4728,7 @@
       "id": "pack.lpcw-doors",
       "kind": "asset-pack",
       "version": "compatibility-fixture-pack-v1",
-      "contentSha256": "ed474bb3b2067cbbdb086c9e4a3670b74feaa2a32896a8c7115988b3362fca55",
+      "contentSha256": "efb692abf9b578dfe98cbda472d5803b0a00a8cc88dfac54a814a8fef4b041b5",
       "catalogEntryIds": [
         "lpc-beach-desert",
         "lpc-city-inside",
@@ -4661,6 +4737,7 @@
         "lpc-conifers",
         "lpc-containers",
         "lpc-desert-ruins",
+        "lpc-everyday-garden",
         "lpc-flowers-plants-fungi-wood",
         "lpc-house-interior-and-decorations",
         "lpc-market-stalls",
@@ -4688,6 +4765,7 @@
         "credits/lpc-conifers/lpc-conifers/CREDITS-conifers.txt",
         "credits/lpc-containers/container-v4_1/CREDITS-container.txt",
         "credits/lpc-desert-ruins/lpc-desert-ruins/CREDITS-desert-ruins.txt",
+        "credits/lpc-everyday-garden/CREDITS.txt",
         "credits/lpc-flowers-plants-fungi-wood/lpc-flowers-plants-fungi-wood/CREDITS-plants.txt",
         "credits/lpc-house-interior-and-decorations/LPC_house_interior/credits.txt",
         "credits/lpc-market-stalls/CREDITS.txt",
@@ -4903,6 +4981,7 @@
               "folder": "lpc-medieval-village-decorations",
               "path": "decoration_medieval/CREDITS-decorations-medieval.txt"
             },
+            { "folder": "lpc-everyday-garden", "path": "CREDITS.txt" },
             { "folder": "lpc-market-stalls", "path": "CREDITS.txt" },
             { "folder": "lpc-revised-everyday", "path": "CREDITS.txt" },
             { "folder": "lpc-revised-upstream", "path": "Credits.txt" },
@@ -5008,6 +5087,32 @@
           "creditFiles": [
             { "folder": "lpc-desert-ruins", "path": "lpc-desert-ruins/CREDITS-desert-ruins.txt" }
           ],
+          "sourceMode": "catalog-proxy"
+        },
+        {
+          "folder": "lpc-everyday-garden",
+          "title": "Fruit trees, vegetables, chickens, a beehive and a boat",
+          "vendor": "project derivative of bluecarrot16's and Daniel Eddeland's sheets",
+          "originUrls": [
+            "https://opengameart.org/content/lpc-fruit-trees",
+            "https://opengameart.org/content/lpc-crops",
+            "https://opengameart.org/content/lpc-farm",
+            "https://opengameart.org/content/lpc-style-farm-animals",
+            "https://opengameart.org/content/lpc-farming-tilesets-magic-animations-and-ui-elements"
+          ],
+          "electedLicense": "CC-BY-SA-4.0",
+          "licenseEvidence": "CREDITS.txt (the credits of the five packs it is made from)",
+          "authors": [
+            "bluecarrot16",
+            "Daniel Eddeland (daneeklu)",
+            "Joshua Taylor",
+            "Richard Kettering (Jetrel)",
+            "cynicmusic",
+            "Wolthera van Hövell tot Westerflier (TheraHedwig)",
+            "Ivan Voirol"
+          ],
+          "creditsFile": "CREDITS.txt",
+          "creditFiles": [{ "folder": "lpc-everyday-garden", "path": "CREDITS.txt" }],
           "sourceMode": "catalog-proxy"
         },
         {
@@ -5459,7 +5564,7 @@
       "id": "pack.props-authored-colonial",
       "kind": "asset-pack",
       "version": "compatibility-fixture-pack-v1",
-      "contentSha256": "1040964aeb22569c0cc6bcb1388f0bad16fe5a34e1ee48aec2997b253c325eb4",
+      "contentSha256": "34e065e87c64825faa8cedd17c5b6dd3ea2822bb70828a841e9a097fd760ffd1",
       "catalogEntryIds": [
         "lpc-beach-desert",
         "lpc-city-inside",
@@ -5468,6 +5573,7 @@
         "lpc-conifers",
         "lpc-containers",
         "lpc-desert-ruins",
+        "lpc-everyday-garden",
         "lpc-flowers-plants-fungi-wood",
         "lpc-house-interior-and-decorations",
         "lpc-market-stalls",
@@ -5498,6 +5604,7 @@
         "credits/lpc-conifers/lpc-conifers/CREDITS-conifers.txt",
         "credits/lpc-containers/container-v4_1/CREDITS-container.txt",
         "credits/lpc-desert-ruins/lpc-desert-ruins/CREDITS-desert-ruins.txt",
+        "credits/lpc-everyday-garden/CREDITS.txt",
         "credits/lpc-flowers-plants-fungi-wood/lpc-flowers-plants-fungi-wood/CREDITS-plants.txt",
         "credits/lpc-house-interior-and-decorations/LPC_house_interior/credits.txt",
         "credits/lpc-market-stalls/CREDITS.txt",
@@ -5713,6 +5820,7 @@
               "folder": "lpc-medieval-village-decorations",
               "path": "decoration_medieval/CREDITS-decorations-medieval.txt"
             },
+            { "folder": "lpc-everyday-garden", "path": "CREDITS.txt" },
             { "folder": "lpc-market-stalls", "path": "CREDITS.txt" },
             { "folder": "lpc-revised-everyday", "path": "CREDITS.txt" },
             { "folder": "lpc-revised-upstream", "path": "Credits.txt" },
@@ -5818,6 +5926,32 @@
           "creditFiles": [
             { "folder": "lpc-desert-ruins", "path": "lpc-desert-ruins/CREDITS-desert-ruins.txt" }
           ],
+          "sourceMode": "catalog-proxy"
+        },
+        {
+          "folder": "lpc-everyday-garden",
+          "title": "Fruit trees, vegetables, chickens, a beehive and a boat",
+          "vendor": "project derivative of bluecarrot16's and Daniel Eddeland's sheets",
+          "originUrls": [
+            "https://opengameart.org/content/lpc-fruit-trees",
+            "https://opengameart.org/content/lpc-crops",
+            "https://opengameart.org/content/lpc-farm",
+            "https://opengameart.org/content/lpc-style-farm-animals",
+            "https://opengameart.org/content/lpc-farming-tilesets-magic-animations-and-ui-elements"
+          ],
+          "electedLicense": "CC-BY-SA-4.0",
+          "licenseEvidence": "CREDITS.txt (the credits of the five packs it is made from)",
+          "authors": [
+            "bluecarrot16",
+            "Daniel Eddeland (daneeklu)",
+            "Joshua Taylor",
+            "Richard Kettering (Jetrel)",
+            "cynicmusic",
+            "Wolthera van Hövell tot Westerflier (TheraHedwig)",
+            "Ivan Voirol"
+          ],
+          "creditsFile": "CREDITS.txt",
+          "creditFiles": [{ "folder": "lpc-everyday-garden", "path": "CREDITS.txt" }],
           "sourceMode": "catalog-proxy"
         },
         {
@@ -6217,7 +6351,7 @@
       "id": "pack.props-authored-domestic-furnishings",
       "kind": "asset-pack",
       "version": "compatibility-fixture-pack-v1",
-      "contentSha256": "b5fffaa596c39c74c54737ac5b1a57da15b26c27fb8c594ac31dbb972b9bd762",
+      "contentSha256": "1e9ae4c6b2c3284872f7ecb2ef90782377d8926545869a6c23d680c4b368a30b",
       "catalogEntryIds": [
         "lpc-beach-desert",
         "lpc-city-inside",
@@ -6226,6 +6360,7 @@
         "lpc-conifers",
         "lpc-containers",
         "lpc-desert-ruins",
+        "lpc-everyday-garden",
         "lpc-flowers-plants-fungi-wood",
         "lpc-house-interior-and-decorations",
         "lpc-market-stalls",
@@ -6256,6 +6391,7 @@
         "credits/lpc-conifers/lpc-conifers/CREDITS-conifers.txt",
         "credits/lpc-containers/container-v4_1/CREDITS-container.txt",
         "credits/lpc-desert-ruins/lpc-desert-ruins/CREDITS-desert-ruins.txt",
+        "credits/lpc-everyday-garden/CREDITS.txt",
         "credits/lpc-flowers-plants-fungi-wood/lpc-flowers-plants-fungi-wood/CREDITS-plants.txt",
         "credits/lpc-house-interior-and-decorations/LPC_house_interior/credits.txt",
         "credits/lpc-market-stalls/CREDITS.txt",
@@ -6471,6 +6607,7 @@
               "folder": "lpc-medieval-village-decorations",
               "path": "decoration_medieval/CREDITS-decorations-medieval.txt"
             },
+            { "folder": "lpc-everyday-garden", "path": "CREDITS.txt" },
             { "folder": "lpc-market-stalls", "path": "CREDITS.txt" },
             { "folder": "lpc-revised-everyday", "path": "CREDITS.txt" },
             { "folder": "lpc-revised-upstream", "path": "Credits.txt" },
@@ -6576,6 +6713,32 @@
           "creditFiles": [
             { "folder": "lpc-desert-ruins", "path": "lpc-desert-ruins/CREDITS-desert-ruins.txt" }
           ],
+          "sourceMode": "catalog-proxy"
+        },
+        {
+          "folder": "lpc-everyday-garden",
+          "title": "Fruit trees, vegetables, chickens, a beehive and a boat",
+          "vendor": "project derivative of bluecarrot16's and Daniel Eddeland's sheets",
+          "originUrls": [
+            "https://opengameart.org/content/lpc-fruit-trees",
+            "https://opengameart.org/content/lpc-crops",
+            "https://opengameart.org/content/lpc-farm",
+            "https://opengameart.org/content/lpc-style-farm-animals",
+            "https://opengameart.org/content/lpc-farming-tilesets-magic-animations-and-ui-elements"
+          ],
+          "electedLicense": "CC-BY-SA-4.0",
+          "licenseEvidence": "CREDITS.txt (the credits of the five packs it is made from)",
+          "authors": [
+            "bluecarrot16",
+            "Daniel Eddeland (daneeklu)",
+            "Joshua Taylor",
+            "Richard Kettering (Jetrel)",
+            "cynicmusic",
+            "Wolthera van Hövell tot Westerflier (TheraHedwig)",
+            "Ivan Voirol"
+          ],
+          "creditsFile": "CREDITS.txt",
+          "creditFiles": [{ "folder": "lpc-everyday-garden", "path": "CREDITS.txt" }],
           "sourceMode": "catalog-proxy"
         },
         {
@@ -6975,7 +7138,7 @@
       "id": "pack.props-authored-drawn-home",
       "kind": "asset-pack",
       "version": "compatibility-fixture-pack-v1",
-      "contentSha256": "738c69fc3cf5726ad2379098b49f63fbfd5920c4cde1d614e92a22283198fb64",
+      "contentSha256": "8bc19fe5110dde0283c47bde47ffffb44d30d2c5adc6d5f7923e2e7075d26fb9",
       "catalogEntryIds": [
         "lpc-beach-desert",
         "lpc-city-inside",
@@ -6984,6 +7147,7 @@
         "lpc-conifers",
         "lpc-containers",
         "lpc-desert-ruins",
+        "lpc-everyday-garden",
         "lpc-flowers-plants-fungi-wood",
         "lpc-house-interior-and-decorations",
         "lpc-market-stalls",
@@ -7014,6 +7178,7 @@
         "credits/lpc-conifers/lpc-conifers/CREDITS-conifers.txt",
         "credits/lpc-containers/container-v4_1/CREDITS-container.txt",
         "credits/lpc-desert-ruins/lpc-desert-ruins/CREDITS-desert-ruins.txt",
+        "credits/lpc-everyday-garden/CREDITS.txt",
         "credits/lpc-flowers-plants-fungi-wood/lpc-flowers-plants-fungi-wood/CREDITS-plants.txt",
         "credits/lpc-house-interior-and-decorations/LPC_house_interior/credits.txt",
         "credits/lpc-market-stalls/CREDITS.txt",
@@ -7229,6 +7394,7 @@
               "folder": "lpc-medieval-village-decorations",
               "path": "decoration_medieval/CREDITS-decorations-medieval.txt"
             },
+            { "folder": "lpc-everyday-garden", "path": "CREDITS.txt" },
             { "folder": "lpc-market-stalls", "path": "CREDITS.txt" },
             { "folder": "lpc-revised-everyday", "path": "CREDITS.txt" },
             { "folder": "lpc-revised-upstream", "path": "Credits.txt" },
@@ -7334,6 +7500,32 @@
           "creditFiles": [
             { "folder": "lpc-desert-ruins", "path": "lpc-desert-ruins/CREDITS-desert-ruins.txt" }
           ],
+          "sourceMode": "catalog-proxy"
+        },
+        {
+          "folder": "lpc-everyday-garden",
+          "title": "Fruit trees, vegetables, chickens, a beehive and a boat",
+          "vendor": "project derivative of bluecarrot16's and Daniel Eddeland's sheets",
+          "originUrls": [
+            "https://opengameart.org/content/lpc-fruit-trees",
+            "https://opengameart.org/content/lpc-crops",
+            "https://opengameart.org/content/lpc-farm",
+            "https://opengameart.org/content/lpc-style-farm-animals",
+            "https://opengameart.org/content/lpc-farming-tilesets-magic-animations-and-ui-elements"
+          ],
+          "electedLicense": "CC-BY-SA-4.0",
+          "licenseEvidence": "CREDITS.txt (the credits of the five packs it is made from)",
+          "authors": [
+            "bluecarrot16",
+            "Daniel Eddeland (daneeklu)",
+            "Joshua Taylor",
+            "Richard Kettering (Jetrel)",
+            "cynicmusic",
+            "Wolthera van Hövell tot Westerflier (TheraHedwig)",
+            "Ivan Voirol"
+          ],
+          "creditsFile": "CREDITS.txt",
+          "creditFiles": [{ "folder": "lpc-everyday-garden", "path": "CREDITS.txt" }],
           "sourceMode": "catalog-proxy"
         },
         {
@@ -7733,7 +7925,7 @@
       "id": "pack.props-authored-drawn-home-worn",
       "kind": "asset-pack",
       "version": "compatibility-fixture-pack-v1",
-      "contentSha256": "ebe0f0d53beac2c9a92e1ff6086ec7a24acd5e9e01de5fc43e7d0d2b4b6daaaa",
+      "contentSha256": "9463efd6d61660621c1ea9f9ee51a89e4321a46ee483030f9d9d1e8867d0dfdf",
       "catalogEntryIds": [
         "lpc-beach-desert",
         "lpc-city-inside",
@@ -7742,6 +7934,7 @@
         "lpc-conifers",
         "lpc-containers",
         "lpc-desert-ruins",
+        "lpc-everyday-garden",
         "lpc-flowers-plants-fungi-wood",
         "lpc-house-interior-and-decorations",
         "lpc-market-stalls",
@@ -7772,6 +7965,7 @@
         "credits/lpc-conifers/lpc-conifers/CREDITS-conifers.txt",
         "credits/lpc-containers/container-v4_1/CREDITS-container.txt",
         "credits/lpc-desert-ruins/lpc-desert-ruins/CREDITS-desert-ruins.txt",
+        "credits/lpc-everyday-garden/CREDITS.txt",
         "credits/lpc-flowers-plants-fungi-wood/lpc-flowers-plants-fungi-wood/CREDITS-plants.txt",
         "credits/lpc-house-interior-and-decorations/LPC_house_interior/credits.txt",
         "credits/lpc-market-stalls/CREDITS.txt",
@@ -7987,6 +8181,7 @@
               "folder": "lpc-medieval-village-decorations",
               "path": "decoration_medieval/CREDITS-decorations-medieval.txt"
             },
+            { "folder": "lpc-everyday-garden", "path": "CREDITS.txt" },
             { "folder": "lpc-market-stalls", "path": "CREDITS.txt" },
             { "folder": "lpc-revised-everyday", "path": "CREDITS.txt" },
             { "folder": "lpc-revised-upstream", "path": "Credits.txt" },
@@ -8092,6 +8287,32 @@
           "creditFiles": [
             { "folder": "lpc-desert-ruins", "path": "lpc-desert-ruins/CREDITS-desert-ruins.txt" }
           ],
+          "sourceMode": "catalog-proxy"
+        },
+        {
+          "folder": "lpc-everyday-garden",
+          "title": "Fruit trees, vegetables, chickens, a beehive and a boat",
+          "vendor": "project derivative of bluecarrot16's and Daniel Eddeland's sheets",
+          "originUrls": [
+            "https://opengameart.org/content/lpc-fruit-trees",
+            "https://opengameart.org/content/lpc-crops",
+            "https://opengameart.org/content/lpc-farm",
+            "https://opengameart.org/content/lpc-style-farm-animals",
+            "https://opengameart.org/content/lpc-farming-tilesets-magic-animations-and-ui-elements"
+          ],
+          "electedLicense": "CC-BY-SA-4.0",
+          "licenseEvidence": "CREDITS.txt (the credits of the five packs it is made from)",
+          "authors": [
+            "bluecarrot16",
+            "Daniel Eddeland (daneeklu)",
+            "Joshua Taylor",
+            "Richard Kettering (Jetrel)",
+            "cynicmusic",
+            "Wolthera van Hövell tot Westerflier (TheraHedwig)",
+            "Ivan Voirol"
+          ],
+          "creditsFile": "CREDITS.txt",
+          "creditFiles": [{ "folder": "lpc-everyday-garden", "path": "CREDITS.txt" }],
           "sourceMode": "catalog-proxy"
         },
         {
@@ -8491,7 +8712,7 @@
       "id": "pack.props-authored-drawn-rooms",
       "kind": "asset-pack",
       "version": "compatibility-fixture-pack-v1",
-      "contentSha256": "89fbf8be7f89101c824f41c520245b4805cfbba184fbe1433e342ee6388ffdf4",
+      "contentSha256": "270c4a1374a15d06bb6d8ff7068cac44600a5b1adfe57cb8bf9a62bfdf0b04cc",
       "catalogEntryIds": [
         "lpc-beach-desert",
         "lpc-city-inside",
@@ -8500,6 +8721,7 @@
         "lpc-conifers",
         "lpc-containers",
         "lpc-desert-ruins",
+        "lpc-everyday-garden",
         "lpc-flowers-plants-fungi-wood",
         "lpc-house-interior-and-decorations",
         "lpc-market-stalls",
@@ -8530,6 +8752,7 @@
         "credits/lpc-conifers/lpc-conifers/CREDITS-conifers.txt",
         "credits/lpc-containers/container-v4_1/CREDITS-container.txt",
         "credits/lpc-desert-ruins/lpc-desert-ruins/CREDITS-desert-ruins.txt",
+        "credits/lpc-everyday-garden/CREDITS.txt",
         "credits/lpc-flowers-plants-fungi-wood/lpc-flowers-plants-fungi-wood/CREDITS-plants.txt",
         "credits/lpc-house-interior-and-decorations/LPC_house_interior/credits.txt",
         "credits/lpc-market-stalls/CREDITS.txt",
@@ -8745,6 +8968,7 @@
               "folder": "lpc-medieval-village-decorations",
               "path": "decoration_medieval/CREDITS-decorations-medieval.txt"
             },
+            { "folder": "lpc-everyday-garden", "path": "CREDITS.txt" },
             { "folder": "lpc-market-stalls", "path": "CREDITS.txt" },
             { "folder": "lpc-revised-everyday", "path": "CREDITS.txt" },
             { "folder": "lpc-revised-upstream", "path": "Credits.txt" },
@@ -8850,6 +9074,32 @@
           "creditFiles": [
             { "folder": "lpc-desert-ruins", "path": "lpc-desert-ruins/CREDITS-desert-ruins.txt" }
           ],
+          "sourceMode": "catalog-proxy"
+        },
+        {
+          "folder": "lpc-everyday-garden",
+          "title": "Fruit trees, vegetables, chickens, a beehive and a boat",
+          "vendor": "project derivative of bluecarrot16's and Daniel Eddeland's sheets",
+          "originUrls": [
+            "https://opengameart.org/content/lpc-fruit-trees",
+            "https://opengameart.org/content/lpc-crops",
+            "https://opengameart.org/content/lpc-farm",
+            "https://opengameart.org/content/lpc-style-farm-animals",
+            "https://opengameart.org/content/lpc-farming-tilesets-magic-animations-and-ui-elements"
+          ],
+          "electedLicense": "CC-BY-SA-4.0",
+          "licenseEvidence": "CREDITS.txt (the credits of the five packs it is made from)",
+          "authors": [
+            "bluecarrot16",
+            "Daniel Eddeland (daneeklu)",
+            "Joshua Taylor",
+            "Richard Kettering (Jetrel)",
+            "cynicmusic",
+            "Wolthera van Hövell tot Westerflier (TheraHedwig)",
+            "Ivan Voirol"
+          ],
+          "creditsFile": "CREDITS.txt",
+          "creditFiles": [{ "folder": "lpc-everyday-garden", "path": "CREDITS.txt" }],
           "sourceMode": "catalog-proxy"
         },
         {
@@ -9249,7 +9499,7 @@
       "id": "pack.props-authored-drawn-ruins",
       "kind": "asset-pack",
       "version": "compatibility-fixture-pack-v1",
-      "contentSha256": "c16a29363518d21c345b1534a10775c6dd1f434fc07e0a03441e211c15ea6b52",
+      "contentSha256": "5df74f56edc4eedfb97114cda96f0baed526844da070568004a1ba8f6cb9fb23",
       "catalogEntryIds": [
         "lpc-beach-desert",
         "lpc-city-inside",
@@ -9258,6 +9508,7 @@
         "lpc-conifers",
         "lpc-containers",
         "lpc-desert-ruins",
+        "lpc-everyday-garden",
         "lpc-flowers-plants-fungi-wood",
         "lpc-house-interior-and-decorations",
         "lpc-market-stalls",
@@ -9288,6 +9539,7 @@
         "credits/lpc-conifers/lpc-conifers/CREDITS-conifers.txt",
         "credits/lpc-containers/container-v4_1/CREDITS-container.txt",
         "credits/lpc-desert-ruins/lpc-desert-ruins/CREDITS-desert-ruins.txt",
+        "credits/lpc-everyday-garden/CREDITS.txt",
         "credits/lpc-flowers-plants-fungi-wood/lpc-flowers-plants-fungi-wood/CREDITS-plants.txt",
         "credits/lpc-house-interior-and-decorations/LPC_house_interior/credits.txt",
         "credits/lpc-market-stalls/CREDITS.txt",
@@ -9503,6 +9755,7 @@
               "folder": "lpc-medieval-village-decorations",
               "path": "decoration_medieval/CREDITS-decorations-medieval.txt"
             },
+            { "folder": "lpc-everyday-garden", "path": "CREDITS.txt" },
             { "folder": "lpc-market-stalls", "path": "CREDITS.txt" },
             { "folder": "lpc-revised-everyday", "path": "CREDITS.txt" },
             { "folder": "lpc-revised-upstream", "path": "Credits.txt" },
@@ -9608,6 +9861,32 @@
           "creditFiles": [
             { "folder": "lpc-desert-ruins", "path": "lpc-desert-ruins/CREDITS-desert-ruins.txt" }
           ],
+          "sourceMode": "catalog-proxy"
+        },
+        {
+          "folder": "lpc-everyday-garden",
+          "title": "Fruit trees, vegetables, chickens, a beehive and a boat",
+          "vendor": "project derivative of bluecarrot16's and Daniel Eddeland's sheets",
+          "originUrls": [
+            "https://opengameart.org/content/lpc-fruit-trees",
+            "https://opengameart.org/content/lpc-crops",
+            "https://opengameart.org/content/lpc-farm",
+            "https://opengameart.org/content/lpc-style-farm-animals",
+            "https://opengameart.org/content/lpc-farming-tilesets-magic-animations-and-ui-elements"
+          ],
+          "electedLicense": "CC-BY-SA-4.0",
+          "licenseEvidence": "CREDITS.txt (the credits of the five packs it is made from)",
+          "authors": [
+            "bluecarrot16",
+            "Daniel Eddeland (daneeklu)",
+            "Joshua Taylor",
+            "Richard Kettering (Jetrel)",
+            "cynicmusic",
+            "Wolthera van Hövell tot Westerflier (TheraHedwig)",
+            "Ivan Voirol"
+          ],
+          "creditsFile": "CREDITS.txt",
+          "creditFiles": [{ "folder": "lpc-everyday-garden", "path": "CREDITS.txt" }],
           "sourceMode": "catalog-proxy"
         },
         {
@@ -10007,7 +10286,7 @@
       "id": "pack.props-authored-drawn-shelter",
       "kind": "asset-pack",
       "version": "compatibility-fixture-pack-v1",
-      "contentSha256": "d0d4cd45fb2ebff89ec7105e8e27f1452d90fe068331f3683591769185e21fc8",
+      "contentSha256": "0b847ddeb204231aa93c8c1cbb8bd64a1bc9cba28ad51052254409f4ca480248",
       "catalogEntryIds": [
         "lpc-beach-desert",
         "lpc-city-inside",
@@ -10016,6 +10295,7 @@
         "lpc-conifers",
         "lpc-containers",
         "lpc-desert-ruins",
+        "lpc-everyday-garden",
         "lpc-flowers-plants-fungi-wood",
         "lpc-house-interior-and-decorations",
         "lpc-market-stalls",
@@ -10046,6 +10326,7 @@
         "credits/lpc-conifers/lpc-conifers/CREDITS-conifers.txt",
         "credits/lpc-containers/container-v4_1/CREDITS-container.txt",
         "credits/lpc-desert-ruins/lpc-desert-ruins/CREDITS-desert-ruins.txt",
+        "credits/lpc-everyday-garden/CREDITS.txt",
         "credits/lpc-flowers-plants-fungi-wood/lpc-flowers-plants-fungi-wood/CREDITS-plants.txt",
         "credits/lpc-house-interior-and-decorations/LPC_house_interior/credits.txt",
         "credits/lpc-market-stalls/CREDITS.txt",
@@ -10261,6 +10542,7 @@
               "folder": "lpc-medieval-village-decorations",
               "path": "decoration_medieval/CREDITS-decorations-medieval.txt"
             },
+            { "folder": "lpc-everyday-garden", "path": "CREDITS.txt" },
             { "folder": "lpc-market-stalls", "path": "CREDITS.txt" },
             { "folder": "lpc-revised-everyday", "path": "CREDITS.txt" },
             { "folder": "lpc-revised-upstream", "path": "Credits.txt" },
@@ -10366,6 +10648,32 @@
           "creditFiles": [
             { "folder": "lpc-desert-ruins", "path": "lpc-desert-ruins/CREDITS-desert-ruins.txt" }
           ],
+          "sourceMode": "catalog-proxy"
+        },
+        {
+          "folder": "lpc-everyday-garden",
+          "title": "Fruit trees, vegetables, chickens, a beehive and a boat",
+          "vendor": "project derivative of bluecarrot16's and Daniel Eddeland's sheets",
+          "originUrls": [
+            "https://opengameart.org/content/lpc-fruit-trees",
+            "https://opengameart.org/content/lpc-crops",
+            "https://opengameart.org/content/lpc-farm",
+            "https://opengameart.org/content/lpc-style-farm-animals",
+            "https://opengameart.org/content/lpc-farming-tilesets-magic-animations-and-ui-elements"
+          ],
+          "electedLicense": "CC-BY-SA-4.0",
+          "licenseEvidence": "CREDITS.txt (the credits of the five packs it is made from)",
+          "authors": [
+            "bluecarrot16",
+            "Daniel Eddeland (daneeklu)",
+            "Joshua Taylor",
+            "Richard Kettering (Jetrel)",
+            "cynicmusic",
+            "Wolthera van Hövell tot Westerflier (TheraHedwig)",
+            "Ivan Voirol"
+          ],
+          "creditsFile": "CREDITS.txt",
+          "creditFiles": [{ "folder": "lpc-everyday-garden", "path": "CREDITS.txt" }],
           "sourceMode": "catalog-proxy"
         },
         {
@@ -10765,7 +11073,7 @@
       "id": "pack.props-authored-everyday-bright",
       "kind": "asset-pack",
       "version": "compatibility-fixture-pack-v1",
-      "contentSha256": "181ca60ddd70efed1302c74bc8ad489cf7e9efd9e62bc9a11d984068271043f0",
+      "contentSha256": "052bac6129b2196af1862a240a15eb05850d04da90b618b276a796a5b4bbaa67",
       "catalogEntryIds": [
         "lpc-beach-desert",
         "lpc-city-inside",
@@ -10774,6 +11082,7 @@
         "lpc-conifers",
         "lpc-containers",
         "lpc-desert-ruins",
+        "lpc-everyday-garden",
         "lpc-flowers-plants-fungi-wood",
         "lpc-house-interior-and-decorations",
         "lpc-market-stalls",
@@ -10804,6 +11113,7 @@
         "credits/lpc-conifers/lpc-conifers/CREDITS-conifers.txt",
         "credits/lpc-containers/container-v4_1/CREDITS-container.txt",
         "credits/lpc-desert-ruins/lpc-desert-ruins/CREDITS-desert-ruins.txt",
+        "credits/lpc-everyday-garden/CREDITS.txt",
         "credits/lpc-flowers-plants-fungi-wood/lpc-flowers-plants-fungi-wood/CREDITS-plants.txt",
         "credits/lpc-house-interior-and-decorations/LPC_house_interior/credits.txt",
         "credits/lpc-market-stalls/CREDITS.txt",
@@ -11019,6 +11329,7 @@
               "folder": "lpc-medieval-village-decorations",
               "path": "decoration_medieval/CREDITS-decorations-medieval.txt"
             },
+            { "folder": "lpc-everyday-garden", "path": "CREDITS.txt" },
             { "folder": "lpc-market-stalls", "path": "CREDITS.txt" },
             { "folder": "lpc-revised-everyday", "path": "CREDITS.txt" },
             { "folder": "lpc-revised-upstream", "path": "Credits.txt" },
@@ -11124,6 +11435,32 @@
           "creditFiles": [
             { "folder": "lpc-desert-ruins", "path": "lpc-desert-ruins/CREDITS-desert-ruins.txt" }
           ],
+          "sourceMode": "catalog-proxy"
+        },
+        {
+          "folder": "lpc-everyday-garden",
+          "title": "Fruit trees, vegetables, chickens, a beehive and a boat",
+          "vendor": "project derivative of bluecarrot16's and Daniel Eddeland's sheets",
+          "originUrls": [
+            "https://opengameart.org/content/lpc-fruit-trees",
+            "https://opengameart.org/content/lpc-crops",
+            "https://opengameart.org/content/lpc-farm",
+            "https://opengameart.org/content/lpc-style-farm-animals",
+            "https://opengameart.org/content/lpc-farming-tilesets-magic-animations-and-ui-elements"
+          ],
+          "electedLicense": "CC-BY-SA-4.0",
+          "licenseEvidence": "CREDITS.txt (the credits of the five packs it is made from)",
+          "authors": [
+            "bluecarrot16",
+            "Daniel Eddeland (daneeklu)",
+            "Joshua Taylor",
+            "Richard Kettering (Jetrel)",
+            "cynicmusic",
+            "Wolthera van Hövell tot Westerflier (TheraHedwig)",
+            "Ivan Voirol"
+          ],
+          "creditsFile": "CREDITS.txt",
+          "creditFiles": [{ "folder": "lpc-everyday-garden", "path": "CREDITS.txt" }],
           "sourceMode": "catalog-proxy"
         },
         {
@@ -11523,7 +11860,7 @@
       "id": "pack.props-authored-everyday-food",
       "kind": "asset-pack",
       "version": "compatibility-fixture-pack-v1",
-      "contentSha256": "91b87735b609b6df4ba452c8a015a2222e2ea197d01e1a6604ad2529a2294f68",
+      "contentSha256": "411bfc6a0cd5204cb6d678fe76ecead199b74f905993ce5c744c94387b822b4c",
       "catalogEntryIds": [
         "lpc-beach-desert",
         "lpc-city-inside",
@@ -11532,6 +11869,7 @@
         "lpc-conifers",
         "lpc-containers",
         "lpc-desert-ruins",
+        "lpc-everyday-garden",
         "lpc-flowers-plants-fungi-wood",
         "lpc-house-interior-and-decorations",
         "lpc-market-stalls",
@@ -11562,6 +11900,7 @@
         "credits/lpc-conifers/lpc-conifers/CREDITS-conifers.txt",
         "credits/lpc-containers/container-v4_1/CREDITS-container.txt",
         "credits/lpc-desert-ruins/lpc-desert-ruins/CREDITS-desert-ruins.txt",
+        "credits/lpc-everyday-garden/CREDITS.txt",
         "credits/lpc-flowers-plants-fungi-wood/lpc-flowers-plants-fungi-wood/CREDITS-plants.txt",
         "credits/lpc-house-interior-and-decorations/LPC_house_interior/credits.txt",
         "credits/lpc-market-stalls/CREDITS.txt",
@@ -11777,6 +12116,7 @@
               "folder": "lpc-medieval-village-decorations",
               "path": "decoration_medieval/CREDITS-decorations-medieval.txt"
             },
+            { "folder": "lpc-everyday-garden", "path": "CREDITS.txt" },
             { "folder": "lpc-market-stalls", "path": "CREDITS.txt" },
             { "folder": "lpc-revised-everyday", "path": "CREDITS.txt" },
             { "folder": "lpc-revised-upstream", "path": "Credits.txt" },
@@ -11882,6 +12222,819 @@
           "creditFiles": [
             { "folder": "lpc-desert-ruins", "path": "lpc-desert-ruins/CREDITS-desert-ruins.txt" }
           ],
+          "sourceMode": "catalog-proxy"
+        },
+        {
+          "folder": "lpc-everyday-garden",
+          "title": "Fruit trees, vegetables, chickens, a beehive and a boat",
+          "vendor": "project derivative of bluecarrot16's and Daniel Eddeland's sheets",
+          "originUrls": [
+            "https://opengameart.org/content/lpc-fruit-trees",
+            "https://opengameart.org/content/lpc-crops",
+            "https://opengameart.org/content/lpc-farm",
+            "https://opengameart.org/content/lpc-style-farm-animals",
+            "https://opengameart.org/content/lpc-farming-tilesets-magic-animations-and-ui-elements"
+          ],
+          "electedLicense": "CC-BY-SA-4.0",
+          "licenseEvidence": "CREDITS.txt (the credits of the five packs it is made from)",
+          "authors": [
+            "bluecarrot16",
+            "Daniel Eddeland (daneeklu)",
+            "Joshua Taylor",
+            "Richard Kettering (Jetrel)",
+            "cynicmusic",
+            "Wolthera van Hövell tot Westerflier (TheraHedwig)",
+            "Ivan Voirol"
+          ],
+          "creditsFile": "CREDITS.txt",
+          "creditFiles": [{ "folder": "lpc-everyday-garden", "path": "CREDITS.txt" }],
+          "sourceMode": "catalog-proxy"
+        },
+        {
+          "folder": "lpc-flowers-plants-fungi-wood",
+          "title": "[LPC] Flowers / Plants / Fungi / Wood",
+          "vendor": "bluecarrot16",
+          "originUrls": ["https://opengameart.org/content/lpc-flowers-plants-fungi-wood"],
+          "electedLicense": "CC-BY-SA-3.0",
+          "licenseEvidence": "SOURCE.txt (page snapshot 2026-07-05)",
+          "authors": [
+            "bluecarrot16",
+            "Guido Bos",
+            "Ivan Voirol (Silver IV)",
+            "SpiderDave",
+            "William Thompson",
+            "Yar",
+            "Stephen Challener (Redshrike)",
+            "the Open Surge team",
+            "Gaurav Munjal",
+            "Johann Charlot",
+            "Casper Nilsson",
+            "Richard Kettering (Jetrel)",
+            "Zachariah Husiar (Zabin)",
+            "Hyptosis",
+            "Surt",
+            "Lanea Zimmerman (Sharm)",
+            "George Bailey",
+            "ansimuz",
+            "Michele Bucelli (Buch)",
+            "the Open Pixel Project contributors"
+          ],
+          "creditsFile": "lpc-flowers-plants-fungi-wood/CREDITS-plants.txt",
+          "creditFiles": [
+            {
+              "folder": "lpc-flowers-plants-fungi-wood",
+              "path": "lpc-flowers-plants-fungi-wood/CREDITS-plants.txt"
+            }
+          ],
+          "sourceMode": "catalog-proxy"
+        },
+        {
+          "folder": "lpc-house-interior-and-decorations",
+          "title": "[LPC] House interior and decorations",
+          "vendor": "Reemax",
+          "originUrls": ["https://opengameart.org/content/lpc-house-interior-and-decorations"],
+          "electedLicense": "CC-BY-SA-3.0",
+          "licenseEvidence": "SOURCE.txt (page snapshot 2026-07-05)",
+          "authors": [
+            "Tuomo Untinen (Reemax)",
+            "Lanea Zimmerman (Sharm)",
+            "Daniel Eddeland (daneeklu)",
+            "Hyptosis",
+            "Manuel Riecke (MrBeast)",
+            "William Thompson",
+            "caeles",
+            "Matthew Krohn",
+            "Johannes Sjölund"
+          ],
+          "creditsFile": "LPC_house_interior/credits.txt",
+          "creditFiles": [
+            {
+              "folder": "lpc-house-interior-and-decorations",
+              "path": "LPC_house_interior/credits.txt"
+            }
+          ],
+          "sourceMode": "catalog-proxy"
+        },
+        {
+          "folder": "lpc-market-stalls",
+          "title": "Market stalls with cloth roofs",
+          "vendor": "project derivative of bluecarrot16's and Eliza Wyatt's sheets",
+          "originUrls": [
+            "https://opengameart.org/content/lpc-medieval-village-decorations",
+            "https://github.com/ElizaWy/LPC"
+          ],
+          "electedLicense": "CC-BY-SA-4.0",
+          "licenseEvidence": "CREDITS.txt (the credits of both packs it is made from)",
+          "authors": [
+            "bluecarrot16",
+            "Tuomo Untinen (Reemax)",
+            "Lanea Zimmerman (Sharm)",
+            "Xenodora",
+            "Johann C",
+            "Johannes Sjölund (wulax)",
+            "Hyptosis",
+            "Daniel Armstrong (HughSpectrum)",
+            "Stephen Challener (Redshrike)",
+            "William Thompson",
+            "Casper Nilsson",
+            "Daniel Cook",
+            "Rayane Félix (RayaneFLX)",
+            "Wolthera van Hövell tot Westerflier (TheraHedwig)",
+            "mold",
+            "Zachariah Husiar (Zabin)",
+            "Clint Bellanger",
+            "Richard Kettering (Jetrel)",
+            "Guido Bos",
+            "Nemisys",
+            "Curt",
+            "Daniel Eddeland (daneeklu)",
+            "Bertram",
+            "Eliza Wyatt (DeathsDarling)"
+          ],
+          "creditsFile": "CREDITS.txt",
+          "creditFiles": [{ "folder": "lpc-market-stalls", "path": "CREDITS.txt" }],
+          "sourceMode": "catalog-proxy"
+        },
+        {
+          "folder": "lpc-medieval-village-decorations",
+          "title": "[LPC] Medieval Village Decorations",
+          "vendor": "bluecarrot16",
+          "originUrls": ["https://opengameart.org/content/lpc-medieval-village-decorations"],
+          "electedLicense": "CC-BY-SA-4.0",
+          "licenseEvidence": "SOURCE.txt (page snapshot 2026-07-05)",
+          "authors": [
+            "bluecarrot16",
+            "Tuomo Untinen (Reemax)",
+            "Lanea Zimmerman (Sharm)",
+            "Xenodora",
+            "Johann C",
+            "Johannes Sjölund (wulax)",
+            "Hyptosis",
+            "Daniel Armstrong (HughSpectrum)",
+            "Stephen Challener (Redshrike)",
+            "William Thompson",
+            "Casper Nilsson",
+            "Daniel Cook",
+            "Rayane Félix (RayaneFLX)",
+            "Wolthera van Hövell tot Westerflier (TheraHedwig)",
+            "mold",
+            "Zachariah Husiar (Zabin)",
+            "Clint Bellanger",
+            "Richard Kettering (Jetrel)",
+            "Guido Bos",
+            "Nemisys",
+            "Curt",
+            "Daniel Eddeland (daneeklu)",
+            "Bertram"
+          ],
+          "creditsFile": "decoration_medieval/CREDITS-decorations-medieval.txt",
+          "creditFiles": [
+            {
+              "folder": "lpc-medieval-village-decorations",
+              "path": "decoration_medieval/CREDITS-decorations-medieval.txt"
+            }
+          ],
+          "sourceMode": "catalog-proxy"
+        },
+        {
+          "folder": "lpc-revised-everyday",
+          "title": "LPC Revised, food, beds and everyday things",
+          "vendor": "Eliza Wyatt (DeathsDarling)",
+          "originUrls": ["https://github.com/ElizaWy/LPC"],
+          "electedLicense": "OGA-BY-3.0",
+          "licenseEvidence": "CREDITS.txt (LPC Revised's own credit for each picture that something was cut from)",
+          "authors": [
+            "Eliza Wyatt (DeathsDarling)",
+            "Lanea Zimmerman (Sharm)",
+            "bluecarrot16",
+            "Richard Kettering (Jetrel)",
+            "Thekingphoenix",
+            "Hyptosis"
+          ],
+          "creditsFile": "CREDITS.txt",
+          "creditFiles": [{ "folder": "lpc-revised-everyday", "path": "CREDITS.txt" }],
+          "sourceMode": "catalog-proxy"
+        },
+        {
+          "folder": "lpc-revised-upstream",
+          "title": "lpc-revised-upstream",
+          "vendor": "Eliza Wyatt (DeathsDarling)",
+          "originUrls": ["https://github.com/ElizaWy/LPC"],
+          "electedLicense": "OGA-BY-3.0",
+          "licenseEvidence": "in-repo README + Credits.txt, CC-BY 3.0 / OGA-BY 3.0",
+          "authors": [
+            "Eliza Wyatt (DeathsDarling)",
+            "Lanea Zimmerman (Sharm)",
+            "Stephen Challener (Redshrike)",
+            "Johannes Sjölund (wulax)",
+            "bluecarrot16",
+            "BenCreating",
+            "Durrani",
+            "YuriNikolai",
+            "Craftpix.net 2D Game Assets"
+          ],
+          "creditsFile": "Credits.txt",
+          "creditFiles": [{ "folder": "lpc-revised-upstream", "path": "Credits.txt" }],
+          "sourceMode": "catalog-proxy"
+        },
+        {
+          "folder": "lpc-rocks",
+          "title": "[LPC] Rocks",
+          "vendor": "bluecarrot16",
+          "originUrls": ["https://opengameart.org/content/lpc-rocks"],
+          "electedLicense": "CC-BY-SA-4.0",
+          "licenseEvidence": "SOURCE.txt (page snapshot 2026-07-05)",
+          "authors": [
+            "bluecarrot16",
+            "Johann Charlot",
+            "Yar",
+            "Hyptosis",
+            "Evert",
+            "Lanea Zimmerman (Sharm)",
+            "Guillaume Lecollinet",
+            "Richard Kettering (Jetrel)",
+            "Zachariah Husiar (Zabin)",
+            "Stephen Challener (Redshrike)",
+            "Rayane Félix (RayaneFLX)",
+            "Michele Bucelli (Buch)",
+            "the Open Pixel Project contributors",
+            "Daniel Cook",
+            "Saphy (TMW)",
+            "Bertram",
+            "the Open Surge team",
+            "Gaurav Munjal",
+            "George Bailey"
+          ],
+          "creditsFile": "rocks/CREDITS-rocks.txt",
+          "creditFiles": [{ "folder": "lpc-rocks", "path": "rocks/CREDITS-rocks.txt" }],
+          "sourceMode": "catalog-proxy"
+        },
+        {
+          "folder": "lpc-roofs",
+          "title": "[LPC] Roofs",
+          "vendor": "bluecarrot16",
+          "originUrls": ["https://opengameart.org/content/lpc-roofs"],
+          "electedLicense": "CC-BY-SA-3.0",
+          "licenseEvidence": "SOURCE.txt (page snapshot 2026-07-05)",
+          "authors": [
+            "bluecarrot16",
+            "Lanea Zimmerman (Sharm)",
+            "Michele Bucelli (Buch)",
+            "Casper Nilsson",
+            "Xenodora",
+            "Keith Karnage",
+            "NaRNeRZz",
+            "Talon (Talosaurus)",
+            "William Thompson"
+          ],
+          "creditsFile": "lpc-roofs-v2/CREDITS-roofs.txt",
+          "creditFiles": [{ "folder": "lpc-roofs", "path": "lpc-roofs-v2/CREDITS-roofs.txt" }],
+          "sourceMode": "catalog-proxy"
+        },
+        {
+          "folder": "lpc-signposts-graves",
+          "title": "[LPC] Signposts, graves, line cloths and scare crow",
+          "vendor": "Reemax",
+          "originUrls": [
+            "https://opengameart.org/content/lpc-signposts-graves-line-cloths-and-scare-crow"
+          ],
+          "electedLicense": "CC-BY-SA-3.0",
+          "licenseEvidence": "SOURCE.txt (page snapshot 2026-07-05)",
+          "authors": ["Tuomo Untinen (Reemax)", "Nemisys", "Daniel Eddeland (daneeklu)"],
+          "creditsFile": "SOURCE.txt",
+          "creditFiles": [{ "folder": "lpc-signposts-graves", "path": "SOURCE.txt" }],
+          "sourceMode": "catalog-proxy"
+        },
+        {
+          "folder": "lpc-trees",
+          "title": "[LPC] Trees",
+          "vendor": "bluecarrot16",
+          "originUrls": ["https://opengameart.org/content/lpc-trees"],
+          "electedLicense": "CC-BY-SA-3.0",
+          "licenseEvidence": "SOURCE.txt (page snapshot 2026-07-05)",
+          "authors": [
+            "bluecarrot16",
+            "Richard Kettering (Jetrel)",
+            "Zachariah Husiar (Zabin)",
+            "Hyptosis",
+            "Surt",
+            "Michele Bucelli (Buch)",
+            "Johann Charlot",
+            "Stephen Challener (Redshrike)",
+            "the Open Surge team",
+            "Gaurav Munjal",
+            "Ivan Voirol (Silver IV)",
+            "Guido Bos",
+            "Yar",
+            "Paulina Riva (PauR)",
+            "William Thompson",
+            "Casper Nilsson",
+            "ansimuz",
+            "qubodup",
+            "Bart K.",
+            "Blarumyrran",
+            "Lanea Zimmerman (Sharm)",
+            "Leonard Pabin",
+            "Chris Phillips",
+            "Barbara Rivera",
+            "Talosaurus"
+          ],
+          "creditsFile": "lpc-trees/CREDITS-trees.txt",
+          "creditFiles": [{ "folder": "lpc-trees", "path": "lpc-trees/CREDITS-trees.txt" }],
+          "sourceMode": "catalog-proxy"
+        },
+        {
+          "folder": "lpc-victorian-buildings",
+          "title": "[LPC] Victorian Buildings",
+          "vendor": "bluecarrot16",
+          "originUrls": ["https://opengameart.org/content/lpc-victorian-buildings"],
+          "electedLicense": "CC-BY-SA-4.0",
+          "licenseEvidence": "SOURCE.txt (page snapshot 2026-07-05)",
+          "authors": [
+            "bluecarrot16",
+            "Lanea Zimmerman (Sharm)",
+            "Casper Nilsson",
+            "Lyndsay Takacs (cyanowl)",
+            "Stephen Challener (Redshrike)"
+          ],
+          "creditsFile": "lpc-victorian-buildings/CREDITS-victorian.txt",
+          "creditFiles": [
+            {
+              "folder": "lpc-victorian-buildings",
+              "path": "lpc-victorian-buildings/CREDITS-victorian.txt"
+            }
+          ],
+          "sourceMode": "catalog-proxy"
+        },
+        {
+          "folder": "lpc-walls",
+          "title": "[LPC] Walls",
+          "vendor": "bluecarrot16",
+          "originUrls": ["https://opengameart.org/content/lpc-walls"],
+          "electedLicense": "CC-BY-SA-3.0",
+          "licenseEvidence": "SOURCE.txt (page snapshot 2026-07-05)",
+          "authors": [
+            "bluecarrot16",
+            "Lanea Zimmerman (Sharm)",
+            "Daniel Armstrong (HughSpectrum)",
+            "William Thompson",
+            "Hyptosis",
+            "Zachariah Husiar (Zabin)",
+            "Daniel Cook",
+            "Guido Bos",
+            "SpiderDave",
+            "Cougarmint",
+            "Stephen Challener (Redshrike)",
+            "Matthew Nash",
+            "Wolthera van Hövell tot Westerflier (TheraHedwig)",
+            "Tuomo Untinen (Reemax)",
+            "bleutailfly",
+            "NaRNeRZz",
+            "Sir Spummington",
+            "Casper Nilsson",
+            "KnoblePersona",
+            "jestan"
+          ],
+          "creditsFile": "lpc-walls/CREDITS-walls.txt",
+          "creditFiles": [{ "folder": "lpc-walls", "path": "lpc-walls/CREDITS-walls.txt" }],
+          "sourceMode": "catalog-proxy"
+        },
+        {
+          "folder": "lpc-windows-doors",
+          "title": "[LPC] Windows & Doors",
+          "vendor": "bluecarrot16",
+          "originUrls": ["https://opengameart.org/content/lpc-windows-doors"],
+          "electedLicense": "CC-BY-SA-3.0",
+          "licenseEvidence": "SOURCE.txt (page snapshot 2026-07-05)",
+          "authors": [
+            "bluecarrot16",
+            "Lanea Zimmerman (Sharm)",
+            "Daniel Armstrong (HughSpectrum)",
+            "Casper Nilsson",
+            "Anamaris",
+            "Krusmira",
+            "Keith Karnage",
+            "Guido Bos",
+            "Talosaurus",
+            "Evert",
+            "Michele Bucelli (Buch)"
+          ],
+          "creditsFile": null,
+          "creditFiles": [
+            { "folder": "lpc-windows-doors", "path": "SOURCE.txt" },
+            {
+              "folder": "lpc-windows-doors",
+              "path": "lpc-windows-doors-v2/CREDITS-windows-doors.txt"
+            }
+          ],
+          "sourceMode": "catalog-proxy"
+        },
+        {
+          "folder": "lpcr-roofing",
+          "title": "LPC Revised roofing kits (curated extraction)",
+          "vendor": "Eliza Wyatt (DeathsDarling) / Lanea Zimmerman (Sharm)",
+          "originUrls": ["https://github.com/ElizaWy/LPC"],
+          "electedLicense": "OGA-BY-3.0",
+          "licenseEvidence": "CREDITS-lpcr-roofing.txt (copied from lpc-revised-upstream/Structure/Roofing/Credits.txt), verified 2026-07-21",
+          "authors": ["Lanea Zimmerman (Sharm)", "Eliza Wyatt (DeathsDarling)"],
+          "creditsFile": "CREDITS-lpcr-roofing.txt",
+          "creditFiles": [{ "folder": "lpcr-roofing", "path": "CREDITS-lpcr-roofing.txt" }],
+          "sourceMode": "catalog-proxy"
+        }
+      ]
+    },
+    {
+      "id": "pack.props-authored-everyday-garden",
+      "kind": "asset-pack",
+      "version": "compatibility-fixture-pack-v1",
+      "contentSha256": "f60634fa2dec35f5fe8d29833379383e13ee70836999b75dad83ec70a956e9d9",
+      "catalogEntryIds": [
+        "lpc-beach-desert",
+        "lpc-city-inside",
+        "lpc-city-outside",
+        "lpc-composed",
+        "lpc-conifers",
+        "lpc-containers",
+        "lpc-desert-ruins",
+        "lpc-everyday-garden",
+        "lpc-flowers-plants-fungi-wood",
+        "lpc-house-interior-and-decorations",
+        "lpc-market-stalls",
+        "lpc-medieval-village-decorations",
+        "lpc-revised-everyday",
+        "lpc-revised-upstream",
+        "lpc-rocks",
+        "lpc-roofs",
+        "lpc-signposts-graves",
+        "lpc-trees",
+        "lpc-victorian-buildings",
+        "lpc-walls",
+        "lpc-windows-doors",
+        "lpcr-roofing"
+      ],
+      "sourceInputKind": "deterministic-fixture-atlas",
+      "sourceInputSha256": ["7e2775b02fdd0180ff0388747f79945e1196a529f52b6c1f49e76c7b38502361"],
+      "emittedArtifactPaths": [
+        "lobby/tilesets/props-authored-everyday-garden.png",
+        "modules/tilesets/props-authored-everyday-garden.png"
+      ],
+      "electedLicenseIds": ["CC-BY-SA-3.0", "CC-BY-SA-4.0", "OGA-BY-3.0"],
+      "attributionPaths": [
+        "ATTRIBUTION.md",
+        "credits/lpc-beach-desert/lpc-beach-desert/CREDITS-beach-desert.txt",
+        "credits/lpc-city-inside/LPC_city_inside/credits.txt",
+        "credits/lpc-city-outside/LPC_city_outside/credits.txt",
+        "credits/lpc-conifers/lpc-conifers/CREDITS-conifers.txt",
+        "credits/lpc-containers/container-v4_1/CREDITS-container.txt",
+        "credits/lpc-desert-ruins/lpc-desert-ruins/CREDITS-desert-ruins.txt",
+        "credits/lpc-everyday-garden/CREDITS.txt",
+        "credits/lpc-flowers-plants-fungi-wood/lpc-flowers-plants-fungi-wood/CREDITS-plants.txt",
+        "credits/lpc-house-interior-and-decorations/LPC_house_interior/credits.txt",
+        "credits/lpc-market-stalls/CREDITS.txt",
+        "credits/lpc-medieval-village-decorations/decoration_medieval/CREDITS-decorations-medieval.txt",
+        "credits/lpc-revised-everyday/CREDITS.txt",
+        "credits/lpc-revised-upstream/Credits.txt",
+        "credits/lpc-revised-upstream/Objects/Furniture/Beds/Credits.txt",
+        "credits/lpc-revised-upstream/Objects/Furniture/Credits.txt",
+        "credits/lpc-revised-upstream/Objects/Furniture/Rugs/Credits.txt",
+        "credits/lpc-revised-upstream/Objects/Furniture/Seating/Credits.txt",
+        "credits/lpc-revised-upstream/Objects/Furniture/Sewing & Weaving/Credits.txt",
+        "credits/lpc-revised-upstream/Objects/Furniture/Smithing/Credits.txt",
+        "credits/lpc-revised-upstream/Objects/Small Items/Credits.txt",
+        "credits/lpc-revised-upstream/Objects/Small Items/Ores & Ingots/Credits.txt",
+        "credits/lpc-revised-upstream/Objects/Wall Items/Credits.txt",
+        "credits/lpc-rocks/rocks/CREDITS-rocks.txt",
+        "credits/lpc-roofs/lpc-roofs-v2/CREDITS-roofs.txt",
+        "credits/lpc-signposts-graves/SOURCE.txt",
+        "credits/lpc-trees/lpc-trees/CREDITS-trees.txt",
+        "credits/lpc-victorian-buildings/lpc-victorian-buildings/CREDITS-victorian.txt",
+        "credits/lpc-walls/lpc-walls/CREDITS-walls.txt",
+        "credits/lpc-windows-doors/SOURCE.txt",
+        "credits/lpc-windows-doors/lpc-windows-doors-v2/CREDITS-windows-doors.txt",
+        "credits/lpcr-roofing/CREDITS-lpcr-roofing.txt"
+      ],
+      "registeredPackName": "props-authored-everyday-garden",
+      "catalogRecords": [
+        {
+          "folder": "lpc-beach-desert",
+          "title": "[LPC] Beach / Desert",
+          "vendor": "bluecarrot16",
+          "originUrls": ["https://opengameart.org/content/lpc-beach-desert"],
+          "electedLicense": "CC-BY-SA-3.0",
+          "licenseEvidence": "CREDITS-beach-desert.txt: the set and several of its sources are CC BY-SA 3.0",
+          "authors": [
+            "bluecarrot16",
+            "Guillaume Lecollinet",
+            "Johann Charlot",
+            "cynicmusic",
+            "Surt",
+            "vk",
+            "Yar",
+            "Michele Bucelli (Buch)",
+            "Richard Kettering (Jetrel)",
+            "Zachariah Husiar (Zabin)",
+            "Hyptosis",
+            "Lanea Zimmerman (Sharm)",
+            "Frode Lindeijer (Modanung)",
+            "Leonard Pabin",
+            "Ali-G",
+            "William Thompson",
+            "Evol Online (Alige, Coolkid782, Hal9000, Len, Reid)"
+          ],
+          "creditsFile": "lpc-beach-desert/CREDITS-beach-desert.txt",
+          "creditFiles": [
+            { "folder": "lpc-beach-desert", "path": "lpc-beach-desert/CREDITS-beach-desert.txt" }
+          ],
+          "sourceMode": "catalog-proxy"
+        },
+        {
+          "folder": "lpc-city-inside",
+          "title": "[LPC] City inside",
+          "vendor": "Reemax",
+          "originUrls": ["https://opengameart.org/content/lpc-city-inside"],
+          "electedLicense": "CC-BY-SA-3.0",
+          "licenseEvidence": "SOURCE.txt (page snapshot 2026-07-05)",
+          "authors": [
+            "Tuomo Untinen (Reemax)",
+            "Lanea Zimmerman (Sharm)",
+            "Daniel Armstrong (HughSpectrum)",
+            "Guido Bos"
+          ],
+          "creditsFile": "LPC_city_inside/credits.txt",
+          "creditFiles": [{ "folder": "lpc-city-inside", "path": "LPC_city_inside/credits.txt" }],
+          "sourceMode": "catalog-proxy"
+        },
+        {
+          "folder": "lpc-city-outside",
+          "title": "[LPC] City outside",
+          "vendor": "Reemax",
+          "originUrls": ["https://opengameart.org/content/lpc-city-outside"],
+          "electedLicense": "CC-BY-SA-3.0",
+          "licenseEvidence": "SOURCE.txt (page snapshot 2026-07-05)",
+          "authors": [
+            "Tuomo Untinen (Reemax)",
+            "Lanea Zimmerman (Sharm)",
+            "Hyptosis",
+            "Guido Bos",
+            "Johann C",
+            "Johannes Sjölund",
+            "Xenodora",
+            "William Thompson",
+            "Daniel Eddeland (daneeklu)",
+            "bluecarrot16",
+            "caeles"
+          ],
+          "creditsFile": "LPC_city_outside/credits.txt",
+          "creditFiles": [{ "folder": "lpc-city-outside", "path": "LPC_city_outside/credits.txt" }],
+          "sourceMode": "catalog-proxy"
+        },
+        {
+          "folder": "lpc-composed",
+          "title": "LPC composed derivatives (build artifacts)",
+          "vendor": "project derivative of LPC-Revised and bluecarrot16 sheets",
+          "originUrls": [
+            "https://github.com/ElizaWy/LPC",
+            "https://opengameart.org/content/lpc-windows-doors",
+            "https://opengameart.org/content/lpc-trees",
+            "https://opengameart.org/content/lpc-containers"
+          ],
+          "electedLicense": "CC-BY-SA-4.0",
+          "licenseEvidence": "derived from Eliza Wyatt LPC-Revised OGA-BY-3.0 sources (attribution preserved; shipped derivative elected CC-BY-SA-4.0) and bluecarrot16 LPC sheets (SA inherited); regenerated by tools/compose-domestic-furnishings.py + tools/compose-doors.py + tools/parse-prop-markup.py",
+          "authors": [
+            "Eliza Wyatt (DeathsDarling)",
+            "Lanea Zimmerman (Sharm)",
+            "Stephen Challener (Redshrike)",
+            "Johannes Sjölund (wulax)",
+            "bluecarrot16",
+            "n2liquid",
+            "BenCreating",
+            "Durrani",
+            "YuriNikolai",
+            "Craftpix.net 2D Game Assets",
+            "Guillaume Lecollinet",
+            "Johann Charlot",
+            "cynicmusic",
+            "Surt",
+            "vk",
+            "Yar",
+            "Michele Bucelli (Buch)",
+            "Richard Kettering (Jetrel)",
+            "Zachariah Husiar (Zabin)",
+            "Hyptosis",
+            "Frode Lindeijer (Modanung)",
+            "Leonard Pabin",
+            "Ali-G",
+            "William Thompson",
+            "Evol Online (Alige, Coolkid782, Hal9000, Len, Reid)",
+            "Tuomo Untinen (Reemax)",
+            "Daniel Armstrong (HughSpectrum)",
+            "Guido Bos",
+            "Johann C",
+            "Xenodora",
+            "Daniel Eddeland (daneeklu)",
+            "caeles",
+            "b_o",
+            "KnoblePersona",
+            "Evert",
+            "Blarumyrran",
+            "Bonsaiheldin",
+            "NaRNeRZz",
+            "PriorBlue",
+            "Jerom",
+            "7Soul",
+            "Wolthera van Hövell tot Westerflier (TheraHedwig)",
+            "commissioned by Pierre Vigier (pvigier)",
+            "Ivan Voirol (Silver IV)",
+            "SpiderDave",
+            "the Open Surge team",
+            "Gaurav Munjal",
+            "Casper Nilsson",
+            "George Bailey",
+            "ansimuz",
+            "the Open Pixel Project contributors",
+            "Manuel Riecke (MrBeast)",
+            "Matthew Krohn",
+            "Daniel Cook",
+            "Rayane Félix (RayaneFLX)",
+            "mold",
+            "Clint Bellanger",
+            "Nemisys",
+            "Curt",
+            "Bertram",
+            "Saphy (TMW)",
+            "Keith Karnage",
+            "Talon (Talosaurus)",
+            "Paulina Riva (PauR)",
+            "qubodup",
+            "Bart K.",
+            "Chris Phillips",
+            "Barbara Rivera",
+            "Talosaurus",
+            "Lyndsay Takacs (cyanowl)",
+            "Cougarmint",
+            "Matthew Nash",
+            "bleutailfly",
+            "Sir Spummington",
+            "jestan",
+            "Anamaris",
+            "Krusmira",
+            "Jannax",
+            "Faufilage",
+            "Thekingphoenix",
+            "project (composition and drawings)"
+          ],
+          "creditsFile": null,
+          "creditFiles": [
+            { "folder": "lpc-beach-desert", "path": "lpc-beach-desert/CREDITS-beach-desert.txt" },
+            { "folder": "lpc-city-inside", "path": "LPC_city_inside/credits.txt" },
+            { "folder": "lpc-city-outside", "path": "LPC_city_outside/credits.txt" },
+            { "folder": "lpc-conifers", "path": "lpc-conifers/CREDITS-conifers.txt" },
+            { "folder": "lpc-containers", "path": "container-v4_1/CREDITS-container.txt" },
+            { "folder": "lpc-desert-ruins", "path": "lpc-desert-ruins/CREDITS-desert-ruins.txt" },
+            {
+              "folder": "lpc-flowers-plants-fungi-wood",
+              "path": "lpc-flowers-plants-fungi-wood/CREDITS-plants.txt"
+            },
+            {
+              "folder": "lpc-house-interior-and-decorations",
+              "path": "LPC_house_interior/credits.txt"
+            },
+            {
+              "folder": "lpc-medieval-village-decorations",
+              "path": "decoration_medieval/CREDITS-decorations-medieval.txt"
+            },
+            { "folder": "lpc-everyday-garden", "path": "CREDITS.txt" },
+            { "folder": "lpc-market-stalls", "path": "CREDITS.txt" },
+            { "folder": "lpc-revised-everyday", "path": "CREDITS.txt" },
+            { "folder": "lpc-revised-upstream", "path": "Credits.txt" },
+            { "folder": "lpc-revised-upstream", "path": "Objects/Furniture/Credits.txt" },
+            { "folder": "lpc-revised-upstream", "path": "Objects/Furniture/Beds/Credits.txt" },
+            { "folder": "lpc-revised-upstream", "path": "Objects/Furniture/Rugs/Credits.txt" },
+            { "folder": "lpc-revised-upstream", "path": "Objects/Furniture/Seating/Credits.txt" },
+            {
+              "folder": "lpc-revised-upstream",
+              "path": "Objects/Furniture/Sewing & Weaving/Credits.txt"
+            },
+            { "folder": "lpc-revised-upstream", "path": "Objects/Furniture/Smithing/Credits.txt" },
+            { "folder": "lpc-revised-upstream", "path": "Objects/Small Items/Credits.txt" },
+            {
+              "folder": "lpc-revised-upstream",
+              "path": "Objects/Small Items/Ores & Ingots/Credits.txt"
+            },
+            { "folder": "lpc-revised-upstream", "path": "Objects/Wall Items/Credits.txt" },
+            { "folder": "lpcr-roofing", "path": "CREDITS-lpcr-roofing.txt" },
+            { "folder": "lpc-rocks", "path": "rocks/CREDITS-rocks.txt" },
+            { "folder": "lpc-roofs", "path": "lpc-roofs-v2/CREDITS-roofs.txt" },
+            { "folder": "lpc-signposts-graves", "path": "SOURCE.txt" },
+            { "folder": "lpc-trees", "path": "lpc-trees/CREDITS-trees.txt" },
+            {
+              "folder": "lpc-victorian-buildings",
+              "path": "lpc-victorian-buildings/CREDITS-victorian.txt"
+            },
+            { "folder": "lpc-walls", "path": "lpc-walls/CREDITS-walls.txt" },
+            { "folder": "lpc-windows-doors", "path": "SOURCE.txt" },
+            {
+              "folder": "lpc-windows-doors",
+              "path": "lpc-windows-doors-v2/CREDITS-windows-doors.txt"
+            }
+          ],
+          "sourceMode": "catalog-proxy"
+        },
+        {
+          "folder": "lpc-conifers",
+          "title": "[LPC] Conifers",
+          "vendor": "bluecarrot16",
+          "originUrls": ["https://opengameart.org/content/lpc-conifers"],
+          "electedLicense": "CC-BY-SA-3.0",
+          "licenseEvidence": "SOURCE.txt (page snapshot 2026-07-05)",
+          "authors": [
+            "bluecarrot16",
+            "b_o",
+            "Lanea Zimmerman (Sharm)",
+            "Johann Charlot",
+            "Yar",
+            "Richard Kettering (Jetrel)",
+            "Zachariah Husiar (Zabin)",
+            "Hyptosis",
+            "Surt",
+            "KnoblePersona"
+          ],
+          "creditsFile": "lpc-conifers/CREDITS-conifers.txt",
+          "creditFiles": [
+            { "folder": "lpc-conifers", "path": "lpc-conifers/CREDITS-conifers.txt" }
+          ],
+          "sourceMode": "catalog-proxy"
+        },
+        {
+          "folder": "lpc-containers",
+          "title": "[LPC] Containers",
+          "vendor": "bluecarrot16",
+          "originUrls": ["https://opengameart.org/content/lpc-containers"],
+          "electedLicense": "CC-BY-SA-4.0",
+          "licenseEvidence": "SOURCE.txt (page snapshot 2026-07-05)",
+          "authors": [
+            "bluecarrot16",
+            "Lanea Zimmerman (Sharm)",
+            "William Thompson",
+            "Tuomo Untinen (Reemax)",
+            "Evert",
+            "Michele Bucelli (Buch)",
+            "Blarumyrran",
+            "n2liquid",
+            "Richard Kettering (Jetrel)",
+            "Guido Bos",
+            "Hyptosis",
+            "Bonsaiheldin",
+            "NaRNeRZz",
+            "PriorBlue",
+            "Jerom",
+            "7Soul",
+            "Wolthera van Hövell tot Westerflier (TheraHedwig)"
+          ],
+          "creditsFile": "container-v4_1/CREDITS-container.txt",
+          "creditFiles": [
+            { "folder": "lpc-containers", "path": "container-v4_1/CREDITS-container.txt" }
+          ],
+          "sourceMode": "catalog-proxy"
+        },
+        {
+          "folder": "lpc-desert-ruins",
+          "title": "[LPC] Desert Ruins",
+          "vendor": "bluecarrot16",
+          "originUrls": ["https://opengameart.org/content/lpc-desert-ruins"],
+          "electedLicense": "OGA-BY-3.0",
+          "licenseEvidence": "SOURCE.txt (page snapshot 2026-07-05)",
+          "authors": ["bluecarrot16", "commissioned by Pierre Vigier (pvigier)"],
+          "creditsFile": "lpc-desert-ruins/CREDITS-desert-ruins.txt",
+          "creditFiles": [
+            { "folder": "lpc-desert-ruins", "path": "lpc-desert-ruins/CREDITS-desert-ruins.txt" }
+          ],
+          "sourceMode": "catalog-proxy"
+        },
+        {
+          "folder": "lpc-everyday-garden",
+          "title": "Fruit trees, vegetables, chickens, a beehive and a boat",
+          "vendor": "project derivative of bluecarrot16's and Daniel Eddeland's sheets",
+          "originUrls": [
+            "https://opengameart.org/content/lpc-fruit-trees",
+            "https://opengameart.org/content/lpc-crops",
+            "https://opengameart.org/content/lpc-farm",
+            "https://opengameart.org/content/lpc-style-farm-animals",
+            "https://opengameart.org/content/lpc-farming-tilesets-magic-animations-and-ui-elements"
+          ],
+          "electedLicense": "CC-BY-SA-4.0",
+          "licenseEvidence": "CREDITS.txt (the credits of the five packs it is made from)",
+          "authors": [
+            "bluecarrot16",
+            "Daniel Eddeland (daneeklu)",
+            "Joshua Taylor",
+            "Richard Kettering (Jetrel)",
+            "cynicmusic",
+            "Wolthera van Hövell tot Westerflier (TheraHedwig)",
+            "Ivan Voirol"
+          ],
+          "creditsFile": "CREDITS.txt",
+          "creditFiles": [{ "folder": "lpc-everyday-garden", "path": "CREDITS.txt" }],
           "sourceMode": "catalog-proxy"
         },
         {
@@ -12281,7 +13434,7 @@
       "id": "pack.props-authored-everyday-home",
       "kind": "asset-pack",
       "version": "compatibility-fixture-pack-v1",
-      "contentSha256": "6c90ee83f4021eb1a62a8635d297bdbef91b687d099c23f42fb6f8e79ef34617",
+      "contentSha256": "1cc5c9c31e6ac5ae721265553cc0fbe986af2ccb016548fbc8356dc574e31b6d",
       "catalogEntryIds": [
         "lpc-beach-desert",
         "lpc-city-inside",
@@ -12290,6 +13443,7 @@
         "lpc-conifers",
         "lpc-containers",
         "lpc-desert-ruins",
+        "lpc-everyday-garden",
         "lpc-flowers-plants-fungi-wood",
         "lpc-house-interior-and-decorations",
         "lpc-market-stalls",
@@ -12320,6 +13474,7 @@
         "credits/lpc-conifers/lpc-conifers/CREDITS-conifers.txt",
         "credits/lpc-containers/container-v4_1/CREDITS-container.txt",
         "credits/lpc-desert-ruins/lpc-desert-ruins/CREDITS-desert-ruins.txt",
+        "credits/lpc-everyday-garden/CREDITS.txt",
         "credits/lpc-flowers-plants-fungi-wood/lpc-flowers-plants-fungi-wood/CREDITS-plants.txt",
         "credits/lpc-house-interior-and-decorations/LPC_house_interior/credits.txt",
         "credits/lpc-market-stalls/CREDITS.txt",
@@ -12535,6 +13690,7 @@
               "folder": "lpc-medieval-village-decorations",
               "path": "decoration_medieval/CREDITS-decorations-medieval.txt"
             },
+            { "folder": "lpc-everyday-garden", "path": "CREDITS.txt" },
             { "folder": "lpc-market-stalls", "path": "CREDITS.txt" },
             { "folder": "lpc-revised-everyday", "path": "CREDITS.txt" },
             { "folder": "lpc-revised-upstream", "path": "Credits.txt" },
@@ -12640,6 +13796,32 @@
           "creditFiles": [
             { "folder": "lpc-desert-ruins", "path": "lpc-desert-ruins/CREDITS-desert-ruins.txt" }
           ],
+          "sourceMode": "catalog-proxy"
+        },
+        {
+          "folder": "lpc-everyday-garden",
+          "title": "Fruit trees, vegetables, chickens, a beehive and a boat",
+          "vendor": "project derivative of bluecarrot16's and Daniel Eddeland's sheets",
+          "originUrls": [
+            "https://opengameart.org/content/lpc-fruit-trees",
+            "https://opengameart.org/content/lpc-crops",
+            "https://opengameart.org/content/lpc-farm",
+            "https://opengameart.org/content/lpc-style-farm-animals",
+            "https://opengameart.org/content/lpc-farming-tilesets-magic-animations-and-ui-elements"
+          ],
+          "electedLicense": "CC-BY-SA-4.0",
+          "licenseEvidence": "CREDITS.txt (the credits of the five packs it is made from)",
+          "authors": [
+            "bluecarrot16",
+            "Daniel Eddeland (daneeklu)",
+            "Joshua Taylor",
+            "Richard Kettering (Jetrel)",
+            "cynicmusic",
+            "Wolthera van Hövell tot Westerflier (TheraHedwig)",
+            "Ivan Voirol"
+          ],
+          "creditsFile": "CREDITS.txt",
+          "creditFiles": [{ "folder": "lpc-everyday-garden", "path": "CREDITS.txt" }],
           "sourceMode": "catalog-proxy"
         },
         {
@@ -13039,7 +14221,7 @@
       "id": "pack.props-authored-lpcu-domestic",
       "kind": "asset-pack",
       "version": "compatibility-fixture-pack-v1",
-      "contentSha256": "68eb68f07f1096adc42ab90474a19bad7d39aa7ef93ff79ce4f8183d38444a33",
+      "contentSha256": "04c161831c8d2cc304482e91a348264c3f22142bbcbbf650f3945607abdb095a",
       "catalogEntryIds": [
         "lpc-beach-desert",
         "lpc-city-inside",
@@ -13048,6 +14230,7 @@
         "lpc-conifers",
         "lpc-containers",
         "lpc-desert-ruins",
+        "lpc-everyday-garden",
         "lpc-flowers-plants-fungi-wood",
         "lpc-house-interior-and-decorations",
         "lpc-market-stalls",
@@ -13078,6 +14261,7 @@
         "credits/lpc-conifers/lpc-conifers/CREDITS-conifers.txt",
         "credits/lpc-containers/container-v4_1/CREDITS-container.txt",
         "credits/lpc-desert-ruins/lpc-desert-ruins/CREDITS-desert-ruins.txt",
+        "credits/lpc-everyday-garden/CREDITS.txt",
         "credits/lpc-flowers-plants-fungi-wood/lpc-flowers-plants-fungi-wood/CREDITS-plants.txt",
         "credits/lpc-house-interior-and-decorations/LPC_house_interior/credits.txt",
         "credits/lpc-market-stalls/CREDITS.txt",
@@ -13293,6 +14477,7 @@
               "folder": "lpc-medieval-village-decorations",
               "path": "decoration_medieval/CREDITS-decorations-medieval.txt"
             },
+            { "folder": "lpc-everyday-garden", "path": "CREDITS.txt" },
             { "folder": "lpc-market-stalls", "path": "CREDITS.txt" },
             { "folder": "lpc-revised-everyday", "path": "CREDITS.txt" },
             { "folder": "lpc-revised-upstream", "path": "Credits.txt" },
@@ -13398,6 +14583,32 @@
           "creditFiles": [
             { "folder": "lpc-desert-ruins", "path": "lpc-desert-ruins/CREDITS-desert-ruins.txt" }
           ],
+          "sourceMode": "catalog-proxy"
+        },
+        {
+          "folder": "lpc-everyday-garden",
+          "title": "Fruit trees, vegetables, chickens, a beehive and a boat",
+          "vendor": "project derivative of bluecarrot16's and Daniel Eddeland's sheets",
+          "originUrls": [
+            "https://opengameart.org/content/lpc-fruit-trees",
+            "https://opengameart.org/content/lpc-crops",
+            "https://opengameart.org/content/lpc-farm",
+            "https://opengameart.org/content/lpc-style-farm-animals",
+            "https://opengameart.org/content/lpc-farming-tilesets-magic-animations-and-ui-elements"
+          ],
+          "electedLicense": "CC-BY-SA-4.0",
+          "licenseEvidence": "CREDITS.txt (the credits of the five packs it is made from)",
+          "authors": [
+            "bluecarrot16",
+            "Daniel Eddeland (daneeklu)",
+            "Joshua Taylor",
+            "Richard Kettering (Jetrel)",
+            "cynicmusic",
+            "Wolthera van Hövell tot Westerflier (TheraHedwig)",
+            "Ivan Voirol"
+          ],
+          "creditsFile": "CREDITS.txt",
+          "creditFiles": [{ "folder": "lpc-everyday-garden", "path": "CREDITS.txt" }],
           "sourceMode": "catalog-proxy"
         },
         {
@@ -13797,7 +15008,7 @@
       "id": "pack.props-authored-market-stalls",
       "kind": "asset-pack",
       "version": "compatibility-fixture-pack-v1",
-      "contentSha256": "baa8d2b8876d49792fc2a81a9d0224382072bc085b743dfbbe96692e8f94e122",
+      "contentSha256": "3d5707fd088484af31f43b82c7be172e7c3d7ffcf765c8a4aa49aacdbe4c5b63",
       "catalogEntryIds": [
         "lpc-beach-desert",
         "lpc-city-inside",
@@ -13806,6 +15017,7 @@
         "lpc-conifers",
         "lpc-containers",
         "lpc-desert-ruins",
+        "lpc-everyday-garden",
         "lpc-flowers-plants-fungi-wood",
         "lpc-house-interior-and-decorations",
         "lpc-market-stalls",
@@ -13836,6 +15048,7 @@
         "credits/lpc-conifers/lpc-conifers/CREDITS-conifers.txt",
         "credits/lpc-containers/container-v4_1/CREDITS-container.txt",
         "credits/lpc-desert-ruins/lpc-desert-ruins/CREDITS-desert-ruins.txt",
+        "credits/lpc-everyday-garden/CREDITS.txt",
         "credits/lpc-flowers-plants-fungi-wood/lpc-flowers-plants-fungi-wood/CREDITS-plants.txt",
         "credits/lpc-house-interior-and-decorations/LPC_house_interior/credits.txt",
         "credits/lpc-market-stalls/CREDITS.txt",
@@ -14051,6 +15264,7 @@
               "folder": "lpc-medieval-village-decorations",
               "path": "decoration_medieval/CREDITS-decorations-medieval.txt"
             },
+            { "folder": "lpc-everyday-garden", "path": "CREDITS.txt" },
             { "folder": "lpc-market-stalls", "path": "CREDITS.txt" },
             { "folder": "lpc-revised-everyday", "path": "CREDITS.txt" },
             { "folder": "lpc-revised-upstream", "path": "Credits.txt" },
@@ -14156,6 +15370,32 @@
           "creditFiles": [
             { "folder": "lpc-desert-ruins", "path": "lpc-desert-ruins/CREDITS-desert-ruins.txt" }
           ],
+          "sourceMode": "catalog-proxy"
+        },
+        {
+          "folder": "lpc-everyday-garden",
+          "title": "Fruit trees, vegetables, chickens, a beehive and a boat",
+          "vendor": "project derivative of bluecarrot16's and Daniel Eddeland's sheets",
+          "originUrls": [
+            "https://opengameart.org/content/lpc-fruit-trees",
+            "https://opengameart.org/content/lpc-crops",
+            "https://opengameart.org/content/lpc-farm",
+            "https://opengameart.org/content/lpc-style-farm-animals",
+            "https://opengameart.org/content/lpc-farming-tilesets-magic-animations-and-ui-elements"
+          ],
+          "electedLicense": "CC-BY-SA-4.0",
+          "licenseEvidence": "CREDITS.txt (the credits of the five packs it is made from)",
+          "authors": [
+            "bluecarrot16",
+            "Daniel Eddeland (daneeklu)",
+            "Joshua Taylor",
+            "Richard Kettering (Jetrel)",
+            "cynicmusic",
+            "Wolthera van Hövell tot Westerflier (TheraHedwig)",
+            "Ivan Voirol"
+          ],
+          "creditsFile": "CREDITS.txt",
+          "creditFiles": [{ "folder": "lpc-everyday-garden", "path": "CREDITS.txt" }],
           "sourceMode": "catalog-proxy"
         },
         {
@@ -14555,7 +15795,7 @@
       "id": "pack.props-authored-revised-seats-lights",
       "kind": "asset-pack",
       "version": "compatibility-fixture-pack-v1",
-      "contentSha256": "f15cda64ea17b5f5544f91c41ba6f05e6e49d9f0414f72eb37343b9d5ff1195b",
+      "contentSha256": "0e6f3e19294f3695e8b1a6bbd8b769aa8e0118ad2c95cabf7101934b29188f6a",
       "catalogEntryIds": [
         "lpc-beach-desert",
         "lpc-city-inside",
@@ -14564,6 +15804,7 @@
         "lpc-conifers",
         "lpc-containers",
         "lpc-desert-ruins",
+        "lpc-everyday-garden",
         "lpc-flowers-plants-fungi-wood",
         "lpc-house-interior-and-decorations",
         "lpc-market-stalls",
@@ -14594,6 +15835,7 @@
         "credits/lpc-conifers/lpc-conifers/CREDITS-conifers.txt",
         "credits/lpc-containers/container-v4_1/CREDITS-container.txt",
         "credits/lpc-desert-ruins/lpc-desert-ruins/CREDITS-desert-ruins.txt",
+        "credits/lpc-everyday-garden/CREDITS.txt",
         "credits/lpc-flowers-plants-fungi-wood/lpc-flowers-plants-fungi-wood/CREDITS-plants.txt",
         "credits/lpc-house-interior-and-decorations/LPC_house_interior/credits.txt",
         "credits/lpc-market-stalls/CREDITS.txt",
@@ -14809,6 +16051,7 @@
               "folder": "lpc-medieval-village-decorations",
               "path": "decoration_medieval/CREDITS-decorations-medieval.txt"
             },
+            { "folder": "lpc-everyday-garden", "path": "CREDITS.txt" },
             { "folder": "lpc-market-stalls", "path": "CREDITS.txt" },
             { "folder": "lpc-revised-everyday", "path": "CREDITS.txt" },
             { "folder": "lpc-revised-upstream", "path": "Credits.txt" },
@@ -14914,6 +16157,32 @@
           "creditFiles": [
             { "folder": "lpc-desert-ruins", "path": "lpc-desert-ruins/CREDITS-desert-ruins.txt" }
           ],
+          "sourceMode": "catalog-proxy"
+        },
+        {
+          "folder": "lpc-everyday-garden",
+          "title": "Fruit trees, vegetables, chickens, a beehive and a boat",
+          "vendor": "project derivative of bluecarrot16's and Daniel Eddeland's sheets",
+          "originUrls": [
+            "https://opengameart.org/content/lpc-fruit-trees",
+            "https://opengameart.org/content/lpc-crops",
+            "https://opengameart.org/content/lpc-farm",
+            "https://opengameart.org/content/lpc-style-farm-animals",
+            "https://opengameart.org/content/lpc-farming-tilesets-magic-animations-and-ui-elements"
+          ],
+          "electedLicense": "CC-BY-SA-4.0",
+          "licenseEvidence": "CREDITS.txt (the credits of the five packs it is made from)",
+          "authors": [
+            "bluecarrot16",
+            "Daniel Eddeland (daneeklu)",
+            "Joshua Taylor",
+            "Richard Kettering (Jetrel)",
+            "cynicmusic",
+            "Wolthera van Hövell tot Westerflier (TheraHedwig)",
+            "Ivan Voirol"
+          ],
+          "creditsFile": "CREDITS.txt",
+          "creditFiles": [{ "folder": "lpc-everyday-garden", "path": "CREDITS.txt" }],
           "sourceMode": "catalog-proxy"
         },
         {
@@ -15313,7 +16582,7 @@
       "id": "pack.props-authored-revised-work-yards",
       "kind": "asset-pack",
       "version": "compatibility-fixture-pack-v1",
-      "contentSha256": "02ec35b7f825538d742c409738d281226e57346694a3854157a82f5d2916c1a8",
+      "contentSha256": "7bcf25a511ecc944331d5c272934b72d6690885b0c47e1ac2c5461ec78ede573",
       "catalogEntryIds": [
         "lpc-beach-desert",
         "lpc-city-inside",
@@ -15322,6 +16591,7 @@
         "lpc-conifers",
         "lpc-containers",
         "lpc-desert-ruins",
+        "lpc-everyday-garden",
         "lpc-flowers-plants-fungi-wood",
         "lpc-house-interior-and-decorations",
         "lpc-market-stalls",
@@ -15352,6 +16622,7 @@
         "credits/lpc-conifers/lpc-conifers/CREDITS-conifers.txt",
         "credits/lpc-containers/container-v4_1/CREDITS-container.txt",
         "credits/lpc-desert-ruins/lpc-desert-ruins/CREDITS-desert-ruins.txt",
+        "credits/lpc-everyday-garden/CREDITS.txt",
         "credits/lpc-flowers-plants-fungi-wood/lpc-flowers-plants-fungi-wood/CREDITS-plants.txt",
         "credits/lpc-house-interior-and-decorations/LPC_house_interior/credits.txt",
         "credits/lpc-market-stalls/CREDITS.txt",
@@ -15567,6 +16838,7 @@
               "folder": "lpc-medieval-village-decorations",
               "path": "decoration_medieval/CREDITS-decorations-medieval.txt"
             },
+            { "folder": "lpc-everyday-garden", "path": "CREDITS.txt" },
             { "folder": "lpc-market-stalls", "path": "CREDITS.txt" },
             { "folder": "lpc-revised-everyday", "path": "CREDITS.txt" },
             { "folder": "lpc-revised-upstream", "path": "Credits.txt" },
@@ -15672,6 +16944,32 @@
           "creditFiles": [
             { "folder": "lpc-desert-ruins", "path": "lpc-desert-ruins/CREDITS-desert-ruins.txt" }
           ],
+          "sourceMode": "catalog-proxy"
+        },
+        {
+          "folder": "lpc-everyday-garden",
+          "title": "Fruit trees, vegetables, chickens, a beehive and a boat",
+          "vendor": "project derivative of bluecarrot16's and Daniel Eddeland's sheets",
+          "originUrls": [
+            "https://opengameart.org/content/lpc-fruit-trees",
+            "https://opengameart.org/content/lpc-crops",
+            "https://opengameart.org/content/lpc-farm",
+            "https://opengameart.org/content/lpc-style-farm-animals",
+            "https://opengameart.org/content/lpc-farming-tilesets-magic-animations-and-ui-elements"
+          ],
+          "electedLicense": "CC-BY-SA-4.0",
+          "licenseEvidence": "CREDITS.txt (the credits of the five packs it is made from)",
+          "authors": [
+            "bluecarrot16",
+            "Daniel Eddeland (daneeklu)",
+            "Joshua Taylor",
+            "Richard Kettering (Jetrel)",
+            "cynicmusic",
+            "Wolthera van Hövell tot Westerflier (TheraHedwig)",
+            "Ivan Voirol"
+          ],
+          "creditsFile": "CREDITS.txt",
+          "creditFiles": [{ "folder": "lpc-everyday-garden", "path": "CREDITS.txt" }],
           "sourceMode": "catalog-proxy"
         },
         {
@@ -16071,7 +17369,7 @@
       "id": "pack.props-authored-victorian-accessories",
       "kind": "asset-pack",
       "version": "compatibility-fixture-pack-v1",
-      "contentSha256": "332111cce68bcda85ebb989873e5701a599b5ba694e3f816e20b33adf7d56c85",
+      "contentSha256": "dd36f6ee207b7177d6657a639215868094ccaa632e276dd0f5a04c5e06f32a65",
       "catalogEntryIds": [
         "lpc-beach-desert",
         "lpc-city-inside",
@@ -16080,6 +17378,7 @@
         "lpc-conifers",
         "lpc-containers",
         "lpc-desert-ruins",
+        "lpc-everyday-garden",
         "lpc-flowers-plants-fungi-wood",
         "lpc-house-interior-and-decorations",
         "lpc-market-stalls",
@@ -16110,6 +17409,7 @@
         "credits/lpc-conifers/lpc-conifers/CREDITS-conifers.txt",
         "credits/lpc-containers/container-v4_1/CREDITS-container.txt",
         "credits/lpc-desert-ruins/lpc-desert-ruins/CREDITS-desert-ruins.txt",
+        "credits/lpc-everyday-garden/CREDITS.txt",
         "credits/lpc-flowers-plants-fungi-wood/lpc-flowers-plants-fungi-wood/CREDITS-plants.txt",
         "credits/lpc-house-interior-and-decorations/LPC_house_interior/credits.txt",
         "credits/lpc-market-stalls/CREDITS.txt",
@@ -16325,6 +17625,7 @@
               "folder": "lpc-medieval-village-decorations",
               "path": "decoration_medieval/CREDITS-decorations-medieval.txt"
             },
+            { "folder": "lpc-everyday-garden", "path": "CREDITS.txt" },
             { "folder": "lpc-market-stalls", "path": "CREDITS.txt" },
             { "folder": "lpc-revised-everyday", "path": "CREDITS.txt" },
             { "folder": "lpc-revised-upstream", "path": "Credits.txt" },
@@ -16430,6 +17731,32 @@
           "creditFiles": [
             { "folder": "lpc-desert-ruins", "path": "lpc-desert-ruins/CREDITS-desert-ruins.txt" }
           ],
+          "sourceMode": "catalog-proxy"
+        },
+        {
+          "folder": "lpc-everyday-garden",
+          "title": "Fruit trees, vegetables, chickens, a beehive and a boat",
+          "vendor": "project derivative of bluecarrot16's and Daniel Eddeland's sheets",
+          "originUrls": [
+            "https://opengameart.org/content/lpc-fruit-trees",
+            "https://opengameart.org/content/lpc-crops",
+            "https://opengameart.org/content/lpc-farm",
+            "https://opengameart.org/content/lpc-style-farm-animals",
+            "https://opengameart.org/content/lpc-farming-tilesets-magic-animations-and-ui-elements"
+          ],
+          "electedLicense": "CC-BY-SA-4.0",
+          "licenseEvidence": "CREDITS.txt (the credits of the five packs it is made from)",
+          "authors": [
+            "bluecarrot16",
+            "Daniel Eddeland (daneeklu)",
+            "Joshua Taylor",
+            "Richard Kettering (Jetrel)",
+            "cynicmusic",
+            "Wolthera van Hövell tot Westerflier (TheraHedwig)",
+            "Ivan Voirol"
+          ],
+          "creditsFile": "CREDITS.txt",
+          "creditFiles": [{ "folder": "lpc-everyday-garden", "path": "CREDITS.txt" }],
           "sourceMode": "catalog-proxy"
         },
         {
@@ -16829,7 +18156,7 @@
       "id": "pack.props-authored-victorian-mansion",
       "kind": "asset-pack",
       "version": "compatibility-fixture-pack-v1",
-      "contentSha256": "58d7e96db037c8a893ddd0d57ef58b8adb42820be73a2534822dfe789d07be63",
+      "contentSha256": "2ea86932bfc32f3604352f6151550966cc579b4ab582292837c7649c323df88f",
       "catalogEntryIds": [
         "lpc-beach-desert",
         "lpc-city-inside",
@@ -16838,6 +18165,7 @@
         "lpc-conifers",
         "lpc-containers",
         "lpc-desert-ruins",
+        "lpc-everyday-garden",
         "lpc-flowers-plants-fungi-wood",
         "lpc-house-interior-and-decorations",
         "lpc-market-stalls",
@@ -16868,6 +18196,7 @@
         "credits/lpc-conifers/lpc-conifers/CREDITS-conifers.txt",
         "credits/lpc-containers/container-v4_1/CREDITS-container.txt",
         "credits/lpc-desert-ruins/lpc-desert-ruins/CREDITS-desert-ruins.txt",
+        "credits/lpc-everyday-garden/CREDITS.txt",
         "credits/lpc-flowers-plants-fungi-wood/lpc-flowers-plants-fungi-wood/CREDITS-plants.txt",
         "credits/lpc-house-interior-and-decorations/LPC_house_interior/credits.txt",
         "credits/lpc-market-stalls/CREDITS.txt",
@@ -17083,6 +18412,7 @@
               "folder": "lpc-medieval-village-decorations",
               "path": "decoration_medieval/CREDITS-decorations-medieval.txt"
             },
+            { "folder": "lpc-everyday-garden", "path": "CREDITS.txt" },
             { "folder": "lpc-market-stalls", "path": "CREDITS.txt" },
             { "folder": "lpc-revised-everyday", "path": "CREDITS.txt" },
             { "folder": "lpc-revised-upstream", "path": "Credits.txt" },
@@ -17188,6 +18518,32 @@
           "creditFiles": [
             { "folder": "lpc-desert-ruins", "path": "lpc-desert-ruins/CREDITS-desert-ruins.txt" }
           ],
+          "sourceMode": "catalog-proxy"
+        },
+        {
+          "folder": "lpc-everyday-garden",
+          "title": "Fruit trees, vegetables, chickens, a beehive and a boat",
+          "vendor": "project derivative of bluecarrot16's and Daniel Eddeland's sheets",
+          "originUrls": [
+            "https://opengameart.org/content/lpc-fruit-trees",
+            "https://opengameart.org/content/lpc-crops",
+            "https://opengameart.org/content/lpc-farm",
+            "https://opengameart.org/content/lpc-style-farm-animals",
+            "https://opengameart.org/content/lpc-farming-tilesets-magic-animations-and-ui-elements"
+          ],
+          "electedLicense": "CC-BY-SA-4.0",
+          "licenseEvidence": "CREDITS.txt (the credits of the five packs it is made from)",
+          "authors": [
+            "bluecarrot16",
+            "Daniel Eddeland (daneeklu)",
+            "Joshua Taylor",
+            "Richard Kettering (Jetrel)",
+            "cynicmusic",
+            "Wolthera van Hövell tot Westerflier (TheraHedwig)",
+            "Ivan Voirol"
+          ],
+          "creditsFile": "CREDITS.txt",
+          "creditFiles": [{ "folder": "lpc-everyday-garden", "path": "CREDITS.txt" }],
           "sourceMode": "catalog-proxy"
         },
         {
@@ -17587,7 +18943,7 @@
       "id": "pack.props-authored-victorian-tenement",
       "kind": "asset-pack",
       "version": "compatibility-fixture-pack-v1",
-      "contentSha256": "1596cb8bb383ba38db66cdf453d2307c2f7d1f287c915ba9148ac06c299555c2",
+      "contentSha256": "66acfb02a823679654385c89554c2d7d858fd2fc3d802784fd565c285b77721d",
       "catalogEntryIds": [
         "lpc-beach-desert",
         "lpc-city-inside",
@@ -17596,6 +18952,7 @@
         "lpc-conifers",
         "lpc-containers",
         "lpc-desert-ruins",
+        "lpc-everyday-garden",
         "lpc-flowers-plants-fungi-wood",
         "lpc-house-interior-and-decorations",
         "lpc-market-stalls",
@@ -17626,6 +18983,7 @@
         "credits/lpc-conifers/lpc-conifers/CREDITS-conifers.txt",
         "credits/lpc-containers/container-v4_1/CREDITS-container.txt",
         "credits/lpc-desert-ruins/lpc-desert-ruins/CREDITS-desert-ruins.txt",
+        "credits/lpc-everyday-garden/CREDITS.txt",
         "credits/lpc-flowers-plants-fungi-wood/lpc-flowers-plants-fungi-wood/CREDITS-plants.txt",
         "credits/lpc-house-interior-and-decorations/LPC_house_interior/credits.txt",
         "credits/lpc-market-stalls/CREDITS.txt",
@@ -17841,6 +19199,7 @@
               "folder": "lpc-medieval-village-decorations",
               "path": "decoration_medieval/CREDITS-decorations-medieval.txt"
             },
+            { "folder": "lpc-everyday-garden", "path": "CREDITS.txt" },
             { "folder": "lpc-market-stalls", "path": "CREDITS.txt" },
             { "folder": "lpc-revised-everyday", "path": "CREDITS.txt" },
             { "folder": "lpc-revised-upstream", "path": "Credits.txt" },
@@ -17946,6 +19305,32 @@
           "creditFiles": [
             { "folder": "lpc-desert-ruins", "path": "lpc-desert-ruins/CREDITS-desert-ruins.txt" }
           ],
+          "sourceMode": "catalog-proxy"
+        },
+        {
+          "folder": "lpc-everyday-garden",
+          "title": "Fruit trees, vegetables, chickens, a beehive and a boat",
+          "vendor": "project derivative of bluecarrot16's and Daniel Eddeland's sheets",
+          "originUrls": [
+            "https://opengameart.org/content/lpc-fruit-trees",
+            "https://opengameart.org/content/lpc-crops",
+            "https://opengameart.org/content/lpc-farm",
+            "https://opengameart.org/content/lpc-style-farm-animals",
+            "https://opengameart.org/content/lpc-farming-tilesets-magic-animations-and-ui-elements"
+          ],
+          "electedLicense": "CC-BY-SA-4.0",
+          "licenseEvidence": "CREDITS.txt (the credits of the five packs it is made from)",
+          "authors": [
+            "bluecarrot16",
+            "Daniel Eddeland (daneeklu)",
+            "Joshua Taylor",
+            "Richard Kettering (Jetrel)",
+            "cynicmusic",
+            "Wolthera van Hövell tot Westerflier (TheraHedwig)",
+            "Ivan Voirol"
+          ],
+          "creditsFile": "CREDITS.txt",
+          "creditFiles": [{ "folder": "lpc-everyday-garden", "path": "CREDITS.txt" }],
           "sourceMode": "catalog-proxy"
         },
         {
@@ -18345,7 +19730,7 @@
       "id": "pack.props-beach-desert",
       "kind": "asset-pack",
       "version": "compatibility-fixture-pack-v1",
-      "contentSha256": "1dbbf75861f253c15fea6a5b0088ade5f29d07baf4541efb05ed802150200582",
+      "contentSha256": "28ba2644cd66fdec7fa1007df58a5bab94cc48ce092d171067d6caaec620fbe6",
       "catalogEntryIds": [
         "lpc-beach-desert",
         "lpc-city-inside",
@@ -18354,6 +19739,7 @@
         "lpc-conifers",
         "lpc-containers",
         "lpc-desert-ruins",
+        "lpc-everyday-garden",
         "lpc-flowers-plants-fungi-wood",
         "lpc-house-interior-and-decorations",
         "lpc-market-stalls",
@@ -18384,6 +19770,7 @@
         "credits/lpc-conifers/lpc-conifers/CREDITS-conifers.txt",
         "credits/lpc-containers/container-v4_1/CREDITS-container.txt",
         "credits/lpc-desert-ruins/lpc-desert-ruins/CREDITS-desert-ruins.txt",
+        "credits/lpc-everyday-garden/CREDITS.txt",
         "credits/lpc-flowers-plants-fungi-wood/lpc-flowers-plants-fungi-wood/CREDITS-plants.txt",
         "credits/lpc-house-interior-and-decorations/LPC_house_interior/credits.txt",
         "credits/lpc-market-stalls/CREDITS.txt",
@@ -18599,6 +19986,7 @@
               "folder": "lpc-medieval-village-decorations",
               "path": "decoration_medieval/CREDITS-decorations-medieval.txt"
             },
+            { "folder": "lpc-everyday-garden", "path": "CREDITS.txt" },
             { "folder": "lpc-market-stalls", "path": "CREDITS.txt" },
             { "folder": "lpc-revised-everyday", "path": "CREDITS.txt" },
             { "folder": "lpc-revised-upstream", "path": "Credits.txt" },
@@ -18704,6 +20092,32 @@
           "creditFiles": [
             { "folder": "lpc-desert-ruins", "path": "lpc-desert-ruins/CREDITS-desert-ruins.txt" }
           ],
+          "sourceMode": "catalog-proxy"
+        },
+        {
+          "folder": "lpc-everyday-garden",
+          "title": "Fruit trees, vegetables, chickens, a beehive and a boat",
+          "vendor": "project derivative of bluecarrot16's and Daniel Eddeland's sheets",
+          "originUrls": [
+            "https://opengameart.org/content/lpc-fruit-trees",
+            "https://opengameart.org/content/lpc-crops",
+            "https://opengameart.org/content/lpc-farm",
+            "https://opengameart.org/content/lpc-style-farm-animals",
+            "https://opengameart.org/content/lpc-farming-tilesets-magic-animations-and-ui-elements"
+          ],
+          "electedLicense": "CC-BY-SA-4.0",
+          "licenseEvidence": "CREDITS.txt (the credits of the five packs it is made from)",
+          "authors": [
+            "bluecarrot16",
+            "Daniel Eddeland (daneeklu)",
+            "Joshua Taylor",
+            "Richard Kettering (Jetrel)",
+            "cynicmusic",
+            "Wolthera van Hövell tot Westerflier (TheraHedwig)",
+            "Ivan Voirol"
+          ],
+          "creditsFile": "CREDITS.txt",
+          "creditFiles": [{ "folder": "lpc-everyday-garden", "path": "CREDITS.txt" }],
           "sourceMode": "catalog-proxy"
         },
         {
@@ -19103,7 +20517,7 @@
       "id": "pack.props-cabin-doors",
       "kind": "asset-pack",
       "version": "compatibility-fixture-pack-v1",
-      "contentSha256": "5048ff90465fee930a4007325b93304c562212cca676e1dfa2796559de278780",
+      "contentSha256": "b068230205083c4b2a4ee9937570ff6ba93bec5b42f96b3b0649304701b3ed8d",
       "catalogEntryIds": [
         "lpc-beach-desert",
         "lpc-city-inside",
@@ -19112,6 +20526,7 @@
         "lpc-conifers",
         "lpc-containers",
         "lpc-desert-ruins",
+        "lpc-everyday-garden",
         "lpc-flowers-plants-fungi-wood",
         "lpc-house-interior-and-decorations",
         "lpc-market-stalls",
@@ -19142,6 +20557,7 @@
         "credits/lpc-conifers/lpc-conifers/CREDITS-conifers.txt",
         "credits/lpc-containers/container-v4_1/CREDITS-container.txt",
         "credits/lpc-desert-ruins/lpc-desert-ruins/CREDITS-desert-ruins.txt",
+        "credits/lpc-everyday-garden/CREDITS.txt",
         "credits/lpc-flowers-plants-fungi-wood/lpc-flowers-plants-fungi-wood/CREDITS-plants.txt",
         "credits/lpc-house-interior-and-decorations/LPC_house_interior/credits.txt",
         "credits/lpc-market-stalls/CREDITS.txt",
@@ -19357,6 +20773,7 @@
               "folder": "lpc-medieval-village-decorations",
               "path": "decoration_medieval/CREDITS-decorations-medieval.txt"
             },
+            { "folder": "lpc-everyday-garden", "path": "CREDITS.txt" },
             { "folder": "lpc-market-stalls", "path": "CREDITS.txt" },
             { "folder": "lpc-revised-everyday", "path": "CREDITS.txt" },
             { "folder": "lpc-revised-upstream", "path": "Credits.txt" },
@@ -19462,6 +20879,32 @@
           "creditFiles": [
             { "folder": "lpc-desert-ruins", "path": "lpc-desert-ruins/CREDITS-desert-ruins.txt" }
           ],
+          "sourceMode": "catalog-proxy"
+        },
+        {
+          "folder": "lpc-everyday-garden",
+          "title": "Fruit trees, vegetables, chickens, a beehive and a boat",
+          "vendor": "project derivative of bluecarrot16's and Daniel Eddeland's sheets",
+          "originUrls": [
+            "https://opengameart.org/content/lpc-fruit-trees",
+            "https://opengameart.org/content/lpc-crops",
+            "https://opengameart.org/content/lpc-farm",
+            "https://opengameart.org/content/lpc-style-farm-animals",
+            "https://opengameart.org/content/lpc-farming-tilesets-magic-animations-and-ui-elements"
+          ],
+          "electedLicense": "CC-BY-SA-4.0",
+          "licenseEvidence": "CREDITS.txt (the credits of the five packs it is made from)",
+          "authors": [
+            "bluecarrot16",
+            "Daniel Eddeland (daneeklu)",
+            "Joshua Taylor",
+            "Richard Kettering (Jetrel)",
+            "cynicmusic",
+            "Wolthera van Hövell tot Westerflier (TheraHedwig)",
+            "Ivan Voirol"
+          ],
+          "creditsFile": "CREDITS.txt",
+          "creditFiles": [{ "folder": "lpc-everyday-garden", "path": "CREDITS.txt" }],
           "sourceMode": "catalog-proxy"
         },
         {
@@ -19923,7 +21366,7 @@
       "id": "pack.props-cabin-windows",
       "kind": "asset-pack",
       "version": "compatibility-fixture-pack-v1",
-      "contentSha256": "46f8a2b284b26d94a59c6cf3b857723e03f179dee08eb6584eea49fbe895be60",
+      "contentSha256": "7889beb673907d5387760c5c9c06ca8c813949e82c909fd47d4592e843aca2c1",
       "catalogEntryIds": [
         "lpc-beach-desert",
         "lpc-city-inside",
@@ -19932,6 +21375,7 @@
         "lpc-conifers",
         "lpc-containers",
         "lpc-desert-ruins",
+        "lpc-everyday-garden",
         "lpc-flowers-plants-fungi-wood",
         "lpc-house-interior-and-decorations",
         "lpc-market-stalls",
@@ -19962,6 +21406,7 @@
         "credits/lpc-conifers/lpc-conifers/CREDITS-conifers.txt",
         "credits/lpc-containers/container-v4_1/CREDITS-container.txt",
         "credits/lpc-desert-ruins/lpc-desert-ruins/CREDITS-desert-ruins.txt",
+        "credits/lpc-everyday-garden/CREDITS.txt",
         "credits/lpc-flowers-plants-fungi-wood/lpc-flowers-plants-fungi-wood/CREDITS-plants.txt",
         "credits/lpc-house-interior-and-decorations/LPC_house_interior/credits.txt",
         "credits/lpc-market-stalls/CREDITS.txt",
@@ -20177,6 +21622,7 @@
               "folder": "lpc-medieval-village-decorations",
               "path": "decoration_medieval/CREDITS-decorations-medieval.txt"
             },
+            { "folder": "lpc-everyday-garden", "path": "CREDITS.txt" },
             { "folder": "lpc-market-stalls", "path": "CREDITS.txt" },
             { "folder": "lpc-revised-everyday", "path": "CREDITS.txt" },
             { "folder": "lpc-revised-upstream", "path": "Credits.txt" },
@@ -20282,6 +21728,32 @@
           "creditFiles": [
             { "folder": "lpc-desert-ruins", "path": "lpc-desert-ruins/CREDITS-desert-ruins.txt" }
           ],
+          "sourceMode": "catalog-proxy"
+        },
+        {
+          "folder": "lpc-everyday-garden",
+          "title": "Fruit trees, vegetables, chickens, a beehive and a boat",
+          "vendor": "project derivative of bluecarrot16's and Daniel Eddeland's sheets",
+          "originUrls": [
+            "https://opengameart.org/content/lpc-fruit-trees",
+            "https://opengameart.org/content/lpc-crops",
+            "https://opengameart.org/content/lpc-farm",
+            "https://opengameart.org/content/lpc-style-farm-animals",
+            "https://opengameart.org/content/lpc-farming-tilesets-magic-animations-and-ui-elements"
+          ],
+          "electedLicense": "CC-BY-SA-4.0",
+          "licenseEvidence": "CREDITS.txt (the credits of the five packs it is made from)",
+          "authors": [
+            "bluecarrot16",
+            "Daniel Eddeland (daneeklu)",
+            "Joshua Taylor",
+            "Richard Kettering (Jetrel)",
+            "cynicmusic",
+            "Wolthera van Hövell tot Westerflier (TheraHedwig)",
+            "Ivan Voirol"
+          ],
+          "creditsFile": "CREDITS.txt",
+          "creditFiles": [{ "folder": "lpc-everyday-garden", "path": "CREDITS.txt" }],
           "sourceMode": "catalog-proxy"
         },
         {
@@ -20738,7 +22210,7 @@
       "id": "pack.props-containers",
       "kind": "asset-pack",
       "version": "compatibility-fixture-pack-v1",
-      "contentSha256": "17ee8960ffa15f3eba75974e2726081011214f548be5a1d36e1099523eec49e3",
+      "contentSha256": "e45e2f4562752ee60daad7c2970c9f089ad2a4ff1ced1f6fcea4fa8c3f0df6bf",
       "catalogEntryIds": [
         "lpc-beach-desert",
         "lpc-city-inside",
@@ -20747,6 +22219,7 @@
         "lpc-conifers",
         "lpc-containers",
         "lpc-desert-ruins",
+        "lpc-everyday-garden",
         "lpc-flowers-plants-fungi-wood",
         "lpc-house-interior-and-decorations",
         "lpc-market-stalls",
@@ -20777,6 +22250,7 @@
         "credits/lpc-conifers/lpc-conifers/CREDITS-conifers.txt",
         "credits/lpc-containers/container-v4_1/CREDITS-container.txt",
         "credits/lpc-desert-ruins/lpc-desert-ruins/CREDITS-desert-ruins.txt",
+        "credits/lpc-everyday-garden/CREDITS.txt",
         "credits/lpc-flowers-plants-fungi-wood/lpc-flowers-plants-fungi-wood/CREDITS-plants.txt",
         "credits/lpc-house-interior-and-decorations/LPC_house_interior/credits.txt",
         "credits/lpc-market-stalls/CREDITS.txt",
@@ -20992,6 +22466,7 @@
               "folder": "lpc-medieval-village-decorations",
               "path": "decoration_medieval/CREDITS-decorations-medieval.txt"
             },
+            { "folder": "lpc-everyday-garden", "path": "CREDITS.txt" },
             { "folder": "lpc-market-stalls", "path": "CREDITS.txt" },
             { "folder": "lpc-revised-everyday", "path": "CREDITS.txt" },
             { "folder": "lpc-revised-upstream", "path": "Credits.txt" },
@@ -21097,6 +22572,32 @@
           "creditFiles": [
             { "folder": "lpc-desert-ruins", "path": "lpc-desert-ruins/CREDITS-desert-ruins.txt" }
           ],
+          "sourceMode": "catalog-proxy"
+        },
+        {
+          "folder": "lpc-everyday-garden",
+          "title": "Fruit trees, vegetables, chickens, a beehive and a boat",
+          "vendor": "project derivative of bluecarrot16's and Daniel Eddeland's sheets",
+          "originUrls": [
+            "https://opengameart.org/content/lpc-fruit-trees",
+            "https://opengameart.org/content/lpc-crops",
+            "https://opengameart.org/content/lpc-farm",
+            "https://opengameart.org/content/lpc-style-farm-animals",
+            "https://opengameart.org/content/lpc-farming-tilesets-magic-animations-and-ui-elements"
+          ],
+          "electedLicense": "CC-BY-SA-4.0",
+          "licenseEvidence": "CREDITS.txt (the credits of the five packs it is made from)",
+          "authors": [
+            "bluecarrot16",
+            "Daniel Eddeland (daneeklu)",
+            "Joshua Taylor",
+            "Richard Kettering (Jetrel)",
+            "cynicmusic",
+            "Wolthera van Hövell tot Westerflier (TheraHedwig)",
+            "Ivan Voirol"
+          ],
+          "creditsFile": "CREDITS.txt",
+          "creditFiles": [{ "folder": "lpc-everyday-garden", "path": "CREDITS.txt" }],
           "sourceMode": "catalog-proxy"
         },
         {
@@ -21496,7 +22997,7 @@
       "id": "pack.props-doors",
       "kind": "asset-pack",
       "version": "compatibility-fixture-pack-v1",
-      "contentSha256": "b11a54deaf5bc2235e9fcdddbc193e9ac528a94b6582eb55a5fbc09600a9b76c",
+      "contentSha256": "cf259467b8d68f49ba712e09d76b177b41090fb22cc9d1592d66587a091bfa25",
       "catalogEntryIds": [
         "lpc-beach-desert",
         "lpc-city-inside",
@@ -21505,6 +23006,7 @@
         "lpc-conifers",
         "lpc-containers",
         "lpc-desert-ruins",
+        "lpc-everyday-garden",
         "lpc-flowers-plants-fungi-wood",
         "lpc-house-interior-and-decorations",
         "lpc-market-stalls",
@@ -21535,6 +23037,7 @@
         "credits/lpc-conifers/lpc-conifers/CREDITS-conifers.txt",
         "credits/lpc-containers/container-v4_1/CREDITS-container.txt",
         "credits/lpc-desert-ruins/lpc-desert-ruins/CREDITS-desert-ruins.txt",
+        "credits/lpc-everyday-garden/CREDITS.txt",
         "credits/lpc-flowers-plants-fungi-wood/lpc-flowers-plants-fungi-wood/CREDITS-plants.txt",
         "credits/lpc-house-interior-and-decorations/LPC_house_interior/credits.txt",
         "credits/lpc-market-stalls/CREDITS.txt",
@@ -21750,6 +23253,7 @@
               "folder": "lpc-medieval-village-decorations",
               "path": "decoration_medieval/CREDITS-decorations-medieval.txt"
             },
+            { "folder": "lpc-everyday-garden", "path": "CREDITS.txt" },
             { "folder": "lpc-market-stalls", "path": "CREDITS.txt" },
             { "folder": "lpc-revised-everyday", "path": "CREDITS.txt" },
             { "folder": "lpc-revised-upstream", "path": "Credits.txt" },
@@ -21855,6 +23359,32 @@
           "creditFiles": [
             { "folder": "lpc-desert-ruins", "path": "lpc-desert-ruins/CREDITS-desert-ruins.txt" }
           ],
+          "sourceMode": "catalog-proxy"
+        },
+        {
+          "folder": "lpc-everyday-garden",
+          "title": "Fruit trees, vegetables, chickens, a beehive and a boat",
+          "vendor": "project derivative of bluecarrot16's and Daniel Eddeland's sheets",
+          "originUrls": [
+            "https://opengameart.org/content/lpc-fruit-trees",
+            "https://opengameart.org/content/lpc-crops",
+            "https://opengameart.org/content/lpc-farm",
+            "https://opengameart.org/content/lpc-style-farm-animals",
+            "https://opengameart.org/content/lpc-farming-tilesets-magic-animations-and-ui-elements"
+          ],
+          "electedLicense": "CC-BY-SA-4.0",
+          "licenseEvidence": "CREDITS.txt (the credits of the five packs it is made from)",
+          "authors": [
+            "bluecarrot16",
+            "Daniel Eddeland (daneeklu)",
+            "Joshua Taylor",
+            "Richard Kettering (Jetrel)",
+            "cynicmusic",
+            "Wolthera van Hövell tot Westerflier (TheraHedwig)",
+            "Ivan Voirol"
+          ],
+          "creditsFile": "CREDITS.txt",
+          "creditFiles": [{ "folder": "lpc-everyday-garden", "path": "CREDITS.txt" }],
           "sourceMode": "catalog-proxy"
         },
         {
@@ -22254,7 +23784,7 @@
       "id": "pack.props-reviewed-city-inside",
       "kind": "asset-pack",
       "version": "compatibility-fixture-pack-v1",
-      "contentSha256": "14645e6fb0517e484e6773528178ea8382ee6e62b59da608301891b8aa1ffa5f",
+      "contentSha256": "f25a045530f1e243495161d3cdc88477ddd2b0e654cfadc38dc00bf8ad0f03d8",
       "catalogEntryIds": [
         "lpc-beach-desert",
         "lpc-city-inside",
@@ -22263,6 +23793,7 @@
         "lpc-conifers",
         "lpc-containers",
         "lpc-desert-ruins",
+        "lpc-everyday-garden",
         "lpc-flowers-plants-fungi-wood",
         "lpc-house-interior-and-decorations",
         "lpc-market-stalls",
@@ -22293,6 +23824,7 @@
         "credits/lpc-conifers/lpc-conifers/CREDITS-conifers.txt",
         "credits/lpc-containers/container-v4_1/CREDITS-container.txt",
         "credits/lpc-desert-ruins/lpc-desert-ruins/CREDITS-desert-ruins.txt",
+        "credits/lpc-everyday-garden/CREDITS.txt",
         "credits/lpc-flowers-plants-fungi-wood/lpc-flowers-plants-fungi-wood/CREDITS-plants.txt",
         "credits/lpc-house-interior-and-decorations/LPC_house_interior/credits.txt",
         "credits/lpc-market-stalls/CREDITS.txt",
@@ -22508,6 +24040,7 @@
               "folder": "lpc-medieval-village-decorations",
               "path": "decoration_medieval/CREDITS-decorations-medieval.txt"
             },
+            { "folder": "lpc-everyday-garden", "path": "CREDITS.txt" },
             { "folder": "lpc-market-stalls", "path": "CREDITS.txt" },
             { "folder": "lpc-revised-everyday", "path": "CREDITS.txt" },
             { "folder": "lpc-revised-upstream", "path": "Credits.txt" },
@@ -22613,6 +24146,32 @@
           "creditFiles": [
             { "folder": "lpc-desert-ruins", "path": "lpc-desert-ruins/CREDITS-desert-ruins.txt" }
           ],
+          "sourceMode": "catalog-proxy"
+        },
+        {
+          "folder": "lpc-everyday-garden",
+          "title": "Fruit trees, vegetables, chickens, a beehive and a boat",
+          "vendor": "project derivative of bluecarrot16's and Daniel Eddeland's sheets",
+          "originUrls": [
+            "https://opengameart.org/content/lpc-fruit-trees",
+            "https://opengameart.org/content/lpc-crops",
+            "https://opengameart.org/content/lpc-farm",
+            "https://opengameart.org/content/lpc-style-farm-animals",
+            "https://opengameart.org/content/lpc-farming-tilesets-magic-animations-and-ui-elements"
+          ],
+          "electedLicense": "CC-BY-SA-4.0",
+          "licenseEvidence": "CREDITS.txt (the credits of the five packs it is made from)",
+          "authors": [
+            "bluecarrot16",
+            "Daniel Eddeland (daneeklu)",
+            "Joshua Taylor",
+            "Richard Kettering (Jetrel)",
+            "cynicmusic",
+            "Wolthera van Hövell tot Westerflier (TheraHedwig)",
+            "Ivan Voirol"
+          ],
+          "creditsFile": "CREDITS.txt",
+          "creditFiles": [{ "folder": "lpc-everyday-garden", "path": "CREDITS.txt" }],
           "sourceMode": "catalog-proxy"
         },
         {
@@ -23012,7 +24571,7 @@
       "id": "pack.props-reviewed-city-outside",
       "kind": "asset-pack",
       "version": "compatibility-fixture-pack-v1",
-      "contentSha256": "89c7e3ff24ed776237e42f6f21aa0d76218c2bc0498baeefa7059d7f5c5aeeac",
+      "contentSha256": "53bb10585994726ac4a292a6f9ee6ed308cabd85139cff6ea0696370723d184e",
       "catalogEntryIds": [
         "lpc-beach-desert",
         "lpc-city-inside",
@@ -23021,6 +24580,7 @@
         "lpc-conifers",
         "lpc-containers",
         "lpc-desert-ruins",
+        "lpc-everyday-garden",
         "lpc-flowers-plants-fungi-wood",
         "lpc-house-interior-and-decorations",
         "lpc-market-stalls",
@@ -23051,6 +24611,7 @@
         "credits/lpc-conifers/lpc-conifers/CREDITS-conifers.txt",
         "credits/lpc-containers/container-v4_1/CREDITS-container.txt",
         "credits/lpc-desert-ruins/lpc-desert-ruins/CREDITS-desert-ruins.txt",
+        "credits/lpc-everyday-garden/CREDITS.txt",
         "credits/lpc-flowers-plants-fungi-wood/lpc-flowers-plants-fungi-wood/CREDITS-plants.txt",
         "credits/lpc-house-interior-and-decorations/LPC_house_interior/credits.txt",
         "credits/lpc-market-stalls/CREDITS.txt",
@@ -23266,6 +24827,7 @@
               "folder": "lpc-medieval-village-decorations",
               "path": "decoration_medieval/CREDITS-decorations-medieval.txt"
             },
+            { "folder": "lpc-everyday-garden", "path": "CREDITS.txt" },
             { "folder": "lpc-market-stalls", "path": "CREDITS.txt" },
             { "folder": "lpc-revised-everyday", "path": "CREDITS.txt" },
             { "folder": "lpc-revised-upstream", "path": "Credits.txt" },
@@ -23371,6 +24933,32 @@
           "creditFiles": [
             { "folder": "lpc-desert-ruins", "path": "lpc-desert-ruins/CREDITS-desert-ruins.txt" }
           ],
+          "sourceMode": "catalog-proxy"
+        },
+        {
+          "folder": "lpc-everyday-garden",
+          "title": "Fruit trees, vegetables, chickens, a beehive and a boat",
+          "vendor": "project derivative of bluecarrot16's and Daniel Eddeland's sheets",
+          "originUrls": [
+            "https://opengameart.org/content/lpc-fruit-trees",
+            "https://opengameart.org/content/lpc-crops",
+            "https://opengameart.org/content/lpc-farm",
+            "https://opengameart.org/content/lpc-style-farm-animals",
+            "https://opengameart.org/content/lpc-farming-tilesets-magic-animations-and-ui-elements"
+          ],
+          "electedLicense": "CC-BY-SA-4.0",
+          "licenseEvidence": "CREDITS.txt (the credits of the five packs it is made from)",
+          "authors": [
+            "bluecarrot16",
+            "Daniel Eddeland (daneeklu)",
+            "Joshua Taylor",
+            "Richard Kettering (Jetrel)",
+            "cynicmusic",
+            "Wolthera van Hövell tot Westerflier (TheraHedwig)",
+            "Ivan Voirol"
+          ],
+          "creditsFile": "CREDITS.txt",
+          "creditFiles": [{ "folder": "lpc-everyday-garden", "path": "CREDITS.txt" }],
           "sourceMode": "catalog-proxy"
         },
         {
@@ -23770,7 +25358,7 @@
       "id": "pack.props-reviewed-conifers",
       "kind": "asset-pack",
       "version": "compatibility-fixture-pack-v1",
-      "contentSha256": "296af752bb677017f2914deb44876ab5bd383b572d5f166fddda6b54d1bd9ad1",
+      "contentSha256": "ab6abc5d98bb62c391fffd9c73a0677791ece0c6fc5778ede62e4edee07299f9",
       "catalogEntryIds": [
         "lpc-beach-desert",
         "lpc-city-inside",
@@ -23779,6 +25367,7 @@
         "lpc-conifers",
         "lpc-containers",
         "lpc-desert-ruins",
+        "lpc-everyday-garden",
         "lpc-flowers-plants-fungi-wood",
         "lpc-house-interior-and-decorations",
         "lpc-market-stalls",
@@ -23809,6 +25398,7 @@
         "credits/lpc-conifers/lpc-conifers/CREDITS-conifers.txt",
         "credits/lpc-containers/container-v4_1/CREDITS-container.txt",
         "credits/lpc-desert-ruins/lpc-desert-ruins/CREDITS-desert-ruins.txt",
+        "credits/lpc-everyday-garden/CREDITS.txt",
         "credits/lpc-flowers-plants-fungi-wood/lpc-flowers-plants-fungi-wood/CREDITS-plants.txt",
         "credits/lpc-house-interior-and-decorations/LPC_house_interior/credits.txt",
         "credits/lpc-market-stalls/CREDITS.txt",
@@ -24024,6 +25614,7 @@
               "folder": "lpc-medieval-village-decorations",
               "path": "decoration_medieval/CREDITS-decorations-medieval.txt"
             },
+            { "folder": "lpc-everyday-garden", "path": "CREDITS.txt" },
             { "folder": "lpc-market-stalls", "path": "CREDITS.txt" },
             { "folder": "lpc-revised-everyday", "path": "CREDITS.txt" },
             { "folder": "lpc-revised-upstream", "path": "Credits.txt" },
@@ -24129,6 +25720,32 @@
           "creditFiles": [
             { "folder": "lpc-desert-ruins", "path": "lpc-desert-ruins/CREDITS-desert-ruins.txt" }
           ],
+          "sourceMode": "catalog-proxy"
+        },
+        {
+          "folder": "lpc-everyday-garden",
+          "title": "Fruit trees, vegetables, chickens, a beehive and a boat",
+          "vendor": "project derivative of bluecarrot16's and Daniel Eddeland's sheets",
+          "originUrls": [
+            "https://opengameart.org/content/lpc-fruit-trees",
+            "https://opengameart.org/content/lpc-crops",
+            "https://opengameart.org/content/lpc-farm",
+            "https://opengameart.org/content/lpc-style-farm-animals",
+            "https://opengameart.org/content/lpc-farming-tilesets-magic-animations-and-ui-elements"
+          ],
+          "electedLicense": "CC-BY-SA-4.0",
+          "licenseEvidence": "CREDITS.txt (the credits of the five packs it is made from)",
+          "authors": [
+            "bluecarrot16",
+            "Daniel Eddeland (daneeklu)",
+            "Joshua Taylor",
+            "Richard Kettering (Jetrel)",
+            "cynicmusic",
+            "Wolthera van Hövell tot Westerflier (TheraHedwig)",
+            "Ivan Voirol"
+          ],
+          "creditsFile": "CREDITS.txt",
+          "creditFiles": [{ "folder": "lpc-everyday-garden", "path": "CREDITS.txt" }],
           "sourceMode": "catalog-proxy"
         },
         {
@@ -24528,7 +26145,7 @@
       "id": "pack.props-reviewed-home-objects",
       "kind": "asset-pack",
       "version": "compatibility-fixture-pack-v1",
-      "contentSha256": "03cd18e44fa776507564339e9ce065cfb43da6cfb009eb8146fec37b3cb99eea",
+      "contentSha256": "68c0f31dbb0e16dddd244e0f6de4103633baedb2e263560784bff1b47528ac43",
       "catalogEntryIds": [
         "lpc-beach-desert",
         "lpc-city-inside",
@@ -24537,6 +26154,7 @@
         "lpc-conifers",
         "lpc-containers",
         "lpc-desert-ruins",
+        "lpc-everyday-garden",
         "lpc-flowers-plants-fungi-wood",
         "lpc-house-interior-and-decorations",
         "lpc-market-stalls",
@@ -24567,6 +26185,7 @@
         "credits/lpc-conifers/lpc-conifers/CREDITS-conifers.txt",
         "credits/lpc-containers/container-v4_1/CREDITS-container.txt",
         "credits/lpc-desert-ruins/lpc-desert-ruins/CREDITS-desert-ruins.txt",
+        "credits/lpc-everyday-garden/CREDITS.txt",
         "credits/lpc-flowers-plants-fungi-wood/lpc-flowers-plants-fungi-wood/CREDITS-plants.txt",
         "credits/lpc-house-interior-and-decorations/LPC_house_interior/credits.txt",
         "credits/lpc-market-stalls/CREDITS.txt",
@@ -24782,6 +26401,7 @@
               "folder": "lpc-medieval-village-decorations",
               "path": "decoration_medieval/CREDITS-decorations-medieval.txt"
             },
+            { "folder": "lpc-everyday-garden", "path": "CREDITS.txt" },
             { "folder": "lpc-market-stalls", "path": "CREDITS.txt" },
             { "folder": "lpc-revised-everyday", "path": "CREDITS.txt" },
             { "folder": "lpc-revised-upstream", "path": "Credits.txt" },
@@ -24887,6 +26507,32 @@
           "creditFiles": [
             { "folder": "lpc-desert-ruins", "path": "lpc-desert-ruins/CREDITS-desert-ruins.txt" }
           ],
+          "sourceMode": "catalog-proxy"
+        },
+        {
+          "folder": "lpc-everyday-garden",
+          "title": "Fruit trees, vegetables, chickens, a beehive and a boat",
+          "vendor": "project derivative of bluecarrot16's and Daniel Eddeland's sheets",
+          "originUrls": [
+            "https://opengameart.org/content/lpc-fruit-trees",
+            "https://opengameart.org/content/lpc-crops",
+            "https://opengameart.org/content/lpc-farm",
+            "https://opengameart.org/content/lpc-style-farm-animals",
+            "https://opengameart.org/content/lpc-farming-tilesets-magic-animations-and-ui-elements"
+          ],
+          "electedLicense": "CC-BY-SA-4.0",
+          "licenseEvidence": "CREDITS.txt (the credits of the five packs it is made from)",
+          "authors": [
+            "bluecarrot16",
+            "Daniel Eddeland (daneeklu)",
+            "Joshua Taylor",
+            "Richard Kettering (Jetrel)",
+            "cynicmusic",
+            "Wolthera van Hövell tot Westerflier (TheraHedwig)",
+            "Ivan Voirol"
+          ],
+          "creditsFile": "CREDITS.txt",
+          "creditFiles": [{ "folder": "lpc-everyday-garden", "path": "CREDITS.txt" }],
           "sourceMode": "catalog-proxy"
         },
         {
@@ -25286,7 +26932,7 @@
       "id": "pack.props-reviewed-interior",
       "kind": "asset-pack",
       "version": "compatibility-fixture-pack-v1",
-      "contentSha256": "b593fece27f504f9a9e0a6e04a267a1dcab31ce31a0151eb2688a0082908553e",
+      "contentSha256": "8efaeff7612768a829cee99b80b07aaa93bec804e7df83bda66d6049cc97a597",
       "catalogEntryIds": [
         "lpc-beach-desert",
         "lpc-city-inside",
@@ -25295,6 +26941,7 @@
         "lpc-conifers",
         "lpc-containers",
         "lpc-desert-ruins",
+        "lpc-everyday-garden",
         "lpc-flowers-plants-fungi-wood",
         "lpc-house-interior-and-decorations",
         "lpc-market-stalls",
@@ -25325,6 +26972,7 @@
         "credits/lpc-conifers/lpc-conifers/CREDITS-conifers.txt",
         "credits/lpc-containers/container-v4_1/CREDITS-container.txt",
         "credits/lpc-desert-ruins/lpc-desert-ruins/CREDITS-desert-ruins.txt",
+        "credits/lpc-everyday-garden/CREDITS.txt",
         "credits/lpc-flowers-plants-fungi-wood/lpc-flowers-plants-fungi-wood/CREDITS-plants.txt",
         "credits/lpc-house-interior-and-decorations/LPC_house_interior/credits.txt",
         "credits/lpc-market-stalls/CREDITS.txt",
@@ -25540,6 +27188,7 @@
               "folder": "lpc-medieval-village-decorations",
               "path": "decoration_medieval/CREDITS-decorations-medieval.txt"
             },
+            { "folder": "lpc-everyday-garden", "path": "CREDITS.txt" },
             { "folder": "lpc-market-stalls", "path": "CREDITS.txt" },
             { "folder": "lpc-revised-everyday", "path": "CREDITS.txt" },
             { "folder": "lpc-revised-upstream", "path": "Credits.txt" },
@@ -25645,6 +27294,32 @@
           "creditFiles": [
             { "folder": "lpc-desert-ruins", "path": "lpc-desert-ruins/CREDITS-desert-ruins.txt" }
           ],
+          "sourceMode": "catalog-proxy"
+        },
+        {
+          "folder": "lpc-everyday-garden",
+          "title": "Fruit trees, vegetables, chickens, a beehive and a boat",
+          "vendor": "project derivative of bluecarrot16's and Daniel Eddeland's sheets",
+          "originUrls": [
+            "https://opengameart.org/content/lpc-fruit-trees",
+            "https://opengameart.org/content/lpc-crops",
+            "https://opengameart.org/content/lpc-farm",
+            "https://opengameart.org/content/lpc-style-farm-animals",
+            "https://opengameart.org/content/lpc-farming-tilesets-magic-animations-and-ui-elements"
+          ],
+          "electedLicense": "CC-BY-SA-4.0",
+          "licenseEvidence": "CREDITS.txt (the credits of the five packs it is made from)",
+          "authors": [
+            "bluecarrot16",
+            "Daniel Eddeland (daneeklu)",
+            "Joshua Taylor",
+            "Richard Kettering (Jetrel)",
+            "cynicmusic",
+            "Wolthera van Hövell tot Westerflier (TheraHedwig)",
+            "Ivan Voirol"
+          ],
+          "creditsFile": "CREDITS.txt",
+          "creditFiles": [{ "folder": "lpc-everyday-garden", "path": "CREDITS.txt" }],
           "sourceMode": "catalog-proxy"
         },
         {
@@ -26044,7 +27719,7 @@
       "id": "pack.props-reviewed-medieval",
       "kind": "asset-pack",
       "version": "compatibility-fixture-pack-v1",
-      "contentSha256": "408960bf55b9c1b75d0418f1cb8cba248762ac860a479b0f01860940eff88aea",
+      "contentSha256": "f34d10793b688cebefb6b03408626c37c9a927db381ecc2263ae6fddabaa78ea",
       "catalogEntryIds": [
         "lpc-beach-desert",
         "lpc-city-inside",
@@ -26053,6 +27728,7 @@
         "lpc-conifers",
         "lpc-containers",
         "lpc-desert-ruins",
+        "lpc-everyday-garden",
         "lpc-flowers-plants-fungi-wood",
         "lpc-house-interior-and-decorations",
         "lpc-market-stalls",
@@ -26083,6 +27759,7 @@
         "credits/lpc-conifers/lpc-conifers/CREDITS-conifers.txt",
         "credits/lpc-containers/container-v4_1/CREDITS-container.txt",
         "credits/lpc-desert-ruins/lpc-desert-ruins/CREDITS-desert-ruins.txt",
+        "credits/lpc-everyday-garden/CREDITS.txt",
         "credits/lpc-flowers-plants-fungi-wood/lpc-flowers-plants-fungi-wood/CREDITS-plants.txt",
         "credits/lpc-house-interior-and-decorations/LPC_house_interior/credits.txt",
         "credits/lpc-market-stalls/CREDITS.txt",
@@ -26298,6 +27975,7 @@
               "folder": "lpc-medieval-village-decorations",
               "path": "decoration_medieval/CREDITS-decorations-medieval.txt"
             },
+            { "folder": "lpc-everyday-garden", "path": "CREDITS.txt" },
             { "folder": "lpc-market-stalls", "path": "CREDITS.txt" },
             { "folder": "lpc-revised-everyday", "path": "CREDITS.txt" },
             { "folder": "lpc-revised-upstream", "path": "Credits.txt" },
@@ -26403,6 +28081,32 @@
           "creditFiles": [
             { "folder": "lpc-desert-ruins", "path": "lpc-desert-ruins/CREDITS-desert-ruins.txt" }
           ],
+          "sourceMode": "catalog-proxy"
+        },
+        {
+          "folder": "lpc-everyday-garden",
+          "title": "Fruit trees, vegetables, chickens, a beehive and a boat",
+          "vendor": "project derivative of bluecarrot16's and Daniel Eddeland's sheets",
+          "originUrls": [
+            "https://opengameart.org/content/lpc-fruit-trees",
+            "https://opengameart.org/content/lpc-crops",
+            "https://opengameart.org/content/lpc-farm",
+            "https://opengameart.org/content/lpc-style-farm-animals",
+            "https://opengameart.org/content/lpc-farming-tilesets-magic-animations-and-ui-elements"
+          ],
+          "electedLicense": "CC-BY-SA-4.0",
+          "licenseEvidence": "CREDITS.txt (the credits of the five packs it is made from)",
+          "authors": [
+            "bluecarrot16",
+            "Daniel Eddeland (daneeklu)",
+            "Joshua Taylor",
+            "Richard Kettering (Jetrel)",
+            "cynicmusic",
+            "Wolthera van Hövell tot Westerflier (TheraHedwig)",
+            "Ivan Voirol"
+          ],
+          "creditsFile": "CREDITS.txt",
+          "creditFiles": [{ "folder": "lpc-everyday-garden", "path": "CREDITS.txt" }],
           "sourceMode": "catalog-proxy"
         },
         {
@@ -26802,7 +28506,7 @@
       "id": "pack.props-reviewed-modern-sign-poles",
       "kind": "asset-pack",
       "version": "compatibility-fixture-pack-v1",
-      "contentSha256": "3662aae2f5160d716ce88ae19e9a534d9b94193ab770b9b0f1f4795ccb43a6d0",
+      "contentSha256": "f34a0f2b2601ba7921e412600fe7f663c2ea5fd241b1be0fb0e8955c2c9886ec",
       "catalogEntryIds": [
         "lpc-beach-desert",
         "lpc-city-inside",
@@ -26811,6 +28515,7 @@
         "lpc-conifers",
         "lpc-containers",
         "lpc-desert-ruins",
+        "lpc-everyday-garden",
         "lpc-flowers-plants-fungi-wood",
         "lpc-house-interior-and-decorations",
         "lpc-market-stalls",
@@ -26841,6 +28546,7 @@
         "credits/lpc-conifers/lpc-conifers/CREDITS-conifers.txt",
         "credits/lpc-containers/container-v4_1/CREDITS-container.txt",
         "credits/lpc-desert-ruins/lpc-desert-ruins/CREDITS-desert-ruins.txt",
+        "credits/lpc-everyday-garden/CREDITS.txt",
         "credits/lpc-flowers-plants-fungi-wood/lpc-flowers-plants-fungi-wood/CREDITS-plants.txt",
         "credits/lpc-house-interior-and-decorations/LPC_house_interior/credits.txt",
         "credits/lpc-market-stalls/CREDITS.txt",
@@ -27056,6 +28762,7 @@
               "folder": "lpc-medieval-village-decorations",
               "path": "decoration_medieval/CREDITS-decorations-medieval.txt"
             },
+            { "folder": "lpc-everyday-garden", "path": "CREDITS.txt" },
             { "folder": "lpc-market-stalls", "path": "CREDITS.txt" },
             { "folder": "lpc-revised-everyday", "path": "CREDITS.txt" },
             { "folder": "lpc-revised-upstream", "path": "Credits.txt" },
@@ -27161,6 +28868,32 @@
           "creditFiles": [
             { "folder": "lpc-desert-ruins", "path": "lpc-desert-ruins/CREDITS-desert-ruins.txt" }
           ],
+          "sourceMode": "catalog-proxy"
+        },
+        {
+          "folder": "lpc-everyday-garden",
+          "title": "Fruit trees, vegetables, chickens, a beehive and a boat",
+          "vendor": "project derivative of bluecarrot16's and Daniel Eddeland's sheets",
+          "originUrls": [
+            "https://opengameart.org/content/lpc-fruit-trees",
+            "https://opengameart.org/content/lpc-crops",
+            "https://opengameart.org/content/lpc-farm",
+            "https://opengameart.org/content/lpc-style-farm-animals",
+            "https://opengameart.org/content/lpc-farming-tilesets-magic-animations-and-ui-elements"
+          ],
+          "electedLicense": "CC-BY-SA-4.0",
+          "licenseEvidence": "CREDITS.txt (the credits of the five packs it is made from)",
+          "authors": [
+            "bluecarrot16",
+            "Daniel Eddeland (daneeklu)",
+            "Joshua Taylor",
+            "Richard Kettering (Jetrel)",
+            "cynicmusic",
+            "Wolthera van Hövell tot Westerflier (TheraHedwig)",
+            "Ivan Voirol"
+          ],
+          "creditsFile": "CREDITS.txt",
+          "creditFiles": [{ "folder": "lpc-everyday-garden", "path": "CREDITS.txt" }],
           "sourceMode": "catalog-proxy"
         },
         {
@@ -27560,7 +29293,7 @@
       "id": "pack.props-reviewed-modern-tires",
       "kind": "asset-pack",
       "version": "compatibility-fixture-pack-v1",
-      "contentSha256": "ef7a1e57dc8bcc930761ea8f77910132d7f987e77d4c9d6625f8d0039fc99080",
+      "contentSha256": "83a14d58724dd7a3068f1805a01021bf971dc5e5970a638eeb00eb7812598182",
       "catalogEntryIds": [
         "lpc-beach-desert",
         "lpc-city-inside",
@@ -27569,6 +29302,7 @@
         "lpc-conifers",
         "lpc-containers",
         "lpc-desert-ruins",
+        "lpc-everyday-garden",
         "lpc-flowers-plants-fungi-wood",
         "lpc-house-interior-and-decorations",
         "lpc-market-stalls",
@@ -27599,6 +29333,7 @@
         "credits/lpc-conifers/lpc-conifers/CREDITS-conifers.txt",
         "credits/lpc-containers/container-v4_1/CREDITS-container.txt",
         "credits/lpc-desert-ruins/lpc-desert-ruins/CREDITS-desert-ruins.txt",
+        "credits/lpc-everyday-garden/CREDITS.txt",
         "credits/lpc-flowers-plants-fungi-wood/lpc-flowers-plants-fungi-wood/CREDITS-plants.txt",
         "credits/lpc-house-interior-and-decorations/LPC_house_interior/credits.txt",
         "credits/lpc-market-stalls/CREDITS.txt",
@@ -27814,6 +29549,7 @@
               "folder": "lpc-medieval-village-decorations",
               "path": "decoration_medieval/CREDITS-decorations-medieval.txt"
             },
+            { "folder": "lpc-everyday-garden", "path": "CREDITS.txt" },
             { "folder": "lpc-market-stalls", "path": "CREDITS.txt" },
             { "folder": "lpc-revised-everyday", "path": "CREDITS.txt" },
             { "folder": "lpc-revised-upstream", "path": "Credits.txt" },
@@ -27919,6 +29655,32 @@
           "creditFiles": [
             { "folder": "lpc-desert-ruins", "path": "lpc-desert-ruins/CREDITS-desert-ruins.txt" }
           ],
+          "sourceMode": "catalog-proxy"
+        },
+        {
+          "folder": "lpc-everyday-garden",
+          "title": "Fruit trees, vegetables, chickens, a beehive and a boat",
+          "vendor": "project derivative of bluecarrot16's and Daniel Eddeland's sheets",
+          "originUrls": [
+            "https://opengameart.org/content/lpc-fruit-trees",
+            "https://opengameart.org/content/lpc-crops",
+            "https://opengameart.org/content/lpc-farm",
+            "https://opengameart.org/content/lpc-style-farm-animals",
+            "https://opengameart.org/content/lpc-farming-tilesets-magic-animations-and-ui-elements"
+          ],
+          "electedLicense": "CC-BY-SA-4.0",
+          "licenseEvidence": "CREDITS.txt (the credits of the five packs it is made from)",
+          "authors": [
+            "bluecarrot16",
+            "Daniel Eddeland (daneeklu)",
+            "Joshua Taylor",
+            "Richard Kettering (Jetrel)",
+            "cynicmusic",
+            "Wolthera van Hövell tot Westerflier (TheraHedwig)",
+            "Ivan Voirol"
+          ],
+          "creditsFile": "CREDITS.txt",
+          "creditFiles": [{ "folder": "lpc-everyday-garden", "path": "CREDITS.txt" }],
           "sourceMode": "catalog-proxy"
         },
         {
@@ -28318,7 +30080,7 @@
       "id": "pack.props-reviewed-modern-traffic-cones",
       "kind": "asset-pack",
       "version": "compatibility-fixture-pack-v1",
-      "contentSha256": "949d9e1c3bf0d86327c8e78ccd3be4f25af4d303acadee8d080139bc1283204e",
+      "contentSha256": "9ee40f3f56a547c84edf7a1dedd6f3dcba4bd80d83dc5f84e5d378d47ff5ea13",
       "catalogEntryIds": [
         "lpc-beach-desert",
         "lpc-city-inside",
@@ -28327,6 +30089,7 @@
         "lpc-conifers",
         "lpc-containers",
         "lpc-desert-ruins",
+        "lpc-everyday-garden",
         "lpc-flowers-plants-fungi-wood",
         "lpc-house-interior-and-decorations",
         "lpc-market-stalls",
@@ -28357,6 +30120,7 @@
         "credits/lpc-conifers/lpc-conifers/CREDITS-conifers.txt",
         "credits/lpc-containers/container-v4_1/CREDITS-container.txt",
         "credits/lpc-desert-ruins/lpc-desert-ruins/CREDITS-desert-ruins.txt",
+        "credits/lpc-everyday-garden/CREDITS.txt",
         "credits/lpc-flowers-plants-fungi-wood/lpc-flowers-plants-fungi-wood/CREDITS-plants.txt",
         "credits/lpc-house-interior-and-decorations/LPC_house_interior/credits.txt",
         "credits/lpc-market-stalls/CREDITS.txt",
@@ -28572,6 +30336,7 @@
               "folder": "lpc-medieval-village-decorations",
               "path": "decoration_medieval/CREDITS-decorations-medieval.txt"
             },
+            { "folder": "lpc-everyday-garden", "path": "CREDITS.txt" },
             { "folder": "lpc-market-stalls", "path": "CREDITS.txt" },
             { "folder": "lpc-revised-everyday", "path": "CREDITS.txt" },
             { "folder": "lpc-revised-upstream", "path": "Credits.txt" },
@@ -28677,6 +30442,32 @@
           "creditFiles": [
             { "folder": "lpc-desert-ruins", "path": "lpc-desert-ruins/CREDITS-desert-ruins.txt" }
           ],
+          "sourceMode": "catalog-proxy"
+        },
+        {
+          "folder": "lpc-everyday-garden",
+          "title": "Fruit trees, vegetables, chickens, a beehive and a boat",
+          "vendor": "project derivative of bluecarrot16's and Daniel Eddeland's sheets",
+          "originUrls": [
+            "https://opengameart.org/content/lpc-fruit-trees",
+            "https://opengameart.org/content/lpc-crops",
+            "https://opengameart.org/content/lpc-farm",
+            "https://opengameart.org/content/lpc-style-farm-animals",
+            "https://opengameart.org/content/lpc-farming-tilesets-magic-animations-and-ui-elements"
+          ],
+          "electedLicense": "CC-BY-SA-4.0",
+          "licenseEvidence": "CREDITS.txt (the credits of the five packs it is made from)",
+          "authors": [
+            "bluecarrot16",
+            "Daniel Eddeland (daneeklu)",
+            "Joshua Taylor",
+            "Richard Kettering (Jetrel)",
+            "cynicmusic",
+            "Wolthera van Hövell tot Westerflier (TheraHedwig)",
+            "Ivan Voirol"
+          ],
+          "creditsFile": "CREDITS.txt",
+          "creditFiles": [{ "folder": "lpc-everyday-garden", "path": "CREDITS.txt" }],
           "sourceMode": "catalog-proxy"
         },
         {
@@ -29076,7 +30867,7 @@
       "id": "pack.props-reviewed-modern-trash-bins",
       "kind": "asset-pack",
       "version": "compatibility-fixture-pack-v1",
-      "contentSha256": "43162de13e73157691ebbabf81f6a8870b90603c574e1582b64823fad0f97891",
+      "contentSha256": "088a239d87b9a5d0614f2550a318b1c83f6103c6a65a1284cb26953c9e3fcd94",
       "catalogEntryIds": [
         "lpc-beach-desert",
         "lpc-city-inside",
@@ -29085,6 +30876,7 @@
         "lpc-conifers",
         "lpc-containers",
         "lpc-desert-ruins",
+        "lpc-everyday-garden",
         "lpc-flowers-plants-fungi-wood",
         "lpc-house-interior-and-decorations",
         "lpc-market-stalls",
@@ -29115,6 +30907,7 @@
         "credits/lpc-conifers/lpc-conifers/CREDITS-conifers.txt",
         "credits/lpc-containers/container-v4_1/CREDITS-container.txt",
         "credits/lpc-desert-ruins/lpc-desert-ruins/CREDITS-desert-ruins.txt",
+        "credits/lpc-everyday-garden/CREDITS.txt",
         "credits/lpc-flowers-plants-fungi-wood/lpc-flowers-plants-fungi-wood/CREDITS-plants.txt",
         "credits/lpc-house-interior-and-decorations/LPC_house_interior/credits.txt",
         "credits/lpc-market-stalls/CREDITS.txt",
@@ -29330,6 +31123,7 @@
               "folder": "lpc-medieval-village-decorations",
               "path": "decoration_medieval/CREDITS-decorations-medieval.txt"
             },
+            { "folder": "lpc-everyday-garden", "path": "CREDITS.txt" },
             { "folder": "lpc-market-stalls", "path": "CREDITS.txt" },
             { "folder": "lpc-revised-everyday", "path": "CREDITS.txt" },
             { "folder": "lpc-revised-upstream", "path": "Credits.txt" },
@@ -29435,6 +31229,32 @@
           "creditFiles": [
             { "folder": "lpc-desert-ruins", "path": "lpc-desert-ruins/CREDITS-desert-ruins.txt" }
           ],
+          "sourceMode": "catalog-proxy"
+        },
+        {
+          "folder": "lpc-everyday-garden",
+          "title": "Fruit trees, vegetables, chickens, a beehive and a boat",
+          "vendor": "project derivative of bluecarrot16's and Daniel Eddeland's sheets",
+          "originUrls": [
+            "https://opengameart.org/content/lpc-fruit-trees",
+            "https://opengameart.org/content/lpc-crops",
+            "https://opengameart.org/content/lpc-farm",
+            "https://opengameart.org/content/lpc-style-farm-animals",
+            "https://opengameart.org/content/lpc-farming-tilesets-magic-animations-and-ui-elements"
+          ],
+          "electedLicense": "CC-BY-SA-4.0",
+          "licenseEvidence": "CREDITS.txt (the credits of the five packs it is made from)",
+          "authors": [
+            "bluecarrot16",
+            "Daniel Eddeland (daneeklu)",
+            "Joshua Taylor",
+            "Richard Kettering (Jetrel)",
+            "cynicmusic",
+            "Wolthera van Hövell tot Westerflier (TheraHedwig)",
+            "Ivan Voirol"
+          ],
+          "creditsFile": "CREDITS.txt",
+          "creditFiles": [{ "folder": "lpc-everyday-garden", "path": "CREDITS.txt" }],
           "sourceMode": "catalog-proxy"
         },
         {
@@ -29834,7 +31654,7 @@
       "id": "pack.props-reviewed-plants-wood",
       "kind": "asset-pack",
       "version": "compatibility-fixture-pack-v1",
-      "contentSha256": "49cc4fb603b8815f82124111cbc1fe4405c7b03c37bf58564b903f19623c9349",
+      "contentSha256": "d7f6913d85747a5aa96853f5f5e459b7b9f3e2953550fb14a9baba8070feafb7",
       "catalogEntryIds": [
         "lpc-beach-desert",
         "lpc-city-inside",
@@ -29843,6 +31663,7 @@
         "lpc-conifers",
         "lpc-containers",
         "lpc-desert-ruins",
+        "lpc-everyday-garden",
         "lpc-flowers-plants-fungi-wood",
         "lpc-house-interior-and-decorations",
         "lpc-market-stalls",
@@ -29873,6 +31694,7 @@
         "credits/lpc-conifers/lpc-conifers/CREDITS-conifers.txt",
         "credits/lpc-containers/container-v4_1/CREDITS-container.txt",
         "credits/lpc-desert-ruins/lpc-desert-ruins/CREDITS-desert-ruins.txt",
+        "credits/lpc-everyday-garden/CREDITS.txt",
         "credits/lpc-flowers-plants-fungi-wood/lpc-flowers-plants-fungi-wood/CREDITS-plants.txt",
         "credits/lpc-house-interior-and-decorations/LPC_house_interior/credits.txt",
         "credits/lpc-market-stalls/CREDITS.txt",
@@ -30088,6 +31910,7 @@
               "folder": "lpc-medieval-village-decorations",
               "path": "decoration_medieval/CREDITS-decorations-medieval.txt"
             },
+            { "folder": "lpc-everyday-garden", "path": "CREDITS.txt" },
             { "folder": "lpc-market-stalls", "path": "CREDITS.txt" },
             { "folder": "lpc-revised-everyday", "path": "CREDITS.txt" },
             { "folder": "lpc-revised-upstream", "path": "Credits.txt" },
@@ -30193,6 +32016,32 @@
           "creditFiles": [
             { "folder": "lpc-desert-ruins", "path": "lpc-desert-ruins/CREDITS-desert-ruins.txt" }
           ],
+          "sourceMode": "catalog-proxy"
+        },
+        {
+          "folder": "lpc-everyday-garden",
+          "title": "Fruit trees, vegetables, chickens, a beehive and a boat",
+          "vendor": "project derivative of bluecarrot16's and Daniel Eddeland's sheets",
+          "originUrls": [
+            "https://opengameart.org/content/lpc-fruit-trees",
+            "https://opengameart.org/content/lpc-crops",
+            "https://opengameart.org/content/lpc-farm",
+            "https://opengameart.org/content/lpc-style-farm-animals",
+            "https://opengameart.org/content/lpc-farming-tilesets-magic-animations-and-ui-elements"
+          ],
+          "electedLicense": "CC-BY-SA-4.0",
+          "licenseEvidence": "CREDITS.txt (the credits of the five packs it is made from)",
+          "authors": [
+            "bluecarrot16",
+            "Daniel Eddeland (daneeklu)",
+            "Joshua Taylor",
+            "Richard Kettering (Jetrel)",
+            "cynicmusic",
+            "Wolthera van Hövell tot Westerflier (TheraHedwig)",
+            "Ivan Voirol"
+          ],
+          "creditsFile": "CREDITS.txt",
+          "creditFiles": [{ "folder": "lpc-everyday-garden", "path": "CREDITS.txt" }],
           "sourceMode": "catalog-proxy"
         },
         {
@@ -30592,7 +32441,7 @@
       "id": "pack.props-reviewed-ruins",
       "kind": "asset-pack",
       "version": "compatibility-fixture-pack-v1",
-      "contentSha256": "f3cc380bfc60f3d1fba9f56287cb09d342978bda9c7cdb2a90474e600556a0b6",
+      "contentSha256": "467df0f7b3465ae1358a717d00b4a0104977f6206b6c1b001ad9bcdef5fbebda",
       "catalogEntryIds": [
         "lpc-beach-desert",
         "lpc-city-inside",
@@ -30601,6 +32450,7 @@
         "lpc-conifers",
         "lpc-containers",
         "lpc-desert-ruins",
+        "lpc-everyday-garden",
         "lpc-flowers-plants-fungi-wood",
         "lpc-house-interior-and-decorations",
         "lpc-market-stalls",
@@ -30631,6 +32481,7 @@
         "credits/lpc-conifers/lpc-conifers/CREDITS-conifers.txt",
         "credits/lpc-containers/container-v4_1/CREDITS-container.txt",
         "credits/lpc-desert-ruins/lpc-desert-ruins/CREDITS-desert-ruins.txt",
+        "credits/lpc-everyday-garden/CREDITS.txt",
         "credits/lpc-flowers-plants-fungi-wood/lpc-flowers-plants-fungi-wood/CREDITS-plants.txt",
         "credits/lpc-house-interior-and-decorations/LPC_house_interior/credits.txt",
         "credits/lpc-market-stalls/CREDITS.txt",
@@ -30846,6 +32697,7 @@
               "folder": "lpc-medieval-village-decorations",
               "path": "decoration_medieval/CREDITS-decorations-medieval.txt"
             },
+            { "folder": "lpc-everyday-garden", "path": "CREDITS.txt" },
             { "folder": "lpc-market-stalls", "path": "CREDITS.txt" },
             { "folder": "lpc-revised-everyday", "path": "CREDITS.txt" },
             { "folder": "lpc-revised-upstream", "path": "Credits.txt" },
@@ -30951,6 +32803,32 @@
           "creditFiles": [
             { "folder": "lpc-desert-ruins", "path": "lpc-desert-ruins/CREDITS-desert-ruins.txt" }
           ],
+          "sourceMode": "catalog-proxy"
+        },
+        {
+          "folder": "lpc-everyday-garden",
+          "title": "Fruit trees, vegetables, chickens, a beehive and a boat",
+          "vendor": "project derivative of bluecarrot16's and Daniel Eddeland's sheets",
+          "originUrls": [
+            "https://opengameart.org/content/lpc-fruit-trees",
+            "https://opengameart.org/content/lpc-crops",
+            "https://opengameart.org/content/lpc-farm",
+            "https://opengameart.org/content/lpc-style-farm-animals",
+            "https://opengameart.org/content/lpc-farming-tilesets-magic-animations-and-ui-elements"
+          ],
+          "electedLicense": "CC-BY-SA-4.0",
+          "licenseEvidence": "CREDITS.txt (the credits of the five packs it is made from)",
+          "authors": [
+            "bluecarrot16",
+            "Daniel Eddeland (daneeklu)",
+            "Joshua Taylor",
+            "Richard Kettering (Jetrel)",
+            "cynicmusic",
+            "Wolthera van Hövell tot Westerflier (TheraHedwig)",
+            "Ivan Voirol"
+          ],
+          "creditsFile": "CREDITS.txt",
+          "creditFiles": [{ "folder": "lpc-everyday-garden", "path": "CREDITS.txt" }],
           "sourceMode": "catalog-proxy"
         },
         {
@@ -31350,7 +33228,7 @@
       "id": "pack.props-rocks",
       "kind": "asset-pack",
       "version": "compatibility-fixture-pack-v1",
-      "contentSha256": "2746d006ba8e1f78715289f5e20b4adae4254f73c251016bc14b75b98c495e62",
+      "contentSha256": "f7740044f7382b761529f869e3d1af86b632b46146b1c77388415ae1257bfec0",
       "catalogEntryIds": [
         "lpc-beach-desert",
         "lpc-city-inside",
@@ -31359,6 +33237,7 @@
         "lpc-conifers",
         "lpc-containers",
         "lpc-desert-ruins",
+        "lpc-everyday-garden",
         "lpc-flowers-plants-fungi-wood",
         "lpc-house-interior-and-decorations",
         "lpc-market-stalls",
@@ -31389,6 +33268,7 @@
         "credits/lpc-conifers/lpc-conifers/CREDITS-conifers.txt",
         "credits/lpc-containers/container-v4_1/CREDITS-container.txt",
         "credits/lpc-desert-ruins/lpc-desert-ruins/CREDITS-desert-ruins.txt",
+        "credits/lpc-everyday-garden/CREDITS.txt",
         "credits/lpc-flowers-plants-fungi-wood/lpc-flowers-plants-fungi-wood/CREDITS-plants.txt",
         "credits/lpc-house-interior-and-decorations/LPC_house_interior/credits.txt",
         "credits/lpc-market-stalls/CREDITS.txt",
@@ -31604,6 +33484,7 @@
               "folder": "lpc-medieval-village-decorations",
               "path": "decoration_medieval/CREDITS-decorations-medieval.txt"
             },
+            { "folder": "lpc-everyday-garden", "path": "CREDITS.txt" },
             { "folder": "lpc-market-stalls", "path": "CREDITS.txt" },
             { "folder": "lpc-revised-everyday", "path": "CREDITS.txt" },
             { "folder": "lpc-revised-upstream", "path": "Credits.txt" },
@@ -31709,6 +33590,32 @@
           "creditFiles": [
             { "folder": "lpc-desert-ruins", "path": "lpc-desert-ruins/CREDITS-desert-ruins.txt" }
           ],
+          "sourceMode": "catalog-proxy"
+        },
+        {
+          "folder": "lpc-everyday-garden",
+          "title": "Fruit trees, vegetables, chickens, a beehive and a boat",
+          "vendor": "project derivative of bluecarrot16's and Daniel Eddeland's sheets",
+          "originUrls": [
+            "https://opengameart.org/content/lpc-fruit-trees",
+            "https://opengameart.org/content/lpc-crops",
+            "https://opengameart.org/content/lpc-farm",
+            "https://opengameart.org/content/lpc-style-farm-animals",
+            "https://opengameart.org/content/lpc-farming-tilesets-magic-animations-and-ui-elements"
+          ],
+          "electedLicense": "CC-BY-SA-4.0",
+          "licenseEvidence": "CREDITS.txt (the credits of the five packs it is made from)",
+          "authors": [
+            "bluecarrot16",
+            "Daniel Eddeland (daneeklu)",
+            "Joshua Taylor",
+            "Richard Kettering (Jetrel)",
+            "cynicmusic",
+            "Wolthera van Hövell tot Westerflier (TheraHedwig)",
+            "Ivan Voirol"
+          ],
+          "creditsFile": "CREDITS.txt",
+          "creditFiles": [{ "folder": "lpc-everyday-garden", "path": "CREDITS.txt" }],
           "sourceMode": "catalog-proxy"
         },
         {
@@ -32108,7 +34015,7 @@
       "id": "pack.props-signposts",
       "kind": "asset-pack",
       "version": "compatibility-fixture-pack-v1",
-      "contentSha256": "856af674909c5918c5ca1eacf921ba4bc426af7eef4014be640d4b6bdd286f3b",
+      "contentSha256": "b2b5de92fa7f2b67dfff099b9ad7f393975ad954f4766d092937966ed812c896",
       "catalogEntryIds": [
         "lpc-beach-desert",
         "lpc-city-inside",
@@ -32117,6 +34024,7 @@
         "lpc-conifers",
         "lpc-containers",
         "lpc-desert-ruins",
+        "lpc-everyday-garden",
         "lpc-flowers-plants-fungi-wood",
         "lpc-house-interior-and-decorations",
         "lpc-market-stalls",
@@ -32147,6 +34055,7 @@
         "credits/lpc-conifers/lpc-conifers/CREDITS-conifers.txt",
         "credits/lpc-containers/container-v4_1/CREDITS-container.txt",
         "credits/lpc-desert-ruins/lpc-desert-ruins/CREDITS-desert-ruins.txt",
+        "credits/lpc-everyday-garden/CREDITS.txt",
         "credits/lpc-flowers-plants-fungi-wood/lpc-flowers-plants-fungi-wood/CREDITS-plants.txt",
         "credits/lpc-house-interior-and-decorations/LPC_house_interior/credits.txt",
         "credits/lpc-market-stalls/CREDITS.txt",
@@ -32362,6 +34271,7 @@
               "folder": "lpc-medieval-village-decorations",
               "path": "decoration_medieval/CREDITS-decorations-medieval.txt"
             },
+            { "folder": "lpc-everyday-garden", "path": "CREDITS.txt" },
             { "folder": "lpc-market-stalls", "path": "CREDITS.txt" },
             { "folder": "lpc-revised-everyday", "path": "CREDITS.txt" },
             { "folder": "lpc-revised-upstream", "path": "Credits.txt" },
@@ -32467,6 +34377,32 @@
           "creditFiles": [
             { "folder": "lpc-desert-ruins", "path": "lpc-desert-ruins/CREDITS-desert-ruins.txt" }
           ],
+          "sourceMode": "catalog-proxy"
+        },
+        {
+          "folder": "lpc-everyday-garden",
+          "title": "Fruit trees, vegetables, chickens, a beehive and a boat",
+          "vendor": "project derivative of bluecarrot16's and Daniel Eddeland's sheets",
+          "originUrls": [
+            "https://opengameart.org/content/lpc-fruit-trees",
+            "https://opengameart.org/content/lpc-crops",
+            "https://opengameart.org/content/lpc-farm",
+            "https://opengameart.org/content/lpc-style-farm-animals",
+            "https://opengameart.org/content/lpc-farming-tilesets-magic-animations-and-ui-elements"
+          ],
+          "electedLicense": "CC-BY-SA-4.0",
+          "licenseEvidence": "CREDITS.txt (the credits of the five packs it is made from)",
+          "authors": [
+            "bluecarrot16",
+            "Daniel Eddeland (daneeklu)",
+            "Joshua Taylor",
+            "Richard Kettering (Jetrel)",
+            "cynicmusic",
+            "Wolthera van Hövell tot Westerflier (TheraHedwig)",
+            "Ivan Voirol"
+          ],
+          "creditsFile": "CREDITS.txt",
+          "creditFiles": [{ "folder": "lpc-everyday-garden", "path": "CREDITS.txt" }],
           "sourceMode": "catalog-proxy"
         },
         {
@@ -32866,7 +34802,7 @@
       "id": "pack.props-step-doors",
       "kind": "asset-pack",
       "version": "compatibility-fixture-pack-v1",
-      "contentSha256": "3cadf5e1f18c1485ec6b94f513a659df1878d497e6bc3f45329cc788862166f7",
+      "contentSha256": "8f60de2bea39ec1690dc4d6206195052ef2d49b449e8e1681c926f1be4f5f54d",
       "catalogEntryIds": [
         "lpc-beach-desert",
         "lpc-city-inside",
@@ -32875,6 +34811,7 @@
         "lpc-conifers",
         "lpc-containers",
         "lpc-desert-ruins",
+        "lpc-everyday-garden",
         "lpc-flowers-plants-fungi-wood",
         "lpc-house-interior-and-decorations",
         "lpc-market-stalls",
@@ -32905,6 +34842,7 @@
         "credits/lpc-conifers/lpc-conifers/CREDITS-conifers.txt",
         "credits/lpc-containers/container-v4_1/CREDITS-container.txt",
         "credits/lpc-desert-ruins/lpc-desert-ruins/CREDITS-desert-ruins.txt",
+        "credits/lpc-everyday-garden/CREDITS.txt",
         "credits/lpc-flowers-plants-fungi-wood/lpc-flowers-plants-fungi-wood/CREDITS-plants.txt",
         "credits/lpc-house-interior-and-decorations/LPC_house_interior/credits.txt",
         "credits/lpc-market-stalls/CREDITS.txt",
@@ -33120,6 +35058,7 @@
               "folder": "lpc-medieval-village-decorations",
               "path": "decoration_medieval/CREDITS-decorations-medieval.txt"
             },
+            { "folder": "lpc-everyday-garden", "path": "CREDITS.txt" },
             { "folder": "lpc-market-stalls", "path": "CREDITS.txt" },
             { "folder": "lpc-revised-everyday", "path": "CREDITS.txt" },
             { "folder": "lpc-revised-upstream", "path": "Credits.txt" },
@@ -33225,6 +35164,32 @@
           "creditFiles": [
             { "folder": "lpc-desert-ruins", "path": "lpc-desert-ruins/CREDITS-desert-ruins.txt" }
           ],
+          "sourceMode": "catalog-proxy"
+        },
+        {
+          "folder": "lpc-everyday-garden",
+          "title": "Fruit trees, vegetables, chickens, a beehive and a boat",
+          "vendor": "project derivative of bluecarrot16's and Daniel Eddeland's sheets",
+          "originUrls": [
+            "https://opengameart.org/content/lpc-fruit-trees",
+            "https://opengameart.org/content/lpc-crops",
+            "https://opengameart.org/content/lpc-farm",
+            "https://opengameart.org/content/lpc-style-farm-animals",
+            "https://opengameart.org/content/lpc-farming-tilesets-magic-animations-and-ui-elements"
+          ],
+          "electedLicense": "CC-BY-SA-4.0",
+          "licenseEvidence": "CREDITS.txt (the credits of the five packs it is made from)",
+          "authors": [
+            "bluecarrot16",
+            "Daniel Eddeland (daneeklu)",
+            "Joshua Taylor",
+            "Richard Kettering (Jetrel)",
+            "cynicmusic",
+            "Wolthera van Hövell tot Westerflier (TheraHedwig)",
+            "Ivan Voirol"
+          ],
+          "creditsFile": "CREDITS.txt",
+          "creditFiles": [{ "folder": "lpc-everyday-garden", "path": "CREDITS.txt" }],
           "sourceMode": "catalog-proxy"
         },
         {
@@ -33624,7 +35589,7 @@
       "id": "pack.props-trees",
       "kind": "asset-pack",
       "version": "compatibility-fixture-pack-v1",
-      "contentSha256": "05f3e46ac8a41dcf1c794f2b229968b3894f7b66255622a23b8163ff15e2a545",
+      "contentSha256": "5a56c87f7082f6035baa2d2d7651cb45473d1dd69a44d2ae1969b20a69027606",
       "catalogEntryIds": [
         "lpc-beach-desert",
         "lpc-city-inside",
@@ -33633,6 +35598,7 @@
         "lpc-conifers",
         "lpc-containers",
         "lpc-desert-ruins",
+        "lpc-everyday-garden",
         "lpc-flowers-plants-fungi-wood",
         "lpc-house-interior-and-decorations",
         "lpc-market-stalls",
@@ -33663,6 +35629,7 @@
         "credits/lpc-conifers/lpc-conifers/CREDITS-conifers.txt",
         "credits/lpc-containers/container-v4_1/CREDITS-container.txt",
         "credits/lpc-desert-ruins/lpc-desert-ruins/CREDITS-desert-ruins.txt",
+        "credits/lpc-everyday-garden/CREDITS.txt",
         "credits/lpc-flowers-plants-fungi-wood/lpc-flowers-plants-fungi-wood/CREDITS-plants.txt",
         "credits/lpc-house-interior-and-decorations/LPC_house_interior/credits.txt",
         "credits/lpc-market-stalls/CREDITS.txt",
@@ -33878,6 +35845,7 @@
               "folder": "lpc-medieval-village-decorations",
               "path": "decoration_medieval/CREDITS-decorations-medieval.txt"
             },
+            { "folder": "lpc-everyday-garden", "path": "CREDITS.txt" },
             { "folder": "lpc-market-stalls", "path": "CREDITS.txt" },
             { "folder": "lpc-revised-everyday", "path": "CREDITS.txt" },
             { "folder": "lpc-revised-upstream", "path": "Credits.txt" },
@@ -33983,6 +35951,32 @@
           "creditFiles": [
             { "folder": "lpc-desert-ruins", "path": "lpc-desert-ruins/CREDITS-desert-ruins.txt" }
           ],
+          "sourceMode": "catalog-proxy"
+        },
+        {
+          "folder": "lpc-everyday-garden",
+          "title": "Fruit trees, vegetables, chickens, a beehive and a boat",
+          "vendor": "project derivative of bluecarrot16's and Daniel Eddeland's sheets",
+          "originUrls": [
+            "https://opengameart.org/content/lpc-fruit-trees",
+            "https://opengameart.org/content/lpc-crops",
+            "https://opengameart.org/content/lpc-farm",
+            "https://opengameart.org/content/lpc-style-farm-animals",
+            "https://opengameart.org/content/lpc-farming-tilesets-magic-animations-and-ui-elements"
+          ],
+          "electedLicense": "CC-BY-SA-4.0",
+          "licenseEvidence": "CREDITS.txt (the credits of the five packs it is made from)",
+          "authors": [
+            "bluecarrot16",
+            "Daniel Eddeland (daneeklu)",
+            "Joshua Taylor",
+            "Richard Kettering (Jetrel)",
+            "cynicmusic",
+            "Wolthera van Hövell tot Westerflier (TheraHedwig)",
+            "Ivan Voirol"
+          ],
+          "creditsFile": "CREDITS.txt",
+          "creditFiles": [{ "folder": "lpc-everyday-garden", "path": "CREDITS.txt" }],
           "sourceMode": "catalog-proxy"
         },
         {
@@ -34382,7 +36376,7 @@
       "id": "pack.props-windows",
       "kind": "asset-pack",
       "version": "compatibility-fixture-pack-v1",
-      "contentSha256": "74e9f2a783d8503a01b7f75af18c82dcf0ab790f37f488e49acd527e60a03dce",
+      "contentSha256": "19ad78b5d0504f07a1fe608f768773acfe9caf29e36bf1b65a1d3b6554b9a2b6",
       "catalogEntryIds": [
         "lpc-beach-desert",
         "lpc-city-inside",
@@ -34391,6 +36385,7 @@
         "lpc-conifers",
         "lpc-containers",
         "lpc-desert-ruins",
+        "lpc-everyday-garden",
         "lpc-flowers-plants-fungi-wood",
         "lpc-house-interior-and-decorations",
         "lpc-market-stalls",
@@ -34421,6 +36416,7 @@
         "credits/lpc-conifers/lpc-conifers/CREDITS-conifers.txt",
         "credits/lpc-containers/container-v4_1/CREDITS-container.txt",
         "credits/lpc-desert-ruins/lpc-desert-ruins/CREDITS-desert-ruins.txt",
+        "credits/lpc-everyday-garden/CREDITS.txt",
         "credits/lpc-flowers-plants-fungi-wood/lpc-flowers-plants-fungi-wood/CREDITS-plants.txt",
         "credits/lpc-house-interior-and-decorations/LPC_house_interior/credits.txt",
         "credits/lpc-market-stalls/CREDITS.txt",
@@ -34636,6 +36632,7 @@
               "folder": "lpc-medieval-village-decorations",
               "path": "decoration_medieval/CREDITS-decorations-medieval.txt"
             },
+            { "folder": "lpc-everyday-garden", "path": "CREDITS.txt" },
             { "folder": "lpc-market-stalls", "path": "CREDITS.txt" },
             { "folder": "lpc-revised-everyday", "path": "CREDITS.txt" },
             { "folder": "lpc-revised-upstream", "path": "Credits.txt" },
@@ -34741,6 +36738,32 @@
           "creditFiles": [
             { "folder": "lpc-desert-ruins", "path": "lpc-desert-ruins/CREDITS-desert-ruins.txt" }
           ],
+          "sourceMode": "catalog-proxy"
+        },
+        {
+          "folder": "lpc-everyday-garden",
+          "title": "Fruit trees, vegetables, chickens, a beehive and a boat",
+          "vendor": "project derivative of bluecarrot16's and Daniel Eddeland's sheets",
+          "originUrls": [
+            "https://opengameart.org/content/lpc-fruit-trees",
+            "https://opengameart.org/content/lpc-crops",
+            "https://opengameart.org/content/lpc-farm",
+            "https://opengameart.org/content/lpc-style-farm-animals",
+            "https://opengameart.org/content/lpc-farming-tilesets-magic-animations-and-ui-elements"
+          ],
+          "electedLicense": "CC-BY-SA-4.0",
+          "licenseEvidence": "CREDITS.txt (the credits of the five packs it is made from)",
+          "authors": [
+            "bluecarrot16",
+            "Daniel Eddeland (daneeklu)",
+            "Joshua Taylor",
+            "Richard Kettering (Jetrel)",
+            "cynicmusic",
+            "Wolthera van Hövell tot Westerflier (TheraHedwig)",
+            "Ivan Voirol"
+          ],
+          "creditsFile": "CREDITS.txt",
+          "creditFiles": [{ "folder": "lpc-everyday-garden", "path": "CREDITS.txt" }],
           "sourceMode": "catalog-proxy"
         },
         {
@@ -36284,7 +38307,7 @@
     "mainPath": "ATTRIBUTION.md",
     "capturedCatalogPath": "inputs/asset-catalog.json",
     "mainSourceMode": "captured-catalog-render",
-    "mainSha256": "7809c5ca27b658542686ca5e5af3e15a415fdd732cf760c386140dac31829958",
+    "mainSha256": "c7862c2364fb5178c68679f69e1399565bc1d9aa1f12a9bdecea066df61eab36",
     "creditSourceMode": "catalog-proxy",
     "literalElectedCreditFileByteParity": "open",
     "proxyCreditFiles": [
@@ -36353,6 +38376,12 @@
         "role": "attribution",
         "sha256": "b7c88624031adf5fa50ce125e9917ff9f31fd1dad5b63b5abcac809bb997c4e8",
         "byteLength": 761
+      },
+      {
+        "path": "credits/lpc-everyday-garden/CREDITS.txt",
+        "role": "attribution",
+        "sha256": "835bbc90cbf862fea68a42661bd821c8e924a2dcf9d37fa5cd9a0ab3193f7faa",
+        "byteLength": 1125
       },
       {
         "path": "credits/lpc-floors/lpc-floors/CREDITS-floors.txt",
@@ -36740,6 +38769,7 @@
         "lobby/tilesets/props-authored-drawn-shelter.png",
         "lobby/tilesets/props-authored-everyday-bright.png",
         "lobby/tilesets/props-authored-everyday-food.png",
+        "lobby/tilesets/props-authored-everyday-garden.png",
         "lobby/tilesets/props-authored-everyday-home.png",
         "lobby/tilesets/props-authored-lpcu-domestic.png",
         "lobby/tilesets/props-authored-market-stalls.png",
@@ -36823,6 +38853,7 @@
         "credits/lpc-conifers/lpc-conifers/CREDITS-conifers.txt",
         "credits/lpc-containers/container-v4_1/CREDITS-container.txt",
         "credits/lpc-desert-ruins/lpc-desert-ruins/CREDITS-desert-ruins.txt",
+        "credits/lpc-everyday-garden/CREDITS.txt",
         "credits/lpc-floors/lpc-floors/CREDITS-floors.txt",
         "credits/lpc-flowers-plants-fungi-wood/lpc-flowers-plants-fungi-wood/CREDITS-plants.txt",
         "credits/lpc-house-interior-and-decorations/LPC_house_interior/credits.txt",
