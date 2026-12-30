@@ -47,8 +47,8 @@
     "assetCatalog": {
       "path": "inputs/asset-catalog.json",
       "mediaType": "application/json",
-      "sha256": "442cce95362e24f610c38571e3d65c04ae147d7444e9efe5d4ae465a63357978",
-      "byteLength": 48957,
+      "sha256": "f5514ec50f4212d94318d9410ff7fc29f46c673a08ca11773d80ae63494fa578",
+      "byteLength": 49920,
       "catalogId": "asset-catalog",
       "schemaVersion": "asset-catalog@1",
       "catalogVersion": "live-workspace-fixture-v1",
@@ -78,6 +78,7 @@
         "lpc-rocks",
         "lpc-roofs",
         "lpc-signposts-graves",
+        "lpc-sloped-roofs",
         "lpc-streets-bc16",
         "lpc-terrains",
         "lpc-trees",
@@ -214,17 +215,17 @@
       },
       "id": "two-module-compatibility-harness-v1",
       "runtimeSourceManifest": {
-        "byteLength": 130135,
+        "byteLength": 137405,
         "mediaType": "application/json",
         "path": "inputs/runtime-source-manifest.json",
-        "sha256": "5a9a6b117ef33bd2d2eff82dd0a041251db9af38a9b3fc958352a87fe13ea4d7"
+        "sha256": "d19c82eacba6f21cd2a647217c84bf2e0a28ac23b4e937ed5e9f86ea5cb62898"
       },
       "runtimeToolchain": {
         "architecture": "x64",
-        "nodeVersion": "v24.12.0",
+        "nodeVersion": "v22.24.0",
         "platform": "linux",
         "pngEncoder": "pngjs-sync-write-lockfile-pinned",
-        "zlibVersion": "1.3.1-470d3a2"
+        "zlibVersion": "1.4-02826db"
       },
       "sourceFiles": [
         {
@@ -414,11 +415,11 @@
   "compiler": {
     "schemaVersion": "compiler-fingerprint@1",
     "packageVersion": "0.0.1",
-    "gitCommitSha": "98179f0d6d3815c5d26632887e51327c8a43b8e2",
+    "gitCommitSha": "2a369f7f31872e91225fb59215ddf27df467e938",
     "gitState": "clean",
-    "sourceTreeSha256": "d25c9eb73700f038e2422146cbd8b196aafc63e80c0b9d568e044d66bb731cd5",
+    "sourceTreeSha256": "07f7be2d3cf66e03623da787e4103b5e50e19de53ecbac3412f32667968c4c11",
     "dirtySourceManifestSha256": null,
-    "generatorVersion": "0.0.1+git.98179f0d6d38",
+    "generatorVersion": "0.0.1+git.2a369f7f3187",
     "mapSchemaVersion": "map-ir@1",
     "worldSchemaVersion": "world-spec@1",
     "roomSchemaVersion": "room-spec@1",

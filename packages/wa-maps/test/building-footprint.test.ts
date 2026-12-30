@@ -281,7 +281,11 @@ describe("buildingDoorways", () => {
     }));
   const houses = [
     brick(20, 40, { door: { prefab: doorPrefab, col: 1 } }),
-    block(20, 40, { roofRecipe: "hipped", roofFamily: "cobalt", door: { prefab: doorPrefab, col: 1 } }),
+    block(20, 40, {
+      roofRecipe: "hipped",
+      roofFamily: "cobalt",
+      door: { prefab: doorPrefab, col: 1 },
+    }),
   ];
 
   it.each([...cabins, ...houses].map((record) => [record.roofRecipe, record] as const))(
