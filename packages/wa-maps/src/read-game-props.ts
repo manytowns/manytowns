@@ -17,6 +17,7 @@ import {
 
 export const GAME_SHEETS_SCHEMA = "game-prop-sheets@1";
 export const GAME_GROUNDS_SCHEMA = "game-ground-sheets@1";
+export const GAME_FINISHED_SCHEMA = "game-finished-sheets@1";
 export const GAME_CATALOG_SCHEMA = "game-prop-catalog@1";
 export const GAME_PIECES_SCHEMA = "game-prop-pieces@1";
 
@@ -28,6 +29,7 @@ export const gamePropFile = (
     | "sheets.json"
     | "grounds.json"
     | "pieces.json"
+    | "finished.json"
     | "manifest.json"
     | "taxonomy.json"
     | "regions.json",
@@ -63,6 +65,16 @@ function readPieces(path: string): Partial<GamePieces> {
     }
   }
   return pieces;
+}
+
+/** The finished pictures of sheets, each a file in the game's `assets`. */
+function readFinished(path: string): Record<string, string> {
+  const sheets = read(path, GAME_FINISHED_SCHEMA).sheets ?? {};
+  for (const [name, image] of Object.entries(sheets)) {
+    if (typeof image === "string" && /^(?!.*\.\.)[^/\\][^\\]*\.png$/u.test(image)) continue;
+    throw new Error(`${path}: "${name}" needs the path of a PNG in the game's assets folder.`);
+  }
+  return sheets as Record<string, string>;
 }
 
 /** What a game has beside props of its own. */
@@ -128,6 +140,7 @@ export function readGameProps(game: string, more: string | MoreProps = {}): Game
   const sheets = gamePropFile(game, "sheets.json");
   const grounds = gamePropFile(game, "grounds.json");
   const pieces = gamePropFile(game, "pieces.json");
+  const finished = gamePropFile(game, "finished.json");
   return {
     game,
     catalog: entries as PackCatalogEntry[],
@@ -136,5 +149,6 @@ export function readGameProps(game: string, more: string | MoreProps = {}): Game
       ? { grounds: read(grounds, GAME_GROUNDS_SCHEMA).sheets as GroundSheet[] }
       : {}),
     ...(isThere(pieces) ? { pieces: readPieces(pieces) } : {}),
+    ...(isThere(finished) ? { finished: readFinished(finished) } : {}),
   };
 }

@@ -311,6 +311,31 @@ Nobody has to look at the things again for `approvals.json`, and the game's maps
 of the game in the same step as you take the setting's new version. Then tick the props on the staff page for props and choose
 "approve the changed picture", because they come from another folder now.
 
+## Finished sheets
+
+The build fits the colors of most sheets to the engine's. A game that has redrawn some of the pictures on a sheet, the
+engine's or its own, can give the whole sheet as it should look. The build then changes no color on it. The file
+`props/finished.json` in the game's folder says which:
+
+```json
+{
+  "schemaVersion": "game-finished-sheets@1",
+  "sheets": { "props-doors": "mill-art/finished-doors.png" }
+}
+```
+
+- The name is the sheet's `packName`. The path is from the game's `assets`, and that folder needs an entry in the
+  game's catalog, as all art does. The artists of the sheet it replaces stay on the credits page too.
+- The picture has everything in the same places and is as large as the original. A picture you didn't redraw should look as it
+  does in your last release: take it from `lobby/tilesets` there, without the border of a pixel round each tile.
+- The doors and windows that buildings have (`props-cabin-doors`, `props-cabin-windows` and `props-step-doors`) are cut from
+  `props-doors` and `props-windows`. They follow by themselves, but until now their colors were fitted in another way,
+  so they may look a little different. To keep one as it is in your last release, take that sheet from there and name it too.
+- It counts for a world release: `emit-entity-collection.py`, `evidence:v5b-h` and the build read it, so the pictures in
+  homes match the maps. A site without a release uses it only for the game's own sheets.
+- When an update of the engine adds something to such a sheet, the build stops if its size changed. If the size is the same,
+  what is new is missing from your picture, so look at the sheet after an update.
+
 ## Ground of a game's own
 
 A game's pictures of ground are listed in `props/grounds.json` in its folder. The pictures are in its

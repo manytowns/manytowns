@@ -38,16 +38,19 @@ What changed for people who play or run a game, newest first.
 - A game can say why somebody can't cross and hear when they did (`rooms.crossings`), and list the crossings in a room or
   send somebody over one (`figures.crossings`, `figures.cross`). See "Ladders, ropes and other crossings" in
   `docs/a-game.md`. A game that wants none of it does nothing.
+- **A game can bring finished sheets**, its own or in place of the engine's, and the build leaves their colors as they are.
+  `props/finished.json` in the game's folder names them. See "Finished sheets" in `docs/art.md`.
+
+### Changed
+
+- **To update:** a game has to change nothing. The database stays as it is, and no map has to be built again.
+- **Visitors can say something at the fire on the page about Manytowns.** The box is now at the end of the page, takes real
+  words, and somebody at the fire answers with a written line. It says that nobody reads it. The words stay in the
+  browser. The page may run this one script and no other. The scene at the top ends on a button into the town.
 
 ### Fixed
 
 - On a slow computer or phone, somebody who pressed where to go sometimes stopped on the way.
-
-### Changed
-
-- **Visitors can say something at the fire on the page about Manytowns.** The box is now at the end of the page, takes real
-  words, and somebody at the fire answers with a written line. It says that nobody reads it. The words stay in the
-  browser. The page may run this one script and no other. The scene at the top ends on a button into the town.
 
 ## [0.2.0] - 2026-12-30
 

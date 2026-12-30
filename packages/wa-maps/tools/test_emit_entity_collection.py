@@ -992,6 +992,26 @@ class GamePropsTest(unittest.TestCase):
                 exporter.main()
             self.assertEqual(built, [len(self.manifest["items"])])
 
+    def test_cuts_from_the_finished_pictures_a_game_has(self) -> None:
+        with tempfile.TemporaryDirectory() as folder:
+            props = Path(folder) / "games" / "mill" / "props"
+            props.mkdir(parents=True)
+            with mock.patch.object(exporter, "REPO", Path(folder)):
+                self.assertIs(exporter.with_finished(self.manifest, props), self.manifest)
+                (props / "finished.json").write_text(
+                    json.dumps({"sheets": {"props-doors": "mill-art/doors.png"}})
+                )
+                finished = exporter.with_finished(self.manifest, props)
+        for before, after in zip(self.manifest["items"], finished["items"], strict=True):
+            is_door = before["sourceAtlas"]["packName"] == "props-doors"
+            path = "games/mill/assets/mill-art/doors.png" if is_door else before["_crop"]["atlasPath"]
+            self.assertEqual(after["_crop"], {**before["_crop"], "atlasPath": path})
+        # What the collection says of them stays the same.
+        self.assertEqual(
+            exporter.build_collection(finished), exporter.build_collection(self.manifest)
+        )
+        self.assertNotEqual(finished["items"], self.manifest["items"])
+
     def test_refuses_a_name_the_engine_has_and_art_from_elsewhere(self) -> None:
         name = self.manifest["items"][0]["prefabName"]
         twin = {
