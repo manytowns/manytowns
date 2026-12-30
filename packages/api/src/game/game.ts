@@ -33,6 +33,7 @@ import type { PeopleRules } from "./people.ts";
 import type { RoomRules } from "./rooms.ts";
 import type { TownRules } from "./town.ts";
 import type { VisitorRules } from "./visitors.ts";
+import type { SoundscapeRules } from "./soundscape.ts";
 
 /** Somebody signed in, in the room the server saw them enter. */
 export interface Session {
@@ -81,7 +82,15 @@ export interface GameScreen {
 }
 
 export interface GameParts
-  extends RoomRules, PeopleRules, TownRules, EventRules, MapRules, VisitorRules, NavigationRules {
+  extends
+    RoomRules,
+    PeopleRules,
+    TownRules,
+    EventRules,
+    MapRules,
+    VisitorRules,
+    NavigationRules,
+    SoundscapeRules {
   /** Defaults for the player's controls. The host and player may choose differently. */
   ui?: {
     interactionPrompt?: {

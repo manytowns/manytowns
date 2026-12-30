@@ -15,6 +15,7 @@ What changed for people who play or run a game, newest first.
 - **Long credits under a setting's card fold up.** The first line of its notice shows, and "Full credits" opens the lines
   after it. A notice of one line shows as before.
 - **A shared Map screen** shows the places a player can reach. A game can supply its own map and objectives.
+- **Games can bring room music, ambience and sound cues**, with separate volume controls for players.
 
 ### Changed
 

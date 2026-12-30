@@ -246,9 +246,17 @@
     <dialog id="settings" aria-labelledby="settings-title">
       <form method="dialog">
         <h2 id="settings-title">Settings</h2>
-        <label
-          ><input id="hear-world" type="checkbox" /> Sounds of the world (doors, fires, rain)</label
-        >
+        <label><input id="hear-world" type="checkbox" /> Sounds of the world and music</label>
+        <label class="sound-level" for="music-volume"
+          >Music
+          <input id="music-volume" type="range" min="0" max="100" step="1" />
+          <output id="music-volume-value" for="music-volume">100%</output>
+        </label>
+        <label class="sound-level" for="ambience-volume"
+          >Ambience
+          <input id="ambience-volume" type="range" min="0" max="100" step="1" />
+          <output id="ambience-volume-value" for="ambience-volume">100%</output>
+        </label>
         <label><input id="hear-radio" type="checkbox" /> The radio</label>
         <p id="song" hidden></p>
         <label><input id="see-weather" type="checkbox" /> Rain, snow and fog on the screen</label>

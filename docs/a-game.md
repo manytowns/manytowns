@@ -1,5 +1,7 @@
 # Making a game
 
+For optional room music and ambience, see [Room soundscapes](soundscapes.md).
+
 A game is a repository of its own: settings, notices, a look, towns, and code only if it has rules. Start
 by copying Anytown. As it comes, it is already a town to walk and talk in.
 

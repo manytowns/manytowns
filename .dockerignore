@@ -59,6 +59,14 @@ packages/theme/*
 !games/*/settings.json
 !games/*/src/
 !games/*/src/**
+# Reviewed game audio, with only the runtime manifest and credits. Private sources stay out.
+!games/*/audio/
+games/*/audio/*
+!games/*/audio/*.mp3
+!games/*/audio/*.ogg
+!games/*/audio/*.wav
+!games/*/audio/manifest.json
+!games/*/audio/CREDITS.md
 # What it keeps in packages of their own, such as its maps or its database.
 !games/*/*/package.json
 !games/*/*/tsconfig.json

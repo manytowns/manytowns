@@ -103,6 +103,7 @@ import { forGuest, forVisitor, settingsScreen, withoutVoice } from "./settings";
 import { mobileControls, onMobileControlsChange, setWorldInteractionLayout } from "./interaction";
 import { settle } from "./settle";
 import { type NamedBox, roomSounds } from "./sounds";
+import { gameSoundscapes } from "./soundscapes";
 import { stageVoice } from "./stage";
 import { walkSteadily } from "./steady";
 import { touchStick } from "./stick";
@@ -763,6 +764,7 @@ export async function play(
       holdStill({ byDoor: true });
       const [next] = await Promise.all([prepare(entrance, told), curtain.close()]);
       sounds.leave();
+      soundscapes.leave();
       shutDoors = [];
       scripts.leaveRoom();
       moves.leave();
@@ -900,6 +902,7 @@ export async function play(
         people,
         remembered,
       });
+      soundscapes.enter({ id: entrance.room, pagesUrl: entrance.pagesUrl, token });
       scripts.screen.addButton({ id: "manytowns-map", label: "Map" }, () => {
         scripts.screen.openModal(
           { title: "Map", src: `${here.entrance.pagesUrl}/chat/map`, allowApi: true },
@@ -1051,6 +1054,15 @@ export async function play(
     burning: () => here.light.burning(),
     hearing,
     token: () => here.entrance.token,
+    fire: () => soundscapes.fire(),
+  });
+  const soundscapes = gameSoundscapes({
+    me: () => {
+      const at = middle();
+      return at && overGround(at);
+    },
+    hearing,
+    ducked: () => (document.getElementById("modal") as HTMLDialogElement).open,
   });
   settingsScreen(
     () => again(),
@@ -1281,6 +1293,7 @@ export async function play(
   socket.on("remembers", scripts.remembers);
   socket.on("event", (note: Parameters<typeof scripts.event>[0]) => {
     scripts.event(note);
+    if (note.name === "manytowns-game") void soundscapes.refresh();
     if (note.name === HOMES_CHANGED) homes.changed();
     if (note.name === LURK_EVENT && isInside) {
       // Nobody could keep off ground they can't see.
@@ -1382,8 +1395,13 @@ export async function play(
   const heard = weatherSound();
   setInterval(() => {
     const { showing, isOutdoors, isUnderRoof } = here.weather;
-    heard.look(isInside ? showing() : [], !isOutdoors || isUnderRoof());
+    heard.look(
+      isInside ? showing() : [],
+      !isOutdoors || isUnderRoof(),
+      soundscapes.replacesWeatherRain(),
+    );
   }, 200);
   setInterval(sounds.look, 200);
+  setInterval(soundscapes.tick, 200);
   await arrived.promise;
 }
