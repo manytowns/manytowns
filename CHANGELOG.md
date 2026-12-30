@@ -2,6 +2,17 @@
 
 What changed for people who play or run a game, newest first.
 
+## [Unreleased] (follows 0.2.1)
+
+### Changed
+
+- **To update:** a game has to change nothing.
+
+### Fixed
+
+- In a fresh copy, `regen-assets.py` stopped halfway for a missing file. It now stops at once and names the command to run
+  first.
+
 ## [0.2.1] - 2026-12-30
 
 ### Added
