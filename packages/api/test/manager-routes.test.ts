@@ -539,6 +539,32 @@ describe("map manager routes", () => {
     expect(response.statusCode).toBe(200);
   });
 
+  it("takes the same map twice when the first answer got lost, and no older one", async () => {
+    const staff = { headers: staffHeaders };
+    const started = await app.inject({
+      ...staff,
+      method: "POST",
+      url: "/manager/maps",
+      payload: { name: "Saved twice", base: "street" },
+    });
+    const url = String(started.headers.location);
+    const page = await app.inject({ ...staff, method: "GET", url });
+    expect(page.headers["cache-control"]).toBe("no-store");
+    const { plan } = JSON.parse(/id="map-config">([^<]+)</u.exec(page.body)![1]!);
+    const save = (description: string, version: number) =>
+      app.inject({
+        ...staff,
+        method: "POST",
+        url: `${url}/save`,
+        payload: { plan: { ...plan, description }, version },
+      });
+    expect((await save("First", 1)).json()).toEqual({ version: 2 });
+    expect((await save("First", 1)).json()).toEqual({ version: 2 });
+    expect((await save("Another", 1)).statusCode).toBe(409);
+    expect((await save("Second", 2)).json()).toEqual({ version: 3 });
+    expect((await save("First", 1)).statusCode).toBe(409);
+  });
+
   it("renders the Manage landing page with the seventeen governed surfaces", async () => {
     const res = await app.inject({ method: "GET", url: "/manager/", headers: staffHeaders });
     expect(res.statusCode).toBe(200);

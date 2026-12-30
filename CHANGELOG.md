@@ -140,6 +140,14 @@ What changed for people who play or run a game, newest first.
   can still be reported and muted. It ends by itself. See "Hiding somebody" in `docs/a-game.md`.
 - **A new map can start as a small street**, with a road, three houses and trees, or as a copy of the starter town. Empty
   ground is still there. All three have a way out to the town.
+- **The map maker saves by itself**, a moment after each change. When it can't, it says why and tries again. Players still
+  see nothing until the map is put in the game. "Go back to how it was when you opened it" takes everything back, and
+  Ctrl+S saves at once.
+- **Copy, paste and an eraser in the map maker.** Ctrl+C, Ctrl+X and Ctrl+V work on buildings, things, walls, fences and
+  more, with what hangs on them or stands on them, also from one room to another. The eraser takes away what you click or
+  drag over.
+- **Moving things in the map maker is easier.** What you just put down can be dragged on right away. The arrow keys move
+  what is picked, five tiles at a time with Shift, or the view when nothing is.
 - **First steps in the map maker.** A new map shows what is left to do, up to opening it to players and drawing a way
   there from the town. Each step goes to where it is done, and they can be hidden.
 - **"Walk around in it"** in the map maker opens the map in the game, once it is there.

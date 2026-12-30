@@ -47,7 +47,8 @@ export interface MapPlansService {
   /** The buildings staff keep on the Buildings page for the room at this address. */
   buildingsIn(path: string): Promise<BuildingRecord[]>;
   create(slug: string, plan: MapPlan, actorId: string): Promise<string>;
-  /** Answers with the new version, or null when someone saved in between. */
+  /** Answers with the new version, or null when someone saved in between. Sending the same map
+   * again, because the first answer got lost, answers with the version it already has. */
   save(id: string, plan: MapPlan, version: number, actorId: string): Promise<number | null>;
   /** Drops what was saved since the map was put in the game. */
   goBack(id: string, actorId: string): Promise<boolean>;
@@ -181,7 +182,19 @@ export function createMapPlansService(
         })
         .where(and(eq(schema.mapPlans.id, id), eq(schema.mapPlans.version, version)))
         .returning({ version: schema.mapPlans.version });
-      return row?.version ?? null;
+      if (row) return row.version;
+      const [same] = await db
+        .select({ version: schema.mapPlans.version })
+        .from(schema.mapPlans)
+        .where(
+          and(
+            eq(schema.mapPlans.id, id),
+            eq(schema.mapPlans.version, version + 1),
+            eq(schema.mapPlans.updatedBy, actorId),
+            sql`${schema.mapPlans.plan} = ${JSON.stringify(plan)}::jsonb`,
+          ),
+        );
+      return same?.version ?? null;
     },
     goBack: async (id, actorId) => {
       const { mapPlans } = schema;
