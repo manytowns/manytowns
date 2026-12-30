@@ -479,6 +479,20 @@ keeps people from falling. Whatever you place where the roof is drawn stands on 
 and arrivals. "to look at" says when nobody can get up. In a map file it is `"terrace": {}`, or
 `"terrace": { "ladder": 4 }` for one 4 tiles from the left end.
 
+**Ladders, ziplines, ropes and rubble.** "Ladders and ropes" in the map maker puts down a way over what stops people, on
+any outdoor map. Drag from one end to the other, or click both. An end on a roof people walk on is up on that roof, so a
+zipline can go from a roof to the street. A ladder stays in one column of tiles, and a rope in one column hangs straight
+down. Drag an end to move it, or click it to give the crossing a name, or to let people over one way only. "to look at"
+says when nobody can stand at an end. In a map file:
+
+```json
+"crossings": [
+  { "id": "zip-1", "kind": "zipline", "name": "Zipline", "from": { "x": 26, "y": 8 }, "to": { "x": 44, "y": 24 }, "oneWay": true }
+]
+```
+
+`kind` is `ladder`, `zipline`, `rope` or `rubble`. The ends are at least 2 tiles apart and at most 40.
+
 **Roofs for buildings** are cut from a picture of a house whose ridge runs along the front:
 
 ```json

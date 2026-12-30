@@ -38,6 +38,28 @@ export type HiddenFrom =
   /** Everybody but these, also whoever comes in later. */
   | { seenBy: readonly string[] };
 
+/** What takes people from one square of a map to another, over whatever is between. */
+export interface CrossingInfo {
+  /** It stays the same while the map is changed, but for the ladder of a building, which has its
+   * place in it. */
+  id: string;
+  kind: "ladder" | "zipline" | "rope" | "rubble";
+  /** What the map maker called it. */
+  name: string;
+}
+/** One end: a square of the map, and how many tiles up the roof is that it is on. 0 on the ground. */
+export interface CrossingEnd {
+  x: number;
+  y: number;
+  height: number;
+}
+export interface Crossing extends CrossingInfo {
+  from: CrossingEnd;
+  to: CrossingEnd;
+  /** Only from `from` to `to`. */
+  oneWay: boolean;
+}
+
 export interface Figures {
   /** Everybody in the room at this moment. Nobody when it is empty. */
   in(roomUrl: string): Promise<Figure[]>;
@@ -63,6 +85,15 @@ export interface Figures {
    */
   hold(roomUrl: string, playerId: string, how: { forMs: number; says?: string }): Promise<boolean>;
   letGo(roomUrl: string, playerId: string): Promise<boolean>;
+  /** Everything people can cross by in that room, the ladders on buildings too. None while nobody is
+   * in the room. */
+  crossings(roomUrl: string): Promise<Crossing[]>;
+  /**
+   * Sends them over one, from the end they are at, or at most two tiles from. Also whoever `hold`
+   * keeps there: they are held at the other end then. False when they are too far away, when it only
+   * goes the other way, or when there is no room at the other end.
+   */
+  cross(roomUrl: string, playerId: string, crossingId: string): Promise<boolean>;
   /**
    * Leaves them out for others: their figure, name, footsteps, voice, coming and going, and the lists
    * of who is here. For an hour at most, and until they leave the room. Asked again, the newest counts.

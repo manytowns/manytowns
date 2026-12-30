@@ -175,6 +175,15 @@ What changed for people who play or run a game, newest first.
   roof that matters a door as well.
 - `figures.in` tells your game with `z` who is on a roof. Without such roofs nothing changes, and maps don't have to be
   built again.
+- **Ladders, ziplines, ropes and rubble people can cross.** "Ladders and ropes" in the map maker (L): drag from where it
+  starts to where it ends. A ladder goes up a cliff, a rope or zipline over water or from a roof to the street, and in one
+  column a rope hangs straight down. Rubble is climbed over. One can be for one way only.
+- Press the mark at an end, or SPACE beside it, and your figure goes there and over, for everybody to see. Pressing a spot
+  on the other side works too. NPCs take crossings on the ground when that is shorter. Nobody crosses in a wheelchair or
+  while they drag somebody.
+- A game can say why somebody can't cross and hear when they did (`rooms.crossings`), and list the crossings in a room or
+  send somebody over one (`figures.crossings`, `figures.cross`). See "Ladders, ropes and other crossings" in
+  `docs/a-game.md`. A game that wants none of it does nothing.
 - **Your own doors and windows for buildings.** Say in `dropped-art/look.html` that a thing is a door or a window, or write
   `hangs` in the file beside its sheet, and every building can have it. The map maker shows your own walls, roofs, doors
   and windows as pictures. A game or a setting can list windows as well as doors in `props/pieces.json`.

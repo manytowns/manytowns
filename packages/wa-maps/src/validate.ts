@@ -3,6 +3,7 @@ import { posix as posixPath } from "node:path";
 import { Ajv } from "ajv";
 import type { TmjLayer, TmjMap, TmjTileLayer } from "./tmj.ts";
 import { GID_MASK, INTENTIONAL_COLLISION } from "./tmj.ts";
+import { readCrossings, waysAcross } from "./crossings.ts";
 import { levelsOf } from "./roofs.ts";
 import { WORLD_TILE_PX } from "./tile-size.ts";
 import type { WamArea, WamFile } from "./wam.ts";
@@ -168,7 +169,9 @@ export function collisionWarnings(map: TmjMap): string[] {
   // a walkable layer like a sub-banded floor is `paths@12`, not `paths`. Strip
   // the `@row` suffix before the terrain test, else such a layer counts as
   // "art" and orphan colliders over it slip through (bites interiors).
-  const art = flat.filter((l) => !TERRAIN.has(l.name.split("@")[0]!) && !l.name.startsWith("ground-pictures"));
+  const art = flat.filter(
+    (l) => !TERRAIN.has(l.name.split("@")[0]!) && !l.name.startsWith("ground-pictures"),
+  );
   const { width: W, height: H } = map;
   const orphans: string[] = [];
   for (let i = 0; i < collisions.data.length; i++) {
@@ -244,6 +247,7 @@ export function reachabilityErrors(map: TmjMap, wam: WamFile): string[] {
 
   const { levels, ladders, standingAt } = levelsOf(map);
   type Cell = [x: number, y: number, level: number];
+  const across = waysAcross(readCrossings(map), (x, y) => standingAt(x, y)[2]);
   const walkable = ([x, y, level]: Cell): boolean => {
     if (x < 0 || y < 0 || x >= W || y >= H) return false;
     const roof = levels.get(level);
@@ -311,6 +315,7 @@ export function reachabilityErrors(map: TmjMap, wam: WamFile): string[] {
         if (y === foot && level === low) step([x, top, height]);
         if (y === top && level === height) step([x, foot, low]);
       }
+      for (const to of across({ x, y, level })) step([to.x, to.y, to.level]);
       for (const [dx, dy] of [
         [0, -1],
         [1, 0],

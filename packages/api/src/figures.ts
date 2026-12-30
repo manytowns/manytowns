@@ -98,6 +98,8 @@ export function createFigures(
         ...{ do: "hold", forMs: lasts(forMs, LONGEST_HOLD_MS) },
         says: says.trim().slice(0, LONGEST_WORDS),
       }),
+    crossings: (roomUrl) => ask(roomUrl, { ask: "crossings" }),
+    cross: (roomUrl, playerId, crossing) => does(roomUrl, playerId, { do: "cross", crossing }),
     letGo: (roomUrl, playerId) => does(roomUrl, playerId, { do: "let go" }),
     async hide(roomUrl, playerId, how) {
       const forMs = lasts(how.forMs, LONGEST_HIDING_MS);

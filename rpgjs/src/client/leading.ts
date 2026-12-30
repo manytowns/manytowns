@@ -16,7 +16,7 @@ interface Ground {
   grid: number[][];
   /** Among the people, for whoever is on a roof: the ground is under it. */
   stand(one: Container): void;
-  /** Where to go first: the ladder on the way up or down to it, or it itself. */
+  /** Where to go first: the crossing on the way to it, or it itself. */
   first(goal: Box & { level?: number }, at: Point): Box;
 }
 

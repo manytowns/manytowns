@@ -176,14 +176,14 @@ const TURN_LAYERS = [
 ];
 
 /** The pieces of corners lie over each other on these, and over the two of a roof behind them. */
-const CORNER_LAYERS = ["above-props", "above-props-detail", ...TURN_LAYERS, "above-props-posts", "above-flora"];
-const CORNER_WALL_LAYERS = [
-  "structures",
-  "structures-detail",
-  "structures-trim",
-  "flora",
-  "props",
+const CORNER_LAYERS = [
+  "above-props",
+  "above-props-detail",
+  ...TURN_LAYERS,
+  "above-props-posts",
+  "above-flora",
 ];
+const CORNER_WALL_LAYERS = ["structures", "structures-detail", "structures-trim", "flora", "props"];
 
 const FINISH_LAYERS: Record<FinishCell["layer"], string> = {
   footing: "structures-detail",
@@ -609,8 +609,7 @@ export function withBandedBuildings<TBase extends Ctor<RoomBuilderCore & WithPre
         {
           ...finishArgs({ ...options, w, wallRows, floors: floorFams, storefront }),
           // At the map's top edge there is no sky for it to stand in.
-          ...(chimney &&
-          yBase - chimneyRow - (chimney.peak ? CHIMNEY_ROWS : CHIMNEY_ROWS - 1) >= 0
+          ...(chimney && yBase - chimneyRow - (chimney.peak ? CHIMNEY_ROWS : CHIMNEY_ROWS - 1) >= 0
             ? {
                 chimney: {
                   color: topFam.chimney,
@@ -680,7 +679,8 @@ export function withBandedBuildings<TBase extends Ctor<RoomBuilderCore & WithPre
         const top = gameTops()[record.roofFamily];
         const flat = FLAT_ROOF_FAMILIES.find(({ id }) => id === record.roofFamily);
         const isSloped = isSlope(record.roofRecipe);
-        if (!top && !flat && !isSloped) throw new Error(`stampFlatBlocks: unknown roof "${record.roofFamily}"`);
+        if (!top && !flat && !isSloped)
+          throw new Error(`stampFlatBlocks: unknown roof "${record.roofFamily}"`);
         const bent =
           isSloped || (record.corners && canBend(record)) ? cornerArt(record) : undefined;
         return { fams, top, flat, bent };
@@ -751,12 +751,14 @@ export function withBandedBuildings<TBase extends Ctor<RoomBuilderCore & WithPre
           if (!north && !south) {
             this.stampCityTile(`above-props-dormers@${row}`, x, y, edge, across, 2);
           }
-          const turns = ([
-            [0, 0, 0, west && north],
-            [2, 1, 0, east && north],
-            [4, 1, 1, east && south],
-            [6, 0, 1, west && south],
-          ] as const).filter(([at, , , isBetween]) => isBetween && around[at] === "0");
+          const turns = (
+            [
+              [0, 0, 0, west && north],
+              [2, 1, 0, east && north],
+              [4, 1, 1, east && south],
+              [6, 0, 1, west && south],
+            ] as const
+          ).filter(([at, , , isBetween]) => isBetween && around[at] === "0");
           // The sheet has one corner to a tile, so a second goes over the first.
           turns.forEach(([, cx, cy], i) => {
             const layer = TURN_LAYERS[i]!;
@@ -802,7 +804,9 @@ export function withBandedBuildings<TBase extends Ctor<RoomBuilderCore & WithPre
           const tiles = Array.from({ length: prefab.w * prefab.h }, (_, i) => ({
             dx: i % prefab.w,
             dy: Math.floor(i / prefab.w),
-            wall: walls.get(`${left + (i % prefab.w)},${foot - prefab.h + 1 + Math.floor(i / prefab.w)}`),
+            wall: walls.get(
+              `${left + (i % prefab.w)},${foot - prefab.h + 1 + Math.floor(i / prefab.w)}`,
+            ),
           }));
           if (tiles.some(({ wall }) => wall?.of !== of)) {
             throw new Error(
@@ -839,6 +843,19 @@ export function withBandedBuildings<TBase extends Ctor<RoomBuilderCore & WithPre
       ladderRows(ladder).forEach((y, i) => {
         this.stampCityTile(wall, x, y, "IRON_LADDER", 0, (i + 1) % h);
       });
+    }
+
+    /** A ladder from one row up to another, up a cliff or a wall. The heights are those of the roofs
+     * its ends are on, 0 for the ground. */
+    stampLooseLadder(x: number, top: number, foot: number, height: number, low: number): void {
+      const { h } = cityPiece("IRON_LADDER");
+      const front = foot + low - 1;
+      const wall = low ? `above-props-dormers@${front}` : `props@${front}`;
+      for (let y = top; y < foot; y++) {
+        const isRail = y === top;
+        const layer = isRail && height ? `above-flora@${top + height}` : wall;
+        this.stampCityTile(layer, x, y, "IRON_LADDER", 0, isRail ? 0 : (y - top) % h);
+      }
     }
 
     /**
