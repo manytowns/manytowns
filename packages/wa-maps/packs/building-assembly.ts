@@ -7,6 +7,18 @@
 import { gameTops, gameWalls } from "../src/game-props.ts";
 import { bentRoof, bentWall, cityCorners, isOpenCorner, type BentArt, type CornerPlace } from "./bent-walls.ts";
 import {
+  brickDamage,
+  brokenFront,
+  brokenInside,
+  crackAt,
+  fittedDamage,
+  holePiece,
+  rubble,
+  tornRoof,
+  type BrokenPiece,
+  type Fall,
+} from "./broken-walls.ts";
+import {
   BLOCK_DEPTH,
   BLOCK_WALL_ROWS,
   blockWallRows,
@@ -46,6 +58,12 @@ export interface BlockCell {
   bent?: number;
   /** Something behind it is over whoever walks by, and is anchored on this row: it goes over that. */
   over?: number;
+  /** Damaged there: these pieces go over it, the first below the others (packs/broken-walls.ts). */
+  broken?: BrokenPiece[];
+  /** Nothing is left there but those pieces. */
+  gone?: true;
+  /** A crack in the wall. */
+  crack?: BrokenPiece;
 }
 
 export interface BlockGroup {
@@ -56,6 +74,8 @@ export interface BlockGroup {
   open: { x: number; y: number }[];
 }
 
+/** Roof on all sides. */
+const ALL_ROUND = "11111111";
 const AROUND = [
   [-1, -1],
   [0, -1],
@@ -97,6 +117,10 @@ export function cornerArt({ floors, roofFamily }: BuildingRecord): {
   };
 }
 
+/** What is left of a damaged block's wall is drawn from these. */
+export const damageArt = ({ floors }: BuildingRecord): BentArt =>
+  gameWalls()[floors[0]!.family]?.broken ?? brickDamage(floors[0]!.family);
+
 const CORNERS: readonly CornerPlace[] = [
   ["north", "west"],
   ["north", "east"],
@@ -132,6 +156,55 @@ export function blockGroup(blocks: readonly BuildingRecord[]): BlockGroup {
   });
   const at = (x: number, y: number) => plan.get(key(x, y));
   const heightAt = (x: number, y: number) => at(x, y)?.height ?? 0;
+
+  interface Fallen {
+    fall: Fall;
+    /** Its column in that, and how high the foot of the wall is. */
+    col: number;
+    low: number;
+    /** The tile before that. */
+    was: Tile;
+  }
+  /** The ground where a block has come down, which is as low now as what still stands of it. */
+  const fallen = new Map<string, Fallen>();
+  blocks.forEach((block, of) => {
+    for (const fall of block.damage?.falls ?? []) {
+      const last = block.y + block.depth - 1;
+      const tiles = Array.from({ length: fall.w * fall.depth }, (_, i) => ({
+        col: i % fall.w,
+        x: block.x + fall.col + (i % fall.w),
+        y: last - Math.floor(i / fall.w),
+      }));
+      // What it stands on: the ground, or the roof of a lower one.
+      const lowAt = (x: number, y: number) =>
+        blocks.reduce((low, other, i) => {
+          const isUnder =
+            i !== of &&
+            x >= other.x &&
+            y >= other.y &&
+            x < other.x + other.width &&
+            y < other.y + other.depth;
+          return isUnder ? Math.max(low, blockWallRows(other)) : low;
+        }, 0);
+      const low = lowAt(tiles[0]!.x, last);
+      const rows = Math.max(low, fall.rows);
+      // Only where nothing stands on it or before it, and its own roof goes on behind.
+      const isFree =
+        rows < blockWallRows(block) &&
+        tiles.every(
+          ({ x, y }) =>
+            at(x, y)?.of === of &&
+            lowAt(x, y) === low &&
+            (y < last || heightAt(x, y + 1) === low) &&
+            at(x, last - fall.depth)?.of === of,
+        );
+      if (!isFree) continue;
+      for (const { x, y, col } of tiles) fallen.set(key(x, y), { fall: { ...fall, rows }, low, col, was: at(x, y)! });
+    }
+  });
+  for (const [where, { fall, was }] of fallen) plan.set(where, { ...was, height: fall.rows });
+  /** As it was before anything came down: what still stands has no new edges there. */
+  const wasAt = (x: number, y: number) => fallen.get(key(x, y))?.was ?? at(x, y);
 
   /** The tiles of the corners that aren't square, counted from their outer ends. */
   const bends = new Map<string, { place: CornerPlace; x: number; y: number }>();
@@ -174,6 +247,10 @@ export function blockGroup(blocks: readonly BuildingRecord[]): BlockGroup {
       ];
       const isFree =
         tiles.every(({ x, y }) => at(...tileAt(x, y))?.of === of) &&
+        !tiles.some(({ x, y }) => {
+          const [mapX, mapY] = tileAt(x, y);
+          return [[0, 0], ...AROUND].some(([dx, dy]) => fallen.has(key(mapX + dx!, mapY + dy!)));
+        }) &&
         // It stands alone, or all of it on one roof.
         lows.every((low) => low === lows[0] && low < height);
       if (!isFree) continue;
@@ -202,14 +279,57 @@ export function blockGroup(blocks: readonly BuildingRecord[]): BlockGroup {
   const joinsOf = ({ x, y, height, roof }: Tile) =>
     codeOf(
       AROUND.map(([dx, dy]) =>
-        [at(x + dx, y + dy), under.get(key(x + dx, y + dy))].some(
+        [wasAt(x + dx, y + dy), under.get(key(x + dx, y + dy))].some(
           (other) => other?.height === height && other.roof === roof,
         ),
       ),
     );
+  /** Rubble where a part of a block has come down, and what is left of the front before it. */
+  const fallenCells = ({ x, y, of, wall }: Tile, { fall, col, low, was }: Fallen) => {
+    const { x: left, width, depth, y: back } = blocks[of]!;
+    const isLow = fall.rows === 0;
+    const beside = fall.col === 0 ? left - 1 : left + width;
+    const heap = rubble(fall, col, y, width, isLow && heightAt(beside, y) === 0);
+    const kind = isLow ? ("wall" as const) : ("roof" as const);
+    fill({ x, y: y - fall.rows, of, kind, around: "", broken: [heap], gone: true });
+    if (y < back + depth - 1) return;
+    const whole = (row: number) => {
+      const joins = (other: Tile | undefined) =>
+        other?.height === was.height && other.wall === wall;
+      const [west, east] = [joins(wasAt(x - 1, y)), joins(wasAt(x + 1, y))];
+      const [up, down] = [row < was.height - 1, row > low];
+      const around = codeOf([west, up, east, east, east, down, west, west]);
+      const cell = { x, y: y - row, of, kind: "wall" as const, around };
+      fill(low > 0 ? { ...cell, raised: true } : cell);
+    };
+    for (let row = low; row < fall.rows; row++) whole(row);
+    for (const { row, piece } of brokenFront(fall, col, width, was.height)) {
+      if (piece === "all") {
+        whole(row);
+        continue;
+      }
+      const behind = seen.get(key(x, y - row)) ?? [];
+      const cell = { x, y: y - row, of, kind: "wall" as const, around: "", broken: [piece] };
+      const isOver = behind.some((one) => one.kind === "roof" || one.raised);
+      seen.set(key(x, y - row), [
+        ...behind,
+        {
+          ...cell,
+          gone: true,
+          ...(isOver ? { raised: true } : {}),
+          ...(behind.length ? { over: rowOf(of) } : {}),
+        },
+      ]);
+    }
+  };
   // From the back to the front.
   for (const tile of [...plan.values()].sort((a, b) => a.y - b.y)) {
     const { x, y, of, height, wall } = tile;
+    const down = fallen.get(key(x, y));
+    if (down) {
+      fallenCells(tile, down);
+      continue;
+    }
     const lower = under.get(key(x, y));
     if (lower) {
       fill({ x, y: y - lower.height, of: lower.of, kind: "roof", around: joinsOf(lower) });
@@ -219,13 +339,20 @@ export function blockGroup(blocks: readonly BuildingRecord[]): BlockGroup {
     const { corners } = blocks[of]!;
     const roofCell = { x, y: top, of, kind: "roof" as const, around: joinsOf(tile) };
     const piece = bend ? bentRoof(corners!, bend.place, bend.x, bend.y) : "all";
-    if (piece === "all") fill(roofCell);
-    else if (piece !== "none") lay({ ...roofCell, bent: piece });
+    if (piece === "all") {
+      const torn = (["south", "west", "east"] as const).filter((side) => {
+        const [dx, dy] = { south: [0, 1], west: [-1, 0], east: [1, 0] }[side] as [number, number];
+        return fallen.get(key(x + dx, y + dy))?.was.of === of;
+      });
+      // On the west of what has come down is the east side of what stands.
+      const broken = torn.map((side) => tornRoof(side, x, y));
+      fill({ ...roofCell, ...(broken.length ? { broken } : {}) });
+    } else if (piece !== "none") lay({ ...roofCell, bent: piece });
     const low = heightAt(x, y + 1);
     if (low >= height) continue;
     /** Whether the wall beside it runs on, this many rows from its top. */
     const runsOn = (beside: number, row: number) => {
-      const other = at(beside, y);
+      const other = wasAt(beside, y);
       return (
         other?.height === height && other.wall === wall && height - heightAt(beside, y + 1) > row
       );
@@ -238,6 +365,16 @@ export function blockGroup(blocks: readonly BuildingRecord[]): BlockGroup {
       }
       continue;
     }
+    const before = fallen.get(key(x, y + 1));
+    if (before?.was.of === of) {
+      const { x: _left, width } = blocks[of]!;
+      for (let row = low; row < height; row++) {
+        const broken = brokenInside(before.fall, before.col, row, { x, width, wallRows: height });
+        const cell = { x, y: y - row, of, kind: "wall" as const, around: "", broken };
+        fill({ ...cell, gone: true, ...(low > 0 ? { raised: true } : {}) });
+      }
+      continue;
+    }
     for (let row = 0; row < rows; row++) {
       const [up, down] = [row > 0, row < rows - 1];
       const [west, east] = [runsOn(x - 1, row), runsOn(x + 1, row)];
@@ -246,6 +383,7 @@ export function blockGroup(blocks: readonly BuildingRecord[]): BlockGroup {
       fill(low > 0 ? { ...cell, raised: true } : cell);
     }
   }
+  damageRoofsAndWalls(blocks, seen);
   const ground = blocks.map((): { x: number; y: number }[] => []);
   const open: BlockGroup["open"] = [];
   for (const { x, y, of } of plan.values()) {
@@ -257,6 +395,38 @@ export function blockGroup(blocks: readonly BuildingRecord[]): BlockGroup {
     else if (bend.place[0] === "south") open.push({ x, y });
   }
   return { cells: [...seen.values()].flat(), ground, open };
+}
+
+/** Holes in the roofs, where all of one is seen, and cracks in the walls. */
+function damageRoofsAndWalls(
+  blocks: readonly BuildingRecord[],
+  seen: ReadonlyMap<string, BlockCell[]>,
+): void {
+  blocks.forEach(({ x, y, damage }, of) => {
+    if (!damage) return;
+    const top = y - blockWallRows(blocks[of]!);
+    for (const hole of damage.holes ?? []) {
+      const tiles = Array.from({ length: hole.w * hole.d }, (_, i) => {
+        const [col, row] = [i % hole.w, Math.floor(i / hole.w)];
+        const cells = seen.get(`${x + hole.col + col},${top + hole.row + row}`) ?? [];
+        return { cells, piece: holePiece(hole, col, row) };
+      });
+      const isFree = tiles.every(
+        ({ cells: [cell, more] }) =>
+          !more && cell?.of === of && cell.around === ALL_ROUND && !cell.broken,
+      );
+      if (!isFree) continue;
+      for (const { cells, piece } of tiles) cells[0]!.broken = [piece];
+    }
+    if (!damage.cracked) return;
+    for (const [cell, more] of seen.values()) {
+      if (more || cell?.of !== of || cell.kind !== "wall" || cell.broken || cell.bent !== undefined)
+        continue;
+      if (cell.around[3] !== "1" || cell.around[7] !== "1") continue;
+      const crack = crackAt(cell.x - x, cell.y - y);
+      if (crack) cell.crack = crack;
+    }
+  });
 }
 
 /** A stretch of a block's front without a step in what it stands on. */
@@ -281,6 +451,7 @@ export function blockFronts(
           cell.of === of &&
           cell.kind === "wall" &&
           cell.bent === undefined &&
+          !cell.gone &&
           cell.x === block.x + col,
       )
       .reduce((low, { y }) => Math.min(low, foot - y), Infinity),
@@ -337,7 +508,7 @@ export function changePart(
       if (i === at) return next;
       if (!on.has(i)) return one;
       const wallRows = Math.min(BLOCK_WALL_ROWS.max, blockWallRows(one) + rise);
-      return { ...one, wallRows };
+      return fittedDamage({ ...one, wallRows }, wallRows);
     }),
   );
 }

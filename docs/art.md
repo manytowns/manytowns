@@ -440,6 +440,23 @@ with `dx` and `dy` in place of `x` and `y`, how far its left end is east, and it
 made of your own wall and roof when the sheet is, so there is nothing to draw. A corner where another part goes on stays
 square. In a map file it is `"corners": { "shape": "round", "size": 2 }`, with `cut` up to 3 tiles and `round` up to 4.
 
+**Damaged buildings.** "Fallen down" brings down a corner of a flat block, both, or the middle of its front, and says how
+wide, how far back and how far down. The torn wall, the rubble and the dark rooms behind it are made of your own wall when
+the sheet is. "Holes in the roof" and "Cracks in the walls" go with any. The ground stays closed to people. Where another
+part stands on what should come down, or right before it, it holds. In a map file:
+
+```json
+"damage": {
+  "falls": [{ "col": 5, "w": 3, "depth": 3, "rows": 0 }],
+  "holes": [{ "col": 1, "row": 1, "w": 2, "d": 2 }],
+  "cracked": true
+}
+```
+
+`col` counts from the left end. A fallen part goes `depth` tiles back from the front, and `rows` of its wall still stand. The
+last row of the block at the back always does. `row` of a hole counts from the back, and holes are 2 by 1, 2 by 2, 3 by 2 or
+4 by 3 tiles.
+
 **Roofs for buildings** are cut from a picture of a house whose ridge runs along the front:
 
 ```json

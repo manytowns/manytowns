@@ -226,6 +226,27 @@ import {
   whyNotCopied,
   type Copied,
 } from "./copy.ts";
+import {
+  aroundOf,
+  canFall,
+  FALLEN,
+  fallenPlace,
+  fallSize,
+  HOLE_NAMES,
+  holeSize,
+  holeSizes,
+  isPropped,
+  leastFallen,
+  mostFallen,
+  mostHoles,
+  refitted,
+  withCracks,
+  withFallen,
+  withHoles,
+  type Around,
+  type FallenPlace,
+  type FallSize,
+} from "./damage.ts";
 import { MapView, TILE } from "./map-view.ts";
 import { findThings } from "../src/plan/find-things.ts";
 import { shutTiles } from "./shut-tiles.ts";
@@ -4105,7 +4126,7 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
           ]
         : []),
       ...(at > 0 ? placeFields(record, at, apply) : []),
-      ...partForm(chosen, at > 0, (next) => apply(changePart(record, at, next))),
+      ...partForm(chosen, at > 0, aroundOf(all, at), (next) => apply(changePart(record, at, next))),
     ];
   }
 
@@ -4153,9 +4174,107 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
     ];
   }
 
+  /** What has come down of a flat block, holes in its roof, and cracks. */
+  function damageFields(
+    record: BuildingRecord,
+    around: Around,
+    change: (next: BuildingRecord) => void,
+  ): HTMLElement[] {
+    const { covered, foot } = around;
+    const place = fallenPlace(record);
+    const size = fallSize(record, foot);
+    const most = mostFallen(record, place, foot);
+    const holes = record.damage?.holes ?? [];
+    const room = Math.max(holes.length, mostHoles(record, covered));
+    const sizes = holeSizes(record, holes.length, covered);
+    const places = (Object.keys(FALLEN) as FallenPlace[]).filter((one) => canFall(record, one));
+    const dent = (name: string, key: keyof FallSize, least: number, words = tiles) =>
+      slider(
+        name,
+        { min: least, max: most[key], value: size[key] },
+        (value) => change(withFallen(record, place, { ...size, [key]: value }, foot)),
+        words,
+      );
+    return [
+      field(
+        "Fallen down",
+        select(
+          places.map((value) => ({ value, name: FALLEN[value] })),
+          place,
+          (value) => change(withFallen(record, value as FallenPlace)),
+        ),
+      ),
+      ...(place
+        ? [
+            ...(most.w > leastFallen(place) ? [dent("How wide", "w", leastFallen(place))] : []),
+            ...(most.depth > 1 ? [dent("How far back", "depth", 1)] : []),
+            dent("How far down", "down", 1, (value) =>
+              value === most.down ? (foot ? "To the roof below" : "To the ground") : tiles(value),
+            ),
+          ]
+        : []),
+      ...(isPropped(record, around)
+        ? [
+            h(
+              "p",
+              { className: "ms-hint" },
+              "Another part stands on it or before it, so it holds there.",
+            ),
+          ]
+        : []),
+      ...(room > 0
+        ? [
+            field(
+              "Holes in the roof",
+              select(
+                ["None", "One", "Two", "Three"]
+                  .slice(0, room + 1)
+                  .map((name, i) => ({ value: String(i), name })),
+                String(Math.min(3, holes.length)),
+                (value) => {
+                  const count = Number(value);
+                  const fits = holeSizes(record, count, covered);
+                  const wanted = holeSize(record);
+                  const best = fits.findLast((one) => one <= wanted) ?? 0;
+                  change(withHoles(record, count, best, covered));
+                },
+              ),
+            ),
+          ]
+        : []),
+      ...(holes.length
+        ? [
+            field(
+              "Size of the holes",
+              select(
+                sizes.map((size) => ({ value: String(size), name: HOLE_NAMES[size]! })),
+                String(holeSize(record)),
+                (value) => change(withHoles(record, holes.length, Number(value), covered)),
+              ),
+            ),
+            button("Move the holes", () =>
+              change(
+                withHoles(
+                  record,
+                  holes.length,
+                  holeSize(record),
+                  covered,
+                  Math.floor(Math.random() * 1e6),
+                ),
+              ),
+            ),
+          ]
+        : []),
+      tick("Cracks in the walls", record.damage?.cracked === true, (on) =>
+        change(withCracks(record, on)),
+      ),
+    ];
+  }
+
   function partForm(
     record: BuildingRecord,
     isAdded: boolean,
+    around: Around,
     apply: (next: BuildingRecord) => void,
   ): HTMLElement[] {
     const change = (next: BuildingRecord) => apply(withRoomForIron(next));
@@ -4250,14 +4369,22 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
       return { min: aside, max: Math.max(aside, width - aside - doorWidth) };
     };
     /** With corners that have room, and its door in the straight part of the front. */
-    const fitted = ({ corners, ...next }: BuildingRecord): BuildingRecord => {
+    const fitted = (
+      { corners, ...next }: BuildingRecord,
+      was: BuildingRecord = record,
+    ): BuildingRecord => {
       const most = corners && mostCorner(corners.shape, next);
       const made: BuildingRecord = most
         ? { ...next, corners: { ...corners, size: Math.min(corners.size, most) } }
         : next;
-      if (!made.door) return made;
+      if (!made.door) return was.damage ? madeSafe(made, was) : made;
       const { min, max } = doorRange(made);
+      if (made.kind === "block" && was.damage) return madeSafe(made, was);
       return { ...made, door: { ...made.door, col: Math.min(max, Math.max(min, made.door.col)) } };
+    };
+    const madeSafe = (next: BuildingRecord, was: BuildingRecord) => {
+      const hung = next.door && PIECES[next.door.prefab];
+      return refitted(next, was, { w: hung?.w ?? 1, h: hung?.h ?? 2 }, doorRange(next));
     };
     const mostCorner = (shape: BlockCorners["shape"], { width: w, depth }: BuildingRecord) =>
       Math.min(MOST_CORNER[shape], Math.floor(Math.min(w, depth) / 2));
@@ -4364,7 +4491,7 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
                 max: BLOCK_WALL_ROWS.max,
                 value: blockWallRows(record),
               },
-              (wallRows) => change({ ...record, wallRows }),
+              (wallRows) => change(fitted({ ...record, wallRows })),
               tiles,
             ),
             ...(canBend(record)
@@ -4403,6 +4530,7 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
                     : []),
                 ]
               : []),
+            ...damageFields(record, around, (next) => change(fitted(next, next))),
           ]
         : []),
       field(
@@ -4508,7 +4636,7 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
                 ...doorRange(record),
                 value: record.door.col,
               },
-              (col) => change({ ...record, door: { ...record.door!, col } }),
+              (col) => change(fitted({ ...record, door: { ...record.door!, col } })),
               (v) => `${v} from the left`,
             ),
           ]

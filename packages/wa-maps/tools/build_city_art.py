@@ -21,6 +21,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 import bent_walls
+import broken_walls
 from drawn_art_kit import SHADOW, Sprite, load_master_palette, load_palette, ramp
 
 REPO = Path(__file__).resolve().parents[3]
@@ -700,6 +701,10 @@ def main() -> None:
         sheet = corner_sheet(victorian, wall, edges[f"PARAPET_{name}"], list(laid.values()))
         file = f"city-corners-{name.lower().replace('_', '-')}.png"
         sheet.save(REPO / "assets/lpc-city-fronts" / file, optimize=True)
+    middles = [tile(victorian, *middle) for _, middle, _, _ in WALLS.values()]
+    damage = broken_walls.broken_sheet([lambda _kind, wall=wall: wall for wall in middles])
+    damage.save(REPO / "assets/lpc-city-fronts/city-damage.png", optimize=True)
+    OUT_TS.with_name("broken-walls.generated.ts").write_text(broken_walls.table())
     rows = [
         f"  {name}: {{ " + ", ".join(f"{key}: {value}" for key, value in at.items()) + " },"
         for name, at in sorted(places.items())

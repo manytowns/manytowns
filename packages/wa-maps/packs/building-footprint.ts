@@ -7,6 +7,7 @@
  */
 import { assembly, blockGroup } from "./building-assembly.ts";
 import { cornerColumns } from "./bent-walls.ts";
+import { standsAt } from "./broken-walls.ts";
 import { buildingIronwork, type Ironwork } from "./balconies.ts";
 import {
   MANSARD_SCAFFOLD,
@@ -470,6 +471,9 @@ export function facadeFitError(
     const col = record.door?.col ?? 0;
     if (door && record.door && (col < aside || col + door.w > record.width - aside)) {
       return "a door goes in the straight part of the front, between the corners";
+    }
+    if (door && record.door && !standsAt(record, col, door.w, door.h)) {
+      return "a door goes where the front still stands";
     }
     if (door && door.h > rows) return `that door is ${door.h} tiles tall, and the wall is ${rows}`;
     if (window && window.h > rows) {

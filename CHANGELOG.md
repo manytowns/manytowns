@@ -139,6 +139,10 @@ What changed for people who play or run a game, newest first.
 - **Angled and round walls.** "Corners" in the map maker cuts off the corners of a flat block or makes them round, up to a
   whole round tower, in every brick and in your own walls and roofs. People can walk close past them. Run `dropped-art`
   again to have them for walls of your own.
+- **Damaged and collapsed buildings.** In the map maker a flat block can have a corner or the middle of its front fallen
+  down, with rubble and dark rooms behind it, and holes in its roof and cracks in its walls. It works with every brick, on
+  floors on top, and with your own walls once you run `dropped-art` again. That also gives round and angled corners of your
+  own walls the same color as the rest.
 - **Your own doors and windows for buildings.** Say in `dropped-art/look.html` that a thing is a door or a window, or write
   `hangs` in the file beside its sheet, and every building can have it. The map maker shows your own walls, roofs, doors
   and windows as pictures. A game or a setting can list windows as well as doors in `props/pieces.json`.

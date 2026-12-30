@@ -29,7 +29,8 @@ import {
   type WallFamily,
 } from "../../../packs/building-bands.ts";
 import { bentTile } from "../../../packs/bent-walls.ts";
-import { blockGroup, canBend, cornerArt } from "../../../packs/building-assembly.ts";
+import { stampBroken } from "./broken-walls.ts";
+import { blockGroup, canBend, cornerArt, damageArt } from "../../../packs/building-assembly.ts";
 import { blockParts } from "../../../packs/building-footprint.ts";
 import { gameTops, type GameWall } from "../../game-props.ts";
 import {
@@ -678,10 +679,18 @@ export function withBandedBuildings<TBase extends Ctor<RoomBuilderCore & WithPre
 
       // How many layers over whoever walks by each tile has, by the row they are anchored on.
       const layers = new Map<string, number>();
-      for (const { x, y, of, kind, around, raised, bent, over } of cells) {
+      const broken = new Map<string, number>();
+      const laid: Parameters<typeof stampBroken>[0] = (layer, { x, y }, { pack, row, col }) =>
+        this.stampInto(this.layer(layer), x, y, this.tileAt(pack, row, col), false);
+      for (const cell of cells) {
+        const { x, y, of, kind, around, raised, bent, over } = cell;
         const { fam, top, flat, bent: turned } = arts[of]!;
         const { y: back, depth } = blocks[of]!.record;
         const row = back + depth - 1;
+        if (cell.broken || cell.crack) {
+          stampBroken(laid, cell, row, damageArt(blocks[of]!.record), broken);
+          if (cell.gone) continue;
+        }
         if (bent !== undefined) {
           const { wall, top: roof, edge } = turned!;
           const isAbove = kind === "roof" || raised || over !== undefined;
@@ -757,7 +766,9 @@ export function withBandedBuildings<TBase extends Ctor<RoomBuilderCore & WithPre
       }
 
       const walls = new Map(
-        cells.filter(({ kind }) => kind === "wall").map((cell) => [`${cell.x},${cell.y}`, cell]),
+        cells
+          .filter(({ kind, gone }) => kind === "wall" && !gone)
+          .map((cell) => [`${cell.x},${cell.y}`, cell]),
       );
       blocks.forEach(({ record, door, windows = [] }, of) => {
         const row = record.y + record.depth - 1;
