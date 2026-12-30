@@ -34,7 +34,8 @@ export function fallenHere(world: World) {
     const part = Math.min(1, (time - glidedAt) / GLIDE_MS);
     glidedAt = time;
     const from = place ?? goal;
-    place = { x: from.x + (goal.x - from.x) * part, y: from.y + (goal.y - from.y) * part };
+    const { z } = goal;
+    place = { x: from.x + (goal.x - from.x) * part, y: from.y + (goal.y - from.y) * part, z };
     world.put(place);
     requestAnimationFrame(glide);
   }

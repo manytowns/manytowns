@@ -11,6 +11,8 @@
 export interface Place {
   x: number;
   y: number;
+  /** Above 0 for whoever is on a roof. They are drawn at `y`, further up than the ground under it. */
+  z?: number;
 }
 export type Faces = "up" | "down" | "left" | "right";
 

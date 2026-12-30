@@ -1,6 +1,7 @@
 /** Sitting on what stands about: the prompt at a chair, a tap on one, and who sits where. */
 import { movesOf } from "../../../packages/api/src/chat/rp-moves.ts";
 import type { Facing } from "../world/facing";
+import { heightOf } from "../world/roofs.ts";
 import { type Point, TILE } from "../world/room.ts";
 import { isNear, isSameSeat, type Seat, seatAhead, type Seated } from "../world/seats.ts";
 import type { gameScreen } from "./ui";
@@ -125,7 +126,9 @@ export function seatsHere(game: {
     press({ x, y }: Point): boolean {
       const [column, row] = [Math.floor(x / TILE), Math.floor(y / TILE)];
       const seat = seats.find((one) => one.column === column && one.row === row);
-      if (!seat || !isFree(seat) || !canSit()) return false;
+      const me = game.feet();
+      const isUpThere = me && heightOf(me) === (seat?.level ?? 0);
+      if (!seat || !isUpThere || !isFree(seat) || !canSit()) return false;
       void (async () => {
         const at = game.feet();
         if (at && !isNear(at, seat)) await game.walk(seat);

@@ -2,16 +2,16 @@
   "schemaVersion": "build-manifest@1",
   "fixtureProfile": "hermetic-substitute",
   "publishable": false,
-  "contentHash": "708320350b774eb65339a337dc18688e2780e398fb0e9c2ea184ec313849d9b9",
-  "inputSnapshotHash": "be5cc8333bf5ba63832b59e02eb9af5f13ebdf947841b3f0b452f09e1b2ee6bd",
+  "contentHash": "76cbd8d835098ac089af6b557a2f4c8b7a641d6432312c30b2d112db07680603",
+  "inputSnapshotHash": "fbc1cb49f18eb5d07e5f2a61764294bb6c2e37d48a4b8f492de2bb2a54bb06e2",
   "generator": {
     "schemaVersion": "compiler-fingerprint@1",
     "packageVersion": "0.0.1",
-    "gitCommitSha": "40f44bd94d1cdaed849650ccdb728c286017bb93",
+    "gitCommitSha": "5a04ec21a7a5ca199fa112bf997ee3ff16c4eebc",
     "gitState": "clean",
-    "sourceTreeSha256": "a41271d9712f5e31b56415e6470abae98532f6dfbc2a3b513f6b93c8b731235a",
+    "sourceTreeSha256": "220df7847e8f2926faa9509b66c6a35ed0b4cca4aa15ed4e49958bbbaec92877",
     "dirtySourceManifestSha256": null,
-    "generatorVersion": "0.0.1+git.40f44bd94d1c",
+    "generatorVersion": "0.0.1+git.5a04ec21a7a5",
     "mapSchemaVersion": "map-ir@1",
     "worldSchemaVersion": "world-spec@1",
     "roomSchemaVersion": "room-spec@1",
@@ -27,14 +27,14 @@
   "buildInputs": {
     "path": "build-inputs.json",
     "role": "input-snapshot",
-    "sha256": "4ec38ecc681eeee1dead353c05fe05993be79385141a5942d40ccf6c8e9f4ef8",
-    "byteLength": 15035
+    "sha256": "463715c29eeabf414520c7c0c08226d222f4671d8ce01f2a6eed524e118a2e4e",
+    "byteLength": 15092
   },
   "validationReport": {
     "path": "validation-report.json",
     "role": "validation-report",
-    "sha256": "fdf415d0ff4daad652575d2005d7a7e2272098bd7ff4f85ba481ea4a45ab3a5d",
-    "byteLength": 426733
+    "sha256": "444ecd1fc08210da2a39b7cd09ad4579c66876819244f1d08efef0f729020a47",
+    "byteLength": 445619
   },
   "compatibilityProfile": {
     "oracleSha256": "c928bfd948d98f0549dbd3aa2bbafb92f5b500dc273644f59745a262f227a073",
@@ -217,8 +217,14 @@
     {
       "path": "ATTRIBUTION.md",
       "role": "attribution",
-      "sha256": "c7862c2364fb5178c68679f69e1399565bc1d9aa1f12a9bdecea066df61eab36",
-      "byteLength": 18879
+      "sha256": "5f4b3654365eec6c4d1820d77c331654336a876601de6dd3944f21e5715cc2d0",
+      "byteLength": 19456
+    },
+    {
+      "path": "credits/building-fittings/CREDITS.txt",
+      "role": "attribution",
+      "sha256": "b273f0d85f7e5be0a9cd00c77b5c1e115f20887c28196bf08465470ba12db0ab",
+      "byteLength": 636
     },
     {
       "path": "credits/lpc-beach-desert/lpc-beach-desert/CREDITS-beach-desert.txt",
@@ -413,6 +419,12 @@
       "byteLength": 746
     },
     {
+      "path": "credits/lpc-sloped-roofs/CREDITS.txt",
+      "role": "attribution",
+      "sha256": "21292924a83136998ad89d9cb6a76675c46653b06deb916e8d1f75e18b729f2f",
+      "byteLength": 784
+    },
+    {
       "path": "credits/lpc-streets-bc16/SOURCE.txt",
       "role": "attribution",
       "sha256": "fe44a98187ed9156721347294fc30e62ece2400659574dc41a281482b0831b19",
@@ -515,6 +527,12 @@
       "byteLength": 12516
     },
     {
+      "path": "lobby/tilesets/building-fittings.png",
+      "role": "tileset",
+      "sha256": "82deaf99303bf6ac0fa20278b7684f0cb3891e8f7d94cf84c850c323a935f117",
+      "byteLength": 4054
+    },
+    {
       "path": "lobby/tilesets/city-corners-brown.png",
       "role": "tileset",
       "sha256": "5200605c0664405466f183e8a0be5e956d8f9caaaffe1937818ea24ec75d53f4",
@@ -573,6 +591,12 @@
       "role": "tileset",
       "sha256": "52ae0fd71008672bb10450a1c0b09fc2b4d982dda0d5866e73e2c2388a30e2e7",
       "byteLength": 25122
+    },
+    {
+      "path": "lobby/tilesets/city-damage.png",
+      "role": "tileset",
+      "sha256": "90ec59f5592290ec52b5238a04bb7984a1a7d6ee20501116ba6c3e2d44afc938",
+      "byteLength": 32445
     },
     {
       "path": "lobby/tilesets/city-fronts.png",
@@ -1229,6 +1253,66 @@
       "byteLength": 5978
     },
     {
+      "path": "lobby/tilesets/sloped-brown-shingle.png",
+      "role": "tileset",
+      "sha256": "31988c0cd07c54ac96163570b5e4cff9707eee444776a6c561f155da0e4e1b76",
+      "byteLength": 15525
+    },
+    {
+      "path": "lobby/tilesets/sloped-cobalt.png",
+      "role": "tileset",
+      "sha256": "78da30bc847ab46ac41641cbc09a9152c0588a7dc4f4c6d341da872ae62585d3",
+      "byteLength": 15529
+    },
+    {
+      "path": "lobby/tilesets/sloped-dark-green.png",
+      "role": "tileset",
+      "sha256": "3085b27cfca3abe0ebbdd16f95d87fbf112a7ad420ed1fd8fbe3ce078d7f75ee",
+      "byteLength": 15528
+    },
+    {
+      "path": "lobby/tilesets/sloped-dark-slate.png",
+      "role": "tileset",
+      "sha256": "5de6911a109345a070bf9a78bf6749fa06b72f68278d8ec6b5711130241741ba",
+      "byteLength": 15592
+    },
+    {
+      "path": "lobby/tilesets/sloped-green-shingle.png",
+      "role": "tileset",
+      "sha256": "453b50e69d87a4366a3d4a042b08caad1480ee87232aff0a2c5c0ae8ff53358d",
+      "byteLength": 15554
+    },
+    {
+      "path": "lobby/tilesets/sloped-maroon.png",
+      "role": "tileset",
+      "sha256": "070f55e9a005da53ccf5628fcd81ba079c25391cc3153c3271b04157b68590b7",
+      "byteLength": 15522
+    },
+    {
+      "path": "lobby/tilesets/sloped-red-tile.png",
+      "role": "tileset",
+      "sha256": "bcf6f4a56576620d34a19258ee1520c478b6eb4291d19a461e6430e8a05084df",
+      "byteLength": 15499
+    },
+    {
+      "path": "lobby/tilesets/sloped-slate-mauve.png",
+      "role": "tileset",
+      "sha256": "e48aa4b141d31e49c469cd7d1ecc2d179b08ffe8a3765c4d511cdbaa6a13822d",
+      "byteLength": 15486
+    },
+    {
+      "path": "lobby/tilesets/sloped-slate-pale.png",
+      "role": "tileset",
+      "sha256": "e610233321ed4aab701441450890c80388e9bfc71935bba20eb394fc698c21f1",
+      "byteLength": 15501
+    },
+    {
+      "path": "lobby/tilesets/sloped-white-shake.png",
+      "role": "tileset",
+      "sha256": "b4ec5d64d75c81572566e68e6c66aa09f0d0474654b76dc1e5736c0056c28631",
+      "byteLength": 15492
+    },
+    {
       "path": "lobby/tilesets/synthetic.png",
       "role": "tileset",
       "sha256": "a7404e1191a54b5d7b501d62f175cbb57fa9eed5aa41b7ffc68ff7d4ec8a6e90",
@@ -1515,20 +1599,20 @@
     {
       "path": "artifact-digests.json",
       "role": "metadata",
-      "sha256": "b58758c414ed2f5c56c691ec0b1b046a6c5efdeb9e1a86ad6ce7bc794421f6bf",
-      "byteLength": 50460
+      "sha256": "4303a1bbec67b51f5814e341dffc37d8f8cc10ef4f722205d05450e15150cbb2",
+      "byteLength": 53284
     },
     {
       "path": "build-inputs.json",
       "role": "input-snapshot",
-      "sha256": "4ec38ecc681eeee1dead353c05fe05993be79385141a5942d40ccf6c8e9f4ef8",
-      "byteLength": 15035
+      "sha256": "463715c29eeabf414520c7c0c08226d222f4671d8ce01f2a6eed524e118a2e4e",
+      "byteLength": 15092
     },
     {
       "path": "inputs/asset-catalog.json",
       "role": "input-snapshot",
-      "sha256": "2d14918529a21847ee125b5a8820e812f5e7345b1f9c6b3c10e0e4c7b369f28b",
-      "byteLength": 50316
+      "sha256": "eb93010dc09418d0a629e967d3a91e0453ccdb25880e0fecbceed9a1b79fac02",
+      "byteLength": 52045
     },
     {
       "path": "inputs/compatibility/api-world-registry-oracle.json",
@@ -1623,8 +1707,8 @@
     {
       "path": "inputs/runtime-source-manifest.json",
       "role": "input-snapshot",
-      "sha256": "a1e3cf05aa00716b4cf570ae880e9956fa32995e5dc79db5d4cdc4be000091bc",
-      "byteLength": 132389
+      "sha256": "8a9d2c97ff5cae6c98cd5c30e97070527f0fb408bc41368c6148480317671555",
+      "byteLength": 141798
     },
     {
       "path": "inputs/sprite-prefabs.json",
@@ -1641,8 +1725,8 @@
     {
       "path": "validation-report.json",
       "role": "validation-report",
-      "sha256": "fdf415d0ff4daad652575d2005d7a7e2272098bd7ff4f85ba481ea4a45ab3a5d",
-      "byteLength": 426733
+      "sha256": "444ecd1fc08210da2a39b7cd09ad4579c66876819244f1d08efef0f729020a47",
+      "byteLength": 445619
     }
   ],
   "dependencies": [
@@ -1675,6 +1759,33 @@
           ],
           "creditsFile": "CREDITS.txt",
           "creditFiles": [{ "folder": "lpc-building-fronts", "path": "CREDITS.txt" }],
+          "sourceMode": "catalog-proxy"
+        }
+      ]
+    },
+    {
+      "id": "pack.building-fittings",
+      "kind": "asset-pack",
+      "version": "compatibility-fixture-pack-v1",
+      "contentSha256": "0870d9faf799523357f8cb0f4d24ead73ff55db8a2982d3e4c5892b4d62e5f48",
+      "catalogEntryIds": ["building-fittings"],
+      "sourceInputKind": "deterministic-fixture-atlas",
+      "sourceInputSha256": ["07f2392ac4e6052302a87cd7b60402376775b5b7053d3b47dddcdb5534561e06"],
+      "emittedArtifactPaths": ["lobby/tilesets/building-fittings.png"],
+      "electedLicenseIds": ["CC-BY-SA-4.0"],
+      "attributionPaths": ["ATTRIBUTION.md", "credits/building-fittings/CREDITS.txt"],
+      "registeredPackName": "building-fittings",
+      "catalogRecords": [
+        {
+          "folder": "building-fittings",
+          "title": "What hangs on walls and stands on flat roofs",
+          "vendor": "Manytowns, with AI tools",
+          "originUrls": ["https://github.com/manytowns/manytowns"],
+          "electedLicense": "CC-BY-SA-4.0",
+          "licenseEvidence": "CREDITS.txt",
+          "authors": ["Manytowns, with AI tools"],
+          "creditsFile": "CREDITS.txt",
+          "creditFiles": [{ "folder": "building-fittings", "path": "CREDITS.txt" }],
           "sourceMode": "catalog-proxy"
         }
       ]
@@ -2042,6 +2153,45 @@
       "electedLicenseIds": ["CC-BY-SA-4.0"],
       "attributionPaths": ["ATTRIBUTION.md", "credits/lpc-city-fronts/CREDITS.txt"],
       "registeredPackName": "city-corners-tan",
+      "catalogRecords": [
+        {
+          "folder": "lpc-city-fronts",
+          "title": "[LPC] Victorian Buildings, fronts and roofs for a modern street",
+          "vendor": "bluecarrot16",
+          "originUrls": [
+            "https://opengameart.org/content/lpc-victorian-buildings",
+            "https://opengameart.org/content/lpc-streets"
+          ],
+          "electedLicense": "CC-BY-SA-4.0",
+          "licenseEvidence": "CREDITS.txt (both packs' own, with what was changed)",
+          "authors": [
+            "bluecarrot16",
+            "Lanea Zimmerman (Sharm)",
+            "Casper Nilsson",
+            "Lyndsay Takacs (cyanowl)",
+            "Stephen Challener (Redshrike)",
+            "Baŝto",
+            "Skorpio",
+            "project (composition and drawings)"
+          ],
+          "creditsFile": "CREDITS.txt",
+          "creditFiles": [{ "folder": "lpc-city-fronts", "path": "CREDITS.txt" }],
+          "sourceMode": "catalog-proxy"
+        }
+      ]
+    },
+    {
+      "id": "pack.city-damage",
+      "kind": "asset-pack",
+      "version": "compatibility-fixture-pack-v1",
+      "contentSha256": "9f0fa70d1f9fb7ff3d72f223c06d6d8e25fb92fd7b5f62cedd238f06d7d1fcab",
+      "catalogEntryIds": ["lpc-city-fronts"],
+      "sourceInputKind": "deterministic-fixture-atlas",
+      "sourceInputSha256": ["3377110c78f425d6628fcd8a5b6d9102badb475e259a0c47caf00f1a6e08a648"],
+      "emittedArtifactPaths": ["lobby/tilesets/city-damage.png"],
+      "electedLicenseIds": ["CC-BY-SA-4.0"],
+      "attributionPaths": ["ATTRIBUTION.md", "credits/lpc-city-fronts/CREDITS.txt"],
+      "registeredPackName": "city-damage",
       "catalogRecords": [
         {
           "folder": "lpc-city-fronts",
@@ -38027,6 +38177,376 @@
       ]
     },
     {
+      "id": "pack.sloped-brown-shingle",
+      "kind": "asset-pack",
+      "version": "compatibility-fixture-pack-v1",
+      "contentSha256": "c317ad707796ae9beaff452590a7e8648979373622a6bc67dc468dea23c342e9",
+      "catalogEntryIds": ["lpc-sloped-roofs"],
+      "sourceInputKind": "deterministic-fixture-atlas",
+      "sourceInputSha256": ["d8179b3dce6be924dc55ea9d37ca4f234ad27c47d08f8c94b93b361560484afd"],
+      "emittedArtifactPaths": ["lobby/tilesets/sloped-brown-shingle.png"],
+      "electedLicenseIds": ["CC-BY-SA-3.0"],
+      "attributionPaths": ["ATTRIBUTION.md", "credits/lpc-sloped-roofs/CREDITS.txt"],
+      "registeredPackName": "sloped-brown-shingle",
+      "catalogRecords": [
+        {
+          "folder": "lpc-sloped-roofs",
+          "title": "[LPC] Roofs, joined at corners",
+          "vendor": "bluecarrot16",
+          "originUrls": ["https://opengameart.org/content/lpc-roofs"],
+          "electedLicense": "CC-BY-SA-3.0",
+          "licenseEvidence": "CREDITS.txt (the pack's own, with what was changed)",
+          "authors": [
+            "bluecarrot16",
+            "Lanea Zimmerman (Sharm)",
+            "Michele Bucelli (Buch)",
+            "Casper Nilsson",
+            "Xenodora",
+            "Keith Karnage",
+            "NaRNeRZz",
+            "Talon (Talosaurus)",
+            "William Thompson"
+          ],
+          "creditsFile": "CREDITS.txt",
+          "creditFiles": [{ "folder": "lpc-sloped-roofs", "path": "CREDITS.txt" }],
+          "sourceMode": "catalog-proxy"
+        }
+      ]
+    },
+    {
+      "id": "pack.sloped-cobalt",
+      "kind": "asset-pack",
+      "version": "compatibility-fixture-pack-v1",
+      "contentSha256": "7880fa53068c559d4685152c9a1f4323be921ec38b6d1b4b7519eb3a0ae56527",
+      "catalogEntryIds": ["lpc-sloped-roofs"],
+      "sourceInputKind": "deterministic-fixture-atlas",
+      "sourceInputSha256": ["b3e1c115277b3fb1497559a5378ec1694791c6b39ed1150045bd98deab8df340"],
+      "emittedArtifactPaths": ["lobby/tilesets/sloped-cobalt.png"],
+      "electedLicenseIds": ["CC-BY-SA-3.0"],
+      "attributionPaths": ["ATTRIBUTION.md", "credits/lpc-sloped-roofs/CREDITS.txt"],
+      "registeredPackName": "sloped-cobalt",
+      "catalogRecords": [
+        {
+          "folder": "lpc-sloped-roofs",
+          "title": "[LPC] Roofs, joined at corners",
+          "vendor": "bluecarrot16",
+          "originUrls": ["https://opengameart.org/content/lpc-roofs"],
+          "electedLicense": "CC-BY-SA-3.0",
+          "licenseEvidence": "CREDITS.txt (the pack's own, with what was changed)",
+          "authors": [
+            "bluecarrot16",
+            "Lanea Zimmerman (Sharm)",
+            "Michele Bucelli (Buch)",
+            "Casper Nilsson",
+            "Xenodora",
+            "Keith Karnage",
+            "NaRNeRZz",
+            "Talon (Talosaurus)",
+            "William Thompson"
+          ],
+          "creditsFile": "CREDITS.txt",
+          "creditFiles": [{ "folder": "lpc-sloped-roofs", "path": "CREDITS.txt" }],
+          "sourceMode": "catalog-proxy"
+        }
+      ]
+    },
+    {
+      "id": "pack.sloped-dark-green",
+      "kind": "asset-pack",
+      "version": "compatibility-fixture-pack-v1",
+      "contentSha256": "7088dfb9e71c54fd51838a275141fb5d5085da0378a941f9d676811cbf9d934f",
+      "catalogEntryIds": ["lpc-sloped-roofs"],
+      "sourceInputKind": "deterministic-fixture-atlas",
+      "sourceInputSha256": ["95828a39772e99e6a955e3e08a108e36c05dec5b014ac7875b9891e2a09ca904"],
+      "emittedArtifactPaths": ["lobby/tilesets/sloped-dark-green.png"],
+      "electedLicenseIds": ["CC-BY-SA-3.0"],
+      "attributionPaths": ["ATTRIBUTION.md", "credits/lpc-sloped-roofs/CREDITS.txt"],
+      "registeredPackName": "sloped-dark-green",
+      "catalogRecords": [
+        {
+          "folder": "lpc-sloped-roofs",
+          "title": "[LPC] Roofs, joined at corners",
+          "vendor": "bluecarrot16",
+          "originUrls": ["https://opengameart.org/content/lpc-roofs"],
+          "electedLicense": "CC-BY-SA-3.0",
+          "licenseEvidence": "CREDITS.txt (the pack's own, with what was changed)",
+          "authors": [
+            "bluecarrot16",
+            "Lanea Zimmerman (Sharm)",
+            "Michele Bucelli (Buch)",
+            "Casper Nilsson",
+            "Xenodora",
+            "Keith Karnage",
+            "NaRNeRZz",
+            "Talon (Talosaurus)",
+            "William Thompson"
+          ],
+          "creditsFile": "CREDITS.txt",
+          "creditFiles": [{ "folder": "lpc-sloped-roofs", "path": "CREDITS.txt" }],
+          "sourceMode": "catalog-proxy"
+        }
+      ]
+    },
+    {
+      "id": "pack.sloped-dark-slate",
+      "kind": "asset-pack",
+      "version": "compatibility-fixture-pack-v1",
+      "contentSha256": "1d2f21c4244d1ec219efd75c94306b04568ec3f542c8206943789be970626261",
+      "catalogEntryIds": ["lpc-sloped-roofs"],
+      "sourceInputKind": "deterministic-fixture-atlas",
+      "sourceInputSha256": ["8aaa7d069598643e7ae5bd7602e99796523f6855ca6f8231bcd687ceba42b7fa"],
+      "emittedArtifactPaths": ["lobby/tilesets/sloped-dark-slate.png"],
+      "electedLicenseIds": ["CC-BY-SA-3.0"],
+      "attributionPaths": ["ATTRIBUTION.md", "credits/lpc-sloped-roofs/CREDITS.txt"],
+      "registeredPackName": "sloped-dark-slate",
+      "catalogRecords": [
+        {
+          "folder": "lpc-sloped-roofs",
+          "title": "[LPC] Roofs, joined at corners",
+          "vendor": "bluecarrot16",
+          "originUrls": ["https://opengameart.org/content/lpc-roofs"],
+          "electedLicense": "CC-BY-SA-3.0",
+          "licenseEvidence": "CREDITS.txt (the pack's own, with what was changed)",
+          "authors": [
+            "bluecarrot16",
+            "Lanea Zimmerman (Sharm)",
+            "Michele Bucelli (Buch)",
+            "Casper Nilsson",
+            "Xenodora",
+            "Keith Karnage",
+            "NaRNeRZz",
+            "Talon (Talosaurus)",
+            "William Thompson"
+          ],
+          "creditsFile": "CREDITS.txt",
+          "creditFiles": [{ "folder": "lpc-sloped-roofs", "path": "CREDITS.txt" }],
+          "sourceMode": "catalog-proxy"
+        }
+      ]
+    },
+    {
+      "id": "pack.sloped-green-shingle",
+      "kind": "asset-pack",
+      "version": "compatibility-fixture-pack-v1",
+      "contentSha256": "c93d5aafc3c01784bb4b703af64b87bab84aa65263f1a44538bff6af339ae327",
+      "catalogEntryIds": ["lpc-sloped-roofs"],
+      "sourceInputKind": "deterministic-fixture-atlas",
+      "sourceInputSha256": ["535309c2bb81962f3dc95201e2d3361c2991d1a89f5e7c9cb8f259a418dd9408"],
+      "emittedArtifactPaths": ["lobby/tilesets/sloped-green-shingle.png"],
+      "electedLicenseIds": ["CC-BY-SA-3.0"],
+      "attributionPaths": ["ATTRIBUTION.md", "credits/lpc-sloped-roofs/CREDITS.txt"],
+      "registeredPackName": "sloped-green-shingle",
+      "catalogRecords": [
+        {
+          "folder": "lpc-sloped-roofs",
+          "title": "[LPC] Roofs, joined at corners",
+          "vendor": "bluecarrot16",
+          "originUrls": ["https://opengameart.org/content/lpc-roofs"],
+          "electedLicense": "CC-BY-SA-3.0",
+          "licenseEvidence": "CREDITS.txt (the pack's own, with what was changed)",
+          "authors": [
+            "bluecarrot16",
+            "Lanea Zimmerman (Sharm)",
+            "Michele Bucelli (Buch)",
+            "Casper Nilsson",
+            "Xenodora",
+            "Keith Karnage",
+            "NaRNeRZz",
+            "Talon (Talosaurus)",
+            "William Thompson"
+          ],
+          "creditsFile": "CREDITS.txt",
+          "creditFiles": [{ "folder": "lpc-sloped-roofs", "path": "CREDITS.txt" }],
+          "sourceMode": "catalog-proxy"
+        }
+      ]
+    },
+    {
+      "id": "pack.sloped-maroon",
+      "kind": "asset-pack",
+      "version": "compatibility-fixture-pack-v1",
+      "contentSha256": "e86f234103fd2c19b533e904a00c5f3d1eab52d45153b24c0724998dc0155ff0",
+      "catalogEntryIds": ["lpc-sloped-roofs"],
+      "sourceInputKind": "deterministic-fixture-atlas",
+      "sourceInputSha256": ["f876c6bf7cc65d508d4b2a3b3f6887b2b3a64af5edc306871af749fa4af93d5e"],
+      "emittedArtifactPaths": ["lobby/tilesets/sloped-maroon.png"],
+      "electedLicenseIds": ["CC-BY-SA-3.0"],
+      "attributionPaths": ["ATTRIBUTION.md", "credits/lpc-sloped-roofs/CREDITS.txt"],
+      "registeredPackName": "sloped-maroon",
+      "catalogRecords": [
+        {
+          "folder": "lpc-sloped-roofs",
+          "title": "[LPC] Roofs, joined at corners",
+          "vendor": "bluecarrot16",
+          "originUrls": ["https://opengameart.org/content/lpc-roofs"],
+          "electedLicense": "CC-BY-SA-3.0",
+          "licenseEvidence": "CREDITS.txt (the pack's own, with what was changed)",
+          "authors": [
+            "bluecarrot16",
+            "Lanea Zimmerman (Sharm)",
+            "Michele Bucelli (Buch)",
+            "Casper Nilsson",
+            "Xenodora",
+            "Keith Karnage",
+            "NaRNeRZz",
+            "Talon (Talosaurus)",
+            "William Thompson"
+          ],
+          "creditsFile": "CREDITS.txt",
+          "creditFiles": [{ "folder": "lpc-sloped-roofs", "path": "CREDITS.txt" }],
+          "sourceMode": "catalog-proxy"
+        }
+      ]
+    },
+    {
+      "id": "pack.sloped-red-tile",
+      "kind": "asset-pack",
+      "version": "compatibility-fixture-pack-v1",
+      "contentSha256": "7651e43dd7a1baa9887e80255ce94c89e4de60260c4e2a9fb539efb47e5f64bc",
+      "catalogEntryIds": ["lpc-sloped-roofs"],
+      "sourceInputKind": "deterministic-fixture-atlas",
+      "sourceInputSha256": ["7969e6ae6251d1ffc62771f41e1ed9483ab4f77fa5f371dde901b6bd1cf1f199"],
+      "emittedArtifactPaths": ["lobby/tilesets/sloped-red-tile.png"],
+      "electedLicenseIds": ["CC-BY-SA-3.0"],
+      "attributionPaths": ["ATTRIBUTION.md", "credits/lpc-sloped-roofs/CREDITS.txt"],
+      "registeredPackName": "sloped-red-tile",
+      "catalogRecords": [
+        {
+          "folder": "lpc-sloped-roofs",
+          "title": "[LPC] Roofs, joined at corners",
+          "vendor": "bluecarrot16",
+          "originUrls": ["https://opengameart.org/content/lpc-roofs"],
+          "electedLicense": "CC-BY-SA-3.0",
+          "licenseEvidence": "CREDITS.txt (the pack's own, with what was changed)",
+          "authors": [
+            "bluecarrot16",
+            "Lanea Zimmerman (Sharm)",
+            "Michele Bucelli (Buch)",
+            "Casper Nilsson",
+            "Xenodora",
+            "Keith Karnage",
+            "NaRNeRZz",
+            "Talon (Talosaurus)",
+            "William Thompson"
+          ],
+          "creditsFile": "CREDITS.txt",
+          "creditFiles": [{ "folder": "lpc-sloped-roofs", "path": "CREDITS.txt" }],
+          "sourceMode": "catalog-proxy"
+        }
+      ]
+    },
+    {
+      "id": "pack.sloped-slate-mauve",
+      "kind": "asset-pack",
+      "version": "compatibility-fixture-pack-v1",
+      "contentSha256": "1071105cbb50747a200d660306da3cbfa50981af4037e5a2986a57bcfeae8c74",
+      "catalogEntryIds": ["lpc-sloped-roofs"],
+      "sourceInputKind": "deterministic-fixture-atlas",
+      "sourceInputSha256": ["0b63f6347eb5deaf53c2be277639f1374f77361cbefe02c80c93787fd51e095a"],
+      "emittedArtifactPaths": ["lobby/tilesets/sloped-slate-mauve.png"],
+      "electedLicenseIds": ["CC-BY-SA-3.0"],
+      "attributionPaths": ["ATTRIBUTION.md", "credits/lpc-sloped-roofs/CREDITS.txt"],
+      "registeredPackName": "sloped-slate-mauve",
+      "catalogRecords": [
+        {
+          "folder": "lpc-sloped-roofs",
+          "title": "[LPC] Roofs, joined at corners",
+          "vendor": "bluecarrot16",
+          "originUrls": ["https://opengameart.org/content/lpc-roofs"],
+          "electedLicense": "CC-BY-SA-3.0",
+          "licenseEvidence": "CREDITS.txt (the pack's own, with what was changed)",
+          "authors": [
+            "bluecarrot16",
+            "Lanea Zimmerman (Sharm)",
+            "Michele Bucelli (Buch)",
+            "Casper Nilsson",
+            "Xenodora",
+            "Keith Karnage",
+            "NaRNeRZz",
+            "Talon (Talosaurus)",
+            "William Thompson"
+          ],
+          "creditsFile": "CREDITS.txt",
+          "creditFiles": [{ "folder": "lpc-sloped-roofs", "path": "CREDITS.txt" }],
+          "sourceMode": "catalog-proxy"
+        }
+      ]
+    },
+    {
+      "id": "pack.sloped-slate-pale",
+      "kind": "asset-pack",
+      "version": "compatibility-fixture-pack-v1",
+      "contentSha256": "8810a6512e5f057b62b2147a3a4f63e30215d958da91e382b692706665f1142e",
+      "catalogEntryIds": ["lpc-sloped-roofs"],
+      "sourceInputKind": "deterministic-fixture-atlas",
+      "sourceInputSha256": ["d2e532557587e914a508ed7c2c44adb30f53e89edeb061a829ec18372974285b"],
+      "emittedArtifactPaths": ["lobby/tilesets/sloped-slate-pale.png"],
+      "electedLicenseIds": ["CC-BY-SA-3.0"],
+      "attributionPaths": ["ATTRIBUTION.md", "credits/lpc-sloped-roofs/CREDITS.txt"],
+      "registeredPackName": "sloped-slate-pale",
+      "catalogRecords": [
+        {
+          "folder": "lpc-sloped-roofs",
+          "title": "[LPC] Roofs, joined at corners",
+          "vendor": "bluecarrot16",
+          "originUrls": ["https://opengameart.org/content/lpc-roofs"],
+          "electedLicense": "CC-BY-SA-3.0",
+          "licenseEvidence": "CREDITS.txt (the pack's own, with what was changed)",
+          "authors": [
+            "bluecarrot16",
+            "Lanea Zimmerman (Sharm)",
+            "Michele Bucelli (Buch)",
+            "Casper Nilsson",
+            "Xenodora",
+            "Keith Karnage",
+            "NaRNeRZz",
+            "Talon (Talosaurus)",
+            "William Thompson"
+          ],
+          "creditsFile": "CREDITS.txt",
+          "creditFiles": [{ "folder": "lpc-sloped-roofs", "path": "CREDITS.txt" }],
+          "sourceMode": "catalog-proxy"
+        }
+      ]
+    },
+    {
+      "id": "pack.sloped-white-shake",
+      "kind": "asset-pack",
+      "version": "compatibility-fixture-pack-v1",
+      "contentSha256": "813bb42cead1c215d8f179a0d326d580eb5efcddd61c3fb14469d82971818471",
+      "catalogEntryIds": ["lpc-sloped-roofs"],
+      "sourceInputKind": "deterministic-fixture-atlas",
+      "sourceInputSha256": ["dd885d610726b4f75f5a1be79f9ad295391deb6cbbb63881533c2764cad4c649"],
+      "emittedArtifactPaths": ["lobby/tilesets/sloped-white-shake.png"],
+      "electedLicenseIds": ["CC-BY-SA-3.0"],
+      "attributionPaths": ["ATTRIBUTION.md", "credits/lpc-sloped-roofs/CREDITS.txt"],
+      "registeredPackName": "sloped-white-shake",
+      "catalogRecords": [
+        {
+          "folder": "lpc-sloped-roofs",
+          "title": "[LPC] Roofs, joined at corners",
+          "vendor": "bluecarrot16",
+          "originUrls": ["https://opengameart.org/content/lpc-roofs"],
+          "electedLicense": "CC-BY-SA-3.0",
+          "licenseEvidence": "CREDITS.txt (the pack's own, with what was changed)",
+          "authors": [
+            "bluecarrot16",
+            "Lanea Zimmerman (Sharm)",
+            "Michele Bucelli (Buch)",
+            "Casper Nilsson",
+            "Xenodora",
+            "Keith Karnage",
+            "NaRNeRZz",
+            "Talon (Talosaurus)",
+            "William Thompson"
+          ],
+          "creditsFile": "CREDITS.txt",
+          "creditFiles": [{ "folder": "lpc-sloped-roofs", "path": "CREDITS.txt" }],
+          "sourceMode": "catalog-proxy"
+        }
+      ]
+    },
+    {
       "id": "pack.synthetic-test",
       "kind": "asset-pack",
       "version": "compatibility-fixture-pack-v1",
@@ -38124,10 +38644,16 @@
     "mainPath": "ATTRIBUTION.md",
     "capturedCatalogPath": "inputs/asset-catalog.json",
     "mainSourceMode": "captured-catalog-render",
-    "mainSha256": "c7862c2364fb5178c68679f69e1399565bc1d9aa1f12a9bdecea066df61eab36",
+    "mainSha256": "5f4b3654365eec6c4d1820d77c331654336a876601de6dd3944f21e5715cc2d0",
     "creditSourceMode": "catalog-proxy",
     "literalElectedCreditFileByteParity": "open",
     "proxyCreditFiles": [
+      {
+        "path": "credits/building-fittings/CREDITS.txt",
+        "role": "attribution",
+        "sha256": "b273f0d85f7e5be0a9cd00c77b5c1e115f20887c28196bf08465470ba12db0ab",
+        "byteLength": 636
+      },
       {
         "path": "credits/lpc-beach-desert/lpc-beach-desert/CREDITS-beach-desert.txt",
         "role": "attribution",
@@ -38319,6 +38845,12 @@
         "role": "attribution",
         "sha256": "cc90afabfbbae977c6e818d2f4d6b89e51a45f98bdf2f4d14f723dee23d61b5b",
         "byteLength": 746
+      },
+      {
+        "path": "credits/lpc-sloped-roofs/CREDITS.txt",
+        "role": "attribution",
+        "sha256": "21292924a83136998ad89d9cb6a76675c46653b06deb916e8d1f75e18b729f2f",
+        "byteLength": 784
       },
       {
         "path": "credits/lpc-streets-bc16/SOURCE.txt",
@@ -38546,6 +39078,7 @@
       ],
       "physicallyEmittedTilesetArtifacts": [
         "lobby/tilesets/brick-fronts.png",
+        "lobby/tilesets/building-fittings.png",
         "lobby/tilesets/city-corners-brown.png",
         "lobby/tilesets/city-corners-cream.png",
         "lobby/tilesets/city-corners-maroon.png",
@@ -38556,6 +39089,7 @@
         "lobby/tilesets/city-corners-slate.png",
         "lobby/tilesets/city-corners-soot.png",
         "lobby/tilesets/city-corners-tan.png",
+        "lobby/tilesets/city-damage.png",
         "lobby/tilesets/city-fronts.png",
         "lobby/tilesets/city-streets.png",
         "lobby/tilesets/lpc-fence.png",
@@ -38665,10 +39199,21 @@
         "lobby/tilesets/props-wreck-wagon-burnt.png",
         "lobby/tilesets/props-wreck-wagon-rusted.png",
         "lobby/tilesets/ruined-shops.png",
+        "lobby/tilesets/sloped-brown-shingle.png",
+        "lobby/tilesets/sloped-cobalt.png",
+        "lobby/tilesets/sloped-dark-green.png",
+        "lobby/tilesets/sloped-dark-slate.png",
+        "lobby/tilesets/sloped-green-shingle.png",
+        "lobby/tilesets/sloped-maroon.png",
+        "lobby/tilesets/sloped-red-tile.png",
+        "lobby/tilesets/sloped-slate-mauve.png",
+        "lobby/tilesets/sloped-slate-pale.png",
+        "lobby/tilesets/sloped-white-shake.png",
         "lobby/tilesets/synthetic.png"
       ],
       "mainAttributionArtifact": "ATTRIBUTION.md",
       "emittedProxyCreditArtifacts": [
+        "credits/building-fittings/CREDITS.txt",
         "credits/lpc-beach-desert/lpc-beach-desert/CREDITS-beach-desert.txt",
         "credits/lpc-brick-edging/SOURCE.txt",
         "credits/lpc-bricks/lpc-bricks-v6/CREDITS-bricks.txt",
@@ -38701,6 +39246,7 @@
         "credits/lpc-rocks/rocks/CREDITS-rocks.txt",
         "credits/lpc-roofs/lpc-roofs-v2/CREDITS-roofs.txt",
         "credits/lpc-signposts-graves/SOURCE.txt",
+        "credits/lpc-sloped-roofs/CREDITS.txt",
         "credits/lpc-streets-bc16/SOURCE.txt",
         "credits/lpc-terrains/lpc-terrains/CREDITS-terrain.txt",
         "credits/lpc-trees/lpc-trees/CREDITS-trees.txt",
