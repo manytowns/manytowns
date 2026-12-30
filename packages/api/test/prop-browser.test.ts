@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   projectPropAssetBrowser,
+  projectPropAssetRecord,
   type PropBrowserRecord,
 } from "../src/asset-registry/prop-browser.ts";
 import {
@@ -103,6 +104,34 @@ const project = (rows = records(), query = filter()) =>
   projectPropAssetBrowser(rows, manifest, query, { groupOf, availableCollections: [] });
 
 describe("deployment prop browser projection", () => {
+  it("shares record enrichment with detail without inventing a one-variant family", () => {
+    const selected = record(alias);
+    const detail = projectPropAssetRecord(selected, manifest, {
+      groupOf,
+      get availableCollections(): never {
+        throw new Error("Detail must not read preparation inventory");
+      },
+    });
+    const full = project(records(), filter({ selectedId: selected.asset.id }));
+    expect(detail).toEqual(full.items.find((asset) => asset.id === selected.asset.id));
+    expect(detail).toMatchObject({
+      id: selected.asset.id,
+      manifestKey: alias.manifestKey,
+      group: { aliasOf: blue.manifestKey },
+    });
+    expect(detail).not.toHaveProperty("browser");
+    expect(detail.group).not.toHaveProperty("variantCount");
+    expect(full.browser.cards.find((card) => card.name === "Chair")).toMatchObject({
+      variantCount: 3,
+      recordCount: 4,
+      selectedId: selected.asset.id,
+    });
+    expect(
+      projectPropAssetRecord(record(green, { displayName: "Custom seat" }), manifest, { groupOf })
+        .group,
+    ).toBeNull();
+  });
+
   it("preserves distinct non-alias ids when unrelated packs share look and facing labels", () => {
     const other = item("FIXTURE_CHAIR_OTHER", "Other blue chair", {
       manifestKey: "mt:other:FIXTURE_CHAIR_OTHER",

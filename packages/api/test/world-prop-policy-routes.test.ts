@@ -214,6 +214,30 @@ describe("world-prop policy routes", () => {
     expect(detail.body).toContain(publicItem!.manifestKey);
     expect(detail.body).toContain(publicItem!.sourceAtlas.packName);
     expect(detail.body).toContain(publicItem!.sourceDigest);
+    expect(detail.body).toContain("Where this art can be used");
+    expect(detail.body).toContain("Can place this prop during play.");
+    expect(detail.body).toContain("Staff can arrange this prop in the map maker");
+    try {
+      await db
+        .update(schema.assetRegistry)
+        .set({ availabilityState: "draft", moderationState: "draft" })
+        .where(eq(schema.assetRegistry.id, row!.id));
+      const draft = await app.inject({
+        method: "GET",
+        url: `/manager/assets/props/${row!.id}`,
+        headers,
+      });
+      expect(draft.statusCode).toBe(200);
+      expect(draft.body).toContain("Where this art can be used");
+      expect(draft.body).toContain("This prop has not been published.");
+      expect(draft.body).toContain("Staff can arrange this prop in the map maker");
+      expect(draft.body).not.toContain("before builders can use it");
+    } finally {
+      await db
+        .update(schema.assetRegistry)
+        .set({ availabilityState: row!.availabilityState, moderationState: row!.moderationState })
+        .where(eq(schema.assetRegistry.id, row!.id));
+    }
   });
 
   it("keeps the integrated art intake behind the manager role and origin guards", async () => {

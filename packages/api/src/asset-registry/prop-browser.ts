@@ -460,23 +460,13 @@ function cardsOf(
   return cards.sort((a, b) => lexical(a.name, b.name) || lexical(a.key, b.key));
 }
 
-export function projectPropAssetBrowser(
-  records: readonly PropBrowserRecord[],
-  manifest: WorldPropManifest,
-  filter: PropAssetListFilter,
-  metadata: PropBrowserMetadata = {},
-): {
-  items: PropAssetBrowserAsset[];
-  total: number;
-  page: number;
-  pageSize: number;
-  browser: PropAssetBrowserResult;
-} {
+function recordProjection(manifest: WorldPropManifest, metadata: PropBrowserMetadata) {
   const items = new Map(manifest.items.map((item) => [item.manifestKey, item]));
   const keys = new Map(manifest.items.map((item) => [item.prefabName, item.manifestKey]));
   const layers = layersOf(metadata.props);
-  const enriched = records
-    .map(({ asset, policy, aliases }) => {
+  return {
+    layers,
+    project({ asset, policy }: PropBrowserRecord): PropAssetBrowserAsset {
       const item = items.get(asset.manifestKey);
       const layer = item ? layers.get(item.prefabName) : undefined;
       const sourceGroup = item
@@ -518,8 +508,35 @@ export function projectPropAssetBrowser(
           },
         },
       };
-      return { asset: value, aliases };
-    })
+      return value;
+    },
+  };
+}
+
+/** Enrich one registry record; family counts belong to the full browser projection. */
+export function projectPropAssetRecord(
+  record: PropBrowserRecord,
+  manifest: WorldPropManifest,
+  metadata: PropBrowserMetadata = {},
+): PropAssetBrowserAsset {
+  return recordProjection(manifest, metadata).project(record);
+}
+
+export function projectPropAssetBrowser(
+  records: readonly PropBrowserRecord[],
+  manifest: WorldPropManifest,
+  filter: PropAssetListFilter,
+  metadata: PropBrowserMetadata = {},
+): {
+  items: PropAssetBrowserAsset[];
+  total: number;
+  page: number;
+  pageSize: number;
+  browser: PropAssetBrowserResult;
+} {
+  const { layers, project } = recordProjection(manifest, metadata);
+  const enriched = records
+    .map((record) => ({ asset: project(record), aliases: record.aliases }))
     .sort(
       (a, b) =>
         lexical(a.asset.displayName, b.asset.displayName) ||

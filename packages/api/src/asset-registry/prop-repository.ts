@@ -13,7 +13,11 @@ import { batchesOf } from "./batches.ts";
 import type { WorldPropManifest, WorldPropManifestItem } from "./prop-manifest.ts";
 import type { WorldPropRegistryPolicyRecord } from "./prop-policy.ts";
 import type { PropPresentationTaxonomy } from "./prop-taxonomy.ts";
-import { projectPropAssetBrowser, type PropBrowserMetadata } from "./prop-browser.ts";
+import {
+  projectPropAssetBrowser,
+  projectPropAssetRecord,
+  type PropBrowserMetadata,
+} from "./prop-browser.ts";
 
 type AssetRow = typeof schema.assetRegistry.$inferSelect;
 type AssetTransaction = Parameters<Parameters<Db["transaction"]>[0]>[0];
@@ -685,7 +689,15 @@ export function createWorldPropAssetAdminService(
         at: entry.at,
       }));
       return {
-        ...summary(row, item, publicMapStorageUrl),
+        ...projectPropAssetRecord(
+          {
+            asset: summary(row, item, publicMapStorageUrl),
+            policy: worldPropRegistryPolicyRecordFromRow(row),
+            aliases: row.aliases,
+          },
+          manifest,
+          browserMetadata,
+        ),
         aliases: [...row.aliases],
         packName: item?.sourceAtlas.packName ?? "unavailable",
         footprintRows: item?.geometry.footprintRows ?? 0,
