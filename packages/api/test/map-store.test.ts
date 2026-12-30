@@ -12,7 +12,7 @@ import { MapFiles, storePath } from "../src/map-store/files.ts";
 import { PatchRefused, applyPatch } from "../src/map-store/json-patch.ts";
 import { Platform } from "../src/map-store/platform.ts";
 import { buildMapStore } from "../src/map-store/server.ts";
-import { BadZip, unzipFiles } from "../src/map-store/unzip.ts";
+import { BadZip, unzipFiles } from "@manytowns/wa-maps/src/unzip.ts";
 import { registerReleaseAuthorityRoutes } from "../src/routes/release-authority.ts";
 
 const TOKEN = "t".repeat(40);
@@ -499,6 +499,21 @@ describe("publishing the world", () => {
     expect(asked).toEqual([]);
   });
 
+  it("says so when a release is too big", async () => {
+    const response = await store.inject({
+      method: "POST",
+      url: "/upload",
+      headers: {
+        ...auth,
+        "content-type": "multipart/form-data; boundary=x",
+        "content-length": "536870913",
+      },
+      payload: "x",
+    });
+    expect(response.statusCode).toBe(413);
+    expect(response.json().message).toContain("over 512 MB");
+  });
+
   it("refuses the retired ceremony", async () => {
     const answer = await store.inject({
       method: "POST",
@@ -543,6 +558,25 @@ describe("the files on disk", () => {
     expect(await read("maps/a.wam")).toBe("live");
   });
 
+  it("puts in thousands of files, or none when one can't be written", async () => {
+    await put("maps/a.wam", "live");
+    const files = new Map(
+      Array.from({ length: 2_000 }, (_, at) => [`props/${at % 7}/${at}.txt`, Buffer.from(`${at}`)]),
+    );
+    const store = new MapFiles(root);
+    await store.open();
+    // A file where a folder of the same name is needed.
+    const broken = new Map([...files, ["props/3", Buffer.from("in the way")]]);
+    await expect(store.replaceFolder("maps", broken)).rejects.toThrow();
+    expect(await read("maps/a.wam")).toBe("live");
+    expect(await readdir(join(root, ".staging"))).toEqual([]);
+
+    await store.replaceFolder("maps", files);
+    for (const at of [0, 31, 32, 1_999])
+      expect(await read(`maps/props/${at % 7}/${at}.txt`)).toBe(`${at}`);
+    expect((await readdir(join(root, "maps"), { recursive: true })).length).toBe(2_000 + 1 + 7);
+  });
+
   it("knows its own paths", () => {
     expect(storePath("maps/millbrook.2026-12-25T06-42-33-718Z-1zlm3.js")).toBeTruthy();
     for (const path of ["", "a//b", "a/", "a/..", " a", "a ", "&a", "a?b", "\u0000", "é"])
@@ -567,6 +601,16 @@ describe("zips", () => {
     expect(() => unzipFiles(zip, 499)).toThrow(BadZip);
     zip.writeUInt32LE(10, directory + 24);
     expect(() => unzipFiles(zip, 1_000)).toThrow(BadZip);
+  });
+
+  it("reads only what is asked for", () => {
+    const zip = zipFiles(
+      new Map([
+        ["a.wam", Buffer.from("hello")],
+        ["b.png", Buffer.from("a picture")],
+      ]),
+    );
+    expect([...unzipFiles(zip, 5, (name) => name.endsWith(".wam")).keys()]).toEqual(["a.wam"]);
   });
 
   it("refuses a damaged one", () => {

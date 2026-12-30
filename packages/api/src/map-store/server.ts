@@ -19,7 +19,12 @@ import { matchesSecret } from "../secret-equality.ts";
 import { MapFiles, storePath } from "./files.ts";
 import { PatchRefused, applyPatch, isPatch } from "./json-patch.ts";
 import { Frozen, RoomsRefused, type Platform, type PlotClaimSummary } from "./platform.ts";
-import { BadZip, unzipFiles } from "./unzip.ts";
+import {
+  BadZip,
+  MOST_UNPACKED_BYTES,
+  MOST_UPLOAD_BYTES,
+  unzipFiles,
+} from "@manytowns/wa-maps/src/unzip.ts";
 
 /** The released world. Only a whole release may replace it. */
 const WORLD = "maps";
@@ -32,8 +37,6 @@ const UPLOAD_FOLDER = /^(?:(?:built|pictures)\/[^/]+|maps\/test(?:\/[^/]+)*)$/u;
 const RELEASED_PROPS = `${WORLD}/collections/props/`;
 
 const MB = 1024 * 1024;
-const MOST_UPLOAD_BYTES = 512 * MB;
-const MOST_UNPACKED_BYTES = 1024 * MB;
 const MOST_WAM_BYTES = 16 * MB;
 const MOST_WORLD_WAM_BYTES = 256 * MB;
 const MOST_WAMS = 512;
@@ -155,6 +158,11 @@ export function buildMapStore(options: MapStoreOptions): FastifyInstance {
     if (error instanceof Frozen) return reply.code(409).send({ error: "freeze_active" });
     if (error instanceof RoomsRefused)
       return reply.code(409).send({ error: "rooms_refused", message: error.message });
+    if (error.statusCode === 413) {
+      const most = (request.routeOptions.bodyLimit ?? MOST_WAM_BYTES) / MB;
+      const message = `That is over ${most} MB, the most that map storage takes here.`;
+      return reply.code(413).send({ error: "too_large", message });
+    }
     if (error.statusCode && error.statusCode < 500)
       return reply.code(error.statusCode).send({ error: "bad_request" });
     request.log.error({ err: error }, "map store");

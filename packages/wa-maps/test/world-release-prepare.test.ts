@@ -643,6 +643,17 @@ describe("immutable world release preparation", () => {
     expect(readFileSync(prepared.lpcManifestPath)).toEqual(readFileSync(input.lpcManifestPath));
   });
 
+  it("refuses an archive that map storage wouldn't take", () => {
+    const tooBig = Buffer.alloc(512 * 1024 * 1024 + 1);
+    expect(() =>
+      assertReleaseArchive(
+        {} as Parameters<typeof assertReleaseArchive>[0],
+        tooBig,
+        Buffer.alloc(0),
+      ),
+    ).toThrow("prepared archive is 513 MB; map storage takes 512 MB at most");
+  });
+
   it("cross-binds record and every archived TMJ to the same build id", () => {
     const { prepared } = prepare();
     expect(() =>

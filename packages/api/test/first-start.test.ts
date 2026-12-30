@@ -4,7 +4,7 @@ import { afterAll, beforeAll, expect, it, vi } from "vitest";
 import { schema } from "@manytowns/db";
 import { REPO_ROOT } from "@manytowns/wa-maps/src/env.ts";
 import { firstStart, type FirstStart } from "../src/first-start/first-start.ts";
-import { unzipFiles } from "../src/map-store/unzip.ts";
+import { unzipFiles } from "@manytowns/wa-maps/src/unzip.ts";
 import { STARTER_TOWN_SLUG, starterTownPlan } from "../src/map-templates/starter-town.ts";
 import type { NpcRuntimeIdentityAdmin } from "../src/routes/manager/npc-runtimes.ts";
 import { config, db, startApiHarness, stopApiHarness } from "./support/api-harness.ts";
