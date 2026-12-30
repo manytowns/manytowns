@@ -30,6 +30,12 @@ What changed for people who play or run a game, newest first.
 - **Balconies and fire escapes on flat blocks**, with walls 8 tiles high or more. On a part that stands on another's roof,
   they hang where its wall can be seen.
 
+### Changed
+
+- **Visitors can say something at the fire on the page about Manytowns.** The box is now at the end of the page, takes real
+  words, and somebody at the fire answers with a written line. It says that nobody reads it. The words stay in the
+  browser. The page may run this one script and no other. The scene at the top ends on a button into the town.
+
 ## [0.2.0] - 2026-12-30
 
 ### Added
