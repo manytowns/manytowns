@@ -114,6 +114,11 @@ export function withPrefabs<TBase extends Ctor<RoomBuilderCore>>(Base: TBase) {
       if (kind !== "ground-decal") {
         this.placeExtent({ label, anchorRow, extent, footprint, exempt });
       }
+      if (kind === "wall-mount" && this.behind) {
+        // Half a window looks worse than none.
+        const { drawn } = this.behind(anchorRow);
+        if (extent.some((cell) => drawn.has(`${cell.x},${cell.y}`))) return;
+      }
       const { drawnFrom } = prefab;
       for (let row = 0; row < prefab.h; row++) {
         const target = row < overhead ? aboveLayer! : lower;

@@ -5,6 +5,7 @@
  * stampTimberBuilding hand to RoomBuilderCore.placeExtent;
  * test/building-footprint.test.ts holds the two together.
  */
+import { assembly, blockGroup } from "./building-assembly.ts";
 import { buildingIronwork, type Ironwork } from "./balconies.ts";
 import {
   MANSARD_SCAFFOLD,
@@ -15,6 +16,7 @@ import {
   roofBodyRows,
   type BuildingRecord,
 } from "./building-bands.ts";
+import type { NearerParts } from "../src/builder/core.ts";
 import {
   TIMBER_ROOF_FAMILIES,
   TIMBER_WALL_FAMILIES,
@@ -63,20 +65,28 @@ function brickRows(record: BuildingRecord): number {
   );
 }
 
-/** A flat block. Its roof shows as deep as it is, so whoever walks behind it is hidden by no more
- * than its height. */
-function blockPart(record: BuildingRecord, row: number): BuildingPart {
-  const { x, width, depth } = record;
-  const wallRows = blockWallRows(record);
-  const wallTop = row - wallRows + 1;
-  const solidRows = Math.max(wallRows, depth);
-  return {
-    row,
-    below: block(x, wallTop, width, wallRows),
-    above: block(x, wallTop - depth, width, depth),
-    solid: block(x, row - solidRows + 1, width, solidRows),
-  };
+/** Flat blocks that make up a building, or the only one. Its roof shows as deep as it is, so whoever
+ * walks behind it is hidden by no more than its height. */
+export function blockParts(blocks: readonly BuildingRecord[]): BuildingPart[] {
+  const { cells, ground } = blockGroup(blocks);
+  return blocks.map((block, i) => {
+    const own = cells.filter(({ of }) => of === i).map((cell) => ({ ...cell, foot: isFoot(cell) }));
+    const at = ({ x, y }: FootprintCell): FootprintCell => ({ x, y });
+    const below = own.filter(({ foot }) => foot).map(at);
+    const taken = new Set(ground.flat().map(({ x, y }) => `${x},${y}`));
+    return {
+      row: block.y + block.depth - 1,
+      below,
+      above: own.filter(({ foot }) => !foot).map(at),
+      // Whoever stood behind a wall higher than its block is deep would be drawn over it.
+      solid: [...ground[i]!, ...below.filter(({ x, y }) => !taken.has(`${x},${y}`))],
+    };
+  });
 }
+
+/** Whether people can stand before this tile of a block, which goes behind them then. */
+const isFoot = ({ kind, raised }: { kind: "roof" | "wall"; raised?: true }): boolean =>
+  kind === "wall" && !raised;
 
 function brickPart(record: BuildingRecord, row: number): BuildingPart {
   const { x, width } = record;
@@ -177,12 +187,154 @@ function timberParts(record: BuildingRecord, row: number): BuildingPart[] {
   return parts;
 }
 
-/** Every piece of a valid record, in map tiles. */
+const cellKey = ({ x, y }: FootprintCell): string => `${x},${y}`;
+
+/** What is drawn together of a building of several parts: its flat blocks, or one other house. */
+export interface BuildingMember {
+  /** Each at its own place on the map. */
+  records: BuildingRecord[];
+  /** As it would stand alone. */
+  pieces: BuildingPart[];
+}
+
+/** The parts of a building, by what is drawn together. */
+export function buildingMembers(record: BuildingRecord): BuildingMember[] {
+  const all = assembly(record);
+  const blocks = all.filter(({ kind }) => kind === "block");
+  return [
+    ...(blocks.length ? [{ records: blocks, pieces: blockParts(blocks) }] : []),
+    ...all
+      .filter(({ kind }) => kind !== "block")
+      .map((one) => {
+        const row = one.y + one.depth - 1;
+        const pieces =
+          one.kind === "timber"
+            ? timberParts(one, row)
+            : [brickPart(one, row), ...buildingIronwork(one).map(ironPart)];
+        return { records: [one], pieces };
+      }),
+  ];
+}
+
+/** What the other members have in front of a row of this one. */
+export function nearerParts(
+  members: readonly BuildingMember[],
+  member: BuildingMember,
+): (row: number) => NearerParts {
+  const found = new Map<number, NearerParts>();
+  return (row) => {
+    const known = found.get(row);
+    if (known) return known;
+    const nearer = members
+      .filter((other) => other !== member)
+      .flatMap(({ pieces }) => pieces.filter((piece) => piece.row > row));
+    const cells = (of: (piece: BuildingPart) => FootprintCell[]) =>
+      new Set(nearer.flatMap(of).map(cellKey));
+    const made = {
+      drawn: cells(({ below, above }) => [...below, ...above]),
+      walls: cells(({ below }) => below),
+      solid: cells(({ solid }) => solid),
+    };
+    found.set(row, made);
+    return made;
+  };
+}
+
+/** Every piece of a valid record, in map tiles, without what nearer ones hide of it. */
 export function buildingParts(record: BuildingRecord): BuildingPart[] {
-  const row = record.y + record.depth - 1;
-  if (record.kind === "timber") return timberParts(record, row);
-  if (record.kind === "block") return [blockPart(record, row)];
-  return [brickPart(record, row), ...buildingIronwork(record).map(ironPart)];
+  const members = buildingMembers(record);
+  return members.flatMap((member) => seenPieces(members, member));
+}
+
+function seenPieces(members: readonly BuildingMember[], member: BuildingMember): BuildingPart[] {
+  if (members.length === 1) return member.pieces;
+  const nearer = nearerParts(members, member);
+  return member.pieces.map((piece) => {
+    const { walls, solid } = nearer(piece.row);
+    const without = (cells: FootprintCell[], hidden: ReadonlySet<string>) =>
+      cells.filter((cell) => !hidden.has(cellKey(cell)));
+    return {
+      ...piece,
+      below: without(piece.below, walls),
+      above: without(piece.above, walls),
+      solid: without(piece.solid, solid),
+    };
+  });
+}
+
+/** The tiles that are seen of one part of a building, in the order of `assembly`. */
+export function seenOfPart(record: BuildingRecord, at: number): FootprintCell[] {
+  const all = assembly(record);
+  const isBlock = all[at]!.kind === "block";
+  // Its place among those that are drawn as it is.
+  const nth = all.slice(0, at).filter(({ kind }) => (kind === "block") === isBlock).length;
+  const members = buildingMembers(record);
+  const blocks = members.find(({ records }) => records[0]!.kind === "block");
+  const pieces = isBlock
+    ? [seenPieces(members, blocks!)[nth]!]
+    : seenPieces(members, members.filter((member) => member !== blocks)[nth]!);
+  return pieces.flatMap(({ below, above }) => [...below, ...above]);
+}
+
+/** Why the parts of a building can't stand together, or null. Two that are as far forward as each
+ * other can't lie over each other, unless both are flat blocks: neither is in front. */
+export function assemblyFault(record: BuildingRecord): string | null {
+  const members = buildingMembers(record);
+  for (const [i, { pieces }] of members.entries()) {
+    for (const one of pieces) {
+      const [below, above] = [one.below, one.above].map((cells) => new Set(cells.map(cellKey)));
+      const meets = members
+        .slice(i + 1)
+        .flatMap((other) => other.pieces)
+        .some(
+          ({ row, below: walls, above: roof }) =>
+            row === one.row &&
+            (walls.some((cell) => below!.has(cellKey(cell))) ||
+              roof.some((cell) => above!.has(cellKey(cell)))),
+        );
+      if (meets) return "two parts lie over each other: move one forward or back";
+    }
+  }
+  return null;
+}
+
+/** The parts of a building, each without its door if a nearer part or its own roof hides it.
+ * `sizeOf` knows how large the pictures of doors are. */
+export function openParts(
+  record: BuildingRecord,
+  sizeOf: (door: string) => { w: number; h: number } | undefined,
+): BuildingRecord[] {
+  if (!record.parts?.length) return [record];
+  const members = buildingMembers(record);
+  return members.flatMap((member) => {
+    const nearer = nearerParts(members, member);
+    return member.records.map((one, i) => {
+      const { door, ...shut } = one;
+      if (!door) return one;
+      const { w, h } = sizeOf(door.prefab) ?? { w: 1, h: 2 };
+      const { x, y: row } = buildingDoorways(one, { w })[0]!;
+      const tiles = block(x, row - h + 1, w, h);
+      const { drawn } = nearer(row);
+      const wall = one.kind === "block" && new Set(member.pieces[i]!.below.map(cellKey));
+      const isSeen = tiles.every(
+        (tile) => !drawn.has(cellKey(tile)) && (!wall || wall.has(cellKey(tile))),
+      );
+      return isSeen ? one : shut;
+    });
+  });
+}
+
+/** What is seen of each part, and the row it is anchored on: things hang on that. */
+export function partShapes(record: BuildingRecord): (BuildingShape & { row: number })[] {
+  if (!record.parts?.length) {
+    return [{ ...buildingShape(record), row: record.y + record.depth - 1 }];
+  }
+  return buildingParts(record).map(({ row, below, above, deck }) => {
+    const xy = (cells: FootprintCell[]) => cells.map(({ x, y }): [number, number] => [x, y]);
+    return deck
+      ? { row, walls: [], roof: [], deck: [...xy(below), ...xy(above)] }
+      : { row, walls: xy(below), roof: xy(above), deck: [] };
+  });
 }
 
 /** Balconies are over whoever walks by; only the feet of their posts are in the way. */

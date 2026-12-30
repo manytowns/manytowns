@@ -59,6 +59,8 @@ export function litShopWindow(storefront: string, w: number, dark: boolean): Cit
 /** The raised edge of a flat roof in the bricks of this wall. */
 export const parapetOf = (wall: string): CityPiece =>
   `PARAPET_${wall.replace("brick-", "").replaceAll("-", "_").toUpperCase()}` as CityPiece;
+/** The same edge where it turns outwards: two tiles by two, by the corner without roof. */
+export const parapetInnerOf = (wall: string): CityPiece => `${parapetOf(wall)}_INNER` as CityPiece;
 
 const loose = (
   name: CityPiece,

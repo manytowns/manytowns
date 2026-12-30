@@ -292,6 +292,19 @@ def parapet(victorian: Image.Image, wall: tuple) -> Image.Image:
     return under
 
 
+def inner_corners(edge: Image.Image) -> Image.Image:
+    """Where the raised edge turns outwards, as in the corner of an L: the four tiles that have
+    roof on all sides but the corner, laid out as those corners are (north above, west left)."""
+    out = blank(2, 2)
+    far, near = (0, 24), (12, T)
+    for y, (top, foot) in enumerate((far, near)):
+        for x in (0, 1):
+            side = tile(edge, 2 * x, 1)
+            strip = (0, top, 11, foot) if x == 0 else (T - 7, top, T, foot)
+            out.paste(side.crop(strip), (x * T + strip[0], y * T + top))
+    return out
+
+
 def decks(street: Image.Image, light: Image.Image) -> dict[str, Image.Image]:
     """What lies on a flat roof: tar, pale gravel, and red clay tiles."""
     random = np.random.default_rng(3)
@@ -621,7 +634,7 @@ FRONT_COLUMNS = 24
 def shelved(pieces: dict[str, Image.Image]) -> tuple[Image.Image, dict[str, dict]]:
     x = y = shelf = 0
     places = {}
-    for name, image in sorted(pieces.items(), key=lambda p: (-p[1].height, p[0])):
+    for name, image in sorted(pieces.items(), key=lambda p: ("_INNER" in p[0], -p[1].height, p[0])):
         w, h = image.width // T, image.height // T
         if x + w > FRONT_COLUMNS:
             x, y, shelf = 0, y + shelf, 0
@@ -636,9 +649,12 @@ def shelved(pieces: dict[str, Image.Image]) -> tuple[Image.Image, dict[str, dict
 
 def main() -> None:
     victorian, brick_fronts = finished("lpct-victorian"), finished("brick-fronts")
+    edges = {f"PARAPET_{name}": parapet(victorian, wall) for name, wall in WALLS.items()}
     pieces = {
         **shop_windows(victorian, brick_fronts),
-        **{f"PARAPET_{name}": parapet(victorian, wall) for name, wall in WALLS.items()},
+        **edges,
+        # They come last on the sheet, so that the rest stays where it is.
+        **{f"{name}_INNER": inner_corners(edge) for name, edge in edges.items()},
         **decks(finished("lpct-street"), finished("lpc-street-light")),
         "BALCONY_DECK": deck_row(False),
         "BALCONY_DECK_FRONT": deck_row(True),
