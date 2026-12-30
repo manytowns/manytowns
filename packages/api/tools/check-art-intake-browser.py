@@ -171,6 +171,53 @@ def main() -> None:
             expect(page.locator("#choose-prop")).to_have_value("SMALL_SHELF_FRONT")
             expect(page.locator("#choose-prop option")).to_have_count(3)
             checks["fieldEditsKeepFocusAndStableIds"] = True
+            # Invalid visible drafts must stay blocking across unrelated valid field edits.
+            width = page.get_by_label("Width (pixels)", exact=True)
+            width.fill("9999")
+            page.keyboard.press("Tab")
+            expect(width).to_have_value("9999")
+            expect(page.locator("#bundle")).to_be_disabled()
+            expect(page.locator("#save")).to_be_disabled()
+            page.get_by_label("Name", exact=True).fill("Marked shelf draft")
+            page.keyboard.press("Tab")
+            expect(width).to_have_value("9999")
+            expect(page.locator("#bundle")).to_be_disabled()
+            expect(page.locator("#save")).to_be_disabled()
+            expect(page.locator("#review-summary")).to_contain_text(
+                "Invalid field values have not been applied"
+            )
+            width.fill("32")
+            page.keyboard.press("Tab")
+            expect(page.locator("#bundle")).to_be_enabled()
+            collision.fill("##")
+            page.keyboard.press("Tab")
+            expect(page.locator("#bundle")).to_be_disabled()
+            page.get_by_label("Name", exact=True).fill("Marked shelf")
+            page.keyboard.press("Tab")
+            expect(collision).to_have_value("##")
+            expect(page.locator("#bundle")).to_be_disabled()
+            expect(page.locator("#save")).to_be_disabled()
+            collision.fill("#")
+            page.keyboard.press("Tab")
+            expect(page.locator("#bundle")).to_be_enabled()
+            expect(page.locator("#save")).to_be_enabled()
+            checks["invalidDraftsBlockAfterUnrelatedEdits"] = True
+            # Create and edit a new bounded box entirely from keyboard controls.
+            page.get_by_role("button", name="Add box", exact=True).focus()
+            page.keyboard.press("Enter")
+            added = page.locator("#choose-prop").input_value()
+            assert added == "SMALL_SHELVES_1"
+            expect(page.get_by_label("Name", exact=True)).to_be_focused()
+            page.keyboard.type("Small marker")
+            page.keyboard.press("Tab")
+            expect(page.get_by_label("Family", exact=True)).to_be_focused()
+            page.get_by_label("Left (pixels)", exact=True).fill("32")
+            page.keyboard.press("Tab")
+            expect(page.get_by_label("Top (pixels)", exact=True)).to_be_focused()
+            expect(page.locator("#choose-prop")).to_have_value(added)
+            expect(page.locator("#bundle")).to_be_enabled()
+            checks["keyboardAddsBoundedStableBox"] = True
+            page.locator("#choose-prop").select_option("SMALL_SHELF_FRONT")
             for width, height, name in ((1440, 1000, "desktop"), (390, 844, "phone")):
                 page.set_viewport_size({"width": width, "height": height})
                 assert not page.locator("html").evaluate("n => n.scrollWidth > innerWidth")
@@ -193,6 +240,12 @@ def main() -> None:
                     current["things"][0]["id"] == before["things"][0]["id"] == "SMALL_SHELF_FRONT"
                 )
                 assert before["things"][0]["name"] == "Small shelf"
+                new_box = next(
+                    thing for thing in current["things"] if thing["id"] == "SMALL_SHELVES_1"
+                )
+                assert new_box["name"] == "Small marker" and new_box["at"] == [32, 0, 32, 32]
+                assert len(current["things"]) == 3 and len(before["things"]) == 2
+                assert len({thing["id"] for thing in current["things"]}) == 3
                 assert report["state"] == "awaiting-review"
                 assert report["sheets"][0]["baselinePictureAvailable"] is True
                 assert archive.read("lineage.json") == (output / "valid/lineage.json").read_bytes()

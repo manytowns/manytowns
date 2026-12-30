@@ -41,7 +41,9 @@ Select a local prepared folder. The page shows source boxes, stable record IDs, 
 look, facing, alias target, size beside a generic two-tile figure, and explicit collision rows. Blank
 collision rows retain the normal build's automatic behavior. Grounds and joining definitions keep
 the existing editor controls; roof definitions are preserved in the bundle. Original source PNGs are
-not repainted or cropped by this editor.
+not repainted or cropped by this editor. **Add box** also works from a keyboard: it creates a new
+stable ID with a bounded initial rectangle, selects that record and focuses its name. The pixel
+fields then set its exact geometry.
 
 `about.json` supplies the nearest pack label, credit, source URL and license when present. Missing
 values remain unknown. Existing `lineage.json` files are retained byte-for-byte, without interpreting
@@ -52,7 +54,8 @@ The page compares the recorded source hash with the bytes actually selected. A c
 its IDs and geometry, with a clear request to compare it again. Missing older bytes stay missing:
 an old preview is included only when its hash matches the original recorded definition. The browser
 makes basic checks for bounds, stable IDs and collision rows. The normal importer remains the full
-validator. Invalid drafts cannot be saved or exported.
+validator. Invalid drafts cannot be saved or exported, including after another field is changed. The page
+identifies invalid visible edits that have not yet been applied to the stored definition.
 
 All processing stays in the browser. The authenticated pack route has a hash-bound script policy and
 `connect-src 'none'`. The exported viewer also works from a local file. File access must be selected
@@ -103,7 +106,8 @@ CHROME_PATH=/path/to/chromium python3 packages/api/tools/check-art-intake-browse
 ```
 
 It creates neutral fixture art in the output folder, checks field edits followed by Tab and Backspace,
-verifies stable IDs and phone layout, exports the ZIP and passes its unchanged sidecar through
+verifies stable IDs, invalid drafts across unrelated edits, keyboard box creation and phone layout,
+exports the ZIP and passes its unchanged sidecar through
 `dropped_art.check` and `read_sheets`. It also verifies changed-source and invalid-geometry feedback,
 opaque lineage retention, and no uploads or approval ledger. Screenshots and a small report are
 written beside the local fixture. The existing importer is used for validation only; no deployment

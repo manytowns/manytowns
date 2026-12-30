@@ -305,6 +305,7 @@
         >Pick a prop<select id="choose-prop" disabled>
           <option value="">Open a sheet first</option>
         </select></label
+      ><button id="add-box" disabled>Add box</button
       ><button id="save" disabled>Save definitions</button
       ><button id="bundle" class="main" disabled>Export review bundle</button>
     </header>
@@ -319,7 +320,7 @@
       <div id="start">
         <p>
           Here you see what was found on each picture, and can put it right: give things names, say
-          how they stand, draw a box round what was missed, or make one thing of two.
+          how they stand, add a box round what was missed, or make one thing of two.
         </p>
         <br />
         <p>
@@ -494,7 +495,11 @@
         }
         return credits;
       }
+      const invalidDrafts = () => [
+        ...$("side").querySelectorAll("input:invalid, textarea:invalid"),
+      ];
       function reviewInfo() {
+        const invalid = invalidDrafts();
         const area = $("review-summary");
         const issues = sheets.flatMap((one) =>
           geometryErrors(one.sheet, one.image.naturalWidth, one.image.naturalHeight),
@@ -513,7 +518,7 @@
           ),
         );
         $("save").disabled =
-          !sheets.some(isChanged) || Boolean(issues.length || brokenNotes.length);
+          !sheets.some(isChanged) || Boolean(issues.length || brokenNotes.length || invalid.length);
         area.replaceChildren(
           make("p", {
             textContent: sheets.length
@@ -555,11 +560,22 @@
                 }),
               ]
             : []),
+          ...(invalid.length
+            ? [
+                make("p", {
+                  className: "bad",
+                  textContent:
+                    "Fix the highlighted edit before saving or exporting. Invalid field values have not been applied.",
+                }),
+              ]
+            : []),
           ...[...brokenNotes, ...issues]
             .slice(0, 8)
             .map((text) => make("p", { className: "bad", textContent: text })),
         );
-        $("bundle").disabled = !sheets.length || Boolean(issues.length || brokenNotes.length);
+        $("bundle").disabled =
+          !sheets.length || Boolean(issues.length || brokenNotes.length || invalid.length);
+        $("add-box").disabled = !open || Boolean(invalid.length);
       }
 
       // ---- opening ----
@@ -691,6 +707,7 @@
           $("sheet").hidden = true;
           $("start").hidden = false;
           drawSide();
+          reviewInfo();
         }
       }
 
@@ -747,6 +764,8 @@
       const isChanged = (one) => write(one.sheet) !== one.saved;
 
       $("save").onclick = async () => {
+        reviewInfo();
+        if ($("save").disabled) return;
         const changed = sheets.filter(isChanged);
         try {
           for (const one of changed) {
@@ -809,10 +828,33 @@
       const lastNumber = () =>
         Math.max(
           open.sheet.last ?? 0,
-          ...all().map(({ id }) => Number(/_(\d+)$/.exec(id)?.[1] ?? 0)),
+          ...recordsOf(open.sheet).map(({ one: { id } }) => Number(/_(\d+)$/.exec(id)?.[1] ?? 0)),
         );
       /** Never one that was used before: maps would show the new thing where the old one was. */
       const freshId = () => `${open.sheet.id}_${lastNumber() + 1}`;
+      const initialBox = (tile, width, height) => [
+        0,
+        0,
+        Math.min(tile, width),
+        Math.min(tile, height),
+      ];
+      $("add-box").onclick = () => {
+        if (!open || invalidDrafts().length) return;
+        let id;
+        change((sheet) => {
+          id = freshId();
+          addThing(sheet, {
+            id,
+            name: "New thing",
+            at: initialBox(sheet.tile, open.image.naturalWidth, open.image.naturalHeight),
+            stands: "floor",
+          });
+          picked = new Set([id]);
+        });
+        $("name")?.focus();
+        $("name")?.select();
+        say(`Added ${id}. Give it a name and set its box with the pixel fields.`);
+      };
       const tilesOf = ({ at, tile = open.sheet.tile }) =>
         at.slice(2).reduce((n, size) => n * Math.max(1, Math.ceil(size / tile)), 1);
       /** Things come on sheets of at most 960 tiles, and one stays on the sheet it is on. */
@@ -1037,6 +1079,7 @@
           if (size)
             size.textContent = `${Number((w / (only.tile ?? open.sheet.tile)).toFixed(2))} × ${Number((h / (only.tile ?? open.sheet.tile)).toFixed(2))} tiles beside a two-tile reference person.`;
         }
+        reviewInfo();
       }
 
       const spot = (event) => {
@@ -1182,7 +1225,7 @@
             }),
             make("p", {
               textContent:
-                "Click one to change it. Drag where nothing is to draw a new box, or with Alt held anywhere.",
+                "Pick a prop above to edit it. Add box creates a new stable ID with editable pixel fields. You can also drag a box on the picture.",
             }),
             make("p", { textContent: "Hold Shift and click for several at once." }),
             ...(waiting().length
@@ -1283,8 +1326,7 @@
                 say(issues.join(" "));
                 solid.setCustomValidity(issues.join(" "));
                 solid.reportValidity();
-                $("bundle").disabled = true;
-                $("save").disabled = true;
+                reviewInfo();
                 return;
               }
               solid.setCustomValidity("");
@@ -1334,8 +1376,7 @@
                   "Keep the box inside the source picture, with whole-pixel sizes.",
                 );
                 input.reportValidity();
-                $("bundle").disabled = true;
-                $("save").disabled = true;
+                reviewInfo();
                 return;
               }
               input.setCustomValidity("");

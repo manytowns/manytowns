@@ -36,8 +36,12 @@ function reviewFunctions() {
     setTimeout,
     crypto: webcrypto,
   };
-  return runInNewContext(script + "\n({geometryErrors, safePath, zipFiles})", context) as {
+  return runInNewContext(
+    script + "\n({geometryErrors, safePath, zipFiles, initialBox})",
+    context,
+  ) as {
     geometryErrors(sheet: object, width: number, height: number): string[];
+    initialBox(tile: number, width: number, height: number): number[];
     safePath(path: unknown): boolean;
     zipFiles(files: { path: string; bytes: Uint8Array }[]): Blob;
   };
@@ -124,6 +128,17 @@ describe("art intake pages", () => {
         64,
       ).join(" "),
     ).toContain("unique stable ID");
+  });
+
+  it("starts a keyboard-created box inside the source even when smaller than one tile", () => {
+    const { initialBox, geometryErrors } = reviewFunctions();
+    expect(initialBox(32, 64, 64)).toEqual([0, 0, 32, 32]);
+    const original = sheet();
+    const at = initialBox(32, 16, 12);
+    expect(at).toEqual([0, 0, 16, 12]);
+    expect(
+      geometryErrors({ ...original, things: [{ ...original.things[0], at }] }, 16, 12),
+    ).toEqual([]);
   });
 
   it("refuses unsafe bundle paths", () => {
