@@ -153,14 +153,14 @@ describe("renderHousingPage", () => {
     expect(html).toContain("Mae &lt;Tenant&gt;");
     expect(html).not.toContain("Mae <Tenant>");
     expect(html).toContain("Former Tenant");
-    expect(html).toContain("Property occupancy");
-    expect(html).toContain("Property history");
+    expect(html).toContain("Who has what now");
+    expect(html).toContain("Every home, shop and market stall");
     expect(html).toContain("<td>home</td>");
     expect(html).toContain("<td>shop</td>");
     expect(html).toContain("<td>market</td>");
     expect(html).toContain("projection pending");
     expect(html).toContain("2026");
-    expect(html).toContain("Live plot studio");
+    expect(html).toContain("<h2>Plots</h2>");
     expect(html).toContain("Apply live resize");
     expect(html).toContain("Delete vacant plot");
     expect(html).toContain("Affects <b>Mae &lt;Tenant&gt;</b>");
@@ -199,8 +199,8 @@ describe("renderHousingPage", () => {
     const html = renderHousingPage(null);
 
     expect(html).toContain('data-state="housing_unavailable"');
-    expect(html).toContain("Property view incomplete.");
-    expect(html).toContain("no occupancy or history is shown");
-    expect(html).not.toContain("Property history");
+    expect(html).toContain("This page can't be shown just now.");
+    expect(html).toContain("Some maps with homes or shops could not be read");
+    expect(html).not.toContain("Every home, shop and market stall");
   });
 });

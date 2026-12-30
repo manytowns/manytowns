@@ -205,9 +205,8 @@ export function renderConductList(
   const rows = newestFirst.length
     ? newestFirst.map((item) => renderConductRow(item, now)).join("")
     : `<tr><td colspan="5" class="dim">No conduct reports match this status.</td></tr>`;
-  return `<div class="section-head"><h2>Conduct queue</h2>
-    <p>Private reports about player conduct. This queue never syncs to GitHub,
-      voting, or a public work board.</p></div>
+  return `<div class="section-head"><h2>What players reported about each other</h2>
+    <p>Only staff see these. They never go to GitHub, a vote or a public list.</p></div>
   <form method="get" action="/manager/conduct" class="toolbar">
     <label class="field"><span class="flabel">Status</span>
       <select name="status">${filterOptions(options.status)}</select></label>

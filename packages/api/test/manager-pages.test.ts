@@ -7,7 +7,9 @@ import {
   renderManifestForm,
   renderManifestReport,
   renderNewHubPage,
+  renderManagerNav,
   renderNewRoomPage,
+  renderStaffToolsHome,
 } from "../src/routes/manager/pages.ts";
 import type { ManagerRoom } from "../src/routes/manager/registry.ts";
 
@@ -35,6 +37,30 @@ const editableRoom: ManagerRoom = {
   createdAt: new Date("2026-07-19T10:00:00.000Z"),
   updatedAt: new Date("2026-07-19T11:22:33.444Z"),
 };
+
+describe("manage — finding a page", () => {
+  const addresses = (html: string) =>
+    [...html.matchAll(/href="([^"]+)"/gu)].map((match) => match[1]!);
+
+  it("groups the same pages on the home page and above every other page", () => {
+    const home = renderStaffToolsHome();
+    const links = renderManagerNav("housing");
+    expect(addresses(home)).toHaveLength(17);
+    expect(new Set(addresses(home)).size).toBe(17);
+    expect(addresses(links)).toEqual(addresses(home));
+    for (const group of ["Places", "People", "Running the game"]) {
+      expect(home).toContain(`<h2>${group}</h2>`);
+      expect(links).toContain(`<ul aria-label="${group}">`);
+    }
+  });
+
+  it("marks only the page somebody is on", () => {
+    expect(renderManagerNav("housing").match(/aria-current="page"[^<]*/gu)).toEqual([
+      'aria-current="page">Properties',
+    ]);
+    expect(renderManagerNav()).not.toContain("aria-current");
+  });
+});
 
 describe("map manager — page contracts", () => {
   it("preserves the new-hub form body byte-for-byte", () => {

@@ -98,6 +98,7 @@ import {
   freeAreaName,
   GROUNDS,
   hangGate,
+  houseAt,
   layOverlay,
   MAP_SIZE,
   movePicked,
@@ -200,6 +201,14 @@ import {
 import type { TmjMap } from "../src/tmj.ts";
 import { STAGE_AREA, STAGE_CROWD_AREA } from "../src/stage.ts";
 import { clearPlants } from "./clear-plants.ts";
+import {
+  hidesAnother,
+  pasteInRoom,
+  pasteOutdoors,
+  placesFor,
+  whyNotCopied,
+  type Copied,
+} from "./copy.ts";
 import { MapView, TILE } from "./map-view.ts";
 import { findThings } from "../src/plan/find-things.ts";
 import { shutTiles } from "./shut-tiles.ts";
@@ -228,6 +237,7 @@ export interface StudioConfig {
   npcs?: string;
   /** Things to place, by the shelf they are on. */
   shelves: readonly { name: string; pieces: readonly string[] }[];
+  /** Keeps the map. The page calls it by itself after a change. Rejects with a {@link SaveError}. */
   save?: (plan: MapPlan) => Promise<void>;
   /** Puts the map as last saved in the game. Answers with what to tell the person, and
    * with the new `toOpen`. */
@@ -259,6 +269,15 @@ export interface StudioConfig {
   leadTo?: { url: string; name: string };
 }
 
+/** Why a map was not saved, and what then. */
+export interface SaveError extends Error {
+  /** "again": trying later can help. "stop": it never will, for this page. Without it, only another
+   * change to the map can. */
+  next?: "again" | "stop";
+  /** Nobody can tell whether it was saved, so the same map is sent again before a newer one. */
+  isUnsure?: boolean;
+}
+
 /** Whether the town leads to this map, and how to get to where that is drawn: a page to open, or
  * a map of the game's that nobody has opened yet. */
 export type WayFromTown = { name: string; leads: boolean } & (
@@ -279,6 +298,7 @@ export interface Trial {
 
 type ToolId =
   | "pick"
+  | "erase"
   | "ground"
   | "trees"
   | "building"
@@ -305,7 +325,13 @@ const TOOLS: readonly Tool[] = [
     id: "pick",
     name: "Select",
     key: "v",
-    hint: "Click something to change it. Drag it to move it.",
+    hint: "Click something to change it. Drag it or press the arrow keys to move it. Ctrl+C copies it, and Ctrl+V puts the copy where you point.",
+  },
+  {
+    id: "erase",
+    name: "Eraser",
+    key: "x",
+    hint: "Click something to take it away, or drag over small things. Undo brings them back.",
   },
   {
     id: "ground",
@@ -323,9 +349,14 @@ const TOOLS: readonly Tool[] = [
     id: "building",
     name: "Buildings",
     key: "b",
-    hint: "Set it up on the right, then click the map.",
+    hint: "Set it up on the right, then click the map. You can drag it on right after.",
   },
-  { id: "things", name: "Things", key: "h", hint: "Pick one on the right, then click the map." },
+  {
+    id: "things",
+    name: "Things",
+    key: "h",
+    hint: "Pick one on the right, then click the map. You can drag it on right after.",
+  },
   {
     id: "wall",
     name: "Walls and fences",
@@ -378,6 +409,7 @@ function areaColors(area: PlanArea): [line: string, fill: string] {
 /** The tools inside a room. */
 const ROOM_TOOLS: readonly Tool[] = [
   TOOLS.find(({ id }) => id === "pick")!,
+  TOOLS.find(({ id }) => id === "erase")!,
   {
     id: "floor",
     name: "Floor and walls",
@@ -402,6 +434,30 @@ const ROOM_TOOLS: readonly Tool[] = [
 ];
 
 const NPC_COLOR = "#f29ac0";
+
+/** What the eraser takes. Spots, pictures of ground and closed ground can lie under half the map. */
+const ERASED: ReadonlySet<string> = new Set([
+  "piece",
+  "building",
+  "deck",
+  "rock",
+  "run",
+  "side",
+  "gate",
+  "sideGate",
+  "fence",
+  "marking",
+  "rug",
+  "table",
+]);
+
+/** How long a change waits to be saved, and how long after it failed, a little longer each time. */
+const SAVES_AFTER = 2000;
+const TRIES_AGAIN_AFTER = [5000, 15_000, 60_000] as const;
+/** Presses of an arrow key closer together than this are one change. */
+const ONE_NUDGE = 1000;
+/** Places where a copy is tried before giving up. */
+const MOST_TRIES = 20;
 
 /** What a new room starts as. */
 const LOOKS = [
@@ -586,7 +642,16 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
     | { kind: "pan"; x: number; y: number; cameraX: number; cameraY: number }
     | { kind: "stroke"; before: MapPlan; last: PlanPoint; seed: number }
     | { kind: "rect"; from: PlanPoint; to: PlanPoint }
-    | { kind: "move"; before: MapPlan; from: PlanPoint; dx: number; dy: number };
+    | {
+        kind: "move";
+        before: MapPlan;
+        from: PlanPoint;
+        dx: number;
+        dy: number;
+        /** What a press that moved nothing does. */
+        click?: () => void;
+      }
+    | { kind: "erase"; before: MapPlan; last: PlanPoint };
 
   // ---- the page ----
   const stage = h("canvas", { className: "ms-stage", tabIndex: 0 });
@@ -643,6 +708,35 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
     const next = movePicked(from, what as Picked, dx, dy);
     return what.kind === "building" ? clearPlants(next, what.index) : next;
   };
+  /** The plan with these as the things of the place on screen. */
+  const withPieces = (from: MapPlan, pieces: PlanPiece[]): MapPlan =>
+    inside ? changeRoom(from, inside, (room) => ({ ...room, pieces })) : { ...from, pieces };
+  /** Put down again somewhere else, so it stands on or hangs from what is there. */
+  function placedAgain(from: MapPlan, index: number, dx: number, dy: number): MapPlan {
+    const all = (roomIn(from) ?? from).pieces;
+    const { prefab, x, y, w, h, walk } = all[index]!;
+    const others = withPieces(
+      from,
+      all.filter((_, i) => i !== index),
+    );
+    const put: PlanPiece = {
+      prefab,
+      x: x + dx,
+      y: y + dy,
+      ...(w === undefined ? {} : { w }),
+      ...(h === undefined ? {} : { h }),
+    };
+    const piece = { ...newPiece(put, others), ...(walk ? { walk } : {}) };
+    return withPieces(
+      from,
+      all.map((one, i) => (i === index ? piece : one)),
+    );
+  }
+  /** As `moved`, also for what was put down a moment ago with the tool still in use. */
+  const shifted = (from: MapPlan, what: Picked | RoomPicked, dx: number, dy: number): MapPlan =>
+    what.kind === "piece" && tool === "things"
+      ? placedAgain(from, what.index, dx, dy)
+      : moved(from, what, dx, dy);
   const removed = (what: Picked | RoomPicked): MapPlan =>
     inside
       ? inRoom((room) => removeInRoom(room, what as RoomPicked))
@@ -684,6 +778,7 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
     if (past.length > 200) past.shift();
     future = [];
     settle();
+    saveSoon();
     return true;
   }
 
@@ -760,6 +855,7 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
     settle();
     drawPanel();
     if (resized) fit();
+    saveSoon();
   }
 
   /** Show another place of the map: a room by its key, or the outdoors. */
@@ -1003,6 +1099,9 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
       return;
     }
     if (!hover || drag?.kind === "pan") return;
+    const moves = drag?.kind === "move" || isOnLast(hover);
+    stage.classList.toggle("ms-moves", moves);
+    if (moves) return;
     const round = (size: number, x: number, y: number, color: string) => {
       c.strokeStyle = color;
       c.lineWidth = 2 * line;
@@ -1018,6 +1117,10 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
       round(brush.size, at.x, at.y, "#ffffff");
     } else if (tool === "trees") {
       round(brush.treeSize, hoverAt.x, hoverAt.y, brush.clear ? "#e4572e" : "#9be08a");
+    } else if (tool === "erase") {
+      const top = erasable(hover, !drag);
+      const at = top && boxed(top);
+      box(at || { ...hover, w: 1, h: 1 }, "#ff8a66", at ? "rgba(228,87,46,.35)" : undefined);
     } else if (tool === "things" && things.prefab) {
       ghost(c, { prefab: things.prefab, ...hover }, box);
     } else if (tool === "building") {
@@ -1120,7 +1223,16 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
     const before = pickedNpc;
     pickedNpc = null;
     npcSpot = null;
+    if (isOnLast(tile)) {
+      const click = () => place(tile);
+      drag = { kind: "move", before: plan, from: tile, dx: 0, dy: 0, click };
+      return;
+    }
     switch (tool) {
+      case "erase":
+        drag = { kind: "erase", before: plan, last: tile };
+        erase(tile, true);
+        return;
       case "npcs":
         pickedNpc = npcAt(tile)?.key ?? null;
         if (!pickedNpc) npcSpot = tile;
@@ -1182,12 +1294,11 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
         drag = { kind: "rect", from: tile, to: tile };
         return;
       case "building":
-        placeBuilding(tile);
+        place(tile);
         return;
       case "things":
-        if (!things.prefab) say("Pick something from the list first.", true);
-        else if (PIECES[things.prefab]!.stretch) drag = { kind: "rect", from: tile, to: tile };
-        else putDown({ prefab: things.prefab, ...tile });
+        if (PIECES[things.prefab]?.stretch) drag = { kind: "rect", from: tile, to: tile };
+        else place(tile);
         return;
       case "start": {
         const there = plan.spawn.findIndex((s) => s.x === tile.x && s.y === tile.y);
@@ -1200,15 +1311,48 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
   }
   let behind: Picked | RoomPicked | null = null;
 
-  const putDown = (piece: PlanPiece): boolean =>
-    edit(amend({ pieces: [...here().pieces, newPiece(piece)] }));
+  /** What a click with the Things or the Buildings tool does. */
+  function place(tile: PlanPoint): void {
+    if (tool === "building") placeBuilding(tile);
+    else if (!things.prefab) say("Pick something from the list first.", true);
+    else putDown({ prefab: things.prefab, ...tile });
+  }
+
+  /** What the eraser takes from this tile. A whole house only goes with a click. */
+  function erasable(tile: PlanPoint, isClick: boolean): Picked | RoomPicked | undefined {
+    const top = pick(tile).find(({ kind }) => ERASED.has(kind));
+    const isHouse = top && !inside && houseAt(plan, top as Picked) !== undefined;
+    return isHouse && !isClick ? undefined : top;
+  }
+
+  function erase(tile: PlanPoint, isClick: boolean): void {
+    const top = erasable(tile, isClick);
+    if (top) {
+      message = null;
+      show(removed(top));
+    } else if (isClick) say("There is nothing here to take away.");
+  }
+
+  /** Put it down and leave it picked: it can be dragged on, nudged or deleted right away. */
+  function putDown(piece: PlanPiece): void {
+    if (!edit(amend({ pieces: [...here().pieces, newPiece(piece)] }))) return;
+    picked = { kind: "piece", index: here().pieces.length - 1 };
+    paint();
+  }
+
+  /** Whether this tile is on what was put down last, with that tool still in use. */
+  const isOnLast = (tile: PlanPoint): boolean => {
+    const last = picked;
+    if (!last || (tool !== "things" && tool !== "building")) return false;
+    return pick(tile).some(({ kind, index }) => kind === last.kind && index === last.index);
+  };
 
   /** This thing with what it stands on or hangs from, where it is put down. */
-  function newPiece(piece: PlanPiece): PlanPiece {
+  function newPiece(piece: PlanPiece, among = plan): PlanPiece {
     const { prefab, x, y, ...size } = piece;
     const tile = { x, y };
     const { class: kind, w, h: tall } = artOf(piece)!;
-    const room = roomIn(plan);
+    const room = roomIn(among);
     if (room) {
       const wall = room.tiles[tile.y]?.[tile.x] === "#";
       if (kind === "wall-mount" || kind === "drape") {
@@ -1216,7 +1360,7 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
       }
       return w === 1 && tall === 1 && canStandOn(room, tile) ? { ...piece, on: true } : piece;
     }
-    return placePiece(plan, prefab, tile, size);
+    return placePiece(among, prefab, tile, size);
   }
 
   /** Markings and pictures are dragged out, never brushed on. */
@@ -1269,7 +1413,7 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
     hover = drag || onMap(at) ? clampTile(at) : null;
     if (drag?.kind === "rect") drag.to = clampTile(at);
     // One edit a frame is all the eye can use.
-    if (drag?.kind === "stroke" || drag?.kind === "move") {
+    if (drag?.kind === "stroke" || drag?.kind === "move" || drag?.kind === "erase") {
       if (!pending) requestAnimationFrame(follow);
       pending = at;
     }
@@ -1285,13 +1429,22 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
       const to = tool === "ground" ? corner(at) : at;
       const gone = Math.hypot(to.x - drag.last.x, to.y - drag.last.y);
       if (gone >= (tool === "ground" ? 1 : 1.5)) stroke(to);
+    } else if (drag.kind === "erase") {
+      const [from, to] = [drag.last, clampTile(at)];
+      const steps = Math.max(Math.abs(to.x - from.x), Math.abs(to.y - from.y));
+      const along = (a: number, b: number, i: number) => Math.round(a + ((b - a) * i) / steps);
+      for (let i = 1; i <= steps; i++) {
+        erase({ x: along(from.x, to.x, i), y: along(from.y, to.y, i) }, false);
+      }
+      drag.last = to;
+      paint();
     } else if (drag.kind === "move" && picked) {
       const tile = clampTile(at);
       const [dx, dy] = [tile.x - drag.from.x, tile.y - drag.from.y];
       if (dx === drag.dx && dy === drag.dy) return;
       drag.dx = dx;
       drag.dy = dy;
-      const next = moved(drag.before, picked, dx, dy);
+      const next = shifted(drag.before, picked, dx, dy);
       // Passing over something is not a mistake; only where it is put down counts.
       try {
         view.draw(compile(next));
@@ -1309,11 +1462,16 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
     const done = drag;
     drag = null;
     if (!done) return;
-    if (done.kind === "stroke") edit(plan, done.before);
+    if (done.kind === "stroke" || done.kind === "erase") edit(plan, done.before);
     else if (done.kind === "move") {
       if (done.dx || done.dy) {
         edit(plan, done.before);
-        drawPanel();
+        drawPicked();
+      } else if (plan !== done.before) {
+        // Dragged about and brought back.
+        show(done.before);
+      } else if (done.click) {
+        done.click();
       } else if (behind) {
         picked = behind;
         drawPanel();
@@ -1658,7 +1816,154 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
         PIECES[piece.prefab]?.class !== "flora" ||
         !walls.some(([x, y]) => overlap({ x, y, w: 1, h: 1 }, pieceBox(piece))),
     );
-    edit({ ...plan, pieces, buildings: [...plan.buildings, record] });
+    if (!edit({ ...plan, pieces, buildings: [...plan.buildings, record] })) return;
+    picked = { kind: "building", index: plan.buildings.length - 1 };
+    paint();
+  }
+
+  // ---- copying ----
+  let copied: Copied | null = null;
+
+  function copy(what: Picked | RoomPicked): boolean {
+    const reason = whyNotCopied(what);
+    if (reason) {
+      say(reason, true);
+      return false;
+    }
+    const from = boxed(what)!;
+    const room = roomIn(plan);
+    copied = room ? { room, what: what as RoomPicked, from } : { plan, what: what as Picked, from };
+    return true;
+  }
+
+  /** Put the copy down round this tile, or beside where it was copied from, and pick it. */
+  function paste(middle: PlanPoint | null): void {
+    if (!copied) return say("Select something and press Ctrl+C first.", true);
+    const { what, from } = copied;
+    const source = "room" in copied ? copied.room : copied.plan;
+    const isFromRoom = "room" in copied;
+    const room = roomIn(plan);
+    if (isFromRoom !== Boolean(room) && what.kind !== "piece") {
+      return say(isFromRoom ? "That only goes in a room." : "That only goes outdoors.", true);
+    }
+    const cameFrom = "room" in copied ? copied.room.key : OUTDOORS;
+    const around = middle ?? (cameFrom === inside ? null : middleOfView());
+    let refused = "There is no room for a copy here.";
+    let tries = MOST_TRIES;
+    for (const { x, y } of placesFor(from, around, here())) {
+      const [dx, dy] = [x - from.x, y - from.y];
+      if (what.kind === "building") {
+        const record = (source as MapPlan).buildings[what.index]!;
+        const reason = buildingRefusal({ ...record, x: record.x + dx, y: record.y + dy });
+        if (reason) {
+          refused = sentence(reason);
+          continue;
+        }
+      } else if (hidesAnother({ ...from, x, y }, boxesLike(what, source))) continue;
+      if (tries-- === 0) break;
+      const next = withCopy(what, source, dx, dy);
+      try {
+        compile(next.plan);
+      } catch (error) {
+        refused = refusal(error);
+        continue;
+      }
+      if (!edit(next.plan)) return;
+      message = null;
+      picked = next.picked;
+      tool = "pick";
+      drawRail();
+      drawPanel();
+      drawStatus();
+      if (!isInView(boxed(picked)!)) centreOn({ x, y });
+      return paint();
+    }
+    say(refused, true);
+  }
+
+  const middleOfView = (): PlanPoint =>
+    clampTile(locate({ offsetX: stage.clientWidth / 2, offsetY: stage.clientHeight / 2 }));
+
+  /** Where things of its kind are in the place on screen. */
+  function boxesLike({ kind, index }: Picked | RoomPicked, source: MapPlan | RoomPlan): PlanRect[] {
+    if (kind === "piece") {
+      const { prefab } = source.pieces[index]!;
+      return here()
+        .pieces.filter((one) => one.prefab === prefab)
+        .map(pieceBox);
+    }
+    const boxes: PlanRect[] = [];
+    for (let i = 0; ; i++) {
+      const box = boxed({ kind, index: i } as Picked | RoomPicked);
+      if (!box) return boxes;
+      boxes.push(box);
+    }
+  }
+
+  /** The plan with the copy in it, this far from where it stood, and the copy picked. */
+  function withCopy(
+    what: Picked | RoomPicked,
+    source: MapPlan | RoomPlan,
+    dx: number,
+    dy: number,
+  ): { plan: MapPlan; picked: Picked | RoomPicked } {
+    const { kind, index } = what;
+    const isRoom = "key" in source;
+    const first = here().pieces.length;
+    if (kind === "piece" && isRoom !== Boolean(inside)) {
+      // From a room to outdoors or back, only the thing itself comes along.
+      const put = withPieces(plan, [...here().pieces, source.pieces[index]!]);
+      return { plan: placedAgain(put, first, dx, dy), picked: { kind, index: first } };
+    }
+    const next = isRoom
+      ? inRoom((room) => pasteInRoom(room, { room: source, what: what as RoomPicked }, dx, dy))
+      : pasteOutdoors(plan, { plan: source, what: what as Picked }, dx, dy);
+    if (kind === "building") {
+      const at = next.buildings.length - 1;
+      return { plan: clearPlants(next, at), picked: { kind, index: at } };
+    }
+    if (kind !== "piece") {
+      let last = 0;
+      const isThere = (i: number) => {
+        const room = roomIn(next);
+        return room
+          ? boxInRoom(room, { kind, index: i } as RoomPicked)
+          : boxOf(next, { kind, index: i } as Picked);
+      };
+      while (isThere(last + 1)) last++;
+      return { plan: next, picked: { kind, index: last } as Picked | RoomPicked };
+    }
+    const { pieces } = roomIn(next) ?? next;
+    // On its own it stands on, or hangs from, whatever is where it was put.
+    if (pieces.length === first + 1) {
+      return { plan: placedAgain(next, first, 0, 0), picked: { kind, index: first } };
+    }
+    const { prefab, x, y } = source.pieces[index]!;
+    const at = pieces.findIndex(
+      (one, i) => i >= first && one.prefab === prefab && one.x === x + dx && one.y === y + dy,
+    );
+    return { plan: next, picked: { kind, index: at } };
+  }
+
+  function isInView({ x, y, w, h }: PlanRect): boolean {
+    const from = locate({ offsetX: 0, offsetY: 0 });
+    const to = locate({ offsetX: stage.clientWidth, offsetY: stage.clientHeight });
+    return x + w > from.x && y + h > from.y && x < to.x && y < to.y;
+  }
+
+  // ---- the arrow keys ----
+  let nudged: { what: Picked | RoomPicked; plan: MapPlan; at: number } | null = null;
+
+  /** Move what is picked. A row of quick presses is one change to undo. */
+  function nudge(what: Picked | RoomPicked, dx: number, dy: number): void {
+    const now = performance.now();
+    const goesOn = nudged?.what === what && nudged.plan === plan && now - nudged.at < ONE_NUDGE;
+    message = null;
+    drawStatus();
+    if (!edit(shifted(plan, what, dx, dy))) return;
+    if (goesOn) past.pop();
+    nudged = { what, plan, at: now };
+    drawPicked();
   }
 
   // ---- the panel on the right ----
@@ -1750,6 +2055,11 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
     if (tool === "pick" && !picked) drawPanel();
   }
 
+  /** What is picked has changed. A tool that puts things down has its own list open instead. */
+  function drawPicked(): void {
+    if (tool !== "things" && tool !== "building") drawPanel();
+  }
+
   function drawPanel(): void {
     if (!picked) showingWall = false;
     const active = toolsHere().find((t) => t.id === tool)!;
@@ -1818,7 +2128,8 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
     );
   }
 
-  function leadFromTown(way: WayFromTown): void {
+  async function leadFromTown(way: WayFromTown): Promise<void> {
+    if ((isDue() || saving) && !(await keep())) return;
     if ("open" in way) return void window.location.assign(way.open);
     const form = h(
       "form",
@@ -1828,7 +2139,6 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
     );
     document.body.append(form);
     form.submit();
-    // They may stay, to save first.
     form.remove();
   }
 
@@ -1993,6 +2303,15 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
             (v) => (brush.treeSize = v),
             tiles,
           ),
+        ];
+      case "erase":
+        return [
+          hint(
+            inside
+              ? "Wall floor up again with Floor and walls."
+              : "Take up a path or paving with Ground.",
+          ),
+          hint("To remove a way, a door or a zone, select it and press Delete."),
         ];
       case "building":
         return buildingForm(draft, (next) => {
@@ -2275,6 +2594,18 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
       field("Name", name),
       field("What players are told about it", about),
       h("p", { className: "ms-facts" }, `${plan.width} by ${plan.height} tiles`),
+      ...(autosaves && plan !== opened
+        ? [
+            button(
+              "Go back to how it was when you opened it",
+              () => {
+                if (edit(opened)) say("It is as you opened it. Undo brings your changes back.");
+                drawPanel();
+              },
+              "ms-link",
+            ),
+          ]
+        : []),
       h(
         "p",
         { className: "ms-facts" },
@@ -2651,10 +2982,15 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
               })),
             ),
           ),
+          copyButton(what),
           remove,
         ];
       case "table":
-        return [h("p", {}, "Table. What stands on it goes where it goes."), remove];
+        return [
+          h("p", {}, "Table. What stands on it goes where it goes."),
+          copyButton(what),
+          remove,
+        ];
       case "door": {
         const { door } = room;
         const change = (next: RoomPlan["door"]) => {
@@ -2734,6 +3070,12 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
       },
     );
   }
+
+  /** For what has no "Place another like it". */
+  const copyButton = (what: Picked | RoomPicked): HTMLButtonElement =>
+    button("Make a copy", () => {
+      if (copy(what)) paste(null);
+    });
 
   const removeButton = (what: Picked | RoomPicked): HTMLButtonElement =>
     button(
@@ -3001,6 +3343,7 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
               (kind) => edit({ ...plan, fences: swapped(fences, what, { ...fence, kind }) }),
             ),
           ),
+          copyButton(what),
           remove,
         ];
       }
@@ -3028,6 +3371,7 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
               const isUp = marking.kind.endsWith("north-south");
               change(`${CROSSWALK}-${isUp ? "east-west" : "north-south"}`);
             }),
+          copyButton(what),
           remove,
         ].filter((part): part is HTMLElement => Boolean(part));
       }
@@ -3042,6 +3386,7 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
             edit({ ...plan, rocks: plan.rocks.map((r, i) => (i === what.index ? next : r)) });
             drawPanel();
           }),
+          copyButton(what),
           remove,
         ];
       }
@@ -3054,7 +3399,11 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
           side: "Wall",
           spawn: "Arrival tile",
         };
-        return [h("p", {}, names[what.kind as keyof typeof names]), remove];
+        return [
+          h("p", {}, names[what.kind as keyof typeof names]),
+          ...(whyNotCopied(what) ? [] : [copyButton(what)]),
+          remove,
+        ];
       }
     }
   }
@@ -4267,8 +4616,7 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
           : [h("li", {}, "Players can arrive, and walk to every way out.")]),
       ),
     );
-    const save = button(plan === saved ? "Saved" : "Save", () => void keep());
-    save.disabled = busy || plan === saved;
+    drawSave();
     const publish = config.publish;
     // One button for the next step: into the game, and then open to players.
     const opens = canOpen();
@@ -4282,11 +4630,8 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
       !opens && plan === shown
         ? "It is in the game. Build it again after an update, to give it what is new."
         : "";
-    if (!publish) save.classList.add("ms-main");
     bar.replaceChildren(
-      ...(config.back
-        ? [h("a", { href: config.back.url, className: "ms-link" }, config.back.name)]
-        : []),
+      ...(config.back ? [backLink(config.back)] : []),
       h("strong", {}, plan.name || "Unnamed map"),
       ...(plan.rooms.length ? [placePicker()] : []),
       ...(config.back ? [] : [button("New map", newMap)]),
@@ -4297,9 +4642,22 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
       redo,
       button(inside ? "Whole room" : "Whole map", fit),
       checks,
-      save,
+      saveButton,
       ...(publish ? [put] : []),
     );
+  }
+
+  /** Saves first, so that nobody is asked whether they want to lose something. */
+  function backLink({ url, name }: NonNullable<StudioConfig["back"]>): HTMLElement {
+    const link = h("a", { href: url, className: "ms-link" }, name);
+    link.addEventListener("click", async (event) => {
+      const isNewTab = event.ctrlKey || event.metaKey || event.shiftKey;
+      // After trouble the browser asks: they may want to go all the same.
+      if (isNewTab || trouble || (!isDue() && !saving)) return;
+      event.preventDefault();
+      if (await keep()) window.location.assign(url);
+    });
+    return link;
   }
 
   const canOpen = (): boolean => plan === shown && Boolean(config.open && toOpen);
@@ -4397,29 +4755,104 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
     }
   }
 
+  // ---- saving ----
+  /** Whether the page saves by itself. A map that is kept as a file waits to be asked. */
+  const autosaves = Boolean(config.save) && !trial;
+  let saving: Promise<boolean> | null = null;
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  /** What went wrong last, until a save works. */
+  let trouble: SaveError | null = null;
+  let failures = 0;
+  /** Sent, but nobody knows whether it arrived. */
+  let unsure: MapPlan | null = null;
+
+  /** The map without what is being dragged right now. */
+  const finished = (): MapPlan => (drag && "before" in drag ? drag.before : plan);
+  const isUnsaved = (): boolean => !trial && finished() !== saved;
+
+  /** Whether it may be saved unasked: once somebody changed it, and never while it is being built. */
+  const isDue = (): boolean =>
+    autosaves &&
+    !busy &&
+    trouble?.next !== "stop" &&
+    past.length + future.length > 0 &&
+    isUnsaved();
+
+  const saveButton = button("Saved", () => void keep(), "ms-button ms-save");
+  function drawSave(): void {
+    const isDone = !isUnsaved() && !saving;
+    saveButton.textContent = saving ? "Saving" : isDone ? "Saved" : trouble ? "Not saved" : "Save";
+    saveButton.disabled = busy || saving !== null || isDone;
+    saveButton.classList.toggle("ms-danger", trouble !== null && !isDone);
+    saveButton.classList.toggle("ms-main", !config.publish);
+    saveButton.title =
+      trouble?.message ??
+      (autosaves ? "It saves by itself. Players see changes once you put it in the game." : "");
+  }
+
+  /** Save a little later, with all that changes until then. */
+  function saveSoon(after = SAVES_AFTER): void {
+    if (timer || !isDue()) return;
+    timer = setTimeout(() => {
+      timer = undefined;
+      if (isDue()) void keep(true);
+    }, after);
+  }
+
   /** Saves the map as it is now. Answers whether that worked. */
-  async function keep(): Promise<boolean> {
-    const going = plan;
-    busy = true;
-    drawBar();
+  async function keep(isByItself = false): Promise<boolean> {
+    clearTimeout(timer);
+    timer = undefined;
+    while (saving) await saving;
+    let isKept = true;
+    while (isKept && isUnsaved()) {
+      const going: MapPlan = unsure ?? finished();
+      saving = send(going, isByItself);
+      drawSave();
+      isKept = await saving;
+      saving = null;
+      // What changed in the meantime can wait for its turn.
+      if (going === finished() || isByItself) break;
+    }
+    drawSave();
+    if (isKept) saveSoon();
+    else if (trouble?.next === "again") {
+      saveSoon(TRIES_AGAIN_AFTER[Math.min(failures, TRIES_AGAIN_AFTER.length) - 1]);
+    }
+    return isKept;
+  }
+
+  async function send(going: MapPlan, isByItself: boolean): Promise<boolean> {
     try {
       await (config.save ?? keepAsFile)(going);
       saved = going;
+      unsure = null;
+      if (trouble && isByItself) say("It is saved now.");
+      trouble = null;
+      failures = 0;
       return true;
     } catch (error) {
-      say(`It was not saved. ${error instanceof Error ? error.message : String(error)}`, true);
+      const isNews = !trouble;
+      trouble = error instanceof Error ? error : new Error(String(error));
+      failures++;
+      unsure = trouble.isUnsure ? going : null;
+      if (isNews || !isByItself) {
+        const next = trouble.next === "again" && autosaves ? " It will be tried again." : "";
+        say(`It was not saved. ${trouble.message}${next}`, true);
+      }
       return false;
-    } finally {
-      busy = false;
-      drawBar();
     }
   }
 
   async function putInGame(publish: NonNullable<StudioConfig["publish"]>): Promise<void> {
-    if (plan !== saved && !(await keep())) return;
-    const going = saved;
     busy = true;
     drawBar();
+    if (!(await keep())) {
+      busy = false;
+      drawBar();
+      return;
+    }
+    const going = saved;
     say("Building the map. This takes a few seconds.");
     try {
       const answer = await publish();
@@ -4437,6 +4870,7 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
       busy = false;
       drawBar();
       drawIdlePanel();
+      saveSoon();
     }
   }
 
@@ -4453,6 +4887,7 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
       busy = false;
       drawBar();
       drawIdlePanel();
+      saveSoon();
     }
   }
 
@@ -4569,12 +5004,16 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
   }
 
   window.addEventListener("keydown", (event) => {
-    const typing =
-      event.target instanceof Element &&
-      event.target.closest('input:not([type="range"]),textarea,select,dialog');
-    if (typing) return;
     const command = event.ctrlKey || event.metaKey;
     const key = event.key.toLowerCase();
+    const target = event.target instanceof Element ? event.target : null;
+    if (command && key === "s" && !event.altKey && !event.shiftKey) {
+      event.preventDefault();
+      if (!target?.closest("dialog")) saveNow(target);
+      return;
+    }
+    const typing = target?.closest('input:not([type="range"]),textarea,select,dialog');
+    if (typing) return;
     if (command && key === "z") {
       event.preventDefault();
       if (event.shiftKey) travel(future, past);
@@ -4582,32 +5021,82 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
     } else if (command && key === "y") {
       event.preventDefault();
       travel(future, past);
-    } else if (command) {
+    } else if (command && !event.shiftKey && !event.altKey && "cxv".includes(key)) {
+      onClipboard(event, key);
+    } else if (command || event.altKey) {
       return;
+    } else if (event.key.startsWith("Arrow")) {
+      // A slider has a use for them itself.
+      if (target?.closest("input") || drag) return;
+      event.preventDefault();
+      const by = event.shiftKey ? 5 : 1;
+      const dx = key === "arrowleft" ? -by : key === "arrowright" ? by : 0;
+      const dy = key === "arrowup" ? -by : key === "arrowdown" ? by : 0;
+      if (picked) return nudge(picked, dx, dy);
+      const step = 64 / camera.zoom;
+      camera.x += dx * step;
+      camera.y += dy * step;
+      paint();
     } else if (event.key === " ") {
       if (event.target instanceof HTMLButtonElement) return;
       spaceHeld = true;
       event.preventDefault();
     } else if ((event.key === "Delete" || event.key === "Backspace") && picked) {
       event.preventDefault();
+      if (drag) return;
       edit(removed(picked));
       picked = null;
-      drawPanel();
+      drawPicked();
       paint();
     } else if (event.key === "Escape") {
+      if (drag) return;
       picked = null;
-      drawPanel();
+      drawPicked();
       paint();
     } else {
       const chosen = toolsHere().find((t) => t.key === key);
       if (chosen) setTool(chosen.id);
     }
   });
+
+  /** Ctrl+S, also from a field: what is typed there counts. */
+  function saveNow(field: Element | null): void {
+    if (field instanceof HTMLElement && field.matches("input,textarea")) {
+      field.blur();
+      if (field.isConnected) field.focus();
+    }
+    if (trial) return say("Your copy is kept as you go.");
+    if (busy) return;
+    void keep().then((isKept) => {
+      if (isKept) say("Saved.");
+    });
+  }
+
+  function onClipboard(event: KeyboardEvent, key: string): void {
+    // Words somebody marked are copied as anywhere else.
+    if (drag || (key !== "v" && String(window.getSelection()))) return;
+    event.preventDefault();
+    if (key === "v") return paste(hover);
+    if (!picked) return say("Select something first.", true);
+    if (!copy(picked)) return;
+    if (key === "c") return say("Copied. Point where you want it and press Ctrl+V.");
+    if (edit(removed(picked))) say("Cut. Point where you want it and press Ctrl+V.");
+    picked = null;
+    drawPicked();
+    paint();
+  }
+
   window.addEventListener("keyup", (event) => {
     if (event.key === " ") spaceHeld = false;
   });
   window.addEventListener("beforeunload", (event) => {
-    if (!trial && plan !== saved) event.preventDefault();
+    if (!isUnsaved() && !saving) return;
+    // By the time they have answered, it is likely saved.
+    if (isDue()) void keep(true);
+    event.preventDefault();
+  });
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden && isDue()) void keep(true);
   });
   new ResizeObserver(paint).observe(stage);
 

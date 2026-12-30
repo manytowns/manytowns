@@ -142,10 +142,10 @@ function renderReadiness(result: NpcReadinessResult | undefined): string {
       : "";
   const findings = result.findings.length
     ? `<div class="cards">${result.findings.map(renderReadinessFinding).join("")}</div>`
-    : '<p class="dim">No readiness findings.</p>';
+    : '<p class="dim">Nothing needs attention.</p>';
   return `<section class="panel panel-full" id="npc-readiness">
     <div class="section-head"><h2>Needs attention</h2>
-      <p>Why an NPC may not be standing, plus identity and roster notes worth reviewing.</p></div>
+      <p>NPCs who may not be where they should, and accounts of theirs to look at.</p></div>
     ${identityUnknown}${presenceUnavailable}${findings}
   </section>`;
 }
@@ -242,7 +242,7 @@ export function renderNpcRuntimesPage(
 ${notice}
   <div class="section-head"><h2>NPCs</h2>
     <p>Everybody the game plays. Open one to change what they do, how they look or when they are
-      about. One reported running is marked stale after 45 seconds without a heartbeat.</p></div>
+      about. One marked stale has said nothing for 45 seconds.</p></div>
   <div class="actions">${add}
     <a class="mini-btn" href="/manager${NPC_RUNTIME_ADMIN_BASE_PATH}/summon">Run a scene</a></div>
 ${renderReadiness(options.readiness)}
