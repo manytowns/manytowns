@@ -67,7 +67,6 @@ What changed for people who play or run a game, newest first.
   move the view over the map. It goes back to the player when they may walk again, unless a script had turned it.
 - `WA.camera.panBy(dx, dy)` moves the view at once by a distance on the map, so a page can let people drag it. See
   "Looking around" in `docs/a-game.md`.
-
 - **Food, beds and everyday things in every town**, 147 pieces: bread, pies, warm meals, fruit and vegetables loose and in
   crates, meat, fish and cheese; double and single beds, bar stools, a grandfather clock, planters, bouquets, pictures,
   mirrors and what lies on a table. They are out of LPC Revised by Eliza Wyatt and others. Food has a shelf of its own,
@@ -150,8 +149,7 @@ What changed for people who play or run a game, newest first.
   eight-sided hall and a house with an annex. Change them as any other building. "Same walls and roof on every part" does
   all parts at once.
 - **Keep your own buildings.** "Save as a shape" on a building keeps it for every map of the town, with what hangs on its
-  walls and stands on its roof. The database gets one new table by itself (migration 0011, `building_shapes`); a game that
-  keeps its own list of migrations adds it.
+  walls and stands on its roof.
 - **Your own doors and windows for buildings.** Say in `dropped-art/look.html` that a thing is a door or a window, or write
   `hangs` in the file beside its sheet, and every building can have it. The map maker shows your own walls, roofs, doors
   and windows as pictures. A game or a setting can list windows as well as doors in `props/pieces.json`.
@@ -179,7 +177,6 @@ What changed for people who play or run a game, newest first.
 - **First steps in the map maker.** A new map shows what is left to do, up to opening it to players and drawing a way
   there from the town. Each step goes to where it is done, and they can be hidden.
 - **"Walk around in it"** in the map maker opens the map in the game, once it is there.
-
 - **People of other sizes.** A build in a game's `characters/parts.json` can have a `width` and a `height` from 60 to 150
   percent, and a `head` from 75 to 120: little folk, giants and all between, in the clothes there are. Names, speech
   bubbles, faces, seats and the look editor go by it. Everybody still fits through the same doors. See "People of other
@@ -187,6 +184,23 @@ What changed for people who play or run a game, newest first.
 
 ### Changed
 
+- **To update, make a backup first:** change the version in `engine.sh`, run `setup.sh`, then `engine/scripts/backup.sh`,
+  and only then `start.sh`. For the next updates, add the line to your `start.sh` that makes one by itself:
+  `[[ ! -f scripts/backup.sh ]] || scripts/backup.sh --before-update`, before `docker compose build`.
+- **To update, build the maps again.** The database changes by itself, the maps don't: open each one on the Maps page and
+  press "Build it again". Older maps still work, but don't say who plays at a table, offer a closed table again only to
+  whoever steps away first, and keep our amber on banners and "Go to your room".
+- **To update a game with props of its own:** a prop can't have the name of one of the engine's, and there are 173 new
+  ones, such as `PIE`, `BOOK` and `PIZZA`. The build says which name is taken; give yours another. The same goes for the
+  categories `mt-food` and `mt-settlement-decor`.
+- **To update a game with its own copy of `infra/authentik/blueprints/app-forward-auth.yaml`:** add `whisper` and `stack`
+  to the line for `/chat/game-table`. Without them two wolves can't write to each other, and staff can't set the tarot
+  cards.
+- **To update a game that keeps its own list of migrations:** 0010 adds `counted` and `moved` to `live_table_seats`, and
+  the tables `live_table_results`, `live_table_payments`, `live_table_places`, `tournaments`, `tournament_people` and
+  `tournament_matches`. 0011 adds the table `building_shapes`.
+- Nothing else has to change. A game without a list of games gets tarot at every table. Without `purse.pay`, currency is
+  moved by staff as before.
 - **The Manage pages are in three groups**: Places, People and Running the game, on the first page and in the links above
   every other. The lines on the cards and at the top of the pages say in plain words what each is for. No page is gone,
   and every address is the same.
@@ -206,23 +220,6 @@ What changed for people who play or run a game, newest first.
   and not over it. Their clothes, hair and skin keep 80% of their color there. It goes for townsfolk and for figures that
   a room's script puts down. Pages keep the full colors: the look editor, and a fight page of a game's own. A game does
   nothing.
-- **To update:** a game with its own copy of `infra/authentik/blueprints/app-forward-auth.yaml` adds
-  `whisper` and `stack` to the line for `/chat/game-table`. Without them two wolves can't write to each other, and staff
-  can't set the tarot cards.
-- **To update, make a backup first:** change the version in `engine.sh`, run `setup.sh`, then `engine/scripts/backup.sh`,
-  and only then `start.sh`. For the next updates, add the line to your `start.sh` that makes one by itself:
-  `[[ ! -f scripts/backup.sh ]] || scripts/backup.sh --before-update`, before `docker compose build`.
-- **To update, build the maps again.** The database changes by itself (migration 0010), the maps don't: open each one on the Maps page and press
-  "Build it again". Older maps still work, but don't say who plays at a table, offer a closed table again only to
-  whoever steps away first, and keep our amber on banners and "Go to your room".
-- **To update a game with props of its own:** a prop can't have the name of one of the engine's, and there are 153 new ones, such as
-  `PIE`, `BOOK` and `PIZZA`. The build says which name is taken; give yours another. The same goes for a category called
-  `mt-food`.
-- Nothing else has to change. A game without a list of games gets tarot at every table. Without
-  `purse.pay`, currency is moved by staff as before.
-- **For a game that keeps its own list of migrations:** 0010 adds `counted` and `moved` to `live_table_seats`, and the
-  tables `live_table_results`, `live_table_payments`, `live_table_places`, `tournaments`, `tournament_people` and
-  `tournament_matches`.
 - **The Lounge is laid out again.** Seats stand round the stove, straight ahead of the door. The game table is on the right
   as before, and on the left there is a nook for a quiet talk. Its address, its size, the area `game-table` and the wall
   between the stove and the bookshelves are the same. A game that puts something in the left corner by position looks
@@ -256,7 +253,7 @@ What changed for people who play or run a game, newest first.
   is built again.
 - **The Properties page opens in a town whose maps were all drawn by staff.** It failed there.
 - The map maker draws the right ends of brick walls and other mirrored pieces the right way round, as the game does.
-- "Give a paper" shows when you press somebody while you carry one..
+- "Give a paper" shows when you press somebody while you carry one.
 - Names are right over the head of somebody taller or shorter than most. They lay on the heads of tall people.
 - **Props in a claimed home are no longer an empty list in a game copied from Anytown.** Starting the game puts the list
   and its pictures in place, the engine's, a setting's and the game's own, and again when they change. A game that sends
