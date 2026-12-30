@@ -120,7 +120,9 @@ describe("the line of dominoes on the screen", () => {
   it("leaves what lies there where it is", () => {
     const { line, first } = longLine();
     const all = layLine(line, first, 13);
-    expect(layLine(line.slice(0, -1), first, 13)).toEqual(all.slice(0, -1));
+    // The tile that started the line can be at either end of it, and is never taken away.
+    if (first < line.length - 1)
+      expect(layLine(line.slice(0, -1), first, 13)).toEqual(all.slice(0, -1));
     if (first > 0) expect(layLine(line.slice(1), first - 1, 13)).toEqual(all.slice(1));
     expect(layLine([], 0, 13)).toEqual([]);
   });

@@ -1,7 +1,12 @@
 #!/usr/bin/env python3
 """Regenerate or verify every composed prop artifact.
 
-Run from any directory in a hydrated checkout:
+Run from any directory in a hydrated checkout. A fresh one needs these first:
+
+    pnpm install --frozen-lockfile
+    python3 packages/wa-maps/tools/parse-prop-markup.py
+
+Then:
 
     python3 packages/wa-maps/tools/regen-assets.py
     python3 packages/wa-maps/tools/regen-assets.py --check
@@ -101,6 +106,15 @@ def compose_scripts() -> list[Path]:
     return scripts
 
 
+def marked_up_atlases() -> list[Path]:
+    """The sheets that parse-prop-markup.py makes, one for each file of extents."""
+    extents = PACKAGE_ROOT / "markup" / "prop-extents"
+    return [
+        ASSETS_ROOT / "lpc-composed" / f"prefabs-{markup.stem}.png"
+        for markup in sorted(extents.glob("*.tmx"))
+    ]
+
+
 def require_preconditions(*, regeneration: bool) -> None:
     missing_modules = [
         module for module in ("PIL", "numpy") if importlib.util.find_spec(module) is None
@@ -124,9 +138,23 @@ def require_preconditions(*, regeneration: bool) -> None:
         rendered = ", ".join(str(path) for path in missing_paths)
         raise AssetPipelineError(f"missing hydrated asset input: {rendered}")
 
+    # The other sheets are made here. These come from a tool that also writes a tracked file.
+    missing_atlases = [path for path in marked_up_atlases() if not path.is_file()]
+    if missing_atlases:
+        rendered = ", ".join(path.relative_to(REPO_ROOT).as_posix() for path in missing_atlases)
+        raise AssetPipelineError(
+            f"missing prop sheets: {rendered}; "
+            "run python3 packages/wa-maps/tools/parse-prop-markup.py first"
+        )
+
     for executable in ("git", "node", "pnpm"):
         if shutil.which(executable) is None:
             raise AssetPipelineError(f"required executable is missing from PATH: {executable}")
+
+    if not (PACKAGE_ROOT / "node_modules" / ".bin" / "vitest").exists():
+        raise AssetPipelineError(
+            "the packages are not installed; run pnpm install --frozen-lockfile first"
+        )
 
     node = command_output(("node", "--version"))
     if node.returncode != 0 or not node.stdout.strip().startswith("v24."):
