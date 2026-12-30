@@ -1,5 +1,5 @@
 import { FACINGS } from "@manytowns/wa-maps/src/prop-groups.ts";
-import type { WorldPropPolicyDenialReason } from "../../asset-registry/prop-policy.ts";
+import { explainWorldPropPolicy } from "../../asset-registry/prop-policy.ts";
 import { esc } from "../_layout.ts";
 import type {
   PropAssetBrowserAsset,
@@ -19,28 +19,8 @@ const INCLUSION_LABELS: Record<PropAssetInclusion["state"], string> = {
   blocked: "Blocked",
 };
 
-/** This is copy for the server's decision, never another permission check. */
-const POLICY_REASONS: Record<WorldPropPolicyDenialReason, string> = {
-  "registry-missing": "No prop record is available.",
-  "manifest-missing": "This art is not included in the deployment.",
-  "asset-type-mismatch": "This record is not a prop.",
-  "source-spine-drift": "The picture changed and needs review.",
-  "source-spine-unreviewed": "The picture has not been reviewed.",
-  "license-provenance-drift": "The credits changed and need review.",
-  "availability-draft": "This prop is not published.",
-  "availability-disabled": "This prop is disabled.",
-  "availability-retired": "This prop is retired.",
-  "moderation-draft": "This prop is not published.",
-  "health-pending": "The art is awaiting review.",
-  "health-invalid": "The art needs fixing.",
-  "health-orphaned": "The source art is missing.",
-  "tier-staff": "Only staff can place this prop.",
-  "tier-gm": "Only a GM can place this prop.",
-};
-
 export interface PropBrowserPresentation {
   detailHref: (id: string) => string;
-  categoryLabel: (id: string) => string;
 }
 
 function inclusionStatus(inclusion: PropAssetInclusion): string {
@@ -52,12 +32,9 @@ function inclusionStatus(inclusion: PropAssetInclusion): string {
 }
 
 function decisionText(decision: PropAssetUseDecision, authoring = false): string {
-  if (decision.explanation) return decision.explanation;
-  return decision.allowed
-    ? authoring
-      ? "Can use in the map builder."
-      : "Can place."
-    : POLICY_REASONS[decision.reason];
+  return (
+    decision.explanation || explainWorldPropPolicy(decision, authoring ? "authoring" : "runtime")
+  );
 }
 
 function effectiveUse(use: PropAssetEffectiveUse, expanded = false): string {
@@ -132,28 +109,33 @@ function variant(
   presentation: PropBrowserPresentation,
 ): string {
   const href = presentation.detailHref(asset.id);
-  const audience =
-    asset.tier === "public" ? "Public audience" : asset.tier === "gm" ? "GM only" : "Staff only";
-  const tags = asset.tags.length
-    ? `<p class="prop-card-tags">${asset.tags.map((tag) => `<code>${esc(tag)}</code>`).join(" ")}</p>`
-    : "";
-  const status =
-    asset.availabilityState === "retired"
+  // Surface one useful exception. Full decisions stay on the selected prop's page.
+  const restriction = !asset.inclusion.included
+    ? "Not installed"
+    : asset.availabilityState === "retired"
       ? "Retired"
-      : asset.moderationState === "draft" || asset.availabilityState === "draft"
-        ? "Not published"
-        : asset.availabilityState === "disabled"
-          ? "Disabled"
-          : "Published";
-  return `<div data-prop-variant="${esc(asset.id)}" data-prop-key="${esc(asset.manifestKey)}"${asset.id === selectedId ? "" : " hidden"}>
+      : asset.availabilityState === "disabled"
+        ? "Disabled"
+        : asset.inclusion.state === "blocked"
+          ? "Blocked for play"
+          : asset.inclusion.state === "awaiting-review"
+            ? "Review before play"
+            : asset.moderationState === "draft" || asset.availabilityState === "draft"
+              ? "Not published for play"
+              : asset.tier === "gm"
+                ? "GM only during play"
+                : asset.tier === "staff"
+                  ? "Staff only during play"
+                  : "";
+  const size =
+    asset.widthTiles > 0 && asset.heightTiles > 0
+      ? `<span class="prop-card-size">${asset.widthTiles}×${asset.heightTiles} tiles</span>`
+      : "";
+  return `<div data-prop-variant="${esc(asset.id)}" data-prop-name="${esc(asset.displayName)}" data-prop-key="${esc(asset.manifestKey)}"${asset.id === selectedId ? "" : " hidden"}>
     ${preview(asset, href)}
     <div class="prop-card-body">
-      <a class="prop-card-name" href="${esc(href)}">${esc(asset.displayName)}</a>
-      <p class="prop-card-meta">${esc(presentation.categoryLabel(asset.presentationCategory))} · ${asset.widthTiles}×${asset.heightTiles} tiles · ${audience}</p>
-      <p class="prop-card-origin"><b>${esc(asset.origin.label)}</b> · ${esc(asset.origin.collection.label)}<br>${esc(asset.origin.pack.label)}</p>
-      <div class="prop-card-state">${inclusionStatus(asset.inclusion)}<span class="dim">${status}</span></div>
-      <p class="prop-card-note">${esc(asset.inclusion.explanation)}</p>${tags}
-      ${effectiveUse(asset.effectiveUse)}
+      <div class="prop-card-facts">${size}<a class="mini-link prop-card-detail" href="${esc(href)}" aria-label="Details for ${esc(asset.displayName)}">Details</a></div>
+      ${restriction ? `<p class="prop-card-restriction">${restriction}</p>` : ""}
     </div>
   </div>`;
 }
@@ -164,22 +146,19 @@ function card(card: PropAssetBrowserCard, presentation: PropBrowserPresentation)
   const selectedId = card.variants.some((asset) => asset.id === card.selectedId)
     ? card.selectedId
     : card.variants[0]!.id;
-  const count = card.variantCount === 1 ? "1 variant" : `${card.variantCount} variants`;
-  const aliases = Math.max(0, card.recordCount - card.variantCount);
   const labels = variantLabels(card.variants);
-  const extra = aliases
-    ? ` · ${aliases} equivalent ${aliases === 1 ? "record" : "records"} in the table`
-    : "";
+  const count =
+    card.variants.length > 1 ? `<p class="prop-card-count">${card.variantCount} variants</p>` : "";
   const choices =
     card.variants.length > 1
       ? `<label class="prop-card-choice" data-prop-choice hidden><span class="flabel">Look and facing</span><select data-prop-variant-choice aria-label="Look and facing for ${esc(card.name)}">${card.variants.map((asset) => `<option value="${esc(asset.id)}"${asset.id === selectedId ? " selected" : ""}>${esc(labels.get(asset.id)!)}</option>`).join("")}</select></label>`
       : "";
   const links =
     card.variants.length > 1
-      ? `<details class="prop-card-variants"><summary>Open a variant</summary><ul>${card.variants.map((asset) => `<li><a data-prop-variant-link="${esc(asset.id)}" href="${esc(presentation.detailHref(asset.id))}"${asset.id === selectedId ? ' aria-current="true"' : ""}>${esc(labels.get(asset.id)!)} — ${esc(asset.displayName)}</a></li>`).join("")}</ul></details>`
+      ? `<details class="prop-card-variants" data-prop-variant-fallback><summary>Open a variant</summary><ul>${card.variants.map((asset) => `<li><a data-prop-variant-link="${esc(asset.id)}" href="${esc(presentation.detailHref(asset.id))}"${asset.id === selectedId ? ' aria-current="true"' : ""}>${esc(labels.get(asset.id)!)} — ${esc(asset.displayName)}</a></li>`).join("")}</ul></details>`
       : "";
   return `<article class="prop-card" data-prop-browser-card="${esc(card.key)}" data-selected-id="${esc(selectedId)}">
-    <div class="prop-card-head"><h3>${esc(card.name)}</h3><p class="prop-card-count">${card.kind === "group" ? count : "Individual prop"}${extra}${card.groupKind ? ` · ${esc(card.groupKind)}` : ""}</p></div>
+    <div class="prop-card-head"><h3>${esc(card.name)}</h3>${count}</div>
     ${choices}${card.variants.map((asset) => variant(asset, selectedId, presentation)).join("")}${links}
     <span class="sr-only" role="status" data-prop-choice-status></span>
   </article>`;
@@ -206,32 +185,37 @@ function preparationHref(value: string | undefined): string | undefined {
 
 export function renderPropBrowserCollections(
   collections: readonly PropAssetCollectionSummary[],
+  expanded = false,
 ): string {
   const available = collections.filter((collection) => !collection.inclusion.included);
   if (!available.length) return "";
-  return `<section class="prop-preparation" aria-label="Collections to prepare"><h3>Collections to prepare</h3><p class="prop-browser-legend">These collections are not included here. Preparation and review come before a later build or import; this does not make their art usable in a town.</p><div class="prop-browser-grid">${available
+  return `<details class="prop-preparation"${expanded ? " open" : ""}><summary>Collections not installed</summary><p class="prop-browser-legend">These are source collections, not props you can place here. Art intake opens the general upload and pack tools.</p><ul class="prop-preparation-list">${available
     .map((collection) => {
       const href = preparationHref(collection.preparationHref);
+      const boundary =
+        collection.inclusion.preparation === "configure-build"
+          ? "A host must configure and build this collection before use."
+          : "This collection needs review and import before use.";
       const prepared =
         collection.preparedCount === undefined
           ? ""
-          : `<p class="prop-card-note">${collection.preparedCount} prepared source ${collection.preparedCount === 1 ? "definition" : "definitions"} · ${collection.recordCount} deployed records</p>`;
-      const packs = collection.preparedPacks?.length
-        ? `<details class="prop-card-access"><summary>Prepared packs</summary><ul>${collection.preparedPacks.map((pack) => `<li>${esc(pack.label)} · ${pack.preparedCount} source ${pack.preparedCount === 1 ? "definition" : "definitions"}</li>`).join("")}</ul></details>`
-        : "";
-      return `<article class="prop-card"><div class="prop-card-head"><h3>${esc(collection.label)}</h3><p class="prop-card-count">${esc(collection.origin.label)} · ${collection.packCount} ${collection.packCount === 1 ? "pack" : "packs"}</p></div><div class="prop-card-body"><div class="prop-card-state">${inclusionStatus(collection.inclusion)}</div><p class="prop-card-note">${esc(collection.inclusion.explanation)}</p>${prepared}${href ? `<a class="mini-btn" href="${esc(href)}">Prepare collection</a>` : '<p class="prop-card-note">Ask the person who maintains this deployment to prepare it.</p>'}${packs}</div></article>`;
+          : ` ${collection.preparedCount} source definitions.`;
+      const problem =
+        collection.inclusion.state === "available"
+          ? ""
+          : `<p class="prop-card-note">${esc(collection.inclusion.explanation)}</p>`;
+      return `<li><div><h3>${esc(collection.label)}</h3><p>${boundary}${prepared}</p>${problem}</div>${href ? `<a class="mini-btn" href="${esc(href)}">Art intake</a>` : "<p>Ask the host who maintains this deployment.</p>"}</li>`;
     })
-    .join("")}</div></section>`;
+    .join("")}</ul></details>`;
 }
 
 /** A native select enhances real links; every variant is usable without this script. */
 export const PROP_BROWSER_SCRIPT = `<script>
   for (const card of document.querySelectorAll("[data-prop-browser-card]")) {
     const choice = card.querySelector("[data-prop-variant-choice]");
-    if (!choice) continue;
-    const panels = [...card.querySelectorAll("[data-prop-variant]")];
     const field = card.querySelector("[data-prop-choice]");
-    if (field) field.hidden = false;
+    if (!choice || !field) continue;
+    const panels = [...card.querySelectorAll("[data-prop-variant]")];
     choice.addEventListener("change", () => {
       const panel = panels.find((node) => node.dataset.propVariant === choice.value);
       if (!panel) return;
@@ -242,8 +226,8 @@ export const PROP_BROWSER_SCRIPT = `<script>
         else link.removeAttribute("aria-current");
       }
       const status = card.querySelector("[data-prop-choice-status]");
-      const name = panel.querySelector(".prop-card-name");
-      if (status && name) status.textContent = "Showing " + name.textContent + ".";
+      const name = panel.dataset.propName;
+      if (status && name) status.textContent = "Showing " + name + ".";
       const selected = document.querySelector("[data-prop-browser-filters] input[name=selected]");
       if (selected) selected.value = choice.value;
       for (const link of document.querySelectorAll("a[data-prop-browser-context]")) {
@@ -257,6 +241,9 @@ export const PROP_BROWSER_SCRIPT = `<script>
       current.searchParams.set("view", "groups");
       history.replaceState(null, "", current.href);
     });
+    field.hidden = false;
+    const fallback = card.querySelector("[data-prop-variant-fallback]");
+    if (fallback) fallback.hidden = true;
   }
   for (const preview of document.querySelectorAll("[data-prop-preview]")) {
     const image = preview.querySelector("img");

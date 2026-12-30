@@ -198,7 +198,7 @@ const project = (query: PropAssetListQuery) => {
   };
   return { filter, result };
 };
-const NOTE = `<p class="notes prop-browser-fixture"><b>Read-only fixture preview.</b> These are invented registry records with existing, credited core and theme drawings. No live database, private source library or staff session is read. Lists use ${PAGE_SIZE} results per page to show the different pagination. Changes cannot be saved here.</p><p id="preview-message" role="status"></p>`;
+const NOTE = `<p class="notes prop-browser-fixture"><b>Read-only fixture preview.</b> Invented records, credited drawings. No live account or database; nothing is saved.</p><p id="preview-message" role="status"></p>`;
 const INERT = `<script>document.addEventListener("submit",event=>{if(event.target.method.toLowerCase()!=="post")return;event.preventDefault();event.stopImmediatePropagation();document.getElementById("preview-message").textContent="Preview only: nothing was saved.";},true);</script>`;
 const INTAKE_NOTE = `<p role="note" style="margin:0;padding:10px 12px;border-left:3px solid #dc9a3c;flex-shrink:0"><b>Read-only intake preview.</b> No live account or database is used. Sending and review actions are disabled. Pack edits and exports stay on your computer.</p>`;
 

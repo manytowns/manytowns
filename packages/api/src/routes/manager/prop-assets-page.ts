@@ -343,33 +343,39 @@ function renderFilters(
       current: string | undefined,
       choices: readonly PropAssetFacet[],
     ) => {
-      const options = choices
-        .map((facet) => selectOption(facet.id, current, `${facet.label} (${facet.count})`))
-        .join("");
+      const options = choices.map((facet) => selectOption(facet.id, current, facet.label)).join("");
       const absent =
         current && !choices.some((facet) => facet.id === current)
-          ? selectOption(current, current, "Unavailable selection (0)")
+          ? selectOption(current, current, "Unavailable selection")
           : "";
       return `<label class="field"><span class="flabel">${label}</span><select name="${name}"><option value="">all</option>${absent}${options}</select></label>`;
     };
-    const more =
-      filter.presentationCategory || filter.status || filter.tier || filter.health || filter.source;
+    const more = [
+      filter.origin,
+      filter.collection,
+      filter.pack,
+      filter.inclusion,
+      filter.status,
+      filter.tier,
+      filter.health,
+      filter.source,
+    ].filter(Boolean).length;
     return `<form method="get" action="/manager${PROP_ASSET_ADMIN_BASE_PATH}" class="toolbar prop-browser-toolbar" data-prop-browser-filters aria-label="Filter props">
       <label class="field prop-browser-search"><span class="flabel">Search</span><input name="q" value="${esc(filter.q)}" placeholder="name or search tag"></label>
-      ${facets("origin", "Origin", filter.origin, browser.facets.origins)}
-      ${facets("collection", "Collection", filter.collection, browser.facets.collections)}
-      ${facets("pack", "Pack", filter.pack, browser.facets.packs)}
-      ${facets("inclusion", "Inclusion", filter.inclusion, browser.facets.inclusion)}
+      <label class="field"><span class="flabel">Category</span><select name="category"><option value="">all categories</option>${categories}</select></label>
       <input type="hidden" name="view" value="${filter.view === "records" ? "records" : "groups"}">
       <input type="hidden" name="selected" value="${esc(filter.selectedId ?? browser.selectedId ?? "")}">
-      <div class="actions"><button class="mini-btn mini-btn-primary" type="submit">Apply</button><a class="mini-link" href="${esc(propAssetListHref({ q: "", page: 1, pageSize: filter.pageSize, view: filter.view ?? "groups" }, 1))}">clear</a></div>
-      <details class="prop-browser-more"${more ? " open" : ""}><summary>More filters${more ? " (active)" : ""}</summary><div class="prop-browser-extra">
-        <label class="field"><span class="flabel">Category</span><select name="category"><option value="">all categories</option>${categories}</select></label>
+      <details class="prop-browser-more"><summary>Filters${more ? ` (${more} active)` : ""}</summary><div class="prop-browser-extra">
+        ${facets("origin", "Origin", filter.origin, browser.facets.origins)}
+        ${facets("collection", "Collection", filter.collection, browser.facets.collections)}
+        ${facets("pack", "Pack", filter.pack, browser.facets.packs)}
+        ${facets("inclusion", "Inclusion", filter.inclusion, browser.facets.inclusion)}
         <label class="field"><span class="flabel">Status</span><select name="status"><option value="">all statuses</option>${selectOption("live", filter.status)}${selectOption("draft", filter.status, "not published")}${selectOption("disabled", filter.status)}${selectOption("retired", filter.status)}</select></label>
         <label class="field"><span class="flabel">Audience</span><select name="tier"><option value="">all audiences</option>${selectOption("public", filter.tier)}${selectOption("staff", filter.tier, "staff only")}${selectOption("gm", filter.tier, "GM only")}</select></label>
         <label class="field"><span class="flabel">Health</span><select name="health"><option value="">all health states</option>${selectOption("healthy", filter.health)}${selectOption("pending", filter.health, "awaiting review")}${selectOption("invalid", filter.health, "invalid art")}${selectOption("orphaned", filter.health, "art file missing")}</select></label>
         <label class="field"><span class="flabel">Record source</span><select name="source"><option value="">all sources</option>${selectOption("compiler", filter.source, "art build")}${selectOption("staff", filter.source, "staff")}</select></label>
       </div></details>
+      <div class="actions"><button class="mini-btn mini-btn-primary" type="submit">Apply</button><a class="mini-link" href="${esc(propAssetListHref({ q: "", page: 1, pageSize: filter.pageSize, view: filter.view ?? "groups" }, 1))}">clear</a></div>
     </form>`;
   }
   // No Source filter: every prop comes from the art build, so it never narrowed
@@ -672,6 +678,18 @@ function renderWaiting(result: PropAssetListResult, filter: PropAssetListFilter)
   };
   const notes: string[] = [];
   const changed = result.drift.sourceSpine.length;
+  if (explicitUse && !atTable) {
+    if (!result.browser?.recordCount) return "";
+    const links = [
+      changed
+        ? `<a href="${esc(propAssetListHref({ ...base, health: "pending" }, 1))}">Review changed pictures</a>`
+        : "",
+      result.unpublishedCount
+        ? `<a href="${esc(propAssetListHref({ ...base, status: "draft" }, 1))}">Review unpublished props</a>`
+        : "",
+    ].filter(Boolean);
+    return links.length ? `<p class="prop-browser-review">${links.join(" · ")}</p>` : "";
+  }
   if (changed) {
     const them = changed === 1 ? "it" : "them";
     const next =
@@ -729,7 +747,7 @@ function renderBrowserPagination(
           : `<a class="mini-link" data-prop-browser-context href="${href(candidate)}" aria-label="Browse page ${candidate}">${candidate}</a>`,
     )
     .join(" ");
-  return `<nav class="actions prop-browser-pages" aria-label="Browse pages">${page > 1 ? `<a class="mini-btn" data-prop-browser-context rel="prev" href="${href(page - 1)}">← previous</a>` : ""}<span class="dim">page</span> ${numbers} <span class="dim">of ${totalPages} · groups and individual props</span>${page < totalPages ? `<a class="mini-btn" data-prop-browser-context rel="next" href="${href(page + 1)}">next →</a>` : ""}</nav>`;
+  return `<nav class="actions prop-browser-pages" aria-label="Browse pages">${page > 1 ? `<a class="mini-btn" data-prop-browser-context rel="prev" href="${href(page - 1)}">← previous</a>` : ""}<span class="dim">page</span> ${numbers} <span class="dim">of ${totalPages}</span>${page < totalPages ? `<a class="mini-btn" data-prop-browser-context rel="next" href="${href(page + 1)}">next →</a>` : ""}</nav>`;
 }
 
 function renderBrowserEmpty(
@@ -767,30 +785,52 @@ export function renderPropAssetList(
   if (browser) {
     const view = filter.view ?? "groups";
     const current = { ...filter, view };
-    const views = `<nav class="prop-browser-views" aria-label="Prop views"><a data-prop-browser-context href="${esc(propAssetListHref({ ...filter, view: "groups" }, 1))}"${view === "groups" ? ' aria-current="page"' : ""}>Browse</a><a data-prop-browser-context href="${esc(propAssetListHref({ ...filter, view: "records" }, 1))}"${view === "records" ? ' aria-current="page"' : ""}>Administration table</a></nav>`;
-    const summary =
-      view === "groups"
-        ? `<p><b>${browser.groupCount}</b> ${browser.groupCount === 1 ? "group or individual prop" : "groups and individual props"} <span class="dim">· ${browser.recordCount} matching prop ${browser.recordCount === 1 ? "record" : "records"}</span></p>`
-        : `<p>${countedProps(result.total)} <span class="dim">· individual records, including equivalent drawings</span></p>`;
+    const views = `<nav class="prop-browser-views" aria-label="Prop views"><a data-prop-browser-context href="${esc(propAssetListHref({ ...filter, view: "groups" }, 1))}"${view === "groups" ? ' aria-current="page"' : ""}>Browse</a><a data-prop-browser-context aria-label="Administration table" href="${esc(propAssetListHref({ ...filter, view: "records" }, 1))}"${view === "records" ? ' aria-current="page"' : ""}>Table</a></nav>`;
+    const preparationOnly =
+      !options.error &&
+      browser.recordCount === 0 &&
+      browser.collections.some((collection) => !collection.inclusion.included);
+    const collections = renderPropBrowserCollections(
+      browser.collections,
+      filter.inclusion === "available" || preparationOnly,
+    );
+    const summary = preparationOnly
+      ? ""
+      : view === "groups"
+        ? `<p><b>${browser.groupCount}</b> ${browser.groupCount === 1 ? "result" : "results"}</p>`
+        : `<p><b>${result.total}</b> prop ${result.total === 1 ? "record" : "records"}</p>`;
     let content: string;
     if (view === "groups") {
       content = browser.cards.length
         ? renderPropBrowserCards(browser, {
             detailHref: (id) => detailHref(id, listContext({ ...current, selectedId: id })),
-            categoryLabel: (id) => categoryLabel(id, categories),
           })
-        : renderBrowserEmpty(result, current, Boolean(options.error));
-      content +=
-        renderBrowserPagination(browser, current) +
-        renderPropBrowserCollections(browser.collections);
+        : preparationOnly
+          ? ""
+          : renderBrowserEmpty(result, current, Boolean(options.error));
+      content += renderBrowserPagination(browser, current) + collections;
     } else {
       const review = filter.health === "pending" ? " prop-assets-review" : "";
       content = result.items.length
         ? `<div class="table-wrap"><table class="prop-assets-table${review}"><thead><tr><th class="tick-cell"><label class="tick"><input type="checkbox" data-select-all="prop-bulk-form" aria-label="Tick all ${result.items.length} on this page" hidden><span class="sr-only">Select</span></label></th><th>Preview</th><th>Prop</th><th>Category</th><th>Size</th><th>Audience</th><th>Status</th><th><span class="sr-only">Actions</span></th></tr></thead><tbody>${result.items.map((asset) => renderPropAssetRow(asset, current, categories)).join("\n")}</tbody></table></div>${renderBulkBar(current, categories, true)}${renderPagination(result, current)}`
-        : renderBrowserEmpty(result, current, Boolean(options.error));
-      content += renderPropBrowserCollections(browser.collections);
+        : preparationOnly
+          ? ""
+          : renderBrowserEmpty(result, current, Boolean(options.error));
+      content += collections;
     }
-    return `${PROP_BROWSER_STYLE}<div class="prop-browser">${errorNotice}${renderBulkNotice(options.bulk)}<div class="section-head prop-browser-head"><div><h2>Prop catalog</h2><p>Find a family, choose its look and facing, or manage individual records in the table. Included art may still need publishing or review before placement during play.</p></div><a class="mini-btn" href="/manager/assets/add">Add art</a></div>${views}<div class="prop-browser-summary">${summary}<p class="dim">${esc(browser.scope.label)}</p></div>${renderWaiting(result, current)}${renderFilters(result, current, categories)}${content}<details><summary class="mini-link">About these choices</summary><p class="prop-browser-legend">${esc(browser.scope.explanation)} ${view === "groups" ? "Each card keeps the original prop IDs. Equivalent drawings are hidden here; staff-renamed props stay separate." : "Bulk actions apply only to the checked prop records and are checked again by the server."}</p></details>${renderDrift(result.drift, current, options.driftPage ?? 1)}</div>${PROP_BROWSER_SCRIPT}`;
+    const drift = result.drift;
+    const hasCatalogProblem =
+      drift.missingRegistry.length ||
+      drift.orphaned.length ||
+      drift.sourceSpine.length ||
+      drift.servedCatalog.state !== "current";
+    const footer =
+      view === "records"
+        ? `<details><summary class="mini-link">About these choices</summary><p class="prop-browser-legend">${esc(browser.scope.explanation)} Bulk actions apply only to the checked prop records and are checked again by the server.</p></details>${renderDrift(drift, current, options.driftPage ?? 1)}`
+        : hasCatalogProblem
+          ? `<p class="prop-browser-review"><a href="${esc(propAssetListHref({ ...current, view: "records" }, 1))}#prop-drift">Catalog needs attention</a></p>`
+          : "";
+    return `${PROP_BROWSER_STYLE}<div class="prop-browser">${errorNotice}${renderBulkNotice(options.bulk)}<div class="section-head prop-browser-head"><h2>Prop catalog</h2><a class="mini-btn" href="/manager/assets/add">Add art</a></div>${views}<div class="prop-browser-summary">${summary}${view === "groups" ? renderWaiting(result, current) : ""}</div>${view === "records" ? renderWaiting(result, current) : ""}${renderFilters(result, current, categories)}${content}${footer}</div>${PROP_BROWSER_SCRIPT}`;
   }
   const totalPages = pageCount(result);
   const page = Math.max(1, Math.min(result.page, totalPages));

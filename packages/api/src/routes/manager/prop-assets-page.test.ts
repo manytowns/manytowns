@@ -240,6 +240,52 @@ describe("grouped prop browser", () => {
     expect(html).toContain('href="/manager/assets/add">Add art</a>');
   });
 
+  it("keeps an ordinary card focused on its drawing and exact detail target", () => {
+    const html = renderPropAssetList(browserResult(), filter, { categories });
+    const card = html.match(/<article class="prop-card"[\s\S]*?<\/article>/u)![0];
+    expect(card).toContain("Folding chair");
+    expect(card).toContain('aria-label="Details for Plain chair"');
+    expect(card).toContain("×");
+    expect(card).not.toContain("Public audience");
+    expect(card).not.toContain("Published");
+    expect(card).not.toContain("Included in this deployment");
+    expect(card).not.toContain("Camp furniture");
+    expect(card).not.toContain("Who can use this?");
+    expect(card).not.toContain("<code>");
+    expect(card).toContain("data-prop-variant-fallback");
+  });
+
+  it("keeps primary filters visible and puts Apply after the expanded filter fields", () => {
+    const plain = renderPropAssetList(browserResult(), filter, { categories });
+    expect(plain).toContain('<details class="prop-browser-more"><summary>Filters</summary>');
+    expect(plain.indexOf('name="category"')).toBeLessThan(
+      plain.indexOf('class="prop-browser-more"'),
+    );
+    const active = renderPropAssetList(
+      browserResult(),
+      { ...filter, origin: "core", tier: "gm" },
+      { categories },
+    );
+    expect(active).toContain('<details class="prop-browser-more"><summary>Filters (2 active)');
+    expect(active).toContain("Filters (2 active)");
+    expect(active.indexOf('name="source"')).toBeLessThan(active.indexOf('type="submit">Apply'));
+  });
+
+  it("puts the variant choice before the selected prop's Details link", () => {
+    const html = renderPropAssetList(browserResult(), filter, { categories });
+    expect(html.indexOf("data-prop-variant-choice")).toBeLessThan(
+      html.indexOf('aria-label="Details for Plain chair"'),
+    );
+  });
+
+  it("does not label preparation-only facets as zero matching props", () => {
+    const result = browserResult();
+    result.browser!.facets.inclusion.push({ id: "available", label: "Available", count: 0 });
+    const html = renderPropAssetList(result, filter, { categories });
+    expect(html).toContain('<option value="available">Available</option>');
+    expect(html).not.toContain("Available (0)");
+  });
+
   it("retains an explicitly selected alias instead of changing it to a canonical id", () => {
     const chosen = browserAsset({
       id: "existing-alias",
@@ -269,7 +315,8 @@ describe("grouped prop browser", () => {
       "/manager/assets/props/existing-alias?back=view%3Dgroups%26selected%3Dexisting-alias",
     );
     expect(html).not.toContain("/manager/assets/props/chair-front");
-    expect(html).toContain("1 equivalent record in the table");
+    expect(html).toContain('aria-label="Details for');
+    expect(html).not.toContain("equivalent record in the table");
   });
 
   it("disambiguates identical look and facing labels without changing any record ids", () => {
@@ -318,10 +365,17 @@ describe("grouped prop browser", () => {
       { categories },
     );
     expect(html).toContain('aria-label="Browse pages"');
-    expect(html).toContain("of 3 · groups and individual props");
+    expect(html).toContain("of 3");
     expect(html).not.toContain("of 7");
     expect(html).toContain("origin=core&amp;pack=camp&amp;view=groups&amp;page=3");
-    expect(html).toContain("410 matching prop records");
+    expect(html).toContain("<b>18</b> results");
+    const table = renderPropAssetList(
+      result,
+      { ...filter, page: 2, view: "records" },
+      { categories },
+    );
+    expect(table).toContain("<b>410</b> prop records");
+    expect(table).toContain("of 7");
   });
 
   it("keeps an error retry distinct from an empty result and retains the current filters", () => {
@@ -337,6 +391,60 @@ describe("grouped prop browser", () => {
       'href="/manager/assets/props?q=chair&amp;origin=core&amp;view=groups">Try again',
     );
     expect(html).not.toContain("No deployed props match these filters");
+  });
+
+  it("keeps the error retry when an empty failed list also has preparation collections", () => {
+    const result = browserResult({
+      cards: [],
+      groupCount: 0,
+      recordCount: 0,
+      collections: [
+        {
+          id: "plain-theme",
+          label: "Plain theme",
+          origin: { id: "theme", label: "Theme" },
+          inclusion: {
+            state: "available",
+            included: false,
+            preparation: "configure-build",
+            explanation: "Configure and build first.",
+          },
+          recordCount: 0,
+          packCount: 1,
+          preparationHref: "/manager/assets/add",
+        },
+      ],
+    });
+    result.items = [];
+    result.total = 0;
+    const html = renderPropAssetList(
+      result,
+      { ...filter, inclusion: "available" },
+      {
+        categories,
+        error: { title: "Could not read props.", message: "Try again shortly." },
+      },
+    );
+    expect(html).toContain("No props to show for this request");
+    expect(html).toContain(">Try again</a>");
+    expect(html).toContain("Collections not installed");
+  });
+
+  it("keeps scope and engineering reports in Table and links there only for a real problem", () => {
+    const result = browserResult();
+    const normal = renderPropAssetList(result, filter, { categories });
+    expect(normal).not.toContain("About these choices");
+    expect(normal).not.toContain("Catalog check");
+    const table = renderPropAssetList(result, { ...filter, view: "records" }, { categories });
+    expect(table).toContain("About these choices");
+    expect(table).toContain("Catalog check");
+    result.drift.sourceSpine = [{ manifestKey: "mt:core:CHANGED" }];
+    const problem = renderPropAssetList(result, { ...filter, origin: "core" }, { categories });
+    expect(problem).toContain(
+      'href="/manager/assets/props?origin=core&amp;view=records#prop-drift"',
+    );
+    expect(problem).toContain("Catalog needs attention");
+    expect(problem).not.toContain('id="prop-drift"');
   });
 
   it("offers the first group page when a requested page has no cards", () => {
@@ -388,8 +496,9 @@ describe("grouped prop browser", () => {
     };
     const result = browserResult();
     const html = renderPropAssetList(result, selected, { categories });
-    expect(html).toContain('<option value="core" selected>Core art (2)</option>');
-    expect(html).toContain('<option value="camp" selected>Camp furniture (2)</option>');
+    expect(html).toContain('<option value="core" selected>Core art</option>');
+    expect(html).toContain('<option value="camp" selected>Camp furniture</option>');
+    expect(html).toContain("Filters (4 active)");
     expect(html).toContain('name="selected" value="chair-back"');
     const href = propAssetListHref(selected, 3);
     expect(href).toContain(
@@ -441,19 +550,20 @@ describe("grouped prop browser", () => {
     result.items = [];
     result.total = 0;
     const html = renderPropAssetList(result, { ...filter, inclusion: "available" }, { categories });
-    expect(html).toContain("No deployed props match");
-    expect(html).toContain("Collections to prepare");
-    expect(html).toContain(
-      'href="/manager/assets/add?collection=plain-theme">Prepare collection</a>',
-    );
+    expect(html).not.toContain("No deployed props match");
+    expect(html).toContain('<details class="prop-preparation" open>');
+    expect(html).toContain("Collections not installed");
+    expect(html).toContain('href="/manager/assets/add?collection=plain-theme">Art intake</a>');
     expect(html).not.toContain("data-prop-browser-card=");
     expect(html).not.toContain('name="ids"');
     expect(html).not.toContain("Can place.");
-    expect(html).toContain("12 prepared source definitions · 0 deployed records");
-    expect(html).toContain("Plain chairs · 12 source definitions");
+    expect(html).toContain("12 source definitions");
+    expect(html).toContain("A host must configure and build this collection before use.");
+    expect(html).not.toContain("0 results");
+    expect(html).not.toContain("publish-new");
   });
 
-  it("shows inclusion separately from source review and follows every server policy decision", () => {
+  it("puts the actionable review warning on the card and keeps full policy on detail", () => {
     const pending = browserAsset({
       inclusion: {
         state: "awaiting-review",
@@ -482,11 +592,15 @@ describe("grouped prop browser", () => {
       ],
     });
     const html = renderPropAssetList(result, filter, { categories });
-    expect(html).toContain('<span class="dim">Included</span>');
-    expect(html).toContain("Awaiting review");
-    expect(html).toContain("The art is awaiting review.");
-    expect(html).toContain("Map authoring");
-    expect(html).toContain("Can use in the map builder.");
+    const card = html.match(/<article class="prop-card"[\s\S]*?<\/article>/u)![0];
+    expect(card).toContain("Review before play");
+    expect(card).not.toContain("Included");
+    expect(card).not.toContain("Published");
+    expect(card).not.toContain("Map authoring");
+    const page = renderPropAssetDetail({ ...detail(), ...pending });
+    expect(page).toContain("Map authoring");
+    expect(page).toContain("Staff must review this prop first.");
+    expect(page).toContain("runtime placement has separate checks");
   });
 
   it("uses server explanations and keeps authoring distinct on an unpublished prop's detail", () => {
@@ -516,7 +630,7 @@ describe("grouped prop browser", () => {
     expect(html).not.toContain("Builders cannot place this prop until");
   });
 
-  it("sends grouped review notices to the administration table and describes runtime publication", () => {
+  it("offers compact review links in Browse while keeping publication actions in the table", () => {
     const result = browserResult();
     result.drift.sourceSpine = [{ manifestKey: "mt:core:CHANGED" }];
     result.unpublishedCount = 1;
@@ -526,11 +640,16 @@ describe("grouped prop browser", () => {
       { ...filter, health: "pending", status: "draft" },
       { categories },
     );
-    expect(html).toContain("Runtime placement of it is blocked");
+    expect(html).toContain("Review changed pictures");
+    expect(html).toContain("Review unpublished props");
     expect(html).toContain("health=pending&amp;view=records");
     expect(html).toContain("status=draft&amp;view=records");
     expect(html).not.toContain("tick the ones that are right");
     expect(html).not.toContain("builders cannot use");
+    expect(html).not.toContain("publish-new");
+    const table = renderPropAssetList(result, { ...filter, view: "records" }, { categories });
+    expect(table).toContain("publish-new");
+    expect(table).toContain("runtime placement of it is blocked");
   });
 
   it("keeps a collection-only result useful in the administration view too", () => {
@@ -562,8 +681,8 @@ describe("grouped prop browser", () => {
       { ...filter, view: "records", inclusion: "available" },
       { categories },
     );
-    expect(html).toContain("Collections to prepare");
-    expect(html).toContain("Prepare collection");
+    expect(html).toContain("Collections not installed");
+    expect(html).toContain("Art intake");
     expect(html).not.toContain('name="ids"');
   });
 
@@ -599,7 +718,8 @@ describe("grouped prop browser", () => {
     });
     const html = renderPropAssetList(result, filter, { categories });
     expect(html).toContain("&lt;unsafe&gt;");
-    expect(html).toContain("&lt;tag&gt;");
+    expect(html).not.toContain("&lt;tag&gt;");
+    expect(renderPropAssetDetail(detail({ tags: ["<tag>"] }))).toContain("&lt;tag&gt;");
     expect(html).toContain("&lt;collection&gt;");
     expect(html).not.toContain("<unsafe>");
     expect(html).not.toContain('href="javascript:');
