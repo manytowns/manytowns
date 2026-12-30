@@ -41,7 +41,7 @@ import {
   type WorldReleaseOverlayPolicy,
   type WorldReleaseOverlaySnapshotV1,
 } from "./world-release-overlay.ts";
-import { MOST_UNPACKED_BYTES, unzipFiles } from "./unzip.ts";
+import { MOST_UNPACKED_BYTES, MOST_UPLOAD_BYTES, unzipFiles } from "./unzip.ts";
 import {
   parseV5bHEvidenceBytes,
   verifyV5bHRuntimeInventory,
@@ -541,6 +541,12 @@ export function assertReleaseArchive(
   archiveBytes: Uint8Array,
   lpcManifestBytes: Uint8Array,
 ): string[] {
+  if (archiveBytes.byteLength > MOST_UPLOAD_BYTES) {
+    const megabytes = (bytes: number) => Math.ceil(bytes / 1024 / 1024);
+    throw new Error(
+      `prepared archive is ${megabytes(archiveBytes.byteLength)} MB; map storage takes ${megabytes(MOST_UPLOAD_BYTES)} MB at most`,
+    );
+  }
   const entries = withPrivateReleaseArchive(archiveBytes, worldReleaseArchiveEntries);
   return assertReleaseArchiveFiles(
     record,

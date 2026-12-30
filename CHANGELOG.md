@@ -251,7 +251,7 @@ What changed for people who play or run a game, newest first.
   release once instead of once for every file, and map storage writes many files at a time. The upload waits 15 minutes
   for map storage instead of 3. On a very slow disk, set `WORLD_RELEASE_UPLOAD_MINUTES` to a number from 1 to 120 where
   the release is uploaded.
-- Map storage says so when a release is over the 512 MB it takes.
+- A release over the 512 MB that map storage takes is refused when it is made, and the message says why.
 
 ### Fixed
 

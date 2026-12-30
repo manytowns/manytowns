@@ -9,7 +9,10 @@ const DEFLATED = 8;
 const END_BYTES = 22;
 const LONGEST_COMMENT = 0xffff;
 
-/** The most that map storage unpacks from one upload. */
+/** The most that map storage takes in one upload. */
+export const MOST_UPLOAD_BYTES = 512 * 1024 * 1024;
+
+/** The most that it unpacks from one. */
 export const MOST_UNPACKED_BYTES = 1024 * 1024 * 1024;
 
 export class BadZip extends Error {}
