@@ -246,12 +246,14 @@ export function buildingDoorPrefabs(): FacadePiece[] {
 
 /**
  * The facade-window catalog for constructor buildings: every WINDOW_*
- * wall-mount prefab. BuildingRecord.windows names one of these as the
+ * wall-mount prefab, and the game's own (GamePieces.windows). BuildingRecord.windows names one of these as the
  * building's window STYLE; buildingWindowLayout places it.
  */
 export function buildingWindowPrefabs(): FacadePiece[] {
+  const { windows = [] } = gamePieces();
   return facadePieces(
-    (name, prefab) => name.startsWith("WINDOW_") && prefab.class === "wall-mount",
+    (name, prefab) =>
+      (name.startsWith("WINDOW_") || windows.includes(name)) && prefab.class === "wall-mount",
   );
 }
 

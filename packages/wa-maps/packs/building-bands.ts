@@ -19,7 +19,7 @@
  * the detail layer, never as standalone rows (the v5 verify-panel blocker).
  */
 
-import { gameLabel, gameRoofs, gameWalls, type GameWall } from "../src/game-props.ts";
+import { gameLabel, gameRoofs, gameTops, gameWalls, type GameWall } from "../src/game-props.ts";
 import { FRONT_PREFABS } from "./brick-fronts.ts";
 import {
   TIMBER_ROOF_FAMILIES,
@@ -502,6 +502,20 @@ export const FLAT_ROOF_FAMILIES = [
   { id: "flat-clay", name: "Clay Tiles", piece: "DECK_CLAY" },
 ] as const;
 
+/** What the flat roof of a block can have: the engine's, and the floors and tops of walls a game
+ * brings (JoiningGround.covers). */
+export const blockRoofFamilies = (): readonly { id: string; name: string }[] => [
+  ...FLAT_ROOF_FAMILIES,
+  ...Object.keys(gameTops()).map((id) => ({ id, name: gameLabel(id) ?? id })),
+];
+
+/** How high the walls of a block can be, in rows. */
+export const BLOCK_WALL_ROWS = { min: 2, max: 12, usual: 3 };
+/** How far back a block can reach. All of it shows, as its roof. */
+export const BLOCK_DEPTH = { min: 2, max: 16 };
+export const blockWallRows = ({ wallRows }: Pick<BuildingRecord, "wallRows">): number =>
+  wallRows ?? BLOCK_WALL_ROWS.usual;
+
 /** A roof the game brings: only its front slope shows, as with a side gable. How many rows it has
  * depends on its picture, so `recipeOf` fills them in. */
 export const ROOF_OWN: RoofRecipe = {
@@ -698,7 +712,7 @@ export const MANSARD_FAMILIES: readonly MansardFamily[] = [
 
 /** A validated, storable building placement. All ids are catalog-namespaced. */
 export interface BuildingRecord {
-  kind: "banded" | "mansard" | "timber";
+  kind: "banded" | "mansard" | "timber" | "block";
   /** Footprint anchor: NW tile of the ground plan. */
   x: number;
   y: number;
@@ -713,6 +727,8 @@ export interface BuildingRecord {
   /** Wall floors bottom-first; each names a wall family id. Timber buildings
    * have exactly one, from TIMBER_WALL_FAMILIES. */
   floors: { family: string }[];
+  /** How high the walls of a block are, in rows. The other kinds count floors. */
+  wallRows?: number;
   /** Optional ground-floor storefront family id. */
   storefront?: string;
   /**
@@ -753,6 +769,7 @@ export interface BuildingRecord {
  * also cropped the overhang (the pinched-tent regression). */
 export function minBuildingWidth(kind: BuildingRecord["kind"], roofRecipe?: string): number {
   if (kind === "mansard") return 7;
+  if (kind === "block") return 3;
   if (kind === "timber") return timberRecipe(roofRecipe)?.minWidth ?? 4;
   const recipe = [...ROOF_RECIPES, ROOF_OWN].find((r) => r.id === roofRecipe);
   return recipe?.minWidth ?? 4;
@@ -769,7 +786,9 @@ function validateIronwork(record: BuildingRecord): string | null {
   const { balconies = [], fireEscape } = record;
   if (!Array.isArray(balconies)) return "balconies must be a list";
   if (!balconies.length && !fireEscape) return null;
-  if (record.kind === "timber") return "balconies and fire escapes go on brick buildings";
+  if (record.kind === "timber" || record.kind === "block") {
+    return "balconies and fire escapes go on brick buildings";
+  }
   const floors = upperFloors(record);
   if (floors < 1) return "a balcony or a fire escape needs a floor above the street";
   for (const [i, { floor, col, w, posts, railing }] of balconies.entries()) {
@@ -828,6 +847,26 @@ function validateTimber(record: BuildingRecord): string | null {
   return null;
 }
 
+/** The flat block's half of validateBuildingRecord. */
+function validateBlock(record: BuildingRecord): string | null {
+  const { depth, floors, roofFamily } = record;
+  const { min, max } = BLOCK_WALL_ROWS;
+  const rows = blockWallRows(record);
+  if (!Number.isInteger(rows) || rows < min || rows > max) {
+    return `the walls of a block are ${min} to ${max} rows high`;
+  }
+  if (depth < BLOCK_DEPTH.min || depth > BLOCK_DEPTH.max) {
+    return `a block is ${BLOCK_DEPTH.min} to ${BLOCK_DEPTH.max} tiles deep`;
+  }
+  if (!blockRoofFamilies().some((f) => f.id === roofFamily)) {
+    return `unknown flat roof "${roofFamily}"`;
+  }
+  if (floors.length > 1) return "a block has one kind of wall";
+  if (record.storefront) return "a block has no storefront";
+  if (record.door?.sign) return "signs hang on brick buildings only";
+  return null;
+}
+
 /**
  * Validate a record against the code catalog + geometry. Returns null if
  * valid, else a human-readable reason (the API surfaces it as a form error).
@@ -838,7 +877,7 @@ export function validateBuildingRecord(
   record: BuildingRecord,
   enabledFamilies?: ReadonlySet<string>,
 ): string | null {
-  if (record.kind !== "banded" && record.kind !== "mansard" && record.kind !== "timber") {
+  if (!["banded", "mansard", "timber", "block"].includes(record.kind)) {
     return `unknown kind "${String((record as { kind: unknown }).kind)}"`;
   }
   if (!Number.isInteger(record.width) || !Number.isInteger(record.depth)) {
@@ -847,8 +886,14 @@ export function validateBuildingRecord(
   const minW = minBuildingWidth(record.kind, record.roofRecipe);
   if (record.width < minW) return `${record.kind} needs width ≥ ${minW} (got ${record.width})`;
   if (record.depth < 1) return "depth must be ≥ 1";
+  if (record.wallRows !== undefined && record.kind !== "block") {
+    return "only a block has walls of any height";
+  }
   if (record.kind === "timber") {
     const reason = validateTimber(record);
+    if (reason) return reason;
+  } else if (record.kind === "block") {
+    const reason = validateBlock(record);
     if (reason) return reason;
   } else if (record.kind === "banded") {
     const recipe = recipeOf(record.roofRecipe, record.roofFamily);
@@ -997,5 +1042,50 @@ export function buildingWindowLayout(args: {
         ? windowColumnsByDoor(width, win.w, door)
         : windowColumns(width, win.w);
     return cols.map((col) => ({ col, rowsUp: bandBase + lift }));
+  }).flat();
+}
+
+/** Window columns of a block beside its door: each side by itself, evenly, since the door of a
+ * bunker is often two tiles wide and seldom in the middle. */
+function blockColumnsByDoor(
+  width: number,
+  windowWidth: number,
+  door: { col: number; w: number },
+): number[] {
+  /** Counted from the end of the front, to the door. */
+  const side = (room: number): number[] => {
+    if (room < windowWidth) return [];
+    const count = Math.max(1, Math.floor((room - 1) / (windowWidth + 1)));
+    const gap = (room - count * windowWidth) / (count + 1);
+    const least = Math.min(1, room - windowWidth);
+    return Array.from({ length: count }, (_, i) =>
+      Math.max(least, Math.floor(gap + i * (windowWidth + gap))),
+    );
+  };
+  const right = side(width - door.col - door.w).map((col) => width - windowWidth - col);
+  return [...side(door.col), ...right.reverse()];
+}
+
+/**
+ * Where the windows of a flat block go: one row of them in the middle of a low wall, as the slits
+ * of a bunker are, and one more for each four rows it is higher.
+ */
+export function blockWindowLayout(args: {
+  width: number;
+  wallRows: number;
+  window: { w: number; h: number };
+  door?: { col: number; w: number; h: number };
+}): { col: number; rowsUp: number }[] {
+  const { width, wallRows, window: win, door } = args;
+  const bands = Math.max(1, Math.floor(wallRows / Math.max(4, win.h + 1)));
+  const foot = (band: number) => Math.round((band * wallRows) / bands);
+  return Array.from({ length: bands }, (_, band) => {
+    const rows = foot(band + 1) - foot(band);
+    const cols =
+      door && foot(band) < door.h
+        ? blockColumnsByDoor(width, win.w, door)
+        : windowColumns(width, win.w);
+    const rowsUp = foot(band) + Math.max(0, Math.ceil((rows - win.h) / 2));
+    return cols.map((col) => ({ col, rowsUp }));
   }).flat();
 }

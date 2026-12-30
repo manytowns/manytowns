@@ -3,6 +3,7 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import {
   ROOF_OWN,
   roofRecipes,
+  validateBuildingRecord,
   wallFamilies,
   type BuildingRecord,
 } from "../packs/building-bands.ts";
@@ -88,7 +89,7 @@ const PROPS: GameProps = {
         MUD: { label: "Wet mud", tiles: ALL_CORNERS.map((corners, x) => ({ x, y: 4, corners })) },
         CLAY: { tiles: ALL_CORNERS.map((corners, x) => ({ x, y: 5, corners })) },
         PLANKS: { tiles: whole(6) },
-        SLABS: { label: "Stone slabs", builds: true, tiles: whole(9) },
+        SLABS: { label: "Stone slabs", builds: true, covers: true, tiles: whole(9) },
       },
       roofs: { BARN: { x: 11, y: 0, w: 5, h: 3 } },
     },
@@ -473,6 +474,33 @@ describe("buildings of a game's own walls and roofs", () => {
     expect(row(flat, "structures", 17)).toEqual(TOP);
   });
 
+  it("make a flat block: a wall of any height, and the whole roof over it", () => {
+    const bunker = house({ kind: "block", y: 16, depth: 5, wallRows: 3, roofFamily: "SLABS" });
+    delete bunker.roofRecipe;
+    expect(validateBuildingRecord(bunker)).toBeNull();
+    expect([18, 19, 20].map((y) => row(bunker, "structures", y))).toEqual([TOP, MIDDLE, FOOT]);
+    expect([13, 14, 15, 16, 17].map((y) => row(bunker, "above-props", y))).toEqual([
+      TOP,
+      MIDDLE,
+      MIDDLE,
+      MIDDLE,
+      FOOT,
+    ]);
+    // People can't walk on its ground, and can go behind it.
+    const tmj = build(town(bunker));
+    expect([15, 16, 20, 21].map((y) => collidesAt(tmj, 12, y))).toEqual([false, true, true, false]);
+    const plan = town(bunker);
+    expect(readMapPlan(JSON.parse(JSON.stringify(plan)))).toEqual({ plan });
+    setGameProps();
+    try {
+      const { plan: left, lost } = withoutLostArt(plan);
+      expect(lost).toBe(2);
+      expect(readMapPlan(JSON.parse(JSON.stringify(left)))).toEqual({ plan: left });
+    } finally {
+      setGameProps(PROPS);
+    }
+  });
+
   it("take up the ground that the map maker says they do", () => {
     const one = house();
     const [part] = buildingParts(one);
@@ -506,6 +534,7 @@ describe("buildings of a game's own walls and roofs", () => {
     const bring = (over: object) => () =>
       setGameProps({ ...PROPS, grounds: [{ ...ground!, ...over }] });
     expect(bring({ joining: { MUD: { ...MUD!, builds: true } } })).toThrow("MUD can't be the wall");
+    expect(bring({ joining: { MUD: { ...MUD!, covers: true } } })).toThrow("or the roof");
     expect(bring({ roofs: { BARN: { x: 0, y: 0, w: 2, h: 3 } } })).toThrow("BARN needs two ends");
   });
 });

@@ -121,6 +121,12 @@ What changed for people who play or run a game, newest first.
   floor of a building in the map maker, under any roof. A roof can be cut from a picture of a house and is then as long
   as the building. See "Your own sheets" in `docs/art.md`. Other sheets of ground can say the same, with `builds` and
   `roofs`.
+- **Bunkers and other flat blocks.** A new shape in the map maker's Buildings: a plain box with one wall, 2 to 12 tiles
+  high, and its whole flat roof over it. Slits and small windows are in rows. The roof is tar, gravel or clay, or ground of
+  your own, such as concrete slabs or planks.
+- **Your own doors and windows for buildings.** Say in `dropped-art/look.html` that a thing is a door or a window, or write
+  `hangs` in the file beside its sheet, and every building can have it. The map maker shows your own walls, roofs, doors
+  and windows as pictures. A game or a setting can list windows as well as doors in `props/pieces.json`.
 - A game takes in what was made of `dropped-art` with `droppedArt: true` in `readGameProps`. Anytown does that.
 - Props and ground of a game's own can have a `label`, which is what people read, and a sheet of ground a `shelf`. A
   sheet of ground can hold grounds that join up (`joining`).

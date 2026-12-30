@@ -1,6 +1,7 @@
 import { esc } from "../_layout.ts";
 import {
   MANSARD_FAMILIES,
+  FLAT_ROOF_FAMILIES,
   ROOF_FAMILIES,
   ROOF_RECIPES,
   STOREFRONT_FAMILIES,
@@ -76,6 +77,8 @@ function buildingRow(
     banded: ROOF_FAMILIES,
     mansard: MANSARD_FAMILIES,
     timber: TIMBER_ROOF_FAMILIES,
+    // Only maps drawn in the map maker have these.
+    block: FLAT_ROOF_FAMILIES,
   }[building.kind];
   const roof = roofFamilies.find((f) => f.id === building.roofFamily)?.name;
   const shape = building.kind === "timber" ? timberRecipe(building.roofRecipe)?.name : undefined;

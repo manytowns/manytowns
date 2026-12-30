@@ -39,6 +39,8 @@ SHEET_SCHEMA = "art-sheet@1"
 #: The end of the name of the file beside a picture. Many packs have a .json of their own there.
 BESIDE = ".sheet.json"
 STANDS = ("floor", "small", "flat", "wall")
+# What a thing on a wall can be to a building, and what GamePieces calls the list of those.
+HANGS = {"door": "doors", "window": "windows"}
 COLORS = {"fit": "oklab", "lpc": "lut", "keep": "none"}
 MOST_PIXELS = 8192 * 8192
 MOST_UNZIPPED = 1024**3
@@ -399,6 +401,11 @@ def check(sheet: Any, where: str, size: tuple[int, int]) -> None:
                         f'{name}: with "stretch" its "at" has to be whole tiles of {own} pixels, '
                         "clear edges too."
                     )
+                if "hangs" in one and (one["hangs"] not in HANGS or one.get("stands") != "wall"):
+                    fail(
+                        f'{name}: "hangs" is one of {", ".join(HANGS)}, for a thing whose "stands" '
+                        "is wall."
+                    )
                 for said in ("kind", "group", "look", "like"):
                     if said in one and not (isinstance(one[said], str) and one[said].strip()):
                         fail(f'{name}: its "{said}" has to be words.')
@@ -531,7 +538,10 @@ def read_sheets(root: Path, known: Path, say: list[str]) -> list[Sheet]:
                 write_sheet(sheet.beside, sheet.said)
         else:
             fresh.append(sheet)
-    for path in lost.values():
+    for picture, path in lost.items():
+        # The same picture somewhere else is said above.
+        if picture in first:
+            continue
         say.append(f"{path.relative_to(root)}: its picture is gone, and so are its props.")
 
     ids = {sheet.said["id"]: sheet for sheet in sheets if sheet.said}
@@ -633,7 +643,7 @@ def on_tiles(sheet: Sheet, thing: dict[str, Any]) -> Image.Image:
     picture = resized(picture, size)
     out = Image.new("RGBA", (across * TILE, down * TILE))
     top = out.height - size[1]
-    if thing.get("stands") in ("flat", "wall"):
+    if thing.get("stands") in ("flat", "wall") and thing.get("hangs") != "door":
         top //= 2
     out.paste(picture, ((out.width - size[0]) // 2, top))
     return out.transpose(Image.Transpose.FLIP_LEFT_RIGHT) if thing.get("mirrored") else out
@@ -781,6 +791,7 @@ def make(sheets: list[Sheet], root: Path, repo: Path) -> None:
     engine = author.load_json(game_props.DEFINITION)["categories"]
     shelf_names = {one["id"]: one["label"] for one in [*engine, *own]}
     sources, grounds, entries = [], [], {}
+    pieces: dict[str, list[str]] = {}
     folders: dict[tuple[str, ...], str] = {}
     there = {
         thing["id"]
@@ -873,6 +884,8 @@ def make(sheets: list[Sheet], root: Path, repo: Path) -> None:
                     **({"stretch": thing["stretch"]} if thing.get("stretch") else {}),
                     **({"group": group} if (group := group_of(thing, there)) else {}),
                 }
+                if thing.get("hangs"):
+                    pieces.setdefault(HANGS[thing["hangs"]], []).append(f"OWN_{thing['id']}")
                 y += picture.height
             path = assets / folder / f"{key}.png"
             raw.save(path)
@@ -904,6 +917,8 @@ def make(sheets: list[Sheet], root: Path, repo: Path) -> None:
         write("grounds.json", {"schemaVersion": "game-ground-sheets@1", "sheets": grounds})
     if not sources:
         return
+    if pieces:
+        write("pieces.json", {"schemaVersion": "game-prop-pieces@1", **pieces})
     used_shelves = {one["category"] for record in sources for one in record["prefabs"].values()}
     write("regions.json", {
         "schemaVersion": "authored-prop-regions@1",
@@ -917,6 +932,15 @@ def make(sheets: list[Sheet], root: Path, repo: Path) -> None:
         "reviews": {GAME: {"reviewedAt": "2000-01-01T00:00:00+00:00"}},
         "approvals": {name: {**one, "reviewReference": GAME} for name, one in approvals.items()},
     })  # fmt: skip
+
+
+def is_whole(tiles: list[tuple[str, Image.Image]]) -> bool:
+    """Whether they can be the roof of a building: nothing in them is clear, and it isn't the black
+    that stands for the inside of a wall."""
+    middle = next(one for around, one in tiles if around == "11111111").convert("RGB")
+    is_dark = max(high for _, high in middle.getextrema()) < 48
+    clear = any(one.convert("RGBA").getchannel("A").getextrema()[0] < 255 for _, one in tiles)
+    return not clear and not is_dark
 
 
 def ground_sheets(
@@ -985,6 +1009,7 @@ def ground_sheets(
             listed[kind][f"OWN_{one['id']}"] = {
                 "label": label,
                 **({"builds": True} if "face" in one and one.get("builds", True) else {}),
+                **({"covers": True} if "block" in one and is_whole(pictures) else {}),
                 "tiles": tiles,
             }
         row += rows

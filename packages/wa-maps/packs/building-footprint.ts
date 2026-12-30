@@ -11,6 +11,7 @@ import {
   recipeOf,
   STOREFRONT_ROWS,
   WALL_VICTORIAN,
+  blockWallRows,
   roofBodyRows,
   type BuildingRecord,
 } from "./building-bands.ts";
@@ -60,6 +61,21 @@ function brickRows(record: BuildingRecord): number {
     (floors - 1) +
     (record.kind === "mansard" ? 0 : 1)
   );
+}
+
+/** A flat block. Its roof shows as deep as it is, so whoever walks behind it is hidden by no more
+ * than its height. */
+function blockPart(record: BuildingRecord, row: number): BuildingPart {
+  const { x, width, depth } = record;
+  const wallRows = blockWallRows(record);
+  const wallTop = row - wallRows + 1;
+  const solidRows = Math.max(wallRows, depth);
+  return {
+    row,
+    below: block(x, wallTop, width, wallRows),
+    above: block(x, wallTop - depth, width, depth),
+    solid: block(x, row - solidRows + 1, width, solidRows),
+  };
 }
 
 function brickPart(record: BuildingRecord, row: number): BuildingPart {
@@ -165,6 +181,7 @@ function timberParts(record: BuildingRecord, row: number): BuildingPart[] {
 export function buildingParts(record: BuildingRecord): BuildingPart[] {
   const row = record.y + record.depth - 1;
   if (record.kind === "timber") return timberParts(record, row);
+  if (record.kind === "block") return [blockPart(record, row)];
   return [brickPart(record, row), ...buildingIronwork(record).map(ironPart)];
 }
 
@@ -283,6 +300,14 @@ export function facadeFitError(
     return `a door ${door.w} tiles wide does not fit at column ${record.door.col}`;
   }
   if (door && door.w > 1 && record.door?.sign) return "a sign hangs over a single door only";
+  if (record.kind === "block") {
+    const rows = blockWallRows(record);
+    if (door && door.h > rows) return `that door is ${door.h} tiles tall, and the wall is ${rows}`;
+    if (window && window.h > rows) {
+      return `those windows are ${window.h} tiles tall, and the wall is ${rows}`;
+    }
+    return null;
+  }
   if (record.kind !== "timber") return null;
   const rows = (timberRecipe(record.roofRecipe)?.wallRows ?? 0) + 1;
   if (door && door.h > rows) return `that door is ${door.h} tiles tall, too tall for a cabin wall`;

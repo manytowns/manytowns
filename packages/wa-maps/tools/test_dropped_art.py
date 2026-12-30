@@ -250,6 +250,58 @@ class DroppedArt(unittest.TestCase):
         [tiles] = [one["tiles"] for one in ground["joining"].values()]
         self.assertEqual(sorted(one["around"] for one in tiles), sorted(cut.AROUND))
 
+    def test_what_has_nothing_clear_in_it_can_be_a_flat_roof(self) -> None:
+        sheet = Image.new("RGBA", (48 * 16, 48 * 12))
+        sheet.paste(block(), (0, 0))
+        # The inside of a wall, and ground with a clear edge.
+        sheet.paste(Image.new("RGBA", (96, 144), BLACK), (96, 0))
+        round_edge = block()
+        round_edge.paste((0, 0, 0, 0), (0, 48, 3, 144))
+        sheet.paste(round_edge, (192, 0))
+        path = self.put("Out/Yard_A2.png", sheet)
+        self.run_it()
+        beside = path.with_suffix(".sheet.json")
+        said = json.loads(beside.read_text())
+        said["joining"] = [
+            {"id": f"YARD_{x}", "name": str(x), "block": [x * 96, 0]} for x in range(3)
+        ]
+        dropped.write_sheet(beside, said)
+        self.run_it()
+        [ground] = self.made("grounds.json")["sheets"]
+        self.assertEqual(
+            [name for name, one in ground["joining"].items() if one.get("covers")], ["OWN_YARD_0"]
+        )
+
+    def test_doors_and_windows_for_buildings(self) -> None:
+        path = self.put("Camp/Parts.png", things())
+        self.run_it()
+        beside = path.with_suffix(".sheet.json")
+        said = json.loads(beside.read_text())
+        door, window, other = said["things"]
+        door.update(stands="wall", hangs="door")
+        window.update(stands="wall", hangs="window")
+        dropped.write_sheet(beside, said)
+        self.run_it()
+        self.assertEqual(
+            self.made("pieces.json"),
+            {
+                "schemaVersion": "game-prop-pieces@1",
+                "doors": [f"OWN_{door['id']}"],
+                "windows": [f"OWN_{window['id']}"],
+            },
+        )
+        # A door stands on the ground.
+        sheet = Image.open(self.repo / self.made("regions.json")["sources"][0]["path"])
+        self.assertEqual(sheet.getpixel((16, 63))[3], 255)
+        for change, why in ((other, "floor"), (door, "gate")):
+            before = dict(change)
+            change["hangs"] = "door" if why == "floor" else "gate"
+            dropped.write_sheet(beside, said)
+            with self.assertRaisesRegex(dropped.DroppedArtError, '"hangs" is one of door, window'):
+                self.run_it()
+            change.clear()
+            change.update(before)
+
     def test_ground_of_rpg_maker_fills_whole_tiles(self) -> None:
         made = cut.from_rpg_maker(block(), 48)
         self.assertEqual(len(made), 47)

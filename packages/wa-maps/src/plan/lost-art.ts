@@ -1,12 +1,13 @@
 /** A map that uses art which was taken away since, such as a sheet out of dropped-art. */
 import {
+  FLAT_ROOF_FAMILIES,
   ROOF_FAMILIES,
   ROOF_OWN,
   ROOF_SIDE_GABLE,
   WALL_VICTORIAN,
   type BuildingRecord,
 } from "../../packs/building-bands.ts";
-import { gameGrounds, gameJoining, gameRoofs, gameWalls } from "../game-props.ts";
+import { gameGrounds, gameJoining, gameRoofs, gameTops, gameWalls } from "../game-props.ts";
 import type { GroundPlan, MapPlan, PlanPiece } from "./map-plan.ts";
 import { BARE } from "./overlays.ts";
 import { PIECES } from "./pieces.ts";
@@ -40,8 +41,10 @@ export function withoutLostArt(plan: MapPlan): { plan: MapPlan; lost: number } {
     // The engine's own have small letters.
     const isLost = ({ family }: { family: string }) =>
       /^[A-Z]/u.test(family) && !Object.hasOwn(gameWalls(), family);
-    const roofLost =
-      one.roofRecipe === ROOF_OWN.id && !Object.hasOwn(gameRoofs(), one.roofFamily);
+    const isBlock = one.kind === "block";
+    const roofLost = isBlock
+      ? /^[A-Z]/u.test(one.roofFamily) && !Object.hasOwn(gameTops(), one.roofFamily)
+      : one.roofRecipe === ROOF_OWN.id && !Object.hasOwn(gameRoofs(), one.roofFamily);
     if (!roofLost && !one.floors.some(isLost)) return one;
     lost += one.floors.filter(isLost).length + Number(roofLost);
     return {
@@ -49,7 +52,8 @@ export function withoutLostArt(plan: MapPlan): { plan: MapPlan; lost: number } {
       floors: one.floors.map((floor) =>
         isLost(floor) ? { family: WALL_VICTORIAN.families[0]!.id } : floor,
       ),
-      ...(roofLost
+      ...(roofLost && isBlock ? { roofFamily: FLAT_ROOF_FAMILIES[0].id } : {}),
+      ...(roofLost && !isBlock
         ? {
             roofRecipe: ROOF_SIDE_GABLE.id,
             roofFamily: ROOF_FAMILIES[0]!.id,
