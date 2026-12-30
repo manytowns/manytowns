@@ -47,8 +47,8 @@
     "assetCatalog": {
       "path": "inputs/asset-catalog.json",
       "mediaType": "application/json",
-      "sha256": "442cce95362e24f610c38571e3d65c04ae147d7444e9efe5d4ae465a63357978",
-      "byteLength": 48957,
+      "sha256": "2d14918529a21847ee125b5a8820e812f5e7345b1f9c6b3c10e0e4c7b369f28b",
+      "byteLength": 50316,
       "catalogId": "asset-catalog",
       "schemaVersion": "asset-catalog@1",
       "catalogVersion": "live-workspace-fixture-v1",
@@ -65,6 +65,7 @@
         "lpc-conifers",
         "lpc-containers",
         "lpc-desert-ruins",
+        "lpc-everyday-garden",
         "lpc-floors",
         "lpc-flowers-plants-fungi-wood",
         "lpc-house-interior-and-decorations",
@@ -214,10 +215,10 @@
       },
       "id": "two-module-compatibility-harness-v1",
       "runtimeSourceManifest": {
-        "byteLength": 130145,
+        "byteLength": 132389,
         "mediaType": "application/json",
         "path": "inputs/runtime-source-manifest.json",
-        "sha256": "73d658c3f338dc174925d36482f5717dd2ff635b44e390fc7aaae97d92a87c6e"
+        "sha256": "a1e3cf05aa00716b4cf570ae880e9956fa32995e5dc79db5d4cdc4be000091bc"
       },
       "runtimeToolchain": {
         "architecture": "x64",
@@ -414,11 +415,11 @@
   "compiler": {
     "schemaVersion": "compiler-fingerprint@1",
     "packageVersion": "0.0.1",
-    "gitCommitSha": "4a2b78162421005a70b42a4462264873424ffe96",
+    "gitCommitSha": "1d7d1f950d7083dc962ac0e0f9dab0321feb75d9",
     "gitState": "clean",
-    "sourceTreeSha256": "28c941aa333035fa63ec476d5952c5dea0e7471198c90445c71f35b46d452265",
+    "sourceTreeSha256": "18a80bbe75b3cc5527fa5db28549893c0e7bca163236e9e4425a5200372b4ccf",
     "dirtySourceManifestSha256": null,
-    "generatorVersion": "0.0.1+git.4a2b78162421",
+    "generatorVersion": "0.0.1+git.1d7d1f950d70",
     "mapSchemaVersion": "map-ir@1",
     "worldSchemaVersion": "world-spec@1",
     "roomSchemaVersion": "room-spec@1",
