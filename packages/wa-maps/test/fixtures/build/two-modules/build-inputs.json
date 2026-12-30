@@ -47,8 +47,8 @@
     "assetCatalog": {
       "path": "inputs/asset-catalog.json",
       "mediaType": "application/json",
-      "sha256": "6d11a98ac87285593136293e8268634b7688388472b93fc9319a35cab428d2cc",
-      "byteLength": 51082,
+      "sha256": "eb93010dc09418d0a629e967d3a91e0453ccdb25880e0fecbceed9a1b79fac02",
+      "byteLength": 52045,
       "catalogId": "asset-catalog",
       "schemaVersion": "asset-catalog@1",
       "catalogVersion": "live-workspace-fixture-v1",
@@ -80,6 +80,7 @@
         "lpc-rocks",
         "lpc-roofs",
         "lpc-signposts-graves",
+        "lpc-sloped-roofs",
         "lpc-streets-bc16",
         "lpc-terrains",
         "lpc-trees",
@@ -216,10 +217,10 @@
       },
       "id": "two-module-compatibility-harness-v1",
       "runtimeSourceManifest": {
-        "byteLength": 133933,
+        "byteLength": 141798,
         "mediaType": "application/json",
         "path": "inputs/runtime-source-manifest.json",
-        "sha256": "6c305ff4c8231452b27a3f5a75df67a14345256047a5c4c2f0832917074d6ada"
+        "sha256": "8a9d2c97ff5cae6c98cd5c30e97070527f0fb408bc41368c6148480317671555"
       },
       "runtimeToolchain": {
         "architecture": "x64",
@@ -416,11 +417,11 @@
   "compiler": {
     "schemaVersion": "compiler-fingerprint@1",
     "packageVersion": "0.0.1",
-    "gitCommitSha": "dceae4429015dc3b95238ff7e00c8c78c5986bc7",
+    "gitCommitSha": "686093cdca3b5d974351b72c4ca35447996ed511",
     "gitState": "clean",
-    "sourceTreeSha256": "e1a3cf44476d8f12138e14d42d2fb75a976c6d19f33bc0fb6931071ad068d2ed",
+    "sourceTreeSha256": "12fd9bdcc7137b05c655e78195fb1c4dba61bc39f5e58d5bec5b2b072f7ff646",
     "dirtySourceManifestSha256": null,
-    "generatorVersion": "0.0.1+git.dceae4429015",
+    "generatorVersion": "0.0.1+git.686093cdca3b",
     "mapSchemaVersion": "map-ir@1",
     "worldSchemaVersion": "world-spec@1",
     "roomSchemaVersion": "room-spec@1",

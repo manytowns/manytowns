@@ -230,6 +230,25 @@
       "byteLength": 15917
     },
     {
+      "packName": "city-damage",
+      "productionSourcePath": "assets/lpc-city-fronts/city-damage.png",
+      "fixtureSubstitute": {
+        "kind": "project-owned-deterministic-synthetic-png",
+        "generatorId": "two-module-project-owned-sparse-atlas-v1",
+        "geometry": {
+          "tileSize": 32,
+          "columns": 24,
+          "rows": 44,
+          "margin": 0,
+          "spacing": 0,
+          "width": 768,
+          "height": 1408
+        }
+      },
+      "sha256": "3377110c78f425d6628fcd8a5b6d9102badb475e259a0c47caf00f1a6e08a648",
+      "byteLength": 20553
+    },
+    {
       "packName": "city-fronts",
       "productionSourcePath": "assets/lpc-city-fronts/city-fronts.png",
       "fixtureSubstitute": {
@@ -2280,6 +2299,196 @@
       },
       "sha256": "a28bdb655dfaa8d600e28fe6e4ba38459d765294671c44e6c2345cbc7a8f4755",
       "byteLength": 3831
+    },
+    {
+      "packName": "sloped-brown-shingle",
+      "productionSourcePath": "assets/lpc-sloped-roofs/sloped-brown-shingle.png",
+      "fixtureSubstitute": {
+        "kind": "project-owned-deterministic-synthetic-png",
+        "generatorId": "two-module-project-owned-sparse-atlas-v1",
+        "geometry": {
+          "tileSize": 32,
+          "columns": 24,
+          "rows": 21,
+          "margin": 0,
+          "spacing": 0,
+          "width": 768,
+          "height": 672
+        }
+      },
+      "sha256": "d8179b3dce6be924dc55ea9d37ca4f234ad27c47d08f8c94b93b361560484afd",
+      "byteLength": 9837
+    },
+    {
+      "packName": "sloped-cobalt",
+      "productionSourcePath": "assets/lpc-sloped-roofs/sloped-cobalt.png",
+      "fixtureSubstitute": {
+        "kind": "project-owned-deterministic-synthetic-png",
+        "generatorId": "two-module-project-owned-sparse-atlas-v1",
+        "geometry": {
+          "tileSize": 32,
+          "columns": 24,
+          "rows": 21,
+          "margin": 0,
+          "spacing": 0,
+          "width": 768,
+          "height": 672
+        }
+      },
+      "sha256": "b3e1c115277b3fb1497559a5378ec1694791c6b39ed1150045bd98deab8df340",
+      "byteLength": 9848
+    },
+    {
+      "packName": "sloped-dark-green",
+      "productionSourcePath": "assets/lpc-sloped-roofs/sloped-dark-green.png",
+      "fixtureSubstitute": {
+        "kind": "project-owned-deterministic-synthetic-png",
+        "generatorId": "two-module-project-owned-sparse-atlas-v1",
+        "geometry": {
+          "tileSize": 32,
+          "columns": 24,
+          "rows": 21,
+          "margin": 0,
+          "spacing": 0,
+          "width": 768,
+          "height": 672
+        }
+      },
+      "sha256": "95828a39772e99e6a955e3e08a108e36c05dec5b014ac7875b9891e2a09ca904",
+      "byteLength": 9837
+    },
+    {
+      "packName": "sloped-dark-slate",
+      "productionSourcePath": "assets/lpc-sloped-roofs/sloped-dark-slate.png",
+      "fixtureSubstitute": {
+        "kind": "project-owned-deterministic-synthetic-png",
+        "generatorId": "two-module-project-owned-sparse-atlas-v1",
+        "geometry": {
+          "tileSize": 32,
+          "columns": 24,
+          "rows": 21,
+          "margin": 0,
+          "spacing": 0,
+          "width": 768,
+          "height": 672
+        }
+      },
+      "sha256": "8aaa7d069598643e7ae5bd7602e99796523f6855ca6f8231bcd687ceba42b7fa",
+      "byteLength": 9839
+    },
+    {
+      "packName": "sloped-green-shingle",
+      "productionSourcePath": "assets/lpc-sloped-roofs/sloped-green-shingle.png",
+      "fixtureSubstitute": {
+        "kind": "project-owned-deterministic-synthetic-png",
+        "generatorId": "two-module-project-owned-sparse-atlas-v1",
+        "geometry": {
+          "tileSize": 32,
+          "columns": 24,
+          "rows": 21,
+          "margin": 0,
+          "spacing": 0,
+          "width": 768,
+          "height": 672
+        }
+      },
+      "sha256": "535309c2bb81962f3dc95201e2d3361c2991d1a89f5e7c9cb8f259a418dd9408",
+      "byteLength": 9844
+    },
+    {
+      "packName": "sloped-maroon",
+      "productionSourcePath": "assets/lpc-sloped-roofs/sloped-maroon.png",
+      "fixtureSubstitute": {
+        "kind": "project-owned-deterministic-synthetic-png",
+        "generatorId": "two-module-project-owned-sparse-atlas-v1",
+        "geometry": {
+          "tileSize": 32,
+          "columns": 24,
+          "rows": 21,
+          "margin": 0,
+          "spacing": 0,
+          "width": 768,
+          "height": 672
+        }
+      },
+      "sha256": "f876c6bf7cc65d508d4b2a3b3f6887b2b3a64af5edc306871af749fa4af93d5e",
+      "byteLength": 9829
+    },
+    {
+      "packName": "sloped-red-tile",
+      "productionSourcePath": "assets/lpc-sloped-roofs/sloped-red-tile.png",
+      "fixtureSubstitute": {
+        "kind": "project-owned-deterministic-synthetic-png",
+        "generatorId": "two-module-project-owned-sparse-atlas-v1",
+        "geometry": {
+          "tileSize": 32,
+          "columns": 24,
+          "rows": 21,
+          "margin": 0,
+          "spacing": 0,
+          "width": 768,
+          "height": 672
+        }
+      },
+      "sha256": "7969e6ae6251d1ffc62771f41e1ed9483ab4f77fa5f371dde901b6bd1cf1f199",
+      "byteLength": 9826
+    },
+    {
+      "packName": "sloped-slate-mauve",
+      "productionSourcePath": "assets/lpc-sloped-roofs/sloped-slate-mauve.png",
+      "fixtureSubstitute": {
+        "kind": "project-owned-deterministic-synthetic-png",
+        "generatorId": "two-module-project-owned-sparse-atlas-v1",
+        "geometry": {
+          "tileSize": 32,
+          "columns": 24,
+          "rows": 21,
+          "margin": 0,
+          "spacing": 0,
+          "width": 768,
+          "height": 672
+        }
+      },
+      "sha256": "0b63f6347eb5deaf53c2be277639f1374f77361cbefe02c80c93787fd51e095a",
+      "byteLength": 9836
+    },
+    {
+      "packName": "sloped-slate-pale",
+      "productionSourcePath": "assets/lpc-sloped-roofs/sloped-slate-pale.png",
+      "fixtureSubstitute": {
+        "kind": "project-owned-deterministic-synthetic-png",
+        "generatorId": "two-module-project-owned-sparse-atlas-v1",
+        "geometry": {
+          "tileSize": 32,
+          "columns": 24,
+          "rows": 21,
+          "margin": 0,
+          "spacing": 0,
+          "width": 768,
+          "height": 672
+        }
+      },
+      "sha256": "d2e532557587e914a508ed7c2c44adb30f53e89edeb061a829ec18372974285b",
+      "byteLength": 9820
+    },
+    {
+      "packName": "sloped-white-shake",
+      "productionSourcePath": "assets/lpc-sloped-roofs/sloped-white-shake.png",
+      "fixtureSubstitute": {
+        "kind": "project-owned-deterministic-synthetic-png",
+        "generatorId": "two-module-project-owned-sparse-atlas-v1",
+        "geometry": {
+          "tileSize": 32,
+          "columns": 24,
+          "rows": 21,
+          "margin": 0,
+          "spacing": 0,
+          "width": 768,
+          "height": 672
+        }
+      },
+      "sha256": "dd885d610726b4f75f5a1be79f9ad295391deb6cbbb63881533c2764cad4c649",
+      "byteLength": 9854
     }
   ],
   "creditSources": [
@@ -3353,6 +3562,37 @@
       },
       "sha256": "cc90afabfbbae977c6e818d2f4d6b89e51a45f98bdf2f4d14f723dee23d61b5b",
       "byteLength": 746
+    },
+    {
+      "folder": "lpc-sloped-roofs",
+      "productionSourcePath": "assets/lpc-sloped-roofs/CREDITS.txt",
+      "targetPath": "credits/lpc-sloped-roofs/CREDITS.txt",
+      "fixtureSubstitute": {
+        "kind": "catalog-metadata-credit-proxy",
+        "generatorId": "two-module-catalog-credit-proxy-v1",
+        "catalogMetadata": {
+          "title": "[LPC] Roofs, joined at corners",
+          "vendor": "bluecarrot16",
+          "originUrls": ["https://opengameart.org/content/lpc-roofs"],
+          "licenses": ["CC-BY-SA-3.0"],
+          "electedLicense": "CC-BY-SA-3.0",
+          "licenseEvidence": "CREDITS.txt (the pack's own, with what was changed)",
+          "authors": [
+            "bluecarrot16",
+            "Lanea Zimmerman (Sharm)",
+            "Michele Bucelli (Buch)",
+            "Casper Nilsson",
+            "Xenodora",
+            "Keith Karnage",
+            "NaRNeRZz",
+            "Talon (Talosaurus)",
+            "William Thompson"
+          ]
+        },
+        "catalogMetadataSha256": "aafc850f04823e3364a8b0d3a0f79b8ea17a293af19ec60d62d9831e06dc8277"
+      },
+      "sha256": "21292924a83136998ad89d9cb6a76675c46653b06deb916e8d1f75e18b729f2f",
+      "byteLength": 784
     },
     {
       "folder": "lpc-streets-bc16",

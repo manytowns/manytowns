@@ -23,14 +23,14 @@
       }
     ]
   },
-  "inputSnapshotHash": "0438e535ea751dedb6e6b23bacc6f99a179e858758499f1fc960a94e35e9de36",
-  "contentHash": "2bfc72e171d194eec28aeb46954c32813e1bfa592b92517d62823f4edcb656c8",
+  "inputSnapshotHash": "fbc1cb49f18eb5d07e5f2a61764294bb6c2e37d48a4b8f492de2bb2a54bb06e2",
+  "contentHash": "9fb11d98f898abc6379358c10d2bb718c83f93ac5694ee57b2bb83c2e493cf7a",
   "runtimeArtifacts": [
     {
       "path": "ATTRIBUTION.md",
       "role": "attribution",
-      "sha256": "62a6dcb106725e69a2e8a8f6387ff0381214a02343a895675433ed0e31268769",
-      "byteLength": 19117
+      "sha256": "5f4b3654365eec6c4d1820d77c331654336a876601de6dd3944f21e5715cc2d0",
+      "byteLength": 19456
     },
     {
       "path": "credits/building-fittings/CREDITS.txt",
@@ -231,6 +231,12 @@
       "byteLength": 746
     },
     {
+      "path": "credits/lpc-sloped-roofs/CREDITS.txt",
+      "role": "attribution",
+      "sha256": "21292924a83136998ad89d9cb6a76675c46653b06deb916e8d1f75e18b729f2f",
+      "byteLength": 784
+    },
+    {
       "path": "credits/lpc-streets-bc16/SOURCE.txt",
       "role": "attribution",
       "sha256": "fe44a98187ed9156721347294fc30e62ece2400659574dc41a281482b0831b19",
@@ -397,6 +403,12 @@
       "role": "tileset",
       "sha256": "52ae0fd71008672bb10450a1c0b09fc2b4d982dda0d5866e73e2c2388a30e2e7",
       "byteLength": 25122
+    },
+    {
+      "path": "lobby/tilesets/city-damage.png",
+      "role": "tileset",
+      "sha256": "90ec59f5592290ec52b5238a04bb7984a1a7d6ee20501116ba6c3e2d44afc938",
+      "byteLength": 32445
     },
     {
       "path": "lobby/tilesets/city-fronts.png",
@@ -1053,6 +1065,66 @@
       "byteLength": 5978
     },
     {
+      "path": "lobby/tilesets/sloped-brown-shingle.png",
+      "role": "tileset",
+      "sha256": "31988c0cd07c54ac96163570b5e4cff9707eee444776a6c561f155da0e4e1b76",
+      "byteLength": 15525
+    },
+    {
+      "path": "lobby/tilesets/sloped-cobalt.png",
+      "role": "tileset",
+      "sha256": "78da30bc847ab46ac41641cbc09a9152c0588a7dc4f4c6d341da872ae62585d3",
+      "byteLength": 15529
+    },
+    {
+      "path": "lobby/tilesets/sloped-dark-green.png",
+      "role": "tileset",
+      "sha256": "3085b27cfca3abe0ebbdd16f95d87fbf112a7ad420ed1fd8fbe3ce078d7f75ee",
+      "byteLength": 15528
+    },
+    {
+      "path": "lobby/tilesets/sloped-dark-slate.png",
+      "role": "tileset",
+      "sha256": "5de6911a109345a070bf9a78bf6749fa06b72f68278d8ec6b5711130241741ba",
+      "byteLength": 15592
+    },
+    {
+      "path": "lobby/tilesets/sloped-green-shingle.png",
+      "role": "tileset",
+      "sha256": "453b50e69d87a4366a3d4a042b08caad1480ee87232aff0a2c5c0ae8ff53358d",
+      "byteLength": 15554
+    },
+    {
+      "path": "lobby/tilesets/sloped-maroon.png",
+      "role": "tileset",
+      "sha256": "070f55e9a005da53ccf5628fcd81ba079c25391cc3153c3271b04157b68590b7",
+      "byteLength": 15522
+    },
+    {
+      "path": "lobby/tilesets/sloped-red-tile.png",
+      "role": "tileset",
+      "sha256": "bcf6f4a56576620d34a19258ee1520c478b6eb4291d19a461e6430e8a05084df",
+      "byteLength": 15499
+    },
+    {
+      "path": "lobby/tilesets/sloped-slate-mauve.png",
+      "role": "tileset",
+      "sha256": "e48aa4b141d31e49c469cd7d1ecc2d179b08ffe8a3765c4d511cdbaa6a13822d",
+      "byteLength": 15486
+    },
+    {
+      "path": "lobby/tilesets/sloped-slate-pale.png",
+      "role": "tileset",
+      "sha256": "e610233321ed4aab701441450890c80388e9bfc71935bba20eb394fc698c21f1",
+      "byteLength": 15501
+    },
+    {
+      "path": "lobby/tilesets/sloped-white-shake.png",
+      "role": "tileset",
+      "sha256": "b4ec5d64d75c81572566e68e6c66aa09f0d0474654b76dc1e5736c0056c28631",
+      "byteLength": 15492
+    },
+    {
       "path": "lobby/tilesets/synthetic.png",
       "role": "tileset",
       "sha256": "a7404e1191a54b5d7b501d62f175cbb57fa9eed5aa41b7ffc68ff7d4ec8a6e90",
@@ -1129,6 +1201,12 @@
       "role": "tileset",
       "sha256": "52ae0fd71008672bb10450a1c0b09fc2b4d982dda0d5866e73e2c2388a30e2e7",
       "byteLength": 25122
+    },
+    {
+      "path": "modules/tilesets/city-damage.png",
+      "role": "tileset",
+      "sha256": "90ec59f5592290ec52b5238a04bb7984a1a7d6ee20501116ba6c3e2d44afc938",
+      "byteLength": 32445
     },
     {
       "path": "modules/tilesets/city-fronts.png",
@@ -1779,6 +1857,66 @@
       "byteLength": 5978
     },
     {
+      "path": "modules/tilesets/sloped-brown-shingle.png",
+      "role": "tileset",
+      "sha256": "31988c0cd07c54ac96163570b5e4cff9707eee444776a6c561f155da0e4e1b76",
+      "byteLength": 15525
+    },
+    {
+      "path": "modules/tilesets/sloped-cobalt.png",
+      "role": "tileset",
+      "sha256": "78da30bc847ab46ac41641cbc09a9152c0588a7dc4f4c6d341da872ae62585d3",
+      "byteLength": 15529
+    },
+    {
+      "path": "modules/tilesets/sloped-dark-green.png",
+      "role": "tileset",
+      "sha256": "3085b27cfca3abe0ebbdd16f95d87fbf112a7ad420ed1fd8fbe3ce078d7f75ee",
+      "byteLength": 15528
+    },
+    {
+      "path": "modules/tilesets/sloped-dark-slate.png",
+      "role": "tileset",
+      "sha256": "5de6911a109345a070bf9a78bf6749fa06b72f68278d8ec6b5711130241741ba",
+      "byteLength": 15592
+    },
+    {
+      "path": "modules/tilesets/sloped-green-shingle.png",
+      "role": "tileset",
+      "sha256": "453b50e69d87a4366a3d4a042b08caad1480ee87232aff0a2c5c0ae8ff53358d",
+      "byteLength": 15554
+    },
+    {
+      "path": "modules/tilesets/sloped-maroon.png",
+      "role": "tileset",
+      "sha256": "070f55e9a005da53ccf5628fcd81ba079c25391cc3153c3271b04157b68590b7",
+      "byteLength": 15522
+    },
+    {
+      "path": "modules/tilesets/sloped-red-tile.png",
+      "role": "tileset",
+      "sha256": "bcf6f4a56576620d34a19258ee1520c478b6eb4291d19a461e6430e8a05084df",
+      "byteLength": 15499
+    },
+    {
+      "path": "modules/tilesets/sloped-slate-mauve.png",
+      "role": "tileset",
+      "sha256": "e48aa4b141d31e49c469cd7d1ecc2d179b08ffe8a3765c4d511cdbaa6a13822d",
+      "byteLength": 15486
+    },
+    {
+      "path": "modules/tilesets/sloped-slate-pale.png",
+      "role": "tileset",
+      "sha256": "e610233321ed4aab701441450890c80388e9bfc71935bba20eb394fc698c21f1",
+      "byteLength": 15501
+    },
+    {
+      "path": "modules/tilesets/sloped-white-shake.png",
+      "role": "tileset",
+      "sha256": "b4ec5d64d75c81572566e68e6c66aa09f0d0474654b76dc1e5736c0056c28631",
+      "byteLength": 15492
+    },
+    {
       "path": "modules/tilesets/synthetic.png",
       "role": "tileset",
       "sha256": "a7404e1191a54b5d7b501d62f175cbb57fa9eed5aa41b7ffc68ff7d4ec8a6e90",
@@ -1837,14 +1975,14 @@
     {
       "path": "build-inputs.json",
       "role": "input-snapshot",
-      "sha256": "337de317e4733115eeddb9540193171f264ca11c6a1bb0c15ec644badba8f557",
-      "byteLength": 15064
+      "sha256": "37946d9ef94f7eb0cda7ba901ba73cbbb7dc602b1edea9b7549f6d61a196848e",
+      "byteLength": 15092
     },
     {
       "path": "inputs/asset-catalog.json",
       "role": "input-snapshot",
-      "sha256": "6d11a98ac87285593136293e8268634b7688388472b93fc9319a35cab428d2cc",
-      "byteLength": 51082
+      "sha256": "eb93010dc09418d0a629e967d3a91e0453ccdb25880e0fecbceed9a1b79fac02",
+      "byteLength": 52045
     },
     {
       "path": "inputs/compatibility/api-world-registry-oracle.json",
@@ -1939,8 +2077,8 @@
     {
       "path": "inputs/runtime-source-manifest.json",
       "role": "input-snapshot",
-      "sha256": "6c305ff4c8231452b27a3f5a75df67a14345256047a5c4c2f0832917074d6ada",
-      "byteLength": 133933
+      "sha256": "8a9d2c97ff5cae6c98cd5c30e97070527f0fb408bc41368c6148480317671555",
+      "byteLength": 141798
     },
     {
       "path": "inputs/sprite-prefabs.json",
