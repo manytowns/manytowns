@@ -21,6 +21,7 @@ import { buildingParts, facadeFitError } from "../packs/building-footprint.ts";
 import { applyBuildingRecords } from "../src/builder/apply-building-record.ts";
 import { RoomBuilder } from "../src/builder.ts";
 import { blankPlan } from "../src/plan/edit.ts";
+import { readShape, shapeOf } from "../src/plan/building-shapes.ts";
 import { readMapPlan } from "../src/plan/read-plan.ts";
 import { COLLIDER_TILE, SYNTHETIC_PACK } from "../src/synthetic-pack.ts";
 import {
@@ -256,6 +257,17 @@ describe("damaged flat blocks", () => {
       expect(read(bad)).toHaveProperty("error");
     }
   });
+});
+
+it("stays on a building that is kept as a shape", () => {
+  const part = { ...flat, wallRows: 8, width: 4, depth: 3, damage: { cracked: true as const } };
+  const { x: _x, y: _y, ...top } = part;
+  const record = { ...flat, damage: down(), parts: [{ ...top, dx: 1, dy: -2 }] };
+  const shape = shapeOf({ ...blankPlan("Trial", SIZE, SIZE), buildings: [record] }, 0);
+  const read = readShape(JSON.parse(JSON.stringify(shape.building)), []);
+  if ("error" in read) throw new Error(read.error);
+  expect(read.building.damage).toEqual(record.damage);
+  expect(read.building.parts![0]!.damage).toEqual({ cracked: true });
 });
 
 describe("damage in the map maker", () => {

@@ -201,6 +201,7 @@ packages/wa-maps/packs/*
 !packages/wa-maps/packs/lpcr-roofing.ts
 !packages/wa-maps/packs/lpct-walls-opacity.generated.ts
 !packages/wa-maps/packs/prop-display-names.ts
+!packages/wa-maps/packs/prop-looks.ts
 !packages/wa-maps/packs/prop-prefabs.ts
 !packages/wa-maps/packs/prop-prefabs.generated.ts
 !packages/wa-maps/packs/prop-prefabs.promoted.generated.ts

@@ -480,18 +480,23 @@ export function blockFronts(
   cells: readonly BlockCell[],
 ): BlockFront[] {
   const foot = block.y + block.depth - 1;
-  const lows = Array.from({ length: block.width }, (_, col) =>
-    cells
-      .filter(
-        (cell) =>
-          cell.of === of &&
-          cell.kind === "wall" &&
-          cell.bent === undefined &&
-          !cell.gone &&
-          cell.x === block.x + col,
-      )
-      .reduce((low, { y }) => Math.min(low, foot - y), Infinity),
-  );
+  const keyOf = ({ x, y }: BlockCell) => `${x},${y}`;
+  // The round corner of something nearer may hide part of a tile. What lies over it comes later.
+  const nearest = new Map(cells.map((cell) => [keyOf(cell), cell.of]));
+  const lows = Array.from({ length: block.width }, (_, col) => {
+    const walls = cells.filter(
+      (cell) =>
+        cell.of === of &&
+        cell.kind === "wall" &&
+        cell.bent === undefined &&
+        !cell.gone &&
+        cell.x === block.x + col,
+    );
+    const clear = walls.filter((cell) => nearest.get(keyOf(cell)) === of);
+    const low = Math.min(...clear.map(({ y }) => foot - y));
+    const above = walls.filter(({ y }) => foot - y >= low);
+    return above.length === clear.length ? low : Infinity;
+  });
   const fronts: BlockFront[] = [];
   lows.forEach((low, col) => {
     if (low === Infinity) return;
@@ -562,6 +567,24 @@ export function movePart(
   const going = new Set([at, ...standingOn(all, at)]);
   return assembled(
     all.map((one, i) => (going.has(i) ? { ...one, x: one.x + dx, y: one.y + dy } : one)),
+  );
+}
+
+/** The building with the walls and the roof of one flat part on all its flat parts. */
+export function withLookOf(record: BuildingRecord, at: number): BuildingRecord {
+  const all = assembly(record);
+  const { floors, roofFamily, kind } = all[at]!;
+  if (kind !== "block") return record;
+  return assembled(
+    all.map((one) => {
+      if (one.kind !== "block") return one;
+      const isAlike = one.floors.length === floors.length;
+      const families = one.floors.map((floor, i) => ({
+        ...floor,
+        family: floors.at(isAlike ? i : -1)!.family,
+      }));
+      return { ...one, roofFamily, floors: families };
+    }),
   );
 }
 

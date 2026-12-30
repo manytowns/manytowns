@@ -2,8 +2,8 @@
   "schemaVersion": "asset-manifest@1",
   "assetType": "world_prop",
   "collectionName": "World Props",
-  "itemCount": 236,
-  "sourceDigest": "7f34ee4dc21576ebf1206cd3d772da149b4b1a47e6dd5eb376c33240128fcc57",
+  "itemCount": 218,
+  "sourceDigest": "b152ee2e22442578066b4b6f7838c1bbcfa8f2ad95f55d77056fa5bb348de05c",
   "items": [
     {
       "manifestKey": "mt:authored-farms-crops:ACORN_SQUASH_CROP",
@@ -15,6 +15,41 @@
         "mt-settlement-decor"
       ],
       "imagePath": "props/authored-farms-crops/ACORN_SQUASH_CROP.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/farms/assets/lpc-crops/prefabs-authored-farms-crops.png",
+        "packName": "props-authored-farms-crops",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 7
+      },
+      "geometry": {
+        "x": 8,
+        "y": 2,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-3.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "a48506585ceb5fb9721b866e4262e38e30858e12344dd448fa05b13ae02cc208"
+    },
+    {
+      "manifestKey": "mt:authored-farms-crops:ARTICHOKE_CROP",
+      "prefabName": "ARTICHOKE_CROP",
+      "namespace": "authored-farms-crops",
+      "displayName": "Artichoke Crop",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-farms-crops/ARTICHOKE_CROP.png",
       "class": "prop",
       "sourceAtlas": {
         "path": "themes/farms/assets/lpc-crops/prefabs-authored-farms-crops.png",
@@ -38,42 +73,7 @@
       "collisionGrid": null,
       "electedLicense": "CC-BY-SA-3.0",
       "licenseShareAlike": true,
-      "sourceDigest": "704e610bd85c972165411263fe4ff003b12230b2acbd9acd4c6fd0c7ea9080e3"
-    },
-    {
-      "manifestKey": "mt:authored-farms-crops:ARTICHOKE_CROP",
-      "prefabName": "ARTICHOKE_CROP",
-      "namespace": "authored-farms-crops",
-      "displayName": "Artichoke Crop",
-      "presentationCategory": "mt-settlement-decor",
-      "tags": [
-        "mt-settlement-decor"
-      ],
-      "imagePath": "props/authored-farms-crops/ARTICHOKE_CROP.png",
-      "class": "prop",
-      "sourceAtlas": {
-        "path": "themes/farms/assets/lpc-crops/prefabs-authored-farms-crops.png",
-        "packName": "props-authored-farms-crops",
-        "tileSize": 32,
-        "columns": 16,
-        "rows": 7
-      },
-      "geometry": {
-        "x": 10,
-        "y": 2,
-        "width": 1,
-        "height": 1,
-        "footprintRows": 0,
-        "overheadRows": 1,
-        "footprint": {
-          "x": 0,
-          "width": 1
-        }
-      },
-      "collisionGrid": null,
-      "electedLicense": "CC-BY-SA-3.0",
-      "licenseShareAlike": true,
-      "sourceDigest": "be02bbd62a90da8d2832c87071cb586279ea7cae43680a66483285ca1a92157d"
+      "sourceDigest": "44c84e0ab147098b44b8368765b9d4129c17d7b3be3cb5ecb5a6bf86ae2a75a9"
     },
     {
       "manifestKey": "mt:authored-farms-crops:ASPARAGUS_CROP",
@@ -129,6 +129,41 @@
         "rows": 7
       },
       "geometry": {
+        "x": 10,
+        "y": 2,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-3.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "c941ab648c6879ab42686d3ac10a67b69324a94c856dc76a08babe687811d569"
+    },
+    {
+      "manifestKey": "mt:authored-farms-crops:BLACKBERRY_CROP",
+      "prefabName": "BLACKBERRY_CROP",
+      "namespace": "authored-farms-crops",
+      "displayName": "Blackberry Crop",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-farms-crops/BLACKBERRY_CROP.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/farms/assets/lpc-crops/prefabs-authored-farms-crops.png",
+        "packName": "props-authored-farms-crops",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 7
+      },
+      "geometry": {
         "x": 11,
         "y": 2,
         "width": 1,
@@ -143,18 +178,18 @@
       "collisionGrid": null,
       "electedLicense": "CC-BY-SA-3.0",
       "licenseShareAlike": true,
-      "sourceDigest": "0974992f28c2236a865528cb7a80924a093e29db5d57501cff73475e415de68f"
+      "sourceDigest": "0fffdd657f5c92234a939c813286f2760da3156af2d9a8dec6f18895cabbbcc7"
     },
     {
-      "manifestKey": "mt:authored-farms-crops:BLACKBERRY_CROP",
-      "prefabName": "BLACKBERRY_CROP",
+      "manifestKey": "mt:authored-farms-crops:BLUEBERRY_CROP",
+      "prefabName": "BLUEBERRY_CROP",
       "namespace": "authored-farms-crops",
-      "displayName": "Blackberry Crop",
+      "displayName": "Blueberry Crop",
       "presentationCategory": "mt-settlement-decor",
       "tags": [
         "mt-settlement-decor"
       ],
-      "imagePath": "props/authored-farms-crops/BLACKBERRY_CROP.png",
+      "imagePath": "props/authored-farms-crops/BLUEBERRY_CROP.png",
       "class": "prop",
       "sourceAtlas": {
         "path": "themes/farms/assets/lpc-crops/prefabs-authored-farms-crops.png",
@@ -178,18 +213,18 @@
       "collisionGrid": null,
       "electedLicense": "CC-BY-SA-3.0",
       "licenseShareAlike": true,
-      "sourceDigest": "47c0fb9a483fbc431b03009ac93f3b4bcfaf56eed34bf0fb616214ae2c813ec4"
+      "sourceDigest": "3d47b49f2b0d9824bb1aa8ffe99f4f349412b25692a1132535561325e1db6500"
     },
     {
-      "manifestKey": "mt:authored-farms-crops:BLUEBERRY_CROP",
-      "prefabName": "BLUEBERRY_CROP",
+      "manifestKey": "mt:authored-farms-crops:BOK_CHOY_CROP",
+      "prefabName": "BOK_CHOY_CROP",
       "namespace": "authored-farms-crops",
-      "displayName": "Blueberry Crop",
+      "displayName": "Bok Choy Crop",
       "presentationCategory": "mt-settlement-decor",
       "tags": [
         "mt-settlement-decor"
       ],
-      "imagePath": "props/authored-farms-crops/BLUEBERRY_CROP.png",
+      "imagePath": "props/authored-farms-crops/BOK_CHOY_CROP.png",
       "class": "prop",
       "sourceAtlas": {
         "path": "themes/farms/assets/lpc-crops/prefabs-authored-farms-crops.png",
@@ -213,18 +248,18 @@
       "collisionGrid": null,
       "electedLicense": "CC-BY-SA-3.0",
       "licenseShareAlike": true,
-      "sourceDigest": "928b9b1cae3aca5fb241728d05676afbc897cd2c9739c0fe2efb91401e28a68e"
+      "sourceDigest": "02a4de3f2e1596a0722eb27f445825f84580d3db02088a29f49239602f0ae027"
     },
     {
-      "manifestKey": "mt:authored-farms-crops:BOK_CHOY_CROP",
-      "prefabName": "BOK_CHOY_CROP",
+      "manifestKey": "mt:authored-farms-crops:BROCCOLI_CROP",
+      "prefabName": "BROCCOLI_CROP",
       "namespace": "authored-farms-crops",
-      "displayName": "Bok Choy Crop",
+      "displayName": "Broccoli Crop",
       "presentationCategory": "mt-settlement-decor",
       "tags": [
         "mt-settlement-decor"
       ],
-      "imagePath": "props/authored-farms-crops/BOK_CHOY_CROP.png",
+      "imagePath": "props/authored-farms-crops/BROCCOLI_CROP.png",
       "class": "prop",
       "sourceAtlas": {
         "path": "themes/farms/assets/lpc-crops/prefabs-authored-farms-crops.png",
@@ -248,42 +283,7 @@
       "collisionGrid": null,
       "electedLicense": "CC-BY-SA-3.0",
       "licenseShareAlike": true,
-      "sourceDigest": "6d6309bad24ce23edf239d1bd8c4b2ec28f6779f902340d2c879e227d7aeb5ca"
-    },
-    {
-      "manifestKey": "mt:authored-farms-crops:BROCCOLI_CROP",
-      "prefabName": "BROCCOLI_CROP",
-      "namespace": "authored-farms-crops",
-      "displayName": "Broccoli Crop",
-      "presentationCategory": "mt-settlement-decor",
-      "tags": [
-        "mt-settlement-decor"
-      ],
-      "imagePath": "props/authored-farms-crops/BROCCOLI_CROP.png",
-      "class": "prop",
-      "sourceAtlas": {
-        "path": "themes/farms/assets/lpc-crops/prefabs-authored-farms-crops.png",
-        "packName": "props-authored-farms-crops",
-        "tileSize": 32,
-        "columns": 16,
-        "rows": 7
-      },
-      "geometry": {
-        "x": 15,
-        "y": 2,
-        "width": 1,
-        "height": 1,
-        "footprintRows": 0,
-        "overheadRows": 1,
-        "footprint": {
-          "x": 0,
-          "width": 1
-        }
-      },
-      "collisionGrid": null,
-      "electedLicense": "CC-BY-SA-3.0",
-      "licenseShareAlike": true,
-      "sourceDigest": "b04f39e2e2c0f8fcd2360d6e3eb480365c83cf1d9b3a5572174d26c6cd7713d8"
+      "sourceDigest": "90a1ba9b8ffaa39e04a7c178b3d3b3b9138dc25c034f49db65c2067c0ba3e9b4"
     },
     {
       "manifestKey": "mt:authored-farms-crops:BRUSSELS_SPROUTS_CROP",
@@ -339,6 +339,41 @@
         "rows": 7
       },
       "geometry": {
+        "x": 15,
+        "y": 2,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-3.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "a378a930bd8ca00195537d30732dd9515513aab249c5682824a31db4c8c0efe8"
+    },
+    {
+      "manifestKey": "mt:authored-farms-crops:CANTALOUPE_CROP",
+      "prefabName": "CANTALOUPE_CROP",
+      "namespace": "authored-farms-crops",
+      "displayName": "Cantaloupe Crop",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-farms-crops/CANTALOUPE_CROP.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/farms/assets/lpc-crops/prefabs-authored-farms-crops.png",
+        "packName": "props-authored-farms-crops",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 7
+      },
+      "geometry": {
         "x": 0,
         "y": 4,
         "width": 1,
@@ -353,18 +388,18 @@
       "collisionGrid": null,
       "electedLicense": "CC-BY-SA-3.0",
       "licenseShareAlike": true,
-      "sourceDigest": "7744cee7bf44fc2c551f8ab15e1e419ba99ad5656dedebe085024cd897d0e835"
+      "sourceDigest": "1c191e210e819d91b516831c08f59c3227c2c860bd152ed07ca4e62fcb41d2e4"
     },
     {
-      "manifestKey": "mt:authored-farms-crops:CANTALOUPE_CROP",
-      "prefabName": "CANTALOUPE_CROP",
+      "manifestKey": "mt:authored-farms-crops:CAULIFLOWER_CROP",
+      "prefabName": "CAULIFLOWER_CROP",
       "namespace": "authored-farms-crops",
-      "displayName": "Cantaloupe Crop",
+      "displayName": "Cauliflower Crop",
       "presentationCategory": "mt-settlement-decor",
       "tags": [
         "mt-settlement-decor"
       ],
-      "imagePath": "props/authored-farms-crops/CANTALOUPE_CROP.png",
+      "imagePath": "props/authored-farms-crops/CAULIFLOWER_CROP.png",
       "class": "prop",
       "sourceAtlas": {
         "path": "themes/farms/assets/lpc-crops/prefabs-authored-farms-crops.png",
@@ -388,77 +423,7 @@
       "collisionGrid": null,
       "electedLicense": "CC-BY-SA-3.0",
       "licenseShareAlike": true,
-      "sourceDigest": "831f5680b2b2debb18e2f711193e7d834353bf934f95072ff6d56ac8fb26c7f3"
-    },
-    {
-      "manifestKey": "mt:authored-farms-crops:CARROT_CROP",
-      "prefabName": "CARROT_CROP",
-      "namespace": "authored-farms-crops",
-      "displayName": "Carrot Crop",
-      "presentationCategory": "mt-settlement-decor",
-      "tags": [
-        "mt-settlement-decor"
-      ],
-      "imagePath": "props/authored-farms-crops/CARROT_CROP.png",
-      "class": "prop",
-      "sourceAtlas": {
-        "path": "themes/farms/assets/lpc-crops/prefabs-authored-farms-crops.png",
-        "packName": "props-authored-farms-crops",
-        "tileSize": 32,
-        "columns": 16,
-        "rows": 7
-      },
-      "geometry": {
-        "x": 2,
-        "y": 4,
-        "width": 1,
-        "height": 1,
-        "footprintRows": 0,
-        "overheadRows": 1,
-        "footprint": {
-          "x": 0,
-          "width": 1
-        }
-      },
-      "collisionGrid": null,
-      "electedLicense": "CC-BY-SA-3.0",
-      "licenseShareAlike": true,
-      "sourceDigest": "d629626a1ce173e34d5bae587a441db90385e2a90873dfd33a553abf9f166fb2"
-    },
-    {
-      "manifestKey": "mt:authored-farms-crops:CAULIFLOWER_CROP",
-      "prefabName": "CAULIFLOWER_CROP",
-      "namespace": "authored-farms-crops",
-      "displayName": "Cauliflower Crop",
-      "presentationCategory": "mt-settlement-decor",
-      "tags": [
-        "mt-settlement-decor"
-      ],
-      "imagePath": "props/authored-farms-crops/CAULIFLOWER_CROP.png",
-      "class": "prop",
-      "sourceAtlas": {
-        "path": "themes/farms/assets/lpc-crops/prefabs-authored-farms-crops.png",
-        "packName": "props-authored-farms-crops",
-        "tileSize": 32,
-        "columns": 16,
-        "rows": 7
-      },
-      "geometry": {
-        "x": 3,
-        "y": 4,
-        "width": 1,
-        "height": 1,
-        "footprintRows": 0,
-        "overheadRows": 1,
-        "footprint": {
-          "x": 0,
-          "width": 1
-        }
-      },
-      "collisionGrid": null,
-      "electedLicense": "CC-BY-SA-3.0",
-      "licenseShareAlike": true,
-      "sourceDigest": "bd4828027d4663db651004c4cf49df0fb96c1771a17dc67af3cbbdd231e23380"
+      "sourceDigest": "3f05901cc4d4c71bd080868ebfcdbedbe0f251cdb93ec8441b1bcd010d92d79e"
     },
     {
       "manifestKey": "mt:authored-farms-crops:CELERY_CROP",
@@ -654,6 +619,76 @@
         "rows": 7
       },
       "geometry": {
+        "x": 2,
+        "y": 4,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-3.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "f9ee90ba92dc8f51bbeee218b071ab6fef8073254f784b4d6fe0972178f4c82b"
+    },
+    {
+      "manifestKey": "mt:authored-farms-crops:CUCUMBER_CROP",
+      "prefabName": "CUCUMBER_CROP",
+      "namespace": "authored-farms-crops",
+      "displayName": "Cucumber Crop",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-farms-crops/CUCUMBER_CROP.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/farms/assets/lpc-crops/prefabs-authored-farms-crops.png",
+        "packName": "props-authored-farms-crops",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 7
+      },
+      "geometry": {
+        "x": 3,
+        "y": 4,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-3.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "efddc5bf1b614252602ed9ca7a854b6fb4588397f0babd03f31288aeae012c63"
+    },
+    {
+      "manifestKey": "mt:authored-farms-crops:DAIKON_CROP",
+      "prefabName": "DAIKON_CROP",
+      "namespace": "authored-farms-crops",
+      "displayName": "Daikon Crop",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-farms-crops/DAIKON_CROP.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/farms/assets/lpc-crops/prefabs-authored-farms-crops.png",
+        "packName": "props-authored-farms-crops",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 7
+      },
+      "geometry": {
         "x": 4,
         "y": 4,
         "width": 1,
@@ -668,18 +703,18 @@
       "collisionGrid": null,
       "electedLicense": "CC-BY-SA-3.0",
       "licenseShareAlike": true,
-      "sourceDigest": "cf870c4db358880a526c94c3ffeb15cbdfa0e323f4fa0ea7253282c00cbeb2d2"
+      "sourceDigest": "706e1c9d472820546e5b19516ead3f8e51fd0088503dca777eba4161cf8c9f48"
     },
     {
-      "manifestKey": "mt:authored-farms-crops:CUCUMBER_CROP",
-      "prefabName": "CUCUMBER_CROP",
+      "manifestKey": "mt:authored-farms-crops:DUG_HOLE",
+      "prefabName": "DUG_HOLE",
       "namespace": "authored-farms-crops",
-      "displayName": "Cucumber Crop",
+      "displayName": "Dug Hole",
       "presentationCategory": "mt-settlement-decor",
       "tags": [
         "mt-settlement-decor"
       ],
-      "imagePath": "props/authored-farms-crops/CUCUMBER_CROP.png",
+      "imagePath": "props/authored-farms-crops/DUG_HOLE.png",
       "class": "prop",
       "sourceAtlas": {
         "path": "themes/farms/assets/lpc-crops/prefabs-authored-farms-crops.png",
@@ -703,18 +738,18 @@
       "collisionGrid": null,
       "electedLicense": "CC-BY-SA-3.0",
       "licenseShareAlike": true,
-      "sourceDigest": "adec0662f0893004918a315af3e295ed953c6bfbed61b36c7e9f0cbd31e1ec29"
+      "sourceDigest": "316bd293802b60c5d7a67948c771e70efc8cf612325f8ed242d974f80bf9574b"
     },
     {
-      "manifestKey": "mt:authored-farms-crops:DAIKON_CROP",
-      "prefabName": "DAIKON_CROP",
+      "manifestKey": "mt:authored-farms-crops:EGGPLANT_CROP",
+      "prefabName": "EGGPLANT_CROP",
       "namespace": "authored-farms-crops",
-      "displayName": "Daikon Crop",
+      "displayName": "Eggplant Crop",
       "presentationCategory": "mt-settlement-decor",
       "tags": [
         "mt-settlement-decor"
       ],
-      "imagePath": "props/authored-farms-crops/DAIKON_CROP.png",
+      "imagePath": "props/authored-farms-crops/EGGPLANT_CROP.png",
       "class": "prop",
       "sourceAtlas": {
         "path": "themes/farms/assets/lpc-crops/prefabs-authored-farms-crops.png",
@@ -738,77 +773,7 @@
       "collisionGrid": null,
       "electedLicense": "CC-BY-SA-3.0",
       "licenseShareAlike": true,
-      "sourceDigest": "1fefbb307b6a6e3b04d078d2e82389ae3d39f952541a8e898a7ed4c018b139c7"
-    },
-    {
-      "manifestKey": "mt:authored-farms-crops:DUG_HOLE",
-      "prefabName": "DUG_HOLE",
-      "namespace": "authored-farms-crops",
-      "displayName": "Dug Hole",
-      "presentationCategory": "mt-settlement-decor",
-      "tags": [
-        "mt-settlement-decor"
-      ],
-      "imagePath": "props/authored-farms-crops/DUG_HOLE.png",
-      "class": "prop",
-      "sourceAtlas": {
-        "path": "themes/farms/assets/lpc-crops/prefabs-authored-farms-crops.png",
-        "packName": "props-authored-farms-crops",
-        "tileSize": 32,
-        "columns": 16,
-        "rows": 7
-      },
-      "geometry": {
-        "x": 7,
-        "y": 4,
-        "width": 1,
-        "height": 1,
-        "footprintRows": 0,
-        "overheadRows": 1,
-        "footprint": {
-          "x": 0,
-          "width": 1
-        }
-      },
-      "collisionGrid": null,
-      "electedLicense": "CC-BY-SA-3.0",
-      "licenseShareAlike": true,
-      "sourceDigest": "6a2a933adece02a92040dc62de2f20a9d279d1033d919216ddd3f0ae2a2648e1"
-    },
-    {
-      "manifestKey": "mt:authored-farms-crops:EGGPLANT_CROP",
-      "prefabName": "EGGPLANT_CROP",
-      "namespace": "authored-farms-crops",
-      "displayName": "Eggplant Crop",
-      "presentationCategory": "mt-settlement-decor",
-      "tags": [
-        "mt-settlement-decor"
-      ],
-      "imagePath": "props/authored-farms-crops/EGGPLANT_CROP.png",
-      "class": "prop",
-      "sourceAtlas": {
-        "path": "themes/farms/assets/lpc-crops/prefabs-authored-farms-crops.png",
-        "packName": "props-authored-farms-crops",
-        "tileSize": 32,
-        "columns": 16,
-        "rows": 7
-      },
-      "geometry": {
-        "x": 8,
-        "y": 4,
-        "width": 1,
-        "height": 1,
-        "footprintRows": 0,
-        "overheadRows": 1,
-        "footprint": {
-          "x": 0,
-          "width": 1
-        }
-      },
-      "collisionGrid": null,
-      "electedLicense": "CC-BY-SA-3.0",
-      "licenseShareAlike": true,
-      "sourceDigest": "9363082d79475fed43dd4617168ccd3d040bc17c1630e57561cfc6b7e0eb6b63"
+      "sourceDigest": "091e2266659eb1a6176f6c9080f401fae233032026fe90fc0f14c42b568118fc"
     },
     {
       "manifestKey": "mt:authored-farms-crops:FENNEL_CROP",
@@ -899,7 +864,7 @@
         "rows": 7
       },
       "geometry": {
-        "x": 9,
+        "x": 7,
         "y": 4,
         "width": 1,
         "height": 1,
@@ -913,42 +878,7 @@
       "collisionGrid": null,
       "electedLicense": "CC-BY-SA-3.0",
       "licenseShareAlike": true,
-      "sourceDigest": "f3340934eb9bc5beb85c36bf01f335eb731f21e254f15a8e76c549a4b4df80f3"
-    },
-    {
-      "manifestKey": "mt:authored-farms-crops:GREEN_BEAN_CROP",
-      "prefabName": "GREEN_BEAN_CROP",
-      "namespace": "authored-farms-crops",
-      "displayName": "Green Bean Crop",
-      "presentationCategory": "mt-settlement-decor",
-      "tags": [
-        "mt-settlement-decor"
-      ],
-      "imagePath": "props/authored-farms-crops/GREEN_BEAN_CROP.png",
-      "class": "prop",
-      "sourceAtlas": {
-        "path": "themes/farms/assets/lpc-crops/prefabs-authored-farms-crops.png",
-        "packName": "props-authored-farms-crops",
-        "tileSize": 32,
-        "columns": 16,
-        "rows": 7
-      },
-      "geometry": {
-        "x": 10,
-        "y": 4,
-        "width": 1,
-        "height": 1,
-        "footprintRows": 0,
-        "overheadRows": 1,
-        "footprint": {
-          "x": 0,
-          "width": 1
-        }
-      },
-      "collisionGrid": null,
-      "electedLicense": "CC-BY-SA-3.0",
-      "licenseShareAlike": true,
-      "sourceDigest": "e907f0332725182f22761c4ba0032890126031d49488713596d8539b3aad51be"
+      "sourceDigest": "66d5e23dbb73356c89fe96a787790eb87637f69e7d67557485e2d76e331134b3"
     },
     {
       "manifestKey": "mt:authored-farms-crops:GREEN_BELL_PEPPER_CROP",
@@ -986,41 +916,6 @@
       "sourceDigest": "a9bfb5e1620bc2d683c73b4c89612ecec8c37377f66d1dc46298aef9784f4281"
     },
     {
-      "manifestKey": "mt:authored-farms-crops:GREEN_CABBAGE_CROP",
-      "prefabName": "GREEN_CABBAGE_CROP",
-      "namespace": "authored-farms-crops",
-      "displayName": "Green Cabbage Crop",
-      "presentationCategory": "mt-settlement-decor",
-      "tags": [
-        "mt-settlement-decor"
-      ],
-      "imagePath": "props/authored-farms-crops/GREEN_CABBAGE_CROP.png",
-      "class": "prop",
-      "sourceAtlas": {
-        "path": "themes/farms/assets/lpc-crops/prefabs-authored-farms-crops.png",
-        "packName": "props-authored-farms-crops",
-        "tileSize": 32,
-        "columns": 16,
-        "rows": 7
-      },
-      "geometry": {
-        "x": 11,
-        "y": 4,
-        "width": 1,
-        "height": 1,
-        "footprintRows": 0,
-        "overheadRows": 1,
-        "footprint": {
-          "x": 0,
-          "width": 1
-        }
-      },
-      "collisionGrid": null,
-      "electedLicense": "CC-BY-SA-3.0",
-      "licenseShareAlike": true,
-      "sourceDigest": "62a2cfe785924066ef6264e68000d8c6adb36da1ababb5aa117fd4c446f7255a"
-    },
-    {
       "manifestKey": "mt:authored-farms-crops:GREEN_GRAPE_CROP",
       "prefabName": "GREEN_GRAPE_CROP",
       "namespace": "authored-farms-crops",
@@ -1039,7 +934,7 @@
         "rows": 7
       },
       "geometry": {
-        "x": 12,
+        "x": 8,
         "y": 4,
         "width": 1,
         "height": 1,
@@ -1053,7 +948,7 @@
       "collisionGrid": null,
       "electedLicense": "CC-BY-SA-3.0",
       "licenseShareAlike": true,
-      "sourceDigest": "f66abf1aedcfbe667f3b1e8a5de432ce36c7dd327474202565663a8d225d1420"
+      "sourceDigest": "e12e148a00447e85420991577e49d6f2edc7d7addc1dcd1d9fc305e44b9d2719"
     },
     {
       "manifestKey": "mt:authored-farms-crops:GREEN_ONION_CROP",
@@ -1109,7 +1004,7 @@
         "rows": 7
       },
       "geometry": {
-        "x": 13,
+        "x": 9,
         "y": 4,
         "width": 1,
         "height": 1,
@@ -1123,7 +1018,7 @@
       "collisionGrid": null,
       "electedLicense": "CC-BY-SA-3.0",
       "licenseShareAlike": true,
-      "sourceDigest": "22fb814aea29d8222187ac4b6dd29e19e1bb8161c74589e4e245de872d3eb645"
+      "sourceDigest": "bfd888fabf2784acbf7a5f65a062f93f40af0dd3cb3d5c4b6fc92b3d6a69f2e0"
     },
     {
       "manifestKey": "mt:authored-farms-crops:HOP_CROP",
@@ -1144,7 +1039,7 @@
         "rows": 7
       },
       "geometry": {
-        "x": 14,
+        "x": 10,
         "y": 4,
         "width": 1,
         "height": 1,
@@ -1158,7 +1053,7 @@
       "collisionGrid": null,
       "electedLicense": "CC-BY-SA-3.0",
       "licenseShareAlike": true,
-      "sourceDigest": "84759bdfdd3a917ad366f00711351469d219ed234013028d6e8324ed0d0c2c80"
+      "sourceDigest": "805159de8fe656beece0aa2d4048917652bbf218fbb868055333c48831cafe81"
     },
     {
       "manifestKey": "mt:authored-farms-crops:HOT_PEPPER_CROP",
@@ -1214,7 +1109,7 @@
         "rows": 7
       },
       "geometry": {
-        "x": 15,
+        "x": 11,
         "y": 4,
         "width": 1,
         "height": 1,
@@ -1228,7 +1123,7 @@
       "collisionGrid": null,
       "electedLicense": "CC-BY-SA-3.0",
       "licenseShareAlike": true,
-      "sourceDigest": "cd88595d06fe44a80c00143058f7e571055745e4b3fc1d6b47b853a29d834de3"
+      "sourceDigest": "d16ca73a3684165ccd30b40e34e23153d575744bdd1e1311d72e5a2643e40e28"
     },
     {
       "manifestKey": "mt:authored-farms-crops:KALE_CROP",
@@ -1249,8 +1144,8 @@
         "rows": 7
       },
       "geometry": {
-        "x": 0,
-        "y": 5,
+        "x": 12,
+        "y": 4,
         "width": 1,
         "height": 1,
         "footprintRows": 0,
@@ -1263,7 +1158,7 @@
       "collisionGrid": null,
       "electedLicense": "CC-BY-SA-3.0",
       "licenseShareAlike": true,
-      "sourceDigest": "5ff47cebb7a34f69e6a9f5859786b325d9236b564a0c9953b8f1041bb42f4e1c"
+      "sourceDigest": "c932683bc17e7654433f25df84f93ffd2202066e2a6eddce7762962be9fbb5a3"
     },
     {
       "manifestKey": "mt:authored-farms-crops:KIWI_CROP",
@@ -1284,8 +1179,8 @@
         "rows": 7
       },
       "geometry": {
-        "x": 1,
-        "y": 5,
+        "x": 13,
+        "y": 4,
         "width": 1,
         "height": 1,
         "footprintRows": 0,
@@ -1298,7 +1193,7 @@
       "collisionGrid": null,
       "electedLicense": "CC-BY-SA-3.0",
       "licenseShareAlike": true,
-      "sourceDigest": "2d6432980620c498f0be05d56b01280631825aafdcd4c1d17a8ff614f64f0d05"
+      "sourceDigest": "6e835771b6f91ff8d2fa378dc6b015c9bc2ff3e3a9517e6f88bf163603e9312d"
     },
     {
       "manifestKey": "mt:authored-farms-crops:KOHLRABI_CROP",
@@ -1319,8 +1214,8 @@
         "rows": 7
       },
       "geometry": {
-        "x": 2,
-        "y": 5,
+        "x": 14,
+        "y": 4,
         "width": 1,
         "height": 1,
         "footprintRows": 0,
@@ -1333,7 +1228,7 @@
       "collisionGrid": null,
       "electedLicense": "CC-BY-SA-3.0",
       "licenseShareAlike": true,
-      "sourceDigest": "8fbcd224add7b2b928d278a1303ed021868f748a64bbf11a50252354dc3374f1"
+      "sourceDigest": "9ed2653204e9ffca450a34915d2fb5d1b5d862351731217498fb9096b4b82437"
     },
     {
       "manifestKey": "mt:authored-farms-crops:LARGE_TOMATO_CROP",
@@ -1389,8 +1284,8 @@
         "rows": 7
       },
       "geometry": {
-        "x": 3,
-        "y": 5,
+        "x": 15,
+        "y": 4,
         "width": 1,
         "height": 1,
         "footprintRows": 0,
@@ -1403,7 +1298,7 @@
       "collisionGrid": null,
       "electedLicense": "CC-BY-SA-3.0",
       "licenseShareAlike": true,
-      "sourceDigest": "30549051310e403aaf6ec69615322fd65bc557395698f47e27244e43f42abf50"
+      "sourceDigest": "6baef1b6d9f856a36c13b1ea8b4e44a151d08e2730209042ffe7536e0d66b14d"
     },
     {
       "manifestKey": "mt:authored-farms-crops:ORANGE_BELL_PEPPER_CROP",
@@ -1459,7 +1354,7 @@
         "rows": 7
       },
       "geometry": {
-        "x": 4,
+        "x": 0,
         "y": 5,
         "width": 1,
         "height": 1,
@@ -1473,7 +1368,7 @@
       "collisionGrid": null,
       "electedLicense": "CC-BY-SA-3.0",
       "licenseShareAlike": true,
-      "sourceDigest": "30e883f692d59630cacb38df55cae8ad4f7a289c0bc4e4686604425e467685d1"
+      "sourceDigest": "3cfa6bcab65cdf18368cb045c622fb006820b46fa64ad8d5ae71abb99d671042"
     },
     {
       "manifestKey": "mt:authored-farms-crops:PEA_CROP",
@@ -1494,7 +1389,7 @@
         "rows": 7
       },
       "geometry": {
-        "x": 5,
+        "x": 1,
         "y": 5,
         "width": 1,
         "height": 1,
@@ -1508,7 +1403,7 @@
       "collisionGrid": null,
       "electedLicense": "CC-BY-SA-3.0",
       "licenseShareAlike": true,
-      "sourceDigest": "2fae5de4367d2211473998de73ec27932b2de34ef92e6ed92468e852018b53bc"
+      "sourceDigest": "838f7c8270e5950e2f20bd953c90821341c1762ffb502d1271d5ea07fba08625"
     },
     {
       "manifestKey": "mt:authored-farms-crops:PINEAPPLE_CROP",
@@ -1546,41 +1441,6 @@
       "sourceDigest": "de41a511e577974913e6e0cc6d5520381bd619b054dfb29b090c3f813e055636"
     },
     {
-      "manifestKey": "mt:authored-farms-crops:PUMPKIN_CROP",
-      "prefabName": "PUMPKIN_CROP",
-      "namespace": "authored-farms-crops",
-      "displayName": "Pumpkin Crop",
-      "presentationCategory": "mt-settlement-decor",
-      "tags": [
-        "mt-settlement-decor"
-      ],
-      "imagePath": "props/authored-farms-crops/PUMPKIN_CROP.png",
-      "class": "prop",
-      "sourceAtlas": {
-        "path": "themes/farms/assets/lpc-crops/prefabs-authored-farms-crops.png",
-        "packName": "props-authored-farms-crops",
-        "tileSize": 32,
-        "columns": 16,
-        "rows": 7
-      },
-      "geometry": {
-        "x": 6,
-        "y": 5,
-        "width": 1,
-        "height": 1,
-        "footprintRows": 0,
-        "overheadRows": 1,
-        "footprint": {
-          "x": 0,
-          "width": 1
-        }
-      },
-      "collisionGrid": null,
-      "electedLicense": "CC-BY-SA-3.0",
-      "licenseShareAlike": true,
-      "sourceDigest": "22383f28c636e794b888909ef9519fdc87ef0fc1d43988a7ab28b59b7c20d76e"
-    },
-    {
       "manifestKey": "mt:authored-farms-crops:PURPLE_POTATO_CROP",
       "prefabName": "PURPLE_POTATO_CROP",
       "namespace": "authored-farms-crops",
@@ -1599,7 +1459,7 @@
         "rows": 7
       },
       "geometry": {
-        "x": 7,
+        "x": 2,
         "y": 5,
         "width": 1,
         "height": 1,
@@ -1613,7 +1473,7 @@
       "collisionGrid": null,
       "electedLicense": "CC-BY-SA-3.0",
       "licenseShareAlike": true,
-      "sourceDigest": "ea5f4592273abbf576f20f2bca49c07239d77ef3653bfde9f90fd331e4443275"
+      "sourceDigest": "a07e45b43fd2ef8b3b437a6bbf3d4dd34e51c205b74f247321a7a79fe9c6beea"
     },
     {
       "manifestKey": "mt:authored-farms-crops:RADISH_CROP",
@@ -1634,7 +1494,7 @@
         "rows": 7
       },
       "geometry": {
-        "x": 8,
+        "x": 3,
         "y": 5,
         "width": 1,
         "height": 1,
@@ -1648,7 +1508,7 @@
       "collisionGrid": null,
       "electedLicense": "CC-BY-SA-3.0",
       "licenseShareAlike": true,
-      "sourceDigest": "4bc2570c4e60f1c2d5a06890dad862285ef321b502a0a74d1517213e0203ff6d"
+      "sourceDigest": "c537f3a8577e7023d581109a0ba279f11dcd99e2615ad947ebdbf691feb9e492"
     },
     {
       "manifestKey": "mt:authored-farms-crops:RASPBERRY_CROP",
@@ -1669,7 +1529,7 @@
         "rows": 7
       },
       "geometry": {
-        "x": 9,
+        "x": 4,
         "y": 5,
         "width": 1,
         "height": 1,
@@ -1683,7 +1543,7 @@
       "collisionGrid": null,
       "electedLicense": "CC-BY-SA-3.0",
       "licenseShareAlike": true,
-      "sourceDigest": "a2c7e2a75c87848fc551fdf0d123f9dd9beaf6b272e03f7868c0b38b991ef598"
+      "sourceDigest": "165ffc6a1ed8e191834df71c42a1fc5a46edde1dbda81d8f1becf5a545b2142f"
     },
     {
       "manifestKey": "mt:authored-farms-crops:RED_BELL_PEPPER_CROP",
@@ -1739,7 +1599,7 @@
         "rows": 7
       },
       "geometry": {
-        "x": 10,
+        "x": 5,
         "y": 5,
         "width": 1,
         "height": 1,
@@ -1753,7 +1613,7 @@
       "collisionGrid": null,
       "electedLicense": "CC-BY-SA-3.0",
       "licenseShareAlike": true,
-      "sourceDigest": "e56bb78274b7129e74c9b7a0f1204338fe872ebee92e60885020c3f52db3b61d"
+      "sourceDigest": "32963cbaf735320014a851f672a4a8965b14afc7307512d4b95690e2f160118e"
     },
     {
       "manifestKey": "mt:authored-farms-crops:RED_GRAPE_CROP",
@@ -1774,7 +1634,7 @@
         "rows": 7
       },
       "geometry": {
-        "x": 11,
+        "x": 6,
         "y": 5,
         "width": 1,
         "height": 1,
@@ -1788,7 +1648,7 @@
       "collisionGrid": null,
       "electedLicense": "CC-BY-SA-3.0",
       "licenseShareAlike": true,
-      "sourceDigest": "f71de85a20ab5443d3535f6bd0c393da3fe5df3fae1f0796aa9463dc9f2eb76f"
+      "sourceDigest": "44e642ba065f39416bd0c03f538870074015fb72dd115a14589f77bd0f272bdb"
     },
     {
       "manifestKey": "mt:authored-farms-crops:RED_ONION_CROP",
@@ -1844,7 +1704,7 @@
         "rows": 7
       },
       "geometry": {
-        "x": 12,
+        "x": 7,
         "y": 5,
         "width": 1,
         "height": 1,
@@ -1858,7 +1718,7 @@
       "collisionGrid": null,
       "electedLicense": "CC-BY-SA-3.0",
       "licenseShareAlike": true,
-      "sourceDigest": "f28062a6f2f9de1958086c1c469fe6a01d819ee491b74be43b20a5e8ffb89aa6"
+      "sourceDigest": "dd01f32e36540b7d31d2a057cf3f796019ecb242510841b46367996ee72bcbfd"
     },
     {
       "manifestKey": "mt:authored-farms-crops:RIPE_CORN_CROP",
@@ -1914,7 +1774,7 @@
         "rows": 7
       },
       "geometry": {
-        "x": 13,
+        "x": 8,
         "y": 5,
         "width": 1,
         "height": 1,
@@ -1928,7 +1788,7 @@
       "collisionGrid": null,
       "electedLicense": "CC-BY-SA-3.0",
       "licenseShareAlike": true,
-      "sourceDigest": "b8f8009782930dbae374ba248d20dd8ffe8af1526ad310af4110d7e46f329b5e"
+      "sourceDigest": "d01232d1db93288c7fd2639469d4cb0d4a1e05cddef7d35ef3ce50b5bf167936"
     },
     {
       "manifestKey": "mt:authored-farms-crops:RUSSET_POTATO_CROP",
@@ -1949,7 +1809,7 @@
         "rows": 7
       },
       "geometry": {
-        "x": 14,
+        "x": 9,
         "y": 5,
         "width": 1,
         "height": 1,
@@ -1963,7 +1823,7 @@
       "collisionGrid": null,
       "electedLicense": "CC-BY-SA-3.0",
       "licenseShareAlike": true,
-      "sourceDigest": "7bb4cf1f49f6046c4b97368ba1d42abfdd4266e3b826287b580adc7344bb5ab7"
+      "sourceDigest": "0f66b1f750b23cbcc935307360dd6cd9dd9f298911492f5f5f70809c2d9d5b87"
     },
     {
       "manifestKey": "mt:authored-farms-crops:RUTABAGA_CROP",
@@ -1984,7 +1844,7 @@
         "rows": 7
       },
       "geometry": {
-        "x": 15,
+        "x": 10,
         "y": 5,
         "width": 1,
         "height": 1,
@@ -1998,7 +1858,7 @@
       "collisionGrid": null,
       "electedLicense": "CC-BY-SA-3.0",
       "licenseShareAlike": true,
-      "sourceDigest": "a4ef8bf90f1e3f8fb19f15cd27b8668b4f7a8ccd96cc197d0852df2116799fc8"
+      "sourceDigest": "62db102cf01d513d8f718ad576571446a2b4678690c464c855334b93ab8ad3e6"
     },
     {
       "manifestKey": "mt:authored-farms-crops:SEEDLING_CABBAGE",
@@ -2019,8 +1879,8 @@
         "rows": 7
       },
       "geometry": {
-        "x": 0,
-        "y": 6,
+        "x": 11,
+        "y": 5,
         "width": 1,
         "height": 1,
         "footprintRows": 0,
@@ -2033,7 +1893,7 @@
       "collisionGrid": null,
       "electedLicense": "CC-BY-SA-3.0",
       "licenseShareAlike": true,
-      "sourceDigest": "7d1fc67a05d77dd61bcec650d55efa59a4bd5585dd5d7b76ff7a41b89aae49cc"
+      "sourceDigest": "160c7fd8d861dffe81cc7c312f4a4af91b389edd3b9348e06b1a72b97ca0e73c"
     },
     {
       "manifestKey": "mt:authored-farms-crops:SEEDLING_CORN",
@@ -2054,8 +1914,8 @@
         "rows": 7
       },
       "geometry": {
-        "x": 1,
-        "y": 6,
+        "x": 12,
+        "y": 5,
         "width": 1,
         "height": 1,
         "footprintRows": 0,
@@ -2068,7 +1928,7 @@
       "collisionGrid": null,
       "electedLicense": "CC-BY-SA-3.0",
       "licenseShareAlike": true,
-      "sourceDigest": "6ba70b7ad10e8db92f385f2382decf549eb7624690f87ac54dfe868380f349af"
+      "sourceDigest": "4b77dbf82d5b8e745c86013e2fa97b2b6b3be7d8b689d3a1f0f2bfa10279530b"
     },
     {
       "manifestKey": "mt:authored-farms-crops:SEEDLING_PEPPER",
@@ -2089,8 +1949,8 @@
         "rows": 7
       },
       "geometry": {
-        "x": 2,
-        "y": 6,
+        "x": 13,
+        "y": 5,
         "width": 1,
         "height": 1,
         "footprintRows": 0,
@@ -2103,7 +1963,7 @@
       "collisionGrid": null,
       "electedLicense": "CC-BY-SA-3.0",
       "licenseShareAlike": true,
-      "sourceDigest": "a983b97fab3bad2ceee76b5bf528835edadba4a6c8b6b67f3617eaf14be802c9"
+      "sourceDigest": "a1c45ef0caf1a4cb26098c6dda9da5fdefbfa4e02409824eafafe98185dd49a5"
     },
     {
       "manifestKey": "mt:authored-farms-crops:SEEDLING_TOMATO",
@@ -2124,8 +1984,8 @@
         "rows": 7
       },
       "geometry": {
-        "x": 3,
-        "y": 6,
+        "x": 14,
+        "y": 5,
         "width": 1,
         "height": 1,
         "footprintRows": 0,
@@ -2138,7 +1998,7 @@
       "collisionGrid": null,
       "electedLicense": "CC-BY-SA-3.0",
       "licenseShareAlike": true,
-      "sourceDigest": "484b12539e0c863017cfc7c858243943689f7b5fa6d53d1e5a3882b44995280c"
+      "sourceDigest": "cf0bdfaf3ba212c24d4acdac7916eddd41561862dd02790107a81fc85138c890"
     },
     {
       "manifestKey": "mt:authored-farms-crops:SPROUTS_LEAFY",
@@ -2159,8 +2019,8 @@
         "rows": 7
       },
       "geometry": {
-        "x": 4,
-        "y": 6,
+        "x": 15,
+        "y": 5,
         "width": 1,
         "height": 1,
         "footprintRows": 0,
@@ -2173,7 +2033,7 @@
       "collisionGrid": null,
       "electedLicense": "CC-BY-SA-3.0",
       "licenseShareAlike": true,
-      "sourceDigest": "cdcf3a023cdd18c8afdf1c3124148e94b3deec39289009e10a1d85b0df1809f1"
+      "sourceDigest": "df412602d9cd37d93c511a7cff88abd99a38a4d6084c3cbc767e1bdf7b484122"
     },
     {
       "manifestKey": "mt:authored-farms-crops:SPROUTS_SMALL",
@@ -2194,7 +2054,7 @@
         "rows": 7
       },
       "geometry": {
-        "x": 5,
+        "x": 0,
         "y": 6,
         "width": 1,
         "height": 1,
@@ -2208,7 +2068,7 @@
       "collisionGrid": null,
       "electedLicense": "CC-BY-SA-3.0",
       "licenseShareAlike": true,
-      "sourceDigest": "4500ba1a8859a7066d6d0d02540b00ee5127a789d5e5000570dae1935ef32903"
+      "sourceDigest": "a690fec44a9c7a567821becf0b85519206bf2365d98dfe578a94b5f705e395f6"
     },
     {
       "manifestKey": "mt:authored-farms-crops:STRAWBERRY_CROP",
@@ -2229,7 +2089,7 @@
         "rows": 7
       },
       "geometry": {
-        "x": 6,
+        "x": 1,
         "y": 6,
         "width": 1,
         "height": 1,
@@ -2243,7 +2103,7 @@
       "collisionGrid": null,
       "electedLicense": "CC-BY-SA-3.0",
       "licenseShareAlike": true,
-      "sourceDigest": "5b0246f7126c881d88ce22af10942bc9d2aa61aeba8545b6dde310d5d494d22b"
+      "sourceDigest": "31212b28583dfdecc939c05b160e9977b734b5fb51b74a31e1cffa2c55d44fac"
     },
     {
       "manifestKey": "mt:authored-farms-crops:SWEET_POTATO_CROP",
@@ -2264,7 +2124,7 @@
         "rows": 7
       },
       "geometry": {
-        "x": 7,
+        "x": 2,
         "y": 6,
         "width": 1,
         "height": 1,
@@ -2278,18 +2138,88 @@
       "collisionGrid": null,
       "electedLicense": "CC-BY-SA-3.0",
       "licenseShareAlike": true,
-      "sourceDigest": "71c359b8e865ae74a5a69b53bb37e3f30f8c6229e71e5ebc5d20bbf9a78afe60"
+      "sourceDigest": "115cd195b44af60c2d8837206341151e25ecea4961851baedfe10b427b03d4e6"
     },
     {
-      "manifestKey": "mt:authored-farms-crops:TOMATO_CROP",
-      "prefabName": "TOMATO_CROP",
+      "manifestKey": "mt:authored-farms-crops:TURNIP_CROP",
+      "prefabName": "TURNIP_CROP",
       "namespace": "authored-farms-crops",
-      "displayName": "Tomato Crop",
+      "displayName": "Turnip Crop",
       "presentationCategory": "mt-settlement-decor",
       "tags": [
         "mt-settlement-decor"
       ],
-      "imagePath": "props/authored-farms-crops/TOMATO_CROP.png",
+      "imagePath": "props/authored-farms-crops/TURNIP_CROP.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/farms/assets/lpc-crops/prefabs-authored-farms-crops.png",
+        "packName": "props-authored-farms-crops",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 7
+      },
+      "geometry": {
+        "x": 3,
+        "y": 6,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-3.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "279e0502fbc0abda8228c05fc97fe34715401d016e27a6d984fd96854eb75e6b"
+    },
+    {
+      "manifestKey": "mt:authored-farms-crops:WATERMELON_CROP",
+      "prefabName": "WATERMELON_CROP",
+      "namespace": "authored-farms-crops",
+      "displayName": "Watermelon Crop",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-farms-crops/WATERMELON_CROP.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/farms/assets/lpc-crops/prefabs-authored-farms-crops.png",
+        "packName": "props-authored-farms-crops",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 7
+      },
+      "geometry": {
+        "x": 4,
+        "y": 6,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-3.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "65d3e20b763acf6a3e73d7ea81c2cd9d2cb0a8e13ddf8fd6e8b209b98f8ad2db"
+    },
+    {
+      "manifestKey": "mt:authored-farms-crops:WHITE_ONION_CROP",
+      "prefabName": "WHITE_ONION_CROP",
+      "namespace": "authored-farms-crops",
+      "displayName": "White Onion Crop",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-farms-crops/WHITE_ONION_CROP.png",
       "class": "prop",
       "sourceAtlas": {
         "path": "themes/farms/assets/lpc-crops/prefabs-authored-farms-crops.png",
@@ -2313,88 +2243,18 @@
       "collisionGrid": null,
       "electedLicense": "CC-BY-SA-3.0",
       "licenseShareAlike": true,
-      "sourceDigest": "9f1b35207a6305b49cc39b7f751ca31849cced5e36c83278ef2692e26df4d5c6"
+      "sourceDigest": "aeeead150544ed7f8c89e8abb42fce5e03de401f5b8f1e0911dc84683587a686"
     },
     {
-      "manifestKey": "mt:authored-farms-crops:TURNIP_CROP",
-      "prefabName": "TURNIP_CROP",
+      "manifestKey": "mt:authored-farms-crops:YELLOW_BELL_PEPPER_CROP",
+      "prefabName": "YELLOW_BELL_PEPPER_CROP",
       "namespace": "authored-farms-crops",
-      "displayName": "Turnip Crop",
+      "displayName": "Yellow Bell Pepper Crop",
       "presentationCategory": "mt-settlement-decor",
       "tags": [
         "mt-settlement-decor"
       ],
-      "imagePath": "props/authored-farms-crops/TURNIP_CROP.png",
-      "class": "prop",
-      "sourceAtlas": {
-        "path": "themes/farms/assets/lpc-crops/prefabs-authored-farms-crops.png",
-        "packName": "props-authored-farms-crops",
-        "tileSize": 32,
-        "columns": 16,
-        "rows": 7
-      },
-      "geometry": {
-        "x": 8,
-        "y": 6,
-        "width": 1,
-        "height": 1,
-        "footprintRows": 0,
-        "overheadRows": 1,
-        "footprint": {
-          "x": 0,
-          "width": 1
-        }
-      },
-      "collisionGrid": null,
-      "electedLicense": "CC-BY-SA-3.0",
-      "licenseShareAlike": true,
-      "sourceDigest": "6fb9e263a4f37996ef850f30f8c65dbd283f8747fbe411c010e38d77b8ca235f"
-    },
-    {
-      "manifestKey": "mt:authored-farms-crops:WATERMELON_CROP",
-      "prefabName": "WATERMELON_CROP",
-      "namespace": "authored-farms-crops",
-      "displayName": "Watermelon Crop",
-      "presentationCategory": "mt-settlement-decor",
-      "tags": [
-        "mt-settlement-decor"
-      ],
-      "imagePath": "props/authored-farms-crops/WATERMELON_CROP.png",
-      "class": "prop",
-      "sourceAtlas": {
-        "path": "themes/farms/assets/lpc-crops/prefabs-authored-farms-crops.png",
-        "packName": "props-authored-farms-crops",
-        "tileSize": 32,
-        "columns": 16,
-        "rows": 7
-      },
-      "geometry": {
-        "x": 9,
-        "y": 6,
-        "width": 1,
-        "height": 1,
-        "footprintRows": 0,
-        "overheadRows": 1,
-        "footprint": {
-          "x": 0,
-          "width": 1
-        }
-      },
-      "collisionGrid": null,
-      "electedLicense": "CC-BY-SA-3.0",
-      "licenseShareAlike": true,
-      "sourceDigest": "aa02ed39e7da62f4d7e8d588bc1441264a1b17938fafc46cac2fb24a4baf8275"
-    },
-    {
-      "manifestKey": "mt:authored-farms-crops:WHITE_ONION_CROP",
-      "prefabName": "WHITE_ONION_CROP",
-      "namespace": "authored-farms-crops",
-      "displayName": "White Onion Crop",
-      "presentationCategory": "mt-settlement-decor",
-      "tags": [
-        "mt-settlement-decor"
-      ],
-      "imagePath": "props/authored-farms-crops/WHITE_ONION_CROP.png",
+      "imagePath": "props/authored-farms-crops/YELLOW_BELL_PEPPER_CROP.png",
       "class": "prop",
       "sourceAtlas": {
         "path": "themes/farms/assets/lpc-crops/prefabs-authored-farms-crops.png",
@@ -2418,18 +2278,18 @@
       "collisionGrid": null,
       "electedLicense": "CC-BY-SA-3.0",
       "licenseShareAlike": true,
-      "sourceDigest": "a02a50543becfb072bd397a4e739161efddc5036b7745904e57c3857bf02abba"
+      "sourceDigest": "56681193d79508478e1bd9feb952de863951df7f060bd342738e2e0e18c78b67"
     },
     {
-      "manifestKey": "mt:authored-farms-crops:YELLOW_BELL_PEPPER_CROP",
-      "prefabName": "YELLOW_BELL_PEPPER_CROP",
+      "manifestKey": "mt:authored-farms-crops:YELLOW_ONION_CROP",
+      "prefabName": "YELLOW_ONION_CROP",
       "namespace": "authored-farms-crops",
-      "displayName": "Yellow Bell Pepper Crop",
+      "displayName": "Yellow Onion Crop",
       "presentationCategory": "mt-settlement-decor",
       "tags": [
         "mt-settlement-decor"
       ],
-      "imagePath": "props/authored-farms-crops/YELLOW_BELL_PEPPER_CROP.png",
+      "imagePath": "props/authored-farms-crops/YELLOW_ONION_CROP.png",
       "class": "prop",
       "sourceAtlas": {
         "path": "themes/farms/assets/lpc-crops/prefabs-authored-farms-crops.png",
@@ -2453,18 +2313,53 @@
       "collisionGrid": null,
       "electedLicense": "CC-BY-SA-3.0",
       "licenseShareAlike": true,
-      "sourceDigest": "b22e5a04256bbb97ad1c890ea1ee6417dfcea37beaa2d881ae3a2b67b34d10a5"
+      "sourceDigest": "33951945eb8430bbeba019e698e7f1eab0e2ce6b5ab0e007d51537883ee1abb6"
     },
     {
-      "manifestKey": "mt:authored-farms-crops:YELLOW_ONION_CROP",
-      "prefabName": "YELLOW_ONION_CROP",
+      "manifestKey": "mt:authored-farms-crops:YELLOW_SQUASH_CROP",
+      "prefabName": "YELLOW_SQUASH_CROP",
       "namespace": "authored-farms-crops",
-      "displayName": "Yellow Onion Crop",
+      "displayName": "Yellow Squash Crop",
       "presentationCategory": "mt-settlement-decor",
       "tags": [
         "mt-settlement-decor"
       ],
-      "imagePath": "props/authored-farms-crops/YELLOW_ONION_CROP.png",
+      "imagePath": "props/authored-farms-crops/YELLOW_SQUASH_CROP.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/farms/assets/lpc-crops/prefabs-authored-farms-crops.png",
+        "packName": "props-authored-farms-crops",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 7
+      },
+      "geometry": {
+        "x": 5,
+        "y": 6,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-3.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "a43577e3a849d3e0f591e39cd2054107eb48a167bf9572b992b5d397a6511cff"
+    },
+    {
+      "manifestKey": "mt:authored-farms-crops:YOUNG_CORN",
+      "prefabName": "YOUNG_CORN",
+      "namespace": "authored-farms-crops",
+      "displayName": "Young Corn",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-farms-crops/YOUNG_CORN.png",
       "class": "prop",
       "sourceAtlas": {
         "path": "themes/farms/assets/lpc-crops/prefabs-authored-farms-crops.png",
@@ -2488,53 +2383,18 @@
       "collisionGrid": null,
       "electedLicense": "CC-BY-SA-3.0",
       "licenseShareAlike": true,
-      "sourceDigest": "58ba6605582025ac16573209723f4ed59be7dcd3a6b2b4c1a993828853d6d433"
+      "sourceDigest": "2a6176007d27218ccadbee5e788f449cd053cdbbf7e49656cc8cca39b2cdc1c8"
     },
     {
-      "manifestKey": "mt:authored-farms-crops:YELLOW_SQUASH_CROP",
-      "prefabName": "YELLOW_SQUASH_CROP",
+      "manifestKey": "mt:authored-farms-crops:YOUNG_TOMATO",
+      "prefabName": "YOUNG_TOMATO",
       "namespace": "authored-farms-crops",
-      "displayName": "Yellow Squash Crop",
+      "displayName": "Young Tomato",
       "presentationCategory": "mt-settlement-decor",
       "tags": [
         "mt-settlement-decor"
       ],
-      "imagePath": "props/authored-farms-crops/YELLOW_SQUASH_CROP.png",
-      "class": "prop",
-      "sourceAtlas": {
-        "path": "themes/farms/assets/lpc-crops/prefabs-authored-farms-crops.png",
-        "packName": "props-authored-farms-crops",
-        "tileSize": 32,
-        "columns": 16,
-        "rows": 7
-      },
-      "geometry": {
-        "x": 10,
-        "y": 6,
-        "width": 1,
-        "height": 1,
-        "footprintRows": 0,
-        "overheadRows": 1,
-        "footprint": {
-          "x": 0,
-          "width": 1
-        }
-      },
-      "collisionGrid": null,
-      "electedLicense": "CC-BY-SA-3.0",
-      "licenseShareAlike": true,
-      "sourceDigest": "f89037ae0d1498c3fbbc6982a31ef1a030063bda31618afccfd91e1056513cac"
-    },
-    {
-      "manifestKey": "mt:authored-farms-crops:YOUNG_CORN",
-      "prefabName": "YOUNG_CORN",
-      "namespace": "authored-farms-crops",
-      "displayName": "Young Corn",
-      "presentationCategory": "mt-settlement-decor",
-      "tags": [
-        "mt-settlement-decor"
-      ],
-      "imagePath": "props/authored-farms-crops/YOUNG_CORN.png",
+      "imagePath": "props/authored-farms-crops/YOUNG_TOMATO.png",
       "class": "prop",
       "sourceAtlas": {
         "path": "themes/farms/assets/lpc-crops/prefabs-authored-farms-crops.png",
@@ -2558,18 +2418,53 @@
       "collisionGrid": null,
       "electedLicense": "CC-BY-SA-3.0",
       "licenseShareAlike": true,
-      "sourceDigest": "1e4cd76a0f11de81d929dfec22a738986e536c3b4bbe820b30600940ad441ec8"
+      "sourceDigest": "5653aa5d691b4ffe9a531168b2ee2e52df676ccc82da6720650fff607be36713"
     },
     {
-      "manifestKey": "mt:authored-farms-crops:YOUNG_TOMATO",
-      "prefabName": "YOUNG_TOMATO",
+      "manifestKey": "mt:authored-farms-crops:YOUNG_VINE",
+      "prefabName": "YOUNG_VINE",
       "namespace": "authored-farms-crops",
-      "displayName": "Young Tomato",
+      "displayName": "Young Vine",
       "presentationCategory": "mt-settlement-decor",
       "tags": [
         "mt-settlement-decor"
       ],
-      "imagePath": "props/authored-farms-crops/YOUNG_TOMATO.png",
+      "imagePath": "props/authored-farms-crops/YOUNG_VINE.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/farms/assets/lpc-crops/prefabs-authored-farms-crops.png",
+        "packName": "props-authored-farms-crops",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 7
+      },
+      "geometry": {
+        "x": 6,
+        "y": 6,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 0,
+        "overheadRows": 1,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": null,
+      "electedLicense": "CC-BY-SA-3.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "4c04b30edcf894034b6fe1817d733e093ba1e83557610224e8c16e3134820584"
+    },
+    {
+      "manifestKey": "mt:authored-farms-crops:YUCA_CROP",
+      "prefabName": "YUCA_CROP",
+      "namespace": "authored-farms-crops",
+      "displayName": "Yuca Crop",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-farms-crops/YUCA_CROP.png",
       "class": "prop",
       "sourceAtlas": {
         "path": "themes/farms/assets/lpc-crops/prefabs-authored-farms-crops.png",
@@ -2593,77 +2488,7 @@
       "collisionGrid": null,
       "electedLicense": "CC-BY-SA-3.0",
       "licenseShareAlike": true,
-      "sourceDigest": "c374eb64a9f223a790584fed4352b83e989b36ab94e2b2a76d87fc562ccc2417"
-    },
-    {
-      "manifestKey": "mt:authored-farms-crops:YOUNG_VINE",
-      "prefabName": "YOUNG_VINE",
-      "namespace": "authored-farms-crops",
-      "displayName": "Young Vine",
-      "presentationCategory": "mt-settlement-decor",
-      "tags": [
-        "mt-settlement-decor"
-      ],
-      "imagePath": "props/authored-farms-crops/YOUNG_VINE.png",
-      "class": "prop",
-      "sourceAtlas": {
-        "path": "themes/farms/assets/lpc-crops/prefabs-authored-farms-crops.png",
-        "packName": "props-authored-farms-crops",
-        "tileSize": 32,
-        "columns": 16,
-        "rows": 7
-      },
-      "geometry": {
-        "x": 11,
-        "y": 6,
-        "width": 1,
-        "height": 1,
-        "footprintRows": 0,
-        "overheadRows": 1,
-        "footprint": {
-          "x": 0,
-          "width": 1
-        }
-      },
-      "collisionGrid": null,
-      "electedLicense": "CC-BY-SA-3.0",
-      "licenseShareAlike": true,
-      "sourceDigest": "3ce398e034a8c08e6ead2ea5e53492e1f1bf87492f48f8d27ebbcaaf95fdf473"
-    },
-    {
-      "manifestKey": "mt:authored-farms-crops:YUCA_CROP",
-      "prefabName": "YUCA_CROP",
-      "namespace": "authored-farms-crops",
-      "displayName": "Yuca Crop",
-      "presentationCategory": "mt-settlement-decor",
-      "tags": [
-        "mt-settlement-decor"
-      ],
-      "imagePath": "props/authored-farms-crops/YUCA_CROP.png",
-      "class": "prop",
-      "sourceAtlas": {
-        "path": "themes/farms/assets/lpc-crops/prefabs-authored-farms-crops.png",
-        "packName": "props-authored-farms-crops",
-        "tileSize": 32,
-        "columns": 16,
-        "rows": 7
-      },
-      "geometry": {
-        "x": 8,
-        "y": 2,
-        "width": 1,
-        "height": 2,
-        "footprintRows": 0,
-        "overheadRows": 2,
-        "footprint": {
-          "x": 0,
-          "width": 1
-        }
-      },
-      "collisionGrid": null,
-      "electedLicense": "CC-BY-SA-3.0",
-      "licenseShareAlike": true,
-      "sourceDigest": "8e750f91fc7e2cf36b825a63ff2461f94b530817f889fa60df361f7c3e40d666"
+      "sourceDigest": "cc6f3cd62aeab0e57d21c434a066044d5de22c7a2fb06ce60194c8347ac9f4d4"
     },
     {
       "manifestKey": "mt:authored-farms-crops:ZUCCHINI_CROP",
@@ -2684,7 +2509,7 @@
         "rows": 7
       },
       "geometry": {
-        "x": 12,
+        "x": 7,
         "y": 6,
         "width": 1,
         "height": 1,
@@ -2698,319 +2523,7 @@
       "collisionGrid": null,
       "electedLicense": "CC-BY-SA-3.0",
       "licenseShareAlike": true,
-      "sourceDigest": "4df13c561d9e4c98c13e7f70e51936696f73b479eddacb9c0cc9990194731f9e"
-    },
-    {
-      "manifestKey": "mt:authored-farms-farm-animals:CHICKEN_BACK",
-      "prefabName": "CHICKEN_BACK",
-      "namespace": "authored-farms-farm-animals",
-      "displayName": "Chicken Back",
-      "presentationCategory": "mt-settlement-decor",
-      "tags": [
-        "mt-settlement-decor"
-      ],
-      "imagePath": "props/authored-farms-farm-animals/CHICKEN_BACK.png",
-      "class": "prop",
-      "sourceAtlas": {
-        "path": "themes/farms/assets/lpc-farm-animals/prefabs-authored-farms-farm-animals.png",
-        "packName": "props-authored-farms-farm-animals",
-        "tileSize": 32,
-        "columns": 16,
-        "rows": 10
-      },
-      "geometry": {
-        "x": 14,
-        "y": 7,
-        "width": 1,
-        "height": 1,
-        "footprintRows": 1,
-        "overheadRows": 0,
-        "footprint": {
-          "x": 0,
-          "width": 1
-        }
-      },
-      "collisionGrid": [
-        [
-          1
-        ]
-      ],
-      "electedLicense": "CC-BY-3.0",
-      "licenseShareAlike": false,
-      "sourceDigest": "0754ca9764db0bb0058153874f4da59031a8cd656031e77ca9832a01fa0c8576"
-    },
-    {
-      "manifestKey": "mt:authored-farms-farm-animals:CHICKEN_FRONT",
-      "prefabName": "CHICKEN_FRONT",
-      "namespace": "authored-farms-farm-animals",
-      "displayName": "Chicken Front",
-      "presentationCategory": "mt-settlement-decor",
-      "tags": [
-        "mt-settlement-decor"
-      ],
-      "imagePath": "props/authored-farms-farm-animals/CHICKEN_FRONT.png",
-      "class": "prop",
-      "sourceAtlas": {
-        "path": "themes/farms/assets/lpc-farm-animals/prefabs-authored-farms-farm-animals.png",
-        "packName": "props-authored-farms-farm-animals",
-        "tileSize": 32,
-        "columns": 16,
-        "rows": 10
-      },
-      "geometry": {
-        "x": 15,
-        "y": 7,
-        "width": 1,
-        "height": 1,
-        "footprintRows": 1,
-        "overheadRows": 0,
-        "footprint": {
-          "x": 0,
-          "width": 1
-        }
-      },
-      "collisionGrid": [
-        [
-          1
-        ]
-      ],
-      "electedLicense": "CC-BY-3.0",
-      "licenseShareAlike": false,
-      "sourceDigest": "74949e6e62896ef5e0c9eb2fabe8d8a21fddb15e7bdff3c6fc282ba06efad864"
-    },
-    {
-      "manifestKey": "mt:authored-farms-farm-animals:CHICKEN_LEFT",
-      "prefabName": "CHICKEN_LEFT",
-      "namespace": "authored-farms-farm-animals",
-      "displayName": "Chicken Left",
-      "presentationCategory": "mt-settlement-decor",
-      "tags": [
-        "mt-settlement-decor"
-      ],
-      "imagePath": "props/authored-farms-farm-animals/CHICKEN_LEFT.png",
-      "class": "prop",
-      "sourceAtlas": {
-        "path": "themes/farms/assets/lpc-farm-animals/prefabs-authored-farms-farm-animals.png",
-        "packName": "props-authored-farms-farm-animals",
-        "tileSize": 32,
-        "columns": 16,
-        "rows": 10
-      },
-      "geometry": {
-        "x": 0,
-        "y": 9,
-        "width": 1,
-        "height": 1,
-        "footprintRows": 1,
-        "overheadRows": 0,
-        "footprint": {
-          "x": 0,
-          "width": 1
-        }
-      },
-      "collisionGrid": [
-        [
-          1
-        ]
-      ],
-      "electedLicense": "CC-BY-3.0",
-      "licenseShareAlike": false,
-      "sourceDigest": "c7047cab0edbd2f687fe93f88bbadcc1138aaa6bbf42f161147255dd9700af25"
-    },
-    {
-      "manifestKey": "mt:authored-farms-farm-animals:CHICKEN_PECKING_LEFT_A",
-      "prefabName": "CHICKEN_PECKING_LEFT_A",
-      "namespace": "authored-farms-farm-animals",
-      "displayName": "Chicken Pecking Left A",
-      "presentationCategory": "mt-settlement-decor",
-      "tags": [
-        "mt-settlement-decor"
-      ],
-      "imagePath": "props/authored-farms-farm-animals/CHICKEN_PECKING_LEFT_A.png",
-      "class": "prop",
-      "sourceAtlas": {
-        "path": "themes/farms/assets/lpc-farm-animals/prefabs-authored-farms-farm-animals.png",
-        "packName": "props-authored-farms-farm-animals",
-        "tileSize": 32,
-        "columns": 16,
-        "rows": 10
-      },
-      "geometry": {
-        "x": 1,
-        "y": 9,
-        "width": 1,
-        "height": 1,
-        "footprintRows": 1,
-        "overheadRows": 0,
-        "footprint": {
-          "x": 0,
-          "width": 1
-        }
-      },
-      "collisionGrid": [
-        [
-          1
-        ]
-      ],
-      "electedLicense": "CC-BY-3.0",
-      "licenseShareAlike": false,
-      "sourceDigest": "0099111d9de80f0ecc740a22b1f994cb80164a0a571615abaeea75e0037325bc"
-    },
-    {
-      "manifestKey": "mt:authored-farms-farm-animals:CHICKEN_PECKING_LEFT_B",
-      "prefabName": "CHICKEN_PECKING_LEFT_B",
-      "namespace": "authored-farms-farm-animals",
-      "displayName": "Chicken Pecking Left B",
-      "presentationCategory": "mt-settlement-decor",
-      "tags": [
-        "mt-settlement-decor"
-      ],
-      "imagePath": "props/authored-farms-farm-animals/CHICKEN_PECKING_LEFT_B.png",
-      "class": "prop",
-      "sourceAtlas": {
-        "path": "themes/farms/assets/lpc-farm-animals/prefabs-authored-farms-farm-animals.png",
-        "packName": "props-authored-farms-farm-animals",
-        "tileSize": 32,
-        "columns": 16,
-        "rows": 10
-      },
-      "geometry": {
-        "x": 2,
-        "y": 9,
-        "width": 1,
-        "height": 1,
-        "footprintRows": 1,
-        "overheadRows": 0,
-        "footprint": {
-          "x": 0,
-          "width": 1
-        }
-      },
-      "collisionGrid": [
-        [
-          1
-        ]
-      ],
-      "electedLicense": "CC-BY-3.0",
-      "licenseShareAlike": false,
-      "sourceDigest": "74ada53d10f3c9945fb3560fe1e7b0b918e51dfa357063dd90450a46c19761bb"
-    },
-    {
-      "manifestKey": "mt:authored-farms-farm-animals:CHICKEN_PECKING_RIGHT_A",
-      "prefabName": "CHICKEN_PECKING_RIGHT_A",
-      "namespace": "authored-farms-farm-animals",
-      "displayName": "Chicken Pecking Right A",
-      "presentationCategory": "mt-settlement-decor",
-      "tags": [
-        "mt-settlement-decor"
-      ],
-      "imagePath": "props/authored-farms-farm-animals/CHICKEN_PECKING_RIGHT_A.png",
-      "class": "prop",
-      "sourceAtlas": {
-        "path": "themes/farms/assets/lpc-farm-animals/prefabs-authored-farms-farm-animals.png",
-        "packName": "props-authored-farms-farm-animals",
-        "tileSize": 32,
-        "columns": 16,
-        "rows": 10
-      },
-      "geometry": {
-        "x": 3,
-        "y": 9,
-        "width": 1,
-        "height": 1,
-        "footprintRows": 1,
-        "overheadRows": 0,
-        "footprint": {
-          "x": 0,
-          "width": 1
-        }
-      },
-      "collisionGrid": [
-        [
-          1
-        ]
-      ],
-      "electedLicense": "CC-BY-3.0",
-      "licenseShareAlike": false,
-      "sourceDigest": "37fa68f99a9fc01b8b6c645c8a78ef53b49e8e65e3950e509a93144927a7b9fe"
-    },
-    {
-      "manifestKey": "mt:authored-farms-farm-animals:CHICKEN_PECKING_RIGHT_B",
-      "prefabName": "CHICKEN_PECKING_RIGHT_B",
-      "namespace": "authored-farms-farm-animals",
-      "displayName": "Chicken Pecking Right B",
-      "presentationCategory": "mt-settlement-decor",
-      "tags": [
-        "mt-settlement-decor"
-      ],
-      "imagePath": "props/authored-farms-farm-animals/CHICKEN_PECKING_RIGHT_B.png",
-      "class": "prop",
-      "sourceAtlas": {
-        "path": "themes/farms/assets/lpc-farm-animals/prefabs-authored-farms-farm-animals.png",
-        "packName": "props-authored-farms-farm-animals",
-        "tileSize": 32,
-        "columns": 16,
-        "rows": 10
-      },
-      "geometry": {
-        "x": 4,
-        "y": 9,
-        "width": 1,
-        "height": 1,
-        "footprintRows": 1,
-        "overheadRows": 0,
-        "footprint": {
-          "x": 0,
-          "width": 1
-        }
-      },
-      "collisionGrid": [
-        [
-          1
-        ]
-      ],
-      "electedLicense": "CC-BY-3.0",
-      "licenseShareAlike": false,
-      "sourceDigest": "eebcdd46e69c7e1672376171482a1b1a5e270450a2ddb04f0975ae52fb8246d7"
-    },
-    {
-      "manifestKey": "mt:authored-farms-farm-animals:CHICKEN_RIGHT",
-      "prefabName": "CHICKEN_RIGHT",
-      "namespace": "authored-farms-farm-animals",
-      "displayName": "Chicken Right",
-      "presentationCategory": "mt-settlement-decor",
-      "tags": [
-        "mt-settlement-decor"
-      ],
-      "imagePath": "props/authored-farms-farm-animals/CHICKEN_RIGHT.png",
-      "class": "prop",
-      "sourceAtlas": {
-        "path": "themes/farms/assets/lpc-farm-animals/prefabs-authored-farms-farm-animals.png",
-        "packName": "props-authored-farms-farm-animals",
-        "tileSize": 32,
-        "columns": 16,
-        "rows": 10
-      },
-      "geometry": {
-        "x": 5,
-        "y": 9,
-        "width": 1,
-        "height": 1,
-        "footprintRows": 1,
-        "overheadRows": 0,
-        "footprint": {
-          "x": 0,
-          "width": 1
-        }
-      },
-      "collisionGrid": [
-        [
-          1
-        ]
-      ],
-      "electedLicense": "CC-BY-3.0",
-      "licenseShareAlike": false,
-      "sourceDigest": "531b436ba6045bb7ee978d07f30c2f88a7cfbb81718ae6e43b1ba2a8017ada1f"
+      "sourceDigest": "279eca2abbd9926b4bfc6d78f691692db6ce55741316aa79606c896613eafea6"
     },
     {
       "manifestKey": "mt:authored-farms-farm-animals:COW_BACK",
@@ -3028,7 +2541,7 @@
         "packName": "props-authored-farms-farm-animals",
         "tileSize": 32,
         "columns": 16,
-        "rows": 10
+        "rows": 9
       },
       "geometry": {
         "x": 0,
@@ -3055,7 +2568,7 @@
       ],
       "electedLicense": "CC-BY-3.0",
       "licenseShareAlike": false,
-      "sourceDigest": "d9c377ba02fbc9555f7da3a2ea7364e77907c12f2c17ae78aabf0c7522798f6a"
+      "sourceDigest": "95206e0531223f03c57cc5e5f208179b1466b078c9842848008ffd8af166f712"
     },
     {
       "manifestKey": "mt:authored-farms-farm-animals:COW_FRONT",
@@ -3073,7 +2586,7 @@
         "packName": "props-authored-farms-farm-animals",
         "tileSize": 32,
         "columns": 16,
-        "rows": 10
+        "rows": 9
       },
       "geometry": {
         "x": 12,
@@ -3097,7 +2610,7 @@
       ],
       "electedLicense": "CC-BY-3.0",
       "licenseShareAlike": false,
-      "sourceDigest": "8e64f8d044f087214cb17a57fc34fabf38ebc9fb08afa5c82041665ae8faa0d7"
+      "sourceDigest": "e91e43929d7c9c914773bf0ad9c819531074de080d030a37d38c8238da657041"
     },
     {
       "manifestKey": "mt:authored-farms-farm-animals:COW_GRAZING_LEFT_A",
@@ -3115,7 +2628,7 @@
         "packName": "props-authored-farms-farm-animals",
         "tileSize": 32,
         "columns": 16,
-        "rows": 10
+        "rows": 9
       },
       "geometry": {
         "x": 2,
@@ -3143,7 +2656,7 @@
       ],
       "electedLicense": "CC-BY-3.0",
       "licenseShareAlike": false,
-      "sourceDigest": "024fea50d74e15c08280898c3de0d3149466cdcdb8ef2d0e72706b783a802f67"
+      "sourceDigest": "0171678e40554a53a7e888f6a192f610e9c3e1bd60735fba67ce6f975268ec09"
     },
     {
       "manifestKey": "mt:authored-farms-farm-animals:COW_GRAZING_LEFT_B",
@@ -3161,7 +2674,7 @@
         "packName": "props-authored-farms-farm-animals",
         "tileSize": 32,
         "columns": 16,
-        "rows": 10
+        "rows": 9
       },
       "geometry": {
         "x": 5,
@@ -3189,7 +2702,7 @@
       ],
       "electedLicense": "CC-BY-3.0",
       "licenseShareAlike": false,
-      "sourceDigest": "3a28bd9fd95b3824f2b3aa71b9f3b27ee1abc7e440c5c67d845520bed3086048"
+      "sourceDigest": "801db8208214dc91104a08cc2da9dcbed330a1bccf9d587342376b8ef2528e5a"
     },
     {
       "manifestKey": "mt:authored-farms-farm-animals:COW_GRAZING_RIGHT_A",
@@ -3207,7 +2720,7 @@
         "packName": "props-authored-farms-farm-animals",
         "tileSize": 32,
         "columns": 16,
-        "rows": 10
+        "rows": 9
       },
       "geometry": {
         "x": 8,
@@ -3235,7 +2748,7 @@
       ],
       "electedLicense": "CC-BY-3.0",
       "licenseShareAlike": false,
-      "sourceDigest": "a7c19dfbdb0d25ccb6fbf067262e3578f8a2fa4f00d493d5251e1e36e8ca3758"
+      "sourceDigest": "88a6672f51a7ca35e7a39b5c876019b987248df029efb0dd1079911d5ddc6145"
     },
     {
       "manifestKey": "mt:authored-farms-farm-animals:COW_GRAZING_RIGHT_B",
@@ -3253,7 +2766,7 @@
         "packName": "props-authored-farms-farm-animals",
         "tileSize": 32,
         "columns": 16,
-        "rows": 10
+        "rows": 9
       },
       "geometry": {
         "x": 11,
@@ -3281,7 +2794,7 @@
       ],
       "electedLicense": "CC-BY-3.0",
       "licenseShareAlike": false,
-      "sourceDigest": "8d497e8dcb06e0f83e69db07baf8f183b5b5a4f9114bdfda5ee542bc4ba86737"
+      "sourceDigest": "f66d04de3e5deb3e7175a5f2effa1891291b5003f0961aaa04e45a2e84af9a17"
     },
     {
       "manifestKey": "mt:authored-farms-farm-animals:COW_LEFT",
@@ -3299,7 +2812,7 @@
         "packName": "props-authored-farms-farm-animals",
         "tileSize": 32,
         "columns": 16,
-        "rows": 10
+        "rows": 9
       },
       "geometry": {
         "x": 0,
@@ -3327,7 +2840,7 @@
       ],
       "electedLicense": "CC-BY-3.0",
       "licenseShareAlike": false,
-      "sourceDigest": "2423717f7833b5d04f647d56450c7d9063a15396991160265a998100b6484f99"
+      "sourceDigest": "85d72e83e3d1a8c965e7709a0c4f49b13b82201acf4eddd03c7b386be12fa9ac"
     },
     {
       "manifestKey": "mt:authored-farms-farm-animals:COW_RIGHT",
@@ -3345,7 +2858,7 @@
         "packName": "props-authored-farms-farm-animals",
         "tileSize": 32,
         "columns": 16,
-        "rows": 10
+        "rows": 9
       },
       "geometry": {
         "x": 3,
@@ -3373,7 +2886,7 @@
       ],
       "electedLicense": "CC-BY-3.0",
       "licenseShareAlike": false,
-      "sourceDigest": "8372968f91e9a2fde20394138f34c9b37c8bfc183a211d41ee7af1e05010cb39"
+      "sourceDigest": "4bbba14da317c527bfb8a989cd51ebe10acb3591678de52688a2bcf054bba643"
     },
     {
       "manifestKey": "mt:authored-farms-farm-animals:LLAMA_BACK",
@@ -3391,7 +2904,7 @@
         "packName": "props-authored-farms-farm-animals",
         "tileSize": 32,
         "columns": 16,
-        "rows": 10
+        "rows": 9
       },
       "geometry": {
         "x": 1,
@@ -3418,7 +2931,7 @@
       ],
       "electedLicense": "CC-BY-3.0",
       "licenseShareAlike": false,
-      "sourceDigest": "d959996b1383a4f227bb7f3744d20f74460fb22671902c76b9a5ac11b470119b"
+      "sourceDigest": "8f14728994b6a4fcbfede6ee2f4408f666d79b3058020e25f8a84dc74052106e"
     },
     {
       "manifestKey": "mt:authored-farms-farm-animals:LLAMA_FRONT",
@@ -3436,7 +2949,7 @@
         "packName": "props-authored-farms-farm-animals",
         "tileSize": 32,
         "columns": 16,
-        "rows": 10
+        "rows": 9
       },
       "geometry": {
         "x": 13,
@@ -3460,7 +2973,7 @@
       ],
       "electedLicense": "CC-BY-3.0",
       "licenseShareAlike": false,
-      "sourceDigest": "9c8247c7392284e67b4c28930049a966a350c2a036242a764f4f867dedc676f9"
+      "sourceDigest": "5547b35ccb0156f6f11863e93c981bf03c87b83d4afe097edd0aa166a59f22d6"
     },
     {
       "manifestKey": "mt:authored-farms-farm-animals:LLAMA_GRAZING_LEFT_A",
@@ -3478,7 +2991,7 @@
         "packName": "props-authored-farms-farm-animals",
         "tileSize": 32,
         "columns": 16,
-        "rows": 10
+        "rows": 9
       },
       "geometry": {
         "x": 14,
@@ -3504,7 +3017,7 @@
       ],
       "electedLicense": "CC-BY-3.0",
       "licenseShareAlike": false,
-      "sourceDigest": "e2cb4562c6b2ea65591f9fa83c0d5359dbd5bc38c3c0320a0955856066906395"
+      "sourceDigest": "dc584619f3268e98b06a1e01d5e78ec49be36bf150ba997da31fbf7da2ed9b87"
     },
     {
       "manifestKey": "mt:authored-farms-farm-animals:LLAMA_GRAZING_LEFT_B",
@@ -3522,7 +3035,7 @@
         "packName": "props-authored-farms-farm-animals",
         "tileSize": 32,
         "columns": 16,
-        "rows": 10
+        "rows": 9
       },
       "geometry": {
         "x": 6,
@@ -3548,7 +3061,7 @@
       ],
       "electedLicense": "CC-BY-3.0",
       "licenseShareAlike": false,
-      "sourceDigest": "2c04a45d24c3d4cba8da79f9997adbe1d5e4ba951e998f229acb306754242fc9"
+      "sourceDigest": "afd3b88abcc29a8bcc2e099421023fcb3bd57f2c3ebf3a3795940839b2f7a0b6"
     },
     {
       "manifestKey": "mt:authored-farms-farm-animals:LLAMA_GRAZING_RIGHT_A",
@@ -3566,7 +3079,7 @@
         "packName": "props-authored-farms-farm-animals",
         "tileSize": 32,
         "columns": 16,
-        "rows": 10
+        "rows": 9
       },
       "geometry": {
         "x": 8,
@@ -3592,7 +3105,7 @@
       ],
       "electedLicense": "CC-BY-3.0",
       "licenseShareAlike": false,
-      "sourceDigest": "da89c5a031e78a0406a17547940e1f26ab2bb2091ff37682499d4c3ece9f3f7d"
+      "sourceDigest": "ce08f2565b3d047be0bc7c179e5ec0b25afcb6002e85f604066ea52ce29cac83"
     },
     {
       "manifestKey": "mt:authored-farms-farm-animals:LLAMA_GRAZING_RIGHT_B",
@@ -3610,7 +3123,7 @@
         "packName": "props-authored-farms-farm-animals",
         "tileSize": 32,
         "columns": 16,
-        "rows": 10
+        "rows": 9
       },
       "geometry": {
         "x": 10,
@@ -3636,7 +3149,7 @@
       ],
       "electedLicense": "CC-BY-3.0",
       "licenseShareAlike": false,
-      "sourceDigest": "d4f1ee5c24e664137426770607a6a0c6d2f54404802ace23eac48a1035cd8d7c"
+      "sourceDigest": "3b1d8d3c8a65831d8ba42825a7cb3272daeff13f1f9f73e8476fc292c0a1cefd"
     },
     {
       "manifestKey": "mt:authored-farms-farm-animals:LLAMA_LEFT",
@@ -3654,7 +3167,7 @@
         "packName": "props-authored-farms-farm-animals",
         "tileSize": 32,
         "columns": 16,
-        "rows": 10
+        "rows": 9
       },
       "geometry": {
         "x": 12,
@@ -3680,7 +3193,7 @@
       ],
       "electedLicense": "CC-BY-3.0",
       "licenseShareAlike": false,
-      "sourceDigest": "16d247dee6f50ef0549cba3e66d1404452f9fa0bde0cb9f8db4a10938e7cb555"
+      "sourceDigest": "825bb5218b83d0850098c0eb4597b916dfd3f4c688bfb736a0828e9124c5c153"
     },
     {
       "manifestKey": "mt:authored-farms-farm-animals:LLAMA_RIGHT",
@@ -3698,7 +3211,7 @@
         "packName": "props-authored-farms-farm-animals",
         "tileSize": 32,
         "columns": 16,
-        "rows": 10
+        "rows": 9
       },
       "geometry": {
         "x": 14,
@@ -3724,7 +3237,7 @@
       ],
       "electedLicense": "CC-BY-3.0",
       "licenseShareAlike": false,
-      "sourceDigest": "1a48306c42804c25d59447e4f7aa824f3d538d30c5aaf6d4fde1f800580718b9"
+      "sourceDigest": "c6971d8e0fd5270e6f03220eac64e245ead9f50bb1441ad3de2faef7f8cae559"
     },
     {
       "manifestKey": "mt:authored-farms-farm-animals:PIG_BACK",
@@ -3742,7 +3255,7 @@
         "packName": "props-authored-farms-farm-animals",
         "tileSize": 32,
         "columns": 16,
-        "rows": 10
+        "rows": 9
       },
       "geometry": {
         "x": 14,
@@ -3766,7 +3279,7 @@
       ],
       "electedLicense": "CC-BY-3.0",
       "licenseShareAlike": false,
-      "sourceDigest": "d23b0b84e46dcdc01916c43e3fdb01c42380301b04ac6a46be3ed939c6e30470"
+      "sourceDigest": "5eaf9d6b248d280f7986088f22fcf1126485512ec6614230d3aa67312982c560"
     },
     {
       "manifestKey": "mt:authored-farms-farm-animals:PIG_FRONT",
@@ -3784,7 +3297,7 @@
         "packName": "props-authored-farms-farm-animals",
         "tileSize": 32,
         "columns": 16,
-        "rows": 10
+        "rows": 9
       },
       "geometry": {
         "x": 15,
@@ -3808,7 +3321,7 @@
       ],
       "electedLicense": "CC-BY-3.0",
       "licenseShareAlike": false,
-      "sourceDigest": "8c5151cad463791dbf90a6d5978c0cff0f347282691b92705f476243874a32cb"
+      "sourceDigest": "d7126e3726fa7e2055d7eca62796b82a0bc5a7d34a401848422729e463fc64cf"
     },
     {
       "manifestKey": "mt:authored-farms-farm-animals:PIG_GRAZING_LEFT_A",
@@ -3826,7 +3339,7 @@
         "packName": "props-authored-farms-farm-animals",
         "tileSize": 32,
         "columns": 16,
-        "rows": 10
+        "rows": 9
       },
       "geometry": {
         "x": 2,
@@ -3848,7 +3361,7 @@
       ],
       "electedLicense": "CC-BY-3.0",
       "licenseShareAlike": false,
-      "sourceDigest": "a3e772e2be6e785b2d989c77acf0d659f075e233ac01b18d9191ff5c6a9fb843"
+      "sourceDigest": "273d5fd84d7117a37282cc24ac6269d3923bbc0a7807e3921014e335ae12ae4f"
     },
     {
       "manifestKey": "mt:authored-farms-farm-animals:PIG_GRAZING_LEFT_B",
@@ -3866,7 +3379,7 @@
         "packName": "props-authored-farms-farm-animals",
         "tileSize": 32,
         "columns": 16,
-        "rows": 10
+        "rows": 9
       },
       "geometry": {
         "x": 4,
@@ -3888,7 +3401,7 @@
       ],
       "electedLicense": "CC-BY-3.0",
       "licenseShareAlike": false,
-      "sourceDigest": "ea8e404183234de838348a24ad68bb0002077fe9f9d7cfdf8d795ddb5511ed82"
+      "sourceDigest": "a5e7534154596c55349f8f0fb0cfba837a1514271a9199563658d36a86d20ac2"
     },
     {
       "manifestKey": "mt:authored-farms-farm-animals:PIG_GRAZING_RIGHT_A",
@@ -3906,7 +3419,7 @@
         "packName": "props-authored-farms-farm-animals",
         "tileSize": 32,
         "columns": 16,
-        "rows": 10
+        "rows": 9
       },
       "geometry": {
         "x": 6,
@@ -3928,7 +3441,7 @@
       ],
       "electedLicense": "CC-BY-3.0",
       "licenseShareAlike": false,
-      "sourceDigest": "a4c6ef2227c91c312022a2924b1470be0ba0eafcfe27e0f3403f2421bdfc7a4d"
+      "sourceDigest": "5e482f3c6db13c0871e19c0c529e02ae4a05c7a0e875e6f7980d848aba5068eb"
     },
     {
       "manifestKey": "mt:authored-farms-farm-animals:PIG_GRAZING_RIGHT_B",
@@ -3946,7 +3459,7 @@
         "packName": "props-authored-farms-farm-animals",
         "tileSize": 32,
         "columns": 16,
-        "rows": 10
+        "rows": 9
       },
       "geometry": {
         "x": 8,
@@ -3968,7 +3481,7 @@
       ],
       "electedLicense": "CC-BY-3.0",
       "licenseShareAlike": false,
-      "sourceDigest": "dc2f200e378c51591abc02189c01ef15a0da8522001f8f02b0e02cad78489a86"
+      "sourceDigest": "560dc4989ee9e85734fe2ba652f2c49fb1ac92456fea084d3e70909f0e3f1af5"
     },
     {
       "manifestKey": "mt:authored-farms-farm-animals:PIG_LEFT",
@@ -3986,7 +3499,7 @@
         "packName": "props-authored-farms-farm-animals",
         "tileSize": 32,
         "columns": 16,
-        "rows": 10
+        "rows": 9
       },
       "geometry": {
         "x": 10,
@@ -4008,7 +3521,7 @@
       ],
       "electedLicense": "CC-BY-3.0",
       "licenseShareAlike": false,
-      "sourceDigest": "25c0ab65e6aba97923017580ee3f9484158a81497da416ad7ab07362883cca05"
+      "sourceDigest": "03c17f6c0361060563974b2f46942c7ef9c00e00a162eba797d52d650d2db730"
     },
     {
       "manifestKey": "mt:authored-farms-farm-animals:PIG_RIGHT",
@@ -4026,7 +3539,7 @@
         "packName": "props-authored-farms-farm-animals",
         "tileSize": 32,
         "columns": 16,
-        "rows": 10
+        "rows": 9
       },
       "geometry": {
         "x": 12,
@@ -4048,7 +3561,7 @@
       ],
       "electedLicense": "CC-BY-3.0",
       "licenseShareAlike": false,
-      "sourceDigest": "b786a93d76b06e6e1c18e250e04ab4db27b55ef5b1ecebe47c9e2d9ea2d92b44"
+      "sourceDigest": "38cbb4598dc09e5dfb692b7b45d6f28cc5d4e2ac16e7e28757c276feec52dbb6"
     },
     {
       "manifestKey": "mt:authored-farms-farm-animals:SHEEP_BACK",
@@ -4066,7 +3579,7 @@
         "packName": "props-authored-farms-farm-animals",
         "tileSize": 32,
         "columns": 16,
-        "rows": 10
+        "rows": 9
       },
       "geometry": {
         "x": 0,
@@ -4090,7 +3603,7 @@
       ],
       "electedLicense": "CC-BY-3.0",
       "licenseShareAlike": false,
-      "sourceDigest": "8ebb10b62dcfcc0884fc59d9ee60ce4029dcb0f9b958a1139d836cbc29247e1d"
+      "sourceDigest": "f18735cb9760167fbba752c7d63f71b81a88bf7cd46a68e119868a64af4c34ff"
     },
     {
       "manifestKey": "mt:authored-farms-farm-animals:SHEEP_FRONT",
@@ -4108,7 +3621,7 @@
         "packName": "props-authored-farms-farm-animals",
         "tileSize": 32,
         "columns": 16,
-        "rows": 10
+        "rows": 9
       },
       "geometry": {
         "x": 1,
@@ -4132,7 +3645,7 @@
       ],
       "electedLicense": "CC-BY-3.0",
       "licenseShareAlike": false,
-      "sourceDigest": "9ddaa4751aba4c193e612295b98c7d5f4fd92afe21937952c7871b805516fd2d"
+      "sourceDigest": "e7b0a1decf4074046463ed4dfc2f48d974b711fa4530ae7dc9a5f96f4f82d340"
     },
     {
       "manifestKey": "mt:authored-farms-farm-animals:SHEEP_GRAZING_LEFT_A",
@@ -4150,7 +3663,7 @@
         "packName": "props-authored-farms-farm-animals",
         "tileSize": 32,
         "columns": 16,
-        "rows": 10
+        "rows": 9
       },
       "geometry": {
         "x": 0,
@@ -4176,7 +3689,7 @@
       ],
       "electedLicense": "CC-BY-3.0",
       "licenseShareAlike": false,
-      "sourceDigest": "cd56b2eee094e6957d693bab7ae1aa3ed7a41611d066aa84ee548841c326f7ef"
+      "sourceDigest": "9461ba9838c19c6d56e1043e5f1a453d63304a51db9e5e6939f3062bc82e72ea"
     },
     {
       "manifestKey": "mt:authored-farms-farm-animals:SHEEP_GRAZING_LEFT_B",
@@ -4194,7 +3707,7 @@
         "packName": "props-authored-farms-farm-animals",
         "tileSize": 32,
         "columns": 16,
-        "rows": 10
+        "rows": 9
       },
       "geometry": {
         "x": 2,
@@ -4220,7 +3733,7 @@
       ],
       "electedLicense": "CC-BY-3.0",
       "licenseShareAlike": false,
-      "sourceDigest": "c590e22f5f8400892be65e582ee76fe44f4dec7922e5864dc449355bac29f690"
+      "sourceDigest": "6763c76c5e6b48763a7e3b9157d6e122a2c395be358c976cc8b3d359d4a56e5b"
     },
     {
       "manifestKey": "mt:authored-farms-farm-animals:SHEEP_GRAZING_RIGHT_A",
@@ -4238,7 +3751,7 @@
         "packName": "props-authored-farms-farm-animals",
         "tileSize": 32,
         "columns": 16,
-        "rows": 10
+        "rows": 9
       },
       "geometry": {
         "x": 4,
@@ -4264,7 +3777,7 @@
       ],
       "electedLicense": "CC-BY-3.0",
       "licenseShareAlike": false,
-      "sourceDigest": "e84395ae678348034376239abb28cfbb0de7927d585ccb93e0c280ed05ea78b8"
+      "sourceDigest": "da22beb8741a4bdcf055dc3af526d6314f5d62ad7ebb6ba39d8cdf98cacfb0d3"
     },
     {
       "manifestKey": "mt:authored-farms-farm-animals:SHEEP_GRAZING_RIGHT_B",
@@ -4282,7 +3795,7 @@
         "packName": "props-authored-farms-farm-animals",
         "tileSize": 32,
         "columns": 16,
-        "rows": 10
+        "rows": 9
       },
       "geometry": {
         "x": 6,
@@ -4308,7 +3821,7 @@
       ],
       "electedLicense": "CC-BY-3.0",
       "licenseShareAlike": false,
-      "sourceDigest": "547e002bab2244aab23610123acce1fb0b3119235954f56c9e4b4beae84ef66e"
+      "sourceDigest": "1914d1d71b4162c2b4a0dd12da087d355dce274ad0968e8b263f750f51877565"
     },
     {
       "manifestKey": "mt:authored-farms-farm-animals:SHEEP_LEFT",
@@ -4326,7 +3839,7 @@
         "packName": "props-authored-farms-farm-animals",
         "tileSize": 32,
         "columns": 16,
-        "rows": 10
+        "rows": 9
       },
       "geometry": {
         "x": 8,
@@ -4352,7 +3865,7 @@
       ],
       "electedLicense": "CC-BY-3.0",
       "licenseShareAlike": false,
-      "sourceDigest": "a384cd5ea8fdeece1e71275ef6d50ef22ed411b553b1b14b95ce39eb34430a54"
+      "sourceDigest": "ce3c334be96c5306ba4694bd10e8de36266e229e1f472637d49e2a9db4dda76d"
     },
     {
       "manifestKey": "mt:authored-farms-farm-animals:SHEEP_RIGHT",
@@ -4370,7 +3883,7 @@
         "packName": "props-authored-farms-farm-animals",
         "tileSize": 32,
         "columns": 16,
-        "rows": 10
+        "rows": 9
       },
       "geometry": {
         "x": 10,
@@ -4396,7 +3909,7 @@
       ],
       "electedLicense": "CC-BY-3.0",
       "licenseShareAlike": false,
-      "sourceDigest": "2d0bfe9f15c4cd037c9f58ccaf86171ce084625753cf624052ff5f2d48694e7d"
+      "sourceDigest": "8ce6bd3ddfaefcfb72e3eaf672d63dc41a186b2c8ba2301249c49e481fdb7082"
     },
     {
       "manifestKey": "mt:authored-farms-farm:BEEHIVE_SHELVES",
@@ -5557,6 +5070,45 @@
         "rows": 49
       },
       "geometry": {
+        "x": 15,
+        "y": 45,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 1,
+        "overheadRows": 0,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          1
+        ]
+      ],
+      "electedLicense": "CC-BY-4.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "c51b1d3aeebf20525f5de8b09999733a03f8a8b815a2a111d3b97d42d69dd293"
+    },
+    {
+      "manifestKey": "mt:authored-farms-farm:RAIL_FENCE_CORNER_NW",
+      "prefabName": "RAIL_FENCE_CORNER_NW",
+      "namespace": "authored-farms-farm",
+      "displayName": "Rail Fence Corner Nw",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-farms-farm/RAIL_FENCE_CORNER_NW.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/farms/assets/lpc-farm/prefabs-authored-farms-farm.png",
+        "packName": "props-authored-farms-farm",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 49
+      },
+      "geometry": {
         "x": 7,
         "y": 47,
         "width": 1,
@@ -5575,18 +5127,18 @@
       ],
       "electedLicense": "CC-BY-4.0",
       "licenseShareAlike": false,
-      "sourceDigest": "733e7edbf7d4c9682b875c1c16ba9facd197ff475563984401c31ece447c2d29"
+      "sourceDigest": "ee80dcf8d3f9bb0b03a64859b0fcb260c23f69bd67d6c7618c84e2b72b4a3b47"
     },
     {
-      "manifestKey": "mt:authored-farms-farm:RAIL_FENCE_CORNER_NW",
-      "prefabName": "RAIL_FENCE_CORNER_NW",
+      "manifestKey": "mt:authored-farms-farm:RAIL_FENCE_CORNER_SE",
+      "prefabName": "RAIL_FENCE_CORNER_SE",
       "namespace": "authored-farms-farm",
-      "displayName": "Rail Fence Corner Nw",
+      "displayName": "Rail Fence Corner Se",
       "presentationCategory": "mt-settlement-decor",
       "tags": [
         "mt-settlement-decor"
       ],
-      "imagePath": "props/authored-farms-farm/RAIL_FENCE_CORNER_NW.png",
+      "imagePath": "props/authored-farms-farm/RAIL_FENCE_CORNER_SE.png",
       "class": "prop",
       "sourceAtlas": {
         "path": "themes/farms/assets/lpc-farm/prefabs-authored-farms-farm.png",
@@ -5614,18 +5166,18 @@
       ],
       "electedLicense": "CC-BY-4.0",
       "licenseShareAlike": false,
-      "sourceDigest": "59e474cdc230805f7a518c7600ba44c8dd8bdd2007592c66831a380963b2f09c"
+      "sourceDigest": "e1af8da557d52dd399a424eac7ea1586bccf0cd66b3abd8200edb2600abd4f47"
     },
     {
-      "manifestKey": "mt:authored-farms-farm:RAIL_FENCE_CORNER_SE",
-      "prefabName": "RAIL_FENCE_CORNER_SE",
+      "manifestKey": "mt:authored-farms-farm:RAIL_FENCE_CORNER_SW",
+      "prefabName": "RAIL_FENCE_CORNER_SW",
       "namespace": "authored-farms-farm",
-      "displayName": "Rail Fence Corner Se",
+      "displayName": "Rail Fence Corner Sw",
       "presentationCategory": "mt-settlement-decor",
       "tags": [
         "mt-settlement-decor"
       ],
-      "imagePath": "props/authored-farms-farm/RAIL_FENCE_CORNER_SE.png",
+      "imagePath": "props/authored-farms-farm/RAIL_FENCE_CORNER_SW.png",
       "class": "prop",
       "sourceAtlas": {
         "path": "themes/farms/assets/lpc-farm/prefabs-authored-farms-farm.png",
@@ -5653,18 +5205,59 @@
       ],
       "electedLicense": "CC-BY-4.0",
       "licenseShareAlike": false,
-      "sourceDigest": "6bd18962e9105909d0907f80f9e487b883b86ba7b2f07c4ed65ab523cf0a6a81"
+      "sourceDigest": "e21ce568a11f4559fa27c665dc85cc0569761f7c6db3aa90c77911bd261d5d32"
     },
     {
-      "manifestKey": "mt:authored-farms-farm:RAIL_FENCE_CORNER_SW",
-      "prefabName": "RAIL_FENCE_CORNER_SW",
+      "manifestKey": "mt:authored-farms-farm:RAIL_FENCE_LONG",
+      "prefabName": "RAIL_FENCE_LONG",
       "namespace": "authored-farms-farm",
-      "displayName": "Rail Fence Corner Sw",
+      "displayName": "Rail Fence Long",
       "presentationCategory": "mt-settlement-decor",
       "tags": [
         "mt-settlement-decor"
       ],
-      "imagePath": "props/authored-farms-farm/RAIL_FENCE_CORNER_SW.png",
+      "imagePath": "props/authored-farms-farm/RAIL_FENCE_LONG.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/farms/assets/lpc-farm/prefabs-authored-farms-farm.png",
+        "packName": "props-authored-farms-farm",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 49
+      },
+      "geometry": {
+        "x": 9,
+        "y": 45,
+        "width": 3,
+        "height": 1,
+        "footprintRows": 1,
+        "overheadRows": 0,
+        "footprint": {
+          "x": 0,
+          "width": 3
+        }
+      },
+      "collisionGrid": [
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "electedLicense": "CC-BY-4.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "7ed40e1f124bef3dade21993d0eee746ac7e2e2ce64522f6a4eaafc8bc89db64"
+    },
+    {
+      "manifestKey": "mt:authored-farms-farm:RAIL_FENCE_MIDDLE",
+      "prefabName": "RAIL_FENCE_MIDDLE",
+      "namespace": "authored-farms-farm",
+      "displayName": "Rail Fence Middle",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-farms-farm/RAIL_FENCE_MIDDLE.png",
       "class": "prop",
       "sourceAtlas": {
         "path": "themes/farms/assets/lpc-farm/prefabs-authored-farms-farm.png",
@@ -5692,59 +5285,18 @@
       ],
       "electedLicense": "CC-BY-4.0",
       "licenseShareAlike": false,
-      "sourceDigest": "0fdb43c9560412568f0c445bec24353733c29879126d93775de3afe940f8016d"
+      "sourceDigest": "ee288ce5f9ad0f0d1e3476df27df2fcfa2d9d37019b21f34ff121f3438774dee"
     },
     {
-      "manifestKey": "mt:authored-farms-farm:RAIL_FENCE_LONG",
-      "prefabName": "RAIL_FENCE_LONG",
+      "manifestKey": "mt:authored-farms-farm:RAIL_FENCE_POST",
+      "prefabName": "RAIL_FENCE_POST",
       "namespace": "authored-farms-farm",
-      "displayName": "Rail Fence Long",
+      "displayName": "Rail Fence Post",
       "presentationCategory": "mt-settlement-decor",
       "tags": [
         "mt-settlement-decor"
       ],
-      "imagePath": "props/authored-farms-farm/RAIL_FENCE_LONG.png",
-      "class": "prop",
-      "sourceAtlas": {
-        "path": "themes/farms/assets/lpc-farm/prefabs-authored-farms-farm.png",
-        "packName": "props-authored-farms-farm",
-        "tileSize": 32,
-        "columns": 16,
-        "rows": 49
-      },
-      "geometry": {
-        "x": 10,
-        "y": 45,
-        "width": 3,
-        "height": 1,
-        "footprintRows": 1,
-        "overheadRows": 0,
-        "footprint": {
-          "x": 0,
-          "width": 3
-        }
-      },
-      "collisionGrid": [
-        [
-          1,
-          1,
-          1
-        ]
-      ],
-      "electedLicense": "CC-BY-4.0",
-      "licenseShareAlike": false,
-      "sourceDigest": "5ab03c0df3bfd4081ab519737c552e9259f1ed1eedcf2fe6559029f3515e82c6"
-    },
-    {
-      "manifestKey": "mt:authored-farms-farm:RAIL_FENCE_MIDDLE",
-      "prefabName": "RAIL_FENCE_MIDDLE",
-      "namespace": "authored-farms-farm",
-      "displayName": "Rail Fence Middle",
-      "presentationCategory": "mt-settlement-decor",
-      "tags": [
-        "mt-settlement-decor"
-      ],
-      "imagePath": "props/authored-farms-farm/RAIL_FENCE_MIDDLE.png",
+      "imagePath": "props/authored-farms-farm/RAIL_FENCE_POST.png",
       "class": "prop",
       "sourceAtlas": {
         "path": "themes/farms/assets/lpc-farm/prefabs-authored-farms-farm.png",
@@ -5772,18 +5324,18 @@
       ],
       "electedLicense": "CC-BY-4.0",
       "licenseShareAlike": false,
-      "sourceDigest": "f57d5f0be3f8e73b164ab0814d50df24f82a11ba0458fd35783dcf0aacab34b9"
+      "sourceDigest": "d25a89099ffe8028f5fad28d5308dd90fa8268ba08870f0ff6e51547a2aac54b"
     },
     {
-      "manifestKey": "mt:authored-farms-farm:RAIL_FENCE_POST",
-      "prefabName": "RAIL_FENCE_POST",
+      "manifestKey": "mt:authored-farms-farm:RAIL_FENCE_SIDE",
+      "prefabName": "RAIL_FENCE_SIDE",
       "namespace": "authored-farms-farm",
-      "displayName": "Rail Fence Post",
+      "displayName": "Rail Fence Side",
       "presentationCategory": "mt-settlement-decor",
       "tags": [
         "mt-settlement-decor"
       ],
-      "imagePath": "props/authored-farms-farm/RAIL_FENCE_POST.png",
+      "imagePath": "props/authored-farms-farm/RAIL_FENCE_SIDE.png",
       "class": "prop",
       "sourceAtlas": {
         "path": "themes/farms/assets/lpc-farm/prefabs-authored-farms-farm.png",
@@ -5811,46 +5363,7 @@
       ],
       "electedLicense": "CC-BY-4.0",
       "licenseShareAlike": false,
-      "sourceDigest": "bb16441f1cf5921c6cd31f09c25379c8607decbf89e540b933d61f5cbde87d60"
-    },
-    {
-      "manifestKey": "mt:authored-farms-farm:RAIL_FENCE_SIDE",
-      "prefabName": "RAIL_FENCE_SIDE",
-      "namespace": "authored-farms-farm",
-      "displayName": "Rail Fence Side",
-      "presentationCategory": "mt-settlement-decor",
-      "tags": [
-        "mt-settlement-decor"
-      ],
-      "imagePath": "props/authored-farms-farm/RAIL_FENCE_SIDE.png",
-      "class": "prop",
-      "sourceAtlas": {
-        "path": "themes/farms/assets/lpc-farm/prefabs-authored-farms-farm.png",
-        "packName": "props-authored-farms-farm",
-        "tileSize": 32,
-        "columns": 16,
-        "rows": 49
-      },
-      "geometry": {
-        "x": 13,
-        "y": 47,
-        "width": 1,
-        "height": 1,
-        "footprintRows": 1,
-        "overheadRows": 0,
-        "footprint": {
-          "x": 0,
-          "width": 1
-        }
-      },
-      "collisionGrid": [
-        [
-          1
-        ]
-      ],
-      "electedLicense": "CC-BY-4.0",
-      "licenseShareAlike": false,
-      "sourceDigest": "75840db4235300a7e5038ff8a478deec401f056b7c0d2c93c1b7647e22989aeb"
+      "sourceDigest": "cfa60413f22d37cd7c2c5cc2efa8e092e1c1c3a0ad37fe22b1ee04013aecf2a5"
     },
     {
       "manifestKey": "mt:authored-farms-farm:RED_BARN_SLATE_ROOF",
@@ -6175,48 +5688,6 @@
       "sourceDigest": "f6de9b77635262ce98b571c4e1bbd71f6096a28a342bf760156176d9b3ae248f"
     },
     {
-      "manifestKey": "mt:authored-farms-farm:SKEP_BEEHIVE",
-      "prefabName": "SKEP_BEEHIVE",
-      "namespace": "authored-farms-farm",
-      "displayName": "Skep Beehive",
-      "presentationCategory": "mt-settlement-decor",
-      "tags": [
-        "mt-settlement-decor"
-      ],
-      "imagePath": "props/authored-farms-farm/SKEP_BEEHIVE.png",
-      "class": "prop",
-      "sourceAtlas": {
-        "path": "themes/farms/assets/lpc-farm/prefabs-authored-farms-farm.png",
-        "packName": "props-authored-farms-farm",
-        "tileSize": 32,
-        "columns": 16,
-        "rows": 49
-      },
-      "geometry": {
-        "x": 8,
-        "y": 45,
-        "width": 1,
-        "height": 2,
-        "footprintRows": 1,
-        "overheadRows": 1,
-        "footprint": {
-          "x": 0,
-          "width": 1
-        }
-      },
-      "collisionGrid": [
-        [
-          0
-        ],
-        [
-          1
-        ]
-      ],
-      "electedLicense": "CC-BY-4.0",
-      "licenseShareAlike": false,
-      "sourceDigest": "2f2b233235038afa3f1e0e80aa5cc020421b62da29a86bb1e3ad02a43af95deb"
-    },
-    {
       "manifestKey": "mt:authored-farms-farm:SMALL_SKEP_BEEHIVE",
       "prefabName": "SMALL_SKEP_BEEHIVE",
       "namespace": "authored-farms-farm",
@@ -6235,7 +5706,7 @@
         "rows": 49
       },
       "geometry": {
-        "x": 14,
+        "x": 13,
         "y": 47,
         "width": 1,
         "height": 1,
@@ -6253,7 +5724,7 @@
       ],
       "electedLicense": "CC-BY-4.0",
       "licenseShareAlike": false,
-      "sourceDigest": "4c70123d55f6539902ced1828e1572fdacd10c5aee0c8996d38c311b5214b50d"
+      "sourceDigest": "4a811517c083e3cce908f37270ce063ae057846f7c96c3a6b2479f8467d2e58d"
     },
     {
       "manifestKey": "mt:authored-farms-farm:STONE_SILO_SLATE_ROOF",
@@ -6431,7 +5902,7 @@
         "rows": 49
       },
       "geometry": {
-        "x": 15,
+        "x": 14,
         "y": 47,
         "width": 1,
         "height": 1,
@@ -6449,7 +5920,7 @@
       ],
       "electedLicense": "CC-BY-4.0",
       "licenseShareAlike": false,
-      "sourceDigest": "a887fcfa7195852586200d308db824168373907351c1038b436c2dc9ef04ecd1"
+      "sourceDigest": "ad0a7724115a412a3ac761aed3470af6001ab1ba99181bdc7fdfb0203103c4e0"
     },
     {
       "manifestKey": "mt:authored-farms-farm:TALL_HAYSTACK",
@@ -6518,7 +5989,7 @@
         "rows": 49
       },
       "geometry": {
-        "x": 9,
+        "x": 8,
         "y": 45,
         "width": 1,
         "height": 2,
@@ -6539,7 +6010,7 @@
       ],
       "electedLicense": "CC-BY-4.0",
       "licenseShareAlike": false,
-      "sourceDigest": "57db9165a76a2fd27432e448e63cd57ba5494a3da6398f9a890ebc88c69fa029"
+      "sourceDigest": "be0a846b28e3d406bd2ffe82346a6bcb8f13883deb9830398797550de0b9f64a"
     },
     {
       "manifestKey": "mt:authored-farms-farm:TWO_STALL_STABLE_SLATE_ROOF",
@@ -6884,6 +6355,45 @@
         "rows": 49
       },
       "geometry": {
+        "x": 15,
+        "y": 47,
+        "width": 1,
+        "height": 1,
+        "footprintRows": 1,
+        "overheadRows": 0,
+        "footprint": {
+          "x": 0,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          1
+        ]
+      ],
+      "electedLicense": "CC-BY-4.0",
+      "licenseShareAlike": false,
+      "sourceDigest": "e1ca34b4d08bb8108914a34efe49450161705882edf6645c3c84f3db48011975"
+    },
+    {
+      "manifestKey": "mt:authored-farms-farm:WATTLE_FENCE_CORNER_NW",
+      "prefabName": "WATTLE_FENCE_CORNER_NW",
+      "namespace": "authored-farms-farm",
+      "displayName": "Wattle Fence Corner Nw",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-farms-farm/WATTLE_FENCE_CORNER_NW.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/farms/assets/lpc-farm/prefabs-authored-farms-farm.png",
+        "packName": "props-authored-farms-farm",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 49
+      },
+      "geometry": {
         "x": 0,
         "y": 48,
         "width": 1,
@@ -6902,18 +6412,18 @@
       ],
       "electedLicense": "CC-BY-4.0",
       "licenseShareAlike": false,
-      "sourceDigest": "8ccb92a87827a43903f6b08dbfd4ba7d9f36fae54a295e8518556e2fa8d33ff5"
+      "sourceDigest": "36d1eccc46cf2950e97a372c65a3937b1d35c12d8797e56eb69fe0884d815d4e"
     },
     {
-      "manifestKey": "mt:authored-farms-farm:WATTLE_FENCE_CORNER_NW",
-      "prefabName": "WATTLE_FENCE_CORNER_NW",
+      "manifestKey": "mt:authored-farms-farm:WATTLE_FENCE_CORNER_SE",
+      "prefabName": "WATTLE_FENCE_CORNER_SE",
       "namespace": "authored-farms-farm",
-      "displayName": "Wattle Fence Corner Nw",
+      "displayName": "Wattle Fence Corner Se",
       "presentationCategory": "mt-settlement-decor",
       "tags": [
         "mt-settlement-decor"
       ],
-      "imagePath": "props/authored-farms-farm/WATTLE_FENCE_CORNER_NW.png",
+      "imagePath": "props/authored-farms-farm/WATTLE_FENCE_CORNER_SE.png",
       "class": "prop",
       "sourceAtlas": {
         "path": "themes/farms/assets/lpc-farm/prefabs-authored-farms-farm.png",
@@ -6941,18 +6451,18 @@
       ],
       "electedLicense": "CC-BY-4.0",
       "licenseShareAlike": false,
-      "sourceDigest": "29320153a8b5ba8d22f3c63996024a30f268d6e51d009821307447a73aaf88d3"
+      "sourceDigest": "727d168dc75d5eadc3f918875f662a494bf82f0da4027be2c3d7122f30f0ad6d"
     },
     {
-      "manifestKey": "mt:authored-farms-farm:WATTLE_FENCE_CORNER_SE",
-      "prefabName": "WATTLE_FENCE_CORNER_SE",
+      "manifestKey": "mt:authored-farms-farm:WATTLE_FENCE_CORNER_SW",
+      "prefabName": "WATTLE_FENCE_CORNER_SW",
       "namespace": "authored-farms-farm",
-      "displayName": "Wattle Fence Corner Se",
+      "displayName": "Wattle Fence Corner Sw",
       "presentationCategory": "mt-settlement-decor",
       "tags": [
         "mt-settlement-decor"
       ],
-      "imagePath": "props/authored-farms-farm/WATTLE_FENCE_CORNER_SE.png",
+      "imagePath": "props/authored-farms-farm/WATTLE_FENCE_CORNER_SW.png",
       "class": "prop",
       "sourceAtlas": {
         "path": "themes/farms/assets/lpc-farm/prefabs-authored-farms-farm.png",
@@ -6980,46 +6490,7 @@
       ],
       "electedLicense": "CC-BY-4.0",
       "licenseShareAlike": false,
-      "sourceDigest": "435e705edcc16f1c2224d82c58cfd2214e27e7cc8e4deca928f00ac124937649"
-    },
-    {
-      "manifestKey": "mt:authored-farms-farm:WATTLE_FENCE_CORNER_SW",
-      "prefabName": "WATTLE_FENCE_CORNER_SW",
-      "namespace": "authored-farms-farm",
-      "displayName": "Wattle Fence Corner Sw",
-      "presentationCategory": "mt-settlement-decor",
-      "tags": [
-        "mt-settlement-decor"
-      ],
-      "imagePath": "props/authored-farms-farm/WATTLE_FENCE_CORNER_SW.png",
-      "class": "prop",
-      "sourceAtlas": {
-        "path": "themes/farms/assets/lpc-farm/prefabs-authored-farms-farm.png",
-        "packName": "props-authored-farms-farm",
-        "tileSize": 32,
-        "columns": 16,
-        "rows": 49
-      },
-      "geometry": {
-        "x": 3,
-        "y": 48,
-        "width": 1,
-        "height": 1,
-        "footprintRows": 1,
-        "overheadRows": 0,
-        "footprint": {
-          "x": 0,
-          "width": 1
-        }
-      },
-      "collisionGrid": [
-        [
-          1
-        ]
-      ],
-      "electedLicense": "CC-BY-4.0",
-      "licenseShareAlike": false,
-      "sourceDigest": "84a10fb78b219cc30de128c1cc656d6a142a795aede218f217e5b85901587ae4"
+      "sourceDigest": "db9253e4f5426f6f2b2b444369ec3f23979c06ce3f15d388e13ba7b740901657"
     },
     {
       "manifestKey": "mt:authored-farms-farm:WATTLE_FENCE_GATE",
@@ -7040,7 +6511,7 @@
         "rows": 49
       },
       "geometry": {
-        "x": 13,
+        "x": 12,
         "y": 45,
         "width": 3,
         "height": 1,
@@ -7063,7 +6534,7 @@
       ],
       "electedLicense": "CC-BY-4.0",
       "licenseShareAlike": false,
-      "sourceDigest": "6cb38f90eb1269b7326c0ba95dc966e6c5a23a1766e656ac43990dd36e26fe63"
+      "sourceDigest": "db60290b4afddf6577ea9c5e50e1ac4bcd889158195e450268aa3e0dca34acfc"
     },
     {
       "manifestKey": "mt:authored-farms-farm:WATTLE_FENCE_LONG",
@@ -7125,7 +6596,7 @@
         "rows": 49
       },
       "geometry": {
-        "x": 4,
+        "x": 3,
         "y": 48,
         "width": 1,
         "height": 1,
@@ -7143,7 +6614,7 @@
       ],
       "electedLicense": "CC-BY-4.0",
       "licenseShareAlike": false,
-      "sourceDigest": "b94220a4b308231a8a67ebe3bafa46af2614fd74ad9905d42621585ed4a67d58"
+      "sourceDigest": "b3d06dee51b81259bbda2bfa8b06e2b9e934e90dbf71b0bafac34c0d6a52ed47"
     },
     {
       "manifestKey": "mt:authored-farms-farm:WATTLE_FENCE_SIDE",
@@ -7164,7 +6635,7 @@
         "rows": 49
       },
       "geometry": {
-        "x": 5,
+        "x": 4,
         "y": 48,
         "width": 1,
         "height": 1,
@@ -7182,7 +6653,7 @@
       ],
       "electedLicense": "CC-BY-4.0",
       "licenseShareAlike": false,
-      "sourceDigest": "f3c361581b1ab3847c031851df0aca2c5e471d5d17b3389976987a3b0626b985"
+      "sourceDigest": "2b2122386ac23a1557a4a767b4365bc83942bb23f0088c3a68afb20f748bf10c"
     },
     {
       "manifestKey": "mt:authored-farms-farm:WINDMILL_A",
@@ -8997,15 +8468,15 @@
       "sourceDigest": "8cb8af6c669f788d64fe0df98a51d41ee2a5ff3b37c8aac0c06a2262a6131c4d"
     },
     {
-      "manifestKey": "mt:authored-farms-orchard:GREEN_APPLE_TREE",
-      "prefabName": "GREEN_APPLE_TREE",
+      "manifestKey": "mt:authored-farms-orchard:GREEN_PEAR_TREE",
+      "prefabName": "GREEN_PEAR_TREE",
       "namespace": "authored-farms-orchard",
-      "displayName": "Green Apple Tree",
+      "displayName": "Green Pear Tree",
       "presentationCategory": "mt-settlement-decor",
       "tags": [
         "mt-settlement-decor"
       ],
-      "imagePath": "props/authored-farms-orchard/GREEN_APPLE_TREE.png",
+      "imagePath": "props/authored-farms-orchard/GREEN_PEAR_TREE.png",
       "class": "prop",
       "sourceAtlas": {
         "path": "themes/farms/assets/lpc-orchard/prefabs-authored-farms-orchard.png",
@@ -9050,63 +8521,7 @@
       ],
       "electedLicense": "CC-BY-SA-3.0",
       "licenseShareAlike": true,
-      "sourceDigest": "fa986b302a3f939f9b03bdc883118dae6163f520a31efc66b2ff0233655f3452"
-    },
-    {
-      "manifestKey": "mt:authored-farms-orchard:GREEN_PEAR_TREE",
-      "prefabName": "GREEN_PEAR_TREE",
-      "namespace": "authored-farms-orchard",
-      "displayName": "Green Pear Tree",
-      "presentationCategory": "mt-settlement-decor",
-      "tags": [
-        "mt-settlement-decor"
-      ],
-      "imagePath": "props/authored-farms-orchard/GREEN_PEAR_TREE.png",
-      "class": "prop",
-      "sourceAtlas": {
-        "path": "themes/farms/assets/lpc-orchard/prefabs-authored-farms-orchard.png",
-        "packName": "props-authored-farms-orchard",
-        "tileSize": 32,
-        "columns": 16,
-        "rows": 16
-      },
-      "geometry": {
-        "x": 6,
-        "y": 4,
-        "width": 3,
-        "height": 4,
-        "footprintRows": 1,
-        "overheadRows": 3,
-        "footprint": {
-          "x": 1,
-          "width": 1
-        }
-      },
-      "collisionGrid": [
-        [
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          1,
-          0
-        ]
-      ],
-      "electedLicense": "CC-BY-SA-3.0",
-      "licenseShareAlike": true,
-      "sourceDigest": "3e02fcdfc898be0715604f1aea9033a0d0d0d09b88cb394b201e57fecdd1b277"
+      "sourceDigest": "6fea63bcd188e0df2b1f4c21ab044dcc1194dc1d7f76d2e928abe85192398cdb"
     },
     {
       "manifestKey": "mt:authored-farms-orchard:LEMON_TREE",
@@ -9127,7 +8542,7 @@
         "rows": 16
       },
       "geometry": {
-        "x": 9,
+        "x": 6,
         "y": 4,
         "width": 3,
         "height": 4,
@@ -9162,7 +8577,7 @@
       ],
       "electedLicense": "CC-BY-SA-3.0",
       "licenseShareAlike": true,
-      "sourceDigest": "891021bf9fe2975bd2074f8371b8e4685dc1698e584610e46c8deee56d391517"
+      "sourceDigest": "247ddacca2c16e5c4d9fd172a7ba31d589b2759bf28294dc227d42f82d4f216b"
     },
     {
       "manifestKey": "mt:authored-farms-orchard:LIME_TREE",
@@ -9183,6 +8598,62 @@
         "rows": 16
       },
       "geometry": {
+        "x": 9,
+        "y": 4,
+        "width": 3,
+        "height": 4,
+        "footprintRows": 1,
+        "overheadRows": 3,
+        "footprint": {
+          "x": 1,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ]
+      ],
+      "electedLicense": "CC-BY-SA-3.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "99d55f9e3e90f0bf20e2159423caaeeac2b1692fae0df1a8a3f3eb0c071d56ef"
+    },
+    {
+      "manifestKey": "mt:authored-farms-orchard:MANGO_TREE",
+      "prefabName": "MANGO_TREE",
+      "namespace": "authored-farms-orchard",
+      "displayName": "Mango Tree",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-farms-orchard/MANGO_TREE.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/farms/assets/lpc-orchard/prefabs-authored-farms-orchard.png",
+        "packName": "props-authored-farms-orchard",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 16
+      },
+      "geometry": {
         "x": 12,
         "y": 4,
         "width": 3,
@@ -9218,63 +8689,7 @@
       ],
       "electedLicense": "CC-BY-SA-3.0",
       "licenseShareAlike": true,
-      "sourceDigest": "26822d7cd63f8d86fb7510bbda4bc380c6c80fe3b8ff96f06d094fcad6d7cc58"
-    },
-    {
-      "manifestKey": "mt:authored-farms-orchard:MANGO_TREE",
-      "prefabName": "MANGO_TREE",
-      "namespace": "authored-farms-orchard",
-      "displayName": "Mango Tree",
-      "presentationCategory": "mt-settlement-decor",
-      "tags": [
-        "mt-settlement-decor"
-      ],
-      "imagePath": "props/authored-farms-orchard/MANGO_TREE.png",
-      "class": "prop",
-      "sourceAtlas": {
-        "path": "themes/farms/assets/lpc-orchard/prefabs-authored-farms-orchard.png",
-        "packName": "props-authored-farms-orchard",
-        "tileSize": 32,
-        "columns": 16,
-        "rows": 16
-      },
-      "geometry": {
-        "x": 0,
-        "y": 8,
-        "width": 3,
-        "height": 4,
-        "footprintRows": 1,
-        "overheadRows": 3,
-        "footprint": {
-          "x": 1,
-          "width": 1
-        }
-      },
-      "collisionGrid": [
-        [
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          1,
-          0
-        ]
-      ],
-      "electedLicense": "CC-BY-SA-3.0",
-      "licenseShareAlike": true,
-      "sourceDigest": "85fb40e58c074d1e93726d225addcb8992519d8150f3263ddd8c5f6be8e622a9"
+      "sourceDigest": "bcb0e882ce9b27632ac9b2f6bfae731b80ea4694a988bac961705cc3f1a931ee"
     },
     {
       "manifestKey": "mt:authored-farms-orchard:ORANGE_TREE",
@@ -9295,6 +8710,62 @@
         "rows": 16
       },
       "geometry": {
+        "x": 0,
+        "y": 8,
+        "width": 3,
+        "height": 4,
+        "footprintRows": 1,
+        "overheadRows": 3,
+        "footprint": {
+          "x": 1,
+          "width": 1
+        }
+      },
+      "collisionGrid": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ]
+      ],
+      "electedLicense": "CC-BY-SA-3.0",
+      "licenseShareAlike": true,
+      "sourceDigest": "6f317f3c417a029846ac960287ea9aa2997cdab988c59b4a6f61ab09a60aa397"
+    },
+    {
+      "manifestKey": "mt:authored-farms-orchard:PEACH_TREE",
+      "prefabName": "PEACH_TREE",
+      "namespace": "authored-farms-orchard",
+      "displayName": "Peach Tree",
+      "presentationCategory": "mt-settlement-decor",
+      "tags": [
+        "mt-settlement-decor"
+      ],
+      "imagePath": "props/authored-farms-orchard/PEACH_TREE.png",
+      "class": "prop",
+      "sourceAtlas": {
+        "path": "themes/farms/assets/lpc-orchard/prefabs-authored-farms-orchard.png",
+        "packName": "props-authored-farms-orchard",
+        "tileSize": 32,
+        "columns": 16,
+        "rows": 16
+      },
+      "geometry": {
         "x": 3,
         "y": 8,
         "width": 3,
@@ -9330,18 +8801,18 @@
       ],
       "electedLicense": "CC-BY-SA-3.0",
       "licenseShareAlike": true,
-      "sourceDigest": "038feabca9599e71d08b1a03e5353087bffc7211c34cd7956ee326f04318e9ba"
+      "sourceDigest": "50aec717c5b0dda8d4f9801d870d2df78227a5954e42f3b7547ca3e51cc37555"
     },
     {
-      "manifestKey": "mt:authored-farms-orchard:PEACH_TREE",
-      "prefabName": "PEACH_TREE",
+      "manifestKey": "mt:authored-farms-orchard:PLUM_TREE",
+      "prefabName": "PLUM_TREE",
       "namespace": "authored-farms-orchard",
-      "displayName": "Peach Tree",
+      "displayName": "Plum Tree",
       "presentationCategory": "mt-settlement-decor",
       "tags": [
         "mt-settlement-decor"
       ],
-      "imagePath": "props/authored-farms-orchard/PEACH_TREE.png",
+      "imagePath": "props/authored-farms-orchard/PLUM_TREE.png",
       "class": "prop",
       "sourceAtlas": {
         "path": "themes/farms/assets/lpc-orchard/prefabs-authored-farms-orchard.png",
@@ -9386,18 +8857,18 @@
       ],
       "electedLicense": "CC-BY-SA-3.0",
       "licenseShareAlike": true,
-      "sourceDigest": "2f6cfe7afddcc47cb57f3ce0202e8d041dab0b879d03598896c9766daac6bbd1"
+      "sourceDigest": "c90b31c6c34f3c4f6a0710e0e1170cd46fd4e292235995504fe4c2ef96d2ee62"
     },
     {
-      "manifestKey": "mt:authored-farms-orchard:PLUM_TREE",
-      "prefabName": "PLUM_TREE",
+      "manifestKey": "mt:authored-farms-orchard:TANGERINE_TREE",
+      "prefabName": "TANGERINE_TREE",
       "namespace": "authored-farms-orchard",
-      "displayName": "Plum Tree",
+      "displayName": "Tangerine Tree",
       "presentationCategory": "mt-settlement-decor",
       "tags": [
         "mt-settlement-decor"
       ],
-      "imagePath": "props/authored-farms-orchard/PLUM_TREE.png",
+      "imagePath": "props/authored-farms-orchard/TANGERINE_TREE.png",
       "class": "prop",
       "sourceAtlas": {
         "path": "themes/farms/assets/lpc-orchard/prefabs-authored-farms-orchard.png",
@@ -9442,18 +8913,18 @@
       ],
       "electedLicense": "CC-BY-SA-3.0",
       "licenseShareAlike": true,
-      "sourceDigest": "eb7a10d7614eeb3ced1e84e485cdba3869fa019469f51473da685cdfb5a4935d"
+      "sourceDigest": "2ee474dc261bde13af9d2cddc1afde470432baa9378c84b9bc7cf1636d421ad2"
     },
     {
-      "manifestKey": "mt:authored-farms-orchard:RED_APPLE_TREE",
-      "prefabName": "RED_APPLE_TREE",
+      "manifestKey": "mt:authored-farms-orchard:WHITE_APPLE_TREE",
+      "prefabName": "WHITE_APPLE_TREE",
       "namespace": "authored-farms-orchard",
-      "displayName": "Red Apple Tree",
+      "displayName": "White Apple Tree",
       "presentationCategory": "mt-settlement-decor",
       "tags": [
         "mt-settlement-decor"
       ],
-      "imagePath": "props/authored-farms-orchard/RED_APPLE_TREE.png",
+      "imagePath": "props/authored-farms-orchard/WHITE_APPLE_TREE.png",
       "class": "prop",
       "sourceAtlas": {
         "path": "themes/farms/assets/lpc-orchard/prefabs-authored-farms-orchard.png",
@@ -9498,18 +8969,18 @@
       ],
       "electedLicense": "CC-BY-SA-3.0",
       "licenseShareAlike": true,
-      "sourceDigest": "f83d24e71f7f792276f535f19f120615c79301d2d7930e883c89f5babd3d8c01"
+      "sourceDigest": "28ab5579cbeb33c1bd525b3520f1dac328bbac8d3da285d71131f53ed4f0b5fb"
     },
     {
-      "manifestKey": "mt:authored-farms-orchard:TANGERINE_TREE",
-      "prefabName": "TANGERINE_TREE",
+      "manifestKey": "mt:authored-farms-orchard:YOUNG_PEAR_TREE",
+      "prefabName": "YOUNG_PEAR_TREE",
       "namespace": "authored-farms-orchard",
-      "displayName": "Tangerine Tree",
+      "displayName": "Young Pear Tree",
       "presentationCategory": "mt-settlement-decor",
       "tags": [
         "mt-settlement-decor"
       ],
-      "imagePath": "props/authored-farms-orchard/TANGERINE_TREE.png",
+      "imagePath": "props/authored-farms-orchard/YOUNG_PEAR_TREE.png",
       "class": "prop",
       "sourceAtlas": {
         "path": "themes/farms/assets/lpc-orchard/prefabs-authored-farms-orchard.png",
@@ -9554,231 +9025,7 @@
       ],
       "electedLicense": "CC-BY-SA-3.0",
       "licenseShareAlike": true,
-      "sourceDigest": "55b7ff91bfece73b0d8807ec9b5ef461a889912ef812169afc71554cd499b235"
-    },
-    {
-      "manifestKey": "mt:authored-farms-orchard:WHITE_APPLE_TREE",
-      "prefabName": "WHITE_APPLE_TREE",
-      "namespace": "authored-farms-orchard",
-      "displayName": "White Apple Tree",
-      "presentationCategory": "mt-settlement-decor",
-      "tags": [
-        "mt-settlement-decor"
-      ],
-      "imagePath": "props/authored-farms-orchard/WHITE_APPLE_TREE.png",
-      "class": "prop",
-      "sourceAtlas": {
-        "path": "themes/farms/assets/lpc-orchard/prefabs-authored-farms-orchard.png",
-        "packName": "props-authored-farms-orchard",
-        "tileSize": 32,
-        "columns": 16,
-        "rows": 16
-      },
-      "geometry": {
-        "x": 3,
-        "y": 12,
-        "width": 3,
-        "height": 4,
-        "footprintRows": 1,
-        "overheadRows": 3,
-        "footprint": {
-          "x": 1,
-          "width": 1
-        }
-      },
-      "collisionGrid": [
-        [
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          1,
-          0
-        ]
-      ],
-      "electedLicense": "CC-BY-SA-3.0",
-      "licenseShareAlike": true,
-      "sourceDigest": "6c1d62f07e307ef5b3b460969aa7f06468ad5fbc9fc4df8ea241a94c8697ad42"
-    },
-    {
-      "manifestKey": "mt:authored-farms-orchard:YELLOW_PEAR_TREE",
-      "prefabName": "YELLOW_PEAR_TREE",
-      "namespace": "authored-farms-orchard",
-      "displayName": "Yellow Pear Tree",
-      "presentationCategory": "mt-settlement-decor",
-      "tags": [
-        "mt-settlement-decor"
-      ],
-      "imagePath": "props/authored-farms-orchard/YELLOW_PEAR_TREE.png",
-      "class": "prop",
-      "sourceAtlas": {
-        "path": "themes/farms/assets/lpc-orchard/prefabs-authored-farms-orchard.png",
-        "packName": "props-authored-farms-orchard",
-        "tileSize": 32,
-        "columns": 16,
-        "rows": 16
-      },
-      "geometry": {
-        "x": 6,
-        "y": 12,
-        "width": 3,
-        "height": 4,
-        "footprintRows": 1,
-        "overheadRows": 3,
-        "footprint": {
-          "x": 1,
-          "width": 1
-        }
-      },
-      "collisionGrid": [
-        [
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          1,
-          0
-        ]
-      ],
-      "electedLicense": "CC-BY-SA-3.0",
-      "licenseShareAlike": true,
-      "sourceDigest": "4377e64c0172561447d7b08186554aeb082e97738d4ad58252bcd9cf480f020c"
-    },
-    {
-      "manifestKey": "mt:authored-farms-orchard:YOUNG_APPLE_TREE",
-      "prefabName": "YOUNG_APPLE_TREE",
-      "namespace": "authored-farms-orchard",
-      "displayName": "Young Apple Tree",
-      "presentationCategory": "mt-settlement-decor",
-      "tags": [
-        "mt-settlement-decor"
-      ],
-      "imagePath": "props/authored-farms-orchard/YOUNG_APPLE_TREE.png",
-      "class": "prop",
-      "sourceAtlas": {
-        "path": "themes/farms/assets/lpc-orchard/prefabs-authored-farms-orchard.png",
-        "packName": "props-authored-farms-orchard",
-        "tileSize": 32,
-        "columns": 16,
-        "rows": 16
-      },
-      "geometry": {
-        "x": 9,
-        "y": 12,
-        "width": 3,
-        "height": 4,
-        "footprintRows": 1,
-        "overheadRows": 3,
-        "footprint": {
-          "x": 1,
-          "width": 1
-        }
-      },
-      "collisionGrid": [
-        [
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          1,
-          0
-        ]
-      ],
-      "electedLicense": "CC-BY-SA-3.0",
-      "licenseShareAlike": true,
-      "sourceDigest": "bfabddd9a8c51111c4730c72346c11e2627d7f377a66b0236083a80b519bcdad"
-    },
-    {
-      "manifestKey": "mt:authored-farms-orchard:YOUNG_PEAR_TREE",
-      "prefabName": "YOUNG_PEAR_TREE",
-      "namespace": "authored-farms-orchard",
-      "displayName": "Young Pear Tree",
-      "presentationCategory": "mt-settlement-decor",
-      "tags": [
-        "mt-settlement-decor"
-      ],
-      "imagePath": "props/authored-farms-orchard/YOUNG_PEAR_TREE.png",
-      "class": "prop",
-      "sourceAtlas": {
-        "path": "themes/farms/assets/lpc-orchard/prefabs-authored-farms-orchard.png",
-        "packName": "props-authored-farms-orchard",
-        "tileSize": 32,
-        "columns": 16,
-        "rows": 16
-      },
-      "geometry": {
-        "x": 12,
-        "y": 12,
-        "width": 3,
-        "height": 4,
-        "footprintRows": 1,
-        "overheadRows": 3,
-        "footprint": {
-          "x": 1,
-          "width": 1
-        }
-      },
-      "collisionGrid": [
-        [
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          1,
-          0
-        ]
-      ],
-      "electedLicense": "CC-BY-SA-3.0",
-      "licenseShareAlike": true,
-      "sourceDigest": "a0c7bd4bd14af01ba54780579a0922faa8d29d622ed2f4deba1353d3f7915fd4"
+      "sourceDigest": "1ac63f35fe548e2334512306ddf649acf3deb9ec9505554d47a8e39a52d85fa3"
     },
     {
       "manifestKey": "mt:authored-farms-piglet:PIGLET_BACK",

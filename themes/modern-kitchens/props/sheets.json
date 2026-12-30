@@ -88,6 +88,10 @@
             "sourceSha256": "d67afe170307e8a2e94390b328c261819cf7a4855595b989e6988b5968d85e45",
             "candidateSha256": "29071c3b18f8599ae76d145fe1b38ab31f6c6a98562289c83aea3d859b841d4d",
             "selectionSha256": "38db8cc3dec2ebd50deb539b2f19ea72e85185307d264067442f60fc9ae0fda2"
+          },
+          "group": {
+            "name": "Fridge",
+            "facing": "right"
           }
         },
         "FRIDGE_S": {
@@ -115,6 +119,10 @@
             "sourceSha256": "d67afe170307e8a2e94390b328c261819cf7a4855595b989e6988b5968d85e45",
             "candidateSha256": "b7f49406a03639cdc912a05e2104a6402f46b535dd035bc6c841d1b899a7ae1d",
             "selectionSha256": "9d1c16e61f81d452d510560d7ba53cc3075c54cc23542b416b68f40f8b5dd27e"
+          },
+          "group": {
+            "name": "Fridge",
+            "facing": "front"
           }
         },
         "FRIDGE_W": {
@@ -142,6 +150,10 @@
             "sourceSha256": "d67afe170307e8a2e94390b328c261819cf7a4855595b989e6988b5968d85e45",
             "candidateSha256": "f8daaf70115d1bc90b76c138908ecff96e3c7238785f14d97c88795b119fcdf4",
             "selectionSha256": "ca7ab1e4cf138f6d064dac356e5353dc161e95387fb8adda55bfee06ef634764"
+          },
+          "group": {
+            "name": "Fridge",
+            "facing": "left"
           }
         },
         "WHITE_STOVE": {
@@ -301,6 +313,10 @@
             "sourceSha256": "6b08fd5060f4407053170ce3787c1e0b074fa7f3d57d4090a2899c3f1d116139",
             "candidateSha256": "b603a81da6c1a1dc3b0975b6cf48bf7858bb8b3ca1bc6a9ee309b3458b9bffcb",
             "selectionSha256": "c266f31aef1f671caea6451fa949d5e1757ee18deae4fc07323e1a6e283cb3a6"
+          },
+          "group": {
+            "name": "Modern counter",
+            "look": "With dishes"
           }
         },
         "MODERN_COUNTER_WITH_DOORS": {
@@ -328,6 +344,10 @@
             "sourceSha256": "6b08fd5060f4407053170ce3787c1e0b074fa7f3d57d4090a2899c3f1d116139",
             "candidateSha256": "e55101def25290bbb1bf61cd671e7a39f82ad720d9faf4fc91bfd3458f8e76a7",
             "selectionSha256": "f9aab16eb1e03a6c4bbcbb26014aa9bab49b6f086a3695cc88c16c7bede108ec"
+          },
+          "group": {
+            "name": "Modern counter",
+            "look": "With doors"
           }
         },
         "MODERN_COUNTER_WITH_DRAWERS": {
@@ -355,6 +375,10 @@
             "sourceSha256": "6b08fd5060f4407053170ce3787c1e0b074fa7f3d57d4090a2899c3f1d116139",
             "candidateSha256": "722f98c87fe01cfd4dd0925332a97bb14f4d11ee688cc71d5f6ac5ca78e46236",
             "selectionSha256": "57d339e35cd837ca27c6b0fa0354da43e92891becf802693708d82f79a3a8329"
+          },
+          "group": {
+            "name": "Modern counter",
+            "look": "With drawers"
           }
         },
         "MODERN_COUNTER_WITH_POTS": {
@@ -382,6 +406,10 @@
             "sourceSha256": "6b08fd5060f4407053170ce3787c1e0b074fa7f3d57d4090a2899c3f1d116139",
             "candidateSha256": "0eaffd5260653667fd71ec4ba34980dbf28d6c65e8754c535afd243760e977b8",
             "selectionSha256": "b8d4d22509e8c4a911cf3c8dda2f12c1f73c50ce061bf11735bf2df0d75a711c"
+          },
+          "group": {
+            "name": "Modern counter",
+            "look": "With pots"
           }
         },
         "MODERN_COUNTER_WITH_SINK": {
@@ -409,6 +437,10 @@
             "sourceSha256": "6b08fd5060f4407053170ce3787c1e0b074fa7f3d57d4090a2899c3f1d116139",
             "candidateSha256": "91efd978cf703ad76d4be4b5929bd4e75c5723c20257a46fec6a6d5c3e0fe109",
             "selectionSha256": "176b8a99a21d94b9a60f341f1c5f923185692f1fc7198c3a43f594e775a25c22"
+          },
+          "group": {
+            "name": "Modern counter",
+            "look": "With a sink"
           }
         },
         "TALL_CABINET_WITH_DISHES": {
@@ -436,6 +468,10 @@
             "sourceSha256": "6b08fd5060f4407053170ce3787c1e0b074fa7f3d57d4090a2899c3f1d116139",
             "candidateSha256": "4268695f4a601aff61df818856b8fdfb903582c63c7cb8da944eb12b913d950a",
             "selectionSha256": "4fd722087463bc9bfb25419c491386c478bcba9e5bee8107f7f00ce6ffeb83b4"
+          },
+          "group": {
+            "name": "Tall kitchen cabinet",
+            "look": "With dishes"
           }
         },
         "TALL_PANTRY": {
@@ -463,6 +499,10 @@
             "sourceSha256": "6b08fd5060f4407053170ce3787c1e0b074fa7f3d57d4090a2899c3f1d116139",
             "candidateSha256": "aad5e2b489def43794004d283ab05bb4be2c5a4e613f4a6e86a617c05af5c9b9",
             "selectionSha256": "6f0bd9376a0a1e7fbbd27c109949e73d1552e100af525cecea9503b59b4aff7d"
+          },
+          "group": {
+            "name": "Tall kitchen cabinet",
+            "look": "Pantry"
           }
         },
         "WALL_CABINET_WITH_COOKBOOKS": {
@@ -490,6 +530,10 @@
             "sourceSha256": "6b08fd5060f4407053170ce3787c1e0b074fa7f3d57d4090a2899c3f1d116139",
             "candidateSha256": "bfcad973b0390da46c4d5fa39c75c10331650344c78cb70429c69803943504cc",
             "selectionSha256": "68cc677cf962658c3e69f1cde535b8d721fc17bcc84a20ef824bc315aa48a8f9"
+          },
+          "group": {
+            "name": "Wall cabinet",
+            "look": "With cookbooks"
           }
         },
         "WALL_CABINET_WITH_DISHES": {
@@ -517,6 +561,10 @@
             "sourceSha256": "6b08fd5060f4407053170ce3787c1e0b074fa7f3d57d4090a2899c3f1d116139",
             "candidateSha256": "6f9cbc9d21c490681fb0461f21033ae50fc2fe20ad1c323d056ba96ea64a636a",
             "selectionSha256": "63f74649817740f3d4630be7ced559cdb35bfbc92e86f679e75b34a8e75eb32a"
+          },
+          "group": {
+            "name": "Wall cabinet",
+            "look": "With dishes"
           }
         },
         "WALL_CABINET_WITH_DOORS": {
@@ -544,6 +592,10 @@
             "sourceSha256": "6b08fd5060f4407053170ce3787c1e0b074fa7f3d57d4090a2899c3f1d116139",
             "candidateSha256": "66af8e6848c656be8ab5ddb1f2d2082982c1cbcb873ea2e21542c4d543041d5e",
             "selectionSha256": "5c63ffb7b5a83a9c10d2a8596d6167944007f9e280ee919142db4bf432e28584"
+          },
+          "group": {
+            "name": "Wall cabinet",
+            "look": "With doors"
           }
         },
         "WALL_CABINET_WITH_POTS": {
@@ -571,6 +623,10 @@
             "sourceSha256": "6b08fd5060f4407053170ce3787c1e0b074fa7f3d57d4090a2899c3f1d116139",
             "candidateSha256": "fa21e68aeee14a5041785b0840553016af5e2bd7fbbca0de8f57eaceebb678b8",
             "selectionSha256": "2e57bae423bb5c6d2021ea3cba7223984929482f3774929a06bffcb46923d4b8"
+          },
+          "group": {
+            "name": "Wall cabinet",
+            "look": "With pots"
           }
         }
       }

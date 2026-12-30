@@ -17,6 +17,7 @@ import { runV5bHEvidenceCli } from "../tools/v5b-h-evidence.ts";
 import type { TmjMap } from "../src/tmj.ts";
 import { blankArt } from "./fixtures/blank-art.ts";
 import { PropGame } from "./support/prop-game.ts";
+import { whatStops } from "./support/what-stops.ts";
 
 const mill = new PropGame("test-mill-props");
 const engineManifest = JSON.stringify(buildWorldPropAssetManifest());
@@ -163,13 +164,8 @@ describe("with the game's props in", () => {
     const output = join(mill.path, "evidence.json");
     /** What stops it: the engine's repository has not all the art a release needs. */
     const stopped = (...more: string[]): string => {
-      try {
-        const args = ["--authorization-reference", "a-test", "--output", output, ...more];
-        runV5bHEvidenceCli(["prepare", ...args]);
-        return "";
-      } catch (error) {
-        return String(error);
-      }
+      const args = ["--authorization-reference", "a-test", "--output", output, ...more];
+      return whatStops(() => runV5bHEvidenceCli(["prepare", ...args]));
     };
     const manifest = mill.read<{ items: unknown[] }>("props/manifest.json");
     mill.json("props/manifest.json", { ...manifest, items: manifest.items.slice(1) });

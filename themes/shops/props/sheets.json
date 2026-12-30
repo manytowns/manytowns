@@ -34,6 +34,10 @@
             "sourceSha256": "af43d05746b357d852bb02e56643f65fa03ab6b233d079908bb030537549f223",
             "candidateSha256": "336e77fdd713060544283d22466b31535e02263aeeae3265522f765202a91110",
             "selectionSha256": "25c0e617a5143e8ccb23d1cd5c626a90970556b4415733fdc3a96332963e60de"
+          },
+          "group": {
+            "name": "Dress form",
+            "look": "Black"
           }
         },
         "BLACK_SUIT_FORM": {
@@ -61,6 +65,10 @@
             "sourceSha256": "af43d05746b357d852bb02e56643f65fa03ab6b233d079908bb030537549f223",
             "candidateSha256": "09e7d4adcb0a400715882234e59f2f9687c42d57f00dd64ce198b0986004632b",
             "selectionSha256": "1a2c0c1cb31078394fbcd2f9f0016e7e52ead79beb94aef0218cefbf65cbef7f"
+          },
+          "group": {
+            "name": "Dress form",
+            "look": "Suit, black"
           }
         },
         "BLUE_FABRIC_RACK": {
@@ -88,6 +96,10 @@
             "sourceSha256": "af43d05746b357d852bb02e56643f65fa03ab6b233d079908bb030537549f223",
             "candidateSha256": "8cd6e118adb9e0f18b661ca93116c0da7a4ad2f175a4376dfc5180582324fe7e",
             "selectionSha256": "0668254a1655382dc1888f79c52d004f936696b90e046f9adbbcddf2b5bcb1a2"
+          },
+          "group": {
+            "name": "Fabric rack",
+            "look": "Blue"
           }
         },
         "BLUE_VENDING_MACHINE": {
@@ -115,6 +127,10 @@
             "sourceSha256": "af43d05746b357d852bb02e56643f65fa03ab6b233d079908bb030537549f223",
             "candidateSha256": "bdfdd50ae3c2632335f5cafcbe9cf985d2f35e789a89546bb2fbadd7c09b7b5f",
             "selectionSha256": "3718658ba97907cd33c542ab57965c99c3f28324912f5022057e40146cc6c24a"
+          },
+          "group": {
+            "name": "Vending machine",
+            "look": "Blue"
           }
         },
         "BRIGHT_FABRIC_ROLLS": {
@@ -142,6 +158,10 @@
             "sourceSha256": "af43d05746b357d852bb02e56643f65fa03ab6b233d079908bb030537549f223",
             "candidateSha256": "81adb01d8b1d5bf2fd8c817867ca0d775fa92bf4ce718d95b01591042fcd7a6d",
             "selectionSha256": "ef89cb9df6cbf152d6143c66e638e3528b0860e7c8b32b73dc914e90d20678ec"
+          },
+          "group": {
+            "name": "Fabric rolls",
+            "look": "Bright"
           }
         },
         "BROWN_VENDING_MACHINE": {
@@ -169,6 +189,10 @@
             "sourceSha256": "af43d05746b357d852bb02e56643f65fa03ab6b233d079908bb030537549f223",
             "candidateSha256": "99d1f8541079c633333388b07ba980cc18060578745094919fba3962638fee31",
             "selectionSha256": "8a3a69cbfbaa1ca68206d666f75757d975f33a751d2ddaeaad4314f9062bbfee"
+          },
+          "group": {
+            "name": "Vending machine",
+            "look": "Brown"
           }
         },
         "CREAM_DRESS_FORM": {
@@ -196,6 +220,10 @@
             "sourceSha256": "af43d05746b357d852bb02e56643f65fa03ab6b233d079908bb030537549f223",
             "candidateSha256": "e7175161a247146a831abc88c3f7a4cdab49f1c43704db235cfb4a33f8dca225",
             "selectionSha256": "ed2c11755c4d4a30a0fabbce9c8028bb1cb0451bdecd796744f72c2d53197d7d"
+          },
+          "group": {
+            "name": "Dress form",
+            "look": "Cream"
           }
         },
         "CREAM_SUIT_FORM": {
@@ -223,6 +251,10 @@
             "sourceSha256": "af43d05746b357d852bb02e56643f65fa03ab6b233d079908bb030537549f223",
             "candidateSha256": "8494f9556949219fa6b598c070da133264cc2e317a0028585075828742845178",
             "selectionSha256": "205dbda6890fdfbdb5f960e516421399fc2847ec133bdd9face48283179b694f"
+          },
+          "group": {
+            "name": "Dress form",
+            "look": "Suit, cream"
           }
         },
         "DARK_FABRIC_ROLLS": {
@@ -250,6 +282,10 @@
             "sourceSha256": "af43d05746b357d852bb02e56643f65fa03ab6b233d079908bb030537549f223",
             "candidateSha256": "93217e7fbb5a4ae3f1c651a792a7e23c759d40a9e87a8f4dd3ffbd31b2a905be",
             "selectionSha256": "9fc30049813d66e7c0ed4730fda3a377a8d94afef999fc79866ee4688c80526b"
+          },
+          "group": {
+            "name": "Fabric rolls",
+            "look": "Dark"
           }
         },
         "GREEN_FABRIC_RACK": {
@@ -277,6 +313,10 @@
             "sourceSha256": "af43d05746b357d852bb02e56643f65fa03ab6b233d079908bb030537549f223",
             "candidateSha256": "cac821f897966462a73af841bac9dc0e37ce8ae60246c0d42977a638be5ad378",
             "selectionSha256": "6d2401754971b6cda5f2be3945aa14649c38a56d7e2f8dd7eb5b3b5887e5a898"
+          },
+          "group": {
+            "name": "Fabric rack",
+            "look": "Green"
           }
         },
         "ORANGE_FABRIC_RACK": {
@@ -304,6 +344,10 @@
             "sourceSha256": "af43d05746b357d852bb02e56643f65fa03ab6b233d079908bb030537549f223",
             "candidateSha256": "733fb409cd6ffc561d792f7f5d1bab5d9182b94a1950d951b5aa97c11dc06770",
             "selectionSha256": "6f319b3f24c77692192683b516a82d494c269ef6fa92490e1369a855ddc8ad2c"
+          },
+          "group": {
+            "name": "Fabric rack",
+            "look": "Orange"
           }
         },
         "ROUND_FABRIC_BASKET": {
@@ -331,6 +375,10 @@
             "sourceSha256": "af43d05746b357d852bb02e56643f65fa03ab6b233d079908bb030537549f223",
             "candidateSha256": "48f4f79ce4595daa3af67bb1a4cb1f5dba8a9fcd73c00ab4e49071b486fe3277",
             "selectionSha256": "6e596f4fe108c77e01074f128f76037e9911bd5e636fc27b7d77e5c88a018659"
+          },
+          "group": {
+            "name": "Fabric basket",
+            "look": "Round"
           }
         },
         "SEWING_BASKET": {
@@ -385,6 +433,10 @@
             "sourceSha256": "af43d05746b357d852bb02e56643f65fa03ab6b233d079908bb030537549f223",
             "candidateSha256": "f113d048a6bd65551745e7017ca9673c471403bb34161904073b46c0abd78d4d",
             "selectionSha256": "247fd2dc41543eaf71a11c2a5ed8f0db1f66dc3f6dc76f28803bba682cd984fe"
+          },
+          "group": {
+            "name": "Shopping cart",
+            "facing": "right"
           }
         },
         "SHOPPING_CART_W": {
@@ -412,6 +464,10 @@
             "sourceSha256": "af43d05746b357d852bb02e56643f65fa03ab6b233d079908bb030537549f223",
             "candidateSha256": "cb427fe26c14c13c4bf9a4ea82f4501271210f5c48418e3a41d620730e5a4a7c",
             "selectionSha256": "69a7fb684ea583a8a7e5c6ed24b2110dcbcf5a208afa4cb0ef0102c69dd73f11"
+          },
+          "group": {
+            "name": "Shopping cart",
+            "facing": "left"
           }
         },
         "SQUARE_FABRIC_BASKET": {
@@ -439,6 +495,10 @@
             "sourceSha256": "af43d05746b357d852bb02e56643f65fa03ab6b233d079908bb030537549f223",
             "candidateSha256": "795f619a605c4cc943b3a6b29c44502dca445a9dc57593904815b43b1319656c",
             "selectionSha256": "9ff1326ec81942d5d1ca293485c401385ab795bd25a14a71a6c2120483620be1"
+          },
+          "group": {
+            "name": "Fabric basket",
+            "look": "Square"
           }
         },
         "THREAD_RACK": {
@@ -493,6 +553,10 @@
             "sourceSha256": "af43d05746b357d852bb02e56643f65fa03ab6b233d079908bb030537549f223",
             "candidateSha256": "a6011b1e1b34bb4bede138f29954a5bf5ea4e028be8ad862f1a3aacb882950da",
             "selectionSha256": "b082a2cfcd037051441ef07c02e315d82d7d3c5a4936398b06a8dede8c365aaf"
+          },
+          "group": {
+            "name": "Vending machine",
+            "look": "Wide, blue"
           }
         },
         "WIDE_BROWN_VENDING_MACHINE": {
@@ -520,6 +584,10 @@
             "sourceSha256": "af43d05746b357d852bb02e56643f65fa03ab6b233d079908bb030537549f223",
             "candidateSha256": "44ac196fe513c5504bb9921d74c7e587eca41391d23c59f8daea341afb479288",
             "selectionSha256": "d28963a09f1ba2b6ce7fd9c82e7190b94f91bb5c2d29900b084cf348d9210084"
+          },
+          "group": {
+            "name": "Vending machine",
+            "look": "Wide, brown"
           }
         },
         "YELLOW_FABRIC_RACK": {
@@ -547,6 +615,10 @@
             "sourceSha256": "af43d05746b357d852bb02e56643f65fa03ab6b233d079908bb030537549f223",
             "candidateSha256": "730f716731f85961703515c64b07667cefd7d736ccd407c165c4e4f09a3b1233",
             "selectionSha256": "f04bcd9a656aebc55ffb029887c1495240cddb2f6f214c3cdd35710e6a3355d4"
+          },
+          "group": {
+            "name": "Fabric rack",
+            "look": "Yellow"
           }
         }
       }
@@ -652,6 +724,10 @@
             "sourceSha256": "6cf57ac0d7706bec6de493991eddf9256a10c24e8fa4e933e44c23d983f3cbf7",
             "candidateSha256": "1ced0d3bd23ee1e9909d0dc3b3cb29db61a9ede9182d4091d06f1de110f43e1a",
             "selectionSha256": "4fd722087463bc9bfb25419c491386c478bcba9e5bee8107f7f00ce6ffeb83b4"
+          },
+          "group": {
+            "name": "Shop shelf",
+            "look": "Empty"
           }
         },
         "FABRIC_SHELF": {
@@ -706,6 +782,10 @@
             "sourceSha256": "6cf57ac0d7706bec6de493991eddf9256a10c24e8fa4e933e44c23d983f3cbf7",
             "candidateSha256": "825c3ed92bd70f1e4208efa602f84cf769e15853636b1f2b4a295d88f08c195b",
             "selectionSha256": "ff0912437aa4860b2d09036ad1725867d09dc361e7147c74f08ca3dab93dfe5e"
+          },
+          "group": {
+            "name": "Shop shelf",
+            "look": "Low 1"
           }
         },
         "LOW_SHOP_SHELF_B": {
@@ -733,6 +813,10 @@
             "sourceSha256": "6cf57ac0d7706bec6de493991eddf9256a10c24e8fa4e933e44c23d983f3cbf7",
             "candidateSha256": "3bc13b4af97717a42116de186aee5abca0c165b9157584eb7b4c301b62c911dc",
             "selectionSha256": "c7d11f36311b036f4208f850cc7f42a93e9ab04c494c2895a626704b9f7ebe24"
+          },
+          "group": {
+            "name": "Shop shelf",
+            "look": "Low 2"
           }
         },
         "SEWING_MACHINE_TABLE": {
@@ -787,6 +871,10 @@
             "sourceSha256": "6cf57ac0d7706bec6de493991eddf9256a10c24e8fa4e933e44c23d983f3cbf7",
             "candidateSha256": "7476d37926207a71e3f84d1ff0373e711cd6a9c081367e727f1443233ebca0fc",
             "selectionSha256": "7f4fe035b9f4f987cff679a659075b24251a089f662e40a79459e64f06f10d49"
+          },
+          "group": {
+            "name": "Standing mirror",
+            "facing": "right"
           }
         },
         "STANDING_MIRROR_W": {
@@ -814,6 +902,10 @@
             "sourceSha256": "6cf57ac0d7706bec6de493991eddf9256a10c24e8fa4e933e44c23d983f3cbf7",
             "candidateSha256": "b4a18f825ffbe8df7dc73130d8d6e510daed1736e0f96cacd9223072bcfca4cb",
             "selectionSha256": "3d88fe0ee3801f1a1075d3c706f8d08d65b2bbdc3ef34ae236a0963a93327895"
+          },
+          "group": {
+            "name": "Standing mirror",
+            "facing": "left"
           }
         },
         "TALL_SHOP_SHELF_A": {
@@ -841,6 +933,10 @@
             "sourceSha256": "6cf57ac0d7706bec6de493991eddf9256a10c24e8fa4e933e44c23d983f3cbf7",
             "candidateSha256": "aad5e2b489def43794004d283ab05bb4be2c5a4e613f4a6e86a617c05af5c9b9",
             "selectionSha256": "6f0bd9376a0a1e7fbbd27c109949e73d1552e100af525cecea9503b59b4aff7d"
+          },
+          "group": {
+            "name": "Shop shelf",
+            "look": "Tall 1"
           }
         },
         "TALL_SHOP_SHELF_B": {
@@ -868,6 +964,10 @@
             "sourceSha256": "6cf57ac0d7706bec6de493991eddf9256a10c24e8fa4e933e44c23d983f3cbf7",
             "candidateSha256": "9ca7f78af61851bfedb19d097da68d3c63340b605026db82f73b4fb6ca64b89a",
             "selectionSha256": "6b68d5c43aff2f455ad4d96c2e95c5d3f178be154d3b8ded564d1837c7640aa9"
+          },
+          "group": {
+            "name": "Shop shelf",
+            "look": "Tall 2"
           }
         },
         "TALL_SHOP_SHELF_C": {
@@ -895,6 +995,10 @@
             "sourceSha256": "6cf57ac0d7706bec6de493991eddf9256a10c24e8fa4e933e44c23d983f3cbf7",
             "candidateSha256": "4e465528ec6b7c18a3095faa2590b1d76642193728df02b1c5611b95388ded29",
             "selectionSha256": "30b246688ca843adf15181d7bbb32ef91e6364821a342c716d8a0130b4d73fd1"
+          },
+          "group": {
+            "name": "Shop shelf",
+            "look": "Tall 3"
           }
         }
       }

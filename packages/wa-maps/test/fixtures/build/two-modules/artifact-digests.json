@@ -23,14 +23,14 @@
       }
     ]
   },
-  "inputSnapshotHash": "23c87f54ab310ae1c5a4637d1e87f4321ab7ac99de20212ba07348ec38f65b32",
-  "contentHash": "e9946c9ae767f8553b75529f657686576e128e54eefb9c530aee5a51c816ad56",
+  "inputSnapshotHash": "be5cc8333bf5ba63832b59e02eb9af5f13ebdf947841b3f0b452f09e1b2ee6bd",
+  "contentHash": "6a14f602180ba63f22661c14e474076f4e55a9b724b1d3a4bdb1f791e9ee8ce2",
   "runtimeArtifacts": [
     {
       "path": "ATTRIBUTION.md",
       "role": "attribution",
-      "sha256": "7809c5ca27b658542686ca5e5af3e15a415fdd732cf760c386140dac31829958",
-      "byteLength": 18399
+      "sha256": "c7862c2364fb5178c68679f69e1399565bc1d9aa1f12a9bdecea066df61eab36",
+      "byteLength": 18879
     },
     {
       "path": "credits/lpc-beach-desert/lpc-beach-desert/CREDITS-beach-desert.txt",
@@ -97,6 +97,12 @@
       "role": "attribution",
       "sha256": "b7c88624031adf5fa50ce125e9917ff9f31fd1dad5b63b5abcac809bb997c4e8",
       "byteLength": 761
+    },
+    {
+      "path": "credits/lpc-everyday-garden/CREDITS.txt",
+      "role": "attribution",
+      "sha256": "835bbc90cbf862fea68a42661bd821c8e924a2dcf9d37fa5cd9a0ab3193f7faa",
+      "byteLength": 1125
     },
     {
       "path": "credits/lpc-floors/lpc-floors/CREDITS-floors.txt",
@@ -381,12 +387,6 @@
       "byteLength": 25122
     },
     {
-      "path": "lobby/tilesets/city-damage.png",
-      "role": "tileset",
-      "sha256": "90ec59f5592290ec52b5238a04bb7984a1a7d6ee20501116ba6c3e2d44afc938",
-      "byteLength": 32445
-    },
-    {
       "path": "lobby/tilesets/city-fronts.png",
       "role": "tileset",
       "sha256": "66cef9df11ff12e8f24f3b9f604f2c7958f1333da95c82f47959e811efba9d5b",
@@ -625,6 +625,12 @@
       "role": "tileset",
       "sha256": "f9e93c1b131f1e9b5fffa3ce1728b7445b8f97a4fbb660ac97a5f4898e50a3fe",
       "byteLength": 1115
+    },
+    {
+      "path": "lobby/tilesets/props-authored-everyday-garden.png",
+      "role": "tileset",
+      "sha256": "b29692cee899ec2a929365caa7cfb7d62bb97098abb55862c561c93fe9158f25",
+      "byteLength": 3543
     },
     {
       "path": "lobby/tilesets/props-authored-everyday-home.png",
@@ -1107,12 +1113,6 @@
       "byteLength": 25122
     },
     {
-      "path": "modules/tilesets/city-damage.png",
-      "role": "tileset",
-      "sha256": "90ec59f5592290ec52b5238a04bb7984a1a7d6ee20501116ba6c3e2d44afc938",
-      "byteLength": 32445
-    },
-    {
       "path": "modules/tilesets/city-fronts.png",
       "role": "tileset",
       "sha256": "66cef9df11ff12e8f24f3b9f604f2c7958f1333da95c82f47959e811efba9d5b",
@@ -1345,6 +1345,12 @@
       "role": "tileset",
       "sha256": "f9e93c1b131f1e9b5fffa3ce1728b7445b8f97a4fbb660ac97a5f4898e50a3fe",
       "byteLength": 1115
+    },
+    {
+      "path": "modules/tilesets/props-authored-everyday-garden.png",
+      "role": "tileset",
+      "sha256": "b29692cee899ec2a929365caa7cfb7d62bb97098abb55862c561c93fe9158f25",
+      "byteLength": 3543
     },
     {
       "path": "modules/tilesets/props-authored-everyday-home.png",
@@ -1813,14 +1819,14 @@
     {
       "path": "build-inputs.json",
       "role": "input-snapshot",
-      "sha256": "a911690d370fb944578623bd38b6f3ec3443c3da70fcedea46143dfdd8e676fd",
-      "byteLength": 15004
+      "sha256": "4364b01d53bae22a12d1b6597e4102778e45893f0f9550de40698318706266e3",
+      "byteLength": 15035
     },
     {
       "path": "inputs/asset-catalog.json",
       "role": "input-snapshot",
-      "sha256": "442cce95362e24f610c38571e3d65c04ae147d7444e9efe5d4ae465a63357978",
-      "byteLength": 48957
+      "sha256": "2d14918529a21847ee125b5a8820e812f5e7345b1f9c6b3c10e0e4c7b369f28b",
+      "byteLength": 50316
     },
     {
       "path": "inputs/compatibility/api-world-registry-oracle.json",
@@ -1915,8 +1921,8 @@
     {
       "path": "inputs/runtime-source-manifest.json",
       "role": "input-snapshot",
-      "sha256": "4d6081ce47e2f101c9fae90cd2c35ef95c9cbafd072f4fd07c8dd639af2eaac6",
-      "byteLength": 130740
+      "sha256": "a1e3cf05aa00716b4cf570ae880e9956fa32995e5dc79db5d4cdc4be000091bc",
+      "byteLength": 132389
     },
     {
       "path": "inputs/sprite-prefabs.json",

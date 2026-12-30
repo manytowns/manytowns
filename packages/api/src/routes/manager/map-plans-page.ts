@@ -145,7 +145,10 @@ export function renderMapsPage(rows: readonly MapPlanRow[], options: MapsPageOpt
     .join("\n  ")}`;
 }
 
-export type MapPageConfig = Omit<StudioConfig, "save" | "publish" | "open"> & {
+export type MapPageConfig = Omit<
+  StudioConfig,
+  "save" | "publish" | "open" | "saveShape" | "removeShape"
+> & {
   id: string;
   version: number;
 };
@@ -170,10 +173,10 @@ import { startStudio } from ${JSON.stringify(assets.script)};
 const { id, version: opened, ...config } = JSON.parse(document.getElementById("map-config").textContent);
 let version = opened;
 const failed = (text, more) => Object.assign(new Error(text), more);
-async function send(what, body) {
+async function send(what, body, of = id) {
   let response;
   try {
-    response = await fetch("/manager/maps/" + id + "/" + what, {
+    response = await fetch("/manager/maps/" + (of ? of + "/" : "") + what, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(body),
@@ -202,6 +205,8 @@ config.save = async (plan) => {
 };
 config.publish = () => send("publish", { version });
 config.open = async () => (await send("open", {})).message;
+config.saveShape = (name, shape) => send("shapes", { name, ...shape }, null);
+config.removeShape = (id) => send("remove", {}, "shapes/" + id);
 await startStudio(document.getElementById("studio"), config);
 </script></body></html>`;
 }
