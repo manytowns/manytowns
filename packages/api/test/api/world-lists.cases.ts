@@ -256,6 +256,7 @@ export function registerWorldListCases() {
           .statusCode,
       ).toBe(303);
       const page = await read();
+      expect(page).toContain('id="setting-mill-valley"');
       expect(page).toContain("Coming soon");
       expect(page).toContain("Mill &lt;b&gt;");
       expect(page).toContain("<p>A quiet valley.</p><p>Of millers.</p>");

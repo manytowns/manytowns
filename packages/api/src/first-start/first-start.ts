@@ -17,6 +17,7 @@ import { installEngineSheets, installGameSheets } from "../map-builder/shared-sh
 import { createMapPlansService } from "../routes/manager/map-plans.ts";
 import {
   createNpcRuntimeAdminService,
+  type NpcOwnLook,
   type NpcRuntimeIdentityAdmin,
 } from "../routes/manager/npc-runtimes.ts";
 import { createNpcScenarioAdminService } from "../routes/manager/npc-scenarios.ts";
@@ -35,6 +36,8 @@ export interface Greeter {
   x: number;
   y: number;
   lines: readonly string[];
+  /** Missing: somebody by chance. A part this site doesn't have puts chance in its place too. */
+  look?: NpcOwnLook;
 }
 
 const HEARS_WITHIN = 3;
@@ -110,7 +113,7 @@ async function buildTown(
 
 async function addGreeter(
   { config, db, town: { slug }, authentik }: FirstStart,
-  { name, x, y, lines }: Greeter,
+  { name, x, y, lines, look }: Greeter,
   staffId: string,
   say: (line: string) => void,
 ): Promise<void> {
@@ -149,18 +152,17 @@ async function addGreeter(
     throw new Error(`${name} has nothing to say: ${JSON.stringify(scenario)}`);
   }
   const npcs = createNpcRuntimeAdminService(db, signIns);
-  const made = await npcs.createNpc(
-    {
-      displayName: name,
-      roomPath,
-      scenarioKey: scenario.key,
-      scheduleWindow: null,
-      requireAudience: true,
-      speechGapSeconds: null,
-      startOffsetSeconds: null,
-    },
-    staffId,
-  );
+  const greeter = {
+    displayName: name,
+    roomPath,
+    scenarioKey: scenario.key,
+    scheduleWindow: null,
+    requireAudience: true,
+    speechGapSeconds: null,
+    startOffsetSeconds: null,
+  };
+  let made = await npcs.createNpc({ ...greeter, ...(look && { look }) }, staffId);
+  if (look && made.kind === "create-failed") made = await npcs.createNpc(greeter, staffId);
   if (made.kind !== "created") {
     await db.delete(schema.npcScenarios).where(eq(schema.npcScenarios.key, scenario.key));
     throw new Error(`${name} could not be made: ${made.kind}. Run this again in a minute.`);

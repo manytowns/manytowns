@@ -60,7 +60,7 @@ async function lookHere(db: Db, seed: string, look: Look): Promise<CharacterAppe
   const lost = NEEDED.filter((slot) => !layers[slot] && !layers.dress);
   if (lost.length) {
     const others = materializeGeneratedAppearance({
-      ...{ seed, policy: "starter", bodyType, registryRows, authority: "public" },
+      ...{ seed, policy: "starter", bodyType, skinTint, registryRows, authority: "public" },
     }).layers as Record<string, unknown>;
     for (const slot of lost) if (others[slot]) layers[slot] = others[slot];
   }

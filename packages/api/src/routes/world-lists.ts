@@ -149,7 +149,7 @@ const settingCard = (setting: Setting): string => {
           ? `<p class="site"><a href="${esc(site)}" rel="noopener">${esc(siteWords)}</a><br>${esc(new URL(site).host.replace(/^www\./u, ""))}</p>`
           : ""
       }</div>`;
-  return `<li><section class="setting${scene ? "" : " plain"}" style="${style}">
+  return `<li><section id="setting-${esc(setting.setting)}" class="setting${scene ? "" : " plain"}" style="${style}">
     ${logo ? `<h3><img src="${esc(logo)}" alt="${esc(name)}" width="352"></h3>` : `<h3 class="words">${esc(name)}</h3>`}
     ${sign}</section>${notice ? smallPrint(notice, name) : ""}</li>`;
 };
@@ -163,6 +163,10 @@ const smallPrint = (notice: string, name: string): string => {
       : ""
   }</div>`;
 };
+
+/** A setting's makers' notice belongs wherever the setting is shown. */
+export const settingNotice = (notice: string | null): string =>
+  notice ? `<p class="notice">${withLinks(notice)}</p>` : "";
 
 /** A credit often has to name the page the art is from. */
 const withLinks = (text: string): string =>

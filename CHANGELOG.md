@@ -2,7 +2,7 @@
 
 What changed for people who play or run a game, newest first.
 
-## [Unreleased] (follows 0.2.1)
+## [0.3.0] - 2026-12-30
 
 ### Added
 
@@ -25,6 +25,32 @@ What changed for people who play or run a game, newest first.
 - On a phone held upright, the interaction prompt stays at the bottom instead of covering the character.
   The prompt, movement stick and small panels leave room for each other.
 - On a small tablet, the words on a setting's card no longer cover the middle of its picture.
+
+## [0.2.2] - 2026-12-30
+
+### Changed
+
+- **To update:** a game has to change nothing.
+- **The Manytowns home page shows what setting authors can build.** Switch between the same square in play and in
+  the builder, try a short campfire scene, and see how a setting's rules fit its world. Authors, groups choosing a
+  setting and players have separate paths. Published settings keep their own pictures and notices. The page still
+  opens when the directory is slow, and Help links open the first steps for players.
+- **Better-looking townspeople.** A new NPC, a visitor or a new character in the look editor gets a look by chance. They
+  are now dressed with a plan: NPCs like a farmer, a smith, a cook, a clerk or a neighbor, players in everyday clothes in
+  calm colors. There are all skins, women and men, teens and old people. Nobody gets hooves or armor any more.
+- People who have a look already keep it. A game's own clothes and hair, and what its look guide says, count as before.
+- An NPC staff make starts with any body, not always a man's.
+
+### Added
+
+- The greeter of a first town can have a `look` of their own. See "People without a look of their own" in `docs/art.md`.
+
+### Fixed
+
+- A look guide with a `defaultTint` and no `allowedTints` starts people with that skin. They got "amber".
+
+- In a fresh copy, `regen-assets.py` stopped halfway for a missing file. It now stops at once and names the command to run
+  first.
 
 ## [0.2.1] - 2026-12-30
 
