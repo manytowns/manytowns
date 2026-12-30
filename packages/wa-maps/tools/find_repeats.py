@@ -47,6 +47,8 @@ def _rim(flat: Image.Image, edge: int, inside: int) -> float:
     lines = [flat.crop((x, 0, x + 1, flat.height)) for x in (edge, edge + inside)]
     # Only where the rim has something: beside a leg of a table is nothing.
     there = lines[0].getchannel("A").point(lambda one: 255 if one else 0)
+    if not there.getbbox():
+        return 0.0  # Older versions of Pillow can't take the mean of nothing.
     rim, near = (ImageStat.Stat(line.convert("RGB"), there).mean for line in lines)
     return abs(sum(rim) - sum(near)) / 3
 
