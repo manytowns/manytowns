@@ -17,6 +17,7 @@ import {
   type Entity,
   GID,
   isAddedArt,
+  markLevels,
   type Point,
   type Prop,
   type PropChange,
@@ -28,6 +29,7 @@ import {
 } from "../world/room";
 import { WATER_MS, waterFrames } from "../shared/water";
 import type { Colour } from "../world/soil";
+import { roofsOf, zOf } from "../world/roofs";
 import { has, isRug, isSolid, topUnder } from "../world/props";
 import { stageFloor } from "../world/stage";
 
@@ -247,6 +249,7 @@ export async function readRoom(wamUrl: string) {
     book.learn(wam.entityCollections, prefabsOf(wam.entities)),
     learnGameFlicker(),
   ]);
+  markLevels(map, wam);
   return { wam, map, mapUrl, book };
 }
 
@@ -379,6 +382,9 @@ export async function drawRoom(map: TiledMap, mapUrl: string, wam: Wam, book: Pr
       overhead.push({ depth: box.zIndex, tiles });
   }
 
+  /** How much further in front something is that stands on a roof there. */
+  const liftAt = ({ x, y }: Point) =>
+    zOf(roofsOf(map).at(Math.floor(x / TILE), Math.floor(y / TILE)));
   const isFloor = stageFloor(map, wam);
   const placed: Placed[] = [];
   const sprites = new Map<string, Sprite>();
@@ -422,7 +428,8 @@ export async function drawRoom(map: TiledMap, mapUrl: string, wam: Wam, book: Pr
     sprite.position.set(x, y);
     const prop = book.props.get(prefabRef.id)!;
     const isFlat = isFloor({ x, y }, prop) || isRug(prefabRef.id);
-    const depth = isFlat ? y : y + height + (prop.depthOffset ?? 0);
+    const lift = liftAt({ x: x + width / 2, y: y + height - 1 });
+    const depth = lift + (isFlat ? y : y + height + (prop.depthOffset ?? 0));
     sprite.zIndex = depth;
     if (!isFlat && !isSolid(prop)) small.set(id, depth);
     let isOn = true;
@@ -495,6 +502,7 @@ export async function drawRoom(map: TiledMap, mapUrl: string, wam: Wam, book: Pr
         return [again];
       });
     },
+    liftAt,
     /** How far in front the thing is that stands on this spot. */
     depthAt({ x, y }: Point): number {
       const cell = Math.floor(y / TILE) * map.width + Math.floor(x / TILE);
@@ -523,7 +531,7 @@ export async function drawRoom(map: TiledMap, mapUrl: string, wam: Wam, book: Pr
       drawn.get(name)?.fade(strength);
     },
     /** Puts something among the people, sorted with them by its zIndex. */
-    stand: (one: Container): void => void among.parent?.addChild(one),
+    stand,
     /** The picture of a tileset, also of one that no tile of the map uses. */
     async sheetCalled(name: string): Promise<Texture | undefined> {
       const set = map.tilesets.find((one) => one.name === name);

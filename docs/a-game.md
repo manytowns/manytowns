@@ -475,7 +475,8 @@ open({ figures, sessionOf, app }) {
 
 - `figures.in(roomUrl)` lists everybody, NPCs too: `playerId`, `characterId`, `name`, `x` and `y`, which way each
   one `faces`, `isSitting`, `heldUntil` and `isUnseen`. A place is the middle of a figure, as
-  `WA.player.getPosition()` counts it. Somebody on a chair faces the way the chair does.
+  `WA.player.getPosition()` counts it. Somebody on a chair faces the way the chair does. Whoever is on a roof is where
+  they are drawn, and has a `z` above 0. Two people with a different `z` aren't next to each other.
 - `figures.canSee(roomUrl, one, other)` says whether two people standing there could see each other: no wall and no
   shut door between them, with the room as it is now. Tables, fences and trees don't count. How far it is, how dark,
   and who looks which way is up to your game.
@@ -501,6 +502,32 @@ somebody who drags them, once they are down, does.
 
 `WA.controls.disablePlayerControls()` is still there for a page that needs the keys. It asks the browser, so don't
 rely on it for what your rules decide.
+
+### Ladders, ropes and other crossings
+
+Staff place ladders, ziplines, ropes and rubble in the map maker, and people cross them without your game. When your
+rules have a say, answer `rooms.crossings` in your `Game`:
+
+```ts
+rooms: {
+  crossings: {
+    whyNotCross: async ({ playerId }, { kind }) =>
+      kind === "rope" && (await isHurt(playerId)) ? "Your arm won't hold you." : null,
+    crossed: async ({ playerId, roomUrl }, { id, name }) => {
+      // They came out at the other end.
+    },
+  },
+}
+```
+
+- `whyNotCross` is asked each time somebody sets out, so be quick. The words are shown to that player, and nobody moves.
+- `figures.crossings(roomUrl)` lists what can be crossed in a room, ladders on buildings too: `id`, `kind`, `name`,
+  `from`, `to` and `oneWay`. An end has the tile it is on, and its `height` is above 0 on a roof.
+- `figures.cross(roomUrl, playerId, crossingId)` sends somebody over one, also while you hold them. It answers `false`
+  when they aren't beside an end or can't go. Your game isn't asked about that one, nor told of it.
+
+Dice, falls and damage are yours: roll first, then send them over, or don't. While you hold somebody, the marks
+where crossings start are hidden from them.
 
 ### Hiding somebody
 

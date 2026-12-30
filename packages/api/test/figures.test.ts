@@ -22,6 +22,8 @@ let figures: Figures;
 let asked: any[] = [];
 let answer: (what: any) => unknown = () => true;
 let status = 200;
+let tooHeavy = "";
+const over: object[] = [];
 
 beforeAll(async () => {
   await startApiHarness();
@@ -40,7 +42,19 @@ beforeAll(async () => {
   town = buildApp({
     config: { ...config, gameAdmin },
     db,
-    game: { name: "mill", open: (engine) => ((figures = engine.figures), {}) },
+    game: {
+      name: "mill",
+      open: (engine) => {
+        figures = engine.figures;
+        return {
+          crossings: {
+            whyNotCross: async ({ playerId }, { name }) =>
+              playerId === tooHeavy ? `The ${name} won't hold you.` : null,
+            crossed: (who, crossing) => void over.push({ ...who, id: crossing.id }),
+          },
+        };
+      },
+    },
   });
   await town.ready();
 }, 120_000);
@@ -120,6 +134,37 @@ it("asks for what a game wants done, within bounds", async () => {
   const before = asked.length;
   expect(await figures.sit(roomUrl, crypto.randomUUID())).toBe(false);
   expect(asked).toHaveLength(before);
+});
+
+it("sends people over a crossing, and lists what there is", async () => {
+  const ada = await person("Ada");
+  answer = () => true;
+  expect(await figures.cross(roomUrl, ada.id, "rope-1")).toBe(true);
+  expect(asked.at(-1).deed).toEqual({ do: "cross", crossing: "rope-1" });
+  answer = () => [];
+  expect(await figures.crossings(roomUrl)).toEqual([]);
+  expect(asked.at(-1)).toEqual({ room: roomUrl, ask: "crossings" });
+});
+
+it("asks the game who may cross, and tells it who did", async () => {
+  const [ada, bo] = [await person("Ada"), await person("Bo")];
+  tooHeavy = bo.id;
+  const crossing = { id: "rope-1", kind: "rope", name: "Rope" };
+  const send = async (payload: object, from = town) => {
+    const reply = await from.inject({
+      ...{ method: "POST", url: "/api/map-crossing", payload },
+      headers: { authorization: TOKEN },
+    });
+    return reply.json();
+  };
+  const about = (who: string) => ({ playUri: roomUrl, who, crossing });
+  expect(await send(about(ada.gameUserUuid))).toEqual({ whyNot: null });
+  expect(await send(about(bo.gameUserUuid))).toEqual({ whyNot: "The Rope won't hold you." });
+  expect(over).toEqual([]);
+  await send({ ...about(ada.gameUserUuid), isOver: true });
+  expect(over).toEqual([{ playerId: ada.id, roomUrl, id: "rope-1" }]);
+  expect(await send(about(bo.gameUserUuid), app), "a game with no say").toEqual({ whyNot: null });
+  expect(await send({ playUri: roomUrl })).toHaveProperty("error");
 });
 
 it("throws while the game server doesn't answer", async () => {

@@ -15,6 +15,8 @@ export interface RoomMap {
   costs: Float64Array;
   /** Avatar positions a newcomer may start from. Never empty. */
   entryPoints: readonly WorldPoint[];
+  /** Where a step also leads: over a ladder, a rope or the like, by the cell it starts from. */
+  crossings: ReadonlyMap<number, readonly number[]>;
   /** Every lamp in the room, compiled in or placed in the editor. */
   lamps: readonly Lamp[];
 }
@@ -45,6 +47,8 @@ const FLOOR = 1;
 export const EXIT = 100;
 const AREA = 50;
 const DIAGONAL = 1.4;
+/** What a crossing costs on top of its length: nobody takes one to save a few steps. */
+const CROSSING = 6;
 /** An avatar's position is its picture's centre; its feet are this far below. */
 export const FEET_OFFSET_PX = 16;
 /** Half of the avatar's 16 px hitbox, kept inside the tile it stops on. */
@@ -183,9 +187,34 @@ export function buildRoomMap(wam: Json, tiled: Json, collections: readonly Json[
   return {
     ...map,
     costs,
+    crossings: readCrossings(tiled, map),
     entryPoints: entryPoints(wam, layers, { ...map, costs }),
     lamps: readLamps(wam, tiled, propFootprints(collections), map),
   };
+}
+
+/**
+ * Where the map's crossings lead (packages/wa-maps/src/crossings.ts). NPCs stay on the ground, so
+ * those with an end on a roof are left out.
+ */
+function readCrossings(tiled: Json, { width }: { width: number }): Map<number, number[]> {
+  const ways = new Map<number, number[]>();
+  const written = property(tiled, "crossings");
+  if (typeof written !== "string") return ways;
+  const roofs = property(tiled, "roofs");
+  const floors = list(record(typeof roofs === "string" ? JSON.parse(roofs) : {}).roofs).flatMap(
+    ({ floor }) => floor as [x: number, y: number, w: number][],
+  );
+  const isRoof = ([x, y]: readonly number[]) =>
+    floors.some(([left, row, w]) => row === y && x! >= left && x! < left + w);
+  for (const { from, to, oneWay } of list(JSON.parse(written))) {
+    const ends = [from, to] as [number, number][];
+    if (ends.some(isRoof)) continue;
+    const [start, end] = ends.map(([x, y]) => y * width + x) as [number, number];
+    ways.set(start, [...(ways.get(start) ?? []), end]);
+    if (!oneWay) ways.set(end, [...(ways.get(end) ?? []), start]);
+  }
+  return ways;
 }
 
 /** The props placed in the editor that block, and the cells each one blocks. */
@@ -357,7 +386,7 @@ function rectangle(area: Json): { x: number; y: number; width: number; height: n
     : null;
 }
 
-type Grid = Omit<RoomMap, "entryPoints" | "lamps">;
+type Grid = Omit<RoomMap, "entryPoints" | "lamps" | "crossings">;
 
 /** The same order the client looks in: a default start area, then the start layer. */
 function entryPoints(wam: Json, layers: readonly Json[], map: Grid): WorldPoint[] {
@@ -410,11 +439,13 @@ export function findRoute(map: RoomMap, from: WorldPoint, target: WorldPoint): W
   if (start === null || goal === null || map.costs[goal] === Infinity) return null;
   const column = (cell: number): number => cell % map.width;
   const row = (cell: number): number => Math.floor(cell / map.width);
-  const remaining = (cell: number): number => {
-    const across = Math.abs(column(cell) - column(goal));
-    const down = Math.abs(row(cell) - row(goal));
+  /** By the way a crow would fly from one cell to the other. */
+  const between = (one: number, other: number): number => {
+    const across = Math.abs(column(one) - column(other));
+    const down = Math.abs(row(one) - row(other));
     return Math.max(across, down) + (DIAGONAL - 1) * Math.min(across, down);
   };
+  const remaining = (cell: number): number => between(cell, goal);
 
   const spent = new Map([[start, 0]]);
   const cameFrom = new Map<number, number>();
@@ -425,6 +456,16 @@ export function findRoute(map: RoomMap, from: WorldPoint, target: WorldPoint): W
     if (cell === goal) break;
     if (settled.has(cell)) continue;
     settled.add(cell);
+    const step = (next: number, cost: number): void => {
+      const total = spent.get(cell)! + cost;
+      if (total >= (spent.get(next) ?? Infinity)) return;
+      spent.set(next, total);
+      cameFrom.set(next, cell);
+      open.push(next, total + remaining(next));
+    };
+    for (const next of map.crossings.get(cell) ?? []) {
+      if (map.costs[next] !== Infinity) step(next, between(cell, next) + CROSSING);
+    }
     for (const [right, down] of STEPS) {
       const nextColumn = column(cell) + right;
       const nextRow = row(cell) + down;
@@ -440,11 +481,7 @@ export function findRoute(map: RoomMap, from: WorldPoint, target: WorldPoint): W
       ) {
         continue;
       }
-      const total = spent.get(cell)! + map.costs[next]! * (diagonal ? DIAGONAL : 1);
-      if (total >= (spent.get(next) ?? Infinity)) continue;
-      spent.set(next, total);
-      cameFrom.set(next, cell);
-      open.push(next, total + remaining(next));
+      step(next, map.costs[next]! * (diagonal ? DIAGONAL : 1));
     }
   }
   if (goal !== start && !cameFrom.has(goal)) return null;

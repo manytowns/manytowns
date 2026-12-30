@@ -1,12 +1,15 @@
 /**
- * Iron on the front of a brick building: balconies, galleries on posts, and a fire escape. Worked
+ * Iron on the front of a brick building or a flat block: balconies, galleries on posts, and a fire escape. Worked
  * out from the record alone, so that the map build draws exactly what the Maps page shows
  * (building-footprint.ts).
  *
  * A balcony stands out over the ground before the wall, one tile deep, or two on posts. It is
  * drawn over whoever walks under it; only the foot of a post is in the way.
  */
+import { blockGroup, covers } from "./building-assembly.ts";
 import {
+  blockStoreys,
+  blockWallRows,
   FIRE_ESCAPE_WIDTH,
   STOREFRONT_ROWS,
   upperFloors,
@@ -43,9 +46,11 @@ type Balcony = NonNullable<BuildingRecord["balconies"]>[number];
 
 /** Rows from the ground up to the floor of an upper storey, the first over the street being 1. */
 const riseOf = (record: BuildingRecord, floor: number): number =>
-  record.storefront
-    ? STOREFRONT_ROWS + (floor - 1) * (WALL_VICTORIAN.rowsPerFloor + 1)
-    : floor * (WALL_VICTORIAN.rowsPerFloor + 1);
+  record.kind === "block"
+    ? blockStoreys(record)[floor]!
+    : record.storefront
+      ? STOREFRONT_ROWS + (floor - 1) * (WALL_VICTORIAN.rowsPerFloor + 1)
+      : floor * (WALL_VICTORIAN.rowsPerFloor + 1);
 
 const depthOf = ({ posts }: Balcony): number => (posts ? 2 : 1);
 
@@ -142,8 +147,8 @@ function balconyCells(record: BuildingRecord, balcony: Balcony, base: number): I
 }
 
 /** A landing at every upper floor, steps between them that turn at each, and a ladder that stops
- * short of the street. */
-function escapeCells(record: BuildingRecord, base: number): IronCell[] {
+ * short of the street, or of the roof `low` rows up that the wall stands on. */
+function escapeCells(record: BuildingRecord, base: number, low = 0): IronCell[] {
   const x = record.x + record.fireEscape!.col;
   const cells: IronCell[] = [];
   const put = (layer: IronCell["layer"], y: number, city: CityPiece, only?: readonly number[]) => {
@@ -156,22 +161,25 @@ function escapeCells(record: BuildingRecord, base: number): IronCell[] {
     }
   };
   const floors = upperFloors(record);
+  const lowest = Array.from({ length: floors }, (_, i) => i + 1).find(
+    (floor) => riseOf(record, floor) > low,
+  )!;
   // The steps down from a landing go right (A) and left (B) by turns.
   let steps: "A" | "B" = "A";
-  for (let floor = floors; floor >= 1; floor--) {
+  for (let floor = floors; floor >= lowest; floor--) {
     const y = base - riseOf(record, floor) + 1;
     const came: "A" | "B" = steps === "A" ? "B" : "A";
     put("railing", y - 1, "BALCONY_SIDES_TOP", [0, 2]);
     put("railing", y, "BALCONY_RAILING");
-    if (floor > 1) {
+    if (floor > lowest) {
       put("balcony", y, floor === floors ? `ESCAPE_TOP_${steps}` : `ESCAPE_BETWEEN_${steps}`);
       put("balcony", y + 1, `ESCAPE_FLIGHT_${steps}`);
       steps = came;
       continue;
     }
-    put("balcony", y, floors === 1 ? "ESCAPE_ONLY" : `ESCAPE_LAST_${came}`);
-    const ladder = floors > 1 && came === "B" ? FIRE_ESCAPE_WIDTH - 1 : 0;
-    for (let row = y + 1; row <= base; row++) {
+    put("balcony", y, floors === lowest ? "ESCAPE_ONLY" : `ESCAPE_LAST_${came}`);
+    const ladder = floors > lowest && came === "B" ? FIRE_ESCAPE_WIDTH - 1 : 0;
+    for (let row = y + 1; row <= base - low; row++) {
       const piece = { city: "ESCAPE_LADDER" } as const;
       cells.push({ layer: "balcony", x: x + ladder, y: row, piece, col: 0, row: 0 });
     }
@@ -190,4 +198,66 @@ export function buildingIronwork(record: BuildingRecord): Ironwork[] {
     add(base + depthOf(balcony), balconyCells(record, balcony, base));
   }
   return [...rows].map(([row, cells]) => ({ row, cells }));
+}
+
+/**
+ * The same for flat blocks that are drawn together. Iron hangs only where all of the wall behind it
+ * is seen, and `unseen` counts what is left out. A block on the roof of another has the lower roof
+ * before it, so its iron goes over that, and its fire escape ends there.
+ */
+export function blockIronwork(blocks: readonly BuildingRecord[]): {
+  ironwork: Ironwork[];
+  unseen: number;
+} {
+  const rows = new Map<number, IronCell[]>();
+  let unseen = 0;
+  if (!blocks.some(({ balconies, fireEscape }) => balconies?.length || fireEscape)) {
+    return { ironwork: [], unseen };
+  }
+  const { cells } = blockGroup(blocks);
+  // A piece of a corner lies over the wall behind it, so the last one is what is seen.
+  const seen = new Map(cells.map((cell) => [`${cell.x},${cell.y}`, cell]));
+  const front = Math.max(...blocks.map(({ y, depth }) => y + depth - 1));
+  /** Whether people walk on the roof right before this tile of a front, and so before its iron. */
+  const isWalked = (x: number, y: number, height: number) =>
+    blocks.some(
+      (one) => one.terrace && blockWallRows(one) === height && covers(one, x, y),
+    );
+  blocks.forEach((block, of) => {
+    const base = block.y + block.depth - 1;
+    /** Whether these rows of its wall are seen, counted up from the ground. */
+    const isSeen = (col: number, w: number, from: number, to: number) =>
+      Array.from({ length: w * (to - from + 1) }, (_, i) => {
+        const cell = seen.get(`${block.x + col + (i % w)},${base - from - Math.floor(i / w)}`);
+        return cell?.of === of && cell.kind === "wall" && cell.bent === undefined && !cell.gone;
+      }).every(Boolean);
+    /** The lowest row that is seen all along these columns. */
+    const lowOf = (col: number, w: number) => {
+      let low = blockStoreys(block).at(-1)!;
+      while (low > 0 && isSeen(col, w, low - 1, low - 1)) low--;
+      return low;
+    };
+    const add = (col: number, depth: number, low: number, iron: readonly IronCell[]) => {
+      const isOver = low > 0 && !isWalked(block.x + col, base + 1, low);
+      const row = (isOver ? front : base) + depth;
+      rows.set(row, [...(rows.get(row) ?? []), ...iron]);
+    };
+    if (block.fireEscape) {
+      const { col } = block.fireEscape;
+      const top = blockStoreys(block).at(-1)!;
+      const low = lowOf(col, FIRE_ESCAPE_WIDTH);
+      if (low < top && isSeen(col, FIRE_ESCAPE_WIDTH, low, top + 1)) {
+        add(col, 1, low, escapeCells(block, base, low));
+      } else unseen++;
+    }
+    for (const balcony of block.balconies ?? []) {
+      const { col, w, posts } = balcony;
+      const rise = riseOf(block, balcony.floor);
+      const low = posts ? 0 : lowOf(col, w);
+      if (low < rise && isSeen(col, w, posts ? 0 : rise - 1, rise + 1)) {
+        add(col, depthOf(balcony), low, balconyCells(block, balcony, base));
+      } else unseen++;
+    }
+  });
+  return { ironwork: [...rows].map(([row, iron]) => ({ row, cells: iron })), unseen };
 }

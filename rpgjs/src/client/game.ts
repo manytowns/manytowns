@@ -39,6 +39,8 @@ import {
   type LurkNews,
 } from "../../../packages/api/src/chat/rp-lurk-view";
 import { parseNoise } from "../shared/sounds";
+import { waysThere } from "../world/crossings";
+import { reaching } from "../world/paths";
 import { roundCorner } from "../world/corners";
 import { type Doorway, inPixels } from "../world/doors";
 import { type Facing, facingOf } from "../world/facing";
@@ -59,6 +61,8 @@ import Room from "./room.ce";
 import { roomLight } from "./room-light";
 import { OVER_DARK, roomDark } from "./dark";
 import { leading } from "./leading";
+import { type CrossNote, crossings } from "./crossings";
+import { crossingMarks, ropesOf } from "./crossing-marks";
 import { lanternButton } from "./lantern";
 import { look } from "./look";
 import { lookingKeys } from "./looking";
@@ -106,6 +110,16 @@ import { UNSEEN } from "../server/unseen";
 import type { VoicePass } from "../server/voice-server";
 import { NORMAL, voices } from "./voice";
 import { placing } from "./placing";
+import {
+  heightOf,
+  heightPressed,
+  onGroundOnly,
+  overGround,
+  roofsOf,
+  standingAt,
+  standingThere,
+  zOf,
+} from "../world/roofs";
 import { reached } from "../world/reach";
 import { SEATED, type Seat, type Seated, SITS } from "../world/seats";
 import { walking } from "./walk";
@@ -292,7 +306,16 @@ async function prepare(entrance: Entrance, { moved, remembered }: Told) {
   const { wam, map, mapUrl, book } = await readRoom(entrance.wamUrl);
   const { props } = book;
   const drawn = await drawRoom(map, mapUrl, wam, book);
+  for (const rope of ropesOf(map)) drawn.stand(rope);
   let grid = gridOf(map, wam, props);
+  /** The same on the roofs, by how high they are. */
+  const roofGrids = new Map<number, number[][]>();
+  const gridAt = (height: number): number[][] => {
+    if (!height) return grid;
+    let known = roofGrids.get(height);
+    if (!known) roofGrids.set(height, (known = gridOf(map, wam, props, height)));
+    return known;
+  };
   const fronts = frontDoors(map, wam);
   const doors = indoorDoors({
     map,
@@ -318,14 +341,14 @@ async function prepare(entrance: Entrance, { moved, remembered }: Told) {
     );
   return {
     entrance,
-    /** What stops people, with these doors shut. */
-    gridWith: (shut: Box[]) =>
-      grid.map((line, row) =>
-        line.map((solid, column) => (solid || isIn(shut, column, row) ? 1 : 0)),
+    /** What stops people this high, with these doors shut. Those are all on the ground. */
+    gridWith: (shut: Box[], height = 0) =>
+      gridAt(height).map((line, row) =>
+        line.map((solid, column) => (solid || (!height && isIn(shut, column, row)) ? 1 : 0)),
       ),
     /** The same for one square. Off the map nobody can stand. */
-    isSolid: (shut: Box[], column: number, row: number): boolean =>
-      grid[row]?.[column] !== 0 || isIn(shut, column, row),
+    isSolid: (shut: Box[], height: number, column: number, row: number): boolean =>
+      gridAt(height)[row]?.[column] !== 0 || (!height && isIn(shut, column, row)),
     wam,
     map,
     mapUrl,
@@ -343,6 +366,7 @@ async function prepare(entrance: Entrance, { moved, remembered }: Told) {
     async changeProps(change: PropChange): Promise<void> {
       await drawn.changeProps(change);
       grid = gridOf(map, wam, props);
+      roofGrids.clear();
       doors.placeAgain(grid, soundMapOf(map, wam, props));
     },
     doors,
@@ -429,7 +453,7 @@ export async function play(
           sceneMap: {
             onPhysicsInit(scene: typeof engine.sceneMap) {
               scene.replaceStreamedStaticHitboxes("props", here.propWalls());
-              scene.replaceStreamedStaticHitboxes("doors", shutDoors);
+              scene.replaceStreamedStaticHitboxes("doors", onGroundOnly(here.map, shutDoors));
             },
           },
         } as any,
@@ -452,9 +476,10 @@ export async function play(
   /** Players, and the NPCs among them. */
   const people = () =>
     Object.entries<any>({ ...engine.sceneMap.players(), ...engine.sceneMap.events() });
+  const footOf = (one: any): Point => ({ x: one.x(), y: one.y(), z: one.z() });
   const feet = (): Point | undefined => {
     const me = engine.sceneMap.players()[engine.playerIdSignal()];
-    return me && { x: me.x(), y: me.y() };
+    return me && footOf(me);
   };
 
   const settling = settle({
@@ -480,9 +505,16 @@ export async function play(
     settling.forget();
     engine.interruptCurrentPlayerMovement();
     engine.applyAuthoritativeState(spot);
+    raise(spot.z);
+  };
+  /** RPG-JS leaves how high they are to the server's next news. */
+  const raise = (z?: number) => {
+    if (z !== undefined) engine.sceneMap.players()[engine.playerIdSignal()]?.z.set(z);
   };
   /** Puts their feet there, and has the server do the same. */
-  const put = (spot: Point) => {
+  const put = (to: Point) => {
+    climbs.stop();
+    const spot = standingThere(here.map, to);
     putHere(spot);
     socket.emit("teleport", spot);
   };
@@ -511,7 +543,7 @@ export async function play(
     },
     picture: () => here.entrance.picture,
     teleport: (to) => put(fromMiddle(to)),
-    walk: (to, speed) => legs.to(to, speed),
+    walk: (to, speed) => legs.to(toMiddle(standingAt(here.map, fromMiddle(to))), speed),
     slow: (pace) => legs.slow(pace),
     sky: (asked) => {
       const { isOutside } = Object(asked) as { isOutside?: unknown };
@@ -561,14 +593,13 @@ export async function play(
     send: (message, data) => socket.emit(message, data),
     go,
     leaveFor,
-    places: () =>
-      Object.fromEntries(people().map(([id, one]) => [id, toMiddle({ x: one.x(), y: one.y() })])),
+    places: () => Object.fromEntries(people().map(([id, one]) => [id, toMiddle(footOf(one))])),
     hideBodies: (ids) => moves.fight(ids),
     offerFor: (id) => fallen.offerFor(id),
     choose: (look) => places.choose(look),
   });
   const held = {
-    ...{ byScript: false, byDragger: false, byPlacing: false, byDoor: false },
+    ...{ byScript: false, byDragger: false, byPlacing: false, byDoor: false, byCrossing: false },
     /** The game's own server keeps them there. */
     byGame: false,
   };
@@ -607,7 +638,7 @@ export async function play(
     me: () => middle(),
     reached: (at) => {
       const me = middle();
-      return me ? reached(here.doors.sound(), me, at) : "far";
+      return me ? reached(here.doors.sound(), me, at, here.map) : "far";
     },
     holdStill(on) {
       if (on) legs.stop();
@@ -624,7 +655,10 @@ export async function play(
       if (on) legs.stop();
       holdStill({ byDragger: on });
     },
-    put: (at) => engine.applyAuthoritativeState(at),
+    put(at) {
+      engine.applyAuthoritativeState(at);
+      raise(at.z);
+    },
     come: async (url) => {
       await go(url, true);
       return isMoving;
@@ -663,6 +697,26 @@ export async function play(
   socket.on("busy", (now: Busy) => (busy = now));
   socket.on("pulled", fallen.pulled);
   socket.on("drag", (note: DragNote) => void fallen.told(note));
+
+  const climbs = crossings({
+    map: () => here.map,
+    feet: () => (isInside && !isMoving ? feet() : undefined),
+    isHeld: () =>
+      engine.stopProcessingInput ||
+      moves.isFight() ||
+      fallen.isDown(engine.playerIdSignal()) ||
+      !!seats.seatOf(engine.playerIdSignal()),
+    held: (on) => holdStill({ byCrossing: on }),
+    put: putHere,
+    send: (id) => socket.emit("climb", id),
+    screen: scripts.screen,
+  });
+  socket.on("climb", (note: CrossNote) => climbs.told(note));
+
+  const marks = crossingMarks({
+    here: () => (isInside ? { map: here.map, ...here.drawn } : undefined),
+    isHidden: () => moves.isFight() || held.byGame,
+  });
 
   let toldSitting = (_isSitting: boolean) => {};
   const seats = seatsHere({
@@ -704,6 +758,7 @@ export async function play(
       seats.leave();
       fallen.leave();
       kept.leave();
+      climbs.stop();
       busy = {};
       amUnseen = false;
       lantern.leave();
@@ -766,7 +821,7 @@ export async function play(
   // The server stops people at shut doors. Knowing where, our own steps stop there at once.
   socket.on("doors", (shut: Box[]) => {
     shutDoors = shut;
-    engine.sceneMap.replaceStreamedStaticHitboxes("doors", shut);
+    engine.sceneMap.replaceStreamedStaticHitboxes("doors", onGroundOnly(here.map, shut));
   });
   const layProps = () => engine.sceneMap.replaceStreamedStaticHitboxes("props", here.propWalls());
   let propsLaid = Promise.resolve();
@@ -775,23 +830,24 @@ export async function play(
       .then(async () => {
         const there = here;
         if (change.room !== there.entrance.id) return;
-        const before = there.gridWith([]);
+        const height = () => heightOf(feet() ?? { x: 0, y: 0 });
+        const [level, before] = [height(), there.gridWith([], height())];
         await there.changeProps(change);
         if (here !== there || !isInside) return;
         layProps();
-        stepAside(before);
+        if (height() === level) stepAside(before, level);
         editor.look();
       })
       .catch((error) => console.error("Could not change the props", error));
   });
   /** Something solid was put down right on them. */
-  function stepAside(before: number[][]): void {
+  function stepAside(before: number[][], height: number): void {
     const at = middle();
     if (!at) return;
-    const [now, cell] = [here.gridWith([]), cellOf(at)];
+    const [now, cell] = [here.gridWith([], height), cellOf(at)];
     const isUnder = (grid: number[][]) => grid[cell[1]]?.[cell[0]] === 1;
     const free = isUnder(now) && !isUnder(before) && squareAside(before, now, cell);
-    if (free) put(fromMiddle(middleOf(free)));
+    if (free) put({ ...fromMiddle(middleOf(free)), z: zOf(height) });
   }
   socket.on("seats", seats.changed);
   const back = backButton(overMap(), () => location.reload());
@@ -803,16 +859,19 @@ export async function play(
       people,
       remembered,
       seats: free,
+      z,
     }: {
       people: Person[];
       remembered: Record<string, unknown>;
       seats: Seat[];
+      z: number;
     }) => {
       const { entrance, wam, map, mapUrl, drawn, dark, doors } = here;
       const { name, uuid, tags, token } = entrance;
       document.title = `${entrance.roomName} · ${SITE_NAME}`;
       isMoving = false;
       isInside = true;
+      raise(z);
       holdStill({ byDoor: false });
       layProps();
       standingIn = undefined;
@@ -853,7 +912,7 @@ export async function play(
       const before = placeBefore(entrance.room);
       if (!before) return;
       const { x, y } = toMiddle(before);
-      const isSolid = here.gridWith([])[Math.floor(y / TILE)]?.[Math.floor(x / TILE)];
+      const isSolid = here.isSolid([], heightOf(before), ...cellOf({ x, y }));
       // Something may stand there since the map changed: then they stay at the way in.
       if (isSolid) return;
       put(before);
@@ -866,9 +925,14 @@ export async function play(
     const at = isInside && feet();
     return at ? toMiddle(at) : undefined;
   };
+  /** For the rain: over a roof they are under none. */
+  const underRoof = () => {
+    const at = middle();
+    return at && !heightOf(at) ? at : undefined;
+  };
   const lookAround = () => {
     if (!isInside) return;
-    here.weather.look(middle(), here.light.darkness());
+    here.weather.look(underRoof(), here.light.darkness());
     here.light.look();
   };
   // Their own keys and stick come first: they end a walk of the figure's own.
@@ -878,13 +942,17 @@ export async function play(
     const at = isInside && feet();
     const { direction = input?.input, vector = WAYS[direction] } = Object(input?.input);
     const turned =
-      at && vector && roundCorner(at, vector, (...square) => here.isSolid(shutDoors, ...square));
+      at &&
+      vector &&
+      roundCorner(at, vector, (...square) => here.isSolid(shutDoors, heightOf(at), ...square));
     return walk(turned ? { input: { type: "move", direction, vector: turned } } : input);
   };
-  engine.processInput = (input: unknown) => {
+  engine.processInput = (input: any) => {
     if (!engine.stopProcessingInput) {
       legs.stop();
       lookBack();
+      const { direction = input?.input, vector = WAYS[direction] } = Object(input?.input);
+      if (vector && climbs.walks(vector)) return;
     }
     return process(input);
   };
@@ -912,7 +980,9 @@ export async function play(
   });
   const legs = walking({
     at: middle,
-    grid: () => here.gridWith(shutDoors),
+    map: () => here.map,
+    grid: (height) => here.gridWith(shutDoors, height),
+    cross: climbs.cross,
     placeOf: (id) => scripts.places()[id],
     put: (to) => put(fromMiddle(to)),
     setPace(pace) {
@@ -955,7 +1025,10 @@ export async function play(
     muffler: (door) => here.doors.muffler(door),
   });
   const sounds = roomSounds({
-    me: middle,
+    me: () => {
+      const at = middle();
+      return at && overGround(at);
+    },
     areas: () => here.named,
     burning: () => here.light.burning(),
     hearing,
@@ -1007,13 +1080,21 @@ export async function play(
   const voice = voices({
     me: () => {
       const at = middle();
-      return at && { id: engine.playerIdSignal(), uuid: here.entrance.uuid, state: {}, ...at };
+      return (
+        at && {
+          id: engine.playerIdSignal(),
+          uuid: here.entrance.uuid,
+          state: {},
+          ...overGround(at),
+        }
+      );
     },
     others: () => {
       const places = isInside ? scripts.places() : {};
       return scripts.people().flatMap((one) => {
         const at = places[one.id];
-        return at && !one.isNpc ? [{ id: one.id, uuid: one.uuid, state: one.state, ...at }] : [];
+        const { id, uuid, state } = one;
+        return at && !one.isNpc ? [{ id, uuid, state, ...overGround(at) }] : [];
       });
     },
     hearing,
@@ -1066,13 +1147,15 @@ export async function play(
     // The spot is on the ground, and a figure's middle is above it.
     if (!spot || !canWalk) return;
     const [column, row] = [Math.floor(spot.x / TILE), Math.floor(spot.y / TILE)];
-    const isDoor = here.fronts.some(
+    const door = here.fronts.find(
       ({ x, y, width }) =>
         row === Math.round(y / TILE) &&
         column >= Math.round(x / TILE) &&
         column < Math.round((x + width) / TILE),
     );
-    legs.near({ x: spot.x, y: spot.y - MIDDLE_ABOVE_FEET }, isDoor);
+    const from = heightOf(feet() ?? { x: 0, y: 0 });
+    const height = door ? (door.level ?? 0) : heightPressed(here.map, [column, row], from);
+    legs.near({ x: spot.x, y: spot.y - MIDDLE_ABOVE_FEET, z: zOf(height) }, !!door);
   };
   const ground = document.getElementById("rpg")!;
   ground.addEventListener("pointerdown", (event) => (pressed = event), true);
@@ -1102,6 +1185,8 @@ export async function play(
     if (isTouch && timeStamp - pressed.timeStamp > TAP_MS) return;
     const spot = mayPress && isInside && onMap(clientX, clientY);
     if (spot && seats.press(spot)) return;
+    const crossing = spot && !engine.stopProcessingInput && marks.at(spot);
+    if (crossing) return legs.over(crossing);
     if (isTouch) walkTo(clientX, clientY);
   });
   ground.addEventListener("contextmenu", (event) => {
@@ -1123,13 +1208,35 @@ export async function play(
   const watched = watchedGround(me, canSee);
   /** To what a page says is next. It says so for as long as it is. */
   const way = watchedGround(me, undefined, 30_000);
+  /** The crossing on the way there, or the goal itself when they can walk to it. */
+  const crossingBefore = (goal: Box & { level?: number }, at: Point): Box => {
+    const end = cellOf({
+      x: goal.x + goal.width / 2,
+      y: goal.y + goal.height / 2 - MIDDLE_ABOVE_FEET,
+    });
+    const isReached = reaching((height) => here.gridWith(shutDoors, height));
+    const [way] =
+      waysThere(
+        here.map,
+        { cell: cellOf(at), height: heightOf(at) },
+        { cell: end, height: goal.level ?? roofsOf(here.map).at(...end) },
+        // A door is a square no way ends on.
+        (height, start, [column, row]) =>
+          isReached(height, start, [column, row]) || isReached(height, start, [column, row + 1]),
+      ) ?? [];
+    if (!way) return goal;
+    const [column, row] = way.near.cell;
+    return { x: column * TILE, y: row * TILE, width: TILE, height: TILE };
+  };
   const lead = leading({
     me,
     here: () => ({
       ground: here.drawn.ground,
       wamUrl: here.entrance.wamUrl,
       exits: here.exits,
-      grid: here.gridWith(shutDoors),
+      grid: here.gridWith(shutDoors, heightOf(me() ?? { x: 0, y: 0 })),
+      stand: here.drawn.stand,
+      first: crossingBefore,
     }),
     isLed: () => way.isGoalShown() || watched.isGoalShown(),
     changed: scripts.leadChanged,
@@ -1192,7 +1299,7 @@ export async function play(
         .filter(([id]) => id === mine || players.has(id))
         .map(([id, one]) => ({
           id,
-          ...toMiddle({ x: one.x(), y: one.y() }),
+          ...toMiddle(footOf(one)),
           hasLantern: id === mine ? lantern.isLit() : states.get(id)?.[LANTERN] === true,
           isHiding: hiding.includes(uuids.get(id) ?? ""),
         })),
@@ -1207,8 +1314,10 @@ export async function play(
       people().map(([id, one]) => [id, String(one.graphics()[0] ?? "").slice(PERSON.length)]),
     );
     for (const [id, one] of people()) {
-      const spot = toMiddle({ x: one.x(), y: one.y() });
-      const isSeen = id === mine || (!here.doors.hides(spot) && !here.dark.hides(spot));
+      const spot = toMiddle(footOf(one));
+      const isUp = heightOf(spot) > 0;
+      const isIn = !isUp && here.doors.hides(spot);
+      const isSeen = id === mine || (!isIn && !here.dark.hides(spot));
       if (id !== mine) showPerson(id, isSeen);
       if (isSeen) inSight.add(id);
       const isUnseen = id === mine ? amUnseen : states.get(id)?.[UNSEEN] === true;
@@ -1216,7 +1325,7 @@ export async function play(
       const does = busy[accountOf(id === mine ? here.entrance.uuid : (uuids.get(id) ?? ""))];
       showBusy(id, [isUnseen && "Unseen", does].filter(Boolean).join(", "));
       // Whoever hides, or fights on the board, must not be given away by their feet.
-      if (isSeen && !fallen.isDown(id) && !moves.isBoarded(id))
+      if (isSeen && !isUp && !fallen.isDown(id) && !moves.isBoarded(id))
         walkers.set(id, { x: spot.x, y: spot.y + MIDDLE_ABOVE_FEET });
     }
     here.tracks.look(

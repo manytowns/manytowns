@@ -4,6 +4,7 @@ import {
   allLayers,
   FEET,
   feetOf,
+  fromMiddle,
   type Point,
   property,
   type PropChange,
@@ -24,9 +25,26 @@ import { EMOTES } from "../world/emotes";
 import { paceOf, quicken, WALK } from "../world/pace";
 import { mindBusy } from "./busy";
 import { type Cast, castOf, type Npc } from "./cast";
-import { Direction } from "@rpgjs/common";
+import { Animation, Direction } from "@rpgjs/common";
 import { feetAreIn } from "../world/doors";
 import type { Facing } from "../world/facing";
+import {
+  type Crossed,
+  type Crossing,
+  crossingsOf,
+  type End,
+  howOver,
+  lookOver,
+  onWay,
+  outOf,
+  sagOf,
+  STEPS_PX,
+  type Way,
+  wayAt,
+  waysOver,
+  wayTakes,
+} from "../world/crossings";
+import { heightOf, standingAt, standingThere } from "../world/roofs";
 import { canSee, withShut } from "../world/reach";
 import { SEATED, seatNear, SITS } from "../world/seats";
 import { hasWheels, movesOf } from "../../../packages/api/src/chat/rp-moves";
@@ -68,6 +86,7 @@ const MOST = {
   props: 60,
   drag: 10,
   sit: 20,
+  climb: 20,
 };
 const PER_MS = 10_000;
 /** What a room script sends when it moved a door. */
@@ -157,7 +176,9 @@ const holdOn = (player: RpgPlayer) => {
 export const fallen = mindFallen(
   (map, at) => {
     const { x, y } = feetOf(at);
-    const isWall = rooms.get(nameOf(map))?.grid[Math.floor(y / TILE)]?.[Math.floor(x / TILE)];
+    const [room, height] = [rooms.get(nameOf(map)), heightOf(at)];
+    const grid = height ? room?.roofGrids[height] : room?.grid;
+    const isWall = grid?.[Math.floor(y / TILE)]?.[Math.floor(x / TILE)];
     return !!isWall || doors.shut(map).some((door) => feetAreIn(at, door));
   },
   (player) => !!holdOn(player),
@@ -176,7 +197,160 @@ function showOf(map: any, id: string, name: string, value: unknown): void {
   map.broadcast("shows", { id, name, value });
 }
 
-const placeOf = (player: RpgPlayer) => ({ x: player.x(), y: player.y() });
+/** Who is on a ladder, a rope or another crossing now. */
+const underway = new Map<
+  string,
+  Crossed & { map: any; to: Required<Point>; since: number; done(): void }
+>();
+/** On the way over they count as where it takes them: nobody can stay on it. */
+const placeOf = (player: RpgPlayer): Point =>
+  underway.get(player.id)?.to ?? { x: player.x(), y: player.y(), z: player.z() };
+
+/** Nearer than this somebody stands on the same spot. */
+const SAME_SPOT_PX = 20;
+/** Where they come out: beside whoever stands there already. Undefined when something is in the way. */
+function comesOut(map: any, player: RpgPlayer, { far }: Way): Required<Point> | undefined {
+  const there = rooms.get(nameOf(map))!;
+  const { height } = far;
+  const grid = height ? there.roofGrids[height] : there.grid;
+  const shut = height ? [] : doors.shut(map);
+  const players: RpgPlayer[] = map.getPlayers().filter(isPlayer);
+  const others = players.filter((one) => one.id !== player.id).map(placeOf);
+  const npcs = open
+    .get(nameOf(map))!
+    .cast.list()
+    .map(({ at }) => fromMiddle(at));
+  const isTaken = (at: Point) =>
+    [...others, ...npcs].some(
+      (one) => heightOf(one) === height && Math.hypot(one.x - at.x, one.y - at.y) < SAME_SPOT_PX,
+    );
+  const [column, row] = far.cell;
+  const spots = [
+    [0, 0],
+    [0, 1],
+    [1, 0],
+    [-1, 0],
+    [0, -1],
+  ]
+    .map(([right, down]) => [column + right!, row + down!] as const)
+    .filter(([x, y]) => grid?.[y]?.[x] === 0)
+    .map((cell) => outOf(there.map, { cell, height }))
+    .filter((at) => !shut.some((door) => feetAreIn(at, door)));
+  return spots.find((at) => !isTaken(at)) ?? spots[0];
+}
+/** Our server moves them, so nobody goes through a wall. */
+function setOut(map: any, player: RpgPlayer, way: Way, to: Required<Point>, done: () => void) {
+  const { id } = player;
+  const from = placeOf(player);
+  standUp(map, id);
+  map.stopMovement(player);
+  player.canMove = false;
+  const { faces, isWalking } = lookOver(way);
+  player.changeDirection(DIRECTIONS[faces]);
+  player.setGraphicAnimation(isWalking ? Animation.Walk : Animation.Stand);
+  const note = { from, to, ms: wayTakes(way), how: howOver(way), sag: sagOf(way.crossing) };
+  underway.set(id, { ...note, map, since: Date.now(), done });
+  holds.moved(nameOf(map), visitOf.get(player)!.uuid, to);
+  player.emit("climb", note);
+}
+
+interface CrossingAsker {
+  whyNotCross(room: string, who: string, crossing: Crossing): Promise<string | null>;
+  crossed(room: string, who: string, crossing: Crossing): Promise<void>;
+}
+let askGame: CrossingAsker | undefined;
+/** The game may have a say in who crosses, and hears of it. */
+export const askCrossingsWith = (how: CrossingAsker) => void (askGame = how);
+const NO_ANSWER = "That didn't work. Try again in a moment.";
+/** Who waits for the game's answer. */
+const asking = new Set<string>();
+/** Over the crossing they stand at. */
+async function cross(map: any, player: RpgPlayer, asked: unknown): Promise<void> {
+  const { id } = player;
+  const crossingId = typeof asked === "string" ? asked : undefined;
+  const wayNow = () => {
+    const there = rooms.get(nameOf(map));
+    const isFree =
+      map.players()[id] === player &&
+      !underway.has(id) &&
+      !holdOn(player) &&
+      !fallen.isDown(map, id) &&
+      !fallen.isDragged(id);
+    return isFree && there ? wayAt(there.map, placeOf(player), STEPS_PX, crossingId) : undefined;
+  };
+  const way = wayNow();
+  if (!way || asking.has(id)) return;
+  const { crossing } = way;
+  const refuse = (why: string) => player.emit("climb", { why });
+  const isLadder = crossing.kind === "ladder";
+  if (fallen.isDragging(id))
+    return refuse(`You can't ${isLadder ? "climb" : "go across"} while you drag somebody.`);
+  if (hasWheels(visitOf.get(player)!.picture)) {
+    return refuse(
+      isLadder
+        ? "You can't get up a ladder in a wheelchair. Look for a door."
+        : "You can't get across there in a wheelchair. Look for another way.",
+    );
+  }
+  if (!comesOut(map, player, way)) return refuse("Something is in the way at the other end.");
+  const { address, account } = visitOf.get(player)!;
+  asking.add(id);
+  try {
+    const why = await askGame?.whyNotCross(address, account, crossing);
+    if (why) return refuse(why);
+  } catch (error) {
+    console.error("Could not ask the game who may cross", error);
+    return refuse(NO_ANSWER);
+  } finally {
+    asking.delete(id);
+  }
+  // They may have walked off, or left, while we asked.
+  const [now, to] = [wayNow(), comesOut(map, player, way)];
+  if (!now || !to || fallen.isDragging(id)) return refuse(NO_ANSWER);
+  setOut(map, player, now, to, () => {
+    askGame
+      ?.crossed(address, account, crossing)
+      .catch((error) => console.error("Could not tell the game who crossed", error));
+  });
+}
+/** The game sends somebody over, whatever keeps them there otherwise. */
+const REACH_PX = 2.5 * TILE;
+function sendOver(map: any, player: RpgPlayer, crossingId: string): boolean {
+  const { id } = player;
+  if (underway.has(id) || fallen.isDragged(id) || fallen.isDragging(id)) return false;
+  const there = rooms.get(nameOf(map))!.map;
+  const at = placeOf(player);
+  const [nearest] = waysOver(there)
+    .filter(({ crossing, near }) => crossing.id === crossingId && near.height === heightOf(at))
+    .map((way) => {
+      const { x, y } = outOf(there, way.near);
+      return { way, px: Math.hypot(x - at.x, y - at.y) };
+    })
+    .sort((a, b) => a.px - b.px);
+  if (!nearest || nearest.px > REACH_PX) return false;
+  const to = comesOut(map, player, nearest.way);
+  if (to) setOut(map, player, nearest.way, to, () => {});
+  return !!to;
+}
+function crossOn(map: any): void {
+  for (const [id, way] of underway) {
+    if (way.map !== map) continue;
+    const player: RpgPlayer | undefined = map.players()[id];
+    if (!player) {
+      underway.delete(id);
+      continue;
+    }
+    const part = Math.min(1, (Date.now() - way.since) / way.ms);
+    const { x, y, z } = part < 1 ? onWay(way, part) : way.to;
+    map.setBodyPosition(id, x, y, "top-left");
+    player.z.set(z);
+    if (part < 1) continue;
+    underway.delete(id);
+    player.setGraphicAnimation(Animation.Stand);
+    player.canMove = !holdOn(player) && !fallen.isDragged(id);
+    way.done();
+  }
+}
 /** Everybody this one is in the room as: one for each window they have open. */
 const playersOf = (map: any, uuid: string): RpgPlayer[] =>
   map.getPlayers().filter((one: RpgPlayer) => visitOf.get(one)?.uuid === uuid);
@@ -185,7 +359,7 @@ const playersOf = (map: any, uuid: string): RpgPlayer[] =>
 function minds(map: any, player: RpgPlayer): void {
   const hold = holdOn(player);
   if (hold) map.stopMovement(player);
-  player.canMove = !hold && !fallen.isDragged(player.id);
+  player.canMove = !hold && !fallen.isDragged(player.id) && !underway.has(player.id);
   const note: HoldNote = { at: placeOf(player), ...(hold && { says: hold.says }) };
   player.emit("held", note);
 }
@@ -353,10 +527,15 @@ export function everybodyIn(room: string): { id: string; uuid: string; name: str
 /** A room as the NPCs' program sees it. */
 export function stageOf(room: string, address: string): Stage {
   const { map, cast } = open.get(room)!;
+  let height = 0;
   return {
     remembered: () => [...(remembered.get(room) ?? [])],
     // An NPC that turned to somebody hidden, or greeted them, would give them away.
-    people: () => everybodyIn(room).filter(({ uuid }) => !unseen.isHidden(room, uuid)),
+    // Nor does it know who is over its head.
+    people: () =>
+      everybodyIn(room).filter(
+        ({ uuid, at }) => !unseen.isHidden(room, uuid) && heightOf(at) === height,
+      ),
     onRemember(heard) {
       const all = hearers.get(room) ?? new Set();
       hearers.set(room, all.add(heard));
@@ -366,7 +545,9 @@ export function stageOf(room: string, address: string): Stage {
       const { uuid, name } = npc;
       const id = nextId();
       map.broadcast("came", aboutNpc({ id, uuid, name }));
-      await cast.add({ id, ...npc });
+      const { z } = standingAt(rooms.get(room)!.map, fromMiddle(npc.at));
+      height = heightOf({ ...npc.at, z });
+      await cast.add({ id, ...npc, at: { ...npc.at, z } });
       people.came(address, id, { uuid, name, remove: removed });
       return {
         move: (at, facing) => cast.move(id, at, facing),
@@ -390,6 +571,7 @@ export function wallsNow(room: string): SoundMap | undefined {
   const [there, map] = [rooms.get(room), open.get(room)?.map];
   return there && map && withShut(soundMapOf(there.map, there.wam, there.props), doors.shut(map));
 }
+export const mapOf = (room: string): TiledMap | undefined => rooms.get(room)?.map;
 
 const LOOKS = {
   [Direction.Up]: "up",
@@ -450,6 +632,11 @@ function getUp(map: any, player: RpgPlayer): void {
   player.emit("posed", { sits: false });
 }
 
+const aboutCrossing = ({ id, kind, name, from, to, oneWay }: Crossing) => {
+  const endOf = ({ cell: [x, y], height }: End) => ({ x, y, height });
+  return { id, kind, name, from: endOf(from), to: endOf(to), oneWay };
+};
+
 /** What a game's own server knows of the figures in a room, and may do with them. */
 export const figures: Figures = {
   who(room) {
@@ -471,6 +658,10 @@ export const figures: Figures = {
     return !!walls && canSee(walls, from, to);
   },
   unseen: unseen.from,
+  crossings(room) {
+    const there = rooms.get(room)?.map;
+    return there ? crossingsOf(there).map(aboutCrossing) : [];
+  },
   does(room, who, deed) {
     const map = open.get(room)?.map;
     const players = map ? playersOf(map, who) : [];
@@ -500,6 +691,8 @@ export const figures: Figures = {
       case "show":
         if (unseen.end(room, who)) lookWhoIsSeen(map);
         return true;
+      case "cross":
+        return all((one) => sendOver(map, one, deed.crossing));
     }
   },
 };
@@ -586,6 +779,7 @@ const map = {
   onTick(map: any) {
     open.get(nameOf(map))?.cast.tick();
     fallen.tick(map);
+    crossOn(map);
     const room = nameOf(map);
     const placeIfUp = (id: string) => {
       const one = visitOf.has(map.players()[id]) && !fallen.isDown(map, id) && map.players()[id];
@@ -613,9 +807,11 @@ const map = {
     const { room, address, account, uuid, name, token, propsVersion, ...visit } =
       visitOf.get(player)!;
     // Whoever is held here doesn't get away by coming in again.
-    const at = holds.of(room, uuid)?.at ?? visit.at;
+    const at: Point = holds.of(room, uuid)?.at ?? visit.at;
     // Whoever took too long to load the room was forgotten on the way (see onLoad), and comes in as
     // somebody new, in the corner of the map.
+    const z = at.z ?? 0;
+    player.z.set(z);
     if (player.x() !== at.x || player.y() !== at.y) await player.teleport(at);
     cameIn(player.id, room);
     unseen.came(room, uuid);
@@ -629,6 +825,7 @@ const map = {
       ],
       remembered: Object.fromEntries(remembered.get(room) ?? []),
       seats: rooms.get(room)!.seats,
+      z,
     });
     // Moved between reading the map and getting here.
     const now = rooms.get(room)!;
@@ -662,6 +859,7 @@ const map = {
     map.broadcast("left", { id });
     const uuid = visitOf.get(player)?.uuid ?? "";
     if (!fallen.isDragged(id)) holds.moved(room, uuid, placeOf(player));
+    underway.delete(id);
     if (shown.get(id)?.[UNSEEN]) shown.set(id, { ...shown.get(id), [UNSEEN]: null });
     // RPG-JS keeps a place for five minutes for whoever may come back. Ours come back with a new
     // ticket (see lines.ts), so the old figure must not stand about.
@@ -764,7 +962,7 @@ const map = {
       if (!seat) return standUp(map, from.id);
       if (fallen.isDown(map, from.id)) return;
       const room = nameOf(map);
-      const at = { x: from.x(), y: from.y() };
+      const at = placeOf(from);
       const who = { id: from.id, at };
       const seated = sitters.take(room, rooms.get(room)?.seats ?? [], who, seat);
       if (seated) showOf(map, from.id, SEATED, seated);
@@ -796,7 +994,14 @@ const map = {
       if (!(to?.x >= 0 && to?.x <= width && to?.y >= 0 && to?.y <= height)) return;
       if (holdOn(from)) return minds(map, from);
       map.stopMovement(from);
-      return from.teleport({ x: Number(to.x), y: Number(to.y) });
+      if (underway.delete(from.id)) from.canMove = !fallen.isDragged(from.id);
+      const z = Number.isFinite(to.z) ? Number(to.z) : undefined;
+      const at = standingThere(mapOf(nameOf(map))!, { x: Number(to.x), y: Number(to.y), z });
+      from.z.set(at.z);
+      return from.teleport(at);
+    });
+    hear("climb", (from: RpgPlayer, id: unknown) => {
+      if (mayDo(from, "climb")) void cross(map, from, id);
     });
     /** Out of what the game holds them with. */
     hear("break free", (from: RpgPlayer) => {
@@ -810,6 +1015,7 @@ const map = {
       const before = visitOf.get(from)!;
       holds.end(before.room, before.uuid);
       unseen.goesThroughDoor(before.room, before.uuid);
+      underway.delete(from.id);
       from.canMove = !fallen.isDragged(from.id);
       visitOf.set(from, visit);
       fallen.goThrough(from.id, visit.address);

@@ -15,12 +15,15 @@ import { ownAddress, plainWords, worldAddress } from "../../crossing/other-world
 import { readForm } from "../../read-form.ts";
 import {
   fileUrl,
+  IN_FRONT,
   isPicture,
+  isSameShape,
   KINDS,
   MOST_FORM_BYTES,
   readFile,
   saveFiles,
   sendFile,
+  storedFile,
   type Kind,
 } from "../../setting-files.ts";
 import { esc } from "../_layout.ts";
@@ -107,6 +110,14 @@ const WHAT: Record<Kind, { label: string; hint: string }> = {
   phone: {
     label: "Picture for phones",
     hint: "About as high as wide. Without it, the middle of the other one shows.",
+  },
+  front: {
+    label: "Picture in front",
+    hint: "Laid on the picture, so in the same shape, and see-through around what it shows. The two stay separate files, for art whose licenses don't allow one picture. Name its makers under credits.",
+  },
+  "phone-front": {
+    label: "Picture in front, for phones",
+    hint: "Goes with the picture for phones, and has the same shape as that one.",
   },
   panel: {
     label: "Panel behind the words",
@@ -373,6 +384,23 @@ export function registerWorldListManagerRoutes(
         return refuse(
           "Give the font's license too, as a text file. Without one we can't pass it on.",
         );
+      }
+      for (const { front, behind } of IN_FRONT) {
+        if (!willHave(front)) continue;
+        const [over, under] = await Promise.all(
+          [front, behind].map((kind) => files[kind] ?? storedFile(db, short, kind)),
+        );
+        const names = `"${WHAT[front].label}"`;
+        if (!willHave(behind) || !under) {
+          return refuse(
+            `${names} needs "${WHAT[behind].label}" behind it. Add that, or take both away.`,
+          );
+        }
+        if (over && !(await isSameShape(over, under))) {
+          return refuse(
+            `${names} has to have the same shape as "${WHAT[behind].label}", or they don't fit on each other.`,
+          );
+        }
       }
       const { about, notice, isShown, look } = typed;
       const set = {

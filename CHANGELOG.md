@@ -2,6 +2,60 @@
 
 What changed for people who play or run a game, newest first.
 
+## [Unreleased] (follows 0.2.0)
+
+### Added
+
+- **Sloped roofs that turn corners.** "Roof shape" makes the roof of a block slope, with gables or on every side, in ten
+  shingles. Set parts of one height against each other for an L, a T, a U or a house round a yard, and the roof joins by
+  itself. A higher part rises out of it as a tower.
+- **Damaged and collapsed buildings.** In the map maker a flat block can have a corner or the middle of its front fallen
+  down, with rubble and dark rooms behind it, and holes in its roof and cracks in its walls. It works with every brick, on
+  floors on top, and with your own walls once you run `dropped-art` again. That also gives round and angled corners of your
+  own walls the same color as the rest.
+- **Roofs people can walk on.** Tick "People can walk on the roof" at a flat block in the map maker, and it is a terrace, a
+  rooftop bar or a lookout. A ladder goes up its front, or a door of a floor on top leads out onto it. The edge keeps
+  people from falling. Chairs, props, ways out and arrivals can be up there. Whoever is on a roof and whoever is behind the
+  building aren't in each other's way.
+- People go up and down a ladder by walking against it, with SPACE, by touch, or by pressing the roof they want to be on.
+  Voices carry between a roof and the street. Nobody climbs in a wheelchair or while they drag somebody, so give a
+  roof that matters a door as well.
+- `figures.in` tells your game with `z` who is on a roof. Without such roofs nothing changes, and maps don't have to be
+  built again.
+- **Things hang on walls and stand on flat roofs in the map maker.** Put a sign on a wall or a tank on a roof, and it
+  goes where the building goes, up and down with it too. A wide one moves a tile aside to fit. Anything but trees, cars
+  and whole house fronts can stand on a flat roof. Up there nothing is in people's way, except on a roof they walk on.
+- **29 new things for walls and roofs**: awnings, sign boards to leave blank, downpipes, wall ladders, vents, a satellite
+  dish, solar panels, a billboard, a steel tank and more. Many of them can be dragged to size. The ladders are for show.
+- **Balconies and fire escapes on flat blocks**, with walls 8 tiles high or more. On a part that stands on another's roof,
+  they hang where its wall can be seen.
+- **Ladders, ziplines, ropes and rubble people can cross.** "Ladders and ropes" in the map maker (L): drag from where it
+  starts to where it ends. A ladder goes up a cliff, a rope or zipline over water or from a roof to the street, and in one
+  column a rope hangs straight down. Rubble is climbed over. One can be for one way only.
+- Press the mark at an end, or SPACE beside it, and your figure goes there and over, for everybody to see. Pressing a spot
+  on the other side works too. NPCs take crossings on the ground when that is shorter. Nobody crosses in a wheelchair or
+  while they drag somebody.
+- A game can say why somebody can't cross and hear when they did (`rooms.crossings`), and list the crossings in a room or
+  send somebody over one (`figures.crossings`, `figures.cross`). See "Ladders, ropes and other crossings" in
+  `docs/a-game.md`. A game that wants none of it does nothing.
+- **A game can bring finished sheets**, its own or in place of the engine's, and the build leaves their colors as they are.
+  `props/finished.json` in the game's folder names them. See "Finished sheets" in `docs/art.md`.
+- **A setting's card can have a second picture in front of the first**, see-through and in the same shape, one for
+  computers and one for phones. Each stays a file of its own, so people under one license can stand in a place under
+  another. Staff of the world that keeps the directory add and remove it with the card's other pictures.
+
+### Changed
+
+- **To update:** a game has to change nothing, and no map has to be built again. The database changes by itself (0012 lets
+  `listed_setting_files` hold `front` and `phone-front`), so make a backup first.
+- **Visitors can say something at the fire on the page about Manytowns.** The box is now at the end of the page, takes real
+  words, and somebody at the fire answers with a written line. It says that nobody reads it. The words stay in the
+  browser. The page may run this one script and no other. The scene at the top ends on a button into the town.
+
+### Fixed
+
+- On a slow computer or phone, somebody who pressed where to go sometimes stopped on the way.
+
 ## [0.2.0] - 2026-12-30
 
 ### Added

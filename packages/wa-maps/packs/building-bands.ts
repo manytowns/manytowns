@@ -20,7 +20,9 @@
  */
 
 import { blockFloors, floorsFault } from "./block-floors.ts";
-import { MOST_CORNER, type BlockCorners } from "./bent-walls.ts";
+import { cornerColumns, MOST_CORNER, type BlockCorners } from "./bent-walls.ts";
+import { isSlope } from "./sloped-roofs.ts";
+import { damageFault, type Damage } from "./broken-walls.ts";
 import { gameLabel, gameRoofs, gameTops, gameWalls, type GameWall } from "../src/game-props.ts";
 import { FRONT_PREFABS } from "./brick-fronts.ts";
 import {
@@ -504,12 +506,15 @@ export const FLAT_ROOF_FAMILIES = [
   { id: "flat-clay", name: "Clay Tiles", piece: "DECK_CLAY" },
 ] as const;
 
-/** What the flat roof of a block can have: the engine's, and the floors and tops of walls a game
- * brings (JoiningGround.covers). */
-export const blockRoofFamilies = (): readonly { id: string; name: string }[] => [
-  ...FLAT_ROOF_FAMILIES,
-  ...Object.keys(gameTops()).map((id) => ({ id, name: gameLabel(id) ?? id })),
-];
+/** What the roof of a block can have. A flat one: the engine's, and the floors and tops of walls a
+ * game brings (JoiningGround.covers). A sloped one (SLOPES in packs/sloped-roofs.ts): shingles. */
+export const blockRoofFamilies = (slope?: string): readonly { id: string; name: string }[] =>
+  slope
+    ? ROOF_FAMILIES
+    : [
+        ...FLAT_ROOF_FAMILIES,
+        ...Object.keys(gameTops()).map((id) => ({ id, name: gameLabel(id) ?? id })),
+      ];
 
 /** How high the walls of a block can be, in rows. */
 export const BLOCK_WALL_ROWS = { min: 2, max: 12, usual: 3 };
@@ -721,8 +726,8 @@ export interface BuildingRecord {
   /** Footprint width (facade width) and depth (ground plan rows), in tiles. */
   width: number;
   depth: number;
-  /** Roof recipe id: ROOF_RECIPES for banded, TIMBER_RECIPES for timber
-   * (mansard has a single recipe). */
+  /** Roof recipe id: ROOF_RECIPES for banded, TIMBER_RECIPES for timber, SLOPES for a block whose
+   * roof isn't flat (mansard has a single recipe). */
   roofRecipe?: string;
   /** Roof family id ("slate-mauve" for banded, "shingle-*" for mansard). */
   roofFamily: string;
@@ -736,6 +741,11 @@ export interface BuildingRecord {
   wallRows?: number;
   /** The corners of a block, when they aren't square. One where another part goes on stays square. */
   corners?: BlockCorners;
+  /** What has come down of a block, holes in its roof, and cracks. */
+  damage?: Damage;
+  /** People can walk on the roof of this block. `ladder` is the column of its front that a ladder
+   * goes up at. Without one, a door has to lead there (packs/roof-walks.ts). */
+  terrace?: { ladder?: number };
   /** Optional ground-floor storefront family id. */
   storefront?: string;
   /**
@@ -757,12 +767,13 @@ export interface BuildingRecord {
   /** The shopfront's windows have the lights on inside. Without it they stay dark. */
   shopLit?: boolean;
   /**
-   * Iron balconies, on brick only. `floor` 1 is the first over the street, and `col` and `w` say
+   * Iron balconies, on brick and flat blocks. `floor` 1 is the first over the street, and `col` and `w` say
    * which part of the front it runs along. `posts` makes it a gallery two tiles deep, on posts
    * that stand on the ground. `railing` names a picture the game brings (GamePieces.railings).
    */
   balconies?: { floor: number; col: number; w: number; posts?: boolean; railing?: string }[];
-  /** An iron fire escape down the front from its column `col`, FIRE_ESCAPE_WIDTH wide, on brick only. */
+  /** An iron fire escape down the front from its column `col`, FIRE_ESCAPE_WIDTH wide, on brick
+   * and flat blocks. */
   fireEscape?: { col: number };
   /** The paving it stands on, by name, which shows round its foot. Only a map's plan lays it (plan/pads.ts). */
   pad?: string;
@@ -797,8 +808,15 @@ export function minBuildingWidth(kind: BuildingRecord["kind"], roofRecipe?: stri
 }
 
 /** Storeys that have the street below them: those a balcony can be on. */
-export const upperFloors = ({ floors, storefront }: BuildingRecord): number =>
-  floors.length - (storefront ? 0 : 1);
+export const upperFloors = (record: BuildingRecord): number =>
+  record.kind === "block"
+    ? blockStoreys(record).length - 1
+    : record.floors.length - (record.storefront ? 0 : 1);
+/** The columns of a front that iron can hang on: not a corner that turns aside. */
+export function ironColumns({ width, corners }: BuildingRecord): { from: number; to: number } {
+  const aside = corners ? cornerColumns(corners) : 0;
+  return { from: aside, to: width - aside };
+}
 export const FIRE_ESCAPE_WIDTH = 3;
 
 /** Why a brick record's balconies or fire escape cannot be built, or null. The names of railings
@@ -807,16 +825,15 @@ function validateIronwork(record: BuildingRecord): string | null {
   const { balconies = [], fireEscape } = record;
   if (!Array.isArray(balconies)) return "balconies must be a list";
   if (!balconies.length && !fireEscape) return null;
-  if (record.kind === "timber" || record.kind === "block") {
-    return "balconies and fire escapes go on brick buildings";
-  }
+  if (record.kind === "timber") return "balconies and fire escapes go on brick and flat blocks";
   const floors = upperFloors(record);
   if (floors < 1) return "a balcony or a fire escape needs a floor above the street";
+  const { from, to } = ironColumns(record);
   for (const [i, { floor, col, w, posts, railing }] of balconies.entries()) {
     if (![floor, col, w].every(Number.isInteger)) return "a balcony is in whole tiles";
     if (floor < 1 || floor > floors) return `there is no upper floor ${floor} for a balcony`;
     if (w < 2) return "a balcony is at least 2 tiles wide";
-    if (col < 0 || col + w > record.width) return "a balcony is wider than its front";
+    if (col < from || col + w > to) return "a balcony is wider than its front";
     if (posts !== undefined && typeof posts !== "boolean") return "posts is yes or no";
     if (railing !== undefined && !/^[A-Z][A-Z0-9_]{0,63}$/u.test(String(railing))) {
       return "a balcony's railing must name a prefab";
@@ -829,7 +846,7 @@ function validateIronwork(record: BuildingRecord): string | null {
   }
   if (!fireEscape) return null;
   const { col } = fireEscape;
-  if (!Number.isInteger(col) || col < 0 || col + FIRE_ESCAPE_WIDTH > record.width) {
+  if (!Number.isInteger(col) || col < from || col + FIRE_ESCAPE_WIDTH > to) {
     return `a fire escape needs ${FIRE_ESCAPE_WIDTH} tiles of its front`;
   }
   if (balconies.some((one) => one.col < col + FIRE_ESCAPE_WIDTH && col < one.col + one.w)) {
@@ -879,9 +896,14 @@ function validateBlock(record: BuildingRecord): string | null {
   if (depth < BLOCK_DEPTH.min || depth > BLOCK_DEPTH.max) {
     return `a block is ${BLOCK_DEPTH.min} to ${BLOCK_DEPTH.max} tiles deep`;
   }
-  if (!blockRoofFamilies().some((f) => f.id === roofFamily)) {
-    return `unknown flat roof "${roofFamily}"`;
+  if (record.roofRecipe !== undefined && !isSlope(record.roofRecipe)) {
+    return `unknown roof shape "${record.roofRecipe}" for a block`;
   }
+  if (!blockRoofFamilies(record.roofRecipe).some((f) => f.id === roofFamily)) {
+    return `unknown ${record.roofRecipe ? "sloped" : "flat"} roof "${roofFamily}"`;
+  }
+  if (record.roofRecipe && record.terrace) return "people walk on flat roofs only";
+  if (record.roofRecipe && record.corners) return "a block with a sloped roof has square corners";
   if (record.corners) {
     const { shape, size } = record.corners;
     const most = Object.hasOwn(MOST_CORNER, shape) ? MOST_CORNER[shape] : 0;
@@ -892,8 +914,17 @@ function validateBlock(record: BuildingRecord): string | null {
       return "the corners of a block take at most half of each side";
     }
   }
+  const ladder = record.terrace?.ladder;
+  if (ladder !== undefined) {
+    const aside = record.corners ? cornerColumns(record.corners) : 0;
+    if (!Number.isInteger(ladder) || ladder < aside || ladder >= record.width - aside) {
+      return "a ladder goes up the straight part of the front";
+    }
+  }
   const fault = floorsFault(record, rows);
   if (fault) return fault;
+  const damaged = damageFault(record, rows);
+  if (damaged) return damaged;
   if (record.storefront) return "a block has no storefront";
   if (record.door?.sign) return "signs hang on brick buildings only";
   return null;
@@ -940,6 +971,8 @@ export function validateBuildingRecord(
   if (record.corners && record.kind !== "block") {
     return "only a flat block has corners that are cut off or round";
   }
+  if (record.damage && record.kind !== "block") return "only a flat block can be damaged";
+  if (record.terrace && record.kind !== "block") return "people walk on flat blocks only";
   if (record.kind !== "block" && (record.ledges || record.floors.some(({ rows }) => rows))) {
     return "only a flat block has walls that change at any height";
   }
@@ -1155,14 +1188,16 @@ export function blockWindowLayout(args: {
 }): { col: number; rowsUp: number }[] {
   const { width, wallRows, window: win, door, floors = [{ from: 0, to: wallRows }] } = args;
   const feet = floors.flatMap((floor) => windowBands(floor, win.h));
-  return feet.map(({ from, to }) => {
-    const rows = to - from;
-    if (rows < win.h) return [];
-    const cols =
-      door && from < door.h
-        ? blockColumnsByDoor(width, win.w, door)
-        : windowColumns(width, win.w);
-    const rowsUp = from + Math.max(0, Math.ceil((rows - win.h) / 2));
-    return cols.map((col) => ({ col, rowsUp }));
-  }).flat();
+  return feet
+    .map(({ from, to }) => {
+      const rows = to - from;
+      if (rows < win.h) return [];
+      const cols =
+        door && from < door.h
+          ? blockColumnsByDoor(width, win.w, door)
+          : windowColumns(width, win.w);
+      const rowsUp = from + Math.max(0, Math.ceil((rows - win.h) / 2));
+      return cols.map((col) => ({ col, rowsUp }));
+    })
+    .flat();
 }

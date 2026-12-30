@@ -93,6 +93,8 @@ export interface GameWall {
   around: Readonly<Record<string, readonly [number, number]>>;
   /** Its pieces for corners that are cut off or round, when it has them. */
   bent?: BentArt;
+  /** Its pieces for where it is damaged (packs/broken-walls.ts), when it has them. */
+  broken?: BentArt;
 }
 
 type GroundTile = { x: number; y: number; corners?: string; around?: string };
@@ -119,6 +121,8 @@ export interface GroundSheet extends Omit<PropSheet, "prefabs"> {
   /** The pieces for corners that are cut off or round, for walls and roofs of flat blocks by their
    * names: the row of this sheet they begin on (packs/bent-walls.ts). */
   bent?: Readonly<Partial<Record<"walls" | "roofs", Readonly<Record<string, number>>>>>;
+  /** The pieces of damaged walls, by the walls' names: the row they begin on (packs/broken-walls.ts). */
+  broken?: Readonly<Record<string, number>>;
 }
 
 /** The largest a sheet can be, in tiles each way: phones show no picture over 4096 pixels, and each
@@ -148,6 +152,9 @@ export interface GameProps {
   catalog: readonly PackCatalogEntry[];
   /** What some of them do. A game may also say it in GameRooms.pieces. */
   pieces?: Partial<GamePieces>;
+  /** Sheets, the engine's too, by name, and the finished picture each has instead of its own: a path
+   * in the game's `assets` folder. */
+  finished?: Readonly<Record<string, string>>;
 }
 
 /** Each set by itself: the engine's packs, the setting's, the host's and then the game's. */
@@ -190,6 +197,40 @@ export const gamePropLayers = (): readonly GameProps[] => propLayers(current);
 export const gamePropPacks = (): readonly ProcessedPack[] => packs;
 
 export const gamePrefabs = (): Readonly<Record<string, Prefab>> => prefabs;
+
+/**
+ * These sheets with the finished pictures that the game has for them, which stay as they are. A
+ * sheet that is only another one with its things moved is cut from that one's finished picture,
+ * unless it has its own.
+ */
+export function finishedPacks(packs: readonly ProcessedPack[]): ProcessedPack[] {
+  const all = [...packs];
+  const own = new Map(
+    gamePropLayers().flatMap(({ game, finished = {} }) =>
+      Object.entries(finished).map(([name, image]) => [
+        name,
+        join(REPO_ROOT, gameFolder(game), "assets", image),
+      ]),
+    ),
+  );
+  for (const [name, image] of own) {
+    const it = packs.find(({ pack }) => pack.name === name);
+    if (!it) continue;
+    for (const [at, { pack, source, postProcess }] of packs.entries()) {
+      const isMoved = pack.name !== name && postProcess && !it.postProcess && source.image === it.source.image;
+      const isIt = pack.name === name;
+      if (!isIt && (!isMoved || own.has(pack.name))) continue;
+      const { camera } = packs[at]!;
+      all[at] = {
+        pack,
+        source: { ...source, image },
+        ...(camera ? { camera } : {}),
+        ...(isMoved ? { postProcess } : {}),
+      };
+    }
+  }
+  return all;
+}
 
 /** The game's pictures of ground, by name. The engine has none. */
 export const gameGrounds = (): typeof grounds => grounds;
@@ -518,7 +559,11 @@ export function readyProps(next?: GameProps): {
   }
   // Their own sheets may come later.
   for (const { grounds: sheets = [] } of propLayers(next)) {
-    for (const { packName: pack, bent = {} } of sheets) {
+    for (const { packName: pack, bent = {}, broken = {} } of sheets) {
+      for (const [name, row] of Object.entries(broken)) {
+        if (!walls[name]) throw new Error(`${pack} has damage for ${name}, which isn't there.`);
+        walls[name].broken = { pack, row };
+      }
       for (const [ready, rows] of [[walls, bent.walls], [tops, bent.roofs]] as const) {
         for (const [name, row] of Object.entries(rows ?? {})) {
           if (!ready[name]) throw new Error(`${pack} has corners for ${name}, which isn't there.`);

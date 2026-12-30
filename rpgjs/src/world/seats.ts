@@ -1,6 +1,7 @@
 /** Where people can sit in a room, and how near they have to be. */
 import type { Faces, SeatList } from "../../../packages/api/src/seat-list.ts";
 import type { Facing } from "./facing.ts";
+import { heightOf, roofsOf, zOf } from "./roofs.ts";
 import { allLayers, feetOf, GID, type Point, TILE, type TiledMap, type Wam } from "./room.ts";
 
 /** One square that one person can sit on. */
@@ -8,6 +9,8 @@ export interface Seat {
   column: number;
   row: number;
   faces: Faces;
+  /** How high the roof is that it stands on. */
+  level?: number;
 }
 /** Somebody in a seat: what everybody in the room is told. */
 export interface Seated {
@@ -16,6 +19,7 @@ export interface Seated {
   faces: Facing;
   /** We see its back, with them behind it. A stool has none. */
   isBehind: boolean;
+  level?: number;
 }
 
 /** What people show the room while they have a seat. Only our server says so. */
@@ -23,7 +27,7 @@ export const SEATED = "seated";
 /** What they show while they sit on the ground. Their own browser says so. */
 export const SITS = "sits";
 
-type Square = Pick<Seat, "column" | "row">;
+type Square = Pick<Seat, "column" | "row" | "level">;
 
 export const NO_SEATS: SeatList = { props: {}, tiles: {} };
 /** From the middle of their feet to the middle of the seat. Less than through a wall. */
@@ -35,7 +39,8 @@ export function seatsOf(map: TiledMap, wam: Wam, list: SeatList): Seat[] {
   const seats = new Map<string, Seat>();
   const add = (column: number, row: number, faces: Faces) => {
     if (column < 0 || row < 0 || column >= map.width || row >= map.height) return;
-    seats.set(`${column},${row}`, { column, row, faces });
+    const level = roofsOf(map).at(column, row);
+    seats.set(`${column},${row}`, { column, row, faces, ...(level && { level }) });
   };
   const sets = map.tilesets.flatMap(({ name, firstgid, tilecount }) => {
     const tiles = list.tiles[name ?? ""];
@@ -71,6 +76,7 @@ export const middleOfSeat = ({ column, row }: Square): Point => ({
 });
 /** `at` is a place as RPG-JS counts it. */
 export function isNear(at: Point, seat: Square): boolean {
+  if (heightOf(at) !== (seat.level ?? 0)) return false;
   const [feet, middle] = [feetOf(at), middleOfSeat(seat)];
   return Math.hypot(middle.x - feet.x, middle.y - feet.y) <= SEAT_REACH_PX;
 }
@@ -125,8 +131,14 @@ const SITS_AT: Record<Facing, Point> = {
   right: { x: 2, y: -2 },
 };
 /** Where the foot of a person's picture goes, and what it is in front of. */
-export function figureAt({ column, row, faces, isBehind }: Seated): Point & { depth: number } {
+export function figureAt({
+  column,
+  row,
+  faces,
+  isBehind,
+  level = 0,
+}: Seated): Point & { depth: number } {
   const [bottom, middle] = [(row + 1) * TILE, (column + 0.5) * TILE];
   const { x, y } = SITS_AT[faces];
-  return { x: middle + x, y: bottom + y, depth: bottom + (isBehind ? -0.5 : 0.5) };
+  return { x: middle + x, y: bottom + y, depth: bottom + zOf(level) + (isBehind ? -0.5 : 0.5) };
 }

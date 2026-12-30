@@ -311,6 +311,31 @@ Nobody has to look at the things again for `approvals.json`, and the game's maps
 of the game in the same step as you take the setting's new version. Then tick the props on the staff page for props and choose
 "approve the changed picture", because they come from another folder now.
 
+## Finished sheets
+
+The build fits the colors of most sheets to the engine's. A game that has redrawn some of the pictures on a sheet, the
+engine's or its own, can give the whole sheet as it should look. The build then changes no color on it. The file
+`props/finished.json` in the game's folder says which:
+
+```json
+{
+  "schemaVersion": "game-finished-sheets@1",
+  "sheets": { "props-doors": "mill-art/finished-doors.png" }
+}
+```
+
+- The name is the sheet's `packName`. The path is from the game's `assets`, and that folder needs an entry in the
+  game's catalog, as all art does. The artists of the sheet it replaces stay on the credits page too.
+- The picture has everything in the same places and is as large as the original. A picture you didn't redraw should look as it
+  does in your last release: take it from `lobby/tilesets` there, without the border of a pixel round each tile.
+- The doors and windows that buildings have (`props-cabin-doors`, `props-cabin-windows` and `props-step-doors`) are cut from
+  `props-doors` and `props-windows`. They follow by themselves, but until now their colors were fitted in another way,
+  so they may look a little different. To keep one as it is in your last release, take that sheet from there and name it too.
+- It counts for a world release: `emit-entity-collection.py`, `evidence:v5b-h` and the build read it, so the pictures in
+  homes match the maps. A site without a release uses it only for the game's own sheets.
+- When an update of the engine adds something to such a sheet, the build stops if its size changed. If the size is the same,
+  what is new is missing from your picture, so look at the sheet after an update.
+
 ## Ground of a game's own
 
 A game's pictures of ground are listed in `props/grounds.json` in its folder. The pictures are in its
@@ -427,8 +452,8 @@ and a floor is four, so what is in the middle repeats. Where that is a line that
 map maker then has it for every building it fits on, under "Your own doors" and "Your own windows". A door's picture goes
 down to the ground, so leave out what is under it.
 
-**Bunkers and other flat blocks.** Under Building, "Bunker or flat block" is a plain box: one wall, 2 to 12 tiles high, and
-over it all of its flat roof, as deep as the building is. Take slits for its windows and they are in one row, and with a
+**Blocks and bunkers.** Under Building, "Block or bunker" is a plain box: one wall, 2 to 12 tiles high, and
+over it all of its roof, as deep as the building is. The roof is flat unless you give it another shape, see below. Take slits for its windows and they are in one row, and with a
 higher wall there are more rows. Its roof can be any ground with a `block` that has nothing clear in it, such as planks,
 concrete slabs or the top of a wall.
 
@@ -448,6 +473,50 @@ each. In a map file all but the topmost say how many rows they take, and `ledges
 **Corners that aren't square.** "Corners" makes those of a flat block cut off or round, up to a round tower. The pieces are
 made of your own wall and roof when the sheet is, so there is nothing to draw. A corner where another part goes on stays
 square. In a map file it is `"corners": { "shape": "round", "size": 2 }`, with `cut` up to 3 tiles and `round` up to 4.
+
+**Sloped roofs that turn corners.** "Roof shape" makes the roof of a block slope, with gables or on every side. Blocks of
+one height that touch share it, so set parts against each other for an L, a T, a U or a house round a yard, and ridges,
+hips and valleys join by themselves. A higher block set into one rises out of it as a tower. Gables stand over the walls
+by half the width of their wing, so leave room behind. These roofs come in the engine's ten shingles, not in your own art
+yet. In a map file it is `"roofRecipe": "gabled"` or `"hipped"`, with one of the shingles as its `roofFamily`.
+
+**Damaged buildings.** "Fallen down" brings down a corner of a flat block, both, or the middle of its front, and says how
+wide, how far back and how far down. The torn wall, the rubble and the dark rooms behind it are made of your own wall when
+the sheet is. "Holes in the roof" and "Cracks in the walls" go with any. The ground stays closed to people. Where another
+part stands on what should come down, or right before it, it holds, and so does one that stands on a sloped roof. A block
+with a sloped roof can only have cracks. In a map file:
+
+```json
+"damage": {
+  "falls": [{ "col": 5, "w": 3, "depth": 3, "rows": 0 }],
+  "holes": [{ "col": 1, "row": 1, "w": 2, "d": 2 }],
+  "cracked": true
+}
+```
+
+`col` counts from the left end. A fallen part goes `depth` tiles back from the front, and `rows` of its wall still stand. The
+last row of the block at the back always does. `row` of a hole counts from the back, and holes are 2 by 1, 2 by 2, 3 by 2 or
+4 by 3 tiles.
+
+**Roofs people walk on.** "People can walk on the roof" makes a terrace, a rooftop bar or a lookout of a flat block's roof.
+"A ladder goes up to it" puts a ladder on the front, and a door of a floor on top leads out onto the roof below. The edge
+keeps people from falling. Whatever you place where the roof is drawn stands on the roof, also chairs to sit on, ways out
+and arrivals. "to look at" says when nobody can get up. In a map file it is `"terrace": {}`, or
+`"terrace": { "ladder": 4 }` for one 4 tiles from the left end.
+
+**Ladders, ziplines, ropes and rubble.** "Ladders and ropes" in the map maker puts down a way over what stops people, on
+any outdoor map. Drag from one end to the other, or click both. An end on a roof people walk on is up on that roof, so a
+zipline can go from a roof to the street. A ladder stays in one column of tiles, and a rope in one column hangs straight
+down. Drag an end to move it, or click it to give the crossing a name, or to let people over one way only. "to look at"
+says when nobody can stand at an end. In a map file:
+
+```json
+"crossings": [
+  { "id": "zip-1", "kind": "zipline", "name": "Zipline", "from": { "x": 26, "y": 8 }, "to": { "x": 44, "y": 24 }, "oneWay": true }
+]
+```
+
+`kind` is `ladder`, `zipline`, `rope` or `rubble`. The ends are at least 2 tiles apart and at most 40.
 
 **Roofs for buildings** are cut from a picture of a house whose ridge runs along the front:
 

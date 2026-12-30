@@ -49,3 +49,33 @@ export function findWay(grid: readonly (readonly number[])[], from: Cell, to: Ce
   for (let cell = nearest; cell !== from; cell = before.get(key(cell))!) way.unshift(cell);
   return way;
 }
+
+/**
+ * Whether people can walk from one cell to another at the same height. It looks at each part of the
+ * map once, so it can be asked for many cells in a row. `gridAt` gives what is solid at a height.
+ */
+export function reaching(gridAt: (height: number) => readonly (readonly number[])[]) {
+  const known = new Map<number, { grid: readonly (readonly number[])[]; parts: Set<number>[] }>();
+  return (height: number, from: Cell, to: Cell): boolean => {
+    let level = known.get(height);
+    if (!level) known.set(height, (level = { grid: gridAt(height), parts: [] }));
+    const { grid, parts } = level;
+    const width = grid[0]?.length ?? 0;
+    const key = ([x, y]: Cell) => y * width + x;
+    let part = parts.find((one) => one.has(key(from)));
+    if (!part) {
+      parts.push((part = new Set([key(from)])));
+      const next: Cell[] = [from];
+      while (next.length) {
+        const [x, y] = next.pop()!;
+        for (const [right, down] of STEPS.slice(0, 4)) {
+          const there: Cell = [x + right, y + down];
+          if (grid[there[1]]?.[there[0]] !== 0 || part.has(key(there))) continue;
+          part.add(key(there));
+          next.push(there);
+        }
+      }
+    }
+    return part.has(key(to));
+  };
+}

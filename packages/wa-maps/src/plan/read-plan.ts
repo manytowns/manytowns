@@ -8,8 +8,10 @@ import { doorSoundOf, ROOM_ADDRESS, SHUTS_AFTER, TOUCHES } from "./doors.ts";
 import { ROOM_FLOORS, ROOM_RUGS, ROOM_WALLS } from "./compile-room.ts";
 import { MAX_ROOMS, ROOM_SIZE } from "./edit-room.ts";
 import { MOST_CORNER } from "../../packs/bent-walls.ts";
+import type { Damage } from "../../packs/broken-walls.ts";
 import { assemblyFault, buildingParts } from "../../packs/building-footprint.ts";
 import { gamePieces } from "../game-pieces.ts";
+import { CROSSING_KINDS, crossingFault, type CrossingKind } from "../crossings.ts";
 import { gameGrounds } from "../game-props.ts";
 import { GROUNDS, MAP_SIZE } from "./edit.ts";
 import {
@@ -432,11 +434,33 @@ function read(from: Json, withRooms: (plan: Omit<MapPlan, "rooms">) => MapPlan):
             return { ...at, kind: kind as string };
           }),
         }),
+    ...(from["crossings"] === undefined
+      ? {}
+      : {
+          crossings: each(from["crossings"], "A crossing", (one) => {
+            const bad = "A crossing could not be read.";
+            const [id, kind] = [text(one["id"], NAME_LENGTH, bad), String(one["kind"])];
+            const called = text(one["name"], NAME_LENGTH, bad).trim();
+            if (!MAP_SLUG.test(id) || !called || !Object.hasOwn(CROSSING_KINDS, kind)) fail(bad);
+            const crossing = {
+              ...{ id, kind: kind as CrossingKind, name: called },
+              from: spot(object(one["from"], bad), "A crossing"),
+              to: spot(object(one["to"], bad), "A crossing"),
+              ...(one["oneWay"] === true ? { oneWay: true as const } : {}),
+            };
+            const fault = crossingFault(crossing);
+            if (fault) fail(`"${called}" can't be built. ${fault}`);
+            return crossing;
+          }),
+        }),
     buildings: each(from["buildings"], "A building", (one) => building(one, width, height)),
     pieces: each(from["pieces"], "A thing on the map", piece),
     spawn: each(from["spawn"], "An arrival tile", (at) => spot(at, "An arrival tile")),
     areas: withZoneNames(each(from["areas"], "A way out", area)),
   };
+  const crossings = (plan.crossings ?? []).map(({ id }) => id);
+  if (new Set(crossings).size < crossings.length)
+    fail("Two crossings of the map are the same one.");
   // Maps from before a plan held its own rooms have none listed.
   if (from["rooms"] === undefined) return withRooms(plan);
   const rooms = each(from["rooms"], "A room", readRoom);
@@ -485,6 +509,35 @@ function corners(value: unknown, bad: string): BuildingRecord["corners"] {
   return { shape, size: whole(from["size"], 1, MOST_CORNER[shape], bad) };
 }
 
+function damage(value: unknown, bad: string): Damage {
+  const from = object(value, bad);
+  const at = (one: Json, key: string) => whole(one[key], 0, MAP_SIZE.max, bad);
+  const read = (key: string) =>
+    (from[key] === undefined ? [] : list(from[key], bad)).map((one) => object(one, bad));
+  const falls = read("falls").map((one) => ({
+    col: at(one, "col"),
+    w: at(one, "w"),
+    depth: at(one, "depth"),
+    rows: at(one, "rows"),
+  }));
+  const holes = read("holes").map((one) => ({
+    col: at(one, "col"),
+    row: at(one, "row"),
+    w: at(one, "w"),
+    d: at(one, "d"),
+  }));
+  return {
+    ...(falls.length ? { falls } : {}),
+    ...(holes.length ? { holes } : {}),
+    ...(from["cracked"] === true ? { cracked: true as const } : {}),
+  };
+}
+
+function terrace(value: unknown, bad: string): BuildingRecord["terrace"] {
+  const { ladder } = object(value, bad);
+  return ladder === undefined ? {} : { ladder: whole(ladder, 0, MAP_SIZE.max, bad) };
+}
+
 function building(from: Json, width: number, height: number): BuildingRecord {
   const bad = "A building could not be read.";
   const kind = from["kind"];
@@ -511,6 +564,8 @@ function building(from: Json, width: number, height: number): BuildingRecord {
     ...(from["wallRows"] === undefined ? {} : { wallRows: at("wallRows") }),
     ...(from["ledges"] === true ? { ledges: true } : {}),
     ...(from["corners"] === undefined ? {} : { corners: corners(from["corners"], bad) }),
+    ...(from["damage"] === undefined ? {} : { damage: damage(from["damage"], bad) }),
+    ...(from["terrace"] === undefined ? {} : { terrace: terrace(from["terrace"], bad) }),
     ...optional("storefront"),
     ...(door
       ? {

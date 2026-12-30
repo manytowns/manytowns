@@ -273,6 +273,39 @@ export function registerWorldListCases() {
         "Art by a miller",
       );
 
+      // A second picture lies on the first, only with it and in its shape, and stays its own file.
+      const clear = async (width: number, height: number) => {
+        const background = { r: 200, g: 90, b: 20, alpha: 0 };
+        const drawn = sharp({ create: { width, height, channels: 4, background } });
+        return new Blob([new Uint8Array(await drawn.png().toBuffer())]);
+      };
+      expect(page).not.toContain("--front:");
+      expect((await save({ ...changes, front: await clear(900, 900) })).body).toContain(
+        "has to have the same shape",
+      );
+      expect((await save({ ...changes, front: await clear(1000, 300) })).statusCode).toBe(303);
+      const layered = await read();
+      const front = "/settings/mill-valley/front.webp";
+      expect(layered).toContain(`--scene:url('${banner}?v=`);
+      expect(layered).toContain(`--front:url('${front}?v=`);
+      // Phones see the wide picture too, so also what is in front of it.
+      expect(layered).toContain(`--phone-front:url('${front}?v=`);
+      const seen = await sharp((await pages.inject({ url: front })).rawPayload).metadata();
+      expect(seen).toMatchObject({ width: 1000, hasAlpha: true });
+      expect((await save({ ...changes, "drop-banner": "yes" })).statusCode).toBe(400);
+      expect((await save({ ...changes, "phone-front": await clear(9, 9) })).statusCode).toBe(400);
+      // With a picture of their own, the wide one's people would stand in the wrong place.
+      expect((await save({ ...changes, phone: await clear(600, 560) })).statusCode).toBe(303);
+      expect(await read()).not.toContain("--phone-front:");
+      const forPhones = { ...changes, "phone-front": await clear(1200, 1120) };
+      expect((await save(forPhones)).statusCode).toBe(303);
+      expect(await read()).toContain(
+        "--phone-front:url('/settings/mill-valley/phone-front.webp?v=",
+      );
+      const without = { "drop-front": "yes", "drop-phone": "yes", "drop-phone-front": "yes" };
+      expect((await save({ ...changes, ...without })).statusCode).toBe(303);
+      expect(await read()).not.toContain("front:url(");
+
       // A website is named, so that it isn't taken for a way into the game.
       const site = "https://www.mill.example/event";
       expect((await save({ ...changes, site })).statusCode).toBe(400);

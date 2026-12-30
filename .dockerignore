@@ -175,6 +175,8 @@ packages/wa-maps/packs/*
 !packages/wa-maps/packs/bent-walls.generated.ts
 !packages/wa-maps/packs/bent-walls.ts
 !packages/wa-maps/packs/block-floors.ts
+!packages/wa-maps/packs/broken-walls.generated.ts
+!packages/wa-maps/packs/broken-walls.ts
 !packages/wa-maps/packs/building-assembly.ts
 !packages/wa-maps/packs/building-bands.ts
 !packages/wa-maps/packs/building-footprint.ts
@@ -185,6 +187,8 @@ packages/wa-maps/packs/*
 !packages/wa-maps/packs/city-fronts.ts
 !packages/wa-maps/packs/city-streets.ts
 !packages/wa-maps/packs/clean-cars.generated.ts
+!packages/wa-maps/packs/fittings-art.generated.ts
+!packages/wa-maps/packs/fittings.ts
 !packages/wa-maps/packs/interior-curation.ts
 !packages/wa-maps/packs/interior-curation.generated.ts
 !packages/wa-maps/packs/lit-shops.ts
@@ -203,8 +207,11 @@ packages/wa-maps/packs/*
 !packages/wa-maps/packs/prop-prefabs.ts
 !packages/wa-maps/packs/prop-prefabs.generated.ts
 !packages/wa-maps/packs/prop-prefabs.promoted.generated.ts
+!packages/wa-maps/packs/roof-walks.ts
 !packages/wa-maps/packs/ruined-shops.ts
 !packages/wa-maps/packs/shipped.ts
+!packages/wa-maps/packs/sloped-roofs.generated.ts
+!packages/wa-maps/packs/sloped-roofs.ts
 !packages/wa-maps/packs/timber-buildings.ts
 !packages/wa-maps/packs/types.ts
 !packages/wa-maps/packs/wrecks.ts

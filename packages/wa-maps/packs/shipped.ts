@@ -1,9 +1,12 @@
 import { PACK_BRICK_FRONTS } from "./brick-fronts.ts";
 import { CITY_CORNER_PACKS } from "./bent-walls.ts";
+import { SLOPED_ROOF_PACKS } from "./sloped-roofs.ts";
 import { PACK_CABIN_DOORS, PACK_CABIN_WINDOWS, PACK_STEP_DOORS } from "./cabin-fronts.ts";
 import { PACK_CABIN_PORCH } from "./cabin-porch.ts";
+import { PACK_CITY_DAMAGE } from "./broken-walls.ts";
 import { PACK_CITY_FRONTS } from "./city-fronts.ts";
 import { PACK_CITY_STREETS } from "./city-streets.ts";
+import { PACK_FITTINGS } from "./fittings.ts";
 import { assertGameCatalog, folderForSourcePath } from "./catalog.ts";
 import {
   LPC_IMPORTED_PACKS,
@@ -24,7 +27,7 @@ import { PACK_LPC_FENCE } from "./lpc-streets.ts";
 import { PACK_LPC_ROAD_MARKINGS, PACK_LPC_SIDEWALK, PACK_LPC_STREET_LIGHT } from "./lpc-roads.ts";
 import { ON_DEMAND_PROP_PACKS, PROP_PACKS } from "./prop-prefabs.ts";
 import { PACK_RUINED_SHOPS } from "./ruined-shops.ts";
-import { gamePropPacks } from "../src/game-props.ts";
+import { finishedPacks, gameFolder, gamePropLayers, gamePropPacks } from "../src/game-props.ts";
 import type { ProcessedPack } from "./types.ts";
 import { PACK_CLEAN_CARS, WRECK_PACKS } from "./wrecks.ts";
 
@@ -61,15 +64,21 @@ export const SHIPPED_PACKS: ProcessedPack[] = [
   PACK_BRICK_FRONTS,
   PACK_CITY_STREETS,
   PACK_CITY_FRONTS,
+  PACK_FITTINGS,
   ...CITY_CORNER_PACKS,
+  ...SLOPED_ROOF_PACKS,
+  PACK_CITY_DAMAGE,
   PACK_CLEAN_CARS,
   ...ON_DEMAND_PROP_PACKS,
 ];
 
-/** The engine's sheets and then the game's: what a build ships for this game. */
-export const shippedPacks = (): ProcessedPack[] => [...SHIPPED_PACKS, ...gamePropPacks()];
+const unfinishedPacks = (): ProcessedPack[] => [...SHIPPED_PACKS, ...gamePropPacks()];
 
-/** Stops a game whose sheets or folders have names the engine uses, or no credits. */
+/** The engine's sheets and then the game's: what a build ships for this game. */
+export const shippedPacks = (): ProcessedPack[] => finishedPacks(unfinishedPacks());
+
+/** Stops a game whose sheets or folders have names the engine uses, or no credits, or that has a
+ * finished picture for a sheet that isn't there. */
 export function assertGamePropsFit(): void {
   assertGameCatalog();
   const engines = new Set(SHIPPED_PACKS.map(({ pack }) => pack.name));
@@ -79,6 +88,14 @@ export function assertGamePropsFit(): void {
         `The game cannot call a sheet "${pack.name}": it has to start with "props-", and the engine must not have one of that name.`,
       );
     }
+  }
+  const all = new Set(unfinishedPacks().map(({ pack }) => pack.name));
+  for (const { game, finished = {} } of gamePropLayers()) {
+    const unknown = Object.keys(finished).filter((name) => !all.has(name));
+    if (unknown.length === 0) continue;
+    throw new Error(
+      `${gameFolder(game)}/props/finished.json names sheets that aren't there: ${unknown.join(", ")}.`,
+    );
   }
 }
 
@@ -123,7 +140,8 @@ export const CHARACTER_SOURCE_FOLDERS = [
 /** Every assets/ folder actually wired into a shipped pack or pipeline. */
 export function utilizedFolders(): Set<string> {
   const set = new Set<string>();
-  for (const p of shippedPacks()) {
+  // A finished picture is made from the one it replaces, whose artists stay credited.
+  for (const p of [...unfinishedPacks(), ...shippedPacks()]) {
     const f = folderForSourcePath(p.source.image);
     if (f) set.add(f);
   }

@@ -3,18 +3,22 @@
  * a new one back, so undo is keeping the old one, and none of it needs a
  * screen (test/map-plan-edit.test.ts).
  */
+import { CROSSING_KINDS, type CrossingKind, tilesBetween, waysAcross } from "../crossings.ts";
+import { floorsOf, NO_ROOFS, type WrittenRoofs } from "../roofs.ts";
 import { areaTitle, isHeardOnly, spotRow } from "./zones.ts";
 import { assembly } from "../../packs/building-assembly.ts";
 import {
   buildingDoorways,
+  doorRise,
   buildingShape,
   openParts,
   partShapes,
+  seenOfPart,
 } from "../../packs/building-footprint.ts";
 import type { BuildingRecord } from "../../packs/building-bands.ts";
 import { CENTRED_DOORS } from "../../packs/cabin-fronts.ts";
 import { PACK_LPCR_TERRAIN } from "../../packs/lpc-revised.ts";
-import { frontDoor } from "./fronts.ts";
+import { frontDoor, isOnThis, MARK, placePiece } from "./fronts.ts";
 import {
   groundNames,
   placeOf,
@@ -29,8 +33,9 @@ import {
   type PlanPoint,
   type PlanRect,
 } from "./map-plan.ts";
+import { heldBy, holdsOf, nearestHeld, type Hold } from "./on-buildings.ts";
 import { BARE, canTouch, fillsTiles, MARKINGS, type Laid } from "./overlays.ts";
-import { artOf, pieceBox, PIECES } from "./pieces.ts";
+import { artOf, pieceBox, pieceFoot, PIECES } from "./pieces.ts";
 import { type Size, sizeWithin } from "../stretch.ts";
 
 export const MAP_SIZE = { min: 20, max: 200 } as const;
@@ -299,19 +304,7 @@ function distanceToLine(p: PlanPoint, a: PlanPoint, b: PlanPoint): number {
 
 // ---- things ----
 
-export { pieceBox };
-
-/** The tiles a thing stands on. */
-export function pieceFoot(piece: PlanPiece): PlanRect {
-  const prefab = artOf(piece);
-  const rows = Math.max(1, prefab?.footprintRows ?? 1);
-  return {
-    x: piece.x + (prefab?.footprint?.x ?? 0),
-    y: piece.y - rows + 1,
-    w: prefab?.footprint?.w ?? prefab?.w ?? 1,
-    h: rows,
-  };
-}
+export { pieceBox, pieceFoot };
 
 /**
  * A thing that stretches, dragged out from one tile to another: the largest it can be in between,
@@ -357,7 +350,9 @@ export function resizePiece(
     ...(size.w === undefined ? {} : { w: sizeWithin(art, "across", size.w) }),
     ...(size.h === undefined ? {} : { h: sizeWithin(art, "down", size.h) }),
   };
-  const down = pieceBox(grown).h - box.h;
+  // What is on a building keeps its foot, which may be all the way down the wall.
+  const isHung = piece.anchor !== undefined && !piece.on;
+  const down = isHung ? 0 : pieceBox(grown).h - box.h;
   const next: PlanPiece = { ...grown, y: piece.y + down };
   const onIt = new Set(
     piece.on
@@ -365,14 +360,17 @@ export function resizePiece(
       : pieces.filter(
           (one) =>
             one.on &&
-            (one.anchor === undefined || one.anchor === piece.y) &&
+            (one.anchor === undefined || isOnThis(one, piece)) &&
             overlap(pieceBox(one), box),
         ),
   );
   if ([...onIt].some((one) => !overlap(pieceBox(one), pieceBox(next)))) return null;
   return pieces.map((one) => {
     if (one === piece) return next;
-    return onIt.has(one) && one.anchor !== undefined ? { ...one, anchor: next.y } : one;
+    // On a roof it is the roof that says which row they are drawn with.
+    return onIt.has(one) && one.anchor !== undefined && !one.over
+      ? { ...one, anchor: next.y }
+      : one;
   });
 }
 
@@ -713,7 +711,8 @@ export type Picked =
         | "gate"
         | "sideGate"
         | "fence"
-        | "marking";
+        | "marking"
+        | "crossing";
       index: number;
     }
   | { kind: "spawn"; index: number };
@@ -726,14 +725,17 @@ export function pickAt(plan: MapPlan, at: PlanPoint): Picked[] {
     hits.push({ picked: { kind, index } as Picked, row });
   plan.pieces.forEach((piece, i) => {
     if (!overlap(spot, pieceBox(piece))) return;
-    // What stands on something else is in front of it.
-    add("piece", i, piece.on ? piece.anchor! + 0.6 : piece.y + 0.5);
+    // What stands on something else is in front of it, and what hangs on a building before that.
+    if (piece.on) add("piece", i, piece.anchor! + 0.6);
+    else add("piece", i, Math.max(piece.y, piece.anchor ?? 0) + 0.5);
   });
   plan.buildings.forEach((building, i) => {
-    const shape = buildingShape(building);
-    if ([...shape.walls, ...shape.roof, ...shape.deck].some(([x, y]) => x === at.x && y === at.y)) {
-      add("building", i, building.y + building.depth - 1);
-    }
+    const rows = partShapes(building)
+      .filter(({ walls, roof, deck }) =>
+        [...walls, ...roof, ...deck].some(([x, y]) => x === at.x && y === at.y),
+      )
+      .map(({ row }) => row);
+    if (rows.length) add("building", i, Math.max(...rows));
   });
   plan.wall.gates.forEach((g, i) => {
     if (overlap(spot, { x: g.x, y: g.y - 1, w: g.w, h: 2 })) add("gate", i, g.y + 0.3);
@@ -746,6 +748,13 @@ export function pickAt(plan: MapPlan, at: PlanPoint): Picked[] {
   });
   plan.fences?.forEach((fence, i) => {
     if (overlap(spot, fence)) add("fence", i, at.y + 0.1);
+  });
+  plan.crossings?.forEach((crossing, i) => {
+    // By its ends, or between them. A long rope would otherwise be over everything under it.
+    if ([crossing.from, crossing.to].some(({ x, y }) => x === at.x && y === at.y))
+      add("crossing", i, 1000.5);
+    else if (tilesBetween(crossing).some(({ x, y }) => x === at.x && y === at.y))
+      add("crossing", i, crossing.kind === "ladder" || crossing.kind === "rubble" ? 999 : 0);
   });
   plan.wall.sides.forEach((s, i) => {
     if (overlap(spot, { x: s.x, y: s.y, w: 1, h: s.h })) add("side", i, at.y + 0.1);
@@ -812,6 +821,10 @@ export function boxOf(plan: MapPlan, { kind, index }: Picked): PlanRect | null {
       return plan.fences?.[index] ?? null;
     case "marking":
       return plan.markings?.[index] ?? null;
+    case "crossing": {
+      const crossing = plan.crossings?.[index];
+      return crossing ? boxAround([crossing.from, crossing.to]) : null;
+    }
   }
 }
 
@@ -839,10 +852,13 @@ export function doorsOfBuilding(plan: MapPlan, house: House): { door: PlanRect; 
     const door = frontDoor(house);
     return door ? [withWay(door)] : [];
   }
-  return openParts(house, (door) => PIECES[door]).flatMap((part) => {
+  const parts = openParts(house, (door) => PIECES[door]);
+  const blocks = parts.filter(({ kind }) => kind === "block");
+  return parts.flatMap((part) => {
     const name = part.door?.prefab ?? "";
     const art = { w: PIECES[name]?.w ?? 1, centres: name in CENTRED_DOORS };
-    return buildingDoorways(part, art).map((tiles) => withWay({ ...tiles, h: 1 }));
+    const up = part.kind === "block" ? (doorRise(blocks, blocks.indexOf(part), art.w) ?? 0) : 0;
+    return buildingDoorways(part, art).map(({ x, y, w }) => withWay({ x, y: y - up, w, h: 1 }));
   });
 }
 
@@ -880,39 +896,119 @@ function belongings(plan: MapPlan, house: House): ReadonlySet<PlanArea | PlanPie
   return new Set([...ways, ...spots, ...hung]);
 }
 
-/** Build a building another way. What stands on the roof of a part goes up or down with it, and
- * what hangs on one that is moved goes along. */
+/**
+ * Build a building another way. What stands on the roof of a part goes up or down with it, and
+ * what hangs on one that is moved goes along. Where there is no wall or no roof left behind it, it
+ * goes to the nearest there is. What was on a part that is taken away goes with it.
+ */
 export function changeBuilding(plan: MapPlan, index: number, next: BuildingRecord): MapPlan {
   const was = plan.buildings[index]!;
   const [before, after] = [assembly(was), assembly(next)];
-  const shapes = partShapes(was);
-  // Without one of its parts there is no telling which of the others is which.
-  const same = before.length === after.length;
+  // Parts come and go one at a time, and the rest stay as they are.
+  const alike = after.map((part) => JSON.stringify(part));
+  const nowOf = (i: number): BuildingRecord | undefined =>
+    before.length === after.length
+      ? after[i]
+      : (after[alike.indexOf(JSON.stringify(before[i]))] ?? (i === 0 ? after[0] : undefined));
+  const seen = before.map((_, i) => new Set(seenOfPart(was, i).map(({ x, y }) => `${x},${y}`)));
+  const [had, has] = [holdsOf([was]), holdsOf([next])];
   const top = (record: BuildingRecord) => Math.min(...buildingShape(record).roof.map(([, y]) => y));
-  const moved = (piece: PlanPiece): PlanPiece => {
-    const isOn = (cells: readonly (readonly [number, number])[]) =>
-      cells.some(([x, y]) => x === piece.x && y === piece.y);
-    if (!same || piece.anchor === undefined) return piece;
-    const at = before.findIndex((part, i) => {
-      const row = part.y + part.depth - 1;
-      if (row !== piece.anchor || piece.x < part.x || piece.x >= part.x + part.width) return false;
-      return i === 0 || shapes.some((one) => one.row === row && isOn([...one.walls, ...one.roof]));
-    });
+  const moved = (piece: PlanPiece): PlanPiece | null => {
+    if (piece.anchor === undefined || piece.on) return piece;
+    const isIts = (part: BuildingRecord) =>
+      part.y + part.depth - 1 === piece.anchor &&
+      piece.x >= part.x &&
+      piece.x < part.x + part.width;
+    const found = before.findIndex(
+      (part, i) => isIts(part) && seen[i]!.has(`${piece.x},${piece.y}`),
+    );
+    const at = found < 0 && isIts(before[0]!) ? 0 : found;
     if (at < 0) return piece;
-    const [from, to] = [before[at]!, after[at]!];
+    const [from, to] = [before[at]!, nowOf(at)];
+    if (!to) return null;
+    const foot = pieceFoot(piece);
+    const uses: readonly Hold[] = MARK.test(piece.prefab) ? ["flat", "slope"] : ["flat"];
+    const onRoof = piece.over && heldBy(had, { ...foot, w: 1, h: 1 }, ["flat", "slope"]);
     const down = to.y + to.depth - (from.y + from.depth);
-    const isOnRoof =
-      piece.over === true && shapes.some(({ row, roof }) => row === piece.anchor && isOn(roof));
     const across = down || to.width === from.width ? to.x - from.x : 0;
-    const dy = isOnRoof ? top(to) - top(from) : down;
-    if (!across && !dy && !down) return piece;
-    return { ...piece, x: piece.x + across, y: piece.y + dy, anchor: piece.anchor + down };
+    const dy = onRoof ? top(to) - top(from) : down;
+    const there =
+      across || dy || down
+        ? { ...piece, x: piece.x + across, y: piece.y + dy, anchor: piece.anchor + down }
+        : piece;
+    const by: readonly Hold[] = onRoof ? uses : ["wall", "raised"];
+    if (!heldBy(had, foot, by)) return there;
+    const box = buildingBox(next);
+    const near = nearestHeld(has, pieceFoot(there), by, { across: box.w, down: box.h });
+    if (!near) return there;
+    const { dx, dy: up, row, hold } = near;
+    const over = hold !== "wall" || MARK.test(piece.prefab);
+    if (!dx && !up && row === there.anchor && over === Boolean(there.over)) return there;
+    const { over: _over, ...bare } = there;
+    const spot = { x: there.x + dx, y: there.y + up, anchor: row };
+    return { ...bare, ...spot, ...(over ? { over } : {}) };
   };
+  const now = new Map(plan.pieces.map((piece) => [piece, moved(piece)]));
+  for (const [piece, to] of now) {
+    if (to !== piece)
+      for (const one of carriedBy(plan, piece)) now.set(one, to && along(one, piece, to));
+  }
   return {
     ...plan,
     buildings: swap(plan.buildings, index, () => next),
-    pieces: plan.pieces.map(moved),
+    pieces: plan.pieces.flatMap((piece) => now.get(piece) ?? []),
   };
+}
+
+/** A thing that stands on another, once that has gone from one place to the next. */
+function along(piece: PlanPiece, from: PlanPiece, to: PlanPiece): PlanPiece {
+  const { over: _over, ...bare } = piece;
+  return {
+    ...bare,
+    x: piece.x + to.x - from.x,
+    y: piece.y + to.y - from.y,
+    anchor: to.over ? to.anchor! : to.y,
+    ...(to.over ? { over: true } : {}),
+  };
+}
+
+/** Put a thing down again this far off, so that it hangs from or stands on what is there. What
+ * stands on it comes along. */
+export function placeAgain(plan: MapPlan, index: number, dx: number, dy: number): MapPlan {
+  const piece = plan.pieces[index]!;
+  const { prefab, x, y, w, h, walk } = piece;
+  const its = carriedBy(plan, piece);
+  const others = plan.pieces.filter((one) => one !== piece && !its.has(one));
+  const size = { ...(w === undefined ? {} : { w }), ...(h === undefined ? {} : { h }) };
+  const put: PlanPiece = {
+    ...placePiece({ ...plan, pieces: others }, prefab, { x: x + dx, y: y + dy }, size),
+    ...(walk ? { walk } : {}),
+  };
+  return {
+    ...plan,
+    pieces: plan.pieces.map((one) => {
+      if (one === piece) return put;
+      return its.has(one) ? along(one, piece, put) : one;
+    }),
+  };
+}
+
+/** Move a thing that was put down before. It keeps what it hangs from where nothing here can hold
+ * it: a map can come with things on what isn't a building. */
+export function movePiece(plan: MapPlan, index: number, dx: number, dy: number): MapPlan {
+  const piece = plan.pieces[index]!;
+  const shifted = () => movePicked(plan, { kind: "piece", index }, dx, dy);
+  if (frontDoor(piece) || (piece.on && !piece.over)) return shifted();
+  const next = placeAgain(plan, index, dx, dy);
+  if (piece.anchor === undefined || next.pieces[index]!.anchor !== undefined) return next;
+  const foot = pieceFoot(piece);
+  const isHeld = heldBy(holdsOf(plan.buildings), { ...foot, w: 1, h: 1 }, [
+    "wall",
+    "raised",
+    "flat",
+    "slope",
+  ]);
+  return isHeld || piece.over ? next : shifted();
 }
 
 /** What stands on a piece, or hangs from it, and goes where it goes. */
@@ -921,10 +1017,7 @@ export function carriedBy(plan: MapPlan, carrier: PlanPiece): ReadonlySet<PlanPi
   return new Set(
     plan.pieces.filter(
       (piece) =>
-        piece !== carrier &&
-        piece.on &&
-        piece.anchor === carrier.y &&
-        overlap(pieceBox(piece), box),
+        piece !== carrier && piece.on && isOnThis(piece, carrier) && overlap(pieceBox(piece), box),
     ),
   );
 }
@@ -986,6 +1079,8 @@ export function removePicked(plan: MapPlan, { kind, index }: Picked): MapPlan {
       return { ...plan, fences: without(plan.fences ?? [], index) };
     case "marking":
       return { ...plan, markings: without(plan.markings ?? [], index) };
+    case "crossing":
+      return { ...plan, crossings: without(plan.crossings ?? [], index) };
     case "gate":
       return { ...plan, wall: { ...wall, gates: without(wall.gates, index) } };
     case "run": {
@@ -1101,12 +1196,42 @@ export function movePicked(
       return { ...plan, fences: swap(plan.fences ?? [], index, shift) };
     case "marking":
       return { ...plan, markings: swap(plan.markings ?? [], index, shift) };
+    case "crossing":
+      return {
+        ...plan,
+        crossings: swap(plan.crossings ?? [], index, (one) => ({
+          ...one,
+          from: shift(one.from),
+          to: shift(one.to),
+        })),
+      };
     case "gate":
       return {
         ...plan,
         wall: { ...wall, gates: swap(wall.gates, index, (g) => ({ ...g, x: g.x + dx })) },
       };
   }
+}
+
+/** An id for one more of this kind: "rope-2". */
+export function freeCrossingId(crossings: readonly { id: string }[], kind: CrossingKind): string {
+  const taken = new Set(crossings.map(({ id }) => id));
+  let number = 1;
+  while (taken.has(`${kind}-${number}`)) number++;
+  return `${kind}-${number}`;
+}
+
+/** A new crossing between two tiles. It is named after its kind until somebody names it. */
+export function addCrossing(
+  plan: MapPlan,
+  kind: CrossingKind,
+  from: PlanPoint,
+  to: PlanPoint,
+): MapPlan {
+  const { crossings = [] } = plan;
+  const id = freeCrossingId(crossings, kind);
+  const crossing = { id, kind, name: CROSSING_KINDS[kind], from, to };
+  return { ...plan, crossings: [...crossings, crossing] };
 }
 
 /** A new area name that is not taken in this place: "way-out-2". */
@@ -1132,55 +1257,137 @@ export interface Concern {
 /**
  * What a player would trip over outdoors: nowhere to arrive, a way out nobody
  * can walk to. `shut` says which tiles the built map keeps walkers off, row by
- * row. Rooms, and how they join up, are in edit-room.ts.
+ * row, and `up` the roofs people walk on. Rooms, and how they join up, are in edit-room.ts.
  */
-export function planConcerns(plan: MapPlan, shut: (x: number, y: number) => boolean): Concern[] {
+export function planConcerns(
+  plan: MapPlan,
+  shut: (x: number, y: number) => boolean,
+  up?: WrittenRoofs,
+): Concern[] {
   const concerns: Concern[] = [];
   if (!plan.name.trim()) concerns.push({ text: "The map has no name.", fix: "name" });
   if (!plan.spawn.length)
     concerns.push({ text: "There is nowhere for players to arrive.", fix: "arrival" });
+  const isShut = shutToStand(shut, up);
   for (const spot of plan.spawn) {
-    if (shut(spot.x, spot.y))
+    if (isShut(spot.x, spot.y))
       concerns.push({ text: "Players would arrive inside something.", at: spot });
   }
+  concerns.push(...crossingConcerns(plan, isShut));
   if (!plan.areas.some((area) => area.exit))
     concerns.push({ text: "There is no way out yet.", fix: "way-out" });
-  return [...concerns, ...walkConcerns(plan, plan.spawn, shut)];
+  return [...concerns, ...walkConcerns(plan, plan.spawn, shut, up)];
+}
+
+/** Crossings that nobody can get onto or off. */
+function crossingConcerns(
+  { crossings = [] }: MapPlan,
+  isShut: (x: number, y: number) => boolean,
+): Concern[] {
+  const starts = new Map<string, string>();
+  return crossings.flatMap(({ name, from, to, oneWay }) => {
+    const blocked = [from, to].find(({ x, y }) => isShut(x, y));
+    if (blocked) return [{ text: `Nobody can stand at this end of "${name}".`, at: blocked }];
+    return (oneWay ? [from] : [from, to]).flatMap((at) => {
+      const other = starts.get(`${at.x},${at.y}`);
+      starts.set(`${at.x},${at.y}`, name);
+      return other
+        ? [{ text: `"${other}" and "${name}" start on one tile. Move one of them.`, at }]
+        : [];
+    });
+  });
+}
+
+/** Which tiles nobody can stand on, also counting the roofs: whoever is put down where one is seen
+ * stands on that. */
+export function shutToStand(
+  shut: (x: number, y: number) => boolean,
+  up: WrittenRoofs = NO_ROOFS,
+): (x: number, y: number) => boolean {
+  const roofs = [...floorsOf(up)].sort(([a], [b]) => b - a).map(([, roof]) => roof);
+  return (x, y) => {
+    const here = roofs.find(({ floor }) => floor.has(`${x},${y}`));
+    return here ? here.solid.has(`${x},${y}`) : shut(x, y);
+  };
 }
 
 /** Ways out that lead nowhere yet, and spots nobody can walk to from `starts`. */
 export function walkConcerns(
-  place: { width: number; height: number; areas: readonly PlanArea[] },
+  place: Pick<MapPlan, "width" | "height" | "areas" | "crossings">,
   starts: readonly PlanPoint[],
   shut: (x: number, y: number) => boolean,
+  up: WrittenRoofs = NO_ROOFS,
 ): Concern[] {
   const { width, height, areas } = place;
-  const reached = new Set<number>();
-  const queue: PlanPoint[] = [];
-  const step = (x: number, y: number) => {
-    const key = y * width + x;
-    if (x < 0 || y < 0 || x >= width || y >= height) return;
-    if (reached.has(key) || shut(x, y)) return;
-    reached.add(key);
-    queue.push({ x, y });
+  const floors = floorsOf(up);
+  const levels = [0, ...floors.keys()];
+  const levelAt = ({ x, y }: PlanPoint) =>
+    Math.max(0, ...levels.filter((level) => floors.get(level)?.floor.has(`${x},${y}`)));
+  const isShut = (x: number, y: number, level: number) => {
+    const roof = floors.get(level);
+    return roof ? !roof.floor.has(`${x},${y}`) || roof.solid.has(`${x},${y}`) : shut(x, y);
   };
-  for (const { x, y } of starts) step(x, y);
-  while (queue.length) {
-    const { x, y } = queue.pop()!;
-    step(x + 1, y);
-    step(x - 1, y);
-    step(x, y + 1);
-    step(x, y - 1);
+  const across = waysAcross(
+    (place.crossings ?? []).map(({ from, to, oneWay }) => ({
+      ...{ from: [from.x, from.y], to: [to.x, to.y] },
+      ...(oneWay ? { oneWay } : {}),
+    })),
+    (x, y) => levelAt({ x, y }),
+  );
+  const reached = new Set<number>();
+  const keyOf = (x: number, y: number, level: number) => (level * height + y) * width + x;
+  const queue: (PlanPoint & { level: number })[] = [];
+  const step = (x: number, y: number, level: number) => {
+    const key = keyOf(x, y, level);
+    if (x < 0 || y < 0 || x >= width || y >= height) return;
+    if (reached.has(key) || isShut(x, y, level)) return;
+    reached.add(key);
+    queue.push({ x, y, level });
+  };
+  for (const spot of starts) step(spot.x, spot.y, levelAt(spot));
+  const isEmpty = !reached.size;
+  // Whoever comes out of a door up there is on that roof.
+  for (const area of areas.filter(({ arrive }) => arrive)) {
+    for (const spot of rectTiles(area)) if (levelAt(spot)) step(spot.x, spot.y, levelAt(spot));
   }
+  while (queue.length) {
+    const { x, y, level } = queue.pop()!;
+    step(x + 1, y, level);
+    step(x - 1, y, level);
+    step(x, y + 1, level);
+    step(x, y - 1, level);
+    for (const { x: at, foot, low, top, height: high } of up.ladders) {
+      if (at !== x) continue;
+      if (y === foot && level === low) step(x, top, high);
+      if (y === top && level === high) step(x, foot, low);
+    }
+    for (const to of across({ x, y, level })) step(to.x, to.y, to.level);
+  }
+  /** Nobody stands in a door that is up on a wall. They stand before it. */
+  const isReached = ({ x, y }: PlanPoint) => {
+    const door = up.doors.find((one) => one.y === y && x >= one.x && x < one.x + one.w);
+    return reached.has(door ? keyOf(x, y + 1, door.height) : keyOf(x, y, levelAt({ x, y })));
+  };
   const concerns: Concern[] = [];
+  for (const [level, { floor, solid }] of isEmpty ? [] : floors) {
+    const cells = [...floor]
+      .filter((cell) => !solid.has(cell))
+      .map((cell) => cell.split(",").map(Number) as [number, number]);
+    if (!cells.length || cells.some(([x, y]) => reached.has(keyOf(x, y, level)))) continue;
+    const [x, y] = cells[Math.floor(cells.length / 2)]!;
+    concerns.push({
+      text: "Nobody can get up to this roof. Give it a ladder or a door.",
+      at: { x, y },
+    });
+  }
   for (const area of areas) {
     const at = { x: area.x, y: area.y };
     if (area.exit && !area.exit.url.trim()) {
       concerns.push({ text: `"${area.name}" does not lead anywhere yet.`, at });
     }
     // A sound can come from inside a forge.
-    if (!reached.size || isHeardOnly(area)) continue;
-    const walkable = rectTiles(area).some((t) => reached.has(t.y * width + t.x));
+    if (isEmpty || isHeardOnly(area)) continue;
+    const walkable = rectTiles(area).some(isReached);
     if (!walkable) concerns.push({ text: `Nobody can walk to "${areaTitle(area)}".`, at });
   }
   return [...concerns, ...doorwayConcerns(areas, shut)];
