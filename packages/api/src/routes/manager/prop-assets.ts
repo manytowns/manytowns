@@ -57,12 +57,14 @@ export interface PropAssetGroupMetadata {
 
 export interface PropAssetEffectiveUse {
   /** Runtime placement, evaluated by the existing authoritative policy. */
-  player: WorldPropPolicyDecision;
-  staff: WorldPropPolicyDecision;
-  gm: WorldPropPolicyDecision;
+  player: PropAssetUseDecision;
+  staff: PropAssetUseDecision;
+  gm: PropAssetUseDecision;
   /** Staff map authoring intentionally permits included unpublished art. */
-  authoring: WorldPropPolicyDecision;
+  authoring: PropAssetUseDecision;
 }
+
+export type PropAssetUseDecision = WorldPropPolicyDecision & { explanation?: string };
 
 export interface PropAssetListQuery {
   q?: string;
@@ -160,6 +162,8 @@ export interface PropAssetCollectionSummary extends PropAssetIdentityLabel {
   origin: PropAssetIdentityLabel;
   inclusion: PropAssetInclusion;
   recordCount: number;
+  /** Prepared source definitions, distinct from included registry records. */
+  preparedCount?: number;
   packCount: number;
   /** A preparation entry point, never an activation or publication action. */
   preparationHref?: string;

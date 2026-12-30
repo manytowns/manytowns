@@ -206,6 +206,7 @@ export function registerManagerFeatureRoutes(
       config.publicMapStorageUrl,
       () => fetchServedWorldPropCatalog(config, worldPropManifest, game.formerPropCollection),
       worldPropTaxonomy,
+      { props: game.maps?.inEveryRoom?.props },
     ),
     worldPropTaxonomy.categories,
   );

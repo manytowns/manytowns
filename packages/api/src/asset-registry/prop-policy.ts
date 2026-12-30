@@ -104,6 +104,57 @@ function denied(reason: WorldPropPolicyDenialReason): WorldPropPolicyDecision {
   return { allowed: false, reason };
 }
 
+/** Staff map authoring is distinct from runtime placement: drafts may be arranged,
+ * while disabled/retired props stay off. A missing drawing cannot be authored. */
+export function evaluateWorldPropAuthoringPolicy(
+  registry: Pick<WorldPropRegistryPolicyRecord, "availabilityState"> | null,
+  manifest: WorldPropManifestItem | null,
+): WorldPropPolicyDecision {
+  if (!manifest) return denied("manifest-missing");
+  if (registry && worldPropAuthoringIsOff(registry)) {
+    return denied(
+      registry.availabilityState === "disabled" ? "availability-disabled" : "availability-retired",
+    );
+  }
+  return { allowed: true, reason: null };
+}
+
+/** The existing map-maker governance choice; source presence is checked separately. */
+export function worldPropAuthoringIsOff(
+  registry: Pick<WorldPropRegistryPolicyRecord, "availabilityState">,
+): boolean {
+  return registry.availabilityState === "disabled" || registry.availabilityState === "retired";
+}
+
+const POLICY_EXPLANATIONS: Record<WorldPropPolicyDenialReason, string> = {
+  "registry-missing": "This prop has no registry record.",
+  "manifest-missing": "This prop is not included in the deployment's manifest.",
+  "asset-type-mismatch": "This record is not a world prop.",
+  "source-spine-drift": "The included source and registry need to be synchronized.",
+  "source-spine-unreviewed": "Staff must review the changed picture first.",
+  "license-provenance-drift": "The source's license information needs review.",
+  "availability-draft": "This prop has not been published.",
+  "availability-disabled": "Staff disabled new use of this prop.",
+  "availability-retired": "This prop is retired; existing copies stay on maps.",
+  "moderation-draft": "This prop has not been published.",
+  "health-pending": "Staff must review this prop first.",
+  "health-invalid": "This prop's source is invalid.",
+  "health-orphaned": "This prop's source is missing.",
+  "tier-staff": "Runtime placement is limited to staff and GMs.",
+  "tier-gm": "Runtime placement is limited to GMs.",
+};
+
+export function explainWorldPropPolicy(
+  decision: WorldPropPolicyDecision,
+  context: "runtime" | "authoring" = "runtime",
+): string {
+  return decision.allowed
+    ? context === "authoring"
+      ? "Staff can arrange this prop in the map maker; runtime placement has separate checks."
+      : "Can place this prop during play."
+    : POLICY_EXPLANATIONS[decision.reason];
+}
+
 /** The single server-authoritative predicate used by both catalog and placement paths. */
 export function evaluateWorldPropPolicy(
   registry: WorldPropRegistryPolicyRecord | null,

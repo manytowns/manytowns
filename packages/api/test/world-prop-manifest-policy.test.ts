@@ -7,6 +7,9 @@ import {
 import {
   assetAuthorityTier,
   evaluateWorldPropPolicy,
+  evaluateWorldPropAuthoringPolicy,
+  worldPropAuthoringIsOff,
+  explainWorldPropPolicy,
   projectWorldPropPolicy,
   projectWorldPropPolicyV2,
   type WorldPropRegistryPolicyRecord,
@@ -88,6 +91,24 @@ describe("world-prop manifest consumer", () => {
 });
 
 describe("world-prop policy", () => {
+  it("keeps the map-maker off choice separate from source presence and runtime publication", () => {
+    const draft = liveRow({ availabilityState: "draft", moderationState: "draft" });
+    expect(worldPropAuthoringIsOff(draft)).toBe(false);
+    expect(worldPropAuthoringIsOff(liveRow({ availabilityState: "disabled" }))).toBe(true);
+    expect(worldPropAuthoringIsOff(liveRow({ availabilityState: "retired" }))).toBe(true);
+    expect(evaluateWorldPropAuthoringPolicy(draft, item)).toEqual({ allowed: true, reason: null });
+    expect(evaluateWorldPropPolicy(draft, item, "staff")).toMatchObject({ allowed: false });
+    // A missing drawing is absent from choices, not a staff disable operation.
+    expect(worldPropAuthoringIsOff(liveRow())).toBe(false);
+    expect(evaluateWorldPropAuthoringPolicy(liveRow(), null)).toEqual({
+      allowed: false,
+      reason: "manifest-missing",
+    });
+    const text = explainWorldPropPolicy({ allowed: true, reason: null }, "authoring");
+    expect(text).toContain("map maker");
+    expect(text).not.toContain("Can place this prop during play");
+  });
+
   it("uses platform authority and treats GM as including staff", () => {
     expect(assetAuthorityTier({ isStaff: false, isGm: false })).toBe("public");
     expect(assetAuthorityTier({ isStaff: true, isGm: false })).toBe("staff");
