@@ -4,10 +4,13 @@
  * sight, and four round a yard leave it open. Any other part stands before or behind the rest, as
  * a house of its own would (packs/building-footprint.ts).
  */
+import { gameTops, gameWalls } from "../src/game-props.ts";
+import { bentRoof, bentWall, cityCorners, isOpenCorner, type BentArt, type CornerPlace } from "./bent-walls.ts";
 import {
   BLOCK_DEPTH,
   BLOCK_WALL_ROWS,
   blockWallRows,
+  FLAT_ROOF_FAMILIES,
   minBuildingWidth,
   validateBuildingRecord,
   type BuildingRecord,
@@ -38,12 +41,19 @@ export interface BlockCell {
   around: string;
   /** For a wall that stands on a lower roof: nobody can walk in front of it. */
   raised?: true;
+  /** At a corner that is cut off or round: which piece it is (packs/bent-walls.ts). It doesn't fill
+   * its tile, so what is behind it has a cell there too, earlier in the list. */
+  bent?: number;
+  /** Something behind it is over whoever walks by, and is anchored on this row: it goes over that. */
+  over?: number;
 }
 
 export interface BlockGroup {
   cells: BlockCell[];
   /** The ground each block takes up, without what a higher one has of it. */
   ground: { x: number; y: number }[][];
+  /** Tiles before the corners where people can stand, though a bit of wall is seen there. */
+  open: { x: number; y: number }[];
 }
 
 const AROUND = [
@@ -62,6 +72,37 @@ const codeOf = (on: readonly boolean[]): string =>
   on
     .map((is, i) => (is && (i % 2 === 1 || (on[(i + 7) % 8] && on[(i + 1) % 8])) ? "1" : "0"))
     .join("");
+
+/** Whether there are pieces for its corners. A game's own walls may be older than those. */
+export function canBend(block: BuildingRecord): boolean {
+  const own = [gameWalls()[block.floors[0]!.family], gameTops()[block.roofFamily]];
+  return own.every((art) => !art || art.bent !== undefined);
+}
+
+/** What the corners of such a block are drawn from: its wall, its roof, and the edge that goes over
+ * one of the engine's roofs. */
+export function cornerArt({ floors, roofFamily }: BuildingRecord): {
+  wall: BentArt;
+  top: BentArt;
+  edge?: BentArt;
+} {
+  const { family } = floors[0]!;
+  const wall = gameWalls()[family]?.bent;
+  const top = gameTops()[roofFamily]?.bent;
+  const city = cityCorners(wall ? "brick-slate" : family);
+  const flat = FLAT_ROOF_FAMILIES.find(({ id }) => id === roofFamily);
+  return {
+    wall: wall ?? city.wall,
+    ...(top ? { top } : { top: city.laid(flat!.piece), edge: city.edge }),
+  };
+}
+
+const CORNERS: readonly CornerPlace[] = [
+  ["north", "west"],
+  ["north", "east"],
+  ["south", "west"],
+  ["south", "east"],
+];
 
 /** What is seen of these blocks, once each lies over what is behind it. */
 export function blockGroup(blocks: readonly BuildingRecord[]): BlockGroup {
@@ -91,15 +132,95 @@ export function blockGroup(blocks: readonly BuildingRecord[]): BlockGroup {
   });
   const at = (x: number, y: number) => plan.get(key(x, y));
   const heightAt = (x: number, y: number) => at(x, y)?.height ?? 0;
-  const seen = new Map<string, BlockCell>();
+
+  /** The tiles of the corners that aren't square, counted from their outer ends. */
+  const bends = new Map<string, { place: CornerPlace; x: number; y: number }>();
+  /** The lower roof under such blocks: it is seen past their corners, and has no edge round them. */
+  const under = new Map<string, Tile>();
+  blocks.forEach((block, of) => {
+    const { corners } = block;
+    if (!corners || !canBend(block)) return;
+    const height = blockWallRows(block);
+    const last = [block.x + block.width - 1, block.y + block.depth - 1] as const;
+    const below = (x: number, y: number): Tile | undefined => {
+      const others = blocks.flatMap((other, i) =>
+        i !== of &&
+        x >= other.x &&
+        y >= other.y &&
+        x < other.x + other.width &&
+        y < other.y + other.depth
+          ? [{ other, i }]
+          : [],
+      );
+      const highest = others.sort((a, b) => blockWallRows(b.other) - blockWallRows(a.other))[0];
+      if (!highest) return undefined;
+      const { other, i } = highest;
+      const [roof, wall] = [other.roofFamily, other.floors[0]!.family];
+      return { x, y, of: i, height: blockWallRows(other), roof, wall };
+    };
+    let isBent = false;
+    for (const place of CORNERS) {
+      const tileAt = (x: number, y: number) =>
+        [
+          place[1] === "west" ? block.x + x : last[0] - x,
+          place[0] === "north" ? block.y + y : last[1] - y,
+        ] as const;
+      const run = Array.from({ length: corners.size }, (_, i) => i);
+      const tiles = run.flatMap((y) => run.map((x) => ({ x, y })));
+      const beside = [-1, ...run].flatMap((i) => [tileAt(i, -1), tileAt(-1, i)]);
+      const lows = [
+        ...beside.map(([x, y]) => heightAt(x, y)),
+        ...tiles.map(({ x, y }) => below(...tileAt(x, y))?.height ?? 0),
+      ];
+      const isFree =
+        tiles.every(({ x, y }) => at(...tileAt(x, y))?.of === of) &&
+        // It stands alone, or all of it on one roof.
+        lows.every((low) => low === lows[0] && low < height);
+      if (!isFree) continue;
+      isBent = true;
+      for (const { x, y } of tiles) bends.set(key(...tileAt(x, y)), { place, x, y });
+    }
+    if (!isBent) return;
+    for (const { x, y, of: owner } of plan.values()) {
+      const lower = owner === of ? below(x, y) : undefined;
+      if (lower) under.set(key(x, y), lower);
+    }
+  });
+
+  const seen = new Map<string, BlockCell[]>();
+  const fill = (cell: BlockCell) => seen.set(key(cell.x, cell.y), [cell]);
+  const rowOf = (of: number) => blocks[of]!.y + blocks[of]!.depth - 1;
+  /** Put a piece that doesn't fill its tile over what is there. */
+  const lay = (cell: BlockCell) => {
+    const behind = seen.get(key(cell.x, cell.y)) ?? [];
+    const others = behind.filter(
+      (one) => (one.of !== cell.of || cell.raised) && (one.kind === "roof" || one.raised),
+    );
+    const over = Math.max(rowOf(cell.of), ...others.map((one) => one.over ?? rowOf(one.of)));
+    seen.set(key(cell.x, cell.y), [...behind, { ...cell, ...(others.length ? { over } : {}) }]);
+  };
+  const joinsOf = ({ x, y, height, roof }: Tile) =>
+    codeOf(
+      AROUND.map(([dx, dy]) =>
+        [at(x + dx, y + dy), under.get(key(x + dx, y + dy))].some(
+          (other) => other?.height === height && other.roof === roof,
+        ),
+      ),
+    );
   // From the back to the front.
-  for (const { x, y, of, height, roof, wall } of [...plan.values()].sort((a, b) => a.y - b.y)) {
-    const joins = AROUND.map(([dx, dy]) => {
-      const other = at(x + dx, y + dy);
-      return other?.height === height && other.roof === roof;
-    });
+  for (const tile of [...plan.values()].sort((a, b) => a.y - b.y)) {
+    const { x, y, of, height, wall } = tile;
+    const lower = under.get(key(x, y));
+    if (lower) {
+      fill({ x, y: y - lower.height, of: lower.of, kind: "roof", around: joinsOf(lower) });
+    }
     const top = y - height;
-    seen.set(key(x, top), { x, y: top, of, kind: "roof", around: codeOf(joins) });
+    const bend = bends.get(key(x, y));
+    const { corners } = blocks[of]!;
+    const roofCell = { x, y: top, of, kind: "roof" as const, around: joinsOf(tile) };
+    const piece = bend ? bentRoof(corners!, bend.place, bend.x, bend.y) : "all";
+    if (piece === "all") fill(roofCell);
+    else if (piece !== "none") lay({ ...roofCell, bent: piece });
     const low = heightAt(x, y + 1);
     if (low >= height) continue;
     /** Whether the wall beside it runs on, this many rows from its top. */
@@ -110,17 +231,32 @@ export function blockGroup(blocks: readonly BuildingRecord[]): BlockGroup {
       );
     };
     const rows = height - low;
+    if (bend) {
+      for (const { up, piece } of bentWall(corners!, bend.place[1], bend.x, rows)) {
+        const cell = { x, y: y - low - up, of, kind: "wall" as const, around: "", bent: piece };
+        lay(low > 0 ? { ...cell, raised: true } : cell);
+      }
+      continue;
+    }
     for (let row = 0; row < rows; row++) {
       const [up, down] = [row > 0, row < rows - 1];
       const [west, east] = [runsOn(x - 1, row), runsOn(x + 1, row)];
       const around = codeOf([west, up, east, east, east, down, west, west]);
       const cell = { x, y: top + 1 + row, of, kind: "wall" as const, around };
-      seen.set(key(x, cell.y), low > 0 ? { ...cell, raised: true } : cell);
+      fill(low > 0 ? { ...cell, raised: true } : cell);
     }
   }
   const ground = blocks.map((): { x: number; y: number }[] => []);
-  for (const { x, y, of } of plan.values()) ground[of]!.push({ x, y });
-  return { cells: [...seen.values()], ground };
+  const open: BlockGroup["open"] = [];
+  for (const { x, y, of } of plan.values()) {
+    const bend = bends.get(key(x, y));
+    const isOpen = bend && isOpenCorner(blocks[of]!.corners!, bend.x, bend.y);
+    const lower = under.get(key(x, y));
+    if (!isOpen) ground[of]!.push({ x, y });
+    else if (lower) ground[lower.of]!.push({ x, y });
+    else if (bend.place[0] === "south") open.push({ x, y });
+  }
+  return { cells: [...seen.values()].flat(), ground, open };
 }
 
 /** A stretch of a block's front without a step in what it stands on. */
@@ -140,7 +276,13 @@ export function blockFronts(
   const foot = block.y + block.depth - 1;
   const lows = Array.from({ length: block.width }, (_, col) =>
     cells
-      .filter((cell) => cell.of === of && cell.kind === "wall" && cell.x === block.x + col)
+      .filter(
+        (cell) =>
+          cell.of === of &&
+          cell.kind === "wall" &&
+          cell.bent === undefined &&
+          cell.x === block.x + col,
+      )
       .reduce((low, { y }) => Math.min(low, foot - y), Infinity),
   );
   const fronts: BlockFront[] = [];

@@ -1,5 +1,5 @@
 {
-  "version": "4e6fe726b6ec6eaa",
+  "version": "617b35ab7e1cdf3e",
   "sheets": [
     "lpc-fence",
     "lpc-street-light",
@@ -69,6 +69,16 @@
     "brick-fronts",
     "city-streets",
     "city-fronts",
+    "city-corners-red",
+    "city-corners-rose",
+    "city-corners-maroon",
+    "city-corners-brown",
+    "city-corners-orange",
+    "city-corners-pale-mortar",
+    "city-corners-tan",
+    "city-corners-cream",
+    "city-corners-slate",
+    "city-corners-soot",
     "props-cars-clean",
     "props-authored-everyday-bright",
     "props-authored-everyday-food",

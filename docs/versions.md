@@ -25,7 +25,8 @@ These rules start after 0.1.12. Before that, every version counted up the last n
 
 The stable one is what GitHub calls [**Latest**](https://github.com/manytowns/manytowns/releases/latest). Anytown
 names it in `engine.sh`, so a new town starts with it. A game takes either by writing its number there, and never
-changes version by itself. Before going back to an older version, restore the backup from before the update.
+changes version by itself. To go back to an older version, restore the backup from before the update
+([running.md](running.md#looking-after-it)).
 
 An urgent fix starts the week again. The maintainer decides, and marks it on the version's page on GitHub: Edit,
 take the tick off "Set as a pre-release", and put one at "Set as the latest release". Then Anytown is moved to it.

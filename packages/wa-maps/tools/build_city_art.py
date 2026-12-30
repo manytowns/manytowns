@@ -20,6 +20,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw
 
+import bent_walls
 from drawn_art_kit import SHADOW, Sprite, load_master_palette, load_palette, ramp
 
 REPO = Path(__file__).resolve().parents[3]
@@ -647,15 +648,36 @@ def shelved(pieces: dict[str, Image.Image]) -> tuple[Image.Image, dict[str, dict
     return sheet, places
 
 
+def corner_sheet(victorian: Image.Image, wall: tuple, edge: Image.Image, laid: list) -> Image.Image:
+    """What flat blocks of one brick need for corners that are cut off or round: its walls, the edge
+    of its roof, and what is `laid` on that."""
+    left, middle, right, _ = wall
+
+    def art(_row: str, end: str | None) -> Image.Image:
+        if end == "west":
+            return tile(victorian, *left)
+        if end == "east":
+            return tile(victorian, *right) if right else mirrored(tile(victorian, *left))
+        return tile(victorian, *middle)
+
+    places = {"middle": (1, 1), "north": (1, 0), "south": (1, 2), "west": (0, 1), "east": (2, 1)}
+    return bent_walls.bent_sheet(
+        bent_walls.bent_wall(art),
+        bent_walls.bent_roof(lambda side: tile(edge, *places[side])),
+        *(bent_walls.mask_roof(tile(deck, 0, 0)) for deck in laid),
+    )
+
+
 def main() -> None:
     victorian, brick_fronts = finished("lpct-victorian"), finished("brick-fronts")
     edges = {f"PARAPET_{name}": parapet(victorian, wall) for name, wall in WALLS.items()}
+    laid = decks(finished("lpct-street"), finished("lpc-street-light"))
     pieces = {
         **shop_windows(victorian, brick_fronts),
         **edges,
         # They come last on the sheet, so that the rest stays where it is.
         **{f"{name}_INNER": inner_corners(edge) for name, edge in edges.items()},
-        **decks(finished("lpct-street"), finished("lpc-street-light")),
+        **laid,
         "BALCONY_DECK": deck_row(False),
         "BALCONY_DECK_FRONT": deck_row(True),
         "BALCONY_RAILING": railing(),
@@ -674,6 +696,10 @@ def main() -> None:
     ):
         (REPO / "assets" / folder).mkdir(parents=True, exist_ok=True)
         sheet.save(REPO / "assets" / folder / f"{name}.png", optimize=True)
+    for name, wall in WALLS.items():
+        sheet = corner_sheet(victorian, wall, edges[f"PARAPET_{name}"], list(laid.values()))
+        file = f"city-corners-{name.lower().replace('_', '-')}.png"
+        sheet.save(REPO / "assets/lpc-city-fronts" / file, optimize=True)
     rows = [
         f"  {name}: {{ " + ", ".join(f"{key}: {value}" for key, value in at.items()) + " },"
         for name, at in sorted(places.items())

@@ -6,17 +6,21 @@ What changed for people who play or run a game, newest first.
 
 ### Added
 
+- **One command backs up a town, and one puts it back**, on the same computer or another: `scripts/backup.sh` and
+  `scripts/restore.sh`. People can play while a backup is made. Copies made with the commands that were in the guide lack
+  what rooms remember, the pictures sent with reports and who may read the database, so make a new one. See "Looking
+  after it" in `docs/running.md`.
 - **Darts at the tables**, for two to five, from 101, 301 or 501. Point at the board, press and hold for power, and let go
   to throw. The aim loops around that point. On a phone, where and how long you press is the throw. "Just throw" needs no
   timing.
 - **Arm wrestling at the tables**, for two. Holding the button pushes and costs breath, letting go braces and gets it
   back. A tired arm is a weak one, and both can see how tired the other is. A tap works like holding, for people who
   can't hold a button down.
-- Both can be played with others or against the computer, for fun, for something you name or for local currency.
+- Both can be played with others or against the computer, for fun, for something you name or for local currency. The look
+  of a game can bring a dartboard, `board-darts`, and other names for the two games.
 - A game can make some arms stronger or let them last longer, by what it knows of a character: `arm` in its `tables`
   gives each player a `strength` and a `stamina` from 0 to 3. The other player sees them. Without it all arms are the
   same.
-- The look of a game can bring a dartboard, `board-darts`, and other names for the two games.
 - **Werewolf at the tables**, for 5 to 12 people. The table runs it: it deals the roles, keeps the time and counts the
   votes, so that nobody has to sit out. Nothing on a screen gives away who does something at night. Two wolves can
   write to each other then. Their lines are kept as whispers are, and can be reported in the same way. Voice stays on
@@ -134,6 +138,9 @@ What changed for people who play or run a game, newest first.
   share one roof, so they make an L, a U or a ring round a yard. What is nearer covers what is behind it.
 - **Floors on top.** "Add a floor on top" puts a smaller, higher block on the roof of a flat one. It moves and rises with
   what it stands on.
+- **Angled and round walls.** "Corners" in the map maker cuts off the corners of a flat block or makes them round, up to a
+  whole round tower, in every brick and in your own walls and roofs. People can walk close past them. Run `dropped-art`
+  again to have them for walls of your own.
 - **Your own doors and windows for buildings.** Say in `dropped-art/look.html` that a thing is a door or a window, or write
   `hangs` in the file beside its sheet, and every building can have it. The map maker shows your own walls, roofs, doors
   and windows as pictures. A game or a setting can list windows as well as doors in `props/pieces.json`.
@@ -187,6 +194,9 @@ What changed for people who play or run a game, newest first.
 - **To update:** a game with its own copy of `infra/authentik/blueprints/app-forward-auth.yaml` adds
   `whisper` and `stack` to the line for `/chat/game-table`. Without them two wolves can't write to each other, and staff
   can't set the tarot cards.
+- **To update, make a backup first:** change the version in `engine.sh`, run `setup.sh`, then `engine/scripts/backup.sh`,
+  and only then `start.sh`. For the next updates, add the line to your `start.sh` that makes one by itself:
+  `[[ ! -f scripts/backup.sh ]] || scripts/backup.sh --before-update`, before `docker compose build`.
 - **To update, build the maps again.** The database changes by itself (migration 0010), the maps don't: open each one on the Maps page and press
   "Build it again". Older maps still work, but don't say who plays at a table, offer a closed table again only to
   whoever steps away first, and keep our amber on banners and "Go to your room".
@@ -204,7 +214,7 @@ What changed for people who play or run a game, newest first.
   whether it still fits. It shows once a game's maps are made and put in place again.
 - A map that is in the game already can be built again without changing it first.
 - `/api/busy` answers with a list in every game now, never with `null`.
-- The page about Manytowns shows game night and tarot readings, with new pictures.
+- The page about Manytowns shows game night and tarot readings. All its pictures are new, and show the new market.
 - `WA.camera.set` with a part of the map goes there at once when `smooth` is `false`. It glided whatever a script said.
   A script that says nothing about it still gets the glide.
 - **Props have names that say what they are.** About 900 went by a letter or a place on a sheet: "Rock R00C00" is now
@@ -215,10 +225,9 @@ What changed for people who play or run a game, newest first.
   button does. The map maker has them at once.
 - **The starter town is laid out again.** The post office, the inn and the shop make a street front on a cobbled square
   with a market, and there are a kitchen garden, fruit trees and a pond with a jetty. The inn has a hearth and a bar in
-  recesses, and the post office and the cottage are L-shaped. Rooms, homes, doors' names and named areas are the same,
-  and both empty homes keep their size. Some doors stand elsewhere.
+  recesses, and the post office and the cottage are L-shaped. Rooms, homes and named areas keep their names, and both
+  empty homes keep their size. Some doors stand elsewhere.
 - A town that runs already keeps its map as it is. A new map can start as a copy of the new starter town.
-- The pictures on the page about Manytowns show the new market.
 - A game that has its own `card` colors sees them on the paper slips and tickets at the tables as well. A cloth, or
   `tableShade`, the band behind a player's own cards, that the text can't be read on is made lighter or darker.
 - The page about Manytowns says that art we make with AI tools ourselves is a placeholder, for when no suitable art

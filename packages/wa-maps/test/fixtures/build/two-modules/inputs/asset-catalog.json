@@ -350,7 +350,6 @@
           "folder": "lpc-medieval-village-decorations",
           "path": "decoration_medieval/CREDITS-decorations-medieval.txt"
         },
-        { "folder": "lpc-everyday-garden", "path": "CREDITS.txt" },
         { "folder": "lpc-market-stalls", "path": "CREDITS.txt" },
         { "folder": "lpc-revised-everyday", "path": "CREDITS.txt" },
         { "folder": "lpc-revised-upstream", "path": "Credits.txt" },
@@ -486,39 +485,6 @@
         "the 'desert' corner wangset (brick/trim_1/trim_2/roof, 71 tiles) — a ruined-MASONRY set — is imported as pack lpct-desert-ruins from the embedded demo .tmx (dungeon-desert tileset). Standing ruin decor (fallen columns, rubble, glyph decals) remains a future prefab-extent pass.",
         "kit-grade LPC ruins (broken walls, columns, rubble, glyph decals) + composed preview; terrain-map-v7.png is the PAIR-EXPANDED terrain-map format (512x31488) — different import path than corner wangsets"
       ]
-    },
-    {
-      "folder": "lpc-everyday-garden",
-      "title": "Fruit trees, vegetables, chickens, a beehive and a boat",
-      "vendor": "project derivative of bluecarrot16's and Daniel Eddeland's sheets",
-      "originUrls": [
-        "https://opengameart.org/content/lpc-fruit-trees",
-        "https://opengameart.org/content/lpc-crops",
-        "https://opengameart.org/content/lpc-farm",
-        "https://opengameart.org/content/lpc-style-farm-animals",
-        "https://opengameart.org/content/lpc-farming-tilesets-magic-animations-and-ui-elements"
-      ],
-      "license": ["CC-BY-SA-4.0"],
-      "electedLicense": "CC-BY-SA-4.0",
-      "licenseEvidence": "CREDITS.txt (the credits of the five packs it is made from)",
-      "shippable": true,
-      "committable": true,
-      "camera": "lpc",
-      "categories": ["props"],
-      "wang": "none",
-      "status": "active-lpc",
-      "utilized": true,
-      "creditsFile": "CREDITS.txt",
-      "authors": [
-        "bluecarrot16",
-        "Daniel Eddeland (daneeklu)",
-        "Joshua Taylor",
-        "Richard Kettering (Jetrel)",
-        "cynicmusic",
-        "Wolthera van Hövell tot Westerflier (TheraHedwig)",
-        "Ivan Voirol"
-      ],
-      "notes": ["20 pieces; the finished sheet is props-authored-everyday-garden"]
     },
     {
       "folder": "lpc-floors",

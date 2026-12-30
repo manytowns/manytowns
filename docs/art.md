@@ -437,6 +437,10 @@ puts a higher block on a flat roof. Flat blocks of one height share a roof, also
 ground that joins up at its edges. In a map file these are the `parts` of a building: each is written like a building, but
 with `dx` and `dy` in place of `x` and `y`, how far its left end is east, and its front south, of the first part's.
 
+**Corners that aren't square.** "Corners" makes those of a flat block cut off or round, up to a round tower. The pieces are
+made of your own wall and roof when the sheet is, so there is nothing to draw. A corner where another part goes on stays
+square. In a map file it is `"corners": { "shape": "round", "size": 2 }`, with `cut` up to 3 tiles and `round` up to 4.
+
 **Roofs for buildings** are cut from a picture of a house whose ridge runs along the front:
 
 ```json

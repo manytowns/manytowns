@@ -6,6 +6,7 @@
  * test/building-footprint.test.ts holds the two together.
  */
 import { assembly, blockGroup } from "./building-assembly.ts";
+import { cornerColumns } from "./bent-walls.ts";
 import { buildingIronwork, type Ironwork } from "./balconies.ts";
 import {
   MANSARD_SCAFFOLD,
@@ -68,18 +69,29 @@ function brickRows(record: BuildingRecord): number {
 /** Flat blocks that make up a building, or the only one. Its roof shows as deep as it is, so whoever
  * walks behind it is hidden by no more than its height. */
 export function blockParts(blocks: readonly BuildingRecord[]): BuildingPart[] {
-  const { cells, ground } = blockGroup(blocks);
+  const { cells, ground, open } = blockGroup(blocks);
+  const isOpen = new Set(open.map(({ x, y }) => `${x},${y}`));
   return blocks.map((block, i) => {
-    const own = cells.filter(({ of }) => of === i).map((cell) => ({ ...cell, foot: isFoot(cell) }));
+    // What lies over another part's piece takes up no more than that does already.
+    const own = cells
+      .filter(({ of, over }) => of === i && over === undefined)
+      .map((cell) => ({ ...cell, foot: isFoot(cell) }));
     const at = ({ x, y }: FootprintCell): FootprintCell => ({ x, y });
-    const below = own.filter(({ foot }) => foot).map(at);
+    const walls = own.filter(({ foot }) => foot);
+    const below = walls.map(at);
     const taken = new Set(ground.flat().map(({ x, y }) => `${x},${y}`));
     return {
       row: block.y + block.depth - 1,
       below,
       above: own.filter(({ foot }) => !foot).map(at),
       // Whoever stood behind a wall higher than its block is deep would be drawn over it.
-      solid: [...ground[i]!, ...below.filter(({ x, y }) => !taken.has(`${x},${y}`))],
+      solid: [
+        ...ground[i]!,
+        ...walls
+          .filter(({ x, y }) => !taken.has(`${x},${y}`))
+          .filter(({ x, y, bent }) => bent === undefined || !isOpen.has(`${x},${y}`))
+          .map(at),
+      ],
     };
   });
 }
@@ -454,6 +466,11 @@ export function facadeFitError(
   if (door && door.w > 1 && record.door?.sign) return "a sign hangs over a single door only";
   if (record.kind === "block") {
     const rows = blockWallRows(record);
+    const aside = record.corners ? cornerColumns(record.corners) : 0;
+    const col = record.door?.col ?? 0;
+    if (door && record.door && (col < aside || col + door.w > record.width - aside)) {
+      return "a door goes in the straight part of the front, between the corners";
+    }
     if (door && door.h > rows) return `that door is ${door.h} tiles tall, and the wall is ${rows}`;
     if (window && window.h > rows) {
       return `those windows are ${window.h} tiles tall, and the wall is ${rows}`;

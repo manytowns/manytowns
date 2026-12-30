@@ -28,7 +28,8 @@ import {
   type StorefrontFamily,
   type WallFamily,
 } from "../../../packs/building-bands.ts";
-import { blockGroup } from "../../../packs/building-assembly.ts";
+import { bentTile } from "../../../packs/bent-walls.ts";
+import { blockGroup, canBend, cornerArt } from "../../../packs/building-assembly.ts";
 import { blockParts } from "../../../packs/building-footprint.ts";
 import { gameTops, type GameWall } from "../../game-props.ts";
 import {
@@ -163,6 +164,9 @@ const TURN_LAYERS = [
   "above-props-balcony",
   "above-props-railing",
 ];
+
+/** The pieces of corners lie over each other on these, and over the two of a roof behind them. */
+const CORNER_LAYERS = ["above-props", "above-props-detail", ...TURN_LAYERS, "above-props-posts"];
 
 const FINISH_LAYERS: Record<FinishCell["layer"], string> = {
   footing: "structures-detail",
@@ -656,7 +660,8 @@ export function withBandedBuildings<TBase extends Ctor<RoomBuilderCore & WithPre
         const top = gameTops()[record.roofFamily];
         const flat = FLAT_ROOF_FAMILIES.find(({ id }) => id === record.roofFamily);
         if (!top && !flat) throw new Error(`stampFlatBlocks: unknown roof "${record.roofFamily}"`);
-        return { fam, top, flat };
+        const bent = record.corners && canBend(record) ? cornerArt(record) : undefined;
+        return { fam, top, flat, bent };
       });
       for (const { row, below, above, solid } of blockParts(records)) {
         this.placeExtent({
@@ -671,10 +676,31 @@ export function withBandedBuildings<TBase extends Ctor<RoomBuilderCore & WithPre
         for (const { x, y } of solid) this.collide(x, y);
       }
 
-      for (const { x, y, of, kind, around, raised } of cells) {
-        const { fam, top, flat } = arts[of]!;
+      // How many layers over whoever walks by each tile has, by the row they are anchored on.
+      const layers = new Map<string, number>();
+      for (const { x, y, of, kind, around, raised, bent, over } of cells) {
+        const { fam, top, flat, bent: turned } = arts[of]!;
         const { y: back, depth } = blocks[of]!.record;
         const row = back + depth - 1;
+        if (bent !== undefined) {
+          const { wall, top: roof, edge } = turned!;
+          const isAbove = kind === "roof" || raised || over !== undefined;
+          for (const art of kind === "wall" ? [wall] : edge ? [roof, edge] : [roof]) {
+            const [col, down] = bentTile(art, bent);
+            let layer = kind === "wall" ? `structures@${row}` : "";
+            if (isAbove) {
+              const depth = over ?? row;
+              const at = `${x},${y},${depth}`;
+              const used = layers.get(at) ?? (over === undefined ? 0 : 2);
+              layers.set(at, used + 1);
+              const name = CORNER_LAYERS[used];
+              if (!name) throw new Error(`stampFlatBlocks: too much lies at (${x},${y})`);
+              layer = `${name}@${depth}`;
+            }
+            this.stampInto(this.layer(layer), x, y, this.tileAt(art.pack, down, col), false);
+          }
+          continue;
+        }
         const [north, east, south, west] = [1, 3, 5, 7].map((at) => around[at] === "1");
         if (kind === "roof" && top) {
           const [col, down] = top.around[around]!;
