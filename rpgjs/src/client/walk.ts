@@ -80,7 +80,8 @@ export function walking(body: Body) {
   function wayTo(me: Point, to: Point): Point[] {
     const height = heightOf(me);
     // The edge of a roof keeps people from the middle of the squares along it.
-    const spotOf = (cell: Cell) => (height ? toMiddle(onSquare(cell, height)) : middleOf(cell));
+    const spotOf = (cell: Cell) =>
+      height ? toMiddle(onSquare(body.map(), cell, height)) : middleOf(cell);
     return findWay(body.grid(height), cellOf(me), cellOf(to)).map(spotOf);
   }
   /** Where the next ladder on the way there is, from here. */

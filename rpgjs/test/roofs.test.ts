@@ -98,7 +98,7 @@ test("whoever is put down on a roof stands on the highest one there, clear of it
   for (const [height, floor] of written.roofs.map((one) => [one.height, one.floor] as const))
     for (const [x, y, w] of floor as [number, number, number][])
       for (let i = 0; i < w; i++)
-        assert.equal(isStopped(onSquare([x + i, y], height)), false, `${x + i},${y}`);
+        assert.equal(isStopped(onSquare(map, [x + i, y], height)), false, `${x + i},${y}`);
 });
 
 test("only who says they are up there, and can be, stays there", () => {
@@ -113,7 +113,7 @@ test("the edge stops them on every side, but not before a door", () => {
   const at = (x: number, y: number) => ({ x, y, z: zOf(3) });
   assert.ok(isStopped(at(3 * TILE - 2, 5 * TILE)));
   assert.ok(isStopped(at(9 * TILE - FEET.w + 2, 5 * TILE)));
-  assert.ok(isStopped(at(7 * TILE, 7 * TILE - FEET.h + 1)));
+  assert.ok(isStopped(at(7 * TILE, 7 * TILE - FEET.h - 8)));
   assert.ok(isStopped(at(8 * TILE, 4 * TILE + 4)));
   assert.equal(isStopped(at(5 * TILE + 8, 4 * TILE + 1)), false);
   assert.ok(isStopped(at(5 * TILE + 8, 4 * TILE - 1)));
@@ -157,14 +157,14 @@ test("a door up there is for who is up there, and one behind the building isn't"
   assert.ok(standsIn(before, exit));
   assert.equal(standsIn({ ...before, z: 0 }, exit), false);
   // Over the block, though they are drawn further up.
-  assert.ok(standsIn(onSquare([7, 4], 3), block));
+  assert.ok(standsIn(onSquare(map, [7, 4], 3), block));
 });
 
 test("a ladder goes up from its foot and down from its top", () => {
   const foot = { x: 4 * TILE + 6, y: 10 * TILE + 2, z: 0 };
   const up = climbAt(map, foot)!;
   assert.ok(up.isUp);
-  assert.deepEqual(up.to, onSquare([4, 6], 3));
+  assert.deepEqual(up.to, onSquare(map, [4, 6], 3));
   const down = climbAt(map, up.to)!;
   assert.equal(down.isUp, false);
   assert.equal(down.to.z, 0);
@@ -204,7 +204,7 @@ test("a chair on a roof is for who is up there, in front of the roof", () => {
     tiles: { "props-chairs": { 0: "any" } },
   } as any);
   assert.equal(seat?.level, 3);
-  const beside = onSquare([6, 6], 3);
+  const beside = onSquare(map, [6, 6], 3);
   assert.ok(isNear(beside, seat!));
   assert.equal(isNear({ ...beside, z: 0 }, seat!), false);
   const onGround = figureAt({ ...seat!, faces: "down", isBehind: false, level: 0 } as any);
@@ -214,7 +214,7 @@ test("a chair on a roof is for who is up there, in front of the roof", () => {
 
 test("nobody hands anything up to a roof, and voices carry up to it", () => {
   const walls = { width: SIZE, height: SIZE, walls: new Array(SIZE * SIZE).fill(1), doors: [] };
-  const up = toMiddle(onSquare([4, 6], 3));
+  const up = toMiddle(onSquare(map, [4, 6], 3));
   const spot = { x: 4.5 * TILE, y: 6.5 * TILE };
   assert.equal(reached(walls as any, up, spot, map), "ok");
   assert.equal(reached(walls as any, { ...up, z: 0 }, spot, map), "far");

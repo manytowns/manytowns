@@ -35,6 +35,7 @@ import {
   heightOf,
   onWay,
   standingAt,
+  STEPS_PX,
   standingThere,
 } from "../world/roofs";
 import { canSee, withShut } from "../world/reach";
@@ -200,7 +201,7 @@ const placeOf = (player: RpgPlayer): Point =>
 /** Up or down the ladder they stand at. Our server moves them, so nobody goes through a wall. */
 function climb(map: any, player: RpgPlayer): void {
   const [there, from] = [rooms.get(nameOf(map)), placeOf(player)];
-  const way = there && climbAt(there.map, from);
+  const way = there && climbAt(there.map, from, STEPS_PX);
   const { id } = player;
   if (!way || climbing.has(id) || holdOn(player)) return;
   if (fallen.isDown(map, id) || fallen.isDragged(id)) return;
@@ -636,7 +637,7 @@ const player = {
   },
   async onConnected(player: RpgPlayer) {
     const { room, at } = visitOf.get(player)!;
-    await player.changeMap(room, { ...at, z: at.z ?? 0 });
+    await player.changeMap(room, at);
   },
   onLeaveRoom: leaveLobby,
 };
@@ -688,8 +689,8 @@ const map = {
     // Whoever took too long to load the room was forgotten on the way (see onLoad), and comes in as
     // somebody new, in the corner of the map.
     const z = at.z ?? 0;
-    const spot = { ...at, z };
-    if (player.x() !== at.x || player.y() !== at.y || player.z() !== z) await player.teleport(spot);
+    player.z.set(z);
+    if (player.x() !== at.x || player.y() !== at.y) await player.teleport(at);
     cameIn(player.id, room);
     unseen.came(room, uuid);
     if (unseen.isHidden(room, uuid))
@@ -874,6 +875,7 @@ const map = {
       if (climbing.delete(from.id)) from.canMove = !fallen.isDragged(from.id);
       const z = Number.isFinite(to.z) ? Number(to.z) : undefined;
       const at = standingThere(mapOf(nameOf(map))!, { x: Number(to.x), y: Number(to.y), z });
+      from.z.set(at.z);
       return from.teleport(at);
     });
     hear("climb", (from: RpgPlayer) => {
@@ -891,10 +893,11 @@ const map = {
       const before = visitOf.get(from)!;
       holds.end(before.room, before.uuid);
       unseen.goesThroughDoor(before.room, before.uuid);
+      climbing.delete(from.id);
       from.canMove = !fallen.isDragged(from.id);
       visitOf.set(from, visit);
       fallen.goThrough(from.id, visit.address);
-      await from.changeMap(visit.room, { ...visit.at, z: visit.at.z ?? 0 });
+      await from.changeMap(visit.room, visit.at);
     });
   },
 };

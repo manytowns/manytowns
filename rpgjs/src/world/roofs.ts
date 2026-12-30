@@ -102,7 +102,7 @@ const squareUnder = (at: Point): Cell => {
 export function standingAt(map: TiledMap, at: Point): Point & { z: number } {
   const [column, row] = squareUnder(at);
   const height = roofsOf(map).at(column, row);
-  return { ...(height ? offEdges(at, [column, row]) : at), z: zOf(height) };
+  return { ...(height ? offEdges(map, at, [column, row], height) : at), z: zOf(height) };
 }
 /** The same, for whoever says how high they are: only where there is something to stand on. */
 export function standingThere(map: TiledMap, at: Point): Point & { z: number } {
@@ -111,25 +111,48 @@ export function standingThere(map: TiledMap, at: Point): Point & { z: number } {
   return at.z === undefined ? standingAt(map, at) : { ...at, z: 0 };
 }
 
-/** How far the edge comes in: the wall round the roof is seen from inside at the back. */
-const EDGE = { north: 14, side: 6, south: 2 };
-/** On this square, with their feet clear of every edge it can have. */
-function offEdges({ x, y }: Point, [column, row]: Cell): Point {
+/**
+ * How far the edge comes in: the wall round the roof is seen from inside at the back, and its top at
+ * the front. Where the roof is one square deep there is room for less of it.
+ */
+const EDGE = { north: 14, narrow: 1, side: 5, south: 15 };
+/** Whoever walks right against an edge gets stuck on it. */
+const CLEAR = 1;
+function northOf({ isFloor, isBeforeWall }: Roofs, height: number, column: number, row: number) {
+  if (isFloor(height, column, row - 1) || isBeforeWall(height, column, row)) return 0;
+  return isFloor(height, column, row + 1) ? EDGE.north : EDGE.narrow;
+}
+/** On this square, with their feet clear of its edges. */
+function offEdges(map: TiledMap, { x, y }: Point, [column, row]: Cell, height: number): Point {
+  const roofs = roofsOf(map);
+  const north = northOf(roofs, height, column, row);
+  const south = roofs.isFloor(height, column, row + 1) ? 0 : EDGE.south;
   const within = (at: number, from: number, to: number) => Math.min(Math.max(at, from), to);
   const [left, top] = [column * TILE, row * TILE];
   return {
-    x: within(x, left + EDGE.side, left + TILE - EDGE.side - FEET.w),
-    y: within(y, top + EDGE.north, top + TILE - EDGE.south - FEET.h),
+    x: within(x, left + EDGE.side + CLEAR, left + TILE - EDGE.side - CLEAR - FEET.w),
+    y: within(y, top + north + CLEAR, top + TILE - south - CLEAR - FEET.h),
   };
 }
 /** The middle of a square of a roof, as RPG-JS counts places. */
-export const onSquare = ([column, row]: Cell, height: number): Point & { z: number } => ({
-  ...offEdges({ x: column * TILE + (TILE - FEET.w) / 2, y: row * TILE + EDGE.north }, [
-    column,
-    row,
-  ]),
-  z: zOf(height),
-});
+export function onSquare(map: TiledMap, cell: Cell, height: number): Point & { z: number } {
+  const [x, y] = [cell[0] * TILE + (TILE - FEET.w) / 2, cell[1] * TILE + (TILE - FEET.h) / 2];
+  return { ...(height ? offEdges(map, { x, y }, cell, height) : { x, y }), z: zOf(height) };
+}
+
+/**
+ * How high the spot is that somebody at this height means, who presses this square: a roof seen there,
+ * or the ground. A wall is neither, and somebody on a roof then goes as near to it as they can.
+ */
+export function heightPressed(map: TiledMap, [column, row]: Cell, from: number): number {
+  const { at, heights, isFloor } = roofsOf(map);
+  const isWall = heights.some((height) =>
+    Array.from({ length: height }, (_, i) => row - 1 - i).some((over) =>
+      isFloor(height, column, over),
+    ),
+  );
+  return at(column, row) || (isWall ? from : 0);
+}
 
 /** Only for who is on the ground, in a map with roofs. Elsewhere there is nobody else. */
 export const onGroundOnly = <B extends Box>(map: TiledMap, boxes: B[]): (B & HighBox)[] =>
@@ -137,7 +160,8 @@ export const onGroundOnly = <B extends Box>(map: TiledMap, boxes: B[]): (B & Hig
 
 /** What keeps people on the roofs. */
 export function roofEdges(map: TiledMap): HighBox[] {
-  const { heights, isFloor, isBeforeWall } = roofsOf(map);
+  const roofs = roofsOf(map);
+  const { heights, isFloor } = roofs;
   return heights.flatMap((height) => {
     const boxes: Box[] = [];
     /** `isEdge` along a line of squares, each stretch of it as one box. */
@@ -154,10 +178,11 @@ export function roofEdges(map: TiledMap): HighBox[] {
     for (let row = -1; row <= map.height; row++) {
       const isOff = (column: number) => !isFloor(height, column, row);
       const top = row * TILE;
-      for (const isWall of [true, false]) {
+      for (const comesIn of [0, EDGE.narrow, EDGE.north]) {
         const isEdge = (at: number) =>
-          isOff(at) && isFloor(height, at, row + 1) && isBeforeWall(height, at, row + 1) === isWall;
-        const comesIn = isWall ? 0 : EDGE.north;
+          isOff(at) &&
+          isFloor(height, at, row + 1) &&
+          northOf(roofs, height, at, row + 1) === comesIn;
         for (const [x, w] of stretches(map.width, isEdge))
           boxes.push({ x: x * TILE, y: top, width: w * TILE, height: TILE + comesIn });
       }
@@ -223,17 +248,23 @@ export interface Climb {
   /** Where they come out. */
   to: Point & { z: number };
 }
-/** The ladder they stand at, and which way it takes them. `at` is a place as RPG-JS counts it. */
-export function climbAt(map: TiledMap, at: Point): Climb | undefined {
+/** A browser is a step or two ahead of what our server knows, or behind it. */
+export const STEPS_PX = 24;
+/**
+ * The ladder they stand at, and which way it takes them. `at` is a place as RPG-JS counts it, and may
+ * be `off` by this much.
+ */
+export function climbAt(map: TiledMap, at: Point, off = 0): Climb | undefined {
   const { ladders } = roofsOf(map);
-  const [height, [, row]] = [heightOf(at), squareUnder(at)];
-  const isBefore = (x: number) => Math.abs(feetOf(at).x - (x + 0.5) * TILE) <= BESIDE_PX;
+  const [height, feet] = [heightOf(at), feetOf(at)];
+  const isBefore = (x: number) => Math.abs(feet.x - (x + 0.5) * TILE) <= BESIDE_PX + off;
+  const isOn = (row: number) => feet.y >= row * TILE - off && feet.y < (row + 1) * TILE + off;
   for (const ladder of ladders) {
     if (!isBefore(ladder.x)) continue;
-    if (row === ladder.foot && height === ladder.low)
-      return { ladder, isUp: true, to: onSquare([ladder.x, ladder.top], ladder.height) };
-    if (row === ladder.top && height === ladder.height) {
-      const to = onSquare([ladder.x, ladder.foot], ladder.low);
+    if (isOn(ladder.foot) && height === ladder.low)
+      return { ladder, isUp: true, to: onSquare(map, [ladder.x, ladder.top], ladder.height) };
+    if (isOn(ladder.top) && height === ladder.height) {
+      const to = onSquare(map, [ladder.x, ladder.foot], ladder.low);
       return { ladder, isUp: false, to };
     }
   }

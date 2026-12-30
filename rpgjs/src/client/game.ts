@@ -110,6 +110,7 @@ import { NORMAL, voices } from "./voice";
 import { placing } from "./placing";
 import {
   heightOf,
+  heightPressed,
   onGroundOnly,
   overGround,
   roofsOf,
@@ -933,17 +934,18 @@ export async function play(
   const process = (input: any) => {
     const at = isInside && feet();
     const { direction = input?.input, vector = WAYS[direction] } = Object(input?.input);
-    if (at && vector && climbs.walks(vector)) return;
     const turned =
       at &&
       vector &&
       roundCorner(at, vector, (...square) => here.isSolid(shutDoors, heightOf(at), ...square));
     return walk(turned ? { input: { type: "move", direction, vector: turned } } : input);
   };
-  engine.processInput = (input: unknown) => {
+  engine.processInput = (input: any) => {
     if (!engine.stopProcessingInput) {
       legs.stop();
       lookBack();
+      const { direction = input?.input, vector = WAYS[direction] } = Object(input?.input);
+      if (vector && climbs.walks(vector)) return;
     }
     return process(input);
   };
@@ -1144,7 +1146,8 @@ export async function play(
         column >= Math.round(x / TILE) &&
         column < Math.round((x + width) / TILE),
     );
-    const height = door ? (door.level ?? 0) : roofsOf(here.map).at(column, row);
+    const from = heightOf(feet() ?? { x: 0, y: 0 });
+    const height = door ? (door.level ?? 0) : heightPressed(here.map, [column, row], from);
     legs.near({ x: spot.x, y: spot.y - MIDDLE_ABOVE_FEET, z: zOf(height) }, !!door);
   };
   const ground = document.getElementById("rpg")!;

@@ -27,6 +27,8 @@ export function ladders(world: {
   let offered = "";
   let asked: { until: number; done(isThere: boolean): void } | undefined;
   let climbing = 0;
+  /** Nothing came of it: until then they walk on, or they would stand there for good. */
+  let walksUntil = 0;
 
   const here = (): Climb | undefined => {
     const at = world.feet();
@@ -55,7 +57,10 @@ export function ladders(world: {
   }
 
   setInterval(() => {
-    if (asked && !climbing && Date.now() > asked.until) answer(false);
+    if (asked && !climbing && Date.now() > asked.until) {
+      walksUntil = Date.now() + ANSWERS_MS;
+      answer(false);
+    }
     const now = climbing || world.isHeld() ? undefined : here();
     const way = now ? (now.isUp ? "up" : "down") : "";
     if (way === offered) return;
@@ -69,7 +74,7 @@ export function ladders(world: {
     climb,
     /** They walk against the ladder they stand at. True when that takes them up or down it. */
     walks({ x, y }: Point): boolean {
-      if (Math.abs(y) < 2 * Math.abs(x)) return false;
+      if (Math.abs(y) < 2 * Math.abs(x) || Date.now() < walksUntil) return false;
       const now = here();
       if (!now || now.isUp !== y < 0) return false;
       void climb();
@@ -78,6 +83,7 @@ export function ladders(world: {
     told(note: ClimbNote): void {
       if ("why" in note) {
         world.screen.openBanner({ text: note.why, timeToClose: 5000 });
+        walksUntil = Date.now() + 5000;
         return answer(false);
       }
       const { from, to, ms } = note;
