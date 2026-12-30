@@ -14,6 +14,7 @@ import { readGameProps } from "../src/read-game-props.ts";
 import { makeGameProps } from "../tools/game-props.ts";
 import { runV5bHEvidenceCli } from "../tools/v5b-h-evidence.ts";
 import { PropGame } from "./support/prop-game.ts";
+import { whatStops } from "./support/what-stops.ts";
 
 const setting = new PropGame("test-setting-kiln", "kiln");
 const farm = new PropGame("test-setting-farm", "barn");
@@ -134,15 +135,10 @@ describe("a setting's props", () => {
 
   it("are in the evidence for a release, each from its own list", () => {
     const stopped = (): string => {
-      try {
-        const output = join(farm.path, "evidence.json");
-        const whose = ["--game", farm.game, "--setting", setting.game];
-        const args = ["--authorization-reference", "a-test", "--output", output, ...whose];
-        runV5bHEvidenceCli(["prepare", ...args]);
-        return "";
-      } catch (error) {
-        return String(error);
-      }
+      const output = join(farm.path, "evidence.json");
+      const whose = ["--game", farm.game, "--setting", setting.game];
+      const args = ["--authorization-reference", "a-test", "--output", output, ...whose];
+      return whatStops(() => runV5bHEvidenceCli(["prepare", ...args]));
     };
     expect(stopped()).not.toContain("tracked world-prop manifest is");
     expect(gameProps()?.setting?.game).toBe(setting.game);

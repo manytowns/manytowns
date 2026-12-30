@@ -5,7 +5,8 @@
  * a house of its own would (packs/building-footprint.ts).
  */
 import { gameTops, gameWalls } from "../src/game-props.ts";
-import { bentRoof, bentWall, cityCorners, isOpenCorner, type BentArt, type CornerPlace } from "./bent-walls.ts";
+import { blockFloors, raisedFloors } from "./block-floors.ts";
+import { bentLedge, bentRoof, bentWall, cityCorners, isOpenCorner, type BentArt, type CornerPlace } from "./bent-walls.ts";
 import {
   BLOCK_DEPTH,
   BLOCK_WALL_ROWS,
@@ -39,6 +40,10 @@ export interface BlockCell {
   kind: "roof" | "wall";
   /** What has the same around it, as in ALL_AROUND (src/game-props.ts). */
   around: string;
+  /** Which wall of its block it is, from the ground up (packs/block-floors.ts). */
+  floor?: number;
+  /** A ledge goes over it. At a corner that isn't square it is the ledge: `bent` is its piece. */
+  ledge?: true;
   /** For a wall that stands on a lower roof: nobody can walk in front of it. */
   raised?: true;
   /** At a corner that is cut off or round: which piece it is (packs/bent-walls.ts). It doesn't fill
@@ -73,26 +78,36 @@ const codeOf = (on: readonly boolean[]): string =>
     .map((is, i) => (is && (i % 2 === 1 || (on[(i + 7) % 8] && on[(i + 1) % 8])) ? "1" : "0"))
     .join("");
 
+/** What walls beside each other have to share to be one wall. */
+const wallOf = ({ floors, ledges }: BuildingRecord): string => JSON.stringify([floors, ledges]);
+
 /** Whether there are pieces for its corners. A game's own walls may be older than those. */
 export function canBend(block: BuildingRecord): boolean {
-  const own = [gameWalls()[block.floors[0]!.family], gameTops()[block.roofFamily]];
+  const walls = block.floors.map(({ family }) => gameWalls()[family]);
+  const own = [...walls, gameTops()[block.roofFamily]];
   return own.every((art) => !art || art.bent !== undefined);
 }
+
+/** The brick whose stone goes round the roof and along the ledges of this wall. */
+export const stoneOf = (family: string): string =>
+  Object.hasOwn(gameWalls(), family) ? "brick-slate" : family;
 
 /** What the corners of such a block are drawn from: its wall, its roof, and the edge that goes over
  * one of the engine's roofs. */
 export function cornerArt({ floors, roofFamily }: BuildingRecord): {
-  wall: BentArt;
+  /** One for each of its floors. */
+  walls: BentArt[];
+  ledges: BentArt[];
   top: BentArt;
   edge?: BentArt;
 } {
-  const { family } = floors[0]!;
-  const wall = gameWalls()[family]?.bent;
+  const walls = floors.map(({ family }) => gameWalls()[family]?.bent ?? cityCorners(family).wall);
   const top = gameTops()[roofFamily]?.bent;
-  const city = cityCorners(wall ? "brick-slate" : family);
+  const city = cityCorners(stoneOf(floors.at(-1)!.family));
   const flat = FLAT_ROOF_FAMILIES.find(({ id }) => id === roofFamily);
   return {
-    wall: wall ?? city.wall,
+    walls,
+    ledges: floors.map(({ family }) => cityCorners(stoneOf(family)).ledge),
     ...(top ? { top } : { top: city.laid(flat!.piece), edge: city.edge }),
   };
 }
@@ -121,7 +136,7 @@ export function blockGroup(blocks: readonly BuildingRecord[]): BlockGroup {
       of,
       height: blockWallRows(block),
       roof: block.roofFamily,
-      wall: block.floors[0]!.family,
+      wall: wallOf(block),
     };
     for (let y = block.y; y < block.y + block.depth; y++) {
       for (let x = block.x; x < block.x + block.width; x++) {
@@ -155,7 +170,7 @@ export function blockGroup(blocks: readonly BuildingRecord[]): BlockGroup {
       const highest = others.sort((a, b) => blockWallRows(b.other) - blockWallRows(a.other))[0];
       if (!highest) return undefined;
       const { other, i } = highest;
-      const [roof, wall] = [other.roofFamily, other.floors[0]!.family];
+      const [roof, wall] = [other.roofFamily, wallOf(other)];
       return { x, y, of: i, height: blockWallRows(other), roof, wall };
     };
     let isBent = false;
@@ -230,21 +245,32 @@ export function blockGroup(blocks: readonly BuildingRecord[]): BlockGroup {
         other?.height === height && other.wall === wall && height - heightAt(beside, y + 1) > row
       );
     };
-    const rows = height - low;
-    if (bend) {
-      for (const { up, piece } of bentWall(corners!, bend.place[1], bend.x, rows)) {
-        const cell = { x, y: y - low - up, of, kind: "wall" as const, around: "", bent: piece };
-        lay(low > 0 ? { ...cell, raised: true } : cell);
+    const raised = low > 0 ? { raised: true as const } : {};
+    const floors = blockFloors(blocks[of]!, height);
+    floors.forEach(({ from, to }, floor) => {
+      if (to <= low) return;
+      const foot = Math.max(from, low);
+      const isLedge = blocks[of]!.ledges && floor < floors.length - 1;
+      const part = { x, of, kind: "wall" as const, ...raised, ...(floors.length > 1 ? { floor } : {}) };
+      if (bend) {
+        const side = bend.place[1];
+        for (const { up, piece } of bentWall(corners!, side, bend.x, to - foot)) {
+          lay({ ...part, y: y - foot - up, around: "", bent: piece });
+        }
+        for (const { up, piece } of isLedge ? bentLedge(corners!, side, bend.x) : []) {
+          lay({ ...part, y: y - to + 1 - up, around: "", bent: piece, ledge: true });
+        }
+        return;
       }
-      continue;
-    }
-    for (let row = 0; row < rows; row++) {
-      const [up, down] = [row > 0, row < rows - 1];
-      const [west, east] = [runsOn(x - 1, row), runsOn(x + 1, row)];
-      const around = codeOf([west, up, east, east, east, down, west, west]);
-      const cell = { x, y: top + 1 + row, of, kind: "wall" as const, around };
-      fill(low > 0 ? { ...cell, raised: true } : cell);
-    }
+      for (let at = foot; at < to; at++) {
+        const row = height - 1 - at;
+        const [up, down] = [at < to - 1, at > foot];
+        const [west, east] = [runsOn(x - 1, row), runsOn(x + 1, row)];
+        const around = codeOf([west, up, east, east, east, down, west, west]);
+        const ledge = isLedge && !up ? { ledge: true as const } : {};
+        fill({ ...part, y: y - at, around, ...ledge });
+      }
+    });
   }
   const ground = blocks.map((): { x: number; y: number }[] => []);
   const open: BlockGroup["open"] = [];
@@ -281,17 +307,22 @@ export function blockFronts(
   cells: readonly BlockCell[],
 ): BlockFront[] {
   const foot = block.y + block.depth - 1;
-  const lows = Array.from({ length: block.width }, (_, col) =>
-    cells
-      .filter(
-        (cell) =>
-          cell.of === of &&
-          cell.kind === "wall" &&
-          cell.bent === undefined &&
-          cell.x === block.x + col,
-      )
-      .reduce((low, { y }) => Math.min(low, foot - y), Infinity),
-  );
+  const keyOf = ({ x, y }: BlockCell) => `${x},${y}`;
+  // The round corner of something nearer may hide part of a tile. What lies over it comes later.
+  const nearest = new Map(cells.map((cell) => [keyOf(cell), cell.of]));
+  const lows = Array.from({ length: block.width }, (_, col) => {
+    const walls = cells.filter(
+      (cell) =>
+        cell.of === of &&
+        cell.kind === "wall" &&
+        cell.bent === undefined &&
+        cell.x === block.x + col,
+    );
+    const clear = walls.filter((cell) => nearest.get(keyOf(cell)) === of);
+    const low = Math.min(...clear.map(({ y }) => foot - y));
+    const above = walls.filter(({ y }) => foot - y >= low);
+    return above.length === clear.length ? low : Infinity;
+  });
   const fronts: BlockFront[] = [];
   lows.forEach((low, col) => {
     if (low === Infinity) return;
@@ -344,7 +375,7 @@ export function changePart(
       if (i === at) return next;
       if (!on.has(i)) return one;
       const wallRows = Math.min(BLOCK_WALL_ROWS.max, blockWallRows(one) + rise);
-      return { ...one, wallRows };
+      return { ...one, wallRows, floors: raisedFloors(one, rise, wallRows) };
     }),
   );
 }
@@ -361,6 +392,24 @@ export function movePart(
   const going = new Set([at, ...standingOn(all, at)]);
   return assembled(
     all.map((one, i) => (going.has(i) ? { ...one, x: one.x + dx, y: one.y + dy } : one)),
+  );
+}
+
+/** The building with the walls and the roof of one flat part on all its flat parts. */
+export function withLookOf(record: BuildingRecord, at: number): BuildingRecord {
+  const all = assembly(record);
+  const { floors, roofFamily, kind } = all[at]!;
+  if (kind !== "block") return record;
+  return assembled(
+    all.map((one) => {
+      if (one.kind !== "block") return one;
+      const isAlike = one.floors.length === floors.length;
+      const families = one.floors.map((floor, i) => ({
+        ...floor,
+        family: floors.at(isAlike ? i : -1)!.family,
+      }));
+      return { ...one, roofFamily, floors: families };
+    }),
   );
 }
 
@@ -386,7 +435,8 @@ function plainPart({ kind, roofRecipe, roofFamily, floors, windows, ...from }: B
     depth: from.depth,
     ...(roofRecipe ? { roofRecipe } : {}),
     roofFamily,
-    floors: floors.slice(0, 1),
+    // It goes on with the wall at the top.
+    floors: [{ family: floors.at(kind === "block" ? -1 : 0)!.family }],
     ...(windows ? { windows } : {}),
     ...(from.wallRows === undefined ? {} : { wallRows: from.wallRows }),
   };

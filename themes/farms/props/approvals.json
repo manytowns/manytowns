@@ -11,7 +11,7 @@
   "approvals": {
     "ACORN_SQUASH_CROP": {
       "source": "authored-farms-crops",
-      "candidateId": "AUTHORED_FARMS_CROPS_R02C09_026",
+      "candidateId": "AUTHORED_FARMS_CROPS_R02C09_025",
       "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
       "candidateSha256": "89591c9f132571d540ea82820989dc3571629aa4a698a816805c9deb8003d6a0",
       "selectionSha256": "5ba70fdf2f70bed0ab428be3050c70329c0fc7de173c85f8d50e9ed9ddff818c",
@@ -29,7 +29,7 @@
     },
     "ARTICHOKE_CROP": {
       "source": "authored-farms-crops",
-      "candidateId": "AUTHORED_FARMS_CROPS_R02C10_027",
+      "candidateId": "AUTHORED_FARMS_CROPS_R02C10_026",
       "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
       "candidateSha256": "acef3940e233bb284510b21f9c1255d50e20423d02141602f633aff836f7d1f1",
       "selectionSha256": "020728329fc75e093809ab6fb8422884a3ced8043b9ec9ab66c6f57fc05ebcc1",
@@ -65,7 +65,7 @@
     },
     "BEET_CROP": {
       "source": "authored-farms-crops",
-      "candidateId": "AUTHORED_FARMS_CROPS_R02C11_028",
+      "candidateId": "AUTHORED_FARMS_CROPS_R02C11_027",
       "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
       "candidateSha256": "651540abbc5edcbe43764370fe75e6c4c6900953f33a47203c1e590e8b3d9b4f",
       "selectionSha256": "c26e06d25e5e23a04ec7385cd6f9283bec4b53acc17a6d69cebcdba86cf00586",
@@ -74,7 +74,7 @@
     },
     "BLACKBERRY_CROP": {
       "source": "authored-farms-crops",
-      "candidateId": "AUTHORED_FARMS_CROPS_R02C12_029",
+      "candidateId": "AUTHORED_FARMS_CROPS_R02C12_028",
       "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
       "candidateSha256": "5bf550533c1e510ac08b52d52cac4ab4d4bec291ad8617c1773021c32208e203",
       "selectionSha256": "1f9b6e1cf8b40b3a59eaa1c4953afc548acf29da81a6089e84093bd30bf31132",
@@ -83,7 +83,7 @@
     },
     "BLUEBERRY_CROP": {
       "source": "authored-farms-crops",
-      "candidateId": "AUTHORED_FARMS_CROPS_R02C13_030",
+      "candidateId": "AUTHORED_FARMS_CROPS_R02C13_029",
       "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
       "candidateSha256": "56379861cd58a12a919c2923854f46249ffdd61a9a34d48c18ccfe950a2cf59a",
       "selectionSha256": "381ffc70eaef4c5f058eefcce763be67742eada104d8367daa2170adf5d85fe2",
@@ -92,7 +92,7 @@
     },
     "BOK_CHOY_CROP": {
       "source": "authored-farms-crops",
-      "candidateId": "AUTHORED_FARMS_CROPS_R02C14_031",
+      "candidateId": "AUTHORED_FARMS_CROPS_R02C14_030",
       "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
       "candidateSha256": "0397c98c39d407fac2b306bfbeaf70a415dfc6730fd761dc20e121b0f1bc758c",
       "selectionSha256": "3ae9f0bc8ee78a012e6db302a5c032fe6ef9cf1054ea3960af5d4efa0c94ad0a",
@@ -110,7 +110,7 @@
     },
     "BROCCOLI_CROP": {
       "source": "authored-farms-crops",
-      "candidateId": "AUTHORED_FARMS_CROPS_R02C15_032",
+      "candidateId": "AUTHORED_FARMS_CROPS_R02C15_031",
       "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
       "candidateSha256": "42875972e0d884226720b18cf9fa97f8c276b40136832b7b06589b374a73cbd4",
       "selectionSha256": "74e5c505c65966e9e9dec5c63f9cb4a27f0e39c86cf944c05575db1b2cb1564e",
@@ -164,7 +164,7 @@
     },
     "BUTTERNUT_SQUASH_CROP": {
       "source": "authored-farms-crops",
-      "candidateId": "AUTHORED_FARMS_CROPS_R04C00_033",
+      "candidateId": "AUTHORED_FARMS_CROPS_R04C00_032",
       "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
       "candidateSha256": "8ffdf9ca510a213715e7d97a300c89259cd51ebf2cc5cc543e105ad640baf446",
       "selectionSha256": "f4dee0a412bd25a778cac32e27a3528da22123b19ef13591474bcedf9e561f2b",
@@ -173,25 +173,16 @@
     },
     "CANTALOUPE_CROP": {
       "source": "authored-farms-crops",
-      "candidateId": "AUTHORED_FARMS_CROPS_R04C01_034",
+      "candidateId": "AUTHORED_FARMS_CROPS_R04C01_033",
       "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
       "candidateSha256": "7c32ab0b560c786f134c50f15c3b395942cf95e603c2a0ff39cc6499ea685037",
       "selectionSha256": "9e81f2abab4dccd2190a9e81990ef0d3d0b98d503a3b9b4d30ccdc64b8fa99bd",
       "configSha256": "9996c07036749267030d502a06ffe1b0fa8ac7033650d7a91b5a07f0cad9f803",
       "reviewReference": "farms-2026-12-28"
     },
-    "CARROT_CROP": {
-      "source": "authored-farms-crops",
-      "candidateId": "AUTHORED_FARMS_CROPS_R04C02_035",
-      "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
-      "candidateSha256": "5870a9b6b38e5395fc40bcd37481f536ab3cef40f402af3820b9698f6f3a2631",
-      "selectionSha256": "5fe1cc1836402faf2ef3528805d7ce37987cb6a367a716e23cf1a413a95e1316",
-      "configSha256": "1fd9e965d33691bcf6351c3bbf07ca1c59d7f217a53fd694002fdda1c845ecc9",
-      "reviewReference": "farms-2026-12-28"
-    },
     "CAULIFLOWER_CROP": {
       "source": "authored-farms-crops",
-      "candidateId": "AUTHORED_FARMS_CROPS_R04C03_036",
+      "candidateId": "AUTHORED_FARMS_CROPS_R04C03_034",
       "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
       "candidateSha256": "4e539204790c4249fb9dba05c306074b84225fb84c801ac5749a1e73ec626473",
       "selectionSha256": "59b049641b8b37f9b09e8cf00fbfe1698bd1e62384b63ee4af542a816a4dbedf",
@@ -234,15 +225,6 @@
       "configSha256": "b6643db7be94ceaa56dc0ef5121c8a952871fe4c0f15b98fb5e9f3da3592962a",
       "reviewReference": "farms-2026-12-28"
     },
-    "CHICKEN_BACK": {
-      "source": "authored-farms-farm-animals",
-      "candidateId": "AUTHORED_FARMS_FARM_ANIMALS_R07C04_027",
-      "sourceSha256": "8677568a3977c85b6fbef9a91912ddee6d4f38ed728e2341f29a4f3beb383876",
-      "candidateSha256": "9d4705b161c8005cd95bc9d3955db40c4b88f7b6c011daafc29aeadaa80c408d",
-      "selectionSha256": "647cf1fc80ab23bc675d6aa1c07241a09b1c31325313b6fedcfedb22f24192ed",
-      "configSha256": "c0c1be18c2d4623ed22d9a2c9027b3a56ee727b86e15201d1b8c9197b2b0fe15",
-      "reviewReference": "farms-2026-12-28"
-    },
     "CHICKEN_COOP_SLATE_ROOF": {
       "source": "authored-farms-farm",
       "candidateId": "AUTHORED_FARMS_FARM_R35C12_023",
@@ -259,69 +241,6 @@
       "candidateSha256": "7de3c44a18890be8385591ab59cba2b00b5c7dd25b9317ff24cec441b396325f",
       "selectionSha256": "3e307291b95420b8ed09961f856ee934a9e5afcc73a972ec2fc6a1c2b1816f59",
       "configSha256": "2eb441a72c6d7a04286bbf064da3cdb8f7757ba5c2561173dd410404b2ccf28f",
-      "reviewReference": "farms-2026-12-28"
-    },
-    "CHICKEN_FRONT": {
-      "source": "authored-farms-farm-animals",
-      "candidateId": "AUTHORED_FARMS_FARM_ANIMALS_R07C05_028",
-      "sourceSha256": "8677568a3977c85b6fbef9a91912ddee6d4f38ed728e2341f29a4f3beb383876",
-      "candidateSha256": "070739548f5dc676cd7373e9465c42e950154024750059ed0ff5b587acb2cb4f",
-      "selectionSha256": "762d5ccc4c0cec225eac7e3153023557d1014ca6ef2e0e6869e9f74718026022",
-      "configSha256": "34120d91d9fef1679069ada97e7c209e924eaabde9a8829d44cdfdfd471d9d76",
-      "reviewReference": "farms-2026-12-28"
-    },
-    "CHICKEN_LEFT": {
-      "source": "authored-farms-farm-animals",
-      "candidateId": "AUTHORED_FARMS_FARM_ANIMALS_R07C06_029",
-      "sourceSha256": "8677568a3977c85b6fbef9a91912ddee6d4f38ed728e2341f29a4f3beb383876",
-      "candidateSha256": "5cca8bb0dff5516baa628e4f849f2e1052a928724035ec9bd314c2bbff96ae5b",
-      "selectionSha256": "68573fb07a4d8f89a18068a2bb982b0e8aad76cf4860f5afa970191b25c61c77",
-      "configSha256": "724abeb5fb0188bf27a46ac63261e1ccfbe25adc4e5c5de255877eee5b03d203",
-      "reviewReference": "farms-2026-12-28"
-    },
-    "CHICKEN_PECKING_LEFT_A": {
-      "source": "authored-farms-farm-animals",
-      "candidateId": "AUTHORED_FARMS_FARM_ANIMALS_R07C07_030",
-      "sourceSha256": "8677568a3977c85b6fbef9a91912ddee6d4f38ed728e2341f29a4f3beb383876",
-      "candidateSha256": "833626972a59aeaf15fb45aabc487facaab7c4cb6a796f2443168b39339df3b7",
-      "selectionSha256": "ad511d3c70387cc508a8fa9774b82ed4b432b4860559a267848c28c949d1ccdb",
-      "configSha256": "6e464e08abcf827c2379d96cd52a408e0343a02a3b04f189c7dc6a2e9e1b597d",
-      "reviewReference": "farms-2026-12-28"
-    },
-    "CHICKEN_PECKING_LEFT_B": {
-      "source": "authored-farms-farm-animals",
-      "candidateId": "AUTHORED_FARMS_FARM_ANIMALS_R07C08_031",
-      "sourceSha256": "8677568a3977c85b6fbef9a91912ddee6d4f38ed728e2341f29a4f3beb383876",
-      "candidateSha256": "7f679454a7cf13fb825213be5e9282f7ba2309dd50ec7c41e5a014b7ddb37c10",
-      "selectionSha256": "da007f7008f7c9a587368c634807ea619b55d8c9ea7166bb0c40430b05ff647b",
-      "configSha256": "b47f015a4d9d08e7ebb5236190dffef9b2dd2a1b6a1474ec130b4046efd038c7",
-      "reviewReference": "farms-2026-12-28"
-    },
-    "CHICKEN_PECKING_RIGHT_A": {
-      "source": "authored-farms-farm-animals",
-      "candidateId": "AUTHORED_FARMS_FARM_ANIMALS_R07C09_032",
-      "sourceSha256": "8677568a3977c85b6fbef9a91912ddee6d4f38ed728e2341f29a4f3beb383876",
-      "candidateSha256": "d41f4b6c175a49f710a2177dea65f763608570e43f6ee329cd5331a9a0f24d31",
-      "selectionSha256": "f856dff392eaf35bc21a5f6c9e8a36cf31136ab24ad48319d47b68fac7aea7f1",
-      "configSha256": "1835a52772834a34337c6a10944b6e2f7cb3e1f8dccb0af96efed5357333a2f7",
-      "reviewReference": "farms-2026-12-28"
-    },
-    "CHICKEN_PECKING_RIGHT_B": {
-      "source": "authored-farms-farm-animals",
-      "candidateId": "AUTHORED_FARMS_FARM_ANIMALS_R07C10_033",
-      "sourceSha256": "8677568a3977c85b6fbef9a91912ddee6d4f38ed728e2341f29a4f3beb383876",
-      "candidateSha256": "e11206ab6bcc8a52955644ef916a30d6306aa204e6207af68d0cafad299da5bd",
-      "selectionSha256": "c8b5ad6cdd6fb5adb120b8e6d18a636b15d6b3b101051d1929d4c71110168713",
-      "configSha256": "28d89557dda1a0ce093f871dc6cb9abe3b137a6b75c99acf9516643ebeaf2433",
-      "reviewReference": "farms-2026-12-28"
-    },
-    "CHICKEN_RIGHT": {
-      "source": "authored-farms-farm-animals",
-      "candidateId": "AUTHORED_FARMS_FARM_ANIMALS_R07C11_034",
-      "sourceSha256": "8677568a3977c85b6fbef9a91912ddee6d4f38ed728e2341f29a4f3beb383876",
-      "candidateSha256": "64d6dd1d47524e6d8b4393201fd49ecb8838718bba602a40f06b7e2758777e59",
-      "selectionSha256": "a0bd9fbb66fd130257bba76b70cd695d9ebc038ee62e5f3fb2abed2263e2445c",
-      "configSha256": "9c8466fb23ab652f285d97ee3634dd4446e50f405ae717b8673f78c5a8b7528f",
       "reviewReference": "farms-2026-12-28"
     },
     "CHILI_PEPPER_CROP": {
@@ -425,7 +344,7 @@
     },
     "CROOKNECK_SQUASH_CROP": {
       "source": "authored-farms-crops",
-      "candidateId": "AUTHORED_FARMS_CROPS_R04C04_037",
+      "candidateId": "AUTHORED_FARMS_CROPS_R04C04_035",
       "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
       "candidateSha256": "2bde1fd2102d48c8d41e0bf97a2fa43e4917120c5d1f8c41f89e0d0c91af133c",
       "selectionSha256": "85e7cf4e2328e91d5567a21130255725557b2d593406a236fa96eb21ca1352ed",
@@ -434,7 +353,7 @@
     },
     "CUCUMBER_CROP": {
       "source": "authored-farms-crops",
-      "candidateId": "AUTHORED_FARMS_CROPS_R04C05_038",
+      "candidateId": "AUTHORED_FARMS_CROPS_R04C05_036",
       "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
       "candidateSha256": "30248eed6c8c4d2f91551e32a7a0f0931efbae4cc6dd092314adf4351f02f90a",
       "selectionSha256": "f7837cfbe1a169bc98deb2783366d9d5c9fa740650419c87f190e3659c1cd50d",
@@ -443,7 +362,7 @@
     },
     "DAIKON_CROP": {
       "source": "authored-farms-crops",
-      "candidateId": "AUTHORED_FARMS_CROPS_R04C06_039",
+      "candidateId": "AUTHORED_FARMS_CROPS_R04C06_037",
       "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
       "candidateSha256": "8cf687a13551f3a9a261bd034989fc4f2cd47dc3924311e6a6ddfef12fdc6658",
       "selectionSha256": "0612db06f8b9fd94da163be0abd1304f28ac56d5f7d69db9e03356faeca63054",
@@ -452,7 +371,7 @@
     },
     "DUG_HOLE": {
       "source": "authored-farms-crops",
-      "candidateId": "AUTHORED_FARMS_CROPS_R04C07_040",
+      "candidateId": "AUTHORED_FARMS_CROPS_R04C07_038",
       "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
       "candidateSha256": "e7eab38ae1844e73b808493fb87f42d6248fdce786aa7bcfa40ce9a1ff90e33c",
       "selectionSha256": "388478433eccf87d454eb708d0803a517e1e271d9adadab5a347bcff406501cb",
@@ -461,7 +380,7 @@
     },
     "EGGPLANT_CROP": {
       "source": "authored-farms-crops",
-      "candidateId": "AUTHORED_FARMS_CROPS_R04C08_041",
+      "candidateId": "AUTHORED_FARMS_CROPS_R04C08_039",
       "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
       "candidateSha256": "1e02be70334d23a305366c5596ce1d53eeafe79b3af00349444b1c1cce3a2f49",
       "selectionSha256": "3d05be812855dc9fe084cc3e6442c4aeda3d3af5f73e46b50f33b7f3c461373e",
@@ -578,7 +497,7 @@
     },
     "GOLD_POTATO_CROP": {
       "source": "authored-farms-crops",
-      "candidateId": "AUTHORED_FARMS_CROPS_R04C09_042",
+      "candidateId": "AUTHORED_FARMS_CROPS_R04C09_040",
       "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
       "candidateSha256": "eae5075fbc0c4477e0c7b11592f4da64b2bb245710d902c93521c4373165d6e0",
       "selectionSha256": "a7260f70331243b23c804f657e85b362115d7aec4d531d95b0d528587fa8b58a",
@@ -621,24 +540,6 @@
       "configSha256": "d50ac5f3d17a0c61a719451db33661932a9f2a284e916e4984d97ab70341b55a",
       "reviewReference": "farms-2026-12-28"
     },
-    "GREEN_APPLE_TREE": {
-      "source": "authored-farms-orchard",
-      "candidateId": "AUTHORED_FARMS_ORCHARD_R04C03_007",
-      "sourceSha256": "e3ce962d7d9022d7a46ea5760bb7782e71d5ee056276029ef9008f1de2940628",
-      "candidateSha256": "c8340e39c75936ae309b3a2624d8c4685f6b1aa8703853a9597333d0e2559c37",
-      "selectionSha256": "2fa8671332d992e78d13cc89814ceb0ca4d47c3dc92d0203e697d13b47d52014",
-      "configSha256": "f2fca640bc9cdc9be091325f114c40ee7882e0f491977032b3789c339a8aab51",
-      "reviewReference": "farms-2026-12-28"
-    },
-    "GREEN_BEAN_CROP": {
-      "source": "authored-farms-crops",
-      "candidateId": "AUTHORED_FARMS_CROPS_R04C10_043",
-      "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
-      "candidateSha256": "5658c56b6adfd52d9a253c64f90ad8404fc700f183c53b5d3756022cf88c3942",
-      "selectionSha256": "5eec4618d4e8e6e42ceefcc372c518b33069b1b81a32e4faf644a21392df6c49",
-      "configSha256": "2cd1da29e23b809d915f4605854c6eb795c1907b45208fb7a865ee88bbbc9589",
-      "reviewReference": "farms-2026-12-28"
-    },
     "GREEN_BELL_PEPPER_CROP": {
       "source": "authored-farms-crops",
       "candidateId": "AUTHORED_FARMS_CROPS_R00C09_010",
@@ -648,18 +549,9 @@
       "configSha256": "05a0ef1060fa70021cc60fe1ab59fd1ed4465729214976f5215ce1fcf89df9d7",
       "reviewReference": "farms-2026-12-28"
     },
-    "GREEN_CABBAGE_CROP": {
-      "source": "authored-farms-crops",
-      "candidateId": "AUTHORED_FARMS_CROPS_R04C11_044",
-      "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
-      "candidateSha256": "b332b467b430cd226b30b31fa613f3a2f5acf4a350980bf66df66e70a562ed8f",
-      "selectionSha256": "5746762c3a4fe742232c7bfb3010086caf26daf9b7986e7432d87876fb74f4ba",
-      "configSha256": "96fb9343e4be857dbb14443b0d5dfa48658e92864e6022ce12346bbd1c579cd4",
-      "reviewReference": "farms-2026-12-28"
-    },
     "GREEN_GRAPE_CROP": {
       "source": "authored-farms-crops",
-      "candidateId": "AUTHORED_FARMS_CROPS_R04C12_045",
+      "candidateId": "AUTHORED_FARMS_CROPS_R04C12_041",
       "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
       "candidateSha256": "3d0e7119d70e420444e64c66c509d9abf845b46fa33d05b530f014a428bea3ba",
       "selectionSha256": "e94fd1ddea11e9d057c0cb2d037a620a125fcdadfdbd4e09244fc6647f0a20b1",
@@ -677,7 +569,7 @@
     },
     "GREEN_PEAR_TREE": {
       "source": "authored-farms-orchard",
-      "candidateId": "AUTHORED_FARMS_ORCHARD_R04C06_008",
+      "candidateId": "AUTHORED_FARMS_ORCHARD_R04C06_007",
       "sourceSha256": "e3ce962d7d9022d7a46ea5760bb7782e71d5ee056276029ef9008f1de2940628",
       "candidateSha256": "775f2220f03b89f9b8902f8cc40616f4c6cc33afd1364649f6e3c00072ea3046",
       "selectionSha256": "35208500b1543db643c21af7a4e49fbcb3e25ee8fa03ee6b55c8e06d906bd14b",
@@ -704,7 +596,7 @@
     },
     "HONEYDEW_MELON_CROP": {
       "source": "authored-farms-crops",
-      "candidateId": "AUTHORED_FARMS_CROPS_R04C13_046",
+      "candidateId": "AUTHORED_FARMS_CROPS_R04C13_042",
       "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
       "candidateSha256": "333154b53ffddf5e2d9cbf6abd8dc0997204a3a46f25ed9258b9f1e7b5da41b5",
       "selectionSha256": "cd26e23c9a8d21f9eb64e0e27d463b9e94964c088d3feeec74c09ced259ccbd8",
@@ -713,7 +605,7 @@
     },
     "HOP_CROP": {
       "source": "authored-farms-crops",
-      "candidateId": "AUTHORED_FARMS_CROPS_R04C14_047",
+      "candidateId": "AUTHORED_FARMS_CROPS_R04C14_043",
       "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
       "candidateSha256": "cc82b2afadc5b8ffdb4633e1b2409c626fc9c0ac40fa8a2b52d0d2cb59750c7d",
       "selectionSha256": "3fbf3b07896a2fe91aa9025764bea2b0fd78630f2910204b141c8662d4b0749a",
@@ -731,7 +623,7 @@
     },
     "ICEBERG_LETTUCE_CROP": {
       "source": "authored-farms-crops",
-      "candidateId": "AUTHORED_FARMS_CROPS_R04C15_048",
+      "candidateId": "AUTHORED_FARMS_CROPS_R04C15_044",
       "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
       "candidateSha256": "06aaeef763cc3d5dac55e186098675040f5e65db444084b961597b97c5b12ebb",
       "selectionSha256": "e135074e8b5bcd216017f4c12d0fb7683134c5e488c7ce328e90e18ef6e4208d",
@@ -740,7 +632,7 @@
     },
     "KALE_CROP": {
       "source": "authored-farms-crops",
-      "candidateId": "AUTHORED_FARMS_CROPS_R05C00_049",
+      "candidateId": "AUTHORED_FARMS_CROPS_R05C00_045",
       "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
       "candidateSha256": "b5e3bfc3fbdfeaa261ebf08d06672e46e7be01c44be4e35e0aec25fc6940514b",
       "selectionSha256": "4101389f6713bdca37188ffc6006d244eec5b25e3bc116f68d8020fc6a358087",
@@ -749,7 +641,7 @@
     },
     "KIWI_CROP": {
       "source": "authored-farms-crops",
-      "candidateId": "AUTHORED_FARMS_CROPS_R05C01_050",
+      "candidateId": "AUTHORED_FARMS_CROPS_R05C01_046",
       "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
       "candidateSha256": "d9a6ecdd651c51a4c08245cf47a6e599fbf88755ec70fcee49a89eeb31f07056",
       "selectionSha256": "0db632784ea84ee20f5d429131ccb37ec73c5d9ea54ce7dc40a77f31d66197cf",
@@ -758,7 +650,7 @@
     },
     "KOHLRABI_CROP": {
       "source": "authored-farms-crops",
-      "candidateId": "AUTHORED_FARMS_CROPS_R05C02_051",
+      "candidateId": "AUTHORED_FARMS_CROPS_R05C02_047",
       "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
       "candidateSha256": "94db344c366d848f6151c76ba1b88f246d60d0983d8660c3d3ad15b1045b7584",
       "selectionSha256": "a609194cfb3b4ebf829b5eff88d317f46d12ba1a0e3f6f0256b9ffa489dde091",
@@ -776,7 +668,7 @@
     },
     "LEEK_CROP": {
       "source": "authored-farms-crops",
-      "candidateId": "AUTHORED_FARMS_CROPS_R05C03_052",
+      "candidateId": "AUTHORED_FARMS_CROPS_R05C03_048",
       "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
       "candidateSha256": "9c8a2fc574ef024919c27925439f1a270b19a7a53a7995e5a70d51651670c60f",
       "selectionSha256": "e2c453ea32052ed2024c40148b580950a6aa8c087dff5936c755b9f6ae906367",
@@ -785,7 +677,7 @@
     },
     "LEMON_TREE": {
       "source": "authored-farms-orchard",
-      "candidateId": "AUTHORED_FARMS_ORCHARD_R04C09_009",
+      "candidateId": "AUTHORED_FARMS_ORCHARD_R04C09_008",
       "sourceSha256": "e3ce962d7d9022d7a46ea5760bb7782e71d5ee056276029ef9008f1de2940628",
       "candidateSha256": "83530195d72f6a6581d7fc5313a570dee06aa4513be0ecd00efb61c782c2dbe1",
       "selectionSha256": "04ed2d7f9e4ca247f58bf4198a7dccbb0111b08ae003ea1cbbdcfe91ecfc008f",
@@ -794,7 +686,7 @@
     },
     "LIME_TREE": {
       "source": "authored-farms-orchard",
-      "candidateId": "AUTHORED_FARMS_ORCHARD_R04C12_010",
+      "candidateId": "AUTHORED_FARMS_ORCHARD_R04C12_009",
       "sourceSha256": "e3ce962d7d9022d7a46ea5760bb7782e71d5ee056276029ef9008f1de2940628",
       "candidateSha256": "e2ee9ec0978abaa1004670602c671fde36cc4fddedabd1143a741919a5d7ae84",
       "selectionSha256": "262491f195f7b551f617da31fd38800452e860490d8aa16a4f407d39c8c55a14",
@@ -884,7 +776,7 @@
     },
     "LONG_EMPTY_TROUGH": {
       "source": "authored-farms-farm",
-      "candidateId": "AUTHORED_FARMS_FARM_R51C01_046",
+      "candidateId": "AUTHORED_FARMS_FARM_R51C01_045",
       "sourceSha256": "5f013d59e2183c0d39cbe2a29ea6b922b12e57c15e940a2972a021b36a2307a0",
       "candidateSha256": "6bd06dbf0c2b7092b52e781ffe002253f382d55beb614caccbd8379ad978b970",
       "selectionSha256": "55863726567d77a2235e6814be0ebb13911db0f88dec501997f9d7fdaf613d57",
@@ -893,7 +785,7 @@
     },
     "LONG_WATER_TROUGH": {
       "source": "authored-farms-farm",
-      "candidateId": "AUTHORED_FARMS_FARM_R51C03_047",
+      "candidateId": "AUTHORED_FARMS_FARM_R51C03_046",
       "sourceSha256": "5f013d59e2183c0d39cbe2a29ea6b922b12e57c15e940a2972a021b36a2307a0",
       "candidateSha256": "56b5e6cfedd0cf229e6e699ec1245f432bbf6d9ffdee09d34602eb55ca8708b1",
       "selectionSha256": "0bbf3564fcd932cf717eb7496496cbb667273de07d2f0073a99a32a368428111",
@@ -902,7 +794,7 @@
     },
     "MANGO_TREE": {
       "source": "authored-farms-orchard",
-      "candidateId": "AUTHORED_FARMS_ORCHARD_R08C00_011",
+      "candidateId": "AUTHORED_FARMS_ORCHARD_R08C00_010",
       "sourceSha256": "e3ce962d7d9022d7a46ea5760bb7782e71d5ee056276029ef9008f1de2940628",
       "candidateSha256": "08ec407892bd4ebe89cbc58195537aa48b8ab6fc9e86ee0dd2797a113f79dbf8",
       "selectionSha256": "f83f283d524e9e346ceb6c1294bc712a85bfca2d42dc247dc88659cfb4b2d821",
@@ -974,7 +866,7 @@
     },
     "ORANGE_TREE": {
       "source": "authored-farms-orchard",
-      "candidateId": "AUTHORED_FARMS_ORCHARD_R08C03_012",
+      "candidateId": "AUTHORED_FARMS_ORCHARD_R08C03_011",
       "sourceSha256": "e3ce962d7d9022d7a46ea5760bb7782e71d5ee056276029ef9008f1de2940628",
       "candidateSha256": "9bc1773563d23ddb809673b7017c0a270c2646f4fd078f66252f4a43dc5e246f",
       "selectionSha256": "3ff8dd325601012ef19f5f0741db6f9fbaf8f2f1075458bb293342fea567341c",
@@ -992,7 +884,7 @@
     },
     "PARSNIP_CROP": {
       "source": "authored-farms-crops",
-      "candidateId": "AUTHORED_FARMS_CROPS_R05C04_053",
+      "candidateId": "AUTHORED_FARMS_CROPS_R05C04_049",
       "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
       "candidateSha256": "02af3d62e9e8e4e57f6dd66013a80caf9fa1a993b4ccedb768e6bfd7b1e587ea",
       "selectionSha256": "42afabfd7836326120a7fe45d9b1418e4dd29be3a7a9f5c08d5c7a9e715202e0",
@@ -1001,7 +893,7 @@
     },
     "PEACH_TREE": {
       "source": "authored-farms-orchard",
-      "candidateId": "AUTHORED_FARMS_ORCHARD_R08C06_013",
+      "candidateId": "AUTHORED_FARMS_ORCHARD_R08C06_012",
       "sourceSha256": "e3ce962d7d9022d7a46ea5760bb7782e71d5ee056276029ef9008f1de2940628",
       "candidateSha256": "b9dd8b65dff55322d878bafafcfc1f7d0ec70c217b3121b263b9e52b4fad44c6",
       "selectionSha256": "223181e1de788b27c97241e305cebc0d0f9d645b4219fff740f5ad07204f0332",
@@ -1010,7 +902,7 @@
     },
     "PEA_CROP": {
       "source": "authored-farms-crops",
-      "candidateId": "AUTHORED_FARMS_CROPS_R05C05_054",
+      "candidateId": "AUTHORED_FARMS_CROPS_R05C05_050",
       "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
       "candidateSha256": "0bf362558f7365413a9e8a6e873840995bb20aa672721f5bf5161d372cb86604",
       "selectionSha256": "aec3f13b80217ec697dba98dcf65a1fda2b833f40e85e75c94ac95cc3308bb35",
@@ -1091,7 +983,7 @@
     },
     "PIG_GRAZING_LEFT_A": {
       "source": "authored-farms-farm-animals",
-      "candidateId": "AUTHORED_FARMS_FARM_ANIMALS_R07C12_035",
+      "candidateId": "AUTHORED_FARMS_FARM_ANIMALS_R07C12_027",
       "sourceSha256": "8677568a3977c85b6fbef9a91912ddee6d4f38ed728e2341f29a4f3beb383876",
       "candidateSha256": "b723285ebc5c265f4bb28f4e3c9e56fc2d3d480693aa6c2559ac5ff2533ab3ae",
       "selectionSha256": "bbf88eb1724d3f547c40735344d55c669c93524566c6dcb80457f2df1993c3fb",
@@ -1100,7 +992,7 @@
     },
     "PIG_GRAZING_LEFT_B": {
       "source": "authored-farms-farm-animals",
-      "candidateId": "AUTHORED_FARMS_FARM_ANIMALS_R07C14_036",
+      "candidateId": "AUTHORED_FARMS_FARM_ANIMALS_R07C14_028",
       "sourceSha256": "8677568a3977c85b6fbef9a91912ddee6d4f38ed728e2341f29a4f3beb383876",
       "candidateSha256": "f796736cda740a1c3a4760db686a9048649539740e82f83745daad8296455864",
       "selectionSha256": "6d28fa74dc312863b527721139d6b8f923a5edd32e6a1d5f68e8aa7265d10296",
@@ -1109,7 +1001,7 @@
     },
     "PIG_GRAZING_RIGHT_A": {
       "source": "authored-farms-farm-animals",
-      "candidateId": "AUTHORED_FARMS_FARM_ANIMALS_R09C00_037",
+      "candidateId": "AUTHORED_FARMS_FARM_ANIMALS_R09C00_029",
       "sourceSha256": "8677568a3977c85b6fbef9a91912ddee6d4f38ed728e2341f29a4f3beb383876",
       "candidateSha256": "1cd951430c33df2c30f40fad2f1689493f52052eea24f8e91bcb17c404afa11d",
       "selectionSha256": "8809f41a130eb89564ccf3b0c88da672cd27824975c74cae585a41f6c25a3304",
@@ -1118,7 +1010,7 @@
     },
     "PIG_GRAZING_RIGHT_B": {
       "source": "authored-farms-farm-animals",
-      "candidateId": "AUTHORED_FARMS_FARM_ANIMALS_R09C02_038",
+      "candidateId": "AUTHORED_FARMS_FARM_ANIMALS_R09C02_030",
       "sourceSha256": "8677568a3977c85b6fbef9a91912ddee6d4f38ed728e2341f29a4f3beb383876",
       "candidateSha256": "27c50f5f61c74dbca9bd5fae13e129f7b87887367065bc961377aa2599e10920",
       "selectionSha256": "f163371c05ee42cd9ab7b697af44d971d5f2be6c65a761a4c5a8b7ec4ed90a27",
@@ -1127,7 +1019,7 @@
     },
     "PIG_LEFT": {
       "source": "authored-farms-farm-animals",
-      "candidateId": "AUTHORED_FARMS_FARM_ANIMALS_R09C04_039",
+      "candidateId": "AUTHORED_FARMS_FARM_ANIMALS_R09C04_031",
       "sourceSha256": "8677568a3977c85b6fbef9a91912ddee6d4f38ed728e2341f29a4f3beb383876",
       "candidateSha256": "67e40a45bc85a6f433a8edc59c15de969f391482fa22708ced010fffee6ed1ee",
       "selectionSha256": "204041fc286425f80b84f6e30cd4143a55afbc4c611f08b08c7bc2759cb2e648",
@@ -1136,7 +1028,7 @@
     },
     "PIG_RIGHT": {
       "source": "authored-farms-farm-animals",
-      "candidateId": "AUTHORED_FARMS_FARM_ANIMALS_R09C06_040",
+      "candidateId": "AUTHORED_FARMS_FARM_ANIMALS_R09C06_032",
       "sourceSha256": "8677568a3977c85b6fbef9a91912ddee6d4f38ed728e2341f29a4f3beb383876",
       "candidateSha256": "7869172a25a51225d7d5821a021e02992e4f4c1d46c73152e9ce027328ca3634",
       "selectionSha256": "46039b4a8cb86d814a1700adeac7c8223c231f36e20a66585763ebb331d0ff24",
@@ -1172,25 +1064,16 @@
     },
     "PLUM_TREE": {
       "source": "authored-farms-orchard",
-      "candidateId": "AUTHORED_FARMS_ORCHARD_R08C09_014",
+      "candidateId": "AUTHORED_FARMS_ORCHARD_R08C09_013",
       "sourceSha256": "e3ce962d7d9022d7a46ea5760bb7782e71d5ee056276029ef9008f1de2940628",
       "candidateSha256": "388aff88f11f60f37c718a129d9631cb4d1f14352e0892f96b2e8d2fd84fbf5e",
       "selectionSha256": "a699cad62e6facff421df1f3b1d65599095a0b6060bcf54b720f0fe98263200c",
       "configSha256": "96285458477341659657583b76493e6263ccbfb1e0b12990477b1b6cf5af5da8",
       "reviewReference": "farms-2026-12-28"
     },
-    "PUMPKIN_CROP": {
-      "source": "authored-farms-crops",
-      "candidateId": "AUTHORED_FARMS_CROPS_R05C06_055",
-      "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
-      "candidateSha256": "0ad50011776eaedf35ade95cc332b1368b7c5d412435a491d0abed7b898b4534",
-      "selectionSha256": "72591edd3f514f13c329e0f5959ff0d235542d82069716b938123df5fd3d2cfd",
-      "configSha256": "644db55844bb12a196b5e9ae2861e927d3e2a887a4f704274f59f8bd66131023",
-      "reviewReference": "farms-2026-12-28"
-    },
     "PURPLE_POTATO_CROP": {
       "source": "authored-farms-crops",
-      "candidateId": "AUTHORED_FARMS_CROPS_R05C07_056",
+      "candidateId": "AUTHORED_FARMS_CROPS_R05C07_051",
       "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
       "candidateSha256": "f07b27b967c55990e71df5645acb35182e622b2a4bd5af5cadb0d226f79849c6",
       "selectionSha256": "f3ebe6609d08cc7a42e4e05aa5a4f3f232eb068c75db4c19dd2baf1851b939b1",
@@ -1199,7 +1082,7 @@
     },
     "RADISH_CROP": {
       "source": "authored-farms-crops",
-      "candidateId": "AUTHORED_FARMS_CROPS_R05C08_057",
+      "candidateId": "AUTHORED_FARMS_CROPS_R05C08_052",
       "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
       "candidateSha256": "80dcd0ea25b9b81377f25003e7a8a56d6ed2e6821fcb24bf6b8ebba1dce395a4",
       "selectionSha256": "9e540cfcdc25c93becb1b7448ea249c6fc5ebc71e28372a823de63951802fd0f",
@@ -1208,7 +1091,7 @@
     },
     "RAIL_FENCE_CORNER_NE": {
       "source": "authored-farms-farm",
-      "candidateId": "AUTHORED_FARMS_FARM_R51C05_048",
+      "candidateId": "AUTHORED_FARMS_FARM_R51C05_047",
       "sourceSha256": "5f013d59e2183c0d39cbe2a29ea6b922b12e57c15e940a2972a021b36a2307a0",
       "candidateSha256": "cbc9b711022bd76bf6677c6ccdea7de068d2e968c6f57e18a34f16bf65461ccd",
       "selectionSha256": "09f77ffba63e252c3cb64dac571882be5b86f99700f4f0403a9b22265399dd01",
@@ -1217,7 +1100,7 @@
     },
     "RAIL_FENCE_CORNER_NW": {
       "source": "authored-farms-farm",
-      "candidateId": "AUTHORED_FARMS_FARM_R51C06_049",
+      "candidateId": "AUTHORED_FARMS_FARM_R51C06_048",
       "sourceSha256": "5f013d59e2183c0d39cbe2a29ea6b922b12e57c15e940a2972a021b36a2307a0",
       "candidateSha256": "2d782dd6f9bc3aed7b4482524db3cc18ce29d29b18aab556715772b2c4f9c041",
       "selectionSha256": "1df509b4d36f7212e42444889aae805937d5e53626723a5efac9ed31110efcbc",
@@ -1226,7 +1109,7 @@
     },
     "RAIL_FENCE_CORNER_SE": {
       "source": "authored-farms-farm",
-      "candidateId": "AUTHORED_FARMS_FARM_R51C07_050",
+      "candidateId": "AUTHORED_FARMS_FARM_R51C07_049",
       "sourceSha256": "5f013d59e2183c0d39cbe2a29ea6b922b12e57c15e940a2972a021b36a2307a0",
       "candidateSha256": "5e58adba8d9e79036fff4117df00dfdfdc60560ebcd0ced7456e7c1e3fc71f0a",
       "selectionSha256": "309c91eb14051157979e2541aac7886cc2e5db28435a51123a2c68879870c558",
@@ -1235,7 +1118,7 @@
     },
     "RAIL_FENCE_CORNER_SW": {
       "source": "authored-farms-farm",
-      "candidateId": "AUTHORED_FARMS_FARM_R51C08_051",
+      "candidateId": "AUTHORED_FARMS_FARM_R51C08_050",
       "sourceSha256": "5f013d59e2183c0d39cbe2a29ea6b922b12e57c15e940a2972a021b36a2307a0",
       "candidateSha256": "3a1307cd10c582f0af754d8bddb6d31a5bdfa0972f049d34ed8f58805f64f96f",
       "selectionSha256": "53e95d58b5d01cc7b9b10edddf72466de06ba6e490773f93770c8fbd120318d3",
@@ -1244,7 +1127,7 @@
     },
     "RAIL_FENCE_LONG": {
       "source": "authored-farms-farm",
-      "candidateId": "AUTHORED_FARMS_FARM_R51C09_052",
+      "candidateId": "AUTHORED_FARMS_FARM_R51C09_051",
       "sourceSha256": "5f013d59e2183c0d39cbe2a29ea6b922b12e57c15e940a2972a021b36a2307a0",
       "candidateSha256": "edcb58d7757b18e1db7736b0c3826ccfa191d86a7abadf262b7bddcf6f4f4f0a",
       "selectionSha256": "188654d1b1194843404f4a0b291e2e9896c1e38e066ba4538abc8551aebc099d",
@@ -1253,7 +1136,7 @@
     },
     "RAIL_FENCE_MIDDLE": {
       "source": "authored-farms-farm",
-      "candidateId": "AUTHORED_FARMS_FARM_R51C12_053",
+      "candidateId": "AUTHORED_FARMS_FARM_R51C12_052",
       "sourceSha256": "5f013d59e2183c0d39cbe2a29ea6b922b12e57c15e940a2972a021b36a2307a0",
       "candidateSha256": "688f09d6d0bbcccbfbfa14d2fa620b3f2e36bfdfd39fe041d468f03898bc9073",
       "selectionSha256": "ca5669898e8caefd8da17a83790f653c9dfc517997e27900ee2a875ec939a5c1",
@@ -1262,7 +1145,7 @@
     },
     "RAIL_FENCE_POST": {
       "source": "authored-farms-farm",
-      "candidateId": "AUTHORED_FARMS_FARM_R51C13_054",
+      "candidateId": "AUTHORED_FARMS_FARM_R51C13_053",
       "sourceSha256": "5f013d59e2183c0d39cbe2a29ea6b922b12e57c15e940a2972a021b36a2307a0",
       "candidateSha256": "61061e3c464906ac744071ecd7b75b1829399833831da4809c9a9b0dee69feb7",
       "selectionSha256": "47f279a9765f37fde05aa786f6949b1b5c231a77387605d1da64feabd427a321",
@@ -1271,7 +1154,7 @@
     },
     "RAIL_FENCE_SIDE": {
       "source": "authored-farms-farm",
-      "candidateId": "AUTHORED_FARMS_FARM_R51C14_055",
+      "candidateId": "AUTHORED_FARMS_FARM_R51C14_054",
       "sourceSha256": "5f013d59e2183c0d39cbe2a29ea6b922b12e57c15e940a2972a021b36a2307a0",
       "candidateSha256": "d5dd2517943757822d47050cca6bf4c6f38fc356cbf94620f8abc9c3414dc47a",
       "selectionSha256": "c2549531465329e8f09d2d574b0df2bad9a4abe9fd34ffab496b151b0498b37a",
@@ -1352,20 +1235,11 @@
     },
     "RASPBERRY_CROP": {
       "source": "authored-farms-crops",
-      "candidateId": "AUTHORED_FARMS_CROPS_R05C09_058",
+      "candidateId": "AUTHORED_FARMS_CROPS_R05C09_053",
       "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
       "candidateSha256": "b1889d9da9256e4dcb2e40f0a87df439fbbe89c31057402e0788ba4cb4065337",
       "selectionSha256": "3e7d9bade31fe9f30afe489f92c394491975708286a08a100241cc00fec26d19",
       "configSha256": "af36f0668501df3086d3b422fbbb3528d48f8613f67ad5826498dacc544ea5cf",
-      "reviewReference": "farms-2026-12-28"
-    },
-    "RED_APPLE_TREE": {
-      "source": "authored-farms-orchard",
-      "candidateId": "AUTHORED_FARMS_ORCHARD_R08C12_015",
-      "sourceSha256": "e3ce962d7d9022d7a46ea5760bb7782e71d5ee056276029ef9008f1de2940628",
-      "candidateSha256": "d8587de933fddb255ce18be9e30076d5635d0fcd1e4ed88c88d61e13e682419c",
-      "selectionSha256": "eda69a6028edd65155fbecd64bf1aacd6bd2fd84d3dc7361732cdee9de58d935",
-      "configSha256": "7c50aa630d1b71e32734b49d3e9e505439bfdbfcdf7b0e69f6fc2692c51a900b",
       "reviewReference": "farms-2026-12-28"
     },
     "RED_BARN_SLATE_ROOF": {
@@ -1397,7 +1271,7 @@
     },
     "RED_CABBAGE_CROP": {
       "source": "authored-farms-crops",
-      "candidateId": "AUTHORED_FARMS_CROPS_R05C10_059",
+      "candidateId": "AUTHORED_FARMS_CROPS_R05C10_054",
       "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
       "candidateSha256": "cb3343e0685fefa096aaa82672c687cdf3636cf2b4ea5e7fe61dec8dafa5ad8c",
       "selectionSha256": "842b9d7b45dbe24d543be1782850163cb76d341ee52ff2f87c0c4b7c63633529",
@@ -1406,7 +1280,7 @@
     },
     "RED_GRAPE_CROP": {
       "source": "authored-farms-crops",
-      "candidateId": "AUTHORED_FARMS_CROPS_R05C11_060",
+      "candidateId": "AUTHORED_FARMS_CROPS_R05C11_055",
       "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
       "candidateSha256": "bc5a521306c7319a96cbd61141ef4cbf0875741682c5482eb66aa40e3a0fea10",
       "selectionSha256": "98de9f75575d9288c11b790bb03330c7d23857fa49ed0b6bcfb09c3df1eca30b",
@@ -1442,7 +1316,7 @@
     },
     "RHUBARB_CROP": {
       "source": "authored-farms-crops",
-      "candidateId": "AUTHORED_FARMS_CROPS_R05C12_061",
+      "candidateId": "AUTHORED_FARMS_CROPS_R05C12_056",
       "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
       "candidateSha256": "23e971b3063312335afcfdc641d5155dc53b9e868467b2e1783a7c1893edb4e1",
       "selectionSha256": "1a29fdd6028ffae8a636ed2de8dd5eff21089f223a5bae5a0080aa240c5c40ac",
@@ -1460,7 +1334,7 @@
     },
     "ROMAINE_LETTUCE_CROP": {
       "source": "authored-farms-crops",
-      "candidateId": "AUTHORED_FARMS_CROPS_R05C13_062",
+      "candidateId": "AUTHORED_FARMS_CROPS_R05C13_057",
       "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
       "candidateSha256": "dac4b96ed09be35942eb0541f41afad29801d5e2714b7a6f99182c308c187b31",
       "selectionSha256": "73ab537250fe81ca2a1e9db085ff3dad2e3179c6d34a343cda23ff09f050becd",
@@ -1469,7 +1343,7 @@
     },
     "RUSSET_POTATO_CROP": {
       "source": "authored-farms-crops",
-      "candidateId": "AUTHORED_FARMS_CROPS_R05C14_063",
+      "candidateId": "AUTHORED_FARMS_CROPS_R05C14_058",
       "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
       "candidateSha256": "ccdf182a3b54a39be0bdfb5c70bd350937e23cb72eaf2c211cd7c31a39bb2f02",
       "selectionSha256": "2be4c63d9e8085fc656ea011653ff06e225a0b7b605c6b630680938588e304f7",
@@ -1478,7 +1352,7 @@
     },
     "RUTABAGA_CROP": {
       "source": "authored-farms-crops",
-      "candidateId": "AUTHORED_FARMS_CROPS_R05C15_064",
+      "candidateId": "AUTHORED_FARMS_CROPS_R05C15_059",
       "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
       "candidateSha256": "9f9fe280d19cab640a699963c85acaff7389d5c23d7771276ac9a87656e0ff98",
       "selectionSha256": "3dfab0f4dce540427eef9ff1b948d3ee65105e8482fba4591fbcd5e0e133d5b2",
@@ -1487,7 +1361,7 @@
     },
     "SEEDLING_CABBAGE": {
       "source": "authored-farms-crops",
-      "candidateId": "AUTHORED_FARMS_CROPS_R06C00_065",
+      "candidateId": "AUTHORED_FARMS_CROPS_R06C00_060",
       "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
       "candidateSha256": "3203c157b66393ba7aa36d2fa0e10c2e59fa2507f4b22e251f0a0251304d6696",
       "selectionSha256": "626ba50f30339d6eb5847d4c3ee969f3441921b0c58e5c8a9c10257102c03657",
@@ -1496,7 +1370,7 @@
     },
     "SEEDLING_CORN": {
       "source": "authored-farms-crops",
-      "candidateId": "AUTHORED_FARMS_CROPS_R06C01_066",
+      "candidateId": "AUTHORED_FARMS_CROPS_R06C01_061",
       "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
       "candidateSha256": "06899f56de38377eadf17cfd11d2cf8323e74c4f90bb2ea48399ae2b9fd55c4b",
       "selectionSha256": "2d618163939d6c430a9f4bf612c4bc1ce85e93631c6ac436082220f2b4e84378",
@@ -1505,7 +1379,7 @@
     },
     "SEEDLING_PEPPER": {
       "source": "authored-farms-crops",
-      "candidateId": "AUTHORED_FARMS_CROPS_R06C02_067",
+      "candidateId": "AUTHORED_FARMS_CROPS_R06C02_062",
       "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
       "candidateSha256": "3e57314335ee9adad86221ec91006020fd61f8360e491aa92c289e8e97e8b4dd",
       "selectionSha256": "91c9eadde1d475c3cee1f83815d770db6de3c5bfec0da3c84ad8a86329d1a7f3",
@@ -1514,7 +1388,7 @@
     },
     "SEEDLING_TOMATO": {
       "source": "authored-farms-crops",
-      "candidateId": "AUTHORED_FARMS_CROPS_R06C03_068",
+      "candidateId": "AUTHORED_FARMS_CROPS_R06C03_063",
       "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
       "candidateSha256": "71b3c12cd158f5e09f45e30025594475cb9f9d7a38bdbb77026e0b1c9515559d",
       "selectionSha256": "2a596550d78ddc69a74ce23b04ba539d0045b956ecb76124ada48063d7d1a9af",
@@ -1593,18 +1467,9 @@
       "configSha256": "7b6021cc3b3014fd047c775654b83b54b5957c3104453b232235c1920d29ee67",
       "reviewReference": "farms-2026-12-28"
     },
-    "SKEP_BEEHIVE": {
-      "source": "authored-farms-farm",
-      "candidateId": "AUTHORED_FARMS_FARM_R48C15_044",
-      "sourceSha256": "5f013d59e2183c0d39cbe2a29ea6b922b12e57c15e940a2972a021b36a2307a0",
-      "candidateSha256": "da53bbf53d8bc19357e856893b924b988155a342c77407c8319b4b0ff09201d3",
-      "selectionSha256": "6cbab2bc2f2044515b1f8376dab2ef269a2c237172e76a56fc6aa10e2bdb3e37",
-      "configSha256": "6da6bf876603ed09701180e02aa3d13e26652b62dff7cd961de9893b2281c3fc",
-      "reviewReference": "farms-2026-12-28"
-    },
     "SMALL_SKEP_BEEHIVE": {
       "source": "authored-farms-farm",
-      "candidateId": "AUTHORED_FARMS_FARM_R51C15_056",
+      "candidateId": "AUTHORED_FARMS_FARM_R51C15_055",
       "sourceSha256": "5f013d59e2183c0d39cbe2a29ea6b922b12e57c15e940a2972a021b36a2307a0",
       "candidateSha256": "db2f9ea07d0edce8e8cdc74c1b25898ce13f1391241dd594cfecbf2e2a72e882",
       "selectionSha256": "ede55328a97ed94a7041cc6640d5f80a250be3a070febd6cd68a48d3152b8a76",
@@ -1613,7 +1478,7 @@
     },
     "SPROUTS_LEAFY": {
       "source": "authored-farms-crops",
-      "candidateId": "AUTHORED_FARMS_CROPS_R06C04_069",
+      "candidateId": "AUTHORED_FARMS_CROPS_R06C04_064",
       "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
       "candidateSha256": "ad28d14da021d699be4ef9d3863aabedb624ba98826c1d01f31b3ed9794dfe00",
       "selectionSha256": "f9ebd04db45ddbcf376299403f644dd151c1a5e143122de22706bc3aea4d6def",
@@ -1622,7 +1487,7 @@
     },
     "SPROUTS_SMALL": {
       "source": "authored-farms-crops",
-      "candidateId": "AUTHORED_FARMS_CROPS_R06C05_070",
+      "candidateId": "AUTHORED_FARMS_CROPS_R06C05_065",
       "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
       "candidateSha256": "2dde5a96fd1062f664aaa98ca31b94389c70c9d65c4d5631d197b95a888d470b",
       "selectionSha256": "51003e68111981f015684fcfd06c9dc5f5ee3b368579e74b96817a97d6d91d6f",
@@ -1649,7 +1514,7 @@
     },
     "STRAWBERRY_CROP": {
       "source": "authored-farms-crops",
-      "candidateId": "AUTHORED_FARMS_CROPS_R06C06_071",
+      "candidateId": "AUTHORED_FARMS_CROPS_R06C06_066",
       "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
       "candidateSha256": "fd69dca5d0b04991d8bc8c6bfd39fdaba330180023d0e0dacf28160c350274e2",
       "selectionSha256": "166d84709e3e946fccba9143c7c782f9d21ae60f03646f6c2c088b82be3c7869",
@@ -1667,7 +1532,7 @@
     },
     "STUMP_STAND": {
       "source": "authored-farms-farm",
-      "candidateId": "AUTHORED_FARMS_FARM_R53C00_057",
+      "candidateId": "AUTHORED_FARMS_FARM_R53C00_056",
       "sourceSha256": "5f013d59e2183c0d39cbe2a29ea6b922b12e57c15e940a2972a021b36a2307a0",
       "candidateSha256": "b59185b67403dc426d8e64a9f0501492a92193ade43ebbd8ed54eed94c55b04c",
       "selectionSha256": "65225015fdfb8dc97a523ae0cfa5c021e7027a90c1b06a9af6b907749fe26bdf",
@@ -1676,7 +1541,7 @@
     },
     "SWEET_POTATO_CROP": {
       "source": "authored-farms-crops",
-      "candidateId": "AUTHORED_FARMS_CROPS_R06C07_072",
+      "candidateId": "AUTHORED_FARMS_CROPS_R06C07_067",
       "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
       "candidateSha256": "6f41464b993580fd523bd649326c60340c671b8cda2774b2acbbc3a8c5960342",
       "selectionSha256": "9f670c40f9b3164d86fb3cb9a788a50d178610cd730239a0351a5aa1e1403683",
@@ -1694,7 +1559,7 @@
     },
     "TALL_SKEP_BEEHIVE": {
       "source": "authored-farms-farm",
-      "candidateId": "AUTHORED_FARMS_FARM_R51C00_045",
+      "candidateId": "AUTHORED_FARMS_FARM_R51C00_044",
       "sourceSha256": "5f013d59e2183c0d39cbe2a29ea6b922b12e57c15e940a2972a021b36a2307a0",
       "candidateSha256": "8deee3e5d3cfcf622a9115922e0c4d54e18feec48628ab9be1723e25490aa63d",
       "selectionSha256": "0ca143737b3a83d65401b59561d277dbedb0cf6482955b43212a691551be7829",
@@ -1703,25 +1568,16 @@
     },
     "TANGERINE_TREE": {
       "source": "authored-farms-orchard",
-      "candidateId": "AUTHORED_FARMS_ORCHARD_R12C00_016",
+      "candidateId": "AUTHORED_FARMS_ORCHARD_R12C00_014",
       "sourceSha256": "e3ce962d7d9022d7a46ea5760bb7782e71d5ee056276029ef9008f1de2940628",
       "candidateSha256": "14238bc6f77cf25970866fbbc298fdd20559b6f796df63c3ff32dad00f254f89",
       "selectionSha256": "dbe25aa6fe90ab24c381508ab6cc326922f1704fd42a7053b1c4679f611367ef",
       "configSha256": "a0acf9c39a9b945218be333cb4c5f2b34288eff334772d44b35298bd943ea7e2",
       "reviewReference": "farms-2026-12-28"
     },
-    "TOMATO_CROP": {
-      "source": "authored-farms-crops",
-      "candidateId": "AUTHORED_FARMS_CROPS_R02C02_019",
-      "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
-      "candidateSha256": "9ebcfbeed4c8ecfe4d1ca1f9b8adda3b0b622d991de93d23ae86705d09ce87ff",
-      "selectionSha256": "a38ae5cd9d1fe771d53f89908e4338abfe66f05b8ae03d25915b6304f2fcf0d6",
-      "configSha256": "d296f959589d6f3f4f10ede5aeceffa5507ad261164fc95cfc688726eea9f241",
-      "reviewReference": "farms-2026-12-28"
-    },
     "TURNIP_CROP": {
       "source": "authored-farms-crops",
-      "candidateId": "AUTHORED_FARMS_CROPS_R06C08_073",
+      "candidateId": "AUTHORED_FARMS_CROPS_R06C08_068",
       "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
       "candidateSha256": "9634d354f98a3cfa58b0d832aafbd3e80a6ad259f42c9bf2193196264b04d6cd",
       "selectionSha256": "c8ade9a78d9862ee27044b68ddfe294278c3cc356e0c6a8f3d48a0a384fa47fa",
@@ -1748,7 +1604,7 @@
     },
     "WATERMELON_CROP": {
       "source": "authored-farms-crops",
-      "candidateId": "AUTHORED_FARMS_CROPS_R06C09_074",
+      "candidateId": "AUTHORED_FARMS_CROPS_R06C09_069",
       "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
       "candidateSha256": "b4192b1cfd5e07175d72ced71d1a66add2be6451c89b4794990fc9f4cc081397",
       "selectionSha256": "3f74403bf463533ac518b6e4b88a011b2f496c6b6dcdf8e4be65c3180d805986",
@@ -1793,7 +1649,7 @@
     },
     "WATTLE_FENCE_CORNER_NE": {
       "source": "authored-farms-farm",
-      "candidateId": "AUTHORED_FARMS_FARM_R53C01_058",
+      "candidateId": "AUTHORED_FARMS_FARM_R53C01_057",
       "sourceSha256": "5f013d59e2183c0d39cbe2a29ea6b922b12e57c15e940a2972a021b36a2307a0",
       "candidateSha256": "7699aa613e3e41548a253b5974a1f1054e28867c28e6e934ecfbd44a19cc424e",
       "selectionSha256": "560e52026f1ae79bbf23636272f97058385d66a647543c7fdfca1352e45766aa",
@@ -1802,7 +1658,7 @@
     },
     "WATTLE_FENCE_CORNER_NW": {
       "source": "authored-farms-farm",
-      "candidateId": "AUTHORED_FARMS_FARM_R53C02_059",
+      "candidateId": "AUTHORED_FARMS_FARM_R53C02_058",
       "sourceSha256": "5f013d59e2183c0d39cbe2a29ea6b922b12e57c15e940a2972a021b36a2307a0",
       "candidateSha256": "528730f9b16fabe43d57223204513b5fe19178627c843715e6ae359f248a1462",
       "selectionSha256": "840515eda9d00f80e0624322370da012f5220f65347c921955323baa98a71a09",
@@ -1811,7 +1667,7 @@
     },
     "WATTLE_FENCE_CORNER_SE": {
       "source": "authored-farms-farm",
-      "candidateId": "AUTHORED_FARMS_FARM_R53C03_060",
+      "candidateId": "AUTHORED_FARMS_FARM_R53C03_059",
       "sourceSha256": "5f013d59e2183c0d39cbe2a29ea6b922b12e57c15e940a2972a021b36a2307a0",
       "candidateSha256": "eb3fcdb612b1f8e0383a515df440f33e3f15fafa342e1a7e41253f9874ffb252",
       "selectionSha256": "e24ae4b7e42a95711aaee418eb39b01bb3f912df6c448f4454a885012971ef2f",
@@ -1820,7 +1676,7 @@
     },
     "WATTLE_FENCE_CORNER_SW": {
       "source": "authored-farms-farm",
-      "candidateId": "AUTHORED_FARMS_FARM_R53C04_061",
+      "candidateId": "AUTHORED_FARMS_FARM_R53C04_060",
       "sourceSha256": "5f013d59e2183c0d39cbe2a29ea6b922b12e57c15e940a2972a021b36a2307a0",
       "candidateSha256": "5a7af274768fe8911387d0fef1be5133b85a3c23d767ab3a5480a5d365295daa",
       "selectionSha256": "0bdc4be4ac72981928c3fe633c92597cce96e1347cc2d97e6f418c82ed5faa3c",
@@ -1829,7 +1685,7 @@
     },
     "WATTLE_FENCE_GATE": {
       "source": "authored-farms-farm",
-      "candidateId": "AUTHORED_FARMS_FARM_R53C05_062",
+      "candidateId": "AUTHORED_FARMS_FARM_R53C05_061",
       "sourceSha256": "5f013d59e2183c0d39cbe2a29ea6b922b12e57c15e940a2972a021b36a2307a0",
       "candidateSha256": "8b4993b097c0f3cf40531010bf7041726933fa9195b0b93896912c26be3c4765",
       "selectionSha256": "68583b91b74b22f01f9adaf03b82e228c645377e6c7f2d26a7e0fd065420f7a8",
@@ -1838,7 +1694,7 @@
     },
     "WATTLE_FENCE_LONG": {
       "source": "authored-farms-farm",
-      "candidateId": "AUTHORED_FARMS_FARM_R53C08_063",
+      "candidateId": "AUTHORED_FARMS_FARM_R53C08_062",
       "sourceSha256": "5f013d59e2183c0d39cbe2a29ea6b922b12e57c15e940a2972a021b36a2307a0",
       "candidateSha256": "838c3d5fc8ada658c5d4602cb5e8de3be7bf7d6b3e2e34e083df6d6652ed06ec",
       "selectionSha256": "2763a042c996de7fbb9cef247b3137222f7a61d0e7e88e48b4b6bb19d07bfea3",
@@ -1847,7 +1703,7 @@
     },
     "WATTLE_FENCE_MIDDLE": {
       "source": "authored-farms-farm",
-      "candidateId": "AUTHORED_FARMS_FARM_R53C11_064",
+      "candidateId": "AUTHORED_FARMS_FARM_R53C11_063",
       "sourceSha256": "5f013d59e2183c0d39cbe2a29ea6b922b12e57c15e940a2972a021b36a2307a0",
       "candidateSha256": "a37b349aa9766aa5aba693ff75432d619cc5aee7359388820ce135af7961e3f0",
       "selectionSha256": "d4608a7fb69c1ff1a1d2531b817e03e31b4b9274a5474a5d3e18629b1dfdf73d",
@@ -1856,7 +1712,7 @@
     },
     "WATTLE_FENCE_SIDE": {
       "source": "authored-farms-farm",
-      "candidateId": "AUTHORED_FARMS_FARM_R53C12_065",
+      "candidateId": "AUTHORED_FARMS_FARM_R53C12_064",
       "sourceSha256": "5f013d59e2183c0d39cbe2a29ea6b922b12e57c15e940a2972a021b36a2307a0",
       "candidateSha256": "84e3f79162d858a280c3f43314be778e1c914b7e8bd6c008222ea6fd3dc3b71b",
       "selectionSha256": "b1e793ac6017599beafa151e36be375a1159130e9e0b02546941a633ab092c97",
@@ -1883,7 +1739,7 @@
     },
     "WHITE_APPLE_TREE": {
       "source": "authored-farms-orchard",
-      "candidateId": "AUTHORED_FARMS_ORCHARD_R12C03_017",
+      "candidateId": "AUTHORED_FARMS_ORCHARD_R12C03_015",
       "sourceSha256": "e3ce962d7d9022d7a46ea5760bb7782e71d5ee056276029ef9008f1de2940628",
       "candidateSha256": "a92bf2dc9b43cb5f38eed728f44a8053194587f3a1da34f6d9058964d879f907",
       "selectionSha256": "6d6dfc573ec033ac8189609981861dd0aca530996add0b04f76c35b2ae59e376",
@@ -1892,7 +1748,7 @@
     },
     "WHITE_ONION_CROP": {
       "source": "authored-farms-crops",
-      "candidateId": "AUTHORED_FARMS_CROPS_R02C03_020",
+      "candidateId": "AUTHORED_FARMS_CROPS_R02C03_019",
       "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
       "candidateSha256": "87b2260281d0358ccefe1cbc571861c79bdce27d9721d5a588988e11d89214d2",
       "selectionSha256": "6dcfb244e9df680d167b8f02616dcc95676151bdaa2ec8e52a83fda0fa8087fe",
@@ -2036,7 +1892,7 @@
     },
     "YELLOW_BELL_PEPPER_CROP": {
       "source": "authored-farms-crops",
-      "candidateId": "AUTHORED_FARMS_CROPS_R02C04_021",
+      "candidateId": "AUTHORED_FARMS_CROPS_R02C04_020",
       "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
       "candidateSha256": "ccc5fbadc388f9f2cb185e9db5380583ad12acdbe00fba2b78ad96e3de40f29a",
       "selectionSha256": "e2c603dc777cf35d8863900fd3a45e01c780c85fbad900ca54cbdc6ab3e9c08d",
@@ -2045,43 +1901,25 @@
     },
     "YELLOW_ONION_CROP": {
       "source": "authored-farms-crops",
-      "candidateId": "AUTHORED_FARMS_CROPS_R02C05_022",
+      "candidateId": "AUTHORED_FARMS_CROPS_R02C05_021",
       "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
       "candidateSha256": "84dff7fb298eefe2cb01bcbc59e9db96762b69602878bc30a36304b9c4974bfb",
       "selectionSha256": "063a25f535d50a4728c3c6c65911172dc3a5cc279645cd9f2e186b95014d9663",
       "configSha256": "1c7b0376b10266b6701a8bfed63141104f7ddf27679db22c4105f8fc7f646663",
       "reviewReference": "farms-2026-12-28"
     },
-    "YELLOW_PEAR_TREE": {
-      "source": "authored-farms-orchard",
-      "candidateId": "AUTHORED_FARMS_ORCHARD_R12C06_018",
-      "sourceSha256": "e3ce962d7d9022d7a46ea5760bb7782e71d5ee056276029ef9008f1de2940628",
-      "candidateSha256": "86ecc84b5f7f301de94d394e80f8233645c0ef4aef95fffcfcd81896d1dc73ed",
-      "selectionSha256": "ac9aa285659c2705872c456a7298268861f0e9516b868d078cda4679622c75e1",
-      "configSha256": "e00228302404bbcc86d4982a552ff91b2264b4a714303144b4452b1f0a41a7e0",
-      "reviewReference": "farms-2026-12-28"
-    },
     "YELLOW_SQUASH_CROP": {
       "source": "authored-farms-crops",
-      "candidateId": "AUTHORED_FARMS_CROPS_R06C10_075",
+      "candidateId": "AUTHORED_FARMS_CROPS_R06C10_070",
       "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
       "candidateSha256": "2a4dd8de3e0bdb16c68c90a9161af91e9241f0f3087460977b35ee292a243cc5",
       "selectionSha256": "336a94cd61c02a682e3bf318ba0b4e1afdf4cae4818890c9c230efc7ee5fe6f4",
       "configSha256": "a3597a85a72ee3fc192186bfec5bc77bbad97b2fbbdabc7c1bb5e24de2ab857e",
       "reviewReference": "farms-2026-12-28"
     },
-    "YOUNG_APPLE_TREE": {
-      "source": "authored-farms-orchard",
-      "candidateId": "AUTHORED_FARMS_ORCHARD_R12C09_019",
-      "sourceSha256": "e3ce962d7d9022d7a46ea5760bb7782e71d5ee056276029ef9008f1de2940628",
-      "candidateSha256": "005e2f5d141418084551d238fbc5475e3626a6cb9e7200a738f6188e45d22c3e",
-      "selectionSha256": "5e870d4fa1a027226e3af7873d2d268e19f92d241096771d502cb254858888c9",
-      "configSha256": "91d03dee41bbcea7b890be7cba8ef6c7f9ad4f6bb9f348d3274197c1b64c7434",
-      "reviewReference": "farms-2026-12-28"
-    },
     "YOUNG_CORN": {
       "source": "authored-farms-crops",
-      "candidateId": "AUTHORED_FARMS_CROPS_R02C06_023",
+      "candidateId": "AUTHORED_FARMS_CROPS_R02C06_022",
       "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
       "candidateSha256": "7c7cbecda6498fa961a6b578dea80b755ce0759b1f30c2cde35ddd626ca2f9ad",
       "selectionSha256": "adb650e8d7197516f22a48545a5cdbe76dc628af12ace3ee0653716c97435473",
@@ -2090,7 +1928,7 @@
     },
     "YOUNG_PEAR_TREE": {
       "source": "authored-farms-orchard",
-      "candidateId": "AUTHORED_FARMS_ORCHARD_R12C12_020",
+      "candidateId": "AUTHORED_FARMS_ORCHARD_R12C12_016",
       "sourceSha256": "e3ce962d7d9022d7a46ea5760bb7782e71d5ee056276029ef9008f1de2940628",
       "candidateSha256": "a81f654727f644e4da4d66f5a2b9018614da36ea2317632d54388b3d183b3084",
       "selectionSha256": "04e552f2bc32ea006eb8ff85a312a05801d8ce782080506c80fd3847b9bc17dc",
@@ -2099,7 +1937,7 @@
     },
     "YOUNG_TOMATO": {
       "source": "authored-farms-crops",
-      "candidateId": "AUTHORED_FARMS_CROPS_R02C07_024",
+      "candidateId": "AUTHORED_FARMS_CROPS_R02C07_023",
       "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
       "candidateSha256": "08edbe9c1718f1d768a8b65465d797bc87152bd3b79ef578ce1fb4129088bf34",
       "selectionSha256": "6c24c46197dbc1e82674695676445986ae179e4b77c61f3f69bbf5ad7714f390",
@@ -2108,7 +1946,7 @@
     },
     "YOUNG_VINE": {
       "source": "authored-farms-crops",
-      "candidateId": "AUTHORED_FARMS_CROPS_R06C11_076",
+      "candidateId": "AUTHORED_FARMS_CROPS_R06C11_071",
       "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
       "candidateSha256": "7222f60345769a529296c29ea731c453a62de5d1f222d6b04ecff358b93c5a8e",
       "selectionSha256": "4c345f32e3d6c7dc4d085da72ad3bba21d85e558dd1dca47a8095880b65136be",
@@ -2117,7 +1955,7 @@
     },
     "YUCA_CROP": {
       "source": "authored-farms-crops",
-      "candidateId": "AUTHORED_FARMS_CROPS_R02C08_025",
+      "candidateId": "AUTHORED_FARMS_CROPS_R02C08_024",
       "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
       "candidateSha256": "383fd1773e503023b89edc549fe80a919dd715f98c1db06fe794bf54e7c5571a",
       "selectionSha256": "f060dd9696f51ea52fe8a7024158125803b08bc9a9db4960d4b964113190fa9c",
@@ -2126,7 +1964,7 @@
     },
     "ZUCCHINI_CROP": {
       "source": "authored-farms-crops",
-      "candidateId": "AUTHORED_FARMS_CROPS_R06C12_077",
+      "candidateId": "AUTHORED_FARMS_CROPS_R06C12_072",
       "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
       "candidateSha256": "76106bb39e4faaebb700f6d46c09435b6bba4ac9e44f81bf44be64ede2d02b28",
       "selectionSha256": "6fb06d1230fbf798c5c47a1498e7df7bf0808865ba51ce0ed63e8d32afe5b604",

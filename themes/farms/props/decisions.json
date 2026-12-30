@@ -613,41 +613,7 @@
       "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
       "updatedAt": "2026-12-29T02:58:55+00:00"
     },
-    "AUTHORED_FARMS_CROPS_R02C02_019": {
-      "source": "authored-farms-crops",
-      "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
-      "candidateSha256": "9ebcfbeed4c8ecfe4d1ca1f9b8adda3b0b622d991de93d23ae86705d09ce87ff",
-      "decision": "approved",
-      "collisionDecision": "none",
-      "collisionNote": "",
-      "metadataDecision": "accepted",
-      "promotionDecision": "promoted",
-      "semanticName": "TOMATO_CROP",
-      "semanticNameOrigin": "owner",
-      "prefabClass": "prop",
-      "semanticRoles": [
-        "settlement-decor"
-      ],
-      "zoneTags": [
-        "exterior",
-        "settlement"
-      ],
-      "terrainTags": [
-        "floor",
-        "soil"
-      ],
-      "placementAnchors": [
-        "freestanding"
-      ],
-      "note": "",
-      "collisionFootprint": null,
-      "selectionSha256": "a38ae5cd9d1fe771d53f89908e4338abfe66f05b8ae03d25915b6304f2fcf0d6",
-      "approvalConfigSha256": "d296f959589d6f3f4f10ede5aeceffa5507ad261164fc95cfc688726eea9f241",
-      "approvalReference": "farms-2026-12-28",
-      "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
-      "updatedAt": "2026-12-29T02:58:55+00:00"
-    },
-    "AUTHORED_FARMS_CROPS_R02C03_020": {
+    "AUTHORED_FARMS_CROPS_R02C03_019": {
       "source": "authored-farms-crops",
       "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
       "candidateSha256": "87b2260281d0358ccefe1cbc571861c79bdce27d9721d5a588988e11d89214d2",
@@ -681,7 +647,7 @@
       "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
       "updatedAt": "2026-12-29T02:58:55+00:00"
     },
-    "AUTHORED_FARMS_CROPS_R02C04_021": {
+    "AUTHORED_FARMS_CROPS_R02C04_020": {
       "source": "authored-farms-crops",
       "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
       "candidateSha256": "ccc5fbadc388f9f2cb185e9db5380583ad12acdbe00fba2b78ad96e3de40f29a",
@@ -715,7 +681,7 @@
       "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
       "updatedAt": "2026-12-29T02:58:55+00:00"
     },
-    "AUTHORED_FARMS_CROPS_R02C05_022": {
+    "AUTHORED_FARMS_CROPS_R02C05_021": {
       "source": "authored-farms-crops",
       "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
       "candidateSha256": "84dff7fb298eefe2cb01bcbc59e9db96762b69602878bc30a36304b9c4974bfb",
@@ -749,7 +715,7 @@
       "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
       "updatedAt": "2026-12-29T02:58:55+00:00"
     },
-    "AUTHORED_FARMS_CROPS_R02C06_023": {
+    "AUTHORED_FARMS_CROPS_R02C06_022": {
       "source": "authored-farms-crops",
       "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
       "candidateSha256": "7c7cbecda6498fa961a6b578dea80b755ce0759b1f30c2cde35ddd626ca2f9ad",
@@ -783,7 +749,7 @@
       "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
       "updatedAt": "2026-12-29T02:58:55+00:00"
     },
-    "AUTHORED_FARMS_CROPS_R02C07_024": {
+    "AUTHORED_FARMS_CROPS_R02C07_023": {
       "source": "authored-farms-crops",
       "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
       "candidateSha256": "08edbe9c1718f1d768a8b65465d797bc87152bd3b79ef578ce1fb4129088bf34",
@@ -817,7 +783,7 @@
       "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
       "updatedAt": "2026-12-29T02:58:55+00:00"
     },
-    "AUTHORED_FARMS_CROPS_R02C08_025": {
+    "AUTHORED_FARMS_CROPS_R02C08_024": {
       "source": "authored-farms-crops",
       "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
       "candidateSha256": "383fd1773e503023b89edc549fe80a919dd715f98c1db06fe794bf54e7c5571a",
@@ -851,7 +817,7 @@
       "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
       "updatedAt": "2026-12-29T02:58:55+00:00"
     },
-    "AUTHORED_FARMS_CROPS_R02C09_026": {
+    "AUTHORED_FARMS_CROPS_R02C09_025": {
       "source": "authored-farms-crops",
       "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
       "candidateSha256": "89591c9f132571d540ea82820989dc3571629aa4a698a816805c9deb8003d6a0",
@@ -885,7 +851,7 @@
       "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
       "updatedAt": "2026-12-29T02:58:55+00:00"
     },
-    "AUTHORED_FARMS_CROPS_R02C10_027": {
+    "AUTHORED_FARMS_CROPS_R02C10_026": {
       "source": "authored-farms-crops",
       "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
       "candidateSha256": "acef3940e233bb284510b21f9c1255d50e20423d02141602f633aff836f7d1f1",
@@ -919,7 +885,7 @@
       "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
       "updatedAt": "2026-12-29T02:58:55+00:00"
     },
-    "AUTHORED_FARMS_CROPS_R02C11_028": {
+    "AUTHORED_FARMS_CROPS_R02C11_027": {
       "source": "authored-farms-crops",
       "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
       "candidateSha256": "651540abbc5edcbe43764370fe75e6c4c6900953f33a47203c1e590e8b3d9b4f",
@@ -953,7 +919,7 @@
       "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
       "updatedAt": "2026-12-29T02:58:55+00:00"
     },
-    "AUTHORED_FARMS_CROPS_R02C12_029": {
+    "AUTHORED_FARMS_CROPS_R02C12_028": {
       "source": "authored-farms-crops",
       "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
       "candidateSha256": "5bf550533c1e510ac08b52d52cac4ab4d4bec291ad8617c1773021c32208e203",
@@ -987,7 +953,7 @@
       "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
       "updatedAt": "2026-12-29T02:58:55+00:00"
     },
-    "AUTHORED_FARMS_CROPS_R02C13_030": {
+    "AUTHORED_FARMS_CROPS_R02C13_029": {
       "source": "authored-farms-crops",
       "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
       "candidateSha256": "56379861cd58a12a919c2923854f46249ffdd61a9a34d48c18ccfe950a2cf59a",
@@ -1021,7 +987,7 @@
       "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
       "updatedAt": "2026-12-29T02:58:55+00:00"
     },
-    "AUTHORED_FARMS_CROPS_R02C14_031": {
+    "AUTHORED_FARMS_CROPS_R02C14_030": {
       "source": "authored-farms-crops",
       "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
       "candidateSha256": "0397c98c39d407fac2b306bfbeaf70a415dfc6730fd761dc20e121b0f1bc758c",
@@ -1055,7 +1021,7 @@
       "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
       "updatedAt": "2026-12-29T02:58:55+00:00"
     },
-    "AUTHORED_FARMS_CROPS_R02C15_032": {
+    "AUTHORED_FARMS_CROPS_R02C15_031": {
       "source": "authored-farms-crops",
       "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
       "candidateSha256": "42875972e0d884226720b18cf9fa97f8c276b40136832b7b06589b374a73cbd4",
@@ -1089,7 +1055,7 @@
       "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
       "updatedAt": "2026-12-29T02:58:55+00:00"
     },
-    "AUTHORED_FARMS_CROPS_R04C00_033": {
+    "AUTHORED_FARMS_CROPS_R04C00_032": {
       "source": "authored-farms-crops",
       "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
       "candidateSha256": "8ffdf9ca510a213715e7d97a300c89259cd51ebf2cc5cc543e105ad640baf446",
@@ -1123,7 +1089,7 @@
       "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
       "updatedAt": "2026-12-29T02:58:55+00:00"
     },
-    "AUTHORED_FARMS_CROPS_R04C01_034": {
+    "AUTHORED_FARMS_CROPS_R04C01_033": {
       "source": "authored-farms-crops",
       "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
       "candidateSha256": "7c32ab0b560c786f134c50f15c3b395942cf95e603c2a0ff39cc6499ea685037",
@@ -1157,41 +1123,7 @@
       "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
       "updatedAt": "2026-12-29T02:58:55+00:00"
     },
-    "AUTHORED_FARMS_CROPS_R04C02_035": {
-      "source": "authored-farms-crops",
-      "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
-      "candidateSha256": "5870a9b6b38e5395fc40bcd37481f536ab3cef40f402af3820b9698f6f3a2631",
-      "decision": "approved",
-      "collisionDecision": "none",
-      "collisionNote": "",
-      "metadataDecision": "accepted",
-      "promotionDecision": "promoted",
-      "semanticName": "CARROT_CROP",
-      "semanticNameOrigin": "owner",
-      "prefabClass": "prop",
-      "semanticRoles": [
-        "settlement-decor"
-      ],
-      "zoneTags": [
-        "exterior",
-        "settlement"
-      ],
-      "terrainTags": [
-        "floor",
-        "soil"
-      ],
-      "placementAnchors": [
-        "freestanding"
-      ],
-      "note": "",
-      "collisionFootprint": null,
-      "selectionSha256": "5fe1cc1836402faf2ef3528805d7ce37987cb6a367a716e23cf1a413a95e1316",
-      "approvalConfigSha256": "1fd9e965d33691bcf6351c3bbf07ca1c59d7f217a53fd694002fdda1c845ecc9",
-      "approvalReference": "farms-2026-12-28",
-      "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
-      "updatedAt": "2026-12-29T02:58:55+00:00"
-    },
-    "AUTHORED_FARMS_CROPS_R04C03_036": {
+    "AUTHORED_FARMS_CROPS_R04C03_034": {
       "source": "authored-farms-crops",
       "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
       "candidateSha256": "4e539204790c4249fb9dba05c306074b84225fb84c801ac5749a1e73ec626473",
@@ -1225,7 +1157,7 @@
       "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
       "updatedAt": "2026-12-29T02:58:55+00:00"
     },
-    "AUTHORED_FARMS_CROPS_R04C04_037": {
+    "AUTHORED_FARMS_CROPS_R04C04_035": {
       "source": "authored-farms-crops",
       "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
       "candidateSha256": "2bde1fd2102d48c8d41e0bf97a2fa43e4917120c5d1f8c41f89e0d0c91af133c",
@@ -1259,7 +1191,7 @@
       "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
       "updatedAt": "2026-12-29T02:58:55+00:00"
     },
-    "AUTHORED_FARMS_CROPS_R04C05_038": {
+    "AUTHORED_FARMS_CROPS_R04C05_036": {
       "source": "authored-farms-crops",
       "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
       "candidateSha256": "30248eed6c8c4d2f91551e32a7a0f0931efbae4cc6dd092314adf4351f02f90a",
@@ -1293,7 +1225,7 @@
       "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
       "updatedAt": "2026-12-29T02:58:55+00:00"
     },
-    "AUTHORED_FARMS_CROPS_R04C06_039": {
+    "AUTHORED_FARMS_CROPS_R04C06_037": {
       "source": "authored-farms-crops",
       "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
       "candidateSha256": "8cf687a13551f3a9a261bd034989fc4f2cd47dc3924311e6a6ddfef12fdc6658",
@@ -1327,7 +1259,7 @@
       "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
       "updatedAt": "2026-12-29T02:58:55+00:00"
     },
-    "AUTHORED_FARMS_CROPS_R04C07_040": {
+    "AUTHORED_FARMS_CROPS_R04C07_038": {
       "source": "authored-farms-crops",
       "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
       "candidateSha256": "e7eab38ae1844e73b808493fb87f42d6248fdce786aa7bcfa40ce9a1ff90e33c",
@@ -1361,7 +1293,7 @@
       "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
       "updatedAt": "2026-12-29T02:58:55+00:00"
     },
-    "AUTHORED_FARMS_CROPS_R04C08_041": {
+    "AUTHORED_FARMS_CROPS_R04C08_039": {
       "source": "authored-farms-crops",
       "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
       "candidateSha256": "1e02be70334d23a305366c5596ce1d53eeafe79b3af00349444b1c1cce3a2f49",
@@ -1395,7 +1327,7 @@
       "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
       "updatedAt": "2026-12-29T02:58:55+00:00"
     },
-    "AUTHORED_FARMS_CROPS_R04C09_042": {
+    "AUTHORED_FARMS_CROPS_R04C09_040": {
       "source": "authored-farms-crops",
       "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
       "candidateSha256": "eae5075fbc0c4477e0c7b11592f4da64b2bb245710d902c93521c4373165d6e0",
@@ -1429,75 +1361,7 @@
       "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
       "updatedAt": "2026-12-29T02:58:55+00:00"
     },
-    "AUTHORED_FARMS_CROPS_R04C10_043": {
-      "source": "authored-farms-crops",
-      "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
-      "candidateSha256": "5658c56b6adfd52d9a253c64f90ad8404fc700f183c53b5d3756022cf88c3942",
-      "decision": "approved",
-      "collisionDecision": "none",
-      "collisionNote": "",
-      "metadataDecision": "accepted",
-      "promotionDecision": "promoted",
-      "semanticName": "GREEN_BEAN_CROP",
-      "semanticNameOrigin": "owner",
-      "prefabClass": "prop",
-      "semanticRoles": [
-        "settlement-decor"
-      ],
-      "zoneTags": [
-        "exterior",
-        "settlement"
-      ],
-      "terrainTags": [
-        "floor",
-        "soil"
-      ],
-      "placementAnchors": [
-        "freestanding"
-      ],
-      "note": "",
-      "collisionFootprint": null,
-      "selectionSha256": "5eec4618d4e8e6e42ceefcc372c518b33069b1b81a32e4faf644a21392df6c49",
-      "approvalConfigSha256": "2cd1da29e23b809d915f4605854c6eb795c1907b45208fb7a865ee88bbbc9589",
-      "approvalReference": "farms-2026-12-28",
-      "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
-      "updatedAt": "2026-12-29T02:58:55+00:00"
-    },
-    "AUTHORED_FARMS_CROPS_R04C11_044": {
-      "source": "authored-farms-crops",
-      "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
-      "candidateSha256": "b332b467b430cd226b30b31fa613f3a2f5acf4a350980bf66df66e70a562ed8f",
-      "decision": "approved",
-      "collisionDecision": "none",
-      "collisionNote": "",
-      "metadataDecision": "accepted",
-      "promotionDecision": "promoted",
-      "semanticName": "GREEN_CABBAGE_CROP",
-      "semanticNameOrigin": "owner",
-      "prefabClass": "prop",
-      "semanticRoles": [
-        "settlement-decor"
-      ],
-      "zoneTags": [
-        "exterior",
-        "settlement"
-      ],
-      "terrainTags": [
-        "floor",
-        "soil"
-      ],
-      "placementAnchors": [
-        "freestanding"
-      ],
-      "note": "",
-      "collisionFootprint": null,
-      "selectionSha256": "5746762c3a4fe742232c7bfb3010086caf26daf9b7986e7432d87876fb74f4ba",
-      "approvalConfigSha256": "96fb9343e4be857dbb14443b0d5dfa48658e92864e6022ce12346bbd1c579cd4",
-      "approvalReference": "farms-2026-12-28",
-      "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
-      "updatedAt": "2026-12-29T02:58:55+00:00"
-    },
-    "AUTHORED_FARMS_CROPS_R04C12_045": {
+    "AUTHORED_FARMS_CROPS_R04C12_041": {
       "source": "authored-farms-crops",
       "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
       "candidateSha256": "3d0e7119d70e420444e64c66c509d9abf845b46fa33d05b530f014a428bea3ba",
@@ -1531,7 +1395,7 @@
       "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
       "updatedAt": "2026-12-29T02:58:55+00:00"
     },
-    "AUTHORED_FARMS_CROPS_R04C13_046": {
+    "AUTHORED_FARMS_CROPS_R04C13_042": {
       "source": "authored-farms-crops",
       "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
       "candidateSha256": "333154b53ffddf5e2d9cbf6abd8dc0997204a3a46f25ed9258b9f1e7b5da41b5",
@@ -1565,7 +1429,7 @@
       "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
       "updatedAt": "2026-12-29T02:58:55+00:00"
     },
-    "AUTHORED_FARMS_CROPS_R04C14_047": {
+    "AUTHORED_FARMS_CROPS_R04C14_043": {
       "source": "authored-farms-crops",
       "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
       "candidateSha256": "cc82b2afadc5b8ffdb4633e1b2409c626fc9c0ac40fa8a2b52d0d2cb59750c7d",
@@ -1599,7 +1463,7 @@
       "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
       "updatedAt": "2026-12-29T02:58:55+00:00"
     },
-    "AUTHORED_FARMS_CROPS_R04C15_048": {
+    "AUTHORED_FARMS_CROPS_R04C15_044": {
       "source": "authored-farms-crops",
       "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
       "candidateSha256": "06aaeef763cc3d5dac55e186098675040f5e65db444084b961597b97c5b12ebb",
@@ -1633,7 +1497,7 @@
       "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
       "updatedAt": "2026-12-29T02:58:55+00:00"
     },
-    "AUTHORED_FARMS_CROPS_R05C00_049": {
+    "AUTHORED_FARMS_CROPS_R05C00_045": {
       "source": "authored-farms-crops",
       "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
       "candidateSha256": "b5e3bfc3fbdfeaa261ebf08d06672e46e7be01c44be4e35e0aec25fc6940514b",
@@ -1667,7 +1531,7 @@
       "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
       "updatedAt": "2026-12-29T02:58:55+00:00"
     },
-    "AUTHORED_FARMS_CROPS_R05C01_050": {
+    "AUTHORED_FARMS_CROPS_R05C01_046": {
       "source": "authored-farms-crops",
       "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
       "candidateSha256": "d9a6ecdd651c51a4c08245cf47a6e599fbf88755ec70fcee49a89eeb31f07056",
@@ -1701,7 +1565,7 @@
       "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
       "updatedAt": "2026-12-29T02:58:55+00:00"
     },
-    "AUTHORED_FARMS_CROPS_R05C02_051": {
+    "AUTHORED_FARMS_CROPS_R05C02_047": {
       "source": "authored-farms-crops",
       "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
       "candidateSha256": "94db344c366d848f6151c76ba1b88f246d60d0983d8660c3d3ad15b1045b7584",
@@ -1735,7 +1599,7 @@
       "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
       "updatedAt": "2026-12-29T02:58:55+00:00"
     },
-    "AUTHORED_FARMS_CROPS_R05C03_052": {
+    "AUTHORED_FARMS_CROPS_R05C03_048": {
       "source": "authored-farms-crops",
       "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
       "candidateSha256": "9c8a2fc574ef024919c27925439f1a270b19a7a53a7995e5a70d51651670c60f",
@@ -1769,7 +1633,7 @@
       "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
       "updatedAt": "2026-12-29T02:58:55+00:00"
     },
-    "AUTHORED_FARMS_CROPS_R05C04_053": {
+    "AUTHORED_FARMS_CROPS_R05C04_049": {
       "source": "authored-farms-crops",
       "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
       "candidateSha256": "02af3d62e9e8e4e57f6dd66013a80caf9fa1a993b4ccedb768e6bfd7b1e587ea",
@@ -1803,7 +1667,7 @@
       "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
       "updatedAt": "2026-12-29T02:58:55+00:00"
     },
-    "AUTHORED_FARMS_CROPS_R05C05_054": {
+    "AUTHORED_FARMS_CROPS_R05C05_050": {
       "source": "authored-farms-crops",
       "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
       "candidateSha256": "0bf362558f7365413a9e8a6e873840995bb20aa672721f5bf5161d372cb86604",
@@ -1837,41 +1701,7 @@
       "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
       "updatedAt": "2026-12-29T02:58:55+00:00"
     },
-    "AUTHORED_FARMS_CROPS_R05C06_055": {
-      "source": "authored-farms-crops",
-      "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
-      "candidateSha256": "0ad50011776eaedf35ade95cc332b1368b7c5d412435a491d0abed7b898b4534",
-      "decision": "approved",
-      "collisionDecision": "none",
-      "collisionNote": "",
-      "metadataDecision": "accepted",
-      "promotionDecision": "promoted",
-      "semanticName": "PUMPKIN_CROP",
-      "semanticNameOrigin": "owner",
-      "prefabClass": "prop",
-      "semanticRoles": [
-        "settlement-decor"
-      ],
-      "zoneTags": [
-        "exterior",
-        "settlement"
-      ],
-      "terrainTags": [
-        "floor",
-        "soil"
-      ],
-      "placementAnchors": [
-        "freestanding"
-      ],
-      "note": "",
-      "collisionFootprint": null,
-      "selectionSha256": "72591edd3f514f13c329e0f5959ff0d235542d82069716b938123df5fd3d2cfd",
-      "approvalConfigSha256": "644db55844bb12a196b5e9ae2861e927d3e2a887a4f704274f59f8bd66131023",
-      "approvalReference": "farms-2026-12-28",
-      "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
-      "updatedAt": "2026-12-29T02:58:55+00:00"
-    },
-    "AUTHORED_FARMS_CROPS_R05C07_056": {
+    "AUTHORED_FARMS_CROPS_R05C07_051": {
       "source": "authored-farms-crops",
       "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
       "candidateSha256": "f07b27b967c55990e71df5645acb35182e622b2a4bd5af5cadb0d226f79849c6",
@@ -1905,7 +1735,7 @@
       "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
       "updatedAt": "2026-12-29T02:58:55+00:00"
     },
-    "AUTHORED_FARMS_CROPS_R05C08_057": {
+    "AUTHORED_FARMS_CROPS_R05C08_052": {
       "source": "authored-farms-crops",
       "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
       "candidateSha256": "80dcd0ea25b9b81377f25003e7a8a56d6ed2e6821fcb24bf6b8ebba1dce395a4",
@@ -1939,7 +1769,7 @@
       "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
       "updatedAt": "2026-12-29T02:58:55+00:00"
     },
-    "AUTHORED_FARMS_CROPS_R05C09_058": {
+    "AUTHORED_FARMS_CROPS_R05C09_053": {
       "source": "authored-farms-crops",
       "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
       "candidateSha256": "b1889d9da9256e4dcb2e40f0a87df439fbbe89c31057402e0788ba4cb4065337",
@@ -1973,7 +1803,7 @@
       "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
       "updatedAt": "2026-12-29T02:58:55+00:00"
     },
-    "AUTHORED_FARMS_CROPS_R05C10_059": {
+    "AUTHORED_FARMS_CROPS_R05C10_054": {
       "source": "authored-farms-crops",
       "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
       "candidateSha256": "cb3343e0685fefa096aaa82672c687cdf3636cf2b4ea5e7fe61dec8dafa5ad8c",
@@ -2007,7 +1837,7 @@
       "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
       "updatedAt": "2026-12-29T02:58:55+00:00"
     },
-    "AUTHORED_FARMS_CROPS_R05C11_060": {
+    "AUTHORED_FARMS_CROPS_R05C11_055": {
       "source": "authored-farms-crops",
       "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
       "candidateSha256": "bc5a521306c7319a96cbd61141ef4cbf0875741682c5482eb66aa40e3a0fea10",
@@ -2041,7 +1871,7 @@
       "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
       "updatedAt": "2026-12-29T02:58:55+00:00"
     },
-    "AUTHORED_FARMS_CROPS_R05C12_061": {
+    "AUTHORED_FARMS_CROPS_R05C12_056": {
       "source": "authored-farms-crops",
       "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
       "candidateSha256": "23e971b3063312335afcfdc641d5155dc53b9e868467b2e1783a7c1893edb4e1",
@@ -2075,7 +1905,7 @@
       "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
       "updatedAt": "2026-12-29T02:58:55+00:00"
     },
-    "AUTHORED_FARMS_CROPS_R05C13_062": {
+    "AUTHORED_FARMS_CROPS_R05C13_057": {
       "source": "authored-farms-crops",
       "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
       "candidateSha256": "dac4b96ed09be35942eb0541f41afad29801d5e2714b7a6f99182c308c187b31",
@@ -2109,7 +1939,7 @@
       "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
       "updatedAt": "2026-12-29T02:58:55+00:00"
     },
-    "AUTHORED_FARMS_CROPS_R05C14_063": {
+    "AUTHORED_FARMS_CROPS_R05C14_058": {
       "source": "authored-farms-crops",
       "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
       "candidateSha256": "ccdf182a3b54a39be0bdfb5c70bd350937e23cb72eaf2c211cd7c31a39bb2f02",
@@ -2143,7 +1973,7 @@
       "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
       "updatedAt": "2026-12-29T02:58:55+00:00"
     },
-    "AUTHORED_FARMS_CROPS_R05C15_064": {
+    "AUTHORED_FARMS_CROPS_R05C15_059": {
       "source": "authored-farms-crops",
       "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
       "candidateSha256": "9f9fe280d19cab640a699963c85acaff7389d5c23d7771276ac9a87656e0ff98",
@@ -2177,7 +2007,7 @@
       "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
       "updatedAt": "2026-12-29T02:58:55+00:00"
     },
-    "AUTHORED_FARMS_CROPS_R06C00_065": {
+    "AUTHORED_FARMS_CROPS_R06C00_060": {
       "source": "authored-farms-crops",
       "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
       "candidateSha256": "3203c157b66393ba7aa36d2fa0e10c2e59fa2507f4b22e251f0a0251304d6696",
@@ -2211,7 +2041,7 @@
       "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
       "updatedAt": "2026-12-29T02:58:55+00:00"
     },
-    "AUTHORED_FARMS_CROPS_R06C01_066": {
+    "AUTHORED_FARMS_CROPS_R06C01_061": {
       "source": "authored-farms-crops",
       "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
       "candidateSha256": "06899f56de38377eadf17cfd11d2cf8323e74c4f90bb2ea48399ae2b9fd55c4b",
@@ -2245,7 +2075,7 @@
       "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
       "updatedAt": "2026-12-29T02:58:55+00:00"
     },
-    "AUTHORED_FARMS_CROPS_R06C02_067": {
+    "AUTHORED_FARMS_CROPS_R06C02_062": {
       "source": "authored-farms-crops",
       "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
       "candidateSha256": "3e57314335ee9adad86221ec91006020fd61f8360e491aa92c289e8e97e8b4dd",
@@ -2279,7 +2109,7 @@
       "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
       "updatedAt": "2026-12-29T02:58:55+00:00"
     },
-    "AUTHORED_FARMS_CROPS_R06C03_068": {
+    "AUTHORED_FARMS_CROPS_R06C03_063": {
       "source": "authored-farms-crops",
       "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
       "candidateSha256": "71b3c12cd158f5e09f45e30025594475cb9f9d7a38bdbb77026e0b1c9515559d",
@@ -2313,7 +2143,7 @@
       "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
       "updatedAt": "2026-12-29T02:58:55+00:00"
     },
-    "AUTHORED_FARMS_CROPS_R06C04_069": {
+    "AUTHORED_FARMS_CROPS_R06C04_064": {
       "source": "authored-farms-crops",
       "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
       "candidateSha256": "ad28d14da021d699be4ef9d3863aabedb624ba98826c1d01f31b3ed9794dfe00",
@@ -2347,7 +2177,7 @@
       "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
       "updatedAt": "2026-12-29T02:58:55+00:00"
     },
-    "AUTHORED_FARMS_CROPS_R06C05_070": {
+    "AUTHORED_FARMS_CROPS_R06C05_065": {
       "source": "authored-farms-crops",
       "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
       "candidateSha256": "2dde5a96fd1062f664aaa98ca31b94389c70c9d65c4d5631d197b95a888d470b",
@@ -2381,7 +2211,7 @@
       "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
       "updatedAt": "2026-12-29T02:58:55+00:00"
     },
-    "AUTHORED_FARMS_CROPS_R06C06_071": {
+    "AUTHORED_FARMS_CROPS_R06C06_066": {
       "source": "authored-farms-crops",
       "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
       "candidateSha256": "fd69dca5d0b04991d8bc8c6bfd39fdaba330180023d0e0dacf28160c350274e2",
@@ -2415,7 +2245,7 @@
       "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
       "updatedAt": "2026-12-29T02:58:55+00:00"
     },
-    "AUTHORED_FARMS_CROPS_R06C07_072": {
+    "AUTHORED_FARMS_CROPS_R06C07_067": {
       "source": "authored-farms-crops",
       "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
       "candidateSha256": "6f41464b993580fd523bd649326c60340c671b8cda2774b2acbbc3a8c5960342",
@@ -2449,7 +2279,7 @@
       "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
       "updatedAt": "2026-12-29T02:58:55+00:00"
     },
-    "AUTHORED_FARMS_CROPS_R06C08_073": {
+    "AUTHORED_FARMS_CROPS_R06C08_068": {
       "source": "authored-farms-crops",
       "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
       "candidateSha256": "9634d354f98a3cfa58b0d832aafbd3e80a6ad259f42c9bf2193196264b04d6cd",
@@ -2483,7 +2313,7 @@
       "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
       "updatedAt": "2026-12-29T02:58:55+00:00"
     },
-    "AUTHORED_FARMS_CROPS_R06C09_074": {
+    "AUTHORED_FARMS_CROPS_R06C09_069": {
       "source": "authored-farms-crops",
       "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
       "candidateSha256": "b4192b1cfd5e07175d72ced71d1a66add2be6451c89b4794990fc9f4cc081397",
@@ -2517,7 +2347,7 @@
       "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
       "updatedAt": "2026-12-29T02:58:55+00:00"
     },
-    "AUTHORED_FARMS_CROPS_R06C10_075": {
+    "AUTHORED_FARMS_CROPS_R06C10_070": {
       "source": "authored-farms-crops",
       "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
       "candidateSha256": "2a4dd8de3e0bdb16c68c90a9161af91e9241f0f3087460977b35ee292a243cc5",
@@ -2551,7 +2381,7 @@
       "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
       "updatedAt": "2026-12-29T02:58:55+00:00"
     },
-    "AUTHORED_FARMS_CROPS_R06C11_076": {
+    "AUTHORED_FARMS_CROPS_R06C11_071": {
       "source": "authored-farms-crops",
       "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
       "candidateSha256": "7222f60345769a529296c29ea731c453a62de5d1f222d6b04ecff358b93c5a8e",
@@ -2585,7 +2415,7 @@
       "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
       "updatedAt": "2026-12-29T02:58:55+00:00"
     },
-    "AUTHORED_FARMS_CROPS_R06C12_077": {
+    "AUTHORED_FARMS_CROPS_R06C12_072": {
       "source": "authored-farms-crops",
       "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
       "candidateSha256": "76106bb39e4faaebb700f6d46c09435b6bba4ac9e44f81bf44be64ede2d02b28",
@@ -3607,311 +3437,7 @@
       "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
       "updatedAt": "2026-12-29T02:58:55+00:00"
     },
-    "AUTHORED_FARMS_FARM_ANIMALS_R07C04_027": {
-      "source": "authored-farms-farm-animals",
-      "sourceSha256": "8677568a3977c85b6fbef9a91912ddee6d4f38ed728e2341f29a4f3beb383876",
-      "candidateSha256": "9d4705b161c8005cd95bc9d3955db40c4b88f7b6c011daafc29aeadaa80c408d",
-      "decision": "approved",
-      "collisionDecision": "correct",
-      "collisionNote": "",
-      "metadataDecision": "accepted",
-      "promotionDecision": "promoted",
-      "semanticName": "CHICKEN_BACK",
-      "semanticNameOrigin": "owner",
-      "prefabClass": "prop",
-      "semanticRoles": [
-        "settlement-decor"
-      ],
-      "zoneTags": [
-        "exterior",
-        "settlement"
-      ],
-      "terrainTags": [
-        "floor",
-        "soil"
-      ],
-      "placementAnchors": [
-        "freestanding"
-      ],
-      "note": "",
-      "collisionFootprint": {
-        "x": 0,
-        "width": 1,
-        "rows": 1
-      },
-      "selectionSha256": "647cf1fc80ab23bc675d6aa1c07241a09b1c31325313b6fedcfedb22f24192ed",
-      "approvalConfigSha256": "c0c1be18c2d4623ed22d9a2c9027b3a56ee727b86e15201d1b8c9197b2b0fe15",
-      "approvalReference": "farms-2026-12-28",
-      "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
-      "updatedAt": "2026-12-29T02:58:55+00:00"
-    },
-    "AUTHORED_FARMS_FARM_ANIMALS_R07C05_028": {
-      "source": "authored-farms-farm-animals",
-      "sourceSha256": "8677568a3977c85b6fbef9a91912ddee6d4f38ed728e2341f29a4f3beb383876",
-      "candidateSha256": "070739548f5dc676cd7373e9465c42e950154024750059ed0ff5b587acb2cb4f",
-      "decision": "approved",
-      "collisionDecision": "correct",
-      "collisionNote": "",
-      "metadataDecision": "accepted",
-      "promotionDecision": "promoted",
-      "semanticName": "CHICKEN_FRONT",
-      "semanticNameOrigin": "owner",
-      "prefabClass": "prop",
-      "semanticRoles": [
-        "settlement-decor"
-      ],
-      "zoneTags": [
-        "exterior",
-        "settlement"
-      ],
-      "terrainTags": [
-        "floor",
-        "soil"
-      ],
-      "placementAnchors": [
-        "freestanding"
-      ],
-      "note": "",
-      "collisionFootprint": {
-        "x": 0,
-        "width": 1,
-        "rows": 1
-      },
-      "selectionSha256": "762d5ccc4c0cec225eac7e3153023557d1014ca6ef2e0e6869e9f74718026022",
-      "approvalConfigSha256": "34120d91d9fef1679069ada97e7c209e924eaabde9a8829d44cdfdfd471d9d76",
-      "approvalReference": "farms-2026-12-28",
-      "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
-      "updatedAt": "2026-12-29T02:58:55+00:00"
-    },
-    "AUTHORED_FARMS_FARM_ANIMALS_R07C06_029": {
-      "source": "authored-farms-farm-animals",
-      "sourceSha256": "8677568a3977c85b6fbef9a91912ddee6d4f38ed728e2341f29a4f3beb383876",
-      "candidateSha256": "5cca8bb0dff5516baa628e4f849f2e1052a928724035ec9bd314c2bbff96ae5b",
-      "decision": "approved",
-      "collisionDecision": "correct",
-      "collisionNote": "",
-      "metadataDecision": "accepted",
-      "promotionDecision": "promoted",
-      "semanticName": "CHICKEN_LEFT",
-      "semanticNameOrigin": "owner",
-      "prefabClass": "prop",
-      "semanticRoles": [
-        "settlement-decor"
-      ],
-      "zoneTags": [
-        "exterior",
-        "settlement"
-      ],
-      "terrainTags": [
-        "floor",
-        "soil"
-      ],
-      "placementAnchors": [
-        "freestanding"
-      ],
-      "note": "",
-      "collisionFootprint": {
-        "x": 0,
-        "width": 1,
-        "rows": 1
-      },
-      "selectionSha256": "68573fb07a4d8f89a18068a2bb982b0e8aad76cf4860f5afa970191b25c61c77",
-      "approvalConfigSha256": "724abeb5fb0188bf27a46ac63261e1ccfbe25adc4e5c5de255877eee5b03d203",
-      "approvalReference": "farms-2026-12-28",
-      "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
-      "updatedAt": "2026-12-29T02:58:55+00:00"
-    },
-    "AUTHORED_FARMS_FARM_ANIMALS_R07C07_030": {
-      "source": "authored-farms-farm-animals",
-      "sourceSha256": "8677568a3977c85b6fbef9a91912ddee6d4f38ed728e2341f29a4f3beb383876",
-      "candidateSha256": "833626972a59aeaf15fb45aabc487facaab7c4cb6a796f2443168b39339df3b7",
-      "decision": "approved",
-      "collisionDecision": "correct",
-      "collisionNote": "",
-      "metadataDecision": "accepted",
-      "promotionDecision": "promoted",
-      "semanticName": "CHICKEN_PECKING_LEFT_A",
-      "semanticNameOrigin": "owner",
-      "prefabClass": "prop",
-      "semanticRoles": [
-        "settlement-decor"
-      ],
-      "zoneTags": [
-        "exterior",
-        "settlement"
-      ],
-      "terrainTags": [
-        "floor",
-        "soil"
-      ],
-      "placementAnchors": [
-        "freestanding"
-      ],
-      "note": "",
-      "collisionFootprint": {
-        "x": 0,
-        "width": 1,
-        "rows": 1
-      },
-      "selectionSha256": "ad511d3c70387cc508a8fa9774b82ed4b432b4860559a267848c28c949d1ccdb",
-      "approvalConfigSha256": "6e464e08abcf827c2379d96cd52a408e0343a02a3b04f189c7dc6a2e9e1b597d",
-      "approvalReference": "farms-2026-12-28",
-      "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
-      "updatedAt": "2026-12-29T02:58:55+00:00"
-    },
-    "AUTHORED_FARMS_FARM_ANIMALS_R07C08_031": {
-      "source": "authored-farms-farm-animals",
-      "sourceSha256": "8677568a3977c85b6fbef9a91912ddee6d4f38ed728e2341f29a4f3beb383876",
-      "candidateSha256": "7f679454a7cf13fb825213be5e9282f7ba2309dd50ec7c41e5a014b7ddb37c10",
-      "decision": "approved",
-      "collisionDecision": "correct",
-      "collisionNote": "",
-      "metadataDecision": "accepted",
-      "promotionDecision": "promoted",
-      "semanticName": "CHICKEN_PECKING_LEFT_B",
-      "semanticNameOrigin": "owner",
-      "prefabClass": "prop",
-      "semanticRoles": [
-        "settlement-decor"
-      ],
-      "zoneTags": [
-        "exterior",
-        "settlement"
-      ],
-      "terrainTags": [
-        "floor",
-        "soil"
-      ],
-      "placementAnchors": [
-        "freestanding"
-      ],
-      "note": "",
-      "collisionFootprint": {
-        "x": 0,
-        "width": 1,
-        "rows": 1
-      },
-      "selectionSha256": "da007f7008f7c9a587368c634807ea619b55d8c9ea7166bb0c40430b05ff647b",
-      "approvalConfigSha256": "b47f015a4d9d08e7ebb5236190dffef9b2dd2a1b6a1474ec130b4046efd038c7",
-      "approvalReference": "farms-2026-12-28",
-      "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
-      "updatedAt": "2026-12-29T02:58:55+00:00"
-    },
-    "AUTHORED_FARMS_FARM_ANIMALS_R07C09_032": {
-      "source": "authored-farms-farm-animals",
-      "sourceSha256": "8677568a3977c85b6fbef9a91912ddee6d4f38ed728e2341f29a4f3beb383876",
-      "candidateSha256": "d41f4b6c175a49f710a2177dea65f763608570e43f6ee329cd5331a9a0f24d31",
-      "decision": "approved",
-      "collisionDecision": "correct",
-      "collisionNote": "",
-      "metadataDecision": "accepted",
-      "promotionDecision": "promoted",
-      "semanticName": "CHICKEN_PECKING_RIGHT_A",
-      "semanticNameOrigin": "owner",
-      "prefabClass": "prop",
-      "semanticRoles": [
-        "settlement-decor"
-      ],
-      "zoneTags": [
-        "exterior",
-        "settlement"
-      ],
-      "terrainTags": [
-        "floor",
-        "soil"
-      ],
-      "placementAnchors": [
-        "freestanding"
-      ],
-      "note": "",
-      "collisionFootprint": {
-        "x": 0,
-        "width": 1,
-        "rows": 1
-      },
-      "selectionSha256": "f856dff392eaf35bc21a5f6c9e8a36cf31136ab24ad48319d47b68fac7aea7f1",
-      "approvalConfigSha256": "1835a52772834a34337c6a10944b6e2f7cb3e1f8dccb0af96efed5357333a2f7",
-      "approvalReference": "farms-2026-12-28",
-      "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
-      "updatedAt": "2026-12-29T02:58:55+00:00"
-    },
-    "AUTHORED_FARMS_FARM_ANIMALS_R07C10_033": {
-      "source": "authored-farms-farm-animals",
-      "sourceSha256": "8677568a3977c85b6fbef9a91912ddee6d4f38ed728e2341f29a4f3beb383876",
-      "candidateSha256": "e11206ab6bcc8a52955644ef916a30d6306aa204e6207af68d0cafad299da5bd",
-      "decision": "approved",
-      "collisionDecision": "correct",
-      "collisionNote": "",
-      "metadataDecision": "accepted",
-      "promotionDecision": "promoted",
-      "semanticName": "CHICKEN_PECKING_RIGHT_B",
-      "semanticNameOrigin": "owner",
-      "prefabClass": "prop",
-      "semanticRoles": [
-        "settlement-decor"
-      ],
-      "zoneTags": [
-        "exterior",
-        "settlement"
-      ],
-      "terrainTags": [
-        "floor",
-        "soil"
-      ],
-      "placementAnchors": [
-        "freestanding"
-      ],
-      "note": "",
-      "collisionFootprint": {
-        "x": 0,
-        "width": 1,
-        "rows": 1
-      },
-      "selectionSha256": "c8b5ad6cdd6fb5adb120b8e6d18a636b15d6b3b101051d1929d4c71110168713",
-      "approvalConfigSha256": "28d89557dda1a0ce093f871dc6cb9abe3b137a6b75c99acf9516643ebeaf2433",
-      "approvalReference": "farms-2026-12-28",
-      "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
-      "updatedAt": "2026-12-29T02:58:55+00:00"
-    },
-    "AUTHORED_FARMS_FARM_ANIMALS_R07C11_034": {
-      "source": "authored-farms-farm-animals",
-      "sourceSha256": "8677568a3977c85b6fbef9a91912ddee6d4f38ed728e2341f29a4f3beb383876",
-      "candidateSha256": "64d6dd1d47524e6d8b4393201fd49ecb8838718bba602a40f06b7e2758777e59",
-      "decision": "approved",
-      "collisionDecision": "correct",
-      "collisionNote": "",
-      "metadataDecision": "accepted",
-      "promotionDecision": "promoted",
-      "semanticName": "CHICKEN_RIGHT",
-      "semanticNameOrigin": "owner",
-      "prefabClass": "prop",
-      "semanticRoles": [
-        "settlement-decor"
-      ],
-      "zoneTags": [
-        "exterior",
-        "settlement"
-      ],
-      "terrainTags": [
-        "floor",
-        "soil"
-      ],
-      "placementAnchors": [
-        "freestanding"
-      ],
-      "note": "",
-      "collisionFootprint": {
-        "x": 0,
-        "width": 1,
-        "rows": 1
-      },
-      "selectionSha256": "a0bd9fbb66fd130257bba76b70cd695d9ebc038ee62e5f3fb2abed2263e2445c",
-      "approvalConfigSha256": "9c8466fb23ab652f285d97ee3634dd4446e50f405ae717b8673f78c5a8b7528f",
-      "approvalReference": "farms-2026-12-28",
-      "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
-      "updatedAt": "2026-12-29T02:58:55+00:00"
-    },
-    "AUTHORED_FARMS_FARM_ANIMALS_R07C12_035": {
+    "AUTHORED_FARMS_FARM_ANIMALS_R07C12_027": {
       "source": "authored-farms-farm-animals",
       "sourceSha256": "8677568a3977c85b6fbef9a91912ddee6d4f38ed728e2341f29a4f3beb383876",
       "candidateSha256": "b723285ebc5c265f4bb28f4e3c9e56fc2d3d480693aa6c2559ac5ff2533ab3ae",
@@ -3949,7 +3475,7 @@
       "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
       "updatedAt": "2026-12-29T02:58:55+00:00"
     },
-    "AUTHORED_FARMS_FARM_ANIMALS_R07C14_036": {
+    "AUTHORED_FARMS_FARM_ANIMALS_R07C14_028": {
       "source": "authored-farms-farm-animals",
       "sourceSha256": "8677568a3977c85b6fbef9a91912ddee6d4f38ed728e2341f29a4f3beb383876",
       "candidateSha256": "f796736cda740a1c3a4760db686a9048649539740e82f83745daad8296455864",
@@ -3987,7 +3513,7 @@
       "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
       "updatedAt": "2026-12-29T02:58:55+00:00"
     },
-    "AUTHORED_FARMS_FARM_ANIMALS_R09C00_037": {
+    "AUTHORED_FARMS_FARM_ANIMALS_R09C00_029": {
       "source": "authored-farms-farm-animals",
       "sourceSha256": "8677568a3977c85b6fbef9a91912ddee6d4f38ed728e2341f29a4f3beb383876",
       "candidateSha256": "1cd951430c33df2c30f40fad2f1689493f52052eea24f8e91bcb17c404afa11d",
@@ -4025,7 +3551,7 @@
       "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
       "updatedAt": "2026-12-29T02:58:55+00:00"
     },
-    "AUTHORED_FARMS_FARM_ANIMALS_R09C02_038": {
+    "AUTHORED_FARMS_FARM_ANIMALS_R09C02_030": {
       "source": "authored-farms-farm-animals",
       "sourceSha256": "8677568a3977c85b6fbef9a91912ddee6d4f38ed728e2341f29a4f3beb383876",
       "candidateSha256": "27c50f5f61c74dbca9bd5fae13e129f7b87887367065bc961377aa2599e10920",
@@ -4063,7 +3589,7 @@
       "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
       "updatedAt": "2026-12-29T02:58:55+00:00"
     },
-    "AUTHORED_FARMS_FARM_ANIMALS_R09C04_039": {
+    "AUTHORED_FARMS_FARM_ANIMALS_R09C04_031": {
       "source": "authored-farms-farm-animals",
       "sourceSha256": "8677568a3977c85b6fbef9a91912ddee6d4f38ed728e2341f29a4f3beb383876",
       "candidateSha256": "67e40a45bc85a6f433a8edc59c15de969f391482fa22708ced010fffee6ed1ee",
@@ -4101,7 +3627,7 @@
       "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
       "updatedAt": "2026-12-29T02:58:55+00:00"
     },
-    "AUTHORED_FARMS_FARM_ANIMALS_R09C06_040": {
+    "AUTHORED_FARMS_FARM_ANIMALS_R09C06_032": {
       "source": "authored-farms-farm-animals",
       "sourceSha256": "8677568a3977c85b6fbef9a91912ddee6d4f38ed728e2341f29a4f3beb383876",
       "candidateSha256": "7869172a25a51225d7d5821a021e02992e4f4c1d46c73152e9ce027328ca3634",
@@ -5763,45 +5289,7 @@
       "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
       "updatedAt": "2026-12-29T02:58:55+00:00"
     },
-    "AUTHORED_FARMS_FARM_R48C15_044": {
-      "source": "authored-farms-farm",
-      "sourceSha256": "5f013d59e2183c0d39cbe2a29ea6b922b12e57c15e940a2972a021b36a2307a0",
-      "candidateSha256": "da53bbf53d8bc19357e856893b924b988155a342c77407c8319b4b0ff09201d3",
-      "decision": "approved",
-      "collisionDecision": "correct",
-      "collisionNote": "",
-      "metadataDecision": "accepted",
-      "promotionDecision": "promoted",
-      "semanticName": "SKEP_BEEHIVE",
-      "semanticNameOrigin": "owner",
-      "prefabClass": "prop",
-      "semanticRoles": [
-        "settlement-decor"
-      ],
-      "zoneTags": [
-        "exterior",
-        "settlement"
-      ],
-      "terrainTags": [
-        "floor",
-        "soil"
-      ],
-      "placementAnchors": [
-        "freestanding"
-      ],
-      "note": "",
-      "collisionFootprint": {
-        "x": 0,
-        "width": 1,
-        "rows": 1
-      },
-      "selectionSha256": "6cbab2bc2f2044515b1f8376dab2ef269a2c237172e76a56fc6aa10e2bdb3e37",
-      "approvalConfigSha256": "6da6bf876603ed09701180e02aa3d13e26652b62dff7cd961de9893b2281c3fc",
-      "approvalReference": "farms-2026-12-28",
-      "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
-      "updatedAt": "2026-12-29T02:58:55+00:00"
-    },
-    "AUTHORED_FARMS_FARM_R51C00_045": {
+    "AUTHORED_FARMS_FARM_R51C00_044": {
       "source": "authored-farms-farm",
       "sourceSha256": "5f013d59e2183c0d39cbe2a29ea6b922b12e57c15e940a2972a021b36a2307a0",
       "candidateSha256": "8deee3e5d3cfcf622a9115922e0c4d54e18feec48628ab9be1723e25490aa63d",
@@ -5839,7 +5327,7 @@
       "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
       "updatedAt": "2026-12-29T02:58:55+00:00"
     },
-    "AUTHORED_FARMS_FARM_R51C01_046": {
+    "AUTHORED_FARMS_FARM_R51C01_045": {
       "source": "authored-farms-farm",
       "sourceSha256": "5f013d59e2183c0d39cbe2a29ea6b922b12e57c15e940a2972a021b36a2307a0",
       "candidateSha256": "6bd06dbf0c2b7092b52e781ffe002253f382d55beb614caccbd8379ad978b970",
@@ -5877,7 +5365,7 @@
       "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
       "updatedAt": "2026-12-29T02:58:55+00:00"
     },
-    "AUTHORED_FARMS_FARM_R51C03_047": {
+    "AUTHORED_FARMS_FARM_R51C03_046": {
       "source": "authored-farms-farm",
       "sourceSha256": "5f013d59e2183c0d39cbe2a29ea6b922b12e57c15e940a2972a021b36a2307a0",
       "candidateSha256": "56b5e6cfedd0cf229e6e699ec1245f432bbf6d9ffdee09d34602eb55ca8708b1",
@@ -5915,7 +5403,7 @@
       "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
       "updatedAt": "2026-12-29T02:58:55+00:00"
     },
-    "AUTHORED_FARMS_FARM_R51C05_048": {
+    "AUTHORED_FARMS_FARM_R51C05_047": {
       "source": "authored-farms-farm",
       "sourceSha256": "5f013d59e2183c0d39cbe2a29ea6b922b12e57c15e940a2972a021b36a2307a0",
       "candidateSha256": "cbc9b711022bd76bf6677c6ccdea7de068d2e968c6f57e18a34f16bf65461ccd",
@@ -5953,7 +5441,7 @@
       "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
       "updatedAt": "2026-12-29T02:58:55+00:00"
     },
-    "AUTHORED_FARMS_FARM_R51C06_049": {
+    "AUTHORED_FARMS_FARM_R51C06_048": {
       "source": "authored-farms-farm",
       "sourceSha256": "5f013d59e2183c0d39cbe2a29ea6b922b12e57c15e940a2972a021b36a2307a0",
       "candidateSha256": "2d782dd6f9bc3aed7b4482524db3cc18ce29d29b18aab556715772b2c4f9c041",
@@ -5991,7 +5479,7 @@
       "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
       "updatedAt": "2026-12-29T02:58:55+00:00"
     },
-    "AUTHORED_FARMS_FARM_R51C07_050": {
+    "AUTHORED_FARMS_FARM_R51C07_049": {
       "source": "authored-farms-farm",
       "sourceSha256": "5f013d59e2183c0d39cbe2a29ea6b922b12e57c15e940a2972a021b36a2307a0",
       "candidateSha256": "5e58adba8d9e79036fff4117df00dfdfdc60560ebcd0ced7456e7c1e3fc71f0a",
@@ -6029,7 +5517,7 @@
       "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
       "updatedAt": "2026-12-29T02:58:55+00:00"
     },
-    "AUTHORED_FARMS_FARM_R51C08_051": {
+    "AUTHORED_FARMS_FARM_R51C08_050": {
       "source": "authored-farms-farm",
       "sourceSha256": "5f013d59e2183c0d39cbe2a29ea6b922b12e57c15e940a2972a021b36a2307a0",
       "candidateSha256": "3a1307cd10c582f0af754d8bddb6d31a5bdfa0972f049d34ed8f58805f64f96f",
@@ -6067,7 +5555,7 @@
       "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
       "updatedAt": "2026-12-29T02:58:55+00:00"
     },
-    "AUTHORED_FARMS_FARM_R51C09_052": {
+    "AUTHORED_FARMS_FARM_R51C09_051": {
       "source": "authored-farms-farm",
       "sourceSha256": "5f013d59e2183c0d39cbe2a29ea6b922b12e57c15e940a2972a021b36a2307a0",
       "candidateSha256": "edcb58d7757b18e1db7736b0c3826ccfa191d86a7abadf262b7bddcf6f4f4f0a",
@@ -6105,7 +5593,7 @@
       "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
       "updatedAt": "2026-12-29T02:58:55+00:00"
     },
-    "AUTHORED_FARMS_FARM_R51C12_053": {
+    "AUTHORED_FARMS_FARM_R51C12_052": {
       "source": "authored-farms-farm",
       "sourceSha256": "5f013d59e2183c0d39cbe2a29ea6b922b12e57c15e940a2972a021b36a2307a0",
       "candidateSha256": "688f09d6d0bbcccbfbfa14d2fa620b3f2e36bfdfd39fe041d468f03898bc9073",
@@ -6143,7 +5631,7 @@
       "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
       "updatedAt": "2026-12-29T02:58:55+00:00"
     },
-    "AUTHORED_FARMS_FARM_R51C13_054": {
+    "AUTHORED_FARMS_FARM_R51C13_053": {
       "source": "authored-farms-farm",
       "sourceSha256": "5f013d59e2183c0d39cbe2a29ea6b922b12e57c15e940a2972a021b36a2307a0",
       "candidateSha256": "61061e3c464906ac744071ecd7b75b1829399833831da4809c9a9b0dee69feb7",
@@ -6181,7 +5669,7 @@
       "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
       "updatedAt": "2026-12-29T02:58:55+00:00"
     },
-    "AUTHORED_FARMS_FARM_R51C14_055": {
+    "AUTHORED_FARMS_FARM_R51C14_054": {
       "source": "authored-farms-farm",
       "sourceSha256": "5f013d59e2183c0d39cbe2a29ea6b922b12e57c15e940a2972a021b36a2307a0",
       "candidateSha256": "d5dd2517943757822d47050cca6bf4c6f38fc356cbf94620f8abc9c3414dc47a",
@@ -6219,7 +5707,7 @@
       "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
       "updatedAt": "2026-12-29T02:58:55+00:00"
     },
-    "AUTHORED_FARMS_FARM_R51C15_056": {
+    "AUTHORED_FARMS_FARM_R51C15_055": {
       "source": "authored-farms-farm",
       "sourceSha256": "5f013d59e2183c0d39cbe2a29ea6b922b12e57c15e940a2972a021b36a2307a0",
       "candidateSha256": "db2f9ea07d0edce8e8cdc74c1b25898ce13f1391241dd594cfecbf2e2a72e882",
@@ -6257,7 +5745,7 @@
       "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
       "updatedAt": "2026-12-29T02:58:55+00:00"
     },
-    "AUTHORED_FARMS_FARM_R53C00_057": {
+    "AUTHORED_FARMS_FARM_R53C00_056": {
       "source": "authored-farms-farm",
       "sourceSha256": "5f013d59e2183c0d39cbe2a29ea6b922b12e57c15e940a2972a021b36a2307a0",
       "candidateSha256": "b59185b67403dc426d8e64a9f0501492a92193ade43ebbd8ed54eed94c55b04c",
@@ -6295,7 +5783,7 @@
       "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
       "updatedAt": "2026-12-29T02:58:55+00:00"
     },
-    "AUTHORED_FARMS_FARM_R53C01_058": {
+    "AUTHORED_FARMS_FARM_R53C01_057": {
       "source": "authored-farms-farm",
       "sourceSha256": "5f013d59e2183c0d39cbe2a29ea6b922b12e57c15e940a2972a021b36a2307a0",
       "candidateSha256": "7699aa613e3e41548a253b5974a1f1054e28867c28e6e934ecfbd44a19cc424e",
@@ -6333,7 +5821,7 @@
       "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
       "updatedAt": "2026-12-29T02:58:55+00:00"
     },
-    "AUTHORED_FARMS_FARM_R53C02_059": {
+    "AUTHORED_FARMS_FARM_R53C02_058": {
       "source": "authored-farms-farm",
       "sourceSha256": "5f013d59e2183c0d39cbe2a29ea6b922b12e57c15e940a2972a021b36a2307a0",
       "candidateSha256": "528730f9b16fabe43d57223204513b5fe19178627c843715e6ae359f248a1462",
@@ -6371,7 +5859,7 @@
       "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
       "updatedAt": "2026-12-29T02:58:55+00:00"
     },
-    "AUTHORED_FARMS_FARM_R53C03_060": {
+    "AUTHORED_FARMS_FARM_R53C03_059": {
       "source": "authored-farms-farm",
       "sourceSha256": "5f013d59e2183c0d39cbe2a29ea6b922b12e57c15e940a2972a021b36a2307a0",
       "candidateSha256": "eb3fcdb612b1f8e0383a515df440f33e3f15fafa342e1a7e41253f9874ffb252",
@@ -6409,7 +5897,7 @@
       "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
       "updatedAt": "2026-12-29T02:58:55+00:00"
     },
-    "AUTHORED_FARMS_FARM_R53C04_061": {
+    "AUTHORED_FARMS_FARM_R53C04_060": {
       "source": "authored-farms-farm",
       "sourceSha256": "5f013d59e2183c0d39cbe2a29ea6b922b12e57c15e940a2972a021b36a2307a0",
       "candidateSha256": "5a7af274768fe8911387d0fef1be5133b85a3c23d767ab3a5480a5d365295daa",
@@ -6447,7 +5935,7 @@
       "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
       "updatedAt": "2026-12-29T02:58:55+00:00"
     },
-    "AUTHORED_FARMS_FARM_R53C05_062": {
+    "AUTHORED_FARMS_FARM_R53C05_061": {
       "source": "authored-farms-farm",
       "sourceSha256": "5f013d59e2183c0d39cbe2a29ea6b922b12e57c15e940a2972a021b36a2307a0",
       "candidateSha256": "8b4993b097c0f3cf40531010bf7041726933fa9195b0b93896912c26be3c4765",
@@ -6480,7 +5968,7 @@
       "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
       "updatedAt": "2026-12-29T02:58:55+00:00"
     },
-    "AUTHORED_FARMS_FARM_R53C08_063": {
+    "AUTHORED_FARMS_FARM_R53C08_062": {
       "source": "authored-farms-farm",
       "sourceSha256": "5f013d59e2183c0d39cbe2a29ea6b922b12e57c15e940a2972a021b36a2307a0",
       "candidateSha256": "838c3d5fc8ada658c5d4602cb5e8de3be7bf7d6b3e2e34e083df6d6652ed06ec",
@@ -6518,7 +6006,7 @@
       "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
       "updatedAt": "2026-12-29T02:58:55+00:00"
     },
-    "AUTHORED_FARMS_FARM_R53C11_064": {
+    "AUTHORED_FARMS_FARM_R53C11_063": {
       "source": "authored-farms-farm",
       "sourceSha256": "5f013d59e2183c0d39cbe2a29ea6b922b12e57c15e940a2972a021b36a2307a0",
       "candidateSha256": "a37b349aa9766aa5aba693ff75432d619cc5aee7359388820ce135af7961e3f0",
@@ -6556,7 +6044,7 @@
       "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
       "updatedAt": "2026-12-29T02:58:55+00:00"
     },
-    "AUTHORED_FARMS_FARM_R53C12_065": {
+    "AUTHORED_FARMS_FARM_R53C12_064": {
       "source": "authored-farms-farm",
       "sourceSha256": "5f013d59e2183c0d39cbe2a29ea6b922b12e57c15e940a2972a021b36a2307a0",
       "candidateSha256": "84e3f79162d858a280c3f43314be778e1c914b7e8bd6c008222ea6fd3dc3b71b",
@@ -7482,45 +6970,7 @@
       "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
       "updatedAt": "2026-12-29T02:58:55+00:00"
     },
-    "AUTHORED_FARMS_ORCHARD_R04C03_007": {
-      "source": "authored-farms-orchard",
-      "sourceSha256": "e3ce962d7d9022d7a46ea5760bb7782e71d5ee056276029ef9008f1de2940628",
-      "candidateSha256": "c8340e39c75936ae309b3a2624d8c4685f6b1aa8703853a9597333d0e2559c37",
-      "decision": "approved",
-      "collisionDecision": "correct",
-      "collisionNote": "",
-      "metadataDecision": "accepted",
-      "promotionDecision": "promoted",
-      "semanticName": "GREEN_APPLE_TREE",
-      "semanticNameOrigin": "owner",
-      "prefabClass": "prop",
-      "semanticRoles": [
-        "settlement-decor"
-      ],
-      "zoneTags": [
-        "exterior",
-        "settlement"
-      ],
-      "terrainTags": [
-        "floor",
-        "soil"
-      ],
-      "placementAnchors": [
-        "freestanding"
-      ],
-      "note": "",
-      "collisionFootprint": {
-        "x": 1,
-        "width": 1,
-        "rows": 1
-      },
-      "selectionSha256": "2fa8671332d992e78d13cc89814ceb0ca4d47c3dc92d0203e697d13b47d52014",
-      "approvalConfigSha256": "f2fca640bc9cdc9be091325f114c40ee7882e0f491977032b3789c339a8aab51",
-      "approvalReference": "farms-2026-12-28",
-      "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
-      "updatedAt": "2026-12-29T02:58:55+00:00"
-    },
-    "AUTHORED_FARMS_ORCHARD_R04C06_008": {
+    "AUTHORED_FARMS_ORCHARD_R04C06_007": {
       "source": "authored-farms-orchard",
       "sourceSha256": "e3ce962d7d9022d7a46ea5760bb7782e71d5ee056276029ef9008f1de2940628",
       "candidateSha256": "775f2220f03b89f9b8902f8cc40616f4c6cc33afd1364649f6e3c00072ea3046",
@@ -7558,7 +7008,7 @@
       "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
       "updatedAt": "2026-12-29T02:58:55+00:00"
     },
-    "AUTHORED_FARMS_ORCHARD_R04C09_009": {
+    "AUTHORED_FARMS_ORCHARD_R04C09_008": {
       "source": "authored-farms-orchard",
       "sourceSha256": "e3ce962d7d9022d7a46ea5760bb7782e71d5ee056276029ef9008f1de2940628",
       "candidateSha256": "83530195d72f6a6581d7fc5313a570dee06aa4513be0ecd00efb61c782c2dbe1",
@@ -7596,7 +7046,7 @@
       "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
       "updatedAt": "2026-12-29T02:58:55+00:00"
     },
-    "AUTHORED_FARMS_ORCHARD_R04C12_010": {
+    "AUTHORED_FARMS_ORCHARD_R04C12_009": {
       "source": "authored-farms-orchard",
       "sourceSha256": "e3ce962d7d9022d7a46ea5760bb7782e71d5ee056276029ef9008f1de2940628",
       "candidateSha256": "e2ee9ec0978abaa1004670602c671fde36cc4fddedabd1143a741919a5d7ae84",
@@ -7634,7 +7084,7 @@
       "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
       "updatedAt": "2026-12-29T02:58:55+00:00"
     },
-    "AUTHORED_FARMS_ORCHARD_R08C00_011": {
+    "AUTHORED_FARMS_ORCHARD_R08C00_010": {
       "source": "authored-farms-orchard",
       "sourceSha256": "e3ce962d7d9022d7a46ea5760bb7782e71d5ee056276029ef9008f1de2940628",
       "candidateSha256": "08ec407892bd4ebe89cbc58195537aa48b8ab6fc9e86ee0dd2797a113f79dbf8",
@@ -7672,7 +7122,7 @@
       "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
       "updatedAt": "2026-12-29T02:58:55+00:00"
     },
-    "AUTHORED_FARMS_ORCHARD_R08C03_012": {
+    "AUTHORED_FARMS_ORCHARD_R08C03_011": {
       "source": "authored-farms-orchard",
       "sourceSha256": "e3ce962d7d9022d7a46ea5760bb7782e71d5ee056276029ef9008f1de2940628",
       "candidateSha256": "9bc1773563d23ddb809673b7017c0a270c2646f4fd078f66252f4a43dc5e246f",
@@ -7710,7 +7160,7 @@
       "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
       "updatedAt": "2026-12-29T02:58:55+00:00"
     },
-    "AUTHORED_FARMS_ORCHARD_R08C06_013": {
+    "AUTHORED_FARMS_ORCHARD_R08C06_012": {
       "source": "authored-farms-orchard",
       "sourceSha256": "e3ce962d7d9022d7a46ea5760bb7782e71d5ee056276029ef9008f1de2940628",
       "candidateSha256": "b9dd8b65dff55322d878bafafcfc1f7d0ec70c217b3121b263b9e52b4fad44c6",
@@ -7748,7 +7198,7 @@
       "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
       "updatedAt": "2026-12-29T02:58:55+00:00"
     },
-    "AUTHORED_FARMS_ORCHARD_R08C09_014": {
+    "AUTHORED_FARMS_ORCHARD_R08C09_013": {
       "source": "authored-farms-orchard",
       "sourceSha256": "e3ce962d7d9022d7a46ea5760bb7782e71d5ee056276029ef9008f1de2940628",
       "candidateSha256": "388aff88f11f60f37c718a129d9631cb4d1f14352e0892f96b2e8d2fd84fbf5e",
@@ -7786,45 +7236,7 @@
       "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
       "updatedAt": "2026-12-29T02:58:55+00:00"
     },
-    "AUTHORED_FARMS_ORCHARD_R08C12_015": {
-      "source": "authored-farms-orchard",
-      "sourceSha256": "e3ce962d7d9022d7a46ea5760bb7782e71d5ee056276029ef9008f1de2940628",
-      "candidateSha256": "d8587de933fddb255ce18be9e30076d5635d0fcd1e4ed88c88d61e13e682419c",
-      "decision": "approved",
-      "collisionDecision": "correct",
-      "collisionNote": "",
-      "metadataDecision": "accepted",
-      "promotionDecision": "promoted",
-      "semanticName": "RED_APPLE_TREE",
-      "semanticNameOrigin": "owner",
-      "prefabClass": "prop",
-      "semanticRoles": [
-        "settlement-decor"
-      ],
-      "zoneTags": [
-        "exterior",
-        "settlement"
-      ],
-      "terrainTags": [
-        "floor",
-        "soil"
-      ],
-      "placementAnchors": [
-        "freestanding"
-      ],
-      "note": "",
-      "collisionFootprint": {
-        "x": 1,
-        "width": 1,
-        "rows": 1
-      },
-      "selectionSha256": "eda69a6028edd65155fbecd64bf1aacd6bd2fd84d3dc7361732cdee9de58d935",
-      "approvalConfigSha256": "7c50aa630d1b71e32734b49d3e9e505439bfdbfcdf7b0e69f6fc2692c51a900b",
-      "approvalReference": "farms-2026-12-28",
-      "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
-      "updatedAt": "2026-12-29T02:58:55+00:00"
-    },
-    "AUTHORED_FARMS_ORCHARD_R12C00_016": {
+    "AUTHORED_FARMS_ORCHARD_R12C00_014": {
       "source": "authored-farms-orchard",
       "sourceSha256": "e3ce962d7d9022d7a46ea5760bb7782e71d5ee056276029ef9008f1de2940628",
       "candidateSha256": "14238bc6f77cf25970866fbbc298fdd20559b6f796df63c3ff32dad00f254f89",
@@ -7862,7 +7274,7 @@
       "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
       "updatedAt": "2026-12-29T02:58:55+00:00"
     },
-    "AUTHORED_FARMS_ORCHARD_R12C03_017": {
+    "AUTHORED_FARMS_ORCHARD_R12C03_015": {
       "source": "authored-farms-orchard",
       "sourceSha256": "e3ce962d7d9022d7a46ea5760bb7782e71d5ee056276029ef9008f1de2940628",
       "candidateSha256": "a92bf2dc9b43cb5f38eed728f44a8053194587f3a1da34f6d9058964d879f907",
@@ -7900,83 +7312,7 @@
       "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
       "updatedAt": "2026-12-29T02:58:55+00:00"
     },
-    "AUTHORED_FARMS_ORCHARD_R12C06_018": {
-      "source": "authored-farms-orchard",
-      "sourceSha256": "e3ce962d7d9022d7a46ea5760bb7782e71d5ee056276029ef9008f1de2940628",
-      "candidateSha256": "86ecc84b5f7f301de94d394e80f8233645c0ef4aef95fffcfcd81896d1dc73ed",
-      "decision": "approved",
-      "collisionDecision": "correct",
-      "collisionNote": "",
-      "metadataDecision": "accepted",
-      "promotionDecision": "promoted",
-      "semanticName": "YELLOW_PEAR_TREE",
-      "semanticNameOrigin": "owner",
-      "prefabClass": "prop",
-      "semanticRoles": [
-        "settlement-decor"
-      ],
-      "zoneTags": [
-        "exterior",
-        "settlement"
-      ],
-      "terrainTags": [
-        "floor",
-        "soil"
-      ],
-      "placementAnchors": [
-        "freestanding"
-      ],
-      "note": "",
-      "collisionFootprint": {
-        "x": 1,
-        "width": 1,
-        "rows": 1
-      },
-      "selectionSha256": "ac9aa285659c2705872c456a7298268861f0e9516b868d078cda4679622c75e1",
-      "approvalConfigSha256": "e00228302404bbcc86d4982a552ff91b2264b4a714303144b4452b1f0a41a7e0",
-      "approvalReference": "farms-2026-12-28",
-      "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
-      "updatedAt": "2026-12-29T02:58:55+00:00"
-    },
-    "AUTHORED_FARMS_ORCHARD_R12C09_019": {
-      "source": "authored-farms-orchard",
-      "sourceSha256": "e3ce962d7d9022d7a46ea5760bb7782e71d5ee056276029ef9008f1de2940628",
-      "candidateSha256": "005e2f5d141418084551d238fbc5475e3626a6cb9e7200a738f6188e45d22c3e",
-      "decision": "approved",
-      "collisionDecision": "correct",
-      "collisionNote": "",
-      "metadataDecision": "accepted",
-      "promotionDecision": "promoted",
-      "semanticName": "YOUNG_APPLE_TREE",
-      "semanticNameOrigin": "owner",
-      "prefabClass": "prop",
-      "semanticRoles": [
-        "settlement-decor"
-      ],
-      "zoneTags": [
-        "exterior",
-        "settlement"
-      ],
-      "terrainTags": [
-        "floor",
-        "soil"
-      ],
-      "placementAnchors": [
-        "freestanding"
-      ],
-      "note": "",
-      "collisionFootprint": {
-        "x": 1,
-        "width": 1,
-        "rows": 1
-      },
-      "selectionSha256": "5e870d4fa1a027226e3af7873d2d268e19f92d241096771d502cb254858888c9",
-      "approvalConfigSha256": "91d03dee41bbcea7b890be7cba8ef6c7f9ad4f6bb9f348d3274197c1b64c7434",
-      "approvalReference": "farms-2026-12-28",
-      "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
-      "updatedAt": "2026-12-29T02:58:55+00:00"
-    },
-    "AUTHORED_FARMS_ORCHARD_R12C12_020": {
+    "AUTHORED_FARMS_ORCHARD_R12C12_016": {
       "source": "authored-farms-orchard",
       "sourceSha256": "e3ce962d7d9022d7a46ea5760bb7782e71d5ee056276029ef9008f1de2940628",
       "candidateSha256": "a81f654727f644e4da4d66f5a2b9018614da36ea2317632d54388b3d183b3084",

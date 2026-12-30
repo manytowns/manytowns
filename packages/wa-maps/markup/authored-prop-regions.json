@@ -18683,6 +18683,618 @@
           "sourceY": 0
         }
       }
+    },
+    {
+      "key": "authored-everyday-garden",
+      "title": "A garden: fruit trees, vegetables, chickens, a beehive and a boat",
+      "keepFrame": true,
+      "promotion": {
+        "packName": "props-authored-everyday-garden",
+        "retone": "lut",
+        "copyright": "[LPC] Fruit Trees, Crops, Farm, Farm Animals and Farming tilesets - bluecarrot16, Daniel Eddeland (daneeklu) et al. (CC-BY-SA-4.0; CREDITS.txt ships)"
+      },
+      "prefabs": {
+        "RED_APPLE_TREE": {
+          "rect": [
+            0,
+            0,
+            96,
+            128
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 1,
+            "width": 1,
+            "rows": 1
+          },
+          "sourceImage": "assets/lpc-everyday-garden/garden.png",
+          "sourceX": 0,
+          "sourceY": 0
+        },
+        "GREEN_APPLE_TREE": {
+          "rect": [
+            96,
+            0,
+            96,
+            128
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 1,
+            "width": 1,
+            "rows": 1
+          },
+          "sourceImage": "assets/lpc-everyday-garden/garden.png",
+          "sourceX": 96,
+          "sourceY": 0
+        },
+        "YELLOW_PEAR_TREE": {
+          "rect": [
+            192,
+            0,
+            96,
+            128
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 1,
+            "width": 1,
+            "rows": 1
+          },
+          "sourceImage": "assets/lpc-everyday-garden/garden.png",
+          "sourceX": 192,
+          "sourceY": 0
+        },
+        "YOUNG_APPLE_TREE": {
+          "rect": [
+            288,
+            0,
+            96,
+            128
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 1,
+            "width": 1,
+            "rows": 1
+          },
+          "sourceImage": "assets/lpc-everyday-garden/garden.png",
+          "sourceX": 288,
+          "sourceY": 0
+        },
+        "ROWING_BOAT_ON_WATER_LEFT": {
+          "rect": [
+            0,
+            128,
+            128,
+            64
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 4,
+            "rows": 1
+          },
+          "sourceImage": "assets/lpc-everyday-garden/garden.png",
+          "sourceX": 0,
+          "sourceY": 128
+        },
+        "ROWING_BOAT_ON_WATER_RIGHT": {
+          "rect": [
+            128,
+            128,
+            128,
+            64
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 4,
+            "rows": 1
+          },
+          "sourceImage": "assets/lpc-everyday-garden/garden.png",
+          "sourceX": 128,
+          "sourceY": 128
+        },
+        "TOMATO_CROP": {
+          "rect": [
+            256,
+            128,
+            32,
+            64
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none",
+          "sourceImage": "assets/lpc-everyday-garden/garden.png",
+          "sourceX": 256,
+          "sourceY": 128
+        },
+        "SKEP_BEEHIVE": {
+          "rect": [
+            288,
+            128,
+            32,
+            64
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          },
+          "sourceImage": "assets/lpc-everyday-garden/garden.png",
+          "sourceX": 288,
+          "sourceY": 128
+        },
+        "GREEN_CABBAGE_CROP": {
+          "rect": [
+            320,
+            160,
+            32,
+            32
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none",
+          "sourceImage": "assets/lpc-everyday-garden/garden.png",
+          "sourceX": 320,
+          "sourceY": 160
+        },
+        "CARROT_CROP": {
+          "rect": [
+            352,
+            160,
+            32,
+            32
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none",
+          "sourceImage": "assets/lpc-everyday-garden/garden.png",
+          "sourceX": 352,
+          "sourceY": 160
+        },
+        "PUMPKIN_CROP": {
+          "rect": [
+            384,
+            160,
+            32,
+            32
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none",
+          "sourceImage": "assets/lpc-everyday-garden/garden.png",
+          "sourceX": 384,
+          "sourceY": 160
+        },
+        "GREEN_BEAN_CROP": {
+          "rect": [
+            416,
+            160,
+            32,
+            32
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": "none",
+          "sourceImage": "assets/lpc-everyday-garden/garden.png",
+          "sourceX": 416,
+          "sourceY": 160
+        },
+        "CHICKEN_FRONT": {
+          "rect": [
+            0,
+            192,
+            32,
+            32
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          },
+          "sourceImage": "assets/lpc-everyday-garden/garden.png",
+          "sourceX": 0,
+          "sourceY": 192
+        },
+        "CHICKEN_BACK": {
+          "rect": [
+            32,
+            192,
+            32,
+            32
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          },
+          "sourceImage": "assets/lpc-everyday-garden/garden.png",
+          "sourceX": 32,
+          "sourceY": 192
+        },
+        "CHICKEN_LEFT": {
+          "rect": [
+            64,
+            192,
+            32,
+            32
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          },
+          "sourceImage": "assets/lpc-everyday-garden/garden.png",
+          "sourceX": 64,
+          "sourceY": 192
+        },
+        "CHICKEN_RIGHT": {
+          "rect": [
+            96,
+            192,
+            32,
+            32
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          },
+          "sourceImage": "assets/lpc-everyday-garden/garden.png",
+          "sourceX": 96,
+          "sourceY": 192
+        },
+        "CHICKEN_PECKING_LEFT_A": {
+          "rect": [
+            128,
+            192,
+            32,
+            32
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          },
+          "sourceImage": "assets/lpc-everyday-garden/garden.png",
+          "sourceX": 128,
+          "sourceY": 192
+        },
+        "CHICKEN_PECKING_LEFT_B": {
+          "rect": [
+            160,
+            192,
+            32,
+            32
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          },
+          "sourceImage": "assets/lpc-everyday-garden/garden.png",
+          "sourceX": 160,
+          "sourceY": 192
+        },
+        "CHICKEN_PECKING_RIGHT_A": {
+          "rect": [
+            192,
+            192,
+            32,
+            32
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          },
+          "sourceImage": "assets/lpc-everyday-garden/garden.png",
+          "sourceX": 192,
+          "sourceY": 192
+        },
+        "CHICKEN_PECKING_RIGHT_B": {
+          "rect": [
+            224,
+            192,
+            32,
+            32
+          ],
+          "class": "prop",
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "collision": {
+            "x": 0,
+            "width": 1,
+            "rows": 1
+          },
+          "sourceImage": "assets/lpc-everyday-garden/garden.png",
+          "sourceX": 224,
+          "sourceY": 192
+        }
+      }
     }
   ]
 }

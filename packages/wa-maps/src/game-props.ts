@@ -463,7 +463,9 @@ export function readyProps(next?: GameProps): {
         const fault = stretchFault(ready) ?? groupFault(prefab.group);
         if (fault) throw new Error(`${name}: ${fault}`);
         prefabs[name] = ready;
-        if (prefab.group) groups[name] = prefab.group;
+        if (prefab.group) {
+          groups[name] = THEME.test(layer.game) ? { ...prefab.group, engine: true } : prefab.group;
+        }
         call(name, prefab);
       }
     }

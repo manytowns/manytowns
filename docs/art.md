@@ -230,14 +230,15 @@ are. If you change it later, a thing on a map gets the nearest size it can have 
 
 ## Packs of props a game can turn on
 
-Every town gets the engine's everyday things. Things for one kind of place are in packs, in `themes` at the top of the
-repository, and a game has only those it asks for:
+Every town gets the engine's everyday things, with a few fruit trees, garden crops, chickens and a rowing boat among
+them. Things for one kind of place are in packs, in `themes` at the top of the repository, and a game has only those it
+asks for:
 
 | Pack              | What is in it                                                                                         |
 | ----------------- | ----------------------------------------------------------------------------------------------------- |
 | `castles`         | Thrones, pillars, banners, a suit of armor, banquet tables, fireplaces, stairs, a dungeon and looms   |
-| `coast`           | Rowing boats, nets, lobster traps, piles of fish, palms, beach things, gulls and a lighthouse         |
-| `farms`           | Barns, silos, a windmill, coops, beehives, fences, crops, an orchard, and animals that stand or graze |
+| `coast`           | Rowing boats on land, nets, lobster traps, piles of fish, palms, beach things, gulls and a lighthouse |
+| `farms`           | Barns, silos, a windmill, coops, beehives, fences, more crops and fruit trees, and animals that graze |
 | `holidays`        | A lit tree, garlands, presents, pumpkins, balloons, cakes, bunting, a menorah and Pride flags         |
 | `modern-kitchens` | Counters with doors, drawers, dishes or a sink, an island, wall cabinets, a fridge and a stove        |
 | `offices`         | Desks, office chairs, a reception desk, bookcases, filing cabinets, computers, phones and paper       |
@@ -436,6 +437,14 @@ puts a higher block on a flat roof. Flat blocks of one height share a roof, also
 ground that joins up at its edges. In a map file these are the `parts` of a building: each is written like a building, but
 with `dx` and `dy` in place of `x` and `y`, how far its left end is east, and its front south, of the first part's.
 
+**Shapes to start from.** Buildings begins with pictures of whole buildings, such as a round tower or a keep with four
+towers, in the walls and roof that are chosen. "Save as a shape" on a building of your own puts it there too, for every map.
+
+**More than one wall.** "Another wall higher up" gives a flat block up to three kinds of wall, one over the other, such as
+stone below and brick above. Each has a height of its own, and a line of stone can go between them. Windows get a row in
+each. In a map file all but the topmost say how many rows they take, and `ledges` is the stone:
+`"floors": [{ "family": "brick-slate", "rows": 3 }, { "family": "brick-red" }], "ledges": true`.
+
 **Corners that aren't square.** "Corners" makes those of a flat block cut off or round, up to a round tower. The pieces are
 made of your own wall and roof when the sheet is, so there is nothing to draw. A corner where another part goes on stays
 square. In a map file it is `"corners": { "shape": "round", "size": 2 }`, with `cut` up to 3 tiles and `round` up to 4.
@@ -493,7 +502,14 @@ facing. A sack that is on the map already can change both. In a sheet file these
 | `like`   | The `id` of a thing that looks the same. The list leaves this one out, and maps that have it keep it.                     |
 | `mirror` | `true` makes the other side too, for a thing that faces to one. Not for one with letters on it.                           |
 
+The map maker shows the facings as arrows, gray where there is no picture. Say `turned` for the side view of a thing that
+looks the same from the left and the right. A desk with a front and a back then lights both of those arrows. A fence or a
+trough has only the plain one and `turned`: it lies across, or up and down.
+
 For [props of a game's own](#props-of-a-games-own) the first five go in `group`, with `name` for what it is called.
+
+The engine's own props are grouped too, in `packages/wa-maps/packs/prop-looks.ts`. A sack of yours is not mixed with the
+engine's, also when both are called "Sack". A prop that staff rename on the Props page is listed by itself again.
 
 ## Character parts of a game's own
 

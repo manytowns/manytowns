@@ -53,6 +53,10 @@
             "x": 0,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Tall kitchen cabinet",
+            "look": "With dishes"
           }
         },
         "TALL_PANTRY": {
@@ -84,6 +88,10 @@
             "x": 0,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Tall kitchen cabinet",
+            "look": "Pantry"
           }
         },
         "MODERN_COUNTER_WITH_DISHES": {
@@ -115,6 +123,10 @@
             "x": 0,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Modern counter",
+            "look": "With dishes"
           }
         },
         "MODERN_COUNTER_WITH_DOORS": {
@@ -146,6 +158,10 @@
             "x": 0,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Modern counter",
+            "look": "With doors"
           }
         },
         "MODERN_COUNTER_WITH_DRAWERS": {
@@ -177,6 +193,10 @@
             "x": 0,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Modern counter",
+            "look": "With drawers"
           }
         },
         "MODERN_COUNTER_WITH_POTS": {
@@ -208,6 +228,10 @@
             "x": 0,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Modern counter",
+            "look": "With pots"
           }
         },
         "MODERN_COUNTER_WITH_SINK": {
@@ -239,6 +263,10 @@
             "x": 0,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Modern counter",
+            "look": "With a sink"
           }
         },
         "KITCHEN_ISLAND": {
@@ -297,7 +325,11 @@
           "placementAnchors": [
             "structure"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Wall cabinet",
+            "look": "With cookbooks"
+          }
         },
         "WALL_CABINET_WITH_DISHES": {
           "rect": [
@@ -324,7 +356,11 @@
           "placementAnchors": [
             "structure"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Wall cabinet",
+            "look": "With dishes"
+          }
         },
         "WALL_CABINET_WITH_DOORS": {
           "rect": [
@@ -351,7 +387,11 @@
           "placementAnchors": [
             "structure"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Wall cabinet",
+            "look": "With doors"
+          }
         },
         "WALL_CABINET_WITH_POTS": {
           "rect": [
@@ -378,7 +418,11 @@
           "placementAnchors": [
             "structure"
           ],
-          "collision": "none"
+          "collision": "none",
+          "group": {
+            "name": "Wall cabinet",
+            "look": "With pots"
+          }
         }
       }
     },
@@ -423,6 +467,10 @@
             "x": 0,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Fridge",
+            "facing": "right"
           }
         },
         "FRIDGE_S": {
@@ -454,6 +502,10 @@
             "x": 0,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Fridge",
+            "facing": "front"
           }
         },
         "FRIDGE_W": {
@@ -485,6 +537,10 @@
             "x": 0,
             "width": 1,
             "rows": 1
+          },
+          "group": {
+            "name": "Fridge",
+            "facing": "left"
           }
         },
         "WHITE_STOVE": {

@@ -127,6 +127,7 @@ const PROMOTED_SHEETS = Object.entries(PROMOTED_PROP_PREFAB_SHEETS)
 const ON_DEMAND: ReadonlySet<string> = new Set([
   "props-authored-everyday-bright",
   "props-authored-everyday-food",
+  "props-authored-everyday-garden",
   "props-authored-everyday-home",
   "props-authored-market-stalls",
 ]);

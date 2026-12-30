@@ -18,7 +18,7 @@ import {
 
 // The 48 cars were redrawn under their own names on 2026-12-27, so their grids are new.
 const BASELINE_COLLECTION_PROJECTION_SHA256 =
-  "e34fe25f9c8cf6ed04f3f5121ba961c20650d72be663b3ff7e0664567a057718";
+  "f418f1fc0ad2a581459632ab9b9ea52a7cf061b75bd42deaab6c4704db1f86e3";
 const BASELINE_ITEM_COUNT = 1_339;
 const HOME_FURNISHING_ITEM_COUNT = 68;
 // The second cut of LPC Revised (2026-12-23) is one source of its own. Most of
@@ -41,9 +41,10 @@ const HOME_STATES_ITEM_COUNT = 133;
 // The bunker and the workshop, in three states as well (2026-12-27).
 const SHELTER_NAMESPACE = "authored-drawn-shelter";
 const SHELTER_ITEM_COUNT = 84;
-// Food, beds and everyday things out of LPC Revised (2026-12-28), on three sheets.
+// Food, beds and everyday things out of LPC Revised (2026-12-28), on three sheets, and
+// what grows, pecks and floats in the starter town (2026-12-30), on a fourth.
 const EVERYDAY = "authored-everyday-";
-const EVERYDAY_ITEM_COUNT = 147;
+const EVERYDAY_ITEM_COUNT = 167;
 // Market stalls with cloth roofs (2026-12-28).
 const MARKET_STALLS = "authored-market-stalls";
 const MARKET_STALL_COUNT = 6;
@@ -288,8 +289,8 @@ describe("world prop asset manifest", () => {
     });
     expect(new Set(ids).size).toBe(manifest.itemCount);
     const packs = new Set(manifest.items.map((item) => item.sourceAtlas.packName));
-    expect([...packs].filter((name) => !name.startsWith(`props-${DRAWN}`))).toHaveLength(32);
-    expect(new Set(manifest.items.map((item) => item.presentationCategory)).size).toBe(58);
+    expect([...packs].filter((name) => !name.startsWith(`props-${DRAWN}`))).toHaveLength(33);
+    expect(new Set(manifest.items.map((item) => item.presentationCategory)).size).toBe(59);
     expect(homeFurnishings).toHaveLength(HOME_FURNISHING_ITEM_COUNT);
     expect(originalItems).toHaveLength(BASELINE_ITEM_COUNT);
     expect(secondCut).toHaveLength(SECOND_CUT_ITEM_COUNT);
@@ -312,11 +313,11 @@ describe("world prop asset manifest", () => {
     );
     expect(drawn.some(isHomeFurnishing)).toBe(false);
     expect(drawn.filter((item) => !setsBefore.has(item.presentationCategory))).toEqual([]);
-    // The everyday set adds one set to the editor: food.
+    // The everyday set adds two sets to the editor: food, and what stands in gardens and yards.
     const everyday = manifest.items.filter((item) => item.namespace.startsWith(EVERYDAY));
     expect(everyday).toHaveLength(EVERYDAY_ITEM_COUNT);
     expect(new Set(everyday.map((item) => item.presentationCategory))).toEqual(
-      new Set([HOME_FURNISHING_TAG, "mt-food"]),
+      new Set([HOME_FURNISHING_TAG, "mt-food", "mt-settlement-decor"]),
     );
     // The stalls are filed with the market's other pieces.
     const stalls = manifest.items.filter((item) => item.namespace === MARKET_STALLS);

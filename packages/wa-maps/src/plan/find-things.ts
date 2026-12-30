@@ -13,11 +13,11 @@ const ALSO: Readonly<Record<string, readonly string[]>> = {
   cabinet: ["cupboard"],
   car: ["sedan", "coupe", "van", "limo"],
   carpet: ["rug"],
+  chair: ["armchair"],
   closet: ["wardrobe"],
   cooker: ["stove", "oven"],
   couch: ["sofa"],
   cupboard: ["cabinet"],
-  desk: ["writingdesk"],
   fire: ["campfire", "hearth", "fireplace", "brazier"],
   fireplace: ["hearth"],
   garbage: ["trash"],
@@ -25,6 +25,7 @@ const ALSO: Readonly<Record<string, readonly string[]>> = {
   light: ["lamp", "lantern", "candle", "sconce", "torch"],
   loo: ["toilet"],
   lorry: ["boxtruck"],
+  oven: ["stove"],
   picture: ["painting"],
   rock: ["boulder"],
   rubbish: ["trash"],
@@ -37,6 +38,7 @@ const ALSO: Readonly<Record<string, readonly string[]>> = {
   tree: ["fir", "pine", "spruce", "evergreen", "conifer", "palm"],
   truck: ["boxtruck"],
   tub: ["bathtub"],
+  tv: ["television"],
 };
 
 const wordsOf = (text: string): string[] =>

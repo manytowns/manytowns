@@ -34,6 +34,7 @@ import { listOtherWorlds } from "../../crossing/other-worlds.ts";
 import { registerOtherWorldsRoutes } from "./other-worlds-routes.ts";
 import { registerWorldListManagerRoutes } from "./world-list-routes.ts";
 import { registerDoorAdminRoutes } from "./doors-routes.ts";
+import { registerBuildingShapesRoutes } from "./building-shapes.ts";
 import { createMapPlansService } from "./map-plans.ts";
 import { registerMapNpcsRoutes } from "./map-npcs-routes.ts";
 import { registerMapPicturesRoutes } from "./map-pictures.ts";
@@ -220,6 +221,7 @@ export function registerManagerFeatureRoutes(
     () => listOtherWorlds(db),
     () => loadMapMakerChoices(db, worldPropManifest),
   );
+  registerBuildingShapesRoutes(app, db);
   registerOtherWorldsRoutes(app, config, db);
   const worldList = listKeptBy(db, config);
   if (worldList) registerWorldListManagerRoutes(app, config, db, worldList);

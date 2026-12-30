@@ -72,10 +72,12 @@ What changed for people who play or run a game, newest first.
   crates, meat, fish and cheese; double and single beds, bar stools, a grandfather clock, planters, bouquets, pictures,
   mirrors and what lies on a table. They are out of LPC Revised by Eliza Wyatt and others. Food has a shelf of its own,
   "Food & Meals".
+- **Fruit trees, garden crops, chickens, a beehive and a rowing boat in every town**, 20 pieces. The chickens peck. They
+  are by bluecarrot16, Daniel Eddeland and others; `ART-CREDITS.md` has every name.
 - **Market stalls with cloth roofs**, six of them: bread, fruit and vegetables, cheese, and empty ones in red, green and
   blue to set your own goods out on.
-- **Packs of props that a game can turn on**: `castles` (117 pieces), `coast` (84, with a lighthouse that shines), `farms`
-  (212, with barns, crops, a windmill that turns and animals that graze), `holidays` (58, for winter, Halloween,
+- **Packs of props that a game can turn on**: `castles` (117 pieces), `coast` (82, with a lighthouse that shines), `farms`
+  (196, with barns, crops, a windmill that turns and animals that graze), `holidays` (58, for winter, Halloween,
   birthdays and Pride), `offices` (50), `modern-kitchens` (20) and `shops` (32). They are off until a game names them:
   `readGameProps("mytown", { themes: ["offices"] })`. See "Packs of props a game can turn on" in `docs/art.md`.
 - **Who made the packs' art**: Eliza Wyatt and others, out of LPC Revised, and for farms and fish bluecarrot16, Daniel
@@ -118,9 +120,10 @@ What changed for people who play or run a game, newest first.
   computer and out of git. See "Your own sheets" in `docs/art.md`.
 - A page, `dropped-art/look.html`, shows what was found on each sheet. Name things there, and put right what was cut wrong,
   or is too small or too large beside people. In the file beside a sheet, `tile` gives one thing any size.
-- **Things that come in several looks and facings are one entry in the map maker.** Pick a chair, then its color and which
-  way it faces. A chair that is on the map can change both. This is for your own art, once `group`, `look` and `facing`
-  say what belongs together, and `kind` gives it a shelf. See "Looks and facings" in `docs/art.md`.
+- **Things that come in several looks and facings are one entry in the map maker**, the engine's own too: the furniture
+  shelf goes from 357 pictures to 68. Pick a chair, then its color and which way it faces, also when it is on the map
+  already. Props keep their names, so maps stay as they are. One that staff gave another name is listed by itself. For
+  your own art, say what belongs together with `group`, `look` and `facing`. See "Looks and facings" in `docs/art.md`.
 - **Buildings of your own walls and roofs.** The walls on RPG Maker's `A4` sheets in `dropped-art` can be picked for each
   floor of a building in the map maker, under any roof. A roof can be cut from a picture of a house and is then as long
   as the building. See "Your own sheets" in `docs/art.md`. Other sheets of ground can say the same, with `builds` and
@@ -139,6 +142,16 @@ What changed for people who play or run a game, newest first.
 - **Angled and round walls.** "Corners" in the map maker cuts off the corners of a flat block or makes them round, up to a
   whole round tower, in every brick and in your own walls and roofs. People can walk close past them. Run `dropped-art`
   again to have them for walls of your own.
+- **Another wall higher up.** A flat block can have up to three kinds of wall, one over the other, such as stone below and
+  brick above, each as high as you like, with a line of stone between them. It works with angled and round corners, on
+  floors on top and with your own walls. Windows get a row in each.
+- **Shapes to start a building from.** Buildings in the map maker shows eight as pictures, in the walls and roof you have
+  chosen: a round tower, an L, a house round a yard, stepped floors, a bunker with a turret, a keep with four towers, an
+  eight-sided hall and a house with an annex. Change them as any other building. "Same walls and roof on every part" does
+  all parts at once.
+- **Keep your own buildings.** "Save as a shape" on a building keeps it for every map of the town, with what hangs on its
+  walls and stands on its roof. The database gets one new table by itself (migration 0011, `building_shapes`); a game that
+  keeps its own list of migrations adds it.
 - **Roofs people can walk on.** Tick "People can walk on the roof" at a flat block in the map maker, and it is a terrace, a
   rooftop bar or a lookout. A ladder goes up its front, or a door of a floor on top leads out onto it. The edge keeps
   people from falling. Chairs, props, ways out and arrivals can be up there. Whoever is on a roof and whoever is behind the
@@ -234,10 +247,11 @@ What changed for people who play or run a game, newest first.
   gave a prop stays.
 - The new props are drafts in the list of props of a town that runs already, until staff publish them, which one
   button does. The map maker has them at once.
-- **The market in the starter town has stalls with cloth roofs and goods on them**, where an empty stall and one on wheels
-  stood. A town that runs already keeps its map as staff left it. To have the new market there, open the town on the
-  Maps page, take the two old stalls and the shelf away, put the new pieces in their place, and press "Put it in the
-  game".
+- **The starter town is laid out again.** The post office, the inn and the shop make a street front on a cobbled square
+  with a market, and there are a kitchen garden, fruit trees and a pond with a jetty. The inn has a hearth and a bar in
+  recesses, and the post office and the cottage are L-shaped. Rooms, homes and named areas keep their names, and both
+  empty homes keep their size. Some doors stand elsewhere.
+- A town that runs already keeps its map as it is. A new map can start as a copy of the new starter town.
 - A game that has its own `card` colors sees them on the paper slips and tickets at the tables as well. A cloth, or
   `tableShade`, the band behind a player's own cards, that the text can't be read on is made lighter or darker.
 - The page about Manytowns says that art we make with AI tools ourselves is a placeholder, for when no suitable art

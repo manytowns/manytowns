@@ -34,6 +34,10 @@
             "sourceSha256": "8dbf1cbcac187b2771fc025547756f8f72b4fa9d9aa2db3b7376747d15a27aac",
             "candidateSha256": "e263926eab17f930aede447a92d624ed3b7ee2d3c9cd7cd427df140ca8e8ef9e",
             "selectionSha256": "2480f3e396015165dec0218b05fb0f3480f2a991811a0c0957d844e271561a2b"
+          },
+          "group": {
+            "name": "Drapes",
+            "look": "Black, open"
           }
         },
         "BLACK_PILLAR": {
@@ -61,6 +65,10 @@
             "sourceSha256": "8dbf1cbcac187b2771fc025547756f8f72b4fa9d9aa2db3b7376747d15a27aac",
             "candidateSha256": "4350792f9f473a8fb193c071cfc240cbcd9ed937a21d256931beb4410f30e228",
             "selectionSha256": "496e6408dc594bd620505382f27ad3feaee8f92d89320dd05581c000631858b4"
+          },
+          "group": {
+            "name": "Pillar",
+            "look": "Black"
           }
         },
         "BLACK_STONE_WOLF": {
@@ -88,6 +96,10 @@
             "sourceSha256": "8dbf1cbcac187b2771fc025547756f8f72b4fa9d9aa2db3b7376747d15a27aac",
             "candidateSha256": "e61d25571bc5bd19b096f1057a67f56170200565f3ec69c32c142f0e17b5ccf3",
             "selectionSha256": "0960fb25e2bb6145415ba19c877c443c60b0811ad96847a95df11c730e2c93f5"
+          },
+          "group": {
+            "name": "Stone wolf",
+            "look": "Black"
           }
         },
         "BLUE_DRAPES_CLOSED": {
@@ -115,6 +127,10 @@
             "sourceSha256": "8dbf1cbcac187b2771fc025547756f8f72b4fa9d9aa2db3b7376747d15a27aac",
             "candidateSha256": "b886b29b8195bac8d6b2f054624e00b7eb76cdc75aaf76ec1f0f7f46a4c9fb12",
             "selectionSha256": "66b36f610650d2f69ab128deaad57efcfcd6c5f441a721125f8fc87b569e4703"
+          },
+          "group": {
+            "name": "Drapes",
+            "look": "Blue, closed"
           }
         },
         "BLUE_DRAPES_OPEN": {
@@ -142,6 +158,10 @@
             "sourceSha256": "8dbf1cbcac187b2771fc025547756f8f72b4fa9d9aa2db3b7376747d15a27aac",
             "candidateSha256": "b1d6b0986c1f89df18ae2246b663657296ca772428f78ae83d467dec5c5c588e",
             "selectionSha256": "0e0a2863b2fec1fda8d13cfc78fa98ac8bb66fa119c9e51afa57cd6dfda437c2"
+          },
+          "group": {
+            "name": "Drapes",
+            "look": "Blue, open"
           }
         },
         "BLUE_FOLDING_SCREEN": {
@@ -169,6 +189,10 @@
             "sourceSha256": "8dbf1cbcac187b2771fc025547756f8f72b4fa9d9aa2db3b7376747d15a27aac",
             "candidateSha256": "e402aefe2ffc73f7964875e96cf19894fce372c0cf47e2c46c7857a24d196ebe",
             "selectionSha256": "de89677a50c72c42ccf3ccfcafae0be3300e9f2977f4f61c71ac3ef3f69d3556"
+          },
+          "group": {
+            "name": "Folding screen",
+            "look": "Blue"
           }
         },
         "BLUE_SWAG": {
@@ -196,6 +220,10 @@
             "sourceSha256": "8dbf1cbcac187b2771fc025547756f8f72b4fa9d9aa2db3b7376747d15a27aac",
             "candidateSha256": "7062104ec17d3568b6b93545f2dc883828f62f6fb5f84bdd0b5c20d4d8c3028a",
             "selectionSha256": "e39c69ac6e863b0f69681289411b034454676ec3930ff9067644e0ca4741e3b8"
+          },
+          "group": {
+            "name": "Swag",
+            "look": "Blue"
           }
         },
         "BLUE_THRONE_E": {
@@ -224,7 +252,12 @@
             "candidateSha256": "a8a7b347686afb7f0505588444d578044f47e6fb6c876012bd0754cad0f83306",
             "selectionSha256": "4ed74ad06267be2a27a45155fd4918d78c24a39f44a069aeb57731ce520f876b"
           },
-          "seat": "right"
+          "seat": "right",
+          "group": {
+            "name": "Throne",
+            "look": "Blue",
+            "facing": "right"
+          }
         },
         "BLUE_THRONE_S": {
           "x": 15,
@@ -252,7 +285,12 @@
             "candidateSha256": "12f592fdd144e223b8cbdf7f1d1e9bdd521e5c75ced39662e8af87b19dcb3f94",
             "selectionSha256": "8de700aeef5c0aa14412ed36d376dea36ff6c2c6f5ab1001231ad623b4651cdc"
           },
-          "seat": "down"
+          "seat": "down",
+          "group": {
+            "name": "Throne",
+            "look": "Blue",
+            "facing": "front"
+          }
         },
         "BLUE_THRONE_W": {
           "x": 10,
@@ -280,7 +318,12 @@
             "candidateSha256": "e3835fe05a59d37455f5e8e72b59ae22cc15b891f332405466e2517e50200fae",
             "selectionSha256": "58ad022ddcf69aaf0fd475d69a3004f88a9c78ab59711b5e3fbb5d35716f485b"
           },
-          "seat": "left"
+          "seat": "left",
+          "group": {
+            "name": "Throne",
+            "look": "Blue",
+            "facing": "left"
+          }
         },
         "BLUE_VINE_PILLAR": {
           "x": 0,
@@ -307,6 +350,10 @@
             "sourceSha256": "8dbf1cbcac187b2771fc025547756f8f72b4fa9d9aa2db3b7376747d15a27aac",
             "candidateSha256": "450447a885d608ce6da6bbe8a5f45853ee57474951fa21dcc07d3229b15a1e77",
             "selectionSha256": "662813be6a72f18a9900efccdf75741867c64aabfbac3179f2fab7f36cab8ce7"
+          },
+          "group": {
+            "name": "Vine pillar",
+            "look": "Blue"
           }
         },
         "CANDELABRA_LIT_A": {
@@ -334,6 +381,10 @@
             "sourceSha256": "8dbf1cbcac187b2771fc025547756f8f72b4fa9d9aa2db3b7376747d15a27aac",
             "candidateSha256": "189815839addd82713f37fea842659d3dd6b3f396a3bb6d65422c6a5d0fd295a",
             "selectionSha256": "f66018afa629d267361e38eab79c0a5c3369c4927f070168cc46998bbe1724ee"
+          },
+          "group": {
+            "name": "Candelabra",
+            "look": "Lit"
           }
         },
         "CANDELABRA_LIT_B": {
@@ -361,6 +412,11 @@
             "sourceSha256": "8dbf1cbcac187b2771fc025547756f8f72b4fa9d9aa2db3b7376747d15a27aac",
             "candidateSha256": "137bdc53a1004027aab43d19346c6d22960ecb2e7c3cdbd059216c8e288de3d8",
             "selectionSha256": "1de8d2d92e8f51d70e255b04a3a38f11ce6e7c4a4f876d8584968e42dc41ae65"
+          },
+          "group": {
+            "name": "Candelabra",
+            "look": "Lit",
+            "like": "CANDELABRA_LIT_A"
           }
         },
         "CANDELABRA_UNLIT": {
@@ -388,6 +444,10 @@
             "sourceSha256": "8dbf1cbcac187b2771fc025547756f8f72b4fa9d9aa2db3b7376747d15a27aac",
             "candidateSha256": "fa08c5ada2cd708b9cfd430e22d8fd69d7653e3496090c92959c63eb17440195",
             "selectionSha256": "fee802b2b3d88462bf55c33d8d34abc6ed56dfc3143d8d797ba62177ef4cfae1"
+          },
+          "group": {
+            "name": "Candelabra",
+            "look": "Out"
           }
         },
         "DAIS_WITH_STEPS": {
@@ -473,6 +533,10 @@
             "sourceSha256": "8dbf1cbcac187b2771fc025547756f8f72b4fa9d9aa2db3b7376747d15a27aac",
             "candidateSha256": "463b749cd8eff334c19a9f01b4f4d2388f4af00417a8f733859b2e0364061f51",
             "selectionSha256": "a7f49151508e6b9edd776b39c31ca8511350b8d34785206b3a878a7b33521920"
+          },
+          "group": {
+            "name": "Drapes",
+            "look": "Gold, closed"
           }
         },
         "GOLD_DRAPES_OPEN": {
@@ -500,6 +564,10 @@
             "sourceSha256": "8dbf1cbcac187b2771fc025547756f8f72b4fa9d9aa2db3b7376747d15a27aac",
             "candidateSha256": "c7cba16e21f5922dbb1b1c7b37cf0189d1f071ad67dd2cbd63cb6ec9ef449c43",
             "selectionSha256": "68e09160dea4bd5733245665893774ead4a8d08cf123ce0bcf7c92e40650be54"
+          },
+          "group": {
+            "name": "Drapes",
+            "look": "Gold, open"
           }
         },
         "GOLD_FOLDING_SCREEN": {
@@ -527,6 +595,10 @@
             "sourceSha256": "8dbf1cbcac187b2771fc025547756f8f72b4fa9d9aa2db3b7376747d15a27aac",
             "candidateSha256": "8f6a121b185d675837cac7462353e65becad4bf048aef0a3e666933112ef8575",
             "selectionSha256": "da09483a196374ebebf1d49b0f98ce11b1b58471c47b0a9911b15396127dc00a"
+          },
+          "group": {
+            "name": "Folding screen",
+            "look": "Gold"
           }
         },
         "GOLD_SWAG": {
@@ -554,6 +626,10 @@
             "sourceSha256": "8dbf1cbcac187b2771fc025547756f8f72b4fa9d9aa2db3b7376747d15a27aac",
             "candidateSha256": "8f5ff1a2fa7227d3c005841b15fef83789e0074c7ff23dfa2d0142a4c507f1cb",
             "selectionSha256": "168b62e6480168eb6b1cfa82bca76fda1418e10be73d7a2b98c55b75ad1df8b7"
+          },
+          "group": {
+            "name": "Swag",
+            "look": "Gold"
           }
         },
         "GOLD_THRONE_E": {
@@ -582,7 +658,12 @@
             "candidateSha256": "645f689dc81b30177697c88834ca5ccd196414f363a96633640bb135029c954a",
             "selectionSha256": "ae0d47897b32a6bebca2c05039ed3d3335a5fcc3bcf1b01107222b943f5ddab0"
           },
-          "seat": "right"
+          "seat": "right",
+          "group": {
+            "name": "Throne",
+            "look": "Gold",
+            "facing": "right"
+          }
         },
         "GOLD_THRONE_S": {
           "x": 4,
@@ -610,7 +691,12 @@
             "candidateSha256": "94e72be8c56a64745b9bfab72b606c3288c47c3fcc429493d38cc9e1662f07e9",
             "selectionSha256": "cc3b2cac69abab669097a54ca26643a47ace17fb2a73b13011ef22fc14373f70"
           },
-          "seat": "down"
+          "seat": "down",
+          "group": {
+            "name": "Throne",
+            "look": "Gold",
+            "facing": "front"
+          }
         },
         "GOLD_THRONE_W": {
           "x": 13,
@@ -638,7 +724,12 @@
             "candidateSha256": "3f4fe053d774289c7e4e68f1785cf14b569258746e27b0a556ea3503a5f24a44",
             "selectionSha256": "ee889fbc211dc51aafe1943678e545e35e6f58df48be09a3b95338e4d464cd05"
           },
-          "seat": "left"
+          "seat": "left",
+          "group": {
+            "name": "Throne",
+            "look": "Gold",
+            "facing": "left"
+          }
         },
         "GOLD_VINE_PILLAR": {
           "x": 1,
@@ -665,6 +756,10 @@
             "sourceSha256": "8dbf1cbcac187b2771fc025547756f8f72b4fa9d9aa2db3b7376747d15a27aac",
             "candidateSha256": "d4b9a0abdca450d6f71ea88befaba1ddc4b2e3207b27b162a70e1d9b848b7593",
             "selectionSha256": "6ccf7d28a30ec45437f94d5942e68d7b0d509f377e38582c29161c87d02e03b1"
+          },
+          "group": {
+            "name": "Vine pillar",
+            "look": "Gold"
           }
         },
         "GRAND_FIREPLACE_BURNING_A": {
@@ -692,6 +787,10 @@
             "sourceSha256": "8dbf1cbcac187b2771fc025547756f8f72b4fa9d9aa2db3b7376747d15a27aac",
             "candidateSha256": "46589d0ec2c9e851b490a4070f84c8d60674da40ad28ca31e84be00dcabdc1a9",
             "selectionSha256": "aa9557345f0f9e608e7ca9f309d480469b6b728876a7b49f43a3e7a10057d119"
+          },
+          "group": {
+            "name": "Grand fireplace",
+            "look": "Burning"
           }
         },
         "GRAND_FIREPLACE_BURNING_B": {
@@ -719,6 +818,11 @@
             "sourceSha256": "8dbf1cbcac187b2771fc025547756f8f72b4fa9d9aa2db3b7376747d15a27aac",
             "candidateSha256": "715b3831be5c756145c30baa51eca7d0b3c6fd83af5dec3601720383175604e3",
             "selectionSha256": "e7ec696fe0d1441eada686403ab3adb0ad4c1e41551fe261f881ff4a67cd006a"
+          },
+          "group": {
+            "name": "Grand fireplace",
+            "look": "Burning",
+            "like": "GRAND_FIREPLACE_BURNING_A"
           }
         },
         "GRAND_FIREPLACE_BURNING_C": {
@@ -746,6 +850,11 @@
             "sourceSha256": "8dbf1cbcac187b2771fc025547756f8f72b4fa9d9aa2db3b7376747d15a27aac",
             "candidateSha256": "bb875e6fa47804b96cccd69bbe5da9a3038170211c8e3962e8021e14a71b2065",
             "selectionSha256": "d4eabe14ba7e9d16d2cd9fb84e800e3fa91a5bdaec96316133dd28fac031574a"
+          },
+          "group": {
+            "name": "Grand fireplace",
+            "look": "Burning",
+            "like": "GRAND_FIREPLACE_BURNING_A"
           }
         },
         "GRAND_FIREPLACE_OUT": {
@@ -773,6 +882,10 @@
             "sourceSha256": "8dbf1cbcac187b2771fc025547756f8f72b4fa9d9aa2db3b7376747d15a27aac",
             "candidateSha256": "9a32094b38dccaa30e2e856d589938fd0a953c3a67df66c0037065bbf184cd21",
             "selectionSha256": "344c5c6bee3b6a4ced18f6d869688a75da8f49f6440e6604b28cbe5892b9609c"
+          },
+          "group": {
+            "name": "Grand fireplace",
+            "look": "Out"
           }
         },
         "GRAND_STAIRCASE": {
@@ -800,6 +913,10 @@
             "sourceSha256": "8dbf1cbcac187b2771fc025547756f8f72b4fa9d9aa2db3b7376747d15a27aac",
             "candidateSha256": "9dd96ef506ccb731902ea95fb0caea6ce7d4a1b014b2380d38096daa76c25ece",
             "selectionSha256": "bdc5fe486aff34fb97378136609748752820cf531c047b5dde92b7fccbe35de4"
+          },
+          "group": {
+            "name": "Staircase",
+            "look": "Grand"
           }
         },
         "GRAY_PILLAR": {
@@ -827,6 +944,10 @@
             "sourceSha256": "8dbf1cbcac187b2771fc025547756f8f72b4fa9d9aa2db3b7376747d15a27aac",
             "candidateSha256": "0a88e760ad686cb488d15149c31e3752a58e48fa3dea3ea7d784bcb3a508ee39",
             "selectionSha256": "d4f2423a3df1e4a716acf833e2e3d294f75f18161f3eccb51cff5a544074efb4"
+          },
+          "group": {
+            "name": "Pillar",
+            "look": "Gray"
           }
         },
         "GRAY_STONE_WOLF": {
@@ -854,6 +975,10 @@
             "sourceSha256": "8dbf1cbcac187b2771fc025547756f8f72b4fa9d9aa2db3b7376747d15a27aac",
             "candidateSha256": "671f37ecbb4ede1dfc00aeafc8db180b3f70a8ef51bc3873a951b5a59d459c86",
             "selectionSha256": "328b24d307cc731d5265c04998516b06cc508b9c05e8048bdf7d7cefa60485f9"
+          },
+          "group": {
+            "name": "Stone wolf",
+            "look": "Gray"
           }
         },
         "GREEN_DRAPES_CLOSED": {
@@ -881,6 +1006,10 @@
             "sourceSha256": "8dbf1cbcac187b2771fc025547756f8f72b4fa9d9aa2db3b7376747d15a27aac",
             "candidateSha256": "3e9e868b82d5f1136b14ba498bb376eacd76ce18683b77eb41c3d9592c7a8b00",
             "selectionSha256": "38ad671cb20ec6ef76a65873994261fd28a642d8deaf492ab9e327f5109400c4"
+          },
+          "group": {
+            "name": "Drapes",
+            "look": "Green, closed"
           }
         },
         "GREEN_DRAPES_OPEN": {
@@ -908,6 +1037,10 @@
             "sourceSha256": "8dbf1cbcac187b2771fc025547756f8f72b4fa9d9aa2db3b7376747d15a27aac",
             "candidateSha256": "c40068e1428a6ad534cc754639e1c53257f6bd97911ab475acec9acafcf403c3",
             "selectionSha256": "a41966c770a862976aacc0a543743247fd78851ea5f7fa08abc9d497608abb03"
+          },
+          "group": {
+            "name": "Drapes",
+            "look": "Green, open"
           }
         },
         "GREEN_SWAG": {
@@ -935,6 +1068,10 @@
             "sourceSha256": "8dbf1cbcac187b2771fc025547756f8f72b4fa9d9aa2db3b7376747d15a27aac",
             "candidateSha256": "821ca76afa73a56dae89a5f4444a6aea38b2a7d5e88520aa8d56cca516f6246c",
             "selectionSha256": "fe8803aa24a1d09a81205e7ba7f762a5030bde96c2a20eb724db98afda9f59e6"
+          },
+          "group": {
+            "name": "Swag",
+            "look": "Green"
           }
         },
         "GREEN_VINE_PILLAR": {
@@ -962,6 +1099,10 @@
             "sourceSha256": "8dbf1cbcac187b2771fc025547756f8f72b4fa9d9aa2db3b7376747d15a27aac",
             "candidateSha256": "6c4182310d7431bfa30ba73b6be604a7a0865cef154b074343807dea816a9b55",
             "selectionSha256": "f1fb9d87677d218d40f9cd3f01d721ddc74b0871b7c79a3ec9a9bb4b8c9b3337"
+          },
+          "group": {
+            "name": "Vine pillar",
+            "look": "Green"
           }
         },
         "IVORY_PILLAR": {
@@ -989,6 +1130,10 @@
             "sourceSha256": "8dbf1cbcac187b2771fc025547756f8f72b4fa9d9aa2db3b7376747d15a27aac",
             "candidateSha256": "6c2a12a95cd6afa51b5bf128e484bf53ceff3ea30495c503422939fce9ab41ca",
             "selectionSha256": "4dc7256fc2860bd28ca0ac4e6422e083dc29acb9940de14b0f154ba74b648008"
+          },
+          "group": {
+            "name": "Pillar",
+            "look": "Ivory"
           }
         },
         "JAIL_BARS": {
@@ -1016,6 +1161,9 @@
             "sourceSha256": "8dbf1cbcac187b2771fc025547756f8f72b4fa9d9aa2db3b7376747d15a27aac",
             "candidateSha256": "713a49529b5aba87cea458cd7ca96e81488172276fca519d2a61a1f9f881caf4",
             "selectionSha256": "538dc08e744845c5f43faf12397eeb13304c1678dd212b30afebd54a054b14c0"
+          },
+          "group": {
+            "name": "Jail bars"
           }
         },
         "JAIL_DOOR": {
@@ -1043,6 +1191,10 @@
             "sourceSha256": "8dbf1cbcac187b2771fc025547756f8f72b4fa9d9aa2db3b7376747d15a27aac",
             "candidateSha256": "1f1b2d1e986b0c2f2a871268a96291aa670d6f66d01ec1bc986acb17fb6636cf",
             "selectionSha256": "4d346ed62372e46570fb83f221990e206042beac556c2c31e8412cab35c5f745"
+          },
+          "group": {
+            "name": "Jail bars",
+            "look": "Door"
           }
         },
         "JAIL_DOORWAY": {
@@ -1073,7 +1225,11 @@
           },
           "solid": [
             "#.#"
-          ]
+          ],
+          "group": {
+            "name": "Jail bars",
+            "look": "Doorway"
+          }
         },
         "JAIL_SIDE_BARS_LEFT": {
           "x": 1,
@@ -1100,6 +1256,11 @@
             "sourceSha256": "8dbf1cbcac187b2771fc025547756f8f72b4fa9d9aa2db3b7376747d15a27aac",
             "candidateSha256": "39c8107b2c38e1fbeabff8ee4829af9fb93bc8e61583f09c5a686c446fee5527",
             "selectionSha256": "f8016c91c3c5c16943dd1764d99ac57dbf45fc0a989ae74eac8bb8597076ca7a"
+          },
+          "group": {
+            "name": "Jail bars",
+            "look": "Side",
+            "facing": "left"
           }
         },
         "JAIL_SIDE_BARS_RIGHT": {
@@ -1127,6 +1288,11 @@
             "sourceSha256": "8dbf1cbcac187b2771fc025547756f8f72b4fa9d9aa2db3b7376747d15a27aac",
             "candidateSha256": "bef0639a58e482757443d68d7724e8afb2858a0d2c01ed51b2a06353799dc72a",
             "selectionSha256": "dfa0fd62fb5fe9179efacbe5510340da3339c569bb99937a8ab38a714e9df62a"
+          },
+          "group": {
+            "name": "Jail bars",
+            "look": "Side",
+            "facing": "right"
           }
         },
         "LOOM_WITH_RED_CLOTH": {
@@ -1154,6 +1320,10 @@
             "sourceSha256": "8dbf1cbcac187b2771fc025547756f8f72b4fa9d9aa2db3b7376747d15a27aac",
             "candidateSha256": "a0b60a02f06463672ba53fec06e254960935bdc6fb31e85ce62b6917492c6e6b",
             "selectionSha256": "ecb5720ad630312df9da9d70d929ddb37520f642c91f1249f47c77254a977fcb"
+          },
+          "group": {
+            "name": "Loom",
+            "look": "Red cloth"
           }
         },
         "PILE_OF_BONES": {
@@ -1181,6 +1351,9 @@
             "sourceSha256": "8dbf1cbcac187b2771fc025547756f8f72b4fa9d9aa2db3b7376747d15a27aac",
             "candidateSha256": "a47f70a2c6065bef6bbf30a93669e5c028e3bba51e21c80905d7d01604dba184",
             "selectionSha256": "2e60e986eeab1a92058d3962ed2beb2fdfe7a57f285eae69dfa3fa76920f0646"
+          },
+          "group": {
+            "name": "Pile of bones"
           }
         },
         "PILE_OF_SKULLS": {
@@ -1208,6 +1381,10 @@
             "sourceSha256": "8dbf1cbcac187b2771fc025547756f8f72b4fa9d9aa2db3b7376747d15a27aac",
             "candidateSha256": "15b18ed7ebfbace8005d9bfb5349b3fd0c3f60f883b7e24f068683cb1da11700",
             "selectionSha256": "6e1faf3be85a77191c7826fe94e1fbc9974024eef4d1906f5d76880106b53287"
+          },
+          "group": {
+            "name": "Pile of bones",
+            "look": "Skulls"
           }
         },
         "PORTRAIT_OF_A_KING_IN_BLUE": {
@@ -1235,6 +1412,10 @@
             "sourceSha256": "8dbf1cbcac187b2771fc025547756f8f72b4fa9d9aa2db3b7376747d15a27aac",
             "candidateSha256": "9b6727ffec16e1e227d5fe5d8a3977a8b8cba2cba87e15014c445afb426e79ff",
             "selectionSha256": "9b40a8445d81dd56cfc005f052d8b9e6009047e847b353424e51a6d9ada6c62e"
+          },
+          "group": {
+            "name": "Portrait",
+            "look": "King in blue"
           }
         },
         "PORTRAIT_OF_A_KING_IN_PURPLE": {
@@ -1262,6 +1443,10 @@
             "sourceSha256": "8dbf1cbcac187b2771fc025547756f8f72b4fa9d9aa2db3b7376747d15a27aac",
             "candidateSha256": "a7506ba5e915b3e30e3a2835e0e1bdb9bb0e9bda60d56d9827861e78e0e1c8fe",
             "selectionSha256": "1c615c5b194f4e9ad0121a60dad359d4cc61c1a86925b5abbd291f6930b46d68"
+          },
+          "group": {
+            "name": "Portrait",
+            "look": "King in purple"
           }
         },
         "PORTRAIT_OF_A_KNIGHT_WITH_GREEN_PLUME": {
@@ -1289,6 +1474,10 @@
             "sourceSha256": "8dbf1cbcac187b2771fc025547756f8f72b4fa9d9aa2db3b7376747d15a27aac",
             "candidateSha256": "254c839b7872ddbe9e43f8a3a36c627c418d4c41840fa6a23f5b7d46ab2e6d22",
             "selectionSha256": "f5fcd43b07b69e46c7431be0cdc17771004d0cd681eab6bd3d7d73cf6205a742"
+          },
+          "group": {
+            "name": "Portrait",
+            "look": "Knight, green plume"
           }
         },
         "PORTRAIT_OF_A_KNIGHT_WITH_RED_PLUME": {
@@ -1316,6 +1505,10 @@
             "sourceSha256": "8dbf1cbcac187b2771fc025547756f8f72b4fa9d9aa2db3b7376747d15a27aac",
             "candidateSha256": "84209bf00d93a52b500c5b7779d5d2c2edcd9caa884cdd94e92e55f1677fc836",
             "selectionSha256": "7d8c5c8d1fff29752a1a1b1da4b6970b79b5c8ec4b8b5ce24c71d834932b4c1a"
+          },
+          "group": {
+            "name": "Portrait",
+            "look": "Knight, red plume"
           }
         },
         "PORTRAIT_OF_A_QUEEN_IN_GOLD": {
@@ -1343,6 +1536,10 @@
             "sourceSha256": "8dbf1cbcac187b2771fc025547756f8f72b4fa9d9aa2db3b7376747d15a27aac",
             "candidateSha256": "f0637093e08272c286f3f2c2ec68170158eef7dae851992a64e66a54039c9e0e",
             "selectionSha256": "f3ed41f5d6d28e7c8dec7ded59cfe969caca6deb518416d7418d9939fa2981be"
+          },
+          "group": {
+            "name": "Portrait",
+            "look": "Queen in gold"
           }
         },
         "PORTRAIT_OF_A_QUEEN_IN_PINK": {
@@ -1370,6 +1567,10 @@
             "sourceSha256": "8dbf1cbcac187b2771fc025547756f8f72b4fa9d9aa2db3b7376747d15a27aac",
             "candidateSha256": "0c1b2168a7365039e187cce59d01835c8559bbf62e3ea2c3f7fb0372cf3e09bf",
             "selectionSha256": "ecf53b32ad28a0ebab1ab8d13c959b5652307e7adb0ab51191df226b689f10bf"
+          },
+          "group": {
+            "name": "Portrait",
+            "look": "Queen in pink"
           }
         },
         "PURPLE_THRONE_E": {
@@ -1398,7 +1599,12 @@
             "candidateSha256": "75ffe2f738c7e71e864a02833967561d4f9a17ac88772b7f9fd486354dfbf8ce",
             "selectionSha256": "79fed8638bacb8ebc614f911515ea982a120cf8ae4961c319948c69dc8cd8ab0"
           },
-          "seat": "right"
+          "seat": "right",
+          "group": {
+            "name": "Throne",
+            "look": "Purple",
+            "facing": "right"
+          }
         },
         "PURPLE_THRONE_S": {
           "x": 12,
@@ -1426,7 +1632,12 @@
             "candidateSha256": "62ea228953c82452e254b85a06d6fa9c06244c9964440cd306c14b72297d6e70",
             "selectionSha256": "37b24b6d6968885c60b4bbd584035ff89c741a473d64c36b6ecb8b7d505e0463"
           },
-          "seat": "down"
+          "seat": "down",
+          "group": {
+            "name": "Throne",
+            "look": "Purple",
+            "facing": "front"
+          }
         },
         "PURPLE_THRONE_W": {
           "x": 4,
@@ -1454,7 +1665,12 @@
             "candidateSha256": "0f16fd55b3970321910bb74721ce93a7fa4b7dd1bca4c997d78d07894c9996ca",
             "selectionSha256": "6743ac8f89f1184d38b0e5df0233bb308e30e2dac8cc5ec444ad9f148bfcb6c5"
           },
-          "seat": "left"
+          "seat": "left",
+          "group": {
+            "name": "Throne",
+            "look": "Purple",
+            "facing": "left"
+          }
         },
         "PURPLE_VINE_PILLAR": {
           "x": 3,
@@ -1481,6 +1697,10 @@
             "sourceSha256": "8dbf1cbcac187b2771fc025547756f8f72b4fa9d9aa2db3b7376747d15a27aac",
             "candidateSha256": "f5f3eb49c9cc1ab7e9e880fc90a15699fc9ff28bbfee2f37e69c399844d0eceb",
             "selectionSha256": "9315956192859d4a5f5b475c8929b6cf259454f1c62067005b690e04c9de2c1d"
+          },
+          "group": {
+            "name": "Vine pillar",
+            "look": "Purple"
           }
         },
         "RED_DRAPES_CLOSED": {
@@ -1508,6 +1728,10 @@
             "sourceSha256": "8dbf1cbcac187b2771fc025547756f8f72b4fa9d9aa2db3b7376747d15a27aac",
             "candidateSha256": "256ce107763ac5f3e46adf081f9880941e9f06dae29cd2523107fef54a491ceb",
             "selectionSha256": "660d9217ca3be865622c5a61c4343d9fcc1af897d96dbead7af433e4be858b67"
+          },
+          "group": {
+            "name": "Drapes",
+            "look": "Red, closed"
           }
         },
         "RED_DRAPES_OPEN": {
@@ -1535,6 +1759,10 @@
             "sourceSha256": "8dbf1cbcac187b2771fc025547756f8f72b4fa9d9aa2db3b7376747d15a27aac",
             "candidateSha256": "a8ca76c8602f0e16d5c8bd39c069a2aa660eaed174604b31e66e7aa14a45a80e",
             "selectionSha256": "be92648fa3441e0abd8ece8b606fa0514897d2db0fdcabc1fa093ac32fed4383"
+          },
+          "group": {
+            "name": "Drapes",
+            "look": "Red, open"
           }
         },
         "RED_FOLDING_SCREEN": {
@@ -1562,6 +1790,10 @@
             "sourceSha256": "8dbf1cbcac187b2771fc025547756f8f72b4fa9d9aa2db3b7376747d15a27aac",
             "candidateSha256": "0790bb5e5991772170021caff92161b6b916c3a6fe37eb4a2d6307e60bd216a6",
             "selectionSha256": "23b61226b629b299bd5f147bdffae0373cef6a08ed9cc2903d0a10603bc8a77b"
+          },
+          "group": {
+            "name": "Folding screen",
+            "look": "Red"
           }
         },
         "RED_SWAG": {
@@ -1589,6 +1821,10 @@
             "sourceSha256": "8dbf1cbcac187b2771fc025547756f8f72b4fa9d9aa2db3b7376747d15a27aac",
             "candidateSha256": "f3baf90ddf92300b6433d67e5801def721453b8b41d5a451feb067acbb23d27b",
             "selectionSha256": "d8163f3781fcc6113a606dc597470eded2fdc82c553576e486fac1805306baa2"
+          },
+          "group": {
+            "name": "Swag",
+            "look": "Red"
           }
         },
         "RED_THRONE_E": {
@@ -1617,7 +1853,12 @@
             "candidateSha256": "d528ab0682659e77167ce359fed65539d96da8f21bd06269b7e0dc389a653f3d",
             "selectionSha256": "e5d644a7e7d9b2683ce6d8e8389b341d89fc2a1270812e3b2d95981a09ab7975"
           },
-          "seat": "right"
+          "seat": "right",
+          "group": {
+            "name": "Throne",
+            "look": "Red",
+            "facing": "right"
+          }
         },
         "RED_THRONE_S": {
           "x": 14,
@@ -1645,7 +1886,12 @@
             "candidateSha256": "37541ca75048ffff3000542b27dcc8c275cd5900780e6713b4047dc9ca472c96",
             "selectionSha256": "8adedfb2256b2ee848b3e9a0f4ae41dd3ffa6ca8229f7493fd62171e23291b7e"
           },
-          "seat": "down"
+          "seat": "down",
+          "group": {
+            "name": "Throne",
+            "look": "Red",
+            "facing": "front"
+          }
         },
         "RED_THRONE_W": {
           "x": 7,
@@ -1673,7 +1919,12 @@
             "candidateSha256": "90a6b5f1e0d715be7e7004001a2505261c8ac994e8f2078d639a50ce98cf52df",
             "selectionSha256": "5e8a5302061bbbd7e6ae1e609244f1600736ba20051fcbc9be7a274c0c3ccc8b"
           },
-          "seat": "left"
+          "seat": "left",
+          "group": {
+            "name": "Throne",
+            "look": "Red",
+            "facing": "left"
+          }
         },
         "RED_VINE_PILLAR": {
           "x": 4,
@@ -1700,6 +1951,10 @@
             "sourceSha256": "8dbf1cbcac187b2771fc025547756f8f72b4fa9d9aa2db3b7376747d15a27aac",
             "candidateSha256": "ad22a89477b2a61bfbda50c5d9acf7491b0f398063cc81ffb46522b86f8d9dd4",
             "selectionSha256": "b63c8b37d86e80d1627afbd5ef504d1f6ad6c48120bcdf08ff726e0eb2fed791"
+          },
+          "group": {
+            "name": "Vine pillar",
+            "look": "Red"
           }
         },
         "ROUND_STONE_SLAB": {
@@ -1727,6 +1982,10 @@
             "sourceSha256": "8dbf1cbcac187b2771fc025547756f8f72b4fa9d9aa2db3b7376747d15a27aac",
             "candidateSha256": "639bbbee7c6fc9a00c83b311717ac29ab31236ed7566697b762f8650bd3645c5",
             "selectionSha256": "32fb8eb69f990ee22026bc39078eb9ae79640ae64db03dc1b2c5c48038196962"
+          },
+          "group": {
+            "name": "Stone slab",
+            "look": "Round"
           }
         },
         "SANDSTONE_PILLAR": {
@@ -1754,6 +2013,10 @@
             "sourceSha256": "8dbf1cbcac187b2771fc025547756f8f72b4fa9d9aa2db3b7376747d15a27aac",
             "candidateSha256": "56d95e0137d862357e3577f38ec4da6cfc6aa3fd082ad75d951bb46de50ff4cb",
             "selectionSha256": "109496173da3bbb08187879edf99d8a4f4a968c5f626d4b56a6f14ed510da30a"
+          },
+          "group": {
+            "name": "Pillar",
+            "look": "Sandstone"
           }
         },
         "SANDSTONE_WOLF": {
@@ -1781,6 +2044,10 @@
             "sourceSha256": "8dbf1cbcac187b2771fc025547756f8f72b4fa9d9aa2db3b7376747d15a27aac",
             "candidateSha256": "4ac69c56ea8a187ff7af1e4e8603e8bf188723d36229781b731f6b453d290b71",
             "selectionSha256": "f3a68c3913376469749478d6ce5dba61f2b61b7a49f4b5ba1d3570d73f75c2c2"
+          },
+          "group": {
+            "name": "Stone wolf",
+            "look": "Sandstone"
           }
         },
         "SILVER_PILLAR": {
@@ -1808,6 +2075,10 @@
             "sourceSha256": "8dbf1cbcac187b2771fc025547756f8f72b4fa9d9aa2db3b7376747d15a27aac",
             "candidateSha256": "9389efe1817bd390f251d523079b2415271fdfb821b366e3ffdc2c95a6465e27",
             "selectionSha256": "fd3a0eab87e0e9cdb2ef6a7cc6cedc422e5d8a879b26e660a444c5fadbed56bb"
+          },
+          "group": {
+            "name": "Pillar",
+            "look": "Silver"
           }
         },
         "SKELETON_IN_CHAINS": {
@@ -1862,6 +2133,10 @@
             "sourceSha256": "8dbf1cbcac187b2771fc025547756f8f72b4fa9d9aa2db3b7376747d15a27aac",
             "candidateSha256": "fd2c43e4ce2cfef494173c5e5fd39542bbc5f361126837519e943e3bc46c9ffb",
             "selectionSha256": "5fe4983d910e46849fe939185ae6f8c3a0b3b54a0142a25cb475a07269020b81"
+          },
+          "group": {
+            "name": "Pillar",
+            "look": "Slim, black"
           }
         },
         "SLIM_GRAY_PILLAR": {
@@ -1889,6 +2164,10 @@
             "sourceSha256": "8dbf1cbcac187b2771fc025547756f8f72b4fa9d9aa2db3b7376747d15a27aac",
             "candidateSha256": "17b2b0fd358f1af16302a6f8094fed268c184c1d0eb8585884616a5d0cf9348e",
             "selectionSha256": "f1dc437f4c0d40f3ea29cfc335581b96ae6367d762441f8b01bc5a4f08ffc8ec"
+          },
+          "group": {
+            "name": "Pillar",
+            "look": "Slim, gray"
           }
         },
         "SLIM_IVORY_PILLAR": {
@@ -1916,6 +2195,10 @@
             "sourceSha256": "8dbf1cbcac187b2771fc025547756f8f72b4fa9d9aa2db3b7376747d15a27aac",
             "candidateSha256": "0659073ab746d6c03de48157893d7331d02e5a936db9de8434ff48b7721a926f",
             "selectionSha256": "16565a688838c75abbf1d2841c42bd2c2b603e2a5d9537315a7c9d2fe942d00d"
+          },
+          "group": {
+            "name": "Pillar",
+            "look": "Slim, ivory"
           }
         },
         "SQUARE_STONE_SLAB": {
@@ -1943,6 +2226,10 @@
             "sourceSha256": "8dbf1cbcac187b2771fc025547756f8f72b4fa9d9aa2db3b7376747d15a27aac",
             "candidateSha256": "59a62e3cf6b5ca45927060201db895a9d5bc480ffa1e889c749921407b7502e2",
             "selectionSha256": "1163ac2fcc637b884f33481142c64ea13f9c4a9173698e25a830be85736a1efb"
+          },
+          "group": {
+            "name": "Stone slab",
+            "look": "Square"
           }
         },
         "STAIRCASE_RISING_E": {
@@ -1970,6 +2257,11 @@
             "sourceSha256": "8dbf1cbcac187b2771fc025547756f8f72b4fa9d9aa2db3b7376747d15a27aac",
             "candidateSha256": "178105ed646e727b6852d8ed38103cd672844b575c6cd43cecd487184e06f50a",
             "selectionSha256": "86edaad26735344533230d510ad7e556de501528280027376d04d67dd79b2984"
+          },
+          "group": {
+            "name": "Staircase",
+            "look": "Side",
+            "facing": "right"
           }
         },
         "STAIRCASE_RISING_W": {
@@ -1997,6 +2289,11 @@
             "sourceSha256": "8dbf1cbcac187b2771fc025547756f8f72b4fa9d9aa2db3b7376747d15a27aac",
             "candidateSha256": "e3305b39ce01b305674501118fe2bf2963eb115f85fc6d08905c7188c36799ae",
             "selectionSha256": "cdf0fe4b40f7671eec909b761955ecf9f595cc813a20fab2064ed610b15f38d0"
+          },
+          "group": {
+            "name": "Staircase",
+            "look": "Side",
+            "facing": "left"
           }
         },
         "STONE_ALTAR": {
@@ -2052,7 +2349,12 @@
             "candidateSha256": "09ca10f5f07209af3ff2f4ce795dbbd89e38d474030e74900b38e98dafcdb5e7",
             "selectionSha256": "fa8640eda2a882eb2016174076af68c5fe0f08feb9010558a9f220fbc296e14f"
           },
-          "seat": "up"
+          "seat": "up",
+          "group": {
+            "name": "Throne",
+            "look": "From behind",
+            "facing": "back"
+          }
         },
         "WALL_CHAINS": {
           "x": 13,
@@ -2160,6 +2462,10 @@
             "sourceSha256": "8dbf1cbcac187b2771fc025547756f8f72b4fa9d9aa2db3b7376747d15a27aac",
             "candidateSha256": "c04faa75a8ad6c2cf06d5f3b49f5cfb4e350f71acd55cc68f133c3354619038c",
             "selectionSha256": "6b3eb8888bbd06c24c08c7aa0ce5046eb8487bce542cd73231a011e5199f5d6a"
+          },
+          "group": {
+            "name": "Wall torch",
+            "look": "Lit"
           }
         },
         "WALL_TORCH_LIT_B": {
@@ -2187,6 +2493,11 @@
             "sourceSha256": "8dbf1cbcac187b2771fc025547756f8f72b4fa9d9aa2db3b7376747d15a27aac",
             "candidateSha256": "a0acb8ff06e4280bf465a6abe0ea43779a1936d1f20242cefd4be129b6f72aa1",
             "selectionSha256": "3ce86d8d43afe228e96a10019c2265fe0b7e3f7ebb40fc47ee7afb2694c716e9"
+          },
+          "group": {
+            "name": "Wall torch",
+            "look": "Lit",
+            "like": "WALL_TORCH_LIT_A"
           }
         },
         "WALL_TORCH_LIT_C": {
@@ -2214,6 +2525,11 @@
             "sourceSha256": "8dbf1cbcac187b2771fc025547756f8f72b4fa9d9aa2db3b7376747d15a27aac",
             "candidateSha256": "76592c1a50aca0e58cb40a47c605dce46b70165d9a7ca2d00b415545e12f486c",
             "selectionSha256": "460025b7dbfb83cd08541607c795296a5785f3ca717689d6c604e1f8eaed99bb"
+          },
+          "group": {
+            "name": "Wall torch",
+            "look": "Lit",
+            "like": "WALL_TORCH_LIT_A"
           }
         },
         "WALL_TORCH_UNLIT": {
@@ -2241,6 +2557,10 @@
             "sourceSha256": "8dbf1cbcac187b2771fc025547756f8f72b4fa9d9aa2db3b7376747d15a27aac",
             "candidateSha256": "e4ea6d8e5d71bc0247c8ac8eb8f0217585b78b606b0fc2fda9ec1df8156a0c09",
             "selectionSha256": "1e9ed4e482606d9dfd7a9761582f0279b0fd5122c355422350f80ddcde33e0bf"
+          },
+          "group": {
+            "name": "Wall torch",
+            "look": "Out"
           }
         },
         "WHITE_DRAPES_OPEN": {
@@ -2268,6 +2588,10 @@
             "sourceSha256": "8dbf1cbcac187b2771fc025547756f8f72b4fa9d9aa2db3b7376747d15a27aac",
             "candidateSha256": "6436964dd6b71dcd721739f922670220cfe3cf8e49764bd2cd9ebd515bb5de0e",
             "selectionSha256": "ed4e924c5de0648065e7f920f08261a3820d8d384be46bcb4746c04c035eb500"
+          },
+          "group": {
+            "name": "Drapes",
+            "look": "White, open"
           }
         },
         "WHITE_FOLDING_SCREEN": {
@@ -2295,6 +2619,10 @@
             "sourceSha256": "8dbf1cbcac187b2771fc025547756f8f72b4fa9d9aa2db3b7376747d15a27aac",
             "candidateSha256": "546e2d2d40aaa1493afd8e6c343c0cd24cccdb5ee3ff51f1457ac9e424b702f5",
             "selectionSha256": "e1e253229dd79d53b1b46b127683780c4dc167bdfb58850eeb8765825637572a"
+          },
+          "group": {
+            "name": "Folding screen",
+            "look": "White"
           }
         },
         "WHITE_STONE_WOLF": {
@@ -2322,6 +2650,10 @@
             "sourceSha256": "8dbf1cbcac187b2771fc025547756f8f72b4fa9d9aa2db3b7376747d15a27aac",
             "candidateSha256": "d886ccfa0b9dd71241996b079fa015fb335362f1fda1a70a6cceedc03b429220",
             "selectionSha256": "dd8db2ab3999747b89146c25ff5bec4990897619475fbd380a92c37ab055f5ff"
+          },
+          "group": {
+            "name": "Stone wolf",
+            "look": "White"
           }
         },
         "WHITE_THRONE_E": {
@@ -2350,7 +2682,12 @@
             "candidateSha256": "f648cc86337f5bde32144cf94d46a7ce7b9b60d056afe56a631345ebef9afd1f",
             "selectionSha256": "567cb27afdd207af59ad398ccfd066918ea036394548d3e4869817486eeb1af7"
           },
-          "seat": "right"
+          "seat": "right",
+          "group": {
+            "name": "Throne",
+            "look": "White",
+            "facing": "right"
+          }
         },
         "WHITE_THRONE_S": {
           "x": 7,
@@ -2378,7 +2715,12 @@
             "candidateSha256": "195b92087a01a8307893d24dd1f23fca024010b6228d4aed406d88b93b5097a3",
             "selectionSha256": "e099ce5702c6e512be1506ed3f5b3f0f6a68a2d8c07b57a234a058787421d5c0"
           },
-          "seat": "down"
+          "seat": "down",
+          "group": {
+            "name": "Throne",
+            "look": "White",
+            "facing": "front"
+          }
         },
         "WHITE_THRONE_W": {
           "x": 14,
@@ -2406,7 +2748,12 @@
             "candidateSha256": "34f915d7b69273d778b5972005ea6b010e3bf556761591c4a05de631c68c0181",
             "selectionSha256": "52550f3950e3edd2fe849ee4e2c8c2bf12d859549b6d64476794c21fa156d4dd"
           },
-          "seat": "left"
+          "seat": "left",
+          "group": {
+            "name": "Throne",
+            "look": "White",
+            "facing": "left"
+          }
         },
         "WHITE_VINE_PILLAR": {
           "x": 5,
@@ -2433,6 +2780,10 @@
             "sourceSha256": "8dbf1cbcac187b2771fc025547756f8f72b4fa9d9aa2db3b7376747d15a27aac",
             "candidateSha256": "3eb3f29a9db3a291dba6ad7e6131d46ae80f69354c762e7ec14082b76d3c1225",
             "selectionSha256": "7f06fa1937e9f7252b6c854089d4d2120e8bf00a637c4b86c90165794449d2ac"
+          },
+          "group": {
+            "name": "Vine pillar",
+            "look": "White"
           }
         }
       }
@@ -2470,6 +2821,10 @@
             "sourceSha256": "0fa9a1a5ef64acf69aeeb8d4ea623b2347d229184f49d904965c5aa14f195940",
             "candidateSha256": "22d76bff741f1625b64c46e8eef29da3efc5e0cbf1bcf2397a01dee0d9d1d843",
             "selectionSha256": "52f833eb1000f50eef1e10adaa7c7ebb407dda83ec8e86e832cf133a661c33fc"
+          },
+          "group": {
+            "name": "Banner",
+            "look": "Blue, tower"
           }
         },
         "BLUE_SHIELD_AND_SWORDS": {
@@ -2497,6 +2852,10 @@
             "sourceSha256": "0fa9a1a5ef64acf69aeeb8d4ea623b2347d229184f49d904965c5aa14f195940",
             "candidateSha256": "d4787ac14bdc4c6488101ddd49a1f567959beef12ac353f4aa27cc1f5ec23261",
             "selectionSha256": "cfe12621587d296f2c3572e1832231b06efde1f6838f1a96a30218b550d26d54"
+          },
+          "group": {
+            "name": "Shield and swords",
+            "look": "Blue"
           }
         },
         "GREEN_BANNER_WITH_TREE": {
@@ -2524,6 +2883,10 @@
             "sourceSha256": "0fa9a1a5ef64acf69aeeb8d4ea623b2347d229184f49d904965c5aa14f195940",
             "candidateSha256": "ade3b1384bf3b9778eb49766c07f055b0efacfc77a6d02510294c03ffb0d33dd",
             "selectionSha256": "17403b94998d41a51bf296f39b217a7cb8ee67ae60b0672d1c4e846227177d38"
+          },
+          "group": {
+            "name": "Banner",
+            "look": "Green, tree"
           }
         },
         "PURPLE_BANNER_WITH_STAR": {
@@ -2551,6 +2914,10 @@
             "sourceSha256": "0fa9a1a5ef64acf69aeeb8d4ea623b2347d229184f49d904965c5aa14f195940",
             "candidateSha256": "3667366c0337af5f163f07f35e916c0502285d63384eeb4108cbce8a5907b10e",
             "selectionSha256": "a9166e3ed11a5061725d0144d3a0e361fd4837b32ee99a23a0003c58c92d66f1"
+          },
+          "group": {
+            "name": "Banner",
+            "look": "Purple, star"
           }
         },
         "RED_BANNER_WITH_CROWN": {
@@ -2578,6 +2945,10 @@
             "sourceSha256": "0fa9a1a5ef64acf69aeeb8d4ea623b2347d229184f49d904965c5aa14f195940",
             "candidateSha256": "27ac6a7abe1d182a2a079da4aa8336f15d7aa5ca4e39c77c56adf1cedb8c0d74",
             "selectionSha256": "cf7f205efb945b0d09a652a34895e02e9c868ccd475ca4be589254a3ea3e35f0"
+          },
+          "group": {
+            "name": "Banner",
+            "look": "Red, crown"
           }
         },
         "RED_SHIELD_AND_SWORDS": {
@@ -2605,6 +2976,10 @@
             "sourceSha256": "0fa9a1a5ef64acf69aeeb8d4ea623b2347d229184f49d904965c5aa14f195940",
             "candidateSha256": "a4f9287ce76b9b1d24e7c13cea75739a198d8789dce6c6626e7c34287df94d45",
             "selectionSha256": "9c48d75e61a2c8cb4da91c5a11ebfcfb7b6f230922e218bd0942081345b71b89"
+          },
+          "group": {
+            "name": "Shield and swords",
+            "look": "Red"
           }
         },
         "SUIT_OF_ARMOR": {
@@ -2696,6 +3071,10 @@
             "sourceSha256": "60508c767f2f604c1e212d47a6e5c760e6a97f25aa5cd83f3107b4290fca3ddc",
             "candidateSha256": "bdaf8ab2d9a6b5116dbb05f54eaa3685763cc122ee397562ee05c53cb1b8a600",
             "selectionSha256": "f3e26827d6f3e2066face5b507b564f96d13302f41d4cce1b17e92db35fd82f4"
+          },
+          "group": {
+            "name": "Arched doors",
+            "look": "Brown"
           }
         },
         "ARCHED_DOORS_DARK": {
@@ -2723,6 +3102,10 @@
             "sourceSha256": "60508c767f2f604c1e212d47a6e5c760e6a97f25aa5cd83f3107b4290fca3ddc",
             "candidateSha256": "71258f2335ad8aecc2e7d1ae6f31c6c7611f9936ed55910024b195a7e51bfb8c",
             "selectionSha256": "e94dc8e6937af3dba5d8d69b7f40b178bce4f94d2c4e0e2526459bb5d776bb74"
+          },
+          "group": {
+            "name": "Arched doors",
+            "look": "Dark"
           }
         },
         "BANQUET_TABLE": {
@@ -2750,6 +3133,9 @@
             "sourceSha256": "60508c767f2f604c1e212d47a6e5c760e6a97f25aa5cd83f3107b4290fca3ddc",
             "candidateSha256": "942ef4d97aae054ea50e9f8814164ae84162c584def3745627cc63ba578f2cf5",
             "selectionSha256": "9fec5c990bd3af01efa025c6b71655114b2f809a3d15d1ffa4a5acb2976e4dc1"
+          },
+          "group": {
+            "name": "Banquet table"
           },
           "stretch": {
             "across": {},
@@ -2782,6 +3168,10 @@
             "candidateSha256": "817d6c1b38c6e9beac9391cd6e3f07441f345f93848d2af5e8265d50e06b38dd",
             "selectionSha256": "d693bce961d6ff9e19a803268410b390e4b6326b7b04e1acc031eb9ff6f04378"
           },
+          "group": {
+            "name": "Banquet table",
+            "look": "With a cloth"
+          },
           "stretch": {
             "across": {},
             "down": {}
@@ -2812,6 +3202,10 @@
             "sourceSha256": "60508c767f2f604c1e212d47a6e5c760e6a97f25aa5cd83f3107b4290fca3ddc",
             "candidateSha256": "bc1d2c93639378d0b8d0b76dff2842ab8897a0e4b37c80b866abfa5d215e9ddf",
             "selectionSha256": "8be6d32583531ab4aac56d7f6c19bf09a91227c4d30531b273401dd4c8cd3c90"
+          },
+          "group": {
+            "name": "Pillar",
+            "look": "Bronze"
           }
         },
         "DARK_DRAWBRIDGE": {
@@ -2839,6 +3233,10 @@
             "sourceSha256": "60508c767f2f604c1e212d47a6e5c760e6a97f25aa5cd83f3107b4290fca3ddc",
             "candidateSha256": "d583ca3b0dbbb0eaa66b69751688a78e572740a55c84b83364be76abdb6f5765",
             "selectionSha256": "2db3217e27e1779ff2541a19e889cda7596de43ec572892df410444104fe6321"
+          },
+          "group": {
+            "name": "Drawbridge",
+            "look": "Dark"
           }
         },
         "LIGHT_DRAWBRIDGE": {
@@ -2866,6 +3264,10 @@
             "sourceSha256": "60508c767f2f604c1e212d47a6e5c760e6a97f25aa5cd83f3107b4290fca3ddc",
             "candidateSha256": "cf39ec63f5f30a33488ab6f384faddcecb46daac2f9a1be5914c65ff06f943cf",
             "selectionSha256": "0499e99b5f1fb7aaa6c2478fe6587e821d2da72c42f92bc48ba7156fa0a21921"
+          },
+          "group": {
+            "name": "Drawbridge",
+            "look": "Light"
           }
         },
         "LOOM_EMPTY": {
@@ -2893,6 +3295,10 @@
             "sourceSha256": "60508c767f2f604c1e212d47a6e5c760e6a97f25aa5cd83f3107b4290fca3ddc",
             "candidateSha256": "c7d0e3584d70f9fcfb36353a7211bf13615fc374f912571facd486d966b463e9",
             "selectionSha256": "f2b907c5591c6eb7f931b5f1d97df4b938c3c3f569e6171ba55c3c0d7a3fc749"
+          },
+          "group": {
+            "name": "Loom",
+            "look": "Empty"
           }
         },
         "LOOM_WITH_BLUE_CLOTH": {
@@ -2920,6 +3326,10 @@
             "sourceSha256": "60508c767f2f604c1e212d47a6e5c760e6a97f25aa5cd83f3107b4290fca3ddc",
             "candidateSha256": "145be5386663a7cd09b32e9b0fab12d5e57cc83193ee8f2d61b875d08cc540a8",
             "selectionSha256": "7ead3bd53aad4456287a249deffd42f4367a22654ca6fb6f35fd347966f648bf"
+          },
+          "group": {
+            "name": "Loom",
+            "look": "Blue cloth"
           }
         },
         "LOOM_WITH_GREEN_CLOTH": {
@@ -2947,6 +3357,10 @@
             "sourceSha256": "60508c767f2f604c1e212d47a6e5c760e6a97f25aa5cd83f3107b4290fca3ddc",
             "candidateSha256": "7f9262c3fdf2b9bc109c6dd41f52aaa6176e1383ee43d89b97b732c0c65e4079",
             "selectionSha256": "7eb9828d5256d189132c4a6ecf574ac652eeae84e998df085d578615ded4e659"
+          },
+          "group": {
+            "name": "Loom",
+            "look": "Green cloth"
           }
         },
         "OAK_FIREPLACE_BURNING_A": {
@@ -2974,6 +3388,10 @@
             "sourceSha256": "60508c767f2f604c1e212d47a6e5c760e6a97f25aa5cd83f3107b4290fca3ddc",
             "candidateSha256": "b21da96c17d394f56cc8c46d5a5e77c173d84803749de111ec4f3024b486e62d",
             "selectionSha256": "e598a19f4183240ab091412f30be72754c0308fc92ef9541b00a266cc16ed6cb"
+          },
+          "group": {
+            "name": "Oak fireplace",
+            "look": "Burning"
           }
         },
         "OAK_FIREPLACE_BURNING_B": {
@@ -3001,6 +3419,11 @@
             "sourceSha256": "60508c767f2f604c1e212d47a6e5c760e6a97f25aa5cd83f3107b4290fca3ddc",
             "candidateSha256": "162b4cfb078aece49e8e36eb661013cc4e7f2b066bb4dc964101f17338686393",
             "selectionSha256": "2e858c9189674d8df04d7d4524eb8ab59b49498bb0e8c0a70c45737521b757cd"
+          },
+          "group": {
+            "name": "Oak fireplace",
+            "look": "Burning",
+            "like": "OAK_FIREPLACE_BURNING_A"
           }
         },
         "OAK_FIREPLACE_BURNING_C": {
@@ -3028,6 +3451,11 @@
             "sourceSha256": "60508c767f2f604c1e212d47a6e5c760e6a97f25aa5cd83f3107b4290fca3ddc",
             "candidateSha256": "2dceb8d87bc7d410c5ee006a18410a780ca027cdb0f3f31956cf5df60b3dc2f6",
             "selectionSha256": "b4c43e85a7d0ea6c0ccaf75724701701c82a9bbc6c5f6eed1935e29adc70e6f5"
+          },
+          "group": {
+            "name": "Oak fireplace",
+            "look": "Burning",
+            "like": "OAK_FIREPLACE_BURNING_A"
           }
         },
         "OAK_FIREPLACE_OUT": {
@@ -3055,6 +3483,10 @@
             "sourceSha256": "60508c767f2f604c1e212d47a6e5c760e6a97f25aa5cd83f3107b4290fca3ddc",
             "candidateSha256": "cc901b305751dc274b709fe690b7d25148a55524baa16e1e790af5f389530285",
             "selectionSha256": "70b7f86eb8923356ef47c2bbc60e4d162efbad7abb2eff0da7837d071b9bb192"
+          },
+          "group": {
+            "name": "Oak fireplace",
+            "look": "Out"
           }
         },
         "ORNATE_LOW_TABLE": {
@@ -3082,6 +3514,10 @@
             "sourceSha256": "60508c767f2f604c1e212d47a6e5c760e6a97f25aa5cd83f3107b4290fca3ddc",
             "candidateSha256": "90cc0484e46d1667a6ce148e5dcd90149ce02cbbc45aafc0d543b8051ced3e47",
             "selectionSha256": "3d83a7442b26ada08631f53cc73844566144324038c3fdb28d2362b4bdd1fe84"
+          },
+          "group": {
+            "name": "Ornate table",
+            "look": "Low"
           }
         },
         "ORNATE_NARROW_TABLE": {
@@ -3109,6 +3545,10 @@
             "sourceSha256": "60508c767f2f604c1e212d47a6e5c760e6a97f25aa5cd83f3107b4290fca3ddc",
             "candidateSha256": "c19a896967927611d200a43f90e8c9a4febc795d9502c7790a67f1bbd333263c",
             "selectionSha256": "d902131240a917eda76514190d6204c5637c3945ce623387f56809e64fbb5f88"
+          },
+          "group": {
+            "name": "Ornate table",
+            "look": "Narrow"
           }
         },
         "ORNATE_ROUND_TABLE": {
@@ -3136,6 +3576,10 @@
             "sourceSha256": "60508c767f2f604c1e212d47a6e5c760e6a97f25aa5cd83f3107b4290fca3ddc",
             "candidateSha256": "a13ffb86e593861d23e963ad5b00a5b07a4ad36e7350866022a359dcbbb6210b",
             "selectionSha256": "177990f2bf2242c2401cb80c684c3e07e32fc0d6326cb24ce032ecd2ef3b0c36"
+          },
+          "group": {
+            "name": "Ornate table",
+            "look": "Round"
           }
         },
         "ORNATE_SIDE_TABLE": {
@@ -3163,6 +3607,10 @@
             "sourceSha256": "60508c767f2f604c1e212d47a6e5c760e6a97f25aa5cd83f3107b4290fca3ddc",
             "candidateSha256": "e5fea1bd91dbaea89922cdde155952fe0c80c82279a3bc91d4a78da95abed94d",
             "selectionSha256": "e382c4bc1e3447dd4f397d910848941fcc71118bcc90cda159d89816a0e4c929"
+          },
+          "group": {
+            "name": "Ornate table",
+            "look": "Side table"
           }
         },
         "RED_STONE_PILLAR": {
@@ -3190,6 +3638,10 @@
             "sourceSha256": "60508c767f2f604c1e212d47a6e5c760e6a97f25aa5cd83f3107b4290fca3ddc",
             "candidateSha256": "a12f3ae225abca60bb8b5dabfa5690d6f59710089d606ee35054dcf043d90dc8",
             "selectionSha256": "630d9f1e34aaf3644b5685ff92e95af3347529e2af1b56e1e413a57ef213bd2b"
+          },
+          "group": {
+            "name": "Pillar",
+            "look": "Red stone"
           }
         },
         "SPINNING_WHEEL": {
