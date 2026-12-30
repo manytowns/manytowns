@@ -230,7 +230,7 @@ a.ms-button {
   background: var(--ground);
   border: 1px solid var(--line);
   border-radius: 6px;
-  padding: 6px 10px;
+  padding: 6px 8px;
   cursor: pointer;
 }
 .ms-choices button[aria-pressed="true"] {

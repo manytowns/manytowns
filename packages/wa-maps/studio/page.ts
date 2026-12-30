@@ -129,6 +129,7 @@ import {
   facingLike,
   type Look,
   looksOf,
+  looksTogether,
   oneOfEach,
   type PropGroup,
   shelvesByKind,
@@ -618,6 +619,11 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
     const group = groupOf(prop);
     return (group && ofThing.get(thingKey(group))) ?? [];
   };
+  /** For a search, where a thing may stand on two shelves. */
+  const everything = looksTogether(
+    thingShelves.flatMap(({ pieces }) => pieces),
+    groupOf,
+  );
   /** A thing without its look, which is picked after it. */
   const called = (name: string): string => groupOf(name)?.name ?? plain(name);
   const floor = { lay: true, name: "" };
@@ -3172,7 +3178,8 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
     return { ...rest, prefab, ...size };
   }
 
-  const lookName = ({ name }: Look): string => name || "Plain";
+  const lookName = ({ name }: Look): string =>
+    /^\d+$/u.test(name) ? `Number ${name}` : name || "Plain";
 
   /** The other looks of a thing, and the ways this look faces. */
   function variants(prefab: string, change: (prefab: string) => void): HTMLElement[] {
@@ -3194,6 +3201,13 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
       el.addEventListener("click", () => change(prop));
       list.append(el);
     }
+    const facings = choices(
+      now.props.map((one) => ({ value: one.prop, name: FACINGS[one.facing] })),
+      prefab,
+      change,
+    );
+    facings.setAttribute("role", "group");
+    facings.setAttribute("aria-label", "Facing");
     requestAnimationFrame(() => {
       const el = list.querySelector<HTMLElement>("[aria-pressed=true]");
       if (!el || !list.isConnected) return;
@@ -3204,16 +3218,7 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
       ...(looks.length > 1
         ? [h("p", { className: "ms-facts" }, `Look: ${lookName(now)}`), list]
         : []),
-      ...(now.props.length > 1
-        ? [
-            h("p", { className: "ms-facts" }, "Facing"),
-            choices(
-              now.props.map((one) => ({ value: one.prop, name: FACINGS[one.facing] })),
-              prefab,
-              change,
-            ),
-          ]
-        : []),
+      ...(now.props.length > 1 ? [h("p", { className: "ms-facts" }, "Facing"), facings] : []),
     ];
   }
 
@@ -4462,7 +4467,7 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
           groupOf,
         );
       const parts = isSearch
-        ? [{ name: "", pieces: pick(thingShelves.flatMap((s) => s.pieces)) }]
+        ? [{ name: "", pieces: pick(everything) }]
         : (shelf?.parts ?? [{ name: "", pieces: shelf?.pieces ?? [] }])
             .map((part) => ({ name: part.name, pieces: pick(part.pieces) }))
             .filter(({ pieces }) => pieces.length);

@@ -18,7 +18,6 @@ const ALSO: Readonly<Record<string, readonly string[]>> = {
   cooker: ["stove", "oven"],
   couch: ["sofa"],
   cupboard: ["cabinet"],
-  desk: ["writingdesk"],
   fire: ["campfire", "hearth", "fireplace", "brazier"],
   fireplace: ["hearth"],
   garbage: ["trash"],
