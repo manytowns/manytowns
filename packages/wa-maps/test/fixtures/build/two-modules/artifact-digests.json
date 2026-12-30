@@ -23,14 +23,14 @@
       }
     ]
   },
-  "inputSnapshotHash": "24d033ccd4025753d4faedaca8513c29f973bb342af33acba4b64f3f7864031f",
-  "contentHash": "fabcdcdd3ef5330b1d78ce9cc0329bd82fcfe8a45d04396eb8dcd14bcf46d62f",
+  "inputSnapshotHash": "658708d41d0d91e508c1c65fb0e07485d0f94eef40e6a288d6c6823c87425cd3",
+  "contentHash": "21c69ce6080fc426c2e8264e1299af40e789ad58b63a5a6b01e3a6b79a0e52a6",
   "runtimeArtifacts": [
     {
       "path": "ATTRIBUTION.md",
       "role": "attribution",
-      "sha256": "7809c5ca27b658542686ca5e5af3e15a415fdd732cf760c386140dac31829958",
-      "byteLength": 18399
+      "sha256": "c7862c2364fb5178c68679f69e1399565bc1d9aa1f12a9bdecea066df61eab36",
+      "byteLength": 18879
     },
     {
       "path": "credits/lpc-beach-desert/lpc-beach-desert/CREDITS-beach-desert.txt",
@@ -97,6 +97,12 @@
       "role": "attribution",
       "sha256": "b7c88624031adf5fa50ce125e9917ff9f31fd1dad5b63b5abcac809bb997c4e8",
       "byteLength": 761
+    },
+    {
+      "path": "credits/lpc-everyday-garden/CREDITS.txt",
+      "role": "attribution",
+      "sha256": "835bbc90cbf862fea68a42661bd821c8e924a2dcf9d37fa5cd9a0ab3193f7faa",
+      "byteLength": 1125
     },
     {
       "path": "credits/lpc-floors/lpc-floors/CREDITS-floors.txt",
@@ -619,6 +625,12 @@
       "role": "tileset",
       "sha256": "f9e93c1b131f1e9b5fffa3ce1728b7445b8f97a4fbb660ac97a5f4898e50a3fe",
       "byteLength": 1115
+    },
+    {
+      "path": "lobby/tilesets/props-authored-everyday-garden.png",
+      "role": "tileset",
+      "sha256": "b29692cee899ec2a929365caa7cfb7d62bb97098abb55862c561c93fe9158f25",
+      "byteLength": 3543
     },
     {
       "path": "lobby/tilesets/props-authored-everyday-home.png",
@@ -1335,6 +1347,12 @@
       "byteLength": 1115
     },
     {
+      "path": "modules/tilesets/props-authored-everyday-garden.png",
+      "role": "tileset",
+      "sha256": "b29692cee899ec2a929365caa7cfb7d62bb97098abb55862c561c93fe9158f25",
+      "byteLength": 3543
+    },
+    {
       "path": "modules/tilesets/props-authored-everyday-home.png",
       "role": "tileset",
       "sha256": "d42718e78ca060b8bb3b9b515c7110c09eeb47d118f1228ae821029b2f260373",
@@ -1801,14 +1819,14 @@
     {
       "path": "build-inputs.json",
       "role": "input-snapshot",
-      "sha256": "c1586a04a76dd85d5a595c4c1990826a0c4c1ce13da3473681d6b167ad51eace",
-      "byteLength": 15004
+      "sha256": "b9ee6c8856a4e37914bf34f2c69369391a3414b72fc9779f7899149797ac9cd7",
+      "byteLength": 15035
     },
     {
       "path": "inputs/asset-catalog.json",
       "role": "input-snapshot",
-      "sha256": "442cce95362e24f610c38571e3d65c04ae147d7444e9efe5d4ae465a63357978",
-      "byteLength": 48957
+      "sha256": "2d14918529a21847ee125b5a8820e812f5e7345b1f9c6b3c10e0e4c7b369f28b",
+      "byteLength": 50316
     },
     {
       "path": "inputs/compatibility/api-world-registry-oracle.json",
@@ -1903,8 +1921,8 @@
     {
       "path": "inputs/runtime-source-manifest.json",
       "role": "input-snapshot",
-      "sha256": "5a9a6b117ef33bd2d2eff82dd0a041251db9af38a9b3fc958352a87fe13ea4d7",
-      "byteLength": 130135
+      "sha256": "b7a588847dacd26989332b5beadd0d0eff8dd76aa2b792c527eea950a4252e1f",
+      "byteLength": 132379
     },
     {
       "path": "inputs/sprite-prefabs.json",
