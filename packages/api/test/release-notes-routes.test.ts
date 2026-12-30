@@ -288,7 +288,7 @@ describe("staff release-notes authoring", () => {
       headers: staffHeaders,
     });
     expect(res.statusCode).toBe(200);
-    expect(res.body).toContain("could not be read from the release service");
+    expect(res.body).toContain("can't be read here");
   });
 });
 

@@ -79,7 +79,7 @@ function availabilityNotice(
   if (onlyHost) return ONLY_HOST;
   if (availability === "available") return "";
   if (availability === "disabled") {
-    return `<p class="err-note" role="status">Authentik administration is not configured. This is a platform-only view; identity lint and identity actions are unavailable.</p>`;
+    return `<p class="err-note" role="status">The sign-in server isn't connected to this page, so it shows only what the game knows. Accounts can't be checked or changed here.</p>`;
   }
   return `<p class="err-note" role="alert">${esc(error ?? "Authentik identity inventory is unavailable.")}</p>`;
 }
@@ -224,7 +224,7 @@ export function renderPlayerRosterRow(
     ? `${statusChip(outsideLabel(item.platform.outsideId), "active")}<br>`
     : "";
   const warnings = item.lint.length
-    ? `<br><a class="mini-link" href="/manager/players/lint">${item.lint.length} lint finding${item.lint.length === 1 ? "" : "s"}</a>`
+    ? `<br><a class="mini-link" href="/manager/players/lint">${item.lint.length} account problem${item.lint.length === 1 ? "" : "s"}</a>`
     : "";
   const bans = item.activeBanCount
     ? ` ${statusChip(`${item.activeBanCount} active ban`, "warn")}`
@@ -263,7 +263,7 @@ export function renderPlayerRoster(
           renderPlayerRosterRow(item, rawQuery, { isGm: options.isGm, onlyHost: options.onlyHost }),
         )
         .join("")
-    : `<tr><td colspan="6" class="dim">No identities match this filter.</td></tr>`;
+    : `<tr><td colspan="6" class="dim">Nobody matches this.</td></tr>`;
   const createPrefill = options.createPrefill ?? {
     username: "",
     email: "",
@@ -275,20 +275,20 @@ export function renderPlayerRoster(
       ? `<details${options.createOpen || options.createPrefill ? " open" : ""}><summary class="mini-btn">+ Create staff identity</summary><form method="post" action="/manager/players/create" class="fields"><p class="dim">Creates an internal Authentik user with no password. The player must use the recovery flow to set credentials.</p><label class="field"><span class="flabel">Username</span><input name="username" value="${esc(createPrefill.username)}" pattern="[A-Za-z0-9][A-Za-z0-9._-]{2,79}" required></label><label class="field"><span class="flabel">Email</span><input type="email" name="email" value="${esc(createPrefill.email)}" required></label><label class="field"><span class="flabel">Display name</span><input name="displayName" value="${esc(createPrefill.displayName)}" maxlength="150" required></label>${reasonInput("Audit reason", createPrefill.reason)}<label class="field"><span class="flabel">Type CREATE</span><input name="confirm" autocomplete="off" required></label><button class="mini-btn mini-btn-primary" type="submit">Create identity</button></form></details>`
       : "";
   const name = esc(outsideIdentity()?.name);
-  const identityWord = result.total === 1 ? "identity" : "identities";
+  const identityWord = result.total === 1 ? "account" : "accounts";
   const lintStat = result.lintCount
-    ? `<a href="/manager/players/lint"><b>${result.lintCount}</b> lint finding${result.lintCount === 1 ? "" : "s"} to resolve</a>`
-    : `<span class="dim">no lint findings</span>`;
+    ? `<a href="/manager/players/lint"><b>${result.lintCount}</b> account problem${result.lintCount === 1 ? "" : "s"} to look at</a>`
+    : `<span class="dim">no problems with accounts</span>`;
   return `${notice}${noticeBlock({ error: options.error })}${availabilityNotice(result.identityAvailability, result.identityError, options.onlyHost)}
-  <div class="section-head"><h2>Roster</h2>${options.onlyHost ? "" : `<p>One roster spanning Authentik, platform identity${name ? `, ${name} sync` : ""}, and live presence.</p>`}</div>
+  <div class="section-head"><h2>Roster</h2>${options.onlyHost ? "" : `<p>Everybody with an account here, and the NPCs. Open one to change what they may do.</p>`}</div>
   <p class="statline"><span><b>${result.total}</b> ${identityWord} in view</span>${lintStat}</p>
   <form method="post" action="/manager/players/search" class="toolbar">
     <label class="field"><span class="flabel">Search</span><input name="q" value="${esc(query.q)}" placeholder="name, email, sub${name ? `, or ${name} id` : ""}"></label>
-    <label class="field"><span class="flabel">Show</span><select name="flagged"><option value="">all identities</option><option value="1"${query.flagged ? " selected" : ""}>lint flagged only</option></select></label>
-    <label class="field"><span class="flabel">Identity kind</span><select name="isNpc"><option value=""${query.isNpc === null ? " selected" : ""}>people and NPCs</option><option value="0"${query.isNpc === false ? " selected" : ""}>people only</option><option value="1"${query.isNpc === true ? " selected" : ""}>NPCs only</option></select></label>
+    <label class="field"><span class="flabel">Show</span><select name="flagged"><option value="">everybody</option><option value="1"${query.flagged ? " selected" : ""}>only with problems</option></select></label>
+    <label class="field"><span class="flabel">Kind</span><select name="isNpc"><option value=""${query.isNpc === null ? " selected" : ""}>people and NPCs</option><option value="0"${query.isNpc === false ? " selected" : ""}>people only</option><option value="1"${query.isNpc === true ? " selected" : ""}>NPCs only</option></select></label>
     <div class="actions"><button class="mini-btn mini-btn-primary" type="submit">Apply</button><a class="mini-link" href="/manager/players">clear</a></div>
   </form>
-  <div class="page-tools"><a class="btn" href="/manager/players/reports">In-game reports</a>${options.onlyHost ? "" : `<a class="btn" href="/manager/players/lint">Identity lint</a>`}${create}</div>
+  <div class="page-tools"><a class="btn" href="/manager/players/reports">In-game reports</a>${options.onlyHost ? "" : `<a class="btn" href="/manager/players/lint">Account problems</a>`}${create}</div>
   <div class="table-wrap"><table><thead><tr><th>Player</th><th>Identity / login</th><th>${name ? `${name} / characters` : "Characters"}</th><th>Authority</th><th>Presence</th><th>Created</th></tr></thead><tbody>${rows}</tbody></table></div>
   <nav class="actions" aria-label="Player pages">${previous}<span class="dim">${result.total} result(s) · page ${result.page} of ${totalPages}</span>${next}</nav>`;
 }
@@ -326,10 +326,10 @@ export function renderPlayerLint(result: PlayerLintResult): string {
             `<tr class="rail-${finding.severity === "danger" ? "danger" : "warn"}"><td>${statusChip(finding.severity, "warn")}</td><td><b>${esc(finding.title)}</b><br><span class="dim">${esc(finding.detail)}</span></td><td><code>${esc(finding.code)}</code></td><td>${lintAction(finding)}</td></tr>`,
         )
         .join("")
-    : `<tr><td colspan="4" class="dim">No identity invariant violations found.</td></tr>`;
+    : `<tr><td colspan="4" class="dim">No problems found.</td></tr>`;
   return `${availabilityNotice(result.identityAvailability, result.identityError)}
   <p><a class="mini-link" href="/manager/players">← Players</a></p>
-  <div class="section-head"><h2>Identity lint</h2><p>Cross-store checks use Authentik source connections as login provenance; user <code>type</code> is not provenance.</p></div>
+  <div class="section-head"><h2>Account problems</h2><p>Where the game and the sign-in server don't agree about somebody's account.</p></div>
   <div class="table-wrap"><table><thead><tr><th>Severity</th><th>Finding</th><th>Class</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 

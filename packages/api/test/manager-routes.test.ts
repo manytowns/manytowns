@@ -151,7 +151,7 @@ function expectManagerChrome(
   expect(body).toContain('<body class="page-admin">');
   expect(body).toContain('href="/manager/" aria-current="page">Manage</a>');
   const managerNav = body.match(
-    /<nav class="account-strip" aria-label="Manage sections">[\s\S]*?<\/nav>/u,
+    /<nav class="account-strip manage-strip" aria-label="Manage sections">[\s\S]*?<\/nav>/u,
   )?.[0];
   expect(managerNav).toBeDefined();
   const links = [
@@ -539,6 +539,32 @@ describe("map manager routes", () => {
     expect(response.statusCode).toBe(200);
   });
 
+  it("takes the same map twice when the first answer got lost, and no older one", async () => {
+    const staff = { headers: staffHeaders };
+    const started = await app.inject({
+      ...staff,
+      method: "POST",
+      url: "/manager/maps",
+      payload: { name: "Saved twice", base: "street" },
+    });
+    const url = String(started.headers.location);
+    const page = await app.inject({ ...staff, method: "GET", url });
+    expect(page.headers["cache-control"]).toBe("no-store");
+    const { plan } = JSON.parse(/id="map-config">([^<]+)</u.exec(page.body)![1]!);
+    const save = (description: string, version: number) =>
+      app.inject({
+        ...staff,
+        method: "POST",
+        url: `${url}/save`,
+        payload: { plan: { ...plan, description }, version },
+      });
+    expect((await save("First", 1)).json()).toEqual({ version: 2 });
+    expect((await save("First", 1)).json()).toEqual({ version: 2 });
+    expect((await save("Another", 1)).statusCode).toBe(409);
+    expect((await save("Second", 2)).json()).toEqual({ version: 3 });
+    expect((await save("First", 1)).statusCode).toBe(409);
+  });
+
   it("renders the Manage landing page with the seventeen governed surfaces", async () => {
     const res = await app.inject({ method: "GET", url: "/manager/", headers: staffHeaders });
     expect(res.statusCode).toBe(200);
@@ -566,7 +592,7 @@ describe("map manager routes", () => {
     expect(res.body).toContain('<span class="name">Props</span>');
     expect(res.body).toContain('href="/manager/reports"');
     expect(res.body).toContain('<span class="name">Reports</span>');
-    expect(res.body).toContain("bug, feature, and asset feedback");
+    expect(res.body).toContain("the bugs and ideas players send in");
     expect(res.body).toContain('href="/manager/conduct"');
     expect(res.body).toContain('<span class="name">Conduct</span>');
     expect(res.body).toContain('href="/manager/materials"');
@@ -952,7 +978,7 @@ describe("map manager routes", () => {
     expect(unavailable.statusCode).toBe(503);
     expect(unavailable.headers["cache-control"]).toBe("private, no-store");
     expect(unavailable.body).toContain('data-state="housing_unavailable"');
-    expect(unavailable.body).toContain("Property view incomplete.");
+    expect(unavailable.body).toContain("This page can't be shown just now.");
     expectManagerChrome(unavailable.body, "housing");
 
     const post = await app.inject({

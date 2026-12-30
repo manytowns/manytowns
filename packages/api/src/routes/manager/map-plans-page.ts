@@ -121,7 +121,7 @@ export function renderMapsPage(rows: readonly MapPlanRow[], options: MapsPageOpt
       .join("\n")}</tbody></table></div>`
     : `<p class="dim">No maps yet. Start one below.</p>`;
   return `${options.error ? `<p class="err-note" role="alert">${esc(options.error)}</p>` : ""}${options.notice ? `<p class="ok-note">${esc(options.notice)}</p>` : ""}
-  <p class="dim">Draw a whole map here: ground, trees, buildings, walls, and ways in and out. Saving changes nothing in the game. A map put in the game is for staff only until you open it to players.</p>
+  <p class="dim">Draw a whole map here: ground, trees, buildings, walls, and ways in and out. A map saves by itself, which changes nothing in the game. A map put in the game is for staff only until you open it to players.</p>
   ${table}
   <div class="section-head"><h2>New map</h2></div>
   <style>.map-start label{display:block;padding:.35rem 0}form:has([value="street"]:checked,[value="town"]:checked) .map-size{display:none}</style>
@@ -169,6 +169,7 @@ export function renderMapBuilder(
 import { startStudio } from ${JSON.stringify(assets.script)};
 const { id, version: opened, ...config } = JSON.parse(document.getElementById("map-config").textContent);
 let version = opened;
+const failed = (text, more) => Object.assign(new Error(text), more);
 async function send(what, body) {
   let response;
   try {
@@ -178,10 +179,22 @@ async function send(what, body) {
       body: JSON.stringify(body),
     });
   } catch {
-    throw new Error("The server did not answer.");
+    throw failed("The server did not answer.", { next: "again", isUnsure: true });
   }
-  const answer = await response.json().catch(() => ({}));
-  if (!response.ok) throw new Error(answer.error || "The server refused it (" + response.status + ").");
+  const answer = await response.json().catch(() => null);
+  const { status } = response;
+  // Somebody signed out is sent to the sign-in page, which is no answer to this.
+  if (status === 401 || status === 403 || (response.ok && !answer)) {
+    throw failed("You are signed out. Sign in again in another tab, and keep this one open.", { next: "again" });
+  }
+  if (!response.ok) {
+    throw failed(
+      answer?.error || "The server refused it (" + status + ").",
+      status >= 500 ? { next: "again", isUnsure: true }
+        : status === 429 ? { next: "again" }
+        : status === 404 || status === 409 ? { next: "stop" } : {},
+    );
+  }
   return answer;
 }
 config.save = async (plan) => {
