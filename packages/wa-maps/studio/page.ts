@@ -12,6 +12,7 @@ import {
   blockWallRows,
   FIRE_ESCAPE_WIDTH,
   MANSARD_FAMILIES,
+  MOST_PARTS,
   minBuildingWidth,
   ROOF_FAMILIES,
   roofRecipes,
@@ -27,7 +28,22 @@ import {
 import { MARKING_TILES, markingLineTile, PACK_CITY_STREETS } from "../packs/city-streets.ts";
 import { PACK_LPCT_BRICKS, PACK_LPCT_FLOORS, PACK_LPCT_WALLS } from "../packs/lpc-imported.ts";
 import type { TilesetPack } from "../src/pack.ts";
-import { buildingClash, buildingShape, facadeFitError } from "../packs/building-footprint.ts";
+import {
+  assembly,
+  changePart,
+  movePart,
+  removePart,
+  withFloorOnTop,
+  withPartBeside,
+} from "../packs/building-assembly.ts";
+import {
+  assemblyFault,
+  buildingClash,
+  buildingShape,
+  facadeFitError,
+  openParts,
+  seenOfPart,
+} from "../packs/building-footprint.ts";
 import {
   buildingDoorPrefabs,
   buildingSignPrefabs,
@@ -89,6 +105,7 @@ import {
 } from "../src/plan/edit-room.ts";
 import {
   blankPlan,
+  boxAround,
   boxOf,
   brushCorners,
   changeBuilding,
@@ -557,6 +574,9 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
   const table = { cloth: false };
   /** The next drag shows which wall opens for the hidden door that is picked. */
   let showingWall = false;
+  /** Which part of the building in the panel its fields are about, and a drag moves. */
+  let part = 0;
+  const partOf = (record: BuildingRecord): number => Math.min(part, record.parts?.length ?? 0);
   let draft: BuildingRecord = {
     kind: "timber",
     x: 0,
@@ -575,6 +595,8 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
     | { kind: "stroke"; before: MapPlan; last: PlanPoint; seed: number }
     | { kind: "rect"; from: PlanPoint; to: PlanPoint }
     | { kind: "move"; before: MapPlan; from: PlanPoint; dx: number; dy: number };
+  /** The drag has hold of the chosen part of a building, not of all of it. */
+  let isPartDragged = false;
 
   // ---- the page ----
   const stage = h("canvas", { className: "ms-stage", tabIndex: 0 });
@@ -628,7 +650,10 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
     if (inside) {
       return changeRoom(from, inside, (room) => moveInRoom(room, what as RoomPicked, dx, dy));
     }
-    const next = movePicked(from, what as Picked, dx, dy);
+    const house = what.kind === "building" && isPartDragged && from.buildings[what.index];
+    const next = house
+      ? changeBuilding(from, what.index, movePart(house, partOf(house), dx, dy))
+      : movePicked(from, what as Picked, dx, dy);
     return what.kind === "building" ? clearPlants(next, what.index) : next;
   };
   const removed = (what: Picked | RoomPicked): MapPlan =>
@@ -882,7 +907,8 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
     }
     if (tool === "npcs" || tool === "pick") paintNpcs(c, line, box, label);
     if (picked) {
-      const r = boxed(picked);
+      const chosen = pickedPart();
+      const r = chosen.length ? boxAround(chosen) : boxed(picked);
       if (r) box(r, "#ffffff", "rgba(255,255,255,.10)", true);
     }
     for (const concern of [...concerns, ...notes]) {
@@ -1103,6 +1129,12 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
     paint();
   });
 
+  /** What is seen of the part of the picked building that was chosen beside its main one. */
+  function pickedPart(): PlanPoint[] {
+    const house = !inside && picked?.kind === "building" && plan.buildings[picked.index];
+    return house && partOf(house) > 0 ? seenOfPart(house, partOf(house)) : [];
+  }
+
   function press(tile: PlanPoint, exact: PlanPoint): void {
     const seed = Math.floor(Math.random() * 1e9);
     const before = pickedNpc;
@@ -1130,6 +1162,8 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
           ? under.findIndex((p) => p.kind === picked!.kind && p.index === picked!.index)
           : -1;
         picked = under[at === -1 ? 0 : at] ?? null;
+        if (at === -1) part = 0;
+        isPartDragged = pickedPart().some((one) => isAt(one, tile));
         behind = at === -1 ? null : (under[(at + 1) % under.length] ?? null);
         // A picture of ground can lie under the whole map, so it only moves once it was picked.
         const isMoved = picked?.kind !== "picture" || was?.kind === "picture";
@@ -1304,6 +1338,7 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
         drawPanel();
       } else if (behind) {
         picked = behind;
+        part = 0;
         drawPanel();
       }
       behind = null;
@@ -1606,10 +1641,13 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
   function buildingRefusal(record: BuildingRecord, except = -1): string | null {
     const reason = validateBuildingRecord(record);
     if (reason) return reason;
-    const door = record.door ? PIECES[record.door.prefab] : undefined;
-    const panes = record.windows ? PIECES[record.windows.prefab] : undefined;
-    const fitError = facadeFitError(record, door, panes);
-    if (fitError) return fitError;
+    for (const { door, windows, ...one } of assembly(record)) {
+      const sizes = [door, windows].map((hung) => (hung ? PIECES[hung.prefab] : undefined));
+      const fitError = facadeFitError({ ...one, door, windows }, ...sizes);
+      if (fitError) return fitError;
+    }
+    const fault = assemblyFault(record);
+    if (fault) return fault;
     const shape = buildingShape(record);
     if (
       [...shape.walls, ...shape.roof, ...shape.deck].some(
@@ -1983,11 +2021,15 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
           ),
         ];
       case "building":
-        return buildingForm(draft, (next) => {
-          draft = next;
-          drawPanel();
-          paint();
-        });
+        return buildingForm(
+          draft,
+          (next) => {
+            draft = next;
+            drawPanel();
+            paint();
+          },
+          (next) => validateBuildingRecord(next) ?? assemblyFault(next),
+        );
       case "things":
         return [shelf()];
       case "wall":
@@ -2910,16 +2952,21 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
         const now = plan.buildings[what.index]!;
         return [
           ...(trial ? [] : insideOf(now)),
-          ...buildingForm(now, (next) => {
-            const reason = buildingRefusal(next, what.index);
-            if (reason) say(sentence(reason), true);
-            else {
-              message = null;
-              edit(changeBuilding(plan, what.index, next));
-              drawStatus();
-            }
-            drawPanel();
-          }),
+          ...buildingForm(
+            now,
+            (next) => {
+              const reason = buildingRefusal(next, what.index);
+              if (reason) say(sentence(reason), true);
+              else {
+                message = null;
+                edit(changeBuilding(plan, what.index, next));
+                drawStatus();
+              }
+              drawPanel();
+              paint();
+            },
+            (next) => buildingRefusal(next, what.index),
+          ),
           button("Place another like it", () => {
             draft = now;
             setTool("building");
@@ -3649,8 +3696,105 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
     return pictures;
   }
 
+  /** The fields of a building: which of its parts they are about, and that part. */
   function buildingForm(
     record: BuildingRecord,
+    apply: (next: BuildingRecord) => void,
+    refusal: (next: BuildingRecord) => string | null,
+  ): HTMLElement[] {
+    const all = assembly(record);
+    const at = partOf(record);
+    const chosen = all[at]!;
+    const choose = (next: number) => {
+      part = next;
+      drawPanel();
+      paint();
+    };
+    const add = (ways: BuildingRecord[]) => {
+      const next = ways.find((way) => !refusal(way));
+      if (next) {
+        part = all.length;
+        apply(next);
+      } else say(ways[0] ? sentence(refusal(ways[0])!) : "It is as high as it can be.", true);
+    };
+    const doorsOf = (parts: BuildingRecord[]) => parts.filter(({ door }) => door).length;
+    const isDoorHidden = doorsOf(openParts(record, (door) => PIECES[door])) < doorsOf(all);
+    const floorOnTop = chosen.kind === "block" && withFloorOnTop(record, at);
+    return [
+      ...(all.length > 1
+        ? [
+            choices(
+              all.map((_, i) => ({ value: String(i), name: i ? `Part ${i + 1}` : "Main part" })),
+              String(at),
+              (value) => choose(Number(value)),
+            ),
+          ]
+        : []),
+      ...(all.length <= MOST_PARTS
+        ? [
+            h(
+              "div",
+              { className: "ms-pair" },
+              button("Add a part", () => add(withPartBeside(record, at))),
+              floorOnTop && button("Add a floor on top", () => add([floorOnTop])),
+            ),
+          ]
+        : []),
+      ...(isDoorHidden
+        ? [
+            h(
+              "p",
+              { className: "ms-hint" },
+              "One part hides the door of another, so it is left out.",
+            ),
+          ]
+        : []),
+      ...(at > 0 ? placeFields(record, at, apply) : []),
+      ...partForm(chosen, at > 0, (next) => apply(changePart(record, at, next))),
+    ];
+  }
+
+  /** Where one more part of a building stands. */
+  function placeFields(
+    record: BuildingRecord,
+    at: number,
+    apply: (next: BuildingRecord) => void,
+  ): HTMLElement[] {
+    const { dx, dy, width: w, depth } = record.parts![at - 1]!;
+    const words = (less: string, more: string) => (value: number) =>
+      value === 0 ? "Level with it" : `${Math.abs(value)} ${value < 0 ? less : more}`;
+    // As far as it can go and still touch the main part.
+    const range = (from: number, to: number, value: number) => ({
+      min: Math.min(from, value),
+      max: Math.max(to, value),
+      value,
+    });
+    return [
+      ...(tool === "pick"
+        ? [h("p", { className: "ms-hint" }, "Drag it on the map to move only this part.")]
+        : []),
+      slider(
+        "Sideways",
+        range(-w, record.width, dx),
+        (value) => apply(movePart(record, at, value - dx, 0)),
+        words("to the left", "to the right"),
+      ),
+      slider(
+        "Forward or back",
+        range(-record.depth, depth, dy),
+        (value) => apply(movePart(record, at, 0, value - dy)),
+        words("back", "forward"),
+      ),
+      button("Remove this part", () => {
+        part = 0;
+        apply(removePart(record, at));
+      }),
+    ];
+  }
+
+  function partForm(
+    record: BuildingRecord,
+    isAdded: boolean,
     apply: (next: BuildingRecord) => void,
   ): HTMLElement[] {
     const change = (next: BuildingRecord) => apply(withRoomForIron(next));
@@ -3789,7 +3933,12 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
           { value: "block", name: "Bunker or flat block" },
         ],
         record.kind,
-        (kind) => kind !== record.kind && change(kinds[kind]()),
+        (kind) => {
+          if (kind === record.kind) return;
+          const next = kinds[kind]();
+          // Its front stays where it is.
+          change({ ...next, y: record.y + record.depth - next.depth });
+        },
       ),
       ...(record.kind === "mansard" || record.kind === "block"
         ? []
@@ -3829,7 +3978,7 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
               tiles,
             ),
             slider(
-              "Height",
+              isAdded ? "Height from the ground" : "Height",
               {
                 min: Math.max(
                   BLOCK_WALL_ROWS.min,
@@ -3987,20 +4136,24 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
         ),
       ),
       ...ownOf(fits(panes, "windows"), "Your own windows", record.windows?.prefab ?? "", glaze),
-      field(
-        "Paved base",
-        select(
-          [
-            { value: "", name: "None" },
-            ...OVERLAYS.paving.names.map((name) => ({ value: name, name: plain(name) })),
-          ],
-          record.pad ?? "",
-          (pad) => {
-            const { pad: _was, ...rest } = record;
-            change(pad ? { ...rest, pad } : rest);
-          },
-        ),
-      ),
+      ...(isAdded
+        ? []
+        : [
+            field(
+              "Paved base",
+              select(
+                [
+                  { value: "", name: "None" },
+                  ...OVERLAYS.paving.names.map((name) => ({ value: name, name: plain(name) })),
+                ],
+                record.pad ?? "",
+                (pad) => {
+                  const { pad: _was, ...rest } = record;
+                  change(pad ? { ...rest, pad } : rest);
+                },
+              ),
+            ),
+          ]),
       ...(record.kind === "timber" || record.kind === "block" ? [] : ironFields(record, change)),
     ];
   }
@@ -4540,6 +4693,7 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
     showingWall = false;
     redrawing = undefined;
     if (next !== "pick" && next !== "ways") picked = null;
+    part = 0;
     pickedNpc = null;
     npcSpot = null;
     message = null;

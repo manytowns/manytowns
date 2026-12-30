@@ -3,7 +3,7 @@
  * front drawn as one picture, a gate to walk under, and the marks and rooftop pieces
  * that go over a building (test/map-plan-fronts.test.ts).
  */
-import { buildingShape } from "../../packs/building-footprint.ts";
+import { partShapes } from "../../packs/building-footprint.ts";
 import { RUINED_SHOP_FRONTS } from "../../packs/ruined-shops.ts";
 import type { RoomBuilder } from "../builder.ts";
 import { gamePieces, type Front } from "../game-pieces.ts";
@@ -46,11 +46,9 @@ export function placePiece(
   const holds = (cells: readonly (readonly [number, number])[]) =>
     cells.some(([x, y]) => x === at.x && y === at.y);
   const rows = plan.buildings
-    .filter((record) => {
-      const { walls, roof } = buildingShape(record);
-      return holds(walls) || (mark && holds(roof));
-    })
-    .map(({ y, depth }) => y + depth - 1);
+    .flatMap(partShapes)
+    .filter(({ walls, roof }) => holds(walls) || (mark && holds(roof)))
+    .map(({ row }) => row);
   if (mark) {
     for (const front of plan.pieces) {
       if (!frontDoor(front)) continue;

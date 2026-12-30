@@ -15,7 +15,6 @@ import {
   STOREFRONT_PILASTER,
   STOREFRONT_ROWS,
   WALL_VICTORIAN,
-  blockWallRows,
   chimneySpot,
   recipeOf,
   roofBodyRows,
@@ -29,6 +28,8 @@ import {
   type StorefrontFamily,
   type WallFamily,
 } from "../../../packs/building-bands.ts";
+import { blockGroup } from "../../../packs/building-assembly.ts";
+import { blockParts } from "../../../packs/building-footprint.ts";
 import { gameTops, type GameWall } from "../../game-props.ts";
 import {
   BRICK_FRONTS,
@@ -42,6 +43,7 @@ import {
   CITY_FRONTS,
   cityPiece,
   litShopWindow,
+  parapetInnerOf,
   parapetOf,
   type CityPiece,
 } from "../../../packs/city-fronts.ts";
@@ -153,6 +155,14 @@ const IRON_LAYERS: Record<IronCell["layer"], string> = {
   posts: "above-props-posts",
   foot: "structures",
 };
+
+/** Over a roof's edge, for the corners where it turns outwards. A tile has four at most. */
+const TURN_LAYERS = [
+  "above-props-chimneys",
+  "above-props-dormers",
+  "above-props-balcony",
+  "above-props-railing",
+];
 
 const FINISH_LAYERS: Record<FinishCell["layer"], string> = {
   footing: "structures-detail",
@@ -626,93 +636,133 @@ export function withBandedBuildings<TBase extends Ctor<RoomBuilderCore & WithPre
     }
 
     /**
-     * A flat block, such as a bunker, a warehouse or a mud-brick house: one wall of any height, and
-     * over it the whole of its flat roof, as deep as the building is. No floors, cornice or
-     * chimney. What of its ground the walls don't cover is solid too (blockPart in
-     * packs/building-footprint.ts).
+     * Flat blocks that make up one building, or a single one (packs/building-assembly.ts): walls of
+     * any height, and the whole of each flat roof over them. What nobody can stand before is over
+     * whoever walks by: the roofs, and a wall that stands on a lower roof.
      */
-    stampFlatBlock(
-      record: BuildingRecord,
-      options: { door?: { prefab: Prefab; col: number }; windows?: readonly BrickWindow[] },
+    stampFlatBlocks(
+      blocks: readonly {
+        record: BuildingRecord;
+        door?: { prefab: Prefab; col: number };
+        windows?: readonly BrickWindow[];
+      }[],
     ): void {
-      const { x, y, width: w, depth } = record;
-      const { door, windows = [] } = options;
-      const yBase = y + depth - 1;
-      const wallRows = blockWallRows(record);
-      const wallTop = yBase - wallRows + 1;
-      const roofTop = wallTop - depth;
-      const { family } = record.floors[0]!;
-      const fam = wallFamilies().find(({ id }) => id === family);
-      if (!fam) throw new Error(`stampFlatBlock: unknown wall family "${family}"`);
-      const top = gameTops()[record.roofFamily];
-      const flat = FLAT_ROOF_FAMILIES.find(({ id }) => id === record.roofFamily);
-      if (!top && !flat) throw new Error(`stampFlatBlock: unknown roof "${record.roofFamily}"`);
-
-      const cells = (from: number, rows: number) =>
-        Array.from({ length: rows * w }, (_, i) => ({ x: x + (i % w), y: from + Math.floor(i / w) }));
-      const solidRows = Math.max(wallRows, depth);
-      this.placeExtent({
-        label: `flat-block@(${x},${yBase})`,
-        anchorRow: yBase,
-        extent: [
-          ...cells(wallTop, wallRows).map((c) => ({ ...c, band: "below" as const })),
-          ...cells(roofTop, depth).map((c) => ({ ...c, band: "above" as const })),
-        ],
-        footprint: cells(yBase - solidRows + 1, solidRows),
+      const records = blocks.map(({ record }) => record);
+      const { cells } = blockGroup(records);
+      const arts = blocks.map(({ record }) => {
+        const { family } = record.floors[0]!;
+        const fam = wallFamilies().find(({ id }) => id === family);
+        if (!fam) throw new Error(`stampFlatBlocks: unknown wall family "${family}"`);
+        const top = gameTops()[record.roofFamily];
+        const flat = FLAT_ROOF_FAMILIES.find(({ id }) => id === record.roofFamily);
+        if (!top && !flat) throw new Error(`stampFlatBlocks: unknown roof "${record.roofFamily}"`);
+        return { fam, top, flat };
       });
+      for (const { row, below, above, solid } of blockParts(records)) {
+        this.placeExtent({
+          label: `flat-block@(${below[0]?.x ?? above[0]?.x},${row})`,
+          anchorRow: row,
+          extent: [
+            ...below.map((cell) => ({ ...cell, band: "below" as const })),
+            ...above.map((cell) => ({ ...cell, band: "above" as const })),
+          ],
+          footprint: solid,
+        });
+        for (const { x, y } of solid) this.collide(x, y);
+      }
 
-      for (let row = 0; row < depth; row++) {
-        for (let cx = 0; cx < w; cx++) {
-          const edge = edgeOf(cx, w);
-          const at = { x: x + cx, y: roofTop + row };
-          if (top) {
-            const { pack, ref } = ownCell(top, edge, row, depth);
-            const gid = this.tileAt(pack, ref[1], ref[0]);
-            this.stampInto(this.layer(`above-props@${yBase}`), at.x, at.y, gid, true);
-            continue;
-          }
+      for (const { x, y, of, kind, around, raised } of cells) {
+        const { fam, top, flat } = arts[of]!;
+        const { y: back, depth } = blocks[of]!.record;
+        const row = back + depth - 1;
+        const [north, east, south, west] = [1, 3, 5, 7].map((at) => around[at] === "1");
+        if (kind === "roof" && top) {
+          const [col, down] = top.around[around]!;
+          this.stampInto(this.layer(`above-props@${row}`), x, y, this.tileAt(top.pack, down, col));
+          continue;
+        }
+        if (kind === "roof") {
           const { piece } = flat!;
-          const kind = (cx * 7 + at.y * 3) % cityPiece(piece).w;
-          this.stampCityTile(`above-props@${yBase}`, at.x, at.y, piece, kind);
-          const parapet = parapetOf(fam.own ? "brick-slate" : fam.id);
-          const down = edgeOf(row, depth) + 1;
-          this.stampCityTile(`above-props-detail@${yBase}`, at.x, at.y, parapet, edge + 1, down);
+          const { x: left } = blocks[of]!.record;
+          const kinds = cityPiece(piece).w;
+          this.stampCityTile(`above-props@${row}`, x, y, piece, ((x - left) * 7 + y * 3) % kinds);
+          const bricks = fam.own ? "brick-slate" : fam.id;
+          const edge = parapetOf(bricks);
+          const across = !west ? 0 : east ? 1 : 2;
+          const down = !north ? 0 : south ? 1 : 2;
+          this.stampCityTile(`above-props-detail@${row}`, x, y, edge, across, down);
+          // A roof one tile wide has an edge on both sides.
+          if (!west && !east) {
+            this.stampCityTile(`above-props-chimneys@${row}`, x, y, edge, 2, down);
+          }
+          if (!north && !south) {
+            this.stampCityTile(`above-props-dormers@${row}`, x, y, edge, across, 2);
+          }
+          const turns = ([
+            [0, 0, 0, west && north],
+            [2, 1, 0, east && north],
+            [4, 1, 1, east && south],
+            [6, 0, 1, west && south],
+          ] as const).filter(([at, , , isBetween]) => isBetween && around[at] === "0");
+          // The sheet has one corner to a tile, so a second goes over the first.
+          turns.forEach(([, cx, cy], i) => {
+            const layer = TURN_LAYERS[i]!;
+            this.stampCityTile(`${layer}@${row}`, x, y, parapetInnerOf(bricks), cx, cy);
+          });
+          continue;
         }
+        const [field, detail] = raised
+          ? ["above-props", "above-props-detail"]
+          : ["structures", "structures-detail"];
+        if (fam.own) {
+          const [col, down] = fam.own.around[around]!;
+          const gid = this.tileAt(fam.own.pack, down, col);
+          this.stampInto(this.layer(`${field}@${row}`), x, y, gid);
+          continue;
+        }
+        const wall = WALL_VICTORIAN;
+        const { ref } = brick(fam, !west ? -1 : east ? 0 : 1, PLAIN_ROW);
+        const gid = this.tileAt(wall.pack, ref[1] + fam.rowOffset, ref[0]);
+        this.stampInto(this.layer(`${field}@${row}`), x, y, gid);
+        if (fam.baked !== undefined || (west && east)) continue;
+        const [col, stone] = wall.quoin;
+        const corner = this.tileAt(wall.pack, stone + fam.rowOffset + PLAIN_ROW, col);
+        this.stampInto(this.layer(`${detail}@${row}`), x, y, west ? flipH(corner) : corner, false);
       }
 
-      const field = this.layer(`structures@${yBase}`);
-      const detail = this.layer(`structures-detail@${yBase}`);
-      const wall = WALL_VICTORIAN;
-      for (let row = 0; row < wallRows; row++) {
-        for (let cx = 0; cx < w; cx++) {
-          const edge = edgeOf(cx, w);
-          const at = { x: x + cx, y: wallTop + row };
-          if (fam.own) {
-            const { pack, ref } = ownCell(fam.own, edge, row, wallRows);
-            this.stampInto(field, at.x, at.y, this.tileAt(pack, ref[1], ref[0]), true);
+      const walls = new Map(
+        cells.filter(({ kind }) => kind === "wall").map((cell) => [`${cell.x},${cell.y}`, cell]),
+      );
+      blocks.forEach(({ record, door, windows = [] }, of) => {
+        const row = record.y + record.depth - 1;
+        for (const { prefab, col, rowsUp = 0 } of [...windows, ...(door ? [{ ...door, rowsUp: 0 }] : [])]) {
+          const [left, foot] = [record.x + col, row - rowsUp];
+          const tiles = Array.from({ length: prefab.w * prefab.h }, (_, i) => ({
+            dx: i % prefab.w,
+            dy: Math.floor(i / prefab.w),
+            wall: walls.get(`${left + (i % prefab.w)},${foot - prefab.h + 1 + Math.floor(i / prefab.w)}`),
+          }));
+          if (tiles.some(({ wall }) => wall?.of !== of)) {
+            throw new Error(
+              `stampFlatBlocks: a door or window at col ${col} (w ${prefab.w}, h ${prefab.h}, ` +
+                `rowsUp ${rowsUp}) leaves the wall`,
+            );
+          }
+          if (!tiles[0]!.wall!.raised) {
+            this.stampPrefab(prefab, left, foot, { anchorRow: row });
             continue;
           }
-          const { ref } = brick(fam, edge, PLAIN_ROW);
-          const gid = this.tileAt(wall.pack, ref[1] + fam.rowOffset, ref[0]);
-          this.stampInto(field, at.x, at.y, gid, true);
-          if (fam.baked !== undefined || !edge) continue;
-          const [col, stone] = wall.quoin;
-          const corner = this.tileAt(wall.pack, stone + fam.rowOffset + PLAIN_ROW, col);
-          this.stampInto(detail, at.x, at.y, edge === 1 ? flipH(corner) : corner, false);
-        }
-      }
-      this.collideRect(x, yBase - solidRows + 1, w, solidRows);
-
-      for (const { prefab, col, rowsUp = 0 } of [...windows, ...(door ? [door as BrickWindow] : [])]) {
-        if (col < 0 || col + prefab.w > w || rowsUp + prefab.h > wallRows) {
-          throw new Error(
-            `stampFlatBlock: a door or window at col ${col} (w ${prefab.w}, h ${prefab.h}, ` +
-              `rowsUp ${rowsUp}) leaves the ${w}-wide, ${wallRows}-row wall`,
+          const isHidden = tiles.some(({ wall }) =>
+            this.behind?.(row).drawn.has(`${wall!.x},${wall!.y}`),
           );
+          if (isHidden) continue;
+          for (const { dx, dy, wall } of tiles) {
+            const gid = this.tileAt(prefab.pack, prefab.y + dy, prefab.x + dx);
+            this.stampInto(this.layer(`above-props-dormers@${row}`), wall!.x, wall!.y, gid);
+          }
         }
-        this.stampPrefab(prefab, x + col, yBase - rowsUp, { anchorRow: yBase });
-      }
-      for (let i = 0; door && i < door.prefab.w; i++) this.clearCollision(x + door.col + i, yBase);
+        for (let i = 0; door && i < door.prefab.w; i++) this.clearCollision(record.x + door.col + i, row);
+      });
     }
 
     /**

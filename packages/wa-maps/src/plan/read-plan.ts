@@ -1,8 +1,13 @@
-import { validateBuildingRecord, type BuildingRecord } from "../../packs/building-bands.ts";
+import {
+  PART_REACH,
+  validateBuildingRecord,
+  type BuildingAddition,
+  type BuildingRecord,
+} from "../../packs/building-bands.ts";
 import { doorSoundOf, ROOM_ADDRESS, SHUTS_AFTER, TOUCHES } from "./doors.ts";
 import { ROOM_FLOORS, ROOM_RUGS, ROOM_WALLS } from "./compile-room.ts";
 import { MAX_ROOMS, ROOM_SIZE } from "./edit-room.ts";
-import { buildingParts } from "../../packs/building-footprint.ts";
+import { assemblyFault, buildingParts } from "../../packs/building-footprint.ts";
 import { gamePieces } from "../game-pieces.ts";
 import { gameGrounds } from "../game-props.ts";
 import { GROUNDS, MAP_SIZE } from "./edit.ts";
@@ -426,7 +431,7 @@ function read(from: Json, withRooms: (plan: Omit<MapPlan, "rooms">) => MapPlan):
             return { ...at, kind: kind as string };
           }),
         }),
-    buildings: each(from["buildings"], "A building", (one) => building(one, height)),
+    buildings: each(from["buildings"], "A building", (one) => building(one, width, height)),
     pieces: each(from["pieces"], "A thing on the map", piece),
     spawn: each(from["spawn"], "An arrival tile", (at) => spot(at, "An arrival tile")),
     areas: withZoneNames(each(from["areas"], "A way out", area)),
@@ -463,7 +468,16 @@ function balcony(from: Json): Balcony {
   };
 }
 
-function building(from: Json, height: number): BuildingRecord {
+/** One more part of a building: the same as a building, but for where it is. */
+function addition(from: Json): BuildingAddition {
+  const bad = "A part of a building could not be read.";
+  if (from["parts"] !== undefined || from["pad"] !== undefined) fail(bad);
+  const { x: _x, y: _y, ...part } = building({ ...from, x: 0, y: 0 }, Infinity, Infinity);
+  const at = (key: string) => whole(from[key], -PART_REACH, PART_REACH, bad);
+  return { ...part, dx: at("dx"), dy: at("dy") };
+}
+
+function building(from: Json, width: number, height: number): BuildingRecord {
   const bad = "A building could not be read.";
   const kind = from["kind"];
   if (kind !== "banded" && kind !== "mansard" && kind !== "timber" && kind !== "block") fail(bad);
@@ -496,6 +510,9 @@ function building(from: Json, height: number): BuildingRecord {
       : {}),
     ...(windows ? { windows: { prefab: text(windows["prefab"], NAME_LENGTH, bad) } } : {}),
     ...optional("pad"),
+    ...(from["parts"] === undefined
+      ? {}
+      : { parts: each(from["parts"], "A part of a building", addition) }),
     ...(from["shopLit"] === true ? { shopLit: true } : {}),
     ...(from["balconies"] === undefined
       ? {}
@@ -512,7 +529,14 @@ function building(from: Json, height: number): BuildingRecord {
     fail(`A building stands on a paving that isn't known: ${record.pad}.`);
   }
   const reason = validateBuildingRecord(record);
-  if (reason) fail(`A building cannot be built: ${reason}.`);
+  const fault = reason ?? assemblyFault(record);
+  if (fault) fail(`A building cannot be built: ${fault}.`);
+  if (record.parts?.length) {
+    const cells = buildingParts(record).flatMap(({ below, above }) => [...below, ...above]);
+    if (cells.some(({ x, y }) => x < 0 || y < 0 || x >= width || y >= height)) {
+      fail("A part of a building goes over the edge of the map.");
+    }
+  }
   if (buildingParts(record).some((part) => part.deck && part.row >= height)) {
     fail("A balcony goes over the edge of the map.");
   }
