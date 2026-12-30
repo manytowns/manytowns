@@ -85,7 +85,7 @@ const HOUSES = {
     door: { prefab: "DOOR_TOWN_WHITE", col: 5, sign: "HANGING_SHOP_SIGN_INN" },
     windows: { prefab: "WINDOW_SASH_PALE_LIT" },
   },
-  // Nobody trades here yet, so its window is dark.
+  // Nobody trades here yet, so its windows are dark.
   shop: {
     kind: "banded",
     x: 32,
@@ -97,8 +97,9 @@ const HOUSES = {
     floors: [{ family: "brick-cream" }],
     storefront: "storefront-green",
     door: { prefab: "DOOR_TOWN_ORANGE", col: 1, sign: "HANGING_SHOP_SIGN_BAG" },
-    windows: { prefab: "WINDOW_ARCHED_NAVY_LIT" },
+    windows: { prefab: "WINDOW_ARCHED_NAVY" },
   },
+  // Two empty homes. Their windows are lit all the same, since somebody will move in.
   "green-house": {
     kind: "timber",
     x: 43,
