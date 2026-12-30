@@ -15,6 +15,8 @@ What changed for people who play or run a game, newest first.
 
 ### Added
 
+- Staff can browse props by family, origin and pack, see what is included and who may place it, and keep using the table
+  for bulk changes. Add art separates personal uploads from pack preparation; importing does not activate a pack.
 - The greeter of a first town can have a `look` of their own. See "People without a look of their own" in `docs/art.md`.
 
 ### Fixed

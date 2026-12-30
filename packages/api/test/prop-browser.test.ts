@@ -375,6 +375,36 @@ describe("deployment prop browser projection", () => {
     ).toEqual([]);
   });
 
+  it("projects prepared pack identities from the shipped public theme manifests", () => {
+    const available = projectPropAssetBrowser([], manifest, filter({ inclusion: "available" }));
+    const collection = available.browser.collections.find((entry) => entry.preparedPacks?.length)!;
+    expect(collection).toBeDefined();
+    expect(collection.recordCount).toBe(0);
+    expect(collection.preparedCount).toBe(
+      collection.preparedPacks!.reduce((total, pack) => total + pack.preparedCount, 0),
+    );
+    const pack = collection.preparedPacks![0]!;
+    const selected = projectPropAssetBrowser(
+      [],
+      manifest,
+      filter({
+        inclusion: "available",
+        origin: collection.origin.id,
+        collection: collection.id,
+        pack: pack.id,
+      }),
+    );
+    expect(selected.items).toEqual([]);
+    expect(selected.browser.collections).toEqual([
+      { ...collection, packCount: 1, preparedCount: pack.preparedCount, preparedPacks: [pack] },
+    ]);
+    expect(selected.browser.facets.packs).toContainEqual({
+      id: pack.id,
+      label: pack.label,
+      count: 0,
+    });
+  });
+
   it("combines authorized preparation origin, collection, pack and search filters", () => {
     const available: PropAssetCollectionSummary = {
       id: "theme:garden",
