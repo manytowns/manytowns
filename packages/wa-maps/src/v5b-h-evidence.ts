@@ -26,7 +26,12 @@ import {
   worldPropManifestHealthIssues,
   type WorldPropAssetManifestV1,
 } from "./asset-library/prop-asset-manifest.ts";
-import { processAtlases, rewritePackGeometry, withBuildFilename } from "./build-lib.ts";
+import {
+  EVERY_SHEET_FOLDER,
+  processAtlases,
+  rewritePackGeometry,
+  withBuildFilename,
+} from "./build-lib.ts";
 import { pngDimensions } from "./deploy-contract.ts";
 import { REPO_ROOT } from "./env.ts";
 import { DARKEST_SHADOW_ALPHA } from "./light/bake.ts";
@@ -1550,7 +1555,10 @@ export function shadowPictureDimensions(bytes: Uint8Array, path: string): V5bHPi
   return { width, height };
 }
 
-/** Returns the pictures made for this room alone: its shadows, and what action mode draws with. */
+/**
+ * Returns the names of the sheets this room uses, and the pictures made for it alone: its shadows,
+ * and what action mode draws with.
+ */
 function verifyTmjAtlasConsumers(args: {
   path: string;
   bytes: Uint8Array;
@@ -1558,7 +1566,7 @@ function verifyTmjAtlasConsumers(args: {
   evidence: V5bHEvidenceV1;
   files: ReadonlySet<string>;
   read: (path: string) => Uint8Array;
-}): string[] {
+}): { sheets: ReadonlySet<string>; own: string[] } {
   let parsed: unknown;
   try {
     parsed = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(args.bytes));
@@ -1699,10 +1707,13 @@ function verifyTmjAtlasConsumers(args: {
     );
   }
   verifyTmjLayerGids(root.layers, `generated TMJ layers (${args.path})`, ranges);
-  return [
-    ...(seenImages.has(shadowImage) ? [shadowPath] : []),
-    ...(seenImages.has(marksImage) ? [marksPath] : []),
-  ];
+  return {
+    sheets: seenNames,
+    own: [
+      ...(seenImages.has(shadowImage) ? [shadowPath] : []),
+      ...(seenImages.has(marksImage) ? [marksPath] : []),
+    ],
+  };
 }
 
 /**
@@ -1751,8 +1762,9 @@ export function verifyV5bHRuntimeInventory(args: {
   ].sort(compareUtf8);
   if (tmjDirectories.length === 0) throw new V5bHEvidenceError("generated dist has no TMJs");
   const expectedTilesets = new Set<string>();
+  const sheetsUsedIn = new Map<string, Set<string>>();
   for (const tmjPath of files.filter((path) => path.endsWith(".tmj"))) {
-    const own = verifyTmjAtlasConsumers({
+    const { sheets, own } = verifyTmjAtlasConsumers({
       path: tmjPath,
       bytes: read(tmjPath),
       buildId,
@@ -1761,6 +1773,8 @@ export function verifyV5bHRuntimeInventory(args: {
       read,
     });
     for (const path of own) expectedTilesets.add(path);
+    const directory = posix.dirname(tmjPath);
+    sheetsUsedIn.set(directory, new Set([...(sheetsUsedIn.get(directory) ?? []), ...sheets]));
   }
   for (const directory of tmjDirectories) {
     const prefix = directory === "." ? "" : `${directory}/`;
@@ -1770,6 +1784,11 @@ export function verifyV5bHRuntimeInventory(args: {
     if (directory === "test" || directory.endsWith("/test")) continue;
     for (const atlas of evidence.compiledAtlases) {
       const path = `${prefix}${withBuildFilename(atlas.artifact.path, buildId)}`;
+      const needed =
+        directory === EVERY_SHEET_FOLDER || sheetsUsedIn.get(directory)!.has(atlas.packName);
+      // Releases made up to 0.1.15 have every sheet in every folder. One more is fine when it is
+      // the reviewed picture.
+      if (!needed && !fileSet.has(path)) continue;
       expectedTilesets.add(path);
       assertArtifactBytes({ ...atlas.artifact, path }, read);
     }

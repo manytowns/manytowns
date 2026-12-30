@@ -2,6 +2,15 @@
 
 What changed for people who play or run a game, newest first.
 
+## [0.1.16] - 2026-12-29
+
+### Changed
+
+- **To update:** a game has to change nothing. The database stays as it is, and no map has to be built again.
+- **A map release is much smaller for a game with many sheets of its own.** Each folder of maps now has only the
+  sheets its maps use, and the lobby's folder keeps all of them for the map maker. Before, every folder had every
+  sheet, and a release could pass the 512 MB that map storage takes. The next release a game makes is built this way.
+
 ## [0.1.15] - 2026-12-29
 
 ### Changed
