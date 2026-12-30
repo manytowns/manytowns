@@ -2,7 +2,26 @@
 
 What changed for people who play or run a game, newest first.
 
-## [Unreleased] (follows 0.2.0)
+## [Unreleased] (follows 0.2.1)
+
+### Added
+
+- **A setting's card can have a second picture in front of the first**, see-through and in the same shape, one for
+  computers and one for phones. Each stays a file of its own, so people under one license can stand in a place under
+  another. Staff of the world that keeps the directory add and remove it with the card's other pictures.
+- **Long credits under a setting's card fold up.** The first line of its notice shows, and "Full credits" opens the lines
+  after it. A notice of one line shows as before.
+
+### Changed
+
+- **To update:** a game has to change nothing, and no map has to be built again. The database changes by itself (0012 lets
+  `listed_setting_files` hold `front` and `phone-front`), so make a backup first.
+
+### Fixed
+
+- On a small tablet, the words on a setting's card no longer cover the middle of its picture.
+
+## [0.2.1] - 2026-12-30
 
 ### Added
 
@@ -40,16 +59,15 @@ What changed for people who play or run a game, newest first.
   `docs/a-game.md`. A game that wants none of it does nothing.
 - **A game can bring finished sheets**, its own or in place of the engine's, and the build leaves their colors as they are.
   `props/finished.json` in the game's folder names them. See "Finished sheets" in `docs/art.md`.
-- **A setting's card can have a second picture in front of the first**, see-through and in the same shape, one for
-  computers and one for phones. Each stays a file of its own, so people under one license can stand in a place under
-  another. Staff of the world that keeps the directory add and remove it with the card's other pictures.
-- **Long credits under a setting's card fold up.** The first line of its notice shows, and "Full credits" opens the lines
-  after it. A notice of one line shows as before.
 
 ### Changed
 
-- **To update:** a game has to change nothing, and no map has to be built again. The database changes by itself (0012 lets
-  `listed_setting_files` hold `front` and `phone-front`), so make a backup first.
+- **To update:** a game has to change nothing. The database stays as it is, and no map has to be built again.
+- 29 more names of props are taken: `AWNING_PLAIN_` with `GREEN`, `SLATE`, `WINE`; `AWNING_STRIPED_` with `BLUE`, `GREEN`,
+  `MUSTARD`, `RED`; `SIGN_BOARD_` with `BLACK`, `CREAM`, `GREEN`, `RED`; `SIGN_BLADE_` with `BLUE`, `RED`; and those in the
+  next line. If a prop of your own has one of them, the start stops and says which: give yours another name.
+- `WALL_` with `AIR_CONDITIONER`, `DISH`, `DOWNPIPE_GREY`, `DOWNPIPE_RUST`, `LADDER_STEEL`, `LADDER_WOOD`, `METER_BOX`, `PIPES`,
+  `VENT_GRILLE`; `ROOFTOP_` with `ANTENNA`, `BILLBOARD`, `DISH`, `DUCT`, `FAN`, `SOLAR_PANELS`, `STEEL_TANK`.
 - **Visitors can say something at the fire on the page about Manytowns.** The box is now at the end of the page, takes real
   words, and somebody at the fire answers with a written line. It says that nobody reads it. The words stay in the
   browser. The page may run this one script and no other. The scene at the top ends on a button into the town.
@@ -57,7 +75,8 @@ What changed for people who play or run a game, newest first.
 ### Fixed
 
 - On a slow computer or phone, somebody who pressed where to go sometimes stopped on the way.
-- On a small tablet, the words on a setting's card no longer cover the middle of its picture.
+- A game that prepares a map release from the full art can do so again. Since 0.2.0, `regen-assets.py` stopped with "pack
+  definitions changed", because two files disagreed about the sheet of garden pieces. No picture changed.
 
 ## [0.2.0] - 2026-12-30
 
