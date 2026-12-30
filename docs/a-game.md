@@ -202,9 +202,14 @@ gives its players are checked with. The other half is in its database, so keep t
 
 A town without a setting can show newcomers what Manytowns is: `hasAboutPage: true` in `site` puts a page at
 `/about` on your `play.` address, for anybody to read. Whoever opens that address and isn't logged in sees it first,
-with a button to log in. A link to a room still leads to the log-in at once. It opens with people talking at a fire,
-and says what comes with Manytowns, what the first steps are, what a setting adds, and how to run a town of one's own.
-Where `visitors` is on (below), its main button is "Try it without an account". With `isFree: true` beside
+with a button to log in. A link to a room still leads to the log-in at once. The page shows the same square in play
+and in the builder, then explains what a setting's authors can add: their own look, character sheets and coded rules,
+with worlds run by different people. "Create a setting" leads to the starter project and guides. On the directory
+site, "Explore settings" is the path for chapter and troupe organizers choosing a setting. That site's page shows
+up to three published settings, with their notices. A slow or unavailable directory does not hold up the page.
+The campfire and social details show what play feels like. First steps for players sit under a heading they can
+open; links from Help open those instructions directly.
+Where `visitors` is on (below), people can try the town without an account. With `isFree: true` beside
 `hasAboutPage`, it also says that playing is free. Help in the town and the page for a new character link to it. A game with rules
 of its own is better served by a page of its own.
 
