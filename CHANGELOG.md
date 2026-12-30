@@ -151,6 +151,9 @@ What changed for people who play or run a game, newest first.
 
 ### Changed
 
+- **The Manage pages are in three groups**: Places, People and Running the game, on the first page and in the links above
+  every other. The lines on the cards and at the top of the pages say in plain words what each is for. No page is gone,
+  and every address is the same.
 - **Buildings are put up in the map maker**, so the Buildings page is no longer in the Manage menu. It is still at
   `/manager/buildings`, for a game that builds rooms from its own files.
 - **What staff turn off on Props and Materials is no longer offered in the map maker either.** Props have the names and

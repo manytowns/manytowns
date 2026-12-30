@@ -275,12 +275,9 @@ export function registerReportAdminRoutes(
     return noStore(reply)
       .type("text/html")
       .send(
-        managerLayout(
-          config,
-          "Player report inbox",
-          renderReportInbox(result, view, request.query),
-          { current: "reports" },
-        ),
+        managerLayout(config, "Reports", renderReportInbox(result, view, request.query), {
+          current: "reports",
+        }),
       );
   });
 

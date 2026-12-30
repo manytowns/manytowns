@@ -138,7 +138,7 @@ describe("registerHousingRoutes", () => {
     expect(response.statusCode).toBe(503);
     expect(response.headers["cache-control"]).toBe("private, no-store");
     expect(response.body).toContain('data-state="housing_unavailable"');
-    expect(response.body).toContain("Property view incomplete.");
+    expect(response.body).toContain("This page can't be shown just now.");
     expect(response.body).not.toContain("malformed served WAM");
   });
 
