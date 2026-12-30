@@ -2,16 +2,16 @@
   "schemaVersion": "build-manifest@1",
   "fixtureProfile": "hermetic-substitute",
   "publishable": false,
-  "contentHash": "048043498fc15a4ac35743613cba2e2ee73c3b08bd84005761d4feda67dea571",
-  "inputSnapshotHash": "5668a799a8075bb7cf3f2d08d559fdedb050ff5b86e4f9e74cda3ece4d05ad78",
+  "contentHash": "fabcdcdd3ef5330b1d78ce9cc0329bd82fcfe8a45d04396eb8dcd14bcf46d62f",
+  "inputSnapshotHash": "24d033ccd4025753d4faedaca8513c29f973bb342af33acba4b64f3f7864031f",
   "generator": {
     "schemaVersion": "compiler-fingerprint@1",
     "packageVersion": "0.0.1",
-    "gitCommitSha": "defe4b7cf1f4a8334ed488cb6af5dfbd94451ac6",
+    "gitCommitSha": "98179f0d6d3815c5d26632887e51327c8a43b8e2",
     "gitState": "clean",
-    "sourceTreeSha256": "1facf9ae7b702f5a55cd273718b1f0a8cd5e0cdbc7be04e5c10577796c64a614",
+    "sourceTreeSha256": "d25c9eb73700f038e2422146cbd8b196aafc63e80c0b9d568e044d66bb731cd5",
     "dirtySourceManifestSha256": null,
-    "generatorVersion": "0.0.1+git.defe4b7cf1f4",
+    "generatorVersion": "0.0.1+git.98179f0d6d38",
     "mapSchemaVersion": "map-ir@1",
     "worldSchemaVersion": "world-spec@1",
     "roomSchemaVersion": "room-spec@1",
@@ -27,14 +27,14 @@
   "buildInputs": {
     "path": "build-inputs.json",
     "role": "input-snapshot",
-    "sha256": "0ca5c1f2f8706707d15eb599a01a1acb15f16d74e2c7dcd79ad11e764a84a0ef",
+    "sha256": "c1586a04a76dd85d5a595c4c1990826a0c4c1ce13da3473681d6b167ad51eace",
     "byteLength": 15004
   },
   "validationReport": {
     "path": "validation-report.json",
     "role": "validation-report",
-    "sha256": "0f83803db9696dcb9652ed40042e4c5c224d14943621a0ad65f8fa2e12722277",
-    "byteLength": 452883
+    "sha256": "2749c849ff6d8541269e3fe880141d3fba1d9b874f039c66610793aa4ca06c60",
+    "byteLength": 474795
   },
   "compatibilityProfile": {
     "oracleSha256": "c928bfd948d98f0549dbd3aa2bbafb92f5b500dc273644f59745a262f227a073",
@@ -507,6 +507,66 @@
       "role": "tileset",
       "sha256": "ac4e3c777f70b41a6920a52de6a29efccb32ad5c0039320976a278cc5d38bafa",
       "byteLength": 12516
+    },
+    {
+      "path": "lobby/tilesets/city-corners-brown.png",
+      "role": "tileset",
+      "sha256": "e69ef12a554d2310df8b3a300d3e8f2e053d01c61b5fa8998812349bbdc4e484",
+      "byteLength": 22745
+    },
+    {
+      "path": "lobby/tilesets/city-corners-cream.png",
+      "role": "tileset",
+      "sha256": "6346dfb729ebbd2208be6cc4d13d0216b12da8f165a6d9e7f402de081290e4c2",
+      "byteLength": 22846
+    },
+    {
+      "path": "lobby/tilesets/city-corners-maroon.png",
+      "role": "tileset",
+      "sha256": "e8f795c88bbc97ac2e1116604ff240a8f4cf7f4200fc54740dc7388b586327bd",
+      "byteLength": 22813
+    },
+    {
+      "path": "lobby/tilesets/city-corners-orange.png",
+      "role": "tileset",
+      "sha256": "73abd3179f10cfd5689fe7fe752a6acea522920632ed3699fb726114732243a9",
+      "byteLength": 22808
+    },
+    {
+      "path": "lobby/tilesets/city-corners-pale-mortar.png",
+      "role": "tileset",
+      "sha256": "db4fb0eb6e6575ea03b2a52c03c218ccb8ec8399408c8c226a5da1a6b8c154fe",
+      "byteLength": 22820
+    },
+    {
+      "path": "lobby/tilesets/city-corners-red.png",
+      "role": "tileset",
+      "sha256": "0c2fa1baa1641e364eedeae5f30a769b1d2a63f53fb3d560981c4d8b5305afa3",
+      "byteLength": 22813
+    },
+    {
+      "path": "lobby/tilesets/city-corners-rose.png",
+      "role": "tileset",
+      "sha256": "d95e3530d74b1a70a2bed69acc5eca0921da45f8640c513537e3f8ac085ddbd2",
+      "byteLength": 22808
+    },
+    {
+      "path": "lobby/tilesets/city-corners-slate.png",
+      "role": "tileset",
+      "sha256": "3f6bf02a3aadd9e12a66ba9212a5cef4e982f12c053fe217ece4039e8876fbe7",
+      "byteLength": 22768
+    },
+    {
+      "path": "lobby/tilesets/city-corners-soot.png",
+      "role": "tileset",
+      "sha256": "181e770dd43a032033ccbf757456a826c38b42a323a283922c94bbc9d1c31a4f",
+      "byteLength": 22727
+    },
+    {
+      "path": "lobby/tilesets/city-corners-tan.png",
+      "role": "tileset",
+      "sha256": "56fde496961ecb86fe32a9ee2d1884edfadbaa45af8d0e1f54dfc703af7df6f0",
+      "byteLength": 22790
     },
     {
       "path": "lobby/tilesets/city-fronts.png",
@@ -1167,6 +1227,66 @@
       "role": "tileset",
       "sha256": "ac4e3c777f70b41a6920a52de6a29efccb32ad5c0039320976a278cc5d38bafa",
       "byteLength": 12516
+    },
+    {
+      "path": "modules/tilesets/city-corners-brown.png",
+      "role": "tileset",
+      "sha256": "e69ef12a554d2310df8b3a300d3e8f2e053d01c61b5fa8998812349bbdc4e484",
+      "byteLength": 22745
+    },
+    {
+      "path": "modules/tilesets/city-corners-cream.png",
+      "role": "tileset",
+      "sha256": "6346dfb729ebbd2208be6cc4d13d0216b12da8f165a6d9e7f402de081290e4c2",
+      "byteLength": 22846
+    },
+    {
+      "path": "modules/tilesets/city-corners-maroon.png",
+      "role": "tileset",
+      "sha256": "e8f795c88bbc97ac2e1116604ff240a8f4cf7f4200fc54740dc7388b586327bd",
+      "byteLength": 22813
+    },
+    {
+      "path": "modules/tilesets/city-corners-orange.png",
+      "role": "tileset",
+      "sha256": "73abd3179f10cfd5689fe7fe752a6acea522920632ed3699fb726114732243a9",
+      "byteLength": 22808
+    },
+    {
+      "path": "modules/tilesets/city-corners-pale-mortar.png",
+      "role": "tileset",
+      "sha256": "db4fb0eb6e6575ea03b2a52c03c218ccb8ec8399408c8c226a5da1a6b8c154fe",
+      "byteLength": 22820
+    },
+    {
+      "path": "modules/tilesets/city-corners-red.png",
+      "role": "tileset",
+      "sha256": "0c2fa1baa1641e364eedeae5f30a769b1d2a63f53fb3d560981c4d8b5305afa3",
+      "byteLength": 22813
+    },
+    {
+      "path": "modules/tilesets/city-corners-rose.png",
+      "role": "tileset",
+      "sha256": "d95e3530d74b1a70a2bed69acc5eca0921da45f8640c513537e3f8ac085ddbd2",
+      "byteLength": 22808
+    },
+    {
+      "path": "modules/tilesets/city-corners-slate.png",
+      "role": "tileset",
+      "sha256": "3f6bf02a3aadd9e12a66ba9212a5cef4e982f12c053fe217ece4039e8876fbe7",
+      "byteLength": 22768
+    },
+    {
+      "path": "modules/tilesets/city-corners-soot.png",
+      "role": "tileset",
+      "sha256": "181e770dd43a032033ccbf757456a826c38b42a323a283922c94bbc9d1c31a4f",
+      "byteLength": 22727
+    },
+    {
+      "path": "modules/tilesets/city-corners-tan.png",
+      "role": "tileset",
+      "sha256": "56fde496961ecb86fe32a9ee2d1884edfadbaa45af8d0e1f54dfc703af7df6f0",
+      "byteLength": 22790
     },
     {
       "path": "modules/tilesets/city-fronts.png",
@@ -1869,13 +1989,13 @@
     {
       "path": "artifact-digests.json",
       "role": "metadata",
-      "sha256": "f6851729e1d5a5796065adb7bc436d713b73ba7f0738282b614a24ae9b248e70",
-      "byteLength": 62665
+      "sha256": "ad4959accd3c1681499ead090f9a3ea7d35448d29de2969869426cc692f5cd89",
+      "byteLength": 66749
     },
     {
       "path": "build-inputs.json",
       "role": "input-snapshot",
-      "sha256": "0ca5c1f2f8706707d15eb599a01a1acb15f16d74e2c7dcd79ad11e764a84a0ef",
+      "sha256": "c1586a04a76dd85d5a595c4c1990826a0c4c1ce13da3473681d6b167ad51eace",
       "byteLength": 15004
     },
     {
@@ -1977,8 +2097,8 @@
     {
       "path": "inputs/runtime-source-manifest.json",
       "role": "input-snapshot",
-      "sha256": "16e4ec98e1421ddb2de0cf124150bbc8723ad956ba9d63a61ab8c998d639fde1",
-      "byteLength": 124051
+      "sha256": "5a9a6b117ef33bd2d2eff82dd0a041251db9af38a9b3fc958352a87fe13ea4d7",
+      "byteLength": 130135
     },
     {
       "path": "inputs/sprite-prefabs.json",
@@ -1995,8 +2115,8 @@
     {
       "path": "validation-report.json",
       "role": "validation-report",
-      "sha256": "0f83803db9696dcb9652ed40042e4c5c224d14943621a0ad65f8fa2e12722277",
-      "byteLength": 452883
+      "sha256": "2749c849ff6d8541269e3fe880141d3fba1d9b874f039c66610793aa4ca06c60",
+      "byteLength": 474795
     }
   ],
   "dependencies": [
@@ -2032,6 +2152,426 @@
           ],
           "creditsFile": "CREDITS.txt",
           "creditFiles": [{ "folder": "lpc-building-fronts", "path": "CREDITS.txt" }],
+          "sourceMode": "catalog-proxy"
+        }
+      ]
+    },
+    {
+      "id": "pack.city-corners-brown",
+      "kind": "asset-pack",
+      "version": "compatibility-fixture-pack-v1",
+      "contentSha256": "a78d831e18c58379e8a96115e99186c0e15c64ce130d1979829c24730388774b",
+      "catalogEntryIds": ["lpc-city-fronts"],
+      "sourceInputKind": "deterministic-fixture-atlas",
+      "sourceInputSha256": ["7d79eb4abfa6874442e5f8af8d60aa8ab428c2f0ada618da40f57090b1af2cca"],
+      "emittedArtifactPaths": [
+        "lobby/tilesets/city-corners-brown.png",
+        "modules/tilesets/city-corners-brown.png"
+      ],
+      "electedLicenseIds": ["CC-BY-SA-4.0"],
+      "attributionPaths": ["ATTRIBUTION.md", "credits/lpc-city-fronts/CREDITS.txt"],
+      "registeredPackName": "city-corners-brown",
+      "catalogRecords": [
+        {
+          "folder": "lpc-city-fronts",
+          "title": "[LPC] Victorian Buildings, fronts and roofs for a modern street",
+          "vendor": "bluecarrot16",
+          "originUrls": [
+            "https://opengameart.org/content/lpc-victorian-buildings",
+            "https://opengameart.org/content/lpc-streets"
+          ],
+          "electedLicense": "CC-BY-SA-4.0",
+          "licenseEvidence": "CREDITS.txt (both packs' own, with what was changed)",
+          "authors": [
+            "bluecarrot16",
+            "Lanea Zimmerman (Sharm)",
+            "Casper Nilsson",
+            "Lyndsay Takacs (cyanowl)",
+            "Stephen Challener (Redshrike)",
+            "Baŝto",
+            "Skorpio",
+            "project (composition and drawings)"
+          ],
+          "creditsFile": "CREDITS.txt",
+          "creditFiles": [{ "folder": "lpc-city-fronts", "path": "CREDITS.txt" }],
+          "sourceMode": "catalog-proxy"
+        }
+      ]
+    },
+    {
+      "id": "pack.city-corners-cream",
+      "kind": "asset-pack",
+      "version": "compatibility-fixture-pack-v1",
+      "contentSha256": "03e126a659c0312283b771a7a4d60c1cefd2986a67187147a2d30b19d5f5d739",
+      "catalogEntryIds": ["lpc-city-fronts"],
+      "sourceInputKind": "deterministic-fixture-atlas",
+      "sourceInputSha256": ["19c39797fb98dfd91a818b07440c62c586bf6ccedcbe5f7dfd99e942ca710e88"],
+      "emittedArtifactPaths": [
+        "lobby/tilesets/city-corners-cream.png",
+        "modules/tilesets/city-corners-cream.png"
+      ],
+      "electedLicenseIds": ["CC-BY-SA-4.0"],
+      "attributionPaths": ["ATTRIBUTION.md", "credits/lpc-city-fronts/CREDITS.txt"],
+      "registeredPackName": "city-corners-cream",
+      "catalogRecords": [
+        {
+          "folder": "lpc-city-fronts",
+          "title": "[LPC] Victorian Buildings, fronts and roofs for a modern street",
+          "vendor": "bluecarrot16",
+          "originUrls": [
+            "https://opengameart.org/content/lpc-victorian-buildings",
+            "https://opengameart.org/content/lpc-streets"
+          ],
+          "electedLicense": "CC-BY-SA-4.0",
+          "licenseEvidence": "CREDITS.txt (both packs' own, with what was changed)",
+          "authors": [
+            "bluecarrot16",
+            "Lanea Zimmerman (Sharm)",
+            "Casper Nilsson",
+            "Lyndsay Takacs (cyanowl)",
+            "Stephen Challener (Redshrike)",
+            "Baŝto",
+            "Skorpio",
+            "project (composition and drawings)"
+          ],
+          "creditsFile": "CREDITS.txt",
+          "creditFiles": [{ "folder": "lpc-city-fronts", "path": "CREDITS.txt" }],
+          "sourceMode": "catalog-proxy"
+        }
+      ]
+    },
+    {
+      "id": "pack.city-corners-maroon",
+      "kind": "asset-pack",
+      "version": "compatibility-fixture-pack-v1",
+      "contentSha256": "b7be04701699cf5e832362ca9a599ac95189550fc11c512520d216de88464bcf",
+      "catalogEntryIds": ["lpc-city-fronts"],
+      "sourceInputKind": "deterministic-fixture-atlas",
+      "sourceInputSha256": ["28fece28b7ea71a2dd287bb78162172b8d8947fcf7efb210962ab79a655b87bd"],
+      "emittedArtifactPaths": [
+        "lobby/tilesets/city-corners-maroon.png",
+        "modules/tilesets/city-corners-maroon.png"
+      ],
+      "electedLicenseIds": ["CC-BY-SA-4.0"],
+      "attributionPaths": ["ATTRIBUTION.md", "credits/lpc-city-fronts/CREDITS.txt"],
+      "registeredPackName": "city-corners-maroon",
+      "catalogRecords": [
+        {
+          "folder": "lpc-city-fronts",
+          "title": "[LPC] Victorian Buildings, fronts and roofs for a modern street",
+          "vendor": "bluecarrot16",
+          "originUrls": [
+            "https://opengameart.org/content/lpc-victorian-buildings",
+            "https://opengameart.org/content/lpc-streets"
+          ],
+          "electedLicense": "CC-BY-SA-4.0",
+          "licenseEvidence": "CREDITS.txt (both packs' own, with what was changed)",
+          "authors": [
+            "bluecarrot16",
+            "Lanea Zimmerman (Sharm)",
+            "Casper Nilsson",
+            "Lyndsay Takacs (cyanowl)",
+            "Stephen Challener (Redshrike)",
+            "Baŝto",
+            "Skorpio",
+            "project (composition and drawings)"
+          ],
+          "creditsFile": "CREDITS.txt",
+          "creditFiles": [{ "folder": "lpc-city-fronts", "path": "CREDITS.txt" }],
+          "sourceMode": "catalog-proxy"
+        }
+      ]
+    },
+    {
+      "id": "pack.city-corners-orange",
+      "kind": "asset-pack",
+      "version": "compatibility-fixture-pack-v1",
+      "contentSha256": "45f5e2a2c867314b167891520f01ea85c2853c54c4256262997ba2123cdbceda",
+      "catalogEntryIds": ["lpc-city-fronts"],
+      "sourceInputKind": "deterministic-fixture-atlas",
+      "sourceInputSha256": ["fd50cdfbc73ab0dff5936b3795d62a95a5a7cbeb7375e2d98151ac64477e2fed"],
+      "emittedArtifactPaths": [
+        "lobby/tilesets/city-corners-orange.png",
+        "modules/tilesets/city-corners-orange.png"
+      ],
+      "electedLicenseIds": ["CC-BY-SA-4.0"],
+      "attributionPaths": ["ATTRIBUTION.md", "credits/lpc-city-fronts/CREDITS.txt"],
+      "registeredPackName": "city-corners-orange",
+      "catalogRecords": [
+        {
+          "folder": "lpc-city-fronts",
+          "title": "[LPC] Victorian Buildings, fronts and roofs for a modern street",
+          "vendor": "bluecarrot16",
+          "originUrls": [
+            "https://opengameart.org/content/lpc-victorian-buildings",
+            "https://opengameart.org/content/lpc-streets"
+          ],
+          "electedLicense": "CC-BY-SA-4.0",
+          "licenseEvidence": "CREDITS.txt (both packs' own, with what was changed)",
+          "authors": [
+            "bluecarrot16",
+            "Lanea Zimmerman (Sharm)",
+            "Casper Nilsson",
+            "Lyndsay Takacs (cyanowl)",
+            "Stephen Challener (Redshrike)",
+            "Baŝto",
+            "Skorpio",
+            "project (composition and drawings)"
+          ],
+          "creditsFile": "CREDITS.txt",
+          "creditFiles": [{ "folder": "lpc-city-fronts", "path": "CREDITS.txt" }],
+          "sourceMode": "catalog-proxy"
+        }
+      ]
+    },
+    {
+      "id": "pack.city-corners-pale-mortar",
+      "kind": "asset-pack",
+      "version": "compatibility-fixture-pack-v1",
+      "contentSha256": "f55c0eb1a170b22a91f2b46fbee80b956fa0dd45dd0cb31a53f439f116b9b763",
+      "catalogEntryIds": ["lpc-city-fronts"],
+      "sourceInputKind": "deterministic-fixture-atlas",
+      "sourceInputSha256": ["4c7b793052d08ef3576a04bed6026c5216abf0c32fe7f661be34ecbfd3c24c4e"],
+      "emittedArtifactPaths": [
+        "lobby/tilesets/city-corners-pale-mortar.png",
+        "modules/tilesets/city-corners-pale-mortar.png"
+      ],
+      "electedLicenseIds": ["CC-BY-SA-4.0"],
+      "attributionPaths": ["ATTRIBUTION.md", "credits/lpc-city-fronts/CREDITS.txt"],
+      "registeredPackName": "city-corners-pale-mortar",
+      "catalogRecords": [
+        {
+          "folder": "lpc-city-fronts",
+          "title": "[LPC] Victorian Buildings, fronts and roofs for a modern street",
+          "vendor": "bluecarrot16",
+          "originUrls": [
+            "https://opengameart.org/content/lpc-victorian-buildings",
+            "https://opengameart.org/content/lpc-streets"
+          ],
+          "electedLicense": "CC-BY-SA-4.0",
+          "licenseEvidence": "CREDITS.txt (both packs' own, with what was changed)",
+          "authors": [
+            "bluecarrot16",
+            "Lanea Zimmerman (Sharm)",
+            "Casper Nilsson",
+            "Lyndsay Takacs (cyanowl)",
+            "Stephen Challener (Redshrike)",
+            "Baŝto",
+            "Skorpio",
+            "project (composition and drawings)"
+          ],
+          "creditsFile": "CREDITS.txt",
+          "creditFiles": [{ "folder": "lpc-city-fronts", "path": "CREDITS.txt" }],
+          "sourceMode": "catalog-proxy"
+        }
+      ]
+    },
+    {
+      "id": "pack.city-corners-red",
+      "kind": "asset-pack",
+      "version": "compatibility-fixture-pack-v1",
+      "contentSha256": "bb08f81933943f3fa1a61481c1fa15be1c0ab1596cdae24a43deff451cbc5abc",
+      "catalogEntryIds": ["lpc-city-fronts"],
+      "sourceInputKind": "deterministic-fixture-atlas",
+      "sourceInputSha256": ["3555718af31185cefed8d92109821dac8272aa8d76cd619aac12517e106f0153"],
+      "emittedArtifactPaths": [
+        "lobby/tilesets/city-corners-red.png",
+        "modules/tilesets/city-corners-red.png"
+      ],
+      "electedLicenseIds": ["CC-BY-SA-4.0"],
+      "attributionPaths": ["ATTRIBUTION.md", "credits/lpc-city-fronts/CREDITS.txt"],
+      "registeredPackName": "city-corners-red",
+      "catalogRecords": [
+        {
+          "folder": "lpc-city-fronts",
+          "title": "[LPC] Victorian Buildings, fronts and roofs for a modern street",
+          "vendor": "bluecarrot16",
+          "originUrls": [
+            "https://opengameart.org/content/lpc-victorian-buildings",
+            "https://opengameart.org/content/lpc-streets"
+          ],
+          "electedLicense": "CC-BY-SA-4.0",
+          "licenseEvidence": "CREDITS.txt (both packs' own, with what was changed)",
+          "authors": [
+            "bluecarrot16",
+            "Lanea Zimmerman (Sharm)",
+            "Casper Nilsson",
+            "Lyndsay Takacs (cyanowl)",
+            "Stephen Challener (Redshrike)",
+            "Baŝto",
+            "Skorpio",
+            "project (composition and drawings)"
+          ],
+          "creditsFile": "CREDITS.txt",
+          "creditFiles": [{ "folder": "lpc-city-fronts", "path": "CREDITS.txt" }],
+          "sourceMode": "catalog-proxy"
+        }
+      ]
+    },
+    {
+      "id": "pack.city-corners-rose",
+      "kind": "asset-pack",
+      "version": "compatibility-fixture-pack-v1",
+      "contentSha256": "ab5044fddb1fc2e00271d6b99edaf8aa45dae517ad812b30fbd5bb76563eb3bd",
+      "catalogEntryIds": ["lpc-city-fronts"],
+      "sourceInputKind": "deterministic-fixture-atlas",
+      "sourceInputSha256": ["152eb64fa2260c86bdc3e86de3ef5daf42c97570f3241024d72b050f155a082d"],
+      "emittedArtifactPaths": [
+        "lobby/tilesets/city-corners-rose.png",
+        "modules/tilesets/city-corners-rose.png"
+      ],
+      "electedLicenseIds": ["CC-BY-SA-4.0"],
+      "attributionPaths": ["ATTRIBUTION.md", "credits/lpc-city-fronts/CREDITS.txt"],
+      "registeredPackName": "city-corners-rose",
+      "catalogRecords": [
+        {
+          "folder": "lpc-city-fronts",
+          "title": "[LPC] Victorian Buildings, fronts and roofs for a modern street",
+          "vendor": "bluecarrot16",
+          "originUrls": [
+            "https://opengameart.org/content/lpc-victorian-buildings",
+            "https://opengameart.org/content/lpc-streets"
+          ],
+          "electedLicense": "CC-BY-SA-4.0",
+          "licenseEvidence": "CREDITS.txt (both packs' own, with what was changed)",
+          "authors": [
+            "bluecarrot16",
+            "Lanea Zimmerman (Sharm)",
+            "Casper Nilsson",
+            "Lyndsay Takacs (cyanowl)",
+            "Stephen Challener (Redshrike)",
+            "Baŝto",
+            "Skorpio",
+            "project (composition and drawings)"
+          ],
+          "creditsFile": "CREDITS.txt",
+          "creditFiles": [{ "folder": "lpc-city-fronts", "path": "CREDITS.txt" }],
+          "sourceMode": "catalog-proxy"
+        }
+      ]
+    },
+    {
+      "id": "pack.city-corners-slate",
+      "kind": "asset-pack",
+      "version": "compatibility-fixture-pack-v1",
+      "contentSha256": "6a87f7cbed700c24759fe50f2ca3553e3e5779e6e8bcb47b7c141672e11c67e3",
+      "catalogEntryIds": ["lpc-city-fronts"],
+      "sourceInputKind": "deterministic-fixture-atlas",
+      "sourceInputSha256": ["776acca2caa8917eacd8ae05b6303798da67bb06865f6cbafab8682e075e657a"],
+      "emittedArtifactPaths": [
+        "lobby/tilesets/city-corners-slate.png",
+        "modules/tilesets/city-corners-slate.png"
+      ],
+      "electedLicenseIds": ["CC-BY-SA-4.0"],
+      "attributionPaths": ["ATTRIBUTION.md", "credits/lpc-city-fronts/CREDITS.txt"],
+      "registeredPackName": "city-corners-slate",
+      "catalogRecords": [
+        {
+          "folder": "lpc-city-fronts",
+          "title": "[LPC] Victorian Buildings, fronts and roofs for a modern street",
+          "vendor": "bluecarrot16",
+          "originUrls": [
+            "https://opengameart.org/content/lpc-victorian-buildings",
+            "https://opengameart.org/content/lpc-streets"
+          ],
+          "electedLicense": "CC-BY-SA-4.0",
+          "licenseEvidence": "CREDITS.txt (both packs' own, with what was changed)",
+          "authors": [
+            "bluecarrot16",
+            "Lanea Zimmerman (Sharm)",
+            "Casper Nilsson",
+            "Lyndsay Takacs (cyanowl)",
+            "Stephen Challener (Redshrike)",
+            "Baŝto",
+            "Skorpio",
+            "project (composition and drawings)"
+          ],
+          "creditsFile": "CREDITS.txt",
+          "creditFiles": [{ "folder": "lpc-city-fronts", "path": "CREDITS.txt" }],
+          "sourceMode": "catalog-proxy"
+        }
+      ]
+    },
+    {
+      "id": "pack.city-corners-soot",
+      "kind": "asset-pack",
+      "version": "compatibility-fixture-pack-v1",
+      "contentSha256": "280b887cef7ab85f1922889ef353b73a962eec5ba210ce3082264d9330d7685d",
+      "catalogEntryIds": ["lpc-city-fronts"],
+      "sourceInputKind": "deterministic-fixture-atlas",
+      "sourceInputSha256": ["95221c67d9759078c2aaf6116fcab67590fd5c9c8eb2e4e6118fdaff86495f16"],
+      "emittedArtifactPaths": [
+        "lobby/tilesets/city-corners-soot.png",
+        "modules/tilesets/city-corners-soot.png"
+      ],
+      "electedLicenseIds": ["CC-BY-SA-4.0"],
+      "attributionPaths": ["ATTRIBUTION.md", "credits/lpc-city-fronts/CREDITS.txt"],
+      "registeredPackName": "city-corners-soot",
+      "catalogRecords": [
+        {
+          "folder": "lpc-city-fronts",
+          "title": "[LPC] Victorian Buildings, fronts and roofs for a modern street",
+          "vendor": "bluecarrot16",
+          "originUrls": [
+            "https://opengameart.org/content/lpc-victorian-buildings",
+            "https://opengameart.org/content/lpc-streets"
+          ],
+          "electedLicense": "CC-BY-SA-4.0",
+          "licenseEvidence": "CREDITS.txt (both packs' own, with what was changed)",
+          "authors": [
+            "bluecarrot16",
+            "Lanea Zimmerman (Sharm)",
+            "Casper Nilsson",
+            "Lyndsay Takacs (cyanowl)",
+            "Stephen Challener (Redshrike)",
+            "Baŝto",
+            "Skorpio",
+            "project (composition and drawings)"
+          ],
+          "creditsFile": "CREDITS.txt",
+          "creditFiles": [{ "folder": "lpc-city-fronts", "path": "CREDITS.txt" }],
+          "sourceMode": "catalog-proxy"
+        }
+      ]
+    },
+    {
+      "id": "pack.city-corners-tan",
+      "kind": "asset-pack",
+      "version": "compatibility-fixture-pack-v1",
+      "contentSha256": "88fe46ffb1a730b56fb7a7c2dc2aadeda7fdfafc135376c7797e0510a4cba4f1",
+      "catalogEntryIds": ["lpc-city-fronts"],
+      "sourceInputKind": "deterministic-fixture-atlas",
+      "sourceInputSha256": ["533c1f338adb4c6e82a3a1ba4afd5692fa6d4266be72192c928120a00d9e3b5d"],
+      "emittedArtifactPaths": [
+        "lobby/tilesets/city-corners-tan.png",
+        "modules/tilesets/city-corners-tan.png"
+      ],
+      "electedLicenseIds": ["CC-BY-SA-4.0"],
+      "attributionPaths": ["ATTRIBUTION.md", "credits/lpc-city-fronts/CREDITS.txt"],
+      "registeredPackName": "city-corners-tan",
+      "catalogRecords": [
+        {
+          "folder": "lpc-city-fronts",
+          "title": "[LPC] Victorian Buildings, fronts and roofs for a modern street",
+          "vendor": "bluecarrot16",
+          "originUrls": [
+            "https://opengameart.org/content/lpc-victorian-buildings",
+            "https://opengameart.org/content/lpc-streets"
+          ],
+          "electedLicense": "CC-BY-SA-4.0",
+          "licenseEvidence": "CREDITS.txt (both packs' own, with what was changed)",
+          "authors": [
+            "bluecarrot16",
+            "Lanea Zimmerman (Sharm)",
+            "Casper Nilsson",
+            "Lyndsay Takacs (cyanowl)",
+            "Stephen Challener (Redshrike)",
+            "Baŝto",
+            "Skorpio",
+            "project (composition and drawings)"
+          ],
+          "creditsFile": "CREDITS.txt",
+          "creditFiles": [{ "folder": "lpc-city-fronts", "path": "CREDITS.txt" }],
           "sourceMode": "catalog-proxy"
         }
       ]
@@ -36700,6 +37240,16 @@
       ],
       "physicallyEmittedTilesetArtifacts": [
         "lobby/tilesets/brick-fronts.png",
+        "lobby/tilesets/city-corners-brown.png",
+        "lobby/tilesets/city-corners-cream.png",
+        "lobby/tilesets/city-corners-maroon.png",
+        "lobby/tilesets/city-corners-orange.png",
+        "lobby/tilesets/city-corners-pale-mortar.png",
+        "lobby/tilesets/city-corners-red.png",
+        "lobby/tilesets/city-corners-rose.png",
+        "lobby/tilesets/city-corners-slate.png",
+        "lobby/tilesets/city-corners-soot.png",
+        "lobby/tilesets/city-corners-tan.png",
         "lobby/tilesets/city-fronts.png",
         "lobby/tilesets/city-streets.png",
         "lobby/tilesets/lpc-fence.png",

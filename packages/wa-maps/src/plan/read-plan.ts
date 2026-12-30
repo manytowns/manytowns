@@ -7,6 +7,7 @@ import {
 import { doorSoundOf, ROOM_ADDRESS, SHUTS_AFTER, TOUCHES } from "./doors.ts";
 import { ROOM_FLOORS, ROOM_RUGS, ROOM_WALLS } from "./compile-room.ts";
 import { MAX_ROOMS, ROOM_SIZE } from "./edit-room.ts";
+import { MOST_CORNER } from "../../packs/bent-walls.ts";
 import { assemblyFault, buildingParts } from "../../packs/building-footprint.ts";
 import { gamePieces } from "../game-pieces.ts";
 import { gameGrounds } from "../game-props.ts";
@@ -477,6 +478,13 @@ function addition(from: Json): BuildingAddition {
   return { ...part, dx: at("dx"), dy: at("dy") };
 }
 
+function corners(value: unknown, bad: string): BuildingRecord["corners"] {
+  const from = object(value, bad);
+  const { shape } = from;
+  if (shape !== "cut" && shape !== "round") fail(bad);
+  return { shape, size: whole(from["size"], 1, MOST_CORNER[shape], bad) };
+}
+
 function building(from: Json, width: number, height: number): BuildingRecord {
   const bad = "A building could not be read.";
   const kind = from["kind"];
@@ -498,6 +506,7 @@ function building(from: Json, width: number, height: number): BuildingRecord {
       family: text(object(floor, bad)["family"], NAME_LENGTH, bad),
     })),
     ...(from["wallRows"] === undefined ? {} : { wallRows: at("wallRows") }),
+    ...(from["corners"] === undefined ? {} : { corners: corners(from["corners"], bad) }),
     ...optional("storefront"),
     ...(door
       ? {

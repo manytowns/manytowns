@@ -25,11 +25,13 @@ import {
   ROOF_OWN,
   type BuildingRecord,
 } from "../packs/building-bands.ts";
+import { cornerColumns, MOST_CORNER, type BlockCorners } from "../packs/bent-walls.ts";
 import { MARKING_TILES, markingLineTile, PACK_CITY_STREETS } from "../packs/city-streets.ts";
 import { PACK_LPCT_BRICKS, PACK_LPCT_FLOORS, PACK_LPCT_WALLS } from "../packs/lpc-imported.ts";
 import type { TilesetPack } from "../src/pack.ts";
 import {
   assembly,
+  canBend,
   changePart,
   movePart,
   removePart,
@@ -4214,7 +4216,9 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
         (item) =>
           !(item.brickOnly && record.kind === "timber") &&
           !facadeFitError(
-            record,
+            record.corners && record.door
+              ? { ...record, door: { ...record.door, col: cornerColumns(record.corners) } }
+              : record,
             hung === "door" ? { w: item.w, h: item.h } : undefined,
             hung === "windows" ? { w: item.w, h: item.h } : undefined,
           ),
@@ -4239,13 +4243,25 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
       ];
     };
     const least = minBuildingWidth(record.kind, record.roofRecipe);
-    const width = (value: number): BuildingRecord => {
-      const next = { ...record, width: value };
-      const doorWidth = record.door ? (PIECES[record.door.prefab]?.w ?? 1) : 0;
-      return record.door && record.door.col + doorWidth > value
-        ? { ...next, door: { ...record.door, col: Math.max(0, value - doorWidth) } }
-        : next;
+    /** Where its door can be: not at a corner that turns aside. */
+    const doorRange = ({ width, door, corners }: BuildingRecord) => {
+      const aside = corners ? cornerColumns(corners) : 0;
+      const doorWidth = door ? (PIECES[door.prefab]?.w ?? 1) : 0;
+      return { min: aside, max: Math.max(aside, width - aside - doorWidth) };
     };
+    /** With corners that have room, and its door in the straight part of the front. */
+    const fitted = ({ corners, ...next }: BuildingRecord): BuildingRecord => {
+      const most = corners && mostCorner(corners.shape, next);
+      const made: BuildingRecord = most
+        ? { ...next, corners: { ...corners, size: Math.min(corners.size, most) } }
+        : next;
+      if (!made.door) return made;
+      const { min, max } = doorRange(made);
+      return { ...made, door: { ...made.door, col: Math.min(max, Math.max(min, made.door.col)) } };
+    };
+    const mostCorner = (shape: BlockCorners["shape"], { width: w, depth }: BuildingRecord) =>
+      Math.min(MOST_CORNER[shape], Math.floor(Math.min(w, depth) / 2));
+    const width = (value: number): BuildingRecord => fitted({ ...record, width: value });
     const even =
       record.kind === "timber" &&
       Boolean(
@@ -4277,7 +4293,7 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
       const col = Math.min(record.door?.col ?? centre, record.width - doorWidth);
       const sign = record.door?.sign;
       const kept = sign && doorWidth === 1 ? { sign } : {};
-      change(prefab ? { ...rest, door: { prefab, col, ...kept } } : rest);
+      change(prefab ? fitted({ ...rest, door: { prefab, col, ...kept } }) : rest);
     };
     const glaze = (prefab: string) => {
       const { windows: _was, ...rest } = record;
@@ -4333,7 +4349,7 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
               "Depth",
               { ...BLOCK_DEPTH, value: record.depth },
               // Its front stays where it is.
-              (depth) => change({ ...record, depth, y: record.y + record.depth - depth }),
+              (depth) => change(fitted({ ...record, depth, y: record.y + record.depth - depth })),
               tiles,
             ),
             slider(
@@ -4351,6 +4367,42 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
               (wallRows) => change({ ...record, wallRows }),
               tiles,
             ),
+            ...(canBend(record)
+              ? [
+                  field(
+                    "Corners",
+                    select(
+                      [
+                        { value: "", name: "Square" },
+                        { value: "cut", name: "Cut off" },
+                        { value: "round", name: "Round" },
+                      ],
+                      record.corners?.shape ?? "",
+                      (value) => {
+                        const { corners, ...square } = record;
+                        const shape = value as BlockCorners["shape"] | "";
+                        const size = corners?.size ?? 2;
+                        change(shape ? fitted({ ...square, corners: { shape, size } }) : square);
+                      },
+                    ),
+                  ),
+                  ...(record.corners && mostCorner(record.corners.shape, record) > 1
+                    ? [
+                        slider(
+                          "Size of the corners",
+                          {
+                            min: 1,
+                            max: mostCorner(record.corners.shape, record),
+                            value: record.corners.size,
+                          },
+                          (size) =>
+                            change(fitted({ ...record, corners: { ...record.corners!, size } })),
+                          tiles,
+                        ),
+                      ]
+                    : []),
+                ]
+              : []),
           ]
         : []),
       field(
@@ -4453,8 +4505,7 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
             slider(
               "Door position",
               {
-                min: 0,
-                max: Math.max(0, record.width - (PIECES[record.door.prefab]?.w ?? 1)),
+                ...doorRange(record),
                 value: record.door.col,
               },
               (col) => change({ ...record, door: { ...record.door!, col } }),

@@ -26,6 +26,7 @@ from typing import Any
 from PIL import Image, UnidentifiedImageError
 
 import author_prop_decisions as author
+import bent_walls
 import cut_sheet as cut
 import find_repeats
 import game_props
@@ -1018,6 +1019,7 @@ def ground_sheets(
     out: list[dict[str, Any]] = []
     placed: list[tuple[Image.Image, int, int]] = []
     row = 0
+    joined = {f"OWN_{one['id']}": made for kind, one, made in blocks if kind == "joining"}
     listed: dict[str, dict[str, Any]] = {"ground": {}, "joining": {}, "roofs": {}}
 
     def finish() -> None:
@@ -1069,6 +1071,29 @@ def ground_sheets(
             }
         row += rows
     finish()
+    bent = [
+        (thing, kind, joined[thing])
+        for made in list(out)
+        for thing, ground in made.get("joining", {}).items()
+        for kind, needs in (("walls", "builds"), ("roofs", "covers"))
+        if ground.get(needs)
+    ]
+    for number, (thing, kind, (_, tiles)) in enumerate(bent, 1):
+        key = f"props-corners-own-{name}-{number}"
+        corners = corner_sheet(kind, dict(tiles))
+        corners.save(assets / folder / f"{key}.png")
+        out.append(
+            {
+                "image": f"{folder}/{key}.png",
+                "packName": key,
+                "retone": colors,
+                "copyright": rights,
+                "columns": corners.width // TILE,
+                "rows": corners.height // TILE,
+                "grounds": {},
+                "bent": {kind: {thing: 0}},
+            }
+        )
     return out
 
 
@@ -1085,6 +1110,25 @@ def suggest(folder: Path) -> int:
             write_sheet(beside, said)
             print(f"{beside.relative_to(folder)}: {count} could be ground or dragged to size.")
     return 0
+
+
+def corner_sheet(kind: str, tiles: dict[str, Image.Image]) -> Image.Image:
+    """The pieces for corners of flat blocks that are cut off or round, in a wall or a flat roof."""
+
+    def tile(north: bool, east: bool, south: bool, west: bool) -> Image.Image:
+        sides = (north, east, south, west)
+        on = [str(int(side)) for side in sides]
+        # Each corner before the side it leads to.
+        between = [str(int(sides[at - 1] and sides[at])) for at in range(4)]
+        return tiles["".join(a + b for a, b in zip(between, on))].convert("RGBA")
+
+    if kind == "roofs":
+        return bent_walls.bent_roof(
+            lambda side: tile(*(side != edge for edge in ("north", "east", "south", "west")))
+        )
+    return bent_walls.bent_wall(
+        lambda row, end: tile(row in "fm", end != "east", row in "tm", end != "west")
+    )
 
 
 def main() -> int:
