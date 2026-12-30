@@ -1,7 +1,4 @@
 {
-  "fixes": {
-    "daysBetween": 1,
-    "longestWaitInDays": 3,
-    "enoughToGo": 3
-  }
+  "daysBetweenRevisions": 1,
+  "daysBetweenSubVersions": 7
 }
