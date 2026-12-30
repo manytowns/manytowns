@@ -2,10 +2,14 @@ import { describe, expect, it } from "vitest";
 import {
   facingLike,
   groupFault,
+  liesOnly,
   looksOf,
+  looksTogether,
   oneOfEach,
+  type Facing,
   type PropGroup,
   shelvesByKind,
+  wayOf,
 } from "../src/prop-groups.ts";
 
 const SACK = { name: "Sack", kind: "Storage/Sack" };
@@ -55,6 +59,27 @@ describe("things in several looks", () => {
     expect(facingLike(plain!, "left")).toBe("SACK");
   });
 
+  it("lights both ends of what lies, and one arrow for what faces somewhere", () => {
+    const look = (...facings: Facing[]) => ({
+      name: "",
+      props: facings.map((facing) => ({ prop: facing.toUpperCase(), facing })),
+    });
+    const arrows = (facing: Facing, ...facings: Facing[]) => {
+      const one = look(...facings);
+      return wayOf(facing, one.props, liesOnly([one])).arrows;
+    };
+    expect(arrows("front", "front", "turned")).toEqual(["left", "right"]);
+    expect(arrows("turned", "front", "turned")).toEqual(["back", "front"]);
+    expect(arrows("turned", "turned")).toEqual(["back", "front"]);
+    expect(arrows("front", "front", "back")).toEqual(["front"]);
+    expect(arrows("turned", "front", "back", "turned")).toEqual(["left", "right"]);
+    expect(arrows("turned", "front", "left", "turned")).toEqual(["right"]);
+    expect(arrows("angle", "front", "angle")).toEqual(["front-left", "front-right"]);
+    expect(arrows("upright", "front", "upright")).toEqual([]);
+    expect(liesOnly([look("front"), look("turned")])).toBe(true);
+    expect(liesOnly([look("front"), look("back")])).toBe(false);
+  });
+
   it("lists a thing once, and nothing that looks like another", () => {
     expect(oneOfEach(PROPS, groupOf)).toEqual([
       "WHEEL",
@@ -64,6 +89,29 @@ describe("things in several looks", () => {
       "CART",
     ]);
     expect(oneOfEach(["SACK_AGAIN"], groupOf)).toEqual([]);
+  });
+
+  it("keeps the engine's own apart from a game's of the same name", () => {
+    const both: Record<string, PropGroup> = {
+      ...GROUPS,
+      OLD_SACK: { name: "Sack", engine: true },
+      OLD_SACK_TORN: { name: "Sack", look: "Torn", engine: true },
+    };
+    const props = Object.keys(both);
+    const of = (prop: string) => both[prop];
+    expect(looksOf("OLD_SACK", props, of).map(({ name }) => name)).toEqual(["", "Torn"]);
+    expect(looksOf("SACK", props, of)).toEqual(looksOf("SACK", PROPS, groupOf));
+    expect(oneOfEach(["SACK", "OLD_SACK", "OLD_SACK_TORN"], of)).toEqual(["SACK", "OLD_SACK"]);
+  });
+
+  it("puts the looks of a thing where its first one was, the plain one first", () => {
+    expect(looksTogether(["SACK_TORN", "WHEEL", "CART", "SACK_2", "SACK"], groupOf)).toEqual([
+      "SACK",
+      "SACK_2",
+      "SACK_TORN",
+      "WHEEL",
+      "CART",
+    ]);
   });
 
   it("makes shelves of kinds, and leaves the others where they are", () => {

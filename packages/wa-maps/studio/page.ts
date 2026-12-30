@@ -25,16 +25,25 @@ import {
   ROOF_OWN,
   type BuildingRecord,
 } from "../packs/building-bands.ts";
+import {
+  blockFloors,
+  fittedFloors,
+  LEAST_FLOOR_ROWS,
+  withoutWallAbove,
+  withWallAbove,
+} from "../packs/block-floors.ts";
 import { cornerColumns, MOST_CORNER, type BlockCorners } from "../packs/bent-walls.ts";
 import { MARKING_TILES, markingLineTile, PACK_CITY_STREETS } from "../packs/city-streets.ts";
 import { PACK_LPCT_BRICKS, PACK_LPCT_FLOORS, PACK_LPCT_WALLS } from "../packs/lpc-imported.ts";
 import type { TilesetPack } from "../src/pack.ts";
 import {
+  assembled,
   assembly,
   canBend,
   changePart,
   movePart,
   removePart,
+  withLookOf,
   withFloorOnTop,
   withPartBeside,
 } from "../packs/building-assembly.ts";
@@ -67,6 +76,15 @@ import {
   ROOM_WALLS,
 } from "../src/plan/compile-room.ts";
 import { compileMapPlan } from "../src/plan/compile.ts";
+import {
+  planOfShape,
+  SHAPE_NAME_LENGTH,
+  shapeAt,
+  shapeOf,
+  type BuildingShape,
+  type SavedShape,
+} from "../src/plan/building-shapes.ts";
+import { READY_SHAPES, readyBuilding, type BuildingLook } from "../src/plan/ready-shapes.ts";
 import {
   doorFaults,
   hasHiddenWay,
@@ -144,12 +162,18 @@ import {
   walkConcerns,
 } from "../src/plan/edit.ts";
 import {
+  type Facing,
   FACINGS,
   facingLike,
+  liesOnly,
+  wayOf,
   type Look,
   looksOf,
+  looksTogether,
   oneOfEach,
+  type PropGroup,
   shelvesByKind,
+  thingKey,
 } from "../src/prop-groups.ts";
 import { allPieces, gamePieces, setGamePieces, type GamePieces } from "../src/game-pieces.ts";
 import {
@@ -158,7 +182,6 @@ import {
   gameRoofs,
   gameTops,
   gameWalls,
-  gameGroup,
   gameLabel,
   groundShelf,
   setGameProps,
@@ -200,6 +223,7 @@ import { withoutLostArt } from "../src/plan/lost-art.ts";
 import { artOf, PIECES } from "../src/plan/pieces.ts";
 import type { Prefab } from "../src/builder.ts";
 import { stretchSizes } from "../src/stretch.ts";
+import { thingGroup } from "../src/plan/thing-group.ts";
 import { readMapPlan } from "../src/plan/read-plan.ts";
 import {
   areaTitle,
@@ -274,6 +298,11 @@ export interface StudioConfig {
   names?: Readonly<Record<string, string>>;
   /** Roofs, walls and shop fronts not to offer: "roof:slate-mauve". */
   offMaterials?: readonly string[];
+  /** Buildings that staff kept, for every map. */
+  shapes?: readonly SavedShape[];
+  /** Keeps another. Rejects with the reason when it can't. */
+  saveShape?: (name: string, shape: BuildingShape) => Promise<SavedShape>;
+  removeShape?: (id: string) => Promise<unknown>;
   /** Shows the first steps of a new map. This browser remembers under this name what was done. */
   firstSteps?: string;
   /** Whether any plan of this map is in the game already. */
@@ -504,17 +533,29 @@ function h<K extends keyof HTMLElementTagNameMap>(
 }
 
 const NO_ZONE = "M5 9V5h4M15 5h4v4M19 15v4h-4M9 19H5v-4";
-function zoneIcon(zone: Zone | undefined): SVGSVGElement {
+function icon(d: string): SVGSVGElement {
   const make = <K extends "svg" | "path">(tag: K) =>
     document.createElementNS("http://www.w3.org/2000/svg", tag);
   const svg = make("svg");
   svg.setAttribute("viewBox", "0 0 24 24");
   svg.setAttribute("aria-hidden", "true");
   const path = make("path");
-  path.setAttribute("d", zone ? (zone.icon ?? "") : NO_ZONE);
+  path.setAttribute("d", d);
   svg.append(path);
   return svg;
 }
+const zoneIcon = (zone: Zone | undefined): SVGSVGElement =>
+  icon(zone ? (zone.icon ?? "") : NO_ZONE);
+
+/** The ways a thing can face on the map, as they lie around it: up is away from you. */
+const AROUND: readonly (readonly (Facing | undefined)[])[] = [
+  ["back-left", "back", "back-right"],
+  ["left", undefined, "right"],
+  ["front-left", "front", "front-right"],
+];
+const ARROW_UP = "M12 20V5M5.5 11.5 12 5l6.5 6.5";
+/** How far the arrow is turned, by its column and row from the middle. */
+const turnOf = (x: number, y: number): number => (Math.atan2(x, -y) * 180) / Math.PI;
 
 /** 32 letters and digits that nobody can guess. */
 const randomName = (): string =>
@@ -535,6 +576,9 @@ const plain = (name: string): string => {
   const own = PROP_DISPLAY_NAMES[name];
   return own ? own[0]! + own.slice(1).toLowerCase() : spelled(name);
 };
+/** The thing it is a look or a facing of. One that staff gave a name of its own stands alone. */
+const groupOf = (name: string): PropGroup | undefined =>
+  Object.hasOwn(given, name) ? undefined : thingGroup(name);
 
 export async function startStudio(root: HTMLElement, config: StudioConfig): Promise<void> {
   setGameZones(config.zones ?? []);
@@ -618,15 +662,27 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
   };
   const slab = { kind: "deck" as "deck" | "rock" | "closed" };
   const things = { shelf: 0, prefab: "", find: "" };
-  const { shelves: otherShelves, kinds } = shelvesByKind(config.shelves, gameGroup);
+  const { shelves: otherShelves, kinds } = shelvesByKind(config.shelves, groupOf);
   const thingShelves = [...otherShelves, ...kinds];
   /** What is on the shelves of each thing that has looks or facings. */
   const ofThing = new Map<string, string[]>();
   for (const prop of thingShelves.flatMap(({ pieces }) => pieces)) {
-    const name = gameGroup(prop)?.name;
-    if (name !== undefined) ofThing.set(name, [...(ofThing.get(name) ?? []), prop]);
+    const group = groupOf(prop);
+    if (!group) continue;
+    const key = thingKey(group);
+    ofThing.set(key, [...(ofThing.get(key) ?? []), prop]);
   }
-  const sameThing = (prop: string): string[] => ofThing.get(gameGroup(prop)?.name ?? "") ?? [];
+  const sameThing = (prop: string): string[] => {
+    const group = groupOf(prop);
+    return (group && ofThing.get(thingKey(group))) ?? [];
+  };
+  /** For a search, where a thing may stand on two shelves. */
+  const everything = looksTogether(
+    thingShelves.flatMap(({ pieces }) => pieces),
+    groupOf,
+  );
+  /** A thing without its look, which is picked after it. */
+  const called = (name: string): string => groupOf(name)?.name ?? plain(name);
   const floor = { lay: true, name: "" };
   const rug = { color: 1 };
   const table = { cloth: false };
@@ -647,6 +703,14 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
     door: { prefab: "DOOR_BOARD_BROWN", col: 2 },
     windows: { prefab: "WINDOW_LIT_A" },
   };
+
+  /** What hangs on its walls and stands on its roof, where the draft is. */
+  let draftHas: readonly PlanPiece[] = [];
+  function setDraft({ building, pieces }: BuildingShape): void {
+    draft = building;
+    draftHas = pieces;
+    part = 0;
+  }
 
   type Drag =
     | { kind: "pan"; x: number; y: number; cameraX: number; cameraY: number }
@@ -1800,7 +1864,8 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
     };
   }
 
-  function buildingRefusal(record: BuildingRecord, except = -1): string | null {
+  /** Why it can't stand anywhere. */
+  function buildingFault(record: BuildingRecord): string | null {
     const reason = validateBuildingRecord(record);
     if (reason) return reason;
     for (const { door, windows, ...one } of assembly(record)) {
@@ -1808,7 +1873,11 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
       const fitError = facadeFitError({ ...one, door, windows }, ...sizes);
       if (fitError) return fitError;
     }
-    const fault = assemblyFault(record);
+    return assemblyFault(record);
+  }
+
+  function buildingRefusal(record: BuildingRecord, except = -1): string | null {
+    const fault = buildingFault(record);
     if (fault) return fault;
     const shape = buildingShape(record);
     if (
@@ -1846,7 +1915,9 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
         PIECES[piece.prefab]?.class !== "flora" ||
         !walls.some(([x, y]) => overlap({ x, y, w: 1, h: 1 }, pieceBox(piece))),
     );
-    if (!edit({ ...plan, pieces, buildings: [...plan.buildings, record] })) return;
+    const its = shapeAt({ building: draft, pieces: draftHas }, record.x, record.y).pieces;
+    const buildings = [...plan.buildings, record];
+    if (!edit({ ...plan, pieces: [...pieces, ...its], buildings })) return;
     picked = { kind: "building", index: plan.buildings.length - 1 };
     paint();
   }
@@ -2346,15 +2417,30 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
           hint("To remove a way, a door or a zone, select it and press Delete."),
         ];
       case "building":
-        return buildingForm(
-          draft,
-          (next) => {
-            draft = next;
-            drawPanel();
-            paint();
-          },
-          (next) => validateBuildingRecord(next) ?? assemblyFault(next),
-        );
+        return [
+          shapeShelf(),
+          ...(draftHas.length
+            ? [
+                hint(`Comes with ${thingsOn(draftHas)} on it.`),
+                button("Leave them out", () => {
+                  draftHas = [];
+                  drawPanel();
+                }),
+              ]
+            : []),
+          ...buildingForm(
+            draft,
+            (next) => {
+              const alone = { ...plan, buildings: [draft], pieces: draftHas };
+              // On another kind of building there is no telling where they go.
+              draftHas = next.kind === draft.kind ? changeBuilding(alone, 0, next).pieces : [];
+              draft = next;
+              drawPanel();
+              paint();
+            },
+            (next) => validateBuildingRecord(next) ?? assemblyFault(next),
+          ),
+        ];
       case "things":
         return [shelf()];
       case "wall":
@@ -2895,13 +2981,13 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
           const art = PIECES[one]!;
           return art.stretch && isKind(art) && !missing.has(art.pack);
         }),
-      gameGroup,
+      groupOf,
     );
     if (!names.length) return [];
     const list = h("div", { className: "ms-shelf" });
     for (const one of names) {
-      const el = h("button", { type: "button", title: plain(one) }, picture(one, 60));
-      el.setAttribute("aria-label", plain(one));
+      const el = h("button", { type: "button", title: called(one) }, picture(one, 60));
+      el.setAttribute("aria-label", called(one));
       el.addEventListener("click", () => {
         things.prefab = one;
         setTool("things");
@@ -3208,11 +3294,57 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
     return { ...rest, prefab, ...size };
   }
 
-  const lookName = ({ name }: Look): string => name || "Plain";
+  const lookName = ({ name }: Look): string =>
+    /^\d+$/u.test(name) ? `Number ${name}` : name || "Plain";
+
+  /** All the ways round, gray where the look isn't drawn. One that lies across lights two of them. */
+  function facings(
+    { props }: Look,
+    lies: boolean,
+    prefab: string,
+    change: (prefab: string) => void,
+  ): HTMLElement[] {
+    const now = props.find(({ prop }) => prop === prefab)!;
+    const ways = props.map((one) => ({ ...one, ...wayOf(one.facing, props, lies) }));
+    const grid = h("div", { className: "ms-facings", role: "group" });
+    grid.setAttribute("aria-label", "Facing");
+    AROUND.forEach((row, y) => {
+      row.forEach((facing, x) => {
+        if (!facing) return;
+        const one = ways.find(({ arrows }) => arrows.includes(facing));
+        const name = one ? one.name : `${FACINGS[facing]}: not drawn`;
+        const arrow = icon(ARROW_UP);
+        arrow.style.transform = `rotate(${turnOf(x - 1, y - 1)}deg)`;
+        const el = h("button", { type: "button", title: name, disabled: !one }, arrow);
+        el.style.gridArea = `${y + 1} / ${x + 1}`;
+        el.setAttribute("aria-label", name);
+        if (one) {
+          el.setAttribute("aria-pressed", String(one.prop === prefab));
+          el.addEventListener("click", () => change(one.prop));
+        }
+        grid.append(el);
+      });
+    });
+    const words = ways.filter(({ arrows }) => !arrows.length);
+    const said = ways.find(({ prop }) => prop === now.prop)!;
+    return [
+      h("p", { className: "ms-facts" }, `${said.lies ? "Lies" : "Facing"}: ${said.name}`),
+      grid,
+      ...(words.length
+        ? [
+            choices(
+              words.map(({ prop, name }) => ({ value: prop, name })),
+              prefab,
+              change,
+            ),
+          ]
+        : []),
+    ];
+  }
 
   /** The other looks of a thing, and the ways this look faces. */
   function variants(prefab: string, change: (prefab: string) => void): HTMLElement[] {
-    const looks = looksOf(prefab, sameThing(prefab), gameGroup).flatMap((look) => {
+    const looks = looksOf(prefab, sameThing(prefab), groupOf).flatMap((look) => {
       const props = look.props.filter(({ prop }) => !missing.has(PIECES[prop]!.pack));
       return props.length ? [{ ...look, props }] : [];
     });
@@ -3240,15 +3372,8 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
       ...(looks.length > 1
         ? [h("p", { className: "ms-facts" }, `Look: ${lookName(now)}`), list]
         : []),
-      ...(now.props.length > 1
-        ? [
-            h("p", { className: "ms-facts" }, "Facing"),
-            choices(
-              now.props.map((one) => ({ value: one.prop, name: FACINGS[one.facing] })),
-              prefab,
-              change,
-            ),
-          ]
+      ...(looks.some(({ props }) => props.length > 1)
+        ? facings(now, liesOnly(looks), prefab, change)
         : []),
     ];
   }
@@ -3316,9 +3441,12 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
             (next) => buildingRefusal(next, what.index),
           ),
           button("Place another like it", () => {
-            draft = now;
+            setDraft(shapeOf(plan, what.index));
             setTool("building");
           }),
+          ...(config.saveShape
+            ? [button("Save as a shape", () => askShape(shapeOf(plan, what.index)))]
+            : []),
           remove,
         ];
       }
@@ -4051,6 +4179,167 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
     return pictures;
   }
 
+  // ---- shapes ----
+  const thingsOn = ({ length }: readonly PlanPiece[]) =>
+    `${length} thing${length === 1 ? "" : "s"}`;
+  /** Without the art that its host took away since. */
+  const savedShapes: SavedShape[] = (config.shapes ?? []).map(({ id, name, ...shape }) => ({
+    id,
+    name,
+    ...shapeOf(withoutLostArt(planOfShape(shape)).plan, 0),
+  }));
+  let areShapesOpen = true;
+  let shapesScrolled = 0;
+  /** The one picked last, by its id or the name of a ready one. */
+  let shapePicked = "";
+
+  /** The look of the draft, or the usual one when that isn't a flat block. */
+  function lookOfDraft(): BuildingLook {
+    const walls = offered("wall", wallFamilies());
+    const isBlock = draft.kind === "block";
+    const wall = isBlock ? draft.floors.at(-1)!.family : walls[0]!.id;
+    const others = walls.filter(({ id }) => id !== wall);
+    const usual = others.find(({ id }) => id === "brick-slate") ?? others[0];
+    const windows = isBlock ? draft.windows : { prefab: "WINDOW_LIT_A" };
+    const door = isBlock ? draft.door?.prefab : "DOOR_BOARD_BROWN";
+    return {
+      wall,
+      base: isBlock && draft.floors.length > 1 ? draft.floors[0]!.family : (usual?.id ?? wall),
+      roofFamily: isBlock ? draft.roofFamily : first("roof", blockRoofFamilies()),
+      ...(windows ? { windows } : {}),
+      ...(door ? { door } : {}),
+    };
+  }
+
+  /** The ready ones in that look, or without the windows or the door that don't fit them. */
+  function readyShapes(): { name: string; shape: BuildingShape }[] {
+    const { door, ...open } = lookOfDraft();
+    const { windows: _none, ...bare } = open;
+    const looks = [{ ...open, ...(door ? { door } : {}) }, open, bare];
+    return READY_SHAPES.flatMap((ready) => {
+      const building = looks
+        .map((look) => readyBuilding(ready, look))
+        .find((made) => !buildingFault(made));
+      return building ? [{ name: ready.name, shape: { building, pieces: [] } }] : [];
+    });
+  }
+
+  const shooter = new MapView(
+    (name) => config.sheets.replace("{name}", encodeURIComponent(name)),
+    config.gutter,
+  );
+  const shots = new Map<string, Promise<HTMLCanvasElement | null>>();
+  let shooting: Promise<unknown> = Promise.resolve();
+
+  /** A picture of it as the game would show it, one after the other. */
+  function shotOf(shape: BuildingShape): Promise<HTMLCanvasElement | null> {
+    const key = JSON.stringify(shape);
+    const known = shots.get(key);
+    if (known) return known;
+    if (shots.size > 200) shots.clear();
+    const shot = shooting.then(async () => {
+      try {
+        const alone = planOfShape(shape);
+        const { tmj } = compileMapPlan(alone, FOR);
+        await shooter.loadSheets(tmj);
+        shooter.draw(tmj);
+        const { x, y, w, h: high } = boxOf(alone, { kind: "building", index: 0 })!;
+        const made = h("canvas", { width: w * TILE, height: high * TILE });
+        made.getContext("2d")!.drawImage(shooter.canvas, -x * TILE, -y * TILE);
+        return made;
+      } catch {
+        return null;
+      }
+    });
+    shots.set(key, shot);
+    shooting = shot;
+    return shot;
+  }
+
+  function shapeButton(id: string, name: string, shape: BuildingShape): HTMLElement {
+    const shown = h("span", { className: "ms-shot" });
+    const tile = h("button", { type: "button", title: name }, shown, h("span", {}, name));
+    tile.setAttribute("aria-pressed", String(id === shapePicked));
+    tile.addEventListener("click", () => {
+      shapePicked = id;
+      setDraft(shape);
+      drawPanel();
+      paint();
+    });
+    void shotOf(shape).then((made) => {
+      if (!made) return;
+      const copy = h("canvas", { width: made.width, height: made.height });
+      copy.getContext("2d")!.drawImage(made, 0, 0);
+      shown.append(copy);
+    });
+    return tile;
+  }
+
+  /** Whole buildings to start from: ready ones in the look of the draft, and the town's own. */
+  function shapeShelf(): HTMLElement {
+    const chosen = savedShapes.find(({ id }) => id === shapePicked);
+    const { removeShape } = config;
+    const shelf = h(
+      "details",
+      { open: areShapesOpen },
+      h("summary", {}, "Shapes to start from"),
+      h(
+        "div",
+        { className: "ms-shelf ms-shapes" },
+        ...(savedShapes.length
+          ? [
+              h("h3", {}, "Saved here"),
+              ...savedShapes.map(({ id, name, ...shape }) => shapeButton(id, name, shape)),
+              h("h3", {}, "Ready-made"),
+            ]
+          : []),
+        ...readyShapes().map(({ name, shape }) => shapeButton(name, name, shape)),
+      ),
+      ...(chosen && removeShape
+        ? [button(`Remove "${chosen.name}" from the shapes`, () => void dropShape(chosen))]
+        : []),
+    );
+    shelf.addEventListener("toggle", () => (areShapesOpen = shelf.open));
+    const list = shelf.querySelector(".ms-shapes")!;
+    // Once it is on the page: the panel is drawn again after each pick.
+    const back = shapesScrolled;
+    requestAnimationFrame(() => (list.scrollTop = back));
+    list.addEventListener("scroll", () => {
+      if (list.isConnected) shapesScrolled = list.scrollTop;
+    });
+    return shelf;
+
+    async function dropShape({ id, name }: SavedShape): Promise<void> {
+      if (!window.confirm(`Remove "${name}" from the shapes? Buildings on maps stay.`)) return;
+      try {
+        await removeShape!(id);
+        savedShapes.splice(0, Infinity, ...savedShapes.filter((one) => one.id !== id));
+        say(`"${name}" is gone from the shapes.`);
+        drawPanel();
+      } catch (error) {
+        say(`It is still there. ${error instanceof Error ? error.message : String(error)}`, true);
+      }
+    }
+  }
+
+  function askShape(shape: BuildingShape): void {
+    const name = h("input", { type: "text", maxLength: SHAPE_NAME_LENGTH, required: true });
+    const about = `It is kept for every map, under Buildings${
+      shape.pieces.length ? `, with ${thingsOn(shape.pieces)} on it` : ""
+    }.`;
+    const save = async () => {
+      try {
+        const saved = await config.saveShape!(name.value.trim(), shape);
+        savedShapes.push(saved);
+        savedShapes.sort((a, b) => a.name.localeCompare(b.name));
+        say(`"${saved.name}" is with the shapes now.`);
+      } catch (error) {
+        say(`It is not saved. ${error instanceof Error ? error.message : String(error)}`, true);
+      }
+    };
+    ask("Save as a shape", [field("Name", name), hint(about)], () => void save(), "Save");
+  }
+
   /** The fields of a building: which of its parts they are about, and that part. */
   function buildingForm(
     record: BuildingRecord,
@@ -4074,6 +4363,7 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
     };
     const doorsOf = (parts: BuildingRecord[]) => parts.filter(({ door }) => door).length;
     const isDoorHidden = doorsOf(openParts(record, (door) => PIECES[door])) < doorsOf(all);
+    const alike = withLookOf(record, at);
     const floorOnTop = chosen.kind === "block" && withFloorOnTop(record, at);
     return [
       ...(all.length > 1
@@ -4105,6 +4395,9 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
           ]
         : []),
       ...(at > 0 ? placeFields(record, at, apply) : []),
+      ...(JSON.stringify(alike) === JSON.stringify(assembled(all))
+        ? []
+        : [button("Same walls and roof on every part", () => apply(alike))]),
       ...partForm(chosen, at > 0, (next) => apply(changePart(record, at, next))),
     ];
   }
@@ -4284,6 +4577,32 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
     );
     const allWalls: readonly { id: string; name: string }[] =
       record.kind === "timber" ? TIMBER_WALL_FAMILIES : wallFamilies();
+    const wallAbove =
+      record.kind === "block" &&
+      withWallAbove(record, {
+        wallRows: blockWallRows(record),
+        most: BLOCK_WALL_ROWS.max,
+        // Another one than below it, so that it shows.
+        family: offered("wall", allWalls).find(({ id }) => id !== record.floors.at(-1)!.family)!.id,
+      });
+    /** How high one of the lower walls of a block is. Those above it give way. */
+    const rowsOf = (i: number) => {
+      const { from, to } = blockFloors(record, blockWallRows(record))[i]!;
+      const above = record.floors.length - 1 - i;
+      return slider(
+        "How high",
+        {
+          min: LEAST_FLOOR_ROWS,
+          max: blockWallRows(record) - from - LEAST_FLOOR_ROWS * above,
+          value: to - from,
+        },
+        (rows) => {
+          const floors = record.floors.map((f, j) => (j === i ? { ...f, rows } : f));
+          change({ ...record, floors: fittedFloors({ floors }, blockWallRows(record)) });
+        },
+        tiles,
+      );
+    };
     const hasOwnWalls = Object.keys(gameWalls()).length > 0;
     const hang = (prefab: string) => {
       const { door: _was, ...rest } = record;
@@ -4356,7 +4675,7 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
               isAdded ? "Height from the ground" : "Height",
               {
                 min: Math.max(
-                  BLOCK_WALL_ROWS.min,
+                  LEAST_FLOOR_ROWS * record.floors.length,
                   ...[record.door, record.windows].map(
                     (one) => (one && PIECES[one.prefab]?.h) ?? 0,
                   ),
@@ -4364,7 +4683,7 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
                 max: BLOCK_WALL_ROWS.max,
                 value: blockWallRows(record),
               },
-              (wallRows) => change({ ...record, wallRows }),
+              (wallRows) => change({ ...record, wallRows, floors: fittedFloors(record, wallRows) }),
               tiles,
             ),
             ...(canBend(record)
@@ -4429,13 +4748,24 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
         : []),
       ...record.floors.flatMap((floor, i) => {
         const build = (family: string) =>
-          change({ ...record, floors: record.floors.map((f, j) => (j === i ? { family } : f)) });
-        const label = record.floors.length === 1 ? "Walls" : `Floor ${i + 1}`;
+          change({
+            ...record,
+            floors: record.floors.map((f, j) => (j === i ? { ...f, family } : f)),
+          });
+        const levels =
+          record.floors.length === 2 ? ["Lower", "Upper"] : ["Lower", "Middle", "Upper"];
+        const label =
+          record.floors.length === 1
+            ? "Walls"
+            : record.kind === "block"
+              ? `${levels[i]} walls`
+              : `Floor ${i + 1}`;
         const list = field(
           label,
           select(named(offered("wall", allWalls, floor.family)), floor.family, build),
         );
-        if (record.kind === "timber" || !hasOwnWalls) return [list];
+        const high = i < record.floors.length - 1 && record.kind === "block" ? [rowsOf(i)] : [];
+        if (record.kind === "timber" || !hasOwnWalls) return [list, ...high];
         const pictures = foldedPieces(
           "Your own walls",
           () => wallPictures(gameWalls()),
@@ -4443,8 +4773,27 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
           build,
           Object.hasOwn(gameWalls(), floor.family),
         );
-        return [list, pictures];
+        return [list, pictures, ...high];
       }),
+      ...(record.kind === "block"
+        ? [
+            h(
+              "div",
+              { className: "ms-pair" },
+              wallAbove && button("Another wall higher up", () => change(wallAbove)),
+              record.floors.length > 1 &&
+                button("Take the upper wall off", () => change(withoutWallAbove(record))),
+            ),
+            ...(record.floors.length > 1
+              ? [
+                  tick("A line of stone between them", Boolean(record.ledges), (on) => {
+                    const { ledges: _was, ...plainWalls } = record;
+                    change(on ? { ...plainWalls, ledges: true } : plainWalls);
+                  }),
+                ]
+              : []),
+          ]
+        : []),
       ...(record.kind === "timber" || record.kind === "block"
         ? []
         : [
@@ -4611,8 +4960,6 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
     return el;
   }
 
-  /** A thing without its look, which is picked after it. */
-  const called = (name: string): string => gameGroup(name)?.name ?? plain(name);
   const isChosen = (name: string): boolean =>
     name === things.prefab || sameThing(name).includes(things.prefab);
 
@@ -4659,14 +5006,14 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
             things.find,
             // Also by its look and kind, and by the name its maps go by, for whoever knows that.
             (name) => {
-              const { look = "", kind = "" } = gameGroup(name) ?? {};
+              const { look = "", kind = "" } = groupOf(name) ?? {};
               return [called(name), look, kind, plain(name), spelled(name)];
             },
           ),
-          gameGroup,
+          groupOf,
         );
       const parts = isSearch
-        ? [{ name: "", pieces: pick(thingShelves.flatMap((s) => s.pieces)) }]
+        ? [{ name: "", pieces: pick(everything) }]
         : (shelf?.parts ?? [{ name: "", pieces: shelf?.pieces ?? [] }])
             .map((part) => ({ name: part.name, pieces: pick(part.pieces) }))
             .filter(({ pieces }) => pieces.length);
@@ -4694,7 +5041,7 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
         }
       });
       const put = (name: string) => {
-        const looks = looksOf(name, sameThing(name), gameGroup).length;
+        const looks = looksOf(name, sameThing(name), groupOf).length;
         const { stretch } = PIECES[name]!;
         const title = [
           called(name),
@@ -5128,7 +5475,12 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
   }
 
   /** A small form over the page. `done` runs when it is sent. */
-  function ask(title: string, fields: readonly HTMLElement[], done: () => void): void {
+  function ask(
+    title: string,
+    fields: readonly HTMLElement[],
+    done: () => void,
+    go = "Start",
+  ): void {
     const form = h(
       "form",
       { method: "dialog" },
@@ -5138,7 +5490,7 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
         "div",
         { className: "ms-pair" },
         button("Cancel", () => dialog.close()),
-        h("button", { type: "submit", className: "ms-button ms-main" }, "Start"),
+        h("button", { type: "submit", className: "ms-button ms-main" }, go),
       ),
     );
     const dialog = h("dialog", { className: "ms-dialog" }, form);

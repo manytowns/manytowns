@@ -23,6 +23,7 @@ const OWN = [
   "assets/generated/drawn/",
   "assets/lpc-revised-everyday/",
   "assets/lpc-market-stalls/",
+  "assets/lpc-everyday-garden/",
 ];
 /** A finished tile has a rim of one pixel. */
 const CELL = WORLD_TILE_PX + 2;

@@ -16243,6 +16243,746 @@
       "approvalReviewedAt": "2026-12-28T22:54:31+00:00",
       "updatedAt": "2026-12-28T22:54:31+00:00"
     },
+    "AUTHORED_EVERYDAY_GARDEN_R00C00_001": {
+      "source": "authored-everyday-garden",
+      "sourceSha256": "624219b4b9163ce67342d00b549a63975c58f2307e1e010f3146f8b1994f912d",
+      "candidateSha256": "b0dc11860310b9b43799391c59076d4d5a500f0dc51ad5555eb8aaf75174a723",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "RED_APPLE_TREE",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "settlement-decor"
+      ],
+      "zoneTags": [
+        "exterior",
+        "settlement"
+      ],
+      "terrainTags": [
+        "floor",
+        "soil"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 1,
+        "width": 1,
+        "rows": 1
+      },
+      "selectionSha256": "820493588d9918171e106e1a9eef31b3608def67cdcb8aee0276f673cd21ae03",
+      "approvalConfigSha256": "1c1be315822865ecb0e16e4b591b7b93868c64cf26d3d7e11bc9b091374bb153",
+      "approvalReference": "everyday-garden-2026-12-28",
+      "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
+      "updatedAt": "2026-12-29T02:58:55+00:00"
+    },
+    "AUTHORED_EVERYDAY_GARDEN_R00C03_002": {
+      "source": "authored-everyday-garden",
+      "sourceSha256": "624219b4b9163ce67342d00b549a63975c58f2307e1e010f3146f8b1994f912d",
+      "candidateSha256": "9a307dd40d0425729c061a94a82bd61616c2172e96bfb8413671981336899326",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "GREEN_APPLE_TREE",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "settlement-decor"
+      ],
+      "zoneTags": [
+        "exterior",
+        "settlement"
+      ],
+      "terrainTags": [
+        "floor",
+        "soil"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 1,
+        "width": 1,
+        "rows": 1
+      },
+      "selectionSha256": "34025d1a4cefde4b3c871c6474701cad343a54346f190a0cbec5c801793afd1f",
+      "approvalConfigSha256": "e9e574259f230cc9e20304ec0df7d6446b58e86160b8e469292cd8345b0893d8",
+      "approvalReference": "everyday-garden-2026-12-28",
+      "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
+      "updatedAt": "2026-12-29T02:58:55+00:00"
+    },
+    "AUTHORED_EVERYDAY_GARDEN_R00C06_003": {
+      "source": "authored-everyday-garden",
+      "sourceSha256": "624219b4b9163ce67342d00b549a63975c58f2307e1e010f3146f8b1994f912d",
+      "candidateSha256": "0eaafc5704e47a17aad5a381894e540c0705b6b005b51f0f7f3e6c9a99952807",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "YELLOW_PEAR_TREE",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "settlement-decor"
+      ],
+      "zoneTags": [
+        "exterior",
+        "settlement"
+      ],
+      "terrainTags": [
+        "floor",
+        "soil"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 1,
+        "width": 1,
+        "rows": 1
+      },
+      "selectionSha256": "c2c84dcfa4ea5a15a265c3ea9eee7ad3af24a347fdff40998a8b33f6914c75ee",
+      "approvalConfigSha256": "be3f2b17d3125976634d3c11405e3e40fae244f6e6af0399b1e296a27d8ea304",
+      "approvalReference": "everyday-garden-2026-12-28",
+      "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
+      "updatedAt": "2026-12-29T02:58:55+00:00"
+    },
+    "AUTHORED_EVERYDAY_GARDEN_R00C09_004": {
+      "source": "authored-everyday-garden",
+      "sourceSha256": "624219b4b9163ce67342d00b549a63975c58f2307e1e010f3146f8b1994f912d",
+      "candidateSha256": "64aae61a5a49083c23dae1d47b38f12ff94d22edac9d9ff8edd8bbd56a0db109",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "YOUNG_APPLE_TREE",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "settlement-decor"
+      ],
+      "zoneTags": [
+        "exterior",
+        "settlement"
+      ],
+      "terrainTags": [
+        "floor",
+        "soil"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 1,
+        "width": 1,
+        "rows": 1
+      },
+      "selectionSha256": "0ef24c52862fa3ee1f5949cce6d20e7d9e5a363ade5ad7de90a58fac81441a90",
+      "approvalConfigSha256": "8b46805c90791865fa3d52d4967338af9a80dffb4709ca82bcfa8c5c8bf50ed6",
+      "approvalReference": "everyday-garden-2026-12-28",
+      "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
+      "updatedAt": "2026-12-29T02:58:55+00:00"
+    },
+    "AUTHORED_EVERYDAY_GARDEN_R04C00_005": {
+      "source": "authored-everyday-garden",
+      "sourceSha256": "624219b4b9163ce67342d00b549a63975c58f2307e1e010f3146f8b1994f912d",
+      "candidateSha256": "3737108b34088664229c15286d774e65f44e7e271e1821c13675733ac6137163",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "ROWING_BOAT_ON_WATER_LEFT",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "settlement-decor"
+      ],
+      "zoneTags": [
+        "exterior",
+        "settlement"
+      ],
+      "terrainTags": [
+        "floor",
+        "soil"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 4,
+        "rows": 1
+      },
+      "selectionSha256": "7d8a0e87b1c44423f1accb59ab6d6e84444f396973c2e3dfe623123bad716a3a",
+      "approvalConfigSha256": "a291c7b4d4dd45b01daa3727f0fa20cf3a685d3a3f8acd54f834dfcfe6ae347c",
+      "approvalReference": "everyday-garden-2026-12-28",
+      "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
+      "updatedAt": "2026-12-29T02:58:55+00:00"
+    },
+    "AUTHORED_EVERYDAY_GARDEN_R04C04_006": {
+      "source": "authored-everyday-garden",
+      "sourceSha256": "624219b4b9163ce67342d00b549a63975c58f2307e1e010f3146f8b1994f912d",
+      "candidateSha256": "f180509c2e171f3315e6aa2ac578e7b5728b19fe985d0ff54a1209ad98cf4002",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "ROWING_BOAT_ON_WATER_RIGHT",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "settlement-decor"
+      ],
+      "zoneTags": [
+        "exterior",
+        "settlement"
+      ],
+      "terrainTags": [
+        "floor",
+        "soil"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 4,
+        "rows": 1
+      },
+      "selectionSha256": "d38d643164a2d9ef9bf9b9caddd0ec428796bb3c4945d3de3d951bd912ac11c2",
+      "approvalConfigSha256": "e81e570bb066403ff52e0989ef5563ed35ab29c85ffd7251bb2c69591910c903",
+      "approvalReference": "everyday-garden-2026-12-28",
+      "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
+      "updatedAt": "2026-12-29T02:58:55+00:00"
+    },
+    "AUTHORED_EVERYDAY_GARDEN_R04C08_007": {
+      "source": "authored-everyday-garden",
+      "sourceSha256": "624219b4b9163ce67342d00b549a63975c58f2307e1e010f3146f8b1994f912d",
+      "candidateSha256": "af6bca071cab01bc23e41a245908ec879c0bb2d5be813602c9ea5bbd4a9ff1c6",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "TOMATO_CROP",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "settlement-decor"
+      ],
+      "zoneTags": [
+        "exterior",
+        "settlement"
+      ],
+      "terrainTags": [
+        "floor",
+        "soil"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "a12165dbfa2e299c1d0d567944ea8d0618e81b02fadb394b672092d45e6d1fa7",
+      "approvalConfigSha256": "7fe8990d75a41dca034062b1ed22b9bfe32f43e280027310fb7775032b421d68",
+      "approvalReference": "everyday-garden-2026-12-28",
+      "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
+      "updatedAt": "2026-12-29T02:58:55+00:00"
+    },
+    "AUTHORED_EVERYDAY_GARDEN_R04C09_008": {
+      "source": "authored-everyday-garden",
+      "sourceSha256": "624219b4b9163ce67342d00b549a63975c58f2307e1e010f3146f8b1994f912d",
+      "candidateSha256": "0f993a9cd3f14b896bf29d1e4535a105d1468ef67aa3688a6d097e4c880fb2e8",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "SKEP_BEEHIVE",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "settlement-decor"
+      ],
+      "zoneTags": [
+        "exterior",
+        "settlement"
+      ],
+      "terrainTags": [
+        "floor",
+        "soil"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 1,
+        "rows": 1
+      },
+      "selectionSha256": "4cf6ad8ababc99eeae5195690b616f7f7b944c3075c0c22939ced389cf766437",
+      "approvalConfigSha256": "520f5db7f09f986a313613edc7fa22506b443e517fd8ad23681b03f92eccbc2d",
+      "approvalReference": "everyday-garden-2026-12-28",
+      "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
+      "updatedAt": "2026-12-29T02:58:55+00:00"
+    },
+    "AUTHORED_EVERYDAY_GARDEN_R05C10_009": {
+      "source": "authored-everyday-garden",
+      "sourceSha256": "624219b4b9163ce67342d00b549a63975c58f2307e1e010f3146f8b1994f912d",
+      "candidateSha256": "8fe25837d89ddcaff65f18119c60c670f3b43af4dffc331c531b1f3ee39b4d3b",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "GREEN_CABBAGE_CROP",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "settlement-decor"
+      ],
+      "zoneTags": [
+        "exterior",
+        "settlement"
+      ],
+      "terrainTags": [
+        "floor",
+        "soil"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "6ea7cc7a872410039a922d55b9a52e864bf82a5bb3b302b07e210ca70a6ff0f9",
+      "approvalConfigSha256": "a3bb48dfd3f672f02c17c17d88099d5724c3e054f6779a43f60bf14c6af90015",
+      "approvalReference": "everyday-garden-2026-12-28",
+      "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
+      "updatedAt": "2026-12-29T02:58:55+00:00"
+    },
+    "AUTHORED_EVERYDAY_GARDEN_R05C11_010": {
+      "source": "authored-everyday-garden",
+      "sourceSha256": "624219b4b9163ce67342d00b549a63975c58f2307e1e010f3146f8b1994f912d",
+      "candidateSha256": "289de4981fd7e0f0bc1d3c0b56ac488de659c0a79490cad6a93b03e71bdb6876",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "CARROT_CROP",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "settlement-decor"
+      ],
+      "zoneTags": [
+        "exterior",
+        "settlement"
+      ],
+      "terrainTags": [
+        "floor",
+        "soil"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "af9e2cbd28027b1d8b5f4573b2d3f961bf75622907821165564a7416facd0d1a",
+      "approvalConfigSha256": "1356823d505f100d57d5bb2673107ce6297e450314af2ba7fdd287a0e8117e06",
+      "approvalReference": "everyday-garden-2026-12-28",
+      "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
+      "updatedAt": "2026-12-29T02:58:55+00:00"
+    },
+    "AUTHORED_EVERYDAY_GARDEN_R05C12_011": {
+      "source": "authored-everyday-garden",
+      "sourceSha256": "624219b4b9163ce67342d00b549a63975c58f2307e1e010f3146f8b1994f912d",
+      "candidateSha256": "09450831c7e186ee3b5e8855fb478c975ab2cda08e2efb8a310cc031931c5159",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "PUMPKIN_CROP",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "settlement-decor"
+      ],
+      "zoneTags": [
+        "exterior",
+        "settlement"
+      ],
+      "terrainTags": [
+        "floor",
+        "soil"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "4885cecb8c36ce73fef1ab94fc860b7bc6715fdcf6704119c90f33f372868834",
+      "approvalConfigSha256": "ee5da7ca025b424ee3164e897c0cdbea877a4b9462e7bed806c71289b0c247c7",
+      "approvalReference": "everyday-garden-2026-12-28",
+      "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
+      "updatedAt": "2026-12-29T02:58:55+00:00"
+    },
+    "AUTHORED_EVERYDAY_GARDEN_R05C13_012": {
+      "source": "authored-everyday-garden",
+      "sourceSha256": "624219b4b9163ce67342d00b549a63975c58f2307e1e010f3146f8b1994f912d",
+      "candidateSha256": "8fa1fefef4acd422a9730d2957466fb1171206e74d3473a6f168c6d271d88020",
+      "decision": "approved",
+      "collisionDecision": "none",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "GREEN_BEAN_CROP",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "settlement-decor"
+      ],
+      "zoneTags": [
+        "exterior",
+        "settlement"
+      ],
+      "terrainTags": [
+        "floor",
+        "soil"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": null,
+      "selectionSha256": "2a033f05dc98c543b4b2afa9c6a3dc6d2deda9c236b9eaac20f18258b77097ca",
+      "approvalConfigSha256": "7a67f9f8146d39cefa9ab2408f04706953a1d3d735e57ae5165410f73a7f4138",
+      "approvalReference": "everyday-garden-2026-12-28",
+      "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
+      "updatedAt": "2026-12-29T02:58:55+00:00"
+    },
+    "AUTHORED_EVERYDAY_GARDEN_R06C00_013": {
+      "source": "authored-everyday-garden",
+      "sourceSha256": "624219b4b9163ce67342d00b549a63975c58f2307e1e010f3146f8b1994f912d",
+      "candidateSha256": "6810a34df50f6ecd7baf1ca332e1351abe1031e6be24b5326bef33d088deda39",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "CHICKEN_FRONT",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "settlement-decor"
+      ],
+      "zoneTags": [
+        "exterior",
+        "settlement"
+      ],
+      "terrainTags": [
+        "floor",
+        "soil"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 1,
+        "rows": 1
+      },
+      "selectionSha256": "f756c504082ff1802665764c488869ed87fd44b630cee0e262a1f0b02df200b8",
+      "approvalConfigSha256": "921b28bfc5fb32ddf3f33ed297da71cb294bb1f5c2b0553c2ad32f8d6efbe517",
+      "approvalReference": "everyday-garden-2026-12-28",
+      "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
+      "updatedAt": "2026-12-29T02:58:55+00:00"
+    },
+    "AUTHORED_EVERYDAY_GARDEN_R06C01_014": {
+      "source": "authored-everyday-garden",
+      "sourceSha256": "624219b4b9163ce67342d00b549a63975c58f2307e1e010f3146f8b1994f912d",
+      "candidateSha256": "58c289614a90c48c99f2369c51bdb4d16f095d475d2d3a6bce9f98820beec7da",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "CHICKEN_BACK",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "settlement-decor"
+      ],
+      "zoneTags": [
+        "exterior",
+        "settlement"
+      ],
+      "terrainTags": [
+        "floor",
+        "soil"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 1,
+        "rows": 1
+      },
+      "selectionSha256": "99f5c765323f567cc8ee8ebb00b7f5223040821fa92349ebc12e2b36d2fa39f6",
+      "approvalConfigSha256": "8b852c813733a28c5ed18c6a4470320e7d49167a17340579239e86e1a325dd32",
+      "approvalReference": "everyday-garden-2026-12-28",
+      "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
+      "updatedAt": "2026-12-29T02:58:55+00:00"
+    },
+    "AUTHORED_EVERYDAY_GARDEN_R06C02_015": {
+      "source": "authored-everyday-garden",
+      "sourceSha256": "624219b4b9163ce67342d00b549a63975c58f2307e1e010f3146f8b1994f912d",
+      "candidateSha256": "61e9af25eadf3ef4bcd722219949f18007a429caaaa72d553104400893102c66",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "CHICKEN_LEFT",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "settlement-decor"
+      ],
+      "zoneTags": [
+        "exterior",
+        "settlement"
+      ],
+      "terrainTags": [
+        "floor",
+        "soil"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 1,
+        "rows": 1
+      },
+      "selectionSha256": "81dc45b481e68a0838dec688be28de8fe958b7f6b9ad9f1eaa0488ef11cbb42d",
+      "approvalConfigSha256": "fd0c82d34c43efe94ace1532130c68b40228ed6db0580f7acd8a788c335310c3",
+      "approvalReference": "everyday-garden-2026-12-28",
+      "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
+      "updatedAt": "2026-12-29T02:58:55+00:00"
+    },
+    "AUTHORED_EVERYDAY_GARDEN_R06C03_016": {
+      "source": "authored-everyday-garden",
+      "sourceSha256": "624219b4b9163ce67342d00b549a63975c58f2307e1e010f3146f8b1994f912d",
+      "candidateSha256": "1f6eb4c993d830d5b2ad69fb2d0b8896eb71aa7b7fbf9646f29722cef2ccff7c",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "CHICKEN_RIGHT",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "settlement-decor"
+      ],
+      "zoneTags": [
+        "exterior",
+        "settlement"
+      ],
+      "terrainTags": [
+        "floor",
+        "soil"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 1,
+        "rows": 1
+      },
+      "selectionSha256": "53820d5661151c9d4c9e3a146953f6217870da24639fad309dac6134a2e73874",
+      "approvalConfigSha256": "35f36058fc8bccb0bf53e33c0b4982fd5d8cd0731be41bb5b8a451f34cd26d8f",
+      "approvalReference": "everyday-garden-2026-12-28",
+      "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
+      "updatedAt": "2026-12-29T02:58:55+00:00"
+    },
+    "AUTHORED_EVERYDAY_GARDEN_R06C04_017": {
+      "source": "authored-everyday-garden",
+      "sourceSha256": "624219b4b9163ce67342d00b549a63975c58f2307e1e010f3146f8b1994f912d",
+      "candidateSha256": "e9b76ae0886cafab8fa8c5b3a6f48ccd924f1e4fca129dc18e75f14952d18671",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "CHICKEN_PECKING_LEFT_A",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "settlement-decor"
+      ],
+      "zoneTags": [
+        "exterior",
+        "settlement"
+      ],
+      "terrainTags": [
+        "floor",
+        "soil"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 1,
+        "rows": 1
+      },
+      "selectionSha256": "6d6e48b7d65f6083c79fb0acb750eac86447f15ce9ba5a26844134d694bb6d71",
+      "approvalConfigSha256": "eb5e399b2d159a6c0dd7f5fbbc41045d73fd90ecc5351470142d1b22d86462f3",
+      "approvalReference": "everyday-garden-2026-12-28",
+      "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
+      "updatedAt": "2026-12-29T02:58:55+00:00"
+    },
+    "AUTHORED_EVERYDAY_GARDEN_R06C05_018": {
+      "source": "authored-everyday-garden",
+      "sourceSha256": "624219b4b9163ce67342d00b549a63975c58f2307e1e010f3146f8b1994f912d",
+      "candidateSha256": "1d48a695506c9a1708ea37e50943b6b70619a2bc9048d3ae8e5d0f6d5264a36c",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "CHICKEN_PECKING_LEFT_B",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "settlement-decor"
+      ],
+      "zoneTags": [
+        "exterior",
+        "settlement"
+      ],
+      "terrainTags": [
+        "floor",
+        "soil"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 1,
+        "rows": 1
+      },
+      "selectionSha256": "88a59ab072e49dc961e01e566249e3c8c0a4adff5dc4ee2f7ac33aefa86e8f7a",
+      "approvalConfigSha256": "b37fb7f448f5f14d13e9c725c919c653297a7cd688c68725849af2c62a0c6d65",
+      "approvalReference": "everyday-garden-2026-12-28",
+      "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
+      "updatedAt": "2026-12-29T02:58:55+00:00"
+    },
+    "AUTHORED_EVERYDAY_GARDEN_R06C06_019": {
+      "source": "authored-everyday-garden",
+      "sourceSha256": "624219b4b9163ce67342d00b549a63975c58f2307e1e010f3146f8b1994f912d",
+      "candidateSha256": "02cd82b3db086e5a167cd5b01ef45a5aabfdc7670de61c5d4340589f3ba1e612",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "CHICKEN_PECKING_RIGHT_A",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "settlement-decor"
+      ],
+      "zoneTags": [
+        "exterior",
+        "settlement"
+      ],
+      "terrainTags": [
+        "floor",
+        "soil"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 1,
+        "rows": 1
+      },
+      "selectionSha256": "73fd9f789da3c5344d6acccbefc4ca044235ad0c91a15b77bd93de196acfd7b4",
+      "approvalConfigSha256": "fd00b05419235b5bb894dabba867505086e56cc12878706db78b2d296e230576",
+      "approvalReference": "everyday-garden-2026-12-28",
+      "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
+      "updatedAt": "2026-12-29T02:58:55+00:00"
+    },
+    "AUTHORED_EVERYDAY_GARDEN_R06C07_020": {
+      "source": "authored-everyday-garden",
+      "sourceSha256": "624219b4b9163ce67342d00b549a63975c58f2307e1e010f3146f8b1994f912d",
+      "candidateSha256": "5ed802e9f753b49aefb692aff227ae3660ef9471414dae6a1f61ed823919ceda",
+      "decision": "approved",
+      "collisionDecision": "correct",
+      "collisionNote": "",
+      "metadataDecision": "accepted",
+      "promotionDecision": "promoted",
+      "semanticName": "CHICKEN_PECKING_RIGHT_B",
+      "semanticNameOrigin": "owner",
+      "prefabClass": "prop",
+      "semanticRoles": [
+        "settlement-decor"
+      ],
+      "zoneTags": [
+        "exterior",
+        "settlement"
+      ],
+      "terrainTags": [
+        "floor",
+        "soil"
+      ],
+      "placementAnchors": [
+        "freestanding"
+      ],
+      "note": "",
+      "collisionFootprint": {
+        "x": 0,
+        "width": 1,
+        "rows": 1
+      },
+      "selectionSha256": "fe323b141427906c5434ad3ab32062c10eee07da174b214f24c95dc902e83456",
+      "approvalConfigSha256": "719198b6b4b8469e23af0fee12084dc9087f3206656e03dd0bb21084896b8c24",
+      "approvalReference": "everyday-garden-2026-12-28",
+      "approvalReviewedAt": "2026-12-29T02:58:55+00:00",
+      "updatedAt": "2026-12-29T02:58:55+00:00"
+    },
     "AUTHORED_EVERYDAY_HOME_R00C00_001": {
       "source": "authored-everyday-home",
       "sourceSha256": "de9d69eb51de304448c1370b51f9702708e0729acc67dcde61bc10c10d09f35b",

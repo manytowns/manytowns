@@ -5,11 +5,47 @@
       "image": "lpc-crops/prefabs-authored-farms-crops.png",
       "packName": "props-authored-farms-crops",
       "retone": "oklab",
+      "toneRange": [
+        0.20502249512607157,
+        0.8897868275749011
+      ],
       "copyright": "[LPC] Crops - bluecarrot16 et al. (CC-BY-SA-3.0; CREDITS.txt ships)",
       "columns": 16,
       "rows": 7,
       "prefabs": {
         "ACORN_SQUASH_CROP": {
+          "x": 8,
+          "y": 2,
+          "w": 1,
+          "h": 1,
+          "footprintRows": 0,
+          "class": "prop",
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_FARMS_CROPS_R02C09_025",
+            "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
+            "candidateSha256": "89591c9f132571d540ea82820989dc3571629aa4a698a816805c9deb8003d6a0",
+            "selectionSha256": "5ba70fdf2f70bed0ab428be3050c70329c0fc7de173c85f8d50e9ed9ddff818c"
+          },
+          "group": {
+            "name": "Squash crop",
+            "look": "Acorn"
+          }
+        },
+        "ARTICHOKE_CROP": {
           "x": 9,
           "y": 2,
           "w": 1,
@@ -31,35 +67,7 @@
             "freestanding"
           ],
           "source": {
-            "candidateId": "AUTHORED_FARMS_CROPS_R02C09_026",
-            "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
-            "candidateSha256": "89591c9f132571d540ea82820989dc3571629aa4a698a816805c9deb8003d6a0",
-            "selectionSha256": "5ba70fdf2f70bed0ab428be3050c70329c0fc7de173c85f8d50e9ed9ddff818c"
-          }
-        },
-        "ARTICHOKE_CROP": {
-          "x": 10,
-          "y": 2,
-          "w": 1,
-          "h": 1,
-          "footprintRows": 0,
-          "class": "prop",
-          "semanticRoles": [
-            "settlement-decor"
-          ],
-          "zoneTags": [
-            "exterior",
-            "settlement"
-          ],
-          "terrainTags": [
-            "floor",
-            "soil"
-          ],
-          "placementAnchors": [
-            "freestanding"
-          ],
-          "source": {
-            "candidateId": "AUTHORED_FARMS_CROPS_R02C10_027",
+            "candidateId": "AUTHORED_FARMS_CROPS_R02C10_026",
             "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
             "candidateSha256": "acef3940e233bb284510b21f9c1255d50e20423d02141602f633aff836f7d1f1",
             "selectionSha256": "020728329fc75e093809ab6fb8422884a3ced8043b9ec9ab66c6f57fc05ebcc1"
@@ -94,6 +102,34 @@
           }
         },
         "BEET_CROP": {
+          "x": 10,
+          "y": 2,
+          "w": 1,
+          "h": 1,
+          "footprintRows": 0,
+          "class": "prop",
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_FARMS_CROPS_R02C11_027",
+            "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
+            "candidateSha256": "651540abbc5edcbe43764370fe75e6c4c6900953f33a47203c1e590e8b3d9b4f",
+            "selectionSha256": "c26e06d25e5e23a04ec7385cd6f9283bec4b53acc17a6d69cebcdba86cf00586"
+          }
+        },
+        "BLACKBERRY_CROP": {
           "x": 11,
           "y": 2,
           "w": 1,
@@ -115,13 +151,17 @@
             "freestanding"
           ],
           "source": {
-            "candidateId": "AUTHORED_FARMS_CROPS_R02C11_028",
+            "candidateId": "AUTHORED_FARMS_CROPS_R02C12_028",
             "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
-            "candidateSha256": "651540abbc5edcbe43764370fe75e6c4c6900953f33a47203c1e590e8b3d9b4f",
-            "selectionSha256": "c26e06d25e5e23a04ec7385cd6f9283bec4b53acc17a6d69cebcdba86cf00586"
+            "candidateSha256": "5bf550533c1e510ac08b52d52cac4ab4d4bec291ad8617c1773021c32208e203",
+            "selectionSha256": "1f9b6e1cf8b40b3a59eaa1c4953afc548acf29da81a6089e84093bd30bf31132"
+          },
+          "group": {
+            "name": "Berry crop",
+            "look": "Blackberry"
           }
         },
-        "BLACKBERRY_CROP": {
+        "BLUEBERRY_CROP": {
           "x": 12,
           "y": 2,
           "w": 1,
@@ -143,13 +183,17 @@
             "freestanding"
           ],
           "source": {
-            "candidateId": "AUTHORED_FARMS_CROPS_R02C12_029",
+            "candidateId": "AUTHORED_FARMS_CROPS_R02C13_029",
             "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
-            "candidateSha256": "5bf550533c1e510ac08b52d52cac4ab4d4bec291ad8617c1773021c32208e203",
-            "selectionSha256": "1f9b6e1cf8b40b3a59eaa1c4953afc548acf29da81a6089e84093bd30bf31132"
+            "candidateSha256": "56379861cd58a12a919c2923854f46249ffdd61a9a34d48c18ccfe950a2cf59a",
+            "selectionSha256": "381ffc70eaef4c5f058eefcce763be67742eada104d8367daa2170adf5d85fe2"
+          },
+          "group": {
+            "name": "Berry crop",
+            "look": "Blueberry"
           }
         },
-        "BLUEBERRY_CROP": {
+        "BOK_CHOY_CROP": {
           "x": 13,
           "y": 2,
           "w": 1,
@@ -171,13 +215,13 @@
             "freestanding"
           ],
           "source": {
-            "candidateId": "AUTHORED_FARMS_CROPS_R02C13_030",
+            "candidateId": "AUTHORED_FARMS_CROPS_R02C14_030",
             "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
-            "candidateSha256": "56379861cd58a12a919c2923854f46249ffdd61a9a34d48c18ccfe950a2cf59a",
-            "selectionSha256": "381ffc70eaef4c5f058eefcce763be67742eada104d8367daa2170adf5d85fe2"
+            "candidateSha256": "0397c98c39d407fac2b306bfbeaf70a415dfc6730fd761dc20e121b0f1bc758c",
+            "selectionSha256": "3ae9f0bc8ee78a012e6db302a5c032fe6ef9cf1054ea3960af5d4efa0c94ad0a"
           }
         },
-        "BOK_CHOY_CROP": {
+        "BROCCOLI_CROP": {
           "x": 14,
           "y": 2,
           "w": 1,
@@ -199,35 +243,7 @@
             "freestanding"
           ],
           "source": {
-            "candidateId": "AUTHORED_FARMS_CROPS_R02C14_031",
-            "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
-            "candidateSha256": "0397c98c39d407fac2b306bfbeaf70a415dfc6730fd761dc20e121b0f1bc758c",
-            "selectionSha256": "3ae9f0bc8ee78a012e6db302a5c032fe6ef9cf1054ea3960af5d4efa0c94ad0a"
-          }
-        },
-        "BROCCOLI_CROP": {
-          "x": 15,
-          "y": 2,
-          "w": 1,
-          "h": 1,
-          "footprintRows": 0,
-          "class": "prop",
-          "semanticRoles": [
-            "settlement-decor"
-          ],
-          "zoneTags": [
-            "exterior",
-            "settlement"
-          ],
-          "terrainTags": [
-            "floor",
-            "soil"
-          ],
-          "placementAnchors": [
-            "freestanding"
-          ],
-          "source": {
-            "candidateId": "AUTHORED_FARMS_CROPS_R02C15_032",
+            "candidateId": "AUTHORED_FARMS_CROPS_R02C15_031",
             "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
             "candidateSha256": "42875972e0d884226720b18cf9fa97f8c276b40136832b7b06589b374a73cbd4",
             "selectionSha256": "74e5c505c65966e9e9dec5c63f9cb4a27f0e39c86cf944c05575db1b2cb1564e"
@@ -262,6 +278,38 @@
           }
         },
         "BUTTERNUT_SQUASH_CROP": {
+          "x": 15,
+          "y": 2,
+          "w": 1,
+          "h": 1,
+          "footprintRows": 0,
+          "class": "prop",
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_FARMS_CROPS_R04C00_032",
+            "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
+            "candidateSha256": "8ffdf9ca510a213715e7d97a300c89259cd51ebf2cc5cc543e105ad640baf446",
+            "selectionSha256": "f4dee0a412bd25a778cac32e27a3528da22123b19ef13591474bcedf9e561f2b"
+          },
+          "group": {
+            "name": "Squash crop",
+            "look": "Butternut"
+          }
+        },
+        "CANTALOUPE_CROP": {
           "x": 0,
           "y": 4,
           "w": 1,
@@ -283,13 +331,17 @@
             "freestanding"
           ],
           "source": {
-            "candidateId": "AUTHORED_FARMS_CROPS_R04C00_033",
+            "candidateId": "AUTHORED_FARMS_CROPS_R04C01_033",
             "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
-            "candidateSha256": "8ffdf9ca510a213715e7d97a300c89259cd51ebf2cc5cc543e105ad640baf446",
-            "selectionSha256": "f4dee0a412bd25a778cac32e27a3528da22123b19ef13591474bcedf9e561f2b"
+            "candidateSha256": "7c32ab0b560c786f134c50f15c3b395942cf95e603c2a0ff39cc6499ea685037",
+            "selectionSha256": "9e81f2abab4dccd2190a9e81990ef0d3d0b98d503a3b9b4d30ccdc64b8fa99bd"
+          },
+          "group": {
+            "name": "Melon crop",
+            "look": "Cantaloupe"
           }
         },
-        "CANTALOUPE_CROP": {
+        "CAULIFLOWER_CROP": {
           "x": 1,
           "y": 4,
           "w": 1,
@@ -311,63 +363,7 @@
             "freestanding"
           ],
           "source": {
-            "candidateId": "AUTHORED_FARMS_CROPS_R04C01_034",
-            "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
-            "candidateSha256": "7c32ab0b560c786f134c50f15c3b395942cf95e603c2a0ff39cc6499ea685037",
-            "selectionSha256": "9e81f2abab4dccd2190a9e81990ef0d3d0b98d503a3b9b4d30ccdc64b8fa99bd"
-          }
-        },
-        "CARROT_CROP": {
-          "x": 2,
-          "y": 4,
-          "w": 1,
-          "h": 1,
-          "footprintRows": 0,
-          "class": "prop",
-          "semanticRoles": [
-            "settlement-decor"
-          ],
-          "zoneTags": [
-            "exterior",
-            "settlement"
-          ],
-          "terrainTags": [
-            "floor",
-            "soil"
-          ],
-          "placementAnchors": [
-            "freestanding"
-          ],
-          "source": {
-            "candidateId": "AUTHORED_FARMS_CROPS_R04C02_035",
-            "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
-            "candidateSha256": "5870a9b6b38e5395fc40bcd37481f536ab3cef40f402af3820b9698f6f3a2631",
-            "selectionSha256": "5fe1cc1836402faf2ef3528805d7ce37987cb6a367a716e23cf1a413a95e1316"
-          }
-        },
-        "CAULIFLOWER_CROP": {
-          "x": 3,
-          "y": 4,
-          "w": 1,
-          "h": 1,
-          "footprintRows": 0,
-          "class": "prop",
-          "semanticRoles": [
-            "settlement-decor"
-          ],
-          "zoneTags": [
-            "exterior",
-            "settlement"
-          ],
-          "terrainTags": [
-            "floor",
-            "soil"
-          ],
-          "placementAnchors": [
-            "freestanding"
-          ],
-          "source": {
-            "candidateId": "AUTHORED_FARMS_CROPS_R04C03_036",
+            "candidateId": "AUTHORED_FARMS_CROPS_R04C03_034",
             "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
             "candidateSha256": "4e539204790c4249fb9dba05c306074b84225fb84c801ac5749a1e73ec626473",
             "selectionSha256": "59b049641b8b37f9b09e8cf00fbfe1698bd1e62384b63ee4af542a816a4dbedf"
@@ -427,6 +423,10 @@
             "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
             "candidateSha256": "c1e85b1d502d737b7cdf76a065db6f546b99ccc3ab962d5a81aa64dd1293e2fb",
             "selectionSha256": "c2622ac34a10ed47b089b63eb2e5b4c2b0f2c37b0ed2ae99087928c86312c479"
+          },
+          "group": {
+            "name": "Tomato crop",
+            "look": "Cherry"
           }
         },
         "CHILI_PEPPER_CROP": {
@@ -455,6 +455,10 @@
             "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
             "candidateSha256": "37b84b678141033825f79641eba7c5d3c613c43fe8e194e91a3579d920be08c1",
             "selectionSha256": "5af562f26d8951778442525be4b597c11f86c905c6ab6a178dfa2e96b0a8b90f"
+          },
+          "group": {
+            "name": "Hot pepper crop",
+            "look": "Chili"
           }
         },
         "COFFEE_CROP": {
@@ -511,9 +515,72 @@
             "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
             "candidateSha256": "105de13b3fb71ab82cb14d791aa612da53dcba85bfbe0f83dee9db35a510bb86",
             "selectionSha256": "8a38fc91e4d918bf5770f8d00d41a97524dec44a1b187809b8ef03bf10fc2810"
+          },
+          "group": {
+            "name": "Corn crop"
           }
         },
         "CROOKNECK_SQUASH_CROP": {
+          "x": 2,
+          "y": 4,
+          "w": 1,
+          "h": 1,
+          "footprintRows": 0,
+          "class": "prop",
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_FARMS_CROPS_R04C04_035",
+            "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
+            "candidateSha256": "2bde1fd2102d48c8d41e0bf97a2fa43e4917120c5d1f8c41f89e0d0c91af133c",
+            "selectionSha256": "85e7cf4e2328e91d5567a21130255725557b2d593406a236fa96eb21ca1352ed"
+          },
+          "group": {
+            "name": "Squash crop",
+            "look": "Crookneck"
+          }
+        },
+        "CUCUMBER_CROP": {
+          "x": 3,
+          "y": 4,
+          "w": 1,
+          "h": 1,
+          "footprintRows": 0,
+          "class": "prop",
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_FARMS_CROPS_R04C05_036",
+            "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
+            "candidateSha256": "30248eed6c8c4d2f91551e32a7a0f0931efbae4cc6dd092314adf4351f02f90a",
+            "selectionSha256": "f7837cfbe1a169bc98deb2783366d9d5c9fa740650419c87f190e3659c1cd50d"
+          }
+        },
+        "DAIKON_CROP": {
           "x": 4,
           "y": 4,
           "w": 1,
@@ -535,13 +602,13 @@
             "freestanding"
           ],
           "source": {
-            "candidateId": "AUTHORED_FARMS_CROPS_R04C04_037",
+            "candidateId": "AUTHORED_FARMS_CROPS_R04C06_037",
             "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
-            "candidateSha256": "2bde1fd2102d48c8d41e0bf97a2fa43e4917120c5d1f8c41f89e0d0c91af133c",
-            "selectionSha256": "85e7cf4e2328e91d5567a21130255725557b2d593406a236fa96eb21ca1352ed"
+            "candidateSha256": "8cf687a13551f3a9a261bd034989fc4f2cd47dc3924311e6a6ddfef12fdc6658",
+            "selectionSha256": "0612db06f8b9fd94da163be0abd1304f28ac56d5f7d69db9e03356faeca63054"
           }
         },
-        "CUCUMBER_CROP": {
+        "DUG_HOLE": {
           "x": 5,
           "y": 4,
           "w": 1,
@@ -563,13 +630,13 @@
             "freestanding"
           ],
           "source": {
-            "candidateId": "AUTHORED_FARMS_CROPS_R04C05_038",
+            "candidateId": "AUTHORED_FARMS_CROPS_R04C07_038",
             "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
-            "candidateSha256": "30248eed6c8c4d2f91551e32a7a0f0931efbae4cc6dd092314adf4351f02f90a",
-            "selectionSha256": "f7837cfbe1a169bc98deb2783366d9d5c9fa740650419c87f190e3659c1cd50d"
+            "candidateSha256": "e7eab38ae1844e73b808493fb87f42d6248fdce786aa7bcfa40ce9a1ff90e33c",
+            "selectionSha256": "388478433eccf87d454eb708d0803a517e1e271d9adadab5a347bcff406501cb"
           }
         },
-        "DAIKON_CROP": {
+        "EGGPLANT_CROP": {
           "x": 6,
           "y": 4,
           "w": 1,
@@ -591,63 +658,7 @@
             "freestanding"
           ],
           "source": {
-            "candidateId": "AUTHORED_FARMS_CROPS_R04C06_039",
-            "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
-            "candidateSha256": "8cf687a13551f3a9a261bd034989fc4f2cd47dc3924311e6a6ddfef12fdc6658",
-            "selectionSha256": "0612db06f8b9fd94da163be0abd1304f28ac56d5f7d69db9e03356faeca63054"
-          }
-        },
-        "DUG_HOLE": {
-          "x": 7,
-          "y": 4,
-          "w": 1,
-          "h": 1,
-          "footprintRows": 0,
-          "class": "prop",
-          "semanticRoles": [
-            "settlement-decor"
-          ],
-          "zoneTags": [
-            "exterior",
-            "settlement"
-          ],
-          "terrainTags": [
-            "floor",
-            "soil"
-          ],
-          "placementAnchors": [
-            "freestanding"
-          ],
-          "source": {
-            "candidateId": "AUTHORED_FARMS_CROPS_R04C07_040",
-            "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
-            "candidateSha256": "e7eab38ae1844e73b808493fb87f42d6248fdce786aa7bcfa40ce9a1ff90e33c",
-            "selectionSha256": "388478433eccf87d454eb708d0803a517e1e271d9adadab5a347bcff406501cb"
-          }
-        },
-        "EGGPLANT_CROP": {
-          "x": 8,
-          "y": 4,
-          "w": 1,
-          "h": 1,
-          "footprintRows": 0,
-          "class": "prop",
-          "semanticRoles": [
-            "settlement-decor"
-          ],
-          "zoneTags": [
-            "exterior",
-            "settlement"
-          ],
-          "terrainTags": [
-            "floor",
-            "soil"
-          ],
-          "placementAnchors": [
-            "freestanding"
-          ],
-          "source": {
-            "candidateId": "AUTHORED_FARMS_CROPS_R04C08_041",
+            "candidateId": "AUTHORED_FARMS_CROPS_R04C08_039",
             "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
             "candidateSha256": "1e02be70334d23a305366c5596ce1d53eeafe79b3af00349444b1c1cce3a2f49",
             "selectionSha256": "3d05be812855dc9fe084cc3e6442c4aeda3d3af5f73e46b50f33b7f3c461373e"
@@ -710,7 +721,7 @@
           }
         },
         "GOLD_POTATO_CROP": {
-          "x": 9,
+          "x": 7,
           "y": 4,
           "w": 1,
           "h": 1,
@@ -731,38 +742,14 @@
             "freestanding"
           ],
           "source": {
-            "candidateId": "AUTHORED_FARMS_CROPS_R04C09_042",
+            "candidateId": "AUTHORED_FARMS_CROPS_R04C09_040",
             "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
             "candidateSha256": "eae5075fbc0c4477e0c7b11592f4da64b2bb245710d902c93521c4373165d6e0",
             "selectionSha256": "a7260f70331243b23c804f657e85b362115d7aec4d531d95b0d528587fa8b58a"
-          }
-        },
-        "GREEN_BEAN_CROP": {
-          "x": 10,
-          "y": 4,
-          "w": 1,
-          "h": 1,
-          "footprintRows": 0,
-          "class": "prop",
-          "semanticRoles": [
-            "settlement-decor"
-          ],
-          "zoneTags": [
-            "exterior",
-            "settlement"
-          ],
-          "terrainTags": [
-            "floor",
-            "soil"
-          ],
-          "placementAnchors": [
-            "freestanding"
-          ],
-          "source": {
-            "candidateId": "AUTHORED_FARMS_CROPS_R04C10_043",
-            "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
-            "candidateSha256": "5658c56b6adfd52d9a253c64f90ad8404fc700f183c53b5d3756022cf88c3942",
-            "selectionSha256": "5eec4618d4e8e6e42ceefcc372c518b33069b1b81a32e4faf644a21392df6c49"
+          },
+          "group": {
+            "name": "Potato crop",
+            "look": "Gold"
           }
         },
         "GREEN_BELL_PEPPER_CROP": {
@@ -791,38 +778,14 @@
             "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
             "candidateSha256": "664457a40c185573145939be7948cfcee3013dc3d629edf0a99d21bfb5079328",
             "selectionSha256": "7fdddd188ecf07a4f79fd9454f5d65203baa07b0781d82f37a2a0a82d2fd315f"
-          }
-        },
-        "GREEN_CABBAGE_CROP": {
-          "x": 11,
-          "y": 4,
-          "w": 1,
-          "h": 1,
-          "footprintRows": 0,
-          "class": "prop",
-          "semanticRoles": [
-            "settlement-decor"
-          ],
-          "zoneTags": [
-            "exterior",
-            "settlement"
-          ],
-          "terrainTags": [
-            "floor",
-            "soil"
-          ],
-          "placementAnchors": [
-            "freestanding"
-          ],
-          "source": {
-            "candidateId": "AUTHORED_FARMS_CROPS_R04C11_044",
-            "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
-            "candidateSha256": "b332b467b430cd226b30b31fa613f3a2f5acf4a350980bf66df66e70a562ed8f",
-            "selectionSha256": "5746762c3a4fe742232c7bfb3010086caf26daf9b7986e7432d87876fb74f4ba"
+          },
+          "group": {
+            "name": "Bell pepper crop",
+            "look": "Green"
           }
         },
         "GREEN_GRAPE_CROP": {
-          "x": 12,
+          "x": 8,
           "y": 4,
           "w": 1,
           "h": 1,
@@ -843,10 +806,14 @@
             "freestanding"
           ],
           "source": {
-            "candidateId": "AUTHORED_FARMS_CROPS_R04C12_045",
+            "candidateId": "AUTHORED_FARMS_CROPS_R04C12_041",
             "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
             "candidateSha256": "3d0e7119d70e420444e64c66c509d9abf845b46fa33d05b530f014a428bea3ba",
             "selectionSha256": "e94fd1ddea11e9d057c0cb2d037a620a125fcdadfdbd4e09244fc6647f0a20b1"
+          },
+          "group": {
+            "name": "Grape crop",
+            "look": "Green"
           }
         },
         "GREEN_ONION_CROP": {
@@ -875,10 +842,14 @@
             "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
             "candidateSha256": "02185487b52e60c0bca9871822cc90dc39107196cc19d7d6892036482043b037",
             "selectionSha256": "85b379e40c3d62763c96b7d4ab82b0970d2d93c16d60c0dcfa586a0036e8231c"
+          },
+          "group": {
+            "name": "Onion crop",
+            "look": "Green"
           }
         },
         "HONEYDEW_MELON_CROP": {
-          "x": 13,
+          "x": 9,
           "y": 4,
           "w": 1,
           "h": 1,
@@ -899,14 +870,18 @@
             "freestanding"
           ],
           "source": {
-            "candidateId": "AUTHORED_FARMS_CROPS_R04C13_046",
+            "candidateId": "AUTHORED_FARMS_CROPS_R04C13_042",
             "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
             "candidateSha256": "333154b53ffddf5e2d9cbf6abd8dc0997204a3a46f25ed9258b9f1e7b5da41b5",
             "selectionSha256": "cd26e23c9a8d21f9eb64e0e27d463b9e94964c088d3feeec74c09ced259ccbd8"
+          },
+          "group": {
+            "name": "Melon crop",
+            "look": "Honeydew"
           }
         },
         "HOP_CROP": {
-          "x": 14,
+          "x": 10,
           "y": 4,
           "w": 1,
           "h": 1,
@@ -927,7 +902,7 @@
             "freestanding"
           ],
           "source": {
-            "candidateId": "AUTHORED_FARMS_CROPS_R04C14_047",
+            "candidateId": "AUTHORED_FARMS_CROPS_R04C14_043",
             "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
             "candidateSha256": "cc82b2afadc5b8ffdb4633e1b2409c626fc9c0ac40fa8a2b52d0d2cb59750c7d",
             "selectionSha256": "3fbf3b07896a2fe91aa9025764bea2b0fd78630f2910204b141c8662d4b0749a"
@@ -959,10 +934,14 @@
             "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
             "candidateSha256": "f231de18f9619c35d2b5d5381130f3c36c22a597a99f4234fd4af19249e49a44",
             "selectionSha256": "a86115358c6d0ae8a7a05fc510b54dce291a27a8c96806294181690e0cbc5f1e"
+          },
+          "group": {
+            "name": "Hot pepper crop",
+            "look": "Hot"
           }
         },
         "ICEBERG_LETTUCE_CROP": {
-          "x": 15,
+          "x": 11,
           "y": 4,
           "w": 1,
           "h": 1,
@@ -983,15 +962,19 @@
             "freestanding"
           ],
           "source": {
-            "candidateId": "AUTHORED_FARMS_CROPS_R04C15_048",
+            "candidateId": "AUTHORED_FARMS_CROPS_R04C15_044",
             "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
             "candidateSha256": "06aaeef763cc3d5dac55e186098675040f5e65db444084b961597b97c5b12ebb",
             "selectionSha256": "e135074e8b5bcd216017f4c12d0fb7683134c5e488c7ce328e90e18ef6e4208d"
+          },
+          "group": {
+            "name": "Lettuce crop",
+            "look": "Iceberg"
           }
         },
         "KALE_CROP": {
-          "x": 0,
-          "y": 5,
+          "x": 12,
+          "y": 4,
           "w": 1,
           "h": 1,
           "footprintRows": 0,
@@ -1011,15 +994,15 @@
             "freestanding"
           ],
           "source": {
-            "candidateId": "AUTHORED_FARMS_CROPS_R05C00_049",
+            "candidateId": "AUTHORED_FARMS_CROPS_R05C00_045",
             "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
             "candidateSha256": "b5e3bfc3fbdfeaa261ebf08d06672e46e7be01c44be4e35e0aec25fc6940514b",
             "selectionSha256": "4101389f6713bdca37188ffc6006d244eec5b25e3bc116f68d8020fc6a358087"
           }
         },
         "KIWI_CROP": {
-          "x": 1,
-          "y": 5,
+          "x": 13,
+          "y": 4,
           "w": 1,
           "h": 1,
           "footprintRows": 0,
@@ -1039,15 +1022,15 @@
             "freestanding"
           ],
           "source": {
-            "candidateId": "AUTHORED_FARMS_CROPS_R05C01_050",
+            "candidateId": "AUTHORED_FARMS_CROPS_R05C01_046",
             "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
             "candidateSha256": "d9a6ecdd651c51a4c08245cf47a6e599fbf88755ec70fcee49a89eeb31f07056",
             "selectionSha256": "0db632784ea84ee20f5d429131ccb37ec73c5d9ea54ce7dc40a77f31d66197cf"
           }
         },
         "KOHLRABI_CROP": {
-          "x": 2,
-          "y": 5,
+          "x": 14,
+          "y": 4,
           "w": 1,
           "h": 1,
           "footprintRows": 0,
@@ -1067,7 +1050,7 @@
             "freestanding"
           ],
           "source": {
-            "candidateId": "AUTHORED_FARMS_CROPS_R05C02_051",
+            "candidateId": "AUTHORED_FARMS_CROPS_R05C02_047",
             "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
             "candidateSha256": "94db344c366d848f6151c76ba1b88f246d60d0983d8660c3d3ad15b1045b7584",
             "selectionSha256": "a609194cfb3b4ebf829b5eff88d317f46d12ba1a0e3f6f0256b9ffa489dde091"
@@ -1099,11 +1082,15 @@
             "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
             "candidateSha256": "2f16e69b52f1acc8133c82c8eea0a59d281499149c2d2c441d0f03dd41884cb2",
             "selectionSha256": "24d317f1effac3feccdd66f21fee6e374e14831e74829df43e0549a7d5038a0f"
+          },
+          "group": {
+            "name": "Tomato crop",
+            "look": "Large"
           }
         },
         "LEEK_CROP": {
-          "x": 3,
-          "y": 5,
+          "x": 15,
+          "y": 4,
           "w": 1,
           "h": 1,
           "footprintRows": 0,
@@ -1123,7 +1110,7 @@
             "freestanding"
           ],
           "source": {
-            "candidateId": "AUTHORED_FARMS_CROPS_R05C03_052",
+            "candidateId": "AUTHORED_FARMS_CROPS_R05C03_048",
             "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
             "candidateSha256": "9c8a2fc574ef024919c27925439f1a270b19a7a53a7995e5a70d51651670c60f",
             "selectionSha256": "e2c453ea32052ed2024c40148b580950a6aa8c087dff5936c755b9f6ae906367"
@@ -1155,10 +1142,14 @@
             "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
             "candidateSha256": "0bd877551db789048e161766be1474879666788dffeaf85daae40a17c3c17905",
             "selectionSha256": "17b8cd845344e17c057211d529b1489b8f6007d9499f0b8600d1703e91d63c55"
+          },
+          "group": {
+            "name": "Bell pepper crop",
+            "look": "Orange"
           }
         },
         "PARSNIP_CROP": {
-          "x": 4,
+          "x": 0,
           "y": 5,
           "w": 1,
           "h": 1,
@@ -1179,14 +1170,14 @@
             "freestanding"
           ],
           "source": {
-            "candidateId": "AUTHORED_FARMS_CROPS_R05C04_053",
+            "candidateId": "AUTHORED_FARMS_CROPS_R05C04_049",
             "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
             "candidateSha256": "02af3d62e9e8e4e57f6dd66013a80caf9fa1a993b4ccedb768e6bfd7b1e587ea",
             "selectionSha256": "42afabfd7836326120a7fe45d9b1418e4dd29be3a7a9f5c08d5c7a9e715202e0"
           }
         },
         "PEA_CROP": {
-          "x": 5,
+          "x": 1,
           "y": 5,
           "w": 1,
           "h": 1,
@@ -1207,7 +1198,7 @@
             "freestanding"
           ],
           "source": {
-            "candidateId": "AUTHORED_FARMS_CROPS_R05C05_054",
+            "candidateId": "AUTHORED_FARMS_CROPS_R05C05_050",
             "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
             "candidateSha256": "0bf362558f7365413a9e8a6e873840995bb20aa672721f5bf5161d372cb86604",
             "selectionSha256": "aec3f13b80217ec697dba98dcf65a1fda2b833f40e85e75c94ac95cc3308bb35"
@@ -1241,36 +1232,8 @@
             "selectionSha256": "299bbc1e9f4638bc10263f18c215a56797add670481d1f353dc434096a111030"
           }
         },
-        "PUMPKIN_CROP": {
-          "x": 6,
-          "y": 5,
-          "w": 1,
-          "h": 1,
-          "footprintRows": 0,
-          "class": "prop",
-          "semanticRoles": [
-            "settlement-decor"
-          ],
-          "zoneTags": [
-            "exterior",
-            "settlement"
-          ],
-          "terrainTags": [
-            "floor",
-            "soil"
-          ],
-          "placementAnchors": [
-            "freestanding"
-          ],
-          "source": {
-            "candidateId": "AUTHORED_FARMS_CROPS_R05C06_055",
-            "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
-            "candidateSha256": "0ad50011776eaedf35ade95cc332b1368b7c5d412435a491d0abed7b898b4534",
-            "selectionSha256": "72591edd3f514f13c329e0f5959ff0d235542d82069716b938123df5fd3d2cfd"
-          }
-        },
         "PURPLE_POTATO_CROP": {
-          "x": 7,
+          "x": 2,
           "y": 5,
           "w": 1,
           "h": 1,
@@ -1291,14 +1254,18 @@
             "freestanding"
           ],
           "source": {
-            "candidateId": "AUTHORED_FARMS_CROPS_R05C07_056",
+            "candidateId": "AUTHORED_FARMS_CROPS_R05C07_051",
             "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
             "candidateSha256": "f07b27b967c55990e71df5645acb35182e622b2a4bd5af5cadb0d226f79849c6",
             "selectionSha256": "f3ebe6609d08cc7a42e4e05aa5a4f3f232eb068c75db4c19dd2baf1851b939b1"
+          },
+          "group": {
+            "name": "Potato crop",
+            "look": "Purple"
           }
         },
         "RADISH_CROP": {
-          "x": 8,
+          "x": 3,
           "y": 5,
           "w": 1,
           "h": 1,
@@ -1319,14 +1286,14 @@
             "freestanding"
           ],
           "source": {
-            "candidateId": "AUTHORED_FARMS_CROPS_R05C08_057",
+            "candidateId": "AUTHORED_FARMS_CROPS_R05C08_052",
             "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
             "candidateSha256": "80dcd0ea25b9b81377f25003e7a8a56d6ed2e6821fcb24bf6b8ebba1dce395a4",
             "selectionSha256": "9e540cfcdc25c93becb1b7448ea249c6fc5ebc71e28372a823de63951802fd0f"
           }
         },
         "RASPBERRY_CROP": {
-          "x": 9,
+          "x": 4,
           "y": 5,
           "w": 1,
           "h": 1,
@@ -1347,10 +1314,14 @@
             "freestanding"
           ],
           "source": {
-            "candidateId": "AUTHORED_FARMS_CROPS_R05C09_058",
+            "candidateId": "AUTHORED_FARMS_CROPS_R05C09_053",
             "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
             "candidateSha256": "b1889d9da9256e4dcb2e40f0a87df439fbbe89c31057402e0788ba4cb4065337",
             "selectionSha256": "3e7d9bade31fe9f30afe489f92c394491975708286a08a100241cc00fec26d19"
+          },
+          "group": {
+            "name": "Berry crop",
+            "look": "Raspberry"
           }
         },
         "RED_BELL_PEPPER_CROP": {
@@ -1379,10 +1350,14 @@
             "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
             "candidateSha256": "775f8328be8fedc6f057ca102d6d1b380dcb0f23a37108605f4185dcf9702764",
             "selectionSha256": "b6d6b5b4f1cc144caf8851dceb63404ec6b1deba98c06a79c9d5900b673716e4"
+          },
+          "group": {
+            "name": "Bell pepper crop",
+            "look": "Red"
           }
         },
         "RED_CABBAGE_CROP": {
-          "x": 10,
+          "x": 5,
           "y": 5,
           "w": 1,
           "h": 1,
@@ -1403,14 +1378,18 @@
             "freestanding"
           ],
           "source": {
-            "candidateId": "AUTHORED_FARMS_CROPS_R05C10_059",
+            "candidateId": "AUTHORED_FARMS_CROPS_R05C10_054",
             "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
             "candidateSha256": "cb3343e0685fefa096aaa82672c687cdf3636cf2b4ea5e7fe61dec8dafa5ad8c",
             "selectionSha256": "842b9d7b45dbe24d543be1782850163cb76d341ee52ff2f87c0c4b7c63633529"
+          },
+          "group": {
+            "name": "Cabbage crop",
+            "look": "Red"
           }
         },
         "RED_GRAPE_CROP": {
-          "x": 11,
+          "x": 6,
           "y": 5,
           "w": 1,
           "h": 1,
@@ -1431,10 +1410,14 @@
             "freestanding"
           ],
           "source": {
-            "candidateId": "AUTHORED_FARMS_CROPS_R05C11_060",
+            "candidateId": "AUTHORED_FARMS_CROPS_R05C11_055",
             "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
             "candidateSha256": "bc5a521306c7319a96cbd61141ef4cbf0875741682c5482eb66aa40e3a0fea10",
             "selectionSha256": "98de9f75575d9288c11b790bb03330c7d23857fa49ed0b6bcfb09c3df1eca30b"
+          },
+          "group": {
+            "name": "Grape crop",
+            "look": "Red"
           }
         },
         "RED_ONION_CROP": {
@@ -1463,10 +1446,14 @@
             "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
             "candidateSha256": "ba1ed8f0e3c1b4c3fd2188dd320cb142e6a5012b6d05d503f61263d5fee8dadc",
             "selectionSha256": "1494d0e3a08c470dd30fc8a4c65d3036a1fdfec4aa80d83e2fa85d52517f7d53"
+          },
+          "group": {
+            "name": "Onion crop",
+            "look": "Red"
           }
         },
         "RHUBARB_CROP": {
-          "x": 12,
+          "x": 7,
           "y": 5,
           "w": 1,
           "h": 1,
@@ -1487,7 +1474,7 @@
             "freestanding"
           ],
           "source": {
-            "candidateId": "AUTHORED_FARMS_CROPS_R05C12_061",
+            "candidateId": "AUTHORED_FARMS_CROPS_R05C12_056",
             "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
             "candidateSha256": "23e971b3063312335afcfdc641d5155dc53b9e868467b2e1783a7c1893edb4e1",
             "selectionSha256": "1a29fdd6028ffae8a636ed2de8dd5eff21089f223a5bae5a0080aa240c5c40ac"
@@ -1519,9 +1506,169 @@
             "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
             "candidateSha256": "2270cd09c9e6f7834e96ee75714f71a4993ccbcedc548873e8c039d02bd31271",
             "selectionSha256": "00b697b6e7817c9d655964a6d6e80a83f7b22bfb18528ab7a2f1ab1cd11d83ca"
+          },
+          "group": {
+            "name": "Corn crop",
+            "look": "Ripe"
           }
         },
         "ROMAINE_LETTUCE_CROP": {
+          "x": 8,
+          "y": 5,
+          "w": 1,
+          "h": 1,
+          "footprintRows": 0,
+          "class": "prop",
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_FARMS_CROPS_R05C13_057",
+            "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
+            "candidateSha256": "dac4b96ed09be35942eb0541f41afad29801d5e2714b7a6f99182c308c187b31",
+            "selectionSha256": "73ab537250fe81ca2a1e9db085ff3dad2e3179c6d34a343cda23ff09f050becd"
+          },
+          "group": {
+            "name": "Lettuce crop",
+            "look": "Romaine"
+          }
+        },
+        "RUSSET_POTATO_CROP": {
+          "x": 9,
+          "y": 5,
+          "w": 1,
+          "h": 1,
+          "footprintRows": 0,
+          "class": "prop",
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_FARMS_CROPS_R05C14_058",
+            "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
+            "candidateSha256": "ccdf182a3b54a39be0bdfb5c70bd350937e23cb72eaf2c211cd7c31a39bb2f02",
+            "selectionSha256": "2be4c63d9e8085fc656ea011653ff06e225a0b7b605c6b630680938588e304f7"
+          },
+          "group": {
+            "name": "Potato crop",
+            "look": "Russet"
+          }
+        },
+        "RUTABAGA_CROP": {
+          "x": 10,
+          "y": 5,
+          "w": 1,
+          "h": 1,
+          "footprintRows": 0,
+          "class": "prop",
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_FARMS_CROPS_R05C15_059",
+            "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
+            "candidateSha256": "9f9fe280d19cab640a699963c85acaff7389d5c23d7771276ac9a87656e0ff98",
+            "selectionSha256": "3dfab0f4dce540427eef9ff1b948d3ee65105e8482fba4591fbcd5e0e133d5b2"
+          }
+        },
+        "SEEDLING_CABBAGE": {
+          "x": 11,
+          "y": 5,
+          "w": 1,
+          "h": 1,
+          "footprintRows": 0,
+          "class": "prop",
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_FARMS_CROPS_R06C00_060",
+            "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
+            "candidateSha256": "3203c157b66393ba7aa36d2fa0e10c2e59fa2507f4b22e251f0a0251304d6696",
+            "selectionSha256": "626ba50f30339d6eb5847d4c3ee969f3441921b0c58e5c8a9c10257102c03657"
+          },
+          "group": {
+            "name": "Seedling",
+            "look": "Cabbage"
+          }
+        },
+        "SEEDLING_CORN": {
+          "x": 12,
+          "y": 5,
+          "w": 1,
+          "h": 1,
+          "footprintRows": 0,
+          "class": "prop",
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_FARMS_CROPS_R06C01_061",
+            "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
+            "candidateSha256": "06899f56de38377eadf17cfd11d2cf8323e74c4f90bb2ea48399ae2b9fd55c4b",
+            "selectionSha256": "2d618163939d6c430a9f4bf612c4bc1ce85e93631c6ac436082220f2b4e84378"
+          },
+          "group": {
+            "name": "Seedling",
+            "look": "Corn"
+          }
+        },
+        "SEEDLING_PEPPER": {
           "x": 13,
           "y": 5,
           "w": 1,
@@ -1543,13 +1690,17 @@
             "freestanding"
           ],
           "source": {
-            "candidateId": "AUTHORED_FARMS_CROPS_R05C13_062",
+            "candidateId": "AUTHORED_FARMS_CROPS_R06C02_062",
             "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
-            "candidateSha256": "dac4b96ed09be35942eb0541f41afad29801d5e2714b7a6f99182c308c187b31",
-            "selectionSha256": "73ab537250fe81ca2a1e9db085ff3dad2e3179c6d34a343cda23ff09f050becd"
+            "candidateSha256": "3e57314335ee9adad86221ec91006020fd61f8360e491aa92c289e8e97e8b4dd",
+            "selectionSha256": "91c9eadde1d475c3cee1f83815d770db6de3c5bfec0da3c84ad8a86329d1a7f3"
+          },
+          "group": {
+            "name": "Seedling",
+            "look": "Pepper"
           }
         },
-        "RUSSET_POTATO_CROP": {
+        "SEEDLING_TOMATO": {
           "x": 14,
           "y": 5,
           "w": 1,
@@ -1571,13 +1722,17 @@
             "freestanding"
           ],
           "source": {
-            "candidateId": "AUTHORED_FARMS_CROPS_R05C14_063",
+            "candidateId": "AUTHORED_FARMS_CROPS_R06C03_063",
             "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
-            "candidateSha256": "ccdf182a3b54a39be0bdfb5c70bd350937e23cb72eaf2c211cd7c31a39bb2f02",
-            "selectionSha256": "2be4c63d9e8085fc656ea011653ff06e225a0b7b605c6b630680938588e304f7"
+            "candidateSha256": "71b3c12cd158f5e09f45e30025594475cb9f9d7a38bdbb77026e0b1c9515559d",
+            "selectionSha256": "2a596550d78ddc69a74ce23b04ba539d0045b956ecb76124ada48063d7d1a9af"
+          },
+          "group": {
+            "name": "Seedling",
+            "look": "Tomato"
           }
         },
-        "RUTABAGA_CROP": {
+        "SPROUTS_LEAFY": {
           "x": 15,
           "y": 5,
           "w": 1,
@@ -1599,13 +1754,17 @@
             "freestanding"
           ],
           "source": {
-            "candidateId": "AUTHORED_FARMS_CROPS_R05C15_064",
+            "candidateId": "AUTHORED_FARMS_CROPS_R06C04_064",
             "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
-            "candidateSha256": "9f9fe280d19cab640a699963c85acaff7389d5c23d7771276ac9a87656e0ff98",
-            "selectionSha256": "3dfab0f4dce540427eef9ff1b948d3ee65105e8482fba4591fbcd5e0e133d5b2"
+            "candidateSha256": "ad28d14da021d699be4ef9d3863aabedb624ba98826c1d01f31b3ed9794dfe00",
+            "selectionSha256": "f9ebd04db45ddbcf376299403f644dd151c1a5e143122de22706bc3aea4d6def"
+          },
+          "group": {
+            "name": "Sprouts",
+            "look": "Leafy"
           }
         },
-        "SEEDLING_CABBAGE": {
+        "SPROUTS_SMALL": {
           "x": 0,
           "y": 6,
           "w": 1,
@@ -1627,13 +1786,17 @@
             "freestanding"
           ],
           "source": {
-            "candidateId": "AUTHORED_FARMS_CROPS_R06C00_065",
+            "candidateId": "AUTHORED_FARMS_CROPS_R06C05_065",
             "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
-            "candidateSha256": "3203c157b66393ba7aa36d2fa0e10c2e59fa2507f4b22e251f0a0251304d6696",
-            "selectionSha256": "626ba50f30339d6eb5847d4c3ee969f3441921b0c58e5c8a9c10257102c03657"
+            "candidateSha256": "2dde5a96fd1062f664aaa98ca31b94389c70c9d65c4d5631d197b95a888d470b",
+            "selectionSha256": "51003e68111981f015684fcfd06c9dc5f5ee3b368579e74b96817a97d6d91d6f"
+          },
+          "group": {
+            "name": "Sprouts",
+            "look": "Small"
           }
         },
-        "SEEDLING_CORN": {
+        "STRAWBERRY_CROP": {
           "x": 1,
           "y": 6,
           "w": 1,
@@ -1655,13 +1818,17 @@
             "freestanding"
           ],
           "source": {
-            "candidateId": "AUTHORED_FARMS_CROPS_R06C01_066",
+            "candidateId": "AUTHORED_FARMS_CROPS_R06C06_066",
             "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
-            "candidateSha256": "06899f56de38377eadf17cfd11d2cf8323e74c4f90bb2ea48399ae2b9fd55c4b",
-            "selectionSha256": "2d618163939d6c430a9f4bf612c4bc1ce85e93631c6ac436082220f2b4e84378"
+            "candidateSha256": "fd69dca5d0b04991d8bc8c6bfd39fdaba330180023d0e0dacf28160c350274e2",
+            "selectionSha256": "166d84709e3e946fccba9143c7c782f9d21ae60f03646f6c2c088b82be3c7869"
+          },
+          "group": {
+            "name": "Berry crop",
+            "look": "Strawberry"
           }
         },
-        "SEEDLING_PEPPER": {
+        "SWEET_POTATO_CROP": {
           "x": 2,
           "y": 6,
           "w": 1,
@@ -1683,13 +1850,17 @@
             "freestanding"
           ],
           "source": {
-            "candidateId": "AUTHORED_FARMS_CROPS_R06C02_067",
+            "candidateId": "AUTHORED_FARMS_CROPS_R06C07_067",
             "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
-            "candidateSha256": "3e57314335ee9adad86221ec91006020fd61f8360e491aa92c289e8e97e8b4dd",
-            "selectionSha256": "91c9eadde1d475c3cee1f83815d770db6de3c5bfec0da3c84ad8a86329d1a7f3"
+            "candidateSha256": "6f41464b993580fd523bd649326c60340c671b8cda2774b2acbbc3a8c5960342",
+            "selectionSha256": "9f670c40f9b3164d86fb3cb9a788a50d178610cd730239a0351a5aa1e1403683"
+          },
+          "group": {
+            "name": "Potato crop",
+            "look": "Sweet"
           }
         },
-        "SEEDLING_TOMATO": {
+        "TURNIP_CROP": {
           "x": 3,
           "y": 6,
           "w": 1,
@@ -1711,182 +1882,14 @@
             "freestanding"
           ],
           "source": {
-            "candidateId": "AUTHORED_FARMS_CROPS_R06C03_068",
-            "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
-            "candidateSha256": "71b3c12cd158f5e09f45e30025594475cb9f9d7a38bdbb77026e0b1c9515559d",
-            "selectionSha256": "2a596550d78ddc69a74ce23b04ba539d0045b956ecb76124ada48063d7d1a9af"
-          }
-        },
-        "SPROUTS_LEAFY": {
-          "x": 4,
-          "y": 6,
-          "w": 1,
-          "h": 1,
-          "footprintRows": 0,
-          "class": "prop",
-          "semanticRoles": [
-            "settlement-decor"
-          ],
-          "zoneTags": [
-            "exterior",
-            "settlement"
-          ],
-          "terrainTags": [
-            "floor",
-            "soil"
-          ],
-          "placementAnchors": [
-            "freestanding"
-          ],
-          "source": {
-            "candidateId": "AUTHORED_FARMS_CROPS_R06C04_069",
-            "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
-            "candidateSha256": "ad28d14da021d699be4ef9d3863aabedb624ba98826c1d01f31b3ed9794dfe00",
-            "selectionSha256": "f9ebd04db45ddbcf376299403f644dd151c1a5e143122de22706bc3aea4d6def"
-          }
-        },
-        "SPROUTS_SMALL": {
-          "x": 5,
-          "y": 6,
-          "w": 1,
-          "h": 1,
-          "footprintRows": 0,
-          "class": "prop",
-          "semanticRoles": [
-            "settlement-decor"
-          ],
-          "zoneTags": [
-            "exterior",
-            "settlement"
-          ],
-          "terrainTags": [
-            "floor",
-            "soil"
-          ],
-          "placementAnchors": [
-            "freestanding"
-          ],
-          "source": {
-            "candidateId": "AUTHORED_FARMS_CROPS_R06C05_070",
-            "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
-            "candidateSha256": "2dde5a96fd1062f664aaa98ca31b94389c70c9d65c4d5631d197b95a888d470b",
-            "selectionSha256": "51003e68111981f015684fcfd06c9dc5f5ee3b368579e74b96817a97d6d91d6f"
-          }
-        },
-        "STRAWBERRY_CROP": {
-          "x": 6,
-          "y": 6,
-          "w": 1,
-          "h": 1,
-          "footprintRows": 0,
-          "class": "prop",
-          "semanticRoles": [
-            "settlement-decor"
-          ],
-          "zoneTags": [
-            "exterior",
-            "settlement"
-          ],
-          "terrainTags": [
-            "floor",
-            "soil"
-          ],
-          "placementAnchors": [
-            "freestanding"
-          ],
-          "source": {
-            "candidateId": "AUTHORED_FARMS_CROPS_R06C06_071",
-            "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
-            "candidateSha256": "fd69dca5d0b04991d8bc8c6bfd39fdaba330180023d0e0dacf28160c350274e2",
-            "selectionSha256": "166d84709e3e946fccba9143c7c782f9d21ae60f03646f6c2c088b82be3c7869"
-          }
-        },
-        "SWEET_POTATO_CROP": {
-          "x": 7,
-          "y": 6,
-          "w": 1,
-          "h": 1,
-          "footprintRows": 0,
-          "class": "prop",
-          "semanticRoles": [
-            "settlement-decor"
-          ],
-          "zoneTags": [
-            "exterior",
-            "settlement"
-          ],
-          "terrainTags": [
-            "floor",
-            "soil"
-          ],
-          "placementAnchors": [
-            "freestanding"
-          ],
-          "source": {
-            "candidateId": "AUTHORED_FARMS_CROPS_R06C07_072",
-            "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
-            "candidateSha256": "6f41464b993580fd523bd649326c60340c671b8cda2774b2acbbc3a8c5960342",
-            "selectionSha256": "9f670c40f9b3164d86fb3cb9a788a50d178610cd730239a0351a5aa1e1403683"
-          }
-        },
-        "TOMATO_CROP": {
-          "x": 2,
-          "y": 2,
-          "w": 1,
-          "h": 2,
-          "footprintRows": 0,
-          "class": "prop",
-          "semanticRoles": [
-            "settlement-decor"
-          ],
-          "zoneTags": [
-            "exterior",
-            "settlement"
-          ],
-          "terrainTags": [
-            "floor",
-            "soil"
-          ],
-          "placementAnchors": [
-            "freestanding"
-          ],
-          "source": {
-            "candidateId": "AUTHORED_FARMS_CROPS_R02C02_019",
-            "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
-            "candidateSha256": "9ebcfbeed4c8ecfe4d1ca1f9b8adda3b0b622d991de93d23ae86705d09ce87ff",
-            "selectionSha256": "a38ae5cd9d1fe771d53f89908e4338abfe66f05b8ae03d25915b6304f2fcf0d6"
-          }
-        },
-        "TURNIP_CROP": {
-          "x": 8,
-          "y": 6,
-          "w": 1,
-          "h": 1,
-          "footprintRows": 0,
-          "class": "prop",
-          "semanticRoles": [
-            "settlement-decor"
-          ],
-          "zoneTags": [
-            "exterior",
-            "settlement"
-          ],
-          "terrainTags": [
-            "floor",
-            "soil"
-          ],
-          "placementAnchors": [
-            "freestanding"
-          ],
-          "source": {
-            "candidateId": "AUTHORED_FARMS_CROPS_R06C08_073",
+            "candidateId": "AUTHORED_FARMS_CROPS_R06C08_068",
             "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
             "candidateSha256": "9634d354f98a3cfa58b0d832aafbd3e80a6ad259f42c9bf2193196264b04d6cd",
             "selectionSha256": "c8ade9a78d9862ee27044b68ddfe294278c3cc356e0c6a8f3d48a0a384fa47fa"
           }
         },
         "WATERMELON_CROP": {
-          "x": 9,
+          "x": 4,
           "y": 6,
           "w": 1,
           "h": 1,
@@ -1907,13 +1910,49 @@
             "freestanding"
           ],
           "source": {
-            "candidateId": "AUTHORED_FARMS_CROPS_R06C09_074",
+            "candidateId": "AUTHORED_FARMS_CROPS_R06C09_069",
             "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
             "candidateSha256": "b4192b1cfd5e07175d72ced71d1a66add2be6451c89b4794990fc9f4cc081397",
             "selectionSha256": "3f74403bf463533ac518b6e4b88a011b2f496c6b6dcdf8e4be65c3180d805986"
+          },
+          "group": {
+            "name": "Melon crop",
+            "look": "Watermelon"
           }
         },
         "WHITE_ONION_CROP": {
+          "x": 2,
+          "y": 2,
+          "w": 1,
+          "h": 2,
+          "footprintRows": 0,
+          "class": "prop",
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_FARMS_CROPS_R02C03_019",
+            "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
+            "candidateSha256": "87b2260281d0358ccefe1cbc571861c79bdce27d9721d5a588988e11d89214d2",
+            "selectionSha256": "6dcfb244e9df680d167b8f02616dcc95676151bdaa2ec8e52a83fda0fa8087fe"
+          },
+          "group": {
+            "name": "Onion crop",
+            "look": "White"
+          }
+        },
+        "YELLOW_BELL_PEPPER_CROP": {
           "x": 3,
           "y": 2,
           "w": 1,
@@ -1935,13 +1974,17 @@
             "freestanding"
           ],
           "source": {
-            "candidateId": "AUTHORED_FARMS_CROPS_R02C03_020",
+            "candidateId": "AUTHORED_FARMS_CROPS_R02C04_020",
             "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
-            "candidateSha256": "87b2260281d0358ccefe1cbc571861c79bdce27d9721d5a588988e11d89214d2",
-            "selectionSha256": "6dcfb244e9df680d167b8f02616dcc95676151bdaa2ec8e52a83fda0fa8087fe"
+            "candidateSha256": "ccc5fbadc388f9f2cb185e9db5380583ad12acdbe00fba2b78ad96e3de40f29a",
+            "selectionSha256": "e2c603dc777cf35d8863900fd3a45e01c780c85fbad900ca54cbdc6ab3e9c08d"
+          },
+          "group": {
+            "name": "Bell pepper crop",
+            "look": "Yellow"
           }
         },
-        "YELLOW_BELL_PEPPER_CROP": {
+        "YELLOW_ONION_CROP": {
           "x": 4,
           "y": 2,
           "w": 1,
@@ -1963,13 +2006,49 @@
             "freestanding"
           ],
           "source": {
-            "candidateId": "AUTHORED_FARMS_CROPS_R02C04_021",
+            "candidateId": "AUTHORED_FARMS_CROPS_R02C05_021",
             "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
-            "candidateSha256": "ccc5fbadc388f9f2cb185e9db5380583ad12acdbe00fba2b78ad96e3de40f29a",
-            "selectionSha256": "e2c603dc777cf35d8863900fd3a45e01c780c85fbad900ca54cbdc6ab3e9c08d"
+            "candidateSha256": "84dff7fb298eefe2cb01bcbc59e9db96762b69602878bc30a36304b9c4974bfb",
+            "selectionSha256": "063a25f535d50a4728c3c6c65911172dc3a5cc279645cd9f2e186b95014d9663"
+          },
+          "group": {
+            "name": "Onion crop",
+            "look": "Yellow"
           }
         },
-        "YELLOW_ONION_CROP": {
+        "YELLOW_SQUASH_CROP": {
+          "x": 5,
+          "y": 6,
+          "w": 1,
+          "h": 1,
+          "footprintRows": 0,
+          "class": "prop",
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_FARMS_CROPS_R06C10_070",
+            "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
+            "candidateSha256": "2a4dd8de3e0bdb16c68c90a9161af91e9241f0f3087460977b35ee292a243cc5",
+            "selectionSha256": "336a94cd61c02a682e3bf318ba0b4e1afdf4cae4818890c9c230efc7ee5fe6f4"
+          },
+          "group": {
+            "name": "Squash crop",
+            "look": "Yellow"
+          }
+        },
+        "YOUNG_CORN": {
           "x": 5,
           "y": 2,
           "w": 1,
@@ -1991,41 +2070,17 @@
             "freestanding"
           ],
           "source": {
-            "candidateId": "AUTHORED_FARMS_CROPS_R02C05_022",
+            "candidateId": "AUTHORED_FARMS_CROPS_R02C06_022",
             "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
-            "candidateSha256": "84dff7fb298eefe2cb01bcbc59e9db96762b69602878bc30a36304b9c4974bfb",
-            "selectionSha256": "063a25f535d50a4728c3c6c65911172dc3a5cc279645cd9f2e186b95014d9663"
+            "candidateSha256": "7c7cbecda6498fa961a6b578dea80b755ce0759b1f30c2cde35ddd626ca2f9ad",
+            "selectionSha256": "adb650e8d7197516f22a48545a5cdbe76dc628af12ace3ee0653716c97435473"
+          },
+          "group": {
+            "name": "Corn crop",
+            "look": "Young"
           }
         },
-        "YELLOW_SQUASH_CROP": {
-          "x": 10,
-          "y": 6,
-          "w": 1,
-          "h": 1,
-          "footprintRows": 0,
-          "class": "prop",
-          "semanticRoles": [
-            "settlement-decor"
-          ],
-          "zoneTags": [
-            "exterior",
-            "settlement"
-          ],
-          "terrainTags": [
-            "floor",
-            "soil"
-          ],
-          "placementAnchors": [
-            "freestanding"
-          ],
-          "source": {
-            "candidateId": "AUTHORED_FARMS_CROPS_R06C10_075",
-            "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
-            "candidateSha256": "2a4dd8de3e0bdb16c68c90a9161af91e9241f0f3087460977b35ee292a243cc5",
-            "selectionSha256": "336a94cd61c02a682e3bf318ba0b4e1afdf4cae4818890c9c230efc7ee5fe6f4"
-          }
-        },
-        "YOUNG_CORN": {
+        "YOUNG_TOMATO": {
           "x": 6,
           "y": 2,
           "w": 1,
@@ -2047,13 +2102,45 @@
             "freestanding"
           ],
           "source": {
-            "candidateId": "AUTHORED_FARMS_CROPS_R02C06_023",
+            "candidateId": "AUTHORED_FARMS_CROPS_R02C07_023",
             "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
-            "candidateSha256": "7c7cbecda6498fa961a6b578dea80b755ce0759b1f30c2cde35ddd626ca2f9ad",
-            "selectionSha256": "adb650e8d7197516f22a48545a5cdbe76dc628af12ace3ee0653716c97435473"
+            "candidateSha256": "08edbe9c1718f1d768a8b65465d797bc87152bd3b79ef578ce1fb4129088bf34",
+            "selectionSha256": "6c24c46197dbc1e82674695676445986ae179e4b77c61f3f69bbf5ad7714f390"
+          },
+          "group": {
+            "name": "Tomato crop",
+            "look": "Young"
           }
         },
-        "YOUNG_TOMATO": {
+        "YOUNG_VINE": {
+          "x": 6,
+          "y": 6,
+          "w": 1,
+          "h": 1,
+          "footprintRows": 0,
+          "class": "prop",
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_FARMS_CROPS_R06C11_071",
+            "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
+            "candidateSha256": "7222f60345769a529296c29ea731c453a62de5d1f222d6b04ecff358b93c5a8e",
+            "selectionSha256": "4c345f32e3d6c7dc4d085da72ad3bba21d85e558dd1dca47a8095880b65136be"
+          }
+        },
+        "YUCA_CROP": {
           "x": 7,
           "y": 2,
           "w": 1,
@@ -2075,70 +2162,14 @@
             "freestanding"
           ],
           "source": {
-            "candidateId": "AUTHORED_FARMS_CROPS_R02C07_024",
-            "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
-            "candidateSha256": "08edbe9c1718f1d768a8b65465d797bc87152bd3b79ef578ce1fb4129088bf34",
-            "selectionSha256": "6c24c46197dbc1e82674695676445986ae179e4b77c61f3f69bbf5ad7714f390"
-          }
-        },
-        "YOUNG_VINE": {
-          "x": 11,
-          "y": 6,
-          "w": 1,
-          "h": 1,
-          "footprintRows": 0,
-          "class": "prop",
-          "semanticRoles": [
-            "settlement-decor"
-          ],
-          "zoneTags": [
-            "exterior",
-            "settlement"
-          ],
-          "terrainTags": [
-            "floor",
-            "soil"
-          ],
-          "placementAnchors": [
-            "freestanding"
-          ],
-          "source": {
-            "candidateId": "AUTHORED_FARMS_CROPS_R06C11_076",
-            "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
-            "candidateSha256": "7222f60345769a529296c29ea731c453a62de5d1f222d6b04ecff358b93c5a8e",
-            "selectionSha256": "4c345f32e3d6c7dc4d085da72ad3bba21d85e558dd1dca47a8095880b65136be"
-          }
-        },
-        "YUCA_CROP": {
-          "x": 8,
-          "y": 2,
-          "w": 1,
-          "h": 2,
-          "footprintRows": 0,
-          "class": "prop",
-          "semanticRoles": [
-            "settlement-decor"
-          ],
-          "zoneTags": [
-            "exterior",
-            "settlement"
-          ],
-          "terrainTags": [
-            "floor",
-            "soil"
-          ],
-          "placementAnchors": [
-            "freestanding"
-          ],
-          "source": {
-            "candidateId": "AUTHORED_FARMS_CROPS_R02C08_025",
+            "candidateId": "AUTHORED_FARMS_CROPS_R02C08_024",
             "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
             "candidateSha256": "383fd1773e503023b89edc549fe80a919dd715f98c1db06fe794bf54e7c5571a",
             "selectionSha256": "f060dd9696f51ea52fe8a7024158125803b08bc9a9db4960d4b964113190fa9c"
           }
         },
         "ZUCCHINI_CROP": {
-          "x": 12,
+          "x": 7,
           "y": 6,
           "w": 1,
           "h": 1,
@@ -2159,7 +2190,7 @@
             "freestanding"
           ],
           "source": {
-            "candidateId": "AUTHORED_FARMS_CROPS_R06C12_077",
+            "candidateId": "AUTHORED_FARMS_CROPS_R06C12_072",
             "sourceSha256": "3c3668f1ac4548693b44e43b5e4ec76469f5df985916ced7132022ae560f2f7c",
             "candidateSha256": "76106bb39e4faaebb700f6d46c09435b6bba4ac9e44f81bf44be64ede2d02b28",
             "selectionSha256": "6fb06d1230fbf798c5c47a1498e7df7bf0808865ba51ce0ed63e8d32afe5b604"
@@ -2171,6 +2202,10 @@
       "image": "lpc-farm/prefabs-authored-farms-farm.png",
       "packName": "props-authored-farms-farm",
       "retone": "oklab",
+      "toneRange": [
+        0.2457822934324,
+        0.9143951035824962
+      ],
       "copyright": "[LPC] Farm - bluecarrot16 et al. (CC-BY-4.0; CREDITS.txt ships)",
       "columns": 16,
       "rows": 49,
@@ -2201,6 +2236,10 @@
             "sourceSha256": "5f013d59e2183c0d39cbe2a29ea6b922b12e57c15e940a2972a021b36a2307a0",
             "candidateSha256": "b74f8a2bd7143409fc120d9896f25a60e06dc8a97f7bcb1929448a71bdee8df0",
             "selectionSha256": "5274e8e6680ee57532ad32dd46c70380a9c9944feffefe3c0ece5efa9701a370"
+          },
+          "group": {
+            "name": "Beehive",
+            "look": "Shelves"
           }
         },
         "BROWN_BARN_SLATE_ROOF": {
@@ -2229,6 +2268,10 @@
             "sourceSha256": "5f013d59e2183c0d39cbe2a29ea6b922b12e57c15e940a2972a021b36a2307a0",
             "candidateSha256": "638a7cf24577c576b8ef866f7e6fe8cabfbccca5a65770b020b047a27cc0f73a",
             "selectionSha256": "fa3a5772eef95f204f90fceeefdd50215340c93dd2436e7ff6c9a2d966b9abe9"
+          },
+          "group": {
+            "name": "Barn",
+            "look": "Brown, slate roof"
           }
         },
         "BROWN_BARN_THATCHED_ROOF": {
@@ -2257,6 +2300,10 @@
             "sourceSha256": "5f013d59e2183c0d39cbe2a29ea6b922b12e57c15e940a2972a021b36a2307a0",
             "candidateSha256": "ac8236d7d4f50685c722f081ecb47993d312521ba11dedf90491d845baf6e1f0",
             "selectionSha256": "320aed6b1939a11226dbfcd5fec2b5d35e2f5b10fbc2dfdd97f05f4bae3db65f"
+          },
+          "group": {
+            "name": "Barn",
+            "look": "Brown, thatched roof"
           }
         },
         "BROWN_WOODSHED": {
@@ -2285,6 +2332,10 @@
             "sourceSha256": "5f013d59e2183c0d39cbe2a29ea6b922b12e57c15e940a2972a021b36a2307a0",
             "candidateSha256": "b512ed95170d8b5b31af1f85d21468b02af07f50ee0e59e60b2943d7d1294796",
             "selectionSha256": "e3180b4dcf4b2869c855dce051020ebe68f8c683d40745ed110018194b760276"
+          },
+          "group": {
+            "name": "Woodshed",
+            "look": "Brown"
           }
         },
         "CHEESE_PRESS": {
@@ -2341,6 +2392,10 @@
             "sourceSha256": "5f013d59e2183c0d39cbe2a29ea6b922b12e57c15e940a2972a021b36a2307a0",
             "candidateSha256": "cbfca9c90bdd644026fa1ac7b3868ab9ec4b23cb32498267237b5ea1c0f7b235",
             "selectionSha256": "113fa2d6b3533e9219295542ca34d0baa3a18fa3729ac31de43724520f1c1356"
+          },
+          "group": {
+            "name": "Chicken coop",
+            "look": "Slate roof"
           }
         },
         "CHICKEN_COOP_THATCHED_ROOF": {
@@ -2369,6 +2424,10 @@
             "sourceSha256": "5f013d59e2183c0d39cbe2a29ea6b922b12e57c15e940a2972a021b36a2307a0",
             "candidateSha256": "7de3c44a18890be8385591ab59cba2b00b5c7dd25b9317ff24cec441b396325f",
             "selectionSha256": "3e307291b95420b8ed09961f856ee934a9e5afcc73a972ec2fc6a1c2b1816f59"
+          },
+          "group": {
+            "name": "Chicken coop",
+            "look": "Thatched roof"
           }
         },
         "EGG_MIXER": {
@@ -2425,6 +2484,10 @@
             "sourceSha256": "5f013d59e2183c0d39cbe2a29ea6b922b12e57c15e940a2972a021b36a2307a0",
             "candidateSha256": "5a2ee676d711a2ad9f9f81f18260ecaf7954ce8efce9ed0cbcd05cde88277cab",
             "selectionSha256": "dfdff4c73e62573484defa91e6b4ccc00359ea4b0a27e942a8082e53be8b0e16"
+          },
+          "group": {
+            "name": "Granary",
+            "look": "Slate roof"
           }
         },
         "GRANARY_THATCHED_ROOF": {
@@ -2453,6 +2516,10 @@
             "sourceSha256": "5f013d59e2183c0d39cbe2a29ea6b922b12e57c15e940a2972a021b36a2307a0",
             "candidateSha256": "9556d8469b2880985fa30e0803862a8b0ba96a2d7b1d0dfdf5e070cd210d3b3f",
             "selectionSha256": "d503da88f4bc75ef2cdc1b3e86547daed5182adafad491664328e4650f41d41e"
+          },
+          "group": {
+            "name": "Granary",
+            "look": "Thatched roof"
           }
         },
         "LOG_BEEHIVE": {
@@ -2481,6 +2548,10 @@
             "sourceSha256": "5f013d59e2183c0d39cbe2a29ea6b922b12e57c15e940a2972a021b36a2307a0",
             "candidateSha256": "625dd992a0459504a188cf4f3b5a16d1f3086843d62144de98b5239032e4e46b",
             "selectionSha256": "4b066ad5627620a418d43323cd14edfbe31a1d5725a1aeca29d0f1584f0bb21c"
+          },
+          "group": {
+            "name": "Beehive",
+            "look": "Log"
           }
         },
         "LONG_EMPTY_TROUGH": {
@@ -2505,10 +2576,14 @@
             "freestanding"
           ],
           "source": {
-            "candidateId": "AUTHORED_FARMS_FARM_R51C01_046",
+            "candidateId": "AUTHORED_FARMS_FARM_R51C01_045",
             "sourceSha256": "5f013d59e2183c0d39cbe2a29ea6b922b12e57c15e940a2972a021b36a2307a0",
             "candidateSha256": "6bd06dbf0c2b7092b52e781ffe002253f382d55beb614caccbd8379ad978b970",
             "selectionSha256": "55863726567d77a2235e6814be0ebb13911db0f88dec501997f9d7fdaf613d57"
+          },
+          "group": {
+            "name": "Animal trough",
+            "look": "Long, empty"
           }
         },
         "LONG_WATER_TROUGH": {
@@ -2533,10 +2608,14 @@
             "freestanding"
           ],
           "source": {
-            "candidateId": "AUTHORED_FARMS_FARM_R51C03_047",
+            "candidateId": "AUTHORED_FARMS_FARM_R51C03_046",
             "sourceSha256": "5f013d59e2183c0d39cbe2a29ea6b922b12e57c15e940a2972a021b36a2307a0",
             "candidateSha256": "56b5e6cfedd0cf229e6e699ec1245f432bbf6d9ffdee09d34602eb55ca8708b1",
             "selectionSha256": "0bbf3564fcd932cf717eb7496496cbb667273de07d2f0073a99a32a368428111"
+          },
+          "group": {
+            "name": "Animal trough",
+            "look": "Long, water"
           }
         },
         "NARROW_EMPTY_TROUGH": {
@@ -2565,6 +2644,11 @@
             "sourceSha256": "5f013d59e2183c0d39cbe2a29ea6b922b12e57c15e940a2972a021b36a2307a0",
             "candidateSha256": "0e54188ce4c835e034723ffa462f9cd6382a6df163d0e3ccf59e77188438e742",
             "selectionSha256": "aea39e59e8a0f111254f4bc217f2bb509f551812227c196cd7a707851a33fc02"
+          },
+          "group": {
+            "name": "Animal trough",
+            "look": "Long, empty",
+            "facing": "turned"
           }
         },
         "NARROW_WATER_TROUGH": {
@@ -2593,6 +2677,11 @@
             "sourceSha256": "5f013d59e2183c0d39cbe2a29ea6b922b12e57c15e940a2972a021b36a2307a0",
             "candidateSha256": "0901fb6504d2d6156e216a7ba42e960eb0441f01c03cf4f58dd967833f55da98",
             "selectionSha256": "987ba3f46459ed5ea65ff2c2b5734576076532a16ffd55e1f11be3fa44cc65a8"
+          },
+          "group": {
+            "name": "Animal trough",
+            "look": "Long, water",
+            "facing": "turned"
           }
         },
         "NESTING_BOXES_SLATE_ROOF": {
@@ -2621,6 +2710,10 @@
             "sourceSha256": "5f013d59e2183c0d39cbe2a29ea6b922b12e57c15e940a2972a021b36a2307a0",
             "candidateSha256": "10cb8a9819b4da3c7bab8646b33d81aafe1c2bc915cf459a5278b8461f2090b8",
             "selectionSha256": "77e9d765d88a1d32e1bac8f8aaaa5bcab22234480d446290a251a068f7c1540b"
+          },
+          "group": {
+            "name": "Nesting boxes",
+            "look": "Slate roof"
           }
         },
         "NESTING_BOXES_THATCHED_ROOF": {
@@ -2649,6 +2742,10 @@
             "sourceSha256": "5f013d59e2183c0d39cbe2a29ea6b922b12e57c15e940a2972a021b36a2307a0",
             "candidateSha256": "380a062c1330ce3e64e97ac614116a578703518783c9af3afad72af4d55f8475",
             "selectionSha256": "6da4d125e0ce0c37048c05459471daa7a8322a64887870b14569d3fa62ca99f8"
+          },
+          "group": {
+            "name": "Nesting boxes",
+            "look": "Thatched roof"
           }
         },
         "OPEN_STABLE_SLATE_ROOF": {
@@ -2680,7 +2777,11 @@
           },
           "solid": [
             "#..#"
-          ]
+          ],
+          "group": {
+            "name": "Stable",
+            "look": "Open, slate roof"
+          }
         },
         "OPEN_STABLE_THATCHED_ROOF": {
           "x": 12,
@@ -2711,7 +2812,11 @@
           },
           "solid": [
             "#..#"
-          ]
+          ],
+          "group": {
+            "name": "Stable",
+            "look": "Open, thatched roof"
+          }
         },
         "OUTHOUSE": {
           "x": 14,
@@ -2742,6 +2847,39 @@
           }
         },
         "RAIL_FENCE_CORNER_NE": {
+          "x": 15,
+          "y": 45,
+          "w": 1,
+          "h": 1,
+          "footprintRows": 1,
+          "class": "prop",
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_FARMS_FARM_R51C05_047",
+            "sourceSha256": "5f013d59e2183c0d39cbe2a29ea6b922b12e57c15e940a2972a021b36a2307a0",
+            "candidateSha256": "cbc9b711022bd76bf6677c6ccdea7de068d2e968c6f57e18a34f16bf65461ccd",
+            "selectionSha256": "09f77ffba63e252c3cb64dac571882be5b86f99700f4f0403a9b22265399dd01"
+          },
+          "group": {
+            "name": "Rail fence",
+            "look": "Corner",
+            "facing": "back-right"
+          }
+        },
+        "RAIL_FENCE_CORNER_NW": {
           "x": 7,
           "y": 47,
           "w": 1,
@@ -2763,13 +2901,18 @@
             "freestanding"
           ],
           "source": {
-            "candidateId": "AUTHORED_FARMS_FARM_R51C05_048",
+            "candidateId": "AUTHORED_FARMS_FARM_R51C06_048",
             "sourceSha256": "5f013d59e2183c0d39cbe2a29ea6b922b12e57c15e940a2972a021b36a2307a0",
-            "candidateSha256": "cbc9b711022bd76bf6677c6ccdea7de068d2e968c6f57e18a34f16bf65461ccd",
-            "selectionSha256": "09f77ffba63e252c3cb64dac571882be5b86f99700f4f0403a9b22265399dd01"
+            "candidateSha256": "2d782dd6f9bc3aed7b4482524db3cc18ce29d29b18aab556715772b2c4f9c041",
+            "selectionSha256": "1df509b4d36f7212e42444889aae805937d5e53626723a5efac9ed31110efcbc"
+          },
+          "group": {
+            "name": "Rail fence",
+            "look": "Corner",
+            "facing": "back-left"
           }
         },
-        "RAIL_FENCE_CORNER_NW": {
+        "RAIL_FENCE_CORNER_SE": {
           "x": 8,
           "y": 47,
           "w": 1,
@@ -2791,13 +2934,18 @@
             "freestanding"
           ],
           "source": {
-            "candidateId": "AUTHORED_FARMS_FARM_R51C06_049",
+            "candidateId": "AUTHORED_FARMS_FARM_R51C07_049",
             "sourceSha256": "5f013d59e2183c0d39cbe2a29ea6b922b12e57c15e940a2972a021b36a2307a0",
-            "candidateSha256": "2d782dd6f9bc3aed7b4482524db3cc18ce29d29b18aab556715772b2c4f9c041",
-            "selectionSha256": "1df509b4d36f7212e42444889aae805937d5e53626723a5efac9ed31110efcbc"
+            "candidateSha256": "5e58adba8d9e79036fff4117df00dfdfdc60560ebcd0ced7456e7c1e3fc71f0a",
+            "selectionSha256": "309c91eb14051157979e2541aac7886cc2e5db28435a51123a2c68879870c558"
+          },
+          "group": {
+            "name": "Rail fence",
+            "look": "Corner",
+            "facing": "front-right"
           }
         },
-        "RAIL_FENCE_CORNER_SE": {
+        "RAIL_FENCE_CORNER_SW": {
           "x": 9,
           "y": 47,
           "w": 1,
@@ -2819,13 +2967,50 @@
             "freestanding"
           ],
           "source": {
-            "candidateId": "AUTHORED_FARMS_FARM_R51C07_050",
+            "candidateId": "AUTHORED_FARMS_FARM_R51C08_050",
             "sourceSha256": "5f013d59e2183c0d39cbe2a29ea6b922b12e57c15e940a2972a021b36a2307a0",
-            "candidateSha256": "5e58adba8d9e79036fff4117df00dfdfdc60560ebcd0ced7456e7c1e3fc71f0a",
-            "selectionSha256": "309c91eb14051157979e2541aac7886cc2e5db28435a51123a2c68879870c558"
+            "candidateSha256": "3a1307cd10c582f0af754d8bddb6d31a5bdfa0972f049d34ed8f58805f64f96f",
+            "selectionSha256": "53e95d58b5d01cc7b9b10edddf72466de06ba6e490773f93770c8fbd120318d3"
+          },
+          "group": {
+            "name": "Rail fence",
+            "look": "Corner",
+            "facing": "front-left"
           }
         },
-        "RAIL_FENCE_CORNER_SW": {
+        "RAIL_FENCE_LONG": {
+          "x": 9,
+          "y": 45,
+          "w": 3,
+          "h": 1,
+          "footprintRows": 1,
+          "class": "prop",
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_FARMS_FARM_R51C09_051",
+            "sourceSha256": "5f013d59e2183c0d39cbe2a29ea6b922b12e57c15e940a2972a021b36a2307a0",
+            "candidateSha256": "edcb58d7757b18e1db7736b0c3826ccfa191d86a7abadf262b7bddcf6f4f4f0a",
+            "selectionSha256": "188654d1b1194843404f4a0b291e2e9896c1e38e066ba4538abc8551aebc099d"
+          },
+          "group": {
+            "name": "Rail fence",
+            "look": "Long"
+          }
+        },
+        "RAIL_FENCE_MIDDLE": {
           "x": 10,
           "y": 47,
           "w": 1,
@@ -2847,41 +3032,16 @@
             "freestanding"
           ],
           "source": {
-            "candidateId": "AUTHORED_FARMS_FARM_R51C08_051",
+            "candidateId": "AUTHORED_FARMS_FARM_R51C12_052",
             "sourceSha256": "5f013d59e2183c0d39cbe2a29ea6b922b12e57c15e940a2972a021b36a2307a0",
-            "candidateSha256": "3a1307cd10c582f0af754d8bddb6d31a5bdfa0972f049d34ed8f58805f64f96f",
-            "selectionSha256": "53e95d58b5d01cc7b9b10edddf72466de06ba6e490773f93770c8fbd120318d3"
+            "candidateSha256": "688f09d6d0bbcccbfbfa14d2fa620b3f2e36bfdfd39fe041d468f03898bc9073",
+            "selectionSha256": "ca5669898e8caefd8da17a83790f653c9dfc517997e27900ee2a875ec939a5c1"
+          },
+          "group": {
+            "name": "Rail fence"
           }
         },
-        "RAIL_FENCE_LONG": {
-          "x": 10,
-          "y": 45,
-          "w": 3,
-          "h": 1,
-          "footprintRows": 1,
-          "class": "prop",
-          "semanticRoles": [
-            "settlement-decor"
-          ],
-          "zoneTags": [
-            "exterior",
-            "settlement"
-          ],
-          "terrainTags": [
-            "floor",
-            "soil"
-          ],
-          "placementAnchors": [
-            "freestanding"
-          ],
-          "source": {
-            "candidateId": "AUTHORED_FARMS_FARM_R51C09_052",
-            "sourceSha256": "5f013d59e2183c0d39cbe2a29ea6b922b12e57c15e940a2972a021b36a2307a0",
-            "candidateSha256": "edcb58d7757b18e1db7736b0c3826ccfa191d86a7abadf262b7bddcf6f4f4f0a",
-            "selectionSha256": "188654d1b1194843404f4a0b291e2e9896c1e38e066ba4538abc8551aebc099d"
-          }
-        },
-        "RAIL_FENCE_MIDDLE": {
+        "RAIL_FENCE_POST": {
           "x": 11,
           "y": 47,
           "w": 1,
@@ -2903,13 +3063,17 @@
             "freestanding"
           ],
           "source": {
-            "candidateId": "AUTHORED_FARMS_FARM_R51C12_053",
+            "candidateId": "AUTHORED_FARMS_FARM_R51C13_053",
             "sourceSha256": "5f013d59e2183c0d39cbe2a29ea6b922b12e57c15e940a2972a021b36a2307a0",
-            "candidateSha256": "688f09d6d0bbcccbfbfa14d2fa620b3f2e36bfdfd39fe041d468f03898bc9073",
-            "selectionSha256": "ca5669898e8caefd8da17a83790f653c9dfc517997e27900ee2a875ec939a5c1"
+            "candidateSha256": "61061e3c464906ac744071ecd7b75b1829399833831da4809c9a9b0dee69feb7",
+            "selectionSha256": "47f279a9765f37fde05aa786f6949b1b5c231a77387605d1da64feabd427a321"
+          },
+          "group": {
+            "name": "Rail fence",
+            "look": "Post"
           }
         },
-        "RAIL_FENCE_POST": {
+        "RAIL_FENCE_SIDE": {
           "x": 12,
           "y": 47,
           "w": 1,
@@ -2931,38 +3095,14 @@
             "freestanding"
           ],
           "source": {
-            "candidateId": "AUTHORED_FARMS_FARM_R51C13_054",
-            "sourceSha256": "5f013d59e2183c0d39cbe2a29ea6b922b12e57c15e940a2972a021b36a2307a0",
-            "candidateSha256": "61061e3c464906ac744071ecd7b75b1829399833831da4809c9a9b0dee69feb7",
-            "selectionSha256": "47f279a9765f37fde05aa786f6949b1b5c231a77387605d1da64feabd427a321"
-          }
-        },
-        "RAIL_FENCE_SIDE": {
-          "x": 13,
-          "y": 47,
-          "w": 1,
-          "h": 1,
-          "footprintRows": 1,
-          "class": "prop",
-          "semanticRoles": [
-            "settlement-decor"
-          ],
-          "zoneTags": [
-            "exterior",
-            "settlement"
-          ],
-          "terrainTags": [
-            "floor",
-            "soil"
-          ],
-          "placementAnchors": [
-            "freestanding"
-          ],
-          "source": {
-            "candidateId": "AUTHORED_FARMS_FARM_R51C14_055",
+            "candidateId": "AUTHORED_FARMS_FARM_R51C14_054",
             "sourceSha256": "5f013d59e2183c0d39cbe2a29ea6b922b12e57c15e940a2972a021b36a2307a0",
             "candidateSha256": "d5dd2517943757822d47050cca6bf4c6f38fc356cbf94620f8abc9c3414dc47a",
             "selectionSha256": "c2549531465329e8f09d2d574b0df2bad9a4abe9fd34ffab496b151b0498b37a"
+          },
+          "group": {
+            "name": "Rail fence",
+            "look": "Side"
           }
         },
         "RED_BARN_SLATE_ROOF": {
@@ -2991,6 +3131,10 @@
             "sourceSha256": "5f013d59e2183c0d39cbe2a29ea6b922b12e57c15e940a2972a021b36a2307a0",
             "candidateSha256": "6518fb4489e425254660c12230af2dacf7060af6744b68098aab5c638343ff5f",
             "selectionSha256": "c14cc5b0c925daf7e2e2ed70d69c9be1d53e8d9b107299592e3a6c93c333706c"
+          },
+          "group": {
+            "name": "Barn",
+            "look": "Red, slate roof"
           }
         },
         "RED_BARN_THATCHED_ROOF": {
@@ -3019,6 +3163,10 @@
             "sourceSha256": "5f013d59e2183c0d39cbe2a29ea6b922b12e57c15e940a2972a021b36a2307a0",
             "candidateSha256": "04d9d911102ef22c95bff9be3d8002134bf925a663d44c96f8d8d7c6bb3c56b3",
             "selectionSha256": "ef451919bc75d2ffdd3bc8d64f81ca4b0cc15fddca50f0bcc67ab8250460ce09"
+          },
+          "group": {
+            "name": "Barn",
+            "look": "Red, thatched roof"
           }
         },
         "RED_SILO_SLATE_ROOF": {
@@ -3047,6 +3195,10 @@
             "sourceSha256": "5f013d59e2183c0d39cbe2a29ea6b922b12e57c15e940a2972a021b36a2307a0",
             "candidateSha256": "d93a26a3c549fedf79d7edbd7bf3d3bd0f24066b03445adfce2c006dccbfbdce",
             "selectionSha256": "739d25267f3823beb0f10a5d2f3b87f0e97b2d206084ecc3071c7d5f7abd43f0"
+          },
+          "group": {
+            "name": "Silo",
+            "look": "Red, slate roof"
           }
         },
         "RED_WOODSHED": {
@@ -3075,38 +3227,14 @@
             "sourceSha256": "5f013d59e2183c0d39cbe2a29ea6b922b12e57c15e940a2972a021b36a2307a0",
             "candidateSha256": "fbf8a34b18c06d3943ad6fc89d58297cd9414e65f825c7f689a764dd1a84730c",
             "selectionSha256": "521fda222cf457f0df0401a91f798d691435af4bd64de3bbc8a8f4c1ecac4dec"
-          }
-        },
-        "SKEP_BEEHIVE": {
-          "x": 8,
-          "y": 45,
-          "w": 1,
-          "h": 2,
-          "footprintRows": 1,
-          "class": "prop",
-          "semanticRoles": [
-            "settlement-decor"
-          ],
-          "zoneTags": [
-            "exterior",
-            "settlement"
-          ],
-          "terrainTags": [
-            "floor",
-            "soil"
-          ],
-          "placementAnchors": [
-            "freestanding"
-          ],
-          "source": {
-            "candidateId": "AUTHORED_FARMS_FARM_R48C15_044",
-            "sourceSha256": "5f013d59e2183c0d39cbe2a29ea6b922b12e57c15e940a2972a021b36a2307a0",
-            "candidateSha256": "da53bbf53d8bc19357e856893b924b988155a342c77407c8319b4b0ff09201d3",
-            "selectionSha256": "6cbab2bc2f2044515b1f8376dab2ef269a2c237172e76a56fc6aa10e2bdb3e37"
+          },
+          "group": {
+            "name": "Woodshed",
+            "look": "Red"
           }
         },
         "SMALL_SKEP_BEEHIVE": {
-          "x": 14,
+          "x": 13,
           "y": 47,
           "w": 1,
           "h": 1,
@@ -3127,10 +3255,14 @@
             "freestanding"
           ],
           "source": {
-            "candidateId": "AUTHORED_FARMS_FARM_R51C15_056",
+            "candidateId": "AUTHORED_FARMS_FARM_R51C15_055",
             "sourceSha256": "5f013d59e2183c0d39cbe2a29ea6b922b12e57c15e940a2972a021b36a2307a0",
             "candidateSha256": "db2f9ea07d0edce8e8cdc74c1b25898ce13f1391241dd594cfecbf2e2a72e882",
             "selectionSha256": "ede55328a97ed94a7041cc6640d5f80a250be3a070febd6cd68a48d3152b8a76"
+          },
+          "group": {
+            "name": "Beehive",
+            "look": "Straw, small"
           }
         },
         "STONE_SILO_SLATE_ROOF": {
@@ -3159,6 +3291,10 @@
             "sourceSha256": "5f013d59e2183c0d39cbe2a29ea6b922b12e57c15e940a2972a021b36a2307a0",
             "candidateSha256": "2311754d9399687c15f376f992aa353eb07d98ce15ae92c3d40e7304e68d385e",
             "selectionSha256": "04d391d8ae6161b62df91246352cc28e7bf86cb5abe56ab8d42af2abf4d28819"
+          },
+          "group": {
+            "name": "Silo",
+            "look": "Stone, slate roof"
           }
         },
         "STONE_SILO_THATCHED_ROOF": {
@@ -3187,6 +3323,10 @@
             "sourceSha256": "5f013d59e2183c0d39cbe2a29ea6b922b12e57c15e940a2972a021b36a2307a0",
             "candidateSha256": "d77db07bff92d46fb45261fd32212b2d004e93be936e2e5e88b2a91fbeccee21",
             "selectionSha256": "153734bc8140425b108f4f17c87f88fdb6fbd9a893cb18842f32b781afccf270"
+          },
+          "group": {
+            "name": "Silo",
+            "look": "Stone, thatched roof"
           }
         },
         "STRAW_SHEAF": {
@@ -3218,7 +3358,7 @@
           }
         },
         "STUMP_STAND": {
-          "x": 15,
+          "x": 14,
           "y": 47,
           "w": 1,
           "h": 1,
@@ -3239,7 +3379,7 @@
             "freestanding"
           ],
           "source": {
-            "candidateId": "AUTHORED_FARMS_FARM_R53C00_057",
+            "candidateId": "AUTHORED_FARMS_FARM_R53C00_056",
             "sourceSha256": "5f013d59e2183c0d39cbe2a29ea6b922b12e57c15e940a2972a021b36a2307a0",
             "candidateSha256": "b59185b67403dc426d8e64a9f0501492a92193ade43ebbd8ed54eed94c55b04c",
             "selectionSha256": "65225015fdfb8dc97a523ae0cfa5c021e7027a90c1b06a9af6b907749fe26bdf"
@@ -3274,7 +3414,7 @@
           }
         },
         "TALL_SKEP_BEEHIVE": {
-          "x": 9,
+          "x": 8,
           "y": 45,
           "w": 1,
           "h": 2,
@@ -3295,10 +3435,14 @@
             "freestanding"
           ],
           "source": {
-            "candidateId": "AUTHORED_FARMS_FARM_R51C00_045",
+            "candidateId": "AUTHORED_FARMS_FARM_R51C00_044",
             "sourceSha256": "5f013d59e2183c0d39cbe2a29ea6b922b12e57c15e940a2972a021b36a2307a0",
             "candidateSha256": "8deee3e5d3cfcf622a9115922e0c4d54e18feec48628ab9be1723e25490aa63d",
             "selectionSha256": "0ca143737b3a83d65401b59561d277dbedb0cf6482955b43212a691551be7829"
+          },
+          "group": {
+            "name": "Beehive",
+            "look": "Straw, tall"
           }
         },
         "TWO_STALL_STABLE_SLATE_ROOF": {
@@ -3327,6 +3471,10 @@
             "sourceSha256": "5f013d59e2183c0d39cbe2a29ea6b922b12e57c15e940a2972a021b36a2307a0",
             "candidateSha256": "0c7303a4f31652e72985209a0b335c74d1e3ae794ed5b33fdafd794815db2573",
             "selectionSha256": "269e0127474ca4dda5dd87c2bee45b32994afa95213c507a902ab14c4dd7b885"
+          },
+          "group": {
+            "name": "Stable",
+            "look": "Two stalls, slate roof"
           }
         },
         "TWO_STALL_STABLE_THATCHED_ROOF": {
@@ -3355,6 +3503,10 @@
             "sourceSha256": "5f013d59e2183c0d39cbe2a29ea6b922b12e57c15e940a2972a021b36a2307a0",
             "candidateSha256": "9042c720adf5f1a864eb106909b945f646a9f7f639896b9467c1ed63434db4ab",
             "selectionSha256": "3223edd28c8f1b6e54a1ccdc9c3605e876142bd5d9254efb28ce56563b56041d"
+          },
+          "group": {
+            "name": "Stable",
+            "look": "Two stalls, thatched roof"
           }
         },
         "WATER_WHEEL_A": {
@@ -3383,6 +3535,9 @@
             "sourceSha256": "5f013d59e2183c0d39cbe2a29ea6b922b12e57c15e940a2972a021b36a2307a0",
             "candidateSha256": "ddc3c31aee3de470b49e3756081da32028bcf4350e248048fb20197891a3be0e",
             "selectionSha256": "4d2bae01e2dbf84f16fc3d13b971ad930a9f1acaff22155035db008357e2b408"
+          },
+          "group": {
+            "name": "Water wheel"
           }
         },
         "WATER_WHEEL_B": {
@@ -3411,6 +3566,10 @@
             "sourceSha256": "5f013d59e2183c0d39cbe2a29ea6b922b12e57c15e940a2972a021b36a2307a0",
             "candidateSha256": "4686617d88b497ff0422c3da382ccb840319302757d06b6f684c8c2d2cca969b",
             "selectionSha256": "6787500c0075356ea1a39e60ec5a1c070086c0a4315c658beca784dd9fdd60cd"
+          },
+          "group": {
+            "name": "Water wheel",
+            "like": "WATER_WHEEL_A"
           }
         },
         "WATER_WHEEL_C": {
@@ -3439,6 +3598,10 @@
             "sourceSha256": "5f013d59e2183c0d39cbe2a29ea6b922b12e57c15e940a2972a021b36a2307a0",
             "candidateSha256": "108e79494b5097e6f20d2018936897f0767d5bb3131c6b0b576bf9af7491482f",
             "selectionSha256": "c77d9ce381bdcea78f3367727ec352a0b30a8de739e3bc80830ceff106510aa1"
+          },
+          "group": {
+            "name": "Water wheel",
+            "like": "WATER_WHEEL_A"
           }
         },
         "WATER_WHEEL_D": {
@@ -3467,9 +3630,46 @@
             "sourceSha256": "5f013d59e2183c0d39cbe2a29ea6b922b12e57c15e940a2972a021b36a2307a0",
             "candidateSha256": "af0c1d2a626a585a9a7168db6184ce21eb56919c2893cc805b4f19b252289cb0",
             "selectionSha256": "3248b6c8cccccb83a78c5f566f089b91d835f6dcdbe7c8ee9d47e509a8f4e664"
+          },
+          "group": {
+            "name": "Water wheel",
+            "like": "WATER_WHEEL_A"
           }
         },
         "WATTLE_FENCE_CORNER_NE": {
+          "x": 15,
+          "y": 47,
+          "w": 1,
+          "h": 1,
+          "footprintRows": 1,
+          "class": "prop",
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_FARMS_FARM_R53C01_057",
+            "sourceSha256": "5f013d59e2183c0d39cbe2a29ea6b922b12e57c15e940a2972a021b36a2307a0",
+            "candidateSha256": "7699aa613e3e41548a253b5974a1f1054e28867c28e6e934ecfbd44a19cc424e",
+            "selectionSha256": "560e52026f1ae79bbf23636272f97058385d66a647543c7fdfca1352e45766aa"
+          },
+          "group": {
+            "name": "Wattle fence",
+            "look": "Corner",
+            "facing": "back-right"
+          }
+        },
+        "WATTLE_FENCE_CORNER_NW": {
           "x": 0,
           "y": 48,
           "w": 1,
@@ -3491,13 +3691,18 @@
             "freestanding"
           ],
           "source": {
-            "candidateId": "AUTHORED_FARMS_FARM_R53C01_058",
+            "candidateId": "AUTHORED_FARMS_FARM_R53C02_058",
             "sourceSha256": "5f013d59e2183c0d39cbe2a29ea6b922b12e57c15e940a2972a021b36a2307a0",
-            "candidateSha256": "7699aa613e3e41548a253b5974a1f1054e28867c28e6e934ecfbd44a19cc424e",
-            "selectionSha256": "560e52026f1ae79bbf23636272f97058385d66a647543c7fdfca1352e45766aa"
+            "candidateSha256": "528730f9b16fabe43d57223204513b5fe19178627c843715e6ae359f248a1462",
+            "selectionSha256": "840515eda9d00f80e0624322370da012f5220f65347c921955323baa98a71a09"
+          },
+          "group": {
+            "name": "Wattle fence",
+            "look": "Corner",
+            "facing": "back-left"
           }
         },
-        "WATTLE_FENCE_CORNER_NW": {
+        "WATTLE_FENCE_CORNER_SE": {
           "x": 1,
           "y": 48,
           "w": 1,
@@ -3519,13 +3724,18 @@
             "freestanding"
           ],
           "source": {
-            "candidateId": "AUTHORED_FARMS_FARM_R53C02_059",
+            "candidateId": "AUTHORED_FARMS_FARM_R53C03_059",
             "sourceSha256": "5f013d59e2183c0d39cbe2a29ea6b922b12e57c15e940a2972a021b36a2307a0",
-            "candidateSha256": "528730f9b16fabe43d57223204513b5fe19178627c843715e6ae359f248a1462",
-            "selectionSha256": "840515eda9d00f80e0624322370da012f5220f65347c921955323baa98a71a09"
+            "candidateSha256": "eb3fcdb612b1f8e0383a515df440f33e3f15fafa342e1a7e41253f9874ffb252",
+            "selectionSha256": "e24ae4b7e42a95711aaee418eb39b01bb3f912df6c448f4454a885012971ef2f"
+          },
+          "group": {
+            "name": "Wattle fence",
+            "look": "Corner",
+            "facing": "front-right"
           }
         },
-        "WATTLE_FENCE_CORNER_SE": {
+        "WATTLE_FENCE_CORNER_SW": {
           "x": 2,
           "y": 48,
           "w": 1,
@@ -3547,42 +3757,19 @@
             "freestanding"
           ],
           "source": {
-            "candidateId": "AUTHORED_FARMS_FARM_R53C03_060",
-            "sourceSha256": "5f013d59e2183c0d39cbe2a29ea6b922b12e57c15e940a2972a021b36a2307a0",
-            "candidateSha256": "eb3fcdb612b1f8e0383a515df440f33e3f15fafa342e1a7e41253f9874ffb252",
-            "selectionSha256": "e24ae4b7e42a95711aaee418eb39b01bb3f912df6c448f4454a885012971ef2f"
-          }
-        },
-        "WATTLE_FENCE_CORNER_SW": {
-          "x": 3,
-          "y": 48,
-          "w": 1,
-          "h": 1,
-          "footprintRows": 1,
-          "class": "prop",
-          "semanticRoles": [
-            "settlement-decor"
-          ],
-          "zoneTags": [
-            "exterior",
-            "settlement"
-          ],
-          "terrainTags": [
-            "floor",
-            "soil"
-          ],
-          "placementAnchors": [
-            "freestanding"
-          ],
-          "source": {
-            "candidateId": "AUTHORED_FARMS_FARM_R53C04_061",
+            "candidateId": "AUTHORED_FARMS_FARM_R53C04_060",
             "sourceSha256": "5f013d59e2183c0d39cbe2a29ea6b922b12e57c15e940a2972a021b36a2307a0",
             "candidateSha256": "5a7af274768fe8911387d0fef1be5133b85a3c23d767ab3a5480a5d365295daa",
             "selectionSha256": "0bdc4be4ac72981928c3fe633c92597cce96e1347cc2d97e6f418c82ed5faa3c"
+          },
+          "group": {
+            "name": "Wattle fence",
+            "look": "Corner",
+            "facing": "front-left"
           }
         },
         "WATTLE_FENCE_GATE": {
-          "x": 13,
+          "x": 12,
           "y": 45,
           "w": 3,
           "h": 1,
@@ -3603,14 +3790,18 @@
             "freestanding"
           ],
           "source": {
-            "candidateId": "AUTHORED_FARMS_FARM_R53C05_062",
+            "candidateId": "AUTHORED_FARMS_FARM_R53C05_061",
             "sourceSha256": "5f013d59e2183c0d39cbe2a29ea6b922b12e57c15e940a2972a021b36a2307a0",
             "candidateSha256": "8b4993b097c0f3cf40531010bf7041726933fa9195b0b93896912c26be3c4765",
             "selectionSha256": "68583b91b74b22f01f9adaf03b82e228c645377e6c7f2d26a7e0fd065420f7a8"
           },
           "solid": [
             "#.#"
-          ]
+          ],
+          "group": {
+            "name": "Wattle fence",
+            "look": "Gate"
+          }
         },
         "WATTLE_FENCE_LONG": {
           "x": 0,
@@ -3634,13 +3825,48 @@
             "freestanding"
           ],
           "source": {
-            "candidateId": "AUTHORED_FARMS_FARM_R53C08_063",
+            "candidateId": "AUTHORED_FARMS_FARM_R53C08_062",
             "sourceSha256": "5f013d59e2183c0d39cbe2a29ea6b922b12e57c15e940a2972a021b36a2307a0",
             "candidateSha256": "838c3d5fc8ada658c5d4602cb5e8de3be7bf7d6b3e2e34e083df6d6652ed06ec",
             "selectionSha256": "2763a042c996de7fbb9cef247b3137222f7a61d0e7e88e48b4b6bb19d07bfea3"
+          },
+          "group": {
+            "name": "Wattle fence",
+            "look": "Long"
           }
         },
         "WATTLE_FENCE_MIDDLE": {
+          "x": 3,
+          "y": 48,
+          "w": 1,
+          "h": 1,
+          "footprintRows": 1,
+          "class": "prop",
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_FARMS_FARM_R53C11_063",
+            "sourceSha256": "5f013d59e2183c0d39cbe2a29ea6b922b12e57c15e940a2972a021b36a2307a0",
+            "candidateSha256": "a37b349aa9766aa5aba693ff75432d619cc5aee7359388820ce135af7961e3f0",
+            "selectionSha256": "d4608a7fb69c1ff1a1d2531b817e03e31b4b9274a5474a5d3e18629b1dfdf73d"
+          },
+          "group": {
+            "name": "Wattle fence"
+          }
+        },
+        "WATTLE_FENCE_SIDE": {
           "x": 4,
           "y": 48,
           "w": 1,
@@ -3662,38 +3888,14 @@
             "freestanding"
           ],
           "source": {
-            "candidateId": "AUTHORED_FARMS_FARM_R53C11_064",
-            "sourceSha256": "5f013d59e2183c0d39cbe2a29ea6b922b12e57c15e940a2972a021b36a2307a0",
-            "candidateSha256": "a37b349aa9766aa5aba693ff75432d619cc5aee7359388820ce135af7961e3f0",
-            "selectionSha256": "d4608a7fb69c1ff1a1d2531b817e03e31b4b9274a5474a5d3e18629b1dfdf73d"
-          }
-        },
-        "WATTLE_FENCE_SIDE": {
-          "x": 5,
-          "y": 48,
-          "w": 1,
-          "h": 1,
-          "footprintRows": 1,
-          "class": "prop",
-          "semanticRoles": [
-            "settlement-decor"
-          ],
-          "zoneTags": [
-            "exterior",
-            "settlement"
-          ],
-          "terrainTags": [
-            "floor",
-            "soil"
-          ],
-          "placementAnchors": [
-            "freestanding"
-          ],
-          "source": {
-            "candidateId": "AUTHORED_FARMS_FARM_R53C12_065",
+            "candidateId": "AUTHORED_FARMS_FARM_R53C12_064",
             "sourceSha256": "5f013d59e2183c0d39cbe2a29ea6b922b12e57c15e940a2972a021b36a2307a0",
             "candidateSha256": "84e3f79162d858a280c3f43314be778e1c914b7e8bd6c008222ea6fd3dc3b71b",
             "selectionSha256": "b1e793ac6017599beafa151e36be375a1159130e9e0b02546941a633ab092c97"
+          },
+          "group": {
+            "name": "Wattle fence",
+            "look": "Side"
           }
         },
         "WINDMILL_A": {
@@ -3726,6 +3928,9 @@
           "footprint": {
             "x": 1,
             "w": 2
+          },
+          "group": {
+            "name": "Windmill"
           }
         },
         "WINDMILL_B": {
@@ -3758,6 +3963,10 @@
           "footprint": {
             "x": 1,
             "w": 2
+          },
+          "group": {
+            "name": "Windmill",
+            "like": "WINDMILL_A"
           }
         },
         "WINDMILL_C": {
@@ -3790,6 +3999,10 @@
           "footprint": {
             "x": 1,
             "w": 2
+          },
+          "group": {
+            "name": "Windmill",
+            "like": "WINDMILL_A"
           }
         },
         "WINDMILL_D": {
@@ -3822,6 +4035,10 @@
           "footprint": {
             "x": 1,
             "w": 2
+          },
+          "group": {
+            "name": "Windmill",
+            "like": "WINDMILL_A"
           }
         },
         "WINDMILL_E": {
@@ -3854,6 +4071,10 @@
           "footprint": {
             "x": 1,
             "w": 2
+          },
+          "group": {
+            "name": "Windmill",
+            "like": "WINDMILL_A"
           }
         },
         "WINDMILL_F": {
@@ -3886,6 +4107,10 @@
           "footprint": {
             "x": 1,
             "w": 2
+          },
+          "group": {
+            "name": "Windmill",
+            "like": "WINDMILL_A"
           }
         },
         "WINDMILL_G": {
@@ -3918,6 +4143,10 @@
           "footprint": {
             "x": 1,
             "w": 2
+          },
+          "group": {
+            "name": "Windmill",
+            "like": "WINDMILL_A"
           }
         },
         "WINDMILL_H": {
@@ -3950,6 +4179,10 @@
           "footprint": {
             "x": 1,
             "w": 2
+          },
+          "group": {
+            "name": "Windmill",
+            "like": "WINDMILL_A"
           }
         },
         "WOOD_SHELTER_SLATE_ROOF": {
@@ -3978,6 +4211,10 @@
             "sourceSha256": "5f013d59e2183c0d39cbe2a29ea6b922b12e57c15e940a2972a021b36a2307a0",
             "candidateSha256": "fc476911a76bff1e22f8a46f0d5c1195ad8eb795779875feae716b251e26dce9",
             "selectionSha256": "20f51255534e631e0ea6e1292d90f8a38d373019196c3ba9795721c530fa474c"
+          },
+          "group": {
+            "name": "Wood shelter",
+            "look": "Slate roof"
           }
         },
         "WOOD_SHELTER_THATCHED_ROOF": {
@@ -4006,6 +4243,10 @@
             "sourceSha256": "5f013d59e2183c0d39cbe2a29ea6b922b12e57c15e940a2972a021b36a2307a0",
             "candidateSha256": "a66cbd5215c7ae93da55a1227ecda7fef86247e5712f24b9ec8c9c9991e6bfe8",
             "selectionSha256": "7a12e1e49b1e3d6c1f4016eb3ae7be0e0f04609aa8807618e9208362c9b27c06"
+          },
+          "group": {
+            "name": "Wood shelter",
+            "look": "Thatched roof"
           }
         },
         "WOOD_SILO_THATCHED_ROOF": {
@@ -4034,6 +4275,10 @@
             "sourceSha256": "5f013d59e2183c0d39cbe2a29ea6b922b12e57c15e940a2972a021b36a2307a0",
             "candidateSha256": "2fc39da0bcf38b29ce516b051149b75d208f43c84d19f5415b32543b81b20a04",
             "selectionSha256": "771a35a56072f36c20a0fa9a30280759665d69b0b09e9584fb13db9f0c86226a"
+          },
+          "group": {
+            "name": "Silo",
+            "look": "Wood, thatched roof"
           }
         }
       }
@@ -4042,234 +4287,14 @@
       "image": "lpc-farm-animals/prefabs-authored-farms-farm-animals.png",
       "packName": "props-authored-farms-farm-animals",
       "retone": "oklab",
+      "toneRange": [
+        0.24884247240003393,
+        0.9381409519654069
+      ],
       "copyright": "[LPC] Style farm animals - Daniel Eddeland (daneeklu) et al. (CC-BY-3.0; CREDITS.txt ships)",
       "columns": 16,
-      "rows": 10,
+      "rows": 9,
       "prefabs": {
-        "CHICKEN_BACK": {
-          "x": 14,
-          "y": 7,
-          "w": 1,
-          "h": 1,
-          "footprintRows": 1,
-          "class": "prop",
-          "semanticRoles": [
-            "settlement-decor"
-          ],
-          "zoneTags": [
-            "exterior",
-            "settlement"
-          ],
-          "terrainTags": [
-            "floor",
-            "soil"
-          ],
-          "placementAnchors": [
-            "freestanding"
-          ],
-          "source": {
-            "candidateId": "AUTHORED_FARMS_FARM_ANIMALS_R07C04_027",
-            "sourceSha256": "8677568a3977c85b6fbef9a91912ddee6d4f38ed728e2341f29a4f3beb383876",
-            "candidateSha256": "9d4705b161c8005cd95bc9d3955db40c4b88f7b6c011daafc29aeadaa80c408d",
-            "selectionSha256": "647cf1fc80ab23bc675d6aa1c07241a09b1c31325313b6fedcfedb22f24192ed"
-          }
-        },
-        "CHICKEN_FRONT": {
-          "x": 15,
-          "y": 7,
-          "w": 1,
-          "h": 1,
-          "footprintRows": 1,
-          "class": "prop",
-          "semanticRoles": [
-            "settlement-decor"
-          ],
-          "zoneTags": [
-            "exterior",
-            "settlement"
-          ],
-          "terrainTags": [
-            "floor",
-            "soil"
-          ],
-          "placementAnchors": [
-            "freestanding"
-          ],
-          "source": {
-            "candidateId": "AUTHORED_FARMS_FARM_ANIMALS_R07C05_028",
-            "sourceSha256": "8677568a3977c85b6fbef9a91912ddee6d4f38ed728e2341f29a4f3beb383876",
-            "candidateSha256": "070739548f5dc676cd7373e9465c42e950154024750059ed0ff5b587acb2cb4f",
-            "selectionSha256": "762d5ccc4c0cec225eac7e3153023557d1014ca6ef2e0e6869e9f74718026022"
-          }
-        },
-        "CHICKEN_LEFT": {
-          "x": 0,
-          "y": 9,
-          "w": 1,
-          "h": 1,
-          "footprintRows": 1,
-          "class": "prop",
-          "semanticRoles": [
-            "settlement-decor"
-          ],
-          "zoneTags": [
-            "exterior",
-            "settlement"
-          ],
-          "terrainTags": [
-            "floor",
-            "soil"
-          ],
-          "placementAnchors": [
-            "freestanding"
-          ],
-          "source": {
-            "candidateId": "AUTHORED_FARMS_FARM_ANIMALS_R07C06_029",
-            "sourceSha256": "8677568a3977c85b6fbef9a91912ddee6d4f38ed728e2341f29a4f3beb383876",
-            "candidateSha256": "5cca8bb0dff5516baa628e4f849f2e1052a928724035ec9bd314c2bbff96ae5b",
-            "selectionSha256": "68573fb07a4d8f89a18068a2bb982b0e8aad76cf4860f5afa970191b25c61c77"
-          }
-        },
-        "CHICKEN_PECKING_LEFT_A": {
-          "x": 1,
-          "y": 9,
-          "w": 1,
-          "h": 1,
-          "footprintRows": 1,
-          "class": "prop",
-          "semanticRoles": [
-            "settlement-decor"
-          ],
-          "zoneTags": [
-            "exterior",
-            "settlement"
-          ],
-          "terrainTags": [
-            "floor",
-            "soil"
-          ],
-          "placementAnchors": [
-            "freestanding"
-          ],
-          "source": {
-            "candidateId": "AUTHORED_FARMS_FARM_ANIMALS_R07C07_030",
-            "sourceSha256": "8677568a3977c85b6fbef9a91912ddee6d4f38ed728e2341f29a4f3beb383876",
-            "candidateSha256": "833626972a59aeaf15fb45aabc487facaab7c4cb6a796f2443168b39339df3b7",
-            "selectionSha256": "ad511d3c70387cc508a8fa9774b82ed4b432b4860559a267848c28c949d1ccdb"
-          }
-        },
-        "CHICKEN_PECKING_LEFT_B": {
-          "x": 2,
-          "y": 9,
-          "w": 1,
-          "h": 1,
-          "footprintRows": 1,
-          "class": "prop",
-          "semanticRoles": [
-            "settlement-decor"
-          ],
-          "zoneTags": [
-            "exterior",
-            "settlement"
-          ],
-          "terrainTags": [
-            "floor",
-            "soil"
-          ],
-          "placementAnchors": [
-            "freestanding"
-          ],
-          "source": {
-            "candidateId": "AUTHORED_FARMS_FARM_ANIMALS_R07C08_031",
-            "sourceSha256": "8677568a3977c85b6fbef9a91912ddee6d4f38ed728e2341f29a4f3beb383876",
-            "candidateSha256": "7f679454a7cf13fb825213be5e9282f7ba2309dd50ec7c41e5a014b7ddb37c10",
-            "selectionSha256": "da007f7008f7c9a587368c634807ea619b55d8c9ea7166bb0c40430b05ff647b"
-          }
-        },
-        "CHICKEN_PECKING_RIGHT_A": {
-          "x": 3,
-          "y": 9,
-          "w": 1,
-          "h": 1,
-          "footprintRows": 1,
-          "class": "prop",
-          "semanticRoles": [
-            "settlement-decor"
-          ],
-          "zoneTags": [
-            "exterior",
-            "settlement"
-          ],
-          "terrainTags": [
-            "floor",
-            "soil"
-          ],
-          "placementAnchors": [
-            "freestanding"
-          ],
-          "source": {
-            "candidateId": "AUTHORED_FARMS_FARM_ANIMALS_R07C09_032",
-            "sourceSha256": "8677568a3977c85b6fbef9a91912ddee6d4f38ed728e2341f29a4f3beb383876",
-            "candidateSha256": "d41f4b6c175a49f710a2177dea65f763608570e43f6ee329cd5331a9a0f24d31",
-            "selectionSha256": "f856dff392eaf35bc21a5f6c9e8a36cf31136ab24ad48319d47b68fac7aea7f1"
-          }
-        },
-        "CHICKEN_PECKING_RIGHT_B": {
-          "x": 4,
-          "y": 9,
-          "w": 1,
-          "h": 1,
-          "footprintRows": 1,
-          "class": "prop",
-          "semanticRoles": [
-            "settlement-decor"
-          ],
-          "zoneTags": [
-            "exterior",
-            "settlement"
-          ],
-          "terrainTags": [
-            "floor",
-            "soil"
-          ],
-          "placementAnchors": [
-            "freestanding"
-          ],
-          "source": {
-            "candidateId": "AUTHORED_FARMS_FARM_ANIMALS_R07C10_033",
-            "sourceSha256": "8677568a3977c85b6fbef9a91912ddee6d4f38ed728e2341f29a4f3beb383876",
-            "candidateSha256": "e11206ab6bcc8a52955644ef916a30d6306aa204e6207af68d0cafad299da5bd",
-            "selectionSha256": "c8b5ad6cdd6fb5adb120b8e6d18a636b15d6b3b101051d1929d4c71110168713"
-          }
-        },
-        "CHICKEN_RIGHT": {
-          "x": 5,
-          "y": 9,
-          "w": 1,
-          "h": 1,
-          "footprintRows": 1,
-          "class": "prop",
-          "semanticRoles": [
-            "settlement-decor"
-          ],
-          "zoneTags": [
-            "exterior",
-            "settlement"
-          ],
-          "terrainTags": [
-            "floor",
-            "soil"
-          ],
-          "placementAnchors": [
-            "freestanding"
-          ],
-          "source": {
-            "candidateId": "AUTHORED_FARMS_FARM_ANIMALS_R07C11_034",
-            "sourceSha256": "8677568a3977c85b6fbef9a91912ddee6d4f38ed728e2341f29a4f3beb383876",
-            "candidateSha256": "64d6dd1d47524e6d8b4393201fd49ecb8838718bba602a40f06b7e2758777e59",
-            "selectionSha256": "a0bd9fbb66fd130257bba76b70cd695d9ebc038ee62e5f3fb2abed2263e2445c"
-          }
-        },
         "COW_BACK": {
           "x": 0,
           "y": 0,
@@ -4296,6 +4321,10 @@
             "sourceSha256": "8677568a3977c85b6fbef9a91912ddee6d4f38ed728e2341f29a4f3beb383876",
             "candidateSha256": "591d24d390ea46bd9663df5b8cedb9d9f718d7124e705dba40ddd7b4d5bd558a",
             "selectionSha256": "2088bc1fcd9f2bdf05b24cd48e5e34f624d5170270596fbeb004e5b5cecffce0"
+          },
+          "group": {
+            "name": "Cow",
+            "facing": "back"
           }
         },
         "COW_FRONT": {
@@ -4324,6 +4353,10 @@
             "sourceSha256": "8677568a3977c85b6fbef9a91912ddee6d4f38ed728e2341f29a4f3beb383876",
             "candidateSha256": "a04799090654529e98587af6a9e25b217455f5b72aa397b86cfabc0818b93d04",
             "selectionSha256": "3e693cd3bc65bd0af71d5db56cdd6ffca6794adda6133587ba0c2c0ba03e2bc8"
+          },
+          "group": {
+            "name": "Cow",
+            "facing": "front"
           }
         },
         "COW_GRAZING_LEFT_A": {
@@ -4352,6 +4385,11 @@
             "sourceSha256": "8677568a3977c85b6fbef9a91912ddee6d4f38ed728e2341f29a4f3beb383876",
             "candidateSha256": "95ebf4214abfd3e3d4c0ff01a3ca9d05ae0c95a014ac6cd66dd72f56c6e6fad2",
             "selectionSha256": "89abd67aff42df414a829ba97a55c32a4f37c06c8c65138c2f5c60815673b307"
+          },
+          "group": {
+            "name": "Cow",
+            "look": "Grazing",
+            "facing": "left"
           }
         },
         "COW_GRAZING_LEFT_B": {
@@ -4380,6 +4418,12 @@
             "sourceSha256": "8677568a3977c85b6fbef9a91912ddee6d4f38ed728e2341f29a4f3beb383876",
             "candidateSha256": "7475bb32f4c841a0ce03d981a93f8f69a81d1a488c85bb40e965f597c7514a90",
             "selectionSha256": "1807049e110a7870ed186a06c2dc1d4ec0b177253f2cb9bad47f8954b0a01188"
+          },
+          "group": {
+            "name": "Cow",
+            "look": "Grazing",
+            "facing": "left",
+            "like": "COW_GRAZING_LEFT_A"
           }
         },
         "COW_GRAZING_RIGHT_A": {
@@ -4408,6 +4452,11 @@
             "sourceSha256": "8677568a3977c85b6fbef9a91912ddee6d4f38ed728e2341f29a4f3beb383876",
             "candidateSha256": "33e24b4c95073976211317d703ae118a2079b05f8baed1c94470fea95825fe69",
             "selectionSha256": "18101b94ae4fdd9ea01c400b79196410402932c51ff4152608e7fb1afcdab7b3"
+          },
+          "group": {
+            "name": "Cow",
+            "look": "Grazing",
+            "facing": "right"
           }
         },
         "COW_GRAZING_RIGHT_B": {
@@ -4436,6 +4485,12 @@
             "sourceSha256": "8677568a3977c85b6fbef9a91912ddee6d4f38ed728e2341f29a4f3beb383876",
             "candidateSha256": "73edb58a366a7f71af2d8a9d45534a2017f80cff12923637801ffac32e4b1d23",
             "selectionSha256": "1a4719a6f17e1506fbe12ffbbcfca45ca3613c755838edcbe2c106c35d5607ae"
+          },
+          "group": {
+            "name": "Cow",
+            "look": "Grazing",
+            "facing": "right",
+            "like": "COW_GRAZING_RIGHT_A"
           }
         },
         "COW_LEFT": {
@@ -4464,6 +4519,10 @@
             "sourceSha256": "8677568a3977c85b6fbef9a91912ddee6d4f38ed728e2341f29a4f3beb383876",
             "candidateSha256": "ab96de653de00ae0ff07a52f947edaf68d8f6bb29a1799f0f81ea9cd28304573",
             "selectionSha256": "07f95476f2005064139344444b90647eea72fc6bb31bf36d8e94827b1832a605"
+          },
+          "group": {
+            "name": "Cow",
+            "facing": "left"
           }
         },
         "COW_RIGHT": {
@@ -4492,6 +4551,10 @@
             "sourceSha256": "8677568a3977c85b6fbef9a91912ddee6d4f38ed728e2341f29a4f3beb383876",
             "candidateSha256": "4e2e077ee68aa1eb5e2c183ca4f698a0c5a42fa6f7d48d11b190caaec603d40f",
             "selectionSha256": "3299b26c1ad411088321ed1244ba0aefa2c2b91a6d6a91c16e3d6093db485e56"
+          },
+          "group": {
+            "name": "Cow",
+            "facing": "right"
           }
         },
         "LLAMA_BACK": {
@@ -4520,6 +4583,10 @@
             "sourceSha256": "8677568a3977c85b6fbef9a91912ddee6d4f38ed728e2341f29a4f3beb383876",
             "candidateSha256": "a7f05a351d3af1dc9d4850eff7d9e5df396d0a88dd02da511174ae6282c6dc70",
             "selectionSha256": "de8b015f9610ca142d043beeb8aa78ea6417e04e384bce9ca1fd4cad8f8f8e5c"
+          },
+          "group": {
+            "name": "Llama",
+            "facing": "back"
           }
         },
         "LLAMA_FRONT": {
@@ -4548,6 +4615,10 @@
             "sourceSha256": "8677568a3977c85b6fbef9a91912ddee6d4f38ed728e2341f29a4f3beb383876",
             "candidateSha256": "69a13c2e546f304a84e89ec627986a9fe3a4fe996309ca3c37b1cc226b9b9086",
             "selectionSha256": "efa8c24dafd552f20b774c17eb578d84c0373730bdb7c4eb5e61df6f151457b6"
+          },
+          "group": {
+            "name": "Llama",
+            "facing": "front"
           }
         },
         "LLAMA_GRAZING_LEFT_A": {
@@ -4576,6 +4647,11 @@
             "sourceSha256": "8677568a3977c85b6fbef9a91912ddee6d4f38ed728e2341f29a4f3beb383876",
             "candidateSha256": "d663e7fa9d2a1310f689d1046d37e8f6f05fce00c10b21fd295d46802fd4897d",
             "selectionSha256": "d30e5b9b51fdbbf521492dc5fe5632990d2cd038f0749a71412f8c8b99799912"
+          },
+          "group": {
+            "name": "Llama",
+            "look": "Grazing",
+            "facing": "left"
           }
         },
         "LLAMA_GRAZING_LEFT_B": {
@@ -4604,6 +4680,12 @@
             "sourceSha256": "8677568a3977c85b6fbef9a91912ddee6d4f38ed728e2341f29a4f3beb383876",
             "candidateSha256": "691234e5fbc408a4e8b5bd4b84257718cfb21ad83f53127b5ddae92a850a7224",
             "selectionSha256": "6757c9fbfdb20c22af5c471b26c6881cb3e6915bd446e38f72cb89e9cf1c5074"
+          },
+          "group": {
+            "name": "Llama",
+            "look": "Grazing",
+            "facing": "left",
+            "like": "LLAMA_GRAZING_LEFT_A"
           }
         },
         "LLAMA_GRAZING_RIGHT_A": {
@@ -4632,6 +4714,11 @@
             "sourceSha256": "8677568a3977c85b6fbef9a91912ddee6d4f38ed728e2341f29a4f3beb383876",
             "candidateSha256": "9aa67439baa872c613a823f28e6a34348b73f60d010326a7f47aaa1394f4a163",
             "selectionSha256": "e1ff870135daac1e6e37ba0e254120e4dea8086647af702fc90a3ec980b785ad"
+          },
+          "group": {
+            "name": "Llama",
+            "look": "Grazing",
+            "facing": "right"
           }
         },
         "LLAMA_GRAZING_RIGHT_B": {
@@ -4660,6 +4747,12 @@
             "sourceSha256": "8677568a3977c85b6fbef9a91912ddee6d4f38ed728e2341f29a4f3beb383876",
             "candidateSha256": "875b18d42cd76950367c7a69d71b175f89abc5552c7d08966288be40711773aa",
             "selectionSha256": "e8867d5fea46dc4d93b0c337306035fda8ccc4935533b914f4ee21fda28f7262"
+          },
+          "group": {
+            "name": "Llama",
+            "look": "Grazing",
+            "facing": "right",
+            "like": "LLAMA_GRAZING_RIGHT_A"
           }
         },
         "LLAMA_LEFT": {
@@ -4688,6 +4781,10 @@
             "sourceSha256": "8677568a3977c85b6fbef9a91912ddee6d4f38ed728e2341f29a4f3beb383876",
             "candidateSha256": "291133140e87b7c799264317d4b912b7ba0edec3f7cf1dfa3941b53d56291008",
             "selectionSha256": "a29cba4c2a455ac92c706b31e916a48edb4b7e1bcb9b7fdd94a66cc914686629"
+          },
+          "group": {
+            "name": "Llama",
+            "facing": "left"
           }
         },
         "LLAMA_RIGHT": {
@@ -4716,6 +4813,10 @@
             "sourceSha256": "8677568a3977c85b6fbef9a91912ddee6d4f38ed728e2341f29a4f3beb383876",
             "candidateSha256": "6967ad286d1a40413ad8c5bb929f2e9ee69c39eebc7adb72b440d649a3287071",
             "selectionSha256": "e8788a5396f9a2442cbd4b85a0c123625a25105744a55eaa7b03125b1fd02ae9"
+          },
+          "group": {
+            "name": "Llama",
+            "facing": "right"
           }
         },
         "PIG_BACK": {
@@ -4744,6 +4845,10 @@
             "sourceSha256": "8677568a3977c85b6fbef9a91912ddee6d4f38ed728e2341f29a4f3beb383876",
             "candidateSha256": "58b8ce889ad0e70c80a9ba28f195820071464611ca75c6f45d8b21dd9398499a",
             "selectionSha256": "08d08bcc4ab5fcffe5c861603b98ec66dec1c396f2d318fb11fc75a5616838fb"
+          },
+          "group": {
+            "name": "Pig",
+            "facing": "back"
           }
         },
         "PIG_FRONT": {
@@ -4772,6 +4877,10 @@
             "sourceSha256": "8677568a3977c85b6fbef9a91912ddee6d4f38ed728e2341f29a4f3beb383876",
             "candidateSha256": "ab666024d751143cd4f19b78bb447241fa02c32a6091b8b6bf9ce465c192b5b3",
             "selectionSha256": "015e9b07d135d57fa0638112812fe63f47b16fa2c59e94f0aab5f3ceddb3a04b"
+          },
+          "group": {
+            "name": "Pig",
+            "facing": "front"
           }
         },
         "PIG_GRAZING_LEFT_A": {
@@ -4796,10 +4905,15 @@
             "freestanding"
           ],
           "source": {
-            "candidateId": "AUTHORED_FARMS_FARM_ANIMALS_R07C12_035",
+            "candidateId": "AUTHORED_FARMS_FARM_ANIMALS_R07C12_027",
             "sourceSha256": "8677568a3977c85b6fbef9a91912ddee6d4f38ed728e2341f29a4f3beb383876",
             "candidateSha256": "b723285ebc5c265f4bb28f4e3c9e56fc2d3d480693aa6c2559ac5ff2533ab3ae",
             "selectionSha256": "bbf88eb1724d3f547c40735344d55c669c93524566c6dcb80457f2df1993c3fb"
+          },
+          "group": {
+            "name": "Pig",
+            "look": "Grazing",
+            "facing": "left"
           }
         },
         "PIG_GRAZING_LEFT_B": {
@@ -4824,10 +4938,16 @@
             "freestanding"
           ],
           "source": {
-            "candidateId": "AUTHORED_FARMS_FARM_ANIMALS_R07C14_036",
+            "candidateId": "AUTHORED_FARMS_FARM_ANIMALS_R07C14_028",
             "sourceSha256": "8677568a3977c85b6fbef9a91912ddee6d4f38ed728e2341f29a4f3beb383876",
             "candidateSha256": "f796736cda740a1c3a4760db686a9048649539740e82f83745daad8296455864",
             "selectionSha256": "6d28fa74dc312863b527721139d6b8f923a5edd32e6a1d5f68e8aa7265d10296"
+          },
+          "group": {
+            "name": "Pig",
+            "look": "Grazing",
+            "facing": "left",
+            "like": "PIG_GRAZING_LEFT_A"
           }
         },
         "PIG_GRAZING_RIGHT_A": {
@@ -4852,10 +4972,15 @@
             "freestanding"
           ],
           "source": {
-            "candidateId": "AUTHORED_FARMS_FARM_ANIMALS_R09C00_037",
+            "candidateId": "AUTHORED_FARMS_FARM_ANIMALS_R09C00_029",
             "sourceSha256": "8677568a3977c85b6fbef9a91912ddee6d4f38ed728e2341f29a4f3beb383876",
             "candidateSha256": "1cd951430c33df2c30f40fad2f1689493f52052eea24f8e91bcb17c404afa11d",
             "selectionSha256": "8809f41a130eb89564ccf3b0c88da672cd27824975c74cae585a41f6c25a3304"
+          },
+          "group": {
+            "name": "Pig",
+            "look": "Grazing",
+            "facing": "right"
           }
         },
         "PIG_GRAZING_RIGHT_B": {
@@ -4880,10 +5005,16 @@
             "freestanding"
           ],
           "source": {
-            "candidateId": "AUTHORED_FARMS_FARM_ANIMALS_R09C02_038",
+            "candidateId": "AUTHORED_FARMS_FARM_ANIMALS_R09C02_030",
             "sourceSha256": "8677568a3977c85b6fbef9a91912ddee6d4f38ed728e2341f29a4f3beb383876",
             "candidateSha256": "27c50f5f61c74dbca9bd5fae13e129f7b87887367065bc961377aa2599e10920",
             "selectionSha256": "f163371c05ee42cd9ab7b697af44d971d5f2be6c65a761a4c5a8b7ec4ed90a27"
+          },
+          "group": {
+            "name": "Pig",
+            "look": "Grazing",
+            "facing": "right",
+            "like": "PIG_GRAZING_RIGHT_A"
           }
         },
         "PIG_LEFT": {
@@ -4908,10 +5039,14 @@
             "freestanding"
           ],
           "source": {
-            "candidateId": "AUTHORED_FARMS_FARM_ANIMALS_R09C04_039",
+            "candidateId": "AUTHORED_FARMS_FARM_ANIMALS_R09C04_031",
             "sourceSha256": "8677568a3977c85b6fbef9a91912ddee6d4f38ed728e2341f29a4f3beb383876",
             "candidateSha256": "67e40a45bc85a6f433a8edc59c15de969f391482fa22708ced010fffee6ed1ee",
             "selectionSha256": "204041fc286425f80b84f6e30cd4143a55afbc4c611f08b08c7bc2759cb2e648"
+          },
+          "group": {
+            "name": "Pig",
+            "facing": "left"
           }
         },
         "PIG_RIGHT": {
@@ -4936,10 +5071,14 @@
             "freestanding"
           ],
           "source": {
-            "candidateId": "AUTHORED_FARMS_FARM_ANIMALS_R09C06_040",
+            "candidateId": "AUTHORED_FARMS_FARM_ANIMALS_R09C06_032",
             "sourceSha256": "8677568a3977c85b6fbef9a91912ddee6d4f38ed728e2341f29a4f3beb383876",
             "candidateSha256": "7869172a25a51225d7d5821a021e02992e4f4c1d46c73152e9ce027328ca3634",
             "selectionSha256": "46039b4a8cb86d814a1700adeac7c8223c231f36e20a66585763ebb331d0ff24"
+          },
+          "group": {
+            "name": "Pig",
+            "facing": "right"
           }
         },
         "SHEEP_BACK": {
@@ -4968,6 +5107,10 @@
             "sourceSha256": "8677568a3977c85b6fbef9a91912ddee6d4f38ed728e2341f29a4f3beb383876",
             "candidateSha256": "3f8ae718a6d8b6b10a288b3bc246b18642a300526e640ba77b6d28488b9118df",
             "selectionSha256": "a85ca56e4998cb5c7ee30ab733f241c807fadc477732f89237113dd9589da640"
+          },
+          "group": {
+            "name": "Sheep",
+            "facing": "back"
           }
         },
         "SHEEP_FRONT": {
@@ -4996,6 +5139,10 @@
             "sourceSha256": "8677568a3977c85b6fbef9a91912ddee6d4f38ed728e2341f29a4f3beb383876",
             "candidateSha256": "d5e65ab76cbe47047eb4299414feff58e667e19beb13780e70ab9d2032f57aa5",
             "selectionSha256": "01fc09f2e857c59f31ba4b706d471e79fab20c60d10d30d37fd9b5e9f0ec14f0"
+          },
+          "group": {
+            "name": "Sheep",
+            "facing": "front"
           }
         },
         "SHEEP_GRAZING_LEFT_A": {
@@ -5024,6 +5171,11 @@
             "sourceSha256": "8677568a3977c85b6fbef9a91912ddee6d4f38ed728e2341f29a4f3beb383876",
             "candidateSha256": "46af129a454a6f3bf3e48324e4f891cfdd44294dd0303a27e9567e4cc9ccb782",
             "selectionSha256": "7bcd381ae89a5c220a9ef81427c7dab8bb76929bb58a6ddb0a07c8a505b43757"
+          },
+          "group": {
+            "name": "Sheep",
+            "look": "Grazing",
+            "facing": "left"
           }
         },
         "SHEEP_GRAZING_LEFT_B": {
@@ -5052,6 +5204,12 @@
             "sourceSha256": "8677568a3977c85b6fbef9a91912ddee6d4f38ed728e2341f29a4f3beb383876",
             "candidateSha256": "9d4ccedf0c8b48d48af52cef07d4267141fffccad67b8d568985a328d0eac013",
             "selectionSha256": "57d8ae47089d86b2955136dcba162f0a9c0edc74ca59617f990c036d03c83056"
+          },
+          "group": {
+            "name": "Sheep",
+            "look": "Grazing",
+            "facing": "left",
+            "like": "SHEEP_GRAZING_LEFT_A"
           }
         },
         "SHEEP_GRAZING_RIGHT_A": {
@@ -5080,6 +5238,11 @@
             "sourceSha256": "8677568a3977c85b6fbef9a91912ddee6d4f38ed728e2341f29a4f3beb383876",
             "candidateSha256": "d5a02b4458cae2edd8b801cde8ce36c1cfc8cfabfa2c09cefee606f22a4d5fee",
             "selectionSha256": "e5fa3baef0552e30a25e2cc1b5098b5326d721f2772bad4a05df9ab2a126eb97"
+          },
+          "group": {
+            "name": "Sheep",
+            "look": "Grazing",
+            "facing": "right"
           }
         },
         "SHEEP_GRAZING_RIGHT_B": {
@@ -5108,6 +5271,12 @@
             "sourceSha256": "8677568a3977c85b6fbef9a91912ddee6d4f38ed728e2341f29a4f3beb383876",
             "candidateSha256": "4c7d9f7a47d94a64ee9cb0089dc1e5210ad23f90110fd66787b29ca16599c536",
             "selectionSha256": "baa41c779811b61d5539fb9f9db9d92df36de41d204e06e9f0bd6ff36fe05c9a"
+          },
+          "group": {
+            "name": "Sheep",
+            "look": "Grazing",
+            "facing": "right",
+            "like": "SHEEP_GRAZING_RIGHT_A"
           }
         },
         "SHEEP_LEFT": {
@@ -5136,6 +5305,10 @@
             "sourceSha256": "8677568a3977c85b6fbef9a91912ddee6d4f38ed728e2341f29a4f3beb383876",
             "candidateSha256": "e6d1cdd178d36f048a1681b928965a468271ea21f4c7c5badf56fc2773084db8",
             "selectionSha256": "30fe76e9005ea094497a526d642911db03044a65a7220ab36da3a6cb4dcb51d9"
+          },
+          "group": {
+            "name": "Sheep",
+            "facing": "left"
           }
         },
         "SHEEP_RIGHT": {
@@ -5164,6 +5337,10 @@
             "sourceSha256": "8677568a3977c85b6fbef9a91912ddee6d4f38ed728e2341f29a4f3beb383876",
             "candidateSha256": "f18f620cc9f63edb2514200d00c03e9f3f2339fafee6578d907f554b4fc05008",
             "selectionSha256": "3d28622b98abb4fef4203be854a53290246ffb8e05038be8d01ac60872109f3b"
+          },
+          "group": {
+            "name": "Sheep",
+            "facing": "right"
           }
         }
       }
@@ -5202,6 +5379,10 @@
             "sourceSha256": "062384c4280f5e7d4ae32ca536c9f0ed790dfdae9ba6b46d47411d0f8efc01c5",
             "candidateSha256": "4e7634211a1c4895af3540f90a0b366000eebc1245a9cf18d725997f0b292a45",
             "selectionSha256": "2bbaac4a76aee901463268160fb1d93b082a7fb48985902443448f75c157fbca"
+          },
+          "group": {
+            "name": "Open sacks",
+            "look": "Grain, several"
           }
         },
         "GRAIN_SACK_OPEN": {
@@ -5230,6 +5411,10 @@
             "sourceSha256": "062384c4280f5e7d4ae32ca536c9f0ed790dfdae9ba6b46d47411d0f8efc01c5",
             "candidateSha256": "50553e195729968dbb740b84a9354b3891d658a2568ef438387258346c664cba",
             "selectionSha256": "e9941be145ded483aa536ca5a25f575b69655738d60265b679003de83ef52b74"
+          },
+          "group": {
+            "name": "Open sacks",
+            "look": "Grain"
           }
         },
         "GREEN_WHEAT_FIELD_3_BY_3": {
@@ -5258,6 +5443,10 @@
             "sourceSha256": "062384c4280f5e7d4ae32ca536c9f0ed790dfdae9ba6b46d47411d0f8efc01c5",
             "candidateSha256": "0b7e0c1bb2d417e827f7ed3cb534faad5e5ff06856b6978d95875ff47720cd29",
             "selectionSha256": "5410bc19f1d814074c6d8618911f5358c321de38f793bbd436894be3f3c1c63b"
+          },
+          "group": {
+            "name": "Wheat field",
+            "look": "Green, 3 by 3"
           }
         },
         "GREEN_WHEAT_FIELD_6_BY_4": {
@@ -5286,6 +5475,10 @@
             "sourceSha256": "062384c4280f5e7d4ae32ca536c9f0ed790dfdae9ba6b46d47411d0f8efc01c5",
             "candidateSha256": "0fdb6524a3a6f170ff0703570fedcbcb5a5a23fc395b3caa90a8280c8dd2664f",
             "selectionSha256": "ce1411dd4376b603160e055021b4983344472c09f710b6a848aa60312e205c0f"
+          },
+          "group": {
+            "name": "Wheat field",
+            "look": "Green, 6 by 4"
           }
         },
         "PEA_SACKS_OPEN": {
@@ -5314,6 +5507,10 @@
             "sourceSha256": "062384c4280f5e7d4ae32ca536c9f0ed790dfdae9ba6b46d47411d0f8efc01c5",
             "candidateSha256": "9604752ba4717a19338c6e3835e7ae783c43469ef77ce404480b35f8ecc678ec",
             "selectionSha256": "4441bfb75f1abdbe3d6813a9472407c965a1e4cf4723210c52de2c8078c91b2b"
+          },
+          "group": {
+            "name": "Open sacks",
+            "look": "Peas, several"
           }
         },
         "PEA_SACK_OPEN": {
@@ -5342,6 +5539,10 @@
             "sourceSha256": "062384c4280f5e7d4ae32ca536c9f0ed790dfdae9ba6b46d47411d0f8efc01c5",
             "candidateSha256": "e787a003cbb7b28506e566bf5ed7fe8262708b35f15b86cd57bbc38ec0520186",
             "selectionSha256": "37ca9615ba17c6466f0d9c596b5653675585895ec23f5b1cd2e14801084a74ad"
+          },
+          "group": {
+            "name": "Open sacks",
+            "look": "Peas"
           }
         },
         "PLOWED_SOIL_3_BY_3": {
@@ -5370,6 +5571,10 @@
             "sourceSha256": "062384c4280f5e7d4ae32ca536c9f0ed790dfdae9ba6b46d47411d0f8efc01c5",
             "candidateSha256": "3e7d8518df81c2b873863314f68c3b91f8f97a4a64f57e8b32066143ad94b664",
             "selectionSha256": "f0ac65637fe87c540819856a98ee81c6a64eceda6964e6f230a0a9e455c1114b"
+          },
+          "group": {
+            "name": "Plowed soil",
+            "look": "3 by 3"
           }
         },
         "PLOWED_SOIL_6_BY_4": {
@@ -5398,6 +5603,10 @@
             "sourceSha256": "062384c4280f5e7d4ae32ca536c9f0ed790dfdae9ba6b46d47411d0f8efc01c5",
             "candidateSha256": "ecb8c84c4d4dfa3acd9669ad51f5927634ef1f430b85e3b61aa563c47d4a5d3b",
             "selectionSha256": "48defbb49214ff64df8f6555bc368285b6810455b764678d595070934e555908"
+          },
+          "group": {
+            "name": "Plowed soil",
+            "look": "6 by 4"
           }
         },
         "WHEAT_FIELD_3_BY_3": {
@@ -5426,6 +5635,10 @@
             "sourceSha256": "062384c4280f5e7d4ae32ca536c9f0ed790dfdae9ba6b46d47411d0f8efc01c5",
             "candidateSha256": "ab90b6524c306946b912a8a3293123a023f1479fd10bdc229d6d29008e525b4c",
             "selectionSha256": "145a32a6401c14bb7d706c8b573d2dbde326a247b8a87ae6276712fe710fbe93"
+          },
+          "group": {
+            "name": "Wheat field",
+            "look": "Ripe, 3 by 3"
           }
         },
         "WHEAT_FIELD_6_BY_4": {
@@ -5454,6 +5667,10 @@
             "sourceSha256": "062384c4280f5e7d4ae32ca536c9f0ed790dfdae9ba6b46d47411d0f8efc01c5",
             "candidateSha256": "5657f4125d0d74fa1bae9b416963ebe65411ad33da6f2560f723de92ca7f78a9",
             "selectionSha256": "5e0cf99772694e25db0318f106001ea8a8a975ed6d1aa67574de0cad9e8c4e90"
+          },
+          "group": {
+            "name": "Wheat field",
+            "look": "Ripe, 6 by 4"
           }
         }
       }
@@ -5492,6 +5709,10 @@
             "sourceSha256": "84430c95f6c66af88bd98ac7b65c62fdfd8472f5e6b274f38fb02ce3f43bb95f",
             "candidateSha256": "c3290360a19fda65ef344e99ffdb703cb56334855663c15427fd51e64222570e",
             "selectionSha256": "d7aae1e953e01a528593550c2661850af19b8521b55950e50a631d71d5b597d0"
+          },
+          "group": {
+            "name": "Goat",
+            "facing": "back"
           }
         },
         "GOAT_FRONT": {
@@ -5520,6 +5741,10 @@
             "sourceSha256": "84430c95f6c66af88bd98ac7b65c62fdfd8472f5e6b274f38fb02ce3f43bb95f",
             "candidateSha256": "0f2a097839d94e9532f8613814782336a2b5c6a00ddf5ed1cf0af7283894f094",
             "selectionSha256": "4fe1726696578e91e8049c7dff526a491ac59a2402b5f7a09b81b016b0659487"
+          },
+          "group": {
+            "name": "Goat",
+            "facing": "front"
           }
         },
         "GOAT_GRAZING_LEFT_A": {
@@ -5548,6 +5773,11 @@
             "sourceSha256": "84430c95f6c66af88bd98ac7b65c62fdfd8472f5e6b274f38fb02ce3f43bb95f",
             "candidateSha256": "a96d508667609f748831402b0baf0ecc475d6d18cc49aacfa59b30be80345085",
             "selectionSha256": "e677175a330d389830c174cb74196d7e5c2d57d6b219020399c7894a23a39bb6"
+          },
+          "group": {
+            "name": "Goat",
+            "look": "Grazing",
+            "facing": "left"
           }
         },
         "GOAT_GRAZING_LEFT_B": {
@@ -5576,6 +5806,12 @@
             "sourceSha256": "84430c95f6c66af88bd98ac7b65c62fdfd8472f5e6b274f38fb02ce3f43bb95f",
             "candidateSha256": "a80b3e118e77febfb66166b118c87208456ebe1200f2496041e2c372e922d179",
             "selectionSha256": "1c3a012466ea04797021fb74fb8cc11c8482b0508785591730e028aba109356b"
+          },
+          "group": {
+            "name": "Goat",
+            "look": "Grazing",
+            "facing": "left",
+            "like": "GOAT_GRAZING_LEFT_A"
           }
         },
         "GOAT_GRAZING_RIGHT_A": {
@@ -5604,6 +5840,11 @@
             "sourceSha256": "84430c95f6c66af88bd98ac7b65c62fdfd8472f5e6b274f38fb02ce3f43bb95f",
             "candidateSha256": "abbf00d28aecf04a660f616608f7585f313c61cf4ef103c876372a6b0189594f",
             "selectionSha256": "2f8660f445f4845bee5588445e59a09e5c94f9c92507594ae6fb817e7ce69b5f"
+          },
+          "group": {
+            "name": "Goat",
+            "look": "Grazing",
+            "facing": "right"
           }
         },
         "GOAT_GRAZING_RIGHT_B": {
@@ -5632,6 +5873,12 @@
             "sourceSha256": "84430c95f6c66af88bd98ac7b65c62fdfd8472f5e6b274f38fb02ce3f43bb95f",
             "candidateSha256": "9fd5d86286ccccba418c5b38ed48acba18f41bc94f6d4a17f385c0d82ece7562",
             "selectionSha256": "49cc12ce9b37f708aa448f989fa8981be5e00794ad24f48121b4e0a55888e916"
+          },
+          "group": {
+            "name": "Goat",
+            "look": "Grazing",
+            "facing": "right",
+            "like": "GOAT_GRAZING_RIGHT_A"
           }
         },
         "GOAT_LEFT": {
@@ -5660,6 +5907,10 @@
             "sourceSha256": "84430c95f6c66af88bd98ac7b65c62fdfd8472f5e6b274f38fb02ce3f43bb95f",
             "candidateSha256": "ddb46cb1b71ce965dc9b17c3532af2b028668f40895f251ba5e3fa536358b7b6",
             "selectionSha256": "fcb75ae3f55b7b679ed94dcde2c63f81a875e8eb901458dcfce1255273a75a5a"
+          },
+          "group": {
+            "name": "Goat",
+            "facing": "left"
           }
         },
         "GOAT_RIGHT": {
@@ -5688,6 +5939,10 @@
             "sourceSha256": "84430c95f6c66af88bd98ac7b65c62fdfd8472f5e6b274f38fb02ce3f43bb95f",
             "candidateSha256": "eefc823b8bbd4e022ffdfc5135bf3e957146cdd0116759871e753e36819ec474",
             "selectionSha256": "5025e248da8532ab773d3eb88a60536bb92f7e7448252e5864972f950f63ebad"
+          },
+          "group": {
+            "name": "Goat",
+            "facing": "right"
           }
         }
       }
@@ -5696,6 +5951,10 @@
       "image": "lpc-orchard/prefabs-authored-farms-orchard.png",
       "packName": "props-authored-farms-orchard",
       "retone": "oklab",
+      "toneRange": [
+        0.20475238096503698,
+        0.7994940578304498
+      ],
       "copyright": "[LPC] Fruit Trees - bluecarrot16 et al. (CC-BY-SA-3.0; CREDITS.txt ships)",
       "columns": 16,
       "rows": 16,
@@ -5730,6 +5989,10 @@
           "footprint": {
             "x": 1,
             "w": 1
+          },
+          "group": {
+            "name": "Fruit tree",
+            "look": "Apricot"
           }
         },
         "AVOCADO_TREE": {
@@ -5762,6 +6025,10 @@
           "footprint": {
             "x": 1,
             "w": 1
+          },
+          "group": {
+            "name": "Fruit tree",
+            "look": "Avocado"
           }
         },
         "BRIGHT_RED_APPLE_TREE": {
@@ -5794,6 +6061,10 @@
           "footprint": {
             "x": 1,
             "w": 1
+          },
+          "group": {
+            "name": "Apple tree",
+            "look": "Bright red"
           }
         },
         "BROWN_PEAR_TREE": {
@@ -5826,6 +6097,10 @@
           "footprint": {
             "x": 1,
             "w": 1
+          },
+          "group": {
+            "name": "Pear tree",
+            "look": "Brown"
           }
         },
         "CHERRY_TREE": {
@@ -5858,6 +6133,10 @@
           "footprint": {
             "x": 1,
             "w": 1
+          },
+          "group": {
+            "name": "Fruit tree",
+            "look": "Cherry"
           }
         },
         "GOLDEN_APPLE_TREE": {
@@ -5890,9 +6169,13 @@
           "footprint": {
             "x": 1,
             "w": 1
+          },
+          "group": {
+            "name": "Apple tree",
+            "look": "Golden"
           }
         },
-        "GREEN_APPLE_TREE": {
+        "GREEN_PEAR_TREE": {
           "x": 3,
           "y": 4,
           "w": 3,
@@ -5914,39 +6197,7 @@
             "freestanding"
           ],
           "source": {
-            "candidateId": "AUTHORED_FARMS_ORCHARD_R04C03_007",
-            "sourceSha256": "e3ce962d7d9022d7a46ea5760bb7782e71d5ee056276029ef9008f1de2940628",
-            "candidateSha256": "c8340e39c75936ae309b3a2624d8c4685f6b1aa8703853a9597333d0e2559c37",
-            "selectionSha256": "2fa8671332d992e78d13cc89814ceb0ca4d47c3dc92d0203e697d13b47d52014"
-          },
-          "footprint": {
-            "x": 1,
-            "w": 1
-          }
-        },
-        "GREEN_PEAR_TREE": {
-          "x": 6,
-          "y": 4,
-          "w": 3,
-          "h": 4,
-          "footprintRows": 1,
-          "class": "prop",
-          "semanticRoles": [
-            "settlement-decor"
-          ],
-          "zoneTags": [
-            "exterior",
-            "settlement"
-          ],
-          "terrainTags": [
-            "floor",
-            "soil"
-          ],
-          "placementAnchors": [
-            "freestanding"
-          ],
-          "source": {
-            "candidateId": "AUTHORED_FARMS_ORCHARD_R04C06_008",
+            "candidateId": "AUTHORED_FARMS_ORCHARD_R04C06_007",
             "sourceSha256": "e3ce962d7d9022d7a46ea5760bb7782e71d5ee056276029ef9008f1de2940628",
             "candidateSha256": "775f2220f03b89f9b8902f8cc40616f4c6cc33afd1364649f6e3c00072ea3046",
             "selectionSha256": "35208500b1543db643c21af7a4e49fbcb3e25ee8fa03ee6b55c8e06d906bd14b"
@@ -5954,10 +6205,14 @@
           "footprint": {
             "x": 1,
             "w": 1
+          },
+          "group": {
+            "name": "Pear tree",
+            "look": "Green"
           }
         },
         "LEMON_TREE": {
-          "x": 9,
+          "x": 6,
           "y": 4,
           "w": 3,
           "h": 4,
@@ -5978,7 +6233,7 @@
             "freestanding"
           ],
           "source": {
-            "candidateId": "AUTHORED_FARMS_ORCHARD_R04C09_009",
+            "candidateId": "AUTHORED_FARMS_ORCHARD_R04C09_008",
             "sourceSha256": "e3ce962d7d9022d7a46ea5760bb7782e71d5ee056276029ef9008f1de2940628",
             "candidateSha256": "83530195d72f6a6581d7fc5313a570dee06aa4513be0ecd00efb61c782c2dbe1",
             "selectionSha256": "04ed2d7f9e4ca247f58bf4198a7dccbb0111b08ae003ea1cbbdcfe91ecfc008f"
@@ -5986,9 +6241,49 @@
           "footprint": {
             "x": 1,
             "w": 1
+          },
+          "group": {
+            "name": "Fruit tree",
+            "look": "Lemon"
           }
         },
         "LIME_TREE": {
+          "x": 9,
+          "y": 4,
+          "w": 3,
+          "h": 4,
+          "footprintRows": 1,
+          "class": "prop",
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_FARMS_ORCHARD_R04C12_009",
+            "sourceSha256": "e3ce962d7d9022d7a46ea5760bb7782e71d5ee056276029ef9008f1de2940628",
+            "candidateSha256": "e2ee9ec0978abaa1004670602c671fde36cc4fddedabd1143a741919a5d7ae84",
+            "selectionSha256": "262491f195f7b551f617da31fd38800452e860490d8aa16a4f407d39c8c55a14"
+          },
+          "footprint": {
+            "x": 1,
+            "w": 1
+          },
+          "group": {
+            "name": "Fruit tree",
+            "look": "Lime"
+          }
+        },
+        "MANGO_TREE": {
           "x": 12,
           "y": 4,
           "w": 3,
@@ -6010,39 +6305,7 @@
             "freestanding"
           ],
           "source": {
-            "candidateId": "AUTHORED_FARMS_ORCHARD_R04C12_010",
-            "sourceSha256": "e3ce962d7d9022d7a46ea5760bb7782e71d5ee056276029ef9008f1de2940628",
-            "candidateSha256": "e2ee9ec0978abaa1004670602c671fde36cc4fddedabd1143a741919a5d7ae84",
-            "selectionSha256": "262491f195f7b551f617da31fd38800452e860490d8aa16a4f407d39c8c55a14"
-          },
-          "footprint": {
-            "x": 1,
-            "w": 1
-          }
-        },
-        "MANGO_TREE": {
-          "x": 0,
-          "y": 8,
-          "w": 3,
-          "h": 4,
-          "footprintRows": 1,
-          "class": "prop",
-          "semanticRoles": [
-            "settlement-decor"
-          ],
-          "zoneTags": [
-            "exterior",
-            "settlement"
-          ],
-          "terrainTags": [
-            "floor",
-            "soil"
-          ],
-          "placementAnchors": [
-            "freestanding"
-          ],
-          "source": {
-            "candidateId": "AUTHORED_FARMS_ORCHARD_R08C00_011",
+            "candidateId": "AUTHORED_FARMS_ORCHARD_R08C00_010",
             "sourceSha256": "e3ce962d7d9022d7a46ea5760bb7782e71d5ee056276029ef9008f1de2940628",
             "candidateSha256": "08ec407892bd4ebe89cbc58195537aa48b8ab6fc9e86ee0dd2797a113f79dbf8",
             "selectionSha256": "f83f283d524e9e346ceb6c1294bc712a85bfca2d42dc247dc88659cfb4b2d821"
@@ -6050,9 +6313,49 @@
           "footprint": {
             "x": 1,
             "w": 1
+          },
+          "group": {
+            "name": "Fruit tree",
+            "look": "Mango"
           }
         },
         "ORANGE_TREE": {
+          "x": 0,
+          "y": 8,
+          "w": 3,
+          "h": 4,
+          "footprintRows": 1,
+          "class": "prop",
+          "semanticRoles": [
+            "settlement-decor"
+          ],
+          "zoneTags": [
+            "exterior",
+            "settlement"
+          ],
+          "terrainTags": [
+            "floor",
+            "soil"
+          ],
+          "placementAnchors": [
+            "freestanding"
+          ],
+          "source": {
+            "candidateId": "AUTHORED_FARMS_ORCHARD_R08C03_011",
+            "sourceSha256": "e3ce962d7d9022d7a46ea5760bb7782e71d5ee056276029ef9008f1de2940628",
+            "candidateSha256": "9bc1773563d23ddb809673b7017c0a270c2646f4fd078f66252f4a43dc5e246f",
+            "selectionSha256": "3ff8dd325601012ef19f5f0741db6f9fbaf8f2f1075458bb293342fea567341c"
+          },
+          "footprint": {
+            "x": 1,
+            "w": 1
+          },
+          "group": {
+            "name": "Fruit tree",
+            "look": "Orange"
+          }
+        },
+        "PEACH_TREE": {
           "x": 3,
           "y": 8,
           "w": 3,
@@ -6074,17 +6377,21 @@
             "freestanding"
           ],
           "source": {
-            "candidateId": "AUTHORED_FARMS_ORCHARD_R08C03_012",
+            "candidateId": "AUTHORED_FARMS_ORCHARD_R08C06_012",
             "sourceSha256": "e3ce962d7d9022d7a46ea5760bb7782e71d5ee056276029ef9008f1de2940628",
-            "candidateSha256": "9bc1773563d23ddb809673b7017c0a270c2646f4fd078f66252f4a43dc5e246f",
-            "selectionSha256": "3ff8dd325601012ef19f5f0741db6f9fbaf8f2f1075458bb293342fea567341c"
+            "candidateSha256": "b9dd8b65dff55322d878bafafcfc1f7d0ec70c217b3121b263b9e52b4fad44c6",
+            "selectionSha256": "223181e1de788b27c97241e305cebc0d0f9d645b4219fff740f5ad07204f0332"
           },
           "footprint": {
             "x": 1,
             "w": 1
+          },
+          "group": {
+            "name": "Fruit tree",
+            "look": "Peach"
           }
         },
-        "PEACH_TREE": {
+        "PLUM_TREE": {
           "x": 6,
           "y": 8,
           "w": 3,
@@ -6106,17 +6413,21 @@
             "freestanding"
           ],
           "source": {
-            "candidateId": "AUTHORED_FARMS_ORCHARD_R08C06_013",
+            "candidateId": "AUTHORED_FARMS_ORCHARD_R08C09_013",
             "sourceSha256": "e3ce962d7d9022d7a46ea5760bb7782e71d5ee056276029ef9008f1de2940628",
-            "candidateSha256": "b9dd8b65dff55322d878bafafcfc1f7d0ec70c217b3121b263b9e52b4fad44c6",
-            "selectionSha256": "223181e1de788b27c97241e305cebc0d0f9d645b4219fff740f5ad07204f0332"
+            "candidateSha256": "388aff88f11f60f37c718a129d9631cb4d1f14352e0892f96b2e8d2fd84fbf5e",
+            "selectionSha256": "a699cad62e6facff421df1f3b1d65599095a0b6060bcf54b720f0fe98263200c"
           },
           "footprint": {
             "x": 1,
             "w": 1
+          },
+          "group": {
+            "name": "Fruit tree",
+            "look": "Plum"
           }
         },
-        "PLUM_TREE": {
+        "TANGERINE_TREE": {
           "x": 9,
           "y": 8,
           "w": 3,
@@ -6138,17 +6449,21 @@
             "freestanding"
           ],
           "source": {
-            "candidateId": "AUTHORED_FARMS_ORCHARD_R08C09_014",
+            "candidateId": "AUTHORED_FARMS_ORCHARD_R12C00_014",
             "sourceSha256": "e3ce962d7d9022d7a46ea5760bb7782e71d5ee056276029ef9008f1de2940628",
-            "candidateSha256": "388aff88f11f60f37c718a129d9631cb4d1f14352e0892f96b2e8d2fd84fbf5e",
-            "selectionSha256": "a699cad62e6facff421df1f3b1d65599095a0b6060bcf54b720f0fe98263200c"
+            "candidateSha256": "14238bc6f77cf25970866fbbc298fdd20559b6f796df63c3ff32dad00f254f89",
+            "selectionSha256": "dbe25aa6fe90ab24c381508ab6cc326922f1704fd42a7053b1c4679f611367ef"
           },
           "footprint": {
             "x": 1,
             "w": 1
+          },
+          "group": {
+            "name": "Fruit tree",
+            "look": "Tangerine"
           }
         },
-        "RED_APPLE_TREE": {
+        "WHITE_APPLE_TREE": {
           "x": 12,
           "y": 8,
           "w": 3,
@@ -6170,17 +6485,21 @@
             "freestanding"
           ],
           "source": {
-            "candidateId": "AUTHORED_FARMS_ORCHARD_R08C12_015",
+            "candidateId": "AUTHORED_FARMS_ORCHARD_R12C03_015",
             "sourceSha256": "e3ce962d7d9022d7a46ea5760bb7782e71d5ee056276029ef9008f1de2940628",
-            "candidateSha256": "d8587de933fddb255ce18be9e30076d5635d0fcd1e4ed88c88d61e13e682419c",
-            "selectionSha256": "eda69a6028edd65155fbecd64bf1aacd6bd2fd84d3dc7361732cdee9de58d935"
+            "candidateSha256": "a92bf2dc9b43cb5f38eed728f44a8053194587f3a1da34f6d9058964d879f907",
+            "selectionSha256": "6d6dfc573ec033ac8189609981861dd0aca530996add0b04f76c35b2ae59e376"
           },
           "footprint": {
             "x": 1,
             "w": 1
+          },
+          "group": {
+            "name": "Apple tree",
+            "look": "White"
           }
         },
-        "TANGERINE_TREE": {
+        "YOUNG_PEAR_TREE": {
           "x": 0,
           "y": 12,
           "w": 3,
@@ -6202,135 +6521,7 @@
             "freestanding"
           ],
           "source": {
-            "candidateId": "AUTHORED_FARMS_ORCHARD_R12C00_016",
-            "sourceSha256": "e3ce962d7d9022d7a46ea5760bb7782e71d5ee056276029ef9008f1de2940628",
-            "candidateSha256": "14238bc6f77cf25970866fbbc298fdd20559b6f796df63c3ff32dad00f254f89",
-            "selectionSha256": "dbe25aa6fe90ab24c381508ab6cc326922f1704fd42a7053b1c4679f611367ef"
-          },
-          "footprint": {
-            "x": 1,
-            "w": 1
-          }
-        },
-        "WHITE_APPLE_TREE": {
-          "x": 3,
-          "y": 12,
-          "w": 3,
-          "h": 4,
-          "footprintRows": 1,
-          "class": "prop",
-          "semanticRoles": [
-            "settlement-decor"
-          ],
-          "zoneTags": [
-            "exterior",
-            "settlement"
-          ],
-          "terrainTags": [
-            "floor",
-            "soil"
-          ],
-          "placementAnchors": [
-            "freestanding"
-          ],
-          "source": {
-            "candidateId": "AUTHORED_FARMS_ORCHARD_R12C03_017",
-            "sourceSha256": "e3ce962d7d9022d7a46ea5760bb7782e71d5ee056276029ef9008f1de2940628",
-            "candidateSha256": "a92bf2dc9b43cb5f38eed728f44a8053194587f3a1da34f6d9058964d879f907",
-            "selectionSha256": "6d6dfc573ec033ac8189609981861dd0aca530996add0b04f76c35b2ae59e376"
-          },
-          "footprint": {
-            "x": 1,
-            "w": 1
-          }
-        },
-        "YELLOW_PEAR_TREE": {
-          "x": 6,
-          "y": 12,
-          "w": 3,
-          "h": 4,
-          "footprintRows": 1,
-          "class": "prop",
-          "semanticRoles": [
-            "settlement-decor"
-          ],
-          "zoneTags": [
-            "exterior",
-            "settlement"
-          ],
-          "terrainTags": [
-            "floor",
-            "soil"
-          ],
-          "placementAnchors": [
-            "freestanding"
-          ],
-          "source": {
-            "candidateId": "AUTHORED_FARMS_ORCHARD_R12C06_018",
-            "sourceSha256": "e3ce962d7d9022d7a46ea5760bb7782e71d5ee056276029ef9008f1de2940628",
-            "candidateSha256": "86ecc84b5f7f301de94d394e80f8233645c0ef4aef95fffcfcd81896d1dc73ed",
-            "selectionSha256": "ac9aa285659c2705872c456a7298268861f0e9516b868d078cda4679622c75e1"
-          },
-          "footprint": {
-            "x": 1,
-            "w": 1
-          }
-        },
-        "YOUNG_APPLE_TREE": {
-          "x": 9,
-          "y": 12,
-          "w": 3,
-          "h": 4,
-          "footprintRows": 1,
-          "class": "prop",
-          "semanticRoles": [
-            "settlement-decor"
-          ],
-          "zoneTags": [
-            "exterior",
-            "settlement"
-          ],
-          "terrainTags": [
-            "floor",
-            "soil"
-          ],
-          "placementAnchors": [
-            "freestanding"
-          ],
-          "source": {
-            "candidateId": "AUTHORED_FARMS_ORCHARD_R12C09_019",
-            "sourceSha256": "e3ce962d7d9022d7a46ea5760bb7782e71d5ee056276029ef9008f1de2940628",
-            "candidateSha256": "005e2f5d141418084551d238fbc5475e3626a6cb9e7200a738f6188e45d22c3e",
-            "selectionSha256": "5e870d4fa1a027226e3af7873d2d268e19f92d241096771d502cb254858888c9"
-          },
-          "footprint": {
-            "x": 1,
-            "w": 1
-          }
-        },
-        "YOUNG_PEAR_TREE": {
-          "x": 12,
-          "y": 12,
-          "w": 3,
-          "h": 4,
-          "footprintRows": 1,
-          "class": "prop",
-          "semanticRoles": [
-            "settlement-decor"
-          ],
-          "zoneTags": [
-            "exterior",
-            "settlement"
-          ],
-          "terrainTags": [
-            "floor",
-            "soil"
-          ],
-          "placementAnchors": [
-            "freestanding"
-          ],
-          "source": {
-            "candidateId": "AUTHORED_FARMS_ORCHARD_R12C12_020",
+            "candidateId": "AUTHORED_FARMS_ORCHARD_R12C12_016",
             "sourceSha256": "e3ce962d7d9022d7a46ea5760bb7782e71d5ee056276029ef9008f1de2940628",
             "candidateSha256": "a81f654727f644e4da4d66f5a2b9018614da36ea2317632d54388b3d183b3084",
             "selectionSha256": "04e552f2bc32ea006eb8ff85a312a05801d8ce782080506c80fd3847b9bc17dc"
@@ -6338,6 +6529,10 @@
           "footprint": {
             "x": 1,
             "w": 1
+          },
+          "group": {
+            "name": "Pear tree",
+            "look": "Young"
           }
         }
       }
@@ -6376,6 +6571,10 @@
             "sourceSha256": "0dd53bf1fa1c5780570d8599b9fd9d5bced5dc6610d97439eeadfdddf26cbade",
             "candidateSha256": "778c3853ee57772899b4fdc128a28a947b936325bb161a6b9e7f53bb21d150f8",
             "selectionSha256": "c4aab3f59fb3afbf12690f5943bc486a4fda8dea531d901815edfbe6c9aeeffc"
+          },
+          "group": {
+            "name": "Piglet",
+            "facing": "back"
           }
         },
         "PIGLET_FRONT": {
@@ -6404,6 +6603,10 @@
             "sourceSha256": "0dd53bf1fa1c5780570d8599b9fd9d5bced5dc6610d97439eeadfdddf26cbade",
             "candidateSha256": "7b15cf38a0a9cbcb6c08c750998be792b75e017630a004eaad66ae33fe3e8bc1",
             "selectionSha256": "0c34710dc6012f6b6aff17491cc9bfdccff745d9a7daf104b3d1534e01dffcbf"
+          },
+          "group": {
+            "name": "Piglet",
+            "facing": "front"
           }
         },
         "PIGLET_LEFT": {
@@ -6432,6 +6635,10 @@
             "sourceSha256": "0dd53bf1fa1c5780570d8599b9fd9d5bced5dc6610d97439eeadfdddf26cbade",
             "candidateSha256": "abba032507d8d7818efb7293f79a4e4f07cf07612e12050c292e4be2d9b2fec5",
             "selectionSha256": "22ee05e036959661fa9154c1625ee7f7e221387a86c2bf435c0359a52ea60bed"
+          },
+          "group": {
+            "name": "Piglet",
+            "facing": "left"
           }
         },
         "PIGLET_RIGHT": {
@@ -6460,6 +6667,10 @@
             "sourceSha256": "0dd53bf1fa1c5780570d8599b9fd9d5bced5dc6610d97439eeadfdddf26cbade",
             "candidateSha256": "0654c468c94281964354cd19839a0b2ed57c51063e42f62c866998d9f7157d69",
             "selectionSha256": "f6f07335406dd642b1ec1370356c695f018bd2f1036834cbe02c4424b4cc8232"
+          },
+          "group": {
+            "name": "Piglet",
+            "facing": "right"
           }
         }
       }
@@ -6498,6 +6709,10 @@
             "sourceSha256": "32b86782238f2229e44dc5e74625b98483a051fd3399ff235934718e01c0faab",
             "candidateSha256": "d32866d84deb96d78e634bb023daa559d8130b0bfa5c1dc3610f949c2904dcc4",
             "selectionSha256": "8df41c73e916ef3e98b36472e420b5b361c80efe399f283aaaba091574ffce05"
+          },
+          "group": {
+            "name": "Ram",
+            "facing": "back"
           }
         },
         "RAM_FRONT": {
@@ -6526,6 +6741,10 @@
             "sourceSha256": "32b86782238f2229e44dc5e74625b98483a051fd3399ff235934718e01c0faab",
             "candidateSha256": "d1900e05bfb0cc6905c4f0110a183c64a03442d5010a7868d73741de6a78f0a8",
             "selectionSha256": "d820c2c2f96399cce7821ca59e9773cfc1cc534592a28a0b39edecb493be0bcb"
+          },
+          "group": {
+            "name": "Ram",
+            "facing": "front"
           }
         },
         "RAM_GRAZING_LEFT_A": {
@@ -6554,6 +6773,11 @@
             "sourceSha256": "32b86782238f2229e44dc5e74625b98483a051fd3399ff235934718e01c0faab",
             "candidateSha256": "136623695515495a51c01eb3c286b22e15089f3b9ce775e18afaba51034d89b3",
             "selectionSha256": "0f18262428b9cf9385a13f68a2f85043cc318fe64ac94f26c909e0c0d5c7fd45"
+          },
+          "group": {
+            "name": "Ram",
+            "look": "Grazing",
+            "facing": "left"
           }
         },
         "RAM_GRAZING_LEFT_B": {
@@ -6582,6 +6806,12 @@
             "sourceSha256": "32b86782238f2229e44dc5e74625b98483a051fd3399ff235934718e01c0faab",
             "candidateSha256": "7bddc1713cb9704471234bafc410bf22b0b3ba44849743ed882c81a51726da0f",
             "selectionSha256": "7045f4d3d24e89fbb9bfe1b3cefc0a385a4507c24972873965db84060c0988af"
+          },
+          "group": {
+            "name": "Ram",
+            "look": "Grazing",
+            "facing": "left",
+            "like": "RAM_GRAZING_LEFT_A"
           }
         },
         "RAM_GRAZING_RIGHT_A": {
@@ -6610,6 +6840,11 @@
             "sourceSha256": "32b86782238f2229e44dc5e74625b98483a051fd3399ff235934718e01c0faab",
             "candidateSha256": "b5d0ef6766e4fbf0bd014463a491b888387cff817eb94876743218848450e492",
             "selectionSha256": "cfadc0539aa595559b7bc7ab7f476acd1c96048bc5157dd7d55a958d9b185903"
+          },
+          "group": {
+            "name": "Ram",
+            "look": "Grazing",
+            "facing": "right"
           }
         },
         "RAM_GRAZING_RIGHT_B": {
@@ -6638,6 +6873,12 @@
             "sourceSha256": "32b86782238f2229e44dc5e74625b98483a051fd3399ff235934718e01c0faab",
             "candidateSha256": "b55624b3643bc2fd77aab69067623852e218bc176e0fbea37321ecfb1fa67353",
             "selectionSha256": "9d809f07ded9ee05a95a26325976c96b7e35c43e76f1916794c1f4ef41aae2ce"
+          },
+          "group": {
+            "name": "Ram",
+            "look": "Grazing",
+            "facing": "right",
+            "like": "RAM_GRAZING_RIGHT_A"
           }
         },
         "RAM_LEFT": {
@@ -6666,6 +6907,10 @@
             "sourceSha256": "32b86782238f2229e44dc5e74625b98483a051fd3399ff235934718e01c0faab",
             "candidateSha256": "3b63270ad4c10b3f732e6634c32f73405b02c3e8a638f4401df208104cc93de9",
             "selectionSha256": "adf30c8a29679f8cf1b82c818953c2c861e6476b8ae1c7e91a60bbfbcf0cce01"
+          },
+          "group": {
+            "name": "Ram",
+            "facing": "left"
           }
         },
         "RAM_RIGHT": {
@@ -6694,6 +6939,10 @@
             "sourceSha256": "32b86782238f2229e44dc5e74625b98483a051fd3399ff235934718e01c0faab",
             "candidateSha256": "6154d169c093fe8226a706d5deec495be46880245b383cdc40e34b2f084f3345",
             "selectionSha256": "0c04ee6f1b0147fa74ec469e156baf8342b6a40b5d79a45dec6c53db5cf9bc27"
+          },
+          "group": {
+            "name": "Ram",
+            "facing": "right"
           }
         }
       }
@@ -6732,6 +6981,10 @@
             "sourceSha256": "218e3e67d3d4fd0afae84f6ee5994daa7b65cbe47275a6f60f7eb45aec5d01cc",
             "candidateSha256": "d2920359a331c3b46b97adb182e9ef91da6b17e5ba08bbfd0ecce27a0b162ae7",
             "selectionSha256": "4c737a241a4da53abead9b855a87064968c2da7ad1ebfec5c6aa213f3981723f"
+          },
+          "group": {
+            "name": "Wild boar",
+            "facing": "back"
           }
         },
         "WILD_BOAR_FRONT": {
@@ -6760,6 +7013,10 @@
             "sourceSha256": "218e3e67d3d4fd0afae84f6ee5994daa7b65cbe47275a6f60f7eb45aec5d01cc",
             "candidateSha256": "5519c757366ab4bba0c3b5f99c93d9a202ee4a0104480fe94991bc271a152d0a",
             "selectionSha256": "41dc80ac5b3587d0253231f40c6e87f37ab1c1b86dd4c3184faa2982d5abebb9"
+          },
+          "group": {
+            "name": "Wild boar",
+            "facing": "front"
           }
         },
         "WILD_BOAR_LEFT": {
@@ -6788,6 +7045,10 @@
             "sourceSha256": "218e3e67d3d4fd0afae84f6ee5994daa7b65cbe47275a6f60f7eb45aec5d01cc",
             "candidateSha256": "9eab484cb9e6bb4cae8e0ccfbaeb44060a58bbf65dbfe9e768881a88a8840a40",
             "selectionSha256": "8d7736778520cdc3246d38678fc92ac6844962b0eb4f41d18c7c3af9a53b4844"
+          },
+          "group": {
+            "name": "Wild boar",
+            "facing": "left"
           }
         },
         "WILD_BOAR_RIGHT": {
@@ -6816,6 +7077,10 @@
             "sourceSha256": "218e3e67d3d4fd0afae84f6ee5994daa7b65cbe47275a6f60f7eb45aec5d01cc",
             "candidateSha256": "6aa86a6b35fa59bc71c97237ff7244874d2628d00e656a1bebd917d54260f723",
             "selectionSha256": "564db3413e4d337ecc31d67fb8e6cfbdbbb3e7843549d08fab9f1f19a2af535d"
+          },
+          "group": {
+            "name": "Wild boar",
+            "facing": "right"
           }
         }
       }

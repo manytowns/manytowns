@@ -57,7 +57,7 @@ export function withoutLostArt(plan: MapPlan): { plan: MapPlan; lost: number } {
     return {
       ...one,
       floors: one.floors.map((floor) =>
-        isLost(floor) ? { family: WALL_VICTORIAN.families[0]!.id } : floor,
+        isLost(floor) ? { ...floor, family: WALL_VICTORIAN.families[0]!.id } : floor,
       ),
       ...(roofLost && isBlock ? { roofFamily: FLAT_ROOF_FAMILIES[0].id } : {}),
       ...(roofLost && !isBlock

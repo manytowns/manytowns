@@ -275,8 +275,12 @@ export function gameScreen(
     for (const { box, frame } of sites.values())
       box.classList.toggle("aside", isAside && frame.offsetHeight <= box.offsetHeight / 2);
   }
-  /** A page that grew, such as a picked lock's, would hide what can be done next. */
   function clearPrompt() {
+    liftPrompt();
+    clearNotices();
+  }
+  /** A page that grew, such as a picked lock's, would hide what can be done next. */
+  function liftPrompt() {
     const line = $("prompt");
     line.style.bottom = "";
     if (line.hidden) return;
@@ -291,6 +295,34 @@ export function gameScreen(
       line.style.bottom = `${bottom - page.top + GAP_PX}px`;
     }
   }
+  /** What is said under the bar goes below whatever small thing would hide it. */
+  const notices = $("notices");
+  function clearNotices() {
+    notices.style.top = "";
+    const said = [banner, $("lead"), $("news")].filter((line) => line.offsetHeight > 0);
+    if (said.length === 0) return;
+    const lines = said.map((line) => line.getBoundingClientRect());
+    const left = Math.min(...lines.map((line) => line.left));
+    const right = Math.max(...lines.map((line) => line.right));
+    const { top, bottom } = notices.getBoundingClientRect();
+    const down = (by: number) => new DOMRect(left, top + by, right - left, bottom - top);
+    const inTheWay = [...sites.values()]
+      .filter(({ box, frame }) => !box.hidden && frame.offsetHeight <= box.offsetHeight / 2)
+      .filter(({ box, frame }) => !box.matches(".aside") && frame.offsetHeight >= BETWEEN_PX)
+      .map(({ frame }) => frame.getBoundingClientRect())
+      .concat(["lantern", "prompt"].map((id) => $(id).getBoundingClientRect()))
+      .sort((a, b) => a.top - b.top);
+    let step = 0;
+    for (const other of inTheWay) if (meet(down(step), other)) step = other.bottom + GAP_PX - top;
+    // With no room left below, they stay where they are.
+    const stage = $("stage").getBoundingClientRect();
+    if (step > 0 && down(step).bottom <= stage.bottom)
+      notices.style.top = `${top - stage.top + step}px`;
+  }
+  // They come, go and grow without a page being moved.
+  const noticed = new ResizeObserver(clearNotices);
+  for (const id of ["banner", "lead", "news", "lantern"]) noticed.observe($(id));
+
   const meet = (one: DOMRect, other: DOMRect) =>
     one.width > 0 &&
     one.left < other.right &&

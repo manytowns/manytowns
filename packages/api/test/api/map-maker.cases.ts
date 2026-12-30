@@ -6,11 +6,13 @@ import Fastify, { type FastifyInstance } from "fastify";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { loadWorldPropManifest } from "../../src/asset-registry/prop-manifest.ts";
 import { loadPropPresentationTaxonomy } from "../../src/asset-registry/prop-taxonomy.ts";
+import { READY_SHAPES, readyBuilding } from "@manytowns/wa-maps/src/plan/ready-shapes.ts";
 import { builtMapPath } from "@manytowns/wa-maps/src/plan/bundle.ts";
 import { STARTER_TOWN_SLUG } from "../../src/map-templates/starter-town.ts";
 import { mapAnswers } from "../../src/game/maps.ts";
 import { loadMapMakerChoices } from "../../src/routes/manager/map-maker-choices.ts";
 import type { MapPageConfig } from "../../src/routes/manager/map-plans-page.ts";
+import { registerBuildingShapesRoutes } from "../../src/routes/manager/building-shapes.ts";
 import { registerMapPlansRoutes } from "../../src/routes/manager/map-plans-routes.ts";
 import type { MapPlansService, StoredMapPlan } from "../../src/routes/manager/map-plans.ts";
 import { config, db } from "../support/api-harness.ts";
@@ -28,6 +30,7 @@ export function registerMapMakerCases() {
     const stored = new Map<string, StoredMapPlan>();
     let site: FastifyInstance;
     let choicesIn: Db;
+    let staffPlayer = { id: randomUUID() as string };
 
     const service = {
       list: async () => [...stored.values()],
@@ -52,7 +55,7 @@ export function registerMapMakerCases() {
       site = Fastify();
       site.decorateRequest("staffPlayer");
       site.addHook("onRequest", async (request) => {
-        Object.assign(request, { staffPlayer: { id: randomUUID() } });
+        Object.assign(request, { staffPlayer });
       });
       site.addContentTypeParser(
         "application/x-www-form-urlencoded",
@@ -70,6 +73,7 @@ export function registerMapMakerCases() {
           () => loadMapMakerChoices(choicesIn, manifest),
         ),
       );
+      await site.register(async (scope) => registerBuildingShapesRoutes(scope, db));
     });
     afterAll(() => site.close());
 
@@ -127,6 +131,42 @@ export function registerMapMakerCases() {
       const area = { name: "way-out", x: 3, y: 3, w: 1, h: 1, exit };
       Object.assign(row.plan, { areas: [...row.plan.areas, area] });
       expect((await open(at)).fromTown).toMatchObject({ leads: true });
+    });
+
+    it("keeps a building for every map until somebody takes it away", async () => {
+      const [player] = await db.select({ id: schema.players.id }).from(schema.players).limit(1);
+      staffPlayer = player!;
+      const [tower] = READY_SHAPES;
+      const building = readyBuilding(tower!, {
+        ...{ wall: "brick-red", base: "brick-slate", roofFamily: "flat-tar" },
+      });
+      const post = async (url: string, payload: object = {}) => {
+        const answer = await site.inject({ method: "POST", url, payload });
+        return { status: answer.statusCode, ...answer.json<{ id?: string; error?: string }>() };
+      };
+      const kept = await post("/maps/shapes", { name: " Watchtower ", building, pieces: [] });
+      expect(kept).toMatchObject({ status: 200, name: "Watchtower", pieces: [] });
+      const { at } = await start({ name: "With a tower", base: "street" });
+      expect((await open(at)).shapes).toMatchObject([
+        { id: kept.id, name: "Watchtower", building: { width: building.width } },
+      ]);
+
+      const again = await post("/maps/shapes", { name: "watchtower", building, pieces: [] });
+      expect(again).toMatchObject({ status: 409, error: expect.stringContaining("name") });
+      for (const wrong of [
+        { name: "", building, pieces: [] },
+        { name: "x".repeat(41), building, pieces: [] },
+        { name: "Broken", building: { ...building, wallRows: 99 }, pieces: [] },
+        { name: "Nothing" },
+      ]) {
+        expect(await post("/maps/shapes", wrong)).toMatchObject({
+          status: 400,
+          error: expect.any(String),
+        });
+      }
+      expect(await post("/maps/shapes/none/remove")).toMatchObject({ status: 200 });
+      expect(await post(`/maps/shapes/${kept.id}/remove`)).toMatchObject({ status: 200 });
+      expect((await open(at)).shapes).toEqual([]);
     });
 
     it("leaves out what staff turned off, and calls things what they call them", async () => {
