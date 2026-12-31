@@ -33,6 +33,31 @@ afterAll(() => {
 });
 
 describe("the tool", () => {
+  it("carries a measured surface into generated definitions and binds it to owner review", () => {
+    const test = new PropGame("test-measured-props", "furniture");
+    try {
+      const config = test.read<{
+        sources: { prefabs: Record<string, { surfaceHeight?: number }> }[];
+      }>("props/regions.json");
+      const row = Object.values(config.sources[0]!.prefabs)[0]!;
+      row.surfaceHeight = 24;
+      test.json("props/regions.json", config);
+      test.approveAll();
+      makeGameProps(test.game);
+      const made = readGameProps(test.game).sheets.flatMap((s) => Object.values(s.prefabs));
+      expect(made.some((p) => p.surfaceHeight === 24)).toBe(true);
+      row.surfaceHeight = 25;
+      test.json("props/regions.json", config);
+      expect(() => makeGameProps(test.game)).toThrow("owner approval is stale");
+      row.surfaceHeight = 0;
+      test.json("props/regions.json", config);
+      expect(() => makeGameProps(test.game)).toThrow("surfaceHeight");
+    } finally {
+      useGameRooms(NO_GAME_ROOMS);
+      test.remove();
+    }
+  }, 120_000);
+
   it("makes the same again, and says when something is out of date", () => {
     expect(() => makeGameProps(mill.game, true)).not.toThrow();
     const sheet = join(mill.path, "props/sheets.json");

@@ -159,6 +159,9 @@ def make_sheets(files: Files) -> dict[Path, bytes]:
             seat = seat_of(name, record["prefabs"][name])
             if seat is not None:
                 prefab = {**prefab, "seat": seat}
+            surface = author.surface_height_of(name, record["prefabs"][name], prefab["h"] * review.TILE)
+            if surface is not None:
+                prefab = {**prefab, "surfaceHeight": surface}
             # src/prop-groups.ts checks what is in "group".
             for said in ("label", "group"):
                 if said in record["prefabs"][name]:

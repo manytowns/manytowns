@@ -7,6 +7,8 @@ import { BACK_WALL_ROWS, startCells } from "../interiors/dressing.ts";
 import { spotRow } from "./zones.ts";
 import { fitPlanSounds } from "./sounds.ts";
 import { FLOOR_TILE } from "./compile-room.ts";
+import { canCarry } from "./fronts.ts";
+import { artOf } from "./pieces.ts";
 import {
   comingOut,
   doorsOfBuilding,
@@ -340,7 +342,11 @@ export function boxInRoom(room: RoomPlan, { kind, index }: RoomPicked): PlanRect
 export function canStandOn(room: RoomPlan, at: PlanPoint): boolean {
   return (
     room.tables.some((table) => covers(table, at)) ||
-    room.pieces.some((piece) => !piece.on && covers(pieceBox(piece), at))
+    room.pieces.some((piece) =>
+      artOf(piece)?.surfaceHeight !== undefined
+        ? canCarry(piece, at)
+        : !piece.on && covers(pieceBox(piece), at),
+    )
   );
 }
 

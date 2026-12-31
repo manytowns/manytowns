@@ -40,6 +40,8 @@ export interface GameProp extends PromotedPrefab {
   /** The rows it stands on, from the top one down, each as wide as its picture: "#" where it stands
    * and "." where people can walk. Without it, all of `footprint` is solid. */
   solid?: readonly string[];
+  /** Supporting surface in whole world pixels above the image's bottom edge. */
+  surfaceHeight?: number;
   /** Which ways it can be dragged out to a size. */
   stretch?: Stretch;
   /** The thing it is one look or one facing of. */
@@ -357,6 +359,7 @@ export function propPrefab(sheet: Pick<PropSheet, "packName">, prefab: GameProp)
     footprintRows: prefab.footprintRows,
     ...(prefab.footprint ? { footprint: prefab.footprint } : {}),
     ...(prefab.solid ? { solid: prefab.solid } : {}),
+    ...(prefab.surfaceHeight !== undefined ? { surfaceHeight: prefab.surfaceHeight } : {}),
     ...(prefab.stretch ? { stretch: prefab.stretch } : {}),
     class: prefab.class,
   };
@@ -377,6 +380,17 @@ function assertDrawn(name: string, prop: GameProp, { columns, rows }: PropSheet)
     throw new Error(`${name} has no size, or stands on more rows than it has.`);
   }
   if (x + w > columns || y + h > rows) throw new Error(`${name} is not all on its sheet.`);
+  if (
+    prop.surfaceHeight !== undefined &&
+    (!Number.isInteger(prop.surfaceHeight) ||
+      prop.surfaceHeight <= 0 ||
+      prop.surfaceHeight > h * 32 ||
+      (prop.class !== "prop" && prop.class !== "structure"))
+  ) {
+    throw new Error(
+      `${name}: surfaceHeight is a positive whole world-pixel height within a prop or structure frame.`,
+    );
+  }
   if (!solid) return;
   if (
     footprint ||

@@ -125,6 +125,11 @@ A thing in `regions.json`:
   (`packages/wa-maps/generated/prop-presentation-taxonomy.json`) or one from `categories`. Its id starts with `mt-`.
 - `solid` is for a thing that stands at an angle. It has a row for each row of tiles the thing stands on,
   with `#` where nobody can walk and `.` where they can: `["..#", ".#."]`.
+- `surfaceHeight` is an optional supporting surface on a prop or structure: a positive whole number
+  of world pixels above the bottom edge of its image frame, no higher than that frame. For example,
+  `24` puts a small radio's base 24 pixels above the table's base. It does not add collision. Say which
+  tiles the carrier blocks with `solid` or `collision` separately. Leave it out when no usable surface
+  has been measured. Without it, placement keeps its existing behavior.
 - `seat` is for a thing people can sit on, and says which way they look: `"up"`, `"down"`, `"left"`,
   `"right"`, or `"any"` for a stool, where they look the way they came. Every tile of it that nobody
   can walk on seats one person. The engine's own chairs, sofas, benches and stools have it already.
@@ -453,21 +458,37 @@ you like. To have a picture looked at afresh, delete its file: things then may g
 }
 ```
 
-| Field     | What it is                                                                                                        |
-| --------- | ----------------------------------------------------------------------------------------------------------------- |
-| `tile`    | How many pixels of the picture one tile of a map is: 16, 24, 32, 48 or 64. Everything is made to fit 32.          |
-| `at`      | Left, top, width and height on the picture, in pixels.                                                            |
-| `stands`  | `floor`: people walk round its foot. `small`: they walk over it. `flat`: it lies on the ground. `wall`: it hangs. |
-| `solid`   | May be left out. Which tiles are solid, as in "Props of a game's own".                                            |
-| `tile`    | May be left out. The same for one thing, from 8 to 256: at 16 on a sheet of 48 it is three times as large.        |
-| `stretch` | May be left out. Which ways it is [dragged to size](#things-that-are-dragged-to-size). `at` is whole tiles then.  |
-| `maybe`   | What was suggested for it, until you say yes or no. `false`: you said no.                                         |
-| `group`   | May be left out. What the thing is, where there are several [looks or facings](#looks-and-facings) of it.         |
-| `hangs`   | May be left out. `door` or `window`, for a thing with `"stands": "wall"`: buildings can have it then.             |
-| `skip`    | `true` leaves one thing out, or the whole sheet when it is at the top.                                            |
-| `grounds` | Pictures of ground, whole tiles each. The map maker has them under Ground, "Picture".                             |
-| `joining` | Ground that joins up at its edges, under Ground, "Your own".                                                      |
-| `roofs`   | Roofs for buildings. Nothing is found by itself here: you write them.                                             |
+| Field           | What it is                                                                                                        |
+| --------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `tile`          | How many pixels of the picture one tile of a map is: 16, 24, 32, 48 or 64. Everything is made to fit 32.          |
+| `at`            | Left, top, width and height on the picture, in pixels.                                                            |
+| `stands`        | `floor`: people walk round its foot. `small`: they walk over it. `flat`: it lies on the ground. `wall`: it hangs. |
+| `solid`         | May be left out. Which tiles are solid, as in "Props of a game's own".                                            |
+| `tile`          | May be left out. The same for one thing, from 8 to 256: at 16 on a sheet of 48 it is three times as large.        |
+| `surfaceHeight` | May be left out. A measured supporting surface in world pixels above the base of a floor-standing thing.          |
+| `stretch`       | May be left out. Which ways it is [dragged to size](#things-that-are-dragged-to-size). `at` is whole tiles then.  |
+| `maybe`         | What was suggested for it, until you say yes or no. `false`: you said no.                                         |
+| `group`         | May be left out. What the thing is, where there are several [looks or facings](#looks-and-facings) of it.         |
+| `hangs`         | May be left out. `door` or `window`, for a thing with `"stands": "wall"`: buildings can have it then.             |
+| `skip`          | `true` leaves one thing out, or the whole sheet when it is at the top.                                            |
+| `grounds`       | Pictures of ground, whole tiles each. The map maker has them under Ground, "Picture".                             |
+| `joining`       | Ground that joins up at its edges, under Ground, "Your own".                                                      |
+| `roofs`         | Roofs for buildings. Nothing is found by itself here: you write them.                                             |
+
+An explicit item `tile` scales both drawing dimensions by `32 / tile`, rounds them once to whole
+pixels, then pads upward to whole 32-pixel tiles. A 97×94 crop with `tile: 16` draws at 194×188 in a
+224×192 frame; it is never squeezed to 192 pixels wide. The drawing is centered and bottom aligned
+(flat things and wall pieces keep their existing vertical alignment). The sheet's `tile` stays the
+source grid. Untouched items keep the legacy frame calculation. Import adapters use
+`dropped_art.fit_geometry(thing, source_tile)` for `draw`, `frame` and `offset`; `in_tiles` is the legacy
+source-discovery helper.
+
+The editor reuses `on` and `anchor` for small things on a measured surface, including a one-row table.
+Their drawings use the carrier's depth row and a pixel offset; they add no ground blocking, follow
+the carrier when it moves, and keep their tile coordinates when saved. An outdoor plan's x/y still
+means the left column and bottom image row. Larger fitted frames grow up and right from that origin.
+Changing a drawing or its surface height needs a fresh owner review; the field is part of the approval
+hash. Preparation and renderer tests do not grant that approval.
 
 **What could be made larger** is found too. Where the middle of a table, a pillar or a fence comes again and again, its file
 gets a `maybe` with the [`stretch`](#things-that-are-dragged-to-size) it could have, and a picture that goes on past its own
