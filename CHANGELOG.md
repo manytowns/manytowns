@@ -2,7 +2,7 @@
 
 What changed for people who play or run a game, newest first.
 
-## [Unreleased] (follows 0.4.0)
+## [0.4.1] - 2026-12-31
 
 ### Changed
 
@@ -13,6 +13,12 @@ What changed for people who play or run a game, newest first.
 - The room builder can use a game's configured plain or joining floors and paired wall/ceiling sets.
   Saved rooms keep stable finish IDs. If a pack is removed, the editor keeps the room's shape and
   offers built-in finishes in its place.
+- Organizer pages can link a detail image to a separate full-screen capture.
+
+### Fixed
+
+- Homepage cards link to each setting with "Explore setting", including settings without a public world-list address.
+- An organizer image without a separate full view uses the label "View image".
 
 ## [0.4.0] - 2026-12-31
 
