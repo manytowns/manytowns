@@ -101,16 +101,17 @@ walking. The wooden door starts closed and must be opened to cross. A destinatio
 door takes the character to their side of it. Moving changes the mix without restarting the scene.
 The benefit is that a group can play several scenes at once, with nearby events still part of the place.
 
-Playback starts only after pressing Play and loops until stopped. All three recordings share one audio
+Playback starts only after pressing Play and loops until stopped. All speech recordings share one audio
 clock so the conversations stay together across loops. The recorded voices use the engine's distance,
 direction and wooden-door hearing model. Standing still beside either side for 1.5 seconds improves
-hearing through the closed door, as it does in a town. The Listen at door button moves to that side
-without crossing. Opening the door or moving resets listening. Closing is refused while the character
+hearing through the closed door, as it does in a town. Opening the door or moving resets listening.
+Closing is refused while the character
 occupies the doorway. This is a staged example with generated voices, not a live conversation. It needs
 no microphone.
 
-The pictured door is a keyboard-accessible button as well as a visible object. It shares the toolbar
-action and a large touch target. With sound enabled, opening and closing use the town's existing
+The pictured door is a keyboard-accessible button with a large touch target. Door and listening
+actions happen in the scene; the duplicate toolbar buttons have been removed. Play and Stop have a
+decorative icon before their text label. With sound enabled, opening and closing use the town's existing
 wooden-door effects, heard from the door's position. The listener turns toward the door while
 listening from either side. Walking faces the direction of travel. Touch scrolling stays available,
 and movement stops when focus leaves the scene or the page is hidden.
@@ -120,9 +121,11 @@ indoors by the wall and door. Both start after Play, stop with the voices, and h
 switch. An unavailable background recording leaves the conversations playing. The engine's sound-path
 model routes voices and the fire through the doorway rather than directly through the wall.
 
-The dialogue uses an 11.7-second common loop. Oversized gaps between turns and several quiet gaps
-inside the hall speech were shortened without changing the words or voices. The three versioned
-recordings and their captions share `speech-timing.json`, which also records the source edits.
+The dialogue uses a 13-second common loop. Oversized gaps between turns and quiet gaps inside the hall speech
+were shortened without changing the original words or voices, including the pauses around “are” in
+“What we need are a few willing hands.” A seated volunteer replies to the invitation to help with
+their own located voice and speaking mark. The versioned recordings and their captions share
+`speech-timing.json`, which also records the source edits.
 
 Speaking marks follow each original voice before distance or door muffling, so visitors can identify
 someone talking faintly on the other side. They clear during pauses and when sound stops. More than

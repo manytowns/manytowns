@@ -1,7 +1,8 @@
 import { hearSource, hearWind, WORLD, type Point } from "./about-voice-world.ts";
 
-export type VoiceId = "hall" | "reader" | "friend";
+export type VoiceId = "hall" | "reader" | "friend" | "volunteer-left" | "volunteer-right";
 export interface SpokenLine {
+  speaker: VoiceId;
   who: string;
   start: number;
   end: number;

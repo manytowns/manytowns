@@ -3,6 +3,8 @@ const SPEAKERS = [
   { id: "hall", x: 160, y: 137 },
   { id: "reader", x: 480, y: 188 },
   { id: "friend", x: 528, y: 222 },
+  { id: "volunteer-left", x: 96, y: 207 },
+  { id: "volunteer-right", x: 224, y: 207 },
 ] as const;
 
 export const SPEAKER_MARKUP = SPEAKERS.map(

@@ -37,14 +37,20 @@ class Element extends EventTarget {
 }
 const event = (type: string, fields: Record<string, unknown> = {}) =>
   Object.assign(new Event(type, { cancelable: true }), fields);
-const browser = () => {
+const browser = (audioContext?: new () => AudioContext) => {
   const elements = new Map<string, Element>();
   const get = (id: string) => {
     if (!elements.has(id)) elements.set(id, new Element());
     return elements.get(id)!;
   };
-  const document = Object.assign(new EventTarget(), { hidden: false, getElementById: get });
-  const window = Object.assign(new EventTarget(), { fetch: vi.fn() });
+  const document = Object.assign(new EventTarget(), {
+    hidden: false,
+    getElementById: (id: string) => (id === "voice-door" || id === "voice-listen" ? null : get(id)),
+  });
+  const window = Object.assign(new EventTarget(), {
+    AudioContext: audioContext,
+    fetch: vi.fn(() => new Promise<Response>(() => {})),
+  });
   const pending = new Map<number, FrameRequestCallback>();
   let sequence = 0,
     now = 0;
@@ -97,8 +103,8 @@ describe("walking the public voice example", () => {
     expect(page.get("voice-listening").hidden).toBe(true);
     page.tap(400, 288);
     page.frames();
-    page.click("voice-door");
-    page.click("voice-listen");
+    page.click("voice-door-hotspot");
+    page.tap(352, 288);
     page.frames();
     expect(page.demo.position()).toEqual({ x: 352, y: 288 });
     await vi.advanceTimersByTimeAsync(1500);
@@ -112,7 +118,7 @@ describe("walking the public voice example", () => {
   it("refuses to close on the pawn and preserves its position", () => {
     vi.useFakeTimers();
     const page = browser();
-    page.click("voice-door");
+    page.click("voice-door-hotspot");
     page.tap(328, 288);
     page.frames();
     const at = page.demo.position();
@@ -169,7 +175,7 @@ describe("walking the public voice example", () => {
     expect(page.pending.size).toBe(0);
     page.tap(280, 288);
     page.frames(1);
-    page.click("voice-door");
+    page.click("voice-door-hotspot");
     expect(page.pending.size).toBe(0);
     page.tap(400, 288);
     page.frames(1);
@@ -178,5 +184,25 @@ describe("walking the public voice example", () => {
     expect(page.pending.size).toBe(0);
     expect(page.get("voice-stage").dataset.moving).toBe("false");
     page.demo.dispose();
+  });
+
+  it("switches decorative icons and the accessible label while loading can be stopped", () => {
+    vi.useFakeTimers();
+    class Context {
+      resume = async () => {};
+    }
+    const page = browser(Context as unknown as new () => AudioContext);
+    page.click("voice-play");
+    expect(page.get("voice-play-label").textContent).toBe("Stop sound");
+    expect(page.get("voice-play-icon").hidden).toBe(true);
+    expect(page.get("voice-stop-icon").hidden).toBe(false);
+    expect(page.get("voice-play").attributes["aria-pressed"]).toBe("true");
+    page.click("voice-play");
+    expect(page.get("voice-play-label").textContent).toBe("Play sound");
+    expect(page.get("voice-play-icon").hidden).toBe(false);
+    expect(page.get("voice-stop-icon").hidden).toBe(true);
+    expect(page.get("voice-play").attributes["aria-pressed"]).toBe("false");
+    page.demo.dispose();
+    expect(vi.getTimerCount()).toBe(0);
   });
 });

@@ -6,6 +6,12 @@ https://creativecommons.org/publicdomain/zero/1.0/
 The -v2.mp3 clips retime the same words and voices, shortening quiet gaps.
 They retain the CC0 terms above; speech-timing.json records the edits and caption times.
 
+The -v3.mp3 clips further tighten the timber sentence and retime the original recordings.
+volunteer-right.mp3 and its looped volunteer-right-v1.mp3 are an original reply
+generated with OpenAI Sound, dedicated
+to CC0 as far as rights in this generated recording are held. speech-timing.json
+retains its script and timing alongside the original dialogue edits.
+
 Door effects, copied unchanged from the engine, are CC0:
 door-open.mp3: wood-open.mp3, https://freesound.org/s/104533/ by skyumori
 door-close.mp3: wood-shut.mp3, https://freesound.org/s/266682/ by wjtaylor

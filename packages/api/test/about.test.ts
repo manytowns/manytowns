@@ -243,7 +243,7 @@ describe("/about", () => {
     const policy = String(headers["content-security-policy"]);
     expect(policy).toContain(`default-src 'none'; script-src ${sources.join(" ")};`);
     expect(policy).toContain(
-      "connect-src https://play.mill.example/theme/voice-demo/hall-v2.mp3 https://play.mill.example/theme/voice-demo/reader-v2.mp3 https://play.mill.example/theme/voice-demo/friend-v2.mp3 https://play.mill.example/theme/voice-demo/door-open.mp3 https://play.mill.example/theme/voice-demo/door-close.mp3 https://play.mill.example/theme/voice-demo/fire-v1.mp3 https://play.mill.example/theme/voice-demo/wind-v1.mp3;",
+      "connect-src https://play.mill.example/theme/voice-demo/hall-v3.mp3 https://play.mill.example/theme/voice-demo/reader-v3.mp3 https://play.mill.example/theme/voice-demo/friend-v3.mp3 https://play.mill.example/theme/voice-demo/volunteer-right-v1.mp3 https://play.mill.example/theme/voice-demo/door-open.mp3 https://play.mill.example/theme/voice-demo/door-close.mp3 https://play.mill.example/theme/voice-demo/fire-v1.mp3 https://play.mill.example/theme/voice-demo/wind-v1.mp3;",
     );
     expect(policy).toContain("form-action 'none'");
     expect(policy).not.toContain("connect-src 'self'");
@@ -257,6 +257,13 @@ describe("/about", () => {
     expect(scene).toBeLessThan(body.indexOf('id="a-setting-adds"'));
     expect(body).toContain('href="#several-scenes"');
     expect(body).toContain("A town can hold more than one conversation.");
+    expect(body).not.toContain('id="voice-door"');
+    expect(body).not.toContain('id="voice-listen"');
+    expect(body).toContain('id="voice-door-hotspot"');
+    expect(body.indexOf('id="voice-play-icon"')).toBeLessThan(
+      body.indexOf('id="voice-play-label"'),
+    );
+    expect(body).toContain('id="voice-speaking-volunteer-right"');
     expect(body).not.toMatch(/<audio[^>]*\bautoplay\b/u);
   });
 

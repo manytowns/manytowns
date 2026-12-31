@@ -1,19 +1,23 @@
 {
-  "version": 2,
-  "duration": 11.7,
+  "version": 3,
+  "duration": 13.0,
   "sampleRate": 48000,
   "clips": [
     {
       "id": "hall",
-      "file": "hall-v2.mp3"
+      "file": "hall-v3.mp3"
     },
     {
       "id": "reader",
-      "file": "reader-v2.mp3"
+      "file": "reader-v3.mp3"
     },
     {
       "id": "friend",
-      "file": "friend-v2.mp3"
+      "file": "friend-v3.mp3"
+    },
+    {
+      "id": "volunteer-right",
+      "file": "volunteer-right-v1.mp3"
     }
   ],
   "lines": [
@@ -35,7 +39,7 @@
       "speaker": "hall",
       "who": "In the hall",
       "start": 2.77,
-      "end": 7.15,
+      "end": 6.83,
       "text": "We have the timber. What we need are a few willing hands."
     },
     {
@@ -65,10 +69,17 @@
       "start": 8.54,
       "end": 11.08,
       "text": "Then somebody has been back since we left."
+    },
+    {
+      "speaker": "volunteer-right",
+      "who": "Right volunteer",
+      "start": 10.55,
+      "end": 12.43,
+      "text": "I'll bring my tools."
     }
   ],
   "edits": {
-    "summary": "Retimed the original voices, shortened oversized quiet gaps and kept short sentence and turn pauses. No words or voices were replaced.",
+    "summary": "Tightened the quiet spans between need, are and a in the original hall voice. Added a separately generated volunteer reply after the invitation to help; existing dialogue words and voices are unchanged.",
     "originalLoopDuration": 18.4,
     "sourceTurns": [
       {
@@ -86,9 +97,9 @@
         "at": 2.77,
         "parts": [
           [7.0, 8.4],
-          [8.82, 9.82],
-          [10.02, 10.6],
-          [10.78, 12.18]
+          [8.82, 9.74],
+          [10.1, 10.52],
+          [10.86, 12.18]
         ]
       },
       {
@@ -113,6 +124,11 @@
         "speaker": "friend",
         "at": 8.54,
         "parts": [[13.3, 15.84]]
+      },
+      {
+        "speaker": "volunteer-right",
+        "at": 10.55,
+        "parts": [[0, 1.88]]
       }
     ],
     "reviewedInternalCuts": [
@@ -123,13 +139,13 @@
       },
       {
         "speaker": "hall",
-        "from": 9.82,
-        "to": 10.02
+        "from": 9.74,
+        "to": 10.1
       },
       {
         "speaker": "hall",
-        "from": 10.6,
-        "to": 10.78
+        "from": 10.52,
+        "to": 10.86
       },
       {
         "speaker": "hall",
@@ -138,5 +154,17 @@
       }
     ],
     "fadeMilliseconds": 5
-  }
+  },
+  "newRecordings": [
+    {
+      "speaker": "volunteer-right",
+      "file": "volunteer-right.mp3",
+      "source": "Original speech generated for Manytowns with OpenAI Sound",
+      "script": "I'll bring my tools.",
+      "sourceRange": [0.2, 2.08],
+      "license": "CC0-1.0",
+      "rights": "Dedicated to CC0 as far as rights in this original generated recording are held.",
+      "changes": "First short reading trimmed with its breath and tail, faded at the edges and levelled to -6 dBFS peak before the loop export."
+    }
+  ]
 }

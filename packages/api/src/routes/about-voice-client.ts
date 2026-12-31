@@ -23,6 +23,7 @@ const KEYS: Record<string, Point> = {
   d: { x: 1, y: 0 },
 };
 const distance = (a: Point, b: Point) => Math.hypot(a.x - b.x, a.y - b.y);
+const inCourtyard = (id: VoiceId) => id === "reader" || id === "friend";
 
 /** The scene owns input only while focused; ordinary touch scrolling stays with the page. */
 export function startVoiceDemo(config: VoiceDemoConfig) {
@@ -32,9 +33,10 @@ export function startVoiceDemo(config: VoiceDemoConfig) {
     player = get("voice-player");
   if (!stage || !scene || !player) return;
   const play = get<HTMLButtonElement>("voice-play"),
-    door = get<HTMLButtonElement>("voice-door");
-  const hotspot = get<HTMLButtonElement>("voice-door-hotspot"),
-    listen = get<HTMLButtonElement>("voice-listen");
+    playLabel = get("voice-play-label"),
+    playIcon = get("voice-play-icon"),
+    stopIcon = get("voice-stop-icon");
+  const hotspot = get<HTMLButtonElement>("voice-door-hotspot");
   const doorPicture = get<HTMLImageElement>("voice-door-picture"),
     person = get("voice-listener-person");
   const hint = get("voice-door-help"),
@@ -61,7 +63,7 @@ export function startVoiceDemo(config: VoiceDemoConfig) {
   const keys = new Set<string>();
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
   const setSpeaking = (activeIds: VoiceId[]) => {
-    for (const id of ["hall", "reader", "friend"] as const) {
+    for (const { id } of config.voices) {
       const element = get("voice-speaking-" + id);
       if (element) element.hidden = !activeIds.includes(id);
     }
@@ -71,8 +73,11 @@ export function startVoiceDemo(config: VoiceDemoConfig) {
     { at: () => at, closed: () => closed, listening: () => listening },
     {
       state(value) {
-        play.textContent = value === "idle" ? "Play sound" : "Stop sound";
-        play.setAttribute("aria-pressed", String(value !== "idle"));
+        const active = value !== "idle";
+        words(playLabel, active ? "Stop sound" : "Play sound");
+        playIcon.hidden = active;
+        stopIcon.hidden = !active;
+        play.setAttribute("aria-pressed", String(active));
       },
       status(words) {
         status.textContent = words;
@@ -81,14 +86,14 @@ export function startVoiceDemo(config: VoiceDemoConfig) {
         words(
           get("voice-caption-hall"),
           lines
-            .filter((line) => line.who === "In the hall")
-            .map((line) => line.text)
+            .filter((line) => !inCourtyard(line.speaker))
+            .map((line) => (line.speaker === "hall" ? line.text : line.who + ": " + line.text))
             .join(" ") || "A pause in the meeting.",
         );
         words(
           get("voice-caption-courtyard"),
           lines
-            .filter((line) => line.who !== "In the hall")
+            .filter((line) => inCourtyard(line.speaker))
             .map((line) => line.who + ": " + line.text)
             .join(" ") || "The friends pause.",
         );
@@ -126,30 +131,34 @@ export function startVoiceDemo(config: VoiceDemoConfig) {
     words(position, place);
     const picture = `/theme/voice-demo/door-${closed ? "closed" : "open"}.png`;
     if (!doorPicture.src.endsWith(picture)) doorPicture.src = picture;
-    words(door, closed ? "Open door" : "Close door");
-    hotspot.setAttribute("aria-label", door.textContent);
-    hotspot.title = door.textContent;
-    listen.hidden = !closed;
-    listen.setAttribute("aria-pressed", String(listening));
+    const doorAction = closed ? "Open door" : "Close door";
+    hotspot.setAttribute("aria-label", doorAction);
+    hotspot.title = doorAction;
     get("voice-listening").hidden = !listening;
     const help =
       refusal ||
       (closed
         ? listening
           ? `Listening through the closed door from the ${side}.`
-          : "Open the door to cross. Pause beside it to listen through it."
+          : "Open the pictured door to cross. Pause beside it to listen through it."
         : "The door is open. Close it to compare how voices carry.");
     if (hint.textContent !== help) hint.textContent = help;
     words(
       get("voice-level-hall"),
-      level(hearSource(at, config.voices[0]!.at, closed, listening).gain),
+      level(
+        Math.max(
+          ...config.voices
+            .filter((voice) => !inCourtyard(voice.id))
+            .map((voice) => hearSource(at, voice.at, closed, listening).gain),
+        ),
+      ),
     );
     words(
       get("voice-level-courtyard"),
       level(
         Math.max(
           ...config.voices
-            .slice(1)
+            .filter((voice) => inCourtyard(voice.id))
             .map((voice) => hearSource(at, voice.at, closed, listening).gain),
         ),
       ),
@@ -327,11 +336,7 @@ export function startVoiceDemo(config: VoiceDemoConfig) {
     waitToListen();
     void audio.door(closed ? "close" : "open");
   };
-  door.addEventListener("click", toggleDoor);
   hotspot.addEventListener("click", toggleDoor);
-  listen.addEventListener("click", () => {
-    if (closed) walkTo(WORLD.listenPoints[roomSide(at)]);
-  });
   play.addEventListener("click", () => {
     void audio.start();
   });

@@ -21,7 +21,13 @@ const ambience = JSON.parse(readFileSync(new URL("ambience.json", folder), "utf8
     loopEnd?: number;
   }[];
 };
-const points = { hall: { x: 160, y: 137 }, reader: { x: 480, y: 188 }, friend: { x: 528, y: 222 } };
+const points: Record<VoiceId, { x: number; y: number }> = {
+  hall: { x: 160, y: 137 },
+  reader: { x: 480, y: 188 },
+  friend: { x: 528, y: 222 },
+  "volunteer-left": { x: 96, y: 207 },
+  "volunteer-right": { x: 224, y: 207 },
+};
 const config: VoiceDemoConfig = {
   duration: speech.duration,
   voices: speech.clips.map(({ id, file }) => ({
@@ -79,9 +85,10 @@ export const VOICE_STYLE = `
   .voice-ear{position:absolute;bottom:90%;left:50%;transform:translateX(-50%);padding:.1rem .3rem;background:var(--do-black);color:var(--do-ink);border:1px solid var(--do-ink);font-size:.7rem;white-space:nowrap}
   .voice-destination{position:absolute;z-index:1;width:3.5%;aspect-ratio:2;transform:translate(-50%,-50%);border:2px solid var(--do-amber);border-radius:50%;box-shadow:0 0 0 2px var(--do-black);pointer-events:none}
   .voice-controls{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem;margin:.45rem 0 .55rem}
-  .voice-door-controls{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem;margin:.3rem 0}
-  .voice-door-controls+.voice-hint{margin:.35rem 0 .65rem}
   .voice-demo .btn{min-height:44px;flex:none}
+  .voice-demo .btn:focus-visible{outline:3px solid var(--do-amber);outline-offset:2px}
+  .voice-demo .voice-play{display:inline-flex;align-items:center;gap:.5em}
+  .voice-play-icon svg{display:block;width:1em;height:1em;fill:currentColor}
   .voice-note,.voice-hint{font-size:.77rem;line-height:1.35;color:var(--do-dim-panel)}
   .voice-ambience{display:inline-flex;align-items:center;gap:.4rem;min-height:44px;font-size:.82rem;cursor:pointer}
   .voice-ambience input{width:1.1rem;height:1.1rem;accent-color:var(--do-action)}
@@ -121,15 +128,11 @@ export const voiceDemo = `<section id="several-scenes" class="voice-scene" aria-
       <p class="voice-hint" id="voice-controls-help">Click or tap a place to walk there. With the scene focused, use arrow keys or WASD. Tap the door to open or close it.</p>
       <output class="voice-position" id="voice-position">In the hall</output>
       <div class="voice-controls">
-        <button class="btn" type="button" id="voice-play" aria-pressed="false">Play sound</button>
+        <button class="btn voice-play" type="button" id="voice-play" aria-pressed="false"><span class="voice-play-icon" id="voice-play-icon" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false"><path d="M4 2 14 8 4 14Z"/></svg></span><span class="voice-play-icon" id="voice-stop-icon" aria-hidden="true" hidden><svg viewBox="0 0 16 16" focusable="false"><path d="M3 3H13V13H3Z"/></svg></span><span id="voice-play-label">Play sound</span></button>
         <label class="voice-ambience"><input type="checkbox" id="voice-ambience" checked>Fire &amp; wind</label>
         <p class="voice-note">Recorded example with generated voices.</p>
       </div>
-      <div class="voice-door-controls">
-        <button class="btn" type="button" id="voice-door" aria-controls="voice-door-picture">Open door</button>
-        <button class="btn" type="button" id="voice-listen" aria-pressed="false" aria-describedby="voice-door-help">Listen at door</button>
-      </div>
-      <p class="voice-hint" id="voice-door-help">Open the door to cross. Pause beside it to listen through it.</p>
+      <p class="voice-hint" id="voice-door-help">Open the pictured door to cross. Pause beside it to listen through it.</p>
       <p class="voice-hint" id="voice-status" role="status">Play sound, then walk around. It loops until you stop.</p>
       <div class="voice-captions" aria-label="Scene captions">
         <div class="voice-caption"><header><b>Hall</b><span id="voice-level-hall">Near</span></header><p id="voice-caption-hall">A meeting about bridge repairs.</p></div>
@@ -139,7 +142,7 @@ export const voiceDemo = `<section id="several-scenes" class="voice-scene" aria-
     <details><summary>Read the scene</summary>
       <p>The two conversations happen at the same time. Walk nearer to a speaker to hear them more clearly.
         A closed door muffles the other side. Stand still beside either side of it for a moment to listen more closely.
-        The Listen at door button walks you there. A speaking mark shows who is talking, even when their voice is faint.
+        Click or tap the pictured door to open or close it. A speaking mark shows who is talking, even when their voice is faint.
         The fire stays in the hall, while light wind fills the courtyard.</p>
       ${speech.lines.map(({ who, text }) => `<p><b>${who}:</b> ${text}</p>`).join("\n")}
     </details>

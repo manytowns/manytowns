@@ -136,6 +136,10 @@ AI-generated. The recordings and their original scripts are shared under
 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
 The `-v2.mp3` versions shorten quiet gaps and retime the same words and voices; their terms are
 unchanged. `speech-timing.json` records the edits and caption times.
+The `-v3.mp3` versions further tighten the timber sentence and retime the same original recordings.
+`volunteer-right.mp3` and its looped `volunteer-right-v1.mp3` add an original reply generated with OpenAI Sound and are dedicated to CC0
+as far as rights in this generated recording are held. Its script and timing are retained in the same
+metadata.
 
 The demo's `door-open.mp3` and `door-close.mp3` copy the engine's `wood-open.mp3` and
 `wood-shut.mp3`: skyumori's [wooden door](https://freesound.org/s/104533/) and wjtaylor's

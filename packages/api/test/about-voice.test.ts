@@ -14,9 +14,9 @@ const CONFIG: VoiceDemoConfig = {
     { id: "friend", url: "/friend.mp3", at: { x: 528, y: 222 } },
   ],
   lines: [
-    { who: "In the hall", start: 1, end: 3, text: "The bridge needs repairs." },
-    { who: "Reader", start: 1.5, end: 4, text: "A letter arrived." },
-    { who: "Friend", start: 5, end: 7, text: "Read it again." },
+    { speaker: "hall", who: "In the hall", start: 1, end: 3, text: "The bridge needs repairs." },
+    { speaker: "reader", who: "Reader", start: 1.5, end: 4, text: "A letter arrived." },
+    { speaker: "friend", who: "Friend", start: 5, end: 7, text: "Read it again." },
   ],
   doors: { open: "/open.mp3", close: "/close.mp3" },
   ambience: [
@@ -48,7 +48,7 @@ type MockNode = {
   getFloatTimeDomainData(data: Float32Array): void;
   onended?: () => void;
 };
-const audio = () => {
+const audio = (settings = CONFIG) => {
   const faults = { graph: false, duration: 24, hidden: false };
   const nodes: MockNode[] = [],
     sources: MockNode[] = [],
@@ -108,7 +108,7 @@ const audio = () => {
   };
   const scene = { at: { x: 128, y: 288 }, closed: true, listening: false };
   const player = new VoiceDemoAudio(
-    CONFIG,
+    settings,
     {
       at: () => scene.at,
       closed: () => scene.closed,
@@ -126,6 +126,55 @@ const audio = () => {
 afterEach(() => vi.useRealTimers());
 
 describe("the walkable example's audio", () => {
+  it("keeps both hall volunteers spatial, synchronized, captioned and independently highlighted", async () => {
+    vi.useFakeTimers();
+    const page = audio({
+      ...CONFIG,
+      duration: 15,
+      voices: [
+        ...CONFIG.voices,
+        { id: "volunteer-left", url: "/left.mp3", at: { x: 96, y: 207 } },
+        { id: "volunteer-right", url: "/right.mp3", at: { x: 224, y: 207 } },
+      ],
+      lines: [
+        ...CONFIG.lines,
+        {
+          speaker: "volunteer-left",
+          who: "Left volunteer",
+          start: 10.5,
+          end: 12,
+          text: "I can help tomorrow.",
+        },
+        {
+          speaker: "volunteer-right",
+          who: "Right volunteer",
+          start: 12.3,
+          end: 14,
+          text: "I'll bring my tools.",
+        },
+      ],
+    });
+    page.scene.at = { x: 160, y: 288 };
+    await page.player.start();
+    await flush();
+    expect(page.sources).toHaveLength(7);
+    for (const source of page.sources.slice(0, 5)) {
+      expect(source.loopEnd).toBe(15);
+      expect(source.start).toHaveBeenCalledExactlyOnceWith(0.04);
+    }
+    expect(page.nodes[18]!.pan.setValueAtTime.mock.lastCall![0]).toBeLessThan(0);
+    expect(page.nodes[23]!.pan.setValueAtTime.mock.lastCall![0]).toBeGreaterThan(0);
+    page.analysers[3]!.waveform = 0.02;
+    page.analysers[4]!.waveform = 0.015;
+    page.contexts[0]!.currentTime = 11.04;
+    await vi.advanceTimersByTimeAsync(100);
+    expect(page.hooks.speaking.mock.lastCall![0]).toEqual(["volunteer-left", "volunteer-right"]);
+    expect(page.hooks.captions.mock.lastCall![0].map((line) => line.speaker)).toEqual([
+      "volunteer-left",
+    ]);
+    page.player.stop();
+    expect(page.sources.every((source) => source.stop.mock.calls.length === 1)).toBe(true);
+  });
   it("starts three voices on one clock, gives backgrounds their own loops, and caches replay", async () => {
     vi.useFakeTimers();
     const page = audio();
