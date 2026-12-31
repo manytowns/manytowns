@@ -5,6 +5,7 @@ export type {
   Soundscape,
   SoundscapeLoop,
   SoundscapeCue,
+  SoundscapeEvent,
 } from "../../../../rpgjs/src/shared/soundscape.ts";
 
 export interface SoundscapeRules {
