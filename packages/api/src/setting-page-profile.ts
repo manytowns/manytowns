@@ -1,6 +1,7 @@
 /** Public organizer-page content, supplied explicitly by the setting's makers. */
 export interface SettingPageImage {
   src: string;
+  fullSrc?: string;
   alt: string;
   caption: string;
   width?: number;
@@ -66,8 +67,10 @@ const imageAddress = (value: unknown): string | null => {
 
 const image = (value: unknown): SettingPageImage | null => {
   const one = object(value);
-  if (!one || !hasOnly(one, ["src", "alt", "caption", "width", "height"])) return null;
+  if (!one || !hasOnly(one, ["src", "fullSrc", "alt", "caption", "width", "height"])) return null;
   const src = imageAddress(one.src);
+  const fullSrc = one.fullSrc === undefined ? undefined : imageAddress(one.fullSrc);
+  if (fullSrc === null) return null;
   const alt = words(one.alt, 400);
   const caption = words(one.caption, 500);
   let dimensions: { width: number; height: number } | undefined;
@@ -85,7 +88,9 @@ const image = (value: unknown): SettingPageImage | null => {
       return null;
     dimensions = { width: one.width, height: one.height };
   }
-  return src && alt && caption ? { src, alt, caption, ...dimensions } : null;
+  return src && alt && caption
+    ? { src, ...(fullSrc ? { fullSrc } : {}), alt, caption, ...dimensions }
+    : null;
 };
 
 const statement = (value: unknown): { title: string; text: string } | null => {

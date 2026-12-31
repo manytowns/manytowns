@@ -96,8 +96,12 @@ export const SETTING_PROFILE_STYLE = `<style>
 
 const text = (value: string): string => esc(value).replaceAll("\n", "<br>");
 
-const picture = (image: SettingPageImage, eager = false): string =>
-  `<figure class="profile-picture"><a href="${esc(image.src)}" aria-label="View full image: ${esc(image.alt)}"><img src="${esc(image.src)}" alt="${esc(image.alt)}"${image.width && image.height ? ` width="${image.width}" height="${image.height}"` : ""}${eager ? ' fetchpriority="high"' : ' loading="lazy"'}></a><figcaption><span>${text(image.caption)}</span><a href="${esc(image.src)}">Full image</a></figcaption></figure>`;
+const picture = (image: SettingPageImage, eager = false): string => {
+  const destination = esc(image.fullSrc ?? image.src);
+  const label = image.fullSrc ? "Full image" : "View image";
+  const description = image.fullSrc ? "View full image" : "View image";
+  return `<figure class="profile-picture"><a href="${destination}" aria-label="${description}: ${esc(image.alt)}"><img src="${esc(image.src)}" alt="${esc(image.alt)}"${image.width && image.height ? ` width="${image.width}" height="${image.height}"` : ""}${eager ? ' fetchpriority="high"' : ' loading="lazy"'}></a><figcaption><span>${text(image.caption)}</span><a href="${destination}">${label}</a></figcaption></figure>`;
+};
 
 export function profilePicturesFrom(setting: Setting, page: SettingPageProfile): string[] {
   const images = [page.hero, ...page.proof.flatMap((step) => (step.image ? [step.image] : []))];

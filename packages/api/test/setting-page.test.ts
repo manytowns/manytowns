@@ -66,7 +66,7 @@ describe("a setting's organizer page", () => {
     }
   });
 
-  it("keeps profile words escaped, full image access and complete setting credits", async () => {
+  it("keeps legacy image links honest, profile words escaped and setting credits complete", async () => {
     const page = settingPageProfileFixture();
     page.headline = 'A "shared" <world>';
     page.proof[0]!.text = "A <script> is a word here & no markup runs.";
@@ -74,9 +74,32 @@ describe("a setting's organizer page", () => {
     expect(body).toContain("A &quot;shared&quot; &lt;world&gt;");
     expect(body).toContain("A &lt;script&gt; is a word here &amp; no markup runs.");
     expect(body).toContain('href="https://play.example.com/theme/chapter/scene.webp"');
-    expect(body).toContain("Full image");
+    expect(body).toContain(`aria-label="View image: ${page.hero.alt}"`);
+    expect(body).toContain(">View image</a>");
+    expect(body).not.toContain("Full image");
+    expect(body).not.toContain("View full image");
     expect(body).toContain("Example art notice");
     expect(body).not.toContain("<script>");
+  });
+
+  it("links each cropped image to its separate full view with escaped addresses and labels", async () => {
+    const page = settingPageProfileFixture();
+    page.hero.src = "/theme/chapter/detail.webp?part=scene&v=1";
+    page.hero.fullSrc = "https://images.example.com/scene-full.webp?part=scene&v=2";
+    page.hero.alt = 'A "shared" scene & its staff panel';
+    page.proof[1]!.image!.fullSrc = "/theme/chapter/review-full.webp";
+    const { body, headers } = await read(setting({ page }));
+    const fullAddress = "https://images.example.com/scene-full.webp?part=scene&amp;v=2";
+    expect(body).toContain(
+      `<a href="${fullAddress}" aria-label="View full image: A &quot;shared&quot; scene &amp; its staff panel"><img src="/theme/chapter/detail.webp?part=scene&amp;v=1"`,
+    );
+    expect(body).toContain(`<a href="${fullAddress}">Full image</a>`);
+    expect(body).toContain(
+      '<a href="/theme/chapter/review-full.webp" aria-label="View full image: A staff review form"><img src="/theme/chapter/review.webp"',
+    );
+    expect(body).toContain('<a href="/theme/chapter/review-full.webp">Full image</a>');
+    expect(body).not.toContain('<img src="https://images.example.com/');
+    expect(headers["content-security-policy"]).not.toContain("https://images.example.com");
   });
 
   it("keeps organizer and player paths usable without a script", async () => {
