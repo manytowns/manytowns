@@ -5,6 +5,7 @@ const script = /<script>([\s\S]*)<\/script>/u.exec(voiceDemo)![1]!;
 class Element extends EventTarget {
   textContent = "";
   hidden = true;
+  src = "";
   value = "0";
   attributes: Record<string, string> = {};
   style = {
@@ -39,11 +40,14 @@ const browser = () => {
     loopEnd: number;
     start: ReturnType<typeof vi.fn>;
     stop: ReturnType<typeof vi.fn>;
+    fftSize: number;
+    waveform: number;
+    getFloatTimeDomainData(data: Float32Array): void;
   };
   const nodes: MockNode[] = [],
     sources: MockNode[] = [];
   function node(): MockNode {
-    const result = {
+    const result: MockNode = {
       connect: vi.fn(),
       disconnect: vi.fn(),
       gain: parameter(),
@@ -55,6 +59,9 @@ const browser = () => {
       loopEnd: 0,
       start: vi.fn(),
       stop: vi.fn(),
+      fftSize: 512,
+      waveform: 0,
+      getFloatTimeDomainData: (data) => data.fill(result.waveform),
     };
     result.connect.mockImplementation((next) => next);
     nodes.push(result);
@@ -72,6 +79,7 @@ const browser = () => {
       return source;
     };
     createBiquadFilter = node;
+    createAnalyser = node;
     createGain = node;
     createStereoPanner = () => {
       if (faults.graph) throw new Error("No audio");
@@ -101,16 +109,142 @@ const browser = () => {
     byId("voice-distance").dispatchEvent(new Event("input"));
   };
   const close = () => window.dispatchEvent(new Event("pagehide"));
-  return { byId, contexts, nodes, sources, document, download, click, move, close, faults };
+  const door = () => byId("voice-door").dispatchEvent(new Event("click"));
+  const listen = () => byId("voice-listen").dispatchEvent(new Event("click"));
+  return {
+    byId,
+    contexts,
+    nodes,
+    sources,
+    document,
+    download,
+    click,
+    move,
+    close,
+    faults,
+    door,
+    listen,
+  };
 };
 const flush = async () => {
   for (let turn = 0; turn < 24; turn++) await Promise.resolve();
 };
 afterEach(() => vi.useRealTimers());
 describe("the recorded voice scene", () => {
+  it("blocks crossing a closed door and listens from either side after standing still", async () => {
+    vi.useFakeTimers();
+    const page = browser();
+    page.move(100);
+    expect(page.byId("voice-distance").value).toBe("43");
+    expect(page.byId("voice-door-help").textContent).toContain("Open the door to cross");
+    expect(page.download).not.toHaveBeenCalled();
+    page.click();
+    await flush();
+    const hall = page.nodes[3]!.gain;
+    const reader = page.nodes[8]!.gain;
+    const readerFilter = page.nodes[7]!.frequency;
+    const ownVoice = hall.setValueAtTime.mock.lastCall![0];
+    const closed = reader.setValueAtTime.mock.lastCall![0];
+    const muffled = readerFilter.setValueAtTime.mock.lastCall![0];
+    await vi.advanceTimersByTimeAsync(1499);
+    expect(page.byId("voice-listen").attributes["aria-pressed"]).toBe("false");
+    await vi.advanceTimersByTimeAsync(1);
+    expect(page.byId("voice-listen").attributes["aria-pressed"]).toBe("true");
+    expect(page.byId("voice-listening").hidden).toBe(false);
+    expect(hall.setTargetAtTime.mock.lastCall![0]).toBe(ownVoice);
+    expect(reader.setTargetAtTime.mock.lastCall![0]).toBeGreaterThan(closed);
+    expect(readerFilter.setTargetAtTime.mock.lastCall![0]).toBeGreaterThan(muffled);
+    const leaned = reader.setTargetAtTime.mock.lastCall![0];
+    page.door();
+    expect(reader.setTargetAtTime.mock.lastCall![0]).toBeGreaterThan(leaned);
+    expect(hall.setTargetAtTime.mock.lastCall![0]).toBe(ownVoice);
+    page.move(100);
+    page.door();
+    page.move(0);
+    expect(page.byId("voice-distance").value).toBe("54");
+    const hallAcrossDoor = hall.setTargetAtTime.mock.lastCall![0];
+    const courtyardOwnVoice = reader.setTargetAtTime.mock.lastCall![0];
+    await vi.advanceTimersByTimeAsync(1500);
+    expect(page.byId("voice-door-help").textContent).toContain("from the courtyard");
+    expect(hall.setTargetAtTime.mock.lastCall![0]).toBeGreaterThan(hallAcrossDoor);
+    expect(reader.setTargetAtTime.mock.lastCall![0]).toBe(courtyardOwnVoice);
+    expect(page.sources.every((source) => source.start.mock.calls.length === 1)).toBe(true);
+    page.move(100);
+    expect(page.byId("voice-listening").hidden).toBe(true);
+    page.close();
+    expect(vi.getTimerCount()).toBe(0);
+  });
+  it("keeps the listener clear of a closing leaf and offers a shortcut on the current side", async () => {
+    vi.useFakeTimers();
+    const page = browser();
+    page.door();
+    page.move(48);
+    page.door();
+    expect(page.byId("voice-distance").value).toBe("43");
+    page.door();
+    page.move(49);
+    page.door();
+    expect(page.byId("voice-distance").value).toBe("54");
+    page.move(100);
+    page.listen();
+    expect(page.byId("voice-distance").value).toBe("54");
+    await vi.advanceTimersByTimeAsync(1000);
+    page.move(55);
+    await vi.advanceTimersByTimeAsync(1000);
+    expect(page.byId("voice-listening").hidden).toBe(true);
+    await vi.advanceTimersByTimeAsync(500);
+    expect(page.byId("voice-listening").hidden).toBe(false);
+    expect(page.download).not.toHaveBeenCalled();
+    page.close();
+  });
+  it("marks overlapping speakers from their dry voices and clears marks during pauses and stop", async () => {
+    vi.useFakeTimers();
+    const page = browser();
+    page.click();
+    await flush();
+    page.nodes[1]!.waveform = 0.02;
+    page.nodes[11]!.waveform = 0.01;
+    page.contexts[0]!.currentTime = 1;
+    await vi.advanceTimersByTimeAsync(100);
+    expect(page.byId("voice-speaking-hall").hidden).toBe(false);
+    expect(page.byId("voice-speaking-friend").hidden).toBe(false);
+    expect(page.byId("voice-speaking-reader").hidden).toBe(true);
+    page.nodes[1]!.waveform = 0;
+    page.nodes[11]!.waveform = 0;
+    page.contexts[0]!.currentTime = 1.1;
+    await vi.advanceTimersByTimeAsync(100);
+    expect(page.byId("voice-speaking-hall").hidden).toBe(false);
+    page.contexts[0]!.currentTime = 1.3;
+    await vi.advanceTimersByTimeAsync(100);
+    expect(page.byId("voice-speaking-hall").hidden).toBe(true);
+    page.nodes[6]!.waveform = 0.03;
+    await vi.advanceTimersByTimeAsync(100);
+    expect(page.byId("voice-speaking-reader").hidden).toBe(false);
+    page.click();
+    expect(page.byId("voice-speaking-reader").hidden).toBe(true);
+    expect(vi.getTimerCount()).toBe(0);
+    page.close();
+  });
+  it("resumes waiting at the door after sound is stopped and played again", async () => {
+    vi.useFakeTimers();
+    const page = browser();
+    page.listen();
+    page.click();
+    await flush();
+    await vi.advanceTimersByTimeAsync(500);
+    page.click();
+    expect(vi.getTimerCount()).toBe(0);
+    page.click();
+    await flush();
+    await vi.advanceTimersByTimeAsync(1500);
+    expect(page.byId("voice-listening").hidden).toBe(false);
+    expect(page.download).toHaveBeenCalledTimes(3);
+    page.close();
+  });
   it("moves before sound, then updates a continuous mix without restarting the shared timeline", async () => {
     vi.useFakeTimers();
     const page = browser();
+    page.door();
     page.move(100);
     expect(page.contexts).toHaveLength(0);
     expect(page.download).not.toHaveBeenCalled();
@@ -129,7 +263,7 @@ describe("the recorded voice scene", () => {
       [[0.04]],
       [[0.04]],
     ]);
-    const hallGain = page.nodes[2]!.gain,
+    const hallGain = page.nodes[3]!.gain,
       outside = hallGain.setValueAtTime.mock.lastCall![0];
     expect(hallGain.setTargetAtTime).not.toHaveBeenCalled();
     page.move(0);

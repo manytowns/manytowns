@@ -95,14 +95,21 @@ small number of substantial visual moments, rather than another row of similarly
 ## Several conversations
 
 The opening links to a spatial voice example. A meeting about bridge repairs carries on in the hall
-while two characters compare a letter in the courtyard. A slider moves the listener through a pictured
-doorway between the groups. Moving changes the mix without restarting the scene.
+while two characters compare a letter in the courtyard. A slider moves the listener between the
+groups. The wooden door starts closed and must be opened to cross. Moving changes the mix without
+restarting the scene.
 The benefit is that a group can play several scenes at once, with nearby events still part of the place.
 
 Playback starts only after pressing Play and loops until stopped. All three recordings share one audio
-clock so the conversations stay together across loops. The recorded voices use the engine's distance
-and direction model, with the doorway transition smoothed for the example. This is a staged example
-with generated voices, not a live conversation. It needs no microphone.
+clock so the conversations stay together across loops. The recorded voices use the engine's distance,
+direction and wooden-door hearing model. Standing still beside either side for 1.5 seconds improves
+hearing through the closed door, as it does in a town. The Listen at door button moves to that side
+without crossing. Opening the door or moving resets listening. This is a staged example with
+generated voices, not a live conversation. It needs no microphone.
+
+Speaking marks follow each original voice before distance or door muffling, so visitors can identify
+someone talking faintly on the other side. They clear during pauses and when sound stops. More than
+one person can be marked at once. The marks do not pulse or add motion.
 
 Separate Hall and Courtyard captions and a readable transcript explain the scene without sound. The
 art and explanation remain visible without scripts. The first-evening instructions also invite players
@@ -113,7 +120,8 @@ An adversarial review of the first audio example found four problems: too much c
 on a phone, overlapping captions that hid which conversation a line belonged to, a listener route
 through an unexplained closed door, and a quiet loop tail that could look like distance taking voices
 away. The revision puts the controls close to the artwork, separates the captions, shows a traversable
-doorway and keeps pauses distinct from changes in hearing. These are design critiques, not player
+doorway and keeps pauses distinct from changes in hearing. The working closed door now keeps the
+listener on their side until opened, making listening from either side part of the example. These are design critiques, not player
 research findings.
 
 The rendered revision was checked at 320, 390, 600, 768, 1024 and 1440 pixels, and with text enlarged

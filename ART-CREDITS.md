@@ -113,6 +113,11 @@ Spritesheet Character Generator, credited under People. The folder's `CREDITS.tx
 notices and names the selected character artists; `art-sources.json` records every character layer and
 its source, license offers and hash. The images were cropped and composed at native pixel size.
 
+The matching `door-closed.png` and `door-open.png` overlays use the wooden leaf from LPC Windows &
+Doors, credited above. Its narrow rail and iron handle are cropped and spliced upright to match the
+engine's edge-on door, and cleared when open. The source is CC BY-SA 3.0; these derivatives are CC BY-SA 4.0. The
+folder's credits and source manifest retain the original notices, exact crop and source hash.
+
 From [freesound.org](https://freesound.org), all CC0: skyumori, wjtaylor, JarredGibb, Olichite,
 NeoSpica, gamer500, CastIronCarousel, samuelcable, ceich93, Qvantor and dazzamoo. File by file in
 `rpgjs/assets/sounds/CREDITS.txt`.

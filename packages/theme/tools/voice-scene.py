@@ -171,4 +171,5 @@ for notice in notices:
     credit.extend(["", "---- " + notice + " ----", "",
                    (ROOT / "assets/map-sheets/credits" / notice).read_text().strip()])
 (OUT / "CREDITS.txt").write_text("\n".join(line.rstrip() for line in "\n".join(credit).splitlines()) + "\n")
+subprocess.run(["python3", str(Path(__file__).with_name("voice-door.py"))], check=True)
 print("Composed scene.webp (640x384) and listener.png (64x64) from existing LPC art.")

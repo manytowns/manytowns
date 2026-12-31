@@ -217,6 +217,19 @@
     "props-authored-revised-seats-lights",
     "props-reviewed-medieval",
     "props-reviewed-city-inside",
-    "props-trees"
-  ]
+    "props-trees",
+    "props-doors"
+  ],
+  "door": {
+    "closed": "door-closed.png",
+    "open": "door-open.png",
+    "bounds": [323, 240, 11, 80],
+    "source": "assets/map-sheets/tilesets/props-doors.8e8c2b1b22c31c82.png",
+    "sha256": "bd189659b5c67e2fca3c251ae41ab9e3252fd0cc6fbd9cef9a1480b707f352ca",
+    "rail": [68, 17, 10, 51],
+    "handle": [97, 45, 3, 11],
+    "license": "CC-BY-SA-3.0",
+    "url": "https://opengameart.org/content/lpc-windows-doors",
+    "changes": "A native-pixel wooden rail is spliced vertically to the live engine's edge-on door size, with its original iron handle; the open state is transparent."
+  }
 }
