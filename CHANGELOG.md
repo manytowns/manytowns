@@ -10,10 +10,17 @@ What changed for people who play or run a game, newest first.
 
 ### Added
 
+- Props can declare a measured supporting surface in world pixels. Small things placed on it keep
+  that height and follow the carrier without adding ground blocking, even on one-row tables.
 - The home page demonstrates several conversations happening in one place. Walk a character by click, tap or keyboard
   to hear distance and direction, open or close the pictured door, and pause beside it to listen through it. Recorded
   speakers have captions and speaking marks; a fire and light wind complete the scene. It is set in a furnished hall
   in the evening, with a meeting round a map, and a courtyard with a bench under an apple tree.
+
+### Fixed
+
+- Explicit item fits retain their proportions and pad their frames upward to whole tiles. Untouched
+  import definitions keep their existing sizes.
 
 ## [0.4.1] - 2026-12-31
 

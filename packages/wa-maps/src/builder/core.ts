@@ -432,6 +432,18 @@ export class RoomBuilderCore {
     return name.startsWith("above-") ? this.addAboveLayer(name) : this.addTileLayer(name);
   }
 
+  /** A detail can stand between tile rows without moving its carrier's depth or collision. */
+  protected shiftedLayer(from: TileLayerHandle, offsetY = 0): TileLayerHandle {
+    if (offsetY === 0) return from;
+    if (!Number.isInteger(offsetY) || !from.layer.name.startsWith("above-")) {
+      throw new Error("a pixel offset needs a whole-pixel overhead drawing layer");
+    }
+    const [base, row] = from.layer.name.split("@");
+    const layer = this.addAboveLayer(`${base}[${this.nextLayerId}]@${row}`);
+    layer.layer.offsety = offsetY;
+    return layer;
+  }
+
   protected claimCell(
     x: number,
     y: number,
@@ -674,7 +686,7 @@ export class RoomBuilderCore {
     const rank = (order: string[], name: string): [number, number, number] => {
       const at = name.indexOf("@");
       if (at >= 0) {
-        const base = name.slice(0, at);
+        const base = name.slice(0, at).split("[")[0]!;
         const row = Number(name.slice(at + 1));
         const i = order.indexOf(base);
         return [1, row, i >= 0 ? i : order.length];

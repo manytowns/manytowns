@@ -8,6 +8,7 @@ export interface Layer {
   type: string;
   name: string;
   visible?: boolean;
+  offsety?: number;
   data?: number[];
   layers?: Layer[];
 }

@@ -26,7 +26,7 @@ import { stretched } from "../stretch.ts";
 import type { TmjMap } from "../tmj.ts";
 import { areaProps, type WamEntityCollection, type WamFile } from "../wam.ts";
 import { hasHiddenWay, shownName } from "./doors.ts";
-import { doorsInWays } from "./fronts.ts";
+import { doorsInWays, surfaceCarrier, surfaceOffset } from "./fronts.ts";
 import {
   OUTDOORS,
   placeUrl,
@@ -165,7 +165,19 @@ export function compileRoomPlan(
     });
   }
   for (const { x, y, shut } of inWays) if (shut) room.collide(x, y);
-  const small = plan.pieces.filter((piece) => piece.on);
+  for (const piece of plan.pieces.filter((piece) => piece.on)) {
+    const carrier = surfaceCarrier(plan, piece);
+    if (!carrier) continue;
+    const art = stretched(PROPS[piece.prefab]!, piece);
+    room.stampPrefab({ ...art, class: "drape" }, piece.x, piece.y, {
+      anchorRow: carrier.y,
+      drapeDetail: true,
+      onTop: true,
+      collide: false,
+      offsetY: surfaceOffset(plan, piece),
+    });
+  }
+  const small = plan.pieces.filter((piece) => piece.on && !surfaceCarrier(plan, piece));
   paintTables(
     room,
     plan.tables.map((table) => ({

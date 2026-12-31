@@ -352,6 +352,7 @@ export async function drawRoom(map: TiledMap, mapUrl: string, wam: Wam, book: Pr
   const furniture: Array<Map<number, Sprite>> = [];
 
   const order = map.layers.map(({ name }) => name);
+  const offsets = new Map<string, number>();
   // A map without one has everything under their feet.
   const people = order.includes("floorLayer") ? order.indexOf("floorLayer") : order.length;
   for (const [path, layer, visible] of allLayers(map.layers)) {
@@ -363,9 +364,11 @@ export async function drawRoom(map: TiledMap, mapUrl: string, wam: Wam, book: Pr
       : standingLayer(visible, strength);
     const { tiles } = one;
     drawn.set(path, one);
+    offsets.set(path, layer.offsety ?? 0);
     layer.data?.forEach((raw, i) => {
       if (!raw) return;
       const sprite = tileSprite(raw, i % map.width, Math.floor(i / map.width));
+      sprite.y += layer.offsety ?? 0;
       tiles.set(i, sprite);
       one.add(sprite, i);
     });
@@ -561,6 +564,7 @@ export async function drawRoom(map: TiledMap, mapUrl: string, wam: Wam, book: Pr
         on.tiles.delete(place);
         if (!raw) continue;
         const sprite = tileSprite(raw, x, y);
+        sprite.y += offsets.get(layer) ?? 0;
         on.tiles.set(place, sprite);
         on.add(sprite, place);
       }

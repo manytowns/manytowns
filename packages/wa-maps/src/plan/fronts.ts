@@ -105,12 +105,40 @@ export const isOnThis = (piece: PlanPiece, carrier: PlanPiece): boolean =>
 
 /** Low enough to put something down on, with this tile of its picture above its foot. One that is
  * dragged out deeper is a table or a counter, with a longer top. */
-function canCarry(piece: PlanPiece, at: PlanPoint): boolean {
-  const { class: kind, w, h, footprintRows, stretch } = artOf(piece)!;
+export function canCarry(piece: PlanPiece, at: PlanPoint): boolean {
+  const { class: kind, w, h, footprintRows, stretch, surfaceHeight } = artOf(piece)!;
   const across = at.x >= piece.x && at.x < piece.x + w;
   const table = kind === "prop" || (kind === "structure" && !piece.prefab.startsWith("ROOF_"));
+  if (surfaceHeight !== undefined) {
+    const row = piece.y + 1 - Math.ceil(surfaceHeight / 32);
+    return table && !piece.on && across && at.y === row;
+  }
   const isLow = h === 2 || (stretch?.down !== undefined && footprintRows >= h - 1);
   return table && !piece.on && isLow && across && at.y < piece.y && at.y > piece.y - h;
+}
+
+/** Pixel lift for an existing on/anchor attachment. Saved coordinates remain tile coordinates. */
+export function surfaceOffset(plan: Pick<MapPlan, "pieces">, piece: PlanPiece): number | undefined {
+  const carrier = surfaceCarrier(plan, piece);
+  if (!carrier) return undefined;
+  return (carrier.y - piece.y) * 32 - artOf(carrier)!.surfaceHeight!;
+}
+
+/** A measured carrier for an on/anchor attachment, or an indoor on attachment. */
+export function surfaceCarrier(
+  plan: Pick<MapPlan, "pieces">,
+  piece: PlanPiece,
+): PlanPiece | undefined {
+  if (!piece.on) return undefined;
+  const box = pieceBox(piece);
+  return plan.pieces.find(
+    (one) =>
+      one !== piece &&
+      !one.on &&
+      (piece.anchor === undefined ? !one.over : isOnThis(piece, one)) &&
+      meets(pieceBox(one), box) &&
+      artOf(one)?.surfaceHeight !== undefined,
+  );
 }
 
 /**

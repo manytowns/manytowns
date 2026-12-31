@@ -89,6 +89,17 @@ def canonical_sha256(value: Any) -> str:
     return hashlib.sha256(encoded).hexdigest()
 
 
+def surface_height_of(name: str, prefab: dict[str, Any], height: int) -> int | None:
+    """Optional supporting surface, in world pixels above the image's bottom edge."""
+    if "surfaceHeight" not in prefab:
+        return None
+    value = prefab["surfaceHeight"]
+    if type(value) is not int or not 0 < value <= height or prefab.get("class") not in ("prop", "structure"):
+        raise ApprovalError(f'{name}: "surfaceHeight" is a positive whole world-pixel height '
+                            'within a prop or structure frame')
+    return value
+
+
 def approved_config(
     source: str,
     semantic_name: str,
@@ -135,6 +146,9 @@ def approved_config(
         config["collisionFootprint"] = None if collision == "none" else collision
     if "solid" in prefab:
         config["solid"] = prefab["solid"]
+    surface = surface_height_of(semantic_name, prefab, prefab["rect"][3])
+    if surface is not None:
+        config["surfaceHeight"] = surface
     return config
 
 

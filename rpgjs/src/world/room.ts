@@ -50,6 +50,7 @@ export interface Layer {
   name: string;
   visible?: boolean;
   opacity?: number;
+  offsety?: number;
   data?: number[];
   layers?: Layer[];
   objects?: TiledObject[];
