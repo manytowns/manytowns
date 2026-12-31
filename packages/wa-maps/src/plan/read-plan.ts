@@ -5,14 +5,15 @@ import {
   type BuildingRecord,
 } from "../../packs/building-bands.ts";
 import { doorSoundOf, ROOM_ADDRESS, SHUTS_AFTER, TOUCHES } from "./doors.ts";
-import { ROOM_FLOORS, ROOM_RUGS, ROOM_WALLS } from "./compile-room.ts";
+import { ROOM_RUGS } from "./compile-room.ts";
+import { roomFloorChoices, roomWallChoices } from "./room-materials.ts";
 import { MAX_ROOMS, ROOM_SIZE } from "./edit-room.ts";
 import { MOST_CORNER } from "../../packs/bent-walls.ts";
 import type { Damage } from "../../packs/broken-walls.ts";
 import { assemblyFault, buildingParts } from "../../packs/building-footprint.ts";
 import { gamePieces } from "../game-pieces.ts";
 import { CROSSING_KINDS, crossingFault, type CrossingKind } from "../crossings.ts";
-import { gameGrounds } from "../game-props.ts";
+import { gameGrounds, gameRoomMaterials } from "../game-props.ts";
 import { GROUNDS, MAP_SIZE } from "./edit.ts";
 import {
   MAP_SLUG,
@@ -237,7 +238,9 @@ function readRoom(from: Json): RoomPlan {
   const { box, piece, area } = within(width, height);
   const walls = from["walls"];
   const floor = from["floor"];
-  if (!ROOM_WALLS.some(({ id }) => id === walls) || !ROOM_FLOORS.includes(floor as string)) {
+  const materials = gameRoomMaterials();
+  const floorIds = new Set(roomFloorChoices(materials).map(({ id }) => id));
+  if (!roomWallChoices(materials).some(({ id }) => id === walls) || !floorIds.has(floor as string)) {
     fail(`"${name}" has walls or a floor this page does not have.`);
   }
   const floors = Object.entries(
@@ -246,7 +249,7 @@ function readRoom(from: Json): RoomPlan {
       : object(from["floors"], `The floor of "${name}" could not be read.`),
   );
   for (const [letter, kind] of floors) {
-    if (!/^[a-z]$/u.test(letter) || !ROOM_FLOORS.includes(kind as string)) {
+    if (!/^[a-z]$/u.test(letter) || !floorIds.has(kind as string)) {
       fail(`"${name}" has walls or a floor this page does not have.`);
     }
   }

@@ -161,7 +161,14 @@ export function registerManagerRoutes(
   app.get("/", async (_request, reply) =>
     reply
       .type("text/html")
-      .send(managerLayout(config, "Manage", renderStaffToolsHome(), { sectionNav: false })),
+      .send(
+        managerLayout(
+          config,
+          "Manage",
+          renderStaffToolsHome(!config.setting && config.worldLists?.keepsList === true),
+          { sectionNav: false },
+        ),
+      ),
   );
   // Scoped 404: a mistyped /manager URL or stale bookmark gets the staff chrome
   // and a way back, not Fastify's bare JSON. The staff gate above still runs first.

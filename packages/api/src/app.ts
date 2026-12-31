@@ -52,6 +52,8 @@ import { registerVersionRoute } from "./routes/version.ts";
 import { registerAboutRoute } from "./routes/about.ts";
 import { registerWorldRoute } from "./routes/world.ts";
 import { listSettings, registerWorldListRoutes } from "./routes/world-lists.ts";
+import { registerSettingInquiryRoutes } from "./routes/setting-inquiries.ts";
+import { settingInquiryPage, settingInquiryReceivedPage } from "./routes/setting-inquiry-page.ts";
 import { registerPlayerArtEditorRoutes } from "./routes/player-art.ts";
 import { registerCreditsRoutes } from "./routes/credits.ts";
 import { registerRadioRoutes } from "./routes/radio.ts";
@@ -151,6 +153,12 @@ export function buildApp(deps: AppDeps) {
       redact: [
         "req.body.mt_password",
         "req.body.mt_username",
+        "req.body.groupName",
+        "req.body.role",
+        "req.body.replyEmail",
+        "req.body.message",
+        "req.body.nonce",
+        "req.body.website",
         "req.headers.authorization",
         "req.headers.x-manytowns-proxy-assertion",
         "req.headers.x-room-token",
@@ -185,6 +193,14 @@ export function buildApp(deps: AppDeps) {
   });
   const worldList = listKeptBy(db, config);
   if (worldList) registerWorldListRoutes(app, config, db, worldList);
+  if (worldList && !config.setting) {
+    app.register(async (scope) => {
+      registerSettingInquiryRoutes(scope, config, db, {
+        renderForm: settingInquiryPage,
+        renderReceived: settingInquiryReceivedPage,
+      });
+    });
+  }
   const finder = createFinder(db, config, {
     said: async () => ({ ...(await said()) }),
     keeper: worldList,

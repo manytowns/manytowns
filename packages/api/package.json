@@ -1,6 +1,6 @@
 {
   "name": "@manytowns/api",
-  "version": "0.3.1",
+  "version": "0.4.1",
   "private": true,
   "type": "module",
   "description": "Platform API \u2014 system-of-record service: what the game server asks, and the pages of players and staff.",

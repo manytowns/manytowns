@@ -13,6 +13,7 @@ import {
 } from "../../crossing/listed.ts";
 import { ownAddress, plainWords, worldAddress } from "../../crossing/other-worlds.ts";
 import { readForm } from "../../read-form.ts";
+import { MOST_SETTING_PAGE_BYTES, readSettingPageProfile } from "../../setting-page-profile.ts";
 import {
   fileUrl,
   IN_FRONT,
@@ -57,11 +58,12 @@ interface Typed {
   site: string;
   siteWords: string;
   notice: string;
+  page: string;
   isShown: boolean;
   look: Setting["look"];
 }
 const NEW: Typed = {
-  ...{ changes: "", name: "", setting: "", home: "", about: "", notice: "" },
+  ...{ changes: "", name: "", setting: "", home: "", about: "", notice: "", page: "" },
   ...{ site: "", siteWords: "" },
   ...{ isShown: true, look: {} },
 };
@@ -69,6 +71,7 @@ const typedOf = (one: Setting): Typed => ({
   ...{ changes: one.setting, name: one.name, setting: one.setting, isShown: one.isShown },
   ...{ home: one.home ?? "", about: one.about ?? "", notice: one.notice ?? "" },
   ...{ look: one.look, site: one.site ?? "", siteWords: one.siteWords ?? "" },
+  page: one.page ? JSON.stringify(one.page, null, 2) : "",
 });
 
 const websiteOf = (typed: string): string | null => {
@@ -191,6 +194,10 @@ const settingForm = (typed: Typed, has: ReadonlySet<Kind>): string => {
       </div></details>
       <label class="field"><span class="flabel">Notice or credits</span><textarea name="notice" rows="3" maxlength="${LONGEST.notice}">${esc(typed.notice)}</textarea>
         <span class="dim">Small print under it, such as who made the picture. An address that starts with https:// becomes a link. When it is long, make the first line a short one: the lines after it open with "Full credits".</span></label>
+      <details${typed.page ? " open" : ""}><summary class="mini-btn">Organizer page</summary><div class="fields" style="margin-top:1rem">
+        <label class="field"><span class="flabel">Page content as JSON</span><textarea name="page" rows="18" maxlength="${MOST_SETTING_PAGE_BYTES}" spellcheck="false">${esc(typed.page)}</textarea>
+        <span class="dim">Paste the format 1 page prepared by this setting's makers, including its screenshots and demo request choices. Use plain text and HTTPS image addresses. It is checked before saving. Leave it empty to use the ordinary setting page.</span></label>
+      </div></details>
       <label><input type="checkbox" name="isShown" value="yes"${typed.isShown ? " checked" : ""}> Show it to everybody</label>
       <div class="actions"><button class="btn-primary" type="submit">Save</button>${typed.changes ? `<a class="mini-link" href="${BASE}">Cancel</a>` : ""}</div></form>`;
 };
@@ -331,6 +338,7 @@ export function registerWorldListManagerRoutes(
         site: plainWords(form.get("site"), 300),
         siteWords: plainWords(form.get("siteWords"), LONGEST.siteWords),
         notice: linesOf(form.get("notice"), LONGEST.notice),
+        page: typeof form.get("page") === "string" ? String(form.get("page")) : "",
         isShown: form.has("isShown"),
         look: {
           ...Object.fromEntries(
@@ -379,6 +387,27 @@ export function registerWorldListManagerRoutes(
       const before = changes
         ? (await listSettings(db)).find((one) => one.setting === short)
         : undefined;
+      let page = before?.page ?? null;
+      if (form.has("page")) {
+        page = null;
+        if (typed.page.trim()) {
+          if (Buffer.byteLength(typed.page, "utf8") > MOST_SETTING_PAGE_BYTES) {
+            return refuse("The organizer page can be up to 32 KB. Shorten it and try again.");
+          }
+          let value: unknown;
+          try {
+            value = JSON.parse(typed.page);
+          } catch {
+            return refuse("The organizer page has to be valid JSON. Check it and try again.");
+          }
+          page = readSettingPageProfile(value);
+          if (!page) {
+            return refuse(
+              "The organizer page has to be a format 1 page with plain text and safe image addresses, up to 32 KB.",
+            );
+          }
+        }
+      }
       const willHave = (kind: Kind) =>
         files[kind] === undefined ? before?.has.has(kind) === true : files[kind] !== null;
       if (willHave("font") && !willHave("license")) {
@@ -407,6 +436,7 @@ export function registerWorldListManagerRoutes(
       const set = {
         ...{ name, home, isShown, look, about: about || null, notice: notice || null },
         ...{ site, siteWords: site && typed.siteWords },
+        page,
         updatedAt: new Date(),
       };
       const isSaved = await db.transaction(async (tx) => {

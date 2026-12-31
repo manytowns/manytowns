@@ -8,8 +8,16 @@ import {
   type BuildingAddition,
   type BuildingRecord,
 } from "../../packs/building-bands.ts";
-import { gameGrounds, gameJoining, gameRoofs, gameTops, gameWalls } from "../game-props.ts";
-import type { GroundPlan, MapPlan, PlanPiece } from "./map-plan.ts";
+import {
+  gameGrounds,
+  gameJoining,
+  gameRoofs,
+  gameRoomMaterials,
+  gameTops,
+  gameWalls,
+} from "../game-props.ts";
+import type { GroundPlan, MapPlan, PlanPiece, RoomPlan } from "./map-plan.ts";
+import { BOARDS, ROOM_WALLS, roomFloorChoices, roomWallChoices } from "./room-materials.ts";
 import { BARE } from "./overlays.ts";
 import { PIECES } from "./pieces.ts";
 
@@ -23,6 +31,31 @@ export function withoutLostArt(plan: MapPlan): { plan: MapPlan; lost: number } {
   };
   const pieces = (all: readonly PlanPiece[]) =>
     kept(all, ({ prefab }) => Object.hasOwn(PIECES, prefab));
+  const materials = gameRoomMaterials();
+  const floorIds = new Set(roomFloorChoices(materials).map(({ id }) => id));
+  const wallIds = new Set(roomWallChoices(materials).map(({ id }) => id));
+  const roomWithArt = (room: RoomPlan): RoomPlan => {
+    const missingFloor = !floorIds.has(room.floor);
+    const missingWalls = !wallIds.has(room.walls);
+    lost += Number(missingFloor) + Number(missingWalls);
+    const floor = missingFloor ? BOARDS : room.floor;
+    const floors = room.floors
+      ? Object.fromEntries(
+          Object.entries(room.floors).map(([letter, id]) => {
+            if (floorIds.has(id)) return [letter, id];
+            lost++;
+            return [letter, floor];
+          }),
+        )
+      : undefined;
+    return {
+      ...room,
+      floor,
+      walls: missingWalls ? ROOM_WALLS[0]!.id : room.walls,
+      ...(floors ? { floors } : {}),
+      pieces: pieces(room.pieces),
+    };
+  };
   const joining = ({ legend, rows }: GroundPlan): { joining?: GroundPlan } => {
     const left = kept(
       Object.keys(legend),
@@ -73,7 +106,7 @@ export function withoutLostArt(plan: MapPlan): { plan: MapPlan; lost: number } {
     ...rest,
     pieces: pieces(plan.pieces),
     buildings: plan.buildings.map(standing),
-    rooms: plan.rooms.map((room) => ({ ...room, pieces: pieces(room.pieces) })),
+    rooms: plan.rooms.map(roomWithArt),
     ...(plan.pictures
       ? { pictures: kept(plan.pictures, ({ picture }) => Object.hasOwn(gameGrounds(), picture)) }
       : {}),

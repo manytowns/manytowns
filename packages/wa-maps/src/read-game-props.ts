@@ -4,6 +4,7 @@ import { join } from "node:path";
 import type { PackCatalogEntry } from "../packs/catalog/schema.ts";
 import { REPO_ROOT } from "./env.ts";
 import type { GamePieces } from "./game-pieces.ts";
+import { readRoomMaterialDefinitions } from "./plan/room-materials.ts";
 import {
   DROPPED_ART,
   gameFolder,
@@ -141,12 +142,14 @@ export function readGameProps(game: string, more: string | MoreProps = {}): Game
   const grounds = gamePropFile(game, "grounds.json");
   const pieces = gamePropFile(game, "pieces.json");
   const finished = gamePropFile(game, "finished.json");
+  const groundData = isThere(grounds) ? read(grounds, GAME_GROUNDS_SCHEMA) : undefined;
   return {
     game,
     catalog: entries as PackCatalogEntry[],
     sheets: isThere(sheets) ? (read(sheets, GAME_SHEETS_SCHEMA).sheets as PropSheet[]) : [],
-    ...(isThere(grounds)
-      ? { grounds: read(grounds, GAME_GROUNDS_SCHEMA).sheets as GroundSheet[] }
+    ...(groundData ? { grounds: groundData.sheets as GroundSheet[] } : {}),
+    ...(groundData && Object.hasOwn(groundData, "roomMaterials")
+      ? { roomMaterials: readRoomMaterialDefinitions(groundData.roomMaterials, grounds) }
       : {}),
     ...(isThere(pieces) ? { pieces: readPieces(pieces) } : {}),
     ...(isThere(finished) ? { finished: readFinished(finished) } : {}),

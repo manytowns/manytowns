@@ -25,6 +25,7 @@ export * from "./npc-runtimes.ts";
 export * from "./npc-scenarios.ts";
 export * from "./npcs.ts";
 export * from "./other-worlds.ts";
+export * from "./setting-inquiries.ts";
 export * from "./papers.ts";
 export * from "./player-art.ts";
 export * from "./player-management.ts";
