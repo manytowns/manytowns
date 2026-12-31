@@ -1,4 +1,4 @@
-/** A public, schematic map. It is built from the same visible places as Travel. */
+/** A public map. Its places come from the same visible places as Travel. */
 import type { Place, PlacesHere, PlaceSpot } from "./registry/places.ts";
 import { isCanonicalRoomStoragePath } from "./registry/room-path.ts";
 
@@ -12,10 +12,27 @@ export interface NavigationRegion {
   name: string;
   /** Canonical map path, after the game's rooms.mapOf has resolved any visitor copy. */
   room: string;
-  /** All geometry uses the room's pixels. This is a schematic, not a room plan. */
+  /** All geometry uses the room's pixels. */
   bounds: { x: number; y: number; width: number; height: number };
   /** Optional public roads or other lines. Never supply hidden room geometry. */
   paths?: { points: NavigationPoint[] }[];
+  /** Explicit approval to show this whole public outdoor room to this session. */
+  background?: "published";
+}
+
+/** Added by the engine after checking approval and rendering the published map. */
+export interface NavigationPicture {
+  url: string;
+  version: string;
+  width: number;
+  height: number;
+  /** Room-pixel origin and extent of the picture, before downsampling. */
+  bounds: NavigationRegion["bounds"];
+}
+
+export interface NavigationRegionView extends NavigationRegion {
+  picture?: NavigationPicture;
+  pictureProblem?: string;
 }
 
 /** Everything here must already be safe for this session to read. */
@@ -28,7 +45,8 @@ export interface NavigationMapData {
   objective?: { label: string; placeId: string };
 }
 
-export interface NavigationMapView extends NavigationMapData {
+export interface NavigationMapView extends Omit<NavigationMapData, "regions"> {
+  regions: NavigationRegionView[];
   here: { room: string | null; region: string | null };
 }
 
@@ -134,7 +152,16 @@ function regionsOf(value: unknown): NavigationRegion[] {
         return points.length >= 2 && points.length === path.points.length ? [{ points }] : [];
       });
     seen.add(id);
-    return [{ id, name, room: found.room, bounds, ...(paths.length ? { paths } : {}) }];
+    return [
+      {
+        id,
+        name,
+        room: found.room,
+        bounds,
+        ...(paths.length ? { paths } : {}),
+        ...(found.background === "published" ? { background: "published" as const } : {}),
+      },
+    ];
   });
 }
 

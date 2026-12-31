@@ -105,6 +105,8 @@ import { registerBagRoutes } from "./bag.ts";
 import { registerHomeRoutes } from "./homes.ts";
 import { registerNavigationRoutes } from "./navigation.ts";
 import { navigationPage } from "./navigation-page.ts";
+import { createNavigationPictures } from "../navigation-pictures.ts";
+import { createNavigationRoomApproval } from "../navigation-room.ts";
 import { floorNow, registerGameFloorRoutes } from "./game-floor.ts";
 import { registerPaperRoutes } from "./papers.ts";
 import { registerGameFeedbackRoutes } from "./game-feedback.ts";
@@ -1629,6 +1631,8 @@ export function registerChatRoutes(
     placesFor,
     mapOf: game.rooms?.mapOf,
     navigation: game.navigation,
+    pictures: createNavigationPictures(config),
+    mayRender: createNavigationRoomApproval(db),
   });
   // The Travel tab's upper list: where the arrow can lead somebody in the town they are in.
   app.get<{ Querystring: { roomUrl?: string } }>("/chat/places.json", async (request, reply) => {

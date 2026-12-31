@@ -10,6 +10,9 @@ What changed for people who play or run a game, newest first.
 
 ### Added
 
+- A game's navigation map can show its published streets, buildings and placed props behind the
+  place markers. Only approved public outdoor rooms are drawn. Pictures refresh when published maps
+  or art change; missing art keeps the simple map and place list available.
 - Props can declare a measured supporting surface in world pixels. Small things placed on it keep
   that height and follow the carrier without adding ground blocking, even on one-row tables.
 - The home page demonstrates several conversations happening in one place. Walk a character by click, tap or keyboard

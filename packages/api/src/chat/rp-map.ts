@@ -1,6 +1,19 @@
 /** A map of the places the server has allowed this player to see. */
-import type { NavigationMapView, NavigationPoint, NavigationRegion } from "../navigation.ts";
-import { byId, closeOnEscape, el, fetchScreen, showScreenMessage, wa } from "./rp-screen.ts";
+import type {
+  NavigationMapView,
+  NavigationPicture,
+  NavigationPoint,
+  NavigationRegion,
+} from "../navigation.ts";
+import {
+  byId,
+  closeOnEscape,
+  el,
+  fetchScreen,
+  roomTokenHeader,
+  showScreenMessage,
+  wa,
+} from "./rp-screen.ts";
 
 type Place = NavigationMapView["places"][number];
 export interface MapMarker {
@@ -62,6 +75,86 @@ export function mapProjection(
   return (point) => ({ x: x + (point.x - left) * scale, y: y + (point.y - top) * scale });
 }
 
+/** Project both image corners through exactly the same transform as the marks. */
+export function picturePlacement(
+  bounds: NavigationPicture["bounds"],
+  project: (point: NavigationPoint) => NavigationPoint,
+): NavigationRegion["bounds"] {
+  const first = project(bounds);
+  const last = project({ x: bounds.x + bounds.width, y: bounds.y + bounds.height });
+  return { x: first.x, y: first.y, width: last.x - first.x, height: last.y - first.y };
+}
+
+const MAX_PICTURE_BYTES = 8 * 1024 * 1024;
+const MAX_CACHED_PICTURES = 3;
+
+/** Never send a room token to an arbitrary image URL, including through a redirect. */
+export function navigationPictureUrl(path: string, origin: string): string {
+  const url = new URL(path, origin);
+  if (
+    url.origin !== origin ||
+    url.username ||
+    url.password ||
+    url.search ||
+    url.hash ||
+    !/^\/chat\/map-picture\/[^/]+\/[^/]+\.png$/u.test(url.pathname)
+  )
+    throw new Error("unavailable map picture");
+  return url.href;
+}
+
+/** Stream with a byte limit even when an upstream response omits Content-Length. */
+export async function fetchNavigationPicture(
+  picture: NavigationPicture,
+  origin: string,
+  signal?: AbortSignal,
+): Promise<Blob> {
+  const url = navigationPictureUrl(picture.url, origin);
+  if (
+    !Number.isInteger(picture.width) ||
+    !Number.isInteger(picture.height) ||
+    picture.width < 1 ||
+    picture.height < 1 ||
+    picture.width > 4096 ||
+    picture.height > 4096 ||
+    picture.width * picture.height > 4_194_304
+  )
+    throw new Error("unavailable map picture");
+  const response = await fetch(url, {
+    credentials: "include",
+    mode: "same-origin",
+    redirect: "error",
+    headers: await roomTokenHeader(),
+    signal,
+  });
+  if (
+    !response.ok ||
+    response.headers.get("content-type")?.split(";")[0]?.trim() !== "image/png" ||
+    Number(response.headers.get("content-length")) > MAX_PICTURE_BYTES ||
+    !response.body
+  ) {
+    await response.body?.cancel().catch(() => undefined);
+    throw new Error("unavailable map picture");
+  }
+  const reader = response.body.getReader();
+  const chunks: ArrayBuffer[] = [];
+  let size = 0;
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      size += value.byteLength;
+      if (size > MAX_PICTURE_BYTES) throw new Error("map picture too large");
+      chunks.push(value.slice().buffer);
+    }
+    if (!size) throw new Error("empty map picture");
+    return new Blob(chunks, { type: "image/png" });
+  } finally {
+    await reader.cancel().catch(() => undefined);
+    reader.releaseLock();
+  }
+}
+
 /** A numbered label may move to keep it readable; a line still marks its true entrance. */
 export function markerLabels(points: readonly NavigationPoint[], gap = 48): NavigationPoint[] {
   const labels: NavigationPoint[] = [];
@@ -112,6 +205,67 @@ let arrowBusy = false;
 let loading = false;
 let leadAvailable = false;
 
+interface PictureLoad {
+  controller: AbortController;
+  url?: string;
+  problem?: string;
+}
+const PICTURE_UNAVAILABLE = "The map picture is unavailable. Showing the simple map.";
+
+/** A position update redraws overlays, without downloading or rendering the art again. */
+export class NavigationPictureCache {
+  private readonly loads = new Map<string, PictureLoad>();
+
+  constructor(
+    private readonly read: (picture: NavigationPicture, signal: AbortSignal) => Promise<Blob>,
+    private readonly changed: (picture: NavigationPicture) => void,
+  ) {}
+
+  private forget(key: string): void {
+    const load = this.loads.get(key);
+    if (!load) return;
+    load.controller.abort();
+    if (load.url) URL.revokeObjectURL(load.url);
+    this.loads.delete(key);
+  }
+
+  clear(): void {
+    for (const key of this.loads.keys()) this.forget(key);
+  }
+
+  get(picture: NavigationPicture): PictureLoad {
+    const key = JSON.stringify([picture.url, picture.version]);
+    const existing = this.loads.get(key);
+    if (existing) {
+      this.loads.delete(key);
+      this.loads.set(key, existing);
+      return existing;
+    }
+    const load: PictureLoad = { controller: new AbortController() };
+    this.loads.set(key, load);
+    while (this.loads.size > MAX_CACHED_PICTURES) this.forget(this.loads.keys().next().value!);
+    void this.read(picture, load.controller.signal)
+      .then((blob) => {
+        if (this.loads.get(key) !== load || load.controller.signal.aborted) return;
+        load.url = URL.createObjectURL(blob);
+        this.changed(picture);
+      })
+      .catch(() => {
+        if (this.loads.get(key) !== load || load.controller.signal.aborted) return;
+        load.problem = PICTURE_UNAVAILABLE;
+        this.changed(picture);
+      });
+    return load;
+  }
+}
+
+const pictures = new NavigationPictureCache(
+  (picture, signal) => fetchNavigationPicture(picture, window.location.origin, signal),
+  (picture) => {
+    if (selectedRegion()?.picture === picture) drawMap();
+  },
+);
+
 const selectedPlace = () => view?.places.find(({ id }) => id === selectedId);
 const selectedRegion = () => view?.regions.find(({ id }) => id === regionId);
 
@@ -150,14 +304,45 @@ function drawMap(): void {
   legend.replaceChildren();
   byId("map-figure").hidden = !region;
   byId("map-region-title").textContent = region?.name ?? "Map";
+  byId("map-picture-problem").textContent = "";
   if (!view || !region) return;
+  const background = region.picture ? pictures.get(region.picture) : undefined;
+  const rendered = background?.url ? region.picture : undefined;
+  byId("map-picture-problem").textContent =
+    region.pictureProblem ??
+    background?.problem ??
+    (background && !rendered
+      ? "Loading the map picture. The simple map is shown for now."
+      : region.background && !region.picture
+        ? PICTURE_UNAVAILABLE
+        : "");
   const markers = markersInRegion(view.places, region);
   const here = playerPoint(view, region, position);
-  const project = mapProjection(region.bounds, [
+  const project = mapProjection(rendered?.bounds ?? region.bounds, [
     ...markers.map(({ point }) => point),
     ...(here ? [here] : []),
   ]);
-  for (const path of region.paths ?? []) {
+  if (rendered && background?.url) {
+    const image = svg("image", {
+      ...picturePlacement(rendered.bounds, project),
+      href: background.url,
+      preserveAspectRatio: "none",
+      class: "map-backdrop",
+    });
+    image.addEventListener(
+      "error",
+      () => {
+        if (!background.url) return;
+        URL.revokeObjectURL(background.url);
+        delete background.url;
+        background.problem = PICTURE_UNAVAILABLE;
+        if (selectedRegion() === region) drawMap();
+      },
+      { once: true },
+    );
+    picture.append(image);
+  }
+  for (const path of rendered ? [] : (region.paths ?? [])) {
     const points = path.points.map((point) => {
       const at = project(point);
       return `${at.x},${at.y}`;
@@ -426,6 +611,7 @@ async function load(): Promise<void> {
     return;
   }
   view = read.body;
+  pictures.clear();
   regionId = view.regions.some(({ id }) => id === regionId)
     ? regionId
     : (view.here.region ?? view.regions[0]?.id ?? null);
@@ -452,6 +638,13 @@ async function load(): Promise<void> {
 
 async function start(): Promise<void> {
   closeOnEscape();
+  window.addEventListener("pagehide", () => pictures.clear());
+  window.addEventListener("pageshow", () => {
+    if (view) drawMap();
+  });
+  window.addEventListener("resize", () => {
+    if (view) drawMap();
+  });
   byId("map-close").addEventListener("click", () => wa()?.ui?.modal?.closeModal?.());
   try {
     const api = wa();

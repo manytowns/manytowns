@@ -16,6 +16,8 @@ import type { BuildTarget } from "./build-map.ts";
 
 /** The longest side a finished picture may have. */
 export const MAX_PICTURE_SIDE = 4096;
+/** Navigation never needs a full-size town texture. */
+export const MAX_OVERVIEW_SIDE = 1536;
 /** How wide one tile may be drawn. */
 export const PICTURE_TILE_SIZES = [32, 64, 96] as const;
 
@@ -45,7 +47,7 @@ export interface MapPicture {
   png: Buffer;
   width: number;
   height: number;
-  /** Things placed in the area whose art could not be read, so they are not in the picture. */
+  /** Tiles or placed things whose art could not be read, so they are not in the picture. */
   missing: number;
 }
 
@@ -111,8 +113,28 @@ interface Placed {
   art: Art;
 }
 
-async function readPng(bytes: Buffer): Promise<Art> {
-  const { data, info } = await sharp(bytes, { limitInputPixels: MAX_ART_PIXELS })
+interface OverviewBudget {
+  bytes: number;
+  pixels: number;
+}
+
+function accountArt(bytes: Buffer, budget?: OverviewBudget): Buffer {
+  if (budget && (budget.bytes += bytes.byteLength) > 64 * 1024 * 1024) {
+    throw new MapPictureError("That room has too much art for a navigation picture.");
+  }
+  return bytes;
+}
+
+async function readPng(bytes: Buffer, budget?: OverviewBudget): Promise<Art> {
+  const limit = budget ? 16_000_000 : MAX_ART_PIXELS;
+  if (budget) {
+    const metadata = await sharp(bytes, { limitInputPixels: limit }).metadata();
+    budget.pixels += (metadata.width ?? 0) * (metadata.height ?? 0);
+    if (budget.pixels > 32_000_000) {
+      throw new MapPictureError("That room has too much art for a navigation picture.");
+    }
+  }
+  const { data, info } = await sharp(bytes, { limitInputPixels: limit })
     .toColourspace("srgb")
     .ensureAlpha()
     .raw()
@@ -145,6 +167,8 @@ class Canvas {
   constructor(
     readonly width: number,
     readonly height: number,
+    readonly scaleX = 1,
+    readonly scaleY = 1,
   ) {
     this.data = Buffer.alloc(width * height * 3);
   }
@@ -159,14 +183,18 @@ class Canvas {
     opacity: number,
     from: (x: number, y: number) => number,
   ): void {
-    const endX = Math.min(width, this.width - left);
-    const endY = Math.min(height, this.height - top);
-    for (let y = Math.max(0, -top); y < endY; y += 1) {
-      for (let x = Math.max(0, -left); x < endX; x += 1) {
-        const source = from(x, y) * 4;
+    const startX = Math.max(0, Math.ceil(left * this.scaleX - 0.5));
+    const startY = Math.max(0, Math.ceil(top * this.scaleY - 0.5));
+    const endX = Math.min(this.width, Math.ceil((left + width) * this.scaleX - 0.5));
+    const endY = Math.min(this.height, Math.ceil((top + height) * this.scaleY - 0.5));
+    for (let y = startY; y < endY; y += 1) {
+      for (let x = startX; x < endX; x += 1) {
+        const u = Math.floor((x + 0.5) / this.scaleX - left);
+        const v = Math.floor((y + 0.5) / this.scaleY - top);
+        const source = from(u, v) * 4;
         const alpha = ((art.data[source + 3] ?? 0) * opacity) / 255;
         if (alpha === 0) continue;
-        const at = ((top + y) * this.width + left + x) * 3;
+        const at = (y * this.width + x) * 3;
         for (let c = 0; c < 3; c += 1) {
           const under = this.data[at + c]!;
           this.data[at + c] = Math.round(under + (art.data[source + c]! - under) * alpha);
@@ -197,7 +225,11 @@ async function readMap(
   );
   const map = JSON.parse(bytes.toString("utf8")) as RawMap;
   const whole = [map.width, map.height, map.tilewidth, map.tileheight];
-  if (whole.some((n) => !Number.isInteger(n) || n < 1) || !Array.isArray(map.layers)) {
+  if (
+    whole.some((n) => !Number.isSafeInteger(n) || n < 1) ||
+    !Array.isArray(map.layers) ||
+    !Array.isArray(map.tilesets)
+  ) {
     throw new Error("room map has an unexpected shape");
   }
   return { map, url };
@@ -233,6 +265,7 @@ async function drawTiles(
           return (top + v) * sheet.width + left + u;
         });
       }
+      if (row % 32 === 31) await breathe();
     }
     await breathe();
   }
@@ -244,17 +277,20 @@ function setOf(sets: readonly Tileset[], raw: number): Tileset | undefined {
 }
 
 /** Reads art kept by our own map storage, or by the game client, and nowhere else. */
-function artReader(target: PictureTarget, fetchImpl: typeof fetch) {
+function artReader(target: PictureTarget, fetchImpl: typeof fetch, budget?: OverviewBudget) {
   const root = mapStorageRoot(target);
   const maps = new URL(target.publicMapStorageUrl).origin;
   const play = new URL(target.playUrl).origin;
   return async (url: URL): Promise<Buffer> => {
     if (url.origin === maps || url.origin === root.origin) {
-      return fetchBoundedMapStorageBytes(
-        fetchImpl,
-        new URL(url.pathname + url.search, root),
-        target.mapStorageAuthenticationToken,
-        "placed art",
+      return accountArt(
+        await fetchBoundedMapStorageBytes(
+          fetchImpl,
+          new URL(url.pathname + url.search, root),
+          target.mapStorageAuthenticationToken,
+          "placed art",
+        ),
+        budget,
       );
     }
     if (url.origin !== play) throw new Error("placed art is kept elsewhere");
@@ -263,7 +299,7 @@ function artReader(target: PictureTarget, fetchImpl: typeof fetch) {
       signal: AbortSignal.timeout(PLAY_DEADLINE_MS),
     });
     if (!response.ok) throw new Error(`placed art returned HTTP ${response.status}`);
-    return boundedResponseBytes(response, "placed art");
+    return accountArt(await boundedResponseBytes(response, "placed art"), budget);
   };
 }
 
@@ -273,6 +309,7 @@ async function placedThings(
   wam: ServedWam,
   isShown: (x: number, y: number) => boolean,
   fetchImpl: typeof fetch,
+  budget?: OverviewBudget,
 ): Promise<{ things: Placed[]; missing: number }> {
   const entities = Object.values((wam["entities"] ?? {}) as Record<string, unknown>) as {
     x: number;
@@ -280,37 +317,42 @@ async function placedThings(
     prefabRef: { id: string };
   }[];
   if (entities.length === 0) return { things: [], missing: 0 };
-  const read = artReader(target, fetchImpl);
+  const read = artReader(target, fetchImpl, budget);
   // By id alone, as the game does: a set of props may change its name, and ids are one of a kind.
   const prefabs = new Map<string, { url: URL; depthOffset: number }>();
-  await Promise.all(
-    ((wam["entityCollections"] ?? []) as { url: string }[]).map(async ({ url }) => {
-      try {
-        const base = new URL(url);
-        const file = JSON.parse((await read(base)).toString("utf8")) as {
-          collectionName: string;
-          collection: Prefab[];
-        };
-        for (const prefab of file.collection) {
-          const id =
-            prefab.id ??
-            [file.collectionName, prefab.name, prefab.color, prefab.direction].join(":");
-          prefabs.set(id, {
-            url: new URL(prefab.imagePath, base),
-            depthOffset: prefab.depthOffset ?? 0,
-          });
-        }
-      } catch {
-        // Its things are counted as missing below.
+  const collections = (wam["entityCollections"] ?? []) as { url: string }[];
+  const load = async ({ url }: { url: string }) => {
+    try {
+      const base = new URL(url);
+      const file = JSON.parse((await read(base)).toString("utf8")) as {
+        collectionName: string;
+        collection: Prefab[];
+      };
+      if (budget && (!Array.isArray(file.collection) || file.collection.length > 10_000)) {
+        throw new Error("too many prefabs");
       }
-    }),
-  );
+      for (const prefab of file.collection) {
+        const id =
+          prefab.id ?? [file.collectionName, prefab.name, prefab.color, prefab.direction].join(":");
+        prefabs.set(id, {
+          url: new URL(prefab.imagePath, base),
+          depthOffset: prefab.depthOffset ?? 0,
+        });
+      }
+    } catch {
+      // Its things are counted as missing below.
+    }
+  };
+  // Overview assets are read in order so the byte/decode budget also bounds concurrency.
+  if (budget) {
+    for (const collection of collections) await load(collection);
+  } else await Promise.all(collections.map(load));
   const drawings = new Map<string, Promise<Art | null>>();
   const drawing = (url: URL) => {
     const known = drawings.get(url.href);
     if (known) return known;
     const art = read(url)
-      .then(readPng)
+      .then((bytes) => readPng(bytes, budget))
       .catch(() => null);
     drawings.set(url.href, art);
     return art;
@@ -420,4 +462,208 @@ export async function drawMapPicture(
     .png()
     .toBuffer();
   return { png, width, height, missing };
+}
+
+export interface MapOverview extends MapPicture {
+  /** The image covers this rectangle in the room's original pixel coordinates. */
+  bounds: { x: number; y: number; width: number; height: number };
+}
+
+/** Bound both the input work and the decoded art, not just the finished PNG. */
+function overviewLayers(map: RawMap): TileLayer[] {
+  const cells = map.width * map.height;
+  if (
+    !Number.isSafeInteger(cells) ||
+    cells > 1_000_000 ||
+    !Number.isSafeInteger(map.width * map.tilewidth) ||
+    !Number.isSafeInteger(map.height * map.tileheight) ||
+    map.tilesets.length > 128
+  ) {
+    throw new MapPictureError("That room is too large for a navigation picture.");
+  }
+  let count = 0;
+  let work = 0;
+  const walk = (layers: RawLayer[], depth: number) => {
+    if (depth > 16 || !Array.isArray(layers))
+      throw new MapPictureError("That room's layers could not be drawn.");
+    for (const layer of layers) {
+      if (++count > 128)
+        throw new MapPictureError("That room has too many layers for a navigation picture.");
+      if (layer.visible === false || layer.opacity === 0) continue;
+      const raw = layer as RawLayer & Record<string, unknown>;
+      if (
+        (layer.opacity !== undefined &&
+          (!Number.isFinite(layer.opacity) || layer.opacity < 0 || layer.opacity > 1)) ||
+        [raw["x"], raw["y"], raw["offsetx"], raw["offsety"]].some(
+          (value) => value !== undefined && value !== 0,
+        )
+      )
+        throw new MapPictureError("That room's layer positions could not be drawn.");
+      if (layer.type === "group") walk(layer.layers ?? [], depth + 1);
+      else if (layer.type === "tilelayer") {
+        work += cells;
+        if (
+          work > 4_000_000 ||
+          !Array.isArray(layer.data) ||
+          layer.data.length > cells ||
+          layer.data.some((gid) => !Number.isInteger(gid) || gid < 0 || gid > 0xffffffff) ||
+          (raw["width"] !== undefined && raw["width"] !== map.width) ||
+          (raw["height"] !== undefined && raw["height"] !== map.height)
+        )
+          throw new MapPictureError("That room's tiles could not be drawn.");
+      } else if (
+        layer.type === "imagelayer" ||
+        (Array.isArray(raw["objects"]) &&
+          raw["objects"].some((object) => object && typeof object === "object" && "gid" in object))
+      )
+        throw new MapPictureError("Some of that room's art could not be drawn.");
+    }
+  };
+  walk(map.layers, 0);
+  return tileLayers(map);
+}
+
+/**
+ * Draw published room pixels directly onto a small canvas. A large town never
+ * allocates a native-size texture just to shrink it for a phone.
+ */
+export async function drawMapOverview(
+  target: PictureTarget,
+  roomPath: string,
+  fetchImpl: typeof fetch = fetch,
+): Promise<MapOverview> {
+  let wam: ServedWam;
+  let map: RawMap;
+  let url: URL;
+  try {
+    wam = await fetchServedWam(target, roomPath, fetchImpl);
+    ({ map, url } = await readMap(target, roomPath, wam, fetchImpl));
+  } catch (error) {
+    throw new MapPictureError("That room's map could not be read. Try again in a minute.", {
+      cause: error,
+    });
+  }
+  const layers = overviewLayers(map);
+  const entities = Object.values((wam["entities"] ?? {}) as Record<string, unknown>);
+  if (
+    entities.length > 5000 ||
+    !Array.isArray(wam["entityCollections"] ?? []) ||
+    ((wam["entityCollections"] ?? []) as unknown[]).length > 32 ||
+    entities.some((entity) => {
+      if (!entity || typeof entity !== "object") return true;
+      const one = entity as { x?: unknown; y?: unknown; prefabRef?: { id?: unknown } };
+      return (
+        !Number.isFinite(one.x) || !Number.isFinite(one.y) || typeof one.prefabRef?.id !== "string"
+      );
+    })
+  )
+    throw new MapPictureError("That room's placed art could not be drawn.");
+  const bounds = {
+    x: 0,
+    y: 0,
+    width: map.width * map.tilewidth,
+    height: map.height * map.tileheight,
+  };
+  const scale = Math.min(1, MAX_OVERVIEW_SIDE / Math.max(bounds.width, bounds.height));
+  const width = Math.max(1, Math.round(bounds.width * scale));
+  const height = Math.max(1, Math.round(bounds.height * scale));
+  const canvas = new Canvas(width, height, width / bounds.width, height / bounds.height);
+  const area = { x: 0, y: 0, width: map.width, height: map.height };
+  const budget: OverviewBudget = { bytes: 0, pixels: 0 };
+  const sets = [...map.tilesets]
+    .filter((set) => Number.isSafeInteger(set.firstgid) && set.firstgid > 0)
+    .sort((a, b) => a.firstgid - b.firstgid);
+  const used = new Set<Tileset>();
+  let missing = 0;
+  for (const layer of layers) {
+    for (let i = 0; i < layer.data.length; i += 1) {
+      const raw = layer.data[i]!;
+      if (!(raw & GID_MASK)) continue;
+      const set = setOf(sets, raw);
+      if (set) used.add(set);
+      else missing += 1;
+    }
+    await breathe();
+  }
+  const art = new Map<Tileset, Art>();
+  for (const set of used) {
+    try {
+      if (
+        [set.columns, set.tilewidth, set.tileheight].some(
+          (n) => !Number.isSafeInteger(n) || n < 1,
+        ) ||
+        set.tilewidth !== map.tilewidth ||
+        set.tileheight !== map.tileheight ||
+        [set.margin ?? 0, set.spacing ?? 0].some((n) => !Number.isSafeInteger(n) || n < 0) ||
+        typeof set.image !== "string"
+      )
+        throw new Error("unsupported tileset");
+      const image = new URL(set.image, url);
+      if (image.origin !== url.origin) throw new Error("tile art is kept elsewhere");
+      const bytes = accountArt(
+        await fetchBoundedMapStorageBytes(
+          fetchImpl,
+          image,
+          target.mapStorageAuthenticationToken,
+          "tile art",
+        ),
+        budget,
+      );
+      art.set(set, await readPng(bytes, budget));
+    } catch {
+      missing += 1;
+    }
+  }
+  // A readable sheet can still name tiles outside its actual image.
+  for (const layer of layers) {
+    for (const raw of layer.data) {
+      const set = setOf(sets, raw);
+      const sheet = set && art.get(set);
+      if (!set || !sheet) continue;
+      const local = (raw & GID_MASK) - set.firstgid;
+      const right =
+        (set.margin ?? 0) +
+        (local % set.columns) * (set.tilewidth + (set.spacing ?? 0)) +
+        set.tilewidth;
+      const bottom =
+        (set.margin ?? 0) +
+        Math.floor(local / set.columns) * (set.tileheight + (set.spacing ?? 0)) +
+        set.tileheight;
+      if (
+        right > sheet.width ||
+        bottom > sheet.height ||
+        ((raw & FLIP_D) !== 0 && map.tilewidth !== map.tileheight)
+      )
+        missing += 1;
+    }
+    await breathe();
+  }
+  const placed = await placedThings(target, wam, () => true, fetchImpl, budget);
+  missing += placed.missing;
+  const draw = (over: boolean) =>
+    drawTiles(
+      canvas,
+      map,
+      layers.filter(({ overPeople }) => overPeople === over),
+      area,
+      art,
+      sets,
+    );
+  await draw(false);
+  for (const { x, y, art: piece } of placed.things) {
+    canvas.lay(
+      piece,
+      Math.round(x),
+      Math.round(y),
+      piece.width,
+      piece.height,
+      1,
+      (u, v) => v * piece.width + u,
+    );
+  }
+  await draw(true);
+  const png = await sharp(canvas.data, { raw: { width, height, channels: 3 } })
+    .png()
+    .toBuffer();
+  return { png, width, height, bounds, missing };
 }

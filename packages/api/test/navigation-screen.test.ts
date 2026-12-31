@@ -1,12 +1,21 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import {
+  fetchNavigationPicture,
   mapProjection,
   markerLabels,
   markersInRegion,
+  NavigationPictureCache,
+  navigationPictureUrl,
+  picturePlacement,
   playerPoint,
   regionForPlace,
 } from "../src/chat/rp-map.ts";
-import type { NavigationMapView, NavigationRegion } from "../src/navigation.ts";
+import type { NavigationMapView, NavigationPicture, NavigationRegion } from "../src/navigation.ts";
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+  vi.restoreAllMocks();
+});
 
 const town: NavigationRegion = {
   id: "town",
@@ -120,5 +129,160 @@ describe("map projection", () => {
         expect(Math.hypot(label.x - other.x, label.y - other.y)).toBeGreaterThanOrEqual(48);
       }
     }
+  });
+
+  it.each([
+    { width: 320, height: 190 },
+    { width: 640, height: 400 },
+    { width: 1100, height: 688 },
+  ])("aligns image corners and center in a $width by $height viewport", (viewport) => {
+    const bounds = { x: -128, y: -96, width: 1920, height: 1024 };
+    const project = mapProjection(bounds, [{ x: 2200, y: 1100 }]);
+    const image = picturePlacement(bounds, project);
+    const scale = Math.min(viewport.width / 640, viewport.height / 400);
+    const offset = {
+      x: (viewport.width - 640 * scale) / 2,
+      y: (viewport.height - 400 * scale) / 2,
+    };
+    // A downsampled PNG and its overlay use the same room-pixel extent, including overscan.
+    const png = { width: 960, height: 512 };
+    for (const fraction of [
+      { x: 0, y: 0 },
+      { x: 1, y: 0 },
+      { x: 0, y: 1 },
+      { x: 1, y: 1 },
+      { x: 0.5, y: 0.5 },
+    ]) {
+      const pixel = { x: fraction.x * png.width, y: fraction.y * png.height };
+      const roomPoint = {
+        x: bounds.x + fraction.x * bounds.width,
+        y: bounds.y + fraction.y * bounds.height,
+      };
+      const marker = project(roomPoint);
+      const imagePoint = {
+        x: image.x + (pixel.x / png.width) * image.width,
+        y: image.y + (pixel.y / png.height) * image.height,
+      };
+      expect(offset.x + marker.x * scale).toBeCloseTo(offset.x + imagePoint.x * scale);
+      expect(offset.y + marker.y * scale).toBeCloseTo(offset.y + imagePoint.y * scale);
+    }
+  });
+});
+
+describe("navigation pictures", () => {
+  const origin = "https://play.example.com";
+  const picture: NavigationPicture = {
+    url: "/chat/map-picture/town/version.png",
+    version: "version",
+    width: 960,
+    height: 512,
+    bounds: { x: -128, y: -96, width: 1920, height: 1024 },
+  };
+
+  it("accepts only the navigation picture path on this origin", () => {
+    expect(navigationPictureUrl(picture.url, origin)).toBe(`${origin}${picture.url}`);
+    expect(navigationPictureUrl("/chat/map-picture/maps%2Ftown.wam/version.png", origin)).toContain(
+      "maps%2Ftown.wam",
+    );
+    for (const url of [
+      "https://example.com/chat/map-picture/town/version.png",
+      "/staff/map-picture/town/version.png",
+      `${picture.url}?room=maps/private.wam`,
+      `${picture.url}#fragment`,
+    ])
+      expect(() => navigationPictureUrl(url, origin)).toThrow();
+  });
+
+  it("fetches the PNG with room authentication and refuses redirects", async () => {
+    vi.stubGlobal("window", { WA: { player: { userRoomToken: "test-room-session" } } });
+    const fetch = vi.fn(
+      async () =>
+        new Response(new Uint8Array([137, 80, 78, 71]), {
+          headers: { "content-type": "image/png" },
+        }),
+    );
+    vi.stubGlobal("fetch", fetch);
+    const blob = await fetchNavigationPicture(picture, origin);
+    expect(blob.size).toBe(4);
+    expect(blob.type).toBe("image/png");
+    expect(fetch).toHaveBeenCalledExactlyOnceWith(
+      `${origin}${picture.url}`,
+      expect.objectContaining({
+        credentials: "include",
+        mode: "same-origin",
+        redirect: "error",
+        headers: { "X-Room-Token": "test-room-session" },
+      }),
+    );
+  });
+
+  it.each([
+    () => new Response("unavailable", { status: 404 }),
+    () => new Response("not a picture", { headers: { "content-type": "text/html" } }),
+    () => new Response(new Uint8Array(), { headers: { "content-type": "image/png" } }),
+    () =>
+      new Response(new Uint8Array(8 * 1024 * 1024 + 1), {
+        headers: { "content-type": "image/png" },
+      }),
+    () =>
+      new Response(new Uint8Array([1]), {
+        headers: {
+          "content-type": "image/png",
+          "content-length": String(8 * 1024 * 1024 + 1),
+        },
+      }),
+  ])("rejects unavailable, non-image, empty or oversized responses", async (response) => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => response()),
+    );
+    await expect(fetchNavigationPicture(picture, origin)).rejects.toThrow();
+  });
+
+  it("reuses a pending or loaded picture across redraws and releases it on close", async () => {
+    let finish!: (blob: Blob) => void;
+    const read = vi.fn(
+      (_picture: NavigationPicture, _signal: AbortSignal) =>
+        new Promise<Blob>((resolve) => {
+          finish = resolve;
+        }),
+    );
+    const changed = vi.fn();
+    const create = vi.spyOn(URL, "createObjectURL").mockReturnValue("blob:town");
+    const revoke = vi.spyOn(URL, "revokeObjectURL").mockImplementation(() => undefined);
+    const cache = new NavigationPictureCache(read, changed);
+    const load = cache.get(picture);
+    expect(cache.get(picture)).toBe(load);
+    expect(read).toHaveBeenCalledTimes(1);
+    finish(new Blob(["pixels"]));
+    await vi.waitFor(() => expect(load.url).toBe("blob:town"));
+    expect(cache.get(picture)).toBe(load);
+    expect(create).toHaveBeenCalledTimes(1);
+    expect(changed).toHaveBeenCalledExactlyOnceWith(picture);
+    cache.clear();
+    expect(read.mock.calls[0]![1].aborted).toBe(true);
+    expect(revoke).toHaveBeenCalledExactlyOnceWith("blob:town");
+  });
+
+  it("discards a stale load and bounds the number of retained pictures", async () => {
+    const finish: Array<(blob: Blob) => void> = [];
+    const read = vi.fn(
+      (_picture: NavigationPicture, _signal: AbortSignal) =>
+        new Promise<Blob>((resolve) => {
+          finish.push(resolve);
+        }),
+    );
+    const changed = vi.fn();
+    const create = vi.spyOn(URL, "createObjectURL").mockReturnValue("blob:town");
+    const cache = new NavigationPictureCache(read, changed);
+    const first = cache.get(picture);
+    for (const version of ["two", "three", "four"]) cache.get({ ...picture, version });
+    expect(first.controller.signal.aborted).toBe(true);
+    cache.clear();
+    for (const resolve of finish) resolve(new Blob(["stale pixels"]));
+    await Promise.resolve();
+    expect(create).not.toHaveBeenCalled();
+    expect(changed).not.toHaveBeenCalled();
+    expect(read.mock.calls.every(([, signal]) => signal.aborted)).toBe(true);
   });
 });

@@ -33,5 +33,9 @@ describe("the shared navigation screen in a game without map configuration", () 
     expect(data.statusCode).toBe(401);
     expect(data.headers["cache-control"]).toBe("private, no-store");
     expect(data.json()).toEqual({ error: "unauthenticated" });
+    const picture = await app.inject(`/chat/map-picture/town/${"a".repeat(64)}.png`);
+    expect(picture.statusCode).toBe(401);
+    expect(picture.headers["cache-control"]).toBe("private, no-store");
+    expect(picture.headers.vary).toBe("x-room-token");
   });
 });
