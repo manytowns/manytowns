@@ -136,6 +136,29 @@ account](a-game.md#without-an-account) are only counted all together.
 Two games can run on one server. In the second one's `.env`, choose ports nobody else has: `HTTP_PORT`, such
 as `127.0.0.1:8081`, and `PLATFORM_DB_PORT`, such as `5434`. A game on 0.1.1 or older can be the first one.
 
+## Setting inquiries
+
+A directory with `site.worldLists.keepsList` and no setting can offer a private inquiry form on a
+published setting page. Staff enable it by supplying that setting's page content. Its chapter form is
+at `/settings/<setting>/contact`; an optional organization form is at `/settings/<setting>/network`.
+Only `POST /settings/<setting>/inquiries` is opened through the public proxy.
+
+Requests go into **Manage → Setting inquiries**, on the app address. Only signed-in staff and GMs can
+read them or change their status. Check that inbox: this feature does not send email or a notification.
+Saving a status does not reply to the requester. Contact details stay in the database and private
+staff pages; they are not in the public setting or world lists.
+
+Forms require the play address as their browser source, a signed form token that expires after 30
+minutes, bounded fields, and an empty spam-trap field. Repeating the same submitted form does not
+create a second request. Rotating the proxy assertion secret expires open forms; saved requests stay.
+
+The API limits each socket peer to 300 submissions an hour and its process to 600. These counters reset
+when it restarts and are not shared across replicas. The public proxy adds a 30-per-minute peer limit
+with a burst of 60. Behind an HTTPS proxy, many visitors can share one peer address and bucket. These
+are generous backstops, not visitor-specific limits. Add those at your trusted outer proxy if needed,
+after configuring which proxy addresses and forwarded headers it trusts. Do not take an arbitrary
+client's `X-Forwarded-For` header as its identity.
+
 ## Mobile controls
 
 The interaction prompt sits at the bottom on a phone. A game can suggest a thumb button opposite the

@@ -92,6 +92,13 @@
       "when": 1798604178677,
       "tag": "0012_card_front_pictures",
       "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1798676974793,
+      "tag": "0013_setting_organizer_pages",
+      "breakpoints": true
     }
   ]
 }

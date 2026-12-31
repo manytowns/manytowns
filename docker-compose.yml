@@ -390,6 +390,17 @@ services:
       traefik.http.routers.world-lists.entryPoints: "web"
       traefik.http.routers.world-lists.priority: "400"
       traefik.http.routers.world-lists.service: "platform-app"
+      # Only this public form POST reaches the API; other setting mutations remain private.
+      traefik.http.routers.setting-inquiries.rule: "Host(`${PLAY_DOMAIN}`) && PathRegexp(`^/settings/[a-z0-9]+(-[a-z0-9]+)*/inquiries$$`) && Method(`POST`)"
+      traefik.http.routers.setting-inquiries.entryPoints: "web"
+      traefik.http.routers.setting-inquiries.priority: "401"
+      traefik.http.routers.setting-inquiries.service: "platform-app"
+      traefik.http.routers.setting-inquiries.middlewares: "setting-inquiries-limit@docker"
+      # Counts socket peers. Behind an HTTPS proxy, visitors can share a bucket;
+      # keep this generous and apply visitor limits at that trusted outer edge.
+      traefik.http.middlewares.setting-inquiries-limit.ratelimit.average: "30"
+      traefik.http.middlewares.setting-inquiries-limit.ratelimit.period: "1m"
+      traefik.http.middlewares.setting-inquiries-limit.ratelimit.burst: "60"
       traefik.http.middlewares.authentik-fa.forwardauth.address: "http://authentik-server:9000/outpost.goauthentik.io/auth/traefik"
       traefik.http.middlewares.authentik-fa.forwardauth.trustForwardHeader: "true"
       # Regex mode strips every matching client header before copying only a

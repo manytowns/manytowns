@@ -1,0 +1,222 @@
+import { existsSync } from "node:fs";
+import Fastify from "fastify";
+import { describe, expect, it } from "vitest";
+import type { ApiConfig } from "../src/config.ts";
+import { sendPublicPage } from "../src/routes/public-page.ts";
+import { settingPage } from "../src/routes/setting-page.ts";
+import type { Setting } from "../src/routes/world-lists.ts";
+import { settingPageProfileFixture } from "./support/setting-page-profile-fixture.ts";
+
+const root = new URL("../../../", import.meta.url);
+const config = {
+  brandName: "Manytowns",
+  playUrl: "https://play.example.com",
+  appExternalUrl: "https://app.example.com",
+  hasAboutPage: true,
+  worldLists: { keepsList: true },
+} as ApiConfig;
+
+const setting = (change: Partial<Setting> = {}): Setting => ({
+  setting: "mill-valley",
+  name: "The mill valley",
+  home: "https://play.mill.example",
+  about: "Stories beside the river, with room for a chapter or troupe.",
+  site: "https://mill.example/setting",
+  siteWords: "About the mill valley",
+  notice: "Example art notice (https://mill.example/art).",
+  isShown: true,
+  look: {},
+  page: null,
+  updatedAt: new Date("2026-01-01T00:00:00Z"),
+  has: new Set(),
+  ...change,
+});
+
+const read = async (one = setting()) => {
+  const app = Fastify();
+  app.get("/settings/:setting", (_request, reply) =>
+    sendPublicPage(reply, config, settingPage(one)),
+  );
+  const response = await app.inject({ url: `/settings/${one.setting}` });
+  await app.close();
+  return response;
+};
+
+describe("a setting's organizer page", () => {
+  it("shows the setting's explicit evidence and inquiry path without a public demo promise", async () => {
+    const page = settingPageProfileFixture();
+    page.network = {
+      title: "Evaluate this across an organization",
+      text: "An organization-wide evaluation is a separate conversation.",
+      button: "Discuss an organization evaluation",
+    };
+    const { body, headers } = await read(setting({ page }));
+    expect(body).toContain(page.headline);
+    expect(body).toContain(page.hero.alt);
+    expect(body).toContain('href="/settings/mill-valley/contact"');
+    expect(body).toContain('href="/settings/mill-valley/network"');
+    expect(body).not.toContain("<script");
+    expect(body).not.toContain('href="#organizers"');
+    expect(headers["content-security-policy"]).toContain(
+      "img-src 'self' https://play.mill.example https://play.example.com;",
+    );
+    expect(headers["content-security-policy"]).toContain("form-action 'none'");
+    for (const [, fragment] of body.matchAll(/href="#([^" ]+)"/gu)) {
+      expect(body, `Missing target for #${fragment}`).toContain(`id="${fragment}"`);
+    }
+  });
+
+  it("keeps profile words escaped, full image access and complete setting credits", async () => {
+    const page = settingPageProfileFixture();
+    page.headline = 'A "shared" <world>';
+    page.proof[0]!.text = "A <script> is a word here & no markup runs.";
+    const { body } = await read(setting({ page }));
+    expect(body).toContain("A &quot;shared&quot; &lt;world&gt;");
+    expect(body).toContain("A &lt;script&gt; is a word here &amp; no markup runs.");
+    expect(body).toContain('href="https://play.example.com/theme/chapter/scene.webp"');
+    expect(body).toContain("Full image");
+    expect(body).toContain("Example art notice");
+    expect(body).not.toContain("<script>");
+  });
+
+  it("keeps organizer and player paths usable without a script", async () => {
+    const { statusCode, body, headers } = await read();
+    expect(statusCode).toBe(200);
+    expect(headers["cache-control"]).toBe("no-store");
+    expect(headers["content-security-policy"]).toContain("default-src 'none'");
+    expect(headers["content-security-policy"]).toContain("form-action 'none'");
+    expect(headers["content-security-policy"]).not.toContain("script-src");
+    expect(body).not.toContain("<script");
+    expect(body).toContain('href="#organizers"');
+    expect(body).toContain('href="#players"');
+    for (const [, fragment] of body.matchAll(/href="#([^" ]+)"/gu)) {
+      expect(body, `Missing target for #${fragment}`).toContain(`id="${fragment}"`);
+    }
+    expect(body).not.toContain("github.com/manytowns/anytown");
+  });
+
+  it("identifies this setting in the page and shared-link metadata", async () => {
+    const { body } = await read();
+    expect(body).toContain("The mill valley");
+    expect(body).toContain(
+      '<meta property="og:url" content="https://play.example.com/settings/mill-valley">',
+    );
+    expect(body).toMatch(/<meta property="og:description" content="[^"]{20,}">/u);
+  });
+
+  it("escapes the setting's text and keeps complete notices and their links", async () => {
+    const notice = `${"Art and terms belong to the makers. ".repeat(35)}https://mill.example/art END OF NOTICE.`;
+    const { body } = await read(
+      setting({
+        name: 'Mill <b>valley</b> "and" friends',
+        about: 'A <script>alert("story")</script> & rules.',
+        siteWords: "About <b>the setting</b>",
+        notice,
+      }),
+    );
+    expect(body).toContain("Mill &lt;b&gt;valley&lt;/b&gt; &quot;and&quot; friends");
+    expect(body).toContain("A &lt;script&gt;alert(&quot;story&quot;)&lt;/script&gt; &amp; rules.");
+    expect(body).toContain("About &lt;b&gt;the setting&lt;/b&gt;");
+    expect(body).toContain("END OF NOTICE.");
+    expect(body).toContain('href="https://mill.example/art"');
+    expect(body).not.toContain('<script>alert("story")</script>');
+    expect(body).not.toContain("<b>the setting</b>");
+    expect(body).toContain("Art and terms belong to the makers. ".repeat(35));
+  });
+
+  it.each([
+    ["ordinary", null],
+    ["profile", settingPageProfileFixture()],
+  ] as const)("keeps named HTTPS and balanced credit links on the %s page", async (_kind, page) => {
+    const credits = "https://art.example.com/people_(edited).txt?part=people&license=share-alike";
+    const notice = [
+      "Art by millers.",
+      `[People & <makers> credits](${credits}).`,
+      "Source: (https://art.example.com/source_(edited)).",
+      "[Unsafe](javascript:alert(1)) [Private](https://name:secret@example.com/credits)",
+      "[Plain](http://art.example.com/credits) <img src=x onerror=alert(1)>",
+    ].join("\n");
+    const { body, headers } = await read(setting({ page, notice }));
+    expect(body).toContain(
+      `<a href="${credits.replaceAll("&", "&amp;")}" rel="noopener">People &amp; &lt;makers&gt; credits</a>.`,
+    );
+    expect(body).toContain(
+      'Source: (<a href="https://art.example.com/source_(edited)" rel="noopener">https://art.example.com/source_(edited)</a>).',
+    );
+    expect(body).toContain("[Unsafe](javascript:alert(1))");
+    expect(body).toContain("[Private](https://name:secret@example.com/credits)");
+    expect(body).toContain("[Plain](http://art.example.com/credits)");
+    expect(body).toContain("&lt;img src=x onerror=alert(1)&gt;");
+    expect(body).not.toContain('href="javascript:');
+    expect(body).not.toContain('href="https://name:secret@');
+    expect(body).not.toContain('href="http://art.example.com/credits"');
+    expect(body).not.toContain("<img src=x");
+    expect(headers["content-security-policy"]).toContain("default-src 'none'");
+    expect(headers["content-security-policy"]).toContain("form-action 'none'");
+    expect(headers["content-security-policy"]).not.toContain("script-src");
+  });
+
+  it("uses the supplied website label and offers existing worlds separately", async () => {
+    const { body } = await read();
+    expect(body).toContain('href="https://mill.example/setting"');
+    expect(body).toContain("About the mill valley");
+    expect(body).toContain('href="https://play.mill.example/worlds"');
+    expect(body).toContain('href="https://play.mill.example"');
+  });
+
+  it("keeps an address in the introduction readable without an injected mail script", async () => {
+    const { body } = await read(setting({ about: "Ask your group at host@example.com." }));
+    expect(body).toMatch(
+      /<!--email_off-->[\s\S]*<p class="lead">Ask your group at host@example\.com\.<\/p>[\s\S]*<!--\/email_off-->/u,
+    );
+  });
+
+  it("keeps a coming-soon setting useful without inventing a world entry", async () => {
+    const { body } = await read(setting({ home: null }));
+    expect(body).toContain("World list coming soon");
+    expect(body).toContain('href="#organizers"');
+    expect(body).toContain('href="https://mill.example/setting"');
+    expect(body).not.toContain('href="null');
+    expect(body).not.toContain('href="https://play.mill.example');
+    expect(body).not.toContain('/theme/logo.webp" alt="The mill valley');
+  });
+
+  it("uses versioned setting artwork and retains its font license", async () => {
+    const { body } = await read(
+      setting({ has: new Set(["banner", "phone", "logo", "font", "license"]) }),
+    );
+    expect(body).toContain("/settings/mill-valley/banner-1767225600000.webp");
+    expect(body).toContain("/settings/mill-valley/logo-1767225600000.webp");
+    expect(body).toContain("/settings/mill-valley/font-1767225600000.woff2");
+    expect(body).toContain("/settings/mill-valley/license-1767225600000.txt");
+  });
+
+  it("keeps a mark-only font out of the heading while retaining its license", () => {
+    const fonts = new Set(["font", "license"] as const);
+    const heading = settingPage(setting({ has: fonts }));
+    const markOnly = settingPage(setting({ has: fonts, look: { isFontForMark: true } }));
+    expect(heading.body).toMatch(/--setting-font\s*:/u);
+    expect(markOnly.body).not.toMatch(/--setting-font\s*:/u);
+    expect(markOnly.body).toContain("/settings/mill-valley/font.woff2");
+    expect(markOnly.body).toContain("/settings/mill-valley/license.txt");
+  });
+
+  it("offers no player shortcut when neither a home nor a setting website exists", () => {
+    const page = settingPage(setting({ home: null, site: null, siteWords: null }));
+    expect(page.actions).toContain('href="#organizers"');
+    expect(page.actions).not.toContain('href="#players"');
+    expect(page.actions).not.toContain("Find a world");
+    expect(page.body).not.toContain('href="null');
+  });
+
+  it("keeps all illustrative engine pictures available in the theme", async () => {
+    const { body } = await read(setting({ home: null, site: null, siteWords: null }));
+    const pictures = [...body.matchAll(/\/theme\/((?:about|art)\/[^"')? ]+)/gu)].map(
+      ([, path]) => path!,
+    );
+    expect(pictures.length).toBeGreaterThan(0);
+    for (const path of new Set(pictures)) {
+      expect(existsSync(new URL(`packages/theme/manytowns/${path}`, root)), path).toBe(true);
+    }
+  });
+});
