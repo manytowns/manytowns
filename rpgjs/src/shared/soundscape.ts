@@ -24,10 +24,19 @@ export interface SoundscapeCue extends SoundscapeTrack {
   interval: { min: number; max: number };
 }
 
+export interface SoundscapeEvent extends SoundscapeTrack {
+  /** Opaque identity of this occurrence, distinct from another use of the recording. */
+  key: string;
+  /** A short remaining delivery window, measured when the profile is read. */
+  remainingMs: number;
+}
+
 export interface Soundscape {
   id: string;
   loops: SoundscapeLoop[];
   cues: SoundscapeCue[];
+  /** Oldest to newest. Only the newest unseen event is considered; there is no backlog. */
+  events?: SoundscapeEvent[];
   /** A game-supplied rain bed replaces native rain only; wind and thunder remain. */
   weatherRain?: "replace";
   /** Omitted: the existing room's fire sounds. These controls never change its light. */
@@ -139,6 +148,20 @@ export function parseSoundscape(value: unknown): Soundscape | null {
     ids.add(base.id);
     cues.push({ ...base, interval: { min: interval.min, max: interval.max } });
   }
+  const events: SoundscapeEvent[] = [];
+  if (one.events !== undefined) {
+    if (!Array.isArray(one.events) || one.events.length > 4) return null;
+    const seen = new Set<string>();
+    for (const value of one.events) {
+      const base = track(value);
+      const event = own(value);
+      if (!base || !event || !word(event.key) || !finite(event.remainingMs, 0, 15_000)) return null;
+      const identity = JSON.stringify([base.id, event.key]);
+      if (seen.has(identity)) return null;
+      seen.add(identity);
+      events.push({ ...base, key: event.key, remainingMs: event.remainingMs });
+    }
+  }
   let fire: Soundscape["fire"];
   if (one.fire !== undefined) {
     const policy = own(one.fire);
@@ -164,6 +187,7 @@ export function parseSoundscape(value: unknown): Soundscape | null {
     id: one.id,
     loops,
     cues,
+    ...(one.events !== undefined ? { events } : {}),
     ...(one.weatherRain === "replace" ? { weatherRain: "replace" } : {}),
     ...(fire ? { fire } : {}),
   };

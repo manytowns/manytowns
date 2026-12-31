@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { parseSoundscape, type Soundscape } from "../../../rpgjs/src/shared/soundscape.ts";
+import type { SoundscapeEvent } from "../src/game/soundscape.ts";
 
 const profile: Soundscape = {
   id: "workroom",
@@ -14,6 +15,15 @@ const profile: Soundscape = {
     },
   ],
   fire: { minimumRadius: 110, sources: ["tile:1,2", "prop:one"] },
+};
+const event: SoundscapeEvent = {
+  id: "notice",
+  url: "/chat/audio/notice.mp3",
+  channel: "ambience",
+  volume: 0.1,
+  key: "scene-change-one",
+  remainingMs: 15_000,
+  at: { x: 64, y: 96, nearRadius: 32, farRadius: 640 },
 };
 
 describe("soundscape answers", () => {
@@ -107,5 +117,46 @@ describe("soundscape answers", () => {
     for (const weatherRain of [true, false, "mute-all", null, 1])
       expect(parseSoundscape({ ...profile, weatherRain })).toBeNull();
     expect(parseSoundscape(profile)).not.toHaveProperty("weatherRain");
+  });
+
+  it("keeps fresh one-shot events optional and reconstructs only their bounded public shape", () => {
+    expect(parseSoundscape({ ...profile, events: [] })?.events).toEqual([]);
+    expect(parseSoundscape({ ...profile, events: [event] })?.events).toEqual([event]);
+    expect(parseSoundscape({ ...profile, events: [{ ...event, remainingMs: 0 }] })?.events).toEqual(
+      [{ ...event, remainingMs: 0 }],
+    );
+    expect(
+      parseSoundscape({
+        ...profile,
+        events: [{ ...event, hidden: "not public", loopStart: 3, interval: { min: 10, max: 20 } }],
+      })?.events,
+    ).toEqual([event]);
+    expect(parseSoundscape(profile)).not.toHaveProperty("events");
+  });
+
+  it("allows a recording in distinct occurrences but refuses duplicate event identities", () => {
+    const events = Array.from({ length: 4 }, (_, i) => ({ ...event, key: `moment-${i}` }));
+    expect(parseSoundscape({ ...profile, events })?.events).toEqual(events);
+    expect(parseSoundscape({ ...profile, events: [event, event] })).toBeNull();
+  });
+
+  it("rejects malformed event arrays, clocks, keys and unsafe recordings", () => {
+    for (const events of [
+      null,
+      {},
+      [null],
+      [{ ...event, key: "" }],
+      [{ ...event, key: "not\na key" }],
+      [{ ...event, key: "x".repeat(161) }],
+      [{ ...event, remainingMs: -1 }],
+      [{ ...event, remainingMs: 15_001 }],
+      [{ ...event, remainingMs: Infinity }],
+      [{ ...event, remainingMs: "1000" }],
+      [{ ...event, url: "https://example.com/notice.mp3" }],
+      [{ ...event, volume: 2 }],
+      [{ ...event, at: { x: 1, y: 2, nearRadius: 10, farRadius: 3 } }],
+      Array.from({ length: 5 }, (_, i) => ({ ...event, key: String(i) })),
+    ])
+      expect(parseSoundscape({ ...profile, events })).toBeNull();
   });
 });

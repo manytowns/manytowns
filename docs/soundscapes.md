@@ -41,6 +41,41 @@ own saved levels; voices keep their existing controls. Music quietens while a mo
 occasional cues wait. For an ending, a game can return quieter loop volumes and remove music/cues
 without changing the profile ID. Refreshes after `manytowns-game` events pick up the new answer.
 
+## Short events
+
+A game can also supply an optional `events` array for a sound associated with a just-completed
+action. This is separate from random `cues` and does not schedule a clock or advance game state:
+
+```ts
+events: [{
+  id: "notice", key: "opaque-occurrence-key", remainingMs: 10_000,
+  url: "/chat/audio/notice.v1.mp3", channel: "ambience", volume: 0.04,
+  at: { x: 320, y: 160, nearRadius: 32, farRadius: 960 },
+}],
+```
+
+The game supplies an opaque, distinct `key` for each occurrence and the remaining delivery window
+in milliseconds, from zero to 15,000. Calculate the remaining window from saved authoritative state;
+do not renew it when a profile is requested. An event's identity is `(id, key)`, so a recording can be
+used for distinct occurrences. A profile allows up to four distinct identities, ordered oldest to
+newest. The player consumes all new identities and considers only the newest one: events do not queue.
+
+Delivery time is counted conservatively from the start of the profile request. An expired response
+or decode stays silent. The first fresh response on entering a room may play, but subsequent reads,
+room changes and reloads do not repeat the event. The browser keeps the last 128 consumed identities,
+scoped to the game's pages origin and path, in memory and best-effort session storage. Keys must
+therefore identify the occurrence across its room copies; a new playthrough needs new occurrence
+keys. This is a delivery convenience, not an authoritative record of whether a person heard a sound.
+
+Events use the existing sound output, channel level and distance/wall/door hearing model. An event
+received while muted, locked by autoplay or outside hearing is consumed silently and does not play
+on unlock or when someone walks closer. A conversation does not suppress a fresh event; its gain
+is reduced to 35 percent while the modal is open. An event takes priority over an ordinary random
+cue, which fades away or aborts its pending load. Only the newest fresh event can wait for that
+occupied slot; expiry, room departure or removal from the next profile discards it. Removing an
+active event also fades its source. Include events only for the audience and scene that may hear
+them, and remove them at endings where they no longer belong.
+
 When a game supplies its own rain bed, `weatherRain: "replace"` suppresses the engine's rain sound
 without suppressing native wind or thunder. Omit it to keep the ordinary weather mix. Remove the
 flag along with the custom rain loop when the story or scene becomes dry.

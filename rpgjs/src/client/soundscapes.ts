@@ -7,6 +7,7 @@ import { ambienceVolume, musicVolume, worldSounds } from "./settings";
 import { sound, soundPlace } from "./sound";
 import {
   soundscapeController,
+  storedSoundscapeEvents,
   type SoundscapeTrack,
   type SoundscapeVoice,
 } from "./soundscape-core";
@@ -83,6 +84,19 @@ export function gameSoundscapes(here: {
     return buffer;
   }
 
+  function placement(track: SoundscapeTrack, gain: number) {
+    const at = track.at;
+    const me = here.me();
+    if (!at) return { gain, pan: 0, cutoff: 20_000 };
+    if (!me) return SILENCE;
+    const from = { x: at.x, y: at.y - MIDDLE_ABOVE_FEET };
+    return hear(me, from, here.hearing.wayFrom(me, from), {
+      baseVolume: gain,
+      nearRadius: at.nearRadius,
+      farRadius: at.farRadius,
+    });
+  }
+
   function start(buffer: AudioBuffer, track: SoundscapeTrack, loops: boolean): SoundscapeVoice {
     const place = soundPlace();
     const start = "loopStart" in track ? (track.loopStart ?? 0) : 0;
@@ -109,19 +123,7 @@ export function gameSoundscapes(here: {
     return {
       update(next, gain, seconds): void {
         if (stopping || ended) return;
-        const at = next.at;
-        const me = here.me();
-        if (!at) return place.set({ gain, pan: 0, cutoff: 20_000 }, seconds);
-        if (!me) return place.set(SILENCE, seconds);
-        const from = { x: at.x, y: at.y - MIDDLE_ABOVE_FEET };
-        place.set(
-          hear(me, from, here.hearing.wayFrom(me, from), {
-            baseVolume: gain,
-            nearRadius: at.nearRadius,
-            farRadius: at.farRadius,
-          }),
-          seconds,
-        );
+        place.set(placement(next, gain), seconds);
       },
       stop(seconds): void {
         if (stopping || ended) return;
@@ -145,7 +147,12 @@ export function gameSoundscapes(here: {
       const body = JSON.parse(new TextDecoder().decode(bytes)) as { soundscape?: unknown };
       return parseSoundscape(body.soundscape);
     },
-    output: { load, start, ready: () => sound.state === "running" },
+    output: {
+      load,
+      start,
+      ready: () => sound.state === "running",
+      audible: (track) => placement(track, 1).gain > 0,
+    },
     levels: () => ({
       enabled: worldSounds.get(),
       music: musicVolume.get(),
@@ -154,6 +161,7 @@ export function gameSoundscapes(here: {
     }),
     now: () => Date.now(),
     random: () => Math.random(),
+    events: storedSoundscapeEvents(() => sessionStorage),
   });
   return controller;
 }
