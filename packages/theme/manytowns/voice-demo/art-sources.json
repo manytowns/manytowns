@@ -231,5 +231,10 @@
     "license": "CC-BY-SA-3.0",
     "url": "https://opengameart.org/content/lpc-windows-doors",
     "changes": "A native-pixel wooden rail is spliced vertically to the live engine's edge-on door size, with its original iron handle; the open state is transparent."
+  },
+  "listenerFrames": {
+    "front": "listener.png",
+    "east": "listener-east.png",
+    "west": "listener-west.png"
   }
 }

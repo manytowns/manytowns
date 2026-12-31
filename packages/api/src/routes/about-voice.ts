@@ -1,11 +1,27 @@
 /** A recorded example using the engine's distance, doorway and listening model. */
 import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
 import { hear, listenedAt, WOODEN_DOOR } from "../../../../rpgjs/src/shared/spatial-audio.ts";
 import { SPEAKER_MARKUP, SPEAKER_SCRIPT, SPEAKER_STYLE } from "./about-voice-speakers.ts";
 
-export const VOICE_FILES: readonly string[] = ["hall", "reader", "friend"].map(
-  (file) => `/theme/voice-demo/${file}.mp3`,
+const speech = JSON.parse(
+  readFileSync(
+    new URL("../../../theme/manytowns/voice-demo/speech-timing.json", import.meta.url),
+    "utf8",
+  ),
+) as {
+  duration: number;
+  clips: { id: string; file: string }[];
+  lines: { who: string; start: number; end: number; text: string }[];
+};
+export const VOICE_FILES: readonly string[] = speech.clips.map(
+  ({ file }) => `/theme/voice-demo/${file}`,
 );
+const DOOR_FILES = {
+  open: "/theme/voice-demo/door-open.mp3",
+  close: "/theme/voice-demo/door-close.mp3",
+};
+export const DEMO_AUDIO_FILES = [...VOICE_FILES, ...Object.values(DOOR_FILES)];
 const SPEAKERS = [
   { id: "hall", at: { x: 160, y: 137 }, outside: false },
   { id: "reader", at: { x: 480, y: 188 }, outside: true },
@@ -55,31 +71,16 @@ const mixes = {
   closed: samplesFor(true),
   listening: samplesFor(true, true),
 };
+const doorMixes = Array.from({ length: 101 }, (_, position) =>
+  hear(
+    { x: 128 + 4.16 * position, y: 288 },
+    doorway,
+    { direct: true, distance: 0, from: doorway, doors: [] },
+    { baseVolume: 0.55, nearRadius: 96, farRadius: 384 },
+  ),
+);
 
-const LINES = [
-  {
-    who: "In the hall",
-    start: 0.5,
-    end: 3.3,
-    text: "The bridge needs repairs before the next market.",
-  },
-  { who: "Reader", start: 1.2, end: 4.2, text: "Look at the seal on this letter." },
-  { who: "Friend", start: 5, end: 6.7, text: "That's the mill's mark." },
-  {
-    who: "In the hall",
-    start: 7,
-    end: 12.2,
-    text: "We have the timber. What we need are a few willing hands.",
-  },
-  { who: "Reader", start: 9.4, end: 12.6, text: "I found it under the flour sacks." },
-  { who: "Friend", start: 13.3, end: 15.8, text: "Then somebody has been back since we left." },
-  {
-    who: "In the hall",
-    start: 14,
-    end: 17.4,
-    text: "All right, one at a time. Who can help tomorrow?",
-  },
-];
+const LINES = speech.lines;
 
 const SCRIPT = `{
 const byId = (id) => document.getElementById(id);
@@ -87,14 +88,25 @@ const player = byId("voice-player"), button = byId("voice-play"), scene = byId("
 const slider = byId("voice-distance"), status = byId("voice-status"), position = byId("voice-position");
 const samples = ${JSON.stringify(mixes)}, lines = ${JSON.stringify(LINES)}, urls = ${JSON.stringify(VOICE_FILES)};
 const sourceIds = ${JSON.stringify(SPEAKERS.map(({ id }) => id))};
+const doorFiles = ${JSON.stringify(DOOR_FILES)}, doorSamples = ${JSON.stringify(doorMixes)};
 const doorButton = byId("voice-door"), listenButton = byId("voice-listen"), doorHint = byId("voice-door-help");
+const doorHotspot = byId("voice-door-hotspot");
 ${SPEAKER_SCRIPT}
-const AudioContext = window.AudioContext || window.webkitAudioContext, duration = 18.4;
+const AudioContext = window.AudioContext || window.webkitAudioContext, duration = ${speech.duration};
 if (AudioContext && window.fetch) {
   let context, buffers, tracks = [], state = "idle", generation = 0, controller, timer, captionTimer, started = 0;
   let doorClosed = true, listening = false, listeningTimer, side = "hall";
+  let doorEffect, effectGeneration = 0;
+  const doorBuffers = new Map();
   const nearDoor = () => Math.abs(128 + 4.16 * Number(slider.value) - 328) <= 48;
   const level = (gain) => gain > .35 ? "Near" : gain > .12 ? "Further away" : "Faint";
+  const applyMix = (track, heard, immediate = false) => {
+    const now = context.currentTime;
+    for (const [parameter, value] of [[track.gain.gain, heard.gain], [track.filter.frequency, heard.cutoff], [track.pan.pan, heard.pan]]) {
+      if (immediate) parameter.setValueAtTime(value, now);
+      else parameter.setTargetAtTime(value, now, .035);
+    }
+  };
   const captions = () => {
     const time = Math.max(0, context.currentTime - started) % duration;
     const said = lines.filter((line) => time >= line.start && time < line.end);
@@ -120,13 +132,8 @@ if (AudioContext && window.fetch) {
       const next = table[upper][i];
       return { gain: one.gain + (next.gain - one.gain) * fraction, pan: one.pan + (next.pan - one.pan) * fraction, cutoff: one.cutoff * (next.cutoff / one.cutoff) ** fraction };
     });
-    tracks.forEach((track, i) => {
-      const now = context.currentTime;
-      for (const [parameter, value] of [[track.gain.gain, heard[i].gain], [track.filter.frequency, heard[i].cutoff], [track.pan.pan, heard[i].pan]]) {
-        if (immediate) parameter.setValueAtTime(value, now);
-        else parameter.setTargetAtTime(value, now, .035);
-      }
-    });
+    tracks.forEach((track, i) => applyMix(track, heard[i], immediate));
+    if (doorEffect) applyMix(doorEffect, doorSamples[Math.round(value)], immediate);
     const place = doorClosed && nearDoor()
       ? (listening ? "Listening from the " : "At the ") + side + " side of the door"
       : value < 39 ? "In the hall" : value < 58 ? "At the doorway" : "In the courtyard";
@@ -137,9 +144,12 @@ if (AudioContext && window.fetch) {
     byId("voice-level-courtyard").textContent = level(Math.max(heard[1].gain, heard[2].gain));
     byId("voice-door-picture").src = "/theme/voice-demo/door-" + (doorClosed ? "closed" : "open") + ".png";
     doorButton.textContent = doorClosed ? "Open door" : "Close door";
+    doorHotspot.setAttribute("aria-label", doorButton.textContent);
+    doorHotspot.title = doorButton.textContent;
     listenButton.hidden = !doorClosed;
     listenButton.setAttribute("aria-pressed", String(listening));
     byId("voice-listening").hidden = !listening;
+    byId("voice-listener-person").src = "/theme/voice-demo/listener" + (listening ? side === "hall" ? "-east" : "-west" : "") + ".png";
     const help = doorClosed
       ? listening ? "Listening through the closed door from the " + side + "." : "Open the door to cross. Pause beside it to listen through it."
       : "The door is open. Close it to compare how voices carry.";
@@ -158,6 +168,58 @@ if (AudioContext && window.fetch) {
     try { track.source.stop(); } catch {}
     for (const node of [track.source, track.analyser, track.filter, track.gain, track.pan]) node?.disconnect();
   };
+  const stopDoorEffect = () => {
+    effectGeneration++;
+    const previous = doorEffect;
+    doorEffect = undefined;
+    if (previous) dispose(previous);
+  };
+  const playDoorEffect = async (kind) => {
+    if (state !== "playing") return;
+    stopDoorEffect();
+    const attempt = effectGeneration;
+    const requestedAt = context.currentTime;
+    try {
+      const resume = context.resume();
+      if (!doorBuffers.has(kind)) {
+        const pending = window.fetch(doorFiles[kind], { credentials: "omit" }).then(async (response) => {
+          if (!response.ok) throw new Error("Door sound unavailable");
+          return context.decodeAudioData(await response.arrayBuffer());
+        }).catch((error) => {
+          if (doorBuffers.get(kind) === pending) doorBuffers.delete(kind);
+          throw error;
+        });
+        doorBuffers.set(kind, pending);
+      }
+      const [, buffer] = await Promise.all([resume, doorBuffers.get(kind)]);
+      if (attempt !== effectGeneration || state !== "playing" || document.hidden || context.currentTime - requestedAt > 2) return;
+      const current = { source: context.createBufferSource() };
+      try {
+        current.filter = context.createBiquadFilter();
+        current.gain = context.createGain();
+        current.pan = context.createStereoPanner();
+        current.source.buffer = buffer;
+        current.source.loop = false;
+        current.filter.type = "lowpass";
+        current.source.connect(current.filter).connect(current.gain).connect(current.pan).connect(context.destination);
+        applyMix(current, doorSamples[Math.round(Number(slider.value))], true);
+        current.source.onended = () => {
+          if (doorEffect !== current) return;
+          doorEffect = undefined;
+          for (const node of [current.source, current.filter, current.gain, current.pan]) node.disconnect();
+        };
+        doorEffect = current;
+        current.source.start();
+        if (status.textContent.startsWith("The door sound could not play")) status.textContent = "Sound is looping. Move the slider to listen.";
+      } catch (error) {
+        if (doorEffect === current) doorEffect = undefined;
+        dispose(current);
+        throw error;
+      }
+    } catch {
+      if (attempt === effectGeneration && state === "playing") status.textContent = "The door sound could not play. The conversations are still playing.";
+    }
+  };
   const stop = (words = "Sound off.") => {
     generation++;
     state = "idle";
@@ -168,6 +230,7 @@ if (AudioContext && window.fetch) {
     clearTimeout(listeningTimer);
     listeningTimer = undefined;
     setSpeaking([]);
+    stopDoorEffect();
     tracks.splice(0).forEach(dispose);
     button.textContent = "Play sound";
     button.setAttribute("aria-pressed", "false");
@@ -237,13 +300,16 @@ if (AudioContext && window.fetch) {
     mix();
     waitToListen();
   });
-  doorButton.addEventListener("click", () => {
+  const toggleDoor = () => {
     clearTimeout(listeningTimer);
     listening = false;
     doorClosed = !doorClosed;
     mix();
     waitToListen();
-  });
+    void playDoorEffect(doorClosed ? "close" : "open");
+  };
+  doorButton.addEventListener("click", toggleDoor);
+  doorHotspot.addEventListener("click", toggleDoor);
   listenButton.addEventListener("click", () => {
     if (!doorClosed) return;
     listening = false;
@@ -254,6 +320,7 @@ if (AudioContext && window.fetch) {
   document.addEventListener("visibilitychange", () => { if (document.hidden && state !== "idle") stop(); });
   window.addEventListener("pagehide", () => stop());
   mix();
+  doorHotspot.hidden = false;
   player.hidden = false;
 }
 }`;
@@ -267,6 +334,9 @@ export const VOICE_STYLE = `
   .voice-plan{position:relative;margin:0 0 .6rem;background:var(--do-black);overflow:hidden}
   .voice-plan .voice-art{display:block;width:100%;height:auto;aspect-ratio:5/3;image-rendering:pixelated}
   .voice-door-picture{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;image-rendering:pixelated}
+  .voice-door-hit{position:absolute;z-index:4;left:51.25%;top:72.92%;transform:translate(-50%,-50%);width:5%;height:24%;min-width:44px;min-height:44px;padding:0;border:2px solid transparent;border-radius:3px;background:transparent;box-shadow:none;cursor:pointer}
+  .voice-door-hit:hover{border-color:var(--do-amber);background:#1c172b22}
+  .voice-door-hit:focus-visible{outline:3px solid var(--do-amber);outline-offset:2px;border-color:var(--do-black)}
   .voice-listener{position:absolute;z-index:2;left:var(--listener-x,20%);top:75%;width:10%;transform:translate(-50%,-100%)}
   .voice-listener .voice-person{width:100%;height:auto;image-rendering:pixelated}
   .voice-listener::before{content:"";position:absolute;left:10%;bottom:0;width:80%;height:12%;border:2px solid var(--do-amber);border-radius:50%;background:#1c172bcc}
@@ -310,6 +380,7 @@ export const voiceDemo = `<section id="several-scenes" class="voice-scene" aria-
     <figure class="voice-plan" aria-label="A meeting hall and courtyard separated by a wooden door">
       <img class="voice-art" src="/theme/voice-demo/scene.webp" alt="A furnished hall on the left and two friends in the courtyard on the right, with a wooden door between them" width="640" height="384" loading="lazy">
       <img class="voice-door-picture" id="voice-door-picture" src="/theme/voice-demo/door-closed.png" alt="" width="640" height="384" loading="lazy">
+      <button class="voice-door-hit" type="button" id="voice-door-hotspot" aria-label="Open door" title="Open door" aria-controls="voice-door-picture" aria-describedby="voice-door-help" hidden></button>
       ${SPEAKER_MARKUP}
       <span class="voice-listener" aria-hidden="true"><img class="voice-person" id="voice-listener-person" src="/theme/voice-demo/listener.png" alt="" width="64" height="64"><span class="voice-you">You</span><span class="voice-ear" id="voice-listening" hidden>Listening</span></span>
     </figure>

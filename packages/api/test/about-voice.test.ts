@@ -43,6 +43,7 @@ const browser = () => {
     fftSize: number;
     waveform: number;
     getFloatTimeDomainData(data: Float32Array): void;
+    onended?: () => void;
   };
   const nodes: MockNode[] = [],
     sources: MockNode[] = [];
@@ -110,6 +111,7 @@ const browser = () => {
   };
   const close = () => window.dispatchEvent(new Event("pagehide"));
   const door = () => byId("voice-door").dispatchEvent(new Event("click"));
+  const hotspot = () => byId("voice-door-hotspot").dispatchEvent(new Event("click"));
   const listen = () => byId("voice-listen").dispatchEvent(new Event("click"));
   return {
     byId,
@@ -123,6 +125,7 @@ const browser = () => {
     close,
     faults,
     door,
+    hotspot,
     listen,
   };
 };
@@ -131,6 +134,116 @@ const flush = async () => {
 };
 afterEach(() => vi.useRealTimers());
 describe("the recorded voice scene", () => {
+  it("uses the pictured door and toolbar for one silent action before sound is enabled", () => {
+    vi.useFakeTimers();
+    const page = browser();
+    expect(page.byId("voice-door-hotspot").hidden).toBe(false);
+    page.hotspot();
+    expect(page.byId("voice-door").textContent).toBe("Close door");
+    expect(page.byId("voice-door-hotspot").attributes["aria-label"]).toBe("Close door");
+    page.door();
+    expect(page.byId("voice-door-hotspot").attributes["aria-label"]).toBe("Open door");
+    expect(page.contexts).toHaveLength(0);
+    expect(page.download).not.toHaveBeenCalled();
+    page.close();
+  });
+  it("plays cached door effects separately from the three looping voices", async () => {
+    vi.useFakeTimers();
+    const page = browser();
+    page.click();
+    await flush();
+    const voices = page.sources.slice();
+    page.hotspot();
+    await flush();
+    const open = page.sources[3]!;
+    expect(open.loop).toBe(false);
+    expect(open.start).toHaveBeenCalledOnce();
+    expect(page.download.mock.calls.at(-1)![0]).toContain("door-open.mp3");
+    open.onended!();
+    expect(open.disconnect).toHaveBeenCalledOnce();
+    page.door();
+    await flush();
+    const shut = page.sources[4]!;
+    expect(page.download.mock.calls.at(-1)![0]).toContain("door-close.mp3");
+    page.hotspot();
+    await flush();
+    expect(shut.stop).toHaveBeenCalledOnce();
+    expect(page.download).toHaveBeenCalledTimes(5);
+    expect(
+      voices.every(
+        (source) => source.start.mock.calls.length === 1 && source.stop.mock.calls.length === 0,
+      ),
+    ).toBe(true);
+    page.click();
+    expect(page.sources[5]!.stop).toHaveBeenCalledOnce();
+    page.hotspot();
+    await flush();
+    expect(page.sources).toHaveLength(6);
+    expect(page.download).toHaveBeenCalledTimes(5);
+    page.close();
+  });
+  it("ignores stale effect loads after rapid toggles or Stop", async () => {
+    vi.useFakeTimers();
+    const page = browser();
+    page.click();
+    await flush();
+    const opening = Promise.withResolvers<Reply>(),
+      closing = Promise.withResolvers<Reply>();
+    page.download
+      .mockImplementationOnce(() => opening.promise)
+      .mockImplementationOnce(() => closing.promise);
+    page.hotspot();
+    page.door();
+    page.hotspot();
+    expect(page.download).toHaveBeenCalledTimes(5);
+    closing.resolve(reply());
+    await flush();
+    expect(page.sources).toHaveLength(3);
+    opening.resolve(reply());
+    await flush();
+    expect(page.sources).toHaveLength(4);
+    page.door();
+    page.click();
+    await flush();
+    expect(page.sources).toHaveLength(4);
+    expect(page.sources.every((source) => source.stop.mock.calls.length === 1)).toBe(true);
+    page.close();
+  });
+  it("retries failed effects without interrupting the conversations", async () => {
+    vi.useFakeTimers();
+    const page = browser();
+    page.click();
+    await flush();
+    page.download.mockRejectedValueOnce(new Error("Unavailable"));
+    page.hotspot();
+    await flush();
+    expect(page.byId("voice-status").textContent).toContain("conversations are still playing");
+    expect(page.sources).toHaveLength(3);
+    page.door();
+    await flush();
+    page.hotspot();
+    await flush();
+    expect(page.download).toHaveBeenCalledTimes(6);
+    expect(page.byId("voice-status").textContent).not.toContain("could not play");
+    expect(page.sources.slice(0, 3).every((source) => source.stop.mock.calls.length === 0)).toBe(
+      true,
+    );
+    page.close();
+  });
+  it("does not play a door effect that arrives long after its action", async () => {
+    vi.useFakeTimers();
+    const page = browser();
+    page.click();
+    await flush();
+    const waiting = Promise.withResolvers<Reply>();
+    page.download.mockImplementationOnce(() => waiting.promise);
+    page.hotspot();
+    page.contexts[0]!.currentTime = 3;
+    waiting.resolve(reply());
+    await flush();
+    expect(page.sources).toHaveLength(3);
+    page.close();
+  });
   it("blocks crossing a closed door and listens from either side after standing still", async () => {
     vi.useFakeTimers();
     const page = browser();
@@ -151,11 +264,13 @@ describe("the recorded voice scene", () => {
     await vi.advanceTimersByTimeAsync(1);
     expect(page.byId("voice-listen").attributes["aria-pressed"]).toBe("true");
     expect(page.byId("voice-listening").hidden).toBe(false);
+    expect(page.byId("voice-listener-person").src).toMatch(/listener-east\.png$/u);
     expect(hall.setTargetAtTime.mock.lastCall![0]).toBe(ownVoice);
     expect(reader.setTargetAtTime.mock.lastCall![0]).toBeGreaterThan(closed);
     expect(readerFilter.setTargetAtTime.mock.lastCall![0]).toBeGreaterThan(muffled);
     const leaned = reader.setTargetAtTime.mock.lastCall![0];
     page.door();
+    expect(page.byId("voice-listener-person").src).toMatch(/listener\.png$/u);
     expect(reader.setTargetAtTime.mock.lastCall![0]).toBeGreaterThan(leaned);
     expect(hall.setTargetAtTime.mock.lastCall![0]).toBe(ownVoice);
     page.move(100);
@@ -166,6 +281,7 @@ describe("the recorded voice scene", () => {
     const courtyardOwnVoice = reader.setTargetAtTime.mock.lastCall![0];
     await vi.advanceTimersByTimeAsync(1500);
     expect(page.byId("voice-door-help").textContent).toContain("from the courtyard");
+    expect(page.byId("voice-listener-person").src).toMatch(/listener-west\.png$/u);
     expect(hall.setTargetAtTime.mock.lastCall![0]).toBeGreaterThan(hallAcrossDoor);
     expect(reader.setTargetAtTime.mock.lastCall![0]).toBe(courtyardOwnVoice);
     expect(page.sources.every((source) => source.start.mock.calls.length === 1)).toBe(true);
@@ -257,7 +373,7 @@ describe("the recorded voice scene", () => {
       true,
     );
     expect(page.sources).toHaveLength(3);
-    expect(page.sources.every((source) => source.loop && source.loopEnd === 18.4)).toBe(true);
+    expect(page.sources.every((source) => source.loop && source.loopEnd === 11.7)).toBe(true);
     expect(page.sources.map((source) => source.start.mock.calls)).toEqual([
       [[0.04]],
       [[0.04]],
@@ -282,14 +398,14 @@ describe("the recorded voice scene", () => {
     const page = browser();
     page.click();
     await flush();
-    page.contexts[0]!.currentTime = 10.04;
+    page.contexts[0]!.currentTime = 6.04;
     await vi.advanceTimersByTimeAsync(100);
     expect(page.byId("voice-caption-hall").textContent).toContain("We have the timber.");
     expect(page.byId("voice-caption-courtyard").textContent).toContain("under the flour sacks");
-    page.contexts[0]!.currentTime = 20.44;
+    page.contexts[0]!.currentTime = 13.74;
     await vi.advanceTimersByTimeAsync(100);
     expect(page.byId("voice-caption-hall").textContent).toContain("The bridge needs repairs");
-    page.contexts[0]!.currentTime = 65.24;
+    page.contexts[0]!.currentTime = 41.14;
     await vi.advanceTimersByTimeAsync(100);
     expect(page.byId("voice-caption-hall").textContent).toContain("We have the timber.");
     expect(
@@ -310,7 +426,7 @@ describe("the recorded voice scene", () => {
     expect(page.download).toHaveBeenCalledTimes(3);
     expect(page.sources).toHaveLength(6);
     for (const source of page.sources.slice(3))
-      expect(source.start.mock.lastCall![0]).toBeCloseTo(65.28);
+      expect(source.start.mock.lastCall![0]).toBeCloseTo(41.18);
     page.close();
   });
   it("aborts pending downloads and ignores late results before a successful retry", async () => {
@@ -374,7 +490,7 @@ describe("the recorded voice scene", () => {
   it("rejects incomplete recordings instead of looping stems with different lengths", async () => {
     vi.useFakeTimers();
     const page = browser();
-    page.faults.duration = 17;
+    page.faults.duration = 10;
     page.click();
     await flush();
     expect(page.sources).toHaveLength(0);

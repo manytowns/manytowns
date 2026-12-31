@@ -231,7 +231,7 @@ describe("/about", () => {
     expect(introduction).toContain('for="see-builder"');
   });
 
-  it("allows only its own scripts and the three demo recordings", async () => {
+  it("allows only its own scripts and the demo's voice and door recordings", async () => {
     const { body, headers } = await read();
     const scripts = [...body.matchAll(/<script>([\s\S]*?)<\/script>/gu)].map(
       ([, script]) => script!,
@@ -243,7 +243,7 @@ describe("/about", () => {
     const policy = String(headers["content-security-policy"]);
     expect(policy).toContain(`default-src 'none'; script-src ${sources.join(" ")};`);
     expect(policy).toContain(
-      "connect-src https://play.mill.example/theme/voice-demo/hall.mp3 https://play.mill.example/theme/voice-demo/reader.mp3 https://play.mill.example/theme/voice-demo/friend.mp3;",
+      "connect-src https://play.mill.example/theme/voice-demo/hall-v2.mp3 https://play.mill.example/theme/voice-demo/reader-v2.mp3 https://play.mill.example/theme/voice-demo/friend-v2.mp3 https://play.mill.example/theme/voice-demo/door-open.mp3 https://play.mill.example/theme/voice-demo/door-close.mp3;",
     );
     expect(policy).toContain("form-action 'none'");
     expect(policy).not.toContain("connect-src 'self'");

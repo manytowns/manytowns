@@ -1,12 +1,19 @@
 Original dialogue recordings and scripts for Manytowns.
-Voices generated with OpenAI Sound; no music or sound effects.
+Voices generated with OpenAI Sound.
 hall.mp3, reader.mp3 and friend.mp3 are shared under CC0 1.0:
 https://creativecommons.org/publicdomain/zero/1.0/
 
+The -v2.mp3 clips retime the same words and voices, shortening quiet gaps.
+They retain the CC0 terms above; speech-timing.json records the edits and caption times.
+
+Door effects, copied unchanged from the engine, are CC0:
+door-open.mp3: wood-open.mp3, https://freesound.org/s/104533/ by skyumori
+door-close.mp3: wood-shut.mp3, https://freesound.org/s/266682/ by wjtaylor
+
 LPC artwork
 
-scene.webp and listener.png are assembled from existing LPC tile and character art.
-These two images are shared under CC BY-SA 4.0:
+scene.webp, listener.png, listener-east.png and listener-west.png use existing LPC tile and character art.
+These images are shared under CC BY-SA 4.0:
 https://creativecommons.org/licenses/by-sa/4.0/
 
 Changes: original tiles and character layers were cropped and placed at native pixel size;

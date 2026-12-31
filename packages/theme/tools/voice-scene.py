@@ -120,6 +120,8 @@ with tempfile.TemporaryDirectory(prefix="voice-art-") as temporary:
     OUT.mkdir(exist_ok=True)
     scene.convert("RGB").save(OUT / "scene.webp", lossless=True, method=6)
     listener.save(OUT / "listener.png")
+    for facing, direction in [("east", 3), ("west", 1)]:
+        person("male", "olive", "teal", "light_brown", direction).save(OUT / f"listener-{facing}.png")
 
 records = list(csv.DictReader((args.sprites / "CREDITS.csv").open()))
 selected = []
@@ -133,6 +135,7 @@ for name, digest in sorted(used_layers.items()):
         ["authors", "licenses", "urls"]}})
 (OUT / "art-sources.json").write_text(json.dumps({
     "scene": "scene.webp", "listener": "listener.png", "size": [640, 384],
+    "listenerFrames": {"front": "listener.png", "east": "listener-east.png", "west": "listener-west.png"},
     "path": {"from": [128, 288], "to": [544, 288], "door": [320, 288]},
     "speakers": {"hall": [160, 137], "reader": [480, 188], "friend": [528, 222]},
     "people": selected,
@@ -155,8 +158,8 @@ artists = sorted({name.strip() for row in selected for name in row["authors"].sp
 urls = sorted({url.strip() for row in selected for url in row["urls"].split(",")})
 audio_credit = (OUT / "CREDITS.txt").read_text().split("\n\nLPC artwork", 1)[0].rstrip()
 credit = [audio_credit, "", "LPC artwork", "",
-    "scene.webp and listener.png are assembled from existing LPC tile and character art.",
-    "These two images are shared under CC BY-SA 4.0:",
+    "scene.webp, listener.png, listener-east.png and listener-west.png use existing LPC tile and character art.",
+    "These images are shared under CC BY-SA 4.0:",
     "https://creativecommons.org/licenses/by-sa/4.0/", "",
     "Changes: original tiles and character layers were cropped and placed at native pixel size;",
     "their layers were composited with small ground shadows. No image generator was used.",

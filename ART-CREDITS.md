@@ -112,6 +112,8 @@ City Inside, Medieval Village Decorations and Trees, credited above. The people 
 Spritesheet Character Generator, credited under People. The folder's `CREDITS.txt` retains the original
 notices and names the selected character artists; `art-sources.json` records every character layer and
 its source, license offers and hash. The images were cropped and composed at native pixel size.
+`listener-east.png` and `listener-west.png` use additional native frames from those same credited
+character layers, under the same CC BY-SA 4.0 image terms.
 
 The matching `door-closed.png` and `door-open.png` overlays use the wooden leaf from LPC Windows &
 Doors, credited above. Its narrow rail and iron handle are cropped and spliced upright to match the
@@ -126,6 +128,12 @@ The original dialogue recordings `hall.mp3`, `reader.mp3` and `friend.mp3` in
 `packages/theme/manytowns/voice-demo` were made for Manytowns with OpenAI Sound. The voices are
 AI-generated. The recordings and their original scripts are shared under
 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
+The `-v2.mp3` versions shorten quiet gaps and retime the same words and voices; their terms are
+unchanged. `speech-timing.json` records the edits and caption times.
+
+The demo's `door-open.mp3` and `door-close.mp3` copy the engine's `wood-open.mp3` and
+`wood-shut.mp3`: skyumori's [wooden door](https://freesound.org/s/104533/) and wjtaylor's
+[door close](https://freesound.org/s/266682/), both CC0.
 
 ## The look
 

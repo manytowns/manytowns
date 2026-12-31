@@ -107,6 +107,15 @@ hearing through the closed door, as it does in a town. The Listen at door button
 without crossing. Opening the door or moving resets listening. This is a staged example with
 generated voices, not a live conversation. It needs no microphone.
 
+The pictured door is a keyboard-accessible button as well as a visible object. It shares the toolbar
+action and a large touch target. With sound enabled, opening and closing use the town's existing
+wooden-door effects, heard from the door's position. The listener turns toward the door while
+listening from either side. Moving or opening it restores the usual pose.
+
+The dialogue uses an 11.7-second common loop. Oversized gaps between turns and several quiet gaps
+inside the hall speech were shortened without changing the words or voices. The three versioned
+recordings and their captions share `speech-timing.json`, which also records the source edits.
+
 Speaking marks follow each original voice before distance or door muffling, so visitors can identify
 someone talking faintly on the other side. They clear during pauses and when sound stops. More than
 one person can be marked at once. The marks do not pulse or add motion.

@@ -1,0 +1,132 @@
+#!/usr/bin/env python3
+"""Tighten the recorded voice example without changing its words or voices.
+
+    python3 packages/theme/tools/voice-dialogue.py
+    python3 packages/theme/tools/voice-dialogue.py --source-dir /path/to/original-wavs
+
+Needs FFmpeg. The bundled original MP3s are the fallback sources. Original final
+WAVs named hall-final.wav, reader-final.wav and friend-final.wav avoid another
+lossy decode when available. Only reviewed quiet spans and turn gaps are removed.
+"""
+from __future__ import annotations
+
+import argparse
+from array import array
+import json
+from pathlib import Path
+import subprocess
+import tempfile
+import wave
+
+ROOT = Path(__file__).resolve().parents[3]
+OUT = ROOT / "packages/theme/manytowns/voice-demo"
+RATE = 48000
+DURATION = 11.7
+
+# Each turn has one or more source ranges, joined only in measured quiet gaps.
+# The two conversations keep independent turns on one common loop clock.
+TURNS = [
+    {"speaker": "hall", "who": "In the hall", "at": 0.25,
+     "parts": [[1.08, 3.25]],
+     "text": "The bridge needs repairs before the next market."},
+    {"speaker": "reader", "who": "Reader", "at": 0.25,
+     "parts": [[1.20, 4.20]], "text": "Look at the seal on this letter."},
+    {"speaker": "hall", "who": "In the hall", "at": 2.77,
+     "parts": [[7.00, 8.40], [8.82, 9.82], [10.02, 10.60], [10.78, 12.18]],
+     "text": "We have the timber. What we need are a few willing hands."},
+    {"speaker": "friend", "who": "Friend", "at": 3.45,
+     "parts": [[5.00, 6.72]], "text": "That's the mill's mark."},
+    {"speaker": "reader", "who": "Reader", "at": 5.22,
+     "parts": [[9.40, 12.64]], "text": "I found it under the flour sacks."},
+    {"speaker": "hall", "who": "In the hall", "at": 7.21,
+     "parts": [[14.00, 15.84], [16.21, 17.42]],
+     "text": "All right, one at a time. Who can help tomorrow?"},
+    {"speaker": "friend", "who": "Friend", "at": 8.54,
+     "parts": [[13.30, 15.84]],
+     "text": "Then somebody has been back since we left."},
+]
+
+
+def read_pcm(path: Path) -> array:
+    raw = subprocess.run([
+        "ffmpeg", "-v", "error", "-i", str(path), "-ac", "1", "-ar", str(RATE),
+        "-f", "s16le", "-",
+    ], capture_output=True, check=True).stdout
+    samples = array("h")
+    samples.frombytes(raw)
+    return samples
+
+
+def extract(samples: array, start: float, end: float) -> array:
+    part = samples[round(start * RATE):round(end * RATE)]
+    # Five milliseconds at each cut keeps the quiet edits free of hard edges.
+    fade = min(round(.005 * RATE), len(part) // 2)
+    for i in range(fade):
+        gain = i / fade
+        part[i] = round(part[i] * gain)
+        part[-1 - i] = round(part[-1 - i] * gain)
+    return part
+
+
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--source-dir", type=Path, default=OUT)
+parser.add_argument("--wav-dir", type=Path, help="Keep edited WAVs for local review")
+args = parser.parse_args()
+OUT.mkdir(parents=True, exist_ok=True)
+if args.wav_dir:
+    args.wav_dir.mkdir(parents=True, exist_ok=True)
+
+with tempfile.TemporaryDirectory(prefix="voice-dialogue-") as temporary:
+    for speaker in ["hall", "reader", "friend"]:
+        candidates = [args.source_dir / f"{speaker}-final.wav",
+                      args.source_dir / f"{speaker}.wav",
+                      args.source_dir / f"{speaker}.mp3"]
+        source = next((path for path in candidates if path.is_file()), None)
+        if source is None:
+            raise FileNotFoundError(f"No original recording for {speaker} in {args.source_dir}")
+        original = read_pcm(source)
+        output = array("h", [0]) * round(DURATION * RATE)
+        for turn in [turn for turn in TURNS if turn["speaker"] == speaker]:
+            phrase = array("h")
+            for start, end in turn["parts"]:
+                phrase.extend(extract(original, start, end))
+            offset = round(turn["at"] * RATE)
+            if offset + len(phrase) > len(output):
+                raise ValueError("A turn extends beyond the shared loop")
+            output[offset:offset + len(phrase)] = phrase
+        wav = (args.wav_dir or Path(temporary)) / f"{speaker}-v2.wav"
+        with wave.open(str(wav), "wb") as stream:
+            stream.setnchannels(1)
+            stream.setsampwidth(2)
+            stream.setframerate(RATE)
+            stream.writeframes(output.tobytes())
+        subprocess.run([
+            "ffmpeg", "-v", "error", "-y", "-i", str(wav), "-codec:a", "libmp3lame",
+            "-q:a", "2", "-map_metadata", "-1", str(OUT / f"{speaker}-v2.mp3"),
+        ], check=True)
+
+metadata = {
+    "version": 2,
+    "duration": DURATION,
+    "sampleRate": RATE,
+    "clips": [{"id": name, "file": f"{name}-v2.mp3"} for name in ["hall", "reader", "friend"]],
+    "lines": [{"speaker": turn["speaker"], "who": turn["who"], "start": turn["at"],
+               "end": round(turn["at"] + sum(end - start for start, end in turn["parts"]), 2),
+               "text": turn["text"]} for turn in TURNS],
+    "edits": {
+        "summary": "Retimed the original voices, shortened oversized quiet gaps and kept short sentence and turn pauses. No words or voices were replaced.",
+        "originalLoopDuration": 18.4,
+        "sourceTurns": [{"speaker": turn["speaker"], "at": turn["at"], "parts": turn["parts"]} for turn in TURNS],
+        "reviewedInternalCuts": [
+            {"speaker": "hall", "from": 8.40, "to": 8.82},
+            {"speaker": "hall", "from": 9.82, "to": 10.02},
+            {"speaker": "hall", "from": 10.60, "to": 10.78},
+            {"speaker": "hall", "from": 15.84, "to": 16.21},
+        ],
+        "fadeMilliseconds": 5,
+    },
+}
+(OUT / "speech-timing.json").write_text(json.dumps(metadata, indent=2) + "\n")
+subprocess.run([str(ROOT / "node_modules/.bin/prettier"), "--write",
+                str(OUT / "speech-timing.json")], check=True)
+print(f"Exported three {DURATION:.1f}-second voice clips and matching caption timings.")
