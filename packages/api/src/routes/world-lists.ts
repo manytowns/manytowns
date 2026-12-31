@@ -168,14 +168,34 @@ const smallPrint = (notice: string, name: string): string => {
 export const settingNotice = (notice: string | null): string =>
   notice ? `<p class="notice">${withLinks(notice)}</p>` : "";
 
-/** A credit often has to name the page the art is from. */
-const withLinks = (text: string): string =>
-  text
-    .split(/(https:\/\/[^\s"<>]*[^\s"<>.,;:!?)])/u)
-    .map((part, at) =>
-      at % 2 ? `<a href="${esc(part)}" rel="noopener">${esc(part)}</a>` : esc(part),
-    )
-    .join("");
+/** Credits can name a link, or leave its HTTPS address in the words. */
+const withLinks = (text: string): string => {
+  const links = /\[([^\]\r\n]+)\]\(((?:[^\s<>"()]|\([^()\s<>"\r\n]*\))*)\)|(https:\/\/[^\s"<>]+)/gu;
+  let shown = "";
+  let after = 0;
+  for (const found of text.matchAll(links)) {
+    const [whole, label, named, bare] = found;
+    let address = named ?? bare ?? "";
+    let ending = "";
+    if (bare) {
+      // Keep sentence punctuation outside a bare link, but retain balanced URL parentheses.
+      address = bare.replace(/[.,;:!?]+$/u, "");
+      while (address.endsWith(")") && address.split(")").length > address.split("(").length)
+        address = address.slice(0, -1);
+      ending = bare.slice(address.length);
+    }
+    shown += esc(text.slice(after, found.index));
+    try {
+      const url = new URL(address);
+      if (url.protocol !== "https:" || url.username || url.password) throw new Error();
+      shown += `<a href="${esc(address)}" rel="noopener">${esc(label ?? address)}</a>${esc(ending)}`;
+    } catch {
+      shown += esc(whole);
+    }
+    after = found.index + whole.length;
+  }
+  return shown + esc(text.slice(after));
+};
 
 const fontOf = ({ setting }: Setting): string => `setting-${setting}`;
 /** The lettering that settings bring, and the licenses it is passed on under. */

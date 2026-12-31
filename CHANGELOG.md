@@ -2,6 +2,17 @@
 
 What changed for people who play or run a game, newest first.
 
+## [0.3.1] - 2026-12-31
+
+### Changed
+
+- **To update:** a game has to change nothing.
+
+### Fixed
+
+- Setting-card credits can use named HTTPS links to the complete artists' notices. Updated pictures and fonts get new
+  filenames, so caches that ignore query strings do not keep showing the old files.
+
 ## [0.3.0] - 2026-12-31
 
 ### Added

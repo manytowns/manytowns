@@ -115,10 +115,10 @@ export async function sendFile(
   { setting, file }: { setting: string; file: string },
   { forStaff }: { forStaff: boolean },
 ) {
-  const kind = KINDS.find((one) => FILES[one].file === file);
+  const kind = KINDS.find((one) => FILES[one].file === file.replace(/-\d+(?=\.[^.]+$)/u, ""));
   const [found] = kind
     ? await db
-        .select({ bytes: listedSettingFiles.bytes })
+        .select({ bytes: listedSettingFiles.bytes, updatedAt: listedSettings.updatedAt })
         .from(listedSettingFiles)
         .innerJoin(listedSettings, eq(listedSettings.setting, listedSettingFiles.setting))
         .where(
@@ -129,7 +129,13 @@ export async function sendFile(
           ),
         )
     : [];
-  if (!kind || !found) return reply.code(404).header("cache-control", "no-store").send();
+  if (
+    !kind ||
+    !found ||
+    (file !== FILES[kind].file && file !== versionedFile(kind, found.updatedAt))
+  ) {
+    return reply.code(404).header("cache-control", "no-store").send();
+  }
   return (
     reply
       // Its address changes with it (fileUrl).
@@ -144,4 +150,8 @@ export const fileUrl = (
   under: string,
   { setting, updatedAt }: { setting: string; updatedAt: Date },
   kind: Kind,
-): string => `${under}/${setting}/${FILES[kind].file}?v=${updatedAt.getTime()}`;
+): string => `${under}/${setting}/${versionedFile(kind, updatedAt)}`;
+
+/** Put the revision in the filename too, for caches that discard query strings. */
+const versionedFile = (kind: Kind, updatedAt: Date): string =>
+  FILES[kind].file.replace(".", `-${updatedAt.getTime()}.`);
