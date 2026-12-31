@@ -47,21 +47,26 @@ These images are shared under CC BY-SA 4.0:
 https://creativecommons.org/licenses/by-sa/4.0/
 
 Changes: original tiles and character layers were cropped and placed at native pixel size;
-their layers were composited with small ground shadows. No image generator was used.
+their layers were composited with small ground shadows and an evening light. The fireplace's stone
+and mantel and the letter were drawn for the picture. No image generator was used.
+The bookcase is from Home Objects by Jannax, CC0: https://opengameart.org/content/home-objects
 This art license does not change the separate CC0 terms of the audio above.
 
 Characters: Universal LPC Spritesheet Character Generator.
 https://github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator
-Artists: Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Joe White, Johannes Sjölund (wulax), Manuel Riecke (MrBeast), Matthew Krohn (makrohn), MuffinElZangano, Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16.
+Artists: Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Joe White, Johannes Sjölund (wulax), Manuel Riecke (MrBeast), Matthew Krohn (makrohn), MuffinElZangano, Pierre Vigier (pvigier), Stephen Challener (Redshrike), Thane Brimhall (pennomi), TheraHedwig, bluecarrot16, laetissima.
 
 Each selected character file, its original license offers, source links and SHA-256 are
-retained in art-sources.json. OGA-BY 3.0 is elected for the selected character layers.
+retained in art-sources.json, with the offer elected for each: CC0, OGA-BY 3.0 or CC BY-SA 3.0.
 Sources:
 http://opengameart.org/content/lpc-clothing-updates
+https://github.com/ElizaWy/LPC/blob/main/Characters/Hair
 https://github.com/ElizaWy/LPC/tree/main/Characters/Clothing
+https://github.com/ElizaWy/LPC/tree/main/Characters/Hair
 https://gitlab.com/vagabondgame/lpc-characters
 https://opengameart.org/content/
 https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles
+https://opengameart.org/content/lpc-2-characters
 https://opengameart.org/content/lpc-7-womens-shirts
 https://opengameart.org/content/lpc-be-seated
 https://opengameart.org/content/lpc-character-bases
@@ -70,10 +75,13 @@ https://opengameart.org/content/lpc-expanded-pants
 https://opengameart.org/content/lpc-expanded-simple-shirts
 https://opengameart.org/content/lpc-expanded-sit-run-jump-more
 https://opengameart.org/content/lpc-expanded-socks-shoes
+https://opengameart.org/content/lpc-gentleman
+https://opengameart.org/content/lpc-hair
 https://opengameart.org/content/lpc-jump-expanded
 https://opengameart.org/content/lpc-ladies
 https://opengameart.org/content/lpc-male-jumping-animation-by-durrani
 https://opengameart.org/content/lpc-medieval-fantasy-character-sprites
+https://opengameart.org/content/lpc-pirates
 https://opengameart.org/content/lpc-revised-character-basics
 https://opengameart.org/content/lpc-runcycle-and-diagonal-walkcycle
 https://opengameart.org/content/lpc-runcycle-for-male-muscular-and-pregnant-character-bases-with-modular-heads
@@ -208,6 +216,122 @@ KnoblePersona
 CC-BY 3.0
 https://opengameart.org/content/steampunk-level-tileset-mega-pack-level-tileset-16x16
 
+---- lpc-floors/lpc-floors/CREDITS-floors.txt ----
+
+"[LPC] Floors" by bluecarrot16, Lanea Zimmerman (Sharm), William Thompson (William.Thompsonj), Hyptosis, SpiderDave, Cougarmint, Stephen Challener (Redshrike), Bonsaiheldin, Tyler Olsen (Roots), Jetrel, jestan, The Open Surge team (http://opensnc.sourceforge.net), Gaurav Munjal, Reemax, Silveira Neto, bleutailfly, Casper Nilsson, NaRNeRZz, Buch, keith karnage, Arthur Carvalho, Guilherme Vieira (n2liquid), Chris Hamons (maintainer). CC-BY-SA 4.0
+
+Based on:
+
+Liberated Pixel Cup (LPC) Base Assets (sprites & map tiles)
+Lanea Zimmerman (Sharm)
+CC-BY 3.0 / CC-BY-SA 3.0 / GPL 3.0
+http://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles
+
+[LPC] Arabic Elements
+Lanea Zimmerman (Sharm), commissioned by William Thompson (William.Thompsonj)
+CC-BY 4.0 / CC-BY 3.0 / GPL 3.0 / GPL 2.0 / OGA-BY 3.0
+https://opengameart.org/content/lpc-arabic-elements
+
+LPC: Interior Castle Tiles
+Lanea Zimmerman (Sharm)
+CC-BY 3.0 / CC-BY-SA 3.0 / GPL 3.0 / OGA-BY 3.0
+https://opengameart.org/content/lpc-interior-castle-tiles
+
+Lots of free 2d tiles and sprites by Hyptosis
+Hyptosis
+CC-BY 3.0
+https://opengameart.org/content/lots-of-free-2d-tiles-and-sprites-by-hyptosis
+
+Wallpaper pattern tiles
+SpiderDave
+CC0
+https://opengameart.org/content/wallpaper-pattern-tiles
+
+Wallpaper pattern tiles
+SpiderDave
+CC0
+https://opengameart.org/content/wallpaper-pattern-tiles-0
+
+Patterns and Cursors
+Cougarmint
+CC0
+https://opengameart.org/content/patterns-and-cursors
+
+Patterns and Cursors II
+Cougarmint
+CC0
+https://opengameart.org/content/patterns-and-cursors-ii
+
+RPG Indoor Tileset: Expansion 1
+Redshrike
+CC-BY 3.0 / GPL 3.0 / GPL 2.0 / OGA-BY 3.0
+https://opengameart.org/content/rpg-indoor-tileset-expansion-1
+
+Interior Tileset 16x16
+Bonsaiheldin
+CC-BY-SA 3.0
+https://opengameart.org/content/interior-tileset-16x16
+
+Stone Home Interior Tileset
+Tyler Olsen (Roots), Jetrel
+CC-BY-SA 3.0
+https://opengameart.org/content/stone-home-interior-tileset
+
+Pixel Texture Pack
+jestan
+CC-BY 4.0 / CC-BY 3.0 / CC-BY-SA 4.0 / CC-BY-SA 3.0
+https://opengameart.org/content/pixel-texture-pack
+
+32x32 (and 16x16) RPG Tiles--Forest and some Interior Tiles
+Stephen Challener (Redshrike) and the Open Surge team (http://opensnc.sourceforge.net) commissioned by Gaurav Munjal
+CC-BY 3.0
+https://opengameart.org/content/32x32-and-16x16-rpg-tiles-forest-and-some-interior-tiles
+
+[LPC] House interior and decorations
+Reemax
+CC-BY-SA 3.0 / GPL 3.0 / GPL 2.0
+https://opengameart.org/content/lpc-house-interior-and-decorations
+
+OpenPixels:Characters & Tilesets -Silveira Neto
+Silveira Neto
+CC-BY-SA 3.0
+https://opengameart.org/content/openpixelscharacters-tilesets-silveira-neto
+
+walls and stuff
+bleutailfly
+CC-BY-SA 3.0
+https://opengameart.org/content/walls-and-stuff
+
+LPC C.Nilsson
+Casper Nilsson
+CC-BY-SA 3.0 / GPL 3.0
+https://opengameart.org/content/lpc-cnilsson
+
+Adventure Tileset (Unfinished)
+NaRNeRZz
+CC0
+https://opengameart.org/content/adventure-tileset-unfinished
+
+Outdoor 32x32 tileset
+Buch
+CC0
+https://opengameart.org/content/outdoor-32x32-tileset
+
+Medieval town
+keith karnage
+CC-BY 3.0
+https://opengameart.org/content/medieval-town-0
+
+Exterior 32x32 Town tileset
+Arthur Carvalho, copyright Guilherme Vieira (n2liquid)
+CC-BY-SA 4.0
+https://opengameart.org/content/town-tileset-exterior-32x32
+
+Dungeon Crawl 32x32 tiles
+Chris Hamons (maintainer)
+CC0
+https://opengameart.org/content/dungeon-crawl-32x32-tiles
+
 ---- lpc-bricks/lpc-bricks-v6/CREDITS-bricks.txt ----
 
 "[LPC] Bricks" by bluecarrot16, Guido Bos, keith karnage, Lanea Zimmerman (Sharm), Casper Nilsson, Leonard Pabin, and Buch
@@ -313,172 +437,450 @@ Rayane Félix (RayaneFLX)
 CC-BY-SA 3.0
 https://opengameart.org/content/rpg-terrains
 
----- lpc-trees/lpc-trees/CREDITS-trees.txt ----
+---- lpc-containers/container-v4_1/CREDITS-container.txt ----
 
-## Trees
+[LPC] Containers by bluecarrot16, Lanea Zimmerman (Sharm), William Thompson, Tuomo Untinen (Reemax), Evert, Buch, Blarumyrran, n2liquid, Jetrel, Guido Bos, Hyptosis, Bonsaiheldin, NaRNeRZz, PriorBlue, Jerom, 7Soul, and Wolthera van Hövell tot Westerflier (TheraHedwig).
 
-"[LPC] Trees Mega-Pack" by bluecarrot16, Jetrel, Zabin, Hyptosis, Surt, Buch, Johann Charlot, Stephen Challener and the Open Surge team (http://opensnc.sourceforge.net), Gaurav Munjal, Ivan Voirol (Silver IV)
-Guido Bos, Yar, Paulina Riva (PauR), William.Thompsonj, Casper Nilsson, Hyptosis, ansimuz, qubodup, Bart K., Blarumyrran, Lanea Zimmerman (Sharm), Leonard Pabin, Chris Phillips, Barbara Rivera, and Talosaurus.
-CC-BY-SA 3.0
+Please credit all the above authors, include a link back to: https://opengameart.org/content/lpc-containers
 
+Based on:
 
-Lots of trees and plants from OGA (DB32) tilesets pack 1
-Jetrel, Zabin, Hyptosis, Surt
-CC0
-https://opengameart.org/content/lots-of-trees-and-plants-from-oga-db32-tilesets-pack-1
-
-The Field of the Floating Islands
-Buch <https://opengameart.org/users/buch>
-CC0
-https://opengameart.org/content/the-field-of-the-floating-islands
-
-Outdoor tiles, again
-Buch <https://opengameart.org/users/buch>
-CC-BY 2.0
-https://opengameart.org/content/outdoor-tiles-again
-
-Shoot'em up graphic kit
-Johann Charlot
+LPC compatible Ancient Greek Architecture
+Wolthera van Hövell tot Westerflier (TheraHedwig)
 CC-BY-SA 3.0 / GPL 3.0
-https://opengameart.org/content/shootem-up-graphic-kit
+https://opengameart.org/content/lpc-compatible-ancient-greek-architecture
 
-32x32 (and 16x16) RPG Tiles--Forest and some Interior Tiles
-Stephen Challener and the Open Surge team (http://opensnc.sourceforge.net)commissioned by Gaurav Munjal
+Liberated Pixel Cup (LPC) Base Assets (sprites & map tiles)
+Lanea Zimmerman (Sharm)
+CC-BY 3.0 / CC-BY-SA 3.0 / GPL 3.0
+http://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles
+
+LPC: Modified base tiles
+Lanea Zimmerman (Sharm), William Thompson
+CC-BY 3.0 / CC-BY-SA 3.0 / GPL 3.0 / OGA-BY 3.0
+http://opengameart.org/content/lpc-modified-base-tiles
+
+[LPC] House interior and decorations
+Tuomo Untinen (Reemax)
+CC-BY-SA 3.0 / GPL 3.0 / GPL 2.0
+http://opengameart.org/content/lpc-house-interior-and-decorations
+
+Cute dungeon LPC edit
+Evert, Buch, Sharm, William Thompson
 CC-BY 3.0
-https://opengameart.org/content/32x32-and-16x16-rpg-tiles-forest-and-some-interior-tiles
+http://opengameart.org/content/cute-dungeon-lpc-edit
 
-Orthographic outdoor tiles
+A cute dungeon
 Buch
+CC-BY 3.0
+https://opengameart.org/content/a-cute-dungeon
+
+Treasure chests, 32x32 and 16x16
+Blarumyrran
 CC0
-https://opengameart.org/content/orthographic-outdoor-tiles
+http://opengameart.org/content/treasure-chests-32x32-and-16x16
+
+RPG item set
+Jetrel
+CC0
+https://opengameart.org/content/rpg-item-set
+
+[LPC] Guido Bos entries cut up
+Guido Bos
+CC-BY-SA 3.0 / GPL 3.0
+https://opengameart.org/content/lpc-guido-bos-entries-cut-up
+
+Mage City Arcanos
+Hyptosis
+CC0
+https://opengameart.org/content/mage-city-arcanos
+
+[LPC] Dungeon Elements
+Lanea Zimmerman (Sharm), William.Thompsonj
+CC-BY 3.0 / GPL 3.0 / GPL 2.0 / OGA-BY 3.0
+https://opengameart.org/content/lpc-dungeon-elements
+
+Exterior 32x32 Town tileset
+n2liquid
+CC-BY-SA 4.0
+https://opengameart.org/content/exterior-32x32-town-tileset
+
+Treasure chests 32x32
+Bonsaiheldin
+CC-BY 4.0
+https://opengameart.org/content/treasure-chests-32x32
+
+LPC: Interior Castle Tiles
+Lanea Zimmerman (Sharm)
+CC-BY 3.0 / CC-BY-SA 3.0 / GPL 3.0 / OGA-BY 3.0
+https://opengameart.org/content/lpc-interior-castle-tiles
+
+Adventure Tileset (Unfinished)
+NaRNeRZz
+CC0
+https://opengameart.org/content/adventure-tileset-unfinished
+
+Recolor all the items!!!
+PriorBlue, Jerom, 7Soul
+CC-BY-SA 3.0
+https://opengameart.org/content/recolor-all-the-items
+
+32x32 fantasy tileset
+Jerom
+CC-BY-SA 3.0
+https://opengameart.org/content/32x32-fantasy-tileset
+
+420-Pixel-Art-Icons-for-RPG
+7soul
+CC0
+https://www.deviantart.com/7soul1/art/420-Pixel-Art-Icons-for-RPG-129892453
+
+---- lpc-everyday-garden/CREDITS.txt ----
+
+garden.png holds things cut out of five sets and put in the colors of a town's maps. Their own credits follow.
+
+LICENSE of the whole picture: CC-BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/).
+
+
+============================================================
+FRUIT TREES (CC-BY-SA 3.0)
+============================================================
+
+"[LPC] Fruit Trees" by bluecarrot16, Joshua Taylor, and cynicmusic. Commissioned by castelonia.
+
+CC-BY-SA 3.0 / GPL 3.0
+
+## BASED ON:
+
+Fruit and Veggie Inventory
+JT = Joshua Taylor
+CC-BY-SA 3.0 / GPL 3.0
+https://opengameart.org/content/fruit-and-veggie-inventory
+
+Pixelsphere 32x32 Tileset + Grass + Trees
+cynicmusic
+CC0
+http://opengameart.org/content/pixelsphere-32x32-tileset-grass-trees
+
+
+============================================================
+VEGETABLES (CC-BY-SA 3.0)
+============================================================
+
+# ATTRIBUTION STATEMENT
+
+"[LPC] Crops" by bluecarrot16, Daniel Eddeland (daneeklu), Joshua Taylor, Richard Kettering (Jetrel). Commissioned by castelonia. License CC-BY-SA 3.0+ or GPL 3.0+. https://opengameart.org/content/lpc-crops
+
+BASED ON:
+
+[LPC] Farming tilesets, magic animations and UI elements
+DE = Daniel Eddeland
+CC-BY-SA 3.0 / GPL 3.0
+https://opengameart.org/content/rpg-item-set
+
+Fruit and Veggie Inventory
+JT = Joshua Taylor
+CC-BY-SA 3.0 / GPL 3.0
+https://opengameart.org/content/fruit-and-veggie-inventory
+
+RPG item set
+RK = Richard Kettering (Jetrel)
+CC0
+https://opengameart.org/content/rpg-item-set
+
+
+* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+
+# LIST OF ITEMS AND LICENSES
+
+All items edited by bluecarrot16. Original authors listed, otherwise drawn from scratch by bluecarrot16.
+
+- If you use this entire set, the license is CC-BY-SA 3.0+ or GPL v3.0+.
+- All individual items can be used under either of those licenses (CC-BY-SA 3.0+ or GPL 3.0+).
+- Some items can also be used under other licenses, according to the table below.
+- For items with a CC-BY, CC-BY-SA, OGA-BY, or GPL license, you must credit the original author(s) as well as bluecarrot16, link to the original submissions (above) and include a link back to <https://opengameart.org/content/lpc-crops>.
+- For items licensed CC0, credit and link back to this page is appreciated, but not required.
+
+|                                    Item                                    | Other Authors |              Type             | Other Licenses |
+|----------------------------------------------------------------------------|---------------|-------------------------------|----------------|
+| Russet potatoes                                                            | JT, DE        | Potato root (DE)              |                |
+| Gold potatoes                                                              | DE            | Potato root (DE)              |                |
+| Purple potatoes                                                            | DE            | Potato root (DE)              |                |
+| Sweet potatoes                                                             | DE            | Potato root (DE)              |                |
+| Yuca / Cassava                                                             | DE            | Cassava                       |                |
+| Daikon radish                                                              | DE            | Carrot root (DE)              |                |
+| Carrots                                                                    | DE, JT        | Carrot root (DE)              |                |
+| Parsnips                                                                   | DE, JT        | Carrot root (DE)              |                |
+| Radishes                                                                   | DE, JT        | Carrot root (DE)              |                |
+| Beets                                                                      | JT            | Beet/Turnip/Rutabaga root     |                |
+| Turnips                                                                    | JT            | Beet/Turnip/Rutabaga root     |                |
+| Rutabaga                                                                   | JT            | Beet/Turnip/Rutabaga root     |                |
+| Garlic                                                                     | JT            | Onion/Garlic/Leek root        |                |
+| Yellow onion / Sweet onion                                                 | JT            | Onion/Garlic/Leek             |                |
+| Red onion / Purple onion                                                   | JT            | Onion/Garlic/Leek             |                |
+| White onion                                                                | JT            | Onion/Garlic/Leek             |                |
+| Green onion / Scallion                                                     | JT            | Onion/Garlic/Leek             |                |
+| Hot pepper                                                                 | DE            | Pepper bush (DE)              |                |
+| Green bell pepper                                                          | DE, JT        | Pepper bush (DE)              |                |
+| Red bell pepper                                                            | DE, JT        | Pepper bush (DE)              |                |
+| Orange bell pepper                                                         | DE, JT        | Pepper bush (DE)              |                |
+| Yellow bell pepper                                                         | DE, JT        | Pepper bush (DE)              |                |
+| Chili peppers / Hot peppers / Poblano, Cayanne Serrano, Habanero, Jalapeño | DE            | Pepper bush (DE)              |                |
+| Watermelon                                                                 | JT            | Melon vine                    |                |
+| Honeydew melon                                                             |               | Melon vine                    | CC0            |
+| Cantaloupe melon                                                           |               | Melon vine                    | CC0            |
+| Acorn squash                                                               |               | Gourd vine                    | CC0            |
+| Pumpkin                                                                    | JT            | Gourd vine                    |                |
+| Crookneck squash                                                           | JT            | Gourd vine                    |                |
+| Butternut squash                                                           |               | Gourd vine                    | CC0            |
+| Corn                                                                       | DE            | Corn (DE)                     |                |
+| Corn                                                                       | DE, JT        | Corn (DE)                     |                |
+|----------------------------------------------------------------------------|---------------|-------------------------------|----------------|
+| Asparagus                                                                  |               | Asparagus plant               | CC0            |
+| Rhubarb                                                                    |               | Rhubarb / chard               | CC0            |
+| Romaine lettuce                                                            |               | Romaine lettuce               | CC0            |
+| Iceberg lettuce                                                            | RK            | Iceberg lettuce               |                |
+| Kale                                                                       |               | Kale                          | CC0            |
+| Red cabbage / Purple cabbage                                               |               | Cabbage/Cauliflower/Broccoli  | CC0            |
+| Green cabbage                                                              |               | Cabbage/Cauliflower/Broccoli  | CC0            |
+| Celery                                                                     |               | Celery                        | CC0            |
+| Bok choy                                                                   |               | Bok choy                      | CC0            |
+| Fennel bulb                                                                |               | Fennel plant                  | CC0            |
+| Brussels sprouts                                                           |               | Brussels sprouts              | CC0            |
+| Cauliflower                                                                | JT            | Cabbage/Cauliflower/Broccoli  |                |
+| Broccoli                                                                   | JT            | Cabbage/Cauliflower/Broccoli  |                |
+| Artichoke                                                                  | DE            | Artichoke plant (DE)          |                |
+| Leeks                                                                      |               | Onion/Garlic/leek             | CC0            |
+| Kohlrabi                                                                   |               | Kohlrabi                      | CC0            |
+| Eggplant                                                                   | DE, JT        | Zucchini/Squash/Cucumber vine |                |
+| Zucchini / Green squash                                                    | DE            | Zucchini/Squash/Cucumber vine |                |
+| Yellow squash / Summer squash                                              | DE            | Zucchini/Squash/Cucumber vine |                |
+| Cucumber                                                                   | RK            | Zucchini/Squash/Cucumber vine |                |
+| Strawberry                                                                 | JT            | {Black,Straw,Rasp}berry bush  |                |
+| Blackberries                                                               |               | {Black,Straw,Rasp}berry bush  | CC0            |
+| Raspberries                                                                |               | {Black,Straw,Rasp}berry bush  | CC0            |
+| Blueberries                                                                |               | Blueberry bush                | CC0            |
+| Red grapes                                                                 |               | Grapevine                     | CC0            |
+| Green grapes                                                               |               | Grapevine                     | CC0            |
+| Cherry tomatoes                                                            | DE            | Tomato vine (DE)              |                |
+| Tomatoes                                                                   | DE            | Tomato vine (DE)              |                |
+| Large tomatoes                                                             | JT            | Tomato vine (DE)              |                |
+| Peas / Snap peas / Sugar peas                                              | JT            | Pea / green bean vine         |                |
+| Hops                                                                       |               | Hops vine                     | CC0            |
+| Green beans                                                                |               | Pea / green bean vine         | CC0            |
+|----------------------------------------------------------------------------|---------------|-------------------------------|----------------|
+| Coffee                                                                     |               | Coffee tree                   | CC0            |
+| Pineapple                                                                  |               | Pineapple plant               | CC0            |
+| Kiwi                                                                       |               | Kiwi vine                     | CC0            |
+
+
+============================================================
+BEEHIVE (CC-BY 4.0)
+============================================================
+
+"[LPC] Farm" by bluecarrot16, Wolthera van Hövell tot Westerflier (TheraHedwig), and Ivan Voirol
+http://opengameart.org/content/lpc-farm
+
+
+Based on:
+
+Slates [32x32px orthogonal tileset by Ivan Voirol]
+Ivan Voirol
+CC-BY 4.0
+https://opengameart.org/content/slates-32x32px-orthogonal-tileset-by-ivan-voirol
+
+LPC compatible Ancient Greek Architecture
+Wolthera van Hövell tot Westerflier (TheraHedwig)
+CC-BY-4.0 / GPL-3.0 / OGA-BY-3.0
+https://opengameart.org/content/lpc-compatible-ancient-greek-architecture
+
+
+* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+
+Build a farm, in the style of the LPC! Kindly commissioned by Rupil.
+
+There are several excellent LPC asset packs to do with farming, but this pack should help you build a more complete farm. Contents:
+- Modular barn, in two colors: red and brown
+- Towers/silos
+- Granary
+- Modular chicken coop and nesting boxes
+- Apiary/beehives
+- Sheds/stables
+- Two new fences
+- Farm crafting machines---butter churner, cheese press, mayonnaise maker
+- Animated windmill blades and water wheels
+
+Because the LPC assets span a range of time periods and technology levels, these assets are meant to be flexible; most buildings come in two styles: a more primitive style with thatched roofs and wattlework https://en.wikipedia.org/wiki/Wattle_(construction)---appropriate for medieval or pre-modern settings, and a more modern style (but still targeting an early industrial period---think the Victorian era).
+
+Animated windmill and water wheels were adapted from Ivan Voirol's excellent Slates set https://opengameart.org/content/slates-32x32px-orthogonal-tileset-by-ivan-voirol . I have drawn thatched roofs in the past, but I liked TheraHedwig's better https://opengameart.org/content/lpc-compatible-ancient-greek-architecture and so based this set of their roofs.
+
+
+
+Preview image also includes assets from the following submissions, which would go well with these assets:
+
+- "[LPC] Terrains" by bluecarrot16, Lanea Zimmerman (Sharm), Daniel Eddeland (Daneeklu), Richard Kettering (Jetrel), Zachariah Husiar (Zabin), Hyptosis, Casper Nilsson, Buko Studios, Nushio, ZaPaper, billknye, William Thompson, caeles, Redshrike, Bertram, and Rayane Félix (RayaneFLX). https://opengameart.org/content/lpc-terrains
+- "[LPC] Containers" by bluecarrot16, Lanea Zimmerman (Sharm), William Thompson, Tuomo Untinen (Reemax), Evert, Buch, Blarumyrran, n2liquid, Jetrel, Guido Bos, Hyptosis, Bonsaiheldin, NaRNeRZz, PriorBlue, Jerom, 7Soul, and Wolthera van Hövell tot Westerflier (TheraHedwig). https://opengameart.org/content/lpc-containers
+- "[LPC] Horses" by bluecarrot16 https://opengameart.org/content/lpc-horses
+https://opengameart.org/content/lpc-medieval-village-decorations
+- "LPC style farm animals" by Daniel Eddeland (daneeklu). https://opengameart.org/content/lpc-style-farm-animals
+
+And a few other asset packs that might be helpful:
+
+https://opengameart.org/content/lpc-fruit-trees
+https://opengameart.org/content/lpc-crops
+https://opengameart.org/content/lpc-food
+https://opengameart.org/content/lpc-goat
+https://opengameart.org/content/lpc-turkey
+https://opengameart.org/content/lpc-cats-and-dogs
+
+
+============================================================
+CHICKENS (CC-BY 3.0)
+============================================================
+
+"LPC style farm animals" by Daniel Eddeland (daneeklu)
+https://opengameart.org/content/lpc-style-farm-animals
+CC BY 3.0 / GPL 2.0
+
+
+============================================================
+ROWING BOATS (CC-BY-SA 3.0)
+============================================================
+
+Farming tilesets, magic animations and UI elements
+--------------------------
+LPC submission by Daniel Eddeland
+
+The submission contains:
+*Tilesets of plants, props, food and environments, suitable for farming / fishing sims and other games. Includes wheat, grass, sand tilesets, fence tilesets and plants such as corn and tomato. Also includes village/marketplace objects like sacks, food, some smithing equipment, tables and stalls.
+*Animations for magic attacks and shields: Fire Lion, Ice shield, Torrentacle (water tentacle), Snakebite and Turtle shell.
+*Some UI elements of scrolls and wooden blocks.
+*A sword with animation, and a 3-frame "grab" animation, in the "character" directory.
+
+The art is dual licensed under the following licenses.
+*CC-BY-SA 3.0
+*GNU GPL 3.0 or later
+
+http://creativecommons.org/licenses/by-sa/3.0/
+http://www.gnu.org/licenses/gpl-3.0.html
+
+Please attribute creator as Daniel Eddeland.
+Please include a link to opengameart.org as well (preferably to the submission for this art package) if you use the art.
+
+
+
+Some of the art in this archive are based on base assets for the LPC competition. At the time of writing
+those base assets can be found at:
+http://lpc.opengameart.org/static/lpc-style-guide/assets.html
+
+---- lpc-flowers-plants-fungi-wood/lpc-flowers-plants-fungi-wood/CREDITS-plants.txt ----
+
+## Flowers / Plants / Fungi / Wood
+
+"[LPC] Flowers / Plants / Fungi / Wood," by bluecarrot16, Guido Bos, Ivan Voirol (Silver IV), SpiderDave, William.Thompsonj, Yar, Stephen Challener and the Open Surge team (http://opensnc.sourceforge.net), Gaurav Munjal, Johann Charlot, Casper Nilsson, Jetrel, Zabin, Hyptosis, Surt, Lanea Zimmerman, George Bailey, ansimuz, Buch, and the Open Pixel Project contributors (OpenPixelProject.com).
+CC-BY-SA 3.0.
+
+Based on:
+
+[LPC] Guido Bos entries cut up
+Guido Bos
+CC-BY-SA 3.0 / GPL 3.0
+https://opengameart.org/content/lpc-guido-bos-entries-cut-up
 
 Basic map 32x32 by Silver IV
 Ivan Voirol (Silver IV)
 CC-BY 3.0 / GPL 3.0 / GPL 2.0
 https://opengameart.org/content/basic-map-32x32-by-silver-iv
 
-old frogatto tile art
-Guido Bos
+Flowers
+SpiderDave
 CC0
-https://opengameart.org/content/old-frogatto-tile-art
+https://opengameart.org/content/flowers
 
-Generic Platformer Tiles
-surt
-CC0
-http://opengameart.org/content/generic-platformer-tiles
+[LPC] Leaf Recolor
+William.Thompsonj
+CC-BY-SA 3.0 / GPL 3.0
+https://opengameart.org/content/lpc-leaf-recolor
 
 Isometric 64x64 Outside Tileset
 Yar
 CC-BY 3.0
 https://opengameart.org/content/isometric-64x64-outside-tileset
 
-Nature tileset
-Paulina Riva (PauR)
+32x32 (and 16x16) RPG Tiles--Forest and some Interior Tiles
+Stephen Challener and the Open Surge team (http://opensnc.sourceforge.net)commissioned by Gaurav Munjal
 CC-BY 3.0
-https://opengameart.org/content/nature-tileset
-
-[LPC] Tree Recolors
-William.Thompsonj
-CC-BY-SA 3.0 / GPL 3.0
-https://opengameart.org/content/lpc-tree-recolors
-
-LPC C.Nilsson
-Casper Nilsson
-CC-BY-SA 3.0 / GPL 3.0
-https://opengameart.org/content/lpc-cnilsson
+https://opengameart.org/content/32x32-and-16x16-rpg-tiles-forest-and-some-interior-tiles
 
 Lots of Hyptosis' tiles organized!
 Hyptosis
 CC-BY 3.0
 https://opengameart.org/content/lots-of-hyptosis-tiles-organized
 
+Generic Platformer Tiles
+surt
+CC0
+http://opengameart.org/content/generic-platformer-tiles
+
+old frogatto tile art
+Guido Bos
+CC0
+https://opengameart.org/content/old-frogatto-tile-art
+
+LPC: Interior Castle Tiles
+Lanea Zimmerman
+CC-BY-3.0 / GPL 3.0
+http://opengameart.org/content/lpc-interior-castle-tiles
+
+RPG item set
+Jetrel
+CC0
+https://opengameart.org/content/rpg-item-set
+
+Shoot'em up graphic kit
+Johann Charlot
+CC-BY-SA 3.0 / GPL 3.0
+https://opengameart.org/content/shootem-up-graphic-kit
+
+LPC C.Nilsson
+Casper Nilsson
+CC-BY-SA 3.0 / GPL 3.0
+https://opengameart.org/content/lpc-cnilsson
+
+Lots of trees and plants from OGA (DB32) tilesets pack 1
+Jetrel, Zabin, Hyptosis, Surt
+CC0
+https://opengameart.org/content/lots-of-trees-and-plants-from-oga-db32-tilesets-pack-1
+
 Trees & Bushes
 ansimuz
 CC0
-http://opengameart.org/content/trees-bushes
+https://opengameart.org/content/trees-bushes
 
-OGA Community Tileset: Nature
-qubodup, Bart K., Blarumyrran
-GPL 2.0 / GPL 3.0 / CC-BY-SA 3.0
-https://opengameart.org/content/oga-community-tileset-nature
+Outdoor tiles, again
+Buch <https://opengameart.org/users/buch>
+CC-BY 2.0
+https://opengameart.org/content/outdoor-tiles-again
 
-Liberated Pixel Cup (LPC) Base Assets
-Lanea Zimmerman (Sharm)
-CC-BY-SA 3.0 / CC-BY 3.0 / GPL 3.0
-https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles
+16x16 Game Assets
+George Bailey
+CC-BY 4.0
+https://opengameart.org/content/16x16-game-assets
 
-Whispers of Avalon: Grassland Tileset
-Leonard Pabin
-CC-BY 3.0 / GPL 3.0 / GPL 2.0
-https://opengameart.org/content/whispers-of-avalon-grassland-tileset
+Tuxemon tileset
+Buch
+CC-BY-SA 3.0
+https://opengameart.org/content/tuxemon-tileset
 
-Team River Fox
-Chris Phillips, Barbara Rivera
-CC-BY-SA 3.0 / GPL 3.0
-https://opengameart.org/content/team-river-fox
-
-Concept Art for LPC Entry
-Barbara Rivera
-CC-BY-SA 3.0 / GPL 3.0
-https://opengameart.org/content/concept-art-for-lpc-entry
-
-Old Eastern Themed Building Tiles + Tree
-Talosaurus
+Orthographic outdoor tiles
+Buch
 CC0
-https://opengameart.org/content/old-eastern-themed-building-tiles-tree
+https://opengameart.org/content/orthographic-outdoor-tiles
 
----- lpc-city-inside/LPC_city_inside/credits.txt ----
-
-city_inside.png
-= Red carpets =
-* From LPC base tileset by Daniel Armstrong (AKA HughSpectrum)
-= Beds =
-* Based on bed from LPC base tileset by Lanea Zimmerman (AKA Sharm)
-= Wooden big table =
-* Based on table from LPC base tileset by Lanea Zimmerman (AKA Sharm)
-= Cloth big table =
-* By Tuomo Untinen
-= Brazier =
-* By Tuomo Untinen
-= Throne =
-* By Tuomo Untinen
-= Doors =
-* Based on door by Guido Bos
-= Cupboard, small table and table with mirror =
-* Cupboard based on LPC base tileset by Lanea Zimmerman (AKA Sharm)
-* Tables are from Castle_2.png by Lanea Zimmerman (AKA Sharm)
-* Mirror by Tuomo Untinen
-= Red banners, paintings and old papers =
-* By Tuomo Untinen
-= Small footchair =
-* By Tuomo Untinen
-= Double bed =
-* By Tuomo Untinen
-= Plants in pots =
-* By Tuomo Untinen
-= Gray bright windows =
-* By Tuomo Untinen
-= Short column and statue =
-* By Tuomo Untinen
-= Stone sign =
-* By Tuomo Untinen
-= Horse head =
-* By Tuomo Untinen
-= Grand piano =
-* By Tuomo Untinen
-= Cobblestone floor =
-* By Tuomo Untinen
-= Cellwall and door =
-* By Tuomo Untinen
-= Yellow stone floor =
-* Based from LPC base tileset by Daniel Armstrong (AKA HughSpectrum)
-= Gray wall topping  =
-* Tuomo Untinen
-= Vases with cover =
-* Based LPC base tiles by Lanea Zimmerman (AKA Sharm)
-* Modifications by Tuomo Untinen
-= Fireplace =
-* By Lanea Zimmerman
+OPP2017 - Jungle and temple set
+OpenPixelProject.com
+CC0
+https://opengameart.org/content/opp2017-jungle-and-temple-set
 
 ---- lpc-medieval-village-decorations/decoration_medieval/CREDITS-decorations-medieval.txt ----
 
@@ -584,6 +986,268 @@ Lanea Zimmerman (Sharm), William.Thompsonj
 CC-BY 3.0 / GPL 3.0 / GPL 2.0 / OGA-BY 3.0
 https://opengameart.org/content/lpc-dungeon-elements
 
+---- lpc-revised-everyday/CREDITS.txt ----
+
+food.png, home.png and bright.png hold pieces of LPC Revised, collected by Eliza Wyatt, from
+https://github.com/ElizaWy/LPC. They were cut out and put on three sheets. The double beds were joined
+from the bed, mattress and headboard sheets, and the empty space over things that stand was taken off.
+
+LICENSE: OGA-BY 3.0 (https://static.opengameart.org/OGA-BY-3.0.txt). LPC Revised is also offered under
+CC-BY 3.0.
+
+What follows is LPC Revised's own credit for each picture that something was cut from.
+
+Objects/Furniture/Beds/Beds, Double B.png
+-------------------
+  ARTIST(S): Lanea Zimmerman (Sharm), BlueCarrot16, Eliza Wyatt (DeathsDarling)
+  SOURCE: https://opengameart.org/content/lpc-upholstery
+  LICENSE: OGA-BY 3.0
+  DETAILS: Original by Lanea Zimmerman and BlueCarrot16. Adjustments and recolors by Eliza Wyatt.
+
+Objects/Furniture/Beds/Beds, Double Headboards.png
+-------------------
+  ARTIST(S): Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling)
+  SOURCE: https://opengameart.org/content/lpc-modified-base-tiles
+  LICENSE: OGA-BY 3.0
+  DETAILS: Original by Lanea Zimmerman. Resizes and Recolors by Eliza Wyatt.
+
+Objects/Furniture/Beds/Beds, Double Mattresses.png
+-------------------
+  ARTIST(S): Eliza Wyatt (DeathsDarling), Lanea Zimmerman (Sharm), BlueCarrot16
+  SOURCE: https://opengameart.org/content/lpc-upholstery
+  LICENSE: OGA-BY 3.0
+  DETAILS: Original mattresses by Eliza Wyatt. Pillows by Lanea Zimmerman and BlueCarrot16, edited and recolored by Eliza Wyatt.
+
+Objects/Furniture/Beds/Beds, Single B.png
+-------------------
+  ARTIST(S): Lanea Zimmerman (Sharm), BlueCarrot16, Eliza Wyatt (DeathsDarling)
+  SOURCE: https://opengameart.org/content/lpc-upholstery
+  LICENSE: OGA-BY 3.0
+  DETAILS: Original by Lanea Zimmerman and BlueCarrot16. Adjustments and recolors by Eliza Wyatt.
+
+Objects/Furniture/Clock, Grandfather.png
+-------------------
+  ARTIST(S): Lanea Zimmerman (Sharm)
+  SOURCE: https://opengameart.org/content/lpc-interior-castle-tiles
+  LICENSE: OGA-BY 3.0
+  DETAILS: Original by Lanea Zimmerman. Recolors and animation by Eliza Wyatt.
+
+Objects/Furniture/Desk, Vanity.png
+-------------------
+  ARTIST(S): Eliza Wyatt (DeathsDarling)
+  LICENSE: OGA-BY 3.0
+  DETAILS: Original by Eliza Wyatt.
+
+Objects/Furniture/Planter.png
+-------------------
+  ARTIST(S): Lanea Zimmerman (Sharm)
+  SOURCE: https://opengameart.org/content/lpc-interior-castle-tiles
+  LICENSE: OGA-BY 3.0
+  DETAILS: Original by Lanea Zimmerman. Recolored by Eliza Wyatt.
+
+Objects/Furniture/Seating/Bar Stools.png
+-------------------
+  ARTIST(S): Lanea Zimmerman (Sharm), BlueCarrot16, Eliza Wyatt (DeathsDarling)
+  SOURCE: https://opengameart.org/content/lpc-upholstery
+  LICENSE: OGA-BY 3.0
+  DETAILS: Original by Lanea Zimmerman and BlueCarrot16. Adjustments and recolors by Eliza Wyatt.
+
+Objects/Furniture/Table, Rough Wood.png
+-------------------
+  ARTIST(S): Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling)
+  SOURCE: https://opengameart.org/content/lpc-dungeon-elements
+  LICENSE: OGA-BY 3.0
+  DETAILS: Original by Lanea Zimmerman. Adjustments and recolors by Eliza Wyatt.
+
+Objects/Small Items/Baskets A.png
+-------------------
+  ARTIST(S): BlueCarrot16, Eliza Wyatt (DeathsDarling)
+  SOURCE: https://opengameart.org/content/lpc-tailor
+  LICENSE: OGA-BY 3.0
+  DETAILS: Original by BlueCarrot16. Fabric rolls removed and back filled in by Eliza Wyatt. Recolors by Eliza Wyatt.
+
+Objects/Small Items/Boxes.png
+-------------------
+  ARTIST(S): Eliza Wyatt (DeathsDarling)
+  LICENSE: OGA-BY 3.0
+  DETAILS: Original by Eliza Wyatt.
+
+Objects/Small Items/Dishes A.png
+-------------------
+  ARTIST(S): Richard Kettering (Jetrel), BlueCarrot16, Eliza Wyatt (DeathsDarling)
+  SOURCE: https://opengameart.org/content/rpg-item-set
+  SOURCE: https://opengameart.org/content/lpc-meals
+  LICENSE: OGA-BY 3.0 (Original art CC0)
+  DETAILS:
+	Top Row: Original by Richard Kettering. Recolored by BlueCarrot16 and Eliza Wyatt.
+	Second Row: Original by Eliza Wyatt.
+
+Objects/Small Items/Flowers.png
+-------------------
+  ARTIST(S): Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling)
+  SOURCE: https://opengameart.org/content/lpc-interior-castle-tiles
+  LICENSE: OGA-BY 3.0
+  DETAILS: Single flower, bouquet, large vase by Lanea Zimmerman. Potted shrub base, small vase by Eliza Wyatt. Recolored by Eliza Wyatt.
+
+Objects/Small Items/Food/Bread A.png
+-------------------
+  ARTIST(S): Richard Kettering (Jetrel), BlueCarrot16, Eliza Wyatt (DeathsDarling)
+  SOURCE: https://opengameart.org/content/rpg-item-set
+  SOURCE: https://opengameart.org/content/lpc-meals
+  SOURCE: https://opengameart.org/content/lpc-food
+  LICENSE: OGA-BY 3.0 (Original art CC0)
+  DETAILS: Original by Richard Kettering (Jetrel). Recolored by BlueCarrot16 and Eliza Wyatt.
+
+Objects/Small Items/Food/Bread B.png
+-------------------
+  ARTIST(S): BlueCarrot16, Eliza Wyatt (DeathsDarling)
+  SOURCE: https://opengameart.org/content/lpc-food
+  LICENSE: OGA-BY 3.0 (Original art CC0)
+  DETAILS: Original by BlueCarrot16. Edited and recolored by Eliza Wyatt.
+
+Objects/Small Items/Food/Bread C.png
+-------------------
+  ARTIST(S): BlueCarrot16, Eliza Wyatt (DeathsDarling)
+  SOURCE: https://opengameart.org/content/lpc-food
+  LICENSE: OGA-BY 3.0 (Original art CC0)
+  DETAILS: Original by BlueCarrot16. Edited and recolored by Eliza Wyatt.
+
+Objects/Small Items/Food/Butter.png
+-------------------
+  ARTIST(S): BlueCarrot16, Eliza Wyatt (DeathsDarling)
+  SOURCE: https://opengameart.org/content/lpc-food
+  LICENSE: OGA-BY 3.0 (Original art CC0)
+  DETAILS: Original by BlueCarrot16. Edited and recolored by Eliza Wyatt.
+
+Objects/Small Items/Food/Cheese A.png
+-------------------
+  ARTIST(S): Thekingphoenix, BlueCarrot16, Eliza Wyatt (DeathsDarling)
+  SOURCE: http://opengameart.org/content/icons-food
+  SOURCE: https://opengameart.org/content/lpc-food
+  LICENSE: OGA-BY 3.0 (Original art CC0)
+  DETAILS: Original by thekingphoenix. Recolored by BlueCarrot16 and Eliza Wyatt.
+
+Objects/Small Items/Food/Dessert.png
+-------------------
+  ARTIST(S): BlueCarrot16, Eliza Wyatt (DeathsDarling)
+  SOURCE: https://opengameart.org/content/lpc-food
+  LICENSE: OGA-BY 3.0 (Original art CC0)
+  DETAILS: Original by BlueCarrot16. Edited and recolored by Eliza Wyatt.
+
+Objects/Small Items/Food/Eggs.png
+-------------------
+  ARTIST(S): BlueCarrot16, Eliza Wyatt (DeathsDarling)
+  SOURCE: https://opengameart.org/content/lpc-food
+  LICENSE: OGA-BY 3.0 (Original art CC0)
+  DETAILS: Original by BlueCarrot16. Recolored by Eliza Wyatt.
+
+Objects/Small Items/Food/Fruit A.png
+-------------------
+  ARTIST(S): BlueCarrot16, Eliza Wyatt (DeathsDarling)
+  SOURCE: https://opengameart.org/content/lpc-meals
+  LICENSE: OGA-BY 3.0 (Original art CC0)
+  DETAILS: Orange by Eliza Wyatt, other fruit and slices by BlueCarrot16. Recolored by Eliza Wyatt.
+
+Objects/Small Items/Food/Fruit B.png
+-------------------
+  ARTIST(S): BlueCarrot16, Eliza Wyatt (DeathsDarling)
+  SOURCE: https://opengameart.org/content/lpc-food
+  LICENSE: OGA-BY 3.0 (Original art CC0)
+  DETAILS: Original by BlueCarrot16. Recolored by Eliza Wyatt.
+  NOTES:
+    1st Row: apricots, peaches, plums, tangerines, yuzu, pomegranate, olives, starfruit, cherimoya, soursop, figs, jackfruit, breadfruit, papaya, dragonfruit
+    2nd Row: rambutan, lychee, plantain, coconut, date, acai berries, juniper berries, avocado, persimmon, durian, guava, mango, mango, tamarind, kiwi
+    3rd Row: honeydew, cantalope, blackberries, raspberries, blueberries, elderberies, cranberries, mulberries, goosberries, red grapes, black grapes, purple grapes, green grapes, pineapple
+
+Objects/Small Items/Food/Hamburgers.png
+-------------------
+  ARTIST(S): BlueCarrot16, Eliza Wyatt (DeathsDarling)
+  SOURCE: https://opengameart.org/content/lpc-meals
+  LICENSE: OGA-BY 3.0 (Original art CC0)
+  DETAILS: Original by BlueCarrot16. Recolored by Eliza Wyatt.
+
+Objects/Small Items/Food/Meals.png
+-------------------
+  ARTIST(S): BlueCarrot16, Eliza Wyatt (DeathsDarling)
+  SOURCE: https://opengameart.org/content/lpc-meals
+  LICENSE: OGA-BY 3.0
+  DETAILS:
+	Row 1 & 2: Original CC0 by BlueCarrot16. Recolored by Eliza Wyatt.
+	Row 3+: Original by Eliza Wyatt.
+
+Objects/Small Items/Food/Meats B.png
+-------------------
+  ARTIST(S): BlueCarrot16, Eliza Wyatt (DeathsDarling)
+  SOURCE: https://opengameart.org/content/lpc-food
+  LICENSE: OGA-BY 3.0 (Original art CC0)
+  DETAILS: Original by BlueCarrot16. Recolored by Eliza Wyatt.
+
+Objects/Small Items/Food/Seafood A.png
+-------------------
+  ARTIST(S): BlueCarrot16, Eliza Wyatt (DeathsDarling)
+  SOURCE: https://opengameart.org/content/lpc-food
+  LICENSE: OGA-BY 3.0 (Original art CC0)
+  DETAILS: Original by BlueCarrot16. Recolored by Eliza Wyatt.
+
+Objects/Small Items/Food/Vegetables B.png
+-------------------
+  ARTIST(S): Richard Kettering (Jetrel), BlueCarrot16, Eliza Wyatt (DeathsDarling)
+  SOURCE: https://opengameart.org/content/rpg-item-set
+  SOURCE: https://opengameart.org/content/lpc-food
+  SOURCE: https://opengameart.org/content/lpc-meals
+  LICENSE: OGA-BY 3.0 (Original art CC0)
+  DETAILS: Original by Richard Kettering (Jetrel). Recolored by BlueCarrot16 and Eliza Wyatt.
+
+Objects/Small Items/Food/Vegetables C.png
+-------------------
+  ARTIST(S): BlueCarrot16, Eliza Wyatt (DeathsDarling)
+  SOURCE: https://opengameart.org/content/lpc-food
+  LICENSE: OGA-BY 3.0 (Original art CC0)
+  DETAILS: Original by BlueCarrot16. Recolored by Eliza Wyatt.
+  NOTES:
+    1st Row: golden berry, naranjilla, mixed chili peppers, kiwano melon, delicata squash, acorn squash, butternut squash, ornamental gourds, ornamental gourds, romain lettuce, radicchio, cardoon, lacinato kale, kale, red cabbage, green cabbage, bok choy, brussels sprouts
+    2nd Row: broccoli rabe, kohrabi, romanesco broccoli, chayote, pepino dulce, green beans, soybeans, black beans, chickpeas, kidney beans, black-eyed peas, pinto beans, navy beans, black lentils, green lentils, red lentils, yellow lentils, peanuts
+    3rd Row: lotus root, asperagus, agave, nori, fiddlehead, prickly pear cactus, spinach, leeks, rhubarb, okra, celery, heart of palm
+
+Objects/Small Items/Kitchen Clutter A.png
+-------------------
+  ARTIST(S): Lanea Zimmerman (Sharm), Hyptosis, Eliza Wyatt (DeathsDarling)
+  SOURCE: https://opengameart.org/content/lpc-interior-castle-tiles
+  SOURCE: https://opengameart.org/content/mage-city-arcanos
+  LICENSE: OGA-BY 3.0
+  DETAILS:
+	Row 1 & 2: Original by Lanea Zimmerman. Recolored by Eliza Wyatt.
+	Row 3 & 4: Original by Hyptosis. Recolored by Eliza Wyatt.
+	Row 5: Original by Eliza Wyatt.
+
+Objects/Wall Items/Mirrors.png
+-------------------
+  ARTIST(S): Eliza Wyatt (DeathsDarling)
+  LICENSE: OGA-BY 3.0
+  DETAILS: Original by Eliza Wyatt.
+
+Objects/Wall Items/Paintings, Landscape.png
+-------------------
+  ARTIST(S): Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling)
+  SOURCE: https://opengameart.org/content/lpc-interior-castle-tiles
+  LICENSE: OGA-BY 3.0
+  Details:
+ 	Original by Lanea Zimmerman, edited and recolored by Eliza Wyatt:
+	 - Mountain Landscape
+	Original by Eliza Wyatt:
+	 - Tree by River
+	 - Sailboat at Sunset
+	 - Starry Docks
+	 - Beachscape
+	 - Arid Farm Landscape
+	 - Great Wave Off Kanagawa study
+
+Objects/Wall Items/Paintings, Still Life.png
+-------------------
+  ARTIST(S): Eliza Wyatt (DeathsDarling)
+  LICENSE: OGA-BY 3.0
+  DETAILS: Original by Eliza Wyatt.
+
 ---- lpc-revised-upstream/Credits.txt ----
 
 Hello and welcome to the LPC Revised collection!
@@ -619,62 +1283,361 @@ OpenGameArt.org: https://opengameart.org/users/deaths-darling
 ---
 License Note: OGA-BY 3.0 is a license based on CC-BY 3.0 that removes that license's restriction on technical measures that prevent redistribution of a work. You can read more about it here: https://opengameart.org/content/oga-by-30-faq
 
----- lpc-house-interior-and-decorations/LPC_house_interior/credits.txt ----
+---- lpc-revised-upstream/Objects/Furniture/Seating/Credits.txt ----
 
-= Wooden floor(CC-BY-SA) =
- * Horizontal wooden floor by Lanea Zimmerman (AKA Sharm)
- * Horizontal wooden floor with hole by Lanea Zimmerman (AKA Sharm) and Tuomo Untinen
- * Vertical wooden floor by Tuomo Untinen
- * Vertical wooden floor with hole by Tuomo Untinen
-= Wooden wall topping (CC-BY-SA) =
- * Tuomo Untinen
-= Pile of barrels =
- * Based LPC base tiles by Lanea Zimmerman (AKA Sharm)
-= Decorational stuff (CC-BY-SA) =
- * Green bottle
- * Wine glass and bottle
- * Hanging sacks
- * Wall mounted rope and ropes
- * Wall mounted swords
- * Wall mounted kite shield
- * Wall hole
- By Tuomo Untinen
- * Small sack from LPC farming tileset by Daniel Eddeland (http://opengameart.org/content/lpc- farming-tilesets-magic-animations-and-ui-elements)
- * Purple bottles and gray lantern from Hyptosis Mage city
- * Green and blue bottle by Tuomo Untinen
-= Wall clock (CC-BY-SA) =
- * Lanea Zimmerman AKA Sharm
- * Tuomo Untinen (Scaled down and animation)
-= Stone floor (CC-BY-SA)=
- * Tuomo Untinen
-= Cobble stone floor (CC-BY-SA)=
- * Based on LPC base tileset by Lanea Zimmerman (AKA Sharm)
-= Cabinets and kitchen stuff including metal stove(CC-BY-SA) =
- * Based on LPC base tileset by Lanea Zimmerman (AKA Sharm)
- * Cutboard is made by Hyptosis
- * Sacks based on LPC farming tileset by Daniel Eddeland (http://opengameart.org/content/lpc- farming-tilesets-magic-animations-and-ui-elements)
- * Spears by Tuomo Untinen
- * Vertical chest by Tuomo Untinen based on LPC base tiles Lanea Zimmerman (AKA Sharm)
-Manuel Riecke (AKA MrBeast)
-= Skull (CC-BY-SA) =
- * http://opengameart.org/content/lpc-dungeon-elements
- * Graphical artist Lanea Zimmerman AKA Sharm
- * Contributor William Thompson
-= pile sacks =
- * LPC farming tileset by Daniel Eddeland (http://opengameart.org/content/lpc- farming-tilesets-magic-animations-and-ui-elements)
-= Pile of papers(CC-BY-SA) =
- * Based on caeles papers
-= Armor shelves(CC-BY-SA) =
- * Based on LPC base tileset by Lanea Zimmerman (AKA Sharm)
- * Armors by: Adapted by Matthew Krohn from art created by Johannes Sjölund
-= Table lamp =
-  * Tuomo Untinen
-= Distiller =
- * Table is from LPC base tileset by Lanea Zimmerman (AKA Sharm)
- * Distiller by Tuomo Untinen
-= Fireplace =
- * Tuomo Untinen
- * Inspired by Lanea Zimmerman (AKA Sharm) Fireplace
+Bar Stools
+-------------------
+  ARTIST(S): Lanea Zimmerman (Sharm), BlueCarrot16, Eliza Wyatt (DeathsDarling)
+  SOURCE: https://opengameart.org/content/lpc-upholstery
+  LICENSE: OGA-BY 3.0
+  DETAILS: Original by Lanea Zimmerman and BlueCarrot16. Adjustments and recolors by Eliza Wyatt.
+
+Chair, Dining (all)
+-------------------
+  ARTIST(S): Lanea Zimmerman (Sharm), BlueCarrot16, Eliza Wyatt (DeathsDarling)
+  SOURCE: https://opengameart.org/content/lpc-upholstery
+  LICENSE: OGA-BY 3.0
+  DETAILS: Original by Lanea Zimmerman and BlueCarrot16. Recolors by Eliza Wyatt. Altered to accomodate sitting LPC character by Eliza Wyatt.
+
+Chair, Office
+-------------------
+  ARTIST(S): Eliza Wyatt (DeathsDarling)
+  LICENSE: OGA-BY 3.0
+  DETAILS: Original by Eliza Wyatt.
+
+Chair, Sofa (all)
+-------------------
+  ARTIST(S): Lanea Zimmerman (Sharm), BlueCarrot16, Eliza Wyatt (DeathsDarling)
+  SOURCE: https://opengameart.org/content/lpc-upholstery
+  LICENSE: OGA-BY 3.0
+  DETAILS: Original by Lanea Zimmerman and BlueCarrot16. Recolors by Eliza Wyatt. Altered to accomodate sitting LPC character by Eliza Wyatt.
+
+Loveseat, Casual (all)
+-------------------
+  ARTIST(S): Lanea Zimmerman (Sharm), BlueCarrot16, Eliza Wyatt (DeathsDarling)
+  SOURCE: https://opengameart.org/content/lpc-upholstery
+  LICENSE: OGA-BY 3.0
+  DETAILS: Original by Lanea Zimmerman and BlueCarrot16. Side and back views by Eliza Wyatt. Recolors by Eliza Wyatt.
+
+Loveseat, Formal (all)
+-------------------
+  ARTIST(S): Lanea Zimmerman (Sharm), BlueCarrot16, Eliza Wyatt (DeathsDarling)
+  SOURCE: https://opengameart.org/content/lpc-upholstery
+  LICENSE: OGA-BY 3.0
+  DETAILS: Original by Lanea Zimmerman and BlueCarrot16. Sofa with arms added by Eliza Wyatt. Recolors by Eliza Wyatt.
+
+Ottoman (all)
+-------------------
+  ARTIST(S): Lanea Zimmerman (Sharm), BlueCarrot16, Eliza Wyatt (DeathsDarling)
+  SOURCE: https://opengameart.org/content/lpc-upholstery
+  LICENSE: OGA-BY 3.0
+  DETAILS: Original by Lanea Zimmerman and BlueCarrot16. Wide ottoman side view by Eliza Wyatt. Recolors by Eliza Wyatt.
+
+Sofa Set, Casual
+-------------------
+  ARTIST(S): Eliza Wyatt (DeathsDarling)
+  LICENSE: OGA-BY 3.0
+  DETAILS: Original by Eliza Wyatt.
+
+Thrones
+-------------------
+  ARTIST(S): Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling)
+  SOURCE: https://opengameart.org/content/lpc-interior-castle-tiles
+  LICENSE: OGA-BY 3.0
+  DETAILS: Original front view by Lanea Zimmerman. Side and back views by Eliza Wyatt. Recolors by Eliza Wyatt.
+
+---- lpc-revised-upstream/Objects/Small Items/Credits.txt ----
+
+Baskets
+-------------------
+  ARTIST(S): BlueCarrot16, Eliza Wyatt (DeathsDarling)
+  SOURCE: https://opengameart.org/content/lpc-tailor
+  LICENSE: OGA-BY 3.0
+  DETAILS: Original by BlueCarrot16. Fabric rolls removed and back filled in by Eliza Wyatt. Recolors by Eliza Wyatt.
+
+Boxes
+-------------------
+  ARTIST(S): Eliza Wyatt (DeathsDarling)
+  LICENSE: OGA-BY 3.0
+  DETAILS: Original by Eliza Wyatt.
+
+Buckets
+-------------------
+  ARTIST(S): Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling)
+  SOURCE: https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles
+  LICENSE: OGA-BY 3.0
+  DETAILS: Original by Lanea Zimmerman. Recolors by Eliza Wyatt.
+
+Coffee Maker
+-------------------
+  ARTIST(S): Eliza Wyatt (DeathsDarling)
+  LICENSE: OGA-BY 3.0
+  DETAILS: Original by Eliza Wyatt.
+
+Dishes
+-------------------
+  ARTIST(S): Richard Kettering (Jetrel), BlueCarrot16, Eliza Wyatt (DeathsDarling)
+  SOURCE: https://opengameart.org/content/rpg-item-set
+  SOURCE: https://opengameart.org/content/lpc-meals
+  LICENSE: OGA-BY 3.0 (Original art CC0)
+  DETAILS:
+	Top Row: Original by Richard Kettering. Recolored by BlueCarrot16 and Eliza Wyatt.
+	Second Row: Original by Eliza Wyatt.
+
+Dungeon Elements
+-------------------
+  ARTIST(S): Lanea Zimmerman (Sharm)
+  SOURCE: https://opengameart.org/content/lpc-dungeon-elements
+  LICENSE: OGA-BY 3.0
+  DETAILS: Original by Lanea Zimmerman. Recolored by Eliza Wyatt.
+
+Fire, Camp
+-------------------
+  ARTIST(S): Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling)
+  SOURCE: https://opengameart.org/content/lpc-dungeon-elements
+  LICENSE: OGA-BY 3.0
+  DETAILS: Original by Lanea Zimmerman. Recolors by Eliza Wyatt.
+
+Fire, Fireplace
+-------------------
+  ARTIST(S): Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling)
+  SOURCE: https://opengameart.org/content/lpc-fireplace
+  LICENSE: OGA-BY 3.0
+  DETAILS: Original by Lanea Zimmerman. Adjustments and recolors by Eliza Wyatt.
+
+Fireplace Accessories
+-------------------
+  ARTIST(S): Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling)
+  SOURCE: https://opengameart.org/content/lpc-fireplace
+  LICENSE: OGA-BY 3.0
+  DETAILS: Original by Lanea Zimmerman. Adjustments and recolors by Eliza Wyatt.
+
+Flowers
+-------------------
+  ARTIST(S): Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling)
+  SOURCE: https://opengameart.org/content/lpc-interior-castle-tiles
+  LICENSE: OGA-BY 3.0
+  DETAILS: Single flower, bouquet, large vase by Lanea Zimmerman. Potted shrub base, small vase by Eliza Wyatt. Recolored by Eliza Wyatt.
+
+Games
+-------------------
+  ARTIST(S): Lanea Zimmerman (Sharm)
+  SOURCE: https://opengameart.org/content/lpc-dungeon-elements
+  LICENSE: OGA-BY 3.0
+  DETAILS: Original by Lanea Zimmerman. Recolored by Eliza Wyatt.
+
+Hay & Straw
+-------------------
+  ARTIST(S): Lanea Zimmerman (Sharm)
+  SOURCE: https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles
+  LICENSE: OGA-BY 3.0
+  DETAILS: Original by Lanea Zimmerman. Edited and recolored by Eliza Wyatt.
+
+Kitchen Clutter
+-------------------
+  ARTIST(S): Lanea Zimmerman (Sharm), Hyptosis, Eliza Wyatt (DeathsDarling)
+  SOURCE: https://opengameart.org/content/lpc-interior-castle-tiles
+  SOURCE: https://opengameart.org/content/mage-city-arcanos
+  LICENSE: OGA-BY 3.0
+  DETAILS:
+	Row 1 & 2: Original by Lanea Zimmerman. Recolored by Eliza Wyatt.
+	Row 3 & 4: Original by Hyptosis. Recolored by Eliza Wyatt.
+	Row 5: Original by Eliza Wyatt.
+
+Laptop
+-------------------
+  ARTIST(S): Eliza Wyatt (DeathsDarling)
+  LICENSE: OGA-BY 3.0
+  DETAILS: Original by Eliza Wyatt.
+
+Lighting, Tabletop
+-------------------
+  ARTIST(S): Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling)
+  SOURCE: https://opengameart.org/content/lpc-modified-base-tiles
+  SOURCE: https://opengameart.org/content/lpc-interior-castle-tiles
+  LICENSE: OGA-BY 3.0
+  DETAILS:
+	Top Row: Original by Lanea Zimmerman. Adjustments and recolors by Eliza Wyatt.
+	Row 2+: Original by Eliza Wyatt.
+
+Loose Paper
+-------------------
+  ARTIST(S): Eliza Wyatt (DeathsDarling)
+  LICENSE: OGA-BY 3.0
+  DETAILS: Original by Eliza Wyatt.
+
+Lumber
+-------------------
+  ARTIST(S): BlueCarrot16
+  SOURCE: https://opengameart.org/content/lpc-woodshop
+  LICENSE: OGA-BY 3.0
+  DETAILS: Original by BlueCarrot16. Recolors by Eliza Wyatt.
+
+Pillows
+-------------------
+  ARTIST(S): Lanea Zimmerman (Sharm), BlueCarrot16
+  SOURCE: https://opengameart.org/content/lpc-upholstery
+  LICENSE: OGA-BY 3.0
+  DETAILS: Original by Lanea Zimmerman and BlueCarrot16. Recolored by Eliza Wyatt.
+
+Presents
+-------------------
+  ARTIST(S): Eliza Wyatt (DeathsDarling)
+  LICENSE: OGA-BY 3.0
+  DETAILS: Original by Eliza Wyatt.
+
+Rotary Phone
+-------------------
+  ARTIST(S): Eliza Wyatt (DeathsDarling)
+  LICENSE: OGA-BY 3.0
+  DETAILS: Original by Eliza Wyatt.
+
+Sawdust
+-------------------
+  ARTIST(S): BlueCarrot16
+  SOURCE: https://opengameart.org/content/lpc-woodshop
+  LICENSE: OGA-BY 3.0
+  DETAILS: Original by BlueCarrot16. Recolors by Eliza Wyatt.
+
+Skeletons
+-------------------
+  ARTIST(S): Lanea Zimmerman (Sharm)
+  SOURCE: https://opengameart.org/content/lpc-dungeon-elements
+  LICENSE: OGA-BY 3.0
+  DETAILS: Original by Lanea Zimmerman. Recolored by Eliza Wyatt.
+
+Tabletop Pictures
+-------------------
+  ARTIST(S): Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling)
+  SOURCE: https://opengameart.org/content/lpc-interior-castle-tiles
+  LICENSE: OGA-BY 3.0
+  DETAILS: Office portrait frames by Eliza Wyatt. Woman's Small Portrait by Lanea Zimmerman, recolored by Eliza Wyatt.
+
+Tools, Carpentry
+-------------------
+  ARTIST(S): BlueCarrot16
+  SOURCE: https://opengameart.org/content/lpc-woodshop
+  LICENSE: OGA-BY 3.0
+  DETAILS: Original by BlueCarrot16. Recolors by Eliza Wyatt.
+
+Tools, Sewing
+-------------------
+  ARTIST(S): BlueCarrot16, Eliza Wyatt (DeathsDarling)
+  SOURCE: https://opengameart.org/content/lpc-tailor
+  LICENSE: OGA-BY 3.0
+  DETAILS: Original by BlueCarrot16. Recolored by Eliza Wyatt.
+
+Tools, Smithing
+-------------------
+  ARTIST(S): BlueCarrot16
+  SOURCE: https://opengameart.org/content/lpc-blacksmith
+  LICENSE: OGA-BY 3.0
+  DETAILS: Original by BlueCarrot. Recolored by Eliza Wyatt.
+
+---- lpc-revised-upstream/Objects/Wall Items/Credits.txt ----
+
+Christmas Wall Decor
+----------------------
+  ARTIST(S): Eliza Wyatt (DeathsDarling)
+  LICENSE: OGA-BY 3.0
+  DETAILS: Original by Eliza Wyatt.
+
+
+Curtains
+-------------------
+  ARTIST(S): Lanea Zimmerman (Sharm), BlueCarrot16
+  SOURCE: https://opengameart.org/content/lpc-upholstery
+  LICENSE: OGA-BY 3.0
+  DETAILS: Original by Lanea Zimmerman and BlueCarrot16. Expanded and recolored by Eliza Wyatt.
+
+
+Graffiti & Graffiti Elements
+-------------------
+  ARTIST(S): Craftpix.net 2D Game Assets
+  SOURCE: https://opengameart.org/content/graffiti-constructor
+  LICENSE: OGA-by 3.0
+  DETAILS: Original by Craftpix.net
+
+
+Lighting, Wall
+-------------------
+  ARTIST(S): Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling)
+  SOURCE: https://opengameart.org/content/lpc-modified-base-tiles
+  LICENSE: OGA-BY 3.0
+  DETAILS:
+	Top Row: Original by Lanea Zimmerman. Adjustments and recolors by Eliza Wyatt.
+	Second Row: Original by Eliza Wyatt.
+
+
+Mailboxes (tiling)
+-------------------
+  ARTIST(S): Eliza Wyatt (DeathsDarling)
+  LICENSE: OGA-BY 3.0
+  DETAILS: Original by Eliza Wyatt.
+
+
+Mirrors
+-------------------
+  ARTIST(S): Eliza Wyatt (DeathsDarling)
+  LICENSE: OGA-BY 3.0
+  DETAILS: Original by Eliza Wyatt.
+
+
+Paintings, Abstract
+-------------------
+  ARTIST(S): Eliza Wyatt (DeathsDarling)
+  LICENSE: OGA-BY 3.0
+  DETAILS: Original by Eliza Wyatt.
+
+Paintings, Landscape
+-------------------
+  ARTIST(S): Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling)
+  SOURCE: https://opengameart.org/content/lpc-interior-castle-tiles
+  LICENSE: OGA-BY 3.0
+  Details:
+ 	Original by Lanea Zimmerman, edited and recolored by Eliza Wyatt:
+	 - Mountain Landscape
+	Original by Eliza Wyatt:
+	 - Tree by River
+	 - Sailboat at Sunset
+	 - Starry Docks
+	 - Beachscape
+	 - Arid Farm Landscape
+	 - Great Wave Off Kanagawa study
+
+Paintings, Portraits
+-------------------
+  ARTIST(S): Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling)
+  SOURCE: https://opengameart.org/content/lpc-interior-castle-tiles
+  LICENSE: OGA-BY 3.0
+  Details:
+ 	Original by Lanea Zimmerman, edited and recolored by Eliza Wyatt:
+	 - King's Portrait
+	 - Woman's Small Portrait
+	Original by Eliza Wyatt:
+	 - Queen's Portrait
+	 - Knight's Portrait
+	 - Man's Small Portrait
+	 - Girl with the Pearl Earring study
+
+Paintings, Still Life
+-------------------
+  ARTIST(S): Eliza Wyatt (DeathsDarling)
+  LICENSE: OGA-BY 3.0
+  DETAILS: Original by Eliza Wyatt.
+
+Posters
+-------------------
+  ARTIST(S): Eliza Wyatt (DeathsDarling)
+  LICENSE: OGA-BY 3.0
+  DETAILS: Original by Eliza Wyatt.
+
+
+Pride Flags
+-------------------
+  ARTIST(S): Eliza Wyatt (DeathsDarling)
+  LICENSE: OGA-BY 3.0
+  DETAILS: Original by Eliza Wyatt.
 
 Door overlays
 

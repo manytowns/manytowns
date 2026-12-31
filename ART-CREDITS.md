@@ -107,8 +107,10 @@ Eliza Wyatt's, from [LPC Revised Elders](https://opengameart.org/content/lpc-rev
 The hall and courtyard picture `scene.webp`, and `listener.png`, in
 `packages/theme/manytowns/voice-demo` are composed from the existing LPC tiles and character layers,
 shared under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). No image generator was
-used. The walls, paving, terrain, furniture and tree come from LPC Walls, Bricks, Terrains, LPC Revised,
-City Inside, Medieval Village Decorations and Trees, credited above. The people use the Universal LPC
+used. The walls, floors, paving, fence and terrain come from LPC Walls, Bricks, Floors, Medieval Village
+Decorations and LPC Revised. The furniture, plants and small things come from Containers, Garden,
+Flowers / Plants / Fungi / Wood, Home Objects, LPC Revised, Medieval Village Decorations and the pieces
+drawn for Manytowns, all credited above. The people use the Universal LPC
 Spritesheet Character Generator, credited under People. The folder's `CREDITS.txt` retains the original
 notices and names the selected character artists; `art-sources.json` records every character layer and
 its source, license offers and hash. The images were cropped and composed at native pixel size.
@@ -116,10 +118,9 @@ its source, license offers and hash. The images were cropped and composed at nat
 `listener-walk.png` use additional native frames from those same credited character layers, under the
 same CC BY-SA 4.0 image terms.
 
-The lit hearth replaces the hall's left plant with the original brick fireplace from
-[LPC House Interior and Decorations](https://opengameart.org/content/lpc-house-interior-and-decorations),
-by Tuomo Untinen, inspired by Lanea Zimmerman (Sharm), used under CC BY-SA 3.0. The composed scene
-remains CC BY-SA 4.0; the folder retains the full source notice and exact crop in its credits and manifest.
+The fireplace is put together for this picture: brick from LPC Walls, flames from the campfire in Medieval
+Village Decorations, and a stone surround, hearth and mantel drawn by `voice-scene.py`, a program that
+Claude wrote. It also drew the letter, the shadows and the evening light. The whole scene is CC BY-SA 4.0.
 
 The matching `door-closed.png` and `door-open.png` overlays use the wooden leaf from LPC Windows &
 Doors, credited above. Its narrow rail and iron handle are cropped and spliced upright to match the

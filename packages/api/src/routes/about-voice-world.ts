@@ -29,32 +29,54 @@ export const WORLD = {
   spawn: { x: 128, y: 288 },
   door: { at: { x: 328, y: 288 }, opening: { x: 323, y: 240, width: 11, height: 80 } },
   listenPoints: { hall: { x: 304, y: 288 }, courtyard: { x: 352, y: 288 } },
-  fire: { at: { x: 64, y: 120 } },
+  fire: { at: { x: 72, y: 120 } },
 } as const;
 const CELL = 16,
   RADIUS = 10;
 const FLOORS: readonly Rect[] = [
   { x: 32, y: 96, width: 288, height: 256 },
   { x: 320, y: 256, width: 32, height: 64 },
-  { x: 352, y: 32, width: 288, height: 320 },
+  { x: 352, y: 60, width: 288, height: 292 },
 ];
-/** Tall objects use visible bounds because they are baked into the picture. */
+/** Where each voice comes from: that character's feet in scene.webp (voice-scene.py). */
+export const SPEAKER_POINTS = {
+  hall: { x: 176, y: 156 },
+  reader: { x: 512, y: 196 },
+  friend: { x: 554, y: 210 },
+  "volunteer-left": { x: 112, y: 203 },
+  "volunteer-right": { x: 240, y: 203 },
+} as const;
+/** Tall objects use visible bounds because they are baked into the picture.
+ * `voice-scene.py --bounds` prints them. Someone standing is only their feet, but for the seats. */
 export const OBSTACLES: readonly Rect[] = [
-  { x: 48, y: 96, width: 32, height: 32 },
-  { x: 128, y: 172, width: 64, height: 36 },
-  { x: 101, y: 160, width: 22, height: 32 },
-  { x: 213, y: 160, width: 22, height: 32 },
-  { x: 128, y: 228, width: 64, height: 28 },
-  { x: 448, y: 228, width: 64, height: 28 },
-  { x: 461, y: 4, width: 165, height: 188 },
-  { x: 579, y: 264, width: 25, height: 56 },
-  ...[
-    { x: 160, y: 137 },
-    { x: 96, y: 207 },
-    { x: 224, y: 207 },
-    { x: 480, y: 188 },
-    { x: 528, y: 222 },
-  ].map(({ x, y }) => ({ x: x - 12, y: y - 10, width: 24, height: 16 })),
+  // The hall: hearth and firewood, clock and bookcase, the speaker.
+  { x: 36, y: 96, width: 72, height: 38 },
+  { x: 107, y: 96, width: 30, height: 32 },
+  { x: 233, y: 96, width: 87, height: 32 },
+  { x: 164, y: 146, width: 24, height: 16 },
+  // The table, the two seated volunteers, and the free stools.
+  { x: 132, y: 171, width: 88, height: 50 },
+  { x: 101, y: 164, width: 30, height: 43 },
+  { x: 221, y: 164, width: 30, height: 43 },
+  { x: 149, y: 238, width: 25, height: 16 },
+  { x: 193, y: 240, width: 25, height: 16 },
+  // Somebody's work, and a fern.
+  { x: 35, y: 299, width: 62, height: 37 },
+  { x: 92, y: 314, width: 32, height: 29 },
+  { x: 286, y: 314, width: 32, height: 32 },
+  // The courtyard: shrubs along the walls, the lamp, the tree.
+  { x: 338, y: 34, width: 59, height: 40 },
+  { x: 430, y: 32, width: 59, height: 50 },
+  { x: 338, y: 90, width: 32, height: 32 },
+  { x: 336, y: 320, width: 31, height: 32 },
+  { x: 359, y: 156, width: 18, height: 80 },
+  { x: 532, y: 50, width: 83, height: 122 },
+  // The bench and its reader, the friend, the sacks and the cart.
+  { x: 480, y: 164, width: 63, height: 33 },
+  { x: 500, y: 147, width: 24, height: 50 },
+  { x: 542, y: 200, width: 24, height: 16 },
+  { x: 481, y: 289, width: 61, height: 63 },
+  { x: 540, y: 307, width: 63, height: 45 },
 ];
 const inRect = (p: Point, r: Rect) =>
   p.x >= r.x && p.x <= r.x + r.width && p.y >= r.y && p.y <= r.y + r.height;

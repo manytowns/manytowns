@@ -109,7 +109,15 @@ Closing is refused while the character
 occupies the doorway. This is a staged example with generated voices, not a live conversation. It needs
 no microphone.
 
-The pictured door is a keyboard-accessible button with a large touch target. Door and listening
+The hall is laid out around its meeting. The fire, on the back wall, is what people see first. The two
+volunteers sit at a map of the repairs, and two stools stand free for whoever joins. The open floor by the
+door is for walking and listening. Outside, one lamp lights the way in, and the friends read their letter on
+a bench under the apple tree. `packages/theme/tools/voice-scene.py` draws the picture; with `--bounds` it
+prints what each thing covers, for the obstacles in `about-voice-world.ts`. Voices and speaking marks both
+take their places from `SPEAKER_POINTS` there.
+
+The pictured door is a keyboard-accessible button, at least 24 by 44 pixels. Phones hand a tap near a button
+to that button, so the scene goes by where the finger was: a tap beside the door walks there. Door and listening
 actions happen in the scene; the duplicate toolbar buttons have been removed. Play and Stop have a
 decorative icon before their text label. With sound enabled, opening and closing use the town's existing
 wooden-door effects, heard from the door's position. The listener turns toward the door while

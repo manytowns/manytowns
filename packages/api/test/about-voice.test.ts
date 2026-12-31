@@ -439,6 +439,16 @@ describe("the walkable example's audio", () => {
     page.player.stop();
   });
 
+  it("plays recordings that a sound card rounds to a hair under their length", async () => {
+    vi.useFakeTimers();
+    const page = audio();
+    page.player.ambience(false);
+    page.faults.duration = CONFIG.duration - 0.00003;
+    await page.player.start();
+    expect(page.sources).toHaveLength(3);
+    page.player.stop();
+  });
+
   it("rejects incomplete speech stems and suppresses effects when hidden", async () => {
     vi.useFakeTimers();
     const page = audio();
