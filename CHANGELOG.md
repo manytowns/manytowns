@@ -2,7 +2,7 @@
 
 What changed for people who play or run a game, newest first.
 
-## [0.3.0] - 2026-12-30
+## [0.3.0] - 2026-12-31
 
 ### Added
 
