@@ -1,0 +1,182 @@
+{
+  "viewports": [
+    {
+      "width": 1280,
+      "containerWidth": 922,
+      "card": {
+        "width": 922,
+        "height": 384.609375
+      },
+      "direction": "row",
+      "images": [
+        "http://127.0.0.1:8876/settings/valdren/front-1798676191844.webp",
+        "http://127.0.0.1:8876/settings/valdren/banner-1798676191844.webp"
+      ],
+      "size": "auto, cover, cover",
+      "position": "0% 0%, 50% 50%, 50% 50%",
+      "repeat": "repeat, repeat, repeat",
+      "overflow": false,
+      "linkAboveArt": true,
+      "textColor": "rgb(28, 23, 34)",
+      "linkColor": "rgb(32, 86, 83)",
+      "sign": {
+        "x": 711.5,
+        "y": 401.671875,
+        "width": 361,
+        "height": 327.609375,
+        "top": 401.671875,
+        "right": 1072.5,
+        "bottom": 729.28125,
+        "left": 711.5
+      },
+      "peopleBounds": [
+        386.92708333333337,
+        243.5859375,
+        535.78515625,
+        368.9401041666667
+      ]
+    },
+    {
+      "width": 390,
+      "containerWidth": 352,
+      "card": {
+        "width": 352,
+        "height": 631.15625
+      },
+      "direction": "column",
+      "images": [
+        "http://127.0.0.1:8876/settings/valdren/phone-front-1798676191844.webp",
+        "http://127.0.0.1:8876/settings/valdren/phone-1798676191844.webp"
+      ],
+      "size": "auto, auto, auto 328.768px, auto 328.768px",
+      "position": "0% 0%, 0% 0%, 50% 0%, 50% 0%",
+      "repeat": "repeat, repeat, no-repeat, no-repeat",
+      "overflow": false,
+      "linkAboveArt": true,
+      "textColor": "rgb(28, 23, 34)",
+      "linkColor": "rgb(32, 86, 83)",
+      "sign": {
+        "x": 38,
+        "y": 441.453125,
+        "width": 314,
+        "height": 354.859375,
+        "top": 441.453125,
+        "right": 352,
+        "bottom": 796.3125,
+        "left": 38
+      },
+      "peopleBounds": [
+        135.29539047619048,
+        144.03169523809527,
+        217.096,
+        212.91641904761906
+      ]
+    },
+    {
+      "width": 677,
+      "containerWidth": 639,
+      "card": {
+        "width": 639,
+        "height": 790.453125
+      },
+      "direction": "column",
+      "images": [
+        "http://127.0.0.1:8876/settings/valdren/phone-front-1798676191844.webp",
+        "http://127.0.0.1:8876/settings/valdren/phone-1798676191844.webp"
+      ],
+      "size": "auto, auto, auto 596.826px, auto 596.826px",
+      "position": "0% 0%, 0% 0%, 50% 0%, 50% 0%",
+      "repeat": "repeat, repeat, no-repeat, no-repeat",
+      "overflow": false,
+      "linkAboveArt": true,
+      "textColor": "rgb(28, 23, 34)",
+      "linkColor": "rgb(32, 86, 83)",
+      "sign": {
+        "x": 139,
+        "y": 424.0625,
+        "width": 399,
+        "height": 327.609375,
+        "top": 424.0625,
+        "right": 538,
+        "bottom": 751.671875,
+        "left": 139
+      },
+      "peopleBounds": [
+        245.60725714285712,
+        261.4666285714286,
+        394.10325,
+        386.51588571428573
+      ]
+    },
+    {
+      "width": 678,
+      "containerWidth": 640,
+      "card": {
+        "width": 640,
+        "height": 439.109375
+      },
+      "direction": "row",
+      "images": [
+        "http://127.0.0.1:8876/settings/valdren/front-1798676191844.webp",
+        "http://127.0.0.1:8876/settings/valdren/banner-1798676191844.webp"
+      ],
+      "size": "auto, cover, cover",
+      "position": "0px 0px, 63% 50%, 63% 50%",
+      "repeat": "repeat, repeat, repeat",
+      "overflow": false,
+      "linkAboveArt": true,
+      "textColor": "rgb(28, 23, 34)",
+      "linkColor": "rgb(32, 86, 83)",
+      "sign": {
+        "x": 341.703125,
+        "y": 322.796875,
+        "width": 288.796875,
+        "height": 382.109375,
+        "top": 322.796875,
+        "right": 630.5,
+        "bottom": 704.90625,
+        "left": 341.703125
+      },
+      "peopleBounds": [
+        115.66467592592596,
+        278.10260416666665,
+        285.6162673611111,
+        421.2197337962963
+      ]
+    }
+  ],
+  "consoleErrors": [
+    {
+      "text": "Failed to load resource: the server responded with a status of 404 ()",
+      "location": {
+        "url": "https://play.valdrenchronicles.com/favicon.ico",
+        "lineNumber": 0,
+        "columnNumber": 0
+      },
+      "page": "https://play.valdrenchronicles.com/static/desk/outpost-card/people-credits.txt"
+    }
+  ],
+  "pageErrors": [],
+  "failedRequests": [],
+  "badResponses": [],
+  "keyboard": {
+    "reachedAboutAndCredits": true,
+    "creditFocus": {
+      "text": "Campfire people credits",
+      "tag": "A",
+      "href": "https://play.valdrenchronicles.com/static/desk/outpost-card/people-credits.txt",
+      "outline": "solid",
+      "outlineWidth": "2px"
+    }
+  },
+  "settingsConsoleErrors": [],
+  "credits": {
+    "url": "https://play.valdrenchronicles.com/static/desk/outpost-card/people-credits.txt",
+    "status": 200,
+    "completeTextMatchesSuppliedFile": true
+  },
+  "aboutLink": {
+    "url": "https://play.valdrenchronicles.com/join/",
+    "works": true
+  }
+}
