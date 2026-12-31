@@ -81,15 +81,29 @@ that stay on the page. The trial is a separate action, not the scene pretending 
 ## Page order
 
 1. The author promise, three distinct routes, and the square in play and in the builder.
-2. The mill door: a key works with the engine; a developer can add a setting's skill or resource rule.
-3. One setting and separately run worlds, with independent official, listing and visitor labels.
-4. Creating a setting: what comes ready, what needs code, the starter project and hosting guidance.
-5. Up to three actual published settings, with full notices, honest availability and a link to the directory.
-6. A few social details that make people return, with staff and safety visible.
-7. Expandable feature inventory, player instructions and art information.
+2. Several scenes at once: a meeting in the hall and a conversation in the courtyard, with an optional recording.
+3. The mill door: a key works with the engine; a developer can add a setting's skill or resource rule.
+4. One setting and separately run worlds, with independent official, listing and visitor labels.
+5. Creating a setting: what comes ready, what needs code, the starter project and hosting guidance.
+6. Up to three actual published settings, with full notices, honest availability and a link to the directory.
+7. A few social details that make people return, with staff and safety visible.
+8. Expandable feature inventory, player instructions and art information.
 
 The author guidance must appear before the long feature inventory. The main narrative should have a
 small number of substantial visual moments, rather than another row of similarly weighted cards.
+
+## Several conversations
+
+The opening now links to a short spatial voice example. A meeting about bridge repairs carries on in
+the hall while two characters compare a letter in the courtyard. Visitors choose the hall, doorway or
+courtyard and hear the same moment from there. Moving changes the mix without restarting the scene.
+The benefit is that a group can play several scenes at once, with nearby events still part of the place.
+
+Playback starts only after pressing Play. The recorded voices use the engine's distance, direction and
+closed-door hearing model; this is a staged example, not a live conversation. It needs no microphone.
+Captions and a readable transcript explain the scene without sound, and the example stays readable
+without scripts. The first-evening instructions also invite players to walk closer to join a conversation
+or step away with someone. The earlier measurements below describe the page before this addition.
 
 ## Second adversarial pass
 

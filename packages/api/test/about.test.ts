@@ -231,17 +231,30 @@ describe("/about", () => {
     expect(introduction).toContain('for="see-builder"');
   });
 
-  it("may run its own script and no other, and the script can send nothing", async () => {
+  it("allows only its own scripts and local audio while keeping connections blocked", async () => {
     const { body, headers } = await read();
     const scripts = [...body.matchAll(/<script>([\s\S]*?)<\/script>/gu)].map(
       ([, script]) => script!,
     );
-    expect(scripts).toHaveLength(1);
-    const hash = createHash("sha256").update(scripts[0]!).digest("base64");
+    expect(scripts).toHaveLength(2);
+    const sources = scripts.map(
+      (script) => `'sha256-${createHash("sha256").update(script).digest("base64")}'`,
+    );
     const policy = String(headers["content-security-policy"]);
-    expect(policy).toContain(`default-src 'none'; script-src 'sha256-${hash}';`);
+    expect(policy).toContain(`default-src 'none'; script-src ${sources.join(" ")};`);
+    expect(policy).toContain("media-src 'self';");
     expect(policy).toContain("form-action 'none'");
     expect(policy).not.toContain("connect-src");
+  });
+
+  it("shows parallel scenes before authoring details and links to the optional recording", async () => {
+    const { body } = await read();
+    const scene = body.indexOf('id="several-scenes"');
+    expect(scene).toBeGreaterThan(body.indexOf('<main class="town">'));
+    expect(scene).toBeLessThan(body.indexOf('id="a-setting-adds"'));
+    expect(body).toContain('href="#several-scenes"');
+    expect(body).toContain("A town can hold more than one conversation.");
+    expect(body).not.toMatch(/<audio[^>]*\bautoplay\b/u);
   });
 
   it("is let past the sign-in on the game's address, for reading only", () => {

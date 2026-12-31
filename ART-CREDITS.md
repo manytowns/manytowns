@@ -108,6 +108,11 @@ From [freesound.org](https://freesound.org), all CC0: skyumori, wjtaylor, Jarred
 NeoSpica, gamer500, CastIronCarousel, samuelcable, ceich93, Qvantor and dazzamoo. File by file in
 `rpgjs/assets/sounds/CREDITS.txt`.
 
+The original dialogue recordings `hall.mp3`, `reader.mp3` and `friend.mp3` in
+`packages/theme/manytowns/voice-demo` were made for Manytowns with OpenAI Sound. The voices are
+AI-generated. The recordings and their original scripts are shared under
+[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
+
 ## The look
 
 In `packages/theme/manytowns/art`, shared under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/):

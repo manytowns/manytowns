@@ -1,0 +1,4 @@
+Original dialogue recordings and scripts for Manytowns.
+Voices generated with OpenAI Sound; no music or sound effects.
+hall.mp3, reader.mp3 and friend.mp3 are shared under CC0 1.0:
+https://creativecommons.org/publicdomain/zero/1.0/

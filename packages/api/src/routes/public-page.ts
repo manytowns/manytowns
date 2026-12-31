@@ -23,8 +23,10 @@ export interface PublicPage {
   body: string;
   /** Other sites that pictures on this page come from. */
   picturesFrom?: readonly string[];
-  /** The one script in the body, as the content-security-policy names it. Without it none may run. */
+  /** Script hashes allowed by the content-security-policy. Without them none may run. */
   script?: string;
+  /** A recorded example can load sound from this site after the visitor presses Play. */
+  hasAudio?: boolean;
   /** What other sites show with a link to it: a picture of 1200 by 630, in the look's folder. */
   linkPicture?: { file: string; alt: string };
   cache: string;
@@ -91,6 +93,7 @@ export function sendPublicPage(reply: FastifyReply, config: ApiConfig, page: Pub
     body,
     picturesFrom = [],
     script,
+    hasAudio = false,
     linkPicture,
     cache,
   } = page;
@@ -144,7 +147,7 @@ export function sendPublicPage(reply: FastifyReply, config: ApiConfig, page: Pub
       .header("cache-control", cache)
       .header(
         "content-security-policy",
-        `default-src 'none';${script ? ` script-src ${script};` : ""} style-src 'self' 'unsafe-inline'; font-src 'self'; img-src ${["'self'", ...picturesFrom].join(" ")}; base-uri 'none'; form-action 'none'; frame-ancestors 'none'`,
+        `default-src 'none';${script ? ` script-src ${script};` : ""}${hasAudio ? " media-src 'self';" : ""} style-src 'self' 'unsafe-inline'; font-src 'self'; img-src ${["'self'", ...picturesFrom].join(" ")}; base-uri 'none'; form-action 'none'; frame-ancestors 'none'`,
       )
       .header("referrer-policy", "no-referrer")
       .type("text/html")
