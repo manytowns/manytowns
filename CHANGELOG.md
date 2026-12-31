@@ -10,6 +10,9 @@ What changed for people who play or run a game, newest first.
 
 ### Added
 
+- A game's navigation map can show its published streets, buildings and placed props behind the
+  place markers. Only approved public outdoor rooms are drawn. Pictures refresh when published maps
+  or art change; missing art keeps the simple map and place list available.
 - The home page demonstrates several conversations happening in one place. Walk a character by click, tap or keyboard
   to hear distance and direction, open or close the pictured door, and pause beside it to listen through it. Recorded
   speakers have captions and speaking marks; a fire and light wind complete the scene. It is set in a furnished hall

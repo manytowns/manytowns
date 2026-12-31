@@ -22,6 +22,7 @@ export const NAVIGATION_CSS = `  #map-page{height:100%;display:flex;flex-directi
   #map-figure{display:grid;gap:8px}
   #map-picture{display:block;width:100%;height:auto;aspect-ratio:8/5;border:1px solid var(--line-2);
     border-radius:5px;background:var(--bg)}
+  .map-backdrop{image-rendering:pixelated;pointer-events:none}
   .map-path{fill:none;stroke:var(--line-2);stroke-width:10;stroke-linecap:round;stroke-linejoin:round}
   .map-join{stroke:var(--dim);stroke-width:1.5}
   .map-anchor{fill:var(--ink)}
@@ -33,6 +34,8 @@ export const NAVIGATION_CSS = `  #map-page{height:100%;display:flex;flex-directi
   .map-goal{fill:none;stroke:var(--amber);stroke-width:3;stroke-dasharray:4 3}
   .map-here{fill:var(--ok);stroke:var(--bg);stroke-width:3}
   #map-caption{color:var(--dim);font-size:13px}
+  #map-picture-problem{color:var(--dim);font-size:13px}
+  #map-picture-problem:empty{display:none}
   #map-legend{display:flex;flex-wrap:wrap;gap:6px 16px;color:var(--dim);font-size:13px}
   #map-legend span{display:flex;align-items:center;gap:6px}
   .map-key{display:inline-block;width:13px;height:13px;flex:none;border:2px solid var(--ink);border-radius:50%}
@@ -81,6 +84,7 @@ export const NAVIGATION_BODY = `<div id="map-page">
         <svg id="map-picture" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" aria-hidden="true" focusable="false"></svg>
         <figcaption id="map-caption">Numbers match the place list. Pick a place to show its entrance.</figcaption>
       </figure>
+      <p id="map-picture-problem" role="status"></p>
       <div id="map-legend" aria-label="Map key"></div>
       <section id="map-selection" aria-live="polite" aria-label="Selected place" hidden></section>
     </section>

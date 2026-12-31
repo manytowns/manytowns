@@ -75,6 +75,8 @@ navigation: {
       id: "town", name: "Town", room,
       bounds: { x: 0, y: 0, width: 2048, height: 1536 },
       paths: [{ points: [{ x: 100, y: 300 }, { x: 900, y: 300 }] }],
+      // Include this only when this player may see the whole public outdoor room:
+      background: "published",
     }],
     places: places.places,
     // Add an objective only after this player knows it, with an id in places above:
@@ -89,6 +91,24 @@ the same `rooms.mapOf` as Travel when visitor rooms have copies. A place uses Tr
 its `spots` describe where the arrow points along the way, and boxed spots are drawn at their centers.
 Places without boxes still appear in the list. `paths` are optional public lines, not walls or collision
 data. The server drops malformed geometry, duplicate ids and objectives whose place is absent.
+
+For a picture of the actual town, add `background: "published"` to an approved region. This is an
+explicit decision that **this session may see the whole room's published geography**. The engine also
+checks that the room is public and outdoors; it does not render private rooms, homes or interiors.
+Leaving the field out keeps the schematic, even when a player may walk into that room. If part of a
+room must remain secret, leave its picture off and return only the public places and lines.
+
+The engine draws the published tiles, buildings and static props at runtime, including game-owned art.
+Drafts stay out. It caches the bounded, downsampled picture by published map and art version, and
+refreshes after publication. Opening the map reads the current version; live position updates reuse
+the image. The image's room-pixel bounds include any origin offset, so entrance marks and the player
+diamond stay aligned when the picture scales on a phone. The engine supplies image URLs, dimensions,
+bounds and versions; the game does not supply its own renderer or image URL.
+
+Every picture request checks the signed session and the game's current approval again. The staff
+picture tool remains staff-only. A missing picture or missing art leaves the place list and simple
+map available, with a message explaining why the picture is unavailable. No game artwork needs to be
+copied into the engine repository.
 
 **The game is responsible for visibility in its whole answer**, including region names, lines, place
 names, spots and objectives. The provided `places` context has already been filtered by the engine;

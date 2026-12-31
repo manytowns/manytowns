@@ -159,4 +159,26 @@ describe("navigation map", () => {
       }).regions,
     ).toEqual([]);
   });
+
+  it("requires explicit published-background approval and drops game-supplied picture details", () => {
+    const region = defaultNavigationMap(known, town).regions[0]!;
+    const result = navigationMapView(known, town, {
+      title: "Town",
+      places: [place],
+      regions: [
+        {
+          ...region,
+          background: "published",
+          picture: { url: "https://example.com/private.png" },
+          pictureProblem: "Untrusted picture details",
+        },
+        { ...region, id: "another", background: true },
+      ],
+    } as unknown as NavigationMapData);
+    expect(result.regions).toEqual([
+      { ...region, background: "published" },
+      { ...region, id: "another" },
+    ]);
+    expect(defaultNavigationMap(known, town).regions[0]).not.toHaveProperty("background");
+  });
 });
