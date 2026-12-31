@@ -232,17 +232,47 @@ describe("/about", () => {
     expect(introduction).toContain('for="see-builder"');
   });
 
-  it("may run its own script and no other, and the script can send nothing", async () => {
+  it("allows only its own scripts and the demo's voice and door recordings", async () => {
     const { body, headers } = await read();
     const scripts = [...body.matchAll(/<script>([\s\S]*?)<\/script>/gu)].map(
       ([, script]) => script!,
     );
-    expect(scripts).toHaveLength(1);
-    const hash = createHash("sha256").update(scripts[0]!).digest("base64");
+    expect(scripts).toHaveLength(2);
+    const sources = scripts.map(
+      (script) => `'sha256-${createHash("sha256").update(script).digest("base64")}'`,
+    );
     const policy = String(headers["content-security-policy"]);
-    expect(policy).toContain(`default-src 'none'; script-src 'sha256-${hash}';`);
+    expect(policy).toContain(`default-src 'none'; script-src ${sources.join(" ")};`);
+    expect(policy).toContain(
+      "connect-src https://play.mill.example/theme/voice-demo/hall-v4.mp3 https://play.mill.example/theme/voice-demo/reader-v4.mp3 https://play.mill.example/theme/voice-demo/friend-v4.mp3 https://play.mill.example/theme/voice-demo/volunteer-left-v1.mp3 https://play.mill.example/theme/voice-demo/volunteer-right-v3.mp3 https://play.mill.example/theme/voice-demo/door-open.mp3 https://play.mill.example/theme/voice-demo/door-close.mp3 https://play.mill.example/theme/voice-demo/fire-v1.mp3 https://play.mill.example/theme/voice-demo/wind-v1.mp3;",
+    );
     expect(policy).toContain("form-action 'none'");
-    expect(policy).not.toContain("connect-src");
+    expect(policy).not.toContain("connect-src 'self'");
+    expect(policy).not.toContain("media-src");
+    expect(body).toContain("/theme/voice-demo/volunteer-left-v1.mp3");
+    expect(body).toContain("/theme/voice-demo/volunteer-right-v3.mp3");
+    expect(body).not.toContain("/theme/voice-demo/volunteer-right-v2.mp3");
+    expect(body).toContain("I can help tomorrow.");
+    expect(body).toContain("I'll bring my tools.");
+    expect(body).toContain("Left volunteer:");
+    expect(body).toContain("Right volunteer:");
+  });
+
+  it("shows parallel scenes before authoring details and links to the optional recording", async () => {
+    const { body } = await read();
+    const scene = body.indexOf('id="several-scenes"');
+    expect(scene).toBeGreaterThan(body.indexOf('<main class="town">'));
+    expect(scene).toBeLessThan(body.indexOf('id="a-setting-adds"'));
+    expect(body).toContain('href="#several-scenes"');
+    expect(body).toContain("A town can hold more than one conversation.");
+    expect(body).not.toContain('id="voice-door"');
+    expect(body).not.toContain('id="voice-listen"');
+    expect(body).toContain('id="voice-door-hotspot"');
+    expect(body.indexOf('id="voice-play-icon"')).toBeLessThan(
+      body.indexOf('id="voice-play-label"'),
+    );
+    expect(body).toContain('id="voice-speaking-volunteer-right"');
+    expect(body).not.toMatch(/<audio[^>]*\bautoplay\b/u);
   });
 
   it("is let past the sign-in on the game's address, for reading only", () => {

@@ -93,6 +93,7 @@ export interface Theme {
 /** What browsers may ask for. `theme.json`, licenses and notes are not among them. */
 const TYPES: Record<string, string> = {
   ".css": "text/css",
+  ".mp3": "audio/mpeg",
   ".png": "image/png",
   ".ttf": "font/ttf",
   ".webp": "image/webp",

@@ -12,6 +12,7 @@ import { fileUrl } from "../setting-files.ts";
 import { THEME_URL } from "../theme.ts";
 import { esc } from "./_layout.ts";
 import { fire, FIRE_SCRIPT_SOURCE, FIRE_STYLE } from "./about-fire.ts";
+import { voiceDemo, DEMO_AUDIO_FILES, VOICE_SCRIPT_SOURCE, VOICE_STYLE } from "./about-voice.ts";
 import { creditsUrl, hasSettingsPage, SEAM, sendPublicPage } from "./public-page.ts";
 import { settingNotice, type Setting } from "./world-lists.ts";
 
@@ -65,7 +66,8 @@ const STEPS: readonly Step[] = [
   {
     title: "Say hello",
     says: `Open Chat at the top and write something. Only people near you hear it. Yell carries further, and
-      Whisper is for one person. To talk aloud, turn on your microphone.`,
+      Whisper is for one person. To talk aloud, turn on your microphone. Walk closer to join a conversation,
+      or step away with someone for a scene of your own.`,
     picture: picture("talk.webp", "A character talking to people round a campfire", 560, 350),
   },
   {
@@ -140,7 +142,8 @@ const MANYTOWNS_HAS: readonly Feature[] = [
   },
   {
     name: "Voice and cameras",
-    about: "Louder the closer you are, and muffled through walls.",
+    about:
+      "Have several conversations at once. Voices fade with distance and are muffled through walls and closed doors.",
   },
   {
     name: "Doors and secrets",
@@ -327,7 +330,7 @@ const STYLE = `<style>
     .top-with-aside nav{gap:0 .7rem;font-size:.8rem}
     .top-copy .actions .btn{font-size:.8rem}
     .play{font-size:.85rem}
-  }${FIRE_STYLE}
+  }${FIRE_STYLE}${VOICE_STYLE}
 </style>`;
 
 const show = ({ file, alt, width, height }: Picture): string =>
@@ -477,6 +480,7 @@ export function registerAboutRoute(
     <p class="cost">Each world’s team hosts its server. Custom rules need code.</p>
     <div class="play">
       ${canTry ? '<a href="/try">Try a town</a>' : ""}
+      <a href="#several-scenes">Hear a scene</a>
       <a href="/login-screen">${logIn}</a>
     </div>
     <p class="facts">${canTry ? "Temporary demo. No account needed. " : ""}${config.isFree ? "Free to play. " : ""}Adults 18+.</p>`;
@@ -512,6 +516,8 @@ export function registerAboutRoute(
       heroAside: STYLE + fire,
       body:
         SEAM +
+        voiceDemo +
+        SEAM +
         settingRules +
         SEAM +
         connectedWorlds +
@@ -519,7 +525,8 @@ export function registerAboutRoute(
         (directory ? SEAM + settingExamples(examples) + SEAM : "") +
         play +
         more(config),
-      script: FIRE_SCRIPT_SOURCE,
+      script: `${FIRE_SCRIPT_SOURCE} ${VOICE_SCRIPT_SOURCE}`,
+      audioFiles: DEMO_AUDIO_FILES,
       linkPicture: {
         file: "about/link.png",
         alt: "People talking round a campfire in a small pixel town",

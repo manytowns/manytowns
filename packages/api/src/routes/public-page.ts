@@ -30,8 +30,10 @@ export interface PublicPage {
   body: string;
   /** Other sites that pictures on this page come from. */
   picturesFrom?: readonly string[];
-  /** The one script in the body, as the content-security-policy names it. Without it none may run. */
+  /** Script hashes allowed by the content-security-policy. Without them none may run. */
   script?: string;
+  /** The exact recordings an example may fetch after the visitor presses Play. */
+  audioFiles?: readonly string[];
   /** What other sites show with a link to it: a picture of 1200 by 630, in the look's folder. */
   linkPicture?: { file: string; alt: string } | { url: string; alt: string };
   cache: string;
@@ -101,6 +103,7 @@ export function sendPublicPage(reply: FastifyReply, config: ApiConfig, page: Pub
     body,
     picturesFrom = [],
     script,
+    audioFiles = [],
     linkPicture,
     cache,
     forms,
@@ -121,6 +124,7 @@ export function sendPublicPage(reply: FastifyReply, config: ApiConfig, page: Pub
           )
           .join("")}</nav>`;
   const about = lead.replace(/<[^>]*>/gu, " ").replace(/\s+/gu, " ");
+  const audioSources = audioFiles.map((file) => new URL(file, config.playUrl).href).join(" ");
   const head = [
     `<meta name="description" content="${about}">`,
     `<meta property="og:type" content="website">`,
@@ -159,7 +163,7 @@ export function sendPublicPage(reply: FastifyReply, config: ApiConfig, page: Pub
       .header("cache-control", cache)
       .header(
         "content-security-policy",
-        `default-src 'none';${script ? ` script-src ${script};` : ""} style-src 'self' 'unsafe-inline'; font-src 'self'; img-src ${["'self'", ...picturesFrom].join(" ")}; base-uri 'none'; form-action '${forms ? "self" : "none"}'; frame-ancestors 'none'`,
+        `default-src 'none';${script ? ` script-src ${script};` : ""}${audioSources ? ` connect-src ${audioSources};` : ""} style-src 'self' 'unsafe-inline'; font-src 'self'; img-src ${["'self'", ...picturesFrom].join(" ")}; base-uri 'none'; form-action '${forms ? "self" : "none"}'; frame-ancestors 'none'`,
       )
       // Native form POSTs need an origin. Chrome uses an opaque Origin with
       // no-referrer; keep same-origin context while suppressing external refs.
