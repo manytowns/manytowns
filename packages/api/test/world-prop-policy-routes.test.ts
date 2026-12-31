@@ -183,7 +183,7 @@ describe("world-prop policy routes", () => {
     expect(list.statusCode).toBe(200);
     expect(list.headers["cache-control"]).toBe("no-store");
     expect(list.body).toContain("Prop catalog");
-    expect(list.body).toContain(`<b>${manifest.itemCount.toLocaleString("en-US")}</b> props`);
+    expect(list.body).toContain(`<b>${manifest.itemCount}</b> prop records`);
     // The catalog lists by display name, so page one opens with the first name in that order;
     // an item picked by manifest order drops off the page whenever earlier names are added.
     const firstListed = [...manifest.items].sort(
