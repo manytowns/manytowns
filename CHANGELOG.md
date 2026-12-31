@@ -2,6 +2,18 @@
 
 What changed for people who play or run a game, newest first.
 
+## [Unreleased] (follows 0.4.1)
+
+### Changed
+
+- **To update:** a game has to change nothing.
+
+### Added
+
+- The home page demonstrates several conversations happening in one place. Walk a character by click, tap or keyboard
+  to hear distance and direction, open or close the pictured door, and pause beside it to listen through it. Recorded
+  speakers have captions and speaking marks; a fire and light wind complete the scene.
+
 ## [0.4.1] - 2026-12-31
 
 ### Changed
