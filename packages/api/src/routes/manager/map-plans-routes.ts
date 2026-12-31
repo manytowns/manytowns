@@ -1,5 +1,6 @@
 import type { FastifyInstance, FastifyReply, FastifyRequest } from "fastify";
 import type { OurMap } from "@manytowns/wa-maps/src/game-maps.ts";
+import type { WayFromMap } from "@manytowns/wa-maps/studio/page.ts";
 import { builtMapPath, isBuiltRoomOf, wayOutTo } from "@manytowns/wa-maps/src/plan/bundle.ts";
 import { blankPlan, MAP_SIZE } from "@manytowns/wa-maps/src/plan/edit.ts";
 import { slugFor, townSlug, type MapPlan } from "@manytowns/wa-maps/src/plan/map-plan.ts";
@@ -37,6 +38,9 @@ import { MapAccessError, openingAsks } from "./map-rooms.ts";
 import { managerLayout, managerPageMessage } from "./pages.ts";
 import { formValue } from "./registry.ts";
 import { isUniqueViolation, releaseFreezeWriteError } from "./write-errors.ts";
+import { parseSoundRecordings } from "@manytowns/wa-maps/src/plan/sounds.ts";
+import type { SoundscapeRules } from "../../game/soundscape.ts";
+import { mapSoundProblem, soundBindings } from "../../map-sounds.ts";
 
 /** Offered after the game's own. Nothing of anybody's is in it: a town to change into one's own. */
 const STARTER_TOWN: OurMap = {
@@ -114,6 +118,7 @@ export function registerMapPlansRoutes(
     shapes: [],
   }),
   build: (job: BuildMapJob) => Promise<BuiltMap> = buildMapInWorker,
+  soundscape?: SoundscapeRules["soundscape"],
 ): void {
   /** Each is offered until it has been opened once. */
   const ours: readonly OurMap[] = [...offered, STARTER_TOWN];
@@ -241,21 +246,34 @@ export function registerMapPlansRoutes(
     }
   });
 
-  /** The way to this map from the town: whether there is one, and where staff would draw it. */
-  const fromTown = async ({ id, slug }: StoredMapPlan) => {
-    const path = builtMapPath(slug);
-    if (path === town) return undefined;
-    const row = (await service.list()).find((map) => builtMapPath(map.slug) === town);
-    if (row) {
-      const map = await load(row.id);
-      const places = map ? [map.plan, ...map.plan.rooms] : [];
-      const leads = places.some(({ areas }) =>
-        areas.some(({ exit }) => exit?.url === wayOutTo(path)),
-      );
-      return { name: row.name, leads, open: `/manager/maps/${row.id}?leadTo=${id}` };
-    }
-    const offers = ours.find((map) => builtMapPath(map.slug) === town);
-    return offers && { name: "the town", leads: false, start: offers.slug, leadTo: id };
+  /** Other maps staff can draw a way here from, including ones not opened in the editor yet. */
+  const fromMaps = async ({ id, slug }: StoredMapPlan): Promise<WayFromMap[]> => {
+    const rows = await service.list();
+    const destination = wayOutTo(builtMapPath(slug));
+    const opened = await Promise.all(
+      rows
+        .filter((row) => row.id !== id && row.slug !== slug)
+        .map(async (row): Promise<WayFromMap[]> => {
+          const source = await load(row.id);
+          if (!source) return [];
+          const leads = [source.plan, ...source.plan.rooms].some(({ areas }) =>
+            areas.some(({ exit }) => exit?.url === destination),
+          );
+          return [{ name: row.name, leads, open: `/manager/maps/${row.id}?leadTo=${id}` }];
+        }),
+    );
+    const unopened = await Promise.all(
+      ours
+        .filter((source) => source.slug !== slug && !rows.some((row) => row.slug === source.slug))
+        .map(async (source): Promise<WayFromMap> => {
+          const plan = await source.plan({
+            road: wayOutTo(town),
+            townBuildings: () => service.buildingsIn(town),
+          });
+          return { name: plan.name, leads: false, start: source.slug, leadTo: id };
+        }),
+    );
+    return [...opened.flat(), ...unopened];
   };
 
   app.get<{
@@ -280,7 +298,7 @@ export function registerMapPlansRoutes(
     const asked = formValue(request.query.leadTo);
     const target = asked && asked !== map.id ? await load(asked) : undefined;
     const isTown = builtMapPath(map.slug) === town;
-    const way = await fromTown(map);
+    const sources = await fromMaps(map);
     // Going back to it must not show the map as it was before the last saves.
     reply.header("Cache-Control", "no-store");
     return reply.type("text/html").send(
@@ -312,12 +330,14 @@ export function registerMapPlansRoutes(
           ...(isTown ? {} : { firstSteps: `map-steps-${map.id}` }),
           wasBuilt: map.builtVersion !== null,
           walk: `${config.playUrl.replace(/\/+$/u, "")}/~/${builtMapPath(map.slug)}`,
-          ...(way ? { fromTown: way } : {}),
+          fromMaps: sources,
           ...(target
             ? { leadTo: { url: wayOutTo(builtMapPath(target.slug)), name: target.name } }
             : {}),
           openers: await service.openers(),
           zones: inEveryRoom.zones,
+          soundRecordings: parseSoundRecordings(soundscape?.recordings),
+          soundBindings: soundBindings(soundscape),
           pieces: inEveryRoom.pieces,
           props: inEveryRoom.props,
           roomsInGame: map.builtPlan?.rooms.map(({ key }) => key) ?? [],
@@ -342,6 +362,8 @@ export function registerMapPlansRoutes(
       const version = request.body?.version;
       const read = readMapPlan(request.body?.plan, withRooms);
       if ("error" in read) return reply.code(400).send({ error: read.error });
+      const soundProblem = mapSoundProblem(read.plan, soundscape);
+      if (soundProblem) return reply.code(400).send({ error: soundProblem });
       const saved =
         typeof version === "number" && Number.isInteger(version)
           ? await service.save(map.id, read.plan, version, staffActorId(request))
@@ -366,6 +388,8 @@ export function registerMapPlansRoutes(
           error: "Someone else saved this map after you did. Open the page again to see theirs.",
         });
       }
+      const soundProblem = mapSoundProblem(map.plan, soundscape);
+      if (soundProblem) return reply.code(400).send({ error: soundProblem });
       const path = builtMapPath(map.slug);
       if (await service.isRetired(path)) {
         return reply.code(409).send({

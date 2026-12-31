@@ -1,7 +1,12 @@
 /** Playback lifecycle, independent of the browser's audio devices. */
-import type { Soundscape, SoundscapeCue, SoundscapeLoop } from "../shared/soundscape.ts";
+import type {
+  Soundscape,
+  SoundscapeCue,
+  SoundscapeEvent,
+  SoundscapeLoop,
+} from "../shared/soundscape.ts";
 
-export type SoundscapeTrack = SoundscapeLoop | SoundscapeCue;
+export type SoundscapeTrack = SoundscapeLoop | SoundscapeCue | SoundscapeEvent;
 export interface SoundscapeRoom {
   id: string;
   pagesUrl: string;
@@ -16,6 +21,8 @@ export interface SoundscapeOutput<Buffer> {
   load(url: string, signal: AbortSignal): Promise<Buffer | null>;
   start(buffer: Buffer, track: SoundscapeTrack, loops: boolean): SoundscapeVoice;
   ready(): boolean;
+  /** A spatial event outside hearing is consumed, rather than waiting for the listener to move. */
+  audible?(track: SoundscapeTrack): boolean;
 }
 export interface SoundscapeLevels {
   enabled: boolean;
@@ -25,8 +32,50 @@ export interface SoundscapeLevels {
 }
 
 const FADE_S = 0.35;
+const EVENT_HISTORY = 128;
+function validHistory(value: unknown): string[] {
+  const kept = new Set<string>();
+  if (Array.isArray(value)) {
+    for (let i = value.length - 1; i >= 0 && kept.size < EVENT_HISTORY; i--) {
+      const one: unknown = value[i];
+      if (typeof one === "string" && one.length > 0 && one.length <= 4096) kept.add(one);
+    }
+  }
+  return [...kept].reverse();
+}
+
+export interface SoundscapeEventStore {
+  read(): readonly string[];
+  write(keys: readonly string[]): void;
+}
+
+/** Browser storage may be unavailable, full or contain an older value. Playback still works. */
+export function storedSoundscapeEvents(
+  storage: () => { getItem(key: string): string | null; setItem(key: string, value: string): void },
+): SoundscapeEventStore {
+  const key = "manytownsSoundscapeEvents";
+  return {
+    read() {
+      try {
+        return validHistory(JSON.parse(storage().getItem(key) ?? "null"));
+      } catch {
+        return [];
+      }
+    },
+    write(keys) {
+      try {
+        storage().setItem(key, JSON.stringify(validHistory(keys)));
+      } catch {
+        // The in-memory bound and deduplication remain when storage is denied.
+      }
+    },
+  };
+}
+
 const signature = (track: SoundscapeLoop) =>
   JSON.stringify([track.url, track.channel, track.loopStart, track.loopEnd]);
+const eventSignature = (track: SoundscapeEvent) =>
+  JSON.stringify([track.url, track.channel, track.volume, track.at, track.area]);
 
 /** A light's sound is chosen separately from whether its flame gives light. */
 export function audibleFire(
@@ -46,6 +95,9 @@ export function soundscapeController<Buffer>(deps: {
   levels(): SoundscapeLevels;
   now(): number;
   random(): number;
+  events?: SoundscapeEventStore;
+  /** Editor-backed profiles can request bounded refreshes while someone stays in a room. */
+  refreshAfterMs?(): number | undefined;
 }) {
   let room: SoundscapeRoom | undefined;
   let profile: Soundscape | null = null;
@@ -53,15 +105,45 @@ export function soundscapeController<Buffer>(deps: {
   let abort: AbortController | undefined;
   let refreshing = false;
   let refreshAgain = false;
+  let nextRefresh = Infinity;
   let wasReady = false;
   const loops = new Map<string, { signature: string; voice?: SoundscapeVoice }>();
   const cues = new Map<string, { spec: SoundscapeCue; next: number }>();
-  const loadingCues = new Set<{ spec: SoundscapeCue; next: number }>();
+  type Event = { spec: SoundscapeEvent; deadline: number; identity: string };
+  const loadingCues = new Set<{ abort: AbortController; event?: Event }>();
   const playingCues = new Set<{
     voice: SoundscapeVoice;
-    track: SoundscapeCue;
+    track: SoundscapeCue | SoundscapeEvent;
+    event?: Event;
     stopping: boolean;
   }>();
+  let pending: Event | undefined;
+  let remembered: string[] = [];
+  try {
+    remembered = validHistory(deps.events?.read());
+  } catch {
+    // A custom persistence adapter cannot prevent the room from starting.
+  }
+  const consumed = new Set(remembered);
+  const identity = (event: SoundscapeEvent): string => {
+    const url = new URL(room!.pagesUrl);
+    return JSON.stringify([
+      `${url.origin}${url.pathname.replace(/\/+$/u, "")}`,
+      event.id,
+      event.key,
+    ]);
+  };
+  function consume(key: string): boolean {
+    if (consumed.has(key)) return false;
+    consumed.add(key);
+    while (consumed.size > EVENT_HISTORY) consumed.delete(consumed.values().next().value!);
+    try {
+      deps.events?.write([...consumed]);
+    } catch {
+      // Consumption happens in memory even if a game supplies a failing store.
+    }
+    return true;
+  }
 
   const interval = (cue: SoundscapeCue) =>
     1000 * (cue.interval.min + deps.random() * (cue.interval.max - cue.interval.min));
@@ -70,19 +152,33 @@ export function soundscapeController<Buffer>(deps: {
       ? 0
       : track.volume *
         (track.channel === "music" ? level.music * (level.ducked ? 0.25 : 1) : level.ambience);
+  const eventGain = (track: SoundscapeEvent, level: SoundscapeLevels) =>
+    gain(track, { ...level, ducked: false }) * (level.ducked ? 0.35 : 1);
+  const canEvent = (event: Event, level = deps.levels()) =>
+    event.deadline > deps.now() &&
+    level.enabled &&
+    deps.output.ready() &&
+    eventGain(event.spec, level) > 0 &&
+    (deps.output.audible?.(event.spec) ?? true);
+
+  function stop(current: { voice: SoundscapeVoice; stopping: boolean }): void {
+    if (!current.stopping) current.voice.stop(FADE_S);
+    current.stopping = true;
+  }
 
   function clear(): void {
     for (const { voice } of loops.values()) voice?.stop(FADE_S);
     for (const current of playingCues) {
-      if (!current.stopping) current.voice.stop(FADE_S);
-      current.stopping = true;
+      stop(current);
     }
+    for (const current of loadingCues) current.abort.abort();
+    pending = undefined;
     loops.clear();
     cues.clear();
     wasReady = false;
   }
 
-  function take(next: Soundscape | null): void {
+  function take(next: Soundscape | null, readStarted: number): void {
     profile = next;
     const wanted = new Map(next?.loops.map((track) => [track.id, track]));
     for (const [id, current] of loops) {
@@ -102,11 +198,37 @@ export function soundscapeController<Buffer>(deps: {
       }
     }
     // A completed scene may remove its occasional sounds while one is still playing.
+    const wantedEvents = new Map(next?.events?.map((event) => [identity(event), event]));
+    const keepsEvent = (event: Event): boolean => {
+      const wanted = wantedEvents.get(event.identity);
+      return !!wanted && eventSignature(wanted) === eventSignature(event.spec);
+    };
+    if (pending && !keepsEvent(pending)) pending = undefined;
+    for (const current of loadingCues) {
+      if (current.event && !keepsEvent(current.event)) current.abort.abort();
+    }
     for (const current of playingCues) {
-      const next = wantedCues.get(current.track.id);
-      if (next && JSON.stringify(next) === JSON.stringify(current.track)) continue;
-      if (!current.stopping) current.voice.stop(FADE_S);
-      current.stopping = true;
+      if (current.event) {
+        if (!keepsEvent(current.event)) stop(current);
+      } else {
+        const next = wantedCues.get(current.track.id);
+        if (!next || JSON.stringify(next) !== JSON.stringify(current.track)) stop(current);
+      }
+    }
+    let newest: Event | undefined;
+    for (const spec of next?.events ?? []) {
+      const key = identity(spec);
+      // Consume before testing readiness or starting a request: muted and missed events stay missed.
+      if (consume(key)) newest = { spec, identity: key, deadline: readStarted + spec.remainingMs };
+    }
+    if (newest) {
+      pending = canEvent(newest) ? newest : undefined;
+      for (const current of loadingCues) {
+        if (pending || current.event) current.abort.abort();
+      }
+      for (const current of playingCues) {
+        if (pending || current.event) stop(current);
+      }
     }
     tick();
   }
@@ -120,15 +242,22 @@ export function soundscapeController<Buffer>(deps: {
     const at = generation;
     const context = room;
     const signal = abort.signal;
+    const readStarted = deps.now();
     refreshing = true;
+    nextRefresh = Infinity;
     try {
       const next = await deps.read(context, signal);
-      if (generation === at && !signal.aborted) take(next);
+      if (generation === at && !signal.aborted) take(next, readStarted);
     } catch {
       // A connection failure must not interrupt the room or reset a playing cue.
     } finally {
       if (generation === at) {
         refreshing = false;
+        const delay = deps.refreshAfterMs?.();
+        nextRefresh =
+          typeof delay === "number" && Number.isFinite(delay)
+            ? deps.now() + Math.max(5000, Math.min(60_000, delay))
+            : Infinity;
         if (refreshAgain) {
           refreshAgain = false;
           void refresh();
@@ -168,9 +297,14 @@ export function soundscapeController<Buffer>(deps: {
   async function startCue(current: { spec: SoundscapeCue; next: number }): Promise<void> {
     if (!room || !abort) return;
     const at = generation;
-    const signal = abort.signal;
+    const parentSignal = abort.signal;
+    const control = new AbortController();
+    const cancel = () => control.abort();
+    parentSignal.addEventListener("abort", cancel, { once: true });
+    const signal = control.signal;
     const track = current.spec;
-    loadingCues.add(current);
+    const loading = { abort: control };
+    loadingCues.add(loading);
     try {
       const buffer = await deps.output.load(new URL(track.url, room.pagesUrl).href, signal);
       const level = deps.levels();
@@ -191,7 +325,34 @@ export function soundscapeController<Buffer>(deps: {
     } catch {
       // Occasional sounds wait for their next interval if a recording is unavailable.
     } finally {
-      loadingCues.delete(current);
+      parentSignal.removeEventListener("abort", cancel);
+      loadingCues.delete(loading);
+    }
+  }
+
+  async function startEvent(current: Event): Promise<void> {
+    if (!room || !abort) return;
+    pending = undefined;
+    const at = generation;
+    const parentSignal = abort.signal;
+    const control = new AbortController();
+    const cancel = () => control.abort();
+    parentSignal.addEventListener("abort", cancel, { once: true });
+    const signal = control.signal;
+    const loading = { abort: control, event: current };
+    loadingCues.add(loading);
+    try {
+      const buffer = await deps.output.load(new URL(current.spec.url, room.pagesUrl).href, signal);
+      const level = deps.levels();
+      if (!buffer || signal.aborted || at !== generation || !canEvent(current, level)) return;
+      const voice = deps.output.start(buffer, current.spec, false);
+      voice.update(current.spec, eventGain(current.spec, level), FADE_S);
+      playingCues.add({ voice, track: current.spec, event: current, stopping: false });
+    } catch {
+      // A failed story event is consumed; refreshing or unlocking must not replay it.
+    } finally {
+      parentSignal.removeEventListener("abort", cancel);
+      loadingCues.delete(loading);
     }
   }
 
@@ -201,6 +362,8 @@ export function soundscapeController<Buffer>(deps: {
       if (current.voice.done()) playingCues.delete(current);
     }
     if (!room) return;
+    // A delayed tick makes one read, never a backlog; an in-flight read owns its next deadline.
+    if (!refreshing && deps.now() >= nextRefresh) void refresh();
     const level = deps.levels();
     const ready = level.enabled && deps.output.ready();
     for (const track of profile?.loops ?? []) {
@@ -210,12 +373,26 @@ export function soundscapeController<Buffer>(deps: {
     }
     for (const current of playingCues) {
       if (current.stopping) continue;
-      if (!ready || level.ducked) {
-        current.voice.stop(FADE_S);
-        current.stopping = true;
-      } else current.voice.update(current.track, gain(current.track, level), FADE_S);
+      if (
+        !ready ||
+        (level.ducked && !current.event) ||
+        (current.event && eventGain(current.event.spec, level) === 0)
+      )
+        stop(current);
+      else
+        current.voice.update(
+          current.track,
+          current.event ? eventGain(current.event.spec, level) : gain(current.track, level),
+          FADE_S,
+        );
     }
-    const canCue = ready && !level.ducked;
+    for (const current of loadingCues) {
+      if (current.event && !canEvent(current.event, level)) current.abort.abort();
+    }
+    if (pending && !canEvent(pending, level)) pending = undefined;
+    if (pending && !loadingCues.size && !playingCues.size) void startEvent(pending);
+    const storyBusy = !!pending || [...loadingCues, ...playingCues].some((one) => one.event);
+    const canCue = ready && !level.ducked && !storyBusy;
     const now = deps.now();
     for (const current of cues.values()) {
       // Unlocking, unmuting or returning from a conversation never releases a backlog.
@@ -238,6 +415,7 @@ export function soundscapeController<Buffer>(deps: {
       room = next;
       abort = new AbortController();
       refreshing = refreshAgain = false;
+      nextRefresh = Infinity;
       void refresh();
     },
     refresh,
@@ -251,6 +429,7 @@ export function soundscapeController<Buffer>(deps: {
       room = undefined;
       profile = null;
       refreshing = refreshAgain = false;
+      nextRefresh = Infinity;
     },
   };
 }

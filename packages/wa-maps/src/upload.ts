@@ -572,7 +572,11 @@ export async function publishPreparedWorldRelease(
   assertRecoverableReconciliationRequest(publicationBoundary);
 
   const form = new FormData();
-  form.append("file", new Blob([prepared.archiveBytes], { type: "application/zip" }), "dist.zip");
+  form.append(
+    "file",
+    new Blob([new Uint8Array(prepared.archiveBytes)], { type: "application/zip" }),
+    "dist.zip",
+  );
   form.append("directory", prepared.record.targetNamespace);
   form.append(
     "predecessorWamDigests",

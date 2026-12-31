@@ -1,12 +1,14 @@
 /** A game's room beds and occasional sounds, on the same output and mute as the town. */
 import { parseSoundscape } from "../shared/soundscape";
+import { soundscapeAreaPoint } from "../shared/soundscape-area";
 import { hear, SILENCE } from "../shared/spatial-audio";
-import { MIDDLE_ABOVE_FEET, type Point } from "../world/room";
+import { MIDDLE_ABOVE_FEET, TILE, type Point } from "../world/room";
 import type { Hearing } from "./hearing";
 import { ambienceVolume, musicVolume, worldSounds } from "./settings";
 import { sound, soundPlace } from "./sound";
 import {
   soundscapeController,
+  storedSoundscapeEvents,
   type SoundscapeTrack,
   type SoundscapeVoice,
 } from "./soundscape-core";
@@ -52,6 +54,7 @@ export function gameSoundscapes(here: {
 }) {
   const cached = new Map<string, AudioBuffer>();
   let cachedBytes = 0;
+  let refreshAfterMs: number | undefined;
 
   function keep(url: string, buffer: AudioBuffer): void {
     const size = buffer.length * buffer.numberOfChannels * 4;
@@ -83,6 +86,28 @@ export function gameSoundscapes(here: {
     return buffer;
   }
 
+  function placement(track: SoundscapeTrack, gain: number) {
+    const me = here.me();
+    const at = track.area ?? track.at;
+    if (!at) return { gain, pan: 0, cutoff: 20_000 };
+    if (!me) return SILENCE;
+    const feet = track.area
+      ? soundscapeAreaPoint(
+          track.area,
+          { x: me.x, y: me.y + MIDDLE_ABOVE_FEET },
+          (point) => here.hearing.isInWall({ x: point.x, y: point.y - MIDDLE_ABOVE_FEET }),
+          TILE,
+        )
+      : at;
+    if (!feet) return SILENCE;
+    const from = { x: feet.x, y: feet.y - MIDDLE_ABOVE_FEET };
+    return hear(me, from, here.hearing.wayFrom(me, from), {
+      baseVolume: gain,
+      nearRadius: at.nearRadius,
+      farRadius: at.farRadius,
+    });
+  }
+
   function start(buffer: AudioBuffer, track: SoundscapeTrack, loops: boolean): SoundscapeVoice {
     const place = soundPlace();
     const start = "loopStart" in track ? (track.loopStart ?? 0) : 0;
@@ -109,19 +134,7 @@ export function gameSoundscapes(here: {
     return {
       update(next, gain, seconds): void {
         if (stopping || ended) return;
-        const at = next.at;
-        const me = here.me();
-        if (!at) return place.set({ gain, pan: 0, cutoff: 20_000 }, seconds);
-        if (!me) return place.set(SILENCE, seconds);
-        const from = { x: at.x, y: at.y - MIDDLE_ABOVE_FEET };
-        place.set(
-          hear(me, from, here.hearing.wayFrom(me, from), {
-            baseVolume: gain,
-            nearRadius: at.nearRadius,
-            farRadius: at.farRadius,
-          }),
-          seconds,
-        );
+        place.set(placement(next, gain), seconds);
       },
       stop(seconds): void {
         if (stopping || ended) return;
@@ -142,10 +155,19 @@ export function gameSoundscapes(here: {
         redirect: "error",
       });
       const bytes = await bytesOf(response, 64 * 1024);
-      const body = JSON.parse(new TextDecoder().decode(bytes)) as { soundscape?: unknown };
+      const body = JSON.parse(new TextDecoder().decode(bytes)) as {
+        soundscape?: unknown;
+        refreshAfterMs?: unknown;
+      };
+      if (!signal.aborted) refreshAfterMs = body.refreshAfterMs === 5000 ? 5000 : undefined;
       return parseSoundscape(body.soundscape);
     },
-    output: { load, start, ready: () => sound.state === "running" },
+    output: {
+      load,
+      start,
+      ready: () => sound.state === "running",
+      audible: (track) => placement(track, 1).gain > 0,
+    },
     levels: () => ({
       enabled: worldSounds.get(),
       music: musicVolume.get(),
@@ -154,6 +176,8 @@ export function gameSoundscapes(here: {
     }),
     now: () => Date.now(),
     random: () => Math.random(),
+    events: storedSoundscapeEvents(() => sessionStorage),
+    refreshAfterMs: () => refreshAfterMs,
   });
   return controller;
 }

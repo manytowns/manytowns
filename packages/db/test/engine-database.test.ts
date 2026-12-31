@@ -58,6 +58,61 @@ describe("the engine's own database", () => {
     await startEngineDatabase({ url: url.toString(), worldSlug: "other", worldName: "Other" });
     expect(await engineDb.db.select().from(schema.worlds)).toEqual(before);
   });
+
+  it("keeps a private request when its public setting is removed", async () => {
+    const { listedSettings, settingInquiries } = schema;
+    const [setting] = await engineDb.db
+      .insert(listedSettings)
+      .values({
+        setting: "old-mill",
+        name: "Old Mill",
+        page: null,
+      })
+      .returning();
+    const [request] = await engineDb.db
+      .insert(settingInquiries)
+      .values({
+        setting: setting!.setting,
+        settingName: setting!.name,
+        purpose: "pilot",
+        groupName: "A local troupe",
+        role: "Organizer",
+        replyEmail: "organizer@example.com",
+        message: "We would like to evaluate a staff-led scene.",
+      })
+      .returning();
+    try {
+      await engineDb.db.delete(listedSettings);
+      expect(await engineDb.db.select().from(settingInquiries)).toMatchObject([
+        {
+          id: request!.id,
+          setting: null,
+          settingName: "Old Mill",
+          status: "new",
+        },
+      ]);
+      const { rows } = await engineDb.pool.query(`select
+        has_table_privilege('manytowns_api_runtime', 'setting_inquiries', 'SELECT') as reads,
+        has_column_privilege('manytowns_api_runtime', 'setting_inquiries', 'id', 'INSERT') as adds,
+        has_column_privilege('manytowns_api_runtime', 'setting_inquiries', 'status', 'UPDATE') as changes,
+        has_column_privilege('manytowns_api_runtime', 'setting_inquiries', 'reply_email', 'UPDATE') as rewrites_contact,
+        has_column_privilege('manytowns_api_runtime', 'setting_inquiries', 'created_at', 'INSERT') as sets_created_at,
+        has_table_privilege('manytowns_api_runtime', 'setting_inquiries', 'DELETE') as deletes`);
+      expect(rows).toEqual([
+        {
+          reads: true,
+          adds: true,
+          changes: true,
+          rewrites_contact: false,
+          sets_created_at: false,
+          deletes: false,
+        },
+      ]);
+    } finally {
+      await engineDb.db.delete(settingInquiries);
+      await engineDb.db.delete(listedSettings);
+    }
+  });
 });
 
 describe("a site that has players already", () => {

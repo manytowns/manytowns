@@ -8,11 +8,12 @@ import { createFinder, readFinds } from "../../src/crossing/finder.ts";
 import { changeGate, newInviteCode, readGate } from "../../src/crossing/gate.ts";
 import { createWorldList, markOf, type Found } from "../../src/crossing/listed.ts";
 import { publicHalf, writePass, type WorldKey } from "../../src/crossing/pass.ts";
-import { registerWorldListRoutes } from "../../src/routes/world-lists.ts";
+import { listSettings, registerWorldListRoutes } from "../../src/routes/world-lists.ts";
 import { registerWorldListManagerRoutes } from "../../src/routes/manager/world-list-routes.ts";
 import { parseManagerForm } from "../../src/routes/manager.ts";
 import { TEST_PROXY_ASSERTION_HEADERS } from "../internal-secret-fixture.ts";
 import { createReadyCharacter } from "../support/api-fixtures.ts";
+import { settingPageProfileFixture } from "../support/setting-page-profile-fixture.ts";
 import { app, config as plain, db, PLAY } from "../support/api-harness.ts";
 
 const FARM = "http://play.farm.localhost";
@@ -150,6 +151,9 @@ export function registerWorldListCases() {
       expect(body).toContain("Needs a password");
       expect((await pages.inject({ url: "/settings.json" })).statusCode).toBe(404);
       expect((await pages.inject({ url: "/settings" })).statusCode).toBe(404);
+      expect((await pages.inject({ url: "/settings/mill-valley" })).statusCode).toBe(404);
+      expect(body).toContain("The setting's staff decide what counts in official play.");
+      expect(body).not.toContain("doesn't count in the official ones");
 
       let isStaff = false;
       const staff = Fastify();
@@ -190,6 +194,8 @@ export function registerWorldListCases() {
       });
       expect((await pages.inject({ url: "/worlds" })).body).toContain(`href="/settings"`);
       const page = await pages.inject({ url: "/settings" });
+      expect(page.body).toContain('href="/settings/mill-valley"');
+      expect(page.body).toContain("Explore this setting");
       expect(page.body).toContain(`href="${FARM}/worlds"`);
       expect(page.body).not.toContain("/about");
       // Its picture and logo come from its own home, and from nowhere else.
@@ -201,6 +207,81 @@ export function registerWorldListCases() {
       const guarded = await pages.inject({ url: "/settings" });
       expect(guarded.headers["content-security-policy"]).toContain("img-src 'self';");
       expect(guarded.body).not.toContain("url('https:");
+      const guardedDetail = await pages.inject({ url: "/settings/mill-valley" });
+      expect(guardedDetail.statusCode).toBe(200);
+      expect(guardedDetail.headers["content-security-policy"]).toContain("img-src 'self';");
+      expect(guardedDetail.body).not.toContain("url('https:");
+      expect(guardedDetail.body).not.toContain("https://a;script-src");
+      await pages.close();
+    });
+
+    it("gives a published setting its own organizer page and honest player links", async () => {
+      await db.delete(listedSettings);
+      const site = "https://mill.example/event?from=group&kind=troupe";
+      await db.insert(listedSettings).values({
+        setting: "mill-valley",
+        name: "Mill <b>",
+        home: FARM,
+        about: "A valley for a troupe.\nIts own stories.",
+        site,
+        siteWords: "About the event <i>",
+        notice: "Art <script> by a miller (https://mill.example/art).",
+      });
+      const directory = { ...config, setting: undefined, worldLists: { keepsList: true } };
+      const pages = Fastify();
+      registerWorldListRoutes(pages, directory, db, keep(null));
+      const detail = await pages.inject({ url: "/settings/mill-valley" });
+      expect(detail.statusCode).toBe(200);
+      expect(detail.headers["cache-control"]).toBe("no-store");
+      expect(detail.headers["content-security-policy"]).toContain(`img-src 'self' ${FARM};`);
+      expect(detail.body).toContain(`property="og:url" content="${PLAY}/settings/mill-valley"`);
+      expect(detail.body).toContain('href="/settings" aria-current="location"');
+      expect(detail.body).toContain("Mill &lt;b&gt;");
+      expect(detail.body).not.toContain("Mill <b>");
+      expect(detail.body).toContain("A valley for a troupe.");
+      expect(detail.body).toContain("Its own stories.");
+      expect(detail.body).toContain(`href="${FARM}/worlds"`);
+      expect(detail.body).toContain(`href="${site.replaceAll("&", "&amp;")}"`);
+      expect(detail.body).toContain("About the event &lt;i&gt;");
+      expect(detail.body).toContain("Art &lt;script&gt; by a miller");
+      expect(detail.body).toContain('href="https://mill.example/art"');
+      expect(detail.body).not.toContain("Art <script> by a miller");
+      // This is server-rendered guidance, not a remote availability probe or world registration.
+      expect(asked).not.toHaveBeenCalled();
+      const head = await pages.inject({ method: "HEAD", url: "/settings/mill-valley" });
+      expect(head.statusCode).toBe(200);
+      expect(head.body).toBe("");
+      await pages.close();
+    });
+
+    it("keeps hidden and unknown setting pages indistinguishable, including after publication", async () => {
+      await db.delete(listedSettings);
+      await db.insert(listedSettings).values({
+        setting: "mill-valley",
+        name: "A hidden valley",
+        home: FARM,
+        about: "Not public yet.",
+        isShown: false,
+      });
+      const directory = { ...config, setting: undefined, worldLists: { keepsList: true } };
+      const pages = Fastify();
+      registerWorldListRoutes(pages, directory, db, keep(null));
+      const hidden = await pages.inject({ url: "/settings/mill-valley" });
+      const unknown = await pages.inject({ url: "/settings/elsewhere" });
+      expect(hidden.statusCode).toBe(404);
+      expect(unknown.statusCode).toBe(404);
+      expect(hidden.headers["cache-control"]).toBe("no-store");
+      expect(unknown.headers["cache-control"]).toBe("no-store");
+      expect(hidden.body).toBe(unknown.body);
+      expect(hidden.body).not.toContain("A hidden valley");
+      await db.update(listedSettings).set({ isShown: true });
+      expect((await pages.inject({ url: "/settings/mill-valley" })).statusCode).toBe(200);
+      await db.update(listedSettings).set({ isShown: false });
+      const removed = await pages.inject({ url: "/settings/mill-valley" });
+      expect(removed.statusCode).toBe(404);
+      expect(removed.headers["cache-control"]).toBe("no-store");
+      expect(removed.body).toBe(unknown.body);
+      expect((await pages.inject({ url: "/settings" })).body).not.toContain("A hidden valley");
       await pages.close();
     });
 
@@ -243,6 +324,7 @@ export function registerWorldListCases() {
       expect(await read()).toContain("None are listed yet.");
       const banner = "/settings/mill-valley/banner.webp";
       expect((await pages.inject({ url: banner })).statusCode).toBe(404);
+      expect((await pages.inject({ url: "/settings/mill-valley" })).statusCode).toBe(404);
       expect((await staff.inject({ url: `/world-list${banner}` })).statusCode).toBe(200);
 
       // Adding it again doesn't write over it. What was typed stays in the form.
@@ -266,6 +348,14 @@ export function registerWorldListCases() {
       const firstBanner = page.match(/\/settings\/mill-valley\/banner-\d+\.webp/u)![0];
       expect((await pages.inject({ url: firstBanner })).statusCode).toBe(200);
       expect(page).not.toContain("See its towns");
+      const detail = await pages.inject({ url: "/settings/mill-valley" });
+      expect(detail.statusCode).toBe(200);
+      expect(detail.body).toMatch(/coming soon/iu);
+      expect(detail.body).toContain("Mill &lt;b&gt;");
+      expect(detail.body).toContain(firstBanner);
+      expect(detail.body).toContain("Art by a miller");
+      expect(detail.body).not.toContain(`href="${FARM}/worlds"`);
+      expect(detail.body).not.toContain("Start with Anytown");
       const shown = await pages.inject({ url: banner });
       expect(shown.headers["content-type"]).toBe("image/webp");
       expect((await sharp(shown.rawPayload).metadata()).width).toBe(1920);
@@ -364,6 +454,9 @@ export function registerWorldListCases() {
       const styled = { ...changes, font, license: new Blob(["Pass it on."]), ink: "#2B1f17" };
       expect((await save(styled)).statusCode).toBe(303);
       expect(await read()).toContain("--ink:#2b1f17");
+      const withFont = await pages.inject({ url: "/settings/mill-valley" });
+      expect(withFont.body).toMatch(/\/settings\/mill-valley\/font-\d+\.woff2/u);
+      expect(withFont.body).toMatch(/\/settings\/mill-valley\/license-\d+\.txt/u);
       expect((await pages.inject({ url: "/settings/mill-valley/license.txt" })).body).toBe(
         "Pass it on.",
       );
@@ -381,6 +474,69 @@ export function registerWorldListCases() {
       expect(await read()).not.toContain("Coming soon");
       expect((await pages.inject({ url: "/settings.json" })).json().settings).toHaveLength(1);
       await Promise.all([pages.close(), staff.close()]);
+    });
+
+    it("lets staff import a checked organizer page without changing public discovery JSON", async () => {
+      await db.delete(listedSettings);
+      const profile = settingPageProfileFixture();
+      const directory = { ...config, setting: undefined, worldLists: { keepsList: true } };
+      const staff = Fastify();
+      staff.addHook("onRequest", async (request) => {
+        Object.assign(request, { staffPlayer: { id: "p", isStaff: true } });
+      });
+      registerWorldListManagerRoutes(staff, directory, db, keep(null));
+      const pages = Fastify();
+      registerWorldListRoutes(pages, directory, db, keep(null));
+      const save = async (fields: Record<string, string>) => {
+        const form = new FormData();
+        for (const [name, value] of Object.entries(fields)) form.set(name, value);
+        const sent = new Response(form);
+        return staff.inject({
+          method: "POST",
+          url: "/world-list/settings",
+          headers: { "content-type": sent.headers.get("content-type")! },
+          payload: Buffer.from(await sent.arrayBuffer()),
+        });
+      };
+      const values = {
+        name: "Mill Valley",
+        setting: "mill-valley",
+        home: FARM,
+        isShown: "yes",
+        page: JSON.stringify(profile),
+      };
+      expect((await save(values)).statusCode).toBe(303);
+      expect((await listSettings(db))[0]!.page).toEqual(profile);
+      expect((await pages.inject({ url: "/settings.json" })).json()).toEqual({
+        format: 1,
+        settings: [{ setting: "mill-valley", name: "Mill Valley", home: FARM }],
+      });
+      const form = await staff.inject({ url: "/world-list?change=mill-valley" });
+      expect(form.body).toContain("Page content as JSON");
+      expect(form.body).toContain("&quot;headline&quot;");
+      expect(form.body).toContain(profile.headline);
+      const changes = { ...values, changes: "mill-valley" };
+      const broken = await save({ ...changes, page: '{"format":' });
+      expect(broken.statusCode).toBe(400);
+      expect(broken.body).toContain("valid JSON");
+      expect((await listSettings(db))[0]!.page).toEqual(profile);
+      const unsafe = { ...profile, hero: { ...profile.hero, src: "javascript:bad" } };
+      expect((await save({ ...changes, page: JSON.stringify(unsafe) })).statusCode).toBe(400);
+      expect((await listSettings(db))[0]!.page).toEqual(profile);
+      // An old form that has no profile field does not silently remove the page.
+      const { page: _page, ...without } = changes;
+      expect((await save(without)).statusCode).toBe(303);
+      expect((await listSettings(db))[0]!.page).toEqual(profile);
+      // Explicitly clearing it restores the ordinary page without changing the setting.
+      expect((await save({ ...changes, page: "" })).statusCode).toBe(303);
+      expect((await listSettings(db))[0]!.page).toBeNull();
+      // Unexpected data already in the database cannot bypass the same boundary.
+      await db.update(listedSettings).set({ page: unsafe });
+      expect((await listSettings(db))[0]!.page).toBeNull();
+      expect((await pages.inject({ url: "/settings/mill-valley" })).body).not.toContain(
+        "javascript:bad",
+      );
+      await Promise.all([staff.close(), pages.close()]);
     });
 
     it("is found through the directory, and holds while it is down", async () => {

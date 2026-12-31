@@ -1,0 +1,1805 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Prepare an art pack for review</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --line: #4b3f33;
+        --gold: #dc9a3c;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        height: 100vh;
+        display: grid;
+        grid-template: auto auto 1fr / 220px minmax(0, 1fr) 310px;
+        background: #15120e;
+        color: #f3e9dc;
+        font:
+          15px/1.45 system-ui,
+          sans-serif;
+      }
+      header {
+        grid-column: 1 / -1;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+        padding: 8px 12px;
+        border-bottom: 1px solid var(--line);
+        background: #241c15;
+      }
+      h1 {
+        font-size: 16px;
+        margin: 0 8px 0 0;
+      }
+      h2 {
+        font-size: 15px;
+        margin: 0;
+      }
+      #said {
+        color: #cbbba8;
+        flex: 1;
+      }
+      button,
+      input,
+      select {
+        font: inherit;
+        color: inherit;
+        background: #17120d;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 6px 10px;
+        min-height: 44px;
+      }
+      button {
+        cursor: pointer;
+      }
+      button:disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
+      button.main:not(:disabled) {
+        background: var(--gold);
+        border-color: var(--gold);
+        color: #1c140b;
+        font-weight: 600;
+      }
+      :focus-visible {
+        outline: 2px solid #fff;
+        outline-offset: 1px;
+      }
+      nav,
+      aside {
+        overflow: auto;
+        padding: 10px;
+        background: #1e1812;
+      }
+      nav {
+        border-right: 1px solid var(--line);
+      }
+      aside {
+        border-left: 1px solid var(--line);
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      nav h2 {
+        margin: 12px 0 4px;
+        color: #cbbba8;
+        font-size: 13px;
+      }
+      nav button {
+        display: block;
+        width: 100%;
+        text-align: left;
+        border-color: transparent;
+        background: none;
+        overflow-wrap: anywhere;
+      }
+      nav button[aria-current="true"] {
+        background: #3a2c1d;
+        border-color: var(--gold);
+      }
+      main {
+        overflow: auto;
+        padding: 16px;
+        position: relative;
+      }
+      #start {
+        max-width: 34em;
+      }
+      #sheet {
+        position: relative;
+        width: max-content;
+        touch-action: none;
+        cursor: crosshair;
+        user-select: none;
+        background: repeating-conic-gradient(#39342e 0 25%, #2d2924 0 50%) 0 0 / 24px 24px;
+      }
+      #sheet img {
+        display: block;
+        image-rendering: pixelated;
+        pointer-events: none;
+      }
+      .box {
+        position: absolute;
+        border: 1px solid #ffd27a;
+        cursor: pointer;
+      }
+      .box.small {
+        border-color: #8fe3a4;
+      }
+      .box.flat {
+        border-color: #7fc4ff;
+      }
+      .box.wall {
+        border-color: #f0a0e0;
+      }
+      .box.ground {
+        border-color: #ff8a5c;
+      }
+      .box.joining {
+        border: 1px dashed #ff8a5c;
+      }
+      .box.maybe {
+        border-width: 2px;
+        border-style: double;
+        box-shadow: 0 0 0 1px #000;
+      }
+      .box.skip {
+        opacity: 0.35;
+        border-style: dotted;
+      }
+      .box.picked {
+        outline: 2px solid #fff;
+        background: #ffffff22;
+        z-index: 2;
+      }
+      .grip {
+        position: absolute;
+        width: 14px;
+        height: 14px;
+        background: #fff;
+        border: 1px solid #000;
+        border-radius: 3px;
+        transform: translate(-50%, -50%);
+        z-index: 3;
+      }
+      label {
+        display: grid;
+        gap: 4px;
+      }
+      .key {
+        display: grid;
+        grid-template-columns: 16px 1fr;
+        gap: 4px 8px;
+        align-items: center;
+        font-size: 13px;
+        color: #cbbba8;
+      }
+      .key .box {
+        position: static;
+        width: 14px;
+        height: 14px;
+      }
+      p {
+        margin: 0;
+      }
+      .hint {
+        color: #cbbba8;
+        font-size: 13px;
+      }
+      body > * {
+        min-width: 0;
+      }
+      header a {
+        color: #ffd27a;
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+      }
+      #review-summary {
+        grid-column: 1 / -1;
+        padding: 12px;
+        background: #241c15;
+        border-bottom: 1px solid var(--line);
+      }
+      #review-summary p + p {
+        margin-top: 5px;
+      }
+      #review-summary .bad {
+        color: #ffb9aa;
+      }
+      #choose-prop {
+        max-width: 250px;
+      }
+      .scale-preview {
+        max-width: 100%;
+        max-height: 230px;
+        width: auto;
+        height: auto;
+        align-self: center;
+        image-rendering: pixelated;
+        border: 1px solid var(--line);
+        background: #262a24;
+      }
+      .two input,
+      .two label {
+        min-width: 0;
+        width: 100%;
+      }
+      .two {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+      .record-meta {
+        font-size: 13px;
+        color: #ddd1c1;
+        overflow-wrap: anywhere;
+      }
+      .record-meta dt {
+        font-weight: 700;
+        margin-top: 6px;
+      }
+      .record-meta dd {
+        margin: 0;
+      }
+      textarea {
+        background: #17120d;
+        color: #f3e9dc;
+        border: 1px solid var(--line);
+        font: 14px monospace;
+        width: 100%;
+        min-height: 70px;
+      }
+      #thumb {
+        max-width: 100%;
+        max-height: 160px;
+        image-rendering: pixelated;
+        align-self: center;
+      }
+      .maybe-row {
+        display: grid;
+        gap: 8px;
+        padding: 10px;
+        border: 1px solid var(--gold);
+        border-radius: 6px;
+      }
+      .maybe-row canvas {
+        max-width: 100%;
+        max-height: 200px;
+        image-rendering: pixelated;
+        justify-self: center;
+      }
+      .maybe-row div {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+      @media (max-width: 800px) {
+        body {
+          grid-template: auto auto auto 1fr auto / minmax(0, 1fr);
+          height: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <a href="/manager/assets/add">Add art</a>
+      <h1>Review a sheet or pack</h1>
+      <button id="open" class="main">Open prepared folder</button>
+      <input id="files" type="file" webkitdirectory hidden />
+      <button id="undo" disabled>Undo</button>
+      <button id="smaller" aria-label="Smaller">−</button>
+      <button id="larger" aria-label="Larger">+</button>
+      <span id="said" role="status"></span>
+      <label
+        >Pick a prop<select id="choose-prop" disabled>
+          <option value="">Open a sheet first</option>
+        </select></label
+      ><button id="add-box" disabled>Add box</button
+      ><button id="save" disabled>Save definitions</button
+      ><button id="bundle" class="main" disabled>Export review bundle</button>
+    </header>
+    <section id="review-summary" aria-label="Review state" role="status">
+      <p>
+        Awaiting review. A pack still needs a build, deployment inclusion and publication checks.
+      </p>
+      <p>Files stay on your computer. This page makes no upload or approval record.</p>
+    </section>
+    <nav id="list" aria-label="Sheets"></nav>
+    <main>
+      <div id="start">
+        <p>
+          Here you see what was found on each picture, and can put it right: give things names, say
+          how they stand, add a box round what was missed, or make one thing of two.
+        </p>
+        <br />
+        <p>
+          Start with the existing dropped-art preparation tools in an isolated working folder, or a
+          prepared pack. Keep each PNG beside its art-sheet@1 definition. Open that folder here to
+          review it; the original picture is kept. Opening this page does not start a build.
+        </p>
+      </div>
+      <div id="sheet" hidden></div>
+    </main>
+    <aside id="side"></aside>
+    <script>
+      "use strict";
+      const SCHEMA = "art-sheet@1";
+      const ID = /^[A-Z0-9]+(?:_[A-Z0-9]+)*$/;
+      const FACINGS = [
+        "front",
+        "back",
+        "left",
+        "right",
+        "front-left",
+        "front-right",
+        "back-left",
+        "back-right",
+        "angle",
+        "turned",
+        "upright",
+      ];
+      const MAX_SHEETS = 64;
+      const MAX_BYTES = 96 * 1024 * 1024;
+      const MAX_PIXELS = 64 * 1024 * 1024;
+      const viewerSource = "<!doctype html>\n" + document.documentElement.outerHTML;
+      const preparation = JSON.parse(document.body?.dataset.preparation ?? "null");
+      if (location.protocol === "file:") document.querySelector("header a").hidden = true;
+      const KINDS = [
+        ["floor", "Stands on the floor"],
+        ["small", "Small, to walk over"],
+        ["flat", "Lies flat, like a rug"],
+        ["wall", "Hangs on a wall"],
+        ["door", "A door, also for buildings"],
+        ["window", "A window, also for buildings"],
+        ["ground", "A picture of ground"],
+        ["skip", "Leave it out"],
+      ];
+      const $ = (id) => document.getElementById(id);
+      const make = (tag, props = {}, ...inside) => {
+        const el = Object.assign(document.createElement(tag), props);
+        el.append(...inside);
+        return el;
+      };
+      const say = (text) => ($("said").textContent = text);
+
+      /** {path, name, picture: File, handle?, file, sheet, saved, before: []} */
+      let sheets = [];
+      let folder = null; // Where the browser lets this page write.
+      let open = null;
+      let picked = new Set();
+      let zoom = 2;
+      let sourceFiles = new Map();
+      let brokenNotes = [];
+      let preparationMatched = !preparation;
+      const digest = async (bytes) =>
+        [...new Uint8Array(await crypto.subtle.digest("SHA-256", bytes))]
+          .map((n) => n.toString(16).padStart(2, "0"))
+          .join("");
+      const safePath = (path) =>
+        typeof path === "string" &&
+        path.length <= 240 &&
+        !/[\\:\u0000-\u001f\u007f]/.test(path) &&
+        !path.startsWith("/") &&
+        path.split("/").every((part) => part && part !== "." && part !== "..");
+      const isReviewEvidence = (path) =>
+        safePath(path) && /(^|\/)(about|lineage|omissions|source-baseline)\.json$/i.test(path);
+      function matchesPreparationSources(actual, expected) {
+        const ordered = (sources) =>
+          [...sources]
+            .sort((a, b) => (a.key < b.key ? -1 : a.key > b.key ? 1 : 0))
+            .map(({ key, definitionSha256, imageSha256 }) => ({
+              key,
+              definitionSha256,
+              imageSha256,
+            }));
+        return JSON.stringify(ordered(actual)) === JSON.stringify(ordered(expected));
+      }
+      const recordsOf = (sheet) =>
+        ["things", "grounds", "joining", "roofs"].flatMap((kind) =>
+          (sheet[kind] ?? []).map((one) => ({ kind, one })),
+        );
+      function boxOk(at, width, height) {
+        return (
+          Array.isArray(at) &&
+          at.length === 4 &&
+          at.every(Number.isInteger) &&
+          at[0] >= 0 &&
+          at[1] >= 0 &&
+          at[2] > 0 &&
+          at[3] > 0 &&
+          at[0] + at[2] <= width &&
+          at[1] + at[3] <= height
+        );
+      }
+      function geometryErrors(sheet, width, height) {
+        const errors = [];
+        if (!sheet || sheet.schemaVersion !== SCHEMA || !ID.test(sheet.id ?? ""))
+          return ["Use an art-sheet@1 file with its existing stable sheet ID."];
+        if (![16, 24, 32, 48, 64].includes(sheet.tile))
+          errors.push("Sheet tile size must be 16, 24, 32, 48 or 64 pixels.");
+        const seen = new Set();
+        for (const kind of ["things", "grounds", "joining", "roofs"]) {
+          if (sheet[kind] !== undefined && !Array.isArray(sheet[kind])) {
+            errors.push(kind + " must be a list.");
+            continue;
+          }
+          for (const one of sheet[kind] ?? []) {
+            if (!one || !ID.test(one.id ?? "") || seen.has(one.id)) {
+              errors.push("Each record needs a unique stable ID.");
+              continue;
+            }
+            seen.add(one.id);
+            if (typeof one.name !== "string") errors.push(one.id + ": give it a name.");
+            if (kind !== "joining" && !boxOk(one.at, width, height))
+              errors.push(one.id + ": its box must stay inside the source picture.");
+            const tile = one.tile ?? sheet.tile;
+            if (!Number.isInteger(tile) || tile < 8 || tile > 256)
+              errors.push(one.id + ": tile size must be a whole number from 8 to 256.");
+            if (kind === "things") {
+              for (const key of ["group", "kind", "look", "like"]) {
+                if (one[key] !== undefined && (typeof one[key] !== "string" || !one[key].trim()))
+                  errors.push(one.id + ": " + key + " must be words.");
+              }
+              if (
+                Array.isArray(one.at) &&
+                (Math.ceil(one.at[2] / tile) > 16 || Math.ceil(one.at[3] / tile) > 100)
+              )
+                errors.push(
+                  one.id + ": split a prop wider than 16 tiles or taller than 100 tiles.",
+                );
+              if (!["floor", "small", "flat", "wall"].includes(one.stands ?? "floor"))
+                errors.push(one.id + ": choose a known standing kind.");
+              if (one.facing && !FACINGS.includes(one.facing))
+                errors.push(one.id + ": choose a known facing.");
+              if (
+                one.solid &&
+                (!Array.isArray(one.solid) ||
+                  !boxOk(one.at, width, height) ||
+                  !one.solid.length ||
+                  one.solid.length > Math.ceil(one.at[3] / tile) ||
+                  one.solid.some(
+                    (row) =>
+                      typeof row !== "string" ||
+                      !new RegExp("^[#.]{" + Math.ceil(one.at[2] / tile) + "}$").test(row),
+                  ))
+              )
+                errors.push(one.id + ": collision rows use # and . and must fit its tiles.");
+            }
+            if (
+              kind === "joining" &&
+              one.block &&
+              (!Array.isArray(one.block) ||
+                !boxOk([...one.block, 2 * sheet.tile, 3 * sheet.tile], width, height))
+            )
+              errors.push(one.id + ": joining tiles extend outside the source.");
+            if (
+              kind === "joining" &&
+              one.face &&
+              (!Array.isArray(one.face) ||
+                !boxOk([...one.face, 2 * sheet.tile, 2 * sheet.tile], width, height))
+            )
+              errors.push(one.id + ": wall tiles extend outside the source.");
+          }
+        }
+        return errors;
+      }
+      async function creditsFor(path, files) {
+        const parts = path.split("/");
+        parts.pop();
+        let credits = {};
+        for (let depth = 0; depth <= parts.length; depth++) {
+          const key = [...parts.slice(0, depth), "about.json"].join("/");
+          if (!files.has(key)) continue;
+          const aboutFile = await files.get(key).get();
+          if (aboutFile.size > 2 * 1024 * 1024)
+            throw new Error("An about.json file is too large to review.");
+          const value = JSON.parse(await aboutFile.text());
+          for (const name of ["label", "by", "from", "license", "mayPassOn"])
+            if (["string", "boolean"].includes(typeof value[name])) credits[name] = value[name];
+        }
+        return credits;
+      }
+      const invalidDrafts = () => [
+        ...$("side").querySelectorAll("input:invalid, textarea:invalid"),
+      ];
+      function reviewInfo() {
+        const invalid = invalidDrafts();
+        const area = $("review-summary");
+        const issues = sheets.flatMap((one) =>
+          geometryErrors(one.sheet, one.image.naturalWidth, one.image.naturalHeight),
+        );
+        const changed = sheets.filter(
+          (one) => one.expectedHash && one.expectedHash !== one.actualHash,
+        ).length;
+        const unknown = sheets.filter((one) => !one.expectedHash).length;
+        const missingCredits = sheets.filter(
+          (one) => !one.credits.by || !one.credits.license,
+        ).length;
+        const removed = sheets.flatMap((one) =>
+          recordsOf(one.original).filter(
+            ({ one: old }) =>
+              !recordsOf(one.sheet).some(({ one: current }) => current.id === old.id),
+          ),
+        );
+        $("save").disabled =
+          !sheets.some(isChanged) ||
+          !preparationMatched ||
+          Boolean(issues.length || brokenNotes.length || invalid.length);
+        area.replaceChildren(
+          make("p", {
+            textContent: sheets.length
+              ? `${sheets.length} sheets; ${sheets.reduce((n, one) => n + recordsOf(one.sheet).length, 0)} stable records. Awaiting review and later build.`
+              : "Awaiting review. Open a prepared folder with its PNG and sheet definitions.",
+          }),
+          make("p", {
+            textContent:
+              "Files stay on your computer. Review and export do not add runtime props or record art approval.",
+          }),
+          ...(preparation && sheets.length && !preparationMatched
+            ? [
+                make("p", {
+                  className: "bad",
+                  textContent:
+                    "This folder does not match the chosen pack. Open its prepared folder, or return to Props and start again.",
+                }),
+              ]
+            : []),
+          ...(changed
+            ? [
+                make("p", {
+                  className: "bad",
+                  textContent: `${changed} source pictures changed. The original recorded hash and initial geometry are preserved for comparison; earlier picture bytes may be unavailable.`,
+                }),
+              ]
+            : []),
+          ...(unknown
+            ? [
+                make("p", {
+                  textContent: `${unknown} sheets have no recorded source hash yet. The bundle will identify the actual source bytes for review.`,
+                }),
+              ]
+            : []),
+          ...(removed.length
+            ? [
+                make("p", {
+                  className: "bad",
+                  textContent: `${removed.length} initial IDs were removed. Existing maps may still name them; compare the original definitions before adoption.`,
+                }),
+              ]
+            : []),
+          ...(missingCredits
+            ? [
+                make("p", {
+                  className: "bad",
+                  textContent: `${missingCredits} sheets need author or license information in about.json.`,
+                }),
+              ]
+            : []),
+          ...(invalid.length
+            ? [
+                make("p", {
+                  className: "bad",
+                  textContent:
+                    "Fix the highlighted edit before saving or exporting. Invalid field values have not been applied.",
+                }),
+              ]
+            : []),
+          ...[...brokenNotes, ...issues]
+            .slice(0, 8)
+            .map((text) => make("p", { className: "bad", textContent: text })),
+        );
+        $("bundle").disabled =
+          !sheets.length ||
+          !preparationMatched ||
+          Boolean(issues.length || brokenNotes.length || invalid.length);
+        $("add-box").disabled = !open || Boolean(open.sheet.skip || invalid.length);
+      }
+
+      // ---- opening ----
+      async function readHandle(dir, path = "") {
+        const out = [];
+        for await (const [name, handle] of dir.entries()) {
+          if (name.startsWith(".") && name !== ".review-before") continue;
+          if (handle.kind === "directory") {
+            out.push(...(await readHandle(handle, `${path}${name}/`)));
+          } else if (/\.(png|json)$/i.test(name)) {
+            out.push({ path: path + name, handle, dir, get: () => handle.getFile() });
+          }
+        }
+        return out;
+      }
+
+      async function take(files) {
+        if (files.some((file) => !safePath(file.path)))
+          throw new Error("A file path is not safe to put in a bundle.");
+        if (files.length > 1000)
+          throw new Error("Open one prepared pack at a time (at most 1,000 files).");
+        const by = new Map(files.map((file) => [file.path, file]));
+        if (by.size !== files.length)
+          throw new Error("Two selected files have the same relative path.");
+        const nextNotes = [];
+        let totalBytes = 0,
+          totalPixels = 0;
+        const found = [];
+        let without = 0;
+        let broken = 0;
+        for (const file of files) {
+          if (!/\.png$/i.test(file.path) || file.path.startsWith(".review-before/")) continue;
+          if (found.length >= MAX_SHEETS) {
+            nextNotes.push("Open at most 64 sheets in one review.");
+            break;
+          }
+          const beside = by.get(file.path.replace(/\.png$/i, ".sheet.json"));
+          if (!beside) {
+            without += 1;
+            continue;
+          }
+          try {
+            const definitionFile = await beside.get();
+            if (definitionFile.size > 2 * 1024 * 1024)
+              throw new Error("That definition is too large to review.");
+            const definitionBytes = new Uint8Array(await definitionFile.arrayBuffer());
+            const originalText = new TextDecoder().decode(definitionBytes);
+            const baseline = by.get(
+              ".review-before/" + beside.path.replace(/\.sheet\.json$/i, ".definition.json"),
+            );
+            const baselineFile = baseline ? await baseline.get() : null;
+            if (baselineFile?.size > 2 * 1024 * 1024)
+              throw new Error("The original definition is too large to compare.");
+            const baselineBytes = baselineFile
+              ? new Uint8Array(await baselineFile.arrayBuffer())
+              : definitionBytes;
+            const baselineText = new TextDecoder().decode(baselineBytes);
+            if (baselineText.length > 2 * 1024 * 1024)
+              throw new Error("The original definition is too large to compare.");
+            if (originalText.length > 2 * 1024 * 1024)
+              throw new Error("That definition is too large to review.");
+            const sheet = JSON.parse(originalText);
+            const original = JSON.parse(baselineText);
+            if (
+              original.schemaVersion !== SCHEMA ||
+              original.id !== sheet.id ||
+              ["things", "grounds", "joining", "roofs"].some(
+                (kind) =>
+                  original[kind] !== undefined &&
+                  (!Array.isArray(original[kind]) ||
+                    original[kind].some((one) => !one || !ID.test(one.id ?? ""))),
+              )
+            )
+              throw new Error(
+                "The original definition does not match this sheet's stable identity.",
+              );
+            if (sheet.schemaVersion !== SCHEMA) throw new Error("Use an art-sheet@1 definition.");
+            for (const kind of ["things", "grounds", "joining"]) sheet[kind] ??= [];
+            const source = await file.get();
+            totalBytes += source.size;
+            if (source.size > 32 * 1024 * 1024 || totalBytes > MAX_BYTES)
+              throw new Error("The selected pictures are too large for one review bundle.");
+            const sourceBytes = await source.arrayBuffer();
+            if (
+              ![137, 80, 78, 71, 13, 10, 26, 10].every(
+                (value, index) => new Uint8Array(sourceBytes)[index] === value,
+              )
+            )
+              throw new Error("Save the source picture as PNG before preparing this pack.");
+            const image = new Image();
+            image.src = URL.createObjectURL(source);
+            await image.decode();
+            totalPixels += image.naturalWidth * image.naturalHeight;
+            if (totalPixels > MAX_PIXELS)
+              throw new Error(
+                "The selected pictures have too many pixels for one review. Open fewer sheets.",
+              );
+            const issues = geometryErrors(sheet, image.naturalWidth, image.naturalHeight);
+            if (issues.length) throw new Error(issues.join(" "));
+            found.push({
+              path: file.path,
+              picture: file,
+              beside,
+              sheet,
+              image,
+              source,
+              credits: await creditsFor(file.path, by),
+              actualHash: await digest(sourceBytes),
+              expectedHash: /^[0-9a-f]{64}$/.test(sheet.picture ?? "") ? sheet.picture : null,
+              original,
+              originalText: baselineText,
+              originalBytes: baselineBytes,
+              baselineDefinitionSha256: await digest(baselineBytes),
+              saved: write(sheet),
+              before: [],
+            });
+          } catch (error) {
+            broken += 1;
+            nextNotes.push(`${file.path}: ${error.message || "could not be read"}`);
+          }
+        }
+        found.sort((a, b) => a.path.localeCompare(b.path, undefined, { numeric: true }));
+        preparationMatched =
+          !preparation ||
+          matchesPreparationSources(
+            await Promise.all(
+              found.map(async (entry) => ({
+                key:
+                  "sheet:" +
+                  (await digest(
+                    new TextEncoder().encode(preparation.sheetKeyDomain + entry.original.id),
+                  )),
+                definitionSha256: entry.baselineDefinitionSha256,
+                imageSha256: entry.actualHash,
+              })),
+            ),
+            preparation.pack.sources,
+          );
+        for (const old of sheets) if (old.image) URL.revokeObjectURL(old.image.src);
+        sheets = found;
+        sourceFiles = by;
+        brokenNotes = nextNotes;
+        open = null;
+        picked.clear();
+        say(
+          [
+            `${found.length} ${found.length === 1 ? "sheet" : "sheets"}.`,
+            without
+              ? `${without} pictures need matching .sheet.json files from the existing preparation tools.`
+              : "",
+            broken ? `${broken} could not be read.` : "",
+          ].join(" "),
+        );
+        drawList();
+        if (found[0]) await show(found[0]);
+        else {
+          $("sheet").hidden = true;
+          $("start").hidden = false;
+          drawSide();
+          reviewInfo();
+        }
+      }
+
+      $("open").onclick = async () => {
+        if (sheets.some(isChanged) && !confirm("Open another folder without saving?")) return;
+        if (!window.showDirectoryPicker) return $("files").click();
+        let dir;
+        try {
+          dir = await window.showDirectoryPicker({ mode: "readwrite" });
+        } catch {
+          return;
+        }
+        folder = dir;
+        say("Reading…");
+        try {
+          await take(await readHandle(dir));
+        } catch (error) {
+          say(error.message);
+        }
+      };
+      $("files").onchange = async () => {
+        folder = null;
+        say("Reading prepared files…");
+        try {
+          await take(
+            [...$("files").files]
+              .filter(({ name }) => /\.(png|json)$/i.test(name))
+              .map((file) => ({
+                path: file.webkitRelativePath.split("/").slice(1).join("/") || file.name,
+                get: async () => file,
+              })),
+          );
+        } catch (error) {
+          say(error.message);
+        }
+        $("files").value = "";
+      };
+
+      // ---- the file ----
+      /** As tools/dropped_art.py writes it: a line for each thing. */
+      function write(sheet) {
+        const one = (value) =>
+          JSON.stringify(value, null, 1)
+            .replace(/\n\s*/g, " ")
+            .replace(/([[{]) /g, "$1")
+            .replace(/ ([\]}])/g, "$1");
+        const lines = Object.entries(sheet).map(([name, value]) =>
+          Array.isArray(value) && value.length
+            ? `  "${name}": [\n${value.map((row) => `    ${one(row)}`).join(",\n")}\n  ]`
+            : `  "${name}": ${one(value)}`,
+        );
+        return `{\n${lines.join(",\n")}\n}\n`;
+      }
+      const isChanged = (one) => write(one.sheet) !== one.saved;
+
+      $("save").onclick = async () => {
+        reviewInfo();
+        if ($("save").disabled) return;
+        const changed = sheets.filter(isChanged);
+        try {
+          for (const one of changed) {
+            const text = write(one.sheet);
+            if (folder) {
+              const out = await one.beside.handle.createWritable();
+              await out.write(text);
+              await out.close();
+            } else {
+              const url = URL.createObjectURL(new Blob([text], { type: "application/json" }));
+              make("a", { href: url, download: one.beside.path.split("/").pop() }).click();
+              setTimeout(() => URL.revokeObjectURL(url), 10000);
+            }
+            one.saved = text;
+          }
+          say(
+            folder
+              ? "Definitions saved locally. Export a review bundle; a later build and review control inclusion."
+              : "This browser can't write in the folder, so the changed files are with your downloads. Put each beside its picture.",
+          );
+        } catch (error) {
+          say(`It could not be saved: ${error.message}`);
+        }
+        drawList();
+      };
+      addEventListener("beforeunload", (event) => {
+        if (sheets.some(isChanged)) event.preventDefault();
+      });
+
+      // ---- changing ----
+      function change(act, keepSide = false) {
+        open.before.push(JSON.stringify(open.sheet));
+        if (open.before.length > 200) open.before.shift();
+        act(open.sheet);
+        draw(keepSide);
+      }
+      function undo() {
+        if (!open?.before.length) return;
+        open.sheet = JSON.parse(open.before.pop());
+        picked = new Set([...picked].filter((id) => find(id)));
+        draw();
+      }
+      $("undo").onclick = undo;
+
+      $("choose-prop").onchange = () => {
+        picked = new Set($("choose-prop").value ? [$("choose-prop").value] : []);
+        draw();
+      };
+      const all = () => [...open.sheet.things, ...open.sheet.grounds, ...open.sheet.joining];
+      const find = (id) => all().find((one) => one.id === id);
+      const kindOf = (one) =>
+        one.skip
+          ? "skip"
+          : open.sheet.joining.includes(one)
+            ? "joining"
+            : open.sheet.grounds.includes(one)
+              ? "ground"
+              : (one.hangs ?? one.stands ?? "floor");
+
+      const lastNumber = () =>
+        Math.max(
+          open.sheet.last ?? 0,
+          ...recordsOf(open.sheet).map(({ one: { id } }) => Number(/_(\d+)$/.exec(id)?.[1] ?? 0)),
+        );
+      /** Never one that was used before: maps would show the new thing where the old one was. */
+      const freshId = () => `${open.sheet.id}_${lastNumber() + 1}`;
+      const initialBox = (tile, width, height) => [
+        0,
+        0,
+        Math.min(tile, width),
+        Math.min(tile, height),
+      ];
+      $("add-box").onclick = () => {
+        if (!open || open.sheet.skip || invalidDrafts().length) return;
+        let id;
+        change((sheet) => {
+          id = freshId();
+          addThing(sheet, {
+            id,
+            name: "New thing",
+            at: initialBox(sheet.tile, open.image.naturalWidth, open.image.naturalHeight),
+            stands: "floor",
+          });
+          picked = new Set([id]);
+        });
+        $("name")?.focus();
+        $("name")?.select();
+        say(`Added ${id}. Give it a name and set its box with the pixel fields.`);
+      };
+      const tilesOf = ({ at, tile = open.sheet.tile }) =>
+        at.slice(2).reduce((n, size) => n * Math.max(1, Math.ceil(size / tile)), 1);
+      /** Things come on sheets of at most 960 tiles, and one stays on the sheet it is on. */
+      function partFor(thing) {
+        const { things } = open.sheet;
+        const last = Math.max(1, ...things.map(({ part }) => part ?? 1));
+        const held = things
+          .filter(({ part }) => (part ?? 1) === last)
+          .reduce((n, one) => n + tilesOf(one), 0);
+        return held + tilesOf(thing) > 960 ? last + 1 : last;
+      }
+      function addThing(sheet, thing) {
+        const part = partFor(thing);
+        sheet.things.push({ ...thing, ...(part > 1 ? { part } : {}) });
+      }
+
+      const wholeTiles = ([x, y, w, h]) => {
+        const { tile } = open.sheet;
+        const { naturalWidth: wide, naturalHeight: high } = open.image;
+        const left = Math.floor(x / tile) * tile;
+        const top = Math.floor(y / tile) * tile;
+        const end = (at, most) =>
+          Math.min(Math.ceil(at / tile) * tile, Math.floor(most / tile) * tile);
+        return [
+          left,
+          top,
+          Math.max(tile, end(x + w, wide) - left),
+          Math.max(tile, end(y + h, high) - top),
+        ];
+      };
+
+      /** A door and a window hang on a wall, and the map maker offers them for buildings. */
+      const standing = (kind) =>
+        kind === "door" || kind === "window" ? { stands: "wall", hangs: kind } : { stands: kind };
+
+      function setKind(ids, kind) {
+        change((sheet) => {
+          for (const id of ids) {
+            const one = find(id);
+            if (kind === "skip") {
+              one.skip = true;
+              continue;
+            }
+            delete one.skip;
+            if (sheet.joining.includes(one)) continue;
+            const isGround = sheet.grounds.includes(one);
+            if (kind === "ground" && !isGround) {
+              sheet.things = sheet.things.filter((other) => other !== one);
+              const { id: same, name, at } = one;
+              sheet.grounds.push({ id: same, name, at: wholeTiles(at) });
+            } else if (kind !== "ground" && isGround) {
+              sheet.grounds = sheet.grounds.filter((other) => other !== one);
+              addThing(sheet, { id: one.id, name: one.name, at: one.at, ...standing(kind) });
+            } else if (kind !== "ground") {
+              delete one.hangs;
+              Object.assign(one, standing(kind));
+            }
+          }
+        });
+      }
+
+      const waiting = () => open.sheet.things.filter((one) => one.maybe && !one.skip);
+      /** What the suggestion says, or that it was wrong, so that nobody is asked again. */
+      function answer(one, yes) {
+        const { maybe } = one;
+        const next = waiting()[(waiting().indexOf(one) + 1) % waiting().length];
+        change((sheet) => {
+          if (!yes) {
+            one.maybe = false;
+          } else if (maybe.ground) {
+            sheet.things = sheet.things.filter((other) => other !== one);
+            sheet.grounds.push({ id: one.id, name: one.name, at: maybe.at });
+          } else {
+            Object.assign(one, maybe);
+            delete one.maybe;
+          }
+        });
+        picked = new Set(next && next !== one ? [next.id] : [one.id]);
+        draw();
+        document.querySelector(".maybe-row button")?.focus();
+      }
+
+      /** Three times what repeats, to see whether it looks right. */
+      function larger({ at: [x, y, w, h], ground, stretch }, tile) {
+        const cut = (way, long) => {
+          const how = ground ? { ends: [0, 0] } : stretch[way];
+          if (!how) return [[0, long]];
+          const [first, last] = (how.ends ?? [1, 1]).map((end) => end * tile);
+          const middle = [first, long - first - last];
+          return [[0, first], middle, middle, middle, [long - last, last]].filter(([, n]) => n);
+        };
+        const across = cut("across", w);
+        const down = cut("down", h);
+        const sum = (parts) => parts.reduce((n, [, long]) => n + long, 0);
+        const canvas = make("canvas", { width: sum(across), height: sum(down) });
+        const draw = canvas.getContext("2d");
+        let top = 0;
+        for (const [fromY, high] of down) {
+          let left = 0;
+          for (const [fromX, wide] of across) {
+            draw.drawImage(open.image, x + fromX, y + fromY, wide, high, left, top, wide, high);
+            left += wide;
+          }
+          top += high;
+        }
+        canvas.setAttribute("role", "img");
+        canvas.setAttribute("aria-label", "How it looks when it is larger");
+        return canvas;
+      }
+
+      function remove(ids) {
+        change((sheet) => {
+          sheet.last = lastNumber();
+          for (const kind of ["things", "grounds", "joining"]) {
+            sheet[kind] = sheet[kind].filter(({ id }) => !ids.includes(id));
+          }
+        });
+        picked.clear();
+        draw();
+      }
+
+      function makeOne(ids) {
+        const [first, ...rest] = ids.map(find);
+        change((sheet) => {
+          sheet.last = lastNumber();
+          const boxes = [first, ...rest].map(({ at }) => at);
+          const x = Math.min(...boxes.map((at) => at[0]));
+          const y = Math.min(...boxes.map((at) => at[1]));
+          first.at = [
+            x,
+            y,
+            Math.max(...boxes.map((at) => at[0] + at[2])) - x,
+            Math.max(...boxes.map((at) => at[1] + at[3])) - y,
+          ];
+          delete first.solid;
+          delete first.stretch;
+          delete first.maybe;
+          for (const kind of ["things", "grounds"]) {
+            sheet[kind] = sheet[kind].filter((one) => !rest.includes(one));
+          }
+        });
+        picked = new Set([first.id]);
+        draw();
+      }
+
+      // ---- the picture ----
+      async function show(one) {
+        open = one;
+        picked.clear();
+        const image = one.image;
+        if (open !== one) return;
+        image.alt = "";
+        $("start").hidden = true;
+        $("sheet").hidden = false;
+        zoom = Math.max(1, Math.min(4, Math.round(1000 / image.naturalWidth)));
+        draw();
+      }
+
+      const boxesOf = (one) => {
+        const { tile } = open.sheet;
+        if (one.at) return [one.at];
+        if (one.block) return [[...one.block, 2 * tile, 3 * tile]];
+        if (one.face) return [[...one.face, 2 * tile, 2 * tile]];
+        return Object.values(one.tiles ?? {})
+          .flat()
+          .map((at) => [...at, tile, tile]);
+      };
+
+      function draw(keepSide = false) {
+        drawList();
+        const area = $("sheet");
+        const { image } = open;
+        image.width = image.naturalWidth * zoom;
+        image.height = image.naturalHeight * zoom;
+        const boxes = all().flatMap((one) =>
+          boxesOf(one).map(([x, y, w, h]) => {
+            const el = make("div", {
+              className: `box ${kindOf(one)}${picked.has(one.id) ? " picked" : ""}${one.maybe && !one.skip ? " maybe" : ""}`,
+              title: one.name ?? one.id,
+            });
+            el.dataset.id = one.id;
+            Object.assign(el.style, {
+              left: `${x * zoom}px`,
+              top: `${y * zoom}px`,
+              width: `${w * zoom}px`,
+              height: `${h * zoom}px`,
+            });
+            return el;
+          }),
+        );
+        area.replaceChildren(image, ...boxes);
+        const only = picked.size === 1 ? find([...picked][0]) : null;
+        if (only?.at) {
+          const [x, y, w, h] = only.at;
+          for (const [right, low] of [
+            [0, 0],
+            [1, 0],
+            [0, 1],
+            [1, 1],
+          ]) {
+            const grip = make("div", { className: "grip" });
+            grip.dataset.grip = `${right}${low}`;
+            grip.style.left = `${(x + right * w) * zoom}px`;
+            grip.style.top = `${(y + low * h) * zoom}px`;
+            grip.style.cursor = right === low ? "nwse-resize" : "nesw-resize";
+            area.append(grip);
+          }
+        }
+        $("undo").disabled = !open.before.length;
+        if (!keepSide) drawSide();
+        else if (only?.at) {
+          const preview = document.querySelector(".scale-preview");
+          if (preview) preview.replaceWith(scalePreview(only));
+          const thumb = $("thumb");
+          const [x, y, w, h] = only.at;
+          if (thumb) {
+            thumb.width = w;
+            thumb.height = h;
+            thumb.getContext("2d").drawImage(image, x, y, w, h, 0, 0, w, h);
+          }
+          const size = $("size-note");
+          if (size)
+            size.textContent = `${Number((w / (only.tile ?? open.sheet.tile)).toFixed(2))} × ${Number((h / (only.tile ?? open.sheet.tile)).toFixed(2))} tiles beside a two-tile reference person.`;
+        }
+        reviewInfo();
+      }
+
+      const spot = (event) => {
+        const { left, top } = $("sheet").getBoundingClientRect();
+        const { naturalWidth: w, naturalHeight: h } = open.image;
+        return [
+          Math.max(0, Math.min(w, Math.round((event.clientX - left) / zoom))),
+          Math.max(0, Math.min(h, Math.round((event.clientY - top) / zoom))),
+        ];
+      };
+      const between = ([a, b], [c, d]) => [
+        Math.min(a, c),
+        Math.min(b, d),
+        Math.abs(a - c),
+        Math.abs(b - d),
+      ];
+
+      $("sheet").onpointerdown = (event) => {
+        if (event.button !== 0 || !open || open.sheet.skip) return;
+        const { grip } = event.target.dataset;
+        const id = event.target.dataset.id;
+        if (id && !event.altKey) {
+          if (event.shiftKey || event.ctrlKey || event.metaKey) {
+            picked.has(id) ? picked.delete(id) : picked.add(id);
+          } else picked = new Set([id]);
+          return draw();
+        }
+        event.preventDefault();
+        const one = grip ? find([...picked][0]) : null;
+        const from = one
+          ? [
+              one.at[0] + (grip[0] === "1" ? 0 : one.at[2]),
+              one.at[1] + (grip[1] === "1" ? 0 : one.at[3]),
+            ]
+          : spot(event);
+        const shown = make("div", { className: "box picked" });
+        $("sheet").append(shown);
+        let box = null;
+        const move = (moved) => {
+          box = between(from, spot(moved));
+          Object.assign(shown.style, {
+            left: `${box[0] * zoom}px`,
+            top: `${box[1] * zoom}px`,
+            width: `${box[2] * zoom}px`,
+            height: `${box[3] * zoom}px`,
+          });
+        };
+        const stop = () => {
+          removeEventListener("pointermove", move);
+          removeEventListener("pointerup", stop);
+          removeEventListener("pointercancel", stop);
+          if (!box || box[2] < 4 || box[3] < 4) {
+            if (!one) picked.clear();
+            return draw();
+          }
+          change((sheet) => {
+            if (one) {
+              one.at = sheet.grounds.includes(one) ? wholeTiles(box) : box;
+              delete one.solid;
+              delete one.stretch;
+              delete one.maybe;
+              return;
+            }
+            const fresh = freshId();
+            addThing(sheet, { id: fresh, name: "New thing", at: box, stands: "floor" });
+            picked = new Set([fresh]);
+          });
+          if (!one) $("name")?.select();
+        };
+        addEventListener("pointermove", move);
+        addEventListener("pointerup", stop);
+        addEventListener("pointercancel", stop);
+      };
+      $("larger").onclick = () => open && ((zoom = Math.min(8, zoom + 1)), draw());
+      $("smaller").onclick = () => open && ((zoom = Math.max(1, zoom - 1)), draw());
+
+      addEventListener("keydown", (event) => {
+        if (!open || /^(INPUT|SELECT|TEXTAREA)$/.test(event.target.tagName)) return;
+        if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "z") {
+          event.preventDefault();
+          undo();
+        } else if (event.key === "Delete" && picked.size) {
+          event.preventDefault();
+          remove([...picked]);
+        } else if (event.key === "Escape") {
+          picked.clear();
+          draw();
+        }
+      });
+
+      // ---- the lists at the sides ----
+      function drawList() {
+        const at = $("list").scrollTop;
+        let last = null;
+        $("list").replaceChildren(
+          ...sheets.flatMap((one) => {
+            const parts = one.path.split("/");
+            const name = parts.pop();
+            const where = parts.join(", ");
+            const el = make("button", {
+              textContent: `${isChanged(one) ? "• " : ""}${name.replace(/\.png$/i, "")}`,
+              onclick: () => show(one),
+            });
+            el.setAttribute("aria-current", String(one === open));
+            const head = where !== last && where ? [make("h2", { textContent: where })] : [];
+            last = where;
+            return [...head, el];
+          }),
+        );
+        $("list").scrollTop = at;
+        const changed = sheets.filter(isChanged).length;
+        $("save").disabled = !changed;
+        $("save").textContent = changed > 1 ? `Save ${changed} definitions` : "Save definitions";
+        const choice = $("choose-prop");
+        choice.disabled = !open || Boolean(open.sheet.skip);
+        const selected = picked.size === 1 ? [...picked][0] : "";
+        choice.replaceChildren(
+          make("option", { value: "", textContent: "Choose a stable prop ID" }),
+          ...(open
+            ? all().map((one) =>
+                make("option", { value: one.id, textContent: `${one.name || one.id} · ${one.id}` }),
+              )
+            : []),
+        );
+        choice.value = selected;
+        reviewInfo();
+      }
+
+      function drawSide() {
+        const side = $("side");
+        if (!open) return side.replaceChildren();
+        if (open.sheet.skip)
+          return side.replaceChildren(
+            make(
+              "section",
+              { className: "omitted-sheet", role: "note" },
+              make("h2", { textContent: "Omitted from import" }),
+              make("p", {
+                textContent:
+                  "This whole sheet is omitted. Add box is off because new props on it would also be left out.",
+              }),
+              ...(typeof open.sheet.notes === "string" && open.sheet.notes
+                ? [make("p", { textContent: open.sheet.notes })]
+                : []),
+            ),
+            creditsPanel(open),
+          );
+        const ids = [...picked];
+        const chosen = ids.map(find).filter(Boolean);
+        if (!chosen.length) {
+          const row = (kind, text) => [
+            make("span", { className: `box ${kind}` }),
+            make("span", { textContent: text }),
+          ];
+          return side.replaceChildren(
+            creditsPanel(open),
+            make("h2", {
+              textContent: `${open.sheet.things.filter((one) => !one.skip).length} things on it`,
+            }),
+            make("p", {
+              textContent:
+                "Pick a prop above to edit it. Add box creates a new stable ID with editable pixel fields. You can also drag a box on the picture.",
+            }),
+            make("p", { textContent: "Hold Shift and click for several at once." }),
+            ...(waiting().length
+              ? [
+                  make("button", {
+                    textContent: `Look at what could repeat (${waiting().length})`,
+                    onclick: () => {
+                      picked = new Set([waiting()[0].id]);
+                      draw();
+                      document.querySelector(".box.picked")?.scrollIntoView({ block: "nearest" });
+                    },
+                  }),
+                ]
+              : []),
+            make(
+              "div",
+              { className: "key" },
+              ...row("floor", "Stands on the floor"),
+              ...row("small", "Small"),
+              ...row("flat", "Lies flat"),
+              ...row("wall", "On a wall"),
+              ...row("ground", "A picture of ground"),
+              ...row("joining", "Ground that joins up at its edges"),
+              ...row("skip", "Left out"),
+            ),
+          );
+        }
+        const one = chosen.length === 1 ? chosen[0] : null;
+        const parts = [];
+        if (one) {
+          const [x, y, w, h] = boxesOf(one)[0];
+          const thumb = make("canvas", { id: "thumb", width: w, height: h });
+          thumb.getContext("2d").drawImage(open.image, x, y, w, h, 0, 0, w, h);
+          thumb.style.width = `${Math.min(240, w * 3, (160 * w) / h)}px`;
+          const name = make("input", { id: "name", value: one.name ?? "", maxLength: 80 });
+          name.onchange = () => change(() => (one.name = name.value.trim() || one.id), true);
+          name.onkeydown = (event) => {
+            if (event.key === "Enter") name.blur();
+          };
+          parts.push(
+            thumb,
+            make("label", {}, "Name", name),
+            make("p", { className: "record-meta", textContent: `Stable ID: ${one.id}` }),
+            scalePreview(one),
+          );
+          parts.push(
+            make("p", {
+              id: "size-note",
+              className: "hint",
+              textContent: `${Number((w / (one.tile ?? open.sheet.tile)).toFixed(2))} × ${Number((h / (one.tile ?? open.sheet.tile)).toFixed(2))} tiles beside a two-tile reference person.`,
+            }),
+          );
+          if (open.sheet.things.includes(one)) {
+            for (const [key, label] of [
+              ["group", "Family"],
+              ["kind", "Group heading"],
+              ["look", "Look"],
+              ["like", "Alias target"],
+            ]) {
+              const input = make("input", { value: one[key] ?? "", maxLength: 120 });
+              input.onchange = () =>
+                change(() => {
+                  const value = input.value.trim();
+                  if (value) one[key] = value;
+                  else delete one[key];
+                }, true);
+              parts.push(make("label", {}, label, input));
+            }
+            const facing = make("select", {});
+            facing.append(
+              make("option", { value: "", textContent: "Default (toward you)" }),
+              ...FACINGS.map((value) => make("option", { value, textContent: value })),
+            );
+            facing.value = one.facing ?? "";
+            facing.onchange = () =>
+              change(() => {
+                if (facing.value) one.facing = facing.value;
+                else delete one.facing;
+              }, true);
+            parts.push(make("label", {}, "Facing", facing));
+            const solid = make("textarea", { value: (one.solid ?? []).join("\n"), rows: 3 });
+            solid.setAttribute("aria-describedby", "collision-note");
+            solid.onchange = () => {
+              const rows = solid.value.trim() ? solid.value.trim().split(/\r?\n/) : null;
+              const next = { ...one };
+              if (rows) next.solid = rows;
+              else delete next.solid;
+              const draft = {
+                ...open.sheet,
+                things: open.sheet.things.map((value) => (value === one ? next : value)),
+              };
+              const issues = geometryErrors(
+                draft,
+                open.image.naturalWidth,
+                open.image.naturalHeight,
+              );
+              if (issues.length) {
+                say(issues.join(" "));
+                solid.setCustomValidity(issues.join(" "));
+                solid.reportValidity();
+                reviewInfo();
+                return;
+              }
+              solid.setCustomValidity("");
+              $("collision-note").textContent = rows
+                ? "These explicit rows are kept in the definition."
+                : one.stands === "floor" || !one.stands
+                  ? "Blank: the existing build derives collision from the picture's foot."
+                  : "Blank: this kind does not block walking.";
+              change(() => {
+                if (rows) one.solid = rows;
+                else delete one.solid;
+              }, true);
+            };
+            parts.push(
+              make("label", {}, "Collision rows (# is solid, . is clear)", solid),
+              make("p", {
+                id: "collision-note",
+                className: "hint",
+                textContent: one.solid
+                  ? "These explicit rows are kept in the definition."
+                  : one.stands === "floor" || !one.stands
+                    ? "Blank: the existing build derives collision from the picture's foot."
+                    : "Blank: this kind does not block walking.",
+              }),
+            );
+          }
+          const geometry = make("div", { className: "two" });
+          for (const [index, label] of [
+            [0, "Left"],
+            [1, "Top"],
+            [2, "Width"],
+            [3, "Height"],
+          ]) {
+            const input = make("input", {
+              type: "number",
+              required: true,
+              value: one.at[index],
+              min: index < 2 ? 0 : 1,
+              step: 1,
+            });
+            input.onchange = () => {
+              const at = [...one.at];
+              at[index] = Number(input.value);
+              if (!input.value || !boxOk(at, open.image.naturalWidth, open.image.naturalHeight)) {
+                say("Keep the box inside the source picture, with whole-pixel sizes.");
+                input.setCustomValidity(
+                  "Keep the box inside the source picture, with whole-pixel sizes.",
+                );
+                input.reportValidity();
+                reviewInfo();
+                return;
+              }
+              input.setCustomValidity("");
+              change(() => {
+                one.at = at;
+                delete one.solid;
+                delete one.stretch;
+                delete one.maybe;
+              }, true);
+            };
+            geometry.append(make("label", {}, label + " (pixels)", input));
+          }
+          parts.push(geometry, creditsPanel(open));
+          if (one.maybe && !one.skip) {
+            parts.push(
+              make(
+                "div",
+                { className: "maybe-row" },
+                make("p", {
+                  textContent: one.maybe.ground
+                    ? "Is this ground, to lay as wide as you like?"
+                    : "Could this be dragged to size, like this?",
+                }),
+                larger(one.maybe, one.tile ?? open.sheet.tile),
+                make(
+                  "div",
+                  {},
+                  make("button", { textContent: "Yes", onclick: () => answer(one, true) }),
+                  make("button", { textContent: "No", onclick: () => answer(one, false) }),
+                ),
+              ),
+            );
+          }
+        } else parts.push(make("h2", { textContent: `${chosen.length} picked` }));
+
+        const joins = chosen.some((other) => open.sheet.joining.includes(other));
+        const kinds = new Set(chosen.map(kindOf));
+        const kind = make("select", {});
+        if (kinds.size > 1)
+          kind.append(make("option", { value: "", textContent: "Different ones" }));
+        const options = joins
+          ? [
+              ["joining", "Ground that joins up at its edges"],
+              ["skip", "Leave it out"],
+            ]
+          : KINDS;
+        kind.append(
+          ...options.map(([value, textContent]) => make("option", { value, textContent })),
+        );
+        kind.value = kinds.size > 1 ? "" : [...kinds][0];
+        kind.onchange = () => kind.value && setKind(ids, kind.value);
+        kind.style.width = "100%";
+        parts.push(make("label", {}, "What it is", kind));
+        if (chosen.every((one) => open.sheet.things.includes(one))) {
+          const own = open.sheet.tile;
+          const size = make("select", {});
+          const sizes = new Set(chosen.map((one) => one.tile ?? own));
+          if (sizes.size > 1)
+            size.append(make("option", { value: "", textContent: "Different ones" }));
+          size.append(
+            // A size written by hand can be any whole number.
+            ...[...new Set([64, 48, 32, 24, 16, ...sizes])]
+              .sort((a, b) => b - a)
+              .map((tile) =>
+                make("option", {
+                  value: tile,
+                  textContent:
+                    tile === own
+                      ? "As the others"
+                      : `${Number((own / tile).toFixed(2))} times that`,
+                }),
+              ),
+          );
+          size.value = sizes.size > 1 ? "" : [...sizes][0];
+          size.onchange = () =>
+            size.value &&
+            change(() => {
+              for (const id of ids) {
+                const one = find(id);
+                if (Number(size.value) === own) delete one.tile;
+                else one.tile = Number(size.value);
+                // Its rows of solid tiles were for the size it had, and so were the tiles that repeat.
+                delete one.solid;
+                delete one.stretch;
+                delete one.maybe;
+              }
+            });
+          size.style.width = "100%";
+          parts.push(make("label", {}, "How large", size));
+        }
+        if (chosen.length > 1 && !joins) {
+          parts.push(
+            make("button", { textContent: "Make one thing of these", onclick: () => makeOne(ids) }),
+          );
+        }
+        parts.push(
+          make("button", {
+            textContent: chosen.length > 1 ? "Take these boxes away" : "Take this box away",
+            onclick: () => remove(ids),
+          }),
+          make("p", {
+            className: "hint",
+            textContent:
+              "A new name or place changes nothing on your maps. Something you take away or leave out is gone from maps that have it.",
+          }),
+        );
+        side.replaceChildren(...parts);
+      }
+
+      function scalePreview(one) {
+        const tile = one.tile ?? open.sheet.tile;
+        const [x, y, w, h] = one.at;
+        const wide = Math.ceil((w / tile) * 32),
+          high = Math.ceil((h / tile) * 32);
+        const canvas = make("canvas", {
+          className: "scale-preview",
+          width: Math.max(150, wide + 80),
+          height: Math.max(96, high + 20),
+        });
+        canvas.setAttribute("role", "img");
+        canvas.setAttribute(
+          "aria-label",
+          "Prop size beside a two-tile reference person; red cells show explicit collision.",
+        );
+        const g = canvas.getContext("2d");
+        g.imageSmoothingEnabled = false;
+        const floor = canvas.height - 8;
+        g.fillStyle = "#20271e";
+        g.fillRect(0, 0, canvas.width, canvas.height);
+        g.strokeStyle = "#4c5548";
+        for (let at = 0; at < canvas.width; at += 32) {
+          g.beginPath();
+          g.moveTo(at, 0);
+          g.lineTo(at, canvas.height);
+          g.stroke();
+        }
+        for (let at = floor; at > 0; at -= 32) {
+          g.beginPath();
+          g.moveTo(0, at);
+          g.lineTo(canvas.width, at);
+          g.stroke();
+        }
+        g.fillStyle = "#e8c99b";
+        g.fillRect(19, floor - 62, 12, 12);
+        g.fillStyle = "#8cb5c4";
+        g.fillRect(15, floor - 50, 20, 28);
+        g.fillStyle = "#d8d1bc";
+        g.fillRect(16, floor - 22, 7, 22);
+        g.fillRect(27, floor - 22, 7, 22);
+        g.drawImage(open.image, x, y, w, h, 64, floor - high, wide, high);
+        if (one.solid) {
+          g.fillStyle = "#e9666688";
+          one.solid.forEach((row, dy) =>
+            [...row].forEach((value, dx) => {
+              if (value === "#")
+                g.fillRect(64 + dx * 32, floor - one.solid.length * 32 + dy * 32, 32, 32);
+            }),
+          );
+        }
+        return canvas;
+      }
+      function creditsPanel(entry) {
+        const list = make("dl", { className: "record-meta" });
+        for (const [key, label] of [
+          ["label", "Pack"],
+          ["by", "Made by"],
+          ["from", "Source"],
+          ["license", "License"],
+        ])
+          list.append(
+            make("dt", { textContent: label }),
+            make("dd", { textContent: String(entry.credits[key] || "Not supplied in about.json") }),
+          );
+        list.append(
+          make("dt", { textContent: "Recorded source hash" }),
+          make("dd", { textContent: entry.expectedHash ?? "Not recorded" }),
+          make("dt", { textContent: "Actual source hash" }),
+          make("dd", { textContent: entry.actualHash }),
+        );
+        if (entry.expectedHash && entry.expectedHash !== entry.actualHash)
+          list.append(
+            make("dd", {
+              textContent:
+                "Source changed. Earlier picture bytes are not assumed to be this picture.",
+            }),
+          );
+        return list;
+      }
+      function crc32(bytes) {
+        let value = 0xffffffff;
+        for (const byte of bytes) {
+          value ^= byte;
+          for (let bit = 0; bit < 8; bit++) value = (value >>> 1) ^ (value & 1 ? 0xedb88320 : 0);
+        }
+        return (value ^ 0xffffffff) >>> 0;
+      }
+      function zipFiles(files) {
+        const text = new TextEncoder(),
+          local = [],
+          central = [];
+        let offset = 0;
+        const header = (size) => {
+          const bytes = new Uint8Array(size);
+          return [bytes, new DataView(bytes.buffer)];
+        };
+        for (const file of files) {
+          if (!safePath(file.path)) throw new Error("A bundle file path is unsafe.");
+          const name = text.encode(file.path),
+            bytes = file.bytes,
+            crc = crc32(bytes);
+          const [head, v] = header(30);
+          v.setUint32(0, 0x04034b50, true);
+          v.setUint16(4, 20, true);
+          v.setUint16(6, 0x800, true);
+          v.setUint32(14, crc, true);
+          v.setUint32(18, bytes.length, true);
+          v.setUint32(22, bytes.length, true);
+          v.setUint16(26, name.length, true);
+          local.push(head, name, bytes);
+          const [entry, c] = header(46);
+          c.setUint32(0, 0x02014b50, true);
+          c.setUint16(4, 20, true);
+          c.setUint16(6, 20, true);
+          c.setUint16(8, 0x800, true);
+          c.setUint32(16, crc, true);
+          c.setUint32(20, bytes.length, true);
+          c.setUint32(24, bytes.length, true);
+          c.setUint16(28, name.length, true);
+          c.setUint32(42, offset, true);
+          central.push(entry, name);
+          offset += head.length + name.length + bytes.length;
+        }
+        const size = central.reduce((n, part) => n + part.length, 0),
+          [end, e] = header(22);
+        e.setUint32(0, 0x06054b50, true);
+        e.setUint16(8, files.length, true);
+        e.setUint16(10, files.length, true);
+        e.setUint32(12, size, true);
+        e.setUint32(16, offset, true);
+        return new Blob([...local, ...central, end], { type: "application/zip" });
+      }
+      $("bundle").onclick = async () => {
+        if (!sheets.length) return;
+        reviewInfo();
+        if ($("bundle").disabled) return;
+        const exportSheets = sheets.map((entry) => ({
+          ...entry,
+          sheet: structuredClone(entry.sheet),
+          original: structuredClone(entry.original),
+          originalBytes: entry.originalBytes.slice(),
+        }));
+        const exportSourceFiles = new Map(sourceFiles);
+        $("bundle").disabled = true;
+        say("Preparing a private review bundle…");
+        await new Promise((resolve) => setTimeout(resolve, 0));
+        try {
+          const encoder = new TextEncoder(),
+            files = [],
+            included = new Set(),
+            report = [];
+          const add = (path, bytes) => {
+            if (!included.has(path)) {
+              files.push({ path, bytes });
+              included.add(path);
+            }
+          };
+          for (const entry of exportSheets) {
+            add(entry.path, new Uint8Array(await entry.source.arrayBuffer()));
+            add(entry.beside.path, encoder.encode(write(entry.sheet)));
+            add(
+              ".review-before/" + entry.beside.path.replace(/\.sheet\.json$/i, ".definition.json"),
+              entry.originalBytes,
+            );
+            let baselinePictureAvailable = false;
+            if (entry.original.picture === entry.actualHash) {
+              add(".review-before/" + entry.path, new Uint8Array(await entry.source.arrayBuffer()));
+              baselinePictureAvailable = true;
+            } else if (exportSourceFiles.has(".review-before/" + entry.path)) {
+              const beforeBytes = await (
+                await exportSourceFiles.get(".review-before/" + entry.path).get()
+              ).arrayBuffer();
+              if ((await digest(beforeBytes)) !== entry.original.picture)
+                throw new Error("The earlier picture does not match its recorded hash.");
+              add(".review-before/" + entry.path, new Uint8Array(beforeBytes));
+              baselinePictureAvailable = true;
+            }
+            report.push({
+              source: entry.path,
+              definition: entry.beside.path,
+              sourceSha256: entry.actualHash,
+              recordedSourceSha256: entry.expectedHash,
+              sourceChanged: Boolean(entry.expectedHash && entry.expectedHash !== entry.actualHash),
+              baselineSourceSha256: entry.original.picture ?? null,
+              baselinePictureAvailable,
+              state: "awaiting-review",
+              ids: recordsOf(entry.sheet).map(({ one }) => one.id),
+              removedIds: recordsOf(entry.original)
+                .map(({ one }) => one.id)
+                .filter((id) => !recordsOf(entry.sheet).some(({ one }) => one.id === id)),
+            });
+          }
+          for (const [path, file] of exportSourceFiles) {
+            if (isReviewEvidence(path)) {
+              const data = await file.get();
+              if (data.size > 2 * 1024 * 1024)
+                throw new Error("A review evidence file is too large for this bundle.");
+              add(path, new Uint8Array(await data.arrayBuffer()));
+            }
+          }
+          add("look.html", encoder.encode(viewerSource));
+          add(
+            "review.json",
+            encoder.encode(
+              JSON.stringify(
+                {
+                  schemaVersion: "art-intake-review@1",
+                  state: "awaiting-review",
+                  activation: "requires-build-inclusion-and-publication-checks",
+                  ...(preparation
+                    ? {
+                        preparation: {
+                          collectionId: preparation.collection.id,
+                          packId: preparation.pack.id,
+                          sourceRevision: preparation.pack.sourceRevision,
+                          baseline: "matched",
+                        },
+                      }
+                    : {}),
+                  sheets: report,
+                },
+                null,
+                2,
+              ) + "\n",
+            ),
+          );
+          add(
+            "README.txt",
+            encoder.encode(
+              "PRIVATE ART REVIEW BUNDLE\n\nKeep this with authorized reviewers. PNG bytes and art-sheet@1 definitions retain stable IDs. Original on-disk definitions are under .review-before. A baseline PNG is included only when its hash matches that original definition; missing old bytes are not invented. Open look.html in Chrome or Edge and select this extracted folder to inspect source boxes, scale, collision and credits.\n\nThis bundle records preparation observations, not approval. It adds no runtime art and contains no generated approval ledger. An owner still reviews the art and rights. Feed the accepted PNG/sidecar files through the existing dropped-art workflow in an isolated build, then the deployment inclusion and publication checks. Keep private source art out of public repositories.\n",
+            ),
+          );
+          const url = URL.createObjectURL(zipFiles(files));
+          make("a", { href: url, download: "art-review-bundle.zip" }).click();
+          setTimeout(() => URL.revokeObjectURL(url), 10000);
+          say("Review bundle downloaded.");
+        } catch (error) {
+          say(error.message || "The bundle could not be made.");
+        } finally {
+          reviewInfo();
+        }
+      };
+    </script>
+  </body>
+</html>

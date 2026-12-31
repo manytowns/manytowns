@@ -2,12 +2,15 @@
 """Turns the pictures in dropped-art/ into props and ground, in games/dropped-art/.
 
     python3 tools/dropped_art.py
+    python3 tools/dropped_art.py --prepare-only
     python3 tools/dropped_art.py --suggest FOLDER
 
 Beside each picture it writes a file with where everything on it is. It writes that file once: from
 then on the file says what is what, and whoever owns the picture may change it. docs/art.md says how
-("Your own sheets"). It is run by tools/dropped-art.ts, which makes the rest. The second form only
-adds suggestions to the files that a folder of sheets has already.
+("Your own sheets"). It is run by tools/dropped-art.ts, which makes the rest. `--suggest FOLDER`
+only adds suggestions to files that a folder of sheets already has.
+`--prepare-only` emits the same local import inputs without writing approval records. Use an isolated
+checkout: generated assets and prop definitions are replaced, and owner review is still required.
 """
 
 from __future__ import annotations
@@ -836,14 +839,15 @@ def categories(sheets: list[Sheet], root: Path) -> tuple[dict[str, str], list[di
     return shelves, list(own.values())
 
 
-def make(sheets: list[Sheet], root: Path, repo: Path) -> None:
+def _prepare(sheets: list[Sheet], root: Path, repo: Path) -> bool:
+    """The shared import-output generator. Return whether props were made."""
     target = repo / "games" / GAME
     props, assets = target / "props", target / "assets"
     shutil.rmtree(assets, ignore_errors=True)
     shutil.rmtree(props, ignore_errors=True)
     props.mkdir(parents=True)
     if not sheets:
-        return
+        return False
     shelves, own = categories(sheets, root)
     engine = author.load_json(game_props.DEFINITION)["categories"]
     shelf_names = {one["id"]: one["label"] for one in [*engine, *own]}
@@ -973,7 +977,7 @@ def make(sheets: list[Sheet], root: Path, repo: Path) -> None:
     if grounds:
         write("grounds.json", {"schemaVersion": "game-ground-sheets@1", "sheets": grounds})
     if not sources:
-        return
+        return False
     if pieces:
         write("pieces.json", {"schemaVersion": "game-prop-pieces@1", **pieces})
     used_shelves = {one["category"] for record in sources for one in record["prefabs"].values()}
@@ -982,13 +986,29 @@ def make(sheets: list[Sheet], root: Path, repo: Path) -> None:
         "categories": [one for one in own if one["id"] in used_shelves],
         "sources": sources,
     })  # fmt: skip
+    return True
+
+
+def prepare(sheets: list[Sheet], root: Path, repo: Path) -> bool:
+    """Replace generated import inputs in an unapproved output tree; never write approvals."""
+    approval = repo / "games" / GAME / "props" / "approvals.json"
+    if approval.exists() or approval.is_symlink():
+        raise DroppedArtError("Preparation cannot replace an approval file. Use a new isolated output folder.")
+    return _prepare(sheets, root, repo)
+
+
+def make(sheets: list[Sheet], root: Path, repo: Path) -> None:
+    """The existing dropped-art build, including its legacy approval handoff."""
+    if not _prepare(sheets, root, repo):
+        return
+    props = repo / "games" / GAME / "props"
     # Whoever put them in the folder has looked at them. Staff still let them in one by one.
     approvals = game_props.pending(game_props.Files(GAME, repo))
-    write("approvals.json", {
+    (props / "approvals.json").write_bytes(game_props.rendered({
         "schemaVersion": author.APPROVALS_SCHEMA,
         "reviews": {GAME: {"reviewedAt": "2000-01-01T00:00:00+00:00"}},
         "approvals": {name: {**one, "reviewReference": GAME} for name, one in approvals.items()},
-    })  # fmt: skip
+    }))  # fmt: skip
 
 
 def is_whole(tiles: list[tuple[str, Image.Image]]) -> bool:
@@ -1195,8 +1215,12 @@ def corner_sheet(kind: str, tiles: dict[str, Image.Image]) -> Image.Image:
 
 
 def main() -> int:
-    if len(sys.argv) == 3 and sys.argv[1] == "--suggest":
-        return suggest(Path(sys.argv[2]))
+    args = sys.argv[1:]
+    if len(args) == 2 and args[0] == "--suggest":
+        return suggest(Path(args[1]))
+    if args not in ([], ["--prepare-only"]):
+        print("Use no arguments, --prepare-only, or --suggest FOLDER.", file=sys.stderr)
+        return 2
     repo = game_props.review.REPO
     root = repo / GAME
     say: list[str] = []
@@ -1205,7 +1229,10 @@ def main() -> int:
             raise DroppedArtError(f"There is no {GAME} folder.")
         unpack(root, say)
         sheets = read_sheets(root, PKG / "known-sheets", say)
-        make(sheets, root, repo)
+        if args == ["--prepare-only"]:
+            prepare(sheets, root, repo)
+        else:
+            make(sheets, root, repo)
     except (DroppedArtError, OSError, ValueError) as error:
         print("\n".join([*say, str(error)]), file=sys.stderr)
         return 1

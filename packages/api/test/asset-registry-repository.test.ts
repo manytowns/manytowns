@@ -996,6 +996,101 @@ describe("world-prop asset registry repository", () => {
     expect(audits.map(({ action }) => action)).toEqual(["manifest_discovered", "manifest_renamed"]);
   });
 
+  it("enriches prop detail with the same origin, inclusion and policy as the full family", async () => {
+    const template = productionWorldPropManifest();
+    const mark = `detail-fixture-${crypto.randomUUID()}`;
+    const source = {
+      ...template,
+      itemCount: 3,
+      items: ["FRONT", "BACK", "COPY"].map((name) => ({
+        ...template.items[0]!,
+        prefabName: `FIXTURE_DETAIL_${name}`,
+        manifestKey: `mt:fixture-detail:FIXTURE_DETAIL_${name}`,
+        namespace: "fixture-detail",
+        displayName: `Detail seat ${name.toLowerCase()}`,
+        sourceAtlas: {
+          ...template.items[0]!.sourceAtlas,
+          path: "assets/detail.png",
+          packName: "props-detail",
+        },
+      })),
+    };
+    const values: Array<typeof schema.assetRegistry.$inferInsert> = source.items.map((item) => ({
+      assetType: "world_prop",
+      manifestKey: item.manifestKey,
+      source: "staff",
+      displayName: item.displayName,
+      presentationCategory: "mt-fixtures",
+      tags: [mark],
+      availabilityState: "draft",
+      moderationState: "draft",
+      tier: "public",
+      healthStatus: "healthy",
+      healthReasons: [],
+      licenseShareAlike: item.licenseShareAlike,
+      licenseAddl: [],
+      currentSourceSpineSha256: item.sourceDigest,
+      reviewedSourceSpineSha256: item.sourceDigest,
+      aliases: [],
+      createdAt: OLD_VERSION,
+      updatedAt: OLD_VERSION,
+    }));
+    const rows = await db.insert(schema.assetRegistry).values(values).returning();
+    const rowFor = (name: string) => rows.find((row) => row.manifestKey.endsWith(`_${name}`))!;
+    const service = createWorldPropAssetAdminService(
+      db,
+      source,
+      "https://maps.example.test",
+      undefined,
+      undefined,
+      {
+        groupOf: (item) => ({
+          name: "Detail seat",
+          engine: true,
+          kind: "Seats",
+          look: "Plain",
+          facing: item.prefabName.endsWith("BACK") ? "back" : "front",
+          ...(item.prefabName.endsWith("COPY") ? { like: source.items[0]!.prefabName } : {}),
+        }),
+        get availableCollections(): never {
+          throw new Error("Detail must not read preparation inventory");
+        },
+      },
+    );
+    try {
+      const detail = await service.getPropDetail(rowFor("COPY").id);
+      expect(detail).toMatchObject({
+        id: rowFor("COPY").id,
+        manifestKey: source.items[2]!.manifestKey,
+        displayName: source.items[2]!.displayName,
+        origin: { id: "core", pack: { id: "core:props-detail" } },
+        inclusion: { state: "included", included: true },
+        group: { name: "Detail seat", aliasOf: source.items[0]!.manifestKey },
+        effectiveUse: {
+          player: { allowed: false, reason: "availability-draft" },
+          staff: { allowed: false, reason: "availability-draft" },
+          gm: { allowed: false, reason: "availability-draft" },
+          authoring: { allowed: true, reason: null },
+        },
+      });
+      expect(detail!.effectiveUse!.authoring.explanation).toContain("map maker");
+      expect(detail!.group).not.toHaveProperty("variantCount");
+      await db
+        .update(schema.assetRegistry)
+        .set({ displayName: "Custom seat" })
+        .where(eq(schema.assetRegistry.id, rowFor("BACK").id));
+      expect(await service.getPropDetail(rowFor("BACK").id)).toMatchObject({
+        id: rowFor("BACK").id,
+        displayName: "Custom seat",
+        tags: [mark],
+        group: null,
+      });
+    } finally {
+      for (const row of rows)
+        await db.delete(schema.assetRegistry).where(eq(schema.assetRegistry.id, row.id));
+    }
+  });
+
   it("returns stored display-name aliases on prop detail records", async () => {
     const manifest = productionWorldPropManifest();
     const service = createWorldPropAssetAdminService(db, manifest, "https://maps.example.test");

@@ -1,6 +1,7 @@
 import { eq, schema, type Db } from "@manytowns/db";
 import type { SavedShape } from "@manytowns/wa-maps/src/plan/building-shapes.ts";
 import type { WorldPropManifest } from "../../asset-registry/prop-manifest.ts";
+import { worldPropAuthoringIsOff } from "../../asset-registry/prop-policy.ts";
 import { loadShapes } from "./building-shapes.ts";
 
 /** What staff changed on the Props and Materials pages, as far as the map maker goes by it, and the
@@ -52,7 +53,7 @@ export async function loadMapMakerChoices(
     shapes,
     props: rows.map(({ manifestKey, displayName, category, state }) => ({
       manifestKey,
-      isOff: state === "disabled" || state === "retired",
+      isOff: worldPropAuthoringIsOff({ availabilityState: state }),
       ...(displayName !== usual.get(manifestKey) ? { name: displayName } : {}),
       category,
     })),

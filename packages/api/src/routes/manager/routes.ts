@@ -2,6 +2,7 @@ import type { FastifyInstance, FastifyReply } from "fastify";
 import { and, eq, isNotNull, schema, type Db } from "@manytowns/db";
 import type { ApiConfig } from "../../config.ts";
 import type { GameParts } from "../../game/game.ts";
+import type { ConfiguredPropBrowserMetadata } from "../../asset-registry/prop-browser-metadata.ts";
 import { mapAnswers } from "../../game/maps.ts";
 import { createAuthentikAdminClient } from "../../authentik/admin-client.ts";
 import { npcAccounts } from "../../authentik/npc-accounts.ts";
@@ -25,6 +26,7 @@ import {
 } from "../../registry/manifest-activation.ts";
 import { registerAvatarAssetAdminRoutes } from "./avatar-assets-routes.ts";
 import { registerPropAssetAdminRoutes } from "./prop-assets-routes.ts";
+import { registerArtIntakeRoutes } from "./art-intake-routes.ts";
 import { createMaterialsAdminService } from "./materials.ts";
 import { registerMaterialsRoutes } from "./materials-routes.ts";
 import { createBuildingsAdminService } from "./buildings.ts";
@@ -33,6 +35,7 @@ import { listKeptBy } from "../../crossing/listed.ts";
 import { listOtherWorlds } from "../../crossing/other-worlds.ts";
 import { registerOtherWorldsRoutes } from "./other-worlds-routes.ts";
 import { registerWorldListManagerRoutes } from "./world-list-routes.ts";
+import { registerSettingInquiryManagerRoutes } from "./setting-inquiries-routes.ts";
 import { registerDoorAdminRoutes } from "./doors-routes.ts";
 import { registerBuildingShapesRoutes } from "./building-shapes.ts";
 import { createMapPlansService } from "./map-plans.ts";
@@ -186,6 +189,7 @@ export function registerManagerFeatureRoutes(
   plotClaims: PlotClaimLifecycleService,
   plotAuthoring: PlotAuthoringService,
   game: GameParts = {},
+  propBrowserMetadata?: ConfiguredPropBrowserMetadata,
 ): void {
   const maps = mapAnswers(game.maps, game.places);
   const authentikAdmin = config.authentikAdmin
@@ -206,9 +210,11 @@ export function registerManagerFeatureRoutes(
       config.publicMapStorageUrl,
       () => fetchServedWorldPropCatalog(config, worldPropManifest, game.formerPropCollection),
       worldPropTaxonomy,
+      propBrowserMetadata?.metadata ?? { props: game.maps?.inEveryRoom?.props },
     ),
     worldPropTaxonomy.categories,
   );
+  registerArtIntakeRoutes(app, config, db, propBrowserMetadata?.preparations);
   registerMaterialsRoutes(app, config, createMaterialsAdminService(db));
   registerBuildingsRoutes(app, config, createBuildingsAdminService(db));
   const mapPlansService = createMapPlansService(db, config.startRoomUrl, game);
@@ -220,11 +226,14 @@ export function registerManagerFeatureRoutes(
     maps,
     () => listOtherWorlds(db),
     () => loadMapMakerChoices(db, worldPropManifest),
+    undefined,
+    game.soundscape,
   );
   registerBuildingShapesRoutes(app, db);
   registerOtherWorldsRoutes(app, config, db);
   const worldList = listKeptBy(db, config);
   if (worldList) registerWorldListManagerRoutes(app, config, db, worldList);
+  if (worldList && !config.setting) registerSettingInquiryManagerRoutes(app, config, db);
   registerMapPicturesRoutes(app, config, () => loadRooms(db));
   registerHousingRoutes(app, config, plotAuthoring);
   registerDoorAdminRoutes(app, config, db, game);

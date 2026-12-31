@@ -36,6 +36,7 @@ const setting = (change: Partial<Setting> = {}): Setting => ({
   notice: null,
   isShown: true,
   look: {},
+  page: null,
   updatedAt: new Date("2026-01-01T00:00:00Z"),
   has: new Set(),
   ...change,
@@ -121,7 +122,7 @@ describe("/about", () => {
     expect(body).toContain('href="https://mill.example/art"');
     expect(body).not.toContain("<script>story</script>");
     expect(body).not.toContain("Hidden place");
-    expect(body).toContain('href="/settings#setting-mill-valley"');
+    expect(body).toContain('href="/settings/mill-valley"');
     expect(body).toMatch(/src="\/settings\/mill-valley\/banner-\d+\.webp"/u);
     expect(body).toMatch(/src="\/settings\/mill-valley\/logo-\d+\.webp"/u);
     expect(afterHiding.statusCode).toBe(200);
@@ -158,7 +159,7 @@ describe("/about", () => {
     );
     expect(statusCode).toBe(200);
     expect(body).toContain("A place being made");
-    expect(body).toContain('href="/settings#setting-mill-valley"');
+    expect(body).toContain('href="/settings/mill-valley"');
     expect(body).not.toContain('href="null/worlds"');
   });
 

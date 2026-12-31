@@ -2,8 +2,10 @@
 import { randomUUID } from "node:crypto";
 import { eq, schema, type Db } from "@manytowns/db";
 import type { MapPlan } from "@manytowns/wa-maps/src/plan/map-plan.ts";
+import { blankPlan } from "@manytowns/wa-maps/src/plan/edit.ts";
+import { blankRoom } from "@manytowns/wa-maps/src/plan/edit-room.ts";
 import Fastify, { type FastifyInstance } from "fastify";
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { loadWorldPropManifest } from "../../src/asset-registry/prop-manifest.ts";
 import { loadPropPresentationTaxonomy } from "../../src/asset-registry/prop-taxonomy.ts";
 import { READY_SHAPES, readyBuilding } from "@manytowns/wa-maps/src/plan/ready-shapes.ts";
@@ -16,6 +18,8 @@ import { registerBuildingShapesRoutes } from "../../src/routes/manager/building-
 import { registerMapPlansRoutes } from "../../src/routes/manager/map-plans-routes.ts";
 import type { MapPlansService, StoredMapPlan } from "../../src/routes/manager/map-plans.ts";
 import { config, db } from "../support/api-harness.ts";
+import type { SoundscapeRules } from "../../src/game/soundscape.ts";
+import type { PlanSound } from "@manytowns/wa-maps/src/plan/sounds.ts";
 
 export function registerMapMakerCases() {
   describe("the map maker", () => {
@@ -26,11 +30,31 @@ export function registerMapMakerCases() {
       manifest,
       new URL("prop-presentation-taxonomy.json", made),
     );
-    const maps = mapAnswers(undefined, { town: builtMapPath(STARTER_TOWN_SLUG) });
+    const maps = {
+      ...mapAnswers(undefined, { town: builtMapPath(STARTER_TOWN_SLUG) }),
+      offered: [
+        { slug: "mill", label: "Open the mill as a map", plan: () => blankPlan("Mill", 30, 20) },
+      ],
+    };
     const stored = new Map<string, StoredMapPlan>();
     let site: FastifyInstance;
     let choicesIn: Db;
     let staffPlayer = { id: randomUUID() as string };
+    const soundscape: NonNullable<SoundscapeRules["soundscape"]> = {
+      recordings: [
+        {
+          id: "air",
+          label: "Room air",
+          description: "Quiet room tone",
+          credits: "CC0",
+          url: "/chat/audio/air.123.mp3",
+          channel: "ambience",
+          volume: 0.06,
+          modes: ["loop", "occasional", "event"],
+        },
+      ],
+      bindings: [{ id: "notice", label: "A notice", forRoom: async () => null }],
+    };
 
     const service = {
       list: async () => [...stored.values()],
@@ -38,6 +62,18 @@ export function registerMapMakerCases() {
       rooms: async () => [{ path: maps.town, name: "The town" }],
       openers: async () => [],
       access: async () => ({ shut: [] }),
+      save: async (id: string, plan: MapPlan, version: number) => {
+        const map = stored.get(id)!;
+        if (map.version !== version) return null;
+        map.plan = plan;
+        return ++map.version;
+      },
+      isRetired: async () => false,
+      doorProblem: async () => undefined,
+      recordBuilt: async (map: StoredMapPlan) => {
+        map.builtPlan = map.plan;
+        map.builtVersion = map.version;
+      },
       create: async (slug: string, plan: MapPlan) => {
         const id = randomUUID();
         stored.set(id, {
@@ -71,6 +107,8 @@ export function registerMapMakerCases() {
           maps,
           async () => [],
           () => loadMapMakerChoices(choicesIn, manifest),
+          async () => ({ buildId: "test", rooms: [], doors: [] }),
+          soundscape,
         ),
       );
       await site.register(async (scope) => registerBuildingShapesRoutes(scope, db));
@@ -111,11 +149,116 @@ export function registerMapMakerCases() {
       expect(none.answer.body).toContain('value="empty" checked');
     });
 
+    it("keeps room beds, localized loops and occasional cues through save, reopen and publication", async () => {
+      const fetchBefore = globalThis.fetch;
+      const leases = new Map<string, string>();
+      vi.stubGlobal("fetch", async (input: RequestInfo | URL, init?: RequestInit) => {
+        const url = new URL(String(input));
+        const authority = new URL(config.releaseFreeze.statusUrl);
+        if (
+          url.origin !== authority.origin ||
+          !["/internal/mutations/begin", "/internal/mutations/end"].includes(url.pathname)
+        )
+          return fetchBefore(input, init);
+        const { requestId } = JSON.parse(String(init?.body)) as { requestId: string };
+        if (!leases.has(requestId)) leases.set(requestId, randomUUID());
+        const begin = url.pathname.endsWith("/begin");
+        const response = Response.json(
+          {
+            schemaVersion: "release-staff-mutation-result@2",
+            environment: "preview",
+            scope: "world-state",
+            holder: "api",
+            holderEpoch: config.releaseFreeze.holderEpoch,
+            requestId,
+            leaseId: leases.get(requestId),
+            disposition: begin ? "created" : "released",
+            acquiredAt: "2026-08-01T12:00:00.000Z",
+            releasedAt: begin ? null : "2026-08-01T12:00:01.000Z",
+          },
+          { status: begin ? 201 : 200 },
+        );
+        Object.defineProperty(response, "url", { value: url.href });
+        return response;
+      });
+      const { at } = await start({ name: "Sound room", base: "empty", width: "30", height: "20" });
+      const opened = await open(at);
+      expect(opened.soundRecordings).toEqual(soundscape.recordings);
+      expect(opened.soundBindings).toEqual([{ id: "notice", label: "A notice" }]);
+      const common = { recordingId: "air", enabled: true, trim: 0.5 };
+      const sounds: PlanSound[] = [
+        { ...common, id: "bed", placement: "room", mode: "loop" },
+        {
+          ...common,
+          id: "source",
+          placement: "point",
+          mode: "loop",
+          x: 4,
+          y: 5,
+          nearRadius: 1,
+          farRadius: 10,
+        },
+        {
+          ...common,
+          id: "cue",
+          placement: "area",
+          mode: "occasional",
+          x: 2,
+          y: 3,
+          w: 4,
+          h: 3,
+          nearRadius: 0,
+          farRadius: 8,
+          interval: { min: 50, max: 130 },
+        },
+      ];
+      const save = (plan: MapPlan, version: number) =>
+        site.inject({ method: "POST", url: `${at}/save`, payload: { plan, version } });
+      const bad = await save(
+        { ...opened.plan, sounds: [{ ...sounds[0]!, recordingId: "unapproved" }] },
+        opened.version,
+      );
+      expect(bad.statusCode).toBe(400);
+      const saved = await save({ ...opened.plan, sounds }, opened.version);
+      expect(saved.statusCode).toBe(200);
+      const reopened = await open(at);
+      expect(reopened.plan.sounds).toEqual(sounds);
+      expect(stored.get(reopened.id)?.builtPlan).toBeNull();
+      const published = await site.inject({
+        method: "POST",
+        url: `${at}/publish`,
+        payload: { version: reopened.version },
+      });
+      expect(published.statusCode, published.body).toBe(200);
+      expect(stored.get(reopened.id)?.builtPlan?.sounds).toEqual(sounds);
+      expect((await open(at)).inGame).toBe(true);
+      const removed = await save({ ...reopened.plan, sounds: [] }, reopened.version);
+      expect(removed.statusCode).toBe(200);
+      expect(stored.get(reopened.id)?.builtPlan?.sounds).toEqual(sounds);
+      const changed = await open(at);
+      expect(
+        (
+          await site.inject({
+            method: "POST",
+            url: `${at}/publish`,
+            payload: { version: changed.version },
+          })
+        ).statusCode,
+      ).toBe(200);
+      expect(stored.get(reopened.id)?.builtPlan?.sounds).toEqual([]);
+    });
+
     it("leads from the town to a new map, and knows when it does", async () => {
       const { at } = await start({ name: "Pier", base: "street" });
       const pier = await open(at);
       expect(pier.firstSteps).toBeTruthy();
-      const way = pier.fromTown as { leads: boolean; start: string; leadTo: string };
+      const way = pier.fromMaps!.find(
+        (source) => "start" in source && source.start === STARTER_TOWN_SLUG,
+      ) as {
+        leads: boolean;
+        start: string;
+        leadTo: string;
+      };
       expect(way).toMatchObject({ leads: false, leadTo: pier.id });
 
       // The town was never opened here, so it's opened with the way that is wanted.
@@ -123,14 +266,69 @@ export function registerMapMakerCases() {
       const opened = await open(town.at);
       expect(opened.leadTo).toEqual({ name: "Pier", url: expect.stringContaining("pier") });
       expect(opened.firstSteps).toBeUndefined();
-      expect(opened.fromTown).toBeUndefined();
-      expect((await open(at)).fromTown).toMatchObject({ leads: false, open: expect.any(String) });
+      expect(opened.fromMaps).toContainEqual({
+        name: "Pier",
+        leads: true,
+        open: `/manager/maps/${pier.id}?leadTo=${opened.id}`,
+      });
+      const wayFromTown = (page: MapPageConfig) =>
+        page.fromMaps!.find((source) => "open" in source && source.open.includes(opened.id));
+      expect(wayFromTown(await open(at))).toMatchObject({ leads: false, open: expect.any(String) });
 
       const row = [...stored.values()].find(({ slug }) => builtMapPath(slug) === maps.town)!;
       const exit = { url: opened.leadTo!.url };
       const area = { name: "way-out", x: 3, y: 3, w: 1, h: 1, exit };
       Object.assign(row.plan, { areas: [...row.plan.areas, area] });
-      expect((await open(at)).fromTown).toMatchObject({ leads: true });
+      expect(wayFromTown(await open(at))).toMatchObject({ leads: true });
+    });
+
+    it("draws a way from any other map and recognizes ways outdoors or inside rooms", async () => {
+      const destination = await open((await start({ name: "Garden", base: "street" })).at);
+      const source = await open((await start({ name: "Market", base: "street" })).at);
+      const page = await open(`/maps/${destination.id}`);
+      const way = page.fromMaps!.find((other) => other.name === "Market")!;
+      expect(way).toEqual({
+        name: "Market",
+        leads: false,
+        open: `/manager/maps/${source.id}?leadTo=${destination.id}`,
+      });
+      expect(page.fromMaps!.some((other) => other.name === "Garden")).toBe(false);
+      if (!("open" in way)) throw new Error("Expected a saved source map");
+      const opened = await open(way.open.replace("/manager", ""));
+      expect(opened.leadTo).toEqual({ name: "Garden", url: expect.stringContaining("garden") });
+      const row = stored.get(source.id)!;
+      const area = { name: "way-out", x: 3, y: 3, w: 1, h: 1, exit: { url: opened.leadTo!.url } };
+      const fromMarket = async () =>
+        (await open(`/maps/${destination.id}`)).fromMaps!.find((other) => other.name === "Market");
+      row.plan = { ...row.plan, areas: [...row.plan.areas, area] };
+      expect(await fromMarket()).toMatchObject({ leads: true });
+      const room = blankRoom({
+        key: "store",
+        name: "Store",
+        width: 12,
+        height: 10,
+        walls: "wall.lpc.cabin",
+        floor: "Boards",
+        doorWidth: 2,
+      });
+      row.plan = { ...row.plan, areas: [], rooms: [{ ...room, areas: [area] }] };
+      expect(await fromMarket()).toMatchObject({ leads: true });
+      row.plan = { ...row.plan, rooms: [{ ...room, areas: [] }] };
+      expect(await fromMarket()).toMatchObject({ leads: false });
+    });
+
+    it("offers an unopened game map once, then offers its saved copy", async () => {
+      const target = await open((await start({ name: "Orchard", base: "street" })).at);
+      const way = target.fromMaps!.find((source) => source.name === "Mill")!;
+      expect(way).toEqual({ name: "Mill", leads: false, start: "mill", leadTo: target.id });
+      if (!("start" in way)) throw new Error("Expected an unopened source map");
+      const source = await open((await start({ start: way.start, leadTo: way.leadTo })).at);
+      expect(source.leadTo).toEqual({ name: "Orchard", url: expect.stringContaining("orchard") });
+      const after = await open(`/maps/${target.id}`);
+      expect(after.fromMaps!.filter((other) => other.name === "Mill")).toEqual([
+        { name: "Mill", leads: false, open: `/manager/maps/${source.id}?leadTo=${target.id}` },
+      ]);
+      expect(source.fromMaps!.some((other) => other.name === "Mill")).toBe(false);
     });
 
     it("keeps a building for every map until somebody takes it away", async () => {

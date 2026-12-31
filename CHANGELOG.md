@@ -2,6 +2,30 @@
 
 What changed for people who play or run a game, newest first.
 
+## [0.4.0] - 2026-12-31
+
+### Changed
+
+- **To update:** back up before applying engine migration 0013, which adds organizer profiles and a private inquiry inbox.
+  A game with its own migration history must add the matching migration. Existing directory entries keep working;
+  enabling an organizer profile is a separate staff action. No map needs to be rebuilt.
+- The public world list leaves what counts in the wider game to the setting’s staff.
+
+### Added
+
+- **Published settings have pages for group organizers.** A setting can supply its intended audience, actual product
+  images, implemented staff workflows, adoption questions and a demo or pilot offer. Player links stay separate.
+- **Private demo and pilot requests.** Enabled pages offer an on-site form and a protected directory staff inbox.
+  Organization evaluations use a separate path. Requests expose no team address and do not send automatic email.
+- Maps has a sound library for a game's approved recordings. Staff can preview and place room beds, localized sources,
+  sound areas and occasional cues, adjust their levels, and bind them to events declared by the game. Assignments
+  follow the map's draft and publish workflow; games retain control of who hears them.
+- Staff can browse props by family, origin and pack, see what is included and who may place it, and keep using the table
+  for bulk changes. Add art separates personal uploads from pack preparation; importing does not activate a pack.
+- Hosts can supply checked origin and pack metadata for the prop browser and open the matching pack preparation.
+  Review bundles retain omission and source-baseline evidence; a preparation-only import makes art outputs without
+  approving them for use.
+
 ## [0.3.1] - 2026-12-31
 
 ### Changed
