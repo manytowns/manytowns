@@ -122,13 +122,13 @@ describe("/about", () => {
     expect(body).not.toContain("<script>story</script>");
     expect(body).not.toContain("Hidden place");
     expect(body).toContain('href="/settings#setting-mill-valley"');
-    expect(body).toContain('src="/settings/mill-valley/banner.webp');
-    expect(body).toContain('src="/settings/mill-valley/logo.webp');
+    expect(body).toMatch(/src="\/settings\/mill-valley\/banner-\d+\.webp"/u);
+    expect(body).toMatch(/src="\/settings\/mill-valley\/logo-\d+\.webp"/u);
     expect(afterHiding.statusCode).toBe(200);
     expect(afterHiding.headers["cache-control"]).toBe("no-store");
     expect(afterHiding.body).not.toContain("Mill &lt;b&gt;valley&lt;/b&gt;");
     expect(afterHiding.body).not.toContain("Hidden place");
-    expect(afterHiding.body).not.toContain("/settings/mill-valley/banner.webp");
+    expect(afterHiding.body).not.toMatch(/\/settings\/mill-valley\/banner-\d+\.webp/u);
   });
 
   it("limits examples after publication filtering and keeps each displayed notice", async () => {
