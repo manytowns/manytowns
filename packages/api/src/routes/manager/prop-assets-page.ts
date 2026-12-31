@@ -10,6 +10,7 @@ import {
 } from "./prop-assets-browser.ts";
 import {
   PROP_ASSET_ADMIN_BASE_PATH,
+  PROP_ASSET_BULK_MAX_IDS,
   normalizePropAssetListQuery,
   type PropAssetAuditEntry,
   type PropAssetBulkAction,
@@ -621,6 +622,7 @@ function renderBulkBar(
   explicitUse = false,
 ): string {
   const context = listContext(filter);
+  const browse = explicitUse && filter.view === "groups";
   const action = `/manager${PROP_ASSET_ADMIN_BASE_PATH}/bulk${context ? `?${context}` : ""}`;
   const preset = defaultBulkAction(filter);
   const actionOptions = BULK_ACTION_COPY.map(({ value, label, confirm }) => {
@@ -639,13 +641,14 @@ function renderBulkBar(
     .sort((left, right) => left.order - right.order || left.id.localeCompare(right.id))
     .map(({ id, label }) => selectOption(id, undefined, label))
     .join("");
-  return `<form method="post" action="${esc(action)}" id="prop-bulk-form" class="toolbar bulk-bar" data-bulk-form autocomplete="off" aria-label="Bulk actions">
+  return `<form method="post" action="${esc(action)}" id="prop-bulk-form" class="toolbar bulk-bar${browse ? " prop-browser-bulk" : ""}" data-bulk-form${browse ? ` data-prop-browser-context data-max-selected="${PROP_ASSET_BULK_MAX_IDS}" tabindex="-1"` : ""} autocomplete="off" aria-label="Bulk actions">
+    ${browse ? `<p class="bulk-scope">Tick variants below, then choose an action. View does not change your ticks.</p><label class="tick bulk-page-select" data-prop-select-page hidden><input type="checkbox" data-select-all="prop-bulk-form" aria-label="Select all listed variants on this page" hidden><span>Select all listed variants on this page</span></label><p data-prop-limit role="alert" tabindex="-1" hidden></p>` : ""}
     <p class="bulk-count" data-selected-count hidden></p>
     <label class="field"><span class="flabel">With the ticked props</span><select name="action" required><option value="">choose&hellip;</option>${actionOptions}</select></label>
     <label class="field" data-bulk-for="set-category"><span class="flabel">Category to move to</span><select name="category"><option value="">choose&hellip;</option>${categoryOptions}</select></label>
     <label class="field" data-bulk-for="add-search-tag"><span class="flabel">Search tag to add</span><input name="tag" maxlength="64"></label>
     <label class="field" data-bulk-for="set-audience-tier"><span class="flabel">New audience</span><select name="tier"><option value="">choose&hellip;</option>${selectOption("public", undefined)}${selectOption("staff", undefined, "staff only")}${selectOption("gm", undefined, "GM only")}</select></label>
-    <label class="field bulk-note" data-bulk-for="review-spine"><span class="flabel">Review note: what did you check?</span><input name="reason" maxlength="1000"></label>
+    <label class="field bulk-note" data-bulk-for="review-spine"><span class="flabel">${browse ? "Review note (required for approval): what did you check?" : "Review note: what did you check?"}</span><input name="reason" maxlength="1000"></label>
     <div class="actions"><button class="mini-btn mini-btn-primary" type="submit" data-selected-label="Apply to {n} ticked">Apply to the ticked props</button></div>
   </form>`;
 }
@@ -655,14 +658,14 @@ function countedProps(count: number): string {
 }
 
 /** What an update brought was looked at before it was sent out, so nobody has to tick it all. */
-function renderPublishNew(count: number, explicitUse = false): string {
+function renderPublishNew(count: number, explicitUse = false, catalogWide = false): string {
   if (count === 0) return "";
   const all = count === 1 ? "the new prop" : `all ${count.toLocaleString("en-US")} new props`;
   const them = count === 1 ? "it" : "them";
   const confirm = explicitUse
     ? `Publish ${all}? Runtime placement will follow their audience and source checks. You can still disable any prop later.`
     : `Publish ${all}? Players and builders can place ${them} right away. You can still disable any prop later.`;
-  return `<form method="post" action="/manager${PROP_ASSET_ADMIN_BASE_PATH}/publish-new" data-confirm="${esc(confirm)}" class="publish-new"><button class="mini-btn mini-btn-primary" type="submit">Publish ${all}</button></form>`;
+  return `<form method="post" action="/manager${PROP_ASSET_ADMIN_BASE_PATH}/publish-new" data-confirm="${esc(catalogWide ? `${confirm} This publishes all new props across the catalog, regardless of filters or ticks.` : confirm)}" class="publish-new"><button class="mini-btn mini-btn-primary" type="submit">${catalogWide ? `Publish all ${count} new ${count === 1 ? "prop" : "props"}` : `Publish ${all}`}</button>${catalogWide ? '<span class="dim">Across the catalog; not limited by filters or selection.</span>' : ""}</form>`;
 }
 
 /** Says, above the table, what is waiting on staff and where to find it: the
@@ -679,16 +682,19 @@ function renderWaiting(result: PropAssetListResult, filter: PropAssetListFilter)
   const notes: string[] = [];
   const changed = result.drift.sourceSpine.length;
   if (explicitUse && !atTable) {
-    if (!result.browser?.recordCount) return "";
+    const browseBase = { ...base, view: "groups" as const };
     const links = [
       changed
-        ? `<a href="${esc(propAssetListHref({ ...base, health: "pending" }, 1))}">Review changed pictures</a>`
+        ? `<a href="${esc(propAssetListHref({ ...browseBase, health: "pending" }, 1))}">Review changed pictures</a>`
         : "",
       result.unpublishedCount
-        ? `<a href="${esc(propAssetListHref({ ...base, status: "draft" }, 1))}">Review unpublished props</a>`
+        ? `<a href="${esc(propAssetListHref({ ...browseBase, status: "draft" }, 1))}">Review unpublished props</a>`
         : "",
     ].filter(Boolean);
-    return links.length ? `<p class="prop-browser-review">${links.join(" · ")}</p>` : "";
+    return (
+      (links.length ? `<p class="prop-browser-review">${links.join(" · ")}</p>` : "") +
+      renderPublishNew(result.newCount ?? 0, true, true)
+    );
   }
   if (changed) {
     const them = changed === 1 ? "it" : "them";
@@ -802,8 +808,10 @@ export function renderPropAssetList(
     let content: string;
     if (view === "groups") {
       content = browser.cards.length
-        ? renderPropBrowserCards(browser, {
+        ? renderBulkBar(current, categories, true) +
+          renderPropBrowserCards(browser, {
             detailHref: (id) => detailHref(id, listContext({ ...current, selectedId: id })),
+            viewHref: (id) => propAssetListHref({ ...current, selectedId: id }, current.page),
           })
         : preparationOnly
           ? ""
@@ -829,7 +837,7 @@ export function renderPropAssetList(
         ? `<details><summary class="mini-link">About these choices</summary><p class="prop-browser-legend">${esc(browser.scope.explanation)} Bulk actions apply only to the checked prop records and are checked again by the server.</p></details>${renderDrift(drift, current, options.driftPage ?? 1)}`
         : hasCatalogProblem
           ? `<p class="prop-browser-review"><a href="${esc(propAssetListHref({ ...current, view: "records" }, 1))}#prop-drift">Catalog needs attention</a></p>`
-          : "";
+          : `<p class="prop-browser-review"><a href="${esc(propAssetListHref({ ...current, view: "records" }, 1))}#prop-drift">Catalog status</a></p>`;
     return `${PROP_BROWSER_STYLE}<div class="prop-browser">${errorNotice}${renderBulkNotice(options.bulk)}<div class="section-head prop-browser-head"><h2>Prop catalog</h2><a class="mini-btn" href="/manager/assets/add">Add art</a></div>${views}<div class="prop-browser-summary">${summary}${view === "groups" ? renderWaiting(result, current) : ""}</div>${view === "records" ? renderWaiting(result, current) : ""}${renderFilters(result, current, categories)}${content}${footer}</div>${PROP_BROWSER_SCRIPT}`;
   }
   const totalPages = pageCount(result);

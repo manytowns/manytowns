@@ -21,6 +21,7 @@ const INCLUSION_LABELS: Record<PropAssetInclusion["state"], string> = {
 
 export interface PropBrowserPresentation {
   detailHref: (id: string) => string;
+  viewHref: (id: string) => string;
 }
 
 function inclusionStatus(inclusion: PropAssetInclusion): string {
@@ -134,7 +135,7 @@ function variant(
   return `<div data-prop-variant="${esc(asset.id)}" data-prop-name="${esc(asset.displayName)}" data-prop-key="${esc(asset.manifestKey)}"${asset.id === selectedId ? "" : " hidden"}>
     ${preview(asset, href)}
     <div class="prop-card-body">
-      <div class="prop-card-facts">${size}<a class="mini-link prop-card-detail" href="${esc(href)}" aria-label="Details for ${esc(asset.displayName)}">Details</a></div>
+      <div class="prop-card-facts">${size}<a class="mini-link prop-card-detail" href="${esc(href)}" aria-label="Manage ${esc(asset.displayName)}">Manage</a></div>
       ${restriction ? `<p class="prop-card-restriction">${restriction}</p>` : ""}
     </div>
   </div>`;
@@ -147,19 +148,16 @@ function card(card: PropAssetBrowserCard, presentation: PropBrowserPresentation)
     ? card.selectedId
     : card.variants[0]!.id;
   const labels = variantLabels(card.variants);
-  const count =
-    card.variants.length > 1 ? `<p class="prop-card-count">${card.variantCount} variants</p>` : "";
-  const choices =
-    card.variants.length > 1
-      ? `<label class="prop-card-choice" data-prop-choice hidden><span class="flabel">Look and facing</span><select data-prop-variant-choice aria-label="Look and facing for ${esc(card.name)}">${card.variants.map((asset) => `<option value="${esc(asset.id)}"${asset.id === selectedId ? " selected" : ""}>${esc(labels.get(asset.id)!)}</option>`).join("")}</select></label>`
-      : "";
-  const links =
-    card.variants.length > 1
-      ? `<details class="prop-card-variants" data-prop-variant-fallback><summary>Open a variant</summary><ul>${card.variants.map((asset) => `<li><a data-prop-variant-link="${esc(asset.id)}" href="${esc(presentation.detailHref(asset.id))}"${asset.id === selectedId ? ' aria-current="true"' : ""}>${esc(labels.get(asset.id)!)} — ${esc(asset.displayName)}</a></li>`).join("")}</ul></details>`
-      : "";
+  const multiple = card.variants.length > 1;
+  const tick = (asset: PropAssetBrowserAsset) =>
+    `<input type="checkbox" name="ids" value="${esc(asset.id)}" form="prop-bulk-form" autocomplete="off" aria-label="Select ${esc(asset.displayName)}">`;
+  const count = `<p class="prop-card-count">${multiple ? `${card.variantCount} variants` : ""}<span data-prop-family-count hidden></span> <a href="#prop-bulk-form" data-prop-bulk-link hidden>Bulk actions</a></p>`;
+  const picker = multiple
+    ? `<ul class="prop-variant-list" aria-label="Variants of ${esc(card.name)}">${card.variants.map((asset) => `<li><label>${tick(asset)}${asset.imageUrl ? `<img src="${esc(asset.imageUrl)}" alt="" width="48" height="56" loading="lazy">` : ""}<span>${esc(labels.get(asset.id)!)}</span></label><a data-prop-view="${esc(asset.id)}" href="${esc(presentation.viewHref(asset.id))}" target="_blank" rel="noopener" aria-label="View ${esc(asset.displayName)} in a new tab without JavaScript"${asset.id === selectedId ? ' aria-current="true"' : ""}>View</a></li>`).join("")}</ul>`
+    : "";
   return `<article class="prop-card" data-prop-browser-card="${esc(card.key)}" data-selected-id="${esc(selectedId)}">
-    <div class="prop-card-head"><h3>${esc(card.name)}</h3>${count}</div>
-    ${choices}${card.variants.map((asset) => variant(asset, selectedId, presentation)).join("")}${links}
+    <div class="prop-card-head"><div><h3>${esc(card.name)}</h3>${count}</div>${multiple ? "" : `<label class="prop-card-tick">${tick(card.variants[0]!)}<span class="sr-only">Select this prop</span></label>`}</div>
+    ${card.variants.map((asset) => variant(asset, selectedId, presentation)).join("")}${picker}
     <span class="sr-only" role="status" data-prop-choice-status></span>
   </article>`;
 }
@@ -209,41 +207,92 @@ export function renderPropBrowserCollections(
     .join("")}</ul></details>`;
 }
 
-/** A native select enhances real links; every variant is usable without this script. */
+/** Selection is native and independent of the large preview. */
 export const PROP_BROWSER_SCRIPT = `<script>
   for (const card of document.querySelectorAll("[data-prop-browser-card]")) {
-    const choice = card.querySelector("[data-prop-variant-choice]");
-    const field = card.querySelector("[data-prop-choice]");
-    if (!choice || !field) continue;
     const panels = [...card.querySelectorAll("[data-prop-variant]")];
-    choice.addEventListener("change", () => {
-      const panel = panels.find((node) => node.dataset.propVariant === choice.value);
+    const activate = (id) => {
+      const panel = panels.find((node) => node.dataset.propVariant === id);
       if (!panel) return;
       for (const node of panels) node.hidden = node !== panel;
-      card.dataset.selectedId = choice.value;
-      for (const link of card.querySelectorAll("[data-prop-variant-link]")) {
-        if (link.dataset.propVariantLink === choice.value) link.setAttribute("aria-current", "true");
-        else link.removeAttribute("aria-current");
+      card.dataset.selectedId = id;
+      for (const view of card.querySelectorAll("[data-prop-view]")) {
+        if (view.dataset.propView === id) view.setAttribute("aria-current", "true");
+        else view.removeAttribute("aria-current");
       }
       const status = card.querySelector("[data-prop-choice-status]");
       const name = panel.dataset.propName;
       if (status && name) status.textContent = "Showing " + name + ".";
       const selected = document.querySelector("[data-prop-browser-filters] input[name=selected]");
-      if (selected) selected.value = choice.value;
-      for (const link of document.querySelectorAll("a[data-prop-browser-context]")) {
-        const url = new URL(link.getAttribute("href"), location.href);
+      if (selected) selected.value = id;
+      for (const target of document.querySelectorAll("[data-prop-browser-context]")) {
+        const attr = target.tagName === "FORM" ? "action" : "href";
+        const url = new URL(target.getAttribute(attr), location.href);
         if (url.origin !== location.origin) continue;
-        url.searchParams.set("selected", choice.value);
-        link.href = url.href;
+        url.searchParams.set("selected", id);
+        if (target.tagName === "FORM") url.searchParams.set("view", "groups");
+        target.setAttribute(attr, url.href);
       }
       const current = new URL(location.href);
-      current.searchParams.set("selected", choice.value);
+      current.searchParams.set("selected", id);
       current.searchParams.set("view", "groups");
       history.replaceState(null, "", current.href);
+    };
+    for (const link of card.querySelectorAll("[data-prop-view]")) {
+      link.setAttribute("aria-label", "View " + panels.find(node => node.dataset.propVariant === link.dataset.propView)?.dataset.propName);
+      link.addEventListener("click", (event) => {
+        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        activate(link.dataset.propView);
+      });
+    }
+    card.addEventListener("change", event => {
+      const input = event.target;
+      if (input.matches('input[type="checkbox"][name="ids"]') && input.checked) activate(input.value);
     });
-    field.hidden = false;
-    const fallback = card.querySelector("[data-prop-variant-fallback]");
-    if (fallback) fallback.hidden = true;
+  }
+  const bulk = document.getElementById("prop-bulk-form");
+  if (bulk?.hasAttribute("data-prop-browser-context")) {
+    const maximum = Number(bulk.dataset.maxSelected);
+    const notice = bulk.querySelector("[data-prop-limit]");
+    const action = bulk.querySelector("select[name=action]");
+    const reason = bulk.querySelector("input[name=reason]");
+    const boxes = () => [...bulk.elements].filter(node => node.type === "checkbox" && node.name === "ids");
+    const selectedCount = () => new Set(boxes().filter(node => node.checked).map(node => node.value)).size;
+    const refresh = () => {
+      const count = selectedCount();
+      const over = count > maximum;
+      const message = over ? count + " selected; select " + maximum + " or fewer before applying." : "";
+      if (notice) { notice.textContent = message; notice.hidden = !over; }
+      action?.setCustomValidity(message);
+      if (reason) reason.required = action?.value === "review-spine";
+      if (over) bulk.querySelector("button[type=submit]").disabled = true;
+      for (const card of document.querySelectorAll("[data-prop-browser-card]")) {
+        const inputs = [...card.querySelectorAll('input[name="ids"]')];
+        const checked = inputs.filter(input => input.checked).length;
+        card.dataset.selectionState = !checked ? "none" : checked === inputs.length ? "all" : "partial";
+        const label = card.querySelector("[data-prop-family-count]");
+        if (label) { label.hidden = false; label.textContent = (inputs.length > 1 ? " · " : "") + checked + " of " + inputs.length + " selected"; }
+        const link = card.querySelector("[data-prop-bulk-link]");
+        if (link) link.hidden = !checked;
+      }
+    };
+    let scheduled;
+    const schedule = () => {
+      clearTimeout(scheduled);
+      scheduled = setTimeout(refresh, 0);
+    };
+    document.addEventListener("change", schedule);
+    document.addEventListener("mt:rows-changed", schedule);
+    document.addEventListener("DOMContentLoaded", schedule);
+    window.addEventListener("pageshow", schedule);
+    bulk.addEventListener("submit", event => {
+      if (selectedCount() <= maximum) return;
+      event.preventDefault(); event.stopImmediatePropagation(); refresh(); notice?.focus();
+    }, true);
+    const pageSelect = document.querySelector("[data-prop-select-page]");
+    if (pageSelect) pageSelect.hidden = false;
+    schedule();
   }
   for (const preview of document.querySelectorAll("[data-prop-preview]")) {
     const image = preview.querySelector("img");

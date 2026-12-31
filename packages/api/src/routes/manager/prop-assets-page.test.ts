@@ -222,21 +222,23 @@ describe("grouped prop browser", () => {
     expect(answer.headers["content-security-policy"]).not.toContain("default-src");
   });
 
-  it("renders look/facing choices with exact stable prop ids and a no-script link for each", () => {
+  it("renders one review checklist with fixed stable ids and no-script View links", () => {
     const result = browserResult();
     const html = renderPropAssetList(result, filter, { categories });
     expect(html).toContain("Folding chair");
     expect(html).toContain("2 variants");
-    expect(html).toContain('value="chair-front" selected');
+    expect(html).toContain('name="ids" value="chair-front" form="prop-bulk-form"');
     expect(html).toContain('value="chair-back"');
     expect(html).toContain('data-selected-id="chair-front"');
     expect(html).toContain('data-prop-variant="chair-back"');
-    expect(html).toContain('data-prop-variant-link="chair-back"');
+    expect(html).toContain('data-prop-view="chair-back"');
     expect(html).toContain(
       "/manager/assets/props/chair-back?back=view%3Dgroups%26selected%3Dchair-back",
     );
     expect(html).not.toContain('name="ids" value="engine:chair"');
-    expect(html).toContain("data-prop-choice hidden");
+    expect(html).toContain("/manager/assets/props?view=groups&amp;selected=chair-back");
+    expect(html).toContain('target="_blank" rel="noopener"');
+    expect(html).not.toContain("data-prop-variant-choice");
     expect(html).toContain('href="/manager/assets/add">Add art</a>');
   });
 
@@ -244,7 +246,7 @@ describe("grouped prop browser", () => {
     const html = renderPropAssetList(browserResult(), filter, { categories });
     const card = html.match(/<article class="prop-card"[\s\S]*?<\/article>/u)![0];
     expect(card).toContain("Folding chair");
-    expect(card).toContain('aria-label="Details for Plain chair"');
+    expect(card).toContain('aria-label="Manage Plain chair"');
     expect(card).toContain("×");
     expect(card).not.toContain("Public audience");
     expect(card).not.toContain("Published");
@@ -252,7 +254,7 @@ describe("grouped prop browser", () => {
     expect(card).not.toContain("Camp furniture");
     expect(card).not.toContain("Who can use this?");
     expect(card).not.toContain("<code>");
-    expect(card).toContain("data-prop-variant-fallback");
+    expect(card).toContain('class="prop-variant-list"');
   });
 
   it("keeps primary filters visible and puts Apply after the expanded filter fields", () => {
@@ -271,11 +273,12 @@ describe("grouped prop browser", () => {
     expect(active.indexOf('name="source"')).toBeLessThan(active.indexOf('type="submit">Apply'));
   });
 
-  it("puts the variant choice before the selected prop's Details link", () => {
+  it("keeps all listed checkboxes outside hidden preview panels", () => {
     const html = renderPropAssetList(browserResult(), filter, { categories });
-    expect(html.indexOf("data-prop-variant-choice")).toBeLessThan(
-      html.indexOf('aria-label="Details for Plain chair"'),
-    );
+    expect(html.match(/<input[^>]*name="ids"/gu)).toHaveLength(2);
+    for (const panel of html.matchAll(/<div data-prop-variant="[^"]+"[\s\S]*?<\/div>/gu))
+      expect(panel[0]).not.toContain('name="ids"');
+    expect(html).toContain('aria-label="Select all listed variants on this page"');
   });
 
   it("does not label preparation-only facets as zero matching props", () => {
@@ -284,6 +287,62 @@ describe("grouped prop browser", () => {
     const html = renderPropAssetList(result, filter, { categories });
     expect(html).toContain('<option value="available">Available</option>');
     expect(html).not.toContain("Available (0)");
+  });
+
+  it("restores all seven management operations before the Browse gallery", () => {
+    const html = renderPropAssetList(
+      browserResult(),
+      { ...filter, selectedId: "chair-back" },
+      { categories },
+    );
+    expect(html).toContain('id="prop-bulk-form"');
+    expect(html).toContain('data-prop-browser-context data-max-selected="200"');
+    expect(html.indexOf('id="prop-bulk-form"')).toBeLessThan(
+      html.indexOf('class="prop-browser-grid"'),
+    );
+    for (const action of [
+      "publish",
+      "enable",
+      "disable",
+      "set-category",
+      "add-search-tag",
+      "set-audience-tier",
+      "review-spine",
+    ])
+      expect(html).toContain(`<option value="${action}"`);
+    for (const field of ["category", "tag", "tier", "reason"])
+      expect(html).toContain(`name="${field}"`);
+    expect(html).toContain("view=groups&amp;selected=chair-back");
+    expect(html).toContain("data-prop-limit");
+    expect(html).toContain("Review note (required for approval): what did you check?");
+    expect(html).toContain('href="#prop-bulk-form" data-prop-bulk-link hidden');
+  });
+
+  it("retains every listed variant when a family exceeds the batch limit", () => {
+    const variants = Array.from({ length: 201 }, (_, index) =>
+      browserAsset({
+        id: `variant-${index}`,
+        manifestKey: `mt:fixture:VARIANT_${index}`,
+      }),
+    );
+    const result = browserResult({
+      cards: [
+        {
+          key: "large-family",
+          kind: "group",
+          name: "Chairs",
+          selectedId: variants[0]!.id,
+          variants,
+          variantCount: variants.length,
+          recordCount: variants.length,
+        },
+      ],
+    });
+    const html = renderPropAssetList(result, filter, { categories });
+    expect(html.match(/<input[^>]*name="ids"/gu)).toHaveLength(201);
+    expect(html).toContain('value="variant-200" form="prop-bulk-form"');
+    expect(html).toContain('data-max-selected="200"');
+    expect(html).not.toContain('name="ids" disabled');
   });
 
   it("retains an explicitly selected alias instead of changing it to a canonical id", () => {
@@ -315,7 +374,8 @@ describe("grouped prop browser", () => {
       "/manager/assets/props/existing-alias?back=view%3Dgroups%26selected%3Dexisting-alias",
     );
     expect(html).not.toContain("/manager/assets/props/chair-front");
-    expect(html).toContain('aria-label="Details for');
+    expect(html).toContain('aria-label="Manage');
+    expect(html).toContain('name="ids" value="existing-alias"');
     expect(html).not.toContain("equivalent record in the table");
   });
 
@@ -340,12 +400,8 @@ describe("grouped prop browser", () => {
       ],
     });
     const html = renderPropAssetList(result, filter, { categories });
-    expect(html).toContain(
-      'value="chair-a" selected>Plain · Toward you — Painted chair · Camp furniture</option>',
-    );
-    expect(html).toContain(
-      'value="chair-b">Plain · Toward you — Woven chair · Woven furniture</option>',
-    );
+    expect(html).toContain("Plain · Toward you — Painted chair · Camp furniture</span>");
+    expect(html).toContain("Plain · Toward you — Woven chair · Woven furniture</span>");
     expect(html).toContain('data-prop-variant="chair-a"');
     expect(html).toContain('data-prop-variant="chair-b"');
   });
@@ -555,12 +611,12 @@ describe("grouped prop browser", () => {
     expect(html).toContain("Collections not installed");
     expect(html).toContain('href="/manager/assets/add?collection=plain-theme">Art intake</a>');
     expect(html).not.toContain("data-prop-browser-card=");
-    expect(html).not.toContain('name="ids"');
+    expect(html).not.toMatch(/<input[^>]*name="ids"/u);
     expect(html).not.toContain("Can place.");
     expect(html).toContain("12 source definitions");
     expect(html).toContain("A host must configure and build this collection before use.");
     expect(html).not.toContain("0 results");
-    expect(html).not.toContain("publish-new");
+    expect(html).not.toContain('action="/manager/assets/props/publish-new"');
   });
 
   it("puts the actionable review warning on the card and keeps full policy on detail", () => {
@@ -630,7 +686,7 @@ describe("grouped prop browser", () => {
     expect(html).not.toContain("Builders cannot place this prop until");
   });
 
-  it("offers compact review links in Browse while keeping publication actions in the table", () => {
+  it("keeps review filters in Browse and distinguishes catalog-wide Publish new from selection", () => {
     const result = browserResult();
     result.drift.sourceSpine = [{ manifestKey: "mt:core:CHANGED" }];
     result.unpublishedCount = 1;
@@ -642,11 +698,12 @@ describe("grouped prop browser", () => {
     );
     expect(html).toContain("Review changed pictures");
     expect(html).toContain("Review unpublished props");
-    expect(html).toContain("health=pending&amp;view=records");
-    expect(html).toContain("status=draft&amp;view=records");
+    expect(html).toContain("health=pending&amp;view=groups");
+    expect(html).toContain("status=draft&amp;view=groups");
     expect(html).not.toContain("tick the ones that are right");
     expect(html).not.toContain("builders cannot use");
-    expect(html).not.toContain("publish-new");
+    expect(html).toContain("publish-new");
+    expect(html).toContain("Across the catalog; not limited by filters or selection.");
     const table = renderPropAssetList(result, { ...filter, view: "records" }, { categories });
     expect(table).toContain("publish-new");
     expect(table).toContain("runtime placement of it is blocked");
@@ -683,7 +740,7 @@ describe("grouped prop browser", () => {
     );
     expect(html).toContain("Collections not installed");
     expect(html).toContain("Art intake");
-    expect(html).not.toContain('name="ids"');
+    expect(html).not.toMatch(/<input[^>]*name="ids"/u);
   });
 
   it("escapes card metadata and refuses off-site preparation links", () => {
