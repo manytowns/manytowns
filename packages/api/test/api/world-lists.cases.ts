@@ -352,7 +352,7 @@ export function registerWorldListCases() {
       expect(detail.statusCode).toBe(200);
       expect(detail.body).toMatch(/coming soon/iu);
       expect(detail.body).toContain("Mill &lt;b&gt;");
-      expect(detail.body).toContain(`${banner}?v=`);
+      expect(detail.body).toContain(firstBanner);
       expect(detail.body).toContain("Art by a miller");
       expect(detail.body).not.toContain(`href="${FARM}/worlds"`);
       expect(detail.body).not.toContain("Start with Anytown");
@@ -455,8 +455,8 @@ export function registerWorldListCases() {
       expect((await save(styled)).statusCode).toBe(303);
       expect(await read()).toContain("--ink:#2b1f17");
       const withFont = await pages.inject({ url: "/settings/mill-valley" });
-      expect(withFont.body).toContain("/settings/mill-valley/font.woff2?v=");
-      expect(withFont.body).toContain("/settings/mill-valley/license.txt?v=");
+      expect(withFont.body).toMatch(/\/settings\/mill-valley\/font-\d+\.woff2/u);
+      expect(withFont.body).toMatch(/\/settings\/mill-valley\/license-\d+\.txt/u);
       expect((await pages.inject({ url: "/settings/mill-valley/license.txt" })).body).toBe(
         "Pass it on.",
       );

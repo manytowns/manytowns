@@ -197,8 +197,8 @@ describe("a setting's organizer page", () => {
     const markOnly = settingPage(setting({ has: fonts, look: { isFontForMark: true } }));
     expect(heading.body).toMatch(/--setting-font\s*:/u);
     expect(markOnly.body).not.toMatch(/--setting-font\s*:/u);
-    expect(markOnly.body).toContain("/settings/mill-valley/font.woff2");
-    expect(markOnly.body).toContain("/settings/mill-valley/license.txt");
+    expect(markOnly.body).toContain("/settings/mill-valley/font-1767225600000.woff2");
+    expect(markOnly.body).toContain("/settings/mill-valley/license-1767225600000.txt");
   });
 
   it("offers no player shortcut when neither a home nor a setting website exists", () => {
