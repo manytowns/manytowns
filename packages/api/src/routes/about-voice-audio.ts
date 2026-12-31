@@ -308,7 +308,8 @@ export class VoiceDemoAudio {
           );
       const [, ready] = await Promise.race([Promise.all([context.resume(), loading]), cancelled]);
       if (attempt !== this.generation) return;
-      if (ready.some((buffer) => buffer.duration < this.config.duration))
+      // Sound cards at 44,100 a second round a recording to a hair under its length.
+      if (ready.some((buffer) => buffer.duration < this.config.duration - 0.05))
         throw new Error("Incomplete recording");
       this.buffers = ready;
       for (const buffer of ready)

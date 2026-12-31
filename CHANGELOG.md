@@ -12,7 +12,8 @@ What changed for people who play or run a game, newest first.
 
 - The home page demonstrates several conversations happening in one place. Walk a character by click, tap or keyboard
   to hear distance and direction, open or close the pictured door, and pause beside it to listen through it. Recorded
-  speakers have captions and speaking marks; a fire and light wind complete the scene.
+  speakers have captions and speaking marks; a fire and light wind complete the scene. It is set in a furnished hall
+  in the evening, with a meeting round a map, and a courtyard with a bench under an apple tree.
 
 ## [0.4.1] - 2026-12-31
 

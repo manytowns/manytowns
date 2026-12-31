@@ -115,6 +115,21 @@ describe("walking the public voice example", () => {
     expect(vi.getTimerCount()).toBe(0);
   });
 
+  it("walks to a tap beside the door, though the browser clicks the door for it", () => {
+    vi.useFakeTimers();
+    const page = browser();
+    const press = (detail: number) =>
+      page.get("voice-door-hotspot").dispatchEvent(event("click", { detail }));
+    page.tap(304, 288);
+    press(1);
+    page.frames();
+    expect(page.get("voice-stage").dataset.closed).toBe("true");
+    expect(page.demo.position()).toEqual({ x: 304, y: 288 });
+    press(0);
+    expect(page.get("voice-stage").dataset.closed).toBe("false");
+    page.demo.dispose();
+  });
+
   it("refuses to close on the pawn and preserves its position", () => {
     vi.useFakeTimers();
     const page = browser();

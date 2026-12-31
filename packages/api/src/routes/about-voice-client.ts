@@ -268,8 +268,22 @@ export function startVoiceDemo(config: VoiceDemoConfig) {
     else waitToListen();
   };
   let pointer: { id: number; x: number; y: number } | undefined;
+  // A phone's browser hands a tap near a button to that button. Where the finger was decides.
+  let pressedDoor = false;
+  const onButton = (event: PointerEvent) => {
+    const button = (event.target as Element).closest("button");
+    if (button !== hotspot) return !!button;
+    const at = hotspot.getBoundingClientRect();
+    return (
+      event.clientX >= at.left &&
+      event.clientX <= at.right &&
+      event.clientY >= at.top &&
+      event.clientY <= at.bottom
+    );
+  };
   stage.addEventListener("pointerdown", (event) => {
-    if ((event.target as Element).closest("button")) return;
+    pressedDoor = onButton(event);
+    if (pressedDoor) return;
     pointer = { id: event.pointerId, x: event.clientX, y: event.clientY };
   });
   stage.addEventListener("pointercancel", () => {
@@ -282,7 +296,7 @@ export function startVoiceDemo(config: VoiceDemoConfig) {
       !before ||
       before.id !== event.pointerId ||
       Math.hypot(event.clientX - before.x, event.clientY - before.y) > 9 ||
-      (event.target as Element).closest("button")
+      onButton(event)
     )
       return;
     const bounds = stage.getBoundingClientRect();
@@ -336,7 +350,14 @@ export function startVoiceDemo(config: VoiceDemoConfig) {
     waitToListen();
     void audio.door(closed ? "close" : "open");
   };
-  hotspot.addEventListener("click", toggleDoor);
+  hotspot.addEventListener("mousedown", (event) => {
+    // Taking the focus off the scene would stop the walk.
+    if (!pressedDoor) event.preventDefault();
+  });
+  hotspot.addEventListener("click", (event) => {
+    // A key or a screen reader clicks without a pointer: detail is 0.
+    if (!event.detail || pressedDoor) toggleDoor();
+  });
   play.addEventListener("click", () => {
     void audio.start();
   });

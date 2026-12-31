@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 import { buildSync } from "esbuild";
 import type { VoiceDemoConfig, VoiceId } from "./about-voice-audio.ts";
 import { SPEAKER_MARKUP, SPEAKER_STYLE } from "./about-voice-speakers.ts";
+import { SPEAKER_POINTS } from "./about-voice-world.ts";
 
 const folder = new URL("../../../theme/manytowns/voice-demo/", import.meta.url);
 const speech = JSON.parse(readFileSync(new URL("speech-timing.json", folder), "utf8")) as {
@@ -21,13 +22,6 @@ const ambience = JSON.parse(readFileSync(new URL("ambience.json", folder), "utf8
     loopEnd?: number;
   }[];
 };
-const points: Record<VoiceId, { x: number; y: number }> = {
-  hall: { x: 160, y: 137 },
-  reader: { x: 480, y: 188 },
-  friend: { x: 528, y: 222 },
-  "volunteer-left": { x: 96, y: 207 },
-  "volunteer-right": { x: 224, y: 207 },
-};
 const enabledClips = speech.clips.filter(({ enabled }) => enabled !== false);
 const enabledSpeakers = new Set(enabledClips.map(({ id }) => id));
 const config: VoiceDemoConfig = {
@@ -35,7 +29,7 @@ const config: VoiceDemoConfig = {
   voices: enabledClips.map(({ id, file }) => ({
     id,
     url: `/theme/voice-demo/${file}`,
-    at: points[id],
+    at: SPEAKER_POINTS[id],
   })),
   lines: speech.lines.filter(({ speaker }) => enabledSpeakers.has(speaker)),
   doors: { open: "/theme/voice-demo/door-open.mp3", close: "/theme/voice-demo/door-close.mp3" },
@@ -77,7 +71,7 @@ export const VOICE_STYLE = `
   .voice-plan:focus-visible{outline:3px solid var(--do-amber);outline-offset:3px}
   .voice-plan .voice-art{display:block;width:100%;height:auto;aspect-ratio:5/3;image-rendering:pixelated;pointer-events:none;user-select:none}
   .voice-door-picture{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;image-rendering:pixelated}
-  .voice-door-hit{position:absolute;z-index:4;left:51.25%;top:72.92%;transform:translate(-50%,-50%);width:5%;height:24%;min-width:44px;min-height:44px;padding:0;border:2px solid transparent;border-radius:3px;background:transparent;box-shadow:none;cursor:pointer}
+  .voice-door-hit{position:absolute;z-index:4;left:51.25%;top:72.92%;transform:translate(-50%,-50%);width:5%;height:24%;min-width:24px;min-height:44px;padding:0;border:2px solid transparent;border-radius:3px;background:transparent;box-shadow:none;cursor:pointer}
   .voice-door-hit:hover{border-color:var(--do-amber);background:#1c172b22}
   .voice-door-hit:focus-visible{outline:3px solid var(--do-amber);outline-offset:2px;border-color:var(--do-black)}
   .voice-listener{position:absolute;z-index:2;left:var(--listener-x,20%);top:var(--listener-y,75%);width:10%;transform:translate(-50%,-100%);pointer-events:none}
@@ -119,7 +113,7 @@ export const voiceDemo = `<section id="several-scenes" class="voice-scene" aria-
   </div>
   <div class="voice-demo" id="voice-demo">
     <div class="voice-plan" id="voice-stage" tabindex="-1" role="group" aria-label="Walk around the hall and courtyard" aria-describedby="voice-controls-help voice-position">
-      <img class="voice-art" src="/theme/voice-demo/scene.webp?v=walk" alt="A furnished hall with a fire on the left and two friends in the courtyard on the right, with a wooden door between them" width="640" height="384" loading="lazy" draggable="false">
+      <img class="voice-art" src="/theme/voice-demo/scene.webp?v=evening" alt="A hall in the evening, with a fire burning and people round a map on a table, and two friends reading a letter on a courtyard bench outside, with a wooden door between them" width="640" height="384" loading="lazy" draggable="false">
       <img class="voice-door-picture" id="voice-door-picture" src="/theme/voice-demo/door-closed.png" alt="" width="640" height="384" loading="lazy" draggable="false">
       <span class="voice-destination" id="voice-destination" aria-hidden="true" hidden></span>
       <button class="voice-door-hit" type="button" id="voice-door-hotspot" aria-label="Open door" title="Open door" aria-controls="voice-door-picture" aria-describedby="voice-door-help" hidden></button>
