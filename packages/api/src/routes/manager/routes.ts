@@ -225,6 +225,8 @@ export function registerManagerFeatureRoutes(
     maps,
     () => listOtherWorlds(db),
     () => loadMapMakerChoices(db, worldPropManifest),
+    undefined,
+    game.soundscape,
   );
   registerBuildingShapesRoutes(app, db);
   registerOtherWorldsRoutes(app, config, db);

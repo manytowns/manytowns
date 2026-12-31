@@ -42,6 +42,7 @@ function harness(initial: Soundscape | null = profile(), events?: SoundscapeEven
   let ready = true;
   let random = 0.5;
   let audible = true;
+  let refreshAfterMs: number | undefined;
   const levels = { enabled: true, music: 1, ambience: 1, ducked: false };
   const readCalls: { id: string; signal: AbortSignal }[] = [];
   const loads: { url: string; signal: AbortSignal }[] = [];
@@ -79,6 +80,7 @@ function harness(initial: Soundscape | null = profile(), events?: SoundscapeEven
     now: () => now,
     random: () => random,
     events,
+    refreshAfterMs: () => refreshAfterMs,
   });
   return {
     controller,
@@ -86,6 +88,9 @@ function harness(initial: Soundscape | null = profile(), events?: SoundscapeEven
     voices,
     loads,
     readCalls,
+    poll(ms: number) {
+      refreshAfterMs = ms;
+    },
     answer(next: Soundscape | null) {
       answer = next;
     },
@@ -689,5 +694,69 @@ test("removing events stops active voices or aborts loads without restarting a b
     if (delayed) assert.equal(h.voices.length, 1);
     else assert.deepEqual(h.voices.find(({ track }) => track.id === "notice")!.stops, [0.35]);
     assert.equal(h.loads.find(({ url }) => url.endsWith("notice.mp3"))!.signal.aborted, delayed);
+  }
+});
+
+test("published source removal refreshes while the listener stays in the room", async () => {
+  const h = harness({ id: "editor-room", loops: [air], cues: [] });
+  h.poll(5000);
+  await h.enter();
+  h.answer({ id: "editor-room", loops: [], cues: [] });
+  h.advance(4999);
+  assert.equal(h.readCalls.length, 1);
+  h.advance(1);
+  await settle();
+  assert.equal(h.readCalls.length, 2);
+  assert.deepEqual(h.voices[0]!.stops, [0.35]);
+  h.advance(600_000);
+  await settle();
+  assert.equal(h.readCalls.length, 3);
+  h.controller.leave();
+  h.advance(60_000);
+  assert.equal(h.readCalls.length, 3);
+});
+
+test("refreshes never overlap or catch up, and legacy games do not poll", async () => {
+  const legacy = harness();
+  await legacy.enter();
+  legacy.advance(600_000);
+  assert.equal(legacy.readCalls.length, 1);
+  const h = harness(null);
+  h.poll(1);
+  await h.enter();
+  const answer = Promise.withResolvers<Soundscape | null>();
+  h.reader(() => answer.promise);
+  h.advance(5000);
+  h.advance(60_000);
+  h.advance(60_000);
+  assert.equal(h.readCalls.length, 2);
+  answer.resolve(null);
+  await settle();
+  assert.equal(h.readCalls.length, 2);
+  h.advance(4999);
+  assert.equal(h.readCalls.length, 2);
+  h.advance(1);
+  await settle();
+  assert.equal(h.readCalls.length, 3);
+});
+
+test("changed event placement stops its old source without replaying the consumed occurrence", async () => {
+  for (const delayed of [false, true]) {
+    const original = { ...storyEvent(), at: { x: 64, y: 64, nearRadius: 32, farRadius: 320 } };
+    const h = harness(withEvent(original));
+    const decoded = Promise.withResolvers<number | null>();
+    if (delayed) h.loader(() => decoded.promise);
+    await h.enter();
+    h.answer(withEvent({ ...original, at: { ...original.at, x: 640 } }));
+    await h.controller.refresh();
+    decoded.resolve(1);
+    await settle();
+    assert.equal(h.loads.length, 1);
+    if (delayed) {
+      assert.equal(h.loads[0]!.signal.aborted, true);
+      assert.equal(h.voices.length, 0);
+    } else assert.deepEqual(h.voices[0]!.stops, [0.35]);
+    await h.controller.refresh();
+    assert.equal(h.loads.length, 1);
   }
 });

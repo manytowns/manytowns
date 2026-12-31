@@ -5,7 +5,7 @@ import type { MapPlan } from "@manytowns/wa-maps/src/plan/map-plan.ts";
 import { blankPlan } from "@manytowns/wa-maps/src/plan/edit.ts";
 import { blankRoom } from "@manytowns/wa-maps/src/plan/edit-room.ts";
 import Fastify, { type FastifyInstance } from "fastify";
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { loadWorldPropManifest } from "../../src/asset-registry/prop-manifest.ts";
 import { loadPropPresentationTaxonomy } from "../../src/asset-registry/prop-taxonomy.ts";
 import { READY_SHAPES, readyBuilding } from "@manytowns/wa-maps/src/plan/ready-shapes.ts";
@@ -18,6 +18,8 @@ import { registerBuildingShapesRoutes } from "../../src/routes/manager/building-
 import { registerMapPlansRoutes } from "../../src/routes/manager/map-plans-routes.ts";
 import type { MapPlansService, StoredMapPlan } from "../../src/routes/manager/map-plans.ts";
 import { config, db } from "../support/api-harness.ts";
+import type { SoundscapeRules } from "../../src/game/soundscape.ts";
+import type { PlanSound } from "@manytowns/wa-maps/src/plan/sounds.ts";
 
 export function registerMapMakerCases() {
   describe("the map maker", () => {
@@ -38,6 +40,21 @@ export function registerMapMakerCases() {
     let site: FastifyInstance;
     let choicesIn: Db;
     let staffPlayer = { id: randomUUID() as string };
+    const soundscape: NonNullable<SoundscapeRules["soundscape"]> = {
+      recordings: [
+        {
+          id: "air",
+          label: "Room air",
+          description: "Quiet room tone",
+          credits: "CC0",
+          url: "/chat/audio/air.123.mp3",
+          channel: "ambience",
+          volume: 0.06,
+          modes: ["loop", "occasional", "event"],
+        },
+      ],
+      bindings: [{ id: "notice", label: "A notice", forRoom: async () => null }],
+    };
 
     const service = {
       list: async () => [...stored.values()],
@@ -45,6 +62,18 @@ export function registerMapMakerCases() {
       rooms: async () => [{ path: maps.town, name: "The town" }],
       openers: async () => [],
       access: async () => ({ shut: [] }),
+      save: async (id: string, plan: MapPlan, version: number) => {
+        const map = stored.get(id)!;
+        if (map.version !== version) return null;
+        map.plan = plan;
+        return ++map.version;
+      },
+      isRetired: async () => false,
+      doorProblem: async () => undefined,
+      recordBuilt: async (map: StoredMapPlan) => {
+        map.builtPlan = map.plan;
+        map.builtVersion = map.version;
+      },
       create: async (slug: string, plan: MapPlan) => {
         const id = randomUUID();
         stored.set(id, {
@@ -78,6 +107,8 @@ export function registerMapMakerCases() {
           maps,
           async () => [],
           () => loadMapMakerChoices(choicesIn, manifest),
+          async () => ({ buildId: "test", rooms: [], doors: [] }),
+          soundscape,
         ),
       );
       await site.register(async (scope) => registerBuildingShapesRoutes(scope, db));
@@ -116,6 +147,105 @@ export function registerMapMakerCases() {
       const none = await start({ name: "Nowhere", base: "empty" });
       expect(none.answer.statusCode).toBe(400);
       expect(none.answer.body).toContain('value="empty" checked');
+    });
+
+    it("keeps room beds, localized loops and occasional cues through save, reopen and publication", async () => {
+      const fetchBefore = globalThis.fetch;
+      const leases = new Map<string, string>();
+      vi.stubGlobal("fetch", async (input: RequestInfo | URL, init?: RequestInit) => {
+        const url = new URL(String(input));
+        const authority = new URL(config.releaseFreeze.statusUrl);
+        if (
+          url.origin !== authority.origin ||
+          !["/internal/mutations/begin", "/internal/mutations/end"].includes(url.pathname)
+        )
+          return fetchBefore(input, init);
+        const { requestId } = JSON.parse(String(init?.body)) as { requestId: string };
+        if (!leases.has(requestId)) leases.set(requestId, randomUUID());
+        const begin = url.pathname.endsWith("/begin");
+        const response = Response.json(
+          {
+            schemaVersion: "release-staff-mutation-result@2",
+            environment: "preview",
+            scope: "world-state",
+            holder: "api",
+            holderEpoch: config.releaseFreeze.holderEpoch,
+            requestId,
+            leaseId: leases.get(requestId),
+            disposition: begin ? "created" : "released",
+            acquiredAt: "2026-08-01T12:00:00.000Z",
+            releasedAt: begin ? null : "2026-08-01T12:00:01.000Z",
+          },
+          { status: begin ? 201 : 200 },
+        );
+        Object.defineProperty(response, "url", { value: url.href });
+        return response;
+      });
+      const { at } = await start({ name: "Sound room", base: "empty", width: "30", height: "20" });
+      const opened = await open(at);
+      expect(opened.soundRecordings).toEqual(soundscape.recordings);
+      expect(opened.soundBindings).toEqual([{ id: "notice", label: "A notice" }]);
+      const common = { recordingId: "air", enabled: true, trim: 0.5 };
+      const sounds: PlanSound[] = [
+        { ...common, id: "bed", placement: "room", mode: "loop" },
+        {
+          ...common,
+          id: "source",
+          placement: "point",
+          mode: "loop",
+          x: 4,
+          y: 5,
+          nearRadius: 1,
+          farRadius: 10,
+        },
+        {
+          ...common,
+          id: "cue",
+          placement: "area",
+          mode: "occasional",
+          x: 2,
+          y: 3,
+          w: 4,
+          h: 3,
+          nearRadius: 0,
+          farRadius: 8,
+          interval: { min: 50, max: 130 },
+        },
+      ];
+      const save = (plan: MapPlan, version: number) =>
+        site.inject({ method: "POST", url: `${at}/save`, payload: { plan, version } });
+      const bad = await save(
+        { ...opened.plan, sounds: [{ ...sounds[0]!, recordingId: "unapproved" }] },
+        opened.version,
+      );
+      expect(bad.statusCode).toBe(400);
+      const saved = await save({ ...opened.plan, sounds }, opened.version);
+      expect(saved.statusCode).toBe(200);
+      const reopened = await open(at);
+      expect(reopened.plan.sounds).toEqual(sounds);
+      expect(stored.get(reopened.id)?.builtPlan).toBeNull();
+      const published = await site.inject({
+        method: "POST",
+        url: `${at}/publish`,
+        payload: { version: reopened.version },
+      });
+      expect(published.statusCode, published.body).toBe(200);
+      expect(stored.get(reopened.id)?.builtPlan?.sounds).toEqual(sounds);
+      expect((await open(at)).inGame).toBe(true);
+      const removed = await save({ ...reopened.plan, sounds: [] }, reopened.version);
+      expect(removed.statusCode).toBe(200);
+      expect(stored.get(reopened.id)?.builtPlan?.sounds).toEqual(sounds);
+      const changed = await open(at);
+      expect(
+        (
+          await site.inject({
+            method: "POST",
+            url: `${at}/publish`,
+            payload: { version: changed.version },
+          })
+        ).statusCode,
+      ).toBe(200);
+      expect(stored.get(reopened.id)?.builtPlan?.sounds).toEqual([]);
     });
 
     it("leads from the town to a new map, and knows when it does", async () => {

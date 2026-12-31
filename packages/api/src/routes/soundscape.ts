@@ -4,6 +4,8 @@ import type { Session } from "../game/game.ts";
 import type { SoundscapeRules } from "../game/soundscape.ts";
 import { isCanonicalRoomStoragePath } from "../registry/room-path.ts";
 import { forScript } from "./map-script.ts";
+import { editorSoundscape, type PublishedSoundRoom } from "../map-sounds.ts";
+import { parseSoundRecordings } from "@manytowns/wa-maps/src/plan/sounds.ts";
 
 export function registerSoundscapeRoutes(
   app: FastifyInstance,
@@ -11,6 +13,7 @@ export function registerSoundscapeRoutes(
     sessionOf(request: FastifyRequest): Promise<Session | null>;
     soundscape?: SoundscapeRules["soundscape"];
     playUrl?: string;
+    publishedSounds?(session: Session): Promise<PublishedSoundRoom | null>;
   },
 ): void {
   const playOrigin = deps.playUrl ? new URL(deps.playUrl).origin : undefined;
@@ -35,8 +38,14 @@ export function registerSoundscapeRoutes(
       return reply.code(401).send({ error: "unauthenticated" });
     if (!deps.soundscape) return reply.send({ soundscape: null });
     try {
-      const answer = await deps.soundscape.forRoom(session);
-      return reply.send({ soundscape: parseSoundscape(answer) });
+      const answer = await deps.soundscape.forRoom?.(session);
+      const hasCatalogue = parseSoundRecordings(deps.soundscape.recordings).length > 0;
+      const room =
+        deps.publishedSounds && hasCatalogue ? await deps.publishedSounds(session) : null;
+      return reply.send({
+        soundscape: await editorSoundscape(session, deps.soundscape, room, parseSoundscape(answer)),
+        ...(hasCatalogue ? { refreshAfterMs: 5000 } : {}),
+      });
     } catch (error) {
       request.log.warn({ err: error }, "game soundscape unavailable");
       return reply.code(503).send({ error: "soundscape_unavailable" });
