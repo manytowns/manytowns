@@ -196,7 +196,8 @@ export interface PlanPiece extends PlanPoint {
   /** A wall piece stood on the ground, such as a notice board. */
   standing?: boolean;
   /** A small thing standing on a table or another piece. Outdoors `anchor` is the
-   * row of what it stands on, or hangs from; more than a tile tall, it blocks. */
+   * row of what it stands on, or hangs from. An explicit surfaceHeight aligns the drawing
+   * in pixels and leaves ground collision to the carrier; otherwise more than a tile tall blocks. */
   on?: boolean;
 }
 
