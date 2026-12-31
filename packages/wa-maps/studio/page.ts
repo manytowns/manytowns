@@ -73,13 +73,12 @@ import {
 } from "../packs/timber-buildings.ts";
 import { BACK_WALL_ROWS, floorMaterial } from "../src/interiors/dressing.ts";
 import { LpcWallPlanError } from "../src/interiors/lpc-wall-plan.ts";
+import { BOARDS, compileRoomPlan, ROOM_RUGS } from "../src/plan/compile-room.ts";
 import {
-  BOARDS,
-  compileRoomPlan,
-  ROOM_FLOORS,
-  ROOM_RUGS,
-  ROOM_WALLS,
-} from "../src/plan/compile-room.ts";
+  roomFloorChoices,
+  roomWallChoices,
+  type RoomFloorChoice,
+} from "../src/plan/room-materials.ts";
 import { compileMapPlan } from "../src/plan/compile.ts";
 import {
   planOfShape,
@@ -187,7 +186,9 @@ import {
 import { allPieces, gamePieces, setGamePieces, type GamePieces } from "../src/game-pieces.ts";
 import {
   gameGrounds,
+  gameJoining,
   gamePrefabs,
+  gameRoomMaterials,
   gameRoofs,
   gameTops,
   gameWalls,
@@ -292,6 +293,7 @@ import {
   type SoundRecording,
 } from "../src/plan/sounds.ts";
 import { placeLibrarySound, soundPreview } from "./sound-library.ts";
+import { gameMaterialSwatch, type RoomMaterialSwatch } from "./room-material-swatches.ts";
 
 export interface StudioConfig {
   plan: MapPlan;
@@ -3182,17 +3184,18 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
           ),
           ...(floor.lay
             ? [
-                h("p", { className: "ms-facts" }, "What to lay"),
-                select(
-                  [
-                    { value: "", name: "The room's own floor" },
-                    ...ROOM_FLOORS.filter((name) => name !== room.floor).map((name) => ({
-                      value: name,
-                      name: plain(name),
-                    })),
-                  ],
-                  floor.name === room.floor ? "" : floor.name,
-                  (name) => (floor.name = name),
+                field(
+                  "What to lay",
+                  select(
+                    [
+                      { value: "", name: "The room's own floor" },
+                      ...roomFloorChoices(gameRoomMaterials())
+                        .filter(({ id }) => id !== room.floor)
+                        .map((choice) => ({ value: choice.id, name: roomFloorName(choice) })),
+                    ],
+                    floor.name === room.floor ? "" : floor.name,
+                    (name) => (floor.name = name),
+                  ),
                 ),
               ]
             : []),
@@ -3410,9 +3413,18 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
     );
     return { art: patch[0]!, patch };
   }
-  const floorArt = (name: string): SwatchArt => {
-    if (name === BOARDS) return { sheet: PACK_LPCT_FLOORS.pack.name, x: 6, y: 38 };
-    const { wangSet, color } = floorMaterial(name);
+  const ownMaterialArt = (id: string): SwatchArt =>
+    gameMaterialSwatch(id, { grounds: gameGrounds(), joining: gameJoining() });
+  const roomFloorName = (choice: RoomFloorChoice): string =>
+    choice.kind === "builtin"
+      ? plain(choice.id)
+      : Object.hasOwn(given, choice.id)
+        ? given[choice.id]!
+        : choice.name;
+  const floorArt = (choice: RoomFloorChoice): SwatchArt => {
+    if (choice.kind === "game") return ownMaterialArt(choice.ground);
+    if (choice.id === BOARDS) return { sheet: PACK_LPCT_FLOORS.pack.name, x: 6, y: 38 };
+    const { wangSet, color } = floorMaterial(choice.id);
     return wangArt(PACK_LPCT_BRICKS.pack, wangSet, color);
   };
 
@@ -3425,6 +3437,8 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
       under?: SwatchArt;
       /** Instead of `art`: four tiles, of which the middle shows. */
       patch?: readonly SwatchArt[];
+      /** The ceiling above its matching wall face, shown as one finish. */
+      pair?: readonly [SwatchArt, SwatchArt];
     }[],
     value: T,
     change: (value: T) => void,
@@ -3434,15 +3448,30 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
       const el = h("button", { type: "button", title: option.name });
       el.setAttribute("aria-label", option.name);
       el.setAttribute("aria-pressed", String(option.value === value));
+      el.dataset.value = String(option.value);
       const tile = h("canvas", { width: TILE, height: TILE });
-      const { patch } = option;
-      const layers = patch ?? [...(option.under ? [option.under] : []), option.art];
+      const { patch, pair } = option;
+      const layers = patch ?? pair ?? [...(option.under ? [option.under] : []), option.art];
       void Promise.all(layers.map(({ sheet }) => view.sheet(sheet))).then((sheets) => {
         const pitch = TILE + 2 * (config.gutter ?? 0);
         const from = (at: number) => at * pitch + (config.gutter ?? 0);
         const c = tile.getContext("2d")!;
         c.imageSmoothingEnabled = false;
         layers.forEach(({ x, y }, i) => {
+          if (pair) {
+            c.drawImage(
+              sheets[i]!,
+              from(x),
+              from(y),
+              TILE,
+              TILE,
+              0,
+              (i * TILE) / 2,
+              TILE,
+              TILE / 2,
+            );
+            return;
+          }
           const at = (step: number) => (patch ? step * TILE - TILE / 2 : 0);
           if (patch) c.setTransform(0.8, 0, 0, 0.8, TILE * 0.1, TILE * 0.1);
           c.drawImage(
@@ -3639,23 +3668,56 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
 
   /** What a room's walls and floor are made of. */
   function finishes(room: RoomPlan): HTMLElement[] {
+    const floors = roomFloorChoices(gameRoomMaterials());
+    const walls = roomWallChoices(gameRoomMaterials());
+    const selectedFloor = floors.find(({ id }) => id === room.floor);
+    const choose = (kind: "floor" | "walls", value: string) => {
+      edit(inRoom((now) => ({ ...now, [kind]: value })));
+      drawPanel();
+      panel
+        .querySelector<HTMLElement>(
+          `[data-room-finish="${kind}"] [data-value="${CSS.escape(value)}"]`,
+        )
+        ?.focus({ preventScroll: true });
+    };
+    const wallSwatches = swatches(
+      walls.map((choice) => ({
+        value: choice.id,
+        name: choice.name,
+        ...(choice.kind === "game"
+          ? {
+              art: ownMaterialArt(choice.face),
+              pair: [ownMaterialArt(choice.ceiling), ownMaterialArt(choice.face)] as const,
+            }
+          : { art: wangArt(PACK_LPCT_WALLS.pack, "Walls", choice.material.wallsColor) }),
+      })),
+      room.walls,
+      (walls) => choose("walls", walls),
+    );
+    wallSwatches.dataset.roomFinish = "walls";
+    const floorSwatches = swatches(
+      floors.map((choice) => ({
+        value: choice.id,
+        name: roomFloorName(choice),
+        art: floorArt(choice),
+      })),
+      room.floor,
+      (floor) => choose("floor", floor),
+    );
+    floorSwatches.dataset.roomFinish = "floor";
     return [
-      h("p", { className: "ms-facts" }, "Walls"),
-      swatches(
-        ROOM_WALLS.map(({ id, displayName, wallsColor }) => ({
-          value: id,
-          name: displayName,
-          art: wangArt(PACK_LPCT_WALLS.pack, "Walls", wallsColor),
-        })),
-        room.walls,
-        (walls) => edit(inRoom((now) => ({ ...now, walls }))),
+      h(
+        "p",
+        { className: "ms-facts" },
+        `Walls: ${walls.find(({ id }) => id === room.walls)?.name ?? room.walls}`,
       ),
-      h("p", { className: "ms-facts" }, "Floor"),
-      swatches(
-        ROOM_FLOORS.map((name) => ({ value: name, name: plain(name), art: floorArt(name) })),
-        room.floor,
-        (next) => edit(inRoom((now) => ({ ...now, floor: next }))),
+      wallSwatches,
+      h(
+        "p",
+        { className: "ms-facts" },
+        `Floor: ${selectedFloor ? roomFloorName(selectedFloor) : room.floor}`,
       ),
+      floorSwatches,
     ];
   }
 
@@ -6610,11 +6672,7 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
 }
 
 /** A tile of a sheet, by its column and row. */
-interface SwatchArt {
-  sheet: string;
-  x: number;
-  y: number;
-}
+type SwatchArt = RoomMaterialSwatch;
 
 const GROUND_COLORS: Record<Ground, string> = {
   Grass: "#6f7a45",

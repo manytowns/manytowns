@@ -9,6 +9,11 @@ import { blankRoom } from "@manytowns/wa-maps/src/plan/edit-room.ts";
 import type { MapPlan } from "@manytowns/wa-maps/src/plan/map-plan.ts";
 import { deterministicUuid } from "@manytowns/wa-maps/src/wam.ts";
 import { blankArt } from "@manytowns/wa-maps/test/fixtures/blank-art.ts";
+import {
+  TEST_ROOM_FLOOR,
+  TEST_ROOM_PROPS,
+  TEST_ROOM_WALL,
+} from "@manytowns/wa-maps/test/fixtures/room-materials.ts";
 import { BOARDS } from "@manytowns/wa-maps/src/plan/compile-room.ts";
 import { buildMap, BuildMapError, type BuildMapJob } from "../src/map-builder/build-map.ts";
 import { buildMapInWorker } from "../src/map-builder/run-build.ts";
@@ -168,6 +173,35 @@ const wamOf = (path: string) => JSON.parse(uploads.at(-1)!.files.get(path)!.toSt
 // Every one of these compiles and draws a real map, and the first also starts a
 // thread that loads the compiler: over five seconds on GitHub's machines.
 describe("putting a map in map storage", { timeout: 30_000 }, () => {
+  it("carries configured room materials through the build worker", async () => {
+    const game = { ...GAME, props: TEST_ROOM_PROPS };
+    useGameRooms(game);
+    try {
+      const room = blankRoom({
+        key: "workroom",
+        name: "Workroom",
+        width: 12,
+        height: 12,
+        walls: TEST_ROOM_WALL,
+        floor: TEST_ROOM_FLOOR,
+        doorWidth: 2,
+      });
+      const built = await buildMapInWorker({
+        ...job,
+        game,
+        plan: { ...job.plan, rooms: [room] },
+      });
+      expect(built.rooms.some(({ name }) => name === "Workroom")).toBe(true);
+      const bytes = uploads[0]!.files.get("interiors/field/workroom.tmj")!;
+      const tmj = JSON.parse(bytes.toString("utf8"));
+      expect(tmj.tilesets.some(({ name }: { name: string }) => name === "props-town-room")).toBe(
+        true,
+      );
+    } finally {
+      useGameRooms(GAME);
+    }
+  });
+
   it("uploads the map to its own folder, on a thread of its own", async () => {
     const built = await buildMapInWorker(job);
     expect(built.rooms.map(({ path, name }) => [path, name])).toEqual([

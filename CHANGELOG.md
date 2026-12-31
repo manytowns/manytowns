@@ -2,6 +2,18 @@
 
 What changed for people who play or run a game, newest first.
 
+## [Unreleased] (follows 0.4.0)
+
+### Changed
+
+- **To update:** a game has to change nothing.
+
+### Added
+
+- The room builder can use a game's configured plain or joining floors and paired wall/ceiling sets.
+  Saved rooms keep stable finish IDs. If a pack is removed, the editor keeps the room's shape and
+  offers built-in finishes in its place.
+
 ## [0.4.0] - 2026-12-31
 
 ### Changed

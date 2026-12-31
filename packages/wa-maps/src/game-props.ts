@@ -18,6 +18,20 @@ import type { GamePieces } from "./game-pieces.ts";
 import type { TilesetPack, WangSetDef } from "./pack.ts";
 import { groupFault, type PropGroup } from "./prop-groups.ts";
 import { type Stretch, stretchFault } from "./stretch.ts";
+import { LPC_WALL_MATERIALS } from "./interiors/lpc-wall-materials.ts";
+import {
+  readRoomMaterialDefinitions,
+  ROOM_FLOORS,
+  type RoomFloorDefinition,
+  type RoomMaterialDefinitions,
+  type RoomWallDefinition,
+} from "./plan/room-materials.ts";
+
+export type {
+  RoomFloorDefinition,
+  RoomMaterialDefinitions,
+  RoomWallDefinition,
+} from "./plan/room-materials.ts";
 
 /** One prop on a sheet, in tiles of 32 pixels from the sheet's top left corner. */
 export interface GameProp extends PromotedPrefab {
@@ -148,6 +162,8 @@ export interface GameProps {
   sheets: readonly PropSheet[];
   /** Pictures of ground, for under the props. */
   grounds?: readonly GroundSheet[];
+  /** Which grounds are offered as room floors and paired wall/ceiling finishes. */
+  roomMaterials?: RoomMaterialDefinitions;
   /** Where the art comes from and who made it: one entry for each folder in its `assets`. */
   catalog: readonly PackCatalogEntry[];
   /** What some of them do. A game may also say it in GameRooms.pieces. */
@@ -185,6 +201,7 @@ let roofs: Readonly<Record<string, RoofPicture & { pack: string }>> = {};
 let labels: Readonly<Record<string, string>> = {};
 let groups: Readonly<Record<string, PropGroup>> = {};
 let groundShelves: Readonly<Record<string, string>> = {};
+let roomMaterials: RoomMaterialDefinitions = { floors: [], walls: [] };
 /** The records that hold a game's props beside others. */
 const joined: { own: ReadonlySet<string>; all: Record<string, Prefab> }[] = [];
 
@@ -234,6 +251,9 @@ export function finishedPacks(packs: readonly ProcessedPack[]): ProcessedPack[] 
 
 /** The game's pictures of ground, by name. The engine has none. */
 export const gameGrounds = (): typeof grounds => grounds;
+
+/** Only finishes explicitly included by the active game's configured art layers. */
+export const gameRoomMaterials = (): RoomMaterialDefinitions => roomMaterials;
 
 /** The sheet each ground that joins up is on. Its set there has the same name. */
 export const gameJoining = (): typeof joining => joining;
@@ -469,6 +489,7 @@ export function readyProps(next?: GameProps): {
   labels: Record<string, string>;
   groups: Record<string, PropGroup>;
   groundShelves: Record<string, string>;
+  roomMaterials: RoomMaterialDefinitions;
 } {
   const packs: ProcessedPack[] = [];
   const prefabs: Record<string, Prefab> = {};
@@ -480,6 +501,8 @@ export function readyProps(next?: GameProps): {
   const labels: Record<string, string> = {};
   const groups: Record<string, PropGroup> = {};
   const groundShelves: Record<string, string> = {};
+  const roomFloors: RoomFloorDefinition[] = [];
+  const roomWalls: RoomWallDefinition[] = [];
   const call = (name: string, { label }: { label?: string }) => {
     if (label) labels[name] = label;
   };
@@ -572,7 +595,55 @@ export function readyProps(next?: GameProps): {
       }
     }
   }
-  return { packs, prefabs, grounds, joining, walls, tops, roofs, labels, groups, groundShelves };
+  const builtinRoomIds = new Set([...ROOM_FLOORS, ...LPC_WALL_MATERIALS.map(({ id }) => id)]);
+  const newRoomFinish = onlyOnce("room finishes");
+  const wholeGround = (name: string): boolean =>
+    Object.hasOwn(joining, name) &&
+    joining[name]!.wangSets.some((set) => set.name === name && set.type === "mixed");
+  for (const layer of propLayers(next)) {
+    if (layer.roomMaterials === undefined) continue;
+    const definitions = readRoomMaterialDefinitions(layer.roomMaterials, gameFolder(layer.game));
+    for (const finish of [...definitions.floors, ...definitions.walls]) {
+      if (builtinRoomIds.has(finish.id)) {
+        throw new Error(`The engine already has a room finish called ${finish.id}.`);
+      }
+      newRoomFinish(finish.id, layer);
+    }
+    for (const floor of definitions.floors) {
+      if (!Object.hasOwn(grounds, floor.ground) && !wholeGround(floor.ground)) {
+        throw new Error(
+          `${floor.id}: the room floor needs a plain picture or whole-tile joining ground called ${floor.ground}.`,
+        );
+      }
+      roomFloors.push(Object.freeze(floor));
+    }
+    for (const wall of definitions.walls) {
+      for (const part of ["ceiling", "face"] as const) {
+        if (!wholeGround(wall[part])) {
+          throw new Error(
+            `${wall.id}: the room ${part} needs a whole-tile joining ground called ${wall[part]}.`,
+          );
+        }
+      }
+      roomWalls.push(Object.freeze(wall));
+    }
+  }
+  return {
+    packs,
+    prefabs,
+    grounds,
+    joining,
+    walls,
+    tops,
+    roofs,
+    labels,
+    groups,
+    groundShelves,
+    roomMaterials: Object.freeze({
+      floors: Object.freeze(roomFloors),
+      walls: Object.freeze(roomWalls),
+    }),
+  };
 }
 
 /** Puts a game's props in, instead of those of the game before. */
@@ -586,5 +657,17 @@ export function setGameProps(next?: GameProps): void {
     Object.assign(all, ready.prefabs);
   }
   current = next;
-  ({ packs, prefabs, grounds, joining, walls, tops, roofs, labels, groups, groundShelves } = ready);
+  ({
+    packs,
+    prefabs,
+    grounds,
+    joining,
+    walls,
+    tops,
+    roofs,
+    labels,
+    groups,
+    groundShelves,
+    roomMaterials,
+  } = ready);
 }

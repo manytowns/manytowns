@@ -383,6 +383,37 @@ credits page shows that. After any change, run `pnpm --filter @manytowns/wa-maps
 - In a plan, `pictures` lays one down: `{ "picture": "YARD", "x": 8, "y": 8, "w": 20, "h": 12 }`. It
   repeats until that is full. On the Maps page it is under Ground, Picture.
 
+### Room finishes
+
+To offer some of these materials in the room builder, add `roomMaterials` beside `sheets` in the same
+`grounds.json`. A floor names a plain picture or a joining ground. A wall finish pairs a ceiling with
+its wall face:
+
+```json
+{
+  "roomMaterials": {
+    "floors": [{ "id": "yard-tile", "name": "Tile", "ground": "YARD" }],
+    "walls": [
+      { "id": "panels", "name": "Panels", "ceiling": "CEILING_PANELS", "face": "WALL_PANELS" }
+    ]
+  }
+}
+```
+
+References must exist in the configured art layers. Joining floors and both wall parts need all 47
+whole-tile neighbor combinations; corner-only grounds cannot be used here. Plain floors repeat from
+one origin across the room. The wall's ceiling and face appear as one choice, with both in its swatch.
+Unlisted ground stays out of this picker. Built-in finishes remain available.
+
+Keep each choice's `id` stable: saved rooms use it for their main floor, painted floors and walls.
+Missing, duplicate or invalid references stop the catalog from loading. Save requests reject unknown
+choices. If a pack is later removed, the editor warns and uses built-in finishes while keeping the
+room's shape. These choices come from the configured game and host art; the world's exterior material
+switches do not govern interiors.
+
+Keep this block in the code that produces `grounds.json`, so generating the sheets again retains the
+choices. Preparation, configuring a game and putting a saved map in the game are separate steps.
+
 ## Your own sheets
 
 Most art is sold and shared as sheets: one picture with many things on it, or the tiles of a ground that joins up at its
