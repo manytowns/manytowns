@@ -36,7 +36,7 @@ describe("a setting's public organizer profile", () => {
 
   it("accepts only browser image addresses without credentials or executable schemes", () => {
     const profile = settingPageProfileFixture();
-    for (const src of [
+    for (const address of [
       "javascript:alert(1)",
       "data:image/svg+xml,test",
       "http://example.com/a.webp",
@@ -48,10 +48,12 @@ describe("a setting's public organizer profile", () => {
       "https://example.com/'onerror='bad",
       "https://example.com/a.webp\n",
     ]) {
-      expect(
-        readSettingPageProfile({ ...profile, hero: { ...profile.hero, src } }),
-        src,
-      ).toBeNull();
+      for (const field of ["src", "fullSrc"]) {
+        expect(
+          readSettingPageProfile({ ...profile, hero: { ...profile.hero, [field]: address } }),
+          `${field}: ${address}`,
+        ).toBeNull();
+      }
     }
     expect(
       readSettingPageProfile({
@@ -59,6 +61,25 @@ describe("a setting's public organizer profile", () => {
         hero: { ...profile.hero, src: "https://images.example.com/scene.webp?v=1&size=2" },
       })?.hero.src,
     ).toBe("https://images.example.com/scene.webp?v=1&size=2");
+  });
+
+  it("accepts a separate full image address without changing the inline image", () => {
+    const profile = settingPageProfileFixture();
+    profile.hero.fullSrc = "https://images.example.com/scene-full.webp?v=1&size=2";
+    profile.proof[1]!.image!.fullSrc = "/theme/chapter/review-full.webp";
+    const page = readSettingPageProfile(profile);
+    expect(page?.hero).toEqual(profile.hero);
+    expect(page?.proof[1]!.image).toEqual(profile.proof[1]!.image);
+    expect(page?.hero.src).toBe("https://play.example.com/theme/chapter/scene.webp");
+    for (const fullSrc of [null, false, "", `/${"a".repeat(1500)}`]) {
+      expect(
+        readSettingPageProfile({
+          ...profile,
+          proof: [profile.proof[0], { ...profile.proof[1], image: { ...profile.hero, fullSrc } }],
+        }),
+        String(fullSrc),
+      ).toBeNull();
+    }
   });
 
   it("rejects markup, controls, unbounded content and unsupported versions", () => {
@@ -73,6 +94,7 @@ describe("a setting's public organizer profile", () => {
       { facts: [] },
       { another: "unsupported" },
       { hero: { ...profile.hero, alt: "" } },
+      { hero: { ...profile.hero, download: true } },
     ]) {
       expect(readSettingPageProfile({ ...profile, ...change })).toBeNull();
     }

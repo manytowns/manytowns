@@ -10,7 +10,7 @@ These audience choices are design hypotheses, not conversion findings from inter
 
 An explicit organizer profile opens with the setting’s identity, intended audience, concrete offer and one
 actual product image. Its primary action opens an on-site inquiry form. An ordinary anchor leads to the
-mechanics and staff workflows, with a full-size link beside every image. The images keep their natural
+mechanics and staff workflows, with an image link beside every image. The images keep their natural
 proportions; captions should identify sample data and distinguish demonstrated behavior from live connections.
 
 A short sequence follows an event through play and staff work. Adoption facts explain what an organizer must
@@ -28,9 +28,13 @@ exemption or a confirmed booking. Do not invent pricing, support or managed host
 `listed_settings.page` holds a version-1 profile checked by `readSettingPageProfile`. The directory’s staff
 import it through the setting editor. Plain text, bounded arrays and explicit image addresses are allowed;
 HTML, CSS and arbitrary keys are not. Image dimensions can be supplied as a pair to reserve space while loading.
+An image’s `src` is its inline view. Supply an optional `fullSrc` for an uncropped screen or page capture;
+both clicking the image and its “Full image” link open that address. Without `fullSrc`, both links open `src`
+and say “View image”. Dimensions describe the inline view, which can remain a useful detail crop.
 
-The API never discovers or fetches a remote profile. Image addresses are HTTPS or local-root paths, with image
-origins added to that response’s content security policy. A game should serve content-versioned images from
+The API never discovers or fetches a remote profile. Both image addresses are HTTPS or local-root paths,
+without credentials or fragments. Only inline image origins are added to the response’s image content security
+policy; a full-view link is a navigation destination. A game should serve content-versioned images from
 a public asset path before staff enable the profile. A gated demo’s private file path is not a public proof URL.
 
 The profile is not part of the public `/settings.json` projection. Inquiry data and configuration are never
