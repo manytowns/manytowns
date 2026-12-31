@@ -136,6 +136,21 @@ account](a-game.md#without-an-account) are only counted all together.
 Two games can run on one server. In the second one's `.env`, choose ports nobody else has: `HTTP_PORT`, such
 as `127.0.0.1:8081`, and `PLATFORM_DB_PORT`, such as `5434`. A game on 0.1.1 or older can be the first one.
 
+## Mobile controls
+
+The interaction prompt sits at the bottom on a phone. A game can suggest a thumb button opposite the
+movement stick instead. To choose a default for this world, put one of these in `.env` and start again:
+
+```bash
+MOBILE_INTERACTION_LAYOUT=bottom
+# Or: MOBILE_INTERACTION_LAYOUT=thumb
+```
+
+Leave it empty or unset to follow the game's choice. Without either, the bottom prompt is used.
+Players can override the default in Settings, or choose to follow it again. Their choice is kept in
+their browser for this world. The order is player choice, world default, game default, then the
+engine's bottom prompt. Computers keep their usual keyboard controls.
+
 ## Voice
 
 People near each other can talk, and see each other's camera. Without anything set up, their browsers call each
@@ -214,8 +229,9 @@ The directory is the list kept by a world without a setting. Its staff add and r
 everybody can read them at `/settings` on its `play.` address. Each one is shown with the sign-in picture and logo of its
 own home, fetched from there, so a setting that changes its look changes it here too. Staff can give it a picture
 and lettering here instead, say what it is, link to a website about it, and add a notice in
-small print. Its card can also have a picture for
-phones, a panel, a font and colors of its own. A font needs its license beside it, which the page links to.
+small print, of which the lines after the first open with "Full credits". Its card can also have a picture for
+phones, a panel, a font and colors of its own. A second, see-through picture can lie in front of each picture, in the same
+shape. The two stay separate files, for art whose licenses don't allow putting it in one picture. A font needs its license beside it, which the page links to.
 
 A setting that nobody can visit yet needs no address. The page then says "Coming soon" and has no links for it, and
 worlds don't find it in the directory. Until "Show it to everybody" is ticked, only staff see it.

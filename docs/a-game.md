@@ -452,6 +452,19 @@ room nobody has been in is left alone. If this fails, the change still shows wit
 
 ### What Space does
 
+On phones, the interaction prompt sits at the bottom of the screen, clear of the movement stick. A
+game can suggest the other layout, a thumb button opposite the stick, in what `open` returns:
+
+```ts
+ui: { interactionPrompt: { touchLayout: "thumb" } },
+```
+
+The choices are `"bottom"` and `"thumb"`. Leave it out for the bottom prompt. Whoever runs a world can
+override this with `MOBILE_INTERACTION_LAYOUT` ([running.md](running.md#mobile-controls)). Players can
+choose either in Settings, or follow the world default. Their choice is kept in that browser for that
+world, also when they leave a room or come back later. These choices affect touch controls; the
+keyboard and Space keep working as before.
+
 Several things can be in reach at once. One button shows, and Space does what it says: the nearest of them, or
 the newest where a script doesn't say where it is. A page or script that offers something with
 `WA.ui.displayActionMessage` can say, beside `message` and `callback`:
@@ -460,6 +473,8 @@ the newest where a script doesn't say where it is. A page or script that offers 
 - `turn`: `"first"` for what can't wait, `"last"` for what only shows when nothing else does, and `"everywhere"`
   for what can be done all over a room. Without one it is `"usual"`.
 - `isNote: true`: it only tells something. It shows as text, not as a button.
+- `label`: short words for the thumb button, such as `"Open door"`. Its full `message` stays beside it.
+  Without a label, the thumb button says "Interact".
 
 None is needed. Without them the newest shows, as before.
 
@@ -622,15 +637,16 @@ Two things help a game that ran on an engine of its own before.
 
 The names the engine keeps in browsers:
 
-| Name                                                                                     | What it is                               |
-| ---------------------------------------------------------------------------------------- | ---------------------------------------- |
-| `manytowns-blocked` `mt_rp_blocked`                                                      | People who can't be heard, and in chat   |
-| `manytownsMicrophone` `manytownsCamera` `manytownsSpeaker`                               | Which ones to use                        |
-| `manytownsWorldSounds` `manytownsRadio` `manytownsWeather`                               | What they turned off                     |
-| `manytowns-mine:`                                                                        | What scripts in a room remember          |
-| `mt_ooc_read` `mt_announcement_seen` `mt_inbox_told` `manytowns.rp.news.lastSeenVersion` | What they have read                      |
-| `mt.travel.recents.v1`                                                                   | Where they went last                     |
-| `manytowns-letter` `manytowns-easy-reading`                                              | A letter not sent yet, and plain writing |
+| Name                                                                                     | What it is                                 |
+| ---------------------------------------------------------------------------------------- | ------------------------------------------ |
+| `manytowns-blocked` `mt_rp_blocked`                                                      | People who can't be heard, and in chat     |
+| `manytownsMicrophone` `manytownsCamera` `manytownsSpeaker`                               | Which ones to use                          |
+| `manytownsWorldSounds` `manytownsRadio` `manytownsWeather`                               | What they turned off                       |
+| `manytownsInteractionLayout`                                                             | Their choice of touch interaction controls |
+| `manytowns-mine:`                                                                        | What scripts in a room remember            |
+| `mt_ooc_read` `mt_announcement_seen` `mt_inbox_told` `manytowns.rp.news.lastSeenVersion` | What they have read                        |
+| `mt.travel.recents.v1`                                                                   | Where they went last                       |
+| `manytowns-letter` `manytowns-easy-reading`                                              | A letter not sent yet, and plain writing   |
 
 ## The towns
 

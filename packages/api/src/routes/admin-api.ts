@@ -8,6 +8,7 @@ import {
 import { loadAvatarRegistryRecords } from "../asset-registry/repository.ts";
 import type { ApiConfig } from "../config.ts";
 import type { GameParts } from "../game/game.ts";
+import { resolveInteractionPromptLayout } from "../interaction-prompt.ts";
 import type { Entry } from "../game/rooms.ts";
 import { copyFor, readCopy, sharedRoom } from "../visitors/copies.ts";
 import type { Visitors } from "../visitors/visitors.ts";
@@ -87,9 +88,11 @@ export function registerAdminApiRoutes(
     | "doorWork"
     | "contests"
     | "startHour"
+    | "ui"
   > = {},
   visitors?: Visitors,
 ) {
+  const interactionPromptLayout = resolveInteractionPromptLayout(config, game);
   const mapOf = game.rooms?.mapOf ?? ((roomPath: string) => roomPath);
   const doorService = createDoorService(db, game);
   const crossing = createCrossing(db, config, game);
@@ -412,6 +415,7 @@ export function registerAdminApiRoutes(
         world: "manytowns",
         canEdit: localRoom.kind === "local" && canEditCurrentRoom,
         startHour: game.startHour,
+        interactionPromptLayout,
       };
     });
 

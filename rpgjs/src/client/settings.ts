@@ -1,4 +1,10 @@
 import { deviceLists } from "./devices";
+import {
+  interactionPreference,
+  onInteractionLayoutChange,
+  setInteractionPreference,
+  worldInteractionLayout,
+} from "./interaction";
 import { readSoundLevel } from "./sound-level";
 
 const saved = (key: string): string | null => {
@@ -73,6 +79,14 @@ export function settingsScreen(
     box.checked = setting.get();
     box.onchange = () => setting.set(box.checked);
   }
+  const interaction = $<HTMLSelectElement>("interaction-layout");
+  const showInteraction = () => {
+    interaction.value = interactionPreference();
+    interaction.options[0]!.textContent = `World default: ${worldInteractionLayout() === "thumb" ? "Thumb" : "Bottom"}`;
+  };
+  interaction.onchange = () => setInteractionPreference(interaction.value);
+  onInteractionLayoutChange(showInteraction);
+  showInteraction();
   for (const [id, setting] of [
     ["music-volume", musicVolume],
     ["ambience-volume", ambienceVolume],

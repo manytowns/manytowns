@@ -65,7 +65,7 @@ const SETTINGS_STYLE = `<style>
   .settings .setting{margin:0}
   .setting{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:space-between;gap:1.5rem;min-height:18rem;padding:1.5rem;
     box-sizing:border-box;overflow:hidden;border-radius:8px;image-rendering:pixelated;
-    background:linear-gradient(90deg,var(--dark) 8%,transparent 50%),var(--scene) center/cover var(--dark)}
+    background:linear-gradient(90deg,var(--dark) 8%,transparent 50%),var(--front,none) center/cover,var(--scene) center/cover var(--dark)}
   .setting.plain{background:linear-gradient(90deg,var(--dark),var(--do-panel-2))}
   .setting h3{margin:0;flex:0 1 352px;min-width:0}
   .setting h3.words{flex:1 1 0;font:400 clamp(2rem,7cqw,3.4rem)/1 var(--font-display);color:var(--do-amber)}
@@ -84,11 +84,18 @@ const SETTINGS_STYLE = `<style>
   .sign.posts::before{content:"";position:absolute;z-index:-1;inset:-.75rem 2.5rem -4rem;
     background:var(--post) left/16px auto repeat-y,var(--post) right/16px auto repeat-y}
   .settings .notice{margin:.6rem 0 0;font-size:.85rem;color:var(--do-dim)}
+  .settings .notice p{margin:0;overflow-wrap:anywhere}
+  .settings .notice summary{width:fit-content;padding:.35rem 0;color:var(--do-ink);text-decoration:underline;cursor:pointer}
+  .settings .notice p+p{margin-top:.5rem}
   .fonts{margin-top:1.5rem;font-size:.85rem;color:var(--do-dim)}
+  /* The panel covers the middle here, so the picture moves over: its middle shows beside the panel. */
+  @container setting (min-width:640px) and (max-width:899px){
+    .setting:not(.plain){background-position:0 0,63% 50%,63% 50%}
+  }
   @container setting (max-width:639px){
     .setting{flex-direction:column;gap:0;min-height:0;padding:1rem 1rem 2.5rem;
       background:linear-gradient(180deg,var(--dark),transparent 9rem),linear-gradient(180deg,transparent 60cqw,var(--dark) 93cqw),
-        var(--phone,var(--scene)) top/auto 93.4cqw no-repeat var(--dark)}
+        var(--phone-front,none) top/auto 93.4cqw no-repeat,var(--phone,var(--scene)) top/auto 93.4cqw no-repeat var(--dark)}
     .setting.plain{padding-bottom:1rem}
     .setting h3{flex:none;width:220px;min-height:calc(65cqw - 1rem)}
     .setting h3 img{max-height:6.5rem;object-position:center}
@@ -109,7 +116,13 @@ const settingCard = (setting: Setting): string => {
   const scene = own("banner") ?? (itsHome && `${itsHome}/theme/sign-in.webp`);
   const logo = own("logo") ?? (itsHome && `${itsHome}/theme/logo.webp`);
   const panel = own("panel");
-  const pictures = { scene, phone: own("phone"), panel, post: own("post") };
+  const phone = own("phone");
+  const front = own("banner") && own("front");
+  const pictures = {
+    ...{ scene, front, phone, panel, post: own("post") },
+    // Without a picture for phones they see the wide one, and then what belongs in front of that.
+    "phone-front": phone ? own("phone-front") : front,
+  };
   const style = [
     `--dark:${look.dark ?? "var(--do-black)"}`,
     `--ink:${look.ink ?? "var(--do-ink)"}`,
@@ -138,7 +151,17 @@ const settingCard = (setting: Setting): string => {
       }</div>`;
   return `<li><section id="setting-${esc(setting.setting)}" class="setting${scene ? "" : " plain"}" style="${style}">
     ${logo ? `<h3><img src="${esc(logo)}" alt="${esc(name)}" width="352"></h3>` : `<h3 class="words">${esc(name)}</h3>`}
-    ${sign}</section>${settingNotice(notice)}</li>`;
+    ${sign}</section>${notice ? smallPrint(notice, name) : ""}</li>`;
+};
+
+/** The first line, with the rest folded under it: some art has many makers, and all have to be named. */
+const smallPrint = (notice: string, name: string): string => {
+  const [first = "", ...rest] = notice.split("\n").map((line) => `<p>${withLinks(line)}</p>`);
+  return `<div class="notice">${first}${
+    rest.length
+      ? `<details><summary aria-label="Full credits of ${esc(name)}">Full credits</summary>${rest.join("")}</details>`
+      : ""
+  }</div>`;
 };
 
 /** A setting's makers' notice belongs wherever the setting is shown. */

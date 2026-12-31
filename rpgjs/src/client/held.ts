@@ -27,7 +27,9 @@ export function heldHere(world: {
       const now = world.feet();
       if (!now || Math.hypot(now.x - at.x, now.y - at.y) > THERE_PX) world.put(at);
       const words = `${says} Press SPACE or touch here to break free`.trim();
-      world.screen.offer(KEY, words, () => world.send("break free"), "first");
+      world.screen.offer(KEY, words, () => world.send("break free"), "first", {
+        label: "Break free",
+      });
     },
     /** Nobody is held any more once they are out of the room. */
     leave,

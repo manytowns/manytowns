@@ -3,6 +3,8 @@
   color-scheme: dark;
   font: 16px/1.4 var(--font-body);
   color: var(--ink);
+  --interaction-lift: 0px;
+  --interaction-shift: 0px;
 }
 * {
   box-sizing: border-box;
@@ -463,8 +465,8 @@ button:active:not(:disabled) {
   text-align: left;
 }
 /* Everything waits behind the Guide's page, on a phone. */
-.covered > :is(#bar, #menu, #prompt, #lantern, #emotes),
-.covered :is(#lead, #news),
+.covered > :is(#bar, #menu, #interactions, #lantern, #emotes),
+.covered :is(#lead, #news, #prompt-note),
 .covered .corner:not(.covers) {
   visibility: hidden;
 }
@@ -472,7 +474,8 @@ button:active:not(:disabled) {
   pointer-events: none;
 }
 /* Somebody furnishes a home, on a small screen. */
-.furnishing > :is(#prompt, #lantern),
+.furnishing > :is(#interactions, #lantern),
+.furnishing #prompt-note,
 .furnishing #plaques,
 .corner.aside {
   visibility: hidden;
@@ -701,22 +704,93 @@ button:active:not(:disabled) {
   border-color: var(--accent);
   overflow-wrap: anywhere;
 }
-#prompt {
+#interaction-safe-area {
+  position: absolute;
+  visibility: hidden;
+  pointer-events: none;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom)
+    env(safe-area-inset-left);
+}
+#interactions {
   position: absolute;
   bottom: 24px;
   left: 50%;
   translate: -50% 0;
+  width: max-content;
   max-width: calc(100% - 32px);
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  pointer-events: none;
+}
+#interactions > * {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  pointer-events: auto;
+}
+#prompt {
   padding: 10px 16px;
   border-color: var(--accent);
+  touch-action: manipulation;
 }
-/* It only tells them something. */
-#prompt.note {
-  border-color: var(--edge);
-  cursor: default;
+#prompt-note,
+#prompt-detail {
+  padding: 8px 12px;
+  border: 1px solid var(--edge);
+  border-radius: var(--radius);
+  background: var(--panel);
+  text-align: center;
 }
-#prompt.note:active {
-  transform: none;
+#prompt-note {
+  max-width: min(560px, 100%);
+  max-height: min(120px, 20dvh);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+/* The canvas stick moves above this row. Pages move around the controls, not the action. */
+.touch-controls #interactions {
+  z-index: 60000;
+  bottom: calc(12px + env(safe-area-inset-bottom));
+  left: calc(12px + env(safe-area-inset-left));
+  right: calc(12px + env(safe-area-inset-right));
+  translate: none;
+  width: auto;
+  max-width: none;
+  max-height: 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.touch-controls #interactions > * {
+  min-height: 0;
+  flex-shrink: 1;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.touch-controls #prompt {
+  min-height: 44px;
+  max-width: min(640px, 100%);
+}
+.touch-controls.interaction-beside #interactions {
+  right: calc(200px + env(safe-area-inset-right));
+}
+.touch-controls #interactions[data-layout="thumb"] {
+  bottom: calc(70px + env(safe-area-inset-bottom));
+  left: calc(16px + env(safe-area-inset-left));
+  right: auto;
+  width: min(168px, calc(50% - 48px));
+  max-height: calc(100% - 150px - env(safe-area-inset-bottom) - env(safe-area-inset-top));
+  align-items: stretch;
+}
+.touch-controls #interactions[data-layout="thumb"] #prompt {
+  min-height: 64px;
+  flex-shrink: 0;
+}
+.touch-controls #prompt-detail {
+  max-height: min(160px, 25dvh);
+}
+.touch-controls .corner iframe {
+  transform: translate(var(--interaction-shift), calc(-1 * var(--interaction-lift)));
 }
 /* Over everything else on the map: nothing but the spot is asked for now. */
 #placing {
@@ -837,8 +911,8 @@ button:active:not(:disabled) {
   min-height: 0;
 }
 @media (max-width: 800px) {
-  /* Clear of the stick, the corner pages and the page about a lock, which is right under it. */
-  #prompt {
+  /* A narrow desktop keeps its existing placement. Touch controls have their own layout. */
+  #stage:not(.touch-controls) #interactions {
     bottom: 276px;
     width: max-content;
   }
@@ -972,7 +1046,7 @@ button:active:not(:disabled) {
 }
 /* A phone on its side has room between them instead. */
 @media (max-height: 500px) {
-  #prompt {
+  #stage:not(.touch-controls) #interactions {
     bottom: 24px;
     width: max-content;
     max-width: 50%;
@@ -1084,6 +1158,20 @@ iframe.unreached {
   width: 22px;
   height: 22px;
   accent-color: var(--accent);
+}
+#settings .setting-choice {
+  display: grid;
+  gap: 4px;
+}
+#settings #interaction-layout {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px;
+  border: 1px solid var(--edge);
+  border-radius: var(--radius);
+  background: var(--panel);
+  color: inherit;
+  font: inherit;
 }
 #settings .sound-level {
   display: grid;
