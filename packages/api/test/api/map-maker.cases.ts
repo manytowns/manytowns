@@ -2,6 +2,8 @@
 import { randomUUID } from "node:crypto";
 import { eq, schema, type Db } from "@manytowns/db";
 import type { MapPlan } from "@manytowns/wa-maps/src/plan/map-plan.ts";
+import { blankPlan } from "@manytowns/wa-maps/src/plan/edit.ts";
+import { blankRoom } from "@manytowns/wa-maps/src/plan/edit-room.ts";
 import Fastify, { type FastifyInstance } from "fastify";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { loadWorldPropManifest } from "../../src/asset-registry/prop-manifest.ts";
@@ -26,7 +28,12 @@ export function registerMapMakerCases() {
       manifest,
       new URL("prop-presentation-taxonomy.json", made),
     );
-    const maps = mapAnswers(undefined, { town: builtMapPath(STARTER_TOWN_SLUG) });
+    const maps = {
+      ...mapAnswers(undefined, { town: builtMapPath(STARTER_TOWN_SLUG) }),
+      offered: [
+        { slug: "mill", label: "Open the mill as a map", plan: () => blankPlan("Mill", 30, 20) },
+      ],
+    };
     const stored = new Map<string, StoredMapPlan>();
     let site: FastifyInstance;
     let choicesIn: Db;
@@ -115,7 +122,13 @@ export function registerMapMakerCases() {
       const { at } = await start({ name: "Pier", base: "street" });
       const pier = await open(at);
       expect(pier.firstSteps).toBeTruthy();
-      const way = pier.fromTown as { leads: boolean; start: string; leadTo: string };
+      const way = pier.fromMaps!.find(
+        (source) => "start" in source && source.start === STARTER_TOWN_SLUG,
+      ) as {
+        leads: boolean;
+        start: string;
+        leadTo: string;
+      };
       expect(way).toMatchObject({ leads: false, leadTo: pier.id });
 
       // The town was never opened here, so it's opened with the way that is wanted.
@@ -123,14 +136,69 @@ export function registerMapMakerCases() {
       const opened = await open(town.at);
       expect(opened.leadTo).toEqual({ name: "Pier", url: expect.stringContaining("pier") });
       expect(opened.firstSteps).toBeUndefined();
-      expect(opened.fromTown).toBeUndefined();
-      expect((await open(at)).fromTown).toMatchObject({ leads: false, open: expect.any(String) });
+      expect(opened.fromMaps).toContainEqual({
+        name: "Pier",
+        leads: true,
+        open: `/manager/maps/${pier.id}?leadTo=${opened.id}`,
+      });
+      const wayFromTown = (page: MapPageConfig) =>
+        page.fromMaps!.find((source) => "open" in source && source.open.includes(opened.id));
+      expect(wayFromTown(await open(at))).toMatchObject({ leads: false, open: expect.any(String) });
 
       const row = [...stored.values()].find(({ slug }) => builtMapPath(slug) === maps.town)!;
       const exit = { url: opened.leadTo!.url };
       const area = { name: "way-out", x: 3, y: 3, w: 1, h: 1, exit };
       Object.assign(row.plan, { areas: [...row.plan.areas, area] });
-      expect((await open(at)).fromTown).toMatchObject({ leads: true });
+      expect(wayFromTown(await open(at))).toMatchObject({ leads: true });
+    });
+
+    it("draws a way from any other map and recognizes ways outdoors or inside rooms", async () => {
+      const destination = await open((await start({ name: "Garden", base: "street" })).at);
+      const source = await open((await start({ name: "Market", base: "street" })).at);
+      const page = await open(`/maps/${destination.id}`);
+      const way = page.fromMaps!.find((other) => other.name === "Market")!;
+      expect(way).toEqual({
+        name: "Market",
+        leads: false,
+        open: `/manager/maps/${source.id}?leadTo=${destination.id}`,
+      });
+      expect(page.fromMaps!.some((other) => other.name === "Garden")).toBe(false);
+      if (!("open" in way)) throw new Error("Expected a saved source map");
+      const opened = await open(way.open.replace("/manager", ""));
+      expect(opened.leadTo).toEqual({ name: "Garden", url: expect.stringContaining("garden") });
+      const row = stored.get(source.id)!;
+      const area = { name: "way-out", x: 3, y: 3, w: 1, h: 1, exit: { url: opened.leadTo!.url } };
+      const fromMarket = async () =>
+        (await open(`/maps/${destination.id}`)).fromMaps!.find((other) => other.name === "Market");
+      row.plan = { ...row.plan, areas: [...row.plan.areas, area] };
+      expect(await fromMarket()).toMatchObject({ leads: true });
+      const room = blankRoom({
+        key: "store",
+        name: "Store",
+        width: 12,
+        height: 10,
+        walls: "wall.lpc.cabin",
+        floor: "Boards",
+        doorWidth: 2,
+      });
+      row.plan = { ...row.plan, areas: [], rooms: [{ ...room, areas: [area] }] };
+      expect(await fromMarket()).toMatchObject({ leads: true });
+      row.plan = { ...row.plan, rooms: [{ ...room, areas: [] }] };
+      expect(await fromMarket()).toMatchObject({ leads: false });
+    });
+
+    it("offers an unopened game map once, then offers its saved copy", async () => {
+      const target = await open((await start({ name: "Orchard", base: "street" })).at);
+      const way = target.fromMaps!.find((source) => source.name === "Mill")!;
+      expect(way).toEqual({ name: "Mill", leads: false, start: "mill", leadTo: target.id });
+      if (!("start" in way)) throw new Error("Expected an unopened source map");
+      const source = await open((await start({ start: way.start, leadTo: way.leadTo })).at);
+      expect(source.leadTo).toEqual({ name: "Orchard", url: expect.stringContaining("orchard") });
+      const after = await open(`/maps/${target.id}`);
+      expect(after.fromMaps!.filter((other) => other.name === "Mill")).toEqual([
+        { name: "Mill", leads: false, open: `/manager/maps/${source.id}?leadTo=${target.id}` },
+      ]);
+      expect(source.fromMaps!.some((other) => other.name === "Mill")).toBe(false);
     });
 
     it("keeps a building for every map until somebody takes it away", async () => {
