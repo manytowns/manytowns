@@ -1,5 +1,5 @@
 {
-  "version": 3,
+  "version": 4,
   "duration": 13.0,
   "sampleRate": 48000,
   "clips": [
@@ -17,7 +17,7 @@
     },
     {
       "id": "volunteer-right",
-      "file": "volunteer-right-v1.mp3"
+      "file": "volunteer-right-v2.mp3"
     }
   ],
   "lines": [
@@ -73,13 +73,13 @@
     {
       "speaker": "volunteer-right",
       "who": "Right volunteer",
-      "start": 10.55,
-      "end": 12.43,
+      "start": 10.3,
+      "end": 12.95,
       "text": "I'll bring my tools."
     }
   ],
   "edits": {
-    "summary": "Tightened the quiet spans between need, are and a in the original hall voice. Added a separately generated volunteer reply after the invitation to help; existing dialogue words and voices are unchanged.",
+    "summary": "Tightened the quiet spans between need, are and a in the original hall voice. The volunteer reply uses a new female performance directed for easy conversational delivery; the other dialogue words and voices are unchanged.",
     "originalLoopDuration": 18.4,
     "sourceTurns": [
       {
@@ -127,8 +127,8 @@
       },
       {
         "speaker": "volunteer-right",
-        "at": 10.55,
-        "parts": [[0, 1.88]]
+        "at": 10.3,
+        "parts": [[0, 2.65]]
       }
     ],
     "reviewedInternalCuts": [
@@ -165,6 +165,18 @@
       "license": "CC0-1.0",
       "rights": "Dedicated to CC0 as far as rights in this original generated recording are held.",
       "changes": "First short reading trimmed with its breath and tail, faded at the edges and levelled to -6 dBFS peak before the loop export."
+    },
+    {
+      "speaker": "volunteer-right",
+      "file": "volunteer-right-v2-source.mp3",
+      "source": "Original speech generated for Manytowns with OpenAI Sound",
+      "script": "I'll bring my tools.",
+      "sourceRange": [0.25, 2.9],
+      "replaces": "volunteer-right.mp3",
+      "direction": "A relaxed, friendly female reply with connected conversational phrasing.",
+      "license": "CC0-1.0",
+      "rights": "Dedicated to CC0 as far as rights in this original generated recording are held.",
+      "changes": "First complete reading trimmed with its breath and tail, faded for five milliseconds at the quiet edges and levelled to -6 dBFS peak. No pitch or speed processing."
     }
   ]
 }

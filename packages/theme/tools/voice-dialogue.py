@@ -3,10 +3,11 @@
 
     python3 packages/theme/tools/voice-dialogue.py
     python3 packages/theme/tools/voice-dialogue.py --source-dir /path/to/original-wavs
+    python3 packages/theme/tools/voice-dialogue.py --speaker volunteer-right
 
 Needs FFmpeg. The bundled original MP3s are the fallback sources. Original final
 WAVs named hall-final.wav, reader-final.wav and friend-final.wav avoid another
-lossy decode when available. The new volunteer-right.mp3 is a trimmed, levelled
+lossy decode when available. volunteer-right-v2-source.mp3 is a trimmed, levelled
 copy of an original Sound recording. Only quiet spans in the existing lines are removed.
 """
 from __future__ import annotations
@@ -45,8 +46,8 @@ TURNS = [
     {"speaker": "friend", "who": "Friend", "at": 8.54,
      "parts": [[13.30, 15.84]],
      "text": "Then somebody has been back since we left."},
-    {"speaker": "volunteer-right", "who": "Right volunteer", "at": 10.55,
-     "parts": [[0, 1.88]], "text": "I'll bring my tools."},
+    {"speaker": "volunteer-right", "who": "Right volunteer", "at": 10.30,
+     "parts": [[0, 2.65]], "text": "I'll bring my tools."},
 ]
 
 
@@ -74,17 +75,20 @@ def extract(samples: array, start: float, end: float) -> array:
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--source-dir", type=Path, default=OUT)
 parser.add_argument("--wav-dir", type=Path, help="Keep edited WAVs for local review")
+parser.add_argument("--speaker", action="append", choices=["hall", "reader", "friend", "volunteer-right"],
+                    help="Export only this speaker; repeat to choose several. Timing metadata is always updated.")
 args = parser.parse_args()
 OUT.mkdir(parents=True, exist_ok=True)
 if args.wav_dir:
     args.wav_dir.mkdir(parents=True, exist_ok=True)
 
 with tempfile.TemporaryDirectory(prefix="voice-dialogue-") as temporary:
-    for speaker in ["hall", "reader", "friend", "volunteer-right"]:
-        candidates = [args.source_dir / f"{speaker}-final.wav",
-                      args.source_dir / f"{speaker}.wav",
-                      args.source_dir / f"{speaker}.mp3",
-                      OUT / f"{speaker}.mp3"]
+    for speaker in args.speaker or ["hall", "reader", "friend", "volunteer-right"]:
+        stem = "volunteer-right-v2-source" if speaker == "volunteer-right" else speaker
+        candidates = [args.source_dir / f"{stem}-final.wav",
+                      args.source_dir / f"{stem}.wav",
+                      args.source_dir / f"{stem}.mp3",
+                      OUT / f"{stem}.mp3"]
         source = next((path for path in candidates if path.is_file()), None)
         if source is None:
             raise FileNotFoundError(f"No original recording for {speaker} in {args.source_dir}")
@@ -98,7 +102,7 @@ with tempfile.TemporaryDirectory(prefix="voice-dialogue-") as temporary:
             if offset + len(phrase) > len(output):
                 raise ValueError("A turn extends beyond the shared loop")
             output[offset:offset + len(phrase)] = phrase
-        wav = (args.wav_dir or Path(temporary)) / f"{speaker}-{'v1' if speaker == 'volunteer-right' else 'v3'}.wav"
+        wav = (args.wav_dir or Path(temporary)) / f"{speaker}-{'v2' if speaker == 'volunteer-right' else 'v3'}.wav"
         with wave.open(str(wav), "wb") as stream:
             stream.setnchannels(1)
             stream.setsampwidth(2)
@@ -106,19 +110,19 @@ with tempfile.TemporaryDirectory(prefix="voice-dialogue-") as temporary:
             stream.writeframes(output.tobytes())
         subprocess.run([
             "ffmpeg", "-v", "error", "-y", "-i", str(wav), "-codec:a", "libmp3lame",
-            "-q:a", "2", "-map_metadata", "-1", str(OUT / f"{speaker}-{'v1' if speaker == 'volunteer-right' else 'v3'}.mp3"),
+            "-q:a", "2", "-map_metadata", "-1", str(OUT / f"{speaker}-{'v2' if speaker == 'volunteer-right' else 'v3'}.mp3"),
         ], check=True)
 
 metadata = {
-    "version": 3,
+    "version": 4,
     "duration": DURATION,
     "sampleRate": RATE,
-    "clips": [{"id": name, "file": f"{name}-{'v1' if name == 'volunteer-right' else 'v3'}.mp3"} for name in ["hall", "reader", "friend", "volunteer-right"]],
+    "clips": [{"id": name, "file": f"{name}-{'v2' if name == 'volunteer-right' else 'v3'}.mp3"} for name in ["hall", "reader", "friend", "volunteer-right"]],
     "lines": [{"speaker": turn["speaker"], "who": turn["who"], "start": turn["at"],
                "end": round(turn["at"] + sum(end - start for start, end in turn["parts"]), 2),
                "text": turn["text"]} for turn in TURNS],
     "edits": {
-        "summary": "Tightened the quiet spans between need, are and a in the original hall voice. Added a separately generated volunteer reply after the invitation to help; existing dialogue words and voices are unchanged.",
+        "summary": "Tightened the quiet spans between need, are and a in the original hall voice. The volunteer reply uses a new female performance directed for easy conversational delivery; the other dialogue words and voices are unchanged.",
         "originalLoopDuration": 18.4,
         "sourceTurns": [{"speaker": turn["speaker"], "at": turn["at"], "parts": turn["parts"]} for turn in TURNS],
         "reviewedInternalCuts": [
@@ -136,9 +140,18 @@ metadata = {
         "license": "CC0-1.0",
         "rights": "Dedicated to CC0 as far as rights in this original generated recording are held.",
         "changes": "First short reading trimmed with its breath and tail, faded at the edges and levelled to -6 dBFS peak before the loop export.",
+    }, {
+        "speaker": "volunteer-right", "file": "volunteer-right-v2-source.mp3",
+        "source": "Original speech generated for Manytowns with OpenAI Sound",
+        "script": "I'll bring my tools.", "sourceRange": [0.25, 2.90],
+        "replaces": "volunteer-right.mp3",
+        "direction": "A relaxed, friendly female reply with connected conversational phrasing.",
+        "license": "CC0-1.0",
+        "rights": "Dedicated to CC0 as far as rights in this original generated recording are held.",
+        "changes": "First complete reading trimmed with its breath and tail, faded for five milliseconds at the quiet edges and levelled to -6 dBFS peak. No pitch or speed processing.",
     }],
 }
 (OUT / "speech-timing.json").write_text(json.dumps(metadata, indent=2) + "\n")
 subprocess.run([str(ROOT / "node_modules/.bin/prettier"), "--write",
                 str(OUT / "speech-timing.json")], check=True)
-print(f"Exported four {DURATION:.1f}-second voice clips and matching caption timings.")
+print(f"Exported selected {DURATION:.1f}-second voice clips and matching caption timings.")

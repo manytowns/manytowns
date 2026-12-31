@@ -140,6 +140,9 @@ The `-v3.mp3` versions further tighten the timber sentence and retime the same o
 `volunteer-right.mp3` and its looped `volunteer-right-v1.mp3` add an original reply generated with OpenAI Sound and are dedicated to CC0
 as far as rights in this generated recording are held. Its script and timing are retained in the same
 metadata.
+The replacement `volunteer-right-v2-source.mp3` and looped `volunteer-right-v2.mp3` use a new
+female performance generated with OpenAI Sound, under the same CC0 dedication as far as rights are
+held. It was trimmed, faded and levelled, with no pitch or speed processing.
 
 The demo's `door-open.mp3` and `door-close.mp3` copy the engine's `wood-open.mp3` and
 `wood-shut.mp3`: skyumori's [wooden door](https://freesound.org/s/104533/) and wjtaylor's
