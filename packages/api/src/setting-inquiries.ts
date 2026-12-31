@@ -1,5 +1,5 @@
 import { createHmac, randomUUID, timingSafeEqual } from "node:crypto";
-import { desc, eq, schema, type Db } from "@manytowns/db";
+import { desc, eq, schema, sql, type Db } from "@manytowns/db";
 
 export type SettingInquiryPurpose = "walkthrough" | "pilot" | "network";
 export type SettingInquiryStatus = "new" | "in-progress" | "closed";
@@ -28,7 +28,17 @@ export function createSettingInquiryService(db: Db): SettingInquiryService {
     async receive(input) {
       // The signed form's random id is the primary key. A browser retry, even on
       // another replica, cannot create a second request or disclose the first.
-      await db.insert(table).values(input).onConflictDoNothing({ target: table.id });
+      // A schema-wide Drizzle insert also names DEFAULT-valued status/timestamp
+      // columns. The runtime may insert only the submitted answers, so name
+      // those columns explicitly and let the database supply its own defaults.
+      await db.execute(sql`
+        INSERT INTO ${table}
+          ("id", "setting", "setting_name", "purpose", "group_name", "role", "reply_email", "message")
+        VALUES
+          (${input.id}, ${input.setting}, ${input.settingName}, ${input.purpose},
+           ${input.groupName}, ${input.role}, ${input.replyEmail}, ${input.message})
+        ON CONFLICT ("id") DO NOTHING
+      `);
     },
     async list(status) {
       return db

@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import Fastify, { type FastifyInstance } from "fastify";
-import { eq, schema } from "@manytowns/db";
+import { eq, schema, sql, type Db } from "@manytowns/db";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { createSettingInquiryService } from "../../src/setting-inquiries.ts";
 import { registerManagerScopeGuards } from "../../src/routes/manager.ts";
@@ -82,6 +82,32 @@ export function registerSettingInquiryCases() {
       expect(await service.find(one.id)).toMatchObject({
         setting: null,
         settingName: one.settingName,
+      });
+    });
+
+    it("submits and retries through the real service with only the runtime column grants", async () => {
+      const one = input();
+      await db.transaction(async (tx) => {
+        await tx.execute(sql`SET LOCAL ROLE manytowns_api_runtime`);
+        expect(await tx.execute(sql`SELECT current_user`)).toMatchObject({
+          rows: [{ current_user: "manytowns_api_runtime" }],
+        });
+        // Keep every service operation on the same runtime-restricted connection.
+        const service = createSettingInquiryService(tx as unknown as Db);
+        await service.receive(one);
+        await service.receive({ ...one, replyEmail: "changed@example.com" });
+        expect(await service.list("new")).toHaveLength(1);
+        expect(await service.find(one.id)).toMatchObject({
+          ...one,
+          status: "new",
+          createdAt: expect.any(Date),
+          updatedAt: expect.any(Date),
+        });
+        expect(await service.setStatus(one.id, "in-progress")).toBe(true);
+        expect(await service.find(one.id)).toMatchObject({
+          replyEmail: one.replyEmail,
+          status: "in-progress",
+        });
       });
     });
 
