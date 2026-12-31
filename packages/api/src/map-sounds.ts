@@ -2,6 +2,7 @@
 import { eq } from "drizzle-orm";
 import { schema, type Db } from "@manytowns/db";
 import { builtMapPath, builtPlacePath } from "@manytowns/wa-maps/src/plan/built-paths.ts";
+import { roomPadding } from "@manytowns/wa-maps/src/interiors/pad-room.ts";
 import { townSlug, type MapPlan } from "@manytowns/wa-maps/src/plan/map-plan.ts";
 import {
   parsePlanSounds,
@@ -106,6 +107,10 @@ export async function editorSoundscape(
   const recordings = new Map(parseSoundRecordings(rules.recordings).map((one) => [one.id, one]));
   const sources = room && parsePlanSounds(room.sounds, room.width, room.height);
   if (!sources?.length || !recordings.size) return game;
+  // Saved sources and game conditions use authored tiles; the player uses the padded interior.
+  const padding = /^(?:maps\/|built\/[^/]+\/)interiors\//u.test(sharedRoom(session.roomId))
+    ? roomPadding(room!.width, room!.height)
+    : undefined;
   const result: Soundscape = game
     ? {
         ...game,
@@ -137,13 +142,19 @@ export async function editorSoundscape(
       channel: recording.channel,
       volume: Math.min(1, recording.volume * source.trim),
       ...(source.placement === "point"
-        ? { at: { x: source.x! * 32, y: source.y! * 32, ...range } }
+        ? {
+            at: {
+              x: (source.x! + (padding?.left ?? 0)) * 32,
+              y: (source.y! + (padding?.top ?? 0)) * 32,
+              ...range,
+            },
+          }
         : {}),
       ...(source.placement === "area"
         ? {
             area: {
-              x: source.x! * 32,
-              y: source.y! * 32,
+              x: (source.x! + (padding?.left ?? 0)) * 32,
+              y: (source.y! + (padding?.top ?? 0)) * 32,
               w: source.w! * 32,
               h: source.h! * 32,
               ...range,

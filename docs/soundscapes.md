@@ -47,6 +47,10 @@ On the staff **Maps** page:
 
 The default trim is 100 percent. Preview and runtime apply `min(1, recording.volume * source.trim)`
 once; there is no loudness normalization. A quiet room tone therefore stays quieter than music.
+Point and area positions stay in authored room tiles in saved plans and game condition hooks.
+The server adds the same offset as interior compilation when resolving native pixel coordinates,
+so small rooms' screen padding does not move their sounds away from their floor. Outdoor sources
+use no offset. Area sizes and hearing ranges keep their usual tile-to-pixel conversion.
 The player's Music/Ambience levels, master mute, spatial attenuation and dialogue ducking apply
 separately during play. Positioned sources and areas use the existing distance, wall and door hearing
 model and browser autoplay handling.
