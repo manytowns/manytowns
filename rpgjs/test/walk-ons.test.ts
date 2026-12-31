@@ -22,6 +22,16 @@ test("somebody walks on once, does as they are told in turn, and leaves", async 
   const seen: string[] = [];
   const left = Promise.withResolvers<void>();
   const cast = walkOns((async () => ({
+    routeMap: () => ({
+      width: 2,
+      height: 1,
+      tileWidth: 32,
+      tileHeight: 32,
+      costs: new Float64Array(2).fill(1),
+      crossings: new Map(),
+      entryPoints: [],
+      lamps: [],
+    }),
     enter: async ({ name }: { name: string }) => {
       seen.push(`+${name}`);
       return {

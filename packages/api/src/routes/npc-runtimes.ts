@@ -4,6 +4,7 @@ import type { ApiConfig } from "../config.ts";
 import { npcSupervisorLiveness } from "../npc-supervisor-liveness.ts";
 import { sweepQuietPlays } from "../npc-plays.ts";
 import { matchesSecret } from "../secret-equality.ts";
+import { placedNpcSources } from "../figures.ts";
 
 const ROSTER_SCHEMA = "npc-runtime-roster@6" as const;
 // @6 puts summonRestoresEnabled on the wire. The supervisor must SEE a
@@ -239,7 +240,7 @@ export function requireNpcSupervisor(
 
 export function registerNpcRuntimeSupervisorRoutes(
   app: FastifyInstance,
-  config: Pick<ApiConfig, "npcSupervisorToken">,
+  config: Pick<ApiConfig, "npcSupervisorToken" | "gameAdmin" | "adminApiToken" | "playUrl">,
   dbOrService: Db | NpcRuntimeSupervisorService,
 ): void {
   const service = isSupervisorService(dbOrService)
@@ -259,11 +260,22 @@ export function registerNpcRuntimeSupervisorRoutes(
     return { schemaVersion: "npc-scenario-document@1", document };
   });
 
-  app.get("/internal/npc-runtimes", async () => {
-    const [runtimes, allNpcPlayerUuids] = await Promise.all([
+  app.get("/internal/npc-runtimes", async (request, reply) => {
+    const [runtimes, allNpcPlayerUuids, sources] = await Promise.all([
       service.listRuntimes(),
       service.listNpcPlayerUuids(),
+      placedNpcSources(config).then(
+        (ids) => ({ ids }),
+        (error: unknown) => ({ error }),
+      ),
     ]);
+    if ("error" in sources) {
+      request.log.error({ err: sources.error }, "NPC source state is unavailable");
+      return reply.code(503).send({
+        error: "npc_sources_unavailable",
+        message: "The game server could not say which NPCs are placed.",
+      });
+    }
     // Stamped AFTER the read succeeds: the liveness signal means "the roster
     // was served", not "a request arrived". A supervisor polling a FAILING
     // roster route is exactly the outage supervisor-unreachable exists to
@@ -305,7 +317,7 @@ export function registerNpcRuntimeSupervisorRoutes(
         lastHeartbeatAt: runtime.lastHeartbeatAt?.toISOString() ?? null,
         lastError: runtime.lastError,
         restartCount: runtime.restartCount,
-        possessed: runtime.possessed,
+        possessed: runtime.possessed || sources.ids.characterIds.has(runtime.characterId),
         configurationUpdatedAt: runtime.configurationUpdatedAt.toISOString(),
       })),
     };

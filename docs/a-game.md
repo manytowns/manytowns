@@ -557,8 +557,9 @@ behind the page and hide the map.
 
 ### People your server sends in
 
-Whoever comes in through `POST /walk-ons` can be pressed, and has the rows your pages add, but not Report, Follow
-and Block voice. Your pages get the `uuid` your server sent.
+Whoever comes in through `POST /walk-ons` can be pressed, and has the rows your pages add, but not Follow
+and Block voice. Your pages get the `uuid` your server sent. `figures.in()` gives walk-ons a stable `id` too.
+Their walking uses the same routes as the townsfolk: walls, furniture and shut doors stay in the way.
 
 ### Where people stand
 
@@ -577,7 +578,7 @@ open({ figures, sessionOf, app }) {
 }
 ```
 
-- `figures.in(roomUrl)` lists everybody, NPCs too: `playerId`, `characterId`, `name`, `x` and `y`, which way each
+- `figures.in(roomUrl)` lists everybody, NPCs too: `id`, `placedBy`, `playerId`, `characterId`, `name`, `x` and `y`, which way each
   one `faces`, `isSitting`, `heldUntil` and `isUnseen`. A place is the middle of a figure, as
   `WA.player.getPosition()` counts it. Somebody on a chair faces the way the chair does. Whoever is on a roof is where
   they are drawn, and has a `z` above 0. Two people with a different `z` aren't next to each other.
@@ -585,7 +586,81 @@ open({ figures, sessionOf, app }) {
   shut door between them, with the room as it is now. Tables, fences and trees don't count. How far it is, how dark,
   and who looks which way is up to your game.
 
-All of these throw when the game server doesn't answer.
+All of these throw when the game server doesn't answer. This is a server-only list: filter it for the player
+before returning any part of it from a page of your own.
+
+### Placing figures for a scene
+
+Staff can place an NPC, or several of a ready-made kind, from **Play an NPC**. They choose a spot in the
+room they are in, then pick one, some or all of their figures to walk, stop, turn, speak or take out.
+Any staff member may take over another's figures or take them out. An assigned player still plays only
+their assigned NPC; these controls are for staff.
+
+A game's server has the same placement and movement calls beside the existing figure calls:
+
+```ts
+const placed = await figures.place(roomUrl, {
+  name: "Cook",
+  picture: "https://play.example.com/cook.png",
+  at: { x: 144, y: 128 },
+  count: 4,
+});
+if (placed.ok && placed.createdIds) {
+  const ids = placed.createdIds;
+  const walking = await figures.walk(roomUrl, ids, { x: 304, y: 128 });
+  if (!walking.ok) console.log(walking.why);
+  await figures.stop(roomUrl, ids);
+  await figures.turn(roomUrl, ids[0]!, "left");
+  await figures.say(roomUrl, ids, "The meal is ready.");
+  await figures.remove(roomUrl, ids);
+}
+```
+
+- `picture` is a full walking sprite sheet, as for `/walk-ons`. Coordinates are the middle of the figure,
+  as for the other figure calls. `count` defaults to one. Optional `npcId` and `characterId` identify an
+  existing NPC and its look when staff should be able to step in.
+- `place`, `walk`, `stop`, `say` and `remove` return `{ ok, why?, figures }`. The list holds the room's
+  placed figures. A successful `place` also gives `createdIds`, exactly the ids this call added. Each figure has its stable `id`, `at`, `faces`, `placedBy`, current `ownerId`, last `movedBy`,
+  `revision`, `steppedInBy`, `isWalking` and `why`. `turn` also accepts a placed id and keeps its existing
+  boolean answer. A failed order says why in short words and leaves the figures where they stand.
+- Walking uses the townsfolk's route finder. A group spreads into separate nearby tiles. Each step
+  checks the room again, so a door shut along the way stops a figure when no clear route remains.
+  A walking order starts a journey; look at `isWalking` and `why` to learn how it ended.
+- The limits are eight figures per staff member and sixteen per room, including figures somebody stepped into.
+  Staff placements stay while their owner is signed on. They leave fifteen minutes after the owner
+  goes, unless another staff member takes over. Server placements stay until removed.
+- A staff member can step into a placed NPC where it stands. Its idle figure goes away while they play
+  it. On stepping out they choose **Leave figure here** or **Take figure out**. Their position comes
+  from the game server. Pressing a placed figure offers a report; staff receive who placed and last
+  moved it. A figure hidden from a player stays out of that player's view and lists.
+- Placing an existing NPC pauses its usual rounds and speech. Only its placed or played body appears,
+  with the same hiding. Taking the figure out lets its usual rounds resume. A fixed NPC can be placed
+  or played only once, even across rooms.
+- Placement, routes and ownership live in game-server memory, like holds and hiding. A restart takes
+  every placed figure out. No database migration, setting or map rebuild is needed.
+
+A page can pick a map spot with `const pick = WA.room.mark.choose({ look: "paper", within: "room" })`,
+then `const at = await pick`. The answer is feet coordinates; subtract 16 from `y` for a figure's middle.
+Without `within`, picking stays within the player's reach. `pick.cancel()` cancels only that request.
+Closing its page, replacing it with another choice or leaving the room settles it with `null`; a late
+cancel from an old choice cannot cancel a new one. The map has the keyboard while picking, and the page
+returns when it ends. A picked spot grants no permission: check the room, staff role and clear space on
+the server before doing anything there.
+
+A game's rules may refuse somebody stepping into any NPC, including ready-made kinds and cast members:
+
+```ts
+npcs: {
+  whyNotPlay: async (npc, game, playerId) => null,
+  played: async ({ playerId, npc, action, why }) => {
+    // action is "in" or "out"; record a change in the game's own state here.
+  },
+},
+```
+
+`whyNotPlay` receives the player's id as its third argument. Existing two-argument answers keep working.
+`played` is optional. Its `why` is `player`, `staff`, `game-over`, `gone` or `died`, including when a game
+ends or a lost connection ends play. Without either answer the engine works as before.
 
 ### Turning, seating and holding somebody
 

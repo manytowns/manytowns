@@ -15,9 +15,13 @@ import type { NpcTurn } from "../chat/rp-npc.ts";
 import type { GameParts, Session } from "../game/game.ts";
 import { Refusal, type NpcAct } from "../game/town.ts";
 import { NpcError } from "../npc-error.ts";
+import { createFigures, placedForSession, placedNpcSources } from "../figures.ts";
+import type { FigureOrderResult, PlacedFigure } from "../game/figures.ts";
 import {
   assign,
+  bodyToPlace,
   describePart,
+  findPart,
   handBack,
   keepPerson,
   npcAnswer,
@@ -33,8 +37,12 @@ import {
   unassign,
   type Spot,
 } from "../npc-parts.ts";
+import { characterAvatarUrl } from "../woka.ts";
+import { FIGURE_LIMITS } from "../../../../rpgjs/src/shared/placed-figures.ts";
+import { endPlays, observePlays, playTransaction } from "../npc-plays.ts";
 import { roomAccessDecisionByPath } from "../registry/db-registry.ts";
 import { classifyMapStorageRoomPathname } from "../registry/room-path.ts";
+import { registerFigureReportPage } from "./figure-report.ts";
 import { gameScreenHtml, SCREEN_LOOK } from "./game-screen.ts";
 import { answerPreflight, forScript } from "./map-script.ts";
 
@@ -64,7 +72,7 @@ const NO_FACE = { id: null, wearing: null, ask: null, canDisguise: false };
 function id(body: Body, key: string): string {
   const value = body[key];
   if (typeof value !== "string" || !UUID.test(value)) throw new NpcError("That didn't go through.");
-  return value;
+  return value.toLowerCase();
 }
 
 const text = (body: Body, key: string): string => {
@@ -82,7 +90,34 @@ export function registerNpcRoutes(
   },
 ): void {
   const { game } = deps;
+  registerFigureReportPage(app, config.playUrl);
+  observePlays(db, game.npcs?.played);
   const pictures = npcPictures(db, config);
+  const walkingPictures = npcPictures(db, config, characterAvatarUrl);
+  const figures = createFigures(config, db);
+  const transitions = new Map<string, Promise<void>>();
+  const npcChanges = new Map<string, Promise<void>>();
+  const transitionPaths = new Set(["/in", "/figure/in", "/out", "/back", "/place"]);
+  function queued<T>(
+    pending: Map<string, Promise<void>>,
+    key: string,
+    act: () => Promise<T>,
+  ): Promise<T> {
+    const result = (pending.get(key) ?? Promise.resolve()).then(act);
+    const tail = result.then(
+      () => {},
+      () => {},
+    );
+    pending.set(key, tail);
+    void tail.then(() => {
+      if (pending.get(key) === tail) pending.delete(key);
+    });
+    return result;
+  }
+  /** A heartbeat's snapshot and cleanup must wait for this player's current change. */
+  function inTurn<T>(playerId: string, act: () => Promise<T>): Promise<T> {
+    return queued(transitions, playerId, act);
+  }
   const page = gameScreenHtml(config.playUrl, {
     title: "Play an NPC",
     module: game.npcs?.page?.browserModule ?? "rp-npcs",
@@ -116,32 +151,110 @@ export function registerNpcRoutes(
     return reply.send(await npcAnswer(db, game, pictures, session.player));
   });
 
+  async function placed(session: Session, command: object): Promise<FigureOrderResult> {
+    if (!config.gameAdmin) throw new NpcError("The game server is not here.");
+    const result = await placedForSession(config, db, session, command);
+    if (!result.ok) throw new NpcError(result.why ?? "That didn't go through.");
+    return result;
+  }
+
+  app.get("/chat/npc/figures.json", async (request, reply) => {
+    const session = await signedIn(request, reply);
+    if (!session) return reply;
+    if (!runsGames(session.player)) return reply.code(403).send({ error: "staff_only" });
+    const result = config.gameAdmin ? await placed(session, { do: "list" }) : { figures: [] };
+    return reply.send({
+      limits: FIGURE_LIMITS,
+      figures: result.figures.map((figure) => ({
+        ...figure,
+        isMine: figure.ownerId === session.player.id,
+      })),
+      playingPlaced:
+        result.figures.find(({ steppedInBy }) => steppedInBy === session.player.id)?.id ?? null,
+    });
+  });
+
+  /** The game server supplies this position, never the page's remembered one. */
+  async function stands(session: Session): Promise<Spot | null> {
+    const here = (await figures.in(session.roomUrl)).find(
+      ({ playerId }) => playerId === session.player.id,
+    );
+    return here ? { x: here.x, y: here.y } : null;
+  }
+
+  async function leavePlaced(session: Session, leave = true): Promise<PlacedFigure | null> {
+    if (!config.gameAdmin || !runsGames(session.player)) return null;
+    const result = await placed(session, { do: "list" });
+    const figure = result.figures.find(({ steppedInBy }) => steppedInBy === session.player.id);
+    if (!figure) return null;
+    const at = await stands(session);
+    if (leave && !at) throw new NpcError("Wait for your figure to arrive, then try again.");
+    const restored = await placed(session, {
+      do: "step out",
+      ids: [figure.id],
+      revisions: { [figure.id]: figure.revision },
+      at: at ?? figure.at,
+      leave,
+    });
+    return restored.figures.find(({ id }) => id === figure.id) ?? null;
+  }
+
+  function selection(body: Body): { ids: string[]; revisions: Record<string, number> } {
+    if (
+      !Array.isArray(body.ids) ||
+      body.ids.length === 0 ||
+      body.ids.length > FIGURE_LIMITS.room ||
+      !body.ids.every((id) => typeof id === "string" && id.startsWith("placed:") && id.length < 100)
+    ) {
+      throw new NpcError("Pick a figure first.");
+    }
+    const ids = [...new Set(body.ids)] as string[];
+    const revisions = body.revisions as Record<string, unknown> | undefined;
+    if (
+      !revisions ||
+      ids.some((id) => !Number.isSafeInteger(revisions[id]) || Number(revisions[id]) < 0)
+    ) {
+      throw new NpcError("The figures changed. Open the list again.");
+    }
+    return { ids, revisions: Object.fromEntries(ids.map((id) => [id, revisions[id] as number])) };
+  }
+
   // The map script says this every half minute, for everybody in a room.
   answerPreflight(app, ["/chat/npc/here"]);
   app.post<{ Body: Body | null }>("/chat/npc/here", async (request, reply) => {
     forScript(request, reply);
     const session = await deps.resolveSession(request);
     if (!session) return reply.code(401).send({ error: "unauthenticated" });
-    const body = request.body ?? {};
-    const { shown } = body;
-    const isNew = shown !== null && typeof shown !== "string";
-    const here = await npcHere(
-      db,
-      game,
-      session.player,
-      new URL(session.roomUrl).pathname,
-      isNew ? undefined : shown,
-    );
-    const { turn: npc } = here;
-    const said = { isNew: shown === undefined, isTurning: npc !== null, body };
-    const { more, told, arrive, turn } = (await game.stillHere?.(session, said)) ?? {};
-    return reply.send({
-      face: NO_FACE,
-      ...more,
-      ...here,
-      told: here.told ?? told ?? null,
-      arrive: here.arrive ?? arrive ?? null,
-      go: npc ? turnUrl(npc, !here.playing) : turn ? turnUrl(turn, turn.isBack) : null,
+    return inTurn(session.player.id, async () => {
+      const body = request.body ?? {};
+      const { shown } = body;
+      const isNew = shown !== null && typeof shown !== "string";
+      const here = await npcHere(
+        db,
+        game,
+        session.player,
+        new URL(session.roomUrl).pathname,
+        isNew ? undefined : shown,
+      );
+      const { turn: npc } = here;
+      const said = { isNew: shown === undefined, isTurning: npc !== null, body };
+      const { more, told, arrive, turn } = (await game.stillHere?.(session, said)) ?? {};
+      let playingPlaced: string | null = null;
+      if (config.gameAdmin && runsGames(session.player)) {
+        const list = await placed(session, { do: "list" });
+        const held = list.figures.find(({ steppedInBy }) => steppedInBy === session.player.id);
+        playingPlaced = held?.id ?? null;
+        if (held && !here.playing) await leavePlaced(session);
+      }
+      return reply.send({
+        face: NO_FACE,
+        ...more,
+        ...here,
+        playingPlaced: here.playing ? playingPlaced : null,
+        told: here.told ?? told ?? null,
+        arrive: here.arrive ?? arrive ?? null,
+        go: npc ? turnUrl(npc, !here.playing) : turn ? turnUrl(turn, turn.isBack) : null,
+      });
     });
   });
 
@@ -152,7 +265,7 @@ export function registerNpcRoutes(
     act: (
       session: Session,
       body: Body,
-    ) => Promise<{ done?: string; go?: string; offer?: unknown } | void>,
+    ) => Promise<{ done?: string; go?: string; offer?: unknown; createdIds?: string[] } | void>,
   ): void {
     app.post<{ Body: Body | null }>(`/chat/npc${path}`, async (request, reply) => {
       const session = await signedIn(request, reply);
@@ -165,7 +278,23 @@ export function registerNpcRoutes(
         });
       }
       try {
-        const came = (await act(session, request.body ?? {})) ?? {};
+        const perform = async () => {
+          const body = request.body ?? {};
+          const invoke = () => act(session, body);
+          // Always take the player queue first and the NPC queue second. The handler
+          // reads the figure again after discovery, once it holds the NPC queue.
+          if (path === "/in" || path === "/place")
+            return queued(npcChanges, id(body, "npc"), invoke);
+          if (path === "/figure/in") {
+            const list = await placed(session, { do: "list" });
+            const figure = list.figures.find(({ id }) => id === text(body, "id"));
+            if (!figure?.npcId) throw new NpcError("That figure cannot be played.");
+            return queued(npcChanges, figure.npcId.toLowerCase(), invoke);
+          }
+          return invoke();
+        };
+        const came =
+          (await (transitionPaths.has(path) ? inTurn(player.id, perform) : perform())) ?? {};
         request.log.info({ playerId: player.id, act: path, npc: request.body?.npc }, "npc");
         if (came.go || "offer" in came) return reply.send(came);
         return reply.send({ ...came, answer: await npcAnswer(db, game, pictures, player) });
@@ -176,8 +305,21 @@ export function registerNpcRoutes(
     });
   }
 
-  on("/in", "anyone", async ({ player, roomUrl }, body) => {
+  on("/in", "anyone", async (session, body) => {
+    const { player, roomUrl } = session;
     const roomPath = new URL(roomUrl).pathname;
+    if (config.gameAdmin) {
+      const { part } = await findPart(db, game, player, id(body, "npc"), new Date());
+      if (part.places === 1) {
+        const sources = await placedNpcSources(config);
+        if (
+          sources.npcIds.has(part.id) ||
+          (part.runtimeId && part.characterId && sources.characterIds.has(part.characterId))
+        ) {
+          throw new NpcError("That NPC is busy. Choose another.");
+        }
+      }
+    }
     if (!runsGames(player)) {
       // A locked room lets characters in, not players: the NPC would be left outside.
       const room = classifyMapStorageRoomPathname(roomPath);
@@ -185,6 +327,14 @@ export function registerNpcRoutes(
         room.kind === "local" ? await roomAccessDecisionByPath(db, room.roomPath) : null;
       if (access?.kind === "door") throw new NpcError("Go outside first, then step in.");
     }
+    if (
+      config.gameAdmin &&
+      runsGames(player) &&
+      (await placed(session, { do: "list" })).figures.some(
+        ({ steppedInBy }) => steppedInBy === player.id,
+      )
+    )
+      throw new NpcError("Step out of your placed figure first.");
     const turn = await stepIn(db, game, player, {
       npc: id(body, "npc"),
       ...(body.character === undefined ? {} : { character: id(body, "character") }),
@@ -195,8 +345,160 @@ export function registerNpcRoutes(
     return { go: turnUrl(turn, false) };
   });
 
-  on("/out", "anyone", async ({ player, roomUrl }) => {
-    const turn = await stepOut(db, player.id);
+  on("/place", "staff", async (session, body) => {
+    const at = spotFrom(body.at);
+    if (!at) throw new NpcError("Pick a spot first.");
+    const count = body.count === undefined ? 1 : body.count;
+    if (!Number.isSafeInteger(count) || Number(count) < 1)
+      throw new NpcError("Choose how many figures.");
+    if (Number(count) > FIGURE_LIMITS.owner)
+      throw new NpcError(`You can have ${FIGURE_LIMITS.owner} figures at once.`);
+    const who = await bodyToPlace(
+      db,
+      game,
+      session.player,
+      id(body, "npc"),
+      body.character === undefined ? undefined : id(body, "character"),
+    );
+    if (who.single && count !== 1) throw new NpcError("There is only one of this NPC.");
+    const picture = (await walkingPictures([who.characterId])).get(who.characterId);
+    if (!picture) throw new NpcError("Their look is not ready yet.");
+    const result = await placed(session, { do: "place", ...who, picture, at, count });
+    return { done: "Figures placed.", createdIds: result.createdIds };
+  });
+
+  on("/figures", "staff", async (session, body) => {
+    const selected = selection(body);
+    const action = text(body, "do");
+    const command: Record<string, unknown> = { do: action, ...selected };
+    if (action === "walk") {
+      const at = spotFrom(body.at);
+      if (!at) throw new NpcError("Pick a spot first.");
+      command.at = at;
+    } else if (action === "turn") {
+      if (!["up", "down", "left", "right"].includes(text(body, "to")))
+        throw new NpcError("Choose a way to face.");
+      command.to = text(body, "to");
+    } else if (action === "say") {
+      const line = text(body, "text");
+      if (!line || line.length > 200) throw new NpcError("Keep the line to 200 characters.");
+      command.text = line;
+    } else if (!["stop", "remove", "take"].includes(action))
+      throw new NpcError("Choose what to do.");
+    const before =
+      action === "remove" || action === "take" ? await placed(session, { do: "list" }) : null;
+    await placed(session, command);
+    for (const figure of before?.figures ?? []) {
+      if (selected.ids.includes(figure.id) && figure.steppedInBy) {
+        await playTransaction(db, (tx) =>
+          endPlays(tx, [figure.steppedInBy!], "staff", game.npcs?.played),
+        );
+      }
+    }
+    const done: Record<string, string> = {
+      walk: "Walking to the spot.",
+      stop: "Stopped.",
+      turn: "Turned.",
+      say: "Line sent.",
+      take: "You now run these figures.",
+      remove: "Figures taken out.",
+    };
+    return { done: done[action] };
+  });
+
+  on("/figure/in", "staff", async (session, body) => {
+    const figureId = text(body, "id");
+    const selected = selection({ ids: [figureId], revisions: { [figureId]: body.revision } });
+    const list = await placed(session, { do: "list" });
+    const figure = list.figures.find(({ id }) => id === figureId);
+    if (!figure?.npcId || !figure.characterId) throw new NpcError("That figure cannot be played.");
+    const own = await stands(session);
+    if (!own) throw new NpcError("Wait for your figure to arrive, then try again.");
+    if (list.figures.some(({ steppedInBy }) => steppedInBy === session.player.id))
+      throw new NpcError("Step out of your placed figure first.");
+    const held = await placed(session, { do: "step in", ...selected });
+    const suspended = held.figures.find(({ id }) => id === figureId)!;
+    let entered: Awaited<ReturnType<typeof stepIn>> | null = null;
+    try {
+      entered = await stepIn(db, game, session.player, {
+        npc: figure.npcId,
+        own,
+        at: suspended.at,
+        roomPath: new URL(session.roomUrl).pathname,
+        placed: { id: figure.id, characterId: figure.characterId, name: figure.name },
+      });
+      const checked = await placed(session, { do: "list" });
+      const current = checked.figures.find(({ id }) => id === figureId);
+      if (current?.steppedInBy !== session.player.id || current.ownerId !== session.player.id)
+        throw new NpcError("That figure was taken or removed. Choose another.");
+      return { go: turnUrl(entered, false) };
+    } catch (error) {
+      if (entered) {
+        const playId = entered.playId;
+        await playTransaction(db, (tx) =>
+          endPlays(tx, [session.player.id], "staff", game.npcs?.played, playId),
+        );
+      }
+      const checked = await placedForSession(config, db, session, { do: "list" });
+      const current = checked.figures.find(({ id }) => id === figureId);
+      if (
+        checked.ok &&
+        current?.steppedInBy === session.player.id &&
+        current.ownerId === session.player.id
+      )
+        await placedForSession(config, db, session, {
+          do: "step out",
+          ids: [figureId],
+          revisions: { [figureId]: current.revision },
+          at: current.at,
+          leave: true,
+        });
+      throw error;
+    }
+  });
+
+  on("/out", "anyone", async (session, body) => {
+    const { player, roomUrl } = session;
+    if (body.leavePlaced === false) {
+      const list =
+        config.gameAdmin && runsGames(player) ? await placed(session, { do: "list" }) : null;
+      const figure = list?.figures.find(({ steppedInBy }) => steppedInBy === player.id);
+      const turn = await stepOut(db, player.id, game);
+      if (figure) {
+        // Removal cannot be undone, so the play must have committed first. The revision
+        // and actor checks leave any figure taken over in the meantime alone.
+        const result = await placedForSession(config, db, session, {
+          do: "step out",
+          ids: [figure.id],
+          revisions: { [figure.id]: figure.revision },
+          at: figure.at,
+          leave: false,
+        });
+        if (!result.ok)
+          app.log.info(
+            { figureId: figure.id, why: result.why },
+            "A figure changed while its player stepped out",
+          );
+      }
+      const here = { name: "your character", roomPath: new URL(roomUrl).pathname };
+      return { go: turnUrl(turn ?? here, true) };
+    }
+    let restored: PlacedFigure | null = null;
+    let turn;
+    try {
+      turn = await stepOut(db, player.id, game, async () => {
+        restored = await leavePlaced(session, body.leavePlaced !== false);
+      });
+    } catch (error) {
+      const undone = restored as PlacedFigure | null;
+      if (undone)
+        await placed(session, {
+          do: "step in",
+          ids: [undone.id],
+          revisions: { [undone.id]: undone.revision },
+        });
+      throw error;
+    }
     const here = { name: "your character", roomPath: new URL(roomUrl).pathname };
     return { go: turnUrl(turn ?? here, true) };
   });
@@ -242,7 +544,9 @@ export function registerNpcRoutes(
     return { done: "Saved." };
   });
 
-  on("/remove", "gm", async (_session, body) => ({ done: await removeKept(db, id(body, "npc")) }));
+  on("/remove", "gm", async (_session, body) => ({
+    done: await removeKept(db, id(body, "npc"), game),
+  }));
 
   const add = (who: Who, acts: Readonly<Record<string, NpcAct>> = {}) => {
     for (const [name, act] of Object.entries(acts)) {

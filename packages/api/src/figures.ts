@@ -1,9 +1,11 @@
 /** The figures in a room, for a game's own server. Only the game server has them (rpgjs/src/server/figures.ts). */
 import { inArray, or, schema, sql, type Db } from "@manytowns/db";
 import type { ApiConfig } from "./config.ts";
-import type { Faces, Figures, Place } from "./game/figures.ts";
+import type { Faces, FigureOrderResult, Figures, Place } from "./game/figures.ts";
+import type { Session } from "./game/game.ts";
 import { idForOthers } from "./identity.ts";
 import { playerUuidInRoom } from "./npc-body.ts";
+import { npcSourceUuid } from "./npc-source.ts";
 import { peopleInRoom } from "./room-characters.ts";
 import type { UnseenBy } from "./unseen-people.ts";
 
@@ -14,6 +16,8 @@ const LONGEST_WORDS = 120;
 
 /** As the game server has them. */
 interface InRoom {
+  id?: string;
+  placedBy?: string | null;
   uuid: string;
   name: string;
   isNpc: boolean;
@@ -24,27 +28,88 @@ interface InRoom {
   isUnseen: boolean;
 }
 
+type FigureConfig = Pick<ApiConfig, "gameAdmin" | "adminApiToken">;
+
+async function askFigures<Answer>(
+  config: FigureConfig,
+  room: string,
+  asked: object,
+  fetchImpl: typeof fetch = (...args) => fetch(...args),
+): Promise<Answer> {
+  if (!config.gameAdmin) throw new Error("This site has no game server");
+  const answer = await fetchImpl(new URL("/figures", config.gameAdmin.httpUrl), {
+    method: "POST",
+    headers: { Authorization: config.adminApiToken, "Content-Type": "application/json" },
+    body: JSON.stringify({ room, ...asked }),
+    signal: AbortSignal.timeout(DEADLINE_MS),
+  });
+  if (!answer.ok) throw new Error(`The game server answered ${answer.status}`);
+  return ((await answer.json()) as { answer: Answer }).answer;
+}
+
+/** The game server's live reservations, including figures somebody has stepped into. */
+export async function placedNpcSources(
+  config: FigureConfig & Pick<ApiConfig, "playUrl">,
+  fetchImpl?: typeof fetch,
+): Promise<{ characterIds: Set<string>; npcIds: Set<string> }> {
+  if (!config.gameAdmin) return { characterIds: new Set(), npcIds: new Set() };
+  const answer = await askFigures<{ characterIds: unknown; npcIds: unknown }>(
+    config,
+    config.playUrl,
+    { ask: "npc sources" },
+    fetchImpl,
+  );
+  if (
+    !Array.isArray(answer?.characterIds) ||
+    answer.characterIds.some((id) => typeof id !== "string") ||
+    !Array.isArray(answer.npcIds) ||
+    answer.npcIds.some((id) => typeof id !== "string")
+  )
+    throw new Error("The game server did not list the NPC sources.");
+  return {
+    characterIds: new Set((answer.characterIds as string[]).map((id) => id.toLowerCase())),
+    npcIds: new Set((answer.npcIds as string[]).map((id) => id.toLowerCase())),
+  };
+}
+
+/** Browser callers never choose their actor, staff flag or room. */
+export async function placedForSession(
+  config: FigureConfig,
+  db: Db,
+  session: Session,
+  command: object,
+): Promise<FigureOrderResult> {
+  const player = await db.query.players.findFirst({
+    columns: { id: true, gameUserUuid: true, isStaff: true, isGm: true },
+    where: (players, { eq }) => eq(players.id, session.player.id),
+  });
+  if (!player) return { ok: false, why: "You are signed out.", figures: [] };
+  return askFigures(config, session.roomUrl, {
+    ask: "placed",
+    actor: { id: player.id, uuid: idForOthers(player), isStaff: player.isStaff || player.isGm },
+    command,
+  });
+}
+
 const lasts = (forMs: number, longest: number): number => {
   if (!(forMs > 0)) throw new TypeError("forMs has to be more than 0");
   return Math.min(forMs, longest);
 };
 
 export function createFigures(
-  config: Pick<ApiConfig, "gameAdmin" | "adminApiToken">,
+  config: FigureConfig,
   db: Db,
   fetchImpl: typeof fetch = (...asked) => fetch(...asked),
 ): Figures & { unseenBy: UnseenBy } {
   async function ask<Answer>(room: string, asked: object): Promise<Answer> {
-    if (!config.gameAdmin) throw new Error("This site has no game server");
-    const answer = await fetchImpl(new URL("/figures", config.gameAdmin.httpUrl), {
-      method: "POST",
-      headers: { Authorization: config.adminApiToken, "Content-Type": "application/json" },
-      body: JSON.stringify({ room, ...asked }),
-      signal: AbortSignal.timeout(DEADLINE_MS),
-    });
-    if (!answer.ok) throw new Error(`The game server answered ${answer.status}`);
-    return ((await answer.json()) as { answer: Answer }).answer;
+    return askFigures(config, room, asked, fetchImpl);
   }
+  const placed = (room: string, command: object): Promise<FigureOrderResult> =>
+    ask(room, {
+      ask: "placed",
+      actor: { id: "server", uuid: "server", isStaff: true },
+      command,
+    });
 
   /** What rooms know these people by. Whoever doesn't exist is left out. */
   async function uuidsOf(playerIds: readonly string[]): Promise<string[]> {
@@ -66,6 +131,7 @@ export function createFigures(
     return new Map(rows.map((row) => [idForOthers(row), row.id]));
   }
   async function does(room: string, playerId: string, deed: object): Promise<boolean> {
+    if (playerId.startsWith("placed:")) return ask(room, { ask: "do", who: playerId, deed });
     const [who] = await uuidsOf([playerId]);
     return who !== undefined && ask(room, { ask: "do", who, deed });
   }
@@ -78,19 +144,37 @@ export function createFigures(
         peopleInRoom(db, roomUrl),
       ]);
       const characters = new Map(seen.map((one) => [one.playerId, one.characterId]));
-      return all.map(({ uuid, at, heldUntil, ...figure }) => {
+      return all.map(({ uuid, id, placedBy, at, heldUntil, ...figure }) => {
         const playerId = ids.get(playerUuidInRoom(uuid)) ?? null;
         return {
           ...figure,
           ...at,
+          id: id ?? uuid,
+          placedBy: placedBy ?? null,
           playerId,
           characterId: (playerId && characters.get(playerId)) ?? null,
           heldUntil: heldUntil === null ? null : new Date(heldUntil),
         };
       });
     },
+    async place(room, who) {
+      const sourceUuid = who.characterId ? await npcSourceUuid(db, who.characterId) : undefined;
+      return placed(room, { do: "place", ...who, ...(sourceUuid && { sourceUuid, single: true }) });
+    },
+    walk: (room, ids, at) => placed(room, { do: "walk", ids, at }),
+    stop: (room, ids) => placed(room, { do: "stop", ids }),
+    say: (room, ids, text) => placed(room, { do: "say", ids, text }),
+    remove: (room, ids) => placed(room, { do: "remove", ids }),
     canSee: (roomUrl, from, to) => ask(roomUrl, { ask: "sight", from, to }),
-    turn: (roomUrl, playerId, to) => does(roomUrl, playerId, { do: "turn", to }),
+    async turn(roomUrl, playerId, to) {
+      if (playerId.startsWith("placed:")) {
+        return (await placed(roomUrl, { do: "turn", ids: [playerId], to })).ok;
+      }
+      const [who] = await uuidsOf([playerId]);
+      return who
+        ? ask(roomUrl, { ask: "do", who, deed: { do: "turn", to } })
+        : (await placed(roomUrl, { do: "turn", ids: [playerId], to })).ok;
+    },
     sit: (roomUrl, playerId) => does(roomUrl, playerId, { do: "sit" }),
     stand: (roomUrl, playerId) => does(roomUrl, playerId, { do: "stand" }),
     hold: async (roomUrl, playerId, { forMs, says = "" }) =>
@@ -114,9 +198,9 @@ export function createFigures(
         columns: { id: true, gameUserUuid: true, isStaff: true },
         where: (players, { eq }) => eq(players.id, playerId),
       });
-      if (!viewer || viewer.isStaff) return new Set();
+      if (!viewer) return new Set();
       const uuids = await ask<string[]>(roomUrl, { ask: "unseen", by: idForOthers(viewer) });
-      return new Set((await playersCalled(uuids)).values());
+      return new Set((await playersCalled(uuids.map(playerUuidInRoom))).values());
     },
   };
 }

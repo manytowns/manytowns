@@ -168,7 +168,7 @@ test("nothing that goes to a browser tells of somebody it may not see", () => {
   const events = { "players.p2.flash": [1], "players.p1.flash": [1] };
   assert.deepEqual(told("sync", moved, { events }), {
     type: "sync",
-    value: { players: { p1: { x: 1 }, p2: "$delete" }, events: { n1: {} } },
+    value: { players: { p1: { x: 1 }, p2: "$delete" }, events: { n1: {}, p2: "$delete" } },
     events: { "players.p1.flash": [1] },
   });
 });
@@ -181,4 +181,18 @@ test("whoever goes out of sight goes like anybody who leaves, once", () => {
   const now = { ...sees, hidden: new Set<string>(), hiddenUuids: new Set<string>() };
   assert.ok(asSeenBy(now, { type: "came", value: { id: "p2" } }));
   assert.ok(knows.has("p2"));
+});
+
+test("hidden placed sprites are removed from event snapshots and event effects", () => {
+  const sees = { hidden: new Set(["p2"]), hiddenUuids: new Set(["placed:one"]) };
+  const packet = {
+    type: "sync",
+    value: { events: { p2: { name: "Cook", x: 42 }, p3: { name: "Miller" } } },
+    events: { "events.p2.flash": [1], "events.p3.flash": [2] },
+  };
+  assert.deepEqual(asSeenBy(sees, packet), {
+    type: "sync",
+    value: { players: { p2: "$delete" }, events: { p2: "$delete", p3: { name: "Miller" } } },
+    events: { "events.p3.flash": [2] },
+  });
 });

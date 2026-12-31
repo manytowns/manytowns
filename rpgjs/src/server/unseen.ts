@@ -32,7 +32,12 @@ const keyOf = (room: string, uuid: string) => `${room}\0${uuid}`;
 
 export function hidings(now: () => number = Date.now) {
   const rooms = new Map<string, Map<string, Hidden>>();
-  const at = (room: string, uuid: string) => rooms.get(room)?.get(uuid);
+  const at = (room: string, uuid: string) => {
+    const hidden = rooms.get(room)?.get(uuid);
+    return hidden && Math.min(hidden.until, hidden.away ?? hidden.until) > now()
+      ? hidden
+      : undefined;
+  };
   function end(room: string, uuid: string): boolean {
     const inside = rooms.get(room);
     const was = !!inside?.delete(uuid);
@@ -47,6 +52,23 @@ export function hidings(now: () => number = Date.now) {
       rooms.set(room, inside.set(uuid, { ...how, until: now() + how.forMs }));
     },
     end,
+    /** A placed figure left in a new room keeps the same hiding and deadline. */
+    copy(room: string, uuid: string, to: string, called = uuid): void {
+      const hidden = at(room, uuid);
+      if (!hidden) return;
+      const inside = rooms.get(to) ?? new Map<string, Hidden>();
+      rooms.set(to, inside.set(called, { ...hidden, away: undefined, leaves: undefined }));
+    },
+    /** A townsfolk source may have left its room while its placed copies still stand. */
+    copySource(uuid: string, to: string, called: string): void {
+      for (const room of rooms.keys()) {
+        const hidden = at(room, uuid);
+        if (!hidden) continue;
+        const inside = rooms.get(to) ?? new Map<string, Hidden>();
+        rooms.set(to, inside.set(called, { ...hidden, away: undefined, leaves: undefined }));
+        return;
+      }
+    },
     isIn: (room: string): boolean => rooms.has(room),
     isHidden: (room: string, uuid: string): boolean => !!at(room, uuid),
     /** Whether this viewer may not know that they are there. */
@@ -58,7 +80,7 @@ export function hidings(now: () => number = Date.now) {
     /** Everybody this one can't see. Staff are not asked about here: they see all. */
     from: (room: string, viewer: string): string[] =>
       [...(rooms.get(room) ?? [])].flatMap(([uuid, hidden]) =>
-        uuid !== viewer && isFrom(hidden, viewer) ? [uuid] : [],
+        uuid !== viewer && !!at(room, uuid) && isFrom(hidden, viewer) ? [uuid] : [],
       ),
     goesThroughDoor(room: string, uuid: string): void {
       const hidden = at(room, uuid);
@@ -133,7 +155,11 @@ export function asSeenBy({ hidden, hiddenUuids, knows }: Sees, packet: Packet): 
       );
     return {
       ...packet,
-      value: { ...value, players: { ...value.players, ...gone } },
+      value: {
+        ...value,
+        players: { ...value.players, ...gone },
+        ...(value.events && { events: { ...without(value.events, hidden), ...gone } }),
+      },
       ...(events && { events }),
     };
   }

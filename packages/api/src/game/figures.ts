@@ -17,6 +17,10 @@ export interface Place {
 export type Faces = "up" | "down" | "left" | "right";
 
 export interface Figure extends Place {
+  /** Stable until this figure leaves. Players use their room id; placed figures and walk-ons have one too. */
+  id: string;
+  /** The player who placed them, `server` for a walk-on, or null for an ordinary player. */
+  placedBy: string | null;
   /** Null for whoever the game sent in itself for a moment (walk-ons). */
   playerId: string | null;
   /** Who they are seen as, null when we have never seen them in this room. */
@@ -30,6 +34,43 @@ export interface Figure extends Place {
   heldUntil: Date | null;
   /** `hide` hides them from somebody. */
   isUnseen: boolean;
+}
+
+/** A figure placed for a scene. Its orders and position live only in the game server. */
+export interface PlacedFigure {
+  id: string;
+  uuid: string;
+  npcId: string | null;
+  characterId: string | null;
+  name: string;
+  picture: string;
+  at: Place;
+  faces: Faces;
+  placedBy: string;
+  ownerId: string;
+  movedBy: string;
+  revision: number;
+  steppedInBy: string | null;
+  isWalking: boolean;
+  why: string | null;
+}
+
+export interface FigureOrderResult {
+  /** Only on successful placement: exactly the figures this call added. */
+  createdIds?: string[];
+  ok: boolean;
+  why?: string;
+  figures: PlacedFigure[];
+}
+
+export interface PlaceFigure {
+  name: string;
+  /** A complete walking sprite sheet, as for a walk-on. */
+  picture: string;
+  at: Place;
+  count?: number;
+  npcId?: string;
+  characterId?: string;
 }
 
 /** Who doesn't see them. Themselves and staff always do. */
@@ -63,6 +104,13 @@ export interface Crossing extends CrossingInfo {
 export interface Figures {
   /** Everybody in the room at this moment. Nobody when it is empty. */
   in(roomUrl: string): Promise<Figure[]>;
+  /** Place figures for the game's server. A restart takes them out. */
+  place(roomUrl: string, who: PlaceFigure): Promise<FigureOrderResult>;
+  /** Walk around walls and shut doors. Failure leaves them in place and gives a short reason. */
+  walk(roomUrl: string, ids: readonly string[], at: Place): Promise<FigureOrderResult>;
+  stop(roomUrl: string, ids: readonly string[]): Promise<FigureOrderResult>;
+  say(roomUrl: string, ids: readonly string[], text: string): Promise<FigureOrderResult>;
+  remove(roomUrl: string, ids: readonly string[]): Promise<FigureOrderResult>;
   /**
    * Whether two people standing there could see each other: no wall and no shut door between them, as
    * the room is now. Tables, fences and trees are not in the way, nor is it asked how far it is, how

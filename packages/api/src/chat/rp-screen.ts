@@ -75,41 +75,89 @@ export async function fetchScreen<T>(
   return { state: "unavailable" };
 }
 
-type Asked<T> = { ok: true; body: T } | { ok: false; message: string };
+type Asked<T> = { ok: true; body: T } | { ok: false; message: string; uncertain?: boolean };
 
-async function ask<T>(path: string, init: RequestInit): Promise<Asked<T>> {
-  try {
-    const response = await fetch(path, {
-      ...init,
-      credentials: "include",
-      headers: { ...(await roomTokenHeader()), ...init.headers },
+export interface ScreenRequestOptions {
+  /** Bounds the whole request, including room-token readiness and reading its answer. */
+  timeoutMs?: number;
+  /** For mutations whose reply can be lost after the server has acted. */
+  reportUncertain?: boolean;
+}
+
+async function ask<T>(
+  path: string,
+  init: RequestInit,
+  options: ScreenRequestOptions = {},
+): Promise<Asked<T>> {
+  const failed = (uncertain: boolean): Asked<T> => ({
+    ok: false,
+    message: "That didn't go through. Try again in a minute.",
+    ...(uncertain && options.reportUncertain ? { uncertain: true } : {}),
+  });
+  const controller = options.timeoutMs === undefined ? undefined : new AbortController();
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const timed =
+    controller &&
+    new Promise<Asked<T>>((resolve) => {
+      timer = setTimeout(
+        () => {
+          controller.abort();
+          resolve(failed(true));
+        },
+        Math.max(1, options.timeoutMs!),
+      );
     });
-    const answer = (await response.json()) as T & { message?: string };
-    if (response.ok) return { ok: true, body: answer };
-    if (answer.message && response.status < 500) return { ok: false, message: answer.message };
-    if (response.status === 401) {
-      return { ok: false, message: "You're signed out. Reload the game to sign in again." };
+  const work = async (): Promise<Asked<T>> => {
+    try {
+      const response = await fetch(path, {
+        ...init,
+        ...(controller && { signal: controller.signal }),
+        credentials: "include",
+        headers: { ...(await roomTokenHeader()), ...init.headers },
+      });
+      const answer = (await response.json()) as T & { message?: string };
+      if (response.ok) return { ok: true, body: answer };
+      if (answer.message && response.status < 500) return { ok: false, message: answer.message };
+      if (response.status === 401) {
+        return { ok: false, message: "You're signed out. Reload the game to sign in again." };
+      }
+      return failed(response.status >= 500);
+    } catch {
+      // A missing reply cannot tell a mutation's caller whether the server acted.
+      return failed(true);
     }
-  } catch {
-    // Offline, or not JSON: say the same as for a server fault.
+  };
+  try {
+    return await (timed ? Promise.race([work(), timed]) : work());
+  } finally {
+    clearTimeout(timer);
   }
-  return { ok: false, message: "That didn't go through. Try again in a minute." };
 }
 
 /**
  * POST a change. A refusal comes back with the line to show, whatever went wrong.
  * `keepalive` lets a small one finish while the page goes away.
  */
-export const postScreen = <T>(path: string, body: unknown, keepalive = false): Promise<Asked<T>> =>
-  ask(path, {
-    method: "POST",
-    headers: { "content-type": "application/json" },
-    body: JSON.stringify(body),
-    keepalive,
-  });
+export const postScreen = <T>(
+  path: string,
+  body: unknown,
+  keepalive = false,
+  options?: ScreenRequestOptions,
+): Promise<Asked<T>> =>
+  ask(
+    path,
+    {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify(body),
+      keepalive,
+    },
+    options,
+  );
 
 /** Read something that may be refused, with the line to show then. */
-export const askScreen = <T>(path: string): Promise<Asked<T>> => ask(path, {});
+export const askScreen = <T>(path: string, options?: ScreenRequestOptions): Promise<Asked<T>> =>
+  ask(path, {}, options);
 
 /** Leave the game for another page. */
 export function goToPage(url: string): void {

@@ -10,6 +10,8 @@ What changed for people who play or run a game, newest first.
 
 ### Added
 
+- Staff can place several NPC figures in a room, move them around walls and shut doors, and step in or out where
+  they stand. Games can place and direct figures too; reports name who placed and last moved them.
 - A game's navigation map can show its published streets, buildings and placed props behind the
   place markers. Only approved public outdoor rooms are drawn. Pictures refresh when published maps
   or art change; missing art keeps the simple map and place list available.

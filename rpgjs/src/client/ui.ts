@@ -131,9 +131,11 @@ export function gameScreen(
   // One screen at a time
   const modal = $("modal") as HTMLDialogElement;
   let modalClosed = () => {};
+  let modalAside: HTMLIFrameElement | null = null;
   const closeModal = () => {
-    if (!modal.open) return;
-    modal.close();
+    if (!modal.open && !modalAside) return;
+    modalAside = null;
+    if (modal.open) modal.close();
     drop($("modal-page"));
     modalClosed();
   };
@@ -705,6 +707,26 @@ export function gameScreen(
   });
 
   const self = {
+    /** Let a page ask for a map spot without closing its frame or making the map inert. */
+    pickMap(): () => void {
+      const page = modal.open ? modal.querySelector("iframe") : null;
+      if (page) {
+        modalAside = page;
+        modal.close();
+      }
+      const beside = document.body.classList.contains("beside") ? sidePage() : undefined;
+      if (beside) showSide(false);
+      let returned = false;
+      return () => {
+        if (returned) return;
+        returned = true;
+        if (beside && beside === sidePage()) showSide(true);
+        if (page && modalAside === page && modal.contains(page)) {
+          modalAside = null;
+          modal.showModal();
+        }
+      };
+    },
     /** Shuts the page beside the map where there is no room for both. */
     showMap() {
       if ($("side").offsetWidth > innerWidth / 2) showSide(false);

@@ -31,12 +31,16 @@ import type { ApiConfig } from "../config.ts";
 import type { GameParts } from "../game/game.ts";
 import { loadShownCharacter } from "../character-selection.ts";
 import { hasPlayed, lastSeenAs } from "../npc-plays.ts";
+import { placedForSession } from "../figures.ts";
+import { plain } from "../chat/rp-names.ts";
+import { createPlayerReport } from "../reports/player-service.ts";
 import {
   findOrCreatePlayer,
   findOrCreatePlayerByIdentifier,
   identityFromHeaders,
   IdentityReconciliationError,
   isVisitor,
+  nameForOthers,
 } from "../identity.ts";
 import { activeBanForPlayer, canonicalRoomUrl } from "../player-management/moderation.ts";
 import { isCanonicalRoomStoragePath } from "../registry/room-path.ts";
@@ -343,6 +347,8 @@ export const CHAT_MODULES: ReadonlyMap<string, URL> = new Map(
     "rp-paper-form",
     "rp-paper-drafts",
     "rp-paper-types",
+    "rp-figure-report",
+    "rp-placed-figures",
     "rp-npc",
     "rp-npcs",
     "rp-names",
@@ -1268,7 +1274,7 @@ export function registerChatRoutes(
    * reporter's verified room. The room token supplies both identities we may
    * trust here: the reporter directly and the room that bounds subject lookup.
    */
-  app.post<{ Body: { target?: unknown; body?: unknown; category?: unknown } }>(
+  app.post<{ Body: { target?: unknown; figure?: unknown; body?: unknown; category?: unknown } }>(
     "/chat/conduct/report",
     { bodyLimit: 16 * 1024 },
     async (request, reply) => {
@@ -1317,9 +1323,90 @@ export function registerChatRoutes(
         true,
       );
       let subjectPlayerId = "error" in seen || seen.isNpc ? null : seen.playerId;
+      let figureContext = "";
+      let serverFigure = false;
+      if (config.gameAdmin && (!subjectPlayerId || typeof request.body?.figure === "string")) {
+        try {
+          const list = await placedForSession(config, db, session, {
+            do: "reports",
+            ...(typeof request.body?.figure === "string" ? { ids: [request.body.figure] } : {}),
+          });
+          const matches = list.figures.filter((figure) =>
+            typeof request.body?.figure === "string"
+              ? figure.id === request.body.figure && plain(figure.name) === plain(targetName)
+              : plain(figure.name) === plain(targetName),
+          );
+          if (matches.length > 1) return noStore(404, { error: "ambiguous_target" });
+          const figure = matches[0];
+          if (figure) {
+            const owner = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/iu.test(figure.movedBy)
+              ? await db.query.players.findFirst({
+                  columns: { id: true, isNpc: true, displayName: true, email: true },
+                  where: (players, { eq }) => eq(players.id, figure.movedBy),
+                })
+              : undefined;
+            subjectPlayerId = owner && !owner.isNpc ? owner.id : null;
+            serverFigure = !owner && figure.movedBy === "server";
+            const placer =
+              figure.placedBy === figure.movedBy
+                ? owner
+                : /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/iu.test(figure.placedBy)
+                  ? await db.query.players.findFirst({
+                      columns: { displayName: true, email: true },
+                      where: (players, { eq }) => eq(players.id, figure.placedBy),
+                    })
+                  : undefined;
+            const placedBy = placer
+              ? `${nameForOthers(placer) ?? "Staff"} (${figure.placedBy})`
+              : figure.placedBy;
+            const movedBy = owner
+              ? `${nameForOthers(owner) ?? "Staff"} (${figure.movedBy})`
+              : figure.movedBy;
+            figureContext = `Figure: ${figure.name} (${figure.id})\nPlaced by: ${placedBy}\nLast moved by: ${movedBy}\n\n`;
+          } else if (typeof request.body?.figure === "string") {
+            return noStore(404, { error: "unknown_target" });
+          }
+        } catch (err) {
+          request.log.error({ err }, "placed figure report lookup failed");
+          return noStore(503, { error: "conduct_report_unavailable" });
+        }
+      }
       if (!subjectPlayerId && !("error" in seen && seen.error === "ambiguous_target")) {
         // Stepping out of an NPC doesn't put what was done in it out of reach.
         subjectPlayerId = await lastSeenAs(db, targetName, session.player.id);
+      }
+      if (serverFigure) {
+        const words = typeof request.body?.body === "string" ? request.body.body.trim() : "";
+        if (!words) return noStore(400, { error: "invalid_report" });
+        try {
+          const result = await createPlayerReport(
+            db,
+            {
+              authentikSub: session.player.authentikSub,
+              persona: (await loadShownCharacter(db, session.player.id))?.name ?? "A player",
+            },
+            {
+              type: "bug",
+              title: `Report on ${targetName}`.slice(0, 120),
+              body: figureContext + words.slice(0, 4000 - figureContext.length),
+              category: "Placed figure",
+              confirmedDistinct: true,
+              referenceImageRef: null,
+              licenseNote: null,
+              assetRoute: null,
+              placementUse: null,
+              clientCoords: null,
+              diagnostics: null,
+            },
+            { roomId: session.roomId, buildId: null, userAgent: null },
+          );
+          if (result.kind === "similar")
+            return noStore(503, { error: "conduct_report_unavailable" });
+          return noStore(200, { ok: true, id: result.item.id });
+        } catch (err) {
+          request.log.error({ err }, "server figure report write failed");
+          return noStore(503, { error: "conduct_report_unavailable" });
+        }
       }
       if (!subjectPlayerId) {
         return "error" in seen
@@ -1327,12 +1414,14 @@ export function registerChatRoutes(
           : noStore(422, { error: "system_actor_not_reportable" });
       }
       const at = new Date();
+      const reportWords = typeof request.body?.body === "string" ? request.body.body : "";
+      if (figureContext && !reportWords.trim()) return noStore(400, { error: "invalid_report" });
       try {
         const report = await conductReports.create({
           reporterPlayerId: session.player.id,
           subjectPlayerId,
           category: parseConductCategory(request.body?.category) ?? "other",
-          body: typeof request.body?.body === "string" ? request.body.body : "",
+          body: figureContext + reportWords.slice(0, 4000 - figureContext.length),
           roomUrl: session.roomUrl,
           occurredAt: at,
           at,

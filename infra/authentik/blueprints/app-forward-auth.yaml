@@ -112,7 +112,7 @@ entries:
         ^/chat/credits$
         ^/chat/rules(?:\.json|/mine\.json|/book\.png)?$
         ^/chat/kit(?:\.json|/clipboard\.png|/book\.json|/change|/import|/remove|/card(?:\.json)?)?$
-        ^/chat/npc(?:\.json|/(?:turn|mask(?:-dot)?\.png|gear\.json|sheet|use|died|death|undo|here|in|out|back|note(?:/restore)?|someone|assign|unassign|keep|edit|remove))?$
+        ^/chat/npc(?:\.json|/(?:turn|mask(?:-dot)?\.png|gear\.json|sheet|use|died|death|undo|here|report|place|figures(?:\.json)?|figure/in|in|out|back|note(?:/restore)?|someone|assign|unassign|keep|edit|remove))?$
         ^/chat/disguise(?:\.json|/(?:people\.png|disguise\.png|done|save|delete|on|more|off|unmask|terror|ask|yes|no|strip|papers))?$
         ^/chat/art(?:\.json|/(?:send|review|hide|remove)|/picture/[^/]+)?$
         ^/chat/ooc/

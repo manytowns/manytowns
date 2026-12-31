@@ -12,7 +12,17 @@ import {
   peopleSeenBy,
 } from "../src/room-characters.ts";
 import { moderationRoomUrl } from "../src/routes/chat.ts";
+import { signRoomToken } from "../src/room-token.ts";
+import { createWhosHere } from "../src/whos-here.ts";
 import { createReadyCharacter } from "./support/api-fixtures.ts";
+import {
+  bodyToPlace,
+  npcAnswer,
+  npcPictures,
+  stepIn,
+  stepOut,
+  type NpcGame,
+} from "../src/npc-parts.ts";
 import { app, config, db, startApiHarness, stopApiHarness, TOKEN } from "./support/api-harness.ts";
 
 const roomUrl = moderationRoomUrl("maps/square.wam", config)!;
@@ -67,6 +77,34 @@ afterEach(async () => {
   asked = [];
   status = 200;
   await db.delete(schema.playerRoomPresence);
+  await db.delete(schema.npcPlays);
+});
+
+it("lets a game place and order figures by their stable ids", async () => {
+  answer = () => ({ ok: true, figures: [] });
+  const id = "placed:one";
+  await figures.place(roomUrl, {
+    name: "Cook",
+    picture: "https://example.com/cook.png",
+    at: { x: 32, y: 48 },
+    count: 4,
+  });
+  expect(asked.at(-1)).toMatchObject({
+    room: roomUrl,
+    ask: "placed",
+    actor: { id: "server", isStaff: true },
+    command: { do: "place", count: 4 },
+  });
+  await figures.walk(roomUrl, [id], { x: 96, y: 112 });
+  expect(asked.at(-1).command).toEqual({ do: "walk", ids: [id], at: { x: 96, y: 112 } });
+  await figures.stop(roomUrl, [id]);
+  expect(asked.at(-1).command.do).toBe("stop");
+  expect(await figures.turn(roomUrl, id, "left")).toBe(true);
+  expect(asked.at(-1).command).toEqual({ do: "turn", ids: [id], to: "left" });
+  await figures.say(roomUrl, [id], "Hello.");
+  expect(asked.at(-1).command.text).toBe("Hello.");
+  await figures.remove(roomUrl, [id]);
+  expect(asked.at(-1).command.do).toBe("remove");
 });
 
 let made = 0;
@@ -102,6 +140,8 @@ it("says where everybody stands, by the ids a game knows them by", async () => {
   expect(asked).toEqual([{ room: roomUrl, ask: "who" }]);
   expect(all.map(({ playerId }) => playerId)).toEqual([ada.id, bo.id, cook.id, null]);
   expect(all[0]).toEqual({
+    id: ada.gameUserUuid,
+    placedBy: null,
     ...{ playerId: ada.id, characterId: ada.characterId, name: "Ada", isNpc: false },
     ...{ x: 100, y: 64, faces: "left", isSitting: false, isUnseen: false },
     heldUntil: new Date(heldUntil),
@@ -188,7 +228,9 @@ it("leaves whoever is hidden out of every list but the one for safety", async ()
   expect(await othersInRoom(db, roomUrl, bo.id)).toEqual(["Sam"]);
   asked = [];
   expect(await names(staff.id)).toEqual(["Ada", "Bo", "Sam"]);
-  expect(asked, "staff see everybody").toEqual([]);
+  expect(asked, "staff keep their ordinary view while checking for suppressed sources").toEqual([
+    { room: roomUrl, ask: "unseen", by: staff.gameUserUuid },
+  ]);
   expect(await peopleInRoom(db, roomUrl), "and so does the game").toHaveLength(3);
 
   const find = (isForSafety?: boolean) =>
@@ -201,4 +243,272 @@ it("leaves whoever is hidden out of every list but the one for safety", async ()
 
   status = 503;
   expect(await names(bo.id), "no game server, nobody in its rooms").toContain("Ada");
+});
+
+it("asks who may play a ready-made kind and keeps distinct bodies for two placed figures", async () => {
+  const [first, second] = [
+    await person("Staff one", { isStaff: true }),
+    await person("Staff two", { isStaff: true }),
+  ];
+  const notices: unknown[] = [];
+  const checked: string[] = [];
+  let refuse = true;
+  const rules: NpcGame = {
+    npcs: {
+      kinds: { cook: { name: "Cook", line: "A cook.", howToPlay: "Help with a meal." } },
+      whyNotPlay: async (_npc, _game, playerId) => {
+        checked.push(playerId);
+        return refuse ? "Wait for the scene." : null;
+      },
+      played: (notice) => {
+        notices.push(notice);
+      },
+    },
+  };
+  const view = await npcAnswer(db, rules, npcPictures(db, config), first);
+  const npc = view.npcs.find(({ shelf }) => shelf === "waste")!;
+  const source = await bodyToPlace(db, rules, first, npc.id);
+  const want = {
+    npc: npc.id,
+    own: { x: 32, y: 48 },
+    at: { x: 64, y: 80 },
+    roomPath: "/~/maps/square.wam",
+  };
+  await expect(stepIn(db, rules, first, want)).rejects.toThrow("Wait for the scene.");
+  expect(checked).toEqual([first.id]);
+  expect(notices).toEqual([]);
+  refuse = false;
+  await stepIn(db, rules, first, {
+    ...want,
+    placed: { id: "placed:first", characterId: source.characterId, name: "Cook 1" },
+  });
+  await stepIn(db, rules, second, {
+    ...want,
+    placed: { id: "placed:second", characterId: source.characterId, name: "Cook 2" },
+  });
+  const plays = await db.query.npcPlays.findMany();
+  expect(plays).toHaveLength(2);
+  expect(new Set(plays.map(({ characterId }) => characterId)).size).toBe(2);
+  expect(checked).toEqual([first.id, first.id, second.id]);
+  await stepOut(db, first.id, rules);
+  expect(notices).toEqual([
+    { playerId: first.id, npc: { id: npc.id, name: "Cook 1" }, action: "in", why: "player" },
+    { playerId: second.id, npc: { id: npc.id, name: "Cook 2" }, action: "in", why: "player" },
+    { playerId: first.id, npc: { id: npc.id, name: "Cook 1" }, action: "out", why: "player" },
+  ]);
+});
+
+const reportHeaders = (authentikSub: string) => ({
+  "x-room-token": signRoomToken(authentikSub, config.roomTokenSecret, Date.now(), undefined, {
+    roomId: "maps/square.wam",
+  }),
+});
+
+it("keeps trusted attribution when a figure is removed after its report form opened", async () => {
+  const [reporter, placer, mover] = [
+    await person("Reporter"),
+    await person("Placer", { isStaff: true }),
+    await person("Mover", { isStaff: true }),
+  ];
+  const figure = {
+    id: "placed:report",
+    name: "Placed cook",
+    placedBy: placer.id,
+    movedBy: mover.id,
+  };
+  answer = ({ ask, command }) =>
+    ask === "placed" ? { ok: true, figures: command.do === "reports" ? [figure] : [] } : [];
+  const reply = await town.inject({
+    method: "POST",
+    url: "/chat/conduct/report",
+    headers: reportHeaders(reporter.authentikSub),
+    payload: {
+      target: figure.name,
+      figure: figure.id,
+      body: "The figure kept following me.",
+      placedBy: "forged",
+      movedBy: "forged",
+      category: "other",
+    },
+  });
+  expect(reply.statusCode).toBe(200);
+  const report = await db.query.conductReports.findFirst({
+    where: (reports, { eq }) => eq(reports.id, reply.json().id),
+  });
+  expect(report).toMatchObject({
+    reporterPlayerId: reporter.id,
+    subjectPlayerId: mover.id,
+    roomUrl,
+  });
+  expect(report!.body).toContain(
+    `Placed by: Placer (${placer.id})\nLast moved by: Mover (${mover.id})`,
+  );
+  expect(report!.body).not.toContain("forged");
+  expect(asked.findLast(({ ask }) => ask === "placed").command).toEqual({
+    do: "reports",
+    ids: [figure.id],
+  });
+});
+
+it("refuses an unknown or hidden figure id without filing a report", async () => {
+  const reporter = await person("Reporter");
+  answer = () => ({ ok: true, figures: [] });
+  for (const figure of ["placed:unknown", "placed:hidden"]) {
+    const reply = await town.inject({
+      method: "POST",
+      url: "/chat/conduct/report",
+      headers: reportHeaders(reporter.authentikSub),
+      payload: {
+        target: "Placed cook",
+        figure,
+        body: "A report about this figure.",
+      },
+    });
+    expect(reply.statusCode).toBe(404);
+    expect(reply.json()).toEqual({ error: "unknown_target" });
+  }
+});
+
+it("keeps reports about a server-placed figure in the private staff inbox", async () => {
+  const reporter = await person("Reporter");
+  const figure = {
+    id: "placed:server-report",
+    name: "Placed worker",
+    placedBy: "server",
+    movedBy: "server",
+  };
+  answer = () => ({ ok: true, figures: [figure] });
+  const reply = await town.inject({
+    method: "POST",
+    url: "/chat/conduct/report",
+    headers: reportHeaders(reporter.authentikSub),
+    payload: {
+      target: figure.name,
+      figure: figure.id,
+      body: "The figure is in the way.",
+    },
+  });
+  expect(reply.statusCode).toBe(200);
+  const report = await db.query.feedbackItems.findFirst({
+    where: (reports, { eq }) => eq(reports.id, reply.json().id),
+  });
+  expect(report).toMatchObject({
+    visibility: "staff",
+    type: "bug",
+    category: "Placed figure",
+    reporterAuthentikSub: reporter.authentikSub,
+    linkedIssueNumber: null,
+    linkedIssueNodeId: null,
+  });
+  expect(report!.body).toContain("Placed by: server\nLast moved by: server");
+  expect(await db.query.feedbackGithubDeliveries.findMany()).toEqual([]);
+});
+
+it("gives staff and game placements the trusted autonomous source without taking a database hold", async () => {
+  const staff = await person("Staff", { isStaff: true });
+  const cook = await person("Cook on rounds", { isNpc: true, gameUserUuid: "source@example.com" });
+  const [runtime] = await db
+    .insert(schema.npcRuntimes)
+    .values({
+      key: `figure-source-${++made}`,
+      displayName: "Cook on rounds",
+      playerId: cook.id,
+      characterId: cook.characterId,
+      roomPath: "/~/maps/square.wam",
+      scenarioKey: "walk-around",
+      enabled: true,
+    })
+    .returning();
+  const view = await npcAnswer(db, {}, npcPictures(db, config), staff);
+  const npc = view.npcs.find(({ name }) => name === "Cook on rounds")!;
+  const body = await bodyToPlace(db, {}, staff, npc.id);
+  expect(body).toMatchObject({
+    characterId: cook.characterId,
+    sourceUuid: `npc:${cook.id}`,
+    single: true,
+  });
+  answer = () => ({ ok: true, figures: [] });
+  await figures.place(roomUrl, {
+    name: "Cook on rounds",
+    picture: "https://example.com/cook.png",
+    at: { x: 64, y: 80 },
+    characterId: cook.characterId,
+  });
+  expect(asked.at(-1).command).toMatchObject({
+    do: "place",
+    characterId: cook.characterId,
+    sourceUuid: `npc:${cook.id}`,
+    single: true,
+  });
+  const after = await db.query.npcRuntimes.findFirst({
+    where: (rows, { eq }) => eq(rows.id, runtime!.id),
+  });
+  expect(after).toMatchObject({
+    enabled: true,
+    possessedByPlayerId: null,
+    possessionStartedAt: null,
+    possessionExpiresAt: null,
+  });
+  const generic = await person("A person");
+  await figures.place(roomUrl, {
+    name: "A person",
+    picture: "https://example.com/person.png",
+    at: { x: 96, y: 80 },
+    characterId: generic.characterId,
+  });
+  expect(asked.at(-1).command).not.toHaveProperty("sourceUuid");
+});
+
+it("keeps a fixed NPC placed elsewhere out of normal catalog play", async () => {
+  const staff = await person("Staff", { isStaff: true });
+  const cook = await person("Cook", { isNpc: true });
+  const [part] = await db
+    .insert(schema.npcParts)
+    .values({ characterId: cook.characterId })
+    .returning();
+  answer = ({ ask }) =>
+    ask === "npc sources" ? { characterIds: [], npcIds: [part!.id] } : { ok: true, figures: [] };
+  const reply = await town.inject({
+    method: "POST",
+    url: "/chat/npc/in",
+    headers: reportHeaders(staff.authentikSub),
+    payload: {
+      npc: part!.id,
+      own: { x: 64, y: 80 },
+      at: { x: 96, y: 80 },
+    },
+  });
+  expect(reply.statusCode).toBe(409);
+  expect(reply.json().message).toBe("That NPC is busy. Choose another.");
+  expect(await db.query.npcPlays.findMany()).toEqual([]);
+  expect(asked).toContainEqual({ room: config.playUrl, ask: "npc sources" });
+});
+
+it("omits a stopped source's stale presence for staff and players while staff still see game-hidden people", async () => {
+  const [staff, player, hidden, source] = [
+    await person("Staff", { isStaff: true }),
+    await person("Player"),
+    await person("Hidden"),
+    await person("Cook on rounds", { isNpc: true }),
+  ];
+  answer = ({ ask, by }) =>
+    ask === "unseen"
+      ? [`npc:${source.gameUserUuid}`, ...(by === player.gameUserUuid ? [hidden.gameUserUuid] : [])]
+      : [];
+  expect(await figures.in(roomUrl), "the source already left the live cast").toEqual([]);
+  const names = async (id: string) =>
+    (await peopleSeenBy(db, roomUrl, id)).map(({ name }) => name).sort();
+  expect(await names(staff.id)).toEqual(["Hidden", "Player", "Staff"]);
+  expect(await names(player.id)).toEqual(["Player", "Staff"]);
+  expect(await othersInRoom(db, roomUrl, staff.id)).toEqual(["Hidden", "Player"]);
+  expect(await findCharacterInRoom(db, roomUrl, "Cook on rounds", staff.id)).toEqual({
+    error: "unknown_target",
+  });
+  const who = createWhosHere(db, config);
+  const now = new Date();
+  for (const person of [staff, player, hidden, source])
+    who.heard({ player: person, roomId: "maps/square.wam" }, now);
+  expect((await who.view(null, now)).people.map(({ id }) => id).sort()).toEqual(
+    [player.id, hidden.id].sort(),
+  );
 });

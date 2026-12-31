@@ -10,9 +10,18 @@ import type { Point } from "../world/room.ts";
 import type { Settings } from "./settings";
 import { isSame } from "./staff-line.ts";
 import type { Hiding } from "./unseen.ts";
+import {
+  readFigureActor,
+  readPlacedCommand,
+  type FigureActor,
+  type PlacedCommand,
+  type PlacedFigures,
+} from "./placed-figures.ts";
 
 /** Somebody in a room, as the server has them now. */
 export interface Figure {
+  id?: string;
+  placedBy?: string | null;
   uuid: string;
   name: string;
   isNpc: boolean;
@@ -40,10 +49,11 @@ export type Deed =
   | ({ do: "hide" } & Hiding);
 /** The room's address, as its visitors have it, and what is asked about it. */
 export type Asked = { room: string } & (
-  | { ask: "who" | "crossings" }
+  | { ask: "who" | "crossings" | "npc sources" }
   | { ask: "sight"; from: Point; to: Point }
   | { ask: "unseen"; by: string }
   | { ask: "do"; who: string; deed: Deed }
+  | { ask: "placed"; actor: FigureActor; command: PlacedCommand }
 );
 
 const WAYS: readonly unknown[] = ["up", "down", "left", "right"] satisfies Facing[];
@@ -90,7 +100,12 @@ const placeIn = ({ x, y, z }: Point): Point => ({ x, y, ...(Number.isFinite(z) &
 export function readAsked(body: any): Asked | null {
   const { room, ask, from, to, by, who } = body ?? {};
   if (typeof room !== "string" || !URL.canParse(room)) return null;
-  if (ask === "who" || ask === "crossings") return { room, ask };
+  if (ask === "placed") {
+    const actor = readFigureActor(body.actor);
+    const command = readPlacedCommand(body.command);
+    return actor && command ? { room, ask, actor, command } : null;
+  }
+  if (ask === "who" || ask === "crossings" || ask === "npc sources") return { room, ask };
   if (ask === "sight")
     return isPoint(from) && isPoint(to)
       ? { room, ask, from: placeIn(from), to: placeIn(to) }
@@ -117,10 +132,20 @@ export function answerFigures(
   /** A room by its address. */
   idOf: (address: string) => string,
   figures: Figures,
+  placed?: PlacedFigures,
 ): void {
-  const answer = (asked: Asked) => {
+  const answer = async (asked: Asked) => {
+    if (asked.ask === "npc sources") return placed?.sources() ?? { characterIds: [], npcIds: [] };
     const room = idOf(asked.room);
     switch (asked.ask) {
+      case "placed":
+        return (
+          placed?.command(asked.room, asked.actor, asked.command) ?? {
+            ok: false,
+            why: "Figures are not available.",
+            figures: [],
+          }
+        );
       case "who":
         return figures.who(room);
       case "crossings":
@@ -133,10 +158,15 @@ export function answerFigures(
         return figures.does(room, asked.who, asked.deed);
     }
   };
-  app.post("/figures", express.json({ limit: "100kb" }), (request, reply) => {
+  app.post("/figures", express.json({ limit: "100kb" }), async (request, reply) => {
     if (!isSame(request.headers.authorization ?? "", apiToken)) return reply.sendStatus(401);
     const asked = readAsked(request.body);
     if (!asked) return reply.sendStatus(400);
-    reply.json({ answer: answer(asked) });
+    try {
+      reply.json({ answer: await answer(asked) });
+    } catch (error) {
+      console.error("Figures could not answer", error);
+      reply.sendStatus(503);
+    }
   });
 }

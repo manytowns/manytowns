@@ -55,6 +55,8 @@ import { mindFallen } from "./fallen";
 import type { Figure, Figures } from "./figures";
 import { holding, type HoldNote } from "./holds";
 import type { Stage } from "./npc-line";
+import type { RoomMap } from "../../../packages/spatial-bot/src/room-map.ts";
+import type { PlacedFigure } from "./placed-figures.ts";
 import type { Room } from "./rooms";
 import { propsSince } from "./rooms";
 import { keepIn } from "./keep";
@@ -62,7 +64,9 @@ import { keepUp } from "./keep-up";
 import { keepLobbyQuiet, leaveLobby } from "./lobby";
 import { presence } from "./presence";
 import { seating } from "./seats";
-import { asSeenBy, hidings, UNSEEN } from "./unseen";
+import { asSeenBy, hidings, UNSEEN, type Viewer } from "./unseen";
+import { playedVisibility } from "./played-visibility.ts";
+import { quietSource } from "./npc-sources.ts";
 import {
   cameIn,
   forgetTickets,
@@ -364,13 +368,53 @@ function minds(map: any, player: RpgPlayer): void {
   player.emit("held", note);
 }
 
+let isPlacedSource = (_uuid: string): boolean => false;
+let placedSourceUuids = (): string[] => [];
+/** Source suppression is separate from hiding: even staff see only the placed body. */
+export function placedSourcesWith(
+  read: typeof isPlacedSource,
+  uuids: typeof placedSourceUuids,
+): void {
+  isPlacedSource = read;
+  placedSourceUuids = uuids;
+}
 const unseen = hidings();
+const playedHiding = playedVisibility<RpgPlayer>((one) => visitOf.get(one)?.uuid);
+const allPlayers = (): RpgPlayer[] =>
+  [...open.values()].flatMap(({ map }) => map.getPlayers().filter(isPlayer));
+function hiddenFromViewer(
+  room: string,
+  viewer: Viewer | undefined,
+  uuid: string,
+  player?: RpgPlayer,
+): boolean {
+  if (isPlacedSource(uuid) || unseen.isFrom(room, viewer, uuid)) return true;
+  const sources = player
+    ? [playedHiding.sourceOf(player)]
+    : playersOf(open.get(room)?.map ?? { getPlayers: () => [] }, uuid).map((one) =>
+        playedHiding.sourceOf(one),
+      );
+  return sources.some((source) => {
+    if (!source || viewer?.uuid === uuid || viewer?.isStaff) return false;
+    return unseen.isFrom(source.room, viewer, source.uuid);
+  });
+}
+function isHiddenFigure(room: string, uuid: string, player?: RpgPlayer): boolean {
+  if (isPlacedSource(uuid) || unseen.isHidden(room, uuid)) return true;
+  const sources = player
+    ? [playedHiding.sourceOf(player)]
+    : playersOf(open.get(room)?.map ?? { getPlayers: () => [] }, uuid).map((one) =>
+        playedHiding.sourceOf(one),
+      );
+  return sources.some((source) => {
+    if (!source) return false;
+    return unseen.isHidden(source.room, source.uuid);
+  });
+}
 /** Who each browser was told is in the room with it. */
 const knows = new WeakMap<RpgPlayer, Set<string>>();
-const NOBODY: ReadonlySet<string> = new Set();
 function hiddenFrom(map: any, player: RpgPlayer) {
   const room = nameOf(map);
-  if (!unseen.isIn(room)) return { hidden: NOBODY, hiddenUuids: NOBODY };
   const visit = visitOf.get(player);
   const viewer = visit && { uuid: visit.uuid, isStaff: visit.tags.includes("admin") };
   const [hidden, hiddenUuids] = [new Set<string>(), new Set<string>()];
@@ -378,9 +422,14 @@ function hiddenFrom(map: any, player: RpgPlayer) {
     if (id === player.id) continue;
     const them = visitOf.get(one);
     // Nobody is shown before we know who they are.
-    if (them && !unseen.isFrom(room, viewer, them.uuid)) continue;
+    if (them && !hiddenFromViewer(room, viewer, them.uuid, one)) continue;
     hidden.add(id);
     if (them) hiddenUuids.add(them.uuid);
+  }
+  for (const npc of open.get(room)?.cast.list() ?? []) {
+    if (!isPlacedSource(npc.uuid) && !unseen.isFrom(room, viewer, npc.uuid)) continue;
+    hidden.add(npc.id);
+    hiddenUuids.add(npc.uuid);
   }
   return { hidden, hiddenUuids };
 }
@@ -389,10 +438,13 @@ function keepUnseen(map: any): void {
   const send = map.interceptorPacket.bind(map);
   map.interceptorPacket = (player: RpgPlayer | undefined, packet: any, conn: unknown) => {
     if (!player) return send(player, packet, conn);
-    const seen = asSeenBy({ ...hiddenFrom(map, player), knows: knows.get(player) }, packet);
+    // The map may add a full sprite snapshot while it prepares a patch. Filter after that.
+    const prepared = send(player, packet, conn);
+    if (!prepared) return prepared;
+    const seen = asSeenBy({ ...hiddenFrom(map, player), knows: knows.get(player) }, prepared);
     if (seen?.type === "room")
       knows.set(player, new Set(seen.value.people.map(({ id }: { id: string }) => id)));
-    return seen && send(player, seen, conn);
+    return seen;
   };
 }
 /** Who was hidden just now goes from the screens of the others, and who no longer is comes back. */
@@ -400,7 +452,7 @@ function lookWhoIsSeen(map: any): void {
   const inside = map.getPlayers().filter((one: RpgPlayer) => isPlayer(one) && knows.has(one));
   for (const one of inside) {
     const { id } = one;
-    const isHidden = unseen.isHidden(nameOf(map), visitOf.get(one)!.uuid);
+    const isHidden = isHiddenFigure(nameOf(map), visitOf.get(one)!.uuid, one);
     if (!!shown.get(id)?.[UNSEEN] !== isHidden) showOf(map, id, UNSEEN, isHidden || null);
   }
   for (const viewer of inside) {
@@ -411,9 +463,24 @@ function lookWhoIsSeen(map: any): void {
       if (isKnown !== isHidden || viewer === one) continue;
       isChanged = true;
       const figure = { [one.id]: isHidden ? "$delete" : {} };
+      if (!isHidden) map.spatialVisiblePlayerIds?.get(viewer.id)?.delete(one.id);
       map.$send((viewer as any).conn, { type: "sync", value: { players: figure } });
       if (isHidden) viewer.emit("left", { id: one.id });
       else viewer.emit("came", aboutPlayer(one));
+    }
+    for (const npc of open.get(nameOf(map))?.cast.list() ?? []) {
+      const isKnown = knows.get(viewer)!.has(npc.id);
+      const isHidden = hidden.has(npc.id);
+      if (isKnown !== isHidden) continue;
+      isChanged = true;
+      // Ask RPG-JS for a full event snapshot after this viewer lost its sprite.
+      if (!isHidden) map.spatialVisibleEventIds?.get(viewer.id)?.delete(npc.id);
+      map.$send((viewer as any).conn, {
+        type: "sync",
+        value: { events: { [npc.id]: isHidden ? "$delete" : {} } },
+      });
+      if (isHidden) viewer.emit("left", { id: npc.id });
+      else viewer.emit("came", aboutNpc(npc));
     }
     if (!isChanged) continue;
     fallen.tell(map, viewer);
@@ -468,6 +535,25 @@ const aboutNpc = ({ id, uuid, name }: Pick<Npc, "id" | "uuid" | "name">) => {
 
 /** The rooms RPG-JS has open, and the NPCs in them, by the room's id. */
 const open = new Map<string, { map: any; cast: Cast }>();
+const programEntries = new Map<
+  string,
+  { address: string; uuid: string; name: string; remove: () => void; listed: boolean }
+>();
+function listProgram(
+  id: string,
+  one: { address: string; uuid: string; name: string; remove: () => void; listed: boolean },
+): void {
+  const wanted = !isPlacedSource(one.uuid);
+  if (wanted === one.listed) return;
+  one.listed = wanted;
+  if (wanted) people.came(one.address, id, { uuid: one.uuid, name: one.name, remove: one.remove });
+  else people.left(one.address, id);
+}
+/** Before a placed body appears, take its autonomous source out of every view and list. */
+export function npcSourcesChanged(): void {
+  for (const [id, one] of programEntries) listProgram(id, one);
+  for (const { map } of open.values()) lookWhoIsSeen(map);
+}
 const hearers = new Map<string, Set<(name: string, value: unknown) => void>>();
 
 /** Everybody in the room hears of it, unless the map says they may not change it. */
@@ -514,27 +600,103 @@ function liftDarkLater(room: string): void {
 /** Everybody in the room, and where the middle of their figure is. */
 export function everybodyIn(room: string): { id: string; uuid: string; name: string; at: Point }[] {
   const { map, cast } = open.get(room)!;
-  const players: RpgPlayer[] = map.getPlayers().filter(isPlayer);
+  const players: RpgPlayer[] = map
+    .getPlayers()
+    .filter((one: RpgPlayer) => isPlayer(one) && !isPlacedSource(visitOf.get(one)!.uuid));
   return [
     ...players.map((one) => {
       const { id, uuid, name } = visitOf.get(one)!;
       return { id, uuid, name, at: toMiddle(placeOf(one)) };
     }),
-    ...cast.list(),
+    ...cast.list().filter(({ uuid }) => !isPlacedSource(uuid)),
   ];
 }
 
 /** A room as the NPCs' program sees it. */
+const ownUuid = (uuid: string) => uuid.replace(/^npc:/u, "");
+const matchingPlayer = (one: RpgPlayer, uuid: string) => {
+  const visit = visitOf.get(one);
+  return !!visit && ownUuid(visit.uuid) === ownUuid(uuid);
+};
+/** Same grid and route search as the townsfolk, with this room's live doors overlaid. */
+export function figureRouteMap(room: string): RoomMap | undefined {
+  const there = rooms.get(room);
+  const current = open.get(room)?.map;
+  if (!there || !current) return undefined;
+  const { width, height } = there.map;
+  const costs = Float64Array.from(there.grid.flat().map((solid) => (solid ? Infinity : 1)));
+  for (const box of doors.shut(current)) {
+    for (let y = Math.floor(box.y / TILE); y < Math.ceil((box.y + box.height) / TILE); y++) {
+      for (let x = Math.floor(box.x / TILE); x < Math.ceil((box.x + box.width) / TILE); x++) {
+        if (x >= 0 && y >= 0 && x < width && y < height) costs[y * width + x] = Infinity;
+      }
+    }
+  }
+  return {
+    width,
+    height,
+    tileWidth: TILE,
+    tileHeight: TILE,
+    costs,
+    entryPoints: [],
+    crossings: new Map(),
+    lamps: [],
+  };
+}
+let placedMetadata = (_uuid: string): PlacedFigure | undefined => undefined;
+export const placedMetadataWith = (read: typeof placedMetadata) => void (placedMetadata = read);
 export function stageOf(room: string, address: string): Stage {
   const { map, cast } = open.get(room)!;
   let height = 0;
   return {
+    routeMap: () => figureRouteMap(room),
+    hasPlayer: (uuid) => map.getPlayers().some((one: RpgPlayer) => matchingPlayer(one, uuid)),
+    isStaff: (uuid) =>
+      map
+        .getPlayers()
+        .some(
+          (one: RpgPlayer) =>
+            matchingPlayer(one, uuid) &&
+            visitOf.get(one)!.tags.some((tag) => tag === "admin" || tag === "editor"),
+        ),
+    visibilityRoom: room,
+    copyVisibility(uuid, to) {
+      if (to.visibilityRoom) unseen.copy(room, uuid, to.visibilityRoom);
+    },
+    copySourceVisibility(sourceUuid, placedUuid) {
+      unseen.copySource(sourceUuid, room, placedUuid);
+    },
+    playingVisibility(sourceUuid, ownerUuid, isIn) {
+      const source = { room, uuid: sourceUuid };
+      if (isIn) playedHiding.start(source, ownerUuid, allPlayers());
+      else playedHiding.end(source, ownerUuid, allPlayers());
+      for (const { map } of open.values()) lookWhoIsSeen(map);
+    },
+    playerAt: (uuid) => {
+      const player = map.getPlayers().find((one: RpgPlayer) => matchingPlayer(one, uuid));
+      return player ? toMiddle(placeOf(player)) : undefined;
+    },
+    isOnline: (uuid) =>
+      [...open.values()].some(({ map }) =>
+        map.getPlayers().some((one: RpgPlayer) => matchingPlayer(one, uuid)),
+      ),
+    isHiddenFrom(viewer, uuid) {
+      const player = [...open.values()]
+        .flatMap(({ map }) => map.getPlayers())
+        .find((one: RpgPlayer) => matchingPlayer(one, viewer.uuid));
+      const visit = player && visitOf.get(player);
+      return hiddenFromViewer(
+        room,
+        visit && { uuid: visit.uuid, isStaff: visit.tags.includes("admin") },
+        uuid,
+      );
+    },
     remembered: () => [...(remembered.get(room) ?? [])],
     // An NPC that turned to somebody hidden, or greeted them, would give them away.
     // Nor does it know who is over its head.
     people: () =>
       everybodyIn(room).filter(
-        ({ uuid, at }) => !unseen.isHidden(room, uuid) && heightOf(at) === height,
+        ({ uuid, at }) => !isHiddenFigure(room, uuid) && heightOf(at) === height,
       ),
     onRemember(heard) {
       const all = hearers.get(room) ?? new Set();
@@ -544,25 +706,36 @@ export function stageOf(room: string, address: string): Stage {
     async enter({ tags, ...npc }, removed) {
       const { uuid, name } = npc;
       const id = nextId();
-      map.broadcast("came", aboutNpc({ id, uuid, name }));
       const { z } = standingAt(rooms.get(room)!.map, fromMiddle(npc.at));
       height = heightOf({ ...npc.at, z });
-      await cast.add({ id, ...npc, at: { ...npc.at, z } });
-      people.came(address, id, { uuid, name, remove: removed });
-      return {
-        move: (at, facing) => cast.move(id, at, facing),
-        say: (text) => map.broadcast("said", { id, text, kind: "say", ms: 0 }),
-        tell(name, data) {
-          map.broadcast("event", { name, data, from: id });
-          if (name === DOORS_CHANGED) doors.look(map);
+      try {
+        await cast.add({ id, ...npc, at: { ...npc.at, z } });
+      } catch (error) {
+        cast.remove(id);
+        throw error;
+      }
+      map.broadcast("came", aboutNpc({ id, uuid, name }));
+      const entry = { address, uuid, name, remove: removed, listed: false };
+      programEntries.set(id, entry);
+      listProgram(id, entry);
+      return quietSource(
+        {
+          move: (at, facing) => cast.move(id, at, facing),
+          say: (text) => map.broadcast("said", { id, text, kind: "say", ms: 0 }),
+          tell(name, data) {
+            map.broadcast("event", { name, data, from: id });
+            if (name === DOORS_CHANGED) doors.look(map);
+          },
+          remember: (name, value) => remember(room, tags, name, value),
+          leave() {
+            map.broadcast("left", { id });
+            cast.remove(id);
+            people.left(address, id);
+            programEntries.delete(id);
+          },
         },
-        remember: (name, value) => remember(room, tags, name, value),
-        leave() {
-          cast.remove(id);
-          people.left(address, id);
-          map.broadcast("left", { id });
-        },
-      };
+        () => isPlacedSource(uuid),
+      );
     },
   };
 }
@@ -595,7 +768,7 @@ function figureOf(room: string, player: RpgPlayer): Figure {
     faces: seat?.faces ?? LOOKS[player.direction() as keyof typeof LOOKS] ?? "down",
     isSitting: !!seat || shown.get(player.id)?.[SITS] === true || hasWheels(picture),
     heldUntil: holds.of(room, uuid)?.until ?? null,
-    isUnseen: unseen.isHidden(room, uuid),
+    isUnseen: isHiddenFigure(room, uuid, player),
   };
 }
 function turn(player: RpgPlayer, to: Facing): void {
@@ -642,22 +815,41 @@ export const figures: Figures = {
   who(room) {
     const there = open.get(room);
     if (!there) return [];
-    const players: RpgPlayer[] = there.map.getPlayers().filter(isPlayer);
+    const players: RpgPlayer[] = there.map
+      .getPlayers()
+      .filter((one: RpgPlayer) => isPlayer(one) && !isPlacedSource(visitOf.get(one)!.uuid));
     return [
       ...players.map((one) => figureOf(room, one)),
-      ...there.cast.list().map(({ uuid, name, at, facing, picture }) => ({
-        ...{ uuid, name, isNpc: true, at },
-        faces: facing.toLowerCase() as Facing,
-        isSitting: hasWheels(picture),
-        ...{ heldUntil: null, isUnseen: false },
-      })),
+      ...there.cast
+        .list()
+        .filter(({ uuid }) => !isPlacedSource(uuid))
+        .map(({ uuid, name, at, facing, picture }) => ({
+          ...{ uuid, name, isNpc: true, at },
+          id: placedMetadata(uuid)?.id ?? uuid,
+          placedBy: placedMetadata(uuid)?.placedBy ?? "server",
+          faces: facing.toLowerCase() as Facing,
+          isSitting: hasWheels(picture),
+          ...{ heldUntil: null, isUnseen: unseen.isHidden(room, uuid) },
+        })),
     ];
   },
   canSee(room, from, to) {
     const walls = wallsNow(room);
     return !!walls && canSee(walls, from, to);
   },
-  unseen: unseen.from,
+  unseen(room, by) {
+    const person = allPlayers().find((one) => matchingPlayer(one, by));
+    const visit = person && visitOf.get(person);
+    const viewer = { uuid: visit?.uuid ?? by, isStaff: visit?.tags.includes("admin") ?? false };
+    const hidden = new Set(viewer.isStaff ? [] : unseen.from(room, viewer.uuid));
+    // A paused source can still have a database presence after its connection has left.
+    for (const uuid of placedSourceUuids()) hidden.add(uuid);
+    for (const one of open.get(room)?.map.getPlayers().filter(isPlayer) ?? []) {
+      const uuid = visitOf.get(one)!.uuid;
+      if (hiddenFromViewer(room, viewer, uuid, one)) hidden.add(uuid);
+    }
+    return [...hidden];
+  },
   crossings(room) {
     const there = rooms.get(room)?.map;
     return there ? crossingsOf(there).map(aboutCrossing) : [];
@@ -665,7 +857,24 @@ export const figures: Figures = {
   does(room, who, deed) {
     const map = open.get(room)?.map;
     const players = map ? playersOf(map, who) : [];
-    if (!players.length) return false;
+    if (!players.length) {
+      const npc = open
+        .get(room)
+        ?.cast.list()
+        .find((one) => one.uuid === who);
+      if (!npc) return false;
+      if (deed.do === "hide") {
+        unseen.hide(room, who, deed);
+        for (const { map } of open.values()) lookWhoIsSeen(map);
+        return true;
+      }
+      if (deed.do === "show") {
+        unseen.end(room, who);
+        for (const { map } of open.values()) lookWhoIsSeen(map);
+        return true;
+      }
+      return false;
+    }
     const all = (act: (player: RpgPlayer) => boolean) => players.map(act).some(Boolean);
     switch (deed.do) {
       case "turn":
@@ -686,10 +895,10 @@ export const figures: Figures = {
         return true;
       case "hide":
         unseen.hide(room, who, deed);
-        lookWhoIsSeen(map);
+        for (const { map } of open.values()) lookWhoIsSeen(map);
         return true;
       case "show":
-        if (unseen.end(room, who)) lookWhoIsSeen(map);
+        if (unseen.end(room, who)) for (const { map } of open.values()) lookWhoIsSeen(map);
         return true;
       case "cross":
         return all((one) => sendOver(map, one, deed.crossing));
@@ -769,6 +978,7 @@ const TELL_MS = 33;
 
 /** The last step of each player after which we told their browser where they came to stand. */
 const stoodAfter = new WeakMap<RpgPlayer, number>();
+const lastHiddenLook = new WeakMap<object, number>();
 
 const map = {
   onStart(map: any) {
@@ -787,7 +997,13 @@ const map = {
     };
     for (const id of sitters.gone(room, rooms.get(room)?.seats ?? [], placeIfUp)) standUp(map, id);
     for (const uuid of holds.over(room)) for (const one of playersOf(map, uuid)) minds(map, one);
-    if (unseen.over(room).length) lookWhoIsSeen(map);
+    const needsHiddenLook =
+      playedHiding.has(map.getPlayers().filter(isPlayer)) &&
+      Date.now() - (lastHiddenLook.get(map) ?? 0) >= 200;
+    if (unseen.over(room).length || needsHiddenLook) {
+      lastHiddenLook.set(map, Date.now());
+      lookWhoIsSeen(map);
+    }
     // RPG-JS keeps telling a browser where its player stood at their last step. They glide on a
     // little after it, and may be put elsewhere, and the browser would pull them back there.
     for (const player of map.getPlayers()) {
@@ -806,6 +1022,7 @@ const map = {
   async onJoin(player: RpgPlayer, map: any) {
     const { room, address, account, uuid, name, token, propsVersion, ...visit } =
       visitOf.get(player)!;
+    playedHiding.sourceOf(player);
     // Whoever is held here doesn't get away by coming in again.
     const at: Point = holds.of(room, uuid)?.at ?? visit.at;
     // Whoever took too long to load the room was forgotten on the way (see onLoad), and comes in as
@@ -815,13 +1032,17 @@ const map = {
     if (player.x() !== at.x || player.y() !== at.y) await player.teleport(at);
     cameIn(player.id, room);
     unseen.came(room, uuid);
-    if (unseen.isHidden(room, uuid))
+    if (isHiddenFigure(room, uuid, player))
       shown.set(player.id, { ...shown.get(player.id), [UNSEEN]: true });
     map.broadcast("came", aboutPlayer(player));
     player.emit("room", {
       people: [
         ...map.getPlayers().filter(isPlayer).map(aboutPlayer),
-        ...open.get(room)!.cast.list().map(aboutNpc),
+        ...open
+          .get(room)!
+          .cast.list()
+          .filter(({ uuid }) => !isPlacedSource(uuid))
+          .map(aboutNpc),
       ],
       remembered: Object.fromEntries(remembered.get(room) ?? []),
       seats: rooms.get(room)!.seats,
@@ -865,6 +1086,7 @@ const map = {
     // ticket (see lines.ts), so the old figure must not stand about.
     setTimeout(() => {
       delete map.players()[id];
+      playedHiding.left(player);
       // Not before their figure is gone, or it would show for a moment.
       if (!playersOf(map, uuid).length) unseen.left(room, uuid);
     });
@@ -907,6 +1129,7 @@ const map = {
     const whoIs = (id: unknown): RpgPlayer | undefined =>
       map.getPlayers().find((one: RpgPlayer) => one.id === String(id));
     hear("say", (from: RpgPlayer, note: any) => {
+      if (isPlacedSource(visitOf.get(from)?.uuid ?? "")) return;
       const text = String(note?.text ?? "")
         .replace(/\s+/gu, " ")
         .trim()
@@ -924,6 +1147,7 @@ const map = {
         map.broadcast("emoted", { id: from.id, which });
     });
     hear("event", (from: RpgPlayer, note: any) => {
+      if (isPlacedSource(visitOf.get(from)?.uuid ?? "")) return;
       if (typeof note?.name !== "string" || !fits(note) || !mayDo(from, "event")) return;
       const line = { name: note.name, data: note.data, from: from.id };
       if (note.to === undefined) map.broadcast("event", line);
@@ -968,6 +1192,7 @@ const map = {
       if (seated) showOf(map, from.id, SEATED, seated);
     });
     hear("remember", (from: RpgPlayer, note: any) => {
+      if (isPlacedSource(visitOf.get(from)?.uuid ?? "")) return;
       const visit = visitOf.get(from);
       if (!visit || typeof note?.name !== "string" || !fits(note) || !mayDo(from, "remember"))
         return;

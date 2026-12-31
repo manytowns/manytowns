@@ -3,6 +3,7 @@ import { MIDDLE_ABOVE_FEET, type Point } from "../world/room";
 import { REACH_PX, type Reached } from "../world/reach";
 import { pictureOf } from "./marks";
 import { onMap, onScreen } from "./screen";
+import type { ChoiceScope } from "./spot-choices.ts";
 
 /** One press of an arrow key. */
 const STEP_PX = 8;
@@ -16,7 +17,7 @@ const $ = (id: string) => document.getElementById(id)!;
 
 export function placing(game: {
   me(): Point | undefined;
-  reached(at: Point): Reached;
+  reached(at: Point, within: ChoiceScope): Reached;
   holdStill(on: boolean): void;
 }) {
   const [box, ring, ghost, says] = ["placing", "reach", "to-place", "placing-says"].map($) as [
@@ -25,8 +26,12 @@ export function placing(game: {
     HTMLImageElement,
     HTMLElement,
   ];
+  box.tabIndex = -1;
+  box.setAttribute("aria-label", "Pick a spot");
   let at: Point | undefined;
   let answer: ((at: Point | null) => void) | undefined;
+  let within: ChoiceScope = "reach";
+  let focusBefore: HTMLElement | null = null;
 
   function stop(spot: Point | null): void {
     const told = answer;
@@ -34,17 +39,23 @@ export function placing(game: {
     box.hidden = true;
     if (!told) return;
     game.holdStill(false);
+    if (focusBefore?.isConnected) focusBefore.focus();
+    focusBefore = null;
     told(spot);
   }
   function explain(): void {
-    const how = at && game.reached(at);
+    const how = at && game.reached(at, within);
     ghost.classList.toggle("wrong", how !== "ok");
     says.textContent =
-      how === "wall"
-        ? "It can't go there. Press another spot inside the ring."
-        : how === "far"
-          ? "That is out of reach. Press a spot inside the ring."
-          : "Press a spot inside the ring: a table, a doorstep, the ground.";
+      within === "room"
+        ? how === "ok"
+          ? "Pick a spot in the room. Arrow keys move it. Enter chooses. Escape cancels."
+          : "That is outside the room. Pick another spot."
+        : how === "wall"
+          ? "It can't go there. Press another spot inside the ring."
+          : how === "far"
+            ? "That is out of reach. Press a spot inside the ring."
+            : "Press a spot inside the ring: a table, a doorstep, the ground.";
   }
   function hold(spot: Point | undefined): void {
     if (!spot) return;
@@ -52,7 +63,7 @@ export function placing(game: {
     explain();
   }
   function put(): void {
-    if (at && game.reached(at) === "ok") stop({ x: Math.round(at.x), y: Math.round(at.y) });
+    if (at && game.reached(at, within) === "ok") stop({ x: Math.round(at.x), y: Math.round(at.y) });
     else explain();
   }
 
@@ -94,13 +105,18 @@ export function placing(game: {
 
   return {
     /** Where they want it, or null when they keep it. */
-    choose(look: string): Promise<Point | null> {
+    choose(look: string, scope: ChoiceScope = "reach"): Promise<Point | null> {
       stop(null);
       const me = game.me();
       if (!me) return Promise.resolve(null);
       game.holdStill(true);
+      within = scope;
+      ring.hidden = within === "room";
+      $("keep-it").textContent = within === "room" ? "Cancel" : "Keep it";
       ghost.src = pictureOf(look);
       box.hidden = false;
+      focusBefore = document.activeElement as HTMLElement | null;
+      box.focus();
       const { promise, resolve } = Promise.withResolvers<Point | null>();
       answer = resolve;
       // In front of their feet, to begin with.

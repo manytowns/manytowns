@@ -50,6 +50,10 @@ async function start(strip: HTMLElement): Promise<void> {
   });
   const out = byId<HTMLButtonElement>("rp-npc-out");
   out.addEventListener("click", () => {
+    if (here?.playingPlaced) {
+      byId("rp-npc-open").click();
+      return;
+    }
     out.disabled = true;
     void postScreen<{ go: string }>("/chat/npc/out", {}).then((answer) => {
       if (answer.ok) return goToTurn(answer.body.go);

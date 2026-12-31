@@ -12,6 +12,7 @@ import { type Turn, TURNS } from "./offers";
 import { hasVoice } from "./settings";
 import { gameScreen } from "./ui";
 import type { Walked } from "./walk";
+import { spotChoices, type ChoiceScope } from "./spot-choices.ts";
 
 type LookedAt = Point & { width?: number; height?: number; smooth?: boolean };
 
@@ -55,7 +56,8 @@ export interface World {
   /** Leaves out the bodies of these: a page draws them itself. */
   hideBodies(ids: string[]): void;
   /** They pick a spot within reach for something that looks like this. */
-  choose(look: string): Promise<Point | null>;
+  choose(look: string, within: ChoiceScope): Promise<Point | null>;
+  cancelChoice(): void;
   /** What else the game offers for somebody they pressed. */
   offerFor(id: string): { label: string; act: () => void } | undefined;
 }
@@ -121,6 +123,22 @@ const PACE_LAYER = "manytowns-pace";
  */
 export function startScripts(world: World) {
   const frames = new Map<HTMLIFrameElement, Frame>();
+  let returnToPage: (() => void) | undefined;
+  const choices = spotChoices<Frame>({
+    choose(look, within) {
+      const restore = screen.pickMap();
+      returnToPage = restore;
+      return world.choose(look, within).finally(() => {
+        restore();
+        if (returnToPage === restore) returnToPage = undefined;
+      });
+    },
+    cancel() {
+      world.cancelChoice();
+      returnToPage?.();
+      returnToPage = undefined;
+    },
+  });
   const menu = personMenu();
   const screen = gameScreen(
     {
@@ -140,7 +158,10 @@ export function startScripts(world: World) {
       },
       drop: (frame) => {
         const gone = frames.get(frame);
-        if (gone) screen.letOffers(promptKey(gone, ""));
+        if (gone) {
+          choices.drop(gone);
+          screen.letOffers(promptKey(gone, ""));
+        }
         frames.delete(frame);
         hideBodies();
       },
@@ -196,7 +217,9 @@ export function startScripts(world: World) {
 
   /** What a script or page may ask for, by the names in public/iframe_api.js. */
   const answers: Record<string, (from: Frame, ...args: any[]) => unknown> = {
-    hello: () => {
+    hello: (from) => {
+      // A new page in an existing frame cannot inherit the old page's map choice.
+      choices.drop(from);
       const { me, url, mapUrl, people, remembered } = place!;
       return {
         me,
@@ -264,7 +287,9 @@ export function startScripts(world: World) {
     placeWebsite: (_from, options) => screen.layPaper(options),
     removeWebsite: (_from, name: string) => screen.removePaper(name),
     putMark: (_from, mark: Mark) => marks.put(place!, mark),
-    chooseSpot: (_from, look: unknown) => world.choose(String(look)),
+    chooseSpot: (from, look: unknown, handle: unknown, within: unknown) =>
+      choices.choose(from, handle, String(look), within === "room" ? "room" : "reach"),
+    cancelSpot: (from, handle: unknown) => choices.cancel(from, handle),
     liftMark: (_from, id: string) => marks.lift(id),
     pointTo: (_from, to: Point | null) => world.pointTo(to),
     sky: (_from, asked: unknown) => world.sky(asked),
@@ -437,8 +462,21 @@ export function startScripts(world: World) {
       if (!person || id === place!.me.id) return;
       menu.open(person, at);
       news("clicked", person);
-      if (person.isNpc) return;
       const { me } = place!;
+      if (person.isNpc) {
+        if (person.uuid.startsWith("placed:"))
+          menu.offer(id, "Report them", () => {
+            screen.openModal(
+              {
+                title: "Report figure",
+                src: `${place!.pagesUrl}/chat/npc/report#${new URLSearchParams({ id: person.uuid, name: person.name })}`,
+                allowApi: true,
+              },
+              () => {},
+            );
+          });
+        return;
+      }
       // The menu puts the last one offered on top.
       if (!me.tags.includes("lightkeeper")) menu.offer(id, "Report them", () => report(person));
       if (me.tags.includes("admin") && hasVoice())
@@ -448,6 +486,7 @@ export function startScripts(world: World) {
       if (more) menu.offer(id, more.label, more.act);
     },
     leaveRoom() {
+      choices.clear();
       together = undefined;
       menu.close();
       marks.clear();
