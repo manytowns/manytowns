@@ -9,6 +9,7 @@ import {
   startGame,
   WebSocketToken,
   withMobile,
+  type MobileGuiOptions,
 } from "@rpgjs/client";
 import { Animation, Direction } from "@rpgjs/common";
 import {
@@ -99,8 +100,10 @@ import {
 } from "./screen";
 import { seatsHere } from "./seats";
 import { forGuest, forVisitor, settingsScreen, withoutVoice } from "./settings";
+import { mobileControls, onMobileControlsChange, setWorldInteractionLayout } from "./interaction";
 import { settle } from "./settle";
 import { type NamedBox, roomSounds } from "./sounds";
+import { gameSoundscapes } from "./soundscapes";
 import { stageVoice } from "./stage";
 import { walkSteadily } from "./steady";
 import { touchStick } from "./stick";
@@ -161,10 +164,8 @@ const TAP_MS = 250;
 const TAP_PX = 10;
 /** A page over the game that grows by a line at a time is only looked at once it is done. */
 const PAGE_RESTS_MS = 250;
-/** Where RPG-JS draws the stick on a phone: its middle, from the bottom right corner. */
-const STICK = { right: 126, bottom: 103, radius: 62 };
 const stick = touchStick();
-const TOUCH_STICK = {
+const TOUCH_STICK: MobileGuiOptions & { id: string } = {
   id: "touch-stick",
   joystick: { outerColor: look("panel"), innerColor: look("action"), ...stick.hears },
   buttons: { action: false, back: false, dash: false },
@@ -206,6 +207,8 @@ export interface Entrance {
   voicePass?: VoicePass;
   /** Whether browsers may call each other. Without a voice server either, nobody has a voice here. */
   directCalls: boolean;
+  /** The world suggests a touch layout; Settings can override it for this browser. */
+  interactionPromptLayout?: "bottom" | "thumb";
   /** They wake up here, so the picture comes slowly. */
   wakesUp?: boolean;
 }
@@ -408,6 +411,7 @@ export async function play(
   /** With a reason when staff removed them. */
   lost: (room: string, at: Point, removed?: string) => void,
 ): Promise<void> {
+  setWorldInteractionLayout(first.interactionPromptLayout);
   const told: Told = {
     moved: ({ sound, open, opening }) =>
       void sounds.door(sound, open ? "open" : "shut", inPixels(opening)),
@@ -472,6 +476,14 @@ export async function play(
   const engine: any = inject(RpgClientEngine);
   walkSteadily(engine);
   const screens: RpgGui = inject(RpgGui);
+  const stickOptions = (): MobileGuiOptions => {
+    // Auto-display keeps these original options until the player's controls are ready.
+    TOUCH_STICK.layout = { joystickMargin: mobileControls().margin };
+    return { ...TOUCH_STICK };
+  };
+  const placeStick = () => screens.get<MobileGuiOptions>(TOUCH_STICK.id)?.data.set(stickOptions());
+  onMobileControlsChange(placeStick);
+  placeStick();
   const socket: any = inject(WebSocketToken);
   /** Players, and the NPCs among them. */
   const people = () =>
@@ -752,6 +764,7 @@ export async function play(
       holdStill({ byDoor: true });
       const [next] = await Promise.all([prepare(entrance, told), curtain.close()]);
       sounds.leave();
+      soundscapes.leave();
       shutDoors = [];
       scripts.leaveRoom();
       moves.leave();
@@ -867,6 +880,7 @@ export async function play(
       z: number;
     }) => {
       const { entrance, wam, map, mapUrl, drawn, dark, doors } = here;
+      setWorldInteractionLayout(entrance.interactionPromptLayout);
       const { name, uuid, tags, token } = entrance;
       document.title = `${entrance.roomName} · ${SITE_NAME}`;
       isMoving = false;
@@ -887,6 +901,13 @@ export async function play(
         doors,
         people,
         remembered,
+      });
+      soundscapes.enter({ id: entrance.room, pagesUrl: entrance.pagesUrl, token });
+      scripts.screen.addButton({ id: "manytowns-map", label: "Map" }, () => {
+        scripts.screen.openModal(
+          { title: "Map", src: `${here.entrance.pagesUrl}/chat/map`, allowApi: true },
+          () => {},
+        );
       });
       amUnseen = people.some(
         ({ id, state }) => id === String(engine.playerIdSignal()) && state[UNSEEN] === true,
@@ -1033,6 +1054,15 @@ export async function play(
     burning: () => here.light.burning(),
     hearing,
     token: () => here.entrance.token,
+    fire: () => soundscapes.fire(),
+  });
+  const soundscapes = gameSoundscapes({
+    me: () => {
+      const at = middle();
+      return at && overGround(at);
+    },
+    hearing,
+    ducked: () => (document.getElementById("modal") as HTMLDialogElement).open,
   });
   settingsScreen(
     () => again(),
@@ -1164,15 +1194,16 @@ export async function play(
   const showStick = (isShown: boolean) => {
     if (isShown === hasStick) return;
     hasStick = isShown;
-    if (isShown) screens.display(TOUCH_STICK.id, TOUCH_STICK);
+    if (isShown) screens.display(TOUCH_STICK.id, stickOptions());
     else {
       stick.letGo();
       screens.hide(TOUCH_STICK.id);
     }
   };
-  const isOnStick = (x: number, y: number) =>
-    hasStick &&
-    Math.hypot(innerWidth - STICK.right - x, innerHeight - STICK.bottom - y) < STICK.radius;
+  const isOnStick = (x: number, y: number) => {
+    const { center, radius } = mobileControls();
+    return hasStick && Math.hypot(center.x - x, center.y - y) < radius;
+  };
   ground.addEventListener("click", ({ clientX, clientY, timeStamp }) => {
     if (places.press(clientX, clientY)) return;
     const isTouch = pressed?.pointerType === "touch";
@@ -1262,6 +1293,7 @@ export async function play(
   socket.on("remembers", scripts.remembers);
   socket.on("event", (note: Parameters<typeof scripts.event>[0]) => {
     scripts.event(note);
+    if (note.name === "manytowns-game") void soundscapes.refresh();
     if (note.name === HOMES_CHANGED) homes.changed();
     if (note.name === LURK_EVENT && isInside) {
       // Nobody could keep off ground they can't see.
@@ -1363,8 +1395,13 @@ export async function play(
   const heard = weatherSound();
   setInterval(() => {
     const { showing, isOutdoors, isUnderRoof } = here.weather;
-    heard.look(isInside ? showing() : [], !isOutdoors || isUnderRoof());
+    heard.look(
+      isInside ? showing() : [],
+      !isOutdoors || isUnderRoof(),
+      soundscapes.replacesWeatherRain(),
+    );
   }, 200);
   setInterval(sounds.look, 200);
+  setInterval(soundscapes.tick, 200);
   await arrived.promise;
 }

@@ -19,7 +19,9 @@ import { type Box, MIDDLE_ABOVE_FEET, type Point, TILE } from "../world/room";
 import type { Hearing } from "./hearing";
 import { radio } from "./radio";
 import type { Burning } from "./room-light";
-import { worldSounds } from "./settings";
+import { ambienceVolume, worldSounds } from "./settings";
+import type { Soundscape } from "../shared/soundscape";
+import { audibleFire } from "./soundscape-core";
 import { setEcho, sound, type SoundPlace, soundPlace } from "./sound";
 
 /** Doors are heard as far as somebody talking. */
@@ -52,6 +54,7 @@ interface Here {
   burning(): readonly Burning[];
   hearing: Hearing;
   token(): string;
+  fire?(): Soundscape["fire"];
 }
 interface Playing {
   place: SoundPlace;
@@ -92,7 +95,10 @@ export function roomSounds(here: Here) {
     const me = here.me();
     const from = middleOver(at);
     if (!me || Math.hypot(from.x - me.x, from.y - me.y) > config.farRadius) return SILENCE;
-    return hear(me, from, here.hearing.wayFrom(me, from), config);
+    return hear(me, from, here.hearing.wayFrom(me, from), {
+      ...config,
+      baseVolume: config.baseVolume * ambienceVolume.get(),
+    });
   }
   const canPlay = () => worldSounds.get() && sound.state === "running";
 
@@ -175,7 +181,10 @@ export function roomSounds(here: Here) {
       const ringing = areas.find((area) => areaEcho(area.name) && holds(area, feet));
       setEcho(ringing && areaEcho(ringing.name));
 
-      const burning = here.burning().map((one) => ({ ...one, width: 0, height: 0 }));
+      const burning = here
+        .burning()
+        .filter((one) => one.kind !== "fire" || audibleFire(one, here.fire?.()))
+        .map((one) => ({ ...one, width: 0, height: 0 }));
       // Every set plays the same, so only the loudest one is heard.
       const sets = [
         ...burning.filter(({ kind }) => kind === "radio"),

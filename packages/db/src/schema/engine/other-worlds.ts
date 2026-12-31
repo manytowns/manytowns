@@ -215,7 +215,7 @@ export const listedSettingFiles = pgTable(
       .notNull()
       .references(() => listedSettings.setting, { onDelete: "cascade" }),
     kind: text("kind", {
-      enum: ["banner", "phone", "logo", "panel", "post", "font", "license"],
+      enum: ["banner", "front", "phone", "phone-front", "logo", "panel", "post", "font", "license"],
     }).notNull(),
     bytes: bytea("bytes").notNull(),
   },
@@ -223,7 +223,7 @@ export const listedSettingFiles = pgTable(
     primaryKey({ columns: [t.setting, t.kind] }),
     check(
       "listed_setting_files_kind_known",
-      sql`${t.kind} in ('banner', 'phone', 'logo', 'panel', 'post', 'font', 'license')`,
+      sql`${t.kind} in ('banner', 'front', 'phone', 'phone-front', 'logo', 'panel', 'post', 'font', 'license')`,
     ),
   ],
 );

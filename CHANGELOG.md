@@ -2,7 +2,7 @@
 
 What changed for people who play or run a game, newest first.
 
-## [Unreleased] (follows 0.2.2)
+## [Unreleased] (follows 0.3.0)
 
 ### Changed
 
@@ -12,6 +12,36 @@ What changed for people who play or run a game, newest first.
 
 - Staff can browse props by family, origin and pack, see what is included and who may place it, and keep using the table
   for bulk changes. Add art separates personal uploads from pack preparation; importing does not activate a pack.
+
+## [0.3.0] - 2026-12-31
+
+### Added
+
+- **A choice of interaction controls on phones.** Settings offers a bottom prompt or a thumb button
+  opposite the movement stick. Games can suggest a layout with `ui.interactionPrompt.touchLayout`,
+  and worlds can override it with `MOBILE_INTERACTION_LAYOUT`. A player's choice takes precedence.
+- **A setting's card can have a second picture in front of the first**, see-through and in the same shape, one for
+  computers and one for phones. Each stays a file of its own, so people under one license can stand in a place under
+  another. Staff of the world that keeps the directory add and remove it with the card's other pictures.
+- **Long credits under a setting's card fold up.** The first line of its notice shows, and "Full credits" opens the lines
+  after it. A notice of one line shows as before.
+- **A shared Map screen** shows the places a player can reach. A game can supply its own map and objectives.
+- **Games can bring room music, ambience and sound cues**, with separate volume controls for players.
+
+### Changed
+
+- **To update:** a game has to change nothing, and no map has to be built again. The database changes by itself (0012 lets
+  `listed_setting_files` hold `front` and `phone-front`), so make a backup first.
+
+### Fixed
+
+- On a phone held upright, the interaction prompt stays at the bottom instead of covering the character.
+  The prompt, movement stick and small panels leave room for each other.
+- On a small tablet, the words on a setting's card no longer cover the middle of its picture.
+- Staff handouts and NPC replies keep their drafts in the browser when closed, until saved, mailed or discarded.
+- Paper search and type filters stay visible when fewer papers remain, so they can be cleared.
+- The Items tab loads an empty bag when a game has no inventory of its own.
+- In Props, "In the room" lets keyboard users pick existing furniture, move or remove it, cancel, and undo.
 
 ## [0.2.2] - 2026-12-30
 

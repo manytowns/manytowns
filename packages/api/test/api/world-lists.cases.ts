@@ -256,10 +256,12 @@ export function registerWorldListCases() {
           .statusCode,
       ).toBe(303);
       const page = await read();
+      expect(page).toContain('id="setting-mill-valley"');
       expect(page).toContain("Coming soon");
       expect(page).toContain("Mill &lt;b&gt;");
       expect(page).toContain("<p>A quiet valley.</p><p>Of millers.</p>");
       expect(page).toContain(`(<a href="https://mill.example/art" rel="noopener">`);
+      expect(page).not.toContain("<details>");
       expect(page).toContain(`--scene:url('${banner}?v=`);
       expect(page).not.toContain("See its towns");
       const shown = await pages.inject({ url: banner });
@@ -272,6 +274,47 @@ export function registerWorldListCases() {
       expect((await staff.inject({ url: "/world-list?change=mill-valley" })).body).toContain(
         "Art by a miller",
       );
+
+      // A second picture lies on the first, only with it and in its shape, and stays its own file.
+      const clear = async (width: number, height: number) => {
+        const background = { r: 200, g: 90, b: 20, alpha: 0 };
+        const drawn = sharp({ create: { width, height, channels: 4, background } });
+        return new Blob([new Uint8Array(await drawn.png().toBuffer())]);
+      };
+      expect(page).not.toContain("--front:");
+      expect((await save({ ...changes, front: await clear(900, 900) })).body).toContain(
+        "has to have the same shape",
+      );
+      expect((await save({ ...changes, front: await clear(1000, 300) })).statusCode).toBe(303);
+      const layered = await read();
+      const front = "/settings/mill-valley/front.webp";
+      expect(layered).toContain(`--scene:url('${banner}?v=`);
+      expect(layered).toContain(`--front:url('${front}?v=`);
+      // Phones see the wide picture too, so also what is in front of it.
+      expect(layered).toContain(`--phone-front:url('${front}?v=`);
+      const seen = await sharp((await pages.inject({ url: front })).rawPayload).metadata();
+      expect(seen).toMatchObject({ width: 1000, hasAlpha: true });
+      expect((await save({ ...changes, "drop-banner": "yes" })).statusCode).toBe(400);
+      expect((await save({ ...changes, "phone-front": await clear(9, 9) })).statusCode).toBe(400);
+      // With a picture of their own, the wide one's people would stand in the wrong place.
+      expect((await save({ ...changes, phone: await clear(600, 560) })).statusCode).toBe(303);
+      expect(await read()).not.toContain("--phone-front:");
+      const forPhones = { ...changes, "phone-front": await clear(1200, 1120) };
+      expect((await save(forPhones)).statusCode).toBe(303);
+      expect(await read()).toContain(
+        "--phone-front:url('/settings/mill-valley/phone-front.webp?v=",
+      );
+      const without = { "drop-front": "yes", "drop-phone": "yes", "drop-phone-front": "yes" };
+      expect((await save({ ...changes, ...without })).statusCode).toBe(303);
+      expect(await read()).not.toContain("front:url(");
+
+      // Many makers fold up under a short line.
+      const many = "Art by millers.\n\nWheel by Ada (https://mill.example/a).\nSails by <Bo>.";
+      expect((await save({ ...changes, notice: many })).statusCode).toBe(303);
+      const folded = await read();
+      expect(folded).toContain(`<div class="notice"><p>Art by millers.</p><details>`);
+      expect(folded).toContain(`href="https://mill.example/a"`);
+      expect(folded).toContain("<p>Sails by &lt;Bo&gt;.</p></details>");
 
       // A website is named, so that it isn't taken for a way into the game.
       const site = "https://www.mill.example/event";

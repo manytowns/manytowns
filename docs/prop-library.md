@@ -2,7 +2,18 @@
 
 Manage > Props has a visual browser and an administration table. Search combines with category,
 origin, source collection, pack, inclusion, publication, source health and audience filters.
-The table retains the individual records, names, tags and bulk actions.
+The table retains the individual records, names and tags.
+
+Both views offer the same seven bulk actions: publish, enable, disable, change category, add a search
+tag, change audience, and approve a changed picture. Approval requires a review note. In Browse, tick
+the individual variants you want to change; several variants of one family can be ticked together.
+View changes the preview without changing any ticks. With JavaScript off, View opens a new tab so
+the original page keeps its ticks; the individual checkboxes and bulk form still work.
+
+Select all applies to all listed variants on the current page, not other pages or hidden aliases.
+A bulk action accepts at most 200 selected records. Selections do not carry across page loads.
+Each tick names a real registry record, and the server checks the current records and source state
+again when applying the action.
 
 A visual card can represent a family with several looks and facings. Its choices keep each prop's
 existing registry id and manifest key. A family key is presentation only: it is never a prop to

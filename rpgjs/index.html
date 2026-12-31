@@ -28,7 +28,11 @@
         <p><span id="placing-says" role="status"></span> <button id="keep-it">Keep it</button></p>
       </div>
       <div id="corners"></div>
-      <button id="prompt" hidden></button>
+      <div id="interaction-safe-area" aria-hidden="true"></div>
+      <div id="interactions" hidden>
+        <p id="prompt-detail" hidden></p>
+        <button id="prompt" hidden></button>
+      </div>
       <nav id="bar" aria-label="Your screens">
         <button id="to-demo" class="named" aria-label="Back to demo" hidden>
           <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
@@ -181,11 +185,15 @@
               </button>
             </div>
             <button id="props-put">Put it here</button>
-            <button id="props-move">Move</button>
-            <button id="props-remove">Remove</button>
+            <button id="props-move" aria-describedby="props-name">Move</button>
+            <button id="props-remove" aria-describedby="props-name">Remove</button>
             <button id="props-away">Never mind</button>
           </div>
         </div>
+        <label id="props-placed-field">
+          In the room
+          <select id="props-placed"></select>
+        </label>
         <div id="props-find">
           <input
             id="props-search"
@@ -200,6 +208,7 @@
         <a id="props-art" target="_blank" rel="noopener">Add your own art</a>
       </section>
       <div id="notices">
+        <p id="prompt-note" role="status" hidden></p>
         <p id="banner" role="status" hidden>
           <span id="banner-text"></span>
           <button id="banner-close" aria-label="Close this message">×</button>
@@ -237,12 +246,29 @@
     <dialog id="settings" aria-labelledby="settings-title">
       <form method="dialog">
         <h2 id="settings-title">Settings</h2>
-        <label
-          ><input id="hear-world" type="checkbox" /> Sounds of the world (doors, fires, rain)</label
-        >
+        <label><input id="hear-world" type="checkbox" /> Sounds of the world and music</label>
+        <label class="sound-level" for="music-volume"
+          >Music
+          <input id="music-volume" type="range" min="0" max="100" step="1" />
+          <output id="music-volume-value" for="music-volume">100%</output>
+        </label>
+        <label class="sound-level" for="ambience-volume"
+          >Ambience
+          <input id="ambience-volume" type="range" min="0" max="100" step="1" />
+          <output id="ambience-volume-value" for="ambience-volume">100%</output>
+        </label>
         <label><input id="hear-radio" type="checkbox" /> The radio</label>
         <p id="song" hidden></p>
         <label><input id="see-weather" type="checkbox" /> Rain, snow and fog on the screen</label>
+        <label class="setting-choice" for="interaction-layout">
+          Touch interaction
+          <select id="interaction-layout" aria-describedby="interaction-layout-help">
+            <option value="world">World default: Bottom</option>
+            <option value="bottom">Bottom prompt</option>
+            <option value="thumb">Thumb button</option>
+          </select>
+        </label>
+        <p id="interaction-layout-help">For touch screens. Kept in this browser.</p>
         <label><input id="camera-on" type="checkbox" /> Show my camera over my figure</label>
         <label hidden
           >Microphone

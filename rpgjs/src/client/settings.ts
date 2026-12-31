@@ -1,19 +1,53 @@
 import { deviceLists } from "./devices";
+import {
+  interactionPreference,
+  onInteractionLayoutChange,
+  setInteractionPreference,
+  worldInteractionLayout,
+} from "./interaction";
+import { readSoundLevel } from "./sound-level";
+
+const saved = (key: string): string | null => {
+  try {
+    return localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+};
+const save = (key: string, value: string): void => {
+  try {
+    localStorage.setItem(key, value);
+  } catch {
+    /* Private browsers may not keep settings. */
+  }
+};
 
 /** What a player hears, and how much moves on their screen, is theirs to pick. Kept in the browser. */
 const kept = (key: string) => {
-  let isOn = localStorage.getItem(key) !== "false";
+  let isOn = saved(key) !== "false";
   return {
     get: () => isOn,
     set(on: boolean) {
       isOn = on;
-      localStorage.setItem(key, String(on));
+      save(key, String(on));
     },
   };
 };
 export const worldSounds = kept("manytownsWorldSounds");
 export const radioOn = kept("manytownsRadio");
 export const weatherShown = kept("manytownsWeather");
+const volume = (key: string) => {
+  let level = readSoundLevel(saved(key));
+  return {
+    get: () => level,
+    set(next: number) {
+      level = readSoundLevel(String(next));
+      save(key, String(level));
+    },
+  };
+};
+export const musicVolume = volume("manytownsMusicVolume");
+export const ambienceVolume = volume("manytownsAmbienceVolume");
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 
@@ -44,6 +78,30 @@ export function settingsScreen(
     const box = $<HTMLInputElement>(id);
     box.checked = setting.get();
     box.onchange = () => setting.set(box.checked);
+  }
+  const interaction = $<HTMLSelectElement>("interaction-layout");
+  const showInteraction = () => {
+    interaction.value = interactionPreference();
+    interaction.options[0]!.textContent = `World default: ${worldInteractionLayout() === "thumb" ? "Thumb" : "Bottom"}`;
+  };
+  interaction.onchange = () => setInteractionPreference(interaction.value);
+  onInteractionLayoutChange(showInteraction);
+  showInteraction();
+  for (const [id, setting] of [
+    ["music-volume", musicVolume],
+    ["ambience-volume", ambienceVolume],
+  ] as const) {
+    const slider = $<HTMLInputElement>(id);
+    const output = $<HTMLOutputElement>(`${id}-value`);
+    const show = () => {
+      output.value = `${Math.round(setting.get() * 100)}%`;
+    };
+    slider.value = String(Math.round(setting.get() * 100));
+    show();
+    slider.oninput = () => {
+      setting.set(Number(slider.value) / 100);
+      show();
+    };
   }
 }
 
