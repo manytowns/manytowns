@@ -5,6 +5,7 @@ import { REPO_ROOT } from "@manytowns/wa-maps/src/env.ts";
 import { THEMES, type GameProps } from "@manytowns/wa-maps/src/game-props.ts";
 import { thingGroup } from "@manytowns/wa-maps/src/plan/thing-group.ts";
 import { FACINGS, thingKey, type PropGroup } from "@manytowns/wa-maps/src/prop-groups.ts";
+import { PROP_METADATA_SHA256, safePreparationHref } from "./prop-preparation.ts";
 import type {
   PropAssetBrowserAsset,
   PropAssetBrowserCard,
@@ -82,6 +83,31 @@ function projectedOrigin(value: PropAssetOrigin | undefined): PropAssetOrigin | 
     !safeId(value.pack.id)
   )
     return undefined;
+  const lineage =
+    value.lineage &&
+    [
+      "verified-original",
+      "derived-verified",
+      "recorded-source-definition",
+      "candidate",
+      "unknown",
+    ].includes(value.lineage.state) &&
+    PROP_METADATA_SHA256.test(value.lineage.sourceRevision)
+      ? value.lineage
+      : undefined;
+  const originals =
+    lineage?.state === "verified-original"
+      ? [
+          ...new Map(
+            (value.confirmedOriginalPacks ?? [])
+              .filter((pack) => safeId(pack.id) && pack.id.startsWith("original:"))
+              .map((pack) => [
+                pack.id,
+                { id: pack.id, label: safeLabel(pack.label, "Original pack") },
+              ]),
+          ).values(),
+        ]
+      : [];
   // Whitelist fields so additional private lineage never reaches the read contract.
   return {
     id: value.id,
@@ -92,6 +118,10 @@ function projectedOrigin(value: PropAssetOrigin | undefined): PropAssetOrigin | 
       label: safeLabel(value.collection.label, "Included props"),
     },
     pack: { id: value.pack.id, label: safeLabel(value.pack.label, "Source pack") },
+    ...(lineage
+      ? { lineage: { state: lineage.state, sourceRevision: lineage.sourceRevision } }
+      : {}),
+    ...(originals.length ? { confirmedOriginalPacks: originals } : {}),
   };
 }
 
@@ -151,7 +181,8 @@ function preparedCollection(
       : Number.isSafeInteger(value.preparedCount) && value.preparedCount! >= 0
         ? { preparedCount: value.preparedCount }
         : {}),
-    ...(value.preparationHref && hrefs.has(value.preparationHref)
+    ...(value.preparationHref &&
+    (hrefs.has(value.preparationHref) || safePreparationHref(value.preparationHref))
       ? { preparationHref: value.preparationHref }
       : {}),
     inclusion: {
@@ -199,6 +230,30 @@ function layersOf(props?: GameProps): Map<string, Layer> {
   return layers;
 }
 
+/** One compiled-pack identity scheme for fallback and authorized metadata. */
+export function compiledPropPackIdentity(
+  collectionId: string,
+  pack: string,
+): PropAssetOrigin["pack"] {
+  const packKey = /^[a-z0-9][a-z0-9-]{0,63}$/iu.test(pack)
+    ? pack
+    : createHash("sha256").update(pack).digest("hex").slice(0, 16);
+  const packId = `${collectionId}:${packKey}`;
+  const legacy =
+    packId.length <= 128
+      ? packId
+      : `${collectionId}:${createHash("sha256").update(pack).digest("hex").slice(0, 16)}`;
+  return {
+    id:
+      legacy.length <= 128
+        ? legacy
+        : `compiled:${createHash("sha256")
+            .update(JSON.stringify([collectionId, pack]))
+            .digest("hex")}`,
+    label: safeLabel(words(pack), "Source pack"),
+  };
+}
+
 function originOf(
   item: WorldPropManifestItem | undefined,
   layer: Layer | undefined,
@@ -226,22 +281,12 @@ function originOf(
   if (id.length > 64 || !safeId(id))
     id = `${kind}:${createHash("sha256").update(id).digest("hex").slice(0, 16)}`;
   const pack = item?.sourceAtlas.packName ?? "missing";
-  const packKey = /^[a-z0-9][a-z0-9-]{0,63}$/iu.test(pack)
-    ? pack
-    : createHash("sha256").update(pack).digest("hex").slice(0, 16);
-  const packId = `${id}:${packKey}`;
   return {
     id: kind,
     kind,
     label: ORIGIN_LABELS[kind],
     collection: { id, label },
-    pack: {
-      id:
-        packId.length <= 128
-          ? packId
-          : `${id}:${createHash("sha256").update(pack).digest("hex").slice(0, 16)}`,
-      label: safeLabel(words(pack), "Source pack"),
-    },
+    pack: compiledPropPackIdentity(id, pack),
   };
 }
 
@@ -292,7 +337,7 @@ function inclusionOf(
 }
 
 let themeCollections: readonly PropAssetCollectionSummary[] | undefined;
-function preparedThemes(): readonly PropAssetCollectionSummary[] {
+export function publicPreparedPropCollections(): readonly PropAssetCollectionSummary[] {
   if (themeCollections) return themeCollections;
   themeCollections = THEMES.map((name): PropAssetCollectionSummary => {
     let preparedCount = 0,
@@ -361,7 +406,13 @@ function matches(
     filter.collection !== asset.origin.collection.id
   )
     return false;
-  if (except !== "pack" && filter.pack && filter.pack !== asset.origin.pack.id) return false;
+  if (
+    except !== "pack" &&
+    filter.pack &&
+    filter.pack !== asset.origin.pack.id &&
+    !asset.origin.confirmedOriginalPacks?.some((pack) => pack.id === filter.pack)
+  )
+    return false;
   if (except !== "inclusion" && !inclusionMatches(asset.inclusion, filter.inclusion)) return false;
   const haystack = [
     asset.manifestKey,
@@ -376,6 +427,7 @@ function matches(
     asset.origin.label,
     asset.origin.collection.label,
     asset.origin.pack.label,
+    ...(asset.origin.confirmedOriginalPacks ?? []).map((pack) => pack.label),
   ]
     .join(" ")
     .toLowerCase();
@@ -554,7 +606,7 @@ export function projectPropAssetBrowser(
         ).collection.id,
     ),
   );
-  const available = (metadata.availableCollections ?? preparedThemes())
+  const available = (metadata.availableCollections ?? publicPreparedPropCollections())
     .map(preparedCollection)
     .filter(
       (collection): collection is PropAssetCollectionSummary =>
@@ -564,17 +616,25 @@ export function projectPropAssetBrowser(
     const values = new Map<string, PropAssetFacet>();
     for (const { asset, aliases } of enriched) {
       if (!matches(asset, aliases, filter, dimension)) continue;
-      const value =
+      const options =
         dimension === "origin"
-          ? asset.origin
+          ? [asset.origin]
           : dimension === "collection"
-            ? asset.origin.collection
+            ? [asset.origin.collection]
             : dimension === "pack"
-              ? asset.origin.pack
-              : { id: asset.inclusion.state, label: words(asset.inclusion.state) };
-      const current = values.get(value.id) ?? { id: value.id, label: value.label, count: 0 };
-      current.count++;
-      values.set(value.id, current);
+              ? [
+                  asset.origin.pack,
+                  ...(asset.origin.confirmedOriginalPacks ?? []).map((pack) => ({
+                    id: pack.id,
+                    label: `Verified original: ${pack.label}`,
+                  })),
+                ]
+              : [{ id: asset.inclusion.state, label: words(asset.inclusion.state) }];
+      for (const value of options) {
+        const current = values.get(value.id) ?? { id: value.id, label: value.label, count: 0 };
+        current.count++;
+        values.set(value.id, current);
+      }
       if (
         dimension === "inclusion" &&
         asset.inclusion.included &&

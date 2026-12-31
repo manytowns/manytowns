@@ -19,7 +19,7 @@ from PIL import Image, ImageDraw
 from playwright.sync_api import expect, sync_playwright
 
 
-def fixture(folder: Path, *, changed: bool = False, invalid: bool = False) -> None:
+def fixture(folder: Path, *, changed: bool = False, invalid: bool = False, omitted: bool = False) -> None:
     folder.mkdir(parents=True, exist_ok=True)
     picture = Image.new("RGBA", (64, 64))
     pen = ImageDraw.Draw(picture)
@@ -57,6 +57,8 @@ def fixture(folder: Path, *, changed: bool = False, invalid: bool = False) -> No
             },
         ],
     }
+    if omitted:
+        definition.update(skip=True, things=[], notes="Material sheet intentionally left out.")
     (folder / "shelves.sheet.json").write_text(json.dumps(definition))
     (folder / "about.json").write_text(
         json.dumps(
@@ -69,7 +71,10 @@ def fixture(folder: Path, *, changed: bool = False, invalid: bool = False) -> No
             }
         )
     )
-    (folder / "lineage.json").write_text(json.dumps({"note": "Neutral opaque provenance fixture."}))
+    (folder / "lineage.json").write_text(json.dumps({"note": "Neutral opaque provenance fixture: " + folder.name}))
+    (folder / "omissions.json").write_text(json.dumps({"omitted": ["Palette"]}))
+    (folder / "source-baseline.json").write_text(json.dumps({"shelves.png": digest}))
+    (folder / "other.json").write_text(json.dumps({"note": "Not review evidence."}))
 
 
 def choose_folder(page, folder: Path) -> None:
@@ -103,8 +108,8 @@ def main() -> None:
     base = sys.argv[1].rstrip("/")
     output = Path(sys.argv[2]).resolve()
     output.mkdir(parents=True, exist_ok=True)
-    for name in ("valid", "changed", "invalid"):
-        fixture(output / name, changed=name == "changed", invalid=name == "invalid")
+    for name in ("valid", "changed", "invalid", "omitted"):
+        fixture(output / name, changed=name == "changed", invalid=name == "invalid", omitted=name == "omitted")
     errors, posts, checks = [], [], {}
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(
@@ -249,6 +254,9 @@ def main() -> None:
                 assert report["state"] == "awaiting-review"
                 assert report["sheets"][0]["baselinePictureAvailable"] is True
                 assert archive.read("lineage.json") == (output / "valid/lineage.json").read_bytes()
+                for name in ("omissions.json", "source-baseline.json"):
+                    assert archive.read(name) == (output / "valid" / name).read_bytes()
+                assert "other.json" not in archive.namelist()
                 assert not any("approval" in name.lower() for name in archive.namelist())
                 archive.extractall(output / "extracted")
             checks["bundlePreservesIdentityBaselineAndLineage"] = True
@@ -267,6 +275,36 @@ def main() -> None:
             assert sheets[0].said["things"][0]["name"] == "Marked shelf"
             assert not list(extracted.rglob("approvals.json"))
             checks["existingImporterConsumesBundle"] = True
+            # Pause export after validation, then change both the editor and the selected folder.
+            page.locator("#choose-prop").select_option("SMALL_SHELF_FRONT")
+            page.evaluate("""() => {
+              const original = Blob.prototype.arrayBuffer;
+              let release;
+              const pending = new Promise(resolve => { release = resolve; });
+              let first = true;
+              window.exportPaused = false;
+              Blob.prototype.arrayBuffer = async function() {
+                if (first) { first = false; window.exportPaused = true; await pending; }
+                return original.call(this);
+              };
+              window.resumeExport = () => { Blob.prototype.arrayBuffer = original; release(); };
+            }""")
+            page.locator("#bundle").click()
+            page.wait_for_function("window.exportPaused")
+            page.get_by_label("Name", exact=True).fill("Changed during export")
+            page.keyboard.press("Tab")
+            choose_folder(page, output / "omitted")
+            expect(page.locator(".omitted-sheet")).to_contain_text("Omitted from import")
+            with page.expect_download() as pending_bundle:
+                page.evaluate("window.resumeExport()")
+            pending_bundle.value.save_as(output / "snapshot-bundle.zip")
+            with zipfile.ZipFile(output / "snapshot-bundle.zip") as archive:
+                snapshot = json.loads(archive.read("shelves.sheet.json"))
+                assert len(snapshot["things"]) == 3 and not snapshot.get("skip")
+                assert snapshot["things"][0]["name"] == "Marked shelf"
+                assert archive.read("lineage.json") == (output / "valid/lineage.json").read_bytes()
+                assert archive.read("lineage.json") != (output / "omitted/lineage.json").read_bytes()
+            checks["pendingExportUsesValidatedSnapshot"] = True
             choose_folder(page, output / "changed")
             expect(page.locator("#review-summary")).to_contain_text("source pictures changed")
             with page.expect_download() as bundle:
@@ -278,6 +316,21 @@ def main() -> None:
                 assert report["sheets"][0]["baselinePictureAvailable"] is False
                 assert ".review-before/shelves.png" not in archive.namelist()
             checks["changedSourceDoesNotInventOldBytes"] = True
+            choose_folder(page, output / "omitted")
+            expect(page.locator(".omitted-sheet")).to_contain_text("Omitted from import")
+            expect(page.locator(".omitted-sheet")).to_contain_text("Material sheet intentionally left out.")
+            expect(page.locator("#add-box")).to_be_disabled()
+            expect(page.locator("#choose-prop")).to_be_disabled()
+            page.locator("#sheet").dispatch_event("pointerdown", {"button": 0, "clientX": 10, "clientY": 10})
+            page.locator("#sheet").dispatch_event("pointerup", {"button": 0, "clientX": 40, "clientY": 40})
+            with page.expect_download() as omitted_bundle:
+                page.locator("#bundle").click()
+            omitted_bundle.value.save_as(output / "omitted-bundle.zip")
+            with zipfile.ZipFile(output / "omitted-bundle.zip") as archive:
+                omitted_definition = json.loads(archive.read("shelves.sheet.json"))
+                assert omitted_definition["skip"] is True and omitted_definition["things"] == []
+            page.screenshot(path=str(output / "pack-omitted-phone.png"), full_page=True)
+            checks["wholeSheetOmissionPreservedAndCannotAdd"] = True
             choose_folder(page, output / "invalid")
             expect(page.locator("#review-summary")).to_contain_text("inside the source")
             expect(page.locator("#bundle")).to_be_disabled()
