@@ -34,7 +34,19 @@ export interface PropAssetIdentityLabel {
 export interface PropAssetOrigin extends PropAssetIdentityLabel {
   kind: PropAssetOriginKind;
   collection: PropAssetIdentityLabel;
+  /** Current compiled source pack; separate from an originally purchased pack. */
   pack: PropAssetIdentityLabel;
+  /** Whole-asset associations only. Partial component ancestry cannot populate this list. */
+  confirmedOriginalPacks?: readonly PropAssetIdentityLabel[];
+  lineage?: {
+    state:
+      | "verified-original"
+      | "derived-verified"
+      | "recorded-source-definition"
+      | "candidate"
+      | "unknown";
+    sourceRevision: string;
+  };
 }
 
 /** Deployment inclusion is separate from publication, availability and audience. */

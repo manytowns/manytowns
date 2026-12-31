@@ -352,8 +352,8 @@ export interface StudioConfig {
   wasBuilt?: boolean;
   /** Where to walk around in it once it is in the game. */
   walk?: string;
-  /** The way to this map from the town. */
-  fromTown?: WayFromTown;
+  /** Other maps a way to this one can start from. */
+  fromMaps?: readonly WayFromMap[];
   /** Another map, which the next way out drawn here is to lead to. */
   leadTo?: { url: string; name: string };
 }
@@ -367,9 +367,9 @@ export interface SaveError extends Error {
   isUnsure?: boolean;
 }
 
-/** Whether the town leads to this map, and how to get to where that is drawn: a page to open, or
+/** Whether another map leads to this one, and how to get to where that is drawn: a page to open, or
  * a map of the game's that nobody has opened yet. */
-export type WayFromTown = { name: string; leads: boolean } & (
+export type WayFromMap = { name: string; leads: boolean } & (
   { open: string } | { start: string; leadTo: string }
 );
 
@@ -2826,7 +2826,36 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
     );
   }
 
-  async function leadFromTown(way: WayFromTown): Promise<void> {
+  function chooseWayFrom(): void {
+    const maps = config.fromMaps ?? [];
+    if (!maps.length) return;
+    const from = select(
+      [
+        { value: "", name: "Choose a map" },
+        ...maps.map(({ name, leads }, index) => ({
+          value: String(index),
+          name: leads ? `${name} (already leads here)` : name,
+        })),
+      ],
+      "",
+      () => {},
+    );
+    from.required = true;
+    ask(
+      "Draw a way here",
+      [
+        field("From map", from),
+        hint("Pick the map where the way should start. Then draw it there."),
+      ],
+      () => {
+        const way = maps[Number(from.value)];
+        if (way) void leadFromMap(way);
+      },
+      "Open map",
+    );
+  }
+
+  async function leadFromMap(way: WayFromMap): Promise<void> {
     if ((isDue() || saving) && !(await keep())) return;
     if ("open" in way) return void window.location.assign(way.open);
     const form = h(
@@ -2843,7 +2872,7 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
   /** From an empty map to one players walk into. A tick says the map has it, whoever did it. */
   function drawFirstSteps(): void {
     if (!isGuided()) return;
-    const { fromTown } = config;
+    const { fromMaps = [] } = config;
     const isPainted =
       Boolean(plan.joining || plan.tracks || plan.paving) ||
       groundNames(plan.ground).some((row) => row.some((name) => name !== "Grass"));
@@ -2868,10 +2897,12 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
         step("Put it in the game. Only staff can go in", wasBuilt, () => void toGame()),
         step("Walk around in it", hasWalked, walkAround),
         step("Open it to players", isOpen(), openUp),
-        ...(fromTown
+        ...(fromMaps.length
           ? [
-              step(`Draw a way there from ${fromTown.name}`, fromTown.leads, () =>
-                isOpen() ? leadFromTown(fromTown) : say("Open it to players first."),
+              step(
+                "Draw a way there from another map",
+                fromMaps.some(({ leads }) => leads),
+                () => (isOpen() ? chooseWayFrom() : say("Open it to players first.")),
               ),
             ]
           : []),
@@ -3317,12 +3348,8 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
       ...(wasBuilt && !isGuided()
         ? [
             ...(config.walk ? [button("Walk around in it", walkAround)] : []),
-            ...(config.fromTown && !config.fromTown.leads
-              ? [
-                  button(`Draw a way there from ${config.fromTown.name}`, () =>
-                    leadFromTown(config.fromTown!),
-                  ),
-                ]
+            ...(config.fromMaps?.length
+              ? [button("Draw a way there from another map", chooseWayFrom)]
               : []),
           ]
         : []),

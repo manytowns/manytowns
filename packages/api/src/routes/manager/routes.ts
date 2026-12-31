@@ -2,6 +2,7 @@ import type { FastifyInstance, FastifyReply } from "fastify";
 import { and, eq, isNotNull, schema, type Db } from "@manytowns/db";
 import type { ApiConfig } from "../../config.ts";
 import type { GameParts } from "../../game/game.ts";
+import type { ConfiguredPropBrowserMetadata } from "../../asset-registry/prop-browser-metadata.ts";
 import { mapAnswers } from "../../game/maps.ts";
 import { createAuthentikAdminClient } from "../../authentik/admin-client.ts";
 import { npcAccounts } from "../../authentik/npc-accounts.ts";
@@ -187,6 +188,7 @@ export function registerManagerFeatureRoutes(
   plotClaims: PlotClaimLifecycleService,
   plotAuthoring: PlotAuthoringService,
   game: GameParts = {},
+  propBrowserMetadata?: ConfiguredPropBrowserMetadata,
 ): void {
   const maps = mapAnswers(game.maps, game.places);
   const authentikAdmin = config.authentikAdmin
@@ -207,11 +209,11 @@ export function registerManagerFeatureRoutes(
       config.publicMapStorageUrl,
       () => fetchServedWorldPropCatalog(config, worldPropManifest, game.formerPropCollection),
       worldPropTaxonomy,
-      { props: game.maps?.inEveryRoom?.props },
+      propBrowserMetadata?.metadata ?? { props: game.maps?.inEveryRoom?.props },
     ),
     worldPropTaxonomy.categories,
   );
-  registerArtIntakeRoutes(app, config, db);
+  registerArtIntakeRoutes(app, config, db, propBrowserMetadata?.preparations);
   registerMaterialsRoutes(app, config, createMaterialsAdminService(db));
   registerBuildingsRoutes(app, config, createBuildingsAdminService(db));
   const mapPlansService = createMapPlansService(db, config.startRoomUrl, game);

@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { preparationHref } from "../../asset-registry/prop-preparation.ts";
 import type { PropPresentationCategory } from "../../asset-registry/prop-taxonomy.ts";
 import { renderLicenseSurfacing } from "./license-block.ts";
 import {
@@ -580,6 +581,11 @@ describe("grouped prop browser", () => {
   });
 
   it("keeps preparable collections separate from runtime props and gives them no bulk ids", () => {
+    const href = preparationHref({
+      collection: "plain-theme",
+      pack: "chairs",
+      revision: "c".repeat(64),
+    });
     const result = browserResult({
       cards: [],
       recordCount: 0,
@@ -599,7 +605,7 @@ describe("grouped prop browser", () => {
           packCount: 2,
           preparedCount: 12,
           preparedPacks: [{ id: "chairs", label: "Plain chairs", preparedCount: 12 }],
-          preparationHref: "/manager/assets/add?collection=plain-theme",
+          preparationHref: href,
         },
       ],
     });
@@ -609,7 +615,9 @@ describe("grouped prop browser", () => {
     expect(html).not.toContain("No deployed props match");
     expect(html).toContain('<details class="prop-preparation" open>');
     expect(html).toContain("Collections not installed");
-    expect(html).toContain('href="/manager/assets/add?collection=plain-theme">Art intake</a>');
+    expect(html).toContain(`href="${href.replaceAll("&", "&amp;")}">Art intake</a>`);
+    expect(html).toContain("Review does not install them.");
+    expect(html).not.toContain("opens the general upload");
     expect(html).not.toContain("data-prop-browser-card=");
     expect(html).not.toMatch(/<input[^>]*name="ids"/u);
     expect(html).not.toContain("Can place.");
@@ -617,6 +625,87 @@ describe("grouped prop browser", () => {
     expect(html).toContain("A host must configure and build this collection before use.");
     expect(html).not.toContain("0 results");
     expect(html).not.toContain('action="/manager/assets/props/publish-new"');
+  });
+
+  it("shows verified whole-original pack evidence only on detail and keeps compiled identity", () => {
+    const revision = "b".repeat(64);
+    const asset = browserAsset();
+    asset.origin = {
+      ...asset.origin,
+      pack: { id: "compiled-chairs", label: "Compiled chairs" },
+      confirmedOriginalPacks: [{ id: "original-furniture", label: "Plain furniture" }],
+      lineage: { state: "verified-original", sourceRevision: revision },
+    };
+    const html = renderPropAssetDetail({ ...detail(), ...asset });
+    expect(html).toContain("Compiled source:");
+    expect(html).toContain("Compiled chairs");
+    expect(html).toContain("Verified original pack:");
+    expect(html).toContain("Plain furniture");
+    expect(html).not.toContain("Whole asset source match verified");
+    expect(html).not.toContain(revision);
+    const cards = renderPropAssetList(
+      browserResult({
+        cards: [
+          {
+            key: "one",
+            kind: "standalone",
+            name: asset.displayName,
+            selectedId: asset.id,
+            variants: [asset],
+            variantCount: 1,
+            recordCount: 1,
+          },
+        ],
+      }),
+      filter,
+      { categories },
+    ).match(/<article class="prop-card"[\s\S]*?<\/article>/u)![0];
+    expect(cards).not.toContain("Plain furniture");
+    expect(cards).not.toContain("Source evidence");
+    expect(cards).not.toContain(revision);
+  });
+
+  it("retains useful verified evidence when no original pack is named", () => {
+    const asset = browserAsset();
+    asset.origin = {
+      ...asset.origin,
+      lineage: { state: "verified-original", sourceRevision: "b".repeat(64) },
+    };
+    const html = renderPropAssetDetail({ ...detail(), ...asset });
+    expect(html).toContain("Whole asset source match verified");
+    expect(html).not.toContain("Verified original pack:");
+    expect(html).not.toContain("b".repeat(64));
+  });
+
+  it.each([
+    ["derived-verified", "Partial ancestry verified"],
+    ["recorded-source-definition", "Source definition recorded"],
+    ["candidate", "Original source match unconfirmed"],
+    ["unknown", "Original source unknown"],
+  ] as const)("keeps %s evidence distinct from a verified whole original", (state, label) => {
+    const asset = browserAsset();
+    asset.origin = {
+      ...asset.origin,
+      confirmedOriginalPacks: [{ id: "not-a-whole-original", label: "Must stay hidden" }],
+      lineage: { state, sourceRevision: "b".repeat(64) },
+    };
+    const html = renderPropAssetDetail({ ...detail(), ...asset });
+    expect(html).toContain(label);
+    expect(html).not.toContain("Verified original pack");
+    expect(html).not.toContain("Must stay hidden");
+    expect(html).not.toContain("b".repeat(64));
+  });
+
+  it("escapes newly surfaced original-pack labels", () => {
+    const asset = browserAsset();
+    asset.origin = {
+      ...asset.origin,
+      confirmedOriginalPacks: [{ id: "plain-original", label: "Plain & <woven>" }],
+      lineage: { state: "verified-original", sourceRevision: "b".repeat(64) },
+    };
+    const html = renderPropAssetDetail({ ...detail(), ...asset });
+    expect(html).toContain("Plain &amp; &lt;woven&gt;");
+    expect(html).not.toContain("Plain & <woven>");
   });
 
   it("puts the actionable review warning on the card and keeps full policy on detail", () => {
