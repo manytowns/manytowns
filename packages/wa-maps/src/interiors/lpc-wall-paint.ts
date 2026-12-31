@@ -349,33 +349,21 @@ export interface LpcFloorPlanShell {
   wallCells: ReadonlySet<string>;
 }
 
-/**
- * Stamp a walled interior of ANY rectilinear shape from its floor plan:
- * several rooms, corridors and doorways in one composite-wall pass. Walls
- * are derived from the floor, one cell around every floor cell and
- * `northRows` deep on its north side, so a doorway is simply a floor
- * rectangle joining two rooms and its jambs, lintel face and trims resolve
- * with the rest. Floor on the map edge is an exit and gets no wall beyond
- * it. Cells that are neither floor nor wall stay void.
- *
- * The wall sheet's limits apply (lpc-wall-plan.ts): a wall between two
- * floors must be at least two cells thick side to side, and three rows deep
- * where a room lies north of another (its south wall plus the lower room's
- * two-row band). Geometry the sheet cannot draw throws before anything
- * paints.
- */
-export function stampLpcFloorPlan(
-  room: RoomBuilder,
-  options: LpcFloorPlanOptions,
+/** Derive the shared physical shell before choosing how its art is painted. */
+export function floorPlanCells(
+  room: Pick<RoomBuilder, "width" | "height">,
+  areas: readonly { rect: TileRectV1 }[],
+  northRows: number,
 ): LpcFloorPlanShell {
-  const northRows = options.northRows ?? 2;
   if (!Number.isSafeInteger(northRows) || northRows < 1) {
-    throw new RangeError(`stampLpcFloorPlan northRows must be a positive integer, got ${northRows}`);
+    throw new RangeError(
+      `stampLpcFloorPlan northRows must be a positive integer, got ${northRows}`,
+    );
   }
-  if (options.areas.length === 0) throw new RangeError("stampLpcFloorPlan needs at least one area");
+  if (areas.length === 0) throw new RangeError("stampLpcFloorPlan needs at least one area");
 
   const floorCells = new Set<string>();
-  for (const [index, area] of options.areas.entries()) {
+  for (const [index, area] of areas.entries()) {
     const { x, y, width, height } = area.rect;
     for (const [name, value] of Object.entries({ x, y, width, height })) {
       if (!Number.isSafeInteger(value)) {
@@ -412,6 +400,31 @@ export function stampLpcFloorPlan(
       }
     }
   }
+
+  return { floorCells, wallCells };
+}
+
+/**
+ * Stamp a walled interior of ANY rectilinear shape from its floor plan:
+ * several rooms, corridors and doorways in one composite-wall pass. Walls
+ * are derived from the floor, one cell around every floor cell and
+ * `northRows` deep on its north side, so a doorway is simply a floor
+ * rectangle joining two rooms and its jambs, lintel face and trims resolve
+ * with the rest. Floor on the map edge is an exit and gets no wall beyond
+ * it. Cells that are neither floor nor wall stay void.
+ *
+ * The wall sheet's limits apply (lpc-wall-plan.ts): a wall between two
+ * floors must be at least two cells thick side to side, and three rows deep
+ * where a room lies north of another (its south wall plus the lower room's
+ * two-row band). Geometry the sheet cannot draw throws before anything
+ * paints.
+ */
+export function stampLpcFloorPlan(
+  room: RoomBuilder,
+  options: LpcFloorPlanOptions,
+): LpcFloorPlanShell {
+  const northRows = options.northRows ?? 2;
+  const { floorCells, wallCells } = floorPlanCells(room, options.areas, northRows);
 
   const binding = lpcCompositeBindingFor(options.material, {
     faceRows: northRows - 1,

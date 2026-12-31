@@ -1,9 +1,4 @@
-import {
-  importedColors,
-  PACK_LPCT_BRICKS,
-  PACK_LPCT_FLOORS,
-  PACK_LPCT_WALLS,
-} from "../../packs/lpc-imported.ts";
+import { PACK_LPCT_FLOORS, PACK_LPCT_WALLS } from "../../packs/lpc-imported.ts";
 import { PROPS } from "../../packs/prop-prefabs.ts";
 import {
   BACK_WALL_ROWS,
@@ -20,8 +15,11 @@ import {
   type InteriorFinish,
   type Stamp,
 } from "../interiors/dressing.ts";
-import { LPC_WALL_MATERIALS, lpcWallMaterialById } from "../interiors/lpc-wall-materials.ts";
 import { stampLpcFloorPlan } from "../interiors/lpc-wall-paint.ts";
+import { stampGameRoomMaterials } from "../interiors/game-room-materials.ts";
+import { gameRoomMaterials } from "../game-props.ts";
+import { BOARDS, roomFloorChoices, roomWallChoices } from "./room-materials.ts";
+export { BOARDS, ROOM_FLOORS, ROOM_WALLS } from "./room-materials.ts";
 import { cellKey } from "../interiors/lpc-wall-plan.ts";
 import type { RoomBuilder } from "../builder.ts";
 import { stretched } from "../stretch.ts";
@@ -40,24 +38,11 @@ import {
 } from "./map-plan.ts";
 import { builtAreas } from "./zones.ts";
 
-export const BOARDS = "Boards";
 export const FLOOR_TILE = ".";
-
-/** Floors a room can have. Left out are the pavings the sheet draws with see-through
- * joints, and its kerbs and trims, which are edges and no floor. */
-export const ROOM_FLOORS: readonly string[] = [
-  BOARDS,
-  ...Object.keys(importedColors(PACK_LPCT_BRICKS, "Terrains (legacy)")).filter((name) =>
-    /^(?:Cobble_[12]|Pavers|Square_Brick|Fanstones?|Brick)_/u.test(name),
-  ),
-];
 
 /** How many rugs there are to pick from. The sheet does not name them. */
 export const ROOM_RUGS = PACK_LPCT_FLOORS.pack.wangSets.find((set) => set.name === "Rugs")!.colors
   .length;
-
-/** Walls a room can have: those with a face drawn. */
-export const ROOM_WALLS = LPC_WALL_MATERIALS.filter(({ facesDrawn }) => facesDrawn);
 
 /** One floor as rectangles: runs of tiles, joined where the row below has the same. */
 export function floorRuns(tiles: readonly string[], letter = FLOOR_TILE): PlanRect[] {
@@ -110,18 +95,33 @@ export function compileRoomPlan(
     })),
     { name: plan.floor, runs: [...floorRuns(plan.tiles), doorway] },
   ];
-  const shell = stampLpcFloorPlan(room, {
-    material: lpcWallMaterialById(plan.walls),
-    pack: PACK_LPCT_WALLS.pack,
-    northRows: BACK_WALL_ROWS,
-    // The doorway is the map-edge tiles the way out covers.
-    areas: floors.flatMap(({ name, runs }) =>
-      runs.map((r) => ({
-        rect: { x: r.x, y: r.y, width: r.w, height: r.h },
-        floor: floorOf(name),
-      })),
-    ),
+  const materials = gameRoomMaterials();
+  const wall = roomWallChoices(materials).find(({ id }) => id === plan.walls);
+  if (!wall) throw new Error(`unknown room walls ${JSON.stringify(plan.walls)}`);
+  const choices = roomFloorChoices(materials);
+  const areas = floors.flatMap(({ name, runs }) => {
+    const choice = choices.find(({ id }) => id === name);
+    if (!choice) throw new Error(`unknown room floor ${JSON.stringify(name)}`);
+    return runs.map((r) => ({
+      rect: { x: r.x, y: r.y, width: r.w, height: r.h },
+      choice,
+    }));
   });
+  const shell =
+    wall.kind === "game" || areas.some(({ choice }) => choice.kind === "game")
+      ? stampGameRoomMaterials(room, { areas, wall, northRows: BACK_WALL_ROWS })
+      : stampLpcFloorPlan(room, {
+          material: wall.material,
+          pack: PACK_LPCT_WALLS.pack,
+          northRows: BACK_WALL_ROWS,
+          // The doorway is the map-edge tiles the way out covers.
+          areas: floors.flatMap(({ name, runs }) =>
+            runs.map((r) => ({
+              rect: { x: r.x, y: r.y, width: r.w, height: r.h },
+              floor: floorOf(name),
+            })),
+          ),
+        });
   const drawn = (x: number, y: number) =>
     shell.floorCells.has(cellKey(x, y)) || shell.wallCells.has(cellKey(x, y));
   // Whatever is neither floor nor wall is shut.
