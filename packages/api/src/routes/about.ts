@@ -211,7 +211,7 @@ const STYLE = `<style>
   .town .setting-preview h3 a{text-decoration:none}
   .town .setting-preview h3 a:hover{text-decoration:underline}
   .setting-preview h3 a::after{content:" →";font:1rem var(--font-body)}
-  .setting-preview .coming{color:var(--do-ink);font-size:.86rem;font-weight:700}
+  .setting-preview .setting-action{color:var(--do-ink);font-size:.86rem;font-weight:700}
   .setting-preview .notice{font-size:.8rem;color:var(--do-dim-strong)}
   .setting-preview .notice p{margin:0;overflow-wrap:anywhere}
   .setting-preview .notice summary{width:fit-content;padding:.35rem 0;color:var(--do-ink);text-decoration:underline;cursor:pointer}
@@ -348,7 +348,7 @@ const settingPreview = (one: Setting): string => {
   const pictures = art("banner") + art("logo");
   return `<li class="setting-preview">
     <h3><a href="/settings/${encodeURIComponent(one.setting)}">${pictures ? `<span class="setting-art">${pictures}</span>` : ""}${esc(one.name)}</a></h3>
-    ${one.home ? "" : '<p class="coming">Coming soon</p>'}
+    <p class="setting-action"><a href="/settings/${encodeURIComponent(one.setting)}">Explore setting</a></p>
     ${(one.about ?? "")
       .split("\n")
       .filter(Boolean)
