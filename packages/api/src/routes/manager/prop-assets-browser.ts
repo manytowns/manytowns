@@ -8,6 +8,7 @@ import type {
   PropAssetCollectionSummary,
   PropAssetInclusion,
   PropAssetEffectiveUse,
+  PropAssetOrigin,
   PropAssetSummary,
   PropAssetUseDecision,
 } from "./prop-assets.ts";
@@ -17,6 +18,14 @@ const INCLUSION_LABELS: Record<PropAssetInclusion["state"], string> = {
   available: "Available to prepare",
   "awaiting-review": "Awaiting review",
   blocked: "Blocked",
+};
+
+const LINEAGE_LABELS: Record<NonNullable<PropAssetOrigin["lineage"]>["state"], string> = {
+  "verified-original": "Whole asset source match verified",
+  "derived-verified": "Partial ancestry verified",
+  "recorded-source-definition": "Source definition recorded",
+  candidate: "Original source match unconfirmed",
+  unknown: "Original source unknown",
 };
 
 export interface PropBrowserPresentation {
@@ -56,12 +65,22 @@ function effectiveUse(use: PropAssetEffectiveUse, expanded = false): string {
 export function renderPropUseSummary(asset: PropAssetSummary): string {
   if (!asset.effectiveUse) return "";
   const origin = asset.origin
-    ? `<p><b>${esc(asset.origin.label)}</b> · ${esc(asset.origin.collection.label)} · ${esc(asset.origin.pack.label)}</p>`
+    ? `<p><b>Compiled source:</b> ${esc(asset.origin.label)} · ${esc(asset.origin.collection.label)} · ${esc(asset.origin.pack.label)}</p>`
     : "";
+  const lineage = asset.origin?.lineage;
+  const originalPacks =
+    lineage?.state === "verified-original" ? asset.origin?.confirmedOriginalPacks : undefined;
+  const original = originalPacks?.length
+    ? `<p><b>Verified original ${originalPacks.length === 1 ? "pack" : "packs"}:</b> ${originalPacks.map(({ label }) => esc(label)).join(", ")}</p>`
+    : "";
+  const evidence =
+    lineage && !originalPacks?.length
+      ? `<p><b>Source evidence:</b> ${LINEAGE_LABELS[lineage.state]}</p>`
+      : "";
   const inclusion = asset.inclusion
     ? `<div class="prop-card-state">${inclusionStatus(asset.inclusion)}</div><p>${esc(asset.inclusion.explanation)}</p>`
     : "";
-  return `<div class="panel panel-full prop-browser"><h2>Where this art can be used</h2>${origin}${inclusion}${effectiveUse(asset.effectiveUse, true)}</div>`;
+  return `<div class="panel panel-full prop-browser"><h2>Where this art can be used</h2>${origin}${original}${evidence}${inclusion}${effectiveUse(asset.effectiveUse, true)}</div>`;
 }
 
 export function propVariantLabel(asset: PropAssetBrowserAsset): string {
@@ -187,7 +206,7 @@ export function renderPropBrowserCollections(
 ): string {
   const available = collections.filter((collection) => !collection.inclusion.included);
   if (!available.length) return "";
-  return `<details class="prop-preparation"${expanded ? " open" : ""}><summary>Collections not installed</summary><p class="prop-browser-legend">These are source collections, not props you can place here. Art intake opens the general upload and pack tools.</p><ul class="prop-preparation-list">${available
+  return `<details class="prop-preparation"${expanded ? " open" : ""}><summary>Collections not installed</summary><p class="prop-browser-legend">These are source collections, not props you can place here. Review does not install them.</p><ul class="prop-preparation-list">${available
     .map((collection) => {
       const href = preparationHref(collection.preparationHref);
       const boundary =

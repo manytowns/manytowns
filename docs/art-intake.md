@@ -12,6 +12,12 @@ These choices use the current deployment/database scope. They do not introduce p
 The prop service's collection metadata describes preparation and inclusion separately; a prepared pack
 is not automatically an authorized runtime collection.
 
+A collection's preparation link keeps the authorized collection and pack selection. A collection
+with several packs asks which one to review. The pack page compares the chosen local folder with
+the original image and definition digests supplied by that configured layer, including skipped
+sheets. Unknown or stale selections return to Props. Opening a different folder cannot silently
+change the selected pack. Later edits retain the matched original baseline and still await review.
+
 ## One prop
 
 The in-game **Add your art** action opens `/chat/art` using the existing room session. The staff
@@ -34,7 +40,7 @@ The pack page is an application adapter derived from the existing local `dropped
 editor described in that workflow. That local file was not a tracked CLI template: `dropped-art.ts`
 and `dropped_art.py` do not read or generate an editor. The application now has one tracked review
 adapter, `packages/api/src/routes/manager/art-sheet-review.html`, and exports that exact adapter as
-an offline `look.html`. The CLI importer remains unchanged. Both editors exchange the same
+an offline `look.html`. Both editors exchange the same
 `art-sheet@1` sidecars; there is no second importer or translated definition format.
 
 Select a local prepared folder. The page shows source boxes, stable record IDs, names, family/group,
@@ -44,11 +50,14 @@ the existing editor controls; roof definitions are preserved in the bundle. Orig
 not repainted or cropped by this editor. **Add box** also works from a keyboard: it creates a new
 stable ID with a bounded initial rectangle, selects that record and focuses its name. The pixel
 fields then set its exact geometry.
+A whole sheet already marked as omitted keeps that decision. Its existing note is shown when
+selected, and adding boxes is disabled; the editor does not turn it into importable art.
 
 `about.json` supplies the nearest pack label, credit, source URL and license when present. Missing
-values remain unknown. Existing `lineage.json` files are retained byte-for-byte, without interpreting
-them as an approval. A sanitized source-origin projection is a separate service handoff; the page
-never enumerates a private source library.
+values remain unknown. Existing `lineage.json`, `omissions.json` and `source-baseline.json` files
+are retained byte-for-byte at their original relative paths, without interpreting them as approval.
+Other JSON files are not swept into the bundle. The configured layer supplies the authorized
+collection context; the page never enumerates a private source library.
 
 The page compares the recorded source hash with the bytes actually selected. A changed picture keeps
 its IDs and geometry, with a clear request to compare it again. Missing older bytes stay missing:
@@ -71,7 +80,8 @@ provides downloads otherwise. **Export review bundle** creates an ordinary ZIP c
 - Initial definitions under hidden `.review-before/`, using `.definition.json` names. Matching initial
   pictures are included when available. The normal importer ignores these hidden baseline pictures;
   baseline definitions cannot shadow a current sidecar.
-- Existing `about.json` and opaque `lineage.json` files from the selected folder.
+- Existing `about.json` and opaque `lineage.json`, `omissions.json` and `source-baseline.json`
+  evidence from the selected folder, with their relative paths retained.
 - The same offline `look.html`, instructions and a `review.json` preparation report. Its state is
   `awaiting-review`; source changes, removed initial IDs and missing baseline pictures remain explicit.
 
@@ -84,6 +94,24 @@ boxes and controls. Feed accepted current PNG/sidecar files through the establis
 workflow in an isolated game/build checkout. Run its existing validation and rights/review steps.
 Adding a theme/pack can require game configuration, generated assets and the normal release branch;
 this browser does not bypass those requirements or deploy anything.
+
+For an unapproved pack, use the existing importer's preparation-only path in an isolated checkout
+with the copied files under `dropped-art/`:
+
+```bash
+python3 packages/wa-maps/tools/dropped_art.py --prepare-only
+```
+
+This calls `dropped_art.prepare(sheets, input_folder, output_repository)`, the same output generator
+used by the legacy importer. It replaces generated `games/dropped-art/assets` and prop definitions
+and emits the same PNG atlases, credits, catalog, regions and applicable pieces/grounds. It writes no
+approval ledger and refuses to replace an existing approval path. Invalid or extra command arguments
+fail before reading or changing inputs. The normal command retains its existing approval handoff;
+use preparation-only for work that still awaits owner review.
+
+Validate these outputs with the existing `game_props.load_sources` and normal downstream build.
+Without genuine approval, the downstream build must stop at the missing approval ledger. A local
+preparation result is not a successful approved runtime build and must not be described as one.
 
 ## Local preview and checks
 

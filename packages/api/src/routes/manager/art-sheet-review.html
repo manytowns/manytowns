@@ -353,6 +353,7 @@
       const MAX_BYTES = 96 * 1024 * 1024;
       const MAX_PIXELS = 64 * 1024 * 1024;
       const viewerSource = "<!doctype html>\n" + document.documentElement.outerHTML;
+      const preparation = JSON.parse(document.body?.dataset.preparation ?? "null");
       if (location.protocol === "file:") document.querySelector("header a").hidden = true;
       const KINDS = [
         ["floor", "Stands on the floor"],
@@ -380,6 +381,7 @@
       let zoom = 2;
       let sourceFiles = new Map();
       let brokenNotes = [];
+      let preparationMatched = !preparation;
       const digest = async (bytes) =>
         [...new Uint8Array(await crypto.subtle.digest("SHA-256", bytes))]
           .map((n) => n.toString(16).padStart(2, "0"))
@@ -390,6 +392,19 @@
         !/[\\:\u0000-\u001f\u007f]/.test(path) &&
         !path.startsWith("/") &&
         path.split("/").every((part) => part && part !== "." && part !== "..");
+      const isReviewEvidence = (path) =>
+        safePath(path) && /(^|\/)(about|lineage|omissions|source-baseline)\.json$/i.test(path);
+      function matchesPreparationSources(actual, expected) {
+        const ordered = (sources) =>
+          [...sources]
+            .sort((a, b) => (a.key < b.key ? -1 : a.key > b.key ? 1 : 0))
+            .map(({ key, definitionSha256, imageSha256 }) => ({
+              key,
+              definitionSha256,
+              imageSha256,
+            }));
+        return JSON.stringify(ordered(actual)) === JSON.stringify(ordered(expected));
+      }
       const recordsOf = (sheet) =>
         ["things", "grounds", "joining", "roofs"].flatMap((kind) =>
           (sheet[kind] ?? []).map((one) => ({ kind, one })),
@@ -518,7 +533,9 @@
           ),
         );
         $("save").disabled =
-          !sheets.some(isChanged) || Boolean(issues.length || brokenNotes.length || invalid.length);
+          !sheets.some(isChanged) ||
+          !preparationMatched ||
+          Boolean(issues.length || brokenNotes.length || invalid.length);
         area.replaceChildren(
           make("p", {
             textContent: sheets.length
@@ -529,6 +546,15 @@
             textContent:
               "Files stay on your computer. Review and export do not add runtime props or record art approval.",
           }),
+          ...(preparation && sheets.length && !preparationMatched
+            ? [
+                make("p", {
+                  className: "bad",
+                  textContent:
+                    "This folder does not match the chosen pack. Open its prepared folder, or return to Props and start again.",
+                }),
+              ]
+            : []),
           ...(changed
             ? [
                 make("p", {
@@ -574,8 +600,10 @@
             .map((text) => make("p", { className: "bad", textContent: text })),
         );
         $("bundle").disabled =
-          !sheets.length || Boolean(issues.length || brokenNotes.length || invalid.length);
-        $("add-box").disabled = !open || Boolean(invalid.length);
+          !sheets.length ||
+          !preparationMatched ||
+          Boolean(issues.length || brokenNotes.length || invalid.length);
+        $("add-box").disabled = !open || Boolean(open.sheet.skip || invalid.length);
       }
 
       // ---- opening ----
@@ -618,11 +646,21 @@
             continue;
           }
           try {
-            const originalText = await (await beside.get()).text();
+            const definitionFile = await beside.get();
+            if (definitionFile.size > 2 * 1024 * 1024)
+              throw new Error("That definition is too large to review.");
+            const definitionBytes = new Uint8Array(await definitionFile.arrayBuffer());
+            const originalText = new TextDecoder().decode(definitionBytes);
             const baseline = by.get(
               ".review-before/" + beside.path.replace(/\.sheet\.json$/i, ".definition.json"),
             );
-            const baselineText = baseline ? await (await baseline.get()).text() : originalText;
+            const baselineFile = baseline ? await baseline.get() : null;
+            if (baselineFile?.size > 2 * 1024 * 1024)
+              throw new Error("The original definition is too large to compare.");
+            const baselineBytes = baselineFile
+              ? new Uint8Array(await baselineFile.arrayBuffer())
+              : definitionBytes;
+            const baselineText = new TextDecoder().decode(baselineBytes);
             if (baselineText.length > 2 * 1024 * 1024)
               throw new Error("The original definition is too large to compare.");
             if (originalText.length > 2 * 1024 * 1024)
@@ -677,6 +715,8 @@
               expectedHash: /^[0-9a-f]{64}$/.test(sheet.picture ?? "") ? sheet.picture : null,
               original,
               originalText: baselineText,
+              originalBytes: baselineBytes,
+              baselineDefinitionSha256: await digest(baselineBytes),
               saved: write(sheet),
               before: [],
             });
@@ -686,6 +726,22 @@
           }
         }
         found.sort((a, b) => a.path.localeCompare(b.path, undefined, { numeric: true }));
+        preparationMatched =
+          !preparation ||
+          matchesPreparationSources(
+            await Promise.all(
+              found.map(async (entry) => ({
+                key:
+                  "sheet:" +
+                  (await digest(
+                    new TextEncoder().encode(preparation.sheetKeyDomain + entry.original.id),
+                  )),
+                definitionSha256: entry.baselineDefinitionSha256,
+                imageSha256: entry.actualHash,
+              })),
+            ),
+            preparation.pack.sources,
+          );
         for (const old of sheets) if (old.image) URL.revokeObjectURL(old.image.src);
         sheets = found;
         sourceFiles = by;
@@ -839,7 +895,7 @@
         Math.min(tile, height),
       ];
       $("add-box").onclick = () => {
-        if (!open || invalidDrafts().length) return;
+        if (!open || open.sheet.skip || invalidDrafts().length) return;
         let id;
         change((sheet) => {
           id = freshId();
@@ -1098,7 +1154,7 @@
       ];
 
       $("sheet").onpointerdown = (event) => {
-        if (event.button !== 0 || !open) return;
+        if (event.button !== 0 || !open || open.sheet.skip) return;
         const { grip } = event.target.dataset;
         const id = event.target.dataset.id;
         if (id && !event.altKey) {
@@ -1194,7 +1250,7 @@
         $("save").disabled = !changed;
         $("save").textContent = changed > 1 ? `Save ${changed} definitions` : "Save definitions";
         const choice = $("choose-prop");
-        choice.disabled = !open;
+        choice.disabled = !open || Boolean(open.sheet.skip);
         const selected = picked.size === 1 ? [...picked][0] : "";
         choice.replaceChildren(
           make("option", { value: "", textContent: "Choose a stable prop ID" }),
@@ -1211,6 +1267,22 @@
       function drawSide() {
         const side = $("side");
         if (!open) return side.replaceChildren();
+        if (open.sheet.skip)
+          return side.replaceChildren(
+            make(
+              "section",
+              { className: "omitted-sheet", role: "note" },
+              make("h2", { textContent: "Omitted from import" }),
+              make("p", {
+                textContent:
+                  "This whole sheet is omitted. Add box is off because new props on it would also be left out.",
+              }),
+              ...(typeof open.sheet.notes === "string" && open.sheet.notes
+                ? [make("p", { textContent: open.sheet.notes })]
+                : []),
+            ),
+            creditsPanel(open),
+          );
         const ids = [...picked];
         const chosen = ids.map(find).filter(Boolean);
         if (!chosen.length) {
@@ -1622,6 +1694,13 @@
         if (!sheets.length) return;
         reviewInfo();
         if ($("bundle").disabled) return;
+        const exportSheets = sheets.map((entry) => ({
+          ...entry,
+          sheet: structuredClone(entry.sheet),
+          original: structuredClone(entry.original),
+          originalBytes: entry.originalBytes.slice(),
+        }));
+        const exportSourceFiles = new Map(sourceFiles);
         $("bundle").disabled = true;
         say("Preparing a private review bundle…");
         await new Promise((resolve) => setTimeout(resolve, 0));
@@ -1636,20 +1715,20 @@
               included.add(path);
             }
           };
-          for (const entry of sheets) {
+          for (const entry of exportSheets) {
             add(entry.path, new Uint8Array(await entry.source.arrayBuffer()));
             add(entry.beside.path, encoder.encode(write(entry.sheet)));
             add(
               ".review-before/" + entry.beside.path.replace(/\.sheet\.json$/i, ".definition.json"),
-              encoder.encode(entry.originalText),
+              entry.originalBytes,
             );
             let baselinePictureAvailable = false;
             if (entry.original.picture === entry.actualHash) {
               add(".review-before/" + entry.path, new Uint8Array(await entry.source.arrayBuffer()));
               baselinePictureAvailable = true;
-            } else if (sourceFiles.has(".review-before/" + entry.path)) {
+            } else if (exportSourceFiles.has(".review-before/" + entry.path)) {
               const beforeBytes = await (
-                await sourceFiles.get(".review-before/" + entry.path).get()
+                await exportSourceFiles.get(".review-before/" + entry.path).get()
               ).arrayBuffer();
               if ((await digest(beforeBytes)) !== entry.original.picture)
                 throw new Error("The earlier picture does not match its recorded hash.");
@@ -1671,11 +1750,11 @@
                 .filter((id) => !recordsOf(entry.sheet).some(({ one }) => one.id === id)),
             });
           }
-          for (const [path, file] of sourceFiles) {
-            if (/(^|\/)(about|lineage)\.json$/i.test(path)) {
+          for (const [path, file] of exportSourceFiles) {
+            if (isReviewEvidence(path)) {
               const data = await file.get();
               if (data.size > 2 * 1024 * 1024)
-                throw new Error("A provenance file is too large for this bundle.");
+                throw new Error("A review evidence file is too large for this bundle.");
               add(path, new Uint8Array(await data.arrayBuffer()));
             }
           }
@@ -1688,6 +1767,16 @@
                   schemaVersion: "art-intake-review@1",
                   state: "awaiting-review",
                   activation: "requires-build-inclusion-and-publication-checks",
+                  ...(preparation
+                    ? {
+                        preparation: {
+                          collectionId: preparation.collection.id,
+                          packId: preparation.pack.id,
+                          sourceRevision: preparation.pack.sourceRevision,
+                          baseline: "matched",
+                        },
+                      }
+                    : {}),
                   sheets: report,
                 },
                 null,
@@ -1704,9 +1793,7 @@
           const url = URL.createObjectURL(zipFiles(files));
           make("a", { href: url, download: "art-review-bundle.zip" }).click();
           setTimeout(() => URL.revokeObjectURL(url), 10000);
-          say(
-            "Review bundle downloaded. It awaits owner review and a later build; runtime art is unchanged.",
-          );
+          say("Review bundle downloaded.");
         } catch (error) {
           say(error.message || "The bundle could not be made.");
         } finally {

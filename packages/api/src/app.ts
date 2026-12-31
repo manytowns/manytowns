@@ -8,6 +8,7 @@ import { movingProps } from "./asset-registry/moving-props.ts";
 import { seatList } from "./asset-registry/seats.ts";
 import { withPropsOf, type PropLists } from "./asset-registry/game-props.ts";
 import { loadWorldPropManifest, type WorldPropManifest } from "./asset-registry/prop-manifest.ts";
+import { loadConfiguredPropBrowserMetadata } from "./asset-registry/prop-browser-metadata.ts";
 import {
   loadPropPresentationTaxonomy,
   type PropPresentationTaxonomy,
@@ -128,6 +129,12 @@ export function buildApp(deps: AppDeps) {
   const { config, db, game = NO_GAME } = deps;
   useGameCharacters(game.characterParts);
   const { manifest: worldPropManifest, taxonomy: worldPropTaxonomy } = propListsOf(deps, game);
+  const propBrowserMetadata = loadConfiguredPropBrowserMetadata({
+    game: game.name,
+    props: game.props,
+    manifest: worldPropManifest,
+  });
+  const metadataProblems = propBrowserMetadata.diagnostics.filter((code) => code !== "missing");
   // ONE resolver for the whole app so the staff Releases page and the player
   // News feed share a single cache — and therefore a single outbound call per
   // TTL — and can never disagree about what is live.
@@ -159,6 +166,8 @@ export function buildApp(deps: AppDeps) {
     },
   });
 
+  if (metadataProblems.length)
+    app.log.warn({ codes: metadataProblems }, "Some prop browser metadata was ignored.");
   app.get("/healthz", async () => ({ ok: true }));
 
   // Public live-version projection (Traefik routes it on the play origin) and
@@ -397,6 +406,7 @@ export function buildApp(deps: AppDeps) {
         plotClaims,
         plotAuthoring,
         parts,
+        propBrowserMetadata,
       );
     },
     { prefix: "/manager" },
