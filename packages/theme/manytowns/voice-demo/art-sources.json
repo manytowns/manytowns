@@ -218,7 +218,8 @@
     "props-reviewed-medieval",
     "props-reviewed-city-inside",
     "props-trees",
-    "props-doors"
+    "props-doors",
+    "props-reviewed-interior"
   ],
   "door": {
     "closed": "door-closed.png",
@@ -235,6 +236,30 @@
   "listenerFrames": {
     "front": "listener.png",
     "east": "listener-east.png",
-    "west": "listener-west.png"
+    "west": "listener-west.png",
+    "north": "listener-north.png"
+  },
+  "listenerWalk": {
+    "file": "listener-walk.png",
+    "frameWidth": 64,
+    "frameHeight": 64,
+    "columns": 9,
+    "rows": 4,
+    "directions": ["north", "west", "south", "east"],
+    "idleColumn": 0,
+    "walkingColumns": [1, 2, 3, 4, 5, 6, 7, 8],
+    "changes": "Additional native frames from the same seven credited listener layers, with consistent feet and ground shadow."
+  },
+  "fire": {
+    "prefab": "BRICK_HEARTH_BURNING_A",
+    "at": [64, 120],
+    "bounds": [48, 96, 32, 32],
+    "source": "assets/map-sheets/tilesets/props-reviewed-interior.8e8c2b1b22c31c82.png",
+    "sha256": "ae66661fc9e08d5ed9eb5e8ea74c6ab82162c60b21cebd53c2b2ba59de8da647",
+    "crop": [443, 69, 32, 32],
+    "license": "CC-BY-SA-3.0",
+    "url": "https://opengameart.org/content/lpc-house-interior-and-decorations",
+    "creditFile": "assets/map-sheets/credits/lpc-house-interior-and-decorations/LPC_house_interior/credits.txt",
+    "changes": "Native lit hearth replaces the left plant against the hall's north wall."
   }
 }

@@ -10,9 +10,16 @@ Door effects, copied unchanged from the engine, are CC0:
 door-open.mp3: wood-open.mp3, https://freesound.org/s/104533/ by skyumori
 door-close.mp3: wood-shut.mp3, https://freesound.org/s/266682/ by wjtaylor
 
+Ambient recordings:
+fire-v1.mp3 edits the engine's CC0 fire.mp3, https://freesound.org/s/263864/ by ceich93.
+wind-v1.mp3 was generated for Manytowns with OpenAI Sound and is dedicated to CC0
+as far as rights in this original generated recording are held.
+Both were trimmed, crossfaded into loops and levelled. ambience.json records the
+sources, edits, loop points and playback levels.
+
 LPC artwork
 
-scene.webp, listener.png, listener-east.png and listener-west.png use existing LPC tile and character art.
+scene.webp, listener.png, listener-north.png, listener-east.png, listener-west.png and listener-walk.png use existing LPC tile and character art.
 These images are shared under CC BY-SA 4.0:
 https://creativecommons.org/licenses/by-sa/4.0/
 
@@ -588,6 +595,63 @@ OpenGameArt.org: https://opengameart.org/users/deaths-darling
 
 ---
 License Note: OGA-BY 3.0 is a license based on CC-BY 3.0 that removes that license's restriction on technical measures that prevent redistribution of a work. You can read more about it here: https://opengameart.org/content/oga-by-30-faq
+
+---- lpc-house-interior-and-decorations/LPC_house_interior/credits.txt ----
+
+= Wooden floor(CC-BY-SA) =
+ * Horizontal wooden floor by Lanea Zimmerman (AKA Sharm)
+ * Horizontal wooden floor with hole by Lanea Zimmerman (AKA Sharm) and Tuomo Untinen
+ * Vertical wooden floor by Tuomo Untinen
+ * Vertical wooden floor with hole by Tuomo Untinen
+= Wooden wall topping (CC-BY-SA) =
+ * Tuomo Untinen
+= Pile of barrels =
+ * Based LPC base tiles by Lanea Zimmerman (AKA Sharm)
+= Decorational stuff (CC-BY-SA) =
+ * Green bottle
+ * Wine glass and bottle
+ * Hanging sacks
+ * Wall mounted rope and ropes
+ * Wall mounted swords
+ * Wall mounted kite shield
+ * Wall hole
+ By Tuomo Untinen
+ * Small sack from LPC farming tileset by Daniel Eddeland (http://opengameart.org/content/lpc- farming-tilesets-magic-animations-and-ui-elements)
+ * Purple bottles and gray lantern from Hyptosis Mage city
+ * Green and blue bottle by Tuomo Untinen
+= Wall clock (CC-BY-SA) =
+ * Lanea Zimmerman AKA Sharm
+ * Tuomo Untinen (Scaled down and animation)
+= Stone floor (CC-BY-SA)=
+ * Tuomo Untinen
+= Cobble stone floor (CC-BY-SA)=
+ * Based on LPC base tileset by Lanea Zimmerman (AKA Sharm)
+= Cabinets and kitchen stuff including metal stove(CC-BY-SA) =
+ * Based on LPC base tileset by Lanea Zimmerman (AKA Sharm)
+ * Cutboard is made by Hyptosis
+ * Sacks based on LPC farming tileset by Daniel Eddeland (http://opengameart.org/content/lpc- farming-tilesets-magic-animations-and-ui-elements)
+ * Spears by Tuomo Untinen
+ * Vertical chest by Tuomo Untinen based on LPC base tiles Lanea Zimmerman (AKA Sharm)
+Manuel Riecke (AKA MrBeast)
+= Skull (CC-BY-SA) =
+ * http://opengameart.org/content/lpc-dungeon-elements
+ * Graphical artist Lanea Zimmerman AKA Sharm
+ * Contributor William Thompson
+= pile sacks =
+ * LPC farming tileset by Daniel Eddeland (http://opengameart.org/content/lpc- farming-tilesets-magic-animations-and-ui-elements)
+= Pile of papers(CC-BY-SA) =
+ * Based on caeles papers
+= Armor shelves(CC-BY-SA) =
+ * Based on LPC base tileset by Lanea Zimmerman (AKA Sharm)
+ * Armors by: Adapted by Matthew Krohn from art created by Johannes Sjölund
+= Table lamp =
+  * Tuomo Untinen
+= Distiller =
+ * Table is from LPC base tileset by Lanea Zimmerman (AKA Sharm)
+ * Distiller by Tuomo Untinen
+= Fireplace =
+ * Tuomo Untinen
+ * Inspired by Lanea Zimmerman (AKA Sharm) Fireplace
 
 Door overlays
 

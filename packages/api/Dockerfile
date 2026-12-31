@@ -36,6 +36,8 @@ COPY packages/api packages/api
 COPY rpgjs/package.json rpgjs/package.json
 COPY rpgjs/src/shared/soundscape.ts rpgjs/src/shared/soundscape.ts
 COPY rpgjs/src/shared/spatial-audio.ts rpgjs/src/shared/spatial-audio.ts
+COPY rpgjs/src/shared/sound-paths.ts rpgjs/src/shared/sound-paths.ts
+COPY rpgjs/src/world/paths.ts rpgjs/src/world/paths.ts
 # The game the server runs, which starts the engine.
 COPY games/${GAME} games/${GAME}
 # The props of the setting it is played in, by their folder. Most games have none.

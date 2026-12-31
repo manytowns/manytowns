@@ -243,7 +243,7 @@ describe("/about", () => {
     const policy = String(headers["content-security-policy"]);
     expect(policy).toContain(`default-src 'none'; script-src ${sources.join(" ")};`);
     expect(policy).toContain(
-      "connect-src https://play.mill.example/theme/voice-demo/hall-v2.mp3 https://play.mill.example/theme/voice-demo/reader-v2.mp3 https://play.mill.example/theme/voice-demo/friend-v2.mp3 https://play.mill.example/theme/voice-demo/door-open.mp3 https://play.mill.example/theme/voice-demo/door-close.mp3;",
+      "connect-src https://play.mill.example/theme/voice-demo/hall-v2.mp3 https://play.mill.example/theme/voice-demo/reader-v2.mp3 https://play.mill.example/theme/voice-demo/friend-v2.mp3 https://play.mill.example/theme/voice-demo/door-open.mp3 https://play.mill.example/theme/voice-demo/door-close.mp3 https://play.mill.example/theme/voice-demo/fire-v1.mp3 https://play.mill.example/theme/voice-demo/wind-v1.mp3;",
     );
     expect(policy).toContain("form-action 'none'");
     expect(policy).not.toContain("connect-src 'self'");

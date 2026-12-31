@@ -95,22 +95,30 @@ small number of substantial visual moments, rather than another row of similarly
 ## Several conversations
 
 The opening links to a spatial voice example. A meeting about bridge repairs carries on in the hall
-while two characters compare a letter in the courtyard. A slider moves the listener between the
-groups. The wooden door starts closed and must be opened to cross. Moving changes the mix without
-restarting the scene.
+while two characters compare a letter in the courtyard. A character walks to a clicked or tapped
+place, or moves with arrow keys and WASD while the scene has focus. Furniture, people and walls block
+walking. The wooden door starts closed and must be opened to cross. A destination across a closed
+door takes the character to their side of it. Moving changes the mix without restarting the scene.
 The benefit is that a group can play several scenes at once, with nearby events still part of the place.
 
 Playback starts only after pressing Play and loops until stopped. All three recordings share one audio
 clock so the conversations stay together across loops. The recorded voices use the engine's distance,
 direction and wooden-door hearing model. Standing still beside either side for 1.5 seconds improves
 hearing through the closed door, as it does in a town. The Listen at door button moves to that side
-without crossing. Opening the door or moving resets listening. This is a staged example with
-generated voices, not a live conversation. It needs no microphone.
+without crossing. Opening the door or moving resets listening. Closing is refused while the character
+occupies the doorway. This is a staged example with generated voices, not a live conversation. It needs
+no microphone.
 
 The pictured door is a keyboard-accessible button as well as a visible object. It shares the toolbar
 action and a large touch target. With sound enabled, opening and closing use the town's existing
 wooden-door effects, heard from the door's position. The listener turns toward the door while
-listening from either side. Moving or opening it restores the usual pose.
+listening from either side. Walking faces the direction of travel. Touch scrolling stays available,
+and movement stops when focus leaves the scene or the page is hidden.
+
+A visible hearth supplies a quiet, located fire loop. Light wind fills the courtyard and is muffled
+indoors by the wall and door. Both start after Play, stop with the voices, and have a shared Fire & wind
+switch. An unavailable background recording leaves the conversations playing. The engine's sound-path
+model routes voices and the fire through the doorway rather than directly through the wall.
 
 The dialogue uses an 11.7-second common loop. Oversized gaps between turns and several quiet gaps
 inside the hall speech were shortened without changing the words or voices. The three versioned
@@ -136,13 +144,20 @@ research findings.
 The rendered revision was checked at 320, 390, 600, 768, 1024 and 1440 pixels, and with text enlarged
 to 200%. The adversarial browser pass found inherited page-header spacing inside the caption cards;
 the caption headings now reset that spacing. Play is visible about 462 pixels from the section's top
-on a 390-pixel phone. The slider, error message and transcript remain usable from a keyboard.
+on a 390-pixel phone. These measurements preceded the walking controls.
 
 The browser check also observed three sources starting at the same audio-clock time and continuing
-past two loops without being restarted. Moving the slider changes their gains without resetting the
-conversation. Stop ends all three, replay uses cached recordings, and a failed download offers a
+past two loops without being restarted. Moving the listener changes their gains without resetting the
+conversation. Stop ends the recordings, replay uses cached recordings, and a failed download offers a
 visible retry. No recordings are requested before Play. The final visual review found no remaining
 material usability blocker; these checks do not replace listening and playtesting with real people.
+
+The walking revision received fresh movement and browser reviews. Furniture-corner and narrow-gap
+findings were fixed, then 12,784 routes completed without missed targets, stalls or invalid positions.
+The browser pass checked click, keyboard and real touch input, both listening sides, occupied-door
+refusal, independent fire and wind loops, failed downloads, cached replay and hidden-page cleanup.
+It found no overflow from 320 to 1440 pixels or at 200% text, and the no-script fallback worked.
+Audio validation used browser measurements; subjective listening was unavailable.
 
 ## Second adversarial pass
 

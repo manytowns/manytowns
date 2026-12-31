@@ -98,7 +98,7 @@ with tempfile.TemporaryDirectory(prefix="voice-art-") as temporary:
     # Each group has an anchor, chairs, and traces of its conversation.
     scene.alpha_composite(prop("BRASS_SCONCE_LIT"), (64, 46))
     scene.alpha_composite(prop("BRASS_SCONCE_LIT"), (256, 46))
-    scene.alpha_composite(prop("POTTED_TREE_PLANT"), (32, 80))
+    scene.alpha_composite(prop("BRICK_HEARTH_BURNING_A"), (48, 96))
     scene.alpha_composite(prop("CARD_TABLE_CREAM"), (128, 144))
     scene.alpha_composite(prop("PAPER_LOOSE"), (144, 142))
     scene.alpha_composite(prop("PLANK_CHAIR_E"), (96, 160))
@@ -120,7 +120,7 @@ with tempfile.TemporaryDirectory(prefix="voice-art-") as temporary:
     OUT.mkdir(exist_ok=True)
     scene.convert("RGB").save(OUT / "scene.webp", lossless=True, method=6)
     listener.save(OUT / "listener.png")
-    for facing, direction in [("east", 3), ("west", 1)]:
+    for facing, direction in [("north", 0), ("east", 3), ("west", 1)]:
         person("male", "olive", "teal", "light_brown", direction).save(OUT / f"listener-{facing}.png")
 
 records = list(csv.DictReader((args.sprites / "CREDITS.csv").open()))
@@ -135,7 +135,7 @@ for name, digest in sorted(used_layers.items()):
         ["authors", "licenses", "urls"]}})
 (OUT / "art-sources.json").write_text(json.dumps({
     "scene": "scene.webp", "listener": "listener.png", "size": [640, 384],
-    "listenerFrames": {"front": "listener.png", "east": "listener-east.png", "west": "listener-west.png"},
+    "listenerFrames": {"front": "listener.png", "north": "listener-north.png", "east": "listener-east.png", "west": "listener-west.png"},
     "path": {"from": [128, 288], "to": [544, 288], "door": [320, 288]},
     "speakers": {"hall": [160, 137], "reader": [480, 188], "friend": [528, 222]},
     "people": selected,
@@ -153,12 +153,13 @@ notices = [
     "lpc-city-inside/LPC_city_inside/credits.txt",
     "lpc-medieval-village-decorations/decoration_medieval/CREDITS-decorations-medieval.txt",
     "lpc-revised-upstream/Credits.txt",
+    "lpc-house-interior-and-decorations/LPC_house_interior/credits.txt",
 ]
 artists = sorted({name.strip() for row in selected for name in row["authors"].split(",")})
 urls = sorted({url.strip() for row in selected for url in row["urls"].split(",")})
 audio_credit = (OUT / "CREDITS.txt").read_text().split("\n\nLPC artwork", 1)[0].rstrip()
 credit = [audio_credit, "", "LPC artwork", "",
-    "scene.webp, listener.png, listener-east.png and listener-west.png use existing LPC tile and character art.",
+    "scene.webp, listener.png, listener-north.png, listener-east.png, listener-west.png and listener-walk.png use existing LPC tile and character art.",
     "These images are shared under CC BY-SA 4.0:",
     "https://creativecommons.org/licenses/by-sa/4.0/", "",
     "Changes: original tiles and character layers were cropped and placed at native pixel size;",
@@ -175,4 +176,7 @@ for notice in notices:
                    (ROOT / "assets/map-sheets/credits" / notice).read_text().strip()])
 (OUT / "CREDITS.txt").write_text("\n".join(line.rstrip() for line in "\n".join(credit).splitlines()) + "\n")
 subprocess.run(["python3", str(Path(__file__).with_name("voice-door.py"))], check=True)
+subprocess.run(["python3", str(Path(__file__).with_name("voice-listener.py")),
+                "--sprites", str(args.sprites)], check=True)
+subprocess.run(["python3", str(Path(__file__).with_name("voice-fireplace.py"))], check=True)
 print("Composed scene.webp (640x384) and listener.png (64x64) from existing LPC art.")

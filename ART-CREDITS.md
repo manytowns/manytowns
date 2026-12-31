@@ -112,8 +112,14 @@ City Inside, Medieval Village Decorations and Trees, credited above. The people 
 Spritesheet Character Generator, credited under People. The folder's `CREDITS.txt` retains the original
 notices and names the selected character artists; `art-sources.json` records every character layer and
 its source, license offers and hash. The images were cropped and composed at native pixel size.
-`listener-east.png` and `listener-west.png` use additional native frames from those same credited
-character layers, under the same CC BY-SA 4.0 image terms.
+`listener-east.png`, `listener-west.png`, `listener-north.png` and the four-direction walking sheet
+`listener-walk.png` use additional native frames from those same credited character layers, under the
+same CC BY-SA 4.0 image terms.
+
+The lit hearth replaces the hall's left plant with the original brick fireplace from
+[LPC House Interior and Decorations](https://opengameart.org/content/lpc-house-interior-and-decorations),
+by Tuomo Untinen, inspired by Lanea Zimmerman (Sharm), used under CC BY-SA 3.0. The composed scene
+remains CC BY-SA 4.0; the folder retains the full source notice and exact crop in its credits and manifest.
 
 The matching `door-closed.png` and `door-open.png` overlays use the wooden leaf from LPC Windows &
 Doors, credited above. Its narrow rail and iron handle are cropped and spliced upright to match the
@@ -134,6 +140,11 @@ unchanged. `speech-timing.json` records the edits and caption times.
 The demo's `door-open.mp3` and `door-close.mp3` copy the engine's `wood-open.mp3` and
 `wood-shut.mp3`: skyumori's [wooden door](https://freesound.org/s/104533/) and wjtaylor's
 [door close](https://freesound.org/s/266682/), both CC0.
+
+The demo's `fire-v1.mp3` edits the engine's CC0 [fire recording](https://freesound.org/s/263864/) by
+ceich93. `wind-v1.mp3` was made for Manytowns with OpenAI Sound and is dedicated to CC0 as far as
+rights in this original generated recording are held. Both were trimmed, crossfaded into loops and
+levelled. `ambience.json` records their sources, edits, loop points and playback levels.
 
 ## The look
 
