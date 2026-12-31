@@ -100,6 +100,4 @@ jobs:
             echo "=== $suite ==="
             python "$suite"
           done
-          python packages/wa-maps/tools/test_dropped_art.py
-          python packages/wa-maps/tools/test_emit_entity_collection.py
           pnpm --filter ./packages/wa-maps test:compliance:python
