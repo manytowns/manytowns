@@ -118,6 +118,9 @@ export function settingProfilePage(setting: Setting, page: SettingPageProfile): 
   const fonts = settingFonts([setting]);
   const path = `/settings/${setting.setting}` as const;
   const contact = `${path}/contact`;
+  const siteLink = setting.site
+    ? `<p class="profile-player-link"><a href="${esc(setting.site)}" rel="noopener">${esc(setting.siteWords ?? `Visit ${setting.name}`)}</a></p>`
+    : "";
   return {
     path,
     title: `${setting.name} for game organizers`,
@@ -127,17 +130,18 @@ export function settingProfilePage(setting: Setting, page: SettingPageProfile): 
     identity: { name: setting.name, logo: art.logo },
     variant: "profile",
     heroAside: picture(page.hero, true),
-    actions: `<div class="profile-actions"><a class="btn btn-primary" href="${contact}">${esc(page.inquiry.button)}</a><a class="profile-jump" href="#in-play">See the mechanics and staff tools</a></div>${page.inquiry.note ? `<p class="profile-assurance">${esc(page.inquiry.note)}</p>` : ""}`,
+    actions: `<div class="profile-actions"><a class="btn btn-primary" href="${contact}">${esc(page.inquiry.button)}</a><a class="profile-jump" href="#in-play">See the mechanics and staff tools</a></div>${page.inquiry.note ? `<p class="profile-assurance">${esc(page.inquiry.note)}</p>` : ""}${siteLink}`,
     body: `${SETTING_PROFILE_STYLE}${fonts.style}<div class="setting-profile">
-      <section id="in-play" aria-labelledby="in-play-title"><p class="profile-kicker">Inside the game</p><h2 id="in-play-title">Follow an event from play to wrap-up.</h2>
+      <section id="in-play" aria-labelledby="in-play-title"><p class="profile-kicker">Inside the game</p><h2 id="in-play-title">See the game and staff tools at work.</h2>
         <ol class="profile-flow">${page.proof.map((step, i) => `<li><span aria-hidden="true">${String(i + 1).padStart(2, "0")}</span><a href="#proof-${i + 1}">${esc(step.title)}</a></li>`).join("")}</ol>
         <div class="profile-proof">${page.proof.map((step, i) => `<article id="proof-${i + 1}"><div class="profile-proof-copy"><span class="profile-step-number" aria-hidden="true">${String(i + 1).padStart(2, "0")}</span><h3>${esc(step.title)}</h3><p>${text(step.text)}</p></div>${step.image ? picture(step.image) : ""}</article>`).join("")}</div>
       </section>
-      <section aria-labelledby="fit-title"><p class="profile-kicker">For your chapter</p><h2 id="fit-title">What to plan for your group.</h2><ul class="profile-facts">${page.facts.map((fact) => `<li><h3>${esc(fact.title)}</h3><p>${text(fact.text)}</p></li>`).join("")}</ul></section>
+      <section aria-labelledby="fit-title"><p class="profile-kicker">For your game</p><h2 id="fit-title">What to plan for your group.</h2><ul class="profile-facts">${page.facts.map((fact) => `<li><h3>${esc(fact.title)}</h3><p>${text(fact.text)}</p></li>`).join("")}</ul></section>
       ${page.faq.length ? `<section class="profile-faq" aria-labelledby="questions-title"><div><p class="profile-kicker">Before you commit</p><h2 id="questions-title">Questions worth asking.</h2></div><div>${page.faq.map((faq) => `<details><summary>${esc(faq.question)}</summary><p>${text(faq.answer)}</p></details>`).join("")}</div></section>` : ""}
       <section class="profile-inquiry" aria-labelledby="inquiry-title"><div><h2 id="inquiry-title">${esc(page.inquiry.title)}</h2><p>${text(page.inquiry.text)}</p></div><div class="profile-actions"><a class="btn btn-primary" href="${contact}">${esc(page.inquiry.button)}</a></div></section>
       ${page.network ? `<section class="profile-network" aria-labelledby="network-title"><div><h2 id="network-title">${esc(page.network.title)}</h2><p>${text(page.network.text)}</p></div><a href="${path}/network">${esc(page.network.button)}</a></section>` : ""}
-      ${art.home ? `<p class="profile-player-link">Here to play? <a href="${esc(art.home)}/worlds" rel="noopener">Find a world</a>, or use your chapter’s invitation.</p>` : ""}
+      ${siteLink}
+      ${art.home ? `<p class="profile-player-link">Here to play? <a href="${esc(art.home)}/worlds" rel="noopener">Find a world</a>, or use your group’s invitation.</p>` : ""}
       <div class="profile-credits">${settingNotice(setting.notice, setting.name)}${fonts.licenses}</div>
     </div>`,
     picturesFrom: profilePicturesFrom(setting, page),

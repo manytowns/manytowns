@@ -63,7 +63,7 @@ export function settingInquiryPage(setting: Setting, model: SettingInquiryFormMo
   const network = model.kind === "network";
   const path = `/settings/${setting.setting}` as const;
   const labels: Record<keyof SettingInquiryFormValues, string> = {
-    groupName: network ? "Organization" : "Chapter or group",
+    groupName: network ? "Organization" : "Game or group",
     role: "Your role",
     replyEmail: "Reply email",
     purpose: "What would you like to do?",
@@ -86,7 +86,7 @@ export function settingInquiryPage(setting: Setting, model: SettingInquiryFormMo
     autocomplete = "off",
   ) =>
     `<div class="inquiry-field"><label for="${field}">${labels[field]}</label><input id="${field}" name="${field}" type="${type}" autocomplete="${autocomplete}" maxlength="${most}" value="${esc(model.values[field])}" required${invalid(field)}>${error(field)}</div>`;
-  const purposeWords = { walkthrough: "Guided demo", pilot: "Chapter pilot" } as const;
+  const purposeWords = { walkthrough: "Guided demo", pilot: "Group pilot" } as const;
   const errors = Object.entries(model.errors).filter(([, value]) => value);
   return {
     ...inquiryShell(setting, model.kind),
@@ -114,7 +114,7 @@ export function settingInquiryPage(setting: Setting, model: SettingInquiryFormMo
         <div class="inquiry-field"><label for="message">${labels.message}</label><p class="inquiry-hint" id="message-hint">Tell us which player or staff workflows matter to you, or what you need to check before a pilot. Please leave out passwords, player records and private agreements.</p><textarea id="message" name="message" rows="6" maxlength="4000" required${invalid("message")}>${esc(model.values.message)}</textarea>${error("message")}</div>
         <p class="inquiry-hint">Your request and reply address are stored in a private staff inbox so the team can respond.</p>
         <div class="inquiry-submit"><button class="btn btn-primary" type="submit">Send request</button><a href="${path}">Back to ${esc(setting.name)}</a></div>
-      </form><aside class="inquiry-side" aria-labelledby="next-title"><h2 id="next-title">Start with a conversation.</h2><p>${network ? "Tell us what you need to assess across your organization. This request is separate from a chapter’s demo or pilot." : "A demo uses sample data. For a pilot, we can define the scenes, staff tools and record connections you want to evaluate."}</p><p>Sending this form does not book an event or authorize access to official records.</p></aside></div>
+      </form><aside class="inquiry-side" aria-labelledby="next-title"><h2 id="next-title">Start with a conversation.</h2><p>${network ? "Tell us what you need to assess across your organization. This request is separate from an individual game’s demo or pilot." : "A demo uses sample data. For a pilot, we can define the scenes, staff tools and record connections you want to evaluate."}</p><p>Sending this form does not book an event or authorize access to official records.</p></aside></div>
     </div>`,
   };
 }
