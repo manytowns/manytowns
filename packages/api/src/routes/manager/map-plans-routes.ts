@@ -37,6 +37,9 @@ import { MapAccessError, openingAsks } from "./map-rooms.ts";
 import { managerLayout, managerPageMessage } from "./pages.ts";
 import { formValue } from "./registry.ts";
 import { isUniqueViolation, releaseFreezeWriteError } from "./write-errors.ts";
+import { parseSoundRecordings } from "@manytowns/wa-maps/src/plan/sounds.ts";
+import type { SoundscapeRules } from "../../game/soundscape.ts";
+import { mapSoundProblem, soundBindings } from "../../map-sounds.ts";
 
 /** Offered after the game's own. Nothing of anybody's is in it: a town to change into one's own. */
 const STARTER_TOWN: OurMap = {
@@ -114,6 +117,7 @@ export function registerMapPlansRoutes(
     shapes: [],
   }),
   build: (job: BuildMapJob) => Promise<BuiltMap> = buildMapInWorker,
+  soundscape?: SoundscapeRules["soundscape"],
 ): void {
   /** Each is offered until it has been opened once. */
   const ours: readonly OurMap[] = [...offered, STARTER_TOWN];
@@ -318,6 +322,8 @@ export function registerMapPlansRoutes(
             : {}),
           openers: await service.openers(),
           zones: inEveryRoom.zones,
+          soundRecordings: parseSoundRecordings(soundscape?.recordings),
+          soundBindings: soundBindings(soundscape),
           pieces: inEveryRoom.pieces,
           props: inEveryRoom.props,
           roomsInGame: map.builtPlan?.rooms.map(({ key }) => key) ?? [],
@@ -342,6 +348,8 @@ export function registerMapPlansRoutes(
       const version = request.body?.version;
       const read = readMapPlan(request.body?.plan, withRooms);
       if ("error" in read) return reply.code(400).send({ error: read.error });
+      const soundProblem = mapSoundProblem(read.plan, soundscape);
+      if (soundProblem) return reply.code(400).send({ error: soundProblem });
       const saved =
         typeof version === "number" && Number.isInteger(version)
           ? await service.save(map.id, read.plan, version, staffActorId(request))
@@ -366,6 +374,8 @@ export function registerMapPlansRoutes(
           error: "Someone else saved this map after you did. Open the page again to see theirs.",
         });
       }
+      const soundProblem = mapSoundProblem(map.plan, soundscape);
+      if (soundProblem) return reply.code(400).send({ error: soundProblem });
       const path = builtMapPath(map.slug);
       if (await service.isRetired(path)) {
         return reply.code(409).send({

@@ -2,6 +2,8 @@ import Fastify from "fastify";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { Session } from "../src/game/game.ts";
 import { registerSoundscapeRoutes } from "../src/routes/soundscape.ts";
+import type { SoundscapeRules } from "../src/game/soundscape.ts";
+import type { PublishedSoundRoom } from "../src/map-sounds.ts";
 
 const session: Session = {
   player: { id: "one", authentikSub: "visitor", isStaff: false, isGm: false },
@@ -19,6 +21,8 @@ function setup(
     missing?: boolean;
     fail?: boolean;
     malformed?: boolean;
+    rules?: SoundscapeRules["soundscape"];
+    publishedSounds?(session: Session): Promise<PublishedSoundRoom | null>;
   } = {},
 ) {
   const app = Fastify();
@@ -31,7 +35,8 @@ function setup(
   registerSoundscapeRoutes(app, {
     sessionOf,
     playUrl: "https://play.example.com/",
-    ...(options.missing ? {} : { soundscape: { forRoom } }),
+    ...(options.missing ? {} : { soundscape: options.rules ?? { forRoom } }),
+    publishedSounds: options.publishedSounds,
   });
   return { app, forRoom, sessionOf };
 }
@@ -64,6 +69,56 @@ describe("room-bound soundscape routes", () => {
       const { app } = setup(options);
       expect((await app.inject("/chat/soundscape.json")).json()).toEqual({ soundscape: null });
     }
+  });
+
+  it("keeps legacy hooks independent of the published map store without a catalogue", async () => {
+    const publishedSounds = vi.fn(async () => {
+      throw new Error("unavailable");
+    });
+    const { app } = setup({ publishedSounds });
+    expect((await app.inject("/chat/soundscape.json")).json()).toEqual({ soundscape: profile });
+    expect(publishedSounds).not.toHaveBeenCalled();
+  });
+
+  it("serves published catalogue assignments without a game room hook using only the token session", async () => {
+    const publishedSounds = vi.fn(async () => ({
+      width: 30,
+      height: 20,
+      sounds: [
+        {
+          id: "room-air",
+          recordingId: "air",
+          mode: "loop" as const,
+          enabled: true,
+          trim: 0.5,
+          placement: "room" as const,
+        },
+      ],
+    }));
+    const { app } = setup({
+      rules: {
+        recordings: [
+          {
+            id: "air",
+            label: "Air",
+            description: "Room tone",
+            credits: "CC0",
+            url: "/chat/audio/air.123.mp3",
+            channel: "ambience",
+            volume: 0.06,
+            modes: ["loop"],
+          },
+        ],
+      },
+      publishedSounds,
+    });
+    const response = await app.inject("/chat/soundscape.json?roomUrl=maps/other.wam&draft=true");
+    expect(response.json().soundscape.loops).toEqual([
+      { id: "editor:room-air", url: "/chat/audio/air.123.mp3", channel: "ambience", volume: 0.03 },
+    ]);
+    expect(publishedSounds).toHaveBeenCalledExactlyOnceWith(session);
+    expect(response.json().refreshAfterMs).toBe(5000);
+    expect(response.headers["cache-control"]).toBe("private, no-store");
   });
 
   it("reports an unavailable hook without exposing its exception or changing another route", async () => {

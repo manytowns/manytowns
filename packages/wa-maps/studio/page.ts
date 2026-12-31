@@ -283,6 +283,15 @@ import {
 import { MapView, TILE } from "./map-view.ts";
 import { findThings } from "../src/plan/find-things.ts";
 import { shutTiles } from "./shut-tiles.ts";
+import {
+  MAX_PLAN_SOUNDS,
+  parsePlanSounds,
+  type PlanSound,
+  type SoundBinding,
+  type SoundMode,
+  type SoundRecording,
+} from "../src/plan/sounds.ts";
+import { placeLibrarySound, soundPreview } from "./sound-library.ts";
 
 export interface StudioConfig {
   plan: MapPlan;
@@ -296,6 +305,10 @@ export interface StudioConfig {
   openers?: readonly { label: string; options: readonly { value: string; label: string }[] }[];
   /** Zones of the game's own. */
   zones?: readonly Zone[];
+  /** Reviewed game recordings, resolved separately from saved stable recording IDs. */
+  soundRecordings?: readonly SoundRecording[];
+  /** Read-only server event choices; no story state is edited here. */
+  soundBindings?: readonly SoundBinding[];
   /** What some of the game's own props do. */
   pieces?: GamePieces;
   /** The props it brings itself. */
@@ -653,6 +666,10 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
   /** What the next drag puts down: a zone, a sound or both. */
   let zone: Zone | undefined = allZones()[0];
   let sound: AreaSound | undefined;
+  let libraryOpen = false;
+  let pickedSound: string | undefined;
+  let recordingId = config.soundRecordings?.[0]?.id ?? "";
+  const preview = soundPreview();
   /** The one the next drag draws again. */
   let redrawing: number | undefined;
   /** Worth knowing, but no reason to keep the map out of the game. */
@@ -811,8 +828,12 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
   };
   /** The place on screen: a room and the map share their size, things and areas. */
   const here = (): MapPlan | RoomPlan => roomIn(plan) ?? plan;
-  const amend = (change: { pieces?: PlanPiece[]; areas?: PlanArea[]; plot?: "home" }): MapPlan =>
-    inside ? inRoom((room) => ({ ...room, ...change })) : { ...plan, ...change };
+  const amend = (change: {
+    pieces?: PlanPiece[];
+    areas?: PlanArea[];
+    sounds?: PlanSound[];
+    plot?: "home";
+  }): MapPlan => (inside ? inRoom((room) => ({ ...room, ...change })) : { ...plan, ...change });
   const inRoom = (change: (room: RoomPlan) => RoomPlan): MapPlan =>
     changeRoom(plan, inside, change);
 
@@ -965,6 +986,8 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
   }
 
   function travel(from: MapPlan[], to: MapPlan[]): void {
+    preview.stop();
+    pickedSound = undefined;
     redrawing = undefined;
     const next = from.pop();
     if (!next) return;
@@ -992,6 +1015,8 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
   /** Show another place of the map: a room by its key, or the outdoors. */
   function goTo(place: string, at?: PlanPoint): void {
     if (place !== inside) {
+      preview.stop();
+      pickedSound = undefined;
       inside = place;
       picked = null;
       pickedNpc = null;
@@ -1090,6 +1115,17 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
 
     // Ways out and arrival spots have no picture of their own in the game.
     if (!trial && (tool === "ways" || tool === "zones" || tool === "pick" || tool === "start")) {
+      for (const source of here().sounds ?? []) {
+        if (source.placement === "room") continue;
+        const rect = { x: source.x!, y: source.y!, w: source.w ?? 1, h: source.h ?? 1 };
+        const color = source.enabled ? "#bce5ff" : "#bbb4ac";
+        box(rect, color, "rgba(84,151,196,.18)", source.id === pickedSound);
+        if (tool === "zones" && source.enabled) fading(rect, source.farRadius ?? 12);
+        if (camera.zoom > 0.45 || tool === "zones") {
+          const recording = config.soundRecordings?.find(({ id }) => id === source.recordingId);
+          label(recording?.label ?? source.recordingId, rect.x, rect.y, color);
+        }
+      }
       for (const area of here().areas) {
         if (tool === "zones" && !zoneOf(area) && !soundOf(area)) continue;
         const [color, fill] = areaColors(area);
@@ -1812,7 +1848,8 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
         edit(inRoom((room) => ({ ...room, tables: [...room.tables, top] })));
       }
     } else if (tool === "zones") {
-      placeZone(rect);
+      if (libraryOpen) placeRecording(rect);
+      else placeZone(rect);
     } else if (tool === "ways" && inside) {
       const room = roomIn(plan)!;
       const doorway =
@@ -1956,10 +1993,390 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
     return field("Sound", el);
   }
 
+  // Game recordings stay separate from the built-in zones and voice echoes.
+  const selectedSound = (): PlanSound | undefined =>
+    here().sounds?.find(({ id }) => id === pickedSound);
+  const recordingFor = (source?: PlanSound): SoundRecording | undefined =>
+    config.soundRecordings?.find(({ id }) => id === (source?.recordingId ?? recordingId));
+
+  function redrawLibrary(): void {
+    const focus =
+      document.activeElement instanceof HTMLElement
+        ? document.activeElement.dataset.soundField
+        : undefined;
+    drawPanel();
+    if (focus)
+      panel.querySelector<HTMLElement>(`[data-sound-field="${CSS.escape(focus)}"]`)?.focus();
+    paint();
+  }
+
+  /** Keep only the settings used by this placement and playback mode. */
+  function soundSettings(source: PlanSound): PlanSound {
+    const { x, y, w, h, nearRadius, farRadius, interval, event, ...base } = source;
+    return {
+      ...base,
+      ...(source.placement === "room"
+        ? {}
+        : {
+            x: x ?? Math.floor(here().width / 2),
+            y: y ?? Math.floor(here().height / 2),
+            ...(source.placement === "area" ? { w: w ?? 1, h: h ?? 1 } : {}),
+            nearRadius: nearRadius ?? 1,
+            farRadius: farRadius ?? 12,
+          }),
+      ...(source.mode === "occasional" ? { interval: interval ?? { min: 30, max: 90 } } : {}),
+      ...(source.mode === "event" ? { event: event ?? config.soundBindings?.[0]?.id ?? "" } : {}),
+    };
+  }
+
+  function changeSound(source: PlanSound, change: Partial<PlanSound>): void {
+    const candidate = soundSettings({ ...source, ...change });
+    const checked = parsePlanSounds([candidate], here().width, here().height)?.[0];
+    if (!checked) {
+      say("Keep the source inside the map, with a hearing range and interval that fit.", true);
+      return redrawLibrary();
+    }
+    preview.stop();
+    edit(
+      amend({ sounds: (here().sounds ?? []).map((one) => (one.id === source.id ? checked : one)) }),
+    );
+    redrawLibrary();
+  }
+
+  function addRecording(rect?: PlanRect): void {
+    const recording = recordingFor();
+    if (!recording) return say("Choose a recording first.", true);
+    const sources = here().sounds ?? [];
+    if (sources.length >= MAX_PLAN_SOUNDS)
+      return say(`A room can have up to ${MAX_PLAN_SOUNDS} sounds.`, true);
+    const mode = recording.modes.find((mode) => mode !== "event" || config.soundBindings?.length);
+    if (!mode) return say("This recording needs a game event before it can be placed.", true);
+    let number = 1;
+    while (sources.some(({ id }) => id === `source-${number}`)) number++;
+    let source = soundSettings({
+      id: `source-${number}`,
+      recordingId: recording.id,
+      enabled: true,
+      mode,
+      trim: 1,
+      placement: "room",
+    });
+    if (rect) source = placeLibrarySound(source, rect);
+    if (!parsePlanSounds([source], here().width, here().height))
+      return say("Place the sound inside the map.", true);
+    preview.stop();
+    if (!edit(amend({ sounds: [...sources, source] }))) return;
+    pickedSound = source.id;
+    picked = null;
+    drawPanel();
+    panel.querySelector<HTMLElement>('[data-sound-field="recording"]')?.focus();
+    paint();
+  }
+
+  function placeRecording(rect: PlanRect): void {
+    const point = rect.w === 1 && rect.h === 1;
+    const under =
+      point &&
+      (here().sounds ?? []).find(
+        (source) =>
+          source.placement !== "room" &&
+          overlap({ x: source.x!, y: source.y!, w: source.w ?? 1, h: source.h ?? 1 }, rect),
+      );
+    if (under) {
+      preview.stop();
+      pickedSound = under.id;
+      drawPanel();
+      return paint();
+    }
+    const source = selectedSound();
+    if (source) changeSound(source, placeLibrarySound(source, rect));
+    else addRecording(rect);
+  }
+
+  function libraryPanel(): HTMLElement[] {
+    const sources = here().sounds ?? [];
+    const source = selectedSound();
+    const recording = recordingFor(source);
+    const named = (key: string, input: HTMLElement): HTMLElement => {
+      input.dataset.soundField = key;
+      return input;
+    };
+    const modes: Record<SoundMode, string> = {
+      loop: "Loop",
+      occasional: "Occasional",
+      event: "Game event",
+    };
+    const picker = select(
+      [
+        ...(source && !recording
+          ? [{ value: source.recordingId, name: `${source.recordingId} (unavailable)` }]
+          : []),
+        ...(config.soundRecordings ?? []).map(({ id, label }) => ({ value: id, name: label })),
+      ],
+      source?.recordingId ?? recordingId,
+      (id) => {
+        preview.stop();
+        recordingId = id;
+        const next = config.soundRecordings?.find((one) => one.id === id);
+        if (source && next) {
+          const available = next.modes.filter(
+            (mode) => mode !== "event" || config.soundBindings?.length,
+          );
+          const mode = available.includes(source.mode) ? source.mode : available[0];
+          if (!mode) return say("This recording needs a game event before it can be placed.", true);
+          changeSound(source, { recordingId: id, mode });
+        } else redrawLibrary();
+      },
+    );
+    const numberField = (
+      name: string,
+      key: string,
+      value: number,
+      min: number,
+      max: number,
+      change: (next: number) => void,
+      step = 1,
+    ): HTMLElement => {
+      const input = h("input", {
+        type: "number",
+        value: String(value),
+        min: String(min),
+        max: String(max),
+        step: String(step),
+      });
+      named(key, input);
+      input.addEventListener("change", () => {
+        if (!input.checkValidity() || !Number.isFinite(input.valueAsNumber))
+          return input.reportValidity();
+        change(input.valueAsNumber);
+      });
+      return field(name, input);
+    };
+    const chooseSource = select(
+      [
+        { value: "", name: "New sound" },
+        ...sources.map((one) => ({
+          value: one.id,
+          name: `${config.soundRecordings?.find(({ id }) => id === one.recordingId)?.label ?? one.recordingId} · ${one.id}${one.enabled ? "" : " (off)"}`,
+        })),
+      ],
+      source?.id ?? "",
+      (id) => {
+        preview.stop();
+        pickedSound = id || undefined;
+        redrawLibrary();
+      },
+    );
+    const nodes = [
+      button(
+        "Built-in zones and sounds",
+        () => {
+          preview.stop();
+          libraryOpen = false;
+          pickedSound = undefined;
+          drawPanel();
+          paint();
+        },
+        "ms-link",
+      ),
+      h("h3", {}, "Sound library"),
+      field("Sound in this room", named("source", chooseSource)),
+      field("Recording", named("recording", picker)),
+      ...(recording
+        ? [
+            hint(recording.description),
+            hint(
+              `${recording.channel === "music" ? "Music" : "Ambience"} · Default level ${Math.round(recording.volume * 100)}%`,
+            ),
+            h("p", { className: "ms-sound-credits" }, recording.credits),
+            h(
+              "div",
+              { className: "ms-sound-actions" },
+              button("Preview", () => {
+                const failed = () => {
+                  say("This recording could not be played. Try Preview again.", true);
+                };
+                void preview
+                  .play(recording, source?.trim ?? 1, source?.mode === "loop", failed)
+                  .catch(failed);
+              }),
+              button("Stop", () => preview.stop()),
+            ),
+          ]
+        : [hint("This recording is no longer in the sound library. Choose another or remove it.")]),
+    ];
+    if (!source)
+      return [
+        ...nodes,
+        hint(
+          "Add a sound for the whole room, click to place a source, or drag a sound area. You can also set its position in the fields.",
+        ),
+        button("Add sound for this room", () => addRecording()),
+      ];
+    const modePicker = select(
+      (recording?.modes ?? [source.mode])
+        .filter(
+          (mode) => mode !== "event" || source.mode === "event" || config.soundBindings?.length,
+        )
+        .map((mode) => ({ value: mode, name: modes[mode] })),
+      source.mode,
+      (mode) => changeSound(source, { mode: mode as SoundMode }),
+    );
+    const enabled = tick("Sound is on", source.enabled, (enabled) =>
+      changeSound(source, { enabled }),
+    );
+    named("enabled", enabled.querySelector("input")!);
+    nodes.push(
+      enabled,
+      field("Playback", named("mode", modePicker)),
+      field(
+        "Heard from",
+        named(
+          "placement",
+          select(
+            [
+              { value: "room", name: "Whole room" },
+              { value: "point", name: "One spot" },
+              { value: "area", name: "Sound area" },
+            ],
+            source.placement,
+            (placement) => changeSound(source, { placement: placement as PlanSound["placement"] }),
+          ),
+        ),
+      ),
+      numberField("Volume trim (%)", "trim", source.trim * 100, 0, 200, (trim) =>
+        changeSound(source, { trim: trim / 100 }),
+      ),
+      hint(
+        "100% keeps the recording's default level. Your Music and Ambience levels apply separately in the game.",
+      ),
+    );
+    if (source.placement !== "room")
+      nodes.push(
+        numberField(
+          "Across (tiles)",
+          "x",
+          source.x!,
+          0,
+          here().width - (source.w ?? 0.01),
+          (x) => changeSound(source, { x }),
+          0.25,
+        ),
+        numberField(
+          "Down (tiles)",
+          "y",
+          source.y!,
+          0,
+          here().height - (source.h ?? 0.01),
+          (y) => changeSound(source, { y }),
+          0.25,
+        ),
+        ...(source.placement === "area"
+          ? [
+              numberField(
+                "Width (tiles)",
+                "w",
+                source.w!,
+                0.25,
+                here().width - source.x!,
+                (w) => changeSound(source, { w }),
+                0.25,
+              ),
+              numberField(
+                "Height (tiles)",
+                "h",
+                source.h!,
+                0.25,
+                here().height - source.y!,
+                (h) => changeSound(source, { h }),
+                0.25,
+              ),
+            ]
+          : []),
+        numberField(
+          "Full level within (tiles)",
+          "near",
+          source.nearRadius!,
+          0,
+          127.75,
+          (nearRadius) => changeSound(source, { nearRadius }),
+          0.25,
+        ),
+        numberField(
+          "Fades out by (tiles)",
+          "far",
+          source.farRadius!,
+          0.25,
+          128,
+          (farRadius) => changeSound(source, { farRadius }),
+          0.25,
+        ),
+        hint("Click or drag on the map to move this source or change its area."),
+      );
+    if (source.mode === "occasional")
+      nodes.push(
+        numberField("Shortest gap (seconds)", "min", source.interval!.min, 8, 599, (min) =>
+          changeSound(source, { interval: { min, max: source.interval!.max } }),
+        ),
+        numberField("Longest gap (seconds)", "max", source.interval!.max, 9, 600, (max) =>
+          changeSound(source, { interval: { min: source.interval!.min, max } }),
+        ),
+        hint("A fresh gap is chosen each time. Sounds do not play as soon as someone arrives."),
+      );
+    if (source.mode === "event")
+      nodes.push(
+        field(
+          "Game event",
+          named(
+            "event",
+            select(
+              [
+                { value: "", name: "Choose an event" },
+                ...(config.soundBindings ?? []).map(({ id, label }) => ({
+                  value: id,
+                  name: label,
+                })),
+              ],
+              source.event ?? "",
+              (event) => changeSound(source, { event }),
+            ),
+          ),
+        ),
+        hint(
+          config.soundBindings?.find(({ id }) => id === source.event)?.description ??
+            "Plays only when the game sends this event.",
+        ),
+      );
+    nodes.push(
+      button("Remove sound", () => {
+        preview.stop();
+        edit(amend({ sounds: sources.filter(({ id }) => id !== source.id) }));
+        pickedSound = undefined;
+        drawPanel();
+        panel.querySelector<HTMLElement>('[data-sound-field="source"]')?.focus();
+        paint();
+      }),
+    );
+    return nodes;
+  }
+
   function zonePanel(): HTMLElement[] {
+    if (libraryOpen) return libraryPanel();
     const room = roomIn(plan);
+    const library =
+      config.soundRecordings?.length || here().sounds?.length
+        ? [
+            button("Sound library", () => {
+              preview.stop();
+              picked = null;
+              libraryOpen = true;
+              drawPanel();
+            }),
+          ]
+        : [];
     if (picked) {
       return [
+        ...library,
         ...areaForm(picked.index),
         removeButton(picked),
         button(
@@ -1983,6 +2400,7 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
     };
     const isWide = zone ? zone.wide : sound?.echo;
     return [
+      ...library,
       ...zoneTiles(zone, (next) => choose({ zone: next, sound })),
       ...(zone ? [h("p", { className: "ms-about" }, zone.about)] : []),
       soundField(sound, (next) => choose({ zone, sound: next })),
@@ -5581,6 +5999,8 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
     if (trial) {
       const again = button("Start over", () => {
         if (edit(trial.start)) {
+          preview.stop();
+          pickedSound = undefined;
           picked = null;
           drawPanel();
           fit();
@@ -5929,6 +6349,8 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
         if ("error" in opened) throw new Error(opened.error);
         goTo(OUTDOORS);
         if (edit(opened.plan)) {
+          preview.stop();
+          pickedSound = undefined;
           picked = null;
           drawPanel();
           fit();
@@ -6006,6 +6428,8 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
   }
 
   function setTool(next: ToolId): void {
+    preview.stop();
+    pickedSound = undefined;
     crossing.first = null;
     tool = next;
     showingWall = false;
@@ -6118,6 +6542,7 @@ export async function startStudio(root: HTMLElement, config: StudioConfig): Prom
   window.addEventListener("keyup", (event) => {
     if (event.key === " ") spaceHeld = false;
   });
+  window.addEventListener("pagehide", () => preview.stop());
   window.addEventListener("beforeunload", (event) => {
     if (!isUnsaved() && !saving) return;
     // By the time they have answered, it is likely saved.

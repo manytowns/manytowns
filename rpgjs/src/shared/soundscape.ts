@@ -6,12 +6,19 @@ export interface SoundscapePosition {
   farRadius: number;
 }
 
+/** A bed spread across a rectangle, using the same hearing model as a point source. */
+export interface SoundscapeArea extends SoundscapePosition {
+  w: number;
+  h: number;
+}
+
 export interface SoundscapeTrack {
   id: string;
   url: string;
   channel: "music" | "ambience";
   volume: number;
   at?: SoundscapePosition;
+  area?: SoundscapeArea;
 }
 
 export interface SoundscapeLoop extends SoundscapeTrack {
@@ -77,6 +84,7 @@ function track(value: unknown): SoundscapeTrack | null {
   )
     return null;
   let at: SoundscapePosition | undefined;
+  if (one.at !== undefined && one.area !== undefined) return null;
   if (one.at !== undefined) {
     const point = own(one.at);
     if (
@@ -90,12 +98,36 @@ function track(value: unknown): SoundscapeTrack | null {
       return null;
     at = { x: point.x, y: point.y, nearRadius: point.nearRadius, farRadius: point.farRadius };
   }
+  let area: SoundscapeArea | undefined;
+  if (one.area !== undefined) {
+    const box = own(one.area);
+    if (
+      !box ||
+      !finite(box.x, -1e7, 1e7) ||
+      !finite(box.y, -1e7, 1e7) ||
+      !finite(box.w, Number.MIN_VALUE, 1e7) ||
+      !finite(box.h, Number.MIN_VALUE, 1e7) ||
+      !finite(box.nearRadius, 0, 1e5) ||
+      !finite(box.farRadius, 0, 1e5) ||
+      box.farRadius <= box.nearRadius
+    )
+      return null;
+    area = {
+      x: box.x,
+      y: box.y,
+      w: box.w,
+      h: box.h,
+      nearRadius: box.nearRadius,
+      farRadius: box.farRadius,
+    };
+  }
   return {
     id: one.id,
     url: one.url,
     channel: one.channel,
     volume: one.volume,
     ...(at ? { at } : {}),
+    ...(area ? { area } : {}),
   };
 }
 

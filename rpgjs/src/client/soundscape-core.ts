@@ -74,6 +74,8 @@ export function storedSoundscapeEvents(
 
 const signature = (track: SoundscapeLoop) =>
   JSON.stringify([track.url, track.channel, track.loopStart, track.loopEnd]);
+const eventSignature = (track: SoundscapeEvent) =>
+  JSON.stringify([track.url, track.channel, track.volume, track.at, track.area]);
 
 /** A light's sound is chosen separately from whether its flame gives light. */
 export function audibleFire(
@@ -94,6 +96,8 @@ export function soundscapeController<Buffer>(deps: {
   now(): number;
   random(): number;
   events?: SoundscapeEventStore;
+  /** Editor-backed profiles can request bounded refreshes while someone stays in a room. */
+  refreshAfterMs?(): number | undefined;
 }) {
   let room: SoundscapeRoom | undefined;
   let profile: Soundscape | null = null;
@@ -101,6 +105,7 @@ export function soundscapeController<Buffer>(deps: {
   let abort: AbortController | undefined;
   let refreshing = false;
   let refreshAgain = false;
+  let nextRefresh = Infinity;
   let wasReady = false;
   const loops = new Map<string, { signature: string; voice?: SoundscapeVoice }>();
   const cues = new Map<string, { spec: SoundscapeCue; next: number }>();
@@ -193,14 +198,18 @@ export function soundscapeController<Buffer>(deps: {
       }
     }
     // A completed scene may remove its occasional sounds while one is still playing.
-    const wantedEvents = new Set(next?.events?.map(identity));
-    if (pending && !wantedEvents.has(pending.identity)) pending = undefined;
+    const wantedEvents = new Map(next?.events?.map((event) => [identity(event), event]));
+    const keepsEvent = (event: Event): boolean => {
+      const wanted = wantedEvents.get(event.identity);
+      return !!wanted && eventSignature(wanted) === eventSignature(event.spec);
+    };
+    if (pending && !keepsEvent(pending)) pending = undefined;
     for (const current of loadingCues) {
-      if (current.event && !wantedEvents.has(current.event.identity)) current.abort.abort();
+      if (current.event && !keepsEvent(current.event)) current.abort.abort();
     }
     for (const current of playingCues) {
       if (current.event) {
-        if (!wantedEvents.has(current.event.identity)) stop(current);
+        if (!keepsEvent(current.event)) stop(current);
       } else {
         const next = wantedCues.get(current.track.id);
         if (!next || JSON.stringify(next) !== JSON.stringify(current.track)) stop(current);
@@ -235,6 +244,7 @@ export function soundscapeController<Buffer>(deps: {
     const signal = abort.signal;
     const readStarted = deps.now();
     refreshing = true;
+    nextRefresh = Infinity;
     try {
       const next = await deps.read(context, signal);
       if (generation === at && !signal.aborted) take(next, readStarted);
@@ -243,6 +253,11 @@ export function soundscapeController<Buffer>(deps: {
     } finally {
       if (generation === at) {
         refreshing = false;
+        const delay = deps.refreshAfterMs?.();
+        nextRefresh =
+          typeof delay === "number" && Number.isFinite(delay)
+            ? deps.now() + Math.max(5000, Math.min(60_000, delay))
+            : Infinity;
         if (refreshAgain) {
           refreshAgain = false;
           void refresh();
@@ -347,6 +362,8 @@ export function soundscapeController<Buffer>(deps: {
       if (current.voice.done()) playingCues.delete(current);
     }
     if (!room) return;
+    // A delayed tick makes one read, never a backlog; an in-flight read owns its next deadline.
+    if (!refreshing && deps.now() >= nextRefresh) void refresh();
     const level = deps.levels();
     const ready = level.enabled && deps.output.ready();
     for (const track of profile?.loops ?? []) {
@@ -398,6 +415,7 @@ export function soundscapeController<Buffer>(deps: {
       room = next;
       abort = new AbortController();
       refreshing = refreshAgain = false;
+      nextRefresh = Infinity;
       void refresh();
     },
     refresh,
@@ -411,6 +429,7 @@ export function soundscapeController<Buffer>(deps: {
       room = undefined;
       profile = null;
       refreshing = refreshAgain = false;
+      nextRefresh = Infinity;
     },
   };
 }

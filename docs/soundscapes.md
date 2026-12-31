@@ -1,8 +1,96 @@
 # Room soundscapes
 
-An optional `soundscape.forRoom(session)` game hook supplies music, room ambience and occasional sounds.
-Without it, or when it returns `null`, the engine keeps its existing room sounds. No map rebuild,
-database migration or setting is required. Types are exported from `@manytowns/api/src/game/soundscape.ts`.
+An optional `soundscape` game part supplies reviewed recordings for the map editor, a
+`forRoom(session)` hook for sounds chosen in code, or both. Without either, the engine keeps its
+existing room sounds. No database migration or new setting is required, and existing maps need no
+rebuild. Types are exported from `@manytowns/api/src/game/soundscape.ts`.
+
+## Sound library in the map editor
+
+A game registers its approved public recordings in `soundscape.recordings`:
+
+```ts
+soundscape: {
+  recordings: [{
+    id: "room-air",
+    label: "Room air",
+    description: "A quiet room tone.",
+    url: "/chat/audio/room-air.1234.ogg",
+    channel: "ambience",
+    volume: 0.06,
+    modes: ["loop"],
+    loopStart: 1,
+    loopEnd: 20,
+    credits: "CC0",
+  }],
+},
+```
+
+Each recording has a stable `id`, label, description, reviewed audio route, channel, intended default
+gain, supported playback `modes` and credits. The modes are `loop`, `occasional` and `event`.
+Optional loop bounds are seconds within the recording, at most 180. Keep the same recording ID when
+replacing its content-hashed file: saved maps resolve the ID to the game's current approved URL.
+The game keeps its audio files, approvals and full credits. There is no editor upload or external-URL
+field.
+
+On the staff **Maps** page:
+
+1. Open a map and choose the outdoors or a room. In **Zones and sound**, open **Sound library**.
+2. Choose a recording and press **Preview**. **Add sound for this room** makes a room bed. Click the
+   map for a positioned source, or drag out a rectangular sound area.
+3. Use **Heard from** and the position, size and hearing-range fields to adjust it. These fields
+   also allow placement entirely from the keyboard. Distances are in tiles.
+4. Set **Volume trim (%)** and **Playback**. Occasional sounds need minimum and maximum intervals;
+   event sounds need a game-declared event. Turn **Sound is on** off to keep a source silent.
+5. Save and put the map in the game through the usual draft and publish controls. Reopening the
+   editor keeps the settings. Publication builds the edited map as usual.
+
+The default trim is 100 percent. Preview and runtime apply `min(1, recording.volume * source.trim)`
+once; there is no loudness normalization. A quiet room tone therefore stays quieter than music.
+The player's Music/Ambience levels, master mute, spatial attenuation and dialogue ducking apply
+separately during play. Positioned sources and areas use the existing distance, wall and door hearing
+model and browser autoplay handling.
+
+Assignments are saved by stable recording ID in the map plan. Playback reads only its published
+`builtPlan` snapshot on the server, never an unpublished draft. Recording IDs, source assignments and
+event bindings are not added to public map files. Staff permissions and the existing map save and
+publish checks apply. Built-in sound areas work as before when no catalogue is supplied.
+
+A room allows at most 18 saved sources, with up to 6 enabled loops, 8 occasional sounds and 4 event
+sounds. The combined native profile has those same playback limits. Tracks from `forRoom` take
+priority; editor assignments fill the remaining slots. When native events and editor-bound events
+are fresh together, the native events also take playback priority.
+
+Games with a valid recording library refresh soundscapes every five seconds while the player stays
+in a room. Disabling or deleting a published source fades its playback on that next refresh.
+`manytowns-game` events also refresh the profile. Games without a library keep their existing
+event-driven refresh behavior and do not poll. Unchanged loops keep running through ordinary profile
+refreshes.
+
+## Conditions and game events
+
+The optional `sourceForSession(session, source)` hook receives each enabled published `PlanSound`.
+Return the source, a revised source, or `null` to silence it for that session. The engine validates
+the answer again and resolves only approved recording IDs and modes. Use this hook to read
+authoritative audience, weather or ending conditions. Returning `null` from the separate
+`forRoom(session)` hook alone does not disable editor assignments.
+
+Games declare event choices separately in `soundscape.bindings`. Each has an `id`, label, optional
+description, and a read-only `forRoom(session)` callback. Only descriptive metadata reaches the editor.
+The callback returns a saved occurrence's `{ key, remainingMs }`, or `null` when nothing fresh may
+play. A recording must allow the `event` mode before staff can bind it to a declared event.
+
+Calculate the remaining delivery window from authoritative saved state; do not create an occurrence,
+renew its expiry or advance player story progress when these hooks are read. Bound sources preserve
+the native event expiry and replay protection described below. The same binding, recording and
+occurrence key is consumed across room copies, even when their local source IDs differ. Use a new
+key for a new occurrence or playthrough. A client-local random interval is not a shared clock event.
+Real-time and game-clock scheduling remain a separate follow-up; editor bindings do not schedule
+hourly bells or replay missed hours.
+
+## Sounds chosen in code
+
+The optional `soundscape.forRoom(session)` hook continues to supply native profiles directly:
 
 ```ts
 soundscape: {
@@ -31,8 +119,10 @@ should allow cross-origin GET without cookies (`Access-Control-Allow-Origin: *`)
 files, continuations and credentials outside those routes. Credit audio with the game's other assets.
 
 Each loop or cue has a unique `id`, a channel (`music` or `ambience`), and a volume from zero to one.
-An optional `at` localizes it using room pixel coordinates and `nearRadius`/`farRadius`. Loop points
-are optional seconds within the recording. Occasional cues use a fresh interval between `min` and
+An optional `at` localizes it using room pixel coordinates and `nearRadius`/`farRadius`. A rectangular
+source can instead use `area: { x, y, w, h, nearRadius, farRadius }`, also in pixels. Use one placement,
+or neither for a room bed. Loop points are optional seconds within the recording. Occasional cues
+use a fresh interval between `min` and
 `max` seconds (8–600), with no call immediately on entry or burst after a pause. Give short sounds
 long gaps. Repeated state refreshes keep unchanged beds running, while room changes fade them.
 

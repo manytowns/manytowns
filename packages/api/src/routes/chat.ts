@@ -117,6 +117,7 @@ import { registerLightRoutes } from "./light.ts";
 import { registerStageRoutes } from "./stage.ts";
 import { registerVoiceRoutes } from "./voice.ts";
 import { registerSoundscapeRoutes } from "./soundscape.ts";
+import { publishedMapSounds } from "../map-sounds.ts";
 import { registerReportRoutes } from "./reports.ts";
 import { registerPlayerArtRoutes } from "./player-art.ts";
 import { registerNpcRoutes } from "./npc.ts";
@@ -875,6 +876,7 @@ export function registerChatRoutes(
     sessionOf,
     soundscape: game.soundscape,
     playUrl: config.playUrl,
+    publishedSounds: publishedMapSounds(db),
   });
   /** Who is asking for a screen staff run a game from. */
   const staffSession = async (request: FastifyRequest) => {

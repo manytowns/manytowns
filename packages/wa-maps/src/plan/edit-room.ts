@@ -5,6 +5,7 @@
  */
 import { BACK_WALL_ROWS, startCells } from "../interiors/dressing.ts";
 import { spotRow } from "./zones.ts";
+import { fitPlanSounds } from "./sounds.ts";
 import { FLOOR_TILE } from "./compile-room.ts";
 import {
   comingOut,
@@ -276,6 +277,7 @@ export function resizeRoom(room: RoomPlan, width: number, height: number): RoomP
     tables: room.tables.map(shift),
     pieces: room.pieces.map(shift),
     areas: room.areas.map(shift),
+    ...(room.sounds === undefined ? {} : { sounds: fitPlanSounds(room.sounds, width, height) }),
   };
   const boxes = [...next.rugs, ...next.tables, ...next.areas, ...next.pieces.map(pieceBox)];
   const fits = boxes.every(
