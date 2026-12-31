@@ -104,6 +104,15 @@ Eliza Wyatt's, from [LPC Revised Elders](https://opengameart.org/content/lpc-rev
 
 ## Sounds
 
+The hall and courtyard picture `scene.webp`, and `listener.png`, in
+`packages/theme/manytowns/voice-demo` are composed from the existing LPC tiles and character layers,
+shared under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). No image generator was
+used. The walls, paving, terrain, furniture and tree come from LPC Walls, Bricks, Terrains, LPC Revised,
+City Inside, Medieval Village Decorations and Trees, credited above. The people use the Universal LPC
+Spritesheet Character Generator, credited under People. The folder's `CREDITS.txt` retains the original
+notices and names the selected character artists; `art-sources.json` records every character layer and
+its source, license offers and hash. The images were cropped and composed at native pixel size.
+
 From [freesound.org](https://freesound.org), all CC0: skyumori, wjtaylor, JarredGibb, Olichite,
 NeoSpica, gamer500, CastIronCarousel, samuelcable, ceich93, Qvantor and dazzamoo. File by file in
 `rpgjs/assets/sounds/CREDITS.txt`.

@@ -1,7 +1,7 @@
 /**
  * The fire on /about, where a visitor can type what they'd say. Somebody at the fire answers
  * with one of the lines below, picked by the words that were typed. Nobody reads it and nothing is sent:
- * the page's content-security-policy lets only its own scripts run and keeps connections blocked.
+ * the page's content-security-policy lets only its own scripts run and permits just the demo's recordings.
  *
  * Without scripts the box stays hidden, and the way in is still there.
  */

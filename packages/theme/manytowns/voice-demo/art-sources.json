@@ -1,0 +1,222 @@
+{
+  "scene": "scene.webp",
+  "listener": "listener.png",
+  "size": [640, 384],
+  "path": {
+    "from": [128, 288],
+    "to": [544, 288],
+    "door": [320, 288]
+  },
+  "speakers": {
+    "hall": [160, 137],
+    "reader": [480, 188],
+    "friend": [528, 222]
+  },
+  "people": [
+    {
+      "file": "body/bodies/female/walk/bronze.png",
+      "sha256": "633aeef0f8f1e6bd015e13ed5f17ae6be6cec89b1fc342cb0ccd799498ccf28c",
+      "authors": "Benjamin K. Smith (BenCreating),bluecarrot16,TheraHedwig,Evert,MuffinElZangano,Durrani,Pierre Vigier (pvigier),ElizaWy,Matthew Krohn (makrohn),Johannes Sj\u00f6lund (wulax),Stephen Challener (Redshrike)",
+      "licenses": "OGA-BY 3.0,CC-BY-SA 3.0,GPL 3.0",
+      "urls": "https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles,https://opengameart.org/content/lpc-medieval-fantasy-character-sprites,https://opengameart.org/content/lpc-ladies,https://opengameart.org/content/lpc-7-womens-shirts,https://opengameart.org/content/lpc-jump-expanded,https://opengameart.org/content/lpc-be-seated,https://opengameart.org/content/lpc-revised-character-basics,https://gitlab.com/vagabondgame/lpc-characters,https://opengameart.org/content/lpc-male-jumping-animation-by-durrani,https://opengameart.org/content/lpc-runcycle-and-diagonal-walkcycle"
+    },
+    {
+      "file": "body/bodies/female/walk/brown.png",
+      "sha256": "234069c14af7ed8a0690e21ce78960aeea9aa1cc790b8bfff80541693a8ddae6",
+      "authors": "Benjamin K. Smith (BenCreating),bluecarrot16,TheraHedwig,Evert,MuffinElZangano,Durrani,Pierre Vigier (pvigier),ElizaWy,Matthew Krohn (makrohn),Johannes Sj\u00f6lund (wulax),Stephen Challener (Redshrike)",
+      "licenses": "OGA-BY 3.0,CC-BY-SA 3.0,GPL 3.0",
+      "urls": "https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles,https://opengameart.org/content/lpc-medieval-fantasy-character-sprites,https://opengameart.org/content/lpc-ladies,https://opengameart.org/content/lpc-7-womens-shirts,https://opengameart.org/content/lpc-jump-expanded,https://opengameart.org/content/lpc-be-seated,https://opengameart.org/content/lpc-revised-character-basics,https://gitlab.com/vagabondgame/lpc-characters,https://opengameart.org/content/lpc-male-jumping-animation-by-durrani,https://opengameart.org/content/lpc-runcycle-and-diagonal-walkcycle"
+    },
+    {
+      "file": "body/bodies/female/walk/light.png",
+      "sha256": "d3c1e6230e887dd5a0e4a643407d47e041cec283efff2657276798d7280312cf",
+      "authors": "Benjamin K. Smith (BenCreating),bluecarrot16,TheraHedwig,Evert,MuffinElZangano,Durrani,Pierre Vigier (pvigier),ElizaWy,Matthew Krohn (makrohn),Johannes Sj\u00f6lund (wulax),Stephen Challener (Redshrike)",
+      "licenses": "OGA-BY 3.0,CC-BY-SA 3.0,GPL 3.0",
+      "urls": "https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles,https://opengameart.org/content/lpc-medieval-fantasy-character-sprites,https://opengameart.org/content/lpc-ladies,https://opengameart.org/content/lpc-7-womens-shirts,https://opengameart.org/content/lpc-jump-expanded,https://opengameart.org/content/lpc-be-seated,https://opengameart.org/content/lpc-revised-character-basics,https://gitlab.com/vagabondgame/lpc-characters,https://opengameart.org/content/lpc-male-jumping-animation-by-durrani,https://opengameart.org/content/lpc-runcycle-and-diagonal-walkcycle"
+    },
+    {
+      "file": "body/bodies/male/walk/bronze.png",
+      "sha256": "9a2945e5ecad44367333c602434c3e0b8dcaa12eafe604e75875753c5b72a604",
+      "authors": "bluecarrot16,JaidynReiman,Benjamin K. Smith (BenCreating),Evert,Eliza Wyatt (ElizaWy),TheraHedwig,MuffinElZangano,Durrani,Johannes Sj\u00f6lund (wulax),Stephen Challener (Redshrike)",
+      "licenses": "OGA-BY 3.0,CC-BY-SA 3.0,GPL 3.0",
+      "urls": "https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles,https://opengameart.org/content/lpc-medieval-fantasy-character-sprites,https://opengameart.org/content/lpc-male-jumping-animation-by-durrani,https://opengameart.org/content/lpc-runcycle-and-diagonal-walkcycle,https://opengameart.org/content/lpc-revised-character-basics,https://opengameart.org/content/lpc-be-seated,https://opengameart.org/content/lpc-runcycle-for-male-muscular-and-pregnant-character-bases-with-modular-heads,https://opengameart.org/content/lpc-jump-expanded,https://opengameart.org/content/lpc-character-bases"
+    },
+    {
+      "file": "body/bodies/male/walk/light.png",
+      "sha256": "6066f3ea9829cb25269facd13e0d0af0acc062bed1fcff2b9c6ea056f55237f5",
+      "authors": "bluecarrot16,JaidynReiman,Benjamin K. Smith (BenCreating),Evert,Eliza Wyatt (ElizaWy),TheraHedwig,MuffinElZangano,Durrani,Johannes Sj\u00f6lund (wulax),Stephen Challener (Redshrike)",
+      "licenses": "OGA-BY 3.0,CC-BY-SA 3.0,GPL 3.0",
+      "urls": "https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles,https://opengameart.org/content/lpc-medieval-fantasy-character-sprites,https://opengameart.org/content/lpc-male-jumping-animation-by-durrani,https://opengameart.org/content/lpc-runcycle-and-diagonal-walkcycle,https://opengameart.org/content/lpc-revised-character-basics,https://opengameart.org/content/lpc-be-seated,https://opengameart.org/content/lpc-runcycle-for-male-muscular-and-pregnant-character-bases-with-modular-heads,https://opengameart.org/content/lpc-jump-expanded,https://opengameart.org/content/lpc-character-bases"
+    },
+    {
+      "file": "body/bodies/male/walk/olive.png",
+      "sha256": "4e65ab80de3ae4e038c25bcea3445e33cd7e57e2d65e5f7fb7943572916c43ef",
+      "authors": "bluecarrot16,JaidynReiman,Benjamin K. Smith (BenCreating),Evert,Eliza Wyatt (ElizaWy),TheraHedwig,MuffinElZangano,Durrani,Johannes Sj\u00f6lund (wulax),Stephen Challener (Redshrike)",
+      "licenses": "OGA-BY 3.0,CC-BY-SA 3.0,GPL 3.0",
+      "urls": "https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles,https://opengameart.org/content/lpc-medieval-fantasy-character-sprites,https://opengameart.org/content/lpc-male-jumping-animation-by-durrani,https://opengameart.org/content/lpc-runcycle-and-diagonal-walkcycle,https://opengameart.org/content/lpc-revised-character-basics,https://opengameart.org/content/lpc-be-seated,https://opengameart.org/content/lpc-runcycle-for-male-muscular-and-pregnant-character-bases-with-modular-heads,https://opengameart.org/content/lpc-jump-expanded,https://opengameart.org/content/lpc-character-bases"
+    },
+    {
+      "file": "eyes/human/adult/default/walk/brown.png",
+      "sha256": "82ecf9f8717cd816f13a2742f898e43ff65a014424db1db692880166dfa3f658",
+      "authors": "JaidynReiman,Matthew Krohn (makrohn),Stephen Challener (Redshrike)",
+      "licenses": "OGA-BY 3.0,CC-BY-SA 3.0,GPL 3.0",
+      "urls": "https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles"
+    },
+    {
+      "file": "feet/shoes/basic/male/walk/brown.png",
+      "sha256": "0d2e9938a6d8f20468d6a3e5757adba93f26725db487277c1645385a4e49764e",
+      "authors": "JaidynReiman,bluecarrot16,Johannes Sj\u00f6lund (wulax)",
+      "licenses": "OGA-BY 3.0,CC-BY-SA 3.0,GPL 3.0",
+      "urls": "https://opengameart.org/content/lpc-medieval-fantasy-character-sprites,http://opengameart.org/content/lpc-clothing-updates,https://opengameart.org/content/lpc-expanded-socks-shoes"
+    },
+    {
+      "file": "feet/shoes/basic/thin/walk/brown.png",
+      "sha256": "efc458ab210827cc9c540b4c6973e0f941fb30cb20e0654524ddaaf7abcba945",
+      "authors": "JaidynReiman,Joe White,Johannes Sj\u00f6lund (wulax)",
+      "licenses": "OGA-BY 3.0,CC-BY-SA 3.0,GPL 3.0",
+      "urls": "https://opengameart.org/content/lpc-medieval-fantasy-character-sprites,http://opengameart.org/content/lpc-clothing-updates,https://opengameart.org/content/lpc-expanded-socks-shoes"
+    },
+    {
+      "file": "hair/plain/adult/walk/black.png",
+      "sha256": "d50004eb0b8ef67bfcc7c9b3d6d53ae87282ef6a9bf549ddab8b3657c2596499",
+      "authors": "JaidynReiman,Manuel Riecke (MrBeast),Joe White",
+      "licenses": "OGA-BY 3.0,CC-BY-SA 3.0,GPL 3.0",
+      "urls": "https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles,https://opengameart.org/content/ponytail-and-plain-hairstyles,https://opengameart.org/content/lpc-expanded-hair"
+    },
+    {
+      "file": "hair/plain/adult/walk/dark_gray.png",
+      "sha256": "07d41f5b8b44e80130f15e6c29c5a77dec586f781b14678f444aa3f54ad40372",
+      "authors": "JaidynReiman,Manuel Riecke (MrBeast),Joe White",
+      "licenses": "OGA-BY 3.0,CC-BY-SA 3.0,GPL 3.0",
+      "urls": "https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles,https://opengameart.org/content/ponytail-and-plain-hairstyles,https://opengameart.org/content/lpc-expanded-hair"
+    },
+    {
+      "file": "hair/plain/adult/walk/ginger.png",
+      "sha256": "16bdf6d3eb7e1f794a91552a6bcfb73793a2baf8baa64fad2842eea3e8bc8d96",
+      "authors": "JaidynReiman,Manuel Riecke (MrBeast),Joe White",
+      "licenses": "OGA-BY 3.0,CC-BY-SA 3.0,GPL 3.0",
+      "urls": "https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles,https://opengameart.org/content/ponytail-and-plain-hairstyles,https://opengameart.org/content/lpc-expanded-hair"
+    },
+    {
+      "file": "hair/plain/adult/walk/light_brown.png",
+      "sha256": "8d5d1ebefb7ebc8073839ee1ac3264dd038e7ce6d9a369552410961878e64bc4",
+      "authors": "JaidynReiman,Manuel Riecke (MrBeast),Joe White",
+      "licenses": "OGA-BY 3.0,CC-BY-SA 3.0,GPL 3.0",
+      "urls": "https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles,https://opengameart.org/content/ponytail-and-plain-hairstyles,https://opengameart.org/content/lpc-expanded-hair"
+    },
+    {
+      "file": "hair/plain/adult/walk/sandy.png",
+      "sha256": "c954daa0f3f6d7420f3dab08aeff9b2fa61d75f4e6a788523e0255bf39d496f2",
+      "authors": "JaidynReiman,Manuel Riecke (MrBeast),Joe White",
+      "licenses": "OGA-BY 3.0,CC-BY-SA 3.0,GPL 3.0",
+      "urls": "https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles,https://opengameart.org/content/ponytail-and-plain-hairstyles,https://opengameart.org/content/lpc-expanded-hair"
+    },
+    {
+      "file": "head/heads/human/female/walk/bronze.png",
+      "sha256": "d6bc37c13032f5a37ece2d905657fdd208505a7054c522bc670f6dd09c99dcc0",
+      "authors": "bluecarrot16,Benjamin K. Smith (BenCreating),Stephen Challener (Redshrike)",
+      "licenses": "OGA-BY 3.0,CC-BY-SA 3.0,GPL 3.0",
+      "urls": "https://opengameart.org/content/,https://opengameart.org/content/lpc-character-bases"
+    },
+    {
+      "file": "head/heads/human/female/walk/brown.png",
+      "sha256": "a1f0edf878566e80b9c4dcf3e82006aa8d39bbfbb30b1eb27693d8ad671a9375",
+      "authors": "bluecarrot16,Benjamin K. Smith (BenCreating),Stephen Challener (Redshrike)",
+      "licenses": "OGA-BY 3.0,CC-BY-SA 3.0,GPL 3.0",
+      "urls": "https://opengameart.org/content/,https://opengameart.org/content/lpc-character-bases"
+    },
+    {
+      "file": "head/heads/human/female/walk/light.png",
+      "sha256": "8499a984791e7fd5401bb8756a03348fbef132c9e822c228789518d2e1fee344",
+      "authors": "bluecarrot16,Benjamin K. Smith (BenCreating),Stephen Challener (Redshrike)",
+      "licenses": "OGA-BY 3.0,CC-BY-SA 3.0,GPL 3.0",
+      "urls": "https://opengameart.org/content/,https://opengameart.org/content/lpc-character-bases"
+    },
+    {
+      "file": "head/heads/human/male/walk/bronze.png",
+      "sha256": "552a2a4a6246a64080f90082b667a12a82ca36c5ced61173d32b505ba8d8df0c",
+      "authors": "bluecarrot16,Benjamin K. Smith (BenCreating),Stephen Challener (Redshrike)",
+      "licenses": "OGA-BY 3.0,CC-BY-SA 3.0,GPL 3.0",
+      "urls": "https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles,https://opengameart.org/content/lpc-character-bases"
+    },
+    {
+      "file": "head/heads/human/male/walk/light.png",
+      "sha256": "cf602386db2d250c5a66c7066795a3cf7bde34e55cff745bf756158c72f29e8b",
+      "authors": "bluecarrot16,Benjamin K. Smith (BenCreating),Stephen Challener (Redshrike)",
+      "licenses": "OGA-BY 3.0,CC-BY-SA 3.0,GPL 3.0",
+      "urls": "https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles,https://opengameart.org/content/lpc-character-bases"
+    },
+    {
+      "file": "head/heads/human/male/walk/olive.png",
+      "sha256": "1c7e03308988d534310310be8781fdd41f6ed59d2eae69d6e3d4458583da04ea",
+      "authors": "bluecarrot16,Benjamin K. Smith (BenCreating),Stephen Challener (Redshrike)",
+      "licenses": "OGA-BY 3.0,CC-BY-SA 3.0,GPL 3.0",
+      "urls": "https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles,https://opengameart.org/content/lpc-character-bases"
+    },
+    {
+      "file": "legs/pants/male/walk/charcoal.png",
+      "sha256": "e8b135977132585df23cadefd96bc4a9bd3963a2f0a4f4876c94d21452419db5",
+      "authors": "bluecarrot16,JaidynReiman,ElizaWy,Matthew Krohn (makrohn),Johannes Sj\u00f6lund (wulax),Stephen Challener (Redshrike)",
+      "licenses": "OGA-BY 3.0,GPL 3.0,CC-BY-SA 3.0",
+      "urls": "https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles,https://opengameart.org/content/lpc-medieval-fantasy-character-sprites,https://opengameart.org/content/lpc-expanded-pants"
+    },
+    {
+      "file": "legs/pants/thin/walk/charcoal.png",
+      "sha256": "89aca6201fbd2d669dcb12bdccb9022932aeab302bab7b88fcdea4684379a099",
+      "authors": "bluecarrot16,JaidynReiman,ElizaWy,Joe White,Matthew Krohn (makrohn),Johannes Sj\u00f6lund (wulax),Stephen Challener (Redshrike)",
+      "licenses": "OGA-BY 3.0,GPL 3.0,CC-BY-SA 3.0",
+      "urls": "https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles,https://opengameart.org/content/lpc-medieval-fantasy-character-sprites,http://opengameart.org/content/lpc-clothing-updates,https://opengameart.org/content/lpc-expanded-pants"
+    },
+    {
+      "file": "torso/clothes/longsleeve/longsleeve/female/walk/blue.png",
+      "sha256": "16828d385c6c7794d6895cec51b649d6085ea89c6fdff0322dd2fa56a2f0e381",
+      "authors": "bluecarrot16,ElizaWy,JaidynReiman,Stephen Challener (Redshrike)",
+      "licenses": "OGA-BY 3.0,CC-BY-SA 3.0,GPL 3.0",
+      "urls": "https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles,https://opengameart.org/content/lpc-7-womens-shirts,http://opengameart.org/content/lpc-clothing-updates,https://opengameart.org/content/lpc-revised-character-basics,https://github.com/ElizaWy/LPC/tree/main/Characters/Clothing,https://opengameart.org/content/lpc-expanded-sit-run-jump-more,https://opengameart.org/content/lpc-expanded-simple-shirts"
+    },
+    {
+      "file": "torso/clothes/longsleeve/longsleeve/female/walk/forest.png",
+      "sha256": "d0ac6a52877fa8ccad4c0029e83eac17f42603bdc194bb26c11976e333635316",
+      "authors": "bluecarrot16,ElizaWy,JaidynReiman,Stephen Challener (Redshrike)",
+      "licenses": "OGA-BY 3.0,CC-BY-SA 3.0,GPL 3.0",
+      "urls": "https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles,https://opengameart.org/content/lpc-7-womens-shirts,http://opengameart.org/content/lpc-clothing-updates,https://opengameart.org/content/lpc-revised-character-basics,https://github.com/ElizaWy/LPC/tree/main/Characters/Clothing,https://opengameart.org/content/lpc-expanded-sit-run-jump-more,https://opengameart.org/content/lpc-expanded-simple-shirts"
+    },
+    {
+      "file": "torso/clothes/longsleeve/longsleeve/female/walk/rose.png",
+      "sha256": "dea510879ff3ac01e666f00f1e4cd25de24f0c7cda31a4758e643686eb8b6273",
+      "authors": "bluecarrot16,ElizaWy,JaidynReiman,Stephen Challener (Redshrike)",
+      "licenses": "OGA-BY 3.0,CC-BY-SA 3.0,GPL 3.0",
+      "urls": "https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles,https://opengameart.org/content/lpc-7-womens-shirts,http://opengameart.org/content/lpc-clothing-updates,https://opengameart.org/content/lpc-revised-character-basics,https://github.com/ElizaWy/LPC/tree/main/Characters/Clothing,https://opengameart.org/content/lpc-expanded-sit-run-jump-more,https://opengameart.org/content/lpc-expanded-simple-shirts"
+    },
+    {
+      "file": "torso/clothes/longsleeve/longsleeve/male/walk/brown.png",
+      "sha256": "655264ca64ba01d415512a82d15a28135ace0a6a81560fa4f49632d3aa3487a9",
+      "authors": "JaidynReiman,Johannes Sj\u00f6lund (wulax)",
+      "licenses": "OGA-BY 3.0,CC-BY-SA 3.0,GPL 3.0",
+      "urls": "https://opengameart.org/content/lpc-medieval-fantasy-character-sprites,http://opengameart.org/content/lpc-clothing-updates,https://opengameart.org/content/lpc-revised-character-basics,https://github.com/ElizaWy/LPC/tree/main/Characters/Clothing,https://opengameart.org/content/lpc-expanded-sit-run-jump-more,https://opengameart.org/content/lpc-expanded-simple-shirts"
+    },
+    {
+      "file": "torso/clothes/longsleeve/longsleeve/male/walk/red.png",
+      "sha256": "13d0d4cd9eedc5d4655cebb4d6b545c43e5841f43883502c2c6ef9c47778dcca",
+      "authors": "JaidynReiman,Johannes Sj\u00f6lund (wulax)",
+      "licenses": "OGA-BY 3.0,CC-BY-SA 3.0,GPL 3.0",
+      "urls": "https://opengameart.org/content/lpc-medieval-fantasy-character-sprites,http://opengameart.org/content/lpc-clothing-updates,https://opengameart.org/content/lpc-revised-character-basics,https://github.com/ElizaWy/LPC/tree/main/Characters/Clothing,https://opengameart.org/content/lpc-expanded-sit-run-jump-more,https://opengameart.org/content/lpc-expanded-simple-shirts"
+    },
+    {
+      "file": "torso/clothes/longsleeve/longsleeve/male/walk/teal.png",
+      "sha256": "f73aaa565ce4ee51337141b11bd49a2e035ad93911d21dd2b0299f516414c256",
+      "authors": "JaidynReiman,Johannes Sj\u00f6lund (wulax)",
+      "licenses": "OGA-BY 3.0,CC-BY-SA 3.0,GPL 3.0",
+      "urls": "https://opengameart.org/content/lpc-medieval-fantasy-character-sprites,http://opengameart.org/content/lpc-clothing-updates,https://opengameart.org/content/lpc-revised-character-basics,https://github.com/ElizaWy/LPC/tree/main/Characters/Clothing,https://opengameart.org/content/lpc-expanded-sit-run-jump-more,https://opengameart.org/content/lpc-expanded-simple-shirts"
+    }
+  ],
+  "tiles": [
+    "lpct-walls",
+    "lpct-bricks",
+    "lpct-terrains",
+    "props-authored-revised-seats-lights",
+    "props-reviewed-medieval",
+    "props-reviewed-city-inside",
+    "props-trees"
+  ]
+}

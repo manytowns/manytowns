@@ -12,7 +12,7 @@ import { fileUrl } from "../setting-files.ts";
 import { THEME_URL } from "../theme.ts";
 import { esc } from "./_layout.ts";
 import { fire, FIRE_SCRIPT_SOURCE, FIRE_STYLE } from "./about-fire.ts";
-import { voiceDemo, VOICE_SCRIPT_SOURCE, VOICE_STYLE } from "./about-voice.ts";
+import { voiceDemo, VOICE_FILES, VOICE_SCRIPT_SOURCE, VOICE_STYLE } from "./about-voice.ts";
 import { creditsUrl, hasSettingsPage, SEAM, sendPublicPage } from "./public-page.ts";
 import { settingNotice, type Setting } from "./world-lists.ts";
 
@@ -523,7 +523,7 @@ export function registerAboutRoute(
         play +
         more(config),
       script: `${FIRE_SCRIPT_SOURCE} ${VOICE_SCRIPT_SOURCE}`,
-      hasAudio: true,
+      audioFiles: VOICE_FILES,
       linkPicture: {
         file: "about/link.png",
         alt: "People talking round a campfire in a small pixel town",

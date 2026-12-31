@@ -94,16 +94,38 @@ small number of substantial visual moments, rather than another row of similarly
 
 ## Several conversations
 
-The opening now links to a short spatial voice example. A meeting about bridge repairs carries on in
-the hall while two characters compare a letter in the courtyard. Visitors choose the hall, doorway or
-courtyard and hear the same moment from there. Moving changes the mix without restarting the scene.
+The opening links to a spatial voice example. A meeting about bridge repairs carries on in the hall
+while two characters compare a letter in the courtyard. A slider moves the listener through a pictured
+doorway between the groups. Moving changes the mix without restarting the scene.
 The benefit is that a group can play several scenes at once, with nearby events still part of the place.
 
-Playback starts only after pressing Play. The recorded voices use the engine's distance, direction and
-closed-door hearing model; this is a staged example, not a live conversation. It needs no microphone.
-Captions and a readable transcript explain the scene without sound, and the example stays readable
-without scripts. The first-evening instructions also invite players to walk closer to join a conversation
-or step away with someone. The earlier measurements below describe the page before this addition.
+Playback starts only after pressing Play and loops until stopped. All three recordings share one audio
+clock so the conversations stay together across loops. The recorded voices use the engine's distance
+and direction model, with the doorway transition smoothed for the example. This is a staged example
+with generated voices, not a live conversation. It needs no microphone.
+
+Separate Hall and Courtyard captions and a readable transcript explain the scene without sound. The
+art and explanation remain visible without scripts. The first-evening instructions also invite players
+to walk closer to join a conversation or step away with someone. The earlier measurements below
+describe the page before this addition.
+
+An adversarial review of the first audio example found four problems: too much content before Play
+on a phone, overlapping captions that hid which conversation a line belonged to, a listener route
+through an unexplained closed door, and a quiet loop tail that could look like distance taking voices
+away. The revision puts the controls close to the artwork, separates the captions, shows a traversable
+doorway and keeps pauses distinct from changes in hearing. These are design critiques, not player
+research findings.
+
+The rendered revision was checked at 320, 390, 600, 768, 1024 and 1440 pixels, and with text enlarged
+to 200%. The adversarial browser pass found inherited page-header spacing inside the caption cards;
+the caption headings now reset that spacing. Play is visible about 462 pixels from the section's top
+on a 390-pixel phone. The slider, error message and transcript remain usable from a keyboard.
+
+The browser check also observed three sources starting at the same audio-clock time and continuing
+past two loops without being restarted. Moving the slider changes their gains without resetting the
+conversation. Stop ends all three, replay uses cached recordings, and a failed download offers a
+visible retry. No recordings are requested before Play. The final visual review found no remaining
+material usability blocker; these checks do not replace listening and playtesting with real people.
 
 ## Second adversarial pass
 

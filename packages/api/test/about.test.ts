@@ -231,7 +231,7 @@ describe("/about", () => {
     expect(introduction).toContain('for="see-builder"');
   });
 
-  it("allows only its own scripts and local audio while keeping connections blocked", async () => {
+  it("allows only its own scripts and the three demo recordings", async () => {
     const { body, headers } = await read();
     const scripts = [...body.matchAll(/<script>([\s\S]*?)<\/script>/gu)].map(
       ([, script]) => script!,
@@ -242,9 +242,12 @@ describe("/about", () => {
     );
     const policy = String(headers["content-security-policy"]);
     expect(policy).toContain(`default-src 'none'; script-src ${sources.join(" ")};`);
-    expect(policy).toContain("media-src 'self';");
+    expect(policy).toContain(
+      "connect-src https://play.mill.example/theme/voice-demo/hall.mp3 https://play.mill.example/theme/voice-demo/reader.mp3 https://play.mill.example/theme/voice-demo/friend.mp3;",
+    );
     expect(policy).toContain("form-action 'none'");
-    expect(policy).not.toContain("connect-src");
+    expect(policy).not.toContain("connect-src 'self'");
+    expect(policy).not.toContain("media-src");
   });
 
   it("shows parallel scenes before authoring details and links to the optional recording", async () => {

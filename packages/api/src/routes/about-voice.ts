@@ -1,58 +1,51 @@
-/** A recorded scene heard through the same distance and door model as a live town. */
+/** A recorded example using the engine's distance and corner hearing model. */
 import { createHash } from "node:crypto";
-import { hear, WOODEN_DOOR } from "../../../../rpgjs/src/shared/spatial-audio.ts";
+import { hear } from "../../../../rpgjs/src/shared/spatial-audio.ts";
 
-const PLACES = {
-  hall: {
-    at: { x: 96, y: 80 },
-    words:
-      "In the hall, the meeting is clear. The courtyard conversation is a murmur through the closed door.",
-  },
-  door: {
-    at: { x: 192, y: 80 },
-    words:
-      "At the doorway, the meeting is muffled behind you. The courtyard conversation is close by.",
-  },
-  courtyard: {
-    at: { x: 288, y: 80 },
-    words:
-      "In the courtyard, the two friends are clear. The meeting carries on faintly through the closed door.",
-  },
-};
-const SPEAKERS = [
-  { file: "hall", at: { x: 64, y: 64 }, outside: false },
-  { file: "reader", at: { x: 288, y: 48 }, outside: true },
-  { file: "friend", at: { x: 304, y: 112 }, outside: true },
-];
-const doorway = { x: 192, y: 80 };
-const range = { baseVolume: 0.7, nearRadius: 96, farRadius: 384 };
-
-/** Only the little floor plan is invented. Distance, direction and muffling come from the engine. */
-const mixes = Object.fromEntries(
-  Object.entries(PLACES).map(([name, { at, words }]) => [
-    name,
-    {
-      words,
-      voices: SPEAKERS.map((speaker) => {
-        const direct = (name !== "hall") === speaker.outside;
-        return hear(
-          at,
-          speaker.at,
-          {
-            direct,
-            distance: direct
-              ? Math.hypot(at.x - speaker.at.x, at.y - speaker.at.y)
-              : Math.hypot(at.x - doorway.x, at.y - doorway.y) +
-                Math.hypot(speaker.at.x - doorway.x, speaker.at.y - doorway.y),
-            from: direct ? speaker.at : doorway,
-            doors: direct ? [] : [WOODEN_DOOR],
-          },
-          range,
-        );
-      }),
-    },
-  ]),
+export const VOICE_FILES: readonly string[] = ["hall", "reader", "friend"].map(
+  (file) => `/theme/voice-demo/${file}.mp3`,
 );
+const SPEAKERS = [
+  { at: { x: 160, y: 137 }, outside: false },
+  { at: { x: 480, y: 188 }, outside: true },
+  { at: { x: 528, y: 222 }, outside: true },
+];
+const doorway = { x: 320, y: 288 };
+const range = { baseVolume: 0.7, nearRadius: 96, farRadius: 512 };
+
+/** The art and listener share these coordinates. A short crossfade softens the doorway boundary. */
+const mixes = Array.from({ length: 101 }, (_, position) => {
+  const at = { x: 128 + (416 * position) / 100, y: 288 };
+  const crossing = Math.max(0, Math.min(1, (at.x - 288) / 64));
+  const outside = crossing * crossing * (3 - 2 * crossing);
+  return SPEAKERS.map((speaker) => {
+    const clear = hear(
+      at,
+      speaker.at,
+      { direct: true, distance: 0, from: speaker.at, doors: [] },
+      range,
+    );
+    const corner = hear(
+      at,
+      speaker.at,
+      {
+        direct: false,
+        distance:
+          Math.hypot(at.x - doorway.x, at.y - doorway.y) +
+          Math.hypot(speaker.at.x - doorway.x, speaker.at.y - doorway.y),
+        from: doorway,
+        doors: [],
+      },
+      range,
+    );
+    const direct = speaker.outside ? outside : 1 - outside;
+    return {
+      gain: Number((corner.gain + (clear.gain - corner.gain) * direct).toFixed(5)),
+      pan: Number((corner.pan + (clear.pan - corner.pan) * direct).toFixed(5)),
+      cutoff: Math.round(corner.cutoff * (clear.cutoff / corner.cutoff) ** direct),
+    };
+  });
+});
 
 const LINES = [
   {
@@ -82,114 +75,113 @@ const LINES = [
 const SCRIPT = `{
 const byId = (id) => document.getElementById(id);
 const player = byId("voice-player"), button = byId("voice-play"), scene = byId("voice-demo");
-const status = byId("voice-status"), caption = byId("voice-caption"), description = byId("voice-description");
-const places = ${JSON.stringify(mixes)}, lines = ${JSON.stringify(LINES)};
-const AudioContext = window.AudioContext || window.webkitAudioContext;
-if (AudioContext) {
-  let context, tracks = [], state = "idle", generation = 0, pending = [], place = "hall";
+const slider = byId("voice-distance"), status = byId("voice-status"), position = byId("voice-position");
+const samples = ${JSON.stringify(mixes)}, lines = ${JSON.stringify(LINES)}, urls = ${JSON.stringify(VOICE_FILES)};
+const AudioContext = window.AudioContext || window.webkitAudioContext, duration = 18.4;
+if (AudioContext && window.fetch) {
+  let context, buffers, tracks = [], state = "idle", generation = 0, controller, timer, captionTimer, started = 0;
+  const level = (gain) => gain > .35 ? "Near" : gain > .12 ? "Further away" : "Faint";
   const captions = () => {
-    const time = tracks[0]?.audio.currentTime || 0;
+    const time = Math.max(0, context.currentTime - started) % duration;
     const said = lines.filter((line) => time >= line.start && time < line.end);
-    caption.textContent = said.map((line) => line.who + ": " + line.text).join(" ") || "A pause in the conversations.";
+    byId("voice-caption-hall").textContent = said.filter((line) => line.who === "In the hall").map((line) => line.text).join(" ") || "A pause in the meeting.";
+    byId("voice-caption-courtyard").textContent = said.filter((line) => line.who !== "In the hall").map((line) => line.who + ": " + line.text).join(" ") || "The friends pause.";
   };
-  const mix = () => {
-    tracks.forEach((track, i) => {
-      const heard = places[place].voices[i], now = context.currentTime;
-      track.gain.gain.setTargetAtTime(heard.gain, now, .035);
-      track.filter.frequency.setTargetAtTime(heard.cutoff, now, .035);
-      track.pan.pan.setTargetAtTime(heard.pan, now, .035);
+  const mix = (immediate = false) => {
+    const value = Math.max(0, Math.min(100, Number(slider.value) || 0));
+    const lower = Math.floor(value), upper = Math.min(100, lower + 1), fraction = value - lower;
+    const heard = samples[lower].map((one, i) => {
+      const next = samples[upper][i];
+      return { gain: one.gain + (next.gain - one.gain) * fraction, pan: one.pan + (next.pan - one.pan) * fraction, cutoff: one.cutoff * (next.cutoff / one.cutoff) ** fraction };
     });
-    description.textContent = places[place].words;
-    scene.dataset.place = place;
+    tracks.forEach((track, i) => {
+      const now = context.currentTime;
+      for (const [parameter, value] of [[track.gain.gain, heard[i].gain], [track.filter.frequency, heard[i].cutoff], [track.pan.pan, heard[i].pan]]) {
+        if (immediate) parameter.setValueAtTime(value, now);
+        else parameter.setTargetAtTime(value, now, .035);
+      }
+    });
+    const place = value < 39 ? "In the hall" : value < 54 ? "At the doorway" : "In the courtyard";
+    position.textContent = place;
+    slider.setAttribute("aria-valuetext", place + ", " + Math.round(value) + "% toward the courtyard");
+    scene.style.setProperty("--listener-x", (20 + value * .65) + "%");
+    byId("voice-level-hall").textContent = level(heard[0].gain);
+    byId("voice-level-courtyard").textContent = level(Math.max(heard[1].gain, heard[2].gain));
   };
-  const stop = (words = "Stopped. Choose a place and hear the scene again.") => {
+  const dispose = (track) => {
+    try { track.source.stop(); } catch {}
+    for (const node of [track.source, track.filter, track.gain, track.pan]) node?.disconnect();
+  };
+  const stop = (words = "Sound off.") => {
     generation++;
     state = "idle";
-    pending.splice(0).forEach((cancel) => cancel());
-    tracks.forEach(({ audio }) => { audio.pause(); try { audio.currentTime = 0; } catch {} });
-    button.textContent = "Hear the scene";
+    controller?.abort();
+    controller = undefined;
+    clearTimeout(timer);
+    clearInterval(captionTimer);
+    tracks.splice(0).forEach(dispose);
+    button.textContent = "Play sound";
     button.setAttribute("aria-pressed", "false");
     status.textContent = words;
-    caption.textContent = "The full scene is also written below.";
-  };
-  const ready = (audio) => new Promise((resolve, reject) => {
-    if (audio.readyState >= 3) { resolve(); return; }
-    let timer;
-    const finish = (error) => {
-      clearTimeout(timer);
-      audio.removeEventListener("canplay", loaded);
-      audio.removeEventListener("error", failed);
-      pending = pending.filter((one) => one !== cancel);
-      error ? reject(error) : resolve();
-    };
-    const loaded = () => finish(), failed = () => finish(new Error("Audio unavailable"));
-    const cancel = () => finish(new Error("Stopped"));
-    pending.push(cancel);
-    audio.addEventListener("canplay", loaded);
-    audio.addEventListener("error", failed);
-    timer = setTimeout(failed, 15000);
-    audio.load();
-  });
-  const setup = () => {
-    if (context) return;
-    const next = new AudioContext();
-    try {
-      tracks = ${JSON.stringify(SPEAKERS.map(({ file }) => `/theme/voice-demo/${file}.mp3`))}.map((url) => {
-      const audio = new Audio();
-      audio.preload = "none";
-      audio.src = url;
-      const source = next.createMediaElementSource(audio), filter = next.createBiquadFilter();
-      const gain = next.createGain(), pan = next.createStereoPanner();
-      filter.type = "lowpass";
-      source.connect(filter).connect(gain).connect(pan).connect(next.destination);
-      audio.addEventListener("playing", () => { if (state === "idle") audio.pause(); });
-      audio.addEventListener("error", () => {
-        if (state === "playing") stop("The recording could not play. Try again, or read the scene below.");
-      });
-      return { audio, filter, gain, pan };
-      });
-      context = next;
-    } catch (error) {
-      tracks = [];
-      next.close().catch(() => {});
-      throw error;
-    }
-    tracks[0].audio.addEventListener("timeupdate", () => { if (state === "playing") captions(); });
-    tracks[0].audio.addEventListener("ended", () => stop("The scene has ended. Choose another place and hear it again."));
-    mix();
+    byId("voice-caption-hall").textContent = "A meeting about bridge repairs.";
+    byId("voice-caption-courtyard").textContent = "Two friends compare a letter.";
   };
   button.addEventListener("click", async () => {
     if (state !== "idle") { stop(); return; }
-    const attempt = ++generation;
+    const attempt = ++generation, request = new AbortController();
+    controller = request;
     state = "loading";
-    button.textContent = "Stop the scene";
+    button.textContent = "Stop sound";
     button.setAttribute("aria-pressed", "true");
-    status.textContent = "Loading the recorded scene…";
+    status.textContent = "Loading sound…";
+    let rejectCancelled;
+    const cancelled = new Promise((_, reject) => { rejectCancelled = reject; });
+    const aborted = () => rejectCancelled(new Error("Stopped"));
+    request.signal.addEventListener("abort", aborted, { once: true });
+    timer = setTimeout(() => request.abort(), 15000);
     try {
-      setup();
-      await Promise.all([context.resume(), ...tracks.map(({ audio }) => ready(audio))]);
+      context ||= new AudioContext();
+      const loading = buffers ? Promise.resolve(buffers) : Promise.all(urls.map(async (url) => {
+        const response = await window.fetch(url, { signal: request.signal, credentials: "omit" });
+        if (!response.ok) throw new Error("Audio unavailable");
+        return context.decodeAudioData(await response.arrayBuffer());
+      }));
+      const [, ready] = await Promise.race([Promise.all([context.resume(), loading]), cancelled]);
       if (attempt !== generation) return;
-      tracks.forEach(({ audio }) => { audio.currentTime = 0; });
-      await Promise.all(tracks.map(({ audio }) => audio.play()));
-      if (attempt !== generation) {
-        if (state === "idle") tracks.forEach(({ audio }) => audio.pause());
-        return;
+      if (ready.some((buffer) => buffer.duration < duration)) throw new Error("Incomplete recording");
+      buffers = ready;
+      for (const buffer of ready) {
+        const track = { source: context.createBufferSource() };
+        tracks.push(track);
+        track.filter = context.createBiquadFilter();
+        track.gain = context.createGain();
+        track.pan = context.createStereoPanner();
+        const { source, filter, gain, pan } = track;
+        source.buffer = buffer;
+        source.loop = true;
+        source.loopStart = 0;
+        source.loopEnd = duration;
+        filter.type = "lowpass";
+        source.connect(filter).connect(gain).connect(pan).connect(context.destination);
       }
+      mix(true);
+      started = context.currentTime + .04;
+      tracks.forEach(({ source }) => source.start(started));
       state = "playing";
-      status.textContent = "Playing. Choose a place to hear the difference.";
+      status.textContent = "Sound is looping. Move the slider to listen.";
       captions();
+      captionTimer = setInterval(captions, 100);
     } catch {
-      if (attempt === generation) stop("The recording could not play. Try again, or read the scene below.");
+      if (attempt === generation) stop("Sound could not play. Try again, or read the scene below.");
+    } finally {
+      request.signal.removeEventListener("abort", aborted);
+      if (attempt === generation) { clearTimeout(timer); controller = undefined; }
     }
   });
-  byId("voice-places").addEventListener("change", (event) => {
-    if (!Object.hasOwn(places, event.target.value)) return;
-    place = event.target.value;
-    if (context) mix();
-    else { scene.dataset.place = place; description.textContent = places[place].words; }
-  });
+  slider.addEventListener("input", () => mix());
   document.addEventListener("visibilitychange", () => { if (document.hidden && state !== "idle") stop(); });
   window.addEventListener("pagehide", () => stop());
+  mix();
   player.hidden = false;
 }
 }`;
@@ -197,67 +189,66 @@ if (AudioContext) {
 export const VOICE_SCRIPT_SOURCE = `'sha256-${createHash("sha256").update(SCRIPT).digest("base64")}'`;
 
 export const VOICE_STYLE = `
-  .voice-scene{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr);gap:clamp(1.5rem,5vw,4rem);align-items:center}
-  .voice-demo{min-width:0;padding:1rem;background:var(--do-panel);border:2px solid var(--do-line-2)}
-  .voice-plan{position:relative;display:grid;grid-template-columns:1fr 1fr;min-height:9.5rem;margin-bottom:.8rem;background:var(--do-black)}
-  .voice-room{padding:.75rem .8rem 2rem;border:2px solid var(--do-line-2)}
-  .voice-room+.voice-room{border-left:0}
-  .voice-room b{display:block;color:var(--do-amber)}
-  .voice-room p{font-size:.83rem;line-height:1.4;color:var(--do-ink);margin-top:.35rem}
-  .voice-door{position:absolute;left:50%;top:65%;width:12px;height:25px;background:var(--do-amber);transform:translate(-50%,-50%);border:2px solid var(--do-black)}
-  .voice-listener{position:absolute;bottom:.5rem;left:22%;transform:translateX(-50%);padding:.15rem .5rem;background:var(--do-action);color:var(--do-on-action);font-size:.8rem;font-weight:700;white-space:nowrap}
-  .voice-demo[data-place="door"] .voice-listener{left:50%}
-  .voice-demo[data-place="courtyard"] .voice-listener{left:77%}
-  .voice-places{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.35rem;padding:0;margin:0 0 .7rem;border:0;min-width:0}
-  .voice-places legend{font-size:.85rem;font-weight:700;padding:0 0 .45rem;color:var(--do-ink)}
-  .voice-places label{display:flex;align-items:center;justify-content:center;min-height:44px;padding:.35rem .2rem;border:1px solid var(--do-line-2);background:var(--do-black);color:var(--do-ink);cursor:pointer;font-size:.85rem;font-weight:700;text-align:center}
-  .voice-places input:checked+label{background:var(--do-action);color:var(--do-on-action);box-shadow:var(--do-action-lip)}
-  .voice-places input:focus-visible+label{outline:3px dashed currentColor;outline-offset:-5px}
-  .voice-demo .btn{min-height:44px}
-  .voice-description,.voice-caption{font-size:.88rem;line-height:1.45;color:var(--do-ink)}
-  .voice-description{min-height:4.1em;margin:.65rem 0}
-  .voice-caption{min-height:4.3em;padding:.6rem;background:var(--do-black);margin-top:.7rem}
-  .voice-status,.voice-note{font-size:.8rem;line-height:1.4;color:var(--do-dim-panel);margin-top:.6rem}
-  .voice-scene details{margin-top:.9rem}
+  .voice-scene{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:clamp(1.5rem,4vw,3rem);align-items:start}
+  .voice-demo{min-width:0;padding:.8rem;background:var(--do-panel);border:2px solid var(--do-line-2)}
+  .voice-plan{position:relative;margin:0 0 .6rem;background:var(--do-black);overflow:hidden}
+  .voice-plan .voice-art{display:block;width:100%;height:auto;aspect-ratio:5/3;image-rendering:pixelated}
+  .voice-listener{position:absolute;left:var(--listener-x,20%);top:75%;width:10%;transform:translate(-50%,-100%)}
+  .voice-listener .voice-person{width:100%;height:auto;image-rendering:pixelated}
+  .voice-listener::before{content:"";position:absolute;left:10%;bottom:0;width:80%;height:12%;border:2px solid var(--do-amber);border-radius:50%;background:#1c172bcc}
+  .voice-listener .voice-person{position:relative}
+  .voice-you{position:absolute;top:100%;left:50%;transform:translateX(-50%);padding:.05rem .3rem;background:var(--do-action);color:var(--do-on-action);font-size:.7rem;line-height:1.3;font-weight:700;white-space:nowrap}
+  .voice-controls{display:flex;align-items:center;gap:.6rem;margin:.45rem 0 .55rem}
+  .voice-demo .btn{min-height:44px;flex:none}
+  .voice-note,.voice-hint{font-size:.77rem;line-height:1.35;color:var(--do-dim-panel)}
+  .voice-distance-label{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.2rem .5rem;font-size:.85rem;font-weight:700;color:var(--do-ink)}
+  .voice-position{font-weight:400}
+  .voice-distance{display:block;width:100%;min-height:44px;cursor:ew-resize;accent-color:var(--do-action)}
+  .voice-distance:focus-visible{outline:3px solid var(--do-amber);outline-offset:2px}
+  .voice-landmarks{position:relative;display:flex;justify-content:space-between;gap:.5rem;font-size:.75rem;line-height:1.3;color:var(--do-dim-panel);margin-bottom:.6rem}
+  .voice-landmarks span:nth-child(2){position:absolute;left:46.15%;transform:translateX(-50%)}
+  .voice-captions{display:grid;grid-template-columns:1fr 1fr;gap:.45rem}
+  .voice-caption{min-width:0;padding:.55rem;background:var(--do-black)}
+  .voice-caption header{display:flex;justify-content:space-between;flex-wrap:wrap;gap:0 .4rem;margin:0;padding:0;border:0;font-size:.77rem;line-height:1.3}
+  .voice-caption b{color:var(--do-amber)}
+  .voice-caption span{color:var(--do-dim-panel)}
+  .voice-caption p{min-height:5.6em;font-size:.82rem;line-height:1.4;margin-top:.35rem}
+  .voice-scene details{margin-top:.6rem}
   .voice-scene details p{font-size:.9rem}
   .voice-scene details b{color:var(--do-amber)}
-  @media(max-width:960px){.voice-scene{grid-template-columns:minmax(0,1fr);gap:1rem}.voice-demo{width:100%;max-width:34rem;justify-self:center}}
-  @media(max-width:360px){.voice-demo{padding:.65rem}.voice-places label{font-size:.78rem}.voice-room{padding-inline:.55rem}}
+  @media(max-width:960px){.voice-scene{grid-template-columns:minmax(0,1fr);gap:1rem}.voice-demo{width:100%;max-width:40rem;justify-self:center}}
+  @media(max-width:360px){.voice-demo{padding:.55rem}.voice-caption{padding:.45rem}.voice-caption header{font-size:.72rem}}
 `;
 
-/** The explanation and full transcript stay readable without JavaScript or sound. */
+/** The explanation and transcript stay readable without JavaScript or sound. */
 export const voiceDemo = `<section id="several-scenes" class="voice-scene" aria-labelledby="voice-heading">
   <div>
     <p class="eyebrow">Room for everyone to play</p>
     <h2 id="voice-heading">A town can hold more than one conversation.</h2>
-    <p>A lively meeting fills the hall. In the courtyard, two friends compare a curious letter,
-      with the debate still carrying through the door.</p>
-    <p>Your group can play several scenes at once. Walk closer to join in, or step away for a side conversation.</p>
+    <p>A meeting fills the hall. Outside, two friends compare a letter. Step closer to join a scene,
+      or move away for a side conversation.</p>
   </div>
-  <div class="voice-demo" id="voice-demo" data-place="hall">
-    <div class="voice-plan" aria-hidden="true">
-      <div class="voice-room"><b>The hall</b><p>A meeting about the bridge</p></div>
-      <div class="voice-room"><b>The courtyard</b><p>Two friends and a letter</p></div>
-      <span class="voice-door"></span><span class="voice-listener">You</span>
-    </div>
+  <div class="voice-demo" id="voice-demo">
+    <figure class="voice-plan" aria-label="A meeting hall opens onto a courtyard where two friends are talking">
+      <img class="voice-art" src="/theme/voice-demo/scene.webp" alt="A furnished hall on the left and two friends in the courtyard on the right, joined by an open doorway" width="640" height="384" loading="lazy">
+      <span class="voice-listener" aria-hidden="true"><img class="voice-person" src="/theme/voice-demo/listener.png" alt="" width="64" height="64"><span class="voice-you">You</span></span>
+    </figure>
     <div id="voice-player" hidden>
-      <fieldset class="voice-places" id="voice-places">
-        <legend>Choose where to listen</legend>
-        <input class="sr-only" type="radio" name="voice-place" value="hall" id="voice-hall" checked>
-        <label for="voice-hall">In the hall</label>
-        <input class="sr-only" type="radio" name="voice-place" value="door" id="voice-door">
-        <label for="voice-door">At the doorway</label>
-        <input class="sr-only" type="radio" name="voice-place" value="courtyard" id="voice-courtyard">
-        <label for="voice-courtyard">In the courtyard</label>
-      </fieldset>
-      <p class="voice-description" id="voice-description" aria-live="polite">${PLACES.hall.words}</p>
-      <button class="btn" type="button" id="voice-play" aria-pressed="false">Hear the scene</button>
-      <p class="voice-status" id="voice-status" role="status">About 20 seconds. Change places while it plays.</p>
-      <p class="voice-caption" id="voice-caption" aria-label="Scene captions">The full scene is also written below.</p>
+      <div class="voice-controls">
+        <button class="btn" type="button" id="voice-play" aria-pressed="false">Play sound</button>
+        <p class="voice-note">Recorded example with generated voices.</p>
+      </div>
+      <div class="voice-distance-label"><label for="voice-distance">Move between conversations</label><output class="voice-position" id="voice-position" for="voice-distance">In the hall</output></div>
+      <input class="voice-distance" id="voice-distance" type="range" min="0" max="100" step="1" value="0" aria-valuetext="In the hall, 0% toward the courtyard" aria-describedby="voice-status">
+      <div class="voice-landmarks" aria-hidden="true"><span>Hall</span><span>Doorway</span><span>Courtyard</span></div>
+      <p class="voice-hint" id="voice-status" role="status">Play sound, then move the slider. It loops until you stop.</p>
+      <div class="voice-captions" aria-label="Scene captions">
+        <div class="voice-caption"><header><b>Hall</b><span id="voice-level-hall">Near</span></header><p id="voice-caption-hall">A meeting about bridge repairs.</p></div>
+        <div class="voice-caption"><header><b>Courtyard</b><span id="voice-level-courtyard">Faint</span></header><p id="voice-caption-courtyard">Two friends compare a letter.</p></div>
+      </div>
     </div>
-    <p class="voice-note">Recorded scene. No microphone needed.</p>
     <details><summary>Read the scene</summary>
-      <p>The two conversations happen at the same time. A closed door muffles the voices on the other side.</p>
+      <p>The two conversations happen at the same time. Voices fade with distance and soften around the doorway.</p>
       ${LINES.map(({ who, text }) => `<p><b>${who}:</b> ${text}</p>`).join("\n")}
     </details>
   </div>
