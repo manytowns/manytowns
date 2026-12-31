@@ -164,6 +164,10 @@ function loadImage(url: string): Promise<HTMLImageElement> {
 }
 
 function startArt(): void {
+  const artBase =
+    document.getElementById("add-art")?.dataset.context === "manager"
+      ? "/manager/assets/add/prop"
+      : "/chat/art";
   let view: ArtResponse = { staff: false, you: "", figure: null, art: [] };
   let page: Page = "mine";
   let step = 0;
@@ -317,7 +321,7 @@ function startArt(): void {
     let url = originals.get(id);
     if (!url) {
       url = (async () => {
-        const response = await fetch(`/chat/art/picture/${id}`, {
+        const response = await fetch(`${artBase}/picture/${id}`, {
           headers: await roomTokenHeader(),
         });
         if (!response.ok) throw new Error("gone");
@@ -351,7 +355,7 @@ function startArt(): void {
     render();
     let failed = "";
     try {
-      const response = await fetch(`/chat/art/${verb}`, {
+      const response = await fetch(`${artBase}/${verb}`, {
         method: "POST",
         headers: { ...(await roomTokenHeader()), "content-type": "application/json" },
         body: JSON.stringify(payload),
@@ -361,7 +365,7 @@ function startArt(): void {
         const body = (await response.json().catch(() => null)) as { message?: string } | null;
         failed =
           response.status === 401
-            ? "You are signed out. Reload the game and try again."
+            ? "You are signed out. Reload this page and try again."
             : response.status === 413
               ? "That picture is too big to send. Try a smaller one."
               : (body?.message ?? "The game's server did not save that. Try again.");
@@ -834,7 +838,7 @@ function startArt(): void {
 
   async function load(): Promise<void> {
     showScreenMessage(MESSAGES.loading);
-    const read = await fetchScreen<ArtResponse>("/chat/art.json");
+    const read = await fetchScreen<ArtResponse>(`${artBase}.json`);
     if (read.state !== "ok") {
       const retry = read.state === "unavailable" ? () => void load() : undefined;
       showScreenMessage(MESSAGES[read.state], retry);

@@ -49,14 +49,32 @@ export function registerPlayerArtRoutes(
   config: ApiConfig,
   db: Db,
   deps: { resolveSession: (request: FastifyRequest) => Promise<{ player: ArtViewer } | null> },
+  options: { context?: "game" | "manager" } = {},
 ): void {
+  const manager = options.context === "manager";
+  const base = manager ? "/assets/add/prop" : "/chat/art";
   const page = gameScreenHtml(config.playUrl, {
-    title: "Add your art",
+    title: manager ? "One prop" : "Add your art",
     module: "rp-art",
-    css: ART_CSS,
-    body: ART_BODY,
+    css:
+      ART_CSS +
+      (manager
+        ? "header a{color:var(--amber);margin-left:auto;min-height:44px;display:flex;align-items:center} @media(max-width:767px){header{padding-right:12px}}"
+        : ""),
+    body: manager
+      ? ART_BODY.replace('<div id="add-art">', '<div id="add-art" data-context="manager">')
+          .replace(
+            "<h1>Add your art</h1>",
+            '<h1>One prop</h1><a href="/manager/assets/add">Add art</a>',
+          )
+          .replace(
+            '<nav id="tabs"',
+            '<p class="scope" style="padding:10px 12px">Your upload stays yours in Added art. Staff and GMs can place approved uploads; players can place their own approved art.</p><nav id="tabs"',
+          )
+      : ART_BODY,
+    isOutside: manager,
   });
-  app.get("/chat/art", async (_request, reply) =>
+  app.get(base, async (_request, reply) =>
     reply.type("text/html").header("cache-control", "no-store").send(page),
   );
 
@@ -105,12 +123,12 @@ export function registerPlayerArtRoutes(
   const refuse = (reply: FastifyReply, code: number, message: string) =>
     reply.code(code).send({ error: "refused", message });
 
-  app.get("/chat/art.json", async (request, reply) => {
+  app.get(`${base}.json`, async (request, reply) => {
     const player = await signedIn(request, reply);
     return player ? reply.send(await answer(player)) : reply;
   });
 
-  app.post("/chat/art/send", { bodyLimit: MAX_SUBMISSION_BYTES }, async (request, reply) => {
+  app.post(`${base}/send`, { bodyLimit: MAX_SUBMISSION_BYTES }, async (request, reply) => {
     const player = await signedIn(request, reply);
     if (!player) return reply;
     try {
@@ -123,7 +141,7 @@ export function registerPlayerArtRoutes(
     }
   });
 
-  app.post("/chat/art/review", async (request, reply) => {
+  app.post(`${base}/review`, async (request, reply) => {
     const player = await signedIn(request, reply, true);
     if (!player) return reply;
     const id = idIn(request.body);
@@ -138,7 +156,7 @@ export function registerPlayerArtRoutes(
     return reply.send(await answer(player));
   });
 
-  app.post("/chat/art/hide", async (request, reply) => {
+  app.post(`${base}/hide`, async (request, reply) => {
     const player = await signedIn(request, reply, true);
     if (!player) return reply;
     const id = idIn(request.body);
@@ -150,7 +168,7 @@ export function registerPlayerArtRoutes(
     return reply.send(await answer(player));
   });
 
-  app.post("/chat/art/remove", async (request, reply) => {
+  app.post(`${base}/remove`, async (request, reply) => {
     const player = await signedIn(request, reply);
     if (!player) return reply;
     const id = idIn(request.body);
@@ -160,7 +178,7 @@ export function registerPlayerArtRoutes(
     return reply.send(await answer(player));
   });
 
-  app.get<{ Params: { id: string } }>("/chat/art/picture/:id", async (request, reply) => {
+  app.get<{ Params: { id: string } }>(`${base}/picture/:id`, async (request, reply) => {
     const player = await signedIn(request, reply);
     if (!player) return reply;
     const { id } = request.params;

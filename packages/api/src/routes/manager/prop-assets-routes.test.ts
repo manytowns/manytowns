@@ -137,6 +137,48 @@ afterEach(async () => {
 });
 
 describe("world-prop manager routes", () => {
+  it("forwards collection filters and stable selection without inventing a world override", async () => {
+    const listProps = vi.fn(async () => listResult);
+    const app = await managerApp(service({ listProps }));
+    const response = await app.inject({
+      method: "GET",
+      url: "/assets/props?origin=theme&collection=theme%3Aoffices&pack=theme%3Aoffices%3Aprops-cups&inclusion=available&view=groups&selected=asset-1&worldId=other-world",
+    });
+    expect(response.statusCode).toBe(200);
+    expect(listProps).toHaveBeenCalledWith(
+      expect.objectContaining({
+        origin: "theme",
+        collection: "theme:offices",
+        pack: "theme:offices:props-cups",
+        inclusion: "available",
+        view: "groups",
+        selectedId: "asset-1",
+      }),
+    );
+    expect(listProps).toHaveBeenCalledWith(
+      expect.not.objectContaining({ worldId: expect.anything() }),
+    );
+    expect(response.headers["cache-control"]).toBe("no-store");
+  });
+
+  it("shows a useful no-store error without exposing service details", async () => {
+    const app = await managerApp(
+      service({
+        listProps: async () => {
+          throw new Error("/private/source-library/unavailable");
+        },
+      }),
+    );
+    const response = await app.inject({ method: "GET", url: "/assets/props?q=chair&view=groups" });
+    expect(response.statusCode).toBe(503);
+    expect(response.headers["content-type"]).toContain("text/html");
+    expect(response.headers["cache-control"]).toBe("no-store");
+    expect(response.body).toContain("Props unavailable");
+    expect(response.body).toContain("Reload this page");
+    expect(response.body).not.toContain("/private/");
+    expectPropManagerChrome(response.body);
+  });
+
   it("loads a no-store filtered inventory", async () => {
     const listProps = vi.fn(async () => listResult);
     const app = await managerApp(service({ listProps }));

@@ -200,6 +200,9 @@ export const game: Game = {
 - The list that people choose from in their homes, and its pictures, are put in place each time the game starts, from
   the finished `map-sheets`. That covers the engine's props and its packs, a setting's and the game's own.
 
+[Finding and managing props](prop-library.md) explains the staff browser, collection preparation,
+runtime audiences and the separate scope of personal uploads.
+
 ## Things that are dragged to size
 
 A rug, a couch, a pew or a counter can be one thing that map makers drag out as long as they need it. Draw it once, with

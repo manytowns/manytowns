@@ -2,6 +2,17 @@
 
 What changed for people who play or run a game, newest first.
 
+## [Unreleased] (follows 0.3.1)
+
+### Changed
+
+- **To update:** a game has to change nothing.
+
+### Added
+
+- Staff can browse props by family, origin and pack, see what is included and who may place it, and keep using the table
+  for bulk changes. Add art separates personal uploads from pack preparation; importing does not activate a pack.
+
 ## [0.3.1] - 2026-12-31
 
 ### Changed

@@ -13,6 +13,11 @@ import { batchesOf } from "./batches.ts";
 import type { WorldPropManifest, WorldPropManifestItem } from "./prop-manifest.ts";
 import type { WorldPropRegistryPolicyRecord } from "./prop-policy.ts";
 import type { PropPresentationTaxonomy } from "./prop-taxonomy.ts";
+import {
+  projectPropAssetBrowser,
+  projectPropAssetRecord,
+  type PropBrowserMetadata,
+} from "./prop-browser.ts";
 
 type AssetRow = typeof schema.assetRegistry.$inferSelect;
 type AssetTransaction = Parameters<Parameters<Db["transaction"]>[0]>[0];
@@ -493,7 +498,7 @@ function summary(row: AssetRow, item: WorldPropManifestItem | undefined, base: s
   return {
     id: row.id,
     manifestKey: row.manifestKey,
-    sourceName: item?.sourceAtlas.path ?? "missing from compiler manifest",
+    sourceName: item?.sourceAtlas.packName ?? "missing from compiler manifest",
     displayName: row.displayName,
     presentationCategory: row.presentationCategory,
     tags: [...row.tags],
@@ -568,6 +573,7 @@ export function createWorldPropAssetAdminService(
     drift: [],
   }),
   taxonomy?: PropPresentationTaxonomy,
+  browserMetadata: PropBrowserMetadata = {},
 ): PropAssetAdminService {
   const items = itemMap(manifest);
   invariant(
@@ -590,35 +596,16 @@ export function createWorldPropAssetAdminService(
           drift: [],
         })),
       ]);
-      const words = filter.q.toLowerCase().split(/\s+/u).filter(Boolean);
-      const filtered = rows
-        .filter((row) => {
-          if (
-            filter.presentationCategory &&
-            row.presentationCategory !== filter.presentationCategory
-          )
-            return false;
-          if (filter.status && row.availabilityState !== filter.status) return false;
-          if (filter.tier && row.tier !== filter.tier) return false;
-          if (filter.health && row.healthStatus !== filter.health) return false;
-          if (filter.source && row.source !== filter.source) return false;
-          if (!words.length) return true;
-          // Every word must be found, in any order: "darkoak barrel" finds Barrel Darkoak.
-          const haystack = [row.manifestKey, row.displayName, ...row.aliases, ...row.tags]
-            .join(" ")
-            .toLowerCase();
-          return words.every((word) => haystack.includes(word));
-        })
-        .sort(
-          (left, right) =>
-            lexical(left.displayName, right.displayName) ||
-            lexical(left.manifestKey, right.manifestKey),
-        );
-      // A page past the end shows the last page: approving or publishing everything
-      // on the last page of a filtered list would otherwise land on an empty one.
-      const lastPage = Math.max(1, Math.ceil(filtered.length / filter.pageSize));
-      const page = Math.min(filter.page, lastPage);
-      const start = (page - 1) * filter.pageSize;
+      const projection = projectPropAssetBrowser(
+        rows.map((row) => ({
+          asset: summary(row, items.get(row.manifestKey), publicMapStorageUrl),
+          policy: worldPropRegistryPolicyRecordFromRow(row),
+          aliases: row.aliases,
+        })),
+        manifest,
+        filter,
+        browserMetadata,
+      );
       const rowKeys = new Set(rows.map((row) => row.manifestKey));
       const assetIdsByKey = new Map(rows.map((row) => [row.manifestKey, row.id]));
       const servedCatalog: PropAssetServedCatalogStatus = {
@@ -629,13 +616,8 @@ export function createWorldPropAssetAdminService(
         })),
       };
       return {
-        items: filtered
-          .slice(start, start + filter.pageSize)
-          .map((row) => summary(row, items.get(row.manifestKey), publicMapStorageUrl)),
+        ...projection,
         categories: [...new Set(rows.map((row) => row.presentationCategory))].sort(lexical),
-        total: filtered.length,
-        page,
-        pageSize: filter.pageSize,
         unpublishedCount: rows.filter((row) => row.availabilityState === "draft").length,
         newCount: rows.filter((row) => isNew(row, items.get(row.manifestKey))).length,
         drift: {
@@ -707,7 +689,15 @@ export function createWorldPropAssetAdminService(
         at: entry.at,
       }));
       return {
-        ...summary(row, item, publicMapStorageUrl),
+        ...projectPropAssetRecord(
+          {
+            asset: summary(row, item, publicMapStorageUrl),
+            policy: worldPropRegistryPolicyRecordFromRow(row),
+            aliases: row.aliases,
+          },
+          manifest,
+          browserMetadata,
+        ),
         aliases: [...row.aliases],
         packName: item?.sourceAtlas.packName ?? "unavailable",
         footprintRows: item?.geometry.footprintRows ?? 0,

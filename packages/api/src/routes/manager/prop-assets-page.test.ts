@@ -4,15 +4,19 @@ import { renderLicenseSurfacing } from "./license-block.ts";
 import {
   PROP_ASSET_ADMIN_PAGE_SIZE,
   type PropAssetDetail,
+  type PropAssetBrowserAsset,
+  type PropAssetBrowserResult,
   type PropAssetDriftSummary,
   type PropAssetListFilter,
   type PropAssetListResult,
   type PropAssetSummary,
 } from "./prop-assets.ts";
 import {
+  propAssetListHref,
   propAssetPageNumbers,
   renderPropAssetDetail,
   renderPropAssetList,
+  sanitizePropAssetListContext,
 } from "./prop-assets-page.ts";
 
 const filter: PropAssetListFilter = {
@@ -126,6 +130,658 @@ function utcStamp(iso: string): string {
     timeZone: "UTC",
   }).format(new Date(iso));
 }
+
+function browserAsset(overrides: Partial<PropAssetBrowserAsset> = {}): PropAssetBrowserAsset {
+  const allowed = { allowed: true, reason: null } as const;
+  return {
+    ...summary(),
+    origin: {
+      id: "core",
+      label: "Core art",
+      kind: "core",
+      collection: { id: "engine", label: "Engine" },
+      pack: { id: "camp", label: "Camp furniture" },
+    },
+    inclusion: {
+      state: "included",
+      included: true,
+      preparation: "none",
+      explanation: "Included in this deployment.",
+    },
+    group: { key: "engine:chair", name: "Folding chair", look: "Plain", facing: "front" },
+    effectiveUse: { player: allowed, staff: allowed, gm: allowed, authoring: allowed },
+    ...overrides,
+  };
+}
+
+function browserResult(overrides: Partial<PropAssetBrowserResult> = {}): PropAssetListResult {
+  const first = browserAsset({ id: "chair-front", displayName: "Plain chair" });
+  const second = browserAsset({
+    id: "chair-back",
+    displayName: "Chair facing away",
+    group: { key: "engine:chair", name: "Folding chair", facing: "back" },
+  });
+  return {
+    ...listResult([first, second]),
+    browser: {
+      cards: [
+        {
+          key: "engine:chair",
+          kind: "group",
+          name: "Folding chair",
+          selectedId: first.id,
+          variants: [first, second],
+          variantCount: 2,
+          recordCount: 2,
+        },
+      ],
+      facets: {
+        origins: [{ id: "core", label: "Core art", count: 2 }],
+        collections: [{ id: "engine", label: "Engine", count: 2 }],
+        packs: [{ id: "camp", label: "Camp furniture", count: 2 }],
+        inclusion: [{ id: "included", label: "Included", count: 2 }],
+      },
+      pagination: { unit: "groups", page: 1, pageSize: 60, total: 1, totalPages: 1 },
+      recordCount: 2,
+      groupCount: 1,
+      collections: [],
+      scope: {
+        kind: "deployment-database",
+        label: "This deployment",
+        explanation: "These choices apply to this deployment's database.",
+      },
+      ...overrides,
+    },
+  };
+}
+
+describe("grouped prop browser", () => {
+  it("fits the real manager scope's script policy and keeps its signed-out gate", async () => {
+    const { default: Fastify } = await import("fastify");
+    const { registerManagerScopeGuards } = await import("../manager.ts");
+    const app = Fastify();
+    registerManagerScopeGuards(
+      app,
+      {
+        appExternalUrl: "http://app.example.com",
+        playUrl: "http://play.example.com",
+        brandName: "Town",
+        proxyAssertionToken: "fixture-token",
+      } as never,
+      {} as never,
+    );
+    app.get("/assets/props", async (_request, reply) =>
+      reply.type("text/html").send(renderPropAssetList(browserResult(), filter)),
+    );
+    const answer = await app.inject({ method: "GET", url: "/assets/props" });
+    await app.close();
+    expect(answer.statusCode).toBe(401);
+    expect(answer.headers["content-security-policy"]).toBe("frame-ancestors 'none'");
+    expect(answer.headers["x-frame-options"]).toBe("DENY");
+    expect(answer.headers["content-security-policy"]).not.toContain("script-src");
+    expect(answer.headers["content-security-policy"]).not.toContain("default-src");
+  });
+
+  it("renders one review checklist with fixed stable ids and no-script View links", () => {
+    const result = browserResult();
+    const html = renderPropAssetList(result, filter, { categories });
+    expect(html).toContain("Folding chair");
+    expect(html).toContain("2 variants");
+    expect(html).toContain('name="ids" value="chair-front" form="prop-bulk-form"');
+    expect(html).toContain('value="chair-back"');
+    expect(html).toContain('data-selected-id="chair-front"');
+    expect(html).toContain('data-prop-variant="chair-back"');
+    expect(html).toContain('data-prop-view="chair-back"');
+    expect(html).toContain(
+      "/manager/assets/props/chair-back?back=view%3Dgroups%26selected%3Dchair-back",
+    );
+    expect(html).not.toContain('name="ids" value="engine:chair"');
+    expect(html).toContain("/manager/assets/props?view=groups&amp;selected=chair-back");
+    expect(html).toContain('target="_blank" rel="noopener"');
+    expect(html).not.toContain("data-prop-variant-choice");
+    expect(html).toContain('href="/manager/assets/add">Add art</a>');
+  });
+
+  it("keeps an ordinary card focused on its drawing and exact detail target", () => {
+    const html = renderPropAssetList(browserResult(), filter, { categories });
+    const card = html.match(/<article class="prop-card"[\s\S]*?<\/article>/u)![0];
+    expect(card).toContain("Folding chair");
+    expect(card).toContain('aria-label="Manage Plain chair"');
+    expect(card).toContain("×");
+    expect(card).not.toContain("Public audience");
+    expect(card).not.toContain("Published");
+    expect(card).not.toContain("Included in this deployment");
+    expect(card).not.toContain("Camp furniture");
+    expect(card).not.toContain("Who can use this?");
+    expect(card).not.toContain("<code>");
+    expect(card).toContain('class="prop-variant-list"');
+  });
+
+  it("keeps primary filters visible and puts Apply after the expanded filter fields", () => {
+    const plain = renderPropAssetList(browserResult(), filter, { categories });
+    expect(plain).toContain('<details class="prop-browser-more"><summary>Filters</summary>');
+    expect(plain.indexOf('name="category"')).toBeLessThan(
+      plain.indexOf('class="prop-browser-more"'),
+    );
+    const active = renderPropAssetList(
+      browserResult(),
+      { ...filter, origin: "core", tier: "gm" },
+      { categories },
+    );
+    expect(active).toContain('<details class="prop-browser-more"><summary>Filters (2 active)');
+    expect(active).toContain("Filters (2 active)");
+    expect(active.indexOf('name="source"')).toBeLessThan(active.indexOf('type="submit">Apply'));
+  });
+
+  it("keeps all listed checkboxes outside hidden preview panels", () => {
+    const html = renderPropAssetList(browserResult(), filter, { categories });
+    expect(html.match(/<input[^>]*name="ids"/gu)).toHaveLength(2);
+    for (const panel of html.matchAll(/<div data-prop-variant="[^"]+"[\s\S]*?<\/div>/gu))
+      expect(panel[0]).not.toContain('name="ids"');
+    expect(html).toContain('aria-label="Select all listed variants on this page"');
+  });
+
+  it("does not label preparation-only facets as zero matching props", () => {
+    const result = browserResult();
+    result.browser!.facets.inclusion.push({ id: "available", label: "Available", count: 0 });
+    const html = renderPropAssetList(result, filter, { categories });
+    expect(html).toContain('<option value="available">Available</option>');
+    expect(html).not.toContain("Available (0)");
+  });
+
+  it("restores all seven management operations before the Browse gallery", () => {
+    const html = renderPropAssetList(
+      browserResult(),
+      { ...filter, selectedId: "chair-back" },
+      { categories },
+    );
+    expect(html).toContain('id="prop-bulk-form"');
+    expect(html).toContain('data-prop-browser-context data-max-selected="200"');
+    expect(html.indexOf('id="prop-bulk-form"')).toBeLessThan(
+      html.indexOf('class="prop-browser-grid"'),
+    );
+    for (const action of [
+      "publish",
+      "enable",
+      "disable",
+      "set-category",
+      "add-search-tag",
+      "set-audience-tier",
+      "review-spine",
+    ])
+      expect(html).toContain(`<option value="${action}"`);
+    for (const field of ["category", "tag", "tier", "reason"])
+      expect(html).toContain(`name="${field}"`);
+    expect(html).toContain("view=groups&amp;selected=chair-back");
+    expect(html).toContain("data-prop-limit");
+    expect(html).toContain("Review note (required for approval): what did you check?");
+    expect(html).toContain('href="#prop-bulk-form" data-prop-bulk-link hidden');
+  });
+
+  it("retains every listed variant when a family exceeds the batch limit", () => {
+    const variants = Array.from({ length: 201 }, (_, index) =>
+      browserAsset({
+        id: `variant-${index}`,
+        manifestKey: `mt:fixture:VARIANT_${index}`,
+      }),
+    );
+    const result = browserResult({
+      cards: [
+        {
+          key: "large-family",
+          kind: "group",
+          name: "Chairs",
+          selectedId: variants[0]!.id,
+          variants,
+          variantCount: variants.length,
+          recordCount: variants.length,
+        },
+      ],
+    });
+    const html = renderPropAssetList(result, filter, { categories });
+    expect(html.match(/<input[^>]*name="ids"/gu)).toHaveLength(201);
+    expect(html).toContain('value="variant-200" form="prop-bulk-form"');
+    expect(html).toContain('data-max-selected="200"');
+    expect(html).not.toContain('name="ids" disabled');
+  });
+
+  it("retains an explicitly selected alias instead of changing it to a canonical id", () => {
+    const chosen = browserAsset({
+      id: "existing-alias",
+      group: {
+        key: "engine:chair",
+        name: "Folding chair",
+        aliasOf: "mt:core:CHAIR_FRONT",
+        facing: "front",
+      },
+    });
+    const result = browserResult({
+      cards: [
+        {
+          key: "engine:chair",
+          kind: "group",
+          name: "Folding chair",
+          selectedId: chosen.id,
+          variants: [chosen],
+          variantCount: 1,
+          recordCount: 2,
+        },
+      ],
+    });
+    const html = renderPropAssetList(result, { ...filter, selectedId: chosen.id }, { categories });
+    expect(html).toContain('data-selected-id="existing-alias"');
+    expect(html).toContain(
+      "/manager/assets/props/existing-alias?back=view%3Dgroups%26selected%3Dexisting-alias",
+    );
+    expect(html).not.toContain("/manager/assets/props/chair-front");
+    expect(html).toContain('aria-label="Manage');
+    expect(html).toContain('name="ids" value="existing-alias"');
+    expect(html).not.toContain("equivalent record in the table");
+  });
+
+  it("disambiguates identical look and facing labels without changing any record ids", () => {
+    const first = browserAsset({ id: "chair-a", displayName: "Painted chair" });
+    const second = browserAsset({
+      id: "chair-b",
+      displayName: "Woven chair",
+      origin: { ...first.origin, pack: { id: "woven", label: "Woven furniture" } },
+    });
+    const result = browserResult({
+      cards: [
+        {
+          key: "engine:chair",
+          kind: "group",
+          name: "Folding chair",
+          selectedId: first.id,
+          variants: [first, second],
+          variantCount: 2,
+          recordCount: 2,
+        },
+      ],
+    });
+    const html = renderPropAssetList(result, filter, { categories });
+    expect(html).toContain("Plain · Toward you — Painted chair · Camp furniture</span>");
+    expect(html).toContain("Plain · Toward you — Woven chair · Woven furniture</span>");
+    expect(html).toContain('data-prop-variant="chair-a"');
+    expect(html).toContain('data-prop-variant="chair-b"');
+  });
+
+  it("uses the server's group pagination rather than a slice of record pagination", () => {
+    const result = browserResult({
+      pagination: { unit: "groups", page: 2, pageSize: 6, total: 18, totalPages: 3 },
+      groupCount: 18,
+      recordCount: 410,
+    });
+    result.total = 410;
+    result.page = 2;
+    result.pageSize = 60;
+    const html = renderPropAssetList(
+      result,
+      { ...filter, page: 2, origin: "core", pack: "camp", view: "groups" },
+      { categories },
+    );
+    expect(html).toContain('aria-label="Browse pages"');
+    expect(html).toContain("of 3");
+    expect(html).not.toContain("of 7");
+    expect(html).toContain("origin=core&amp;pack=camp&amp;view=groups&amp;page=3");
+    expect(html).toContain("<b>18</b> results");
+    const table = renderPropAssetList(
+      result,
+      { ...filter, page: 2, view: "records" },
+      { categories },
+    );
+    expect(table).toContain("<b>410</b> prop records");
+    expect(table).toContain("of 7");
+  });
+
+  it("keeps an error retry distinct from an empty result and retains the current filters", () => {
+    const result = browserResult({ cards: [], groupCount: 0, recordCount: 0 });
+    const html = renderPropAssetList(
+      result,
+      { ...filter, q: "chair", origin: "core", view: "groups" },
+      { categories, error: { title: "Could not read props.", message: "Try again shortly." } },
+    );
+    expect(html).toContain('role="alert"');
+    expect(html).toContain("No props to show for this request");
+    expect(html).toContain(
+      'href="/manager/assets/props?q=chair&amp;origin=core&amp;view=groups">Try again',
+    );
+    expect(html).not.toContain("No deployed props match these filters");
+  });
+
+  it("keeps the error retry when an empty failed list also has preparation collections", () => {
+    const result = browserResult({
+      cards: [],
+      groupCount: 0,
+      recordCount: 0,
+      collections: [
+        {
+          id: "plain-theme",
+          label: "Plain theme",
+          origin: { id: "theme", label: "Theme" },
+          inclusion: {
+            state: "available",
+            included: false,
+            preparation: "configure-build",
+            explanation: "Configure and build first.",
+          },
+          recordCount: 0,
+          packCount: 1,
+          preparationHref: "/manager/assets/add",
+        },
+      ],
+    });
+    result.items = [];
+    result.total = 0;
+    const html = renderPropAssetList(
+      result,
+      { ...filter, inclusion: "available" },
+      {
+        categories,
+        error: { title: "Could not read props.", message: "Try again shortly." },
+      },
+    );
+    expect(html).toContain("No props to show for this request");
+    expect(html).toContain(">Try again</a>");
+    expect(html).toContain("Collections not installed");
+  });
+
+  it("keeps scope and engineering reports in Table and links there only for a real problem", () => {
+    const result = browserResult();
+    const normal = renderPropAssetList(result, filter, { categories });
+    expect(normal).not.toContain("About these choices");
+    expect(normal).not.toContain("Catalog check");
+    const table = renderPropAssetList(result, { ...filter, view: "records" }, { categories });
+    expect(table).toContain("About these choices");
+    expect(table).toContain("Catalog check");
+    result.drift.sourceSpine = [{ manifestKey: "mt:core:CHANGED" }];
+    const problem = renderPropAssetList(result, { ...filter, origin: "core" }, { categories });
+    expect(problem).toContain(
+      'href="/manager/assets/props?origin=core&amp;view=records#prop-drift"',
+    );
+    expect(problem).toContain("Catalog needs attention");
+    expect(problem).not.toContain('id="prop-drift"');
+  });
+
+  it("offers the first group page when a requested page has no cards", () => {
+    const result = browserResult({ cards: [], groupCount: 8, recordCount: 20 });
+    const html = renderPropAssetList(
+      result,
+      { ...filter, page: 9, origin: "core", view: "groups" },
+      { categories },
+    );
+    expect(html).toContain("This page is empty");
+    expect(html).toContain(
+      'href="/manager/assets/props?origin=core&amp;view=groups">Go to the first page',
+    );
+    expect(html).not.toContain("Matching records are in the table");
+  });
+
+  it("keeps the record table, staff names, audience, tags and bulk actions intact", () => {
+    const result = browserResult();
+    result.items = [
+      browserAsset({
+        id: "staff-chair",
+        displayName: "The painted chair",
+        tags: ["painted"],
+        tier: "gm",
+        group: null,
+      }),
+    ];
+    const html = renderPropAssetList(result, { ...filter, view: "records" }, { categories });
+    expect(html).toContain('class="prop-assets-table"');
+    expect(html).toContain('name="ids" value="staff-chair" form="prop-bulk-form"');
+    expect(html).toContain("The painted chair");
+    expect(html).toContain("<code>painted</code>");
+    expect(html).toContain("GM only");
+    expect(html).toContain('id="prop-bulk-form"');
+    expect(html).toContain("data-swap-row");
+    expect(html).not.toContain("data-prop-browser-card=");
+  });
+
+  it("renders real facet ids/counts and preserves every new filter in navigation and back context", () => {
+    const selected: PropAssetListFilter = {
+      ...filter,
+      origin: "core",
+      collection: "engine",
+      pack: "camp",
+      inclusion: "included",
+      view: "groups",
+      selectedId: "chair-back",
+      page: 2,
+    };
+    const result = browserResult();
+    const html = renderPropAssetList(result, selected, { categories });
+    expect(html).toContain('<option value="core" selected>Core art</option>');
+    expect(html).toContain('<option value="camp" selected>Camp furniture</option>');
+    expect(html).toContain("Filters (4 active)");
+    expect(html).toContain('name="selected" value="chair-back"');
+    const href = propAssetListHref(selected, 3);
+    expect(href).toContain(
+      "origin=core&collection=engine&pack=camp&inclusion=included&view=groups&selected=chair-back&page=3",
+    );
+    const context = sanitizePropAssetListContext(
+      "origin=core&collection=engine&pack=camp&inclusion=included&view=groups&selected=chair-back&page=2&outside=https://example.com",
+    );
+    expect(context).toBe(
+      "origin=core&collection=engine&pack=camp&inclusion=included&view=groups&selected=chair-back&page=2",
+    );
+  });
+
+  it("explains alias-only matches and offers the table rather than claiming no props exist", () => {
+    const html = renderPropAssetList(
+      browserResult({ cards: [], groupCount: 0, recordCount: 2 }),
+      filter,
+      { categories },
+    );
+    expect(html).toContain("Matching records are in the table");
+    expect(html).toContain("view=records");
+    expect(html).not.toContain("No props match");
+  });
+
+  it("keeps preparable collections separate from runtime props and gives them no bulk ids", () => {
+    const result = browserResult({
+      cards: [],
+      recordCount: 0,
+      groupCount: 0,
+      collections: [
+        {
+          id: "plain-theme",
+          label: "Plain theme",
+          origin: { id: "theme", label: "Theme art" },
+          inclusion: {
+            state: "available",
+            included: false,
+            preparation: "configure-build",
+            explanation: "Choose it in the deployment settings, then build it.",
+          },
+          recordCount: 0,
+          packCount: 2,
+          preparedCount: 12,
+          preparedPacks: [{ id: "chairs", label: "Plain chairs", preparedCount: 12 }],
+          preparationHref: "/manager/assets/add?collection=plain-theme",
+        },
+      ],
+    });
+    result.items = [];
+    result.total = 0;
+    const html = renderPropAssetList(result, { ...filter, inclusion: "available" }, { categories });
+    expect(html).not.toContain("No deployed props match");
+    expect(html).toContain('<details class="prop-preparation" open>');
+    expect(html).toContain("Collections not installed");
+    expect(html).toContain('href="/manager/assets/add?collection=plain-theme">Art intake</a>');
+    expect(html).not.toContain("data-prop-browser-card=");
+    expect(html).not.toMatch(/<input[^>]*name="ids"/u);
+    expect(html).not.toContain("Can place.");
+    expect(html).toContain("12 source definitions");
+    expect(html).toContain("A host must configure and build this collection before use.");
+    expect(html).not.toContain("0 results");
+    expect(html).not.toContain('action="/manager/assets/props/publish-new"');
+  });
+
+  it("puts the actionable review warning on the card and keeps full policy on detail", () => {
+    const pending = browserAsset({
+      inclusion: {
+        state: "awaiting-review",
+        included: true,
+        preparation: "review",
+        explanation: "Its new picture needs review.",
+      },
+      effectiveUse: {
+        player: { allowed: false, reason: "health-pending" },
+        staff: { allowed: false, reason: "health-pending" },
+        gm: { allowed: false, reason: "health-pending" },
+        authoring: { allowed: true, reason: null },
+      },
+    });
+    const result = browserResult({
+      cards: [
+        {
+          key: "pending",
+          kind: "standalone",
+          name: "Changed chair",
+          selectedId: pending.id,
+          variants: [pending],
+          variantCount: 1,
+          recordCount: 1,
+        },
+      ],
+    });
+    const html = renderPropAssetList(result, filter, { categories });
+    const card = html.match(/<article class="prop-card"[\s\S]*?<\/article>/u)![0];
+    expect(card).toContain("Review before play");
+    expect(card).not.toContain("Included");
+    expect(card).not.toContain("Published");
+    expect(card).not.toContain("Map authoring");
+    const page = renderPropAssetDetail({ ...detail(), ...pending });
+    expect(page).toContain("Map authoring");
+    expect(page).toContain("Staff must review this prop first.");
+    expect(page).toContain("runtime placement has separate checks");
+  });
+
+  it("uses server explanations and keeps authoring distinct on an unpublished prop's detail", () => {
+    const waiting = browserAsset({
+      availabilityState: "draft",
+      moderationState: "draft",
+      effectiveUse: {
+        player: {
+          allowed: false,
+          reason: "moderation-draft",
+          explanation: "Not published for play.",
+        },
+        staff: {
+          allowed: false,
+          reason: "moderation-draft",
+          explanation: "Not published for play.",
+        },
+        gm: { allowed: false, reason: "moderation-draft", explanation: "Not published for play." },
+        authoring: { allowed: true, reason: null, explanation: "Available while editing maps." },
+      },
+    });
+    const html = renderPropAssetDetail({ ...detail(), ...waiting });
+    expect(html).toContain("Where this art can be used");
+    expect(html).toContain("Runtime availability");
+    expect(html).toContain("Not published for play.");
+    expect(html).toContain("Available while editing maps.");
+    expect(html).not.toContain("Builders cannot place this prop until");
+  });
+
+  it("keeps review filters in Browse and distinguishes catalog-wide Publish new from selection", () => {
+    const result = browserResult();
+    result.drift.sourceSpine = [{ manifestKey: "mt:core:CHANGED" }];
+    result.unpublishedCount = 1;
+    result.newCount = 1;
+    const html = renderPropAssetList(
+      result,
+      { ...filter, health: "pending", status: "draft" },
+      { categories },
+    );
+    expect(html).toContain("Review changed pictures");
+    expect(html).toContain("Review unpublished props");
+    expect(html).toContain("health=pending&amp;view=groups");
+    expect(html).toContain("status=draft&amp;view=groups");
+    expect(html).not.toContain("tick the ones that are right");
+    expect(html).not.toContain("builders cannot use");
+    expect(html).toContain("publish-new");
+    expect(html).toContain("Across the catalog; not limited by filters or selection.");
+    const table = renderPropAssetList(result, { ...filter, view: "records" }, { categories });
+    expect(table).toContain("publish-new");
+    expect(table).toContain("runtime placement of it is blocked");
+  });
+
+  it("keeps a collection-only result useful in the administration view too", () => {
+    const result = browserResult({
+      cards: [],
+      recordCount: 0,
+      groupCount: 0,
+      collections: [
+        {
+          id: "theme",
+          label: "Plain theme",
+          origin: { id: "theme", label: "Theme art" },
+          inclusion: {
+            state: "available",
+            included: false,
+            preparation: "configure-build",
+            explanation: "Configure and build before use.",
+          },
+          recordCount: 0,
+          packCount: 1,
+          preparationHref: "/manager/assets/add",
+        },
+      ],
+    });
+    result.items = [];
+    result.total = 0;
+    const html = renderPropAssetList(
+      result,
+      { ...filter, view: "records", inclusion: "available" },
+      { categories },
+    );
+    expect(html).toContain("Collections not installed");
+    expect(html).toContain("Art intake");
+    expect(html).not.toMatch(/<input[^>]*name="ids"/u);
+  });
+
+  it("escapes card metadata and refuses off-site preparation links", () => {
+    const result = browserResult({
+      cards: [
+        {
+          key: 'group"<bad>',
+          kind: "standalone",
+          name: "<unsafe>",
+          selectedId: "asset-1",
+          variants: [browserAsset({ displayName: "<unsafe>", tags: ["<tag>"] })],
+          variantCount: 1,
+          recordCount: 1,
+        },
+      ],
+      collections: [
+        {
+          id: "one",
+          label: "<collection>",
+          origin: { id: "one", label: "<origin>" },
+          inclusion: {
+            state: "available",
+            included: false,
+            preparation: "import",
+            explanation: "<explanation>",
+          },
+          recordCount: 0,
+          packCount: 1,
+          preparationHref: "javascript:alert(1)",
+        },
+      ],
+    });
+    const html = renderPropAssetList(result, filter, { categories });
+    expect(html).toContain("&lt;unsafe&gt;");
+    expect(html).not.toContain("&lt;tag&gt;");
+    expect(renderPropAssetDetail(detail({ tags: ["<tag>"] }))).toContain("&lt;tag&gt;");
+    expect(html).toContain("&lt;collection&gt;");
+    expect(html).not.toContain("<unsafe>");
+    expect(html).not.toContain('href="javascript:');
+  });
+});
 
 describe("world-prop manager pages", () => {
   it("renders a toolbar-filtered, bulk-selectable inventory with quick swap actions", () => {

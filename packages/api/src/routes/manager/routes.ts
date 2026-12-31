@@ -25,6 +25,7 @@ import {
 } from "../../registry/manifest-activation.ts";
 import { registerAvatarAssetAdminRoutes } from "./avatar-assets-routes.ts";
 import { registerPropAssetAdminRoutes } from "./prop-assets-routes.ts";
+import { registerArtIntakeRoutes } from "./art-intake-routes.ts";
 import { createMaterialsAdminService } from "./materials.ts";
 import { registerMaterialsRoutes } from "./materials-routes.ts";
 import { createBuildingsAdminService } from "./buildings.ts";
@@ -206,9 +207,11 @@ export function registerManagerFeatureRoutes(
       config.publicMapStorageUrl,
       () => fetchServedWorldPropCatalog(config, worldPropManifest, game.formerPropCollection),
       worldPropTaxonomy,
+      { props: game.maps?.inEveryRoom?.props },
     ),
     worldPropTaxonomy.categories,
   );
+  registerArtIntakeRoutes(app, config, db);
   registerMaterialsRoutes(app, config, createMaterialsAdminService(db));
   registerBuildingsRoutes(app, config, createBuildingsAdminService(db));
   const mapPlansService = createMapPlansService(db, config.startRoomUrl, game);
