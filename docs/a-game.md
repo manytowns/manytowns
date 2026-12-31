@@ -249,11 +249,33 @@ and in the builder, then explains what a setting's authors can add: their own lo
 with worlds run by different people. "Create a setting" leads to the starter project and guides. On the directory
 site, "Explore settings" is the path for chapter and troupe organizers choosing a setting. That site's page shows
 up to three published settings, with their notices. A slow or unavailable directory does not hold up the page.
+
 The campfire and social details show what play feels like. First steps for players sit under a heading they can
 open; links from Help open those instructions directly.
 Where `visitors` is on (below), people can try the town without an account. With `isFree: true` beside
 `hasAboutPage`, it also says that playing is free. Help in the town and the page for a new character link to it. A game with rules
 of its own is better served by a page of its own.
+
+Each published setting in the directory also has a page at `/settings/its-name`. The home page's previews and
+directory cards lead there. It is for people who want to run a chapter, troupe or campaign in an existing setting:
+what their team runs, how visitors arrive, and what to arrange with the setting's makers before hosting. The
+setting keeps its own artwork, description, website label, notices and font license. Player links are separate.
+Without a setting home, the page says its world list is coming soon; an external demo or website can still be
+linked. These pages do not supply a game's setup package or grant official recognition. Hidden settings and their
+files stay private.
+
+A setting's makers can also supply a richer organizer profile: intended audience, a concrete offer, actual
+product screenshots, implemented workflows, adoption facts and questions. The directory's staff paste the
+version-1 JSON into the setting editor. The exact type is `SettingPageProfile` in
+`packages/api/src/setting-page-profile.ts`; content and image files stay in the game's repository. Explicit
+HTTPS or local-root image paths are accepted, not HTML or CSS. Use public, content-versioned proof images,
+with useful alt text, captions and paired width/height. Do not point public images at a gated demo's private files.
+
+An enabled profile offers `/settings/its-name/contact` for demo or pilot requests, and can separately enable
+`/settings/its-name/network` for organization evaluation. Requests go to the directory's private staff inbox;
+there is no public recipient address and no automatic email notification. See `docs/running.md` for operations.
+A profile import does not publish game assets, configure hosting or establish permission to use a setting's
+materials or external records. Without a valid profile, the ordinary organizer page remains useful.
 
 ## A site anybody can try
 

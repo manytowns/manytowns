@@ -194,6 +194,8 @@ export const listedSettings = pgTable(
     isShown: boolean("is_shown").notNull().default(true),
     /** Colors of its own, "#1a171a", and whether "Coming soon" is stamped on. */
     look: jsonb("look").$type<SettingLook>().notNull().default({}),
+    /** A versioned public organizer page. The API validates its plain text and image addresses. */
+    page: jsonb("page"),
     updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [
