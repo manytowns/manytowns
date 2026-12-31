@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""Prepare the recorded voice example and retain rejected source takes for review.
+"""Prepare the recorded voice example with the selected volunteer voices.
 
     python3 packages/theme/tools/voice-dialogue.py
     python3 packages/theme/tools/voice-dialogue.py --source-dir /path/to/original-wavs
-    python3 packages/theme/tools/voice-dialogue.py --speaker volunteer-right
+    python3 packages/theme/tools/voice-dialogue.py --speaker volunteer-left --speaker volunteer-right
 
 Needs FFmpeg. The bundled original MP3s are the fallback sources. Original final
 WAVs named hall-final.wav, reader-final.wav and friend-final.wav avoid another
-lossy decode when available. volunteer-right-v2-source.mp3 is a trimmed, levelled
-copy of an original Sound recording. Only quiet spans in the existing lines are removed.
-The volunteer clip remains disabled in the demo, including after a selected export.
+lossy decode when available. The volunteer source MP3s retain the selected takes,
+trimmed and levelled without pitch or speed processing. Earlier rejected takes
+remain in the source history. Only quiet spans in the existing lines are removed.
 """
 from __future__ import annotations
 
@@ -24,13 +24,17 @@ import wave
 ROOT = Path(__file__).resolve().parents[3]
 OUT = ROOT / "packages/theme/manytowns/voice-demo"
 RATE = 48000
-DURATION = 13.0
+DURATION = 14.8
 CLIPS = [
-    {"id": "hall", "file": "hall-v3.mp3"},
-    {"id": "reader", "file": "reader-v3.mp3"},
-    {"id": "friend", "file": "friend-v3.mp3"},
-    {"id": "volunteer-right", "file": "volunteer-right-v2.mp3", "enabled": False},
+    {"id": "hall", "file": "hall-v4.mp3"},
+    {"id": "reader", "file": "reader-v4.mp3"},
+    {"id": "friend", "file": "friend-v4.mp3"},
+    {"id": "volunteer-left", "file": "volunteer-left-v1.mp3", "enabled": True},
+    {"id": "volunteer-right", "file": "volunteer-right-v3.mp3", "enabled": True},
 ]
+SOURCES = {"hall": "hall", "reader": "reader", "friend": "friend",
+           "volunteer-left": "volunteer-left-v1-source",
+           "volunteer-right": "volunteer-right-v3-source"}
 
 # Each turn has one or more source ranges, joined only in measured quiet gaps.
 # The two conversations keep independent turns on one common loop clock.
@@ -43,18 +47,20 @@ TURNS = [
     {"speaker": "hall", "who": "In the hall", "at": 2.77,
      "parts": [[7.00, 8.40], [8.82, 9.74], [10.10, 10.52], [10.86, 12.18]],
      "text": "We have the timber. What we need are a few willing hands."},
-    {"speaker": "friend", "who": "Friend", "at": 3.45,
+    {"speaker": "friend", "who": "Friend", "at": 4.33,
      "parts": [[5.00, 6.72]], "text": "That's the mill's mark."},
-    {"speaker": "reader", "who": "Reader", "at": 5.22,
+    {"speaker": "reader", "who": "Reader", "at": 7.12,
      "parts": [[9.40, 12.64]], "text": "I found it under the flour sacks."},
     {"speaker": "hall", "who": "In the hall", "at": 7.21,
      "parts": [[14.00, 15.84], [16.21, 17.42]],
      "text": "All right, one at a time. Who can help tomorrow?"},
-    {"speaker": "friend", "who": "Friend", "at": 8.54,
+    {"speaker": "volunteer-left", "who": "Left volunteer", "at": 10.55,
+     "parts": [[0, 1.50]], "text": "I can help tomorrow."},
+    {"speaker": "friend", "who": "Friend", "at": 11.44,
      "parts": [[13.30, 15.84]],
      "text": "Then somebody has been back since we left."},
-    {"speaker": "volunteer-right", "who": "Right volunteer", "at": 10.30,
-     "parts": [[0, 2.65]], "text": "I'll bring my tools."},
+    {"speaker": "volunteer-right", "who": "Right volunteer", "at": 12.30,
+     "parts": [[0, 2.10]], "text": "I'll bring my tools."},
 ]
 
 
@@ -82,7 +88,7 @@ def extract(samples: array, start: float, end: float) -> array:
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--source-dir", type=Path, default=OUT)
 parser.add_argument("--wav-dir", type=Path, help="Keep edited WAVs for local review")
-parser.add_argument("--speaker", action="append", choices=["hall", "reader", "friend", "volunteer-right"],
+parser.add_argument("--speaker", action="append", choices=list(SOURCES),
                     help="Export only this speaker; repeat to choose several. Timing metadata is always updated.")
 args = parser.parse_args()
 OUT.mkdir(parents=True, exist_ok=True)
@@ -91,7 +97,7 @@ if args.wav_dir:
 
 with tempfile.TemporaryDirectory(prefix="voice-dialogue-") as temporary:
     for speaker in args.speaker or [clip["id"] for clip in CLIPS if clip.get("enabled", True)]:
-        stem = "volunteer-right-v2-source" if speaker == "volunteer-right" else speaker
+        stem = SOURCES[speaker]
         candidates = [args.source_dir / f"{stem}-final.wav",
                       args.source_dir / f"{stem}.wav",
                       args.source_dir / f"{stem}.mp3",
@@ -109,7 +115,8 @@ with tempfile.TemporaryDirectory(prefix="voice-dialogue-") as temporary:
             if offset + len(phrase) > len(output):
                 raise ValueError("A turn extends beyond the shared loop")
             output[offset:offset + len(phrase)] = phrase
-        wav = (args.wav_dir or Path(temporary)) / f"{speaker}-{'v2' if speaker == 'volunteer-right' else 'v3'}.wav"
+        filename = next(clip["file"] for clip in CLIPS if clip["id"] == speaker)
+        wav = (args.wav_dir or Path(temporary)) / Path(filename).with_suffix(".wav")
         with wave.open(str(wav), "wb") as stream:
             stream.setnchannels(1)
             stream.setsampwidth(2)
@@ -117,11 +124,11 @@ with tempfile.TemporaryDirectory(prefix="voice-dialogue-") as temporary:
             stream.writeframes(output.tobytes())
         subprocess.run([
             "ffmpeg", "-v", "error", "-y", "-i", str(wav), "-codec:a", "libmp3lame",
-            "-q:a", "2", "-map_metadata", "-1", str(OUT / f"{speaker}-{'v2' if speaker == 'volunteer-right' else 'v3'}.mp3"),
+            "-q:a", "2", "-map_metadata", "-1", str(OUT / filename),
         ], check=True)
 
 metadata = {
-    "version": 5,
+    "version": 6,
     "duration": DURATION,
     "sampleRate": RATE,
     "clips": CLIPS,
@@ -129,7 +136,7 @@ metadata = {
                "end": round(turn["at"] + sum(end - start for start, end in turn["parts"]), 2),
                "text": turn["text"]} for turn in TURNS],
     "edits": {
-        "summary": "Tightened the quiet spans between need, are and a in the original hall voice. Volunteer recordings are disabled after listening review found that their delivery did not match the requested voice; the original dialogue words and voices are unchanged.",
+        "summary": "The selected volunteer voices reply in turn after the hall question. The right reply uses the user-selected audition 04; the left reply continues the user-selected audition 01 voice. Courtyard pauses are spread across the longer loop; existing dialogue words and voices are unchanged.",
         "originalLoopDuration": 18.4,
         "sourceTurns": [{"speaker": turn["speaker"], "at": turn["at"], "parts": turn["parts"]} for turn in TURNS],
         "reviewedInternalCuts": [
@@ -163,6 +170,35 @@ metadata = {
         "review": {
             "status": "rejected",
             "reason": "Listener reported a masculine, sung delivery rather than the requested female spoken reply.",
+        },
+    }, {
+        "speaker": "volunteer-right", "file": "volunteer-right-v3-source.mp3",
+        "source": "Original speech generated for Manytowns with OpenAI Sound; user-selected audition 04",
+        "script": "I'll bring my tools.", "sourceRange": [1.90, 4.0],
+        "selectedAudition": 4, "replaces": "volunteer-right-v2-source.mp3",
+        "gainAppliedDb": 5.611,
+        "license": "CC0-1.0",
+        "rights": "Dedicated to CC0 as far as rights in this original generated recording are held.",
+        "changes": "Removed 1.9 seconds of leading padding from the selected four-second audition. Kept the complete remaining recording, downmixed to mono and levelled to -6 dBFS peak with linear gain only. No pitch or speed processing.",
+        "review": {
+            "status": "selected-by-user",
+            "reason": "User selected audition 04 for the right speaker and this line.",
+            "automatedWordCheck": {"models": ["Whisper base", "Whisper tiny"],
+                "recognized": "I'll bring my shoes.", "matchesRequested": False,
+                "note": "Retained the exact user-selected recording despite automatic transcription disagreement."},
+        },
+    }, {
+        "speaker": "volunteer-left", "file": "volunteer-left-v1-source.mp3",
+        "source": "Original speech generated for Manytowns with OpenAI Sound by continuing user-selected audition 01",
+        "script": "I can help tomorrow.", "sourceRange": [2.20, 3.70],
+        "referenceAudition": 1, "gainAppliedDb": 4.647,
+        "license": "CC0-1.0",
+        "rights": "Dedicated to CC0 as far as rights in this original generated recording are held.",
+        "changes": "Trimmed quiet leading and trailing padding, downmixed to mono, faded for five milliseconds at the quiet edges and levelled to -6 dBFS peak with linear gain. No pitch or speed processing.",
+        "review": {
+            "status": "pending-listening-review", "voice": "selected-by-user",
+            "automatedWordCheck": {"model": "Whisper base", "recognized": "I can help tomorrow.",
+                "matchesRequested": True, "input": "trimmed source", "prompt": None},
         },
     }],
 }

@@ -1,24 +1,29 @@
 {
-  "version": 5,
-  "duration": 13.0,
+  "version": 6,
+  "duration": 14.8,
   "sampleRate": 48000,
   "clips": [
     {
       "id": "hall",
-      "file": "hall-v3.mp3"
+      "file": "hall-v4.mp3"
     },
     {
       "id": "reader",
-      "file": "reader-v3.mp3"
+      "file": "reader-v4.mp3"
     },
     {
       "id": "friend",
-      "file": "friend-v3.mp3"
+      "file": "friend-v4.mp3"
+    },
+    {
+      "id": "volunteer-left",
+      "file": "volunteer-left-v1.mp3",
+      "enabled": true
     },
     {
       "id": "volunteer-right",
-      "file": "volunteer-right-v2.mp3",
-      "enabled": false
+      "file": "volunteer-right-v3.mp3",
+      "enabled": true
     }
   ],
   "lines": [
@@ -46,15 +51,15 @@
     {
       "speaker": "friend",
       "who": "Friend",
-      "start": 3.45,
-      "end": 5.17,
+      "start": 4.33,
+      "end": 6.05,
       "text": "That's the mill's mark."
     },
     {
       "speaker": "reader",
       "who": "Reader",
-      "start": 5.22,
-      "end": 8.46,
+      "start": 7.12,
+      "end": 10.36,
       "text": "I found it under the flour sacks."
     },
     {
@@ -65,22 +70,29 @@
       "text": "All right, one at a time. Who can help tomorrow?"
     },
     {
+      "speaker": "volunteer-left",
+      "who": "Left volunteer",
+      "start": 10.55,
+      "end": 12.05,
+      "text": "I can help tomorrow."
+    },
+    {
       "speaker": "friend",
       "who": "Friend",
-      "start": 8.54,
-      "end": 11.08,
+      "start": 11.44,
+      "end": 13.98,
       "text": "Then somebody has been back since we left."
     },
     {
       "speaker": "volunteer-right",
       "who": "Right volunteer",
-      "start": 10.3,
-      "end": 12.95,
+      "start": 12.3,
+      "end": 14.4,
       "text": "I'll bring my tools."
     }
   ],
   "edits": {
-    "summary": "Tightened the quiet spans between need, are and a in the original hall voice. Volunteer recordings are disabled after listening review found that their delivery did not match the requested voice; the original dialogue words and voices are unchanged.",
+    "summary": "The selected volunteer voices reply in turn after the hall question. The right reply uses the user-selected audition 04; the left reply continues the user-selected audition 01 voice. Courtyard pauses are spread across the longer loop; existing dialogue words and voices are unchanged.",
     "originalLoopDuration": 18.4,
     "sourceTurns": [
       {
@@ -105,12 +117,12 @@
       },
       {
         "speaker": "friend",
-        "at": 3.45,
+        "at": 4.33,
         "parts": [[5.0, 6.72]]
       },
       {
         "speaker": "reader",
-        "at": 5.22,
+        "at": 7.12,
         "parts": [[9.4, 12.64]]
       },
       {
@@ -122,14 +134,19 @@
         ]
       },
       {
+        "speaker": "volunteer-left",
+        "at": 10.55,
+        "parts": [[0, 1.5]]
+      },
+      {
         "speaker": "friend",
-        "at": 8.54,
+        "at": 11.44,
         "parts": [[13.3, 15.84]]
       },
       {
         "speaker": "volunteer-right",
-        "at": 10.3,
-        "parts": [[0, 2.65]]
+        "at": 12.3,
+        "parts": [[0, 2.1]]
       }
     ],
     "reviewedInternalCuts": [
@@ -185,6 +202,52 @@
       "review": {
         "status": "rejected",
         "reason": "Listener reported a masculine, sung delivery rather than the requested female spoken reply."
+      }
+    },
+    {
+      "speaker": "volunteer-right",
+      "file": "volunteer-right-v3-source.mp3",
+      "source": "Original speech generated for Manytowns with OpenAI Sound; user-selected audition 04",
+      "script": "I'll bring my tools.",
+      "sourceRange": [1.9, 4.0],
+      "selectedAudition": 4,
+      "replaces": "volunteer-right-v2-source.mp3",
+      "gainAppliedDb": 5.611,
+      "license": "CC0-1.0",
+      "rights": "Dedicated to CC0 as far as rights in this original generated recording are held.",
+      "changes": "Removed 1.9 seconds of leading padding from the selected four-second audition. Kept the complete remaining recording, downmixed to mono and levelled to -6 dBFS peak with linear gain only. No pitch or speed processing.",
+      "review": {
+        "status": "selected-by-user",
+        "reason": "User selected audition 04 for the right speaker and this line.",
+        "automatedWordCheck": {
+          "models": ["Whisper base", "Whisper tiny"],
+          "recognized": "I'll bring my shoes.",
+          "matchesRequested": false,
+          "note": "Retained the exact user-selected recording despite automatic transcription disagreement."
+        }
+      }
+    },
+    {
+      "speaker": "volunteer-left",
+      "file": "volunteer-left-v1-source.mp3",
+      "source": "Original speech generated for Manytowns with OpenAI Sound by continuing user-selected audition 01",
+      "script": "I can help tomorrow.",
+      "sourceRange": [2.2, 3.7],
+      "referenceAudition": 1,
+      "gainAppliedDb": 4.647,
+      "license": "CC0-1.0",
+      "rights": "Dedicated to CC0 as far as rights in this original generated recording are held.",
+      "changes": "Trimmed quiet leading and trailing padding, downmixed to mono, faded for five milliseconds at the quiet edges and levelled to -6 dBFS peak with linear gain. No pitch or speed processing.",
+      "review": {
+        "status": "pending-listening-review",
+        "voice": "selected-by-user",
+        "automatedWordCheck": {
+          "model": "Whisper base",
+          "recognized": "I can help tomorrow.",
+          "matchesRequested": true,
+          "input": "trimmed source",
+          "prompt": null
+        }
       }
     }
   ]

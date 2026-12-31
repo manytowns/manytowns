@@ -243,15 +243,18 @@ describe("/about", () => {
     const policy = String(headers["content-security-policy"]);
     expect(policy).toContain(`default-src 'none'; script-src ${sources.join(" ")};`);
     expect(policy).toContain(
-      "connect-src https://play.mill.example/theme/voice-demo/hall-v3.mp3 https://play.mill.example/theme/voice-demo/reader-v3.mp3 https://play.mill.example/theme/voice-demo/friend-v3.mp3 https://play.mill.example/theme/voice-demo/door-open.mp3 https://play.mill.example/theme/voice-demo/door-close.mp3 https://play.mill.example/theme/voice-demo/fire-v1.mp3 https://play.mill.example/theme/voice-demo/wind-v1.mp3;",
+      "connect-src https://play.mill.example/theme/voice-demo/hall-v4.mp3 https://play.mill.example/theme/voice-demo/reader-v4.mp3 https://play.mill.example/theme/voice-demo/friend-v4.mp3 https://play.mill.example/theme/voice-demo/volunteer-left-v1.mp3 https://play.mill.example/theme/voice-demo/volunteer-right-v3.mp3 https://play.mill.example/theme/voice-demo/door-open.mp3 https://play.mill.example/theme/voice-demo/door-close.mp3 https://play.mill.example/theme/voice-demo/fire-v1.mp3 https://play.mill.example/theme/voice-demo/wind-v1.mp3;",
     );
     expect(policy).toContain("form-action 'none'");
     expect(policy).not.toContain("connect-src 'self'");
     expect(policy).not.toContain("media-src");
-    expect(policy).not.toContain("volunteer-right");
+    expect(body).toContain("/theme/voice-demo/volunteer-left-v1.mp3");
+    expect(body).toContain("/theme/voice-demo/volunteer-right-v3.mp3");
     expect(body).not.toContain("/theme/voice-demo/volunteer-right-v2.mp3");
-    expect(body).not.toContain("I'll bring my tools.");
-    expect(body).not.toContain("Right volunteer:");
+    expect(body).toContain("I can help tomorrow.");
+    expect(body).toContain("I'll bring my tools.");
+    expect(body).toContain("Left volunteer:");
+    expect(body).toContain("Right volunteer:");
   });
 
   it("shows parallel scenes before authoring details and links to the optional recording", async () => {

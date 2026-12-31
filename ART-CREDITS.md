@@ -143,8 +143,15 @@ metadata.
 The replacement `volunteer-right-v2-source.mp3` and looped `volunteer-right-v2.mp3` contain a new
 take generated with OpenAI Sound using a catalog reference labeled female, under the same CC0
 dedication as far as rights are held. It was trimmed, faded and levelled, with no pitch or speed
-processing. Both volunteer takes are withheld from the demo after listening feedback rejected their
+processing. Those two earlier volunteer takes are withheld from the demo after listening feedback rejected their
 voice and delivery.
+
+The active `volunteer-right-v3-source.mp3` and `volunteer-right-v3.mp3` use the fourth Sound audition
+selected by the user, with its leading silence removed. `volunteer-left-v1-source.mp3` and
+`volunteer-left-v1.mp3` use a new line continued from the selected first audition's saved voice.
+These recordings are dedicated to CC0 as far as rights are held. They were trimmed, faded and levelled
+without pitch or speed processing. The `hall-v4.mp3`, `reader-v4.mp3` and `friend-v4.mp3` loops retime
+the original recordings to make room for both replies. `speech-timing.json` retains sources, edits and review notes.
 
 The demo's `door-open.mp3` and `door-close.mp3` copy the engine's `wood-open.mp3` and
 `wood-shut.mp3`: skyumori's [wooden door](https://freesound.org/s/104533/) and wjtaylor's

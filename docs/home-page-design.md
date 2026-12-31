@@ -121,11 +121,14 @@ indoors by the wall and door. Both start after Play, stop with the voices, and h
 switch. An unavailable background recording leaves the conversations playing. The engine's sound-path
 model routes voices and the fire through the doorway rather than directly through the wall.
 
-The dialogue uses a 13-second common loop. Oversized gaps between turns and quiet gaps inside the hall speech
+The dialogue uses a common loop with room for both volunteers to answer the hall's question.
+Oversized gaps between turns and quiet gaps inside the hall speech
 were shortened without changing the original words or voices, including the pauses around “are” in
-“What we need are a few willing hands.” The added volunteer recordings are disabled after listening
-review found that their delivery did not match the requested voice. Disabled clips are excluded from
-playback, captions, the transcript and audio permissions; their files and review history are retained.
+“What we need are a few willing hands.” The right-hand volunteer uses the selected fourth audition
+recording, “I'll bring my tools.” The left-hand volunteer uses the selected first audition's voice for
+“I can help tomorrow.” Each has a located source, caption and speaking mark. Earlier rejected takes
+remain disabled and excluded from playback, captions, the transcript and audio permissions; their
+files and review history are retained.
 The versioned recordings and their captions share
 `speech-timing.json`, which also records the source edits.
 
