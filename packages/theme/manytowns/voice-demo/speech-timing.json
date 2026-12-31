@@ -1,5 +1,5 @@
 {
-  "version": 4,
+  "version": 5,
   "duration": 13.0,
   "sampleRate": 48000,
   "clips": [
@@ -17,7 +17,8 @@
     },
     {
       "id": "volunteer-right",
-      "file": "volunteer-right-v2.mp3"
+      "file": "volunteer-right-v2.mp3",
+      "enabled": false
     }
   ],
   "lines": [
@@ -79,7 +80,7 @@
     }
   ],
   "edits": {
-    "summary": "Tightened the quiet spans between need, are and a in the original hall voice. The volunteer reply uses a new female performance directed for easy conversational delivery; the other dialogue words and voices are unchanged.",
+    "summary": "Tightened the quiet spans between need, are and a in the original hall voice. Volunteer recordings are disabled after listening review found that their delivery did not match the requested voice; the original dialogue words and voices are unchanged.",
     "originalLoopDuration": 18.4,
     "sourceTurns": [
       {
@@ -164,7 +165,11 @@
       "sourceRange": [0.2, 2.08],
       "license": "CC0-1.0",
       "rights": "Dedicated to CC0 as far as rights in this original generated recording are held.",
-      "changes": "First short reading trimmed with its breath and tail, faded at the edges and levelled to -6 dBFS peak before the loop export."
+      "changes": "First short reading trimmed with its breath and tail, faded at the edges and levelled to -6 dBFS peak before the loop export.",
+      "review": {
+        "status": "rejected",
+        "reason": "Listener reported a harsh, robotic delivery that did not match the requested character voice."
+      }
     },
     {
       "speaker": "volunteer-right",
@@ -176,7 +181,11 @@
       "direction": "A relaxed, friendly female reply with connected conversational phrasing.",
       "license": "CC0-1.0",
       "rights": "Dedicated to CC0 as far as rights in this original generated recording are held.",
-      "changes": "First complete reading trimmed with its breath and tail, faded for five milliseconds at the quiet edges and levelled to -6 dBFS peak. No pitch or speed processing."
+      "changes": "First complete reading trimmed with its breath and tail, faded for five milliseconds at the quiet edges and levelled to -6 dBFS peak. No pitch or speed processing.",
+      "review": {
+        "status": "rejected",
+        "reason": "Listener reported a masculine, sung delivery rather than the requested female spoken reply."
+      }
     }
   ]
 }

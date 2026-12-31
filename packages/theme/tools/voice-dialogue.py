@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Prepare the recorded voice example with its original voices and a volunteer reply.
+"""Prepare the recorded voice example and retain rejected source takes for review.
 
     python3 packages/theme/tools/voice-dialogue.py
     python3 packages/theme/tools/voice-dialogue.py --source-dir /path/to/original-wavs
@@ -9,6 +9,7 @@ Needs FFmpeg. The bundled original MP3s are the fallback sources. Original final
 WAVs named hall-final.wav, reader-final.wav and friend-final.wav avoid another
 lossy decode when available. volunteer-right-v2-source.mp3 is a trimmed, levelled
 copy of an original Sound recording. Only quiet spans in the existing lines are removed.
+The volunteer clip remains disabled in the demo, including after a selected export.
 """
 from __future__ import annotations
 
@@ -24,6 +25,12 @@ ROOT = Path(__file__).resolve().parents[3]
 OUT = ROOT / "packages/theme/manytowns/voice-demo"
 RATE = 48000
 DURATION = 13.0
+CLIPS = [
+    {"id": "hall", "file": "hall-v3.mp3"},
+    {"id": "reader", "file": "reader-v3.mp3"},
+    {"id": "friend", "file": "friend-v3.mp3"},
+    {"id": "volunteer-right", "file": "volunteer-right-v2.mp3", "enabled": False},
+]
 
 # Each turn has one or more source ranges, joined only in measured quiet gaps.
 # The two conversations keep independent turns on one common loop clock.
@@ -83,7 +90,7 @@ if args.wav_dir:
     args.wav_dir.mkdir(parents=True, exist_ok=True)
 
 with tempfile.TemporaryDirectory(prefix="voice-dialogue-") as temporary:
-    for speaker in args.speaker or ["hall", "reader", "friend", "volunteer-right"]:
+    for speaker in args.speaker or [clip["id"] for clip in CLIPS if clip.get("enabled", True)]:
         stem = "volunteer-right-v2-source" if speaker == "volunteer-right" else speaker
         candidates = [args.source_dir / f"{stem}-final.wav",
                       args.source_dir / f"{stem}.wav",
@@ -114,15 +121,15 @@ with tempfile.TemporaryDirectory(prefix="voice-dialogue-") as temporary:
         ], check=True)
 
 metadata = {
-    "version": 4,
+    "version": 5,
     "duration": DURATION,
     "sampleRate": RATE,
-    "clips": [{"id": name, "file": f"{name}-{'v2' if name == 'volunteer-right' else 'v3'}.mp3"} for name in ["hall", "reader", "friend", "volunteer-right"]],
+    "clips": CLIPS,
     "lines": [{"speaker": turn["speaker"], "who": turn["who"], "start": turn["at"],
                "end": round(turn["at"] + sum(end - start for start, end in turn["parts"]), 2),
                "text": turn["text"]} for turn in TURNS],
     "edits": {
-        "summary": "Tightened the quiet spans between need, are and a in the original hall voice. The volunteer reply uses a new female performance directed for easy conversational delivery; the other dialogue words and voices are unchanged.",
+        "summary": "Tightened the quiet spans between need, are and a in the original hall voice. Volunteer recordings are disabled after listening review found that their delivery did not match the requested voice; the original dialogue words and voices are unchanged.",
         "originalLoopDuration": 18.4,
         "sourceTurns": [{"speaker": turn["speaker"], "at": turn["at"], "parts": turn["parts"]} for turn in TURNS],
         "reviewedInternalCuts": [
@@ -140,6 +147,10 @@ metadata = {
         "license": "CC0-1.0",
         "rights": "Dedicated to CC0 as far as rights in this original generated recording are held.",
         "changes": "First short reading trimmed with its breath and tail, faded at the edges and levelled to -6 dBFS peak before the loop export.",
+        "review": {
+            "status": "rejected",
+            "reason": "Listener reported a harsh, robotic delivery that did not match the requested character voice.",
+        },
     }, {
         "speaker": "volunteer-right", "file": "volunteer-right-v2-source.mp3",
         "source": "Original speech generated for Manytowns with OpenAI Sound",
@@ -149,6 +160,10 @@ metadata = {
         "license": "CC0-1.0",
         "rights": "Dedicated to CC0 as far as rights in this original generated recording are held.",
         "changes": "First complete reading trimmed with its breath and tail, faded for five milliseconds at the quiet edges and levelled to -6 dBFS peak. No pitch or speed processing.",
+        "review": {
+            "status": "rejected",
+            "reason": "Listener reported a masculine, sung delivery rather than the requested female spoken reply.",
+        },
     }],
 }
 (OUT / "speech-timing.json").write_text(json.dumps(metadata, indent=2) + "\n")

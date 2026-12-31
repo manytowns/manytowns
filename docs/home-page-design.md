@@ -123,8 +123,10 @@ model routes voices and the fire through the doorway rather than directly throug
 
 The dialogue uses a 13-second common loop. Oversized gaps between turns and quiet gaps inside the hall speech
 were shortened without changing the original words or voices, including the pauses around “are” in
-“What we need are a few willing hands.” A seated volunteer replies to the invitation to help with
-their own located voice and speaking mark. The versioned recordings and their captions share
+“What we need are a few willing hands.” The added volunteer recordings are disabled after listening
+review found that their delivery did not match the requested voice. Disabled clips are excluded from
+playback, captions, the transcript and audio permissions; their files and review history are retained.
+The versioned recordings and their captions share
 `speech-timing.json`, which also records the source edits.
 
 Speaking marks follow each original voice before distance or door muffling, so visitors can identify

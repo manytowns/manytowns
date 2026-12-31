@@ -9,7 +9,7 @@ import { SPEAKER_MARKUP, SPEAKER_STYLE } from "./about-voice-speakers.ts";
 const folder = new URL("../../../theme/manytowns/voice-demo/", import.meta.url);
 const speech = JSON.parse(readFileSync(new URL("speech-timing.json", folder), "utf8")) as {
   duration: number;
-  clips: { id: VoiceId; file: string }[];
+  clips: { id: VoiceId; file: string; enabled?: boolean }[];
   lines: VoiceDemoConfig["lines"];
 };
 const ambience = JSON.parse(readFileSync(new URL("ambience.json", folder), "utf8")) as {
@@ -28,14 +28,16 @@ const points: Record<VoiceId, { x: number; y: number }> = {
   "volunteer-left": { x: 96, y: 207 },
   "volunteer-right": { x: 224, y: 207 },
 };
+const enabledClips = speech.clips.filter(({ enabled }) => enabled !== false);
+const enabledSpeakers = new Set(enabledClips.map(({ id }) => id));
 const config: VoiceDemoConfig = {
   duration: speech.duration,
-  voices: speech.clips.map(({ id, file }) => ({
+  voices: enabledClips.map(({ id, file }) => ({
     id,
     url: `/theme/voice-demo/${file}`,
     at: points[id],
   })),
-  lines: speech.lines,
+  lines: speech.lines.filter(({ speaker }) => enabledSpeakers.has(speaker)),
   doors: { open: "/theme/voice-demo/door-open.mp3", close: "/theme/voice-demo/door-close.mp3" },
   ambience: ambience.clips.map(({ file, ...clip }) => ({
     ...clip,
@@ -144,7 +146,7 @@ export const voiceDemo = `<section id="several-scenes" class="voice-scene" aria-
         A closed door muffles the other side. Stand still beside either side of it for a moment to listen more closely.
         Click or tap the pictured door to open or close it. A speaking mark shows who is talking, even when their voice is faint.
         The fire stays in the hall, while light wind fills the courtyard.</p>
-      ${speech.lines.map(({ who, text }) => `<p><b>${who}:</b> ${text}</p>`).join("\n")}
+      ${config.lines.map(({ who, text }) => `<p><b>${who}:</b> ${text}</p>`).join("\n")}
     </details>
   </div>
 </section><script>${SCRIPT}</script>`;
