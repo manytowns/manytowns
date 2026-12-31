@@ -19,6 +19,20 @@ Add the picture and its credit in one change: a line in `ART-CREDITS.md`, and an
 `packages/wa-maps/packs/catalog`. The build stops at art without one. If you drew it with an image
 generator, say so there.
 
+## Pictures on a setting's card
+
+Staff upload the finished exports in the directory's setting form. For each layout, the picture and
+its transparent picture in front must have the same canvas and framing. Keep the transparent margins:
+trimming them moves the foreground away from what it belongs beside. Upload both wide files together,
+and both phone files together. The page scales and crops each matching pair together.
+
+Keep art with different terms in separate files. Bought backgrounds and private source projects stay
+out of the engine repository. Keep the existing environment credit in the setting's notice, and link
+the foreground's complete credits separately, for example
+`[People credits](https://art.example.com/people-credits.txt)`. The linked text must retain the artists,
+sources, changes and license notice, including CC BY-SA 4.0 when that is the foreground's license. A
+foreground's share-alike terms do not change the background's terms.
+
 ## How it is drawn
 
 Two guides set the style: [the first](https://lpc.opengameart.org/static/LPC-Style-Guide/build/styleguide.html)

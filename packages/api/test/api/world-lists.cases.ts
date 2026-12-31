@@ -262,7 +262,9 @@ export function registerWorldListCases() {
       expect(page).toContain("<p>A quiet valley.</p><p>Of millers.</p>");
       expect(page).toContain(`(<a href="https://mill.example/art" rel="noopener">`);
       expect(page).not.toContain("<details>");
-      expect(page).toContain(`--scene:url('${banner}?v=`);
+      expect(page).toMatch(/--scene:url\('\/settings\/mill-valley\/banner-\d+\.webp'\)/u);
+      const firstBanner = page.match(/\/settings\/mill-valley\/banner-\d+\.webp/u)![0];
+      expect((await pages.inject({ url: firstBanner })).statusCode).toBe(200);
       expect(page).not.toContain("See its towns");
       const shown = await pages.inject({ url: banner });
       expect(shown.headers["content-type"]).toBe("image/webp");
@@ -288,10 +290,11 @@ export function registerWorldListCases() {
       expect((await save({ ...changes, front: await clear(1000, 300) })).statusCode).toBe(303);
       const layered = await read();
       const front = "/settings/mill-valley/front.webp";
-      expect(layered).toContain(`--scene:url('${banner}?v=`);
-      expect(layered).toContain(`--front:url('${front}?v=`);
+      expect(layered).toMatch(/--scene:url\('\/settings\/mill-valley\/banner-\d+\.webp'\)/u);
+      expect((await pages.inject({ url: firstBanner })).statusCode).toBe(404);
+      expect(layered).toMatch(/--front:url\('\/settings\/mill-valley\/front-\d+\.webp'\)/u);
       // Phones see the wide picture too, so also what is in front of it.
-      expect(layered).toContain(`--phone-front:url('${front}?v=`);
+      expect(layered).toMatch(/--phone-front:url\('\/settings\/mill-valley\/front-\d+\.webp'\)/u);
       const seen = await sharp((await pages.inject({ url: front })).rawPayload).metadata();
       expect(seen).toMatchObject({ width: 1000, hasAlpha: true });
       expect((await save({ ...changes, "drop-banner": "yes" })).statusCode).toBe(400);
@@ -301,8 +304,8 @@ export function registerWorldListCases() {
       expect(await read()).not.toContain("--phone-front:");
       const forPhones = { ...changes, "phone-front": await clear(1200, 1120) };
       expect((await save(forPhones)).statusCode).toBe(303);
-      expect(await read()).toContain(
-        "--phone-front:url('/settings/mill-valley/phone-front.webp?v=",
+      expect(await read()).toMatch(
+        /--phone-front:url\('\/settings\/mill-valley\/phone-front-\d+\.webp'\)/u,
       );
       const without = { "drop-front": "yes", "drop-phone": "yes", "drop-phone-front": "yes" };
       expect((await save({ ...changes, ...without })).statusCode).toBe(303);
@@ -315,6 +318,33 @@ export function registerWorldListCases() {
       expect(folded).toContain(`<div class="notice"><p>Art by millers.</p><details>`);
       expect(folded).toContain(`href="https://mill.example/a"`);
       expect(folded).toContain("<p>Sails by &lt;Bo&gt;.</p></details>");
+
+      // Separate art can keep its full license at a named, keyboard-accessible link.
+      const credits = "https://art.example.com/people_(edited).txt?part=people&license=share-alike";
+      const linkedNotice = [
+        "Art by millers.",
+        `[People & <makers> credits](${credits}).`,
+        "[Unsafe](javascript:alert(1)) [Private](https://name:secret@example.com/credits)",
+        "[Plain](http://art.example.com/credits) <img src=x onerror=alert(1)>",
+        "Source: https://art.example.com/source_(edited).",
+      ].join("\n");
+      expect((await save({ ...changes, notice: linkedNotice })).statusCode).toBe(303);
+      const linked = await read();
+      expect(linked).toContain('<div class="notice"><p>Art by millers.</p>');
+      expect(linked).toContain(
+        `<a href="${credits.replaceAll("&", "&amp;")}" rel="noopener">People &amp; &lt;makers&gt; credits</a>.`,
+      );
+      expect(linked).toContain(
+        '<a href="https://art.example.com/source_(edited)" rel="noopener">https://art.example.com/source_(edited)</a>.',
+      );
+      expect(linked).toContain("[Unsafe](javascript:alert(1))");
+      expect(linked).toContain("[Private](https://name:secret@example.com/credits)");
+      expect(linked).toContain("[Plain](http://art.example.com/credits)");
+      expect(linked).toContain("&lt;img src=x onerror=alert(1)&gt;");
+      expect(linked).not.toContain('href="javascript:');
+      expect(linked).not.toContain('href="https://name:secret@');
+      expect(linked).not.toContain('href="http://art.example.com/credits"');
+      expect(linked).not.toContain("<img src=x");
 
       // A website is named, so that it isn't taken for a way into the game.
       const site = "https://www.mill.example/event";
