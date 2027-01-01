@@ -2,6 +2,17 @@
 
 What changed for people who play or run a game, newest first.
 
+## [Unreleased] (follows 0.4.2)
+
+### Changed
+
+- **To update:** a game has to change nothing.
+
+### Fixed
+
+- On small screens, the look editor keeps section and action names readable, with buttons easier to tap on phones.
+- Unsaved home names and shop offers survive changes to access, signs and keys. Saving one field keeps other drafts.
+
 ## [0.4.2] - 2026-12-31
 
 ### Changed
