@@ -10,6 +10,33 @@ import {
 } from "./prop-assets.ts";
 
 describe("world-prop manager form boundary", () => {
+  it("keeps collection filters and selected row identity separate from mutation fields", () => {
+    expect(
+      normalizePropAssetListQuery({
+        q: " chair ",
+        origin: " core ",
+        collection: "world-props",
+        pack: "chairs",
+        inclusion: "AWAITING-REVIEW",
+        view: "GROUPS",
+        selected: " row-2\u0000 ",
+        page: "2",
+      }),
+    ).toMatchObject({
+      q: "chair",
+      origin: "core",
+      collection: "world-props",
+      pack: "chairs",
+      inclusion: "awaiting-review",
+      view: "groups",
+      selectedId: "row-2",
+      page: 2,
+    });
+    const unsupported = normalizePropAssetListQuery({ inclusion: "approved", view: "all" });
+    expect(unsupported).not.toHaveProperty("inclusion");
+    expect(unsupported).not.toHaveProperty("view");
+  });
+
   it("normalizes filters and ignores unsupported enum values", () => {
     expect(
       normalizePropAssetListQuery({

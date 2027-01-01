@@ -10,6 +10,7 @@ import tempfile
 import unittest
 import zipfile
 from pathlib import Path
+from unittest.mock import patch
 
 from PIL import Image, ImageDraw
 
@@ -66,6 +67,91 @@ class DroppedArt(unittest.TestCase):
 
     def made(self, name: str) -> dict:
         return json.loads((self.repo / "games/dropped-art/props" / name).read_text())
+
+    def test_preparation_matches_legacy_outputs_without_granting_approval(self) -> None:
+        path = self.put("Mill/Yard.png", things())
+        path.with_suffix(".sheet.json").write_text(json.dumps({
+            "schemaVersion": "art-sheet@1", "id": "YARD", "tile": 48, "colors": "keep",
+            "picture": dropped.hashlib.sha256(path.read_bytes()).hexdigest(),
+            "things": [{"id": "YARD_SEAT", "name": "Seat", "at": [0, 0, 48, 96]}],
+        }))
+        sheets = dropped.read_sheets(self.root, self.repo / "known", [])
+        self.assertTrue(dropped.prepare(sheets, self.root, self.repo))
+        target = self.repo / "games/dropped-art"
+        self.assertFalse(list(target.rglob("approvals.json")))
+        self.assertTrue((target / "props/catalog.json").is_file())
+        self.assertTrue(list((target / "assets").rglob("*.png")))
+        self.assertTrue(list((target / "assets").rglob("CREDITS.txt")))
+        files = dropped.game_props.Files(dropped.GAME, self.repo)
+        _config, sources = dropped.game_props.load_sources(files)
+        self.assertEqual(len(sources), 1)
+        with self.assertRaisesRegex(dropped.author.ApprovalError, "missing: .*approvals.json"):
+            dropped.game_props.make_sheets(files)
+        prepared = {
+            p.relative_to(target): p.read_bytes() for p in target.rglob("*") if p.is_file()
+        }
+        # Neutral test-drawn art exercises the unchanged legacy handoff separately.
+        dropped.make(sheets, self.root, self.repo)
+        legacy = {
+            p.relative_to(target): p.read_bytes()
+            for p in target.rglob("*") if p.is_file() and p.name != "approvals.json"
+        }
+        self.assertEqual(legacy, prepared)
+        self.assertTrue((target / "props/approvals.json").is_file())
+
+    def test_prepare_only_cli_does_not_write_approval(self) -> None:
+        path = self.put("Yard.png", things())
+        path.with_suffix(".sheet.json").write_text(json.dumps({
+            "schemaVersion": "art-sheet@1", "id": "YARD", "tile": 48,
+            "picture": dropped.hashlib.sha256(path.read_bytes()).hexdigest(),
+            "things": [{"id": "YARD_SEAT", "name": "Seat", "at": [0, 0, 48, 96]}],
+        }))
+        with (
+            patch.object(dropped.game_props.review, "REPO", self.repo),
+            patch.object(dropped.sys, "argv", ["dropped_art.py", "--prepare-only"]),
+            contextlib.redirect_stdout(io.StringIO()),
+        ):
+            self.assertEqual(dropped.main(), 0)
+        self.assertTrue((self.repo / "games/dropped-art/props/regions.json").is_file())
+        self.assertFalse(list(self.repo.rglob("approvals.json")))
+
+    def test_invalid_cli_arguments_have_no_side_effects(self) -> None:
+        path = self.put("Yard.png", things())
+        for args in (["--prepare-onl"], ["--prepare-only", "extra"], ["--suggest"], ["--unknown"]):
+            with (
+                self.subTest(args=args),
+                patch.object(dropped.game_props.review, "REPO", self.repo),
+                patch.object(dropped.sys, "argv", ["dropped_art.py", *args]),
+                contextlib.redirect_stderr(io.StringIO()),
+            ):
+                self.assertEqual(dropped.main(), 2)
+                self.assertFalse((self.repo / "games").exists())
+                self.assertFalse(path.with_suffix(".sheet.json").exists())
+                self.assertFalse(list(self.repo.rglob("approvals.json")))
+
+    def test_preparation_preserves_existing_approval_and_outputs(self) -> None:
+        target = self.repo / "games/dropped-art"
+        approval = target / "props/approvals.json"
+        approval.parent.mkdir(parents=True)
+        approval.write_bytes(b"existing owner review bytes")
+        picture = target / "assets/existing.png"
+        picture.parent.mkdir()
+        picture.write_bytes(b"existing output bytes")
+        with self.assertRaisesRegex(dropped.DroppedArtError, "cannot replace an approval file"):
+            dropped.prepare([], self.root, self.repo)
+        self.assertEqual(approval.read_bytes(), b"existing owner review bytes")
+        self.assertEqual(picture.read_bytes(), b"existing output bytes")
+        approval.unlink()
+        approval.mkdir()
+        with self.assertRaisesRegex(dropped.DroppedArtError, "cannot replace an approval file"):
+            dropped.prepare([], self.root, self.repo)
+        self.assertTrue(approval.is_dir())
+        approval.rmdir()
+        approval.symlink_to("missing-review.json")
+        with self.assertRaisesRegex(dropped.DroppedArtError, "cannot replace an approval file"):
+            dropped.prepare([], self.root, self.repo)
+        self.assertTrue(approval.is_symlink())
+        self.assertEqual(picture.read_bytes(), b"existing output bytes")
 
     def test_finds_each_thing_and_files_it_under_its_folder(self) -> None:
         path = self.put("The Mill/Yard 48x48.png", things())
@@ -199,6 +285,75 @@ class DroppedArt(unittest.TestCase):
             dropped.write_sheet(beside, {**sheet, "things": [{**fine, "tile": wrong}]})
             with self.assertRaisesRegex(dropped.DroppedArtError, "a whole number from 8 to 256"):
                 self.run_it()
+
+    def test_explicit_fits_round_once_then_pad_without_squeezing(self) -> None:
+        for crop, tile, draw, frame in [
+            ((97, 94), 16, (194, 188), (224, 192)),
+            ((56, 68), 64, (28, 34), (32, 64)),
+            ((92, 68), 64, (46, 34), (64, 64)),
+            ((50, 94), 48, (33, 63), (64, 64)),
+            ((78, 51), 48, (52, 34), (64, 64)),
+        ]:
+            with self.subTest(crop=crop, tile=tile):
+                thing = {"id": "YARD_TABLE", "at": [0, 0, *crop], "tile": tile,
+                         "solid": ["#" * (frame[0] // 32)]}
+                geometry = dropped.fit_geometry(thing, 48)
+                self.assertEqual((geometry.draw, geometry.frame), (draw, frame))
+                image = Image.new("RGBA", crop, RED)
+                sheet = type("Sheet", (), {"said": {"tile": 48}, "image": image})()
+                picture = dropped.on_tiles(sheet, thing)
+                self.assertEqual(picture.size, frame)
+                x, y = geometry.offset
+                self.assertEqual(picture.getbbox(), (x, y, x + draw[0], y + draw[1]))
+                mirror = {**thing, "mirrored": True}
+                mirrored = dropped.fit_geometry(mirror, 48)
+                self.assertEqual(mirrored.offset[0], frame[0] - draw[0] - x)
+                self.assertEqual(dropped.on_tiles(sheet, mirror).tobytes(),
+                                 picture.transpose(Image.Transpose.FLIP_LEFT_RIGHT).tobytes())
+                document = {"schemaVersion": "art-sheet@1", "id": "YARD", "tile": 48,
+                            "things": [thing]}
+                dropped.check(document, "test", crop)
+                thing["solid"] = ["#" * (frame[0] // 32 + 1)]
+                with self.assertRaisesRegex(dropped.DroppedArtError, "solid"):
+                    dropped.check(document, "test", crop)
+
+    def test_unmodified_definition_retains_legacy_tolerance(self) -> None:
+        thing = {"at": [0, 0, 50, 94]}
+        geometry = dropped.fit_geometry(thing, 48)
+        self.assertEqual((geometry.draw, geometry.frame, geometry.offset),
+                         ((32, 63), (32, 64), (0, 1)))
+        fitted = dropped.fit_geometry({**thing, "tile": 48}, 48)
+        self.assertEqual((fitted.draw, fitted.frame, fitted.offset),
+                         ((33, 63), (64, 64), (15, 1)))
+
+    def test_measured_surface_survives_unapproved_import_and_binds_review(self) -> None:
+        image = Image.new("RGBA", (96, 96))
+        ImageDraw.Draw(image).rectangle((2, 2, 93, 69), RED, BLACK)
+        path = self.put("Yard.png", image)
+        thing = {"id": "YARD_TABLE", "name": "Table", "at": [2, 2, 92, 68],
+                 "tile": 64, "surfaceHeight": 25, "solid": ["##"]}
+        document = {"schemaVersion": "art-sheet@1", "id": "YARD", "tile": 48,
+                    "picture": dropped.hashlib.sha256(path.read_bytes()).hexdigest(),
+                    "things": [thing]}
+        path.with_suffix(".sheet.json").write_text(json.dumps(document))
+        sheets = dropped.read_sheets(self.root, self.repo / "known", [])
+        dropped.prepare(sheets, self.root, self.repo)
+        [source] = self.made("regions.json")["sources"]
+        row = source["prefabs"]["OWN_YARD_TABLE"]
+        self.assertEqual(row["surfaceHeight"], 25)
+        self.assertEqual(row["rect"][2:], [64, 64])
+        config = dropped.author.approved_config(source["key"], "OWN_YARD_TABLE", row)
+        self.assertEqual(config["surfaceHeight"], 25)
+        other = dropped.author.approved_config(source["key"], "OWN_YARD_TABLE", {**row, "surfaceHeight": 24})
+        self.assertNotEqual(dropped.author.canonical_sha256(config), dropped.author.canonical_sha256(other))
+        files = dropped.game_props.Files(dropped.GAME, self.repo)
+        with self.assertRaises(dropped.author.ApprovalError):
+            dropped.game_props.make_sheets(files)
+        self.assertFalse(list(self.repo.rglob("approvals.json")))
+        for bad in (0, -1, 35, 1.5, True, None):
+            thing["surfaceHeight"] = bad
+            with self.subTest(bad=bad), self.assertRaisesRegex(dropped.DroppedArtError, "surfaceHeight"):
+                dropped.check(document, "test", (96, 96))
 
     def test_says_which_thing_each_is_a_look_of_and_mirrors_it(self) -> None:
         self.put("Mill/Yard.png", things())

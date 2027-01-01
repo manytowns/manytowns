@@ -19,6 +19,20 @@ Add the picture and its credit in one change: a line in `ART-CREDITS.md`, and an
 `packages/wa-maps/packs/catalog`. The build stops at art without one. If you drew it with an image
 generator, say so there.
 
+## Pictures on a setting's card
+
+Staff upload the finished exports in the directory's setting form. For each layout, the picture and
+its transparent picture in front must have the same canvas and framing. Keep the transparent margins:
+trimming them moves the foreground away from what it belongs beside. Upload both wide files together,
+and both phone files together. The page scales and crops each matching pair together.
+
+Keep art with different terms in separate files. Bought backgrounds and private source projects stay
+out of the engine repository. Keep the existing environment credit in the setting's notice, and link
+the foreground's complete credits separately, for example
+`[People credits](https://art.example.com/people-credits.txt)`. The linked text must retain the artists,
+sources, changes and license notice, including CC BY-SA 4.0 when that is the foreground's license. A
+foreground's share-alike terms do not change the background's terms.
+
 ## How it is drawn
 
 Two guides set the style: [the first](https://lpc.opengameart.org/static/LPC-Style-Guide/build/styleguide.html)
@@ -111,6 +125,11 @@ A thing in `regions.json`:
   (`packages/wa-maps/generated/prop-presentation-taxonomy.json`) or one from `categories`. Its id starts with `mt-`.
 - `solid` is for a thing that stands at an angle. It has a row for each row of tiles the thing stands on,
   with `#` where nobody can walk and `.` where they can: `["..#", ".#."]`.
+- `surfaceHeight` is an optional supporting surface on a prop or structure: a positive whole number
+  of world pixels above the bottom edge of its image frame, no higher than that frame. For example,
+  `24` puts a small radio's base 24 pixels above the table's base. It does not add collision. Say which
+  tiles the carrier blocks with `solid` or `collision` separately. Leave it out when no usable surface
+  has been measured. Without it, placement keeps its existing behavior.
 - `seat` is for a thing people can sit on, and says which way they look: `"up"`, `"down"`, `"left"`,
   `"right"`, or `"any"` for a stool, where they look the way they came. Every tile of it that nobody
   can walk on seats one person. The engine's own chairs, sofas, benches and stools have it already.
@@ -185,6 +204,9 @@ export const game: Game = {
   publishes all the new ones at once. Those that staff took back stay as they are.
 - The list that people choose from in their homes, and its pictures, are put in place each time the game starts, from
   the finished `map-sheets`. That covers the engine's props and its packs, a setting's and the game's own.
+
+[Finding and managing props](prop-library.md) explains the staff browser, collection preparation,
+runtime audiences and the separate scope of personal uploads.
 
 ## Things that are dragged to size
 
@@ -366,6 +388,37 @@ credits page shows that. After any change, run `pnpm --filter @manytowns/wa-maps
 - In a plan, `pictures` lays one down: `{ "picture": "YARD", "x": 8, "y": 8, "w": 20, "h": 12 }`. It
   repeats until that is full. On the Maps page it is under Ground, Picture.
 
+### Room finishes
+
+To offer some of these materials in the room builder, add `roomMaterials` beside `sheets` in the same
+`grounds.json`. A floor names a plain picture or a joining ground. A wall finish pairs a ceiling with
+its wall face:
+
+```json
+{
+  "roomMaterials": {
+    "floors": [{ "id": "yard-tile", "name": "Tile", "ground": "YARD" }],
+    "walls": [
+      { "id": "panels", "name": "Panels", "ceiling": "CEILING_PANELS", "face": "WALL_PANELS" }
+    ]
+  }
+}
+```
+
+References must exist in the configured art layers. Joining floors and both wall parts need all 47
+whole-tile neighbor combinations; corner-only grounds cannot be used here. Plain floors repeat from
+one origin across the room. The wall's ceiling and face appear as one choice, with both in its swatch.
+Unlisted ground stays out of this picker. Built-in finishes remain available.
+
+Keep each choice's `id` stable: saved rooms use it for their main floor, painted floors and walls.
+Missing, duplicate or invalid references stop the catalog from loading. Save requests reject unknown
+choices. If a pack is later removed, the editor warns and uses built-in finishes while keeping the
+room's shape. These choices come from the configured game and host art; the world's exterior material
+switches do not govern interiors.
+
+Keep this block in the code that produces `grounds.json`, so generating the sheets again retains the
+choices. Preparation, configuring a game and putting a saved map in the game are separate steps.
+
 ## Your own sheets
 
 Most art is sold and shared as sheets: one picture with many things on it, or the tiles of a ground that joins up at its
@@ -405,21 +458,37 @@ you like. To have a picture looked at afresh, delete its file: things then may g
 }
 ```
 
-| Field     | What it is                                                                                                        |
-| --------- | ----------------------------------------------------------------------------------------------------------------- |
-| `tile`    | How many pixels of the picture one tile of a map is: 16, 24, 32, 48 or 64. Everything is made to fit 32.          |
-| `at`      | Left, top, width and height on the picture, in pixels.                                                            |
-| `stands`  | `floor`: people walk round its foot. `small`: they walk over it. `flat`: it lies on the ground. `wall`: it hangs. |
-| `solid`   | May be left out. Which tiles are solid, as in "Props of a game's own".                                            |
-| `tile`    | May be left out. The same for one thing, from 8 to 256: at 16 on a sheet of 48 it is three times as large.        |
-| `stretch` | May be left out. Which ways it is [dragged to size](#things-that-are-dragged-to-size). `at` is whole tiles then.  |
-| `maybe`   | What was suggested for it, until you say yes or no. `false`: you said no.                                         |
-| `group`   | May be left out. What the thing is, where there are several [looks or facings](#looks-and-facings) of it.         |
-| `hangs`   | May be left out. `door` or `window`, for a thing with `"stands": "wall"`: buildings can have it then.             |
-| `skip`    | `true` leaves one thing out, or the whole sheet when it is at the top.                                            |
-| `grounds` | Pictures of ground, whole tiles each. The map maker has them under Ground, "Picture".                             |
-| `joining` | Ground that joins up at its edges, under Ground, "Your own".                                                      |
-| `roofs`   | Roofs for buildings. Nothing is found by itself here: you write them.                                             |
+| Field           | What it is                                                                                                        |
+| --------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `tile`          | How many pixels of the picture one tile of a map is: 16, 24, 32, 48 or 64. Everything is made to fit 32.          |
+| `at`            | Left, top, width and height on the picture, in pixels.                                                            |
+| `stands`        | `floor`: people walk round its foot. `small`: they walk over it. `flat`: it lies on the ground. `wall`: it hangs. |
+| `solid`         | May be left out. Which tiles are solid, as in "Props of a game's own".                                            |
+| `tile`          | May be left out. The same for one thing, from 8 to 256: at 16 on a sheet of 48 it is three times as large.        |
+| `surfaceHeight` | May be left out. A measured supporting surface in world pixels above the base of a floor-standing thing.          |
+| `stretch`       | May be left out. Which ways it is [dragged to size](#things-that-are-dragged-to-size). `at` is whole tiles then.  |
+| `maybe`         | What was suggested for it, until you say yes or no. `false`: you said no.                                         |
+| `group`         | May be left out. What the thing is, where there are several [looks or facings](#looks-and-facings) of it.         |
+| `hangs`         | May be left out. `door` or `window`, for a thing with `"stands": "wall"`: buildings can have it then.             |
+| `skip`          | `true` leaves one thing out, or the whole sheet when it is at the top.                                            |
+| `grounds`       | Pictures of ground, whole tiles each. The map maker has them under Ground, "Picture".                             |
+| `joining`       | Ground that joins up at its edges, under Ground, "Your own".                                                      |
+| `roofs`         | Roofs for buildings. Nothing is found by itself here: you write them.                                             |
+
+An explicit item `tile` scales both drawing dimensions by `32 / tile`, rounds them once to whole
+pixels, then pads upward to whole 32-pixel tiles. A 97×94 crop with `tile: 16` draws at 194×188 in a
+224×192 frame; it is never squeezed to 192 pixels wide. The drawing is centered and bottom aligned
+(flat things and wall pieces keep their existing vertical alignment). The sheet's `tile` stays the
+source grid. Untouched items keep the legacy frame calculation. Import adapters use
+`dropped_art.fit_geometry(thing, source_tile)` for `draw`, `frame` and `offset`; `in_tiles` is the legacy
+source-discovery helper.
+
+The editor reuses `on` and `anchor` for small things on a measured surface, including a one-row table.
+Their drawings use the carrier's depth row and a pixel offset; they add no ground blocking, follow
+the carrier when it moves, and keep their tile coordinates when saved. An outdoor plan's x/y still
+means the left column and bottom image row. Larger fitted frames grow up and right from that origin.
+Changing a drawing or its surface height needs a fresh owner review; the field is part of the approval
+hash. Preparation and renderer tests do not grant that approval.
 
 **What could be made larger** is found too. Where the middle of a table, a pillar or a fence comes again and again, its file
 gets a `maybe` with the [`stretch`](#things-that-are-dragged-to-size) it could have, and a picture that goes on past its own

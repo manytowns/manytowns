@@ -1,0 +1,2 @@
+ALTER TABLE "listed_setting_files" DROP CONSTRAINT "listed_setting_files_kind_known";--> statement-breakpoint
+ALTER TABLE "listed_setting_files" ADD CONSTRAINT "listed_setting_files_kind_known" CHECK ("listed_setting_files"."kind" in ('banner', 'front', 'phone', 'phone-front', 'logo', 'panel', 'post', 'font', 'license'));

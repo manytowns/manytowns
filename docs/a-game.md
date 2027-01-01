@@ -1,5 +1,7 @@
 # Making a game
 
+For optional room music and ambience, see [Room soundscapes](soundscapes.md).
+
 A game is a repository of its own: settings, notices, a look, towns, and code only if it has rules. Start
 by copying Anytown. As it comes, it is already a town to walk and talk in.
 
@@ -48,11 +50,71 @@ does then.
 | `town.ts`                       | Who can open a door, who can read a paper, tables, what staff see    |
 | `events.ts`                     | Events, the inbox, the news, house rules, credits                    |
 | `maps.ts`                       | The towns it has, and what is in every room                          |
+| `navigation.ts`                 | A public map and a known destination for the current player          |
 | `game.ts`                       | All of it together, and its own pages, browser code and buttons      |
 
 Give the engine the words, not only the facts: it doesn't know what your things are called. If your game
 has contests, for example, `contests` in `town.ts` tells the engine who is in one, and `says` is what
 others in the room read over their names. How a contest goes is up to your game.
+
+### The navigation map
+
+The Map button works without a game answer or a map rebuild. Its default is a schematic of the same
+places the player can see in Travel. Hidden doors, locked destinations without permission and other
+people's homes stay out of that list. It draws only the boxes of those places, not the room plan.
+The position marker comes from the player's current room; the map never moves a player or changes progress.
+
+For public geography of your own, answer `navigation.map`. The server calls it for the current signed
+room session, never a room chosen by a query parameter:
+
+```ts
+navigation: {
+  map: async (session, { room, places }) => ({
+    title: places.town ?? "Map",
+    regions: [{
+      id: "town", name: "Town", room,
+      bounds: { x: 0, y: 0, width: 2048, height: 1536 },
+      paths: [{ points: [{ x: 100, y: 300 }, { x: 900, y: 300 }] }],
+      // Include this only when this player may see the whole public outdoor room:
+      background: "published",
+    }],
+    places: places.places,
+    // Add an objective only after this player knows it, with an id in places above:
+    // objective: { label: "Meet the cook", placeId: "mill" },
+  }),
+},
+```
+
+Returning `null` uses the default. The answer is private to the player and is not cached. All coordinates
+are room pixels. Each region names a canonical `maps/*.wam` or `built/.../*.wam` path, resolved through
+the same `rooms.mapOf` as Travel when visitor rooms have copies. A place uses Travel's `Place` shape:
+its `spots` describe where the arrow points along the way, and boxed spots are drawn at their centers.
+Places without boxes still appear in the list. `paths` are optional public lines, not walls or collision
+data. The server drops malformed geometry, duplicate ids and objectives whose place is absent.
+
+For a picture of the actual town, add `background: "published"` to an approved region. This is an
+explicit decision that **this session may see the whole room's published geography**. The engine also
+checks that the room is public and outdoors; it does not render private rooms, homes or interiors.
+Leaving the field out keeps the schematic, even when a player may walk into that room. If part of a
+room must remain secret, leave its picture off and return only the public places and lines.
+
+The engine draws the published tiles, buildings and static props at runtime, including game-owned art.
+Drafts stay out. It caches the bounded, downsampled picture by published map and art version, and
+refreshes after publication. Opening the map reads the current version; live position updates reuse
+the image. The image's room-pixel bounds include any origin offset, so entrance marks and the player
+diamond stay aligned when the picture scales on a phone. The engine supplies image URLs, dimensions,
+bounds and versions; the game does not supply its own renderer or image URL.
+
+Every picture request checks the signed session and the game's current approval again. The staff
+picture tool remains staff-only. A missing picture or missing art leaves the place list and simple
+map available, with a message explaining why the picture is unavailable. No game artwork needs to be
+copied into the engine repository.
+
+**The game is responsible for visibility in its whole answer**, including region names, lines, place
+names, spots and objectives. The provided `places` context has already been filtered by the engine;
+keep that filtering when adding your own landmarks. Never return future story locations, hidden room
+geometry or another player's home. Read state here; do not advance a quest or record a choice just
+because somebody opened a map. No database migration, new setting or map build is needed for this hook.
 
 ### Playing at the tables for something of your game's own
 
@@ -202,11 +264,38 @@ gives its players are checked with. The other half is in its database, so keep t
 
 A town without a setting can show newcomers what Manytowns is: `hasAboutPage: true` in `site` puts a page at
 `/about` on your `play.` address, for anybody to read. Whoever opens that address and isn't logged in sees it first,
-with a button to log in. A link to a room still leads to the log-in at once. It opens with people talking at a fire,
-and says what comes with Manytowns, what the first steps are, what a setting adds, and how to run a town of one's own.
-Where `visitors` is on (below), its main button is "Try it without an account". With `isFree: true` beside
+with a button to log in. A link to a room still leads to the log-in at once. The page shows the same square in play
+and in the builder, then explains what a setting's authors can add: their own look, character sheets and coded rules,
+with worlds run by different people. "Create a setting" leads to the starter project and guides. On the directory
+site, "Explore settings" is the path for chapter and troupe organizers choosing a setting. That site's page shows
+up to three published settings, with their notices. A slow or unavailable directory does not hold up the page.
+
+The campfire and social details show what play feels like. First steps for players sit under a heading they can
+open; links from Help open those instructions directly.
+Where `visitors` is on (below), people can try the town without an account. With `isFree: true` beside
 `hasAboutPage`, it also says that playing is free. Help in the town and the page for a new character link to it. A game with rules
 of its own is better served by a page of its own.
+
+Each published setting in the directory also has a page at `/settings/its-name`. The home page's previews and
+directory cards lead there. It is for people who want to run a chapter, troupe or campaign in an existing setting:
+what their team runs, how visitors arrive, and what to arrange with the setting's makers before hosting. The
+setting keeps its own artwork, description, website label, notices and font license. Player links are separate.
+Without a setting home, the page says its world list is coming soon; an external demo or website can still be
+linked. These pages do not supply a game's setup package or grant official recognition. Hidden settings and their
+files stay private.
+
+A setting's makers can also supply a richer organizer profile: intended audience, a concrete offer, actual
+product screenshots, implemented workflows, adoption facts and questions. The directory's staff paste the
+version-1 JSON into the setting editor. The exact type is `SettingPageProfile` in
+`packages/api/src/setting-page-profile.ts`; content and image files stay in the game's repository. Explicit
+HTTPS or local-root image paths are accepted, not HTML or CSS. Use public, content-versioned proof images,
+with useful alt text, captions and paired width/height. Do not point public images at a gated demo's private files.
+
+An enabled profile offers `/settings/its-name/contact` for demo or pilot requests, and can separately enable
+`/settings/its-name/network` for organization evaluation. Requests go to the directory's private staff inbox;
+there is no public recipient address and no automatic email notification. See `docs/running.md` for operations.
+A profile import does not publish game assets, configure hosting or establish permission to use a setting's
+materials or external records. Without a valid profile, the ordinary organizer page remains useful.
 
 ## A site anybody can try
 
@@ -405,6 +494,19 @@ room nobody has been in is left alone. If this fails, the change still shows wit
 
 ### What Space does
 
+On phones, the interaction prompt sits at the bottom of the screen, clear of the movement stick. A
+game can suggest the other layout, a thumb button opposite the stick, in what `open` returns:
+
+```ts
+ui: { interactionPrompt: { touchLayout: "thumb" } },
+```
+
+The choices are `"bottom"` and `"thumb"`. Leave it out for the bottom prompt. Whoever runs a world can
+override this with `MOBILE_INTERACTION_LAYOUT` ([running.md](running.md#mobile-controls)). Players can
+choose either in Settings, or follow the world default. Their choice is kept in that browser for that
+world, also when they leave a room or come back later. These choices affect touch controls; the
+keyboard and Space keep working as before.
+
 Several things can be in reach at once. One button shows, and Space does what it says: the nearest of them, or
 the newest where a script doesn't say where it is. A page or script that offers something with
 `WA.ui.displayActionMessage` can say, beside `message` and `callback`:
@@ -413,6 +515,8 @@ the newest where a script doesn't say where it is. A page or script that offers 
 - `turn`: `"first"` for what can't wait, `"last"` for what only shows when nothing else does, and `"everywhere"`
   for what can be done all over a room. Without one it is `"usual"`.
 - `isNote: true`: it only tells something. It shows as text, not as a button.
+- `label`: short words for the thumb button, such as `"Open door"`. Its full `message` stays beside it.
+  Without a label, the thumb button says "Interact".
 
 None is needed. Without them the newest shows, as before.
 
@@ -575,15 +679,16 @@ Two things help a game that ran on an engine of its own before.
 
 The names the engine keeps in browsers:
 
-| Name                                                                                     | What it is                               |
-| ---------------------------------------------------------------------------------------- | ---------------------------------------- |
-| `manytowns-blocked` `mt_rp_blocked`                                                      | People who can't be heard, and in chat   |
-| `manytownsMicrophone` `manytownsCamera` `manytownsSpeaker`                               | Which ones to use                        |
-| `manytownsWorldSounds` `manytownsRadio` `manytownsWeather`                               | What they turned off                     |
-| `manytowns-mine:`                                                                        | What scripts in a room remember          |
-| `mt_ooc_read` `mt_announcement_seen` `mt_inbox_told` `manytowns.rp.news.lastSeenVersion` | What they have read                      |
-| `mt.travel.recents.v1`                                                                   | Where they went last                     |
-| `manytowns-letter` `manytowns-easy-reading`                                              | A letter not sent yet, and plain writing |
+| Name                                                                                     | What it is                                 |
+| ---------------------------------------------------------------------------------------- | ------------------------------------------ |
+| `manytowns-blocked` `mt_rp_blocked`                                                      | People who can't be heard, and in chat     |
+| `manytownsMicrophone` `manytownsCamera` `manytownsSpeaker`                               | Which ones to use                          |
+| `manytownsWorldSounds` `manytownsRadio` `manytownsWeather`                               | What they turned off                       |
+| `manytownsInteractionLayout`                                                             | Their choice of touch interaction controls |
+| `manytowns-mine:`                                                                        | What scripts in a room remember            |
+| `mt_ooc_read` `mt_announcement_seen` `mt_inbox_told` `manytowns.rp.news.lastSeenVersion` | What they have read                        |
+| `mt.travel.recents.v1`                                                                   | Where they went last                       |
+| `manytowns-letter` `manytowns-easy-reading`                                              | A letter not sent yet, and plain writing   |
 
 ## The towns
 

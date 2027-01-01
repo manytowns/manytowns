@@ -13,14 +13,18 @@ import {
 } from "../../crossing/listed.ts";
 import { ownAddress, plainWords, worldAddress } from "../../crossing/other-worlds.ts";
 import { readForm } from "../../read-form.ts";
+import { MOST_SETTING_PAGE_BYTES, readSettingPageProfile } from "../../setting-page-profile.ts";
 import {
   fileUrl,
+  IN_FRONT,
   isPicture,
+  isSameShape,
   KINDS,
   MOST_FORM_BYTES,
   readFile,
   saveFiles,
   sendFile,
+  storedFile,
   type Kind,
 } from "../../setting-files.ts";
 import { esc } from "../_layout.ts";
@@ -54,11 +58,12 @@ interface Typed {
   site: string;
   siteWords: string;
   notice: string;
+  page: string;
   isShown: boolean;
   look: Setting["look"];
 }
 const NEW: Typed = {
-  ...{ changes: "", name: "", setting: "", home: "", about: "", notice: "" },
+  ...{ changes: "", name: "", setting: "", home: "", about: "", notice: "", page: "" },
   ...{ site: "", siteWords: "" },
   ...{ isShown: true, look: {} },
 };
@@ -66,6 +71,7 @@ const typedOf = (one: Setting): Typed => ({
   ...{ changes: one.setting, name: one.name, setting: one.setting, isShown: one.isShown },
   ...{ home: one.home ?? "", about: one.about ?? "", notice: one.notice ?? "" },
   ...{ look: one.look, site: one.site ?? "", siteWords: one.siteWords ?? "" },
+  page: one.page ? JSON.stringify(one.page, null, 2) : "",
 });
 
 const websiteOf = (typed: string): string | null => {
@@ -73,13 +79,14 @@ const websiteOf = (typed: string): string | null => {
   const { protocol, username, password, href } = new URL(typed);
   return protocol === "https:" && !username && !password ? href : null;
 };
-const linesOf = (said: unknown): string =>
+const linesOf = (said: unknown, longest: number): string =>
   typeof said === "string"
     ? said
         .split(/\r?\n/u)
-        .map((line) => plainWords(line, LONGEST.about))
+        .map((line) => plainWords(line, longest))
         .filter(Boolean)
         .join("\n")
+        .slice(0, longest)
     : "";
 
 const settingRow = (one: Setting): string => {
@@ -107,6 +114,14 @@ const WHAT: Record<Kind, { label: string; hint: string }> = {
   phone: {
     label: "Picture for phones",
     hint: "About as high as wide. Without it, the middle of the other one shows.",
+  },
+  front: {
+    label: "Picture in front",
+    hint: "Laid on the picture, so in the same shape, and see-through around what it shows. The two stay separate files, for art whose licenses don't allow one picture. Name its makers under credits.",
+  },
+  "phone-front": {
+    label: "Picture in front, for phones",
+    hint: "Goes with the picture for phones, and has the same shape as that one.",
   },
   panel: {
     label: "Panel behind the words",
@@ -178,7 +193,11 @@ const settingForm = (typed: Typed, has: ReadonlySet<Kind>): string => {
       <label><input type="checkbox" name="isFontForMark" value="yes"${look.isFontForMark ? " checked" : ""}> Use the font only for "Coming soon"</label>
       </div></details>
       <label class="field"><span class="flabel">Notice or credits</span><textarea name="notice" rows="3" maxlength="${LONGEST.notice}">${esc(typed.notice)}</textarea>
-        <span class="dim">Small print under it, such as who made the picture. An address that starts with https:// becomes a link.</span></label>
+        <span class="dim">Small print under it, such as who made the picture. An address that starts with https:// becomes a link. When it is long, make the first line a short one: the lines after it open with "Full credits".</span></label>
+      <details${typed.page ? " open" : ""}><summary class="mini-btn">Organizer page</summary><div class="fields" style="margin-top:1rem">
+        <label class="field"><span class="flabel">Page content as JSON</span><textarea name="page" rows="18" maxlength="${MOST_SETTING_PAGE_BYTES}" spellcheck="false">${esc(typed.page)}</textarea>
+        <span class="dim">Paste the format 1 page prepared by this setting's makers, including its screenshots and demo request choices. Use plain text and HTTPS image addresses. It is checked before saving. Leave it empty to use the ordinary setting page.</span></label>
+      </div></details>
       <label><input type="checkbox" name="isShown" value="yes"${typed.isShown ? " checked" : ""}> Show it to everybody</label>
       <div class="actions"><button class="btn-primary" type="submit">Save</button>${typed.changes ? `<a class="mini-link" href="${BASE}">Cancel</a>` : ""}</div></form>`;
 };
@@ -315,10 +334,11 @@ export function registerWorldListManagerRoutes(
         name: plainWords(form.get("name"), LONGEST.name),
         setting: plainWords(form.get("setting")),
         home: plainWords(form.get("home"), 300),
-        about: linesOf(form.get("about")).slice(0, LONGEST.about),
+        about: linesOf(form.get("about"), LONGEST.about),
         site: plainWords(form.get("site"), 300),
         siteWords: plainWords(form.get("siteWords"), LONGEST.siteWords),
-        notice: plainWords(form.get("notice"), LONGEST.notice),
+        notice: linesOf(form.get("notice"), LONGEST.notice),
+        page: typeof form.get("page") === "string" ? String(form.get("page")) : "",
         isShown: form.has("isShown"),
         look: {
           ...Object.fromEntries(
@@ -367,6 +387,27 @@ export function registerWorldListManagerRoutes(
       const before = changes
         ? (await listSettings(db)).find((one) => one.setting === short)
         : undefined;
+      let page = before?.page ?? null;
+      if (form.has("page")) {
+        page = null;
+        if (typed.page.trim()) {
+          if (Buffer.byteLength(typed.page, "utf8") > MOST_SETTING_PAGE_BYTES) {
+            return refuse("The organizer page can be up to 32 KB. Shorten it and try again.");
+          }
+          let value: unknown;
+          try {
+            value = JSON.parse(typed.page);
+          } catch {
+            return refuse("The organizer page has to be valid JSON. Check it and try again.");
+          }
+          page = readSettingPageProfile(value);
+          if (!page) {
+            return refuse(
+              "The organizer page has to be a format 1 page with plain text and safe image addresses, up to 32 KB.",
+            );
+          }
+        }
+      }
       const willHave = (kind: Kind) =>
         files[kind] === undefined ? before?.has.has(kind) === true : files[kind] !== null;
       if (willHave("font") && !willHave("license")) {
@@ -374,10 +415,28 @@ export function registerWorldListManagerRoutes(
           "Give the font's license too, as a text file. Without one we can't pass it on.",
         );
       }
+      for (const { front, behind } of IN_FRONT) {
+        if (!willHave(front)) continue;
+        const [over, under] = await Promise.all(
+          [front, behind].map((kind) => files[kind] ?? storedFile(db, short, kind)),
+        );
+        const names = `"${WHAT[front].label}"`;
+        if (!willHave(behind) || !under) {
+          return refuse(
+            `${names} needs "${WHAT[behind].label}" behind it. Add that, or take both away.`,
+          );
+        }
+        if (over && !(await isSameShape(over, under))) {
+          return refuse(
+            `${names} has to have the same shape as "${WHAT[behind].label}", or they don't fit on each other.`,
+          );
+        }
+      }
       const { about, notice, isShown, look } = typed;
       const set = {
         ...{ name, home, isShown, look, about: about || null, notice: notice || null },
         ...{ site, siteWords: site && typed.siteWords },
+        page,
         updatedAt: new Date(),
       };
       const isSaved = await db.transaction(async (tx) => {

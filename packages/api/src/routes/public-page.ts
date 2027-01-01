@@ -10,21 +10,32 @@ import { esc, layout } from "./_layout.ts";
 type PublicPath = "/about" | "/settings" | "/worlds";
 
 export interface PublicPage {
-  path: PublicPath;
+  path: PublicPath | `/settings/${string}`;
   title: string;
   /** On the picture, where it says something else than the title. */
   headline?: string;
+  /** A short, plain-text audience label above the heading. */
+  eyebrow?: string;
   /** What the page is about, on the picture. Also what other sites show under a link to it. */
   lead: string;
   /** Under the lead, such as the main button. */
   actions?: string;
+  /** An optional demonstration beside the introduction. Other public pages keep their usual header. */
+  heroAside?: string;
+  /** A directory entry keeps its own identity inside the directory's page chrome. */
+  identity?: { name: string; logo: string | null };
+  variant?: "setting" | "profile";
+  /** Only a page with an on-site submission form may post back to this origin. */
+  forms?: true;
   body: string;
   /** Other sites that pictures on this page come from. */
   picturesFrom?: readonly string[];
-  /** The one script in the body, as the content-security-policy names it. Without it none may run. */
+  /** Script hashes allowed by the content-security-policy. Without them none may run. */
   script?: string;
+  /** The exact recordings an example may fetch after the visitor presses Play. */
+  audioFiles?: readonly string[];
   /** What other sites show with a link to it: a picture of 1200 by 630, in the look's folder. */
-  linkPicture?: { file: string; alt: string };
+  linkPicture?: { file: string; alt: string } | { url: string; alt: string };
   cache: string;
 }
 
@@ -83,13 +94,19 @@ export function sendPublicPage(reply: FastifyReply, config: ApiConfig, page: Pub
     path,
     title,
     headline = title,
+    eyebrow,
     lead,
     actions = "",
+    heroAside,
+    identity,
+    variant,
     body,
     picturesFrom = [],
     script,
+    audioFiles = [],
     linkPicture,
     cache,
+    forms,
   } = page;
   const ways: [PublicPath, string, boolean][] = [
     ["/about", "About", config.hasAboutPage === true],
@@ -103,10 +120,11 @@ export function sendPublicPage(reply: FastifyReply, config: ApiConfig, page: Pub
       : `<nav aria-label="Pages">${open
           .map(
             ([to, label]) =>
-              `<a href="${to}"${to === path ? ' aria-current="page"' : ""}>${label}</a>`,
+              `<a href="${to}"${to === path ? ' aria-current="page"' : to === "/settings" && path.startsWith("/settings/") ? ' aria-current="location"' : ""}>${label}</a>`,
           )
           .join("")}</nav>`;
-  const about = lead.replace(/\s+/gu, " ");
+  const about = lead.replace(/<[^>]*>/gu, " ").replace(/\s+/gu, " ");
+  const audioSources = audioFiles.map((file) => new URL(file, config.playUrl).href).join(" ");
   const head = [
     `<meta name="description" content="${about}">`,
     `<meta property="og:type" content="website">`,
@@ -116,9 +134,13 @@ export function sendPublicPage(reply: FastifyReply, config: ApiConfig, page: Pub
     `<meta property="og:url" content="${esc(new URL(path, config.playUrl).href)}">`,
     ...(linkPicture
       ? [
-          `<meta property="og:image" content="${esc(new URL(`/theme/${linkPicture.file}`, config.playUrl).href)}">`,
-          `<meta property="og:image:width" content="1200">`,
-          `<meta property="og:image:height" content="630">`,
+          `<meta property="og:image" content="${esc(new URL("file" in linkPicture ? `/theme/${linkPicture.file}` : linkPicture.url, config.playUrl).href)}">`,
+          ...("file" in linkPicture
+            ? [
+                `<meta property="og:image:width" content="1200">`,
+                `<meta property="og:image:height" content="630">`,
+              ]
+            : []),
           `<meta property="og:image:alt" content="${esc(linkPicture.alt)}">`,
           `<meta name="twitter:card" content="summary_large_image">`,
         ]
@@ -127,9 +149,11 @@ export function sendPublicPage(reply: FastifyReply, config: ApiConfig, page: Pub
   const html = layout(
     config,
     title,
-    `${STYLE}<div class="top">${nav}
-      <img class="login-logo" src="${THEME_URL}/logo.webp" alt="${esc(config.brandName)}" width="264">
-      <h1>${esc(headline)}</h1><p class="lead">${lead}</p>${actions}</div>
+    `${STYLE}${WITH_ADDRESSES[0]}<div class="top${heroAside ? " top-with-aside" : ""}${variant ? ` top-${variant}` : ""}">${nav}
+      ${heroAside ? '<div class="top-grid"><div class="top-copy">' : ""}
+      ${identity ? (identity.logo ? `<img class="login-logo" src="${esc(identity.logo)}" alt="${esc(identity.name)}" width="264">` : '<p class="public-identity-name">A Manytowns setting</p>') : `<img class="login-logo" src="${THEME_URL}/logo.webp" alt="${esc(config.brandName)}" width="264">`}
+      ${eyebrow ? `<p class="public-eyebrow">${esc(eyebrow)}</p>` : ""}<h1>${esc(headline)}</h1><p class="lead">${lead}</p>${actions}
+      ${heroAside ? `</div><div class="top-aside">${heroAside}</div></div>` : ""}</div>${WITH_ADDRESSES[1]}
     <main class="town">${WITH_ADDRESSES[0]}${body}${WITH_ADDRESSES[1]}</main>
     <p class="foot"><a href="${esc(creditsUrl(config))}">Credits</a></p>`,
     { width: "sheet", showHeader: false, showTitle: false, head },
@@ -139,9 +163,11 @@ export function sendPublicPage(reply: FastifyReply, config: ApiConfig, page: Pub
       .header("cache-control", cache)
       .header(
         "content-security-policy",
-        `default-src 'none';${script ? ` script-src ${script};` : ""} style-src 'self' 'unsafe-inline'; font-src 'self'; img-src ${["'self'", ...picturesFrom].join(" ")}; base-uri 'none'; form-action 'none'; frame-ancestors 'none'`,
+        `default-src 'none';${script ? ` script-src ${script};` : ""}${audioSources ? ` connect-src ${audioSources};` : ""} style-src 'self' 'unsafe-inline'; font-src 'self'; img-src ${["'self'", ...picturesFrom].join(" ")}; base-uri 'none'; form-action '${forms ? "self" : "none"}'; frame-ancestors 'none'`,
       )
-      .header("referrer-policy", "no-referrer")
+      // Native form POSTs need an origin. Chrome uses an opaque Origin with
+      // no-referrer; keep same-origin context while suppressing external refs.
+      .header("referrer-policy", forms ? "same-origin" : "no-referrer")
       .type("text/html")
       // On the game's own address the look is served by the game (rpgjs/src/server/theme.ts).
       .send(html.replaceAll(`"${THEME_URL}/`, `"/theme/`).replaceAll(`(${THEME_URL}/`, `(/theme/`))

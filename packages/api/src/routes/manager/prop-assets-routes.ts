@@ -410,7 +410,23 @@ export function registerPropAssetAdminRoutes(
     PROP_ASSET_ADMIN_BASE_PATH,
     async (request, reply) => {
       const filter = normalizePropAssetListQuery(request.query);
-      const result = await service.listProps(filter);
+      let result: Awaited<ReturnType<PropAssetAdminService["listProps"]>>;
+      try {
+        result = await service.listProps(filter);
+      } catch {
+        request.log.warn("Prop browser list could not be loaded");
+        return noStore(reply)
+          .code(503)
+          .type("text/html")
+          .send(
+            managerPageMessage(
+              config,
+              "Props unavailable",
+              "The prop list could not be loaded. Reload this page to try again.",
+              "props",
+            ),
+          );
+      }
       const driftPage = positiveInt(request.query.driftPage);
       return noStore(reply)
         .type("text/html")

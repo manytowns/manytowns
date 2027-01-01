@@ -17,6 +17,7 @@ export type ManagerSection =
   | "housing"
   | "doors"
   | "other-worlds"
+  | "setting-inquiries"
   | "reports"
   | "conduct"
   | "releases"
@@ -137,6 +138,12 @@ const SECTION_GROUPS: ReadonlyArray<{ name: string; links: readonly SectionLink[
         about: "Read the bugs and ideas players send in, and say what comes of them.",
       },
       {
+        section: "setting-inquiries",
+        href: "/manager/setting-inquiries",
+        name: "Setting inquiries",
+        about: "Read private requests for a chapter walkthrough, pilot or network evaluation.",
+      },
+      {
         section: "releases",
         href: "/manager/releases",
         name: "Releases",
@@ -164,12 +171,14 @@ const SECTION_GROUPS: ReadonlyArray<{ name: string; links: readonly SectionLink[
   },
 ];
 
-export function renderManagerNav(current?: ManagerSection): string {
+export function renderManagerNav(current?: ManagerSection, showSettingInquiries = false): string {
   const groups = SECTION_GROUPS.map(({ name, links }) => {
-    const items = links.map(
-      (link) =>
-        `<li><a href="${link.href}"${current === link.section ? ' aria-current="page"' : ""}>${link.name}</a></li>`,
-    );
+    const items = links
+      .filter((link) => showSettingInquiries || link.section !== "setting-inquiries")
+      .map(
+        (link) =>
+          `<li><a href="${link.href}"${current === link.section ? ' aria-current="page"' : ""}>${link.name}</a></li>`,
+      );
     return `<div class="manage-group"><b>${name}</b><ul aria-label="${name}">${items.join("")}</ul></div>`;
   });
   return `<nav class="account-strip manage-strip" aria-label="Manage sections">${groups.join("")}</nav>`;
@@ -198,7 +207,7 @@ export function managerLayout(
   return layout(
     config,
     title,
-    `${renderFreezeBanner(config)}${sectionNav ? renderManagerNav(current) : ""}${body}`,
+    `${renderFreezeBanner(config)}${sectionNav ? renderManagerNav(current, !config.setting && config.worldLists?.keepsList === true) : ""}${body}`,
     {
       ...layoutOptions,
       width: "admin",
@@ -208,13 +217,15 @@ export function managerLayout(
   );
 }
 
-export function renderStaffToolsHome(): string {
+export function renderStaffToolsHome(showSettingInquiries = false): string {
   const groups = SECTION_GROUPS.map(({ name, links }) => {
-    const cards = links.map(
-      (link) => `<a class="card card-main" href="${link.href}">
+    const cards = links
+      .filter((link) => showSettingInquiries || link.section !== "setting-inquiries")
+      .map(
+        (link) => `<a class="card card-main" href="${link.href}">
       <span class="card-copy"><span class="name">${link.name}</span><span class="dim">${link.about}</span></span>
     </a>`,
-    );
+      );
     return `<h2>${name}</h2>
   <nav class="cards home-grid" aria-label="${name}">
     ${cards.join("\n    ")}

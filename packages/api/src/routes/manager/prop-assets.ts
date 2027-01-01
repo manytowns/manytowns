@@ -6,6 +6,9 @@
  * presentation shapes used by the server-rendered manager.
  */
 
+import type { Facing } from "@manytowns/wa-maps/src/prop-groups.ts";
+import type { WorldPropPolicyDecision } from "../../asset-registry/prop-policy.ts";
+
 export const PROP_ASSET_ADMIN_BASE_PATH = "/assets/props";
 export const PROP_ASSET_ADMIN_PAGE_SIZE = 60;
 
@@ -18,6 +21,62 @@ export type PropAssetLicenseKind = "license" | "author" | "url" | "note";
 export type PropAssetTransition =
   "publish" | "enable" | "disable" | "revoke" | "retire" | "restore";
 export type PropAssetReasonedTransition = "revoke" | "retire";
+export type PropAssetOriginKind = "core" | "theme" | "setting" | "custom" | "unknown";
+export type PropAssetInclusionState = "included" | "available" | "awaiting-review" | "blocked";
+export type PropAssetListView = "groups" | "records";
+
+export interface PropAssetIdentityLabel {
+  id: string;
+  label: string;
+}
+
+/** Authorized public labels only; never a source-library filesystem path. */
+export interface PropAssetOrigin extends PropAssetIdentityLabel {
+  kind: PropAssetOriginKind;
+  collection: PropAssetIdentityLabel;
+  /** Current compiled source pack; separate from an originally purchased pack. */
+  pack: PropAssetIdentityLabel;
+  /** Whole-asset associations only. Partial component ancestry cannot populate this list. */
+  confirmedOriginalPacks?: readonly PropAssetIdentityLabel[];
+  lineage?: {
+    state:
+      | "verified-original"
+      | "derived-verified"
+      | "recorded-source-definition"
+      | "candidate"
+      | "unknown";
+    sourceRevision: string;
+  };
+}
+
+/** Deployment inclusion is separate from publication, availability and audience. */
+export interface PropAssetInclusion {
+  state: PropAssetInclusionState;
+  included: boolean;
+  preparation: "none" | "configure-build" | "import" | "review";
+  explanation: string;
+}
+
+export interface PropAssetGroupMetadata {
+  key: string;
+  name: string;
+  kind?: string;
+  look?: string;
+  facing?: Facing;
+  /** Stable manifest key of the equivalent drawing, not a registry row id. */
+  aliasOf?: string;
+}
+
+export interface PropAssetEffectiveUse {
+  /** Runtime placement, evaluated by the existing authoritative policy. */
+  player: PropAssetUseDecision;
+  staff: PropAssetUseDecision;
+  gm: PropAssetUseDecision;
+  /** Staff map authoring intentionally permits included unpublished art. */
+  authoring: PropAssetUseDecision;
+}
+
+export type PropAssetUseDecision = WorldPropPolicyDecision & { explanation?: string };
 
 export interface PropAssetListQuery {
   q?: string;
@@ -26,6 +85,12 @@ export interface PropAssetListQuery {
   tier?: string;
   health?: string;
   source?: string;
+  origin?: string;
+  collection?: string;
+  pack?: string;
+  inclusion?: string;
+  view?: string;
+  selected?: string;
   page?: string;
 }
 
@@ -36,6 +101,13 @@ export interface PropAssetListFilter {
   tier?: PropAssetTier;
   health?: PropAssetHealthStatus;
   source?: PropAssetSource;
+  origin?: string;
+  collection?: string;
+  pack?: string;
+  inclusion?: PropAssetInclusionState;
+  view?: PropAssetListView;
+  /** An existing registry id. It never names a group or authorizes a mutation. */
+  selectedId?: string;
   page: number;
   pageSize: number;
 }
@@ -65,6 +137,73 @@ export interface PropAssetSummary {
   /** Opaque optimistic-concurrency token supplied back on every mutation. */
   version: string;
   updatedAt: Date | string;
+  origin?: PropAssetOrigin;
+  inclusion?: PropAssetInclusion;
+  group?: PropAssetGroupMetadata | null;
+  effectiveUse?: PropAssetEffectiveUse;
+}
+
+/** The enriched records used by visual cards; row identity and curation stay intact. */
+export interface PropAssetBrowserAsset extends PropAssetSummary {
+  origin: PropAssetOrigin;
+  inclusion: PropAssetInclusion;
+  group: PropAssetGroupMetadata | null;
+  effectiveUse: PropAssetEffectiveUse;
+}
+
+export interface PropAssetBrowserCard {
+  /** Presentation identity only. Forms submit variants[].id, never this key. */
+  key: string;
+  kind: "group" | "standalone";
+  name: string;
+  groupKind?: string;
+  selectedId: string;
+  variants: PropAssetBrowserAsset[];
+  /** Visible stable prop choices, after explicit equivalent aliases are suppressed. */
+  variantCount: number;
+  /** Matching registry rows, including aliases retained by the administration table. */
+  recordCount: number;
+}
+
+export interface PropAssetFacet extends PropAssetIdentityLabel {
+  /** Matching registry records, not the number of cards. */
+  count: number;
+}
+
+export interface PropAssetCollectionSummary extends PropAssetIdentityLabel {
+  origin: PropAssetIdentityLabel;
+  inclusion: PropAssetInclusion;
+  recordCount: number;
+  /** Prepared source definitions, distinct from included registry records. */
+  preparedCount?: number;
+  /** Authorized preparation metadata only; these are not registry row ids. */
+  preparedPacks?: Array<PropAssetIdentityLabel & { preparedCount: number }>;
+  /** Overlapping physical-inclusion and source-review facts for matching registry records. */
+  inclusionCounts?: { included: number; awaitingReview: number; blocked: number };
+  packCount: number;
+  /** A preparation entry point, never an activation or publication action. */
+  preparationHref?: string;
+}
+
+export interface PropAssetBrowserResult {
+  cards: PropAssetBrowserCard[];
+  facets: {
+    origins: PropAssetFacet[];
+    collections: PropAssetFacet[];
+    packs: PropAssetFacet[];
+    inclusion: PropAssetFacet[];
+  };
+  /** Group pages are computed from all matching records, never a record-page slice. */
+  pagination: { unit: "groups"; page: number; pageSize: number; total: number; totalPages: number };
+  recordCount: number;
+  groupCount: number;
+  selectedId?: string;
+  collections: PropAssetCollectionSummary[];
+  scope: {
+    kind: "deployment-database";
+    label: string;
+    explanation: string;
+  };
 }
 
 export interface PropAssetLicenseAddition {
@@ -136,6 +275,8 @@ export interface PropAssetListResult {
   /** Those of them that never were, and that nothing stands in the way of. */
   newCount?: number;
   drift: PropAssetDriftSummary;
+  /** Optional for older service implementations; items/page remain record pagination. */
+  browser?: PropAssetBrowserResult;
 }
 
 export interface PropAssetMetadataMutation {
@@ -228,6 +369,13 @@ const HEALTH_FILTERS = new Set<PropAssetHealthStatus>([
   "orphaned",
 ]);
 const SOURCE_FILTERS = new Set<PropAssetSource>(["compiler", "staff"]);
+const INCLUSION_FILTERS = new Set<PropAssetInclusionState>([
+  "included",
+  "available",
+  "awaiting-review",
+  "blocked",
+]);
+const LIST_VIEWS = new Set<PropAssetListView>(["groups", "records"]);
 const TIERS = new Set<PropAssetTier>(["public", "staff", "gm"]);
 const LICENSE_KINDS = new Set<PropAssetLicenseKind>(["license", "author", "url", "note"]);
 const PRESENTATION_CATEGORY = /^mt-[a-z0-9]+(?:-[a-z0-9]+)*$/u;
@@ -266,6 +414,12 @@ function presentationCategory(value: unknown): string | undefined {
 
 export function normalizePropAssetListQuery(query: PropAssetListQuery): PropAssetListFilter {
   const parsedPage = Number.parseInt(text(query.page), 10);
+  const origin = clippedFilter(query.origin, 128);
+  const collection = clippedFilter(query.collection, 128);
+  const pack = clippedFilter(query.pack, 128);
+  const inclusion = enumValue(query.inclusion, INCLUSION_FILTERS);
+  const view = enumValue(query.view, LIST_VIEWS);
+  const selectedId = clippedFilter(query.selected, 200);
   return {
     q: clippedFilter(query.q, MAX_DISPLAY_NAME),
     presentationCategory: presentationCategory(query.category),
@@ -273,6 +427,12 @@ export function normalizePropAssetListQuery(query: PropAssetListQuery): PropAsse
     tier: enumValue(query.tier, TIERS),
     health: enumValue(query.health, HEALTH_FILTERS),
     source: enumValue(query.source, SOURCE_FILTERS),
+    ...(origin ? { origin } : {}),
+    ...(collection ? { collection } : {}),
+    ...(pack ? { pack } : {}),
+    ...(inclusion ? { inclusion } : {}),
+    ...(view ? { view } : {}),
+    ...(selectedId ? { selectedId } : {}),
     page: Number.isSafeInteger(parsedPage) && parsedPage > 0 ? parsedPage : 1,
     pageSize: PROP_ASSET_ADMIN_PAGE_SIZE,
   };

@@ -104,9 +104,64 @@ Eliza Wyatt's, from [LPC Revised Elders](https://opengameart.org/content/lpc-rev
 
 ## Sounds
 
+The hall and courtyard picture `scene.webp`, and `listener.png`, in
+`packages/theme/manytowns/voice-demo` are composed from the existing LPC tiles and character layers,
+shared under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). No image generator was
+used. The walls, floors, paving, fence and terrain come from LPC Walls, Bricks, Floors, Medieval Village
+Decorations and LPC Revised. The furniture, plants and small things come from Containers, Garden,
+Flowers / Plants / Fungi / Wood, Home Objects, LPC Revised, Medieval Village Decorations and the pieces
+drawn for Manytowns, all credited above. The people use the Universal LPC
+Spritesheet Character Generator, credited under People. The folder's `CREDITS.txt` retains the original
+notices and names the selected character artists; `art-sources.json` records every character layer and
+its source, license offers and hash. The images were cropped and composed at native pixel size.
+`listener-east.png`, `listener-west.png`, `listener-north.png` and the four-direction walking sheet
+`listener-walk.png` use additional native frames from those same credited character layers, under the
+same CC BY-SA 4.0 image terms.
+
+The fireplace is put together for this picture: brick from LPC Walls, flames from the campfire in Medieval
+Village Decorations, and a stone surround, hearth and mantel drawn by `voice-scene.py`, a program that
+Claude wrote. It also drew the letter, the shadows and the evening light. The whole scene is CC BY-SA 4.0.
+
+The matching `door-closed.png` and `door-open.png` overlays use the wooden leaf from LPC Windows &
+Doors, credited above. Its narrow rail and iron handle are cropped and spliced upright to match the
+engine's edge-on door, and cleared when open. The source is CC BY-SA 3.0; these derivatives are CC BY-SA 4.0. The
+folder's credits and source manifest retain the original notices, exact crop and source hash.
+
 From [freesound.org](https://freesound.org), all CC0: skyumori, wjtaylor, JarredGibb, Olichite,
 NeoSpica, gamer500, CastIronCarousel, samuelcable, ceich93, Qvantor and dazzamoo. File by file in
 `rpgjs/assets/sounds/CREDITS.txt`.
+
+The original dialogue recordings `hall.mp3`, `reader.mp3` and `friend.mp3` in
+`packages/theme/manytowns/voice-demo` were made for Manytowns with OpenAI Sound. The voices are
+AI-generated. The recordings and their original scripts are shared under
+[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
+The `-v2.mp3` versions shorten quiet gaps and retime the same words and voices; their terms are
+unchanged. `speech-timing.json` records the edits and caption times.
+The `-v3.mp3` versions further tighten the timber sentence and retime the same original recordings.
+`volunteer-right.mp3` and its looped `volunteer-right-v1.mp3` add an original reply generated with OpenAI Sound and are dedicated to CC0
+as far as rights in this generated recording are held. Its script and timing are retained in the same
+metadata.
+The replacement `volunteer-right-v2-source.mp3` and looped `volunteer-right-v2.mp3` contain a new
+take generated with OpenAI Sound using a catalog reference labeled female, under the same CC0
+dedication as far as rights are held. It was trimmed, faded and levelled, with no pitch or speed
+processing. Those two earlier volunteer takes are withheld from the demo after listening feedback rejected their
+voice and delivery.
+
+The active `volunteer-right-v3-source.mp3` and `volunteer-right-v3.mp3` use the fourth Sound audition
+selected by the user, with its leading silence removed. `volunteer-left-v1-source.mp3` and
+`volunteer-left-v1.mp3` use a new line continued from the selected first audition's saved voice.
+These recordings are dedicated to CC0 as far as rights are held. They were trimmed, faded and levelled
+without pitch or speed processing. The `hall-v4.mp3`, `reader-v4.mp3` and `friend-v4.mp3` loops retime
+the original recordings to make room for both replies. `speech-timing.json` retains sources, edits and review notes.
+
+The demo's `door-open.mp3` and `door-close.mp3` copy the engine's `wood-open.mp3` and
+`wood-shut.mp3`: skyumori's [wooden door](https://freesound.org/s/104533/) and wjtaylor's
+[door close](https://freesound.org/s/266682/), both CC0.
+
+The demo's `fire-v1.mp3` edits the engine's CC0 [fire recording](https://freesound.org/s/263864/) by
+ceich93. `wind-v1.mp3` was made for Manytowns with OpenAI Sound and is dedicated to CC0 as far as
+rights in this original generated recording are held. Both were trimmed, crossfaded into loops and
+levelled. `ambience.json` records their sources, edits, loop points and playback levels.
 
 ## The look
 

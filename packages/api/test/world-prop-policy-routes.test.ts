@@ -177,13 +177,13 @@ describe("world-prop policy routes", () => {
     };
     const list = await app.inject({
       method: "GET",
-      url: "/manager/assets/props",
+      url: "/manager/assets/props?view=records",
       headers,
     });
     expect(list.statusCode).toBe(200);
     expect(list.headers["cache-control"]).toBe("no-store");
     expect(list.body).toContain("Prop catalog");
-    expect(list.body).toContain(`<b>${manifest.itemCount.toLocaleString("en-US")}</b> props`);
+    expect(list.body).toContain(`<b>${manifest.itemCount}</b> prop records`);
     // The catalog lists by display name, so page one opens with the first name in that order;
     // an item picked by manifest order drops off the page whenever earlier names are added.
     const firstListed = [...manifest.items].sort(
@@ -214,6 +214,69 @@ describe("world-prop policy routes", () => {
     expect(detail.body).toContain(publicItem!.manifestKey);
     expect(detail.body).toContain(publicItem!.sourceAtlas.packName);
     expect(detail.body).toContain(publicItem!.sourceDigest);
+    expect(detail.body).toContain("Where this art can be used");
+    expect(detail.body).toContain("Can place this prop during play.");
+    expect(detail.body).toContain("Staff can arrange this prop in the map maker");
+    try {
+      await db
+        .update(schema.assetRegistry)
+        .set({ availabilityState: "draft", moderationState: "draft" })
+        .where(eq(schema.assetRegistry.id, row!.id));
+      const draft = await app.inject({
+        method: "GET",
+        url: `/manager/assets/props/${row!.id}`,
+        headers,
+      });
+      expect(draft.statusCode).toBe(200);
+      expect(draft.body).toContain("Where this art can be used");
+      expect(draft.body).toContain("This prop has not been published.");
+      expect(draft.body).toContain("Staff can arrange this prop in the map maker");
+      expect(draft.body).not.toContain("before builders can use it");
+    } finally {
+      await db
+        .update(schema.assetRegistry)
+        .set({ availabilityState: row!.availabilityState, moderationState: row!.moderationState })
+        .where(eq(schema.assetRegistry.id, row!.id));
+    }
+  });
+
+  it("keeps the integrated art intake behind the manager role and origin guards", async () => {
+    const staffHeaders = {
+      ...TEST_PROXY_ASSERTION_HEADERS,
+      "x-authentik-uid": players.staff.sub,
+      "x-authentik-email": "staff@prop-policy.example.test",
+      "x-authentik-username": "prop-policy-staff",
+    };
+    for (const path of ["/assets/add", "/assets/add/prop", "/assets/add/pack"]) {
+      const page = await app.inject({
+        method: "GET",
+        url: `/manager${path}`,
+        headers: staffHeaders,
+      });
+      expect(page.statusCode).toBe(200);
+      expect(page.headers["cache-control"]).toContain("no-store");
+      const anonymous = await app.inject({ method: "GET", url: `/manager${path}` });
+      expect(anonymous.statusCode).toBe(401);
+      const player = await app.inject({
+        method: "GET",
+        url: `/manager${path}`,
+        headers: {
+          ...TEST_PROXY_ASSERTION_HEADERS,
+          "x-authentik-uid": players.public.sub,
+          "x-authentik-email": "public@prop-policy.example.test",
+          "x-authentik-username": "prop-policy-public",
+        },
+      });
+      expect(player.statusCode).toBe(403);
+    }
+    const rejectedWrite = await app.inject({
+      method: "POST",
+      url: "/manager/assets/add/prop/send",
+      headers: { ...staffHeaders, origin: "https://other.example.com" },
+      payload: {},
+    });
+    expect(rejectedWrite.statusCode).toBe(403);
+    expect(rejectedWrite.body).toBe("Forbidden");
   });
 
   it("serves a private/no-store room-token policy from current player authority", async () => {

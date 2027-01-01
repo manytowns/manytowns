@@ -98,6 +98,7 @@ interface Frame {
 /** What a script says of something that can be done, beside the words (offers.ts). */
 interface Prompt {
   message: string;
+  label?: string;
   turn?: Turn;
   at?: Point;
   /** The name of the area it is in, instead of a spot. */
@@ -291,7 +292,7 @@ export function startScripts(world: World) {
       world.pagesMoved();
     },
     websites: () => screen.websites(),
-    prompt: (from, id: string, { message, turn, at, area, isNote }: Prompt) => {
+    prompt: (from, id: string, { message, label, turn, at, area, isNote }: Prompt) => {
       const key = promptKey(from, id);
       const press = () => {
         screen.withdraw(key);
@@ -301,6 +302,7 @@ export function startScripts(world: World) {
       screen.offer(key, message, press, TURNS.includes(turn!) ? turn : "usual", {
         ...(isSpot && { at: () => at }),
         ...(!isSpot && area && { at: () => middleOfArea(area) }),
+        ...(typeof label === "string" && label.trim() && { label: label.trim() }),
         isNote: isNote === true,
       });
     },

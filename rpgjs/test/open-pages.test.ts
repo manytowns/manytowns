@@ -16,13 +16,29 @@ test("everything the chat panel asks for loads inside the town, also for guests"
         /\b(?:app\s*\.(?:get|post)|onPost)(?:<[^(]*>)?\(\s*"(\/chat[^"]*)"/gu,
       ),
     ])
-    .map(([, path]) => path!);
+    .map(([, path]) =>
+      path === "/chat/map-picture/:region/:version.png"
+        ? `/chat/map-picture/${"a".repeat(64)}/${"b".repeat(64)}.png`
+        : path!,
+    );
   assert.ok(asked.length > 70);
   assert.deepEqual(
     asked.filter((path) => !isOpen(path)),
     [],
     `add these to skip_path_regex in ${list}`,
   );
+});
+
+test("navigation picture exceptions accept versioned image paths only", () => {
+  const picture = `/chat/map-picture/${"a".repeat(64)}/${"b".repeat(64)}.png`;
+  assert.equal(isOpen(picture), true);
+  for (const path of [
+    "/chat/map-picture/maps/town.wam",
+    "/chat/map-picture/private.png",
+    `${picture}/extra`,
+    picture.replace(/\.png$/u, ".json"),
+  ])
+    assert.equal(isOpen(path), false, path);
 });
 
 test("everything else needs somebody signed in", () => {

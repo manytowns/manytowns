@@ -32,6 +32,12 @@ COPY packages/spatial-bot/src/room-map.ts packages/spatial-bot/src/room-map.ts
 COPY packages/spatial-bot/src/scenario-keys.ts packages/spatial-bot/src/scenario-keys.ts
 COPY packages/spatial-bot/src/scenario-studio.ts packages/spatial-bot/src/scenario-studio.ts
 COPY packages/api packages/api
+# Shared soundscape validation and the homepage's spatial voice model are also used by the API.
+COPY rpgjs/package.json rpgjs/package.json
+COPY rpgjs/src/shared/soundscape.ts rpgjs/src/shared/soundscape.ts
+COPY rpgjs/src/shared/spatial-audio.ts rpgjs/src/shared/spatial-audio.ts
+COPY rpgjs/src/shared/sound-paths.ts rpgjs/src/shared/sound-paths.ts
+COPY rpgjs/src/world/paths.ts rpgjs/src/world/paths.ts
 # The game the server runs, which starts the engine.
 COPY games/${GAME} games/${GAME}
 # The props of the setting it is played in, by their folder. Most games have none.
@@ -64,7 +70,7 @@ COPY runtime-data/world/lpc-collection.json runtime-data/world/lpc-collection.js
 RUN mkdir /maps && chown node:node /maps
 # The map store runs as the node user. A checkout made under a strict umask has files only its
 # owner may read, and they arrive here just so.
-RUN mkdir -p assets && find package.json pnpm-lock.yaml pnpm-workspace.yaml packages games assets ! -perm -004 ! -type l -exec chmod a+rX {} +
+RUN mkdir -p assets && find package.json pnpm-lock.yaml pnpm-workspace.yaml packages games assets rpgjs ! -perm -004 ! -type l -exec chmod a+rX {} +
 
 # The look of the game this image is for.
 ARG THEME=packages/theme/manytowns

@@ -3,6 +3,7 @@ import { loadEmailAccounts, type EmailAccounts } from "./accounts/email-accounts
 import { parseEmailList } from "./platform-permissions.ts";
 import type { CloudflareTurnOptions } from "./cloudflare-turn.ts";
 import { assertUsableKeyring, type WhisperKeyring } from "./chat/whisper-escrow.ts";
+import { loadInteractionPromptLayout, type InteractionPromptLayout } from "./interaction-prompt.ts";
 
 export interface ApiConfig {
   port: number;
@@ -47,6 +48,8 @@ export interface ApiConfig {
   showPoweredBy?: boolean;
   /** Player-facing name for the game world/hub, used in CTA copy. */
   worldName: string;
+  /** The touch action layout for this world. Default: the game's choice, then a bottom prompt. */
+  interactionPromptLayout?: InteractionPromptLayout;
   /** Public base URL of the avatar derive service (same-origin woka urls). */
   avatarPublicUrl: string;
   /** Internal URL the api posts appearance derives to (service-name, not Traefik). */
@@ -458,6 +461,7 @@ export function loadConfig(
     brandTagline: env.BRAND_TAGLINE ?? "Character Hub",
     showPoweredBy: loadShowPoweredBy(env),
     worldName: "Manytowns",
+    interactionPromptLayout: loadInteractionPromptLayout(env.MOBILE_INTERACTION_LAYOUT),
     avatarPublicUrl,
     avatarDeriveUrl: env.AVATAR_DERIVE_URL ?? "http://avatar:8080",
     avatarInternalToken,

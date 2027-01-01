@@ -101,7 +101,12 @@ import { theme, THEME_URL } from "../theme.ts";
 import { registerHostedGameRoutes } from "./hosted-game.ts";
 import { registerWhosHereRoutes } from "./whos-here.ts";
 import { registerDoorRoutes } from "./doors.ts";
+import { registerBagRoutes } from "./bag.ts";
 import { registerHomeRoutes } from "./homes.ts";
+import { registerNavigationRoutes } from "./navigation.ts";
+import { navigationPage } from "./navigation-page.ts";
+import { createNavigationPictures } from "../navigation-pictures.ts";
+import { createNavigationRoomApproval } from "../navigation-room.ts";
 import { floorNow, registerGameFloorRoutes } from "./game-floor.ts";
 import { registerPaperRoutes } from "./papers.ts";
 import { registerGameFeedbackRoutes } from "./game-feedback.ts";
@@ -113,6 +118,8 @@ import { registerOocChatRoutes } from "./ooc-chat.ts";
 import { registerLightRoutes } from "./light.ts";
 import { registerStageRoutes } from "./stage.ts";
 import { registerVoiceRoutes } from "./voice.ts";
+import { registerSoundscapeRoutes } from "./soundscape.ts";
+import { publishedMapSounds } from "../map-sounds.ts";
 import { registerReportRoutes } from "./reports.ts";
 import { registerPlayerArtRoutes } from "./player-art.ts";
 import { registerNpcRoutes } from "./npc.ts";
@@ -318,6 +325,7 @@ export const CHAT_MODULES: ReadonlyMap<string, URL> = new Map(
     "rp-popup",
     "rp-panel-client",
     "rp-travel",
+    "rp-map",
     "rp-housing",
     "rp-news",
     "rp-conduct",
@@ -327,11 +335,13 @@ export const CHAT_MODULES: ReadonlyMap<string, URL> = new Map(
     "rp-cards",
     "rp-guide",
     "rp-help",
+    "rp-bag",
     "rp-papers",
     "rp-papers-desk",
     "rp-paper-look",
     "rp-paper-pictures",
     "rp-paper-form",
+    "rp-paper-drafts",
     "rp-paper-types",
     "rp-npc",
     "rp-npcs",
@@ -864,6 +874,12 @@ export function registerChatRoutes(
     resolvePersona: (playerId) => resolvePersona(db, playerId),
   });
   const sessionOf = (request: FastifyRequest) => chatRoomTokenSession(request, db, config);
+  registerSoundscapeRoutes(app, {
+    sessionOf,
+    soundscape: game.soundscape,
+    playUrl: config.playUrl,
+    publishedSounds: publishedMapSounds(db),
+  });
   /** Who is asking for a screen staff run a game from. */
   const staffSession = async (request: FastifyRequest) => {
     const session = await sessionOf(request);
@@ -925,6 +941,7 @@ export function registerChatRoutes(
     game: (now) => loadHostedGame(db, now),
   });
   game.routes?.(app, { papers, plotCards, guideCalls, feedback, joinMeetings });
+  registerBagRoutes(app, config);
   registerPlayerArtRoutes(app, config, db, { resolveSession: sessionOf });
   registerGameFeedbackRoutes(app, config, {
     resolvePlayer: async (request) => (await staffSession(request))?.player ?? null,
@@ -1602,6 +1619,21 @@ export function registerChatRoutes(
   });
 
   const placesFor = deps.placesFor ?? createPlaces(db, config, mapAt, game.rooms);
+  app.get("/chat/map", async (_request, reply) =>
+    reply
+      .type("text/html")
+      .header("cache-control", "no-store")
+      .send(navigationPage(config.playUrl)),
+  );
+  registerNavigationRoutes(app, {
+    resolvePlayer: (request) => chatPlayer(request, db, config),
+    sessionOf,
+    placesFor,
+    mapOf: game.rooms?.mapOf,
+    navigation: game.navigation,
+    pictures: createNavigationPictures(config),
+    mayRender: createNavigationRoomApproval(db),
+  });
   // The Travel tab's upper list: where the arrow can lead somebody in the town they are in.
   app.get<{ Querystring: { roomUrl?: string } }>("/chat/places.json", async (request, reply) => {
     const player = await chatPlayer(request, db, config);

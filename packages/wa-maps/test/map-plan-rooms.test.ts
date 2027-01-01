@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { shutTiles } from "../studio/shut-tiles.ts";
 import { PROPS } from "../packs/prop-prefabs.ts";
 import { LpcWallPlanError } from "../src/interiors/lpc-wall-plan.ts";
@@ -28,6 +28,14 @@ import {
 import { blankPlan, movePicked, removePicked } from "../src/plan/edit.ts";
 import { placeUrl, type MapPlan, type RoomPlan } from "../src/plan/map-plan.ts";
 import { assertRoomValid } from "../src/validate.ts";
+import { setGameProps } from "../src/game-props.ts";
+import {
+  TEST_ROOM_FLOOR,
+  TEST_ROOM_PLAIN,
+  TEST_ROOM_PROPS,
+  TEST_ROOM_WALL,
+} from "./fixtures/room-materials.ts";
+import type { TmjMap } from "../src/tmj.ts";
 
 const inn = blankRoom({
   key: "inn",
@@ -204,5 +212,93 @@ describe("rooms and the map they belong to", () => {
     expect(freeRoomKey(field, "The Inn!")).toBe("the-inn");
     expect(freeRoomKey(joined, "Inn")).toBe("inn-2");
     expect(freeRoomKey(field, "???")).toBe("room");
+  });
+});
+
+describe("configured room materials", () => {
+  beforeEach(() => setGameProps(TEST_ROOM_PROPS));
+  afterEach(() => setGameProps());
+
+  const tiles = (map: TmjMap, name: string): number[] => {
+    const layer = map.layers.find((layer) => layer.name === name);
+    if (!layer || !("data" in layer)) throw new Error(`missing ${name} layer`);
+    return layer.data as number[];
+  };
+  const own = (map: TmjMap) => map.tilesets.find(({ name }) => name === "props-town-room");
+
+  it("leaves a built-in room byte-identical with configured materials loaded", () => {
+    setGameProps();
+    const before = build(inn);
+    setGameProps(TEST_ROOM_PROPS);
+    expect(build(inn)).toEqual(before);
+    expect(own(before.tmj)).toBeUndefined();
+  });
+
+  it.each([TEST_ROOM_PLAIN, TEST_ROOM_FLOOR])(
+    "draws %s with built-in walls, or with the configured wall pair, on the same physical shell",
+    (floor) => {
+      const normal = build(inn);
+      for (const walls of [inn.walls, TEST_ROOM_WALL]) {
+        const { tmj, wam } = build({ ...inn, floor, walls });
+        expect(own(tmj)).toBeDefined();
+        expect(tiles(tmj, "collisions")).toEqual(tiles(normal.tmj, "collisions"));
+        const shut = shutTiles(tmj);
+        expect(shut(inn.door.x, inn.height - 1)).toBe(false);
+        expect(shut(0, 5)).toBe(true);
+        expect(() => assertRoomValid("inn", tmj, wam)).not.toThrow();
+      }
+    },
+  );
+
+  it("draws the configured ceiling and face while retaining a built-in floor", () => {
+    const { tmj } = build({ ...inn, walls: TEST_ROOM_WALL });
+    const first = own(tmj)!.firstgid;
+    const localIds = tiles(tmj, "structures")
+      .filter((gid) => gid >= first)
+      .map((gid) => gid - first);
+    expect(localIds.some((id) => id >= 48 && id <= 94)).toBe(true);
+    expect(localIds.some((id) => id >= 96 && id <= 142)).toBe(true);
+    expect(tiles(tmj, "collisions")).toEqual(tiles(build(inn).tmj, "collisions"));
+  });
+
+  it.each([TEST_ROOM_PLAIN, TEST_ROOM_FLOOR])(
+    "keeps %s continuous when one finish is split among several floor letters and runs",
+    (floor) => {
+      const room = { ...inn, floor, walls: TEST_ROOM_WALL };
+      const marked = room.tiles.map((row, y) =>
+        y === 5 ? row.slice(0, 3) + "aaa" + row.slice(6) : row,
+      );
+      expect(build({ ...room, floors: { a: floor }, tiles: marked })).toEqual(build(room));
+    },
+  );
+
+  it("anchors a plain picture to the room instead of restarting at each painted patch", () => {
+    const marked = inn.tiles.map((row, y) =>
+      y === 4
+        ? row.slice(0, 3) + "aaaa" + row.slice(7)
+        : y === 5
+          ? row.slice(0, 4) + "aaaa" + row.slice(8)
+          : row,
+    );
+    const { tmj } = build({ ...inn, tiles: marked, floors: { a: TEST_ROOM_PLAIN } });
+    const first = own(tmj)!.firstgid;
+    const ground = tiles(tmj, "ground");
+    expect(ground[4 * inn.width + 3]! - first).toBe(9 * 16 + 1);
+    expect(ground[5 * inn.width + 4]! - first).toBe(9 * 16);
+  });
+
+  it("keeps concave runs and a cut doorway on the same collision authority", () => {
+    const split = layFloor(inn, { x: 6, y: 3, w: 2, h: 5 }, false);
+    const cut = addArea(split, { x: 0, y: 5, w: 1, h: 2, name: "way", exit: { url: "" } })!;
+    const before = build(cut);
+    const { tmj, wam } = build({ ...cut, floor: TEST_ROOM_FLOOR, walls: TEST_ROOM_WALL });
+    expect(tiles(tmj, "collisions")).toEqual(tiles(before.tmj, "collisions"));
+    expect(shutTiles(tmj)(0, 5)).toBe(false);
+    expect(() => assertRoomValid("inn", tmj, wam)).not.toThrow();
+  });
+
+  it("refuses unconfigured room IDs without substituting a built-in finish", () => {
+    expect(() => build({ ...inn, floor: "missing-floor" })).toThrow("unknown room floor");
+    expect(() => build({ ...inn, walls: "missing-wall" })).toThrow("unknown room walls");
   });
 });

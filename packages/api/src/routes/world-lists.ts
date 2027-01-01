@@ -8,9 +8,14 @@ import type { FastifyInstance } from "fastify";
 import { asc, schema, sql, type Db } from "@manytowns/db";
 import type { ApiConfig } from "../config.ts";
 import type { Found, WorldListKeeper } from "../crossing/listed.ts";
-import { fileUrl, sendFile, type Kind } from "../setting-files.ts";
+import { sendFile, type Kind } from "../setting-files.ts";
+import { readSettingPageProfile } from "../setting-page-profile.ts";
 import { esc } from "./_layout.ts";
 import { sendPublicPage } from "./public-page.ts";
+import { settingPage } from "./setting-page.ts";
+import { settingAppearance, settingFonts, settingNotice } from "./setting-presentation.ts";
+
+export { settingNotice } from "./setting-presentation.ts";
 
 /** Those with a world first. Which files each has, without the files. */
 export async function listSettings(db: Db) {
@@ -25,6 +30,7 @@ export async function listSettings(db: Db) {
   ]);
   return settings.map((one) => ({
     ...one,
+    page: readSettingPageProfile(one.page),
     has: new Set<Kind>(
       files.filter((file) => file.setting === one.setting).map(({ kind }) => kind),
     ),
@@ -52,9 +58,6 @@ const row = ({ address, name, runBy, lock, people, isUp }: Found): string => {
 const rows = (worlds: readonly Found[]) =>
   `<ul style="display:grid;gap:12px">${worlds.map(row).join("")}</ul>`;
 
-/** Only what can stand in a page's rules about where its pictures come from. */
-const PLAIN_ADDRESS = /^https?:\/\/[a-z0-9.-]+(:\d+)?$/u;
-
 /**
  * Lettering at the left, a panel with the words at the right, and the picture behind both. On a narrow
  * card they stand under each other, with the picture between them. A setting changes only the values.
@@ -65,11 +68,12 @@ const SETTINGS_STYLE = `<style>
   .settings .setting{margin:0}
   .setting{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:space-between;gap:1.5rem;min-height:18rem;padding:1.5rem;
     box-sizing:border-box;overflow:hidden;border-radius:8px;image-rendering:pixelated;
-    background:linear-gradient(90deg,var(--dark) 8%,transparent 50%),var(--scene) center/cover var(--dark)}
+    background:linear-gradient(90deg,var(--dark) 8%,transparent 50%),var(--front,none) center/cover,var(--scene) center/cover var(--dark)}
   .setting.plain{background:linear-gradient(90deg,var(--dark),var(--do-panel-2))}
   .setting h3{margin:0;flex:0 1 352px;min-width:0}
   .setting h3.words{flex:1 1 0;font:400 clamp(2rem,7cqw,3.4rem)/1 var(--font-display);color:var(--do-amber)}
   .setting h3 img{display:block;image-rendering:auto;width:100%;height:auto;max-height:14rem;object-fit:contain;object-position:left}
+  .setting h3 a{display:block;color:inherit}
   .sign{position:relative;flex:0 1 19rem;box-sizing:border-box;padding:1.75rem 1.75rem 1.5rem;text-align:center;font-size:1.0625rem;line-height:1.35;
     background:color-mix(in srgb,var(--do-black) 90%,transparent);border:1px solid var(--do-line);border-radius:8px}
   .sign p{margin:0 0 .5rem;text-wrap:balance;overflow-wrap:anywhere}
@@ -84,11 +88,18 @@ const SETTINGS_STYLE = `<style>
   .sign.posts::before{content:"";position:absolute;z-index:-1;inset:-.75rem 2.5rem -4rem;
     background:var(--post) left/16px auto repeat-y,var(--post) right/16px auto repeat-y}
   .settings .notice{margin:.6rem 0 0;font-size:.85rem;color:var(--do-dim)}
+  .settings .notice p{margin:0;overflow-wrap:anywhere}
+  .settings .notice summary{width:fit-content;padding:.35rem 0;color:var(--do-ink);text-decoration:underline;cursor:pointer}
+  .settings .notice p+p{margin-top:.5rem}
   .fonts{margin-top:1.5rem;font-size:.85rem;color:var(--do-dim)}
+  /* The panel covers the middle here, so the picture moves over: its middle shows beside the panel. */
+  @container setting (min-width:640px) and (max-width:899px){
+    .setting:not(.plain){background-position:0 0,63% 50%,63% 50%}
+  }
   @container setting (max-width:639px){
     .setting{flex-direction:column;gap:0;min-height:0;padding:1rem 1rem 2.5rem;
       background:linear-gradient(180deg,var(--dark),transparent 9rem),linear-gradient(180deg,transparent 60cqw,var(--dark) 93cqw),
-        var(--phone,var(--scene)) top/auto 93.4cqw no-repeat var(--dark)}
+        var(--phone-front,none) top/auto 93.4cqw no-repeat,var(--phone,var(--scene)) top/auto 93.4cqw no-repeat var(--dark)}
     .setting.plain{padding-bottom:1rem}
     .setting h3{flex:none;width:220px;min-height:calc(65cqw - 1rem)}
     .setting h3 img{max-height:6.5rem;object-position:center}
@@ -103,31 +114,19 @@ const SETTINGS_STYLE = `<style>
  * people see them where they log in there. With none, its name stands large in their place.
  */
 const settingCard = (setting: Setting): string => {
-  const { name, home, about, site, siteWords, notice, look, has } = setting;
-  const itsHome = home !== null && PLAIN_ADDRESS.test(home) ? home : null;
-  const own = (kind: Kind) => (has.has(kind) ? fileUrl("/settings", setting, kind) : null);
-  const scene = own("banner") ?? (itsHome && `${itsHome}/theme/sign-in.webp`);
-  const logo = own("logo") ?? (itsHome && `${itsHome}/theme/logo.webp`);
-  const panel = own("panel");
-  const pictures = { scene, phone: own("phone"), panel, post: own("post") };
-  const style = [
-    `--dark:${look.dark ?? "var(--do-black)"}`,
-    `--ink:${look.ink ?? "var(--do-ink)"}`,
-    `--mark:${look.mark ?? "currentColor"}`,
-    `--link:${look.link ?? "inherit"}`,
-    ...Object.entries(pictures).flatMap(([value, url]) =>
-      url ? [`--${value}:url('${url}')`] : [],
-    ),
-  ].join(";");
-  const font = has.has("font") ? ` style="font-family:'${fontOf(setting)}',var(--font-body)"` : "";
-  const sign = `<div class="sign${panel ? " own" : ""}${panel && pictures.post ? " posts" : ""}"${look.isFontForMark ? "" : font}>
+  const { name, about, site, siteWords, notice, look } = setting;
+  const { home, scene, logo, panel, post, style, fontName } = settingAppearance(setting);
+  const detail = `/settings/${setting.setting}`;
+  const font = fontName ? ` style="font-family:'${fontName}',var(--font-body)"` : "";
+  const sign = `<div class="sign${panel ? " own" : ""}${panel && post ? " posts" : ""}"${look.isFontForMark ? "" : font}>
       ${(about ?? "")
         .split("\n")
         .filter(Boolean)
         .map((line) => `<p>${esc(line)}</p>`)
-        .join("")}${
+        .join("")}
+      <a class="btn btn-primary" href="${detail}">Explore this setting</a>${
         home
-          ? `<a class="btn btn-primary" href="${esc(home)}/worlds" rel="noopener">See its towns</a>
+          ? `<p><a href="${esc(home)}/worlds" rel="noopener">See its towns</a></p>
       <p>or go straight to<br><a href="${esc(home)}" rel="noopener">${esc(new URL(home).host)}</a></p>`
           : `<span class="coming${look.isStamped ? " stamp" : ""}"${look.isFontForMark ? font : ""}>Coming soon</span>`
       }${
@@ -136,37 +135,9 @@ const settingCard = (setting: Setting): string => {
           ? `<p class="site"><a href="${esc(site)}" rel="noopener">${esc(siteWords)}</a><br>${esc(new URL(site).host.replace(/^www\./u, ""))}</p>`
           : ""
       }</div>`;
-  return `<li><section class="setting${scene ? "" : " plain"}" style="${style}">
-    ${logo ? `<h3><img src="${esc(logo)}" alt="${esc(name)}" width="352"></h3>` : `<h3 class="words">${esc(name)}</h3>`}
-    ${sign}</section>${notice ? `<p class="notice">${withLinks(notice)}</p>` : ""}</li>`;
-};
-
-/** A credit often has to name the page the art is from. */
-const withLinks = (text: string): string =>
-  text
-    .split(/(https:\/\/[^\s"<>]*[^\s"<>.,;:!?)])/u)
-    .map((part, at) =>
-      at % 2 ? `<a href="${esc(part)}" rel="noopener">${esc(part)}</a>` : esc(part),
-    )
-    .join("");
-
-const fontOf = ({ setting }: Setting): string => `setting-${setting}`;
-/** The lettering that settings bring, and the licenses it is passed on under. */
-const fontsOf = (settings: readonly Setting[]): { style: string; licenses: string } => {
-  const withFont = settings.filter(({ has }) => has.has("font"));
-  return {
-    style: `<style>${withFont
-      .map(
-        (one) =>
-          `@font-face{font-family:"${fontOf(one)}";src:url("${fileUrl("/settings", one, "font")}") format("woff2");font-display:swap}`,
-      )
-      .join("")}</style>`,
-    licenses: withFont.length
-      ? `<p class="fonts">Font licenses: ${withFont
-          .map((one) => `<a href="${fileUrl("/settings", one, "license")}">${esc(one.name)}</a>`)
-          .join(" · ")}</p>`
-      : "",
-  };
+  return `<li><section id="setting-${esc(setting.setting)}" class="setting${scene ? "" : " plain"}" style="${style}">
+    ${logo ? `<h3><a href="${detail}"><img src="${esc(logo)}" alt="${esc(name)}" width="352"></a></h3>` : `<h3 class="words"><a href="${detail}">${esc(name)}</a></h3>`}
+    ${sign}</section>${settingNotice(notice, name)}</li>`;
 };
 
 export function registerWorldListRoutes(
@@ -202,7 +173,7 @@ export function registerWorldListRoutes(
       others.length
         ? isDirectory
           ? rows(others)
-          : `<section><h2>Unofficial</h2><p>Players host these themselves. What happens there doesn't count in the official ones.</p>${rows(others)}</section>`
+          : `<section><h2>Unofficial</h2><p>Players host these themselves. The setting's staff decide what counts in official play.</p>${rows(others)}</section>`
         : ""
     }
     ${worlds.length ? "" : "<p>None are open now.</p>"}`;
@@ -221,19 +192,24 @@ export function registerWorldListRoutes(
   /** Staff add one on their page for the list, so no other page has to change when they do. */
   app.get("/settings", async (_request, reply) => {
     const settings = (await listSettings(db)).filter(({ isShown }) => isShown);
-    const fonts = fontsOf(settings);
+    const fonts = settingFonts(settings);
     return sendPublicPage(reply, config, {
       path: "/settings",
       title: "Supported settings",
-      lead: `A setting has its own stories and rules. It can hold many towns, run by different people: official ones, and places that players make themselves.`,
+      lead: `Find a setting for your chapter, troupe or campaign. Explore its world and rules, then plan a place for your group.`,
       body: settings.length
         ? `${SETTINGS_STYLE}${fonts.style}<ul class="settings">${settings.map(settingCard).join("")}</ul>${fonts.licenses}`
         : "<p>None are listed yet.</p>",
-      picturesFrom: settings.flatMap(({ home }) =>
-        home && PLAIN_ADDRESS.test(home) ? [home] : [],
-      ),
+      picturesFrom: settings.flatMap((setting) => settingAppearance(setting).picturesFrom),
       cache: "no-store",
     });
+  });
+  app.get<{ Params: { setting: string } }>("/settings/:setting", async ({ params }, reply) => {
+    const setting = (await listSettings(db))
+      .filter(({ isShown }) => isShown)
+      .find((one) => one.setting === params.setting);
+    if (!setting) return reply.code(404).header("cache-control", "no-store").send();
+    return sendPublicPage(reply, config, settingPage(setting));
   });
   app.get("/settings.json", async (_request, reply) =>
     reply.header("cache-control", "no-store").send({

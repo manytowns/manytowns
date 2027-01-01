@@ -40,7 +40,7 @@ import type { TmjMap } from "../tmj.ts";
 import { areaProps, buildWam, type WamEntityCollection, type WamFile } from "../wam.ts";
 import { hasHiddenWay, shownName } from "./doors.ts";
 import { overlap } from "./edit.ts";
-import { raiseFront, doorsInWays, isOnThis } from "./fronts.ts";
+import { raiseFront, doorsInWays, isOnThis, surfaceOffset } from "./fronts.ts";
 import {
   groundNames,
   rectTiles,
@@ -128,7 +128,7 @@ export function compileMapPlan(
     const row = rowOnRoof(plan, piece);
     const height = wall || isHung(piece) ? 0 : pieceHeight(walks, piece, row);
     if (height) {
-      onRoofs.push(...standOnRoof(room, piece, row, height));
+      onRoofs.push(...standOnRoof(room, piece, row, height, surfaceOffset(plan, piece)));
       continue;
     }
     standPiece(
@@ -136,6 +136,7 @@ export function compileMapPlan(
       inWays.some(({ door }) => door === piece) ? { ...piece, standing: false } : piece,
       // Who walks on the roof below such a wall is seen before it, like people in the street.
       wall?.hold === "raised" ? 0 : 1,
+      surfaceOffset(plan, piece),
     );
   }
   if (walks.roofs.length)
@@ -468,11 +469,17 @@ function pieceHeight(walks: RoofWalks, piece: PlanPiece, y: number): number {
 }
 
 /** Stand a piece on a roof people walk on. Gives the tiles it keeps them off. */
-function standOnRoof(room: RoomBuilder, piece: PlanPiece, row: number, height: number): Spot[] {
+function standOnRoof(
+  room: RoomBuilder,
+  piece: PlanPiece,
+  row: number,
+  height: number,
+  offsetY?: number,
+): Spot[] {
   const art = artOf(piece);
   if (!art) throw new Error(`unknown piece ${JSON.stringify(piece.prefab)}`);
   if (piece.on) {
-    room.stampOnRoof(art, piece.x, piece.y, height + row - piece.y, true);
+    room.stampOnRoof(art, piece.x, piece.y, height + row - piece.y, true, offsetY);
     return [];
   }
   room.stampOnRoof(art, piece.x, piece.y, height);
@@ -481,7 +488,7 @@ function standOnRoof(room: RoomBuilder, piece: PlanPiece, row: number, height: n
 }
 
 /** `over` is how many rows before its wall or its roof something over it is drawn. */
-function standPiece(room: RoomBuilder, piece: PlanPiece, over = 1): void {
+function standPiece(room: RoomBuilder, piece: PlanPiece, over = 1, offsetY?: number): void {
   const prefab = artOf(piece);
   if (!prefab) throw new Error(`unknown piece ${JSON.stringify(piece.prefab)}`);
   if (piece.anchor !== undefined) {
@@ -490,7 +497,8 @@ function standPiece(room: RoomBuilder, piece: PlanPiece, over = 1): void {
         anchorRow: piece.anchor + (piece.over ? over : 0),
         drapeDetail: true,
         onTop: true,
-        collide: prefab.h > 1 && !piece.walk && !piece.over,
+        collide: offsetY === undefined && prefab.h > 1 && !piece.walk && !piece.over,
+        offsetY,
       });
       return;
     }

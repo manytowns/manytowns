@@ -15,10 +15,14 @@ interface Picture {
   width: number;
   height: number;
 }
+const WIDE: Picture = { width: 1920, height: 1200 };
+const PHONE: Picture = { width: 1200, height: 1600 };
 /** What each is served as. Those with a size are pictures. */
 export const FILES: Record<Kind, { file: string; type: string; most: number; fits?: Picture }> = {
-  banner: picture("banner", { width: 1920, height: 1200 }),
-  phone: picture("phone", { width: 1200, height: 1600 }),
+  banner: picture("banner", WIDE),
+  front: picture("front", WIDE),
+  phone: picture("phone", PHONE),
+  "phone-front": picture("phone-front", PHONE),
   logo: picture("logo", { width: 1056, height: 768 }),
   panel: picture("panel", { width: 512, height: 512 }),
   post: picture("post", { width: 64, height: 256 }),
@@ -27,6 +31,15 @@ export const FILES: Record<Kind, { file: string; type: string; most: number; fit
 };
 export const KINDS = Object.keys(FILES) as Kind[];
 export const isPicture = (kind: Kind): boolean => FILES[kind].fits !== undefined;
+
+/**
+ * What stands in front of which picture. It is a file of its own, so that art under different licenses
+ * can be shown together without becoming one picture.
+ */
+export const IN_FRONT = [
+  { front: "front", behind: "banner" },
+  { front: "phone-front", behind: "phone" },
+] as const satisfies readonly { front: Kind; behind: Kind }[];
 
 const MOST_PIXELS = 40_000_000;
 /** All of them in one form. */
@@ -59,6 +72,20 @@ export async function readFile(kind: Kind, sent: File): Promise<Buffer | null> {
   return bytes.includes(0) ? null : bytes;
 }
 
+/** Whether one lies on the other without a gap or a shift, once both are as wide. */
+export async function isSameShape(front: Buffer, behind: Buffer): Promise<boolean> {
+  const [a, b] = await Promise.all([sharp(front).metadata(), sharp(behind).metadata()]);
+  return Math.abs((a.height * b.width) / a.width - b.height) <= 1;
+}
+
+export async function storedFile(db: Db, setting: string, kind: Kind): Promise<Buffer | null> {
+  const [found] = await db
+    .select({ bytes: listedSettingFiles.bytes })
+    .from(listedSettingFiles)
+    .where(and(eq(listedSettingFiles.setting, setting), eq(listedSettingFiles.kind, kind)));
+  return found?.bytes ?? null;
+}
+
 export const saveFiles = async (
   db: Pick<Db, "insert" | "delete">,
   setting: string,
@@ -88,10 +115,10 @@ export async function sendFile(
   { setting, file }: { setting: string; file: string },
   { forStaff }: { forStaff: boolean },
 ) {
-  const kind = KINDS.find((one) => FILES[one].file === file);
+  const kind = KINDS.find((one) => FILES[one].file === file.replace(/-\d+(?=\.[^.]+$)/u, ""));
   const [found] = kind
     ? await db
-        .select({ bytes: listedSettingFiles.bytes })
+        .select({ bytes: listedSettingFiles.bytes, updatedAt: listedSettings.updatedAt })
         .from(listedSettingFiles)
         .innerJoin(listedSettings, eq(listedSettings.setting, listedSettingFiles.setting))
         .where(
@@ -102,7 +129,13 @@ export async function sendFile(
           ),
         )
     : [];
-  if (!kind || !found) return reply.code(404).header("cache-control", "no-store").send();
+  if (
+    !kind ||
+    !found ||
+    (file !== FILES[kind].file && file !== versionedFile(kind, found.updatedAt))
+  ) {
+    return reply.code(404).header("cache-control", "no-store").send();
+  }
   return (
     reply
       // Its address changes with it (fileUrl).
@@ -117,4 +150,8 @@ export const fileUrl = (
   under: string,
   { setting, updatedAt }: { setting: string; updatedAt: Date },
   kind: Kind,
-): string => `${under}/${setting}/${FILES[kind].file}?v=${updatedAt.getTime()}`;
+): string => `${under}/${setting}/${versionedFile(kind, updatedAt)}`;
+
+/** Put the revision in the filename too, for caches that discard query strings. */
+const versionedFile = (kind: Kind, updatedAt: Date): string =>
+  FILES[kind].file.replace(".", `-${updatedAt.getTime()}.`);

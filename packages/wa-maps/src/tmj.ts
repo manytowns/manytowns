@@ -21,6 +21,8 @@ export interface TmjTileLayer {
   y: 0;
   visible: boolean;
   opacity: number;
+  /** Pixel translation of this drawing layer; collision stays on the unshifted grid. */
+  offsety?: number;
   /** CSV encoding: flat row-major GID array, length == width*height. */
   data: number[];
   properties?: TmjProperty[];

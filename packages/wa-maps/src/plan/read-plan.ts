@@ -5,14 +5,15 @@ import {
   type BuildingRecord,
 } from "../../packs/building-bands.ts";
 import { doorSoundOf, ROOM_ADDRESS, SHUTS_AFTER, TOUCHES } from "./doors.ts";
-import { ROOM_FLOORS, ROOM_RUGS, ROOM_WALLS } from "./compile-room.ts";
+import { ROOM_RUGS } from "./compile-room.ts";
+import { roomFloorChoices, roomWallChoices } from "./room-materials.ts";
 import { MAX_ROOMS, ROOM_SIZE } from "./edit-room.ts";
 import { MOST_CORNER } from "../../packs/bent-walls.ts";
 import type { Damage } from "../../packs/broken-walls.ts";
 import { assemblyFault, buildingParts } from "../../packs/building-footprint.ts";
 import { gamePieces } from "../game-pieces.ts";
 import { CROSSING_KINDS, crossingFault, type CrossingKind } from "../crossings.ts";
-import { gameGrounds } from "../game-props.ts";
+import { gameGrounds, gameRoomMaterials } from "../game-props.ts";
 import { GROUNDS, MAP_SIZE } from "./edit.ts";
 import {
   MAP_SLUG,
@@ -30,6 +31,7 @@ import {
 import { BARE, FENCES, laidNames, MARKINGS, OVERLAYS, type Laid } from "./overlays.ts";
 import { PIECES } from "./pieces.ts";
 import { AREA_SOUNDS, withZoneNames } from "./zones.ts";
+import { parsePlanSounds } from "./sounds.ts";
 
 /** The most of any one kind of thing a plan may hold: far past a big town. */
 const MOST = 5000;
@@ -225,6 +227,8 @@ function readRoom(from: Json): RoomPlan {
   const size = `A room is ${ROOM_SIZE.min} to ${ROOM_SIZE.max} tiles each way.`;
   const width = whole(from["width"], ROOM_SIZE.min, ROOM_SIZE.max, size);
   const height = whole(from["height"], ROOM_SIZE.min, ROOM_SIZE.max, size);
+  const sounds = parsePlanSounds(from["sounds"], width, height);
+  if (!sounds) fail("A room's sound controls could not be read.");
   const name = text(from["name"], NAME_LENGTH, "A room's name is missing or too long.").trim();
   if (!name) fail("A room needs a name.");
   const address = from["address"];
@@ -234,7 +238,9 @@ function readRoom(from: Json): RoomPlan {
   const { box, piece, area } = within(width, height);
   const walls = from["walls"];
   const floor = from["floor"];
-  if (!ROOM_WALLS.some(({ id }) => id === walls) || !ROOM_FLOORS.includes(floor as string)) {
+  const materials = gameRoomMaterials();
+  const floorIds = new Set(roomFloorChoices(materials).map(({ id }) => id));
+  if (!roomWallChoices(materials).some(({ id }) => id === walls) || !floorIds.has(floor as string)) {
     fail(`"${name}" has walls or a floor this page does not have.`);
   }
   const floors = Object.entries(
@@ -243,7 +249,7 @@ function readRoom(from: Json): RoomPlan {
       : object(from["floors"], `The floor of "${name}" could not be read.`),
   );
   for (const [letter, kind] of floors) {
-    if (!/^[a-z]$/u.test(letter) || !ROOM_FLOORS.includes(kind as string)) {
+    if (!/^[a-z]$/u.test(letter) || !floorIds.has(kind as string)) {
       fail(`"${name}" has walls or a floor this page does not have.`);
     }
   }
@@ -289,6 +295,7 @@ function readRoom(from: Json): RoomPlan {
     })),
     pieces: each(from["pieces"], "A thing in a room", piece),
     areas: withZoneNames(each(from["areas"], "A way out", area)),
+    ...(from["sounds"] === undefined ? {} : { sounds }),
   };
 }
 
@@ -297,6 +304,8 @@ function read(from: Json, withRooms: (plan: Omit<MapPlan, "rooms">) => MapPlan):
   const size = `A map is ${MAP_SIZE.min} to ${MAP_SIZE.max} tiles each way.`;
   const width = whole(from["width"], MAP_SIZE.min, MAP_SIZE.max, size);
   const height = whole(from["height"], MAP_SIZE.min, MAP_SIZE.max, size);
+  const sounds = parsePlanSounds(from["sounds"], width, height);
+  if (!sounds) fail("The map's sound controls could not be read.");
   const name = text(from["name"], NAME_LENGTH, "The map's name is missing or too long.").trim();
   if (!name) fail("The map needs a name.");
 
@@ -457,6 +466,7 @@ function read(from: Json, withRooms: (plan: Omit<MapPlan, "rooms">) => MapPlan):
     pieces: each(from["pieces"], "A thing on the map", piece),
     spawn: each(from["spawn"], "An arrival tile", (at) => spot(at, "An arrival tile")),
     areas: withZoneNames(each(from["areas"], "A way out", area)),
+    ...(from["sounds"] === undefined ? {} : { sounds }),
   };
   const crossings = (plan.crossings ?? []).map(({ id }) => id);
   if (new Set(crossings).size < crossings.length)

@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "clips": [
+    {
+      "id": "fire",
+      "file": "fire-v1.mp3",
+      "volume": 0.08,
+      "loopStart": 0,
+      "loopEnd": 19.5,
+      "duration": 19.5,
+      "channels": 1,
+      "peakDbfs": -1,
+      "rmsDbfs": -24.58,
+      "gainAppliedDb": -4.53,
+      "source": "rpgjs/assets/sounds/fire.mp3",
+      "url": "https://freesound.org/s/263864/",
+      "artist": "ceich93",
+      "license": "CC0-1.0",
+      "changes": "Trimmed to a steady section, joined with a half-second circular crossfade, and reduced to -1 dBFS peak."
+    },
+    {
+      "id": "wind",
+      "file": "wind-v1.mp3",
+      "volume": 0.08,
+      "loopStart": 0,
+      "loopEnd": 23.0,
+      "duration": 23.0,
+      "channels": 2,
+      "peakDbfs": -6,
+      "rmsDbfs": -22.28,
+      "gainAppliedDb": 32.33,
+      "source": "Original ambience generated for Manytowns with OpenAI Sound",
+      "license": "CC0-1.0",
+      "rights": "Dedicated to CC0 as far as rights in this original generated recording are held.",
+      "changes": "Trimmed to a steady section, joined with a one-second circular crossfade, and levelled to -6 dBFS peak."
+    }
+  ]
+}

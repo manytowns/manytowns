@@ -86,6 +86,8 @@ export interface Prefab {
   /** The footprint rows top to bottom, "#" where the thing stands and "." where its box is clear:
    * for one that lies at a slant. All of the footprint without it. */
   solid?: readonly string[];
+  /** Supporting surface in whole world pixels above the image's bottom edge. Collision is separate. */
+  surfaceHeight?: number;
   /** Which ways it can be dragged out to a size (stretch.ts). */
   stretch?: Stretch;
   /** For one at a size of its own: the column and the row of the drawing that each of its own shows.
@@ -93,14 +95,7 @@ export interface Prefab {
   drawnFrom?: { columns: readonly number[]; rows: readonly number[] };
   /** Overlays must sit on a host (drape/wall-mount) — linted at stamp time. */
   class?:
-    | "prop"
-    | "structure"
-    | "canopy"
-    | "vehicle"
-    | "drape"
-    | "wall-mount"
-    | "ground-decal"
-    | "flora";
+    "prop" | "structure" | "canopy" | "vehicle" | "drape" | "wall-mount" | "ground-decal" | "flora";
 }
 
 /**

@@ -194,6 +194,8 @@ export const listedSettings = pgTable(
     isShown: boolean("is_shown").notNull().default(true),
     /** Colors of its own, "#1a171a", and whether "Coming soon" is stamped on. */
     look: jsonb("look").$type<SettingLook>().notNull().default({}),
+    /** A versioned public organizer page. The API validates its plain text and image addresses. */
+    page: jsonb("page"),
     updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [
@@ -215,7 +217,7 @@ export const listedSettingFiles = pgTable(
       .notNull()
       .references(() => listedSettings.setting, { onDelete: "cascade" }),
     kind: text("kind", {
-      enum: ["banner", "phone", "logo", "panel", "post", "font", "license"],
+      enum: ["banner", "front", "phone", "phone-front", "logo", "panel", "post", "font", "license"],
     }).notNull(),
     bytes: bytea("bytes").notNull(),
   },
@@ -223,7 +225,7 @@ export const listedSettingFiles = pgTable(
     primaryKey({ columns: [t.setting, t.kind] }),
     check(
       "listed_setting_files_kind_known",
-      sql`${t.kind} in ('banner', 'phone', 'logo', 'panel', 'post', 'font', 'license')`,
+      sql`${t.kind} in ('banner', 'front', 'phone', 'phone-front', 'logo', 'panel', 'post', 'font', 'license')`,
     ),
   ],
 );

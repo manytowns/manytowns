@@ -11,7 +11,13 @@ export interface WithPrefabs {
     prefab: Prefab,
     x: number,
     yBase: number,
-    options?: { collide?: boolean; anchorRow?: number; drapeDetail?: boolean; onTop?: boolean },
+    options?: {
+      collide?: boolean;
+      anchorRow?: number;
+      drapeDetail?: boolean;
+      onTop?: boolean;
+      offsetY?: number;
+    },
   ): void;
 }
 
@@ -60,12 +66,21 @@ export function withPrefabs<TBase extends Ctor<RoomBuilderCore>>(Base: TBase) {
       prefab: Prefab,
       x: number,
       yBase: number,
-      options: { collide?: boolean; anchorRow?: number; drapeDetail?: boolean; onTop?: boolean } = {},
+      options: {
+        collide?: boolean;
+        anchorRow?: number;
+        drapeDetail?: boolean;
+        onTop?: boolean;
+        offsetY?: number;
+      } = {},
     ): void {
       const entry = this.packEntry(prefab.pack);
       const kind = prefab.class ?? "prop";
       if (options.drapeDetail === true && kind !== "drape") {
         throw new Error("stampPrefab drapeDetail is valid only for drape-class prefabs");
+      }
+      if (options.offsetY && (kind !== "drape" || !options.onTop || options.collide)) {
+        throw new Error("a pixel offset is only for a nonblocking detail on its carrier");
       }
       const yTop = yBase - prefab.h + 1;
       // What lies flat goes in with its top row, so that it is under all that stands on it: a
@@ -132,8 +147,9 @@ export function withPrefabs<TBase extends Ctor<RoomBuilderCore>>(Base: TBase) {
               extent,
             )
           : aboveLayer;
+      const shifted = over && this.shiftedLayer(over, options.offsetY);
       for (let row = 0; row < prefab.h; row++) {
-        const target = row < overhead ? over! : lower;
+        const target = row < overhead ? shifted! : lower;
         for (let col = 0; col < prefab.w; col++) {
           const gid =
             entry.firstgid +
@@ -166,11 +182,18 @@ export function withPrefabs<TBase extends Ctor<RoomBuilderCore>>(Base: TBase) {
 
     /** Put a piece on a roof that people walk on, this many rows over the ground. All of it is
      * drawn at its own row there, so whoever stands before it is seen in front of it. */
-    stampOnRoof(prefab: Prefab, x: number, yBase: number, height: number, isOn = false): void {
+    stampOnRoof(
+      prefab: Prefab,
+      x: number,
+      yBase: number,
+      height: number,
+      isOn = false,
+      offsetY = 0,
+    ): void {
       const isFlat = prefab.class === "ground-decal";
       const row = (isFlat ? yBase - prefab.h : yBase) + 1 + height;
       const base = isFlat ? "above-flora" : isOn ? "above-standing-on" : "above-standing";
-      const layer = this.layer(`${base}@${row}`);
+      const layer = this.shiftedLayer(this.layer(`${base}@${row}`), offsetY);
       for (let i = 0; i < prefab.w * prefab.h; i++) {
         const [col, down] = [i % prefab.w, Math.floor(i / prefab.w)];
         const [left, top] = [

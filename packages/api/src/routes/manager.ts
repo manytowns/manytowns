@@ -3,6 +3,7 @@ import type { Db } from "@manytowns/db";
 import { canonicalBrowserOrigin, isTrustedBrowserRequest } from "../browser-origin.ts";
 import type { ApiConfig } from "../config.ts";
 import type { GameParts } from "../game/game.ts";
+import type { ConfiguredPropBrowserMetadata } from "../asset-registry/prop-browser-metadata.ts";
 import type { WorldPropManifest } from "../asset-registry/prop-manifest.ts";
 import type { PropPresentationTaxonomy } from "../asset-registry/prop-taxonomy.ts";
 import { findOrCreatePlayer, identityFromHeaders } from "../identity.ts";
@@ -153,13 +154,21 @@ export function registerManagerRoutes(
   plotClaims: PlotClaimLifecycleService,
   plotAuthoring: PlotAuthoringService,
   game: GameParts = {},
+  propBrowserMetadata?: ConfiguredPropBrowserMetadata,
 ) {
   registerManagerScopeGuards(app, config, db);
 
   app.get("/", async (_request, reply) =>
     reply
       .type("text/html")
-      .send(managerLayout(config, "Manage", renderStaffToolsHome(), { sectionNav: false })),
+      .send(
+        managerLayout(
+          config,
+          "Manage",
+          renderStaffToolsHome(!config.setting && config.worldLists?.keepsList === true),
+          { sectionNav: false },
+        ),
+      ),
   );
   // Scoped 404: a mistyped /manager URL or stale bookmark gets the staff chrome
   // and a way back, not Fastify's bare JSON. The staff gate above still runs first.
@@ -185,6 +194,7 @@ export function registerManagerRoutes(
     plotClaims,
     plotAuthoring,
     game,
+    propBrowserMetadata,
   );
 }
 

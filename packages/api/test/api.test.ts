@@ -13,6 +13,7 @@ import { registerRoomPropsCases } from "./api/room-props.cases.ts";
 import { registerCrossingCases } from "./api/crossing.cases.ts";
 import { registerVisitorCases } from "./api/visitors.cases.ts";
 import { registerWorldListCases } from "./api/world-lists.cases.ts";
+import { registerSettingInquiryCases } from "./api/setting-inquiries.cases.ts";
 import { registerHomeCases } from "./api/homes.cases.ts";
 import { registerOocChatCases } from "./api/ooc-chat.cases.ts";
 import { registerInboxCases } from "./api/inbox.cases.ts";
@@ -34,6 +35,7 @@ import { registerPlayerManagementServiceCases } from "./api/player-management-se
 import { registerPlotAuthoringCases } from "./api/plot-authoring.cases.ts";
 import { registerPlotClaimLifecycleCases } from "./api/plot-claim-lifecycle.cases.ts";
 import { registerRadioCases } from "./api/radio.cases.ts";
+import { registerInteractionPromptCases } from "./api/interaction-prompt.cases.ts";
 import { startApiHarness, stopApiHarness } from "./support/api-harness.ts";
 
 beforeAll(() => startApiHarness());
@@ -49,6 +51,8 @@ registerRoomPropsCases();
 registerCrossingCases();
 registerVisitorCases();
 registerWorldListCases();
+registerSettingInquiryCases();
+registerInteractionPromptCases();
 registerHomeCases();
 registerOocChatCases();
 registerPaperCases();

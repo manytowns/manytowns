@@ -105,13 +105,29 @@ export class MapView {
     }
     this.shut = shutTiles(tmj);
     this.roofs = readRoofs(tmj);
-    const stacks: number[][] = Array.from({ length: cells }, () => []);
+    const stacks: { raw: number; dy: number }[][] = Array.from({ length: cells }, () => []);
     const walk = (layers: Layer[]) => {
       for (const layer of layers) {
         if (layer.layers) walk(layer.layers);
         else if (layer.data && !HIDDEN.has(layer.name) && layer.visible !== false) {
           const { data } = layer;
-          for (let i = 0; i < cells; i++) if (data[i]) stacks[i]!.push(data[i]!);
+          for (let i = 0; i < cells; i++) {
+            if (!data[i]) continue;
+            const top = Math.floor(i / tmj.width) * TILE + (layer.offsety ?? 0);
+            // A shifted tile can cross two destination cells. Each cell clips its own stack,
+            // so changing or removing a detail also clears its old pixels above the saved row.
+            for (
+              let row = Math.floor(top / TILE);
+              row <= Math.floor((top + TILE - 1) / TILE);
+              row++
+            ) {
+              if (row < 0 || row >= tmj.height) continue;
+              stacks[row * tmj.width + (i % tmj.width)]!.push({
+                raw: data[i]!,
+                dy: top - row * TILE,
+              });
+            }
+          }
         }
       }
     };
@@ -121,19 +137,23 @@ export class MapView {
     const pitch = TILE + 2 * this.gutter;
     for (let i = 0; i < cells; i++) {
       const stack = stacks[i]!;
-      const key = stack.join();
+      const key = stack.map(({ raw, dy }) => `${raw}:${dy}`).join();
       if (this.stacks[i] === key) continue;
       this.stacks[i] = key;
       const [x, y] = [(i % tmj.width) * TILE, Math.floor(i / tmj.width) * TILE];
       context.clearRect(x, y, TILE, TILE);
-      for (const raw of stack) {
+      context.save();
+      context.beginPath();
+      context.rect(x, y, TILE, TILE);
+      context.clip();
+      for (const { raw, dy } of stack) {
         const gid = raw & TILE_OF;
         const sheet = this.sheets.find((s) => gid >= s.first && gid <= s.last);
         if (!sheet?.image) continue;
         const id = gid - sheet.first;
         // Turned about its middle: over its diagonal first, then left to right and top to bottom.
         const [h, v] = [raw & FLIP_H ? -1 : 1, raw & FLIP_V ? -1 : 1];
-        const [middleX, middleY] = [x + TILE / 2, y + TILE / 2];
+        const [middleX, middleY] = [x + TILE / 2, y + dy + TILE / 2];
         if (raw & FLIP_D) context.setTransform(0, v, h, 0, middleX, middleY);
         else context.setTransform(h, 0, 0, v, middleX, middleY);
         context.drawImage(
@@ -149,6 +169,7 @@ export class MapView {
         );
       }
       context.resetTransform();
+      context.restore();
     }
   }
 }

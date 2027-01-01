@@ -78,6 +78,11 @@ entries:
         ^/chat/whisper/attach-to-report$
         ^/chat/travel\.json$
         ^/chat/places\.json$
+        ^/chat/soundscape\.json$
+        ^/chat/audio/credits$
+        ^/chat/audio/[a-z0-9][a-z0-9._-]*\.(?:mp3|ogg|wav)$
+        ^/chat/map(?:\.json)?$
+        ^/chat/map-picture/[a-f0-9]{64}/[a-f0-9]{64}\.png$
         ^/chat/other-worlds\.json$
         ^/chat/inbox(?:\.json|/seen)$
         ^/chat/housing\.json$

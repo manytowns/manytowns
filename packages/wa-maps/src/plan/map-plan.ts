@@ -1,5 +1,6 @@
 import type { BuildingRecord } from "../../packs/building-bands.ts";
 import type { CrossingKind } from "../crossings.ts";
+import type { PlanSound } from "./sounds.ts";
 
 /**
  * A whole map as saved data, outdoors and in: what the map-building page edits and the
@@ -50,6 +51,8 @@ export interface MapPlan {
   /** Where arrivals stand. */
   spawn: readonly PlanPoint[];
   areas: readonly PlanArea[];
+  /** Reviewed recording IDs and placements, resolved privately from the published plan. */
+  sounds?: readonly PlanSound[];
   /** The rooms behind its doors, each a place of its own in the game. */
   rooms: readonly RoomPlan[];
 }
@@ -87,6 +90,8 @@ export interface RoomPlan {
   tables: readonly TablePlan[];
   pieces: readonly PlanPiece[];
   areas: readonly PlanArea[];
+  /** Room beds and local sources; never a public recording URL or story rule. */
+  sounds?: readonly PlanSound[];
 }
 
 export interface RugPlan extends PlanRect {
@@ -191,7 +196,8 @@ export interface PlanPiece extends PlanPoint {
   /** A wall piece stood on the ground, such as a notice board. */
   standing?: boolean;
   /** A small thing standing on a table or another piece. Outdoors `anchor` is the
-   * row of what it stands on, or hangs from; more than a tile tall, it blocks. */
+   * row of what it stands on, or hangs from. An explicit surfaceHeight aligns the drawing
+   * in pixels and leaves ground collision to the carrier; otherwise more than a tile tall blocks. */
   on?: boolean;
 }
 

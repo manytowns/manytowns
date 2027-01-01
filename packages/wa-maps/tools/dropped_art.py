@@ -2,12 +2,15 @@
 """Turns the pictures in dropped-art/ into props and ground, in games/dropped-art/.
 
     python3 tools/dropped_art.py
+    python3 tools/dropped_art.py --prepare-only
     python3 tools/dropped_art.py --suggest FOLDER
 
 Beside each picture it writes a file with where everything on it is. It writes that file once: from
 then on the file says what is what, and whoever owns the picture may change it. docs/art.md says how
-("Your own sheets"). It is run by tools/dropped-art.ts, which makes the rest. The second form only
-adds suggestions to the files that a folder of sheets has already.
+("Your own sheets"). It is run by tools/dropped-art.ts, which makes the rest. `--suggest FOLDER`
+only adds suggestions to files that a folder of sheets already has.
+`--prepare-only` emits the same local import inputs without writing approval records. Use an isolated
+checkout: generated assets and prop definitions are replaced, and owner review is still required.
 """
 
 from __future__ import annotations
@@ -20,6 +23,7 @@ import shutil
 import sys
 import zipfile
 from concurrent.futures import ProcessPoolExecutor
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
@@ -190,6 +194,37 @@ def write_sheet(path: Path, sheet: dict[str, Any]) -> None:
 def in_tiles(box: cut.Box, tile: int) -> tuple[int, int]:
     """How many tiles of a map it takes. Up to two pixels too many are squeezed in."""
     return tuple(max(1, -(-(size * TILE / tile - 2) // TILE).__trunc__()) for size in box[2:])
+
+
+@dataclass(frozen=True)
+class FitGeometry:
+    """World-pixel drawing, padded tile frame and draw origin, calculated together."""
+
+    draw: tuple[int, int]
+    frame: tuple[int, int]
+    offset: tuple[int, int]
+
+
+def fit_geometry(thing: dict[str, Any], source_tile: int) -> FitGeometry:
+    """An explicit item tile fits proportionally; untouched definitions keep their old frame.
+
+    source_tile is the source grid, not the item's intended world size. Callers must not
+    choose a frame with in_tiles() and then independently clamp the drawing to that frame.
+    """
+    tile = thing.get("tile", source_tile)
+    draw = tuple(max(1, round(size * TILE / tile)) for size in thing["at"][2:])
+    if "tile" in thing:
+        frame = tuple(((size + TILE - 1) // TILE) * TILE for size in draw)
+    else:
+        frame = tuple(size * TILE for size in in_tiles(thing["at"], tile))
+        draw = tuple(min(size, bound) for size, bound in zip(draw, frame))
+    top = frame[1] - draw[1]
+    if thing.get("stands") in ("flat", "wall") and thing.get("hangs") != "door":
+        top //= 2
+    left = (frame[0] - draw[0]) // 2
+    if thing.get("mirrored"):
+        left = frame[0] - draw[0] - left
+    return FitGeometry(draw, frame, (left, top))
 
 
 def suggestion(image: Image.Image, thing: dict[str, Any], tile: int) -> dict[str, Any] | None:
@@ -402,6 +437,8 @@ def check(sheet: Any, where: str, size: tuple[int, int]) -> None:
             fail(f'"{kind}" has to be a list.')
         for one in listed:
             name = str(one.get("id"))
+            if "surfaceHeight" in one and kind != "things":
+                fail(f'{name}: "surfaceHeight" is only for a floor-standing thing.')
             if not re.fullmatch(r"[A-Z0-9]+(?:_[A-Z0-9]+)*", name) or name in seen:
                 fail(f'each has an "id" of its own in capital letters, and {name} is not one.')
             if game_props.review.SEMANTIC_PLACEHOLDER_RE.search(name):
@@ -434,7 +471,15 @@ def check(sheet: Any, where: str, size: tuple[int, int]) -> None:
             if kind == "things":
                 if one.get("stands", "floor") not in STANDS:
                     fail(f'{name}: "stands" is one of {", ".join(STANDS)}.')
-                across, down = in_tiles(one["at"], own)
+                geometry = fit_geometry(one, tile)
+                across, down = (size // TILE for size in geometry.frame)
+                if "surfaceHeight" in one and not (
+                    type(one["surfaceHeight"]) is int
+                    and 0 < one["surfaceHeight"] <= geometry.draw[1]
+                    and one.get("stands", "floor") == "floor"
+                ):
+                    fail(f'{name}: "surfaceHeight" is a positive whole world-pixel height '
+                         'above the base, within a floor-standing drawing.')
                 if across > COLUMNS or down > MOST_ROWS:
                     fail(f"{name}: it is wider than {COLUMNS} tiles. Cut it in two.")
                 solid = one.get("solid")
@@ -688,22 +733,17 @@ def doubled(picture: Image.Image) -> Image.Image:
 def on_tiles(sheet: Sheet, thing: dict[str, Any]) -> Image.Image:
     """The thing as it stands on whole tiles of a map: in the middle, with its foot at the bottom."""
     x, y, w, h = thing["at"]
-    tile = thing.get("tile", sheet.said["tile"])
-    across, down = in_tiles(thing["at"], tile)
+    geometry = fit_geometry(thing, sheet.said["tile"])
     picture = sheet.image.crop((x, y, x + w, y + h))
-    size = (
-        max(1, min(across * TILE, round(w * TILE / tile))),
-        max(1, min(down * TILE, round(h * TILE / tile))),
-    )
+    size = geometry.draw
     while "tile" in thing and picture.width < size[0]:
         picture = doubled(picture)
     picture = resized(picture, size)
-    out = Image.new("RGBA", (across * TILE, down * TILE))
-    top = out.height - size[1]
-    if thing.get("stands") in ("flat", "wall") and thing.get("hangs") != "door":
-        top //= 2
-    out.paste(picture, ((out.width - size[0]) // 2, top))
-    return out.transpose(Image.Transpose.FLIP_LEFT_RIGHT) if thing.get("mirrored") else out
+    if thing.get("mirrored"):
+        picture = picture.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
+    out = Image.new("RGBA", geometry.frame)
+    out.paste(picture, geometry.offset)
+    return out
 
 
 def in_sheets(pictures: dict[str, Image.Image]) -> list[dict[str, Image.Image]]:
@@ -836,14 +876,15 @@ def categories(sheets: list[Sheet], root: Path) -> tuple[dict[str, str], list[di
     return shelves, list(own.values())
 
 
-def make(sheets: list[Sheet], root: Path, repo: Path) -> None:
+def _prepare(sheets: list[Sheet], root: Path, repo: Path) -> bool:
+    """The shared import-output generator. Return whether props were made."""
     target = repo / "games" / GAME
     props, assets = target / "props", target / "assets"
     shutil.rmtree(assets, ignore_errors=True)
     shutil.rmtree(props, ignore_errors=True)
     props.mkdir(parents=True)
     if not sheets:
-        return
+        return False
     shelves, own = categories(sheets, root)
     engine = author.load_json(game_props.DEFINITION)["categories"]
     shelf_names = {one["id"]: one["label"] for one in [*engine, *own]}
@@ -938,6 +979,7 @@ def make(sheets: list[Sheet], root: Path, repo: Path) -> None:
                     "terrainTags": terrain,
                     "placementAnchors": anchors,
                     **standing(thing, picture),
+                    **({"surfaceHeight": thing["surfaceHeight"]} if "surfaceHeight" in thing else {}),
                     **({"stretch": thing["stretch"]} if thing.get("stretch") else {}),
                     **({"group": group} if (group := group_of(thing, there)) else {}),
                 }
@@ -973,7 +1015,7 @@ def make(sheets: list[Sheet], root: Path, repo: Path) -> None:
     if grounds:
         write("grounds.json", {"schemaVersion": "game-ground-sheets@1", "sheets": grounds})
     if not sources:
-        return
+        return False
     if pieces:
         write("pieces.json", {"schemaVersion": "game-prop-pieces@1", **pieces})
     used_shelves = {one["category"] for record in sources for one in record["prefabs"].values()}
@@ -982,13 +1024,29 @@ def make(sheets: list[Sheet], root: Path, repo: Path) -> None:
         "categories": [one for one in own if one["id"] in used_shelves],
         "sources": sources,
     })  # fmt: skip
+    return True
+
+
+def prepare(sheets: list[Sheet], root: Path, repo: Path) -> bool:
+    """Replace generated import inputs in an unapproved output tree; never write approvals."""
+    approval = repo / "games" / GAME / "props" / "approvals.json"
+    if approval.exists() or approval.is_symlink():
+        raise DroppedArtError("Preparation cannot replace an approval file. Use a new isolated output folder.")
+    return _prepare(sheets, root, repo)
+
+
+def make(sheets: list[Sheet], root: Path, repo: Path) -> None:
+    """The existing dropped-art build, including its legacy approval handoff."""
+    if not _prepare(sheets, root, repo):
+        return
+    props = repo / "games" / GAME / "props"
     # Whoever put them in the folder has looked at them. Staff still let them in one by one.
     approvals = game_props.pending(game_props.Files(GAME, repo))
-    write("approvals.json", {
+    (props / "approvals.json").write_bytes(game_props.rendered({
         "schemaVersion": author.APPROVALS_SCHEMA,
         "reviews": {GAME: {"reviewedAt": "2000-01-01T00:00:00+00:00"}},
         "approvals": {name: {**one, "reviewReference": GAME} for name, one in approvals.items()},
-    })  # fmt: skip
+    }))  # fmt: skip
 
 
 def is_whole(tiles: list[tuple[str, Image.Image]]) -> bool:
@@ -1195,8 +1253,12 @@ def corner_sheet(kind: str, tiles: dict[str, Image.Image]) -> Image.Image:
 
 
 def main() -> int:
-    if len(sys.argv) == 3 and sys.argv[1] == "--suggest":
-        return suggest(Path(sys.argv[2]))
+    args = sys.argv[1:]
+    if len(args) == 2 and args[0] == "--suggest":
+        return suggest(Path(args[1]))
+    if args not in ([], ["--prepare-only"]):
+        print("Use no arguments, --prepare-only, or --suggest FOLDER.", file=sys.stderr)
+        return 2
     repo = game_props.review.REPO
     root = repo / GAME
     say: list[str] = []
@@ -1205,7 +1267,10 @@ def main() -> int:
             raise DroppedArtError(f"There is no {GAME} folder.")
         unpack(root, say)
         sheets = read_sheets(root, PKG / "known-sheets", say)
-        make(sheets, root, repo)
+        if args == ["--prepare-only"]:
+            prepare(sheets, root, repo)
+        else:
+            make(sheets, root, repo)
     except (DroppedArtError, OSError, ValueError) as error:
         print("\n".join([*say, str(error)]), file=sys.stderr)
         return 1

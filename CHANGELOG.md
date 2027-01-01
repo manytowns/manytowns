@@ -2,11 +2,134 @@
 
 What changed for people who play or run a game, newest first.
 
-## [Unreleased] (follows 0.2.1)
+## [Unreleased] (follows 0.4.2)
 
 ### Changed
 
 - **To update:** a game has to change nothing.
+
+### Fixed
+
+- On small screens, the look editor keeps section and action names readable, with buttons easier to tap on phones.
+- Unsaved home names and shop offers survive changes to access, signs and keys. Saving one field keeps other drafts.
+
+## [0.4.2] - 2026-12-31
+
+### Changed
+
+- **To update:** a game has to change nothing. The database stays as it is, and no map has to be built again.
+- A setting's page for group organizers speaks of games and groups instead of only chapters, and links to the setting's
+  website at its foot too.
+
+### Added
+
+- A game's navigation map can show its published streets, buildings and placed props behind the
+  place markers. Only approved public outdoor rooms are drawn. Pictures refresh when published maps
+  or art change; missing art keeps the simple map and place list available.
+- Props can declare a measured supporting surface in world pixels. Small things placed on it keep
+  that height and follow the carrier without adding ground blocking, even on one-row tables.
+- The home page demonstrates several conversations happening in one place. Walk a character by click, tap or keyboard
+  to hear distance and direction, open or close the pictured door, and pause beside it to listen through it. Recorded
+  speakers have captions and speaking marks; a fire and light wind complete the scene. It is set in a furnished hall
+  in the evening, with a meeting round a map, and a courtyard with a bench under an apple tree.
+
+### Fixed
+
+- Explicit item fits retain their proportions and pad their frames upward to whole tiles. Untouched
+  import definitions keep their existing sizes.
+
+## [0.4.1] - 2026-12-31
+
+### Changed
+
+- **To update:** a game has to change nothing.
+
+### Added
+
+- The room builder can use a game's configured plain or joining floors and paired wall/ceiling sets.
+  Saved rooms keep stable finish IDs. If a pack is removed, the editor keeps the room's shape and
+  offers built-in finishes in its place.
+- Organizer pages can link a detail image to a separate full-screen capture.
+
+### Fixed
+
+- Homepage cards link to each setting with "Explore setting", including settings without a public world-list address.
+- An organizer image without a separate full view uses the label "View image".
+
+## [0.4.0] - 2026-12-31
+
+### Changed
+
+- **To update:** back up before applying engine migration 0013, which adds organizer profiles and a private inquiry inbox.
+  A game with its own migration history must add the matching migration. Existing directory entries keep working;
+  enabling an organizer profile is a separate staff action. No map needs to be rebuilt.
+- The public world list leaves what counts in the wider game to the setting’s staff.
+
+### Added
+
+- **Published settings have pages for group organizers.** A setting can supply its intended audience, actual product
+  images, implemented staff workflows, adoption questions and a demo or pilot offer. Player links stay separate.
+- **Private demo and pilot requests.** Enabled pages offer an on-site form and a protected directory staff inbox.
+  Organization evaluations use a separate path. Requests expose no team address and do not send automatic email.
+- Maps has a sound library for a game's approved recordings. Staff can preview and place room beds, localized sources,
+  sound areas and occasional cues, adjust their levels, and bind them to events declared by the game. Assignments
+  follow the map's draft and publish workflow; games retain control of who hears them.
+- Staff can browse props by family, origin and pack, see what is included and who may place it, and keep using the table
+  for bulk changes. Add art separates personal uploads from pack preparation; importing does not activate a pack.
+- Hosts can supply checked origin and pack metadata for the prop browser and open the matching pack preparation.
+  Review bundles retain omission and source-baseline evidence; a preparation-only import makes art outputs without
+  approving them for use.
+
+## [0.3.1] - 2026-12-31
+
+### Changed
+
+- **To update:** a game has to change nothing.
+
+### Fixed
+
+- Setting-card credits can use named HTTPS links to the complete artists' notices. Updated pictures and fonts get new
+  filenames, so caches that ignore query strings do not keep showing the old files.
+
+## [0.3.0] - 2026-12-31
+
+### Added
+
+- **A choice of interaction controls on phones.** Settings offers a bottom prompt or a thumb button
+  opposite the movement stick. Games can suggest a layout with `ui.interactionPrompt.touchLayout`,
+  and worlds can override it with `MOBILE_INTERACTION_LAYOUT`. A player's choice takes precedence.
+- **A setting's card can have a second picture in front of the first**, see-through and in the same shape, one for
+  computers and one for phones. Each stays a file of its own, so people under one license can stand in a place under
+  another. Staff of the world that keeps the directory add and remove it with the card's other pictures.
+- **Long credits under a setting's card fold up.** The first line of its notice shows, and "Full credits" opens the lines
+  after it. A notice of one line shows as before.
+- **A shared Map screen** shows the places a player can reach. A game can supply its own map and objectives.
+- **Games can bring room music, ambience and sound cues**, with separate volume controls for players.
+
+### Changed
+
+- **To update:** a game has to change nothing, and no map has to be built again. The database changes by itself (0012 lets
+  `listed_setting_files` hold `front` and `phone-front`), so make a backup first.
+
+### Fixed
+
+- On a phone held upright, the interaction prompt stays at the bottom instead of covering the character.
+  The prompt, movement stick and small panels leave room for each other.
+- On a small tablet, the words on a setting's card no longer cover the middle of its picture.
+- Staff handouts and NPC replies keep their drafts in the browser when closed, until saved, mailed or discarded.
+- Paper search and type filters stay visible when fewer papers remain, so they can be cleared.
+- The Items tab loads an empty bag when a game has no inventory of its own.
+- In Props, "In the room" lets keyboard users pick existing furniture, move or remove it, cancel, and undo.
+
+## [0.2.2] - 2026-12-30
+
+### Changed
+
+- **To update:** a game has to change nothing.
+- **The Manytowns home page shows what setting authors can build.** Switch between the same square in play and in
+  the builder, try a short campfire scene, and see how a setting's rules fit its world. Authors, groups choosing a
+  setting and players have separate paths. Published settings keep their own pictures and notices. The page still
+  opens when the directory is slow, and Help links open the first steps for players.
 - **Better-looking townspeople.** A new NPC, a visitor or a new character in the look editor gets a look by chance. They
   are now dressed with a plan: NPCs like a farmer, a smith, a cook, a clerk or a neighbor, players in everyday clothes in
   calm colors. There are all skins, women and men, teens and old people. Nobody gets hooves or armor any more.
@@ -19,8 +142,6 @@ What changed for people who play or run a game, newest first.
 
 ### Fixed
 
-- On small screens, the look editor keeps section and action names readable, with buttons easier to tap on phones.
-- Unsaved home names and shop offers survive changes to access, signs and keys. Saving one field keeps other drafts.
 - A look guide with a `defaultTint` and no `allowedTints` starts people with that skin. They got "amber".
 
 - In a fresh copy, `regen-assets.py` stopped halfway for a missing file. It now stops at once and names the command to run

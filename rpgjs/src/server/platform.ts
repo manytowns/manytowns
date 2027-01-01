@@ -61,6 +61,8 @@ export type Entrance =
       townClock?: string;
       /** The hour the game's towns start at, until staff pick one. */
       startHour?: string;
+      /** The world's default for touch interaction controls; a player may choose another. */
+      interactionPromptLayout?: "bottom" | "thumb";
     };
 
 type CrossingAsked = Pick<Crossing, "id" | "kind" | "name">;
@@ -196,6 +198,7 @@ export function askPlatform({ apiUrl, apiToken, playUrl }: Settings) {
         wakesUp: access.wakesUp,
         townClock: access.townClock ?? undefined,
         startHour: access.startHour ?? undefined,
+        interactionPromptLayout: access.interactionPromptLayout === "thumb" ? "thumb" : "bottom",
       };
     },
   };
