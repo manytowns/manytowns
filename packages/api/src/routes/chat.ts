@@ -1368,7 +1368,9 @@ export function registerChatRoutes(
           }
         } catch (err) {
           request.log.error({ err }, "placed figure report lookup failed");
-          return noStore(503, { error: "conduct_report_unavailable" });
+          // Without an id it may be about somebody who just stepped out, whom the database knows.
+          if (typeof request.body?.figure === "string")
+            return noStore(503, { error: "conduct_report_unavailable" });
         }
       }
       if (!subjectPlayerId && !("error" in seen && seen.error === "ambiguous_target")) {

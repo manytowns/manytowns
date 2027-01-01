@@ -387,6 +387,23 @@ it("refuses an unknown or hidden figure id without filing a report", async () =>
   }
 });
 
+it("takes a report by name alone while the game server is down, and not one about a figure", async () => {
+  const [reporter, sam] = [await person("Reporter"), await playing("Sam")];
+  await stepOut(db, sam.id);
+  status = 503;
+  const words = { target: "Cook", body: "They kept following me.", category: "other" };
+  const reply = await send(reporter, "/chat/conduct/report", words);
+  expect(reply.statusCode).toBe(200);
+  const report = await db.query.conductReports.findFirst({
+    where: (reports, { eq }) => eq(reports.id, reply.json().id),
+  });
+  expect(report).toMatchObject({ reporterPlayerId: reporter.id, subjectPlayerId: sam.id });
+  const figure = await send(reporter, "/chat/conduct/report", { ...words, figure: "placed:one" });
+  expect(figure.statusCode).toBe(503);
+  const nobody = await send(reporter, "/chat/conduct/report", { ...words, target: "Nobody" });
+  expect(nobody.statusCode).toBe(404);
+});
+
 it("keeps reports about a server-placed figure in the private staff inbox", async () => {
   const reporter = await person("Reporter");
   const figure = {
