@@ -2,11 +2,13 @@
 
 What changed for people who play or run a game, newest first.
 
-## [Unreleased] (follows 0.4.1)
+## [0.4.2] - 2026-12-31
 
 ### Changed
 
-- **To update:** a game has to change nothing.
+- **To update:** a game has to change nothing. The database stays as it is, and no map has to be built again.
+- A setting's page for group organizers speaks of games and groups instead of only chapters, and links to the setting's
+  website at its foot too.
 
 ### Added
 
