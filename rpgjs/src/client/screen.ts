@@ -337,6 +337,12 @@ export function showThin(id: string, isThin: boolean): void {
   if (whole) whole.alpha = isThin ? THIN : 1;
 }
 
+/** The same visibility gate used by figure hit testing. */
+export function isPersonShown(id: string): boolean {
+  const tag = tags.get(id);
+  return !!tag && !tag.at.destroyed && !tag.box.hidden;
+}
+
 /** Which other figure is at this spot of the screen, if any. The one in front wins. */
 export function whoIsAt(x: number, y: number, me: string): string | undefined {
   let found: { id: string; feet: number; isNear: boolean } | undefined;

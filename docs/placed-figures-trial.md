@@ -50,3 +50,36 @@ competing staff commands, concurrent step-ins, stopping, limits, expiry, a fresh
 handoffs, and private reports after removal. API tests cover staff checks, the optional game hooks,
 distinct played bodies, commit failures, and trusted report attribution. Picker tests cover frame
 ownership, stale cancellation, replacement and teardown.
+
+## Direct map controls
+
+Repeated on 2027-01-01 with the built engine and real API routes, after the original figure change
+merged into `next`. Separate browser contexts represented staff, a player, another staff member and a
+game moderator. Signed fixture sessions, an authored wall-and-gap room and test sheets stood in for
+external login and deployed map art.
+
+- Click, Shift-click and box selection shared the list's selection. Releasing a selection drag sent
+  no movement order. Four figures reached the far side of the wall on separate nearby tiles, without
+  stopping in the passage. A blocked destination left them in place and showed the server's reason.
+  Repeating orders to the same spot and a nearby spot kept four separate destinations without
+  figures blocking each other. Automated regressions also cover eight figures and reversed selections.
+- Touch checks at 390 CSS pixels confirmed that tapping toggled selection, a bare map tap sent no
+  order, and dragging panned the view. Move followed by a destination tap sent a real order.
+  Space-drag, keyboard targeting and Face here worked. Camera controls and figure orders left the
+  staff member's own body still.
+- At 320 and 390 CSS pixels, there was no horizontal overflow, blocked feedback remained readable,
+  and Find selected kept the figures above the toolbar. The primary actions, including Stop, stayed
+  visible while the speech controls scrolled.
+- Settings kept focus above the old NPC page; closing Settings returned to the list. Props remained
+  usable until closed. Stepping in left directing mode, enabled normal character movement and kept
+  the figure's identity when stepping out.
+- An ordinary player received 403 for staff orders and could not open directing mode. A game
+  moderator could place, move and remove a figure through the same checked routes.
+
+The KISS, task-focused new-user and adversarial reviews checked the actual desktop and phone views.
+Their fixes include one clear return action, a single named speaker by default, scene-bound drafts,
+current movement summaries, safe input cancellation and restoration, and stale-reply protection.
+
+Real delayed-response checks held replies after the server had acted. Stop still completed after
+returning to the list; a delayed old roster could not spoil the next order; and a delivered line was
+confirmed and cleared after leaving and reopening map controls, with no second speech request.

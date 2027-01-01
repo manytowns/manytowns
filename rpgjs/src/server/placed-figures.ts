@@ -4,7 +4,15 @@ import type { Point } from "../world/room.ts";
 import type { Facing } from "../world/facing.ts";
 import type { Part, Stage } from "./npc-line.ts";
 import type { RoomMap } from "../../../packages/spatial-bot/src/room-map.ts";
-import { cellOf, followRoute, lengthOf, routeFor, without } from "./figure-route.ts";
+import {
+  cellOf,
+  faceToward,
+  feetAt,
+  followRoute,
+  lengthOf,
+  routeFor,
+  without,
+} from "./figure-route.ts";
 
 import { FIGURE_LIMITS } from "../shared/placed-figures.ts";
 export { FIGURE_LIMITS } from "../shared/placed-figures.ts";
@@ -38,6 +46,7 @@ export interface PlacedCommand {
     | "walk"
     | "stop"
     | "turn"
+    | "face"
     | "say"
     | "remove"
     | "take"
@@ -97,6 +106,7 @@ const actions: unknown[] = [
   "walk",
   "stop",
   "turn",
+  "face",
   "say",
   "remove",
   "take",
@@ -161,7 +171,7 @@ export function readPlacedCommand(value: any): PlacedCommand | null {
         Object.values(value.revisions).some((r) => !Number.isSafeInteger(r)))
     )
       return null;
-    if ((value.do === "walk" || value.do === "step out") && !point(value.at)) return null;
+    if (["walk", "face", "step out"].includes(value.do) && !point(value.at)) return null;
     if (value.do === "turn" && !ways.includes(value.to)) return null;
     if (
       value.do === "say" &&
@@ -337,9 +347,11 @@ export function placedFigures(
     );
     for (const at of taken) occupied.add(cellOf(map, at));
     const selected = new Set<number>();
+    const waiting = new Set(people.map(({ at }) => cellOf(map, at)));
     const positions: Point[] = [];
     const limit = 3;
     for (const one of people) {
+      waiting.delete(cellOf(map, one.at));
       let found: Point | undefined;
       for (let radius = 0; radius <= limit && !found; radius++) {
         for (let dy = -radius; dy <= radius && !found; dy++)
@@ -355,7 +367,9 @@ export function placedFigures(
               column >= map.width ||
               row >= map.height ||
               occupied.has(cell) ||
-              selected.has(cell)
+              selected.has(cell) ||
+              // Keep the places of those not sent on yet: two figures must not exchange tiles.
+              (inOrder && waiting.has(cell))
             )
               continue;
             // The chosen spot itself must be reachable. A group may spread only into nearby cells.
@@ -533,6 +547,21 @@ export function placedFigures(
       if (!isServer(actor) && ownCount(actor.id) + taking > FIGURE_LIMITS.owner)
         return result(false, "You can have eight figures at once.");
     }
+    if (command.do === "face") {
+      const map = stage.routeMap?.();
+      const at = command.at;
+      const feet = at && feetAt(at);
+      if (
+        !map ||
+        !point(at) ||
+        !feet ||
+        feet.x < 0 ||
+        feet.y < 0 ||
+        feet.x >= map.width * map.tileWidth ||
+        feet.y >= map.height * map.tileHeight
+      )
+        return result(false, "Pick a spot in this room.");
+    }
     if (command.do === "walk") {
       // Do not silently choose a nearby reachable tile when the requested spot is blocked.
       const ways = new Map(figures.map((one) => [one, routeFor(stage, one.at, command.at!)]));
@@ -598,6 +627,12 @@ export function placedFigures(
         case "turn":
           stop(one);
           one.faces = command.to!;
+          one.part?.move(one.at, one.faces.toUpperCase() as "UP");
+          break;
+        case "face":
+          stop(one);
+          if (one.at.x !== command.at!.x || one.at.y !== command.at!.y)
+            one.faces = faceToward(one.at, command.at!).toLowerCase() as Facing;
           one.part?.move(one.at, one.faces.toUpperCase() as "UP");
           break;
         case "say":

@@ -115,6 +115,8 @@ export interface Figures {
   place(roomUrl: string, who: PlaceFigure): Promise<FigureOrderResult>;
   /** Walk around walls and shut doors. Failure leaves them in place and gives a short reason. */
   walk(roomUrl: string, ids: readonly string[], at: Place): Promise<FigureOrderResult>;
+  /** Face a spot from each figure's current position, ending any walk. */
+  face(roomUrl: string, ids: readonly string[], at: Place): Promise<FigureOrderResult>;
   stop(roomUrl: string, ids: readonly string[]): Promise<FigureOrderResult>;
   say(roomUrl: string, ids: readonly string[], text: string): Promise<FigureOrderResult>;
   remove(roomUrl: string, ids: readonly string[]): Promise<FigureOrderResult>;

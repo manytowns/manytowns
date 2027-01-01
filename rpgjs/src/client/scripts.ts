@@ -13,6 +13,8 @@ import { hasVoice } from "./settings";
 import { gameScreen } from "./ui";
 import type { Walked } from "./walk";
 import { spotChoices, type ChoiceScope } from "./spot-choices.ts";
+import { trustedFigurePage } from "./figure-selection.ts";
+import { figureDirectingPage } from "./figure-directing-page.ts";
 
 type LookedAt = Point & { width?: number; height?: number; smooth?: boolean };
 
@@ -58,6 +60,10 @@ export interface World {
   /** They pick a spot within reach for something that looks like this. */
   choose(look: string, within: ChoiceScope): Promise<Point | null>;
   cancelChoice(): void;
+  directFigures(ids?: string[], restore?: () => void): Promise<boolean>;
+  stopDirecting(): void;
+  selectedFigures(): string[];
+  selectFigures(ids: string[]): void;
   /** What else the game offers for somebody they pressed. */
   offerFor(id: string): { label: string; act: () => void } | undefined;
 }
@@ -123,6 +129,17 @@ const PACE_LAYER = "manytowns-pace";
  */
 export function startScripts(world: World) {
   const frames = new Map<HTMLIFrameElement, Frame>();
+  const isFigurePage = (from: Frame): boolean =>
+    !!place &&
+    frames.get(from.frame) === from &&
+    from.frame.isConnected &&
+    trustedFigurePage(place.pagesUrl, from.frame.src, place.me.tags);
+  const directing = figureDirectingPage<Frame>({
+    start: (ids, restore) => world.directFigures(ids, restore),
+    stop: () => world.stopDirecting(),
+    aside: () => screen.pickMap(),
+    valid: isFigurePage,
+  });
   let returnToPage: (() => void) | undefined;
   const choices = spotChoices<Frame>({
     choose(look, within) {
@@ -153,12 +170,14 @@ export function startScripts(world: World) {
         // A page may lead on to another one in the same frame. That one says again what it holds.
         frame.addEventListener("load", () => {
           const one = frames.get(frame);
+          if (one) directing.end(one);
           if (one && screen.letOffers(promptKey(one, ""))) news("holds", undefined, [one]);
         });
       },
       drop: (frame) => {
         const gone = frames.get(frame);
         if (gone) {
+          directing.end(gone);
           choices.drop(gone);
           screen.letOffers(promptKey(gone, ""));
         }
@@ -287,9 +306,30 @@ export function startScripts(world: World) {
     placeWebsite: (_from, options) => screen.layPaper(options),
     removeWebsite: (_from, name: string) => screen.removePaper(name),
     putMark: (_from, mark: Mark) => marks.put(place!, mark),
-    chooseSpot: (from, look: unknown, handle: unknown, within: unknown) =>
-      choices.choose(from, handle, String(look), within === "room" ? "room" : "reach"),
+    chooseSpot: (from, look: unknown, handle: unknown, within: unknown) => {
+      directing.end();
+      return choices.choose(from, handle, String(look), within === "room" ? "room" : "reach");
+    },
     cancelSpot: (from, handle: unknown) => choices.cancel(from, handle),
+    directFigures: (from, options: unknown) => {
+      if (!isFigurePage(from)) throw new Error("Only staff can direct figures.");
+      choices.clear();
+      const ids = (options as { ids?: unknown } | null)?.ids;
+      if (ids !== undefined && (!Array.isArray(ids) || !ids.every((id) => typeof id === "string")))
+        throw new Error("Pick the figures again.");
+      return directing.start(from, ids as string[] | undefined);
+    },
+    stopDirecting: (from) => directing.end(from),
+    selectedFigures: (from) => {
+      if (!isFigurePage(from)) throw new Error("Only staff can direct figures.");
+      return world.selectedFigures();
+    },
+    selectFigures: (from, ids: unknown) => {
+      if (!isFigurePage(from)) throw new Error("Only staff can direct figures.");
+      if (!Array.isArray(ids) || !ids.every((id) => typeof id === "string"))
+        throw new Error("Pick the figures again.");
+      world.selectFigures(ids);
+    },
     liftMark: (_from, id: string) => marks.lift(id),
     pointTo: (_from, to: Point | null) => world.pointTo(to),
     sky: (_from, asked: unknown) => world.sky(asked),
@@ -299,8 +339,10 @@ export function startScripts(world: World) {
     addButton: (from, button) =>
       screen.addButton(button, () => fire(`button:${button.id}`, undefined, [from])),
     removeButton: (_from, id: string) => screen.removeButton(id),
-    openModal: (from, options) =>
-      screen.openModal(options, () => fire("modal-closed", undefined, [from])),
+    openModal: (from, options) => {
+      directing.end();
+      return screen.openModal(options, () => fire("modal-closed", undefined, [from]));
+    },
     closeModal: () => screen.closeModal(),
     openBanner: (_from, banner) => screen.openBanner(banner),
     closeBanner: () => screen.closeBanner(),
@@ -452,6 +494,9 @@ export function startScripts(world: World) {
 
   return {
     screen,
+    figuresSelected(ids: string[], notice?: string) {
+      news("figure-selection", { ids, notice }, [...frames.values()].filter(isFigurePage));
+    },
     people: () => place?.people.filter(({ id }) => id !== place!.me.id) ?? [],
     places: () => world.places(),
     together: () => together,
@@ -486,6 +531,7 @@ export function startScripts(world: World) {
       if (more) menu.offer(id, more.label, more.act);
     },
     leaveRoom() {
+      directing.end();
       choices.clear();
       together = undefined;
       menu.close();

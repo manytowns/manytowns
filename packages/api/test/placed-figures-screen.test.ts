@@ -7,6 +7,8 @@ import {
   figureViewKey,
   fixedFigureFor,
   lineAfterSending,
+  figureSpeakers,
+  figureSelectionLink,
   figureLoadSequence,
   figureSelection,
   sameFigureSelection,
@@ -34,6 +36,132 @@ describe("the staff figure selection", () => {
     expect(
       selectedFigures(available, new Set(["one", "two", "three"])).map(({ id }) => id),
     ).toEqual(["one", "two"]);
+  });
+
+  it("keeps one voice for a group until everybody is explicitly chosen", () => {
+    const figures = [figure("one"), figure("two"), figure("three")];
+    expect(figureSpeakers(figures, "").map(({ id }) => id)).toEqual(["one"]);
+    expect(figureSpeakers(figures, "two").map(({ id }) => id)).toEqual(["two"]);
+    expect(figureSpeakers(figures, "all").map(({ id }) => id)).toEqual(["one", "two", "three"]);
+    expect(figureSpeakers(figures.slice(1), "one").map(({ id }) => id)).toEqual(["two"]);
+    expect(figureSpeakers([], "all")).toEqual([]);
+  });
+});
+
+describe("the map and list selection", () => {
+  const map = () => {
+    let ids: string[] = [];
+    const listeners = new Set<(selection: { ids: string[]; notice?: string }) => void>();
+    const changed = (next: string[], notice?: string) => {
+      ids = next;
+      for (const listener of listeners) listener({ ids, notice });
+    };
+    const bridge = {
+      getSelected: vi.fn(async () => ids),
+      select: vi.fn(async (next: string[]) => changed(next)),
+      onSelectionChanged: {
+        subscribe(listener: (selection: { ids: string[]; notice?: string }) => void) {
+          listeners.add(listener);
+          return { unsubscribe: () => void listeners.delete(listener) };
+        },
+      },
+    };
+    return { bridge, changed, listeners };
+  };
+
+  it("ignores an old initial read and its own intermediate notifications while a choice is pending", async () => {
+    const { bridge, changed } = map();
+    const old = Promise.withResolvers<string[]>();
+    bridge.getSelected.mockImplementationOnce(() => old.promise);
+    const write = Promise.withResolvers<void>();
+    bridge.select.mockImplementationOnce(async (ids) => {
+      changed(ids);
+      await write.promise;
+    });
+    const applied: string[][] = [];
+    const link = figureSelectionLink((ids) => applied.push(ids));
+    link.connect(bridge);
+    const sent = link.publish(["new"]);
+    old.resolve(["old"]);
+    await vi.waitFor(() => expect(bridge.select).toHaveBeenCalledWith(["new"]));
+    expect(applied).toEqual([]);
+    write.resolve();
+    await sent;
+    expect(applied).toEqual([["new"]]);
+    link.disconnect();
+  });
+
+  it("sends rapid choices in order, then adopts the map's final accepted selection", async () => {
+    const { bridge, changed } = map();
+    const applied: string[][] = [];
+    const link = figureSelectionLink((ids) => applied.push(ids));
+    link.connect(bridge);
+    await vi.waitFor(() => expect(applied).toEqual([[]]));
+    const first = Promise.withResolvers<void>();
+    bridge.select.mockImplementationOnce(async (ids) => {
+      await first.promise;
+      changed(ids);
+    });
+    const one = link.publish(["one"]);
+    const two = link.publish(["two", "two"]);
+    await vi.waitFor(() => expect(bridge.select).toHaveBeenCalledTimes(1));
+    first.resolve();
+    await Promise.all([one, two]);
+    expect(bridge.select.mock.calls).toEqual([[["one"]], [["two"]]]);
+    expect(applied).toEqual([[], ["two"]]);
+    link.disconnect();
+  });
+
+  it("keeps foreign figures available for explicit management and refreshes the same selection after map orders", async () => {
+    const { bridge, changed } = map();
+    const applied: string[][] = [];
+    const link = figureSelectionLink((ids) => applied.push(ids));
+    link.connect(bridge);
+    await vi.waitFor(() => expect(applied).toEqual([[]]));
+    changed(["other-staff"]);
+    changed(["other-staff"]);
+    expect(applied).toEqual([[], ["other-staff"], ["other-staff"]]);
+    link.disconnect();
+  });
+
+  it("delivers action feedback even while a selection publication is pending", async () => {
+    const { bridge, changed } = map();
+    const write = Promise.withResolvers<void>();
+    bridge.select.mockImplementationOnce(async (ids) => {
+      await write.promise;
+      changed(ids);
+    });
+    const applied: string[][] = [];
+    const notices: string[] = [];
+    const link = figureSelectionLink(
+      (ids) => applied.push(ids),
+      (notice) => notices.push(notice),
+    );
+    link.connect(bridge);
+    await vi.waitFor(() => expect(applied).toEqual([[]]));
+    const sent = link.publish(["new"]);
+    await vi.waitFor(() => expect(bridge.select).toHaveBeenCalled());
+    changed(["old"], "Stopped.");
+    expect(notices).toEqual(["Stopped."]);
+    expect(applied).toEqual([[]]);
+    write.resolve();
+    await sent;
+    expect(applied.at(-1)).toEqual(["new"]);
+    link.disconnect();
+  });
+
+  it("drops stale reads and subscriptions when the page closes", async () => {
+    const { bridge, listeners } = map();
+    const delayed = Promise.withResolvers<string[]>();
+    bridge.getSelected.mockImplementationOnce(() => delayed.promise);
+    const apply = vi.fn();
+    const link = figureSelectionLink(apply);
+    link.connect(bridge);
+    link.disconnect();
+    delayed.resolve(["one"]);
+    await Promise.resolve();
+    expect(apply).not.toHaveBeenCalled();
+    expect(listeners.size).toBe(0);
   });
 });
 

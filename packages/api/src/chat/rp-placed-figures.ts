@@ -89,6 +89,84 @@ export function fixedFigureFor(
 export function lineAfterSending(current: string, submitted: string, sent: boolean): string {
   return sent && current === submitted ? "" : current;
 }
+/** A movement group keeps one voice unless staff explicitly choose everybody. */
+export function figureSpeakers(figures: readonly PlacedFigure[], speaker: string): PlacedFigure[] {
+  if (speaker === "all") return [...figures];
+  return [figures.find(({ id }) => id === speaker) ?? figures[0]].filter(
+    (figure): figure is PlacedFigure => !!figure,
+  );
+}
+
+interface FigureSelectionBridge {
+  getSelected(): Promise<string[]>;
+  select(ids: string[]): Promise<void>;
+  onSelectionChanged: {
+    subscribe(listener: (selection: { ids: string[]; notice?: string }) => void): {
+      unsubscribe(): void;
+    };
+  };
+}
+/** The map and list share a selection. Late reads cannot undo a newer choice. */
+export function figureSelectionLink(
+  apply: (ids: string[]) => void,
+  tell?: (notice: string) => void,
+) {
+  let bridge: FigureSelectionBridge | undefined;
+  let subscription: { unsubscribe(): void } | undefined;
+  let version = 0;
+  let pending = 0;
+  let writes = Promise.resolve();
+  const clean = (ids: unknown): string[] =>
+    Array.isArray(ids)
+      ? [...new Set(ids.filter((id): id is string => typeof id === "string"))]
+      : [];
+
+  async function read(): Promise<void> {
+    const from = bridge;
+    const ticket = version;
+    if (!from) return;
+    try {
+      const ids = await from.getSelected();
+      if (from === bridge && ticket === version && pending === 0) apply(clean(ids));
+    } catch {
+      // The list remains usable if the map bridge goes away.
+    }
+  }
+  return {
+    connect(next: FigureSelectionBridge): void {
+      subscription?.unsubscribe();
+      bridge = next;
+      version++;
+      subscription = next.onSelectionChanged.subscribe(({ ids, notice }) => {
+        if (bridge !== next) return;
+        if (typeof notice === "string") tell?.(notice);
+        if (pending > 0) return;
+        version++;
+        apply(clean(ids));
+      });
+      void read();
+    },
+    publish(ids: Iterable<string>): Promise<void> {
+      version++;
+      const to = bridge;
+      if (!to) return Promise.resolve();
+      pending++;
+      const choice = clean([...ids]);
+      const sent = writes.then(() => (to === bridge ? to.select(choice) : undefined));
+      writes = sent.catch(() => undefined);
+      return writes.then(async () => {
+        pending--;
+        if (pending === 0 && to === bridge) await read();
+      });
+    },
+    disconnect(): void {
+      version++;
+      bridge = undefined;
+      subscription?.unsubscribe();
+      subscription = undefined;
+    },
+  };
+}
 /** A late poll may not put back the state from before a command. */
 export function figureLoadSequence() {
   let version = 0;
@@ -148,11 +226,45 @@ export function placedFiguresDesk(desk: {
   let loaded = false;
   let failure = "";
   let line = "";
+  let speaker = "";
   let facing = "up";
   const counts = new Map<string, string>();
   let moreOpen = false;
   let removing: FigureSelection | null = null;
   let picking: (Promise<{ x: number; y: number } | null> & { cancel?(): void }) | null = null;
+  let linked = false;
+  let enteringDirect = false;
+  let needsSharedRefresh = false;
+  const selection = figureSelectionLink(
+    (ids) => {
+      setSelection(ids, false);
+      refreshShared();
+    },
+    (notice) => desk.say(notice),
+  );
+
+  function refreshShared(): void {
+    if (busy || pendingLoads > 0 || isPressing || picking) {
+      needsSharedRefresh = true;
+      return;
+    }
+    needsSharedRefresh = false;
+    void load().then(draw);
+  }
+  function linkSelection(): void {
+    const bridge = wa()?.room?.figures;
+    if (linked || !bridge?.getSelected || !bridge?.select || !bridge?.onSelectionChanged) return;
+    linked = true;
+    selection.connect(bridge);
+  }
+  function setSelection(ids: Iterable<string>, tellMap = true): void {
+    const next = new Set(ids);
+    const changed = next.size !== selected.size || [...next].some((id) => !selected.has(id));
+    selected = next;
+    if (changed && speaker === "all") speaker = "";
+    removing = null;
+    if (tellMap) void selection.publish(selected);
+  }
 
   function keepPlace(render: () => void): void {
     const active = document.activeElement;
@@ -213,8 +325,7 @@ export function placedFiguresDesk(desk: {
   }
   const chosen = () => selectedFigures(state.figures, selected);
   function pick(ids: Iterable<string>): void {
-    selected = new Set(ids);
-    removing = null;
+    setSelection(ids);
     draw();
   }
   async function load(background = false): Promise<boolean> {
@@ -231,12 +342,15 @@ export function placedFiguresDesk(desk: {
       else {
         failure = "";
         state = result.body;
-        selected = new Set(chosen().map(({ id }) => id));
+        linkSelection();
+        const available = chosen().map(({ id }) => id);
+        if (available.length !== selected.size) setSelection(available);
         if (removing && !sameFigureSelection(chosen(), removing)) removing = null;
       }
       return before !== `${loaded} ${failure} ${figureViewKey(state)}`;
     } finally {
       pendingLoads--;
+      if (needsSharedRefresh && pendingLoads === 0 && !busy) refreshShared();
     }
   }
   async function post(path: string, body: Record<string, unknown>): Promise<boolean> {
@@ -269,8 +383,7 @@ export function placedFiguresDesk(desk: {
           uncertainPlace,
         );
         if (recovery.showRoom) {
-          selected = new Set(recovery.selected);
-          removing = null;
+          setSelection(recovery.selected);
           created = result.ok;
           showingRoom = true;
           desk.showFigures();
@@ -293,6 +406,7 @@ export function placedFiguresDesk(desk: {
     } finally {
       busy = false;
       draw();
+      if (needsSharedRefresh) refreshShared();
       if (showingRoom) {
         document.getElementById("body")!.scrollTop = 0;
         document
@@ -311,14 +425,16 @@ export function placedFiguresDesk(desk: {
       }
     }
   }
-  async function choose(): Promise<{ x: number; y: number } | null> {
+  async function choose(
+    message = "Choose where the figures go.",
+  ): Promise<{ x: number; y: number } | null> {
     if (picking || busy) return null;
     const choose = wa()?.room?.mark?.choose;
     if (!choose) {
       desk.say("Open this page from the town to pick a spot.");
       return null;
     }
-    desk.say("Choose where the figures go.");
+    desk.say(message);
     try {
       picking = choose({ look: "place", within: "room" });
       const at = await picking;
@@ -329,13 +445,34 @@ export function placedFiguresDesk(desk: {
       return null;
     } finally {
       picking = null;
+      if (needsSharedRefresh) refreshShared();
     }
   }
-  async function order(doWhat: string, more: Record<string, unknown> = {}): Promise<boolean> {
-    const figures = chosen();
+  async function order(
+    doWhat: string,
+    more: Record<string, unknown> = {},
+    figures = chosen(),
+  ): Promise<boolean> {
     if (figures.length === 0) return false;
     const { ids, revisions } = figureSelection(figures);
     return post("/figures", { do: doWhat, ids, revisions, ...more });
+  }
+  async function direct(): Promise<void> {
+    if (busy || picking || removing || enteringDirect) return;
+    const bridge = wa()?.room?.figures;
+    if (!bridge?.direct) return;
+    enteringDirect = true;
+    draw();
+    try {
+      await desk.saveNote();
+      const opened = await bridge.direct({ ids: [...selected] });
+      if (!opened) desk.say("The map controls could not open. Try again.");
+    } catch {
+      desk.say("The map controls could not open. Try again.");
+    } finally {
+      enteringDirect = false;
+      draw();
+    }
   }
   function requestRemoval(): void {
     removing = figureSelection(chosen());
@@ -375,6 +512,16 @@ export function placedFiguresDesk(desk: {
       ),
     );
     section.setAttribute("aria-label", "Figures in this room");
+    if (loaded && !failure && state.figures.length > 0 && wa()?.room?.figures?.direct) {
+      const openMap = button("Direct figures", () => void direct(), true);
+      openMap.disabled = busy || !!picking || !!removing || enteringDirect;
+      const heading = section.firstElementChild!;
+      heading.insertBefore(openMap, heading.lastElementChild);
+      section.insertBefore(
+        el("p", "dim small", "Arrange the people for your scene on the map."),
+        section.children[1] ?? null,
+      );
+    }
     if (!loaded) {
       section.append(el("p", "dim", "Loading figures…"));
       return section;
@@ -387,7 +534,7 @@ export function placedFiguresDesk(desk: {
       return section;
     }
     if (state.figures.length === 0) {
-      section.append(el("p", "dim", "Choose an NPC below, then Place in room."));
+      section.append(el("p", "dim", "No figures here yet. Add the people your scene needs."));
       return section;
     }
     const picks = borderless(
@@ -443,7 +590,11 @@ export function placedFiguresDesk(desk: {
       el(
         "div",
         "acts",
-        button("Send to spot", () => void choose().then((at) => at && order("walk", { at })), true),
+        button(
+          "Send to spot",
+          () => void choose().then((at) => at && order("walk", { at })),
+          !wa()?.room?.figures?.direct,
+        ),
         button("Stop", () => void order("stop")),
       ),
     );
@@ -465,6 +616,11 @@ export function placedFiguresDesk(desk: {
       "acts",
       direction,
       button("Turn", () => void order("turn", { to: facing })),
+      button(
+        "Face here",
+        () =>
+          void choose("Choose what the figures face.").then((at) => at && order("face", { at })),
+      ),
     );
     const words = el("input");
     words.maxLength = 200;
@@ -472,20 +628,46 @@ export function placedFiguresDesk(desk: {
     words.id = "figure-line";
     words.value = line;
     words.addEventListener("input", () => (line = words.value));
-    const sayButton = el("button", "btn", "Say");
+    const speaking = figureSpeakers(figures, speaker);
+    if (speaker !== "all") speaker = speaking[0]?.id ?? "";
+    const sayLabel =
+      speaker === "all" && figures.length > 1
+        ? `Say as all ${figures.length}`
+        : speaking[0]
+          ? `Say as ${speaking[0].name}`
+          : "Say";
+    const sayButton = el("button", "btn", sayLabel);
     sayButton.id = "figure-act-say";
-    const speak = el("form", "", el("label", "", "Say a line", words), sayButton);
+    sayButton.style.overflowWrap = "anywhere";
+    const speak = el("form", "");
+    if (figures.length > 1) {
+      const voice = el("select");
+      voice.id = "figure-speaker";
+      voice.dataset.figureControl = "true";
+      voice.setAttribute("aria-label", "Who speaks");
+      for (const figure of figures) voice.append(new Option(figure.name, figure.id));
+      voice.append(new Option(`All ${figures.length} picked figures`, "all"));
+      voice.value = speaker;
+      voice.addEventListener("change", () => {
+        speaker = voice.value;
+        draw();
+      });
+      speak.append(el("label", "", "Who speaks", voice));
+    }
+    speak.append(el("label", "", "Say a line", words), sayButton);
     speak.addEventListener("submit", (event) => {
       event.preventDefault();
       const submitted = line;
       if (submitted.trim())
-        void order("say", { text: submitted.trim() }).then((sent) => {
-          const next = lineAfterSending(line, submitted, sent);
-          if (next !== line) {
-            line = next;
-            draw();
-          }
-        });
+        void order("say", { text: submitted.trim() }, figureSpeakers(chosen(), speaker)).then(
+          (sent) => {
+            const next = lineAfterSending(line, submitted, sent);
+            if (next !== line) {
+              line = next;
+              draw();
+            }
+          },
+        );
     });
     directing.append(turn, speak);
     section.append(directing);
@@ -608,12 +790,22 @@ export function placedFiguresDesk(desk: {
       ),
     );
   }
-  window.addEventListener("pagehide", () => picking?.cancel?.());
+  window.addEventListener("pagehide", () => {
+    picking?.cancel?.();
+    selection.disconnect();
+  });
   document.addEventListener("pointerdown", () => (isPressing = true), true);
-  const released = () => window.setTimeout(() => (isPressing = false), 0);
+  const released = () =>
+    window.setTimeout(() => {
+      isPressing = false;
+      if (needsSharedRefresh) refreshShared();
+    }, 0);
   document.addEventListener("pointerup", released, true);
   document.addEventListener("pointercancel", released, true);
-  window.addEventListener("blur", () => (isPressing = false));
+  window.addEventListener("blur", () => {
+    isPressing = false;
+    if (needsSharedRefresh) refreshShared();
+  });
   window.setInterval(() => void refresh(), 3000);
   return {
     load,
@@ -622,8 +814,7 @@ export function placedFiguresDesk(desk: {
     stepOut,
     fixedFigure: (npc: Pick<NpcEntry, "id" | "places">) => fixedFigureFor(npc, state.figures),
     manageFigure: (id: string) => {
-      selected = new Set([id]);
-      removing = null;
+      setSelection([id]);
       desk.showFigures();
       document.getElementById(`figure-${id}`)?.focus({ preventScroll: true });
     },

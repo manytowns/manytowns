@@ -127,6 +127,55 @@ test("four figures keep different destination tiles", async () => {
   s.cast.close();
 });
 
+test("a group can be sent to its nearby spot again without trading occupied tiles", async () => {
+  for (const reverse of [false, true]) {
+    const s = scene(24, 18);
+    for (const at of [
+      { x: 520, y: 168 },
+      { x: 584, y: 168 },
+      { x: 552, y: 168 },
+      { x: 552, y: 200 },
+    ])
+      await s.doIt({ do: "place", name: "Cook", picture: "/cook.png", at });
+    for (const at of [
+      { x: 552, y: 200 },
+      { x: 560, y: 210 },
+      { x: 552, y: 200 },
+    ]) {
+      const command = s.selected("walk");
+      if (reverse) command.ids!.reverse();
+      assert.equal((await s.doIt({ ...command, at })).ok, true);
+      await settled();
+      const figures = s.cast.list(room);
+      assert.ok(figures.every(({ isWalking, why }) => !isWalking && why === null));
+      assert.equal(new Set(figures.map(({ at }) => cellOf(s.map, at))).size, 4);
+    }
+    s.cast.close();
+  }
+});
+
+test("four or eight figures can finish repeated group walks in a different selection order", async () => {
+  for (const count of [4, FIGURE_LIMITS.owner]) {
+    const s = scene(24, 18);
+    await s.place(count);
+    for (const at of [
+      { x: 552, y: 200 },
+      { x: 552, y: 200 },
+      { x: 560, y: 210 },
+      { x: 552, y: 200 },
+    ]) {
+      const command = s.selected("walk");
+      command.ids!.reverse();
+      assert.equal((await s.doIt({ ...command, at })).ok, true);
+      await settled();
+      const figures = s.cast.list(room);
+      assert.ok(figures.every(({ isWalking, why }) => !isWalking && why === null));
+      assert.equal(new Set(figures.map(({ at }) => cellOf(s.map, at))).size, count);
+    }
+    s.cast.close();
+  }
+});
+
 /** A passage one tile wide, with a figure on each of these tiles. */
 async function passage(columns: number[], width = 12, height = 1) {
   const s = scene(width, height);
@@ -223,6 +272,81 @@ test("a wall that comes up stops a queue at once", async () => {
   s.map.costs[4] = Infinity;
   const ends = await s.walked();
   assert.ok(ends.every(([cell, why]) => (cell as number) < 4 && /clear way/u.test(String(why))));
+  s.cast.close();
+});
+
+test("facing a spot turns each figure from its own server position", async () => {
+  const s = scene();
+  const places = [
+    { at: { x: 48, y: 96 }, faces: "right" },
+    { at: { x: 240, y: 96 }, faces: "left" },
+    { at: { x: 144, y: 0 }, faces: "down" },
+    { at: { x: 144, y: 192 }, faces: "up" },
+  ];
+  for (const { at } of places)
+    assert.equal((await s.doIt({ do: "place", name: "Cook", picture: "/cook.png", at })).ok, true);
+  const before = s.cast.list(room);
+  const answer = await s.doIt({ ...s.selected("face"), at: { x: 144, y: 96 } });
+  assert.equal(answer.ok, true);
+  assert.deepEqual(
+    answer.figures.map(({ faces }) => faces),
+    places.map(({ faces }) => faces),
+  );
+  assert.deepEqual(
+    answer.figures.map(({ at }) => at),
+    before.map(({ at }) => at),
+  );
+  assert.ok(answer.figures.every(({ movedBy }) => movedBy === staff.id));
+  s.cast.close();
+});
+
+test("facing an invalid spot or invalid group leaves every figure unchanged", async () => {
+  const s = scene();
+  await s.place(4);
+  const before = s.cast.list(room);
+  for (const at of [
+    { x: -1, y: 32 },
+    { x: 320, y: 32 },
+    { x: 32, y: -17 },
+    { x: 32, y: 240 },
+    { x: Number.MAX_VALUE, y: 32 },
+    { x: NaN, y: 32 },
+    { x: 32, y: Infinity },
+    { x: 32, y: 32, z: 1 },
+  ]) {
+    assert.equal((await s.doIt({ ...s.selected("face"), at })).ok, false);
+    assert.deepEqual(s.cast.list(room), before);
+  }
+  const command = s.selected("face");
+  assert.equal(
+    (await s.doIt({ ...command, ids: [...command.ids!, "placed:gone"], at: { x: 80, y: 32 } })).ok,
+    false,
+  );
+  assert.deepEqual(s.cast.list(room), before);
+  // The topmost valid feet coordinate belongs to this room too.
+  assert.equal((await s.doIt({ ...s.selected("face"), at: { x: 32, y: -16 } })).ok, true);
+  s.cast.close();
+});
+
+test("facing a spot checks staff, ownership and revisions for the entire group", async () => {
+  const s = scene();
+  await s.place(4);
+  const command = { ...s.selected("face"), at: { x: 80, y: 32 } };
+  const before = s.cast.list(room);
+  for (const actor of [
+    { id: "player", uuid: "player", isStaff: false },
+    { id: "player", uuid: "player", isStaff: true },
+    other,
+  ]) {
+    assert.equal((await s.doIt(command, actor)).ok, false);
+    assert.deepEqual(s.cast.list(room), before);
+  }
+  const answers = await Promise.all([
+    s.doIt(command),
+    s.doIt({ ...command, at: { x: 16, y: 160 } }),
+  ]);
+  assert.equal(answers.filter(({ ok }) => ok).length, 1);
+  assert.match(answers.find(({ ok }) => !ok)!.why!, /figure changed/u);
   s.cast.close();
 });
 
@@ -347,6 +471,10 @@ test("malformed staff commands are refused", () => {
       count: FIGURE_LIMITS.room + 1,
     },
     { do: "turn", ids: ["one"], to: "north" },
+    { do: "face", ids: ["one"] },
+    { do: "face", ids: ["one"], at: { x: Infinity, y: 0 } },
+    { do: "face", ids: ["one"], at: { x: 0, y: NaN } },
+    { do: "face", ids: ["one"], at: { x: 0, y: 0, z: 1 } },
     { do: "step out", ids: ["one"], at: { x: NaN, y: 0 }, leave: true },
   ])
     assert.equal(readPlacedCommand(value), null);
@@ -398,6 +526,35 @@ test("stopping a walk cancels its pending steps", async () => {
   await settled();
   assert.deepEqual(cast.list(room)[0]!.at, stopped);
   assert.equal(cast.list(room)[0]!.isWalking, false);
+  cast.close();
+});
+
+test("facing a spot stops a walk and keeps facing at a coincident target", async () => {
+  const s = scene();
+  let release!: () => void;
+  const cast = placedFigures(async () => s.stage, {
+    pause: () => new Promise<void>((done) => (release = done)),
+  });
+  await cast.command(room, staff, {
+    do: "place",
+    name: "Cook",
+    picture: "/cook.png",
+    at: { x: 48, y: 32 },
+  });
+  const select = (doWhat: PlacedCommand["do"]): PlacedCommand => {
+    const one = cast.list(room)[0]!;
+    return { do: doWhat, ids: [one.id], revisions: { [one.id]: one.revision } };
+  };
+  await cast.command(room, staff, { ...select("walk"), at: { x: 240, y: 128 } });
+  const walking = cast.list(room)[0]!;
+  assert.equal(walking.isWalking, true);
+  assert.equal((await cast.command(room, staff, { ...select("face"), at: walking.at })).ok, true);
+  release();
+  await settled();
+  const stopped = cast.list(room)[0]!;
+  assert.deepEqual(stopped.at, walking.at);
+  assert.equal(stopped.faces, walking.faces);
+  assert.equal(stopped.isWalking, false);
   cast.close();
 });
 

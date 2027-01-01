@@ -3,6 +3,7 @@ import { eq, schema } from "@manytowns/db";
 import { moduleDoorPath } from "../../src/world-registry.ts";
 import { PRIVATE_ROOM_TAG } from "../../src/doors.ts";
 import { LIGHT_KEEPER_TAG } from "../../../wa-maps/src/light/room-light.ts";
+import { FIGURE_DIRECTOR_TAG } from "../../../../rpgjs/src/shared/placed-figures.ts";
 import { createReadyCharacter } from "../support/api-fixtures.ts";
 import { app, db, PLAY, TOKEN } from "../support/api-harness.ts";
 import { seedHostedGame } from "../support/hosted-game.ts";
@@ -96,6 +97,7 @@ export function registerModuleGatingCases() {
       const own = await access(RUNNER, gatedRoom);
       expect(own).toMatchObject({ status: "ok", canEdit: true });
       expect(own.tags).toEqual(expect.arrayContaining(["editor", LIGHT_KEEPER_TAG]));
+      expect(own.tags).not.toContain(FIGURE_DIRECTOR_TAG);
       for (const room of [openRoom, otherGatedRoom]) {
         const other = await access(RUNNER, room);
         expect(other).toMatchObject({ status: "ok", canEdit: false });
