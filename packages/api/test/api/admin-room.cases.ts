@@ -499,9 +499,15 @@ export function registerAdminRoomCases() {
     });
 
     it("allows game moderators to direct figures without making them platform admins", async () => {
-      const [player] = await db.insert(schema.players).values({
-        authentikSub: "moderator-sub", email: "moderator@example.com", displayName: "Moderator", isGm: true,
-      }).returning();
+      const [player] = await db
+        .insert(schema.players)
+        .values({
+          authentikSub: "moderator-sub",
+          email: "moderator@example.com",
+          displayName: "Moderator",
+          isGm: true,
+        })
+        .returning();
       await createReadyCharacter(player!.id, "Moderator Cook");
       const response = await access({ userIdentifier: "moderator@example.com", playUri: room });
       expect(response.json().tags).toEqual(["editor", FIGURE_DIRECTOR_TAG, LIGHT_KEEPER_TAG]);

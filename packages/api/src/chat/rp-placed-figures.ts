@@ -101,11 +101,16 @@ interface FigureSelectionBridge {
   getSelected(): Promise<string[]>;
   select(ids: string[]): Promise<void>;
   onSelectionChanged: {
-    subscribe(listener: (selection: { ids: string[]; notice?: string }) => void): { unsubscribe(): void };
+    subscribe(listener: (selection: { ids: string[]; notice?: string }) => void): {
+      unsubscribe(): void;
+    };
   };
 }
 /** The map and list share a selection. Late reads cannot undo a newer choice. */
-export function figureSelectionLink(apply: (ids: string[]) => void, tell?: (notice: string) => void) {
+export function figureSelectionLink(
+  apply: (ids: string[]) => void,
+  tell?: (notice: string) => void,
+) {
   let bridge: FigureSelectionBridge | undefined;
   let subscription: { unsubscribe(): void } | undefined;
   let version = 0;
@@ -230,10 +235,13 @@ export function placedFiguresDesk(desk: {
   let linked = false;
   let enteringDirect = false;
   let needsSharedRefresh = false;
-  const selection = figureSelectionLink((ids) => {
-    setSelection(ids, false);
-    refreshShared();
-  }, (notice) => desk.say(notice));
+  const selection = figureSelectionLink(
+    (ids) => {
+      setSelection(ids, false);
+      refreshShared();
+    },
+    (notice) => desk.say(notice),
+  );
 
   function refreshShared(): void {
     if (busy || pendingLoads > 0 || isPressing || picking) {
@@ -248,6 +256,9 @@ export function placedFiguresDesk(desk: {
     if (linked || !bridge?.getSelected || !bridge?.select || !bridge?.onSelectionChanged) return;
     linked = true;
     selection.connect(bridge);
+    bridge.onReturnToList?.subscribe(() => {
+      document.getElementById("figure-act-direct-figures")?.focus();
+    });
   }
   function setSelection(ids: Iterable<string>, tellMap = true): void {
     const next = new Set(ids);
@@ -426,6 +437,7 @@ export function placedFiguresDesk(desk: {
       desk.say("Open this page from the town to pick a spot.");
       return null;
     }
+    const returnTo = document.activeElement?.id;
     desk.say(message);
     try {
       picking = choose({ look: "place", within: "room" });
@@ -437,6 +449,7 @@ export function placedFiguresDesk(desk: {
       return null;
     } finally {
       picking = null;
+      if (returnTo) document.getElementById(returnTo)?.focus();
       if (needsSharedRefresh) refreshShared();
     }
   }

@@ -40,6 +40,10 @@ const make = <K extends keyof HTMLElementTagNameMap>(tag: K, text?: string) => {
 const field = (node: EventTarget | null) =>
   node instanceof Element && !!node.closest("input, textarea, select, [contenteditable]");
 const isStaff = (room: DirectRoom | undefined) => !!room && canDirectFigures(room.tags);
+const refusal = (body: any, otherwise: string): string =>
+  [body?.message, body?.why, body?.error].find(
+    (value): value is string => typeof value === "string" && value.trim().length > 0,
+  ) ?? otherwise;
 export function directFigures(game: {
   visible(): VisibleFigure[];
   hit(x: number, y: number): string | undefined;
@@ -249,12 +253,20 @@ export function directFigures(game: {
       clearTimeout(timer);
     }
   }
+  function clearSpeech(): void {
+    pendingSay = undefined;
+    speechWarning = "";
+    line.value = "";
+    speaker.replaceChildren();
+    speakerKey = "";
+  }
   function invalidateReads(): void {
     readGeneration++;
     refreshing = undefined;
   }
   function loseAccess(notice = "You can no longer direct figures here. Check the list."): void {
     end();
+    clearSpeech();
     loaded = false;
     failed = true;
     roster = [];
@@ -358,7 +370,7 @@ export function directFigures(game: {
           ? current()
             ? ""
             : "Line sent."
-          : (answer.body.error ?? answer.body.why ?? "The line was refused.");
+          : refusal(answer.body, "The line was refused.");
         if (!current()) {
           if (!active)
             game.selected([...selected], sent ? "The earlier line was sent." : speechWarning);
@@ -383,8 +395,10 @@ export function directFigures(game: {
           sent
             ? doWhat === "say"
               ? "Line sent."
-              : (answer.body.done ?? "Done.")
-            : (answer.body.error ?? answer.body.why ?? "That order was refused."),
+              : doWhat === "walk"
+                ? "Move sent."
+                : (answer.body.done ?? "Done.")
+            : refusal(answer.body, "That order was refused."),
         );
     } catch {
       if (speech && pendingSay === speech && inRoom()) {
@@ -412,6 +426,8 @@ export function directFigures(game: {
       if (current()) {
         busy = false;
         changed(true);
+        if (document.activeElement === ground && (doWhat === "face" || doWhat === "walk"))
+          (doWhat === "face" ? face : move).focus();
       }
     }
     return sent;
@@ -478,7 +494,7 @@ export function directFigures(game: {
             ? names.length === 1
               ? `Stopped ${names[0]}.`
               : `Stopped the ${ids.length} figures picked on the map.`
-            : (answer.body.error ?? answer.body.why ?? "Stop was refused. Check the list."),
+            : refusal(answer.body, "Stop was refused. Check the list."),
         );
       }
     } catch {
@@ -584,6 +600,8 @@ export function directFigures(game: {
     (event) => {
       cancelledPointers.delete(event.pointerId);
       if (!active || game.blocked()) return;
+      ground.tabIndex = -1;
+      ground.focus({ preventScroll: true });
       pointers.add(event.pointerId);
       if (pointers.size > 1) {
         cancelGesture();
@@ -713,14 +731,17 @@ export function directFigures(game: {
         event.target instanceof Element && !!event.target.closest("button, summary, a");
       if (event.key === "Escape") {
         if (gesture || aim) {
+          const action = aim === "face" ? face : aim === "walk" ? move : undefined;
           cancelGesture();
           aim = undefined;
           tell("Cancelled.");
           render();
+          action?.focus();
         } else end();
       } else if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "a")
         select(
           screenFigures()
+            .filter(({ x, y }) => x >= 0 && y >= 0 && x < innerWidth && y < innerHeight)
             .filter(mayDirectFigure)
             .map(({ id }) => id),
         );
@@ -826,7 +847,7 @@ export function directFigures(game: {
           ? "No figures here. Go back to the list to add figures."
           : picked().some((figure) => !mayDirectFigure(figure))
             ? "Go back to the list to take over a figure before directing it."
-            : "Pick figures, then choose where they go. Drag a box to pick a group.",
+            : "Tap each figure or drag a box with the mouse. Drag with a finger to pan.",
       );
       render();
       (move.disabled ? list : move).focus();
@@ -840,8 +861,7 @@ export function directFigures(game: {
       end();
       visit++;
       stopping = undefined;
-      pendingSay = undefined;
-      speechWarning = "";
+      clearSpeech();
       room = now;
       roster = [];
       selected = [];
@@ -869,8 +889,7 @@ export function directFigures(game: {
       end();
       visit++;
       stopping = undefined;
-      pendingSay = undefined;
-      speechWarning = "";
+      clearSpeech();
       room = undefined;
       roster = [];
       selected = [];

@@ -130,12 +130,20 @@ const PACE_LAYER = "manytowns-pace";
 export function startScripts(world: World) {
   const frames = new Map<HTMLIFrameElement, Frame>();
   const isFigurePage = (from: Frame): boolean =>
-    !!place && frames.get(from.frame) === from && from.frame.isConnected &&
+    !!place &&
+    frames.get(from.frame) === from &&
+    from.frame.isConnected &&
     trustedFigurePage(place.pagesUrl, from.frame.src, place.me.tags);
   const directing = figureDirectingPage<Frame>({
     start: (ids, restore) => world.directFigures(ids, restore),
     stop: () => world.stopDirecting(),
-    aside: () => screen.pickMap(),
+    aside(owner) {
+      const restore = screen.pickMap();
+      return () => {
+        restore();
+        if (isFigurePage(owner)) fire("figure-list", undefined, [owner]);
+      };
+    },
     valid: isFigurePage,
   });
   let returnToPage: (() => void) | undefined;

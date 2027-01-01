@@ -650,9 +650,7 @@ export function stageOf(room: string, address: string): Stage {
       map
         .getPlayers()
         .some(
-          (one: RpgPlayer) =>
-            matchingPlayer(one, uuid) &&
-            canDirectFigures(visitOf.get(one)!.tags),
+          (one: RpgPlayer) => matchingPlayer(one, uuid) && canDirectFigures(visitOf.get(one)!.tags),
         ),
     visibilityRoom: room,
     copyVisibility(uuid, to) {

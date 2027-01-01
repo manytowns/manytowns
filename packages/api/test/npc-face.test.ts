@@ -32,6 +32,7 @@ beforeEach(async () => {
   state.refused = false;
   const config = loadConfig({
     ...TEST_REQUIRED_SECRETS,
+    PLAY_URL: "https://play.example.com/",
     ADMIN_API_TOKEN: TEST_ADMIN_API_TOKEN,
   } as NodeJS.ProcessEnv);
   app = Fastify();
@@ -133,4 +134,49 @@ it("refuses players and preserves the game server's refusal", async () => {
   const response = await face({ x: 96, y: 32 });
   expect(response.statusCode).toBe(409);
   expect(response.json().message).toBe("A figure changed. Check your selection.");
+});
+
+it.each([
+  ["GET", "/chat/npc/figures.json", "x-room-token"],
+  ["POST", "/chat/npc/figures", "x-room-token, content-type"],
+] as const)("lets only the play origin use %s %s from the map", async (method, url, headers) => {
+  const play = "https://play.example.com";
+  for (const origin of [play, "null", "https://other.example.com"]) {
+    const preflight = await app.inject({
+      method: "OPTIONS",
+      url,
+      headers: {
+        origin,
+        "access-control-request-method": method,
+        "access-control-request-headers": headers,
+      },
+    });
+    expect(preflight.statusCode).toBe(204);
+    expect(preflight.headers["access-control-allow-origin"]).toBe(
+      origin === play ? play : undefined,
+    );
+    if (origin === play) {
+      expect(preflight.headers["access-control-allow-methods"]).toBe(method);
+      expect(preflight.headers["access-control-allow-headers"]).toBe(headers);
+    }
+    const denied = await app.inject({
+      method,
+      url,
+      headers: { origin, "x-test-player": "player" },
+    });
+    expect(denied.statusCode).toBe(403);
+    expect(denied.headers["access-control-allow-origin"]).toBe(origin === play ? play : undefined);
+    expect(denied.headers["cache-control"]).toBe("private, no-store");
+  }
+  expect(state.calls).toEqual([]);
+  const allowed = await app.inject({
+    method,
+    url,
+    headers: { origin: play },
+    ...(method === "POST"
+      ? { payload: { do: "stop", ids: ["placed:one"], revisions: { "placed:one": 2 } } }
+      : {}),
+  });
+  expect(allowed.statusCode).toBe(200);
+  expect(allowed.headers["access-control-allow-origin"]).toBe(play);
 });

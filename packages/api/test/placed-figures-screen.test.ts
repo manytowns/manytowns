@@ -127,10 +127,16 @@ describe("the map and list selection", () => {
   it("delivers action feedback even while a selection publication is pending", async () => {
     const { bridge, changed } = map();
     const write = Promise.withResolvers<void>();
-    bridge.select.mockImplementationOnce(async (ids) => { await write.promise; changed(ids); });
+    bridge.select.mockImplementationOnce(async (ids) => {
+      await write.promise;
+      changed(ids);
+    });
     const applied: string[][] = [];
     const notices: string[] = [];
-    const link = figureSelectionLink((ids) => applied.push(ids), (notice) => notices.push(notice));
+    const link = figureSelectionLink(
+      (ids) => applied.push(ids),
+      (notice) => notices.push(notice),
+    );
     link.connect(bridge);
     await vi.waitFor(() => expect(applied).toEqual([[]]));
     const sent = link.publish(["new"]);
@@ -138,7 +144,8 @@ describe("the map and list selection", () => {
     changed(["old"], "Stopped.");
     expect(notices).toEqual(["Stopped."]);
     expect(applied).toEqual([[]]);
-    write.resolve(); await sent;
+    write.resolve();
+    await sent;
     expect(applied.at(-1)).toEqual(["new"]);
     link.disconnect();
   });

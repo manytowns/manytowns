@@ -44,7 +44,7 @@ import { roomAccessDecisionByPath } from "../registry/db-registry.ts";
 import { classifyMapStorageRoomPathname } from "../registry/room-path.ts";
 import { registerFigureReportPage } from "./figure-report.ts";
 import { gameScreenHtml, SCREEN_LOOK } from "./game-screen.ts";
-import { answerPreflight, forScript } from "./map-script.ts";
+import { answerPreflight, forScript, ROOM_TOKEN_HEADER } from "./map-script.ts";
 
 const UUID = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/iu;
 
@@ -158,7 +158,32 @@ export function registerNpcRoutes(
     return result;
   }
 
+  // The map runs at the play origin, outside the NPC page. Only its roster
+  // and orders need cross-origin access. Both still require a staff room token.
+  const playOrigin = new URL(config.playUrl).origin;
+  function forMap(request: FastifyRequest, reply: FastifyReply): void {
+    reply.header("vary", `Origin, ${ROOM_TOKEN_HEADER}`);
+    if (request.headers.origin === playOrigin && playOrigin !== "null")
+      reply.header("access-control-allow-origin", playOrigin);
+  }
+  for (const [path, method] of [
+    ["/chat/npc/figures.json", "GET"],
+    ["/chat/npc/figures", "POST"],
+  ] as const) {
+    app.options(path, async (request, reply) => {
+      forMap(request, reply);
+      return reply
+        .header("access-control-allow-methods", method)
+        .header(
+          "access-control-allow-headers",
+          method === "POST" ? `${ROOM_TOKEN_HEADER}, content-type` : ROOM_TOKEN_HEADER,
+        )
+        .code(204)
+        .send();
+    });
+  }
   app.get("/chat/npc/figures.json", async (request, reply) => {
+    forMap(request, reply);
     const session = await signedIn(request, reply);
     if (!session) return reply;
     if (!runsGames(session.player)) return reply.code(403).send({ error: "staff_only" });
@@ -292,6 +317,7 @@ export function registerNpcRoutes(
     ) => Promise<{ done?: string; go?: string; offer?: unknown; createdIds?: string[] } | void>,
   ): void {
     app.post<{ Body: Body | null }>(`/chat/npc${path}`, async (request, reply) => {
+      if (path === "/figures") forMap(request, reply);
       const session = await signedIn(request, reply);
       if (!session) return reply;
       const { player } = session;

@@ -25,6 +25,8 @@ const figure = (revision: number, isWalking = false) => ({
 });
 
 function fixture() {
+  let focused: Node | undefined;
+  const visible: { id: string; at: { x: number; y: number } }[] = [];
   const nodes: Node[] = [];
   class Node {
     children: Node[] = [];
@@ -56,7 +58,9 @@ function fixture() {
       this.listeners.set(type, [...(this.listeners.get(type) ?? []), listener]);
     }
     setAttribute() {}
-    focus() {}
+    focus() {
+      focused = this;
+    }
     closest() {
       return null;
     }
@@ -94,6 +98,8 @@ function fixture() {
       throw new Error(name);
     },
     document: { body, createElement: (tag: string) => new Node(tag), getElementById: () => ground },
+    innerWidth: 320,
+    innerHeight: 600,
     Element: Node,
     Option: class extends Node {
       constructor(name: string, value: string) {
@@ -125,7 +131,7 @@ function fixture() {
       ),
   });
   const director = exports.directFigures({
-    visible: () => [],
+    visible: () => visible,
     hit: () => undefined,
     blocked: () => false,
     hold: (on: boolean) => holds.push(on),
@@ -152,9 +158,17 @@ function fixture() {
     nodes,
     button: (name: string) =>
       nodes.find((node) => node.tag === "button" && node.textContent === name)!,
-    key: (key: string) => {
+    visible,
+    focused: () => focused,
+    key: (key: string, ctrlKey = false) => {
       for (const listener of events.get("keydown") ?? [])
-        listener({ key, target: ground, preventDefault() {}, stopImmediatePropagation() {} });
+        listener({
+          key,
+          ctrlKey,
+          target: ground,
+          preventDefault() {},
+          stopImmediatePropagation() {},
+        });
     },
     poll: () => polls[0]!(),
   };
@@ -182,6 +196,16 @@ test("new panel selections survive an inactive cached empty roster", async () =>
   assert.equal(await entering, true);
   assert.deepEqual(Array.from(f.director.selected()), [id]);
   assert.equal(f.button("Move").disabled, false);
+});
+
+test("a dialogue draft stays through the list but clears when the room changes", async () => {
+  const f = await started();
+  const line = f.nodes.find((node) => node.id === "direct-line")!;
+  line.value = "For this scene.";
+  f.button("Back to list").fire("click");
+  assert.equal(line.value, "For this scene.");
+  f.director.enter({ ...f.room, url: "https://play.example.com/other" });
+  assert.equal(line.value, "");
 });
 
 test("an old background snapshot cannot supply post-order revisions", async () => {
@@ -271,6 +295,21 @@ test("an HTTP5xx dialogue reply is uncertain and retains the draft without retry
   assert.equal(f.requests.filter((request) => request.body?.do === "say").length, 1);
 });
 
+test("a refused map order explains the server's reason instead of its error code", async () => {
+  const f = await started();
+  f.button("Move").fire("click");
+  f.key("Enter");
+  f.requests.at(-1)!.reply(200, { figures: [figure(1)] });
+  await tick();
+  f.requests
+    .at(-1)!
+    .reply(409, { error: "refused", message: "There is no clear way to that spot." });
+  await tick();
+  f.requests.at(-1)!.reply(200, { figures: [figure(1)] });
+  await tick();
+  assert.ok(f.nodes.some((node) => node.textContent === "There is no clear way to that spot."));
+});
+
 test("losing access ends directing and tells the restored list", async () => {
   const f = await started();
   f.poll();
@@ -351,4 +390,24 @@ test("closing while a confirmed line's metadata reloads still clears the deliver
   await tick();
   assert.equal(line.value, "");
   assert.match(f.notices.at(-1)!.notice!, /earlier line was sent/);
+});
+
+test("select all skips figures outside the current viewport", async () => {
+  const f = await started();
+  f.visible.push({ id, at: { x: 320, y: 100 } }, { id: "placed:two", at: { x: 90, y: 100 } });
+  f.poll();
+  f.requests.at(-1)!.reply(200, { figures: [figure(1), { ...figure(1), id: "placed:two" }] });
+  await tick();
+  f.key("a", true);
+  assert.deepEqual(Array.from(f.director.selected()), ["placed:two"]);
+});
+
+test("cancelling a keyboard target returns focus to the action before leaving the map", async () => {
+  const f = await started();
+  f.button("Face here").fire("click");
+  f.key("Escape");
+  assert.equal(f.focused(), f.button("Face here"));
+  assert.equal(f.director.active(), true);
+  f.key("Escape");
+  assert.equal(f.director.active(), false);
 });
