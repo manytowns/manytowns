@@ -642,7 +642,8 @@ if (placed.ok && placed.createdIds) {
 - Taking over several figures works for all of them or for none.
 - Walking uses the townsfolk's route finder. A group spreads into separate nearby tiles. Each step
   checks the room again, so a door shut along the way stops a figure when no clear route remains.
-  A walking order starts a journey; look at `isWalking` and `why` to learn how it ended.
+  The answer to a walking order comes as it sets off. Ask `figures.in()` where it got to. Whether it still walks, and
+  `why` it stopped short, is in the answer to any later order in that room, until that figure gets an order itself.
 - The limits are eight figures per staff member and sixteen per room, including figures somebody stepped into.
   Staff placements stay while their owner is signed on. They leave fifteen minutes after the owner
   goes, unless another staff member takes over. Server placements stay until removed.
