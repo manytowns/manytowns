@@ -8,11 +8,10 @@ import express from "express";
 import type { Point } from "../world/room";
 import type { Facing } from "./cast";
 import type { Part, Stage } from "./npc-line";
+import { followRoute } from "./figure-route.ts";
 import type { Settings } from "./settings";
 import { isSame } from "./staff-line.ts";
 
-/** In pixels a second: an easy walk. */
-const PACE = 110;
 const STEP_MS = 200;
 /** Without a word from our server for this long, they go. */
 const FORGOTTEN_MS = 4 * 60_000;
@@ -53,8 +52,6 @@ export function readOrders(body: any): Orders | null {
   return isWhole ? { room, who, steps } : null;
 }
 
-const facing = (dx: number, dy: number): Facing =>
-  Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? "RIGHT" : "LEFT") : dy > 0 ? "DOWN" : "UP";
 const pause = (ms: number) => new Promise((done) => setTimeout(done, ms));
 
 export function walkOns(open: (address: string) => Promise<Stage>) {
@@ -64,16 +61,6 @@ export function walkOns(open: (address: string) => Promise<Stage>) {
     heardAt: number;
   }
   const inside = new Map<string, One>();
-
-  async function walk(part: Part, one: One, from: Point, to: Point): Promise<void> {
-    const [dx, dy] = [to.x - from.x, to.y - from.y];
-    const steps = Math.ceil(Math.hypot(dx, dy) / ((PACE * STEP_MS) / 1000));
-    for (let step = 1; step <= steps && !one.isGone; step += 1) {
-      const way = step / steps;
-      part.move({ x: from.x + dx * way, y: from.y + dy * way }, facing(dx, dy));
-      await pause(STEP_MS);
-    }
-  }
 
   async function play(one: One, { room, who }: Orders): Promise<void> {
     const stage = await open(room);
@@ -85,8 +72,17 @@ export function walkOns(open: (address: string) => Promise<Stage>) {
         const step = one.steps.shift();
         if (!step) await pause(STEP_MS);
         else if ("go" in step) {
-          await walk(part, one, at, step.go);
-          at = step.go;
+          const why = await followRoute(
+            stage,
+            part,
+            at,
+            step.go,
+            () => !one.isGone,
+            (there) => {
+              at = there;
+            },
+          );
+          if (why) part.tell("manytowns-figure-stopped", { id: who.uuid, why });
         } else if ("say" in step) part.say(step.say);
         else if ("tell" in step) part.tell(step.tell.name, step.tell.data);
         else if ("wait" in step) await pause(Math.min(step.wait, LONGEST_WAIT_MS));
@@ -118,7 +114,7 @@ export function walkOns(open: (address: string) => Promise<Stage>) {
         const orders = readOrders(request.body);
         if (!orders) return reply.sendStatus(400);
         this.order(orders);
-        reply.sendStatus(202);
+        reply.status(202).json({ id: orders.who.uuid });
       });
     },
   };

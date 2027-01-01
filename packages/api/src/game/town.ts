@@ -170,11 +170,19 @@ export interface TownRules {
     ): Promise<ReadonlyMap<string, Record<string, unknown>>>;
     /** More for the page as a whole. */
     view?(isStaff: boolean): Record<string, unknown>;
-    /** Why nobody can step into somebody in town, in words, such as that they are dead. */
+    /** Why this player cannot step into an NPC, including cast and ready-made kinds. */
     whyNotPlay?(
       npc: { id: string; name: string },
       game: { id: string; name: string } | undefined,
+      playerId: string,
     ): Promise<string | null>;
+    /** After somebody steps in or out. Default: nothing more happens. */
+    played?(change: {
+      playerId: string;
+      npc: { id: string | null; name: string };
+      action: "in" | "out";
+      why: "player" | "staff" | "game-over" | "gone" | "died";
+    }): Promise<void> | void;
     /** What whoever plays an NPC can do on the page, by name. */
     acts?: Readonly<Record<string, NpcAct>>;
     /** What only staff can. */

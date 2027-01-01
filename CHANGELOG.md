@@ -2,6 +2,29 @@
 
 What changed for people who play or run a game, newest first.
 
+## [Unreleased] (follows 0.4.2)
+
+### Changed
+
+- **To update:** the database stays as it is, and no map has to be built again. A game with Anytown's `start.sh` and
+  `docker-compose.blank.yml`, or with the light world, has nothing to do for sign-in.
+- **A game that leaves `docker-compose.blank.yml` out** makes its sign-in containers anew, so that they read the new list
+  of addresses: `docker compose up -d --force-recreate authentik-worker authentik-server`.
+- **A game with its own copy of `app-forward-auth.yaml`, or its own sign-in,** lets these through: `/chat/npc/report`,
+  `/chat/npc/place`, `/chat/npc/figures`, `/chat/npc/figures.json` and `/chat/npc/figure/in`. Without them staff can't
+  place figures.
+- **A game that sends people in with `POST /walk-ons`:** they now walk around walls, furniture and shut doors, and stay
+  where they are when there is no way. Check where yours start and where they go.
+- **A game that answers `npcs.whyNotPlay`:** it is now asked about cast members and ready-made kinds too. Answer `null`
+  for an id you don't know.
+
+### Added
+
+- Staff can place several NPC figures in a room, move them around walls and shut doors, and step in or out where
+  they stand. Games can place and direct figures too; reports name who placed and last moved them.
+- A game can ask `figures.canSee` about somebody by their `id`, and a placed figure keeps its `id` while it is played or
+  taken over.
+
 ## [0.4.2] - 2026-12-31
 
 ### Changed

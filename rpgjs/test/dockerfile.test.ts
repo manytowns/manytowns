@@ -6,7 +6,7 @@ import { test } from "node:test";
 
 const game = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
-const withEnding = (path: string) => `${path.replace(/\.ts$/u, "")}.ts`;
+const withEnding = (path: string) => `${path.replace(/\.[tj]s$/u, "")}.ts`;
 
 // Its image has nothing of the other packages, so a new import builds here and fails there.
 test("the image gets every file the game takes from another package", () => {

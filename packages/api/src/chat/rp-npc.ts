@@ -10,6 +10,7 @@
  * its parts, such as a sheet.
  */
 import { plain } from "./rp-names.ts";
+import { placedFiguresDesk } from "./rp-placed-figures.ts";
 import {
   byId as $,
   closeOnEscape,
@@ -77,6 +78,8 @@ export interface NpcTurn {
 
 /** What a player's game is told when it says it is still here. */
 export interface NpcHere {
+  /** A placed figure being played; stepping out first offers where to leave it. */
+  playingPlaced?: string | null;
   isStaff: boolean;
   playing: { id: string; npc: string | null; name: string } | null;
   /** Set when the page is showing the wrong person. */
@@ -272,6 +275,19 @@ export function startNpcs<N extends NpcEntry = NpcEntry, A extends NpcAnswer = N
   /** The answer is the game's as much as the engine's, so its parts read it as their own. */
   const extras = add(desk) as NpcExtras<NpcEntry, NpcAnswer>;
 
+  const placed = placedFiguresDesk({
+    say,
+    draw,
+    send,
+    saveNote,
+    tellRoom,
+    showFigures: () => show(null),
+    addFigures: () => {
+      const search = document.getElementById("find");
+      search?.scrollIntoView({ block: "start" });
+      search?.focus({ preventScroll: true });
+    },
+  });
   const entry = () => answer.npcs.find(({ id }) => id === open);
 
   function say(text: string): void {
@@ -304,6 +320,7 @@ export function startNpcs<N extends NpcEntry = NpcEntry, A extends NpcAnswer = N
       return true;
     }
     if (next) take(next);
+    if (answer.isStaff) await placed.load();
     if (done) say(done);
     draw();
     return true;
@@ -367,7 +384,9 @@ export function startNpcs<N extends NpcEntry = NpcEntry, A extends NpcAnswer = N
             : title;
       return [el("div", "", el("h3", "", heading), ...rows.map(row))];
     });
-    return shown.length > 0 ? shown : [el("p", "dim", "Nobody by that name.")];
+    return shown.length > 0
+      ? shown
+      : [el("p", "dim", answer.isStaff ? "No NPC by that name." : "Nobody by that name.")];
   }
 
   function list(): HTMLElement[] {
@@ -375,15 +394,17 @@ export function startNpcs<N extends NpcEntry = NpcEntry, A extends NpcAnswer = N
     const input = el("input");
     input.id = "find";
     input.type = "search";
-    input.placeholder = "Find someone";
-    input.setAttribute("aria-label", "Find someone");
+    input.placeholder = "Find an NPC to place";
+    input.setAttribute("aria-label", "Find an NPC to place");
     input.value = find;
     const results = el("div", "shelves", ...shelves());
     input.addEventListener("input", () => {
       find = input.value;
       results.replaceChildren(...shelves());
     });
-    return [input, results];
+    const catalog = el("section", "", el("h3", "", "Add figures"), input, results);
+    catalog.setAttribute("aria-label", "Add figures");
+    return [placed.controls(), catalog];
   }
 
   // ── One of them ──
@@ -401,6 +422,7 @@ export function startNpcs<N extends NpcEntry = NpcEntry, A extends NpcAnswer = N
 
   function actions(npc: NpcEntry): HTMLElement {
     const isMine = npc.playing.some(({ isYou }) => isYou);
+    if (isMine && answer.isStaff && placed.isPlaying()) return placed.stepOut();
     if (isMine) {
       const out = button("go", "Step out", () => {
         void saveNote().then(() => send("/out", {}));
@@ -421,7 +443,7 @@ export function startNpcs<N extends NpcEntry = NpcEntry, A extends NpcAnswer = N
     const acts = el(
       "div",
       "acts",
-      button("go", "Step in", () => void stepIn(npc)),
+      button(answer.isStaff ? "btn" : "go", "Step in", () => void stepIn(npc)),
     );
     if (npc.invents) {
       const again = () =>
@@ -656,9 +678,22 @@ export function startNpcs<N extends NpcEntry = NpcEntry, A extends NpcAnswer = N
     if (isMine && npc.places > 1 && answer.playing) {
       about.append(el("p", "", "You are ", el("b", "", answer.playing.name), "."));
     }
+    const inRoom = answer.isStaff && !isMine ? placed.fixedFigure(npc) : undefined;
+    const canPlace =
+      answer.isStaff &&
+      !isMine &&
+      !extras.isOver?.(npc) &&
+      !(npc.places === 1 && npc.playing.length > 0);
     const parts = [
       el("div", "top", picture(npc.invents ? (face?.picture ?? null) : npc.picture), about),
-      actions(npc),
+      ...(inRoom
+        ? [
+            box(
+              "In this room",
+              button("go", "Manage figure", () => placed.manageFigure(inRoom.id), "manage-figure"),
+            ),
+          ]
+        : [...(canPlace ? [placed.placement(npc, offer)] : []), actions(npc)]),
       ...(extras.parts?.(npc, answer) ?? []),
     ];
     if (npc.howToPlay) parts.push(box("How to play", el("p", "play", npc.howToPlay)));
@@ -676,7 +711,7 @@ export function startNpcs<N extends NpcEntry = NpcEntry, A extends NpcAnswer = N
     $("title").textContent =
       npc && form ? form.title : (npc?.name ?? (answer.isStaff ? "Play an NPC" : "Your NPCs"));
     $("back").hidden = !npc || form !== null || (!answer.isStaff && answer.npcs.length < 2);
-    if (answer.npcs.length === 0) {
+    if (answer.npcs.length === 0 && !answer.isStaff) {
       showScreenMessage([
         "No NPC assigned to you",
         "Staff can assign you one to play while a game is on.",
@@ -701,6 +736,7 @@ export function startNpcs<N extends NpcEntry = NpcEntry, A extends NpcAnswer = N
       return;
     }
     take(result.body);
+    if (answer.isStaff) await placed.load();
     const name = wanted.startsWith("name=") ? plain(wanted.slice(5)) : null;
     open =
       answer.npcs.find((npc) =>
@@ -713,6 +749,8 @@ export function startNpcs<N extends NpcEntry = NpcEntry, A extends NpcAnswer = N
   async function lookAgain(): Promise<void> {
     const isInUse = () =>
       busy ||
+      isPressing ||
+      placed.isBusy() ||
       !answer ||
       note !== null ||
       isEditing ||
@@ -721,19 +759,33 @@ export function startNpcs<N extends NpcEntry = NpcEntry, A extends NpcAnswer = N
       document.hidden ||
       document.querySelector("#body details[open]") !== null ||
       document.activeElement?.matches("input, select, textarea") ||
-      [...document.querySelectorAll<HTMLSelectElement>("#body select")].some(({ value }) => value);
+      [
+        ...document.querySelectorAll<HTMLSelectElement>("#body select:not([data-figure-control])"),
+      ].some(({ value }) => value);
     if (isInUse()) return;
     const result = await fetchScreen<NpcAnswer>("/chat/npc.json");
     if (result.state !== "ok" || isInUse()) return;
+    const figuresChanged =
+      answer.isStaff && !document.getElementById("figure-controls") ? await placed.load() : false;
+    if (isInUse()) return;
     // The person on offer is new every time; the one being looked at stays.
     const next = { ...result.body, offer: offer ?? result.body.offer };
-    if (JSON.stringify(next) === JSON.stringify({ ...answer, offer })) return;
+    if (!figuresChanged && JSON.stringify(next) === JSON.stringify({ ...answer, offer })) return;
     const focused = document.activeElement?.id;
+    const scroll = $("body").scrollTop;
     take(next);
     draw();
+    $("body").scrollTop = scroll;
     if (focused) document.getElementById(focused)?.focus();
   }
 
+  // A refresh must not move a button between a finger going down and its click.
+  let isPressing = false;
+  document.addEventListener("pointerdown", () => (isPressing = true), true);
+  const released = () => window.setTimeout(() => (isPressing = false), 0);
+  document.addEventListener("pointerup", released, true);
+  document.addEventListener("pointercancel", released, true);
+  window.addEventListener("blur", () => (isPressing = false));
   window.setInterval(() => void lookAgain(), LOOK_AGAIN_MS);
   $("back").addEventListener("click", () => show(null));
   window.addEventListener("pagehide", () => void saveNote());

@@ -1,5 +1,7 @@
 import Fastify from "fastify";
 import { describe, expect, it, vi } from "vitest";
+import type { ApiConfig } from "../config.ts";
+import { TEST_ADMIN_API_TOKEN } from "../../test/internal-secret-fixture.ts";
 import {
   registerNpcRuntimeSupervisorRoutes,
   type NpcRuntimeRosterRecord,
@@ -46,6 +48,7 @@ function runtime(overrides: Partial<NpcRuntimeRosterRecord> = {}): NpcRuntimeRos
 async function buildTestApp(
   rows: NpcRuntimeRosterRecord[] = [runtime()],
   npcPlayerUuids: string[] = ["wa-npc-wick"],
+  config: Partial<Pick<ApiConfig, "gameAdmin">> = {},
 ) {
   const updates: Array<{ key: string; patch: NpcRuntimeStatusPatch }> = [];
   const service: NpcRuntimeSupervisorService = {
@@ -63,6 +66,9 @@ async function buildTestApp(
     app,
     {
       npcSupervisorToken: TOKEN,
+      adminApiToken: TEST_ADMIN_API_TOKEN,
+      playUrl: "https://play.example.com",
+      ...config,
     },
     service,
   );
@@ -71,6 +77,93 @@ async function buildTestApp(
 }
 
 describe("NPC runtime supervisor API", () => {
+  it("pauses placed sources and resumes them after removal or a game-server restart", async () => {
+    const ordinary = runtime();
+    const held = runtime({
+      key: "held",
+      characterId: "a1506fd3-77af-4445-b5d1-997fdba3b328",
+      possessed: true,
+    });
+    let sources: string[] = [];
+    const requests: any[] = [];
+    const rpc = vi.spyOn(globalThis, "fetch").mockImplementation(async (url, init) => {
+      requests.push({
+        url: String(url),
+        body: JSON.parse(String(init?.body)),
+        authorization: new Headers(init?.headers).get("authorization"),
+      });
+      return Response.json({ answer: { characterIds: sources, npcIds: [] } });
+    });
+    const { app } = await buildTestApp([ordinary, held], [], {
+      gameAdmin: {
+        httpUrl: "https://game.example.com",
+        webSocketUrl: "",
+        adminApiToken: "",
+        adminSocketsToken: "",
+      },
+    });
+    try {
+      for (const paused of [false, true, false, true, false]) {
+        sources = paused ? [ordinary.characterId.toUpperCase()] : [];
+        const response = await app.inject({
+          method: "GET",
+          url: "/internal/npc-runtimes",
+          headers: { authorization: `Bearer ${TOKEN}` },
+        });
+        expect(response.statusCode).toBe(200);
+        const rows = response.json().runtimes;
+        expect(rows.map((row: any) => row.possessed)).toEqual([paused, true]);
+        expect(rows.map((row: any) => row.restartCount)).toEqual([1, 1]);
+        expect(rows.map((row: any) => row.enabled)).toEqual([true, true]);
+      }
+      expect(ordinary.possessed).toBe(false);
+      expect(held.possessed).toBe(true);
+      expect(requests).toHaveLength(5);
+      expect(requests[0]).toEqual({
+        url: "https://game.example.com/figures",
+        authorization: TEST_ADMIN_API_TOKEN,
+        body: { room: "https://play.example.com", ask: "npc sources" },
+      });
+    } finally {
+      rpc.mockRestore();
+      await app.close();
+    }
+  });
+
+  it.each(["unavailable", "malformed"])(
+    "does not unpause sources when the game-server read is %s",
+    async (failure) => {
+      const rpc = vi
+        .spyOn(globalThis, "fetch")
+        .mockImplementation(async () =>
+          failure === "unavailable"
+            ? new Response("Unavailable", { status: 503 })
+            : Response.json({ answer: { characterIds: null } }),
+        );
+      const { app } = await buildTestApp([runtime()], [], {
+        gameAdmin: {
+          httpUrl: "https://game.example.com",
+          webSocketUrl: "",
+          adminApiToken: "",
+          adminSocketsToken: "",
+        },
+      });
+      try {
+        const response = await app.inject({
+          method: "GET",
+          url: "/internal/npc-runtimes",
+          headers: { authorization: `Bearer ${TOKEN}` },
+        });
+        expect(response.statusCode).toBe(503);
+        expect(response.json()).toMatchObject({ error: "npc_sources_unavailable" });
+        expect(response.json()).not.toHaveProperty("runtimes");
+      } finally {
+        rpc.mockRestore();
+        await app.close();
+      }
+    },
+  );
+
   it("requires its dedicated bearer token and keeps responses private", async () => {
     const { app, service } = await buildTestApp();
     const missing = await app.inject({ method: "GET", url: "/internal/npc-runtimes" });

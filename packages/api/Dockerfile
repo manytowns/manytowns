@@ -34,6 +34,7 @@ COPY packages/spatial-bot/src/scenario-studio.ts packages/spatial-bot/src/scenar
 COPY packages/api packages/api
 # Shared soundscape validation and the homepage's spatial voice model are also used by the API.
 COPY rpgjs/package.json rpgjs/package.json
+COPY rpgjs/src/shared/placed-figures.ts rpgjs/src/shared/placed-figures.ts
 COPY rpgjs/src/shared/soundscape.ts rpgjs/src/shared/soundscape.ts
 COPY rpgjs/src/shared/spatial-audio.ts rpgjs/src/shared/spatial-audio.ts
 COPY rpgjs/src/shared/sound-paths.ts rpgjs/src/shared/sound-paths.ts

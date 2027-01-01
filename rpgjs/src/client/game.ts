@@ -608,7 +608,8 @@ export async function play(
     places: () => Object.fromEntries(people().map(([id, one]) => [id, toMiddle(footOf(one))])),
     hideBodies: (ids) => moves.fight(ids),
     offerFor: (id) => fallen.offerFor(id),
-    choose: (look) => places.choose(look),
+    choose: (look, within) => places.choose(look, within),
+    cancelChoice: () => places.leave(),
   });
   const held = {
     ...{ byScript: false, byDragger: false, byPlacing: false, byDoor: false, byCrossing: false },
@@ -648,7 +649,11 @@ export async function play(
   });
   const places = placing({
     me: () => middle(),
-    reached: (at) => {
+    reached: (at, within) => {
+      if (within === "room") {
+        const { width, height } = here.map;
+        return at.x >= 0 && at.y >= 0 && at.x < width * TILE && at.y < height * TILE ? "ok" : "far";
+      }
       const me = middle();
       return me ? reached(here.doors.sound(), me, at, here.map) : "far";
     },

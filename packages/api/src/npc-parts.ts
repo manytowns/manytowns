@@ -25,7 +25,17 @@ import { currentGame } from "./game-host.ts";
 import { findOrCreatePlayerByIdentifier, nameForOthers } from "./identity.ts";
 import { getCatalog } from "./lpc-catalog.ts";
 import { NpcError } from "./npc-error.ts";
-import { endPlays, holdStage, standingPlay, sweepQuietPlays, type DbLike } from "./npc-plays.ts";
+import { npcSourceUuid } from "./npc-source.ts";
+import {
+  endPlays,
+  holdStage,
+  standingPlay,
+  sweepQuietPlays,
+  playTransaction,
+  tellPlay,
+  type DbLike,
+  type PlayNotice,
+} from "./npc-plays.ts";
 import { isUniqueViolation } from "./routes/manager/write-errors.ts";
 import { materializeGeneratedAppearance } from "./routes/viewer/creator-input.ts";
 import { characterAvatarPreviewUrl } from "./woka.ts";
@@ -375,6 +385,57 @@ const bodyOf = ({ npcs }: NpcGame, part: Pick<Part, "kind" | "kitNpc">, name: st
   look: npcs?.look?.({ name, kind: part.kind, card: part.kitNpc?.card ?? null }) ?? null,
 });
 
+/** A browser names a part; its name, body and picture are always chosen here. */
+export async function bodyToPlace(
+  db: Db,
+  rules: NpcGame,
+  player: NpcPlayer,
+  npc: string,
+  character?: string,
+): Promise<{
+  npcId: string;
+  characterId: string;
+  name: string;
+  single: boolean;
+  sourceUuid?: string;
+}> {
+  if (!runsGames(player)) throw new NpcError("Only staff can do that.");
+  const { part } = await findPart(db, rules, player, npc, new Date());
+  const single = part.places === 1;
+  if (
+    single &&
+    (await db.query.npcPlays.findFirst({
+      columns: { id: true },
+      where: and(eq(npcPlays.partId, part.id), standingPlay),
+    }))
+  )
+    throw new NpcError("Somebody is playing them now.");
+  if (part.characterId) {
+    const sourceUuid = part.runtimeId ? await npcSourceUuid(db, part.characterId) : undefined;
+    if (part.runtimeId && !sourceUuid) throw new NpcError("Their own figure is not ready yet.");
+    return {
+      npcId: part.id,
+      characterId: part.characterId,
+      name: part.name,
+      single,
+      ...(sourceUuid && { sourceUuid }),
+    };
+  }
+  if (part.invents) {
+    const free = await freePeople(db);
+    const bodies = await bodiesFor(
+      db,
+      free.map((name) => bodyOf(rules, part, name)),
+    );
+    const chosen = [...bodies].find(([, id]) => id === character);
+    if (!chosen) throw new NpcError("Pick someone from the list first.");
+    return { npcId: part.id, characterId: chosen[1], name: chosen[0], single };
+  }
+  const name = placeName(part, 1);
+  const bodies = await bodiesFor(db, [bodyOf(rules, part, name)]);
+  return { npcId: part.id, characterId: bodies.get(name)!, name: part.name, single };
+}
+
 /** How a new body looks. The seed settles whatever its look leaves open. */
 function dress({ name, look }: Body, seed: string, registryRows: readonly AvatarRegistryRecord[]) {
   const { drawn, skin } = look ?? {};
@@ -456,7 +517,7 @@ export async function bodiesFor(db: Db, bodies: Body[]): Promise<Map<string, str
     const id = randomUUID();
     const { name } = body;
     const appearance = dress(body, id, registryRows);
-    await db.transaction(async (tx) => {
+    await playTransaction(db, async (tx) => {
       const [made] = await tx
         .insert(characters)
         .values({ id, playerId, name })
@@ -621,7 +682,7 @@ export async function npcAnswer(
   player: NpcPlayer,
   now = new Date(),
 ): Promise<NpcAnswer> {
-  await sweepQuietPlays(db);
+  await sweepQuietPlays(db, rules.npcs?.played);
   const isStaff = runsGames(player);
   const { game, castFrom, parts } = await loadStable(db, rules, now);
   const assignments = await loadAssignments(db, game);
@@ -847,6 +908,8 @@ export interface StepIn {
   at: Spot | null;
   /** The page of the room they are in. */
   roomPath: string;
+  /** Only from the game server's placed-figure record, never a browser body. */
+  placed?: { id: string; characterId: string; name: string };
 }
 
 export async function stepIn(
@@ -855,13 +918,13 @@ export async function stepIn(
   player: NpcPlayer,
   step: StepIn,
   now = new Date(),
-): Promise<NpcTurn> {
-  await sweepQuietPlays(db);
+): Promise<NpcTurn & { playId: string }> {
+  await sweepQuietPlays(db, rules.npcs?.played);
   const { part, game } = await findPart(db, rules, player, step.npc, now);
   if (!runsGames(player) && !isOn(game, now)) {
     throw new NpcError("You can step in when the game is on.");
   }
-  const why = part.isTown && (await rules.npcs?.whyNotPlay?.(part, startedGame(game, now)));
+  const why = await rules.npcs?.whyNotPlay?.(part, startedGame(game, now), player.id);
   if (why) throw new NpcError(why);
   const busy = new NpcError(
     part.places > 1
@@ -869,7 +932,18 @@ export async function stepIn(
       : `Somebody else is playing ${part.name} right now.`,
   );
   let choices: { id: string; name: string }[];
-  if (part.characterId) {
+  if (step.placed && runsGames(player)) {
+    if (part.isTown || part.places === 1) {
+      choices = [{ id: step.placed.characterId, name: step.placed.name }];
+    } else {
+      const names = Array.from({ length: part.places }, (_, index) => placeName(part, index + 1));
+      const bodies = await bodiesFor(
+        db,
+        names.map((name) => bodyOf(rules, part, name)),
+      );
+      choices = names.map((name) => ({ id: bodies.get(name)!, name: step.placed!.name }));
+    }
+  } else if (part.characterId) {
     choices = [{ id: part.characterId, name: part.name }];
   } else if (part.invents) {
     const free = await freePeople(db);
@@ -890,8 +964,8 @@ export async function stepIn(
     choices = names.map((name) => ({ id: bodies.get(name)!, name }));
   }
   try {
-    return await db.transaction(async (tx) => {
-      await endPlays(tx, [player.id], "player");
+    const turn = await playTransaction(db, async (tx) => {
+      await endPlays(tx, [player.id], "player", rules.npcs?.played);
       const taken = new Set(
         (
           await tx
@@ -902,6 +976,18 @@ export async function stepIn(
       );
       const choice = choices.find(({ id }) => !taken.has(id));
       if (!choice) throw busy;
+      if (step.placed && choice.id !== step.placed.characterId) {
+        const source = await tx.query.characterAppearance.findFirst({
+          where: eq(schema.characterAppearance.characterId, step.placed.characterId),
+        });
+        if (source) {
+          const { characterId: _sourceId, ...look } = source;
+          await tx
+            .update(schema.characterAppearance)
+            .set({ ...look, updatedAt: new Date() })
+            .where(eq(schema.characterAppearance.characterId, choice.id));
+        }
+      }
       if (part.places > 1) {
         const [count] = await tx
           .select({ playing: sql<number>`count(*)::int` })
@@ -915,19 +1001,29 @@ export async function stepIn(
         where: and(eq(npcPlays.playerId, player.id), sql`${npcPlays.endedAt} = now()`),
       });
       const arrive = step.at ?? step.own;
-      await tx.insert(npcPlays).values({
-        partId: part.id,
-        playerId: player.id,
-        characterId: choice.id,
-        name: choice.name,
-        roomPath: before?.roomPath ?? step.roomPath,
-        ownX: before ? before.ownX : step.own?.x,
-        ownY: before ? before.ownY : step.own?.y,
-        arriveX: arrive?.x,
-        arriveY: arrive?.y,
-      });
-      return { name: choice.name, roomPath: step.roomPath };
+      const [play] = await tx
+        .insert(npcPlays)
+        .values({
+          partId: part.id,
+          playerId: player.id,
+          characterId: choice.id,
+          name: choice.name,
+          roomPath: before?.roomPath ?? step.roomPath,
+          ownX: before ? before.ownX : step.own?.x,
+          ownY: before ? before.ownY : step.own?.y,
+          arriveX: arrive?.x,
+          arriveY: arrive?.y,
+        })
+        .returning({ id: npcPlays.id });
+      return { name: choice.name, roomPath: step.roomPath, playId: play!.id };
     });
+    await tellPlay(rules.npcs?.played, {
+      playerId: player.id,
+      npc: { id: part.id, name: turn.name },
+      action: "in",
+      why: "player",
+    });
+    return turn;
   } catch (error) {
     if (isUniqueViolation(error)) throw busy;
     throw error;
@@ -935,8 +1031,16 @@ export async function stepIn(
 }
 
 /** Back to their own character, where it stood. Null when they were not playing. */
-export async function stepOut(db: Db, playerId: string): Promise<NpcTurn | null> {
-  await db.transaction((tx) => endPlays(tx, [playerId], "player"));
+export async function stepOut(
+  db: Db,
+  playerId: string,
+  rules?: NpcGame,
+  beforeCommit?: () => Promise<void>,
+): Promise<NpcTurn | null> {
+  await playTransaction(db, async (tx) => {
+    await endPlays(tx, [playerId], "player", rules?.npcs?.played);
+    await beforeCommit?.();
+  });
   return turnBack(db, playerId);
 }
 
@@ -997,7 +1101,10 @@ export async function npcHere(
         .returning({ id: npcPlays.id });
       standing = seen.length === 1;
     }
-    if (!standing) await db.transaction((tx) => endPlays(tx, [player.id], ending ?? "gone"));
+    if (!standing)
+      await playTransaction(db, (tx) =>
+        endPlays(tx, [player.id], ending ?? "gone", rules.npcs?.played),
+      );
   }
   let arrive: Spot | null = null;
   let told: string | null = null;
@@ -1115,7 +1222,7 @@ export async function assign(
   if (!everyGame && !part.isCast && !game) {
     throw new NpcError("Set up a game under Game night first.");
   }
-  await db.transaction(async (tx) => {
+  await playTransaction(db, async (tx) => {
     // One change to an NPC's players at a time.
     await tx.execute(sql`SELECT id FROM npc_parts WHERE id = ${part.id} FOR UPDATE`);
     const tonight = (await loadAssignments(tx, game)).filter(
@@ -1165,6 +1272,7 @@ export async function assign(
         tx,
         others.map(({ playerId }) => playerId),
         "staff",
+        rules.npcs?.played,
       );
     }
   });
@@ -1181,7 +1289,9 @@ export async function unassign(
   const { part, game } = await findPart(db, rules, staff, want.npc, now);
   const player = await db.query.players.findFirst({ where: eq(players.id, want.player) });
   if (!player) throw new NpcError("That player is gone.");
-  await db.transaction((tx) => dropAssignment(tx, part, player, want.everyGame, game, "staff"));
+  await playTransaction(db, (tx) =>
+    dropAssignment(tx, part, player, want.everyGame, game, "staff", rules.npcs?.played),
+  );
   return `${playerName(player)} unassigned from ${part.name}.`;
 }
 
@@ -1192,6 +1302,7 @@ async function dropAssignment(
   everyGame: boolean,
   game: Game,
   by: "staff" | "player",
+  tell?: PlayNotice,
 ): Promise<void> {
   await tx
     .delete(npcAssignments)
@@ -1211,7 +1322,7 @@ async function dropAssignment(
       isNull(npcPlays.endedAt),
     ),
   });
-  if (play) await endPlays(tx, [player.id], by);
+  if (play) await endPlays(tx, [player.id], by, tell);
 }
 
 /** A player gives up an NPC they were assigned. Staff see who had it last. */
@@ -1232,8 +1343,8 @@ export async function handBack(
       isNull(npcPlays.endedAt),
     ),
   });
-  await db.transaction(async (tx) => {
-    await dropAssignment(tx, part, player, held.everyGame, game, "player");
+  await playTransaction(db, async (tx) => {
+    await dropAssignment(tx, part, player, held.everyGame, game, "player", rules.npcs?.played);
     await tx.update(npcParts).set({ handedBackBy: player.id }).where(eq(npcParts.id, npc));
   });
   return {
@@ -1260,7 +1371,7 @@ export async function keepPerson(db: Db, rules: NpcGame, gm: NpcPlayer): Promise
     .where(and(eq(npcPlays.playerId, gm.id), isNull(npcPlays.endedAt)));
   const kind = kinds.find(([key]) => key === play?.kind)?.[1];
   if (!play || !kind) throw new NpcError(`Step into a ${called} first, then keep them.`);
-  await db.transaction(async (tx) => {
+  await playTransaction(db, async (tx) => {
     const [part] = await tx
       .insert(npcParts)
       .values({
@@ -1291,8 +1402,8 @@ export async function describePart(
 }
 
 /** Take somebody a GM kept out of town folk again. */
-export async function removeKept(db: Db, id: string): Promise<string> {
-  return db.transaction(async (tx) => {
+export async function removeKept(db: Db, id: string, rules?: NpcGame): Promise<string> {
+  return playTransaction(db, async (tx) => {
     const [part] = await tx
       .update(npcParts)
       .set({ removedAt: sql`now()` })
@@ -1307,6 +1418,7 @@ export async function removeKept(db: Db, id: string): Promise<string> {
       tx,
       open.map(({ playerId }) => playerId),
       "staff",
+      rules?.npcs?.played,
     );
     const character = await tx.query.characters.findFirst({
       where: eq(characters.id, part.characterId!),

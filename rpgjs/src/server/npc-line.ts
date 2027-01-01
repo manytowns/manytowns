@@ -12,6 +12,8 @@ import type {
   PersonThere,
 } from "../../../packages/spatial-bot/src/npc-words";
 import type { Point } from "../world/room";
+import type { RoomMap } from "../../../packages/spatial-bot/src/room-map.ts";
+import type { Viewer } from "./unseen.ts";
 import type { Facing } from "./cast";
 
 /** How a room's people are told to the NPCs, five times a second. */
@@ -36,6 +38,17 @@ export interface Part {
 }
 
 export interface Stage {
+  /** The live walking grid, including furniture and shut doors. */
+  routeMap?(): RoomMap | undefined;
+  hasPlayer?(uuid: string): boolean;
+  isStaff?(uuid: string): boolean;
+  isOnline?(uuid: string): boolean;
+  playerAt?(uuid: string): Point | undefined;
+  playingVisibility?(sourceUuid: string, ownerUuid: string, isIn: boolean): void;
+  visibilityRoom?: string;
+  copyVisibility?(uuid: string, to: Stage): void;
+  copySourceVisibility?(sourceUuid: string, placedUuid: string): void;
+  isHiddenFrom?(viewer: Viewer, uuid: string): boolean;
   remembered(): [name: string, value: unknown][];
   people(): Somebody[];
   /** Hears what the room remembers from now on; returns how to stop. */

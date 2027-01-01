@@ -15,6 +15,9 @@
   const others = new Map();
   const mine = {};
   const remembered = {};
+  const spotPicks = new Set();
+  const spotPage = `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+  let spotCount = 0;
 
   const ask = (call, ...args) =>
     new Promise((resolve, reject) => {
@@ -26,6 +29,20 @@
   const tell = (call, ...args) => {
     ask(call, ...args).catch((error) => console.error(call, error));
   };
+  const chooseSpot = ({ look, within = "reach" }) => {
+    const handle = `${spotPage}:${++spotCount}`;
+    spotPicks.add(handle);
+    const result = ask("chooseSpot", look, handle, within);
+    const done = () => spotPicks.delete(handle);
+    result.then(done, done);
+    // Still a Promise for existing callers; each caller can cancel only its own choice.
+    result.cancel = () => ask("cancelSpot", handle);
+    return result;
+  };
+  addEventListener("pagehide", () => {
+    for (const handle of spotPicks) tell("cancelSpot", handle);
+    spotPicks.clear();
+  });
   const on = (key, listener) => {
     const all = listeners.get(key) ?? new Set();
     listeners.set(key, all.add(listener));
@@ -259,8 +276,9 @@
       mark: {
         put: (mark) => tell("putMark", mark),
         lift: (id) => tell("liftMark", id),
-        // They pick a spot within reach for it: { x, y }, or null when they keep it.
-        choose: ({ look }) => ask("chooseSpot", look),
+        // A Promise for { x, y }, or null. within: "room" lets them pick anywhere in the room.
+        // Call cancel() on that Promise to cancel only this request.
+        choose: chooseSpot,
       },
       // Ours too: an arrow beside the player to a spot ({ x, y } in map pixels), or null for none.
       pointTo: (at) => tell("pointTo", at),

@@ -33,6 +33,7 @@ interface Minded {
 export function mindDoors() {
   const rooms = new Map<string, Room>();
   const minded = new Map<any, Minded>();
+  let figures = (_room: string): { x: number; y: number }[] => [];
   let ask = async (_token: string): Promise<{ doors: IndoorDoor[]; shutsIn: number }> => ({
     doors: [],
     shutsIn: Infinity,
@@ -50,9 +51,10 @@ export function mindDoors() {
 
   /** A door can't shut on somebody: it stays passable until they are out of the way. */
   function swing(one: Minded): void {
-    const feet = one.map
-      .getPlayers()
-      .map((player: RpgPlayer) => ({ x: player.x(), y: player.y() }));
+    const feet = [
+      ...one.map.getPlayers().map((player: RpgPlayer) => ({ x: player.x(), y: player.y() })),
+      ...figures(one.room),
+    ];
     const before = JSON.parse(one.solid) as Box[];
     const isSolid = (box: Box) => before.some(({ x, y }) => x === box.x && y === box.y);
     const boxes = one.doorways
@@ -99,6 +101,10 @@ export function mindDoors() {
   }
 
   return {
+    /** Program-run figures keep a closing door open until their feet are clear, too. */
+    figuresWith(how: typeof figures): void {
+      figures = how;
+    },
     askWith(how: typeof ask): void {
       ask = how;
     },

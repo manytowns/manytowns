@@ -4,6 +4,9 @@ WORKDIR /repo/rpgjs
 COPY rpgjs/package.json rpgjs/package-lock.json ./
 RUN npm ci
 COPY packages/spatial-bot/src/npc-words.ts /repo/packages/spatial-bot/src/npc-words.ts
+COPY packages/spatial-bot/src/room-map.ts /repo/packages/spatial-bot/src/room-map.ts
+COPY packages/spatial-bot/src/bot-context.ts /repo/packages/spatial-bot/src/bot-context.ts
+COPY packages/spatial-bot/src/town-lights.ts /repo/packages/spatial-bot/src/town-lights.ts
 COPY packages/api/src/chat/rp-lurk-view.ts /repo/packages/api/src/chat/rp-lurk-view.ts
 COPY packages/api/src/chat/rp-moves.ts /repo/packages/api/src/chat/rp-moves.ts
 COPY packages/api/src/seat-list.ts /repo/packages/api/src/seat-list.ts

@@ -24,6 +24,9 @@ import game, {
   layProps,
   askCrossingsWith,
   people,
+  placedMetadataWith,
+  placedSourcesWith,
+  npcSourcesChanged,
   putAway,
   readPropsWith,
   refuseCalls,
@@ -52,6 +55,7 @@ import { readSettings } from "../server/settings";
 import { STAFF_LINE, staffLine } from "../server/staff-line";
 import { giveTicket } from "../server/visits";
 import { walkOns } from "../server/walk-ons";
+import { placedFigures } from "../server/placed-figures.ts";
 import { addVisitors, isVisit } from "../server/visitors";
 import { voicePass } from "../server/voice-server";
 import { addTheme } from "../server/theme";
@@ -104,6 +108,7 @@ readPropsWith((room) => void rooms.lookNow(room));
 setInterval(() => void rooms.lookAgain(isInUse), LOOK_AGAIN_MS);
 const platform = askPlatform(settings);
 doors.askWith(platform.doors);
+doors.figuresWith((room) => everybodyIn(room).map(({ at }) => fromMiddle(at)));
 fallen.askWith(platform);
 askCrossingsWith(platform);
 busy.askWith(platform.busy);
@@ -122,6 +127,10 @@ async function openStage(address: string) {
   return stageOf(id, address);
 }
 npcLine(settings.npcAddress, settings.npcToken, openStage);
+const placed = placedFigures(openStage, { sourcesChanged: npcSourcesChanged });
+placedMetadataWith(placed.metadata, placed.playedBy);
+placedSourcesWith(placed.isSource, placed.sourceUuids);
+setInterval(() => placed.sweep(), 10_000).unref();
 
 const app = express();
 app.disable("x-powered-by");
@@ -158,7 +167,7 @@ answerReach(app, settings, (address) => {
   const walls = wallsNow(id);
   return walls && { walls, map: mapOf(id), people: everybodyIn(id) };
 });
-answerFigures(app, settings, idOf, figures);
+answerFigures(app, settings, idOf, figures, placed);
 const cookies = sealedCookies(settings.sessionSecret, settings.playUrl.startsWith("https:"));
 const signIn = express.Router();
 const login = settings.login

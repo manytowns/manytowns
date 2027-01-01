@@ -11,12 +11,46 @@
  */
 import { and, desc, eq, inArray, isNull, schema, sql, type Db } from "@manytowns/db";
 import { wornNames } from "./worn-looks.ts";
+import type { TownRules } from "./game/town.ts";
 
 const { npcPlays, npcRuntimes } = schema;
 
 type Tx = Parameters<Parameters<Db["transaction"]>[0]>[0];
 export type DbLike = Db | Tx;
 export type EndedBy = NonNullable<(typeof npcPlays.$inferSelect)["endedBy"]>;
+export type PlayNotice = NonNullable<TownRules["npcs"]>["played"];
+type Notice = Parameters<NonNullable<PlayNotice>>[0];
+const observers = new WeakMap<DbLike, PlayNotice>();
+type QueuedNotice = { notice: Notice; tell?: PlayNotice };
+const pending = new WeakMap<DbLike, QueuedNotice[]>();
+
+/** The same database is used by the room and manager routes. */
+export function observePlays(db: Db, tell: PlayNotice): void {
+  observers.set(db, tell);
+}
+
+export async function tellPlay(tell: PlayNotice, notice: Notice): Promise<void> {
+  try {
+    await tell?.(notice);
+  } catch (error) {
+    console.error("The game could not hear about an NPC play", error);
+  }
+}
+
+/** A refused or rolled-back change must never tell the game that somebody stepped out. */
+export async function playTransaction<T>(db: Db, work: (tx: Tx) => Promise<T>): Promise<T> {
+  const notices: QueuedNotice[] = [];
+  const result = await db.transaction(async (tx) => {
+    pending.set(tx, notices);
+    try {
+      return await work(tx);
+    } finally {
+      pending.delete(tx);
+    }
+  });
+  for (const { notice, tell } of notices) await tellPlay(tell ?? observers.get(db), notice);
+  return result;
+}
 
 /** The reason on a stage held from inside the game, which tells it from a GM's own hold. */
 export const IN_GAME_HOLD = "Played from inside the game";
@@ -69,9 +103,15 @@ async function releaseStages(
 }
 
 /** End these people's plays. Their game notices within half a minute and changes them back. */
-export async function endPlays(db: DbLike, playerIds: string[], endedBy: EndedBy): Promise<void> {
+export async function endPlays(
+  db: DbLike,
+  playerIds: string[],
+  endedBy: EndedBy,
+  tell?: PlayNotice,
+  onlyPlayId?: string,
+): Promise<void> {
   if (playerIds.length === 0) return;
-  await db
+  const ended = await db
     .update(npcPlays)
     .set({
       endedAt: sql`now()`,
@@ -79,23 +119,39 @@ export async function endPlays(db: DbLike, playerIds: string[], endedBy: EndedBy
       arriveX: sql`${npcPlays.ownX}`,
       arriveY: sql`${npcPlays.ownY}`,
     })
-    .where(and(inArray(npcPlays.playerId, playerIds), isNull(npcPlays.endedAt)));
+    .where(
+      and(
+        inArray(npcPlays.playerId, playerIds),
+        isNull(npcPlays.endedAt),
+        onlyPlayId === undefined ? undefined : eq(npcPlays.id, onlyPlayId),
+      ),
+    )
+    .returning({ playerId: npcPlays.playerId, id: npcPlays.partId, name: npcPlays.name });
   // Somebody stepping out themselves lets go of everything, a hold from the manager too.
-  await releaseStages(db, playerIds, endedBy === "player" ? undefined : { inGame: true });
+  const released = onlyPlayId === undefined ? playerIds : ended.map(({ playerId }) => playerId);
+  if (released.length > 0)
+    await releaseStages(db, released, endedBy === "player" ? undefined : { inGame: true });
+  for (const { playerId, id, name } of ended) {
+    const notice: Notice = { playerId, npc: { id, name }, action: "out", why: endedBy };
+    const queue = pending.get(db);
+    if (queue) queue.push({ notice, tell });
+    else await tellPlay(tell ?? observers.get(db), notice);
+  }
 }
 
 /** Free the NPCs of everybody who has gone quiet. */
-export async function sweepQuietPlays(db: Db): Promise<void> {
+export async function sweepQuietPlays(db: Db, tell?: PlayNotice): Promise<void> {
   const quiet = await db
     .select({ playerId: npcPlays.playerId })
     .from(npcPlays)
     .where(and(isNull(npcPlays.endedAt), sql`NOT ${standingPlay}`));
   if (quiet.length === 0) return;
-  await db.transaction((tx) =>
+  await playTransaction(db, (tx) =>
     endPlays(
       tx,
       quiet.map(({ playerId }) => playerId),
       "gone",
+      tell,
     ),
   );
 }
