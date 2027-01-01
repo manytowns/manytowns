@@ -117,6 +117,96 @@ describe("published navigation picture rendering", () => {
     ).toBe(true);
   });
 
+  it("draws 126 tile layers without charging hidden layers or metadata to the art limit", async () => {
+    files.set(
+      "http://maps:3000/maps/tile.png",
+      await sharp({ create: { width: 32, height: 32, channels: 4, background: "red" } })
+        .composite([{ input: await fill(16, 32, "blue"), left: 16, top: 0 }])
+        .png()
+        .toBuffer(),
+    );
+    serve(2, 2, [
+      tileLayer([1, 1, 1, 1]),
+      ...Array.from({ length: 124 }, () => tileLayer([0, 0, 0, 0])),
+      { name: "floorLayer", type: "objectgroup" },
+      tileLayer([0, 0x80000001, 0, 0]),
+      tileLayer([0x80000001, 0, 0, 0], { visible: false }),
+      tileLayer([0x80000001, 0, 0, 0], { opacity: 0 }),
+      { name: "areas", type: "objectgroup", objects: [] },
+    ]);
+
+    const picture = await drawMapOverview(config, room, read);
+    const staff = await drawMapPicture(config, room, 32, undefined, read);
+    expect(picture).toMatchObject({ width: 64, height: 64, missing: 0 });
+    expect(picture.png).toEqual(staff.png);
+    const at = await pixels(picture.png);
+    expect(at(0, 0)).toEqual([255, 0, 0]);
+    expect(at(16, 0)).toEqual([0, 0, 255]);
+    expect(at(32, 0)).toEqual([0, 0, 255]);
+    expect(at(48, 0)).toEqual([255, 0, 0]);
+  });
+
+  it("allows exactly 128 visible tile layers among 512 visited layers", async () => {
+    serve(1, 1, [
+      ...Array.from({ length: 128 }, () => tileLayer([1])),
+      ...Array.from({ length: 192 }, () => tileLayer([1], { visible: false })),
+      ...Array.from({ length: 192 }, () => ({ type: "objectgroup", objects: [] })),
+    ]);
+    const picture = await drawMapOverview(config, room, read);
+    expect(picture).toMatchObject({ width: 32, height: 32, missing: 0 });
+    expect((await pixels(picture.png))(0, 0)).toEqual([255, 0, 0]);
+  });
+
+  it.each([
+    ["hidden", () => tileLayer([1], { visible: false })],
+    ["metadata", () => ({ type: "objectgroup", objects: [] })],
+  ])("bounds traversal even when all 513 layers are %s", async (_name, layer) => {
+    serve(
+      1,
+      1,
+      Array.from({ length: 513 }, () => layer()),
+    );
+    await expect(drawMapOverview(config, room, read)).rejects.toThrow("too many layers");
+  });
+
+  it("rejects 129 visible tile layers even within the traversal and cell-work budgets", async () => {
+    serve(
+      1,
+      1,
+      Array.from({ length: 129 }, () => tileLayer([1])),
+    );
+    await expect(drawMapOverview(config, room, read)).rejects.toThrow("too many layers");
+  });
+
+  it.each([16, 17])("keeps the nesting limit at depth 16 (depth %i)", async (depth) => {
+    let layers: object[] = [tileLayer([1])];
+    for (let i = 0; i < depth; i++) layers = [{ type: "group", layers }];
+    serve(1, 1, layers);
+    const picture = drawMapOverview(config, room, read);
+    if (depth === 16) expect(await picture).toMatchObject({ width: 32, height: 32, missing: 0 });
+    else await expect(picture).rejects.toThrow("layers could not be drawn");
+  });
+
+  it("keeps the four-million-cell work limit across otherwise bounded tile layers", async () => {
+    // Short tile data still reserves the full map's cells for each visible layer.
+    serve(
+      1000,
+      1000,
+      Array.from({ length: 4 }, () => tileLayer([])),
+    );
+    expect(await drawMapOverview(config, room, read)).toMatchObject({
+      width: MAX_OVERVIEW_SIDE,
+      height: MAX_OVERVIEW_SIDE,
+      missing: 0,
+    });
+    serve(
+      1000,
+      1000,
+      Array.from({ length: 5 }, () => tileLayer([])),
+    );
+    await expect(drawMapOverview(config, room, read)).rejects.toThrow("tiles could not be drawn");
+  });
+
   it("renders a town larger than a native texture directly at a bounded size", async () => {
     // At 32 pixels per tile this would require a 1.6 GB RGB native canvas.
     const width = 1024;
