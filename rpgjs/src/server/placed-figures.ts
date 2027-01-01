@@ -3,7 +3,8 @@ import { randomUUID } from "node:crypto";
 import type { Point } from "../world/room.ts";
 import type { Facing } from "../world/facing.ts";
 import type { Part, Stage } from "./npc-line.ts";
-import { cellOf, followRoute, routeFor } from "./figure-route.ts";
+import type { RoomMap } from "../../../packages/spatial-bot/src/room-map.ts";
+import { cellOf, followRoute, lengthOf, routeFor, without } from "./figure-route.ts";
 
 import { FIGURE_LIMITS } from "../shared/placed-figures.ts";
 export { FIGURE_LIMITS } from "../shared/placed-figures.ts";
@@ -309,23 +310,13 @@ export function placedFigures(
       () => remove(one),
     );
   }
-  const walkingStage = (one: Standing): Stage => ({
-    ...one.stage,
-    routeMap() {
-      const map = one.stage.routeMap?.();
-      if (!map) return undefined;
-      const costs = map.costs.slice();
-      const ownCell = cellOf(map, one.at);
-      for (const other of inside.values()) {
-        if (other === one || other.room !== one.room || other.steppedInBy) continue;
-        for (const at of [other.at, ...(other.target ? [other.target] : [])]) {
-          const cell = cellOf(map, at);
-          if (cell !== ownCell && cell >= 0 && cell < costs.length) costs[cell] = Infinity;
-        }
-      }
-      return { ...map, costs };
-    },
-  });
+  /** Where the others in its room stand now. The tiles they are on their way to are only kept for the end. */
+  const othersOf = (one: Standing) => (map: RoomMap) =>
+    new Set(
+      [...inside.values()]
+        .filter((other) => other !== one && other.room === one.room && !other.steppedInBy)
+        .map(({ at }) => cellOf(map, at)),
+    );
   function destinations(
     stage: Stage,
     wanted: Point,
@@ -334,6 +325,8 @@ export function placedFigures(
     keepChosenPoint = false,
     /** Kept free for others of the same order. */
     taken: readonly Point[] = [],
+    /** They walk there in this order: nobody gets a tile behind one where somebody stops before them. */
+    inOrder = false,
   ): Point[] | null {
     const map = stage.routeMap?.();
     if (!map) return null;
@@ -368,6 +361,10 @@ export function placedFigures(
             // The chosen spot itself must be reachable. A group may spread only into nearby cells.
             const route = routeFor(stage, one.at, at);
             if (!route) continue;
+            if (inOrder && selected.size) {
+              const left = without(map, selected, one.at);
+              if (!routeFor({ ...stage, routeMap: () => left }, one.at, at)) continue;
+            }
             found = keepChosenPoint && radius === 0 ? at : (route.at(-1) ?? at);
             selected.add(cell);
           }
@@ -538,9 +535,14 @@ export function placedFigures(
     }
     if (command.do === "walk") {
       // Do not silently choose a nearby reachable tile when the requested spot is blocked.
-      if (figures.some((one) => !routeFor(stage, one.at, command.at!)))
+      const ways = new Map(figures.map((one) => [one, routeFor(stage, one.at, command.at!)]));
+      if ([...ways.values()].some((way) => !way))
         return result(false, "There is no clear way to that spot.");
-      const slots = destinations(stage, command.at!, figures, room);
+      // Whoever is nearest goes first and furthest, so that the others can close up behind.
+      figures.sort(
+        (one, other) => lengthOf(one.at, ways.get(one)!) - lengthOf(other.at, ways.get(other)!),
+      );
+      const slots = destinations(stage, command.at!, figures, room, false, [], true);
       if (!slots) return result(false, "There is not enough clear space for this group.");
       figures.forEach((one, i) => {
         stop(one);
@@ -553,7 +555,7 @@ export function placedFigures(
       figures.forEach((one) => {
         const journey = one.journey;
         void followRoute(
-          walkingStage(one),
+          one.stage,
           one.part!,
           one.at,
           one.target!,
@@ -563,6 +565,7 @@ export function placedFigures(
             one.faces = facing.toLowerCase() as Facing;
           },
           options.pause,
+          othersOf(one),
         )
           .then((why) => {
             if (one.journey !== journey) return;

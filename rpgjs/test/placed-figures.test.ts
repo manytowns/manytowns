@@ -127,6 +127,105 @@ test("four figures keep different destination tiles", async () => {
   s.cast.close();
 });
 
+/** A passage one tile wide, with a figure on each of these tiles. */
+async function passage(columns: number[], width = 12, height = 1) {
+  const s = scene(width, height);
+  const middle = (column: number) => ({ x: column * 32 + 16, y: 0 });
+  for (const column of columns)
+    await s.doIt({ do: "place", name: "Cook", picture: "/cook.png", at: middle(column) });
+  const walked = async () => {
+    for (let i = 0; i < 200 && s.cast.list(room).some(({ isWalking }) => isWalking); i++)
+      await settled();
+    return s.cast.list(room).map(({ at, why }) => [cellOf(s.map, at), why]);
+  };
+  return { ...s, middle, walked };
+}
+
+test("a group queues through a passage one tile wide, whichever was picked first", async () => {
+  for (const [columns, ends] of [
+    [
+      [0, 1],
+      [4, 5],
+    ],
+    [
+      [1, 0],
+      [5, 4],
+    ],
+    [
+      [9, 10],
+      [5, 6],
+    ],
+    [
+      [0, 9],
+      [4, 5],
+    ],
+    [
+      [0, 1, 2, 3],
+      [2, 3, 4, 5],
+    ],
+  ] as const) {
+    const s = await passage([...columns]);
+    assert.equal((await s.doIt({ ...s.selected("walk"), at: s.middle(5) })).ok, true);
+    assert.deepEqual(
+      await s.walked(),
+      ends.map((cell) => [cell, null]),
+      columns.join(),
+    );
+    s.cast.close();
+  }
+});
+
+test("a group goes one by one through a gap with no other way round", async () => {
+  const s = await passage([0, 1, 2], 10, 5);
+  for (let y = 0; y < 5; y++) if (y !== 2) s.map.costs[y * 10 + 5] = Infinity;
+  assert.equal((await s.doIt({ ...s.selected("walk"), at: { x: 240, y: 64 } })).ok, true);
+  const ends = await s.walked();
+  assert.ok(ends.every(([, why]) => why === null));
+  assert.equal(new Set(ends.map(([cell]) => cell)).size, 3);
+  assert.ok(
+    s.moves.every((at) => s.map.costs[cellOf(s.map, at)] !== Infinity),
+    "never through the wall",
+  );
+  s.cast.close();
+});
+
+test("a figure waits for another for a while, walks around it where it can, and then gives up", async () => {
+  const s = await passage([0, 3]);
+  const [first] = s.cast.list(room);
+  const order: PlacedCommand = { do: "walk", ids: [first!.id], at: s.middle(7) };
+  const walk = () => {
+    const { revision } = s.cast.list(room)[0]!;
+    return s.doIt({ ...order, revisions: { [first!.id]: revision } });
+  };
+  assert.equal((await walk()).ok, true);
+  assert.deepEqual(await s.walked(), [
+    [2, "Another figure is in the way."],
+    [3, null],
+  ]);
+  s.cast.close();
+
+  const open = await passage([0, 3], 12, 3);
+  const [one] = open.cast.list(room);
+  await open.doIt({
+    ...{ do: "walk", ids: [one!.id], at: open.middle(7) },
+    revisions: { [one!.id]: one!.revision },
+  });
+  assert.deepEqual(await open.walked(), [
+    [7, null],
+    [3, null],
+  ]);
+  open.cast.close();
+});
+
+test("a wall that comes up stops a queue at once", async () => {
+  const s = await passage([0, 1]);
+  await s.doIt({ ...s.selected("walk"), at: s.middle(9) });
+  s.map.costs[4] = Infinity;
+  const ends = await s.walked();
+  assert.ok(ends.every(([cell, why]) => (cell as number) < 4 && /clear way/u.test(String(why))));
+  s.cast.close();
+});
+
 test("a door that shuts during a walk stops the figure before the door", async () => {
   const s = scene(8, 1);
   const part = await s.stage.enter(
