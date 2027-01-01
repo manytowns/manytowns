@@ -97,6 +97,7 @@ import {
   showCamera,
   showTalking,
   whoIsAt,
+  isPersonShown,
 } from "./screen";
 import { seatsHere } from "./seats";
 import { forGuest, forVisitor, settingsScreen, withoutVoice } from "./settings";
@@ -113,6 +114,7 @@ import { UNSEEN } from "../server/unseen";
 import type { VoicePass } from "../server/voice-server";
 import { NORMAL, voices } from "./voice";
 import { placing } from "./placing";
+import { directFigures } from "./direct-figures.ts";
 import {
   heightOf,
   heightPressed,
@@ -610,9 +612,20 @@ export async function play(
     offerFor: (id) => fallen.offerFor(id),
     choose: (look, within) => places.choose(look, within),
     cancelChoice: () => places.leave(),
+    directFigures: (ids, restore) => director.start(ids, restore),
+    stopDirecting: () => director.end(),
+    selectedFigures: () => director.selected(),
+    selectFigures: (ids) => director.select(ids),
   });
   const held = {
-    ...{ byScript: false, byDragger: false, byPlacing: false, byDoor: false, byCrossing: false },
+    ...{
+      byScript: false,
+      byDragger: false,
+      byPlacing: false,
+      byDoor: false,
+      byCrossing: false,
+      byDirect: false,
+    },
     /** The game's own server keeps them there. */
     byGame: false,
   };
@@ -771,6 +784,7 @@ export async function play(
       sounds.leave();
       soundscapes.leave();
       shutDoors = [];
+      director.leave();
       scripts.leaveRoom();
       moves.leave();
       seats.leave();
@@ -906,6 +920,14 @@ export async function play(
         doors,
         people,
         remembered,
+      });
+      director.enter({
+        pagesUrl: entrance.pagesUrl,
+        url: entrance.room,
+        token,
+        tags,
+        width: map.width * TILE,
+        height: map.height * TILE,
       });
       soundscapes.enter({ id: entrance.room, pagesUrl: entrance.pagesUrl, token });
       scripts.screen.addButton({ id: "manytowns-map", label: "Map" }, () => {
@@ -1087,6 +1109,41 @@ export async function play(
       isAway: () => isLookingAround,
       free: scripts.screen.free,
     },
+  });
+  const director = directFigures({
+    visible() {
+      const positions = new Map(people());
+      return scripts.people().flatMap(({ id, uuid }) => {
+        const one = positions.get(id);
+        return one && uuid.startsWith("placed:") && isPersonShown(id)
+          ? [{ id: uuid, at: footOf(one) }]
+          : [];
+      });
+    },
+    hit(x, y) {
+      const id = whoIsAt(x, y, String(engine.playerIdSignal()));
+      return scripts.people().find((one) => one.id === id)?.uuid;
+    },
+    blocked: () =>
+      !isInside ||
+      !!document.querySelector("dialog[open]") ||
+      !document.getElementById("props")!.hidden ||
+      !document.getElementById("placing")!.hidden,
+    hold(on) {
+      if (on) legs.stop();
+      holdStill({ byDirect: on });
+    },
+    pan: lookFurther,
+    look(at) {
+      engine.setCameraFollow(NOBODY, false);
+      lookAt(at, false, scripts.screen.free);
+    },
+    back() {
+      engine.setCameraFollow(null, { time: LOOK_MS });
+      lookAsUsual();
+    },
+    me: feet,
+    selected: (ids, notice) => scripts.figuresSelected(ids, notice),
   });
   const homes = homesHere({
     feet: () => (isInside ? feet() : undefined),

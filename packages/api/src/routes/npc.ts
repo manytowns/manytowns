@@ -395,10 +395,16 @@ export function registerNpcRoutes(
     const selected = selection(body);
     const action = text(body, "do");
     const command: Record<string, unknown> = { do: action, ...selected };
-    if (action === "walk") {
-      const at = spotFrom(body.at);
+    if (action === "walk" || action === "face") {
+      // A figure's middle may be just above the room's top edge; its feet stay inside.
+      const middle = (body.at ?? {}) as Partial<Spot> & { z?: unknown };
+      if (middle.z !== undefined && middle.z !== 0) throw new NpcError("Pick a spot in this room.");
+      const at = spotFrom({
+        x: middle.x,
+        y: typeof middle.y === "number" ? middle.y + 16 : NaN,
+      });
       if (!at) throw new NpcError("Pick a spot first.");
-      command.at = at;
+      command.at = { x: at.x, y: at.y - 16 };
     } else if (action === "turn") {
       if (!["up", "down", "left", "right"].includes(text(body, "to")))
         throw new NpcError("Choose a way to face.");
@@ -425,6 +431,7 @@ export function registerNpcRoutes(
       walk: "Walking to the spot.",
       stop: "Stopped.",
       turn: "Turned.",
+      face: "Facing the spot.",
       say: "Line sent.",
       take: "You now run these figures.",
       remove: "Figures taken out.",

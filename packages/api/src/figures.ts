@@ -171,6 +171,7 @@ export function createFigures(
       return placed(room, { do: "place", ...who, ...(sourceUuid && { sourceUuid, single: true }) });
     },
     walk: (room, ids, at) => placed(room, { do: "walk", ids, at }),
+    face: (room, ids, at) => placed(room, { do: "face", ids, at }),
     stop: (room, ids) => placed(room, { do: "stop", ids }),
     say: (room, ids, text) => placed(room, { do: "say", ids, text }),
     remove: (room, ids) => placed(room, { do: "remove", ids }),

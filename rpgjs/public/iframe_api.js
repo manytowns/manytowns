@@ -123,6 +123,7 @@
       }
     },
     fire: ({ key, data }) => fire(key, data),
+    "figure-selection": (selection) => fire("figure-selection", selection),
     /** The frame loaded: what it held may have been the page before this one. */
     holds: () => holds.forEach((id) => tell("holdPrompts", id)),
     event: ({ name, data, from }) =>
@@ -244,6 +245,14 @@
       broadcast: (name, data) => ask("broadcast", name, data),
     },
     room: {
+      // Staff's map controls. The server checks each figure order again.
+      figures: {
+        direct: (options = {}) => ask("directFigures", options),
+        stopDirecting: () => ask("stopDirecting"),
+        getSelected: () => ask("selectedFigures"),
+        select: (ids) => ask("selectFigures", ids),
+        onSelectionChanged: stream("figure-selection"),
+      },
       get id() {
         return room.url;
       },

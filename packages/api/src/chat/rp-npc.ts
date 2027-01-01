@@ -302,6 +302,16 @@ export function startNpcs<N extends NpcEntry = NpcEntry, A extends NpcAnswer = N
     if (busy) return false;
     busy = true;
     document.body.setAttribute("aria-busy", "true");
+    if (path === "/in" || path === "/figure/in") {
+      try {
+        await wa()?.room?.figures?.stopDirecting?.();
+      } catch {
+        busy = false;
+        document.body.removeAttribute("aria-busy");
+        say("Leave the map controls before stepping in.");
+        return false;
+      }
+    }
     const result = await postScreen<{
       go?: string;
       message?: string;

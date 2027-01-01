@@ -132,6 +132,7 @@ export function gameScreen(
   const modal = $("modal") as HTMLDialogElement;
   let modalClosed = () => {};
   let modalAside: HTMLIFrameElement | null = null;
+  const mapRestores = new Set<() => void>();
   const closeModal = () => {
     if (!modal.open && !modalAside) return;
     modalAside = null;
@@ -717,8 +718,18 @@ export function gameScreen(
       const beside = document.body.classList.contains("beside") ? sidePage() : undefined;
       if (beside) showSide(false);
       let returned = false;
-      return () => {
+      const restore = () => {
         if (returned) return;
+        // Settings and other dialogs keep focus until they close.
+        const above = [...document.querySelectorAll<HTMLDialogElement>("dialog[open]")].filter(
+          (dialog) => dialog !== modal,
+        );
+        if (above.length || isFurnishing) {
+          mapRestores.add(restore);
+          for (const dialog of above) dialog.addEventListener("close", restore, { once: true });
+          return;
+        }
+        mapRestores.delete(restore);
         returned = true;
         if (beside && beside === sidePage()) showSide(true);
         if (page && modalAside === page && modal.contains(page)) {
@@ -726,6 +737,7 @@ export function gameScreen(
           modal.showModal();
         }
       };
+      return restore;
     },
     /** Shuts the page beside the map where there is no room for both. */
     showMap() {
@@ -854,9 +866,11 @@ export function gameScreen(
         const { x, y, width, height } = one.getBoundingClientRect();
         return { x: x - stage.x, y: y - stage.y, width, height };
       };
+      const directing = document.getElementById("direct-figures");
       const over = [
         $("bar"),
         $("props"),
+        ...(directing ? [directing] : []),
         ...[...sites.values()]
           .filter(({ box }) => !box.hidden && !box.classList.contains("aside"))
           .map(({ frame }) => frame),
@@ -867,6 +881,7 @@ export function gameScreen(
     furnishing(on: boolean) {
       isFurnishing = on;
       makeRoom();
+      if (!on) for (const restore of [...mapRestores]) restore();
     },
     websites: () => [...sites].map(([id, { options }]) => ({ ...options, id })),
 
@@ -961,6 +976,7 @@ export function gameScreen(
 
     /** A new room starts with nothing of the last one's. */
     clear() {
+      mapRestores.clear();
       modalClosed = () => {};
       closeModal();
       closeBanner();
