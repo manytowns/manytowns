@@ -481,13 +481,15 @@ function overviewLayers(map: RawMap): TileLayer[] {
   ) {
     throw new MapPictureError("That room is too large for a navigation picture.");
   }
-  let count = 0;
+  let visited = 0;
+  let drawn = 0;
   let work = 0;
   const walk = (layers: RawLayer[], depth: number) => {
     if (depth > 16 || !Array.isArray(layers))
       throw new MapPictureError("That room's layers could not be drawn.");
     for (const layer of layers) {
-      if (++count > 128)
+      // Bound traversal separately: hidden layers and metadata do not draw tiles.
+      if (++visited > 512)
         throw new MapPictureError("That room has too many layers for a navigation picture.");
       if (layer.visible === false || layer.opacity === 0) continue;
       const raw = layer as RawLayer & Record<string, unknown>;
@@ -501,6 +503,8 @@ function overviewLayers(map: RawMap): TileLayer[] {
         throw new MapPictureError("That room's layer positions could not be drawn.");
       if (layer.type === "group") walk(layer.layers ?? [], depth + 1);
       else if (layer.type === "tilelayer") {
+        if (++drawn > 128)
+          throw new MapPictureError("That room has too many layers for a navigation picture.");
         work += cells;
         if (
           work > 4_000_000 ||
